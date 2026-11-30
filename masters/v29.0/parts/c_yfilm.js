@@ -692,6 +692,9 @@
                knock's palm is laid facing his midline and his right hand's measured facing turns the curl the other way: so
                it is turned by the negative, and measured again) */
             curlFingers(P, 'R', -1.3 * kk); }
+          /* (R17, jointscan 30 Nov: outside the knock his take holds his right fingers bent BACKWARD 27 to 44 degrees: a gentle
+             curl laid on them) */
+          if (kk < 0.6) curlFingers(P, 'R', -0.45 * (1 - kk / 0.6));
           f1Gaze(P, t, [[T.land, [-2.8, 1.5, -2.1]], [T.gr1 - 0.3, () => f1Head(cast.grace, [-2.28, 1.5, -2.3], 1.5), 0.5], [T.ph2, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 0.7]], 0.8, 0.8, 0.0);
         }
         return;
@@ -1501,12 +1504,12 @@
            aimed a little to the side away from the pour so its hands stay out of it) */
         { t: T.pour, name: 'pho', eye, at: () => { const p = phoAt(0.1, -0.15); return [p[0], p[1], p[2] + 0.14]; }, atP: () => phoAt(0.1, -0.15), fp: 50, fd: 42, cut: true },
         { t: T.give - 0.1, name: 'pho', eye, at: () => { const p = phoAt(0.1, -0.15); return [p[0], p[1], p[2] + 0.14]; }, atP: () => phoAt(0.1, -0.15), fp: 50, fd: 42 },
-        { t: T.give + 0.8, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
-        { t: T.wrist - 0.1, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
+        { t: T.give + 0.8, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 },
+        { t: T.wrist - 0.1, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 },
         { t: T.wrist + 1.1, name: 'wrist', eye, at: [eye[0] - 0.25, eye[1] - 0.62, eye[2] - 0.32], fp: 50, fd: 42 },
         { t: T.wrist + 2.1, name: 'wrist', eye, at: [eye[0] - 0.25, eye[1] - 0.62, eye[2] - 0.32], fp: 50, fd: 42 },
-        { t: T.wrist + 3.3, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
-        { t: T.end, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 }
+        { t: T.wrist + 3.3, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 },
+        { t: T.end, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 }
       ];
     }
 
