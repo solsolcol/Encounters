@@ -1258,7 +1258,8 @@
       end() { f1Lens(PLAYFOV1); f1VisionOff(); F1.beds = null; F1.film = ''; wispG1.visible = false; wristMat1.opacity = 0;
         if (wristRing1.parent) wristRing1.parent.remove(wristRing1);
         f1HandsHold(F1.api, null, 0); glintMat1.opacity = 0; ringMat1.opacity = 0; if (things.holyBowl) things.holyBowl.visible = true; F1.api = null;
-        PROPS1.clothBottle.visible = false; if (PROPS1.pourBowl) PROPS1.pourBowl.visible = false; if (PROPS1.spool) PROPS1.spool.visible = false; if (things.bottle) things.bottle.visible = false; f1LeanBack(cast.pho);
+        PROPS1.clothBottle.visible = false; if (PROPS1.pourBowl) PROPS1.pourBowl.visible = false; if (PROPS1.spool) PROPS1.spool.visible = false; if (things.bottle) things.bottle.visible = false;
+        if (PROPS1.wrapped) PROPS1.wrapped.visible = false; if (things.keepsake) things.keepsake.visible = true; f1LeanBack(cast.pho);
         { const ph = herPhone1(); if (ph && F1.phoneRy != null) { ph.rotation.set(0, F1.phoneRy, 0); ph.position.y = F1.phoneY; } F1.phoneRy = null; phoneLit1.m.opacity = 0; phoneLit1.q.visible = false; }
         }
     };
@@ -1354,6 +1355,9 @@
     function cordPacket1(tau, T, t) {
       const g = things.keepsake; if (!g) return;
       f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
+      const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= WRAP1.at;
+      if (w) { if (white) f1Drop(w, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6); w.visible = white; }
+      g.visible = !white;
       /* (bound in white from 32 s: the knot's glow gone at the snap; the cloth folded over it is the play's last state) */
       const k = 1 - smo(c01((tau - T.snap) / 0.25));
       knotGlow1.q.position.set(g.position.x, g.position.y + 0.02, g.position.z); knotGlow1.m.opacity = 0.4 * k * (t < T.snap + 0.3 ? 1 : 0); knotGlow1.q.visible = knotGlow1.m.opacity > 0.001;
@@ -1456,6 +1460,13 @@
       return { k, hand: h, carry: t >= P0 + 0.9 && t < P0 + 3.0, tilt: POUR1.tilt * f1Env(t, P0 + 1.35, P0 + 2.65, 0.35, 0.3), down: t >= P0 + 3.0 };
     }
     PROPS1.spool = stand('w51threadreel', 0, -50, 0, 0, { parent: world }); PROPS1.spool.visible = false;
+    /* THE PACKET WRAPPED IN WHITE (the plan's 9.3, 32 to 44 s; THINGS' w51wrapped, made in code: 0.086 x 0.075 x 0.032, its long
+       side on x, its base at 0, as the red-corded packet's): his teacher wraps and binds it while the lens is on Grace (R17:
+       the binding is not shown), so the red-corded one is changed for it inside his eyes on her (26.45 to 37.2 s), where the
+       plate is under the picture (v24.12), and the pour's shot finds it white. Until its file lands, the red-corded one
+       stays. The film's end gives the play its red-corded packet back, as it was (v24.12: as if the film never played) */
+    const WRAP1 = { at: 34.0 };
+    PROPS1.wrapped = stand('w51wrapped', 0, -50, 0, 0, { parent: world }); PROPS1.wrapped.visible = false;
     /* the bowl in his teacher's right hand through the pour: a copy of it (the play's own, things.holyBowl, keeps its place
        on the cloth and its glint: PLAY.md 4), painted as the play paints it, hung from his palm by its near rim, turned about
        that rim to pour toward the bottle, then eased onto the play's bowl's own place and turn, where the play's is shown
@@ -1589,7 +1600,7 @@
         acLed1.m.opacity = t >= T.lie ? 0.9 : 0.35; acLed1.q.visible = true;
         /* the clock's face: 11:58 at the insert, 3:00 as his eyes open */
         clockMat1.opacity = 1; clockSet1(t < T.open ? (t < T.clock - 6 ? '11:52' : '11:58') : '3:00');
-        homeHands1(t, T, api);
+        homeHands1(t, T, api); homeKeyDish1(t, T);
         f1Track(t, homeKeys1(T));
         /* his walk's small bob down the corridor and across his flat */
         const walking = (t > 0.3 && t < 5.2) || (t > T.walkIn + 0.1 && t < T.altar - 0.25) || (t > T.table0 && t < T.phone - 0.1);
@@ -1602,7 +1613,7 @@
       },
       end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; lidsOff1(); WORLD.bathLight(0); WORLD.light('altar', null); WORLD.hisDoor(0); WORLD.bedDoor(1);
         if (things.bottle) things.bottle.visible = true; if (things.hisPhone) things.hisPhone.visible = true; acLed1.m.opacity = 0.9;
-        clockSet1('3:00'); PROPS1.keycard.visible = false; f1HandR(F1.api, null, null, 0); if (F1.api && F1.api.handPose) F1.api.handPose('pray', 0); F1.api = null; }
+        clockSet1('3:00'); homeKeyDish1(HM51.end, HM51); f1HandR(F1.api, null, null, 0); if (F1.api && F1.api.handPose) F1.api.handPose('pray', 0); F1.api = null; }
     };
     /* his hands: the keycard to the reader (his right, the engine's `reach`), the bottle set down on his altar (`place`, the
        bottle in his hand), his palms together a moment (the clasp: `pray`), his phone set on its charger (`place`); each a
@@ -1610,6 +1621,21 @@
     PROPS1.handPhone = stand('e4phone', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
     PROPS1.handCard = stand('w51keycard', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
     PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } });
+    /* HIS KEY DISH (the plan's 9.4, 21.0 s: "the keys in a bowl"; THINGS' w51keydish, made in code: 0.16 across, 0.045 tall, its
+       floor 0.012 up, its base at 0) on his dining table, 0.2 m from his phone, where the table's shot sees both on a phone and
+       a desk; a thing of his flat from now on. His keycard (w51keycard: the card and its keys, 0.15 x 0.087, lying flat)
+       comes down into it from just over the picture's foot (R17: no hand of his drawn), landing on the keys' sound, and stays
+       there. Until either file lands, the keys are heard and not seen, as before */
+    const KEYDISH1 = { x: HX + 0.30, y: 0.693, z: -0.07, ry: 0.3, floor: 0.012, card: 0.9, from: [-0.12, 0.2, 0.06], secs: 0.5 };
+    PROPS1.keyDish = stand('w51keydish', KEYDISH1.x, KEYDISH1.y, KEYDISH1.z, KEYDISH1.ry, { parent: hisG });
+    function homeKeyDish1(t, T) {
+      const c = PROPS1.keycard, d = PROPS1.keyDish, K = KEYDISH1; if (!c) return;
+      const t0 = T.keys - 0.05 - K.secs;   // (it lands on the keys' sound, 0.05 s before T.keys)
+      if (!(d && d.userData.model && c.userData.model) || t < t0) { c.visible = false; return; }
+      const e = smo(c01((t - t0) / K.secs));
+      f1Drop(c, K.x + K.from[0] * (1 - e), K.y + K.floor + 0.002 + K.from[1] * (1 - e) * (1 - e), K.z + K.from[2] * (1 - e), K.card);
+      c.rotation.set(0.45 * (1 - e), K.card, 0.15 * (1 - e)); c.visible = true;
+    }
     function f1HandR(api, pose, prop, k) {
       if (!api) return;
       /* (R17: the card, the bottle and the phone float, no hand drawn: FLOAT1) */
