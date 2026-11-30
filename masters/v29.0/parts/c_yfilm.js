@@ -1345,7 +1345,7 @@
        below it too) */
     function wispEnd1(out) {
       const pm = kit && kit.handPalm ? kit.handPalm('left', _wP) : null, asp = camera.aspect, tv = Math.tan(26 * Math.PI / 180);
-      let nx = 0, ny = -0.9;
+      let nx = 0.3, ny = -0.9;   // (no hand drawn: under the floating bowl at the picture's foot, where his hands would hold it)
       if (pm && pm.z < -0.05) { nx = pm.x / (-pm.z * tv * asp); ny = (pm.y - 0.05) / (-pm.z * tv); }
       nx = Math.max(-0.85, Math.min(0.85, nx)); ny = Math.max(-0.72, Math.min(0.5, ny));
       const D = 0.5, tw = Math.tan(camera.fov / 2 * Math.PI / 180);
@@ -1353,7 +1353,7 @@
     }
     function cordWisp1(t, tau, T) {
       const u0 = tau - (T.snap + 0.05), dur = 0.42;
-      const on = u0 > -0.01 && u0 < dur + 0.5;
+      const on = u0 > -0.01 && u0 < dur + 1.0;   // (its head held at him a moment before it fades: R17, his wrist not drawn)
       wispG1.visible = on;
       if (on) {
         _wA.set(ON_CLOTH.plate.x, CLOTH_Y + 0.05, ON_CLOTH.plate.z);
@@ -1364,7 +1364,7 @@
           if (s < 0 || s > 1) { sp.visible = false; continue; }
           const a = 1 - s, p = new THREE.Vector3().copy(_wA).multiplyScalar(a * a).addScaledVector(_wC, 2 * a * s).addScaledVector(_wB, s * s);
           const swirl = 0.03 * Math.sin(s * 9 + tau * 5); p.x += swirl * (1 - s); p.z += swirl * 0.6;
-          sp.position.copy(p); const fade = (1 - i / wisp1.length) * (u0 > dur ? Math.max(0, 1 - (u0 - dur) / 0.5) : 1);
+          sp.position.copy(p); const fade = (1 - i / wisp1.length) * (u0 > dur ? (i === 0 ? (u0 < dur + 0.4 ? 1 : Math.max(0, 1 - (u0 - dur - 0.4) / 0.6)) : Math.max(0, 1 - (u0 - dur) / 0.5)) : 1);
           sp.material.opacity = 0.75 * fade; sp.scale.setScalar(0.05 * (1 - 0.5 * i / wisp1.length) * (0.6 + 0.4 * s)); sp.visible = true; }
       }
       /* the ring round his wrist for an instant (drawn in the hands' pass, on his left arm) */
