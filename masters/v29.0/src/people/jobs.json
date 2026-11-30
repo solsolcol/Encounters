@@ -271,6 +271,14 @@
     "credits": 18,
     "size": 54516400,
     "task": "01a22e50-ac85-70a7-9524-2ed2df1b3409"
+   },
+   "sitf": {
+    "actions": [
+     32
+    ],
+    "credits": 3,
+    "size": 52043400,
+    "task": "01a22ea2-28ca-76ea-8793-e2e6ce2db397"
    }
   }
  },
