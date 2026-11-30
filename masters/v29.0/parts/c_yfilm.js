@@ -1680,15 +1680,24 @@
        a desk; a thing of his flat from now on. His keycard (w51keycard: the card and its keys, 0.15 x 0.087, lying flat)
        comes down into it from just over the picture's foot (R17: no hand of his drawn), landing on the keys' sound, and stays
        there. Until either file lands, the keys are heard and not seen, as before */
-    const KEYDISH1 = { x: HX + 0.30, y: 0.693, z: -0.07, ry: 0.3, floor: 0.012, card: 0.9, from: [-0.12, 0.2, 0.06], secs: 0.5 };
+    /* (how the keycard lies in it, from both files' measures: the card is 0.15 long, its flat tag on its -x half (0.007 thick)
+       and the ring and keys on its +x (0.029 tall, 0.01 off its middle sideways); the dish's floor is flat to r 0.05 at 0.012
+       up, its inside wall at r 0.052 / 0.065 / 0.074 by 0.016 / 0.028 / 0.036 up, its lip r 0.077 at 0.045. Flat it would not
+       fit (photographed on a phone at 21.2 s: the tag's end through the dish's side), so it lies as keys do in a small bowl:
+       the keys' end on the floor at r 0.045, the tag up across the near lip and out over it, tilted 15.4 degrees (`tilt`)
+       about its own short side; its own middle (`off`, `lift`, `side`) set from where those two touch) */
+    const KEYDISH1 = { x: HX + 0.30, y: 0.693, z: -0.07, ry: 0.3, floor: 0.012, card: 0.9, from: [-0.12, 0.2, 0.06], secs: 0.5,
+                       tilt: 0.269, off: -0.0273, lift: 0.0319, side: -0.01 };
     PROPS1.keyDish = stand('w51keydish', KEYDISH1.x, KEYDISH1.y, KEYDISH1.z, KEYDISH1.ry, { parent: hisG });
     function homeKeyDish1(t, T) {
       const c = PROPS1.keycard, d = PROPS1.keyDish, K = KEYDISH1; if (!c) return;
       const t0 = T.keys - 0.05 - K.secs;   // (it lands on the keys' sound, 0.05 s before T.keys)
       if (!(d && d.userData.model && c.userData.model) || t < t0) { c.visible = false; return; }
-      const e = smo(c01((t - t0) / K.secs));
-      f1Drop(c, K.x + K.from[0] * (1 - e), K.y + K.floor + 0.002 + K.from[1] * (1 - e) * (1 - e), K.z + K.from[2] * (1 - e), K.card);
-      c.rotation.set(0.45 * (1 - e), K.card, 0.15 * (1 - e)); c.visible = true;
+      const e = smo(c01((t - t0) / K.secs)), cy = Math.cos(K.card), sy = Math.sin(K.card);
+      /* (its middle in the world: `off` along its own long side, `side` along its short side, after its turn `card`) */
+      const ex = K.x + K.off * cy + K.side * sy, ez = K.z - K.off * sy + K.side * cy;
+      f1Drop(c, ex + K.from[0] * (1 - e), K.y + K.lift + K.from[1] * (1 - e) * (1 - e), ez + K.from[2] * (1 - e), K.card);
+      c.rotation.set(0.45 * (1 - e), K.card, -K.tilt * e + 0.15 * (1 - e)); c.visible = true;
     }
     function f1HandR(api, pose, prop, k) {
       if (!api) return;
