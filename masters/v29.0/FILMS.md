@@ -182,6 +182,15 @@ His own (first person): the engine's `bowl`, `bottle`, `reach`, `place` and `pra
 - His phone on its charger (home 18 to 19.5): FLOAT (viewed, m31/home-phone-019.20: it lies on the dining table; no charger
   or cable is seen there: WORLD's). Lying down: nothing in his hands, none drawn.
 The others':
+- Grandmaster Pho standing, his right hand (opening 15.5 to 46.7; FILMS-2's dawn): KEEP, its fingertips each carried by
+  their own finger again (episode 4 chapter 5's HANDS5 fold, copied number for number: 7acccaa). Proved in the page (scratch
+  m43/hands, f2r): the old end site RightHandEnd carries 0 points in his three meshes after the fold; the console's HANDS5
+  line, 1,083 points moved (Index 301, Middle 239, Pinky 205, Ring 217, Thumb 121). The films show that hand nearest at 16.0
+  s (out of the taxi, about 1.5 m, at the picture's lower right edge): photographed full size on a phone with a 7 degree
+  detail from the same eye, the fingers together and a little curled, no fingertip out. OPEN, put to the coordinator:
+  chapter 5's fold moved 89 points; this file's end site has a share on 1,083 (mean 0.14, 287 over a quarter, many whose
+  main bone is a knuckle or the hand), so the rule also gives knuckle and palm shares to the fingers' last bones: harmless
+  in the takes these films play (the fingers barely bend), not in a grip.
 - Grandmaster Pho spreading the cloth (opening 46 to 48): KEEP, palms DOWN smoothing it (they were turned up), fingers flat
   as his seated body has them (no finger bones) (m31/open-phone-047.00).
 - His open hand held out to her (keepsake 0 to 13), the packet laid in it (12.5) and slid off his fingers onto the plate
