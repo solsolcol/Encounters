@@ -931,21 +931,35 @@
        lower edge leaving a sliver of the room. ON THE HANDS' OWN ROOT, which is drawn while it is held (his arms hidden):
        the engine draws the hands' pass only when that root has something visible in it (OPT.vmSkip), so laid beside the
        root, with his hands hidden, the cushion was never drawn in any run, and what the pictures showed was his ceiling */
+    /* THE ROOM'S LIGHT UNDER ITS EDGE: the room seen in the sliver under the cushion is his dark room at night (its brightest
+       12 to 18 of 255, run w25), so a soft cool glow is laid there as light (painted, no lamp: v9.4), in the hands' pass behind
+       the cushion, which hides all of it but the sliver under its edge; brightest where its edge is, fading down */
+    const f2CushLeak = (() => {
+      const c = document.createElement('canvas'); c.width = 4; c.height = 128; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 128);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.42, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, 4, 128);
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; owned.push(tx);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.12), new THREE.MeshBasicMaterial({ map: tx, color: 0x8a97ae, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      owned.push(m.geometry); mats.push(m.material); m.name = "the room's light under the cushion's edge (ending C)"; m.frustumCulled = false; m.visible = false; m.renderOrder = 2;
+      return m;
+    })();
     function f2CushionAt(k, t) {
       const A = F2.api; if (!A || !A.handsRoot) return;
-      if (k > 0.001 && f2Cushion.parent !== A.handsRoot) { A.handsRoot.add(f2Cushion); }
-      f2Cushion.visible = k > 0.001;
+      if (k > 0.001 && f2Cushion.parent !== A.handsRoot) { A.handsRoot.add(f2Cushion); A.handsRoot.add(f2CushLeak); }
+      f2Cushion.visible = k > 0.001; f2CushLeak.visible = f2Cushion.visible;
       if (!f2Cushion.visible) return;
       /* (it comes up from under the lens and settles over his eyes, slipping down off them as his sight opens) */
-      /* (drawn at last, at 9 cm up its lower edge stood at 79 % of a phone's picture, in the vignette's dark: no room under it,
-         run v19's phone at 14.2 s; 1.5 cm higher it stands at about 64 %, the room's sliver under it) */
-      /* (2 cm lower and its lower edge tipped 10 degrees about the lens's line, so the room shows only as a thin sliver under
-         it, thicker at the right: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at 14.2 s;
-         at 9.5 cm and 7 degrees, still the lowest sixth, run w25; at 7.5 cm none at all, all black, run w26) */
-      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.085, -0.17);
+      /* (its lower edge, the top face's near edge, stands only 7 cm before the lens, so each millimetre up or down moves it
+         about 1.8 % of a phone's picture: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at
+         14.2 s; at 9.5 cm and tipped 7 degrees about the lens's line, the lowest sixth, run w25; at 8.5 and 7.5 cm none at
+         all, runs w26, w27. At 9 cm and tipped 10 degrees: a thin sliver, thicker at the right) */
+      const rz = 0.18 + 0.02 * Math.sin(t * 0.7), dy = -0.32 * (1 - k);
+      f2Cushion.position.set(0.0, dy + 0.090, -0.17);
       f2Cushion.rotation.order = 'ZXY';
-      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.18 + 0.02 * Math.sin(t * 0.7));
+      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, rz);
       f2Cushion.scale.setScalar(0.62);
+      /* (the glow 0.3 m off, its brightest line where the cushion's edge stands, tipped with it) */
+      f2CushLeak.position.set(0.0, dy * 1.76 - 0.112, -0.3); f2CushLeak.rotation.set(0, 0, rz); f2CushLeak.material.opacity = 0.32 * k;
     }
     function worldOven(text) { if (F2.oven !== text) { F2.oven = text; WORLD.ovenClock(text); } }
     /* what is held in his hands in the barrier, and how (his phone, then the spool, then nothing: the lens looks out) */
