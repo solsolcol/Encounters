@@ -204,7 +204,9 @@
       m.traverse(q => { if (!q.isMesh || !q.material || !q.material.emissive) return;
         /* (the stand-in's red paint taken off here, at runtime, its file untouched: a plain faded indigo with its own shape) */
         if (F2CUSH === 'w5cushion') { q.material.map = null; q.material.color.setHex(0x4a5677); q.material.emissive.setHex(0x4a5677).multiplyScalar(0.14); }
-        else if (q.material.map) { q.material.emissiveMap = q.material.map; q.material.emissive.setScalar(0.14); }
+        /* (THINGS' cushion lit from its own map at half: at 0.14 its indigo came out a flat dark grey in his dark room, as if it
+           were the ceiling, run b23's desk at 14.2 s) */
+        else if (q.material.map) { q.material.emissiveMap = q.material.map; q.material.emissive.setScalar(0.5); }
         q.material.needsUpdate = true; });
       f2Cushion.add(m); F2M.cushion = m; });
 
