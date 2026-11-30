@@ -150,6 +150,44 @@
     function f1Head(P, fb, h) { if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, h != null ? g.y + h : (fb ? fb[1] : 1.55), g.z]; } return fb; }
     const f1Show = (P, on) => { if (!P) return; P.hidden = !on; if (P.ready) P.group.visible = on; };
     const f1Bone = (P, nm) => { if (!P || !P.bone) return null; const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
+    /* A HAND'S FINGERS CURLED (R17, 30 Nov). The library's curlFingers turns each finger about cross(the hand's finger line, its
+       palm's normal) laid on whatever the take wrote: measured at Marcus's knock (jointscan), his right fingers stood bent
+       BACKWARD 44 to 67 degrees with it either way (+1.3 on 27 Nov, -1.3 since), and on a body whose bones keep glTF's
+       mixamorig prefix (Grandmaster Pho standing) it finds no finger at all. So the films' hands are curled here: each finger
+       bone set ABSOLUTE to its own bind turn (the straight finger of the file) and a flexion of `th` (bone 3 at 0.7 of it),
+       about the finger's own flexion axis measured once from the bind (across the finger's line and the palm's normal), its
+       sign checked by the fingertip going to the palm's side; the bones found with or without the prefix; nothing gathers
+       frame on frame (set, never laid on). th 0 lays the straight bind finger; null leaves the take's fingers as they are */
+    const _fcQ = new THREE.Quaternion(), _fcV = new THREE.Vector3(), _fcW = new THREE.Vector3();
+    function f1Curl(P, sd, th) {
+      if (th == null || !P || !P.ready) return 0;
+      P.f1curl = P.f1curl || {};
+      let C = P.f1curl[sd];
+      if (!C) {
+        C = P.f1curl[sd] = [];
+        let sk = null; P.group.traverse(o => { if (!sk && o.isSkinnedMesh && o.skeleton) sk = o.skeleton; }); if (!sk) return 0;
+        const S0 = sd === 'L' ? 'Left' : 'Right', B = sk.bones;
+        const idx = (nm) => B.findIndex(b => new RegExp('^(mixamorig:?)?' + S0 + 'Hand' + nm + '$').test(b.name));
+        const bw = (i) => new THREE.Matrix4().copy(sk.boneInverses[i]).invert(), at = (i) => new THREE.Vector3().setFromMatrixPosition(bw(i));
+        const iI = idx('Index1'), iP = idx('Pinky1'), iM = idx('Middle1'), iH = idx('');
+        if ([iI, iP, iM, iH].some(i => i < 0)) return 0;
+        /* (the palm's side: in the bind his palms face the floor, so the normal across the knuckles and along the middle finger
+           is turned to point down) */
+        const n = new THREE.Vector3().crossVectors(at(iI).sub(at(iP)), at(iM).sub(at(iH))).normalize(); if (n.y > 0) n.negate();
+        for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) {
+          const ids = [1, 2, 3, 4].map(k => idx(f + k)); if (ids.slice(0, 3).some(i => i < 0)) continue;
+          const tip = at(ids[3] >= 0 ? ids[3] : ids[2]), d = tip.clone().sub(at(ids[0])).normalize();
+          const aw = new THREE.Vector3().crossVectors(d, n).normalize();
+          /* (+th must take the tip toward the palm's side: aw x (tip - joint) along n) */
+          if (_fcV.crossVectors(aw, tip.clone().sub(at(ids[0]))).dot(n) < 0) aw.negate();
+          for (let k = 0; k < 3; k++) { const i = ids[k], b = B[i], pi = B.indexOf(b.parent);
+            const m = pi >= 0 ? bw(pi).invert().multiply(bw(i)) : bw(i), q0 = new THREE.Quaternion(); m.decompose(_fcW, q0, new THREE.Vector3());
+            const qb = new THREE.Quaternion(); bw(i).decompose(_fcW, qb, new THREE.Vector3());
+            C.push({ b, q0, ax: aw.clone().applyQuaternion(qb.invert()).normalize(), w: k === 2 ? 0.7 : 1 }); } }
+      }
+      for (const F of C) F.b.quaternion.copy(F.q0).multiply(_fcQ.setFromAxisAngle(F.ax, th * F.w));
+      return C.length;
+    }
     const _f1S = new THREE.Vector3();
     function f1Palm(P, sd, out) { const hb = f1Bone(P, sd + 'Hand'), kb = f1Bone(P, sd + 'HandMiddle1'); if (!hb) return null; hb.getWorldPosition(out); if (kb) out.lerp(kb.getWorldPosition(_f1S), 0.5); return out; }
     /* THE PALM'S MIDDLE BY THE HAND'S OWN MEASURE (armsOf: the fingers' line and the palm's facing from the bind pose, a
@@ -761,13 +799,11 @@
                so he stands 0.4 m back from the leaf, the fist's front (0.055 m past the palm's middle) at the door) */
             const f = [0.94, 0.34, 0], d = [FRONT.x0 - 0.125 - back, 1.42, -2.1];
             handTo(P, 'R', [d[0] - 0.055 * f[0], d[1] - 0.055 * f[1], d[2]], f, [0, -0.35, -1], kk, { out: 0.25, down: 0.35, off: 0 });
-            /* (measured 27 Nov, jointscan's ranges: curled by +1.3 his right hand's fingers bent BACKWARD 58 to 69 degrees: the
-               knock's palm is laid facing his midline and his right hand's measured facing turns the curl the other way: so
-               it is turned by the negative, and measured again) */
-            curlFingers(P, 'R', -1.3 * kk); }
-          /* (R17, jointscan 30 Nov: outside the knock his take holds his right fingers bent BACKWARD 27 to 44 degrees: a gentle
-             curl laid on them) */
-          if (kk < 0.6) curlFingers(P, 'R', -0.45 * (1 - kk / 0.6));
+          }
+          /* (his fingers: the knock a loose fist, else a resting curl, both hands, set from the file's straight fingers (f1Curl).
+             Measured: the library's curl, laid on his take, left his right fingers bent BACKWARD 44 to 67 degrees whichever way
+             it turned (jointscan, 30 Nov; 58 to 69 on 27 Nov), and his take alone held them back 27 to 44, his left spread) */
+          f1Curl(P, 'R', 0.35 + 0.85 * kk); f1Curl(P, 'L', 0.35);
           f1Gaze(P, t, [[T.land, [-2.8, 1.5, -2.1]], [T.gr1 - 0.3, () => f1Head(cast.grace, [-2.28, 1.5, -2.3], 1.5), 0.5], [T.ph2, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 0.7]], 0.8, 0.8, 0.0);
         }
         return;
@@ -1045,7 +1081,7 @@
       const toBag = f1Env(t, T.bag - 0.4, T.pull + 0.4, 0.7, 0.4), hold = f1Env(t, T.pull + 2.4, T.give + 0.5, 0.6, 0.4);
       f1Lean(P, 0.8 * hold * up);
       if (toBag > 0.001) handTo(P, 'L', [HER.bag.x - 0.02, HER.bag.y + 0.12, HER.bag.z + 0.04], [0.2, -0.6, 0.3], [0, 0, 1], toBag, { out: 0.2, down: 0.3 });
-      if (hold > 0.001) { const M = KEEPG1.meet; handTo(P, 'L', [M[0] + 0.01, M[1] + 0.02, M[2] - 0.03], [0.05, -0.15, 1], [0, -1, 0], hold, { out: 0.18, down: 0.28 }); curlFingers(P, 'L', 0.55 * hold * (1 - smo(c01((t - T.give) / 0.4)))); }
+      if (hold > 0.001) { const M = KEEPG1.meet; handTo(P, 'L', [M[0] + 0.01, M[1] + 0.02, M[2] - 0.03], [0.05, -0.15, 1], [0, -1, 0], hold, { out: 0.18, down: 0.28 }); f1Curl(P, 'L', 0.55 * hold * (1 - smo(c01((t - T.give) / 0.4)))); }
       f1Gaze(P, t, [[0, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95)], [T.bag - 0.2, [HER.bag.x, HER.bag.y, HER.bag.z], 0.7], [T.pull + 0.4, [KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2] - 0.05], 0.8], [T.give + 0.6, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.9]], 0.85, 0.8, 0.02);
     }
     function keepMarcus1(t, T) {
