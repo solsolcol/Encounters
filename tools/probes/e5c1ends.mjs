@@ -203,7 +203,8 @@ for (const k of ENDS) {
             const CA = (0, eval)('(' + CAsrc + ')'), save = window.__enc, F = E.stage.films.ends2;
             /* (his arms and each thing in his hands named as a thing of its own: else the whole hands' rig is one object) */
             if (F.vmParts) F.vmParts(true);
-            window.__enc = Object.assign(Object.create(save), { scene: vm });
+            /* (`scene` is a getter on the page's handle: an own property laid over it, never an assignment) */
+            const prox = Object.create(save); Object.defineProperty(prox, 'scene', { value: vm, enumerable: true }); window.__enc = prox;
             try { return CA([0.02, 1.5, -1, 0, 0]); } catch (e) { return { err: String(e).slice(0, 200) }; } finally { window.__enc = save; if (F.vmParts) F.vmParts(false); }
           }, CA2.toString()).catch(e => ({ err: String(e).slice(0, 200) }));
           const shot = await p.evaluate(() => window.__enc.stage.films.ends2.state().shot);
