@@ -85,6 +85,7 @@ coplanar, in the room phase (phone, run c1):
 | t1 | lensclip VIEW=both STEP=1 CHECK=1 | the cord's first 6 s, both shapes | the proofs of §2 PASS; 14 moments, no hit |
 | t2 | lensclip VIEW=phone STEP=0.5 | the whole cord (59.4 s) and the room phase | 119 moments, no hit; the room's yaw FOUND held at -1.35..1.05 (PLAY.md's -0.15 ± 1.2, read back from the chapter's own frame), pitch -1.05..0.55, 65 looks, no hit |
 | c1 | coplanar VIEW=phone CHECK=1 | the room phase | the proofs of §2 PASS; 196 meshes, 62 pairs before the FIGHTS reading was added (read again in c2) |
+| t3 | lensclip VIEW=phone STEP=0.5 WALK | the cord again (the clearance: a surface within 0.4 m of the lens at 29 of 119 moments, the nearest 0.50 m, Grandmaster Pho's face and hands at 52 s) and his flat standing (`night:u`: the yaw free, 120 looks, no hit; then WALK, 3,514 reachable cells of 0.1 m flooded by the engine's collision, 662 edge stands pressed to their blockers, 15 looks each) | ONE object hit, at 12 stands along x 304.3..305.3, z 1.51..1.54 (147 looks, every pitch): his BEDROOM DOOR's open leaf (WORLD.md `bedDoor`, x 304.4, hinge z 1.65, open in play), its surface 2 mm from the eye at the worst (`cut` 0.078 of the 0.08 near plane), so the leaf is sliced open as he walks along it: below, PLAY 0 |
 | c2 | coplanar VIEW=both STEP=2 | the whole cord, both shapes | 60 moments, 40 pairs: 5 FIGHT from the lens, the rest away, order or safe (below); 18.6 s a moment with 8 posed bodies, hence BODYSTEP |
 
 ## 4 · Findings, by owner (leads: each to be photographed at its place and read against the design before anything moves)
@@ -94,7 +95,15 @@ seen flicker; the owner photographs it at its place (two frames with the lens mo
 changed pattern) and reads it against the design before anything moves. A box is the pair's overlaps together (x, y, z
 from, x, y, z to).
 
-PLAY (the places, b_world.js):
+PLAY (the places, b_world.js), FROM lensclip:
+0. HIS BEDROOM DOOR, OPEN IN PLAY, AGAINST HIS EYE (run t3, `night:u`, WALK): standing at x 304.3..305.3, z 1.51..1.54 (the
+   passage's end into his bedroom, along the open leaf), every look at every pitch meets the leaf (col eae4d9, a baked
+   model) inside the near region: `cut` up to 0.078 m, its surface 2 mm from the eye, `past` up to 0.078 (the leaf
+   between the eye and the near plane: the lens sees through it). The collision lets the eye reach the leaf: its blocker
+   stands at the leaf's face or short of it, or the leaf swings past its blocker (open, the leaf lies along z ~1.55). Fix
+   is PLAY's: the open leaf's blocker grown to hold the eye about 0.15 m off it (the near plane's corner reaches 0.135 m
+   on a desk's shape), or the leaf opened further against the wall. Picture: run t4 (below).
+FROM coplanar:
 1. HER FRONT WALL'S SILL: the wall's white (`her front wall`, col ffffff) and the window frame's wood (col 5a3a26) in one
    plane at y 0.42, x 2.75..2.77, z -2.2..2.2 (0.064 m², gap 0): the top of the sill by his left as he kneels (2.4 m from
    the cord's lens). FIGHTS at every moment of the cord.

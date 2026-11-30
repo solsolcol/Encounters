@@ -22,6 +22,8 @@
        [FILMS=open,keepsake@room:w,l,p,g,h,k,v!,cord@breaking,home@breaking,end:A] [ASK=ask]
        [PHASES=room,breaking,night,night:u,ask] [PITCH='room=-1.05..0.55;breaking=-1.05..0.55;night=-0.9..0.6']
        [WALK=night:u] [PICS='end:A@12.5,40;play:room@0.55,-0.5'] [DPR=1] [SETTLE=1200] [OUT=dir] node tools/probes/lensclip.mjs
+   USAGE (one browser, through the slot): ENC_DIST=<snap> CHROMIUM_PATH=/opt/pw-browsers/chromium CH=e5c1 VIEW=both FILMS=cord@breaking
+     OUT=<dir> sh tools/bslot.sh node tools/probes/lensclip.mjs   (masters/v29.0/CLIP.md has every line for episode 5 chapter 1)
    A film job: `open` (Start pressed), `end:X` (the decision's bookmark ASK applied and option X pressed as a finger or a
    click presses it), `<key>@<phase>` (the phase applied, the black let down, then kit.film(key)), `<key>@<phase>!` (the
    phase hands to the film itself). VIEW=both measures every film moment twice from one phone page: at a phone's shape and

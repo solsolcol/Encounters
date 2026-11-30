@@ -18,7 +18,9 @@
    Prints each pair with both names, the overlap's area (m²), where (its box) and its normal; writes JSON.
 
      ENC_DIST=<snap> CHROMIUM_PATH=... CH=e5c1 [VIEW=phone|desktop|both] [STEP=0.25] [R=14] [VOX=0.25] [ANG=1] [DIST=0.002]
-       [MINAREA=1e-5] [FILMS=...] [PHASES=...] [ASK=ask] [OUT=dir] node tools/probes/coplanar.mjs
+       [MINAREA=1e-5] [BODYMIN=4e-4] [BODYSTEP=2] [FILMS=...] [PHASES=...] [ASK=ask] [OUT=dir] node tools/probes/coplanar.mjs
+   USAGE (one browser, through the slot): ENC_DIST=<snap> CHROMIUM_PATH=/opt/pw-browsers/chromium CH=e5c1 PHASES=room
+     OUT=<dir> sh tools/bslot.sh node tools/probes/coplanar.mjs   (masters/v29.0/CLIP.md has every line for episode 5 chapter 1)
    FILMS and PHASES as lensclip.mjs takes them (a film's moments; a phase measured as play stands there). The shape (VIEW)
    changes only what the films' lens frames, so a film's pairs are read at both shapes when VIEW=both.
    CHECK=1 (the proof, never on the real chapter): on throwaway quads laid into the page's world and taken away again: one
