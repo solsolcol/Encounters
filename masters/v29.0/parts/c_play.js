@@ -585,7 +585,10 @@
       for (const [S0, side] of [['Left', 1], ['Right', -1]]) { const ar = bone(S0 + 'Arm'), fa = bone(S0 + 'ForeArm'), hd = bone(S0 + 'Hand'), m1 = bone(S0 + 'HandMiddle1'), i1 = bone(S0 + 'HandIndex1'), k1 = bone(S0 + 'HandPinky1'); if (!ar || !fa || !hd || !m1) continue;
         const wr = W(hd), el = W(fa), e = wr.clone().sub(el).normalize(), f = W(m1).sub(wr).normalize(), ac = W(i1).sub(W(k1)); ac.addScaledVector(f, -ac.dot(f)).normalize();
         const n = new THREE.Vector3().crossVectors(f, ac).multiplyScalar(side).normalize(), ne = n.clone().addScaledVector(e, -n.dot(e)).normalize(), re = ac.clone().addScaledVector(e, -ac.dot(e)).normalize();
-        out[S0[0]] = { elbowRoll: rollOf(ar, fa, hd.position.clone()), wristRoll: rollOf(fa, hd, m1.position.clone()), palmUp: +n.y.toFixed(2),
+        const sh = W(ar), u = el.clone().sub(sh).normalize(), phi = Math.acos(Math.max(-1, Math.min(1, u.dot(e)))) * D;
+        let turn = null; if (phi > 25) { const h = new THREE.Vector3().crossVectors(u, e).normalize(), med = h.clone().multiplyScalar(side), dn = u.clone().addScaledVector(e, -u.dot(e)).normalize();
+          turn = +(Math.atan2(ne.dot(dn), ne.dot(med)) * D).toFixed(1); }
+        out[S0[0]] = { forearmTurn: turn, elbowRoll: rollOf(ar, fa, hd.position.clone()), wristRoll: rollOf(fa, hd, m1.position.clone()), palmUp: +n.y.toFixed(2),
           wristFlex: +(Math.atan2(f.dot(ne), f.dot(e)) * D).toFixed(1), wristDev: +(Math.atan2(f.dot(re), f.dot(e)) * D).toFixed(1) }; }
       return out;
     }

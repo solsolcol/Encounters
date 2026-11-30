@@ -84,8 +84,12 @@
        within 12 degrees sideways and 7 bent). Her rig's bind holds the palms FORWARD (measured from its file), so a hand laid
        palm down needs the forearm turned about 180 degrees (measured: elbow and wrist -99 each after sharing), past what a
        forearm with no twist bone carries; held on their edges, the palms toward each other as in a real woman's clasped hands
-       (the photographs), about 100, shared: elbows -50 and -25, wrists the same. The curl and the thumb as below) */
-    const GRACE_CROSS = { at: 0.33, L: { dx: 0.03, dz: 0.015, yaw: -0.6, pole: [1, -0.6, -0.4], tilt: 1.65 }, R: { dx: 0, dz: -0.005, yaw: 0.54, pole: [-1, -0.6, -0.4], tilt: 1.3 }, over: 0.03 };
+       (the photographs), searched over 324 lays by jointscan's own measures (armRead, with its forearm's turn from thumb-up):
+       forearms turned 24 and 45 from thumb-up, rolls 30 and 32 shared, wrists within 12 sideways and 6 bent) */
+    const GRACE_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.8 }, R: { dx: 0, dz: -0.005, yaw: 0.72, pole: [-1, -0.6, -0.4], tilt: 1.5 }, over: 0.03 };
+    /* (Marcus's, searched the same way on his own body (the coordinator's check, 30 Nov): forearms turned 45 and 30 from thumb-up,
+       rolls 35 and 41 shared, wrists within 13 sideways and 26 bent) */
+    const MARCUS_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.5 }, R: { dx: 0, dz: -0.005, yaw: 0.72, pole: [-1, -0.6, -0.4], tilt: 1.2 }, over: 0.03 };
     /* (two hands clasped loosely in a seated lap, `C` as GRACE_CROSS: laid by crossHands on the lap's heights, the right on
        the left, each turned `tilt` on its edge, drawn only in the take `only`) */
     function claspHands(P, C, only) {
@@ -184,7 +188,7 @@
        down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about
        90, shared between the elbow and the wrist (c_play.js rollSplit). Chair_Sit_Idle_M's own hands went into his inner
        thighs, and laid flat on his thighs on their edges they stood as claws (both photographed 30 Nov); laid only in that take) */
-    whenReady(cast.marcus, (P) => claspHands(P, GRACE_CROSS, /^Chair_Sit_Idle_M$/));
+    whenReady(cast.marcus, (P) => claspHands(P, MARCUS_CROSS, /^Chair_Sit_Idle_M$/));
 
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
