@@ -205,8 +205,8 @@
            blurry navy surface with a white streak, a texture blown far past its pixels"): near-dark, its picture taken off
            (no map, so nothing of it is sampled past its pixels; its file untouched), a deep indigo-black that the hands' pass's
            light shades only where its edge curves away; what is seen is its edge against a thin sliver of the room's light
-           (f2CushionAt). Lit from its own map at half (dccfc8c) its indigo and its cream piping filled the picture, magnified
-           some forty times */
+           (f2CushionAt). Lit from its own map at half (dccfc8c) its indigo and its cream piping filled the picture, its sheet
+           (910 texels a metre in its file, 1,630 as drawn at 0.56) laid 8 to 15 pixels a texel at 7 to 13 cm from the lens */
         q.material.map = null; q.material.emissiveMap = null; q.material.color.setHex(0x15171f); q.material.emissive.setHex(0x000000);
         q.material.roughness = 1; q.material.metalness = 0;
         q.material.needsUpdate = true; });
@@ -1623,13 +1623,13 @@
     /* THE INSERT'S OWN LENS, once his teacher's hands are drawn back from the wrist (the reach above still goes to tieWant,
        where no wrist is drawn): sitting up, 12 cm in from where he sits, his eyes down to his left on his table, 28 degrees
        down and 42 to the left, on the breakfast his teacher brought (the paper bag and the two cups: their own sheets hold
-       up close, the bag's about 3,900 texels a metre); his wrist at the picture's foot over the table's top between him and
+       up close, the bag's 3,800 texels a metre, the set's 2,400); his wrist at the picture's foot over the table's top between him and
        them. His teacher stands 29.6 degrees and more to the right of the look, past a desk's 27.5, his hands 31.9. On that
        lens (s = tan 18 / tan 26 = 0.67) his wrist, drawn 0.47 m off in the hands' pass (pushed 12 cm further off:
        `insArm`), stands as a wrist 0.70 m off, 3 cm over the table (the table's top along its line is 0.75 m off). At 20
        degrees from his leaning eye, the wrist stood against his teacher's chest and filled a third of the picture, h20's
-       insert at 140.9 s; looking straight down at the table, run w25, the table's own sheet (316 texels a metre) was drawn
-       some 14 pixels a texel, smeared, its charts' seams light streaks) */
+       insert at 140.9 s; looking straight down at the table, run w25, the table's own top (323 texels a metre) was drawn
+       some 13 pixels a texel, smeared, its charts' seams light streaks) */
     F2DW.insEye = [HIS.chair1.x, 1.17, HIS.chair1.z - 0.12];
     /* (aimed 5 degrees lower than the breakfast's middle, so his wrist stands over the table before its bowl: aimed at its
        middle, his forearm lay over the bowl's near rim, as if his hand went into it, run w26's phone at 140.9 s) */

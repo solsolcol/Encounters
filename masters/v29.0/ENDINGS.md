@@ -265,6 +265,35 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     cloth with a cream stripe, soft at that nearness, a sliver of the room and the top of his glass under it (C 14.2;
     nothing rests on it in these films: it is held before his eyes, so its 2 mm lower height moves nothing); the bag no
     longer crosses his palms (no pair at the door or coming in: 104.6, 110.8).
+  - THE COORDINATOR'S FIVE (30 Nov), RUNS w25 TO w28 (a phone and a desk, the fresh snapshot with THINGS-3's paper bag made
+    again at Meshy, 408fe71; every picture opened at its own size). (1) THE WINDING'S FLOOR THREAD: its dashes were the tube
+    itself, squashed to a fin by the mesh's scale about the point where it rises (the scale took its round section with it,
+    s wide and full height), whose two faces read lit and dark by turns along the loop; and the thread's underside went 0.3
+    mm under the floor where its height dipped, its painted shadow straddling the floor's plane (-0.6 to +1.0 mm). Now its
+    rings are drawn in about that point with their round section kept, its underside 1.8 mm over the tiles and its shadow 1.0
+    to 1.4 mm, and that point is the loop's own (6 mm out from the old one at r, which left a gap where the thread rose). The
+    KINK was the rise's climb straight up before his knees and its turn in to his hands; he now sits 0.62 m behind that
+    point and the thread runs to his hands in one straight taut line. The shot, from his student kneeling at the loop's far
+    side (his hands measured before it was built: their lowest at 0.88 of a phone's half height and 1.07 of a desk's, over
+    the letterbox's 0.78): the loop one clean line all round, drawn in toward his crossed knees under his robe at the
+    picture's top until only its end is left, the thread rising straight out of it; no hand (w25 phone 111.3, 112.6, 113.6,
+    115.9). clipscan at 111.5, 113.6, 115.5: the rising thread meets his body only at his hands at the spool, 0.53 to 0.57 m
+    up (36 to 43 crossings: wound onto the spool between his hands, above the picture), the spool on his right palm (196 to
+    265: resting there); nothing at his knees. (2) THE DOOR AND COMING IN: his face and chest from the door's first frame, a
+    slow push in as he speaks, the bag's rolled top at the picture's foot and his palms under it (w25 phone 104.3, 106.5,
+    108.6); coming in, his head and chest in profile, the bag and his hands under the picture (110.5, 111.0); the new bag
+    crosses nothing (no clip pair at 104.6 or 110.8). (3) THE TIE'S INSERT: looked straight down at, the table's own sheet
+    (`w51dintable`, its top 323 texels a metre, measured on its file with its nodes' scale) was drawn some 13 pixels a
+    texel, smeared, the seams of
+    its charts light streaks (w25 140.9: a finding for THINGS); turned to the breakfast on the table (the paper bag's sheet
+    3,800 texels a metre, the breakfast set's 2,400: under 1.2 pixels a texel there), his wrist over the table before its bowl,
+    the thread two thin turns with a small knot and two short cut ends (w26, w27 phone 140.9). (4) C's TAP: the strip of
+    pills held before him at his drawer through the water's sound and down as it stops (w26 6.6, 7.4; w27 8.1). (5) THE
+    CUSHION: near-dark (its sheet gone, 1,630 texels a metre as drawn, which lay 8 to 15 pixels a texel at 7 to 13 cm
+    from the lens: nothing of it is sampled now), a thin sliver of the room under its
+    edge; its edge stands only 7 cm before the lens, so each millimetre moves it about 1.8 % of a phone's picture (at 9.5 cm
+    up the lowest sixth was room, at 8.5 and 7.5 cm none: w25, w26, w27), and the room there is his dark room at night (its
+    brightest 12 to 18 of 255), so a soft cool glow is painted behind the cushion in the sliver (w28).
   - THE LENS INSIDE A SOLID (R15 kind 6; CLIP's tools/probes/lensclip.mjs, run l22 on a snapshot built with these films: each
     ending every second on a phone's shape and a desk's, 1,290 moments, no page error): the lens never cuts a surface and is
     never inside a solid. Its only spans are the lens inside the gold dome during the chant (A 48 to 80 s, B 71 to 102, C 64
@@ -283,16 +312,17 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
    cross-legged (chapters 3 to 5, her table here): so he sits to it (3).
 2. HIS OWN LEGS IN THE CIRCLE are framed out, not drawn: the game has no take of his body sitting cross-legged, and a take
    retargeted from another body is a new motion that must pass the body rules before it is shown (4).
-3. THE BREAKFAST HE BRINGS (the plan's 9.9, 6 to 14 s) is THINGS-3's `w51paperbag` since db7c98b: carried before him in both
-   open hands, palms up under its foot (8, row 21); his cloth bag is no longer hung on him at dawn (8, row 16). At the table
-   it is the breakfast laid out (`w51breakfast`, its own bag among it).
+3. THE BREAKFAST HE BRINGS (the plan's 9.9, 6 to 14 s) is THINGS-3's `w51paperbag` since db7c98b (made again at Meshy,
+   408fe71: 0.16 x 0.12 x 0.234): carried before him in both open hands, palms up under its foot, which the door's and the
+   walk-in's pictures keep under their foot (8, row 21); his cloth bag is no longer hung on him at dawn (8, row 16). At the
+   table it is the breakfast laid out (`w51breakfast`, its own bag among it), and the tie's insert looks over it (8, row 15).
 4. M8 begins 3.0 to 6.1 s into the dawn, not at its first second, so its last chord falls under his thought (3).
 5. THE WINDING is 5 s and the spool is set on the table off the picture (the plan's 14 to 24 s gives it 10 s with the
    setting down): the dawn already runs 48 to 51 s on its measured lines.
 6. THE BURN'S FLASH in D (0.45 s) is a soft round light at the band's middle (6 (d)), read on a phone and a desk (8).
 7. HIS TEACHER'S LEFT HAND at the tie (his standing file, `p5pho`, carries finger bones in the right hand only): no longer
    drawn; the tie is his face, and then the knotted thread's insert with his hands drawn back (8, R17).
-8. IN C THE TAP'S WATER and his hand: no hand now; the water runs into his sink (8, R17).
+8. IN C THE TAP is heard, not drawn: the strip of pills before him at his drawer while the water runs (8, row 8).
 9. Findings for other pieces, left as they are: PLAY's PHONEHELD shows the phone's back to the lens at the decision (4);
    FILMS-1's clasp in its films was at the engine's default height, -0.235, which shows the thumbs (since its R17 pass,
    bd46bd6, it is not drawn at all: heard only; B's here likewise since 30 Nov); THINGS: the altar cabinet's top right edge, ragged where the lens passes it in the barrier
@@ -304,7 +334,10 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
    FILMS-1's films call it too (c_yfilm.js, her table and the gift); WORLD's two picture frames on the wall by the passage
    stand into the wall (clipscan, 428 and 422 crossings at x 303.3 to 304.2, 1.45 to 1.8 m up), and the clothes rack on his
    balcony through the plant beside it (244); his oven's clock reads the world's own 11:52 through the play at three in the
-   morning (b_world.js sets it once; nothing in the play sets it again: the endings now set it to their own time, 4).
+   morning (b_world.js sets it once; nothing in the play sets it again: the endings now set it to their own time, 4); THINGS:
+   the dining table's top (`w51dintable`, 323 texels a metre on a 1024 sheet) smears when a phone sees it within a metre,
+   and the seams of its sheet's charts show there as light streaks (run w25's insert at A 140.9, before it was turned to
+   the breakfast): no film of mine comes that close to it now.
 
 ## 8 · Every hand on screen, and its verdict (R17)
 
@@ -328,20 +361,20 @@ at 1280 x 800 at two; /home/user/f2/h20, not committed), read one at a time at f
 | 5 | C: his hand down to the drawer | his | CUT | no hand; the drawer is heard | C 5.2 |
 | 6 | C: the strip of pills | his | FLOAT | it comes up before him with its tablets to him and goes down again (held, it lay under the palm, then behind the knuckles, then hung under the fist: runs 7, 9, p11, t16) | C 5.2 |
 | 7 | C: a pill to his mouth; water to his mouth | his | CUT | no hand (the library's `mouth` carried both hands up through the picture, fingers large across it: run v19 8.1) | — |
-| 8 | C: his hand under the tap | his | TURN | the water runs into the sink, no hand; the shot looks into the sink as first built (the turn and lift solved to stand the water over his knuckles are gone with the hand) | C 6.9 |
-| 9 | C: the cushion over his eyes | his | FLOAT | the cushion close before his eyes, his arms hidden (as since 61284ef) | C 14.2 |
+| 8 | C: his hand under the tap | his | CUT, heard (30 Nov, the coordinator; TURN before) | no tap shot: he stays at his drawer, the strip of pills floating before him while the tap's water runs off the picture (`u51tap`), and it goes down as he takes them as the water stops; the water's stream (a grey tube under a tap of two bars, h20's phone at 6.9 s) is never drawn. A look down at his oven's clock in its place (run w25) showed its digits half under the counter's lip | w26 C 6.6, 7.4; w27 C 8.1 |
+| 9 | C: the cushion over his eyes | his | FLOAT | the cushion close before his eyes, his arms hidden (as since 61284ef); since 30 Nov near-dark (its picture taken off: its sheet, 1,630 texels a metre as drawn, lay 8 to 15 pixels a texel at 7 to 13 cm from the lens, a smeared navy with a white streak, run v24's phone), its lower edge tipped, a thin sliver of the room's light under it, thicker at the right (a soft cool glow painted behind the cushion: the room there is dark at night) | w25 C 14.2, 15.6; w28 C 14.2 |
 | 10 | D: his left hand on the door as he slides it, the band of red light binding its wrist, pulled | his | TURN | the wrist at the picture's foot, the band's middle at 70 % of the half-height under the middle (`f2WristLow`), the fingers that hang below it in the library's place under the letterbox | D 11.4, 12.5 |
 | 11 | the barrier: the phone as he goes to his bag | his | FLOAT | it goes down out of his sight | A 27.2 |
 | 12 | the barrier: his hand into the bag, the spool | his | FLOAT | no hand into the bag; the spool comes up out of it into his sight and goes down with him | A 35.2 |
 | 13 | CLOSE THE CIRCLE: the spool in either hand, low, as the thread is laid | his | FLOAT | the spool low at his right as the thread goes round to his right, at his left as it comes round | (drawn by the same float as 12; photographed there) |
 | 14 | D, the barrier: his left wrist held up, the band burnt off by the gold, the mark it leaves | his | TURN | as 10 | D 90.5, 91.3, 92.5 |
-| 15 | the dawn: his left wrist held out for the tie | his | TURN | only in the insert after the knots, the white thread knotted round it twice, the fingers under the letterbox (`f2WristLow`, 62 %) | A 140.9 |
-| 16 | the dawn: his teacher at the door, talking, his cloth bag at his hip | Pho's | TURN | a cut in to his chest and face as he speaks, his hands under the picture; the cloth bag no longer hung on him at dawn (wherever it hung it went through his forearm or his side: clipscan 1,092 crossings at the door, 1,639 at FILMS-1's place) | A 104.46, 105.96 |
-| 17 | the dawn: he walks in past him | Pho's | TURN | his chest and head followed (the lens 50 degrees on a phone, 42 on a desk), his swinging hands at or under the picture's foot | A 110.8 |
-| 18 | the dawn: he winds the thread onto the spool | Pho's | TURN (first KEEP) | low and close on the thread where it leaves the floor and rises into his lap (seated now at the circle's side toward the kitchen's end: at its front his back went into the glass wall's frame, R15), the loop drawn in across the floor, his hands above the picture. Kept at first (the winding is the moment; jointscan none flagged at 113.6, his seated body has no finger bones), but photographed whole his right hand under the spool fanned its fingers down like a claw (h20's phone at 113.6 s, the hand his scan made) | A 113.6 (desk: the turn; the phone's 113.6 is the kept one it replaced) |
+| 15 | the dawn: his left wrist held out for the tie | his | TURN | only in the insert after the knots, the fingers under the letterbox (`f2WristLow`, 62 %); since 30 Nov his wrist over his table before the breakfast his teacher brought (no longer against his teacher's chest), his arm drawn 12 cm further off in the hands' pass, the white thread two thin turns (1.1 mm, 3.2 mm apart) with a small knot and two short cut ends (at 2.4 mm and 14 mm ends they read as a white cord with an X, h20) | w25, w26, w27 A 140.9 |
+| 16 | the dawn: his teacher at the door, talking, his cloth bag at his hip | Pho's | TURN | his chest and face from the door's first frame and a slow push in to his face as he speaks (no cut: the same eye, the same man), his hands under the picture; the cloth bag no longer hung on him at dawn (wherever it hung it went through his forearm or his side: clipscan 1,092 crossings at the door, 1,639 at FILMS-1's place) | w25 A 104.3, 106.5, 108.6 |
+| 17 | the dawn: he walks in past him | Pho's | TURN | his head and chest followed (the lens 34 degrees on a phone, 30 on a desk, since 30 Nov: at 50 and 42 his hand under the bag showed at the picture's edge, b23's phone at 110.8), the bag and his hands under the picture's foot | w25 A 110.5, 111.0 |
+| 18 | the dawn: he winds the thread onto the spool | Pho's | TURN, no hand drawn (first KEEP) | since 30 Nov from his student kneeling at the loop's far side: the loop on the floor drawn in toward his crossed knees under his robe at the picture's top until only its end is left, the thread rising out of it straight and taut out of the picture; his hands (the spool held at his chest) above it. He sits at the circle's side toward the kitchen's end (at its front his back went into the glass wall's frame, R15), 0.62 m behind where the thread leaves the floor. Kept at first (jointscan none flagged at 113.6, his seated body has no finger bones), but photographed whole his right hand under the spool fanned its fingers down like a claw (h20's phone at 113.6 s, the hand his scan made); then low and close on the thread's rise, which read as a line on a pale floor, abstract (the coordinator, of b23's 113.6) | w25 A 111.3, 112.6, 113.6, 115.9 |
 | 19 | the dawn: at the table, talking with his hands open | Pho's | TURN | the table's width while he listens, then a cut in to his face as he begins to talk (`dawn:talk`), his hands under the picture | A 117.6, 122.0 |
 | 20 | the dawn: his hands tying the thread round the wrist | Pho's | CUT AWAY | his face as he ties it, his eyes down to the wrist, his hands under the picture (his left hand has no finger bones and lay straight along the wrist); his hands drawn back before the insert of the knotted thread | A 137.4, 140.9; his face again 143.6 |
-| 21 | the dawn: the breakfast he brings, at the door and coming in | Pho's | KEEP | the paper bag (`w51paperbag`) in both open hands, palms up under its foot, held out a little as he says "Eat first" (FILMS-1's trayGrip: no finger is bent; his right middle fingertip is carried by his standing rig's old end site, RightHandEnd, a child of the hand, 86 of its points by tools/probes/fingerskin.mjs, so any curl of that hand leaves it straight; his left hand has no finger bones) | run b23: A 104.3, 104.9, 106.5, 110.8, 112.4 (phone), the same on a desk, jointscan and every clip at 104.6, 106.5, 110.8 |
+| 21 | the dawn: the breakfast he brings, at the door and coming in | Pho's | TURN (30 Nov, the coordinator: a real photograph to hold his palms against, or the turn; KEEP before) | the paper bag (`w51paperbag`, made again at Meshy, 408fe71) in both open hands, palms up under its foot (FILMS-1's trayGrip: no finger is bent), and the picture framed so its rolled top rides the picture's foot and his palms are under it, at the door and coming in (16, 17). Kept before: b23's phone at 104.3 drew his palms under it, his left curled; the turn closes it without a judgement of a hand. His right middle fingertip is carried by his standing rig's old end site, RightHandEnd, a child of the hand (86 of its points by tools/probes/fingerskin.mjs), so any curl of that hand leaves it straight; his left hand has no finger bones | w25 A 104.3, 106.5, 108.6, 110.5 (no clip pair with the bag at 104.6 or 110.8) |
 
 READ ON A PHONE (h20, every picture at its full size): the phone floats before him readable, "Calling..." (A 0.6); the
 spool floats up out of his bag (A 35.2); the strip of pills floats before him, its ten tablets and the one pushed through
