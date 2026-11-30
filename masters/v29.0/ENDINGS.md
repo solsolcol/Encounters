@@ -234,6 +234,23 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     which THINGS' own cushion replaces), its lower edge in the vignette's dark, so it is lifted 1.5 cm for the room's
     sliver; as he brings his hands to his mouth after the tap (8.1 s) the library's `mouth` pose carries both hands up
     through the lower picture, the fingers large across it for 0.3 s (the pose's own way up, read and left).
+  - R15'S SWEEP, RUN c21 (30 Nov, after R17's hands: every 2 s of each ending's own part, of the barrier and of the dawn in
+    A, and at every touch; clipscan within 4 m of the lens, limbclip.js on his teacher standing and seated, jointscan and
+    feetscan at the dawn's moments; 153 moments, no page error). What it found in MY films, and what was done: at the
+    winding his teacher's back stood 2 to 10 cm into the glass wall's frame (958 crossings, 112 to 116 s) and the spool's
+    foot in his robe over his lap (200): he now sits at the circle's side toward the kitchen's end (nothing within 0.8 m of
+    the seat, on the place's solids), the spool 4 cm higher (7d9b315). Read and left: his robe on and behind his chair's
+    seat at the table (4,973 crossings, unseen behind him) and his forearms on the table's edge (322, under 2 cm); his limbs
+    "in a solid" as he walks in at 110 s (head, left thigh and shin, right forearm and hand, 7 to 12 cm): the solid is the
+    SHUT door's collision column (blocker 53, x 295.66 to 296.74), which the film draws open, so a false lead; the opened
+    door's foot on the threshold strip (13 crossings, 104 to 110.8 s). jointscan: none flagged at any moment (the door,
+    walking in, the winding, the table, the talk, the tie's face). Everything else it lists is the place's own and stands in
+    every moment the lens is near it (WORLD's and THINGS': his front door in its wall, 505; a neighbour's door, 503; the
+    clothes rack through the plant beside it, 244, and the plant through the balcony's wall, 85; wall pieces meeting, 61 to
+    229): findings for WORLD, as in 9. The hands' own scene (his arms and what floats before him) read "nothing measured"
+    at every moment: it is not standing between drawn frames when the probe reads it, so that measure answered nothing; the
+    hands' contacts there are by design (the rings laid on his skin, the palms together in the prayer) and were read in the
+    full-size pictures (8). Run b23 measures the breakfast bag and the winding's new seat.
   - jointscan at the door, the winding, the table and the tie (run 8): no joint flagged. clipscan (run 8): his teacher's robe
     with his own chair, 4,209 crossings at the table (his robe over the seat and against the chair's back: read from his
     side, a sitter's cloth on and behind his seat, which no shot sees: left); with the table's far edge, 316 (his forearms
