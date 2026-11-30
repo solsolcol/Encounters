@@ -315,6 +315,10 @@ welt it leaves (D 91.3); at dawn his face and chest at the door, no hand and no 
 comes in (A 110.8: his forearm at the picture's edge, the hand beyond it), his face at the table and as he ties (A 122.0,
 137.4: no hand), the knotted thread round his wrist in the insert with his robe behind it and no hand of his (A 140.9).
 jointscan at the winding and at the tie: none flagged.
+READ ON A DESK (h20, 1280 x 800, each at one pixel a CSS pixel): the phone floats readable before him in his room (A 0.6);
+his teacher's face and chest at the door (A 105.96); the knotted thread round his wrist, his robe behind it (A 140.9: at the
+insert's edge a forearm of his teacher's, the hand beyond the picture's foot). Found and fixed: the winding's insert, aimed
+12 cm up, still had his hands at a desk's top edge (A 113.6): aimed at the floor where the thread rises, narrower (820cc60).
 
 What it costs: the hands that were the films' own work (the held phone's turning, f2PhoneFace; the strip hung from the
 pinch, f2PillsIn; the tap's aim for a hand, f2TapGeo; the bag's placement on him, f2PhoBag) are taken out with them
