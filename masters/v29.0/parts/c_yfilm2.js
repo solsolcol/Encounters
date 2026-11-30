@@ -1329,11 +1329,11 @@
            E.flat; no hand) */
         if (t < E.flat) { f2PhoneIn(1 - f2smo(f2win(t, E.down, E.flat))); return; }
         if (t < E.flat + 0.6) { f2Hold(null); f2Hands(false); return; }
-        /* (his palms together at the height that keeps the thumbs out of the picture: the engine's own default, chapter 1's
-           -0.235, shows them, as e3c2 found at v16.5 and v18.4; -0.33 is that chapter's, photographed with his thumbs at the
-           middle of a phone's picture at -0.235) */
-        /* (R17, KEEP: the prayer is the moment; the engine's own clasp, as every chapter draws it) */
-        if (t >= E.pray - 0.2 && t < E.cut) { f2Hold(null); f2Hands(true, 'pray', f2smo(f2win(t, E.pray - 0.2, E.pray + 0.8)) * (1 - 0.15 * f2smo(f2win(t, E.forced, E.forced + 1))), { y: -0.33 }); return; }
+        /* (R17, CUT, heard: his palms meeting are heard (y_endings.js, u51palms at E.pray + 0.2) and his hands are not drawn.
+           The engine's clasp, kit.pray's `pray` pose, reads out of a real hand's range by jointscan (FILMS.md 4: fingers
+           sideways 37 to 72 degrees, a ring finger folded 177), so it is not shown, as at his altar in FILMS-1's film. Kept
+           here until 30 Nov at e3c2's -0.33; the coordinator's call, from that measure) */
+        if (t >= E.pray - 0.2 && t < E.cut) { f2Hold(null); f2Hands(false); return; }
         /* (R17, FLOAT: the phone comes up from the table into his sight as the table's copy goes, E.reach + 0.22; no hand) */
         if (t >= E.reach + 0.2) { f2PhoneIn(f2smo(f2win(t, E.reach + 0.2, E.reach + 0.75)), f2smo(f2win(t, E.connect + 0.5, E.connect + 2.0))); return; }
         f2Hold(null); f2Hands(false); return;

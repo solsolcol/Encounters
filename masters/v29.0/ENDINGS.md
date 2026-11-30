@@ -294,8 +294,8 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
    drawn; the tie is his face, and then the knotted thread's insert with his hands drawn back (8, R17).
 8. IN C THE TAP'S WATER and his hand: no hand now; the water runs into his sink (8, R17).
 9. Findings for other pieces, left as they are: PLAY's PHONEHELD shows the phone's back to the lens at the decision (4);
-   FILMS-1's clasp in its films is at the engine's default height, -0.235, which shows the thumbs (e3c2's -0.33 hides
-   them: B's here uses it); THINGS: the altar cabinet's top right edge is ragged where the lens passes it in the barrier
+   FILMS-1's clasp in its films was at the engine's default height, -0.235, which shows the thumbs (since its R17 pass,
+   bd46bd6, it is not drawn at all: heard only; B's here likewise since 30 Nov); THINGS: the altar cabinet's top right edge is ragged where the lens passes it in the barrier
    and in C (photographed); his teacher's cloth bag hangs where his right arm swings (FILMS-1's c_yfilm.js phoBagOn1, and
    the dawn's copy of it); tools/probes/voicescan.mjs counts no line's phone copy (`*tel`) as a voice; the cast's library
    `curlFingers` (copied from episode 4 chapter 5) finds no finger on a body whose bones glTF named `mixamorigRightHandIndex1`
@@ -322,7 +322,7 @@ at 1280 x 800 at two; /home/user/f2/h20, not committed), read one at a time at f
 |---|---|---|---|---|---|
 | 1 | his phone at the call, A, B, C, D (and on the speaker, let down a little) | his | FLOAT | the phone before him, its screen to his eyes, no hand (the play's hold showed the phone's back and straight fingers under it) | A 0.6, 10.0; B 26.0; C 23.6; D 18.6 |
 | 2 | B: the phone laid on the table, and taken up again when it rings | his | FLOAT | it goes down out of his sight as the table's copy appears; it comes up from the table as that copy goes | B 0.6, 22.8 |
-| 3 | B: he prays | his | KEEP | the engine's own clasp (kit.pray's, every chapter's), at the height that keeps the thumbs out (-0.33, e3c2's) | B 8.0 |
+| 3 | B: he prays | his | CUT, heard (30 Nov, the coordinator's call; KEEP before) | his palms meeting heard (`u51palms`), his hands not drawn: the engine's clasp, kit.pray's `pray` pose, reads out of a real hand's range by jointscan (FILMS.md 4), as at his altar in FILMS-1's film. It was kept at e3c2's -0.33, which hides the thumbs | B 8.0 (the clasp, before) |
 | 4 | C, D: the phone as he gets up and walks | his | FLOAT | it goes down out of his sight | C 1.0; D 2.3 |
 | 5 | C: his hand down to the drawer | his | CUT | no hand; the drawer is heard | C 5.2 |
 | 6 | C: the strip of pills | his | FLOAT | it comes up before him with its tablets to him and goes down again (held, it lay under the palm, then behind the knuckles, then hung under the fist: runs 7, 9, p11, t16) | C 5.2 |
@@ -345,7 +345,7 @@ at 1280 x 800 at two; /home/user/f2/h20, not committed), read one at a time at f
 READ ON A PHONE (h20, every picture at its full size): the phone floats before him readable, "Calling..." (A 0.6); the
 spool floats up out of his bag (A 35.2); the strip of pills floats before him, its ten tablets and the one pushed through
 plain (C 5.2); the water runs from the spout onto the flat steel of his sink, no hand (C 6.9); the prayer's two palms
-together, fingertips up, no thumb (B 8.0); the phone comes up from the table, 3:41 on it (B 22.8); his wrist low at the
+together, fingertips up, no thumb (B 8.0; cut since, row 3); the phone comes up from the table, 3:41 on it (B 22.8); his wrist low at the
 picture's foot with the band of red light round it and no finger in sight (D 11.4), the burn's soft round light and the
 welt it leaves (D 91.3); at dawn his face and chest at the door, no hand and no bag (A 105.96), his profile and chest as he
 comes in (A 110.8: his forearm at the picture's edge, the hand beyond it), his face at the table and as he ties (A 122.0,
@@ -355,7 +355,7 @@ READ ON A DESK (h20, 1280 x 800, each at one pixel a CSS pixel): the phone float
 his teacher's face and chest at the door (A 105.96); the knotted thread round his wrist, his robe behind it (A 140.9: at the
 insert's edge a forearm of his teacher's, the hand beyond the picture's foot). Found and fixed: the winding's insert, aimed
 12 cm up, still had his hands at a desk's top edge (A 113.6): aimed at the floor where the thread rises, narrower (820cc60).
-On a desk the pills float before him (C 5.2), the prayer's fingertips stand at the picture's foot (B 8.0), the burn's light
+On a desk the pills float before him (C 5.2), the prayer's fingertips stand at the picture's foot (B 8.0; cut since, row 3), the burn's light
 and the welt are at the wrist at the foot of the picture, fingers out of it (D 91.3); found and fixed: just after his sight
 shut, the band of red light was drawn as its twin from the vision and all but unseen (D 11.4: the vision is held at nothing
 for a third of a second after it shuts), now drawn plainly the moment the sight's radius closes (b2e577a).
