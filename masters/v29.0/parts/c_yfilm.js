@@ -196,7 +196,10 @@
             const qb = new THREE.Quaternion(); bw(i).decompose(_fcW, qb, new THREE.Vector3()); const qi = qb.clone().invert();
             C.push({ b, q0, ax: hw.clone().applyQuaternion(qi).normalize(), nx: n.clone().applyQuaternion(qi).normalize(), add: k === 0 ? -spread : 0, w: k === 2 ? 0.7 : 1 }); } }
       }
-      const addK = 0.6;   // (the fingers drawn together whenever a curl is laid, as a resting hand holds them)
+      /* (the fingers drawn together whenever a curl is laid, as a resting hand holds them: 0.85 of the spread the file holds
+         them at. Measured at the knock: at 0.6 Marcus's right middle and ring fingers stood 33 to 44 degrees apart, his file's
+         right hand spread 47 between them; his left closed to 21) */
+      const addK = 0.85;
       for (const F of C) { F.b.quaternion.copy(F.q0); if (F.add) F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.nx, F.add * addK)); F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.ax, th * F.w)); }
       return C.length;
     }
