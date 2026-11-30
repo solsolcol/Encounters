@@ -1044,7 +1044,10 @@
       if (F.name === 'lighter') {
         const cd = things.candle2; let wick = new THREE.Vector3(ON_CLOTH.candle2.x, CLOTH_Y + 0.08, ON_CLOTH.candle2.z);
         if (cd && cd.userData.model) { cd.updateWorldMatrix(true, true); const b2 = new THREE.Box3().setFromObject(cd.userData.model); wick.set((b2.min.x + b2.max.x) / 2, b2.max.y, (b2.min.z + b2.max.z) / 2); }
-        const dir = new THREE.Vector3(F.p0.x - wick.x, 0, F.p0.z - wick.z).normalize();
+        /* (it stands BESIDE the candle as he sees it, on the side it comes from, not between him and the candle: photographed
+           30 Nov from his place, held toward him it hid the candle's top) */
+        const toMe = new THREE.Vector3(STATION.room.at.x - wick.x, 0, STATION.room.at.z - wick.z).normalize(), dir = new THREE.Vector3(toMe.z, 0, -toMe.x);
+        if (dir.dot(new THREE.Vector3(F.p0.x - wick.x, 0, F.p0.z - wick.z)) < 0) dir.negate();
         /* (stood just aside of the wick on its own side, its top a little under the wick and leaning in, so its flame is at the
            wick: photographed 30 Nov, its top set over the wick stood it like a cap on the candle) */
         /* (5.5 cm out, clear of the candle's 3 cm radius: photographed against its side at 3) */
