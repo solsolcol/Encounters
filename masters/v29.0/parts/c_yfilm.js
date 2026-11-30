@@ -159,6 +159,12 @@
        sign checked by the fingertip going to the palm's side; the bones found with or without the prefix; nothing gathers
        frame on frame (set, never laid on). th 0 lays the straight bind finger; null leaves the take's fingers as they are */
     const _fcQ = new THREE.Quaternion(), _fcV = new THREE.Vector3(), _fcW = new THREE.Vector3();
+    /* (each bone's share of a curl, the knuckle, the middle joint, the end joint, as a real hand closes, more at its middle
+       joints than at its knuckles (a loose fist about 60 / 60 / 45 degrees, a resting hand about 30 / 20 / 10). Measured at
+       Marcus's knock with one share for each (1 / 1 / 0.7): jointscan read his knuckles 57 to 82 degrees and his middle
+       joints only 15 to 34, his file's straight fingers bent back at their middle and end joints, and the knuckles so
+       steep that their palm-plane spread read 28 to 44 degrees) */
+    const CURLW1 = [0.8, 1.6, 1.3];
     function f1Curl(P, sd, th) {
       if (th == null || !P || !P.ready) return 0;
       P.f1curl = P.f1curl || {};
@@ -194,7 +200,7 @@
           for (let k = 0; k < 3; k++) { const i = ids[k], b = B[i], pi = B.indexOf(b.parent);
             const m = pi >= 0 ? bw(pi).invert().multiply(bw(i)) : bw(i), q0 = new THREE.Quaternion(); m.decompose(_fcW, q0, new THREE.Vector3());
             const qb = new THREE.Quaternion(); bw(i).decompose(_fcW, qb, new THREE.Vector3()); const qi = qb.clone().invert();
-            C.push({ b, q0, ax: hw.clone().applyQuaternion(qi).normalize(), nx: n.clone().applyQuaternion(qi).normalize(), add: k === 0 ? -spread : 0, w: k === 2 ? 0.7 : 1 }); } }
+            C.push({ b, q0, ax: hw.clone().applyQuaternion(qi).normalize(), nx: n.clone().applyQuaternion(qi).normalize(), add: k === 0 ? -spread : 0, w: CURLW1[k] }); } }
       }
       /* (the fingers drawn together whenever a curl is laid, as a resting hand holds them: 0.85 of the spread the file holds
          them at. Measured at the knock: at 0.6 Marcus's right middle and ring fingers stood 33 to 44 degrees apart, his file's
