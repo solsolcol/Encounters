@@ -341,6 +341,20 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
    and the seams of its sheet's charts show there as light streaks (run w25's insert at A 140.9, before it was turned to
    the breakfast): no film of mine comes that close to it now.
 
+10. WHERE IT STOOD when the coordinator took the chapter over (30 Nov, Chad's call: no more helpers on it). Live at build 5
+   up to 42b4381; committed after it: cefd312 (the cushion's edge at 9.3 cm, the room's glow under it at half, and
+   F2TUNE.cush, a probe's handle { y, rz, leak }). OPEN: (a) THE CUSHION'S SLIVER (C 14.2, 15.6) is NOT YET PHOTOGRAPHED at
+   9.3 cm: at 9.5 cm (w25) the lowest sixth was room, at 9.0 cm (w29) only a hint of it at the right in the vignette's
+   dark, at 8.5 and 7.5 cm (w27, w26) all black; the glow (painted, behind the cushion, opacity 0.5) has never been seen
+   in a picture, because no sliver stood open when it was photographed (w28 was never run; w29 drew it at 0.32 under a
+   closed edge). The four tries meant to settle it in one phone run (y 0.093 and 0.095 at rz 0.18, 0.092 at rz 0.20, and
+   0.093 with no glow, at C 14.2, through F2TUNE.cush) were stopped before they ran: /home/user/f2/runseq19.sh holds them.
+   No desk picture of the cushion since w27. (b) Read and passing, not otherwise open: the winding (w25 phone, w27 desk),
+   the door and coming in (w25 phone, w29 phone and desk at the 1.53 m aim: no wrist at the foot), the tie's insert over
+   the breakfast (w27 phone and desk; its desk's right edge holds his teacher's forearm, its hand under the table's edge),
+   C at his drawer through the tap (w26, w27 phone; w29 phone and desk, the tap out of the picture), the lens check over A
+   and C (w27l). (c) Findings left for others: THINGS, the dining table's top smears within a metre on a phone (9).
+
 ## 8 · Every hand on screen, and its verdict (R17)
 
 Chad, 30 Nov 2026 (plan §0, R17): "there is so many extremely awkward hand poses, hand animations and actions in this
