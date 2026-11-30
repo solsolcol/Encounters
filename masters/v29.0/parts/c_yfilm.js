@@ -453,6 +453,7 @@
     const ring1 = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), ringMat1); ring1.rotation.x = -Math.PI / 2; owned.push(ring1.geometry);
     const glintMat1 = new THREE.MeshBasicMaterial({ map: dotTex1, color: 0xffd49a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(glintMat1);
     const glint1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), glintMat1); glint1.rotation.x = -Math.PI / 2; glint1.renderOrder = 3; owned.push(glint1.geometry);
+    const BOWLRIM1 = { c: new THREE.Vector3(), r: 0 };   // (the held bowl's rim in its own frame: the wisp's end)
     whenThing1(PROPS1.handBowl, (g, m) => {
       g.updateWorldMatrix(true, true);
       const F = S && S.plan && S.plan.bowlLook ? S.plan.bowlLook(m, { empty: { value: 0 } }) : null;
@@ -464,7 +465,11 @@
         water1.scale.setScalar(r); water1.position.copy(c); g.add(water1); }
       ring1.position.copy(c); ring1.position.y += 0.002;
       glint1.position.set(c.x - r * 0.25, c.y + 0.002, c.z + r * 0.2); glint1.scale.setScalar(r * 0.56);
-      PROPS1.bowlR = r; g.add(ring1); g.add(glint1); });
+      PROPS1.bowlR = r; g.add(ring1); g.add(glint1);
+      /* (its rim in its own frame, for the wisp's end: the top of its box, half its narrower width) */
+      g.updateWorldMatrix(true, true); const rb = new THREE.Box3().setFromObject(m), mz = (rb.min.z + rb.max.z) / 2;
+      BOWLRIM1.c.copy(g.worldToLocal(new THREE.Vector3((rb.min.x + rb.max.x) / 2, rb.max.y, mz)));
+      BOWLRIM1.r = g.worldToLocal(new THREE.Vector3(rb.max.x, rb.max.y, mz)).distanceTo(BOWLRIM1.c) * 0.96; });
     /* (a thing stood by stand(): its model once it has landed) */
     function whenThing1(g, fn) { if (!g) return; if (g.userData.model) { fn(g, g.userData.model); return; } const iv = setInterval(() => { if (!alive) { clearInterval(iv); return; } if (g.userData.model) { clearInterval(iv); fn(g, g.userData.model); } }, 250); }
 
@@ -475,6 +480,19 @@
     const wispMat1 = new THREE.SpriteMaterial({ map: glowTex, color: 0xff2a24, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }); mats.push(wispMat1);
     const wisp1 = []; const wispG1 = new THREE.Group(); wispG1.name = 'the cord\'s wisp'; wispG1.visible = false; world.add(wispG1);
     for (let i = 0; i < 26; i++) { const sp = new THREE.Sprite(wispMat1.clone()); mats.push(sp.material); sp.renderOrder = 9; wispG1.add(sp); wisp1.push(sp); }
+    /* IN SPIRIT VISION THE WISP IS A SPIRIT (30 Nov): the film opens the vision for the snap, and the vision draws the world
+       black and white, everything but its entities (its rule since episode 4 chapter 4), so the red sprites read there as a
+       grey streak. So it is drawn as a chain of glowing red beads in the vision's own layer (ctx.spirit, the spell's red as
+       the play's threads have it), the sprites kept only where a device draws no vision (ctx.spirit answers null) */
+    const wispGeo1 = new THREE.IcosahedronGeometry(1, 1); owned.push(wispGeo1);
+    const wispSp1 = [];
+    if (ctx.spirit) for (let i = 0; i < wisp1.length; i++) {
+      const m = new THREE.Mesh(wispGeo1, new THREE.MeshBasicMaterial()); m.name = 'the cord\'s wisp (Spirit Vision)'; m.visible = false;
+      wispG1.add(m);
+      const h = ctx.spirit(m, { color: 0xff2233, fill: 1.2, rim: 0.8, flicker: 0.3, xray: 1 });
+      if (!h) { wispG1.remove(m); wispSp1.length = 0; break; }
+      wispSp1.push({ m, h });
+    }
     const wristMat1 = new THREE.MeshBasicMaterial({ map: ringTex1, color: 0xff3a30, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }); mats.push(wristMat1);
     const wristRing1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wristMat1); wristRing1.renderOrder = 10; owned.push(wristRing1.geometry);
     /* THE KNOT'S GLOW (the room's red, in Spirit Vision): the play's; the films lay a dull red glow on the packet's knot
@@ -1338,18 +1356,25 @@
         const down = smo(c01((tau - T.phone - 2.75) / 0.45)); ph.rotation.set(Math.PI * down, F1.phoneRy, 0); ph.position.y = F1.phoneY + F1.phoneH * down; ph.visible = true;
         const lit = tau > T.phone - 0.05 && tau < T.phone + 2.8 ? 1 : 0; phoneLit1.q.position.set(ph.position.x, ph.position.y + 0.02, ph.position.z); phoneLit1.m.opacity = 0.55 * lit; phoneLit1.q.visible = lit > 0; }
     }
-    /* THE WISP: from the knot, a leap across the table that curls round under the bowl to his left wrist (where the hands'
+    /* THE WISP: from the knot, a leap across the table down to the bowl he holds at the picture's foot (where the hands'
        pass draws it: its end is a point of his own frame, carried into the world each frame), its tail fading behind it */
-    const _wA = new THREE.Vector3(), _wB = new THREE.Vector3(), _wC = new THREE.Vector3(), _wP = new THREE.Vector3();
-    /* (the wisp's end: his left wrist where the hands' pass DRAWS it (its own lens, 52 degrees at its origin: kit.handPalm,
-       the wrist a little under the palm), carried to the same place on the screen half a metre before the world's lens, and
-       kept above the picture's lower bar so it is seen to reach him. 27 Nov: a point of the lens's frame taken as the
-       world's, (-0.1, -0.24, -0.34), stood below a phone's picture, and his wrist under the bowl at the picture's foot is
-       below it too) */
+    const _wA = new THREE.Vector3(), _wB = new THREE.Vector3(), _wC = new THREE.Vector3(), _wR = new THREE.Vector3();
+    /* (the wisp's end, R17 (30 Nov): no hand of his is drawn, so it comes to the bowl floating at the picture's foot: the top
+       of its rim as the hands' pass draws it (its own lens, 52 degrees at its origin), lifted a little over the rim and carried
+       to the same place on the screen half a metre before the world's lens. Over the rim, not under it: the vision lays his
+       hands' pass over its spirits, so a head under the bowl's edge is hidden (and on a phone his teacher's resting hand is
+       at the bowl's left). Where no bowl is drawn, at the picture's foot above the lower bar. Before R17: his left wrist from
+       kit.handPalm; 27 Nov, a point of the lens's frame taken as the world's stood below a phone's picture) */
     function wispEnd1(out) {
-      const pm = kit && kit.handPalm ? kit.handPalm('left', _wP) : null, asp = camera.aspect, tv = Math.tan(26 * Math.PI / 180);
-      let nx = 0.3, ny = -0.9;   // (no hand drawn: under the floating bowl at the picture's foot, where his hands would hold it)
-      if (pm && pm.z < -0.05) { nx = pm.x / (-pm.z * tv * asp); ny = (pm.y - 0.05) / (-pm.z * tv); }
+      const asp = camera.aspect, tv = Math.tan(26 * Math.PI / 180), g = PROPS1.handBowl, R = BOWLRIM1;
+      let nx = 0.3, ny = -0.72;
+      if (g && g.visible && g.parent && R.r > 0) {
+        g.updateWorldMatrix(true, false); let top = -Infinity;
+        for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2;
+          _wR.set(R.c.x + R.r * Math.cos(a), R.c.y, R.c.z + R.r * Math.sin(a)).applyMatrix4(g.matrixWorld);
+          if (_wR.z > -0.05) continue;
+          const y = _wR.y / (-_wR.z * tv); if (y > top) { top = y; nx = _wR.x / (-_wR.z * tv * asp); ny = y + 0.035; } }
+      }
       nx = Math.max(-0.85, Math.min(0.85, nx)); ny = Math.max(-0.72, Math.min(0.5, ny));
       const D = 0.5, tw = Math.tan(camera.fov / 2 * Math.PI / 180);
       return out.set(nx * tw * asp * D, ny * tw * D, -D).applyMatrix4(camera.matrixWorld);
@@ -1365,21 +1390,20 @@
       wispG1.visible = on;
       if (on) {
         _wA.set(ON_CLOTH.plate.x, CLOTH_Y + 0.05, ON_CLOTH.plate.z);
-        camera.updateMatrixWorld(true); wispEnd1(_wB);   // his left wrist under the bowl, where the hands' pass draws it
+        camera.updateMatrixWorld(true); wispEnd1(_wB);   // over the rim of the bowl he holds, where the hands' pass draws it
         _wC.copy(_wA).lerp(_wB, 0.5); _wC.y += 0.16;
-        const head = c01(u0 / dur);
-        for (let i = 0; i < wisp1.length; i++) { const s = head - i * 0.035, sp = wisp1[i];
-          if (s < 0 || s > 1) { sp.visible = false; continue; }
+        const head = c01(u0 / dur), spirit = wispSp1.length > 0;
+        for (let i = 0; i < wisp1.length; i++) { const s = head - i * 0.035, sp = wisp1[i], b = spirit ? wispSp1[i] : null;
+          if (s < 0 || s > 1) { sp.visible = false; if (b) b.m.visible = false; continue; }
           const a = 1 - s, p = new THREE.Vector3().copy(_wA).multiplyScalar(a * a).addScaledVector(_wC, 2 * a * s).addScaledVector(_wB, s * s);
           const swirl = 0.03 * Math.sin(s * 9 + tau * 5); p.x += swirl * (1 - s); p.z += swirl * 0.6;
-          sp.position.copy(p); const fade = (1 - i / wisp1.length) * (u0 > dur ? (i === 0 ? (u0 < dur + hold ? 1 : Math.max(0, 1 - (u0 - dur - hold) / fadeFor)) : Math.max(0, 1 - (u0 - dur) / 0.5)) : 1);
-          sp.material.opacity = 0.75 * fade; sp.scale.setScalar(0.05 * (1 - 0.5 * i / wisp1.length) * (0.6 + 0.4 * s)); sp.visible = true; }
+          const fade = (1 - i / wisp1.length) * (u0 > dur ? (i === 0 ? (u0 < dur + hold ? 1 : Math.max(0, 1 - (u0 - dur - hold) / fadeFor)) : Math.max(0, 1 - (u0 - dur) / 0.5)) : 1);
+          const sz = (1 - 0.5 * i / wisp1.length) * (0.6 + 0.4 * s);
+          if (b) { sp.visible = false; b.m.position.copy(p); b.m.scale.setScalar(0.011 * sz); b.h.set('uAlpha', fade); b.m.visible = fade > 0.003; }
+          else { sp.position.copy(p); sp.material.opacity = 0.75 * fade; sp.scale.setScalar(0.05 * sz); sp.visible = true; } }
       }
-      /* the ring round his wrist for an instant (drawn in the hands' pass, on his left arm) */
-      const api = F1.api, arm = api && api.prayerArm ? api.prayerArm() : null, d = t - (T.snap + 0.05 + dur);
-      const k = d > -0.05 && d < 0.75 ? (d < 0.08 ? c01((d + 0.05) / 0.13) : 1 - c01((d - 0.08) / 0.67)) : 0;
-      if (arm && k > 0.001) { if (wristRing1.parent !== arm) arm.add(wristRing1); wristRing1.position.set(0.0, 0.0, 0.06); wristRing1.rotation.set(Math.PI / 2, 0, 0); wristRing1.scale.setScalar(0.075); wristMat1.opacity = 0.8 * k; }
-      else wristMat1.opacity = 0;
+      /* (the faint ring round his wrist is not drawn: R17, no wrist of his is: wristRing1 is kept, never shown) */
+      wristMat1.opacity = 0;
     }
     /* THE BOTTLE (on the cloth by his teacher's right knee): filled and corked there, held out to him, taken into his hands;
        THE BOWL back on the cloth once his teacher has it; THE SPOOL of white thread out for the binding, the packet's cloth
