@@ -223,3 +223,36 @@ YLu7KBaHluds9YvwnnbM, balcchair 6C1OaAsS1xAUsJjMehVL).
 **Credits, THINGS-3:** Meshy 130 (642 before, 512 after, read). ElevenLabs 4 pictures x 191 = 764 (its balance could not be
 read: the connector's usage call asks for permissions it lacks; the last reading was THINGS-2's 30,406, so about 29,600).
 Nothing failed, nothing was made twice.
+
+**In place, beside what each replaces** (tools/probes/e5c1lab.mjs, a phone 390 x 844 at two pixels a point, the same views
+on a snapshot of the 27 Nov build and on a copy of it with each old key's file swapped for the new one: shots/
+t3-inplace-<thing>-old-new.jpg, old on the left; each thing alone at 1100 px: shots/t3-<key>-q.jpg):
+- **altar** (his flat at three): the old cabinet's top surface stood ~0.25 m BELOW the 1.00 m the chapter sets things at, so the
+  Buddha, the frame, the candle, the glass, the bottle and the jasmine floated on its torn back panel; on the new one every
+  thing rests on its flat top. KEPT (more real). The frame's picture is plain white until the chapter lays the photograph.
+- **cushions** (her floor, stacked): KEPT, as real; flatter and less plush than the old red velvet (no piping), its stripes read
+  as cloth; not red.
+- **lamp** (her bookshelf, lit): KEPT, as real; its jar's outline shows faint flats on its curve (a turned profile of few points).
+- **fridge** (her kitchenette): KEPT, as real; plainer than the old one's fruit magnets.
+- **fig** (her front room's corner): KEPT, more real than the dracaena it replaces.
+- **balcony chairs** and **rack** (his balcony at night): KEPT, as real. The palm at HX + 2.6 overlaps the new rack's right
+  wing (and would the old's): PLAY moves one of them.
+- the candle (her cloth): the view missed it; judged alone (shots/t3-w51candle-q.jpg) and on his altar above: KEPT.
+- the snake plant (her landing): the view looked at a wall; judged alone: KEPT. The paper bag, the key dish and the wrapped
+  packet are new (no old one): judged alone.
+- the wrapped packet (its latest build): the walls' wrinkles a little regular, and one tiny dark speck by its front right
+  corner; KEPT. The cushion and the wrapped packet are the heaviest small things (6,912 and 24,400 triangles).
+
+**What the key swap in the places needs (PLAY, b_world.js):** w51altarcab -> w51altarcab2 (its top flat at 1.00, so
+HIS.altar.top 1.0 holds; the knobs make its front 3 cm proud, the body's back now at z -0.32: move HIS.altar.x +0.015 so its
+back stays off the wall; its collision box 0.9 x 0.64); w3candlesmall -> w51candle (same height, the flame's +0.255 holds);
+w5cushion -> w51cushion (0.119 tall: cushionB's y 0.121 -> 0.119; also c_yfilm2.js's f2Clone('w5cushion') is FILMS-2's);
+w4framesmall -> w51frame (PORTRAIT 0.18 x 0.227, 0.113 deep; its picture is the material named `picture`, UV 0..1, for the
+teacher's photograph); w5tablelamp -> w51lamp (0.34 across where the old was 0.38: it sits on the shelf as before);
+w4fridge -> w51fridge (same 0.76 x 1.70; same turn); w3pchair -> w51bchair for the two balcony chairs only (the stacks keep
+w3pchair); w4clothesrack -> w51rack (its tint(0xd8d8d8) can go: the steel is painted white); w3dracaena -> w51fig in her
+corner and -> w51palm on his balcony (move the palm off the rack's right wing: the rack reaches HX + 2.575 and the palm's
+fronds 0.49 from its centre); w4corrpots -> w51snake (drop `s: 0.6`: it is made at its size, 0.60 tall). New things for the
+films: w51wrapped (on the plate, its long side along x), w51paperbag (held by its folded roll at the top), w51keydish (on
+his dining table, its floor at 0.012). The new keys are in props/keys.json; keys.py and build.py are the coordinator's.
+Every one: FLICKER 0 and its base on y 0 (props/code/coplanar.mjs).
