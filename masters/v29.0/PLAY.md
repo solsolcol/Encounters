@@ -193,3 +193,41 @@ FLOAT: the thing moves by itself, no hand drawn; NONE: no hand is drawn there at
 | the room: Marcus seated | his | KEEP, laid again | his rest take held both palms up as if answering all the time (jointscan: right forearm wrung 135 to 160 degrees, shoulders raised 16 to 18); Chair_Sit_Idle_M's own hands went into his inner thighs and his hands laid flat on their edges on his thighs stood as claws (both photographed); now he rests in Chair_Sit_Idle_M's first second with his hands clasped in his lap (`claspHands` with `MARCUS_CROSS`, searched on his own body; his fingers folded further, `CURL_M`, and gathered toward the middle finger, so they fold round the other hand: the first clasp read as fingers crossed in an X, the coordinator's read; each hand on its own thigh on its edge was tried and read as palms held up, refused), only in that take; the talk take only while he speaks. jointscan: no flag | msep2 m_front, m_player_tele (beside pexels 7579110 and 5699431) |
 | the breaking: Marcus standing | his | KEEP, curled | the library's standing take held his fingers straight and spread, a rake (jointscan: 11 to 20 degrees between fingers); curled a little at rest (`curlHands`, `CURL_STAND`) | m_stand |
 | the room, the breaking: Grandmaster Pho | his | KEEP | jointscan: nothing past a real body's range in either phase | (jointscan joint1) |
+
+## 10 · WHERE IT STOOD (30 Nov 2026, when Chad took the chapter off the helpers; PLAY's last state, commit f3b31ed)
+
+R20 (Chad, of build 5: "Why dont the hands just sit flat on the thighs"): BUILT, NOT PROVED.
+- c_cast.js: GRACE_FLAT and MARCUS_FLAT (`flat`, `sep`: each hand on its own thigh, palm down, at 0.5 from hip to knee, yaw
+  0.15 in, elbow pole out/down/back) replace the clasps (GRACE_CROSS, MARCUS_CROSS kept, laid nowhere). Grace's in `gsofa`;
+  Marcus's in `Chair_Sit_Idle_M` AND `Sitting_Answering_Questions` (no palms up while he speaks). claspHands sets
+  `P.handsFlat`, `P.handsOnly`.
+- c_play.js: `handsFlat(P, w)` turns every finger bone to run along the wrist-to-middle-knuckle line in the palm's plane
+  (straight, together, flat), the thumb at the rig's bind. thumbTick(st): the thumb swing is gone, Marcus's standing curl
+  (curlHands CURL_STAND) is gone (the coordinator: his standing fingers are the take's), and under 'cine' nothing is laid
+  (only this code's own last turns are taken back, OVER), so the films own their poses. fxTick calls thumbTick(st).
+- `stage.dbg.handRead(who)`: the pass numbers per hand (each finger joint's bend, neighbour gaps, the thumb tip over/under
+  the palm's plane in cm, the palm from straight down, armRead's rolls and wrist, handSink's sink and gap).
+- NOT YET MEASURED on the new code. The one search run (36 lays a body, scratchpad flat1) read the fingers AFTER handSink,
+  whose lapTop calls armsBack and puts the take's fingers back, so its finger numbers (30 to 47 degrees) are not valid:
+  handRead must take handSink first, then run thumbTick, then read the fingers. Its arm numbers are valid and say palm-down
+  cannot pass on these rigs by the lay alone: Grace's best (at 0.4, yaw 0) elbow roll -98 and wrist roll -99 shared
+  (about 197 in all), Marcus's (at 0.7) -80 and -80; jointscan allows 70 and 50. Palms 14 to 21 degrees from straight down
+  (passes 25); wrists 43 to 52 toward the little finger (fails 15: the fingers want turning further in, yaw, and the elbows
+  further out); flex 4 to 6 (passes); sink 1.6 to 3.4 cm (fails 0.5: lift the lay).
+- THE TWIST (approved by the coordinator, 30 Nov): written in c_play.js (twistEnsure, twistBones, twistMesh, twistSplit,
+  twistProof: TWIST_K 5 bones a forearm, children of the forearm at the elbow, the forearm's skin weights shared between
+  the two nearest along its length, each body's skins given their own copy of the two weight lists and of the skeleton's
+  lists, the reflection's copy swapped too), and SWITCHED OFF: `P.twistOn` is never set, so twistSplit falls back to
+  rollSplit and nothing is changed. To use it: set `P.twistOn = true` for the two bodies, prove twistProof (the twist
+  bones' matrices the forearm's bit for bit; worst point apart, expected under a micron), then teach jointscan to read the
+  wrist roll against the last `<Side>ForeArmRoll<K>` bone and each piece against the one before (it reads the hand
+  against the forearm bone, which then carries six sevenths of the turn), the same in armRead.
+- Pictures from the player's place: none taken of R20.
+
+Also left: the kitchen counter's fronts (7fdec45: the joint through the drawer's pull, the "+" behind the 3 o'clock phone)
+and the altar frame's photograph (d8d0a99: `have()` reads only the chapter's own keys, the photograph is a reused one) are
+fixed in b_world.js and saved, their after-pictures NOT taken (the 3 o'clock view, the counter front, the frame). The
+cushions were not re-shot after cushion B's move. Not run: coplanar and clipscan on what THINGS-3 moved (queued on snap-b5,
+stopped), the passage frames' clipscan, R15's remaining sweeps (feetscan for Pho and Marcus, lensclip WALK night:u,
+walktest, fingerskin). films12 (the keepsake's last frame and the cord's first) was not read. The in-place pictures read:
+the altar's five things rest on the new cabinet (3 mm), the balcony's palm, chairs and rack pass by eye.
