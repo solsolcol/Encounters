@@ -993,7 +993,9 @@
          from its middle and never stretched) */
       place('photo', 'w51frame', HIS.altar.x - 0.05, HIS.altar.top, HIS.altar.z + 0.3, HIS.altar.ry + 0.25, { done: (m) => {
         let pic = null; m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.name === 'picture') pic = { q, mt }; });
-        if (!pic || !have('w3t_hpicpho')) return;
+        /* (no `have()` here: it reads only this chapter's own keys, and the photograph is a reused one, declared in `reuseInEpisode`; a
+           missing file reads as null and the frame keeps its plain picture) */
+        if (!pic) return;
         pic.q.geometry.computeBoundingBox(); const bb = pic.q.geometry.boundingBox, d = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z].sort((a, b) => b - a), qa = d[1] / Math.max(1e-4, d[0]);   // (portrait: width over height)
         loadImageTexture('w3t_hpicpho', 'image/jpeg').then(t => { if (!t || !alive) return; madeTex.push(t);
           const ia = t.image.width / t.image.height; if (ia > qa) { t.repeat.set(qa / ia, 1); t.offset.set((1 - qa / ia) / 2, 0); } else { t.repeat.set(1, ia / qa); t.offset.set(0, (1 - ia / qa) / 2); }
