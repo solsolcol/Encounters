@@ -31,3 +31,5 @@ jasmine       w51jasmine    0.22  h  20000  2048  0
 fiddlefig     w51fig        1.50  h  30000  1024  0
 snakeplant    w51snake      0.60  h  20000  2048  0
 arecapalm     w51palm       1.20  h  40000  1024  0
+# (30 Nov, the coordinator: the paper bag made in code read as a plain block in the dawn film: made again at Meshy his way, the same key)
+paperbag      w51paperbag   0.16  w  12000  2048  0
