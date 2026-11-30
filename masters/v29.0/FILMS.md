@@ -65,9 +65,11 @@ from here, what is measured, and what is still open. Read with PLAY.md (the play
 
 ## 3 · What is still open (each said in the report)
 - The cord's music: M4 is one 102.9 s piece whose snap (70.9 s in it) belongs at the cord's 8.6 s; a film's cue plays only from its start, and the keepsake's cue dies at its end. So the cord has no M4: the chant (the play's last verse), the effects and, after the snap, M2 warming. NEEDED from SOUND (the coordinator's): M4 from 62.3 s as its own cue (its last surge, the snap at 8.6 s into it, the warm chord at 10.15 s), about 40 s.
-- DONE 30 Nov (THINGS' w51wrapped, db7c98b): the red-corded packet is changed for the one wrapped in white inside his eyes
-  on Grace (34 s, the plate under the picture: v24.12); the film's end gives the play its packet back. Its binding is not
-  shown (R17). WAS: "Pho wraps the packet in white cloth and binds it with white thread" (the cord, 32-38): there is no model of the packet wrapped in white; the insert shows his hands binding it beside the spool, the packet as it is. NEEDED from THINGS (the coordinator's): the packet wrapped in white cloth and bound with white thread (one picture, one Meshy model; or, at Chad's R13 of 27 Nov, made in code if it can be made to look as real at the insert's distance, about 0.7 m). No model is made now (no Meshy key on this machine). Until it lands the insert shows the packet's red cord whole after it has snapped (photographed at 35 s): his teacher's palms down over it hide part of it.
+- DONE 30 Nov (THINGS' w51wrapped, db7c98b): the red-corded packet is changed for the one wrapped in white ON THE CUT to
+  Grace and Marcus (38.4 s: v24.12; a96d2e2); the film's end gives the play its packet back. Its binding is not shown
+  (R17). Photographed on a desk at 34 s, the plate stands at the lower left of his eyes on Grace (a phone's picture is
+  under it), where the first swap (at 34 s) turned it white in view; the cut's pictures queued (scratch m49/d). Seen
+  white afterwards only on a desk: no later shot of a phone's picture holds the plate (48.4 and 56.4 photographed). WAS: "Pho wraps the packet in white cloth and binds it with white thread" (the cord, 32-38): there is no model of the packet wrapped in white; the insert shows his hands binding it beside the spool, the packet as it is. NEEDED from THINGS (the coordinator's): the packet wrapped in white cloth and bound with white thread (one picture, one Meshy model; or, at Chad's R13 of 27 Nov, made in code if it can be made to look as real at the insert's distance, about 0.7 m). No model is made now (no Meshy key on this machine). Until it lands the insert shows the packet's red cord whole after it has snapped (photographed at 35 s): his teacher's palms down over it hide part of it.
 - DONE 30 Nov (THINGS' w51keydish, db7c98b): his key dish stands on his dining table 0.2 m from his phone (HX + 0.30,
   0.693, -0.07; a thing of his flat from then on), and his keycard comes down into it on the keys' sound (20.45 to 20.95
   s) and stays there (R17: no hand). It lies as keys do in a small bowl, from both files' measures (7a7eddd): the keys' end
@@ -76,6 +78,15 @@ from here, what is measured, and what is still open. Read with PLAY.md (the play
   m46/p/home-phone-021.20 and -022.00, lying in it). WAS: the keys "in a bowl" (home, 21.0): there is no bowl for his keys by the door; the sound plays, the hand is out of the frame (a simple dish R13 would let THINGS make in code).
 - His towel round his neck (home, 24-34): first person, never seen; left out.
 - Grace's long breath out and her quiet crying (the cord, 12-24) have no sound of their own (the plan's 11.4 lists none; the game has only a man's breath, u51exhale and u51breath): the stretch is held by the room's bed and M2 warming after the snap.
+- HIS CLOTH BAG is left off in the opening (55be123, the coordinator's call on FILMS-2's clipscan: hung on his shoulder it
+  went through his arm and his side, 1,092 crossings at her door and 1,639 on the five-foot way; a rigid bag cannot hang
+  clear of an arm that swings, opens and hangs at his side, and nothing in these films is taken out of it). The plan's
+  9.1 "the cloth bag on his shoulder" is not drawn.
+- DESK ONLY, put to the coordinator (a phone's picture is clear of both): the pour (47.2 to 50.6) shows his right hand on
+  the bowl's rim at the picture's right edge (the R15 sweep read the grip a touch, 29 crossings; his seated body has no
+  finger bones); his eyes on Grace (26.45 to 38.4) hold his teacher's hand binding the packet at the lower left edge. Each
+  can be framed out on a desk only by moving its subject to the picture's edge (measured from the pictures: his hand 8
+  degrees from his face at the pour).
 - Leads for other pieces, not mine to change (listed): the crane's lit windows read cool, not the plan's "warm amber" (WORLD's light); the reflection in her glass reads as a room seen through a window more than a reflection (WORLD's `reflect`: the pane over it is faint).
 
 ## 4 · Measured (27 Nov, FILMS-1's fresh session; tools/probes/e5c1films.mjs VIEW=both MODE=seek STEP=0.1 on a working build, then tools/probes/e5c1bounce.py, which runs framebounce.py on each shape; my scratch's near.py reads the lens's distance to every shown head and hip from the same rows)
