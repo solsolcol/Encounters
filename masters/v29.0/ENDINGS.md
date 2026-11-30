@@ -269,3 +269,43 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
    stand into the wall (clipscan, 428 and 422 crossings at x 303.3 to 304.2, 1.45 to 1.8 m up), and the clothes rack on his
    balcony through the plant beside it (244); his oven's clock reads the world's own 11:52 through the play at three in the
    morning (b_world.js sets it once; nothing in the play sets it again: the endings now set it to their own time, 4).
+
+## 8 · Every hand on screen, and its verdict (R17)
+
+Chad, 30 Nov 2026 (plan §0, R17): "there is so many extremely awkward hand poses, hand animations and actions in this
+chapter. Either fix them, or skip the unnecessary ones. For example you dont always have to show the first person hands
+grabbing something, and can just show the object floating as being picked up. There is way too many bad twisted mangled
+hands in this episode. And too many character models clipping into things." Every hand of the barrier, the four endings
+and the dawn, his own (the hands' pass) and Grandmaster Pho's, with its verdict: KEEP only where the hand IS the moment and
+is posed as a real hand holds it (measured, photographed full size); FLOAT (the thing moves by itself as if picked up and
+carried, no hand drawn: `f2Float`, a thing on the hands' own root with his arms hidden, placed by shares of the picture at
+its own depth, brought up from under the picture's foot); TURN or CUT AWAY (the picture framed or cut so the hands are not
+in it). The pictures are run h20's (tools/probes/e5c1ends.mjs, a phone at 390 x 844 drawn at two pixels a point and a desk
+at 1280 x 800 at two; /home/user/f2/h20, not committed), read one at a time at full size.
+
+| # | the moment | whose hand | verdict | what is drawn now | pictures (h20) |
+|---|---|---|---|---|---|
+| 1 | his phone at the call, A, B, C, D (and on the speaker, let down a little) | his | FLOAT | the phone before him, its screen to his eyes, no hand (the play's hold showed the phone's back and straight fingers under it) | A 0.6, 10.0; B 26.0; C 23.6; D 18.6 |
+| 2 | B: the phone laid on the table, and taken up again when it rings | his | FLOAT | it goes down out of his sight as the table's copy appears; it comes up from the table as that copy goes | B 0.6, 22.8 |
+| 3 | B: he prays | his | KEEP | the engine's own clasp (kit.pray's, every chapter's), at the height that keeps the thumbs out (-0.33, e3c2's) | B 8.0 |
+| 4 | C, D: the phone as he gets up and walks | his | FLOAT | it goes down out of his sight | C 1.0; D 2.3 |
+| 5 | C: his hand down to the drawer | his | CUT | no hand; the drawer is heard | C 5.2 |
+| 6 | C: the strip of pills | his | FLOAT | it comes up before him with its tablets to him and goes down again (held, it lay under the palm, then behind the knuckles, then hung under the fist: runs 7, 9, p11, t16) | C 5.2 |
+| 7 | C: a pill to his mouth; water to his mouth | his | CUT | no hand (the library's `mouth` carried both hands up through the picture, fingers large across it: run v19 8.1) | — |
+| 8 | C: his hand under the tap | his | TURN | the water runs into the sink, no hand; the shot looks into the sink as first built (the turn and lift solved to stand the water over his knuckles are gone with the hand) | C 6.9 |
+| 9 | C: the cushion over his eyes | his | FLOAT | the cushion close before his eyes, his arms hidden (as since 61284ef) | C 14.2 |
+| 10 | D: his left hand on the door as he slides it, the band of red light binding its wrist, pulled | his | TURN | the wrist at the picture's foot, the band's middle at 70 % of the half-height under the middle (`f2WristLow`), the fingers that hang below it in the library's place under the letterbox | D 11.4, 12.5 |
+| 11 | the barrier: the phone as he goes to his bag | his | FLOAT | it goes down out of his sight | A 27.2 |
+| 12 | the barrier: his hand into the bag, the spool | his | FLOAT | no hand into the bag; the spool comes up out of it into his sight and goes down with him | A 35.2 |
+| 13 | CLOSE THE CIRCLE: the spool in either hand, low, as the thread is laid | his | FLOAT | the spool low at his right as the thread goes round to his right, at his left as it comes round | (drawn by the same float as 12; photographed there) |
+| 14 | D, the barrier: his left wrist held up, the band burnt off by the gold, the mark it leaves | his | TURN | as 10 | D 90.5, 91.3, 92.5 |
+| 15 | the dawn: his left wrist held out for the tie | his | TURN | only in the insert after the knots, the white thread knotted round it twice, the fingers under the letterbox (`f2WristLow`, 62 %) | A 140.9 |
+| 16 | the dawn: his teacher at the door, talking, his cloth bag at his hip | Pho's | TURN | a cut in to his chest and face as he speaks, his hands under the picture; the cloth bag no longer hung on him at dawn (wherever it hung it went through his forearm or his side: clipscan 1,092 crossings at the door, 1,639 at FILMS-1's place) | A 104.46, 105.96 |
+| 17 | the dawn: he walks in past him | Pho's | TURN | his chest and head followed (the lens 50 degrees on a phone, 42 on a desk), his swinging hands at or under the picture's foot | A 110.8 |
+| 18 | the dawn: he winds the thread onto the spool | Pho's | KEEP | the winding IS the moment; his seated body has no finger bones (nothing to twist: rigid as modelled), the spool on his open right palm, the left palm down circling over it, both laid by handTo and measured (jointscan none flagged at the winding, runs 8 and 9; again at 113.6, below) | A 113.6 |
+| 19 | the dawn: at the table, talking with his hands open | Pho's | TURN | the table's width while he listens, then a cut in to his face as he begins to talk (`dawn:talk`), his hands under the picture | A 117.6, 122.0 |
+| 20 | the dawn: his hands tying the thread round the wrist | Pho's | CUT AWAY | his face as he ties it, his eyes down to the wrist, his hands under the picture (his left hand has no finger bones and lay straight along the wrist); his hands drawn back before the insert of the knotted thread | A 137.4, 140.9; his face again 143.6 |
+
+What it costs: the hands that were the films' own work (the held phone's turning, f2PhoneFace; the strip hung from the
+pinch, f2PillsIn; the tap's aim for a hand, f2TapGeo; the bag's placement on him, f2PhoBag) are taken out with them
+(7f0319a).
