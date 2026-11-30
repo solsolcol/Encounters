@@ -449,8 +449,9 @@
       F2W.band = mk(0.018, 0.005, 0.0045, F2RED, true, 0.9);
       F2W.band2 = mk(0.018, 0.008, 0.009, 0xff5040, true, 0.35);
       F2W.mark = mk(0.018, -0.0011, 0.0026, 0xb04a46, false, 0.85);
-      F2W.thread = mk(0.0168, 0.0008, 0.0006, 0xf2efe6, false, 1.0);
-      F2W.thread2 = mk(0.0192, 0.0008, 0.0006, 0xf2efe6, false, 1.0);
+      /* (two turns 3.2 mm apart, 1.1 mm thick: 2.4 mm apart and 1.2 thick they read as one band, run w25's insert) */
+      F2W.thread = mk(0.0165, 0.0008, 0.00055, 0xf2efe6, false, 1.0);
+      F2W.thread2 = mk(0.0197, 0.0008, 0.00055, 0xf2efe6, false, 1.0);
       const f = F2W.thread.userData.fit; F2W.fit = { slice: f.n, rMax: +f.rx.toFixed(4), rMin: +f.rn.toFixed(4), unit: +f.sp.toFixed(3) };
       /* the knot: a small knot, a lump twice the thread's width where the two turns are tied, and its two cut ends, 6 mm,
          laid each frame on the turn's side his eye sees (at 14 mm, 1.6 mm thick and standing out from the skin to either
@@ -938,11 +939,12 @@
       /* (it comes up from under the lens and settles over his eyes, slipping down off them as his sight opens) */
       /* (drawn at last, at 9 cm up its lower edge stood at 79 % of a phone's picture, in the vignette's dark: no room under it,
          run v19's phone at 14.2 s; 1.5 cm higher it stands at about 64 %, the room's sliver under it) */
-      /* (1 cm lower and its lower edge tipped 7 degrees about the lens's line, so the room shows only as a thin sliver under
-         it, thicker at the right: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at 14.2 s) */
-      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.095, -0.17);
+      /* (3 cm lower and its lower edge tipped 10 degrees about the lens's line, so the room shows only as a thin sliver under
+         it, thicker at the right: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at 14.2 s;
+         at 9.5 cm and 7 degrees, still the lowest sixth, run w25) */
+      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.075, -0.17);
       f2Cushion.rotation.order = 'ZXY';
-      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.12 + 0.02 * Math.sin(t * 0.7));
+      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.18 + 0.02 * Math.sin(t * 0.7));
       f2Cushion.scale.setScalar(0.62);
     }
     function worldOven(text) { if (F2.oven !== text) { F2.oven = text; WORLD.ovenClock(text); } }
@@ -1065,17 +1067,16 @@
         K.push({ t: E.drawer + 0.5, e: dr, a: [kn.x, 0.92, LIV.z0 + 0.4], fp: 60, fd: 52, n: 'C:drawer', stop: true });
         K.push({ t: E.tap - 0.1, e: [dr[0] + 0.05, dr[1], dr[2]], a: [kn.x + 0.1, 0.95, LIV.z0 + 0.3], fp: 60, fd: 52, n: 'C:pills', stop: true });
         /* (THE TAP IS HEARD, not shown (R17, "skip the unnecessary ones"; the coordinator, 30 Nov: its water a grey tube and
-           its tap two bars, h20's phone at 6.9 s): along the counter past the sink his look goes down to his oven's clock,
-           3:03 in green in the dark, as the water runs; the sink and its tap stay out of the picture on a phone and a desk
-           (from the eye, the tap stands 68 degrees left of the look, past a desk's 33) */
-        const ck = [F2HX + 1.1, EYE - 0.04, kn.z + 0.05], clk = [F2P.oven.x, F2P.oven.y + 0.01, F2P.oven.z];
-        K.push({ t: E.tap + 0.9, e: ck, a: clk, fp: 50, fd: 44, n: 'C:clock', stop: true });
-        K.push({ t: E.sofa0, e: [ck[0] + 0.02, ck[1] - 0.01, ck[2] - 0.04], a: clk, fp: 48, fd: 42, n: 'C:clock2', stop: true });
+           its tap two bars, h20's phone at 6.9 s): he stays at his drawer, the strip of pills floating before him as the water
+           runs off the picture's right, and it goes down as he takes them (f2Float); the sink's water stream stands 44 degrees
+           right of the look, past a desk's 38. A look down at his oven's clock instead, tried in run w25, showed its digits
+           half under the counter's lip and the turn there passed over dark cupboard fronts) */
+        K.push({ t: E.sofa0, e: [dr[0] + 0.05, dr[1] - 0.01, dr[2] - 0.02], a: [kn.x + 0.12, 0.94, LIV.z0 + 0.3], fp: 58, fd: 50, n: 'C:pills2', stop: true });
         /* (at his sofa 0.4 s sooner, so he sits over 0.9 s and lies back over 0.9: in 0.7 s and then 0.7 the eye fell at 1.5 m a
            second, measured as a move) */
-        /* (along the counter first, behind his teacher's chair: straight from the tap his way crossed the chair's back corner,
-           the film's eye against its footprint, measured) */
-        f2WalkKeys([[ck[0], ck[2]], [F2HX + 0.3, -1.55], [F2HX - 0.6, -0.65], [F2HX - 1.6, -0.25], [lie[0] + 0.8, -0.3]], E.sofa0 + 0.4, E.lie - 0.4, EYE, { a: [lie[0] - 0.6, 0.6, sf.z], fp: 62, fd: 54, n: 'C:tosofa' }).slice(1).forEach(q => K.push(q));
+        /* (from his drawer, clear of his teacher's chair by 0.37 m (from the tap, straight, his way crossed the chair's back
+           corner, the film's eye against its footprint, measured: so it ran along the counter first)) */
+        f2WalkKeys([[dr[0] + 0.05, dr[2]], [F2HX - 0.6, -0.65], [F2HX - 1.6, -0.25], [lie[0] + 0.8, -0.3]], E.sofa0 + 0.4, E.lie - 0.4, EYE, { a: [lie[0] - 0.6, 0.6, sf.z], fp: 62, fd: 54, n: 'C:tosofa' }).slice(1).forEach(q => K.push(q));
         K.push({ t: E.lie + 0.5, e: [lie[0] + 0.35, 1.05, lie[2] + 0.25], a: [lie[0] - 0.3, 1.4, lie[2] + 0.6], fp: 64, fd: 56, n: 'C:sit' });
         /* (his head on the sofa's arm, turned a little toward his glass: under the cushion the picture's lowest fifth is the top of
            his glass doors and the city's night through them; looking straight up, it was his ceiling, as dark as the cushion,
@@ -1363,7 +1364,8 @@
              see it (the library's place: its hand a third of the way down the picture; in the reach the strip rode the
              picture's foot, never seen, photographed), one to his mouth, his hand under the tap; one pose at a time, each
              let back to rest before the next (two poses' shares never meet) */
-          const r = f2bell(t, E.drawer - 0.2, E.drawer + 0.3, E.pills - 0.45, E.pills - 0.2), pl = f2bell(t, E.pills - 0.2, E.pills + 0.15, E.pills + 0.55, E.pills + 0.8);
+          /* (the strip held before him through the tap's water, and down as he takes them: the tap is heard, never shown) */
+          const r = f2bell(t, E.drawer - 0.2, E.drawer + 0.3, E.pills - 0.45, E.pills - 0.2), pl = f2bell(t, E.pills - 0.2, E.pills + 0.15, E.tap + 1.3, E.tap + 1.6);
           const m = f2bell(t, E.pills + 0.8, E.pills + 1.05, E.tap - 0.2, E.tap + 0.1);
           /* (his hand out from under the water before it goes to his mouth: the two shares met from 7.9 to 8.2 s and the mouth
              took over the frame its share began, the reach dropped from 0.84 to nothing: run t16's phone at 8.1 s) */
@@ -1570,9 +1572,9 @@
            his teacher's face again for his last thought */
         { t: u(D.tie), e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.21, across[2]], fp: 32, fd: 26, n: 'dawn:tieface', cut: true },
         { t: uIns - 0.05, e: [tE[0], tE[1] - 0.05, tE[2] - 0.26], a: [across[0], 1.21, across[2]], fp: 30, fd: 24, n: 'dawn:tieface2', stop: true },
-        /* (the insert: his wrist laid on his table and his eyes down on it, the table's top behind it (the coordinator, 30 Nov,
-           of h20's insert at 140.9 s: "frame the wrist against the table rather than his chest, and use a lens that does not
-           blow the arm up so far"): F2DW.insEye, insAim, insFov, and his arm drawn 7 cm further off in the hands' pass) */
+        /* (the insert: his wrist held over his table, the breakfast on it behind (the coordinator, 30 Nov, of h20's insert at
+           140.9 s: "frame the wrist against the table rather than his chest, and use a lens that does not blow the arm up so
+           far"): F2DW.insEye, insAim, insFov, and his arm drawn 12 cm further off in the hands' pass) */
         { t: uIns, e: F2DW.insEye, a: F2DW.insAim, fp: F2DW.insFov, fd: F2DW.insFov, n: 'dawn:knot', cut: true },
         { t: uFace - 0.05, e: [F2DW.insEye[0], F2DW.insEye[1] - 0.01, F2DW.insEye[2] - 0.03], a: F2DW.insAim, fp: F2DW.insFov - 1, fd: F2DW.insFov - 1, n: 'dawn:knot2', stop: true },
         { t: uFace, e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.2, across[2]], fp: 34, fd: 28, n: 'dawn:face', cut: true },
@@ -1604,16 +1606,19 @@
     F2DW.tieEye = [F2DW.tableEye[0], F2DW.tableEye[1] - 0.09, F2DW.tableEye[2] - 0.28];
     F2DW.tieWant = [HIS.chair1.x - 0.02, F2DW.TOP + 0.15, HIS.dining.z - 0.37];
     /* THE INSERT'S OWN LENS, once his teacher's hands are drawn back from the wrist (the reach above still goes to tieWant,
-       where no wrist is drawn): sitting up, 12 cm in from where he sits, his eyes 38 degrees down on his table before him, so
-       the table's top is all that stands behind his wrist (the picture's top edge, under the letterbox, meets the table 12 cm
-       short of its far edge: his teacher's lap and hands are above it); on that lens (s = tan 18 / tan 26 = 0.67) his wrist,
-       drawn 0.42 m off in the hands' pass (pushed 7 cm further off: `insArm`), stands as a wrist 0.63 m off, and the table's
-       top along its line is 0.62 m off: laid on the table. At 20 degrees from his leaning eye, the wrist stood against his
-       teacher's chest and filled a third of the picture, h20's insert at 140.9 s) */
+       where no wrist is drawn): sitting up, 12 cm in from where he sits, his eyes down to his left on his table, 23 degrees
+       down and 42 to the left, on the breakfast his teacher brought (the paper bag and the two cups: their own sheets hold
+       up close, the bag's about 3,900 texels a metre); his wrist at the picture's foot over the table's top between him and
+       them. His teacher stands 29.6 degrees and more to the right of the look, past a desk's 27.5, his hands 31.9. On that
+       lens (s = tan 18 / tan 26 = 0.67) his wrist, drawn 0.47 m off in the hands' pass (pushed 12 cm further off:
+       `insArm`), stands as a wrist 0.70 m off, 8 cm over the table (the table's top along its line is 0.84 m off). At 20
+       degrees from his leaning eye, the wrist stood against his teacher's chest and filled a third of the picture, h20's
+       insert at 140.9 s; looking straight down at the table, run w25, the table's own sheet (316 texels a metre) was drawn
+       some 14 pixels a texel, smeared, its charts' seams light streaks) */
     F2DW.insEye = [HIS.chair1.x, 1.17, HIS.chair1.z - 0.12];
-    F2DW.insAim = [HIS.chair1.x - 0.04, F2DW.TOP, HIS.dining.z + 0.08];
+    F2DW.insAim = [F2DW.food[0] - 0.03, F2DW.TOP + 0.07, F2DW.food[2] + 0.02];
     F2DW.insFov = 36;
-    F2DW.insArm = [0, 0, -0.07];
+    F2DW.insArm = [0, 0, -0.12];
     const F2TIE = { geo: null }, _wa = new THREE.Vector3();
     /* his held left wrist in the hands' camera at the reach the tie holds it at (metres; the place the hands' pass draws it,
        measured once for this screen's shape: the pose is laid, read and left for the frame to lay its own) */
