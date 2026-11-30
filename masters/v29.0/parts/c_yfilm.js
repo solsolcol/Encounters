@@ -998,7 +998,8 @@
     /* MARCUS: waiting by the stair door, his phone in his hand; he looks up the street at the taxi's lights, comes to meet
        them, says his line; looks up at her windows (M3); turns to the stair door and in; the climb ahead of them, a stop to
        look back down at the street door; at her door: two knocks, his line; in, to his chair by the door */
-    const MK_REST1 = ['Idle_3', 1.4, 0.32, true];
+    /* (build 9, 30 Nov: Meshy's plain Idle at its own pace, as it comes: Idle_3 held both arms out, palms forward) */
+    const MK_REST1 = ['Idle', 1.4, 1, true];
     function openMarcus1(t, T) {
       const P = cast.marcus; if (!P || !P.ready) return;
       if (t < T.stair) {
@@ -1154,7 +1155,10 @@
     /* GRACE: at her door when it opens, her phone in her hand, her eyes going past them down the stairs as she steps back;
        inside, standing just inside the door facing the room, her reflection facing the stairs; then to the sofa (the play's
        place), her reflection turning to follow a beat late */
-    const GR_REST1 = ['Idle_3', 2.2, 0.3, true];
+    const GR_REST1 = ['Idle', 2.2, 1, true];   // (build 9: Meshy's plain Idle at its own pace, as it comes)
+    /* her sofa take in its UPRIGHT STRETCH on a film's clock (c_cast.js GSOFA_WIN, the play's own window: the take folds her
+       over from 4 to 10 s, build 9), there and back on a cosine as the play's window runs it */
+    const gsofaUp1 = (t) => GSOFA_WIN[0] + GSOFA_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / GSOFA_WIN[2]));
     function openGrace1(t, T) {
       const P = cast.grace; if (!P) return;
       const shown = t > T.lock + 0.2; f1Show(P, shown); if (!shown) { PROPS1.grPhone.visible = false; if (WORLD.reflect) WORLD.reflect.set('grace', { face: null }); return; }
@@ -1165,7 +1169,7 @@
            it, and a turn to walk it would spin her) */
         const L = OPEN1.land.grace;
         put(P, L.x, L.z, L.ry, 0);
-        f1Speak(P, t, GR_REST1, [[T.gr1, SECS.gr51o1, 'Idle_3']]);
+        f1Speak(P, t, GR_REST1, [[T.gr1, SECS.gr51o1, 'Idle']]);
         /* her look: to Marcus, to his teacher, and then past them, down the stairs */
         /* (R21: his teacher no longer thanks her, so after her line her eyes go past them, down the stairs; her phone is not in
            her hand at the door: it served nothing she says or does there, and a hand holding it would curl, R20) */
@@ -1351,7 +1355,7 @@
       /* (her one step forward and back: her walk laid over her standing by the step's own share, its weight greatest at
          the middle of the step, one step of the walk's cycle along it) */
       /* (R35: her sit is Meshy's Chair_Sit_Idle_F, playing on the film's clock as it comes) */
-      pose(P, P.acts.gsofa ? 'gsofa' : 'Idle_3', t, true);
+      pose(P, P.acts.gsofa ? 'gsofa' : 'Idle', gsofaUp1(t), true);
       /* her left hand to her open bag beside her and stopped there (6 to 9 s); then the packet out, and held out over the
          table to his teacher's palm as she stands, her fingers closed on it, bent to him (9.5 to 12.5 s); let go; her hand back */
       /* (R35: no hand of hers laid: she looks to her bag, then back to him as she gives her yes; the packet is on the plate at
@@ -1368,8 +1372,9 @@
          the film ending on the bowl) */
       /* (27 Nov, PLAY's clipscan of the breaking: 0.17 m nearer, at z -0.85, he stood 5 cm into the sofa's back; z -0.93, the
          breaking's own station since 1187810, clears it, and he leans further over to her shoulder) */
-      /* (R35: Meshy's Idle_3 at its own pace (it was slowed to three tenths here), and no hand on her shoulder: no lean, no arm laid) */
-      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.93, M.ry, 0); pose(P, 'Idle_3', 1.2 + t, true);
+      /* (R35: Meshy's stand at its own pace (it was slowed to three tenths here), and no hand on her shoulder: no lean, no arm laid;
+         build 9: his plain Idle, where Idle_3 held both arms out behind her, palms forward, fingers spread) */
+      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.93, M.ry, 0); pose(P, 'Idle', 1.2 + t, true);   // (build 9: Meshy's plain Idle)
       const on = 0;
       /* (her shoulder is 0.7 m from his across the sofa's back: he leans over it to lay his hand there, as a person does;
          photographed 27 Nov, leaning 0.28 rad his left hand stopped short of her shoulder, over her bowed head) */
@@ -1678,7 +1683,7 @@
       /* her long breath out, then quiet crying, her hands over her face (her written take's EARLY window only: its later fold
          to her knees is far more than the plan's "cries quietly": people/RECORD.md 4); her phone; her small thank you */
       if (P.acts.gcry && tau >= T.cry) { const u = c01((tau - T.cry) / 2.2); pose(P, 'gcry', lp(0.0, 1.6, smo(u)) + 0.05 * Math.sin(tau * 1.7) * u, false); }
-      else pose(P, P.acts.gsofa ? 'gsofa' : 'Idle_3', tau, true);   // (R35: Meshy's sit, playing on the film's clock as it comes)
+      else pose(P, P.acts.gsofa ? 'gsofa' : 'Idle', gsofaUp1(tau), true);   // (R35: Meshy's sit, on the film's clock as it comes, in its upright stretch: build 9)
       /* (R35/R37, 30 Nov: no hand of hers laid by code: her crying is her bowed head over her lap and its sound; her phone is
          turned over at the cut away from it, unseen) */
       f1Gaze(P, tau, [[0, [ON_CLOTH.plate.x, CLOTH_Y, ON_CLOTH.plate.z]], [T.cry, [0.4, 0.5, 0.4], 1.2], [T.phone + 0.3, () => [GRPHONE1.x, GRPHONE1.y, GRPHONE1.z], 0.6], [T.c2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.8], [T.g1 - 0.2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.5]], 0.8, 0.75, 0.05);
@@ -1698,7 +1703,7 @@
       /* (he stands behind the sofa from the cut to the two of them, T.c3 - 0.3: 27 Nov, the rows: risen 0.5 s before it he
          was seen to jump at the edge of the insert from above, 26 to 42 px tall) */
       if (P.acts.kneelhold && tau < T.c3 - 0.3) { put(P, M.x, M.z, faceTo(M.x, M.z, M.to[0], M.to[1]), 0); pose(P, 'kneelhold', 1.4 + 0.25 * Math.sin(tau * 0.6), false); }
-      else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, ['Idle_3', 1.2, 0.3, true], [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.55]]); }
+      else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, ['Idle', 1.2, 1, true], [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.55]]); }
       f1Gaze(P, tau, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED)], [T.c3 - 0.2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.8]], 0.8, 0.75, 0.04);
     }
     function cordPacket1(tau, T, t) {

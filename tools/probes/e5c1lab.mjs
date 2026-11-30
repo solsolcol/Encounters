@@ -3,6 +3,7 @@
    running (the bodies in their takes) or a JS snippet run first (PRE, in the page: `S` the stage). Writes OUT/<name>.png and
    prints the cast's state (each body's take, seat report, where it stands) and every page error.
      ENC_DIST=<snapshot> CHROMIUM_PATH=... VIEW=phone|desktop PHASE=room VIEWS='[["gside",2.4,0.9,-0.3,0.42,0.7,-0.3,40]]'
+     (or a view by the body: ["ghands","BODY:grace:Hand$:0.55:0:0.3",0,0,0,0,0,40], the lens 0.55 m ahead of her hand, 0.3 up)
        [PRE='...'] [CHFILE=<e5c1.js>] [OUT=dir] node tools/probes/e5c1lab.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -30,10 +31,23 @@ await frames(20);
 /* (PRE2 and VIEWS2: a second snippet run after the first views, and its own views: a thing before and after a change in
    one boot) */
 const VIEWS2 = JSON.parse(process.env.VIEWS2 || '[]');
-for (const [name, x, y, z, lx, ly, lz, fov, hide = 1] of VIEWS.concat(process.env.PRE2 ? [['@PRE2']] : [], VIEWS2)) {
+for (let [name, x, y, z, lx, ly, lz, fov, hide = 1] of VIEWS.concat(process.env.PRE2 ? [['@PRE2']] : [], VIEWS2)) {
   /* (["@JS", "<code>"] anywhere in VIEWS or VIEWS2: a snippet run in the page there, its answer printed, a third state and on) */
   if (name === '@JS') { const r = await p.evaluate((src) => { const S = window.__enc.stage, E = window.__enc; return String(new Function('S', 'E', src)(S, E)); }, x); console.log('JS', r); await frames(20); continue; }
   if (name === '@PRE2') { const r = await p.evaluate((src) => { const S = window.__enc.stage, E = window.__enc; return String(new Function('S', 'E', src)(S, E)); }, process.env.PRE2); console.log('PRE2', r); await frames(20); continue; }
+  /* (a view BY THE BODY: x a string 'BODY:<cast key>:<bone regex>:<ahead m>:<aside m>:<up m>' puts the lens that far from the
+     bone, in the person's own frame (ahead along his facing, aside to his left), looking at the bone: a close view that
+     follows the body wherever its take sits it, never a number written for where it sat before (build 8's lab, 30 Nov
+     2026: the hands' view written for the old seat stood inside Grace) */
+  if (typeof x === 'string' && x.startsWith('BODY:')) {
+    const at = await p.evaluate((spec) => { const [, key, re, ahead, aside, up] = spec.split(':'); const P = window.__enc.stage.dbg.cast[key]; if (!P) return 'no body ' + key;
+      const root = P.model || P.group; root.updateWorldMatrix(true, true); const R = new RegExp(re); let bone = null; root.traverse(o => { if (!bone && o.isBone && R.test(o.name)) bone = o; }); if (!bone) return 'no bone ' + re;
+      const V = bone.position.constructor, b = bone.getWorldPosition(new V()), q = P.group.getWorldQuaternion(new bone.quaternion.constructor());
+      const f = new V(0, 0, 1).applyQuaternion(q), l = new V(1, 0, 0).applyQuaternion(q); f.y = 0; f.normalize(); l.y = 0; l.normalize();
+      const c = b.clone().addScaledVector(f, +ahead).addScaledVector(l, +aside); c.y += +up; return [c.x, c.y, c.z, b.x, b.y, b.z].map(v => +v.toFixed(4)); }, x);
+    if (typeof at === 'string') { console.log('VIEW', name, at); continue; }
+    console.log('VIEW', name, JSON.stringify(at)); [x, y, z, lx, ly, lz] = at;
+  }
   await p.evaluate(([x, y, z, lx, ly, lz, fov, hide]) => { const E = window.__enc; E.kit.pose('lying', { y, yaw: 0, span: 9, pitchLo: -1.5, pitchHi: 1.5, secs: 0.01 }); E.kit.root(true);
     E.yaw.position.set(x, y, z); const dx = lx - x, dz = lz - z, dy = ly - y; E.yaw.rotation.y = Math.atan2(-dx, -dz); E.pitch.rotation.x = Math.atan2(dy, Math.hypot(dx, dz));
     if (fov) E.kit.lens(fov, { secs: 0 }); else E.kit.lens(null, { secs: 0 });

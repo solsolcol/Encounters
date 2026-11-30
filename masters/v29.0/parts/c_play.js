@@ -1653,7 +1653,7 @@
       if (cast.grace) { grace5.up = false; rest(cast.grace, fade); }
       if (cast.marcus) {
         const M = STATION[p] && STATION[p].marcus;
-        if (M && M.stand) hold(cast.marcus, 'Idle_3', null, null, fade); else rest(cast.marcus, fade); }
+        if (M && M.stand) hold(cast.marcus, 'Idle', null, null, fade); else rest(cast.marcus, fade); }   // (build 9: Meshy's plain Idle)
       gazeRest(cast.pho); gazeRest(cast.marcus); gazeRest(cast.grace);
     }
 

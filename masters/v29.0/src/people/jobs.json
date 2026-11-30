@@ -97,6 +97,14 @@
    "walk": 73348280
   },
   "takes": {
+   "idle0": {
+    "actions": [
+     0
+    ],
+    "credits": 3,
+    "size": 73743080,
+    "task": "01a22e73-3b36-7310-a0ca-22127fc648e1"
+   },
    "lib": {
     "actions": [
      32,
@@ -235,6 +243,22 @@
    "walk": 50621976
   },
   "takes": {
+   "armsx": {
+    "actions": [
+     364
+    ],
+    "credits": 3,
+    "size": 50806156,
+    "task": "01a22e7b-7de0-73ea-a3ad-fd6004f4d652"
+   },
+   "idle0": {
+    "actions": [
+     0
+    ],
+    "credits": 3,
+    "size": 51032024,
+    "task": "01a22e72-bdb5-7285-8a9c-08fb6bfd901d"
+   },
    "lib": {
     "actions": [
      33,

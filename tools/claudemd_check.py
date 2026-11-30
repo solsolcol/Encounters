@@ -21,14 +21,18 @@ def atoms(text):
     def add(kind, v):
         v = v.strip()
         if v: out.setdefault(kind, set()).add(v)
-    for m in re.finditer(r'"([^"]{6,})"', t): add('quote', m.group(1))
+    # every quote mark paired with the next, short quotes too ("Yes"), so a short one never flips which marks open and
+    # which close (a flipped pairing reads the prose BETWEEN his quotes as a quote and never reads his quotes at all)
+    for m in re.finditer(r'"([^"]*)"', t):
+        if len(m.group(1)) >= 6: add('quote', m.group(1))
+    if t.count('"') % 2: print('WARNING: an odd number of quote marks; every quote after the stray one is paired wrongly')
     for m in re.finditer(r'`([^`]+)`', t): add('code', m.group(1))
     for m in re.finditer(r'\bv\d+(?:\.\d+)+\b', t): add('version', m.group(0))
     for m in re.finditer(r'\bR\d{1,3}\b', t): add('rnum', m.group(0))
     for m in re.finditer(r'https?://[^\s)>\]]+', t): add('url', m.group(0).rstrip('.,;'))
     for m in re.finditer(r'\b[0-9a-f]{7,40}\b', t):
         if re.search(r'[a-f]', m.group(0)) and re.search(r'\d', m.group(0)): add('hex', m.group(0))
-    for m in re.finditer(r'(?<![\w/.-])(?:[\w.-]+/)+[\w.*<>-]+', t): add('path', m.group(0).rstrip('.,;:'))
+    for m in re.finditer(r'(?<![\w/.-])(?:[\w.-]+/)+[\w.*<>-]+', t): add('path', m.group(0).rstrip('.,;:*'))   # (a path in bold carries the ** that closes it)
     for m in re.finditer(r'\b[\w-]+\.(?:md|js|mjs|py|sh|json|glb|html|bin|xlsx|txt|png|jpg|mp3|ogg|fbx|bundle|zip|css)\b', t): add('file', m.group(0))
     for m in re.finditer(r'\b[A-Za-z_]\w*(?:\.\w+)+\(?\)?', t):
         v = m.group(0)
