@@ -9,6 +9,7 @@ read 11 Nov 2026; masters/v26.0/make.sh has the list), never from memory.
 usage:
   python3 -I masters/v29.0/people/meshy.py model  <jobs.json>      # image-to-3D for every job at once, wait, download
   python3 -I masters/v29.0/people/meshy.py rig    <name> [height]  # auto-rig the model made for <name>
+  MODEL_FILE=<glb> python3 -I masters/v29.0/people/meshy.py rig <newname> [height]   # rig our own copy of a model (R35)
   python3 -I masters/v29.0/people/meshy.py anim   <name> <set> <id,id,...>   # library actions onto <name>'s rig, one file
   python3 -I masters/v29.0/people/meshy.py motion <name> <set> <motion_task_id>   # a text-to-motion clip onto the rig
   python3 -I masters/v29.0/people/meshy.py refetch <name> <set>                   # a take's file again from its task (free)
@@ -193,9 +194,14 @@ def cmd_collect(names, thumbs_only=False):
 
 
 def cmd_rig(name, height='1.70'):
-    L = ledger()[name]
-    body = {'input_task_id': L['image_to_3d'], 'height_meters': float(height), 'skeleton_template': 'meshyrig',
-            'include_fingers': True}
+    # (R35, 30 Nov 2026: Meshy keeps a task three days, and the people's model tasks were gone by then: MODEL_FILE rigs a
+    #  model from our own copy of it, sent as a data URI (Meshy takes one of up to 100 MB, 380,000 triangles); the name is a
+    #  new row of the ledger, its file named for it)
+    mf = os.environ.get('MODEL_FILE')
+    L = ledger().get(name, {})
+    src = {'model_url': 'data:model/gltf-binary;base64,' + base64.b64encode(open(mf, 'rb').read()).decode()} if mf else {'input_task_id': L['image_to_3d']}
+    if mf: note(name, model_file=os.path.relpath(mf, os.path.join(HERE, '..', '..', '..')))
+    body = dict(src, height_meters=float(height), skeleton_template='meshyrig', include_fingers=True)
     try:
         tid = call('POST', '/rigging', body)['result']
     except SystemExit as e:
@@ -203,7 +209,7 @@ def cmd_rig(name, height='1.70'):
         print('  fingers refused (422): rigging without finger bones', flush=True)
         body['include_fingers'] = False
         tid = call('POST', '/rigging', body)['result']
-    note(name, rig=tid, rig_settings=body)
+    note(name, rig=tid, rig_settings={k: v for k, v in body.items() if k != 'model_url'})
     print('started rig', name, tid, flush=True)
     t = wait('/rigging', tid, 'rig ' + name)
     r = t['result']
