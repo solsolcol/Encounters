@@ -588,7 +588,12 @@
         const sh = W(ar), u = el.clone().sub(sh).normalize(), phi = Math.acos(Math.max(-1, Math.min(1, u.dot(e)))) * D;
         let turn = null; if (phi > 25) { const h = new THREE.Vector3().crossVectors(u, e).normalize(), med = h.clone().multiplyScalar(side), dn = u.clone().addScaledVector(e, -u.dot(e)).normalize();
           turn = +(Math.atan2(ne.dot(dn), ne.dot(med)) * D).toFixed(1); }
-        out[S0[0]] = { forearmTurn: turn, elbowRoll: rollOf(ar, fa, hd.position.clone()), wristRoll: rollOf(fa, hd, m1.position.clone()), palmUp: +n.y.toFixed(2),
+        /* (R20, the coordinator, 30 Nov: with the forearm's twist bones (twistSplit) the hand is read against the LAST of them,
+           and each piece of the forearm against the one before: read against the forearm bone, the hand carried six sevenths
+           of the turn the twist spreads) */
+        const TW = P.twist && P.twist[S0] && sk.bones.indexOf(P.twist[S0].bones[0]) >= 0 ? P.twist[S0].bones : null;
+        const pieces = TW ? [fa].concat(TW).slice(1).map((b, k) => rollOf(k ? TW[k - 1] : fa, b, hd.position.clone())) : null;
+        out[S0[0]] = { forearmTurn: turn, elbowRoll: rollOf(ar, fa, hd.position.clone()), wristRoll: rollOf(TW ? TW[TW.length - 1] : fa, hd, m1.position.clone()), pieces, palmUp: +n.y.toFixed(2),
           wristFlex: +(Math.atan2(f.dot(ne), f.dot(e)) * D).toFixed(1), wristDev: +(Math.atan2(f.dot(re), f.dot(e)) * D).toFixed(1) }; }
       return out;
     }
@@ -601,7 +606,9 @@
       P.group.updateWorldMatrix(true, true);
       const D = 180 / Math.PI, bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null, W = (b) => b.getWorldPosition(new THREE.Vector3());
       const ang = (a, b) => +(Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * D).toFixed(1);
-      const arm = armRead(who), sink = handSink(who), out = {};
+      /* (R20, the coordinator, 30 Nov: handSink lays the body without its arms and puts the take's fingers back, so it runs
+         FIRST, the hands are laid again (thumbTick), and only then are the arms and the fingers read) */
+      const sink = handSink(who); thumbTick(); P.group.updateWorldMatrix(true, true); const arm = armRead(who), out = {};
       for (const sd of ['Left', 'Right']) { const hd = bone(sd + 'Hand'), n = palmOf(P, sd); if (!hd || !n) continue;
         const wr = W(hd), R = { fingers: {}, gaps: [], palmFromDown: ang(n, new THREE.Vector3(0, -1, 0)) }, first = {};
         for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) { const ch = []; for (let k = 1; k <= 4; k++) { const b = bone(sd + 'Hand' + f + k); if (b) ch.push(b); } if (!ch.length) continue;
@@ -1128,8 +1135,12 @@
     function thumbTick(st) {
       const cine = st === 'cine';
       for (const P of [cast.marcus, cast.grace]) { if (!P || !P.ready) continue;
-        twistEnsure(P); const w = cine ? 0 : flatW(P);
-        twistSplit(P, w); handsFlat(P, w); }
+        twistEnsure(P);
+        /* (R20, the coordinator, 30 Nov: under a film the film's own pose is kept, but the forearm's turn it leaves is spread
+           along the forearm's twist bones as in play (twistSplit moves no hand: the forearm turns about its own line and the
+           hand is turned back by as much); the fingers are the films' own to lay, flat: c_yfilm.js f1FlatAll) */
+        if (cine) { if (P.twist) twistSplit(P, 1); continue; }
+        const w = flatW(P); twistSplit(P, w); handsFlat(P, w); }
     }
     /* (the lab's: a flight stopped at its moment t, to be photographed; null lets it go) */
     function flAt(name, t) { if (name == null) { FL.freeze = false; flLand(); return null; }

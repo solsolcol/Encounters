@@ -111,6 +111,9 @@
       if (C.sep) { L.lift = C.lift || 0; R.lift = C.lift || 0; } else R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
       P.clasped = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = only;
       P.handsFlat = !!C.flat; P.handsOnly = only;
+      /* (R20, the coordinator, 30 Nov: a hand laid flat on these rigs needs its forearm turned 160 to 200 degrees, so the
+         forearm turns along its length on twist bones of its own: c_play.js twistEnsure, twistSplit) */
+      P.twistOn = !!C.flat;
       if (P.restHands) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd], tl = C[sd].tilt; if (!r || !tl) continue;
         const n0 = r.n.clone(); r.n.applyAxisAngle(r.f, tl).normalize(); r.W.addScaledVector(n0, 0.02).addScaledVector(r.n, -0.02); }
       if (P.restHands && C.drop) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd]; if (r) r.W.y -= C.drop; }

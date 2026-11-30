@@ -86,7 +86,7 @@
     sfxFade(T.land - 0.35, T.land + 0.15, 'u51stair');                        // (the steps end as they stand at her door)
     sfx(T.tube, 'u51tube', 0.7);                                               // the tube flickers twice, its hum dropping out
     /* THE LANDING: two knocks, Marcus's line, the lock and the old hinge, Grace's line (his teacher says nothing: R21) */
-    sfx(T.knock - 0.82, 'u51knock', 0.8);                                      // (its knocks 0.82 and 1.11 s into it)
+    /* (R20, 30 Nov: no knock: a knock is a fist, so it is neither shown nor heard; Marcus calls her through her door) */
     sfx(T.mk2, 'mk51o2', 1);                                                   // "Grace? They're here."
     sfx(T.lock - 1.31, 'u51unlock', 0.7); sfx(T.lock + 0.1, 'u51hinge', 0.6);  // the lock; the door's old hinge as it opens
     sfx(T.gr1, 'gr51o1', 1);                                                   // "Come in. Sorry about the mess."

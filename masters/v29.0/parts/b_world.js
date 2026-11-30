@@ -465,7 +465,7 @@
       for (const w of [WIN.A, WIN.B]) {
         const zm = (w.z0 + w.z1) / 2, fw = w.z1 - w.z0, fr = 0.06, xm = X + 0.12;
         /* the frame, the casements' meeting stile, the transom under the fanlight, and a sill board inside */
-        boxW(mTimber, xm, WIN.sill + fr / 2, zm, 0.1, fr, fw, 63); boxW(mTimber, xm, WIN.head - fr / 2, zm, 0.1, fr, fw, 63);
+        boxW(mTimber, xm, WIN.sill + fr / 2 - 0.002, zm, 0.1, fr, fw, 63); boxW(mTimber, xm, WIN.head - fr / 2, zm, 0.1, fr, fw, 63);   // (R23: the frame's foot 2 mm into the wall, off the reveal's plane)
         boxW(mTimber, xm, (WIN.sill + WIN.head) / 2, w.z0 + fr / 2, 0.1, WIN.head - WIN.sill, fr, 63); boxW(mTimber, xm, (WIN.sill + WIN.head) / 2, w.z1 - fr / 2, 0.1, WIN.head - WIN.sill, fr, 63);
         boxW(mTimber, xm, (WIN.sill + WIN.head - WIN.fan) / 2 + 0.0, zm, 0.09, WIN.head - WIN.fan - WIN.sill, 0.05, 63);
         boxW(mTimber, xm, WIN.head - WIN.fan, zm, 0.1, 0.06, fw, 63);
@@ -538,10 +538,12 @@
       boxW(mStairWhite, STREET.shop, (GY - 0.3) / 2, (Z1 - 2.9) / 2, 0.15, -0.3 - GY, -2.9 - Z1, 63);
       boxW(mStairWhite, STREET.shop, (GY - 0.3) / 2, (Z0 - 0.15 + Z0) / 2, 0.15, -0.3 - GY, 0.15, 63);
       /* her door's frame on the landing side */
-      boxW(mTimberDark, FRONT.x0 - 0.16, 1.06, -2.88, 0.04, 2.14, 0.06); boxW(mTimberDark, FRONT.x0 - 0.16, 1.06, -1.87, 0.04, 2.14, 0.06);
-      boxW(mTimberDark, FRONT.x0 - 0.16, 2.15, -2.375, 0.04, 0.06, 1.07);
-      boxW(mTimberDark, FRONT.x0 + 0.005, 1.06, -2.88, 0.02, 2.14, 0.06); boxW(mTimberDark, FRONT.x0 + 0.005, 1.06, -1.87, 0.02, 2.14, 0.06);
-      boxW(mTimberDark, FRONT.x0 + 0.005, 2.15, -2.375, 0.02, 0.06, 1.07);
+      /* (R23, 30 Nov: coplanar.mjs found her door's frame flush with the wall opening's white reveals, dark and white
+         fighting at both jambs and the head through 149 of 223 moments: each piece now stands 2 mm proud into the opening) */
+      boxW(mTimberDark, FRONT.x0 - 0.16, 1.06, -2.878, 0.04, 2.14, 0.06); boxW(mTimberDark, FRONT.x0 - 0.16, 1.06, -1.872, 0.04, 2.14, 0.06);
+      boxW(mTimberDark, FRONT.x0 - 0.16, 2.148, -2.375, 0.04, 0.06, 1.07);
+      boxW(mTimberDark, FRONT.x0 + 0.005, 1.06, -2.878, 0.02, 2.14, 0.06); boxW(mTimberDark, FRONT.x0 + 0.005, 1.06, -1.872, 0.02, 2.14, 0.06);
+      boxW(mTimberDark, FRONT.x0 + 0.005, 2.148, -2.375, 0.02, 0.06, 1.07);
       flush(herFlatG);
     }
 
@@ -571,7 +573,11 @@
         vquadX(mKerb, n > 0 ? kx1 : kx0, -ZE, ZE, GY - 0.15, GY - 0.03, n);
         const fx0 = n > 0 ? S0.shop : F0, fx1 = n > 0 ? F0 : S0.shop;
         floor(mFiveFoot, fx0, -ZE, fx1, ZE, GY);
-        ceilQ(mSoffit, fx0, -ZE, fx1, ZE, -0.3);
+        /* (R23, Chad, 30 Nov: "some glitching texture probably due to how the surfaces are aligned". tools/probes/coplanar.mjs
+           over the opening: the soffit at -0.3 shared its plane with the bottoms of the upper façade, its string course and
+           the stair bay's wall over the five-foot way (11 m² at the worst, fighting in 56 of 243 moments). It hangs 2 mm lower,
+           in front of them all) */
+        ceilQ(mSoffit, fx0, -ZE, fx1, ZE, -0.302);
         for (const U of UNITS) {
           const mat = U.her && n > 0 ? mFacades[0] : mFacades[(rr() * mFacades.length) | 0];
           const zc = (U.z0 + U.z1) / 2, wz = U.z1 - U.z0;
@@ -595,7 +601,7 @@
               boxW(mMoulding, F0 + n * 0.03, WIN.head + 0.08, zm, 0.06, 0.16, ww + 0.2, 63);
             }
           }
-          boxW(mMoulding, F0 + n * 0.08, UP_TOP - 0.2, zc, 0.22, 0.4, wz, 63);
+          boxW(mMoulding, F0 + n * 0.08, UP_TOP - 0.2 + 0.0015, zc, 0.22, 0.403, wz, 63);   // (R23: its top 3 mm over the façade's, which it shared)
           boxW(mMoulding, F0 + n * 0.04, -0.15, zc, 0.12, 0.3, wz, 63);
           /* the shop front under it: a roller shutter down (closed for the night), its box over it; her coffee shop has its
              own front, below */

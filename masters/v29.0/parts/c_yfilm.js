@@ -867,6 +867,7 @@
         /* (his steps on the five-foot way and the stair carry a small bob of the eye; kneeling eases it down) */
         if (t > T.out && t < T.mk1 - 0.2) yaw.position.y += -0.016 * Math.abs(Math.sin((t - T.out) * Math.PI / 0.55)) * smo(c01((t - T.out - 0.6) / 0.4));
         if (t > T.inn && t < T.kneel) yaw.position.y += -0.014 * Math.abs(Math.sin((t - T.inn) * Math.PI / 0.55));
+        f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
       end() { f1Lens(PLAYFOV1); f1VisionOff(); F1.beds = null; F1.film = '';
@@ -971,9 +972,10 @@
         {
           put(P, L.x, L.z, L.ry, 0);
           f1Speak(P, t, MK_REST1, [[T.mk2, SECS.mk51o2, 'Stand_and_Chat', 0.55]]);
-          /* (his written knock goes above his head: people/RECORD.md 9. So the knock is his hand's own: raised to the door's
-             leaf at 1.42 m, the knuckles meeting it at the sound's two knocks, 0.29 s apart) */
-          const kk = f1Env(t, T.knock - 0.55, T.knock + 0.75, 0.4, 0.4);
+          /* (R20, the coordinator, 30 Nov: NO KNOCK. Chad: "Why dont the hands just sit flat on the thighs when you know damn well
+             you suck at making fingers natural"; a knock is a fist, so it is not shown and not heard: he calls her through the
+             door, "Grace? They're here.", his hands at his sides, flat. The knock's hand, kept for the record, is laid nowhere) */
+          const kk = 0 * f1Env(t, T.knock - 0.55, T.knock + 0.75, 0.4, 0.4);
           if (kk > 0.001) { const tap = (d) => Math.exp(-((d * d) / 0.0025)), back = 0.06 * (1 - Math.max(tap(t - T.knock), tap(t - T.knock - 0.29)));
             /* (photographed 27 Nov: an open hand stood up flat before his face, the fingers splayed like a claw, 0.27 m from
                the door. A knock is a loose fist, its second knuckles to the door, the thumb up and the forearm reaching to it:
@@ -988,7 +990,7 @@
           /* (his fingers: the knock a loose fist, else a resting curl, both hands, set from the file's straight fingers (f1Curl).
              Measured: the library's curl, laid on his take, left his right fingers bent BACKWARD 44 to 67 degrees whichever way
              it turned (jointscan, 30 Nov; 58 to 69 on 27 Nov), and his take alone held them back 27 to 44, his left spread) */
-          f1Curl(P, 'R', 0.35 + 0.45 * kk); f1Curl(P, 'L', 0.35);
+          /* (R20: no curl; his fingers are laid straight by f1FlatAll at the end of the film's frame) */
           f1Gaze(P, t, [[T.land, [-2.8, 1.5, -2.1]], [T.gr1 - 0.3, () => f1Head(cast.grace, [-2.28, 1.5, -2.3], 1.5), 0.5], [T.ph2, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 0.7]], 0.8, 0.8, 0.0);
         }
         return;
@@ -1198,6 +1200,7 @@
            with them (kit.hold, the left hand under it; the engine's `bowl` pose); its water catching the candle */
         keepBowl1(t, T, api);
         f1Track(t, keepKeys1(T));
+        f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
       end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
@@ -1278,7 +1281,9 @@
       const toBag = f1Env(t, T.bag - 0.4, T.pull + 0.4, 0.7, 0.4), hold = f1Env(t, T.pull + 2.4, T.give + 0.5, 0.6, 0.4);
       f1Lean(P, 0.8 * hold * up);
       if (toBag > 0.001) handTo(P, 'L', [HER.bag.x - 0.02, HER.bag.y + 0.12, HER.bag.z + 0.04], [0.2, -0.6, 0.3], [0, 0, 1], toBag, { out: 0.2, down: 0.3 });
-      if (hold > 0.001) { const M = KEEPG1.meet; handTo(P, 'L', [M[0] + 0.01, M[1] + 0.02, M[2] - 0.03], [0.05, -0.15, 1], [0, -1, 0], hold, { out: 0.18, down: 0.28 }); f1Curl(P, 'L', 0.55 * hold * (1 - smo(c01((t - T.give) / 0.4)))); }
+      /* (R20, the coordinator, 30 Nov: no fingers closed on it. She holds it out on her flat, open palm, palm up, a little
+         over his and nearer her, and it slides from her palm into his at T.give: keepPacket1) */
+      if (hold > 0.001) { const M = KEEPG1.meet; handTo(P, 'L', [M[0] + 0.01, M[1] + 0.06, M[2] - 0.1], [0.05, 0.05, 1], [0, 1, 0], hold, { out: 0.18, down: 0.28 }); }
       f1Gaze(P, t, [[0, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95)], [T.bag - 0.2, [HER.bag.x, HER.bag.y, HER.bag.z], 0.7], [T.pull + 0.4, [KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2] - 0.05], 0.8], [T.give + 0.6, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.9]], 0.85, 0.8, 0.02);
     }
     function keepMarcus1(t, T) {
@@ -1311,9 +1316,9 @@
       const g = things.keepsake; if (!g) return;
       if (t < T.pull + 0.3) { f1Drop(g, HER.bag.x + 0.02, HER.bag.y + 0.07, HER.bag.z, 0.4); }
       else if (t < T.give) { const P = cast.grace; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1Palm(P, 'Left', _f1A);
-        /* (under her palm, between her fingers: she holds it out palm down. Photographed 27 Nov: laid 1.5 cm over the palm's
-           middle, it sat on the back of her hand) */
-        if (pm) f1Drop(g, pm.x, pm.y - 0.045, pm.z, 0.4); } }   // (27 Nov, clipscan: at 0.03 under her palm her fingers stood in it, 1,023)
+        /* (R20, 30 Nov: on her open palm, palm up, 2.5 cm over its middle; it was held under a palm turned down, fingers closed
+           on it, before) */
+        if (pm) f1Drop(g, pm.x, pm.y + 0.025, pm.z, 0.4); } }
       else if (t < T.onPlate) { const P = cast.pho; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1PalmOn(P, 'Left', _f1A, 0.038);   // (at 0.025 his fingers stood in it: clipscan, 295)
         /* (on his palm; then slid off his fingers onto the plate: from where his palm is to its place on the plate, eased) */
         const s = keepSlide1(t, T);
@@ -1540,6 +1545,7 @@
         f1Track(t, cordKeys1(T));
         /* (the breath of a held shot as he holds the bowl: a slight sway, a smooth function of the clock) */
         if (t < T.cry) { yaw.position.x += 0.004 * Math.sin(t * 0.9); yaw.position.y += 0.003 * Math.sin(t * 1.3 + 0.7); }
+        f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
       end() { f1Lens(PLAYFOV1); f1VisionOff(); F1.beds = null; F1.film = ''; wispG1.visible = false; wristMat1.opacity = 0;
@@ -1900,6 +1906,7 @@
            from top and bottom, and dimmed (the engine's pressure seam is not this; this is the film's own fade in a warm
            near-black) */
         homeLids1(t, T, api);
+        f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
       end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; lidsOff1(); WORLD.bathLight(0); WORLD.light('altar', null); WORLD.hisDoor(0); WORLD.bedDoor(1);
