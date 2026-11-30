@@ -495,8 +495,10 @@
     }
     function f2WristShow(band, mark, thread, flash) {
       if (!f2WristDress()) return;
-      /* (in Spirit Vision the band is its spirit twin's, red: the hands' pass would draw it grey) */
-      const sp = !!F2.vis && (band > 0.001 || flash > 0.001);
+      /* (in Spirit Vision the band is its spirit twin's, red: the hands' pass would draw it grey; read from the sight's own
+         radius this frame, not from the vision being held: held at nothing for a third of a second after it shuts, the band
+         stood as its twin over a world no longer in the vision, all but unseen, h20's desk at D 11.4 s) */
+      const sp = (F2.visR || 0) > 0.05 && (band > 0.001 || flash > 0.001);
       F2W.band.visible = band > 0.001 && !sp; F2W.band.material.opacity = 0.9 * band; F2W.band2.visible = band > 0.001 && !sp;
       f2BandSpirit(sp, Math.max(band, flash), flash > band);
       /* (the burn's flash a soft warm light that opens out from the wrist as it fades, about the ring's own middle: drawn
