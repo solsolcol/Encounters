@@ -241,7 +241,7 @@ that fits it, with the version it came from.
   forearm turned for a palm laid down spread along it on twist bones so no piece turns past 35 degrees (a rig whose bind
   holds the palms forward needs 160 to 200 degrees in all), fingerskin clean. My eye never passes a hand: I
   passed Grace's and Marcus's clasped hands from pictures, side by side with real photographs, and they went live looking
-  ridiculous (build 5). The words in quotes are his; the rule's wording is mine, drawn from them. (v29.0, R20) SINCE R35/R36
+  ridiculous (build 5). The words in quotes are his; the rule's wording is mine, drawn from them. (v29.0, R20) SINCE R35/R36/R37
   (the rule above it on Meshy's takes): a body made here rests its hands as Meshy's own sitting take has them, nothing
   bent by code; these numbers still read a take, and a take whose hands fail them is replaced by another of Meshy's.
 - No long stretches of black in a film or ending; there is always a picture. (v7.7)
@@ -314,7 +314,9 @@ that fits it, with the version it came from.
   that to Meshy to generate the 3d model, then rig it, then add animations", 11 Nov 2026; "Why didnt you just use the
   models as is from meshy with the animations from meshy, instead of keep breaking the finger bones like that?" and "I
   thought my original instructions have always been to add animations directly from meshy? Why didnt this get
-  remembered", 30 Nov 2026). A body made here is rigged at Meshy and given Meshy's own animations (its library, or its
+  remembered", and "I said before the whole meshy flow should include rigging and adding animations all directly from
+  meshy", 30 Nov 2026). THE WHOLE FLOW IS MESHY'S: model, rig and animations. A body made here is rigged at Meshy and given
+  Meshy's own animations (its library, or its
   text-to-motion laid on the rig by Meshy) on its own rig, about 3 credits each: never another body's takes retargeted onto
   it to save credits (episode 5 chapter 1's Grace and Marcus wore the hermit's, Amma's, Mala's and Jun's, and every broken
   hand of R20 to R34 came from those and from my code laid over them), and no finger, thumb, wrist or hand bone of it bent
@@ -322,7 +324,7 @@ that fits it, with the version it came from.
   fitted to the take, or another of Meshy's takes is bought; a hand that would have to do what no take does is cut away from
   (R17). Meshy keeps a task three days: rig from our own copy of the model when its task is gone (meshy.py MODEL_FILE). His
   own delivered models with their Meshy takes are this already. The words in quotes are his; the rule's wording is mine,
-  drawn from them. (v29.0, R35/R36)
+  drawn from them. (v29.0, R35/R36/R37)
 - A generated model is not made a second time without his yes ("Why did you generate 4 models of zavier, when the first
   one already looked the best? You are burning my credits": Master Zavier's body was generated four times, 50 Meshy
   credits each, the first refused by me for its joined fingers and never shown to him). When a model comes back with a
