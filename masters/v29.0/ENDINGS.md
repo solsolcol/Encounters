@@ -295,8 +295,9 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
 8. IN C THE TAP'S WATER and his hand: no hand now; the water runs into his sink (8, R17).
 9. Findings for other pieces, left as they are: PLAY's PHONEHELD shows the phone's back to the lens at the decision (4);
    FILMS-1's clasp in its films was at the engine's default height, -0.235, which shows the thumbs (since its R17 pass,
-   bd46bd6, it is not drawn at all: heard only; B's here likewise since 30 Nov); THINGS: the altar cabinet's top right edge is ragged where the lens passes it in the barrier
-   and in C (photographed); his teacher's cloth bag hangs where his right arm swings (FILMS-1's c_yfilm.js phoBagOn1, and
+   bd46bd6, it is not drawn at all: heard only; B's here likewise since 30 Nov); THINGS: the altar cabinet's top right edge, ragged where the lens passes it in the barrier
+   and in C (photographed in runs h20 and c21, which drew the OLD cabinet, `w51altarcab`), is CLOSED: THINGS-3's new
+   cabinet, `w51altarcab2`, photographed in its place from five spots, every edge clean (the coordinator, 30 Nov); his teacher's cloth bag hangs where his right arm swings (FILMS-1's c_yfilm.js phoBagOn1, and
    the dawn's copy of it); tools/probes/voicescan.mjs counts no line's phone copy (`*tel`) as a voice; the cast's library
    `curlFingers` (copied from episode 4 chapter 5) finds no finger on a body whose bones glTF named `mixamorigRightHandIndex1`
    (it asks for `RightHandIndex1` or `mixamorig:RightHandIndex1`), so it does nothing on his teacher's standing body, where

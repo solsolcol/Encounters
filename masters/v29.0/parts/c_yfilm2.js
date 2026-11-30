@@ -196,17 +196,19 @@
     /* THE CUSHION over his eyes (ending C): a cushion of the sofa's held against his face, its weave filling the lens */
     const f2Cushion = new THREE.Group(); f2Cushion.name = 'the cushion over his eyes';
     /* (THINGS' own cushion, faded indigo with cream stripes, once its file is in the build: episode 4 chapter 5's is red, and
-       red is the spell's colour alone in this chapter, the plan's 4.5; until then that one stands in. A little of its own
-       colour given back as light (no lamp), so in his dark room it reads as cloth and not as a grey slab: d7's desktop
-       picture at 14.2 s) */
+       red is the spell's colour alone in this chapter, the plan's 4.5; until then that one stands in. Its look over his
+       eyes: near-dark, below) */
     const F2CUSH = have('w51cushion') ? 'w51cushion' : 'w5cushion';
     f2Clone(F2CUSH, (m) => { m.scale.set(0.9, 0.9, 0.9);
       m.traverse(q => { if (!q.isMesh || !q.material || !q.material.emissive) return;
-        /* (the stand-in's red paint taken off here, at runtime, its file untouched: a plain faded indigo with its own shape) */
-        if (F2CUSH === 'w5cushion') { q.material.map = null; q.material.color.setHex(0x4a5677); q.material.emissive.setHex(0x4a5677).multiplyScalar(0.14); }
-        /* (THINGS' cushion lit from its own map at half: at 0.14 its indigo came out a flat dark grey in his dark room, as if it
-           were the ceiling, run b23's desk at 14.2 s) */
-        else if (q.material.map) { q.material.emissiveMap = q.material.map; q.material.emissive.setScalar(0.5); }
+        /* PRESSED TO HIS EYES A CUSHION SHOWS ALMOST NOTHING (the coordinator, 30 Nov, of run v24's phone at C 14.2: "a smeared,
+           blurry navy surface with a white streak, a texture blown far past its pixels"): near-dark, its picture taken off
+           (no map, so nothing of it is sampled past its pixels; its file untouched), a deep indigo-black that the hands' pass's
+           light shades only where its edge curves away; what is seen is its edge against a thin sliver of the room's light
+           (f2CushionAt). Lit from its own map at half (dccfc8c) its indigo and its cream piping filled the picture, magnified
+           some forty times */
+        q.material.map = null; q.material.emissiveMap = null; q.material.color.setHex(0x15171f); q.material.emissive.setHex(0x000000);
+        q.material.roughness = 1; q.material.metalness = 0;
         q.material.needsUpdate = true; });
       f2Cushion.add(m); F2M.cushion = m; });
 
@@ -215,12 +217,16 @@
        his right, behind him, his left and round to the front again, where its ends meet in a small white spark. Drawn as a
        tube a few millimetres thick that lies on the tiles with a hand's irregularity, laid by how far round it is (its draw
        range); in Spirit Vision a white glow of its own (spiritAura), since the vision draws the world as a negative */
-    const F2C = { N: 180, R: 6, r: 0.0026, y: 0.0035 };
+    /* (its middle 4.8 mm over the floor and its hand's rise and fall 0.4 mm, so its underside stands 1.8 mm over the tiles
+       at its lowest and its painted shadow (1.0 to 1.4 mm) lies wholly between: at 3.5 mm and 1.2 mm the thread's underside
+       went 0.3 mm under the floor where it dipped, and the shadow straddled the floor's plane, -0.6 to +1.0 mm: CLAUDE.md,
+       never two surfaces on one plane) */
+    const F2C = { N: 180, R: 6, r: 0.0026, y: 0.0048, wob: 0.0004 };
     const f2Circle = (() => {
       const curve = new THREE.Curve(); curve.getPoint = (u, out = new THREE.Vector3()) => { const C = F2P.circle, a = 2 * Math.PI * u,
         rr = C.r * (1 + 0.018 * Math.sin(a * 3 + 0.7) + 0.012 * Math.sin(a * 7 + 2.1));
         /* (from in front of him, +z, round to his right: facing his glass his right is -x) */
-        return out.set(C.x - Math.sin(a) * rr, F2C.y + 0.0012 * Math.sin(a * 6.4), C.z + Math.cos(a) * rr); };
+        return out.set(C.x - Math.sin(a) * rr, F2C.y + F2C.wob * Math.sin(a * 6.4), C.z + Math.cos(a) * rr); };
       const g = new THREE.TubeGeometry(curve, F2C.N, F2C.r, F2C.R, false); owned.push(g);
       const m = new THREE.Mesh(g, M({ color: 0xf2f0e8, roughness: 0.85, emissive: 0x34342e })); m.name = 'the white thread round him'; m.frustumCulled = false;
       m.visible = false; hisSideG.add(m);
@@ -234,7 +240,8 @@
     const f2CircleShade = (() => {
       const g = new THREE.TubeGeometry(f2Circle.curve, F2C.N, F2C.r * 2.1, F2C.R, false); owned.push(g);
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x4a3c2c, transparent: true, opacity: 0.3, depthWrite: false })); mats.push(m.material);
-      m.name = "the white thread's painted shadow (the dawn)"; m.scale.set(1, 0.12, 1); m.position.set(0, -0.0002, -0.0035); m.frustumCulled = false; m.visible = false;
+      /* (flattened to 0.4 mm and laid 1.0 to 1.4 mm over the floor, under the thread's underside: see F2C) */
+      m.name = "the white thread's painted shadow (the dawn)"; m.scale.set(1, 0.2 / 5.46, 1); m.position.set(0, 0.0012 - F2C.y * 0.2 / 5.46, -0.0035); m.frustumCulled = false; m.visible = false;
       m.renderOrder = -1; f2Circle.m.add(m); return { m, g };
     })();
     function f2CircleLay(u) { const n = Math.max(0, Math.min(F2C.N, Math.round(F2C.N * c01(u)))); f2Circle.g.setDrawRange(0, n * f2Circle.per); f2CircleShade.g.setDrawRange(0, n * f2Circle.per); f2Circle.m.visible = n > 0; }
@@ -436,15 +443,19 @@
         const m = new THREE.Mesh(fit.g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, depthWrite: !add, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: false })); mats.push(m.material);
         m.visible = false; m.frustumCulled = false; m.renderOrder = 3; m.userData.fit = fit; wr.parent.add(m); return m; };
       /* (metres: the red band of ending D standing off the skin and glowing, its haze, the mark it leaves as a welt, and the
-         white thread's two turns side by side a little up from the wrist's crease, 2.4 mm thick, a cotton cord's) */
+         white thread's two turns side by side a little up from the wrist's crease, 1.2 mm thick, a cotton thread's, lying on
+         the skin (the coordinator, 30 Nov, of h20's insert at 140.9 s: "make the thread look like real cotton thread: thin,
+         wound twice, a small knot with two short cut ends"; at 2.4 mm, 5 mm apart, they read as a white cord's two loops)) */
       F2W.band = mk(0.018, 0.005, 0.0045, F2RED, true, 0.9);
       F2W.band2 = mk(0.018, 0.008, 0.009, 0xff5040, true, 0.35);
       F2W.mark = mk(0.018, -0.0011, 0.0026, 0xb04a46, false, 0.85);
-      F2W.thread = mk(0.016, 0.0016, 0.0012, 0xf4f2ea, false, 1.0);
-      F2W.thread2 = mk(0.021, 0.0016, 0.0012, 0xf4f2ea, false, 1.0);
+      F2W.thread = mk(0.0168, 0.0008, 0.0006, 0xf2efe6, false, 1.0);
+      F2W.thread2 = mk(0.0192, 0.0008, 0.0006, 0xf2efe6, false, 1.0);
       const f = F2W.thread.userData.fit; F2W.fit = { slice: f.n, rMax: +f.rx.toFixed(4), rMin: +f.rn.toFixed(4), unit: +f.sp.toFixed(3) };
-      /* the knot: a small knot and its two cut ends, laid each frame on the turn's side his eye sees */
-      const sp = f.sp, kg = new THREE.IcosahedronGeometry(0.0026 / sp, 1), tg = new THREE.CylinderGeometry(0.0008 / sp, 0.0007 / sp, 0.014 / sp, 6, 1); tg.translate(0, 0.007 / sp, 0); owned.push(kg, tg);
+      /* the knot: a small knot, a lump twice the thread's width where the two turns are tied, and its two cut ends, 6 mm,
+         laid each frame on the turn's side his eye sees (at 14 mm, 1.6 mm thick and standing out from the skin to either
+         side, they crossed the thread as a white X, h20's insert at 140.9 s) */
+      const sp = f.sp, kg = new THREE.IcosahedronGeometry(0.0016 / sp, 1), tg = new THREE.CylinderGeometry(0.00045 / sp, 0.00035 / sp, 0.006 / sp, 6, 1); kg.scale(0.9, 1.4, 0.8); tg.translate(0, 0.003 / sp, 0); owned.push(kg, tg);
       const km = new THREE.MeshBasicMaterial({ color: 0xeeebe2, toneMapped: false }); mats.push(km);
       const K = new THREE.Group(); K.add(new THREE.Mesh(kg, km)); const t1 = new THREE.Mesh(tg, km), t2 = new THREE.Mesh(tg, km); K.add(t1, t2);
       K.traverse(o => { o.frustumCulled = false; o.renderOrder = 3; }); K.visible = false; wr.parent.add(K);
@@ -490,10 +501,13 @@
       let best = 0, bd = Infinity; for (let i = 0; i < fit.pts.length; i++) { const d = fit.pts[i].distanceToSquared(_kc); if (d < bd) { bd = d; best = i; } }
       const p = fit.pts[best], c = _kd.set(0, 0, 0); for (const q of fit.pts) c.add(q); c.multiplyScalar(1 / fit.pts.length);
       const ax = fit.axLocal; _kn.copy(p).sub(c); _kn.addScaledVector(ax, -_kn.dot(ax)).normalize();
-      Kn.K.position.copy(p).addScaledVector(_kn, 0.0012 / fit.sp);
+      Kn.K.position.copy(p).addScaledVector(_kn, 0.0007 / fit.sp);
       _kt.crossVectors(ax, _kn).normalize();
-      const lay = (m, s) => { _kd.copy(_kn).multiplyScalar(0.55).addScaledVector(_kt, 0.6 * s).addScaledVector(ax, 0.55).normalize(); m.quaternion.setFromUnitVectors(_kup, _kd); };
-      lay(Kn.t1, 1); lay(Kn.t2, -1);
+      /* (the knot's lump along the thread; its two cut ends out of it together toward his hand, a little apart and lying
+         close over the skin, as a knotted thread's ends cut short lie) */
+      Kn.K.children[0].quaternion.setFromUnitVectors(_kup, _kt);
+      const lay = (m, s) => { _kd.copy(_kn).multiplyScalar(0.22).addScaledVector(_kt, 0.32 * s).addScaledVector(ax, 0.92).normalize(); m.quaternion.setFromUnitVectors(_kup, _kd); };
+      lay(Kn.t1, 1); lay(Kn.t2, -0.6);
     }
     function f2WristShow(band, mark, thread, flash) {
       if (!f2WristDress()) return;
@@ -924,8 +938,11 @@
       /* (it comes up from under the lens and settles over his eyes, slipping down off them as his sight opens) */
       /* (drawn at last, at 9 cm up its lower edge stood at 79 % of a phone's picture, in the vignette's dark: no room under it,
          run v19's phone at 14.2 s; 1.5 cm higher it stands at about 64 %, the room's sliver under it) */
-      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.105, -0.17);
-      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.05 * Math.sin(t * 0.7));
+      /* (1 cm lower and its lower edge tipped 7 degrees about the lens's line, so the room shows only as a thin sliver under
+         it, thicker at the right: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at 14.2 s) */
+      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.095, -0.17);
+      f2Cushion.rotation.order = 'ZXY';
+      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.12 + 0.02 * Math.sin(t * 0.7));
       f2Cushion.scale.setScalar(0.62);
     }
     function worldOven(text) { if (F2.oven !== text) { F2.oven = text; WORLD.ovenClock(text); } }
@@ -1037,7 +1054,7 @@
         /* C · to the kitchen as he says it: the drawer, the pills, the tap; to his sofa; he lies back with a cushion over his
            eyes; a wave, the glass doors ticking; his sight opens on its own as the cushion slides off: his red footsteps end
            at the sofa, the threads at his feet; he calls */
-        const dr = [kn.x, EYE - 0.04, kn.z], tp = [F2P.tap.x - 0.05, EYE - 0.04, kn.z + 0.05], lie = [sf.x - 0.75, 0.66, sf.z + 0.02];
+        const dr = [kn.x, EYE - 0.04, kn.z], lie = [sf.x - 0.75, 0.66, sf.z + 0.02];
         K.push({ t: E.walk, e: [tb.x, EYE - 0.02, tb.z], a: [tb.x - 0.9, 1.25, tb.z - 1.8], fp: 62, fd: 54, n: 'C:turn' });
         /* (his look on the counter's top at the drawer as he comes to it, where it stays: dipped to 0.72 m it fell at 112 degrees
            a second as he arrived and rose again, measured as a move) */
@@ -1047,14 +1064,18 @@
            fist, photographed) */
         K.push({ t: E.drawer + 0.5, e: dr, a: [kn.x, 0.92, LIV.z0 + 0.4], fp: 60, fd: 52, n: 'C:drawer', stop: true });
         K.push({ t: E.tap - 0.1, e: [dr[0] + 0.05, dr[1], dr[2]], a: [kn.x + 0.1, 0.95, LIV.z0 + 0.3], fp: 60, fd: 52, n: 'C:pills', stop: true });
-        /* (R17: no hand under the water, so the shot looks into the sink at the water running, as first built) */
-        K.push({ t: E.tap + 0.9, e: tp, a: [F2P.tap.x, 0.95, F2P.tap.z], fp: 58, fd: 50, n: 'C:tap', stop: true });
-        K.push({ t: E.sofa0, e: [tp[0] - 0.05, tp[1], tp[2] + 0.05], a: [F2P.tap.x, 0.93, F2P.tap.z], fp: 58, fd: 50, n: 'C:tap2', stop: true });
+        /* (THE TAP IS HEARD, not shown (R17, "skip the unnecessary ones"; the coordinator, 30 Nov: its water a grey tube and
+           its tap two bars, h20's phone at 6.9 s): along the counter past the sink his look goes down to his oven's clock,
+           3:03 in green in the dark, as the water runs; the sink and its tap stay out of the picture on a phone and a desk
+           (from the eye, the tap stands 68 degrees left of the look, past a desk's 33) */
+        const ck = [F2HX + 1.1, EYE - 0.04, kn.z + 0.05], clk = [F2P.oven.x, F2P.oven.y + 0.01, F2P.oven.z];
+        K.push({ t: E.tap + 0.9, e: ck, a: clk, fp: 50, fd: 44, n: 'C:clock', stop: true });
+        K.push({ t: E.sofa0, e: [ck[0] + 0.02, ck[1] - 0.01, ck[2] - 0.04], a: clk, fp: 48, fd: 42, n: 'C:clock2', stop: true });
         /* (at his sofa 0.4 s sooner, so he sits over 0.9 s and lies back over 0.9: in 0.7 s and then 0.7 the eye fell at 1.5 m a
            second, measured as a move) */
         /* (along the counter first, behind his teacher's chair: straight from the tap his way crossed the chair's back corner,
            the film's eye against its footprint, measured) */
-        f2WalkKeys([[tp[0], tp[2]], [F2HX + 0.3, -1.55], [F2HX - 0.6, -0.65], [F2HX - 1.6, -0.25], [lie[0] + 0.8, -0.3]], E.sofa0 + 0.4, E.lie - 0.4, EYE, { a: [lie[0] - 0.6, 0.6, sf.z], fp: 62, fd: 54, n: 'C:tosofa' }).slice(1).forEach(q => K.push(q));
+        f2WalkKeys([[ck[0], ck[2]], [F2HX + 0.3, -1.55], [F2HX - 0.6, -0.65], [F2HX - 1.6, -0.25], [lie[0] + 0.8, -0.3]], E.sofa0 + 0.4, E.lie - 0.4, EYE, { a: [lie[0] - 0.6, 0.6, sf.z], fp: 62, fd: 54, n: 'C:tosofa' }).slice(1).forEach(q => K.push(q));
         K.push({ t: E.lie + 0.5, e: [lie[0] + 0.35, 1.05, lie[2] + 0.25], a: [lie[0] - 0.3, 1.4, lie[2] + 0.6], fp: 64, fd: 56, n: 'C:sit' });
         /* (his head on the sofa's arm, turned a little toward his glass: under the cushion the picture's lowest fifth is the top of
            his glass doors and the city's night through them; looking straight up, it was his ceiling, as dark as the cushion,
@@ -1164,7 +1185,7 @@
         else if (t < E.b0) { f2CircleLay(0); f2EndFx(t, E, k); f2EndHands(t, E, k); }
         else { f2DawnFx(t - E.d0, E.dawn, k); }
         /* (the circle scaled only by the dawn's winding: before it, whole) */
-        if (t < E.d0) { f2Circle.m.scale.set(1, 1, 1); f2Circle.m.position.set(0, 0, 0); f2DustAt(0, 0); f2DawnOff(); }
+        if (t < E.d0) { f2CircleWound(0); f2DustAt(0, 0); f2DawnOff(); }
       },
       end() {
         if (!F2.on) return;
@@ -1296,12 +1317,8 @@
       /* B: the phone face down on his table from when he lays it there until he takes it again */
       /* (taken from the table as it rises into his sight: one phone, never two) */
       f2TablePhone.visible = k === 'B' && t >= E.flat && t < E.reach + 0.22;
-      /* C: the tap's water */
-      /* (running while its sound runs: u51tap at E.tap + 0.2 opens at 0.3 s and is shut at 2.3 s, measured) */
-      f2Tap.visible = k === 'C' && t >= E.tap + 0.45 && t < E.tap + 2.45;
-      /* (whole from the spout to the sink, its top held at the spout as it shimmers) */
-      if (f2Tap.visible) { const L = 0.27 * (1 + 0.03 * Math.sin(t * 40)); f2Tap.scale.y = L / 0.27; f2Tap.position.y = 1.19 - L / 2;
-        f2TapMat.opacity = 0.5 + 0.1 * Math.sin(t * 23); }
+      /* C: the tap's water is heard and never drawn (its shot is gone: C:clock); held at nothing, kept for the probe's handle */
+      f2Tap.visible = false;
       /* D: his balcony's door, the threads streaming in from the dark, the one that turns and lunges, the band */
       if (k === 'D') {
         WORLD.balconyDoor(f2smo(f2win(t, E.slide, E.slide + 1.2)) * (1 - f2smo(f2win(t, E.slam - 0.25, E.slam + 0.2))));
@@ -1431,11 +1448,21 @@
            thread nearest him (R15: at the circle's front, toward his glass, his back stood 2 to 10 cm into the glass wall's
            frame, 958 crossings, run c21 at 112 to 116 s: from that point to the glass is 0.71 m and a man sitting cross-legged
            needs 0.76 m behind his knees; on this side nothing stands within 0.8 m of his seat, measured on the place's solids) */
-        /* (0.46 m behind the point where the thread leaves the floor: at 0.34 that point lay under his crossed knees and the
-           thread came up out of his lap, photographed) */
-        wind: { x: C.x + C.r + 0.46, z: C.z - 0.03, ry: -Math.PI / 2 },
-        windEye: [C.x - 0.28, EYE - 0.03, C.z - 0.62],
-        pick: [C.x + C.r, F2C.y, C.z],
+        /* (0.62 m behind the point where the thread leaves the floor, so it rises from there to his hands in one straight taut
+           line clear of his knees: at 0.34 that point lay under his crossed knees and the thread came up out of his lap,
+           photographed; at 0.46 it had to climb straight up before his knees and turn in to his hands a third of the way up,
+           a sharp kink, the coordinator's reading of run b23's picture at 113.6 s) */
+        wind: { x: C.x + C.r + 0.62, z: C.z - 0.03, ry: -Math.PI / 2 },
+        /* (R17 and the coordinator, 30 Nov: "make it read as the thread being wound back, with no hand drawn": his student
+           kneeling at the loop's far side (F2EYE.knees), facing his teacher across it, the loop on the floor drawn in toward
+           him and the thread rising out of it to his lap, his crossed knees under his robe at the picture's top and his hands
+           above it (the spool held at his chest: f2Wind). Close and low on where the thread left the floor, a 24 degree
+           lens, it read as a line on a pale floor, abstract) */
+        windEye: [C.x - 1.25, F2EYE.knees, C.z + 0.45],
+        windAim: [C.x + 0.85, -0.55, C.z],
+        /* (the loop's own point nearest him, where its rings are drawn in to and the thread rises from: the loop's radius
+           there is 0.8 % over the circle's r, so the old point at r stood 6 mm inside the thread and the two did not meet) */
+        pick: (() => { const p = f2Circle.curve.getPoint(0.75); return [p.x, p.y, p.z]; })(),
         /* his chair (WORLD's dawn seat: FILMPLACE.dawnSeat), his teacher's across the table */
         tableEye: [HIS.chair1.x, 1.17, HIS.chair1.z + 0.06],
         phoChair: { x: HIS.chair2.x, z: HIS.chair2.z, ry: 0 },
@@ -1459,8 +1486,8 @@
     F2M.food = stand('w51breakfast', F2DW.food[0], F2DW.food[1], F2DW.food[2], F2DW.food[3], { parent: hisSideG }); F2M.food.visible = false;
     F2M.spoolPho = stand('w51threadreel', 0, -50, 0, 0, { parent: world, s: 0.62 }); F2M.spoolPho.visible = false;
     F2M.spoolTable = stand('w51threadreel', F2DW.spoolT[0], F2DW.spoolT[1], F2DW.spoolT[2], 0.6, { parent: hisSideG, s: 0.62 }); F2M.spoolTable.visible = false;
-    /* THE BREAKFAST HE BRINGS (the plan's 9.9, 6 to 14 s; THINGS-3's `w51paperbag`, a brown kraft bag 0.16 x 0.12 x 0.238, its
-       base on y 0): carried before him in both open hands, palms up under its foot (FILMS-1's trayGrip: no finger is bent, so
+    /* THE BREAKFAST HE BRINGS (the plan's 9.9, 6 to 14 s; THINGS-3's `w51paperbag`, a brown kraft bag 0.16 x 0.12 x 0.234 made
+       again at Meshy, 408fe71, its base on y 0): carried before him in both open hands, palms up under its foot (FILMS-1's trayGrip: no finger is bent, so
        neither his right middle fingertip, carried by his standing rig's old end site, which a curl leaves straight
        (tools/probes/fingerskin.mjs on p5pho: 86 of its points on RightHandEnd, a child of the hand), nor his left hand, which
        has no finger bones, can show wrong: R17); held out a little as he says "Eat first", and carried in so. At the table
@@ -1505,22 +1532,32 @@
         /* (over his left shoulder toward his front door, as far round as a head turns: the door is behind him at 155 degrees;
            aimed 66 degrees round, his look went to his glass's corner, photographed) */
         { t: u(D.door) - 0.05, e: [sitE[0], sitE[1] + 0.02, sitE[2]], a: [C.x - 2.0, 1.0, C.z - 0.9], fp: 66, fd: 58, n: 'dawn:toknock', stop: true },
-        /* DOOR (a cut): the door drawn open on his teacher, framed in its middle */
-        { t: u(D.door), e: dE, a: [F2DW.phoDoor.x, 1.36, F2DW.phoDoor.z + 0.2], fp: 58, fd: 50, n: 'dawn:door', cut: true },
-        /* (R17, a TURN: a cut in to his chest and face as he speaks, his talking hands under the picture: drawn whole at the
-           door they gestured over his bag, which went through his forearm, clipscan 1,092 crossings) */
-        { t: u(D.door) + 1.1, e: dE, a: [phoFace[0], 1.55, phoFace[2]], fp: 36, fd: 30, n: 'dawn:pho', cut: true },
+        /* DOOR (a cut): the door drawn open on his teacher, framed in its middle, from his chest up: the bag of breakfast he
+           carries in both hands rides the picture's foot, his hands under it out of the picture (R17, row 21: a TURN, as at
+           106.5 s; framed whole his palms showed under the bag, b23's phone at 104.3 s). Measured before it was built: the
+           bag's top 14.8 degrees under his eye, his palms 27 and more, the picture's foot at 21.3 on a phone and 18.9 on a
+           desk; then a slow push in to his face as he speaks (no cut: the same eye and the same man, a cut there would jolt) */
+        { t: u(D.door), e: dE, a: [F2DW.phoDoor.x, 1.50, F2DW.phoDoor.z + 0.12], fp: 42, fd: 36, n: 'dawn:door', cut: true },
+        /* (R17, a TURN: his chest and face as he speaks, his talking hands under the picture: drawn whole at the door they
+           gestured over his bag, which went through his forearm, clipscan 1,092 crossings) */
+        { t: u(D.door) + 1.1, e: dE, a: [phoFace[0], 1.55, phoFace[2]], fp: 36, fd: 30, n: 'dawn:pho' },
         { t: u(D.inside) - 0.35, e: [dE[0], dE[1], dE[2] - 0.04], a: [phoFace[0], 1.53, phoFace[2] + 0.05], fp: 35, fd: 29, n: 'dawn:pho2', stop: true },
-        /* he comes in past him: his look goes with him (the place the film walks him), into the room (his chest and head) */
-        { t: u(D.inside) + 1.1, e: F2DW.asideEye, a: phoAt(1.42), fp: 50, fd: 42, n: 'dawn:in', cut: true },
-        { t: u(D.wind) - 0.05, e: F2DW.asideEye, a: phoAt(1.38), fp: 50, fd: 42, n: 'dawn:in2', stop: true },
-        /* WIND (a cut): his teacher on the floor at the circle's edge, the loop drawn in to his hands; the sun behind him */
-        /* (R17, a TURN: low and close on the thread where it leaves the floor and rises into his lap, the loop drawn in across
-           the floor, his hands above the picture: drawn whole, his right hand under the spool showed its fingers fanned out
-           down like a claw, h20's phone at 113.6 s, a hand of his seated body with no finger bones, as his scan made it;
-           aimed 12 cm up at 26 degrees a desk still had them at the picture's top, h20's desk at 113.6 s) */
-        { t: u(D.wind), e: wE, a: [F2DW.pick[0] + 0.02, 0.03, F2DW.pick[2]], fp: 24, fd: 22, n: 'dawn:wind', cut: true },
-        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [F2DW.pick[0] + 0.06, 0.02, F2DW.pick[2]], fp: 22, fd: 20, n: 'dawn:wind2', stop: true },
+        /* he comes in past him: his look goes with him (the place the film walks him), into the room (his head and chest)
+           (R17, row 21: a TURN, his hands under the bag below the picture's foot: framed on his chest, his hand under it
+           showed at the picture's edge, b23's phone at 110.8 s; measured, the bag 1.7 m off, its top 10.6 degrees under his
+           eye and his palms 18.2 and more, the picture's foot at 14.7 on a phone and 13.1 on a desk) */
+        { t: u(D.inside) + 1.1, e: F2DW.asideEye, a: phoAt(1.58), fp: 34, fd: 30, n: 'dawn:in', cut: true },
+        { t: u(D.wind) - 0.05, e: F2DW.asideEye, a: phoAt(1.56), fp: 34, fd: 30, n: 'dawn:in2', stop: true },
+        /* WIND (a cut): his teacher on the floor at the circle's edge, the loop drawn in to him across the floor */
+        /* (R17, a TURN, with no hand drawn: from his student kneeling at the loop's far side, the loop on the floor sliding in
+           toward his teacher's crossed knees, the thread rising taut out of it into his lap, his hands above the picture (his
+           seated body has no finger bones: drawn whole, his right hand under the spool showed its fingers fanned down like a
+           claw, h20's phone at 113.6 s); measured before it was built, his hands' lowest point at 0.88 of a phone's half
+           height and 1.07 of a desk's, over the letterbox's 0.78, his knees at 0.50 to 0.73; a slow push in as the loop
+           shrinks (it lifts his hands further out). Close and low on where the thread left the floor (24 degrees) it read
+           as a line on a pale floor, abstract: the coordinator, 30 Nov) */
+        { t: u(D.wind), e: wE, a: F2DW.windAim, fp: 50, fd: 42, n: 'dawn:wind', cut: true },
+        { t: u(D.table) - 0.05, e: [wE[0] + 0.117, wE[1] - 0.02, wE[2] - 0.025], a: F2DW.windAim, fp: 47, fd: 40, n: 'dawn:wind2', stop: true },
         /* TABLE (a cut): across the table, a slow push on him over the talk (0.3 m) */
         { t: u(D.table), e: tE, a: across, fp: 50, fd: 42, n: 'dawn:table', cut: true },
         /* (R17, a TURN: a cut in to his face as he begins to talk, his talking hands under the picture: drawn at the table's
@@ -1533,8 +1570,11 @@
            his teacher's face again for his last thought */
         { t: u(D.tie), e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.21, across[2]], fp: 32, fd: 26, n: 'dawn:tieface', cut: true },
         { t: uIns - 0.05, e: [tE[0], tE[1] - 0.05, tE[2] - 0.26], a: [across[0], 1.21, across[2]], fp: 30, fd: 24, n: 'dawn:tieface2', stop: true },
-        { t: uIns, e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:knot', cut: true },
-        { t: uFace - 0.05, e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:knot2', stop: true },
+        /* (the insert: his wrist laid on his table and his eyes down on it, the table's top behind it (the coordinator, 30 Nov,
+           of h20's insert at 140.9 s: "frame the wrist against the table rather than his chest, and use a lens that does not
+           blow the arm up so far"): F2DW.insEye, insAim, insFov, and his arm drawn 7 cm further off in the hands' pass) */
+        { t: uIns, e: F2DW.insEye, a: F2DW.insAim, fp: F2DW.insFov, fd: F2DW.insFov, n: 'dawn:knot', cut: true },
+        { t: uFace - 0.05, e: [F2DW.insEye[0], F2DW.insEye[1] - 0.01, F2DW.insEye[2] - 0.03], a: F2DW.insAim, fp: F2DW.insFov - 1, fd: F2DW.insFov - 1, n: 'dawn:knot2', stop: true },
         { t: uFace, e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.2, across[2]], fp: 34, fd: 28, n: 'dawn:face', cut: true },
         { t: u(D.black) + 1.6, e: [tE[0], tE[1] - 0.05, tE[2] - 0.24], a: [across[0], 1.2, across[2]], fp: 32, fd: 26, n: 'dawn:face2', stop: true }
       ];
@@ -1563,6 +1603,17 @@
        his arms bent at the elbow) */
     F2DW.tieEye = [F2DW.tableEye[0], F2DW.tableEye[1] - 0.09, F2DW.tableEye[2] - 0.28];
     F2DW.tieWant = [HIS.chair1.x - 0.02, F2DW.TOP + 0.15, HIS.dining.z - 0.37];
+    /* THE INSERT'S OWN LENS, once his teacher's hands are drawn back from the wrist (the reach above still goes to tieWant,
+       where no wrist is drawn): sitting up, 12 cm in from where he sits, his eyes 38 degrees down on his table before him, so
+       the table's top is all that stands behind his wrist (the picture's top edge, under the letterbox, meets the table 12 cm
+       short of its far edge: his teacher's lap and hands are above it); on that lens (s = tan 18 / tan 26 = 0.67) his wrist,
+       drawn 0.42 m off in the hands' pass (pushed 7 cm further off: `insArm`), stands as a wrist 0.63 m off, and the table's
+       top along its line is 0.62 m off: laid on the table. At 20 degrees from his leaning eye, the wrist stood against his
+       teacher's chest and filled a third of the picture, h20's insert at 140.9 s) */
+    F2DW.insEye = [HIS.chair1.x, 1.17, HIS.chair1.z - 0.12];
+    F2DW.insAim = [HIS.chair1.x - 0.04, F2DW.TOP, HIS.dining.z + 0.08];
+    F2DW.insFov = 36;
+    F2DW.insArm = [0, 0, -0.07];
     const F2TIE = { geo: null }, _wa = new THREE.Vector3();
     /* his held left wrist in the hands' camera at the reach the tie holds it at (metres; the place the hands' pass draws it,
        measured once for this screen's shape: the pose is laid, read and left for the frame to lay its own) */
@@ -1642,11 +1693,27 @@
       f2SpoolFloor.visible = u < uWind; F2M.spoolTable.visible = atTable; F2M.food.visible = atTable;
       f2Lift.m.visible = winding && w < 0.995;
     }
-    /* the loop drawn in to his hands: the circle scaled about the point where it leaves the floor, so what is left of it
-       lies where it lay, slides in toward him and is gone (a pure function of how much is wound, w 0..1) */
+    /* the loop drawn in to his hands: the circle drawn in about the point where it leaves the floor, so what is left of it
+       lies where it lay, slides in toward him and is gone (a pure function of how much is wound, w 0..1). Each ring of the
+       tube (and of its painted shadow) is moved in by the share wound, its round section kept: the whole mesh scaled about
+       that point squashed the tube's section with it, to a fin as thin as the share left, whose two faces read lit and dark
+       by turns along the loop, broken dashes near where it rises and down its side on a phone (the coordinator's reading of
+       run b23's picture at 113.6 s) */
+    const F2CW = { s: 1, cx: null, cz: null };
     function f2CircleWound(w) {
-      const m = f2Circle.m, P = F2DW.pick, s = Math.max(0.0001, 1 - w);
-      m.scale.set(s, 1, s); m.position.set(P[0] * (1 - s), 0, P[2] * (1 - s));
+      const P = F2DW.pick, s = Math.max(0, 1 - w), gs = [f2Circle.g, f2CircleShade.g];
+      if (F2CW.s === s) return; F2CW.s = s;
+      if (!F2CW.cx) {
+        /* (TubeGeometry lays ring i, R + 1 points, round curve.getPointAt(i / N): the same for both tubes) */
+        const n = (F2C.N + 1) * (F2C.R + 1), c = new THREE.Vector3(); F2CW.cx = new Float32Array(n); F2CW.cz = new Float32Array(n);
+        for (let i = 0; i <= F2C.N; i++) { f2Circle.curve.getPointAt(i / F2C.N, c); for (let j = 0; j <= F2C.R; j++) { F2CW.cx[i * (F2C.R + 1) + j] = c.x; F2CW.cz[i * (F2C.R + 1) + j] = c.z; } }
+        for (const g of gs) g.userData.o = g.attributes.position.array.slice();
+      }
+      for (const g of gs) {
+        const a = g.attributes.position.array, o = g.userData.o, n = Math.min(F2CW.cx.length, a.length / 3);
+        for (let v = 0; v < n; v++) { a[v * 3] = o[v * 3] + (s - 1) * (F2CW.cx[v] - P[0]); a[v * 3 + 2] = o[v * 3 + 2] + (s - 1) * (F2CW.cz[v] - P[2]); }
+        g.attributes.position.needsUpdate = true;
+      }
     }
     /* (a bone by its name, the rig's prefix with or without its colon: glTF strips it, mixamorigSpine2: v3.8) */
     const f2Bone = (P, nm) => { if (!P || !P.bone) return null; const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
@@ -1682,13 +1749,15 @@
       put(P, W.x, W.z, W.ry, 0.01);
       pose(P, 'Sit_to_Stand_Transition_M', 0.02 + 0.008 * Math.sin(u * 0.9), false);
       const ph = (u - u0) * 2 * Math.PI * 0.55;
-      /* the spool's foot on his right palm (w51threadreel 0.084 m tall at 0.62: 0.052), before his belly (at 0.40 m its foot stood
-         in his robe over his lap, 200 crossings, run c21 at 112 to 116 s: 4 cm higher) */
+      /* the spool's foot on his right palm (w51threadreel 0.084 m tall at 0.62: 0.052), before him (at 0.40 m its foot stood
+         in his robe over his lap, 200 crossings, run c21 at 112 to 116 s; at 0.44 his belly, now his chest, below) */
       /* (every offset in his own frame: `fw` before him, `rt` to his right, as first written facing -z, his right +x) */
       const fw = [Math.sin(W.ry), Math.cos(W.ry)], rt = [-Math.cos(W.ry), Math.sin(W.ry)];
       const at = (o, r, y, f) => [o[0] + r * rt[0] + f * fw[0], o[1] + y, o[2] + r * rt[1] + f * fw[1]];
       const dir = (r, y, f) => [r * rt[0] + f * fw[0], y, r * rt[1] + f * fw[1]];
-      const S = at([W.x, 0, W.z], 0.03, 0.44, 0.27);
+      /* (held at his chest, 0.56 m, so his hands stand well above the picture that looks across the loop at him: at his belly,
+         0.44, his hands' lowest fingers stood 3 degrees over his knees' tops, too near the picture's top edge to keep out) */
+      const S = at([W.x, 0, W.z], 0.03, 0.56, 0.27);
       handTo(P, 'R', at(S, 0.01, -0.004, -0.01), dir(-0.35, 0.05, 0.94), [0, 1, 0], 1, { out: 0.2, down: 0.32 });
       /* his left hand's fingers round the spool's top, a round each turn of the clock's 0.55 a second */
       const Lc = at(S, -0.005 + 0.045 * Math.cos(ph), 0.085, -0.045 * Math.sin(ph));
@@ -1696,14 +1765,14 @@
       handTo(P, 'L', Lc, dir(0.62, -0.08, 0.78), dir(0.08, -0.99, -0.06), 1, { out: 0.24, down: 0.28 });
       const g = F2M.spoolPho;
       if (g) { if (g.parent !== world) world.attach(g); g.position.set(S[0], S[1], S[2]); g.rotation.set(0, -ph, 0); g.scale.setScalar(1); g.visible = true; }
-      /* the thread from where it leaves the floor STRAIGHT UP before his knees to above his lap, then in over it to his left
-         hand's fingers and round onto the spool's side (drawn straight from the floor to his hand it went through his knees
-         and robe: clipscan, 45 crossings) */
-      const pk = F2DW.pick, Sx = at(S, 0.03 * Math.cos(ph + 0.6), 0.03, -0.03 * Math.sin(ph + 0.6)), up = at([pk[0], 0.33, pk[2]], 0, 0, 0.03);
+      /* the thread from where it leaves the floor to his left hand's fingers in ONE STRAIGHT TAUT LINE, as a thread wound in
+         under tension runs, then round onto the spool's side above the picture (his seat 0.62 m behind that point, so the
+         line clears his knees: drawn straight from 0.34 m it went through his knees and robe, clipscan, 45 crossings; then
+         straight up before his knees and turned in to his hands, it showed a sharp kink a third of the way up) */
+      const pk = F2DW.pick, Sx = at(S, 0.03 * Math.cos(ph + 0.6), 0.03, -0.03 * Math.sin(ph + 0.6)), Lf = [Lc[0], Lc[1] - 0.02, Lc[2]];
       f2TubeLay(f2Lift.g, (s, out) => {
-        if (s < 0.45) { const q = s / 0.45; return out.set(lp(pk[0], up[0], q * q), lp(pk[1], up[1], q), lp(pk[2], up[2], q * q)); }
-        if (s < 0.88) { const q = (s - 0.45) / 0.43; return out.set(lp(up[0], Lc[0], q), lp(up[1], Lc[1] - 0.02, Math.sqrt(q)), lp(up[2], Lc[2], q)); }
-        const q = (s - 0.88) / 0.12; return out.set(lp(Lc[0], Sx[0], q), lp(Lc[1] - 0.02, Sx[1], q), lp(Lc[2], Sx[2], q)); }, 0, 1, F2C.r * 1.1, 0.001);
+        if (s < 0.9) { const q = s / 0.9; return out.set(lp(pk[0], Lf[0], q), lp(pk[1], Lf[1], q), lp(pk[2], Lf[2], q)); }
+        const q = (s - 0.9) / 0.1; return out.set(lp(Lf[0], Sx[0], q), lp(Lf[1], Sx[1], q), lp(Lf[2], Sx[2], q)); }, 0, 1, F2C.r * 1.1, 0.001);
     }
     /* HIS HIPS ON THE SEAT, whatever the take: his rest (the first moment of his rise) and his talk carry their hips at
        different places from the body's own, so in the rest he sat behind the chair's back and in the talk before it
@@ -1771,6 +1840,7 @@
       if (show) { f2Hands(true, F2DW.tiePose, 1, { p: 0 });
         /* (the held hand placed for the insert before the left is laid as its mirror: F2TUNE.tieArm, metres in the hands' pass) */
         const T = F2TUNE.tieArm; if (A.armR && T) { A.armR.position.x += T[0]; A.armR.position.y += T[1]; A.armR.position.z += T[2]; }
+        const Ia = F2DW.insArm; if (A.armR && Ia) { A.armR.position.x += Ia[0]; A.armR.position.y += Ia[1]; A.armR.position.z += Ia[2]; }
         f2MirrorLeft(true); f2WristLow(-0.62); }
       else { f2Hands(false); f2MirrorLeft(false); }
       /* (in D the red mark the band left stays on his wrist, the white thread tied over it) */
