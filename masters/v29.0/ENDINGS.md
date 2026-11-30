@@ -246,10 +246,9 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
    cross-legged (chapters 3 to 5, her table here): so he sits to it (3).
 2. HIS OWN LEGS IN THE CIRCLE are framed out, not drawn: the game has no take of his body sitting cross-legged, and a take
    retargeted from another body is a new motion that must pass the body rules before it is shown (4).
-3. THE PAPER BAG IN HIS TEACHER'S HAND AT THE DOOR (the plan's 9.9, 6 to 14 s) is not shown: `w51breakfast` is the set as
-   laid out on a table (the bag, two cups, the toast), not a bag to carry; at the door he has his cloth bag on his shoulder,
-   and the breakfast is on the table at the cut. A carried paper bag would need a model of its own (none made: a new model
-   only by the coordinator's word).
+3. THE BREAKFAST HE BRINGS (the plan's 9.9, 6 to 14 s) is THINGS-3's `w51paperbag` since db7c98b: carried before him in both
+   open hands, palms up under its foot (8, row 21); his cloth bag is no longer hung on him at dawn (8, row 16). At the table
+   it is the breakfast laid out (`w51breakfast`, its own bag among it).
 4. M8 begins 3.0 to 6.1 s into the dawn, not at its first second, so its last chord falls under his thought (3).
 5. THE WINDING is 5 s and the spool is set on the table off the picture (the plan's 14 to 24 s gives it 10 s with the
    setting down): the dawn already runs 48 to 51 s on its measured lines.
@@ -304,6 +303,7 @@ at 1280 x 800 at two; /home/user/f2/h20, not committed), read one at a time at f
 | 18 | the dawn: he winds the thread onto the spool | Pho's | TURN (first KEEP) | low and close on the thread where it leaves the floor and rises into his lap, the loop drawn in across the floor, his hands above the picture. Kept at first (the winding is the moment; jointscan none flagged at 113.6, his seated body has no finger bones), but photographed whole his right hand under the spool fanned its fingers down like a claw (h20's phone at 113.6 s, the hand his scan made) | A 113.6 (desk: the turn; the phone's 113.6 is the kept one it replaced) |
 | 19 | the dawn: at the table, talking with his hands open | Pho's | TURN | the table's width while he listens, then a cut in to his face as he begins to talk (`dawn:talk`), his hands under the picture | A 117.6, 122.0 |
 | 20 | the dawn: his hands tying the thread round the wrist | Pho's | CUT AWAY | his face as he ties it, his eyes down to the wrist, his hands under the picture (his left hand has no finger bones and lay straight along the wrist); his hands drawn back before the insert of the knotted thread | A 137.4, 140.9; his face again 143.6 |
+| 21 | the dawn: the breakfast he brings, at the door and coming in | Pho's | KEEP | the paper bag (`w51paperbag`) in both open hands, palms up under its foot, held out a little as he says "Eat first" (FILMS-1's trayGrip: no finger is bent; his right middle fingertip is carried by his standing rig's old end site, RightHandEnd, a child of the hand, 86 of its points by tools/probes/fingerskin.mjs, so any curl of that hand leaves it straight; his left hand has no finger bones) | run b23: A 104.3, 104.9, 106.5, 110.8, 112.4 (phone), the same on a desk, jointscan and every clip at 104.6, 106.5, 110.8 |
 
 READ ON A PHONE (h20, every picture at its full size): the phone floats before him readable, "Calling..." (A 0.6); the
 spool floats up out of his bag (A 35.2); the strip of pills floats before him, its ten tablets and the one pushed through
