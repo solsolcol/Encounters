@@ -690,6 +690,10 @@
         PROPS1.mkPhone.visible = false;
         return;
       }
+      /* (his phone put away from the landing on: hidden on every frame from here, so a seek past the climb finds it hidden as
+         play does (v6.4). 30 Nov, photographed: seeked straight to his knock, the phone was still in his raised hand, laid flat
+         on her door) */
+      PROPS1.mkPhone.visible = false;
       if (t < T.inn) {
         /* AT HER DOOR: the knock (his written take's rising window, where his hand is at the height of a door's knocking),
            his line to the door; at her door until the cut inside */
