@@ -171,9 +171,11 @@
         const bw = (i) => new THREE.Matrix4().copy(sk.boneInverses[i]).invert(), at = (i) => new THREE.Vector3().setFromMatrixPosition(bw(i));
         const iI = idx('Index1'), iP = idx('Pinky1'), iM = idx('Middle1'), iH = idx('');
         if ([iI, iP, iM, iH].some(i => i < 0)) return 0;
-        /* (the palm's side: in the bind his palms face the floor, so the normal across the knuckles and along the middle finger
-           is turned to point down) */
-        const n = new THREE.Vector3().crossVectors(at(iI).sub(at(iP)), at(iM).sub(at(iH))).normalize(); if (n.y > 0) n.negate();
+        /* (the palm's side as tools/probes/jointscan.mjs reads it: the hand's line to the middle finger's root, across it
+           from the little finger to the index, and their cross turned by the hand's side (right: -1). 30 Nov, measured: taken
+           as "the floor" from his bind, Marcus's right fingers curled BACKWARD, 85 to 95 degrees at the knock) */
+        const fh = at(iM).sub(at(iH)).normalize(), ac = at(iI).sub(at(iP)); ac.addScaledVector(fh, -ac.dot(fh)).normalize();
+        const n = new THREE.Vector3().crossVectors(fh, ac).multiplyScalar(sd === 'L' ? 1 : -1).normalize();
         for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) {
           const ids = [1, 2, 3, 4].map(k => idx(f + k)); if (ids.slice(0, 3).some(i => i < 0)) continue;
           const tip = at(ids[3] >= 0 ? ids[3] : ids[2]), d = tip.clone().sub(at(ids[0])).normalize();
