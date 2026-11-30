@@ -1070,23 +1070,28 @@
        poses read out of a real hand's range (jointscan, FILMS.md 4) and are not drawn */
     const FLOAT1 = { bowl: { at: [0.043, -0.039, -0.487], tilt: 0.75 }, bottle: { at: [0.0, -0.13, -0.42], tilt: 0.12 },
                      handCard: { at: [0.03, -0.07, -0.40], tilt: -0.35 }, handBottleR: { at: [0.02, -0.11, -0.42], tilt: 0.1 }, handPhone: { at: [0.03, -0.10, -0.40], tilt: -0.9 } };
-    function vmRoot1(api) { let q = api && api.handsRoot; while (q && q.parent) q = q.parent; return q && q !== world && q.isScene ? q : null; }
+    /* (hung on the hands' root itself, its other children, his arms, hidden while a thing floats and shown again when none
+       does: the engine draws the hands' pass only while the root holds a visible mesh. 30 Nov, photographed: hung on the
+       pass's scene beside a hidden root, the bowl was never drawn) */
+    const ARMS1 = new Set();
+    function f1ArmsBack1(api) { for (const c of ARMS1) c.visible = true; ARMS1.clear(); if (api && api.handsRoot) api.handsRoot.visible = false; }
     function f1Float1(api, g, A, k, drop, sc) {
-      const root = vmRoot1(api); if (!g || !root || !A) return;
+      const root = api && api.handsRoot; if (!g || !root || !A) return;
       if (g.parent !== root) root.add(g);
+      root.visible = true; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0);
+      for (const c of root.children) if (c !== g && c.visible && !Object.values(PROPS1).includes(c)) { ARMS1.add(c); c.visible = false; }
       g.visible = k > 0.001;
       g.position.set(A.at[0], A.at[1] - drop - 0.35 * (1 - smo(c01(k))), A.at[2]);
       g.rotation.set(A.tilt, 0, 0); if (sc) g.scale.setScalar(sc);
     }
     function f1HandsHold(api, which, k, drop = 0) {
       if (!api) return;
-      if (api.handsRoot) { api.handsRoot.visible = false; api.handsRoot.position.set(0, 0, 0); }
       if (F1.held && F1.held !== which) { const gp = PROPS1[holdOf1(F1.held).prop]; if (gp) gp.visible = false; F1.held = null; }
       if (k > 0.001 && which) {
         F1.held = which; const H = holdOf1(which), g = PROPS1[H.prop];
         const sc = which === "bowl" ? ((S && S.plan && S.plan.BOWL_S) || H.s || 1) : (H.s || 1);
         f1Float1(api, g, FLOAT1[which] || FLOAT1.bottle, k, drop, sc);
-      } else if (F1.held) { const g = PROPS1[holdOf1(F1.held).prop]; if (g) g.visible = false; F1.held = null; }
+      } else { if (F1.held) { const g = PROPS1[holdOf1(F1.held).prop]; if (g) g.visible = false; F1.held = null; } f1ArmsBack1(api); }
     }
     /* the water in his bowl: the candle's warm point on it, still; a ring for each drop of wax (from `wax`), and the cord's
        one ring (ringAt) */
@@ -1555,10 +1560,9 @@
     function f1HandR(api, pose, prop, k) {
       if (!api) return;
       /* (R17: the card, the bottle and the phone float, no hand drawn: FLOAT1) */
-      if (api.handsRoot) api.handsRoot.visible = false;
       if (F1.heldR && F1.heldR !== prop && PROPS1[F1.heldR]) PROPS1[F1.heldR].visible = false;
       if (k > 0.001 && pose && prop) { F1.heldR = prop; f1Float1(api, PROPS1[prop], FLOAT1[prop] || FLOAT1.bottle, k, 0, 0); }
-      else if (F1.heldR) { if (PROPS1[F1.heldR]) PROPS1[F1.heldR].visible = false; F1.heldR = null; }
+      else { if (F1.heldR) { if (PROPS1[F1.heldR]) PROPS1[F1.heldR].visible = false; F1.heldR = null; } f1ArmsBack1(api); }
     }
     function homeHands1(t, T, api) {
       if (!api) return;
