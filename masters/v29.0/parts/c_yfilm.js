@@ -176,18 +176,23 @@
            as "the floor" from his bind, Marcus's right fingers curled BACKWARD, 85 to 95 degrees at the knock) */
         const fh = at(iM).sub(at(iH)).normalize(), ac = at(iI).sub(at(iP)); ac.addScaledVector(fh, -ac.dot(fh)).normalize();
         const n = new THREE.Vector3().crossVectors(fh, ac).multiplyScalar(sd === 'L' ? 1 : -1).normalize();
+        /* (ONE hinge for the four fingers, the knuckles' line, so they close side by side: 30 Nov, measured at the knock, each
+           finger turned about its own line fanned them 47 degrees apart; and each finger's first bone brought toward the
+           middle finger's line by 0.6 of the spread the file holds it at, as a curling hand closes, splayed 31 degrees else) */
+        const tipOf = (f) => { const i4 = idx(f + 4), i3 = idx(f + 3); return at(i4 >= 0 ? i4 : i3); };
+        const cw = ac.clone(), dm = tipOf('Middle').sub(at(iM)).normalize();
+        if (_fcV.crossVectors(cw, tipOf('Middle').sub(at(iM))).dot(n) < 0) cw.negate();   // (+th takes the tips to the palm's side)
         for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) {
           const ids = [1, 2, 3, 4].map(k => idx(f + k)); if (ids.slice(0, 3).some(i => i < 0)) continue;
-          const tip = at(ids[3] >= 0 ? ids[3] : ids[2]), d = tip.clone().sub(at(ids[0])).normalize();
-          const aw = new THREE.Vector3().crossVectors(d, n).normalize();
-          /* (+th must take the tip toward the palm's side: aw x (tip - joint) along n) */
-          if (_fcV.crossVectors(aw, tip.clone().sub(at(ids[0]))).dot(n) < 0) aw.negate();
+          const d = tipOf(f).sub(at(ids[0])); d.addScaledVector(n, -d.dot(n)).normalize();
+          const dmp = dm.clone().addScaledVector(n, -dm.dot(n)).normalize(), spread = Math.atan2(_fcV.crossVectors(dmp, d).dot(n), dmp.dot(d));
           for (let k = 0; k < 3; k++) { const i = ids[k], b = B[i], pi = B.indexOf(b.parent);
             const m = pi >= 0 ? bw(pi).invert().multiply(bw(i)) : bw(i), q0 = new THREE.Quaternion(); m.decompose(_fcW, q0, new THREE.Vector3());
-            const qb = new THREE.Quaternion(); bw(i).decompose(_fcW, qb, new THREE.Vector3());
-            C.push({ b, q0, ax: aw.clone().applyQuaternion(qb.invert()).normalize(), w: k === 2 ? 0.7 : 1 }); } }
+            const qb = new THREE.Quaternion(); bw(i).decompose(_fcW, qb, new THREE.Vector3()); const qi = qb.clone().invert();
+            C.push({ b, q0, ax: cw.clone().applyQuaternion(qi).normalize(), nx: n.clone().applyQuaternion(qi).normalize(), add: k === 0 ? -spread : 0, w: k === 2 ? 0.7 : 1 }); } }
       }
-      for (const F of C) F.b.quaternion.copy(F.q0).multiply(_fcQ.setFromAxisAngle(F.ax, th * F.w));
+      const addK = 0.6 * Math.min(1, Math.max(0, th) * 2);
+      for (const F of C) { F.b.quaternion.copy(F.q0); if (F.add) F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.nx, F.add * addK)); F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.ax, th * F.w)); }
       return C.length;
     }
     const _f1S = new THREE.Vector3();
@@ -805,7 +810,7 @@
           /* (his fingers: the knock a loose fist, else a resting curl, both hands, set from the file's straight fingers (f1Curl).
              Measured: the library's curl, laid on his take, left his right fingers bent BACKWARD 44 to 67 degrees whichever way
              it turned (jointscan, 30 Nov; 58 to 69 on 27 Nov), and his take alone held them back 27 to 44, his left spread) */
-          f1Curl(P, 'R', 0.35 + 0.85 * kk); f1Curl(P, 'L', 0.35);
+          f1Curl(P, 'R', 0.35 + 0.55 * kk); f1Curl(P, 'L', 0.35);
           f1Gaze(P, t, [[T.land, [-2.8, 1.5, -2.1]], [T.gr1 - 0.3, () => f1Head(cast.grace, [-2.28, 1.5, -2.3], 1.5), 0.5], [T.ph2, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 0.7]], 0.8, 0.8, 0.0);
         }
         return;
