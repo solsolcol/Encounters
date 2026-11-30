@@ -250,7 +250,14 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     229): findings for WORLD, as in 9. The hands' own scene (his arms and what floats before him) read "nothing measured"
     at every moment: it is not standing between drawn frames when the probe reads it, so that measure answered nothing; the
     hands' contacts there are by design (the rings laid on his skin, the palms together in the prayer) and were read in the
-    full-size pictures (8). Run b23 measures the breakfast bag and the winding's new seat.
+    full-size pictures (8). RUN b23 (a phone, the fresh snapshot with THINGS-3's things): the breakfast bag in his two open
+    palms at the door (104.3: his palms under its foot, the fingers of his left round its front edge, the rolled top up), its
+    top at the foot of the picture as he says "Eat first" (106.5); jointscan none flagged at the door, as he speaks, walking
+    in and at the winding; his palms and fingers stood up to 2 cm into the bag's base (776 to 951 crossings), so its foot
+    is 2.5 cm higher (7057960; run v24 reads it again); at the winding's new seat nothing of his body crosses the glass
+    wall, and the spool stands on his right palm (187 crossings in a 3 by 2 cm patch at its foot: a thing resting on a
+    hand). The winding's insert from his student's eye now looks past the thread's rise into his robe over his lap, the
+    rise bending where it reaches over his knee.
   - jointscan at the door, the winding, the table and the tie (run 8): no joint flagged. clipscan (run 8): his teacher's robe
     with his own chair, 4,209 crossings at the table (his robe over the seat and against the chair's back: read from his
     side, a sitter's cloth on and behind his seat, which no shot sees: left); with the table's far edge, 316 (his forearms
