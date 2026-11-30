@@ -299,7 +299,9 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     never inside a solid. Its only spans are the lens inside the gold dome during the chant (A 48 to 80 s, B 71 to 102, C 64
     to 95, D 60 to 93): the dome is a see-through glow laid round him by design, and his eye is inside it. The nearest
     surface at any moment is 11.5 cm off (his sofa, C 14 s, lying back) and 17 cm (the floor as he lies in the circle),
-    against a near plane of 8 cm.
+    against a near plane of 8 cm. Run w27l (30 Nov, a build with the five's films, A and C every half second on a phone's
+    shape and a desk's, 1,252 moments, no page error): the same, and the new eyes (kneeling across the loop, the insert's
+    over his table, at his drawer) never at a surface or inside a solid; nearest 17 cm (A 94.5) and 11.5 cm (C 14).
   - jointscan at the door, the winding, the table and the tie (run 8): no joint flagged. clipscan (run 8): his teacher's robe
     with his own chair, 4,209 crossings at the table (his robe over the seat and against the chair's back: read from his
     side, a sitter's cloth on and behind his seat, which no shot sees: left); with the table's far edge, 316 (his forearms
