@@ -266,3 +266,11 @@ roll's grip is now y 0.21 to 0.234), base centre on the origin, 12,397 triangles
 beside the code one (shots/t3-w51paperbag-code-meshy.jpg, the code one on the left): real paper, its crumples, the rolled top's
 folds and the gussets where the code one was smooth. KEPT under the SAME key (never live before). Faults: the grease spot is
 painted on both wide faces. Meshy read 512 before, 467 after.
+
+**30 Nov · w51altarcab2's top right edge** (FILMS-2: "ragged where the lens passes it in the barrier and in C"). Photographed in
+its place at night on a phone (390 x 844 @2) from five places round that corner (close, from his circle on the floor, from
+above, from its side, standing in the room: shots/t3-altarcab2-topright-*.jpg), each opened full size: the top board's edge,
+its bevel, the side panel and the back ledge with its return are clean in every one, and the measure finds no faces sharing a
+plane (props/code/coplanar.mjs: FLICKER 0). Not mended: nothing ragged is in the model as these views see it. The one thing
+that shows is the top's satin gloss catching the window as pale streaks seen from the side. The lens of the barrier and of C
+was not reproduced: FILMS-2's own picture of it is needed to say more. PLAY has its back 5 mm off the wall (HIS.altar.x +0.015).
