@@ -229,7 +229,9 @@ The others':
   your altar" (jointscan, m31/joints.json: his wrist bent 102 degrees holding it out); the bottle floats up before the
   student as he takes it. Pictures and joints queued on the last build: scratch m33.
 - Grace's hand to her bag (keepsake 6 to 9) and the packet held out and let go into his palm (11.6 to 12.5): KEEP, the
-  handoff is the moment (her fingers 1.5 cm clear of the packet: section 4) (m30/keepsake-phone-009.00, -012.00).
+  handoff is the moment (her fingers 1.5 cm clear of the packet: section 4) (m30/keepsake-phone-009.00, -012.00). Her
+  fingers closed on it by f1Curl (0.55 rad; her bones were found by the library's curl too): jointscan at 12.0 s, no flag
+  on her (scratch m55); fingerskin on her file's left hand: every finger's end carried by its own last bone.
 - Her hands to her face as she cries (cord 13 to 24): KEEP, each to its own side (they had crossed at the wrists)
   (m31/cord-phone-016.00).
 - Her phone turned face down (cord 26.7 to 27.2): TURN, the insert over her shoulder cut back to his eyes before her hand
@@ -237,8 +239,18 @@ The others':
 - Marcus's open hands as he kneels by her (cord 12 to 37): KEEP, by jointscan at 20 and 34 s, no flag on him or on her
   (scratch m46/joints.log); photographed full size on a desk at 16 and 34 s (m46/d).
 - Marcus's hand on her shoulder (keepsake 7 to 13): KEEP (m30/keepsake-phone-009.00). His knock (opening 34.5): KEEP, a loose
-  fist, its knuckles to her door (viewed full size: m41/p/open-phone-035.30). MY MISREADING, corrected: m30's picture, which
-  I had called a loose fist, shows his phone still in his raised hand, laid flat on her door (a seek past the climb never hid
-  it: 781576c hides it on every frame from the landing on). Outside the knock his take held his right fingers bent BACKWARD
-  27 to 44 degrees (jointscan): a gentle curl laid on them; his joints at the knock measured again in scratch m44. His phone in his hand under the crane: KEEP, flat in his palm, far.
+  fist, its knuckles to her door. MY MISREADING, corrected: m30's picture, which I had called a loose fist, shows his phone
+  still in his raised hand, laid flat on her door (a seek past the climb never hid it: 781576c hides it on every frame from
+  the landing on). HIS FINGERS, 30 Nov (FILMS-2's item: the library's curlFingers): his take holds his right fingers bent
+  BACKWARD 27 to 44 degrees, and the library's curl laid on it left them back 44 to 67 whichever way it turned (jointscan).
+  So the films curl with their own f1Curl (7972b8f to b4a95ba): each finger set from the file's straight bind turn, drawn
+  toward the middle finger by 0.85 of the file's spread, and bent about a hinge square to its own line (the palm's side as
+  jointscan reads it), the knuckle, middle and end joints sharing 0.8 / 1.6 / 1.3 of it; his knock 0.8 rad, the rest of
+  the time both hands 0.35; at the knock his hand's line raised to 30 degrees and the forearm's turn shared between its two
+  ends (f1RollHalf). jointscan at 35.0 and 35.6 s: NO FLAG on him (his right fingers 45 to 68 / 34 to 56 / 34 to 53 degrees,
+  spread 21 to 24, the wrist 8 to 14 toward the little finger, its roll 26 to 30, the elbow's 15 to 25; his left a resting
+  curl, spread 15) (scratch m55/joints.log); fingerskin on his file: every finger's end carried by its own last bone. The
+  steps there, each measured: the palm's side taken as the floor curled them backward 85 to 95; one hinge for all fanned the
+  middle and ring 38 to 51 apart; one share for each joint left the middle joints 15 to 34 and the knuckles too steep.
+  Pictures on a phone and a desk queued (scratch m55). His phone in his hand under the crane: KEEP, flat in his palm, far.
 
