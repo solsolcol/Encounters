@@ -1472,7 +1472,9 @@
       const out = 0.29 + 0.05 * f2bell(u, t0, t0 + 0.6, t0 + secs - 0.4, t0 + secs + 0.2);
       const c = [g.x + fx * out, g.y + 1.04, g.z + fz * out];
       if (f2Bag.parent !== world) world.attach(f2Bag);
-      f2Bag.position.set(c[0], c[1], c[2]); f2Bag.rotation.set(0, ry, 0); f2Bag.visible = true;
+      /* (its foot 2.5 cm over the point his palms are laid to: laid at it, his palms and fingers stood up to 2 cm into its
+         base, 776 to 951 crossings, run b23 at 104.6 to 110.8 s) */
+      f2Bag.position.set(c[0], c[1] + 0.025, c[2]); f2Bag.rotation.set(0, ry, 0); f2Bag.visible = true;
       handsTo(P, trayGrip(c, 0.07, [g.x, g.z]), 1);
     }
     const f2Lift = (() => { const g = f2TubeGeo(), m = new THREE.Mesh(g, M({ color: 0xf2f0e8, roughness: 0.85, emissive: 0x34342e })); m.name = 'the thread drawn up to his hands (the dawn)';
