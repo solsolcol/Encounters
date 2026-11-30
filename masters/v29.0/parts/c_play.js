@@ -1119,12 +1119,18 @@
         const n = palmOf(P, H.sd); if (!n) continue;
         /* (the line the fingers run along: the wrist to the middle finger's knuckle, in the palm's plane) */
         H.hand.getWorldPosition(_hfA); H.m1.getWorldPosition(_hfT).sub(_hfA); _hfT.addScaledVector(n, -_hfT.dot(n)).normalize();
-        /* (R20, the coordinator, 30 Nov, from the lab's numbers: laid all parallel to the middle finger's line the little finger
-           stood 23 to 27 degrees across from its own knuckle's line, and laid 60 % of the way back each knuckle still read 14
-           to 17. So each finger is the rig's own straight finger: every bone of it at its bind turn, as the thumb is, the hand's
-           natural fan, flat in the palm's plane) */
-        for (const F of H.fs) for (const b of F.ch) { const qb = bindLocal(P, b); if (qb) b.quaternion.slerp(qb, w); }
-        H.hand.updateWorldMatrix(true, true);
+        /* (R20, the coordinator, 30 Nov, from the lab's numbers. Laid all parallel to the middle finger's line, the little finger
+           stood 23 to 27 degrees across from its own knuckle's line (squeezed in); at the rig's bind the fingers fanned 13 to 30
+           degrees apart and their end joints bent 13 to 19. So each finger runs straight along the line HALF way between its own
+           knuckle's line from the wrist and the middle finger's, in the palm's plane: the hand's natural fan halved, every joint
+           of a finger straight, the knuckles and the gaps between fingers each about half the knuckles' own fan) */
+        for (const F of H.fs) {
+          H.hand.getWorldPosition(_hfA); F.ch[0].getWorldPosition(_hfF).sub(_hfA); _hfF.addScaledVector(n, -_hfF.dot(n));
+          if (_hfF.lengthSq() < 1e-10) _hfF.copy(_hfT); _hfF.normalize().add(_hfT).normalize();
+          for (let k = 0; k < F.ch.length; k++) { const b = F.ch[k], c = F.ch[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
+            b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
+            _hfX.crossVectors(_hfB, _hfF); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
+            turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfF)) * w); } }
         /* (R20, the lab's numbers: at the rig's bind the thumb's tip stood 3 to 5 cm under the palm's plane, into the thigh. Each
            thumb bone is turned into the palm's plane, its direction in that plane kept: the thumb lies alongside, flat) */
         for (let k = 0; k < H.th.length; k++) { const b = H.th[k], c = H.th[k + 1] || b.children.find(q => q.isBone); if (!c) continue;

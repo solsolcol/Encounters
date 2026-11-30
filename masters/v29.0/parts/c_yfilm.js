@@ -266,6 +266,9 @@
           ch[0][0].getWorldPosition(_ffC).sub(_ffW).normalize();
           _ffM.copy(_ffN).addScaledVector(_ffC, -_ffN.dot(_ffC)).normalize();
           _ffF.copy(_ffT).addScaledVector(_ffM, -_ffT.dot(_ffM)).normalize();
+          /* (R20, the coordinator, 30 Nov, the play's lab: laid parallel to the fingers' line the little finger stands 23 to 27
+             degrees across from its own knuckle's line; the line HALF way between the two halves the knuckles and the gaps) */
+          _ffC.addScaledVector(_ffM, -_ffC.dot(_ffM)); if (_ffC.lengthSq() > 1e-10) _ffF.add(_ffC.normalize()).normalize();
           for (let k = 0; k < ch.length; k++) { const [b, qb] = ch[k];
             if (qb) { b.quaternion.copy(qb); b.updateWorldMatrix(false, true); continue; }   // (an end bone: at its bind)
             const c = ch[k + 1] ? ch[k + 1][0] : b.children.find(q => q.isBone);
