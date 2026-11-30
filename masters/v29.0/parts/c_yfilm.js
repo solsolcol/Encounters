@@ -739,7 +739,11 @@
          side by the wall, clear of the plant; she opens the door and stands on its threshold, before its leaf, then steps
          back into her room to let them in; the lens at the stair's top looking through the lobby's opening. Nobody walks in
          under this shot (the lobby is 1.2 by 1.25 m, her slippers in its middle): the cut inside finds them in) */
-      land:    { eye: [-3.62, EYE, -3.38], marcus: { x: -3.28, z: -2.3, ry: Math.PI / 2 }, pho: { x: -3.6, z: -1.95 }, grace: { x: -2.8, z: -2.3, ry: -Math.PI / 2 } },
+      land:    { eye: [-3.62, EYE, -3.38], marcus: { x: -3.28, z: -2.3, ry: Math.PI / 2 }, pho: { x: -3.6, z: -1.95 }, grace: { x: -2.35, z: -1.7, ry: -Math.PI / 2 } },
+      /* (Grace, R21 30 Nov: "The door opens clipping through Grace". Her door's leaf, 0.95 m on its hinge at (FRONT.x0 - 0.075,
+         -2.85), swings 79 degrees into her room over 1.3 s; at -2.8, -2.3 she stood 0.57 m from the hinge, inside its sweep, and
+         it went through her. Now she stands back on its latch side, 1.24 m from the hinge: her nearest side 1.04 m from it, 9 cm
+         past the leaf's tip, so it swings away from her; the landing's lens sees her through the opening, at z -2.33 in it) */
       /* inside, along her room's north side behind his teacher's back (half a metre clear of it: the first path passed a
          tenth of a metre from it, the lens over his head), his teacher at the left, to his place by the windows */
       inEye:   [[-1.55, 2.0], [-0.3, 2.55], [1.2, 2.42], [1.45, 1.9]],
@@ -942,9 +946,11 @@
         climbPose(P, climbAt(t, T.stair, STAIR1.pho.cad, STAIR1.pho.s0, T.tube + 0.4, T.tube + 1.8), { z: STAIR1.pho.z });
       } else {
         /* (at the lobby's far side, turned to her door, until the cut inside) */
-        const L = OPEN1.land.pho, lRy = faceTo(L.x, L.z, -2.8, -2.3);
-        put(P, L.x, L.z, lRy, 0); f1Speak(P, t, phoRest1(t), [[T.ph2, SECS.ph51o2]]);
-        f1Gaze(P, t, [[T.land, [-2.85, 1.55, -2.3]], [T.gr1 - 0.2, () => f1Head(cast.grace, [-2.8, 1.5, -2.3], 1.5), 0.6]], 0.75, 0.65, 0.02);
+        /* (R21: he says nothing at her door; he no longer thanks her: "there is no need for a grandmaster of that stature to say
+           thank you") */
+        const L = OPEN1.land.pho, G = OPEN1.land.grace, lRy = faceTo(L.x, L.z, G.x, G.z);
+        put(P, L.x, L.z, lRy, 0); f1Speak(P, t, phoRest1(t), []);
+        f1Gaze(P, t, [[T.land, [-2.85, 1.55, -2.1]], [T.gr1 - 0.2, () => f1Head(cast.grace, [G.x, 1.5, G.z], 1.5), 0.6]], 0.75, 0.65, 0.02);
       }
       /* (his cloth bag LEFT OFF, 30 Nov, the coordinator's call on FILMS-2's measure: hung on his shoulder it went through his
          arm and his side (clipscan: 1,092 crossings at her door, 1,639 on the five-foot way); a rigid bag cannot hang clear of
@@ -988,13 +994,16 @@
       const shown = t > T.lock + 0.2; f1Show(P, shown); if (!shown) { PROPS1.grPhone.visible = false; if (WORLD.reflect) WORLD.reflect.set('grace', { face: null }); return; }
       if (!P.ready) return;
       if (t < T.inn) {
-        /* (a step back and aside, clear of her door's leaf, to let them in: OPEN1.graceIn, where the cut inside finds her) */
-        const L = OPEN1.land.grace, G0 = OPEN1.graceIn, back = smo(c01((t - T.ph2 - 0.4) / 1.4));
-        put(P, lp(L.x, G0.x, back), lp(L.z, G0.z, back), L.ry - 0.35 * back, 0);
+        /* (she stands where she stood as the door swung open, back on its latch side, clear of its leaf, until the cut inside,
+           which finds her a step further in at OPEN1.graceIn: 30 Nov, her step back was a slide of 0.75 m with no step under
+           it, and a turn to walk it would spin her) */
+        const L = OPEN1.land.grace;
+        put(P, L.x, L.z, L.ry, 0);
         f1Speak(P, t, GR_REST1, [[T.gr1, SECS.gr51o1, 'Idle_3']]);
         /* her look: to Marcus, to his teacher, and then past them, down the stairs */
-        f1Gaze(P, t, [[T.lock, () => f1Head(cast.marcus, [-3.22, 1.6, -2.32], 1.6)], [T.ph2 - 0.2, () => f1Head(phoStand, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 1.55), 0.6], [T.ph2 + SECS.ph51o2 - 0.4, [-3.4, -0.6, -3.72], 0.9]], 0.85, 0.8, 0.0);
-        f1Carry(P, 'Right', PROPS1.grPhone, { palm: { along: 0.02, off: 0.02 } });
+        /* (R21: his teacher no longer thanks her, so after her line her eyes go past them, down the stairs; her phone is not in
+           her hand at the door: it served nothing she says or does there, and a hand holding it would curl, R20) */
+        f1Gaze(P, t, [[T.lock, () => f1Head(cast.marcus, [-3.22, 1.6, -2.32], 1.6)], [T.gr1 + 0.6, () => f1Head(phoStand, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 1.55), 0.6], [T.ph2 - 0.3, [-3.4, -0.6, -3.72], 0.9]], 0.85, 0.8, 0.0);
         return;
       }
       PROPS1.grPhone.visible = false;
@@ -1023,6 +1032,17 @@
       const kneelEye = [HER.him.x, KNEEL_EYE, HER.him.z];
       const eyeClimb = (t) => { const s = climbAt(t, T.stair + STAIR1.eye.wait, STAIR1.eye.cad, STAIR1.eye.s0, T.tube + 0.3, T.tube + 1.7), sc = Math.max(0, s);
         return [s <= 0 ? lp(1.75, CLIMB1.x1 + 0.1, smo(c01((s + 2.0) / 2.0))) : treadX(sc - 0.2), treadY(Math.max(0, sc - 0.35)) + EYE + 0.02 * Math.abs(Math.sin(sc * Math.PI)), STAIR1.eye.z]; };
+      /* THE CLIMB FROM ABOVE (R21, Chad, 30 Nov: "instead of camera positioned low looking upwards at pho climbing the stairs,
+         make the camera positioned high looking downwards as they climb up the stairs"): the lens rides 1.05 m behind his
+         teacher along the flight and 2.75 m over his tread (about 1.1 m over his head), looking down and ahead past his
+         shoulders to Marcus, about 36 degrees down. The bay is open to its ceiling at FRONT.ceil (3.4 m), and at the
+         flight's foot the lens is held inside it (x 0.85 at most: the slab over the five-foot way begins at the street
+         door's line, 1.15). It follows a smoothed copy of his place on the flight (the mean of 0.3 s either side), so his
+         stop at the tube and his start again ease. Master Zavier climbs behind and below the lens, never in its picture */
+      const phoClimbS = (t) => { const f = (u) => Math.max(0, Math.min(CLIMB1.n, climbAt(u, T.stair, STAIR1.pho.cad, STAIR1.pho.s0, T.tube + 0.4, T.tube + 1.8)));
+        return (f(t - 0.3) + f(t) + f(t + 0.3)) / 3; };
+      const highEye = (t) => { const s = phoClimbS(t); return [Math.min(0.85, treadX(s) + 1.05), treadY(s) + 2.75, -3.78]; };
+      const highAt = (t) => { const s = phoClimbS(t); return [treadX(s) - 1.0, treadY(s) + 1.25, -3.68]; };
       return [
         /* THE CRANE (2 to 15.5 s): from 7 m up and over the road, the row's roofline against the deep blue and her lit windows
            in the lower half, down and in under the five-foot way's ceiling to Marcus by the stair door, seen from up the
@@ -1049,8 +1069,8 @@
         { t: T.turn + 0.2, name: 'door', eye: [OPEN1.eyeAt[0] - 0.05, GY + EYE, OPEN1.eyeAt[1] - 0.08], at: [1.15, GY + 1.45, -3.72], fp: 60, fd: 52 },
         { t: T.stair - 0.05, name: 'door', eye: [2.72, GY + EYE, -1.6], at: [1.15, GY + 1.4, -3.72], fp: 60, fd: 52 },
         /* THE STAIR: climbing behind his teacher and Marcus, looking up the flight */
-        { t: T.stair, name: 'stair', eye: () => eyeClimb(F1.t), at: () => { const e = eyeClimb(F1.t); return [e[0] - 3.0, e[1] + 1.75 - 0.3 * c01((F1.t - T.stair) / 9.5), STAIR1.eye.z]; }, fp: 64, fd: 56, cut: true },
-        { t: T.land - 0.05, name: 'stair', eye: () => eyeClimb(F1.t), at: () => { const e = eyeClimb(F1.t); return [e[0] - 3.0, e[1] + 1.45, STAIR1.eye.z]; }, fp: 64, fd: 56, ease: 'lin' },
+        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, cut: true },
+        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin' },
         /* THE LANDING: at the top of the stair, level with her; her door, Marcus's knock; Grace, her head, both hands and the
            door's edge held */
         { t: T.land, name: 'land', eye: OPEN1.land.eye, at: [-2.95, 1.38, -2.12], fp: 52, fd: 44, cut: true },
@@ -1058,14 +1078,10 @@
            off and 1.4 m up swung the look 13 degrees in a tenth of a second as she came into the light) */
         { t: T.gr1 - 0.3, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.32, OPEN1.land.grace.z], 1.32), fp: 52, fd: 44,
           hold: () => { const g = f1Head(cast.grace, [OPEN1.land.grace.x, 0, OPEN1.land.grace.z], 0); return [[g[0], g[1] + 1.58, g[2], 0.14], [g[0], g[1] + 0.85, g[2], 0.3], [FRONT.x0, 1.2, HER.door.z + 0.45, 0.05]]; }, back: 0.25, fmax: 64 },
-        /* (photographed 27 Nov: held on her as she stepped back into her room, the lens found the door's jamb and her
-           shoulder. On his word the look goes to his teacher, who says it, across the lobby; she steps back unseen) */
+        /* (R21, 30 Nov: his teacher no longer thanks her, so the look stays on her until the cut inside; she stands where the
+           door's swing left her, and looks past them down the stairs) */
         { t: T.ph2 - 0.45, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.3, OPEN1.land.grace.z], 1.3), fp: 52, fd: 44,
           hold: () => { const g = f1Head(cast.grace, [OPEN1.land.grace.x, 0, OPEN1.land.grace.z], 0); return [[g[0], g[1] + 1.58, g[2], 0.14], [g[0], g[1] + 0.85, g[2], 0.3]]; }, back: 0.25, fmax: 64 },
-        { t: T.ph2 + 0.6, name: 'pho', eye: [OPEN1.land.eye[0] + 0.03, EYE, OPEN1.land.eye[2] + 0.02], at: () => f1Head(phoStand, [OPEN1.land.pho.x, 1.5, OPEN1.land.pho.z], 1.5), fp: 52, fd: 44,
-          hold: () => { const g = f1Head(phoStand, [OPEN1.land.pho.x, 0, OPEN1.land.pho.z], 0); return [[g[0], g[1] + 1.72, g[2], 0.14], [g[0], g[1] + 1.05, g[2], 0.28]]; }, back: 0.25, fmax: 64 },
-        { t: T.inn - 0.05, name: 'pho', eye: [OPEN1.land.eye[0] + 0.02, EYE, OPEN1.land.eye[2]], at: () => f1Head(phoStand, [OPEN1.land.pho.x, 1.5, OPEN1.land.pho.z], 1.5), fp: 52, fd: 44,
-          hold: () => { const g = f1Head(phoStand, [OPEN1.land.pho.x, 0, OPEN1.land.pho.z], 0); return [[g[0], g[1] + 1.72, g[2], 0.14], [g[0], g[1] + 1.05, g[2], 0.28]]; }, back: 0.25, fmax: 64 },
         /* INSIDE (cut in the black of the doorway): along her room's north side, his teacher at the left spreading his cloth;
            he kneels at his place; his look goes to the black glass by the shutter's edge; the lens narrows on it */
         { t: T.inn, name: 'in', eye: [OPEN1.inEye[0][0], EYE, OPEN1.inEye[0][1]], at: [2.7, 1.25, 2.1], fp: 66, fd: 58, cut: true, flow: true },

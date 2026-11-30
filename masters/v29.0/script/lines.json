@@ -66,10 +66,10 @@
       "key": "ph51o1",
       "who": "ph",
       "at": "open",
-      "where": "the opening, the five-foot way: to Marcus (20.0 s)",
-      "text": "Thank you. Show us the way.",
-      "secs": 2.54,
-      "prompt": "[calm] Thank you. Show us the way."
+      "where": "the opening, the five-foot way: to Marcus (20.0 s); since 30 Nov (R21: Grandmaster Pho never says thank you) its \"Thank you.\" cut from the take",
+      "text": "Show us the way.",
+      "secs": 1.42,
+      "prompt": "[calm] Show us the way."
     },
     {
       "key": "mk51o2",
@@ -88,15 +88,6 @@
       "text": "Come in. Sorry about the mess.",
       "secs": 2.31,
       "prompt": "[tired] Come in. Sorry about the mess."
-    },
-    {
-      "key": "ph51o2",
-      "who": "ph",
-      "at": "open",
-      "where": "the opening, the landing: to Grace (40.5 s)",
-      "text": "Thank you for letting us in.",
-      "secs": 2.13,
-      "prompt": "[warm] Thank you for letting us in."
     },
     {
       "key": "zv51o3",

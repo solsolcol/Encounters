@@ -29,7 +29,9 @@
   "voice_id": "xYmBpJREC3WfqEFpbPvO",
   "model": "eleven_v3",
   "takes": 3,
-  "prompt": "[calm] Thank you. Show us the way."
+  "prompt": "[calm] Show us the way.",
+  "given": "[calm] Thank you. Show us the way.",
+  "note": "R21 (30 Nov 2026): the shipped take is take b, given the prompt in 'given', from its second sentence; 'prompt' is what it now says"
  },
  {
   "key": "mk51o2",
@@ -46,14 +48,6 @@
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[tired] Come in. Sorry about the mess."
- },
- {
-  "key": "ph51o2",
-  "speaker": "ph",
-  "voice_id": "xYmBpJREC3WfqEFpbPvO",
-  "model": "eleven_v3",
-  "takes": 3,
-  "prompt": "[warm] Thank you for letting us in."
  },
  {
   "key": "zv51o3",

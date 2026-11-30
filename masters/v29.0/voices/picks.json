@@ -164,8 +164,8 @@
  "ph51o1": {
   "who": "ph",
   "text": "[calm] Thank you. Show us the way.",
-  "pick": "b",
-  "why": "the unhurried read",
+  "pick": "d",
+  "why": "R21 (Chad, 30 Nov 2026: 'there is no need for a grandmaster of that stature to say thank you'): take b from its second sentence, 'Show us the way.'",
   "med": 2.1,
   "takes": {
    "a": {
@@ -212,6 +212,23 @@
     "clean_end": true,
     "wps": 2.97,
     "heard": "Thank you. Show us the way."
+   },
+   "d": {
+    "len": 2.56,
+    "first": 0.0,
+    "last": 2.44,
+    "e_first": 1.22,
+    "e_last": 2.54,
+    "tail_db": -35.7,
+    "tail_rel": -20.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.03,
+    "heard": "Show us the way.",
+    "from": "b",
+    "cut": "take b's own bytes from 1.07 s (its pause after 'Thank you.' runs 0.79 to 1.22 s by ffmpeg silencedetect -40 dB; faster-whisper small.en: 'you.' ends 0.72, 'Show' begins 1.38): the chain's lead cut at e_first - 0.15"
    }
   }
  },
@@ -320,60 +337,6 @@
     "clean_end": true,
     "wps": 2.44,
     "heard": "Come in. Sorry about the mess."
-   }
-  }
- },
- "ph51o2": {
-  "who": "ph",
-  "text": "[warm] Thank you for letting us in.",
-  "pick": "c",
-  "why": "the unhurried read",
-  "med": 1.68,
-  "takes": {
-   "a": {
-    "len": 2.16,
-    "first": 0.0,
-    "last": 1.54,
-    "e_first": 0.04,
-    "e_last": 1.72,
-    "tail_db": -47.7,
-    "tail_rel": -35.9,
-    "hole": 0.0,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 3.57,
-    "heard": "Thank you for letting us in."
-   },
-   "b": {
-    "len": 1.68,
-    "first": 0.0,
-    "last": 1.54,
-    "e_first": 0.08,
-    "e_last": 1.66,
-    "tail_db": -24.5,
-    "tail_rel": -13.1,
-    "hole": 0.0,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 3.8,
-    "heard": "Thank you for letting us in."
-   },
-   "c": {
-    "len": 2.24,
-    "first": 0.0,
-    "last": 1.78,
-    "e_first": 0.08,
-    "e_last": 1.94,
-    "tail_db": -50.9,
-    "tail_rel": -39.2,
-    "hole": 0.0,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 3.23,
-    "heard": "Thank you for letting us in."
    }
   }
  },

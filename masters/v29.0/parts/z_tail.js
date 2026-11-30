@@ -25,7 +25,7 @@
      20.0; the stair from 24.6 s) */
   const OP51 = (() => {
     const T = { moto: 0.0, o1: 1.0, up: 2.0, o2: 2.6, m1: 3.5, bus: 8.0, fan: 12.5, taxi: 13.0, stop: 14.85, out: 15.5, door: 15.6, mk1: 17.0 };
-    T.ph1 = T.mk1 + SECS.mk51o1 + 0.35;                        // "Thank you. Show us the way."
+    T.ph1 = T.mk1 + SECS.mk51o1 + 0.35;                        // "Show us the way." (R21: his "Thank you." cut from the take)
     T.look = T.ph1 + 0.75;                                      // Marcus looks up at her windows (M3's first breath)
     T.turn = T.ph1 + SECS.ph51o1 + 0.05;                        // Marcus to the stair door
     T.stair = T.turn + 0.85;                                    // the cut to the stair
@@ -36,8 +36,8 @@
     T.mk2 = T.land + 1.5;                                       // "Grace? They're here."
     T.lock = T.mk2 + SECS.mk51o2 - 0.9;                         // the lock, the door's old hinge (under his line's end)
     T.gr1 = Math.max(T.mk2 + SECS.mk51o2 + 0.3, T.lock + 1.4);  // "Come in. Sorry about the mess."
-    T.ph2 = T.gr1 + SECS.gr51o1 + 0.2;                          // "Thank you for letting us in."
-    T.inn = Math.max(T.land + 12.0, T.ph2 + SECS.ph51o2 + 1.3); // the cut inside
+    T.ph2 = T.gr1 + SECS.gr51o1 + 0.2;                          // her eyes past them, down the stairs (R21: his teacher no longer thanks her)
+    T.inn = Math.max(T.land + 8.5, T.ph2 + 1.7);                // the cut inside
     T.cloth = T.inn + 0.5;                                      // the cloth shaken out
     T.o3 = T.inn + 1.0;                                         // "She had let us in. But something kept turning her back to the door."
     T.gecko = T.inn + 2.5;
@@ -76,7 +76,7 @@
     sfx(T.out - 0.25, 'u51walk', 0.55); sfxFade(T.mk1 - 0.4, T.mk1 + 0.2, 'u51walk');   // his steps out onto the tiles
     sfx(T.mk1 - 1.3, 'u51shoe', 0.32); sfx(T.mk1 - 0.75, 'u51shoe', 0.36);    // Marcus's two steps to meet them
     sfx(T.mk1, 'mk51o1', 1);                                                   // "Thank you for coming, Grandmaster. She said you can come up."
-    sfx(T.ph1, 'ph51o1', 1);                                                   // "Thank you. Show us the way."
+    sfx(T.ph1, 'ph51o1', 1);                                                   // "Show us the way."
     sfx(T.turn + 0.1, 'u51shoe', 0.34); sfx(T.turn + 0.45, 'u51shoe', 0.36);  // Marcus to the stair door
     sfx(T.turn + 0.3, 'u51shoe', 0.4); sfx(T.turn + 0.85, 'u51shoe', 0.44);   // and his own, after his teacher
     /* THE STAIR: the tube's hum, their steps on terrazzo, the flicker */
@@ -85,12 +85,11 @@
     sfxFade(T.tube - 0.1, T.tube + 0.3, 'u51stair');                          // (they stop as the tube flickers: the first steps end)
     sfxFade(T.land - 0.35, T.land + 0.15, 'u51stair');                        // (the steps end as they stand at her door)
     sfx(T.tube, 'u51tube', 0.7);                                               // the tube flickers twice, its hum dropping out
-    /* THE LANDING: two knocks, Marcus's line, the lock and the old hinge, Grace's line, his teacher's thanks */
+    /* THE LANDING: two knocks, Marcus's line, the lock and the old hinge, Grace's line (his teacher says nothing: R21) */
     sfx(T.knock - 0.82, 'u51knock', 0.8);                                      // (its knocks 0.82 and 1.11 s into it)
     sfx(T.mk2, 'mk51o2', 1);                                                   // "Grace? They're here."
     sfx(T.lock - 1.31, 'u51unlock', 0.7); sfx(T.lock + 0.1, 'u51hinge', 0.6);  // the lock; the door's old hinge as it opens
     sfx(T.gr1, 'gr51o1', 1);                                                   // "Come in. Sorry about the mess."
-    sfx(T.ph2, 'ph51o2', 1);                                                   // "Thank you for letting us in."
     sfxFade(T.inn - 0.6, T.inn + 0.2, 'u51bstair');
     /* INSIDE: her room's bed (the play's: the fan, the street below, a neighbour's TV) from the cut; the cloth shaken out;
        his thought; a gecko; M3's low note; her steps and the sofa's give, heard; the silence as her reflection turns */

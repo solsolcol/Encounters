@@ -12,8 +12,8 @@
   "heard": "Thank you for coming, Grandmaster. She said you can come up."
  },
  "ph51o1": {
-  "take": "b",
-  "heard": "Thank you. Show us the way."
+  "take": "d",
+  "heard": "Show us the way."
  },
  "mk51o2": {
   "take": "b",
@@ -22,10 +22,6 @@
  "gr51o1": {
   "take": "b",
   "heard": "Come in, sorry about the mess."
- },
- "ph51o2": {
-  "take": "c",
-  "heard": "Thank you for letting us in."
  },
  "zv51o3": {
   "take": "a",
