@@ -958,8 +958,11 @@
       /* (R22, Chad, 30 Nov: "the camera as it moves, reveals the stairway from the outside through a slit from the door
          opening". Her door's leaf, 0.938 m wide, hung here left a 12 cm slit between its edge and the latch post (z -4.119 to
          -4.24), the stair seen through it. It is made 1.14 times as wide across, from its hinge into the latch post's rebate
-         (z -3.181 to -4.25), its middle 0.5655 m from the hinge) */
+         (z -3.181 to -4.25), its middle 0.5655 m from the hinge. And 1.019 times as tall: at 2.1 m its top stood 3 cm under
+         the frame's head (2.13 m up), a sliver of the stair's light seen over it at the hinge's corner (photographed at 18 s
+         of the opening, 30 Nov); at 2.14 m it ends inside the head) */
       const streetLeaf = stand('w4doorleaf', 0, 0, -0.5655, Math.PI / 2, { parent: sp, done: matteOf }); streetLeaf.scale.x = 1.14;
+      streetLeaf.scale.y = 1.019;
       /* on the landing: the metal gate folded back against the lobby's wall, her shoes by the door, a plant */
       const gp = new THREE.Group(); gp.position.set(FRONT.x0 - 0.2, 0, -1.86); gp.name = 'her gate'; herFlatG.add(gp); things.gatePivot = gp;
       stand('w4gate', -0.48, 0, 0.0, 0, { parent: gp, lift: 1.5 });

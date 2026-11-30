@@ -71,6 +71,11 @@ EDITS = [
      "const B = [find(/(^|:|mixamorig)Spine$/i), find(/Spine0?1$/i), find(/Spine0?2$/i)], neck = find(/(^|:|mixamorig)Neck$/i), hips = find(/Hips$/),"),
     ("const head = find(/Head$/), clL = find(/LeftShoulder$/), clR = find(/RightShoulder$/);\n      P.upr = { hips, legs, spine: B,",
      "const head = find(/(^|:|mixamorig)Head$/i), clL = find(/LeftShoulder$/), clR = find(/RightShoulder$/);\n      P.upr = { hips, legs, spine: B,"),
+    # (crossHands, copied from chapter 5) a hand laid `level` (R20, 30 Nov: a flat palm on a thigh, c_cast.js claspHands) faces
+    # down across its thigh and is pitched only by the thigh's slope along its fingers: read from the lap's rise across, its
+    # facing swung 10 degrees for a few millimetres of shift on the lap's 1.2 cm map
+    ("n = new THREE.Vector3(gx, -1, gz).normalize(); n.addScaledVector(f, -n.dot(f)).normalize();",
+     "n = sp.level ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(gx, -1, gz).normalize(); n.addScaledVector(f, -n.dot(f)).normalize();"),
 ]
 
 AT = ['open', 'room', 'keepsake', 'breaking', 'cord', 'home', 'night', 'barrier', 'endA', 'endB', 'endC', 'endD', 'dawn', 'card']

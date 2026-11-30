@@ -553,19 +553,40 @@
     }
     /* (the height of a seated body's lap under a point of its own frame: every point of its skin not on an arm, laid as it sits
        (its upright turn, its legs), the highest in each 1.2 cm cell and its neighbours: what crossHands lays a palm on) */
-    function lapTop(P) {
+    /* (R20, 30 Nov: `o.legs`, the lap a FLAT hand lies on is the THIGHS: only the points the thigh and shin bones carry, half
+       or more, with no height cap. The cap below cut the top off Marcus's thighs: his knees stand 4 cm over his hips, his
+       thigh's top 13.7 cm over his hip joints, and at the moment his hands were laid (the take's window's first moment) the
+       top under his left palm read 0.385 m where the thigh stood at 0.537: his left hand was sent 15 cm into his leg, its
+       wrist bent 41 degrees (the lab, hands12 and hands13, the state logged at the lay)) */
+    function lapTop(P, o = {}) {
       armsBack(P); P.group.updateWorldMatrix(true, true);
       if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); }
       if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); }
       const C = 0.012, M = new Map(), v = new THREE.Vector3(), key = (x, z) => Math.round(x / C) * 4096 + Math.round(z / C);
       /* (the LAP's heights only: nothing more than 13 cm over the hip joints, or a column over the thighs read her chest, and
          Marcus's shirt over his belt read as his lap: photographed 30 Nov, his clasped hands stood before his belly) */
-      const hb = P.bone.Hips || P.bone['mixamorig:Hips'], capY = hb ? P.group.worldToLocal(hb.getWorldPosition(new THREE.Vector3())).y + 0.13 : Infinity;
+      const hb = P.bone.Hips || P.bone['mixamorig:Hips'], capY = o.legs ? Infinity : hb ? P.group.worldToLocal(hb.getWorldPosition(new THREE.Vector3())).y + 0.13 : Infinity;
       for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
-        const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)/.test(b.name));
-        for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
+        const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)/.test(b.name)), leg = o.legs ? q.skeleton.bones.map(b => /(UpLeg|Leg)$/.test(b.name)) : null;
+        const ok = leg ? new Uint8Array(pos.count) : null, W = leg ? new Float32Array(pos.count * 3) : null;
+        for (let i = 0; i < pos.count; i++) { let a = 0, l = 0; for (let c = 0; c < 4; c++) { const j = si.getComponent(i, c); if (arm[j]) a += sw.getComponent(i, c); if (leg && leg[j]) l += sw.getComponent(i, c); } if (a > 0.3 || (leg && l < 0.5)) continue;
           q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); if (v.y > capY) continue;
-          const k = key(v.x, v.z); if (!(M.get(k) >= v.y)) M.set(k, v.y); } }
+          if (ok) { ok[i] = 1; W[3 * i] = v.x; W[3 * i + 1] = v.y; W[3 * i + 2] = v.z; }
+          const k = key(v.x, v.z); if (!(M.get(k) >= v.y)) M.set(k, v.y); }
+        /* (R20, 30 Nov: the thighs' lap is read off their SURFACE, every triangle laid into the cells it covers, not off their
+           points alone: Marcus's trousers are coarse, and in the first half of his rest's window the cell under his left palm
+           and all eight round it held no point of his thigh's top, so the lap read 0.385 m there where the thigh stood at
+           0.537, and his hand was sent into it (the lab, hands14: laid at the take's moments 0.05 and 0.25 it sank 8 cm, from
+           0.5 on it lay on it)) */
+        const ix = q.geometry.index; if (ok && ix) { const t = ix.array;
+          for (let j = 0; j < t.length; j += 3) { const a = t[j], b = t[j + 1], c = t[j + 2]; if (!ok[a] || !ok[b] || !ok[c]) continue;
+            const ax = W[3 * a], az = W[3 * a + 2], bx = W[3 * b], bz = W[3 * b + 2], cx = W[3 * c], cz = W[3 * c + 2];
+            const den = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(den) < 1e-12) continue;
+            const i0 = Math.round(Math.min(ax, bx, cx) / C), i1 = Math.round(Math.max(ax, bx, cx) / C), k0 = Math.round(Math.min(az, bz, cz) / C), k1 = Math.round(Math.max(az, bz, cz) / C);
+            for (let ii = i0; ii <= i1; ii++) for (let kk = k0; kk <= k1; kk++) { const px = ii * C, pz = kk * C;
+              const l0 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / den, l1 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / den, l2 = 1 - l0 - l1;
+              if (l0 < -0.01 || l1 < -0.01 || l2 < -0.01) continue;
+              const y = l0 * W[3 * a + 1] + l1 * W[3 * b + 1] + l2 * W[3 * c + 1], k = ii * 4096 + kk; if (!(M.get(k) >= y)) M.set(k, y); } } } }
       return (x, z) => { let m = -Infinity; const cx = Math.round(x / C), cz = Math.round(z / C);
         for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) { const y = M.get((cx + dx) * 4096 + cz + dz); if (y > m) m = y; } return m; };
     }
@@ -619,6 +640,10 @@
         const fo = ['Index', 'Middle', 'Ring', 'Pinky'].filter(f => first[f]); for (let i = 1; i < fo.length; i++) R.gaps.push(ang(first[fo[i - 1]], first[fo[i]]));
         const t3 = bone(sd + 'HandThumb3'), tt = t3 ? (t3.children.find(q => q.isBone) || t3) : null;
         if (tt) { const v = W(tt).sub(wr); R.thumbUnderPalm = +(v.dot(n) * 100).toFixed(1); }
+        /* (R20, 30 Nov: and how far the thumb stands out from the index finger in the palm's plane, its first bone's line against
+           the index finger's first bone's: the bind's spread laid flat pointed it across at the other hand, 60 to 90 degrees) */
+        const t1 = bone(sd + 'HandThumb1'), t2 = bone(sd + 'HandThumb2');
+        if (t1 && t2 && first.Index) { const tv = W(t2).sub(W(t1)); tv.addScaledVector(n, -tv.dot(n)); if (tv.lengthSq() > 1e-10) R.thumbOut = ang(tv.normalize(), first.Index); }
         out[sd[0]] = R; }
       return { hands: out, arm, sink };
     }
@@ -627,7 +652,7 @@
        many points more than 3 mm under it: a fingertip sunk into a thigh) */
     function handSink(who) {
       const P = cast[who]; if (!P || !P.ready) return null;
-      const top = lapTop(P), v = new THREE.Vector3(), out = {};
+      const top = lapTop(P, { legs: !!P.handsFlat }), v = new THREE.Vector3(), out = {};      // (R20: the lap a flat hand was laid on)
       if (P.restHands) restHandsLay(P);
       P.group.updateMatrixWorld(true);
       for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
@@ -1138,9 +1163,27 @@
           _hfY.copy(_hfB).addScaledVector(n, -_hfB.dot(n)); if (_hfY.lengthSq() < 1e-8) continue; _hfY.normalize();
           _hfX.crossVectors(_hfB, _hfY); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
           turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfY)) * w); }
+        /* (R20, 30 Nov, photographed full size: laid into the palm's plane the thumb kept the rig's bind spread, 60 to 90 degrees
+           out from the index finger, pointing across at the other hand, Marcus's two thumbs at each other like claws. "The
+           thumb alongside": its first bone is turned in the palm's plane, about the palm's facing, to stand THUMB_OUT from the
+           index finger's line on its own side, and the bones after it run straight on from it) */
+        const I = H.fs.find(F => F.f === 'Index'), t1 = H.th[0], t2 = H.th[1] || (t1 && t1.children.find(q => q.isBone));
+        if (I && t1 && t2) {
+          I.ch[0].updateWorldMatrix(true, true); I.ch[0].getWorldPosition(_hfA); (I.ch[1] || I.ch[0].children.find(q => q.isBone) || I.ch[0]).getWorldPosition(_hfB);
+          _hfF.copy(_hfB).sub(_hfA); _hfF.addScaledVector(n, -_hfF.dot(n));
+          t1.updateWorldMatrix(true, true); t1.getWorldPosition(_hfA); t2.getWorldPosition(_hfB); _hfY.copy(_hfB).sub(_hfA); _hfY.addScaledVector(n, -_hfY.dot(n));
+          if (_hfF.lengthSq() > 1e-10 && _hfY.lengthSq() > 1e-10) { _hfF.normalize(); _hfY.normalize();
+            const a0 = Math.atan2(_hfX.crossVectors(_hfF, _hfY).dot(n), _hfF.dot(_hfY));
+            if (Math.abs(a0) > THUMB_OUT) turnWorld(t1, n, (Math.sign(a0) * THUMB_OUT - a0) * w); }
+          for (let k = 1; k < H.th.length; k++) { const b = H.th[k], c = H.th[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
+            H.th[k - 1].updateWorldMatrix(true, true); H.th[k - 1].getWorldPosition(_hfA); b.getWorldPosition(_hfT); _hfT.sub(_hfA).normalize();
+            b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
+            _hfX.crossVectors(_hfB, _hfT); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
+            turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfT)) * w); } }
         for (const F of H.fs) for (const b of F.ch) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
         for (const b of H.th) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; } }
     }
+    const THUMB_OUT = 0.35;                                       // (20 degrees: a relaxed flat hand's thumb beside its index finger)
     /* (how much of a body's flat hands is drawn: the share of the takes its hands are laid in, less its rise) */
     function flatW(P) { const re = P.handsOnly, RH = P.restHands && P.restHands.R; if (!P.handsFlat || !re || !RH || !RH.L || !RH.R) return 0;
       let s = 0; for (const k in P.w) if (re.test(k)) s += P.w[k]; return Math.min(1, s) * (1 - (P.riseK || 0)); }

@@ -97,20 +97,33 @@
        c_play.js handsFlat straightens the fingers and closes them, and shares the forearm's turn (rollSplit). Drawn in
        `only`'s takes: her rest; his rest and his seated talk. The clasps above are kept for the record and laid nowhere */
     /* (R20, the lab's search, 30 Nov: 12 lays a body by handRead. At yaw 0.15 the wrists stood 28 to 49 degrees toward the little
-       finger and the hands sank 1 to 5 cm; turned in 0.65 and lifted 0.03 her wrists stand 9 and 2 sideways, nothing sunk) */
-    const GRACE_FLAT = { flat: true, sep: true, at: 0.5, lift: 0.03, L: { dx: 0, dz: 0, yaw: -0.65, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.65, pole: [-1, -0.5, -0.6] } };
-    /* (his, the same search: his left wants turning in further than his right, whose hand sank 6 to 8 cm turned 0.9) */
-    const MARCUS_FLAT = { flat: true, sep: true, at: 0.5, lift: 0.02, L: { dx: 0, dz: 0, yaw: -0.8, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.65, pole: [-1, -0.5, -0.6] } };
+       finger and the hands sank 1 to 5 cm; turned in 0.65 and lifted 0.03 her wrists stood 9 and 2 sideways, nothing sunk. BUT
+       photographed, both people's hands met in the middle, the fingers of one over the other's, at the inside of the thighs;
+       and measured skin to cloth, every palm stood 3 cm over the lap (the lift), which handRead's sink cannot see.
+       SO EACH PALM LIES ON ITS OWN THIGH'S RIDGE (measured in the lab, 30 Nov: the lap's heights across each thigh at five
+       places along it; her thighs run parallel, 14 cm apart, sloping 17 degrees down to her knees, his spread 9 and 6 degrees
+       out and slope 7; each ridge lies 1 to 3 cm out from the line of hip to knee), its fingers along the thigh toward the
+       knee and turned in from it by `bias` (hers 0.4 and 0.2 rad, his 0.4 and 0.35: each arm's own shoulder sets it; her
+       left shoulder stands 10 cm out from her left hip, her right 2), the elbow down and back, the palm 8 mm over the
+       cloth. 120 lays and 120 more on the fingers' line searched (the lab's hands9 and hands10): the four passed every
+       number of R20's rule, skin to cloth: palm 0 to 0.4 cm, fingers 0.2 to 1.3, nothing under it deeper than 0.4; wrists
+       within 4 sideways and 13 bent; palms 0 to 18 from facing down (the thigh's own slope); the forearm's pieces 23 to 28.
+       The numbers below are the ridge's place found there, from each hip joint, in each person's own frame) */
+    const GRACE_FLAT = { flat: true, sep: true, at: 0.6, lift: 0.008, L: { dx: 0.0078, dz: 0.0003, yaw: -0.4221, pole: [0.5, -1, -0.8] }, R: { dx: -0.0174, dz: 0.0026, yaw: 0.2234, pole: [-0.5, -1, -0.8] } };
+    const MARCUS_FLAT = { flat: true, sep: true, at: 0.6, lift: 0.008, L: { dx: 0.0455, dz: 0.0369, yaw: -0.2473, pole: [0.3, -1, -0.9] }, R: { dx: -0.0532, dz: 0.0009, yaw: 0.2525, pole: [-0.5, -1, -0.8] } };
     /* (two hands clasped loosely in a seated lap, `C` as GRACE_CROSS: laid by crossHands on the lap's heights, the right on
        the left, each turned `tilt` on its edge, drawn only in the take `only`) */
     function claspHands(P, C, only) {
       const loc = (n) => { const b = P.bone[n] || P.bone['mixamorig:' + n]; return b ? P.group.worldToLocal(b.getWorldPosition(new THREE.Vector3())) : null; };
-      const top = lapTop(P);                                     // (it lays the body as it sits first: the knees are read where they lie)
+      const top = lapTop(P, { legs: !!C.flat });                 // (it lays the body as it sits first: the knees are read where they lie)
       P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), kl = loc('LeftLeg'); if (!hl || !hr || !kl) return;
       const mx = (hl.x + hr.x) / 2, at = hl.z + C.at * (kl.z - hl.z);
       /* (`sep`: each hand on its own thigh, on its edge, nothing passing between the other's fingers: `dx` out from that thigh's
          hip joint, no hand over the other) */
-      const L = { x: (C.sep ? hl.x : mx) + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: (C.sep ? hr.x : mx) + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
+      /* (R20, 30 Nov: a flat palm `level` across its thigh, pitched with the thigh's own slope along its fingers: the palm's facing
+         read from the lap's rise across a 1.2 cm map swung 10 degrees for a few millimetres of shift, her left palm 29 from
+         facing down and 1.2 cm into her thigh where 8 mm aside it lay at 17 and on it) */
+      const L = { x: (C.sep ? hl.x : mx) + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole, level: !!C.flat }, R = { x: (C.sep ? hr.x : mx) + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole, level: !!C.flat };
       if (C.sep) { L.lift = C.lift || 0; R.lift = C.lift || 0; } else R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
       P.clasped = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = only;
       P.handsFlat = !!C.flat; P.handsOnly = only;

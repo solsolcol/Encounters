@@ -453,7 +453,7 @@
       return P.f1legs;
     }
     /* before the body's mixer runs again: the legs as the mixer wrote them */
-    function climbBack(P) { robeBack(P); const L = P.f1legs; if (!L || !L.on) return; for (const S0 in L.R) { const r = L.R[S0]; if (!r.save) continue;
+    function climbBack(P) { robeBack(P); clothBack(P); const L = P.f1legs; if (!L || !L.on) return; for (const S0 in L.R) { const r = L.R[S0]; if (!r.save) continue;
       r.up.quaternion.copy(r.save[0]); r.fore.quaternion.copy(r.save[1]); r.hand.quaternion.copy(r.save[2]); if (r.gUp) r.gUp.quaternion.copy(r.save[3]); if (r.gLow) r.gLow.quaternion.copy(r.save[4]); } L.on = false; }
     /* R26 (Chad, 30 Nov: "as pho walked up the stairs, his legs clipped out of his robes ... It is so obvious"; R27: "Where's
        the proper cloth simulation if his legs can clip out of his robes? Cant you properly set how things interact with each
@@ -535,6 +535,69 @@
       RB.on = true;
     }
     function robeBack(P) { const RB = P.f1robe; if (!RB || !RB.on) return; for (const c of RB.chains) { c.A.quaternion.copy(c.save[0]); c.M.quaternion.copy(c.save[1]); c.B.quaternion.copy(c.save[2]); } RB.on = false; }
+    /* R26, AS IT WORKS (30 Nov, measured in the lab: the twelve chains above carry NO point of his robe on his file as cast,
+       0 of 35,218 points skinned to any of their 36 bones, so robeChains answers null and the push above moved nothing). HIS
+       ROBE BELOW THE WAIST IS A CLOTH OF 160 POINTS: Cloth_cc_rr, 16 round his waist (cc) by 10 down it (rr), each a bone of
+       his SkirtWaist that tools/robesim.mjs baked into every one of his takes as a cloth simulated over his legs as the take
+       moves them (v24.47); the robe's 35,218 points are skinned to them. The climb lays his legs on the treads AFTER his walk
+       (the knee lifted over the riser, the leg behind lower and further back), and the cloth stayed where the walk on the
+       flat had it: his legs came out through it (build 5 at 26.2 s of the opening: his right calf and thigh through the
+       robe's back, a patch on its left; tools/probes/robeshow.mjs counted 679 points of bare leg in the lens). So once the
+       climb has laid the legs, the cloth is made to MEET them as cloth meets a leg: every cloth point inside a leg's capsule
+       (each thigh and shin of the legs he is drawn with, his grafted ones, as they stand now; their radii measured once
+       from his own skin, the 95th percentile of each leg's points from its bone's line in the bind, and 2.5 cm of cloth
+       over it) is moved out to the capsule's surface, straight out from the leg's line; then each point's push is given,
+       halved, to the points beside it round the robe and down it, twice, so the cloth moves as a cloth and not as a
+       point; laid on the bones' places after the mixer and taken back before it runs again (v11.5). robeshow.mjs reads it */
+    const CLOTH_PAD = 0.025;
+    function clothOf(P) {
+      if (P.f1cloth !== undefined) return P.f1cloth;
+      P.f1cloth = null;
+      const meshes = (P.lv[1] || []).filter(q => q && q.isSkinnedMesh && q.skeleton); if (!meshes.length) return null;
+      const sk = meshes[0].skeleton, bones = sk.bones, idx = (n) => bones.findIndex(b => b.name.replace(/^mixamorig:?/, '') === n);
+      const grid = []; let NC = 0, NR = 0;
+      for (const b of bones) { const m = /^Cloth_(\d+)_(\d+)$/.exec(b.name); if (!m) continue; const c = +m[1], r = +m[2];
+        (grid[c] = grid[c] || [])[r] = { b, save: new THREE.Vector3(), push: new THREE.Vector3(), tmp: new THREE.Vector3() }; NC = Math.max(NC, c + 1); NR = Math.max(NR, r + 1); }
+      if (!NC) return null;
+      for (let c = 0; c < NC; c++) for (let r = 0; r < NR; r++) if (!grid[c] || !grid[c][r]) return null;
+      const bindPos = (i) => new THREE.Vector3().setFromMatrixPosition(_rb.m.copy(sk.boneInverses[i]).invert());
+      const legs = {}, rad = {};
+      for (const S0 of ['Left', 'Right']) {
+        const iu = idx(S0 + 'LegGraftUp') >= 0 ? idx(S0 + 'LegGraftUp') : idx(S0 + 'UpLeg'), il = idx(S0 + 'LegGraftLow') >= 0 ? idx(S0 + 'LegGraftLow') : idx(S0 + 'Leg'), ifo = idx(S0 + 'Foot');
+        if (iu < 0 || il < 0 || ifo < 0) return null;
+        legs[S0] = [bones[iu], bones[il], bones[ifo]];
+        const U = bindPos(iu), K = bindPos(il), F = bindPos(ifo), up = [], low = [], p = new THREE.Vector3();
+        const segD = (q, a, b) => { const ab = _rb.c.copy(b).sub(a), t = Math.max(0, Math.min(1, _rb.d.copy(q).sub(a).dot(ab) / ab.lengthSq())); return q.distanceTo(_rb.d.copy(a).addScaledVector(ab, t)); };
+        for (const mesh of meshes) { const g = mesh.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight; if (!pos || !si || !sw) continue;
+          for (let i = 0; i < pos.count; i++) { let best = -1, bw = 0; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; best = si.getComponent(i, j); } }
+            if (best === iu) { p.fromBufferAttribute(pos, i).applyMatrix4(mesh.bindMatrix); up.push(segD(p, U, K)); }
+            else if (best === il) { p.fromBufferAttribute(pos, i).applyMatrix4(mesh.bindMatrix); low.push(segD(p, K, F)); } } }
+        const pct = (a) => { if (!a.length) return 0.07; a.sort((x, y) => x - y); return Math.min(0.12, a[Math.floor(a.length * 0.95)]); };
+        rad[S0] = { up: pct(up), low: pct(low) }; }
+      return (P.f1cloth = { grid, NC, NR, legs, rad, on: false });
+    }
+    function clothPush(P, CL) {
+      const caps = []; for (const S0 of ['Left', 'Right']) { const [u, k, f] = CL.legs[S0].map(b => b.getWorldPosition(new THREE.Vector3())), r = CL.rad[S0];
+        caps.push([u, k, r.up + CLOTH_PAD], [k, f, r.low + CLOTH_PAD]); }
+      const axis = P.group.getWorldPosition(new THREE.Vector3()), p = new THREE.Vector3(), cp = new THREE.Vector3(), dv = new THREE.Vector3();
+      let any = false;
+      for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) { const N = CL.grid[c][r]; N.save.copy(N.b.position); N.push.set(0, 0, 0);
+        N.b.getWorldPosition(p);
+        for (const [a, b, need] of caps) { robeSegPt(p, a, b, cp); dv.copy(p).sub(cp); const d = dv.length(); if (d >= need) continue;
+          if (d < 1e-6) dv.set(p.x - axis.x, 0, p.z - axis.z).normalize(); else dv.divideScalar(d);
+          N.push.addScaledVector(dv, need - d); any = true; } }
+      if (!any) return;
+      /* (each push given, halved, to its neighbours round the robe (it closes on itself) and down it; twice, the larger kept) */
+      for (let pass = 0; pass < 2; pass++) {
+        for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) CL.grid[c][r].tmp.copy(CL.grid[c][r].push);
+        for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) { const N = CL.grid[c][r];
+          for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const rr = r + dr; if (rr < 0 || rr >= CL.NR) continue; const M = CL.grid[(c + dc + CL.NC) % CL.NC][rr];
+            if (M.tmp.lengthSq() * 0.25 > N.push.lengthSq()) N.push.copy(M.tmp).multiplyScalar(0.5); } } }
+      for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) { const N = CL.grid[c][r]; if (N.push.lengthSq() < 1e-10) continue;
+        N.b.getWorldPosition(p).add(N.push); N.b.parent.updateWorldMatrix(true, false); N.b.position.copy(N.b.parent.worldToLocal(p)); N.b.updateWorldMatrix(false, false); }
+      CL.on = true;
+    }
+    function clothBack(P) { const CL = P.f1cloth; if (!CL || !CL.on) return; for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) { const N = CL.grid[c][r]; N.b.position.copy(N.save); } CL.on = false; }
     /* the body at climb position `s` (treads climbed, a real number: 0 at the foot of the flight, 19 on the landing), facing
        up the flight (-x). Answers the height its group stands at */
     function climbPose(P, s, o = {}) {
@@ -591,6 +654,7 @@
       }
       L.on = true;
       if (RB) robePush(P, RB);                      // (R26: the robe pushed out of the legs as laid)
+      { const CL = clothOf(P); if (CL) { P.group.updateWorldMatrix(true, true); clothPush(P, CL); } }   // (R26, as it works: his cloth's points out of his legs)
     }
     /* THE STAIR'S STAGING (27 Nov, photographed: his teacher's back filled the whole phone picture a metre before the lens,
        and on a straight narrow flight every head the same height over its tread stands on the line of the stair, so the man
