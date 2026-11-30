@@ -189,7 +189,7 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     the balcony's chairs; the threads through the glass and under the door (spirits); the band, its flash and the white
     thread in the hands' pass, nearest of all; the band's spirit twin under his hand in Spirit Vision; the dawn's dust in
     the light. One found and fixed: the band's twin drawn over the chant with no hand under it (run 10, 88.8 s). (1, 2, 3, 4)
-    THE SWEEP by measure (run c14): each ending's own part every 2 s and at every touch, the barrier and the dawn every 2 s
+    THE SWEEP by measure (run c21, after R17's hands; c14 was set aside for it): each ending's own part every 2 s and at every touch, the barrier and the dawn every 2 s
     in A, clipscan over the world within 4 m of the lens, the limbs' own check (tools/probes/limbclip.js, the shared file at
     5b212b7: his teacher standing and seated), clipscan over the hands' own scene (his arms, the phone, the strip, the
     spool, the rings, the cushion), and his teacher's bodies at their moments (jointscan, feetscan): its findings below.
@@ -253,11 +253,10 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
 4. M8 begins 3.0 to 6.1 s into the dawn, not at its first second, so its last chord falls under his thought (3).
 5. THE WINDING is 5 s and the spool is set on the table off the picture (the plan's 14 to 24 s gives it 10 s with the
    setting down): the dawn already runs 48 to 51 s on its measured lines.
-6. THE BURN'S FLASH in D (0.45 s) is a soft round light at the band's middle (6 (d)); its pictures on a phone and a desktop are
-   run t16's.
-7. HIS TEACHER'S LEFT HAND at the tie lies straight along the wrist's side: his standing file (`p5pho`) carries finger bones
-   in the right hand only, so only the right closes on the thread.
-8. IN C THE TAP'S WATER and his hand: the shots solved for each screen (6 (b)); their pictures are run t16's.
+6. THE BURN'S FLASH in D (0.45 s) is a soft round light at the band's middle (6 (d)), read on a phone and a desk (8).
+7. HIS TEACHER'S LEFT HAND at the tie (his standing file, `p5pho`, carries finger bones in the right hand only): no longer
+   drawn; the tie is his face, and then the knotted thread's insert with his hands drawn back (8, R17).
+8. IN C THE TAP'S WATER and his hand: no hand now; the water runs into his sink (8, R17).
 9. Findings for other pieces, left as they are: PLAY's PHONEHELD shows the phone's back to the lens at the decision (4);
    FILMS-1's clasp in its films is at the engine's default height, -0.235, which shows the thumbs (e3c2's -0.33 hides
    them: B's here uses it); THINGS: the altar cabinet's top right edge is ragged where the lens passes it in the barrier
