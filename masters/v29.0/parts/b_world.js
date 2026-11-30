@@ -689,8 +689,12 @@
       const KX0 = HX - 0.5, KX1 = HX + 2.3, KZ = LIV.z0 + 0.31;
       boxW(mGloss, (KX0 + KX1) / 2, 0.44, KZ, KX1 - KX0, 0.88, 0.6, 1 | 4 | 8);
       boxW(mStoneTop, (KX0 + KX1) / 2, 0.9, KZ, KX1 - KX0 + 0.02, 0.04, 0.64, 63);
-      for (let x = KX0 + 0.6; x < KX1 - 0.1; x += 0.6) boxW(mAlu, x, 0.44, KZ + 0.302, 0.006, 0.82, 0.004, 1);
-      boxW(mAlu, HX + 0.1, 0.76, KZ + 0.302, 0.5, 0.012, 0.004, 1);                        // the drawer's pull (ending C's drawer, its front x -0.2..0.4)
+      /* the fronts' joints at the doors' own edges: the drawer's front x -0.2..0.4 over its cupboard door, the oven's x 1.45..2.05
+         (30 Nov, PLAY: on the old 0.6 m grid a joint ran down through the middle of the drawer's pull, a cross on the front) */
+      for (const x of [-0.2, 0.4, 1.0, 1.45, 2.05]) boxW(mAlu, HX + x, 0.44, KZ + 0.302, 0.006, 0.82, 0.004, 1);
+      /* the drawer's pull (ending C's drawer, its front x -0.2..0.4, y 0.7..0.86) and the joint under the drawer */
+      boxW(mAlu, HX + 0.1, 0.78, KZ + 0.302, 0.4, 0.012, 0.004, 1);
+      boxW(mAlu, HX + 0.1, 0.7, KZ + 0.302, 0.6, 0.006, 0.004, 1);
       boxW(mSteelSink, HX + 0.95, 0.925, KZ, 0.55, 0.01, 0.4, 16);
       bar(mAlu, [HX + 0.95, 0.92, KZ - 0.24], [HX + 0.95, 1.2, KZ - 0.24], 0.012);
       bar(mAlu, [HX + 0.95, 1.2, KZ - 0.24], [HX + 0.95, 1.2, KZ - 0.06], 0.012);
