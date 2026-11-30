@@ -1406,7 +1406,7 @@
     function cordPacket1(tau, T, t) {
       const g = things.keepsake; if (!g) return;
       f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
-      const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= WRAP1.at;
+      const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= T.c3 - WRAP1.cut;
       if (w) { if (white) f1Drop(w, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6); w.visible = white; }
       g.visible = !white;
       /* (bound in white from 32 s: the knot's glow gone at the snap; the cloth folded over it is the play's last state) */
@@ -1516,10 +1516,11 @@
     PROPS1.spool = stand('w51threadreel', 0, -50, 0, 0, { parent: world }); PROPS1.spool.visible = false;
     /* THE PACKET WRAPPED IN WHITE (the plan's 9.3, 32 to 44 s; THINGS' w51wrapped, made in code: 0.086 x 0.075 x 0.032, its long
        side on x, its base at 0, as the red-corded packet's): his teacher wraps and binds it while the lens is on Grace (R17:
-       the binding is not shown), so the red-corded one is changed for it inside his eyes on her (26.45 to 37.2 s), where the
-       plate is under the picture (v24.12), and the pour's shot finds it white. Until its file lands, the red-corded one
-       stays. The film's end gives the play its red-corded packet back, as it was (v24.12: as if the film never played) */
-    const WRAP1 = { at: 34.0 };
+       the binding is not shown), so the red-corded one is changed for it ON THE CUT to Grace and Marcus (T.c3 - 0.3, 38.4 s:
+       v24.12). 30 Nov, photographed on a desk at 34 s: the plate stands at the lower left of his eyes on Grace there (a
+       phone's picture is under it), and changed inside that shot the packet turned white in view. Until its file lands, the
+       red-corded one stays. The film's end gives the play its red-corded packet back, as it was (v24.12) */
+    const WRAP1 = { cut: 0.3 };   // (seconds before T.c3: the cut to the two of them)
     PROPS1.wrapped = stand('w51wrapped', 0, -50, 0, 0, { parent: world }); PROPS1.wrapped.visible = false;
     /* the bowl in his teacher's right hand through the pour: a copy of it (the play's own, things.holyBowl, keeps its place
        on the cloth and its glint: PLAY.md 4), painted as the play paints it, hung from his palm by its near rim, turned about
