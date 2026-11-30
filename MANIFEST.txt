@@ -1891,7 +1891,7 @@ a483da10d67d5aaf8a9213f97bddf3b058c2613128e85de1185b26e7b62047ea  masters/v29.0/
 2f278a35bb7fe6e5aa4f98ae539332d04cadf860574620a225baf8f7ed55f2ef  masters/v29.0/src/people/thumb-marcus-front.png
 ef7c20962677a79a571b9b0a27a94c8f9f0ef86da4354577c37ba80b5eb8630f  masters/v29.0/src/people/thumb-marcus-left.png
 5ad3ad6596a2af7827767e230ff5eb0535a75781d0cca49e6debc7f299f89938  masters/v29.0/src/people/thumb-marcus-right.png
-e39d89d56d741982a5db40398930e5bb5436b9c5b64b1dd467175557d4382694  masters/v29.0/src/props/jobs.json
+d674e6f90d4c7b36bcee4d060c85887f4ae781de3fe7aa59f251557f82296751  masters/v29.0/src/props/jobs.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  masters/v29.0/src/props/jobs.json.lock
 85710276a100e54882bf56ee2d520061adca3cea3091624d77db9c433af581da  masters/v29.0/src/props/original-aircon.glb
 2be6172e52fb82f3cae8a8373c6f9aaba11f804fef1913544466492280b4e78a  masters/v29.0/src/props/original-altarcab.glb
@@ -1914,6 +1914,7 @@ ece146ca1c1097f6e7991aeb0fac38e2865cd67aa85a7ccf04379dfb00fa7e90  masters/v29.0/
 05125fe8d3e4e224fe081fd00553ddcf9f3d115831a3fb88c854eece9d184709  masters/v29.0/src/props/original-kettle.glb
 769dcff2c2967abbcb1c302707ac605a1fc2577914d084c4d0275d749440eff7  masters/v29.0/src/props/original-keycard.glb
 996f23f5d8906b3159099100b4b0e7cdd0a76283b08b275bb03652cbaacc4150  masters/v29.0/src/props/original-laptop.glb
+949146dc80b13523a7d1c045a6d1ee8009386c922e8592082ee00e60b9253863  masters/v29.0/src/props/original-paperbag.glb
 f94c0e9a9da472fc218bbb09a7150fb1bdf6c1b28eb7ea0a8300afdab18ff7c2  masters/v29.0/src/props/original-phobag.glb
 22167dbf89c47e3c76278d9527bc30519559c79230f2a8fe851482623728ee66  masters/v29.0/src/props/original-pills.glb
 d9408ecbfb4a4494deea91ca0fd046654b556dcd28888e85ac0a66630da868da  masters/v29.0/src/props/original-rattanchair.glb
@@ -1941,6 +1942,7 @@ b1889a0481c2cea089c12749a680b76e3392d3a8c30a5f614e066ced2911cbbc  masters/v29.0/
 3303e8a832e8848cd0f3c0ffcd578c7ac3a8ce28221e4ad0ca9bf935853fcefb  masters/v29.0/src/props/remeshed-kettle-12000.glb
 2ff821f7ac2062a65c75f2ae55f17cca559664ef0df3474c266b00ce20efbc9c  masters/v29.0/src/props/remeshed-keycard-6000.glb
 66247dcae5c62a814c59140566797e3e2ff9c7c2d8c305b3c5f9137f293460e9  masters/v29.0/src/props/remeshed-laptop-6000.glb
+2f1a5668b1c4d7ef03f2c87771e7d80d220e2c30bcc823bff3239dd239ef2e16  masters/v29.0/src/props/remeshed-paperbag-12000.glb
 fc504cf1c54080f2b0607195ca5794c71c7ce38bf14f2d9dabf2fd1086455905  masters/v29.0/src/props/remeshed-phobag-16000.glb
 2e8ca271d5374fdccf01636d3a312cc91d0a48a25ddab7db226053bc08f799c9  masters/v29.0/src/props/remeshed-pills-6000.glb
 059c0f5dccfb8d663b1f81bd530a4a2dc43f8921441b8e0a3b842b00ba8d17a3  masters/v29.0/src/props/remeshed-rattanchair-30000.glb
@@ -2031,6 +2033,10 @@ b06a8275ca96134cd1467d5a6d8d78ebd2b0ce7d90749206360cc849e4b8804d  masters/v29.0/
 9ba2f30e8a130daf4e298130bb70ceab4666b85d81d69cb4cbcafa14ce8bd25f  masters/v29.0/src/props/thumb-laptop-front.png
 cb91c53c1f3479733395c4845bb07c83845c25b5927fba43af38bcb49c702e61  masters/v29.0/src/props/thumb-laptop-left.png
 d0e059b051b5e8cab16acb39a20a817d57643727dd83e7c19fc068ec0b7a5a41  masters/v29.0/src/props/thumb-laptop-right.png
+c1fea48609bf8a2de649b4897b09054c4229c3e6b9e72ad9e3c6fa1c27582a42  masters/v29.0/src/props/thumb-paperbag-back.png
+e2a6e526be9190d5b43ac49c3cecb491b493fe680aed5c40dfd86534236f981a  masters/v29.0/src/props/thumb-paperbag-front.png
+2fa594d888cd6526628cb6dbe6c2b420410e543d2d92c824ddcbaf8d872d65cc  masters/v29.0/src/props/thumb-paperbag-left.png
+9fc8ef8acf457340943a56ac634bc5216c38d2bfb2f9f1a058e02a131c096851  masters/v29.0/src/props/thumb-paperbag-right.png
 dd2b05dbad090e1a27f48949fa9741e7a81e1e5845d699112152ef8288213b36  masters/v29.0/src/props/thumb-phobag-back.png
 05fa89dac6ba9562108c580e317211e6ccf4388a0d7b07ae2f5fc5a4713abf35  masters/v29.0/src/props/thumb-phobag-front.png
 b86a41b0d3e1918ed553fad74d0576c66694c1e6846e81fb1167617f4eda6240  masters/v29.0/src/props/thumb-phobag-left.png
