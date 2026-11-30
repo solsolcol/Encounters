@@ -17,6 +17,14 @@ from here, what is measured, and what is still open. Read with PLAY.md (the play
 | `films` | FILMS1.open, .keepsake, .cord, .home |
 | `state()`, `shot()`, `people()` | probes' handles |
 
+- `helpers.float(api, g, place, k, drop, scale)` and `helpers.floatAt` (R17, 30 Nov: KEEP THESE NUMBERS STABLE, PLAY places its
+  floating bowl with them): a thing he holds FLOATS on the hands' root (`api.handsRoot`), his arms hidden while it floats,
+  no hand drawn; `place` from `floatAt` (lens frame, metres): `bowl` base at (0.043, -0.039, -0.487) tilted 0.75 rad to the
+  lens (its water seen from above), `drop` 0.24 m to stand it at the picture's foot (BOWLDROP1), 0 as he looks down into
+  it; `bottle` (0, -0.13, -0.42) tilt 0.12; `handCard` (0.03, -0.07, -0.40) -0.35; `handBottleR` (0.02, -0.11, -0.42) 0.1;
+  `handPhone` (0.03, -0.10, -0.40) -0.9; `k` 0 under the frame, 1 in its place (risen 0.35 m); `scale` the bowl's
+  S.plan.BOWL_S. PLAY takes its floating bowl down before any film starts (the coordinator, 30 Nov).
+
 ## 1 · The contracts with the play (PLAY.md)
 
 - THE CHANT (PLAY.md 1): the keepsake begins Grandmaster Pho's Ratana by a step at 32.0 s on the stage's keeper (`api.stage.chant.begin()`); no film cues it and none lays its captions; the cord does nothing for it (its last verse is the play's, let go before the cord begins).
@@ -128,3 +136,41 @@ from here, what is measured, and what is still open. Read with PLAY.md (the play
   every pose and at rest (fingers sideways 37 to 72 degrees, a ring finger folded 177), Marcus's and Grace's resting hands
   a little spread (13 to 20 degrees between fingers), and the reflected people in her glass with forearms wrung 116 to 175
   degrees (WORLD's reflection bodies): listed in the report.
+
+## 5 · Every hand on screen, and its verdict (Chad's R17, 30 Nov: "Either fix them, or skip the unnecessary ones ... you dont always have to show the first person hands grabbing something, and can just show the object floating as being picked up")
+KEEP: the hand is the moment and is posed as a real hand holds it (jointscan, scratch m31/joints.json; photographed full size).
+FLOAT: the thing moves on its own, no hand drawn (`helpers.float`). CUT/TURN: the picture turns or cuts away from the hands.
+His own (first person): the engine's `bowl`, `bottle`, `reach`, `place` and `pray` poses read out of a real hand's range
+(fingers sideways 37 to 72 degrees, a ring finger folded 177: section 4), so NONE of his hands is drawn in these films.
+- The bowl lifted (keepsake 26 to 42) and held (cord 0 to 47.2): FLOAT, at the picture's foot, its water from above, raised
+  whole as he looks down into it; S.plan.BOWL_S (pictures m30/keepsake-phone-027.00 before it rises, m31/keepsake-phone-
+  028.50 and -035.25, m31/cord-phone-003.00). The coordinator's call; PLAY's breaking floats it with the same numbers.
+- The wisp at the snap ends under the bowl at the picture's foot; the faint red ring that was laid on his wrist is not drawn
+  (no wrist is drawn): the ring across the water stays.
+- The bottle taken (cord 52 on): FLOAT before him; his look drops to it and back (m31/cord-phone-053.00).
+- The keycard at his door (home 5 to 6.6): FLOAT to the reader (m31/home-phone-005.80).
+- The bottle set beside his altar's candle (home 11 to 13): FLOAT down to its place, where the altar's own is shown
+  (m31/home-phone-012.80).
+- His palms together at his altar (home 14 to 16): CUT, heard (the palms' sound) and not drawn (m31/home-phone-014.60).
+- His phone on its charger (home 18 to 19.5): FLOAT (m31/home-phone-019.20). Lying down: nothing in his hands, none drawn.
+The others':
+- Grandmaster Pho spreading the cloth (opening 46 to 48): KEEP, palms DOWN smoothing it (they were turned up), fingers flat
+  as his seated body has them (no finger bones) (m31/open-phone-047.00).
+- His open hand held out to her (keepsake 0 to 13), the packet laid in it (12.5) and slid off his fingers onto the plate
+  (14 to 16): KEEP, an open hand palm up, fingers flat (m30/keepsake-phone-003.00, -012.00, -015.30).
+- His fingers untying the cord (cord 0 to 8.6): CUT. He chants with his hands at rest and the cord gives way by itself at
+  the snap (a hand without finger bones cannot pick at a knot; photographed, they hung by the packet) (m31/cord-phone-003.00).
+- Binding the packet (cord 32 to 38.4): CUT away from the insert to his eyes on Grace (his words to her) and then Grace and
+  Marcus; it also no longer shows the packet's red cord whole after it snapped (m31/cord-phone-034.00).
+- The pour and the cork (cord 47.2 to 50.6): TURN, heard, his teacher's face and shoulders seen, his hands under the
+  picture (a desk aimed a little away from the pour) (m31/cord-phone-048.40).
+- The bottle held out on his palm (cord 50.7 to 52): KEEP (m30/cord-phone-051.50).
+- Grace's hand to her bag (keepsake 6 to 9) and the packet held out and let go into his palm (11.6 to 12.5): KEEP, the
+  handoff is the moment (her fingers 1.5 cm clear of the packet: section 4) (m30/keepsake-phone-009.00, -012.00).
+- Her hands to her face as she cries (cord 13 to 24): KEEP, each to its own side (they had crossed at the wrists)
+  (m31/cord-phone-016.00).
+- Her phone turned face down (cord 26.7 to 27.2): TURN, the insert over her shoulder cut back to his eyes before her hand
+  comes; she turns it in the wider shot (m31/cord-phone-026.80).
+- Marcus's hand on her shoulder (keepsake 7 to 13): KEEP (m30/keepsake-phone-009.00). His knock (opening 34.5): KEEP, a loose
+  fist (m30/open-phone-035.30). His phone in his hand under the crane: KEEP, flat in his palm, far.
+
