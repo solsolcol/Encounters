@@ -261,7 +261,10 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     On a desk (b23): the bag held out on his two open palms in the doorway (104.3), and the winding's insert (113.6) the
     loop on the sunlit floor drawn in to the thread's rise past his knees. THINGS' cushion (`w51cushion`, in the build
     since db7c98b) at C 14.2 came out a flat dark grey over the picture, read at first as his ceiling: lit from its own map
-    at 0.14 in his dark room; now at half (dccfc8c; run v24 photographs it again with the bag's re-read).
+    at 0.14 in his dark room; now at half (dccfc8c). RUN v24 (a phone): the cushion over his eyes reads as faded indigo
+    cloth with a cream stripe, soft at that nearness, a sliver of the room and the top of his glass under it (C 14.2;
+    nothing rests on it in these films: it is held before his eyes, so its 2 mm lower height moves nothing); the bag no
+    longer crosses his palms (no pair at the door or coming in: 104.6, 110.8).
   - THE LENS INSIDE A SOLID (R15 kind 6; CLIP's tools/probes/lensclip.mjs, run l22 on a snapshot built with these films: each
     ending every second on a phone's shape and a desk's, 1,290 moments, no page error): the lens never cuts a surface and is
     never inside a solid. Its only spans are the lens inside the gold dome during the chant (A 48 to 80 s, B 71 to 102, C 64
