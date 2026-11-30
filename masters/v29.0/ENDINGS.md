@@ -262,6 +262,12 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     loop on the sunlit floor drawn in to the thread's rise past his knees. THINGS' cushion (`w51cushion`, in the build
     since db7c98b) at C 14.2 came out a flat dark grey over the picture, read at first as his ceiling: lit from its own map
     at 0.14 in his dark room; now at half (dccfc8c; run v24 photographs it again with the bag's re-read).
+  - THE LENS INSIDE A SOLID (R15 kind 6; CLIP's tools/probes/lensclip.mjs, run l22 on a snapshot built with these films: each
+    ending every second on a phone's shape and a desk's, 1,290 moments, no page error): the lens never cuts a surface and is
+    never inside a solid. Its only spans are the lens inside the gold dome during the chant (A 48 to 80 s, B 71 to 102, C 64
+    to 95, D 60 to 93): the dome is a see-through glow laid round him by design, and his eye is inside it. The nearest
+    surface at any moment is 11.5 cm off (his sofa, C 14 s, lying back) and 17 cm (the floor as he lies in the circle),
+    against a near plane of 8 cm.
   - jointscan at the door, the winding, the table and the tie (run 8): no joint flagged. clipscan (run 8): his teacher's robe
     with his own chair, 4,209 crossings at the table (his robe over the seat and against the chair's back: read from his
     side, a sitter's cloth on and behind his seat, which no shot sees: left); with the table's far edge, 316 (his forearms
