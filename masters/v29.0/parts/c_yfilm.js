@@ -402,6 +402,44 @@
       centre: true, talk: 'Talk_with_Hands_Open', headDamp: PHO_STAND_HEAD, pace: true,
       upright: PHO_STAND_UPRIGHT, shoulders: PHO_STAND_SHOULDERS, shWin: PHO_STAND_SHWIN, armRest: PHO_ARM_REST, knees: PHO_KNEES,
       armOut: PHO_ARM_OUT });
+    /* HIS RIGHT FINGERTIPS EACH CARRIED BY THEIR OWN FINGER: episode 4 chapter 5's run-time fold, copied number for number
+       (masters/v28.0/parts/c_cast.js, "HANDS5", R39: Chad, "Why does the middle finger keep sticking out like that"). 30 Nov,
+       FILMS-2's finding, read in the file (tools/probes/fingerskin.mjs SIDE=Right): assets/p5pho.glb still carries 86 points of
+       his right middle fingertip on RightHandEnd, his rig's old end site, a child of the hand and not of Middle3, so any take
+       that bends his fingers (his rest curls them a little) leaves that tip straight out. Each point the end site carries is
+       given to the finger whose line (its first joint to its end, past it a third) is nearest it at bind, on that finger's
+       last bone, the point's other shares kept, its sum the same; the end site then carries nothing; at rest every point
+       stands where it stood. On the geometry once (every copy of him shares it), every level of his body in his group: when
+       he is ready, and again whenever a film shows him (a level that lands later is folded then; this chapter has his one) */
+    function phoHands1(P) {
+      let moved = 0, meshes = 0, left = 0; const by = {};
+      P.group.traverse(o => {
+        if (!o.isSkinnedMesh || !o.skeleton) return;
+        const sk = o.skeleton, g = o.geometry, bi = sk.bones.findIndex(b => /RightHandEnd$/.test(b.name));
+        if (bi < 0 || !g || g.userData.end5) return; g.userData.end5 = true; meshes++;
+        const lines = [];
+        for (const f of ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']) {
+          const idx = [1, 2, 3, 4].map(k => sk.bones.findIndex(b => new RegExp('RightHand' + f + k + '$').test(b.name))); if (idx.some(i => i < 0)) continue;
+          const at = idx.map(i => new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(sk.boneInverses[i]).invert()));
+          lines.push({ a: at[0], ab: at[3].clone().sub(at[0]), last: idx[2], f }); }
+        if (!lines.length) return;
+        const si = g.attributes.skinIndex, sw = g.attributes.skinWeight, pos = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+        for (let i = 0; i < si.count; i++) {
+          let slot = -1; for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bi && sw.getComponent(i, q) > 0) slot = q;
+          if (slot < 0) continue;
+          v.fromBufferAttribute(pos, i).applyMatrix4(o.bindMatrix);
+          let best = null, bd = Infinity;
+          for (const L of lines) { const t = Math.max(0, Math.min(1.33, v.clone().sub(L.a).dot(L.ab) / L.ab.lengthSq())), d = c.copy(L.a).addScaledVector(L.ab, t).distanceTo(v); if (d < bd) { bd = d; best = L; } }
+          const w = sw.getComponent(i, slot); let to = -1; for (let q = 0; q < 4; q++) if (q !== slot && si.getComponent(i, q) === best.last) to = q;
+          if (to >= 0) { sw.setComponent(i, to, sw.getComponent(i, to) + w); sw.setComponent(i, slot, 0); } else si.setComponent(i, slot, best.last);
+          moved++; by[best.f] = (by[best.f] || 0) + 1; }
+        si.needsUpdate = true; sw.needsUpdate = true;
+        /* (the proof: what the end site carries after the fold) */
+        for (let i = 0; i < si.count; i++) for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bi && sw.getComponent(i, q) > 0) left++; });
+      if (meshes) console.log('HANDS5: ' + P.key + "'s fingertips each carried by their own finger (" + moved + ' points from the old end site RightHandEnd: ' + JSON.stringify(by) + '; it carries ' + left + ' now; ' + meshes + ' mesh' + (meshes > 1 ? 'es' : '') + ')');
+      return { moved, meshes, left, by };
+    }
+    whenReady(phoStand, phoHands1);
     const PHO_REST1 = ['Sit_to_Stand_Transition_M', 5.85, 0, false];
     /* his rest, breathing a little round its moment (a pure function of the clock) */
     const phoRest1 = (t) => ['Sit_to_Stand_Transition_M', f1Ping(t, 5.85, 0.22, PHO_BREATH), 0, false];
@@ -569,7 +607,7 @@
     };
     FILMS1.open = {
       begin(api, s) {
-        F1.s = s; F1.lit = ''; F1.film = 'open'; F1.once = new Set();
+        F1.s = s; F1.lit = ''; F1.film = 'open'; F1.once = new Set(); if (phoStand.ready) phoHands1(phoStand);
         if (api && api.handsRoot) api.handsRoot.visible = false;
         f1Show(cast.pho, false); f1Show(phoStand, true); f1Show(cast.grace, false); f1Show(cast.marcus, true); f1Show(driver1, true);
         if (WORLD.reflect) WORLD.reflect.strength(0);
@@ -1758,7 +1796,7 @@
       shot: () => F1.shot,
       helpers: { track: f1Track, walk: f1Walk, speak: f1Speak, gaze: f1Gaze, head: f1Head, show: f1Show, vision: f1Vision, look: f1Look, lens: f1Lens,
                  env: f1Env, carry: f1Carry, drop: f1Drop, climb: climbPose, phoRest: phoRest1, phoBag: phoBagOn1, bowlInHands: bowlInHands1,
-                 float: f1Float1, floatAt: FLOAT1 },
+                 float: f1Float1, floatAt: FLOAT1, phoHands: phoHands1 },
       /* every person the films can show (a probe's: chapter 5's films probe reads `people()`) */
       people: () => ({ pho: cast.pho, grace: cast.grace, marcus: cast.marcus, phoStand, driver: driver1 })
     };
