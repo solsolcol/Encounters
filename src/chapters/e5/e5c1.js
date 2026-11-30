@@ -94,7 +94,7 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 83 of 83 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 82 of 82 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv51o1': 1.15, 'zv51o2': 5.51, 'zv51o3': 4.57, 'zv51r1': 3.21, 'zv51r2': 2.89, 'zv51r3': 3.13, 'zv51r4': 4.49,
     'zv51r5': 4.19, 'zv51r6': 3.29, 'zv51c1': 2.97, 'zv51c2': 2.97, 'zv51h1': 2.01, 'zv51n1': 2.17, 'zv51n2': 5.37,
@@ -102,9 +102,9 @@
     'zv51B4': 1.61, 'zv51C1': 2.41, 'zv51C2': 2.97, 'zv51C3': 3.45, 'zv51D1': 1.29, 'zv51D2': 2.97, 'zv51w1': 1.69,
     'zv51w2': 3.05, 'zv51A': 2.49, 'zv51B': 2.49, 'zv51C': 3.05, 'zv51D': 2.81,
     /* Grandmaster Pho */
-    'ph51o1': 2.54, 'ph51o2': 2.13, 'ph51r1': 4.38, 'ph51r2': 3.28, 'ph51r3': 3.84, 'ph51r4': 1.84, 'ph51r5': 2.24,
-    'ph51k1': 2.81, 'ph51k2': 3.85, 'ph51ratana': 44.36, 'ph51s1': 2.49, 'ph51c1': 2.73, 'ph51c2': 5.37,
-    'ph51c3': 4.41, 'ph51c4': 1.21, 'ph51c5': 1.75, 'ph51x1': 6.86, 'ph51x2': 5.34, 'ph51x3': 0.73, 'ph51x4': 4.64,
+    'ph51o1': 1.42, 'ph51r1': 4.38, 'ph51r2': 3.28, 'ph51r3': 3.84, 'ph51r4': 1.84, 'ph51r5': 2.24, 'ph51k1': 2.81,
+    'ph51k2': 3.85, 'ph51ratana': 44.36, 'ph51s1': 2.49, 'ph51c1': 2.73, 'ph51c2': 5.37, 'ph51c3': 4.41,
+    'ph51c4': 1.21, 'ph51c5': 1.75, 'ph51x1': 6.86, 'ph51x2': 5.34, 'ph51x3': 0.73, 'ph51x4': 4.64,
     'ph51jina': 36.62, 'ph51x5': 2.19, 'ph51x6': 7.45, 'ph51A1': 2.72, 'ph51A2': 3.27, 'ph51A3': 6.89,
     'ph51B1': 2.09, 'ph51B2': 2.76, 'ph51B3': 4.57, 'ph51B4': 4.89, 'ph51C1': 0.92, 'ph51C2': 4.54, 'ph51C3': 7.29,
     'ph51D1': 0.93, 'ph51D2': 4.01, 'ph51D3': 4.39, 'ph51D4': 2.39, 'ph51w1': 3.93, 'ph51w2': 7.37, 'ph51w3': 6.31,
@@ -118,10 +118,9 @@
     'zv51o1': ['zv', 'open', "Case four."],
     'zv51o2': ['zv', 'open', "A man asked us to come and see his colleague. He said she was not herself."],
     'mk51o1': ['mk', 'open', "Thank you for coming, Grandmaster. She said you can come up."],
-    'ph51o1': ['ph', 'open', "Thank you. Show us the way."],
+    'ph51o1': ['ph', 'open', "Show us the way."],
     'mk51o2': ['mk', 'open', "Grace? They're here."],
     'gr51o1': ['gr', 'open', "Come in. Sorry about the mess."],
-    'ph51o2': ['ph', 'open', "Thank you for letting us in."],
     'zv51o3': ['zv', 'open', "She had let us in. But something kept turning her back to the door."],
     'zv51r1': ['zv', 'room', "Every time it lit up, she leaned toward the door."],
     'ph51r1': ['ph', 'room', "Don't look at what it says. Look at what it does to her."],
@@ -201,7 +200,7 @@
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
-    open: ['zv51o1', 'zv51o2', 'mk51o1', 'ph51o1', 'mk51o2', 'gr51o1', 'ph51o2', 'zv51o3'],
+    open: ['zv51o1', 'zv51o2', 'mk51o1', 'ph51o1', 'mk51o2', 'gr51o1', 'zv51o3'],
     room: ['zv51r1', 'ph51r1', 'zv51r2', 'ph51r2', 'zv51r3', 'ph51r3', 'zv51r4', 'ph51r4', 'zv51r5', 'gr51r1', 'mk51r1', 'zv51r6', 'gr51r2', 'gr51r3', 'mk51r2', 'ph51r5'],
     keepsake: ['ph51k1', 'ph51k2', 'ph51ratana'],
     breaking: ['ph51s1'],
@@ -3741,8 +3740,12 @@
       const KX0 = HX - 0.5, KX1 = HX + 2.3, KZ = LIV.z0 + 0.31;
       boxW(mGloss, (KX0 + KX1) / 2, 0.44, KZ, KX1 - KX0, 0.88, 0.6, 1 | 4 | 8);
       boxW(mStoneTop, (KX0 + KX1) / 2, 0.9, KZ, KX1 - KX0 + 0.02, 0.04, 0.64, 63);
-      for (let x = KX0 + 0.6; x < KX1 - 0.1; x += 0.6) boxW(mAlu, x, 0.44, KZ + 0.302, 0.006, 0.82, 0.004, 1);
-      boxW(mAlu, HX + 0.1, 0.76, KZ + 0.302, 0.5, 0.012, 0.004, 1);                        // the drawer's pull (ending C's drawer, its front x -0.2..0.4)
+      /* the fronts' joints at the doors' own edges: the drawer's front x -0.2..0.4 over its cupboard door, the oven's x 1.45..2.05
+         (30 Nov, PLAY: on the old 0.6 m grid a joint ran down through the middle of the drawer's pull, a cross on the front) */
+      for (const x of [-0.2, 0.4, 1.0, 1.45, 2.05]) boxW(mAlu, HX + x, 0.44, KZ + 0.302, 0.006, 0.82, 0.004, 1);
+      /* the drawer's pull (ending C's drawer, its front x -0.2..0.4, y 0.7..0.86) and the joint under the drawer */
+      boxW(mAlu, HX + 0.1, 0.78, KZ + 0.302, 0.4, 0.012, 0.004, 1);
+      boxW(mAlu, HX + 0.1, 0.7, KZ + 0.302, 0.6, 0.006, 0.004, 1);
       boxW(mSteelSink, HX + 0.95, 0.925, KZ, 0.55, 0.01, 0.4, 16);
       bar(mAlu, [HX + 0.95, 0.92, KZ - 0.24], [HX + 0.95, 1.2, KZ - 0.24], 0.012);
       bar(mAlu, [HX + 0.95, 1.2, KZ - 0.24], [HX + 0.95, 1.2, KZ - 0.06], 0.012);
@@ -4041,7 +4044,9 @@
          from its middle and never stretched) */
       place('photo', 'w51frame', HIS.altar.x - 0.05, HIS.altar.top, HIS.altar.z + 0.3, HIS.altar.ry + 0.25, { done: (m) => {
         let pic = null; m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.name === 'picture') pic = { q, mt }; });
-        if (!pic || !have('w3t_hpicpho')) return;
+        /* (no `have()` here: it reads only this chapter's own keys, and the photograph is a reused one, declared in `reuseInEpisode`; a
+           missing file reads as null and the frame keeps its plain picture) */
+        if (!pic) return;
         pic.q.geometry.computeBoundingBox(); const bb = pic.q.geometry.boundingBox, d = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z].sort((a, b) => b - a), qa = d[1] / Math.max(1e-4, d[0]);   // (portrait: width over height)
         loadImageTexture('w3t_hpicpho', 'image/jpeg').then(t => { if (!t || !alive) return; madeTex.push(t);
           const ia = t.image.width / t.image.height; if (ia > qa) { t.repeat.set(qa / ia, 1); t.offset.set((1 - qa / ia) / 2, 0); } else { t.repeat.set(1, ia / qa); t.offset.set(0, (1 - ia / qa) / 2); }
@@ -6286,6 +6291,14 @@
     /* (Marcus's, searched the same way on his own body (the coordinator's check, 30 Nov): forearms turned 45 and 30 from thumb-up,
        rolls 35 and 41 shared, wrists within 13 sideways and 26 bent) */
     const MARCUS_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.5 }, R: { dx: 0, dz: -0.005, yaw: 0.72, pole: [-1, -0.6, -0.4], tilt: 1.2 }, over: 0.03 };
+    /* R20 (Chad, 30 Nov, of build 5's clasps: "The fingers look absolutely ridiculous and you passed it? ... Why dont the hands
+       just sit flat on the thighs"): BOTH HANDS FLAT ON THEIR THIGHS, palms down, fingers straight and together, the thumb
+       alongside; no clasp, no curl, no thumb moving. `C.flat` lays each hand on its own thigh (`sep`), palm down on the lap's
+       own heights, its fingers along the thigh turned `yaw` in toward the knees' middle, the elbow out to its side (`pole`);
+       c_play.js handsFlat straightens the fingers and closes them, and shares the forearm's turn (rollSplit). Drawn in
+       `only`'s takes: her rest; his rest and his seated talk. The clasps above are kept for the record and laid nowhere */
+    const GRACE_FLAT = { flat: true, sep: true, at: 0.5, lift: 0, L: { dx: 0, dz: 0, yaw: -0.15, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.15, pole: [-1, -0.5, -0.6] } };
+    const MARCUS_FLAT = { flat: true, sep: true, at: 0.5, lift: 0, L: { dx: 0, dz: 0, yaw: -0.15, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.15, pole: [-1, -0.5, -0.6] } };
     /* (two hands clasped loosely in a seated lap, `C` as GRACE_CROSS: laid by crossHands on the lap's heights, the right on
        the left, each turned `tilt` on its edge, drawn only in the take `only`) */
     function claspHands(P, C, only) {
@@ -6298,11 +6311,12 @@
       const L = { x: (C.sep ? hl.x : mx) + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: (C.sep ? hr.x : mx) + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
       if (C.sep) { L.lift = C.lift || 0; R.lift = C.lift || 0; } else R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
       P.clasped = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = only;
+      P.handsFlat = !!C.flat; P.handsOnly = only;
       if (P.restHands) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd], tl = C[sd].tilt; if (!r || !tl) continue;
         const n0 = r.n.clone(); r.n.applyAxisAngle(r.f, tl).normalize(); r.W.addScaledVector(n0, 0.02).addScaledVector(r.n, -0.02); }
       if (P.restHands && C.drop) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd]; if (r) r.W.y -= C.drop; }
     }
-    function graceRestHands(P) { claspHands(P, GRACE_CROSS, /^gsofa$/); }
+    function graceRestHands(P) { claspHands(P, GRACE_FLAT, /^gsofa$/); }
 
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
@@ -6386,7 +6400,7 @@
        down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about
        90, shared between the elbow and the wrist (c_play.js rollSplit). Chair_Sit_Idle_M's own hands went into his inner
        thighs, and laid flat on his thighs on their edges they stood as claws (both photographed 30 Nov); laid only in that take) */
-    whenReady(cast.marcus, (P) => claspHands(P, MARCUS_CROSS, /^Chair_Sit_Idle_M$/));
+    whenReady(cast.marcus, (P) => claspHands(P, MARCUS_FLAT, /^(Chair_Sit_Idle_M|Sitting_Answering_Questions)$/));
 
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
@@ -7026,6 +7040,29 @@
           wristFlex: +(Math.atan2(f.dot(ne), f.dot(e)) * D).toFixed(1), wristDev: +(Math.atan2(f.dot(re), f.dot(e)) * D).toFixed(1) }; }
       return out;
     }
+    /* (R20's pass, by numbers: each hand's fingers' joints (the angle each bone turns from the one before it, the knuckle
+       from the wrist-to-knuckle line), the angle between neighbouring fingers' first bones in the palm's plane, the thumb's
+       tip over or under the palm's plane (+ toward what the palm lies on: tucked), the palm's facing from straight down, and
+       armRead's and handSink's measures) */
+    function handRead(who) {
+      const P = cast[who]; if (!P || !P.ready) return null;
+      P.group.updateWorldMatrix(true, true);
+      const D = 180 / Math.PI, bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null, W = (b) => b.getWorldPosition(new THREE.Vector3());
+      const ang = (a, b) => +(Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * D).toFixed(1);
+      const arm = armRead(who), sink = handSink(who), out = {};
+      for (const sd of ['Left', 'Right']) { const hd = bone(sd + 'Hand'), n = palmOf(P, sd); if (!hd || !n) continue;
+        const wr = W(hd), R = { fingers: {}, gaps: [], palmFromDown: ang(n, new THREE.Vector3(0, -1, 0)) }, first = {};
+        for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) { const ch = []; for (let k = 1; k <= 4; k++) { const b = bone(sd + 'Hand' + f + k); if (b) ch.push(b); } if (!ch.length) continue;
+          const pts = [wr].concat(ch.map(W)); const last = ch[ch.length - 1].children.find(q => q.isBone); if (last && ch.length < 4) pts.push(W(last));
+          const seg = []; for (let i = 1; i < pts.length; i++) seg.push(pts[i].clone().sub(pts[i - 1]).normalize());
+          const bends = []; for (let i = 1; i < seg.length; i++) bends.push(ang(seg[i - 1], seg[i]));
+          R.fingers[f] = bends; if (seg[1]) first[f] = seg[1].clone().addScaledVector(n, -seg[1].dot(n)).normalize(); }
+        const fo = ['Index', 'Middle', 'Ring', 'Pinky'].filter(f => first[f]); for (let i = 1; i < fo.length; i++) R.gaps.push(ang(first[fo[i - 1]], first[fo[i]]));
+        const t3 = bone(sd + 'HandThumb3'), tt = t3 ? (t3.children.find(q => q.isBone) || t3) : null;
+        if (tt) { const v = W(tt).sub(wr); R.thumbUnderPalm = +(v.dot(n) * 100).toFixed(1); }
+        out[sd[0]] = R; }
+      return { hands: out, arm, sink };
+    }
     /* (each hand's fingers against the body under them: every point of the finger skin (weighted to a finger bone) set
        against the lap's height under it (lapTop: the body without its arms); `sink` the deepest under that surface, `n` how
        many points more than 3 mm under it: a fingertip sunk into a thigh) */
@@ -7348,15 +7385,9 @@
     function flLand() { const F = FL.fly; if (!F) return; F.g.position.copy(F.p0); F.g.quaternion.copy(F.q0); F.g.updateMatrixWorld(true); FL.fly = null;
       if (FL.flame) FL.flame.visible = false; if (FL.stream) FL.stream.visible = false; }
     function flReset() { flLand(); FL.bowlK = 0; FL.phoneK = 0; FL.freeze = false; }
-    /* HER THUMB (R16's second round, the coordinator's pick, 30 Nov: "her hands at rest on her thighs, one thumb slowly rubbing
-       the back of the other hand", so "Her hands never stopped" stays true of what is drawn). Her right hand lies on the back
-       of her left (c_cast.js GRACE_CROSS); its thumb is swung slowly across the left hand's back, about the right palm's own
-       facing, THUMB.amp each way at THUMB.hz, drawn only while she sits in her rest (gsofa's weight). Laid after the mixer, and
-       taken off before it runs again by keeping the take's own turn (v11.5: a bone the mixer does not rewrite is not stacked) */
-    /* (each finger curled a little toward its palm, as a hand at rest is: CURL radians at the knuckle, the middle joint and
-       the end joint, about the line across the finger as it now lies (its own direction crossed with the palm's facing), so
-       no rig axis is assumed. And the right thumb swung across the left hand's back. Each bone is laid after the mixer and
-       its turn kept apart (OVER), so a bone the take does not move is never turned twice) */
+    /* (R16's second round laid her right hand on the back of her left, its thumb swung across it, and Marcus's hands clasped;
+       R20, 30 Nov, took both away: the hands lie flat on the thighs, still (handsFlat, below). THUMB, CURL and curlHands are
+       kept: Marcus's hands when he stands are curled a little by curlHands, CURL_STAND) */
     const THUMB = { amp: 0.2, hz: 0.45, ph: 0 }, CURL = [0.3, 0.5, 0.25];
     const OVER = new Map(), _thQ = new THREE.Quaternion(), _thP = new THREE.Quaternion(), _thN = new THREE.Vector3(), _thD = new THREE.Vector3(), _thA = new THREE.Vector3(), _thB = new THREE.Vector3();
     function overBase(b) { let o = OVER.get(b); if (!o) OVER.set(b, o = { base: new THREE.Quaternion(), wrote: new THREE.Quaternion(), on: false });
@@ -7407,6 +7438,97 @@
         fa.updateWorldMatrix(false, true);
         of.wrote.copy(fa.quaternion); of.on = true; oh.wrote.copy(hd.quaternion); oh.on = true; }
     }
+    /* R20: A FOREARM THAT TURNS ALONG ITS LENGTH (the coordinator's approval, 30 Nov: "the forearm's skin weighted along its
+       length, so the turn spreads like a real forearm's; in memory only, for these two bodies only; no file changed"). A hand
+       laid palm down on these rigs (their bind holds the palms FORWARD) needs its forearm turned 160 to 200 degrees
+       (measured: armRead, 30 Nov), and a rig with no twist bone carries that at the elbow and the wrist alone, where
+       jointscan allows 70 and 50: the skin wrung. So each forearm is given TWIST_K bones of its own, children of the forearm
+       at its elbow end, in memory: every point of the forearm's skin weighted to the forearm is shared between the two of
+       them nearest its place along the forearm (0 at the elbow, 1 at the wrist, read in the bind pose), so a turn laid on
+       them a share each spreads along the forearm as a real one does. Each body's skins get their own copy of the two weight
+       lists (the rest of the shape is shared, and the parsed file's own is never touched), and their own copy of the
+       skeleton's lists. With the twist bones at rest they stand exactly on the forearm (their matrices are the forearm's,
+       bit for bit: stage.dbg.twistProof), so a frame with no turn on them draws the old rig */
+    const TWIST_K = 5, TWISTED = new WeakSet(), _twV = new THREE.Vector3(), _twE = new THREE.Vector3(), _twW = new THREE.Vector3(), _twM = new THREE.Matrix4();
+    function twistEnsure(P) {
+      if (!P || !P.ready || !P.twistOn) return;
+      for (const L of P.lv) if (L) for (const q of L) if (q && q.isSkinnedMesh && q.skeleton && !TWISTED.has(q)) twistMesh(P, q);
+    }
+    function twistBones(P, fa, S0) {
+      const T = P.twist || (P.twist = {}); if (T[S0]) return T[S0];
+      const hd = fa.children.find(c => c.isBone && /Hand$/.test(c.name)); if (!hd) return null;
+      const bones = []; for (let k = 1; k <= TWIST_K; k++) { const b = new THREE.Bone(); b.name = S0 + 'ForeArmRoll' + k; fa.add(b); bones.push(b); }
+      fa.updateWorldMatrix(false, true);
+      return (T[S0] = { fa, hd, bones, ax: hd.position.clone().normalize() });
+    }
+    function twistMesh(P, q) {
+      TWISTED.add(q);
+      const sk = q.skeleton, gi = q.geometry, si = gi.attributes.skinIndex, sw = gi.attributes.skinWeight, pos = gi.attributes.position; if (!si || !sw || !pos) return;
+      const sides = [];
+      for (const S0 of ['Left', 'Right']) { const fa = sk.bones.find(b => b.name.replace(/^mixamorig:?/, '') === S0 + 'ForeArm'); if (!fa) continue;
+        const T = twistBones(P, fa, S0); if (!T) continue;
+        const faI = sk.bones.indexOf(fa), hdI = sk.bones.indexOf(T.hd); if (hdI < 0) continue;
+        if (sk.bones.indexOf(T.bones[0]) < 0) { sk.bones = sk.bones.slice(); sk.boneInverses = sk.boneInverses.slice();
+          for (const b of T.bones) { sk.bones.push(b); sk.boneInverses.push(sk.boneInverses[faI].clone()); } }
+        _twE.setFromMatrixPosition(_twM.copy(sk.boneInverses[faI]).invert()); _twW.setFromMatrixPosition(_twM.copy(sk.boneInverses[hdI]).invert());
+        sides.push({ faI, pieces: [faI].concat(T.bones.map(b => sk.bones.indexOf(b))), E: _twE.clone(), L: _twW.clone().sub(_twE) }); }
+      if (!sides.length) return;
+      /* (the skeleton's own lists, the size its bones now are) */
+      sk.boneMatrices = new Float32Array(sk.bones.length * 16);
+      if (sk.boneTexture) { sk.boneTexture.dispose(); sk.boneTexture = null; sk.computeBoneTexture(); }
+      sk.update();
+      const si2 = si.clone(), sw2 = sw.clone(), n = pos.count;
+      for (let i = 0; i < n; i++) for (const S of sides) {
+        let c = -1; for (let j = 0; j < 4; j++) if (si2.getComponent(i, j) === S.faI && sw2.getComponent(i, j) > 0) { c = j; break; } if (c < 0) continue;
+        const w = sw2.getComponent(i, c);
+        _twV.fromBufferAttribute(pos, i).applyMatrix4(q.bindMatrix).sub(S.E);
+        const t = Math.max(0, Math.min(1, _twV.dot(S.L) / S.L.lengthSq())), u = t * TWIST_K, k0 = Math.min(TWIST_K - 1, Math.floor(u)), f = u - k0;
+        let c2 = -1; for (let j = 0; j < 4; j++) if (j !== c && !(sw2.getComponent(i, j) > 0)) { c2 = j; break; }
+        if (c2 < 0) { si2.setComponent(i, c, S.pieces[f < 0.5 ? k0 : k0 + 1]); continue; }
+        si2.setComponent(i, c, S.pieces[k0]); sw2.setComponent(i, c, w * (1 - f));
+        si2.setComponent(i, c2, S.pieces[k0 + 1]); sw2.setComponent(i, c2, w * f); }
+      const g2 = new THREE.BufferGeometry();
+      for (const nm in gi.attributes) g2.setAttribute(nm, nm === 'skinIndex' ? si2 : nm === 'skinWeight' ? sw2 : gi.attributes[nm]);
+      g2.setIndex(gi.index); for (const gr of gi.groups) g2.addGroup(gr.start, gr.count, gr.materialIndex); g2.drawRange = Object.assign({}, gi.drawRange);
+      g2.morphAttributes = gi.morphAttributes; g2.morphTargetsRelative = gi.morphTargetsRelative; g2.name = gi.name;
+      if (gi.boundingBox) g2.boundingBox = gi.boundingBox.clone(); if (gi.boundingSphere) g2.boundingSphere = gi.boundingSphere.clone();
+      q.userData.twistFrom = gi; q.geometry = g2;
+      /* (a copy already made of this skin on the same skeleton (her reflection in the glass) wears the new weights too) */
+      scene.traverse(o => { if (o !== q && o.isSkinnedMesh && o.geometry === gi && o.skeleton === sk) o.geometry = g2; });
+    }
+    /* (the forearm's turn shared: the elbow, each twist bone and the wrist a (K+2)th each; with no twist bones, rollSplit) */
+    const _twQ = new THREE.Quaternion();
+    function twistSplit(P, w) {
+      if (!P.twist) { rollSplit(P, w); return; }
+      const sk = P.rollSk || (P.rollSk = ((P.lv[1] || []).find(q => q && q.skeleton) || {}).skeleton); if (!sk) return;
+      const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
+      const bindQ = (b) => { const i = sk.bones.indexOf(b); if (i < 0) return null; const q = new THREE.Quaternion(); new THREE.Matrix4().copy(sk.boneInverses[i]).invert().decompose(new THREE.Vector3(), q, new THREE.Vector3()); return q; };
+      const roll = (pa, ch, axis) => { const qb = bindQ(pa).invert().multiply(bindQ(ch)), qn = pa.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ch.getWorldQuaternion(new THREE.Quaternion())), d = qb.invert().multiply(qn), a = axis.clone().normalize();
+        let t = 2 * Math.atan2(d.x * a.x + d.y * a.y + d.z * a.z, d.w); if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI; return t; };
+      for (const S0 of ['Left', 'Right']) { const T = P.twist[S0], ar = bone(S0 + 'Arm'), m1 = bone(S0 + 'HandMiddle1'); if (!T || !ar || !m1) continue;
+        const fa = T.fa, hd = T.hd, of = overBase(fa), oh = overBase(hd);
+        for (const b of T.bones) b.quaternion.identity();
+        if (!(w > 0.01)) { fa.updateWorldMatrix(false, true); continue; }
+        fa.updateWorldMatrix(true, true);
+        const e = roll(ar, fa, hd.position), wr = roll(fa, hd, m1.position), piece = (e + wr) / (TWIST_K + 2), d = (piece - e) * w;
+        _twQ.setFromAxisAngle(T.ax, d); fa.quaternion.multiply(_twQ);
+        _twQ.setFromAxisAngle(T.ax, -d); hd.quaternion.premultiply(_twQ);
+        T.bones.forEach((b, k) => b.quaternion.setFromAxisAngle(T.ax, piece * (k + 1) * w));
+        fa.updateWorldMatrix(false, true);
+        of.wrote.copy(fa.quaternion); of.on = true; oh.wrote.copy(hd.quaternion); oh.on = true; }
+    }
+    /* (the proof, for the lab: with no turn on them the twist bones' matrices are the forearm's bit for bit; and each of a
+       body's skins drawn with its new weights against its old, every point, the most apart in metres) */
+    function twistProof(who) {
+      const P = cast[who]; if (!P || !P.twist) return null; const out = { bones: {}, skins: [] };
+      for (const S0 in P.twist) { const T = P.twist[S0]; for (const b of T.bones) b.quaternion.identity(); T.fa.updateWorldMatrix(true, true);
+        out.bones[S0] = T.bones.every(b => b.matrixWorld.elements.every((x, i) => Object.is(x, T.fa.matrixWorld.elements[i]))); }
+      const a = new THREE.Vector3(), b = new THREE.Vector3();
+      for (const L of P.lv) if (L) for (const q of L) { const g0 = q.userData.twistFrom; if (!g0) continue; q.skeleton.update(); const g1 = q.geometry; let worst = 0;
+        for (let i = 0; i < g1.attributes.position.count; i += 7) { q.geometry = g0; q.getVertexPosition(i, a); q.geometry = g1; q.getVertexPosition(i, b); worst = Math.max(worst, a.distanceTo(b)); }
+        out.skins.push({ name: q.name, pts: Math.ceil(g1.attributes.position.count / 7), worst }); }
+      return out;
+    }
     /* (a hand's palm facing read from its own bones, as jointscan reads it: the fingers' line crossed with the knuckles') */
     function palmOf(P, sd) { const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null, hd = bone(sd + 'Hand'), m1 = bone(sd + 'HandMiddle1'), i1 = bone(sd + 'HandIndex1'), k1 = bone(sd + 'HandPinky1');
       if (!hd || !m1 || !i1 || !k1) return null; const wr = hd.getWorldPosition(new THREE.Vector3()), f = m1.getWorldPosition(new THREE.Vector3()).sub(wr).normalize();
@@ -7418,22 +7540,44 @@
     /* (Marcus's clasped hands curled further than hers, his fingers folded round the other hand rather than laid across it:
        the coordinator's read, 30 Nov, of his first clasp: "the fingers cross in an X rather than interlacing") */
     const CURL_M = [0.55, 0.85, 0.45];
-    function thumbTick() {
-      const M = cast.marcus; if (M && M.ready) {
-        const MRH = M.restHands && M.restHands.R, mw = MRH && MRH.R && MRH.L ? Math.min(1, M.w.Chair_Sit_Idle_M || 0) : 0;
-        rollSplit(M, mw); M.group.getWorldQuaternion(_thP); const mq = _thP.clone();
-        /* (one curl a frame: seated, about his laid palms; standing, about his own) */
-        if (mw > 0.01) curlHands(M, mw, CURL_M, (sd) => { const r = MRH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(mq).normalize() : null; }, 0.6);
-        else curlHands(M, Math.min(1, M.w.Idle_3 || 0), CURL_STAND, (sd) => palmOf(M, sd)); }
-      const P = cast.grace; if (!P || !P.ready) return;
-      const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;
-      const th = P.bone.RightHandThumb1 || P.bone['mixamorig:RightHandThumb1'] || null; if (th) overBase(th);
-      P.group.getWorldQuaternion(_thP); const gq = _thP.clone();
-      rollSplit(P, w);
-      curlHands(P, w, CURL, (sd) => { const r = RH && RH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(gq).normalize() : null; });
+    /* R20 (Chad, 30 Nov: "Why dont the hands just sit flat on the thighs"): THE HANDS FLAT. Every bone of every finger turned
+       to run along the middle finger's own line from the wrist, laid into the palm's plane (palmOf): the fingers straight
+       (each joint unbent onto the bone before it), together (parallel, so no gap opens between them) and flat on what the
+       palm lies on; the thumb at the body's own bind (the A pose it was made in: alongside the hand, open, never under it).
+       By w, after the mixer, each bone's take kept apart (OVER); w 0 only takes the last frame's turns back */
+    const _hfA = new THREE.Vector3(), _hfB = new THREE.Vector3(), _hfT = new THREE.Vector3(), _hfX = new THREE.Vector3();
+    function handsFlat(P, w) {
+      const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
+      const L = P.flatList || (P.flatList = ['Left', 'Right'].map(sd => {
+        const fs = []; for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) { const ch = []; for (let k = 1; k <= 4; k++) { const b = bone(sd + 'Hand' + f + k); if (b) ch.push(b); } if (ch.length) fs.push({ f, ch }); }
+        const th = []; for (let k = 1; k <= 3; k++) { const b = bone(sd + 'HandThumb' + k); if (b) th.push(b); }
+        return { sd, hand: bone(sd + 'Hand'), m1: bone(sd + 'HandMiddle1'), fs, th }; }));
+      for (const H of L) { for (const F of H.fs) for (const b of F.ch) overBase(b); for (const b of H.th) overBase(b); }
       if (!(w > 0.01)) return;
-      if (th && RH.R) { const a = THUMB.amp * w * Math.sin(2 * Math.PI * THUMB.hz * wallClock.t + THUMB.ph);
-        _thN.copy(RH.R.n).applyQuaternion(gq).normalize(); turnWorld(th, _thN, a); const o = OVER.get(th); o.wrote.copy(th.quaternion); o.on = true; }
+      for (const H of L) { if (!H.hand || !H.m1) continue;
+        for (const b of H.th) { const qb = bindLocal(P, b); if (qb) b.quaternion.slerp(qb, w); }
+        H.hand.updateWorldMatrix(true, true);
+        const n = palmOf(P, H.sd); if (!n) continue;
+        /* (the line the fingers run along: the wrist to the middle finger's knuckle, in the palm's plane) */
+        H.hand.getWorldPosition(_hfA); H.m1.getWorldPosition(_hfT).sub(_hfA); _hfT.addScaledVector(n, -_hfT.dot(n)).normalize();
+        for (const F of H.fs) for (let k = 0; k < F.ch.length; k++) { const b = F.ch[k], c = F.ch[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
+          b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
+          _hfX.crossVectors(_hfB, _hfT); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
+          turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfT)) * w); }
+        for (const F of H.fs) for (const b of F.ch) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
+        for (const b of H.th) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; } }
+    }
+    /* (how much of a body's flat hands is drawn: the share of the takes its hands are laid in, less its rise) */
+    function flatW(P) { const re = P.handsOnly, RH = P.restHands && P.restHands.R; if (!P.handsFlat || !re || !RH || !RH.L || !RH.R) return 0;
+      let s = 0; for (const k in P.w) if (re.test(k)) s += P.w[k]; return Math.min(1, s) * (1 - (P.riseK || 0)); }
+    /* (R20, the coordinator, 30 Nov: standing, Marcus's fingers are the take's own, no curl; and under a film nothing is laid:
+       the films own their poses. A frame under a film only takes back what this laid itself (OVER: a bone a film or the
+       mixer has turned since is left as it is)) */
+    function thumbTick(st) {
+      const cine = st === 'cine';
+      for (const P of [cast.marcus, cast.grace]) { if (!P || !P.ready) continue;
+        twistEnsure(P); const w = cine ? 0 : flatW(P);
+        twistSplit(P, w); handsFlat(P, w); }
     }
     /* (the lab's: a flight stopped at its moment t, to be photographed; null lets it go) */
     function flAt(name, t) { if (name == null) { FL.freeze = false; flLand(); return null; }
@@ -7914,7 +8058,7 @@
     }
     function fxTick(wdt, st) {
       const t = wallClock.t;
-      waterTick(wdt); jugTick(); flTick(wdt, st); thumbTick(); sofaRest(); altarRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
+      waterTick(wdt); jugTick(); flTick(wdt, st); thumbTick(st); sofaRest(); altarRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
       /* (an ending begins from the decision: once, on its first frame, the play's hold on the sound, the heart and the lens is
          given back, so an ending's film starts clean and lays its own pressure: PLAY.md 2. Never again after, so a film's
          own settings are never overwritten) */
@@ -8200,6 +8344,57 @@
       fa.quaternion.multiply(_fcQ.setFromAxisAngle(ax, dd)); hd.quaternion.premultiply(_fcQ.setFromAxisAngle(ax, -dd));
       fa.updateWorldMatrix(false, true);
     }
+    /* R20 (Chad, 30 Nov 2026: "Why dont the hands just sit flat on the thighs when you know damn well you suck at making
+       fingers natural?"; CLAUDE.md, A RESTING HAND LIES FLAT, AND NO FINGER IS CURLED): EVERY HAND THESE FILMS DRAW IS FLAT,
+       its fingers straight and together, its thumb at the body's own bind (the A pose it was made in: alongside, open). As
+       PLAY's handsFlat lays a seated hand (c_play.js): every bone of every finger turned onto the line from the wrist to the
+       middle finger's knuckle, in the palm's plane as jointscan reads it, so the fingers run parallel and no gap opens
+       between them; and here each finger's line is also made square to the palm's facing as seen from that finger's own
+       knuckle, so jointscan's knuckle joint reads 0 whatever the arch of the knuckles. The last bone of a finger with no
+       end bone is laid by its own length (its Y), as jointscan reads it; an end bone at its bind. Laid on every body a film
+       draws, every frame, after its takes and its hands are laid (f1FlatAll, at the end of each film's frame), from that
+       frame's own take by the shortest turn: nothing gathers from one frame to the next. f1Curl stays in the file; nothing
+       calls it (R20). A hand that would have to hold, close or knock is no longer drawn doing it */
+    const _ffW = new THREE.Vector3(), _ffT = new THREE.Vector3(), _ffX = new THREE.Vector3(), _ffN = new THREE.Vector3(), _ffM = new THREE.Vector3(),
+      _ffC = new THREE.Vector3(), _ffD = new THREE.Vector3(), _ffF = new THREE.Vector3(), _ffQ = new THREE.Quaternion(), _ffP = new THREE.Quaternion(), _ffR = new THREE.Quaternion();
+    function f1TurnW(b, axis, ang) {
+      b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(_ffP);
+      _ffQ.setFromAxisAngle(axis, ang); _ffR.copy(_ffP).multiply(b.quaternion).premultiply(_ffQ);
+      b.quaternion.copy(_ffP.invert().multiply(_ffR)); b.updateWorldMatrix(false, true);
+    }
+    function f1Flat(P) {
+      if (!P || !P.ready || !P.group.visible || P.hidden) return 0;
+      const L = P.f1flat || (P.f1flat = ['Left', 'Right'].map(S0 => {
+        const fs = []; for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) { const ch = []; for (let k = 1; k <= 4; k++) { const b = f1Bone(P, S0 + 'Hand' + f + k); if (b) ch.push(b); } if (ch.length >= 3) fs.push(ch.map((b, k) => [b, k >= 3 ? bindLocal(P, b) : null])); }
+        const th = []; for (let k = 1; k <= 3; k++) { const b = f1Bone(P, S0 + 'HandThumb' + k); if (b) th.push([b, bindLocal(P, b)]); }
+        return { side: S0 === 'Left' ? 1 : -1, hand: f1Bone(P, S0 + 'Hand'), i1: f1Bone(P, S0 + 'HandIndex1'), m1: f1Bone(P, S0 + 'HandMiddle1'), k1: f1Bone(P, S0 + 'HandPinky1') || f1Bone(P, S0 + 'HandRing1'), fs, th }; }));
+      let laid = 0;
+      for (const H of L) { if (!H.hand || !H.i1 || !H.m1 || !H.k1 || !H.fs.length) continue;
+        for (const [b, q] of H.th) if (q) b.quaternion.copy(q);
+        H.hand.updateWorldMatrix(true, true);
+        /* (jointscan's palm: f the wrist to the middle knuckle, across it from the little finger's knuckle to the index's, n
+           their cross by the hand's side: the way the palm faces) */
+        H.hand.getWorldPosition(_ffW); H.m1.getWorldPosition(_ffT).sub(_ffW).normalize();
+        H.i1.getWorldPosition(_ffX).sub(H.k1.getWorldPosition(_ffM)); _ffX.addScaledVector(_ffT, -_ffX.dot(_ffT)).normalize();
+        _ffN.crossVectors(_ffT, _ffX).multiplyScalar(H.side).normalize();
+        for (const ch of H.fs) {
+          /* (this finger's line: the fingers' line square to the palm's facing as its own knuckle sees it) */
+          ch[0][0].getWorldPosition(_ffC).sub(_ffW).normalize();
+          _ffM.copy(_ffN).addScaledVector(_ffC, -_ffN.dot(_ffC)).normalize();
+          _ffF.copy(_ffT).addScaledVector(_ffM, -_ffT.dot(_ffM)).normalize();
+          for (let k = 0; k < ch.length; k++) { const [b, qb] = ch[k];
+            if (qb) { b.quaternion.copy(qb); b.updateWorldMatrix(false, true); continue; }   // (an end bone: at its bind)
+            const c = ch[k + 1] ? ch[k + 1][0] : b.children.find(q => q.isBone);
+            if (c) { b.getWorldPosition(_ffC); c.getWorldPosition(_ffD).sub(_ffC); }
+            else { const e = b.matrixWorld.elements; _ffD.set(e[4], e[5], e[6]); }
+            if (_ffD.lengthSq() < 1e-12) continue; _ffD.normalize();
+            if (!c && k > 0) { const pc = ch[k - 1][0]; b.getWorldPosition(_ffC).sub(pc.getWorldPosition(_ffX)); if (_ffD.dot(_ffC) < 0) _ffD.negate(); }
+            _ffX.crossVectors(_ffD, _ffF); const sn = _ffX.length(); if (sn < 1e-6) continue; _ffX.divideScalar(sn);
+            f1TurnW(b, _ffX, Math.atan2(sn, _ffD.dot(_ffF))); laid++; } } }
+      return laid;
+    }
+    /* (every body these films draw, flat-handed: called last in each film's frame) */
+    function f1FlatAll() { for (const P of [cast.marcus, cast.grace, phoStand, driver1, cast.pho]) f1Flat(P); }
     const _f1S = new THREE.Vector3();
     function f1Palm(P, sd, out) { const hb = f1Bone(P, sd + 'Hand'), kb = f1Bone(P, sd + 'HandMiddle1'); if (!hb) return null; hb.getWorldPosition(out); if (kb) out.lerp(kb.getWorldPosition(_f1S), 0.5); return out; }
     /* THE PALM'S MIDDLE BY THE HAND'S OWN MEASURE (armsOf: the fingers' line and the palm's facing from the bind pose, a
@@ -8660,7 +8855,11 @@
          side by the wall, clear of the plant; she opens the door and stands on its threshold, before its leaf, then steps
          back into her room to let them in; the lens at the stair's top looking through the lobby's opening. Nobody walks in
          under this shot (the lobby is 1.2 by 1.25 m, her slippers in its middle): the cut inside finds them in) */
-      land:    { eye: [-3.62, EYE, -3.38], marcus: { x: -3.28, z: -2.3, ry: Math.PI / 2 }, pho: { x: -3.6, z: -1.95 }, grace: { x: -2.8, z: -2.3, ry: -Math.PI / 2 } },
+      land:    { eye: [-3.62, EYE, -3.38], marcus: { x: -3.28, z: -2.3, ry: Math.PI / 2 }, pho: { x: -3.6, z: -1.95 }, grace: { x: -2.35, z: -1.7, ry: -Math.PI / 2 } },
+      /* (Grace, R21 30 Nov: "The door opens clipping through Grace". Her door's leaf, 0.95 m on its hinge at (FRONT.x0 - 0.075,
+         -2.85), swings 79 degrees into her room over 1.3 s; at -2.8, -2.3 she stood 0.57 m from the hinge, inside its sweep, and
+         it went through her. Now she stands back on its latch side, 1.24 m from the hinge: her nearest side 1.04 m from it, 9 cm
+         past the leaf's tip, so it swings away from her; the landing's lens sees her through the opening, at z -2.33 in it) */
       /* inside, along her room's north side behind his teacher's back (half a metre clear of it: the first path passed a
          tenth of a metre from it, the lens over his head), his teacher at the left, to his place by the windows */
       inEye:   [[-1.55, 2.0], [-0.3, 2.55], [1.2, 2.42], [1.45, 1.9]],
@@ -8757,7 +8956,10 @@
         const st = OPEN1.marcus0;
         if (t < T.mk1 - 1.4) { put(P, st.x, st.z, f1Turn(t, T.taxi - 0.2, T.taxi + 1.2, st.ry, faceTo(st.x, st.z, 4.4, 2.0)), GY); pose(P, MK_REST1[0], MK_REST1[1] + t * MK_REST1[2], true);
           f1Gaze(P, t, [[0, [3.6, GY + 1.5, -1.4]], [3.2, [2.0, GY + 0.95, -2.55], 0.8], [9.0, [4.0, GY + 1.4, 4.0], 0.9], [T.taxi - 0.1, () => [TAXI1.x - 0.6, GY + 1.0, taxiZ1(t, T)], 0.7]], 0.85, 0.75, 0.05);
-          f1Carry(P, 'Right', PROPS1.mkPhone, { palm: { along: 0.02, off: 0.02 } });
+          /* (his phone TAKEN OUT, R21 (Chad, 30 Nov: "the phone is way too big, and is there really a need for him to be holding
+             a phone? Is it unnecessary?"): it served nothing he says or does, and a held phone needs a closed hand (R20). His
+             hands hang at rest, flat: f1FlatAll) */
+          PROPS1.mkPhone.visible = false;
         } else if (t < T.turn) {
           /* (to meet them, under the five-foot way, turned to his teacher and a little toward him, so his face is seen) */
           const mRy = faceTo(OPEN1.meet.x, OPEN1.meet.z, OPEN1.phoAt.x + 0.3, OPEN1.phoAt.z + 0.1);
@@ -8768,7 +8970,7 @@
              windows are over the covered way, so from under it a glance up is toward her rooms, never at the glass), then to
              the stair door */
           f1Gaze(P, t, [[T.mk1 - 1.4, () => f1Head(phoStand, [OPEN1.phoAt.x, GY + 1.6, OPEN1.phoAt.z], 1.6)], [T.look, [2.3, GY + 2.9, -2.15], 1.1], [T.turn - 0.4, [1.15, GY + 1.3, -3.7], 0.6]], 0.9, 0.9, 0.0);
-          f1Carry(P, 'Right', PROPS1.mkPhone, { palm: { along: 0.02, off: 0.02 } });
+          PROPS1.mkPhone.visible = false;
         } else {
           f1Walk(P, t, T.turn, OPEN1.stairIn, 1.0, MK_REST1, -Math.PI / 2, { y: GY, ry0: P.group.rotation.y });
           PROPS1.mkPhone.visible = false;
@@ -8860,9 +9062,11 @@
         climbPose(P, climbAt(t, T.stair, STAIR1.pho.cad, STAIR1.pho.s0, T.tube + 0.4, T.tube + 1.8), { z: STAIR1.pho.z });
       } else {
         /* (at the lobby's far side, turned to her door, until the cut inside) */
-        const L = OPEN1.land.pho, lRy = faceTo(L.x, L.z, -2.8, -2.3);
-        put(P, L.x, L.z, lRy, 0); f1Speak(P, t, phoRest1(t), [[T.ph2, SECS.ph51o2]]);
-        f1Gaze(P, t, [[T.land, [-2.85, 1.55, -2.3]], [T.gr1 - 0.2, () => f1Head(cast.grace, [-2.8, 1.5, -2.3], 1.5), 0.6]], 0.75, 0.65, 0.02);
+        /* (R21: he says nothing at her door; he no longer thanks her: "there is no need for a grandmaster of that stature to say
+           thank you") */
+        const L = OPEN1.land.pho, G = OPEN1.land.grace, lRy = faceTo(L.x, L.z, G.x, G.z);
+        put(P, L.x, L.z, lRy, 0); f1Speak(P, t, phoRest1(t), []);
+        f1Gaze(P, t, [[T.land, [-2.85, 1.55, -2.1]], [T.gr1 - 0.2, () => f1Head(cast.grace, [G.x, 1.5, G.z], 1.5), 0.6]], 0.75, 0.65, 0.02);
       }
       /* (his cloth bag LEFT OFF, 30 Nov, the coordinator's call on FILMS-2's measure: hung on his shoulder it went through his
          arm and his side (clipscan: 1,092 crossings at her door, 1,639 on the five-foot way); a rigid bag cannot hang clear of
@@ -8906,13 +9110,16 @@
       const shown = t > T.lock + 0.2; f1Show(P, shown); if (!shown) { PROPS1.grPhone.visible = false; if (WORLD.reflect) WORLD.reflect.set('grace', { face: null }); return; }
       if (!P.ready) return;
       if (t < T.inn) {
-        /* (a step back and aside, clear of her door's leaf, to let them in: OPEN1.graceIn, where the cut inside finds her) */
-        const L = OPEN1.land.grace, G0 = OPEN1.graceIn, back = smo(c01((t - T.ph2 - 0.4) / 1.4));
-        put(P, lp(L.x, G0.x, back), lp(L.z, G0.z, back), L.ry - 0.35 * back, 0);
+        /* (she stands where she stood as the door swung open, back on its latch side, clear of its leaf, until the cut inside,
+           which finds her a step further in at OPEN1.graceIn: 30 Nov, her step back was a slide of 0.75 m with no step under
+           it, and a turn to walk it would spin her) */
+        const L = OPEN1.land.grace;
+        put(P, L.x, L.z, L.ry, 0);
         f1Speak(P, t, GR_REST1, [[T.gr1, SECS.gr51o1, 'Idle_3']]);
         /* her look: to Marcus, to his teacher, and then past them, down the stairs */
-        f1Gaze(P, t, [[T.lock, () => f1Head(cast.marcus, [-3.22, 1.6, -2.32], 1.6)], [T.ph2 - 0.2, () => f1Head(phoStand, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 1.55), 0.6], [T.ph2 + SECS.ph51o2 - 0.4, [-3.4, -0.6, -3.72], 0.9]], 0.85, 0.8, 0.0);
-        f1Carry(P, 'Right', PROPS1.grPhone, { palm: { along: 0.02, off: 0.02 } });
+        /* (R21: his teacher no longer thanks her, so after her line her eyes go past them, down the stairs; her phone is not in
+           her hand at the door: it served nothing she says or does there, and a hand holding it would curl, R20) */
+        f1Gaze(P, t, [[T.lock, () => f1Head(cast.marcus, [-3.22, 1.6, -2.32], 1.6)], [T.gr1 + 0.6, () => f1Head(phoStand, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 1.55), 0.6], [T.ph2 - 0.3, [-3.4, -0.6, -3.72], 0.9]], 0.85, 0.8, 0.0);
         return;
       }
       PROPS1.grPhone.visible = false;
@@ -8941,6 +9148,17 @@
       const kneelEye = [HER.him.x, KNEEL_EYE, HER.him.z];
       const eyeClimb = (t) => { const s = climbAt(t, T.stair + STAIR1.eye.wait, STAIR1.eye.cad, STAIR1.eye.s0, T.tube + 0.3, T.tube + 1.7), sc = Math.max(0, s);
         return [s <= 0 ? lp(1.75, CLIMB1.x1 + 0.1, smo(c01((s + 2.0) / 2.0))) : treadX(sc - 0.2), treadY(Math.max(0, sc - 0.35)) + EYE + 0.02 * Math.abs(Math.sin(sc * Math.PI)), STAIR1.eye.z]; };
+      /* THE CLIMB FROM ABOVE (R21, Chad, 30 Nov: "instead of camera positioned low looking upwards at pho climbing the stairs,
+         make the camera positioned high looking downwards as they climb up the stairs"): the lens rides 1.05 m behind his
+         teacher along the flight and 2.75 m over his tread (about 1.1 m over his head), looking down and ahead past his
+         shoulders to Marcus, about 36 degrees down. The bay is open to its ceiling at FRONT.ceil (3.4 m), and at the
+         flight's foot the lens is held inside it (x 0.85 at most: the slab over the five-foot way begins at the street
+         door's line, 1.15). It follows a smoothed copy of his place on the flight (the mean of 0.3 s either side), so his
+         stop at the tube and his start again ease. Master Zavier climbs behind and below the lens, never in its picture */
+      const phoClimbS = (t) => { const f = (u) => Math.max(0, Math.min(CLIMB1.n, climbAt(u, T.stair, STAIR1.pho.cad, STAIR1.pho.s0, T.tube + 0.4, T.tube + 1.8)));
+        return (f(t - 0.3) + f(t) + f(t + 0.3)) / 3; };
+      const highEye = (t) => { const s = phoClimbS(t); return [Math.min(0.85, treadX(s) + 1.05), treadY(s) + 2.75, -3.78]; };
+      const highAt = (t) => { const s = phoClimbS(t); return [treadX(s) - 1.0, treadY(s) + 1.25, -3.68]; };
       return [
         /* THE CRANE (2 to 15.5 s): from 7 m up and over the road, the row's roofline against the deep blue and her lit windows
            in the lower half, down and in under the five-foot way's ceiling to Marcus by the stair door, seen from up the
@@ -8967,8 +9185,8 @@
         { t: T.turn + 0.2, name: 'door', eye: [OPEN1.eyeAt[0] - 0.05, GY + EYE, OPEN1.eyeAt[1] - 0.08], at: [1.15, GY + 1.45, -3.72], fp: 60, fd: 52 },
         { t: T.stair - 0.05, name: 'door', eye: [2.72, GY + EYE, -1.6], at: [1.15, GY + 1.4, -3.72], fp: 60, fd: 52 },
         /* THE STAIR: climbing behind his teacher and Marcus, looking up the flight */
-        { t: T.stair, name: 'stair', eye: () => eyeClimb(F1.t), at: () => { const e = eyeClimb(F1.t); return [e[0] - 3.0, e[1] + 1.75 - 0.3 * c01((F1.t - T.stair) / 9.5), STAIR1.eye.z]; }, fp: 64, fd: 56, cut: true },
-        { t: T.land - 0.05, name: 'stair', eye: () => eyeClimb(F1.t), at: () => { const e = eyeClimb(F1.t); return [e[0] - 3.0, e[1] + 1.45, STAIR1.eye.z]; }, fp: 64, fd: 56, ease: 'lin' },
+        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, cut: true },
+        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin' },
         /* THE LANDING: at the top of the stair, level with her; her door, Marcus's knock; Grace, her head, both hands and the
            door's edge held */
         { t: T.land, name: 'land', eye: OPEN1.land.eye, at: [-2.95, 1.38, -2.12], fp: 52, fd: 44, cut: true },
@@ -8976,14 +9194,10 @@
            off and 1.4 m up swung the look 13 degrees in a tenth of a second as she came into the light) */
         { t: T.gr1 - 0.3, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.32, OPEN1.land.grace.z], 1.32), fp: 52, fd: 44,
           hold: () => { const g = f1Head(cast.grace, [OPEN1.land.grace.x, 0, OPEN1.land.grace.z], 0); return [[g[0], g[1] + 1.58, g[2], 0.14], [g[0], g[1] + 0.85, g[2], 0.3], [FRONT.x0, 1.2, HER.door.z + 0.45, 0.05]]; }, back: 0.25, fmax: 64 },
-        /* (photographed 27 Nov: held on her as she stepped back into her room, the lens found the door's jamb and her
-           shoulder. On his word the look goes to his teacher, who says it, across the lobby; she steps back unseen) */
+        /* (R21, 30 Nov: his teacher no longer thanks her, so the look stays on her until the cut inside; she stands where the
+           door's swing left her, and looks past them down the stairs) */
         { t: T.ph2 - 0.45, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.3, OPEN1.land.grace.z], 1.3), fp: 52, fd: 44,
           hold: () => { const g = f1Head(cast.grace, [OPEN1.land.grace.x, 0, OPEN1.land.grace.z], 0); return [[g[0], g[1] + 1.58, g[2], 0.14], [g[0], g[1] + 0.85, g[2], 0.3]]; }, back: 0.25, fmax: 64 },
-        { t: T.ph2 + 0.6, name: 'pho', eye: [OPEN1.land.eye[0] + 0.03, EYE, OPEN1.land.eye[2] + 0.02], at: () => f1Head(phoStand, [OPEN1.land.pho.x, 1.5, OPEN1.land.pho.z], 1.5), fp: 52, fd: 44,
-          hold: () => { const g = f1Head(phoStand, [OPEN1.land.pho.x, 0, OPEN1.land.pho.z], 0); return [[g[0], g[1] + 1.72, g[2], 0.14], [g[0], g[1] + 1.05, g[2], 0.28]]; }, back: 0.25, fmax: 64 },
-        { t: T.inn - 0.05, name: 'pho', eye: [OPEN1.land.eye[0] + 0.02, EYE, OPEN1.land.eye[2]], at: () => f1Head(phoStand, [OPEN1.land.pho.x, 1.5, OPEN1.land.pho.z], 1.5), fp: 52, fd: 44,
-          hold: () => { const g = f1Head(phoStand, [OPEN1.land.pho.x, 0, OPEN1.land.pho.z], 0); return [[g[0], g[1] + 1.72, g[2], 0.14], [g[0], g[1] + 1.05, g[2], 0.28]]; }, back: 0.25, fmax: 64 },
         /* INSIDE (cut in the black of the doorway): along her room's north side, his teacher at the left spreading his cloth;
            he kneels at his place; his look goes to the black glass by the shutter's edge; the lens narrows on it */
         { t: T.inn, name: 'in', eye: [OPEN1.inEye[0][0], EYE, OPEN1.inEye[0][1]], at: [2.7, 1.25, 2.1], fp: 66, fd: 58, cut: true, flow: true },
@@ -10053,7 +10267,7 @@
     /* (R17: his phone at a call FLOATS before him with no hand, f2PhoneIn; the held phone of the first builds, turned in his
        hand by f2PhoneFace from the play's hold, is gone with the hand. `F2TUNE` is a probe's handle on the films' numbers,
        tools/probes/e5c1ends.mjs TUNE) */
-    const F2TUNE = { chairY: 0, tieArm: [0, 0, 0], cam: null };
+    const F2TUNE = { chairY: 0, tieArm: [0, 0, 0], cam: null, cush: null };
     /* the phone on the floor of the circle in front of him, on the speaker: the same phone face up, its call lit */
     const f2FloorPhone = new THREE.Group(); f2FloorPhone.name = 'his phone on the floor (the barrier)'; f2FloorPhone.visible = false; hisSideG.add(f2FloorPhone);
     {
@@ -10835,14 +11049,17 @@
       /* (its lower edge, the top face's near edge, stands only 7 cm before the lens, so each millimetre up or down moves it
          about 1.8 % of a phone's picture: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at
          14.2 s; at 9.5 cm and tipped 7 degrees about the lens's line, the lowest sixth, run w25; at 8.5 and 7.5 cm none at
-         all, runs w26, w27. At 9 cm and tipped 10 degrees: a thin sliver, thicker at the right) */
-      const rz = 0.18 + 0.02 * Math.sin(t * 0.7), dy = -0.32 * (1 - k);
-      f2Cushion.position.set(0.0, dy + 0.090, -0.17);
+         all, runs w26, w27; at 9 cm, tipped 10 degrees, only a hint of it at the right, in the vignette's dark, run w29.
+         At 9.3 cm and tipped 10 degrees: a thin sliver, thicker at the right) */
+      /* (F2TUNE.cush, a probe's handle: { y, rz, leak } over the numbers below; null in the game) */
+      const cu = F2TUNE.cush || {}, rz = (cu.rz != null ? cu.rz : 0.18) + 0.02 * Math.sin(t * 0.7), dy = -0.32 * (1 - k);
+      f2Cushion.position.set(0.0, dy + (cu.y != null ? cu.y : 0.093), -0.17);
       f2Cushion.rotation.order = 'ZXY';
       f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, rz);
       f2Cushion.scale.setScalar(0.62);
-      /* (the glow 0.3 m off, its brightest line where the cushion's edge stands, tipped with it) */
-      f2CushLeak.position.set(0.0, dy * 1.76 - 0.112, -0.3); f2CushLeak.rotation.set(0, 0, rz); f2CushLeak.material.opacity = 0.32 * k;
+      /* (the glow 0.3 m off, its brightest line just under the cushion's edge, where the vignette darkens the picture least,
+         tipped with it) */
+      f2CushLeak.position.set(0.0, dy * 1.76 - 0.108, -0.3); f2CushLeak.rotation.set(0, 0, rz); f2CushLeak.material.opacity = (cu.leak != null ? cu.leak : 0.5) * k;
     }
     function worldOven(text) { if (F2.oven !== text) { F2.oven = text; WORLD.ovenClock(text); } }
     /* what is held in his hands in the barrier, and how (his phone, then the spool, then nothing: the lens looks out) */
@@ -11899,7 +12116,7 @@
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
       chant: RATANA, beds: BEDS,
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
@@ -12251,7 +12468,7 @@
      20.0; the stair from 24.6 s) */
   const OP51 = (() => {
     const T = { moto: 0.0, o1: 1.0, up: 2.0, o2: 2.6, m1: 3.5, bus: 8.0, fan: 12.5, taxi: 13.0, stop: 14.85, out: 15.5, door: 15.6, mk1: 17.0 };
-    T.ph1 = T.mk1 + SECS.mk51o1 + 0.35;                        // "Thank you. Show us the way."
+    T.ph1 = T.mk1 + SECS.mk51o1 + 0.35;                        // "Show us the way." (R21: his "Thank you." cut from the take)
     T.look = T.ph1 + 0.75;                                      // Marcus looks up at her windows (M3's first breath)
     T.turn = T.ph1 + SECS.ph51o1 + 0.05;                        // Marcus to the stair door
     T.stair = T.turn + 0.85;                                    // the cut to the stair
@@ -12262,8 +12479,8 @@
     T.mk2 = T.land + 1.5;                                       // "Grace? They're here."
     T.lock = T.mk2 + SECS.mk51o2 - 0.9;                         // the lock, the door's old hinge (under his line's end)
     T.gr1 = Math.max(T.mk2 + SECS.mk51o2 + 0.3, T.lock + 1.4);  // "Come in. Sorry about the mess."
-    T.ph2 = T.gr1 + SECS.gr51o1 + 0.2;                          // "Thank you for letting us in."
-    T.inn = Math.max(T.land + 12.0, T.ph2 + SECS.ph51o2 + 1.3); // the cut inside
+    T.ph2 = T.gr1 + SECS.gr51o1 + 0.2;                          // her eyes past them, down the stairs (R21: his teacher no longer thanks her)
+    T.inn = Math.max(T.land + 8.5, T.ph2 + 1.7);                // the cut inside
     T.cloth = T.inn + 0.5;                                      // the cloth shaken out
     T.o3 = T.inn + 1.0;                                         // "She had let us in. But something kept turning her back to the door."
     T.gecko = T.inn + 2.5;
@@ -12302,7 +12519,7 @@
     sfx(T.out - 0.25, 'u51walk', 0.55); sfxFade(T.mk1 - 0.4, T.mk1 + 0.2, 'u51walk');   // his steps out onto the tiles
     sfx(T.mk1 - 1.3, 'u51shoe', 0.32); sfx(T.mk1 - 0.75, 'u51shoe', 0.36);    // Marcus's two steps to meet them
     sfx(T.mk1, 'mk51o1', 1);                                                   // "Thank you for coming, Grandmaster. She said you can come up."
-    sfx(T.ph1, 'ph51o1', 1);                                                   // "Thank you. Show us the way."
+    sfx(T.ph1, 'ph51o1', 1);                                                   // "Show us the way."
     sfx(T.turn + 0.1, 'u51shoe', 0.34); sfx(T.turn + 0.45, 'u51shoe', 0.36);  // Marcus to the stair door
     sfx(T.turn + 0.3, 'u51shoe', 0.4); sfx(T.turn + 0.85, 'u51shoe', 0.44);   // and his own, after his teacher
     /* THE STAIR: the tube's hum, their steps on terrazzo, the flicker */
@@ -12311,12 +12528,11 @@
     sfxFade(T.tube - 0.1, T.tube + 0.3, 'u51stair');                          // (they stop as the tube flickers: the first steps end)
     sfxFade(T.land - 0.35, T.land + 0.15, 'u51stair');                        // (the steps end as they stand at her door)
     sfx(T.tube, 'u51tube', 0.7);                                               // the tube flickers twice, its hum dropping out
-    /* THE LANDING: two knocks, Marcus's line, the lock and the old hinge, Grace's line, his teacher's thanks */
+    /* THE LANDING: two knocks, Marcus's line, the lock and the old hinge, Grace's line (his teacher says nothing: R21) */
     sfx(T.knock - 0.82, 'u51knock', 0.8);                                      // (its knocks 0.82 and 1.11 s into it)
     sfx(T.mk2, 'mk51o2', 1);                                                   // "Grace? They're here."
     sfx(T.lock - 1.31, 'u51unlock', 0.7); sfx(T.lock + 0.1, 'u51hinge', 0.6);  // the lock; the door's old hinge as it opens
     sfx(T.gr1, 'gr51o1', 1);                                                   // "Come in. Sorry about the mess."
-    sfx(T.ph2, 'ph51o2', 1);                                                   // "Thank you for letting us in."
     sfxFade(T.inn - 0.6, T.inn + 0.2, 'u51bstair');
     /* INSIDE: her room's bed (the play's: the fan, the street below, a neighbour's TV) from the cut; the cloth shaken out;
        his thought; a gecko; M3's low note; her steps and the sofa's give, heard; the silence as her reflection turns */
