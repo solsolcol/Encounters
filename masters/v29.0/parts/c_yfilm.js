@@ -410,9 +410,17 @@
        given to the finger whose line (its first joint to its end, past it a third) is nearest it at bind, on that finger's
        last bone, the point's other shares kept, its sum the same; the end site then carries nothing; at rest every point
        stands where it stood. On the geometry once (every copy of him shares it), every level of his body in his group: when
-       he is ready, and again whenever a film shows him (a level that lands later is folded then; this chapter has his one) */
+       he is ready, and again whenever a film shows him (a level that lands later is folded then; this chapter has his one).
+       WHERE THIS COPY DEPARTS FROM CHAPTER 5'S NUMBERS (30 Nov, the coordinator's call, on my measure of the file): chapter
+       5's fold moved 89 points, the middle fingertip; this file's end site has a share on 1,083 (mean 0.14, 287 of them over
+       a quarter, whose main bone is often a knuckle (Index1 149, Middle1 91, Pinky1 85, Ring1 75) or the hand itself (70)), so
+       giving every share to the finger's LAST bone would pull knuckle and palm skin toward the tips in any strong curl. Here
+       each share goes to the bone the point lies along: on the nearest finger's line (chosen as chapter 5 chooses it), its
+       projection before the finger's first joint goes to the HAND (the palm and the webbing), before its second joint to bone
+       1, before its third to bone 2, and on to bone 3. Everything else is chapter 5's: the nearest line, the sum kept, the end
+       site carrying 0; at rest identical (every bone at its bind). P.hands5 keeps what moved where, for the probes */
     function phoHands1(P) {
-      let moved = 0, meshes = 0, left = 0; const by = {};
+      let moved = 0, meshes = 0, left = 0; const by = {}, to5 = { hand: 0, 1: 0, 2: 0, 3: 0 }; P.hands5 = P.hands5 || [];
       P.group.traverse(o => {
         if (!o.isSkinnedMesh || !o.skeleton) return;
         const sk = o.skeleton, g = o.geometry, bi = sk.bones.findIndex(b => /RightHandEnd$/.test(b.name));
@@ -421,23 +429,28 @@
         for (const f of ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']) {
           const idx = [1, 2, 3, 4].map(k => sk.bones.findIndex(b => new RegExp('RightHand' + f + k + '$').test(b.name))); if (idx.some(i => i < 0)) continue;
           const at = idx.map(i => new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(sk.boneInverses[i]).invert()));
-          lines.push({ a: at[0], ab: at[3].clone().sub(at[0]), last: idx[2], f }); }
+          const ab = at[3].clone().sub(at[0]), L2 = ab.lengthSq();
+          lines.push({ a: at[0], ab, last: idx[2], f, seg: [idx[0], idx[1], idx[2]], t1: at[1].clone().sub(at[0]).dot(ab) / L2, t2: at[2].clone().sub(at[0]).dot(ab) / L2 }); }
         if (!lines.length) return;
+        const hand = sk.bones.findIndex(b => /RightHand$/.test(b.name)), rec = [];
         const si = g.attributes.skinIndex, sw = g.attributes.skinWeight, pos = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
         for (let i = 0; i < si.count; i++) {
           let slot = -1; for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bi && sw.getComponent(i, q) > 0) slot = q;
           if (slot < 0) continue;
           v.fromBufferAttribute(pos, i).applyMatrix4(o.bindMatrix);
-          let best = null, bd = Infinity;
-          for (const L of lines) { const t = Math.max(0, Math.min(1.33, v.clone().sub(L.a).dot(L.ab) / L.ab.lengthSq())), d = c.copy(L.a).addScaledVector(L.ab, t).distanceTo(v); if (d < bd) { bd = d; best = L; } }
-          const w = sw.getComponent(i, slot); let to = -1; for (let q = 0; q < 4; q++) if (q !== slot && si.getComponent(i, q) === best.last) to = q;
-          if (to >= 0) { sw.setComponent(i, to, sw.getComponent(i, to) + w); sw.setComponent(i, slot, 0); } else si.setComponent(i, slot, best.last);
-          moved++; by[best.f] = (by[best.f] || 0) + 1; }
+          let best = null, bd = Infinity, bt = 0;
+          for (const L of lines) { const tr = v.clone().sub(L.a).dot(L.ab) / L.ab.lengthSq(), t = Math.max(0, Math.min(1.33, tr)), d = c.copy(L.a).addScaledVector(L.ab, t).distanceTo(v); if (d < bd) { bd = d; best = L; bt = tr; } }
+          /* (this copy's one departure: the bone the point lies along, never the last bone for all) */
+          const seg = bt < 0 && hand >= 0 ? 0 : bt < best.t1 ? 1 : bt < best.t2 ? 2 : 3, target = seg === 0 ? hand : best.seg[seg - 1];
+          const w = sw.getComponent(i, slot); let to = -1; for (let q = 0; q < 4; q++) if (q !== slot && si.getComponent(i, q) === target) to = q;
+          if (to >= 0) { sw.setComponent(i, to, sw.getComponent(i, to) + w); sw.setComponent(i, slot, 0); } else si.setComponent(i, slot, target);
+          moved++; by[best.f] = (by[best.f] || 0) + 1; to5[seg === 0 ? 'hand' : seg]++; rec.push(i, w, best.last, target); }
+        P.hands5.push({ mesh: o, end: bi, rec });
         si.needsUpdate = true; sw.needsUpdate = true;
         /* (the proof: what the end site carries after the fold) */
         for (let i = 0; i < si.count; i++) for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bi && sw.getComponent(i, q) > 0) left++; });
-      if (meshes) console.log('HANDS5: ' + P.key + "'s fingertips each carried by their own finger (" + moved + ' points from the old end site RightHandEnd: ' + JSON.stringify(by) + '; it carries ' + left + ' now; ' + meshes + ' mesh' + (meshes > 1 ? 'es' : '') + ')');
-      return { moved, meshes, left, by };
+      if (meshes) console.log('HANDS5: ' + P.key + "'s fingertips each carried by their own finger (" + moved + ' points from the old end site RightHandEnd: ' + JSON.stringify(by) + '; to the hand ' + to5.hand + ', to bone 1 ' + to5[1] + ', bone 2 ' + to5[2] + ', bone 3 ' + to5[3] + '; it carries ' + left + ' now; ' + meshes + ' mesh' + (meshes > 1 ? 'es' : '') + ')');
+      return { moved, meshes, left, by, to: to5 };
     }
     whenReady(phoStand, phoHands1);
     const PHO_REST1 = ['Sit_to_Stand_Transition_M', 5.85, 0, false];
