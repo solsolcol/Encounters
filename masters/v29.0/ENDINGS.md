@@ -258,6 +258,10 @@ from the models' own files. Runs 4 to 7, 27 Nov 2026; every picture opened at it
     wall, and the spool stands on his right palm (187 crossings in a 3 by 2 cm patch at its foot: a thing resting on a
     hand). The winding's insert from his student's eye now looks past the thread's rise into his robe over his lap, the
     rise bending where it reaches over his knee.
+    On a desk (b23): the bag held out on his two open palms in the doorway (104.3), and the winding's insert (113.6) the
+    loop on the sunlit floor drawn in to the thread's rise past his knees. THINGS' cushion (`w51cushion`, in the build
+    since db7c98b) at C 14.2 came out a flat dark grey over the picture, read at first as his ceiling: lit from its own map
+    at 0.14 in his dark room; now at half (dccfc8c; run v24 photographs it again with the bag's re-read).
   - jointscan at the door, the winding, the table and the tie (run 8): no joint flagged. clipscan (run 8): his teacher's robe
     with his own chair, 4,209 crossings at the table (his robe over the seat and against the chair's back: read from his
     side, a sitter's cloth on and behind his seat, which no shot sees: left); with the table's far edge, 316 (his forearms
