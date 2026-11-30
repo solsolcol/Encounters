@@ -6362,6 +6362,11 @@
     const MARCUS_FEET = 0.2;
     const GRACE_SITS = /^(gsofa|wsit|gcry|palmover|Sitting_Answering_Questions|rise)$/;
     const GSOFA_WIN = [0.05, 3.6, 11.3];   // (her sofa take's upright stretch: from, length, seconds there and back; build 9)
+    /* (build 9, MEASURED on both rigs every 0.2 s: Meshy's plain Idle (library 0, 4.0 s) turns the whole body one way from 0.8
+       to 1.6 s and the other from 2.0 to 3.2 s, the hands swinging 0.35 m across it; behind Grace in the keepsake at 8 s, from
+       the lens across the table, Marcus read as reaching out to take her. Its calm stretch, 0.05 to 0.6 s (the hands within
+       2 cm, the head still), is all that plays, there and back at the take's own pace at its fastest: v8.0's rule) */
+    const IDLE_WIN = [0.05, 0.55, 1.75];
     { const S0 = at0('room', 'grace');
       /* (R35/R36/R37, Chad, 30 Nov 2026: her takes are Meshy's own on her own Meshy rig, played AS THEY COME (people.sh): no
          window cut from a take, no head damped, no pelvis turned upright, no hand, wrist or finger laid. She is only seated:
@@ -6372,7 +6377,7 @@
          8 s). So her rest is its UPRIGHT STRETCH only, as v8.0's rule has it for a take that folds the body over: from 0.05,
          3.6 s of it, there and back on a cosine over 11.3 s (its fastest moment the take's own pace). The films use the same
          numbers (c_yfilm.js gsofaUp1) */
-      cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true, win: { gsofa: GSOFA_WIN.slice() },
+      cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true, win: { gsofa: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
@@ -6436,9 +6441,11 @@
          head damped, no hand laid) */
       /* (build 9, 30 Nov, MEASURED: Chair_Sit_Idle_M's upright stretch hangs his wrists at 0.446 m beside his thighs over this
          chair's 0.42 m cushion, so his fingers went into it (build 8's picture from the player's place), and from 1.25 to
-         8.75 s it leans him forward, his head 0.23 m down. His rest is Meshy's Sit_on_Chair_Arms_Crossed (library 364), his
-         hands off the cushion; the talk is still his own take while he speaks) */
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_on_Chair_Arms_Crossed', centre: true,
+         8.75 s it leans him forward, his head 0.23 m down. His rest is Meshy's Chair_Sit_Idle_F (library 32), the calm sit Grace
+         has, his hands resting in his lap, in its upright stretch as hers (GSOFA_WIN); Sit_on_Chair_Arms_Crossed (library 364),
+         bought first, crossed his forearms in an X with both hands splayed open (build 9's picture from in front of him). The
+         talk is still his own take while he speaks) */
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Chair_Sit_Idle_F', centre: true, win: { Chair_Sit_Idle_F: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
@@ -8575,7 +8582,7 @@
       if (!P || !P.ready) return false;
       const L = f1PathLen(pts), v1 = Math.max(0.1, v), ease = Math.min(o.ease || 0.45, L / v1), T = L / v1 + ease, tw = t - t0, pace = (P.pace && P.pace.Walking) || 1.29;
       const Y = (x, z) => (typeof o.y === 'function' ? o.y(x, z) : o.y != null ? o.y : flatGround(x, z));
-      const restT = () => (rest[1] != null ? rest[1] : 0) + (rest[2] ? t * rest[2] : 0);
+      const restT = () => restTime1(rest, t);
       if (tw <= 0) { const a = pts[0]; put(P, a[0], a[1], o.ry0 != null ? o.ry0 : f1PathAt(pts, 0)[2], Y(a[0], a[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
       if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / 0.6)), h = f1PathAt(pts, L)[2];
         put(P, b[0], b[1], ryEnd != null ? h + angTo(h, ryEnd) * turnK : h, Y(b[0], b[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
@@ -8594,9 +8601,16 @@
     /* A PERSON'S TALKING OVER HIS LINES IN A FILM (chapter 5's fmSpeak, R25): `lines` [[t0, secs, take], ...] each from the
        line's own start, eased in over 0.35 s and out over the half second after it, lines closer than a second one talk;
        `rest` [take, moment, rate, loop] his rest between */
+    /* A REST'S TIME ON A FILM'S CLOCK (build 9): `rest` [take, from, rate, loop, win]; with `win` [from, length, seconds] only
+       that stretch of the take plays, there and back on a cosine (as the play's window, c_cast.js IDLE_WIN, GSOFA_WIN) */
+    function restTime1(rest, t) {
+      const W = rest[4];
+      if (W) return W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / W[2]));
+      return (rest[1] != null ? rest[1] : 0) + (rest[2] ? t * rest[2] : 0);
+    }
     function f1Speak(P, t, rest, lines) {
       if (!P || !P.ready) return;
-      const rT = (rest[1] || 0) + (rest[2] ? t * rest[2] : 0), S = [];
+      const rT = restTime1(rest, t), S = [];
       for (const [t0, secs, take0, wmax] of lines.slice().sort((a, b) => a[0] - b[0])) { const tk = take0 || P.talkTake; if (!tk || !P.acts[tk]) continue;
         const last = S[S.length - 1];
         if (last && t0 - last.t1 < 1.0) { last.t1 = Math.max(last.t1, t0 + secs); if (last.seg[last.seg.length - 1].tk !== tk) last.seg.push({ tk, t0 }); }
@@ -8607,7 +8621,7 @@
       let i = 0; while (i < s.seg.length - 1 && t >= s.seg[i + 1].t0) i++;
       const tt = (g) => { const d = P.acts[g.tk].getClip().duration; return ((t - s.t0) % d + d) % d; };
       const A = s.seg[i];
-      if (A.tk === rest[0]) { pose(P, rest[0], rT + 0.6 * (t - s.t0) * W, !!rest[3]); return; }
+      if (A.tk === rest[0]) { pose(P, rest[0], rest[4] ? rT : rT + 0.6 * (t - s.t0) * W, !!rest[3]); return; }   // (a windowed rest stays in its window as he talks: build 9)
       pose(P, A.tk, tt(A), true, rest[0], 1 - W, rT);
     }
     /* A LOOK THAT MOVES FROM ONE THING TO THE NEXT (chapter 5's fmGaze): `list` [[t, target, secs], ...] (a point, a function
@@ -9240,12 +9254,12 @@
        them, says his line; looks up at her windows (M3); turns to the stair door and in; the climb ahead of them, a stop to
        look back down at the street door; at her door: two knocks, his line; in, to his chair by the door */
     /* (build 9, 30 Nov: Meshy's plain Idle at its own pace, as it comes: Idle_3 held both arms out, palms forward) */
-    const MK_REST1 = ['Idle', 1.4, 1, true];
+    const MK_REST1 = ['Idle', 1.4, 1, true, IDLE_WIN];   // (its calm stretch only: c_cast.js IDLE_WIN)
     function openMarcus1(t, T) {
       const P = cast.marcus; if (!P || !P.ready) return;
       if (t < T.stair) {
         const st = OPEN1.marcus0;
-        if (t < T.mk1 - 1.4) { put(P, st.x, st.z, f1Turn(t, T.taxi - 0.2, T.taxi + 1.2, st.ry, faceTo(st.x, st.z, 4.4, 2.0)), GY); pose(P, MK_REST1[0], MK_REST1[1] + t * MK_REST1[2], true);
+        if (t < T.mk1 - 1.4) { put(P, st.x, st.z, f1Turn(t, T.taxi - 0.2, T.taxi + 1.2, st.ry, faceTo(st.x, st.z, 4.4, 2.0)), GY); pose(P, MK_REST1[0], restTime1(MK_REST1, t), true);
           f1Gaze(P, t, [[0, [3.6, GY + 1.5, -1.4]], [3.2, [2.0, GY + 0.95, -2.55], 0.8], [9.0, [4.0, GY + 1.4, 4.0], 0.9], [T.taxi - 0.1, () => [TAXI1.x - 0.6, GY + 1.0, taxiZ1(t, T)], 0.7]], 0.85, 0.75, 0.05);
           /* (his phone TAKEN OUT, R21 (Chad, 30 Nov: "the phone is way too big, and is there really a need for him to be holding
              a phone? Is it unnecessary?"): it served nothing he says or does, and a held phone needs a closed hand (R20). His
@@ -9278,7 +9292,7 @@
         const back = f1Env(t, T.tube + 0.1, T.tube + 1.5, 0.35, 0.4);
         /* (at the top: the closing step onto the landing's tread, then his rest, his look going along the landing to her door) */
         const tTop = T.stair + (CLIMB1.n + 1 - STAIR1.mk.s0) * 0.5 + 1.4, settle = smo(c01((t - tTop) / 0.7));
-        climbPose(P, s, { z: STAIR1.mk.z, ry: -Math.PI / 2 + 0.6 * back, settle, rest: [MK_REST1[0], MK_REST1[1] + 0.32 * Math.max(0, t - tTop)] });
+        climbPose(P, s, { z: STAIR1.mk.z, ry: -Math.PI / 2 + 0.6 * back, settle, rest: [MK_REST1[0], restTime1(MK_REST1, Math.max(0, t - tTop))] });
         if (back > 0.001) lookNow(P, [1.15, GY + 1.2, -3.72], back * 0.95, 1.05, 0.0);
         else if (settle > 0.001) lookNow(P, [-3.4, 1.5, -2.3], settle * 0.8, 0.9, 0.0);
         PROPS1.mkPhone.visible = false;
@@ -9396,7 +9410,7 @@
     /* GRACE: at her door when it opens, her phone in her hand, her eyes going past them down the stairs as she steps back;
        inside, standing just inside the door facing the room, her reflection facing the stairs; then to the sofa (the play's
        place), her reflection turning to follow a beat late */
-    const GR_REST1 = ['Idle', 2.2, 1, true];   // (build 9: Meshy's plain Idle at its own pace, as it comes)
+    const GR_REST1 = ['Idle', 2.2, 1, true, IDLE_WIN];   // (build 9: Meshy's plain Idle, its calm stretch: c_cast.js IDLE_WIN)
     /* her sofa take in its UPRIGHT STRETCH on a film's clock (c_cast.js GSOFA_WIN, the play's own window: the take folds her
        over from 4 to 10 s, build 9), there and back on a cosine as the play's window runs it */
     const gsofaUp1 = (t) => GSOFA_WIN[0] + GSOFA_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / GSOFA_WIN[2]));
@@ -9419,7 +9433,7 @@
       }
       PROPS1.grPhone.visible = false;
       const G = OPEN1.graceIn;
-      if (t < T.sofa) { put(P, G.x, G.z, G.ry, 0); pose(P, GR_REST1[0], GR_REST1[1] + t * GR_REST1[2], true);
+      if (t < T.sofa) { put(P, G.x, G.z, G.ry, 0); pose(P, GR_REST1[0], restTime1(GR_REST1, t), true);
         if (WORLD.reflect) WORLD.reflect.set('grace', { face: GRACE_FACE_STAIRS(), turn: 0 }); return; }
       /* to the sofa: her walk, and at the sofa her turn and her sitting down (her rise played backward: people/RECORD.md) */
       /* (her pace is her path's own length over the walk's seconds, OP51.sofaWalk, so the sounds and the black that follow
@@ -9615,7 +9629,7 @@
          breaking's own station since 1187810, clears it, and he leans further over to her shoulder) */
       /* (R35: Meshy's stand at its own pace (it was slowed to three tenths here), and no hand on her shoulder: no lean, no arm laid;
          build 9: his plain Idle, where Idle_3 held both arms out behind her, palms forward, fingers spread) */
-      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.93, M.ry, 0); pose(P, 'Idle', 1.2 + t, true);   // (build 9: Meshy's plain Idle)
+      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.93, M.ry, 0); pose(P, 'Idle', restTime1(MK_REST1, t), true);   // (build 9: Meshy's plain Idle, its calm stretch)
       const on = 0;
       /* (her shoulder is 0.7 m from his across the sofa's back: he leans over it to lay his hand there, as a person does;
          photographed 27 Nov, leaning 0.28 rad his left hand stopped short of her shoulder, over her bowed head) */
@@ -9944,7 +9958,7 @@
       /* (he stands behind the sofa from the cut to the two of them, T.c3 - 0.3: 27 Nov, the rows: risen 0.5 s before it he
          was seen to jump at the edge of the insert from above, 26 to 42 px tall) */
       if (P.acts.kneelhold && tau < T.c3 - 0.3) { put(P, M.x, M.z, faceTo(M.x, M.z, M.to[0], M.to[1]), 0); pose(P, 'kneelhold', 1.4 + 0.25 * Math.sin(tau * 0.6), false); }
-      else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, ['Idle', 1.2, 1, true], [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.55]]); }
+      else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, MK_REST1, [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.55]]); }
       f1Gaze(P, tau, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED)], [T.c3 - 0.2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.8]], 0.8, 0.75, 0.04);
     }
     function cordPacket1(tau, T, t) {
