@@ -138,6 +138,9 @@ from here, what is measured, and what is still open. Read with PLAY.md (the play
   every stretch of 1.5 s or more without a voice is held by the room's beds and music (the keepsake's 3.6 to 23.0 by her
   flat's bed, M2 and M3 under the pull; the cord's by the bed and M2 warming after the snap; home's by M5, the clock and
   the pressure's tone, its silence at 49.5 the designed one with the clock).
+- THE VOICES, 30 Nov: tools/probes/voicescan.mjs now counts a line's phone copy (`<id>tel`) as a voice (before, a voice
+  heard through the phone was invisible to it) and walks a helper's own chapter (CHFILE). Run over e5c1 (my four films and
+  FILMS-2's four endings, scratch voicescan-2w.txt): no voice over another; the stretches without a voice as before.
 - CHAD'S R15 SWEEP ("check for all kinds of clipping", 27 Nov night: clipscan every 2 s round the lens, the shared limbclip.js
   on every row (it read this chapter's people from 9805545), people-centred clipscan outdoors and in the hands' pass, feet,
   the lens against the solids). THE CORD (build of HEAD 9eec7bc and mine): her phone turned face down lay in the cushion
@@ -231,6 +234,8 @@ The others':
   (m31/cord-phone-016.00).
 - Her phone turned face down (cord 26.7 to 27.2): TURN, the insert over her shoulder cut back to his eyes before her hand
   comes; she turns it in the wider shot (m31/cord-phone-026.80).
+- Marcus's open hands as he kneels by her (cord 12 to 37): KEEP, by jointscan at 20 and 34 s, no flag on him or on her
+  (scratch m46/joints.log); photographed full size on a desk at 16 and 34 s (m46/d).
 - Marcus's hand on her shoulder (keepsake 7 to 13): KEEP (m30/keepsake-phone-009.00). His knock (opening 34.5): KEEP, a loose
   fist, its knuckles to her door (viewed full size: m41/p/open-phone-035.30). MY MISREADING, corrected: m30's picture, which
   I had called a loose fist, shows his phone still in his raised hand, laid flat on her door (a seek past the climb never hid
