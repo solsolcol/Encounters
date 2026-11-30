@@ -330,6 +330,8 @@
       'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan', 'w51shelf', 'w51laptop',
       'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab', 'w51breakfast', 'w51pills',
       'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense', 'w51kettle', 'w51jasmine',
+      'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion', 'w51frame', 'w51lamp', 'w51fridge',
+      'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's stand-ins and reuse (masters/v29.0/parts/c_cast.js), each declared in `reuseInEpisode`:
          Grandmaster Pho as episode 4 chapter 5 casts him seated (his own file, look D), the white cloth over his crossed
@@ -644,6 +646,7 @@
     const STREET = { x0: -6, x1: 24, z0: -40, z1: 40, cx: 6.0, cz: 0, y: GY, kerb: 3.55, road: [3.55, 13.55], across: 14.1, shop: 1.15, face: 3.0 };
     const FLAT = { x0: HX - 4.6, x1: HX + 8.2, z0: -2.5, z1: 2.5, ceil: 2.8, cx: HX, cz: 0 };   // his flat (keepIn)
     const LIV = { x0: HX - 4.6, x1: HX + 3.0, z0: -2.5, z1: 2.5 };                        // his living and dining room
+    const BEDDOOR_OPEN = 90;                                                                // his bedroom door open in play: square to its wall (R15)
     const BED = { x0: HX + 4.4, x1: HX + 8.2, z0: -1.0, z1: 2.5 };                        // his bedroom
     const BATH = { x0: HX + 4.4, x1: HX + 6.4, z0: -2.5, z1: -1.12 };                     // his bathroom
     const PASS = { x0: HX + 3.0, x1: HX + 4.4, z0: 0.2, z1: 1.8 };                        // the passage to his bedroom
@@ -2971,10 +2974,10 @@
        the hips is a lean of the trunk degree for degree. `trunk`: the spine's three bones, shared out. `head`: the neck) */
     function uprightInit(P) {
       const find = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
-      const B = [find(/Spine$/), find(/Spine1$/), find(/Spine2$/)], neck = find(/Neck$/), hips = find(/Hips$/), legs = [find(/LeftUpLeg$/), find(/RightUpLeg$/)];
+      const B = [find(/(^|:|mixamorig)Spine$/i), find(/Spine0?1$/i), find(/Spine0?2$/i)], neck = find(/(^|:|mixamorig)Neck$/i), hips = find(/Hips$/), legs = [find(/LeftUpLeg$/), find(/RightUpLeg$/)];
       if (B.some(b => !b) || !neck || !hips || legs.some(b => !b)) { console.warn(P.key + ': o.upright asked, and its spine is not all there'); return; }
       /* (R88: the head and the collar bones too, for a take that names `chest`, `nod` or `clav`) */
-      const head = find(/Head$/), clL = find(/LeftShoulder$/), clR = find(/RightShoulder$/);
+      const head = find(/(^|:|mixamorig)Head$/i), clL = find(/LeftShoulder$/), clR = find(/RightShoulder$/);
       P.upr = { hips, legs, spine: B, neck, head, clL, clR, B: [hips].concat(legs, B, [neck], [head, clL, clR].filter(Boolean)).map(b => ({ b, sv: new THREE.Quaternion() })), take: Object.assign({}, P.o.upright), on: false };
       /* (R88: the upper arms, and the drape that hangs beside the left one from the same collar bone, for a take that names `arms`) */
       const arms = [find(/^(mixamorig:?)?LeftArm$/), find(/^(mixamorig:?)?RightArm$/)].filter(Boolean);
@@ -3917,12 +3920,20 @@
     const matteOf = (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && 'roughness' in mt) { mt.roughness = Math.max(mt.roughness, 0.6); mt.metalness = Math.min(mt.metalness, 0.1); } });
 
     /* ---------------------------------------------- HER FRONT ROOM, set for the evening (the plan's 5.3 and 8.1) */
+    /* HER SOFA DRAWN LOWER (PLAY, 27 Nov; Chad's R16: "Look at how the female legs in sinking into the sofa"). MEASURED on her
+       (tools/probes/e5c1lab.mjs, stage.dbg.legScan): her thigh 0.355 m and her shin 0.335 from the joint, her ankle 0.11 over
+       the floor with her foot flat, so her knee can stand at most 0.445 m up with her feet on the floor; the sofa's seat is
+       0.51 m up and its rounded front 0.45 to 0.49, so whatever was laid, the underside of her thighs went into it (1,549
+       points of her right leg and 810 of her left deeper than 1 cm, 0.20 and 0.25 m at the deepest, 321 and 228 at the front
+       roll). A real cushion gives under her; this one cannot. So the sofa (`w51gsofa`, its file untouched) is drawn 0.78 of
+       its height: the seat 0.40 m up, its front roll about 0.37, a low sofa, as many are; its footprint is as it was */
+    const SOFA_LOW = 0.78;
     const HER = {
       table:  { x: 0.5, z: 1.15, w: 1.0, d: 0.54, h: 0.40 },          // the coffee table under the white cloth
       pho:    { x: 0.5, z: 1.87, ry: Math.PI },                       // Grandmaster Pho on his cushion, facing the door across the room
       him:    { x: WORLD_AT.kneel.x, z: WORLD_AT.kneel.z, ry: WORLD_AT.kneel.ry },   // he kneels at Pho's right, by her windows
-      sofa:   { x: 0.5, z: -0.35, w: 1.5, d: 0.87, seat: 0.51, ry: 0 },   // (seat: its cushions' top, measured)   // her two-seat sofa, its back to the door
-      grace:  { x: 0.42, z: -0.32, ry: 0 },                           // where she sits on it (her right-hand seat, facing him and Pho)
+      sofa:   { x: 0.5, z: -0.35, w: 1.5, d: 0.87, seat: 0.51 * SOFA_LOW, ry: 0 },   // (seat: its cushions' top, measured 0.51 at the file's height; drawn at SOFA_LOW of it)   // her two-seat sofa, its back to the door
+      grace:  { x: 0.42, z: -0.25, ry: 0 },   // (PLAY, 27 Nov: from z -0.32, with the sofa made lower, R16: her knees past its front face)                           // where she sits on it (her right-hand seat, facing him and Pho)
       rattan: { x: -1.55, z: -0.95, ry: 0.77, seat: 0.42 },   // (seat: its cushion's top, measured)           // the rattan chair by the door, turned to the table: Marcus
       door:   { x: FRONT.x0, z: -2.375, w: 0.95, hingeZ: -2.85 },     // her front door, in the back wall off the landing
       shelf:  { x: -1.6, z: 2.78, ry: Math.PI },                      // the bookshelf against the +z wall
@@ -3951,7 +3962,7 @@
     {
       const T = HER.table;
       place('ctable', 'w51ctable', T.x, 0, T.z, 0, { solid: [T.w, T.d, 0.6] });
-      place('gsofa', 'w51gsofa', HER.sofa.x, 0, HER.sofa.z, HER.sofa.ry, { solid: [HER.sofa.w, HER.sofa.d, 0.9] });
+      place('gsofa', 'w51gsofa', HER.sofa.x, 0, HER.sofa.z, HER.sofa.ry, { solid: [HER.sofa.w, HER.sofa.d, 0.9], done: (m) => { m.scale.y *= SOFA_LOW; } });
       place('rattan', 'w51rattan', HER.rattan.x, 0, HER.rattan.z, HER.rattan.ry, { solid: [0.66, 0.66, 0.9] });
       place('shelf', 'w51shelf', HER.shelf.x, 0, HER.shelf.z, HER.shelf.ry, { solid: [0.82, 0.34, 1.4],
         done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (things.herLamp) things.herLamp.position.y = Math.max(0.5, bb.max.y - g.position.y); } });
@@ -4063,8 +4074,11 @@
       things.hisDoorSolid = solidBox(0.8, 2.1, 0.1, HIS.door.x, 1.05, LIV.z0 - 0.075);
       const bp = new THREE.Group(); bp.position.set(BED.x0 - 0.075, 0, HIS.bedDoor.hingeZ); bp.name = 'his bedroom door'; hisG.add(bp); things.bedDoorPivot = bp;
       stand('w4doorleaf', 0, 0, -0.45, Math.PI / 2, { parent: bp, done: (m) => { matteOf(m); tint(0xd8d2c8, 1.2)(m); } });
-      bp.rotation.y = -82 * DEG;                                                   // open into the bedroom, against its wall
-      solidBox(0.85, 2.0, 0.06, BED.x0 + 0.38, 1.0, HIS.bedDoor.hingeZ + 0.06);
+      bp.rotation.y = -BEDDOOR_OPEN * DEG;                                         // open into the bedroom, square to its wall
+      /* (R15, 30 Nov, CLIP's lensclip: at -82 degrees the leaf ran out across the walkway at a slant past its blocker, a thin box
+         set square at the hinge, and walking along it his eye came within 2 mm of it, the near plane cutting it open. Opened
+         square, the blocker IS the leaf, and it stands 0.15 m out from each of its faces, so the eye stays that far off it) */
+      solidBox(0.9 + 0.15, 2.0, 0.04 + 0.3, BED.x0 - 0.075 + (0.9 + 0.15) / 2, 1.0, HIS.bedDoor.hingeZ);
       /* the sliding panel of his balcony door (glass in an aluminium frame): `balconyDoor(k)` slides it open */
       const sd = new THREE.Group(); sd.name = 'the balcony door'; hisG.add(sd); things.balconySlide = sd;
       { const fr = 0.05, w = 0.78, h = FLAT.ceil - 0.08, x0 = HX - 0.7;
@@ -4072,7 +4086,10 @@
           const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.05), mAlu); m.position.set(cx, cy, LIV.z1 - 0.035); sd.add(m); owned.push(m.geometry); }
         const gm = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * fr, h - fr), mGlassHis); gm.position.set(x0 + w / 2, h / 2 + 0.03, LIV.z1 - 0.035); sd.add(gm); owned.push(gm.geometry); }
       /* the corridor: its wall lights, his neighbours' doors */
-      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) place('corrLamp' + x, 'w5walllamp', x, 1.85, CORR.z0 + 0.02, 0, { lift: 1.5 });
+      /* (R15, 30 Nov, FILMS-1's clipscan of home: two lamps' backs inside the corridor's wall. Each is set by its own drawn
+         back on the wall's face, 3 mm off it, v19.3) */
+      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) place('corrLamp' + x, 'w5walllamp', x, 1.85, CORR.z0 + 0.02, 0, { lift: 1.5,
+        done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (!bb.isEmpty()) g.position.z += CORR.z0 + 0.003 - bb.min.z; } });
       stand('w5frontdoor', HX - 6.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
       stand('w5frontdoor', HX + 1.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
     }
@@ -4322,7 +4339,7 @@
     function herDoor(k) { doorTo(things.herDoorPivot, k * 92); things.herDoorSolid.position.y = k > 0.05 ? -5 : 1.05; }   // open into her room, toward its -z wall
     function streetDoor(k) { doorTo(things.streetDoorPivot, k * 95); }
     function hisDoor(k) { doorTo(things.hisDoorPivot, -k * 95); things.hisDoorSolid.position.y = k > 0.05 ? -5 : 1.05; }    // open into his flat
-    function bedDoor(k) { doorTo(things.bedDoorPivot, -k * 82); }                                                         // 0 shut, 1 against the wall (play), 0.15 ajar
+    function bedDoor(k) { doorTo(things.bedDoorPivot, -k * BEDDOOR_OPEN); }                                                         // 0 shut, 1 against the wall (play), 0.15 ajar
     function balconyDoor(k) { things.balconySlide.position.x = -Math.max(0, Math.min(1, k)) * 0.72; }                     // slides behind the fixed pane
     function shutter(name, deg) { const L = shutterLeaves.find(l => l.name === name); if (L) L.piv.rotation.y = L.sign * deg * DEG; }
     function stairTube(k) { worldLight('tube', k); }
@@ -6207,7 +6224,7 @@
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
     /* GRACE (the plan's 6; CAST's first throw, `p51grace`, her full body `p51graceh` within 2.2 m: v26.5) ON HER SOFA (its
        cushions' top 0.51 m, measured: WORLD.md), seated by her own posed skin (seatDown, as chapter 5 seats its sitters).
-       Her rest is `gsofa` (written for her: restless, the hands working the strap) inside its clean window only: at 0.6 of
+       Her rest is `gsofa` (written for her: restless; its hands are laid in her lap, GRACE_CROSS) inside its clean window only: at 0.6 of
        its length her right forearm goes into her hip (people/RECORD.md 4), so the window is its first quarter, there and
        back slowly. She stands up twice in the room (the plan's 8.1) by `rise` (seat.rise: her height laid from her own
        feet as she comes up) and sits again by the same take played back. She has met the player only here (a new body). */
@@ -6224,7 +6241,43 @@
       const LG = P.restLegs; if (!LG || LG.feetOut) return; LG.feetOut = true;
       for (const S0 in LG.R) { const r = LG.R[S0]; r.ank.z += d; r.pole.z += d; }
     }
-    const graceFeetOut = (P) => feetOut(P, GRACE_FEET);
+    /* (R16, 27 Nov, MEASURED again on the lower sofa: seated at hipOver 0.1 her hip joints stood AT the cushion's top and the
+       underside of her seat 0.094 m under it; so her hip joints are laid 0.184 over her seat (0.1 + 0.094 - the 1 cm a body sinks
+       into a cushion, v9.3). And her ankles are laid where her knees can stand highest with her feet flat, under them and a
+       little ahead: both at z 0.20 in the room (0.45 ahead of her place), the shins near upright; laid by the same amount
+       forward of the take's own, the right one stood 9 cm further out and its knee 3 cm lower, into the front roll) */
+    /* (R16's second round, 30 Nov, MEASURED by seatScan against real photographs of women sitting on a low sofa (masters/v29.0/
+       PLAY.md 3): her knees had stood 22 cm apart and her ankles 31, her shins leaning out, her arms out at her sides with the
+       hands behind her hips, and her back as the take has it, upright turn never laid (her rig names its spine `Spine01`,
+       `Spine02` and `neck`, which the shared uprightInit did not find: assemble.py's EDITS now read them). A woman sitting anxiously on a sofa
+       holds her knees close (about 12 cm between their middles), her shins near upright with her feet under her knees, sits
+       up off the back leaning a little forward, and rests her hands on her thighs. So her ankles are laid GRACE_ANKLE_Z ahead
+       of her place (shins 1 to 4 degrees from upright), GRACE_KNEE_HALF aside of her middle (each knee's pole there, high and
+       ahead), her pelvis turned GRACE_SITUP forward, and her hands laid on her thighs (restHands) */
+    const GRACE_SITUP = 8;
+    const GRACE_HIPOVER = 0.195, GRACE_ANKLE_Z = 0.42, GRACE_KNEE_HALF = 0.05;   // (hipOver: 0.184 left 16 points of her right thigh 1 to 1.5 cm in: measured)
+    const graceFeetOut = (P) => { const LG = P.restLegs; if (!LG || LG.feetOut) return; LG.feetOut = true;
+      const loc = (n) => { const b = P.bone[n]; return b ? P.group.worldToLocal(b.getWorldPosition(new THREE.Vector3())) : null; };
+      P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), mid = hl && hr ? (hl.x + hr.x) / 2 : 0;
+      for (const S0 in LG.R) { const r = LG.R[S0], sg = S0 === 'Left' ? 1 : -1;
+        r.ank.z = GRACE_ANKLE_Z; r.ank.x = mid + sg * (GRACE_KNEE_HALF + 0.015);
+        r.pole.set(mid + sg * GRACE_KNEE_HALF, 0.9, GRACE_ANKLE_Z + 0.35); } };
+    /* (her hands in her lap, the right lying on the back of the left (the coordinator's pick, 30 Nov, so "Her hands never
+       stopped" stays true: her right thumb moves across the left hand's back, c_play.js thumbTick), as a woman sitting
+       anxiously holds them (real photographs, PLAY.md 3): a third of the way from her hips to her knees, at her middle, the
+       left hand's fingers toward her right knee and the right's toward her left, the right laid on the left's back
+       (GRACE_CROSS.over above the left palm's own lap). Laid by the seated people's own layer (crossHands, on her lap's heights:
+       c_play.js lapTop), solved once she sits as she sits, and drawn only in her rest (gsofa) */
+    const GRACE_CROSS = { at: 0.33, L: { dx: 0.03, dz: 0.015, yaw: -0.9, pole: [1, -0.6, -0.4] }, R: { dx: 0, dz: -0.005, yaw: 0.8, pole: [-1, -0.6, -0.4] }, over: 0.03 };
+    function graceRestHands(P) {
+      const loc = (n) => { const b = P.bone[n] || P.bone['mixamorig:' + n]; return b ? P.group.worldToLocal(b.getWorldPosition(new THREE.Vector3())) : null; };
+      const top = lapTop(P);                                     // (it lays her as she sits first: her knees are read where they lie)
+      P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), kl = loc('LeftLeg'); if (!hl || !hr || !kl) return;
+      const mx = (hl.x + hr.x) / 2, at = hl.z + GRACE_CROSS.at * (kl.z - hl.z), C = GRACE_CROSS;
+      const L = { x: mx + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: mx + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
+      R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
+      P.graceHands = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = /^gsofa$/;
+    }
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
     const MARCUS_FEET = 0.2;
@@ -6232,8 +6285,12 @@
     { const S0 = at0('room', 'grace');
       cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true,
         win: { gsofa: [0.25, 1.6, 7.5] }, skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
-        seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }), rise: 'rise' },
-        headDamp: { gsofa: [0.5, 'gsofa'] } });
+        seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' },
+        headDamp: { gsofa: [0.5, 'gsofa'] },
+        /* (R16: her gsofa leans her back into a sofa back that is lower now, 0.58 m, and she leaned on nothing: photographed.
+           Her pelvis is turned forward GRACE_SITUP degrees about its own joint, her thighs given back the turn so her legs lie
+           where they are laid, so she sits up on her seat as someone who has not settled in does) */
+        upright: { gsofa: { hips: GRACE_SITUP } } });
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
     /* HER FEET FLAT WHEN SHE STANDS (PLAY, 27 Nov; MEASURED, tools/probes/e5c1lab.mjs: at the end of `rise` her ankles stand
        0.19 m up and her toes 0.03, against 0.125 and 0.028 standing in her Idle_3. The written take stands her up on tiptoe,
@@ -6280,6 +6337,7 @@
     }
     whenReady(cast.grace, riseFeetFlat);
     whenReady(cast.grace, graceFeetOut);
+    whenReady(cast.grace, graceRestHands);
     /* MARCUS (the plan's 6; `p51marcus`, his full body `p51marcush`: CAST-3 is making him again without glasses at Chad's
        word, R7, under the same keys, so a new body drops in here unchanged) ON THE RATTAN CHAIR by her door (its cushion's
        top 0.42 m, measured), seated by his own posed skin; his rest the seated talk's upright first second, there and back
@@ -6764,7 +6822,7 @@
       if (Math.abs(want - JUG.built) > 0.015) jugBuild(want);
       JUG.mesh.visible = !!(things.jug && things.jug.visible);
     }
-    /* her phone, on the sofa's cushion beside her (her hands are on her bag's strap) */
+    /* her phone, on the sofa's cushion beside her (her hands are in her lap) */
     const herPhone = place('herPhone', 'w51phone', SPOT.herPhone.x, HER.sofa.seat - 0.005, SPOT.herPhone.z, 2.6);
     { const gm = new THREE.MeshBasicMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(gm);
       const gg = new THREE.PlaneGeometry(0.11, 0.2); gg.rotateX(-Math.PI / 2);
@@ -6775,6 +6833,31 @@
        own footprint (rays straight down onto the sofa's mesh at its corners and middle), and the thing stood on the highest
        of them, a few millimetres up */
     const SOFAREST = { done: new Set() };
+    /* WHAT STANDS ON HIS ALTAR, SET ON ITS TOP (R15, 30 Nov: FILMS-1's clipscan of home found the cabinet through the Buddha
+       image, 894 crossings, and through the framed photograph, 307: each stood at the top written by hand, 1.0 m). Once the
+       cabinet and a thing have landed, the cabinet's own mesh is read under the thing's footprint (a ray down at its middle and
+       four corners; the highest hit) and the thing is set on it, 3 mm over. Read again whenever the cabinet's model is another
+       (a new cabinet under the key: THINGS-3's, R13) */
+    const ALTARREST = { model: null, done: new Set(), rep: {} };
+    function altarRest() {
+      const cab = things.altarcab, m = cab && cab.userData.model; if (!m) return;
+      if (ALTARREST.model !== m) { ALTARREST.model = m; ALTARREST.done.clear(); }
+      const names = ['buddha', 'photo', 'altarCandle', 'jasmine', 'bottle']; if (ALTARREST.done.size >= names.length) return;
+      for (const name of names) {
+        const g = things[name]; if (ALTARREST.done.has(name) || !g || !g.userData.model) continue;
+        ALTARREST.done.add(name);
+        g.updateWorldMatrix(true, true); cab.updateWorldMatrix(true, true);
+        const wasVis = g.visible; g.visible = true; _srB.setFromObject(g.userData.model); g.visible = wasVis; if (_srB.isEmpty()) continue;
+        const foot = _srB.min.y; let top = -Infinity;
+        for (const [u, v] of [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) {
+          _srO.set(_srB.min.x + u * (_srB.max.x - _srB.min.x), 2.2, _srB.min.z + v * (_srB.max.z - _srB.min.z));
+          _srR.set(_srO, _srD); _srR.far = 2.0;
+          const hit = _srR.intersectObject(m, true)[0]; if (hit && hit.point.y > top) top = hit.point.y; }
+        if (!(top > 0.3)) continue;
+        const dy = top + 0.003 - foot; g.position.y += dy; g.updateMatrixWorld(true);
+        ALTARREST.rep[name] = { foot: +foot.toFixed(3), top: +top.toFixed(3), moved: +dy.toFixed(3) };
+      }
+    }
     const _srR = new THREE.Raycaster(), _srO = new THREE.Vector3(), _srD = new THREE.Vector3(0, -1, 0), _srB = new THREE.Box3();
     function sofaRest() {
       const sofa = things.gsofa; if (!sofa || !sofa.userData.model || SOFAREST.done.size >= 2) return;
@@ -6794,6 +6877,114 @@
         if (name === 'herPhone' && fx.phoneGlow) fx.phoneGlow.position.y += dy;
         (SOFAREST.rep = SOFAREST.rep || {})[name] = { foot: +foot.toFixed(3), top: +top.toFixed(3), moved: +dy.toFixed(3) };
       }
+    }
+    /* LEGS AGAINST WHAT THEY SIT ON, MEASURED (Chad's R16, 27 Nov: "Look at how the female legs in sinking into the sofa").
+       Every point of a seated body's skin carried mostly by a thigh or a shin (UpLeg, Leg) is held against the top of the seat
+       under it, read by a ray straight down onto the seat's own mesh (cached on a 1 cm grid): how far under that top it lies.
+       A probe reads it (stage.dbg.legScan('grace', 'gsofa')): per leg, the deepest, where, and how many points are deeper than
+       1 cm, at the front roll (the last 8 cm of the seat before its front face) and over the rest */
+    function legScan(who, thing) {
+      const P = cast[who], T = things[thing]; if (!P || !P.ready || !T || !T.userData.model) return null;
+      P.group.updateWorldMatrix(true, true); T.updateWorldMatrix(true, true);
+      const rc = new THREE.Raycaster(), o = new THREE.Vector3(), dn = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), memo = new Map();
+      const top = (x, z) => { const k = Math.round(x * 100) + ',' + Math.round(z * 100); if (memo.has(k)) return memo.get(k);
+        o.set(Math.round(x * 100) / 100, 2.5, Math.round(z * 100) / 100); rc.set(o, dn); const h = rc.intersectObject(T.userData.model, true)[0];
+        const y = h ? h.point.y : null; memo.set(k, y); return y; };
+      let front = -Infinity; { const bb = new THREE.Box3().setFromObject(T.userData.model); front = bb.max.z; }
+      const out = { front: +front.toFixed(3) };
+      for (const lv of P.lv) { if (!lv) continue;
+        for (const q of [].concat(lv)) { if (!q || !q.isSkinnedMesh || !q.visible) continue;
+          const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
+          const role = q.skeleton.bones.map(b => { const m = /(Left|Right)(UpLeg|Leg)$/.exec(b.name); return m ? m[1] : ''; });
+          for (let i = 0; i < pos.count; i++) {
+            let side = '', w = 0; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r && sw.getComponent(i, c) > w) { w = sw.getComponent(i, c); side = r; } }
+            if (!side || w < 0.5) continue;
+            q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld);
+            const y0 = top(v.x, v.z); if (y0 == null || y0 < 0.3) continue;
+            const d = y0 - v.y; if (d <= 0) continue;
+            const K = (out[side] = out[side] || { n: 0, deep: 0, at: null, over1: 0, roll1: 0, rollDeep: 0 }); K.n++;
+            if (d > K.deep) { K.deep = +d.toFixed(3); K.at = [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)]; }
+            if (d > 0.01) { K.over1++; if (v.z > front - 0.08) { K.roll1++; K.rollDeep = Math.max(K.rollDeep, +d.toFixed(3)); } } } } }
+      return out;
+    }
+    /* (R16's second round, 30 Nov: HOW SHE SITS, MEASURED. Each leg's hip joint, knee, ankle and toe; the thigh's slope (up
+       toward the knee +) and the shin's lean (ankle ahead of the knee +), in degrees; how far apart her knees and ankles are;
+       her trunk's lean (forward +); her hands; and her seat against the cushion both ways: `sink` the deepest of her hips' and
+       thighs' skin under its top (a clip past 1 cm), `gap` the nearest of it over the top under each hip joint (a float past
+       1 cm), each read by a ray down onto the sofa's own mesh) */
+    function seatScan(who, thing) {
+      const P = cast[who], T = things[thing]; if (!P || !P.ready || !T || !T.userData.model) return null;
+      P.group.updateWorldMatrix(true, true); T.updateWorldMatrix(true, true);
+      const bone = (nm) => { const re = new RegExp('^(mixamorig:?)?' + nm + '$', 'i'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
+      const W = (b) => b ? b.getWorldPosition(new THREE.Vector3()) : null, r3 = (v) => v ? [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)] : null, dg = (a) => +(a * 180 / Math.PI).toFixed(1);
+      const rc = new THREE.Raycaster(), o = new THREE.Vector3(), dn = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), memo = new Map();
+      const top = (x, z) => { const k = Math.round(x * 100) + ',' + Math.round(z * 100); if (memo.has(k)) return memo.get(k);
+        o.set(Math.round(x * 100) / 100, 2.5, Math.round(z * 100) / 100); rc.set(o, dn); const h = rc.intersectObject(T.userData.model, true)[0];
+        const y = h ? h.point.y : null; memo.set(k, y); return y; };
+      const f = new THREE.Vector3(0, 0, 1).applyQuaternion(P.group.getWorldQuaternion(new THREE.Quaternion())); f.y = 0; f.normalize();
+      const fwd = (a, b) => (b.x - a.x) * f.x + (b.z - a.z) * f.z;
+      const bb = new THREE.Box3().setFromObject(T.userData.model), out = { front: +bb.max.z.toFixed(3), legs: {}, hands: {} };
+      const J = {};
+      for (const S0 of ['Left', 'Right']) { const hp = W(bone(S0 + 'UpLeg')), kn = W(bone(S0 + 'Leg')), an = W(bone(S0 + 'Foot')), to = W(bone(S0 + 'ToeBase'));
+        if (!hp || !kn || !an) continue; J[S0] = { hp, kn, an };
+        out.legs[S0] = { hip: r3(hp), knee: r3(kn), ankle: r3(an), toe: r3(to), thigh: dg(Math.atan2(kn.y - hp.y, Math.max(1e-6, fwd(hp, kn)))), shin: dg(Math.atan2(fwd(kn, an), kn.y - an.y)),
+          kneeAheadOfFront: +(kn.z - bb.max.z).toFixed(3), seatTop: top(hp.x, hp.z), thighLen: +hp.distanceTo(kn).toFixed(3), shinLen: +kn.distanceTo(an).toFixed(3) };
+        const hd = W(bone(S0 + 'Hand')); if (hd) out.hands[S0] = { wrist: r3(hd), thigh: null }; }
+      if (J.Left && J.Right) { out.kneeGap = +J.Left.kn.distanceTo(J.Right.kn).toFixed(3); out.ankleGap = +J.Left.an.distanceTo(J.Right.an).toFixed(3); out.hipGap = +J.Left.hp.distanceTo(J.Right.hp).toFixed(3); }
+      { const h = W(bone('Hips')), n = W(bone('Neck')); if (h && n) out.trunk = dg(Math.atan2(fwd(h, n), n.y - h.y)); }
+      /* the seat both ways: every point of her hips and thighs over the sofa's top */
+      const gap = {}; let sink = 0, near = Infinity;
+      for (const lv of P.lv) { if (!lv) continue;
+        for (const q of [].concat(lv)) { if (!q || !q.isSkinnedMesh || !q.visible) continue;
+          const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
+          const role = q.skeleton.bones.map(b => /(^|:)Hips$/i.test(b.name) ? 'H' : (/(Left|Right)UpLeg$/.exec(b.name) || [])[1] || '');
+          for (let i = 0; i < pos.count; i++) { let w = 0, side = ''; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r) { w += sw.getComponent(i, c); if (r !== 'H') side = r; } }
+            if (w < 0.5) continue; q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld);
+            const y0 = top(v.x, v.z); if (y0 == null || y0 < 0.25) continue;
+            const d = v.y - y0; if (-d > sink) sink = -d; if (d < near) near = d;
+            for (const S0 in J) { const hp = J[S0].hp; if (Math.hypot(v.x - hp.x, v.z - hp.z) < 0.07) gap[S0] = Math.min(gap[S0] != null ? gap[S0] : Infinity, d); }
+            for (const S0 in out.hands) { const w = out.hands[S0].wrist, e = Math.hypot(v.x - w[0], v.y - w[1], v.z - w[2]); if (out.hands[S0].thigh == null || e < out.hands[S0].thigh) out.hands[S0].thigh = +e.toFixed(3); } } } }
+      out.sink = +sink.toFixed(3); out.nearest = isFinite(near) ? +near.toFixed(3) : null;
+      out.gapUnderHip = {}; for (const S0 in gap) out.gapUnderHip[S0] = +gap[S0].toFixed(3);
+      return out;
+    }
+    /* (the height of a seated body's lap under a point of its own frame: every point of its skin not on an arm, laid as it sits
+       (its upright turn, its legs), the highest in each 1.2 cm cell and its neighbours: what crossHands lays a palm on) */
+    function lapTop(P) {
+      armsBack(P); P.group.updateWorldMatrix(true, true);
+      if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); }
+      if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); }
+      const C = 0.012, M = new Map(), v = new THREE.Vector3(), key = (x, z) => Math.round(x / C) * 4096 + Math.round(z / C);
+      /* (the LAP's heights only: nothing more than 22 cm over the hip joints, or a column over the thighs read her chest) */
+      const hb = P.bone.Hips || P.bone['mixamorig:Hips'], capY = hb ? P.group.worldToLocal(hb.getWorldPosition(new THREE.Vector3())).y + 0.22 : Infinity;
+      for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
+        const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)/.test(b.name));
+        for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
+          q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); if (v.y > capY) continue;
+          const k = key(v.x, v.z); if (!(M.get(k) >= v.y)) M.set(k, v.y); } }
+      return (x, z) => { let m = -Infinity; const cx = Math.round(x / C), cz = Math.round(z / C);
+        for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) { const y = M.get((cx + dx) * 4096 + cz + dz); if (y > m) m = y; } return m; };
+    }
+    /* (and the knobs of her seat, turned live for the lab: `dy` her height (+ lower), each ankle's place in her own frame
+       (`ankZ` ahead of her place, `ankX` aside), each knee's pole, her trunk (`upright`, uprightLay's own terms) and her
+       hands (`hands`, restHands' own terms, or false) */
+    function graceTune(o = {}) {
+      const P = cast.grace; if (!P || !P.ready) return null;
+      const tk = o.take || 'gsofa';
+      if (o.noStand) room5.ups = UPS.length;                     // (the lab's pictures: no stand-up while they are taken)
+      if (o.dy) P.offY[tk] = (P.offY[tk] || 0) + o.dy;
+      const LG = P.restLegs; if (LG) for (const S0 in LG.R) { const r = LG.R[S0], sg = S0 === 'Left' ? 1 : -1;
+        if (o.ankZ != null) { const d = o.ankZ - r.ank.z; r.ank.z += d; r.pole.z += d; }
+        if (o.ankX != null) r.ank.x = typeof o.ankX === 'object' ? o.ankX[S0] : sg * o.ankX;
+        if (o.poleX != null) r.pole.x = typeof o.poleX === 'object' ? o.poleX[S0] : sg * o.poleX;
+        if (o.poleY != null) r.pole.y = o.poleY;
+        if (o.poleZ != null) r.pole.z = r.ank.z + o.poleZ; }
+      if (o.upright && P.upr) P.upr.take[tk] = Object.assign({}, o.upright);
+      if (o.hands === false) { P.restHands = null; armsBack(P); }
+      else if (o.hands) restHands(P, o.hands);
+      if (o.cross) { const top = lapTop(P); const r = crossHands(P, o.cross, top); if (P.restHands) P.restHands.only = /^gsofa$/; personSettle(P); return { cross: r }; }
+      personSettle(P);
+      return { offY: P.offY[tk], legs: LG ? Object.fromEntries(Object.entries(LG.R).map(([k, r]) => [k, { ank: r.ank.toArray().map(x => +x.toFixed(3)), pole: r.pole.toArray().map(x => +x.toFixed(3)) }])) : null };
     }
     /* the red line (and the knot) in Spirit Vision: sixteen short lengths of one curve, each its own glow, so a pulse can run
        along it toward the door */
@@ -6872,16 +7063,20 @@
        bowl, the candle catching (WORLD.candleLit) */
     function pour() {
       return roomDo('w', [], () => {
-        if (kit.handPose) { kit.handPose('reach', 1, { secs: 0.5 }); after(2.2, () => { if (phase === 'room') kit.handPose(null, 0, { secs: 0.6 }); }); }
-        fx.pourT = 2.0; sfx5('u51pour', 0.7); after(2.3, () => sfx5('u51brass', 0.4));
-        queueGap(2.6);
+        /* (R17: no hand drawn: the jug rises from the floor by itself, tips over the bowl, pours and goes back: flFly) */
+        flFly('jug');
+        after(JUGFLY.tip, () => { if (phase !== 'room') return; fx.pourT = 2.0; sfx5('u51pour', 0.7); });
+        after(JUGFLY.tip + 2.3, () => sfx5('u51brass', 0.4));
+        queueGap(JUGFLY.home + 0.3);
       });
     }
     function lightCandle() {
       return roomDo('l', [], () => {
-        if (kit.handPose) { kit.handPose('reach', 0.85, { secs: 0.4 }); after(1.8, () => { if (phase === 'room') kit.handPose(null, 0, { secs: 0.6 }); }); }
-        sfx5('u51lighter', 0.7); after(0.9, () => { sfx5('u51wick', 0.6); if (WORLD.candleLit) WORLD.candleLit('candle2', true); });
-        queueGap(1.8);
+        /* (R17: the lighter goes to the candle by itself, its flame catches the wick, and it goes back to the cloth) */
+        flFly('lighter');
+        after(LITFLY.at - 0.15, () => sfx5('u51lighter', 0.7));
+        after(LITFLY.wick, () => { if (phase !== 'room') return; sfx5('u51wick', 0.6); if (WORLD.candleLit) WORLD.candleLit('candle2', true); });
+        queueGap(LITFLY.home + 0.2);
       });
     }
     /* HER PHONE lights up every 20 s (the plan's 8.1), buzzing; she leans toward the door (her look goes over her shoulder) */
@@ -6991,9 +7186,8 @@
     const brk = { i: 0, retook: false, shares: [], spills: 0, on: false, held: null };
     function holdBowl(on) {
       if (!kit) return;
-      if (!on) { if (brk.held) { if (kit.hold) kit.hold(null, { hand: 'left' }); brk.held = null; } if (kit.handPose) kit.handPose(null, 0, { secs: 0.4 });
+      if (!on) { if (brk.held) { if (brk.held.parent) brk.held.parent.remove(brk.held); brk.held = null; }
         if (things.holyBowl) things.holyBowl.visible = true; return; }
-      if (kit.handPose) kit.handPose("bowl", 1, { secs: 0.6, p: 0 });
       if (brk.held || !have('w4bigbowl')) return;
       parseOnce('w4bigbowl').then(({ scene: src }) => {
         if (!alive || phase !== 'breaking' || brk.held) return;
@@ -7008,13 +7202,153 @@
         s2.map = softDot(); const sg = new THREE.PlaneGeometry(r * 0.56, r * 0.56); sg.rotateX(-Math.PI / 2); const sh = new THREE.Mesh(sg, s2); sh.position.set(-r * 0.25, wy + 0.002, r * 0.2); sh.renderOrder = 3; g.add(sh);
         g.userData.sheen = sh;
         g.scale.setScalar(BOWLHELD.s);
-        brk.held = g;
-        if (kit.hold) kit.hold(g, { hand: 'left', pos: BOWLHELD.pos, rot: BOWLHELD.rot });
+        brk.held = g; flTick(0, getState());
         if (things.holyBowl) things.holyBowl.visible = false;
       }).catch(() => {});
     }
-    /* where the bowl stands in his left hand (the hands' own frame: kit.hold's left), its size in it */
-    const BOWLHELD = { pos: [0.075, 0.035, -0.02], rot: [0, 0, 0], s: BOWL_S };   // (the bowl's one size: b_world.js BOWL_S)
+    /* the bowl's one size wherever he carries it (b_world.js BOWL_S) */
+    const BOWLHELD = { s: BOWL_S };
+
+    /* ================================================================ R17 (Chad, 30 Nov 2026: "you dont always have to show the
+       first person hands grabbing something, and can just show the object floating as being picked up"; CLAUDE.md, "A HAND IS
+       SHOWN ONLY WHERE IT CAN BE SHOWN RIGHT"). NO HAND OF HIS IS DRAWN IN THE PLAY. What he handles moves by itself:
+       THE JUG rises from the floor at his knee, comes over the bowl, tips and pours, and goes back down (JUGFLY);
+       THE LIGHTER rises off the cloth to the small candle, its flame catches the wick, and it is set back (LITFLY);
+       THE BOWL he carries through the breaking floats at the foot of the picture, its water seen from above, where the
+       keepsake film leaves it (FILMSAPI.helpers.float and floatAt.bowl, lowered 0.24 m: FILMS-1's numbers, one bowl in one
+       place across the cut), at the bowl's one size; HIS PHONE at three o'clock floats before him, its screen to him
+       (floatAt.handPhone). The two carried things live in the hands' own scene (the lens's frame, found once through the
+       engine's right arm), never under a film: a film's frames hide them (flTick runs every frame, the film's too) */
+    const FL = { root: null, fly: null, flame: null, stream: null, bowlK: 0, phoneK: 0 };
+    const JUGFLY = { rise: 0.8, tip: 1.25, hold: 3.15, untip: 3.6, home: 4.4, angle: 1.15, spout: 0 };
+    const LITFLY = { at: 0.8, wick: 1.15, off: 1.5, home: 2.25 };
+    const fapi = () => { try { return FILMSAPI && FILMSAPI.helpers; } catch (e) { return null; } };
+    function flRoot() {
+      if (FL.root) return FL.root;
+      if (!kit || !kit.hold) return null;
+      const a = new THREE.Group(); kit.hold(a, { hand: 'right', bare: true });
+      let q = a; while (q.parent) q = q.parent;
+      kit.hold(null, { hand: 'right' });
+      if (q.isScene && q !== world) FL.root = q;
+      return FL.root;
+    }
+    /* (a thing on the table lifted, carried and set back by itself, in the world: its own place kept to come back to) */
+    function flFly(name) {
+      const g = things[name]; if (!g || !g.userData.model) return;
+      if (FL.fly) flLand();
+      g.updateWorldMatrix(true, true);
+      const bb = new THREE.Box3().setFromObject(g.userData.model);
+      FL.fly = { name, g, t: 0, p0: g.position.clone(), q0: g.quaternion.clone(), h: bb.max.y - bb.min.y, base: bb.min.y - g.position.y };
+    }
+    function flLand() { const F = FL.fly; if (!F) return; F.g.position.copy(F.p0); F.g.quaternion.copy(F.q0); F.g.updateMatrixWorld(true); FL.fly = null;
+      if (FL.flame) FL.flame.visible = false; if (FL.stream) FL.stream.visible = false; }
+    function flReset() { flLand(); FL.bowlK = 0; FL.phoneK = 0; FL.freeze = false; }
+    /* HER THUMB (R16's second round, the coordinator's pick, 30 Nov: "her hands at rest on her thighs, one thumb slowly rubbing
+       the back of the other hand", so "Her hands never stopped" stays true of what is drawn). Her right hand lies on the back
+       of her left (c_cast.js GRACE_CROSS); its thumb is swung slowly across the left hand's back, about the right palm's own
+       facing, THUMB.amp each way at THUMB.hz, drawn only while she sits in her rest (gsofa's weight). Laid after the mixer, and
+       taken off before it runs again by keeping the take's own turn (v11.5: a bone the mixer does not rewrite is not stacked) */
+    /* (each finger curled a little toward its palm, as a hand at rest is: CURL radians at the knuckle, the middle joint and
+       the end joint, about the line across the finger as it now lies (its own direction crossed with the palm's facing), so
+       no rig axis is assumed. And the right thumb swung across the left hand's back. Each bone is laid after the mixer and
+       its turn kept apart (OVER), so a bone the take does not move is never turned twice) */
+    const THUMB = { amp: 0.2, hz: 0.45 }, CURL = [0.3, 0.5, 0.25];
+    const OVER = new Map(), _thQ = new THREE.Quaternion(), _thP = new THREE.Quaternion(), _thN = new THREE.Vector3(), _thD = new THREE.Vector3(), _thA = new THREE.Vector3(), _thB = new THREE.Vector3();
+    function overBase(b) { let o = OVER.get(b); if (!o) OVER.set(b, o = { base: new THREE.Quaternion(), wrote: new THREE.Quaternion(), on: false });
+      if (o.on && b.quaternion.equals(o.wrote)) b.quaternion.copy(o.base); else o.base.copy(b.quaternion); o.on = false; return o; }
+    function turnWorld(b, axis, ang) { b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(_thP);
+      _thQ.setFromAxisAngle(axis, ang); const wq = _thP.clone().multiply(b.quaternion); wq.premultiply(_thQ);
+      b.quaternion.copy(_thP.invert().multiply(wq)); b.updateWorldMatrix(false, true); }
+    function thumbTick() {
+      const P = cast.grace; if (!P || !P.ready) return;
+      const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;
+      const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
+      const list = []; for (const sd of ['Left', 'Right']) for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (let k = 1; k <= 3; k++) { const b = bone(sd + 'Hand' + f + k); if (b) list.push([b, sd, k]); }
+      const th = bone('RightHandThumb1');
+      for (const [b] of list) overBase(b); if (th) overBase(th);
+      if (!(w > 0.01)) return;
+      P.group.getWorldQuaternion(_thP); const gq = _thP.clone();
+      for (const [b, sd, k] of list) { const r = RH[sd === 'Left' ? 'L' : 'R']; if (!r) continue;
+        const ch = b.children.find(c => c.isBone); if (!ch) continue;
+        b.getWorldPosition(_thA); ch.getWorldPosition(_thB); _thD.subVectors(_thB, _thA).normalize();
+        _thN.copy(r.n).applyQuaternion(gq).normalize(); const ax = new THREE.Vector3().crossVectors(_thD, _thN); if (ax.lengthSq() < 1e-6) continue; ax.normalize();
+        turnWorld(b, ax, CURL[k - 1] * w); const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
+      if (th && RH.R) { const a = THUMB.amp * w * Math.sin(2 * Math.PI * THUMB.hz * wallClock.t);
+        _thN.copy(RH.R.n).applyQuaternion(gq).normalize(); turnWorld(th, _thN, a); const o = OVER.get(th); o.wrote.copy(th.quaternion); o.on = true; }
+    }
+    /* (the lab's: a flight stopped at its moment t, to be photographed; null lets it go) */
+    function flAt(name, t) { if (name == null) { FL.freeze = false; flLand(); return null; }
+      if (!FL.fly || FL.fly.name !== name) flFly(name); if (!FL.fly) return null; FL.fly.t = t; FL.freeze = true; flFlyTick(0);
+      const g = FL.fly && FL.fly.g; return g ? { p: g.position.toArray().map(x => +x.toFixed(3)), stream: !!(FL.stream && FL.stream.visible), flame: !!(FL.flame && FL.flame.visible) } : 'landed'; }
+    const _flA = new THREE.Vector3(), _flB = new THREE.Vector3(), _flQ = new THREE.Quaternion(), _flY = new THREE.Vector3(0, 1, 0), _flX = new THREE.Vector3();
+    function flFlyTick(wdt) {
+      const F = FL.fly; if (!F) return;
+      if (!FL.freeze) F.t += wdt; const t = F.t, g = F.g;
+      /* (an arc between two places: up and over, eased) */
+      const arc = (A, B, u, hop) => { const k = smo(c01(u)); _flA.lerpVectors(A, B, k); _flA.y += hop * Math.sin(Math.PI * k); return _flA; };
+      if (F.name === 'jug') {
+        /* (it stands beside the bowl on its own side, a hand's width over the rim, and tips toward the bowl about the line
+           across: its lip then over the water, which rises from the tip on: waterTick, fx.pourT) */
+        const c = new THREE.Vector3(BOWLFIT.x || ON_CLOTH.bowl.x, BOWLFIT.y, BOWLFIT.z || ON_CLOTH.bowl.z);
+        const dir = new THREE.Vector3(F.p0.x - c.x, 0, F.p0.z - c.z).normalize();
+        const stand = c.clone().addScaledVector(dir, BOWLFIT.r + 0.07); stand.y = BOWLFIT.y + 0.05 - F.base;
+        const yawTo = Math.atan2(-dir.x, -dir.z) + JUGFLY.spout;           // (its spout toward the bowl)
+        let pos, tip = 0, yk = 0;
+        if (t < JUGFLY.rise) { pos = arc(F.p0, stand, t / JUGFLY.rise, 0.12); yk = smo(c01(t / JUGFLY.rise)); }
+        else if (t < JUGFLY.untip) { pos = stand; yk = 1; tip = t < JUGFLY.tip ? smo(c01((t - JUGFLY.rise) / (JUGFLY.tip - JUGFLY.rise))) : t < JUGFLY.hold ? 1 : 1 - smo(c01((t - JUGFLY.hold) / (JUGFLY.untip - JUGFLY.hold))); }
+        else if (t < JUGFLY.home) { pos = arc(stand, F.p0, (t - JUGFLY.untip) / (JUGFLY.home - JUGFLY.untip), 0.08); yk = 1 - smo(c01((t - JUGFLY.untip) / (JUGFLY.home - JUGFLY.untip))); }
+        else { flLand(); return; }
+        g.position.copy(pos);
+        _flX.set(dir.z, 0, -dir.x);                                         // (across: a turn about it by - tips the top toward the bowl)
+        _flQ.setFromAxisAngle(_flX, -JUGFLY.angle * tip);
+        const qy = new THREE.Quaternion().setFromAxisAngle(_flY, yawTo), q0y = F.q0.clone();
+        g.quaternion.copy(q0y.slerp(qy, yk)).premultiply(_flQ);
+        g.updateMatrixWorld(true);
+        /* (the water in it is not drawn once it tips: a lathe's level would tip with the glass; and while it pours, a thin
+           fall of water from its lip down to the bowl's water) */
+        if (JUG.mesh && tip > 0.3) JUG.mesh.visible = false;
+        if (!FL.stream) { const m = new THREE.MeshBasicMaterial({ color: 0xdde9f2, transparent: true, opacity: 0.5, depthWrite: false }); mats.push(m);
+          const sg = new THREE.CylinderGeometry(0.0035, 0.0055, 1, 10, 1, true); sg.translate(0, -0.5, 0);
+          FL.stream = new THREE.Mesh(sg, m); FL.stream.renderOrder = 2; world.add(FL.stream); }
+        const pouring = t > JUGFLY.tip - 0.05 && t < JUGFLY.hold + 0.1;
+        FL.stream.visible = pouring;
+        if (pouring) { _flB.set(0, F.base + F.h, 0).applyQuaternion(g.quaternion).add(g.position).addScaledVector(dir, -0.03);
+          const len = Math.max(0.01, _flB.y - BOWLFIT.y); FL.stream.position.copy(_flB); FL.stream.scale.set(1, len, 1); }
+        return;
+      }
+      if (F.name === 'lighter') {
+        const cd = things.candle2; let wick = new THREE.Vector3(ON_CLOTH.candle2.x, CLOTH_Y + 0.08, ON_CLOTH.candle2.z);
+        if (cd && cd.userData.model) { cd.updateWorldMatrix(true, true); const b2 = new THREE.Box3().setFromObject(cd.userData.model); wick.set((b2.min.x + b2.max.x) / 2, b2.max.y, (b2.min.z + b2.max.z) / 2); }
+        const dir = new THREE.Vector3(F.p0.x - wick.x, 0, F.p0.z - wick.z).normalize();
+        /* (stood just aside of the wick on its own side, its top a little over the wick, leaning in) */
+        const stand = wick.clone().addScaledVector(dir, 0.035); stand.y = wick.y + 0.012 - F.h - F.base;
+        let pos, lean = 0;
+        if (t < LITFLY.at) { pos = arc(F.p0, stand, t / LITFLY.at, 0.1); lean = smo(c01(t / LITFLY.at)); }
+        else if (t < LITFLY.off) { pos = stand; lean = 1; }
+        else if (t < LITFLY.home) { pos = arc(stand, F.p0, (t - LITFLY.off) / (LITFLY.home - LITFLY.off), 0.08); lean = 1 - smo(c01((t - LITFLY.off) / (LITFLY.home - LITFLY.off))); }
+        else { flLand(); return; }
+        g.position.copy(pos);
+        _flX.set(dir.z, 0, -dir.x); _flQ.setFromAxisAngle(_flX, -0.35 * lean);
+        g.quaternion.copy(F.q0).premultiply(_flQ); g.updateMatrixWorld(true);
+        /* (its flame: a small light at its top from the click until it goes back) */
+        if (!FL.flame) { const m = new THREE.SpriteMaterial({ map: softDot(), color: 0xffb060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m);
+          FL.flame = new THREE.Sprite(m); FL.flame.scale.set(0.028, 0.045, 1); FL.flame.renderOrder = 4; world.add(FL.flame); }
+        const on = t > LITFLY.at - 0.15 && t < LITFLY.off;
+        FL.flame.visible = on;
+        if (on) { _flB.set(0, F.base + F.h + 0.016, 0).applyQuaternion(g.quaternion).add(g.position); FL.flame.position.copy(_flB); }
+      }
+    }
+    /* every frame, the films' too: the flights, and the two carried things (never drawn under a film) */
+    function flTick(wdt, st) {
+      flFlyTick(wdt);
+      const H = fapi(), root = (brk.held || phone5.g) ? flRoot() : null, cine = st === 'cine';
+      if (brk.held) { FL.bowlK = 1;
+        if (H && H.float && root && H.floatAt && H.floatAt.bowl) H.float({ handsRoot: root }, brk.held, H.floatAt.bowl, FL.bowlK, 0.24, BOWL_S);
+        if (cine) brk.held.visible = false; }
+      if (phone5.g) { FL.phoneK = Math.min(1, FL.phoneK + wdt / 0.5);
+        if (H && H.float && root && H.floatAt && H.floatAt.handPhone) H.float({ handsRoot: root }, phone5.g, H.floatAt.handPhone, FL.phoneK, 0, 0);
+        if (cine) phone5.g.visible = false; }
+    }
     function breakingBegin() {
       lookAt0(LOOK_OF.breaking); seatHim(STATION.room.at, Object.assign({}, KNEEL, { startYaw: STATION.room.at.ry, get pitch() { return -0.95; } }));
       warm('breaking');
@@ -7265,7 +7599,7 @@
     const phone5 = { g: null };
     function holdPhone(on) {
       if (!kit || !kit.hold) return;
-      if (!on) { if (phone5.g) kit.hold(null); phone5.g = null; if (things.hisPhone) things.hisPhone.visible = true; return; }
+      if (!on) { if (phone5.g && phone5.g.parent) phone5.g.parent.remove(phone5.g); phone5.g = null; if (things.hisPhone) things.hisPhone.visible = true; return; }
       if (phone5.g) return;
       const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512; const x = cv.getContext('2d'); x.fillStyle = '#070b12'; x.fillRect(0, 0, 256, 512);
       x.fillStyle = '#dfe8f4'; x.textAlign = 'center'; x.font = '300 74px sans-serif'; x.fillText('3:03', 128, 150);
@@ -7276,9 +7610,8 @@
       const g = new THREE.Group(), body = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.136), sm); g.add(body);
       if (things.hisPhone && things.hisPhone.userData.model) { const m = things.hisPhone.userData.model.clone(true); m.traverse(q => { if (q.isMesh) q.frustumCulled = false; });
         m.rotation.x = Math.PI / 2; m.position.z = -0.006; g.add(m); }
-      phone5.g = g; kit.hold(g, { pos: PHONEHELD.pos, rot: PHONEHELD.rot });
+      phone5.g = g; flTick(0, getState());
     }
-    const PHONEHELD = { pos: [-0.045, 0.06, -0.035], rot: [0.35, 0.25, 0] };
 
     /* ================================================================ THE DECISION (the plan's 9.6): 3:03, his teacher's
        name on his phone's screen. Not timed; the world is held while the panel is open (v11.4). It opens here, and again
@@ -7404,7 +7737,7 @@
     }
     function fxTick(wdt, st) {
       const t = wallClock.t;
-      waterTick(wdt); jugTick(); sofaRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
+      waterTick(wdt); jugTick(); flTick(wdt, st); thumbTick(); sofaRest(); altarRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
       /* (an ending begins from the decision: once, on its first frame, the play's hold on the sound, the heart and the lens is
          given back, so an ending's film starts clean and lays its own pressure: PLAY.md 2. Never again after, so a film's
          own settings are never overwritten) */
@@ -7420,7 +7753,7 @@
       if (!kit) return;
       if (kit.press) kit.press(0, { secs: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
-      holdBowl(false); holdPhone(false); unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 });
+      holdBowl(false); holdPhone(false); flReset(); unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 });
       grace5.up = false; grace5.reflWant = 0; fx.fray = 0; fx.taut = 0;
       for (const [o, s] of shake) { o.position.copy(s.base); o.rotation.copy(s.rot); } shake.clear();
     }
@@ -7914,6 +8247,7 @@
     const ring1 = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), ringMat1); ring1.rotation.x = -Math.PI / 2; owned.push(ring1.geometry);
     const glintMat1 = new THREE.MeshBasicMaterial({ map: dotTex1, color: 0xffd49a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(glintMat1);
     const glint1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), glintMat1); glint1.rotation.x = -Math.PI / 2; glint1.renderOrder = 3; owned.push(glint1.geometry);
+    const BOWLRIM1 = { c: new THREE.Vector3(), r: 0 };   // (the held bowl's rim in its own frame: the wisp's end)
     whenThing1(PROPS1.handBowl, (g, m) => {
       g.updateWorldMatrix(true, true);
       const F = S && S.plan && S.plan.bowlLook ? S.plan.bowlLook(m, { empty: { value: 0 } }) : null;
@@ -7925,7 +8259,11 @@
         water1.scale.setScalar(r); water1.position.copy(c); g.add(water1); }
       ring1.position.copy(c); ring1.position.y += 0.002;
       glint1.position.set(c.x - r * 0.25, c.y + 0.002, c.z + r * 0.2); glint1.scale.setScalar(r * 0.56);
-      PROPS1.bowlR = r; g.add(ring1); g.add(glint1); });
+      PROPS1.bowlR = r; g.add(ring1); g.add(glint1);
+      /* (its rim in its own frame, for the wisp's end: the top of its box, half its narrower width) */
+      g.updateWorldMatrix(true, true); const rb = new THREE.Box3().setFromObject(m), mz = (rb.min.z + rb.max.z) / 2;
+      BOWLRIM1.c.copy(g.worldToLocal(new THREE.Vector3((rb.min.x + rb.max.x) / 2, rb.max.y, mz)));
+      BOWLRIM1.r = g.worldToLocal(new THREE.Vector3(rb.max.x, rb.max.y, mz)).distanceTo(BOWLRIM1.c) * 0.96; });
     /* (a thing stood by stand(): its model once it has landed) */
     function whenThing1(g, fn) { if (!g) return; if (g.userData.model) { fn(g, g.userData.model); return; } const iv = setInterval(() => { if (!alive) { clearInterval(iv); return; } if (g.userData.model) { clearInterval(iv); fn(g, g.userData.model); } }, 250); }
 
@@ -7936,6 +8274,19 @@
     const wispMat1 = new THREE.SpriteMaterial({ map: glowTex, color: 0xff2a24, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }); mats.push(wispMat1);
     const wisp1 = []; const wispG1 = new THREE.Group(); wispG1.name = 'the cord\'s wisp'; wispG1.visible = false; world.add(wispG1);
     for (let i = 0; i < 26; i++) { const sp = new THREE.Sprite(wispMat1.clone()); mats.push(sp.material); sp.renderOrder = 9; wispG1.add(sp); wisp1.push(sp); }
+    /* IN SPIRIT VISION THE WISP IS A SPIRIT (30 Nov): the film opens the vision for the snap, and the vision draws the world
+       black and white, everything but its entities (its rule since episode 4 chapter 4), so the red sprites read there as a
+       grey streak. So it is drawn as a chain of glowing red beads in the vision's own layer (ctx.spirit, the spell's red as
+       the play's threads have it), the sprites kept only where a device draws no vision (ctx.spirit answers null) */
+    const wispGeo1 = new THREE.IcosahedronGeometry(1, 2); owned.push(wispGeo1);
+    const wispSp1 = [];
+    if (ctx.spirit) for (let i = 0; i < wisp1.length; i++) {
+      const m = new THREE.Mesh(wispGeo1, new THREE.MeshBasicMaterial()); m.name = 'the cord\'s wisp (Spirit Vision)'; m.visible = false;
+      wispG1.add(m);
+      const h = ctx.spirit(m, { color: 0xff2233, fill: 0.6, rim: 1.2, flicker: 0.3, xray: 1 });   // (the play's red line's look: PLAY.md 4)
+      if (!h) { wispG1.remove(m); wispSp1.length = 0; break; }
+      wispSp1.push({ m, h });
+    }
     const wristMat1 = new THREE.MeshBasicMaterial({ map: ringTex1, color: 0xff3a30, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }); mats.push(wristMat1);
     const wristRing1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wristMat1); wristRing1.renderOrder = 10; owned.push(wristRing1.geometry);
     /* THE KNOT'S GLOW (the room's red, in Spirit Vision): the play's; the films lay a dull red glow on the packet's knot
@@ -8133,6 +8484,10 @@
         PROPS1.mkPhone.visible = false;
         return;
       }
+      /* (his phone put away from the landing on: hidden on every frame from here, so a seek past the climb finds it hidden as
+         play does (v6.4). 30 Nov, photographed: seeked straight to his knock, the phone was still in his raised hand, laid flat
+         on her door) */
+      PROPS1.mkPhone.visible = false;
       if (t < T.inn) {
         /* AT HER DOOR: the knock (his written take's rising window, where his hand is at the height of a door's knocking),
            his line to the door; at her door until the cut inside */
@@ -8153,6 +8508,9 @@
                knock's palm is laid facing his midline and his right hand's measured facing turns the curl the other way: so
                it is turned by the negative, and measured again) */
             curlFingers(P, 'R', -1.3 * kk); }
+          /* (R17, jointscan 30 Nov: outside the knock his take holds his right fingers bent BACKWARD 27 to 44 degrees: a gentle
+             curl laid on them) */
+          if (kk < 0.6) curlFingers(P, 'R', -0.45 * (1 - kk / 0.6));
           f1Gaze(P, t, [[T.land, [-2.8, 1.5, -2.1]], [T.gr1 - 0.3, () => f1Head(cast.grace, [-2.28, 1.5, -2.3], 1.5), 0.5], [T.ph2, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 0.7]], 0.8, 0.8, 0.0);
         }
         return;
@@ -8225,7 +8583,7 @@
       pose(P, 'Sit_to_Stand_Transition_M', 0.02 + 0.01 * Math.sin(t * 0.9), false);
       const k = f1Env(t, T.inn - 0.4, T.cloth + 1.5, 0.3, 0.6);
       if (k > 0.001) { const u = smo(c01((t - T.cloth + 0.3) / 1.4)), tz = lp(HER.table.z + 0.05, HER.table.z - 0.2, u);
-        for (const [sd, dx] of [['L', 0.3], ['R', -0.3]]) handTo(P, sd, [st.x + dx * (0.75 + 0.35 * u), CLOTH_Y + 0.03, tz], [0, -0.25, -1], [0, 1, 0], k, { out: 0.22, down: 0.25 }); }
+        for (const [sd, dx] of [['L', 0.3], ['R', -0.3]]) handTo(P, sd, [st.x + dx * (0.75 + 0.35 * u), CLOTH_Y + 0.03, tz], [0, -0.25, -1], [0, -1, 0], k, { out: 0.22, down: 0.25 }); }   // (palms down, smoothing it: R17, they were turned up)
     }
     /* GRACE: at her door when it opens, her phone in her hand, her eyes going past them down the stairs as she steps back;
        inside, standing just inside the door facing the room, her reflection facing the stairs; then to the sofa (the play's
@@ -8392,7 +8750,10 @@
        to him; they meet 0.75 m out from his cushion; she steps back and sits) */
     /* (measured, the second build: his palm reached 0.56 m out from his cushion leaning half a radian, hers 0.5 m from where
        she stood: so both bend further to it, he 0.75 rad, she 0.8, and they meet 0.72 m out from his cushion) */
-    const KEEPG1 = { rise: { x: 0.42, z: 0.15 }, stand: { x: 0.44, z: 0.55 }, meet: [0.45, 0.78, 1.15], head: 1.5 };
+    /* (stand: 27 Nov, clipscan and the limbs' check at the handoff: stepping to 0.55 her front foot and shins went 10 to 13 cm
+       into the coffee table's front (1,669 crossings) and her free hand through the lit candle2 (64); 0.12 m back she bends to
+       the meet at arm's length) */
+    const KEEPG1 = { rise: { x: 0.42, z: 0.15 }, stand: { x: 0.44, z: 0.43 }, meet: [0.45, 0.78, 1.15], head: 1.5 };
     /* THE SET-DOWN ON THE PLATE (seconds from T.place; the plate is ON_CLOTH.plate, PLAY's): his left palm comes beside the
        plate on his side of it, `off` m out from its middle along `dir` (a unit line from the plate toward his cushion that
        leaves the lit candle at the plate's far side 0.15 m off), `y` over the cloth (his hand's back clear of it), arriving
@@ -8459,8 +8820,8 @@
       else if (t < T.give) { const P = cast.grace; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1Palm(P, 'Left', _f1A);
         /* (under her palm, between her fingers: she holds it out palm down. Photographed 27 Nov: laid 1.5 cm over the palm's
            middle, it sat on the back of her hand) */
-        if (pm) f1Drop(g, pm.x, pm.y - 0.03, pm.z, 0.4); } }
-      else if (t < T.onPlate) { const P = cast.pho; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1PalmOn(P, 'Left', _f1A, 0.025);
+        if (pm) f1Drop(g, pm.x, pm.y - 0.045, pm.z, 0.4); } }   // (27 Nov, clipscan: at 0.03 under her palm her fingers stood in it, 1,023)
+      else if (t < T.onPlate) { const P = cast.pho; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1PalmOn(P, 'Left', _f1A, 0.038);   // (at 0.025 his fingers stood in it: clipscan, 295)
         /* (on his palm; then slid off his fingers onto the plate: from where his palm is to its place on the plate, eased) */
         const s = keepSlide1(t, T);
         if (pm) f1Drop(g, lp(pm.x, ON_CLOTH.plate.x, s), lp(pm.y, CLOTH_Y + 0.018, s), lp(pm.z, ON_CLOTH.plate.z, s), 0.2 + 0.4 * c01((t - T.give) / 1.0)); } }
@@ -8519,19 +8880,42 @@
       g.parent.getWorldQuaternion(_bwq2); g.quaternion.copy(_bwq2.invert().multiply(_bwq));
       return true;
     }
+    /* R17 (Chad, 30 Nov: "you dont always have to show the first person hands grabbing something, and can just show the
+       object floating as being picked up"; the coordinator's call for the holy-water bowl, PLAY's breaking the same): WHAT HE
+       HOLDS FLOATS, no hand drawn. The thing hangs in the hands' pass (its own scene, the lens's frame: 52 degrees at its
+       origin) where his hands held it, risen into the picture by k (0: under the frame, 1: in its place); the bowl at the
+       picture's foot (`drop` metres under the place it has as he looks down into it), its water seen from above (tilted
+       FLOAT1.tilt to the lens), at the one size every bowl is drawn at, S.plan.BOWL_S. The engine's `bowl` and `bottle`
+       poses read out of a real hand's range (jointscan, FILMS.md 4) and are not drawn */
+    const FLOAT1 = { bowl: { at: [0.043, -0.039, -0.487], tilt: 0.75 }, bottle: { at: [0.0, -0.13, -0.42], tilt: 0.12 },
+                     handCard: { at: [0.03, -0.07, -0.40], tilt: -0.35 }, handBottleR: { at: [0.02, -0.11, -0.42], tilt: 0.1 }, handPhone: { at: [0.03, -0.10, -0.40], tilt: -0.9 } };
+    /* (hung on the hands' root itself, its other children, his arms, hidden while a thing floats and shown again when none
+       does: the engine draws the hands' pass only while the root holds a visible mesh. 30 Nov, photographed: hung on the
+       pass's scene beside a hidden root, the bowl was never drawn) */
+    const ARMS1 = new Set();
+    /* (never taken for an arm: a light, or a child holding one of the films' things shown now. 30 Nov, photographed: the
+       play's carried bowl floated every frame through this helper with the hands' SCENE as its root (c_play.js flTick runs
+       under the films too), and this loop hid the scene's lights and the whole hands' root, the films' floating bowl in it:
+       the cord's bowl was gone from the picture) */
+    function f1Carries1(c) { const P = Object.values(PROPS1); let yes = false; c.traverse(q => { if (!yes && q !== c && q.visible && P.includes(q)) yes = true; }); return yes; }
+    function f1ArmsBack1(api) { for (const c of ARMS1) c.visible = true; ARMS1.clear(); if (api && api.handsRoot) api.handsRoot.visible = false; }
+    function f1Float1(api, g, A, k, drop, sc) {
+      const root = api && api.handsRoot; if (!g || !root || !A) return;
+      if (g.parent !== root) root.add(g);
+      root.visible = true; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0);
+      for (const c of root.children) if (c !== g && c.visible && !c.isLight && !Object.values(PROPS1).includes(c) && !f1Carries1(c)) { ARMS1.add(c); c.visible = false; }
+      g.visible = k > 0.001;
+      g.position.set(A.at[0], A.at[1] - drop - 0.35 * (1 - smo(c01(k))), A.at[2]);
+      g.rotation.set(A.tilt, 0, 0); if (sc) g.scale.setScalar(sc);
+    }
     function f1HandsHold(api, which, k, drop = 0) {
       if (!api) return;
-      /* (the hands' root lowered `drop` m in the lens's frame while the bowl is held, else where the engine keeps it: a film
-         from play draws the hands itself, and play's first frame sets the root again) */
-      if (api.handsRoot) api.handsRoot.position.set(0, which === "bowl" && k > 0.001 ? -drop : 0, 0);
+      if (F1.held && F1.held !== which) { const gp = PROPS1[holdOf1(F1.held).prop]; if (gp) gp.visible = false; F1.held = null; }
       if (k > 0.001 && which) {
-        if (F1.held !== which) { if (F1.held && api.kit && api.kit.hold) api.kit.hold(null, { hand: 'left' });
-          F1.held = which; const H = holdOf1(which); if (api.handsRoot) api.handsRoot.visible = true;
-          PROPS1[H.prop].scale.setScalar(H.s || 1);
-          if (api.kit && api.kit.hold) api.kit.hold(PROPS1[H.prop], { hand: 'left', pos: H.pos, rot: H.rot }); }
-        if (api.handPose) api.handPose(which, k, { p: 0 });
-        if (which === "bowl") bowlInHands1(PROPS1.handBowl);
-      } else if (F1.held) { if (api.kit && api.kit.hold) api.kit.hold(null, { hand: 'left' }); if (api.handPose) api.handPose(F1.held, 0); F1.held = null; if (api.handsRoot) api.handsRoot.visible = false; }
+        F1.held = which; const H = holdOf1(which), g = PROPS1[H.prop];
+        const sc = which === "bowl" ? ((S && S.plan && S.plan.BOWL_S) || H.s || 1) : (H.s || 1);
+        f1Float1(api, g, FLOAT1[which] || FLOAT1.bottle, k, drop, sc);
+      } else { if (F1.held) { const g = PROPS1[holdOf1(F1.held).prop]; if (g) g.visible = false; F1.held = null; } f1ArmsBack1(api); }
     }
     /* the water in his bowl: the candle's warm point on it, still; a ring for each drop of wax (from `wax`), and the cord's
        one ring (ringAt) */
@@ -8654,9 +9038,9 @@
         /* the bowl in his hands until he hands it to his teacher to pour (44 s); then nothing; then the bottle */
         /* (at the picture's foot below the packet and the people across the table, BOWLDROP1; his hands hidden in the two
            inserts that are not his eyes, from behind her shoulder and from above the plate) */
-        const notHim = t >= T.phone && t < T.c3 - 0.3;
+        const notHim = t >= T.phone && t < T.phone + 2.45;   // (the insert over her shoulder is not his eyes: the bowl he holds is not in it)
         if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb, T.snap + 0.55);
-          if (api && api.handsRoot) api.handsRoot.visible = !notHim; }
+          if (notHim && PROPS1.handBowl) PROPS1.handBowl.visible = false; }
         else if (t < T.take) f1HandsHold(api, null, 0);
         else f1HandsHold(api, 'bottle', smo(c01((t - T.take) / 0.7)));
         cordBottle1(t, T, api);
@@ -8681,7 +9065,9 @@
       /* both hands at the packet on the plate at his left, untying the red cord as he chants (to the snap); again to wrap it in
          white and bind it (32 to 44 s); his right hand to take the bowl from him (44 s), the bottle filled and corked on the
          cloth, then held out to him (47 s) */
-      const untie = f1Env(tau, 0, T.snap + 0.25, 0.2, 0.25), bind = f1Env(tau, T.wrap - 0.6, T.pour - 0.4, 0.6, 0.6), work = Math.min(1, untie + bind);
+      /* (R17: his hands are not shown untying: he chants with them at rest and the cord gives way by itself at the snap; a
+         hand without finger bones cannot pick at a knot) */
+      const untie = 0, bind = f1Env(tau, T.wrap - 0.6, T.pour - 0.4, 0.6, 0.6), work = Math.min(1, untie + bind);
       /* (his shoulders turned to his student, a third of a right angle, to take the bowl from him and to hold the bottle out to
          him, square to the cloth for the pour and the cork between: his look to him goes the rest) */
       const toHim = Math.max(f1Env(tau, T.pour - 0.9, T.pour + 1.0, 0.6, 0.6), f1Env(tau, T.give - 0.5, T.end + 9, 0.9, 0.5));
@@ -8773,43 +9159,66 @@
         const down = smo(c01((tau - T.phone - 2.75) / 0.45)); ph.rotation.set(Math.PI * down, F1.phoneRy, 0); ph.position.y = F1.phoneY + F1.phoneH * down; ph.visible = true;
         const lit = tau > T.phone - 0.05 && tau < T.phone + 2.8 ? 1 : 0; phoneLit1.q.position.set(ph.position.x, ph.position.y + 0.02, ph.position.z); phoneLit1.m.opacity = 0.55 * lit; phoneLit1.q.visible = lit > 0; }
     }
-    /* THE WISP: from the knot, a leap across the table that curls round under the bowl to his left wrist (where the hands'
+    /* THE WISP: from the knot, a leap across the table down to the bowl he holds at the picture's foot (where the hands'
        pass draws it: its end is a point of his own frame, carried into the world each frame), its tail fading behind it */
-    const _wA = new THREE.Vector3(), _wB = new THREE.Vector3(), _wC = new THREE.Vector3(), _wP = new THREE.Vector3();
-    /* (the wisp's end: his left wrist where the hands' pass DRAWS it (its own lens, 52 degrees at its origin: kit.handPalm,
-       the wrist a little under the palm), carried to the same place on the screen half a metre before the world's lens, and
-       kept above the picture's lower bar so it is seen to reach him. 27 Nov: a point of the lens's frame taken as the
-       world's, (-0.1, -0.24, -0.34), stood below a phone's picture, and his wrist under the bowl at the picture's foot is
-       below it too) */
+    const _wA = new THREE.Vector3(), _wB = new THREE.Vector3(), _wC = new THREE.Vector3(), _wR = new THREE.Vector3();
+    const _wQ = new THREE.Vector3(), _wD = new THREE.Vector3(), _wX = new THREE.Vector3(1, 0, 0);
+    /* a point of the wisp's curve (0 the knot, 1 its end), with its curl */
+    function wispAt1(s, tau, out) {
+      const a = 1 - s; out.copy(_wA).multiplyScalar(a * a).addScaledVector(_wC, 2 * a * s).addScaledVector(_wB, s * s);
+      const swirl = 0.03 * Math.sin(s * 9 + tau * 5); out.x += swirl * (1 - s); out.z += swirl * 0.6;
+      return out;
+    }
+    /* (the wisp's end, R17 (30 Nov): no hand of his is drawn, so it comes to the bowl floating at the picture's foot: the top
+       of its rim as the hands' pass draws it (its own lens, 52 degrees at its origin), lifted a little over the rim and carried
+       to the same place on the screen half a metre before the world's lens. Over the rim, not under it: the vision lays his
+       hands' pass over its spirits, so a head under the bowl's edge is hidden (and on a phone his teacher's resting hand is
+       at the bowl's left). Where no bowl is drawn, at the picture's foot above the lower bar. Before R17: his left wrist from
+       kit.handPalm; 27 Nov, a point of the lens's frame taken as the world's stood below a phone's picture) */
     function wispEnd1(out) {
-      const pm = kit && kit.handPalm ? kit.handPalm('left', _wP) : null, asp = camera.aspect, tv = Math.tan(26 * Math.PI / 180);
-      let nx = 0, ny = -0.9;
-      if (pm && pm.z < -0.05) { nx = pm.x / (-pm.z * tv * asp); ny = (pm.y - 0.05) / (-pm.z * tv); }
+      const asp = camera.aspect, tv = Math.tan(26 * Math.PI / 180), g = PROPS1.handBowl, R = BOWLRIM1;
+      let nx = 0.3, ny = -0.72;
+      if (g && g.visible && g.parent && R.r > 0) {
+        g.updateWorldMatrix(true, false); let top = -Infinity;
+        for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2;
+          _wR.set(R.c.x + R.r * Math.cos(a), R.c.y, R.c.z + R.r * Math.sin(a)).applyMatrix4(g.matrixWorld);
+          if (_wR.z > -0.05) continue;
+          const y = _wR.y / (-_wR.z * tv); if (y > top) { top = y; nx = _wR.x / (-_wR.z * tv * asp); ny = y + 0.035; } }
+      }
       nx = Math.max(-0.85, Math.min(0.85, nx)); ny = Math.max(-0.72, Math.min(0.5, ny));
       const D = 0.5, tw = Math.tan(camera.fov / 2 * Math.PI / 180);
       return out.set(nx * tw * asp * D, ny * tw * D, -D).applyMatrix4(camera.matrixWorld);
     }
+    /* (on the film's clock, as its sounds and the ring on the water are: it leaves the knot as the strand snaps (8.6), crosses
+       toward him with the whoosh and is at him as the glassy ring sounds (9.0, T.snap + 0.4), the ring spreading across the
+       water from 9.15; its head held there half a second, then gone by 10.1, inside Spirit Vision's three seconds. 30 Nov:
+       run on the slowed clock (cordTau1) it left the knot a second after the snap and reached him 1.8 s after its ring) */
+    const WISP1 = { dur: 0.35, hold: 0.5, fade: 0.6 };
     function cordWisp1(t, tau, T) {
-      const u0 = tau - (T.snap + 0.05), dur = 0.42;
-      const on = u0 > -0.01 && u0 < dur + 0.5;
+      const u0 = t - (T.snap + 0.05), dur = WISP1.dur, hold = WISP1.hold, fadeFor = WISP1.fade;
+      const on = u0 > -0.01 && u0 < dur + hold + fadeFor;   // (its head held at him a moment before it fades: R17, his wrist not drawn)
       wispG1.visible = on;
       if (on) {
         _wA.set(ON_CLOTH.plate.x, CLOTH_Y + 0.05, ON_CLOTH.plate.z);
-        camera.updateMatrixWorld(true); wispEnd1(_wB);   // his left wrist under the bowl, where the hands' pass draws it
+        camera.updateMatrixWorld(true); wispEnd1(_wB);   // over the rim of the bowl he holds, where the hands' pass draws it
         _wC.copy(_wA).lerp(_wB, 0.5); _wC.y += 0.16;
-        const head = c01(u0 / dur);
-        for (let i = 0; i < wisp1.length; i++) { const s = head - i * 0.035, sp = wisp1[i];
-          if (s < 0 || s > 1) { sp.visible = false; continue; }
-          const a = 1 - s, p = new THREE.Vector3().copy(_wA).multiplyScalar(a * a).addScaledVector(_wC, 2 * a * s).addScaledVector(_wB, s * s);
-          const swirl = 0.03 * Math.sin(s * 9 + tau * 5); p.x += swirl * (1 - s); p.z += swirl * 0.6;
-          sp.position.copy(p); const fade = (1 - i / wisp1.length) * (u0 > dur ? Math.max(0, 1 - (u0 - dur) / 0.5) : 1);
-          sp.material.opacity = 0.75 * fade; sp.scale.setScalar(0.05 * (1 - 0.5 * i / wisp1.length) * (0.6 + 0.4 * s)); sp.visible = true; }
+        const head = c01(u0 / dur), spirit = wispSp1.length > 0;
+        for (let i = 0; i < wisp1.length; i++) { const s = head - i * 0.035, sp = wisp1[i], b = spirit ? wispSp1[i] : null;
+          if (s < 0 || s > 1) { sp.visible = false; if (b) b.m.visible = false; continue; }
+          const p = wispAt1(s, tau, new THREE.Vector3());
+          const fade = (1 - i / wisp1.length) * (u0 > dur ? (i === 0 ? (u0 < dur + hold ? 1 : Math.max(0, 1 - (u0 - dur - hold) / fadeFor)) : Math.max(0, 1 - (u0 - dur) / 0.5)) : 1);
+          const sz = (1 - 0.5 * i / wisp1.length) * (0.6 + 0.4 * s);
+          /* (a spirit: each a thin glowing piece of the curve, from the one behind it to its own point and a little past, so
+             the chain is one ribbon of red light; 30 Nov, photographed on a phone: as round beads 2 cm across it read as a
+             string of red balls) */
+          if (b) { sp.visible = false; wispAt1(Math.max(0, s - 0.035), tau, _wQ); _wD.subVectors(p, _wQ); const L = _wD.length(), r = 0.0055 * sz;
+            b.m.position.addVectors(p, _wQ).multiplyScalar(0.5);
+            if (L > 1e-5) b.m.quaternion.setFromUnitVectors(_wX, _wD.multiplyScalar(1 / L));
+            b.m.scale.set(Math.max(r, 0.65 * L), r, r); b.h.set('uAlpha', fade); b.m.visible = fade > 0.003; }
+          else { sp.position.copy(p); sp.material.opacity = 0.75 * fade; sp.scale.setScalar(0.05 * sz); sp.visible = true; } }
       }
-      /* the ring round his wrist for an instant (drawn in the hands' pass, on his left arm) */
-      const api = F1.api, arm = api && api.prayerArm ? api.prayerArm() : null, d = tau - (T.snap + 0.05 + dur);
-      const k = d > -0.05 && d < 0.75 ? (d < 0.08 ? c01((d + 0.05) / 0.13) : 1 - c01((d - 0.08) / 0.67)) : 0;
-      if (arm && k > 0.001) { if (wristRing1.parent !== arm) arm.add(wristRing1); wristRing1.position.set(0.0, 0.0, 0.06); wristRing1.rotation.set(Math.PI / 2, 0, 0); wristRing1.scale.setScalar(0.075); wristMat1.opacity = 0.8 * k; }
-      else wristMat1.opacity = 0;
+      /* (the faint ring round his wrist is not drawn: R17, no wrist of his is: wristRing1 is kept, never shown) */
+      wristMat1.opacity = 0;
     }
     /* THE BOTTLE (on the cloth by his teacher's right knee): filled and corked there, held out to him, taken into his hands;
        THE BOWL back on the cloth once his teacher has it; THE SPOOL of white thread out for the binding, the packet's cloth
@@ -8913,12 +9322,17 @@
            shoulder, over the sofa's back (Marcus kneels before the sofa then, so its back is free; the first build stood this
            lens between her face and his, 0.4 m from his head and 0.5 m from hers) */
         { t: T.phone, name: 'phone', eye: () => [GRPHONE1.x - 0.12, GRPHONE1.y + 0.86, GRPHONE1.z - 0.56], at: () => [GRPHONE1.x + 0.02, GRPHONE1.y, GRPHONE1.z + 0.02], fp: 40, fd: 34, cut: true },
-        { t: T.wrap - 0.05, name: 'phone', eye: () => [GRPHONE1.x - 0.11, GRPHONE1.y + 0.82, GRPHONE1.z - 0.53], at: () => [GRPHONE1.x + 0.02, GRPHONE1.y, GRPHONE1.z + 0.02], fp: 38, fd: 32 },
+        { t: T.phone + 2.4, name: 'phone', eye: () => [GRPHONE1.x - 0.11, GRPHONE1.y + 0.82, GRPHONE1.z - 0.53], at: () => [GRPHONE1.x + 0.02, GRPHONE1.y, GRPHONE1.z + 0.02], fp: 38, fd: 32 },
+        /* (R17: cut back to his eyes on her before her hand comes to the phone: she turns it face down in the wider shot, and
+           his teacher's words to her (33.0) are said over her face, the camera on what they are about; the insert of his
+           teacher's hands binding the packet is not shown) */
+        { t: T.phone + 2.45, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40, cut: true,
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT from above: his teacher's hands binding the packet with the white thread, as he speaks to her */
         /* (from the side away from his teacher, his hands coming to it from beyond: the plate is within his reach now, and
            he bends over it) */
-        { t: T.wrap, name: 'wrap', eye: [pk[0] + 0.25, CLOTH_Y + 0.7, pk[2] - 0.3], at: pk, fp: 40, fd: 34, cut: true },
-        { t: T.c3 - 0.35, name: 'wrap', eye: [pk[0] + 0.24, CLOTH_Y + 0.66, pk[2] - 0.28], at: pk, fp: 40, fd: 34 },
+        { t: T.c3 - 0.35, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
         /* his eyes: his teacher's words to Marcus, Marcus's answer and her own small thank you, the two of them (Marcus standing
            behind the sofa at her shoulder: he rose while the insert was on); the camera on what the words are about (v21.30) */
         { t: T.c3 - 0.3, name: 'thanks', eye, at: () => { const g = graceFace(), m = mkHead(); return [lp(g[0], m[0], 0.4), lp(g[1], m[1], 0.45) - 0.06, lp(g[2], m[2], 0.4)]; }, fp: 46, fd: 40, cut: true,
@@ -8930,14 +9344,16 @@
         /* (the pour SEEN: a phone, whose picture is 24 degrees wide, looks at the bowl tilted over the bottle and the cork, his
            teacher's face 31 degrees off it; a desk holds both. 27 Nov: the look stayed on his face and a phone never saw the
            pour. Then up to his face as he holds the bottle out below it, GIVE1, and speaks) */
-        { t: T.pour, name: 'pour', eye, at: () => lp3(phoAt(0.1, -0.15), POURAT1, 0.5), atP: POURAT1, fp: 50, fd: 42, cut: true },
-        { t: T.give - 0.1, name: 'pour', eye, at: () => lp3(phoAt(0.1, -0.15), POURAT1, 0.5), atP: POURAT1, fp: 50, fd: 42 },
-        { t: T.give + 0.8, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
-        { t: T.wrist - 0.1, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
+        /* (R17: the pour is heard, his teacher's face and shoulders seen, his hands under the picture; a desk's wider picture
+           aimed a little to the side away from the pour so its hands stay out of it) */
+        { t: T.pour, name: 'pho', eye, at: () => { const p = phoAt(0.1, -0.15); return [p[0], p[1], p[2] + 0.14]; }, atP: () => phoAt(0.1, -0.15), fp: 50, fd: 42, cut: true },
+        { t: T.give - 0.1, name: 'pho', eye, at: () => { const p = phoAt(0.1, -0.15); return [p[0], p[1], p[2] + 0.14]; }, atP: () => phoAt(0.1, -0.15), fp: 50, fd: 42 },
+        { t: T.give + 0.8, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 },
+        { t: T.wrist - 0.1, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 },
         { t: T.wrist + 1.1, name: 'wrist', eye, at: [eye[0] - 0.25, eye[1] - 0.62, eye[2] - 0.32], fp: 50, fd: 42 },
         { t: T.wrist + 2.1, name: 'wrist', eye, at: [eye[0] - 0.25, eye[1] - 0.62, eye[2] - 0.32], fp: 50, fd: 42 },
-        { t: T.wrist + 3.3, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
-        { t: T.end, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 }
+        { t: T.wrist + 3.3, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 },
+        { t: T.end, name: 'pho', eye, at: () => phoAt(0.12, -0.04), fp: 50, fd: 42 }
       ];
     }
 
@@ -8990,11 +9406,10 @@
     PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } });
     function f1HandR(api, pose, prop, k) {
       if (!api) return;
-      if (k > 0.001 && pose) {
-        if (F1.heldR !== prop) { if (api.kit && api.kit.hold) api.kit.hold(prop ? PROPS1[prop] : null); F1.heldR = prop; }
-        if (api.handsRoot) api.handsRoot.visible = true;
-        if (api.handPose) api.handPose(pose, k, {});
-      } else if (F1.heldR !== undefined && F1.heldR !== null) { if (api.kit && api.kit.hold) api.kit.hold(null); F1.heldR = null; }
+      /* (R17: the card, the bottle and the phone float, no hand drawn: FLOAT1) */
+      if (F1.heldR && F1.heldR !== prop && PROPS1[F1.heldR]) PROPS1[F1.heldR].visible = false;
+      if (k > 0.001 && pose && prop) { F1.heldR = prop; f1Float1(api, PROPS1[prop], FLOAT1[prop] || FLOAT1.bottle, k, 0, 0); }
+      else { if (F1.heldR) { if (PROPS1[F1.heldR]) PROPS1[F1.heldR].visible = false; F1.heldR = null; } f1ArmsBack1(api); }
     }
     function homeHands1(t, T, api) {
       if (!api) return;
@@ -9004,7 +9419,7 @@
       if (card > 0.001) f1HandR(api, 'reach', 'handCard', card);
       else if (bottle > 0.001) f1HandR(api, 'place', t < T.setb ? 'handBottleR' : null, bottle);
       else if (phone > 0.001) f1HandR(api, 'place', t < T.charge ? 'handPhone' : null, phone);
-      else if (pray > 0.001) { f1HandR(api, null, null, 0); if (api.handsRoot) api.handsRoot.visible = true; if (api.handPose) api.handPose('pray', pray, {}); }
+      else if (pray > 0.001) { f1HandR(api, null, null, 0); }   // (R17: the palms meeting heard, his hands not drawn: the engine's clasp is not measured right)
       else { f1HandR(api, null, null, 0); if (api.handPose) api.handPose('pray', 0); if (api.handsRoot) api.handsRoot.visible = false; }
     }
     /* THE LIDS: two near-black bands from the top and the bottom of the picture closing to a sliver at its middle, and a faint
@@ -9110,7 +9525,8 @@
       state: () => ({ film: F1.film, shot: F1.shot, lit: F1.lit, vis: F1.vis, beds: F1.beds, held: F1.held || null }),
       shot: () => F1.shot,
       helpers: { track: f1Track, walk: f1Walk, speak: f1Speak, gaze: f1Gaze, head: f1Head, show: f1Show, vision: f1Vision, look: f1Look, lens: f1Lens,
-                 env: f1Env, carry: f1Carry, drop: f1Drop, climb: climbPose, phoRest: phoRest1, phoBag: phoBagOn1, bowlInHands: bowlInHands1 },
+                 env: f1Env, carry: f1Carry, drop: f1Drop, climb: climbPose, phoRest: phoRest1, phoBag: phoBagOn1, bowlInHands: bowlInHands1,
+                 float: f1Float1, floatAt: FLOAT1 },
       /* every person the films can show (a probe's: chapter 5's films probe reads `people()`) */
       people: () => ({ pho: cast.pho, grace: cast.grace, marcus: cast.marcus, phoStand, driver: driver1 })
     };
@@ -9283,29 +9699,10 @@
       if (src) { const m = src.clone(true); m.traverse(q => { if (q.isMesh) q.frustumCulled = false; }); m.rotation.x = Math.PI / 2; m.position.z = -0.006; g.add(m); }
       return g;
     }
-    const F2HELD = () => (S && S.plan && S.plan.PHONEHELD) || { pos: [-0.045, 0.06, -0.035], rot: [0.35, 0.25, 0] };
-    /* HIS PHONE HELD UP TO CALL (the endings' own hold: the play's at the decision, the hand at rest, shows the phone's back
-       to the lens, its screen turned down: measured, its screen's normal (0.31, -0.77, 0.56) in the lens's frame; said in
-       ENDINGS.md). The library's `place` grip at 0.4 turns the same hold's screen up to his eyes, low before him, the table
-       or the floor beyond it (photographed, build 2: "3:03" and his teacher's name read on a phone); `face` can turn the
-       screen to the lens whatever the arm (f2PhoneFace), unused by default. `F2TUNE` is a probe's handle on these numbers
-       (tools/probes/e5c1ends.mjs TUNE: many tries photographed from one boot) */
-    const F2TUNE = { phone: { arm: [0, 0, 0], tilt: 0.42, roll: 0.12, pose: 'place', k: 0.4, face: 0, pos: null }, chairY: 0, tieArm: [0, 0, 0], cam: null };
-    const F2CALL = () => F2TUNE.phone;
-    /* the phone in his right hand turned so its screen faces his eyes, whatever the arm's own turn: its turn in the world of
-       the hands' pass laid from the lens's (the screen's normal toward the lens, tilted up by `tilt`, rolled by `roll`),
-       so his hand carries it and its face is always his (a person holds a phone so that its screen faces him). `k` eases
-       from the play's hold (its turn as kit.hold laid it) to this */
-    const _phQ = new THREE.Quaternion(), _phQ2 = new THREE.Quaternion(), _phE = new THREE.Euler(), _phQ0 = new THREE.Quaternion();
-    function f2PhoneFace(k) {
-      const A = F2.api, g = F2M.phone; if (!A || !A.armR || !A.vmCam || !g || g.parent !== A.armR) return;
-      const H = F2HELD(), C = F2CALL();
-      _phQ0.setFromEuler(_phE.set(H.rot[0], H.rot[1], H.rot[2]));
-      A.vmCam.updateMatrixWorld(); A.armR.updateWorldMatrix(true, false);
-      A.vmCam.getWorldQuaternion(_phQ); _phQ.multiply(_phQ2.setFromEuler(_phE.set(-C.tilt, 0, C.roll)));   // (the screen is the group's +z, the lens's own +z toward the eye: tilted up by `tilt`)
-      A.armR.getWorldQuaternion(_phQ2); _phQ.premultiply(_phQ2.invert());
-      g.quaternion.copy(_phQ0).slerp(_phQ, c01(k));
-    }
+    /* (R17: his phone at a call FLOATS before him with no hand, f2PhoneIn; the held phone of the first builds, turned in his
+       hand by f2PhoneFace from the play's hold, is gone with the hand. `F2TUNE` is a probe's handle on the films' numbers,
+       tools/probes/e5c1ends.mjs TUNE) */
+    const F2TUNE = { chairY: 0, tieArm: [0, 0, 0], cam: null };
     /* the phone on the floor of the circle in front of him, on the speaker: the same phone face up, its call lit */
     const f2FloorPhone = new THREE.Group(); f2FloorPhone.name = 'his phone on the floor (the barrier)'; f2FloorPhone.visible = false; hisSideG.add(f2FloorPhone);
     {
@@ -9630,15 +10027,18 @@
     }
     function f2WristShow(band, mark, thread, flash) {
       if (!f2WristDress()) return;
-      /* (in Spirit Vision the band is its spirit twin's, red: the hands' pass would draw it grey) */
-      const sp = !!F2.vis && (band > 0.001 || flash > 0.001);
-      F2W.band.visible = band > 0.001 && !sp; F2W.band.material.opacity = 0.9 * band; F2W.band2.visible = (band > 0.001 || flash > 0.001) && !sp;
+      /* (in Spirit Vision the band is its spirit twin's, red: the hands' pass would draw it grey; read from the sight's own
+         radius this frame, not from the vision being held: held at nothing for a third of a second after it shuts, the band
+         stood as its twin over a world no longer in the vision, all but unseen, h20's desk at D 11.4 s) */
+      const sp = (F2.visR || 0) > 0.05 && (band > 0.001 || flash > 0.001);
+      F2W.band.visible = band > 0.001 && !sp; F2W.band.material.opacity = 0.9 * band; F2W.band2.visible = band > 0.001 && !sp;
       f2BandSpirit(sp, Math.max(band, flash), flash > band);
       /* (the burn's flash a soft warm light that opens out from the wrist as it fades, about the ring's own middle: drawn
          white at 0.9 it stood as a solid white bangle, photographed; the haze ring opened out for it stood as a hard white
-         disc, photographed: so the ring only warms, and the light is a soft round glow of its own, 7 cm across at its height
-         and 19 cm as it fades) */
-      F2W.band2.material.opacity = 0.35 * band + 0.3 * flash; F2W.band2.material.color.setHex(flash > band ? 0xfff0d6 : 0xff5040);
+         disc, photographed: so the light is a soft round glow of its own, 7 cm across at its height and 19 cm as it fades) */
+      /* (the haze ring is the band's alone: warmed for the flash it still stood as a pale hard-edged ring round the soft light,
+         run t16's phone at D 91.2 s; the flash is the round light's) */
+      F2W.band2.material.opacity = 0.35 * band; F2W.band2.material.color.setHex(0xff5040);
       { const f = F2W.band2.userData.fit;
         if (!f.mid) { f.mid = new THREE.Vector3(); for (const q of f.pts) f.mid.add(q); f.mid.multiplyScalar(1 / f.pts.length); }
         F2W.band2.scale.setScalar(1); F2W.band2.position.set(0, 0, 0);
@@ -9708,39 +10108,50 @@
       if (!show) return;
       if (A.handPose) A.handPose(pose || null, pose ? c01(k) : 0, o || {});
     }
-    /* THE STRIP OF PILLS IN HIS HAND (ending C): held by its top end between his thumb and the side of his first finger, the
-       rest hanging below his fist with its tablets turned to his eye, its foot swung a little to the left, clear of his
-       forearm. Held at the palm it lay under his hand, never seen (run 7); stood up out of the pinch it went up behind the
-       back of his hand, a piece of one tablet under the fist (run 9, d7's desktop at 5.3 s, run p11's phone at 5.1 and 5.4
-       s): from his eye the back of his hand covers everything above the pinch, so it can only be seen hanging below it.
-       Laid EVERY frame from the hand as this frame's pose draws it (the thumb's tip, the first finger's middle joint), on the
-       right arm so the arm's sway carries it */
-    const F2PB = { R: null, th: null, ix: null };
-    const _f2pq = new THREE.Vector3(), _f2pk = new THREE.Vector3(), _f2pu = new THREE.Vector3(), _f2pn = new THREE.Vector3(),
-      _f2py = new THREE.Vector3(), _f2pz = new THREE.Vector3(), _f2pc = new THREE.Vector3(), _f2pr = new THREE.Vector3(), _f2pm = new THREE.Matrix4(), _f2pM = new THREE.Matrix4();
-    function f2PillsIn(on) {
-      const A = F2.api, R = A && A.armR;
-      if (!on || !R || !A.vmCam || !F2M.pills) { f2Pills.visible = false; return; }
-      if (F2PB.R !== R) { F2PB.R = R; F2PB.th = R.getObjectByName('thumb03R'); F2PB.ix = R.getObjectByName('f_index02R'); }
-      if (!F2PB.th || !F2PB.ix) { f2Pills.visible = false; return; }
-      if (f2Pills.parent !== R) R.add(f2Pills);
-      R.updateWorldMatrix(true, true); A.vmCam.updateMatrixWorld();
-      F2PB.th.getWorldPosition(_f2pq); F2PB.ix.getWorldPosition(_f2pk); _f2pq.add(_f2pk).multiplyScalar(0.5);
-      _f2pn.setFromMatrixPosition(A.vmCam.matrixWorld).sub(_f2pq).normalize();
-      _f2pu.setFromMatrixColumn(A.vmCam.matrixWorld, 1).normalize(); _f2pu.addScaledVector(_f2pn, -_f2pu.dot(_f2pn)).normalize();
-      _f2pr.crossVectors(_f2pu, _f2pn).normalize();
-      /* (its length down from the pinch, its foot 0.2 rad to his left; its tablets to his eye) */
-      _f2pu.multiplyScalar(-Math.cos(0.2)).addScaledVector(_f2pr, -Math.sin(0.2)).normalize();
-      _f2py.copy(_f2pn).addScaledVector(_f2pu, -_f2pn.dot(_f2pu)).normalize(); _f2pz.crossVectors(_f2pu, _f2py).normalize();
-      /* (the strip's own frame: its length on x, 0.10 m; its tablets on +y; its width on z, 0.043 m; its top 1.5 cm into the
-         pinch, a centimetre nearer his eye than the pinch's middle so the thumb lies over its top) */
-      _f2pc.copy(_f2pq).addScaledVector(_f2pu, 0.05 - 0.015).addScaledVector(_f2py, 0.01);
-      _f2pm.makeBasis(_f2pu, _f2py, _f2pz).setPosition(_f2pc);
-      _f2pM.copy(R.matrixWorld).invert().multiply(_f2pm).decompose(f2Pills.position, f2Pills.quaternion, f2Pills.scale);
-      f2Pills.visible = true;
-    }
     /* the left hand placed as the right one's mirror (the library's poses lay most things in the right; a left hand on a door's
        frame or held out to his teacher is the right one's pose turned over), the right one hidden */
+    /* R17 (Chad, 30 Nov 2026: "you dont always have to show the first person hands grabbing something, and can just show the
+       object floating as being picked up. There is way too many bad twisted mangled hands in this episode"): A THING HE HOLDS,
+       DRAWN WITH NO HAND. It hangs on the hands' own root (so the hands' pass is drawn for it: the engine skips that pass when
+       the root has nothing visible in it), his arms hidden while it floats, placed by shares of the picture at its own depth
+       (`fx`, `fy` of the half-width and half-height at `z` metres, as the library places a hand) and turned by `rot`; `k`
+       brings it up from under the picture's foot as it is picked up, and takes it back down as it is put away. One thing at a
+       time; `f2Float(null)` lets go and gives his arms back. ENDINGS.md 8 is every hand of these films and its verdict */
+    const F2FL = { obj: null, hid: false };
+    function f2Float(obj, k, at) {
+      const A = F2.api; if (!A || !A.handsRoot || !A.vmCam) return;
+      const L = A.buildPrayerArm ? A.buildPrayerArm() : null;
+      if (F2FL.obj && F2FL.obj !== obj) { F2FL.obj.visible = false; F2FL.obj = null; }
+      if (!obj || !(k > 0.001)) {
+        if (F2FL.obj) F2FL.obj.visible = false;
+        if (F2FL.hid) { F2FL.hid = false; if (A.armR) A.armR.visible = true; }
+        return;
+      }
+      if (F2.held && obj === F2M.phone) f2Hold(null);
+      if (obj.parent !== A.handsRoot) A.handsRoot.add(obj);
+      F2FL.obj = obj; obj.visible = true; obj.scale.setScalar(1);
+      A.handsRoot.visible = true; if (A.armR) A.armR.visible = false; if (L) L.visible = false; F2FL.hid = true;
+      const hh = at.z * Math.tan(A.vmCam.fov * Math.PI / 360), hw = hh * A.vmCam.aspect, kk = f2smo(c01(k));
+      obj.position.set(at.fx * hw, at.fy * hh - (1 - kk) * 1.4 * hh, -at.z);
+      obj.rotation.set(at.rot[0], at.rot[1], at.rot[2]);
+    }
+    /* HIS WRIST AT THE PICTURE'S FOOT (R17, a TURN: his left wrist is the moment where the band of red light binds it and burns
+       off, and where the white thread is tied round it; the hand beyond it is not): with the library's place laid and the left
+       arm mirrored, the arm is let down until the band's middle stands at `y0` of the picture's half-height (its fingers, which
+       hang below the wrist in that pose, go under the letterbox), never lifted */
+    const _f2wl = new THREE.Vector3(), _f2wl2 = new THREE.Vector3();
+    function f2WristLow(y0) {
+      const A = F2.api; if (!A || !A.armR || !A.vmCam || !F2W.band2 || !A.buildPrayerArm) return;
+      const f = F2W.band2.userData.fit; if (!f) return;
+      if (!f.mid) { f.mid = new THREE.Vector3(); for (const q of f.pts) f.mid.add(q); f.mid.multiplyScalar(1 / f.pts.length); }
+      const L = A.buildPrayerArm(); if (!L) return;
+      L.updateWorldMatrix(true, true); F2W.band2.parent.updateWorldMatrix(true, false);
+      _f2wl.copy(f.mid); F2W.band2.parent.localToWorld(_f2wl);
+      A.vmCam.updateMatrixWorld(); _f2wl2.copy(_f2wl).applyMatrix4(A.vmCam.matrixWorldInverse);
+      const z = Math.max(0.08, -_f2wl2.z); _f2wl2.copy(_f2wl).project(A.vmCam);
+      const dy = Math.min(0, (y0 - _f2wl2.y) * z * Math.tan(A.vmCam.fov * Math.PI / 360));
+      if (dy < 0) { A.armR.position.y += dy; f2MirrorLeft(true); }
+    }
     function f2MirrorLeft(on) {
       const A = F2.api; if (!A || !A.armR) return;
       const L = A.buildPrayerArm ? A.buildPrayerArm() : null; if (!L) return;
@@ -10031,56 +10442,6 @@
     const f2TapMat = B({ color: 0xc8d8e8, transparent: true, opacity: 0.5, depthWrite: false });
     const f2Tap = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.006, 0.27, 8, 1, true), f2TapMat); owned.push(f2Tap.geometry);
     f2Tap.name = 'the water from his tap (ending C)'; f2Tap.position.set(F2HX + 0.95, 1.2 - 0.135 - 0.01, LIV.z0 + 0.31 - 0.06); f2Tap.visible = false; hisSideG.add(f2Tap);
-    /* HIS HAND UNDER THE WATER. The hand is the hands' pass's (the library's reach, placed by shares of the screen), the water
-       the world's: laid from the shot alone, the water met the sink 5 % of a phone's picture above his hand and, on a
-       desktop, above it and a fifth of the screen to its right (run 9's phone at 7.2 s, d7's desktop at 6.6 s). So the shot
-       is turned, for this screen's shape, until the water stands over his knuckles and meets the sink just under their line
-       on the screen (the reach laid whole, read and left for the frame to lay its own, as the tie's wrist is): lifted a few
-       degrees, so his hand is between the spout and where the water lands, and turned about the upright so the water's line
-       crosses his knuckles. The water runs whole to the sink; his hand, drawn over the world, covers it from his knuckles
-       down while it is under it, and as it leaves the water is seen on down to the sink */
-    const F2TAP = { g: null }, F2TAPX = F2HX + 0.95, F2TAPZ = LIV.z0 + 0.31 - 0.06, F2TAPTOP = 1.19, F2TAPSINK = 0.92;
-    const _f2tc = new THREE.PerspectiveCamera(50, 1, 0.08, 160), _f2tv = new THREE.Vector3(), _f2tw = new THREE.Vector3();
-    const f2DirOf = (e, a) => { const dx = a[0] - e[0], dy = a[1] - e[1], dz = a[2] - e[2]; return { yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), L: Math.hypot(dx, dy, dz) }; };
-    const f2AimOf = (e, yaw, pitch, L) => { const c = Math.cos(pitch); return [e[0] + L * c * Math.sin(yaw), e[1] + L * Math.sin(pitch), e[2] + L * c * Math.cos(yaw)]; };
-    function f2TapGeo(e, a0) {
-      const A = F2.api, asp = camera.aspect, fov = f2Narrow() ? 58 : 50;
-      if (F2TAP.g && Math.abs(F2TAP.g.asp - asp) < 1e-4 && F2TAP.g.fov === fov) return F2TAP.g;
-      if (!A || !A.armR || !A.vmCam || !A.handPose) return null;
-      f2Hands(true, 'reach', 1);
-      const R = A.armR; R.updateWorldMatrix(true, true);
-      const k1 = R.getObjectByName('f_index01R'), k2 = R.getObjectByName('f_middle01R'); if (!k1 || !k2) return null;
-      k1.getWorldPosition(_f2tv); k2.getWorldPosition(_f2tw); _f2tv.add(_f2tw).multiplyScalar(0.5);
-      A.vmCam.updateMatrixWorld(); _f2tv.project(A.vmCam);
-      const kx = _f2tv.x, ky = _f2tv.y, land = ky - 0.10;
-      _f2tc.fov = fov; _f2tc.aspect = asp; _f2tc.updateProjectionMatrix();
-      const D0 = f2DirOf(e, a0);
-      const at = (d, p, y) => { const a = f2AimOf(e, D0.yaw + d, D0.pitch + p, D0.L);
-        _f2tc.position.set(e[0], e[1], e[2]); _f2tc.lookAt(a[0], a[1], a[2]); _f2tc.updateMatrixWorld();
-        return _f2tv.set(F2TAPX, y, F2TAPZ).project(_f2tc); };
-      const sec = (f, x) => { let x0 = x - 0.02, x1 = x + 0.02, f0 = f(x0), f1 = f(x1);
-        for (let j = 0; j < 10 && Math.abs(f1 - f0) > 1e-9; j++) { const x2 = x1 - f1 * (x1 - x0) / (f1 - f0); x0 = x1; f0 = f1; x1 = x2; f1 = f(x1); }
-        return Math.max(-0.5, Math.min(0.5, x1)); };
-      let d = 0, p = 0, ys = F2TAPTOP;
-      for (let it = 0; it < 4; it++) {
-        /* (lifted until the water meets the sink a tenth of the half-screen under his knuckles' line) */
-        p = sec((q) => at(d, q, F2TAPSINK).y - land, p);
-        /* (the height on the water's line seen at his knuckles' line; turned until that point stands over them) */
-        let lo = F2TAPSINK, hi = F2TAPTOP;
-        if (at(d, p, hi).y <= ky) ys = hi;
-        else { for (let j = 0; j < 24; j++) { const m = (lo + hi) / 2; if (at(d, p, m).y > ky) hi = m; else lo = m; } ys = (lo + hi) / 2; }
-        d = sec((q) => at(q, p, ys).x - kx, d);
-      }
-      const top = at(d, p, F2TAPTOP), lnd = at(d, p, F2TAPSINK);
-      F2TAP.g = { asp, fov, d, p, kx, ky, ys, top: [top.x, top.y], land: [lnd.x, lnd.y] };
-      return F2TAP.g;
-    }
-    /* a tap shot's aim (a0 from its eye e) turned and lifted by what was solved at the first tap shot's eye and aim (e1, a1) */
-    function f2TapAim(e, a0, e1, a1) {
-      const g = f2TapGeo(e1, a1); if (!g) return a0;
-      const D = f2DirOf(e, a0);
-      return f2AimOf(e, D.yaw + g.d, D.pitch + g.p, D.L);
-    }
     /* ending C: the cushion held over his eyes, close before the lens in the hands' own pass (so a wall never cuts it), its
        lower edge leaving a sliver of the room. ON THE HANDS' OWN ROOT, which is drawn while it is held (his arms hidden):
        the engine draws the hands' pass only when that root has something visible in it (OPT.vmSkip), so laid beside the
@@ -10091,9 +10452,9 @@
       f2Cushion.visible = k > 0.001;
       if (!f2Cushion.visible) return;
       /* (it comes up from under the lens and settles over his eyes, slipping down off them as his sight opens) */
-      /* (its lower edge 4.5 cm under the lens's middle at 17 cm, the picture's lowest fifth left to the room: at 3.5 cm over it
-         the cushion filled the whole picture for nearly four seconds, a blank grey, photographed) */
-      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.09, -0.17);
+      /* (drawn at last, at 9 cm up its lower edge stood at 79 % of a phone's picture, in the vignette's dark: no room under it,
+         run v19's phone at 14.2 s; 1.5 cm higher it stands at about 64 %, the room's sliver under it) */
+      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.105, -0.17);
       f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.05 * Math.sin(t * 0.7));
       f2Cushion.scale.setScalar(0.62);
     }
@@ -10103,25 +10464,28 @@
       const A = F2.api; if (!A) return;
       /* (his phone before him on the speaker through his teacher's two lines; then down out of the frame as he goes to his
          bag, the call still open: it is on the floor before him once he sits) */
-      if (t < Bm.walk0 + 0.6) { f2PhoneIn(1, 1); if (A.armR) A.armR.position.y -= 0.34 * f2smo(f2win(t, Bm.walk0 - 0.2, Bm.walk0 + 0.6)); return; }
+      f2Float(null);
+      if (t < Bm.walk0 + 0.6) { f2PhoneIn(1 - f2smo(f2win(t, Bm.walk0 - 0.2, Bm.walk0 + 0.6)), 1); return; }
       if (t < Bm.bag + 0.3) { f2Hold(null); f2Hands(false); return; }
-      /* at the bag: his right hand reaches into it, and comes back with the spool */
+      /* at the bag (R17, FLOAT: no hand into it; the spool comes up out of it into his sight and goes down with him) */
       if (t < Bm.spool + 1.2) {
-        const into = f2smo(f2win(t, Bm.bag + 0.3, Bm.bag + 0.9)) * (1 - f2smo(f2win(t, Bm.zip + 0.6, Bm.zip + 1.0))) + f2smo(f2win(t, Bm.spool - 0.25, Bm.spool + 0.1)) * (1 - f2smo(f2win(t, Bm.spool + 0.7, Bm.spool + 1.2)));
-        f2Hold(t >= Bm.spool - 0.3 ? f2SpoolHand : null, { pos: [0.01, -0.07, -0.15], rot: [0.2, 0.4, 0.2] });
-        f2Hands(into > 0.01, 'reach', into); f2MirrorLeft(false); return;
+        const ks = f2smo(f2win(t, Bm.spool - 0.3, Bm.spool + 0.2)) * (1 - f2smo(f2win(t, Bm.spool + 0.7, Bm.spool + 1.2)));
+        f2Hold(null); f2Hands(false); f2MirrorLeft(false);
+        f2Float(f2SpoolHand, ks, { fx: 0.2, fy: -0.3, z: 0.3, rot: [0.35, 0.5, 0.15] });
+        return;
       }
       if (t < Bm.circle - 1e-3) { f2Hands(false); return; }
       /* CLOSE THE CIRCLE: the spool in his right hand while the thread goes round to his right, in his left as it comes round
          from behind him (passed behind his back), each hand reaching low where the thread is laid (the library's reach) */
       if (t < Bm.after) {
         const u = F2.cirDone ? 1 : F2.cirShow, right = u < 0.3, left = u > 0.68 && u < 1;
+        /* (R17, FLOAT: the spool low at his right as the thread goes round to his right, at his left as it comes round from
+           behind him; no hand) */
+        f2Hold(null); f2Hands(false); f2MirrorLeft(false);
         if (right || left) {
           const k = right ? f2smo(c01(u / 0.05)) * (1 - f2smo(c01((u - 0.24) / 0.06))) : f2smo(c01((u - 0.68) / 0.06)) * (1 - f2smo(c01((u - 0.96) / 0.04)));
-          f2Hold(f2SpoolHand, left ? { hand: 'left', pos: [-0.01, -0.07, -0.15], rot: [0.2, -0.4, -0.2] } : { pos: [0.01, -0.07, -0.15], rot: [0.2, 0.4, 0.2] });
-          f2Hands(k > 0.01, 'reach', k * 0.92, { p: 0 });
-          if (k > 0.01) f2MirrorLeft(left);
-        } else { f2Hold(null); f2Hands(false); f2MirrorLeft(false); }
+          f2Float(f2SpoolHand, k, { fx: right ? 0.42 : -0.42, fy: -0.6, z: 0.3, rot: [0.35, right ? 0.5 : -0.5, 0] });
+        }
         return;
       }
       /* D: once his sight has gone, he lifts his left hand: the band still round its wrist; the gold burns it off */
@@ -10133,7 +10497,7 @@
            turned, the forearm crossed the picture and the wrist, the band and its burning stood off its edge, photographed) */
         f2Hold(null); f2Hands(up > 0.01, 'place', up, { p: 0 });
         if (up > 0.01 && A.armR) { A.armR.position.y += 0.03 * up; A.armR.position.z += 0.02 * up; }
-        if (up > 0.01) f2MirrorLeft(true); else f2MirrorLeft(false);
+        if (up > 0.01) { f2MirrorLeft(true); f2WristLow(-0.7); } else f2MirrorLeft(false);
         return;
       }
       f2Hold(null); f2MirrorLeft(false); f2Hands(false);
@@ -10213,10 +10577,9 @@
            fist, photographed) */
         K.push({ t: E.drawer + 0.5, e: dr, a: [kn.x, 0.92, LIV.z0 + 0.4], fp: 60, fd: 52, n: 'C:drawer', stop: true });
         K.push({ t: E.tap - 0.1, e: [dr[0] + 0.05, dr[1], dr[2]], a: [kn.x + 0.1, 0.95, LIV.z0 + 0.3], fp: 60, fd: 52, n: 'C:pills', stop: true });
-        /* (turned for this screen's shape so the water stands over his knuckles: f2TapGeo) */
-        const aT = [F2P.tap.x, 0.95, F2P.tap.z], eT2 = [tp[0] - 0.05, tp[1], tp[2] + 0.05], aT2 = [F2P.tap.x, 0.93, F2P.tap.z];
-        K.push({ t: E.tap + 0.9, e: tp, a: () => f2TapAim(tp, aT, tp, aT), fp: 58, fd: 50, n: 'C:tap', stop: true });
-        K.push({ t: E.sofa0, e: eT2, a: () => f2TapAim(eT2, aT2, tp, aT), fp: 58, fd: 50, n: 'C:tap2', stop: true });
+        /* (R17: no hand under the water, so the shot looks into the sink at the water running, as first built) */
+        K.push({ t: E.tap + 0.9, e: tp, a: [F2P.tap.x, 0.95, F2P.tap.z], fp: 58, fd: 50, n: 'C:tap', stop: true });
+        K.push({ t: E.sofa0, e: [tp[0] - 0.05, tp[1], tp[2] + 0.05], a: [F2P.tap.x, 0.93, F2P.tap.z], fp: 58, fd: 50, n: 'C:tap2', stop: true });
         /* (at his sofa 0.4 s sooner, so he sits over 0.9 s and lies back over 0.9: in 0.7 s and then 0.7 the eye fell at 1.5 m a
            second, measured as a move) */
         /* (along the counter first, behind his teacher's chair: straight from the tap his way crossed the chair's back corner,
@@ -10340,7 +10703,7 @@
         if (F2.vis && kit && kit.vision) kit.vision(null); F2.vis = false;
         if (kit && kit.captions) kit.captions(null);
         f2Hold(null); f2MirrorLeft(false);
-        f2PillsIn(false); if (f2Pills.parent) f2Pills.parent.remove(f2Pills);
+        f2Float(null); for (const g of [F2M.phone, f2Pills, f2SpoolHand]) if (g) g.visible = false;
         if (F2.api && F2.api.handsRoot) { F2.api.handsRoot.visible = true; F2.api.handsRoot.position.set(0, 0, 0); }
         if (F2.api && F2.api.handPose) F2.api.handPose(null, 0);
         f2Beds(null);
@@ -10399,7 +10762,7 @@
       tune: F2TUNE,
       tie: () => { const c = f2TieCam(); return { geo: Object.assign({}, f2TieGeo()), aim: c.aim.slice(), W: c.W.slice(), wrist: F2W.fit }; },
       /* (C's tap: the turn solved for this screen and where the water ends; the strip's lean as last laid) */
-      tap: () => ({ geo: F2TAP.g ? Object.assign({}, F2TAP.g) : null, pills: f2Pills.visible ? f2Pills.getWorldPosition(new THREE.Vector3()).toArray().map(v => +v.toFixed(3)) : null }),
+      held: () => ({ floating: F2FL.obj ? F2FL.obj.name : null, armsHidden: F2FL.hid }),
       /* (a probe's handle on the hands' own scene, where his arms and what he holds are drawn: clipscan's measure is run on it
          for the held things against his hands) */
       vm: () => (F2.api && F2.api.handsRoot ? F2.api.handsRoot.parent : null),
@@ -10461,16 +10824,13 @@
       if (near && visOpen) f2ThreadsAt(t, t, { near: true, t0: k === 'B' ? E.forced - 1.0 : E.forced - 1.0, hold: true });
       else if (k !== 'D') for (const T of F2THREADS) T.m.visible = false;
       /* B: the phone face down on his table from when he lays it there until he takes it again */
-      /* (taken from the table as his hand closes on it: one phone, never two) */
+      /* (taken from the table as it rises into his sight: one phone, never two) */
       f2TablePhone.visible = k === 'B' && t >= E.flat && t < E.reach + 0.22;
       /* C: the tap's water */
       /* (running while its sound runs: u51tap at E.tap + 0.2 opens at 0.3 s and is shut at 2.3 s, measured) */
       f2Tap.visible = k === 'C' && t >= E.tap + 0.45 && t < E.tap + 2.45;
-      if (f2Tap.visible) {
-        /* (whole from the spout to the sink, its top held at the spout as it shimmers: his hand covers it from his knuckles
-           down while it is under it, f2TapGeo) */
-        const L = (F2TAPTOP - F2TAPSINK) * (1 + 0.03 * Math.sin(t * 40));
-        f2Tap.scale.y = L / 0.27; f2Tap.position.y = F2TAPTOP - L / 2;
+      /* (whole from the spout to the sink, its top held at the spout as it shimmers) */
+      if (f2Tap.visible) { const L = 0.27 * (1 + 0.03 * Math.sin(t * 40)); f2Tap.scale.y = L / 0.27; f2Tap.position.y = 1.19 - L / 2;
         f2TapMat.opacity = 0.5 + 0.1 * Math.sin(t * 23); }
       /* D: his balcony's door, the threads streaming in from the dark, the one that turns and lunges, the band */
       if (k === 'D') {
@@ -10479,41 +10839,38 @@
         f2WristShow(t >= E.wrap ? 1 : 0, 0, 0, 0);
       }
     }
-    /* his phone in his right hand: kit.hold once (the play's numbers), the arm raised toward the frame's foot by k
-       (F2TUNE.phone.arm), the screen turned to him by k, lowered before him by `low` (on the speaker) */
+    /* HIS PHONE AT A CALL (R17: FLOAT): before him with its screen to his eyes, no hand drawn; `k` brings it up into his sight
+       and takes it away, `low` lets it down a little as he talks on the speaker */
     function f2PhoneIn(k, low = 0) {
-      f2Hold(F2M.phone, { pos: F2HELD().pos, rot: F2HELD().rot });
-      const A = F2.api, C = F2CALL(), kk = c01(k);
-      /* (his hand closed round it in the library's grip as it comes up: C.pose at C.k) */
-      f2Hands(true, C.pose && kk > 0.01 ? C.pose : null, (C.k || 0) * kk); f2MirrorLeft(false);
-      if (A && A.armR) { A.armR.position.x += C.arm[0] * kk; A.armR.position.y += C.arm[1] * kk - 0.07 * c01(low); A.armR.position.z += C.arm[2] * kk; }
-      const g = F2M.phone; if (g && C.pos) { const H = F2HELD().pos; g.position.set(lp(H[0], C.pos[0], kk), lp(H[1], C.pos[1], kk), lp(H[2], C.pos[2], kk)); }
-      f2PhoneFace(kk * (C.face || 0));
+      f2MirrorLeft(false);
+      f2Float(F2M.phone, k, { fx: 0.16, fy: -0.26 - 0.22 * c01(low), z: 0.34, rot: [-0.32, -0.08, 0.06] });
     }
     function f2EndHands(t, E, k) {
       const A = F2.api;
+      f2Float(null);
       if (k === 'A') {
         /* the phone lifted from the play's hold into his sight, its screen to him, as his thumb finds the name; lowered a
            little before him on the speaker as he turns to his glass */
-        f2PhoneIn(f2smo(f2win(t, 0.1, 1.3)), f2smo(f2win(t, E.connect + 0.4, E.connect + 2.4)));
+        f2PhoneIn(1, f2smo(f2win(t, E.connect + 0.4, E.connect + 2.4)));
         return;
       }
       if (k === 'B') {
-        if (t < E.flat) { f2Hold(F2M.phone, { pos: F2HELD().pos, rot: F2HELD().rot }); const d = f2smo(f2win(t, E.down, E.flat));
-          f2Hands(true, d > 0.01 ? 'place' : null, d); return; }
-        if (t < E.flat + 0.6) { f2Hold(null); f2Hands(true, 'place', 1 - f2smo(f2win(t, E.flat, E.flat + 0.6))); return; }
+        /* (R17, FLOAT: the phone goes down out of his sight as it is laid on the table, where the table's copy stands from
+           E.flat; no hand) */
+        if (t < E.flat) { f2PhoneIn(1 - f2smo(f2win(t, E.down, E.flat))); return; }
+        if (t < E.flat + 0.6) { f2Hold(null); f2Hands(false); return; }
         /* (his palms together at the height that keeps the thumbs out of the picture: the engine's own default, chapter 1's
            -0.235, shows them, as e3c2 found at v16.5 and v18.4; -0.33 is that chapter's, photographed with his thumbs at the
            middle of a phone's picture at -0.235) */
+        /* (R17, KEEP: the prayer is the moment; the engine's own clasp, as every chapter draws it) */
         if (t >= E.pray - 0.2 && t < E.cut) { f2Hold(null); f2Hands(true, 'pray', f2smo(f2win(t, E.pray - 0.2, E.pray + 0.8)) * (1 - 0.15 * f2smo(f2win(t, E.forced, E.forced + 1))), { y: -0.33 }); return; }
-        if (t >= E.reach - 0.3 && t < E.reach + 0.6) { f2Hold(t >= E.reach + 0.25 ? F2M.phone : null, { pos: F2HELD().pos, rot: F2HELD().rot }); f2Hands(true, 'reach', f2bell(t, E.reach - 0.3, E.reach + 0.1, E.reach + 0.2, E.reach + 0.6));
-          if (t >= E.reach + 0.25) f2PhoneFace(1); return; }
-        if (t >= E.reach + 0.6) { f2PhoneIn(f2smo(f2win(t, E.reach + 0.6, E.ring + 0.2)), f2smo(f2win(t, E.connect + 0.5, E.connect + 2.0))); return; }
+        /* (R17, FLOAT: the phone comes up from the table into his sight as the table's copy goes, E.reach + 0.22; no hand) */
+        if (t >= E.reach + 0.2) { f2PhoneIn(f2smo(f2win(t, E.reach + 0.2, E.reach + 0.75)), f2smo(f2win(t, E.connect + 0.5, E.connect + 2.0))); return; }
         f2Hold(null); f2Hands(false); return;
       }
       if (k === 'C') {
-        f2PillsIn(false); if (A && A.armR) A.armR.visible = true;
-        if (t < E.walk + 0.5) { f2Hold(F2M.phone, { pos: F2HELD().pos, rot: F2HELD().rot }); f2Hands(true, null, 0); if (A && A.armR) A.armR.position.y -= 0.12 * f2smo(f2win(t, E.walk, E.walk + 0.5)); return; }
+        if (A && A.armR) A.armR.visible = true;
+        if (t < E.walk + 0.5) { f2PhoneIn(1 - f2smo(f2win(t, E.walk, E.walk + 0.5))); return; }
         if (t >= E.drawer - 0.2 && t < E.sofa0 + 0.3) {
           /* the drawer (his hand down to it, out of the picture's foot), the strip of pills brought up before him where he can
              see it (the library's place: its hand a third of the way down the picture; in the reach the strip rode the
@@ -10524,11 +10881,10 @@
           /* (his hand out from under the water before it goes to his mouth: the two shares met from 7.9 to 8.2 s and the mouth
              took over the frame its share began, the reach dropped from 0.84 to nothing: run t16's phone at 8.1 s) */
           const tp = f2bell(t, E.tap + 0.1, E.tap + 0.5, E.sofa0 - 0.8, E.sofa0 - 0.4), m2 = f2bell(t, E.sofa0 - 0.4, E.sofa0 - 0.1, E.sofa0, E.sofa0 + 0.3);
-          f2Hold(null);
-          if (m > 0.01) f2Hands(true, 'mouth', m); else if (m2 > 0.01) f2Hands(true, 'mouth', m2); else if (tp > 0.01) f2Hands(true, 'reach', tp);
-          else if (pl > 0.01) f2Hands(true, 'place', pl); else f2Hands(r > 0.01, 'reach', r);
-          /* (laid after the pose this frame draws, from the hand as drawn) */
-          f2PillsIn(t >= E.pills - 0.2 && t < E.tap - 0.15);
+          /* (R17: no hand at the drawer, at his mouth or under the tap (CUT, TURN); the strip of pills FLOATS up before him with
+             its tablets to his eyes as it is taken out, and down again; the drawer and the tap are heard and seen) */
+          f2Hold(null); f2Hands(false); void r; void m; void m2; void tp;
+          f2Float(f2Pills, pl, { fx: -0.04, fy: -0.18, z: 0.3, rot: [Math.PI / 2 - 0.35, 0.12, 0.1] });
           return;
         }
         if (t >= E.cushion - 0.6 && t < E.forced + 0.9) {
@@ -10545,7 +10901,7 @@
         f2Hold(null); f2Hands(false); return;
       }
       if (k === 'D') {
-        if (t < E.walk + 0.3) { f2Hold(F2M.phone, { pos: F2HELD().pos, rot: F2HELD().rot }); f2Hands(true, null, 0); if (A && A.armR) A.armR.position.y -= 0.12 * f2smo(f2win(t, E.walk - 0.2, E.walk + 0.3)); return; }
+        if (t < E.walk + 0.3) { f2PhoneIn(1 - f2smo(f2win(t, E.walk - 0.2, E.walk + 0.3))); return; }
         /* his left hand: on the door's handle as he slides it, then on its frame; the band round its wrist */
         if (t >= E.slide - 0.3 && t < E.tear + 0.2) {
           const k2 = f2smo(f2win(t, E.slide - 0.3, E.slide + 0.1)) * (1 - f2smo(f2win(t, E.tear - 0.1, E.tear + 0.2)));
@@ -10559,7 +10915,7 @@
             const onFrame = f2smo(f2win(t, E.step, E.step + 0.8)), pull = f2bell(t, E.wrap, E.wrap + 0.2, E.tear - 0.4, E.tear);
             A.armR.position.x += 0.02 * onFrame - 0.035 * pull; A.armR.position.y += 0.02 * onFrame - 0.01 * pull; A.armR.position.z -= 0.04 * pull;
           }
-          if (k2 > 0.01) f2MirrorLeft(true);
+          if (k2 > 0.01) { f2MirrorLeft(true); f2WristLow(-0.7); }
           return;
         }
         f2MirrorLeft(false);
@@ -10632,13 +10988,15 @@
     F2M.spoolTable = stand('w51threadreel', F2DW.spoolT[0], F2DW.spoolT[1], F2DW.spoolT[2], 0.6, { parent: hisSideG, s: 0.62 }); F2M.spoolTable.visible = false;
     const f2Lift = (() => { const g = f2TubeGeo(), m = new THREE.Mesh(g, M({ color: 0xf2f0e8, roughness: 0.85, emissive: 0x34342e })); m.name = 'the thread drawn up to his hands (the dawn)';
       m.frustumCulled = false; m.visible = false; hisSideG.add(m); return { g, m }; })();
-    const _dwA = new THREE.Vector3();
     function f2PhoLevel(v) { if (typeof phoLook === 'object' && phoLook && phoLook.level) phoLook.level.value = v; }
     /* THE DAWN'S LENS, a shot of keys a dawn (u from d0) */
     function f2DawnKeys(D, k) {
       const C = F2DW.C, lieE = [C.x, F2EYE.lie, C.z - 0.5], sitE = [F2SIT.x, F2SIT.y, F2SIT.z], dE = F2DW.doorEye, wE = F2DW.windEye, tE = F2DW.tableEye;
       const u = (q) => q - D.d0, phoFace = [F2DW.phoDoor.x, 1.58, F2DW.phoDoor.z], wFace = [F2DW.wind.x, 0.86, F2DW.wind.z - 0.05];
       const across = [F2DW.phoChair.x, 1.12, F2DW.phoChair.z - 0.05];
+      /* (R17: the cut in to his face as he begins to talk at the table; the knotted thread's insert once his hands are drawn
+         back from it; his face again for the last thought: f2DawnCuts, which the hands' pass reads too) */
+      const { uTalk, uIns, uFace } = f2DawnCuts(D);
       /* (where his teacher's head is as he walks in: the film's own place for him (his group), never his living head: v25.5) */
       const phoAt = (h) => () => { const P = FILMSAPI.phoStand; if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, g.y + h, g.z]; } return [F2DW.phoIn[1][0], h, F2DW.phoIn[1][1]]; };
       const K = [
@@ -10656,26 +11014,36 @@
         { t: u(D.door) - 0.05, e: [sitE[0], sitE[1] + 0.02, sitE[2]], a: [C.x - 2.0, 1.0, C.z - 0.9], fp: 66, fd: 58, n: 'dawn:toknock', stop: true },
         /* DOOR (a cut): the door drawn open on his teacher, framed in its middle */
         { t: u(D.door), e: dE, a: [F2DW.phoDoor.x, 1.36, F2DW.phoDoor.z + 0.2], fp: 58, fd: 50, n: 'dawn:door', cut: true },
-        { t: u(D.door) + 1.1, e: dE, a: [phoFace[0], 1.4, phoFace[2]], fp: 56, fd: 48, n: 'dawn:pho', stop: true },
-        { t: u(D.inside) - 0.35, e: [dE[0], dE[1], dE[2] - 0.04], a: [phoFace[0], 1.38, phoFace[2] + 0.05], fp: 54, fd: 46, n: 'dawn:pho2', stop: true },
-        /* he comes in past him: his look goes with him (the place the film walks him), into the room */
-        { t: u(D.inside) + 1.1, e: F2DW.asideEye, a: phoAt(1.15), fp: 62, fd: 54, n: 'dawn:in' },
-        { t: u(D.wind) - 0.05, e: F2DW.asideEye, a: phoAt(1.1), fp: 62, fd: 54, n: 'dawn:in2', stop: true },
+        /* (R17, a TURN: a cut in to his chest and face as he speaks, his talking hands under the picture: drawn whole at the
+           door they gestured over his bag, which went through his forearm, clipscan 1,092 crossings) */
+        { t: u(D.door) + 1.1, e: dE, a: [phoFace[0], 1.55, phoFace[2]], fp: 36, fd: 30, n: 'dawn:pho', cut: true },
+        { t: u(D.inside) - 0.35, e: [dE[0], dE[1], dE[2] - 0.04], a: [phoFace[0], 1.53, phoFace[2] + 0.05], fp: 35, fd: 29, n: 'dawn:pho2', stop: true },
+        /* he comes in past him: his look goes with him (the place the film walks him), into the room (his chest and head) */
+        { t: u(D.inside) + 1.1, e: F2DW.asideEye, a: phoAt(1.42), fp: 50, fd: 42, n: 'dawn:in', cut: true },
+        { t: u(D.wind) - 0.05, e: F2DW.asideEye, a: phoAt(1.38), fp: 50, fd: 42, n: 'dawn:in2', stop: true },
         /* WIND (a cut): his teacher on the floor at the circle's edge, the loop drawn in to his hands; the sun behind him */
-        { t: u(D.wind), e: wE, a: [wFace[0], 0.62, wFace[2] - 0.15], fp: 58, fd: 50, n: 'dawn:wind', cut: true },
-        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [wFace[0], 0.6, wFace[2] - 0.2], fp: 54, fd: 46, n: 'dawn:wind2', stop: true },
+        /* (R17, a TURN: low and close on the thread where it leaves the floor and rises into his lap, the loop drawn in across
+           the floor, his hands above the picture: drawn whole, his right hand under the spool showed its fingers fanned out
+           down like a claw, h20's phone at 113.6 s, a hand of his seated body with no finger bones, as his scan made it;
+           aimed 12 cm up at 26 degrees a desk still had them at the picture's top, h20's desk at 113.6 s) */
+        { t: u(D.wind), e: wE, a: [F2DW.pick[0], 0.03, F2DW.pick[2] + 0.02], fp: 24, fd: 22, n: 'dawn:wind', cut: true },
+        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [F2DW.pick[0], 0.02, F2DW.pick[2] + 0.06], fp: 22, fd: 20, n: 'dawn:wind2', stop: true },
         /* TABLE (a cut): across the table, a slow push on him over the talk (0.3 m) */
         { t: u(D.table), e: tE, a: across, fp: 50, fd: 42, n: 'dawn:table', cut: true },
-        { t: u(D.tie) - 0.05, e: [tE[0], tE[1] - 0.06, tE[2] - 0.3], a: [across[0], across[1] - 0.02, across[2]], fp: 48, fd: 40, n: 'dawn:table2', stop: true },
-        /* TIE (a cut, an insert from his eyes): his wrist held out across the table, his teacher's hands; then his eyes up */
-        /* (turned so his held wrist, which the hands' pass draws low on the left, stands where his teacher's hands reach it:
-           f2TieCam; held still through the two knots) */
-        { t: u(D.tie), e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:tie', cut: true },
-        { t: u(D.up) - 0.05, e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:tie2', stop: true },
-        /* (a cut up to his teacher's face: drawn as a move, the insert's 20 degrees opened to 50 in a second and a half as the
-           look rose, a zoom no eye makes) */
-        { t: u(D.up), e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], across[1] + 0.02, across[2]], fp: 50, fd: 42, n: 'dawn:face', cut: true },
-        { t: u(D.black) + 1.6, e: [tE[0], tE[1] - 0.05, tE[2] - 0.24], a: [across[0], across[1] + 0.02, across[2]], fp: 48, fd: 40, n: 'dawn:face2', stop: true }
+        /* (R17, a TURN: a cut in to his face as he begins to talk, his talking hands under the picture: drawn at the table's
+           width they gestured open over its edge) */
+        { t: uTalk, e: [tE[0], tE[1] - 0.03, tE[2] - 0.12], a: [across[0], 1.2, across[2]], fp: 34, fd: 28, n: 'dawn:talk', cut: true },
+        { t: u(D.tie) - 0.05, e: [tE[0], tE[1] - 0.06, tE[2] - 0.3], a: [across[0], 1.2, across[2]], fp: 32, fd: 26, n: 'dawn:talk2', stop: true },
+        /* TIE (R17, a CUT AWAY and a TURN): his teacher's face as he ties it, his eyes down to the wrist and his hands under the
+           picture (his left hand has no finger bones and lay straight along the wrist); then, his hands drawn back, an insert
+           from his eyes of the white thread knotted round his own wrist, his fingers under the letterbox (f2WristLow); then
+           his teacher's face again for his last thought */
+        { t: u(D.tie), e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.21, across[2]], fp: 32, fd: 26, n: 'dawn:tieface', cut: true },
+        { t: uIns - 0.05, e: [tE[0], tE[1] - 0.05, tE[2] - 0.26], a: [across[0], 1.21, across[2]], fp: 30, fd: 24, n: 'dawn:tieface2', stop: true },
+        { t: uIns, e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:knot', cut: true },
+        { t: uFace - 0.05, e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:knot2', stop: true },
+        { t: uFace, e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.2, across[2]], fp: 34, fd: 28, n: 'dawn:face', cut: true },
+        { t: u(D.black) + 1.6, e: [tE[0], tE[1] - 0.05, tE[2] - 0.24], a: [across[0], 1.2, across[2]], fp: 32, fd: 26, n: 'dawn:face2', stop: true }
       ];
       return K;
     }
@@ -10768,7 +11136,7 @@
           H.gaze(PS, u, [[uDoor + 0.3, 'lens', 0.6]], 0.8, 0.7, 0.02); }
         else { H.walk(PS, u, uIn, F2DW.phoIn, 0.85, rest, 0.9, { y: 0.02, ry0: 0 });
           H.gaze(PS, u, [[uIn, 'lens', 0.4], [uIn + 0.9, [F2DW.C.x, 0.3, F2DW.C.z + 0.3], 0.8]], 0.7, 0.6, 0.02); }
-        f2PhoBag(PS);
+        /* (R17: his cloth bag is not hung on him at dawn: wherever it hung on his body it went through his arm or his side) */
       }
       if (!winding) F2M.spoolPho.visible = false;
       if (winding && PC.ready) f2Wind(u, uWind, uTable, PC);
@@ -10804,19 +11172,6 @@
           F.b.quaternion.premultiply(_f2cq2).premultiply(_f2cq).premultiply(_f2cq2.invert()); } }
       for (const F of a.f2fing) (F.last || (F.last = new THREE.Quaternion())).copy(F.b.quaternion);
       return a.f2fing.length;
-    }
-    /* his cloth bag hung at his right hip by its strap (FILMS-1 hangs it 0.2 m out from his spine, 0.52 m under his chest's
-       bone: c_yfilm.js phoBagOn1); here 0.25 m out, 0.08 m behind his hip's line and 0.55 m down, so his right arm hangs and
-       swings before it: at FILMS-1's place its strap and side went through his arm and side, clipscan 1,639 crossings at the
-       door and 2,234 coming in */
-    function f2PhoBag(P) {
-      const g = FILMSAPI.props.phoBag; if (!g || !P.ready || !P.group.visible) { if (g) g.visible = false; return; }
-      const sh = f2Bone(P, 'Spine2') || f2Bone(P, 'Spine1') || P.hips; if (!sh) return;
-      P.group.updateWorldMatrix(true, true); sh.getWorldPosition(_dwA);
-      const ry = P.group.rotation.y;
-      if (g.parent !== world) world.attach(g);
-      g.position.set(_dwA.x - Math.cos(ry) * 0.25 - Math.sin(ry) * 0.08, _dwA.y - 0.55, _dwA.z + Math.sin(ry) * 0.25 - Math.cos(ry) * 0.08);
-      g.rotation.set(0, ry + Math.PI / 2, 0.08); g.scale.setScalar(1); g.visible = true;
     }
     /* WIND: on the floor at the circle's edge, seated as he sits at her table (cast.pho, CROSS). His seated body has no finger
        bones (his standing copy, p5pho, has them: c_cast.js), so nothing is gripped: the spool stands on his open right palm,
@@ -10903,24 +11258,24 @@
     }
     /* the hands' pass at dawn: none until the tie, then his left hand held out, palm down, across the table (the right one's
        reach turned over: f2MirrorLeft), the white thread laid round its wrist and knotted twice, over the red mark in D */
+    function f2DawnCuts(D) {
+      const z = (x, f) => (D[x] != null ? D[x] - D.d0 : f);
+      return { uTalk: z('ph51w2', z('table', 0) + 3.9) - 0.3, uIns: z('knot2', z('tie', 0) + 3) + 1.1, uFace: z('zv51w2', z('up', 0) + 3.3) - 0.25 };
+    }
     function f2DawnHands(u, D, k) {
       const A = F2.api; if (!A) return;
-      const uTie = D.tie - D.d0, uK2 = D.knot2 - D.d0;
-      /* (held out for the tie; drawn down out of the picture once it is knotted, before his eyes rise to his teacher's face) */
-      /* (drawn back out of the insert after the second knot, gone by the cut up to his teacher's face) */
-      /* (it comes up into the insert from the cut, into his teacher's waiting hands: brought up in the table's wide shot, it
-         stood near him while his teacher reached for the table's middle) */
-      const uUp = D.up - D.d0, inK = f2smo(f2win(u, uTie, uTie + 0.45)), outK = f2smo(f2win(u, uK2 + 0.3, uUp - 0.05)), out = inK * (1 - outK);
+      /* (R17: his left wrist only in the knot's insert, with the white thread knotted round it twice, his fingers under the
+         letterbox; never while his teacher's hands are at it) */
+      const { uIns, uFace } = f2DawnCuts(D), show = u >= uIns && u < uFace;
       f2Hold(null);
-      if (inK > 0.01 && outK < 0.995) { f2Hands(true, F2DW.tiePose, inK, { p: 0 });
+      if (show) { f2Hands(true, F2DW.tiePose, 1, { p: 0 });
         /* (the held hand placed for the insert before the left is laid as its mirror: F2TUNE.tieArm, metres in the hands' pass) */
-        const T = F2TUNE.tieArm; if (A.armR && T) { A.armR.position.x += T[0] * inK; A.armR.position.y += T[1] * inK - 0.36 * outK; A.armR.position.z += T[2] * inK; }
-        f2MirrorLeft(true); }
+        const T = F2TUNE.tieArm; if (A.armR && T) { A.armR.position.x += T[0]; A.armR.position.y += T[1]; A.armR.position.z += T[2]; }
+        f2MirrorLeft(true); f2WristLow(-0.62); }
       else { f2Hands(false); f2MirrorLeft(false); }
-      const thread = u >= D.knot1 - D.d0 ? (u >= D.knot2 - D.d0 ? 2 : 1) : 0;
       /* (in D the red mark the band left stays on his wrist, the white thread tied over it) */
-      f2WristShow(0, k === 'D' && out > 0.01 ? 1 : 0, out > 0.01 ? thread : 0, 0);
-      if (F2W.thread) { F2W.thread.visible = out > 0.01 && u >= uTie + 0.6; }
+      f2WristShow(0, k === 'D' && show ? 1 : 0, show ? 2 : 0, 0);
+      if (F2W.thread) F2W.thread.visible = show;
     }
     /* DUST IN THE MORNING LIGHT (the plan's 12: "Dawn: long light through the glass, dust in it"): motes in the low sun inside
        his glass, each drifting slowly up and aside and twinkling as it turns in the light, a pure function of the clock;
@@ -10992,9 +11347,7 @@
       wallClock.t += wdt;
       worldFrame(wdt, st);                                     // (the world's hook: its people and their levels)
       fxTick(wdt, st);                                         // (the play's drawn things, the chant, the beds: c_play.js)
-      /* the bowl in his hands laid on his left palm, turned to the lens, by the films' own helper (FILMS-1's bowlInHands, the
-         keepsake's last picture and the event's first one bowl from one function): BOWLHELD alone stood it below the picture */
-      if (brk.held && FILMSAPI.helpers && FILMSAPI.helpers.bowlInHands) FILMSAPI.helpers.bowlInHands(brk.held);
+      /* (the bowl he carries floats where the keepsake film leaves it: c_play.js flTick, inside fxTick) */
       if (st !== 'play') { if (!pausedAt) pausedAt = now; lastWall = 0; return; }
       if (pausedAt) { const away = Math.max(0, now - pausedAt); pausedAt = 0;
         if (speak.voiceTo > dayClock.t) { const cut = Math.min(away, speak.voiceTo - dayClock.t); speak.until -= cut; speak.voiceTo -= cut; } }
@@ -11062,11 +11415,11 @@
       get phase() { return phase; },
       setPhase, applyPhase,
       presets: PRESETS,
-      plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, PHONEHELD, SURGE, bowlLook },
+      plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
       chant: RATANA, beds: BEDS,
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, held: () => ({ bowl: brk.held, phone: phone5.g }), fn: { span, rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, lapTop: (n) => lapTop(cast[n]), flAt, fl: FL, fn: { span, rest, take, pose, hold, put, gaze } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
