@@ -1190,7 +1190,7 @@
         { const H = FILMSAPI.helpers, PS = FILMSAPI.phoStand, PC = cast.pho, bag = FILMSAPI.props.phoBag;
           H.show(PS, false); H.show(PC, false); if (PC && PC.home) put(PC, PC.home.x, PC.home.z, PC.home.ry, PC.home.y);
           if (bag) { bag.visible = false; H.drop(bag, 0, -50, 0); } }
-        F2M.food.visible = false; F2M.spoolPho.visible = false; F2M.spoolTable.visible = false; f2Lift.m.visible = false; F2DUST.pts.visible = false;
+        f2Bag.visible = false; F2M.food.visible = false; F2M.spoolPho.visible = false; F2M.spoolTable.visible = false; f2Lift.m.visible = false; F2DUST.pts.visible = false;
         WORLD.hisDoor(0); f2CircleWound(0); f2Circle.m.scale.set(1, 1, 1); f2Circle.m.position.set(0, 0, 0);
         if (F2.phoLv != null) f2PhoLevel(F2.phoLv);
         camera.rotation.z = 0;
@@ -1454,6 +1454,24 @@
     F2M.food = stand('w51breakfast', F2DW.food[0], F2DW.food[1], F2DW.food[2], F2DW.food[3], { parent: hisSideG }); F2M.food.visible = false;
     F2M.spoolPho = stand('w51threadreel', 0, -50, 0, 0, { parent: world, s: 0.62 }); F2M.spoolPho.visible = false;
     F2M.spoolTable = stand('w51threadreel', F2DW.spoolT[0], F2DW.spoolT[1], F2DW.spoolT[2], 0.6, { parent: hisSideG, s: 0.62 }); F2M.spoolTable.visible = false;
+    /* THE BREAKFAST HE BRINGS (the plan's 9.9, 6 to 14 s; THINGS-3's `w51paperbag`, a brown kraft bag 0.16 x 0.12 x 0.238, its
+       base on y 0): carried before him in both open hands, palms up under its foot (FILMS-1's trayGrip: no finger is bent, so
+       neither his right middle fingertip, carried by his standing rig's old end site, which a curl leaves straight
+       (tools/probes/fingerskin.mjs on p5pho: 86 of its points on RightHandEnd, a child of the hand), nor his left hand, which
+       has no finger bones, can show wrong: R17); held out a little as he says "Eat first", and carried in so. At the table
+       it is the breakfast laid out (w51breakfast, its own bag among it) */
+    const f2Bag = new THREE.Group(); f2Bag.name = 'the breakfast he brings (the dawn)'; f2Bag.visible = false; hisSideG.add(f2Bag);
+    f2Clone('w51paperbag', (m) => { m.traverse(q => { if (q.isMesh) q.frustumCulled = false; }); f2Bag.add(m); F2M.paperBag = m; });
+    function f2CarryBag(P, u, t0, secs) {
+      if (!F2M.paperBag || !P.ready || !P.group.visible) { f2Bag.visible = false; return; }
+      P.group.updateWorldMatrix(true, true);
+      const ry = P.group.rotation.y, g = P.group.position, fx = Math.sin(ry), fz = Math.cos(ry);
+      const out = 0.29 + 0.05 * f2bell(u, t0, t0 + 0.6, t0 + secs - 0.4, t0 + secs + 0.2);
+      const c = [g.x + fx * out, g.y + 1.04, g.z + fz * out];
+      if (f2Bag.parent !== world) world.attach(f2Bag);
+      f2Bag.position.set(c[0], c[1], c[2]); f2Bag.rotation.set(0, ry, 0); f2Bag.visible = true;
+      handsTo(P, trayGrip(c, 0.07, [g.x, g.z]), 1);
+    }
     const f2Lift = (() => { const g = f2TubeGeo(), m = new THREE.Mesh(g, M({ color: 0xf2f0e8, roughness: 0.85, emissive: 0x34342e })); m.name = 'the thread drawn up to his hands (the dawn)';
       m.frustumCulled = false; m.visible = false; hisSideG.add(m); return { g, m }; })();
     function f2PhoLevel(v) { if (typeof phoLook === 'object' && phoLook && phoLook.level) phoLook.level.value = v; }
@@ -1605,7 +1623,9 @@
         else { H.walk(PS, u, uIn, F2DW.phoIn, 0.85, rest, 0.9, { y: 0.02, ry0: 0 });
           H.gaze(PS, u, [[uIn, 'lens', 0.4], [uIn + 0.9, [F2DW.C.x, 0.3, F2DW.C.z + 0.3], 0.8]], 0.7, 0.6, 0.02); }
         /* (R17: his cloth bag is not hung on him at dawn: wherever it hung on his body it went through his arm or his side) */
+        f2CarryBag(PS, u, D.ph51w1 - D.d0, SECS.ph51w1);
       }
+      if (!(standing && PS.ready)) f2Bag.visible = false;
       if (!winding) F2M.spoolPho.visible = false;
       if (winding && PC.ready) f2Wind(u, uWind, uTable, PC);
       if (atTable && PS.ready) f2AtTable(u, uTable, uTie, D, k, PS);
