@@ -812,8 +812,11 @@
         put(P, L.x, L.z, lRy, 0); f1Speak(P, t, phoRest1(t), [[T.ph2, SECS.ph51o2]]);
         f1Gaze(P, t, [[T.land, [-2.85, 1.55, -2.3]], [T.gr1 - 0.2, () => f1Head(cast.grace, [-2.8, 1.5, -2.3], 1.5), 0.6]], 0.75, 0.65, 0.02);
       }
-      /* the cloth bag on his left shoulder (it goes where his body goes) */
-      phoBagOn1(P);
+      /* (his cloth bag LEFT OFF, 30 Nov, the coordinator's call on FILMS-2's measure: hung on his shoulder it went through his
+         arm and his side (clipscan: 1,092 crossings at her door, 1,639 on the five-foot way); a rigid bag cannot hang clear of
+         an arm that swings in his walk, opens in his talk and hangs at his side at rest, and nothing in these films is taken
+         out of it, so it is not drawn (R15). phoBagOn1 stays, unused here) */
+      PROPS1.phoBag.visible = false;
     }
     /* HIS CLOTH BAG ON HIS LEFT SHOULDER (the plan's 9.1 and 9.6: "his cloth bag on his shoulder"; 27 Nov, photographed: hung
        at his right hip, its short strap rose to his elbow and the bag hung off his bare arm, through it). Its strap's top on

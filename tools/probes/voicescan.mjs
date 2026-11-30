@@ -17,12 +17,16 @@ import { join } from 'node:path';
 import { DIR } from '../../testlib.mjs';
 const CH = process.env.CH || 'e4c2', GAP = +(process.env.GAP || 1.5);
 const MUSIC = new Set((process.env.MUSIC || '').split(',').filter(Boolean));
-const ep = CH.match(/^e(\d+)c/), file = ep ? join(DIR, 'src', 'chapters', 'e' + ep[1], CH + '.js') : join(DIR, 'src', 'chapters', CH + '.js');
+/* (v29.0: CHFILE=<path> walks a helper's own assembled chapter instead of the tree's, tools/asmmine.sh's) */
+const ep = CH.match(/^e(\d+)c/), file = process.env.CHFILE || (ep ? join(DIR, 'src', 'chapters', 'e' + ep[1], CH + '.js') : join(DIR, 'src', 'chapters', CH + '.js'));
 const win = { __CHAPTERS__: undefined }; globalThis.window = win;
 (0, eval)(readFileSync(file, 'utf8'));
 const ch = (win.__CHAPTERS__ || {})[CH];
 if (!ch) { console.error('no chapter', CH); process.exit(1); }
 const VOICES = new Set([...readFileSync(join(DIR, 'src', 'voicelines.js'), 'utf8').matchAll(/\bid:\s*"([^"]+)"/g)].map(m => m[1]));
+/* (v29.0, 30 Nov: a line's PHONE COPY, `<id>tel`, the same words through the phone's speaker (e5c1's ph51x1tel), is a voice
+   too, sounding for its own file's length: before, no copy counted, so a voice heard through the phone was invisible here) */
+const isVoice = k => VOICES.has(k) || (/tel$/.test(k) && VOICES.has(k.slice(0, -3)));
 const mainJs = readFileSync(join(DIR, 'src', 'main.js'), 'utf8');
 const sampleOf = k => { const m = mainJs.match(new RegExp('\\b' + k + ":\\s*\\['([a-zA-Z0-9_]+)'")); return m ? m[1] : k; };
 const lenCache = {};
@@ -71,8 +75,8 @@ for (const [label, fn] of list) {
     const f = fades.filter(x => x.kind === q.kind && x.t0 >= q.at - 1e-6).sort((a, b) => a.t0 - b.t0)[0];
     return { kind: q.kind, a: q.at, b: Math.min(dur, q.at + lenOf(q.kind), f ? f.t1 : Infinity) };
   };
-  const voices = cues.filter(q => VOICES.has(q.kind)).map(span).sort((x, y) => x.a - y.a);
-  const others = cues.filter(q => !VOICES.has(q.kind)).map(span);
+  const voices = cues.filter(q => isVoice(q.kind)).map(span).sort((x, y) => x.a - y.a);
+  const others = cues.filter(q => !isVoice(q.kind)).map(span);
   console.log(`\n${label}: ${fmt(dur)} s, ${voices.length} voices`);
   /* one voice at a time */
   for (let i = 1; i < voices.length; i++) {
