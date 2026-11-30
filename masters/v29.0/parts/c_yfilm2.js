@@ -1425,12 +1425,15 @@
         /* (in past him on the door's side, between his altar and his sofa's end toward the circle: his student stands 0.5 m
            to his right) */
         phoIn: [[HIS.door.x + 0.05, LIV.z0 - 0.74], [HIS.door.x + 0.02, LIV.z0 + 0.3], [HIS.door.x + 0.1, LIV.z0 + 1.3], [HIS.door.x + 0.15, LIV.z0 + 2.2]],
-        /* on the floor at the circle's front, where its two ends met, facing in across it */
+        /* on the floor at the circle's side toward the kitchen's end (+x), facing in across it, winding in from the point of the
+           thread nearest him (R15: at the circle's front, toward his glass, his back stood 2 to 10 cm into the glass wall's
+           frame, 958 crossings, run c21 at 112 to 116 s: from that point to the glass is 0.71 m and a man sitting cross-legged
+           needs 0.76 m behind his knees; on this side nothing stands within 0.8 m of his seat, measured on the place's solids) */
         /* (0.46 m behind the point where the thread leaves the floor: at 0.34 that point lay under his crossed knees and the
            thread came up out of his lap, photographed) */
-        wind: { x: C.x + 0.03, z: C.z + C.r + 0.46, ry: Math.PI },
+        wind: { x: C.x + C.r + 0.46, z: C.z - 0.03, ry: -Math.PI / 2 },
         windEye: [C.x - 0.28, EYE - 0.03, C.z - 0.62],
-        pick: [C.x, F2C.y, C.z + C.r],
+        pick: [C.x + C.r, F2C.y, C.z],
         /* his chair (WORLD's dawn seat: FILMPLACE.dawnSeat), his teacher's across the table */
         tableEye: [HIS.chair1.x, 1.17, HIS.chair1.z + 0.06],
         phoChair: { x: HIS.chair2.x, z: HIS.chair2.z, ry: 0 },
@@ -1512,8 +1515,8 @@
            the floor, his hands above the picture: drawn whole, his right hand under the spool showed its fingers fanned out
            down like a claw, h20's phone at 113.6 s, a hand of his seated body with no finger bones, as his scan made it;
            aimed 12 cm up at 26 degrees a desk still had them at the picture's top, h20's desk at 113.6 s) */
-        { t: u(D.wind), e: wE, a: [F2DW.pick[0], 0.03, F2DW.pick[2] + 0.02], fp: 24, fd: 22, n: 'dawn:wind', cut: true },
-        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [F2DW.pick[0], 0.02, F2DW.pick[2] + 0.06], fp: 22, fd: 20, n: 'dawn:wind2', stop: true },
+        { t: u(D.wind), e: wE, a: [F2DW.pick[0] + 0.02, 0.03, F2DW.pick[2]], fp: 24, fd: 22, n: 'dawn:wind', cut: true },
+        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [F2DW.pick[0] + 0.06, 0.02, F2DW.pick[2]], fp: 22, fd: 20, n: 'dawn:wind2', stop: true },
         /* TABLE (a cut): across the table, a slow push on him over the talk (0.3 m) */
         { t: u(D.table), e: tE, a: across, fp: 50, fd: 42, n: 'dawn:table', cut: true },
         /* (R17, a TURN: a cut in to his face as he begins to talk, his talking hands under the picture: drawn at the table's
@@ -1675,21 +1678,26 @@
       put(P, W.x, W.z, W.ry, 0.01);
       pose(P, 'Sit_to_Stand_Transition_M', 0.02 + 0.008 * Math.sin(u * 0.9), false);
       const ph = (u - u0) * 2 * Math.PI * 0.55;
-      /* the spool's foot on his right palm (w51threadreel 0.084 m tall at 0.62: 0.052), before his belly */
-      const S = [W.x + 0.03, 0.40, W.z - 0.27];
-      handTo(P, 'R', [S[0] + 0.01, S[1] - 0.004, S[2] + 0.01], [-0.35, 0.05, -0.94], [0, 1, 0], 1, { out: 0.2, down: 0.32 });
+      /* the spool's foot on his right palm (w51threadreel 0.084 m tall at 0.62: 0.052), before his belly (at 0.40 m its foot stood
+         in his robe over his lap, 200 crossings, run c21 at 112 to 116 s: 4 cm higher) */
+      /* (every offset in his own frame: `fw` before him, `rt` to his right, as first written facing -z, his right +x) */
+      const fw = [Math.sin(W.ry), Math.cos(W.ry)], rt = [-Math.cos(W.ry), Math.sin(W.ry)];
+      const at = (o, r, y, f) => [o[0] + r * rt[0] + f * fw[0], o[1] + y, o[2] + r * rt[1] + f * fw[1]];
+      const dir = (r, y, f) => [r * rt[0] + f * fw[0], y, r * rt[1] + f * fw[1]];
+      const S = at([W.x, 0, W.z], 0.03, 0.44, 0.27);
+      handTo(P, 'R', at(S, 0.01, -0.004, -0.01), dir(-0.35, 0.05, 0.94), [0, 1, 0], 1, { out: 0.2, down: 0.32 });
       /* his left hand's fingers round the spool's top, a round each turn of the clock's 0.55 a second */
-      const Lc = [S[0] - 0.005 + 0.045 * Math.cos(ph), S[1] + 0.085, S[2] + 0.045 * Math.sin(ph)];
+      const Lc = at(S, -0.005 + 0.045 * Math.cos(ph), 0.085, -0.045 * Math.sin(ph));
       /* (its fingers nearer the forearm's own line: pointed down over the spool its wrist bent 73.6 degrees, jointscan) */
-      handTo(P, 'L', Lc, [0.62, -0.08, -0.78], [0.08, -0.99, 0.06], 1, { out: 0.24, down: 0.28 });
+      handTo(P, 'L', Lc, dir(0.62, -0.08, 0.78), dir(0.08, -0.99, -0.06), 1, { out: 0.24, down: 0.28 });
       const g = F2M.spoolPho;
       if (g) { if (g.parent !== world) world.attach(g); g.position.set(S[0], S[1], S[2]); g.rotation.set(0, -ph, 0); g.scale.setScalar(1); g.visible = true; }
       /* the thread from where it leaves the floor STRAIGHT UP before his knees to above his lap, then in over it to his left
          hand's fingers and round onto the spool's side (drawn straight from the floor to his hand it went through his knees
          and robe: clipscan, 45 crossings) */
-      const pk = F2DW.pick, Sx = [S[0] + 0.03 * Math.cos(ph + 0.6), S[1] + 0.03, S[2] + 0.03 * Math.sin(ph + 0.6)], up = [pk[0], 0.33, pk[2] - 0.03];
+      const pk = F2DW.pick, Sx = at(S, 0.03 * Math.cos(ph + 0.6), 0.03, -0.03 * Math.sin(ph + 0.6)), up = at([pk[0], 0.33, pk[2]], 0, 0, 0.03);
       f2TubeLay(f2Lift.g, (s, out) => {
-        if (s < 0.45) { const q = s / 0.45; return out.set(lp(pk[0], up[0], q), lp(pk[1], up[1], q), lp(pk[2], up[2], q * q)); }
+        if (s < 0.45) { const q = s / 0.45; return out.set(lp(pk[0], up[0], q * q), lp(pk[1], up[1], q), lp(pk[2], up[2], q * q)); }
         if (s < 0.88) { const q = (s - 0.45) / 0.43; return out.set(lp(up[0], Lc[0], q), lp(up[1], Lc[1] - 0.02, Math.sqrt(q)), lp(up[2], Lc[2], q)); }
         const q = (s - 0.88) / 0.12; return out.set(lp(Lc[0], Sx[0], q), lp(Lc[1] - 0.02, Sx[1], q), lp(Lc[2], Sx[2], q)); }, 0, 1, F2C.r * 1.1, 0.001);
     }
