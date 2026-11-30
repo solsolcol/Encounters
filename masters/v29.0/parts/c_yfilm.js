@@ -285,8 +285,11 @@
         if (H.th.length) thumbLay(H.th.map(e => e[0]), H.fs[0].map(e => e[0]), _ffN, 1); }
       return laid;
     }
-    /* (every body these films draw, flat-handed: called last in each film's frame) */
-    function f1FlatAll() { for (const P of [cast.marcus, cast.grace, phoStand, driver1, cast.pho]) f1Flat(P); }
+    /* (every body these films draw, flat-handed: called last in each film's frame.) R35/R36/R37 (Chad, 30 Nov 2026: "Why didnt
+       you just use the models as is from meshy with the animations from meshy, instead of keep breaking the finger bones like
+       that?"): NO FINGER OF ANYONE IS LAID BY CODE ANY MORE. Each body's fingers are its own Meshy take's; f1Flat is kept,
+       unused, for the record */
+    function f1FlatAll() { }
     const _f1S = new THREE.Vector3();
     function f1Palm(P, sd, out) { const hb = f1Bone(P, sd + 'Hand'), kb = f1Bone(P, sd + 'HandMiddle1'); if (!hb) return null; hb.getWorldPosition(out); if (kb) out.lerp(kb.getWorldPosition(_f1S), 0.5); return out; }
     /* THE PALM'S MIDDLE BY THE HAND'S OWN MEASURE (armsOf: the fingers' line and the palm's facing from the bind pose, a
@@ -1302,14 +1305,11 @@
          to its middle (13.7 to 14.9 s); the fingers dipped and the packet slid off them onto the plate (14.95 to 15.35); his
          hand back to his knee after (15.4 to 16.2). 27 Nov: the hand went back from 14.3 s and was at his knee by 15.0 with
          the packet still on it, which then jumped to the plate at 15.2) */
-      const out = f1Env(t, T.hand, T.place + KEEPSET1.back + 0.8, 1.2, 0.8), lean = 0.18 * out + 0.57 * f1Env(t, T.pull + 1.2, T.give + 0.9, 1.4, 0.9) + 0.36 * f1Env(t, T.place - 0.5, T.place + KEEPSET1.back + 0.8, 0.7, 0.8);
-      f1Lean(P, lean, -0.55 * turnK);
-      if (out > 0.001) { const u = smo(c01((t - T.place - KEEPSET1.go) / KEEPSET1.come)), r = f1Env(t, T.pull - 0.4, T.give + 0.9, 1.0, 0.9), sl = keepSlide1(t, T), B = keepBeside1();
-        const tx = lp(lp(0.42, KEEPG1.meet[0] - 0.01, r), B[0], u), tz = lp(lp(1.22, KEEPG1.meet[2] + 0.04, r), B[2], u), ty = lp(lp(0.66, KEEPG1.meet[1] - 0.02, r), B[1], u);
-        const D = KEEPSET1.dir, fx = lp(0.0, -D[0], u), fz = lp(-1, -D[1], u), fy = lp(-0.1, -KEEPSET1.dip0 - (KEEPSET1.dip1 - KEEPSET1.dip0) * sl, u);
-        handTo(P, 'L', [tx, ty, tz], [fx, fy, fz], [0, 1, 0], out, { out: 0.22, down: 0.3 }); }
-      const wax = f1Env(t, T.wax - 1.2, T.chant + 4.5, 0.9, 1.0);
-      if (wax > 0.001) handTo(P, 'R', [ON_CLOTH.bowl.x - 0.06, CLOTH_Y + 0.5, ON_CLOTH.bowl.z + 0.12], [0.3, 0.6, -0.4], [0.4, -0.2, 0.5], wax, { out: 0.25, down: 0.25 });
+      /* (R35/R37, 30 Nov: no arm of his laid by code. He asks for the keepsake without reaching for it (his seated hand, a mitten
+         of his body with no finger bones, stood its thumb up off it as a stub when laid open across the cloth: R34's first
+         picture); the packet is seen on the plate after the cut; the wax falls into the bowl from above the picture, where
+         his hand was never drawn) */
+      f1Lean(P, 0, -0.55 * turnK);
       f1Gaze(P, t, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], keepGraceH1(t, T))], [T.place - 0.4, [ON_CLOTH.plate.x, CLOTH_Y, ON_CLOTH.plate.z], 0.6], [T.turn, 'lens', 0.8], [T.wax - 1.0, [ON_CLOTH.bowl.x + 0.3, 0.72, ON_CLOTH.bowl.z + 0.35], 0.8]], 0.85, 0.75, 0.03);
     }
     /* SHE STANDS TO GIVE IT (photographed 27 Nov: seated on her sofa and he on his cushion, they sit 2.2 m apart across the
@@ -1337,32 +1337,26 @@
     const KEEPSET1 = { off: 0.12, dir: [0.707, 0.707], y: 0.07, go: -0.3, come: 1.2, dip0: 0.35, dip1: 0.5, slideFor: 0.4, back: 1.4 };
     const keepBeside1 = () => [ON_CLOTH.plate.x + KEEPSET1.off * KEEPSET1.dir[0], CLOTH_Y + KEEPSET1.y, ON_CLOTH.plate.z + KEEPSET1.off * KEEPSET1.dir[1]];
     const keepSlide1 = (t, T) => smo(c01((t - T.onPlate + KEEPSET1.slideFor) / KEEPSET1.slideFor));
-    const keepGraceUp1 = (t, T) => smo(c01((t - T.pull - 0.3) / 2.0)) * (1 - smo(c01((t - T.give - 1.0) / 2.4)));
-    const keepGraceStep1 = (t, T) => smo(c01((t - T.pull - 2.3) / 0.6)) * (1 - smo(c01((t - T.give - 0.4) / 0.6)));
+    /* (R35: she stays seated: no rise, no step to the table) */
+    const keepGraceUp1 = () => 0;
+    const keepGraceStep1 = () => 0;
     const keepGraceH1 = (t, T) => lp(GRACE_HEAD_SEATED, KEEPG1.head, keepGraceUp1(t, T));
     function keepGrace1(t, T) {
       const P = cast.grace; if (!P || !P.ready) return;
       f1LeanBack(P);
-      const st = STATION.room.grace, up = keepGraceUp1(t, T), step = keepGraceStep1(t, T), R = KEEPG1.rise, S2 = KEEPG1.stand;
-      put(P, lp(lp(st.x, R.x, up), S2.x, step), lp(lp(st.z, R.z, up), S2.z, step), st.ry, (P.home && P.home.y) || 0);
+      const st = STATION.room.grace;
+      put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* (seated in her rest as the play seats her, inside its clean window, and stood up by her rise blended in as she gets
          up: photographed 27 Nov, the rise's own first moment has her slumped back with both hands out on the seat) */
       /* (her one step forward and back: her walk laid over her standing by the step's own share, its weight greatest at
          the middle of the step, one step of the walk's cycle along it) */
-      const W = P.acts.Walking, stepping = step > 0.001 && step < 0.999 && up > 0.98;
-      if (stepping && W && P.acts.rise) pose(P, 'rise', 4.9, false, 'Walking', 0.9 * Math.sin(Math.PI * step), step * W.getClip().duration / 2);
-      else if (P.acts.gsofa && P.acts.rise) { if (up > 0.001) pose(P, 'gsofa', 0.3, false, 'rise', up, lp(0.05, 4.9, up)); else pose(P, 'gsofa', 0.3, false); }
-      else if (P.acts.rise) pose(P, 'rise', lp(0.05, 4.9, up), false);
-      else { const tk = P.acts.gsofa ? 'gsofa' : P.acts.wsit ? 'wsit' : 'Idle_3'; pose(P, tk, tk === 'gsofa' ? 0.3 : 0.8, false); }
+      /* (R35: her sit is Meshy's Chair_Sit_Idle_F, playing on the film's clock as it comes) */
+      pose(P, P.acts.gsofa ? 'gsofa' : 'Idle_3', t, true);
       /* her left hand to her open bag beside her and stopped there (6 to 9 s); then the packet out, and held out over the
          table to his teacher's palm as she stands, her fingers closed on it, bent to him (9.5 to 12.5 s); let go; her hand back */
-      const toBag = f1Env(t, T.bag - 0.4, T.pull + 0.4, 0.7, 0.4), hold = f1Env(t, T.pull + 2.4, T.give + 0.5, 0.6, 0.4);
-      f1Lean(P, 0.8 * hold * up);
-      if (toBag > 0.001) handTo(P, 'L', [HER.bag.x - 0.02, HER.bag.y + 0.12, HER.bag.z + 0.04], [0.2, -0.6, 0.3], [0, 0, 1], toBag, { out: 0.2, down: 0.3 });
-      /* (R20, the coordinator, 30 Nov: no fingers closed on it. She holds it out on her flat, open palm, palm up, a little
-         over his and nearer her, and it slides from her palm into his at T.give: keepPacket1) */
-      if (hold > 0.001) { const M = KEEPG1.meet; handTo(P, 'L', [M[0] + 0.01, M[1] + 0.06, M[2] - 0.1], [0.05, 0.05, 1], [0, 1, 0], hold, { out: 0.18, down: 0.28 }); }
-      f1Gaze(P, t, [[0, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95)], [T.bag - 0.2, [HER.bag.x, HER.bag.y, HER.bag.z], 0.7], [T.pull + 0.4, [KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2] - 0.05], 0.8], [T.give + 0.6, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.9]], 0.85, 0.8, 0.02);
+      /* (R35: no hand of hers laid: she looks to her bag, then back to him as she gives her yes; the packet is on the plate at
+         the cut: keepPacket1) */
+      f1Gaze(P, t, [[0, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95)], [T.bag - 0.2, [HER.bag.x, HER.bag.y, HER.bag.z], 0.7], [T.pull + 1.4, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.9]], 0.85, 0.8, 0.02);
     }
     function keepMarcus1(t, T) {
       const P = cast.marcus; if (!P || !P.ready) return;
@@ -1374,8 +1368,9 @@
          the film ending on the bowl) */
       /* (27 Nov, PLAY's clipscan of the breaking: 0.17 m nearer, at z -0.85, he stood 5 cm into the sofa's back; z -0.93, the
          breaking's own station since 1187810, clears it, and he leans further over to her shoulder) */
-      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.93, M.ry, 0); pose(P, 'Idle_3', 1.2 + t * 0.3, true);
-      const on = f1Env(t, T.bag + 0.4, T.pull + 0.5, 0.8, 0.6);   // (his hand leaves her shoulder as she gets up)
+      /* (R35: Meshy's Idle_3 at its own pace (it was slowed to three tenths here), and no hand on her shoulder: no lean, no arm laid) */
+      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.93, M.ry, 0); pose(P, 'Idle_3', 1.2 + t, true);
+      const on = 0;
       /* (her shoulder is 0.7 m from his across the sofa's back: he leans over it to lay his hand there, as a person does;
          photographed 27 Nov, leaning 0.28 rad his left hand stopped short of her shoulder, over her bowed head) */
       f1Lean(P, 0.62 * on);
@@ -1392,15 +1387,9 @@
        its red knot glowing dully while it is the insert's subject */
     function keepPacket1(t, T) {
       const g = things.keepsake; if (!g) return;
-      if (t < T.pull + 0.3) { f1Drop(g, HER.bag.x + 0.02, HER.bag.y + 0.07, HER.bag.z, 0.4); }
-      else if (t < T.give) { const P = cast.grace; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1Palm(P, 'Left', _f1A);
-        /* (R20, 30 Nov: on her open palm, palm up, 2.5 cm over its middle; it was held under a palm turned down, fingers closed
-           on it, before) */
-        if (pm) f1Drop(g, pm.x, pm.y + 0.025, pm.z, 0.4); } }
-      else if (t < T.onPlate) { const P = cast.pho; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1PalmOn(P, 'Left', _f1A, 0.038);   // (at 0.025 his fingers stood in it: clipscan, 295)
-        /* (on his palm; then slid off his fingers onto the plate: from where his palm is to its place on the plate, eased) */
-        const s = keepSlide1(t, T);
-        if (pm) f1Drop(g, lp(pm.x, ON_CLOTH.plate.x, s), lp(pm.y, CLOTH_Y + 0.018, s), lp(pm.z, ON_CLOTH.plate.z, s), 0.2 + 0.4 * c01((t - T.give) / 1.0)); } }
+      /* (R35: no hand carries it. In her bag until the cut to the plate (T.place - 0.1), on the plate from the cut, as if just set
+         down there: its small sound at the cut, z_tail.js) */
+      if (t < T.place - 0.1) f1Drop(g, HER.bag.x + 0.02, HER.bag.y + 0.07, HER.bag.z, 0.4);
       else f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
       const k = f1Env(t, T.onPlate + 0.15, T.turn - 0.4, 0.8, 0.8);
       /* (its dull red breathing slowly, at M3's pulse, 52 a minute: the pull, held still on the plate) */
@@ -1538,24 +1527,19 @@
            from his side, his face as he asks her is a lost profile (photographed 27 Nov: the back of his head and his ear). So
            a phone holds HER, whom he asks, with his open hand reaching across the cloth into the picture toward her; a desk
            holds his face and his hand) */
-        { t: 0, name: 'hand', eye, at: [0.62, 0.91, 1.32], fp: 52, fd: 50, hold: () => [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [handAt[0], handAt[1], handAt[2], 0.1]], back: 0.45, fmax: 60,
-          atP: () => { const g = graceFace(); return [lp(handAt[0], g[0], 0.58), lp(handAt[1], g[1] - 0.1, 0.58), lp(handAt[2], g[2], 0.58)]; },
-          holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.13], [handAt[0], handAt[1], handAt[2], 0.08]]; } },
-        { t: T.bag - 0.6, name: 'hand', eye: [eye[0] - 0.08, eye[1], eye[2] - 0.05], at: [0.6, 0.85, 1.22], fp: 50, fd: 48, hold: () => [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [handAt[0], handAt[1], handAt[2], 0.1]], back: 0.45, fmax: 60,
-          atP: () => { const g = graceFace(); return [lp(handAt[0], g[0], 0.6), lp(handAt[1], g[1] - 0.1, 0.6), lp(handAt[2], g[2], 0.6)]; },
-          holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.13], [handAt[0], handAt[1], handAt[2], 0.08]]; } },
+        /* (R35, 30 Nov: no hand reaches across the cloth now: his teacher asks, and the picture holds HER, whom he asks, from where
+           he kneels; the desk's wider lens holds his teacher's face beside hers) */
+        { t: 0, name: 'ask', eye, at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.18, g[2] + 0.12]; }, fp: 48, fd: 46, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
+          holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
+        { t: T.bag - 0.6, name: 'ask', eye: [eye[0] - 0.08, eye[1], eye[2] - 0.05], at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.2, g[2] + 0.12]; }, fp: 46, fd: 44, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
+          holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
         /* across the table to her: her face, both hands, the packet */
         { t: T.bag - 0.05, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] + 0.08, g[1] - 0.52, g[2] + 0.35]; }, fp: 46, fd: 44, cut: true,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [HER.bag.x, HER.bag.y + 0.1, HER.bag.z, 0.12], [KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2] - 0.1, 0.12]]; }, back: 0.4, fmax: 56 },
-        /* (photographed 27 Nov: on a phone her face and the two hands meeting over the table are 25 degrees apart, and the
-           packet passing was out of the picture. So the look goes down to the hands as she holds it out, and stays on them
-           as it is laid in his palm: the beat is seen on every screen) */
-        { t: T.pull + 0.9, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] + 0.06, g[1] - 0.53, g[2] + 0.4]; }, fp: 46, fd: 44,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2] - 0.1, 0.12]]; }, back: 0.4, fmax: 56 },
-        { t: T.give - 0.9, name: 'hands', eye, at: [KEEPG1.meet[0], KEEPG1.meet[1] + 0.05, KEEPG1.meet[2] - 0.02], fp: 44, fd: 38, hold: [[KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2], 0.2]], back: 0.3, fmax: 56 },
-        /* (and follows the packet in his palm as he draws it back to him, before the cut to the plate) */
-        { t: T.give + 0.25, name: 'hands', eye, at: [KEEPG1.meet[0], KEEPG1.meet[1] + 0.05, KEEPG1.meet[2] - 0.02], fp: 44, fd: 38, hold: [[KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2], 0.2]], back: 0.3, fmax: 56 },
-        { t: T.place - 0.15, name: 'hands', eye, at: [0.43, 0.7, 1.24], fp: 44, fd: 38, hold: [[0.43, 0.68, 1.24, 0.18]], back: 0.3, fmax: 56 },
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [HER.bag.x, HER.bag.y + 0.1, HER.bag.z, 0.12]]; }, back: 0.4, fmax: 56 },
+        /* (R35: her face as she gives her yes, pushing in a little; the hands' meeting over the cloth is not shot: the cut to the
+           plate shows the packet laid down) */
+        { t: T.pull + 0.9, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] + 0.06, g[1] - 0.3, g[2] + 0.25]; }, fp: 42, fd: 40,
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; }, back: 0.4, fmax: 56 },
         /* INSERT from above: the small white plate at the cloth's far corner, the packet and its red knot */
         /* (from the side away from his teacher: 27 Nov, the plate was moved within his reach, 0.75 m before his cushion, and
            an eye on his side of it would stand where his head comes down to it) */
@@ -1694,15 +1678,9 @@
       /* her long breath out, then quiet crying, her hands over her face (her written take's EARLY window only: its later fold
          to her knees is far more than the plan's "cries quietly": people/RECORD.md 4); her phone; her small thank you */
       if (P.acts.gcry && tau >= T.cry) { const u = c01((tau - T.cry) / 2.2); pose(P, 'gcry', lp(0.0, 1.6, smo(u)) + 0.05 * Math.sin(tau * 1.7) * u, false); }
-      else { const tk = P.acts.gsofa ? 'gsofa' : P.acts.wsit ? 'wsit' : 'Idle_3'; pose(P, tk, tk === 'gsofa' ? 0.3 : 0.8, false); }
-      const face = f1Env(tau, T.cry + 1.0, T.phone - 0.3, 0.9, 0.6);
-      if (face > 0.001) { const h = P.head; if (h) { P.group.updateWorldMatrix(true, true); h.getWorldPosition(_f1A); const fw = new THREE.Vector3(0, 0, 1).applyQuaternion(P.group.quaternion);
-        /* (rt is her right: her left hand to her left of her face, her right to her right. 27 Nov, photographed: given the
-           other way they crossed at the wrists before her chest, palms out) */
-        for (const [sd, sx] of [['L', -0.05], ['R', 0.05]]) { const rt = new THREE.Vector3(-fw.z, 0, fw.x); const at = _f1A.clone().addScaledVector(fw, 0.11).addScaledVector(rt, sx); at.y -= 0.02;
-          handTo(P, sd, [at.x, at.y, at.z], [rt.x * -sx * 4, 1, rt.z * -sx * 4], [-fw.x, 0, -fw.z], face, { out: 0.12, down: 0.35 }); } } }
-      const ph = f1Env(tau, T.phone + 1.6, T.phone + 4.2, 0.8, 0.8);
-      if (ph > 0.001) handTo(P, 'R', [GRPHONE1.x, GRPHONE1.y + 0.04, GRPHONE1.z], [-0.3, -0.6, 0.6], [0, -1, 0], ph, { out: 0.2, down: 0.3 });
+      else pose(P, P.acts.gsofa ? 'gsofa' : 'Idle_3', tau, true);   // (R35: Meshy's sit, playing on the film's clock as it comes)
+      /* (R35/R37, 30 Nov: no hand of hers laid by code: her crying is her bowed head over her lap and its sound; her phone is
+         turned over at the cut away from it, unseen) */
       f1Gaze(P, tau, [[0, [ON_CLOTH.plate.x, CLOTH_Y, ON_CLOTH.plate.z]], [T.cry, [0.4, 0.5, 0.4], 1.2], [T.phone + 0.3, () => [GRPHONE1.x, GRPHONE1.y, GRPHONE1.z], 0.6], [T.c2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.8], [T.g1 - 0.2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.5]], 0.8, 0.75, 0.05);
     }
     /* her phone: the play's own, on the sofa beside her (PLAY.md 4: things.herPhone), lit by his message; face down after */
@@ -1737,8 +1715,10 @@
           /* (turned over about its own lowest face: raised by its height as it turns, so it lies face down ON the cushion.
              27 Nov, clipscan: turned about its origin it lay in the cushion, 908 crossings) */
           ph.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(ph); F1.phoneH = Math.max(0, Math.min(0.03, bb.max.y - bb.min.y)); }
-        const down = smo(c01((tau - T.phone - 2.75) / 0.45)); ph.rotation.set(Math.PI * down, F1.phoneRy, 0); ph.position.y = F1.phoneY + F1.phoneH * down; ph.visible = true;
-        const lit = tau > T.phone - 0.05 && tau < T.phone + 2.8 ? 1 : 0; phoneLit1.q.position.set(ph.position.x, ph.position.y + 0.02, ph.position.z); phoneLit1.m.opacity = 0.55 * lit; phoneLit1.q.visible = lit > 0; }
+        /* (R35: face down at the cut back to her, T.phone + 2.45: no hand is drawn turning it, so it is turned where the picture
+           cannot see it) */
+        const down = tau >= T.phone + 2.45 ? 1 : 0; ph.rotation.set(Math.PI * down, F1.phoneRy, 0); ph.position.y = F1.phoneY + F1.phoneH * down; ph.visible = true;
+        const lit = tau > T.phone - 0.05 && tau < T.phone + 2.45 ? 1 : 0; phoneLit1.q.position.set(ph.position.x, ph.position.y + 0.02, ph.position.z); phoneLit1.m.opacity = 0.55 * lit; phoneLit1.q.visible = lit > 0; }
     }
     /* THE WISP: from the knot, a leap across the table down to the bowl he holds at the picture's foot (where the hands'
        pass draws it: its end is a point of his own frame, carried into the world each frame), its tail fading behind it */
@@ -1907,9 +1887,9 @@
         { t: T.cry - 0.05, name: 'cord', eye: UNTIE1, at: [lp(pk[0], UNTIE1[0] - 0.24, 0.33), pk[1] + 0.02, lp(pk[2], UNTIE1[2] - 0.16, 0.33)], fp: 32, fd: 27 },
         /* his eyes across the table: Grace and Marcus kneeling beside her */
         { t: T.cry, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.05, g[1] - 0.5, g[2] + 0.3]; }, fp: 46, fd: 40, cut: true,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         { t: T.phone - 0.05, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT: her phone on the cushion beside her, her right hand turning it face down: from above and behind her right
            shoulder, over the sofa's back (Marcus kneels before the sofa then, so its back is free; the first build stood this
            lens between her face and his, 0.4 m from his head and 0.5 m from hers) */
@@ -1919,12 +1899,12 @@
            his teacher's words to her (33.0) are said over her face, the camera on what they are about; the insert of his
            teacher's hands binding the packet is not shown) */
         { t: T.phone + 2.45, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40, cut: true,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT from above: his teacher's hands binding the packet with the white thread, as he speaks to her */
         /* (from the side away from his teacher, his hands coming to it from beyond: the plate is within his reach now, and
            he bends over it) */
         { t: T.c3 - 0.35, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* his eyes: his teacher's words to Marcus, Marcus's answer and her own small thank you, the two of them (Marcus standing
            behind the sofa at her shoulder: he rose while the insert was on); the camera on what the words are about (v21.30) */
         { t: T.c3 - 0.3, name: 'thanks', eye, at: () => { const g = graceFace(), m = mkHead(); return [lp(g[0], m[0], 0.4), lp(g[1], m[1], 0.45) - 0.06, lp(g[2], m[2], 0.4)]; }, fp: 46, fd: 40, cut: true,

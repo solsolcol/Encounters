@@ -141,14 +141,12 @@
     const MARCUS_FEET = 0.2;
     const GRACE_SITS = /^(gsofa|wsit|gcry|palmover|Sitting_Answering_Questions|rise)$/;
     { const S0 = at0('room', 'grace');
+      /* (R35/R36/R37, Chad, 30 Nov 2026: her takes are Meshy's own on her own Meshy rig, played AS THEY COME (people.sh): no
+         window cut from a take, no head damped, no pelvis turned upright, no hand, wrist or finger laid. She is only seated:
+         put on her seat's height, as every body is) */
       cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true,
-        win: { gsofa: [0.25, 1.6, 7.5] }, skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
-        seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' },
-        headDamp: { gsofa: [0.5, 'gsofa'] },
-        /* (R16: her gsofa leans her back into a sofa back that is lower now, 0.58 m, and she leaned on nothing: photographed.
-           Her pelvis is turned forward GRACE_SITUP degrees about its own joint, her thighs given back the turn so her legs lie
-           where they are laid, so she sits up on her seat as someone who has not settled in does) */
-        upright: { gsofa: { hips: GRACE_SITUP } } });
+        skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
+        seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
     /* HER FEET FLAT WHEN SHE STANDS (PLAY, 27 Nov; MEASURED, tools/probes/e5c1lab.mjs: at the end of `rise` her ankles stand
        0.19 m up and her toes 0.03, against 0.125 and 0.028 standing in her Idle_3. The written take stands her up on tiptoe,
@@ -193,9 +191,9 @@
       personSettle(P); P.mixer.update(0);
       P.feetFlat = tracks.map(T => T.side + T.part);
     }
-    whenReady(cast.grace, riseFeetFlat);
+    /* (R35: her stand-up is Meshy's Sit_to_Stand_Transition_F as it comes: riseFeetFlat, which rewrote the written take's feet,
+       and the resting hands' lay are not laid on it; her feet where her seat's legs put them) */
     whenReady(cast.grace, graceFeetOut);
-    whenReady(cast.grace, graceRestHands);
     /* MARCUS (the plan's 6; `p51marcus`, his full body `p51marcush`: CAST-3 is making him again without glasses at Chad's
        word, R7, under the same keys, so a new body drops in here unchanged) ON THE RATTAN CHAIR by her door (its cushion's
        top 0.42 m, measured), seated by his own posed skin; his rest the seated talk's upright first second, there and back
@@ -206,11 +204,11 @@
          wrung 135 to 160 degrees and his shoulders raised 16 to 18 (jointscan). At rest he sits in Chair_Sit_Idle_M's upright
          first second, his hands on his thighs, every joint in a real body's range (armRead: rolls 14 to 27, wrists within 16);
          the talk is still his take while he speaks) */
+      /* (R35/R36/R37: his takes are Meshy's own on his own Meshy rig, played as they come: no window, no shoulders let down, no
+         head damped, no hand laid) */
       cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Chair_Sit_Idle_M', centre: true,
-        skins: { 0: 'p51marcush' }, win: { Sitting_Answering_Questions: [0.2, 1.0, 9], Chair_Sit_Idle_M: [0.05, 0.9, 9] }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
-        seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) },
-        shoulders: { Sitting_Answering_Questions: 0.5, Idle_3: 1 },
-        headDamp: { Sitting_Answering_Questions: [0.3, 'Sitting_Answering_Questions'] } });
+        skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
+        seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
     /* (his hands clasped loosely in his lap, as a man waiting does (pexels 5699431), laid as Grace's (claspHands): his
@@ -218,7 +216,7 @@
        down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about
        90, shared between the elbow and the wrist (c_play.js rollSplit). Chair_Sit_Idle_M's own hands went into his inner
        thighs, and laid flat on his thighs on their edges they stood as claws (both photographed 30 Nov); laid only in that take) */
-    whenReady(cast.marcus, (P) => claspHands(P, MARCUS_FLAT, /^(Chair_Sit_Idle_M|Sitting_Answering_Questions)$/));
+    /* (R35: no lay of his hands: Chair_Sit_Idle_M's own, Meshy's, on his own rig) */
 
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and

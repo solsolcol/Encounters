@@ -118,7 +118,7 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     sfx(T.k1, 'ph51k1', 1);                                                    // "May I hold it? Only for a while."
     sfx(T.pull - 0.1, 'u51zip', 0.6);                                          // her bag's zip
-    sfx(T.onPlate - 0.04, 'u51plate', 0.6);                                    // the packet on the porcelain, as it lands (27 Nov: heard 0.74 s before it did)
+    sfx(T.place - 0.05, 'u51plate', 0.6);                                     // the packet on the porcelain, at the cut to it (R35: no hand carries it in)
     sfx(T.k2, 'ph51k2', 1);                                                    // "Hold the water. Whatever happens, keep it still."
     sfx(T.lift - 0.18, 'u51bowlup', 0.7);                                      // brass lifted off the cloth, the water's small slap
     /* THE CHANT begins (the play's own world sound: it carries on under the event and into the cord, PLAY.md 1) */

@@ -83,6 +83,33 @@
    "pre": 14042628
   }
  },
+ "grace1": {
+  "model_file": "masters/v29.0/src/people/first/first-original-grace.glb",
+  "rig": "01a22e4c-ee42-77d0-9c78-cd9928b9cc16",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 73106588,
+   "walk": 73348280
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     32,
+     52,
+     307,
+     243
+    ],
+    "credits": 12,
+    "size": 77465820,
+    "task": "01a22e50-ac55-7183-a44c-e9435c4be767"
+   }
+  }
+ },
  "grace_first": {
   "NOTE": "the FIRST throw (27 Nov 2026), set aside when Grace was made again at Meshy at Chad's R5 (\"Just use meshy\"); its files are src/people/first/first-*",
   "credits": 40,
@@ -191,6 +218,35 @@
     "motion": "01a21b45-80e1-7056-a6cf-76fbd90fc14c",
     "size": 51017628,
     "task": "01a21c0f-22ec-7656-bb08-17fe06c5c070"
+   }
+  }
+ },
+ "marcus3": {
+  "model_file": "masters/v29.0/src/people/original-marcus.glb",
+  "rig": "01a22e4c-edca-777c-a57f-86c802105db2",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 50370868,
+   "walk": 50621976
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     33,
+     307,
+     243,
+     56,
+     313,
+     441
+    ],
+    "credits": 18,
+    "size": 54516400,
+    "task": "01a22e50-ac85-70a7-9524-2ed2df1b3409"
    }
   }
  },

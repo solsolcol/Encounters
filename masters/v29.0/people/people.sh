@@ -36,6 +36,32 @@ one() {  # one <name> <near body> <full rigged body> <take args...>
 }
 WANT="$*"; all=0; [ -z "$WANT" ] && all=1
 go() { [ $all -eq 1 ] && return 0; for w in $WANT; do [ "$w" = "$1" ] && return 0; done; return 1; }
+# R35/R36/R37 (Chad, 30 Nov 2026: "Why didnt you just use the models as is from meshy with the animations from meshy";
+# "the whole meshy flow should include rigging and adding animations all directly from meshy"): EACH PERSON RIGGED AGAIN AT
+# MESHY FROM THE VERY MODEL IN THE GAME (their tasks had expired: meshy.py MODEL_FILE; `grace1` 66 joints, `marcus3` 72, every
+# finger) AND GIVEN MESHY'S OWN LIBRARY ANIMATIONS ON THAT RIG, played as they come: NO calming, nothing retargeted from another
+# body. The takes keep the names the chapter asks for: Grace's `gsofa` is Meshy's Chair_Sit_Idle_F (library 32), `rise` its
+# Sit_to_Stand_Transition_F (52), Sitting_Answering_Questions (307), Idle_3 (243), `Walking` her rig's own walk; Marcus's
+# Chair_Sit_Idle_M (33), Sitting_Answering_Questions (307), Idle_3 (243), Stand_and_Chat (56), Talk_with_Hands_Open (313),
+# Climb_Stairs (441), `Walking` his rig's own. The near body is the same 40,000 remesh laid on the new rig by riglod
+# (body-<name>-40000.glb). Each file is written BESIDE (src/people/out-*) and moved over assets/, so no hard link in dist/ or a
+# snapshot changes under a live build. RETARGETED=1 runs the old lines below.
+if [ -z "$RETARGETED" ]; then
+  meshy() { # meshy <name> <near> <full> <takes...>
+    n=$1; body=$2; full=$3; shift 3; log=$SRC/$n-people.log; : > $log
+    node tools/mergetakes.mjs merge $body $SRC/merged-$n.glb "$@" >> $log 2>&1 || { echo "$n: merge failed (see $log)"; return; }
+    if prep $SRC/merged-$n.glb $SRC/out-p51$n.glb 2048 $log; then rm $SRC/merged-$n.glb; else echo "$n: prep failed (see $log)"; return; fi
+    PHEADK=${HHEADK:-1} prep $full $SRC/out-p51${n}h.glb 2048 $log || { echo "$n: full prep failed (see $log)"; return; }
+    mv $SRC/out-p51$n.glb assets/p51$n.glb && mv $SRC/out-p51${n}h.glb assets/p51${n}h.glb
+    echo "$n -> assets/p51$n.glb ($(node tools/tricount.mjs --n assets/p51$n.glb)), assets/p51${n}h.glb ($(node tools/tricount.mjs --n assets/p51${n}h.glb))"
+  }
+  go grace && meshy grace $SRC/body-grace1-40000.glb $SRC/rigged-grace1.glb \
+    $SRC/take-grace1-lib.glb:gsofa,rise,Sitting_Answering_Questions,Idle_3 $SRC/take-grace1-walking.glb:Walking
+  go marcus && meshy marcus $SRC/body-marcus3-40000.glb $SRC/rigged-marcus3.glb \
+    $SRC/take-marcus3-lib.glb:Chair_Sit_Idle_M,Sitting_Answering_Questions,Idle_3,Stand_and_Chat,Talk_with_Hands_Open,Climb_Stairs \
+    $SRC/take-marcus3-walking.glb:Walking
+  echo PEOPLE DONE; exit 0
+fi
 # GRACE (1.60 m; 66 joints, every finger). Her takes (RECORD.md §4): Mala's stand, walk and listening (a woman's, brought in
 # at Mala's prep: not calmed again), Amma's seated rest and rise, the seated hermit's hand held out low and seated talk
 # (retargeted: people/retakes.sh), and the two motions written for her (people/MOTIONS.txt): gsofa (restless on the sofa,
