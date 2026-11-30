@@ -939,10 +939,10 @@
       /* (it comes up from under the lens and settles over his eyes, slipping down off them as his sight opens) */
       /* (drawn at last, at 9 cm up its lower edge stood at 79 % of a phone's picture, in the vignette's dark: no room under it,
          run v19's phone at 14.2 s; 1.5 cm higher it stands at about 64 %, the room's sliver under it) */
-      /* (3 cm lower and its lower edge tipped 10 degrees about the lens's line, so the room shows only as a thin sliver under
+      /* (2 cm lower and its lower edge tipped 10 degrees about the lens's line, so the room shows only as a thin sliver under
          it, thicker at the right: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at 14.2 s;
-         at 9.5 cm and 7 degrees, still the lowest sixth, run w25) */
-      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.075, -0.17);
+         at 9.5 cm and 7 degrees, still the lowest sixth, run w25; at 7.5 cm none at all, all black, run w26) */
+      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.085, -0.17);
       f2Cushion.rotation.order = 'ZXY';
       f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.18 + 0.02 * Math.sin(t * 0.7));
       f2Cushion.scale.setScalar(0.62);
@@ -1364,8 +1364,9 @@
              see it (the library's place: its hand a third of the way down the picture; in the reach the strip rode the
              picture's foot, never seen, photographed), one to his mouth, his hand under the tap; one pose at a time, each
              let back to rest before the next (two poses' shares never meet) */
-          /* (the strip held before him through the tap's water, and down as he takes them: the tap is heard, never shown) */
-          const r = f2bell(t, E.drawer - 0.2, E.drawer + 0.3, E.pills - 0.45, E.pills - 0.2), pl = f2bell(t, E.pills - 0.2, E.pills + 0.15, E.tap + 1.3, E.tap + 1.6);
+          /* (the strip held before him through the tap's water, and down as he takes them with it, as the water stops: the tap is
+             heard, never shown; let down 0.7 s sooner, the counter stood empty in the picture for a second, run w26's phone) */
+          const r = f2bell(t, E.drawer - 0.2, E.drawer + 0.3, E.pills - 0.45, E.pills - 0.2), pl = f2bell(t, E.pills - 0.2, E.pills + 0.15, E.sofa0 - 0.3, E.sofa0 + 0.05);
           const m = f2bell(t, E.pills + 0.8, E.pills + 1.05, E.tap - 0.2, E.tap + 0.1);
           /* (his hand out from under the water before it goes to his mouth: the two shares met from 7.9 to 8.2 s and the mouth
              took over the frame its share began, the reach dropped from 0.84 to nothing: run t16's phone at 8.1 s) */
@@ -1606,17 +1607,19 @@
     F2DW.tieEye = [F2DW.tableEye[0], F2DW.tableEye[1] - 0.09, F2DW.tableEye[2] - 0.28];
     F2DW.tieWant = [HIS.chair1.x - 0.02, F2DW.TOP + 0.15, HIS.dining.z - 0.37];
     /* THE INSERT'S OWN LENS, once his teacher's hands are drawn back from the wrist (the reach above still goes to tieWant,
-       where no wrist is drawn): sitting up, 12 cm in from where he sits, his eyes down to his left on his table, 23 degrees
+       where no wrist is drawn): sitting up, 12 cm in from where he sits, his eyes down to his left on his table, 28 degrees
        down and 42 to the left, on the breakfast his teacher brought (the paper bag and the two cups: their own sheets hold
        up close, the bag's about 3,900 texels a metre); his wrist at the picture's foot over the table's top between him and
        them. His teacher stands 29.6 degrees and more to the right of the look, past a desk's 27.5, his hands 31.9. On that
        lens (s = tan 18 / tan 26 = 0.67) his wrist, drawn 0.47 m off in the hands' pass (pushed 12 cm further off:
-       `insArm`), stands as a wrist 0.70 m off, 8 cm over the table (the table's top along its line is 0.84 m off). At 20
+       `insArm`), stands as a wrist 0.70 m off, 3 cm over the table (the table's top along its line is 0.75 m off). At 20
        degrees from his leaning eye, the wrist stood against his teacher's chest and filled a third of the picture, h20's
        insert at 140.9 s; looking straight down at the table, run w25, the table's own sheet (316 texels a metre) was drawn
        some 14 pixels a texel, smeared, its charts' seams light streaks) */
     F2DW.insEye = [HIS.chair1.x, 1.17, HIS.chair1.z - 0.12];
-    F2DW.insAim = [F2DW.food[0] - 0.03, F2DW.TOP + 0.07, F2DW.food[2] + 0.02];
+    /* (aimed 5 degrees lower than the breakfast's middle, so his wrist stands over the table before its bowl: aimed at its
+       middle, his forearm lay over the bowl's near rim, as if his hand went into it, run w26's phone at 140.9 s) */
+    F2DW.insAim = [F2DW.food[0] - 0.03, F2DW.TOP - 0.02, F2DW.food[2] + 0.02];
     F2DW.insFov = 36;
     F2DW.insArm = [0, 0, -0.12];
     const F2TIE = { geo: null }, _wa = new THREE.Vector3();
