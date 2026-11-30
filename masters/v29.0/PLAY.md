@@ -111,9 +111,14 @@ upright with the feet under the knees, the hands in the lap a third of the way t
 | shins from upright | 9.4 degrees out, leaning apart | 4.5 to 6 forward | 0 to 10 |
 | thighs | 8.7 down | 5.4 to 7.6 down | level to about 6 down on a seat at knee height |
 | trunk | 1 back (her upright turn never laid: her rig's `Spine01`, `Spine02`, `neck`) | 5 to 7 forward (`GRACE_SITUP` 8, laid by the shared uprightInit now that it reads a Meshy rig's names: assemble.py EDITS) | upright to 10 forward |
-| hands | open beside her hips, the right behind her hip, 0.56 m up | in her lap, the right on the back of the left (`GRACE_CROSS`, crossHands on `lapTop`), fingers curled `CURL` 0.3, 0.5, 0.25 rad, the right thumb across the left hand's back (`thumbTick`) | in the lap, together, a third of the way to the knees |
+| hands | open beside her hips, the right behind her hip, 0.56 m up | clasped loosely in her lap a third of the way to her knees, the right over the left, both on their edges, palms toward each other (`GRACE_CROSS`, c_cast.js `claspHands`: crossHands on `lapTop`, each hand turned `tilt` about its fingers' line), fingers curled `CURL` 0.3, 0.5, 0.25 rad (`curlHands`), the right thumb sweeping slowly (`thumbTick`), each forearm's turn shared between its two ends (`rollSplit`) | clasped in the lap, palms toward each other (pexels 5699431) |
 | seat into the cushion | 1.0 cm | 0.8 cm at most (`GRACE_HIPOVER` 0.195) | (a cushion gives) |
 | seat off the cushion (a float) | 0.5 cm | 0.6 cm at most | none |
+WHY ON THEIR EDGES (measured): her rig's bind holds the palms FORWARD (read from p51graceh.glb: palms facing +z with the arms
+at the sides; Marcus's the same), so a hand laid flat, palm down, needs the forearm turned about 180 degrees from the bind,
+more than a forearm with no twist bone can carry (jointscan's own measures, armRead: elbow and wrist -99 each even shared).
+Clasped on their edges, about 100, shared. Every lay tried is in the log of 30 Nov (palm down crossed, each hand on its own
+thigh, three tilts each way: the palm-up lays read as mangled fingers in the pictures and were refused).
 Her ankles at `GRACE_ANKLE_Z` 0.42 ahead of her place, `GRACE_KNEE_HALF` 0.05 aside of her middle, each knee's pole there,
 high and ahead (c_cast.js `graceFeetOut`).
 
@@ -169,3 +174,22 @@ phase, a same-sitting Continue, a replay by reset and one by the chapter selecto
 | Spirit Vision's reach | FILMS-2's finding (the city past 70 m un-inverted behind a curved edge) | the engine's default reach 70 m | `vision.rmax` 200, `sky` 190, outSecs 6.3 and inSecs 4.6 (2.2 and 1.6 × 200/70: the same pace through a room, open (6 m) in the same 0.6 s) |
 
 Not run in this sweep, and why: feetscan (the seated feet are laid to the floor by the seat's own leg-laying, their ankles measured in the lab, the standing feet measured above); fingerskin on the held things (the bowl, the phone and the lighter are held in the hands' pass by the engine's library hands, which have no skin to scan: the bowl is laid on the palm by `bowlInHands`, photographed); lensclip (helper CLIP's, not landed); walktest (no blocker, place or ground of the play changed in this pass: WORLD's walk of e5c1 stands).
+
+## 9 · Every hand in the play (R17, Chad 30 Nov 2026: "you dont always have to show the first person hands grabbing something, and can just show the object floating as being picked up"; CLAUDE.md, A HAND IS SHOWN ONLY WHERE IT CAN BE SHOWN RIGHT)
+
+Each hand the play puts on screen, its verdict (KEEP: measured by jointscan and fingerskin and photographed full size;
+FLOAT: the thing moves by itself, no hand drawn; NONE: no hand is drawn there at all), and the picture it was read in
+(tools/probes/e5c1lab.mjs on a phone, 390 x 844 at 2x; the pictures live on the working machine, the names below).
+
+| where | whose hand | verdict | how | picture |
+|---|---|---|---|---|
+| the room, "Pour water into the bowl." | his | FLOAT (was the library's `reach` pose, a hand reaching at nothing) | the jug rises from the floor at his knee, comes over the bowl on its own side a hand's width over the rim, tips (1.15 rad) and pours a thin fall of water into it while the water rises, then goes back down (`flFly('jug')`, `JUGFLY`: up 0.8 s, tipped by 1.25, pouring to 3.15, home by 4.4; the pour's sound at the tip) | f_pour |
+| the room, "Light the candle." | his | FLOAT (was `reach`) | the lighter rises off the cloth to the small candle, leans in, its flame shows from the click, the wick catches at 1.15 s, and it goes back (`flFly('lighter')`, `LITFLY`) | f_lit, f_lit_close |
+| the room and the breaking, kneeling | his | NONE | no hand is drawn kneeling (the `lying` pose holds them out of the frame) | play3 02-room-poured |
+| the breaking, the bowl he carries | his | FLOAT (was both hands under the bowl, the library's `bowl` pose) | `FILMSAPI.helpers.float` at `floatAt.bowl`, 0.24 m lower, `BOWL_S`, every frame; hidden under every film; one bowl in one place with the keepsake's last picture and the cord's first | b_first |
+| three o'clock, in bed, getting up, walking, on one knee | his | NONE | no hand is drawn (the lying and standing poses of this chapter show none: photographed, play4 01 to 05) | play4 01-05 |
+| the decision, his phone at 3:03 | his | FLOAT (was in his right hand, `kit.hold`) | `FILMSAPI.helpers.float` at `floatAt.handPhone`, eased up over 0.5 s; hidden under every film | a_phone |
+| the room, the breaking: Grace seated | hers | KEEP, laid again | in her lap, the right on the back of the left, fingers curled, the right thumb moving across the left hand's back (3) | g_hands, g_front_low, g_player |
+| the room: Marcus seated | his | KEEP, laid again | his rest take held both palms up as if answering all the time (jointscan: right forearm wrung 135 to 160 degrees, shoulders raised 16 to 18); Chair_Sit_Idle_M's own hands went into his inner thighs and his hands laid flat on their edges on his thighs stood as claws (both photographed); now he rests in Chair_Sit_Idle_M's first second with his hands clasped in his lap as Grace's (`claspHands`, only in that take), the talk take only while he speaks | m_front, m_side2 |
+| the breaking: Marcus standing | his | KEEP, curled | the library's standing take held his fingers straight and spread, a rake (jointscan: 11 to 20 degrees between fingers); curled a little at rest (`curlHands`, `CURL_STAND`) | m_stand |
+| the room, the breaking: Grandmaster Pho | his | KEEP | jointscan: nothing past a real body's range in either phase | (jointscan joint1) |

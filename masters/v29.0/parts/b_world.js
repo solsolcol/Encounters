@@ -30,12 +30,7 @@
     w4doorleaf: "her timber front door, the street door to her stair and her bedroom door: episode 4 chapter 4's timber leaf",
     w5frontdoor: "his front door and his neighbours' on the corridor, tinted a dark veneer here: episode 4 chapter 5's door",
     w5slippers: "her shoes by her door on the landing: episode 4 chapter 5's slippers",
-    w4corrpots: "the plant on her landing: episode 4 chapter 4's corridor pots",
-    w3dracaena: "the plant in her front room's corner and on his balcony: episode 4 chapter 3's dracaena",
-    w5tablelamp: "her table lamp on the bookshelf: episode 4 chapter 5's (props/RECORD.md)",
     w4stool: "the stool his bedside clock and glass stand on: episode 4 chapter 4's",
-    w5cushion: "Grandmaster Pho's cushion, his own and her floor cushions: episode 4 chapter 5's (props/RECORD.md)",
-    w4fridge: "the fridge in her kitchenette: episode 4 chapter 4's (props/RECORD.md: it fits her flat better than his)",
     w4dintable: "her small dining table in the back room: episode 4 chapter 4's",
     w4dinechair: "her two dining chairs: episode 4 chapter 4's",
     w4streetlamp: "the street lamps of the shophouse row: episode 4 chapter 4's",
@@ -43,14 +38,12 @@
     e4sedanfar: "a car parked across the street (its light level): episode 4 chapter 1's",
     e4suvfar: "a car parked up the street (its light level): episode 4 chapter 1's",
     e4moto: "a motorbike parked at the kerb: episode 4 chapter 1's",
-    w3pchair: "the coffee shop's chairs stacked for the night, and his balcony chairs: episode 4 chapter 3's plastic chair",
+    w3pchair: "the coffee shop's chairs stacked for the night: episode 4 chapter 3's plastic chair (his balcony's are w51bchair, THINGS-3)",
+    w3t_hpicpho: "his teacher's photograph in the frame on his altar: Grandmaster Pho on his bench, the picture episode 4 chapter 3 took in the game for the hall (the same man, the same photograph)",
     e4buddha: "the small Buddha image on his altar: Chad's own (props/RECORD.md)",
-    w4framesmall: "his teacher's framed photograph on his altar: episode 4 chapter 4's frame (props/RECORD.md)",
     e4bag: "his own grey canvas bag by his front door, the white thread in it (the plan's 9.7): episode 4 chapter 2's, his",
     e4phone: "his own phone on his dining table: episode 4 chapter 2's, the same man's (props/RECORD.md)",
-    w3candlesmall: "the candles on her cloth and on his altar (props/RECORD.md)",
     w4bigbowl: "Grandmaster Pho's own bowl for the holy water (props/RECORD.md)",
-    w4clothesrack: "the clothes rack on his balcony (props/RECORD.md)",
     w5walllamp: "the wall lights of his corridor: episode 4 chapter 5's walkway lamps",
     w5frame: "the two pictures in his passage that tap the wall at three o'clock: episode 4 chapter 5's wall frame"
   };
@@ -914,17 +907,17 @@
       place('rattan', 'w51rattan', HER.rattan.x, 0, HER.rattan.z, HER.rattan.ry, { solid: [0.66, 0.66, 0.9] });
       place('shelf', 'w51shelf', HER.shelf.x, 0, HER.shelf.z, HER.shelf.ry, { solid: [0.82, 0.34, 1.4],
         done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (things.herLamp) things.herLamp.position.y = Math.max(0.5, bb.max.y - g.position.y); } });
-      things.herLamp = place('herLamp', 'w5tablelamp', 0.18, 1.39, 0, 0, { parent: things.shelf });
-      place('phoCushion', 'w5cushion', HER.pho.x, 0, HER.pho.z, 0);
-      place('hisCushion', 'w5cushion', HER.him.x, 0, HER.him.z - 0.05, 0.2);
-      place('cushionA', 'w5cushion', -0.7, 0, 2.3, 0.4); place('cushionB', 'w5cushion', -0.55, 0.121, 2.42, 0.9);
-      place('plant', 'w3dracaena', HER.plant.x, 0, HER.plant.z, 0.6, { solid: [0.6, 0.6, 1.5] });
+      things.herLamp = place('herLamp', 'w51lamp', 0.18, 1.39, 0, 0, { parent: things.shelf });
+      place('phoCushion', 'w51cushion', HER.pho.x, 0, HER.pho.z, 0);
+      place('hisCushion', 'w51cushion', HER.him.x, 0, HER.him.z - 0.05, 0.2);
+      place('cushionA', 'w51cushion', -0.7, 0, 2.3, 0.4); place('cushionB', 'w51cushion', -0.55, 0.119, 2.42, 0.9);
+      place('plant', 'w51fig', HER.plant.x, 0, HER.plant.z, 0.6, { solid: [0.6, 0.6, 1.5] });
       place('ceilFan', 'w5ceilfan', HER.fan.x, FRONT.ceil - 0.52, HER.fan.z, 0);
       place('bag', 'w51bag', HER.bag.x, HER.bag.y, HER.bag.z, -0.25);
       place('keepsake', 'w51keepsake', HER.bag.x + 0.02, HER.bag.y + 0.07, HER.bag.z, 0.4);
       place('holyBowl', 'w4bigbowl', ON_CLOTH.bowl.x, ON_CLOTH.bowl.y, ON_CLOTH.bowl.z, 0, { lift: 3, s: BOWL_S, done: tint(0xffd9a0, 1.0) });   // (a warm tint: the plan's brass, its silver file untouched)
-      place('candle1', 'w3candlesmall', ON_CLOTH.candle1.x, ON_CLOTH.candle1.y, ON_CLOTH.candle1.z, 0);
-      place('candle2', 'w3candlesmall', ON_CLOTH.candle2.x, ON_CLOTH.candle2.y, ON_CLOTH.candle2.z, 0);
+      place('candle1', 'w51candle', ON_CLOTH.candle1.x, ON_CLOTH.candle1.y, ON_CLOTH.candle1.z, 0);
+      place('candle2', 'w51candle', ON_CLOTH.candle2.x, ON_CLOTH.candle2.y, ON_CLOTH.candle2.z, 0);
       /* the ritual's small things (props: made by THINGS, drawn when keyed): the white plate, the lighter, the jug */
       place('plate', 'w51plate', ON_CLOTH.plate.x, ON_CLOTH.plate.y, ON_CLOTH.plate.z, 0);
       place('lighter', 'w51lighter', ON_CLOTH.lighter.x, ON_CLOTH.lighter.y, ON_CLOTH.lighter.z, 0.6);
@@ -935,7 +928,7 @@
       place('dinchairA', 'w4dinechair', -3.42, 0, 0.75, -Math.PI / 2, { solid: [0.48, 0.6, 0.9] });
       place('dinchairB', 'w4dinechair', -5.08, 0, 0.45, Math.PI / 2, { solid: [0.48, 0.6, 0.9] });
       place('laptop', 'w51laptop', -4.3, 0.722, 0.35, 0.3);
-      place('fridge', 'w4fridge', -5.18, 0, 2.6, Math.PI, { solid: [0.76, 0.76, 1.7] });
+      place('fridge', 'w51fridge', -5.18, 0, 2.6, Math.PI, { solid: [0.76, 0.76, 1.7] });
       place('takeaway', 'w51takeaway', -3.3, 0.9, 2.72, 0.4);
       /* her doors: the front door (open in the opening film, shut in play: `herDoor`), the bedroom's, the street's */
       const hp = new THREE.Group(); hp.position.set(FRONT.x0 - 0.075, 0, HER.door.hingeZ); hp.name = 'her front door'; herFlatG.add(hp); things.herDoorPivot = hp;
@@ -949,7 +942,7 @@
       const gp = new THREE.Group(); gp.position.set(FRONT.x0 - 0.2, 0, -1.86); gp.name = 'her gate'; herFlatG.add(gp); things.gatePivot = gp;
       stand('w4gate', -0.48, 0, 0.0, 0, { parent: gp, lift: 1.5 });
       place('shoes1', 'w5slippers', -3.2, 0, -2.66, 1.4, { parent: herFlatG }); place('shoes2', 'w5slippers', -3.52, 0, -2.46, 1.75, { parent: herFlatG });
-      place('landingPlant', 'w4corrpots', -3.94, 0, -2.25, Math.PI / 2, { parent: herFlatG, s: 0.6 });
+      place('landingPlant', 'w51snake', -3.94, 0, -2.25, Math.PI / 2, { parent: herFlatG });
       /* the stair's one tube, on the bay's far wall over the flight; the coffee shop's, inside its shutter */
       place('stairTube', 'w4tubelight', -1.6, 1.75, STAIR.z0 + 0.11, 0, { lift: 1.5 }); things.stairTube.rotation.x = -Math.PI / 2;
       place('shopTube', 'w4tubelight', -1.2, -0.42, 0.2, Math.PI / 2, { lift: 1.5 });
@@ -969,7 +962,7 @@
     /* ---------------------------------------------- HIS HOME's things (the plan's 5.4, 9.4, 9.8, 9.9) */
     const HIS = {
       door:    { x: HX - 3.8, z: LIV.z0, w: 0.8, hingeX: HX - 4.2 },     // his front door (the corridor's side at -z)
-      altar:   { x: HX - 4.29, z: 0.35, ry: Math.PI / 2, top: 1.0 },   // (top: its surface, measured 0.99 to 1.03 along it)    // the altar cabinet on the living room's left wall
+      altar:   { x: HX - 4.29 + 0.015, z: 0.35, ry: Math.PI / 2, top: 1.0 },   // (+0.015: THINGS-3's cabinet, its knobs 3 cm proud, its back off the wall)   // (top: its surface, measured 0.99 to 1.03 along it)    // the altar cabinet on the living room's left wall
       sofa:    { x: HX - 2.3, z: -0.95, ry: 0, seat: 0.443 },            // his sofa, facing his glass
       circle:  { x: HX - 2.2, z: 1.0, r: 0.75 },                         // the middle of the room's floor: the thread's circle (9.7)
       dining:  { x: HX + 0.75, z: -0.25, w: 1.6, d: 0.98, h: 0.69, ry: 0 },   // his dining table
@@ -988,11 +981,19 @@
       oven:    { x: HX + 1.75, y: 0.86, z: LIV.z0 + 0.62 }
     };
     {
-      place('altarcab', 'w51altarcab', HIS.altar.x, 0, HIS.altar.z, HIS.altar.ry, { solid: [0.9, 0.61, 1.1] });
+      place('altarcab', 'w51altarcab2', HIS.altar.x, 0, HIS.altar.z, HIS.altar.ry, { solid: [0.9, 0.64, 1.1] });
       /* on the altar: the Buddha image, his teacher's photograph, a candle, the flowers, and where the bottle goes */
       place('buddha', 'e4buddha', HIS.altar.x + 0.02, HIS.altar.top, HIS.altar.z, HIS.altar.ry, { lift: 3 });
-      place('photo', 'w4framesmall', HIS.altar.x - 0.05, HIS.altar.top, HIS.altar.z + 0.3, HIS.altar.ry + 0.25);
-      place('altarCandle', 'w3candlesmall', HIS.altar.x + 0.12, HIS.altar.top, HIS.altar.z - 0.24, 0);
+      /* (THINGS-3's frame, portrait: his teacher's photograph laid on its own `picture` material, cut to the picture's shape
+         from its middle and never stretched) */
+      place('photo', 'w51frame', HIS.altar.x - 0.05, HIS.altar.top, HIS.altar.z + 0.3, HIS.altar.ry + 0.25, { done: (m) => {
+        let pic = null; m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.name === 'picture') pic = { q, mt }; });
+        if (!pic || !have('w3t_hpicpho')) return;
+        pic.q.geometry.computeBoundingBox(); const bb = pic.q.geometry.boundingBox, d = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z].sort((a, b) => b - a), qa = d[1] / Math.max(1e-4, d[0]);   // (portrait: width over height)
+        loadImageTexture('w3t_hpicpho', 'image/jpeg').then(t => { if (!t || !alive) return; madeTex.push(t);
+          const ia = t.image.width / t.image.height; if (ia > qa) { t.repeat.set(qa / ia, 1); t.offset.set((1 - qa / ia) / 2, 0); } else { t.repeat.set(1, ia / qa); t.offset.set(0, (1 - ia / qa) / 2); }
+          pic.mt.map = t; pic.mt.color.setHex(0xffffff); pic.mt.needsUpdate = true; }).catch(() => {}); } });
+      place('altarCandle', 'w51candle', HIS.altar.x + 0.12, HIS.altar.top, HIS.altar.z - 0.24, 0);
       place('jasmine', 'w51jasmine', HIS.altar.x - 0.04, HIS.altar.top, HIS.altar.z - 0.34, 0);
       place('bottle', 'w51bottle', HIS.altar.x + 0.14, HIS.altar.top, HIS.altar.z - 0.08, 0); things.bottle.visible = false;   // set down by the film of home (9.4)
       place('hisSofa', 'w51sofa', HIS.sofa.x, 0, HIS.sofa.z, HIS.sofa.ry, { solid: [2.1, 0.9, 0.9] });
@@ -1013,9 +1014,12 @@
       place('hisBag', 'e4bag', HIS.bag.x, 0, HIS.bag.z, HIS.bag.ry);                                // his grey canvas bag by the door, the white thread in it (9.7)
       HIS.frames.forEach((f, i) => place('frame' + i, 'w5frame', f.x, f.y, f.z, Math.PI, { s: 0.55 }));
       /* the balcony: two plastic chairs, his clothes rack, a plant */
-      place('bchair1', 'w3pchair', HX - 3.4, -0.05, 3.3, 0.3); place('bchair2', 'w3pchair', HX - 2.6, -0.05, 3.4, -0.2);
-      place('rack', 'w4clothesrack', HX + 1.9, -0.05, 3.35, 0, { done: tint(0xd8d8d8) });
-      place('bplant', 'w3dracaena', HX + 2.6, -0.05, 3.6, 1.2);
+      place('bchair1', 'w51bchair', HX - 3.4, -0.05, 3.3, 0.3); place('bchair2', 'w51bchair', HX - 2.6, -0.05, 3.4, -0.2);
+      place('rack', 'w51rack', HX + 1.9, -0.05, 3.35, 0);
+      /* (the palm off the rack: its right wing reaches HX + 2.575 and the balcony ends at HX + 3.0, less than the palm's
+         fronds' 0.49 from its middle; so it stands between the chairs and the sliding door, x HX - 1.6, its fronds clear of
+         the door's frame at HX - 0.7 and of the rail) */
+      place('bplant', 'w51palm', HX - 1.6, -0.05, 3.6, 1.2);
       /* his doors: the front door (shut in play, `hisDoor`), the bedroom's (ajar at bedtime, open in play), the sliding glass */
       const dp = new THREE.Group(); dp.position.set(HIS.door.hingeX, 0, LIV.z0 - 0.075); dp.name = 'his front door'; hisG.add(dp); things.hisDoorPivot = dp;
       stand('w5frontdoor', 0.4, 0, 0, 0, { parent: dp, done: tint(0x5a4a40, 0.55) });

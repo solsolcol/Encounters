@@ -31,6 +31,8 @@ await frames(20);
    one boot) */
 const VIEWS2 = JSON.parse(process.env.VIEWS2 || '[]');
 for (const [name, x, y, z, lx, ly, lz, fov, hide = 1] of VIEWS.concat(process.env.PRE2 ? [['@PRE2']] : [], VIEWS2)) {
+  /* (["@JS", "<code>"] anywhere in VIEWS or VIEWS2: a snippet run in the page there, its answer printed, a third state and on) */
+  if (name === '@JS') { const r = await p.evaluate((src) => { const S = window.__enc.stage, E = window.__enc; return String(new Function('S', 'E', src)(S, E)); }, x); console.log('JS', r); await frames(20); continue; }
   if (name === '@PRE2') { const r = await p.evaluate((src) => { const S = window.__enc.stage, E = window.__enc; return String(new Function('S', 'E', src)(S, E)); }, process.env.PRE2); console.log('PRE2', r); await frames(20); continue; }
   await p.evaluate(([x, y, z, lx, ly, lz, fov, hide]) => { const E = window.__enc; E.kit.pose('lying', { y, yaw: 0, span: 9, pitchLo: -1.5, pitchHi: 1.5, secs: 0.01 }); E.kit.root(true);
     E.yaw.position.set(x, y, z); const dx = lx - x, dz = lz - z, dy = ly - y; E.yaw.rotation.y = Math.atan2(-dx, -dz); E.pitch.rotation.x = Math.atan2(dy, Math.hypot(dx, dz));

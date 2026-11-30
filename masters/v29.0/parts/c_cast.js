@@ -77,16 +77,31 @@
        left hand's fingers toward her right knee and the right's toward her left, the right laid on the left's back
        (GRACE_CROSS.over above the left palm's own lap). Laid by the seated people's own layer (crossHands, on her lap's heights:
        c_play.js lapTop), solved once she sits as she sits, and drawn only in her rest (gsofa) */
-    const GRACE_CROSS = { at: 0.33, L: { dx: 0.03, dz: 0.015, yaw: -0.9, pole: [1, -0.6, -0.4] }, R: { dx: 0, dz: -0.005, yaw: 0.8, pole: [-1, -0.6, -0.4] }, over: 0.03 };
-    function graceRestHands(P) {
+    /* (MEASURED, 30 Nov, by jointscan's own measures in the page over 90 lays (c_play.js armRead): laid palm down, both
+       forearms' skin was wrung (elbow -120, wrists -78 and -87). Her left hand lies on its back in her lap (turned `tilt` about
+       its fingers' line), her right on its side across it (the right's thumb then lies over the left palm and fingers), and
+       each forearm's turn is shared between its two ends (rollSplit): elbows -37 and -35, wrists -37 and -35, every wrist
+       within 12 degrees sideways and 7 bent). Her rig's bind holds the palms FORWARD (measured from its file), so a hand laid
+       palm down needs the forearm turned about 180 degrees (measured: elbow and wrist -99 each after sharing), past what a
+       forearm with no twist bone carries; held on their edges, the palms toward each other as in a real woman's clasped hands
+       (the photographs), about 100, shared: elbows -50 and -25, wrists the same. The curl and the thumb as below) */
+    const GRACE_CROSS = { at: 0.33, L: { dx: 0.03, dz: 0.015, yaw: -0.6, pole: [1, -0.6, -0.4], tilt: 1.65 }, R: { dx: 0, dz: -0.005, yaw: 0.54, pole: [-1, -0.6, -0.4], tilt: 1.3 }, over: 0.03 };
+    /* (two hands clasped loosely in a seated lap, `C` as GRACE_CROSS: laid by crossHands on the lap's heights, the right on
+       the left, each turned `tilt` on its edge, drawn only in the take `only`) */
+    function claspHands(P, C, only) {
       const loc = (n) => { const b = P.bone[n] || P.bone['mixamorig:' + n]; return b ? P.group.worldToLocal(b.getWorldPosition(new THREE.Vector3())) : null; };
-      const top = lapTop(P);                                     // (it lays her as she sits first: her knees are read where they lie)
+      const top = lapTop(P);                                     // (it lays the body as it sits first: the knees are read where they lie)
       P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), kl = loc('LeftLeg'); if (!hl || !hr || !kl) return;
-      const mx = (hl.x + hr.x) / 2, at = hl.z + GRACE_CROSS.at * (kl.z - hl.z), C = GRACE_CROSS;
+      const mx = (hl.x + hr.x) / 2, at = hl.z + C.at * (kl.z - hl.z);
       const L = { x: mx + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: mx + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
       R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
-      P.graceHands = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = /^gsofa$/;
+      P.clasped = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = only;
+      if (P.restHands) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd], tl = C[sd].tilt; if (!r || !tl) continue;
+        const n0 = r.n.clone(); r.n.applyAxisAngle(r.f, tl).normalize(); r.W.addScaledVector(n0, 0.02).addScaledVector(r.n, -0.02); }
+      if (P.restHands && C.drop) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd]; if (r) r.W.y -= C.drop; }
     }
+    function graceRestHands(P) { claspHands(P, GRACE_CROSS, /^gsofa$/); }
+
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
     const MARCUS_FEET = 0.2;
@@ -153,13 +168,24 @@
        slowly (Chair_Sit_Idle_M sinks his fingertips into his thighs: people/RECORD.md 8.4). A new body: met only here */
     const MARCUS_SEAT = (STATION.room.marcus && STATION.room.marcus.y) || 0.42;
     { const S0 = at0('room', 'marcus');
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sitting_Answering_Questions', centre: true,
-        skins: { 0: 'p51marcush' }, win: { Sitting_Answering_Questions: [0.2, 1.0, 9] }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
+      /* (R17, 30 Nov: his rest was the seated talk's first second, both palms up as if answering all the time, his right forearm
+         wrung 135 to 160 degrees and his shoulders raised 16 to 18 (jointscan). At rest he sits in Chair_Sit_Idle_M's upright
+         first second, his hands on his thighs, every joint in a real body's range (armRead: rolls 14 to 27, wrists within 16);
+         the talk is still his take while he speaks) */
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Chair_Sit_Idle_M', centre: true,
+        skins: { 0: 'p51marcush' }, win: { Sitting_Answering_Questions: [0.2, 1.0, 9], Chair_Sit_Idle_M: [0.05, 0.9, 9] }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) },
         shoulders: { Sitting_Answering_Questions: 0.5, Idle_3: 1 },
         headDamp: { Sitting_Answering_Questions: [0.3, 'Sitting_Answering_Questions'] } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
+    /* (his hands clasped loosely in his lap, as a man waiting does (pexels 5699431), laid as Grace's (claspHands): his
+       rig's bind holds the palms FORWARD (measured from its file: palms facing +z, arms at its sides), so a palm laid flat
+       down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about
+       90, shared between the elbow and the wrist (c_play.js rollSplit). Chair_Sit_Idle_M's own hands went into his inner
+       thighs, and laid flat on his thighs on their edges they stood as claws (both photographed 30 Nov); laid only in that take) */
+    whenReady(cast.marcus, (P) => claspHands(P, GRACE_CROSS, /^Chair_Sit_Idle_M$/));
+
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). The evening's three stand
