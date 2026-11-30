@@ -440,12 +440,7 @@
     w4doorleaf: "her timber front door, the street door to her stair and her bedroom door: episode 4 chapter 4's timber leaf",
     w5frontdoor: "his front door and his neighbours' on the corridor, tinted a dark veneer here: episode 4 chapter 5's door",
     w5slippers: "her shoes by her door on the landing: episode 4 chapter 5's slippers",
-    w4corrpots: "the plant on her landing: episode 4 chapter 4's corridor pots",
-    w3dracaena: "the plant in her front room's corner and on his balcony: episode 4 chapter 3's dracaena",
-    w5tablelamp: "her table lamp on the bookshelf: episode 4 chapter 5's (props/RECORD.md)",
     w4stool: "the stool his bedside clock and glass stand on: episode 4 chapter 4's",
-    w5cushion: "Grandmaster Pho's cushion, his own and her floor cushions: episode 4 chapter 5's (props/RECORD.md)",
-    w4fridge: "the fridge in her kitchenette: episode 4 chapter 4's (props/RECORD.md: it fits her flat better than his)",
     w4dintable: "her small dining table in the back room: episode 4 chapter 4's",
     w4dinechair: "her two dining chairs: episode 4 chapter 4's",
     w4streetlamp: "the street lamps of the shophouse row: episode 4 chapter 4's",
@@ -453,14 +448,12 @@
     e4sedanfar: "a car parked across the street (its light level): episode 4 chapter 1's",
     e4suvfar: "a car parked up the street (its light level): episode 4 chapter 1's",
     e4moto: "a motorbike parked at the kerb: episode 4 chapter 1's",
-    w3pchair: "the coffee shop's chairs stacked for the night, and his balcony chairs: episode 4 chapter 3's plastic chair",
+    w3pchair: "the coffee shop's chairs stacked for the night: episode 4 chapter 3's plastic chair (his balcony's are w51bchair, THINGS-3)",
+    w3t_hpicpho: "his teacher's photograph in the frame on his altar: Grandmaster Pho on his bench, the picture episode 4 chapter 3 took in the game for the hall (the same man, the same photograph)",
     e4buddha: "the small Buddha image on his altar: Chad's own (props/RECORD.md)",
-    w4framesmall: "his teacher's framed photograph on his altar: episode 4 chapter 4's frame (props/RECORD.md)",
     e4bag: "his own grey canvas bag by his front door, the white thread in it (the plan's 9.7): episode 4 chapter 2's, his",
     e4phone: "his own phone on his dining table: episode 4 chapter 2's, the same man's (props/RECORD.md)",
-    w3candlesmall: "the candles on her cloth and on his altar (props/RECORD.md)",
     w4bigbowl: "Grandmaster Pho's own bowl for the holy water (props/RECORD.md)",
-    w4clothesrack: "the clothes rack on his balcony (props/RECORD.md)",
     w5walllamp: "the wall lights of his corridor: episode 4 chapter 5's walkway lamps",
     w5frame: "the two pictures in his passage that tap the wall at three o'clock: episode 4 chapter 5's wall frame"
   };
@@ -3966,17 +3959,18 @@
       place('rattan', 'w51rattan', HER.rattan.x, 0, HER.rattan.z, HER.rattan.ry, { solid: [0.66, 0.66, 0.9] });
       place('shelf', 'w51shelf', HER.shelf.x, 0, HER.shelf.z, HER.shelf.ry, { solid: [0.82, 0.34, 1.4],
         done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (things.herLamp) things.herLamp.position.y = Math.max(0.5, bb.max.y - g.position.y); } });
-      things.herLamp = place('herLamp', 'w5tablelamp', 0.18, 1.39, 0, 0, { parent: things.shelf });
-      place('phoCushion', 'w5cushion', HER.pho.x, 0, HER.pho.z, 0);
-      place('hisCushion', 'w5cushion', HER.him.x, 0, HER.him.z - 0.05, 0.2);
-      place('cushionA', 'w5cushion', -0.7, 0, 2.3, 0.4); place('cushionB', 'w5cushion', -0.55, 0.121, 2.42, 0.9);
-      place('plant', 'w3dracaena', HER.plant.x, 0, HER.plant.z, 0.6, { solid: [0.6, 0.6, 1.5] });
+      things.herLamp = place('herLamp', 'w51lamp', 0.18, 1.39, 0, 0, { parent: things.shelf });
+      place('phoCushion', 'w51cushion', HER.pho.x, 0, HER.pho.z, 0);
+      place('hisCushion', 'w51cushion', HER.him.x, 0, HER.him.z - 0.05, 0.2);
+      /* (cushion B on A, not over its edge: photographed 30 Nov, laid 15 cm aside it stood out flat over the floor) */
+      place('cushionA', 'w51cushion', -0.7, 0, 2.3, 0.4); place('cushionB', 'w51cushion', -0.66, 0.119, 2.35, 0.9);
+      place('plant', 'w51fig', HER.plant.x, 0, HER.plant.z, 0.6, { solid: [0.6, 0.6, 1.5] });
       place('ceilFan', 'w5ceilfan', HER.fan.x, FRONT.ceil - 0.52, HER.fan.z, 0);
       place('bag', 'w51bag', HER.bag.x, HER.bag.y, HER.bag.z, -0.25);
       place('keepsake', 'w51keepsake', HER.bag.x + 0.02, HER.bag.y + 0.07, HER.bag.z, 0.4);
       place('holyBowl', 'w4bigbowl', ON_CLOTH.bowl.x, ON_CLOTH.bowl.y, ON_CLOTH.bowl.z, 0, { lift: 3, s: BOWL_S, done: tint(0xffd9a0, 1.0) });   // (a warm tint: the plan's brass, its silver file untouched)
-      place('candle1', 'w3candlesmall', ON_CLOTH.candle1.x, ON_CLOTH.candle1.y, ON_CLOTH.candle1.z, 0);
-      place('candle2', 'w3candlesmall', ON_CLOTH.candle2.x, ON_CLOTH.candle2.y, ON_CLOTH.candle2.z, 0);
+      place('candle1', 'w51candle', ON_CLOTH.candle1.x, ON_CLOTH.candle1.y, ON_CLOTH.candle1.z, 0);
+      place('candle2', 'w51candle', ON_CLOTH.candle2.x, ON_CLOTH.candle2.y, ON_CLOTH.candle2.z, 0);
       /* the ritual's small things (props: made by THINGS, drawn when keyed): the white plate, the lighter, the jug */
       place('plate', 'w51plate', ON_CLOTH.plate.x, ON_CLOTH.plate.y, ON_CLOTH.plate.z, 0);
       place('lighter', 'w51lighter', ON_CLOTH.lighter.x, ON_CLOTH.lighter.y, ON_CLOTH.lighter.z, 0.6);
@@ -3987,7 +3981,7 @@
       place('dinchairA', 'w4dinechair', -3.42, 0, 0.75, -Math.PI / 2, { solid: [0.48, 0.6, 0.9] });
       place('dinchairB', 'w4dinechair', -5.08, 0, 0.45, Math.PI / 2, { solid: [0.48, 0.6, 0.9] });
       place('laptop', 'w51laptop', -4.3, 0.722, 0.35, 0.3);
-      place('fridge', 'w4fridge', -5.18, 0, 2.6, Math.PI, { solid: [0.76, 0.76, 1.7] });
+      place('fridge', 'w51fridge', -5.18, 0, 2.6, Math.PI, { solid: [0.76, 0.76, 1.7] });
       place('takeaway', 'w51takeaway', -3.3, 0.9, 2.72, 0.4);
       /* her doors: the front door (open in the opening film, shut in play: `herDoor`), the bedroom's, the street's */
       const hp = new THREE.Group(); hp.position.set(FRONT.x0 - 0.075, 0, HER.door.hingeZ); hp.name = 'her front door'; herFlatG.add(hp); things.herDoorPivot = hp;
@@ -4001,7 +3995,7 @@
       const gp = new THREE.Group(); gp.position.set(FRONT.x0 - 0.2, 0, -1.86); gp.name = 'her gate'; herFlatG.add(gp); things.gatePivot = gp;
       stand('w4gate', -0.48, 0, 0.0, 0, { parent: gp, lift: 1.5 });
       place('shoes1', 'w5slippers', -3.2, 0, -2.66, 1.4, { parent: herFlatG }); place('shoes2', 'w5slippers', -3.52, 0, -2.46, 1.75, { parent: herFlatG });
-      place('landingPlant', 'w4corrpots', -3.94, 0, -2.25, Math.PI / 2, { parent: herFlatG, s: 0.6 });
+      place('landingPlant', 'w51snake', -3.94, 0, -2.25, Math.PI / 2, { parent: herFlatG });
       /* the stair's one tube, on the bay's far wall over the flight; the coffee shop's, inside its shutter */
       place('stairTube', 'w4tubelight', -1.6, 1.75, STAIR.z0 + 0.11, 0, { lift: 1.5 }); things.stairTube.rotation.x = -Math.PI / 2;
       place('shopTube', 'w4tubelight', -1.2, -0.42, 0.2, Math.PI / 2, { lift: 1.5 });
@@ -4021,7 +4015,7 @@
     /* ---------------------------------------------- HIS HOME's things (the plan's 5.4, 9.4, 9.8, 9.9) */
     const HIS = {
       door:    { x: HX - 3.8, z: LIV.z0, w: 0.8, hingeX: HX - 4.2 },     // his front door (the corridor's side at -z)
-      altar:   { x: HX - 4.29, z: 0.35, ry: Math.PI / 2, top: 1.0 },   // (top: its surface, measured 0.99 to 1.03 along it)    // the altar cabinet on the living room's left wall
+      altar:   { x: HX - 4.29 + 0.015, z: 0.35, ry: Math.PI / 2, top: 1.0 },   // (+0.015: THINGS-3's cabinet, its knobs 3 cm proud, its back off the wall)   // (top: its surface, measured 0.99 to 1.03 along it)    // the altar cabinet on the living room's left wall
       sofa:    { x: HX - 2.3, z: -0.95, ry: 0, seat: 0.443 },            // his sofa, facing his glass
       circle:  { x: HX - 2.2, z: 1.0, r: 0.75 },                         // the middle of the room's floor: the thread's circle (9.7)
       dining:  { x: HX + 0.75, z: -0.25, w: 1.6, d: 0.98, h: 0.69, ry: 0 },   // his dining table
@@ -4040,11 +4034,19 @@
       oven:    { x: HX + 1.75, y: 0.86, z: LIV.z0 + 0.62 }
     };
     {
-      place('altarcab', 'w51altarcab', HIS.altar.x, 0, HIS.altar.z, HIS.altar.ry, { solid: [0.9, 0.61, 1.1] });
+      place('altarcab', 'w51altarcab2', HIS.altar.x, 0, HIS.altar.z, HIS.altar.ry, { solid: [0.9, 0.64, 1.1] });
       /* on the altar: the Buddha image, his teacher's photograph, a candle, the flowers, and where the bottle goes */
       place('buddha', 'e4buddha', HIS.altar.x + 0.02, HIS.altar.top, HIS.altar.z, HIS.altar.ry, { lift: 3 });
-      place('photo', 'w4framesmall', HIS.altar.x - 0.05, HIS.altar.top, HIS.altar.z + 0.3, HIS.altar.ry + 0.25);
-      place('altarCandle', 'w3candlesmall', HIS.altar.x + 0.12, HIS.altar.top, HIS.altar.z - 0.24, 0);
+      /* (THINGS-3's frame, portrait: his teacher's photograph laid on its own `picture` material, cut to the picture's shape
+         from its middle and never stretched) */
+      place('photo', 'w51frame', HIS.altar.x - 0.05, HIS.altar.top, HIS.altar.z + 0.3, HIS.altar.ry + 0.25, { done: (m) => {
+        let pic = null; m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.name === 'picture') pic = { q, mt }; });
+        if (!pic || !have('w3t_hpicpho')) return;
+        pic.q.geometry.computeBoundingBox(); const bb = pic.q.geometry.boundingBox, d = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z].sort((a, b) => b - a), qa = d[1] / Math.max(1e-4, d[0]);   // (portrait: width over height)
+        loadImageTexture('w3t_hpicpho', 'image/jpeg').then(t => { if (!t || !alive) return; madeTex.push(t);
+          const ia = t.image.width / t.image.height; if (ia > qa) { t.repeat.set(qa / ia, 1); t.offset.set((1 - qa / ia) / 2, 0); } else { t.repeat.set(1, ia / qa); t.offset.set(0, (1 - ia / qa) / 2); }
+          pic.mt.map = t; pic.mt.color.setHex(0xffffff); pic.mt.needsUpdate = true; }).catch(() => {}); } });
+      place('altarCandle', 'w51candle', HIS.altar.x + 0.12, HIS.altar.top, HIS.altar.z - 0.24, 0);
       place('jasmine', 'w51jasmine', HIS.altar.x - 0.04, HIS.altar.top, HIS.altar.z - 0.34, 0);
       place('bottle', 'w51bottle', HIS.altar.x + 0.14, HIS.altar.top, HIS.altar.z - 0.08, 0); things.bottle.visible = false;   // set down by the film of home (9.4)
       place('hisSofa', 'w51sofa', HIS.sofa.x, 0, HIS.sofa.z, HIS.sofa.ry, { solid: [2.1, 0.9, 0.9] });
@@ -4065,9 +4067,12 @@
       place('hisBag', 'e4bag', HIS.bag.x, 0, HIS.bag.z, HIS.bag.ry);                                // his grey canvas bag by the door, the white thread in it (9.7)
       HIS.frames.forEach((f, i) => place('frame' + i, 'w5frame', f.x, f.y, f.z, Math.PI, { s: 0.55 }));
       /* the balcony: two plastic chairs, his clothes rack, a plant */
-      place('bchair1', 'w3pchair', HX - 3.4, -0.05, 3.3, 0.3); place('bchair2', 'w3pchair', HX - 2.6, -0.05, 3.4, -0.2);
-      place('rack', 'w4clothesrack', HX + 1.9, -0.05, 3.35, 0, { done: tint(0xd8d8d8) });
-      place('bplant', 'w3dracaena', HX + 2.6, -0.05, 3.6, 1.2);
+      place('bchair1', 'w51bchair', HX - 3.4, -0.05, 3.3, 0.3); place('bchair2', 'w51bchair', HX - 2.6, -0.05, 3.4, -0.2);
+      place('rack', 'w51rack', HX + 1.9, -0.05, 3.35, 0);
+      /* (the palm off the rack: its right wing reaches HX + 2.575 and the balcony ends at HX + 3.0, less than the palm's
+         fronds' 0.49 from its middle; so it stands between the chairs and the sliding door, x HX - 1.6, its fronds clear of
+         the door's frame at HX - 0.7 and of the rail) */
+      place('bplant', 'w51palm', HX - 1.6, -0.05, 3.6, 1.2);
       /* his doors: the front door (shut in play, `hisDoor`), the bedroom's (ajar at bedtime, open in play), the sliding glass */
       const dp = new THREE.Group(); dp.position.set(HIS.door.hingeX, 0, LIV.z0 - 0.075); dp.name = 'his front door'; hisG.add(dp); things.hisDoorPivot = dp;
       stand('w5frontdoor', 0.4, 0, 0, 0, { parent: dp, done: tint(0x5a4a40, 0.55) });
@@ -6268,16 +6273,37 @@
        left hand's fingers toward her right knee and the right's toward her left, the right laid on the left's back
        (GRACE_CROSS.over above the left palm's own lap). Laid by the seated people's own layer (crossHands, on her lap's heights:
        c_play.js lapTop), solved once she sits as she sits, and drawn only in her rest (gsofa) */
-    const GRACE_CROSS = { at: 0.33, L: { dx: 0.03, dz: 0.015, yaw: -0.9, pole: [1, -0.6, -0.4] }, R: { dx: 0, dz: -0.005, yaw: 0.8, pole: [-1, -0.6, -0.4] }, over: 0.03 };
-    function graceRestHands(P) {
+    /* (MEASURED, 30 Nov, by jointscan's own measures in the page over 90 lays (c_play.js armRead): laid palm down, both
+       forearms' skin was wrung (elbow -120, wrists -78 and -87). Her left hand lies on its back in her lap (turned `tilt` about
+       its fingers' line), her right on its side across it (the right's thumb then lies over the left palm and fingers), and
+       each forearm's turn is shared between its two ends (rollSplit): elbows -37 and -35, wrists -37 and -35, every wrist
+       within 12 degrees sideways and 7 bent). Her rig's bind holds the palms FORWARD (measured from its file), so a hand laid
+       palm down needs the forearm turned about 180 degrees (measured: elbow and wrist -99 each after sharing), past what a
+       forearm with no twist bone carries; held on their edges, the palms toward each other as in a real woman's clasped hands
+       (the photographs), searched over 324 lays by jointscan's own measures (armRead, with its forearm's turn from thumb-up):
+       forearms turned 24 and 45 from thumb-up, rolls 30 and 32 shared, wrists within 12 sideways and 6 bent) */
+    const GRACE_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.8 }, R: { dx: 0, dz: -0.005, yaw: 0.8, pole: [-1, -0.6, -0.4], tilt: 1.5 }, over: 0.03 };
+    /* (Marcus's, searched the same way on his own body (the coordinator's check, 30 Nov): forearms turned 45 and 30 from thumb-up,
+       rolls 35 and 41 shared, wrists within 13 sideways and 26 bent) */
+    const MARCUS_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.5 }, R: { dx: 0, dz: -0.005, yaw: 0.72, pole: [-1, -0.6, -0.4], tilt: 1.2 }, over: 0.03 };
+    /* (two hands clasped loosely in a seated lap, `C` as GRACE_CROSS: laid by crossHands on the lap's heights, the right on
+       the left, each turned `tilt` on its edge, drawn only in the take `only`) */
+    function claspHands(P, C, only) {
       const loc = (n) => { const b = P.bone[n] || P.bone['mixamorig:' + n]; return b ? P.group.worldToLocal(b.getWorldPosition(new THREE.Vector3())) : null; };
-      const top = lapTop(P);                                     // (it lays her as she sits first: her knees are read where they lie)
+      const top = lapTop(P);                                     // (it lays the body as it sits first: the knees are read where they lie)
       P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), kl = loc('LeftLeg'); if (!hl || !hr || !kl) return;
-      const mx = (hl.x + hr.x) / 2, at = hl.z + GRACE_CROSS.at * (kl.z - hl.z), C = GRACE_CROSS;
-      const L = { x: mx + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: mx + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
-      R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
-      P.graceHands = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = /^gsofa$/;
+      const mx = (hl.x + hr.x) / 2, at = hl.z + C.at * (kl.z - hl.z);
+      /* (`sep`: each hand on its own thigh, on its edge, nothing passing between the other's fingers: `dx` out from that thigh's
+         hip joint, no hand over the other) */
+      const L = { x: (C.sep ? hl.x : mx) + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: (C.sep ? hr.x : mx) + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
+      if (C.sep) { L.lift = C.lift || 0; R.lift = C.lift || 0; } else R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
+      P.clasped = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = only;
+      if (P.restHands) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd], tl = C[sd].tilt; if (!r || !tl) continue;
+        const n0 = r.n.clone(); r.n.applyAxisAngle(r.f, tl).normalize(); r.W.addScaledVector(n0, 0.02).addScaledVector(r.n, -0.02); }
+      if (P.restHands && C.drop) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd]; if (r) r.W.y -= C.drop; }
     }
+    function graceRestHands(P) { claspHands(P, GRACE_CROSS, /^gsofa$/); }
+
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
     const MARCUS_FEET = 0.2;
@@ -6344,13 +6370,24 @@
        slowly (Chair_Sit_Idle_M sinks his fingertips into his thighs: people/RECORD.md 8.4). A new body: met only here */
     const MARCUS_SEAT = (STATION.room.marcus && STATION.room.marcus.y) || 0.42;
     { const S0 = at0('room', 'marcus');
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sitting_Answering_Questions', centre: true,
-        skins: { 0: 'p51marcush' }, win: { Sitting_Answering_Questions: [0.2, 1.0, 9] }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
+      /* (R17, 30 Nov: his rest was the seated talk's first second, both palms up as if answering all the time, his right forearm
+         wrung 135 to 160 degrees and his shoulders raised 16 to 18 (jointscan). At rest he sits in Chair_Sit_Idle_M's upright
+         first second, his hands on his thighs, every joint in a real body's range (armRead: rolls 14 to 27, wrists within 16);
+         the talk is still his take while he speaks) */
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Chair_Sit_Idle_M', centre: true,
+        skins: { 0: 'p51marcush' }, win: { Sitting_Answering_Questions: [0.2, 1.0, 9], Chair_Sit_Idle_M: [0.05, 0.9, 9] }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) },
         shoulders: { Sitting_Answering_Questions: 0.5, Idle_3: 1 },
         headDamp: { Sitting_Answering_Questions: [0.3, 'Sitting_Answering_Questions'] } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
+    /* (his hands clasped loosely in his lap, as a man waiting does (pexels 5699431), laid as Grace's (claspHands): his
+       rig's bind holds the palms FORWARD (measured from its file: palms facing +z, arms at its sides), so a palm laid flat
+       down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about
+       90, shared between the elbow and the wrist (c_play.js rollSplit). Chair_Sit_Idle_M's own hands went into his inner
+       thighs, and laid flat on his thighs on their edges they stood as claws (both photographed 30 Nov); laid only in that take) */
+    whenReady(cast.marcus, (P) => claspHands(P, MARCUS_CROSS, /^Chair_Sit_Idle_M$/));
+
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). The evening's three stand
@@ -6955,8 +6992,9 @@
       if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); }
       if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); }
       const C = 0.012, M = new Map(), v = new THREE.Vector3(), key = (x, z) => Math.round(x / C) * 4096 + Math.round(z / C);
-      /* (the LAP's heights only: nothing more than 22 cm over the hip joints, or a column over the thighs read her chest) */
-      const hb = P.bone.Hips || P.bone['mixamorig:Hips'], capY = hb ? P.group.worldToLocal(hb.getWorldPosition(new THREE.Vector3())).y + 0.22 : Infinity;
+      /* (the LAP's heights only: nothing more than 13 cm over the hip joints, or a column over the thighs read her chest, and
+         Marcus's shirt over his belt read as his lap: photographed 30 Nov, his clasped hands stood before his belly) */
+      const hb = P.bone.Hips || P.bone['mixamorig:Hips'], capY = hb ? P.group.worldToLocal(hb.getWorldPosition(new THREE.Vector3())).y + 0.13 : Infinity;
       for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
         const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)/.test(b.name));
         for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
@@ -6964,6 +7002,45 @@
           const k = key(v.x, v.z); if (!(M.get(k) >= v.y)) M.set(k, v.y); } }
       return (x, z) => { let m = -Infinity; const cx = Math.round(x / C), cz = Math.round(z / C);
         for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) { const y = M.get((cx + dx) * 4096 + cz + dz); if (y > m) m = y; } return m; };
+    }
+    /* (each arm as jointscan reads it (tools/probes/jointscan.mjs: the same measures), for the lab to try a hand's lay against:
+       the forearm's roll against the upper arm and the hand's against the forearm, each its turn about its own line now
+       against at bind (a rig with no twist bones carries the whole of a forearm's turn at one of them: over 70 at the elbow
+       or 50 at the wrist is skin wrung); the way the palm faces (up +) and the wrist's bend and sideways bend) */
+    function armRead(who) {
+      const P = cast[who]; if (!P || !P.ready) return null;
+      const sk = (P.lv[1] || []).find(q => q && q.skeleton) ? (P.lv[1] || []).find(q => q && q.skeleton).skeleton : null; if (!sk) return null;
+      const D = 180 / Math.PI, bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null, W = (b) => b.getWorldPosition(new THREE.Vector3());
+      const bindQ = (b) => { const i = sk.bones.indexOf(b); if (i < 0) return null; const q = new THREE.Quaternion(); new THREE.Matrix4().copy(sk.boneInverses[i]).invert().decompose(new THREE.Vector3(), q, new THREE.Vector3()); return q; };
+      const worldQ = (b) => { const q = new THREE.Quaternion(); b.matrixWorld.decompose(new THREE.Vector3(), q, new THREE.Vector3()); return q; };
+      const rollOf = (pa, ch, axis) => { const pb = bindQ(pa), cb = bindQ(ch); if (!pb || !cb) return null; const qb = pb.clone().invert().multiply(cb), qn = worldQ(pa).invert().multiply(worldQ(ch)), d = qb.clone().invert().multiply(qn), a = axis.clone().normalize();
+        let t = 2 * Math.atan2(d.x * a.x + d.y * a.y + d.z * a.z, d.w) * D; if (t > 180) t -= 360; if (t < -180) t += 360; return +t.toFixed(1); };
+      P.group.updateWorldMatrix(true, true); const out = {};
+      for (const [S0, side] of [['Left', 1], ['Right', -1]]) { const ar = bone(S0 + 'Arm'), fa = bone(S0 + 'ForeArm'), hd = bone(S0 + 'Hand'), m1 = bone(S0 + 'HandMiddle1'), i1 = bone(S0 + 'HandIndex1'), k1 = bone(S0 + 'HandPinky1'); if (!ar || !fa || !hd || !m1) continue;
+        const wr = W(hd), el = W(fa), e = wr.clone().sub(el).normalize(), f = W(m1).sub(wr).normalize(), ac = W(i1).sub(W(k1)); ac.addScaledVector(f, -ac.dot(f)).normalize();
+        const n = new THREE.Vector3().crossVectors(f, ac).multiplyScalar(side).normalize(), ne = n.clone().addScaledVector(e, -n.dot(e)).normalize(), re = ac.clone().addScaledVector(e, -ac.dot(e)).normalize();
+        const sh = W(ar), u = el.clone().sub(sh).normalize(), phi = Math.acos(Math.max(-1, Math.min(1, u.dot(e)))) * D;
+        let turn = null; if (phi > 25) { const h = new THREE.Vector3().crossVectors(u, e).normalize(), med = h.clone().multiplyScalar(side), dn = u.clone().addScaledVector(e, -u.dot(e)).normalize();
+          turn = +(Math.atan2(ne.dot(dn), ne.dot(med)) * D).toFixed(1); }
+        out[S0[0]] = { forearmTurn: turn, elbowRoll: rollOf(ar, fa, hd.position.clone()), wristRoll: rollOf(fa, hd, m1.position.clone()), palmUp: +n.y.toFixed(2),
+          wristFlex: +(Math.atan2(f.dot(ne), f.dot(e)) * D).toFixed(1), wristDev: +(Math.atan2(f.dot(re), f.dot(e)) * D).toFixed(1) }; }
+      return out;
+    }
+    /* (each hand's fingers against the body under them: every point of the finger skin (weighted to a finger bone) set
+       against the lap's height under it (lapTop: the body without its arms); `sink` the deepest under that surface, `n` how
+       many points more than 3 mm under it: a fingertip sunk into a thigh) */
+    function handSink(who) {
+      const P = cast[who]; if (!P || !P.ready) return null;
+      const top = lapTop(P), v = new THREE.Vector3(), out = {};
+      if (P.restHands) restHandsLay(P);
+      P.group.updateMatrixWorld(true);
+      for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
+        const fb = q.skeleton.bones.map(b => (/(Left|Right)Hand((Index|Middle|Ring|Pinky|Thumb)\d)?$/.exec(b.name) || [])[1] || '');
+        for (let i = 0; i < pos.count; i++) { let w = 0, sd = ''; for (let c = 0; c < 4; c++) { const r = fb[si.getComponent(i, c)]; if (r) { w += sw.getComponent(i, c); sd = r; } } if (w < 0.5) continue;
+          q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          const t = top(v.x, v.z); if (!(t > -1)) continue; const d = t - v.y; const K = (out[sd] = out[sd] || { pts: 0, n: 0, sink: 0, clear: Infinity }); K.pts++;
+          if (d > 0.003) K.n++; if (d > K.sink && d < 0.08) K.sink = +d.toFixed(3); if (-d < K.clear && d < 0.08) K.clear = +(-d).toFixed(3); } }
+      return out;
     }
     /* (and the knobs of her seat, turned live for the lab: `dy` her height (+ lower), each ankle's place in her own frame
        (`ankZ` ahead of her place, `ankX` aside), each knee's pole, her trunk (`upright`, uprightLay's own terms) and her
@@ -6982,7 +7059,9 @@
       if (o.upright && P.upr) P.upr.take[tk] = Object.assign({}, o.upright);
       if (o.hands === false) { P.restHands = null; armsBack(P); }
       else if (o.hands) restHands(P, o.hands);
-      if (o.cross) { const top = lapTop(P); const r = crossHands(P, o.cross, top); if (P.restHands) P.restHands.only = /^gsofa$/; personSettle(P); return { cross: r }; }
+      if (o.cross) { const top = lapTop(P); const r = crossHands(P, o.cross, top); if (P.restHands) P.restHands.only = /^gsofa$/;
+        if (o.tilt && P.restHands) for (const sd in o.tilt) { const R = P.restHands.R[sd]; if (!R) continue; const n0 = R.n.clone(); R.n.applyAxisAngle(R.f, o.tilt[sd]).normalize(); R.W.addScaledVector(n0, 0.02).addScaledVector(R.n, -0.02); }
+        personSettle(P); return { cross: r }; }
       personSettle(P);
       return { offY: P.offY[tk], legs: LG ? Object.fromEntries(Object.entries(LG.R).map(([k, r]) => [k, { ank: r.ank.toArray().map(x => +x.toFixed(3)), pole: r.pole.toArray().map(x => +x.toFixed(3)) }])) : null };
     }
@@ -7186,7 +7265,7 @@
     const brk = { i: 0, retook: false, shares: [], spills: 0, on: false, held: null };
     function holdBowl(on) {
       if (!kit) return;
-      if (!on) { if (brk.held) { if (brk.held.parent) brk.held.parent.remove(brk.held); brk.held = null; }
+      if (!on) { if (brk.held) { const g = brk.held; brk.held = null; flPutAway(g); }
         if (things.holyBowl) things.holyBowl.visible = true; return; }
       if (brk.held || !have('w4bigbowl')) return;
       parseOnce('w4bigbowl').then(({ scene: src }) => {
@@ -7219,18 +7298,44 @@
        place across the cut), at the bowl's one size; HIS PHONE at three o'clock floats before him, its screen to him
        (floatAt.handPhone). The two carried things live in the hands' own scene (the lens's frame, found once through the
        engine's right arm), never under a film: a film's frames hide them (flTick runs every frame, the film's too) */
-    const FL = { root: null, fly: null, flame: null, stream: null, bowlK: 0, phoneK: 0 };
+    const FL = { root: null, fly: null, flame: null, stream: null, bowlK: 0, phoneK: 0, hid: new Set(), rootVis: null };
     const JUGFLY = { rise: 0.8, tip: 1.25, hold: 3.15, untip: 3.6, home: 4.4, angle: 1.15, spout: 0 };
     const LITFLY = { at: 0.8, wick: 1.15, off: 1.5, home: 2.25 };
     const fapi = () => { try { return FILMSAPI && FILMSAPI.helpers; } catch (e) { return null; } };
+    /* (THE HANDS' ROOT, the engine's, one step under the hands' scene: found once through the right arm. 30 Nov, the
+       coordinator and FILMS-1: hung on the scene itself, the two things were never drawn, the engine draws the hands' pass
+       only while its root holds a visible mesh) */
     function flRoot() {
       if (FL.root) return FL.root;
       if (!kit || !kit.hold) return null;
       const a = new THREE.Group(); kit.hold(a, { hand: 'right', bare: true });
-      let q = a; while (q.parent) q = q.parent;
+      let q = a; while (q.parent && !q.parent.isScene) q = q.parent;
       kit.hold(null, { hand: 'right' });
-      if (q.isScene && q !== world) FL.root = q;
+      if (q !== a && q.parent && q.parent.isScene && q.parent !== scene) FL.root = q;
       return FL.root;
+    }
+    /* (a carried thing floated in the root at the films' own place (floatAt, FILMS-1's numbers: one place for a thing across a
+       cut), the root's other children, his arms, hidden while it floats; no light is ever hidden or added, so the light
+       count never changes on screen: v15.1) */
+    const hasLight = (c) => { let y = false; c.traverse(q => { if (q.isLight) y = true; }); return y; };
+    function flShow(g, A, k, drop, sc) {
+      const root = flRoot(); if (!root || !g || !A) return;
+      if (g.parent !== root) root.add(g);
+      if (FL.rootVis == null) FL.rootVis = root.visible;
+      root.visible = true; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0);
+      for (const c of root.children) if (c !== brk.held && c !== phone5.g && c.visible && !hasLight(c)) { FL.hid.add(c); c.visible = false; }
+      g.visible = k > 0.001;
+      g.position.set(A.at[0], A.at[1] - drop - 0.35 * (1 - smo(c01(k))), A.at[2]);
+      g.rotation.set(A.tilt, 0, 0); if (sc) g.scale.setScalar(sc);
+    }
+    /* (leaving the chapter: both things out of the hands' root and his arms given back) */
+    function flRestore() { const b = brk.held, ph = phone5.g; brk.held = null; phone5.g = null; flPutAway(b); flPutAway(ph); }
+    /* (a carried thing put away: out of the root, and once nothing floats his arms and the root's own state given back) */
+    function flPutAway(g) {
+      if (g && g.parent) g.parent.remove(g);
+      if (brk.held || phone5.g) return;
+      for (const c of FL.hid) c.visible = true; FL.hid.clear();
+      if (FL.root && FL.rootVis != null) FL.root.visible = FL.rootVis; FL.rootVis = null;
     }
     /* (a thing on the table lifted, carried and set back by itself, in the world: its own place kept to come back to) */
     function flFly(name) {
@@ -7252,28 +7357,82 @@
        the end joint, about the line across the finger as it now lies (its own direction crossed with the palm's facing), so
        no rig axis is assumed. And the right thumb swung across the left hand's back. Each bone is laid after the mixer and
        its turn kept apart (OVER), so a bone the take does not move is never turned twice) */
-    const THUMB = { amp: 0.2, hz: 0.45 }, CURL = [0.3, 0.5, 0.25];
+    const THUMB = { amp: 0.2, hz: 0.45, ph: 0 }, CURL = [0.3, 0.5, 0.25];
     const OVER = new Map(), _thQ = new THREE.Quaternion(), _thP = new THREE.Quaternion(), _thN = new THREE.Vector3(), _thD = new THREE.Vector3(), _thA = new THREE.Vector3(), _thB = new THREE.Vector3();
     function overBase(b) { let o = OVER.get(b); if (!o) OVER.set(b, o = { base: new THREE.Quaternion(), wrote: new THREE.Quaternion(), on: false });
       if (o.on && b.quaternion.equals(o.wrote)) b.quaternion.copy(o.base); else o.base.copy(b.quaternion); o.on = false; return o; }
     function turnWorld(b, axis, ang) { b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(_thP);
       _thQ.setFromAxisAngle(axis, ang); const wq = _thP.clone().multiply(b.quaternion); wq.premultiply(_thQ);
       b.quaternion.copy(_thP.invert().multiply(wq)); b.updateWorldMatrix(false, true); }
-    function thumbTick() {
-      const P = cast.grace; if (!P || !P.ready) return;
-      const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;
+    /* (the fingers of one body curled by `curl` toward each palm, the palm's facing from `nOf(side)` (world), weight w) */
+    function curlHands(P, w, curl, nOf, gather = 0) {
       const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
-      const list = []; for (const sd of ['Left', 'Right']) for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (let k = 1; k <= 3; k++) { const b = bone(sd + 'Hand' + f + k); if (b) list.push([b, sd, k]); }
-      const th = bone('RightHandThumb1');
-      for (const [b] of list) overBase(b); if (th) overBase(th);
+      const list = P.curlList || (P.curlList = (() => { const L = []; for (const sd of ['Left', 'Right']) for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (let k = 1; k <= 3; k++) { const b = bone(sd + 'Hand' + f + k); if (b) L.push([b, sd, k]); } return L; })());
+      for (const [b] of list) overBase(b);
       if (!(w > 0.01)) return;
-      P.group.getWorldQuaternion(_thP); const gq = _thP.clone();
-      for (const [b, sd, k] of list) { const r = RH[sd === 'Left' ? 'L' : 'R']; if (!r) continue;
+      P.group.updateWorldMatrix(true, true); const NS = { Left: nOf('Left'), Right: nOf('Right') };
+      /* (`gather`: each finger's knuckle turned that share of the way toward the middle finger's line across the palm, the
+         fingers' spread closed: jointscan, 30 Nov, read Marcus's clasped fingers 14 to 18 degrees apart) */
+      if (gather > 0) for (const sd of ['Left', 'Right']) { const n = NS[sd]; if (!n) continue;
+        const mid = P.bone[sd + 'HandMiddle1'] || P.bone['mixamorig:' + sd + 'HandMiddle1'], mc = mid && mid.children.find(c => c.isBone); if (!mc) continue;
+        const dm = mc.getWorldPosition(new THREE.Vector3()).sub(mid.getWorldPosition(new THREE.Vector3())); dm.addScaledVector(n, -dm.dot(n)).normalize();
+        for (const [b, s2, k] of list) { if (s2 !== sd || k !== 1 || b === mid) continue; const ch = b.children.find(c => c.isBone); if (!ch) continue;
+          const d = ch.getWorldPosition(new THREE.Vector3()).sub(b.getWorldPosition(new THREE.Vector3())); d.addScaledVector(n, -d.dot(n)).normalize();
+          const ang = Math.atan2(new THREE.Vector3().crossVectors(d, dm).dot(n), d.dot(dm)); if (Math.abs(ang) < 1e-3) continue;
+          turnWorld(b, n, ang * gather * w); const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; } }
+      for (const [b, sd, k] of list) { const n = NS[sd]; if (!n) continue;
         const ch = b.children.find(c => c.isBone); if (!ch) continue;
         b.getWorldPosition(_thA); ch.getWorldPosition(_thB); _thD.subVectors(_thB, _thA).normalize();
-        _thN.copy(r.n).applyQuaternion(gq).normalize(); const ax = new THREE.Vector3().crossVectors(_thD, _thN); if (ax.lengthSq() < 1e-6) continue; ax.normalize();
-        turnWorld(b, ax, CURL[k - 1] * w); const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
-      if (th && RH.R) { const a = THUMB.amp * w * Math.sin(2 * Math.PI * THUMB.hz * wallClock.t);
+        const ax = new THREE.Vector3().crossVectors(_thD, n); if (ax.lengthSq() < 1e-6) continue; ax.normalize();
+        turnWorld(b, ax, curl[k - 1] * w); const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
+    }
+    /* (A FOREARM'S TURN SHARED between its two ends: these rigs have no twist bone, so a hand laid palm down or on its side
+       carries the forearm's whole turn at the elbow or at the wrist, and that one joint's skin is wrung (jointscan: over 70 at
+       the elbow, 50 at the wrist). The forearm is turned about its own line by half the difference and the hand turned back by
+       the same about that line, so the hand stays exactly where and how it was laid and each end carries half: a real
+       forearm turns along its whole length. Each bone laid after the mixer and its turn kept apart, OVER) */
+    const _rsQ = new THREE.Quaternion();
+    function rollSplit(P, w) {
+      const sk = P.rollSk || (P.rollSk = ((P.lv[1] || []).find(q => q && q.skeleton) || {}).skeleton); if (!sk) return;
+      const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
+      const bindQ = (b) => { const i = sk.bones.indexOf(b); if (i < 0) return null; const q = new THREE.Quaternion(); new THREE.Matrix4().copy(sk.boneInverses[i]).invert().decompose(new THREE.Vector3(), q, new THREE.Vector3()); return q; };
+      const roll = (pa, ch, axis) => { const qb = bindQ(pa).invert().multiply(bindQ(ch)), qn = pa.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ch.getWorldQuaternion(new THREE.Quaternion())), d = qb.invert().multiply(qn), a = axis.clone().normalize();
+        let t = 2 * Math.atan2(d.x * a.x + d.y * a.y + d.z * a.z, d.w); if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI; return t; };
+      for (const S0 of ['Left', 'Right']) { const ar = bone(S0 + 'Arm'), fa = bone(S0 + 'ForeArm'), hd = bone(S0 + 'Hand'), m1 = bone(S0 + 'HandMiddle1'); if (!ar || !fa || !hd || !m1) continue;
+        const of = overBase(fa), oh = overBase(hd); if (!(w > 0.01)) continue;
+        fa.updateWorldMatrix(true, true);
+        const ax = hd.position.clone().normalize(), e = roll(ar, fa, hd.position), wr = roll(fa, hd, m1.position), d = (wr - e) / 2 * w;
+        _rsQ.setFromAxisAngle(ax, d); fa.quaternion.multiply(_rsQ);
+        _rsQ.setFromAxisAngle(ax, -d); hd.quaternion.premultiply(_rsQ);
+        fa.updateWorldMatrix(false, true);
+        of.wrote.copy(fa.quaternion); of.on = true; oh.wrote.copy(hd.quaternion); oh.on = true; }
+    }
+    /* (a hand's palm facing read from its own bones, as jointscan reads it: the fingers' line crossed with the knuckles') */
+    function palmOf(P, sd) { const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null, hd = bone(sd + 'Hand'), m1 = bone(sd + 'HandMiddle1'), i1 = bone(sd + 'HandIndex1'), k1 = bone(sd + 'HandPinky1');
+      if (!hd || !m1 || !i1 || !k1) return null; const wr = hd.getWorldPosition(new THREE.Vector3()), f = m1.getWorldPosition(new THREE.Vector3()).sub(wr).normalize();
+      const ac = i1.getWorldPosition(new THREE.Vector3()).sub(k1.getWorldPosition(new THREE.Vector3())); ac.addScaledVector(f, -ac.dot(f)).normalize();
+      return new THREE.Vector3().crossVectors(f, ac).multiplyScalar(sd === 'Left' ? 1 : -1).normalize(); }
+    /* (Marcus standing behind her sofa in the breaking: the library's standing take holds his fingers straight and spread, a
+       rake (jointscan, 30 Nov: 11 to 20 degrees between fingers, curl 15 to 20); a hand hanging at rest is curled a little) */
+    const CURL_STAND = [0.25, 0.45, 0.2];
+    /* (Marcus's clasped hands curled further than hers, his fingers folded round the other hand rather than laid across it:
+       the coordinator's read, 30 Nov, of his first clasp: "the fingers cross in an X rather than interlacing") */
+    const CURL_M = [0.55, 0.85, 0.45];
+    function thumbTick() {
+      const M = cast.marcus; if (M && M.ready) {
+        const MRH = M.restHands && M.restHands.R, mw = MRH && MRH.R && MRH.L ? Math.min(1, M.w.Chair_Sit_Idle_M || 0) : 0;
+        rollSplit(M, mw); M.group.getWorldQuaternion(_thP); const mq = _thP.clone();
+        /* (one curl a frame: seated, about his laid palms; standing, about his own) */
+        if (mw > 0.01) curlHands(M, mw, CURL_M, (sd) => { const r = MRH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(mq).normalize() : null; }, 0.6);
+        else curlHands(M, Math.min(1, M.w.Idle_3 || 0), CURL_STAND, (sd) => palmOf(M, sd)); }
+      const P = cast.grace; if (!P || !P.ready) return;
+      const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;
+      const th = P.bone.RightHandThumb1 || P.bone['mixamorig:RightHandThumb1'] || null; if (th) overBase(th);
+      P.group.getWorldQuaternion(_thP); const gq = _thP.clone();
+      rollSplit(P, w);
+      curlHands(P, w, CURL, (sd) => { const r = RH && RH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(gq).normalize() : null; });
+      if (!(w > 0.01)) return;
+      if (th && RH.R) { const a = THUMB.amp * w * Math.sin(2 * Math.PI * THUMB.hz * wallClock.t + THUMB.ph);
         _thN.copy(RH.R.n).applyQuaternion(gq).normalize(); turnWorld(th, _thN, a); const o = OVER.get(th); o.wrote.copy(th.quaternion); o.on = true; }
     }
     /* (the lab's: a flight stopped at its moment t, to be photographed; null lets it go) */
@@ -7319,35 +7478,42 @@
       if (F.name === 'lighter') {
         const cd = things.candle2; let wick = new THREE.Vector3(ON_CLOTH.candle2.x, CLOTH_Y + 0.08, ON_CLOTH.candle2.z);
         if (cd && cd.userData.model) { cd.updateWorldMatrix(true, true); const b2 = new THREE.Box3().setFromObject(cd.userData.model); wick.set((b2.min.x + b2.max.x) / 2, b2.max.y, (b2.min.z + b2.max.z) / 2); }
-        const dir = new THREE.Vector3(F.p0.x - wick.x, 0, F.p0.z - wick.z).normalize();
-        /* (stood just aside of the wick on its own side, its top a little over the wick, leaning in) */
-        const stand = wick.clone().addScaledVector(dir, 0.035); stand.y = wick.y + 0.012 - F.h - F.base;
+        /* (it stands BESIDE the candle as he sees it, on the side it comes from, not between him and the candle: photographed
+           30 Nov from his place, held toward him it hid the candle's top) */
+        const toMe = new THREE.Vector3(STATION.room.at.x - wick.x, 0, STATION.room.at.z - wick.z).normalize(), dir = new THREE.Vector3(toMe.z, 0, -toMe.x);
+        if (dir.dot(new THREE.Vector3(F.p0.x - wick.x, 0, F.p0.z - wick.z)) < 0) dir.negate();
+        /* (stood just aside of the wick on its own side, its top a little under the wick and leaning in, so its flame is at the
+           wick: photographed 30 Nov, its top set over the wick stood it like a cap on the candle) */
+        /* (5.5 cm out, clear of the candle's 3 cm radius: photographed against its side at 3) */
+        const stand = wick.clone().addScaledVector(dir, 0.055); stand.y = wick.y - 0.02 - F.h - F.base;
         let pos, lean = 0;
         if (t < LITFLY.at) { pos = arc(F.p0, stand, t / LITFLY.at, 0.1); lean = smo(c01(t / LITFLY.at)); }
         else if (t < LITFLY.off) { pos = stand; lean = 1; }
         else if (t < LITFLY.home) { pos = arc(stand, F.p0, (t - LITFLY.off) / (LITFLY.home - LITFLY.off), 0.08); lean = 1 - smo(c01((t - LITFLY.off) / (LITFLY.home - LITFLY.off))); }
         else { flLand(); return; }
         g.position.copy(pos);
-        _flX.set(dir.z, 0, -dir.x); _flQ.setFromAxisAngle(_flX, -0.35 * lean);
+        _flX.set(dir.z, 0, -dir.x); _flQ.setFromAxisAngle(_flX, -0.5 * lean);
         g.quaternion.copy(F.q0).premultiply(_flQ); g.updateMatrixWorld(true);
         /* (its flame: a small light at its top from the click until it goes back) */
-        if (!FL.flame) { const m = new THREE.SpriteMaterial({ map: softDot(), color: 0xffb060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m);
-          FL.flame = new THREE.Sprite(m); FL.flame.scale.set(0.028, 0.045, 1); FL.flame.renderOrder = 4; world.add(FL.flame); }
+        /* (a small bright core in a warm glow, as the candles' own flames: photographed 30 Nov, one faint glow read as nothing) */
+        if (!FL.flame) { const mk = (c, o) => { const m = new THREE.SpriteMaterial({ map: softDot(), color: c, opacity: o, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m); return new THREE.Sprite(m); };
+          FL.flame = new THREE.Group(); const core = mk(0xfff0c0, 1), glow = mk(0xff9a40, 0.7); core.scale.set(0.012, 0.026, 1); glow.scale.set(0.05, 0.07, 1);
+          core.renderOrder = 5; glow.renderOrder = 4; FL.flame.add(glow, core); world.add(FL.flame); }
         const on = t > LITFLY.at - 0.15 && t < LITFLY.off;
         FL.flame.visible = on;
-        if (on) { _flB.set(0, F.base + F.h + 0.016, 0).applyQuaternion(g.quaternion).add(g.position); FL.flame.position.copy(_flB); }
+        /* (its flame leans out from its top to the wick while it is held there: a lighter's flame is lit beside the wick and
+           tipped to it) */
+        if (on) { _flB.set(0, F.base + F.h + 0.012, 0).applyQuaternion(g.quaternion).add(g.position);
+          _flA.copy(wick); _flA.y += 0.008; FL.flame.position.lerpVectors(_flB, _flA, 0.65 * lean); }
       }
     }
     /* every frame, the films' too: the flights, and the two carried things (never drawn under a film) */
     function flTick(wdt, st) {
       flFlyTick(wdt);
-      const H = fapi(), root = (brk.held || phone5.g) ? flRoot() : null, cine = st === 'cine';
-      if (brk.held) { FL.bowlK = 1;
-        if (H && H.float && root && H.floatAt && H.floatAt.bowl) H.float({ handsRoot: root }, brk.held, H.floatAt.bowl, FL.bowlK, 0.24, BOWL_S);
-        if (cine) brk.held.visible = false; }
-      if (phone5.g) { FL.phoneK = Math.min(1, FL.phoneK + wdt / 0.5);
-        if (H && H.float && root && H.floatAt && H.floatAt.handPhone) H.float({ handsRoot: root }, phone5.g, H.floatAt.handPhone, FL.phoneK, 0, 0);
-        if (cine) phone5.g.visible = false; }
+      const H = fapi(), cine = st === 'cine', at = H && H.floatAt;
+      /* (under a film, nothing is floated: the two things are hidden and the film draws its own) */
+      if (brk.held) { FL.bowlK = 1; if (cine) brk.held.visible = false; else if (at && at.bowl) flShow(brk.held, at.bowl, FL.bowlK, 0.24, BOWL_S); }
+      if (phone5.g) { FL.phoneK = Math.min(1, FL.phoneK + wdt / 0.5); if (cine) phone5.g.visible = false; else if (at && at.handPhone) flShow(phone5.g, at.handPhone, FL.phoneK, 0, 0); }
     }
     function breakingBegin() {
       lookAt0(LOOK_OF.breaking); seatHim(STATION.room.at, Object.assign({}, KNEEL, { startYaw: STATION.room.at.ry, get pitch() { return -0.95; } }));
@@ -7441,6 +7607,9 @@
       play.found = new Set(found); lookAt0(LOOK_OF.night); warm('night');
       Object.assign(night5, { p: found.includes('u') ? 0.3 : 0.18, waves: [], nextWave: dayClock.t + 2.5, kneeT: 0, tipSaid: found.includes('u'), forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false });
       if (WORLD.bedDoor) WORLD.bedDoor(1);
+      /* (his oven's clock at three in the morning: it read the evening's 11:52 all night, FILMS-2's finding, 30 Nov; the
+         decision's 3:03 is his phone's, a minute or two on from here) */
+      if (WORLD.ovenClock) WORLD.ovenClock('3:01');
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       footSet(found.includes('f') ? 1 : 0);
       if (found.includes('u')) { unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 }); const a = STATION.night.at; yaw.position.set(a.x, yaw.position.y, a.z); yaw.rotation.y = a.ry; pitch.rotation.x = -0.05; }
@@ -7597,9 +7766,11 @@
       return true;
     }
     const phone5 = { g: null };
+    /* (the lab's: the decision held back, so the phone's 2.2 s before it can be photographed on a slow machine) */
+    const LAB = { noDecide: false };
     function holdPhone(on) {
       if (!kit || !kit.hold) return;
-      if (!on) { if (phone5.g && phone5.g.parent) phone5.g.parent.remove(phone5.g); phone5.g = null; if (things.hisPhone) things.hisPhone.visible = true; return; }
+      if (!on) { if (phone5.g) { const g = phone5.g; phone5.g = null; flPutAway(g); } if (things.hisPhone) things.hisPhone.visible = true; return; }
       if (phone5.g) return;
       const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512; const x = cv.getContext('2d'); x.fillStyle = '#070b12'; x.fillRect(0, 0, 256, 512);
       x.fillStyle = '#dfe8f4'; x.textAlign = 'center'; x.font = '300 74px sans-serif'; x.fillText('3:03', 128, 150);
@@ -7622,6 +7793,7 @@
     }
     function askBegin() {
       lookAt0(LOOK_OF.ask); warm('ask');
+      if (WORLD.ovenClock) WORLD.ovenClock('3:03');
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       if (!phone5.g) holdPhone(true);
       night5.p = Math.max(0.35, Math.min(0.75, night5.p || 0.5)); night5.waves = [];
@@ -7629,7 +7801,7 @@
       night5.handed = false;
       /* (his phone's screen is seen in his hand, 3:03 and his teacher's name, before the question covers the lower half of
          the screen: the plan's 8.3, "its screen in his hand") */
-      const run = play.run; after(2.2, () => { if (live(run)) openDecision(); });
+      const run = play.run; after(2.2, () => { if (live(run) && !LAB.noDecide) openDecision(); });
     }
 
     /* ================================================================ THE PLAY'S SOUND (the plan's 11; every sound in main.js's
@@ -7753,7 +7925,8 @@
       if (!kit) return;
       if (kit.press) kit.press(0, { secs: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
-      holdBowl(false); holdPhone(false); flReset(); unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 });
+      holdBowl(false); holdPhone(false); flReset(); unseat();
+      if (WORLD.ovenClock) WORLD.ovenClock('11:52');             // (the world's evening time until three o'clock sets its own) if (kit.pose) kit.pose('standing', { secs: 0.05 });
       grace5.up = false; grace5.reflWant = 0; fx.fray = 0; fx.taut = 0;
       for (const [o, s] of shake) { o.position.copy(s.base); o.rotation.copy(s.rot); } shake.clear();
     }
@@ -7944,6 +8117,84 @@
     function f1Head(P, fb, h) { if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, h != null ? g.y + h : (fb ? fb[1] : 1.55), g.z]; } return fb; }
     const f1Show = (P, on) => { if (!P) return; P.hidden = !on; if (P.ready) P.group.visible = on; };
     const f1Bone = (P, nm) => { if (!P || !P.bone) return null; const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
+    /* A HAND'S FINGERS CURLED (R17, 30 Nov). The library's curlFingers turns each finger about cross(the hand's finger line, its
+       palm's normal) laid on whatever the take wrote: measured at Marcus's knock (jointscan), his right fingers stood bent
+       BACKWARD 44 to 67 degrees with it either way (+1.3 on 27 Nov, -1.3 since), and on a body whose bones keep glTF's
+       mixamorig prefix (Grandmaster Pho standing) it finds no finger at all. So the films' hands are curled here: each finger
+       bone set ABSOLUTE to its own bind turn (the straight finger of the file) and a flexion of `th` (bone 3 at 0.7 of it),
+       about the finger's own flexion axis measured once from the bind (across the finger's line and the palm's normal), its
+       sign checked by the fingertip going to the palm's side; the bones found with or without the prefix; nothing gathers
+       frame on frame (set, never laid on). th 0 lays the straight bind finger; null leaves the take's fingers as they are */
+    const _fcQ = new THREE.Quaternion(), _fcV = new THREE.Vector3(), _fcW = new THREE.Vector3();
+    /* (each bone's share of a curl, the knuckle, the middle joint, the end joint, as a real hand closes, more at its middle
+       joints than at its knuckles (a loose fist about 60 / 60 / 45 degrees, a resting hand about 30 / 20 / 10). Measured at
+       Marcus's knock with one share for each (1 / 1 / 0.7): jointscan read his knuckles 57 to 82 degrees and his middle
+       joints only 15 to 34, his file's straight fingers bent back at their middle and end joints, and the knuckles so
+       steep that their palm-plane spread read 28 to 44 degrees) */
+    const CURLW1 = [0.8, 1.6, 1.3];
+    function f1Curl(P, sd, th) {
+      if (th == null || !P || !P.ready) return 0;
+      P.f1curl = P.f1curl || {};
+      let C = P.f1curl[sd];
+      if (!C) {
+        C = P.f1curl[sd] = [];
+        let sk = null; P.group.traverse(o => { if (!sk && o.isSkinnedMesh && o.skeleton) sk = o.skeleton; }); if (!sk) return 0;
+        const S0 = sd === 'L' ? 'Left' : 'Right', B = sk.bones;
+        const idx = (nm) => B.findIndex(b => new RegExp('^(mixamorig:?)?' + S0 + 'Hand' + nm + '$').test(b.name));
+        const bw = (i) => new THREE.Matrix4().copy(sk.boneInverses[i]).invert(), at = (i) => new THREE.Vector3().setFromMatrixPosition(bw(i));
+        const iI = idx('Index1'), iP = idx('Pinky1'), iM = idx('Middle1'), iH = idx('');
+        if ([iI, iP, iM, iH].some(i => i < 0)) return 0;
+        /* (the palm's side as tools/probes/jointscan.mjs reads it: the hand's line to the middle finger's root, across it
+           from the little finger to the index, and their cross turned by the hand's side (right: -1). 30 Nov, measured: taken
+           as "the floor" from his bind, Marcus's right fingers curled BACKWARD, 85 to 95 degrees at the knock) */
+        const fh = at(iM).sub(at(iH)).normalize(), ac = at(iI).sub(at(iP)); ac.addScaledVector(fh, -ac.dot(fh)).normalize();
+        const n = new THREE.Vector3().crossVectors(fh, ac).multiplyScalar(sd === 'L' ? 1 : -1).normalize();
+        /* (ONE hinge for the four fingers, the knuckles' line, so they close side by side: 30 Nov, measured at the knock, each
+           finger turned about its own line fanned them 47 degrees apart; and each finger's first bone brought toward the
+           middle finger's line by 0.6 of the spread the file holds it at, as a curling hand closes, splayed 31 degrees else) */
+        const tipOf = (f) => { const i4 = idx(f + 4), i3 = idx(f + 3); return at(i4 >= 0 ? i4 : i3); };
+        const cw = ac.clone(), dm = tipOf('Middle').sub(at(iM)).normalize();
+        if (_fcV.crossVectors(cw, tipOf('Middle').sub(at(iM))).dot(n) < 0) cw.negate();   // (+th takes the tips to the palm's side)
+        for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) {
+          const ids = [1, 2, 3, 4].map(k => idx(f + k)); if (ids.slice(0, 3).some(i => i < 0)) continue;
+          const d3 = tipOf(f).sub(at(ids[0])).normalize(), d = d3.clone(); d.addScaledVector(n, -d.dot(n)).normalize();
+          const dmp = dm.clone().addScaledVector(n, -dm.dot(n)).normalize(), spread = Math.atan2(_fcV.crossVectors(dmp, d).dot(n), dmp.dot(d));
+          /* (its hinge: the knuckles' line square to this finger's own line, so a bend stays a bend and never leans it sideways:
+             30 Nov, measured, the one line for all bent the ring and little fingers' end joints 32 to 38 degrees sideways and
+             opened the middle and ring 38 to 51 degrees apart) */
+          const hw = cw.clone().addScaledVector(d3, -cw.dot(d3)).normalize();
+          if (_fcV.crossVectors(hw, d3).dot(n) < 0) hw.negate();
+          for (let k = 0; k < 3; k++) { const i = ids[k], b = B[i], pi = B.indexOf(b.parent);
+            const m = pi >= 0 ? bw(pi).invert().multiply(bw(i)) : bw(i), q0 = new THREE.Quaternion(); m.decompose(_fcW, q0, new THREE.Vector3());
+            const qb = new THREE.Quaternion(); bw(i).decompose(_fcW, qb, new THREE.Vector3()); const qi = qb.clone().invert();
+            C.push({ b, q0, ax: hw.clone().applyQuaternion(qi).normalize(), nx: n.clone().applyQuaternion(qi).normalize(), add: k === 0 ? -spread : 0, w: CURLW1[k] }); } }
+      }
+      /* (the fingers drawn together whenever a curl is laid, as a resting hand holds them: 0.85 of the spread the file holds
+         them at. Measured at the knock: at 0.6 Marcus's right middle and ring fingers stood 33 to 44 degrees apart, his file's
+         right hand spread 47 between them; his left closed to 21) */
+      const addK = 0.85;
+      for (const F of C) { F.b.quaternion.copy(F.q0); if (F.add) F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.nx, F.add * addK)); F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.ax, th * F.w)); }
+      return C.length;
+    }
+    /* (A FOREARM'S TURN SHARED between its two ends, for a hand handTo laid this frame: these rigs have no twist bone, so the
+       hand carries the forearm's whole turn at the wrist (jointscan at Marcus's knock: wrung 52.7 there, its limit 50). The
+       forearm turned about its own line by half the difference of the wrist's and the elbow's rolls and the hand turned back by
+       as much, so the hand stays as laid: PLAY's rollSplit's numbers, kept to handTo's own bookkeeping (its turns, these with
+       them, are given back before the mixer runs: armsBack)) */
+    function f1RollHalf(P, sd, w) {
+      const As = P && P.ready ? armsOf(P) : null, a = As && As[sd]; if (!a || !a.wrote || !(w > 0.01)) return;
+      let sk = null; P.group.traverse(o => { if (!sk && o.isSkinnedMesh && o.skeleton) sk = o.skeleton; }); if (!sk) return;
+      const S0 = sd === 'L' ? 'Left' : 'Right', ar = f1Bone(P, S0 + 'Arm'), fa = f1Bone(P, S0 + 'ForeArm'), hd = f1Bone(P, S0 + 'Hand'), m1 = f1Bone(P, S0 + 'HandMiddle1');
+      if (!ar || !fa || !hd || !m1) return;
+      const bindQ = (b) => { const i = sk.bones.indexOf(b); if (i < 0) return null; const q = new THREE.Quaternion(); new THREE.Matrix4().copy(sk.boneInverses[i]).invert().decompose(_fcW, q, new THREE.Vector3()); return q; };
+      const roll = (pa, ch, axis) => { const b0 = bindQ(pa), b1 = bindQ(ch); if (!b0 || !b1) return 0;
+        const qb = b0.invert().multiply(b1), qn = pa.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ch.getWorldQuaternion(new THREE.Quaternion())), dq = qb.invert().multiply(qn), x = axis.clone().normalize();
+        let t = 2 * Math.atan2(dq.x * x.x + dq.y * x.y + dq.z * x.z, dq.w); if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI; return t; };
+      fa.updateWorldMatrix(true, true);
+      const ax = hd.position.clone().normalize(), e = roll(ar, fa, hd.position), wr = roll(fa, hd, m1.position), dd = (wr - e) / 2 * Math.min(1, w);
+      fa.quaternion.multiply(_fcQ.setFromAxisAngle(ax, dd)); hd.quaternion.premultiply(_fcQ.setFromAxisAngle(ax, -dd));
+      fa.updateWorldMatrix(false, true);
+    }
     const _f1S = new THREE.Vector3();
     function f1Palm(P, sd, out) { const hb = f1Bone(P, sd + 'Hand'), kb = f1Bone(P, sd + 'HandMiddle1'); if (!hb) return null; hb.getWorldPosition(out); if (kb) out.lerp(kb.getWorldPosition(_f1S), 0.5); return out; }
     /* THE PALM'S MIDDLE BY THE HAND'S OWN MEASURE (armsOf: the fingers' line and the palm's facing from the bind pose, a
@@ -8196,6 +8447,57 @@
       centre: true, talk: 'Talk_with_Hands_Open', headDamp: PHO_STAND_HEAD, pace: true,
       upright: PHO_STAND_UPRIGHT, shoulders: PHO_STAND_SHOULDERS, shWin: PHO_STAND_SHWIN, armRest: PHO_ARM_REST, knees: PHO_KNEES,
       armOut: PHO_ARM_OUT });
+    /* HIS RIGHT FINGERTIPS EACH CARRIED BY THEIR OWN FINGER: episode 4 chapter 5's run-time fold, copied number for number
+       (masters/v28.0/parts/c_cast.js, "HANDS5", R39: Chad, "Why does the middle finger keep sticking out like that"). 30 Nov,
+       FILMS-2's finding, read in the file (tools/probes/fingerskin.mjs SIDE=Right): assets/p5pho.glb still carries 86 points of
+       his right middle fingertip on RightHandEnd, his rig's old end site, a child of the hand and not of Middle3, so any take
+       that bends his fingers (his rest curls them a little) leaves that tip straight out. Each point the end site carries is
+       given to the finger whose line (its first joint to its end, past it a third) is nearest it at bind, on that finger's
+       last bone, the point's other shares kept, its sum the same; the end site then carries nothing; at rest every point
+       stands where it stood. On the geometry once (every copy of him shares it), every level of his body in his group: when
+       he is ready, and again whenever a film shows him (a level that lands later is folded then; this chapter has his one).
+       WHERE THIS COPY DEPARTS FROM CHAPTER 5'S NUMBERS (30 Nov, the coordinator's call, on my measure of the file): chapter
+       5's fold moved 89 points, the middle fingertip; this file's end site has a share on 1,083 (mean 0.14, 287 of them over
+       a quarter, whose main bone is often a knuckle (Index1 149, Middle1 91, Pinky1 85, Ring1 75) or the hand itself (70)), so
+       giving every share to the finger's LAST bone would pull knuckle and palm skin toward the tips in any strong curl. Here
+       each share goes to the bone the point lies along: on the nearest finger's line (chosen as chapter 5 chooses it), its
+       projection before the finger's first joint goes to the HAND (the palm and the webbing), before its second joint to bone
+       1, before its third to bone 2, and on to bone 3. Everything else is chapter 5's: the nearest line, the sum kept, the end
+       site carrying 0; at rest identical (every bone at its bind). P.hands5 keeps what moved where, for the probes */
+    function phoHands1(P) {
+      let moved = 0, meshes = 0, left = 0; const by = {}, to5 = { hand: 0, 1: 0, 2: 0, 3: 0 }; P.hands5 = P.hands5 || [];
+      P.group.traverse(o => {
+        if (!o.isSkinnedMesh || !o.skeleton) return;
+        const sk = o.skeleton, g = o.geometry, bi = sk.bones.findIndex(b => /RightHandEnd$/.test(b.name));
+        if (bi < 0 || !g || g.userData.end5) return; g.userData.end5 = true; meshes++;
+        const lines = [];
+        for (const f of ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']) {
+          const idx = [1, 2, 3, 4].map(k => sk.bones.findIndex(b => new RegExp('RightHand' + f + k + '$').test(b.name))); if (idx.some(i => i < 0)) continue;
+          const at = idx.map(i => new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(sk.boneInverses[i]).invert()));
+          const ab = at[3].clone().sub(at[0]), L2 = ab.lengthSq();
+          lines.push({ a: at[0], ab, last: idx[2], f, seg: [idx[0], idx[1], idx[2]], t1: at[1].clone().sub(at[0]).dot(ab) / L2, t2: at[2].clone().sub(at[0]).dot(ab) / L2 }); }
+        if (!lines.length) return;
+        const hand = sk.bones.findIndex(b => /RightHand$/.test(b.name)), rec = [];
+        const si = g.attributes.skinIndex, sw = g.attributes.skinWeight, pos = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+        for (let i = 0; i < si.count; i++) {
+          let slot = -1; for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bi && sw.getComponent(i, q) > 0) slot = q;
+          if (slot < 0) continue;
+          v.fromBufferAttribute(pos, i).applyMatrix4(o.bindMatrix);
+          let best = null, bd = Infinity, bt = 0;
+          for (const L of lines) { const tr = v.clone().sub(L.a).dot(L.ab) / L.ab.lengthSq(), t = Math.max(0, Math.min(1.33, tr)), d = c.copy(L.a).addScaledVector(L.ab, t).distanceTo(v); if (d < bd) { bd = d; best = L; bt = tr; } }
+          /* (this copy's one departure: the bone the point lies along, never the last bone for all) */
+          const seg = bt < 0 && hand >= 0 ? 0 : bt < best.t1 ? 1 : bt < best.t2 ? 2 : 3, target = seg === 0 ? hand : best.seg[seg - 1];
+          const w = sw.getComponent(i, slot); let to = -1; for (let q = 0; q < 4; q++) if (q !== slot && si.getComponent(i, q) === target) to = q;
+          if (to >= 0) { sw.setComponent(i, to, sw.getComponent(i, to) + w); sw.setComponent(i, slot, 0); } else si.setComponent(i, slot, target);
+          moved++; by[best.f] = (by[best.f] || 0) + 1; to5[seg === 0 ? 'hand' : seg]++; rec.push(i, w, best.last, target); }
+        P.hands5.push({ mesh: o, end: bi, rec });
+        si.needsUpdate = true; sw.needsUpdate = true;
+        /* (the proof: what the end site carries after the fold) */
+        for (let i = 0; i < si.count; i++) for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bi && sw.getComponent(i, q) > 0) left++; });
+      if (meshes) console.log('HANDS5: ' + P.key + "'s fingertips each carried by their own finger (" + moved + ' points from the old end site RightHandEnd: ' + JSON.stringify(by) + '; to the hand ' + to5.hand + ', to bone 1 ' + to5[1] + ', bone 2 ' + to5[2] + ', bone 3 ' + to5[3] + '; it carries ' + left + ' now; ' + meshes + ' mesh' + (meshes > 1 ? 'es' : '') + ')');
+      return { moved, meshes, left, by, to: to5 };
+    }
+    whenReady(phoStand, phoHands1);
     const PHO_REST1 = ['Sit_to_Stand_Transition_M', 5.85, 0, false];
     /* his rest, breathing a little round its moment (a pure function of the clock) */
     const phoRest1 = (t) => ['Sit_to_Stand_Transition_M', f1Ping(t, 5.85, 0.22, PHO_BREATH), 0, false];
@@ -8363,7 +8665,7 @@
     };
     FILMS1.open = {
       begin(api, s) {
-        F1.s = s; F1.lit = ''; F1.film = 'open'; F1.once = new Set();
+        F1.s = s; F1.lit = ''; F1.film = 'open'; F1.once = new Set(); if (phoStand.ready) phoHands1(phoStand);
         if (api && api.handsRoot) api.handsRoot.visible = false;
         f1Show(cast.pho, false); f1Show(phoStand, true); f1Show(cast.grace, false); f1Show(cast.marcus, true); f1Show(driver1, true);
         if (WORLD.reflect) WORLD.reflect.strength(0);
@@ -8502,15 +8804,17 @@
             /* (photographed 27 Nov: an open hand stood up flat before his face, the fingers splayed like a claw, 0.27 m from
                the door. A knock is a loose fist, its second knuckles to the door, the thumb up and the forearm reaching to it:
                so he stands 0.4 m back from the leaf, the fist's front (0.055 m past the palm's middle) at the door) */
-            const f = [0.94, 0.34, 0], d = [FRONT.x0 - 0.125 - back, 1.42, -2.1];
+            /* (30 Nov, jointscan: with the hand's line 20 degrees up the wrist stood 27.7 toward his little finger and its whole
+               turn wrung 52.7 at the wrist: the line raised to 30 degrees, in line with his raised forearm, and the turn shared
+               with the forearm, f1RollHalf) */
+            const f = [0.87, 0.5, 0], d = [FRONT.x0 - 0.125 - back, 1.42, -2.1];
             handTo(P, 'R', [d[0] - 0.055 * f[0], d[1] - 0.055 * f[1], d[2]], f, [0, -0.35, -1], kk, { out: 0.25, down: 0.35, off: 0 });
-            /* (measured 27 Nov, jointscan's ranges: curled by +1.3 his right hand's fingers bent BACKWARD 58 to 69 degrees: the
-               knock's palm is laid facing his midline and his right hand's measured facing turns the curl the other way: so
-               it is turned by the negative, and measured again) */
-            curlFingers(P, 'R', -1.3 * kk); }
-          /* (R17, jointscan 30 Nov: outside the knock his take holds his right fingers bent BACKWARD 27 to 44 degrees: a gentle
-             curl laid on them) */
-          if (kk < 0.6) curlFingers(P, 'R', -0.45 * (1 - kk / 0.6));
+            f1RollHalf(P, 'R', kk);
+          }
+          /* (his fingers: the knock a loose fist, else a resting curl, both hands, set from the file's straight fingers (f1Curl).
+             Measured: the library's curl, laid on his take, left his right fingers bent BACKWARD 44 to 67 degrees whichever way
+             it turned (jointscan, 30 Nov; 58 to 69 on 27 Nov), and his take alone held them back 27 to 44, his left spread) */
+          f1Curl(P, 'R', 0.35 + 0.45 * kk); f1Curl(P, 'L', 0.35);
           f1Gaze(P, t, [[T.land, [-2.8, 1.5, -2.1]], [T.gr1 - 0.3, () => f1Head(cast.grace, [-2.28, 1.5, -2.3], 1.5), 0.5], [T.ph2, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 0.7]], 0.8, 0.8, 0.0);
         }
         return;
@@ -8555,8 +8859,11 @@
         put(P, L.x, L.z, lRy, 0); f1Speak(P, t, phoRest1(t), [[T.ph2, SECS.ph51o2]]);
         f1Gaze(P, t, [[T.land, [-2.85, 1.55, -2.3]], [T.gr1 - 0.2, () => f1Head(cast.grace, [-2.8, 1.5, -2.3], 1.5), 0.6]], 0.75, 0.65, 0.02);
       }
-      /* the cloth bag on his left shoulder (it goes where his body goes) */
-      phoBagOn1(P);
+      /* (his cloth bag LEFT OFF, 30 Nov, the coordinator's call on FILMS-2's measure: hung on his shoulder it went through his
+         arm and his side (clipscan: 1,092 crossings at her door, 1,639 on the five-foot way); a rigid bag cannot hang clear of
+         an arm that swings in his walk, opens in his talk and hangs at his side at rest, and nothing in these films is taken
+         out of it, so it is not drawn (R15). phoBagOn1 stays, unused here) */
+      PROPS1.phoBag.visible = false;
     }
     /* HIS CLOTH BAG ON HIS LEFT SHOULDER (the plan's 9.1 and 9.6: "his cloth bag on his shoulder"; 27 Nov, photographed: hung
        at his right hip, its short strap rose to his elbow and the bag hung off his bare arm, through it). Its strap's top on
@@ -8785,7 +9092,7 @@
       const toBag = f1Env(t, T.bag - 0.4, T.pull + 0.4, 0.7, 0.4), hold = f1Env(t, T.pull + 2.4, T.give + 0.5, 0.6, 0.4);
       f1Lean(P, 0.8 * hold * up);
       if (toBag > 0.001) handTo(P, 'L', [HER.bag.x - 0.02, HER.bag.y + 0.12, HER.bag.z + 0.04], [0.2, -0.6, 0.3], [0, 0, 1], toBag, { out: 0.2, down: 0.3 });
-      if (hold > 0.001) { const M = KEEPG1.meet; handTo(P, 'L', [M[0] + 0.01, M[1] + 0.02, M[2] - 0.03], [0.05, -0.15, 1], [0, -1, 0], hold, { out: 0.18, down: 0.28 }); curlFingers(P, 'L', 0.55 * hold * (1 - smo(c01((t - T.give) / 0.4)))); }
+      if (hold > 0.001) { const M = KEEPG1.meet; handTo(P, 'L', [M[0] + 0.01, M[1] + 0.02, M[2] - 0.03], [0.05, -0.15, 1], [0, -1, 0], hold, { out: 0.18, down: 0.28 }); f1Curl(P, 'L', 0.55 * hold * (1 - smo(c01((t - T.give) / 0.4)))); }
       f1Gaze(P, t, [[0, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95)], [T.bag - 0.2, [HER.bag.x, HER.bag.y, HER.bag.z], 0.7], [T.pull + 0.4, [KEEPG1.meet[0], KEEPG1.meet[1], KEEPG1.meet[2] - 0.05], 0.8], [T.give + 0.6, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.9]], 0.85, 0.8, 0.02);
     }
     function keepMarcus1(t, T) {
@@ -9052,7 +9359,8 @@
       end() { f1Lens(PLAYFOV1); f1VisionOff(); F1.beds = null; F1.film = ''; wispG1.visible = false; wristMat1.opacity = 0;
         if (wristRing1.parent) wristRing1.parent.remove(wristRing1);
         f1HandsHold(F1.api, null, 0); glintMat1.opacity = 0; ringMat1.opacity = 0; if (things.holyBowl) things.holyBowl.visible = true; F1.api = null;
-        PROPS1.clothBottle.visible = false; if (PROPS1.pourBowl) PROPS1.pourBowl.visible = false; if (PROPS1.spool) PROPS1.spool.visible = false; if (things.bottle) things.bottle.visible = false; f1LeanBack(cast.pho);
+        PROPS1.clothBottle.visible = false; if (PROPS1.pourBowl) PROPS1.pourBowl.visible = false; if (PROPS1.spool) PROPS1.spool.visible = false; if (things.bottle) things.bottle.visible = false;
+        if (PROPS1.wrapped) PROPS1.wrapped.visible = false; if (things.keepsake) things.keepsake.visible = true; f1LeanBack(cast.pho);
         { const ph = herPhone1(); if (ph && F1.phoneRy != null) { ph.rotation.set(0, F1.phoneRy, 0); ph.position.y = F1.phoneY; } F1.phoneRy = null; phoneLit1.m.opacity = 0; phoneLit1.q.visible = false; }
         }
     };
@@ -9148,6 +9456,9 @@
     function cordPacket1(tau, T, t) {
       const g = things.keepsake; if (!g) return;
       f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
+      const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= T.c3 - WRAP1.cut;
+      if (w) { if (white) f1Drop(w, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6); w.visible = white; }
+      g.visible = !white;
       /* (bound in white from 32 s: the knot's glow gone at the snap; the cloth folded over it is the play's last state) */
       const k = 1 - smo(c01((tau - T.snap) / 0.25));
       knotGlow1.q.position.set(g.position.x, g.position.y + 0.02, g.position.z); knotGlow1.m.opacity = 0.4 * k * (t < T.snap + 0.3 ? 1 : 0); knotGlow1.q.visible = knotGlow1.m.opacity > 0.001;
@@ -9201,7 +9512,10 @@
       if (on) {
         _wA.set(ON_CLOTH.plate.x, CLOTH_Y + 0.05, ON_CLOTH.plate.z);
         camera.updateMatrixWorld(true); wispEnd1(_wB);   // over the rim of the bowl he holds, where the hands' pass draws it
-        _wC.copy(_wA).lerp(_wB, 0.5); _wC.y += 0.16;
+        /* (its arc kept low: the shot looks down on the table from above, where height reads as going up the picture, away from
+           him; 30 Nov, photographed at 8.8 s with the arc 0.16 m up: an upright stroke on the packet, its head turning, like a
+           figure one. At 0.07 it goes toward him, down the picture, from its first frame) */
+        _wC.copy(_wA).lerp(_wB, 0.5); _wC.y += 0.07;
         const head = c01(u0 / dur), spirit = wispSp1.length > 0;
         for (let i = 0; i < wisp1.length; i++) { const s = head - i * 0.035, sp = wisp1[i], b = spirit ? wispSp1[i] : null;
           if (s < 0 || s > 1) { sp.visible = false; if (b) b.m.visible = false; continue; }
@@ -9250,6 +9564,14 @@
       return { k, hand: h, carry: t >= P0 + 0.9 && t < P0 + 3.0, tilt: POUR1.tilt * f1Env(t, P0 + 1.35, P0 + 2.65, 0.35, 0.3), down: t >= P0 + 3.0 };
     }
     PROPS1.spool = stand('w51threadreel', 0, -50, 0, 0, { parent: world }); PROPS1.spool.visible = false;
+    /* THE PACKET WRAPPED IN WHITE (the plan's 9.3, 32 to 44 s; THINGS' w51wrapped, made in code: 0.086 x 0.075 x 0.032, its long
+       side on x, its base at 0, as the red-corded packet's): his teacher wraps and binds it while the lens is on Grace (R17:
+       the binding is not shown), so the red-corded one is changed for it ON THE CUT to Grace and Marcus (T.c3 - 0.3, 38.4 s:
+       v24.12). 30 Nov, photographed on a desk at 34 s: the plate stands at the lower left of his eyes on Grace there (a
+       phone's picture is under it), and changed inside that shot the packet turned white in view. Until its file lands, the
+       red-corded one stays. The film's end gives the play its red-corded packet back, as it was (v24.12) */
+    const WRAP1 = { cut: 0.3 };   // (seconds before T.c3: the cut to the two of them)
+    PROPS1.wrapped = stand('w51wrapped', 0, -50, 0, 0, { parent: world }); PROPS1.wrapped.visible = false;
     /* the bowl in his teacher's right hand through the pour: a copy of it (the play's own, things.holyBowl, keeps its place
        on the cloth and its glint: PLAY.md 4), painted as the play paints it, hung from his palm by its near rim, turned about
        that rim to pour toward the bottle, then eased onto the play's bowl's own place and turn, where the play's is shown
@@ -9383,7 +9705,7 @@
         acLed1.m.opacity = t >= T.lie ? 0.9 : 0.35; acLed1.q.visible = true;
         /* the clock's face: 11:58 at the insert, 3:00 as his eyes open */
         clockMat1.opacity = 1; clockSet1(t < T.open ? (t < T.clock - 6 ? '11:52' : '11:58') : '3:00');
-        homeHands1(t, T, api);
+        homeHands1(t, T, api); homeKeyDish1(t, T);
         f1Track(t, homeKeys1(T));
         /* his walk's small bob down the corridor and across his flat */
         const walking = (t > 0.3 && t < 5.2) || (t > T.walkIn + 0.1 && t < T.altar - 0.25) || (t > T.table0 && t < T.phone - 0.1);
@@ -9396,7 +9718,7 @@
       },
       end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; lidsOff1(); WORLD.bathLight(0); WORLD.light('altar', null); WORLD.hisDoor(0); WORLD.bedDoor(1);
         if (things.bottle) things.bottle.visible = true; if (things.hisPhone) things.hisPhone.visible = true; acLed1.m.opacity = 0.9;
-        clockSet1('3:00'); PROPS1.keycard.visible = false; f1HandR(F1.api, null, null, 0); if (F1.api && F1.api.handPose) F1.api.handPose('pray', 0); F1.api = null; }
+        clockSet1('3:00'); homeKeyDish1(HM51.end, HM51); f1HandR(F1.api, null, null, 0); if (F1.api && F1.api.handPose) F1.api.handPose('pray', 0); F1.api = null; }
     };
     /* his hands: the keycard to the reader (his right, the engine's `reach`), the bottle set down on his altar (`place`, the
        bottle in his hand), his palms together a moment (the clasp: `pray`), his phone set on its charger (`place`); each a
@@ -9404,6 +9726,30 @@
     PROPS1.handPhone = stand('e4phone', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
     PROPS1.handCard = stand('w51keycard', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
     PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } });
+    /* HIS KEY DISH (the plan's 9.4, 21.0 s: "the keys in a bowl"; THINGS' w51keydish, made in code: 0.16 across, 0.045 tall, its
+       floor 0.012 up, its base at 0) on his dining table, 0.2 m from his phone, where the table's shot sees both on a phone and
+       a desk; a thing of his flat from now on. His keycard (w51keycard: the card and its keys, 0.15 x 0.087, lying flat)
+       comes down into it from just over the picture's foot (R17: no hand of his drawn), landing on the keys' sound, and stays
+       there. Until either file lands, the keys are heard and not seen, as before */
+    /* (how the keycard lies in it, from both files' measures: the card is 0.15 long, its flat tag on its -x half (0.007 thick)
+       and the ring and keys on its +x (0.029 tall, 0.01 off its middle sideways); the dish's floor is flat to r 0.05 at 0.012
+       up, its inside wall at r 0.052 / 0.065 / 0.074 by 0.016 / 0.028 / 0.036 up, its lip r 0.077 at 0.045. Flat it would not
+       fit (photographed on a phone at 21.2 s: the tag's end through the dish's side), so it lies as keys do in a small bowl:
+       the keys' end on the floor at r 0.045, the tag up across the near lip and out over it, tilted 15.4 degrees (`tilt`)
+       about its own short side; its own middle (`off`, `lift`, `side`) set from where those two touch) */
+    const KEYDISH1 = { x: HX + 0.30, y: 0.693, z: -0.07, ry: 0.3, floor: 0.012, card: 0.9, from: [-0.12, 0.2, 0.06], secs: 0.5,
+                       tilt: 0.269, off: -0.0273, lift: 0.0319, side: -0.01 };
+    PROPS1.keyDish = stand('w51keydish', KEYDISH1.x, KEYDISH1.y, KEYDISH1.z, KEYDISH1.ry, { parent: hisG });
+    function homeKeyDish1(t, T) {
+      const c = PROPS1.keycard, d = PROPS1.keyDish, K = KEYDISH1; if (!c) return;
+      const t0 = T.keys - 0.05 - K.secs;   // (it lands on the keys' sound, 0.05 s before T.keys)
+      if (!(d && d.userData.model && c.userData.model) || t < t0) { c.visible = false; return; }
+      const e = smo(c01((t - t0) / K.secs)), cy = Math.cos(K.card), sy = Math.sin(K.card);
+      /* (its middle in the world: `off` along its own long side, `side` along its short side, after its turn `card`) */
+      const ex = K.x + K.off * cy + K.side * sy, ez = K.z - K.off * sy + K.side * cy;
+      f1Drop(c, ex + K.from[0] * (1 - e), K.y + K.lift + K.from[1] * (1 - e) * (1 - e), ez + K.from[2] * (1 - e), K.card);
+      c.rotation.set(0.45 * (1 - e), K.card, -K.tilt * e + 0.15 * (1 - e)); c.visible = true;
+    }
     function f1HandR(api, pose, prop, k) {
       if (!api) return;
       /* (R17: the card, the bottle and the phone float, no hand drawn: FLOAT1) */
@@ -9526,7 +9872,7 @@
       shot: () => F1.shot,
       helpers: { track: f1Track, walk: f1Walk, speak: f1Speak, gaze: f1Gaze, head: f1Head, show: f1Show, vision: f1Vision, look: f1Look, lens: f1Lens,
                  env: f1Env, carry: f1Carry, drop: f1Drop, climb: climbPose, phoRest: phoRest1, phoBag: phoBagOn1, bowlInHands: bowlInHands1,
-                 float: f1Float1, floatAt: FLOAT1 },
+                 float: f1Float1, floatAt: FLOAT1, phoHands: phoHands1 },
       /* every person the films can show (a probe's: chapter 5's films probe reads `people()`) */
       people: () => ({ pho: cast.pho, grace: cast.grace, marcus: cast.marcus, phoStand, driver: driver1 })
     };
@@ -9728,15 +10074,19 @@
     /* THE CUSHION over his eyes (ending C): a cushion of the sofa's held against his face, its weave filling the lens */
     const f2Cushion = new THREE.Group(); f2Cushion.name = 'the cushion over his eyes';
     /* (THINGS' own cushion, faded indigo with cream stripes, once its file is in the build: episode 4 chapter 5's is red, and
-       red is the spell's colour alone in this chapter, the plan's 4.5; until then that one stands in. A little of its own
-       colour given back as light (no lamp), so in his dark room it reads as cloth and not as a grey slab: d7's desktop
-       picture at 14.2 s) */
+       red is the spell's colour alone in this chapter, the plan's 4.5; until then that one stands in. Its look over his
+       eyes: near-dark, below) */
     const F2CUSH = have('w51cushion') ? 'w51cushion' : 'w5cushion';
     f2Clone(F2CUSH, (m) => { m.scale.set(0.9, 0.9, 0.9);
       m.traverse(q => { if (!q.isMesh || !q.material || !q.material.emissive) return;
-        /* (the stand-in's red paint taken off here, at runtime, its file untouched: a plain faded indigo with its own shape) */
-        if (F2CUSH === 'w5cushion') { q.material.map = null; q.material.color.setHex(0x4a5677); q.material.emissive.setHex(0x4a5677).multiplyScalar(0.14); }
-        else if (q.material.map) { q.material.emissiveMap = q.material.map; q.material.emissive.setScalar(0.14); }
+        /* PRESSED TO HIS EYES A CUSHION SHOWS ALMOST NOTHING (the coordinator, 30 Nov, of run v24's phone at C 14.2: "a smeared,
+           blurry navy surface with a white streak, a texture blown far past its pixels"): near-dark, its picture taken off
+           (no map, so nothing of it is sampled past its pixels; its file untouched), a deep indigo-black that the hands' pass's
+           light shades only where its edge curves away; what is seen is its edge against a thin sliver of the room's light
+           (f2CushionAt). Lit from its own map at half (dccfc8c) its indigo and its cream piping filled the picture, its sheet
+           (910 texels a metre in its file, 1,630 as drawn at 0.56) laid 8 to 15 pixels a texel at 7 to 13 cm from the lens */
+        q.material.map = null; q.material.emissiveMap = null; q.material.color.setHex(0x15171f); q.material.emissive.setHex(0x000000);
+        q.material.roughness = 1; q.material.metalness = 0;
         q.material.needsUpdate = true; });
       f2Cushion.add(m); F2M.cushion = m; });
 
@@ -9745,12 +10095,16 @@
        his right, behind him, his left and round to the front again, where its ends meet in a small white spark. Drawn as a
        tube a few millimetres thick that lies on the tiles with a hand's irregularity, laid by how far round it is (its draw
        range); in Spirit Vision a white glow of its own (spiritAura), since the vision draws the world as a negative */
-    const F2C = { N: 180, R: 6, r: 0.0026, y: 0.0035 };
+    /* (its middle 4.8 mm over the floor and its hand's rise and fall 0.4 mm, so its underside stands 1.8 mm over the tiles
+       at its lowest and its painted shadow (1.0 to 1.4 mm) lies wholly between: at 3.5 mm and 1.2 mm the thread's underside
+       went 0.3 mm under the floor where it dipped, and the shadow straddled the floor's plane, -0.6 to +1.0 mm: CLAUDE.md,
+       never two surfaces on one plane) */
+    const F2C = { N: 180, R: 6, r: 0.0026, y: 0.0048, wob: 0.0004 };
     const f2Circle = (() => {
       const curve = new THREE.Curve(); curve.getPoint = (u, out = new THREE.Vector3()) => { const C = F2P.circle, a = 2 * Math.PI * u,
         rr = C.r * (1 + 0.018 * Math.sin(a * 3 + 0.7) + 0.012 * Math.sin(a * 7 + 2.1));
         /* (from in front of him, +z, round to his right: facing his glass his right is -x) */
-        return out.set(C.x - Math.sin(a) * rr, F2C.y + 0.0012 * Math.sin(a * 6.4), C.z + Math.cos(a) * rr); };
+        return out.set(C.x - Math.sin(a) * rr, F2C.y + F2C.wob * Math.sin(a * 6.4), C.z + Math.cos(a) * rr); };
       const g = new THREE.TubeGeometry(curve, F2C.N, F2C.r, F2C.R, false); owned.push(g);
       const m = new THREE.Mesh(g, M({ color: 0xf2f0e8, roughness: 0.85, emissive: 0x34342e })); m.name = 'the white thread round him'; m.frustumCulled = false;
       m.visible = false; hisSideG.add(m);
@@ -9764,7 +10118,8 @@
     const f2CircleShade = (() => {
       const g = new THREE.TubeGeometry(f2Circle.curve, F2C.N, F2C.r * 2.1, F2C.R, false); owned.push(g);
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x4a3c2c, transparent: true, opacity: 0.3, depthWrite: false })); mats.push(m.material);
-      m.name = "the white thread's painted shadow (the dawn)"; m.scale.set(1, 0.12, 1); m.position.set(0, -0.0002, -0.0035); m.frustumCulled = false; m.visible = false;
+      /* (flattened to 0.4 mm and laid 1.0 to 1.4 mm over the floor, under the thread's underside: see F2C) */
+      m.name = "the white thread's painted shadow (the dawn)"; m.scale.set(1, 0.2 / 5.46, 1); m.position.set(0, 0.0012 - F2C.y * 0.2 / 5.46, -0.0035); m.frustumCulled = false; m.visible = false;
       m.renderOrder = -1; f2Circle.m.add(m); return { m, g };
     })();
     function f2CircleLay(u) { const n = Math.max(0, Math.min(F2C.N, Math.round(F2C.N * c01(u)))); f2Circle.g.setDrawRange(0, n * f2Circle.per); f2CircleShade.g.setDrawRange(0, n * f2Circle.per); f2Circle.m.visible = n > 0; }
@@ -9966,15 +10321,20 @@
         const m = new THREE.Mesh(fit.g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, depthWrite: !add, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: false })); mats.push(m.material);
         m.visible = false; m.frustumCulled = false; m.renderOrder = 3; m.userData.fit = fit; wr.parent.add(m); return m; };
       /* (metres: the red band of ending D standing off the skin and glowing, its haze, the mark it leaves as a welt, and the
-         white thread's two turns side by side a little up from the wrist's crease, 2.4 mm thick, a cotton cord's) */
+         white thread's two turns side by side a little up from the wrist's crease, 1.2 mm thick, a cotton thread's, lying on
+         the skin (the coordinator, 30 Nov, of h20's insert at 140.9 s: "make the thread look like real cotton thread: thin,
+         wound twice, a small knot with two short cut ends"; at 2.4 mm, 5 mm apart, they read as a white cord's two loops)) */
       F2W.band = mk(0.018, 0.005, 0.0045, F2RED, true, 0.9);
       F2W.band2 = mk(0.018, 0.008, 0.009, 0xff5040, true, 0.35);
       F2W.mark = mk(0.018, -0.0011, 0.0026, 0xb04a46, false, 0.85);
-      F2W.thread = mk(0.016, 0.0016, 0.0012, 0xf4f2ea, false, 1.0);
-      F2W.thread2 = mk(0.021, 0.0016, 0.0012, 0xf4f2ea, false, 1.0);
+      /* (two turns 3.2 mm apart, 1.1 mm thick: 2.4 mm apart and 1.2 thick they read as one band, run w25's insert) */
+      F2W.thread = mk(0.0165, 0.0008, 0.00055, 0xf2efe6, false, 1.0);
+      F2W.thread2 = mk(0.0197, 0.0008, 0.00055, 0xf2efe6, false, 1.0);
       const f = F2W.thread.userData.fit; F2W.fit = { slice: f.n, rMax: +f.rx.toFixed(4), rMin: +f.rn.toFixed(4), unit: +f.sp.toFixed(3) };
-      /* the knot: a small knot and its two cut ends, laid each frame on the turn's side his eye sees */
-      const sp = f.sp, kg = new THREE.IcosahedronGeometry(0.0026 / sp, 1), tg = new THREE.CylinderGeometry(0.0008 / sp, 0.0007 / sp, 0.014 / sp, 6, 1); tg.translate(0, 0.007 / sp, 0); owned.push(kg, tg);
+      /* the knot: a small knot, a lump twice the thread's width where the two turns are tied, and its two cut ends, 6 mm,
+         laid each frame on the turn's side his eye sees (at 14 mm, 1.6 mm thick and standing out from the skin to either
+         side, they crossed the thread as a white X, h20's insert at 140.9 s) */
+      const sp = f.sp, kg = new THREE.IcosahedronGeometry(0.0016 / sp, 1), tg = new THREE.CylinderGeometry(0.00045 / sp, 0.00035 / sp, 0.006 / sp, 6, 1); kg.scale(0.9, 1.4, 0.8); tg.translate(0, 0.003 / sp, 0); owned.push(kg, tg);
       const km = new THREE.MeshBasicMaterial({ color: 0xeeebe2, toneMapped: false }); mats.push(km);
       const K = new THREE.Group(); K.add(new THREE.Mesh(kg, km)); const t1 = new THREE.Mesh(tg, km), t2 = new THREE.Mesh(tg, km); K.add(t1, t2);
       K.traverse(o => { o.frustumCulled = false; o.renderOrder = 3; }); K.visible = false; wr.parent.add(K);
@@ -10020,10 +10380,13 @@
       let best = 0, bd = Infinity; for (let i = 0; i < fit.pts.length; i++) { const d = fit.pts[i].distanceToSquared(_kc); if (d < bd) { bd = d; best = i; } }
       const p = fit.pts[best], c = _kd.set(0, 0, 0); for (const q of fit.pts) c.add(q); c.multiplyScalar(1 / fit.pts.length);
       const ax = fit.axLocal; _kn.copy(p).sub(c); _kn.addScaledVector(ax, -_kn.dot(ax)).normalize();
-      Kn.K.position.copy(p).addScaledVector(_kn, 0.0012 / fit.sp);
+      Kn.K.position.copy(p).addScaledVector(_kn, 0.0007 / fit.sp);
       _kt.crossVectors(ax, _kn).normalize();
-      const lay = (m, s) => { _kd.copy(_kn).multiplyScalar(0.55).addScaledVector(_kt, 0.6 * s).addScaledVector(ax, 0.55).normalize(); m.quaternion.setFromUnitVectors(_kup, _kd); };
-      lay(Kn.t1, 1); lay(Kn.t2, -1);
+      /* (the knot's lump along the thread; its two cut ends out of it together toward his hand, a little apart and lying
+         close over the skin, as a knotted thread's ends cut short lie) */
+      Kn.K.children[0].quaternion.setFromUnitVectors(_kup, _kt);
+      const lay = (m, s) => { _kd.copy(_kn).multiplyScalar(0.22).addScaledVector(_kt, 0.32 * s).addScaledVector(ax, 0.92).normalize(); m.quaternion.setFromUnitVectors(_kup, _kd); };
+      lay(Kn.t1, 1); lay(Kn.t2, -0.6);
     }
     function f2WristShow(band, mark, thread, flash) {
       if (!f2WristDress()) return;
@@ -10446,17 +10809,35 @@
        lower edge leaving a sliver of the room. ON THE HANDS' OWN ROOT, which is drawn while it is held (his arms hidden):
        the engine draws the hands' pass only when that root has something visible in it (OPT.vmSkip), so laid beside the
        root, with his hands hidden, the cushion was never drawn in any run, and what the pictures showed was his ceiling */
+    /* THE ROOM'S LIGHT UNDER ITS EDGE: the room seen in the sliver under the cushion is his dark room at night (its brightest
+       12 to 18 of 255, run w25), so a soft cool glow is laid there as light (painted, no lamp: v9.4), in the hands' pass behind
+       the cushion, which hides all of it but the sliver under its edge; brightest where its edge is, fading down */
+    const f2CushLeak = (() => {
+      const c = document.createElement('canvas'); c.width = 4; c.height = 128; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 128);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.42, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, 4, 128);
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; owned.push(tx);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.12), new THREE.MeshBasicMaterial({ map: tx, color: 0x8a97ae, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      owned.push(m.geometry); mats.push(m.material); m.name = "the room's light under the cushion's edge (ending C)"; m.frustumCulled = false; m.visible = false; m.renderOrder = 2;
+      return m;
+    })();
     function f2CushionAt(k, t) {
       const A = F2.api; if (!A || !A.handsRoot) return;
-      if (k > 0.001 && f2Cushion.parent !== A.handsRoot) { A.handsRoot.add(f2Cushion); }
-      f2Cushion.visible = k > 0.001;
+      if (k > 0.001 && f2Cushion.parent !== A.handsRoot) { A.handsRoot.add(f2Cushion); A.handsRoot.add(f2CushLeak); }
+      f2Cushion.visible = k > 0.001; f2CushLeak.visible = f2Cushion.visible;
       if (!f2Cushion.visible) return;
       /* (it comes up from under the lens and settles over his eyes, slipping down off them as his sight opens) */
-      /* (drawn at last, at 9 cm up its lower edge stood at 79 % of a phone's picture, in the vignette's dark: no room under it,
-         run v19's phone at 14.2 s; 1.5 cm higher it stands at about 64 %, the room's sliver under it) */
-      f2Cushion.position.set(0.0, -0.32 * (1 - k) + 0.105, -0.17);
-      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, 0.05 * Math.sin(t * 0.7));
+      /* (its lower edge, the top face's near edge, stands only 7 cm before the lens, so each millimetre up or down moves it
+         about 1.8 % of a phone's picture: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at
+         14.2 s; at 9.5 cm and tipped 7 degrees about the lens's line, the lowest sixth, run w25; at 8.5 and 7.5 cm none at
+         all, runs w26, w27. At 9 cm and tipped 10 degrees: a thin sliver, thicker at the right) */
+      const rz = 0.18 + 0.02 * Math.sin(t * 0.7), dy = -0.32 * (1 - k);
+      f2Cushion.position.set(0.0, dy + 0.090, -0.17);
+      f2Cushion.rotation.order = 'ZXY';
+      f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, rz);
       f2Cushion.scale.setScalar(0.62);
+      /* (the glow 0.3 m off, its brightest line where the cushion's edge stands, tipped with it) */
+      f2CushLeak.position.set(0.0, dy * 1.76 - 0.112, -0.3); f2CushLeak.rotation.set(0, 0, rz); f2CushLeak.material.opacity = 0.32 * k;
     }
     function worldOven(text) { if (F2.oven !== text) { F2.oven = text; WORLD.ovenClock(text); } }
     /* what is held in his hands in the barrier, and how (his phone, then the spool, then nothing: the lens looks out) */
@@ -10567,7 +10948,7 @@
         /* C · to the kitchen as he says it: the drawer, the pills, the tap; to his sofa; he lies back with a cushion over his
            eyes; a wave, the glass doors ticking; his sight opens on its own as the cushion slides off: his red footsteps end
            at the sofa, the threads at his feet; he calls */
-        const dr = [kn.x, EYE - 0.04, kn.z], tp = [F2P.tap.x - 0.05, EYE - 0.04, kn.z + 0.05], lie = [sf.x - 0.75, 0.66, sf.z + 0.02];
+        const dr = [kn.x, EYE - 0.04, kn.z], lie = [sf.x - 0.75, 0.66, sf.z + 0.02];
         K.push({ t: E.walk, e: [tb.x, EYE - 0.02, tb.z], a: [tb.x - 0.9, 1.25, tb.z - 1.8], fp: 62, fd: 54, n: 'C:turn' });
         /* (his look on the counter's top at the drawer as he comes to it, where it stays: dipped to 0.72 m it fell at 112 degrees
            a second as he arrived and rose again, measured as a move) */
@@ -10576,15 +10957,21 @@
            foot and coming up with the strip: looking down at the drawer's front, the picture was the cupboards' black, with a
            fist, photographed) */
         K.push({ t: E.drawer + 0.5, e: dr, a: [kn.x, 0.92, LIV.z0 + 0.4], fp: 60, fd: 52, n: 'C:drawer', stop: true });
-        K.push({ t: E.tap - 0.1, e: [dr[0] + 0.05, dr[1], dr[2]], a: [kn.x + 0.1, 0.95, LIV.z0 + 0.3], fp: 60, fd: 52, n: 'C:pills', stop: true });
-        /* (R17: no hand under the water, so the shot looks into the sink at the water running, as first built) */
-        K.push({ t: E.tap + 0.9, e: tp, a: [F2P.tap.x, 0.95, F2P.tap.z], fp: 58, fd: 50, n: 'C:tap', stop: true });
-        K.push({ t: E.sofa0, e: [tp[0] - 0.05, tp[1], tp[2] + 0.05], a: [F2P.tap.x, 0.93, F2P.tap.z], fp: 58, fd: 50, n: 'C:tap2', stop: true });
+        /* (the look a little to the left along the counter, away from the sink: at kn.x + 0.1 a desk's picture held the tap's
+           bar at its right edge, dry while its water was heard, run w27's desk at 6.6 s; now the tap stands 57 degrees right of
+           the look, past a desk's 38) */
+        K.push({ t: E.tap - 0.1, e: [dr[0] + 0.05, dr[1], dr[2]], a: [kn.x - 0.12, 0.95, LIV.z0 + 0.3], fp: 60, fd: 52, n: 'C:pills', stop: true });
+        /* (THE TAP IS HEARD, not shown (R17, "skip the unnecessary ones"; the coordinator, 30 Nov: its water a grey tube and
+           its tap two bars, h20's phone at 6.9 s): he stays at his drawer, the strip of pills floating before him as the water
+           runs off the picture's right, and it goes down as he takes them (f2Float); the sink's water stream stands 64 degrees
+           right of the look, past a desk's 38. A look down at his oven's clock instead, tried in run w25, showed its digits
+           half under the counter's lip and the turn there passed over dark cupboard fronts) */
+        K.push({ t: E.sofa0, e: [dr[0] + 0.05, dr[1] - 0.01, dr[2] - 0.02], a: [kn.x - 0.1, 0.94, LIV.z0 + 0.3], fp: 58, fd: 50, n: 'C:pills2', stop: true });
         /* (at his sofa 0.4 s sooner, so he sits over 0.9 s and lies back over 0.9: in 0.7 s and then 0.7 the eye fell at 1.5 m a
            second, measured as a move) */
-        /* (along the counter first, behind his teacher's chair: straight from the tap his way crossed the chair's back corner,
-           the film's eye against its footprint, measured) */
-        f2WalkKeys([[tp[0], tp[2]], [F2HX + 0.3, -1.55], [F2HX - 0.6, -0.65], [F2HX - 1.6, -0.25], [lie[0] + 0.8, -0.3]], E.sofa0 + 0.4, E.lie - 0.4, EYE, { a: [lie[0] - 0.6, 0.6, sf.z], fp: 62, fd: 54, n: 'C:tosofa' }).slice(1).forEach(q => K.push(q));
+        /* (from his drawer, clear of his teacher's chair by 0.37 m (from the tap, straight, his way crossed the chair's back
+           corner, the film's eye against its footprint, measured: so it ran along the counter first)) */
+        f2WalkKeys([[dr[0] + 0.05, dr[2]], [F2HX - 0.6, -0.65], [F2HX - 1.6, -0.25], [lie[0] + 0.8, -0.3]], E.sofa0 + 0.4, E.lie - 0.4, EYE, { a: [lie[0] - 0.6, 0.6, sf.z], fp: 62, fd: 54, n: 'C:tosofa' }).slice(1).forEach(q => K.push(q));
         K.push({ t: E.lie + 0.5, e: [lie[0] + 0.35, 1.05, lie[2] + 0.25], a: [lie[0] - 0.3, 1.4, lie[2] + 0.6], fp: 64, fd: 56, n: 'C:sit' });
         /* (his head on the sofa's arm, turned a little toward his glass: under the cushion the picture's lowest fifth is the top of
            his glass doors and the city's night through them; looking straight up, it was his ceiling, as dark as the cushion,
@@ -10694,7 +11081,7 @@
         else if (t < E.b0) { f2CircleLay(0); f2EndFx(t, E, k); f2EndHands(t, E, k); }
         else { f2DawnFx(t - E.d0, E.dawn, k); }
         /* (the circle scaled only by the dawn's winding: before it, whole) */
-        if (t < E.d0) { f2Circle.m.scale.set(1, 1, 1); f2Circle.m.position.set(0, 0, 0); f2DustAt(0, 0); f2DawnOff(); }
+        if (t < E.d0) { f2CircleWound(0); f2DustAt(0, 0); f2DawnOff(); }
       },
       end() {
         if (!F2.on) return;
@@ -10722,7 +11109,7 @@
         { const H = FILMSAPI.helpers, PS = FILMSAPI.phoStand, PC = cast.pho, bag = FILMSAPI.props.phoBag;
           H.show(PS, false); H.show(PC, false); if (PC && PC.home) put(PC, PC.home.x, PC.home.z, PC.home.ry, PC.home.y);
           if (bag) { bag.visible = false; H.drop(bag, 0, -50, 0); } }
-        F2M.food.visible = false; F2M.spoolPho.visible = false; F2M.spoolTable.visible = false; f2Lift.m.visible = false; F2DUST.pts.visible = false;
+        f2Bag.visible = false; F2M.food.visible = false; F2M.spoolPho.visible = false; F2M.spoolTable.visible = false; f2Lift.m.visible = false; F2DUST.pts.visible = false;
         WORLD.hisDoor(0); f2CircleWound(0); f2Circle.m.scale.set(1, 1, 1); f2Circle.m.position.set(0, 0, 0);
         if (F2.phoLv != null) f2PhoLevel(F2.phoLv);
         camera.rotation.z = 0;
@@ -10826,12 +11213,8 @@
       /* B: the phone face down on his table from when he lays it there until he takes it again */
       /* (taken from the table as it rises into his sight: one phone, never two) */
       f2TablePhone.visible = k === 'B' && t >= E.flat && t < E.reach + 0.22;
-      /* C: the tap's water */
-      /* (running while its sound runs: u51tap at E.tap + 0.2 opens at 0.3 s and is shut at 2.3 s, measured) */
-      f2Tap.visible = k === 'C' && t >= E.tap + 0.45 && t < E.tap + 2.45;
-      /* (whole from the spout to the sink, its top held at the spout as it shimmers) */
-      if (f2Tap.visible) { const L = 0.27 * (1 + 0.03 * Math.sin(t * 40)); f2Tap.scale.y = L / 0.27; f2Tap.position.y = 1.19 - L / 2;
-        f2TapMat.opacity = 0.5 + 0.1 * Math.sin(t * 23); }
+      /* C: the tap's water is heard and never drawn (its shot is gone: C:clock); held at nothing, kept for the probe's handle */
+      f2Tap.visible = false;
       /* D: his balcony's door, the threads streaming in from the dark, the one that turns and lunges, the band */
       if (k === 'D') {
         WORLD.balconyDoor(f2smo(f2win(t, E.slide, E.slide + 1.2)) * (1 - f2smo(f2win(t, E.slam - 0.25, E.slam + 0.2))));
@@ -10859,11 +11242,11 @@
            E.flat; no hand) */
         if (t < E.flat) { f2PhoneIn(1 - f2smo(f2win(t, E.down, E.flat))); return; }
         if (t < E.flat + 0.6) { f2Hold(null); f2Hands(false); return; }
-        /* (his palms together at the height that keeps the thumbs out of the picture: the engine's own default, chapter 1's
-           -0.235, shows them, as e3c2 found at v16.5 and v18.4; -0.33 is that chapter's, photographed with his thumbs at the
-           middle of a phone's picture at -0.235) */
-        /* (R17, KEEP: the prayer is the moment; the engine's own clasp, as every chapter draws it) */
-        if (t >= E.pray - 0.2 && t < E.cut) { f2Hold(null); f2Hands(true, 'pray', f2smo(f2win(t, E.pray - 0.2, E.pray + 0.8)) * (1 - 0.15 * f2smo(f2win(t, E.forced, E.forced + 1))), { y: -0.33 }); return; }
+        /* (R17, CUT, heard: his palms meeting are heard (y_endings.js, u51palms at E.pray + 0.2) and his hands are not drawn.
+           The engine's clasp, kit.pray's `pray` pose, reads out of a real hand's range by jointscan (FILMS.md 4: fingers
+           sideways 37 to 72 degrees, a ring finger folded 177), so it is not shown, as at his altar in FILMS-1's film. Kept
+           here until 30 Nov at e3c2's -0.33; the coordinator's call, from that measure) */
+        if (t >= E.pray - 0.2 && t < E.cut) { f2Hold(null); f2Hands(false); return; }
         /* (R17, FLOAT: the phone comes up from the table into his sight as the table's copy goes, E.reach + 0.22; no hand) */
         if (t >= E.reach + 0.2) { f2PhoneIn(f2smo(f2win(t, E.reach + 0.2, E.reach + 0.75)), f2smo(f2win(t, E.connect + 0.5, E.connect + 2.0))); return; }
         f2Hold(null); f2Hands(false); return;
@@ -10876,7 +11259,9 @@
              see it (the library's place: its hand a third of the way down the picture; in the reach the strip rode the
              picture's foot, never seen, photographed), one to his mouth, his hand under the tap; one pose at a time, each
              let back to rest before the next (two poses' shares never meet) */
-          const r = f2bell(t, E.drawer - 0.2, E.drawer + 0.3, E.pills - 0.45, E.pills - 0.2), pl = f2bell(t, E.pills - 0.2, E.pills + 0.15, E.pills + 0.55, E.pills + 0.8);
+          /* (the strip held before him through the tap's water, and down as he takes them with it, as the water stops: the tap is
+             heard, never shown; let down 0.7 s sooner, the counter stood empty in the picture for a second, run w26's phone) */
+          const r = f2bell(t, E.drawer - 0.2, E.drawer + 0.3, E.pills - 0.45, E.pills - 0.2), pl = f2bell(t, E.pills - 0.2, E.pills + 0.15, E.sofa0 - 0.3, E.sofa0 + 0.05);
           const m = f2bell(t, E.pills + 0.8, E.pills + 1.05, E.tap - 0.2, E.tap + 0.1);
           /* (his hand out from under the water before it goes to his mouth: the two shares met from 7.9 to 8.2 s and the mouth
              took over the frame its share began, the reach dropped from 0.84 to nothing: run t16's phone at 8.1 s) */
@@ -10957,12 +11342,25 @@
         /* (in past him on the door's side, between his altar and his sofa's end toward the circle: his student stands 0.5 m
            to his right) */
         phoIn: [[HIS.door.x + 0.05, LIV.z0 - 0.74], [HIS.door.x + 0.02, LIV.z0 + 0.3], [HIS.door.x + 0.1, LIV.z0 + 1.3], [HIS.door.x + 0.15, LIV.z0 + 2.2]],
-        /* on the floor at the circle's front, where its two ends met, facing in across it */
-        /* (0.46 m behind the point where the thread leaves the floor: at 0.34 that point lay under his crossed knees and the
-           thread came up out of his lap, photographed) */
-        wind: { x: C.x + 0.03, z: C.z + C.r + 0.46, ry: Math.PI },
-        windEye: [C.x - 0.28, EYE - 0.03, C.z - 0.62],
-        pick: [C.x, F2C.y, C.z + C.r],
+        /* on the floor at the circle's side toward the kitchen's end (+x), facing in across it, winding in from the point of the
+           thread nearest him (R15: at the circle's front, toward his glass, his back stood 2 to 10 cm into the glass wall's
+           frame, 958 crossings, run c21 at 112 to 116 s: from that point to the glass is 0.71 m and a man sitting cross-legged
+           needs 0.76 m behind his knees; on this side nothing stands within 0.8 m of his seat, measured on the place's solids) */
+        /* (0.62 m behind the point where the thread leaves the floor, so it rises from there to his hands in one straight taut
+           line clear of his knees: at 0.34 that point lay under his crossed knees and the thread came up out of his lap,
+           photographed; at 0.46 it had to climb straight up before his knees and turn in to his hands a third of the way up,
+           a sharp kink, the coordinator's reading of run b23's picture at 113.6 s) */
+        wind: { x: C.x + C.r + 0.62, z: C.z - 0.03, ry: -Math.PI / 2 },
+        /* (R17 and the coordinator, 30 Nov: "make it read as the thread being wound back, with no hand drawn": his student
+           kneeling at the loop's far side (F2EYE.knees), facing his teacher across it, the loop on the floor drawn in toward
+           him and the thread rising out of it to his lap, his crossed knees under his robe at the picture's top and his hands
+           above it (the spool held at his chest: f2Wind). Close and low on where the thread left the floor, a 24 degree
+           lens, it read as a line on a pale floor, abstract) */
+        windEye: [C.x - 1.25, F2EYE.knees, C.z + 0.45],
+        windAim: [C.x + 0.85, -0.55, C.z],
+        /* (the loop's own point nearest him, where its rings are drawn in to and the thread rises from: the loop's radius
+           there is 0.8 % over the circle's r, so the old point at r stood 6 mm inside the thread and the two did not meet) */
+        pick: (() => { const p = f2Circle.curve.getPoint(0.75); return [p.x, p.y, p.z]; })(),
         /* his chair (WORLD's dawn seat: FILMPLACE.dawnSeat), his teacher's across the table */
         tableEye: [HIS.chair1.x, 1.17, HIS.chair1.z + 0.06],
         phoChair: { x: HIS.chair2.x, z: HIS.chair2.z, ry: 0 },
@@ -10986,6 +11384,26 @@
     F2M.food = stand('w51breakfast', F2DW.food[0], F2DW.food[1], F2DW.food[2], F2DW.food[3], { parent: hisSideG }); F2M.food.visible = false;
     F2M.spoolPho = stand('w51threadreel', 0, -50, 0, 0, { parent: world, s: 0.62 }); F2M.spoolPho.visible = false;
     F2M.spoolTable = stand('w51threadreel', F2DW.spoolT[0], F2DW.spoolT[1], F2DW.spoolT[2], 0.6, { parent: hisSideG, s: 0.62 }); F2M.spoolTable.visible = false;
+    /* THE BREAKFAST HE BRINGS (the plan's 9.9, 6 to 14 s; THINGS-3's `w51paperbag`, a brown kraft bag 0.16 x 0.12 x 0.234 made
+       again at Meshy, 408fe71, its base on y 0): carried before him in both open hands, palms up under its foot (FILMS-1's trayGrip: no finger is bent, so
+       neither his right middle fingertip, carried by his standing rig's old end site, which a curl leaves straight
+       (tools/probes/fingerskin.mjs on p5pho: 86 of its points on RightHandEnd, a child of the hand), nor his left hand, which
+       has no finger bones, can show wrong: R17); held out a little as he says "Eat first", and carried in so. At the table
+       it is the breakfast laid out (w51breakfast, its own bag among it) */
+    const f2Bag = new THREE.Group(); f2Bag.name = 'the breakfast he brings (the dawn)'; f2Bag.visible = false; hisSideG.add(f2Bag);
+    f2Clone('w51paperbag', (m) => { m.traverse(q => { if (q.isMesh) q.frustumCulled = false; }); f2Bag.add(m); F2M.paperBag = m; });
+    function f2CarryBag(P, u, t0, secs) {
+      if (!F2M.paperBag || !P.ready || !P.group.visible) { f2Bag.visible = false; return; }
+      P.group.updateWorldMatrix(true, true);
+      const ry = P.group.rotation.y, g = P.group.position, fx = Math.sin(ry), fz = Math.cos(ry);
+      const out = 0.29 + 0.05 * f2bell(u, t0, t0 + 0.6, t0 + secs - 0.4, t0 + secs + 0.2);
+      const c = [g.x + fx * out, g.y + 1.04, g.z + fz * out];
+      if (f2Bag.parent !== world) world.attach(f2Bag);
+      /* (its foot 2.5 cm over the point his palms are laid to: laid at it, his palms and fingers stood up to 2 cm into its
+         base, 776 to 951 crossings, run b23 at 104.6 to 110.8 s) */
+      f2Bag.position.set(c[0], c[1] + 0.025, c[2]); f2Bag.rotation.set(0, ry, 0); f2Bag.visible = true;
+      handsTo(P, trayGrip(c, 0.07, [g.x, g.z]), 1);
+    }
     const f2Lift = (() => { const g = f2TubeGeo(), m = new THREE.Mesh(g, M({ color: 0xf2f0e8, roughness: 0.85, emissive: 0x34342e })); m.name = 'the thread drawn up to his hands (the dawn)';
       m.frustumCulled = false; m.visible = false; hisSideG.add(m); return { g, m }; })();
     function f2PhoLevel(v) { if (typeof phoLook === 'object' && phoLook && phoLook.level) phoLook.level.value = v; }
@@ -11012,22 +11430,33 @@
         /* (over his left shoulder toward his front door, as far round as a head turns: the door is behind him at 155 degrees;
            aimed 66 degrees round, his look went to his glass's corner, photographed) */
         { t: u(D.door) - 0.05, e: [sitE[0], sitE[1] + 0.02, sitE[2]], a: [C.x - 2.0, 1.0, C.z - 0.9], fp: 66, fd: 58, n: 'dawn:toknock', stop: true },
-        /* DOOR (a cut): the door drawn open on his teacher, framed in its middle */
-        { t: u(D.door), e: dE, a: [F2DW.phoDoor.x, 1.36, F2DW.phoDoor.z + 0.2], fp: 58, fd: 50, n: 'dawn:door', cut: true },
-        /* (R17, a TURN: a cut in to his chest and face as he speaks, his talking hands under the picture: drawn whole at the
-           door they gestured over his bag, which went through his forearm, clipscan 1,092 crossings) */
-        { t: u(D.door) + 1.1, e: dE, a: [phoFace[0], 1.55, phoFace[2]], fp: 36, fd: 30, n: 'dawn:pho', cut: true },
+        /* DOOR (a cut): the door drawn open on his teacher, framed in its middle, from his chest up: the bag of breakfast he
+           carries in both hands rides the picture's foot, his hands under it out of the picture (R17, row 21: a TURN, as at
+           106.5 s; framed whole his palms showed under the bag, b23's phone at 104.3 s). Measured before it was built: the
+           bag's top 14.8 degrees under his eye, his palms 27 and more, the picture's foot at 21.3 on a phone and 18.9 on a
+           desk; then a slow push in to his face as he speaks (no cut: the same eye and the same man, a cut there would jolt) */
+        /* (aimed at 1.53 m: at 1.50 a desk's picture held a sliver of his right wrist at its foot, run w27's desk at 104.3) */
+        { t: u(D.door), e: dE, a: [F2DW.phoDoor.x, 1.53, F2DW.phoDoor.z + 0.12], fp: 42, fd: 36, n: 'dawn:door', cut: true },
+        /* (R17, a TURN: his chest and face as he speaks, his talking hands under the picture: drawn whole at the door they
+           gestured over his bag, which went through his forearm, clipscan 1,092 crossings) */
+        { t: u(D.door) + 1.1, e: dE, a: [phoFace[0], 1.55, phoFace[2]], fp: 36, fd: 30, n: 'dawn:pho' },
         { t: u(D.inside) - 0.35, e: [dE[0], dE[1], dE[2] - 0.04], a: [phoFace[0], 1.53, phoFace[2] + 0.05], fp: 35, fd: 29, n: 'dawn:pho2', stop: true },
-        /* he comes in past him: his look goes with him (the place the film walks him), into the room (his chest and head) */
-        { t: u(D.inside) + 1.1, e: F2DW.asideEye, a: phoAt(1.42), fp: 50, fd: 42, n: 'dawn:in', cut: true },
-        { t: u(D.wind) - 0.05, e: F2DW.asideEye, a: phoAt(1.38), fp: 50, fd: 42, n: 'dawn:in2', stop: true },
-        /* WIND (a cut): his teacher on the floor at the circle's edge, the loop drawn in to his hands; the sun behind him */
-        /* (R17, a TURN: low and close on the thread where it leaves the floor and rises into his lap, the loop drawn in across
-           the floor, his hands above the picture: drawn whole, his right hand under the spool showed its fingers fanned out
-           down like a claw, h20's phone at 113.6 s, a hand of his seated body with no finger bones, as his scan made it;
-           aimed 12 cm up at 26 degrees a desk still had them at the picture's top, h20's desk at 113.6 s) */
-        { t: u(D.wind), e: wE, a: [F2DW.pick[0], 0.03, F2DW.pick[2] + 0.02], fp: 24, fd: 22, n: 'dawn:wind', cut: true },
-        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [F2DW.pick[0], 0.02, F2DW.pick[2] + 0.06], fp: 22, fd: 20, n: 'dawn:wind2', stop: true },
+        /* he comes in past him: his look goes with him (the place the film walks him), into the room (his head and chest)
+           (R17, row 21: a TURN, his hands under the bag below the picture's foot: framed on his chest, his hand under it
+           showed at the picture's edge, b23's phone at 110.8 s; measured, the bag 1.7 m off, its top 10.6 degrees under his
+           eye and his palms 18.2 and more, the picture's foot at 14.7 on a phone and 13.1 on a desk) */
+        { t: u(D.inside) + 1.1, e: F2DW.asideEye, a: phoAt(1.58), fp: 34, fd: 30, n: 'dawn:in', cut: true },
+        { t: u(D.wind) - 0.05, e: F2DW.asideEye, a: phoAt(1.56), fp: 34, fd: 30, n: 'dawn:in2', stop: true },
+        /* WIND (a cut): his teacher on the floor at the circle's edge, the loop drawn in to him across the floor */
+        /* (R17, a TURN, with no hand drawn: from his student kneeling at the loop's far side, the loop on the floor sliding in
+           toward his teacher's crossed knees, the thread rising taut out of it into his lap, his hands above the picture (his
+           seated body has no finger bones: drawn whole, his right hand under the spool showed its fingers fanned down like a
+           claw, h20's phone at 113.6 s); measured before it was built, his hands' lowest point at 0.88 of a phone's half
+           height and 1.07 of a desk's, over the letterbox's 0.78, his knees at 0.50 to 0.73; a slow push in as the loop
+           shrinks (it lifts his hands further out). Close and low on where the thread left the floor (24 degrees) it read
+           as a line on a pale floor, abstract: the coordinator, 30 Nov) */
+        { t: u(D.wind), e: wE, a: F2DW.windAim, fp: 50, fd: 42, n: 'dawn:wind', cut: true },
+        { t: u(D.table) - 0.05, e: [wE[0] + 0.117, wE[1] - 0.02, wE[2] - 0.025], a: F2DW.windAim, fp: 47, fd: 40, n: 'dawn:wind2', stop: true },
         /* TABLE (a cut): across the table, a slow push on him over the talk (0.3 m) */
         { t: u(D.table), e: tE, a: across, fp: 50, fd: 42, n: 'dawn:table', cut: true },
         /* (R17, a TURN: a cut in to his face as he begins to talk, his talking hands under the picture: drawn at the table's
@@ -11040,8 +11469,11 @@
            his teacher's face again for his last thought */
         { t: u(D.tie), e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.21, across[2]], fp: 32, fd: 26, n: 'dawn:tieface', cut: true },
         { t: uIns - 0.05, e: [tE[0], tE[1] - 0.05, tE[2] - 0.26], a: [across[0], 1.21, across[2]], fp: 30, fd: 24, n: 'dawn:tieface2', stop: true },
-        { t: uIns, e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:knot', cut: true },
-        { t: uFace - 0.05, e: F2DW.tieEye, a: () => f2TieCam().aim, fp: F2DW.tieFov[0], fd: F2DW.tieFov[1], n: 'dawn:knot2', stop: true },
+        /* (the insert: his wrist held over his table, the breakfast on it behind (the coordinator, 30 Nov, of h20's insert at
+           140.9 s: "frame the wrist against the table rather than his chest, and use a lens that does not blow the arm up so
+           far"): F2DW.insEye, insAim, insFov, and his arm drawn 12 cm further off in the hands' pass) */
+        { t: uIns, e: F2DW.insEye, a: F2DW.insAim, fp: F2DW.insFov, fd: F2DW.insFov, n: 'dawn:knot', cut: true },
+        { t: uFace - 0.05, e: [F2DW.insEye[0], F2DW.insEye[1] - 0.01, F2DW.insEye[2] - 0.03], a: F2DW.insAim, fp: F2DW.insFov - 1, fd: F2DW.insFov - 1, n: 'dawn:knot2', stop: true },
         { t: uFace, e: [tE[0], tE[1] - 0.05, tE[2] - 0.2], a: [across[0], 1.2, across[2]], fp: 34, fd: 28, n: 'dawn:face', cut: true },
         { t: u(D.black) + 1.6, e: [tE[0], tE[1] - 0.05, tE[2] - 0.24], a: [across[0], 1.2, across[2]], fp: 32, fd: 26, n: 'dawn:face2', stop: true }
       ];
@@ -11070,6 +11502,22 @@
        his arms bent at the elbow) */
     F2DW.tieEye = [F2DW.tableEye[0], F2DW.tableEye[1] - 0.09, F2DW.tableEye[2] - 0.28];
     F2DW.tieWant = [HIS.chair1.x - 0.02, F2DW.TOP + 0.15, HIS.dining.z - 0.37];
+    /* THE INSERT'S OWN LENS, once his teacher's hands are drawn back from the wrist (the reach above still goes to tieWant,
+       where no wrist is drawn): sitting up, 12 cm in from where he sits, his eyes down to his left on his table, 28 degrees
+       down and 42 to the left, on the breakfast his teacher brought (the paper bag and the two cups: their own sheets hold
+       up close, the bag's 3,800 texels a metre, the set's 2,400); his wrist at the picture's foot over the table's top between him and
+       them. His teacher stands 29.6 degrees and more to the right of the look, past a desk's 27.5, his hands 31.9. On that
+       lens (s = tan 18 / tan 26 = 0.67) his wrist, drawn 0.47 m off in the hands' pass (pushed 12 cm further off:
+       `insArm`), stands as a wrist 0.70 m off, 3 cm over the table (the table's top along its line is 0.75 m off). At 20
+       degrees from his leaning eye, the wrist stood against his teacher's chest and filled a third of the picture, h20's
+       insert at 140.9 s; looking straight down at the table, run w25, the table's own top (323 texels a metre) was drawn
+       some 13 pixels a texel, smeared, its charts' seams light streaks) */
+    F2DW.insEye = [HIS.chair1.x, 1.17, HIS.chair1.z - 0.12];
+    /* (aimed 5 degrees lower than the breakfast's middle, so his wrist stands over the table before its bowl: aimed at its
+       middle, his forearm lay over the bowl's near rim, as if his hand went into it, run w26's phone at 140.9 s) */
+    F2DW.insAim = [F2DW.food[0] - 0.03, F2DW.TOP - 0.02, F2DW.food[2] + 0.02];
+    F2DW.insFov = 36;
+    F2DW.insArm = [0, 0, -0.12];
     const F2TIE = { geo: null }, _wa = new THREE.Vector3();
     /* his held left wrist in the hands' camera at the reach the tie holds it at (metres; the place the hands' pass draws it,
        measured once for this screen's shape: the pose is laid, read and left for the frame to lay its own) */
@@ -11137,7 +11585,9 @@
         else { H.walk(PS, u, uIn, F2DW.phoIn, 0.85, rest, 0.9, { y: 0.02, ry0: 0 });
           H.gaze(PS, u, [[uIn, 'lens', 0.4], [uIn + 0.9, [F2DW.C.x, 0.3, F2DW.C.z + 0.3], 0.8]], 0.7, 0.6, 0.02); }
         /* (R17: his cloth bag is not hung on him at dawn: wherever it hung on his body it went through his arm or his side) */
+        f2CarryBag(PS, u, D.ph51w1 - D.d0, SECS.ph51w1);
       }
+      if (!(standing && PS.ready)) f2Bag.visible = false;
       if (!winding) F2M.spoolPho.visible = false;
       if (winding && PC.ready) f2Wind(u, uWind, uTable, PC);
       if (atTable && PS.ready) f2AtTable(u, uTable, uTie, D, k, PS);
@@ -11147,11 +11597,27 @@
       f2SpoolFloor.visible = u < uWind; F2M.spoolTable.visible = atTable; F2M.food.visible = atTable;
       f2Lift.m.visible = winding && w < 0.995;
     }
-    /* the loop drawn in to his hands: the circle scaled about the point where it leaves the floor, so what is left of it
-       lies where it lay, slides in toward him and is gone (a pure function of how much is wound, w 0..1) */
+    /* the loop drawn in to his hands: the circle drawn in about the point where it leaves the floor, so what is left of it
+       lies where it lay, slides in toward him and is gone (a pure function of how much is wound, w 0..1). Each ring of the
+       tube (and of its painted shadow) is moved in by the share wound, its round section kept: the whole mesh scaled about
+       that point squashed the tube's section with it, to a fin as thin as the share left, whose two faces read lit and dark
+       by turns along the loop, broken dashes near where it rises and down its side on a phone (the coordinator's reading of
+       run b23's picture at 113.6 s) */
+    const F2CW = { s: 1, cx: null, cz: null };
     function f2CircleWound(w) {
-      const m = f2Circle.m, P = F2DW.pick, s = Math.max(0.0001, 1 - w);
-      m.scale.set(s, 1, s); m.position.set(P[0] * (1 - s), 0, P[2] * (1 - s));
+      const P = F2DW.pick, s = Math.max(0, 1 - w), gs = [f2Circle.g, f2CircleShade.g];
+      if (F2CW.s === s) return; F2CW.s = s;
+      if (!F2CW.cx) {
+        /* (TubeGeometry lays ring i, R + 1 points, round curve.getPointAt(i / N): the same for both tubes) */
+        const n = (F2C.N + 1) * (F2C.R + 1), c = new THREE.Vector3(); F2CW.cx = new Float32Array(n); F2CW.cz = new Float32Array(n);
+        for (let i = 0; i <= F2C.N; i++) { f2Circle.curve.getPointAt(i / F2C.N, c); for (let j = 0; j <= F2C.R; j++) { F2CW.cx[i * (F2C.R + 1) + j] = c.x; F2CW.cz[i * (F2C.R + 1) + j] = c.z; } }
+        for (const g of gs) g.userData.o = g.attributes.position.array.slice();
+      }
+      for (const g of gs) {
+        const a = g.attributes.position.array, o = g.userData.o, n = Math.min(F2CW.cx.length, a.length / 3);
+        for (let v = 0; v < n; v++) { a[v * 3] = o[v * 3] + (s - 1) * (F2CW.cx[v] - P[0]); a[v * 3 + 2] = o[v * 3 + 2] + (s - 1) * (F2CW.cz[v] - P[2]); }
+        g.attributes.position.needsUpdate = true;
+      }
     }
     /* (a bone by its name, the rig's prefix with or without its colon: glTF strips it, mixamorigSpine2: v3.8) */
     const f2Bone = (P, nm) => { if (!P || !P.bone) return null; const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
@@ -11187,23 +11653,30 @@
       put(P, W.x, W.z, W.ry, 0.01);
       pose(P, 'Sit_to_Stand_Transition_M', 0.02 + 0.008 * Math.sin(u * 0.9), false);
       const ph = (u - u0) * 2 * Math.PI * 0.55;
-      /* the spool's foot on his right palm (w51threadreel 0.084 m tall at 0.62: 0.052), before his belly */
-      const S = [W.x + 0.03, 0.40, W.z - 0.27];
-      handTo(P, 'R', [S[0] + 0.01, S[1] - 0.004, S[2] + 0.01], [-0.35, 0.05, -0.94], [0, 1, 0], 1, { out: 0.2, down: 0.32 });
+      /* the spool's foot on his right palm (w51threadreel 0.084 m tall at 0.62: 0.052), before him (at 0.40 m its foot stood
+         in his robe over his lap, 200 crossings, run c21 at 112 to 116 s; at 0.44 his belly, now his chest, below) */
+      /* (every offset in his own frame: `fw` before him, `rt` to his right, as first written facing -z, his right +x) */
+      const fw = [Math.sin(W.ry), Math.cos(W.ry)], rt = [-Math.cos(W.ry), Math.sin(W.ry)];
+      const at = (o, r, y, f) => [o[0] + r * rt[0] + f * fw[0], o[1] + y, o[2] + r * rt[1] + f * fw[1]];
+      const dir = (r, y, f) => [r * rt[0] + f * fw[0], y, r * rt[1] + f * fw[1]];
+      /* (held at his chest, 0.56 m, so his hands stand well above the picture that looks across the loop at him: at his belly,
+         0.44, his hands' lowest fingers stood 3 degrees over his knees' tops, too near the picture's top edge to keep out) */
+      const S = at([W.x, 0, W.z], 0.03, 0.56, 0.27);
+      handTo(P, 'R', at(S, 0.01, -0.004, -0.01), dir(-0.35, 0.05, 0.94), [0, 1, 0], 1, { out: 0.2, down: 0.32 });
       /* his left hand's fingers round the spool's top, a round each turn of the clock's 0.55 a second */
-      const Lc = [S[0] - 0.005 + 0.045 * Math.cos(ph), S[1] + 0.085, S[2] + 0.045 * Math.sin(ph)];
+      const Lc = at(S, -0.005 + 0.045 * Math.cos(ph), 0.085, -0.045 * Math.sin(ph));
       /* (its fingers nearer the forearm's own line: pointed down over the spool its wrist bent 73.6 degrees, jointscan) */
-      handTo(P, 'L', Lc, [0.62, -0.08, -0.78], [0.08, -0.99, 0.06], 1, { out: 0.24, down: 0.28 });
+      handTo(P, 'L', Lc, dir(0.62, -0.08, 0.78), dir(0.08, -0.99, -0.06), 1, { out: 0.24, down: 0.28 });
       const g = F2M.spoolPho;
       if (g) { if (g.parent !== world) world.attach(g); g.position.set(S[0], S[1], S[2]); g.rotation.set(0, -ph, 0); g.scale.setScalar(1); g.visible = true; }
-      /* the thread from where it leaves the floor STRAIGHT UP before his knees to above his lap, then in over it to his left
-         hand's fingers and round onto the spool's side (drawn straight from the floor to his hand it went through his knees
-         and robe: clipscan, 45 crossings) */
-      const pk = F2DW.pick, Sx = [S[0] + 0.03 * Math.cos(ph + 0.6), S[1] + 0.03, S[2] + 0.03 * Math.sin(ph + 0.6)], up = [pk[0], 0.33, pk[2] - 0.03];
+      /* the thread from where it leaves the floor to his left hand's fingers in ONE STRAIGHT TAUT LINE, as a thread wound in
+         under tension runs, then round onto the spool's side above the picture (his seat 0.62 m behind that point, so the
+         line clears his knees: drawn straight from 0.34 m it went through his knees and robe, clipscan, 45 crossings; then
+         straight up before his knees and turned in to his hands, it showed a sharp kink a third of the way up) */
+      const pk = F2DW.pick, Sx = at(S, 0.03 * Math.cos(ph + 0.6), 0.03, -0.03 * Math.sin(ph + 0.6)), Lf = [Lc[0], Lc[1] - 0.02, Lc[2]];
       f2TubeLay(f2Lift.g, (s, out) => {
-        if (s < 0.45) { const q = s / 0.45; return out.set(lp(pk[0], up[0], q), lp(pk[1], up[1], q), lp(pk[2], up[2], q * q)); }
-        if (s < 0.88) { const q = (s - 0.45) / 0.43; return out.set(lp(up[0], Lc[0], q), lp(up[1], Lc[1] - 0.02, Math.sqrt(q)), lp(up[2], Lc[2], q)); }
-        const q = (s - 0.88) / 0.12; return out.set(lp(Lc[0], Sx[0], q), lp(Lc[1] - 0.02, Sx[1], q), lp(Lc[2], Sx[2], q)); }, 0, 1, F2C.r * 1.1, 0.001);
+        if (s < 0.9) { const q = s / 0.9; return out.set(lp(pk[0], Lf[0], q), lp(pk[1], Lf[1], q), lp(pk[2], Lf[2], q)); }
+        const q = (s - 0.9) / 0.1; return out.set(lp(Lf[0], Sx[0], q), lp(Lf[1], Sx[1], q), lp(Lf[2], Sx[2], q)); }, 0, 1, F2C.r * 1.1, 0.001);
     }
     /* HIS HIPS ON THE SEAT, whatever the take: his rest (the first moment of his rise) and his talk carry their hips at
        different places from the body's own, so in the rest he sat behind the chair's back and in the talk before it
@@ -11271,6 +11744,7 @@
       if (show) { f2Hands(true, F2DW.tiePose, 1, { p: 0 });
         /* (the held hand placed for the insert before the left is laid as its mirror: F2TUNE.tieArm, metres in the hands' pass) */
         const T = F2TUNE.tieArm; if (A.armR && T) { A.armR.position.x += T[0]; A.armR.position.y += T[1]; A.armR.position.z += T[2]; }
+        const Ia = F2DW.insArm; if (A.armR && Ia) { A.armR.position.x += Ia[0]; A.armR.position.y += Ia[1]; A.armR.position.z += Ia[2]; }
         f2MirrorLeft(true); f2WristLow(-0.62); }
       else { f2Hands(false); f2MirrorLeft(false); }
       /* (in D the red mark the band left stays on his wrist, the white thread tied over it) */
@@ -11379,6 +11853,7 @@
 
     function dispose() {
       alive = false;
+      flRestore();                                             // (the hands' root as the engine had it: c_play.js R17)
       const geos = new Set(), ms = new Set();
       world.traverse(o => {
         if (o.geometry) geos.add(o.geometry);
@@ -11419,7 +11894,7 @@
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
       chant: RATANA, beds: BEDS,
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, lapTop: (n) => lapTop(cast[n]), flAt, fl: FL, fn: { span, rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
