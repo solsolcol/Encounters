@@ -319,6 +319,10 @@ READ ON A DESK (h20, 1280 x 800, each at one pixel a CSS pixel): the phone float
 his teacher's face and chest at the door (A 105.96); the knotted thread round his wrist, his robe behind it (A 140.9: at the
 insert's edge a forearm of his teacher's, the hand beyond the picture's foot). Found and fixed: the winding's insert, aimed
 12 cm up, still had his hands at a desk's top edge (A 113.6): aimed at the floor where the thread rises, narrower (820cc60).
+On a desk the pills float before him (C 5.2), the prayer's fingertips stand at the picture's foot (B 8.0), the burn's light
+and the welt are at the wrist at the foot of the picture, fingers out of it (D 91.3); found and fixed: just after his sight
+shut, the band of red light was drawn as its twin from the vision and all but unseen (D 11.4: the vision is held at nothing
+for a third of a second after it shuts), now drawn plainly the moment the sight's radius closes (b2e577a).
 
 What it costs: the hands that were the films' own work (the held phone's turning, f2PhoneFace; the strip hung from the
 pinch, f2PillsIn; the tap's aim for a hand, f2TapGeo; the bag's placement on him, f2PhoBag) are taken out with them
