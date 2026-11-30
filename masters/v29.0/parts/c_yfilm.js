@@ -209,6 +209,25 @@
       for (const F of C) { F.b.quaternion.copy(F.q0); if (F.add) F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.nx, F.add * addK)); F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.ax, th * F.w)); }
       return C.length;
     }
+    /* (A FOREARM'S TURN SHARED between its two ends, for a hand handTo laid this frame: these rigs have no twist bone, so the
+       hand carries the forearm's whole turn at the wrist (jointscan at Marcus's knock: wrung 52.7 there, its limit 50). The
+       forearm turned about its own line by half the difference of the wrist's and the elbow's rolls and the hand turned back by
+       as much, so the hand stays as laid: PLAY's rollSplit's numbers, kept to handTo's own bookkeeping (its turns, these with
+       them, are given back before the mixer runs: armsBack)) */
+    function f1RollHalf(P, sd, w) {
+      const As = P && P.ready ? armsOf(P) : null, a = As && As[sd]; if (!a || !a.wrote || !(w > 0.01)) return;
+      let sk = null; P.group.traverse(o => { if (!sk && o.isSkinnedMesh && o.skeleton) sk = o.skeleton; }); if (!sk) return;
+      const S0 = sd === 'L' ? 'Left' : 'Right', ar = f1Bone(P, S0 + 'Arm'), fa = f1Bone(P, S0 + 'ForeArm'), hd = f1Bone(P, S0 + 'Hand'), m1 = f1Bone(P, S0 + 'HandMiddle1');
+      if (!ar || !fa || !hd || !m1) return;
+      const bindQ = (b) => { const i = sk.bones.indexOf(b); if (i < 0) return null; const q = new THREE.Quaternion(); new THREE.Matrix4().copy(sk.boneInverses[i]).invert().decompose(_fcW, q, new THREE.Vector3()); return q; };
+      const roll = (pa, ch, axis) => { const b0 = bindQ(pa), b1 = bindQ(ch); if (!b0 || !b1) return 0;
+        const qb = b0.invert().multiply(b1), qn = pa.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ch.getWorldQuaternion(new THREE.Quaternion())), dq = qb.invert().multiply(qn), x = axis.clone().normalize();
+        let t = 2 * Math.atan2(dq.x * x.x + dq.y * x.y + dq.z * x.z, dq.w); if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI; return t; };
+      fa.updateWorldMatrix(true, true);
+      const ax = hd.position.clone().normalize(), e = roll(ar, fa, hd.position), wr = roll(fa, hd, m1.position), dd = (wr - e) / 2 * Math.min(1, w);
+      fa.quaternion.multiply(_fcQ.setFromAxisAngle(ax, dd)); hd.quaternion.premultiply(_fcQ.setFromAxisAngle(ax, -dd));
+      fa.updateWorldMatrix(false, true);
+    }
     const _f1S = new THREE.Vector3();
     function f1Palm(P, sd, out) { const hb = f1Bone(P, sd + 'Hand'), kb = f1Bone(P, sd + 'HandMiddle1'); if (!hb) return null; hb.getWorldPosition(out); if (kb) out.lerp(kb.getWorldPosition(_f1S), 0.5); return out; }
     /* THE PALM'S MIDDLE BY THE HAND'S OWN MEASURE (armsOf: the fingers' line and the palm's facing from the bind pose, a
@@ -818,13 +837,17 @@
             /* (photographed 27 Nov: an open hand stood up flat before his face, the fingers splayed like a claw, 0.27 m from
                the door. A knock is a loose fist, its second knuckles to the door, the thumb up and the forearm reaching to it:
                so he stands 0.4 m back from the leaf, the fist's front (0.055 m past the palm's middle) at the door) */
-            const f = [0.94, 0.34, 0], d = [FRONT.x0 - 0.125 - back, 1.42, -2.1];
+            /* (30 Nov, jointscan: with the hand's line 20 degrees up the wrist stood 27.7 toward his little finger and its whole
+               turn wrung 52.7 at the wrist: the line raised to 30 degrees, in line with his raised forearm, and the turn shared
+               with the forearm, f1RollHalf) */
+            const f = [0.87, 0.5, 0], d = [FRONT.x0 - 0.125 - back, 1.42, -2.1];
             handTo(P, 'R', [d[0] - 0.055 * f[0], d[1] - 0.055 * f[1], d[2]], f, [0, -0.35, -1], kk, { out: 0.25, down: 0.35, off: 0 });
+            f1RollHalf(P, 'R', kk);
           }
           /* (his fingers: the knock a loose fist, else a resting curl, both hands, set from the file's straight fingers (f1Curl).
              Measured: the library's curl, laid on his take, left his right fingers bent BACKWARD 44 to 67 degrees whichever way
              it turned (jointscan, 30 Nov; 58 to 69 on 27 Nov), and his take alone held them back 27 to 44, his left spread) */
-          f1Curl(P, 'R', 0.35 + 0.55 * kk); f1Curl(P, 'L', 0.35);
+          f1Curl(P, 'R', 0.35 + 0.45 * kk); f1Curl(P, 'L', 0.35);
           f1Gaze(P, t, [[T.land, [-2.8, 1.5, -2.1]], [T.gr1 - 0.3, () => f1Head(cast.grace, [-2.28, 1.5, -2.3], 1.5), 0.5], [T.ph2, [OPEN1.land.pho.x, 1.55, OPEN1.land.pho.z], 0.7]], 0.8, 0.8, 0.0);
         }
         return;
