@@ -256,3 +256,13 @@ fronds 0.49 from its centre); w4corrpots -> w51snake (drop `s: 0.6`: it is made 
 films: w51wrapped (on the plate, its long side along x), w51paperbag (held by its folded roll at the top), w51keydish (on
 his dining table, its floor at 0.012). The new keys are in props/keys.json; keys.py and build.py are the coordinator's.
 Every one: FLICKER 0 and its base on y 0 (props/code/coplanar.mjs).
+
+**30 Nov · w51paperbag made again at Meshy his way** (the coordinator: in the dawn film, on his teacher's open palms, the one
+made in code read as a plain brown block: FILMS-2's b23/endA-*-104.30.png). Picture refs/paperbag (gpt-image-2.6-sunburst,
+generation YFW0PhaiMrNCH1qFlaXf, 191 ElevenLabs), looked at full size: a crumpled kraft bag, its top rolled down twice, creased
+gussets, plain (one faint grease spot). Meshy image-to-3D 01a22c95-2ba4-7763-a0b6-91be6603f50d (40), remesh 12,000
+01a22c9b-c47f-72c4-8bc8-309c336b736b (5), once each; prepmeshy at ratio 1: 0.16 x 0.12 x 0.234 (the code one was 0.238: the
+roll's grip is now y 0.21 to 0.234), base centre on the origin, 12,397 triangles, 2048 sheets, FLICKER 0. Photographed alone
+beside the code one (shots/t3-w51paperbag-code-meshy.jpg, the code one on the left): real paper, its crumples, the rolled top's
+folds and the gussets where the code one was smooth. KEPT under the SAME key (never live before). Faults: the grease spot is
+painted on both wide faces. Meshy read 512 before, 467 after.

@@ -50,6 +50,9 @@ words() {
 
 # ---------------------------------------------------------------------------------------------------------------- 3 · THINGS (M4)
 # (THINGS' section: masters/v29.0/props/RECORD.md)
+# (30 Nov, THINGS-3: w51paperbag made again at Meshy, picture YFW0PhaiMrNCH1qFlaXf, image-to-3D
+#  01a22c95-2ba4-7763-a0b6-91be6603f50d, remesh 12000 01a22c9b-c47f-72c4-8bc8-309c336b736b; then
+#  ERR=0.002 node tools/prepmeshy.mjs masters/v29.0/src/props/remeshed-paperbag-12000.glb assets/w51paperbag.glb 0.16 w 1 0 2048)
 
 # ---------------------------------------------------------------------------------------------------------------- 4 · SOUND (M8)
 # (SOUND's section: masters/v29.0/sound/picks.json and its own make.sh)
