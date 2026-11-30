@@ -484,12 +484,12 @@
        black and white, everything but its entities (its rule since episode 4 chapter 4), so the red sprites read there as a
        grey streak. So it is drawn as a chain of glowing red beads in the vision's own layer (ctx.spirit, the spell's red as
        the play's threads have it), the sprites kept only where a device draws no vision (ctx.spirit answers null) */
-    const wispGeo1 = new THREE.IcosahedronGeometry(1, 1); owned.push(wispGeo1);
+    const wispGeo1 = new THREE.IcosahedronGeometry(1, 2); owned.push(wispGeo1);
     const wispSp1 = [];
     if (ctx.spirit) for (let i = 0; i < wisp1.length; i++) {
       const m = new THREE.Mesh(wispGeo1, new THREE.MeshBasicMaterial()); m.name = 'the cord\'s wisp (Spirit Vision)'; m.visible = false;
       wispG1.add(m);
-      const h = ctx.spirit(m, { color: 0xff2233, fill: 1.2, rim: 0.8, flicker: 0.3, xray: 1 });
+      const h = ctx.spirit(m, { color: 0xff2233, fill: 0.6, rim: 1.2, flicker: 0.3, xray: 1 });   // (the play's red line's look: PLAY.md 4)
       if (!h) { wispG1.remove(m); wispSp1.length = 0; break; }
       wispSp1.push({ m, h });
     }
@@ -1359,6 +1359,13 @@
     /* THE WISP: from the knot, a leap across the table down to the bowl he holds at the picture's foot (where the hands'
        pass draws it: its end is a point of his own frame, carried into the world each frame), its tail fading behind it */
     const _wA = new THREE.Vector3(), _wB = new THREE.Vector3(), _wC = new THREE.Vector3(), _wR = new THREE.Vector3();
+    const _wQ = new THREE.Vector3(), _wD = new THREE.Vector3(), _wX = new THREE.Vector3(1, 0, 0);
+    /* a point of the wisp's curve (0 the knot, 1 its end), with its curl */
+    function wispAt1(s, tau, out) {
+      const a = 1 - s; out.copy(_wA).multiplyScalar(a * a).addScaledVector(_wC, 2 * a * s).addScaledVector(_wB, s * s);
+      const swirl = 0.03 * Math.sin(s * 9 + tau * 5); out.x += swirl * (1 - s); out.z += swirl * 0.6;
+      return out;
+    }
     /* (the wisp's end, R17 (30 Nov): no hand of his is drawn, so it comes to the bowl floating at the picture's foot: the top
        of its rim as the hands' pass draws it (its own lens, 52 degrees at its origin), lifted a little over the rim and carried
        to the same place on the screen half a metre before the world's lens. Over the rim, not under it: the vision lays his
@@ -1395,11 +1402,16 @@
         const head = c01(u0 / dur), spirit = wispSp1.length > 0;
         for (let i = 0; i < wisp1.length; i++) { const s = head - i * 0.035, sp = wisp1[i], b = spirit ? wispSp1[i] : null;
           if (s < 0 || s > 1) { sp.visible = false; if (b) b.m.visible = false; continue; }
-          const a = 1 - s, p = new THREE.Vector3().copy(_wA).multiplyScalar(a * a).addScaledVector(_wC, 2 * a * s).addScaledVector(_wB, s * s);
-          const swirl = 0.03 * Math.sin(s * 9 + tau * 5); p.x += swirl * (1 - s); p.z += swirl * 0.6;
+          const p = wispAt1(s, tau, new THREE.Vector3());
           const fade = (1 - i / wisp1.length) * (u0 > dur ? (i === 0 ? (u0 < dur + hold ? 1 : Math.max(0, 1 - (u0 - dur - hold) / fadeFor)) : Math.max(0, 1 - (u0 - dur) / 0.5)) : 1);
           const sz = (1 - 0.5 * i / wisp1.length) * (0.6 + 0.4 * s);
-          if (b) { sp.visible = false; b.m.position.copy(p); b.m.scale.setScalar(0.011 * sz); b.h.set('uAlpha', fade); b.m.visible = fade > 0.003; }
+          /* (a spirit: each a thin glowing piece of the curve, from the one behind it to its own point and a little past, so
+             the chain is one ribbon of red light; 30 Nov, photographed on a phone: as round beads 2 cm across it read as a
+             string of red balls) */
+          if (b) { sp.visible = false; wispAt1(Math.max(0, s - 0.035), tau, _wQ); _wD.subVectors(p, _wQ); const L = _wD.length(), r = 0.0055 * sz;
+            b.m.position.addVectors(p, _wQ).multiplyScalar(0.5);
+            if (L > 1e-5) b.m.quaternion.setFromUnitVectors(_wX, _wD.multiplyScalar(1 / L));
+            b.m.scale.set(Math.max(r, 0.65 * L), r, r); b.h.set('uAlpha', fade); b.m.visible = fade > 0.003; }
           else { sp.position.copy(p); sp.material.opacity = 0.75 * fade; sp.scale.setScalar(0.05 * sz); sp.visible = true; } }
       }
       /* (the faint ring round his wrist is not drawn: R17, no wrist of his is: wristRing1 is kept, never shown) */
