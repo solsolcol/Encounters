@@ -228,6 +228,16 @@ that fits it, with the version it came from.
   fingerskin, photographed full size) or not shown at all: a thing he picks up or carries may move on its own, floating as
   it is picked up, with no hand drawn, and a shot may turn or cut away from hands. Never a twisted or mangled hand. The
   words in quotes are his; the rule's wording is mine, drawn from them. (v29.0, R17)
+- A RESTING HAND LIES FLAT, AND NO FINGER IS CURLED ("The fingers look absolutely ridiculous and you passed it? Unbelievable.
+  Why dont the hands just sit flat on the thighs when you know damn well you suck at making fingers natural? I've said this
+  so many times and you still dont remember. You're wasting my time and credits"): a seated person's hands lie flat on
+  the thighs, palms down, fingers straight and together, the thumb alongside; never a clasp, a curl, a fist or a moving
+  thumb. A hand that would have to hold, close or knock is cut away from, or the thing floats (R17); a thing carried on
+  the hands lies on flat, open palms. Such a pose is passed BY ITS NUMBERS: every finger joint bent 10 degrees or less,
+  neighbouring fingers 6 or less apart, the palm on the thigh (gap 0 to 1 cm, no deeper than 0.5), the wrist 15 or less
+  each way, the forearm's turn shared out so jointscan flags nothing, fingerskin clean. My eye never passes a hand: I
+  passed Grace's and Marcus's clasped hands from pictures, side by side with real photographs, and they went live looking
+  ridiculous (build 5). The words in quotes are his; the rule's wording is mine, drawn from them. (v29.0, R20)
 - No long stretches of black in a film or ending; there is always a picture. (v7.7)
 - A crowd of repeated models is SOLVED for maximum visual diversity (a balanced deal, a seeded shuffle, a local search over neighbours), with a stats report that keeps the claim checkable. (v5.29)
 - No real organisation's crest, operator name or brand on props; liveries and packaging are generic. (v9.3)
