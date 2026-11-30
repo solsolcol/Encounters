@@ -2,8 +2,7 @@
 neighbour's in episode 4 chapter 4's corridor, with its sarong). 1.35 x 0.75, about 1.0 tall as the old one. A folding
 gull-wing drying rack of white powder-coated steel tube (a flat middle of rails, two wings dropping to each side, two
 crossed pairs of legs, grey plastic hinges), and his washing on it DRAPED by Blender's cloth simulation, not modelled by
-hand: a bath towel of sage-green terry over the middle, a white hand towel on one wing, a pale grey-blue pillowcase on
-the other. No red (plan 4.5). Front toward Blender -Y.     $BPY masters/v29.0/props/code/rack.py <out.glb> [px]"""
+hand: a bath towel of sage-green terry and a pale grey-blue pillowcase side by side over the middle. No red (plan 4.5). Front toward Blender -Y.     $BPY masters/v29.0/props/code/rack.py <out.glb> [px]"""
 import sys, os; sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 
@@ -78,13 +77,12 @@ def sheet(name, sx, sy, at, mat, rot=0.0, res=40):
     return ob
 towel = sheet('towel', 0.44, 1.12, (-0.12, 0.0, TOPZ + 0.022), sage)
 pill = sheet('pillowcase', 0.24, 0.74, (0.235, 0.01, TOPZ + 0.022), case, res=24)
-hand = sheet('handtowel', 0.30, 0.34, (0.60, -0.02, WINGZ + 0.05), white, res=30)    # over the right wing's end bar
-hand.rotation_euler = (0, math.radians(24), 0)
+# (the white hand towel on the right wing crumpled into a ball between its rails in the simulation, 27 Nov: left out)
 sc.frame_start, sc.frame_end = 1, 110
 for f in range(1, 111):
     sc.frame_set(f)
 cloths = []
-for ob in (towel, hand, pill):
+for ob in (towel, pill):
     bpy.context.view_layer.objects.active = ob
     for o in bpy.context.selected_objects: o.select_set(False)
     ob.select_set(True)
