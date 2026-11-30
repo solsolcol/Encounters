@@ -919,8 +919,8 @@ ASSETS = {
     # e5c1 (people): people
     'p51grace':     ('assets/p51grace.glb', True, False),     # Grace, the near body (40,759 triangles, Meshy's own remesh at 40,000 on her 66-joint rig, every finger), with every take she wears: Idle_3, Walking, Listening_Gesture (Mala's), wsit, rise (Amma's), palmover, Sitting_Answering_Questions (the seated hermit's), gsofa, gcry (written for her); 1.60 m, feet at 0, facing +z (people/RECORD.md)
     'p51graceh':    ('assets/p51graceh.glb', True, False),     # Grace, her full body (every triangle the generator made), drawn within 2.2 m and in the films' close shots; no takes of its own: bound at run time to p51grace's bones by name (v26.5)
-    'p51marcus':    ('assets/p51marcus.glb', True, False),     # Marcus, the near body, SECOND THROW (R5/R6: made again at Meshy; 41,358 triangles, Meshy's own remesh at 40,000 on his 72-joint rig with every finger: six stray forearm bones hold no points), with Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, kneelhold, Chair_Sit_Idle_M, Sitting_Answering_Questions, Walking, mknock; 1.72 m, feet at 0, facing +z (people/RECORD.md §8)
-    'p51marcush':   ('assets/p51marcush.glb', True, False),     # Marcus, his full body, SECOND THROW (313,548 triangles, every triangle), within 2.2 m and in close shots; bound at run time to p51marcus's bones by name (people/RECORD.md §8)
+    'p51marcus':    ('assets/p51marcus.glb', True, False),     # Marcus, the near body, THIRD THROW (R7: made again at Meshy WITHOUT GLASSES; 41,471 triangles, Meshy's own remesh at 40,000 on his 70-joint rig with every finger: four stray bones under the head hold no point most), with Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, kneelhold, Chair_Sit_Idle_M, Sitting_Answering_Questions, Walking, mknock; 1.72 m, feet at 0, facing +z (people/RECORD.md §9)
+    'p51marcush':   ('assets/p51marcush.glb', True, False),     # Marcus, his full body, THIRD THROW (313,333 triangles, every triangle, no glasses), within 2.2 m and in close shots; bound at run time to p51marcus's bones by name (people/RECORD.md §9)
     # e5c1 (props): things
     'w51keepsake':  ('assets/w51keepsake.glb', True, False),     # the keepsake: a palm-sized packet of faded pale cream cloth tied with a reddish cord (in Grace's bag; on the white plate). Mended at no credits: the cloth repainted cream, the cord kept, split by its geometry (mend/keep-*.py)
     'w51bag':       ('assets/w51bag.glb', True, False),     # Grace's taupe leather shoulder bag, its zip open
@@ -951,6 +951,20 @@ ASSETS = {
     'w51incense':   ('assets/w51incense.glb', True, False),     # a small brass incense holder of ash with three red joss sticks, 0.24 m tall (Meshy made four; one taken out at no credits, mend/incense3.py)
     'w51kettle':    ('assets/w51kettle.glb', True, False),     # his electric kettle, brushed steel and black, 0.24 m (its metal factor set to 0.8 so the steel reads as steel, mend/finish.mjs)
     'w51jasmine':   ('assets/w51jasmine.glb', True, False),     # a small white porcelain vase of white jasmine for his altar, 0.22 m tall
+    'w51fig':       ('assets/w51fig.glb', True, False),     # her fiddle-leaf fig in its cream ceramic pot, 1.50 m tall: the plant in her front room's corner (in place of w3dracaena there). Made new at Meshy his way (R13: THINGS-3; RECORD.md)
+    'w51snake':     ('assets/w51snake.glb', True, False),     # a snake plant in a weathered terracotta pot, 0.60 m tall: the plant on her landing (in place of w4corrpots; no scale). Made new at Meshy his way (R13: THINGS-3; RECORD.md)
+    'w51palm':      ('assets/w51palm.glb', True, False),     # an areca palm in a square charcoal planter, 1.20 m tall: the plant on his balcony (in place of w3dracaena there, so her flat and his do not share one plant). Made new at Meshy his way (R13: THINGS-3; RECORD.md)
+    'w51altarcab2': ('assets/w51altarcab2.glb', True, False),     # his altar cabinet, made in code (R13; props/code/altarcab.py): dark walnut, its top flat at 1.00 m over its whole 0.90 x 0.61 (a low back ledge to 1.055), two drawers, two panelled doors, brass knobs; in place of w51altarcab (Meshy's, torn)
+    'w51candle':    ('assets/w51candle.glb', True, False),     # a white taper candle in a small brass holder, 0.24 m to its wick's tip as w3candlesmall (the flame at +0.255 sits on it), made in code (props/code/candle.py); in place of w3candlesmall on her cloth and his altar
+    'w51cushion':   ('assets/w51cushion.glb', True, False),     # a square floor cushion of faded indigo cotton with thin cream stripes, 0.50 x 0.50, 0.119 tall, made in code with cloth-pressure (props/code/cushion.py); in place of w5cushion (red: the spell's colour)
+    'w51frame':     ('assets/w51frame.glb', True, False),     # his teacher's photograph frame: teak moulding with a brass slip, PORTRAIT 0.18 x 0.227, its easel behind (0.113 deep); the picture is its own material named 'picture' (UV 0..1, u right, v up) for the chapter's photograph; made in code (props/code/frame.py); in place of w4framesmall
+    'w51lamp':      ('assets/w51lamp.glb', True, False),     # her table lamp: a celadon crackle-glaze base on a turned wooden foot, a brass neck, an oatmeal linen drum shade, 0.55 tall, 0.34 across; made in code (props/code/lamp.py); in place of w5tablelamp
+    'w51fridge':    ('assets/w51fridge.glb', True, False),     # her two-door fridge, freezer on top, off-white, grip handles, two papers and four plain magnets, 0.76 x 0.79, 1.70 tall; made in code (props/code/fridge.py); in place of w4fridge
+    'w51bchair':    ('assets/w51bchair.glb', True, False),     # his balcony armchair: charcoal aluminium frame, weathered grey teak slats, 0.57 x 0.57, 0.80 tall; made in code to a checked picture (props/code/balcchair.py); in place of w3pchair on his balcony only (the coffee shop's stacks keep w3pchair)
+    'w51rack':      ('assets/w51rack.glb', True, False),     # his folding gull-wing drying rack, white steel, a sage towel and a pale blue pillowcase draped over its middle by Blender's cloth simulation, 1.35 x 0.74, about 0.97 tall; made in code (props/code/rack.py); in place of w4clothesrack
+    'w51keydish':   ('assets/w51keydish.glb', True, False),     # the small stoneware bowl his keys go into (9.4, 21.0 s), speckled grey-blue glaze, a bare foot, 0.16 across, 0.045 tall, its inside floor at 0.012; made in code (props/code/keydish.py)
+    'w51paperbag':  ('assets/w51paperbag.glb', True, False),     # the brown kraft paper bag of breakfast his teacher carries at dawn (9.9, 6-14 s), its top folded into a roll (the grip, along x at y 0.22 to 0.238), 0.16 x 0.12, 0.238 tall; made in code (props/code/paperbag.py)
+    'w51wrapped':   ('assets/w51wrapped.glb', True, False),     # the keepsake wrapped in white cloth and bound with white thread (9.3, 32-44 s), 0.086 x 0.075, 0.032 tall (its long side along x), for the plate; made in code (props/code/wrapped.py)
     # <<< e5c1 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1129,7 +1143,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan', 'w51shelf',
            'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab',
            'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense',
-           'w51kettle', 'w51jasmine',
+           'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion',
+           'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
            # <<< e5c1 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
