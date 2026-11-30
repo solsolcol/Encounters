@@ -170,3 +170,56 @@ chapter 2 (where the player met it): the same man's bag, so it fits; no model ma
 | Meshy | 18 x 40 (image-to-3D) + 3 x 5 (remesh) = 735 | 1,077 at the start, 193 after (the cast's spend beside it: about 149) |
 The fifteen remeshes still owed: 75 credits. At 193 with the cast near its 150, the reserve (60 + what the cast has not
 spent) leaves room for all fifteen.
+
+## CP4.7 · THINGS-3 (R13, 27 Nov 2026): the altar cabinet and the eight reused things made NEW; three more for the films
+
+Chad's R13: the altar cabinet (w51altarcab's torn back panel, smear and red wood) and the eight things the chapter reused
+from earlier chapters made new for this chapter, "If the objects are simple enough, generate with code instead of
+generating on meshy". So: every thing that is a few clean shapes was made IN CODE (Blender 5.2.3 as a Python module,
+/home/user/bpyenv; never used to judge a picture), and only the plants (v24.20: no code-made plant) went to Meshy his way.
+The coordinator added three small things the films need (the wrapped packet, the paper bag, the key dish): in code too.
+
+HOW THE THINGS IN CODE ARE MADE (props/code/: lib.py the kit, one script per thing, make.sh the recipe of all of them):
+each built in real metres from bevelled boxes, turned profiles, swept tubes and (the cushion's puff, the rack's washing)
+Blender's CLOTH SIMULATION; every surface a procedural material (wood grain as rings round the board's axis with fibre
+noise, woven cotton, terry loops, crackle glaze, brushed plastic, kraft fibres, enamel) BAKED by Cycles into one sheet set
+(colour, roughness and metal, normal) over one UV layout: one material in the game (the frame's picture apart). Then
+tools/prepmeshy.mjs at ratio 1 (nothing thinned; the size asserted, the base centre on the origin, meshopt), and
+props/code/coplanar.mjs (R15, "check for all kinds of clipping"): no two of its parts' faces share a plane facing the same
+way (FLICKER 0 in every one; the first builds had 108 such pairs in the cabinet and 114 in the chair, all moved apart by
+millimetres), and its base on y 0. Photographed alone at 1100 px (shots-t3/), each opened full size; then in its place in
+the chapter (the lab: phone 390 x 844 at two pixels a point) beside the model it replaces.
+`sh masters/v29.0/props/code/make.sh <out> <name>...` makes any of them again from nothing (no credits).
+
+| old key (where it stands) | new key | how | size (w x d x h m, its base on y 0) | tris | sheet | state |
+|---|---|---|---|---|---|---|
+| w51altarcab (his altar) | **w51altarcab2** | code: altarcab.py | 0.90 x 0.64 x 1.055 (the top flat at 1.00 over its whole depth; a low ledge at its back to 1.055; the knobs make the front 3 cm proud, so the body's back is at z -0.32) | 6,284 | 2048 | MADE. Dark walnut, no red; two drawers, two panelled doors, brass knobs. The grain is procedural: close up it reads a little regular (even lines) where Meshy's was photographic; nothing torn, no smear |
+| w3candlesmall (her cloth, his altar) | **w51candle** | code: candle.py | 0.059 x 0.059 x 0.240 (the wick's tip at 0.24 as the old one, so the chapter's flame at +0.255 sits on it) | 2,876 | 1024 | MADE. Ivory wax, its top melted with one run down the side, a charred wick, a turned brass dish and cup |
+| w5cushion (Pho's, his, her two) | **w51cushion** | code: cushion.py, inflated by cloth pressure | 0.50 x 0.50 x 0.119 | 6,912 | 1024 | MADE. Faded indigo cotton, thin cream stripes over the top, plain side bands, soft corners and creases from the simulation. Not red (the old one was: red is the spell's colour alone, plan 4.5) |
+| w4framesmall (his teacher's photograph) | **w51frame** | code: frame.py | 0.18 x 0.113 x 0.227, PORTRAIT (the old was landscape 0.25 x 0.20) | 682 | 1024 | MADE. Teak moulding mitred at its corners, a brass slip, an easel strut. Its picture is a material of its own named `picture` (UV 0..1, u right, v up): the chapter lays the photograph on it |
+| w5tablelamp (her bookshelf) | **w51lamp** | code: lamp.py | 0.34 x 0.34 x 0.55 | 9,868 | 1024 | MADE. Celadon crackle glaze on a turned walnut foot, brass collar, neck and harp, an oatmeal linen drum shade, a dark flex. Plainer than the old blue-and-white jar, which was Mr Koh's |
+| w4fridge (her kitchenette) | **w51fridge** | code: fridge.py | 0.76 x 0.79 x 1.70 | 5,612 | 1024 | MADE. Off-white enamel a little yellowed, grip handles, hinge caps, a toe grille, a cream note and a beach postcard under four plain magnets (sage, navy, mustard; none red, no words) |
+| w3pchair (his balcony; the coffee shop's stacks keep w3pchair) | **w51bchair** | code to a checked picture: balcchair.py (refs/balcchair.png) | 0.57 x 0.57 x 0.80 | 4,224 | 1024 | MADE. Charcoal aluminium frame, weathered grey teak slats, true to its picture |
+| w4clothesrack (his balcony) | **w51rack** | code: rack.py, its washing draped by cloth simulation | 1.35 x 0.74 x 0.98 | about 30,000 | 1024 | MADE. White gull-wing rack, a sage towel and a pale blue pillowcase over its middle (the towel's drape is the simulation's; the pillowcase lies flat). A white hand towel on a wing crumpled into a ball between the rails in the simulation and was left out (27 Nov) |
+| w4corrpots (her landing) | **w51snake** | Meshy his way | 0.36 x 0.37 x 0.60 (place it at its own size: the old was scaled 0.6) | 20,571 | 2048 | MADE. A snake plant in a weathered terracotta pot; clean |
+| w3dracaena (her front room's corner) | **w51fig** | Meshy his way | 0.61 x 0.65 x 1.50 | 31,159 | 1024 | MADE. A fiddle-leaf fig in a cream ceramic pot; clean |
+| w3dracaena (his balcony) | **w51palm** | Meshy his way | 0.98 x 0.84 x 1.20 | 36,743 | 1024 | MADE. An areca palm in a square charcoal planter; its leaflets a little clumped; clean. A second plant so her flat and his do not share one |
+| (new, 9.3) | **w51wrapped** | code: wrapped.py | 0.086 x 0.075 x 0.032 (long side on x) | 24,400 | 1024 | MADE. White cotton folded as an envelope, its last flap on top, bound twice each way with white thread laid on its surface (a ray to the cloth for every point), a knot and two ends |
+| (new, 9.9) | **w51paperbag** | code: paperbag.py | 0.16 x 0.12 x 0.238 (the grip: the folded roll along x at its top, y 0.22 to 0.238) | 11,712 | 1024 | MADE. Kraft paper, crumpled, its gussets creased, its mouth folded down twice into a crinkled roll, a faint grease bloom low on one face. Softer than real paper close up (few crisp creases) |
+| (new, 9.4) | **w51keydish** | code: keydish.py | 0.16 x 0.16 x 0.045 (inside floor at 0.012) | 3,264 | 1024 | MADE. Speckled grey-blue stoneware, a paler rim, a bare buff foot |
+
+The plants: GPT Image 2.6 sunburst through ElevenLabs (one each, looked at full size: refs/fiddlefig, snakeplant, arecapalm;
+the chair's picture refs/balcchair was made for Meshy and then served as the code's reference instead, since a chair of
+square tubes and slats is simple enough for code: R13), then Meshy image-to-3D at its highest ONCE each (the palm at
+Meshy's standard geometry and no symmetry, as v28.0's tree taught: ultra geometry gave bare twigs), and its remesh once:
+| thing | key | image-to-3D | remesh |
+|---|---|---|---|
+| fiddlefig | w51fig | 01a21dee-c7ed-737a-8828-0e41266503ad (40) | 01a21dfd-2dca-74c3-997b-b51bc45be8b4 (30000, 5) |
+| snakeplant | w51snake | 01a21dee-cc05-74bb-90ea-9e34150a6113 (40) | 01a21e0a-b81f-73c6-8148-8bab77b65aec (20000, 5) |
+| arecapalm | w51palm | 01a21dee-d015-7269-a6a2-484e4edfc435 (35) | 01a21e1c-d12d-727b-b30b-e3a61cdbc618 (40000, 5) |
+Pictures' generation ids in refs.tsv (fiddlefig bBM9kXDq9DR8Lw3bVa7X, snakeplant HAomEVI1FzWDhkqpeKAw, arecapalm
+YLu7KBaHluds9YvwnnbM, balcchair 6C1OaAsS1xAUsJjMehVL).
+
+**Credits, THINGS-3:** Meshy 130 (642 before, 512 after, read). ElevenLabs 4 pictures x 191 = 764 (its balance could not be
+read: the connector's usage call asks for permissions it lacks; the last reading was THINGS-2's 30,406, so about 29,600).
+Nothing failed, nothing was made twice.
