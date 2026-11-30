@@ -1488,8 +1488,11 @@
         { t: u(D.inside) + 1.1, e: F2DW.asideEye, a: phoAt(1.42), fp: 50, fd: 42, n: 'dawn:in', cut: true },
         { t: u(D.wind) - 0.05, e: F2DW.asideEye, a: phoAt(1.38), fp: 50, fd: 42, n: 'dawn:in2', stop: true },
         /* WIND (a cut): his teacher on the floor at the circle's edge, the loop drawn in to his hands; the sun behind him */
-        { t: u(D.wind), e: wE, a: [wFace[0], 0.62, wFace[2] - 0.15], fp: 58, fd: 50, n: 'dawn:wind', cut: true },
-        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [wFace[0], 0.6, wFace[2] - 0.2], fp: 54, fd: 46, n: 'dawn:wind2', stop: true },
+        /* (R17, a TURN: low and close on the thread where it leaves the floor and rises into his lap, the loop drawn in across
+           the floor, his hands above the picture: drawn whole, his right hand under the spool showed its fingers fanned out
+           down like a claw, h20's phone at 113.6 s, a hand of his seated body with no finger bones, as his scan made it) */
+        { t: u(D.wind), e: wE, a: [F2DW.pick[0], 0.12, F2DW.pick[2] + 0.05], fp: 32, fd: 26, n: 'dawn:wind', cut: true },
+        { t: u(D.table) - 0.05, e: [wE[0] + 0.03, wE[1] - 0.04, wE[2] + 0.12], a: [F2DW.pick[0], 0.1, F2DW.pick[2] + 0.1], fp: 30, fd: 24, n: 'dawn:wind2', stop: true },
         /* TABLE (a cut): across the table, a slow push on him over the talk (0.3 m) */
         { t: u(D.table), e: tE, a: across, fp: 50, fd: 42, n: 'dawn:table', cut: true },
         /* (R17, a TURN: a cut in to his face as he begins to talk, his talking hands under the picture: drawn at the table's
