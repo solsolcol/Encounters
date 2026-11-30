@@ -228,6 +228,57 @@
       fa.quaternion.multiply(_fcQ.setFromAxisAngle(ax, dd)); hd.quaternion.premultiply(_fcQ.setFromAxisAngle(ax, -dd));
       fa.updateWorldMatrix(false, true);
     }
+    /* R20 (Chad, 30 Nov 2026: "Why dont the hands just sit flat on the thighs when you know damn well you suck at making
+       fingers natural?"; CLAUDE.md, A RESTING HAND LIES FLAT, AND NO FINGER IS CURLED): EVERY HAND THESE FILMS DRAW IS FLAT,
+       its fingers straight and together, its thumb at the body's own bind (the A pose it was made in: alongside, open). As
+       PLAY's handsFlat lays a seated hand (c_play.js): every bone of every finger turned onto the line from the wrist to the
+       middle finger's knuckle, in the palm's plane as jointscan reads it, so the fingers run parallel and no gap opens
+       between them; and here each finger's line is also made square to the palm's facing as seen from that finger's own
+       knuckle, so jointscan's knuckle joint reads 0 whatever the arch of the knuckles. The last bone of a finger with no
+       end bone is laid by its own length (its Y), as jointscan reads it; an end bone at its bind. Laid on every body a film
+       draws, every frame, after its takes and its hands are laid (f1FlatAll, at the end of each film's frame), from that
+       frame's own take by the shortest turn: nothing gathers from one frame to the next. f1Curl stays in the file; nothing
+       calls it (R20). A hand that would have to hold, close or knock is no longer drawn doing it */
+    const _ffW = new THREE.Vector3(), _ffT = new THREE.Vector3(), _ffX = new THREE.Vector3(), _ffN = new THREE.Vector3(), _ffM = new THREE.Vector3(),
+      _ffC = new THREE.Vector3(), _ffD = new THREE.Vector3(), _ffF = new THREE.Vector3(), _ffQ = new THREE.Quaternion(), _ffP = new THREE.Quaternion(), _ffR = new THREE.Quaternion();
+    function f1TurnW(b, axis, ang) {
+      b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(_ffP);
+      _ffQ.setFromAxisAngle(axis, ang); _ffR.copy(_ffP).multiply(b.quaternion).premultiply(_ffQ);
+      b.quaternion.copy(_ffP.invert().multiply(_ffR)); b.updateWorldMatrix(false, true);
+    }
+    function f1Flat(P) {
+      if (!P || !P.ready || !P.group.visible || P.hidden) return 0;
+      const L = P.f1flat || (P.f1flat = ['Left', 'Right'].map(S0 => {
+        const fs = []; for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) { const ch = []; for (let k = 1; k <= 4; k++) { const b = f1Bone(P, S0 + 'Hand' + f + k); if (b) ch.push(b); } if (ch.length >= 3) fs.push(ch.map((b, k) => [b, k >= 3 ? bindLocal(P, b) : null])); }
+        const th = []; for (let k = 1; k <= 3; k++) { const b = f1Bone(P, S0 + 'HandThumb' + k); if (b) th.push([b, bindLocal(P, b)]); }
+        return { side: S0 === 'Left' ? 1 : -1, hand: f1Bone(P, S0 + 'Hand'), i1: f1Bone(P, S0 + 'HandIndex1'), m1: f1Bone(P, S0 + 'HandMiddle1'), k1: f1Bone(P, S0 + 'HandPinky1') || f1Bone(P, S0 + 'HandRing1'), fs, th }; }));
+      let laid = 0;
+      for (const H of L) { if (!H.hand || !H.i1 || !H.m1 || !H.k1 || !H.fs.length) continue;
+        for (const [b, q] of H.th) if (q) b.quaternion.copy(q);
+        H.hand.updateWorldMatrix(true, true);
+        /* (jointscan's palm: f the wrist to the middle knuckle, across it from the little finger's knuckle to the index's, n
+           their cross by the hand's side: the way the palm faces) */
+        H.hand.getWorldPosition(_ffW); H.m1.getWorldPosition(_ffT).sub(_ffW).normalize();
+        H.i1.getWorldPosition(_ffX).sub(H.k1.getWorldPosition(_ffM)); _ffX.addScaledVector(_ffT, -_ffX.dot(_ffT)).normalize();
+        _ffN.crossVectors(_ffT, _ffX).multiplyScalar(H.side).normalize();
+        for (const ch of H.fs) {
+          /* (this finger's line: the fingers' line square to the palm's facing as its own knuckle sees it) */
+          ch[0][0].getWorldPosition(_ffC).sub(_ffW).normalize();
+          _ffM.copy(_ffN).addScaledVector(_ffC, -_ffN.dot(_ffC)).normalize();
+          _ffF.copy(_ffT).addScaledVector(_ffM, -_ffT.dot(_ffM)).normalize();
+          for (let k = 0; k < ch.length; k++) { const [b, qb] = ch[k];
+            if (qb) { b.quaternion.copy(qb); b.updateWorldMatrix(false, true); continue; }   // (an end bone: at its bind)
+            const c = ch[k + 1] ? ch[k + 1][0] : b.children.find(q => q.isBone);
+            if (c) { b.getWorldPosition(_ffC); c.getWorldPosition(_ffD).sub(_ffC); }
+            else { const e = b.matrixWorld.elements; _ffD.set(e[4], e[5], e[6]); }
+            if (_ffD.lengthSq() < 1e-12) continue; _ffD.normalize();
+            if (!c && k > 0) { const pc = ch[k - 1][0]; b.getWorldPosition(_ffC).sub(pc.getWorldPosition(_ffX)); if (_ffD.dot(_ffC) < 0) _ffD.negate(); }
+            _ffX.crossVectors(_ffD, _ffF); const sn = _ffX.length(); if (sn < 1e-6) continue; _ffX.divideScalar(sn);
+            f1TurnW(b, _ffX, Math.atan2(sn, _ffD.dot(_ffF))); laid++; } } }
+      return laid;
+    }
+    /* (every body these films draw, flat-handed: called last in each film's frame) */
+    function f1FlatAll() { for (const P of [cast.marcus, cast.grace, phoStand, driver1, cast.pho]) f1Flat(P); }
     const _f1S = new THREE.Vector3();
     function f1Palm(P, sd, out) { const hb = f1Bone(P, sd + 'Hand'), kb = f1Bone(P, sd + 'HandMiddle1'); if (!hb) return null; hb.getWorldPosition(out); if (kb) out.lerp(kb.getWorldPosition(_f1S), 0.5); return out; }
     /* THE PALM'S MIDDLE BY THE HAND'S OWN MEASURE (armsOf: the fingers' line and the palm's facing from the bind pose, a
@@ -785,7 +836,10 @@
         const st = OPEN1.marcus0;
         if (t < T.mk1 - 1.4) { put(P, st.x, st.z, f1Turn(t, T.taxi - 0.2, T.taxi + 1.2, st.ry, faceTo(st.x, st.z, 4.4, 2.0)), GY); pose(P, MK_REST1[0], MK_REST1[1] + t * MK_REST1[2], true);
           f1Gaze(P, t, [[0, [3.6, GY + 1.5, -1.4]], [3.2, [2.0, GY + 0.95, -2.55], 0.8], [9.0, [4.0, GY + 1.4, 4.0], 0.9], [T.taxi - 0.1, () => [TAXI1.x - 0.6, GY + 1.0, taxiZ1(t, T)], 0.7]], 0.85, 0.75, 0.05);
-          f1Carry(P, 'Right', PROPS1.mkPhone, { palm: { along: 0.02, off: 0.02 } });
+          /* (his phone TAKEN OUT, R21 (Chad, 30 Nov: "the phone is way too big, and is there really a need for him to be holding
+             a phone? Is it unnecessary?"): it served nothing he says or does, and a held phone needs a closed hand (R20). His
+             hands hang at rest, flat: f1FlatAll) */
+          PROPS1.mkPhone.visible = false;
         } else if (t < T.turn) {
           /* (to meet them, under the five-foot way, turned to his teacher and a little toward him, so his face is seen) */
           const mRy = faceTo(OPEN1.meet.x, OPEN1.meet.z, OPEN1.phoAt.x + 0.3, OPEN1.phoAt.z + 0.1);
@@ -796,7 +850,7 @@
              windows are over the covered way, so from under it a glance up is toward her rooms, never at the glass), then to
              the stair door */
           f1Gaze(P, t, [[T.mk1 - 1.4, () => f1Head(phoStand, [OPEN1.phoAt.x, GY + 1.6, OPEN1.phoAt.z], 1.6)], [T.look, [2.3, GY + 2.9, -2.15], 1.1], [T.turn - 0.4, [1.15, GY + 1.3, -3.7], 0.6]], 0.9, 0.9, 0.0);
-          f1Carry(P, 'Right', PROPS1.mkPhone, { palm: { along: 0.02, off: 0.02 } });
+          PROPS1.mkPhone.visible = false;
         } else {
           f1Walk(P, t, T.turn, OPEN1.stairIn, 1.0, MK_REST1, -Math.PI / 2, { y: GY, ry0: P.group.rotation.y });
           PROPS1.mkPhone.visible = false;

@@ -254,3 +254,38 @@ The others':
   middle and ring 38 to 51 apart; one share for each joint left the middle joints 15 to 34 and the knuckles too steep.
   Pictures on a phone and a desk queued (scratch m55). His phone in his hand under the crane: KEEP, flat in his palm, far.
 
+
+## 6 · WHERE IT STOOD (30 Nov, when the coordinator took the chapter over: R20, then R21 to R26; nothing below is proved)
+
+Saved as work in progress, not proved, in masters/v29.0/parts/c_yfilm.js; z_tail.js and b_world.js untouched.
+
+- R20, DONE IN CODE, NOT WIRED, NOT MEASURED: `f1Flat(P)` and `f1FlatAll()` (after f1RollHalf). Each finger bone turned
+  by the shortest turn onto the line from the wrist to the middle knuckle, in the palm's plane as jointscan reads it, and
+  square to the palm's facing as each finger's own knuckle sees it (so jointscan's knuckle reads 0); a last bone with no
+  end bone laid by its own Y as jointscan reads it; end bones and thumbs at the body's bind (`bindLocal`). To finish: call
+  `f1FlatAll()` last in each of the four films' frame() (before f1Levels), then jointscan every half second of all four
+  (every finger joint 10 or less, neighbours 6, the wrist 15, nothing flagged) and fingerskin.
+- R20, NOT DONE: the knock still lays the fist (openMarcus1: handTo, f1RollHalf, f1Curl, about line 889 to 902): take
+  them out, the knock heard (cue u51knock at T.knock - 0.82, its knocks at T.land + 0.6 and + 0.89) with the shot off
+  his hand (the 'land' key aims at -2.95, 1.38, -2.12 at 52 / 44 degrees, which holds his hanging hands: aim it higher,
+  or the knock before the cut). The handoff still curls her fingers (keepGrace1, f1Curl): planned, her left palm up and
+  flat from the bag's mouth (the packet eased onto it at T.pull + 0.3), laid by handTo through her rise to the meet, his
+  palm a little lower and nearer him, at T.give her palm tips and the packet slides into his (keepPacket1), f1RollHalf
+  for her turned forearm. Grace's phone at her door (openGrace1, f1Carry grPhone): agreed to go, still there. Her hands at
+  her face (cord) and Marcus's on her shoulder (keepsake) not measured flat; the phone turned face down under her flat
+  hand (cord, T.phone + 2.75) not measured against its sweep (planned: her hand 9 cm over it while it turns, then down
+  onto its back). Seated rests: PLAY's MARCUS_FLAT and GRACE_FLAT reach the films through pose()'s restHandsLay and
+  thumbTick's handsFlat, which runs after a film's frame; its CURL_STAND curled Marcus's standing fingers in my films
+  (14, 26, 11 degrees), told to the coordinator for PLAY.
+- R21, MARCUS'S PHONE: DONE (mkPhone hidden on the five-foot way, both f1Carry calls gone).
+- R21, PHO'S THANK-YOUS: not done. ph51o1's take is the coordinator's to trim; the clock follows SECS. ph51o2's cue
+  (z_tail.js, sfx(T.ph2, 'ph51o2')) and openPho1's f1Speak at T.ph2 are still there. Today's clock: land 34.70, knock
+  35.30, mk2 36.20, lock 37.52, gr1 38.92, ph2 41.43, inn 46.70 (= land + 12; ph2 + 2.13 + 1.3 is 44.86). Planned: ph2
+  kept as "she steps back", her eyes past them down the stairs at ph2 - 0.3, her step back from ph2 + 1.0 with her
+  slippers (u51tile), the two 'pho' lens keys out (the look stays on her), the flat's bed up as her door opens, and inn
+  = max(land + 8.5, ph2 + 1.7), about 43.2.
+- R21, THE DOOR THROUGH GRACE: measured only. The leaf's pivot is b_world.js's (FRONT.x0 - 0.075, HER.door.hingeZ),
+  herDoor(k) opens it 92 degrees into her room toward its -z wall; she is shown at T.lock + 0.2 at OPEN1.land.grace
+  (-2.8, -2.3) while the leaf opens over T.lock + 0.15 to + 1.45 (0.86 of the way), so it sweeps where she stands.
+- R21 THE CLIMB FROM ABOVE, R26 HIS LEGS OUT OF HIS ROBE ON THE STAIR, R22 THE SLIT, R23 THE COPLANAR PAIRS: not started.
+- CP7.8 on the build before R20 (snapshot f3d, scratch m55): phone and desk pictures taken; the sweeps not run (stopped).
