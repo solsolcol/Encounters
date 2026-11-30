@@ -60,8 +60,13 @@
   }
  },
  "paperbag": {
+  "credits": 40,
+  "expires_at": 1796303917386,
   "image": "masters/v29.0/props/refs/paperbag.png",
   "image_to_3d": "01a22c95-2ba4-7763-a0b6-91be6603f50d",
+  "remesh": {
+   "12000": "01a22c9b-c47f-72c4-8bc8-309c336b736b"
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -79,6 +84,9 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 66378012
   }
  },
  "snakeplant": {
