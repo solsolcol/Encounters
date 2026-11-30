@@ -170,7 +170,7 @@
     /* (R17: his phone at a call FLOATS before him with no hand, f2PhoneIn; the held phone of the first builds, turned in his
        hand by f2PhoneFace from the play's hold, is gone with the hand. `F2TUNE` is a probe's handle on the films' numbers,
        tools/probes/e5c1ends.mjs TUNE) */
-    const F2TUNE = { chairY: 0, tieArm: [0, 0, 0], cam: null };
+    const F2TUNE = { chairY: 0, tieArm: [0, 0, 0], cam: null, cush: null };
     /* the phone on the floor of the circle in front of him, on the speaker: the same phone face up, its call lit */
     const f2FloorPhone = new THREE.Group(); f2FloorPhone.name = 'his phone on the floor (the barrier)'; f2FloorPhone.visible = false; hisSideG.add(f2FloorPhone);
     {
@@ -952,14 +952,17 @@
       /* (its lower edge, the top face's near edge, stands only 7 cm before the lens, so each millimetre up or down moves it
          about 1.8 % of a phone's picture: at 10.5 cm up, level, the room filled the picture's lowest fifth, run v24's phone at
          14.2 s; at 9.5 cm and tipped 7 degrees about the lens's line, the lowest sixth, run w25; at 8.5 and 7.5 cm none at
-         all, runs w26, w27. At 9 cm and tipped 10 degrees: a thin sliver, thicker at the right) */
-      const rz = 0.18 + 0.02 * Math.sin(t * 0.7), dy = -0.32 * (1 - k);
-      f2Cushion.position.set(0.0, dy + 0.090, -0.17);
+         all, runs w26, w27; at 9 cm, tipped 10 degrees, only a hint of it at the right, in the vignette's dark, run w29.
+         At 9.3 cm and tipped 10 degrees: a thin sliver, thicker at the right) */
+      /* (F2TUNE.cush, a probe's handle: { y, rz, leak } over the numbers below; null in the game) */
+      const cu = F2TUNE.cush || {}, rz = (cu.rz != null ? cu.rz : 0.18) + 0.02 * Math.sin(t * 0.7), dy = -0.32 * (1 - k);
+      f2Cushion.position.set(0.0, dy + (cu.y != null ? cu.y : 0.093), -0.17);
       f2Cushion.rotation.order = 'ZXY';
       f2Cushion.rotation.set(Math.PI / 2 - 0.25, 0, rz);
       f2Cushion.scale.setScalar(0.62);
-      /* (the glow 0.3 m off, its brightest line where the cushion's edge stands, tipped with it) */
-      f2CushLeak.position.set(0.0, dy * 1.76 - 0.112, -0.3); f2CushLeak.rotation.set(0, 0, rz); f2CushLeak.material.opacity = 0.32 * k;
+      /* (the glow 0.3 m off, its brightest line just under the cushion's edge, where the vignette darkens the picture least,
+         tipped with it) */
+      f2CushLeak.position.set(0.0, dy * 1.76 - 0.108, -0.3); f2CushLeak.rotation.set(0, 0, rz); f2CushLeak.material.opacity = (cu.leak != null ? cu.leak : 0.5) * k;
     }
     function worldOven(text) { if (F2.oven !== text) { F2.oven = text; WORLD.ovenClock(text); } }
     /* what is held in his hands in the barrier, and how (his phone, then the spool, then nothing: the lens looks out) */
