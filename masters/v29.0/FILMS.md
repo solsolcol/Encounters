@@ -130,6 +130,14 @@ from here, what is measured, and what is still open. Read with PLAY.md (the play
   his fingers onto the plate, his hand beside it); the bowl lifted, his right index fingertip dips into the water inside its
   rim (30 s: the engine's `bowl` pose with bowlInHands, shared with PLAY's breaking: listed). Each fix measured again on the
   next build (scratch m26k).
+- R15 SWEEP, HOME AND THE CRANE (before R17's floats; scratch m25h, m25o): the limbs' check clean in both (564 and 156 rows).
+  Home's clipscan (every 2 s round the lens) finds only the world's: his altar cabinet through the Buddha figure (894) and the
+  framed photo (307) standing on it, and the corridor's wall pieces through two of its lamps (104 to 503): WORLD's and
+  THINGS' placements, listed. NOT YET RUN on the latest build (the week's limit stopped it, 27 Nov): the opening from 15.5 s,
+  the cord and keepsake again after R17, people-centred clipscan outdoors, feet, the lens against the solids, joints at the
+  kept hands (queued: scratch m31/joints.json), a desk's pictures. R17's pictures viewed full size: m31/cord-phone-003.00
+  (the bowl floating at the foot, no hand on the packet), m31/cord-phone-016.00 (her hands to her face, each its own side),
+  m30/keepsake-phone-027.00 (before the bowl rises; his teacher's resting hand).
 - JOINTS, by jointscan.mjs's own measure (its MEASURE read and run at the films' moments: my scratch f1joints.mjs). Marcus's
   knocking hand: curled by +1.3 its fingers bent backward 58 to 69 degrees (the curl's sign turned, measured again). What
   stays, not mine: the player's own hands in the engine's `bowl` and `bottle` poses read out of a real hand's range in
