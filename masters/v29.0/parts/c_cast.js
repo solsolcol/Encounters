@@ -33,7 +33,7 @@
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
     /* GRACE (the plan's 6; CAST's first throw, `p51grace`, her full body `p51graceh` within 2.2 m: v26.5) ON HER SOFA (its
        cushions' top 0.51 m, measured: WORLD.md), seated by her own posed skin (seatDown, as chapter 5 seats its sitters).
-       Her rest is `gsofa` (written for her: restless, the hands working the strap) inside its clean window only: at 0.6 of
+       Her rest is `gsofa` (written for her: restless; its hands are laid in her lap, GRACE_CROSS) inside its clean window only: at 0.6 of
        its length her right forearm goes into her hip (people/RECORD.md 4), so the window is its first quarter, there and
        back slowly. She stands up twice in the room (the plan's 8.1) by `rise` (seat.rise: her height laid from her own
        feet as she comes up) and sits again by the same take played back. She has met the player only here (a new body). */
@@ -55,10 +55,38 @@
        into a cushion, v9.3). And her ankles are laid where her knees can stand highest with her feet flat, under them and a
        little ahead: both at z 0.20 in the room (0.45 ahead of her place), the shins near upright; laid by the same amount
        forward of the take's own, the right one stood 9 cm further out and its knee 3 cm lower, into the front roll) */
-    const GRACE_SITUP = 15;
-    const GRACE_HIPOVER = 0.19, GRACE_ANKLE_Z = 0.45;   // (0.184 left 16 points of her right thigh 1 to 1.5 cm in: measured)
+    /* (R16's second round, 30 Nov, MEASURED by seatScan against real photographs of women sitting on a low sofa (masters/v29.0/
+       PLAY.md 3): her knees had stood 22 cm apart and her ankles 31, her shins leaning out, her arms out at her sides with the
+       hands behind her hips, and her back as the take has it, upright turn never laid (her rig names its spine `Spine01`,
+       `Spine02` and `neck`, which the shared uprightInit did not find: assemble.py's EDITS now read them). A woman sitting anxiously on a sofa
+       holds her knees close (about 12 cm between their middles), her shins near upright with her feet under her knees, sits
+       up off the back leaning a little forward, and rests her hands on her thighs. So her ankles are laid GRACE_ANKLE_Z ahead
+       of her place (shins 1 to 4 degrees from upright), GRACE_KNEE_HALF aside of her middle (each knee's pole there, high and
+       ahead), her pelvis turned GRACE_SITUP forward, and her hands laid on her thighs (restHands) */
+    const GRACE_SITUP = 8;
+    const GRACE_HIPOVER = 0.195, GRACE_ANKLE_Z = 0.42, GRACE_KNEE_HALF = 0.05;   // (hipOver: 0.184 left 16 points of her right thigh 1 to 1.5 cm in: measured)
     const graceFeetOut = (P) => { const LG = P.restLegs; if (!LG || LG.feetOut) return; LG.feetOut = true;
-      for (const S0 in LG.R) { const r = LG.R[S0], d = GRACE_ANKLE_Z - r.ank.z; r.ank.z += d; r.pole.z += d; } };
+      const loc = (n) => { const b = P.bone[n]; return b ? P.group.worldToLocal(b.getWorldPosition(new THREE.Vector3())) : null; };
+      P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), mid = hl && hr ? (hl.x + hr.x) / 2 : 0;
+      for (const S0 in LG.R) { const r = LG.R[S0], sg = S0 === 'Left' ? 1 : -1;
+        r.ank.z = GRACE_ANKLE_Z; r.ank.x = mid + sg * (GRACE_KNEE_HALF + 0.015);
+        r.pole.set(mid + sg * GRACE_KNEE_HALF, 0.9, GRACE_ANKLE_Z + 0.35); } };
+    /* (her hands in her lap, the right lying on the back of the left (the coordinator's pick, 30 Nov, so "Her hands never
+       stopped" stays true: her right thumb moves across the left hand's back, c_play.js thumbTick), as a woman sitting
+       anxiously holds them (real photographs, PLAY.md 3): a third of the way from her hips to her knees, at her middle, the
+       left hand's fingers toward her right knee and the right's toward her left, the right laid on the left's back
+       (GRACE_CROSS.over above the left palm's own lap). Laid by the seated people's own layer (crossHands, on her lap's heights:
+       c_play.js lapTop), solved once she sits as she sits, and drawn only in her rest (gsofa) */
+    const GRACE_CROSS = { at: 0.33, L: { dx: 0.03, dz: 0.015, yaw: -0.9, pole: [1, -0.6, -0.4] }, R: { dx: 0, dz: -0.005, yaw: 0.8, pole: [-1, -0.6, -0.4] }, over: 0.03 };
+    function graceRestHands(P) {
+      const loc = (n) => { const b = P.bone[n] || P.bone['mixamorig:' + n]; return b ? P.group.worldToLocal(b.getWorldPosition(new THREE.Vector3())) : null; };
+      const top = lapTop(P);                                     // (it lays her as she sits first: her knees are read where they lie)
+      P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), kl = loc('LeftLeg'); if (!hl || !hr || !kl) return;
+      const mx = (hl.x + hr.x) / 2, at = hl.z + GRACE_CROSS.at * (kl.z - hl.z), C = GRACE_CROSS;
+      const L = { x: mx + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: mx + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
+      R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
+      P.graceHands = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = /^gsofa$/;
+    }
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
     const MARCUS_FEET = 0.2;
@@ -118,6 +146,7 @@
     }
     whenReady(cast.grace, riseFeetFlat);
     whenReady(cast.grace, graceFeetOut);
+    whenReady(cast.grace, graceRestHands);
     /* MARCUS (the plan's 6; `p51marcus`, his full body `p51marcush`: CAST-3 is making him again without glasses at Chad's
        word, R7, under the same keys, so a new body drops in here unchanged) ON THE RATTAN CHAIR by her door (its cushion's
        top 0.42 m, measured), seated by his own posed skin; his rest the seated talk's upright first second, there and back

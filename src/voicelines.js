@@ -2739,7 +2739,7 @@
       text: "[uneasy] In the glass, she was facing the stairs.", secs: 2.89 },
     { id: "ph51r2", who: "pho", ch: "e5c1", where: "play, the room: after he looks at her reflection",
       text: "[calm] The glass shows where she is being pulled.", secs: 3.28 },
-    { id: "zv51r3", who: "jamesAdult", ch: "e5c1", where: "play, the room: he looks at her hands on her bag strap",
+    { id: "zv51r3", who: "jamesAdult", ch: "e5c1", where: "play, the room: he looks at her hands in her lap, her thumb never still",
       text: "[concerned] Her hands never stopped. Like she was already leaving.", secs: 3.13 },
     { id: "ph51r3", who: "pho", ch: "e5c1", where: "play, the room: after he looks at her hands",
       text: "[gentle] She is not weak. She is tired of being pulled.", secs: 3.84 },

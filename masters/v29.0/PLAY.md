@@ -45,14 +45,15 @@ steps), and the chant begins as the event opens. A Continue into the breaking be
 | `room` (the opening's end, the cord's start) | kneeling at `STATION.room.at` = (1.45, 1.9), the eye `KNEEL_EYE` 1.12 | play's first look: yaw **0.55**, pitch **-0.5** on a phone (-0.44 a desktop; 27 Nov, from -0.6/-0.5: Grace's face was cut by the screen's top): the cloth, the jug at his knee and Grace (`stage.plan.KNEEL.startYaw`, `.pitch`). The look is clamped yaw -0.15 ± 1.2 (Grace on his right to the glass on his left), pitch -1.05..0.55 |
 | `breaking` (the keepsake's end) | the same place, kneeling | yaw `STATION.room.at.ry` (0.41), pitch **-0.95** (down into the bowl in his hands), the lens **50 / 44** (phone / desk); the bowl held (below); Spirit Vision OPEN and held |
 | `night` (home's end) | LYING in bed at `STATION.night.bed` = (HX + 7.465, 0.8), eye y **0.82**, yaw **0.8**, pitch **0.12** | he presses "Get up", rises over 1.4 s to `STATION.night.at` = (306.7, -0.48), yaw 2.17 |
-| `ask` (the decision; every ending begins here) | standing at `STATION.ask.at` = (300.4, 0.65), yaw 0.3, his phone in his RIGHT hand (`kit.hold`, `stage.plan.PHONEHELD`), its screen 3:03 and "Grandmaster Pho", seen 2.2 s before the decision opens over the lower half | the pressure stands at what it was (0.35 to 0.75), no waves |
+| `ask` (the decision; every ending begins here) | standing at `STATION.ask.at` = (300.4, 0.65), yaw 0.3, his phone FLOATING before him with no hand (R17: `FILMSAPI.helpers.float` at `floatAt.handPhone`, eased up over 0.5 s), its screen 3:03 and "Grandmaster Pho", seen 2.2 s before the decision opens over the lower half; hidden on a film's every frame | the pressure stands at what it was (0.35 to 0.75), no waves |
 
-THE BOWL IN HIS HANDS (the event; the keepsake ends on it, the cord begins on it): a copy of `w4bigbowl` (its brass and its
-poured water by `bowlLook`) held in his LEFT hand by `kit.hold(.., { hand: 'left', pos: BOWLHELD.pos, rot: BOWLHELD.rot })` at
-the scale `BOWLHELD.s`, and laid every frame on his left palm, turned toward the lens, by the films' own
-`FILMSAPI.helpers.bowlInHands` (d_play.js, after the play's frame: one function for the keepsake's bowl and the event's), the hands in the library's `bowl` pose (`kit.handPose("bowl", 1)`); the bowl on the cloth (`things.holyBowl`)
-is hidden while it is held and shown again when it is let go (the event's end). A film draws its own bowl (a film lets
-go of what play holds): `stage.plan.BOWLHELD`.
+THE BOWL HE CARRIES (the event; the keepsake ends on it, the cord begins on it). R17 (30 Nov): NO HAND IS DRAWN. A copy of
+`w4bigbowl` (its brass and its poured water by `bowlLook`) FLOATS at the foot of the picture, its water seen from above, by
+the films' own `FILMSAPI.helpers.float({ handsRoot }, bowl, floatAt.bowl, 1, 0.24, BOWL_S)` every frame (c_play.js `flTick`,
+inside `fxTick`): FILMS-1's numbers, so the keepsake's last picture and the breaking's first are one bowl in one place. It
+lives in the hands' own scene (found once through the engine's right arm, `flRoot`), is hidden on every frame of a film
+(flTick runs under films too), and is taken out of that scene when the event ends; the cloth's bowl (`things.holyBowl`) is
+hidden while it floats and shown again after.
 
 THE BOWL'S ONE SIZE (27 Nov, MEASURED in the breaking): 0.62 of `w4bigbowl`'s own size everywhere, `stage.plan.BOWL_S`
 (b_world.js): **0.198 m across**. In his hands at 0.62 it measured 0.198 m in the hands' pass (drawn at the lens's own angle,
@@ -94,6 +95,27 @@ standing at `stage.info().story.pressure` (a film shows the press only with `cin
 | `cast.pho` | `pho` (look D), unchanged | his cushion (0.12), cross-legged | as episode 4 chapter 5; in play he looks at Grace, at what was looked at, and at the lens when he speaks; between surges `Sit_Cheer_with_Left_Hand` 0.2..1.7 s (the fan's flick) |
 | `cast.grace` | `p51grace` (first throw), full `p51graceh` within 2.2 m | the sofa, `GRACE_SEAT` 0.51 (seatDown by her skin) | `gsofa` window 0.25..1.85 s there and back in 7.5 s; stands by `rise` (0 to its end over 2.4 s) and sits by it played back |
 | `cast.marcus` | `p51marcus`, full `p51marcush` (CAST-3's no-glasses body drops in under the same keys) | the rattan chair, `MARCUS_SEAT` 0.42 | `Sitting_Answering_Questions` window 0.2..1.2 s in 9 s |
+
+HOW GRACE SITS (R16, Chad 27 Nov: "Look at how the female legs in sinking into the sofa"; the second round 30 Nov, the
+coordinator's leads from the full-size pictures: slumped, knees wide, hands spread). MEASURED by `stage.dbg.seatScan('grace',
+'gsofa')` (each leg's joints, the thigh's slope, the shin's lean, the knees' and ankles' spread, the trunk's lean, the hands,
+and her seat against the cushion both ways: `sink` under its top, `gapUnderHip` over it, by rays onto the sofa's own mesh),
+and set against four real photographs of people sitting on a low sofa (pexels 3958461, 7176028, 5700155, 5699431: on the
+working machine only, never committed): sitting on the front half of the seat off the back, the trunk upright to 10 degrees
+forward, the knees together, the thighs level to a few degrees down toward the knees on a seat at knee height, the shins
+upright with the feet under the knees, the hands in the lap a third of the way to the knees.
+| measure | before (27 Nov, lab21) | now | the photographs |
+|---|---|---|---|
+| knees apart (middles) | 0.22 m | 0.126 | together, 0.10 to 0.14 |
+| ankles apart | 0.31 | 0.13 | 0.10 to 0.20 |
+| shins from upright | 9.4 degrees out, leaning apart | 4.5 to 6 forward | 0 to 10 |
+| thighs | 8.7 down | 5.4 to 7.6 down | level to about 6 down on a seat at knee height |
+| trunk | 1 back (her upright turn never laid: her rig's `Spine01`, `Spine02`, `neck`) | 5 to 7 forward (`GRACE_SITUP` 8, laid by the shared uprightInit now that it reads a Meshy rig's names: assemble.py EDITS) | upright to 10 forward |
+| hands | open beside her hips, the right behind her hip, 0.56 m up | in her lap, the right on the back of the left (`GRACE_CROSS`, crossHands on `lapTop`), fingers curled `CURL` 0.3, 0.5, 0.25 rad, the right thumb across the left hand's back (`thumbTick`) | in the lap, together, a third of the way to the knees |
+| seat into the cushion | 1.0 cm | 0.8 cm at most (`GRACE_HIPOVER` 0.195) | (a cushion gives) |
+| seat off the cushion (a float) | 0.5 cm | 0.6 cm at most | none |
+Her ankles at `GRACE_ANKLE_Z` 0.42 ahead of her place, `GRACE_KNEE_HALF` 0.05 aside of her middle, each knee's pole there,
+high and ahead (c_cast.js `graceFeetOut`).
 
 HER FEET WHEN SHE STANDS (27 Nov, measured): `rise` ended on tiptoe (ankles 0.19 m up, toes 0.03: held 7 cm off the floor,
 heels in the air). c_cast.js `riseFeetFlat` lays the take's foot and toe turns, in memory, toward her Idle_3's by the rise

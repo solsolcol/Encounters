@@ -94,6 +94,7 @@
     const STREET = { x0: -6, x1: 24, z0: -40, z1: 40, cx: 6.0, cz: 0, y: GY, kerb: 3.55, road: [3.55, 13.55], across: 14.1, shop: 1.15, face: 3.0 };
     const FLAT = { x0: HX - 4.6, x1: HX + 8.2, z0: -2.5, z1: 2.5, ceil: 2.8, cx: HX, cz: 0 };   // his flat (keepIn)
     const LIV = { x0: HX - 4.6, x1: HX + 3.0, z0: -2.5, z1: 2.5 };                        // his living and dining room
+    const BEDDOOR_OPEN = 90;                                                                // his bedroom door open in play: square to its wall (R15)
     const BED = { x0: HX + 4.4, x1: HX + 8.2, z0: -1.0, z1: 2.5 };                        // his bedroom
     const BATH = { x0: HX + 4.4, x1: HX + 6.4, z0: -2.5, z1: -1.12 };                     // his bathroom
     const PASS = { x0: HX + 3.0, x1: HX + 4.4, z0: 0.2, z1: 1.8 };                        // the passage to his bedroom
@@ -1021,8 +1022,11 @@
       things.hisDoorSolid = solidBox(0.8, 2.1, 0.1, HIS.door.x, 1.05, LIV.z0 - 0.075);
       const bp = new THREE.Group(); bp.position.set(BED.x0 - 0.075, 0, HIS.bedDoor.hingeZ); bp.name = 'his bedroom door'; hisG.add(bp); things.bedDoorPivot = bp;
       stand('w4doorleaf', 0, 0, -0.45, Math.PI / 2, { parent: bp, done: (m) => { matteOf(m); tint(0xd8d2c8, 1.2)(m); } });
-      bp.rotation.y = -82 * DEG;                                                   // open into the bedroom, against its wall
-      solidBox(0.85, 2.0, 0.06, BED.x0 + 0.38, 1.0, HIS.bedDoor.hingeZ + 0.06);
+      bp.rotation.y = -BEDDOOR_OPEN * DEG;                                         // open into the bedroom, square to its wall
+      /* (R15, 30 Nov, CLIP's lensclip: at -82 degrees the leaf ran out across the walkway at a slant past its blocker, a thin box
+         set square at the hinge, and walking along it his eye came within 2 mm of it, the near plane cutting it open. Opened
+         square, the blocker IS the leaf, and it stands 0.15 m out from each of its faces, so the eye stays that far off it) */
+      solidBox(0.9 + 0.15, 2.0, 0.04 + 0.3, BED.x0 - 0.075 + (0.9 + 0.15) / 2, 1.0, HIS.bedDoor.hingeZ);
       /* the sliding panel of his balcony door (glass in an aluminium frame): `balconyDoor(k)` slides it open */
       const sd = new THREE.Group(); sd.name = 'the balcony door'; hisG.add(sd); things.balconySlide = sd;
       { const fr = 0.05, w = 0.78, h = FLAT.ceil - 0.08, x0 = HX - 0.7;
@@ -1030,7 +1034,10 @@
           const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.05), mAlu); m.position.set(cx, cy, LIV.z1 - 0.035); sd.add(m); owned.push(m.geometry); }
         const gm = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * fr, h - fr), mGlassHis); gm.position.set(x0 + w / 2, h / 2 + 0.03, LIV.z1 - 0.035); sd.add(gm); owned.push(gm.geometry); }
       /* the corridor: its wall lights, his neighbours' doors */
-      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) place('corrLamp' + x, 'w5walllamp', x, 1.85, CORR.z0 + 0.02, 0, { lift: 1.5 });
+      /* (R15, 30 Nov, FILMS-1's clipscan of home: two lamps' backs inside the corridor's wall. Each is set by its own drawn
+         back on the wall's face, 3 mm off it, v19.3) */
+      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) place('corrLamp' + x, 'w5walllamp', x, 1.85, CORR.z0 + 0.02, 0, { lift: 1.5,
+        done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (!bb.isEmpty()) g.position.z += CORR.z0 + 0.003 - bb.min.z; } });
       stand('w5frontdoor', HX - 6.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
       stand('w5frontdoor', HX + 1.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
     }
@@ -1280,7 +1287,7 @@
     function herDoor(k) { doorTo(things.herDoorPivot, k * 92); things.herDoorSolid.position.y = k > 0.05 ? -5 : 1.05; }   // open into her room, toward its -z wall
     function streetDoor(k) { doorTo(things.streetDoorPivot, k * 95); }
     function hisDoor(k) { doorTo(things.hisDoorPivot, -k * 95); things.hisDoorSolid.position.y = k > 0.05 ? -5 : 1.05; }    // open into his flat
-    function bedDoor(k) { doorTo(things.bedDoorPivot, -k * 82); }                                                         // 0 shut, 1 against the wall (play), 0.15 ajar
+    function bedDoor(k) { doorTo(things.bedDoorPivot, -k * BEDDOOR_OPEN); }                                                         // 0 shut, 1 against the wall (play), 0.15 ajar
     function balconyDoor(k) { things.balconySlide.position.x = -Math.max(0, Math.min(1, k)) * 0.72; }                     // slides behind the fixed pane
     function shutter(name, deg) { const L = shutterLeaves.find(l => l.name === name); if (L) L.piv.rotation.y = L.sign * deg * DEG; }
     function stairTube(k) { worldLight('tube', k); }

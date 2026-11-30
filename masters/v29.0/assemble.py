@@ -65,6 +65,12 @@ EDITS = [
     # (the people machinery copied from chapter 5) a body drawn without mipmaps: this chapter's own (p51...), and its
     # stand-ins as their own chapters drew them (p4mala of chapter 4, p5collector of chapter 5): their sheets' rules
     ("const NOMIP = /^p5/;", "const NOMIP = /^p(51|5|4)/;"),
+    # (the upright turn copied from chapter 5) a Meshy rig's spine is Spine, Spine01, Spine02 and neck: read as well as a
+    # Mixamo rig's Spine1, Spine2 and Neck, or Grace's upright was never laid, with only a warning (PLAY, R16, 30 Nov 2026)
+    ("const B = [find(/Spine$/), find(/Spine1$/), find(/Spine2$/)], neck = find(/Neck$/), hips = find(/Hips$/),",
+     "const B = [find(/(^|:|mixamorig)Spine$/i), find(/Spine0?1$/i), find(/Spine0?2$/i)], neck = find(/(^|:|mixamorig)Neck$/i), hips = find(/Hips$/),"),
+    ("const head = find(/Head$/), clL = find(/LeftShoulder$/), clR = find(/RightShoulder$/);\n      P.upr = { hips, legs, spine: B,",
+     "const head = find(/(^|:|mixamorig)Head$/i), clL = find(/LeftShoulder$/), clR = find(/RightShoulder$/);\n      P.upr = { hips, legs, spine: B,"),
 ]
 
 AT = ['open', 'room', 'keepsake', 'breaking', 'cord', 'home', 'night', 'barrier', 'endA', 'endB', 'endC', 'endD', 'dawn', 'card']

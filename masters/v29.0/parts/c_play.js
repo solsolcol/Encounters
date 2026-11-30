@@ -425,7 +425,7 @@
       if (Math.abs(want - JUG.built) > 0.015) jugBuild(want);
       JUG.mesh.visible = !!(things.jug && things.jug.visible);
     }
-    /* her phone, on the sofa's cushion beside her (her hands are on her bag's strap) */
+    /* her phone, on the sofa's cushion beside her (her hands are in her lap) */
     const herPhone = place('herPhone', 'w51phone', SPOT.herPhone.x, HER.sofa.seat - 0.005, SPOT.herPhone.z, 2.6);
     { const gm = new THREE.MeshBasicMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(gm);
       const gg = new THREE.PlaneGeometry(0.11, 0.2); gg.rotateX(-Math.PI / 2);
@@ -436,6 +436,31 @@
        own footprint (rays straight down onto the sofa's mesh at its corners and middle), and the thing stood on the highest
        of them, a few millimetres up */
     const SOFAREST = { done: new Set() };
+    /* WHAT STANDS ON HIS ALTAR, SET ON ITS TOP (R15, 30 Nov: FILMS-1's clipscan of home found the cabinet through the Buddha
+       image, 894 crossings, and through the framed photograph, 307: each stood at the top written by hand, 1.0 m). Once the
+       cabinet and a thing have landed, the cabinet's own mesh is read under the thing's footprint (a ray down at its middle and
+       four corners; the highest hit) and the thing is set on it, 3 mm over. Read again whenever the cabinet's model is another
+       (a new cabinet under the key: THINGS-3's, R13) */
+    const ALTARREST = { model: null, done: new Set(), rep: {} };
+    function altarRest() {
+      const cab = things.altarcab, m = cab && cab.userData.model; if (!m) return;
+      if (ALTARREST.model !== m) { ALTARREST.model = m; ALTARREST.done.clear(); }
+      const names = ['buddha', 'photo', 'altarCandle', 'jasmine', 'bottle']; if (ALTARREST.done.size >= names.length) return;
+      for (const name of names) {
+        const g = things[name]; if (ALTARREST.done.has(name) || !g || !g.userData.model) continue;
+        ALTARREST.done.add(name);
+        g.updateWorldMatrix(true, true); cab.updateWorldMatrix(true, true);
+        const wasVis = g.visible; g.visible = true; _srB.setFromObject(g.userData.model); g.visible = wasVis; if (_srB.isEmpty()) continue;
+        const foot = _srB.min.y; let top = -Infinity;
+        for (const [u, v] of [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) {
+          _srO.set(_srB.min.x + u * (_srB.max.x - _srB.min.x), 2.2, _srB.min.z + v * (_srB.max.z - _srB.min.z));
+          _srR.set(_srO, _srD); _srR.far = 2.0;
+          const hit = _srR.intersectObject(m, true)[0]; if (hit && hit.point.y > top) top = hit.point.y; }
+        if (!(top > 0.3)) continue;
+        const dy = top + 0.003 - foot; g.position.y += dy; g.updateMatrixWorld(true);
+        ALTARREST.rep[name] = { foot: +foot.toFixed(3), top: +top.toFixed(3), moved: +dy.toFixed(3) };
+      }
+    }
     const _srR = new THREE.Raycaster(), _srO = new THREE.Vector3(), _srD = new THREE.Vector3(0, -1, 0), _srB = new THREE.Box3();
     function sofaRest() {
       const sofa = things.gsofa; if (!sofa || !sofa.userData.model || SOFAREST.done.size >= 2) return;
@@ -484,6 +509,85 @@
             if (d > K.deep) { K.deep = +d.toFixed(3); K.at = [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)]; }
             if (d > 0.01) { K.over1++; if (v.z > front - 0.08) { K.roll1++; K.rollDeep = Math.max(K.rollDeep, +d.toFixed(3)); } } } } }
       return out;
+    }
+    /* (R16's second round, 30 Nov: HOW SHE SITS, MEASURED. Each leg's hip joint, knee, ankle and toe; the thigh's slope (up
+       toward the knee +) and the shin's lean (ankle ahead of the knee +), in degrees; how far apart her knees and ankles are;
+       her trunk's lean (forward +); her hands; and her seat against the cushion both ways: `sink` the deepest of her hips' and
+       thighs' skin under its top (a clip past 1 cm), `gap` the nearest of it over the top under each hip joint (a float past
+       1 cm), each read by a ray down onto the sofa's own mesh) */
+    function seatScan(who, thing) {
+      const P = cast[who], T = things[thing]; if (!P || !P.ready || !T || !T.userData.model) return null;
+      P.group.updateWorldMatrix(true, true); T.updateWorldMatrix(true, true);
+      const bone = (nm) => { const re = new RegExp('^(mixamorig:?)?' + nm + '$', 'i'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
+      const W = (b) => b ? b.getWorldPosition(new THREE.Vector3()) : null, r3 = (v) => v ? [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)] : null, dg = (a) => +(a * 180 / Math.PI).toFixed(1);
+      const rc = new THREE.Raycaster(), o = new THREE.Vector3(), dn = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), memo = new Map();
+      const top = (x, z) => { const k = Math.round(x * 100) + ',' + Math.round(z * 100); if (memo.has(k)) return memo.get(k);
+        o.set(Math.round(x * 100) / 100, 2.5, Math.round(z * 100) / 100); rc.set(o, dn); const h = rc.intersectObject(T.userData.model, true)[0];
+        const y = h ? h.point.y : null; memo.set(k, y); return y; };
+      const f = new THREE.Vector3(0, 0, 1).applyQuaternion(P.group.getWorldQuaternion(new THREE.Quaternion())); f.y = 0; f.normalize();
+      const fwd = (a, b) => (b.x - a.x) * f.x + (b.z - a.z) * f.z;
+      const bb = new THREE.Box3().setFromObject(T.userData.model), out = { front: +bb.max.z.toFixed(3), legs: {}, hands: {} };
+      const J = {};
+      for (const S0 of ['Left', 'Right']) { const hp = W(bone(S0 + 'UpLeg')), kn = W(bone(S0 + 'Leg')), an = W(bone(S0 + 'Foot')), to = W(bone(S0 + 'ToeBase'));
+        if (!hp || !kn || !an) continue; J[S0] = { hp, kn, an };
+        out.legs[S0] = { hip: r3(hp), knee: r3(kn), ankle: r3(an), toe: r3(to), thigh: dg(Math.atan2(kn.y - hp.y, Math.max(1e-6, fwd(hp, kn)))), shin: dg(Math.atan2(fwd(kn, an), kn.y - an.y)),
+          kneeAheadOfFront: +(kn.z - bb.max.z).toFixed(3), seatTop: top(hp.x, hp.z), thighLen: +hp.distanceTo(kn).toFixed(3), shinLen: +kn.distanceTo(an).toFixed(3) };
+        const hd = W(bone(S0 + 'Hand')); if (hd) out.hands[S0] = { wrist: r3(hd), thigh: null }; }
+      if (J.Left && J.Right) { out.kneeGap = +J.Left.kn.distanceTo(J.Right.kn).toFixed(3); out.ankleGap = +J.Left.an.distanceTo(J.Right.an).toFixed(3); out.hipGap = +J.Left.hp.distanceTo(J.Right.hp).toFixed(3); }
+      { const h = W(bone('Hips')), n = W(bone('Neck')); if (h && n) out.trunk = dg(Math.atan2(fwd(h, n), n.y - h.y)); }
+      /* the seat both ways: every point of her hips and thighs over the sofa's top */
+      const gap = {}; let sink = 0, near = Infinity;
+      for (const lv of P.lv) { if (!lv) continue;
+        for (const q of [].concat(lv)) { if (!q || !q.isSkinnedMesh || !q.visible) continue;
+          const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
+          const role = q.skeleton.bones.map(b => /(^|:)Hips$/i.test(b.name) ? 'H' : (/(Left|Right)UpLeg$/.exec(b.name) || [])[1] || '');
+          for (let i = 0; i < pos.count; i++) { let w = 0, side = ''; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r) { w += sw.getComponent(i, c); if (r !== 'H') side = r; } }
+            if (w < 0.5) continue; q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld);
+            const y0 = top(v.x, v.z); if (y0 == null || y0 < 0.25) continue;
+            const d = v.y - y0; if (-d > sink) sink = -d; if (d < near) near = d;
+            for (const S0 in J) { const hp = J[S0].hp; if (Math.hypot(v.x - hp.x, v.z - hp.z) < 0.07) gap[S0] = Math.min(gap[S0] != null ? gap[S0] : Infinity, d); }
+            for (const S0 in out.hands) { const w = out.hands[S0].wrist, e = Math.hypot(v.x - w[0], v.y - w[1], v.z - w[2]); if (out.hands[S0].thigh == null || e < out.hands[S0].thigh) out.hands[S0].thigh = +e.toFixed(3); } } } }
+      out.sink = +sink.toFixed(3); out.nearest = isFinite(near) ? +near.toFixed(3) : null;
+      out.gapUnderHip = {}; for (const S0 in gap) out.gapUnderHip[S0] = +gap[S0].toFixed(3);
+      return out;
+    }
+    /* (the height of a seated body's lap under a point of its own frame: every point of its skin not on an arm, laid as it sits
+       (its upright turn, its legs), the highest in each 1.2 cm cell and its neighbours: what crossHands lays a palm on) */
+    function lapTop(P) {
+      armsBack(P); P.group.updateWorldMatrix(true, true);
+      if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); }
+      if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); }
+      const C = 0.012, M = new Map(), v = new THREE.Vector3(), key = (x, z) => Math.round(x / C) * 4096 + Math.round(z / C);
+      /* (the LAP's heights only: nothing more than 22 cm over the hip joints, or a column over the thighs read her chest) */
+      const hb = P.bone.Hips || P.bone['mixamorig:Hips'], capY = hb ? P.group.worldToLocal(hb.getWorldPosition(new THREE.Vector3())).y + 0.22 : Infinity;
+      for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
+        const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)/.test(b.name));
+        for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
+          q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); if (v.y > capY) continue;
+          const k = key(v.x, v.z); if (!(M.get(k) >= v.y)) M.set(k, v.y); } }
+      return (x, z) => { let m = -Infinity; const cx = Math.round(x / C), cz = Math.round(z / C);
+        for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) { const y = M.get((cx + dx) * 4096 + cz + dz); if (y > m) m = y; } return m; };
+    }
+    /* (and the knobs of her seat, turned live for the lab: `dy` her height (+ lower), each ankle's place in her own frame
+       (`ankZ` ahead of her place, `ankX` aside), each knee's pole, her trunk (`upright`, uprightLay's own terms) and her
+       hands (`hands`, restHands' own terms, or false) */
+    function graceTune(o = {}) {
+      const P = cast.grace; if (!P || !P.ready) return null;
+      const tk = o.take || 'gsofa';
+      if (o.noStand) room5.ups = UPS.length;                     // (the lab's pictures: no stand-up while they are taken)
+      if (o.dy) P.offY[tk] = (P.offY[tk] || 0) + o.dy;
+      const LG = P.restLegs; if (LG) for (const S0 in LG.R) { const r = LG.R[S0], sg = S0 === 'Left' ? 1 : -1;
+        if (o.ankZ != null) { const d = o.ankZ - r.ank.z; r.ank.z += d; r.pole.z += d; }
+        if (o.ankX != null) r.ank.x = typeof o.ankX === 'object' ? o.ankX[S0] : sg * o.ankX;
+        if (o.poleX != null) r.pole.x = typeof o.poleX === 'object' ? o.poleX[S0] : sg * o.poleX;
+        if (o.poleY != null) r.pole.y = o.poleY;
+        if (o.poleZ != null) r.pole.z = r.ank.z + o.poleZ; }
+      if (o.upright && P.upr) P.upr.take[tk] = Object.assign({}, o.upright);
+      if (o.hands === false) { P.restHands = null; armsBack(P); }
+      else if (o.hands) restHands(P, o.hands);
+      if (o.cross) { const top = lapTop(P); const r = crossHands(P, o.cross, top); if (P.restHands) P.restHands.only = /^gsofa$/; personSettle(P); return { cross: r }; }
+      personSettle(P);
+      return { offY: P.offY[tk], legs: LG ? Object.fromEntries(Object.entries(LG.R).map(([k, r]) => [k, { ank: r.ank.toArray().map(x => +x.toFixed(3)), pole: r.pole.toArray().map(x => +x.toFixed(3)) }])) : null };
     }
     /* the red line (and the knot) in Spirit Vision: sixteen short lengths of one curve, each its own glow, so a pulse can run
        along it toward the door */
@@ -562,16 +666,20 @@
        bowl, the candle catching (WORLD.candleLit) */
     function pour() {
       return roomDo('w', [], () => {
-        if (kit.handPose) { kit.handPose('reach', 1, { secs: 0.5 }); after(2.2, () => { if (phase === 'room') kit.handPose(null, 0, { secs: 0.6 }); }); }
-        fx.pourT = 2.0; sfx5('u51pour', 0.7); after(2.3, () => sfx5('u51brass', 0.4));
-        queueGap(2.6);
+        /* (R17: no hand drawn: the jug rises from the floor by itself, tips over the bowl, pours and goes back: flFly) */
+        flFly('jug');
+        after(JUGFLY.tip, () => { if (phase !== 'room') return; fx.pourT = 2.0; sfx5('u51pour', 0.7); });
+        after(JUGFLY.tip + 2.3, () => sfx5('u51brass', 0.4));
+        queueGap(JUGFLY.home + 0.3);
       });
     }
     function lightCandle() {
       return roomDo('l', [], () => {
-        if (kit.handPose) { kit.handPose('reach', 0.85, { secs: 0.4 }); after(1.8, () => { if (phase === 'room') kit.handPose(null, 0, { secs: 0.6 }); }); }
-        sfx5('u51lighter', 0.7); after(0.9, () => { sfx5('u51wick', 0.6); if (WORLD.candleLit) WORLD.candleLit('candle2', true); });
-        queueGap(1.8);
+        /* (R17: the lighter goes to the candle by itself, its flame catches the wick, and it goes back to the cloth) */
+        flFly('lighter');
+        after(LITFLY.at - 0.15, () => sfx5('u51lighter', 0.7));
+        after(LITFLY.wick, () => { if (phase !== 'room') return; sfx5('u51wick', 0.6); if (WORLD.candleLit) WORLD.candleLit('candle2', true); });
+        queueGap(LITFLY.home + 0.2);
       });
     }
     /* HER PHONE lights up every 20 s (the plan's 8.1), buzzing; she leans toward the door (her look goes over her shoulder) */
@@ -681,9 +789,8 @@
     const brk = { i: 0, retook: false, shares: [], spills: 0, on: false, held: null };
     function holdBowl(on) {
       if (!kit) return;
-      if (!on) { if (brk.held) { if (kit.hold) kit.hold(null, { hand: 'left' }); brk.held = null; } if (kit.handPose) kit.handPose(null, 0, { secs: 0.4 });
+      if (!on) { if (brk.held) { if (brk.held.parent) brk.held.parent.remove(brk.held); brk.held = null; }
         if (things.holyBowl) things.holyBowl.visible = true; return; }
-      if (kit.handPose) kit.handPose("bowl", 1, { secs: 0.6, p: 0 });
       if (brk.held || !have('w4bigbowl')) return;
       parseOnce('w4bigbowl').then(({ scene: src }) => {
         if (!alive || phase !== 'breaking' || brk.held) return;
@@ -698,13 +805,153 @@
         s2.map = softDot(); const sg = new THREE.PlaneGeometry(r * 0.56, r * 0.56); sg.rotateX(-Math.PI / 2); const sh = new THREE.Mesh(sg, s2); sh.position.set(-r * 0.25, wy + 0.002, r * 0.2); sh.renderOrder = 3; g.add(sh);
         g.userData.sheen = sh;
         g.scale.setScalar(BOWLHELD.s);
-        brk.held = g;
-        if (kit.hold) kit.hold(g, { hand: 'left', pos: BOWLHELD.pos, rot: BOWLHELD.rot });
+        brk.held = g; flTick(0, getState());
         if (things.holyBowl) things.holyBowl.visible = false;
       }).catch(() => {});
     }
-    /* where the bowl stands in his left hand (the hands' own frame: kit.hold's left), its size in it */
-    const BOWLHELD = { pos: [0.075, 0.035, -0.02], rot: [0, 0, 0], s: BOWL_S };   // (the bowl's one size: b_world.js BOWL_S)
+    /* the bowl's one size wherever he carries it (b_world.js BOWL_S) */
+    const BOWLHELD = { s: BOWL_S };
+
+    /* ================================================================ R17 (Chad, 30 Nov 2026: "you dont always have to show the
+       first person hands grabbing something, and can just show the object floating as being picked up"; CLAUDE.md, "A HAND IS
+       SHOWN ONLY WHERE IT CAN BE SHOWN RIGHT"). NO HAND OF HIS IS DRAWN IN THE PLAY. What he handles moves by itself:
+       THE JUG rises from the floor at his knee, comes over the bowl, tips and pours, and goes back down (JUGFLY);
+       THE LIGHTER rises off the cloth to the small candle, its flame catches the wick, and it is set back (LITFLY);
+       THE BOWL he carries through the breaking floats at the foot of the picture, its water seen from above, where the
+       keepsake film leaves it (FILMSAPI.helpers.float and floatAt.bowl, lowered 0.24 m: FILMS-1's numbers, one bowl in one
+       place across the cut), at the bowl's one size; HIS PHONE at three o'clock floats before him, its screen to him
+       (floatAt.handPhone). The two carried things live in the hands' own scene (the lens's frame, found once through the
+       engine's right arm), never under a film: a film's frames hide them (flTick runs every frame, the film's too) */
+    const FL = { root: null, fly: null, flame: null, stream: null, bowlK: 0, phoneK: 0 };
+    const JUGFLY = { rise: 0.8, tip: 1.25, hold: 3.15, untip: 3.6, home: 4.4, angle: 1.15, spout: 0 };
+    const LITFLY = { at: 0.8, wick: 1.15, off: 1.5, home: 2.25 };
+    const fapi = () => { try { return FILMSAPI && FILMSAPI.helpers; } catch (e) { return null; } };
+    function flRoot() {
+      if (FL.root) return FL.root;
+      if (!kit || !kit.hold) return null;
+      const a = new THREE.Group(); kit.hold(a, { hand: 'right', bare: true });
+      let q = a; while (q.parent) q = q.parent;
+      kit.hold(null, { hand: 'right' });
+      if (q.isScene && q !== world) FL.root = q;
+      return FL.root;
+    }
+    /* (a thing on the table lifted, carried and set back by itself, in the world: its own place kept to come back to) */
+    function flFly(name) {
+      const g = things[name]; if (!g || !g.userData.model) return;
+      if (FL.fly) flLand();
+      g.updateWorldMatrix(true, true);
+      const bb = new THREE.Box3().setFromObject(g.userData.model);
+      FL.fly = { name, g, t: 0, p0: g.position.clone(), q0: g.quaternion.clone(), h: bb.max.y - bb.min.y, base: bb.min.y - g.position.y };
+    }
+    function flLand() { const F = FL.fly; if (!F) return; F.g.position.copy(F.p0); F.g.quaternion.copy(F.q0); F.g.updateMatrixWorld(true); FL.fly = null;
+      if (FL.flame) FL.flame.visible = false; if (FL.stream) FL.stream.visible = false; }
+    function flReset() { flLand(); FL.bowlK = 0; FL.phoneK = 0; FL.freeze = false; }
+    /* HER THUMB (R16's second round, the coordinator's pick, 30 Nov: "her hands at rest on her thighs, one thumb slowly rubbing
+       the back of the other hand", so "Her hands never stopped" stays true of what is drawn). Her right hand lies on the back
+       of her left (c_cast.js GRACE_CROSS); its thumb is swung slowly across the left hand's back, about the right palm's own
+       facing, THUMB.amp each way at THUMB.hz, drawn only while she sits in her rest (gsofa's weight). Laid after the mixer, and
+       taken off before it runs again by keeping the take's own turn (v11.5: a bone the mixer does not rewrite is not stacked) */
+    /* (each finger curled a little toward its palm, as a hand at rest is: CURL radians at the knuckle, the middle joint and
+       the end joint, about the line across the finger as it now lies (its own direction crossed with the palm's facing), so
+       no rig axis is assumed. And the right thumb swung across the left hand's back. Each bone is laid after the mixer and
+       its turn kept apart (OVER), so a bone the take does not move is never turned twice) */
+    const THUMB = { amp: 0.2, hz: 0.45 }, CURL = [0.3, 0.5, 0.25];
+    const OVER = new Map(), _thQ = new THREE.Quaternion(), _thP = new THREE.Quaternion(), _thN = new THREE.Vector3(), _thD = new THREE.Vector3(), _thA = new THREE.Vector3(), _thB = new THREE.Vector3();
+    function overBase(b) { let o = OVER.get(b); if (!o) OVER.set(b, o = { base: new THREE.Quaternion(), wrote: new THREE.Quaternion(), on: false });
+      if (o.on && b.quaternion.equals(o.wrote)) b.quaternion.copy(o.base); else o.base.copy(b.quaternion); o.on = false; return o; }
+    function turnWorld(b, axis, ang) { b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(_thP);
+      _thQ.setFromAxisAngle(axis, ang); const wq = _thP.clone().multiply(b.quaternion); wq.premultiply(_thQ);
+      b.quaternion.copy(_thP.invert().multiply(wq)); b.updateWorldMatrix(false, true); }
+    function thumbTick() {
+      const P = cast.grace; if (!P || !P.ready) return;
+      const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;
+      const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
+      const list = []; for (const sd of ['Left', 'Right']) for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (let k = 1; k <= 3; k++) { const b = bone(sd + 'Hand' + f + k); if (b) list.push([b, sd, k]); }
+      const th = bone('RightHandThumb1');
+      for (const [b] of list) overBase(b); if (th) overBase(th);
+      if (!(w > 0.01)) return;
+      P.group.getWorldQuaternion(_thP); const gq = _thP.clone();
+      for (const [b, sd, k] of list) { const r = RH[sd === 'Left' ? 'L' : 'R']; if (!r) continue;
+        const ch = b.children.find(c => c.isBone); if (!ch) continue;
+        b.getWorldPosition(_thA); ch.getWorldPosition(_thB); _thD.subVectors(_thB, _thA).normalize();
+        _thN.copy(r.n).applyQuaternion(gq).normalize(); const ax = new THREE.Vector3().crossVectors(_thD, _thN); if (ax.lengthSq() < 1e-6) continue; ax.normalize();
+        turnWorld(b, ax, CURL[k - 1] * w); const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
+      if (th && RH.R) { const a = THUMB.amp * w * Math.sin(2 * Math.PI * THUMB.hz * wallClock.t);
+        _thN.copy(RH.R.n).applyQuaternion(gq).normalize(); turnWorld(th, _thN, a); const o = OVER.get(th); o.wrote.copy(th.quaternion); o.on = true; }
+    }
+    /* (the lab's: a flight stopped at its moment t, to be photographed; null lets it go) */
+    function flAt(name, t) { if (name == null) { FL.freeze = false; flLand(); return null; }
+      if (!FL.fly || FL.fly.name !== name) flFly(name); if (!FL.fly) return null; FL.fly.t = t; FL.freeze = true; flFlyTick(0);
+      const g = FL.fly && FL.fly.g; return g ? { p: g.position.toArray().map(x => +x.toFixed(3)), stream: !!(FL.stream && FL.stream.visible), flame: !!(FL.flame && FL.flame.visible) } : 'landed'; }
+    const _flA = new THREE.Vector3(), _flB = new THREE.Vector3(), _flQ = new THREE.Quaternion(), _flY = new THREE.Vector3(0, 1, 0), _flX = new THREE.Vector3();
+    function flFlyTick(wdt) {
+      const F = FL.fly; if (!F) return;
+      if (!FL.freeze) F.t += wdt; const t = F.t, g = F.g;
+      /* (an arc between two places: up and over, eased) */
+      const arc = (A, B, u, hop) => { const k = smo(c01(u)); _flA.lerpVectors(A, B, k); _flA.y += hop * Math.sin(Math.PI * k); return _flA; };
+      if (F.name === 'jug') {
+        /* (it stands beside the bowl on its own side, a hand's width over the rim, and tips toward the bowl about the line
+           across: its lip then over the water, which rises from the tip on: waterTick, fx.pourT) */
+        const c = new THREE.Vector3(BOWLFIT.x || ON_CLOTH.bowl.x, BOWLFIT.y, BOWLFIT.z || ON_CLOTH.bowl.z);
+        const dir = new THREE.Vector3(F.p0.x - c.x, 0, F.p0.z - c.z).normalize();
+        const stand = c.clone().addScaledVector(dir, BOWLFIT.r + 0.07); stand.y = BOWLFIT.y + 0.05 - F.base;
+        const yawTo = Math.atan2(-dir.x, -dir.z) + JUGFLY.spout;           // (its spout toward the bowl)
+        let pos, tip = 0, yk = 0;
+        if (t < JUGFLY.rise) { pos = arc(F.p0, stand, t / JUGFLY.rise, 0.12); yk = smo(c01(t / JUGFLY.rise)); }
+        else if (t < JUGFLY.untip) { pos = stand; yk = 1; tip = t < JUGFLY.tip ? smo(c01((t - JUGFLY.rise) / (JUGFLY.tip - JUGFLY.rise))) : t < JUGFLY.hold ? 1 : 1 - smo(c01((t - JUGFLY.hold) / (JUGFLY.untip - JUGFLY.hold))); }
+        else if (t < JUGFLY.home) { pos = arc(stand, F.p0, (t - JUGFLY.untip) / (JUGFLY.home - JUGFLY.untip), 0.08); yk = 1 - smo(c01((t - JUGFLY.untip) / (JUGFLY.home - JUGFLY.untip))); }
+        else { flLand(); return; }
+        g.position.copy(pos);
+        _flX.set(dir.z, 0, -dir.x);                                         // (across: a turn about it by - tips the top toward the bowl)
+        _flQ.setFromAxisAngle(_flX, -JUGFLY.angle * tip);
+        const qy = new THREE.Quaternion().setFromAxisAngle(_flY, yawTo), q0y = F.q0.clone();
+        g.quaternion.copy(q0y.slerp(qy, yk)).premultiply(_flQ);
+        g.updateMatrixWorld(true);
+        /* (the water in it is not drawn once it tips: a lathe's level would tip with the glass; and while it pours, a thin
+           fall of water from its lip down to the bowl's water) */
+        if (JUG.mesh && tip > 0.3) JUG.mesh.visible = false;
+        if (!FL.stream) { const m = new THREE.MeshBasicMaterial({ color: 0xdde9f2, transparent: true, opacity: 0.5, depthWrite: false }); mats.push(m);
+          const sg = new THREE.CylinderGeometry(0.0035, 0.0055, 1, 10, 1, true); sg.translate(0, -0.5, 0);
+          FL.stream = new THREE.Mesh(sg, m); FL.stream.renderOrder = 2; world.add(FL.stream); }
+        const pouring = t > JUGFLY.tip - 0.05 && t < JUGFLY.hold + 0.1;
+        FL.stream.visible = pouring;
+        if (pouring) { _flB.set(0, F.base + F.h, 0).applyQuaternion(g.quaternion).add(g.position).addScaledVector(dir, -0.03);
+          const len = Math.max(0.01, _flB.y - BOWLFIT.y); FL.stream.position.copy(_flB); FL.stream.scale.set(1, len, 1); }
+        return;
+      }
+      if (F.name === 'lighter') {
+        const cd = things.candle2; let wick = new THREE.Vector3(ON_CLOTH.candle2.x, CLOTH_Y + 0.08, ON_CLOTH.candle2.z);
+        if (cd && cd.userData.model) { cd.updateWorldMatrix(true, true); const b2 = new THREE.Box3().setFromObject(cd.userData.model); wick.set((b2.min.x + b2.max.x) / 2, b2.max.y, (b2.min.z + b2.max.z) / 2); }
+        const dir = new THREE.Vector3(F.p0.x - wick.x, 0, F.p0.z - wick.z).normalize();
+        /* (stood just aside of the wick on its own side, its top a little over the wick, leaning in) */
+        const stand = wick.clone().addScaledVector(dir, 0.035); stand.y = wick.y + 0.012 - F.h - F.base;
+        let pos, lean = 0;
+        if (t < LITFLY.at) { pos = arc(F.p0, stand, t / LITFLY.at, 0.1); lean = smo(c01(t / LITFLY.at)); }
+        else if (t < LITFLY.off) { pos = stand; lean = 1; }
+        else if (t < LITFLY.home) { pos = arc(stand, F.p0, (t - LITFLY.off) / (LITFLY.home - LITFLY.off), 0.08); lean = 1 - smo(c01((t - LITFLY.off) / (LITFLY.home - LITFLY.off))); }
+        else { flLand(); return; }
+        g.position.copy(pos);
+        _flX.set(dir.z, 0, -dir.x); _flQ.setFromAxisAngle(_flX, -0.35 * lean);
+        g.quaternion.copy(F.q0).premultiply(_flQ); g.updateMatrixWorld(true);
+        /* (its flame: a small light at its top from the click until it goes back) */
+        if (!FL.flame) { const m = new THREE.SpriteMaterial({ map: softDot(), color: 0xffb060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m);
+          FL.flame = new THREE.Sprite(m); FL.flame.scale.set(0.028, 0.045, 1); FL.flame.renderOrder = 4; world.add(FL.flame); }
+        const on = t > LITFLY.at - 0.15 && t < LITFLY.off;
+        FL.flame.visible = on;
+        if (on) { _flB.set(0, F.base + F.h + 0.016, 0).applyQuaternion(g.quaternion).add(g.position); FL.flame.position.copy(_flB); }
+      }
+    }
+    /* every frame, the films' too: the flights, and the two carried things (never drawn under a film) */
+    function flTick(wdt, st) {
+      flFlyTick(wdt);
+      const H = fapi(), root = (brk.held || phone5.g) ? flRoot() : null, cine = st === 'cine';
+      if (brk.held) { FL.bowlK = 1;
+        if (H && H.float && root && H.floatAt && H.floatAt.bowl) H.float({ handsRoot: root }, brk.held, H.floatAt.bowl, FL.bowlK, 0.24, BOWL_S);
+        if (cine) brk.held.visible = false; }
+      if (phone5.g) { FL.phoneK = Math.min(1, FL.phoneK + wdt / 0.5);
+        if (H && H.float && root && H.floatAt && H.floatAt.handPhone) H.float({ handsRoot: root }, phone5.g, H.floatAt.handPhone, FL.phoneK, 0, 0);
+        if (cine) phone5.g.visible = false; }
+    }
     function breakingBegin() {
       lookAt0(LOOK_OF.breaking); seatHim(STATION.room.at, Object.assign({}, KNEEL, { startYaw: STATION.room.at.ry, get pitch() { return -0.95; } }));
       warm('breaking');
@@ -955,7 +1202,7 @@
     const phone5 = { g: null };
     function holdPhone(on) {
       if (!kit || !kit.hold) return;
-      if (!on) { if (phone5.g) kit.hold(null); phone5.g = null; if (things.hisPhone) things.hisPhone.visible = true; return; }
+      if (!on) { if (phone5.g && phone5.g.parent) phone5.g.parent.remove(phone5.g); phone5.g = null; if (things.hisPhone) things.hisPhone.visible = true; return; }
       if (phone5.g) return;
       const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512; const x = cv.getContext('2d'); x.fillStyle = '#070b12'; x.fillRect(0, 0, 256, 512);
       x.fillStyle = '#dfe8f4'; x.textAlign = 'center'; x.font = '300 74px sans-serif'; x.fillText('3:03', 128, 150);
@@ -966,9 +1213,8 @@
       const g = new THREE.Group(), body = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.136), sm); g.add(body);
       if (things.hisPhone && things.hisPhone.userData.model) { const m = things.hisPhone.userData.model.clone(true); m.traverse(q => { if (q.isMesh) q.frustumCulled = false; });
         m.rotation.x = Math.PI / 2; m.position.z = -0.006; g.add(m); }
-      phone5.g = g; kit.hold(g, { pos: PHONEHELD.pos, rot: PHONEHELD.rot });
+      phone5.g = g; flTick(0, getState());
     }
-    const PHONEHELD = { pos: [-0.045, 0.06, -0.035], rot: [0.35, 0.25, 0] };
 
     /* ================================================================ THE DECISION (the plan's 9.6): 3:03, his teacher's
        name on his phone's screen. Not timed; the world is held while the panel is open (v11.4). It opens here, and again
@@ -1094,7 +1340,7 @@
     }
     function fxTick(wdt, st) {
       const t = wallClock.t;
-      waterTick(wdt); jugTick(); sofaRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
+      waterTick(wdt); jugTick(); flTick(wdt, st); thumbTick(); sofaRest(); altarRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
       /* (an ending begins from the decision: once, on its first frame, the play's hold on the sound, the heart and the lens is
          given back, so an ending's film starts clean and lays its own pressure: PLAY.md 2. Never again after, so a film's
          own settings are never overwritten) */
@@ -1110,7 +1356,7 @@
       if (!kit) return;
       if (kit.press) kit.press(0, { secs: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
-      holdBowl(false); holdPhone(false); unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 });
+      holdBowl(false); holdPhone(false); flReset(); unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 });
       grace5.up = false; grace5.reflWant = 0; fx.fray = 0; fx.taut = 0;
       for (const [o, s] of shake) { o.position.copy(s.base); o.rotation.copy(s.rot); } shake.clear();
     }
