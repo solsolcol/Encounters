@@ -1449,7 +1449,10 @@
       if (on) {
         _wA.set(ON_CLOTH.plate.x, CLOTH_Y + 0.05, ON_CLOTH.plate.z);
         camera.updateMatrixWorld(true); wispEnd1(_wB);   // over the rim of the bowl he holds, where the hands' pass draws it
-        _wC.copy(_wA).lerp(_wB, 0.5); _wC.y += 0.16;
+        /* (its arc kept low: the shot looks down on the table from above, where height reads as going up the picture, away from
+           him; 30 Nov, photographed at 8.8 s with the arc 0.16 m up: an upright stroke on the packet, its head turning, like a
+           figure one. At 0.07 it goes toward him, down the picture, from its first frame) */
+        _wC.copy(_wA).lerp(_wB, 0.5); _wC.y += 0.07;
         const head = c01(u0 / dur), spirit = wispSp1.length > 0;
         for (let i = 0; i < wisp1.length; i++) { const s = head - i * 0.035, sp = wisp1[i], b = spirit ? wispSp1[i] : null;
           if (s < 0 || s > 1) { sp.visible = false; if (b) b.m.visible = false; continue; }
