@@ -1154,6 +1154,9 @@
       play.found = new Set(found); lookAt0(LOOK_OF.night); warm('night');
       Object.assign(night5, { p: found.includes('u') ? 0.3 : 0.18, waves: [], nextWave: dayClock.t + 2.5, kneeT: 0, tipSaid: found.includes('u'), forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false });
       if (WORLD.bedDoor) WORLD.bedDoor(1);
+      /* (his oven's clock at three in the morning: it read the evening's 11:52 all night, FILMS-2's finding, 30 Nov; the
+         decision's 3:03 is his phone's, a minute or two on from here) */
+      if (WORLD.ovenClock) WORLD.ovenClock('3:01');
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       footSet(found.includes('f') ? 1 : 0);
       if (found.includes('u')) { unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 }); const a = STATION.night.at; yaw.position.set(a.x, yaw.position.y, a.z); yaw.rotation.y = a.ry; pitch.rotation.x = -0.05; }
@@ -1337,6 +1340,7 @@
     }
     function askBegin() {
       lookAt0(LOOK_OF.ask); warm('ask');
+      if (WORLD.ovenClock) WORLD.ovenClock('3:03');
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       if (!phone5.g) holdPhone(true);
       night5.p = Math.max(0.35, Math.min(0.75, night5.p || 0.5)); night5.waves = [];
@@ -1468,7 +1472,8 @@
       if (!kit) return;
       if (kit.press) kit.press(0, { secs: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
-      holdBowl(false); holdPhone(false); flReset(); unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 });
+      holdBowl(false); holdPhone(false); flReset(); unseat();
+      if (WORLD.ovenClock) WORLD.ovenClock('11:52');             // (the world's evening time until three o'clock sets its own) if (kit.pose) kit.pose('standing', { secs: 0.05 });
       grace5.up = false; grace5.reflWant = 0; fx.fray = 0; fx.taut = 0;
       for (const [o, s] of shake) { o.position.copy(s.base); o.rotation.copy(s.rot); } shake.clear();
     }
