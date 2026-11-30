@@ -1354,9 +1354,14 @@
       const D = 0.5, tw = Math.tan(camera.fov / 2 * Math.PI / 180);
       return out.set(nx * tw * asp * D, ny * tw * D, -D).applyMatrix4(camera.matrixWorld);
     }
+    /* (on the film's clock, as its sounds and the ring on the water are: it leaves the knot as the strand snaps (8.6), crosses
+       toward him with the whoosh and is at him as the glassy ring sounds (9.0, T.snap + 0.4), the ring spreading across the
+       water from 9.15; its head held there half a second, then gone by 10.1, inside Spirit Vision's three seconds. 30 Nov:
+       run on the slowed clock (cordTau1) it left the knot a second after the snap and reached him 1.8 s after its ring) */
+    const WISP1 = { dur: 0.35, hold: 0.5, fade: 0.6 };
     function cordWisp1(t, tau, T) {
-      const u0 = tau - (T.snap + 0.05), dur = 0.42;
-      const on = u0 > -0.01 && u0 < dur + 1.0;   // (its head held at him a moment before it fades: R17, his wrist not drawn)
+      const u0 = t - (T.snap + 0.05), dur = WISP1.dur, hold = WISP1.hold, fadeFor = WISP1.fade;
+      const on = u0 > -0.01 && u0 < dur + hold + fadeFor;   // (its head held at him a moment before it fades: R17, his wrist not drawn)
       wispG1.visible = on;
       if (on) {
         _wA.set(ON_CLOTH.plate.x, CLOTH_Y + 0.05, ON_CLOTH.plate.z);
@@ -1367,11 +1372,11 @@
           if (s < 0 || s > 1) { sp.visible = false; continue; }
           const a = 1 - s, p = new THREE.Vector3().copy(_wA).multiplyScalar(a * a).addScaledVector(_wC, 2 * a * s).addScaledVector(_wB, s * s);
           const swirl = 0.03 * Math.sin(s * 9 + tau * 5); p.x += swirl * (1 - s); p.z += swirl * 0.6;
-          sp.position.copy(p); const fade = (1 - i / wisp1.length) * (u0 > dur ? (i === 0 ? (u0 < dur + 0.4 ? 1 : Math.max(0, 1 - (u0 - dur - 0.4) / 0.6)) : Math.max(0, 1 - (u0 - dur) / 0.5)) : 1);
+          sp.position.copy(p); const fade = (1 - i / wisp1.length) * (u0 > dur ? (i === 0 ? (u0 < dur + hold ? 1 : Math.max(0, 1 - (u0 - dur - hold) / fadeFor)) : Math.max(0, 1 - (u0 - dur) / 0.5)) : 1);
           sp.material.opacity = 0.75 * fade; sp.scale.setScalar(0.05 * (1 - 0.5 * i / wisp1.length) * (0.6 + 0.4 * s)); sp.visible = true; }
       }
       /* the ring round his wrist for an instant (drawn in the hands' pass, on his left arm) */
-      const api = F1.api, arm = api && api.prayerArm ? api.prayerArm() : null, d = tau - (T.snap + 0.05 + dur);
+      const api = F1.api, arm = api && api.prayerArm ? api.prayerArm() : null, d = t - (T.snap + 0.05 + dur);
       const k = d > -0.05 && d < 0.75 ? (d < 0.08 ? c01((d + 0.05) / 0.13) : 1 - c01((d - 0.08) / 0.67)) : 0;
       if (arm && k > 0.001) { if (wristRing1.parent !== arm) arm.add(wristRing1); wristRing1.position.set(0.0, 0.0, 0.06); wristRing1.rotation.set(Math.PI / 2, 0, 0); wristRing1.scale.setScalar(0.075); wristMat1.opacity = 0.8 * k; }
       else wristMat1.opacity = 0;
