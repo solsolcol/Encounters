@@ -7,7 +7,8 @@
    body and 36 sectors round each slice's middle; each sector keeps the robe's outermost reach there. A LEG point (skinned
    most to a grafted leg's or a leg's bones) inside the robe's height at its place stands THROUGH the cloth when it is further
    out from its slice's middle than the robe's outermost reach in its sector and the two beside it, by more than `PAD` (4 mm),
-   in its own slice and the slices above and below it. Also each moment: the hem's highest point (the lowest robe point of
+   in its own slice and the slices above and below it, if it stands 3 cm or more over the hem in its own direction round the
+   body (the hem is ragged: an ankle by its lowest corner is under its edge, not through it). Also each moment: the hem's highest point (the lowest robe point of
    each sector, the highest of them) against the lower of the two knees, in metres. Prints the moments with any leg through
    the cloth (how many points, the most, where), the hem's rise, and writes JSON.
      ENC_DIST=<snap> CHROMIUM_PATH=/opt/pw-browsers/chromium [FROM=s] [UNTIL=s] [STEP=0.0333] [WHO=phoStand] [PAD=0.004]
@@ -66,9 +67,14 @@ await p.evaluate((PAD) => {
     let hemTop = -Infinity; for (let s = 0; s < NS; s++) if (lo[s] < Infinity && lo[s] > hemTop) hemTop = lo[s];
     const knee = (n) => { for (const k of [n, 'mixamorig:' + n]) if (P.bone[k]) return P.group.worldToLocal(P.bone[k].getWorldPosition(new V())).y; return null; };
     const kL = knee('LeftLegGraftLow') ?? knee('LeftLeg'), kR = knee('RightLegGraftLow') ?? knee('RightLeg'), kneeLo = Math.min(kL ?? Infinity, kR ?? Infinity);
-    /* (each leg point inside the robe's height, against the robe's reach in its sector and the two beside it, its slice and the two beside) */
+    /* (each leg point 3 cm or more over the hem in its own direction round the body (the hem is ragged: an ankle beside its
+       lowest corner is under the robe's edge, not through its cloth), against the robe's reach in its sector and the two
+       beside it, its slice and the two beside) */
     const res = { L: { through: 0, most: 0, at: null }, R: { through: 0, most: 0, at: null } };
     for (let i = 0; i < legs.length; i += 4) { const k = Math.floor(legs[i + 1] / H), o = sl.get(k); if (!o) continue;
+      const sh = ((Math.floor((Math.atan2(legs[i + 2] - mz, legs[i] - mx) + Math.PI) / (2 * Math.PI) * NS) % NS) + NS) % NS;
+      let hm = -Infinity; for (const ds of [-1, 0, 1]) { const h0 = lo[(sh + ds + NS) % NS]; if (h0 < Infinity && h0 > hm) hm = h0; }
+      if (!(legs[i + 1] > hm + 0.03)) continue;
       let reach = -1, any = false;
       for (const kk of [k - 1, k, k + 1]) { const q = sl.get(kk); if (!q) continue;
         const dx = legs[i] - q.cx, dz = legs[i + 2] - q.cz, s = ((Math.floor((Math.atan2(dz, dx) + Math.PI) / (2 * Math.PI) * NS) % NS) + NS) % NS;

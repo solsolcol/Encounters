@@ -1151,39 +1151,47 @@
            of a finger straight, the knuckles and the gaps between fingers each about half the knuckles' own fan) */
         for (const F of H.fs) {
           H.hand.getWorldPosition(_hfA); F.ch[0].getWorldPosition(_hfF).sub(_hfA); _hfF.addScaledVector(n, -_hfF.dot(n));
-          if (_hfF.lengthSq() < 1e-10) _hfF.copy(_hfT); _hfF.normalize().add(_hfT).normalize();
+          /* (30 Nov, photographed full size: at half way the fingers stood apart like a spread hand from the front; two thirds of the
+             way to the middle finger's line they lie closer, a relaxed hand's) */
+          if (_hfF.lengthSq() < 1e-10) _hfF.copy(_hfT); _hfF.normalize().addScaledVector(_hfT, 2).normalize();
           for (let k = 0; k < F.ch.length; k++) { const b = F.ch[k], c = F.ch[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
             b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
             _hfX.crossVectors(_hfB, _hfF); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
             turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfF)) * w); } }
-        /* (R20, the lab's numbers: at the rig's bind the thumb's tip stood 3 to 5 cm under the palm's plane, into the thigh. Each
-           thumb bone is turned into the palm's plane, its direction in that plane kept: the thumb lies alongside, flat) */
-        for (let k = 0; k < H.th.length; k++) { const b = H.th[k], c = H.th[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
-          b.updateWorldMatrix(true, true); b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
-          _hfY.copy(_hfB).addScaledVector(n, -_hfB.dot(n)); if (_hfY.lengthSq() < 1e-8) continue; _hfY.normalize();
-          _hfX.crossVectors(_hfB, _hfY); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
-          turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfY)) * w); }
-        /* (R20, 30 Nov, photographed full size: laid into the palm's plane the thumb kept the rig's bind spread, 60 to 90 degrees
-           out from the index finger, pointing across at the other hand, Marcus's two thumbs at each other like claws. "The
-           thumb alongside": its first bone is turned in the palm's plane, about the palm's facing, to stand THUMB_OUT from the
-           index finger's line on its own side, and the bones after it run straight on from it) */
-        const I = H.fs.find(F => F.f === 'Index'), t1 = H.th[0], t2 = H.th[1] || (t1 && t1.children.find(q => q.isBone));
-        if (I && t1 && t2) {
-          I.ch[0].updateWorldMatrix(true, true); I.ch[0].getWorldPosition(_hfA); (I.ch[1] || I.ch[0].children.find(q => q.isBone) || I.ch[0]).getWorldPosition(_hfB);
-          _hfF.copy(_hfB).sub(_hfA); _hfF.addScaledVector(n, -_hfF.dot(n));
-          t1.updateWorldMatrix(true, true); t1.getWorldPosition(_hfA); t2.getWorldPosition(_hfB); _hfY.copy(_hfB).sub(_hfA); _hfY.addScaledVector(n, -_hfY.dot(n));
-          if (_hfF.lengthSq() > 1e-10 && _hfY.lengthSq() > 1e-10) { _hfF.normalize(); _hfY.normalize();
-            const a0 = Math.atan2(_hfX.crossVectors(_hfF, _hfY).dot(n), _hfF.dot(_hfY));
-            if (Math.abs(a0) > THUMB_OUT) turnWorld(t1, n, (Math.sign(a0) * THUMB_OUT - a0) * w); }
-          for (let k = 1; k < H.th.length; k++) { const b = H.th[k], c = H.th[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
-            H.th[k - 1].updateWorldMatrix(true, true); H.th[k - 1].getWorldPosition(_hfA); b.getWorldPosition(_hfT); _hfT.sub(_hfA).normalize();
-            b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
-            _hfX.crossVectors(_hfB, _hfT); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
-            turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfT)) * w); } }
+        const I = H.fs.find(F => F.f === 'Index'); thumbLay(H.th, I ? I.ch : null, n, w);
         for (const F of H.fs) for (const b of F.ch) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
         for (const b of H.th) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; } }
     }
     const THUMB_OUT = 0.35;                                       // (20 degrees: a relaxed flat hand's thumb beside its index finger)
+    /* THE THUMB ALONGSIDE (R20), for play's flat hands (handsFlat) and the films' (c_yfilm.js f1Flat): `th` the thumb's bones from
+       its root, `ix` the index finger's, `n` the palm's facing (world), `w` how much.
+       1. (the lab's numbers: at the rig's bind the thumb's tip stood 3 to 5 cm under the palm's plane, into the thigh) each
+          thumb bone is turned into the palm's plane, its direction in that plane kept;
+       2. (30 Nov, photographed full size: laid so the thumb kept the bind's spread, 60 to 90 degrees out from the index
+          finger, pointing across at the other hand, Marcus's two thumbs at each other like claws) its first bone is turned in
+          the palm's plane, about the palm's facing, to stand THUMB_OUT from the index finger's line on its own side;
+       3. the bones after it run straight on from it */
+    function thumbLay(th, ix, n, w) {
+      if (!th || !th.length || !n) return;
+      for (let k = 0; k < th.length; k++) { const b = th[k], c = th[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
+        b.updateWorldMatrix(true, true); b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
+        _hfY.copy(_hfB).addScaledVector(n, -_hfB.dot(n)); if (_hfY.lengthSq() < 1e-8) continue; _hfY.normalize();
+        _hfX.crossVectors(_hfB, _hfY); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
+        turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfY)) * w); }
+      const t1 = th[0], t2 = th[1] || t1.children.find(q => q.isBone);
+      if (!ix || !ix.length || !t2) return;
+      ix[0].updateWorldMatrix(true, true); ix[0].getWorldPosition(_hfA); (ix[1] || ix[0].children.find(q => q.isBone) || ix[0]).getWorldPosition(_hfB);
+      _hfF.copy(_hfB).sub(_hfA); _hfF.addScaledVector(n, -_hfF.dot(n));
+      t1.updateWorldMatrix(true, true); t1.getWorldPosition(_hfA); t2.getWorldPosition(_hfB); _hfY.copy(_hfB).sub(_hfA); _hfY.addScaledVector(n, -_hfY.dot(n));
+      if (_hfF.lengthSq() > 1e-10 && _hfY.lengthSq() > 1e-10) { _hfF.normalize(); _hfY.normalize();
+        const a0 = Math.atan2(_hfX.crossVectors(_hfF, _hfY).dot(n), _hfF.dot(_hfY));
+        if (Math.abs(a0) > THUMB_OUT) turnWorld(t1, n, (Math.sign(a0) * THUMB_OUT - a0) * w); }
+      for (let k = 1; k < th.length; k++) { const b = th[k], c = th[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
+        th[k - 1].updateWorldMatrix(true, true); th[k - 1].getWorldPosition(_hfA); b.getWorldPosition(_hfT); _hfT.sub(_hfA).normalize();
+        b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
+        _hfX.crossVectors(_hfB, _hfT); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
+        turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfT)) * w); }
+    }
     /* (how much of a body's flat hands is drawn: the share of the takes its hands are laid in, less its rise) */
     function flatW(P) { const re = P.handsOnly, RH = P.restHands && P.restHands.R; if (!P.handsFlat || !re || !RH || !RH.L || !RH.R) return 0;
       let s = 0; for (const k in P.w) if (re.test(k)) s += P.w[k]; return Math.min(1, s) * (1 - (P.riseK || 0)); }

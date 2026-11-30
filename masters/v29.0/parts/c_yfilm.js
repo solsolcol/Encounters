@@ -268,7 +268,9 @@
           _ffF.copy(_ffT).addScaledVector(_ffM, -_ffT.dot(_ffM)).normalize();
           /* (R20, the coordinator, 30 Nov, the play's lab: laid parallel to the fingers' line the little finger stands 23 to 27
              degrees across from its own knuckle's line; the line HALF way between the two halves the knuckles and the gaps) */
-          _ffC.addScaledVector(_ffM, -_ffC.dot(_ffM)); if (_ffC.lengthSq() > 1e-10) _ffF.add(_ffC.normalize()).normalize();
+          /* (and 30 Nov, photographed full size: at half way the resting fingers stood apart like a spread hand from the front;
+             two thirds of the way to the middle finger's line they lie closer, a relaxed hand's) */
+          _ffC.addScaledVector(_ffM, -_ffC.dot(_ffM)); if (_ffC.lengthSq() > 1e-10) _ffF.multiplyScalar(2).add(_ffC.normalize()).normalize();
           for (let k = 0; k < ch.length; k++) { const [b, qb] = ch[k];
             if (qb) { b.quaternion.copy(qb); b.updateWorldMatrix(false, true); continue; }   // (an end bone: at its bind)
             const c = ch[k + 1] ? ch[k + 1][0] : b.children.find(q => q.isBone);
@@ -277,7 +279,10 @@
             if (_ffD.lengthSq() < 1e-12) continue; _ffD.normalize();
             if (!c && k > 0) { const pc = ch[k - 1][0]; b.getWorldPosition(_ffC).sub(pc.getWorldPosition(_ffX)); if (_ffD.dot(_ffC) < 0) _ffD.negate(); }
             _ffX.crossVectors(_ffD, _ffF); const sn = _ffX.length(); if (sn < 1e-6) continue; _ffX.divideScalar(sn);
-            f1TurnW(b, _ffX, Math.atan2(sn, _ffD.dot(_ffF))); laid++; } } }
+            f1TurnW(b, _ffX, Math.atan2(sn, _ffD.dot(_ffF))); laid++; } }
+        /* (R20, 30 Nov: the thumb as play lays it, in the palm's plane and 20 degrees from the index finger (c_play.js thumbLay):
+           at its bind, as the films had it, it stood 60 to 90 degrees out and under the palm) */
+        if (H.th.length) thumbLay(H.th.map(e => e[0]), H.fs[0].map(e => e[0]), _ffN, 1); }
       return laid;
     }
     /* (every body these films draw, flat-handed: called last in each film's frame) */
@@ -546,10 +551,16 @@
        climb has laid the legs, the cloth is made to MEET them as cloth meets a leg: every cloth point inside a leg's capsule
        (each thigh and shin of the legs he is drawn with, his grafted ones, as they stand now; their radii measured once
        from his own skin, the 95th percentile of each leg's points from its bone's line in the bind, and 2.5 cm of cloth
-       over it) is moved out to the capsule's surface, straight out from the leg's line; then each point's push is given,
-       halved, to the points beside it round the robe and down it, twice, so the cloth moves as a cloth and not as a
+       over it, then 4: CLOTH_PAD) is moved out to the capsule's surface, straight out from the leg's line; then each point's push is
+       given, halved, to the points beside it round the robe and down it, three times, so the cloth moves as a cloth and not as a
        point; laid on the bones' places after the mixer and taken back before it runs again (v11.5). robeshow.mjs reads it */
-    const CLOTH_PAD = 0.025;
+    /* (measured on build 6, robeout.mjs: at 2.5 cm and the legs' 95th percentile the back of his right thigh still stood 2.6 cm
+       through the cloth at three moments of each two treads, 22 points; so 4 cm, the 99th percentile, three passes) */
+    const CLOTH_PAD = 0.04, CLOTH_PCT = 0.99, CLOTH_PASSES = 3;
+    /* (and the shin's wider: by the hem the cloth's points stand about 9 cm apart round him, so a calf slipped between two of them
+       untouched and showed through the robe's side at 27 s of the opening, photographed from behind his left (tools/probes/
+       filmlens.mjs); pushed out to its own width beyond the shin, the cloth between them clears it) */
+    const CLOTH_PAD_SHIN = 0.08;
     function clothOf(P) {
       if (P.f1cloth !== undefined) return P.f1cloth;
       P.f1cloth = null;
@@ -572,13 +583,13 @@
           for (let i = 0; i < pos.count; i++) { let best = -1, bw = 0; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; best = si.getComponent(i, j); } }
             if (best === iu) { p.fromBufferAttribute(pos, i).applyMatrix4(mesh.bindMatrix); up.push(segD(p, U, K)); }
             else if (best === il) { p.fromBufferAttribute(pos, i).applyMatrix4(mesh.bindMatrix); low.push(segD(p, K, F)); } } }
-        const pct = (a) => { if (!a.length) return 0.07; a.sort((x, y) => x - y); return Math.min(0.12, a[Math.floor(a.length * 0.95)]); };
+        const pct = (a) => { if (!a.length) return 0.07; a.sort((x, y) => x - y); return Math.min(0.14, a[Math.floor(a.length * CLOTH_PCT)]); };
         rad[S0] = { up: pct(up), low: pct(low) }; }
       return (P.f1cloth = { grid, NC, NR, legs, rad, on: false });
     }
     function clothPush(P, CL) {
       const caps = []; for (const S0 of ['Left', 'Right']) { const [u, k, f] = CL.legs[S0].map(b => b.getWorldPosition(new THREE.Vector3())), r = CL.rad[S0];
-        caps.push([u, k, r.up + CLOTH_PAD], [k, f, r.low + CLOTH_PAD]); }
+        caps.push([u, k, r.up + CLOTH_PAD], [k, f, r.low + CLOTH_PAD_SHIN]); }
       const axis = P.group.getWorldPosition(new THREE.Vector3()), p = new THREE.Vector3(), cp = new THREE.Vector3(), dv = new THREE.Vector3();
       let any = false;
       for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) { const N = CL.grid[c][r]; N.save.copy(N.b.position); N.push.set(0, 0, 0);
@@ -588,7 +599,7 @@
           N.push.addScaledVector(dv, need - d); any = true; } }
       if (!any) return;
       /* (each push given, halved, to its neighbours round the robe (it closes on itself) and down it; twice, the larger kept) */
-      for (let pass = 0; pass < 2; pass++) {
+      for (let pass = 0; pass < CLOTH_PASSES; pass++) {
         for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) CL.grid[c][r].tmp.copy(CL.grid[c][r].push);
         for (let c = 0; c < CL.NC; c++) for (let r = 0; r < CL.NR; r++) { const N = CL.grid[c][r];
           for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const rr = r + dr; if (rr < 0 || rr >= CL.NR) continue; const M = CL.grid[(c + dc + CL.NC) % CL.NC][rr];
