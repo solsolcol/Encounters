@@ -195,7 +195,12 @@ The others':
   so at the coordinator's call (928fbf4) each share goes to the bone its point lies along: to the hand 57, to bone 1 435,
   bone 2 212, bone 3 379, the end site 0 (scratch m46/curl.log). No take of his bends these fingers here (every finger
   track keeps the bind: none past 1.5 degrees), so on screen both rules are the same picture (the 7 degree detail at 16.0 s
-  again, m46/hands, viewed full size); a synthetic strong curl measures the difference (below, scratch m46/curl2.log).
+  again, m46/hands, viewed full size); a synthetic strong curl measures the difference (scratch m46/curl2.log): every right
+  finger bent from its bind about the hand's own flexion axis (across the finger's line and the palm's normal; no take
+  gives one), bones 1/2/3 at 70/90/75 degrees and the thumb's at 30/50/70, every tip going toward the palm (2.2 to 7.2 cm, no
+  finger turned the wrong way); of the 492 knuckle and palm points, the worst moves 0.75 cm (0.65 toward the tip) under
+  chapter 5's rule and 0.41 cm (0.36 toward the tip, along its own bone 1) under this copy's; the fingertips themselves
+  follow their fingers by up to 11.8 cm under both (the fix itself). Chapter 5's own copy is left as it is (an old chapter).
 - Grandmaster Pho spreading the cloth (opening 46 to 48): KEEP, palms DOWN smoothing it (they were turned up), fingers flat
   as his seated body has them (no finger bones) (m31/open-phone-047.00).
 - His open hand held out to her (keepsake 0 to 13), the packet laid in it (12.5) and slid off his fingers onto the plate
