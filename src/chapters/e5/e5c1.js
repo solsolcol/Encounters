@@ -7780,7 +7780,12 @@
       const sm = new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }); mats.push(sm);
       const g = new THREE.Group(), body = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.136), sm); g.add(body);
       if (things.hisPhone && things.hisPhone.userData.model) { const m = things.hisPhone.userData.model.clone(true); m.traverse(q => { if (q.isMesh) q.frustumCulled = false; });
-        m.rotation.x = Math.PI / 2; m.position.z = -0.006; g.add(m); }
+        /* (its screen toward him and its top up, and the lit screen laid just in front of the model's own glass, sized to it:
+           photographed 30 Nov, the model's glass stood in front of the lit screen and it read as the phone's black back,
+           upside down) */
+        m.rotation.set(Math.PI / 2, Math.PI, 0); g.add(m); m.updateMatrixWorld(true);
+        const bb = new THREE.Box3().setFromObject(m); m.position.z -= bb.max.z; body.position.z = 0.0015;
+        const bw = bb.max.x - bb.min.x, bh = bb.max.y - bb.min.y; if (bw > 0.02 && bh > 0.04) { body.scale.set(bw * 0.9 / 0.068, bh * 0.92 / 0.136, 1); body.position.y = (bb.max.y + bb.min.y) / 2; body.position.x = (bb.max.x + bb.min.x) / 2; } }
       phone5.g = g; flTick(0, getState());
     }
 
