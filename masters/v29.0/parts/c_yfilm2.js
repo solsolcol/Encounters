@@ -1079,13 +1079,16 @@
            foot and coming up with the strip: looking down at the drawer's front, the picture was the cupboards' black, with a
            fist, photographed) */
         K.push({ t: E.drawer + 0.5, e: dr, a: [kn.x, 0.92, LIV.z0 + 0.4], fp: 60, fd: 52, n: 'C:drawer', stop: true });
-        K.push({ t: E.tap - 0.1, e: [dr[0] + 0.05, dr[1], dr[2]], a: [kn.x + 0.1, 0.95, LIV.z0 + 0.3], fp: 60, fd: 52, n: 'C:pills', stop: true });
+        /* (the look a little to the left along the counter, away from the sink: at kn.x + 0.1 a desk's picture held the tap's
+           bar at its right edge, dry while its water was heard, run w27's desk at 6.6 s; now the tap stands 57 degrees right of
+           the look, past a desk's 38) */
+        K.push({ t: E.tap - 0.1, e: [dr[0] + 0.05, dr[1], dr[2]], a: [kn.x - 0.12, 0.95, LIV.z0 + 0.3], fp: 60, fd: 52, n: 'C:pills', stop: true });
         /* (THE TAP IS HEARD, not shown (R17, "skip the unnecessary ones"; the coordinator, 30 Nov: its water a grey tube and
            its tap two bars, h20's phone at 6.9 s): he stays at his drawer, the strip of pills floating before him as the water
-           runs off the picture's right, and it goes down as he takes them (f2Float); the sink's water stream stands 44 degrees
+           runs off the picture's right, and it goes down as he takes them (f2Float); the sink's water stream stands 64 degrees
            right of the look, past a desk's 38. A look down at his oven's clock instead, tried in run w25, showed its digits
            half under the counter's lip and the turn there passed over dark cupboard fronts) */
-        K.push({ t: E.sofa0, e: [dr[0] + 0.05, dr[1] - 0.01, dr[2] - 0.02], a: [kn.x + 0.12, 0.94, LIV.z0 + 0.3], fp: 58, fd: 50, n: 'C:pills2', stop: true });
+        K.push({ t: E.sofa0, e: [dr[0] + 0.05, dr[1] - 0.01, dr[2] - 0.02], a: [kn.x - 0.1, 0.94, LIV.z0 + 0.3], fp: 58, fd: 50, n: 'C:pills2', stop: true });
         /* (at his sofa 0.4 s sooner, so he sits over 0.9 s and lies back over 0.9: in 0.7 s and then 0.7 the eye fell at 1.5 m a
            second, measured as a move) */
         /* (from his drawer, clear of his teacher's chair by 0.37 m (from the tap, straight, his way crossed the chair's back
@@ -1554,7 +1557,8 @@
            106.5 s; framed whole his palms showed under the bag, b23's phone at 104.3 s). Measured before it was built: the
            bag's top 14.8 degrees under his eye, his palms 27 and more, the picture's foot at 21.3 on a phone and 18.9 on a
            desk; then a slow push in to his face as he speaks (no cut: the same eye and the same man, a cut there would jolt) */
-        { t: u(D.door), e: dE, a: [F2DW.phoDoor.x, 1.50, F2DW.phoDoor.z + 0.12], fp: 42, fd: 36, n: 'dawn:door', cut: true },
+        /* (aimed at 1.53 m: at 1.50 a desk's picture held a sliver of his right wrist at its foot, run w27's desk at 104.3) */
+        { t: u(D.door), e: dE, a: [F2DW.phoDoor.x, 1.53, F2DW.phoDoor.z + 0.12], fp: 42, fd: 36, n: 'dawn:door', cut: true },
         /* (R17, a TURN: his chest and face as he speaks, his talking hands under the picture: drawn whole at the door they
            gestured over his bag, which went through his forearm, clipscan 1,092 crossings) */
         { t: u(D.door) + 1.1, e: dE, a: [phoFace[0], 1.55, phoFace[2]], fp: 36, fd: 30, n: 'dawn:pho' },
