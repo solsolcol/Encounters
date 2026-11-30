@@ -96,8 +96,11 @@
        own heights, its fingers along the thigh turned `yaw` in toward the knees' middle, the elbow out to its side (`pole`);
        c_play.js handsFlat straightens the fingers and closes them, and shares the forearm's turn (rollSplit). Drawn in
        `only`'s takes: her rest; his rest and his seated talk. The clasps above are kept for the record and laid nowhere */
-    const GRACE_FLAT = { flat: true, sep: true, at: 0.5, lift: 0, L: { dx: 0, dz: 0, yaw: -0.15, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.15, pole: [-1, -0.5, -0.6] } };
-    const MARCUS_FLAT = { flat: true, sep: true, at: 0.5, lift: 0, L: { dx: 0, dz: 0, yaw: -0.15, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.15, pole: [-1, -0.5, -0.6] } };
+    /* (R20, the lab's search, 30 Nov: 12 lays a body by handRead. At yaw 0.15 the wrists stood 28 to 49 degrees toward the little
+       finger and the hands sank 1 to 5 cm; turned in 0.65 and lifted 0.03 her wrists stand 9 and 2 sideways, nothing sunk) */
+    const GRACE_FLAT = { flat: true, sep: true, at: 0.5, lift: 0.03, L: { dx: 0, dz: 0, yaw: -0.65, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.65, pole: [-1, -0.5, -0.6] } };
+    /* (his, the same search: his left wants turning in further than his right, whose hand sank 6 to 8 cm turned 0.9) */
+    const MARCUS_FLAT = { flat: true, sep: true, at: 0.5, lift: 0.02, L: { dx: 0, dz: 0, yaw: -0.8, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.65, pole: [-1, -0.5, -0.6] } };
     /* (two hands clasped loosely in a seated lap, `C` as GRACE_CROSS: laid by crossHands on the lap's heights, the right on
        the left, each turned `tilt` on its edge, drawn only in the take `only`) */
     function claspHands(P, C, only) {
