@@ -931,12 +931,21 @@
       _thQ.setFromAxisAngle(axis, ang); const wq = _thP.clone().multiply(b.quaternion); wq.premultiply(_thQ);
       b.quaternion.copy(_thP.invert().multiply(wq)); b.updateWorldMatrix(false, true); }
     /* (the fingers of one body curled by `curl` toward each palm, the palm's facing from `nOf(side)` (world), weight w) */
-    function curlHands(P, w, curl, nOf) {
+    function curlHands(P, w, curl, nOf, gather = 0) {
       const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
       const list = P.curlList || (P.curlList = (() => { const L = []; for (const sd of ['Left', 'Right']) for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (let k = 1; k <= 3; k++) { const b = bone(sd + 'Hand' + f + k); if (b) L.push([b, sd, k]); } return L; })());
       for (const [b] of list) overBase(b);
       if (!(w > 0.01)) return;
       P.group.updateWorldMatrix(true, true); const NS = { Left: nOf('Left'), Right: nOf('Right') };
+      /* (`gather`: each finger's knuckle turned that share of the way toward the middle finger's line across the palm, the
+         fingers' spread closed: jointscan, 30 Nov, read Marcus's clasped fingers 14 to 18 degrees apart) */
+      if (gather > 0) for (const sd of ['Left', 'Right']) { const n = NS[sd]; if (!n) continue;
+        const mid = P.bone[sd + 'HandMiddle1'] || P.bone['mixamorig:' + sd + 'HandMiddle1'], mc = mid && mid.children.find(c => c.isBone); if (!mc) continue;
+        const dm = mc.getWorldPosition(new THREE.Vector3()).sub(mid.getWorldPosition(new THREE.Vector3())); dm.addScaledVector(n, -dm.dot(n)).normalize();
+        for (const [b, s2, k] of list) { if (s2 !== sd || k !== 1 || b === mid) continue; const ch = b.children.find(c => c.isBone); if (!ch) continue;
+          const d = ch.getWorldPosition(new THREE.Vector3()).sub(b.getWorldPosition(new THREE.Vector3())); d.addScaledVector(n, -d.dot(n)).normalize();
+          const ang = Math.atan2(new THREE.Vector3().crossVectors(d, dm).dot(n), d.dot(dm)); if (Math.abs(ang) < 1e-3) continue;
+          turnWorld(b, n, ang * gather * w); const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; } }
       for (const [b, sd, k] of list) { const n = NS[sd]; if (!n) continue;
         const ch = b.children.find(c => c.isBone); if (!ch) continue;
         b.getWorldPosition(_thA); ch.getWorldPosition(_thB); _thD.subVectors(_thB, _thA).normalize();
@@ -977,7 +986,7 @@
         const MRH = M.restHands && M.restHands.R, mw = MRH && MRH.R && MRH.L ? Math.min(1, M.w.Chair_Sit_Idle_M || 0) : 0;
         rollSplit(M, mw); M.group.getWorldQuaternion(_thP); const mq = _thP.clone();
         /* (one curl a frame: seated, about his laid palms; standing, about his own) */
-        if (mw > 0.01) curlHands(M, mw, CURL, (sd) => { const r = MRH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(mq).normalize() : null; });
+        if (mw > 0.01) curlHands(M, mw, CURL, (sd) => { const r = MRH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(mq).normalize() : null; }, 0.6);
         else curlHands(M, Math.min(1, M.w.Idle_3 || 0), CURL_STAND, (sd) => palmOf(M, sd)); }
       const P = cast.grace; if (!P || !P.ready) return;
       const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;

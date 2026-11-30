@@ -86,7 +86,7 @@
        forearm with no twist bone carries; held on their edges, the palms toward each other as in a real woman's clasped hands
        (the photographs), searched over 324 lays by jointscan's own measures (armRead, with its forearm's turn from thumb-up):
        forearms turned 24 and 45 from thumb-up, rolls 30 and 32 shared, wrists within 12 sideways and 6 bent) */
-    const GRACE_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.8 }, R: { dx: 0, dz: -0.005, yaw: 0.72, pole: [-1, -0.6, -0.4], tilt: 1.5 }, over: 0.03 };
+    const GRACE_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.8 }, R: { dx: 0, dz: -0.005, yaw: 0.66, pole: [-1, -0.6, -0.4], tilt: 1.5 }, over: 0.03 };
     /* (Marcus's, searched the same way on his own body (the coordinator's check, 30 Nov): forearms turned 45 and 30 from thumb-up,
        rolls 35 and 41 shared, wrists within 13 sideways and 26 bent) */
     const MARCUS_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.5 }, R: { dx: 0, dz: -0.005, yaw: 0.72, pole: [-1, -0.6, -0.4], tilt: 1.2 }, over: 0.03 };
