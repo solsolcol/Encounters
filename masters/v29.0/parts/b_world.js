@@ -910,7 +910,8 @@
       things.herLamp = place('herLamp', 'w51lamp', 0.18, 1.39, 0, 0, { parent: things.shelf });
       place('phoCushion', 'w51cushion', HER.pho.x, 0, HER.pho.z, 0);
       place('hisCushion', 'w51cushion', HER.him.x, 0, HER.him.z - 0.05, 0.2);
-      place('cushionA', 'w51cushion', -0.7, 0, 2.3, 0.4); place('cushionB', 'w51cushion', -0.55, 0.119, 2.42, 0.9);
+      /* (cushion B on A, not over its edge: photographed 30 Nov, laid 15 cm aside it stood out flat over the floor) */
+      place('cushionA', 'w51cushion', -0.7, 0, 2.3, 0.4); place('cushionB', 'w51cushion', -0.66, 0.119, 2.35, 0.9);
       place('plant', 'w51fig', HER.plant.x, 0, HER.plant.z, 0.6, { solid: [0.6, 0.6, 1.5] });
       place('ceilFan', 'w5ceilfan', HER.fan.x, FRONT.ceil - 0.52, HER.fan.z, 0);
       place('bag', 'w51bag', HER.bag.x, HER.bag.y, HER.bag.z, -0.25);

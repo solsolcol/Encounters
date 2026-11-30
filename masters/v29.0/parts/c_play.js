@@ -981,12 +981,15 @@
     /* (Marcus standing behind her sofa in the breaking: the library's standing take holds his fingers straight and spread, a
        rake (jointscan, 30 Nov: 11 to 20 degrees between fingers, curl 15 to 20); a hand hanging at rest is curled a little) */
     const CURL_STAND = [0.25, 0.45, 0.2];
+    /* (Marcus's clasped hands curled further than hers, his fingers folded round the other hand rather than laid across it:
+       the coordinator's read, 30 Nov, of his first clasp: "the fingers cross in an X rather than interlacing") */
+    const CURL_M = [0.55, 0.85, 0.45];
     function thumbTick() {
       const M = cast.marcus; if (M && M.ready) {
         const MRH = M.restHands && M.restHands.R, mw = MRH && MRH.R && MRH.L ? Math.min(1, M.w.Chair_Sit_Idle_M || 0) : 0;
         rollSplit(M, mw); M.group.getWorldQuaternion(_thP); const mq = _thP.clone();
         /* (one curl a frame: seated, about his laid palms; standing, about his own) */
-        if (mw > 0.01) curlHands(M, mw, CURL, (sd) => { const r = MRH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(mq).normalize() : null; }, 0.6);
+        if (mw > 0.01) curlHands(M, mw, CURL_M, (sd) => { const r = MRH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(mq).normalize() : null; }, 0.6);
         else curlHands(M, Math.min(1, M.w.Idle_3 || 0), CURL_STAND, (sd) => palmOf(M, sd)); }
       const P = cast.grace; if (!P || !P.ready) return;
       const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;
@@ -1044,14 +1047,15 @@
         const dir = new THREE.Vector3(F.p0.x - wick.x, 0, F.p0.z - wick.z).normalize();
         /* (stood just aside of the wick on its own side, its top a little under the wick and leaning in, so its flame is at the
            wick: photographed 30 Nov, its top set over the wick stood it like a cap on the candle) */
-        const stand = wick.clone().addScaledVector(dir, 0.03); stand.y = wick.y - 0.015 - F.h - F.base;
+        /* (5.5 cm out, clear of the candle's 3 cm radius: photographed against its side at 3) */
+        const stand = wick.clone().addScaledVector(dir, 0.055); stand.y = wick.y - 0.02 - F.h - F.base;
         let pos, lean = 0;
         if (t < LITFLY.at) { pos = arc(F.p0, stand, t / LITFLY.at, 0.1); lean = smo(c01(t / LITFLY.at)); }
         else if (t < LITFLY.off) { pos = stand; lean = 1; }
         else if (t < LITFLY.home) { pos = arc(stand, F.p0, (t - LITFLY.off) / (LITFLY.home - LITFLY.off), 0.08); lean = 1 - smo(c01((t - LITFLY.off) / (LITFLY.home - LITFLY.off))); }
         else { flLand(); return; }
         g.position.copy(pos);
-        _flX.set(dir.z, 0, -dir.x); _flQ.setFromAxisAngle(_flX, -0.35 * lean);
+        _flX.set(dir.z, 0, -dir.x); _flQ.setFromAxisAngle(_flX, -0.5 * lean);
         g.quaternion.copy(F.q0).premultiply(_flQ); g.updateMatrixWorld(true);
         /* (its flame: a small light at its top from the click until it goes back) */
         /* (a small bright core in a warm glow, as the candles' own flames: photographed 30 Nov, one faint glow read as nothing) */
@@ -1060,7 +1064,10 @@
           core.renderOrder = 5; glow.renderOrder = 4; FL.flame.add(glow, core); world.add(FL.flame); }
         const on = t > LITFLY.at - 0.15 && t < LITFLY.off;
         FL.flame.visible = on;
-        if (on) { _flB.set(0, F.base + F.h + 0.012, 0).applyQuaternion(g.quaternion).add(g.position); FL.flame.position.copy(_flB); }
+        /* (its flame leans out from its top to the wick while it is held there: a lighter's flame is lit beside the wick and
+           tipped to it) */
+        if (on) { _flB.set(0, F.base + F.h + 0.012, 0).applyQuaternion(g.quaternion).add(g.position);
+          _flA.copy(wick); _flA.y += 0.008; FL.flame.position.lerpVectors(_flB, _flA, 0.65 * lean); }
       }
     }
     /* every frame, the films' too: the flights, and the two carried things (never drawn under a film) */

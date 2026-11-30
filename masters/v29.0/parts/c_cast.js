@@ -97,8 +97,10 @@
       const top = lapTop(P);                                     // (it lays the body as it sits first: the knees are read where they lie)
       P.group.updateWorldMatrix(true, true); const hl = loc('LeftUpLeg'), hr = loc('RightUpLeg'), kl = loc('LeftLeg'); if (!hl || !hr || !kl) return;
       const mx = (hl.x + hr.x) / 2, at = hl.z + C.at * (kl.z - hl.z);
-      const L = { x: mx + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: mx + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
-      R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
+      /* (`sep`: each hand on its own thigh, on its edge, nothing passing between the other's fingers: `dx` out from that thigh's
+         hip joint, no hand over the other) */
+      const L = { x: (C.sep ? hl.x : mx) + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: (C.sep ? hr.x : mx) + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
+      if (C.sep) { L.lift = C.lift || 0; R.lift = C.lift || 0; } else R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
       P.clasped = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = only;
       if (P.restHands) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd], tl = C[sd].tilt; if (!r || !tl) continue;
         const n0 = r.n.clone(); r.n.applyAxisAngle(r.f, tl).normalize(); r.W.addScaledVector(n0, 0.02).addScaledVector(r.n, -0.02); }
