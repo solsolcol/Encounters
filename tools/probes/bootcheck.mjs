@@ -19,10 +19,11 @@ await p.evaluate(() => document.getElementById('startBtn').click());
 await p.waitForFunction(() => { try { const s = window.__enc.getState(); return s === 'cine' || s === 'play'; } catch { return false; } }, null, { timeout: 900000 });
 const st1 = await p.evaluate(() => window.__enc.getState());
 console.log('after Start:', st1, 'at', ((Date.now() - t0) / 1000).toFixed(0), 's');
-if (st1 === 'cine') { await p.waitForTimeout(9000); await p.screenshot({ path: OUT + '/film.png' }); }
+if (st1 === 'cine') { await p.waitForTimeout(9000); await p.screenshot({ path: OUT + '/film.png', timeout: 240000 }); }
 await toPlay(p, 900000);
 await p.waitForTimeout(4000);
-await p.screenshot({ path: OUT + '/play.png' });
+console.log('in play at', ((Date.now() - t0) / 1000).toFixed(0), 's; errors so far', errs.length); for (const e of errs.slice(0, 12)) console.log(' ', e);
+await p.screenshot({ path: OUT + '/play.png', timeout: 240000 });   // (30 Nov: a loaded box drew the frame past the default 30 s)
 console.log("state", await p.evaluate(() => window.__enc.getState()), 'total', ((Date.now() - t0) / 1000).toFixed(0), 's');
 console.log('errors', errs.length); for (const e of errs.slice(0, 12)) console.log(' ', e);
 await b.close();
