@@ -592,6 +592,29 @@
           wristFlex: +(Math.atan2(f.dot(ne), f.dot(e)) * D).toFixed(1), wristDev: +(Math.atan2(f.dot(re), f.dot(e)) * D).toFixed(1) }; }
       return out;
     }
+    /* (R20's pass, by numbers: each hand's fingers' joints (the angle each bone turns from the one before it, the knuckle
+       from the wrist-to-knuckle line), the angle between neighbouring fingers' first bones in the palm's plane, the thumb's
+       tip over or under the palm's plane (+ toward what the palm lies on: tucked), the palm's facing from straight down, and
+       armRead's and handSink's measures) */
+    function handRead(who) {
+      const P = cast[who]; if (!P || !P.ready) return null;
+      P.group.updateWorldMatrix(true, true);
+      const D = 180 / Math.PI, bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null, W = (b) => b.getWorldPosition(new THREE.Vector3());
+      const ang = (a, b) => +(Math.acos(Math.max(-1, Math.min(1, a.dot(b)))) * D).toFixed(1);
+      const arm = armRead(who), sink = handSink(who), out = {};
+      for (const sd of ['Left', 'Right']) { const hd = bone(sd + 'Hand'), n = palmOf(P, sd); if (!hd || !n) continue;
+        const wr = W(hd), R = { fingers: {}, gaps: [], palmFromDown: ang(n, new THREE.Vector3(0, -1, 0)) }, first = {};
+        for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) { const ch = []; for (let k = 1; k <= 4; k++) { const b = bone(sd + 'Hand' + f + k); if (b) ch.push(b); } if (!ch.length) continue;
+          const pts = [wr].concat(ch.map(W)); const last = ch[ch.length - 1].children.find(q => q.isBone); if (last && ch.length < 4) pts.push(W(last));
+          const seg = []; for (let i = 1; i < pts.length; i++) seg.push(pts[i].clone().sub(pts[i - 1]).normalize());
+          const bends = []; for (let i = 1; i < seg.length; i++) bends.push(ang(seg[i - 1], seg[i]));
+          R.fingers[f] = bends; if (seg[1]) first[f] = seg[1].clone().addScaledVector(n, -seg[1].dot(n)).normalize(); }
+        const fo = ['Index', 'Middle', 'Ring', 'Pinky'].filter(f => first[f]); for (let i = 1; i < fo.length; i++) R.gaps.push(ang(first[fo[i - 1]], first[fo[i]]));
+        const t3 = bone(sd + 'HandThumb3'), tt = t3 ? (t3.children.find(q => q.isBone) || t3) : null;
+        if (tt) { const v = W(tt).sub(wr); R.thumbUnderPalm = +(v.dot(n) * 100).toFixed(1); }
+        out[sd[0]] = R; }
+      return { hands: out, arm, sink };
+    }
     /* (each hand's fingers against the body under them: every point of the finger skin (weighted to a finger bone) set
        against the lap's height under it (lapTop: the body without its arms); `sink` the deepest under that surface, `n` how
        many points more than 3 mm under it: a fingertip sunk into a thigh) */
@@ -914,15 +937,9 @@
     function flLand() { const F = FL.fly; if (!F) return; F.g.position.copy(F.p0); F.g.quaternion.copy(F.q0); F.g.updateMatrixWorld(true); FL.fly = null;
       if (FL.flame) FL.flame.visible = false; if (FL.stream) FL.stream.visible = false; }
     function flReset() { flLand(); FL.bowlK = 0; FL.phoneK = 0; FL.freeze = false; }
-    /* HER THUMB (R16's second round, the coordinator's pick, 30 Nov: "her hands at rest on her thighs, one thumb slowly rubbing
-       the back of the other hand", so "Her hands never stopped" stays true of what is drawn). Her right hand lies on the back
-       of her left (c_cast.js GRACE_CROSS); its thumb is swung slowly across the left hand's back, about the right palm's own
-       facing, THUMB.amp each way at THUMB.hz, drawn only while she sits in her rest (gsofa's weight). Laid after the mixer, and
-       taken off before it runs again by keeping the take's own turn (v11.5: a bone the mixer does not rewrite is not stacked) */
-    /* (each finger curled a little toward its palm, as a hand at rest is: CURL radians at the knuckle, the middle joint and
-       the end joint, about the line across the finger as it now lies (its own direction crossed with the palm's facing), so
-       no rig axis is assumed. And the right thumb swung across the left hand's back. Each bone is laid after the mixer and
-       its turn kept apart (OVER), so a bone the take does not move is never turned twice) */
+    /* (R16's second round laid her right hand on the back of her left, its thumb swung across it, and Marcus's hands clasped;
+       R20, 30 Nov, took both away: the hands lie flat on the thighs, still (handsFlat, below). THUMB, CURL and curlHands are
+       kept: Marcus's hands when he stands are curled a little by curlHands, CURL_STAND) */
     const THUMB = { amp: 0.2, hz: 0.45, ph: 0 }, CURL = [0.3, 0.5, 0.25];
     const OVER = new Map(), _thQ = new THREE.Quaternion(), _thP = new THREE.Quaternion(), _thN = new THREE.Vector3(), _thD = new THREE.Vector3(), _thA = new THREE.Vector3(), _thB = new THREE.Vector3();
     function overBase(b) { let o = OVER.get(b); if (!o) OVER.set(b, o = { base: new THREE.Quaternion(), wrote: new THREE.Quaternion(), on: false });
@@ -973,6 +990,97 @@
         fa.updateWorldMatrix(false, true);
         of.wrote.copy(fa.quaternion); of.on = true; oh.wrote.copy(hd.quaternion); oh.on = true; }
     }
+    /* R20: A FOREARM THAT TURNS ALONG ITS LENGTH (the coordinator's approval, 30 Nov: "the forearm's skin weighted along its
+       length, so the turn spreads like a real forearm's; in memory only, for these two bodies only; no file changed"). A hand
+       laid palm down on these rigs (their bind holds the palms FORWARD) needs its forearm turned 160 to 200 degrees
+       (measured: armRead, 30 Nov), and a rig with no twist bone carries that at the elbow and the wrist alone, where
+       jointscan allows 70 and 50: the skin wrung. So each forearm is given TWIST_K bones of its own, children of the forearm
+       at its elbow end, in memory: every point of the forearm's skin weighted to the forearm is shared between the two of
+       them nearest its place along the forearm (0 at the elbow, 1 at the wrist, read in the bind pose), so a turn laid on
+       them a share each spreads along the forearm as a real one does. Each body's skins get their own copy of the two weight
+       lists (the rest of the shape is shared, and the parsed file's own is never touched), and their own copy of the
+       skeleton's lists. With the twist bones at rest they stand exactly on the forearm (their matrices are the forearm's,
+       bit for bit: stage.dbg.twistProof), so a frame with no turn on them draws the old rig */
+    const TWIST_K = 5, TWISTED = new WeakSet(), _twV = new THREE.Vector3(), _twE = new THREE.Vector3(), _twW = new THREE.Vector3(), _twM = new THREE.Matrix4();
+    function twistEnsure(P) {
+      if (!P || !P.ready || !P.twistOn) return;
+      for (const L of P.lv) if (L) for (const q of L) if (q && q.isSkinnedMesh && q.skeleton && !TWISTED.has(q)) twistMesh(P, q);
+    }
+    function twistBones(P, fa, S0) {
+      const T = P.twist || (P.twist = {}); if (T[S0]) return T[S0];
+      const hd = fa.children.find(c => c.isBone && /Hand$/.test(c.name)); if (!hd) return null;
+      const bones = []; for (let k = 1; k <= TWIST_K; k++) { const b = new THREE.Bone(); b.name = S0 + 'ForeArmRoll' + k; fa.add(b); bones.push(b); }
+      fa.updateWorldMatrix(false, true);
+      return (T[S0] = { fa, hd, bones, ax: hd.position.clone().normalize() });
+    }
+    function twistMesh(P, q) {
+      TWISTED.add(q);
+      const sk = q.skeleton, gi = q.geometry, si = gi.attributes.skinIndex, sw = gi.attributes.skinWeight, pos = gi.attributes.position; if (!si || !sw || !pos) return;
+      const sides = [];
+      for (const S0 of ['Left', 'Right']) { const fa = sk.bones.find(b => b.name.replace(/^mixamorig:?/, '') === S0 + 'ForeArm'); if (!fa) continue;
+        const T = twistBones(P, fa, S0); if (!T) continue;
+        const faI = sk.bones.indexOf(fa), hdI = sk.bones.indexOf(T.hd); if (hdI < 0) continue;
+        if (sk.bones.indexOf(T.bones[0]) < 0) { sk.bones = sk.bones.slice(); sk.boneInverses = sk.boneInverses.slice();
+          for (const b of T.bones) { sk.bones.push(b); sk.boneInverses.push(sk.boneInverses[faI].clone()); } }
+        _twE.setFromMatrixPosition(_twM.copy(sk.boneInverses[faI]).invert()); _twW.setFromMatrixPosition(_twM.copy(sk.boneInverses[hdI]).invert());
+        sides.push({ faI, pieces: [faI].concat(T.bones.map(b => sk.bones.indexOf(b))), E: _twE.clone(), L: _twW.clone().sub(_twE) }); }
+      if (!sides.length) return;
+      /* (the skeleton's own lists, the size its bones now are) */
+      sk.boneMatrices = new Float32Array(sk.bones.length * 16);
+      if (sk.boneTexture) { sk.boneTexture.dispose(); sk.boneTexture = null; sk.computeBoneTexture(); }
+      sk.update();
+      const si2 = si.clone(), sw2 = sw.clone(), n = pos.count;
+      for (let i = 0; i < n; i++) for (const S of sides) {
+        let c = -1; for (let j = 0; j < 4; j++) if (si2.getComponent(i, j) === S.faI && sw2.getComponent(i, j) > 0) { c = j; break; } if (c < 0) continue;
+        const w = sw2.getComponent(i, c);
+        _twV.fromBufferAttribute(pos, i).applyMatrix4(q.bindMatrix).sub(S.E);
+        const t = Math.max(0, Math.min(1, _twV.dot(S.L) / S.L.lengthSq())), u = t * TWIST_K, k0 = Math.min(TWIST_K - 1, Math.floor(u)), f = u - k0;
+        let c2 = -1; for (let j = 0; j < 4; j++) if (j !== c && !(sw2.getComponent(i, j) > 0)) { c2 = j; break; }
+        if (c2 < 0) { si2.setComponent(i, c, S.pieces[f < 0.5 ? k0 : k0 + 1]); continue; }
+        si2.setComponent(i, c, S.pieces[k0]); sw2.setComponent(i, c, w * (1 - f));
+        si2.setComponent(i, c2, S.pieces[k0 + 1]); sw2.setComponent(i, c2, w * f); }
+      const g2 = new THREE.BufferGeometry();
+      for (const nm in gi.attributes) g2.setAttribute(nm, nm === 'skinIndex' ? si2 : nm === 'skinWeight' ? sw2 : gi.attributes[nm]);
+      g2.setIndex(gi.index); for (const gr of gi.groups) g2.addGroup(gr.start, gr.count, gr.materialIndex); g2.drawRange = Object.assign({}, gi.drawRange);
+      g2.morphAttributes = gi.morphAttributes; g2.morphTargetsRelative = gi.morphTargetsRelative; g2.name = gi.name;
+      if (gi.boundingBox) g2.boundingBox = gi.boundingBox.clone(); if (gi.boundingSphere) g2.boundingSphere = gi.boundingSphere.clone();
+      q.userData.twistFrom = gi; q.geometry = g2;
+      /* (a copy already made of this skin on the same skeleton (her reflection in the glass) wears the new weights too) */
+      scene.traverse(o => { if (o !== q && o.isSkinnedMesh && o.geometry === gi && o.skeleton === sk) o.geometry = g2; });
+    }
+    /* (the forearm's turn shared: the elbow, each twist bone and the wrist a (K+2)th each; with no twist bones, rollSplit) */
+    const _twQ = new THREE.Quaternion();
+    function twistSplit(P, w) {
+      if (!P.twist) { rollSplit(P, w); return; }
+      const sk = P.rollSk || (P.rollSk = ((P.lv[1] || []).find(q => q && q.skeleton) || {}).skeleton); if (!sk) return;
+      const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
+      const bindQ = (b) => { const i = sk.bones.indexOf(b); if (i < 0) return null; const q = new THREE.Quaternion(); new THREE.Matrix4().copy(sk.boneInverses[i]).invert().decompose(new THREE.Vector3(), q, new THREE.Vector3()); return q; };
+      const roll = (pa, ch, axis) => { const qb = bindQ(pa).invert().multiply(bindQ(ch)), qn = pa.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ch.getWorldQuaternion(new THREE.Quaternion())), d = qb.invert().multiply(qn), a = axis.clone().normalize();
+        let t = 2 * Math.atan2(d.x * a.x + d.y * a.y + d.z * a.z, d.w); if (t > Math.PI) t -= 2 * Math.PI; if (t < -Math.PI) t += 2 * Math.PI; return t; };
+      for (const S0 of ['Left', 'Right']) { const T = P.twist[S0], ar = bone(S0 + 'Arm'), m1 = bone(S0 + 'HandMiddle1'); if (!T || !ar || !m1) continue;
+        const fa = T.fa, hd = T.hd, of = overBase(fa), oh = overBase(hd);
+        for (const b of T.bones) b.quaternion.identity();
+        if (!(w > 0.01)) { fa.updateWorldMatrix(false, true); continue; }
+        fa.updateWorldMatrix(true, true);
+        const e = roll(ar, fa, hd.position), wr = roll(fa, hd, m1.position), piece = (e + wr) / (TWIST_K + 2), d = (piece - e) * w;
+        _twQ.setFromAxisAngle(T.ax, d); fa.quaternion.multiply(_twQ);
+        _twQ.setFromAxisAngle(T.ax, -d); hd.quaternion.premultiply(_twQ);
+        T.bones.forEach((b, k) => b.quaternion.setFromAxisAngle(T.ax, piece * (k + 1) * w));
+        fa.updateWorldMatrix(false, true);
+        of.wrote.copy(fa.quaternion); of.on = true; oh.wrote.copy(hd.quaternion); oh.on = true; }
+    }
+    /* (the proof, for the lab: with no turn on them the twist bones' matrices are the forearm's bit for bit; and each of a
+       body's skins drawn with its new weights against its old, every point, the most apart in metres) */
+    function twistProof(who) {
+      const P = cast[who]; if (!P || !P.twist) return null; const out = { bones: {}, skins: [] };
+      for (const S0 in P.twist) { const T = P.twist[S0]; for (const b of T.bones) b.quaternion.identity(); T.fa.updateWorldMatrix(true, true);
+        out.bones[S0] = T.bones.every(b => b.matrixWorld.elements.every((x, i) => Object.is(x, T.fa.matrixWorld.elements[i]))); }
+      const a = new THREE.Vector3(), b = new THREE.Vector3();
+      for (const L of P.lv) if (L) for (const q of L) { const g0 = q.userData.twistFrom; if (!g0) continue; q.skeleton.update(); const g1 = q.geometry; let worst = 0;
+        for (let i = 0; i < g1.attributes.position.count; i += 7) { q.geometry = g0; q.getVertexPosition(i, a); q.geometry = g1; q.getVertexPosition(i, b); worst = Math.max(worst, a.distanceTo(b)); }
+        out.skins.push({ name: q.name, pts: Math.ceil(g1.attributes.position.count / 7), worst }); }
+      return out;
+    }
     /* (a hand's palm facing read from its own bones, as jointscan reads it: the fingers' line crossed with the knuckles') */
     function palmOf(P, sd) { const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null, hd = bone(sd + 'Hand'), m1 = bone(sd + 'HandMiddle1'), i1 = bone(sd + 'HandIndex1'), k1 = bone(sd + 'HandPinky1');
       if (!hd || !m1 || !i1 || !k1) return null; const wr = hd.getWorldPosition(new THREE.Vector3()), f = m1.getWorldPosition(new THREE.Vector3()).sub(wr).normalize();
@@ -984,22 +1092,44 @@
     /* (Marcus's clasped hands curled further than hers, his fingers folded round the other hand rather than laid across it:
        the coordinator's read, 30 Nov, of his first clasp: "the fingers cross in an X rather than interlacing") */
     const CURL_M = [0.55, 0.85, 0.45];
-    function thumbTick() {
-      const M = cast.marcus; if (M && M.ready) {
-        const MRH = M.restHands && M.restHands.R, mw = MRH && MRH.R && MRH.L ? Math.min(1, M.w.Chair_Sit_Idle_M || 0) : 0;
-        rollSplit(M, mw); M.group.getWorldQuaternion(_thP); const mq = _thP.clone();
-        /* (one curl a frame: seated, about his laid palms; standing, about his own) */
-        if (mw > 0.01) curlHands(M, mw, CURL_M, (sd) => { const r = MRH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(mq).normalize() : null; }, 0.6);
-        else curlHands(M, Math.min(1, M.w.Idle_3 || 0), CURL_STAND, (sd) => palmOf(M, sd)); }
-      const P = cast.grace; if (!P || !P.ready) return;
-      const RH = P.restHands && P.restHands.R, w = RH && RH.R && RH.L ? Math.min(1, P.w.gsofa || 0) * (1 - (P.riseK || 0)) : 0;
-      const th = P.bone.RightHandThumb1 || P.bone['mixamorig:RightHandThumb1'] || null; if (th) overBase(th);
-      P.group.getWorldQuaternion(_thP); const gq = _thP.clone();
-      rollSplit(P, w);
-      curlHands(P, w, CURL, (sd) => { const r = RH && RH[sd === 'Left' ? 'L' : 'R']; return r ? r.n.clone().applyQuaternion(gq).normalize() : null; });
+    /* R20 (Chad, 30 Nov: "Why dont the hands just sit flat on the thighs"): THE HANDS FLAT. Every bone of every finger turned
+       to run along the middle finger's own line from the wrist, laid into the palm's plane (palmOf): the fingers straight
+       (each joint unbent onto the bone before it), together (parallel, so no gap opens between them) and flat on what the
+       palm lies on; the thumb at the body's own bind (the A pose it was made in: alongside the hand, open, never under it).
+       By w, after the mixer, each bone's take kept apart (OVER); w 0 only takes the last frame's turns back */
+    const _hfA = new THREE.Vector3(), _hfB = new THREE.Vector3(), _hfT = new THREE.Vector3(), _hfX = new THREE.Vector3();
+    function handsFlat(P, w) {
+      const bone = (n) => P.bone[n] || P.bone['mixamorig:' + n] || null;
+      const L = P.flatList || (P.flatList = ['Left', 'Right'].map(sd => {
+        const fs = []; for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) { const ch = []; for (let k = 1; k <= 4; k++) { const b = bone(sd + 'Hand' + f + k); if (b) ch.push(b); } if (ch.length) fs.push({ f, ch }); }
+        const th = []; for (let k = 1; k <= 3; k++) { const b = bone(sd + 'HandThumb' + k); if (b) th.push(b); }
+        return { sd, hand: bone(sd + 'Hand'), m1: bone(sd + 'HandMiddle1'), fs, th }; }));
+      for (const H of L) { for (const F of H.fs) for (const b of F.ch) overBase(b); for (const b of H.th) overBase(b); }
       if (!(w > 0.01)) return;
-      if (th && RH.R) { const a = THUMB.amp * w * Math.sin(2 * Math.PI * THUMB.hz * wallClock.t + THUMB.ph);
-        _thN.copy(RH.R.n).applyQuaternion(gq).normalize(); turnWorld(th, _thN, a); const o = OVER.get(th); o.wrote.copy(th.quaternion); o.on = true; }
+      for (const H of L) { if (!H.hand || !H.m1) continue;
+        for (const b of H.th) { const qb = bindLocal(P, b); if (qb) b.quaternion.slerp(qb, w); }
+        H.hand.updateWorldMatrix(true, true);
+        const n = palmOf(P, H.sd); if (!n) continue;
+        /* (the line the fingers run along: the wrist to the middle finger's knuckle, in the palm's plane) */
+        H.hand.getWorldPosition(_hfA); H.m1.getWorldPosition(_hfT).sub(_hfA); _hfT.addScaledVector(n, -_hfT.dot(n)).normalize();
+        for (const F of H.fs) for (let k = 0; k < F.ch.length; k++) { const b = F.ch[k], c = F.ch[k + 1] || b.children.find(q => q.isBone); if (!c) continue;
+          b.getWorldPosition(_hfA); c.getWorldPosition(_hfB); _hfB.sub(_hfA).normalize();
+          _hfX.crossVectors(_hfB, _hfT); const sn = _hfX.length(); if (sn < 1e-5) continue; _hfX.divideScalar(sn);
+          turnWorld(b, _hfX, Math.atan2(sn, _hfB.dot(_hfT)) * w); }
+        for (const F of H.fs) for (const b of F.ch) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; }
+        for (const b of H.th) { const o = OVER.get(b); o.wrote.copy(b.quaternion); o.on = true; } }
+    }
+    /* (how much of a body's flat hands is drawn: the share of the takes its hands are laid in, less its rise) */
+    function flatW(P) { const re = P.handsOnly, RH = P.restHands && P.restHands.R; if (!P.handsFlat || !re || !RH || !RH.L || !RH.R) return 0;
+      let s = 0; for (const k in P.w) if (re.test(k)) s += P.w[k]; return Math.min(1, s) * (1 - (P.riseK || 0)); }
+    /* (R20, the coordinator, 30 Nov: standing, Marcus's fingers are the take's own, no curl; and under a film nothing is laid:
+       the films own their poses. A frame under a film only takes back what this laid itself (OVER: a bone a film or the
+       mixer has turned since is left as it is)) */
+    function thumbTick(st) {
+      const cine = st === 'cine';
+      for (const P of [cast.marcus, cast.grace]) { if (!P || !P.ready) continue;
+        twistEnsure(P); const w = cine ? 0 : flatW(P);
+        twistSplit(P, w); handsFlat(P, w); }
     }
     /* (the lab's: a flight stopped at its moment t, to be photographed; null lets it go) */
     function flAt(name, t) { if (name == null) { FL.freeze = false; flLand(); return null; }
@@ -1480,7 +1610,7 @@
     }
     function fxTick(wdt, st) {
       const t = wallClock.t;
-      waterTick(wdt); jugTick(); flTick(wdt, st); thumbTick(); sofaRest(); altarRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
+      waterTick(wdt); jugTick(); flTick(wdt, st); thumbTick(st); sofaRest(); altarRest(); lineTick(t); graceReflTick(wdt); footTick(wdt, t); shakeTick(wdt, t); RATANA.tick(); bedsTick(wdt, st);
       /* (an ending begins from the decision: once, on its first frame, the play's hold on the sound, the heart and the lens is
          given back, so an ending's film starts clean and lays its own pressure: PLAY.md 2. Never again after, so a film's
          own settings are never overwritten) */

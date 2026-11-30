@@ -90,6 +90,14 @@
     /* (Marcus's, searched the same way on his own body (the coordinator's check, 30 Nov): forearms turned 45 and 30 from thumb-up,
        rolls 35 and 41 shared, wrists within 13 sideways and 26 bent) */
     const MARCUS_CROSS = { at: 0.35, L: { dx: 0.03, dz: 0.015, yaw: -0.8, pole: [1, -0.6, -0.4], tilt: -1.5 }, R: { dx: 0, dz: -0.005, yaw: 0.72, pole: [-1, -0.6, -0.4], tilt: 1.2 }, over: 0.03 };
+    /* R20 (Chad, 30 Nov, of build 5's clasps: "The fingers look absolutely ridiculous and you passed it? ... Why dont the hands
+       just sit flat on the thighs"): BOTH HANDS FLAT ON THEIR THIGHS, palms down, fingers straight and together, the thumb
+       alongside; no clasp, no curl, no thumb moving. `C.flat` lays each hand on its own thigh (`sep`), palm down on the lap's
+       own heights, its fingers along the thigh turned `yaw` in toward the knees' middle, the elbow out to its side (`pole`);
+       c_play.js handsFlat straightens the fingers and closes them, and shares the forearm's turn (rollSplit). Drawn in
+       `only`'s takes: her rest; his rest and his seated talk. The clasps above are kept for the record and laid nowhere */
+    const GRACE_FLAT = { flat: true, sep: true, at: 0.5, lift: 0, L: { dx: 0, dz: 0, yaw: -0.15, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.15, pole: [-1, -0.5, -0.6] } };
+    const MARCUS_FLAT = { flat: true, sep: true, at: 0.5, lift: 0, L: { dx: 0, dz: 0, yaw: -0.15, pole: [1, -0.5, -0.6] }, R: { dx: 0, dz: 0, yaw: 0.15, pole: [-1, -0.5, -0.6] } };
     /* (two hands clasped loosely in a seated lap, `C` as GRACE_CROSS: laid by crossHands on the lap's heights, the right on
        the left, each turned `tilt` on its edge, drawn only in the take `only`) */
     function claspHands(P, C, only) {
@@ -102,11 +110,12 @@
       const L = { x: (C.sep ? hl.x : mx) + C.L.dx, z: at + C.L.dz, yaw: C.L.yaw, pole: C.L.pole }, R = { x: (C.sep ? hr.x : mx) + C.R.dx, z: at + C.R.dz, yaw: C.R.yaw, pole: C.R.pole };
       if (C.sep) { L.lift = C.lift || 0; R.lift = C.lift || 0; } else R.lift = top(L.x, L.z) + C.over - top(R.x, R.z);
       P.clasped = crossHands(P, { L, R }, top); if (P.restHands) P.restHands.only = only;
+      P.handsFlat = !!C.flat; P.handsOnly = only;
       if (P.restHands) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd], tl = C[sd].tilt; if (!r || !tl) continue;
         const n0 = r.n.clone(); r.n.applyAxisAngle(r.f, tl).normalize(); r.W.addScaledVector(n0, 0.02).addScaledVector(r.n, -0.02); }
       if (P.restHands && C.drop) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd]; if (r) r.W.y -= C.drop; }
     }
-    function graceRestHands(P) { claspHands(P, GRACE_CROSS, /^gsofa$/); }
+    function graceRestHands(P) { claspHands(P, GRACE_FLAT, /^gsofa$/); }
 
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
@@ -190,7 +199,7 @@
        down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about
        90, shared between the elbow and the wrist (c_play.js rollSplit). Chair_Sit_Idle_M's own hands went into his inner
        thighs, and laid flat on his thighs on their edges they stood as claws (both photographed 30 Nov); laid only in that take) */
-    whenReady(cast.marcus, (P) => claspHands(P, MARCUS_CROSS, /^Chair_Sit_Idle_M$/));
+    whenReady(cast.marcus, (P) => claspHands(P, MARCUS_FLAT, /^(Chair_Sit_Idle_M|Sitting_Answering_Questions)$/));
 
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
