@@ -1099,12 +1099,17 @@
        does: the engine draws the hands' pass only while the root holds a visible mesh. 30 Nov, photographed: hung on the
        pass's scene beside a hidden root, the bowl was never drawn) */
     const ARMS1 = new Set();
+    /* (never taken for an arm: a light, or a child holding one of the films' things shown now. 30 Nov, photographed: the
+       play's carried bowl floated every frame through this helper with the hands' SCENE as its root (c_play.js flTick runs
+       under the films too), and this loop hid the scene's lights and the whole hands' root, the films' floating bowl in it:
+       the cord's bowl was gone from the picture) */
+    function f1Carries1(c) { const P = Object.values(PROPS1); let yes = false; c.traverse(q => { if (!yes && q !== c && q.visible && P.includes(q)) yes = true; }); return yes; }
     function f1ArmsBack1(api) { for (const c of ARMS1) c.visible = true; ARMS1.clear(); if (api && api.handsRoot) api.handsRoot.visible = false; }
     function f1Float1(api, g, A, k, drop, sc) {
       const root = api && api.handsRoot; if (!g || !root || !A) return;
       if (g.parent !== root) root.add(g);
       root.visible = true; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0);
-      for (const c of root.children) if (c !== g && c.visible && !Object.values(PROPS1).includes(c)) { ARMS1.add(c); c.visible = false; }
+      for (const c of root.children) if (c !== g && c.visible && !c.isLight && !Object.values(PROPS1).includes(c) && !f1Carries1(c)) { ARMS1.add(c); c.visible = false; }
       g.visible = k > 0.001;
       g.position.set(A.at[0], A.at[1] - drop - 0.35 * (1 - smo(c01(k))), A.at[2]);
       g.rotation.set(A.tilt, 0, 0); if (sc) g.scale.setScalar(sc);
