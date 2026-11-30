@@ -1088,7 +1088,10 @@
          glass or out of it (the glass is down while he walks: above) */
       if (t < T.inn + 2.6) { f1Walk(P, t, T.inn - 0.6, OPEN1.marcusIn, 0.9, MK_REST1, HER.rattan.ry, {}); return; }
       const st = STATION.room.marcus; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
-      if (P.acts.Sitting_Answering_Questions) pose(P, 'Sitting_Answering_Questions', 0.6 + 0.4 * Math.sin(t * 0.7), false);
+      /* (build 9: seated in his rest as the play has it, Meshy's own, at its own pace; it was a slice of his seated talk, both
+         hands raised mid-gesture) */
+      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', Math.max(0, t - T.inn - 2.6), true);
+      else if (P.acts.Sitting_Answering_Questions) pose(P, 'Sitting_Answering_Questions', 0.6 + 0.4 * Math.sin(t * 0.7), false);
     }
     /* GRANDMASTER PHO, STANDING: out of the taxi first and a step ahead on the five-foot way, the cloth bag on his
        shoulder; his answer to Marcus; up the stair behind him; on the landing behind Marcus, his thank you to Grace; in. From

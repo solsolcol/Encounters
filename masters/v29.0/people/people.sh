@@ -46,9 +46,10 @@ go() { [ $all -eq 1 ] && return 0; for w in $WANT; do [ "$w" = "$1" ] && return 
 # Climb_Stairs (441), `Walking` his rig's own. BUILD 9 (30 Nov 2026, build 8's pictures): Idle_3 holds both arms out, palms
 # forward, fingers spread (Marcus behind the sofa read as about to grab her), so both stand in Meshy's plain `Idle` (library 0,
 # bought onto each rig: take-<name>-idle0.glb) and Idle_3 is skipped ("-"); Climb_Stairs (a hands-and-feet scramble, never
-# used) is skipped too. Marcus's rest is Meshy's Chair_Sit_Idle_F (library 32, take-marcus3-sitf.glb: the calm sit Grace has,
-# his hands resting in his lap; Sit_on_Chair_Arms_Crossed, library 364, bought first, crossed his forearms in an X with both
-# hands splayed open, build 9's picture, and is not merged): his
+# used) is skipped too. Marcus's rest is `Sit_Rest`, Meshy's own text-to-motion laid on his rig by Meshy (task msit in
+# src/people/jobs.json, 13 credits: "sits upright ... both hands resting flat on the tops of his thighs"): Meshy's library
+# had no sit that fits his body in this chair (Sit_on_Chair_Arms_Crossed crossed his forearms in an X, both hands splayed;
+# Chair_Sit_Idle_F, Grace's calm sit, sank his hands into his own thighs: build 9's pictures). Not merged, either. His
 # Chair_Sit_Idle_M hangs his wrists at 0.446 m over the rattan chair's 0.42 m cushion, his fingers into it (measured, build 8's
 # m_player picture), and Chair_Sit_Idle_M, no longer played, is skipped. The near body is the same 40,000 remesh laid on the new rig by riglod
 # (body-<name>-40000.glb). Each file is written BESIDE (src/people/out-*) and moved over assets/, so no hard link in dist/ or a
@@ -66,7 +67,7 @@ if [ -z "$RETARGETED" ]; then
     $SRC/take-grace1-lib.glb:gsofa,rise,Sitting_Answering_Questions,- $SRC/take-grace1-walking.glb:Walking $SRC/take-grace1-idle0.glb:Idle
   go marcus && meshy marcus $SRC/body-marcus3-40000.glb $SRC/rigged-marcus3.glb \
     $SRC/take-marcus3-lib.glb:-,Sitting_Answering_Questions,-,Stand_and_Chat,Talk_with_Hands_Open,- \
-    $SRC/take-marcus3-walking.glb:Walking $SRC/take-marcus3-idle0.glb:Idle $SRC/take-marcus3-sitf.glb:Chair_Sit_Idle_F
+    $SRC/take-marcus3-walking.glb:Walking $SRC/take-marcus3-idle0.glb:Idle $SRC/take-marcus3-msit.glb:Sit_Rest
   echo PEOPLE DONE; exit 0
 fi
 # GRACE (1.60 m; 66 joints, every finger). Her takes (RECORD.md §4): Mala's stand, walk and listening (a woman's, brought in

@@ -29,6 +29,14 @@
    "prompt": "A man standing in front of a closed door raises his right hand and knocks twice on the door with his knuckles, then lowers his hand to his side and waits, standing still.",
    "size": 16825904,
    "task": "01a21b45-80e1-7056-a6cf-76fbd90fc14c"
+  },
+  "msit": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796339777455,
+   "prompt": "A man sits upright on a chair, calm and still, both hands resting flat on the tops of his thighs, palms down, fingers straight and together. He breathes slowly and glances to the side once, a little worried. No hand gestures, no leaning forward, feet flat on the floor.",
+   "size": 16881968,
+   "task": "01a22ebe-6860-76b4-b46a-2de2cd4068f4"
   }
  },
  "grace": {
@@ -271,6 +279,12 @@
     "credits": 18,
     "size": 54516400,
     "task": "01a22e50-ac85-70a7-9524-2ed2df1b3409"
+   },
+   "msit": {
+    "credits": 3,
+    "motion": "01a22ebe-6860-76b4-b46a-2de2cd4068f4",
+    "size": 51303084,
+    "task": "01a22ebf-1d41-7779-974c-da138fc484f4"
    },
    "sitf": {
     "actions": [

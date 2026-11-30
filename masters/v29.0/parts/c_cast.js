@@ -220,11 +220,11 @@
          head damped, no hand laid) */
       /* (build 9, 30 Nov, MEASURED: Chair_Sit_Idle_M's upright stretch hangs his wrists at 0.446 m beside his thighs over this
          chair's 0.42 m cushion, so his fingers went into it (build 8's picture from the player's place), and from 1.25 to
-         8.75 s it leans him forward, his head 0.23 m down. His rest is Meshy's Chair_Sit_Idle_F (library 32), the calm sit Grace
-         has, his hands resting in his lap, in its upright stretch as hers (GSOFA_WIN); Sit_on_Chair_Arms_Crossed (library 364),
-         bought first, crossed his forearms in an X with both hands splayed open (build 9's picture from in front of him). The
-         talk is still his own take while he speaks) */
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Chair_Sit_Idle_F', centre: true, win: { Chair_Sit_Idle_F: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() },
+         8.75 s it leans him forward, his head 0.23 m down. His rest is `Sit_Rest`, Meshy's own text-to-motion laid on his rig by
+         Meshy ("sits upright ... both hands resting flat on the tops of his thighs"): the library's Sit_on_Chair_Arms_Crossed
+         crossed his forearms in an X with both hands splayed open, and Chair_Sit_Idle_F, Grace's calm sit, sank his hands into
+         his own thighs (build 9's pictures from in front of him). The talk is still his own take while he speaks) */
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
