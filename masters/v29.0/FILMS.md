@@ -70,7 +70,10 @@ from here, what is measured, and what is still open. Read with PLAY.md (the play
   shown (R17). WAS: "Pho wraps the packet in white cloth and binds it with white thread" (the cord, 32-38): there is no model of the packet wrapped in white; the insert shows his hands binding it beside the spool, the packet as it is. NEEDED from THINGS (the coordinator's): the packet wrapped in white cloth and bound with white thread (one picture, one Meshy model; or, at Chad's R13 of 27 Nov, made in code if it can be made to look as real at the insert's distance, about 0.7 m). No model is made now (no Meshy key on this machine). Until it lands the insert shows the packet's red cord whole after it has snapped (photographed at 35 s): his teacher's palms down over it hide part of it.
 - DONE 30 Nov (THINGS' w51keydish, db7c98b): his key dish stands on his dining table 0.2 m from his phone (HX + 0.30,
   0.693, -0.07; a thing of his flat from then on), and his keycard comes down into it on the keys' sound (20.45 to 20.95
-  s) and stays there (R17: no hand). WAS: the keys "in a bowl" (home, 21.0): there is no bowl for his keys by the door; the sound plays, the hand is out of the frame (a simple dish R13 would let THINGS make in code).
+  s) and stays there (R17: no hand). It lies as keys do in a small bowl, from both files' measures (7a7eddd): the keys' end
+  on the dish's floor, the tag up across the near lip and out over it, 15.4 degrees; laid flat, its tag had gone through
+  the dish's side (photographed at 21.2 s). Viewed full size on a phone (scratch m44/p/home-phone-020.60, mid-air;
+  m46/p/home-phone-021.20 and -022.00, lying in it). WAS: the keys "in a bowl" (home, 21.0): there is no bowl for his keys by the door; the sound plays, the hand is out of the frame (a simple dish R13 would let THINGS make in code).
 - His towel round his neck (home, 24-34): first person, never seen; left out.
 - Grace's long breath out and her quiet crying (the cord, 12-24) have no sound of their own (the plan's 11.4 lists none; the game has only a man's breath, u51exhale and u51breath): the stretch is held by the room's bed and M2 warming after the snap.
 - Leads for other pieces, not mine to change (listed): the crane's lit windows read cool, not the plan's "warm amber" (WORLD's light); the reflection in her glass reads as a room seen through a window more than a reflection (WORLD's `reflect`: the pane over it is faint).
@@ -187,10 +190,12 @@ The others':
   m43/hands, f2r): the old end site RightHandEnd carries 0 points in his three meshes after the fold; the console's HANDS5
   line, 1,083 points moved (Index 301, Middle 239, Pinky 205, Ring 217, Thumb 121). The films show that hand nearest at 16.0
   s (out of the taxi, about 1.5 m, at the picture's lower right edge): photographed full size on a phone with a 7 degree
-  detail from the same eye, the fingers together and a little curled, no fingertip out. OPEN, put to the coordinator:
-  chapter 5's fold moved 89 points; this file's end site has a share on 1,083 (mean 0.14, 287 over a quarter, many whose
-  main bone is a knuckle or the hand), so the rule also gives knuckle and palm shares to the fingers' last bones: harmless
-  in the takes these films play (the fingers barely bend), not in a grip.
+  detail from the same eye, the fingers together and a little curled, no fingertip out. Chapter 5's fold moved 89 points;
+  this file's end site has a share on 1,083 (mean 0.14, 287 over a quarter, many whose main bone is a knuckle or the hand),
+  so at the coordinator's call (928fbf4) each share goes to the bone its point lies along: to the hand 57, to bone 1 435,
+  bone 2 212, bone 3 379, the end site 0 (scratch m46/curl.log). No take of his bends these fingers here (every finger
+  track keeps the bind: none past 1.5 degrees), so on screen both rules are the same picture (the 7 degree detail at 16.0 s
+  again, m46/hands, viewed full size); a synthetic strong curl measures the difference (below, scratch m46/curl2.log).
 - Grandmaster Pho spreading the cloth (opening 46 to 48): KEEP, palms DOWN smoothing it (they were turned up), fingers flat
   as his seated body has them (no finger bones) (m31/open-phone-047.00).
 - His open hand held out to her (keepsake 0 to 13), the packet laid in it (12.5) and slid off his fingers onto the plate
