@@ -184,14 +184,19 @@
         if (_fcV.crossVectors(cw, tipOf('Middle').sub(at(iM))).dot(n) < 0) cw.negate();   // (+th takes the tips to the palm's side)
         for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) {
           const ids = [1, 2, 3, 4].map(k => idx(f + k)); if (ids.slice(0, 3).some(i => i < 0)) continue;
-          const d = tipOf(f).sub(at(ids[0])); d.addScaledVector(n, -d.dot(n)).normalize();
+          const d3 = tipOf(f).sub(at(ids[0])).normalize(), d = d3.clone(); d.addScaledVector(n, -d.dot(n)).normalize();
           const dmp = dm.clone().addScaledVector(n, -dm.dot(n)).normalize(), spread = Math.atan2(_fcV.crossVectors(dmp, d).dot(n), dmp.dot(d));
+          /* (its hinge: the knuckles' line square to this finger's own line, so a bend stays a bend and never leans it sideways:
+             30 Nov, measured, the one line for all bent the ring and little fingers' end joints 32 to 38 degrees sideways and
+             opened the middle and ring 38 to 51 degrees apart) */
+          const hw = cw.clone().addScaledVector(d3, -cw.dot(d3)).normalize();
+          if (_fcV.crossVectors(hw, d3).dot(n) < 0) hw.negate();
           for (let k = 0; k < 3; k++) { const i = ids[k], b = B[i], pi = B.indexOf(b.parent);
             const m = pi >= 0 ? bw(pi).invert().multiply(bw(i)) : bw(i), q0 = new THREE.Quaternion(); m.decompose(_fcW, q0, new THREE.Vector3());
             const qb = new THREE.Quaternion(); bw(i).decompose(_fcW, qb, new THREE.Vector3()); const qi = qb.clone().invert();
-            C.push({ b, q0, ax: cw.clone().applyQuaternion(qi).normalize(), nx: n.clone().applyQuaternion(qi).normalize(), add: k === 0 ? -spread : 0, w: k === 2 ? 0.7 : 1 }); } }
+            C.push({ b, q0, ax: hw.clone().applyQuaternion(qi).normalize(), nx: n.clone().applyQuaternion(qi).normalize(), add: k === 0 ? -spread : 0, w: k === 2 ? 0.7 : 1 }); } }
       }
-      const addK = 0.6 * Math.min(1, Math.max(0, th) * 2);
+      const addK = 0.6;   // (the fingers drawn together whenever a curl is laid, as a resting hand holds them)
       for (const F of C) { F.b.quaternion.copy(F.q0); if (F.add) F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.nx, F.add * addK)); F.b.quaternion.multiply(_fcQ.setFromAxisAngle(F.ax, th * F.w)); }
       return C.length;
     }
