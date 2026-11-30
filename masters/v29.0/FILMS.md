@@ -153,14 +153,20 @@ His own (first person): the engine's `bowl`, `bottle`, `reach`, `place` and `pra
 - The bowl lifted (keepsake 26 to 42) and held (cord 0 to 47.2): FLOAT, at the picture's foot, its water from above, raised
   whole as he looks down into it; S.plan.BOWL_S (pictures m30/keepsake-phone-027.00 before it rises, m31/keepsake-phone-
   028.50 and -035.25, m31/cord-phone-003.00). The coordinator's call; PLAY's breaking floats it with the same numbers.
-- The wisp at the snap ends under the bowl at the picture's foot; the faint red ring that was laid on his wrist is not drawn
-  (no wrist is drawn): the ring across the water stays.
+- THE WISP (the beat that sets up three o'clock, v21.17): it runs from the knot across the table to HIM and ends under the
+  floating bowl at the picture's foot, where his hands would hold it (0.3 of the half-width right, just above the lower bar),
+  its head held there a moment before it fades, and the ring spreads across the bowl's water as it arrives; the faint ring
+  once laid on his wrist is not drawn (no wrist is). Pictures queued: scratch m32/p/cord-phone-009.00, -009.35, -009.70 and
+  m32/d/cord-desktop-009.35 (not yet viewed when this was written).
 - The bottle taken (cord 52 on): FLOAT before him; his look drops to it and back (m31/cord-phone-053.00).
-- The keycard at his door (home 5 to 6.6): FLOAT to the reader (m31/home-phone-005.80).
+- The keycard at his door (home 5 to 6.6): FLOAT to the reader (viewed, m31/home-phone-005.80: the card and its keys go to
+  the reader; the card is seen nearly edge on).
 - The bottle set beside his altar's candle (home 11 to 13): FLOAT down to its place, where the altar's own is shown
-  (m31/home-phone-012.80).
+  (viewed, m31/home-phone-012.80: the corked bottle before the altar, the Buddha and the candle. Seen there, not mine: the
+  altar cabinet's red top and back torn with ragged black holes, and the figure sunk into it: clipscan 894).
 - His palms together at his altar (home 14 to 16): CUT, heard (the palms' sound) and not drawn (m31/home-phone-014.60).
-- His phone on its charger (home 18 to 19.5): FLOAT (m31/home-phone-019.20). Lying down: nothing in his hands, none drawn.
+- His phone on its charger (home 18 to 19.5): FLOAT (viewed, m31/home-phone-019.20: it lies on the dining table; no charger
+  or cable is seen there: WORLD's). Lying down: nothing in his hands, none drawn.
 The others':
 - Grandmaster Pho spreading the cloth (opening 46 to 48): KEEP, palms DOWN smoothing it (they were turned up), fingers flat
   as his seated body has them (no finger bones) (m31/open-phone-047.00).
@@ -172,7 +178,9 @@ The others':
   Marcus; it also no longer shows the packet's red cord whole after it snapped (m31/cord-phone-034.00).
 - The pour and the cork (cord 47.2 to 50.6): TURN, heard, his teacher's face and shoulders seen, his hands under the
   picture (a desk aimed a little away from the pour) (m31/cord-phone-048.40).
-- The bottle held out on his palm (cord 50.7 to 52): KEEP (m30/cord-phone-051.50).
+- The bottle held out on his palm (cord 50.7 to 52): TURN, his hand under the picture, the look on his face as he says "For
+  your altar" (jointscan, m31/joints.json: his wrist bent 102 degrees holding it out); the bottle floats up before the
+  student as he takes it. Pictures and joints queued on the last build: scratch m33.
 - Grace's hand to her bag (keepsake 6 to 9) and the packet held out and let go into his palm (11.6 to 12.5): KEEP, the
   handoff is the moment (her fingers 1.5 cm clear of the packet: section 4) (m30/keepsake-phone-009.00, -012.00).
 - Her hands to her face as she cries (cord 13 to 24): KEEP, each to its own side (they had crossed at the wrists)
@@ -180,5 +188,6 @@ The others':
 - Her phone turned face down (cord 26.7 to 27.2): TURN, the insert over her shoulder cut back to his eyes before her hand
   comes; she turns it in the wider shot (m31/cord-phone-026.80).
 - Marcus's hand on her shoulder (keepsake 7 to 13): KEEP (m30/keepsake-phone-009.00). His knock (opening 34.5): KEEP, a loose
-  fist (m30/open-phone-035.30). His phone in his hand under the crane: KEEP, flat in his palm, far.
+  fist (m30/open-phone-035.30); outside it his take held his right fingers bent BACKWARD 27 to 44 degrees (jointscan): a
+  gentle curl laid on them, measured again in scratch m33. His phone in his hand under the crane: KEEP, flat in his palm, far.
 
