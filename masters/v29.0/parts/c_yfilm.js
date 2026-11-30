@@ -450,8 +450,88 @@
       return P.f1legs;
     }
     /* before the body's mixer runs again: the legs as the mixer wrote them */
-    function climbBack(P) { const L = P.f1legs; if (!L || !L.on) return; for (const S0 in L.R) { const r = L.R[S0]; if (!r.save) continue;
+    function climbBack(P) { robeBack(P); const L = P.f1legs; if (!L || !L.on) return; for (const S0 in L.R) { const r = L.R[S0]; if (!r.save) continue;
       r.up.quaternion.copy(r.save[0]); r.fore.quaternion.copy(r.save[1]); r.hand.quaternion.copy(r.save[2]); if (r.gUp) r.gUp.quaternion.copy(r.save[3]); if (r.gLow) r.gLow.quaternion.copy(r.save[4]); } L.on = false; }
+    /* R26 (Chad, 30 Nov: "as pho walked up the stairs, his legs clipped out of his robes ... It is so obvious"; R27: "Where's
+       the proper cloth simulation if his legs can clip out of his robes? Cant you properly set how things interact with each
+       other?"): THE ROBE MAKES ROOM FOR HIS LEGS ON THE STAIR. Below his waist his robe hangs on twelve chains of cloth bones
+       round him (SkirtA, SkirtM, SkirtB: tools/robeskin.mjs, SKIRTB=3), and robeskin's rules baked each chain into each of
+       his takes: it follows his thighs, hangs, and is pushed out of his legs. The climb lays his legs AFTER his walk (each
+       foot on its tread, the knee lifted over the riser), and the chains still hung as the walk had laid them, so the lifted
+       knee and the leg behind came out through the cloth. So once the climb has laid the legs, every chain is pushed out of
+       them as robeskin pushes it: each of its joints (the mid ring, the knee ring, the hem) kept at least as far from each
+       leg's capsule (thigh, shin) as the walk kept it at this very moment, and never nearer than that leg's own measured
+       radius and a centimetre of cloth; its bones turned in order, root first, so their ends reach the pushed points. The
+       legs' radii are measured once from his own skin (the points skinned most to each leg's bones, the 95th percentile of
+       their distance from the bone's line, in the bind); each hem is the lowest point skinned most to its chain's lower
+       bone, carried by that bone as the GPU carries it. Turns laid after the mixer, taken back before it runs again (v11.5).
+       Measured: tools/probes/robecross.mjs counts his legs' edges through his robe's triangles at every frame */
+    const _rb = { a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3(), d: new THREE.Vector3(), m: new THREE.Matrix4(), q: new THREE.Quaternion(), q2: new THREE.Quaternion(), q3: new THREE.Quaternion() };
+    const ROBE_CLOTH = 0.012;
+    function robeChains(P) {
+      if (P.f1robe !== undefined) return P.f1robe;
+      P.f1robe = null;
+      const mesh = (P.lv[1] || []).find(q => q && q.isSkinnedMesh && q.skeleton && q.skeleton.bones.some(b => b.name === 'SkirtA00'));
+      if (!mesh) return null;
+      const sk = mesh.skeleton, bones = sk.bones, idx = (n) => bones.findIndex(b => b.name.replace(/^mixamorig:?/, '') === n);
+      const g = mesh.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight; if (!pos || !si || !sw) return null;
+      const bindPos = (bi) => new THREE.Vector3().setFromMatrixPosition(_rb.m.copy(sk.boneInverses[bi]).invert());
+      const chains = [];
+      for (let k = 0; k < 24; k++) { const kk = String(k).padStart(2, '0'), iA = idx('SkirtA' + kk), iM = idx('SkirtM' + kk), iB = idx('SkirtB' + kk); if (iA < 0 || iM < 0 || iB < 0) break;
+        chains.push({ A: bones[iA], M: bones[iM], B: bones[iB], iB, hem: null, hy: Infinity, allow: null, save: [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()] }); }
+      if (!chains.length) return null;
+      const byB = new Map(chains.map(c => [c.iB, c])), LI = {}, BP = {}, D = {};
+      for (const S0 of ['Left', 'Right']) { LI[S0] = { up: [idx(S0 + 'UpLeg'), idx(S0 + 'LegGraftUp')], low: [idx(S0 + 'Leg'), idx(S0 + 'LegGraftLow')], u: idx(S0 + 'UpLeg'), k: idx(S0 + 'Leg'), f: idx(S0 + 'Foot') };
+        if (LI[S0].u < 0 || LI[S0].k < 0 || LI[S0].f < 0) return null;
+        BP[S0] = { u: bindPos(LI[S0].u), k: bindPos(LI[S0].k), f: bindPos(LI[S0].f) }; D[S0] = { up: [], low: [] }; }
+      const segD = (p, a, b) => { const ab = _rb.c.copy(b).sub(a), t = Math.max(0, Math.min(1, _rb.d.copy(p).sub(a).dot(ab) / ab.lengthSq())); return p.distanceTo(_rb.d.copy(a).addScaledVector(ab, t)); };
+      const p = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        let best = -1, bw = 0; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; best = si.getComponent(i, j); } }
+        const c = byB.get(best);
+        if (c) { p.fromBufferAttribute(pos, i).applyMatrix4(mesh.bindMatrix); if (p.y < c.hy) { c.hy = p.y; c.hem = p.clone(); } continue; }
+        for (const S0 of ['Left', 'Right']) { const L = LI[S0];
+          if (L.up.includes(best)) { p.fromBufferAttribute(pos, i).applyMatrix4(mesh.bindMatrix); D[S0].up.push(segD(p, BP[S0].u, BP[S0].k)); }
+          else if (L.low.includes(best)) { p.fromBufferAttribute(pos, i).applyMatrix4(mesh.bindMatrix); D[S0].low.push(segD(p, BP[S0].k, BP[S0].f)); } } }
+      if (chains.some(c => !c.hem)) return null;
+      const pct = (a) => { if (!a.length) return 0.07; a.sort((x, y) => x - y); return Math.min(0.12, a[Math.floor(a.length * 0.95)]); };
+      const rad = {}; for (const S0 of ['Left', 'Right']) rad[S0] = { up: pct(D[S0].up), low: pct(D[S0].low) };
+      const legs = {}; for (const S0 of ['Left', 'Right']) legs[S0] = [bones[LI[S0].u], bones[LI[S0].k], bones[LI[S0].f]];
+      return (P.f1robe = { mesh, sk, chains, rad, legs, on: false });
+    }
+    /* a chain's hem where the GPU draws it now: carried by its lower bone (its skinning matrix), in the world */
+    function robeHem(RB, c, out) { return out.copy(c.hem).applyMatrix4(RB.sk.boneInverses[c.iB]).applyMatrix4(c.B.matrixWorld).applyMatrix4(RB.mesh.bindMatrixInverse).applyMatrix4(RB.mesh.matrixWorld); }
+    /* the legs' capsules now: [a, b, radius] for each thigh and shin */
+    function robeCaps(RB) { const out = []; for (const S0 of ['Left', 'Right']) { const [u, k, f] = RB.legs[S0].map(b => b.getWorldPosition(new THREE.Vector3())), r = RB.rad[S0];
+      out.push([u, k, r.up], [k, f, r.low]); } return out; }
+    const robeSegPt = (q, a, b, out) => { const ab = _rb.c.copy(b).sub(a), t = Math.max(0, Math.min(1, _rb.d.copy(q).sub(a).dot(ab) / ab.lengthSq())); return out.copy(a).addScaledVector(ab, t); };
+    /* each chain joint's allowance against each capsule, read in the walk as laid at this moment (before the climb lays the
+       legs): never nearer than the walk kept it, nor than the leg's radius and a centimetre of cloth */
+    function robeAllow(P, RB) { RB.mesh.updateWorldMatrix(true, false); const caps = robeCaps(RB), q = new THREE.Vector3(), cp = new THREE.Vector3();
+      for (const c of RB.chains) { const pts = [c.M.getWorldPosition(new THREE.Vector3()), c.B.getWorldPosition(new THREE.Vector3()), robeHem(RB, c, new THREE.Vector3())];
+        c.allow = pts.map(pt => caps.map(([a, b, r]) => Math.min(r + ROBE_CLOTH, pt.distanceTo(robeSegPt(pt, a, b, cp))))); } }
+    function robePush(P, RB) {
+      RB.mesh.updateWorldMatrix(true, false); const caps = robeCaps(RB), S = new THREE.Vector3(), E = new THREE.Vector3(), e = new THREE.Vector3(), q = new THREE.Vector3(), cp = new THREE.Vector3(), dv = new THREE.Vector3();
+      const axis = P.group.getWorldPosition(new THREE.Vector3());
+      for (const c of RB.chains) { if (!c.allow) continue;
+        c.save[0].copy(c.A.quaternion); c.save[1].copy(c.M.quaternion); c.save[2].copy(c.B.quaternion);
+        [c.A, c.M, c.B].forEach((bone, i) => {
+          bone.getWorldPosition(S); if (i === 0) c.M.getWorldPosition(E); else if (i === 1) c.B.getWorldPosition(E); else robeHem(RB, c, E);
+          const len = E.distanceTo(S); if (!(len > 1e-4)) return; e.copy(E); const al = c.allow[i];
+          for (let it = 0; it < 4; it++) { let moved = false;
+            for (const u of [0.5, 1]) { q.copy(S).lerp(e, u);
+              caps.forEach(([a, b], ci) => { const need = al[ci]; if (!(need > 0)) return; robeSegPt(q, a, b, cp); dv.copy(q).sub(cp); const dist = dv.length(); if (dist >= need) return;
+                if (dist < 1e-6) dv.set(q.x - axis.x, 0, q.z - axis.z).normalize(); else dv.divideScalar(dist);
+                e.addScaledVector(dv, Math.min(0.08, (need - dist) / u)); moved = true; }); }
+            e.sub(S).setLength(len).add(S); if (!moved) break; }
+          if (e.distanceToSquared(E) < 1e-10) return;
+          _rb.q.setFromUnitVectors(_rb.a.copy(E).sub(S).normalize(), _rb.b.copy(e).sub(S).normalize());
+          bone.parent.getWorldQuaternion(_rb.q2); bone.getWorldQuaternion(_rb.q3);
+          bone.quaternion.copy(_rb.q2.invert().multiply(_rb.q.multiply(_rb.q3))); bone.updateWorldMatrix(false, true);
+        }); }
+      RB.on = true;
+    }
+    function robeBack(P) { const RB = P.f1robe; if (!RB || !RB.on) return; for (const c of RB.chains) { c.A.quaternion.copy(c.save[0]); c.M.quaternion.copy(c.save[1]); c.B.quaternion.copy(c.save[2]); } RB.on = false; }
     /* the body at climb position `s` (treads climbed, a real number: 0 at the foot of the flight, 19 on the landing), facing
        up the flight (-x). Answers the height its group stands at */
     function climbPose(P, s, o = {}) {
@@ -476,6 +556,8 @@
       if (o.settle > 0.001 && o.rest) pose(P, 'Walking', wph, true, o.rest[0], Math.min(1, o.settle), o.rest[1]); else pose(P, 'Walking', wph, true);
       if (!L || !moving || s <= 0.02) return;
       P.group.updateWorldMatrix(true, true);
+      /* (R26: the robe's chains' allowances read in the walk as laid, before the legs are laid on the treads) */
+      const RB = robeChains(P); if (RB) robeAllow(P, RB);
       const n = Math.floor(ss), u = ss - n;
       for (const S0 of ['Left', 'Right']) {
         const r = L.R[S0]; r.save = r.save || [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
@@ -505,6 +587,7 @@
         if (r.gLow) { const dq = r.fore.getWorldQuaternion(new THREE.Quaternion()).multiply(foW0.invert()), w = gLowW0.premultiply(dq); r.gLow.parent.getWorldQuaternion(_cl.q2); r.gLow.quaternion.copy(_cl.q2.invert().multiply(w)); r.gLow.updateWorldMatrix(false, true); }
       }
       L.on = true;
+      if (RB) robePush(P, RB);                      // (R26: the robe pushed out of the legs as laid)
     }
     /* THE STAIR'S STAGING (27 Nov, photographed: his teacher's back filled the whole phone picture a metre before the lens,
        and on a straight narrow flight every head the same height over its tread stands on the line of the stair, so the man

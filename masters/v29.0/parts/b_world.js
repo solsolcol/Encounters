@@ -530,6 +530,13 @@
       boxW(mTimberDark, STREET.shop, GY + 1.07, STAIR.z0 + 0.03, 0.14, 2.14, 0.06); boxW(mTimberDark, STREET.shop, GY + 1.07, STAIR.z1 - 0.03, 0.14, 2.14, 0.06);
       boxW(mTimberDark, STREET.shop, GY + 2.17, (Z0 + Z1) / 2, 0.14, 0.08, Z1 - Z0);
       boxW(mStairWhite, STREET.shop, (GY + 2.21 - 0.3) / 2, (Z0 + Z1) / 2, 0.15, -0.3 - (GY + 2.21), Z1 - Z0, 1 | 2 | 4 | 8 | 32);
+      /* (R22, Chad, 30 Nov: "the camera as it moves, reveals the stairway from the outside through a slit from the door
+         opening". The party walls either side of the bay end at the shop front's line with no face of their own there (each
+         draws only its inner side), so from the five-foot way the stair and its green dado were seen through the 25 cm
+         beside the door's hinge post (z -3.15 to the shutter's edge at -2.9) and the 15 cm beyond its latch post (z -4.45 to
+         -4.3). Two piers close them, white as the wall over the door, from the five-foot way's floor to its ceiling) */
+      boxW(mStairWhite, STREET.shop, (GY - 0.3) / 2, (Z1 - 2.9) / 2, 0.15, -0.3 - GY, -2.9 - Z1, 63);
+      boxW(mStairWhite, STREET.shop, (GY - 0.3) / 2, (Z0 - 0.15 + Z0) / 2, 0.15, -0.3 - GY, 0.15, 63);
       /* her door's frame on the landing side */
       boxW(mTimberDark, FRONT.x0 - 0.16, 1.06, -2.88, 0.04, 2.14, 0.06); boxW(mTimberDark, FRONT.x0 - 0.16, 1.06, -1.87, 0.04, 2.14, 0.06);
       boxW(mTimberDark, FRONT.x0 - 0.16, 2.15, -2.375, 0.04, 0.06, 1.07);
@@ -942,7 +949,11 @@
       stand('w4doorleaf', BACKR.x0 - 0.075, 0, -0.83, Math.PI / 2, { parent: herFlatG, done: matteOf });       // the bedroom door, shut
       solidBox(0.1, 2.1, 0.94, BACKR.x0 - 0.075, 1.05, -0.83);
       const sp = new THREE.Group(); sp.position.set(STREET.shop, GY, STAIR.z1); sp.name = 'the street door'; streetG.add(sp); things.streetDoorPivot = sp;
-      stand('w4doorleaf', 0, 0, -0.5, Math.PI / 2, { parent: sp, done: matteOf });
+      /* (R22, Chad, 30 Nov: "the camera as it moves, reveals the stairway from the outside through a slit from the door
+         opening". Her door's leaf, 0.938 m wide, hung here left a 12 cm slit between its edge and the latch post (z -4.119 to
+         -4.24), the stair seen through it. It is made 1.14 times as wide across, from its hinge into the latch post's rebate
+         (z -3.181 to -4.25), its middle 0.5655 m from the hinge) */
+      const streetLeaf = stand('w4doorleaf', 0, 0, -0.5655, Math.PI / 2, { parent: sp, done: matteOf }); streetLeaf.scale.x = 1.14;
       /* on the landing: the metal gate folded back against the lobby's wall, her shoes by the door, a plant */
       const gp = new THREE.Group(); gp.position.set(FRONT.x0 - 0.2, 0, -1.86); gp.name = 'her gate'; herFlatG.add(gp); things.gatePivot = gp;
       stand('w4gate', -0.48, 0, 0.0, 0, { parent: gp, lift: 1.5 });
