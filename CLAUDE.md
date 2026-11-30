@@ -233,9 +233,13 @@ that fits it, with the version it came from.
   so many times and you still dont remember. You're wasting my time and credits"): a seated person's hands lie flat on
   the thighs, palms down, fingers straight and together, the thumb alongside; never a clasp, a curl, a fist or a moving
   thumb. A hand that would have to hold, close or knock is cut away from, or the thing floats (R17); a thing carried on
-  the hands lies on flat, open palms. Such a pose is passed BY ITS NUMBERS: every finger joint bent 10 degrees or less,
-  neighbouring fingers 6 or less apart, the palm on the thigh (gap 0 to 1 cm, no deeper than 0.5), the wrist 15 or less
-  each way, the forearm's turn shared out so jointscan flags nothing, fingerskin clean. My eye never passes a hand: I
+  the hands lies on flat, open palms. Such a pose is passed BY ITS NUMBERS (the play's in-page handRead, which reads a
+  forearm with twist bones piece by piece): every finger joint straight (bent toward a curl 10 degrees or less), the
+  fingers fanned no wider than half the hand's own fan (on these rigs 6 to 14 degrees at the knuckles, 6 to 8 between
+  neighbours: a finger can be straight and squeezed in, or fanned, and both numbers cannot be small at once), the palm on
+  the thigh (gap 0 to 1 cm, no deeper than 0.5) and facing down within 25 degrees, the wrist 15 or less each way, a
+  forearm turned for a palm laid down spread along it on twist bones so no piece turns past 35 degrees (a rig whose bind
+  holds the palms forward needs 160 to 200 degrees in all), fingerskin clean. My eye never passes a hand: I
   passed Grace's and Marcus's clasped hands from pictures, side by side with real photographs, and they went live looking
   ridiculous (build 5). The words in quotes are his; the rule's wording is mine, drawn from them. (v29.0, R20)
 - No long stretches of black in a film or ending; there is always a picture. (v7.7)
