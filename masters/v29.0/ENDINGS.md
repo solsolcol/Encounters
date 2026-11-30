@@ -302,9 +302,19 @@ at 1280 x 800 at two; /home/user/f2/h20, not committed), read one at a time at f
 | 15 | the dawn: his left wrist held out for the tie | his | TURN | only in the insert after the knots, the white thread knotted round it twice, the fingers under the letterbox (`f2WristLow`, 62 %) | A 140.9 |
 | 16 | the dawn: his teacher at the door, talking, his cloth bag at his hip | Pho's | TURN | a cut in to his chest and face as he speaks, his hands under the picture; the cloth bag no longer hung on him at dawn (wherever it hung it went through his forearm or his side: clipscan 1,092 crossings at the door, 1,639 at FILMS-1's place) | A 104.46, 105.96 |
 | 17 | the dawn: he walks in past him | Pho's | TURN | his chest and head followed (the lens 50 degrees on a phone, 42 on a desk), his swinging hands at or under the picture's foot | A 110.8 |
-| 18 | the dawn: he winds the thread onto the spool | Pho's | KEEP | the winding IS the moment; his seated body has no finger bones (nothing to twist: rigid as modelled), the spool on his open right palm, the left palm down circling over it, both laid by handTo and measured (jointscan none flagged at the winding, runs 8 and 9; again at 113.6, below) | A 113.6 |
+| 18 | the dawn: he winds the thread onto the spool | Pho's | TURN (first KEEP) | low and close on the thread where it leaves the floor and rises into his lap, the loop drawn in across the floor, his hands above the picture. Kept at first (the winding is the moment; jointscan none flagged at 113.6, his seated body has no finger bones), but photographed whole his right hand under the spool fanned its fingers down like a claw (h20's phone at 113.6 s, the hand his scan made) | A 113.6 (desk: the turn; the phone's 113.6 is the kept one it replaced) |
 | 19 | the dawn: at the table, talking with his hands open | Pho's | TURN | the table's width while he listens, then a cut in to his face as he begins to talk (`dawn:talk`), his hands under the picture | A 117.6, 122.0 |
 | 20 | the dawn: his hands tying the thread round the wrist | Pho's | CUT AWAY | his face as he ties it, his eyes down to the wrist, his hands under the picture (his left hand has no finger bones and lay straight along the wrist); his hands drawn back before the insert of the knotted thread | A 137.4, 140.9; his face again 143.6 |
+
+READ ON A PHONE (h20, every picture at its full size): the phone floats before him readable, "Calling..." (A 0.6); the
+spool floats up out of his bag (A 35.2); the strip of pills floats before him, its ten tablets and the one pushed through
+plain (C 5.2); the water runs from the spout onto the flat steel of his sink, no hand (C 6.9); the prayer's two palms
+together, fingertips up, no thumb (B 8.0); the phone comes up from the table, 3:41 on it (B 22.8); his wrist low at the
+picture's foot with the band of red light round it and no finger in sight (D 11.4), the burn's soft round light and the
+welt it leaves (D 91.3); at dawn his face and chest at the door, no hand and no bag (A 105.96), his profile and chest as he
+comes in (A 110.8: his forearm at the picture's edge, the hand beyond it), his face at the table and as he ties (A 122.0,
+137.4: no hand), the knotted thread round his wrist in the insert with his robe behind it and no hand of his (A 140.9).
+jointscan at the winding and at the tie: none flagged.
 
 What it costs: the hands that were the films' own work (the held phone's turning, f2PhoneFace; the strip hung from the
 pinch, f2PillsIn; the tap's aim for a hand, f2TapGeo; the bag's placement on him, f2PhoBag) are taken out with them
