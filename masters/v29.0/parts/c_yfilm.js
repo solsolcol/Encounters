@@ -764,7 +764,7 @@
       pose(P, 'Sit_to_Stand_Transition_M', 0.02 + 0.01 * Math.sin(t * 0.9), false);
       const k = f1Env(t, T.inn - 0.4, T.cloth + 1.5, 0.3, 0.6);
       if (k > 0.001) { const u = smo(c01((t - T.cloth + 0.3) / 1.4)), tz = lp(HER.table.z + 0.05, HER.table.z - 0.2, u);
-        for (const [sd, dx] of [['L', 0.3], ['R', -0.3]]) handTo(P, sd, [st.x + dx * (0.75 + 0.35 * u), CLOTH_Y + 0.03, tz], [0, -0.25, -1], [0, 1, 0], k, { out: 0.22, down: 0.25 }); }
+        for (const [sd, dx] of [['L', 0.3], ['R', -0.3]]) handTo(P, sd, [st.x + dx * (0.75 + 0.35 * u), CLOTH_Y + 0.03, tz], [0, -0.25, -1], [0, -1, 0], k, { out: 0.22, down: 0.25 }); }   // (palms down, smoothing it: R17, they were turned up)
     }
     /* GRACE: at her door when it opens, her phone in her hand, her eyes going past them down the stairs as she steps back;
        inside, standing just inside the door facing the room, her reflection facing the stairs; then to the sofa (the play's
@@ -1061,19 +1061,32 @@
       g.parent.getWorldQuaternion(_bwq2); g.quaternion.copy(_bwq2.invert().multiply(_bwq));
       return true;
     }
+    /* R17 (Chad, 30 Nov: "you dont always have to show the first person hands grabbing something, and can just show the
+       object floating as being picked up"; the coordinator's call for the holy-water bowl, PLAY's breaking the same): WHAT HE
+       HOLDS FLOATS, no hand drawn. The thing hangs in the hands' pass (its own scene, the lens's frame: 52 degrees at its
+       origin) where his hands held it, risen into the picture by k (0: under the frame, 1: in its place); the bowl at the
+       picture's foot (`drop` metres under the place it has as he looks down into it), its water seen from above (tilted
+       FLOAT1.tilt to the lens), at the one size every bowl is drawn at, S.plan.BOWL_S. The engine's `bowl` and `bottle`
+       poses read out of a real hand's range (jointscan, FILMS.md 4) and are not drawn */
+    const FLOAT1 = { bowl: { at: [0.043, -0.039, -0.487], tilt: 0.75 }, bottle: { at: [0.0, -0.13, -0.42], tilt: 0.12 },
+                     handCard: { at: [0.03, -0.07, -0.40], tilt: -0.35 }, handBottleR: { at: [0.02, -0.11, -0.42], tilt: 0.1 }, handPhone: { at: [0.03, -0.10, -0.40], tilt: -0.9 } };
+    function vmRoot1(api) { let q = api && api.handsRoot; while (q && q.parent) q = q.parent; return q && q !== world && q.isScene ? q : null; }
+    function f1Float1(api, g, A, k, drop, sc) {
+      const root = vmRoot1(api); if (!g || !root || !A) return;
+      if (g.parent !== root) root.add(g);
+      g.visible = k > 0.001;
+      g.position.set(A.at[0], A.at[1] - drop - 0.35 * (1 - smo(c01(k))), A.at[2]);
+      g.rotation.set(A.tilt, 0, 0); if (sc) g.scale.setScalar(sc);
+    }
     function f1HandsHold(api, which, k, drop = 0) {
       if (!api) return;
-      /* (the hands' root lowered `drop` m in the lens's frame while the bowl is held, else where the engine keeps it: a film
-         from play draws the hands itself, and play's first frame sets the root again) */
-      if (api.handsRoot) api.handsRoot.position.set(0, which === "bowl" && k > 0.001 ? -drop : 0, 0);
+      if (api.handsRoot) { api.handsRoot.visible = false; api.handsRoot.position.set(0, 0, 0); }
+      if (F1.held && F1.held !== which) { const gp = PROPS1[holdOf1(F1.held).prop]; if (gp) gp.visible = false; F1.held = null; }
       if (k > 0.001 && which) {
-        if (F1.held !== which) { if (F1.held && api.kit && api.kit.hold) api.kit.hold(null, { hand: 'left' });
-          F1.held = which; const H = holdOf1(which); if (api.handsRoot) api.handsRoot.visible = true;
-          PROPS1[H.prop].scale.setScalar(H.s || 1);
-          if (api.kit && api.kit.hold) api.kit.hold(PROPS1[H.prop], { hand: 'left', pos: H.pos, rot: H.rot }); }
-        if (api.handPose) api.handPose(which, k, { p: 0 });
-        if (which === "bowl") bowlInHands1(PROPS1.handBowl);
-      } else if (F1.held) { if (api.kit && api.kit.hold) api.kit.hold(null, { hand: 'left' }); if (api.handPose) api.handPose(F1.held, 0); F1.held = null; if (api.handsRoot) api.handsRoot.visible = false; }
+        F1.held = which; const H = holdOf1(which), g = PROPS1[H.prop];
+        const sc = which === "bowl" ? ((S && S.plan && S.plan.BOWL_S) || H.s || 1) : (H.s || 1);
+        f1Float1(api, g, FLOAT1[which] || FLOAT1.bottle, k, drop, sc);
+      } else if (F1.held) { const g = PROPS1[holdOf1(F1.held).prop]; if (g) g.visible = false; F1.held = null; }
     }
     /* the water in his bowl: the candle's warm point on it, still; a ring for each drop of wax (from `wax`), and the cord's
        one ring (ringAt) */
@@ -1196,9 +1209,9 @@
         /* the bowl in his hands until he hands it to his teacher to pour (44 s); then nothing; then the bottle */
         /* (at the picture's foot below the packet and the people across the table, BOWLDROP1; his hands hidden in the two
            inserts that are not his eyes, from behind her shoulder and from above the plate) */
-        const notHim = t >= T.phone && t < T.c3 - 0.3;
+        const notHim = t >= T.phone && t < T.phone + 2.45;   // (the insert over her shoulder is not his eyes: the bowl he holds is not in it)
         if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb, T.snap + 0.55);
-          if (api && api.handsRoot) api.handsRoot.visible = !notHim; }
+          if (notHim && PROPS1.handBowl) PROPS1.handBowl.visible = false; }
         else if (t < T.take) f1HandsHold(api, null, 0);
         else f1HandsHold(api, 'bottle', smo(c01((t - T.take) / 0.7)));
         cordBottle1(t, T, api);
@@ -1223,7 +1236,9 @@
       /* both hands at the packet on the plate at his left, untying the red cord as he chants (to the snap); again to wrap it in
          white and bind it (32 to 44 s); his right hand to take the bowl from him (44 s), the bottle filled and corked on the
          cloth, then held out to him (47 s) */
-      const untie = f1Env(tau, 0, T.snap + 0.25, 0.2, 0.25), bind = f1Env(tau, T.wrap - 0.6, T.pour - 0.4, 0.6, 0.6), work = Math.min(1, untie + bind);
+      /* (R17: his hands are not shown untying: he chants with them at rest and the cord gives way by itself at the snap; a
+         hand without finger bones cannot pick at a knot) */
+      const untie = 0, bind = f1Env(tau, T.wrap - 0.6, T.pour - 0.4, 0.6, 0.6), work = Math.min(1, untie + bind);
       /* (his shoulders turned to his student, a third of a right angle, to take the bowl from him and to hold the bottle out to
          him, square to the cloth for the pour and the cork between: his look to him goes the rest) */
       const toHim = Math.max(f1Env(tau, T.pour - 0.9, T.pour + 1.0, 0.6, 0.6), f1Env(tau, T.give - 0.5, T.end + 9, 0.9, 0.5));
@@ -1455,12 +1470,17 @@
            shoulder, over the sofa's back (Marcus kneels before the sofa then, so its back is free; the first build stood this
            lens between her face and his, 0.4 m from his head and 0.5 m from hers) */
         { t: T.phone, name: 'phone', eye: () => [GRPHONE1.x - 0.12, GRPHONE1.y + 0.86, GRPHONE1.z - 0.56], at: () => [GRPHONE1.x + 0.02, GRPHONE1.y, GRPHONE1.z + 0.02], fp: 40, fd: 34, cut: true },
-        { t: T.wrap - 0.05, name: 'phone', eye: () => [GRPHONE1.x - 0.11, GRPHONE1.y + 0.82, GRPHONE1.z - 0.53], at: () => [GRPHONE1.x + 0.02, GRPHONE1.y, GRPHONE1.z + 0.02], fp: 38, fd: 32 },
+        { t: T.phone + 2.4, name: 'phone', eye: () => [GRPHONE1.x - 0.11, GRPHONE1.y + 0.82, GRPHONE1.z - 0.53], at: () => [GRPHONE1.x + 0.02, GRPHONE1.y, GRPHONE1.z + 0.02], fp: 38, fd: 32 },
+        /* (R17: cut back to his eyes on her before her hand comes to the phone: she turns it face down in the wider shot, and
+           his teacher's words to her (33.0) are said over her face, the camera on what they are about; the insert of his
+           teacher's hands binding the packet is not shown) */
+        { t: T.phone + 2.45, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40, cut: true,
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT from above: his teacher's hands binding the packet with the white thread, as he speaks to her */
         /* (from the side away from his teacher, his hands coming to it from beyond: the plate is within his reach now, and
            he bends over it) */
-        { t: T.wrap, name: 'wrap', eye: [pk[0] + 0.25, CLOTH_Y + 0.7, pk[2] - 0.3], at: pk, fp: 40, fd: 34, cut: true },
-        { t: T.c3 - 0.35, name: 'wrap', eye: [pk[0] + 0.24, CLOTH_Y + 0.66, pk[2] - 0.28], at: pk, fp: 40, fd: 34 },
+        { t: T.c3 - 0.35, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
+          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [CORDMK1.head[0], CORDMK1.head[1], CORDMK1.head[2], 0.18]]; }, back: 0.45, fmax: 58 },
         /* his eyes: his teacher's words to Marcus, Marcus's answer and her own small thank you, the two of them (Marcus standing
            behind the sofa at her shoulder: he rose while the insert was on); the camera on what the words are about (v21.30) */
         { t: T.c3 - 0.3, name: 'thanks', eye, at: () => { const g = graceFace(), m = mkHead(); return [lp(g[0], m[0], 0.4), lp(g[1], m[1], 0.45) - 0.06, lp(g[2], m[2], 0.4)]; }, fp: 46, fd: 40, cut: true,
@@ -1472,8 +1492,10 @@
         /* (the pour SEEN: a phone, whose picture is 24 degrees wide, looks at the bowl tilted over the bottle and the cork, his
            teacher's face 31 degrees off it; a desk holds both. 27 Nov: the look stayed on his face and a phone never saw the
            pour. Then up to his face as he holds the bottle out below it, GIVE1, and speaks) */
-        { t: T.pour, name: 'pour', eye, at: () => lp3(phoAt(0.1, -0.15), POURAT1, 0.5), atP: POURAT1, fp: 50, fd: 42, cut: true },
-        { t: T.give - 0.1, name: 'pour', eye, at: () => lp3(phoAt(0.1, -0.15), POURAT1, 0.5), atP: POURAT1, fp: 50, fd: 42 },
+        /* (R17: the pour is heard, his teacher's face and shoulders seen, his hands under the picture; a desk's wider picture
+           aimed a little to the side away from the pour so its hands stay out of it) */
+        { t: T.pour, name: 'pho', eye, at: () => { const p = phoAt(0.1, -0.15); return [p[0], p[1], p[2] + 0.14]; }, atP: () => phoAt(0.1, -0.15), fp: 50, fd: 42, cut: true },
+        { t: T.give - 0.1, name: 'pho', eye, at: () => { const p = phoAt(0.1, -0.15); return [p[0], p[1], p[2] + 0.14]; }, atP: () => phoAt(0.1, -0.15), fp: 50, fd: 42 },
         { t: T.give + 0.8, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
         { t: T.wrist - 0.1, name: 'pho', eye, at: () => phoAt(0.12, -0.22), fp: 50, fd: 42 },
         { t: T.wrist + 1.1, name: 'wrist', eye, at: [eye[0] - 0.25, eye[1] - 0.62, eye[2] - 0.32], fp: 50, fd: 42 },
@@ -1532,11 +1554,11 @@
     PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } });
     function f1HandR(api, pose, prop, k) {
       if (!api) return;
-      if (k > 0.001 && pose) {
-        if (F1.heldR !== prop) { if (api.kit && api.kit.hold) api.kit.hold(prop ? PROPS1[prop] : null); F1.heldR = prop; }
-        if (api.handsRoot) api.handsRoot.visible = true;
-        if (api.handPose) api.handPose(pose, k, {});
-      } else if (F1.heldR !== undefined && F1.heldR !== null) { if (api.kit && api.kit.hold) api.kit.hold(null); F1.heldR = null; }
+      /* (R17: the card, the bottle and the phone float, no hand drawn: FLOAT1) */
+      if (api.handsRoot) api.handsRoot.visible = false;
+      if (F1.heldR && F1.heldR !== prop && PROPS1[F1.heldR]) PROPS1[F1.heldR].visible = false;
+      if (k > 0.001 && pose && prop) { F1.heldR = prop; f1Float1(api, PROPS1[prop], FLOAT1[prop] || FLOAT1.bottle, k, 0, 0); }
+      else if (F1.heldR) { if (PROPS1[F1.heldR]) PROPS1[F1.heldR].visible = false; F1.heldR = null; }
     }
     function homeHands1(t, T, api) {
       if (!api) return;
@@ -1546,7 +1568,7 @@
       if (card > 0.001) f1HandR(api, 'reach', 'handCard', card);
       else if (bottle > 0.001) f1HandR(api, 'place', t < T.setb ? 'handBottleR' : null, bottle);
       else if (phone > 0.001) f1HandR(api, 'place', t < T.charge ? 'handPhone' : null, phone);
-      else if (pray > 0.001) { f1HandR(api, null, null, 0); if (api.handsRoot) api.handsRoot.visible = true; if (api.handPose) api.handPose('pray', pray, {}); }
+      else if (pray > 0.001) { f1HandR(api, null, null, 0); }   // (R17: the palms meeting heard, his hands not drawn: the engine's clasp is not measured right)
       else { f1HandR(api, null, null, 0); if (api.handPose) api.handPose('pray', 0); if (api.handsRoot) api.handsRoot.visible = false; }
     }
     /* THE LIDS: two near-black bands from the top and the bottom of the picture closing to a sliver at its middle, and a faint
@@ -1652,7 +1674,8 @@
       state: () => ({ film: F1.film, shot: F1.shot, lit: F1.lit, vis: F1.vis, beds: F1.beds, held: F1.held || null }),
       shot: () => F1.shot,
       helpers: { track: f1Track, walk: f1Walk, speak: f1Speak, gaze: f1Gaze, head: f1Head, show: f1Show, vision: f1Vision, look: f1Look, lens: f1Lens,
-                 env: f1Env, carry: f1Carry, drop: f1Drop, climb: climbPose, phoRest: phoRest1, phoBag: phoBagOn1, bowlInHands: bowlInHands1 },
+                 env: f1Env, carry: f1Carry, drop: f1Drop, climb: climbPose, phoRest: phoRest1, phoBag: phoBagOn1, bowlInHands: bowlInHands1,
+                 float: f1Float1, floatAt: FLOAT1 },
       /* every person the films can show (a probe's: chapter 5's films probe reads `people()`) */
       people: () => ({ pho: cast.pho, grace: cast.grace, marcus: cast.marcus, phoStand, driver: driver1 })
     };
