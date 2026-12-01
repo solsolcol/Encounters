@@ -10,6 +10,7 @@ usage:
   python3 -I masters/v29.0/people/meshy.py model  <jobs.json>      # image-to-3D for every job at once, wait, download
   python3 -I masters/v29.0/people/meshy.py rig    <name> [height]  # auto-rig the model made for <name>
   MODEL_FILE=<glb> python3 -I masters/v29.0/people/meshy.py rig <newname> [height]   # rig our own copy of a model (R35)
+  FINGERS=0 python3 -I masters/v29.0/people/meshy.py rig <name> [height]              # no finger bones, as his own models (R46)
   python3 -I masters/v29.0/people/meshy.py anim   <name> <set> <id,id,...>   # library actions onto <name>'s rig, one file
   python3 -I masters/v29.0/people/meshy.py motion <name> <set> <motion_task_id>   # a text-to-motion clip onto the rig
   python3 -I masters/v29.0/people/meshy.py refetch <name> <set>                   # a take's file again from its task (free)
@@ -146,7 +147,10 @@ def cmd_model(jobs_path):
         #  may ask for those, 'geo': 'standard' leaving the ultra resolution out, 'sym': 'off')
         if j.get('geo') == 'standard': body.pop('geometry_resolution')
         if j.get('sym'): body['symmetry_mode'] = j['sym']
-        if person: body['pose_mode'] = 'a-pose'
+        # (R54/R55, 1 Dec 2026: "You are not supposed to use the a pose setting"; "You should just generate based on your
+        #  reference image without the a pose setting on meshy". Meshy's own a-pose re-posed Marcus from his picture's A pose,
+        #  palms to the floor, to arms raised and palms turned forward, thumbs out. A person is now modelled as the picture
+        #  stands: no pose_mode is sent)
         if j.get('texture'): body['texture_prompt'] = j['texture']
         j['task'] = call('POST', '/image-to-3d', body)['result']
         # (16 Nov 2026: a model made again under its old name kept the old model's remesh jobs in its row, and the remesh
@@ -201,11 +205,14 @@ def cmd_rig(name, height='1.70'):
     L = ledger().get(name, {})
     src = {'model_url': 'data:model/gltf-binary;base64,' + base64.b64encode(open(mf, 'rb').read()).decode()} if mf else {'input_task_id': L['image_to_3d']}
     if mf: note(name, model_file=os.path.relpath(mf, os.path.join(HERE, '..', '..', '..')))
-    body = dict(src, height_meters=float(height), skeleton_template='meshyrig', include_fingers=True)
+    # (R45/R46, 1 Dec 2026: Chad's own models are rigged with NO finger bones, the hand one piece; a body made here from
+    #  his A pose (palms to the floor, fingers straight and together) is rigged the same: FINGERS=0)
+    fingers = os.environ.get('FINGERS', '1') != '0'
+    body = dict(src, height_meters=float(height), skeleton_template='meshyrig', include_fingers=fingers)
     try:
         tid = call('POST', '/rigging', body)['result']
     except SystemExit as e:
-        if '422' not in str(e): raise
+        if '422' not in str(e) or not fingers: raise
         print('  fingers refused (422): rigging without finger bones', flush=True)
         body['include_fingers'] = False
         tid = call('POST', '/rigging', body)['result']

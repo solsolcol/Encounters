@@ -37,6 +37,14 @@
    "prompt": "A man sits upright on a chair, calm and still, both hands resting flat on the tops of his thighs, palms down, fingers straight and together. He breathes slowly and glances to the side once, a little worried. No hand gestures, no leaning forward, feet flat on the floor.",
    "size": 16881968,
    "task": "01a22ebe-6860-76b4-b46a-2de2cd4068f4"
+  },
+  "mstand": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796363966972,
+   "prompt": "A person stands upright, relaxed and still, weight on both feet, shoulders down and back, both arms hanging loosely straight down at the sides with the palms facing the thighs, fingers straight and relaxed, held together. Breathes slowly and looks ahead with a small natural sway. No gestures, no bending forward.",
+   "size": 16881968,
+   "task": "01a2302f-9c17-71e9-8b70-b0557275c3a6"
   }
  },
  "grace": {
@@ -123,7 +131,64 @@
     "credits": 12,
     "size": 77465820,
     "task": "01a22e50-ac55-7183-a44c-e9435c4be767"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 74004472,
+    "task": "01a23030-0e4e-719b-91d7-c923e4d04490"
    }
+  }
+ },
+ "grace2": {
+  "credits": 40,
+  "expires_at": 1796365525722,
+  "image": "masters/v29.0/src/people/refs/grace-c2-2k.png",
+  "image_to_3d": "01a23042-3674-71f8-aa76-6c00eea1a00c",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71214432,
+   "pre": 26824888
+  }
+ },
+ "grace3": {
+  "image": "masters/v29.0/src/people/refs/grace-e4-2k.png",
+  "image_to_3d": "01a23080-4013-7051-8464-f6764ef540c4",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
   }
  },
  "grace_first": {
@@ -286,6 +351,12 @@
     "size": 51303084,
     "task": "01a22ebf-1d41-7779-974c-da138fc484f4"
    },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 51303196,
+    "task": "01a23030-0de5-7221-aeca-27f227c5de2b"
+   },
    "sitf": {
     "actions": [
      32
@@ -294,6 +365,57 @@
     "size": 52043400,
     "task": "01a22ea2-28ca-76ea-8793-e2e6ce2db397"
    }
+  }
+ },
+ "marcus4": {
+  "credits": 40,
+  "expires_at": 1796365491096,
+  "image": "masters/v29.0/src/people/refs/marcus-c1-2k.png",
+  "image_to_3d": "01a23042-3e86-74d5-a531-85a55fb7ba56",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 35133680,
+   "pre": 8460036
+  }
+ },
+ "marcus5": {
+  "image": "masters/v29.0/src/people/refs/marcus-c1-2k.png",
+  "image_to_3d": "01a2307e-c523-7654-846d-42cb40a1c1e4",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
   }
  },
  "marcus_first": {

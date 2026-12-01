@@ -469,7 +469,10 @@
         boxW(mTimber, xm, (WIN.sill + WIN.head) / 2, w.z0 + fr / 2, 0.1, WIN.head - WIN.sill, fr, 63); boxW(mTimber, xm, (WIN.sill + WIN.head) / 2, w.z1 - fr / 2, 0.1, WIN.head - WIN.sill, fr, 63);
         boxW(mTimber, xm, (WIN.sill + WIN.head - WIN.fan) / 2 + 0.0, zm, 0.09, WIN.head - WIN.fan - WIN.sill, 0.05, 63);
         boxW(mTimber, xm, WIN.head - WIN.fan, zm, 0.1, 0.06, fw, 63);
-        boxW(mTimber, X - 0.03, WIN.sill - 0.02, zm, 0.1, 0.04, fw + 0.1, 63);
+        /* (R42, 1 Dec 2026: "the window side in the house, has a flickering texture": the sill board's top lay in the white
+           reveal's own plane at 0.42 for its last 2 cm into the wall, white and brown fighting there (coplanar.mjs); it
+           stands 3 mm proud of the reveal now, v19.3's law) */
+        boxW(mTimber, X - 0.03, WIN.sill - 0.02 + 0.003, zm, 0.1, 0.04, fw + 0.1, 63);
         /* the panes: the casements' glass (night: dark, the reflection behind), the fanlight's */
         quad(mPaneNight, [xm - 0.01, WIN.sill + fr, w.z1 - fr], [xm - 0.01, WIN.sill + fr, w.z0 + fr], [xm - 0.01, WIN.head - fr, w.z0 + fr], [xm - 0.01, WIN.head - fr, w.z1 - fr]);
         solidBox(0.12, 2.4, fw, xm, 1.2, zm);
@@ -1111,7 +1114,10 @@
          reflect.strength(k)      the whole reflection's strength 0..1 (the glass's; 1 by default)
          reflect.state()          { on, k, people: { id: { face, turn, k, twins } } } (a probe's) */
     const MIRROR_X = FRONT.x1;
-    const MIRROR = new THREE.Matrix4().set(-1, 0, 0, 2 * MIRROR_X, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+    /* (R42: the copy is laid 3 mm low, so no surface of it shares a plane with the street's (her flat's floor, copied out
+       past the glass, lay in the shophouse row's ledge at 0 from x 2.98 to 3.1) or with her flat's own near the glass
+       (the ceiling at 3.4): coplanar.mjs's pairs; 3 mm in a faint copy behind dark glass is never seen) */
+    const MIRROR = new THREE.Matrix4().set(-1, 0, 0, 2 * MIRROR_X, 0, 1, 0, -0.003, 0, 0, 1, 0, 0, 0, 0, 1);
     const mirrorG = new THREE.Group(); mirrorG.name = 'the reflection'; mirrorG.visible = false; world.add(mirrorG);
     const REFL_K = 0.36;                                                // how bright the room is in the glass, before the pane
     const reflMats = new Map();
