@@ -1,10 +1,10 @@
 {
  "zv51o1": {
-  "take": "d",
+  "take": "a",
   "heard": "Case 4."
  },
  "zv51o2": {
-  "take": "f",
+  "take": "b",
   "heard": "A man asked us to come and see his colleague. He said she was not herself."
  },
  "mk51o1": {
@@ -24,44 +24,44 @@
   "heard": "Come in. Sorry about the mess."
  },
  "zv51o3": {
-  "take": "d",
-  "heard": "She had let us in but something kept turning her back to the door"
+  "take": "a",
+  "heard": "she had let us in, but something kept turning her back to the door."
  },
  "zv51r1": {
-  "take": "d",
+  "take": "c",
   "heard": "Every time it lit up, she leaned toward the door."
  },
  "ph51r1": {
-  "take": "d",
-  "heard": "Don't look at what it says. Look at what it does to her."
+  "take": "a",
+  "heard": "Don't look at what it says, look at what it does to her."
  },
  "zv51r2": {
-  "take": "f",
+  "take": "c",
   "heard": "In the glass, she was facing the stairs."
  },
  "ph51r2": {
-  "take": "e",
+  "take": "c",
   "heard": "The glass shows where she is being pulled."
  },
  "zv51r3": {
-  "take": "e",
+  "take": "a",
   "heard": "Her hands never stopped, like she was already leaving."
  },
  "ph51r3": {
-  "take": "e",
-  "heard": "She is not weak. She is tired of being pulled."
+  "take": "a",
+  "heard": "She is not weak, she is tired of being pulled."
  },
  "zv51r4": {
-  "take": "d",
-  "heard": "Something in her bag, wrapped in cloth, tied with red cord."
+  "take": "b",
+  "heard": "something in her bag, wrapped in cloth tied with red cord."
  },
  "ph51r4": {
-  "take": "d",
+  "take": "c",
   "heard": "Ask her where she got it."
  },
  "zv51r5": {
-  "take": "e",
-  "heard": "Grace, the little packet in your bag, where is it from?"
+  "take": "b",
+  "heard": "Grace, the little packet in your bag. Where is it from?"
  },
  "gr51r1": {
   "take": "d",
@@ -72,8 +72,8 @@
   "heard": "That was around when she changed."
  },
  "zv51r6": {
-  "take": "d",
-  "heard": "A thread from her chest to the door."
+  "take": "a",
+  "heard": "a thread from her chest to the door."
  },
  "gr51r2": {
   "take": "f",
@@ -88,35 +88,35 @@
   "heard": "Grace, please!"
  },
  "ph51r5": {
-  "take": "d",
-  "heard": "Sit a little longer"
+  "take": "b",
+  "heard": "See it, a little longer."
  },
  "ph51k1": {
-  "take": "d",
+  "take": "c",
   "heard": "May I hold it? Only for a while."
  },
  "ph51k2": {
-  "take": "f",
+  "take": "c",
   "heard": "Hold the water. Whatever happens, keep it still."
  },
  "ph51s1": {
-  "take": "e",
-  "heard": "slowly again."
+  "take": "b",
+  "heard": "slowly, again."
  },
  "ph51c1": {
-  "take": "f",
-  "heard": "It's alright, it's finished."
+  "take": "a",
+  "heard": "It's all right. It's finished."
  },
  "zv51c1": {
-  "take": "e",
+  "take": "b",
   "heard": "For the first time all evening, she let it ring."
  },
  "ph51c2": {
-  "take": "d",
-  "heard": "Rest tonight, tomorrow, stay close to people who listen to you."
+  "take": "c",
+  "heard": "rest tonight. Tomorrow, stay close to people who listen to you."
  },
  "ph51c3": {
-  "take": "d",
+  "take": "b",
   "heard": "Don't let her meet him alone. A friend is medicine too."
  },
  "mk51c1": {
@@ -128,195 +128,195 @@
   "heard": "Thank you."
  },
  "ph51c4": {
-  "take": "f",
-  "heard": "for your altar."
+  "take": "a",
+  "heard": "for your order."
  },
  "ph51c5": {
-  "take": "d",
+  "take": "c",
   "heard": "You held it well."
  },
  "zv51c2": {
-  "take": "f",
+  "take": "c",
   "heard": "My part was small. I only held the water."
  },
  "zv51h1": {
-  "take": "e",
+  "take": "b",
   "heard": "Everyone thought that was the end of it."
  },
  "zv51n1": {
-  "take": "e",
-  "heard": "Like my head was in a vice."
+  "take": "c",
+  "heard": "like my head was in a vice."
  },
  "zv51n2": {
-  "take": "d",
-  "heard": "Not a headache something was pressing in from every side"
+  "take": "b",
+  "heard": "not a headache. Something was pressing in from every side."
  },
  "zv51n3": {
-  "take": "d",
+  "take": "a",
   "heard": "The water I brought home was shaking."
  },
  "zv51n4": {
-  "take": "f",
-  "heard": "My own footsteps, something was following them."
+  "take": "b",
+  "heard": "my own footsteps. Something was following them."
  },
  "ph51x1": {
-  "take": "f",
-  "heard": "The one who made the spell felt it break. He is sending it back to find out who helped her."
+  "take": "a",
+  "heard": "The one who made the spell fail it break, he is sending it back to find out who helped her."
  },
  "ph51x2": {
-  "take": "f",
-  "heard": "Get the white thread from your bag. Sit on the floor in the middle of the room."
+  "take": "c",
+  "heard": "Get the white thread from your bag, sit on the floor in the middle of the room."
  },
  "ph51x3": {
-  "take": "d",
+  "take": "b",
   "heard": "Close it."
  },
  "ph51x4": {
-  "take": "f",
-  "heard": "Good. Now stay inside. Whatever you hear, stay inside."
+  "take": "c",
+  "heard": "Good, now stay inside. Whatever you hear, stay inside."
  },
  "ph51x5": {
-  "take": "f",
+  "take": "c",
   "heard": "It's gone. Breathe."
  },
  "zv51x1": {
-  "take": "d",
+  "take": "c",
   "heard": "Who was it?"
  },
  "ph51x6": {
-  "take": "f",
-  "heard": "Who it was does not matter tonight. Rest. I will come in the morning."
+  "take": "c",
+  "heard": "Who it was does not matter tonight, rest I will come in the morning."
  },
  "ph51A1": {
-  "take": "e",
+  "take": "b",
   "heard": "I'm here. Tell me what you feel."
  },
  "zv51A1": {
-  "take": "d",
-  "heard": "My head, it's like something's crushing it from every side."
+  "take": "c",
+  "heard": "My head. It's like something's crushing it from every side."
  },
  "ph51A2": {
-  "take": "f",
+  "take": "b",
   "heard": "Listen to me and do exactly what I say."
  },
  "ph51A3": {
-  "take": "d",
-  "heard": "You called it once. That is the first protection, knowing when something is more than you."
+  "take": "a",
+  "heard": "you call at once. That is the first protection, knowing when something is more than you."
  },
  "zv51B1": {
-  "take": "f",
+  "take": "b",
   "heard": "It's three in the morning. He worked all evening. Let him sleep."
  },
  "zv51B2": {
-  "take": "e",
+  "take": "a",
   "heard": "I told myself I could carry it till morning."
  },
  "ph51B1": {
-  "take": "f",
+  "take": "a",
   "heard": "How long has it been like this?"
  },
  "zv51B3": {
-  "take": "d",
-  "heard": "Since three."
+  "take": "a",
+  "heard": "Since 3."
  },
  "ph51B2": {
-  "take": "d",
+  "take": "a",
   "heard": "40 minutes. Why did you wait?"
  },
  "zv51B4": {
-  "take": "d",
+  "take": "a",
   "heard": "I didn't want to wake you."
  },
  "ph51B3": {
-  "take": "e",
+  "take": "a",
   "heard": "You held the water for her, now let me hold it for you."
  },
  "ph51B4": {
-  "take": "d",
+  "take": "a",
   "heard": "A student who won't wake his teacher is protecting the wrong person."
  },
  "zv51C1": {
-  "take": "f",
-  "heard": "It's a migraine. That's all it is."
+  "take": "c",
+  "heard": "It's a migraine, that's all it is."
  },
  "zv51C2": {
-  "take": "d",
+  "take": "b",
   "heard": "The pills did nothing. It was still pressing."
  },
  "ph51C1": {
-  "take": "e",
+  "take": "b",
   "heard": "Tell me."
  },
  "zv51C3": {
-  "take": "d",
+  "take": "c",
   "heard": "It's just a migraine, I think. It won't stop."
  },
  "ph51C2": {
-  "take": "e",
+  "take": "b",
   "heard": "This is not a headache. A headache does not follow you home."
  },
  "ph51C3": {
-  "take": "e",
-  "heard": "Don't believe too fast. Don't dismiss too fast either. Look first, then ask."
+  "take": "b",
+  "heard": "Don't believe too fast, don't dismiss too fast either, look first, then ask."
  },
  "zv51D1": {
-  "take": "d",
+  "take": "c",
   "heard": "Who's doing this?"
  },
  "ph51D1": {
-  "take": "f",
+  "take": "c",
   "heard": "I'm here."
  },
  "zv51D2": {
-  "take": "e",
+  "take": "a",
   "heard": "It's outside. It's looking for me."
  },
  "ph51D2": {
-  "take": "d",
-  "heard": "Then stop looking for it. Sit down. Now!"
+  "take": "b",
+  "heard": "Then stop looking for it. Sit down now."
  },
  "ph51D3": {
-  "take": "d",
-  "heard": "You went to a stranger's door and knocked, it answered."
+  "take": "a",
+  "heard": "You went to a stranger's door and knocked. It answered."
  },
  "ph51D4": {
-  "take": "f",
+  "take": "a",
   "heard": "Curiosity is not courage."
  },
  "ph51w1": {
-  "take": "f",
-  "heard": "Eat first. You fought all night, even sitting still."
+  "take": "b",
+  "heard": "Eat first, you fought all night, even sitting still."
  },
  "zv51w1": {
-  "take": "f",
+  "take": "b",
   "heard": "I only held the water."
  },
  "ph51w2": {
-  "take": "f",
+  "take": "b",
   "heard": "That was enough for it to find you, there is no only, whoever helps becomes part of it."
  },
  "ph51w3": {
-  "take": "e",
+  "take": "c",
   "heard": "Before we help anyone, we protect ourselves. From now on, we prepare first."
  },
  "zv51w2": {
-  "take": "e",
+  "take": "c",
   "heard": "I had thought I was only there to assist my teacher."
  },
  "zv51A": {
-  "take": "e",
+  "take": "a",
   "heard": "I called. He was already awake."
  },
  "zv51B": {
-  "take": "d",
+  "take": "c",
   "heard": "I waited. It cost me an hour."
  },
  "zv51C": {
-  "take": "d",
+  "take": "c",
   "heard": "I called it a headache. It wasn't."
  },
  "zv51D": {
-  "take": "d",
+  "take": "a",
   "heard": "I went looking. It found me first."
  }
 }

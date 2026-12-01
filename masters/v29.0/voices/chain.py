@@ -21,7 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 P = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
 # R68/R69 (1 Dec 2026): the dramatic pass (pick2.py's picks2.json, takes in raw2/) stands over the first pass line by line
 _p2 = os.path.join(HERE, 'picks2.json')
-if os.path.exists(_p2): P.update(json.load(open(_p2, encoding='utf-8')))
+# (R73: only the speakers pass2.json names; Pho's and his own lines are the first pass's again)
+PASS2 = set(json.load(open(os.path.join(HERE, 'pass2.json')))['speakers']) if os.path.exists(os.path.join(HERE, 'pass2.json')) else None
+if os.path.exists(_p2): P.update({k: v for k, v in json.load(open(_p2, encoding='utf-8')).items() if PASS2 is None or v['who'] in PASS2})
 C = json.load(open(os.path.join(HERE, 'chants.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'chants.json')) else {}
 PHONE = set(json.load(open(os.path.join(HERE, 'phone.json'))))
 only = sys.argv[1:]
