@@ -34,12 +34,17 @@ const SCAN = ({ BOX, Y, TOP, DEPTH, STEP }) => {
   scene.updateMatrixWorld(true);
   const mul = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
   const mm = (a, b) => { const o = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
-  let meshes = 0, tris = 0;
+  let meshes = 0, tris = 0; const LAY = { both: false, flip: false };
   const lay = (A, B, C) => {
     const minx = Math.min(A[0], B[0], C[0]), maxx = Math.max(A[0], B[0], C[0]), minz = Math.min(A[2], B[2], C[2]), maxz = Math.max(A[2], B[2], C[2]);
     if (maxx < x0 || minx > x1 || maxz < z0 || minz > z1) return;
     if (Math.max(A[1], B[1], C[1]) < Y - DEPTH || Math.min(A[1], B[1], C[1]) > Y + TOP) return;
     const d = (B[0] - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (B[2] - A[2]); if (Math.abs(d) < 1e-9) return;
+    /* seen from above: a triangle facing up (its outline wound counter-clockwise seen from above: d < 0 in x-z), or one
+       drawn from both sides, anywhere in the band; one facing down only at the floor's own level (the underside of a thing
+       standing on the floor hides the floor under it): the ceiling of a room below, facing down, hides nothing */
+    const up = (d < 0) !== LAY.flip, both = LAY.both;   // (a mirrored placement turns its faces: three draws it so)
+    if (!up && !both && Math.min(A[1], B[1], C[1]) < Y - 0.02) return;
     tris++;
     const i0 = Math.max(0, Math.floor((minx - x0) / STEP - 0.5)), i1 = Math.min(nx - 1, Math.ceil((maxx - x0) / STEP - 0.5));
     const k0 = Math.max(0, Math.floor((minz - z0) / STEP - 0.5)), k1 = Math.min(nz - 1, Math.ceil((maxz - z0) / STEP - 0.5));
@@ -65,8 +70,8 @@ const SCAN = ({ BOX, Y, TOP, DEPTH, STEP }) => {
     for (const m of ms) {
       const c = mul(m, g.boundingSphere.center.x, g.boundingSphere.center.y, g.boundingSphere.center.z), r = g.boundingSphere.radius * Math.cbrt(Math.abs(m[0] * (m[5] * m[10] - m[6] * m[9]) - m[4] * (m[1] * m[10] - m[2] * m[9]) + m[8] * (m[1] * m[6] - m[2] * m[5]))) + 0.01;
       if (c[0] + r < x0 || c[0] - r > x1 || c[2] + r < z0 || c[2] - r > z1 || c[1] - r > Y + TOP || c[1] + r < Y - DEPTH) continue;
-      any = true;
-      for (const gr of groups) { const mat = mats[gr.materialIndex] || mats[0]; if (!mat || mat.visible === false) continue;
+      any = true; LAY.flip = (m[0] * (m[5] * m[10] - m[6] * m[9]) - m[4] * (m[1] * m[10] - m[2] * m[9]) + m[8] * (m[1] * m[6] - m[2] * m[5])) < 0;
+      for (const gr of groups) { const mat = mats[gr.materialIndex] || mats[0]; if (!mat || mat.visible === false) continue; LAY.both = mat.side === 2;
         for (let t = gr.start / 3; t < (gr.start + gr.count) / 3 && t < nT; t++) {
           const a = idx ? idx.getX(t * 3) : t * 3, b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1, cc = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
           lay(mul(m, pos.getX(a), pos.getY(a), pos.getZ(a)), mul(m, pos.getX(b), pos.getY(b), pos.getZ(b)), mul(m, pos.getX(cc), pos.getY(cc), pos.getZ(cc))); } }
