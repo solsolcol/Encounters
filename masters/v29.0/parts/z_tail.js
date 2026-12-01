@@ -152,7 +152,9 @@
     sfx(T.wax - 0.03, 'u51wax', 0.6); sfx(T.wax + 1.5 - 0.03, 'u51wax', 0.6); sfx(T.wax + 3.0 - 0.03, 'u51wax', 0.6);   // a tiny hiss with each drop
     /* (R81: M4 comes in from its loop, the breaking's own, which the play then carries: the 103 s piece decoded 40 MB for these
        4 s and was never heard again) */
-    sfx(T.m4, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
+    /* (R77/R73: and from where the chant began, now the seesaw's, so the bowl lifted and the wax are not left in a hush: M4 rises
+       under them as M2 goes, 10 s into the breaking) */
+    sfx(T.chant - 0.5, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
     step(T.end, () => F.end());
     /* (it ends on its own view, the lens down into the bowl in his hands: the breaking begins there, PLAY.md 2) */
     c.keep.view = true;
