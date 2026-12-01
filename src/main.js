@@ -6503,7 +6503,7 @@ function evSeesawBuild(e) {
   e.sa = 0; e.sv = 0; e.sdir = e.rnd() < 0.5 ? -1 : 1; e.sinT = 0; e.sliveT = 0; e.sground = 0; e.sflips = 0; e.sflipAt = -9; e.staps = 0; e.sq = [];
   e.snextFlip = (o.lead ?? 0.8) + (+o.flipGap0) * (0.7 + 0.6 * e.rnd());
   e.ssBuilt = true;
-  if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground'); el.style.setProperty('--sa', '0deg'); }
+  if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground', 'level'); el.style.setProperty('--sa', '0deg'); el.style.setProperty('--su', '0'); }
 }
 /* a tap on a side: `side` -1 the left, 1 the right, or 0 to read it from where it landed (`x`; the middle 4 % is neither) */
 function seesawTap(e, x, side) {
@@ -6552,6 +6552,9 @@ function evSeesawFrame(e, o, wdt, bar) {
     el.classList.toggle('danger', live && Math.abs(e.sa) > 0.72);
     el.classList.toggle('ground', e.sground > 0);
     el.style.setProperty('--sg', Math.min(1, e.sground / Math.max(0.1, +o.grace || 1)).toFixed(3));
+    /* (R71: the cues are the seesaw's own: level is lit gold, and the time left is the bar under its pivot) */
+    el.classList.toggle('level', live && level);
+    el.style.setProperty('--su', u.toFixed(3));
   }
   const host = evEl();
   if (host) {

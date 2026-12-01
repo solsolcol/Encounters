@@ -1387,7 +1387,7 @@ body.inplay .cBtn.hide{display:none}
 #event.full.seesaw{align-items:flex-start;padding-bottom:0;background:transparent;
   padding-top:calc(max(14px,env(safe-area-inset-top)) + 18px + var(--objH,40px) + 12px)}
 #event.full.seesaw .evpanel{width:min(70vw,260px);gap:5px;padding:7px 14px;background:rgba(7,8,11,.5)}
-#event.full.seesaw #evLabel,#event.full.seesaw #evNote{display:none}   /* (R70: compact while it runs: its prompt and its bar) */
+#event.full.seesaw .evpanel{display:none}   /* (R71: "I would rather not have that box appear, everything should be explained on the seesaw itself, explain via intuitive visual cues instead": while it runs there is no panel; its briefing still comes first, with START) */
 #event.full.seesaw #evPrompt{font-size:1.02rem;letter-spacing:.16em;min-height:1.2em;color:#FFE3A6;
   text-shadow:0 0 12px rgba(255,210,140,.55);font-weight:700}
 #event.seesaw.danger #evPrompt{color:#FF6B5C;text-shadow:0 0 14px rgba(255,80,60,.7)}
@@ -1854,6 +1854,24 @@ body.inplay .cBtn.hide{display:none}
 #evSeesaw.danger .ssplank{background:linear-gradient(#F2A58E,#C8483A 60%,#7A2418);box-shadow:0 0 24px rgba(232,72,58,.75)}
 #evSeesaw.ground .ssplank{animation:sout .3s ease-in-out infinite}
 #evSeesaw.flip .ssplank{box-shadow:0 0 44px rgba(255,255,255,.95),0 0 0 2px #fff}
+/* (R71) THE CUES ON THE SEESAW ITSELF: over the HIGH end a fingertip tapping down onto it, with chevrons falling toward
+   it (tap here, push it down), kept upright whatever the tilt; the plank glowing gold while it is level; red and blinking
+   near and on the ground; a flash and a shake as it flips; the time left a thin bar under the pivot */
+#evSeesaw .sscue{position:absolute;left:50%;bottom:100%;width:30px;height:64px;margin:0 0 4px -15px;opacity:0;pointer-events:none;
+  transform:rotate(calc(-1 * var(--sa,0deg)));transform-origin:50% 100%}
+#evSeesaw .sscue::before{content:'';position:absolute;left:50%;top:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+  background:rgba(255,255,255,.95);box-shadow:0 0 0 5px rgba(255,255,255,.25),0 0 16px rgba(255,236,190,.9);animation:ssFinger .45s ease-in-out infinite}
+#evSeesaw .sscue::after{content:'';position:absolute;left:50%;top:30px;width:16px;height:16px;margin-left:-8px;
+  border-right:4px solid rgba(255,226,160,.95);border-bottom:4px solid rgba(255,226,160,.95);transform:rotate(45deg);
+  animation:ssChev .45s ease-in-out infinite}
+@keyframes ssFinger{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(16px) scale(.86)}}
+@keyframes ssChev{0%{transform:translateY(-4px) rotate(45deg);opacity:.35}50%{transform:translateY(6px) rotate(45deg);opacity:1}100%{transform:translateY(-4px) rotate(45deg);opacity:.35}}
+#evSeesaw.tapL .ssl .sscue,#evSeesaw.tapR .ssr .sscue{opacity:1}
+#evSeesaw.level .ssplank{background:linear-gradient(#FFF0C2,#E6B45A 60%,#9A6E2A);box-shadow:0 0 0 1px rgba(60,36,8,.9),0 0 26px rgba(255,214,120,.85)}
+#evSeesaw.flip{animation:ssShake .3s linear 1}
+@keyframes ssShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#evSeesaw .sstime{position:absolute;left:-60px;top:52px;width:120px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+#evSeesaw .sstfill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--su,0) * 100%);background:linear-gradient(90deg,#B98A3E,#FFE3A6)}
 #event.resist .evpanel{width:min(84vw,320px);gap:6px;padding:9px 16px;background:rgba(7,8,11,.5);
   transition:border-color .25s,box-shadow .25s}
 #event.resist #evPrompt{font-size:1.02rem;letter-spacing:.16em;min-height:1.2em;transition:color .2s}
@@ -4571,7 +4589,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   <div id="evSteady" class="hide" aria-hidden="true"><i class="sring"></i><i class="sgrace"></i><b class="smark"></b></div>
   <!-- v29.0: THE SEESAW — the two halves of the screen (the high one lit: tap there), the level line, the plank and its two
        ends, the pivot under it -->
-  <div id="evSeesaw" class="hide" aria-hidden="true"><i class="ssgl"></i><i class="ssgr"></i><i class="sslevel"></i><span class="ssplank"><i class="ssl"></i><i class="ssr"></i></span><i class="sspivot"></i></div>
+  <div id="evSeesaw" class="hide" aria-hidden="true"><i class="ssgl"></i><i class="ssgr"></i><i class="sslevel"></i><span class="ssplank"><i class="ssl"><b class="sscue"></b></i><i class="ssr"><b class="sscue"></b></i></span><i class="sspivot"></i><i class="sstime"><i class="sstfill"></i></i></div>
   <!-- v23.0: the hands-on kinds' hints, drawn AT the thing they are about: a craft step's fingertip and its progress
        ring at the prop, a yield's ring filling round the figure, the surface's gauge -->
   <div id="evCraft" class="hide" aria-hidden="true"><i class="cprog"></i><i class="cpath"></i><i class="cline"></i><span class="cfinger"></span></div>
