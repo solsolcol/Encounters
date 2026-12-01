@@ -4346,9 +4346,12 @@
        horizon, the sun's core softened), 4096 x 1024. Drawn on a dome round the lens in the street's blue look only, in front
        of the engine's gradient (which it hides by depth), fog-free and at its own colour. From the street the sky shows
        only ABOVE the row's roofline, high up, where any photograph of a sunset is its deepest blue: so the photograph's own
-       horizon is LIFTED to `e0` (the rows under it carry its horizon's colour down), and its sun stands behind the row
-       (`az`, the azimuth of the row's side of the street: -x), its glow and its lit clouds over the roofs */
-    const SUNSKY = { key: 'w51sky', r: 140, e0: 22 * DEG, sunU: 0.638, az: -90 * DEG, g: null, tried: false };
+       horizon is LIFTED to `e0` (the rows under it carry its horizon's colour down), and its sun stands off to one side of the
+       row (`az`, 0 toward -z, -90 degrees the row's side of the street, -x), its glow and its lit clouds over the roofs */
+    /* (photographed, build 11's first: with its horizon at 22 degrees and its sun straight behind the row, the sun's disc stood
+       over the roofs in the first shots and the whole sky read yellow: now the horizon at 14 degrees, under the roofs from the
+       street, and the sun 50 degrees round toward the street's far end (-z), its glow at the left of the shots up the row) */
+    const SUNSKY = { key: 'w51sky', r: 140, e0: 14 * DEG, sunU: 0.638, az: -40 * DEG, g: null, tried: false };
     function sunSkyGeom(e0, az0) {
       const NA = 96, NE = 48, elMin = -14 * DEG, pos = [], uv = [], idx = [];
       for (let j = 0; j <= NE; j++) {
@@ -6416,6 +6419,7 @@
        named Idle; the whole of it plays, there and back on a cosine, its fastest moment the take's own pace: pi x 5.8 / 18.2
        = 1.0 (a written take is not a loop: v26.0) */
     const IDLE_WIN = [0.05, 5.8, 18.2];
+    const MK_SIT_WIN = [5.05, 0.55, 9.0];  // (R57: Marcus's seated rest, Meshy's Step_to_Sit_Transition (5.7 s) in its settled end, there and back)
     { const S0 = at0('room', 'grace');
       /* (R35/R36/R37, Chad, 30 Nov 2026: her takes are Meshy's own on her own Meshy rig, played AS THEY COME (people.sh): no
          window cut from a take, no head damped, no pelvis turned upright, no hand, wrist or finger laid. She is only seated:
@@ -6503,10 +6507,10 @@
          crossed his forearms in an X with both hands splayed open, and Chair_Sit_Idle_F, Grace's calm sit, sank his hands into
          his own thighs (build 9's pictures from in front of him). The talk is still his own take while he speaks) */
       /* (R57, 1 Dec 2026: "why is marcus hands floating like that? Put those hands down on his thighs naturally, only move his
-         hands when he talks". Sit_Rest is now Meshy's library 32 on his own rig (people.sh: Chair_Sit_Idle_F merged as
-         Sit_Rest), in its upright stretch, the window her sofa take plays in (GSOFA_WIN: the same take), its hands on his
-         thighs; his talk only while he speaks) */
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice(), Sit_Rest: GSOFA_WIN.slice() },
+         hands when he talks". Sit_Rest is now Meshy's library 58 on his own rig (people.sh: Step_to_Sit_Transition merged as
+         Sit_Rest), held in its settled end, both hands on his thighs (MK_SIT_WIN: a breath there and back); his talk only
+         while he speaks. Library 32, her calm sit, sank his fingers into his thighs: photographed in build 11's lab) */
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice(), Sit_Rest: MK_SIT_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
@@ -9557,7 +9561,7 @@
       const st = STATION.room.marcus; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* (build 9: seated in his rest as the play has it, Meshy's own, at its own pace; it was a slice of his seated talk, both
          hands raised mid-gesture) */
-      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', gsofaUp1(t - T.inn - 2.6), false);     // (R57: its upright stretch, as the play has it)
+      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', MK_SIT_WIN[0] + MK_SIT_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t - T.inn - 2.6) / MK_SIT_WIN[2])), false);   // (R57: its settled end, as the play has it)
       else if (P.acts.Sitting_Answering_Questions) pose(P, 'Sitting_Answering_Questions', 0.6 + 0.4 * Math.sin(t * 0.7), false);
     }
     /* GRANDMASTER PHO, STANDING: out of the taxi first and a step ahead on the five-foot way, the cloth bag on his
