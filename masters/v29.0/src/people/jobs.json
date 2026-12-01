@@ -38,6 +38,14 @@
    "size": 16881968,
    "task": "01a22ebe-6860-76b4-b46a-2de2cd4068f4"
   },
+  "msit2": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796387419592,
+   "prompt": "A man sits still on a wooden armchair, his back upright, facing straight ahead. Both of his hands rest flat on the tops of his thighs, halfway between his hips and his knees, palms down, fingers straight and together. His feet are flat on the floor, apart. He breathes calmly and does not move his hands at all.",
+   "size": 16881968,
+   "task": "01a23195-56b8-71bc-b13f-b7cd1dfd6777"
+  },
   "mstand": {
    "credits": 10,
    "duration": 6.0,
@@ -494,11 +502,25 @@
     "size": 56322944,
     "task": "01a2308a-f5bb-758e-9c76-3faa6234b576"
    },
+   "msit2": {
+    "credits": 3,
+    "motion": "01a23195-56b8-71bc-b13f-b7cd1dfd6777",
+    "size": 56322948,
+    "task": "01a23195-d3f3-7156-a805-9e9b543385ff"
+   },
    "mstand": {
     "credits": 3,
     "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
     "size": 56323008,
     "task": "01a2308a-f462-7724-b1fb-832ba025ef27"
+   },
+   "sit57": {
+    "actions": [
+     57
+    ],
+    "credits": 3,
+    "size": 56209936,
+    "task": "01a23193-0eaf-7070-890b-ff2338f78086"
    },
    "sit58": {
     "actions": [
