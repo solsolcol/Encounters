@@ -3778,7 +3778,9 @@
       }
       boxW(mHisWall, (LIV.x1 + BED.x0) / 2, H / 2, LIV.z1 - 0.075 + 0.075, BED.x0 - LIV.x1, H, 0.3, 1 | 16);   // the wall between his two glass walls (the passage's end)
       /* the balcony: its slab's edge, the glass balustrade and its rail, the slab's soffit seen from below by nobody */
-      boxW(mSlab, (BALC.x0 + BALC.x1) / 2, -0.2, BALC.z1, BALC.x1 - BALC.x0, 0.3, 0.12, 63);
+      /* (R83: the slab's edge stood with its top in the balcony's tiled floor, y -0.05, along its last 6 cm at the
+         balustrade's foot, grey and tile fighting there (coplanar.mjs): it lies 3 mm lower now, under the tiles) */
+      boxW(mSlab, (BALC.x0 + BALC.x1) / 2, -0.2 - 0.003, BALC.z1, BALC.x1 - BALC.x0, 0.3, 0.12, 63);
       boxW(mAlu, (BALC.x0 + BALC.x1) / 2, BALC.rail, BALC.z1 - 0.04, BALC.x1 - BALC.x0, 0.05, 0.06, 63);
       boxW(mGlassHis, (BALC.x0 + BALC.x1) / 2, BALC.rail / 2, BALC.z1 - 0.04, BALC.x1 - BALC.x0, BALC.rail - 0.05, 0.01, 1 | 2);
       wallRun(mCorrWall, 'x', LIV.z0 - 0.075, 0.15, CORR.x0, LIV.x0 - 0.15, 0, 2.6, [], { solid: false, sides: 2 });   // the corridor's near wall past his flat
@@ -3789,7 +3791,10 @@
       wallRun(mCorrWall, 'z', CORR.x1 + 0.075, 0.15, CORR.z0, CORR.z1, 0, 2.6, [], { solid: false, sides: 2 });
       wallRun(mCorrWall, 'z', CORR.x0 - 0.075, 0.15, CORR.z0, CORR.z1, 0, 2.6, [{ a0: CORR.z0 + 0.3, a1: CORR.z1 - 0.3, y0: 0.8, y1: 2.3 }], { solid: false, sides: 1 });
       quad(mGlassHis, [CORR.x0 - 0.075, 0.8, CORR.z0 + 0.3], [CORR.x0 - 0.075, 0.8, CORR.z1 - 0.3], [CORR.x0 - 0.075, 2.3, CORR.z1 - 0.3], [CORR.x0 - 0.075, 2.3, CORR.z0 + 0.3]);
-      boxW(mVeneer, HX - 3.8, 2.16, LIV.z0 - 0.15, 0.92, 0.08, 0.04, 63);                   // his door's head
+      /* (R83: the head's underside lay in the door opening's white soffit, y 2.12, for the 2 cm it reaches into the wall,
+         veneer and plaster fighting there seen from the corridor (coplanar.mjs): it sits 3 mm lower now, its underside
+         over the soffit and 3 mm down into its jambs' tops, so no gap opens over them) */
+      boxW(mVeneer, HX - 3.8, 2.16 - 0.003, LIV.z0 - 0.15, 0.92, 0.08, 0.04, 63);           // his door's head
       boxW(mAlu, HX - 3.32, 1.05, LIV.z0 - 0.16, 0.06, 0.12, 0.02, 63);                     // the keycard reader beside it
       for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
       boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
@@ -3806,7 +3811,12 @@
         }
         if (k !== 0) boxW(mDarkRoom, (BED.x0 + BED.x1) / 2, y + 1.4, LIV.z1 + 0.02, BED.x1 - BED.x0, 2.8, 0.02, 1);
       }
-      boxW(mSlab, HX - 4.75, 0, 3.0, 0.3, 24, 3.0, 63); boxW(mSlab, HX + 8.35, 0, 3.0, 0.3, 24, 3.0, 63);
+      /* (R83, 1 Dec 2026: "There is also a flickering texture back in the player's own room scene". These two walls of his
+         block start a metre inside his glass, and each one's room-side face lay in his own wall's face there, z 1.5 to 2.5:
+         at x -4.6 in the living room past the altar, and at x 8.2 at his bed's head behind the bedside stool and its clock,
+         the concrete's grey and the white paint fighting over 2.8 m² each (coplanar.mjs). Each face stands 3 mm back inside
+         his wall now, v19.3's law; its outer face is where it was) */
+      boxW(mSlab, HX - 4.75 - 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63); boxW(mSlab, HX + 8.35 + 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63);
       flush(hisG);
     }
 
