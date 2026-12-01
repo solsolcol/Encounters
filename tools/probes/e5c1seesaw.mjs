@@ -24,17 +24,17 @@ await p.waitForFunction(() => { try { return window.__enc.stage.ready() && windo
 await p.evaluate(() => window.__enc.stage.setPhase('breaking'));
 await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !!(d && d.briefing); }, null, { timeout: 300000, polling: 300 });
 await frames(10);
-await p.screenshot({ path: `${OUT}/1-brief.png` }); console.log('PIC brief', JSON.stringify(await ev()));
+await p.screenshot({ timeout: 240000, path: `${OUT}/1-brief.png` }); console.log('PIC brief', JSON.stringify(await ev()));
 const tap = async (x, y) => { const c = await p.context().newCDPSession(p);
   await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await c.detach(); };
 const btn = await p.evaluate(() => { const r = document.getElementById('evBtn').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
 await tap(btn[0], btn[1]);
 await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !!(d && d.started && !d.briefing && d.t > 1.8); }, null, { timeout: 300000, polling: 200 });
-await p.screenshot({ path: `${OUT}/2-tipped.png` }); console.log('PIC tipped', JSON.stringify(await ev()));
+await p.screenshot({ timeout: 240000, path: `${OUT}/2-tipped.png` }); console.log('PIC tipped', JSON.stringify(await ev()));
 /* the high side tapped each frame for HOLD seconds of the event's clock (a finger's real touches through CDP) */
 const t0 = (await ev()).t; let n = 0;
 for (;;) { const d = await ev(); if (!d || d.t > t0 + HOLD) break;
   if (Math.abs(d.sa) > 0.03) { await tap(d.sa > 0 ? 70 : 320, 520); n++; } else await frames(1); }
-await p.screenshot({ path: `${OUT}/3-held.png` }); console.log('PIC held', n, 'taps', JSON.stringify(await ev()));
+await p.screenshot({ timeout: 240000, path: `${OUT}/3-held.png` }); console.log('PIC held', n, 'taps', JSON.stringify(await ev()));
 console.log('errors', errs.length ? errs.join('\n') : 'none');
 await b.close();
