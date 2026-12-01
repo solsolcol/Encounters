@@ -9372,3 +9372,18 @@ each finger's kink in the picture's plane (a palm-down hand curls in that plane:
 its points together and reads noise), and the hand's length against the height (a real adult's 0.108; Grace's first
 straight-wristed picture 0.093: R53). An edit of the picture (GPT Image 2.6 through ElevenLabs when Higgsfield is out of
 credits) with the change and a preserve list keeps the person; four tries a round, the best by the numbers.
+
+## A scheduled audio change is cancelled by the very next cancel at the same moment (1 Dec 2026, R66)
+
+The Ratana chant held its playhead at each breath by setting its source's playbackRate to 0 on the audio clock, and let a
+verse go by setting it back to 1. Letting a verse go called setRate(1) — cancelScheduledValues(now) then
+setValueAtTime(1, now) — and then armHold() for the next breath, which began with cancelScheduledValues(now) again: and
+cancelScheduledValues(t) removes every event at t or later, the restart just laid among them (within one JavaScript task
+the audio clock does not move). So the take sat silent while the captions, driven by the wall clock, ran on; the last
+verse (no hold after it, so no second cancel) restarted it, and every held verse played out over his teacher's words in
+the next film. Chad heard it ("pho's chanting suddenly disappears even though the captions keep going, and it comes back
+even after pho says it is done"); no probe did, because the probe read the script's own idea of the playhead. THE LAW: an
+AudioParam's schedule is laid again WHOLE in one place from the moment of any change (cancel once, then every event that
+should stand), and a playhead that drives words on the screen is read from the audio clock, never estimated from the wall
+clock; a probe of a sound reads the audio side (`playbackRate.value`, the source's real state), not the script's.
+
