@@ -1592,6 +1592,26 @@ body.inplay .cBtn.hide{display:none}
   56%{opacity:.95;transform:scale(1)}60%{transform:scale(.78)}64%{opacity:.95;transform:scale(1)}70%,100%{opacity:0}}
 @keyframes dka{0%,18%{opacity:1}30%,68%{opacity:.5}80%,100%{opacity:1}}
 @keyframes dkb{0%,22%{transform:translateX(0);opacity:.5}32%{opacity:1}42%,58%{transform:translateX(-10px);opacity:1}68%{transform:translateX(0)}78%,100%{opacity:.5}}
+/* v29.0 · seesaw — THE SEESAW (the eighty-second seam): a plank on a pivot tips its right end down; a fingertip taps its
+   high LEFT end three times and it comes back level; it FLIPS at once, its left end down; the fingertip taps the high
+   RIGHT end and it is level again */
+#evDemo.seesaw .dssp,#evDemo.seesaw .dssk,#evDemo.seesaw .dssf{display:block}
+#evDemo .dssp{position:absolute;left:50%;top:54%;width:124px;height:9px;margin:-4px 0 0 -62px;border-radius:5px;
+  background:linear-gradient(#ECCB80,#B98A3E 60%,#7A5622);box-shadow:0 0 0 1px rgba(60,36,8,.9);animation:dssp 4.4s ease-in-out infinite}
+#evDemo .dssk{position:absolute;left:50%;top:54%;margin:5px 0 0 -11px;width:0;height:0;border-left:11px solid transparent;
+  border-right:11px solid transparent;border-bottom:18px solid #6B4A1C}
+#evDemo .dssf{position:absolute;left:50%;top:54%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.5);opacity:0;
+  animation:dssf 4.4s ease-in-out infinite}
+@keyframes dssp{0%,4%{transform:rotate(0)}12%,18%{transform:rotate(17deg)}22%{transform:rotate(11deg)}27%{transform:rotate(5deg)}32%,46%{transform:rotate(0)}
+  47%,56%{transform:rotate(-17deg)}60%{transform:rotate(-11deg)}65%{transform:rotate(-5deg)}70%,100%{transform:rotate(0)}}
+@keyframes dssf{0%,12%{opacity:0;transform:translate(-56px,-34px) scale(1)}15%{opacity:.95;transform:translate(-56px,-30px) scale(1)}
+  18%{transform:translate(-56px,-24px) scale(.8)}20%{transform:translate(-56px,-30px) scale(1)}22%{transform:translate(-54px,-22px) scale(.8)}
+  24%{transform:translate(-54px,-26px) scale(1)}26%{transform:translate(-52px,-18px) scale(.8)}30%{opacity:.95;transform:translate(-50px,-22px) scale(1)}
+  36%,49%{opacity:0;transform:translate(56px,-34px) scale(1)}53%{opacity:.95;transform:translate(56px,-30px) scale(1)}
+  56%{transform:translate(56px,-24px) scale(.8)}58%{transform:translate(56px,-30px) scale(1)}60%{transform:translate(54px,-22px) scale(.8)}
+  62%{transform:translate(54px,-26px) scale(1)}64%{transform:translate(52px,-18px) scale(.8)}68%{opacity:.95;transform:translate(50px,-22px) scale(1)}
+  74%,100%{opacity:0;transform:translate(50px,-22px) scale(1)}}
 /* v29.0 · bowl — KEEP THE WATER STILL (episode 5 chapter 1's breaking: the steady kind, named by `demo: 'bowl'`): a brass
    bowl of water seen from above, the candle's light on it drifting out of the ring at its middle as the water shivers,
    the ring going red, and a fingertip coming down on the light and drawing it back in; ripples running out from it */
@@ -1795,6 +1815,31 @@ body.inplay .cBtn.hide{display:none}
   background:radial-gradient(circle,#F7FCFF 0 30%,rgba(185,225,255,.75) 56%,rgba(120,180,240,.15) 70%,transparent 74%);
   box-shadow:0 0 calc(14px + 18px * var(--sk,0)) rgba(170,215,255,.85)}
 @keyframes sout{0%,100%{opacity:1}50%{opacity:.55}}
+/* v29.0 · THE SEESAW (the eighty-second seam): the plank across the screen's lower middle on its pivot, tilted by --sa; the
+   HIGH end lit and pulsing, and its half of the screen faintly lit (tap there); red as it nears the ground, blinking while
+   it lies there; a white flash as it flips. The halves are the screen's own (fixed), so a tap anywhere on one counts */
+#evSeesaw{position:fixed;left:50%;top:66%;width:0;height:0;pointer-events:none;z-index:1;--sw:min(80vw,460px)}
+#evSeesaw .ssgl,#evSeesaw .ssgr{position:fixed;top:0;bottom:0;width:50vw;opacity:0;transition:opacity .12s}
+#evSeesaw .ssgl{left:0;background:linear-gradient(90deg,rgba(255,226,160,.20),rgba(255,226,160,0) 85%)}
+#evSeesaw .ssgr{right:0;background:linear-gradient(270deg,rgba(255,226,160,.20),rgba(255,226,160,0) 85%)}
+#evSeesaw.tapL .ssgl,#evSeesaw.tapR .ssgr{opacity:1}
+#evSeesaw .sslevel{position:absolute;left:calc(var(--sw) / -2 - 14px);top:-1px;width:calc(var(--sw) + 28px);height:2px;
+  background:repeating-linear-gradient(90deg,rgba(170,220,250,.6) 0 10px,transparent 10px 18px)}
+#evSeesaw .ssplank{position:absolute;left:calc(var(--sw) / -2);top:-8px;width:var(--sw);height:16px;border-radius:8px;
+  background:linear-gradient(#ECCB80,#B98A3E 60%,#7A5622);box-shadow:0 0 0 1px rgba(60,36,8,.9),0 3px 12px rgba(0,0,0,.55);
+  transform:rotate(var(--sa,0deg));transform-origin:50% 50%;transition:box-shadow .15s}
+#evSeesaw .ssl,#evSeesaw .ssr{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;box-sizing:border-box;
+  border:2px solid rgba(255,236,190,.35);background:rgba(255,236,190,.08)}
+#evSeesaw .ssl{left:-10px}
+#evSeesaw .ssr{right:-10px}
+#evSeesaw.tapL .ssl,#evSeesaw.tapR .ssr{border-color:rgba(255,248,224,.98);background:rgba(255,236,190,.3);
+  box-shadow:0 0 20px rgba(255,226,160,.9);animation:ssTap .45s ease-in-out infinite}
+@keyframes ssTap{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+#evSeesaw .sspivot{position:absolute;left:-20px;top:6px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;
+  border-bottom:34px solid #6B4A1C;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+#evSeesaw.danger .ssplank{background:linear-gradient(#F2A58E,#C8483A 60%,#7A2418);box-shadow:0 0 24px rgba(232,72,58,.75)}
+#evSeesaw.ground .ssplank{animation:sout .3s ease-in-out infinite}
+#evSeesaw.flip .ssplank{box-shadow:0 0 44px rgba(255,255,255,.95),0 0 0 2px #fff}
 #event.resist .evpanel{width:min(84vw,320px);gap:6px;padding:9px 16px;background:rgba(7,8,11,.5);
   transition:border-color .25s,box-shadow .25s}
 #event.resist #evPrompt{font-size:1.02rem;letter-spacing:.16em;min-height:1.2em;transition:color .2s}
@@ -4489,7 +4534,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <span class="stencil" id="evLabel"></span>
     <!-- v10.3: the briefing's looping illustration - a tile dragged from the
          left column onto its slot on the right (shown for demo: 'drag') -->
-    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span></div>
+    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span></div>
     <!-- v9.7: THREE rings in flight, not one. A single ring had to both
          approach the next beat and show that you were late for the last one,
          and it could do neither: it froze on the target for the whole late
@@ -4510,6 +4555,9 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   <div id="evDrag" class="hide"></div>
   <!-- v22.0: STEADY — the ring the mark must stay in, and the mark -->
   <div id="evSteady" class="hide" aria-hidden="true"><i class="sring"></i><i class="sgrace"></i><b class="smark"></b></div>
+  <!-- v29.0: THE SEESAW — the two halves of the screen (the high one lit: tap there), the level line, the plank and its two
+       ends, the pivot under it -->
+  <div id="evSeesaw" class="hide" aria-hidden="true"><i class="ssgl"></i><i class="ssgr"></i><i class="sslevel"></i><span class="ssplank"><i class="ssl"></i><i class="ssr"></i></span><i class="sspivot"></i></div>
   <!-- v23.0: the hands-on kinds' hints, drawn AT the thing they are about: a craft step's fingertip and its progress
        ring at the prop, a yield's ring filling round the figure, the surface's gauge -->
   <div id="evCraft" class="hide" aria-hidden="true"><i class="cprog"></i><i class="cpath"></i><i class="cline"></i><span class="cfinger"></span></div>

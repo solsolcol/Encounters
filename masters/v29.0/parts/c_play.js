@@ -933,8 +933,15 @@
        the share of the time the light stayed in: it moves Sanity and Awareness only (v7.0). Spirit Vision held open */
     /* (the event's picture and the hands' pose are both named "bowl" in DOUBLE quotes: the same word in single quotes is
        another chapter's sound, and build.py reads a single-quoted name as this chapter asking for it) */
-    const SURGE = [8, 10, 12];
-    const BRK = { ring: 0.17, amp0: [0.28, 0.32, 0.36], amp1: [0.6, 0.72, 0.84], grace: 1.6, gap: 4.2 };
+    /* (R67, 1 Dec 2026: "the mini game is too easy, can you change the minigame instead to something like a seesaw ... The
+       player has to tap rapidly on the other side of the seesaw to get it to balance back to neutral, and the seesaw may
+       suddenly flip instantly etc." KEEP THE WATER LEVEL is the engine's SEESAW (the eighty-second seam): the spell tips the
+       water one way, harder as each surge runs and harder each surge; he taps the HIGH side to bring it level; it flips
+       without warning, sooner each surge. Three surges of 10, 12 and 14 s (they were 8, 10 and 12 of the steady kind). The
+       bowl he holds tips with it, and the hands shake as it nears the ground) */
+    const SURGE = [10, 12, 14];
+    const BRK = { band: 0.24, push0: [0.9, 1.1, 1.3], push1: [1.5, 1.8, 2.1], tap: 0.34, inst: 1.3, damp: 1.1,
+                  flip0: [3.0, 2.6, 2.2], flip1: [2.0, 1.6, 1.3], grace: 1.4, gap: 4.2, roll: 0.3 };
     const brk = { i: 0, retook: false, shares: [], spills: 0, on: false, held: null };
     function holdBowl(on) {
       if (!kit) return;
@@ -1337,7 +1344,11 @@
       flFlyTick(wdt);
       const H = fapi(), cine = st === 'cine', at = H && H.floatAt;
       /* (under a film, nothing is floated: the two things are hidden and the film draws its own) */
-      if (brk.held) { FL.bowlK = 1; if (cine) brk.held.visible = false; else if (at && at.bowl) flShow(brk.held, at.bowl, FL.bowlK, 0.24, BOWL_S); }
+      if (brk.held) { FL.bowlK = 1; if (cine) brk.held.visible = false; else if (at && at.bowl) { flShow(brk.held, at.bowl, FL.bowlK, 0.24, BOWL_S);
+        /* (R67: the bowl tips as the seesaw tips, the right side down for its right side down; level again when no event is on) */
+        const want = brk.on && kit && kit.eventActive && kit.eventActive() ? (brk.tilt || 0) : 0;
+        brk.roll = (brk.roll || 0) + (want - (brk.roll || 0)) * Math.min(1, (wdt || 0) * 12);
+        brk.held.rotation.z = -BRK.roll * brk.roll; } }
       if (phone5.g) { FL.phoneK = Math.min(1, FL.phoneK + wdt / 0.5); if (cine) phone5.g.visible = false; else if (at && at.handPhone) flShow(phone5.g, at.handPhone, FL.phoneK, 0, 0); }
     }
     function breakingBegin() {
@@ -1358,13 +1369,13 @@
     function surge(i, again) {
       if (phase !== 'breaking' || !kit || !kit.event) return;
       brk.i = i; const run = play.run, first = i === 0 && !again;
-      kit.event({ kind: 'steady', label: W.evStillTitle, brief: first ? (TOUCHY ? W.evStillTouch : W.evStillKey) : undefined, demo: "bowl",
+      kit.event({ kind: 'seesaw', label: W.evStillTitle, brief: first ? (TOUCHY ? W.evStillTouch : W.evStillKey) : undefined,
         prompt: W.evStillTitle,
-        secs: SURGE[i], ring: BRK.ring, amp0: BRK.amp0[i], amp1: BRK.amp1[i], tug0: 0.35 + 0.1 * i, tug1: 0.7 + 0.15 * i, tugGap0: 2.0, tugGap1: 1.1,
-        grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
+        secs: SURGE[i], band: BRK.band, push0: BRK.push0[i], push1: BRK.push1[i], tap: BRK.tap, inst: BRK.inst, damp: BRK.damp,
+        flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
         onBegin: () => { if (!live(run)) return; RATANA.release(1); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 }); },
-        onDrift: (k) => { if (kit.tremble) kit.tremble(0.25 + 0.6 * Math.min(1, k), { secs: 0.15 }); brk.drift = k; },
-        onTug: () => { sfx5('u51tremor', 0.32 + 0.08 * i); }
+        onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a); },
+        onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); }
       }).then(r => {
         if (!live(run) || !r || r.aborted) return;
         RATANA.swell(false); if (kit.tremble) kit.tremble(0, { secs: 0.6 });

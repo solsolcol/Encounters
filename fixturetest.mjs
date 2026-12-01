@@ -1125,6 +1125,7 @@ await lbl('press');
   };
   K.bowlDemo = await demo('bowl', ['.dbo', '.dbor', '.dbol', '.dbof'], '.dqr');
   K.circleDemo = await demo('circle', ['.dcib', '.dcit', '.dcis', '.dcif'], '.dtc');
+  K.seesawDemo = await demo('seesaw', ['.dssp', '.dssk', '.dssf'], '.dbo');   // v29.0: the seesaw's own picture
 }
 await settle();
 
@@ -1347,6 +1348,42 @@ r = await runEvent({ kind: 'steady', secs: 0.4, lead: 0.1, grace: 5, brief: 'Kee
       && getComputedStyle(dm.querySelector('.dqm')).display !== 'none' && getComputedStyle(dm.querySelector('.dqf')).display !== 'none';
   });
   await tapOnce();                      // START
+});
+/* v29.0: THE SEESAW (the eighty-second seam). Left alone, the push lays it on the ground and it SLIPS: lost on that
+   frame, the chapter told (onSlip), the floor paid. Tapped on its HIGH side (real PointerEvents on the overlay, on the half
+   of the screen the plank's high end is on, every frame: the v18.3 law) it is HELD near level to the end through its flips
+   and pays; and the keys: D taps the right side down, A the left */
+r = await runEvent({ kind: 'seesaw', secs: 4, push0: 2.5, push1: 2.5, inst: 1.4, flipGap0: 9, flipGap1: 9, grace: 0.5, lead: 0.2,
+                     award: { stat: 'awareness', lo: -3, hi: 2 }, slipTag: '__wslip' }, null);
+K.evSeesawSlips = r.kind === 'seesaw' && !r.ok && r.delta === -3 && await p.evaluate(() => window.__wslip >= 1);
+r = await runEvent({ kind: 'seesaw', secs: 3, push0: 0.3, push1: 0.3, inst: 0.3, damp: 3, tap: 0.6, flipGap0: 1.0, flipGap1: 1.0, band: 0.35,
+                     grace: 30, lead: 0.2, award: { stat: 'awareness', lo: -3, hi: 2 } }, async () => {
+  await p.evaluate(() => new Promise(done => {
+    const host = document.getElementById('event');
+    const fire = (type, cx) => host.dispatchEvent(new PointerEvent(type, { pointerType: 'touch', pointerId: 9, isPrimary: true, clientX: cx, clientY: innerHeight * 0.5, bubbles: true, cancelable: true }));
+    const f = () => {
+      if (window.__evR !== null) return done();
+      const d = window.__enc.kitDebug().event;
+      if (d && d.started && !d.briefing && d.t > 0.25 && Math.abs(d.sa) > 0.04) { const x = d.sa > 0 ? innerWidth * 0.15 : innerWidth * 0.85; fire('pointerdown', x); fire('pointerup', x); }
+      requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  }));
+});
+K.evSeesawHeld = r.kind === 'seesaw' && r.ok && r.score >= 0.5 && r.delta > 0 && r.hits > 0;
+if (!K.evSeesawHeld) console.log('seesaw held', JSON.stringify(r));
+r = await runEvent({ kind: 'seesaw', secs: 3, push0: 0, push1: 0, inst: 0, damp: 0.5, tap: 0.3, flipGap0: 99, flipGap1: 99, grace: 30, lead: 0.1 }, async () => {
+  await untilT(0.3);
+  const a0 = await p.evaluate(() => window.__enc.kitDebug().event.sa);
+  for (let i = 0; i < 3; i++) { await p.keyboard.press('KeyD'); }
+  await p.waitForFunction((a) => { const d = window.__enc.kitDebug().event; return !d || d.sa > a + 0.05; }, a0, { timeout: 30000 }).catch(() => {});
+  const a1 = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d ? d.sa : null; });
+  for (let i = 0; i < 6; i++) { await p.keyboard.press('KeyA'); }
+  await p.waitForFunction((a) => { const d = window.__enc.kitDebug().event; return !d || d.sa < a - 0.05; }, a1, { timeout: 30000 }).catch(() => {});
+  const a2 = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d ? d.sa : null; });
+  K.evSeesawKeys = a1 != null && a2 != null && a1 > a0 + 0.05 && a2 < a1 - 0.05;
+  if (!K.evSeesawKeys) console.log('seesaw keys', a0, a1, a2);
+  await p.evaluate(() => window.__enc.kit.abortEvent());
 });
 /* v22.0: a TIMED event's own words — `waitWord` until the window opens, `goWord` after */
 r = await runEvent({ kind: 'timed', open: 0.5, close: 3, waitWord: 'Hold...', goWord: 'LET GO' }, async () => {

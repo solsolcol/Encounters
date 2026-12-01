@@ -299,6 +299,11 @@ Object.assign(window.__TEXT__, {
   'event.steadyOut':     'BRING IT BACK',
   'event.steadyWhere':   'Drag anywhere to keep it inside the ring',
   'event.steadyWhereKey': 'Hold the mouse button and drag to keep it in the ring',
+  'event.seesaw':        'KEEP IT LEVEL',                      // v29.0: the seesaw
+  'event.seesawHigh':    'TAP THE HIGH SIDE!',
+  'event.seesawFlip':    'IT FLIPPED!',
+  'event.seesawWhere':   'Tap the side of the screen that is up. It can flip without warning.',
+  'event.seesawWhereKey': 'Press A or ← for the left side, D or → for the right, or click that side. It can flip without warning.',
   /* v23.0: the hands-on kinds — a craft's five steps (the order; where a finger goes; where a desktop's goes), the
      yield, the surface */
   'event.craft':         'CAREFULLY',

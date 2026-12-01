@@ -5370,6 +5370,7 @@ const EV_DEMO = {
   breath: 'breath',                      // v26.0: a ring that opens under a held fingertip into its band, and shuts when the finger lifts
   gate: 'gate',                          // v26.3: a fingertip dragging a little gate open, lights coming through it, and dragging it shut
   guard: 'guard',                        // v27.0: an eye lit, its wave running out; a green shape drifting at a person; a fingertip's flick of water and the shape gone
+  seesaw: 'seesaw',                      // v29.0: a plank tipping, a fingertip tapping its high end down to level, then a sudden flip and the other end tapped
 };
 const EV_DEFAULT = {
   tap:       { secs: 4 },
@@ -5453,14 +5454,21 @@ const EV_DEFAULT = {
      START, and the moment START is pressed the event answers { ok: true } and PLAY comes back (the walk, the look, Spirit
      Vision, the holy water), because the minigame is the room itself. What stands while it runs is the chapter's: its
      progress drawn along the foot of the objective (kit.bar). Episode 4 chapter 4's blessing */
-  guard:     { secs: 0 }
+  guard:     { secs: 0 },
+  /* v29.0: THE SEESAW (the eighty-second seam, see evSeesawFrame): `push0`/`push1` how hard one side is pushed down (a
+     full tilt's share a second, squared) from its start to its end, `inst` how a tilted plank falls further by itself,
+     `damp` its friction, `tap` what one tap on a side gives that side at once, `flipGap0`/`flipGap1` the seconds between
+     flips (0.6 to 1.4 of that), `flipKeep` how much tilt a flip keeps (on the other side), `band` the share of a full
+     tilt that counts as level, `grace` how long it may rest on the ground, `maxDeg` the plank's full tilt as drawn */
+  seesaw:    { secs: 10, lead: 0.8, band: 0.22, push0: 1.0, push1: 2.1, inst: 1.4, damp: 1.1, tap: 0.34,
+               flipGap0: 2.8, flipGap1: 1.4, flipKeep: 0.9, grace: 1.3, pass: 0.5, maxDeg: 24 }
 };
 // the literals texttest looks for; the kind picks the row
 const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', hold: 'event.hold',
                    stabilise: 'event.stabilise', heartbeat: 'event.heartbeat', focus: 'event.focus',
                    sequence: 'event.sequence', match: 'event.match', resist: 'event.resist',
                    steady: 'event.steady', craft: 'event.craft', yield: 'event.yield', surface: 'event.surface',
-                   change: 'event.change', breath: 'event.breath', gate: 'event.gate' };
+                   change: 'event.change', breath: 'event.breath', gate: 'event.gate', seesaw: 'event.seesaw' };
 /* ------------------------------------------------------ v9.3 · THE LADDER
    Chad, of the minigames: "no stakes, no damage, no repercussions ... they
    were supposed to require precise timing to pass, and every mistimed tap or
@@ -5809,7 +5817,7 @@ function evBrief() {
   $('evMatch').classList.add('hide');
   $('evDot').classList.add('hide');
   $('evSteady')?.classList.add('hide');   // v22.0
-  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring)
+  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank)
   snd('uiclick', 0.3);
 }
 function evStart() {
@@ -5854,7 +5862,7 @@ function evBegin() {
      blank panel, and a player was asked to time a press against nothing:
      Chad, of it, "The minigame seems broken and im not sure what its
      supposed to do." Episode 1 declares no events, so it cannot reach this. */
-  $('evTrack').classList.toggle('hide', !(e.kind === 'mash' || e.kind === 'hold' || e.kind === 'stabilise' || e.kind === 'tap' || e.kind === 'match' || e.kind === 'sequence' || e.kind === 'resist' || e.kind === 'steady' || e.kind === 'craft' || e.kind === 'yield'));   // (v23.0: and the hands-on two, their progress)
+  $('evTrack').classList.toggle('hide', !(e.kind === 'mash' || e.kind === 'hold' || e.kind === 'stabilise' || e.kind === 'tap' || e.kind === 'match' || e.kind === 'sequence' || e.kind === 'resist' || e.kind === 'steady' || e.kind === 'craft' || e.kind === 'yield' || e.kind === 'seesaw'));   // (v23.0: and the hands-on two, their progress)
   $('evBar').style.width = (e.kind === 'mash' ? e.bar * 100 : e.kind === 'match' ? 100 : 0) + '%';
   $('evItem').classList.toggle('hide', e.kind !== 'sequence');
   $('evDemo').classList.add('hide');       // v10.3: the briefing's illustration goes with the briefing
@@ -5874,6 +5882,7 @@ function evBegin() {
   if (e.kind === 'surface') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.surfaceWhere' : 'event.surfaceWhereKey');
   if (e.kind === 'breath') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.breathWhere' : 'event.breathWhereKey');   // v26.0 (a press anywhere: it keeps the lock, as a yield does)
   if (e.kind === 'gate') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.gateWhere' : 'event.gateWhereKey');         // v26.3 (a drag anywhere, up or down)
+  if (e.kind === 'seesaw') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.seesawWhere' : 'event.seesawWhereKey');   // v29.0: which half to tap
   if (e.kind === 'sequence') evShowItem();
   /* v9.4: a drag needs a cursor, and under pointer lock there is none - the
      mouse's clientX/clientY freeze, so the tiles could never be picked up.
@@ -5896,6 +5905,8 @@ function evBegin() {
   else if (e.kind === 'surface') document.exitPointerLock?.();
   /* v26.3: and the gate is dragged, so it needs the cursor back as the surface does */
   else if (e.kind === 'gate') document.exitPointerLock?.();
+  /* v29.0: the seesaw is tapped on a HALF of the screen: a desktop's click needs its cursor back to say which */
+  else if (e.kind === 'seesaw') { evSeesawBuild(e); document.exitPointerLock?.(); }
   /* v24.0: WHAT CHANGED? is a tap ON the thing — a desktop needs its cursor back (as the graded focus) */
   else if (e.kind === 'change') { evChangeBuild(e); document.exitPointerLock?.(); $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.changeWhere' : 'event.changeWhereKey'); }
   snd('uiclick', 0.3);
@@ -5946,7 +5957,7 @@ function evResolve(extra) {
     $('evDot').classList.add('hide'); $('evDrag').classList.add('hide');
     $('evDot').classList.remove('steady', 'pop');   // v21.2: a steady light's own look goes with its event
     $('evSteady')?.classList.add('hide');            // v22.0: and the steady ring with its
-    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's)
+    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's)
     $('evMatch').classList.add('hide');
     $('evIcon').textContent = ''; $('evCombo').textContent = '';
     $('evSrc').textContent = ''; $('evDst').textContent = '';
@@ -6149,6 +6160,8 @@ function evPress(x, y, pid, ts) {
      because the event was still "down". A held key cannot cheat it: evKey
      drops auto-repeat before it gets here. */
   if (ev && ev.started && !ev.briefing && ev.kind === 'resist' && ev.down) { resistTap(ev); return; }
+  /* v29.0: and on the SEESAW every finger is a tap on the half it lands on, held or not (two thumbs drum) */
+  if (ev && ev.started && !ev.briefing && ev.kind === 'seesaw') { seesawTap(ev, x, 0); return; }
   const e = ev; if (!e || !e.started || e.down) return;
   if (e.briefing) {                          // v8.7: START closes the briefing; nothing else counts
     const locked = !!document.pointerLockElement;   // (v22.3, L8-1: read before evBegin hands a STEADY drag the pointer back)
@@ -6460,6 +6473,96 @@ function evSteadyFrame(e, o, wdt, bar) {
   if (e.outRun >= o.grace) {
     // she slipped: lost, on this frame
     e.slipped = true;
+    if (typeof o.onSlip === 'function') { try { o.onSlip(0); } catch {} }
+    evResolve({ ok: false, score: 0 });
+  } else if (e.t >= o.secs) {
+    evResolve({ ok: e.share >= o.pass, score: e.share });
+  }
+}
+/* ---------------------------------------------------------- v29.0 · THE SEESAW (the eighty-second seam)
+   Chad, 1 Dec 2026 (R67 of docs/V29.0-E5C1-PLAN.md): "Also the mini game is too easy, can you change the minigame instead to
+   something like a seesaw, and the player has to balance the other side of the seesaw when it suddenly flips around or
+   something. Make it more challenging. The player has to tap rapidly on the other side of the seesaw to get it to balance
+   back to neutral, and the seesaw may suddenly flip instantly etc."
+   A plank on a pivot across the screen's lower middle. One side is pushed DOWN (`sdir`), harder as the event runs (push0
+   to push1), and a tilted plank falls further by itself (`inst`); a TAP on a half of the screen pushes THAT side down
+   (`tap`, at once), so the tap that levels it is on the HIGH side (A or ←, D or →, or a click on that half, on a desktop).
+   Without warning it FLIPS: the tilt jumps to the other side (`flipKeep` of it) and the push turns round, every flipGap0
+   to flipGap1 seconds (0.6 to 1.4 of that, a seeded stream, so a run is the same run every time). Scored on the share of
+   the time it stood within `band` of level; resting on the ground (a full tilt) for `grace` seconds together it SLIPS
+   (`onSlip`) and is lost on that frame. A chapter is told the tilt every frame (`onTilt(a, level, t)`: a from -1, the left
+   side down, to 1, the right side down) and each flip (`onFlip(dir)`), so its world tips with it. Integrated on the
+   event's wall step in sub-steps of at most 1/60 s; taps before its `lead` are not counted. Its own picture under the
+   briefing's title (EV_DEMO, #evDemo.seesaw); its plank #evSeesaw (shell.html). No chapter before episode 5 opens one */
+function evSeesawBuild(e) {
+  const o = e.o, el = $('evSeesaw');
+  let q = (+o.seed || 11) * 9301 + 49297;
+  e.rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+  e.sa = 0; e.sv = 0; e.sdir = e.rnd() < 0.5 ? -1 : 1; e.sinT = 0; e.sliveT = 0; e.sground = 0; e.sflips = 0; e.sflipAt = -9; e.staps = 0; e.sq = [];
+  e.snextFlip = (o.lead ?? 0.8) + (+o.flipGap0) * (0.7 + 0.6 * e.rnd());
+  e.ssBuilt = true;
+  if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground'); el.style.setProperty('--sa', '0deg'); }
+}
+/* a tap on a side: `side` -1 the left, 1 the right, or 0 to read it from where it landed (`x`; the middle 4 % is neither) */
+function seesawTap(e, x, side) {
+  if (!e || e.kind !== 'seesaw' || !e.ssBuilt) return;
+  let s = side;
+  if (!s) { if (x == null) return; const dx = x - innerWidth / 2; if (Math.abs(dx) < innerWidth * 0.02) return; s = dx < 0 ? -1 : 1; }
+  if (e.t <= (e.o.lead ?? 0.8)) return;
+  e.sq.push(s); e.staps++; e.hits++;
+  snd('uiclick', 0.1, s < 0 ? 1.15 : 1.3);
+  if (e.o.haptic !== false) haptic(8);
+}
+function evSeesawFrame(e, o, wdt, bar) {
+  if (!e.ssBuilt) evSeesawBuild(e);
+  const lead = o.lead ?? 0.8, u = Math.min(1, Math.max(0, e.t / o.secs));
+  for (const s of e.sq) e.sv += s * (+o.tap);
+  e.sq.length = 0;
+  let left = wdt;
+  while (left > 1e-6) {
+    const h = Math.min(left, 1 / 60); left -= h;
+    const tt = e.t - left;                                  // the moment this sub-step ends
+    if (tt <= lead) continue;
+    if (tt >= e.snextFlip) {
+      // THE FLIP: the tilt to the other side at once, the push turned round
+      e.sa = -e.sa * (o.flipKeep ?? 0.9); e.sv = -e.sv * 0.3; e.sdir = -e.sdir; e.sflips++; e.sflipAt = tt;
+      const gap = (+o.flipGap0) + ((+o.flipGap1) - (+o.flipGap0)) * u;
+      e.snextFlip = tt + gap * (0.6 + 0.8 * e.rnd());
+      if (typeof o.onFlip === 'function') { try { o.onFlip(e.sdir); } catch {} }
+      if (o.haptic !== false) haptic([30, 30, 30]);
+    }
+    const push = (+o.push0) + ((+o.push1) - (+o.push0)) * u;
+    e.sv += (e.sdir * push + (+o.inst) * e.sa - (+o.damp) * e.sv) * h;
+    e.sa += e.sv * h;
+    if (e.sa > 1) { e.sa = 1; if (e.sv > 0) e.sv = 0; } else if (e.sa < -1) { e.sa = -1; if (e.sv < 0) e.sv = 0; }
+    e.sliveT += h;
+    if (Math.abs(e.sa) <= (+o.band)) e.sinT += h;
+    if (Math.abs(e.sa) >= 0.999) e.sground += h; else e.sground = 0;
+  }
+  const level = Math.abs(e.sa) <= (+o.band), live = e.t > lead;
+  const el = $('evSeesaw'), deg = +o.maxDeg || 24;
+  if (el) {
+    el.style.setProperty('--sa', (deg * e.sa).toFixed(2) + 'deg');
+    /* (the HIGH side is the one to tap: the right side down lights the left) */
+    const L = live && e.sa > 0.04, R = live && e.sa < -0.04;
+    el.classList.toggle('tapL', L); el.classList.toggle('tapR', R);
+    el.classList.toggle('flip', e.t - e.sflipAt < 0.3);
+    el.classList.toggle('danger', live && Math.abs(e.sa) > 0.72);
+    el.classList.toggle('ground', e.sground > 0);
+    el.style.setProperty('--sg', Math.min(1, e.sground / Math.max(0.1, +o.grace || 1)).toFixed(3));
+  }
+  const host = evEl();
+  if (host) {
+    host.classList.toggle('danger', live && Math.abs(e.sa) > 0.72);
+    const want = !live ? (o.prompt || T('event.seesaw')) : e.t - e.sflipAt < 0.7 ? (o.flipWord || T('event.seesawFlip'))
+               : !level ? (o.highWord || T('event.seesawHigh')) : (o.prompt || T('event.seesaw'));
+    const pe = $('evPrompt'); if (pe && pe.textContent !== want) pe.textContent = want;
+  }
+  if (bar) bar.style.width = (100 * u).toFixed(1) + '%';
+  if (typeof o.onTilt === 'function') { try { o.onTilt(e.sa, level, e.t); } catch {} }
+  e.share = e.sliveT > 0 ? e.sinT / e.sliveT : 1;
+  if (e.sground >= (+o.grace)) {
+    // on the ground too long: lost, on this frame
     if (typeof o.onSlip === 'function') { try { o.onSlip(0); } catch {} }
     evResolve({ ok: false, score: 0 });
   } else if (e.t >= o.secs) {
@@ -7078,6 +7181,7 @@ function evFrame(dt, dLookX, dLookY) {
     case 'surface': evSurfaceFrame(e, o, wdt); break;      // v23.0: the thirty-ninth
     case 'breath': evBreathFrame(e, o, wdt); break;        // v26.0: the forty-sixth
     case 'gate': evGateFrame(e, o, wdt); break;            // v26.3: the forty-ninth
+    case 'seesaw': evSeesawFrame(e, o, wdt, bar); break;   // v29.0: the eighty-second
     case 'stabilise': {
       if (!e.down) { if (e.t > o.grace && e.downAt < 0) evResolve({ ok: false, score: 0 }); break; }
       const steady = 1 - Math.min(1, e.look / o.tol);
@@ -7252,6 +7356,11 @@ function evKey(e, isDown) {
     if (e.code === 'KeyS' || e.code === 'ArrowDown') ev.gKeyDown = isDown; else ev.gKeyUp = isDown;
     return true;
   }
+  /* v29.0: the seesaw's halves on a keyboard: A or ← the left, D or → the right, each press a tap (a held key once) */
+  if (ev.kind === 'seesaw' && !ev.briefing && /^(KeyA|ArrowLeft|KeyD|ArrowRight)$/.test(e.code)) {
+    e.preventDefault(); if (isDown && !e.repeat) seesawTap(ev, null, (e.code === 'KeyA' || e.code === 'ArrowLeft') ? -1 : 1); return true;
+  }
+  if (ev.kind === 'seesaw' && !ev.briefing && (e.code === 'Space' || e.code === 'KeyE')) { e.preventDefault(); return true; }   // (a key with no side is no tap)
   if (e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'KeyE' && !up) return false;
   /* v24.2 (L1-4): a key still held from the press that OPENED a hold — E on the jug, on a child — is that hold: its
      first repeat begins it (a briefing's START never comes from one; a key held from a step before stays needUp's).
@@ -9883,6 +9992,9 @@ function kitDebug() {
                          /* v22.0: the steady ring — where the mark is (px from the
                             ring's centre), the ring's radius, the share held */
                          mx: ev.mx, my: ev.my, R: ev.R, share: ev.share, outRun: ev.outRun,
+                         /* v29.0: the seesaw — its tilt (-1 the left side down, 1 the right), its speed, the side pushed down,
+                            its flips, the taps counted, how long it has lain on the ground */
+                         sa: ev.sa, sv: ev.sv, sdir: ev.sdir, sflips: ev.sflips, staps: ev.staps, sground: ev.sground,
                          /* v23.0: the hands-on kinds — a craft's step and its progress, a yield's fill, a surface's level */
                          si: ev.si, sk: ev.sk, steps: ev.steps ? ev.steps.length : undefined, care: ev.care, keyHeld: !!ev.keyHeld,
                          yk: ev.yk, lv: ev.lv, slips: ev.slips, goalT: ev.goalT, pulls: ev.pullN,

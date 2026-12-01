@@ -679,7 +679,9 @@
       eventDemos: {
         bowl: { kind: 'steady', label: 'THE BOWL', brief: 'Keep the light inside the ring.', demo: 'bowl', secs: 2, lead: 0.2, grace: 5 },
         circle: { kind: 'craft', label: 'THE CIRCLE', brief: 'Lay the thread all the way round you.', demo: 'circle',
-                  at: { sx: 0.5, sy: 0.5 }, steps: [{ g: 'twist', turns: 1 }] }
+                  at: { sx: 0.5, sy: 0.5 }, steps: [{ g: 'twist', turns: 1 }] },
+        /* v29.0: the seesaw kind (the eighty-second seam: episode 5 chapter 1's breaking, R67), its own picture */
+        seesaw: { kind: 'seesaw', label: 'THE SEESAW', brief: 'Tap the high side to keep it level.', secs: 2, lead: 0.2, grace: 5 }
       }
     });
   }
