@@ -3520,7 +3520,10 @@
         boxW(mTimber, xm, (WIN.sill + WIN.head) / 2, w.z0 + fr / 2, 0.1, WIN.head - WIN.sill, fr, 63); boxW(mTimber, xm, (WIN.sill + WIN.head) / 2, w.z1 - fr / 2, 0.1, WIN.head - WIN.sill, fr, 63);
         boxW(mTimber, xm, (WIN.sill + WIN.head - WIN.fan) / 2 + 0.0, zm, 0.09, WIN.head - WIN.fan - WIN.sill, 0.05, 63);
         boxW(mTimber, xm, WIN.head - WIN.fan, zm, 0.1, 0.06, fw, 63);
-        boxW(mTimber, X - 0.03, WIN.sill - 0.02, zm, 0.1, 0.04, fw + 0.1, 63);
+        /* (R42, 1 Dec 2026: "the window side in the house, has a flickering texture": the sill board's top lay in the white
+           reveal's own plane at 0.42 for its last 2 cm into the wall, white and brown fighting there (coplanar.mjs); it
+           stands 3 mm proud of the reveal now, v19.3's law) */
+        boxW(mTimber, X - 0.03, WIN.sill - 0.02 + 0.003, zm, 0.1, 0.04, fw + 0.1, 63);
         /* the panes: the casements' glass (night: dark, the reflection behind), the fanlight's */
         quad(mPaneNight, [xm - 0.01, WIN.sill + fr, w.z1 - fr], [xm - 0.01, WIN.sill + fr, w.z0 + fr], [xm - 0.01, WIN.head - fr, w.z0 + fr], [xm - 0.01, WIN.head - fr, w.z1 - fr]);
         solidBox(0.12, 2.4, fw, xm, 1.2, zm);
@@ -4162,7 +4165,10 @@
          reflect.strength(k)      the whole reflection's strength 0..1 (the glass's; 1 by default)
          reflect.state()          { on, k, people: { id: { face, turn, k, twins } } } (a probe's) */
     const MIRROR_X = FRONT.x1;
-    const MIRROR = new THREE.Matrix4().set(-1, 0, 0, 2 * MIRROR_X, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+    /* (R42: the copy is laid 3 mm low, so no surface of it shares a plane with the street's (her flat's floor, copied out
+       past the glass, lay in the shophouse row's ledge at 0 from x 2.98 to 3.1) or with her flat's own near the glass
+       (the ceiling at 3.4): coplanar.mjs's pairs; 3 mm in a faint copy behind dark glass is never seen) */
+    const MIRROR = new THREE.Matrix4().set(-1, 0, 0, 2 * MIRROR_X, 0, 1, 0, -0.003, 0, 0, 1, 0, 0, 0, 0, 1);
     const mirrorG = new THREE.Group(); mirrorG.name = 'the reflection'; mirrorG.visible = false; world.add(mirrorG);
     const REFL_K = 0.36;                                                // how bright the room is in the glass, before the pane
     const reflMats = new Map();
@@ -6365,8 +6371,12 @@
     /* (build 9, MEASURED on both rigs every 0.2 s: Meshy's plain Idle (library 0, 4.0 s) turns the whole body one way from 0.8
        to 1.6 s and the other from 2.0 to 3.2 s, the hands swinging 0.35 m across it; behind Grace in the keepsake at 8 s, from
        the lens across the table, Marcus read as reaching out to take her. Its calm stretch, 0.05 to 0.6 s (the hands within
-       2 cm, the head still), is all that plays, there and back at the take's own pace at its fastest: v8.0's rule) */
-    const IDLE_WIN = [0.05, 0.55, 1.75];
+       2 cm, the head still), was all that played in build 9, there and back at the take's own pace at its fastest: v8.0's rule) */
+    /* (build 10, R42 "Cant you just make him stand idle normally": both now stand in `mstand`, Meshy's written stand laid on
+       each rig by Meshy (5.97 s; its hips travel 1.2 cm aside, 3.1 cm back and forth, 0.3 cm up, at most 0.1 m a second),
+       named Idle; the whole of it plays, there and back on a cosine, its fastest moment the take's own pace: pi x 5.8 / 18.2
+       = 1.0 (a written take is not a loop: v26.0) */
+    const IDLE_WIN = [0.05, 5.8, 18.2];
     { const S0 = at0('room', 'grace');
       /* (R35/R36/R37, Chad, 30 Nov 2026: her takes are Meshy's own on her own Meshy rig, played AS THEY COME (people.sh): no
          window cut from a take, no head damped, no pelvis turned upright, no hand, wrist or finger laid. She is only seated:
@@ -6380,7 +6390,14 @@
       cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true, win: { gsofa: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
-      cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
+      cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      /* (R43, 1 Dec 2026: "Did you apply some finger manipulation again?" YES, found that day: the hands' pass copied in from
+         chapter 5 (handsTrue: each finger's two outer joints forced onto one hinge read off the knuckles' line at rest and
+         held between -5 and 115 degrees, each knuckle's roll taken out, the wrist's twist past 25 degrees half given to the
+         forearm) ran on her and on Marcus every frame, rebending Meshy's takes; on rigs whose fingers were fanned at rest it
+         bent them sideways, the claws of R42 and R44. It never runs on these two: their hands are Meshy's takes as they come,
+         R35-R37. `ht` null is "no pass for this body": handsTrue makes its pass once, when `ht` is still undefined) */
+      cast.grace.ht = null; }
     /* HER FEET FLAT WHEN SHE STANDS (PLAY, 27 Nov; MEASURED, tools/probes/e5c1lab.mjs: at the end of `rise` her ankles stand
        0.19 m up and her toes 0.03, against 0.125 and 0.028 standing in her Idle_3. The written take stands her up on tiptoe,
        and grounded by her toes she was held 7 cm up with her heels in the air for the whole of a stand-up: "floating"). The
@@ -6448,7 +6465,8 @@
       cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
-      cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
+      cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      cast.marcus.ht = null; }   // (R43: no hands' pass on him: Grace's note above)
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
     /* (his hands clasped loosely in his lap, as a man waiting does (pexels 5699431), laid as Grace's (claspHands): his
        rig's bind holds the palms FORWARD (measured from its file: palms facing +z, arms at its sides), so a palm laid flat
@@ -9414,6 +9432,9 @@
        inside, standing just inside the door facing the room, her reflection facing the stairs; then to the sofa (the play's
        place), her reflection turning to follow a beat late */
     const GR_REST1 = ['Idle', 2.2, 1, true, IDLE_WIN];   // (build 9: Meshy's plain Idle, its calm stretch: c_cast.js IDLE_WIN)
+    /* her sit (below): where her hips stand in the rise take's standing moment against the group at the seat, facing it
+       (x, z in metres, measured on her body: people/RECORD.md), and how long the sofa take takes over from the rise */
+    const GR_SIT1 = { off: [0.06, 0.34], out: 0.4 };
     /* her sofa take in its UPRIGHT STRETCH on a film's clock (c_cast.js GSOFA_WIN, the play's own window: the take folds her
        over from 4 to 10 s, build 9), there and back on a cosine as the play's window runs it */
     const gsofaUp1 = (t) => GSOFA_WIN[0] + GSOFA_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / GSOFA_WIN[2]));
@@ -9441,12 +9462,26 @@
       /* to the sofa: her walk, and at the sofa her turn and her sitting down (her rise played backward: people/RECORD.md) */
       /* (her pace is her path's own length over the walk's seconds, OP51.sofaWalk, so the sounds and the black that follow
          her land with her: z_tail.js) */
-      const pts = OPEN1.graceSofa, v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
-      if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, Math.PI, { ry0: G.ry, y: 0 });
-      else { const st = STATION.room.grace, u = c01((t - T.sofaSit) / (T.seated - T.sofaSit));
-        if (P.acts.rise) { put(P, lp(pts[3][0], st.x, smo(u)), lp(pts[3][1], st.z, smo(u)), st.ry, 0); pose(P, 'rise', lp(4.9, 0.05, smo(u)), false); }
-        else put(P, st.x, st.z, st.ry, 0);
-        if (u >= 1 && P.acts.gsofa) pose(P, 'gsofa', 0.25, false); }
+      /* HER SIT (R42, 1 Dec 2026: "when grace sits down she flickers and disappears before reappearing again in a jerky
+         manner"; build 9's film played and read frame by frame: at T.sofaSit she spun 151 degrees in one frame, her walk's
+         end turn, toward the wrong way, cut off by the seat's facing set at once; her hips jumped 0.34 m forward and 5 cm up,
+         the rise take's standing hips standing 0.34 m in front of its seated ones while the group was still at the path's
+         end; she slid 0.67 m to the seat over two seconds standing still; and the rise played backward pressed its whole
+         standing up into 0.2 s, 4.7 s of take in 2 s, eased). NOW her walk ends where the take's standing hips are with the
+         group at the seat (GR_SIT1.off, measured on her body) and turns her to the seat's own facing; the take plays backward
+         AT ITS OWN PACE from standing (T.sitFrom) to settled (T.sitTo), eased in from her rest over T.sitBlend while the
+         group goes from her feet to the seat by that same weight (so her hips stay where they are), and eased out into her
+         sofa take at T.seated over GR_SIT1.out */
+      const st = STATION.room.grace, pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + GR_SIT1.off[0], st.z + GR_SIT1.off[1]]]);
+      const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
+      if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0 });
+      else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
+        const c = Math.max(T.sitTo, T.sitFrom - (t - T.sofaSit));
+        if (P.acts.rise) { put(P, lp(e[0], st.x, k), lp(e[1], st.z, k), st.ry, 0);
+          const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
+          if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
+          else pose(P, 'rise', c, false, GR_REST1[0], 1 - k, restTime1(GR_REST1, t)); }
+        else put(P, st.x, st.z, st.ry, 0); }
       /* her reflection: it faced the stairs; it turns to follow her a beat late (0.8 s behind her own turn) */
       if (WORLD.reflect) { const lag = smo(c01((t - T.sofa - 0.8) / 1.1)); WORLD.reflect.set('grace', { face: lag >= 1 ? null : GRACE_FACE_STAIRS() + angTo(GRACE_FACE_STAIRS(), P.group.rotation.y) * lag, turn: 0 }); }
     }
@@ -12786,7 +12821,13 @@
     T.sofa = T.inn + 9.3;                                       // she comes to the sofa; her reflection follows a beat late
     /* (her walk from the door round the sofa's end, 4.15 m at a metre a second with its easing, and her sitting by her rise
        played backward: she is seated on the sofa, as the play keeps her, before the picture goes: PLAY.md 2, v5.25) */
-    T.sofaWalk = 4.6; T.sofaSit = T.sofa + T.sofaWalk + 0.4; T.seated = T.sofaSit + 2.0;
+    /* (R42, 1 Dec 2026: her walk's end turn to the seat's facing takes 0.6 s and is let finish before she sits; her rise is
+       played backward at its own pace from its standing moment, 3.45 s into it, to her settled seat at 1.15, the first
+       0.35 s eased in from her rest: c_yfilm.js, her sit) */
+    T.sofaWalk = 4.6; T.sofaSit = T.sofa + T.sofaWalk + 0.7; T.sitFrom = 3.45; T.sitTo = 1.15; T.sitBlend = 0.35;
+    T.seated = T.sofaSit + (T.sitFrom - T.sitTo);
+    /* (her weight lands as the take passes 2.2 s on its way back, 1.25 s after the sit begins; the sound's own peak 0.43 s in) */
+    T.sofaGive = T.sofaSit + (T.sitFrom - 2.2) - 0.43;
     T.black = Math.max(T.inn + 14.0, T.seated + 0.7);          // black: the title over it
     T.end = T.black + 1.7;
     /* (M1's last sound is 57.9 s into it, its held unresolved chord: it comes in a little later than the plan's 3.5 s so the
@@ -12835,7 +12876,7 @@
     sfx(T.o3, 'zv51o3', 1);                                                    // "She had let us in. But something kept turning her back to the door."
     sfx(T.gecko, 'u51gecko', 0.45);                                            // a gecko's chirp
     for (let i = 0; i < 7; i++) sfx(T.sofa + 0.45 + i * 0.6, 'u51tile', i ? 0.2 : 0.22);   // her steps, soft, to the sofa
-    sfx(T.sofaSit + 1.25 - 0.43, 'u51sofa', 0.55);                            // the sofa's give as her weight lands
+    sfx(T.sofaGive, 'u51sofa', 0.55);                                         // the sofa's give as her weight lands
     fade(T.black, T.end - 0.25, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u51m1blue');                                // (the music goes down with the picture: v15.3)
     step(T.end, () => F.end());
