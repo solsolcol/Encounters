@@ -9353,3 +9353,22 @@ poller took every slot that came free and a probe behind it waited 28 minutes an
 a numbered ticket, only the oldest ticket whose caller is alive may take a free slot, and a dead caller's ticket is
 dropped by the next waiter (tools/bslot.sh since 16cd771, proved on a throwaway copy: five callers served in order, two
 at a time, a killed waiter skipped). And nobody waits on the locks by any other road.
+
+**A generated body's hands are made right in its picture, measured, and nothing rebends them (1 Dec 2026, R42 to R55).**
+Build 9's Grace and Marcus stood and walked with claws. Three causes, each found only after he had seen them: (1) their
+reference pictures ASKED for palms to the lens and every finger spread (a v28.0 lesson against mitten hands, applied
+blindly), and were checked for separate fingers, never for how such a hand looks once animated; (2) Meshy's image-to-3D
+`pose_mode: a-pose` RE-POSES a body to its own A pose, arms higher and palms turned forward, thumbs out, whatever the
+picture stood in: the setting is never sent now (meshy.py); (3) the hands' pass copied in with chapter 5's machinery
+(handsTrue: each finger's outer joints forced onto one hinge read from the knuckles' line at rest, each knuckle's roll
+taken out, the wrist's twist past 25 degrees half handed to the forearm) ran on EVERY body with finger bones every frame,
+these two included, and on fingers fanned at rest it bent them sideways. A copied pass runs on every body it can find
+bones on: when a body must be played as its takes come, read every lay `pose()` calls (hd, upr, arst, knees, aout, shd,
+restLegs, restHands, handsTrue) against that body, and switch each off for it by name (`P.ht = null`). And when asked
+"did code touch the fingers?", read every function that can, not the ones remembered (R43 was first answered no).
+The picture is measured, never passed by eye: tools/probes/apose.py (MediaPipe) against his own photograph: the wrist's
+bend in the picture (his 1 to 3 degrees; build 9's pictures 14 to 26), the hand edge-on (width over length 0.07 to 0.21),
+each finger's kink in the picture's plane (a palm-down hand curls in that plane: the 3D estimate of an edge-on hand folds
+its points together and reads noise), and the hand's length against the height (a real adult's 0.108; Grace's first
+straight-wristed picture 0.093: R53). An edit of the picture (GPT Image 2.6 through ElevenLabs when Higgsfield is out of
+credits) with the change and a preserve list keeps the person; four tries a round, the best by the numbers.
