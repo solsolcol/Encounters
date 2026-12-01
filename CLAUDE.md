@@ -387,6 +387,16 @@ the list that fits it, with its version.
   to do what no take does is cut away from (R17). Meshy keeps a task three days: rig from our own copy of the model when
   its task is gone (meshy.py MODEL_FILE). His own delivered models with their Meshy takes are this already. (v29.0,
   R35/R36/R37)
+- A BODY'S REFERENCE PICTURE STANDS IN HIS A POSE, PASSED BY NUMBERS, AND MESHY MODELS IT AS IT STANDS ("This is what a
+  proper a pose should be"; "Why are the wrists bent? Why do u keep passing things that are obviously wrong"; "why are her
+  hands so small"; "You should just generate based on your reference image without the a pose setting on meshy", 1 Dec
+  2026): arms straight about 30 degrees out, palms to the floor, wrists straight (each hand the forearm's own line),
+  fingers straight and together, thumbs alongside, each hand a real adult's size. MEASURED against his photograph by
+  tools/probes/apose.py before it goes to Meshy (wrist within 5 degrees, the hand edge-on from the front, no finger kink
+  over 10, the hand 0.105 to 0.12 of the body's height), never passed by eye; Meshy's image-to-3D with NO pose setting
+  (its a-pose turned the palms forward); rigged with NO FINGER BONES, as his own models (meshy.py FINGERS=0); and no code
+  pass bends such a body's hands (the hands' pass copied from chapter 5, handsTrue, rebent Grace's and Marcus's fingers
+  every frame: off for them, `P.ht = null`). The record: masters/v29.0/people/PROMPTS4.txt. (v29.0, R45 to R55)
 - A generated model is not made a second time without his yes ("Why did you generate 4 models of zavier, when the first
   one already looked the best? You are burning my credits": Master Zavier's body was generated four times, 50 Meshy
   credits each, the first refused by me for its joined fingers and never shown to him). A model back with a fault is
