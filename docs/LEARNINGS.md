@@ -9387,3 +9387,15 @@ AudioParam's schedule is laid again WHOLE in one place from the moment of any ch
 should stand), and a playhead that drives words on the screen is read from the audio clock, never estimated from the wall
 clock; a probe of a sound reads the audio side (`playbackRate.value`, the source's real state), not the script's.
 
+## A sound asked for before it is ready is DROPPED, not delayed (v29.0, R79/R81, 1 Dec 2026)
+
+snd() returns null when its sample has not decoded (or the pack has not arrived, or the audio context is not running), and
+every caller treated that differently: a film cue is silent for good; a chapter's play line was held 1.6 s and then shown,
+not heard; e5c1's chant (one world sound for 44 s) went silent for the whole breaking when it began cold; and a chapter pack
+that failed to arrive was asked for again only at the next chapter. On a phone (one decoder thread, long stereo music queued
+ahead of a 3 s line) cold is the common case, not the edge. The rules since: decode what a phase will need AT ITS START,
+lines first (and every cue of the films it leads into, read from the films' own source); a long world sound retries until
+its sample comes and starts where it has got to; a line waits long enough to be heard (6 s); a failed pack is asked for again
+while its chapter plays. And decoded audio is not free: 48 kHz float stereo is 23 MB a minute, and a chapter that never
+lets go held about 480 MB by its endings: let go at each hand-off what nothing later can ask for (ctx.releaseSounds).
+
