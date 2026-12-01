@@ -675,6 +675,16 @@
       floor(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 0);
       floor(mCarpet, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 0);
       floor(mPorcelain, BALC.x0, BALC.z0, BALC.x1, BALC.z1, -0.05);
+      /* THE THRESHOLDS, dark granite as a Singapore flat lays them (R84, Chad: "Yes fix the doorways"): each room's floor
+         stopped at its wall, so where a doorway is cut through the wall its thickness had no floor under it, the night's navy
+         showing through (tools/probes/floorgap.mjs found three strips: the front door's 12 cm, the bathroom door's 12 cm, and
+         6 cm under the balcony's glass the whole width of the room). Each is laid edge to edge with the floors beside it,
+         never over them (no shared plane): the front door's between the corridor's carpet and his tiles, the bathroom
+         door's between its tiles and the bedroom's, and the balcony's sill from his tiles to the balcony's, its 5 cm drop
+         faced down to under the balcony's floor */
+      floor(mStoneTop, HX - 4.2, CORR.z1, HX - 3.4, LIV.z0, 0);
+      floor(mStoneTop, HX + 5.1, BATH.z1, HX + 5.8, BED.z0, 0);
+      boxW(mStoneTop, (BALC.x0 + BALC.x1) / 2, -0.1, (LIV.z1 + BALC.z0) / 2, BALC.x1 - BALC.x0, 0.2, BALC.z0 - LIV.z1, 1 | 16);
       /* the ceilings */
       for (const R of [LIV, PASS, BED]) ceilQ(mHisCeil, R.x0, R.z0, R.x1, R.z1, H);
       ceilQ(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 2.4);
