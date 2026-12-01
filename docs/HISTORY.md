@@ -14,6 +14,8 @@ CLAUDE.md's **Chad's standing rules**, with the version it came from; the entry 
 - The few lines CLAUDE.md reworded in the move (the intro's list of what is live, the audit's "nothing in it is
   fixed") keep their old wording at the end, under "Lines reworded in the move".
 - Older docs, comments and LEARNINGS that point to "the CLAUDE.md entry" for a release mean its entry here.
+- **The current state's diary** (at the end, moved 1 Dec 2026 at Chad's word, R41): the release diary that grew back
+  inside CLAUDE.md's current state (episodes 2 to 4, Grandmaster Pho's model), word for word.
 
 ## The releases
 
@@ -10068,3 +10070,373 @@ tap no longer skips a scene) and the other three are still in the code,
 waiting on Chad's OK because they are episode 1's (docs/OPEN-ITEMS.md B6).
 And it holds the fragile-but-not-broken list, and the viewport answer. **Read Part One
 ```
+
+## The current state's diary (moved from CLAUDE.md, 1 Dec 2026)
+
+Chad, 1 Dec 2026 (R41 of docs/V29.0-E5C1-PLAN.md): "Move the release history". The release diary that had grown back
+inside CLAUDE.md's "Current state and roadmap" (its episodes 2, 3 and 4 and Grandmaster Pho's model, 6,385 words), word
+for word as it stood there after its shortening of 30 Nov 2026 (R39/R40; the longer wording before that is in git, CLAUDE.md
+at 83e190f). CLAUDE.md keeps what every session needs: what is built, what still waits on him, the rules and lessons
+that stood inside the diary (its "Episodes 2 to 4" section). Nothing here was changed in the move.
+
+### Episode 2: The 3 AM Shower & The Ghost Cyclist (COMPLETE, v14.2)
+
+Plan `docs/V7.0-EPISODE2-PLAN.md` (APPROVED 9 Sep 2026; v7.0 its first release, the engine kit; v7.1 its first CHAPTER,
+The Worst Bed, which needs no rifle and so shipped before rifle mode, shifting the plan's numbers down by one: rifle mode
+next, then chapters 2–5, one release each). The chapters: 1, The Worst Bed (v7.1, `src/chapters/e2/e2c1.js`, last
+revised v10.8); 2, Nobody There (v10.0, built out v10.1–v10.2, `src/chapters/e2/e2c2.js`); 3, The Pressure (v11.0, revised
+v11.1–v11.9 and v12.5, `src/chapters/e2/e2c3.js`); 4, The Cyclist (v12.1, rebuilt v12.2, its ghost given back its body
+v12.4, `src/chapters/e2/e2c4.js`; its flare, its cyclist's rhythm and all four outcome scenes rebuilt v13.2:
+docs/V13.2-THE-FLARE-THE-RHYTHM-AND-THE-SCENES.md; the lane, the fire gate and a deep debug pass v14.3:
+docs/V14.3-THE-LANE.md); chapters 1 and 2's lessons rewritten v11.10. ALL FOUR were revised at v13.0 against Chad's
+twenty-two notes (docs/V13.0-PLAN.md, docs/V13.0-THE-TWENTY-TWO.md); chapter 4 gained its muzzle flash and a real ammo
+point at v13.1 (docs/V13.1-THE-FLASH-AND-THE-AMMO.md) and Chad's nine notes at v13.2; the rifle viewmodel's placement and
+material are measured in docs/E2-SOLDIER-MODELS.md §8.
+
+Chapter 5, THE LAST QUESTION (v14.0, debugged v14.1, four more at v14.2: `src/chapters/e2/e2c5.js`,
+docs/V14.0-E2C5-PLAN.md, docs/V14.1-THE-DEBUG-PASS.md §7), closes the second case file: months after the outfield, days
+from ORD, he bumps into his TEKONG encik at a mainland infantry camp, and halfway through the small talk the encik brings
+the Hawk Company bunk up himself ("Remember the question you asked me? About the 3am shower?"). The design is Chad's,
+after he threw out five proposals (docs/V14.0-E2C5-PLAN.md §0 says why each failed: a fifth haunting is no resolution;
+episode 1 closes by DAYLIGHT, someone who knows more, and one physical final act). PLAY: a clearance round on a camp
+apron in the late afternoon (the rifle back at the armskote, the torch at the stores, a form signed at the company
+office, in any order, one award for doing it before you speak to him), then the encik, who IS the chapter's pile, so the
+decision is the engine's own. THE FOUR OPTIONS ARE HIS WORDS VERBATIM, each a different KIND of answer, not four
+versions of one speech: A the story (the man, and that the departed can stay attached to a place: the teaching the
+episode ends on), B the confirmation kept short, C one flat line refusing the premise and ending there, D the reason,
+also short; B best, A good, D bad, C worst (his verdicts). 34 takes in four voices, 5 sounds, ZERO engine seams for the
+chapter itself. Three fixes it made, each found by a probe, not by eye: a chapter may declare `fireLight: null` (an
+afternoon apron has no fire, and the viewmodel read its position every frame); `walktest` CAPTURES `pageerror` now (what
+caught that, and a texture object assigned where a texture belonged); the clearance is ISSUED at the start of play, not
+inferred from an empty bag (which had left both counters dead from the chapter's first frame) (docs/LEARNINGS.md).
+
+### Episode 3: How It All Began (COMPLETE, v23.0)
+
+The episode's plan docs/V16.0-EPISODE3-PLAN.md, its model list docs/E3-MODELS.md; what the architecture needs for it is
+in docs/EPISODES-PLAN.md.
+- e3c1, The Luck I Went Looking For (v16.0, `src/chapters/e3/e3c1.js`).
+- e3c2, The Hands That Moved (v18.0, `src/chapters/e3/e3c2.js`, docs/V18.0-E3C2-PLAN.md); its three batches
+  (docs/V19.4-PLAN.md) all done.
+- e3c3, The Dance On Buddha Day (v21.0, `src/chapters/e3/e3c3.js`; build memory docs/V21.0-E3C3-PLAN.md checkpoint by
+  checkpoint). Its records: docs/V21.1-PLAN.md the debug pass (every finding, verdict and fix, what was left alone and
+  why); docs/V21.2-PLAN.md his five notes (Golden Mile Complex, the steady light, the chant); docs/V21.8-PLAN.md his
+  thirteen more (the monk, the street, the roar, the portraits, the displays; every one verbatim, with the record);
+  docs/V21.9-PLAN.md the audit of all of them and the shop's look-spots made press-only; docs/V21.10-PLAN.md Luang Pu
+  Phiboon's portrait and the masters' gallery (sources docs/research/V21.10-MASTERS.md); docs/V21.11-PLAN.md the medium's
+  altar, its two paintings and the gallery's introduction; docs/V21.21-PLAN.md the gallery's hand-off and the masters'
+  stories researched again (every source, every correction and what stays contested in docs/research/V21.21-MASTERS.md,
+  which supersedes the v21.10 record where they differ); docs/V21.23-PLAN.md the gallery debugged (the wheel, the end of a
+  story, three review lenses, what was left alone and why); docs/V21.30-PLAN.md the medium's decision and its four
+  endings rebuilt (what shipped at v21.0 and why it was wrong, the four scenes line by line as Chad approved them, his
+  four asks sent while it was built, the record). Chad's message of 21 Oct 2026, docs/V21.12-PLAN.md (the shrine's new
+  lines, the Hanuman's appearance and 360, the sound of both places, the buses, the kopitiam's people, Golden Mile's
+  streets): five milestones, v21.12 to v21.16, each of its eighteen notes checked against the live build there (CP8);
+  docs/V21.16-NO-BLOCK-FIGURES.md his no-block-figures rule applied to all thirteen chapters. His message of 22 Oct 2026,
+  docs/V21.17-PLAN.md (the lorong's buses, Golden Mile's shops, the opening film rebuilt as his ride in on the bus): three
+  milestones, v21.17 to v21.19; v21.20 took the Hat Yai line back out of the film at his word. His two asks of 24 Oct
+  2026, docs/V22.5-PLAN.md (his updated row of deities on the medium's altar; two more look-spots in the amulet shop, the
+  lersi masks and the shelf of Buddhas, each with his line, the gallery still read through before the owner calls):
+  v22.5. Its owner, staff man and customers are STAND-INS until Chad's models (docs/E3-MODELS.md: which rig stands in
+  for each; each a one-line swap).
+- e3c4, The Pieces That Answered (v22.0, `src/chapters/e3/e3c4.js`; build memory docs/V22.0-E3C4-PLAN.md: Chad's words,
+  the design, every checkpoint, the review's fixes); its Chinatown towkay a STAND-IN until Chad's model
+  (docs/E3-MODELS.md); its opening film has had its own score and four sounds since v22.4 (the score take 3 of four until
+  Chad picks by ear: masters/v22.0/previews/film-music-1..4.mp3); its closing music take c until Chad picks between c and
+  a; Chad's three kumanthong models for it in masters/v22.0/src, never committed. Its deep debug at v22.3:
+  **docs/V22.3-PLAN.md** (every finding of eight code lenses and the phone photographs, verdict and fix, what was left
+  alone and why). Chad's seven notes on it (queued 26 Oct while chapter 5 was built): v23.1, **docs/V23.1-E3C4-QUEUED.md**
+  (verbatim, the plan, the record, what the phone photographs found after the first deploy).
+- e3c5, The Children On My Altar (v23.0, `src/chapters/e3/e3c5.js`; **docs/V23.0-E3C5-PLAN.md**, written 25 Oct 2026 from
+  Chad's answers and revised four times: §2.3–§2.7 his rulings, §15 the log checkpoint by checkpoint;
+  masters/v23.0/cp13-findings.md its review; docs/research/V23.0-KUMANTHONG.md the research behind every belief). Chad's
+  report of 28 Oct 2026: **docs/V24.2-E3C5-DEBUG.md** (his four messages verbatim, the plan, the log checkpoint by
+  checkpoint), shipped in three releases: v24.1 the soft-lock he hit (the long press), v24.2 the comprehensive debug
+  (masters/v24.2/findings.md, every finding with verdict and fix), v24.3 the sound buff (masters/v24.2/L3-sound-report.md
+  the measure, masters/v24.2/make.sh every pick and why). His two questions after it ("Are you sure you fully debugged ep
+  3 chp 5?" and "Debug ep 4 chp 1 too, full debug"): **docs/V24.5-DEBUG-PLAN.md** (the honest answer, the plan for both
+  chapters, the log; masters/v24.5/findings.md every finding of nine lenses with verdict and fix), v24.5. His eleven
+  notes that evening (the counter's label, the owner's long talk, the bag, the desk, three minigames, all four endings):
+  **docs/V24.7-E3C5-NOTES.md** (verbatim, what each traced to, the plan, the log), v24.7; his note the next morning, HDB
+  blocks behind ending D's monk: **docs/V24.8-THE-COMPOUND.md** (the estate hidden behind the garden and the temple's
+  grounds built round it, every building placed against a shot), v24.8. His messages of 29 Oct (the incense missing in
+  ending D: "You don't read code?"; Pong's cut line; e4c1's lightning game "way too hard"):
+  **docs/V24.12-THE-STORM-WATCHED.md** (his words, the causes, the audit, the storm film shot by shot, the log),
+  v24.10–v24.12: the sticks set out again, the line re-said, the storm watched instead of played (his pick, "No game, just
+  watch").
+
+### Episode 4: The Teacher In White (Chad's name; ALL FIVE CHAPTERS LIVE)
+
+The casebook's S1·11 to S1·15, from the master he did not know to his first cases at his teacher's side. The episode's
+plan: **docs/V24.0-EPISODE4-PLAN.md** (its sixth draft; §0 what he decided, §1 the two episodes' two stories, §5 what is
+still his): S1·11 in two chapters (the master he did not know, who wears the original Sak Yant Ajarn's model; then the
+fog, Lersi Chin's clearing and the warning: built on Master Z's own trial episode, its 5.1 and 5.3 the two decisions
+verbatim; all nine trial episodes are copied verbatim into **docs/source/mztrial-episodes.md**) → S1·12 (Grandmaster Pho
+at the Wai Kru; open and close) → S1·13 (case one: the woman who rose from her wheelchair) → S1·14 and S1·15 (cases two
+and three, one chapter: the smell nobody else could smell). Grandmaster Pho and Lersi Chin are Chad's models, with their
+voices (the Ah Pek's too, whose case comes later in the casebook). **Ajahn Krukai's model is PINNED** (v23.5, Chad: *"Make
+sure ajahn krukai's model in ep3 is unaffected and untouched. It is important that krukai is in the game as the master
+who gave the player his first sakyant."*): `ajarn` / `assets/ajarn.glb` are the bytes that shipped at v18.7; `chaptertest`
+fails on any change to the key, the file or e3c1's use of it; episode 4's first master, the original Sak Yant Ajarn,
+arrives under his own key, `firstmaster`, restored from git (5124aa7) and masters/v16.8.
+
+- **e4c1, The Master I Did Not Know** (v24.0). **docs/V24.0-E4C1-PLAN.md** is its full build plan and memory (27 Oct
+  2026, Chad: *"Work on the full build plan for episode 4 chapter 1 now ... I don't want to see a reuse of old assets and
+  environments ... Be like a creative director."*): everything in its world new and checked so by `chaptertest` (FRESH),
+  three new ways to play (ASK, THE LEDGER, WHAT CHANGED?), built to his "build all of it", the plan's defaults taken on
+  every §2.3 question he did not answer (Q1, the master in black, he did); §15 the log; masters/v24.0/cp13-findings.md its
+  review. Its cast are placeholders until Chad's models (docs/E4-MODELS.md lists each and what stands in); its seven music
+  cues the measured picks until Chad's ear (a reel per cue in masters/v24.0/previews/). Tightened at v24.9 (his note, "is
+  it really necessary to have the other customers there, to wait one by one for your turn, to gather notes that are
+  inconsequential?": **docs/V24.9-E4C1-TIGHTER.md**, the measure, his three picks, the change list and the log): the yard
+  straight in, one optional question to Pong, no note pages, no birthday pick; chapter 2's "notebook read back" became one
+  question at Lersi Chin's, what he tells him: what he saw, or what he thinks it meant (the trial's 5.2). Its storm
+  watched instead of played at v24.12 (above).
+- **e4c2, Not Every Master Should Be Trusted** (S1·11's second half: the fog, Lersi Chin's clearing in his own shop, the
+  warning), v25.0. **docs/V25.0-E4C2-PLAN.md** its build memory (§0 Chad's words, §4 the beats and four endings line by
+  line, §14 the log), built to his direction of 9 Nov 2026: Lersi Chin comes to his shop in Singapore, Pong brings him;
+  all play in the shop; no airport and no mirror, he is never seen; no answer goes back to test, each teaches its own
+  thing; answer C his own, "ask Lersi Chin to send it back to whoever did it"; the coda ends on a forum thread, "LF>
+  Gathering devotees for Wai Kru in Udon Thani!". **`src/chapters/e4/e4c2.js` is GENERATED**: masters/v25.0/assemble.py
+  makes it from masters/v25.0/parts/*.js and chapter 1's own lines (pinned to e4c1.js's sha1, so a change to chapter 1
+  stops the assembly instead of shifting it): edit the parts and assemble again, never the chapter file. Research,
+  refuted by a second reader: docs/research/V25.0-LERSI.md (and -VERDICTS.md, which wins where they differ); sound, music
+  and models, every pick and why: masters/v25.0/make.sh. Lersi Chin's model (arrived 3 Nov 2026) is CAST here:
+  `assets/lersichin.glb`, key `lersichin` (hosted-only), masters/v24.38/make.sh; his voice ElevenLabs' Mart-Podcast, the
+  measured pick of three until Chad's ear (masters/v25.0/audition). Then: v25.1 the full debug at his word of 10 Nov 2026
+  ("Visual anomaly, glitches, things that don't look right or natural also count as issues"): **docs/V25.1-E4C2-DEBUG.md**
+  (twelve findings, each verified and fixed, four my own from v25.0; what was left alone and why). v25.2 his four asks of
+  the same day (what a phone could not see in every film and in play, Lersi Chin's movements, one telling in place of the
+  four-card pick, every prop a real model, the last now a standing rule): **docs/V25.2-E4C2-PHONE-MOTION-MODELS.md** (his
+  words, the prop audit, the log); framing probes tools/probes/framecheck.mjs and framediff.py, the body probe
+  lcmotion.mjs. v25.3 his notes the same day (no sprinkle of water, no thread tied, and "i find it unacceptable that you
+  find his poses natural, it clearly is not"): **docs/V25.3-E4C2-NATURAL.md** (his words, what was measured on Lersi
+  Chin's rig, the wai's sources, what was seen and left); the rig's measures masters/v25.3/make.sh, the pose lab
+  tools/probes/poselab.mjs (with poselab-job.py and poselab.sh). v25.4 his two asks while that was checked (the piece he
+  took in chapter 1 made bigger on its shelf with a red glow; then black smoke on it and a whisper; the smoke more
+  translucent on his word the same evening): **docs/V25.4-E4C2-SHELF-PIECES.md** (his words, the measures, the log, the
+  game's captured prayer held against Lersi Chin's wai); the whisper the measured pick until Chad's ear (four previews in
+  masters/v25.4/previews; every candidate and why in masters/v25.4/make.sh). v25.5 his three messages of 10 Nov on the
+  whole episode (twenty-eight asks: the yard's cars remade; in chapter 2 the woman at his counter seen, the call on the
+  speaker, the visit, the telling and ending B's talk re-said, the water, the forum, the notebook, the walks away, ending
+  D) and his six of 11 Nov on that build (another woman for the customer, then his own woman in green in place of the
+  auntie; Lersi Chin's aura white and subtle, gold kept for Grandmaster Pho; the chant made "Om Namah Shivaya" three
+  times, the white light gathered, sent and the screen flashed white, the clearing film 39 s where it was 89; the
+  camera's bounces at the note, the call and the forum; the order's mark on the flowers; a second before "Call Pong";
+  Lersi Chin's arms out of his robe as he takes the wrist; "When I remember" re-said): **docs/V25.5-E4-NOTES.md** (his
+  words, what each ask traced to, what was built, the log; masters/v25.5/make.sh every model, voice and sound). The woman
+  at his counter is his own model now (`e4stall`); no model is NEEDED of him (the taxi uncle's ask CLOSED at his word, 15
+  Nov 2026: "Stop asking for the taxi uncle." Its stand-in stays; never ask again). His ask the same day to make sure
+  every point of 9 to 11 Nov was fully addressed, the latest message winning any conflict: **docs/V25.5-AUDIT.md** (every
+  point with where it stands on the live build; the twelve places two messages pull different ways; what the audit found
+  and fixed: he could still walk out of his shop through its side walls, three steps of the lens, the master's head at a
+  phone's edge in the visit and the breathing lens my first fix for it made; and what it put to him and left (§6: above
+  all the look locked on Lersi Chin's living face in every close shot, measured as the films play:
+  tools/probes/filmlive.mjs)).
+- **e4c3, I Finally Found My Answers** (S1·12: the Wai Kru in Udon Thani, Grandmaster Pho, the first teaching: control,
+  open and close), v26.0. **docs/V26.0-E4C3-BUILD.md** its build memory (the tracker: §1 Chad's words, §3 the defaults it
+  stands on, §4 every checkpoint, §5 every asset's ids, §7 the log, §8 the traps, §13 every ask of his against the build),
+  its design docs/V26.0-E4C3-PLAN.md, built to his GO of 11 Nov 2026 ("the most important chapter in the game") and his
+  sixteen photographs of Grandmaster Pho's real Wai Kru (on the working machine only, `masters/v26.0/ref/`, ignored by git:
+  the repository is public). **`src/chapters/e4/e4c3.js` is GENERATED**: masters/v26.0/assemble.py from
+  masters/v26.0/parts/*.js; edit the parts and assemble again, never the chapter file. Its people (eighteen bodies at three
+  levels, two of them children) and things (forty-nine) were made here end to end; its sound is remade by `bash
+  masters/v26.0/sound.sh` then `python3 -I masters/v26.0/install.py`. The decision is HIS OWN FOUR (accept your path,
+  challenge the path, ask why, ask to make it stop: none leaves the path); the ending stays in the present ("Tomorrow we
+  begin."). ON A DEFAULT UNTIL HIS WORD (the tracker's §3, each one word from him to change): the three new voices and the
+  thirteen music cues (picked by measure; reels sent 12 Nov); Grandmaster Pho's 39 lines (put to him 12 Nov,
+  docs/V26.0-PHO-LINES.md; two, `ph3n3` and `ph3n4`, give part of the answer to "why" that the casebook withholds: asked
+  by name); the ranks of the four; which man in the photographs he is; a picture of the dancers and what the music is;
+  his album of the Wai Kru (asked as files); the small dark seated image before the wheel in his photograph 10 (not made:
+  a sacred image is never guessed) and the monks' robes (his model's orange, the photograph's maroon); and five places
+  where the build and the plan's own direction (its 3.7) differ, each said and one word to change (the last image, a petal
+  on his open hand; the flood in gold; the petals thrown at Ton's table and not at the offering tables; no bed of sound
+  for each tent; the gold never photographed at three strengths: the tracker's §13 SAID list, docs/OPEN-ITEMS.md C13).
+  Research and the second pass over what the game states: docs/research/V26.0-WAIKRU.md and -VERDICTS.md (which wins
+  where they differ). Grandmaster Pho's gold is lifted in this chapter (`auraAt`, c_zfx.js), from the colours chapter 2
+  kept for it. After it:
+  - his four asks of 12 Nov (Grandmaster Pho's armpit, his bobbing, three different monks off their seats' insides, the
+    dancers' loop): the tracker's §15; two of my fixes went live wrong (the monks' arms, the armpit) and were replaced at
+    build 77 (deploy `6af5dd0621a2346e2cda05ea`): an arm at rest is designed and judged as §15.5 says; what is left is
+    docs/OPEN-ITEMS.md C13 o;
+  - his nine notes of 12 Nov evening (the faces butchered, the woman with the taper, the kneelers too quick, the ground's
+    empty edges and plain sky, a higher budget on a phone, "Pho" said "Puu", the children's petals every cycle, the
+    footsteps not grass): v26.1 (the tracker's §16; deploy `6af64a8cc0af44bfca0cea81`), with his phone standard for every
+    chapter; his ninth, the full debug once all of it was live: v26.2 (docs/V26.1-E4C3-DEBUG.md; deploy
+    `6af69ce2d967b774e0e4ac58`), with his message of 13 Nov on things passing through one another and his five pictures
+    (§5 there: every clip measured by tools/probes/clipscan.mjs and fixed or named; the trees placed by their crowns,
+    masters/v26.2/trees; the bench made again, its quad remesh);
+  - his notes of 13 Nov after it (feet in the ground, the minigame remade as his pick, the gate; the look round and Pho's
+    head restrained; Ton's face; the taper woman's arm; the brown hermit's hands; then "You dont see the problem with the
+    hands and fingers?" and the new standing rule on bodies, with tools/probes/jointscan.mjs): v26.3 (deploy
+    `6af6f14cd6218e64bb4e9b61`): docs/V26.3-E4C3-NOTES.md;
+  - why the brown hermit was so blocky up close: v26.4 (his full model drawn within 2.2 m); v26.5 the other important
+    people his answer named (the three other seated masters, the woman lighting the candles; docs/OPEN-ITEMS.md C13 u);
+    v26.6 the red master's and the master in white's hands laid on their knees ("Look at the fingers of the red master,
+    its butchered"; C13 v);
+  - his ask to make the chapter faster with nothing on screen changed: measured and planned in
+    docs/V26.6-E4C3-OPTIMIZE-PLAN.md (exact results only, all of it in order, his pick), after the hermit in the shawl's
+    hands, live at v26.7 (set beside a reference picture: deploy `6af73f7d894cdd7a17d60fe6`); the speed-ups live at v26.11
+    (deploy `6af7ed1b6d57421ceffbce18`): all four of his list, each behind its own switch and proved exact, with what they
+    found on the way (§4 there); drawing on its own thread (the plan's 5) he chose to skip (14 Nov);
+  - his thirteen notes of 13 Nov evening (the dancers, the bai sri's arms, the audience's look, Ton's shoulders,
+    Grandmaster Pho's face under the tent, the minigame as "Fill to the gold mark", the group photograph, his telling and
+    Grandmaster Pho's lines rewritten and approved, the camera through long talk, one minigame only, the glow in its
+    place): docs/V26.8-E4C3-NOTES.md: v26.8 (deploy `6af76bca86064920f357e570`), v26.9 (deploy
+    `6af780b3317a264c323c5035`: the petal bowl made again and then taken out at his word, "Remove it"; the kneelers'
+    shoulders and the resting wrists solved), v26.10 (deploy `6af7a2253913bc11b786928c`: row M, his own two arms drawn in
+    the world on his bai sri in the close, the hold his photograph 7's: c_zfx.js myArmsAt);
+  - his message of 14 Nov ("What else is not done or complete? Finish all of it"): docs/V26.12-WHAT-IS-LEFT.md (every open
+    item, what he answered, the order: the full debug's last round last). His answers to the small choices: v26.12
+    (deploy `6af852891f22844fc56b4dda`; §3 and §4 there): the devotee out of the group photograph, the close's last image
+    his open hand with one petal (reached by a cut), a second handful of petals at the tables; the hair fix, checked only
+    by numbers, darkened a body when photographed and was put back ("I think your fix without visually checking the
+    models is a little dangerous"). His four messages after it (the two hermits' murmurs and the trance man's cry in the
+    festival film, ending D's closing sound and a picture of it, the clouds' dark edges and their drift): v26.13 (deploy
+    `6af8e8404ba37a88a23a31fa`; §6 there, masters/v26.12/make.sh §3 to §5); the bud's tip, called clean at v26.14 and not,
+    made clean at v26.15 (deploy `6af8f79d82b1c6f44fe17745`); the four new sounds on the measured pick until his ear (C13
+    z). The full debug's last round found four more, fixed at v26.16 (deploy `6af913fa26b1beb644ef8e03`;
+    docs/V26.1-E4C3-DEBUG.md §6), and two more at v26.17 (the telling's bead shot on a desktop, the bench's white seat:
+    deploy `6af934bf3fbc8566ec243132`): the round is complete (the four play-throughs with the sound on, Continue at every
+    phase and the replay all passed on v26.17);
+  - his ask of 16 Nov 2026, the next morning's meeting with Grandmaster Pho moved from his bench outside to inside the main
+    hall (Ton walking him there from the ground; the inside exactly as his eleven photographs; every film after it
+    re-staged): **docs/V26.18-E4C3-HALL.md**, LIVE at v26.18 (build 22, deploy `6afc5a02afd87bfe8bd9386b`): the room
+    built in place behind the hall's real front door at its true size, Ton leading him there in one unbroken walk,
+    Grandmaster Pho cross-legged on his cushion at the dais, the room's things made from his photographs (the sacred
+    images from real photographs first), every film after the walk inside; with his notes of 17 Nov (the old lady clear of
+    the altar, ending A's petals on a first play, ending D's lotus paced, the white building behind the west tents made
+    whole), and Samsung Internet's dimming of every decoded picture gone round in the engine (main.js `PICR`, builds 21
+    and 22; the page's own colours are still its: docs/OPEN-ITEMS.md C14). On his word (docs/OPEN-ITEMS.md C13 ac): the
+    hall's own theme (four previews sent, C in the game until he says a letter), one word of Ton's ending-A line (`tn3A1`,
+    "roll" to "stack"), the small white figure before the Emerald Buddha (not identified, not made).
+- **e4c4** (S1·13, case one: the woman who rose from her wheelchair), v27.0 (18 Nov 2026, deploy
+  `6afddc6efa7e6ea6a460d180`, build 21j): her own HDB flat in Singapore, she speaks English, her family, Pho and the player
+  in the room, the horror brought back, the holy-water fight, and SPIRIT VISION; **docs/V27.0-E4C4-BUILD.md** (its
+  tracker: the log; §11 every ask against the live build) and docs/V27.0-E4C4-PLAN.md (his words R1 to R40).
+- **e4c5** (S1·14 and S1·15, cases two and three: the smell nobody else could smell, the Prai, the tag-team fight in third
+  person, Master Zavier made from his photograph), LIVE at v28.0 (first live 21 Nov 2026; build 118 live now, deploy
+  `6b088ff4a047a8cbb1a1e75a`): **docs/V28.0-E4C5-BUILD.md** its tracker (read it first: the log build by build, the asks
+  table, how the work is picked up), docs/V28.0-E4C5-PLAN.md its plan (§0 his words, R1 to R77), docs/V28.0-E4C5-DEBUG.md
+  R75's debug round; built on Opus at his word (R32). **`src/chapters/e4/e4c5.js` is GENERATED** by
+  masters/v28.0/assemble.py from masters/v28.0/parts/*.js: edit the parts, never the chapter file. What its asks built:
+  R94's effects simulated in Blender on a rented GPU box; R100's own light (a bloom, the effects lighting the bodies and
+  the court, ribbons, swirls, a hit's blur and the gold's ripple); R102's camera a little higher; R105's estate at dusk
+  below the walkway and the opening's crane over it; R107's painting in the TOGETHER button (wide and slanted at both ends
+  since R118); R108 nothing painted behind any window; R109's faint print in Spirit Vision cured in src/vision.js (a
+  phone's multisampled render-to-texture path never resolved its depth) and, the print he saw, at R123 (build 88: the
+  fight's effects left drawing after the win); R110 to R112's higher camera, painted act icons and plain words; R120's act
+  words on their own plates; R122's special attack: the TOGETHER cut-in, each catch slowed with BOUND and the gold count
+  (CAUGHT taken off at R127), the Naga called up like a summon, its NAGA word toned down at R126 to the game's own title
+  face and at R127 under half its size, at the foot of the picture; R128's cut-in 2.0 s on a drawn-frames clock; R129's
+  opening to the Naga film, Zavier and Pho holding the stick together, their two powers wound up it, lifting and striking
+  it, its faults of R132 to R141 measured out before it went live; R142's student's upper arm hanging straight in the shot
+  from behind; R143's two heads watching the Naga home with no turn faster than 73 degrees a second (they had been thrown
+  from one shoulder to the other in a frame); R144's NAGA word 2.5 s; R145's Jun's arm still from the opening film into
+  play (a draw-time turn laid on itself every frame, now laid once); R146 and R147's summon darkening at the Naga film's
+  start taken out (it lay over the whole prologue, its purpose did not read); R149 and R152's charge before the Naga
+  rises, a faint slow camera rumble (at most 2.6 px of a phone's picture before the strike, measured) with a small jolt at
+  the strike, the push from behind gathering speed, the carved head's light beating faster and a rumble sound rising to
+  the strike; R151's line in his words, "The Naga protects us. It always has."; R153's Continue after the Naga film
+  landing where the TOGETHER button shows (the fight's surge saved as its own bookmark, 'fight:tg'); R157's five for the
+  moment the stick comes down: near-silence then a boom (kit.hush's `floor`), a ring of water and light racing out across
+  the court, wind swirling in toward the stick with dust and Grandmaster Pho's robe drawn after it, a close-up of the
+  carved head's eyes lighting up, slow motion as the stick comes down; R158's gold and violet swirls round each man as
+  they first grip the stick, shown at last; R159's step out of the lift a moment later and the wrapped stick clear of
+  Grandmaster Pho; R160's Mr Koh still as he asks; R161's violet before the fight a living storm of light, not a flat
+  fade; R162's Naga film opening given its own time; R163 to R175's start of the Naga film remade as one idea, a breath
+  drawn in and let out: one unbroken camera move from the four hands to the strike, one charge of power with no voice in
+  it (every sound under it run through a transcriber with sound tags), one new piece of music from the first frame and
+  never cut, the Naga's burst the loudest hit, the two men's heads eased with no sudden starts or stops; R177 to R181's
+  louder music, the stick trembling as it charges, a flash, shockwave, sparks and slight shake as the Naga comes out, the
+  close-up of its head held two beats longer with the music repeating the same two beats; R182's music louder still from
+  the film's first frame; R183's stick trembling a little more as it charges; R184's violet after the fight a moving
+  light gathered into Master Zavier; R185's TOGETHER cut-in laid for a wide screen; R186's table marks easier to hit on a
+  desktop, with a dot at the screen's middle; R187, chapter 4's R146, its altar's purple box in Spirit Vision gone; R188
+  and R189's black bars in the Naga film drawn in only as the Naga bursts out of the stick, given back as before.
+
+**Grandmaster Pho's model** (arrived 3 Nov 2026 with distortions Chad asked to have fixed: PREPARED, not yet cast, and still
+being improved; `assets/pho.glb`, key `pho` (chapter 3), masters/v24.49/make.sh and its PLAN.md), version by version:
+- v24.40 his torso fixed (measured on every frame by tools/rigstrain.mjs); v24.41 his robe rebuilt as twelve three-bone
+  chains baked into his nineteen takes (tools/robeskin.mjs); v24.42–v24.43 each take given the robe rules that read best
+  for it (running on v24.40's, the cross-legged sit, one cast and the sword lunge fitted to his file); v24.43 the cloth on
+  his left upper arm back on the arm (robeskin LDRAPE; my v24.39 re-bind had given it to his chest).
+- v24.44 stood upright at Chad's word (robeskin UPRIGHT/UPRIGHTARMS): every take bends his waist joint forward 42–75°, a
+  constant left by how they were laid on his rig, so each stooping take has its waist turned back and the turn given back
+  at the neck and the shoulders (his head's turn, every gesture's aim and his feet unchanged; the lean that is the move,
+  and the talk that already stands straight, left as his file has them); a first pass letting the arms ride the chest
+  raised every aimed arm and was reworked; a second blind reader rates the seven reworked takes better than his file and
+  v24.43 in all seven.
+- v24.45 the drape on his left arm given a hanging-cloth rig at Chad's word (robeskin's DRAPE family: a sleeve bone on the
+  arm's swing, the band riding it, turned round the arm to hang below it; every point outside his left upper body's cloth
+  unchanged but one crease at his hip). A blind reader of every take: better than v24.44 in 9, the same in 7, worse in 3
+  for shards at his elbow (measured to an older step in LDRAPE) and a fold's crease the colour test read as skin (cured;
+  a second reader rates those moments better in 6 of 7, the same in 1). An independent reader of ALL nineteen takes,
+  blind to which is newer, rates v24.43 against his file 13 better, 4 the same, 2 worse (talking with hands open; the
+  sword lunge, slightly): read a review of a few takes against one of all of them with care (v24.42's reader, shown the
+  eight worst, rated the same file worse in five).
+- v24.46 (Chad: "Fix the rest of the issues ... unlit just only for his face?") the notch at his right armpit eased
+  (robeskin ARMBLEND) and his LOOK photographed four ways beside his photograph for him to pick (lit / all unlit / his face
+  unlit / his skin and necklaces unlit with the robe lit, the last recommended: a material patch when chapter 3 casts him,
+  his file unchanged). The robe's hem, joined to his shins by triangles that stretch into strips when a leg leaves the
+  robe, was cut free at his word (tools/hemcut.mjs) but NOT shipped (a blind reader of every take preferred the strips to a
+  trailing leg ending at mid-shin in walking), so the hem is his choice too. Measured, not cured (a helper bone or a
+  corrective shape would): the folds across his right shoulder blade and at his right side, the shards below his left elbow
+  in one talking moment.
+- v24.47 (Chad: "Option 2 and look D", "Cloth simulation", "Calmer running"; masters/v24.47/make.sh and PLAN.md): look D;
+  REAL LEGS under the robe (tools/leggraft.mjs: the admin-tee man's bare legs, lent hidden, on new bones solved into every
+  take), the robe below his waist made cloth that makes room for them (tools/robesim.mjs, tools/robeshell.mjs, prepmonk
+  TWOSIDE), his running a jog; his legs checked on 180 moments from six sides (tools/probes/pholegs.mjs) and by twenty
+  blind readers of all 540 pictures: better than his saved file in 11 takes, even in 2, worse in 6 (sitting cross-legged,
+  five ways tried, one tube of cloth cannot wrap two crossed legs; the sword slash; the two Charged casts; cast_8; talking
+  with hands open: the lower robe puffed into a sack).
+- v24.48 (Chad: "Fix all of it"; masters/v24.48/make.sh and PLAN.md) each fault traced to its triangles
+  (tools/probes/phoid.mjs) and fixed: the cloth bones' turns fitted to the cloth they carry, the thighs open at the hip, no
+  push past the robe's rest, the old opening's floor and an inner sheet taken out, the floor sit's robe carried by his real
+  legs; his hem is his scan's own (a cut to it was rated worse and taken back out). Forty blind readers of all 540: better
+  than his saved file in 15 takes, about even in 2, worse in 2 (the first Charged cast and talking with hands open: small
+  white bits at the hem); against v24.47 better in 17, the same in 2.
+- v24.49 (Chad: "Yes, fix all of it"; masters/v24.49/PLAN.md) the white bits fixed (his scan's lining scraps out of the
+  hem, the hem's rolled edge kept whole: robeshell HEMLINING and HEMKEEP; the edge left to the old floor's cut behind his
+  shins only, HEMKEEPFLOORBACK, where kept whole it made a grey comb between his shins in the chair sits): the first build
+  better than his saved file in 366 of 540 pictures, worse in 54; the shipped file against that build better in 96, worse
+  in 77 (talking slightly worse, the chair sits clean; the first build kept for his pick).
+- v24.50 (Chad: "The robe is like attached to the underside of the arm" ... "Its the other arm" ... "Do it, go";
+  masters/v24.50/PLAN.md) the robe under his RIGHT armpit, tied to that arm (12,347 points), re-tied to his chest and cut
+  free of it (tools/armfree.mjs): lifting the arm no longer drags it up the arm's underside. Paint what a cloth is tied to
+  before describing how it looks (tools/clipsheet.mjs --look=bone:<regex>@raw); when he names a fault without a side,
+  check both.
+- v24.51 (Chad: "Fix the jagged part, and there are some floating pieces that needs fixing"; masters/v24.51/PLAN.md) the
+  edge at that armpit clean, nothing floating: prepmonk's weight smoothing runs inside armfree BEFORE the robe is freed
+  (after, it gave the arm's share back to the robe's edge: the teeth); the triangles joining the robe's edge to the arm
+  kept and drawn in his skin, one even web as an armpit (cut, they left a gap whose caps hung as a flap). Measure a fix in
+  the FINAL file: a later step can undo it.
+- v24.52 (Chad: "It is still not clean enough" ... "I want to see how he will actually look in the game";
+  masters/v24.52/PLAN.md) the armpit clean in look D; photographed in the real game (tools/probes/phoingame.mjs). His look
+  is D, said again: "unlit, except for the robe"; never put lit against it again. In look D any robe white inside a skin
+  triangle shows, so the triangles that stretch with his arm and hold it are drawn in skin, in armfree and again after
+  prepmonk's thinning (STRETCHPAINT), which makes new ones.
+- v24.53 (Chad: "Fix those remaining issues cleanly and efficiently"; masters/v24.53/PLAN.md) the skin patch on the robe
+  (his scan's lowest joins, drawn out by the raised arm) taken out after the thinning (prepmonk ROBEHANG); the pale dots in
+  the armpit's crease (white in his colour sheet bleeding in at the edges of thin charts of skin) mostly cured by pointing
+  those triangles at skin inside a chart (EDGEBLEED). A triangle hanging between robe and arm shows wrong whatever its
+  colour: take it out.
+- v24.54 (Chad: "Ok, install blender on your end"; masters/v24.54/PLAN.md) the collar and the small fold his scan made
+  where his inner arm touched his side cut in Blender (tools/armpit.py, on Blender's Python; tools/meshpatch.mjs hands it
+  the region and writes back only what it changed), each opening closed on its own side, the points by the cut weighed to
+  their own side; the thinning holds the armpit as built (prepmonk THINLOCK): the patch's hairline, cast 6's seams and the
+  robe's teeth under the arm gone. Blender here is a tool for the mesh, never for the pictures that judge it (those stay
+  the game's renderer). A Blender script iterates its points in memory order unless sorted by a key no two points share.
+- v24.55 (Chad: "you are not using it to its fullest potential and capacity"; masters/v24.55/PLAN.md) his face, hair,
+  hands and necklace gold a part of their own whose 2048 sheet Blender packs and bakes from his 8192 sheet
+  (tools/rebake.py between prepmonk BAKE=dump and BAKE=apply): his scan's full detail where seen close, his body sheet
+  untouched; look D draws that part unlit whole (his grey hair too, which the colour test had lit). Blender 5 bakes from a
+  blurred copy of an image unless render.use_texture_cache is off. Its cost (+21 MB of texture memory) is put to Chad.
+- v24.56 (Chad: "why cant u just clean up that entire armpit area, remove all those popping out parts";
+  masters/v24.56/PLAN.md) his right armpit clean: the "folds kept as the armpit" were a strip his scan laid across the
+  mouth of the hollow under his arm, cut and left open (armpit.py CUTALL, MIXOPEN), the scan's bridge on the arm cut with
+  it (TONGUE), the crease and what those pieces covered drawn in plain skin (CREASEPAINT, COVERPAINT); the worst stretch
+  over every frame of every take 95 → 28 times (tools/probes/webstretch.mjs). Measure every frame before judging a
+  picture; draw a scan's geometry before cutting it.
+- Waiting on his choice: his hands in the floor sit (raised onto the robe, his saved file's robe for that take, or as it
+  is). Each 540-picture blind review by twenty readers costs about 6 million tokens: put its cost to Chad before running
+  one (he noticed v24.49's four).

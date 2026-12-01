@@ -52,3 +52,19 @@ thing can be missing, only shortened for conciseness".
 | Content ground truth (497) | same | shorter |
 | Current state and roadmap (8,637) | same section, in five parts: Episode 1 (the baseline, the scaling foundation, chapters 2 to 5 and their axis), Episode 2, Episode 3, Episode 4 (each chapter a bullet; e4c3's releases as sub-bullets; e4c5's asks R94 to R189 as one list), Grandmaster Pho's model (v24.40 to v24.56, a bullet each), Episode 5, Docs every session uses (the sheet, LEARNINGS, OPEN-ITEMS, the AUDIT, posed bones) | reshaped; the sound download's "done" note moved beside the ghost mesh's compression, which it speaks of |
 | The history (138) | same | shorter |
+
+## 1 Dec 2026: the release diary moved out (R41)
+
+Chad, 1 Dec 2026 (R41): "Move the release history", his pick of the option put to him after R39/R40. CLAUDE.md's
+current state had grown back a release diary, against the file's own rule ("Nothing that belongs in the history is written
+here again"): its sections on episodes 2, 3 and 4 and on Grandmaster Pho's model, 6,385 words. They moved, word for word,
+to the end of docs/HISTORY.md, "The current state's diary". In their place CLAUDE.md has one section, "Episodes 2 to 4:
+what is built, and what still waits on him": each chapter's key, title, version and the doc to read first, the generated
+chapters' recipes, everything still on his word (stand-ins, picks waiting on his ear, the defaults of e4c3, the Pho
+model's open choice), the closed ask (the taxi uncle), the pinned model (Ajahn Krukai), and every rule and lesson that
+stood inside the diary (Pho's look D; the review's cost; the Blender and cloth lessons; `fireLight: null`).
+
+CLAUDE.md: 34,718 words -> 29,407 (79 % of the 37,419 it had before R39). Proved the same two ways: every fact-carrying
+token of the file before R39 (CLAUDE.md at 83e190f, 1,976) and of the file before R41 (1,981) is in the new CLAUDE.md or
+the moved section, 0 missing; every piece of the file before R41 matched in the two, none under 60 %.
+
