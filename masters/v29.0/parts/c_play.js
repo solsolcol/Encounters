@@ -1808,8 +1808,8 @@
        play, after the line queue; the chant's and the effects' every frame whatever the state) */
     function storyTick(wdt) {
       if (phase === 'room') { handsTick(); spotsTick(); phoneTick(wdt); standTick(); visionTick(); glassTurnTick(wdt); }
-      ambTick();
       else if (phase === 'night') { getUpTick(wdt); doorTick(wdt); }
+      ambTick();
       pressureTick(wdt);
     }
     function fxTick(wdt, st) {
