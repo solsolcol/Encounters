@@ -9399,3 +9399,17 @@ its sample comes and starts where it has got to; a line waits long enough to be 
 while its chapter plays. And decoded audio is not free: 48 kHz float stereo is 23 MB a minute, and a chapter that never
 lets go held about 480 MB by its endings: let go at each hand-off what nothing later can ask for (ctx.releaseSounds).
 
+
+## A doorway cut through a wall leaves the wall's thickness with no floor (v29.0, R84, 1 Dec 2026)
+
+Each room's floor is laid from its own box, and its box stops at the wall's face, so a doorway cut through a wall
+(`wallRun`'s openings) has the wall's own thickness, 12 to 15 cm, with nothing under it: in his flat the front door's,
+the bathroom door's, and 6 cm under the balcony's glass the room's whole width, the night's navy showing through. No
+still picture across a room looks down into a doorway, and every check passed. MEASURED since: tools/probes/floorgap.mjs
+lays every triangle near the floor flat onto a 2 cm grid and joins the cells nothing covers into strips; a strip that
+does not touch the scanned box's edge is a hole in a floor. Lay the floor THROUGH the doorway, in a room's own tiles,
+edge to edge with the floors beside it (never over them: a shared plane flickers). And a threshold is judged in the
+chapter's own light: a dark granite strip, the real kind of threshold, read at night as the same black gap it filled.
+Two traps in the measure itself: a ceiling of the room below (her five-foot way's, 30 cm under her floor) faces down and
+hides nothing from above, but counted it covers every cell (DEPTH 0.1 there, or FACING=1); and the lens's own position is
+in its rig's frame, so the eye's world place is `camera.getWorldPosition`.
