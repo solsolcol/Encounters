@@ -1372,7 +1372,7 @@ r = await runEvent({ kind: 'seesaw', secs: 3, push0: 0.3, push1: 0.3, inst: 0.3,
 });
 K.evSeesawHeld = r.kind === 'seesaw' && r.ok && r.score >= 0.5 && r.delta > 0 && r.hits > 0;
 if (!K.evSeesawHeld) console.log('seesaw held', JSON.stringify(r));
-r = await runEvent({ kind: 'seesaw', secs: 3, push0: 0, push1: 0, inst: 0, damp: 0.5, tap: 0.3, flipGap0: 99, flipGap1: 99, grace: 30, lead: 0.1 }, async () => {
+r = await runEvent({ kind: 'seesaw', secs: 600, push0: 0, push1: 0, inst: 0, damp: 0.5, tap: 0.3, flipGap0: 999, flipGap1: 999, grace: 999, lead: 0.1 }, async () => {
   await untilT(0.3);
   const a0 = await p.evaluate(() => window.__enc.kitDebug().event.sa);
   for (let i = 0; i < 3; i++) { await p.keyboard.press('KeyD'); }
@@ -1383,7 +1383,7 @@ r = await runEvent({ kind: 'seesaw', secs: 3, push0: 0, push1: 0, inst: 0, damp:
   const a2 = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d ? d.sa : null; });
   K.evSeesawKeys = a1 != null && a2 != null && a1 > a0 + 0.05 && a2 < a1 - 0.05;
   if (!K.evSeesawKeys) console.log('seesaw keys', a0, a1, a2);
-  await p.evaluate(() => window.__enc.kit.abortEvent());
+  await p.evaluate(() => { if (window.__enc.kitDebug().event) window.__enc.kit.abortEvent(); });
 });
 /* v22.0: a TIMED event's own words — `waitWord` until the window opens, `goWord` after */
 r = await runEvent({ kind: 'timed', open: 0.5, close: 3, waitWord: 'Hold...', goWord: 'LET GO' }, async () => {
