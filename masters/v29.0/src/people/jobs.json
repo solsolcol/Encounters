@@ -170,8 +170,25 @@
   }
  },
  "grace3": {
+  "credits": 40,
+  "expires_at": 1796369550502,
   "image": "masters/v29.0/src/people/refs/grace-e4-2k.png",
   "image_to_3d": "01a23080-4013-7051-8464-f6764ef540c4",
+  "remesh": {
+   "40000": "01a2308b-59ea-7689-827e-6faa8f697084"
+  },
+  "rig": "01a23088-a36e-7326-9446-83f4bce18552",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": false,
+   "input_task_id": "01a23080-4013-7051-8464-f6764ef540c4",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 89741736,
+   "walk": 89722560
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -189,6 +206,26 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 75522044,
+   "pre": 34129956
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     32,
+     52,
+     307
+    ],
+    "task": "01a2308b-587b-77e6-896b-d1af830383e5"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 89933520,
+    "task": "01a2308b-5871-7747-af7a-d970a9cb0751"
+   }
   }
  },
  "grace_first": {
@@ -397,8 +434,25 @@
   }
  },
  "marcus5": {
+  "credits": 40,
+  "expires_at": 1796369415676,
   "image": "masters/v29.0/src/people/refs/marcus-c1-2k.png",
   "image_to_3d": "01a2307e-c523-7654-846d-42cb40a1c1e4",
+  "remesh": {
+   "40000": "01a2308a-f5c6-74e5-bfa8-991f9ef20e2c"
+  },
+  "rig": "01a23088-a379-7249-bf6b-616d5f857009",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "01a2307e-c523-7654-846d-42cb40a1c1e4",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 56130956,
+   "walk": 56111684
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -416,6 +470,32 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 48416052,
+   "pre": 10705668
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     307,
+     56,
+     313
+    ],
+    "task": "01a2308a-f5c1-7344-9272-a6da24cba500"
+   },
+   "msit": {
+    "credits": 3,
+    "motion": "01a22ebe-6860-76b4-b46a-2de2cd4068f4",
+    "size": 56322944,
+    "task": "01a2308a-f5bb-758e-9c76-3faa6234b576"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 56323008,
+    "task": "01a2308a-f462-7724-b1fb-832ba025ef27"
+   }
   }
  },
  "marcus_first": {

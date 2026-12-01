@@ -63,11 +63,18 @@ if [ -z "$RETARGETED" ]; then
     mv $SRC/out-p51$n.glb assets/p51$n.glb && mv $SRC/out-p51${n}h.glb assets/p51${n}h.glb
     echo "$n -> assets/p51$n.glb ($(node tools/tricount.mjs --n assets/p51$n.glb)), assets/p51${n}h.glb ($(node tools/tricount.mjs --n assets/p51${n}h.glb))"
   }
-  go grace && meshy grace $SRC/body-grace1-40000.glb $SRC/rigged-grace1.glb \
-    $SRC/take-grace1-lib.glb:gsofa,rise,Sitting_Answering_Questions,- $SRC/take-grace1-walking.glb:Walking $SRC/take-grace1-idle0.glb:Idle
-  go marcus && meshy marcus $SRC/body-marcus3-40000.glb $SRC/rigged-marcus3.glb \
-    $SRC/take-marcus3-lib.glb:-,Sitting_Answering_Questions,-,Stand_and_Chat,Talk_with_Hands_Open,- \
-    $SRC/take-marcus3-walking.glb:Walking $SRC/take-marcus3-idle0.glb:Idle $SRC/take-marcus3-msit.glb:Sit_Rest
+  # BUILD 10 (R42 to R55, 1 Dec 2026): BOTH MADE AGAIN from new pictures in his A pose (R47: arms straight, palms to the
+  # floor, fingers straight and together, thumbs alongside; each MEASURED against his photograph by tools/probes/apose.py:
+  # people/PROMPTS4.txt), by Meshy with NO pose setting (R54/R55: its a-pose turned the palms forward), rigged with NO
+  # FINGER BONES (R46: as his own models; meshy.py FINGERS=0), their takes Meshy's own on these rigs. Each stands in
+  # `mstand`, Meshy's text-to-motion laid by Meshy ("stands upright, relaxed and still ... both arms hanging loosely
+  # straight down at the sides"), named Idle so the chapter's rests are unchanged; Marcus sits in `msit` (Sit_Rest) as before.
+  # The first throws' lines (grace1, marcus3: fingers fanned in the bind, a code pass rebending them, R43) are in git.
+  go grace && meshy grace $SRC/body-grace3-40000.glb $SRC/rigged-grace3.glb \
+    $SRC/take-grace3-lib.glb:gsofa,rise,Sitting_Answering_Questions $SRC/take-grace3-walking.glb:Walking $SRC/take-grace3-mstand.glb:Idle
+  go marcus && meshy marcus $SRC/body-marcus5-40000.glb $SRC/rigged-marcus5.glb \
+    $SRC/take-marcus5-lib.glb:Sitting_Answering_Questions,Stand_and_Chat,Talk_with_Hands_Open \
+    $SRC/take-marcus5-walking.glb:Walking $SRC/take-marcus5-mstand.glb:Idle $SRC/take-marcus5-msit.glb:Sit_Rest
   echo PEOPLE DONE; exit 0
 fi
 # GRACE (1.60 m; 66 joints, every finger). Her takes (RECORD.md §4): Mala's stand, walk and listening (a woman's, brought in

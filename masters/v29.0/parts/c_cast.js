@@ -144,8 +144,12 @@
     /* (build 9, MEASURED on both rigs every 0.2 s: Meshy's plain Idle (library 0, 4.0 s) turns the whole body one way from 0.8
        to 1.6 s and the other from 2.0 to 3.2 s, the hands swinging 0.35 m across it; behind Grace in the keepsake at 8 s, from
        the lens across the table, Marcus read as reaching out to take her. Its calm stretch, 0.05 to 0.6 s (the hands within
-       2 cm, the head still), is all that plays, there and back at the take's own pace at its fastest: v8.0's rule) */
-    const IDLE_WIN = [0.05, 0.55, 1.75];
+       2 cm, the head still), was all that played in build 9, there and back at the take's own pace at its fastest: v8.0's rule) */
+    /* (build 10, R42 "Cant you just make him stand idle normally": both now stand in `mstand`, Meshy's written stand laid on
+       each rig by Meshy (5.97 s; its hips travel 1.2 cm aside, 3.1 cm back and forth, 0.3 cm up, at most 0.1 m a second),
+       named Idle; the whole of it plays, there and back on a cosine, its fastest moment the take's own pace: pi x 5.8 / 18.2
+       = 1.0 (a written take is not a loop: v26.0) */
+    const IDLE_WIN = [0.05, 5.8, 18.2];
     { const S0 = at0('room', 'grace');
       /* (R35/R36/R37, Chad, 30 Nov 2026: her takes are Meshy's own on her own Meshy rig, played AS THEY COME (people.sh): no
          window cut from a take, no head damped, no pelvis turned upright, no hand, wrist or finger laid. She is only seated:
@@ -159,7 +163,14 @@
       cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true, win: { gsofa: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
-      cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
+      cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      /* (R43, 1 Dec 2026: "Did you apply some finger manipulation again?" YES, found that day: the hands' pass copied in from
+         chapter 5 (handsTrue: each finger's two outer joints forced onto one hinge read off the knuckles' line at rest and
+         held between -5 and 115 degrees, each knuckle's roll taken out, the wrist's twist past 25 degrees half given to the
+         forearm) ran on her and on Marcus every frame, rebending Meshy's takes; on rigs whose fingers were fanned at rest it
+         bent them sideways, the claws of R42 and R44. It never runs on these two: their hands are Meshy's takes as they come,
+         R35-R37. `ht` null is "no pass for this body": handsTrue makes its pass once, when `ht` is still undefined) */
+      cast.grace.ht = null; }
     /* HER FEET FLAT WHEN SHE STANDS (PLAY, 27 Nov; MEASURED, tools/probes/e5c1lab.mjs: at the end of `rise` her ankles stand
        0.19 m up and her toes 0.03, against 0.125 and 0.028 standing in her Idle_3. The written take stands her up on tiptoe,
        and grounded by her toes she was held 7 cm up with her heels in the air for the whole of a stand-up: "floating"). The
@@ -227,7 +238,8 @@
       cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
-      cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 }; }
+      cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      cast.marcus.ht = null; }   // (R43: no hands' pass on him: Grace's note above)
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
     /* (his hands clasped loosely in his lap, as a man waiting does (pexels 5699431), laid as Grace's (claspHands): his
        rig's bind holds the palms FORWARD (measured from its file: palms facing +z, arms at its sides), so a palm laid flat

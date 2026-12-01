@@ -1,0 +1,54 @@
+PROMPTS4 · Grace and Marcus made again in his A pose (build 10, 1 Dec 2026; R42 to R55 of docs/V29.0-E5C1-PLAN.md)
+
+WHY. R42/R44: both stood and walked with claws in build 9's opening. The cause, in two parts: their first pictures
+(PROMPTS.txt to PROMPTS3.txt) ASKED for both palms to the lens and every finger spread, so Meshy modelled each finger
+apart for its finger bones; and the hands' pass copied in from chapter 5 (handsTrue) rebent their finger joints every
+frame (c_cast.js, R43). R45-R50: the pictures were checked for separate fingers, never for how such a hand looks in a game,
+and an A pose is arms straight, palms to the floor, fingers straight and together, thumbs alongside (R47, his photograph:
+kept on the machine only, /root/.claude/uploads/.../1523c6e0-image.png; never committed, never sent to a picture service).
+
+EVERY PICTURE IS PASSED BY NUMBERS, never by eye (R51/R52): tools/probes/apose.py (MediaPipe's pose and hand landmarkers,
+models from storage.googleapis.com/mediapipe-models into a scratch folder) against his photograph:
+  his photograph   wrist 1.1 / 2.6 deg   hand edge-on (width/length 0.21 / 0.07)   finger kinks <= 6   thumb 7 / 0
+                   hand 0.117 / 0.108 of the height, 0.78 / 0.73 of the forearm
+  the bar          wrist within 5 deg; width/length <= 0.25; finger kink <= 10 deg; hand 0.105 to 0.12 of the height
+
+ROUND b (Higgsfield GPT Image 2.6, xhigh, 2K; jobs 65d2af44 marcus-b1, 2e68273d marcus-b2, 75c739fb grace-b1)
+  Prompt: "CHANGE ONLY HIS ARMS AND HANDS, to a proper A-pose ... the PALMS FACING DOWN TOWARD THE FLOOR, the backs of
+  the hands facing up and outward ..." (whole text in the session; the identity pictures marcus-a3, grace-a2).
+  REFUSED (R51/R52): wrists bent 14 to 26 deg, the backs of the hands turned to the lens (width 0.23 to 0.43).
+  (Higgsfield then held 0.16 credits: the rounds below are GPT Image 2.6 through ElevenLabs.)
+
+ROUND c (ElevenLabs flow ltAxh2RHZgAeAGoiF0Qp, gpt-image-2.6-sunburst, max, 2K, 2:3; an EDIT of each b1, 4 each,
+1,429 ElevenLabs credits a picture)
+  Prompt: "Change: only the two hands and wrists. Make each wrist perfectly straight, so each hand continues the exact
+  straight line of its forearm ... Turn each hand so its palm faces straight down at the floor. Seen from this camera in
+  front, each hand is then almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight
+  along the upper edge ... Neither the palm nor the back of the hand faces the camera. All four fingers are straight and
+  pressed together side by side like a flat blade ..." + Preserve (the same person, clothes, arms' angle, framing) +
+  Constraints.
+  MARCUS PICKED marcus-c1 (generation 4iffnOKxBueI59ydrZc7): wrist 1.3 / 2.8, width 0.02 / 0.04, kinks <= 9, thumb 2 / 2;
+  hand 0.097 / 0.108 of his height (the measure's own side-to-side spread on his photograph is 8 %).
+  sha256 5cec41aafa0dd4d9ff59a332240e0bb477eaefdce9555f0515bf57c718b3a6a0
+  Grace's best, grace-c2 (uhJvjx0qffVBYtwSFlC8): wrists -1.1 / -2.6, but R53 "why are her hands so small": 0.094 / 0.093
+  of her height (13 % short of a woman's 0.108).
+
+ROUND d (edit of grace-c2): "Change: only the SIZE of her two hands ... about 15 percent longer ... about three quarters
+  as long as her forearm ... a little longer than her face from chin to hairline. Keep the hands exactly as they are posed
+  now ..."  Best grace-d4 (H4n4vGv9Jo8MvfZ6QtAd): 0.104 / 0.100, still short.
+ROUND e (edit of grace-d4): "... still a little small ... about 8 percent longer ... her left hand a little more ... so the
+  two hands are the same size ..."
+  GRACE PICKED grace-e4 (GDrfkqrY2YuXWSHtYOsB): hand 0.110 / 0.108 of her height, 0.76 / 0.74 of her forearm; wrist
+  2.4 / -2.4; width 0.04 / 0.08; kinks <= 8; thumb 3 / 3. Viewed whole, full size: the same woman, her clothes unchanged.
+  sha256 36337de7fc202d87b9d52aef2b2094f711c3e48c1e9ecac52f2c2d23112d44f0
+
+THE MODELS (meshy.py model, highest settings; src/people/jobs.json)
+  grace2 01a23042-3674-... (grace-c2) and marcus4 01a23042-3e86-... (marcus-c1): made WITH Meshy's pose_mode a-pose, which
+    re-posed the arms higher and turned both palms FORWARD, thumbs out (shown to him: R54 "You are not supposed to use the a
+    pose setting"; R55 "You should just generate based on your reference image without the a pose setting on meshy").
+    Superseded, 40 credits each, kept in src/people.
+  marcus5 01a2307e-c523-7654-846d-42cb40a1c1e4 (marcus-c1) and grace3 01a23080-4013-7051-8464-f6764ef540c4 (grace-e4): NO
+    pose setting. Photographed in Blender, full size (whole, each hand from in front, above and outside): the picture's
+    pose kept, wrists straight, fingers straight and together; seen from above each thumb stands about 45 deg off the index
+    finger toward the front (a relaxed thumb; the picture, edge-on, could not show it). 40 credits each.
+  Rigged at Meshy with no finger bones (FINGERS=0): grace3 1.60 m, marcus5 1.72 m.
