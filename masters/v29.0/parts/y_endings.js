@@ -263,6 +263,8 @@
       sfx(B.lie + 0.5, 'u51floor', 0.3);                                           // he lies down inside the circle
       fade(B.black, B.end - 0.05, 0, 1);
       /* ================================ THE DAWN (the plan's 9.9) */
+      /* (R81: the other three endings' dawn music, decoded with the decision, let go as this one's begins: 52 MB) */
+      step(D.m8, () => { if (stage && stage.releaseSounds) stage.releaseSounds(['A', 'B', 'C', 'D'].filter(x => x !== k).map(x => 'u51m8dawn' + x)); });
       if (k === 'A') sfx(D.m8, 'u51m8dawnA', 0.7);                                // M8 Dawn, warm and full
       else if (k === 'B') sfx(D.m8, 'u51m8dawnB', 0.7);                           // tender, a solo piano
       else if (k === 'C') sfx(D.m8, 'u51m8dawnC', 0.7);                           // light

@@ -8,15 +8,15 @@
   "heard": "A man asked us to come and see his colleague. He said she was not herself."
  },
  "mk51o1": {
-  "take": "e",
-  "heard": "Thank you for coming, Grand Master. She said you can come up."
+  "take": "c",
+  "heard": "Thank you for coming, Grandmaster. She said you can come up."
  },
  "ph51o1": {
   "take": "d",
   "heard": "Show us the way."
  },
  "mk51o2": {
-  "take": "f",
+  "take": "b",
   "heard": "Grace, they're here."
  },
  "gr51o1": {
@@ -68,7 +68,7 @@
   "heard": "He gave it to me. He said it would keep me safe."
  },
  "mk51r1": {
-  "take": "f",
+  "take": "c",
   "heard": "That was around when she changed."
  },
  "zv51r6": {
@@ -84,8 +84,8 @@
   "heard": "I should go!"
  },
  "mk51r2": {
-  "take": "e",
-  "heard": "Grace, please!"
+  "take": "a",
+  "heard": "Grace, please."
  },
  "ph51r5": {
   "take": "b",
@@ -120,7 +120,7 @@
   "heard": "Don't let her meet him alone. A friend is medicine too."
  },
  "mk51c1": {
-  "take": "f",
+  "take": "a",
   "heard": "I won't. Thank you, Grandmaster."
  },
  "gr51c1": {

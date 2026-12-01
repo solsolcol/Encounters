@@ -59,8 +59,8 @@
       "at": "open",
       "where": "the opening, the five-foot way: Marcus comes to meet them (17.0 s)",
       "text": "Thank you for coming, Grandmaster. She said you can come up.",
-      "secs": 3.64,
-      "prompt": "[nervous] [breathless] Thank you for coming, Grandmaster. She said you can come up."
+      "secs": 3.91,
+      "prompt": "[nervous] Thank you for coming, Grandmaster. She said you can come up."
     },
     {
       "key": "ph51o1",
@@ -77,8 +77,8 @@
       "at": "open",
       "where": "the opening, the landing: Marcus knocks (35.5 s)",
       "text": "Grace? They're here.",
-      "secs": 1.97,
-      "prompt": "[anxious] [softly] Grace? They're here."
+      "secs": 2.22,
+      "prompt": "[gentle] Grace? They're here."
     },
     {
       "key": "gr51o1",
@@ -199,8 +199,8 @@
       "at": "room",
       "where": "play, the room: Marcus, quietly",
       "text": "That was around when she changed.",
-      "secs": 2.24,
-      "prompt": "[worried] [quietly] That was around when she changed."
+      "secs": 2.45,
+      "prompt": "[worried] That was around when she changed."
     },
     {
       "key": "zv51r6",
@@ -239,8 +239,8 @@
       "at": "room",
       "where": "play, the room: each time Grace stands up",
       "text": "Grace, please.",
-      "secs": 1.81,
-      "prompt": "[desperate] [pleading] Grace, please."
+      "secs": 1.53,
+      "prompt": "[pleading] Grace, please."
     },
     {
       "key": "ph51r5",
@@ -386,8 +386,8 @@
       "at": "cord",
       "where": "film, the cord: Marcus (41.0 s)",
       "text": "I won't. Thank you, Grandmaster.",
-      "secs": 2.86,
-      "prompt": "[grateful] [voice breaking] I won't. Thank you, Grandmaster."
+      "secs": 2.41,
+      "prompt": "[grateful] I won't. Thank you, Grandmaster."
     },
     {
       "key": "gr51c1",

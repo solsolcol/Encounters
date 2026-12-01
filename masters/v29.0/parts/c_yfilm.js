@@ -344,7 +344,7 @@
       const Y = (x, z) => (typeof o.y === 'function' ? o.y(x, z) : o.y != null ? o.y : flatGround(x, z));
       const restT = () => restTime1(rest, t);
       if (tw <= 0) { const a = pts[0]; put(P, a[0], a[1], o.ry0 != null ? o.ry0 : f1PathHead(pts, 0), Y(a[0], a[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
-      if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / 0.6)), h = f1PathHead(pts, L);
+      if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / (o.turn || 0.6))), h = f1PathHead(pts, L);
         put(P, b[0], b[1], ryEnd != null ? h + angTo(h, ryEnd) * turnK : h, Y(b[0], b[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
       const s = !(ease > 0) ? L * tw / T : tw < ease ? 0.5 * v1 * tw * tw / ease : tw > T - ease ? L - 0.5 * v1 * (T - tw) * (T - tw) / ease : v1 * (tw - 0.5 * ease);
       const sc = Math.max(0, Math.min(L, s)), at = f1PathAt(pts, sc), hd = f1PathHead(pts, sc), r0 = o.ry0 != null ? o.ry0 : hd;
@@ -1237,9 +1237,15 @@
       const st = STATION.room.grace, off = graceSitOff1(P, st, T), fS = riseFwd(T.sitFrom), fx1 = Math.sin(st.ry), fz1 = Math.cos(st.ry);
       const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * fS, st.z + off[1] + fz1 * fS]]);
       const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
-      if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0 });
+      /* (R74, 1 Dec 2026: "When grace is about to sit on the sofa in the intro cutscene, she still jerks and moves positions in an
+         abrupt manner before sitting down". Read every 0.02 s: at her walk's end she spun 95 degrees on the spot in half a second
+         (235 degrees a second at its fastest), and her sitting, the rise played backward at its own pace, stopped dead at its
+         end, her hips at 0.62 m a second one frame and still the next. Now the turn takes T.sitTurn (1.3 s, under 110 degrees a
+         second), and the take slows to its stop over its last T.sitEase s, at no faster than its own pace) */
+      if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0, turn: T.sitTurn });
       else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
-        const c = Math.max(T.sitTo, T.sitFrom - (t - T.sofaSit));
+        const S = T.sitFrom - T.sitTo, E = T.sitEase, u = t - T.sofaSit, x = u - (S - E);
+        const c = T.sitFrom - (u < S - E ? u : x < 2 * E ? (S - E) + x - x * x / (4 * E) : S);
         if (P.acts.rise) { const f = riseFwd(c); put(P, lp(e[0], st.x + fx1 * f, k), lp(e[1], st.z + fz1 * f, k), st.ry, 0);
           const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
@@ -1334,7 +1340,8 @@
         f1Show(cast.pho, true); f1Show(cast.grace, true); f1Show(cast.marcus, true); f1Show(phoStand, false); },
       frame(t) {
         const T = KS51, api = F1.api; F1.t = t;
-        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.chant) / 2.0))), m3: f1Env(t, T.bag, T.give + 0.3, 0.8, 0.7) });
+        /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
+        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.chant) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });
         WORLD.cloth(1); WORLD.candleLit('candle1', true);
         keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn

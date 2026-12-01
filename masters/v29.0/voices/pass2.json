@@ -1,7 +1,6 @@
 {
  "speakers": [
-  "gr",
-  "mk"
+  "gr"
  ],
- "why": "R73 (1 Dec 2026, Chad: \"Now pho's voice and the player's voice are too dramatic, use the previous versions of their voices\"): only Grace's and Marcus's dramatic takes stand; Grandmaster Pho's and Master Zavier's spoken lines are their first-pass takes again (picks.json, raw/). The chants keep his own voice (R66: chants.json, the voice changer)"
+ "why": "R73 (1 Dec 2026, Chad: \"Now pho's voice and the player's voice are too dramatic, use the previous versions of their voices\"): only Grace's and (until R80, 1 Dec 2026: \"Marcus voice also has to be changed back to the previous version\") Marcus's dramatic takes stood; since R80 only Grace's; Grandmaster Pho's, Master Zavier's and Marcus's spoken lines are their first-pass takes again (picks.json, raw/). The chants keep his own voice (R66: chants.json, the voice changer)"
 }

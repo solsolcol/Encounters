@@ -5455,13 +5455,16 @@ const EV_DEFAULT = {
      Vision, the holy water), because the minigame is the room itself. What stands while it runs is the chapter's: its
      progress drawn along the foot of the objective (kit.bar). Episode 4 chapter 4's blessing */
   guard:     { secs: 0 },
-  /* v29.0: THE SEESAW (the eighty-second seam, see evSeesawFrame): `push0`/`push1` how hard one side is pushed down (a
-     full tilt's share a second, squared) from its start to its end, `inst` how a tilted plank falls further by itself,
-     `damp` its friction, `tap` what one tap on a side gives that side at once, `flipGap0`/`flipGap1` the seconds between
-     flips (0.6 to 1.4 of that), `flipKeep` how much tilt a flip keeps (on the other side), `band` the share of a full
-     tilt that counts as level, `grace` how long it may rest on the ground, `maxDeg` the plank's full tilt as drawn */
-  seesaw:    { secs: 10, lead: 0.8, band: 0.22, push0: 1.0, push1: 2.1, inst: 1.4, damp: 1.1, tap: 0.34,
-               flipGap0: 2.8, flipGap1: 1.4, flipKeep: 0.9, grace: 1.3, pass: 0.5, maxDeg: 24 }
+  /* v29.0: THE SEESAW (the eighty-second seam, see evSeesawFrame). Since R78 (1 Dec 2026, Chad: "every rapid tap should move
+     the seesaw gradually back to neutral, before it instantly flips again. It needs to feel more responsive, like every tap
+     matters"): `push0`/`push1` how fast the low end sinks by itself (a full tilt's share a second) from its start to its
+     end; `tap` the step one tap on the HIGH side takes it back toward level (never past it), `wrong` the step a tap on the
+     low side (or on a level plank) takes it down that side; `flipGap0`/`flipGap1` how long it must be held level before it
+     flips; `flipTo0`/`flipTo1` how far a flip throws it (a full tilt's share); `band` the share of a full tilt that counts as
+     level; `grace` how long it may rest on the ground; `maxDeg` the plank's full tilt as drawn; `danger` the tilt past which
+     the water is in danger (the score is the share of the time it is not). `inst`, `damp` and `flipKeep` are no longer read */
+  seesaw:    { secs: 10, lead: 0.8, band: 0.22, push0: 0.12, push1: 0.28, tap: 0.13, wrong: 0.06,
+               flipGap0: 1.3, flipGap1: 0.7, flipTo0: 0.6, flipTo1: 0.82, danger: 0.72, grace: 1.3, pass: 0.5, maxDeg: 24 }
 };
 // the literals texttest looks for; the kind picks the row
 const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', hold: 'event.hold',
@@ -6501,7 +6504,8 @@ function evSeesawBuild(e) {
   let q = (+o.seed || 11) * 9301 + 49297;
   e.rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
   e.sa = 0; e.sv = 0; e.sdir = e.rnd() < 0.5 ? -1 : 1; e.sinT = 0; e.sliveT = 0; e.sground = 0; e.sflips = 0; e.sflipAt = -9; e.staps = 0; e.sq = [];
-  e.snextFlip = (o.lead ?? 0.8) + (+o.flipGap0) * (0.7 + 0.6 * e.rnd());
+  e.spend = 0; e.slevelT = 0; e.sstepAt = -9;              // (R78: a tap's step still to lay on; how long it has been level; the last step)
+  e.snextFlip = o.lead ?? 0.8;                             // (R78: the first tip comes as it goes live; every later one once it is held level)
   e.ssBuilt = true;
   if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground', 'level'); el.style.setProperty('--sa', '0deg'); el.style.setProperty('--su', '0'); }
 }
@@ -6518,27 +6522,44 @@ function seesawTap(e, x, side) {
 function evSeesawFrame(e, o, wdt, bar) {
   if (!e.ssBuilt) evSeesawBuild(e);
   const lead = o.lead ?? 0.8, u = Math.min(1, Math.max(0, e.t / o.secs));
-  for (const s of e.sq) e.sv += s * (+o.tap);
+  /* R78: EVERY TAP A STEP. A tap on the HIGH side takes the plank one `tap` step back toward level (laid on over a few
+     hundredths of a second, so it is seen to move with each tap), never past level; a tap on the low side, or on a level
+     plank, takes it a `wrong` step down that side. Where it will stand once the steps already given are laid on decides */
+  for (const s of e.sq) {
+    const at = e.sa + e.spend;
+    if (at * s < 0) e.spend += s * Math.min(+o.tap, Math.abs(at));
+    else e.spend += s * (+(o.wrong ?? 0.06));
+    e.sstepAt = e.t;
+  }
   e.sq.length = 0;
+  const dz = +(o.danger ?? 0.72);
   let left = wdt;
   while (left > 1e-6) {
     const h = Math.min(left, 1 / 60); left -= h;
     const tt = e.t - left;                                  // the moment this sub-step ends
     if (tt <= lead) continue;
     if (tt >= e.snextFlip) {
-      // THE FLIP: the tilt to the other side at once, the push turned round
-      e.sa = -e.sa * (o.flipKeep ?? 0.9); e.sv = -e.sv * 0.3; e.sdir = -e.sdir; e.sflips++; e.sflipAt = tt;
-      const gap = (+o.flipGap0) + ((+o.flipGap1) - (+o.flipGap0)) * u;
-      e.snextFlip = tt + gap * (0.6 + 0.8 * e.rnd());
+      /* THE FLIP (R78: only once it has been brought back and held level, `flipGap` s): thrown at once down one side, mostly
+         the side it was not just on, the steps not yet laid on forgotten */
+      const side = e.sflips === 0 ? e.sdir : (e.rnd() < 0.7 ? -e.sdir : e.sdir);
+      const to = (+(o.flipTo0 ?? 0.6)) + ((+(o.flipTo1 ?? 0.82)) - (+(o.flipTo0 ?? 0.6))) * u;
+      e.sdir = side; e.sa = side * Math.min(0.95, to * (0.9 + 0.2 * e.rnd())); e.spend = 0; e.sv = 0; e.slevelT = 0;
+      e.sflips++; e.sflipAt = tt; e.snextFlip = Infinity;
       if (typeof o.onFlip === 'function') { try { o.onFlip(e.sdir); } catch {} }
       if (o.haptic !== false) haptic([30, 30, 30]);
     }
+    /* the low end sinks by itself; the taps' steps are laid on (a 40 ms ease each) */
     const push = (+o.push0) + ((+o.push1) - (+o.push0)) * u;
-    e.sv += (e.sdir * push + (+o.inst) * e.sa - (+o.damp) * e.sv) * h;
-    e.sa += e.sv * h;
-    if (e.sa > 1) { e.sa = 1; if (e.sv > 0) e.sv = 0; } else if (e.sa < -1) { e.sa = -1; if (e.sv < 0) e.sv = 0; }
+    const d = e.spend * (1 - Math.exp(-h / 0.04));
+    e.spend -= d; e.sa += d + e.sdir * push * h;
+    if (e.sa > 1) e.sa = 1; else if (e.sa < -1) e.sa = -1;
+    /* held level: the flip comes once it has stood there `flipGap` s (a tap that keeps it level keeps the count going) */
+    if (Math.abs(e.sa) <= (+o.band)) {
+      e.slevelT += h;
+      if (!Number.isFinite(e.snextFlip)) { const gap = (+o.flipGap0) + ((+o.flipGap1) - (+o.flipGap0)) * u; e.snextFlip = tt + gap * (0.8 + 0.4 * e.rnd()); }
+    } else { e.slevelT = 0; if (e.sflips > 0) e.snextFlip = Infinity; }
     e.sliveT += h;
-    if (Math.abs(e.sa) <= (+o.band)) e.sinT += h;
+    if (Math.abs(e.sa) < dz) e.sinT += h;                   // (the score: the share of the time the water was not in danger)
     if (Math.abs(e.sa) >= 0.999) e.sground += h; else e.sground = 0;
   }
   const level = Math.abs(e.sa) <= (+o.band), live = e.t > lead;
@@ -6549,6 +6570,7 @@ function evSeesawFrame(e, o, wdt, bar) {
     const L = live && e.sa > 0.04, R = live && e.sa < -0.04;
     el.classList.toggle('tapL', L); el.classList.toggle('tapR', R);
     el.classList.toggle('flip', e.t - e.sflipAt < 0.3);
+    el.classList.toggle('step', live && e.t - e.sstepAt < 0.12);        // (R78: each tap's step seen on the plank)
     el.classList.toggle('danger', live && Math.abs(e.sa) > 0.72);
     el.classList.toggle('ground', e.sground > 0);
     el.style.setProperty('--sg', Math.min(1, e.sground / Math.max(0.1, +o.grace || 1)).toFixed(3));
@@ -10052,7 +10074,8 @@ const CHCTX = {
   /* the thirteenth leak (v4.91): a chapter's WORLD may make a noise outside a
      cutscene — footsteps in the kitchen, a chair dragged in an empty room.
      Chapter 4's haunting is never seen, so this is the whole haunting. */
-  worldSfx: (name, vol, rate, pan) => worldSfxKeep(snd(name, vol, rate, pan)),
+  /* v29.0: `offset`, seconds into the sample (R77: e5c1's chant begun again at a stanza); absent, 0, as always */
+  worldSfx: (name, vol, rate, pan, offset) => worldSfxKeep(snd(name, vol, rate, pan, offset)),
   /* v21.0: WHETHER THE GAME IS MUTED, read-only. A chapter that paces its
      people on their lines holds a line whose sample has not decoded yet (the
      v8.0 law) — and a muted game plays nothing, so every line was held, then
@@ -10075,6 +10098,14 @@ const CHCTX = {
      recorded, and nothing drained it until the next entry into the world. Before its pack lands, sndBuf answers null and
      the pack loader drains it as before, so a call from build() is unchanged) */
   warmSounds: (names) => { const L = Array.isArray(names) ? names : [names]; for (const n of L) WARM_WANT.add(n); if (packJson) packWarm(L); },
+  /* v29.0 · R81: A CHAPTER LETS GO OF SOUNDS IT HAS FINISHED WITH. Nothing was let go inside a chapter: every sample decoded
+     stayed decoded until the chapter was left (releaseChapterSounds), and episode 5 chapter 1 decodes about 480 MB of audio
+     by its endings (its music is long and stereo: 4 s of a 103 s piece held 40 MB). On a phone that is the page the browser
+     discards in the background and the decode that fails. A name given here is dropped from the decoded set (its encoded
+     bytes stay in the pack, so asking for it again decodes it again), a loop of it stopped (loopRetire), and it is no longer
+     warmed on a pack's arrival. A chapter that never calls it is exactly as before */
+  releaseSounds: (names) => { const L = Array.isArray(names) ? names : [names];
+    for (const n of L) { if (!n) continue; WARM_WANT.delete(n); if (packLoops[n]) loopRetire(n); delete packBufs[n]; delete packPending[n]; } },
   /* v15: SPHERE CULLING — a root whose meshes three cannot cull (a skinned
      clone posed from a skeleton elsewhere), culled by a generous sphere in
      the root's own space: (root, cx, cy, cz, radius) */
@@ -12360,6 +12391,14 @@ function packLoad(chapterKey) {
 }
 packLoad();                                  // the shared sounds
 packLoad(CH_KEY);                            // and the booting chapter's own
+/* v29.0 · R81 (Chad, 1 Dec 2026: "This chapter consistently have many issues with sounds, music, voices not playing. Whether
+   it is starting the chapter for the first time, restarting, continueing, refreshing the browser, or background reset"):
+   A PACK THAT FAILED TO ARRIVE IS ASKED FOR AGAIN WHILE ITS CHAPTER PLAYS. packLoad forgets a failed fetch so that a later
+   call may try again, but the later calls were setChapter() and startDecision(): a chapter's pack lost on the way in (a
+   phone that put the tab to sleep halfway through 19 MB, a dropped connection) left the whole chapter silent until the
+   next chapter began. Now, every 5 s while the page is seen, the shared pack and the playing chapter's are asked for: a
+   pack already here or on its way answers from packLoaded at once (no fetch), so this costs nothing when nothing failed */
+setInterval(() => { if (document.visibilityState === 'visible') { packLoad(); packLoad(CH_KEY); } }, 5000);
 
 function sndBuf(name) {              // AudioBuffer if ready, else kick a decode
   if (packBufs[name]) return packBufs[name];
@@ -12430,7 +12469,8 @@ function herRelease() {             // setChapter: into a chapter where she cann
   for (const n of ['ghostloop', 'whisper']) if (packLoops[n] && !herCanSound(n)) loopRetire(n);
 }
 
-function snd(name, vol = 1, rate = 1, pan = 0) {        // one-shot
+/* a one-shot (v29.0: `offset`, seconds into its sample, for a sound begun partway; absent, 0, as always) */
+function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
   if (muted) return null;
   const buf = sndBuf(name);
   if (!buf || !actx || actx.state !== 'running') return null;
@@ -12449,7 +12489,7 @@ function snd(name, vol = 1, rate = 1, pan = 0) {        // one-shot
   }
   out.connect(outFor(name));
   if (isVoice(name)) voiceHold(s, name);
-  s.start();
+  if (offset > 0) s.start(0, Math.min(offset, Math.max(0, buf.duration - 0.01))); else s.start();
   s.__g = g;        // so a caller can ramp it down instead of cutting it dead
   return s;
 }
@@ -17575,7 +17615,6 @@ const STING_SAMPLE = {
   u51m1blue: ['u51m1blue', 1],    // music, 62.04 s, cue ~0.7: M1 Blue Hour: the opening, from 3.5 s
   u51m2room: ['u51m2room', 1],    // mbed, 45.12 s, cue ~0.6: M2 The Room: the room's play, the keepsake, after the cord (a loop)
   u51m3pull: ['u51m3pull', 1],    // mbed, 28.97 s, cue ~0.6: M3 The Pull: the 52-a-minute pulse and its violin slides, laid over M2 (a loop)
-  u51m4break: ['u51m4break', 1],  // music, 102.93 s, cue ~0.7: M4 The Breaking: under the event and the cord
   u51m4cord: ['u51m4cord', 1],    // music, 40.63 s, cue ~0.5: M4's end for the cord film (R68): its snap on the strand's, the warm chord
   u51m4loop: ['u51m4loop', 1],    // mbed, 36.14 s, cue ~0.45: M4's surges as a loop under the breaking's play (R68)
   u51m5city: ['u51m5city', 1],    // music, 40.05 s, cue ~0.7: M5 Night City: home

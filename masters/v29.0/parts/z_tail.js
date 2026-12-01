@@ -51,8 +51,10 @@
     /* (R42, 1 Dec 2026: her walk's end turn to the seat's facing takes 0.6 s and is let finish before she sits; her rise is
        played backward at its own pace from its standing moment, 3.45 s into it, to her settled seat at 1.15, the first
        0.35 s eased in from her rest: c_yfilm.js, her sit) */
-    T.sofaWalk = 4.6; T.sofaSit = T.sofa + T.sofaWalk + 0.7; T.sitFrom = 3.45; T.sitTo = 1.15; T.sitBlend = 0.35;
-    T.seated = T.sofaSit + (T.sitFrom - T.sitTo);
+    /* (R74: her turn to the seat 1.3 s, not 0.6, before she sits; her sitting eased to its stop over its last 0.35 s of take,
+       which takes 0.7 s: c_yfilm.js, her sit) */
+    T.sofaWalk = 4.6; T.sitTurn = 1.3; T.sofaSit = T.sofa + T.sofaWalk + T.sitTurn + 0.1; T.sitFrom = 3.45; T.sitTo = 1.15; T.sitBlend = 0.35; T.sitEase = 0.35;
+    T.seated = T.sofaSit + (T.sitFrom - T.sitTo) + T.sitEase;
     /* (her weight lands as the take passes 2.2 s on its way back, 1.25 s after the sit begins; the sound's own peak 0.43 s in) */
     T.sofaGive = T.sofaSit + (T.sitFrom - 2.2) - 0.43;
     T.black = Math.max(T.inn + 14.0, T.seated + 0.7);          // black: the title over it
@@ -123,11 +125,17 @@
     T.pull = T.bag + 0.2;                                       // its zip from T.pull - 0.1
     T.place = T.pull - 0.1 + ZIP + 0.1;                         // the cut to the packet on the plate, the zip just done
     T.give = T.place - 0.3;
-    const D = T.place - 14.0;                                   // (the old clock from the plate on, moved up by the time saved)
-    Object.assign(T, { turn: 22.0 + D, k2: 23.0 + D, lift: 26.0 + D, chant: 32.0 + D, wax: 35.0 + D, m4: 38.0 + D });
-    T.k2 = Math.max(T.k2, T.k1 + SECS.ph51k1 + 0.4);
     T.onPlate = T.place + 1.35;                                 // the packet lies on the plate, slid off his fingers (c_yfilm.js KEEPSET1)
-    T.end = 42.0 + D;
+    /* (R76, 1 Dec 2026: "When the object from her bag is placed on the table, why is there such a long silence for that part as
+       the camera looks at the object". The plate's insert kept its old 8 s after R65's cut, and the music under it, the room's
+       two beds, sat too low to be heard: eight seconds of a still packet and nothing. Now the insert holds 2.4 s past the
+       packet's landing, the pull (M3) beats under it from the cut and a low swell lands with the packet; the beats after it
+       keep their own spacing (his teacher's turn, his word, the bowl lifted, the wax) but for the 1.5 s taken out before the
+       wax: the film is 5.75 s shorter) */
+    T.turn = T.onPlate + 2.4;
+    Object.assign(T, { k2: T.turn + 1.0, lift: T.turn + 4.0, chant: T.turn + 8.5, wax: T.turn + 11.5, m4: T.turn + 14.5 });
+    T.k2 = Math.max(T.k2, T.k1 + SECS.ph51k1 + 0.4);
+    T.end = T.turn + 18.5;
     return T;
   })();
   function filmKeepsake(c, s, api) {
@@ -137,12 +145,14 @@
     sfx(T.k1, 'ph51k1', 1);                                                    // "May I hold it? Only for a while."
     sfx(T.pull - 0.1, 'u51zip', 0.6);                                          // her bag's zip
     sfx(T.place - 0.05, 'u51plate', 0.6);                                     // the packet on the porcelain, at the cut to it (R35: no hand carries it in)
+    sfx(T.place + 0.1, 'u51swell', 0.42);                                      // (R76) a low swell as it lies there: the thing she was given
     sfx(T.k2, 'ph51k2', 1);                                                    // "Hold the water. Whatever happens, keep it still."
     sfx(T.lift - 0.18, 'u51bowlup', 0.7);                                      // brass lifted off the cloth, the water's small slap
-    /* THE CHANT begins (the play's own world sound: it carries on under the event and into the cord, PLAY.md 1) */
-    step(T.chant, () => { const ch = stage && stage.chant; if (ch && ch.begin) ch.begin(); });
+    /* (R77: the chant no longer begins in this film: it is the seesaw's, from its first surge's start: c_play.js RATANA.stanza) */
     sfx(T.wax - 0.03, 'u51wax', 0.6); sfx(T.wax + 1.5 - 0.03, 'u51wax', 0.6); sfx(T.wax + 3.0 - 0.03, 'u51wax', 0.6);   // a tiny hiss with each drop
-    sfx(T.m4, 'u51m4break', 0.5); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4break');   // M4's prelude: a bowed metal drone, low strings
+    /* (R81: M4 comes in from its loop, the breaking's own, which the play then carries: the 103 s piece decoded 40 MB for these
+       4 s and was never heard again) */
+    sfx(T.m4, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
     step(T.end, () => F.end());
     /* (it ends on its own view, the lens down into the bowl in his hands: the breaking begins there, PLAY.md 2) */
     c.keep.view = true;
