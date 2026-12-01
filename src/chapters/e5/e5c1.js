@@ -111,7 +111,7 @@
     /* Grace */
     'gr51o1': 2.65, 'gr51r1': 3.72, 'gr51r2': 1.28, 'gr51r3': 1.18, 'gr51c1': 1.09,
     /* Marcus */
-    'mk51o1': 3.64, 'mk51o2': 1.97, 'mk51r1': 2.24, 'mk51r2': 1.81, 'mk51c1': 2.86
+    'mk51o1': 3.91, 'mk51o2': 2.22, 'mk51r1': 2.45, 'mk51r2': 1.53, 'mk51c1': 2.41
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -406,7 +406,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download (about 29 MB of these). The films and the play cue each by its literal name; until every one
      is, this list keeps them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C1 FX */
-  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51carpet', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cork', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4break', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wax', 'u51wburn', 'u51whoosh', 'u51wick', 'u51wrist', 'u51zip'];
+  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51carpet', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cork', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wax', 'u51wburn', 'u51whoosh', 'u51wick', 'u51wrist', 'u51zip'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's
      4.3, 5, 8, 9 and 12). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v29.0/WORLD.md writes every one of them out for PLAY and FILMS.
@@ -6711,7 +6711,10 @@
       const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (onStart) onStart(); };
       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
       if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
-      speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
+      /* (R79/R81: held up to 6 s, not 1.6, for its take to come: a line whose sample was still decoding behind the room's music on
+         a phone, or whose pack was still arriving after a Continue, or said while the audio was waking from the background,
+         gave up at 1.6 s and was shown, not heard. Six seconds of the story waiting is better than a line never heard) */
+      speak.pending = { name, vol, start, pan, give: dayClock.t + 6.0 };
       speak.until = dayClock.t + 0.2;
       return true;
     }
@@ -6812,34 +6815,65 @@
           try { const g = R.src.__g.gain, t = A.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(R.vol, t + secs); } catch {}
         },
         left() { return R.on ? VERSES.length - R.released : 0; },
-        stop() {
-          if (R.src) { const A = actxOf(); try { if (A && R.src.__g) { const g = R.src.__g.gain, t = A.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + 0.4); } R.src.stop(A ? A.currentTime + 0.42 : 0); } catch {} }
-          R.src = null; R.on = false; R.finishAt = null;
+        stop(fade = 0.4) {
+          if (R.src) { const A = actxOf(); try { if (A && R.src.__g) { const g = R.src.__g.gain, t = A.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + fade); } R.src.stop(A ? A.currentTime + fade + 0.02 : 0); } catch {} }
+          R.src = null; R.on = false; R.finishAt = null; R.cold = false;
         },
-        reset() { this.stop(); R.done = false; R.released = 0; R.verse = -1; R.pos = 0; R.aPos = 0; R.holdAt = null; },
+        /* R77 (1 Dec 2026: "Pho's chanting should only start when the mini game starts, and ends when the mini game ends? Right?"):
+           THE CHANT IS THE SEESAW'S. Each surge is one stanza, a verse and its refrain (surge 0: verses 1 and 2; 1: 3 and 4; 2: 5
+           and 6), the surges' lengths made to the stanzas' (SURGE); between two surges he draws breath at the stanza's end and
+           waits (the hold), and goes on as the next surge begins; a spill stops him (he speaks), and the surge taken again is
+           his stanza begun again from its start (the take begun partway: worldSfx's offset); the breaking's end takes him down
+           (stop). R79: a take that has not decoded when he begins (a Continue straight into the breaking, a slow phone) is no
+           longer a silent chant for good: tick starts it the moment its sample is ready, at the place it has got to, so the
+           captions and the take stay together */
+        stanza(i) {
+          const first = 2 * i;
+          if (first >= VERSES.length) return;
+          if (R.on && (R.src || R.cold) && R.released === first) { this.release(2); return; }   // (held at the breath before it: on)
+          this.stop(0.25);
+          const off = Math.max(0, VERSES[first][0] - 0.05), mute = !!(soundOff && soundOff());
+          Object.assign(R, { on: true, done: false, run: 1, released: Math.min(VERSES.length, first + 2), verse: -1, vol: VOL.base, finishAt: null, aPos: off });
+          R.src = (worldSfx && !mute) ? worldSfx(KEY, VOL.base, 1, 0, off) : null;
+          R.cold = !R.src && !mute && !!worldSfx;
+          R.aT = clock(); R.holdAt = holdAfter(); relay();
+        },
+        reset() { this.stop(); R.done = false; R.released = 0; R.verse = -1; R.pos = 0; R.aPos = 0; R.holdAt = null; R.cold = false; },
         /* every frame: the playhead as the audio has it, each verse's caption laid as its verse is heard, the take's end */
         tick() {
           if (!R.on) return;
           if (R.finishAt != null && wallNow() >= R.finishAt) { R.finishAt = null; this.release(VERSES.length); }
+          if (R.cold && !R.src && !(soundOff && soundOff())) {                     // (R79: its sample has come: start it where it has got to)
+            const p = posAt(clock()), s = worldSfx(KEY, R.vol, 1, 0, p);
+            if (s) { R.src = s; R.cold = false; R.aPos = p; R.aT = clock(); relay(); }
+          }
           R.pos = posAt(clock());
           let v = -1; for (let i = 0; i < VERSES.length; i++) if (R.pos >= VERSES[i][0] - 0.02 && R.pos < VERSES[i][1]) v = i;
           if (v >= 0 && v !== R.verse) { R.verse = v; const cp = capOf(v); if (cp && kit && kit.captions) kit.captions(cp); }
           if (R.pos >= VERSES[VERSES.length - 1][1] + 0.15) { R.on = false; R.done = true; R.src = null; }
         },
-        state() { return { on: R.on, done: R.done, pos: +R.pos.toFixed(2), rate: R.holdAt != null && R.pos >= R.holdAt - 1e-3 ? 0 : R.run, released: R.released, verse: R.verse, holdAt: R.holdAt, sounding: !!R.src,
+        state() { return { on: R.on, done: R.done, cold: !!R.cold, pos: +R.pos.toFixed(2), rate: R.holdAt != null && R.pos >= R.holdAt - 1e-3 ? 0 : R.run, released: R.released, verse: R.verse, holdAt: R.holdAt, sounding: !!R.src,
           audioRate: R.src && R.src.playbackRate ? +R.src.playbackRate.value.toFixed(3) : null }; }
       };
     })();
 
     /* ---------------------------------------------------------------- the orders (one at a time, after the lines that
        hand off to them: v21.21; COMPLETE only for what he did: v8.7), each marked where it lives (v14.8) */
+    /* (R75, 1 Dec 2026: "I thought i said to make the objective marker for the window part easier to find? There are still no
+       cues for that?" While the order was to watch her, no marker stood anywhere: each look's own mark is drawn only once the
+       sight is on it, and the window's is behind him. Now the marker the other orders have (v14.8: the next place is always
+       marked) stands on the next look not yet found, the window's reflection first, at the screen's edge while it is behind
+       him; R63's turn of his eyes to the glass stays) */
+    const LOOK_ORDER = ['g', 'p', 'h', 'k'];
+    function nextLook() { for (const c of LOOK_ORDER) if (!play.found.has(c) && lookLive(c)()) return lookAt5(c); return null; }
+    function lookAt5(c) { const a = c === 'p' ? SPOT.herPhone : c === 'g' ? SPOT.glass : c === 'h' ? graceHands : SPOT.packet; return { x: a.x, y: a.y, z: a.z }; }
     function objectiveFor(opts) {
       if (!kit || play.busy) return;                           // a line is handing off: the order waits for it
       let o = null, wp = null, urge = false;
       if (phase === 'room') {
         if (!play.found.has('w')) { o = W.objPour; wp = SPOT.jug; }
         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.lighter; }
-        else if (looksFound() < 4) o = W.objWatch;
+        else if (looksFound() < 4) { o = W.objWatch; wp = nextLook(); }
         else if (!play.found.has('v')) { o = W.objVision; urge = true; }
       }
       else if (phase === 'night') {
@@ -7398,6 +7432,7 @@
       fx.waterK = play.found.has('w') ? 1 : 0; fx.pourT = 0;      // (a Continue lands with the water where it was, never rising)
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       warm('room');
+      letGoBefore('room', cuesIn(intro));                       // (R81: the opening's own: M1, the street, the stair)
       room5.t0 = dayClock.t; room5.ups = 0; room5.phoneAt = dayClock.t + 6; Object.assign(glass5, { t: 0, wait: 0, from: null, idle: 0, lastLooks: -1 });
       things.holyBowl && (things.holyBowl.visible = true);
       if (WORLD.candleLit) WORLD.candleLit('candle2', play.found.has('l'));
@@ -7564,9 +7599,13 @@
        water one way, harder as each surge runs and harder each surge; he taps the HIGH side to bring it level; it flips
        without warning, sooner each surge. Three surges of 10, 12 and 14 s (they were 8, 10 and 12 of the steady kind). The
        bowl he holds tips with it, and the hands shake as it nears the ground) */
-    const SURGE = [10, 12, 14];
-    const BRK = { band: 0.24, push0: [0.9, 1.1, 1.3], push1: [1.5, 1.8, 2.1], tap: 0.34, inst: 1.3, damp: 1.1,
-                  flip0: [3.0, 2.6, 2.2], flip1: [2.0, 1.6, 1.3], grace: 1.4, gap: 4.2, roll: 0.3, slide: 0.05 };   // (roll: the bowl's tip at a full tilt, rad; slide: how far it slides toward the low side, m in the lens's frame)
+    /* (R77: each surge as long as its stanza of the chant, 15.3, 14.1 and 14.1 s: the seesaw and the chant end together) */
+    const SURGE = [15, 14, 14];
+    /* (R78: the seesaw's new feel: `push` how fast the low end sinks, a full tilt's share a second; `tap` one tap's step back to
+       level (seven take it from a full flip); `flip` how long it must be held level before it flips; `to` how far a flip
+       throws it. Each surge sinks faster, holds level for less and throws further) */
+    const BRK = { band: 0.22, push0: [0.10, 0.14, 0.18], push1: [0.20, 0.26, 0.32], tap: 0.13, wrong: 0.06,
+                  flip0: [1.4, 1.2, 1.0], flip1: [1.0, 0.8, 0.6], to0: [0.55, 0.6, 0.65], to1: [0.72, 0.78, 0.85], grace: 1.4, gap: 4.2, roll: 0.3, slide: 0.05 };   // (roll: the bowl's tip at a full tilt, rad; slide: how far it slides toward the low side, m in the lens's frame)
     const brk = { i: 0, retook: false, shares: [], spills: 0, on: false, held: null };
     function holdBowl(on) {
       if (!kit) return;
@@ -7985,7 +8024,7 @@
       holdBowl(true);
       if (kit.lens) kit.lens(isNarrow() ? 50 : 44, { secs: 0.6 });
       if (kit.vision) { kit.vision(true); kit.vision({ lock: true, why: W.visionHeld }); }
-      if (!RATANA.state().on) RATANA.begin();                  // (a Continue into the breaking: the chant begins at its start)
+      /* (R77: the chant begins with the seesaw, surge 0's own start: surge(), onBegin) */
       peopleRest('breaking', 0.4);
       gaze(cast.grace, null, { secs: 0.6 }); gaze(cast.marcus, [HER.grace.x, 1.0, HER.grace.z], { secs: 0.8 });
       objectiveFor({ complete: false });
@@ -7996,9 +8035,9 @@
       brk.i = i; const run = play.run, first = i === 0 && !again;
       kit.event({ kind: 'seesaw', label: W.evStillTitle, brief: first ? (TOUCHY ? W.evStillTouch : W.evStillKey) : undefined,
         prompt: W.evStillTitle,
-        secs: SURGE[i], band: BRK.band, push0: BRK.push0[i], push1: BRK.push1[i], tap: BRK.tap, inst: BRK.inst, damp: BRK.damp,
-        flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
-        onBegin: () => { if (!live(run)) return; RATANA.release(1); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 }); },
+        secs: SURGE[i], band: BRK.band, push0: BRK.push0[i], push1: BRK.push1[i], tap: BRK.tap, wrong: BRK.wrong,
+        flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], flipTo0: BRK.to0[i], flipTo1: BRK.to1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
+        onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 }); },
         onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a); },
         onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); sfx5('u51whoosh', 0.3); }
       }).then(r => {
@@ -8010,27 +8049,25 @@
         if (i < SURGE.length - 1) flick(i, () => surge(i + 1, false));
         else breakingDone();
       });
-      /* (another verse while this surge still has four seconds and more verses are left than the surges to come) */
-      const tAt = dayClock.t;
-      const more = () => { if (!live(run) || phase !== 'breaking') return; const st = RATANA.state();
-        if (st.on && st.rate === 0 && RATANA.left() > (SURGE.length - 1 - i) + 1 && dayClock.t - tAt < SURGE[i] - 4) RATANA.release(1); };
-      for (const dt of [5.8, 9.0]) after(dt + (first ? 0 : 0), more);
     }
     /* out of the ring too long: the spill, his teacher's hand, "Slowly. Again.", the surge once more */
     function spill(i) {
       const run = play.run; brk.retook = true; brk.spills++;
+      RATANA.stop(0.5);                                         // (R77: he stops his chant to speak; the surge again is his stanza again)
       sfx5('u51spill', 0.6); kit.award('sanity', -4, { minigame: true });
       if (kit.flash) kit.flash({ color: 'rgba(170,190,210,0.18)', secs: 0.4 });
       gaze(cast.pho, 'lens', { secs: 0.5 }); say('ph51s1');
       andThen(() => { if (live(run)) after(0.6, () => { if (live(run)) surge(i, true); }); });
     }
-    /* BETWEEN THE SURGES: the fan dipped and flicked over Grace and the packet (his seated toss of the left hand, the
-       nearest take he has: people/RECORD.md 6), and the red line frays */
+    /* BETWEEN THE SURGES: the fan dipped and flicked over Grace and the packet (heard, and his eyes on her; since R82 no arm
+       of his drawn doing it), and the red line frays */
     function flick(i, next) {
       const run = play.run, P = cast.pho;
       sfx5('u51dip', 0.55, panTo(HER.pho.x, HER.pho.z));
-      if (P && P.ready && P.acts.Sit_Cheer_with_Left_Hand) { const d = P.acts.Sit_Cheer_with_Left_Hand.getClip().duration;
-        span(P, 'Sit_Cheer_with_Left_Hand', 0.2, Math.min(d - 0.05, 1.7), 1.3, { fade: 0.3, then: (Q) => after(0.4, () => { if (Q === cast.pho) rest(Q, 0.5); }) }); }
+      /* (R82, 1 Dec 2026: "there is a part where grandmaster pho is doing things with his arms and hands and it is all mangled
+         up": the flick was his seated cheer (Sit_Cheer_with_Left_Hand), a take made for another gesture, its arm and hand
+         thrown up and twisted. No take of his flicks a fan, and R17 rules it: a hand that cannot be shown right is not shown.
+         He stays at rest, his eyes on her; the dip, the flick and the red line fraying carry it) */
       gaze(P, [HER.grace.x, 0.9, HER.grace.z], { secs: 0.5 });
       after(1.2, () => { if (!live(run)) return; sfx5('u51flick', 0.6, panTo(HER.grace.x, HER.grace.z)); sfx5('u51fray', 0.45, panTo(HER.grace.x, HER.grace.z));
         fx.fray = Math.min(1, fx.fray + 0.34); });
@@ -8041,7 +8078,7 @@
       const share = brk.shares.length ? brk.shares.reduce((a, b) => a + b, 0) / brk.shares.length : 0;
       if (brk.spills === 0) kit.award('sanity', 3, { minigame: true });
       brk.share = +share.toFixed(3);
-      RATANA.finish(2.7);                                      // its last verse lands its last word at 8.0 s of the cord
+      RATANA.stop(1.2);                                        // (R77: the chant ends as the seesaw does: its last refrain is the last surge's)
       book('night');
       after(0.3, () => { if (!live(run)) return; holdBowl(false); if (kit.lens) kit.lens(null, { secs: 0.3 }); if (kit.vision) { kit.vision(null); kit.vision(false); }
         film('cord', () => film('home', () => { worldPhase('night'); nightBegin([]); })); });
@@ -8066,6 +8103,9 @@
     function nRand() { night5.seed = (night5.seed + 0x6D2B79F5) | 0; let t = night5.seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
     function nightBegin(found) {
       play.found = new Set(found); lookAt0(LOOK_OF.night); warm('night');
+      /* (R81: the room's, the breaking's and their three films' let go: M2, M3, M4's loop and end, M5, the chant, the lines) */
+      letGoBefore('night', [filmKeepsake, filmCord, filmHome].flatMap(cuesIn).concat(WARM.room, WARM.breaking, linesOf('room'), linesOf('breaking'),
+        AMB5.room.list.map(x => x[0]), AMB5.breaking.list.map(x => x[0]), ['u51bflat', 'u51m2room', 'u51m3pull', 'u51m4loop', 'u51lap']));
       Object.assign(night5, { p: found.includes('u') ? 0.3 : 0.18, waves: [], nextWave: dayClock.t + 2.5, kneeT: 0, tipSaid: found.includes('u'), forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false });
       if (WORLD.bedDoor) WORLD.bedDoor(1);
       /* (his oven's clock at three in the morning: it read the evening's 11:52 all night, FILMS-2's finding, 30 Nov; the
@@ -8379,8 +8419,39 @@
               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
       ask: ['u51bthree', 'u51m6a', 'u51heart']
     };
+    /* (R79/R81: WHAT A PHASE WILL NEED, DECODED AT ITS START, its lines first. A film from play warms its own cues only as it
+       begins (kit.film), and a cue sounds only from a decoded sample, so a film's first seconds (the keepsake's question at
+       0.8 s, the cord's music from 0, home's from 0.5) were silent on a phone whose one decoder was still busy; and a line
+       said early in a phase waited on its decode behind the phase's music. Now each phase decodes, at its start, the lines it
+       can say and every cue of the films it leads into, read from the films themselves: the room the keepsake's, the breaking
+       the cord's and home's. The endings are the decision's, warmed by the engine with the decision) */
+    const LINE_WARM = { room: /^(zv|ph|gr|mk)51r/, breaking: /^ph51s/, night: /^(zv51n|zv51x|ph51x)/ };
+    /* (R81: AND WHAT IS DONE WITH IS LET GO. Every decoded sample stayed decoded to the chapter's end: about 480 MB by the
+       endings, on a phone the page the browser throws away in the background. At each hand-off what nothing later can ask for
+       is let go (the engine's releaseSounds: its bytes stay in the pack, so a replay decodes it again): the opening's own as
+       the room begins; the room's, the breaking's and their three films' as three o'clock begins. An ending lets the other
+       three endings' dawn music go as its own begins: y_endings.js) */
+    const soundsLetGo = (names) => { const f = ctx && ctx.releaseSounds; if (f && names && names.length) f(names); };
+    function laterSounds(from) {
+      const out = new Set(), add = (a) => { for (const n of a || []) out.add(n); };
+      const order = ['room', 'breaking', 'night', 'ask'], i = order.indexOf(from);
+      for (const p of order.slice(i)) { add(WARM[p]); if (AMB5[p]) add(AMB5[p].list.map(x => x[0])); if (LINE_WARM[p]) add(Object.keys(LINES).filter(k => LINE_WARM[p].test(k))); if (WARM_FILMS[p]) add(WARM_FILMS[p]().flatMap(cuesIn)); }
+      for (const sc of SCENES5) add(cuesIn(sc));
+      for (const b of DATA.ambience.beds) if (from === 'room' || !/^u51(bflat|m2room|m3pull|m4loop|lap)$/.test(b[0])) out.add(b[0]);
+      return out;
+    }
+    function letGoBefore(phaseName, names) {
+      const later = laterSounds(phaseName);
+      soundsLetGo([...new Set(names)].filter(n => n && !later.has(n)));
+    }
+    const linesOf = (p) => (LINE_WARM[p] ? Object.keys(LINES).filter(k => LINE_WARM[p].test(k)) : []);
+    const WARM_FILMS = { room: () => [filmKeepsake], breaking: () => [filmCord, filmHome] };
+    const SCENES5 = [scCall, scWait, scPill, scSeek];
+    const cuesIn = (fn) => (typeof fn === 'function' ? [...String(fn).matchAll(/sfx\([^']*?'([A-Za-z0-9_]+)'/g)].map(m => m[1]) : []);
     function warm(p) {
+      if (warmSounds && LINE_WARM[p]) warmSounds(Object.keys(LINES).filter(k => LINE_WARM[p].test(k)));
       if (warmSounds && WARM[p]) warmSounds(WARM[p]);
+      if (warmSounds && WARM_FILMS[p]) warmSounds([...new Set(WARM_FILMS[p]().flatMap(cuesIn))]);
       // the barrier's hiss as each thread meets the gold is fired from y_endings.js's shared barrier, not from a scene's
       // own source, so the decision's warm scan cannot see it: warmed here, literally, with the decision (chaptertest)
       if (p === 'ask' && warmSounds) warmSounds(['u51burn']);
@@ -8843,7 +8914,7 @@
       const Y = (x, z) => (typeof o.y === 'function' ? o.y(x, z) : o.y != null ? o.y : flatGround(x, z));
       const restT = () => restTime1(rest, t);
       if (tw <= 0) { const a = pts[0]; put(P, a[0], a[1], o.ry0 != null ? o.ry0 : f1PathHead(pts, 0), Y(a[0], a[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
-      if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / 0.6)), h = f1PathHead(pts, L);
+      if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / (o.turn || 0.6))), h = f1PathHead(pts, L);
         put(P, b[0], b[1], ryEnd != null ? h + angTo(h, ryEnd) * turnK : h, Y(b[0], b[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
       const s = !(ease > 0) ? L * tw / T : tw < ease ? 0.5 * v1 * tw * tw / ease : tw > T - ease ? L - 0.5 * v1 * (T - tw) * (T - tw) / ease : v1 * (tw - 0.5 * ease);
       const sc = Math.max(0, Math.min(L, s)), at = f1PathAt(pts, sc), hd = f1PathHead(pts, sc), r0 = o.ry0 != null ? o.ry0 : hd;
@@ -9736,9 +9807,15 @@
       const st = STATION.room.grace, off = graceSitOff1(P, st, T), fS = riseFwd(T.sitFrom), fx1 = Math.sin(st.ry), fz1 = Math.cos(st.ry);
       const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * fS, st.z + off[1] + fz1 * fS]]);
       const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
-      if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0 });
+      /* (R74, 1 Dec 2026: "When grace is about to sit on the sofa in the intro cutscene, she still jerks and moves positions in an
+         abrupt manner before sitting down". Read every 0.02 s: at her walk's end she spun 95 degrees on the spot in half a second
+         (235 degrees a second at its fastest), and her sitting, the rise played backward at its own pace, stopped dead at its
+         end, her hips at 0.62 m a second one frame and still the next. Now the turn takes T.sitTurn (1.3 s, under 110 degrees a
+         second), and the take slows to its stop over its last T.sitEase s, at no faster than its own pace) */
+      if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0, turn: T.sitTurn });
       else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
-        const c = Math.max(T.sitTo, T.sitFrom - (t - T.sofaSit));
+        const S = T.sitFrom - T.sitTo, E = T.sitEase, u = t - T.sofaSit, x = u - (S - E);
+        const c = T.sitFrom - (u < S - E ? u : x < 2 * E ? (S - E) + x - x * x / (4 * E) : S);
         if (P.acts.rise) { const f = riseFwd(c); put(P, lp(e[0], st.x + fx1 * f, k), lp(e[1], st.z + fz1 * f, k), st.ry, 0);
           const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
@@ -9833,7 +9910,8 @@
         f1Show(cast.pho, true); f1Show(cast.grace, true); f1Show(cast.marcus, true); f1Show(phoStand, false); },
       frame(t) {
         const T = KS51, api = F1.api; F1.t = t;
-        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.chant) / 2.0))), m3: f1Env(t, T.bag, T.give + 0.3, 0.8, 0.7) });
+        /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
+        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.chant) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });
         WORLD.cloth(1); WORLD.candleLit('candle1', true);
         keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn
@@ -12704,7 +12782,7 @@
       presets: PRESETS,
       plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
-      chant: RATANA, beds: BEDS,
+      chant: RATANA, beds: BEDS, releaseSounds: (names) => soundsLetGo(names),
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
       dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), layRest: (n) => { const P = cast[n]; if (!P || !P.ready) return false; armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); } if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); } if (P.restHands) restHandsLay(P); thumbTick(); P.group.updateWorldMatrix(true, true); return true; }, flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
@@ -12983,6 +13061,8 @@
       sfx(B.lie + 0.5, 'u51floor', 0.3);                                           // he lies down inside the circle
       fade(B.black, B.end - 0.05, 0, 1);
       /* ================================ THE DAWN (the plan's 9.9) */
+      /* (R81: the other three endings' dawn music, decoded with the decision, let go as this one's begins: 52 MB) */
+      step(D.m8, () => { if (stage && stage.releaseSounds) stage.releaseSounds(['A', 'B', 'C', 'D'].filter(x => x !== k).map(x => 'u51m8dawn' + x)); });
       if (k === 'A') sfx(D.m8, 'u51m8dawnA', 0.7);                                // M8 Dawn, warm and full
       else if (k === 'B') sfx(D.m8, 'u51m8dawnB', 0.7);                           // tender, a solo piano
       else if (k === 'C') sfx(D.m8, 'u51m8dawnC', 0.7);                           // light
@@ -13084,8 +13164,10 @@
     /* (R42, 1 Dec 2026: her walk's end turn to the seat's facing takes 0.6 s and is let finish before she sits; her rise is
        played backward at its own pace from its standing moment, 3.45 s into it, to her settled seat at 1.15, the first
        0.35 s eased in from her rest: c_yfilm.js, her sit) */
-    T.sofaWalk = 4.6; T.sofaSit = T.sofa + T.sofaWalk + 0.7; T.sitFrom = 3.45; T.sitTo = 1.15; T.sitBlend = 0.35;
-    T.seated = T.sofaSit + (T.sitFrom - T.sitTo);
+    /* (R74: her turn to the seat 1.3 s, not 0.6, before she sits; her sitting eased to its stop over its last 0.35 s of take,
+       which takes 0.7 s: c_yfilm.js, her sit) */
+    T.sofaWalk = 4.6; T.sitTurn = 1.3; T.sofaSit = T.sofa + T.sofaWalk + T.sitTurn + 0.1; T.sitFrom = 3.45; T.sitTo = 1.15; T.sitBlend = 0.35; T.sitEase = 0.35;
+    T.seated = T.sofaSit + (T.sitFrom - T.sitTo) + T.sitEase;
     /* (her weight lands as the take passes 2.2 s on its way back, 1.25 s after the sit begins; the sound's own peak 0.43 s in) */
     T.sofaGive = T.sofaSit + (T.sitFrom - 2.2) - 0.43;
     T.black = Math.max(T.inn + 14.0, T.seated + 0.7);          // black: the title over it
@@ -13156,11 +13238,17 @@
     T.pull = T.bag + 0.2;                                       // its zip from T.pull - 0.1
     T.place = T.pull - 0.1 + ZIP + 0.1;                         // the cut to the packet on the plate, the zip just done
     T.give = T.place - 0.3;
-    const D = T.place - 14.0;                                   // (the old clock from the plate on, moved up by the time saved)
-    Object.assign(T, { turn: 22.0 + D, k2: 23.0 + D, lift: 26.0 + D, chant: 32.0 + D, wax: 35.0 + D, m4: 38.0 + D });
-    T.k2 = Math.max(T.k2, T.k1 + SECS.ph51k1 + 0.4);
     T.onPlate = T.place + 1.35;                                 // the packet lies on the plate, slid off his fingers (c_yfilm.js KEEPSET1)
-    T.end = 42.0 + D;
+    /* (R76, 1 Dec 2026: "When the object from her bag is placed on the table, why is there such a long silence for that part as
+       the camera looks at the object". The plate's insert kept its old 8 s after R65's cut, and the music under it, the room's
+       two beds, sat too low to be heard: eight seconds of a still packet and nothing. Now the insert holds 2.4 s past the
+       packet's landing, the pull (M3) beats under it from the cut and a low swell lands with the packet; the beats after it
+       keep their own spacing (his teacher's turn, his word, the bowl lifted, the wax) but for the 1.5 s taken out before the
+       wax: the film is 5.75 s shorter) */
+    T.turn = T.onPlate + 2.4;
+    Object.assign(T, { k2: T.turn + 1.0, lift: T.turn + 4.0, chant: T.turn + 8.5, wax: T.turn + 11.5, m4: T.turn + 14.5 });
+    T.k2 = Math.max(T.k2, T.k1 + SECS.ph51k1 + 0.4);
+    T.end = T.turn + 18.5;
     return T;
   })();
   function filmKeepsake(c, s, api) {
@@ -13170,12 +13258,14 @@
     sfx(T.k1, 'ph51k1', 1);                                                    // "May I hold it? Only for a while."
     sfx(T.pull - 0.1, 'u51zip', 0.6);                                          // her bag's zip
     sfx(T.place - 0.05, 'u51plate', 0.6);                                     // the packet on the porcelain, at the cut to it (R35: no hand carries it in)
+    sfx(T.place + 0.1, 'u51swell', 0.42);                                      // (R76) a low swell as it lies there: the thing she was given
     sfx(T.k2, 'ph51k2', 1);                                                    // "Hold the water. Whatever happens, keep it still."
     sfx(T.lift - 0.18, 'u51bowlup', 0.7);                                      // brass lifted off the cloth, the water's small slap
-    /* THE CHANT begins (the play's own world sound: it carries on under the event and into the cord, PLAY.md 1) */
-    step(T.chant, () => { const ch = stage && stage.chant; if (ch && ch.begin) ch.begin(); });
+    /* (R77: the chant no longer begins in this film: it is the seesaw's, from its first surge's start: c_play.js RATANA.stanza) */
     sfx(T.wax - 0.03, 'u51wax', 0.6); sfx(T.wax + 1.5 - 0.03, 'u51wax', 0.6); sfx(T.wax + 3.0 - 0.03, 'u51wax', 0.6);   // a tiny hiss with each drop
-    sfx(T.m4, 'u51m4break', 0.5); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4break');   // M4's prelude: a bowed metal drone, low strings
+    /* (R81: M4 comes in from its loop, the breaking's own, which the play then carries: the 103 s piece decoded 40 MB for these
+       4 s and was never heard again) */
+    sfx(T.m4, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
     step(T.end, () => F.end());
     /* (it ends on its own view, the lens down into the bowl in his hands: the breaking begins there, PLAY.md 2) */
     c.keep.view = true;
