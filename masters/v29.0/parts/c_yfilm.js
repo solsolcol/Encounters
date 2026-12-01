@@ -330,17 +330,25 @@
     function f1PathLen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
     function f1PathAt(pts, s) { for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (s <= l || i === pts.length - 1) { const u = l > 1e-6 ? Math.min(1, s / l) : 1; return [lp(a[0], b[0], u), lp(a[1], b[1], u), Math.atan2(b[0] - a[0], b[1] - a[1])]; } s -= l; } return [pts[0][0], pts[0][1], 0]; }
     const f1WalkSecs = (pts, v, ease = 0.45) => { const L = f1PathLen(pts), v1 = Math.max(0.1, v); return L / v1 + Math.min(ease, L / v1); };
+    /* A WALKER'S FACING ROUNDS THE PATH'S CORNERS (R42, 1 Dec 2026, Grace's walk to the sofa read frame by frame: at the
+       path's corner by the sofa's end her body turned 92 degrees in one frame, the facing taken from the segment she was
+       on): the facing is the chord's, from 0.3 m behind to 0.3 m ahead along the path, so a corner is turned over the
+       0.6 m round it; on a straight stretch it is the segment's own, as before */
+    function f1PathHead(pts, s, d = 0.3) {
+      const L = f1PathLen(pts), a = f1PathAt(pts, Math.max(0, s - d)), b = f1PathAt(pts, Math.min(L, s + d));
+      return Math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-4 ? Math.atan2(b[0] - a[0], b[1] - a[1]) : f1PathAt(pts, s)[2];
+    }
     function f1Walk(P, t, t0, pts, v, rest, ryEnd, o = {}) {
       if (!P || !P.ready) return false;
       const L = f1PathLen(pts), v1 = Math.max(0.1, v), ease = Math.min(o.ease || 0.45, L / v1), T = L / v1 + ease, tw = t - t0, pace = (P.pace && P.pace.Walking) || 1.29;
       const Y = (x, z) => (typeof o.y === 'function' ? o.y(x, z) : o.y != null ? o.y : flatGround(x, z));
       const restT = () => restTime1(rest, t);
-      if (tw <= 0) { const a = pts[0]; put(P, a[0], a[1], o.ry0 != null ? o.ry0 : f1PathAt(pts, 0)[2], Y(a[0], a[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
-      if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / 0.6)), h = f1PathAt(pts, L)[2];
+      if (tw <= 0) { const a = pts[0]; put(P, a[0], a[1], o.ry0 != null ? o.ry0 : f1PathHead(pts, 0), Y(a[0], a[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
+      if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / 0.6)), h = f1PathHead(pts, L);
         put(P, b[0], b[1], ryEnd != null ? h + angTo(h, ryEnd) * turnK : h, Y(b[0], b[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
       const s = !(ease > 0) ? L * tw / T : tw < ease ? 0.5 * v1 * tw * tw / ease : tw > T - ease ? L - 0.5 * v1 * (T - tw) * (T - tw) / ease : v1 * (tw - 0.5 * ease);
-      const sc = Math.max(0, Math.min(L, s)), at = f1PathAt(pts, sc), r0 = o.ry0 != null ? o.ry0 : at[2];
-      put(P, at[0], at[1], r0 + angTo(r0, at[2]) * smo(c01(tw / 0.35)), Y(at[0], at[1]));
+      const sc = Math.max(0, Math.min(L, s)), at = f1PathAt(pts, sc), hd = f1PathHead(pts, sc), r0 = o.ry0 != null ? o.ry0 : hd;
+      put(P, at[0], at[1], r0 + angTo(r0, hd) * smo(c01(tw / 0.35)), Y(at[0], at[1]));
       const into = smo(c01(tw / 0.35)), outOf = smo(c01((tw - T + 0.35) / 0.35));
       if (outOf <= 0) pose(P, 'Walking', sc / pace, true, rest[0], 1 - into, restT());
       else pose(P, rest[0], restT(), !!rest[3], 'Walking', 1 - outOf, sc / pace);
