@@ -7564,7 +7564,7 @@
        bowl he holds tips with it, and the hands shake as it nears the ground) */
     const SURGE = [10, 12, 14];
     const BRK = { band: 0.24, push0: [0.9, 1.1, 1.3], push1: [1.5, 1.8, 2.1], tap: 0.34, inst: 1.3, damp: 1.1,
-                  flip0: [3.0, 2.6, 2.2], flip1: [2.0, 1.6, 1.3], grace: 1.4, gap: 4.2, roll: 0.3 };
+                  flip0: [3.0, 2.6, 2.2], flip1: [2.0, 1.6, 1.3], grace: 1.4, gap: 4.2, roll: 0.3, slide: 0.05 };   // (roll: the bowl's tip at a full tilt, rad; slide: how far it slides toward the low side, m in the lens's frame)
     const brk = { i: 0, retook: false, shares: [], spills: 0, on: false, held: null };
     function holdBowl(on) {
       if (!kit) return;
@@ -7971,7 +7971,7 @@
         /* (R67: the bowl tips as the seesaw tips, the right side down for its right side down; level again when no event is on) */
         const want = brk.on && kit && kit.eventActive && kit.eventActive() ? (brk.tilt || 0) : 0;
         brk.roll = (brk.roll || 0) + (want - (brk.roll || 0)) * Math.min(1, (wdt || 0) * 12);
-        brk.held.rotation.z = -BRK.roll * brk.roll; } }
+        brk.held.rotation.z = -BRK.roll * brk.roll; brk.held.position.x += BRK.slide * brk.roll; } }
       if (phone5.g) { FL.phoneK = Math.min(1, FL.phoneK + wdt / 0.5); if (cine) phone5.g.visible = false; else if (at && at.handPhone) flShow(phone5.g, at.handPhone, FL.phoneK, 0, 0); }
     }
     function breakingBegin() {
