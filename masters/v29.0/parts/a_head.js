@@ -231,8 +231,8 @@
       hotPacket: 'The packet in her bag',
       // THE BREAKING (the plan's 8.2): the event's brief, START first (v8.7); the input named for the device (v18.5)
       evStillTitle: 'Keep the water level.',
-      evStillTouch: 'The spell fights back and tips the water. Tap the high side of the screen, fast, to push it back down. It can flip to the other side without warning.',
-      evStillKey: 'The spell fights back and tips the water. Press A or ← for the left side, D or → for the right, to push the high side back down. It can flip without warning.',
+      evStillTouch: 'Tap the high side, fast, to keep the water level. It can flip without warning.',
+      evStillKey: 'Press A or D (← or →) on the high side, fast, to keep it level. It can flip without warning.',
       // THREE O'CLOCK (the plan's 8.3)
       objGetUp: 'Something is pressing on your head. Get up.',
       objPhone: 'Get to your phone.',

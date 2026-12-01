@@ -5882,7 +5882,9 @@ function evBegin() {
   if (e.kind === 'surface') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.surfaceWhere' : 'event.surfaceWhereKey');
   if (e.kind === 'breath') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.breathWhere' : 'event.breathWhereKey');   // v26.0 (a press anywhere: it keeps the lock, as a yield does)
   if (e.kind === 'gate') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.gateWhere' : 'event.gateWhereKey');         // v26.3 (a drag anywhere, up or down)
-  if (e.kind === 'seesaw') $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.seesawWhere' : 'event.seesawWhereKey');   // v29.0: which half to tap
+  /* v29.0: the seesaw says where to tap only if the chapter asks (`whereWord`): its briefing has said it, and while it runs
+     the panel is its one prompt and its bar (Chad, R70: "There is no need to have all these text so long, keep it compact") */
+  if (e.kind === 'seesaw') $('evNote').textContent = o.whereWord || '';
   if (e.kind === 'sequence') evShowItem();
   /* v9.4: a drag needs a cursor, and under pointer lock there is none - the
      mouse's clientX/clientY freeze, so the tiles could never be picked up.
