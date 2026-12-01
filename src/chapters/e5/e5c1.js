@@ -3726,16 +3726,17 @@
       floor(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 0);
       floor(mCarpet, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 0);
       floor(mPorcelain, BALC.x0, BALC.z0, BALC.x1, BALC.z1, -0.05);
-      /* THE THRESHOLDS, dark granite as a Singapore flat lays them (R84, Chad: "Yes fix the doorways"): each room's floor
-         stopped at its wall, so where a doorway is cut through the wall its thickness had no floor under it, the night's navy
-         showing through (tools/probes/floorgap.mjs found three strips: the front door's 12 cm, the bathroom door's 12 cm, and
-         6 cm under the balcony's glass the whole width of the room). Each is laid edge to edge with the floors beside it,
-         never over them (no shared plane): the front door's between the corridor's carpet and his tiles, the bathroom
-         door's between its tiles and the bedroom's, and the balcony's sill from his tiles to the balcony's, its 5 cm drop
-         faced down to under the balcony's floor */
-      floor(mStoneTop, HX - 4.2, CORR.z1, HX - 3.4, LIV.z0, 0);
-      floor(mStoneTop, HX + 5.1, BATH.z1, HX + 5.8, BED.z0, 0);
-      boxW(mStoneTop, (BALC.x0 + BALC.x1) / 2, -0.1, (LIV.z1 + BALC.z0) / 2, BALC.x1 - BALC.x0, 0.2, BALC.z0 - LIV.z1, 1 | 16);
+      /* THE DOORWAYS' FLOORS (R84, Chad: "Yes fix the doorways"): each room's floor stopped at its wall, so where a doorway
+         is cut through the wall its thickness had no floor under it, the night's navy showing through
+         (tools/probes/floorgap.mjs found three strips: the front door's 12 cm, the bathroom door's 12 cm, and 6 cm under the
+         balcony's glass the whole width of the room). Each is the room's own tiles carried through the doorway (laid by
+         the world's metres, so the joints run on), edge to edge with the floors beside it, never over them (no shared
+         plane): his tiles to the corridor's carpet, the bathroom's tiles to the bedroom's, and his tiles to the balcony's
+         edge, its 5 cm drop to the balcony faced down to under the balcony's floor. (A dark granite threshold was tried
+         first: at night it read as the same black gap, photographed from the bedroom and the balcony) */
+      floor(mPorcelain, HX - 4.2, CORR.z1, HX - 3.4, LIV.z0, 0);
+      floor(mBathTile, HX + 5.1, BATH.z1, HX + 5.8, BED.z0, 0);
+      boxW(mPorcelain, (BALC.x0 + BALC.x1) / 2, -0.1, (LIV.z1 + BALC.z0) / 2, BALC.x1 - BALC.x0, 0.2, BALC.z0 - LIV.z1, 1 | 16);
       /* the ceilings */
       for (const R of [LIV, PASS, BED]) ceilQ(mHisCeil, R.x0, R.z0, R.x1, R.z1, H);
       ceilQ(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 2.4);
@@ -3758,7 +3759,9 @@
       wallRun(mBathTile, 'x', BATH.z0 - 0.075, 0.15, BATH.x0, BATH.x1, 0, H, [], { sides: 1 });
       boxW(mGlassHis, HX + 5.0, 1.0, BATH.z0 + 0.55, 0.01, 2.0, 1.1, 4 | 8);              // the shower's glass
       /* the skirting */
-      boxW(mHisSkirt, (LIV.x0 + LIV.x1) / 2, 0.04, LIV.z0 + 0.006, LIV.x1 - LIV.x0, 0.08, 0.012, 1);
+      /* (R84: the -z wall's skirting stops at his front door's jambs, x -4.25 and -3.35: it ran on across the doorway, a
+         white board 8 cm high in front of the door's foot, photographed from his living room) */
+      for (const [a, b] of [[LIV.x0, HX - 4.25], [HX - 3.35, LIV.x1]]) boxW(mHisSkirt, (a + b) / 2, 0.04, LIV.z0 + 0.006, b - a, 0.08, 0.012, 1);
       boxW(mHisSkirt, LIV.x0 + 0.006, 0.04, 0, 0.012, 0.08, LIV.z1 - LIV.z0, 4);
       /* THE KITCHEN COUNTER along the -z wall (x -0.5..2.9): gloss fronts, a dark stone top, a sink and its tap, a built-in
          oven with its clock (ending B reads 3:41 on it: `ovenClock`), the drawer the pills are in (ending C), the wall
