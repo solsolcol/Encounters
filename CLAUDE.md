@@ -1506,7 +1506,7 @@ and 5 is the end of case four, "I had thought I was only there to assist my teac
 v23.5). **e5c1, The Love Spell That Followed Me Home** (S1·16, case four: Grandmaster Pho breaks a love spell in Grace's
 own home while Master Zavier holds the water, and at three that morning it comes looking for him) is BEING BUILT from 27
 Nov 2026 (R3), in the run since build 1 (27 Nov, deploy `6b0937cb2d0b6fb4faa299a0`: its places, play and films still
-being built; build 2 live the same day, deploy `6b0950636dbb617747b10583`; build 3, deploy `6b09e3964c48e868058d0c7a`; build 9 live 30 Nov 2026, deploy `6b0e07c4b1777076cf710c88`: every build in its tracker);
+being built; build 2 live the same day, deploy `6b0950636dbb617747b10583`; build 3, deploy `6b09e3964c48e868058d0c7a`; build 9 live 30 Nov 2026, deploy `6b0e07c4b1777076cf710c88`; build 10 live 1 Dec 2026, deploy `6b0e8b29dfdc6bc4db9a1bd9`, both people made again in his A pose: every build in its tracker);
 since 09:06 UTC that day in a NEW session on branch `claude/vigilant-maxwell-frsy11`, the old one dead because `main`,
 the branch it was made from, left GitHub (R9; docs/LEARNINGS.md, "A session is made FROM A BRANCH": never delete the
 branch a session was made from). Its tracker **docs/V29.0-E5C1-BUILD.md** (read it first: the milestones M0 to M10, each
