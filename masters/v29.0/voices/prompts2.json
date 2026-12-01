@@ -1,0 +1,722 @@
+[
+ {
+  "key": "zv51o1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[ominous] Case four.",
+  "text": "Case four."
+ },
+ {
+  "key": "zv51o2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[uneasy] [low voice] A man asked us to come and see his colleague. He said she was not herself.",
+  "text": "A man asked us to come and see his colleague. He said she was not herself."
+ },
+ {
+  "key": "mk51o1",
+  "speaker": "mk",
+  "voice_id": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[nervous] [breathless] Thank you for coming, Grandmaster. She said you can come up.",
+  "text": "Thank you for coming, Grandmaster. She said you can come up."
+ },
+ {
+  "key": "ph51o1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[gravely] Show us the way.",
+  "text": "Show us the way."
+ },
+ {
+  "key": "mk51o2",
+  "speaker": "mk",
+  "voice_id": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[anxious] [softly] Grace? They're here.",
+  "text": "Grace? They're here."
+ },
+ {
+  "key": "gr51o1",
+  "speaker": "gr",
+  "voice_id": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[drained] [quietly] Come in. Sorry about the mess.",
+  "text": "Come in. Sorry about the mess."
+ },
+ {
+  "key": "zv51o3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[uneasy] [hushed] She had let us in. But something kept turning her back to the door.",
+  "text": "She had let us in. But something kept turning her back to the door."
+ },
+ {
+  "key": "zv51r1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[tense] [hushed] Every time it lit up, she leaned toward the door.",
+  "text": "Every time it lit up, she leaned toward the door."
+ },
+ {
+  "key": "ph51r1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[gravely] [low voice] Don't look at what it says. Look at what it does to her.",
+  "text": "Don't look at what it says. Look at what it does to her."
+ },
+ {
+  "key": "zv51r2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[chilled] [whispers] In the glass, she was facing the stairs.",
+  "text": "In the glass, she was facing the stairs."
+ },
+ {
+  "key": "ph51r2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[gravely] [low voice] The glass shows where she is being pulled.",
+  "text": "The glass shows where she is being pulled."
+ },
+ {
+  "key": "zv51r3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[disturbed] [hushed] Her hands never stopped. Like she was already leaving.",
+  "text": "Her hands never stopped. Like she was already leaving."
+ },
+ {
+  "key": "ph51r3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[compassionate] [softly] She is not weak. She is tired of being pulled.",
+  "text": "She is not weak. She is tired of being pulled."
+ },
+ {
+  "key": "zv51r4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[suspicious] [hushed] Something in her bag. Wrapped in cloth, tied with red cord.",
+  "text": "Something in her bag. Wrapped in cloth, tied with red cord."
+ },
+ {
+  "key": "ph51r4",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[intense] [low voice] Ask her where she got it.",
+  "text": "Ask her where she got it."
+ },
+ {
+  "key": "zv51r5",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[gentle] [cautiously] Grace, the little packet in your bag. Where is it from?",
+  "text": "Grace, the little packet in your bag. Where is it from?"
+ },
+ {
+  "key": "gr51r1",
+  "speaker": "gr",
+  "voice_id": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[defensive] [trembling voice] He gave it to me. He said it would keep me safe.",
+  "text": "He gave it to me. He said it would keep me safe."
+ },
+ {
+  "key": "mk51r1",
+  "speaker": "mk",
+  "voice_id": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[worried] [quietly] That was around when she changed.",
+  "text": "That was around when she changed."
+ },
+ {
+  "key": "zv51r6",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[shaken] [breathless] A thread. From her chest to the door.",
+  "text": "A thread. From her chest to the door."
+ },
+ {
+  "key": "gr51r2",
+  "speaker": "gr",
+  "voice_id": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[restless] [distant] I should go.",
+  "text": "I should go."
+ },
+ {
+  "key": "gr51r3",
+  "speaker": "gr",
+  "voice_id": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[desperate] [urgent] I should go.",
+  "text": "I should go."
+ },
+ {
+  "key": "mk51r2",
+  "speaker": "mk",
+  "voice_id": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[desperate] [pleading] Grace, please.",
+  "text": "Grace, please."
+ },
+ {
+  "key": "ph51r5",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[firm] [low voice] Sit. A little longer.",
+  "text": "Sit. A little longer."
+ },
+ {
+  "key": "ph51k1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[gentle] [softly] May I hold it? Only for a while.",
+  "text": "May I hold it? Only for a while."
+ },
+ {
+  "key": "ph51k2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[intense] [low voice] Hold the water. Whatever happens, keep it still.",
+  "text": "Hold the water. Whatever happens, keep it still."
+ },
+ {
+  "key": "ph51s1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[firm] [urgent] Slowly. Again.",
+  "text": "Slowly. Again."
+ },
+ {
+  "key": "ph51c1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[tender] [softly] It's alright. It's finished.",
+  "text": "It's alright. It's finished."
+ },
+ {
+  "key": "zv51c1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[relieved] [quietly] For the first time all evening, she let it ring.",
+  "text": "For the first time all evening, she let it ring."
+ },
+ {
+  "key": "ph51c2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[warm] [softly] Rest tonight. Tomorrow, stay close to people who listen to you.",
+  "text": "Rest tonight. Tomorrow, stay close to people who listen to you."
+ },
+ {
+  "key": "ph51c3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[serious] [firmly] Don't let her meet him alone. A friend is medicine too.",
+  "text": "Don't let her meet him alone. A friend is medicine too."
+ },
+ {
+  "key": "mk51c1",
+  "speaker": "mk",
+  "voice_id": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[grateful] [voice breaking] I won't. Thank you, Grandmaster.",
+  "text": "I won't. Thank you, Grandmaster."
+ },
+ {
+  "key": "gr51c1",
+  "speaker": "gr",
+  "voice_id": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[tearful] [whispers] Thank you.",
+  "text": "Thank you."
+ },
+ {
+  "key": "ph51c4",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[warm] For your altar.",
+  "text": "For your altar."
+ },
+ {
+  "key": "ph51c5",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[proud] [warmly] You held it well.",
+  "text": "You held it well."
+ },
+ {
+  "key": "zv51c2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[humble] [quietly] My part was small. I only held the water.",
+  "text": "My part was small. I only held the water."
+ },
+ {
+  "key": "zv51h1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[ominous] [low voice] Everyone thought that was the end of it.",
+  "text": "Everyone thought that was the end of it."
+ },
+ {
+  "key": "zv51n1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[pained] [strained voice] Like my head was in a vice.",
+  "text": "Like my head was in a vice."
+ },
+ {
+  "key": "zv51n2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[pained] [breathless] Not a headache. Something was pressing in from every side.",
+  "text": "Not a headache. Something was pressing in from every side."
+ },
+ {
+  "key": "zv51n3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[afraid] [whispers] The water I brought home was shaking.",
+  "text": "The water I brought home was shaking."
+ },
+ {
+  "key": "zv51n4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[terrified] [whispers] My own footsteps. Something was following them.",
+  "text": "My own footsteps. Something was following them."
+ },
+ {
+  "key": "ph51x1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[urgent] [low voice] The one who made the spell felt it break. He is sending it back, to find out who helped her.",
+  "text": "The one who made the spell felt it break. He is sending it back, to find out who helped her."
+ },
+ {
+  "key": "ph51x2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[urgent] [firmly] Get the white thread from your bag. Sit on the floor, in the middle of the room.",
+  "text": "Get the white thread from your bag. Sit on the floor, in the middle of the room."
+ },
+ {
+  "key": "ph51x3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[commanding] Close it.",
+  "text": "Close it."
+ },
+ {
+  "key": "ph51x4",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[firm] [low voice] Good. Now stay inside. Whatever you hear, stay inside.",
+  "text": "Good. Now stay inside. Whatever you hear, stay inside."
+ },
+ {
+  "key": "ph51x5",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[relieved] [softly] It's gone. Breathe.",
+  "text": "It's gone. Breathe."
+ },
+ {
+  "key": "zv51x1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[exhausted] [breathless] Who was it?",
+  "text": "Who was it?"
+ },
+ {
+  "key": "ph51x6",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[calm] [softly] Who it was does not matter tonight. Rest. I will come in the morning.",
+  "text": "Who it was does not matter tonight. Rest. I will come in the morning."
+ },
+ {
+  "key": "ph51A1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[calm] [steady voice] I'm here. Tell me what you feel.",
+  "text": "I'm here. Tell me what you feel."
+ },
+ {
+  "key": "zv51A1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[pained] [breathless] My head... it's like something's crushing it from every side.",
+  "text": "My head... it's like something's crushing it from every side."
+ },
+ {
+  "key": "ph51A2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[urgent] [firmly] Listen to me, and do exactly what I say.",
+  "text": "Listen to me, and do exactly what I say."
+ },
+ {
+  "key": "ph51A3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[warm] [proudly] You called at once. That is the first protection: knowing when something is more than you.",
+  "text": "You called at once. That is the first protection: knowing when something is more than you."
+ },
+ {
+  "key": "zv51B1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[stubborn] [tired voice] It's three in the morning. He worked all evening. Let him sleep.",
+  "text": "It's three in the morning. He worked all evening. Let him sleep."
+ },
+ {
+  "key": "zv51B2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[regretful] [quietly] I told myself I could carry it till morning.",
+  "text": "I told myself I could carry it till morning."
+ },
+ {
+  "key": "ph51B1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[concerned] [urgent] How long has it been like this?",
+  "text": "How long has it been like this?"
+ },
+ {
+  "key": "zv51B3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[exhausted] [weak voice] Since three.",
+  "text": "Since three."
+ },
+ {
+  "key": "ph51B2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[worried] [stern voice] Forty minutes. Why did you wait?",
+  "text": "Forty minutes. Why did you wait?"
+ },
+ {
+  "key": "zv51B4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[ashamed] [quietly] I didn't want to wake you.",
+  "text": "I didn't want to wake you."
+ },
+ {
+  "key": "ph51B3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[tender] [softly] You held the water for her. Now let me hold it for you.",
+  "text": "You held the water for her. Now let me hold it for you."
+ },
+ {
+  "key": "ph51B4",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[stern] [low voice] A student who won't wake his teacher is protecting the wrong person.",
+  "text": "A student who won't wake his teacher is protecting the wrong person."
+ },
+ {
+  "key": "zv51C1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[dismissive] [tired voice] It's a migraine. That's all it is.",
+  "text": "It's a migraine. That's all it is."
+ },
+ {
+  "key": "zv51C2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[pained] [breathless] The pills did nothing. It was still pressing.",
+  "text": "The pills did nothing. It was still pressing."
+ },
+ {
+  "key": "ph51C1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[calm] [low voice] Tell me.",
+  "text": "Tell me."
+ },
+ {
+  "key": "zv51C3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[pained] [strained voice] It's just a migraine, I think. It won't stop.",
+  "text": "It's just a migraine, I think. It won't stop."
+ },
+ {
+  "key": "ph51C2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[grave] [firmly] This is not a headache. A headache does not follow you home.",
+  "text": "This is not a headache. A headache does not follow you home."
+ },
+ {
+  "key": "ph51C3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[wise] [thoughtfully] Don't believe too fast. Don't dismiss too fast either. Look first. Then ask.",
+  "text": "Don't believe too fast. Don't dismiss too fast either. Look first. Then ask."
+ },
+ {
+  "key": "zv51D1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[determined] [low voice] Who's doing this?",
+  "text": "Who's doing this?"
+ },
+ {
+  "key": "ph51D1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[steady] [low voice] I'm here.",
+  "text": "I'm here."
+ },
+ {
+  "key": "zv51D2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[terrified] [whispers] It's outside. It's looking for me.",
+  "text": "It's outside. It's looking for me."
+ },
+ {
+  "key": "ph51D2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[commanding] [urgent] Then stop looking for it. Sit down. Now.",
+  "text": "Then stop looking for it. Sit down. Now."
+ },
+ {
+  "key": "ph51D3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[grave] [low voice] You went to a stranger's door and knocked. It answered.",
+  "text": "You went to a stranger's door and knocked. It answered."
+ },
+ {
+  "key": "ph51D4",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[stern] Curiosity is not courage.",
+  "text": "Curiosity is not courage."
+ },
+ {
+  "key": "ph51w1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[warm] [gently] Eat first. You fought all night, even sitting still.",
+  "text": "Eat first. You fought all night, even sitting still."
+ },
+ {
+  "key": "zv51w1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[tired] [quietly] I only held the water.",
+  "text": "I only held the water."
+ },
+ {
+  "key": "ph51w2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[grave] [low voice] That was enough for it to find you. There is no 'only'. Whoever helps becomes part of it.",
+  "text": "That was enough for it to find you. There is no 'only'. Whoever helps becomes part of it."
+ },
+ {
+  "key": "ph51w3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[serious] [firmly] Before we help anyone, we protect ourselves. From now on, we prepare first.",
+  "text": "Before we help anyone, we protect ourselves. From now on, we prepare first."
+ },
+ {
+  "key": "zv51w2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[reflective] [quietly] I had thought I was only there to assist my teacher.",
+  "text": "I had thought I was only there to assist my teacher."
+ },
+ {
+  "key": "zv51A",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[relieved] [quietly] I called. He was already awake.",
+  "text": "I called. He was already awake."
+ },
+ {
+  "key": "zv51B",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[regretful] [low voice] I waited. It cost me an hour.",
+  "text": "I waited. It cost me an hour."
+ },
+ {
+  "key": "zv51C",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[ashamed] [quietly] I called it a headache. It wasn't.",
+  "text": "I called it a headache. It wasn't."
+ },
+ {
+  "key": "zv51D",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[haunted] [whispers] I went looking. It found me first.",
+  "text": "I went looking. It found me first."
+ }
+]
