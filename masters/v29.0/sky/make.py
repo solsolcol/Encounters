@@ -8,10 +8,11 @@ SOURCE  Poly Haven, "Table Mountain 2 (Pure Sky)" by Greg Zaal (original) and Ja
         sha1 ec37379642369ceca3a3ea30d5269b81b58f05cf), kept at masters/v29.0/src/sky/ (git ignores it; fetch it again
         from that address). Picked of ten pure skies of its sunrise-sunset kind, each graded two stops down and looked at
         whole: the one with big clouds near a low sun and a deep sky above them.
-GRADE   its upper half (4096 x 1024: the zenith on the first row, the horizon on the last), two stops down; the sun's core
-        held at 4.0 (it stands behind the row; a disc with its lens star would read as day); the sun's own colour laid round
-        it (an angle's falloff of 0.75 rad, strongest low) and a warm band along the whole horizon (14 degrees), ACES filmic,
-        saturation 1.15, sRGB; JPEG quality 90.
+GRADE   its upper half (4096 x 1024: the zenith on the first row, the horizon on the last), 2.3 stops down; the sun's core
+        held at 2.5 (a disc with its lens star would read as day); an orange laid round the sun (an angle's falloff of 0.75
+        rad, strongest low), a rose-orange band along the whole horizon (14 degrees), the upper sky leant toward blue-violet,
+        ACES filmic, saturation 1.22, sRGB; JPEG quality 90. (Build 11's first grade, two stops down with a yellow round the
+        sun, read olive-yellow in the street's first shots, the sun's disc over the roofs: photographed)
         python3 -I masters/v29.0/sky/make.py            # writes assets/w51sky.jpg
 """
 import os, sys, numpy as np
@@ -21,7 +22,7 @@ from rgbe import read_hdr
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 SRC = os.path.join(ROOT, 'masters/v29.0/src/sky/table_mountain_2_puresky_4k.hdr')
 OUT = os.path.join(ROOT, 'assets/w51sky.jpg')
-EV, WARM, SAT, CORE = -2.0, 1.0, 1.15, 4.0
+EV, WARM, SAT, CORE = -2.3, 1.0, 1.22, 2.5
 
 
 def aces(x):
@@ -40,7 +41,8 @@ ang = np.arccos(np.clip(cosd, -1, 1))
 a = np.minimum(a * (2.0 ** EV), CORE)
 wsun = np.exp(-ang / 0.75) * (1 - E / (np.pi / 2)) ** 1.2
 whor = np.exp(-E / np.radians(14))
-tint = np.stack([1 + WARM * (0.55 * wsun + 0.25 * whor), 1 + WARM * (0.10 * wsun - 0.02 * whor), 1 - WARM * (0.35 * wsun + 0.12 * whor)], -1)
+whigh = np.clip((E - np.radians(35)) / np.radians(40), 0, 1)            # the upper sky, toward its deep blue-violet
+tint = np.stack([1 + WARM * (0.85 * wsun + 0.40 * whor) - 0.06 * whigh, 1 + WARM * (0.04 * wsun - 0.08 * whor) - 0.06 * whigh, 1 - WARM * (0.50 * wsun + 0.18 * whor) + 0.10 * whigh], -1)
 t = aces(a * tint)
 L = (t @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
 t = np.clip(L + (t - L) * SAT, 0, 1) ** (1 / 2.2)

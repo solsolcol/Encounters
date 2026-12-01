@@ -150,6 +150,7 @@
        named Idle; the whole of it plays, there and back on a cosine, its fastest moment the take's own pace: pi x 5.8 / 18.2
        = 1.0 (a written take is not a loop: v26.0) */
     const IDLE_WIN = [0.05, 5.8, 18.2];
+    const MK_SIT_WIN = [5.05, 0.55, 9.0];  // (R57: Marcus's seated rest, Meshy's Step_to_Sit_Transition (5.7 s) in its settled end, there and back)
     { const S0 = at0('room', 'grace');
       /* (R35/R36/R37, Chad, 30 Nov 2026: her takes are Meshy's own on her own Meshy rig, played AS THEY COME (people.sh): no
          window cut from a take, no head damped, no pelvis turned upright, no hand, wrist or finger laid. She is only seated:
@@ -237,10 +238,10 @@
          crossed his forearms in an X with both hands splayed open, and Chair_Sit_Idle_F, Grace's calm sit, sank his hands into
          his own thighs (build 9's pictures from in front of him). The talk is still his own take while he speaks) */
       /* (R57, 1 Dec 2026: "why is marcus hands floating like that? Put those hands down on his thighs naturally, only move his
-         hands when he talks". Sit_Rest is now Meshy's library 32 on his own rig (people.sh: Chair_Sit_Idle_F merged as
-         Sit_Rest), in its upright stretch, the window her sofa take plays in (GSOFA_WIN: the same take), its hands on his
-         thighs; his talk only while he speaks) */
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice(), Sit_Rest: GSOFA_WIN.slice() },
+         hands when he talks". Sit_Rest is now Meshy's library 58 on his own rig (people.sh: Step_to_Sit_Transition merged as
+         Sit_Rest), held in its settled end, both hands on his thighs (MK_SIT_WIN: a breath there and back); his talk only
+         while he speaks. Library 32, her calm sit, sank his fingers into his thighs: photographed in build 11's lab) */
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice(), Sit_Rest: MK_SIT_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };

@@ -1295,9 +1295,12 @@
        horizon, the sun's core softened), 4096 x 1024. Drawn on a dome round the lens in the street's blue look only, in front
        of the engine's gradient (which it hides by depth), fog-free and at its own colour. From the street the sky shows
        only ABOVE the row's roofline, high up, where any photograph of a sunset is its deepest blue: so the photograph's own
-       horizon is LIFTED to `e0` (the rows under it carry its horizon's colour down), and its sun stands behind the row
-       (`az`, the azimuth of the row's side of the street: -x), its glow and its lit clouds over the roofs */
-    const SUNSKY = { key: 'w51sky', r: 140, e0: 22 * DEG, sunU: 0.638, az: -90 * DEG, g: null, tried: false };
+       horizon is LIFTED to `e0` (the rows under it carry its horizon's colour down), and its sun stands off to one side of the
+       row (`az`, 0 toward -z, -90 degrees the row's side of the street, -x), its glow and its lit clouds over the roofs */
+    /* (photographed, build 11's first: with its horizon at 22 degrees and its sun straight behind the row, the sun's disc stood
+       over the roofs in the first shots and the whole sky read yellow: now the horizon at 14 degrees, under the roofs from the
+       street, and the sun 50 degrees round toward the street's far end (-z), its glow at the left of the shots up the row) */
+    const SUNSKY = { key: 'w51sky', r: 140, e0: 14 * DEG, sunU: 0.638, az: -40 * DEG, g: null, tried: false };
     function sunSkyGeom(e0, az0) {
       const NA = 96, NE = 48, elMin = -14 * DEG, pos = [], uv = [], idx = [];
       for (let j = 0; j <= NE; j++) {

@@ -73,12 +73,14 @@ if [ -z "$RETARGETED" ]; then
   go grace && meshy grace $SRC/body-grace3-40000.glb $SRC/rigged-grace3.glb \
     $SRC/take-grace3-lib.glb:gsofa,rise,Sitting_Answering_Questions $SRC/take-grace3-walking.glb:Walking $SRC/take-grace3-mstand.glb:Idle
   # BUILD 11 (R57, 1 Dec 2026: "why is marcus hands floating like that? Put those hands down on his thighs naturally, only move
-  # his hands when he talks"): his seated rest is now Meshy's library 32 (Chair_Sit_Idle_F, bought on marcus5:
-  # take-marcus5-sitlib.glb) in its upright stretch, named Sit_Rest so the chapter's rests are unchanged; msit (Meshy's
-  # text-to-motion sit) held both hands beside his thighs, palms in (palm.js). Library 33 is not merged ('-').
+  # his hands when he talks"): his seated rest is now Meshy's library 58 (Step_to_Sit_Transition, 5.7 s, bought on marcus5:
+  # take-marcus5-sit58.glb, 3 credits), held in its settled end (seated upright, both hands on his thighs, as its preview
+  # shows), named Sit_Rest so the chapter's rests are unchanged. msit (Meshy's text-to-motion sit) held both hands beside his
+  # thighs, palms in (palm.js); library 32 (Chair_Sit_Idle_F, take-marcus5-sitlib.glb) sank his fingers into his thighs
+  # (photographed from in front of him, build 11's lab).
   go marcus && meshy marcus $SRC/body-marcus5-40000.glb $SRC/rigged-marcus5.glb \
     $SRC/take-marcus5-lib.glb:Sitting_Answering_Questions,Stand_and_Chat,Talk_with_Hands_Open \
-    $SRC/take-marcus5-walking.glb:Walking $SRC/take-marcus5-mstand.glb:Idle $SRC/take-marcus5-sitlib.glb:Sit_Rest,-
+    $SRC/take-marcus5-walking.glb:Walking $SRC/take-marcus5-mstand.glb:Idle $SRC/take-marcus5-sit58.glb:Sit_Rest
   echo PEOPLE DONE; exit 0
 fi
 # GRACE (1.60 m; 66 joints, every finger). Her takes (RECORD.md §4): Mala's stand, walk and listening (a woman's, brought in
