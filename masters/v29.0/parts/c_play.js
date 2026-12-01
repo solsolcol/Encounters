@@ -1720,12 +1720,14 @@
        rewound by reset(). The chapter's own sounds (masters/v29.0/sound), most made for its films and heard in play for the
        first time: the gecko at her windows, a motorbike and a bus in the street below, the fan's tick, a lift far off down the
        corridor, her bag's strap in her restless hands (the plan's 8.1); at three o'clock, his flat's night outside */
-    const AMB_AT = { win: () => [FRONT.x1, 1.0], street: () => [FRONT.x1 + 5, -0.5], fan: () => [HER.fan.x, HER.fan.z], door: () => [HER.door.x, HER.door.z],
-                     grace: () => [HER.grace.x, HER.grace.z] };
+    /* (where each comes from: atWin her windows, atRoad the street below them, atFan her ceiling fan, atDoor her front door,
+       atHer Grace; a number is a pan of its own. Never a bare word that is a sound's name: the assembler reads quoted names) */
+    const AMB_AT = { atWin: () => [FRONT.x1, 1.0], atRoad: () => [FRONT.x1 + 5, -0.5], atFan: () => [HER.fan.x, HER.fan.z], atDoor: () => [HER.door.x, HER.door.z],
+                     atHer: () => [HER.grace.x, HER.grace.z] };
     const AMB5 = {
-      room:     { gap: [3.5, 7.0], list: [['u51gecko', 0.32, 'win'], ['u51moto', 0.22, 'street'], ['u51busaway', 0.15, 'street'], ['u51fantick', 0.22, 'fan'],
-                                          ['u51liftfar', 0.18, 'door'], ['u51strap', 0.3, 'grace'], ['u51strap', 0.28, 'grace']] },
-      breaking: { gap: [6.0, 11.0], list: [['u51gecko', 0.24, 'win'], ['u51fantick', 0.2, 'fan'], ['u51moto', 0.13, 'street']] },
+      room:     { gap: [3.5, 7.0], list: [['u51gecko', 0.32, 'atWin'], ['u51moto', 0.22, 'atRoad'], ['u51busaway', 0.15, 'atRoad'], ['u51fantick', 0.22, 'atFan'],
+                                          ['u51liftfar', 0.18, 'atDoor'], ['u51strap', 0.3, 'atHer'], ['u51strap', 0.28, 'atHer']] },
+      breaking: { gap: [6.0, 11.0], list: [['u51gecko', 0.24, 'atWin'], ['u51fantick', 0.2, 'atFan'], ['u51moto', 0.13, 'atRoad']] },
       night:    { gap: [5.5, 10.0], list: [['u51liftfar', 0.15, -0.5], ['u51moto', 0.11, 0.6], ['u51busaway', 0.09, 0.4]] }
     };
     const amb5 = { next: -1, q: 1, phase: '' };
