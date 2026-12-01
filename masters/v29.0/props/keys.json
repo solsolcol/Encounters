@@ -256,5 +256,11 @@
   "key": "w51wrapped",
   "file": "assets/w51wrapped.glb",
   "note": "the keepsake wrapped in white cloth and bound with white thread (9.3, 32-44 s), 0.086 x 0.075, 0.032 tall (its long side along x), for the plate; made in code (props/code/wrapped.py)"
+ },
+ {
+  "group": "things",
+  "key": "w51sky",
+  "file": "assets/w51sky.jpg",
+  "note": "the opening's sunset sky (R58): Poly Haven's Table Mountain 2 (Pure Sky), CC0, its upper half graded (masters/v29.0/sky/make.py), 4096 x 1024"
  }
 ]

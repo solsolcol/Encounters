@@ -112,10 +112,22 @@
 
   /* THE KEEPSAKE (the plan's 9.2): from the room, into the breaking's brief */
   const KS51 = (() => {
-    const T = { hand: 0.0, k1: 0.8, bag: 6.0, pull: 9.0, give: 12.5, place: 14.0, turn: 22.0, k2: 23.0, lift: 26.0, chant: 32.0, wax: 35.0, m4: 38.0 };
+    /* (R65, 1 Dec 2026: "When pho asks to see the item, no need to show grace trying to unzip her bag etc wasting time, just
+       cut to the item being placed on the table after the zip sound." So: he asks; as he finishes, her eyes go to her bag
+       and its zip is heard (u51zip: 1.76 s, its sound over by 1.3 and gone under -40 dB at 1.72, measured); the cut to the
+       packet on the plate comes as it ends. The rest of the film is as it was, 8.1 s sooner: the old clock had 6 s for her
+       hand to her bag and 5 more to the cut) */
+    const ZIP = 1.72;
+    const T = { hand: 0.0, k1: 0.8 };
+    T.bag = T.k1 + SECS.ph51k1 + 0.15;                          // her eyes to her bag as his question ends
+    T.pull = T.bag + 0.2;                                       // its zip from T.pull - 0.1
+    T.place = T.pull - 0.1 + ZIP + 0.1;                         // the cut to the packet on the plate, the zip just done
+    T.give = T.place - 0.3;
+    const D = T.place - 14.0;                                   // (the old clock from the plate on, moved up by the time saved)
+    Object.assign(T, { turn: 22.0 + D, k2: 23.0 + D, lift: 26.0 + D, chant: 32.0 + D, wax: 35.0 + D, m4: 38.0 + D });
     T.k2 = Math.max(T.k2, T.k1 + SECS.ph51k1 + 0.4);
     T.onPlate = T.place + 1.35;                                 // the packet lies on the plate, slid off his fingers (c_yfilm.js KEEPSET1)
-    T.end = 42.0;
+    T.end = 42.0 + D;
     return T;
   })();
   function filmKeepsake(c, s, api) {
@@ -159,7 +171,10 @@
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     /* (the chant's last verse is the play's, let go before this film began: its last word at about 8 s) */
-    sfx(T.snap - 0.6, 'u51vison', 0.55);                                       // Spirit Vision forced open as the strand goes
+    /* (R66: and whatever of it is left is stopped as the strand snaps, long before his first word at T.c1: it never sounds
+       over his voice) */
+    step(T.snap, () => { const ch = stage && stage.chant; if (ch && ch.state && ch.state().on && ch.stop) ch.stop(); });
+    sfx(T.snap - 0.6, 'u51vison', 0.55);                                     // Spirit Vision forced open as the strand goes
     sfx(T.snap - 0.86, 'u51snap', 0.85);                                       // a taut string snapping (its reverse swell before it)
     sfx(T.snap + 0.1 - 0.25, 'u51whoosh', 0.7);                                // a low whoosh crossing toward him
     sfx(T.snap + 0.4 - 0.15, 'u51wrist', 0.65);                                // a thin glassy ring as it touches his wrist

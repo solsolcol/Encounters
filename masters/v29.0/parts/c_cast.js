@@ -163,6 +163,7 @@
       cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true, win: { gsofa: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
+      whenReady(cast.grace, () => graceDouble());              // (her body's own copy, made once she is: riseFwd, her standing reflection)
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       /* (R43, 1 Dec 2026: "Did you apply some finger manipulation again?" YES, found that day: the hands' pass copied in from
          chapter 5 (handsTrue: each finger's two outer joints forced onto one hinge read off the knuckles' line at rest and
@@ -235,7 +236,11 @@
          Meshy ("sits upright ... both hands resting flat on the tops of his thighs"): the library's Sit_on_Chair_Arms_Crossed
          crossed his forearms in an X with both hands splayed open, and Chair_Sit_Idle_F, Grace's calm sit, sank his hands into
          his own thighs (build 9's pictures from in front of him). The talk is still his own take while he speaks) */
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice() },
+      /* (R57, 1 Dec 2026: "why is marcus hands floating like that? Put those hands down on his thighs naturally, only move his
+         hands when he talks". Sit_Rest is now Meshy's library 32 on his own rig (people.sh: Chair_Sit_Idle_F merged as
+         Sit_Rest), in its upright stretch, the window her sofa take plays in (GSOFA_WIN: the same take), its hands on his
+         thighs; his talk only while he speaks) */
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice(), Sit_Rest: GSOFA_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
@@ -274,6 +279,65 @@
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
     function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+
+    /* ================================================================ A COPY OF GRACE'S BODY WITH A SKELETON OF ITS OWN
+       (1 Dec 2026), never drawn in the world. Two jobs:
+       1 · HER RISE WITH HER FEET KEPT WHERE SHE SAT (R56: "Grace legs clip into the sofa before she sits down."; R61: "When
+         grace stands up from the sofa, her legs clip into the sofa"). Meshy's rise was made for a chair: as it stands, it draws
+         the feet back under the seat, and her sofa is deep (its front 0.34 m before her seat's middle): MEASURED on build 10, her
+         standing shins 15 cm inside its front, and that was where her walk ended before she sat. So her body is carried
+         FORWARD by exactly what the take draws her feet back: read from the take itself, once, on this copy (the rise posed
+         every twentieth of a second from its seated moment, 1.15 s, the two ankles' middle along her facing), so her feet stay
+         where she sits them, before the sofa, and she rises over them, in the opening's sit and in the play's two stand-ups.
+         riseFwd(c): how far forward at the take's time c (0 at and before the seated moment).
+       2 · HER REFLECTION STANDING (R64: "In the reflection in the window, grace facing the other way makes her clip completely
+         into the sofa, why not have her stand up and face that direction instead"): the glass showed her own seated body
+         turned on its spot toward her door, its legs through the sofa. Now the glass shows THIS copy, standing in her
+         written stand (Idle, its window, its pace) where her feet are, turned to the stairs, while she sits on in the room
+         (c_play.js graceReflTick; WORLD.reflect 'graceUp'); her own copy in the glass is put out while it stands */
+    const GDBL = { tried: false, root: null, m: null, mixer: null, acts: {}, skins: [], feet: null, idleFoot: null, clock: 0, R: null };
+    const RISEFWD = { from: 1.15, step: 0.05 };
+    function graceDouble() {
+      if (GDBL.tried) return GDBL.root ? GDBL : null;
+      const G = cast.grace; if (!G || !G.ready || !have('p51grace')) return null;
+      GDBL.tried = true;
+      parseOnce('p51grace').then(({ scene: src, animations }) => {
+        if (!alive) return;
+        const m = cloneSkinned(src), root = new THREE.Group(); root.name = 'her standing reflection'; root.add(m);
+        m.traverse(q => { if (q.isSkinnedMesh) { q.frustumCulled = false; GDBL.skins.push(q); } if (q.isBone) GDBL[q.name] = q; });
+        const mixer = new THREE.AnimationMixer(m);
+        for (const c of animations) if (c.name === 'rise' || c.name === 'Idle') { const a = mixer.clipAction(c); a.play(); a.setEffectiveWeight(0); a.timeScale = 0; GDBL.acts[c.name] = a; }
+        const L = GDBL.LeftFoot, R = GDBL.RightFoot, a = new THREE.Vector3(), b = new THREE.Vector3();
+        const at = (name, t) => { for (const k in GDBL.acts) GDBL.acts[k].setEffectiveWeight(k === name ? 1 : 0); GDBL.acts[name].time = t; mixer.update(0); root.updateMatrixWorld(true); };
+        /* 1: the rise's feet, measured */
+        if (GDBL.acts.rise && L && R) { const d = GDBL.acts.rise.getClip().duration, F = []; let z0 = null;
+          for (let c = RISEFWD.from; c <= d - 1e-3; c += RISEFWD.step) { at('rise', c); L.getWorldPosition(a); R.getWorldPosition(b);
+            const z = (a.z + b.z) / 2; if (z0 == null) z0 = z; F.push(Math.max(0, z0 - z)); }
+          GDBL.feet = F; }
+        /* 2: the stand, its ankles' middle on its own spot and its soles on the floor (its toes' lowest 2.5 cm over it) */
+        if (GDBL.acts.Idle && L && R) { at('Idle', IDLE_WIN[0]); L.getWorldPosition(a); R.getWorldPosition(b);
+          let low = Infinity; for (const n of ['LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot']) if (GDBL[n]) low = Math.min(low, GDBL[n].getWorldPosition(new THREE.Vector3()).y);
+          m.position.set(-(a.x + b.x) / 2, Number.isFinite(low) ? 0.025 - low : 0, -(a.z + b.z) / 2); root.updateMatrixWorld(true); }
+        GDBL.root = root; GDBL.m = m; GDBL.mixer = mixer;
+      }).catch(err => console.warn('e5c1: her standing copy', err));
+      return null;
+    }
+    function riseFwd(c) {
+      const F = GDBL.feet; if (!F || !F.length) { graceDouble(); return 0; }
+      const u = (c - RISEFWD.from) / RISEFWD.step; if (!(u > 0)) return 0;
+      const i0 = Math.min(F.length - 1, Math.floor(u)), i1 = Math.min(F.length - 1, i0 + 1), f = Math.min(1, u - Math.floor(u));
+      return F[i0] + (F[i1] - F[i0]) * f;
+    }
+    /* the copy in its stand at its own pace (the play's frame), stood at (x, z) turned to ry, and its matrices made (it is in
+       no scene: nothing else makes them) */
+    function graceDoubleTick(wdt, x, z, ry) {
+      const D = graceDouble(); if (!D || !D.acts.Idle) return null;
+      D.clock += wdt; const W = IDLE_WIN, u = (D.clock / W[2]) % 1;
+      for (const k in D.acts) D.acts[k].setEffectiveWeight(k === 'Idle' ? 1 : 0);
+      D.acts.Idle.time = W[0] + W[1] * (0.5 - 0.5 * Math.cos(u * 2 * Math.PI)); D.mixer.update(0);
+      D.root.position.set(x, 0, z); D.root.rotation.y = ry; D.root.updateMatrixWorld(true);
+      return D;
+    }
     /* the sky stands over him: over his flat or the street when he is in one (200 m off: the dome is 150 m), else the origin */
     function worldSkyAt() { const x = yaw.position.x; return x > 100 ? { x: FLAT.cx, z: FLAT.cz } : x < -100 ? { x: STREET.cx, z: STREET.cz } : null; }
 

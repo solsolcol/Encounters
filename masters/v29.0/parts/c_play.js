@@ -135,32 +135,42 @@
        Each verse's caption (CHANTS.ph51ratana, the Pali over its meaning) is laid as its verse begins, on wall time, so it
        works muted (v21.31). Its level swells with each surge (its own gain, never over 1: v23.1). A probe reads it:
        `stage.chant.state()` */
+    /* (R66, 1 Dec 2026: "Why during the minigame, pho's chanting suddenly disappears even though the captions keep going, and
+       it comes back even after pho says it is done? It is overriding pho's voice." THE CAUSE: a verse let go while the take
+       was held set its playback rate back to 1 at the audio clock's present moment, and the very next step, laying the next
+       hold, cleared every change from that same moment on, its own restart among them: the take sat silent at its breath
+       while the captions, read from the wall clock, ran on; the last verse let go (no hold after it) restarted it, and every
+       held verse then played out over his words in the cord. NOW the whole schedule is laid again in one place from the
+       moment of any change (relay: running from here, held at the next breath), and the playhead is READ FROM THE AUDIO
+       CLOCK (where the take is, never where the wall clock guesses it is), so a caption is laid as its verse is heard; the
+       cord stops whatever is left before his first word (stop, its 0.4 s fade)) */
     const RATANA = (() => {
       const KEY = 'ph51ratana', VERSES = [[0.06, 9.58], [10.0, 15.34], [15.74, 24.02], [24.46, 29.8], [30.18, 38.52], [38.92, 44.24]];
       const VOL = { base: 0.62, swell: 0.95 };
-      const R = { on: false, src: null, pos: 0, rate: 1, released: 0, verse: -1, holdAt: null, vol: VOL.base, t0: 0, last: 0, done: false, finishAt: null };
+      const R = { on: false, src: null, pos: 0, run: 1, released: 0, verse: -1, holdAt: null, vol: VOL.base, aT: 0, aPos: 0, done: false, finishAt: null };
       const capOf = (i) => { const c = CHANTS[KEY] && CHANTS[KEY][i]; return c ? [{ at: 0, end: VERSES[i][1] - VERSES[i][0] + 0.3, text: c[0], sub: c[1] }] : null; };
       const actxOf = () => (R.src && R.src.context) || null;
+      /* the clock the take's playhead is read on: the audio's while it sounds, the wall's when it is muted (no source) */
+      const clock = () => { const A = actxOf(); return A ? A.currentTime : wallNow(); };
       const gapMid = (i) => (VERSES[i][1] + VERSES[i + 1][0]) / 2;      // the breath after verse i
-      function setRate(r, when) {
-        R.rate = r;
+      /* where the take is at clock time t: running from aPos at aT, stopped at its hold */
+      const posAt = (t) => { let p = R.aPos + Math.max(0, t - R.aT) * R.run; if (R.holdAt != null && p > R.holdAt) p = R.holdAt; return p; };
+      /* THE ONE PLACE THE RATE IS SCHEDULED: from now, at R.run, held (rate 0) on reaching R.holdAt */
+      function relay() {
+        const t = clock(); R.aPos = posAt(t); R.aT = t;
         const A = actxOf(); if (!A || !R.src || !R.src.playbackRate) return;
-        try { const t = Math.max(A.currentTime, when || 0); R.src.playbackRate.cancelScheduledValues(A.currentTime); R.src.playbackRate.setValueAtTime(r, t); } catch {}
+        try { const pr = R.src.playbackRate, now = A.currentTime;
+          pr.cancelScheduledValues(now); pr.setValueAtTime(R.aPos >= (R.holdAt ?? Infinity) ? 0 : R.run, now);
+          if (R.holdAt != null && R.run > 0 && R.aPos < R.holdAt) pr.setValueAtTime(0, now + (R.holdAt - R.aPos) / R.run); } catch {}
       }
-      /* the hold at the breath after the last verse let go, on the audio clock (exact, whatever a frame takes) */
-      function armHold() {
-        const i = R.released - 1; if (i < 0 || i >= VERSES.length - 1) { R.holdAt = null; return; }
-        R.holdAt = gapMid(i);
-        const A = actxOf(); if (!A || !R.src) return;
-        if (R.pos < R.holdAt && R.rate > 0) { try { R.src.playbackRate.cancelScheduledValues(A.currentTime); R.src.playbackRate.setValueAtTime(0, A.currentTime + (R.holdAt - R.pos)); } catch {} }
-      }
+      const holdAfter = () => { const i = R.released - 1; return (i < 0 || i >= VERSES.length - 1) ? null : gapMid(i); };
       return {
-        /* (the film of the keepsake, at 32.0; and the breaking itself on a Continue: it never begins twice) */
+        /* (the film of the keepsake; and the breaking itself on a Continue: it never begins twice) */
         begin() {
           if (R.on || R.done) return false;
-          Object.assign(R, { on: true, pos: 0, rate: 1, released: 1, verse: -1, vol: VOL.base, last: wallNow(), finishAt: null });
+          Object.assign(R, { on: true, pos: 0, run: 1, released: 1, verse: -1, vol: VOL.base, finishAt: null, aPos: 0 });
           R.src = (worldSfx && !(soundOff && soundOff())) ? worldSfx(KEY, VOL.base, 1, 0) : null;
-          armHold();
+          R.aT = clock(); R.holdAt = holdAfter(); relay();
           return true;
         },
         /* a verse more may begin (the play: each surge) */
@@ -168,8 +178,8 @@
           if (!R.on) return;
           const was = R.released; R.released = Math.min(VERSES.length, R.released + n);
           if (R.released === was) return;
-          if (R.rate === 0) { R.rate = 1; setRate(1, 0); }
-          armHold();
+          const t = clock(); R.aPos = posAt(t); R.aT = t;                 // (where it stands, under the old hold, before the new one)
+          R.run = 1; R.holdAt = holdAfter(); relay();
         },
         /* the last verse, `at` seconds from now (wall time) */
         finish(at = 0) { if (R.on) R.finishAt = wallNow() + Math.max(0, at); },
@@ -183,19 +193,18 @@
           if (R.src) { const A = actxOf(); try { if (A && R.src.__g) { const g = R.src.__g.gain, t = A.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + 0.4); } R.src.stop(A ? A.currentTime + 0.42 : 0); } catch {} }
           R.src = null; R.on = false; R.finishAt = null;
         },
-        reset() { this.stop(); R.done = false; R.released = 0; R.verse = -1; R.pos = 0; },
-        /* every frame (wall time): the playhead read as the audio has it (held at a breath, or running), each verse's caption
-           laid as it begins, the end of the take */
+        reset() { this.stop(); R.done = false; R.released = 0; R.verse = -1; R.pos = 0; R.aPos = 0; R.holdAt = null; },
+        /* every frame: the playhead as the audio has it, each verse's caption laid as its verse is heard, the take's end */
         tick() {
           if (!R.on) return;
-          const now = wallNow(), dt = Math.min(0.25, Math.max(0, now - R.last)); R.last = now;
-          if (R.finishAt != null && now >= R.finishAt) { R.finishAt = null; this.release(VERSES.length); }
-          if (R.rate > 0) { R.pos += dt * R.rate; if (R.holdAt != null && R.pos >= R.holdAt) { R.pos = R.holdAt; R.rate = 0; } }
+          if (R.finishAt != null && wallNow() >= R.finishAt) { R.finishAt = null; this.release(VERSES.length); }
+          R.pos = posAt(clock());
           let v = -1; for (let i = 0; i < VERSES.length; i++) if (R.pos >= VERSES[i][0] - 0.02 && R.pos < VERSES[i][1]) v = i;
           if (v >= 0 && v !== R.verse) { R.verse = v; const cp = capOf(v); if (cp && kit && kit.captions) kit.captions(cp); }
           if (R.pos >= VERSES[VERSES.length - 1][1] + 0.15) { R.on = false; R.done = true; R.src = null; }
         },
-        state() { return { on: R.on, done: R.done, pos: +R.pos.toFixed(2), rate: R.rate, released: R.released, verse: R.verse, holdAt: R.holdAt, sounding: !!R.src }; }
+        state() { return { on: R.on, done: R.done, pos: +R.pos.toFixed(2), rate: R.holdAt != null && R.pos >= R.holdAt - 1e-3 ? 0 : R.run, released: R.released, verse: R.verse, holdAt: R.holdAt, sounding: !!R.src,
+          audioRate: R.src && R.src.playbackRate ? +R.src.playbackRate.value.toFixed(3) : null }; }
       };
     })();
 
@@ -421,15 +430,32 @@
     function jugTick() {
       jugFit(); if (!JUG.mesh) return;
       const poured = play.found.has('w') || fx.pourT > 0 || phase !== 'room';
-      const want = poured ? (fx.pourT > 0 ? 0.3 + 0.4 * (fx.pourT / 2.0) : 0.3) : 0.7;
-      if (Math.abs(want - JUG.built) > 0.015) jugBuild(want);
-      JUG.mesh.visible = !!(things.jug && things.jug.visible);
+      /* (R60, 1 Dec 2026: "after pouring the water, shouldnt the water jar be empty?" It is: all of it goes into the bowl as
+         it is poured, and the jug stands empty from then on, in every phase after and on every Continue) */
+      const want = poured ? (fx.pourT > 0 ? 0.7 * (fx.pourT / 2.0) : 0) : 0.7;
+      if (want > 0.01 && Math.abs(want - JUG.built) > 0.015) jugBuild(want);
+      JUG.mesh.visible = !!(things.jug && things.jug.visible) && want > 0.01;
     }
     /* her phone, on the sofa's cushion beside her (her hands are in her lap) */
     const herPhone = place('herPhone', 'w51phone', SPOT.herPhone.x, HER.sofa.seat - 0.005, SPOT.herPhone.z, 2.6);
-    { const gm = new THREE.MeshBasicMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(gm);
-      const gg = new THREE.PlaneGeometry(0.11, 0.2); gg.rotateX(-Math.PI / 2);
-      const g = new THREE.Mesh(gg, gm); g.position.set(SPOT.herPhone.x, HER.sofa.seat + 0.025, SPOT.herPhone.z); g.rotation.y = 2.6; g.renderOrder = 3; world.add(g); fx.phoneGlow = g; }
+    /* ITS SCREEN LIGHTING UP (R59, 1 Dec 2026: "the phone is too big on the sofa, and also when it buzzes and lights up, it
+       does not align with the phone model properly"). The model was twice a phone (its long side, on x, 0.30 m: the props
+       table sized its width on z to 0.15): now 0.150 x 0.075 x 0.013 (assets/w51phone.glb's root scale halved), and its
+       light is ITS SCREEN: a rounded rectangle 0.136 x 0.064 lying on the glass, its long side along the phone's (the old
+       plane lay across it, 2 cm over it), turned with it, and a faint spill of the same light on the cushion round it */
+    const PHONESCREEN = { l: 0.136, w: 0.064, top: 0.0127 + 0.0015 };
+    { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const x = cv.getContext('2d');
+      const rr = (x0, y0, w, h, r) => { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); };
+      const gr = x.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, '#9fc7ff'); gr.addColorStop(0.5, '#e8f2ff'); gr.addColorStop(1, '#a9cfff');
+      x.fillStyle = gr; rr(2, 2, 252, 124, 18); x.fill();
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; madeTex.push(tx);
+      const gm = new THREE.MeshBasicMaterial({ map: tx, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(gm);
+      const gg = new THREE.PlaneGeometry(PHONESCREEN.l, PHONESCREEN.w); gg.rotateX(-Math.PI / 2);       // (its long side on x, as the phone's)
+      const g = new THREE.Mesh(gg, gm); g.position.set(SPOT.herPhone.x, HER.sofa.seat - 0.005 + PHONESCREEN.top, SPOT.herPhone.z); g.rotation.y = 2.6; g.renderOrder = 3; world.add(g); fx.phoneGlow = g;
+      /* (the spill: the same light, soft, on the cushion about it) */
+      const sm = new THREE.MeshBasicMaterial({ map: softDot(), color: 0x9cc4ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(sm);
+      const sg = new THREE.PlaneGeometry(0.34, 0.22); sg.rotateX(-Math.PI / 2);
+      const sp = new THREE.Mesh(sg, sm); sp.position.set(0, -PHONESCREEN.top + 0.004, 0); sp.renderOrder = 2; g.add(sp); fx.phoneSpill = sp; }
     /* WHAT RESTS ON HER SOFA, SET ON ITS CUSHION (27 Nov: clipscan of the cord, FILMS-1's, found her bag through the sofa,
        about 950 crossings, and her phone sunk into the cushion, 71 to 452: both stood at a height written by hand, 0.50 and
        0.505, under the cushion's real top). Once the sofa and the thing have landed, the cushion is read under the thing's
@@ -689,9 +715,16 @@
     /* the red line (and the knot) in Spirit Vision: sixteen short lengths of one curve, each its own glow, so a pulse can run
        along it toward the door */
     const LINE_N = 16;
+    /* (R62, 1 Dec 2026: "In spirit vision, why is there a red cord going from grace to marcus". It ran from her chest to her
+       front door, the way the spell pulls her; but from where he kneels (1.45, 1.9) Marcus's chair stands 2 degrees off the
+       door's middle, and the line crossed the floor 1 m behind his chair into it: it read as tied to him. MEASURED from his
+       eye: his chair covers 219 to 228 degrees of the view, the door 222 to 229. So the line now keeps to the far side of
+       the room: down behind the sofa, across to the back wall and along its foot, 1.8 m behind Marcus, and out under the
+       door at its hinge side, the corner farthest from him) */
     const lineCurve = (chest, k) => new THREE.CatmullRomCurve3([
-      chest, new THREE.Vector3(chest.x - 0.05, 0.42 + 0.06 * k, chest.z - 0.5), new THREE.Vector3(-0.35, 0.03, -1.25),
-      new THREE.Vector3(-1.55, 0.02 + 0.04 * k, -1.95), new THREE.Vector3(-2.55, 0.02, -2.33), new THREE.Vector3(FRONT.x0 - 0.25, 0.015, HER.door.z)]);
+      chest, new THREE.Vector3(chest.x - 0.05, 0.42 + 0.06 * k, chest.z - 0.5), new THREE.Vector3(0.2, 0.03, -1.35),
+      new THREE.Vector3(-0.6, 0.02 + 0.04 * k, -2.45), new THREE.Vector3(-1.9, 0.02, -2.76), new THREE.Vector3(FRONT.x0 + 0.06, 0.015, -2.74),
+      new THREE.Vector3(FRONT.x0 - 0.3, 0.015, -2.72)]);
     const lineChest = new THREE.Vector3(HER.grace.x, 0.9, HER.grace.z + 0.1), _lc = new THREE.Vector3();
     let lineBuilt = null;
     function lineBuild(force) {
@@ -742,7 +775,7 @@
       fx.waterK = play.found.has('w') ? 1 : 0; fx.pourT = 0;      // (a Continue lands with the water where it was, never rising)
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       warm('room');
-      room5.t0 = dayClock.t; room5.ups = 0; room5.phoneAt = dayClock.t + 6;
+      room5.t0 = dayClock.t; room5.ups = 0; room5.phoneAt = dayClock.t + 6; Object.assign(glass5, { t: 0, wait: 0, from: null, idle: 0, lastLooks: -1 });
       things.holyBowl && (things.holyBowl.visible = true);
       if (WORLD.candleLit) WORLD.candleLit('candle2', play.found.has('l'));
       peopleRest('room', 0);
@@ -782,7 +815,7 @@
     /* HER PHONE lights up every 20 s (the plan's 8.1), buzzing; she leans toward the door (her look goes over her shoulder) */
     function phoneTick(wdt) {
       fx.phoneLit = Math.max(0, fx.phoneLit - wdt / 2.6);
-      if (fx.phoneGlow) fx.phoneGlow.material.opacity = 0.75 * smo(c01(fx.phoneLit * 1.6));
+      if (fx.phoneGlow) { const k = smo(c01(fx.phoneLit * 1.6)); fx.phoneGlow.material.opacity = 0.85 * k; if (fx.phoneSpill) fx.phoneSpill.material.opacity = 0.35 * k; }
       if (phase !== 'room' || dayClock.t < room5.phoneAt) return;
       room5.phoneAt = dayClock.t + 20;
       fx.phoneLit = 1; sfx5('u51buzz', 0.45, panTo(SPOT.herPhone.x, SPOT.herPhone.z));
@@ -803,17 +836,18 @@
       if (!G || !G.ready) return;
       grace5.up = true; grace5.reflWant = 1;                     // her reflection turns first
       play.busy = true; if (kit) kit.waypoint(null);
-      const RISE = (G.acts.rise && G.acts.rise.getClip().duration) || 4.97;
+      /* (R61, 1 Dec 2026: the rise at its own pace from her seated moment to her standing one, 2.3 s, her feet kept; it was the
+         whole take in 2.0 s, its slump at the start and its step at the end with it) */
       after(0.9, () => { if (!live(run)) return; sfx5('u51stand', 0.55, panTo(HER.grace.x, HER.grace.z)); pullFor(9);
         gaze(G, [HER.door.x, 1.2, HER.door.z], { secs: 1.0, reach: 0.85 });
-        span(G, 'rise', 0, RISE - 0.05, 2.0, { hold: 0, fade: 0.35 }); });
+        span(G, 'rise', GRUP5.from, GRUP5.up, GRUP5.secs, { hold: 0, fade: 0.35 }); });
       after(2.6, () => { if (!live(run)) return;
         say(n ? 'gr51r3' : 'gr51r2'); say('mk51r2'); say('ph51r5');
         andThen(() => { grace5.reflWant = 0; gaze(G, null, { secs: 1.0 });
           sfx5('u51sofa', 0.4, panTo(HER.grace.x, HER.grace.z));
           /* (she is back on her seat when the take says so: the span runs on the wall clock, the chapter's clock is another,
              and on a slow phone the two part: the room is given back by the take's own end) */
-          span(G, 'rise', RISE - 0.05, 0, 2.0, { fade: 0.3, then: (P) => { if (P !== cast.grace) return; rest(P, 0.5);
+          span(G, 'rise', GRUP5.up, GRUP5.from, GRUP5.secs, { fade: 0.3, then: (P) => { if (P !== cast.grace) return; rest(P, 0.5);
             if (!live(run)) return; grace5.up = false; play.busy = false; objectiveFor({ complete: false }); } }); }); });
     }
     /* her reflection, a beat ahead of her: the hook WORLD gives (WORLD.reflect.set 'grace' { face }: the turn her mirrored
@@ -824,11 +858,29 @@
       if (!WORLD.reflect || !WORLD.reflect.set) return;
       const G = cast.grace; if (!G) return;
       const g = G.group.position, door = Math.atan2(HER.door.x - g.x, HER.door.z - g.z), k = smo(c01(grace5.reflK));
-      /* (at rest her reflection stands half turned to the stairs already, the plan's 9.1: "it faces the stairs"; on her
-         stand-up it turns the rest of the way) */
-      const rest0 = G.group.rotation.y, half = rest0 + angTo(rest0, door) * 0.55;
-      if (phase === 'room' || phase === 'breaking') WORLD.reflect.set('grace', { face: half + angTo(half, door) * k });
+      /* (at rest her reflection is turned toward the stairs already, the plan's 9.1: "it faces the stairs"; on her stand-up it
+         turns the rest of the way) */
+      const rest0 = STATION.room.grace.ry, half = rest0 + angTo(rest0, door) * GRUP5.turn;
+      const inRoom = phase === 'room' || phase === 'breaking';
+      /* (R64: STANDING, her body's own copy, on her feet before the sofa; her own seated copy put out of the glass while it
+         stands. Where her feet are is read once from her, seated) */
+      if (inRoom && !grace5.feetAt && !grace5.up) { const L = G.bone.LeftFoot, R = G.bone.RightFoot;
+        if (L && R) { G.group.updateMatrixWorld(true); L.getWorldPosition(_gf); const ax = _gf.x, az = _gf.z; R.getWorldPosition(_gf);
+          const f = STATION.room.grace.ry; grace5.feetAt = [(ax + _gf.x) / 2 + Math.sin(f) * GRUP5.ahead, (az + _gf.z) / 2 + Math.cos(f) * GRUP5.ahead]; } }
+      const D = inRoom && grace5.feetAt ? graceDoubleTick(wdt, grace5.feetAt[0], grace5.feetAt[1], half + angTo(half, door) * k) : null;
+      if (D && !D.R) { D.R = WORLD.reflect.add('graceUp', { group: D.root, model: D.m, lv: [null, null, null, D.skins] }, { face: null, k: 0 }); }
+      const up = !!(D && D.R);
+      WORLD.reflect.set('graceUp', { k: up ? 1 : 0 });
+      WORLD.reflect.set('grace', up ? { k: 0, face: null } : (inRoom ? { k: 1, face: half + angTo(half, door) * k } : { k: 1 }));
+      /* (R61: while her rise is on, her body carried forward over her planted feet, by the take's own time) */
+      if (G.acts.rise) { const w = G.acts.rise.getEffectiveWeight(), st = STATION.room.grace;
+        if (w > 0.001 || grace5.fwd) { const f = riseFwd(G.acts.rise.time) * Math.min(1, w); grace5.fwd = w > 0.001;
+          G.group.position.x = st.x + Math.sin(st.ry) * f; G.group.position.z = st.z + Math.cos(st.ry) * f; } }
     }
+    const _gf = new THREE.Vector3();
+    /* her two stand-ups at the rise's own pace, from its seated moment to its standing one (the opening's T.sitTo, T.sitFrom),
+       and back; her reflection turned GRUP5.turn of the way to the stairs at rest; it stands GRUP5.ahead before her feet */
+    const GRUP5 = { from: 1.15, up: 3.45, secs: 2.3, turn: 0.75, ahead: 0.06 };
     /* THE LOOKS: her phone, her reflection, her hands, the packet (any order, once the candle is lit) */
     const _hv = new THREE.Vector3();
     const markHit = (posF, frac = 0.09) => function (x, y) {
@@ -1408,6 +1460,39 @@
       yaw.rotation.y = F.ry + angTo(F.ry, a.ry) * k; pitch.rotation.x = lp(F.pitch, -0.05, k);
       if (night5.getUpT === 0) night5.from = null;
     }
+    /* THE GLASS SHOWN TO HIM (R63, 1 Dec 2026: "it is too hard to find the objective that is in the window reflection, maybe
+       auto turn the camera there? Whats the best way"). Her reflection is in the window at his right, 80 degrees round from
+       where he looks at her: the one look of the four that is not on a person. So the first time the looks are live his view
+       is turned to it FOR him (1.4 s, eased on the wall clock, as getting up turns it to the bedroom door), the mark under his
+       aim; and once more if it is the last look left and 15 s go by without it. The press is still his (v21.9); a finger on
+       the screen while it turns takes the view back at once */
+    const GLASSTURN = { secs: 1.4, wait: 0.9, again: 15 };
+    const glass5 = { n: 0, t: 0, wait: 0, from: null, idle: 0, lastLooks: -1 };
+    function glassTurnTick(wdt) {
+      if (phase !== 'room' || play.found.has('g')) { glass5.t = 0; glass5.from = null; glass5.wait = 0; return; }
+      const live = lookLive('g')();
+      if (glass5.t > 0 && glass5.from) {
+        const F = glass5.from;
+        /* (a look of his own since the last frame, by a finger or the mouse, takes the view back: what stands is not what
+           was written) */
+        const moved = F.setRy != null && (Math.abs(angTo(F.setRy, yaw.rotation.y)) > 0.003 || Math.abs(F.setPitch - pitch.rotation.x) > 0.003);
+        if (!live || moved) { glass5.t = 0; glass5.from = null; return; }
+        glass5.t = Math.max(0, glass5.t - wdt); const k = smo(1 - glass5.t / GLASSTURN.secs);
+        yaw.rotation.y = F.ry + angTo(F.ry, F.toRy) * k; pitch.rotation.x = lp(F.pitch, F.toPitch, k);
+        F.setRy = yaw.rotation.y; F.setPitch = pitch.rotation.x;
+        if (glass5.t === 0) glass5.from = null;
+        return;
+      }
+      if (!live) { glass5.wait = 0; return; }
+      const n = looksFound(); if (n !== glass5.lastLooks) { glass5.lastLooks = n; glass5.idle = 0; } else glass5.idle += wdt;
+      const want = glass5.n === 0 || (glass5.n === 1 && n === LOOKS.length - 1 && glass5.idle > GLASSTURN.again);
+      if (!want) return;
+      glass5.wait += wdt; if (glass5.wait < GLASSTURN.wait) return;
+      glass5.wait = 0; glass5.n++;
+      camera.getWorldPosition(_hv); const g = SPOT.glass, dx = g.x - _hv.x, dz = g.z - _hv.z, dy = g.y - _hv.y;
+      glass5.from = { ry: yaw.rotation.y, pitch: pitch.rotation.x, toRy: Math.atan2(-dx, -dz), toPitch: Math.max(-0.5, Math.min(0.4, Math.atan2(dy, Math.hypot(dx, dz)))), setRy: null, setPitch: 0 };
+      glass5.t = GLASSTURN.secs;
+    }
     /* a wave: up by 0.15 over 1.5 s, then back a third of it (a stronger one at the bedroom door) */
     function waveAt(k) { night5.waves.push({ t: 0, k }); night5.waveN++; waveMeets(); }
     function waveVal(w) { const r = PR.waveRise; return w.t < r ? smo(w.t / r) : PR.waveKeep + (1 - PR.waveKeep) * Math.exp(-(w.t - r) / 1.2); }
@@ -1681,7 +1766,7 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the chant's and the effects' every frame whatever the state) */
     function storyTick(wdt) {
-      if (phase === 'room') { handsTick(); spotsTick(); phoneTick(wdt); standTick(); visionTick(); }
+      if (phase === 'room') { handsTick(); spotsTick(); phoneTick(wdt); standTick(); visionTick(); glassTurnTick(wdt); }
       else if (phase === 'night') { getUpTick(wdt); doorTick(wdt); }
       pressureTick(wdt);
     }
@@ -1732,7 +1817,7 @@
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
       if (kit && kit.captions) kit.captions(null);
       RATANA.reset(); playClear(); soundReset();
-      Object.assign(room5, { t0: 0, ups: 0, phoneAt: 0 }); Object.assign(grace5, { up: false, reflK: 0, reflWant: 0 });
+      Object.assign(room5, { t0: 0, ups: 0, phoneAt: 0 }); Object.assign(grace5, { up: false, reflK: 0, reflWant: 0, feetAt: null, fwd: false }); if (WORLD.reflect) { WORLD.reflect.set('graceUp', { k: 0 }); WORLD.reflect.set('grace', { k: 1, face: null }); } Object.assign(glass5, { n: 0, t: 0, wait: 0, from: null, idle: 0, lastLooks: -1 });
       Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: false, drift: 0, share: undefined });
       Object.assign(night5, { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, handed: false });
       fx.waterK = 0; fx.pourT = 0; fx.phoneLit = 0; fx.footRun = 0; footSet(0); lastPos = null;

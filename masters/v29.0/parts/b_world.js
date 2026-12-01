@@ -1288,6 +1288,43 @@
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
     const BG_OF = Object.fromEntries(Object.entries(PRESETS).map(([n, P]) => [P.bg, n]));
 
+    /* ================================================================ THE OPENING'S SKY (R58, 1 Dec 2026: "improve the sky
+       above the shophouse in the opening cutscene, maybe have some clouds and a sunset look in the sky box"). A REAL SKY:
+       Poly Haven's Table Mountain 2 (Pure Sky), Greg Zaal with Jarod Guest's sky edits, CC0 (credited), its upper half graded
+       here to a sunset (masters/v29.0/sky/make.py: two stops down, the sun's own colour laid round it and along the
+       horizon, the sun's core softened), 4096 x 1024. Drawn on a dome round the lens in the street's blue look only, in front
+       of the engine's gradient (which it hides by depth), fog-free and at its own colour. From the street the sky shows
+       only ABOVE the row's roofline, high up, where any photograph of a sunset is its deepest blue: so the photograph's own
+       horizon is LIFTED to `e0` (the rows under it carry its horizon's colour down), and its sun stands behind the row
+       (`az`, the azimuth of the row's side of the street: -x), its glow and its lit clouds over the roofs */
+    const SUNSKY = { key: 'w51sky', r: 140, e0: 22 * DEG, sunU: 0.638, az: -90 * DEG, g: null, tried: false };
+    function sunSkyGeom(e0, az0) {
+      const NA = 96, NE = 48, elMin = -14 * DEG, pos = [], uv = [], idx = [];
+      for (let j = 0; j <= NE; j++) {
+        const el = elMin + (90 * DEG - elMin) * j / NE, v = Math.max(0, Math.min(1, (el - e0) / (90 * DEG - e0)));
+        for (let i = 0; i <= NA; i++) {
+          const u = i / NA, a = az0 + (u - 0.5) * 2 * Math.PI;               // turning right is a larger u, as a panorama reads
+          pos.push(SUNSKY.r * Math.sin(a) * Math.cos(el), SUNSKY.r * Math.sin(el), -SUNSKY.r * Math.cos(a) * Math.cos(el));
+          uv.push(u, 1 - v);                                                    // (a bitmap's first row, the zenith, is v 0)
+        }
+      }
+      for (let j = 0; j < NE; j++) for (let i = 0; i < NA; i++) { const p = j * (NA + 1) + i, q = p + NA + 1; idx.push(p, q, p + 1, p + 1, q, q + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      g.computeBoundingSphere(); return g;
+    }
+    function sunSkyMake() {
+      if (SUNSKY.tried) return; SUNSKY.tried = true;
+      loadImageTexture(SUNSKY.key, 'image/jpeg').then(t => {
+        if (!t || !alive) return; madeTex.push(t);
+        t.wrapS = THREE.RepeatWrapping; t.anisotropy = 1; t.needsUpdate = true;
+        const m = new THREE.MeshBasicMaterial({ map: t, fog: false, toneMapped: false, side: THREE.DoubleSide, depthWrite: true });
+        const az0 = SUNSKY.az - (SUNSKY.sunU - 0.5) * 2 * Math.PI;              // the photograph's sun to the row's side
+        const g = new THREE.Mesh(sunSkyGeom(SUNSKY.e0, az0), m); g.name = 'the opening\'s sky'; g.frustumCulled = false; g.visible = false;
+        g.userData.noRefl = true; world.add(g); SUNSKY.g = g;
+      }).catch(() => {});
+    }
+    sunSkyMake();
+
     /* ================================================================ THE WORLD'S OWN TICK: run by the renderer before each
        drawing of the scene (the scene's onBeforeRender, chained to whatever stood there and given back when the chapter is
        left), so it sees the lens the frame is drawn from, in play and in a film alike. It holds: the reflection (on only
@@ -1309,6 +1346,8 @@
       if (his) carsTick(now);
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
+      /* (the opening's sky: in the blue look, outside her flat and off his side of the city, round the lens: R58) */
+      if (SUNSKY.g) { const on = lookNameW === 'BLUE' && !inside && !his; SUNSKY.g.visible = on; if (on) SUNSKY.g.position.copy(_camW); }
     }
     const prevBR = scene.onBeforeRender;
     scene.onBeforeRender = function (r, s, cam, rt) {

@@ -888,6 +888,11 @@
     const GRACE_FACE_STAIRS = () => { const P = cast.grace; if (!P) return -Math.PI / 2; const g = P.group.position; return Math.atan2(-2.75 - g.x, -2.375 - g.z); };
     /* where a film leaves everyone: the phase's stations (c_cast.js worldPhase), the reflection as the play has it */
     function f1Stations(p) { if (typeof worldPhase === 'function') worldPhase(p, false); }
+    /* her reflection standing (her body's own copy, the play's: R64) or her own (a pure setting: a film's track) */
+    function f1ReflUp(on) {
+      if (!WORLD.reflect) return; const st = WORLD.reflect.state(), has = !!(st && st.people && st.people.graceUp);
+      WORLD.reflect.set('graceUp', { k: on && has ? 1 : 0 }); WORLD.reflect.set('grace', on && has ? { k: 0, face: null } : { k: 1, face: null });
+    }
 
     /* ================================================================ THE OPENING · "Blue hour" (the plan's 9.1; its clock
        OP51, z_tail.js). Black, the street; the CRANE down the shophouse row (the one shot that is not his eyes: it watches
@@ -1098,7 +1103,7 @@
       const st = STATION.room.marcus; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* (build 9: seated in his rest as the play has it, Meshy's own, at its own pace; it was a slice of his seated talk, both
          hands raised mid-gesture) */
-      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', Math.max(0, t - T.inn - 2.6), true);
+      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', gsofaUp1(t - T.inn - 2.6), false);     // (R57: its upright stretch, as the play has it)
       else if (P.acts.Sitting_Answering_Questions) pose(P, 'Sitting_Answering_Questions', 0.6 + 0.4 * Math.sin(t * 0.7), false);
     }
     /* GRANDMASTER PHO, STANDING: out of the taxi first and a step ahead on the five-foot way, the cloth bag on his
@@ -1227,12 +1232,15 @@
          AT ITS OWN PACE from standing (T.sitFrom) to settled (T.sitTo), eased in from her rest over T.sitBlend while the
          group goes from her feet to the seat by that same weight (so her hips stay where they are), and eased out into her
          sofa take at T.seated over GR_SIT1.out */
-      const st = STATION.room.grace, off = graceSitOff1(P, st, T), pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0], st.z + off[1]]]);
+      /* (R56: her feet kept where she sits them: the body carried forward by what the rise draws them back, riseFwd; her walk
+         ends that much further from the sofa, standing over the feet she will sit on) */
+      const st = STATION.room.grace, off = graceSitOff1(P, st, T), fS = riseFwd(T.sitFrom), fx1 = Math.sin(st.ry), fz1 = Math.cos(st.ry);
+      const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * fS, st.z + off[1] + fz1 * fS]]);
       const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
       if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0 });
       else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
         const c = Math.max(T.sitTo, T.sitFrom - (t - T.sofaSit));
-        if (P.acts.rise) { put(P, lp(e[0], st.x, k), lp(e[1], st.z, k), st.ry, 0);
+        if (P.acts.rise) { const f = riseFwd(c); put(P, lp(e[0], st.x + fx1 * f, k), lp(e[1], st.z + fz1 * f, k), st.ry, 0);
           const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
           else pose(P, 'rise', c, false, GR_REST1[0], 1 - k, restTime1(GR_REST1, t)); }
@@ -1586,13 +1594,8 @@
           holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
         { t: T.bag - 0.6, name: 'ask', eye: [eye[0] - 0.08, eye[1], eye[2] - 0.05], at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.2, g[2] + 0.12]; }, fp: 46, fd: 44, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
           holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
-        /* across the table to her: her face, both hands, the packet */
-        { t: T.bag - 0.05, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] + 0.08, g[1] - 0.52, g[2] + 0.35]; }, fp: 46, fd: 44, cut: true,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [HER.bag.x, HER.bag.y + 0.1, HER.bag.z, 0.12]]; }, back: 0.4, fmax: 56 },
-        /* (R35: her face as she gives her yes, pushing in a little; the hands' meeting over the cloth is not shot: the cut to the
-           plate shows the packet laid down) */
-        { t: T.pull + 0.9, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] + 0.06, g[1] - 0.3, g[2] + 0.25]; }, fp: 42, fd: 40,
-          hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; }, back: 0.4, fmax: 56 },
+        /* (R65, 1 Dec 2026: no shot of her at her bag. The picture stays on her as he asks and her zip is heard, and cuts to
+           the packet on the plate as the zip ends) */
         /* INSERT from above: the small white plate at the cloth's far corner, the packet and its red knot */
         /* (from the side away from his teacher: 27 Nov, the plate was moved within his reach, 0.75 m before his cushion, and
            an eye on his side of it would stand where his head comes down to it) */
@@ -1648,6 +1651,9 @@
         /* Spirit Vision: the film opens it as the strand snaps, for three seconds of the film's (its 8 to 11), then home */
         f1Vision(t, T.snap - 0.05, 0.45, T.snap + 2.6, 1.4);
         cordPho1(t, T); cordGrace1(t, T, t); cordMarcus1(t, T); cordPacket1(t, T, t); cordWisp1(t, tau, T);
+        /* (R64: her reflection, standing and turned to the stairs while the pull held her, is her own again as the strand
+           snaps: seated, as she is) */
+        f1ReflUp(t < T.snap);
         /* the bowl in his hands until he hands it to his teacher to pour (44 s); then nothing; then the bottle */
         /* (at the picture's foot below the packet and the people across the table, BOWLDROP1; his hands hidden in the two
            inserts that are not his eyes, from behind her shoulder and from above the plate) */

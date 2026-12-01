@@ -963,8 +963,9 @@ ASSETS = {
     'w51bchair':    ('assets/w51bchair.glb', True, False),     # his balcony armchair: charcoal aluminium frame, weathered grey teak slats, 0.57 x 0.57, 0.80 tall; made in code to a checked picture (props/code/balcchair.py); in place of w3pchair on his balcony only (the coffee shop's stacks keep w3pchair)
     'w51rack':      ('assets/w51rack.glb', True, False),     # his folding gull-wing drying rack, white steel, a sage towel and a pale blue pillowcase draped over its middle by Blender's cloth simulation, 1.35 x 0.74, about 0.97 tall; made in code (props/code/rack.py); in place of w4clothesrack
     'w51keydish':   ('assets/w51keydish.glb', True, False),     # the small stoneware bowl his keys go into (9.4, 21.0 s), speckled grey-blue glaze, a bare foot, 0.16 across, 0.045 tall, its inside floor at 0.012; made in code (props/code/keydish.py)
-    'w51paperbag':  ('assets/w51paperbag.glb', True, False),     # the brown kraft paper bag of breakfast his teacher carries at dawn (9.9, 6-14 s), its top folded into a roll (the grip, along x at y 0.22 to 0.238), 0.16 x 0.12, 0.238 tall; made in code (props/code/paperbag.py)
+    'w51paperbag':  ('assets/w51paperbag.glb', True, False),     # the brown kraft paper bag of breakfast his teacher carries at dawn (9.9, 6-14 s), crumpled, its top rolled down twice (the grip, along x at y 0.21 to 0.234), 0.16 x 0.12, 0.234 tall; made at Meshy his way (30 Nov: the one made in code read as a plain block in the film)
     'w51wrapped':   ('assets/w51wrapped.glb', True, False),     # the keepsake wrapped in white cloth and bound with white thread (9.3, 32-44 s), 0.086 x 0.075, 0.032 tall (its long side along x), for the plate; made in code (props/code/wrapped.py)
+    'w51sky':       ('assets/w51sky.jpg', True, False),     # the opening's sunset sky (R58): Poly Haven's Table Mountain 2 (Pure Sky), CC0, its upper half graded (masters/v29.0/sky/make.py), 4096 x 1024
     # <<< e5c1 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1145,6 +1146,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense',
            'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion',
            'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
+           'w51sky',
            # <<< e5c1 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
