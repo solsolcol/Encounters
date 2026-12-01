@@ -6,13 +6,14 @@
    the floor's level (Y) is a GAP. Every surface is read from both sides for the scan (a wall's underside counts as floor:
    what stands on it hides it), then given back. Gaps are joined into strips (cells touching) and each strip printed with
    its box and size; a strip outside every walkable room is still printed (read it against the rooms).
-     ENC_DIST=<snap> CHROMIUM_PATH=... CH=e5c1 PHASE=room BOX="x0,x1,z0,z1" [Y=0] [TOP=0.4] [DEPTH=0.4] [STEP=0.02]
+     ENC_DIST=<snap> CHROMIUM_PATH=... CH=e5c1 PHASE=room BOX="x0,x1,z0,z1" [Y=0] [TOP=0.4] [DEPTH=0.4] [STEP=0.02] [FACING=1]
        [OUT=dir] sh tools/bslot.sh node tools/probes/floorgap.mjs
    e5c1, his flat (R84): PHASE=night BOX="290.4,308.4,-4.4,4.2" (HX 300: his rooms, corridor and balcony with a margin).
    CHECK=1 (the proof, on a throwaway page state, before the scan itself): a hole is cut by hiding the floor under the eye;
    the scan must then find over 100 more uncovered cells there than once it is shown again (cells, not strips: a real gap
    beside the eye is in both); then the scan runs as without it.
-   Her place (the origin), her floor's level: PHASE=room BOX="-5.8,3.0,-3.2,3.2". */
+   Her place (the origin), her floor's level: PHASE=room BOX="-5.8,3.0,-3.2,3.2" DEPTH=0.1. The eye for the proof is the
+   lens's place in the world (the camera hangs in the look's rig: its own position is near the origin). */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH } from '../../testlib.mjs';
@@ -21,10 +22,10 @@ import { VIEWS, boot, reachPhase, toPlayReady } from './lensclip.mjs';
 const CH = process.env.CH || 'e5c1', PHASE = process.env.PHASE || 'night';
 const BOX = (process.env.BOX || '290.4,308.4,-4.4,4.2').split(',').map(Number);
 const Y = +(process.env.Y || 0), TOP = +(process.env.TOP || 0.4), DEPTH = +(process.env.DEPTH || 0.4), STEP = +(process.env.STEP || 0.02);
-const OUT = process.env.OUT || '/tmp/floorgap', CHECK = process.env.CHECK === '1';
+const OUT = process.env.OUT || '/tmp/floorgap', CHECK = process.env.CHECK === '1', FACING = process.env.FACING === '1';
 fs.mkdirSync(OUT, { recursive: true });
 
-const SCAN = ({ BOX, Y, TOP, DEPTH, STEP }) => {
+const SCAN = ({ BOX, Y, TOP, DEPTH, STEP, FACING }) => {
   /* every triangle of every visible, still mesh near the box (people's skinned bodies are not floors), in world space,
      laid flat: a ray straight down at a cell's centre meets a triangle when the centre is inside its outline from above
      and the triangle's height there is within the band. A wall's underside is such a triangle (what stands on it hides
@@ -40,11 +41,14 @@ const SCAN = ({ BOX, Y, TOP, DEPTH, STEP }) => {
     if (maxx < x0 || minx > x1 || maxz < z0 || minz > z1) return;
     if (Math.max(A[1], B[1], C[1]) < Y - DEPTH || Math.min(A[1], B[1], C[1]) > Y + TOP) return;
     const d = (B[0] - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (B[2] - A[2]); if (Math.abs(d) < 1e-9) return;
-    /* seen from above: a triangle facing up (its outline wound counter-clockwise seen from above: d < 0 in x-z), or one
-       drawn from both sides, anywhere in the band; one facing down only at the floor's own level (the underside of a thing
-       standing on the floor hides the floor under it): the ceiling of a room below, facing down, hides nothing */
+    /* FACING=1, as seen from above: a triangle facing up (its outline wound counter-clockwise seen from above: d < 0 in
+       x-z), or one drawn from both sides, anywhere in the band; one facing down only at the floor's own level (the
+       underside of a thing standing on the floor hides the floor under it): the ceiling of a room below, facing down,
+       hides nothing, but a closed solid sunk below the floor (a pillar standing 15 cm down) then reads as a hole, and a
+       strip touching it joins the world outside. Without it (the default) every triangle in the band covers: keep DEPTH
+       above any room below (her floor: DEPTH=0.1, the five-foot way's ceiling 30 cm under it) */
     const up = (d < 0) !== LAY.flip, both = LAY.both;   // (a mirrored placement turns its faces: three draws it so)
-    if (!up && !both && Math.min(A[1], B[1], C[1]) < Y - 0.02) return;
+    if (FACING && !up && !both && Math.min(A[1], B[1], C[1]) < Y - 0.02) return;
     tris++;
     const i0 = Math.max(0, Math.floor((minx - x0) / STEP - 0.5)), i1 = Math.min(nx - 1, Math.ceil((maxx - x0) / STEP - 0.5));
     const k0 = Math.max(0, Math.floor((minz - z0) / STEP - 0.5)), k1 = Math.min(nz - 1, Math.ceil((maxz - z0) / STEP - 0.5));
@@ -97,12 +101,12 @@ const SCAN = ({ BOX, Y, TOP, DEPTH, STEP }) => {
 (async () => {
   const b = await chromium.launch(LAUNCH), p = await b.newPage(VIEWS.desktop), errs = [], log = (...a) => console.log(...a);
   await boot(p, CH, log, errs); await toPlayReady(p); await reachPhase(p, PHASE);
-  const args = { BOX, Y, TOP, DEPTH, STEP };
+  const args = { BOX, Y, TOP, DEPTH, STEP, FACING };
   let ok = true;
   if (CHECK) {
     /* the proof: hide the floor straight under the eye (the mesh a ray from the eye meets first, going down), scan a small
        box round the eye: it must find a strip; show it again: none */
-    const cut = await p.evaluate(() => { const E = window.__enc, c = E.camera.position, y = E.groundAt ? E.groundAt(c.x, c.z) || 0 : 0;
+    const cut = await p.evaluate(() => { const E = window.__enc, c = E.camera.getWorldPosition(new E.camera.position.constructor()), y = E.groundAt ? E.groundAt(c.x, c.z) || 0 : 0;
       /* the floor under the eye: the largest still mesh whose box holds the eye's spot and the floor's height */
       let best = null, bestA = 0; E.scene.updateMatrixWorld(true);
       E.scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.visible || !o.geometry) return; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox();
