@@ -12,6 +12,8 @@
    CHECK=1 (the proof, on a throwaway page state, before the scan itself): a hole is cut by hiding the floor under the eye;
    the scan must then find over 100 more uncovered cells there than once it is shown again (cells, not strips: a real gap
    beside the eye is in both); then the scan runs as without it.
+   The proof needs the eye over open floor: her room's start (180 cells, none once shown); at night he lies in bed and the
+   bed covers the cells round his eye (0 and 0: no proof there, not a fault in the scan).
    Her place (the origin), her floor's level: PHASE=room BOX="-5.8,3.0,-3.2,3.2" DEPTH=0.1. The eye for the proof is the
    lens's place in the world (the camera hangs in the look's rig: its own position is near the origin). */
 import { chromium } from 'playwright';
