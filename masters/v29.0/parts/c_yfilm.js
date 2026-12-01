@@ -1103,7 +1103,7 @@
       const st = STATION.room.marcus; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* (build 9: seated in his rest as the play has it, Meshy's own, at its own pace; it was a slice of his seated talk, both
          hands raised mid-gesture) */
-      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', MK_SIT_WIN[0] + MK_SIT_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t - T.inn - 2.6) / MK_SIT_WIN[2])), false);   // (R57: its settled end, as the play has it)
+      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', Math.max(0, t - T.inn - 2.6), true);
       else if (P.acts.Sitting_Answering_Questions) pose(P, 'Sitting_Answering_Questions', 0.6 + 0.4 * Math.sin(t * 0.7), false);
     }
     /* GRANDMASTER PHO, STANDING: out of the taxi first and a step ahead on the five-foot way, the cloth bag on his

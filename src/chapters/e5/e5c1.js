@@ -3940,19 +3940,13 @@
        roll). A real cushion gives under her; this one cannot. So the sofa (`w51gsofa`, its file untouched) is drawn 0.78 of
        its height: the seat 0.40 m up, its front roll about 0.37, a low sofa, as many are; its footprint is as it was */
     const SOFA_LOW = 0.78;
-    /* THE RATTAN CHAIR DRAWN TALLER (R57, build 13: "Put those hands down on his thighs naturally"): Marcus rests in Meshy's
-       library 58 as it comes, its own legs, his hands on his knees, and that take sits on a seat about 0.10 m higher than
-       this chair's 0.42 (measured in build 11's lab: laid down to 0.42 his knees dropped and his hands hovered over them;
-       with its own legs his soles stood 0.10 m under the floor). The place is fitted to the take (v29.0, R35/R36/R37):
-       the chair is drawn RATTAN_UP times as tall, its cushion's top at 0.42 x RATTAN_UP, its legs on the floor */
-    const RATTAN_UP = 1.24;
     const HER = {
       table:  { x: 0.5, z: 1.15, w: 1.0, d: 0.54, h: 0.40 },          // the coffee table under the white cloth
       pho:    { x: 0.5, z: 1.87, ry: Math.PI },                       // Grandmaster Pho on his cushion, facing the door across the room
       him:    { x: WORLD_AT.kneel.x, z: WORLD_AT.kneel.z, ry: WORLD_AT.kneel.ry },   // he kneels at Pho's right, by her windows
       sofa:   { x: 0.5, z: -0.35, w: 1.5, d: 0.87, seat: 0.51 * SOFA_LOW, ry: 0 },   // (seat: its cushions' top, measured 0.51 at the file's height; drawn at SOFA_LOW of it)   // her two-seat sofa, its back to the door
       grace:  { x: 0.42, z: -0.25, ry: 0 },   // (PLAY, 27 Nov: from z -0.32, with the sofa made lower, R16: her knees past its front face)                           // where she sits on it (her right-hand seat, facing him and Pho)
-      rattan: { x: -1.55, z: -0.95, ry: 0.77, seat: 0.42 * RATTAN_UP, edge: 0.3 },   // (seat: its cushion's top, measured 0.42 at the file's height, drawn RATTAN_UP times taller; edge: its seat's front face ahead of its middle)           // the rattan chair by the door, turned to the table: Marcus
+      rattan: { x: -1.55, z: -0.95, ry: 0.77, seat: 0.42 },   // (seat: its cushion's top, measured)           // the rattan chair by the door, turned to the table: Marcus
       door:   { x: FRONT.x0, z: -2.375, w: 0.95, hingeZ: -2.85 },     // her front door, in the back wall off the landing
       shelf:  { x: -1.6, z: 2.78, ry: Math.PI },                      // the bookshelf against the +z wall
       fan:    { x: 0.45, z: 0.75 },                                   // the ceiling fan over the table
@@ -3981,7 +3975,7 @@
       const T = HER.table;
       place('ctable', 'w51ctable', T.x, 0, T.z, 0, { solid: [T.w, T.d, 0.6] });
       place('gsofa', 'w51gsofa', HER.sofa.x, 0, HER.sofa.z, HER.sofa.ry, { solid: [HER.sofa.w, HER.sofa.d, 0.9], done: (m) => { m.scale.y *= SOFA_LOW; } });
-      place('rattan', 'w51rattan', HER.rattan.x, 0, HER.rattan.z, HER.rattan.ry, { solid: [0.66, 0.66, 0.9], done: (m) => { m.scale.y *= RATTAN_UP; } });
+      place('rattan', 'w51rattan', HER.rattan.x, 0, HER.rattan.z, HER.rattan.ry, { solid: [0.66, 0.66, 0.9] });
       place('shelf', 'w51shelf', HER.shelf.x, 0, HER.shelf.z, HER.shelf.ry, { solid: [0.82, 0.34, 1.4],
         done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (things.herLamp) things.herLamp.position.y = Math.max(0.5, bb.max.y - g.position.y); } });
       things.herLamp = place('herLamp', 'w51lamp', 0.18, 1.39, 0, 0, { parent: things.shelf });
@@ -6425,7 +6419,6 @@
        named Idle; the whole of it plays, there and back on a cosine, its fastest moment the take's own pace: pi x 5.8 / 18.2
        = 1.0 (a written take is not a loop: v26.0) */
     const IDLE_WIN = [0.05, 5.8, 18.2];
-    const MK_SIT_WIN = [5.05, 0.55, 9.0];  // (R57: Marcus's seated rest, Meshy's Step_to_Sit_Transition (5.7 s) in its settled end, there and back)
     { const S0 = at0('room', 'grace');
       /* (R35/R36/R37, Chad, 30 Nov 2026: her takes are Meshy's own on her own Meshy rig, played AS THEY COME (people.sh): no
          window cut from a take, no head damped, no pelvis turned upright, no hand, wrist or finger laid. She is only seated:
@@ -6512,15 +6505,9 @@
          Meshy ("sits upright ... both hands resting flat on the tops of his thighs"): the library's Sit_on_Chair_Arms_Crossed
          crossed his forearms in an X with both hands splayed open, and Chair_Sit_Idle_F, Grace's calm sit, sank his hands into
          his own thighs (build 9's pictures from in front of him). The talk is still his own take while he speaks) */
-      /* (R57, build 13: "why is marcus hands floating like that? Put those hands down on his thighs naturally, only move his hands
-         when he talks". Sit_Rest is Meshy's library 58 (Step_to_Sit_Transition) on his own rig, held in its settled end,
-         his hands on his knees (MK_SIT_WIN: a breath there and back), seated by his SOLES with the take's own legs (seat
-         `legs`, as the monks of episode 4 chapter 3 sit), on the rattan chair drawn to that take's seat (b_world.js
-         RATTAN_UP); his talk only while he speaks. Build 11's lab: library 32 sank his fingers into his thighs; library 58
-         laid down to the old 0.42 seat hovered his hands over his dropped knees) */
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice(), Sit_Rest: MK_SIT_WIN.slice() },
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice() },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
-        seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, legs: { edge: (HER.rattan && HER.rattan.edge) || 0.3, r: 0.055, apron: 0.14, sole: -0.005 } } });
+        seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       cast.marcus.ht = null; }   // (R43: no hands' pass on him: Grace's note above)
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
@@ -9580,7 +9567,7 @@
       const st = STATION.room.marcus; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* (build 9: seated in his rest as the play has it, Meshy's own, at its own pace; it was a slice of his seated talk, both
          hands raised mid-gesture) */
-      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', MK_SIT_WIN[0] + MK_SIT_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t - T.inn - 2.6) / MK_SIT_WIN[2])), false);   // (R57: its settled end, as the play has it)
+      if (P.acts.Sit_Rest) pose(P, 'Sit_Rest', Math.max(0, t - T.inn - 2.6), true);
       else if (P.acts.Sitting_Answering_Questions) pose(P, 'Sitting_Answering_Questions', 0.6 + 0.4 * Math.sin(t * 0.7), false);
     }
     /* GRANDMASTER PHO, STANDING: out of the taxi first and a step ahead on the five-foot way, the cloth bag on his

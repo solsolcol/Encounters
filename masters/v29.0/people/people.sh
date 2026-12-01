@@ -78,11 +78,10 @@ if [ -z "$RETARGETED" ]; then
   # his fingers into his thighs; library 58 (Step_to_Sit_Transition, take-marcus5-sit58.glb, 3 credits) rests its hands on
   # its knees, but laid down to this chair's floor (the seat's legs, c_cast.js `down`) his knees drop and the hands hover
   # 10 cm over them, and with the take's own legs his soles stand 10 cm under the floor (its chair is about 0.10 m higher
-  # than the rattan chair's 0.42). Build 13: library 58 again, its own legs (c_cast.js seat `legs`: set down by his soles),
-  # and the rattan chair drawn taller to its seat (b_world.js RATTAN_UP): the place fitted to the take (v29.0, R35/R36/R37).
+  # than the rattan chair's 0.42). He keeps msit here until build 12 fits one (the tracker's 5.11 B).
   go marcus && meshy marcus $SRC/body-marcus5-40000.glb $SRC/rigged-marcus5.glb \
     $SRC/take-marcus5-lib.glb:Sitting_Answering_Questions,Stand_and_Chat,Talk_with_Hands_Open \
-    $SRC/take-marcus5-walking.glb:Walking $SRC/take-marcus5-mstand.glb:Idle $SRC/take-marcus5-sit58.glb:Sit_Rest
+    $SRC/take-marcus5-walking.glb:Walking $SRC/take-marcus5-mstand.glb:Idle $SRC/take-marcus5-msit.glb:Sit_Rest
   echo PEOPLE DONE; exit 0
 fi
 # GRACE (1.60 m; 66 joints, every finger). Her takes (RECORD.md §4): Mala's stand, walk and listening (a woman's, brought in
