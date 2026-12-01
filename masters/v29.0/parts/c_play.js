@@ -900,7 +900,9 @@
     }
     const lookLive = (c) => () => phase === 'room' && !play.busy && play.found.has('l') && !play.found.has(c) && !grace5.up;
     const lookSpot = (id, c, posF, lines, prompt) => ({ id, pos: posF(), radius: 3.2, aim: 0.2, pressAim: true, aimDot: true, markFar: 3.4, markY: 0,
-      prompt, hits: markHit(posF, 0.075), enabled: lookLive(c), onInteract() { return roomDo(c, lines, () => { pullFor(4); lookFace(c); }); } });
+      prompt, hits: markHit(posF, 0.075), enabled: lookLive(c), onInteract() { return roomDo(c, lines, () => { pullFor(4); lookFace(c); lookSting(c); }); } });
+    /* (R68: a sting as a look lands where it is meant to chill: her reflection turned to the stairs, the packet on her plate) */
+    function lookSting(c) { if (c === 'g') sfx5('u51swell', 0.5, panTo(SPOT.glass.x, SPOT.glass.z)); else if (c === 'k') sfx5('u51swell', 0.38, panTo(SPOT.packet.x, SPOT.packet.z)); }
     /* (while a look is answered, Grandmaster Pho turns his eyes to what was looked at, then to him for his word) */
     function lookFace(c) {
       const at = c === 'p' ? SPOT.herPhone : c === 'g' ? SPOT.glass : c === 'h' ? graceHands : SPOT.packet;
@@ -913,7 +915,7 @@
       if (phase !== 'room' || play.busy || play.found.has('v') || looksFound() < 4) return;
       const v = kit && kit.vision ? kit.vision() : null; if (!v || !v.on || !(v.k > 0.85)) return;
       graceChest(_hv); _hv.project(camera); if (!(_hv.z < 1 && Math.abs(_hv.x) < 0.9 && Math.abs(_hv.y) < 0.9)) return;
-      pullFor(6); roomDo('v', ['zv51r6']);
+      pullFor(6); sfx5('u51whoosh', 0.42); roomDo('v', ['zv51r6']);   // (R68: the red line seen, a whoosh toward the door)
     }
     function roomEnd() {
       play.busy = true; if (kit) { kit.objective(null); kit.waypoint(null); if (kit.visionUrge) kit.visionUrge(false); }
@@ -1375,7 +1377,7 @@
         flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
         onBegin: () => { if (!live(run)) return; RATANA.release(1); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 }); },
         onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a); },
-        onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); }
+        onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); sfx5('u51whoosh', 0.3); }
       }).then(r => {
         if (!live(run) || !r || r.aborted) return;
         RATANA.swell(false); if (kit.tremble) kit.tremble(0, { secs: 0.6 });
@@ -1712,13 +1714,39 @@
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BED_AT[n]]) B[BED_AT[n]][1] = BEDS.mix[n]; }
     }
     const ev5 = () => !!(kit && kit.eventActive && kit.eventActive());
+    /* THE PLACE'S OWN SMALL SOUNDS (R68, 1 Dec 2026: "This chapter is extremely lacking in background creepy music, ambient
+       sounds, sound effects, stings, etc. it just sounds super empty"): one at a time from a seeded stream on the phase's
+       clock (v21.13), each panned to where it comes from, held back while a voice speaks, only in the phases it fits,
+       rewound by reset(). The chapter's own sounds (masters/v29.0/sound), most made for its films and heard in play for the
+       first time: the gecko at her windows, a motorbike and a bus in the street below, the fan's tick, a lift far off down the
+       corridor, her bag's strap in her restless hands (the plan's 8.1); at three o'clock, his flat's night outside */
+    const AMB_AT = { win: () => [FRONT.x1, 1.0], street: () => [FRONT.x1 + 5, -0.5], fan: () => [HER.fan.x, HER.fan.z], door: () => [HER.door.x, HER.door.z],
+                     grace: () => [HER.grace.x, HER.grace.z] };
+    const AMB5 = {
+      room:     { gap: [3.5, 7.0], list: [['u51gecko', 0.32, 'win'], ['u51moto', 0.22, 'street'], ['u51busaway', 0.15, 'street'], ['u51fantick', 0.22, 'fan'],
+                                          ['u51liftfar', 0.18, 'door'], ['u51strap', 0.3, 'grace'], ['u51strap', 0.28, 'grace']] },
+      breaking: { gap: [6.0, 11.0], list: [['u51gecko', 0.24, 'win'], ['u51fantick', 0.2, 'fan'], ['u51moto', 0.13, 'street']] },
+      night:    { gap: [5.5, 10.0], list: [['u51liftfar', 0.15, -0.5], ['u51moto', 0.11, 0.6], ['u51busaway', 0.09, 0.4]] }
+    };
+    const amb5 = { next: -1, q: 1, phase: '' };
+    const ambRnd = () => ((amb5.q = (amb5.q * 9301 + 49297) % 233280) / 233280);
+    function ambTick() {
+      const A = AMB5[phase]; if (!A) return;
+      if (amb5.phase !== phase) { amb5.phase = phase; amb5.q = 1 + phase.length * 17; amb5.next = dayClock.t + 2 + ambRnd() * 3; }
+      if (dayClock.t < amb5.next) return;
+      if (lineBusy()) { amb5.next = dayClock.t + 1.5; return; }
+      const it = A.list[Math.floor(ambRnd() * A.list.length) % A.list.length], at = typeof it[2] === 'string' ? AMB_AT[it[2]]() : null;
+      sfx5(it[0], it[1], at ? panTo(at[0], at[1]) : (it[2] || 0));
+      amb5.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
+    }
     /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
     function sfx5(name, vol, pan = 0) { if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     const WARM = {
-      room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana'],
-      breaking: ['u51bflat', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1'],
-      night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames',
+      room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
+             'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
+      breaking: ['u51bflat', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
+      night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
       ask: ['u51bthree', 'u51m6a', 'u51heart']
     };
@@ -1728,7 +1756,7 @@
       // own source, so the decision's warm scan cannot see it: warmed here, literally, with the decision (chaptertest)
       if (p === 'ask' && warmSounds) warmSounds(['u51burn']);
     }
-    function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.film = null; pullTill = 0; for (const b of DATA.ambience.beds) b[1] = 0; }
+    function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.film = null; pullTill = 0; for (const b of DATA.ambience.beds) b[1] = 0; amb5.next = -1; amb5.q = 1; amb5.phase = ''; }
 
     /* ---------------------------------------------------------------- the people at rest in the room: Grandmaster Pho's eyes
        on Grace, Grace's on her own lap and the door, Marcus's on Grace */
@@ -1778,6 +1806,7 @@
        play, after the line queue; the chant's and the effects' every frame whatever the state) */
     function storyTick(wdt) {
       if (phase === 'room') { handsTick(); spotsTick(); phoneTick(wdt); standTick(); visionTick(); glassTurnTick(wdt); }
+      ambTick();
       else if (phase === 'night') { getUpTick(wdt); doorTick(wdt); }
       pressureTick(wdt);
     }
