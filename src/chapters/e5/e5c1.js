@@ -96,22 +96,22 @@
      chapter names it in quotes (v21.1). */
   const SECS = {      // 82 of 82 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv51o1': 1.15, 'zv51o2': 5.51, 'zv51o3': 4.57, 'zv51r1': 3.21, 'zv51r2': 2.89, 'zv51r3': 3.13, 'zv51r4': 4.49,
-    'zv51r5': 4.19, 'zv51r6': 3.29, 'zv51c1': 2.97, 'zv51c2': 2.97, 'zv51h1': 2.01, 'zv51n1': 2.17, 'zv51n2': 5.37,
-    'zv51n3': 2.25, 'zv51n4': 3.85, 'zv51x1': 1.05, 'zv51A1': 4.81, 'zv51B1': 4.25, 'zv51B2': 2.81, 'zv51B3': 1.29,
-    'zv51B4': 1.61, 'zv51C1': 2.41, 'zv51C2': 2.97, 'zv51C3': 3.45, 'zv51D1': 1.29, 'zv51D2': 2.97, 'zv51w1': 1.69,
-    'zv51w2': 3.05, 'zv51A': 2.49, 'zv51B': 2.49, 'zv51C': 3.05, 'zv51D': 2.81,
+    'zv51o1': 1.61, 'zv51o2': 5.29, 'zv51o3': 4.81, 'zv51r1': 3.45, 'zv51r2': 3.29, 'zv51r3': 3.93, 'zv51r4': 4.97,
+    'zv51r5': 4.49, 'zv51r6': 3.13, 'zv51c1': 3.53, 'zv51c2': 3.53, 'zv51h1': 2.73, 'zv51n1': 2.49, 'zv51n2': 4.57,
+    'zv51n3': 2.73, 'zv51n4': 4.17, 'zv51x1': 1.61, 'zv51A1': 4.65, 'zv51B1': 4.81, 'zv51B2': 3.05, 'zv51B3': 1.77,
+    'zv51B4': 1.93, 'zv51C1': 2.81, 'zv51C2': 3.61, 'zv51C3': 4.25, 'zv51D1': 1.61, 'zv51D2': 2.89, 'zv51w1': 2.25,
+    'zv51w2': 3.29, 'zv51A': 2.81, 'zv51B': 3.29, 'zv51C': 2.89, 'zv51D': 3.21,
     /* Grandmaster Pho */
-    'ph51o1': 1.42, 'ph51r1': 4.38, 'ph51r2': 3.28, 'ph51r3': 3.84, 'ph51r4': 1.84, 'ph51r5': 2.24, 'ph51k1': 2.81,
-    'ph51k2': 3.85, 'ph51ratana': 44.36, 'ph51s1': 2.49, 'ph51c1': 2.73, 'ph51c2': 5.37, 'ph51c3': 4.41,
-    'ph51c4': 1.21, 'ph51c5': 1.75, 'ph51x1': 6.86, 'ph51x2': 5.34, 'ph51x3': 0.73, 'ph51x4': 4.64,
-    'ph51jina': 36.62, 'ph51x5': 2.19, 'ph51x6': 7.45, 'ph51A1': 2.72, 'ph51A2': 3.27, 'ph51A3': 6.89,
-    'ph51B1': 2.09, 'ph51B2': 2.76, 'ph51B3': 4.57, 'ph51B4': 4.89, 'ph51C1': 0.92, 'ph51C2': 4.54, 'ph51C3': 7.29,
-    'ph51D1': 0.93, 'ph51D2': 4.01, 'ph51D3': 4.39, 'ph51D4': 2.39, 'ph51w1': 3.93, 'ph51w2': 7.37, 'ph51w3': 6.31,
+    'ph51o1': 1.56, 'ph51r1': 3.78, 'ph51r2': 2.78, 'ph51r3': 3.93, 'ph51r4': 1.79, 'ph51r5': 2.33, 'ph51k1': 2.8,
+    'ph51k2': 3.75, 'ph51ratana': 44.38, 'ph51s1': 1.94, 'ph51c1': 2.4, 'ph51c2': 4.46, 'ph51c3': 3.87,
+    'ph51c4': 1.33, 'ph51c5': 1.67, 'ph51x1': 5.38, 'ph51x2': 4.12, 'ph51x3': 0.9, 'ph51x4': 4.83,
+    'ph51jina': 36.63, 'ph51x5': 2.15, 'ph51x6': 4.64, 'ph51A1': 2.61, 'ph51A2': 2.76, 'ph51A3': 5.99,
+    'ph51B1': 1.98, 'ph51B2': 2.72, 'ph51B3': 4.09, 'ph51B4': 4.01, 'ph51C1': 0.81, 'ph51C2': 4.44, 'ph51C3': 5.83,
+    'ph51D1': 1.24, 'ph51D2': 3.21, 'ph51D3': 3.87, 'ph51D4': 2.56, 'ph51w1': 4.16, 'ph51w2': 6.49, 'ph51w3': 5.94,
     /* Grace */
-    'gr51o1': 2.31, 'gr51r1': 3.61, 'gr51r2': 0.82, 'gr51r3': 0.87, 'gr51c1': 0.81,
+    'gr51o1': 2.65, 'gr51r1': 3.72, 'gr51r2': 1.28, 'gr51r3': 1.18, 'gr51c1': 1.09,
     /* Marcus */
-    'mk51o1': 3.91, 'mk51o2': 2.22, 'mk51r1': 2.45, 'mk51r2': 1.53, 'mk51c1': 2.41
+    'mk51o1': 3.64, 'mk51o2': 1.97, 'mk51r1': 2.24, 'mk51r2': 1.81, 'mk51c1': 2.86
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -353,7 +353,7 @@
        (c_play.js PLAYSOUND: her flat, his flat at night and at three, M2 and M3 in the room, M6's three layers, the water's
        lap, the tinnitus, his breath, the threads). In a film every one is the film's (`stage.beds.film`), else 0 */
     ambience: { beds: [['u51bflat', 0], ['u51bnight', 0], ['u51bthree', 0], ['u51m2room', 0], ['u51m3pull', 0], ['u51m6a', 0], ['u51m6b', 0],
-                       ['u51m6c', 0], ['u51lap', 0], ['u51tinnitus', 0], ['u51breath', 0], ['u51threads', 0]] },
+                       ['u51m6c', 0], ['u51lap', 0], ['u51tinnitus', 0], ['u51breath', 0], ['u51threads', 0], ['u51m4loop', 0]] },
     voiceLine: null,
 
     words: {
@@ -406,7 +406,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download (about 29 MB of these). The films and the play cue each by its literal name; until every one
      is, this list keeps them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C1 FX */
-  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51carpet', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cork', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4break', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wax', 'u51wburn', 'u51whoosh', 'u51wick', 'u51wrist', 'u51zip'];
+  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51carpet', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cork', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4break', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wax', 'u51wburn', 'u51whoosh', 'u51wick', 'u51wrist', 'u51zip'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's
      4.3, 5, 8, 9 and 12). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v29.0/WORLD.md writes every one of them out for PLAY and FILMS.
@@ -8309,11 +8309,15 @@
        lap under the event, and at three o'clock the night thinned to almost nothing as the pressure rises, M6's three
        layers entering at 0.2, 0.5 and 0.8, the tinnitus over 0.6, his breath faster with it, the threads' dry rustle while
        his sight is open on them. In a film every one is the film's (`stage.beds.film`, when a film writes it), else 0 */
-    const BED_NAMES = ['flat', 'night', 'three', 'm2', 'm3', 'm6a', 'm6b', 'm6c', 'lap', 'tin', 'brth', 'threads'];
+    const BED_NAMES = ['flat', 'night', 'three', 'm2', 'm3', 'm6a', 'm6b', 'm6c', 'lap', 'tin', 'brth', 'threads', 'm4'];
     const BED_SND = { flat: 'u51bflat', night: 'u51bnight', three: 'u51bthree', m2: 'u51m2room', m3: 'u51m3pull', m6a: 'u51m6a', m6b: 'u51m6b', m6c: 'u51m6c',
-                      lap: 'u51lap', tin: 'u51tinnitus', brth: 'u51breath', threads: 'u51threads' };
-    const BED_VOL = { flat: 0.55, night: 0.5, three: 0.55, m2: 0.3, m3: 0.26, m6a: 0.32, m6b: 0.3, m6c: 0.3, lap: 0.32, tin: 0.16, brth: 0.32, threads: 0.3 };
-    const BED_EASE = { flat: 1.2, night: 1.2, three: 1.0, m2: 2.0, m3: 0.8, m6a: 1.2, m6b: 1.2, m6c: 1.2, lap: 0.5, tin: 0.8, brth: 0.6, threads: 0.4 };
+                      lap: 'u51lap', tin: 'u51tinnitus', brth: 'u51breath', threads: 'u51threads', m4: 'u51m4loop' };
+    /* (R68, 1 Dec 2026: the room's music was 0.3 and 0.26 on files at -22 and -29 dBFS, about -33 and -41 in the mix, 17 to 25 dB
+       under his voices and under every other piece of the chapter's music (M6's layers about -27): the room sounded empty.
+       Now M2 about -27 and M3, laid over it, about -32; M4's surges (its loop, u51m4loop, -20.7 dBFS) about -27.6 under the
+       breaking, which had none. Every bed is still ducked under a voice by the engine) */
+    const BED_VOL = { flat: 0.55, night: 0.5, three: 0.55, m2: 0.55, m3: 0.7, m6a: 0.32, m6b: 0.3, m6c: 0.3, lap: 0.32, tin: 0.16, brth: 0.32, threads: 0.3, m4: 0.45 };
+    const BED_EASE = { flat: 1.2, night: 1.2, three: 1.0, m2: 2.0, m3: 0.8, m6a: 1.2, m6b: 1.2, m6c: 1.2, lap: 0.5, tin: 0.8, brth: 0.6, threads: 0.4, m4: 1.5 };
     const BEDS = { mix: {}, film: null }, BED_AT = {};
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
     DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BED_AT[k] = i; });
@@ -8323,7 +8327,7 @@
       if (st === 'cine') { if (BEDS.film) for (const k in BEDS.film) if (k in want) want[k] = BEDS.film[k]; }
       else if (st !== 'title' && st !== 'chapter' && phase) {
         if (phase === 'room') { want.flat = BED_VOL.flat; want.m2 = BED_VOL.m2; if (dayClock.t < pullTill || visOpen()) want.m3 = BED_VOL.m3; }
-        else if (phase === 'breaking') { want.flat = BED_VOL.flat * 0.6; want.lap = ev5() ? BED_VOL.lap * (0.6 + 0.4 * Math.min(1, brk.drift || 0)) : 0; }
+        else if (phase === 'breaking') { want.flat = BED_VOL.flat * 0.6; want.lap = ev5() ? BED_VOL.lap * (0.6 + 0.4 * Math.min(1, brk.drift || 0)) : 0; want.m4 = BED_VOL.m4; }
         else {
           const p = night5.p || 0;
           want.night = BED_VOL.night * Math.max(0, 1 - p * 1.4); want.three = BED_VOL.three * Math.min(1, p * 1.6);
@@ -8370,7 +8374,7 @@
     const WARM = {
       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
-      breaking: ['u51bflat', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
+      breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
       ask: ['u51bthree', 'u51m6a', 'u51heart']
@@ -8817,7 +8821,7 @@
     /* THE BEDS IN A FILM (PLAY.md 5): the play's loops (her flat's, his flat's, the room's two music beds M2 and M3) are 0 in a
        film unless the film writes how loud each is, every frame, as the play's own levels (flat 0.55, night 0.5, m2 0.3, m3
        0.26 are the play's): `stage.beds.film`. The street's, the stair's and the corridor's beds are these films' own cues */
-    const BEDLV1 = { flat: 0.55, night: 0.5, m2: 0.3, m3: 0.26 };
+    const BEDLV1 = { flat: 0.55, night: 0.5, m2: 0.55, m3: 0.7 };                // (R68: the play's, c_play.js BED_VOL)
     function f1Beds(o) { F1.beds = o; const B = S && S.beds; if (B) B.film = o ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, (BEDLV1[k] || 0.5) * v])) : null; }
     /* A WALK ALONG A PATH (pts [[x, z], ...]) from `t0` at `v` metres a second, the walking take's time read from the ground
        covered (P.pace: v26.0), eased out of its rest and into it at the end, turned along the path and at its end to `ryEnd`;
@@ -13208,6 +13212,10 @@
     sfx(T.snap + 0.1 - 0.25, 'u51whoosh', 0.7);                                // a low whoosh crossing toward him
     sfx(T.snap + 0.4 - 0.15, 'u51wrist', 0.65);                                // a thin glassy ring as it touches his wrist
     sfx(T.snap + 2.7, 'u51visoff', 0.45);
+    /* (R68: M4's end, as the plan's 9.3 has it and it never sounded: its third surge under the last of the chant, the snap's full
+       stop on the strand's (8.6 s), 1.5 s of silence, the warm chord at 10.2 s and its resolution under the words after; it
+       takes over from the breaking's loop of M4, which the film lets go, fading in over its first 2 s) */
+    sfx(0, 'u51m4cord', 0.5); sfxFade(T.black, T.end - 0.15, 'u51m4cord');
     sfx(T.c1, 'ph51c1', 1);                                                    // "It's alright. It's finished."
     sfx(T.phone, 'u51buzz', 0.55); sfx(T.phone + 0.85, 'u51buzz', 0.55); sfx(T.phone + 1.7, 'u51buzz', 0.5);   // her phone's vibration
     sfx(T.phone + 3.0 - 0.07, 'u51facedown', 0.6);                             // face down
