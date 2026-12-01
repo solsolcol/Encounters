@@ -832,5 +832,30 @@
    "model": "eleven_v3",
    "why": "of three (Gavin, Wayne, Amir): each of the three ends one of its two lines on signal (a take fault, re-taken per line), so by pace: Amir 2.23 and 2.22 words a second, the game's median (Gavin 3.5, Wayne 3.4 and 3.57: rushed, v5.30); median pitch 101-105 Hz, apart from Master Zavier's. UNSURE: the library labels him middle-aged, Marcus is about thirty. The measured pick until Chad's ear (previews/voice_marcus.mp3)"
   }
+ },
+ "u51m4loop": {
+  "kind": "mbed",
+  "take": "u51m4break_b",
+  "secs": 38,
+  "start": 30,
+  "where": "M4's surges as a loop: the breaking's play, under the seesaw (R68)",
+  "why": "R68 (1 Dec 2026): M4 was heard only in the keepsake's last 4 s (faded at the film's end: a film's cue dies with the film), so the breaking itself, the evening's climax, had no music; its body from 30 s, the three surges (36, 49, 65 s), cut as a loop (musicloop: its end where what follows sounds most like its head, a 2 s crossfade) for the play's beds"
+ },
+ "u51m4cord": {
+  "kind": "music",
+  "take": "u51m4break_b",
+  "cut": [
+   [
+    0,
+    62.3
+   ],
+   [
+    72.3,
+    79.4
+   ]
+  ],
+  "fadein": 2.0,
+  "where": "M4's end for the cord film: its third surge, the snap's full stop on the strand's snap (8.6 s), 1.5 s of silence, the warm chord (10.15 s) and its resolution (R68)",
+  "why": "R68: the plan's 9.3 ('9.0 to 10.5 the music drops out; 10.5 M4 resolves to a warm chord') never sounded; M4 from 62.3 s (so its snap at 70.9 s lands on the film's 8.6 s), the same 8.6 s of silence cut to 1.5 s as M4's own, faded in over 2 s where it takes over from the loop"
  }
 }

@@ -21,6 +21,12 @@ RAW = os.path.join(HERE, 'raw'); SR = 16000
 S = json.load(open(os.path.join(HERE, '..', 'script', 'lines.json'), encoding='utf-8')); ROWS = {r['key']: r for r in S['lines']}
 CH = [r['key'] for r in S['lines'] if r.get('chant')]
 OUT = os.path.join(HERE, 'chants.json')
+# R66/R68 (1 Dec 2026, Chad: "why is the chanting not generated in pho's voice? It sounds totally different"): the picked
+# take of each chant put through ElevenLabs' voice changer (eleven_multilingual_sts_v2) in his own voice (Songkran,
+# xYmBpJREC3WfqEFpbPvO), its timing kept to the hundredth (so the captions' verses hold): letter 's'. Measured: the
+# TTS chant's median pitch 116 / 111 Hz against his speaking voice's 82 to 97 (ph51x6, ph51c2); through the changer 92.5 / 92.8
+VOICED = {'ph51ratana': 'take c through the voice changer in his own voice: its pitch 92.5 Hz, his speaking voice\'s 82 to 97 (take c itself 116)',
+          'ph51jina': 'take a through the voice changer in his own voice: its pitch 92.8 Hz, his speaking voice\'s 82 to 97 (take a itself 111)'}
 
 def pcm(p):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
@@ -106,7 +112,7 @@ if __name__ == '__main__':
     for k in CH:
         r = ROWS[k]; n = len(r['captions']); wts = [syll(p) for p, _ in r['captions']]; words = len(r['text'].split())
         takes = {}
-        for l in 'abcdefghij':
+        for l in 'abcdefghijs':
             p = os.path.join(RAW, '%s_%s.mp3' % (k, l))
             if not os.path.exists(p): continue
             x = pcm(p); ph = phrases(x); vv = verses(x, n, wts); med, spread, hold = pitch(x); tdb, clean = end(x)
@@ -123,6 +129,8 @@ if __name__ == '__main__':
         sc = {l: (0 if (t['whole'] and t['clean_end'] and t['held'] < 1.2) else 1, abs(t['wps'] - pace)) for l, t in takes.items()}
         pick = min(sc, key=lambda l: sc[l])
         why = 'whole, clean, chanted; the pace nearest %.1f words a second' % pace if sc[pick][0] == 0 else 'NONE WHOLE AND CLEAN: the least bad'
+        if k in VOICED and 's' in takes and takes['s']['whole'] and takes['s']['clean_end']:
+            pick, why = 's', VOICED[k]
         res[k] = dict(who='ph', pick=pick, why=why, takes=takes)
         print(k, 'PICK', pick, why)
     open(OUT, 'w', encoding='utf-8').write(json.dumps(res, indent=1, ensure_ascii=False))

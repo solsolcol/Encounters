@@ -18,6 +18,11 @@ src = open(LJ, encoding='utf-8').read(); S = json.loads(src)
 assert json.dumps(S, indent=2, ensure_ascii=False) == src, 'lines.json is not in its own shape'
 PR = {o['key']: o for o in json.load(open(os.path.join(HERE, 'prompts.json'), encoding='utf-8'))}
 PK = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
+# R68/R69: the dramatic pass's picks and prompts stand over the first pass's, line by line (pick2.py)
+_p2 = os.path.join(HERE, 'picks2.json')
+if os.path.exists(_p2):
+    PK.update(json.load(open(_p2, encoding='utf-8')))
+    PR.update({o['key']: o for o in json.load(open(os.path.join(HERE, 'prompts2.json'), encoding='utf-8'))})
 CH = json.load(open(os.path.join(HERE, 'chants.json'), encoding='utf-8'))
 PHONE = set(json.load(open(os.path.join(HERE, 'phone.json'))))
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], check=True, capture_output=True, text=True).stdout.strip())

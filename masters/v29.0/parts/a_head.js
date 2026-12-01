@@ -205,7 +205,7 @@
        (c_play.js PLAYSOUND: her flat, his flat at night and at three, M2 and M3 in the room, M6's three layers, the water's
        lap, the tinnitus, his breath, the threads). In a film every one is the film's (`stage.beds.film`), else 0 */
     ambience: { beds: [['u51bflat', 0], ['u51bnight', 0], ['u51bthree', 0], ['u51m2room', 0], ['u51m3pull', 0], ['u51m6a', 0], ['u51m6b', 0],
-                       ['u51m6c', 0], ['u51lap', 0], ['u51tinnitus', 0], ['u51breath', 0], ['u51threads', 0]] },
+                       ['u51m6c', 0], ['u51lap', 0], ['u51tinnitus', 0], ['u51breath', 0], ['u51threads', 0], ['u51m4loop', 0]] },
     voiceLine: null,
 
     words: {

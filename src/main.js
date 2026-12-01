@@ -17576,6 +17576,8 @@ const STING_SAMPLE = {
   u51m2room: ['u51m2room', 1],    // mbed, 45.12 s, cue ~0.6: M2 The Room: the room's play, the keepsake, after the cord (a loop)
   u51m3pull: ['u51m3pull', 1],    // mbed, 28.97 s, cue ~0.6: M3 The Pull: the 52-a-minute pulse and its violin slides, laid over M2 (a loop)
   u51m4break: ['u51m4break', 1],  // music, 102.93 s, cue ~0.7: M4 The Breaking: under the event and the cord
+  u51m4cord: ['u51m4cord', 1],    // music, 40.63 s, cue ~0.5: M4's end for the cord film (R68): its snap on the strand's, the warm chord
+  u51m4loop: ['u51m4loop', 1],    // mbed, 36.14 s, cue ~0.45: M4's surges as a loop under the breaking's play (R68)
   u51m5city: ['u51m5city', 1],    // music, 40.05 s, cue ~0.7: M5 Night City: home
   u51m6a: ['u51m6a', 1],          // mbed, 30.07 s, cue ~0.45: M6 Three O'Clock, layer 1 (from pressure 0.2; a loop)
   u51m6b: ['u51m6b', 1],          // mbed, 29.54 s, cue ~0.45: M6 Three O'Clock, layer 2 (from pressure 0.5; a loop)

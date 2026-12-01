@@ -179,6 +179,10 @@
     sfx(T.snap + 0.1 - 0.25, 'u51whoosh', 0.7);                                // a low whoosh crossing toward him
     sfx(T.snap + 0.4 - 0.15, 'u51wrist', 0.65);                                // a thin glassy ring as it touches his wrist
     sfx(T.snap + 2.7, 'u51visoff', 0.45);
+    /* (R68: M4's end, as the plan's 9.3 has it and it never sounded: its third surge under the last of the chant, the snap's full
+       stop on the strand's (8.6 s), 1.5 s of silence, the warm chord at 10.2 s and its resolution under the words after; it
+       takes over from the breaking's loop of M4, which the film lets go, fading in over its first 2 s) */
+    sfx(0, 'u51m4cord', 0.5); sfxFade(T.black, T.end - 0.15, 'u51m4cord');
     sfx(T.c1, 'ph51c1', 1);                                                    // "It's alright. It's finished."
     sfx(T.phone, 'u51buzz', 0.55); sfx(T.phone + 0.85, 'u51buzz', 0.55); sfx(T.phone + 1.7, 'u51buzz', 0.5);   // her phone's vibration
     sfx(T.phone + 3.0 - 0.07, 'u51facedown', 0.6);                             // face down

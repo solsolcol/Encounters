@@ -322,7 +322,7 @@
     /* THE BEDS IN A FILM (PLAY.md 5): the play's loops (her flat's, his flat's, the room's two music beds M2 and M3) are 0 in a
        film unless the film writes how loud each is, every frame, as the play's own levels (flat 0.55, night 0.5, m2 0.3, m3
        0.26 are the play's): `stage.beds.film`. The street's, the stair's and the corridor's beds are these films' own cues */
-    const BEDLV1 = { flat: 0.55, night: 0.5, m2: 0.3, m3: 0.26 };
+    const BEDLV1 = { flat: 0.55, night: 0.5, m2: 0.55, m3: 0.7 };                // (R68: the play's, c_play.js BED_VOL)
     function f1Beds(o) { F1.beds = o; const B = S && S.beds; if (B) B.film = o ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, (BEDLV1[k] || 0.5) * v])) : null; }
     /* A WALK ALONG A PATH (pts [[x, z], ...]) from `t0` at `v` metres a second, the walking take's time read from the ground
        covered (P.pace: v26.0), eased out of its rest and into it at the end, turned along the path and at its end to `ryEnd`;

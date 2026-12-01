@@ -109,9 +109,17 @@ def cutout(w, cuts):
         j = x[ia:ia + k] * np.cos(f * np.pi / 2) + x[ib:ib + k] * np.sin(f * np.pi / 2)
         x = np.concatenate([x[:ia], j, x[ib + k:]])
     wavfile.write(w, sr, x); print(f'  cut {cuts}: now {len(x)/sr:.2f} s', flush=True)
-def mus(n, src, af, fc=None, cuts=None, lim=None, out=None):
+def fadein(w, secs):
+    # (R68, 1 Dec 2026) a piece that now begins inside a phrase (a cut from another's body): its first `secs` raised on a
+    # quarter sine, so it enters under what it takes over from instead of on a hard edge
+    from scipy.io import wavfile
+    sr, x = wavfile.read(w); x = x.astype(np.float32) / (32768.0 if x.dtype == np.int16 else 1.0); k = int(secs * sr)
+    f = np.sin(np.linspace(0, np.pi / 2, k, dtype=np.float32)); x[:k] *= f[:, None] if x.ndim > 1 else f
+    wavfile.write(w, sr, x); print(f'  faded in over {secs} s', flush=True)
+def mus(n, src, af, fc=None, cuts=None, lim=None, out=None, fin=None):
     w = pre(src, n, af, fc); x = os.path.join(TMP, n + '_x.wav')
     if out: cutout(w, out)
+    if fin: fadein(w, fin)
     if cuts: splice(w, cuts)
     if lim: limhead(w, lim[0], lim[1])
     p = peak(w); run('ffmpeg', '-v', 'error', '-y', '-i', w, '-af', f'volume={-3 - p:.2f}dB', '-c:a', 'pcm_f32le', x)
@@ -144,7 +152,7 @@ for n, o in PICKS.items():
     elif k == 'loop': fx(n, src, o.get('level', -14), af, fc, loop=True)
     elif k == 'bed': bed(n, src, fc=o.get('fc') or fc)
     # (R181: a piece cut and joined: its `splice`, or a graph of its own, its `fc`)
-    elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'))
+    elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'), o.get('fadein'))
     elif k == 'mbed': mbed(n, src, o['secs'], o['start'], af or 'anull')
     elif k in ('stem', 'note'): flat(n, os.path.join(os.environ.get('MADE', ''), o['wav']), 2 if k == 'stem' else 1, '128k' if k == 'stem' else '96k')
 shutil.rmtree(TMP, ignore_errors=True)

@@ -1686,11 +1686,15 @@
        lap under the event, and at three o'clock the night thinned to almost nothing as the pressure rises, M6's three
        layers entering at 0.2, 0.5 and 0.8, the tinnitus over 0.6, his breath faster with it, the threads' dry rustle while
        his sight is open on them. In a film every one is the film's (`stage.beds.film`, when a film writes it), else 0 */
-    const BED_NAMES = ['flat', 'night', 'three', 'm2', 'm3', 'm6a', 'm6b', 'm6c', 'lap', 'tin', 'brth', 'threads'];
+    const BED_NAMES = ['flat', 'night', 'three', 'm2', 'm3', 'm6a', 'm6b', 'm6c', 'lap', 'tin', 'brth', 'threads', 'm4'];
     const BED_SND = { flat: 'u51bflat', night: 'u51bnight', three: 'u51bthree', m2: 'u51m2room', m3: 'u51m3pull', m6a: 'u51m6a', m6b: 'u51m6b', m6c: 'u51m6c',
-                      lap: 'u51lap', tin: 'u51tinnitus', brth: 'u51breath', threads: 'u51threads' };
-    const BED_VOL = { flat: 0.55, night: 0.5, three: 0.55, m2: 0.3, m3: 0.26, m6a: 0.32, m6b: 0.3, m6c: 0.3, lap: 0.32, tin: 0.16, brth: 0.32, threads: 0.3 };
-    const BED_EASE = { flat: 1.2, night: 1.2, three: 1.0, m2: 2.0, m3: 0.8, m6a: 1.2, m6b: 1.2, m6c: 1.2, lap: 0.5, tin: 0.8, brth: 0.6, threads: 0.4 };
+                      lap: 'u51lap', tin: 'u51tinnitus', brth: 'u51breath', threads: 'u51threads', m4: 'u51m4loop' };
+    /* (R68, 1 Dec 2026: the room's music was 0.3 and 0.26 on files at -22 and -29 dBFS, about -33 and -41 in the mix, 17 to 25 dB
+       under his voices and under every other piece of the chapter's music (M6's layers about -27): the room sounded empty.
+       Now M2 about -27 and M3, laid over it, about -32; M4's surges (its loop, u51m4loop, -20.7 dBFS) about -27.6 under the
+       breaking, which had none. Every bed is still ducked under a voice by the engine) */
+    const BED_VOL = { flat: 0.55, night: 0.5, three: 0.55, m2: 0.55, m3: 0.7, m6a: 0.32, m6b: 0.3, m6c: 0.3, lap: 0.32, tin: 0.16, brth: 0.32, threads: 0.3, m4: 0.45 };
+    const BED_EASE = { flat: 1.2, night: 1.2, three: 1.0, m2: 2.0, m3: 0.8, m6a: 1.2, m6b: 1.2, m6c: 1.2, lap: 0.5, tin: 0.8, brth: 0.6, threads: 0.4, m4: 1.5 };
     const BEDS = { mix: {}, film: null }, BED_AT = {};
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
     DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BED_AT[k] = i; });
@@ -1700,7 +1704,7 @@
       if (st === 'cine') { if (BEDS.film) for (const k in BEDS.film) if (k in want) want[k] = BEDS.film[k]; }
       else if (st !== 'title' && st !== 'chapter' && phase) {
         if (phase === 'room') { want.flat = BED_VOL.flat; want.m2 = BED_VOL.m2; if (dayClock.t < pullTill || visOpen()) want.m3 = BED_VOL.m3; }
-        else if (phase === 'breaking') { want.flat = BED_VOL.flat * 0.6; want.lap = ev5() ? BED_VOL.lap * (0.6 + 0.4 * Math.min(1, brk.drift || 0)) : 0; }
+        else if (phase === 'breaking') { want.flat = BED_VOL.flat * 0.6; want.lap = ev5() ? BED_VOL.lap * (0.6 + 0.4 * Math.min(1, brk.drift || 0)) : 0; want.m4 = BED_VOL.m4; }
         else {
           const p = night5.p || 0;
           want.night = BED_VOL.night * Math.max(0, 1 - p * 1.4); want.three = BED_VOL.three * Math.min(1, p * 1.6);
@@ -1747,7 +1751,7 @@
     const WARM = {
       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
-      breaking: ['u51bflat', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
+      breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
       ask: ['u51bthree', 'u51m6a', 'u51heart']

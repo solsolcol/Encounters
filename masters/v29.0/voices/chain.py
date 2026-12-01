@@ -19,6 +19,9 @@
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 P = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
+# R68/R69 (1 Dec 2026): the dramatic pass (pick2.py's picks2.json, takes in raw2/) stands over the first pass line by line
+_p2 = os.path.join(HERE, 'picks2.json')
+if os.path.exists(_p2): P.update(json.load(open(_p2, encoding='utf-8')))
 C = json.load(open(os.path.join(HERE, 'chants.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'chants.json')) else {}
 PHONE = set(json.load(open(os.path.join(HERE, 'phone.json'))))
 only = sys.argv[1:]
@@ -46,7 +49,7 @@ rows = []
 items = list(P.items()) + [(k, dict(v, who='ph', chant=True)) for k, v in C.items()]
 for lid, v in items:
     if only and lid not in only: continue
-    k = v['pick']; t = v['takes'][k]; src = os.path.join(HERE, 'raw', '%s_%s.mp3' % (lid, k)); opts = []; cut = []
+    k = v['pick']; t = v['takes'][k]; src = os.path.join(HERE, v.get('raw', 'raw'), '%s_%s.mp3' % (lid, k)); opts = []; cut = []
     if t['len'] - t['e_last'] > 0.45: opts += ['--keep', '%.2f' % (t['e_last'] + 0.3)]; cut.append('its silent tail cut at the voice\'s end + 0.3 s')
     if t['e_first'] > 0.3: opts = ['--head', '%.2f' % (t['e_first'] - 0.15)] + ([opts[0], '%.2f' % (float(opts[1]) - (t['e_first'] - 0.15))] if opts else []); cut.append('its lead cut 0.15 s before the voice')
     opts += ['--fade', '0.03' if t['len'] - t['e_last'] < 0.15 and '--keep' not in opts else '0.12']
