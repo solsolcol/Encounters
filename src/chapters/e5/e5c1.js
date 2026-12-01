@@ -9814,7 +9814,11 @@
          sofa take at T.seated over GR_SIT1.out */
       /* (R56: her feet kept where she sits them: the body carried forward by what the rise draws them back, riseFwd; her walk
          ends that much further from the sofa, standing over the feet she will sit on) */
-      const st = STATION.room.grace, off = graceSitOff1(P, st, T), fS = riseFwd(T.sitFrom), fx1 = Math.sin(st.ry), fz1 = Math.cos(st.ry);
+      /* (R74, measured again on build 17: her hips down at the seat's height, she then slid 12 cm back in 0.3 s and stopped dead,
+         the frame her rise's feet stop drawing back (take time 1.9): riseFwd follows the take's feet exactly, corner and all.
+         Now it is averaged over 0.36 s of take, so she settles back into the sofa and comes to rest, no corner in it) */
+      const fSm = (c) => { let a = 0; for (let j = -3; j <= 3; j++) a += riseFwd(Math.max(T.sitTo, c + j * 0.06)); return a / 7; };
+      const st = STATION.room.grace, off = graceSitOff1(P, st, T), fS = fSm(T.sitFrom), fx1 = Math.sin(st.ry), fz1 = Math.cos(st.ry);
       const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * fS, st.z + off[1] + fz1 * fS]]);
       const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
       /* (R74, 1 Dec 2026: "When grace is about to sit on the sofa in the intro cutscene, she still jerks and moves positions in an
@@ -9826,7 +9830,7 @@
       else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
         const S = T.sitFrom - T.sitTo, E = T.sitEase, u = t - T.sofaSit, x = u - (S - E);
         const c = T.sitFrom - (u < S - E ? u : x < 2 * E ? (S - E) + x - x * x / (4 * E) : S);
-        if (P.acts.rise) { const f = riseFwd(c); put(P, lp(e[0], st.x + fx1 * f, k), lp(e[1], st.z + fz1 * f, k), st.ry, 0);
+        if (P.acts.rise) { const f = fSm(c); put(P, lp(e[0], st.x + fx1 * f, k), lp(e[1], st.z + fz1 * f, k), st.ry, 0);
           const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
           else pose(P, 'rise', c, false, GR_REST1[0], 1 - k, restTime1(GR_REST1, t)); }
