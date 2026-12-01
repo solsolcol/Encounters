@@ -499,6 +499,15 @@
     "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
     "size": 56323008,
     "task": "01a2308a-f462-7724-b1fb-832ba025ef27"
+   },
+   "sitlib": {
+    "actions": [
+     32,
+     33
+    ],
+    "credits": 6,
+    "size": 55911020,
+    "task": "01a230bd-e038-72d4-aeb3-a20e9d9a861d"
    }
   }
  },
