@@ -1382,6 +1382,17 @@ body.inplay .cBtn.hide{display:none}
 #event.steady.danger .evpanel{border-color:rgba(232,72,58,.9);animation:rise .3s var(--ease),resistShake .12s linear infinite}
 #event.steady #evBar{background:linear-gradient(90deg,#6FB8E8,#CFEAFF);transition:none}
 #event.steady #evNote{font-size:.8rem;color:#EDE6D4;opacity:.9;letter-spacing:.05em;text-transform:none}
+/* v29.0: THE SEESAW's running panel stands at the TOP as the steady kind's does (photographed: centred, it stood over the
+   plank's high end, the very thing to tap); its words gold, red as the plank nears the ground */
+#event.full.seesaw{align-items:flex-start;padding-bottom:0;background:transparent;
+  padding-top:calc(max(14px,env(safe-area-inset-top)) + 18px + var(--objH,40px) + 12px)}
+#event.full.seesaw .evpanel{width:min(84vw,320px);gap:6px;padding:9px 16px;background:rgba(7,8,11,.5)}
+#event.full.seesaw #evPrompt{font-size:1.02rem;letter-spacing:.16em;min-height:1.2em;color:#FFE3A6;
+  text-shadow:0 0 12px rgba(255,210,140,.55);font-weight:700}
+#event.seesaw.danger #evPrompt{color:#FF6B5C;text-shadow:0 0 14px rgba(255,80,60,.7)}
+#event.seesaw.danger .evpanel{border-color:rgba(232,72,58,.9);animation:rise .3s var(--ease),resistShake .12s linear infinite}
+#event.seesaw #evBar{background:linear-gradient(90deg,#B98A3E,#FFE3A6);transition:none}
+#event.seesaw #evNote{font-size:.8rem;color:#EDE6D4;opacity:.9;letter-spacing:.05em;text-transform:none}
 /* v23.0 · twist — a fingertip circling a cap round and round, the cap turning with it (craft: the drinks' caps, the
    music box's key) */
 #evDemo.twist .dto,#evDemo.twist .dtc,#evDemo.twist .dtf{display:block}
@@ -1820,8 +1831,10 @@ body.inplay .cBtn.hide{display:none}
    it lies there; a white flash as it flips. The halves are the screen's own (fixed), so a tap anywhere on one counts */
 #evSeesaw{position:fixed;left:50%;top:66%;width:0;height:0;pointer-events:none;z-index:1;--sw:min(80vw,460px)}
 #evSeesaw .ssgl,#evSeesaw .ssgr{position:fixed;top:0;bottom:0;width:50vw;opacity:0;transition:opacity .12s}
-#evSeesaw .ssgl{left:0;background:linear-gradient(90deg,rgba(255,226,160,.20),rgba(255,226,160,0) 85%)}
-#evSeesaw .ssgr{right:0;background:linear-gradient(270deg,rgba(255,226,160,.20),rgba(255,226,160,0) 85%)}
+#evSeesaw .ssgl{left:0;background:linear-gradient(90deg,rgba(255,200,110,.38),rgba(255,200,110,.10) 55%,rgba(255,200,110,0) 92%);
+  box-shadow:inset 6px 0 0 rgba(255,214,140,.75)}
+#evSeesaw .ssgr{right:0;background:linear-gradient(270deg,rgba(255,200,110,.38),rgba(255,200,110,.10) 55%,rgba(255,200,110,0) 92%);
+  box-shadow:inset -6px 0 0 rgba(255,214,140,.75)}
 #evSeesaw.tapL .ssgl,#evSeesaw.tapR .ssgr{opacity:1}
 #evSeesaw .sslevel{position:absolute;left:calc(var(--sw) / -2 - 14px);top:-1px;width:calc(var(--sw) + 28px);height:2px;
   background:repeating-linear-gradient(90deg,rgba(170,220,250,.6) 0 10px,transparent 10px 18px)}
