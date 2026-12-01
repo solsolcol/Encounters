@@ -9435,6 +9435,19 @@
     /* her sit (below): where her hips stand in the rise take's standing moment against the group at the seat, facing it
        (x, z in metres, measured on her body: people/RECORD.md), and how long the sofa take takes over from the rise */
     const GR_SIT1 = { off: [0.06, 0.34], out: 0.4 };
+    /* (the standing hips' place is READ from her own body once, the first time the film asks: the rise take posed at its
+       standing moment with the group at the seat, facing it; GR_SIT1.off is only the fallback for a body with no rise. A
+       number of the take, not of the clock, so the film stays a pure function of its clock) */
+    function graceSitOff1(P, st, T) {
+      if (P.sitOff1) return P.sitOff1;
+      if (!P.acts.rise || !P.hips) return GR_SIT1.off;
+      const g = P.group, px = g.position.x, py = g.position.y, pz = g.position.z, ry = g.rotation.y;
+      put(P, st.x, st.z, st.ry, 0); pose(P, 'rise', T.sitFrom, false); g.updateMatrixWorld(true);
+      const h = P.hips.getWorldPosition(new THREE.Vector3());
+      g.position.set(px, py, pz); g.rotation.y = ry; g.updateMatrixWorld(true);
+      P.sitOff1 = [h.x - st.x, h.z - st.z];
+      return P.sitOff1;
+    }
     /* her sofa take in its UPRIGHT STRETCH on a film's clock (c_cast.js GSOFA_WIN, the play's own window: the take folds her
        over from 4 to 10 s, build 9), there and back on a cosine as the play's window runs it */
     const gsofaUp1 = (t) => GSOFA_WIN[0] + GSOFA_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / GSOFA_WIN[2]));
@@ -9472,7 +9485,7 @@
          AT ITS OWN PACE from standing (T.sitFrom) to settled (T.sitTo), eased in from her rest over T.sitBlend while the
          group goes from her feet to the seat by that same weight (so her hips stay where they are), and eased out into her
          sofa take at T.seated over GR_SIT1.out */
-      const st = STATION.room.grace, pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + GR_SIT1.off[0], st.z + GR_SIT1.off[1]]]);
+      const st = STATION.room.grace, off = graceSitOff1(P, st, T), pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0], st.z + off[1]]]);
       const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
       if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0 });
       else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
