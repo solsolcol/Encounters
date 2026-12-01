@@ -889,13 +889,19 @@
        roll). A real cushion gives under her; this one cannot. So the sofa (`w51gsofa`, its file untouched) is drawn 0.78 of
        its height: the seat 0.40 m up, its front roll about 0.37, a low sofa, as many are; its footprint is as it was */
     const SOFA_LOW = 0.78;
+    /* THE RATTAN CHAIR DRAWN TALLER (R57, build 13: "Put those hands down on his thighs naturally"): Marcus rests in Meshy's
+       library 58 as it comes, its own legs, his hands on his knees, and that take sits on a seat about 0.10 m higher than
+       this chair's 0.42 (measured in build 11's lab: laid down to 0.42 his knees dropped and his hands hovered over them;
+       with its own legs his soles stood 0.10 m under the floor). The place is fitted to the take (v29.0, R35/R36/R37):
+       the chair is drawn RATTAN_UP times as tall, its cushion's top at 0.42 x RATTAN_UP, its legs on the floor */
+    const RATTAN_UP = 1.24;
     const HER = {
       table:  { x: 0.5, z: 1.15, w: 1.0, d: 0.54, h: 0.40 },          // the coffee table under the white cloth
       pho:    { x: 0.5, z: 1.87, ry: Math.PI },                       // Grandmaster Pho on his cushion, facing the door across the room
       him:    { x: WORLD_AT.kneel.x, z: WORLD_AT.kneel.z, ry: WORLD_AT.kneel.ry },   // he kneels at Pho's right, by her windows
       sofa:   { x: 0.5, z: -0.35, w: 1.5, d: 0.87, seat: 0.51 * SOFA_LOW, ry: 0 },   // (seat: its cushions' top, measured 0.51 at the file's height; drawn at SOFA_LOW of it)   // her two-seat sofa, its back to the door
       grace:  { x: 0.42, z: -0.25, ry: 0 },   // (PLAY, 27 Nov: from z -0.32, with the sofa made lower, R16: her knees past its front face)                           // where she sits on it (her right-hand seat, facing him and Pho)
-      rattan: { x: -1.55, z: -0.95, ry: 0.77, seat: 0.42 },   // (seat: its cushion's top, measured)           // the rattan chair by the door, turned to the table: Marcus
+      rattan: { x: -1.55, z: -0.95, ry: 0.77, seat: 0.42 * RATTAN_UP, edge: 0.3 },   // (seat: its cushion's top, measured 0.42 at the file's height, drawn RATTAN_UP times taller; edge: its seat's front face ahead of its middle)           // the rattan chair by the door, turned to the table: Marcus
       door:   { x: FRONT.x0, z: -2.375, w: 0.95, hingeZ: -2.85 },     // her front door, in the back wall off the landing
       shelf:  { x: -1.6, z: 2.78, ry: Math.PI },                      // the bookshelf against the +z wall
       fan:    { x: 0.45, z: 0.75 },                                   // the ceiling fan over the table
@@ -924,7 +930,7 @@
       const T = HER.table;
       place('ctable', 'w51ctable', T.x, 0, T.z, 0, { solid: [T.w, T.d, 0.6] });
       place('gsofa', 'w51gsofa', HER.sofa.x, 0, HER.sofa.z, HER.sofa.ry, { solid: [HER.sofa.w, HER.sofa.d, 0.9], done: (m) => { m.scale.y *= SOFA_LOW; } });
-      place('rattan', 'w51rattan', HER.rattan.x, 0, HER.rattan.z, HER.rattan.ry, { solid: [0.66, 0.66, 0.9] });
+      place('rattan', 'w51rattan', HER.rattan.x, 0, HER.rattan.z, HER.rattan.ry, { solid: [0.66, 0.66, 0.9], done: (m) => { m.scale.y *= RATTAN_UP; } });
       place('shelf', 'w51shelf', HER.shelf.x, 0, HER.shelf.z, HER.shelf.ry, { solid: [0.82, 0.34, 1.4],
         done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (things.herLamp) things.herLamp.position.y = Math.max(0.5, bb.max.y - g.position.y); } });
       things.herLamp = place('herLamp', 'w51lamp', 0.18, 1.39, 0, 0, { parent: things.shelf });
