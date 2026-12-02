@@ -1598,7 +1598,81 @@
       /* DAWN's sun through his glass: long warm patches across his floor (their mullions' gaps between) */
       things.sunPatches = [];
       for (let x = LIV.x0 + 0.1; x < LIV.x1 - 0.5; x += 1.25) things.sunPatches.push(pool(x + 0.62, 0.005, 1.0, 1.05, 3.0, 0xffc070, 0.5, { map: rectTex, parent: hisG, look: 'dawn', rz: 0.32 }));
+      /* R110 (2 Dec 2026, Chad's idea 1, "the city's cold glow ... at 3 AM"): THE CITY'S LIGHT THROUGH HIS GLASS AT NIGHT, cold
+         and soft, laid on his floor in the glass's panes (their mullions' gaps between) and washed up his ceiling by the glass;
+         shown in his night looks (HOME, NIGHT: the look 'cityglow') */
+      for (let x = LIV.x0 + 0.1; x < LIV.x1 - 0.5; x += 1.25) pool(x + 0.62, 0.0047, LIV.z1 - 1.05, 1.05, 2.1, 0x8faad8, 0.12, { map: rectTex, parent: hisG, look: 'cityglow' });
+      pool((LIV.x0 + LIV.x1) / 2, FLAT.ceil - 0.012, LIV.z1 - 0.9, LIV.x1 - LIV.x0 - 0.4, 1.8, 0x8faad8, 0.07, { rx: Math.PI / 2, parent: hisG, look: 'cityglow' });
     }
+    /* R110 (his idea 1, "sunbeams with dust in the air at dawn"): THE MORNING SUN'S BEAMS through his glass, a soft shaft of
+       light from each pane down onto its patch of sun on his floor (the key light's own way in: DAWN's key from +x, +y, +z),
+       each a long card of light turned about its own length to face the lens every frame, brightest at the glass and fading
+       as it reaches the floor; the look 'dawn's. The dust in them is the films' (c_yfilm2.js F2DUST), lit where it is in a beam */
+    const SUNBEAMS = { list: [], dir: new THREE.Vector3(-1.6, -1.0, -3.0).normalize() };
+    {
+      const [c, x] = wCanvas(64, 256);
+      const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.08, 'rgba(255,255,255,0.9)'); g.addColorStop(0.55, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 256);
+      const im = x.getImageData(0, 0, 64, 256); for (let i = 0; i < 64; i++) { const w = Math.pow(Math.sin(Math.PI * (i + 0.5) / 64), 1.6); for (let j = 0; j < 256; j++) im.data[(j * 64 + i) * 4 + 3] *= w; }
+      x.putImageData(im, 0, 0);
+      const beamTex = tex(done(THREE, c, false));
+      for (let px = LIV.x0 + 0.1; px < LIV.x1 - 0.5; px += 1.25) {
+        /* (from the pane's top half, at the glass, down the sun's way until it meets the floor: its patch's middle) */
+        const top = new THREE.Vector3(px + 0.62 + 0.55, 2.1, LIV.z1 - 0.02), len = (top.y - 0.02) / -SUNBEAMS.dir.y;
+        const bottom = top.clone().addScaledVector(SUNBEAMS.dir, len), mid = top.clone().add(bottom).multiplyScalar(0.5);
+        const m = new THREE.MeshBasicMaterial({ map: beamTex, color: 0xffd9a0, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+        if (ONEPASS) m.forceSinglePass = true; mats.push(m);
+        const q = new THREE.Mesh(new THREE.PlaneGeometry(0.9, len), m); owned.push(q.geometry); q.name = 'a beam of the morning sun (R110)'; q.renderOrder = 2; q.frustumCulled = false;
+        q.position.copy(mid); hisG.add(q);
+        pools.push({ q, m, o0: 0.1, look: 'dawn' });
+        SUNBEAMS.list.push({ q, mid, top, bottom, len });
+      }
+    }
+    const _sbA = new THREE.Vector3(), _sbT = new THREE.Vector3(), _sbN = new THREE.Vector3(), _sbM = new THREE.Matrix4();
+    /* each beam turned about its own length to face the lens (its long side along the sun's way) */
+    function sunBeamsFace(camW) {
+      for (const B of SUNBEAMS.list) { if (!B.q.visible) continue;
+        _sbA.copy(SUNBEAMS.dir).negate();                                            // (the card's +y: up the beam, toward the glass)
+        _sbT.subVectors(camW, B.mid); _sbT.addScaledVector(_sbA, -_sbT.dot(_sbA)); if (_sbT.lengthSq() < 1e-8) continue; _sbT.normalize();   // (its face toward the lens, square to its length)
+        _sbN.crossVectors(_sbA, _sbT).normalize();                                   // (its +x)
+        _sbM.makeBasis(_sbN, _sbA, _sbT); B.q.quaternion.setFromRotationMatrix(_sbM); }
+    }
+    /* R110 (his idea 1, "warmer lamp and candle glow on faces at Grace's"): THE LIGHT OF HER LAMP AND HIS TEACHER'S CANDLE ON
+       THEIR SKIN, painted into the people's own shading (no lamp added: v9.4; a light costs the phone a shadow pass and builds
+       shaders on screen, v15.1). Each of their materials is given two warm lights of its own: the lamp on her bookshelf,
+       steady, and the lit candle on the cloth, flickering; each falling off with distance and lighting the side turned to it,
+       with a little wrap round as a flame's light has. Their strengths follow the look (her lamp in the blue and lamp looks, the
+       candle while it is lit) and are nothing on his side of the city. Grandmaster Pho is not given it: his look is unlit but
+       for his robe (v24.52, Chad's own) */
+    const SKINLIGHT = { lamp: new THREE.Vector3(HER.shelf.x - 0.18, 1.72, HER.shelf.z - 0.02), cand: new THREE.Vector3(ON_CLOTH.candle1.x, ON_CLOTH.candle1.y + 0.26, ON_CLOTH.candle1.z),
+      U: { uW5Lamp: { value: new THREE.Vector3() }, uW5Cand: { value: new THREE.Vector3() }, uW5LampC: { value: new THREE.Color(0xffb070) }, uW5CandC: { value: new THREE.Color(0xff9440) },
+           uW5LampK: { value: 0 }, uW5CandK: { value: 0 } },
+      mats: new Set(), roots: [], swept: 0 };
+    SKINLIGHT.U.uW5Lamp.value.copy(SKINLIGHT.lamp); SKINLIGHT.U.uW5Cand.value.copy(SKINLIGHT.cand);
+    function skinLight(obj) {
+      if (!obj) return;
+      obj.traverse(o => { if (!o.isMesh) return; for (const mm of [].concat(o.material)) {
+        if (!mm || SKINLIGHT.mats.has(mm) || !(mm.isMeshStandardMaterial || mm.isMeshLambertMaterial || mm.isMeshPhongMaterial)) continue;
+        SKINLIGHT.mats.add(mm);
+        const prev = mm.onBeforeCompile, prevKey = mm.customProgramCacheKey;
+        mm.onBeforeCompile = function (sh, r) {
+          if (prev) prev.call(this, sh, r);
+          Object.assign(sh.uniforms, SKINLIGHT.U);
+          sh.vertexShader = 'varying vec3 vW5P;\nvarying vec3 vW5N;\n' + sh.vertexShader
+            .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n  vW5N = normalize(mat3(modelMatrix) * objectNormal);')
+            .replace('#include <skinning_vertex>', '#include <skinning_vertex>\n  vW5P = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+          sh.fragmentShader = 'varying vec3 vW5P;\nvarying vec3 vW5N;\nuniform vec3 uW5Lamp, uW5Cand, uW5LampC, uW5CandC;\nuniform float uW5LampK, uW5CandK;\n' + sh.fragmentShader
+            .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n'
+              + '  { vec3 n5 = normalize(vW5N); vec3 l1 = uW5Lamp - vW5P; float d1 = length(l1); l1 /= max(d1, 1e-4); vec3 l2 = uW5Cand - vW5P; float d2 = length(l2); l2 /= max(d2, 1e-4);\n'
+              + '    float w1 = clamp(dot(n5, l1) * 0.8 + 0.2, 0.0, 1.0) / (1.0 + d1 * d1 / 4.0); float w2 = clamp(dot(n5, l2) * 0.75 + 0.25, 0.0, 1.0) / (1.0 + d2 * d2 / 1.2);\n'
+              + '    reflectedLight.directDiffuse += diffuseColor.rgb * (uW5LampC * (w1 * uW5LampK) + uW5CandC * (w2 * uW5CandK)); }');
+        };
+        mm.customProgramCacheKey = function () { return (prevKey ? prevKey.call(this) : '') + '|e5c1skin'; };
+        mm.needsUpdate = true;
+      } });
+    }
+    /* a person's root kept lit as it gains its other bodies (the near and far skins land later): swept four times a second */
+    function skinLightOn(root) { if (!root) return; if (!SKINLIGHT.roots.includes(root)) SKINLIGHT.roots.push(root); skinLight(root); }
     /* CONTACT SHADOWS, painted (CLAUDE.md v9.3: on a phone nothing casts shadows, so where a thing meets what it stands on a
        soft dark is laid under it): every piece of furniture on its floor and every small thing on its surface */
     {
@@ -1615,11 +1689,11 @@
        it; the world's own tick follows the sky on its own when the scene's background is a preset's (the play and the
        films ask kit.daylight; nothing else is needed) */
     const LOOKS_ON = {
-      BLUE:  { lamp: 1, candle1: 0, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1 },
-      LAMP:  { lamp: 1, candle1: 1, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1 },
-      HOME:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1 },
-      NIGHT: { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1 },
-      DAWN:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 0, corr: 1, bath: 0, dawn: 1, city: 0, night: 0 }
+      BLUE:  { lamp: 1, candle1: 0, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 0 },
+      LAMP:  { lamp: 1, candle1: 1, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 0 },
+      HOME:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 1 },
+      NIGHT: { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 1 },
+      DAWN:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 0, corr: 1, bath: 0, dawn: 1, city: 0, night: 0, cityglow: 0 }
     };
     let lookNameW = 'LAMP';
     const lookOver = {};                                                // a film's or the play's own setting of one light: { candle: 0 }
@@ -1698,6 +1772,12 @@
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       /* (the opening's sky: in the blue look, outside her flat and off his side of the city, round the lens: R58) */
       if (SUNSKY.g) { const on = lookNameW === 'BLUE' && !inside && !his; SUNSKY.g.visible = on; if (on) SUNSKY.g.position.copy(_camW); }
+      /* (R110: the lamp's and the candle's light on their skin, by the look and the candle; the morning's beams to the lens) */
+      { const L = LOOKS_ON[lookNameW] || {}, lampK = lookOver.lamp != null ? lookOver.lamp : (L.lamp || 0), candK = lookOver.candle1 != null ? lookOver.candle1 : (L.candle1 || 0);
+        const fl = 0.86 + 0.08 * Math.sin(now * 9.1) + 0.06 * Math.sin(now * 23.7 + 1.3);
+        SKINLIGHT.U.uW5LampK.value = his ? 0 : 0.5 * lampK; SKINLIGHT.U.uW5CandK.value = his ? 0 : 0.9 * candK * fl;
+        if (now - SKINLIGHT.swept > 0.25) { SKINLIGHT.swept = now; for (const r of SKINLIGHT.roots) skinLight(r); } }
+      if (his && lookNameW === 'DAWN') sunBeamsFace(_camW);
     }
     const prevBR = scene.onBeforeRender;
     scene.onBeforeRender = function (r, s, cam, rt) {
@@ -1801,7 +1881,9 @@
       glass.add(w); glass.userData.water = true;
     }
     const WORLD = { things, reflect, look: worldLook, light: worldLight, cloth, herDoor, streetDoor, hisDoor, bedDoor, balconyDoor, shutter,
-                    stairTube, bathLight, candleLit, ovenClock, cityWindows, insideHer, state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), refl: reflect.state(), waiting: [...waiting] }) };
+                    stairTube, bathLight, candleLit, ovenClock, cityWindows, insideHer, state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), refl: reflect.state(), waiting: [...waiting] }),
+                    /* (R110: the warm skin light given to a person, and where the morning's beams stand, for the dust in them) */
+                    skinLightOn, sunBeams: SUNBEAMS, skinLightU: SKINLIGHT.U };
     ROOMTHINGS.api = WORLD; FLATTHINGS.api = WORLD;
 
     /* ====================================================== THE DRAWN SURFACES' HELPERS (chapter 3's own, as chapters 4

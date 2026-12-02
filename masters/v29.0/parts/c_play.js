@@ -1814,6 +1814,10 @@
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; madeTex.push(tx);
       const sm = new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }); mats.push(sm);
       const g = new THREE.Group(), body = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.136), sm); g.add(body);
+      /* (R110, Chad's idea 1, "his phone's light on him at 3 AM": the screen's cold light blooming round it in the dark as he
+         holds it, drawn first and behind it so the screen itself stays sharp) */
+      { const gm = new THREE.SpriteMaterial({ map: glowTex, color: 0x9cc4ff, transparent: true, opacity: 0.38, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false });
+        mats.push(gm); const gs = new THREE.Sprite(gm); gs.name = "his phone's light (R110)"; gs.scale.set(0.34, 0.42, 1); gs.position.set(0, 0, -0.004); gs.renderOrder = -1; gs.frustumCulled = false; g.add(gs); }
       if (things.hisPhone && things.hisPhone.userData.model) { const m = things.hisPhone.userData.model.clone(true); m.traverse(q => { if (q.isMesh) q.frustumCulled = false; });
         /* (its screen toward him and its top up, and the lit screen laid just in front of the model's own glass, sized to it:
            photographed 30 Nov, the model's glass stood in front of the lit screen and it read as the phone's black back,

@@ -216,6 +216,7 @@
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
       whenReady(cast.grace, () => graceDouble());              // (her body's own copy, made once she is: riseFwd, her standing reflection)
       whenReady(cast.grace, () => liftInit5(cast.grace, GRACE_LIFT));   // (R104: her hands lifted by her elbows while she sits)
+      whenReady(cast.grace, (P) => WORLD.skinLightOn(P.group));   // (R110: her lamp's and the candle's light on her skin)
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       /* (R43, 1 Dec 2026: "Did you apply some finger manipulation again?" YES, found that day: the hands' pass copied in from
          chapter 5 (handsTrue: each finger's two outer joints forced onto one hinge read off the knuckles' line at rest and
@@ -294,6 +295,7 @@
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       cast.marcus.ht = null; }   // (R43: no hands' pass on him: Grace's note above)
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
+    whenReady(cast.marcus, (P) => WORLD.skinLightOn(P.group));   // (R110: her lamp's and the candle's light on his skin)
     /* (his hands clasped loosely in his lap, as a man waiting does (pexels 5699431), laid as Grace's (claspHands): his
        rig's bind holds the palms FORWARD (measured from its file: palms facing +z, arms at its sides), so a palm laid flat
        down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about

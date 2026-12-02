@@ -1493,12 +1493,12 @@
         else if (t < E.b0) { f2CircleLay(0); f2FxOff(); f2EndFx(t, E, k); f2EndHands(t, E, k); }
         else { f2FxOff(); f2DawnFx(t - E.d0, E.dawn, k); }
         /* (the circle scaled only by the dawn's winding: before it, whole) */
-        if (t < E.d0) { f2CircleWound(0); f2DustAt(0, 0); f2DawnOff(); }
+        if (t < E.d0) { f2CircleWound(0); f2DustAt(0, 0); f2BeamDust(0, 0); f2DawnOff(); }
       },
       end() {
         if (!F2.on) return;
         F2.on = false;
-        f2FxOff();                                                                    // (R110: the points and the thread's light taken down)
+        f2FxOff(); f2BeamDust(0, 0);                                                  // (R110: the points, the thread's light and the beams' dust taken down)
         f2Press(0); if (kit && kit.press) kit.press(0, { secs: 0, cine: false });
         if (F2.vis && kit && kit.vision) kit.vision(null); F2.vis = false;
         if (kit && kit.captions) kit.captions(null);
@@ -2196,8 +2196,31 @@
       if (bag && bag.visible && F2.on) bag.visible = false;
       F2M.food.visible = false; F2M.spoolPho.visible = false; F2M.spoolTable.visible = false; f2Lift.m.visible = false;
     }
+    /* R110 (Chad's idea 1, "sunbeams with dust in the air at dawn"): DUST CAUGHT IN THE BEAMS (WORLD.sunBeams: a soft shaft of
+       the low sun from each pane down to its patch on the floor): in each beam motes drifting slowly in it, twinkling as they
+       turn in the light, brightest by the glass and gone at the beam's edges, a pure function of the dawn's clock */
+    const F2PD = f2PtsSet(260, { name: 'the dust in the morning beams (R110)' });
+    const _bdU = new THREE.Vector3(0, 1, 0), _bdP1 = new THREE.Vector3(), _bdP2 = new THREE.Vector3(), _cDust = new THREE.Color(1.0, 0.9, 0.72);
+    function f2BeamDust(u, k) {
+      f2PtsBegin(F2PD);
+      const SB = WORLD.sunBeams;
+      if (k > 0.002 && SB && SB.list.length) {
+        const dir = SB.dir; _bdP1.crossVectors(dir, _bdU).normalize(); _bdP2.crossVectors(dir, _bdP1).normalize();
+        SB.list.forEach((B, bi) => {
+          for (let i = 0; i < 40; i++) {
+            const h1 = f2Hash(bi * 101 + i * 1.7), h2 = f2Hash(bi * 53 + i * 2.9), h3 = f2Hash(bi * 29 + i * 4.3), ph = f2Hash(bi * 7 + i * 6.1) * 6.28;
+            const s = 0.06 + 0.88 * h1 + 0.02 * Math.sin(0.1 * u + ph), r1 = (h2 - 0.5) * 0.7 + 0.03 * Math.sin(0.17 * u + ph * 1.3), r2 = (h3 - 0.5) * 0.24 + 0.02 * Math.cos(0.13 * u + ph);
+            const x = B.top.x + dir.x * B.len * s + _bdP1.x * r1 + _bdP2.x * r2, y = B.top.y + dir.y * B.len * s + _bdP1.y * r1 + _bdP2.y * r2 + 0.003 * u, z = B.top.z + dir.z * B.len * s + _bdP1.z * r1 + _bdP2.z * r2;
+            const edge = Math.max(0, 1 - Math.pow(Math.abs(r1) / 0.42, 2)), tw = 0.35 + 0.65 * Math.pow(Math.max(0, Math.sin(u * 1.3 + ph * 5)), 3);
+            f2PtsAdd(F2PD, x, y, z, _cDust, 0.009 + 0.006 * h3, k * edge * tw * (0.45 + 0.55 * (1 - s)));
+          }
+        });
+      }
+      f2PtsEnd(F2PD);
+    }
     function f2DawnFx(u, D, k) {
       f2DustAt(u, f2smo(f2win(u, 0.0, 1.5)));
+      f2BeamDust(u, f2smo(f2win(u, 0.0, 1.5)));
       f2Gold.visible = false; f2GoldPool.q.visible = false; f2GoldCeil.q.visible = false;
       for (const T of F2THREADS) T.m.visible = false; f2Sparks.visible = false; f2Ash.visible = false;
       f2FloorPhone.visible = u < D.door - D.d0; f2Spark.q.visible = false;
