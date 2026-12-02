@@ -365,7 +365,10 @@
     /* THE SPARKS where a thread burns on the gold, and its ash: small motes in the vision (ctx.spirit on an instanced mote),
        each a pure function of the clock (born at a moment, flying out and falling, fading) */
     const F2S = { n: 160 };
-    const f2SparkGeo = new THREE.OctahedronGeometry(0.011, 0);   // (twice the first build's: at 0.0055 a spark was a pixel on a phone, photographed) owned.push(f2SparkGeo);
+    /* (twice the first build's: at 0.0055 a spark was a pixel on a phone, photographed. Its `owned.push` was swallowed into
+       that comment by an edit and the shape was never given back when the chapter was left: put back on its own line, 2 Dec) */
+    const f2SparkGeo = new THREE.OctahedronGeometry(0.011, 0);
+    owned.push(f2SparkGeo);
     const f2Sparks = new THREE.InstancedMesh(f2SparkGeo, new THREE.MeshBasicMaterial(), F2S.n); f2Sparks.name = 'the sparks (the barrier)';
     f2Sparks.frustumCulled = false; f2Sparks.visible = false; owned.push(f2Sparks); hisSideG.add(f2Sparks); f2Sparks.position.set(F2P.circle.x, 0, F2P.circle.z);
     const f2SparksSp = ctx.spirit ? ctx.spirit(f2Sparks, { color: 0xffb04a, fill: 1.4, rim: 0.6, flicker: 0.6, xray: 1 }) : null;
