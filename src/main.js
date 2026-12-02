@@ -6521,7 +6521,7 @@ function evSeesawBuild(e) {
   e.rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
   e.sa = 0; e.sv = 0; e.sdir = e.rnd() < 0.5 ? -1 : 1; e.sinT = 0; e.sliveT = 0; e.sground = 0; e.sflips = 0; e.sflipAt = -9; e.staps = 0; e.sq = [];
   e.spend = 0; e.slevelT = 0; e.sstepAt = -9;              // (R78: a tap's step still to lay on; how long it has been level; the last step)
-  e.sgoodAt = -9; e.sgoodS = 0; e.sgoodP = 0;               // (R110: the last GOOD tap, its side, which of the burst's two names it plays)
+  e.sgoodAt = -9; e.sgoodS = 0; e.sgoodP = 0; e.sgoodF = 0;  // (R110: the last GOOD tap, its side, which of the burst's two names it plays, its frames left)
   e.snextFlip = o.lead ?? 0.8;                             // (R78: the first tip comes as it goes live; every later one once it is held level)
   e.ssBuilt = true;
   if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground', 'level', 'good', 'goodL', 'goodR', 'gp0', 'gp1'); el.style.setProperty('--sa', '0deg'); el.style.setProperty('--su', '0'); }
@@ -6540,7 +6540,7 @@ function seesawTap(e, x, side) {
   const G = e.o.good, at = e.sa + e.spend, good = !!G && at * s < 0 && Math.abs(at) > 0.02;
   e.sq.push(s); e.staps++; e.hits++;
   if (good) { snd(G.sound, G.vol == null ? 0.3 : +G.vol, (G.rate == null ? 1 : +G.rate) * (1 + 0.22 * Math.max(0, 1 - Math.min(1, Math.abs(at) / 0.8))));
-    e.sgoodAt = e.t; e.sgoodS = s; e.sgoodP ^= 1; }
+    e.sgoodAt = e.t; e.sgoodS = s; e.sgoodP ^= 1; e.sgoodF = 3; }
   else snd('uiclick', 0.1, s < 0 ? 1.15 : 1.3);
   if (e.o.haptic !== false) haptic(8);
 }
@@ -6604,7 +6604,9 @@ function evSeesawFrame(e, o, wdt, bar) {
     el.style.setProperty('--su', u.toFixed(3));
     /* (R110: a good tap's burst at the tapped end and the plank's glow, a third of a second; the two names take turns so each
        good tap plays it from its start) */
-    if (o.good) { const gl = live && e.t - e.sgoodAt < 0.34;
+    /* (and three drawn frames at least, the v13.1 law: on a slow box a frame lasted longer than the burst and it never showed,
+       fixturetest seesawGood on snapshot t46) */
+    if (o.good) { const gl = live && (e.t - e.sgoodAt < 0.34 || e.sgoodF > 0); if (e.sgoodF > 0) e.sgoodF--;
       el.classList.toggle('good', gl); el.classList.toggle('goodL', gl && e.sgoodS < 0); el.classList.toggle('goodR', gl && e.sgoodS > 0);
       el.classList.toggle('gp0', gl && !e.sgoodP); el.classList.toggle('gp1', gl && !!e.sgoodP); }
   }
