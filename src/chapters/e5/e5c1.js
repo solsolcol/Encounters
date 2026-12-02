@@ -94,14 +94,14 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 88 of 88 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 89 of 89 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv51o1': 1.15, 'zv51o2': 5.51, 'zv51o3': 4.57, 'zv51r1': 3.21, 'zv51r2': 2.89, 'zv51r3': 3.13, 'zv51r4': 4.49,
     'zv51r5': 4.19, 'zv51r6': 3.29, 'zv51s1': 2.81, 'zv51s2': 2.57, 'zv51s3': 2.33, 'zv51s4': 1.93, 'zv51c1': 2.97,
-    'zv51c2': 2.97, 'zv51h1': 2.01, 'zv51n1': 2.17, 'zv51n2': 5.37, 'zv51n3': 2.25, 'zv51n4': 3.85, 'zv51x1': 1.05,
-    'zv51A1': 4.81, 'zv51B1': 4.25, 'zv51B2': 2.81, 'zv51B3': 1.29, 'zv51B4': 1.61, 'zv51C1': 2.41, 'zv51C2': 2.97,
-    'zv51C3': 3.45, 'zv51D1': 1.29, 'zv51D2': 2.97, 'zv51w1': 1.69, 'zv51w2': 3.05, 'zv51A': 2.49, 'zv51B': 2.49,
-    'zv51C': 3.05, 'zv51D': 2.81,
+    'zv51c2': 2.97, 'zv51h1': 2.01, 'zv51n0': 3.29, 'zv51n1': 2.17, 'zv51n2': 5.37, 'zv51n3': 2.25, 'zv51n4': 3.85,
+    'zv51x1': 1.05, 'zv51A1': 4.81, 'zv51B1': 4.25, 'zv51B2': 2.81, 'zv51B3': 1.29, 'zv51B4': 1.61, 'zv51C1': 2.41,
+    'zv51C2': 2.97, 'zv51C3': 3.45, 'zv51D1': 1.29, 'zv51D2': 2.97, 'zv51w1': 1.69, 'zv51w2': 3.05, 'zv51A': 2.49,
+    'zv51B': 2.49, 'zv51C': 3.05, 'zv51D': 2.81,
     /* Grandmaster Pho */
     'ph51o1': 1.42, 'ph51r1': 4.38, 'ph51r2': 3.28, 'ph51r3': 3.84, 'ph51r4': 1.84, 'ph51r5': 2.24, 'ph51r6': 4.37,
     'ph51k1': 2.81, 'ph51k2': 3.85, 'ph51ratana': 44.38, 'ph51s1': 2.49, 'ph51c1': 2.73, 'ph51c2': 5.37,
@@ -159,6 +159,7 @@
     'ph51c5': ['ph', 'cord', "You held it well."],
     'zv51c2': ['zv', 'cord', "My part was small. I only held the water."],
     'zv51h1': ['zv', 'home', "Everyone thought that was the end of it."],
+    'zv51n0': ['zv', 'night', "Nnnngh... hhhh."],
     'zv51n1': ['zv', 'night', "Like my head was in a vice."],
     'zv51n2': ['zv', 'night', "Not a headache. Something was pressing in from every side."],
     'zv51n3': ['zv', 'night', "The water I brought home was shaking."],
@@ -213,7 +214,7 @@
     breaking: ['ph51s1', 'zv51s1', 'zv51s2', 'zv51s3', 'zv51s4'],
     cord: ['ph51c1', 'zv51c1', 'ph51c2', 'ph51c3', 'mk51c1', 'gr51c2', 'gr51c1', 'ph51c4', 'ph51c5', 'zv51c2'],
     home: ['zv51h1'],
-    night: ['zv51n1', 'zv51n2', 'zv51n3', 'zv51n4'],
+    night: ['zv51n0', 'zv51n1', 'zv51n2', 'zv51n3', 'zv51n4'],
     barrier: ['ph51x1', 'ph51x2', 'ph51x3', 'ph51x4', 'ph51jina', 'ph51x5', 'zv51x1', 'ph51x6'],
     endA: ['ph51A1', 'zv51A1', 'ph51A2', 'ph51A3'],
     endB: ['zv51B1', 'zv51B2', 'ph51B1', 'zv51B3', 'ph51B2', 'zv51B4', 'ph51B3', 'ph51B4'],
@@ -414,7 +415,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download (about 29 MB of these). The films and the play cue each by its literal name; until every one
      is, this list keeps them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C1 FX */
-  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51scream', 'u51sizzle', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tilestep', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wburn', 'u51whoosh', 'u51wick', 'u51zip'];
+  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51scream', 'u51sizzle', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tilestep', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wburn', 'u51whoosh', 'u51wick', 'u51zip', 'u51showerin'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's
      4.3, 5, 8, 9 and 12). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v29.0/WORLD.md writes every one of them out for PLAY and FILMS.
@@ -1829,6 +1830,7 @@
       if (P.knees) kneesLay(P);
       if (P.aout) armOutLay(P);
       if (P.shd) shouldersLay(P);
+      if (P.lift5) liftLay5(P);
       if (P.restLegs) seatLegsLay(P);
       if (P.restHands && !(P.layK > 0)) restHandsLay(P);
       if (!P.htLate) handsTrue(P);
@@ -1859,6 +1861,7 @@
         if (P.knees) kneesLay(P);
         if (P.aout) armOutLay(P);
         if (P.shd) shouldersLay(P);
+        if (P.lift5) liftLay5(P);
         if (P.gaze || P.gazeK > 0) gazeTick(P, wdt);
         if (P.lay || P.layK > 0) layTick(P, wdt);
         if (P.restLegs) seatLegsLay(P);
@@ -2025,7 +2028,7 @@
       P.arms = out; return out;
     }
     /* (before a body's mixer runs: what was laid on its arms is taken off) */
-    function armsBack(P) { lookBack(P); const HT0 = P.ht; if (HT0 && HT0.on) { for (const R of HT0.W) if (R.on) { R.fore.quaternion.copy(R.sf); R.hand.quaternion.copy(R.sh); R.on = false; }
+    function armsBack(P) { lookBack(P); if (P.lift5) liftBack5(P); const HT0 = P.ht; if (HT0 && HT0.on) { for (const R of HT0.W) if (R.on) { R.fore.quaternion.copy(R.sf); R.hand.quaternion.copy(R.sh); R.on = false; }
         for (const R of HT0.J) if (R.on) { R.b.quaternion.copy(R.sv); R.on = false; }
         for (const R of HT0.K) if (R.on) { R.b.quaternion.copy(R.sv); R.on = false; } HT0.on = false; }
       const LG = P.restLegs; if (LG && LG.wrote) { for (const sd in LG.R) { const r = LG.R[sd]; r.up.quaternion.copy(r.qUp); r.fore.quaternion.copy(r.qFore); r.foot.quaternion.copy(r.qFoot);
@@ -6486,6 +6489,44 @@
       if (P.restHands && C.drop) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd]; if (r) r.W.y -= C.drop; }
     }
     function graceRestHands(P) { claspHands(P, GRACE_FLAT, /^gsofa$/); }
+    /* R104 (Chad, 2 Dec 2026: "Also grace's hands, her right hand tend to clip easily into her thighs, see if you can make her
+       hands slightly higher"). Her hands are Meshy's sitting take as it comes (R35 to R37: no hand, wrist or finger bone of
+       hers is bent by code, and none is here). They are LIFTED BY HER ELBOWS: each forearm turned up about its own elbow's
+       hinge (the axis square to her upper arm and her forearm, so the arm stays in its own plane, as a real elbow keeps it:
+       v25.3) by GRACE_LIFT degrees, the hand carried up with it exactly as the take holds it, while her seated take is worn
+       (by its weight: none while she stands or walks); laid after the shoulders' hold and taken off with the others before
+       the mixer runs again (v11.5; assemble.py hooks it into the people's machinery). MEASURED (handSink, her hand's skin
+       against her lap's surface without her arms, over the take's whole window): below, in the tracker */
+    const GRACE_LIFT = { takes: { gsofa: 1 }, R: 7, L: 4 };
+    const _lfA = new THREE.Vector3(), _lfB = new THREE.Vector3(), _lfC = new THREE.Vector3(), _lfU = new THREE.Vector3(), _lfQ = new THREE.Quaternion(), _lfR = new THREE.Quaternion();
+    function liftInit5(P, O) {
+      const bone = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
+      const S = {};
+      for (const sd of ['Left', 'Right']) {
+        const up = bone(new RegExp('^(mixamorig:?)?' + sd + 'Arm$')), fo = bone(new RegExp('^(mixamorig:?)?' + sd + 'ForeArm$')), hd = bone(new RegExp('^(mixamorig:?)?' + sd + 'Hand$'));
+        if (!up || !fo || !hd || fo.parent !== up) { console.warn(P.key + ': no ' + sd + ' arm to lift'); continue; }
+        S[sd[0]] = { up, fo, hd, sv: new THREE.Quaternion(), on: false };
+      }
+      P.lift5 = { S, O, take: Object.assign({}, O.takes) };
+    }
+    function liftLay5(P) {
+      const H = P.lift5; if (!H) return;
+      let k = 0; for (const n in H.take) k += (P.w[n] || 0) * H.take[n];
+      if (!(k > 1e-4)) return; k = Math.min(1, k);
+      for (const sd in H.S) {
+        const R = H.S[sd], deg = +H.O[sd] || 0; if (!deg) continue;
+        R.up.updateWorldMatrix(true, true);
+        R.up.getWorldPosition(_lfA); R.fo.getWorldPosition(_lfB); R.hd.getWorldPosition(_lfC);
+        _lfU.subVectors(_lfB, _lfA); _lfC.sub(_lfB);                 // (the upper arm, shoulder to elbow; the forearm, elbow to wrist)
+        const ax = _lfU.cross(_lfC); if (ax.lengthSq() < 1e-10) continue;   // (a straight arm has no hinge to read)
+        ax.normalize();                                              // (u x f: a turn about it by a positive angle bends the elbow more)
+        R.up.getWorldQuaternion(_lfQ); ax.applyQuaternion(_lfQ.invert());    // (in the upper arm's frame, the forearm's parent)
+        _lfR.setFromAxisAngle(ax, deg * Math.PI / 180 * k);
+        R.sv.copy(R.fo.quaternion); R.fo.quaternion.premultiply(_lfR); R.on = true;
+        R.fo.updateWorldMatrix(false, true);
+      }
+    }
+    function liftBack5(P) { const H = P.lift5; if (!H) return; for (const sd in H.S) { const R = H.S[sd]; if (R.on) { R.fo.quaternion.copy(R.sv); R.on = false; } } }
 
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
@@ -6515,6 +6556,7 @@
         skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
       whenReady(cast.grace, () => graceDouble());              // (her body's own copy, made once she is: riseFwd, her standing reflection)
+      whenReady(cast.grace, () => liftInit5(cast.grace, GRACE_LIFT));   // (R104: her hands lifted by her elbows while she sits)
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       /* (R43, 1 Dec 2026: "Did you apply some finger manipulation again?" YES, found that day: the hands' pass copied in from
          chapter 5 (handsTrue: each finger's two outer joints forced onto one hinge read off the knuckles' line at rest and
@@ -8243,14 +8285,24 @@
        as if pressed from outside; the bottle of holy water on his altar trembling. At the table he picks up his phone: 3:03,
        his teacher's name. The decision */
     const PR = { up: 0.018, look: 0.03, ease: 0.035, floor: 0.12, waveUp: 0.15, waveRise: 1.5, waveKeep: 0.33, gap: [7, 9], knee: 2.0, after: 0.7, slow: 0.6 };
-    const night5 = { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false };
+    /* R105 (Chad, 2 Dec 2026: "During the playable scene where objective says something is pressing on the head, make that
+       vignette effect red, and pulsing more strongly while sanity is slowly dropping"): the pressure's closing edge RED
+       (kit.press `tint`, a deep blood red, the band inside it reddened), every heartbeat pressing it in harder (`beat`, the
+       share of the pressure a beat adds) and flaring it brighter (`flare`), both growing with the share of his sanity the
+       night has taken (`full` points: all of it); and the night TAKING it, slowly: the engine's own bleed (kit.hurt, its red
+       frame left off: the edge is the red), PRESSAN.base + PRESSAN.k x the pressure a second (a little less while he is
+       still in bed), never under PRESSAN.floor (never a fail: v7.4), never under the decision (v11.4) */
+    const PRESSRED = { tint: [0.55, 0.035, 0.03], beat0: 0.3, beatK: 0.5, flare0: 0.6, flareK: 1.0, full: 18 };
+    const PRESSAN = { base: 0.12, k: 0.3, bed: 0.6, floor: 25 };
+    const night5 = { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false, san0: null, rate: 0 };
     function nRand() { night5.seed = (night5.seed + 0x6D2B79F5) | 0; let t = night5.seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
     function nightBegin(found) {
       play.found = new Set(found); lookAt0(LOOK_OF.night); warm('night');
       /* (R81: the room's, the breaking's and their three films' let go: M2, M3, M4's loop and end, M5, the chant, the lines) */
       letGoBefore('night', [filmKeepsake, filmCord, filmHome].flatMap(cuesIn).concat(WARM.room, WARM.breaking, linesOf('room'), linesOf('breaking'),
         AMB5.room.list.map(x => x[0]), AMB5.breaking.list.map(x => x[0]), ['u51bflat', 'u51m2room', 'u51m3pull', 'u51m4loop', 'u51lap']));
-      Object.assign(night5, { p: found.includes('u') ? 0.3 : 0.18, waves: [], nextWave: dayClock.t + 2.5, kneeT: 0, tipSaid: found.includes('u'), forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false });
+      if (night5.rate && kit && kit.hurt) kit.hurt(null);
+      Object.assign(night5, { p: found.includes('u') ? 0.3 : 0.18, waves: [], nextWave: dayClock.t + 2.5, kneeT: 0, tipSaid: found.includes('u'), forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false, san0: null, rate: 0 });
       if (WORLD.bedDoor) WORLD.bedDoor(1);
       /* (his oven's clock at three in the morning: it read the evening's 11:52 all night, FILMS-2's finding, 30 Nov; the
          decision's 3:03 is his phone's, a minute or two on from here) */
@@ -8261,7 +8313,13 @@
       if (found.includes('u')) { unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 }); const a = STATION.night.at; yaw.position.set(a.x, yaw.position.y, a.z); yaw.rotation.y = a.ry; pitch.rotation.x = -0.05; }
       else seatHim(STATION.night.bed, LIE);
       if (kit.pulse) kit.pulse({ bpm: 82, secs: 2, sound: 'u51heart', vol: 0.5 });
-      objectiveFor({ complete: false });
+      /* R103 (Chad, 2 Dec 2026: "at the end of the cutscene, shouldnt there be some groaning sound from the player or
+         something to show that hes having a headache? Or play that at the start of the playable scene after that cutscene
+         ends. You decide which is better"): HERE, as play begins, where the pressure is first SEEN (its red edge closing in,
+         his heart on the monitor), so the groan lands on its cause (v13.0); the film's last seconds keep their silence and
+         the clock. Each time the night begins with him in bed (a Continue too); the order to get up after it (v21.21) */
+      if (!found.includes('u')) { play.busy = true; say('zv51n0'); andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); }
+      else objectiveFor({ complete: false });
     }
     function getUp() {
       if (phase !== 'night' || play.busy || play.found.has('u')) return false;
@@ -8319,7 +8377,7 @@
     function waveVal(w) { const r = PR.waveRise; return w.t < r ? smo(w.t / r) : PR.waveKeep + (1 - PR.waveKeep) * Math.exp(-(w.t - r) / 1.2); }
     let lastPos = null;
     function pressureTick(wdt) {
-      if (phase !== 'night' && phase !== 'ask') { lastPos = null; return; }
+      if (phase !== 'night' && phase !== 'ask') { lastPos = null; if (night5.rate) { night5.rate = 0; if (kit && kit.hurt) kit.hurt(null); } return; }
       const asking = phase === 'ask';
       /* how much he moved this frame (and his steps slowed by the pressure: the walk is the engine's, so the step is taken
          back by the share the pressure asks, along the line he just walked, which he has already been through) */
@@ -8349,7 +8407,14 @@
       }
       /* SEEN, FELT, HEARD (nothing presses under a panel: v11.4 — at the decision it stands where it was, no waves) */
       const p = night5.p;
-      if (kit.press) kit.press(p, { secs: 0.12 });
+      /* (R105: how much of his sanity the night has taken since it began, 0 to 1 over PRESSRED.full points) */
+      const san = kit.stat ? kit.stat('sanity') : null;
+      if (night5.san0 == null && san != null) night5.san0 = san;
+      const drop = san != null && night5.san0 != null ? Math.max(0, Math.min(1, (night5.san0 - san) / PRESSRED.full)) : 0;
+      if (kit.press) kit.press(p, { secs: 0.12, tint: PRESSRED.tint, beat: PRESSRED.beat0 + PRESSRED.beatK * drop, flare: PRESSRED.flare0 + PRESSRED.flareK * drop });
+      /* (the bleed set only when its rate changes by a twentieth: each call starts the engine's bleed clock again) */
+      if (kit.hurt) { const r = !asking && san != null && san > PRESSAN.floor ? (PRESSAN.base + PRESSAN.k * p) * (up ? 1 : PRESSAN.bed) : 0, rq = Math.round(r * 20) / 20;
+        if (rq !== night5.rate) { night5.rate = rq; kit.hurt(rq > 0 ? { perSec: rq, frame: false } : null); } }
       if (kit.pulse) kit.pulse({ bpm: 70 + 70 * p, secs: 1.5, erratic: p > 0.8 ? 0.25 : 0, sound: 'u51heart', vol: 0.35 + 0.3 * p });
       if (kit.hush) kit.hush(Math.min(0.85, p * 0.95), { secs: 0.25, floor: 1 - 0.45 * p });
       if (kit.lens) kit.lens(72 - 10 * p, { secs: 0.3 });
@@ -8662,7 +8727,10 @@
          given back, so an ending's film starts clean and lays its own pressure: PLAY.md 2. Never again after, so a film's
          own settings are never overwritten) */
       if (st === 'cine' && phase === 'ask' && !night5.handed && kit) { night5.handed = true;
-        if (kit.hush) kit.hush(0, { secs: 0.4 }); if (kit.pulse) kit.pulse(null); if (kit.lens) kit.lens(null, { secs: 0 }); }
+        if (kit.hush) kit.hush(0, { secs: 0.4 }); if (kit.pulse) kit.pulse(null); if (kit.lens) kit.lens(null, { secs: 0 });
+        /* (R105's red is the play's: an ending's film lays its own pressure as it always did, black; and no bleed) */
+        if (kit.press && kit.pressState) kit.press(kit.pressState().to, { tint: null, beat: 0.15, flare: 0 });
+        if (kit.hurt && night5.rate) { night5.rate = 0; kit.hurt(null); } }
     }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
@@ -8671,7 +8739,8 @@
     function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'room'); saveMark(); }
     function playClear() {
       if (!kit) return;
-      if (kit.press) kit.press(0, { secs: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
+      if (kit.press) kit.press(0, { secs: 0, tint: null, beat: 0.15, flare: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
+      if (kit.hurt && night5.rate) { night5.rate = 0; kit.hurt(null); }   // (R105: the night's slow bleed)
       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
       holdBowl(false); holdPhone(false); flReset(); unseat();
       if (WORLD.ovenClock) WORLD.ovenClock('11:52');             // (the world's evening time until three o'clock sets its own) if (kit.pose) kit.pose('standing', { secs: 0.05 });
@@ -13103,7 +13172,7 @@
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
       chant: RATANA, beds: BEDS, releaseSounds: (names) => soundsLetGo(names),
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, lookPhone: lookPhone5, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), layRest: (n) => { const P = cast[n]; if (!P || !P.ready) return false; armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); } if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); } if (P.restHands) restHandsLay(P); thumbTick(); P.group.updateWorldMatrix(true, true); return true; }, flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, lookPhone: lookPhone5, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, graceLift: (R, L) => { const P = cast.grace; if (!P || !P.lift5) return null; if (R != null) P.lift5.O = Object.assign({}, P.lift5.O, { R, L: L != null ? L : P.lift5.O.L }); return Object.assign({}, P.lift5.O); }, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), layRest: (n) => { const P = cast[n]; if (!P || !P.ready) return false; armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); } if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); } if (P.restHands) restHandsLay(P); thumbTick(); P.group.updateWorldMatrix(true, true); return true; }, flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
