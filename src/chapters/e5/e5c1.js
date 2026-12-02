@@ -4679,9 +4679,9 @@
     function codeDoorLeaf(w, h, t) {
       const G = new THREE.Group(); G.name = 'his bedroom door (made in code, R110)';
       const [c, x] = wCanvas(256, 1024), R = rng(51110);
-      x.fillStyle = '#4a1b15'; x.fillRect(0, 0, 256, 1024);
+      x.fillStyle = '#682a1f'; x.fillRect(0, 0, 256, 1024);                     // (r110door2: at #4a1b15 it read near black beside the old leaf's maroon)
       for (let i = 0; i < 150; i++) { const a = 0.05 + R() * 0.12, dark = R() < 0.55;
-        x.strokeStyle = dark ? 'rgba(28,7,5,' + a.toFixed(3) + ')' : 'rgba(136,66,48,' + a.toFixed(3) + ')'; x.lineWidth = 0.6 + R() * 2.2; x.beginPath();
+        x.strokeStyle = dark ? 'rgba(36,9,6,' + a.toFixed(3) + ')' : 'rgba(156,78,56,' + a.toFixed(3) + ')'; x.lineWidth = 0.6 + R() * 2.2; x.beginPath();
         let px = R() * 256; x.moveTo(px, 0); for (let y = 32; y <= 1024; y += 32) { px += (R() - 0.5) * 2.4; x.lineTo(px, y); } x.stroke(); }
       for (let i = 0; i < 7; i++) { const cy = R() * 1024, cx = R() * 256, gr = x.createRadialGradient(cx, cy, 2, cx, cy, 40 + R() * 70);
         gr.addColorStop(0, 'rgba(112,48,34,0.16)'); gr.addColorStop(1, 'rgba(112,48,34,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 1024); }
@@ -12568,39 +12568,37 @@
         _wm3.setFromMatrix4(fa.matrixWorld).invert(); _wDown.set(0, -1, 0).applyMatrix3(_wm3).normalize(); _wUp.copy(_wDown).negate();
         _wAx.copy(f.axLocal || _wUp);
         const N = f.pts.length, M = 1 / sp;
-        /* catching fire: lights round the band, white-hot, flickering (u -0.15 to 0.4) */
-        if (u > -0.15 && u < 0.4) { const k = u < 0 ? (u + 0.15) / 0.15 : 1 - u / 0.4;
-          for (let i = 0; i < N; i += 2) { const p = f.pts[i], fl = 0.7 + 0.3 * Math.sin(t * 43 + i * 1.7);
-            _cMix.copy(_cSparkHot).lerp(_cEmber, c01(u / 0.4)); f2PtsAdd(Bp, p.x, p.y, p.z, _cMix, 0.008 * fl, 0.9 * k); } }
+        /* (run r110b's phone pictures at D 91.18 and 91.3 s: lights laid round the band as it caught read as a bracelet of beads,
+           and the ash as bubbles: the band's own colour carries the catching now, the sparks are many and small, the ash specks) */
         /* sparks */
-        for (let j = 0; j < 40; j++) {
+        for (let j = 0; j < 64; j++) {
           const h1 = f2Hash(j * 1.7 + 0.11), h2 = f2Hash(j * 2.3 + 0.37), h3 = f2Hash(j * 3.1 + 0.59), h4 = f2Hash(j * 4.7 + 0.73), h5 = f2Hash(j * 5.9 + 0.91);
           const b = 0.3 * h1, age = u - b, life = 0.35 + 0.4 * h2; if (age < 0 || age > life) continue;
           const p = f.pts[Math.floor(h3 * N) % N]; _wRad.copy(p).sub(f.mid).normalize();
-          const v = (0.5 + 0.8 * h4) * M, up = (0.2 + 0.6 * h5) * M, g = 2.6 * M, a2 = 0.5 * g * age * age;
+          const v = (0.7 + 0.9 * h4) * M, up = (0.2 + 0.6 * h5) * M, g = 2.6 * M, a2 = 0.5 * g * age * age;
           const x = p.x + (_wRad.x * v + _wUp.x * up) * age + _wDown.x * a2, y = p.y + (_wRad.y * v + _wUp.y * up) * age + _wDown.y * a2, z = p.z + (_wRad.z * v + _wUp.z * up) * age + _wDown.z * a2;
           const q = age / life; _cMix.copy(_cSparkHot).lerp(_cSparkCool, Math.min(1, q * 1.4));
-          f2PtsAdd(Bp, x, y, z, _cMix, 0.005 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
+          f2PtsAdd(Bp, x, y, z, _cMix, 0.0032 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
         }
         /* embers */
-        for (let j = 0; j < 16; j++) {
+        for (let j = 0; j < 20; j++) {
           const h1 = f2Hash(j * 6.1 + 0.13), h2 = f2Hash(j * 7.3 + 0.29), h3 = f2Hash(j * 8.9 + 0.47), h4 = f2Hash(j * 9.7 + 0.61);
           const b = 0.05 + 0.45 * h1, age = u - b, life = 0.9 + 0.7 * h2; if (age < 0 || age > life) continue;
           const p = f.pts[Math.floor(h3 * N) % N]; _wRad.copy(p).sub(f.mid).normalize();
           const sw = 0.012 * Math.sin(age * 3.3 + h4 * 9) * M, rise = (0.08 + 0.1 * h4) * M * age, out = 0.05 * M * age;
           const x = p.x + _wRad.x * out + _wUp.x * rise + _wAx.x * sw, y = p.y + _wRad.y * out + _wUp.y * rise + _wAx.y * sw, z = p.z + _wRad.z * out + _wUp.z * rise + _wAx.z * sw;
           const q = age / life; _cMix.copy(_cEmber).lerp(_cEmberCool, q);
-          f2PtsAdd(Bp, x, y, z, _cMix, 0.006 + 0.003 * h3, 0.9 * (1 - q * q) * (0.65 + 0.35 * Math.sin(t * 17 + j * 2.3)));
+          f2PtsAdd(Bp, x, y, z, _cMix, 0.0042 + 0.002 * h3, 0.9 * (1 - q * q) * (0.65 + 0.35 * Math.sin(t * 17 + j * 2.3)));
         }
         /* ash */
-        for (let j = 0; j < 24; j++) {
+        for (let j = 0; j < 30; j++) {
           const h1 = f2Hash(j * 3.7 + 0.17), h2 = f2Hash(j * 4.9 + 0.31), h3 = f2Hash(j * 6.3 + 0.53), h4 = f2Hash(j * 7.9 + 0.79);
           const b = 0.15 + 0.5 * h1, age = u - b, life = 1.2 + 1.0 * h2; if (age < 0 || age > life) continue;
           const p = f.pts[Math.floor(h3 * N) % N]; _wRad.copy(p).sub(f.mid).normalize();
           const fall = (0.05 + 0.07 * h4) * M * age, out = 0.03 * M * age, fl = 0.01 * Math.sin(age * 5.1 + h4 * 7) * M;
           const x = p.x + _wRad.x * out + _wDown.x * fall + _wAx.x * fl, y = p.y + _wRad.y * out + _wDown.y * fall + _wAx.y * fl, z = p.z + _wRad.z * out + _wDown.z * fall + _wAx.z * fl;
           const q = age / life; _cMix.copy(_cAsh).lerp(_cAshW, h1);
-          f2PtsAdd(Ap, x, y, z, _cMix, 0.005 + 0.003 * h3, 0.85 * (1 - q * q));
+          f2PtsAdd(Ap, x, y, z, _cMix, 0.0026 + 0.0016 * h3, 0.9 * (1 - q * q));
         }
       }
       const vc = F2.api && F2.api.vmCam; f2PtsEnd(Bp, vc); f2PtsEnd(Ap, vc);
