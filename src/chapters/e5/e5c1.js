@@ -10362,7 +10362,7 @@
         if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb);
           if (notHim && PROPS1.handBowl) PROPS1.handBowl.visible = false; }
         else if (t < T.give) f1HandsHold(api, null, 0);
-        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)));
+        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)), 0.1);   // (floating lower than the walk home holds it: photographed, it stood over his teacher's face)
         cordBottle1(t, T, api);
         f1Track(t, cordKeys1(T));
         /* (the breath of a held shot as he holds the bowl: a slight sway, a smooth function of the clock) */
@@ -10457,7 +10457,7 @@
     function cordPacket1(tau, T, t) {
       const g = things.keepsake; if (!g) return;
       f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
-      scorch1(g, 0.6 * smo(c01((tau - T.snap - 0.1) / 1.8)));
+      scorch1(g, 0.6 * smo(c01((t - T.snap - 0.1) / 1.8)));
       const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= T.c3 - WRAP1.cut;
       if (w) { if (white) f1Drop(w, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6); w.visible = white; }
       g.visible = !white;
@@ -10566,7 +10566,9 @@
       const src = g && g.visible ? g : (w && w.visible ? w : g);
       if (!src) { cordSmokeOff1(); return; }
       src.updateWorldMatrix(true, false); src.getWorldPosition(_smk);
-      const top = _smk.y + 0.034, u0 = tau - (T.snap + 0.05);
+      /* (on the FILM's clock, as its sizzle and scream are (z_tail.js), from the snap: on the story's slowed clock it began a
+         second late and had risen 0.7 s of smoke when the shot cut to Grace, photographed: none to be seen) */
+      const top = _smk.y + 0.034, u0 = t - (T.snap + 0.05);
       /* the smoke: puff i leaves the packet at u0 = i * every, lives `life` s, rising and spreading, its own drift and curl */
       for (let i = 0; i < SMOKE1.n; i++) {
         const sp = smokeSp1[i], age = u0 - i * SMOKE1.every;
@@ -13461,19 +13463,22 @@
        The strand now snaps at 2.4 s and every moment after it comes 6.2 s sooner (the slow with it: c_yfilm.js CORD_SLOW1);
        M4's end, cut 6.2 s later (u51m4cord from 68.5 s), still lands its full stop on the snap) */
     const D = 6.2;
-    const T = { snap: 8.6 - D, cry: 12.0 - D, c1: 15.0 - D, phone: 24.0 - D, z1: 29.0 - D, wrap: 32.0 - D, c2: 33.0 - D };
+    /* (R94: the packet smoking is held a second longer than the wisp was, so the smoke is seen rising before the cut to
+       Grace: every moment from her crying on is 5.2 s sooner than the old film's, the snap 6.2) */
+    const D2 = D - 1.0;
+    const T = { snap: 8.6 - D, cry: 12.0 - D2, c1: 15.0 - D2, phone: 24.0 - D2, z1: 29.0 - D2, wrap: 32.0 - D2, c2: 33.0 - D2 };
     /* (R93: "After pho says its alright its finished, the camera looks at grace for a long period of silence. Have grace say
        something during this period of silence." Her line in the quiet after his, as she cries, before her phone buzzes) */
     T.gr2 = T.c1 + SECS.ph51c1 + 1.2;                           // "It's quiet now. I feel like myself again."
     T.phone = Math.max(T.phone, T.gr2 + SECS.gr51c2 + 1.0);
-    T.c3 = Math.max(37.5 - D, T.c2 + SECS.ph51c2 + 0.35);      // "Don't let her meet him alone. A friend is medicine too."
-    T.m1 = Math.max(41.0 - D, T.c3 + SECS.ph51c3 + 0.3);       // "I won't. Thank you, Grandmaster."
-    T.g1 = Math.max(43.0 - D, T.m1 + SECS.mk51c1 + 0.25);      // "Thank you."
+    T.c3 = Math.max(37.5 - D2, T.c2 + SECS.ph51c2 + 0.35);      // "Don't let her meet him alone. A friend is medicine too."
+    T.m1 = Math.max(41.0 - D2, T.c3 + SECS.ph51c3 + 0.3);       // "I won't. Thank you, Grandmaster."
+    T.g1 = Math.max(43.0 - D2, T.m1 + SECS.mk51c1 + 0.25);      // "Thank you."
     /* (R89, 2 Dec 2026: "The part after pho says it is finished, his arms is contorted trying to pour the water or something,
        remove the animation. The filled jar can just float up in the user's view while pho looks at the player." No pour and
        no cork now: at T.pour the bowl goes down out of his view onto the cloth; the jar, filled, floats up into it while his
        teacher looks at him) */
-    T.pour = Math.max(44.0 - D, T.g1 + SECS.gr51c1 + 0.3);     // the bowl set down out of his view
+    T.pour = Math.max(44.0 - D2, T.g1 + SECS.gr51c1 + 0.3);     // the bowl set down out of his view
     T.give = T.pour + 1.4;                                      // the filled jar floats up into his view
     T.c4 = T.give + 0.4;                                        // "For your altar."
     T.take = T.give + 1.3;                                      // the jar held before him
