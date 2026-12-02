@@ -436,7 +436,9 @@
       g.setDrawRange(0, 0); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4); owned.push(g);
       const vision = !!o.vision, dark = !!o.dark;
       const shade = dark ? ' float f = pow(1.0 - d, 0.8); vec3 c = vC;'
-                         : ' float f = pow(1.0 - d, 1.6); vec3 c = vC + vec3(pow(1.0 - d, 6.0) * ' + (o.core != null ? o.core : 0.6).toFixed(2) + ');';
+                         : ' float f = pow(1.0 - d, ' + (vision ? '0.7' : '1.6') + '); vec3 c = vC + vec3(pow(1.0 - d, 6.0) * ' + (o.core != null ? o.core : 0.6).toFixed(2) + ');';
+      /* (r110c's phone picture at A 75.3 s: in his sight a light's soft edge is laid on by its own strength, so only its core
+         showed, a quarter of its size: there its edge falls off more slowly) */
       const out = vision ? ' float a = clamp(vA * f, 0.0, 1.0); gl_FragColor = vec4(c * a, a); }'
                 : dark ? ' gl_FragColor = vec4(c, clamp(vA * f, 0.0, 1.0)); }'
                 : ' gl_FragColor = vec4(c * vA * f, 1.0); }';
