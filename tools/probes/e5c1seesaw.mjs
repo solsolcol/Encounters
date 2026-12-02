@@ -27,10 +27,21 @@ await frames(10);
 await p.screenshot({ timeout: 240000, path: `${OUT}/1-brief.png` }); console.log('PIC brief', JSON.stringify(await ev()));
 const tap = async (x, y) => { const c = await p.context().newCDPSession(p);
   await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await c.detach(); };
+/* (R90: the chant's caption at its tallest, two lines of Pali over two of their meaning, up from before START, so the
+   seesaw is measured against it while the round is live: measured after a wait instead, the first round had already been
+   lost on the ground and the seesaw stood down) */
+await p.evaluate(() => window.__enc.kit.captions([{ at: 0, end: 600, text: 'Yaṅ kiñci vittaṁ idha vā huraṁ vā, saggesu vā yaṁ ratanaṁ paṇītaṁ', sub: 'Whatever treasure there is here or beyond, whatever precious jewel in the heavens' }]));
 const btn = await p.evaluate(() => { const r = document.getElementById('evBtn').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
 await tap(btn[0], btn[1]);
 await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !!(d && d.started && !d.briefing && d.t > 1.8); }, null, { timeout: 300000, polling: 200 });
 await p.screenshot({ timeout: 240000, path: `${OUT}/2-tipped.png` }); console.log('PIC tipped', JSON.stringify(await ev()));
+/* (R90: the seesaw against the caption, each box measured in CSS pixels at the moment of the picture above: the seesaw's
+   every part must end above the caption's top) */
+{ const R = await p.evaluate(() => { const box = (el) => { const r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
+    const cap = document.getElementById('caption'), ss = document.getElementById('evSeesaw'); let low = -Infinity;
+    if (ss) for (const el of ss.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && !el.classList.contains('ssgl') && !el.classList.contains('ssgr')) low = Math.max(low, r.bottom); }
+    return { caption: cap ? box(cap) : null, captionOn: cap ? cap.classList.contains('on') : null, seesawLowest: Number.isFinite(low) ? Math.round(low) : null }; });
+  console.log('R90', JSON.stringify(R), R.caption && R.captionOn && R.seesawLowest != null ? (R.seesawLowest < R.caption[1] ? 'CLEAR by ' + (R.caption[1] - R.seesawLowest) + ' px' : 'OVERLAP') : 'NOT MEASURED (no caption or no seesaw drawn)'); }
 /* the high side tapped each frame for HOLD seconds of the event's clock (a finger's real touches through CDP) */
 const t0 = (await ev()).t; let n = 0;
 for (;;) { const d = await ev(); if (!d || d.t > t0 + HOLD) break;
