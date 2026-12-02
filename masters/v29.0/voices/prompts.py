@@ -19,15 +19,17 @@ CHANT_TAG = 'chanting slowly, deep and solemn'   # v25.5's, the tag v4 chanted w
 TAG = {
  # the opening
  'zv51o1': 'serious', 'zv51o2': 'reflective', 'mk51o1': 'nervous', 'ph51o1': 'calm', 'mk51o2': 'gentle', 'gr51o1': 'tired',
- 'ph51o2': 'warm', 'zv51o3': 'uneasy',
+ 'zv51o3': 'uneasy',   # (ph51o2 retired, aca616e)
  # her room
  'zv51r1': 'uneasy', 'ph51r1': 'calm', 'zv51r2': 'uneasy', 'ph51r2': 'calm', 'zv51r3': 'concerned', 'ph51r3': 'gentle',
  'zv51r4': 'curious', 'ph51r4': 'calm', 'zv51r5': 'gentle', 'gr51r1': 'defensive', 'mk51r1': 'worried', 'zv51r6': 'shaken',
- 'gr51r2': 'restless', 'gr51r3': 'anxious', 'mk51r2': 'pleading', 'ph51r5': 'gentle',
+ 'gr51r2': 'restless', 'gr51r3': 'anxious', 'mk51r2': 'pleading', 'ph51r5': 'gentle', 'ph51r6': 'calm',
  # the keepsake, the breaking, the cord
  'ph51k1': 'gentle', 'ph51k2': 'serious', 'ph51s1': 'calm',
+ 'zv51s1': 'tense', 'zv51s2': 'strained', 'zv51s3': 'strained', 'zv51s4': 'tense',   # (R95: his own lines in the seesaw, as build 20 voiced them)
  'ph51c1': 'gentle', 'zv51c1': 'relieved', 'ph51c2': 'warm', 'ph51c3': 'serious', 'mk51c1': 'grateful', 'gr51c1': 'grateful',
  'ph51c4': 'warm', 'ph51c5': 'warm', 'zv51c2': 'modest',
+ 'gr51c2': 'relieved',   # (R93: voiced in Grace's pass 2 only, prompts2.py, as all her lines since build 18)
  # home and the night
  'zv51h1': 'reflective', 'zv51n1': 'pained', 'zv51n2': 'pained', 'zv51n3': 'afraid', 'zv51n4': 'afraid',
  # the barrier (through the phone)

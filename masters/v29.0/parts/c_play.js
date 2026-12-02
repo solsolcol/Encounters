@@ -818,7 +818,7 @@
     const room5 = { t0: 0, ups: 0, phoneAt: 0 };
     const grace5 = { up: false, reflK: 0, reflWant: 0 };
     function roomBegin(found) {
-      play.found = new Set(found); lookAt0(LOOK_OF.room); seatHim(STATION.room.at, KNEEL);
+      play.found = new Set(found); play.glassSaid = false; lookAt0(LOOK_OF.room); seatHim(STATION.room.at, KNEEL);
       fx.waterK = play.found.has('w') ? 1 : 0; fx.pourT = 0;      // (a Continue lands with the water where it was, never rising)
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       warm('room');
@@ -837,8 +837,20 @@
       play.busy = true; if (kit) kit.waypoint(null);
       if (before) before();
       for (const n of lines) { if (n === '|') queueGap(1.4); else say(n); }
-      andThen(() => { play.busy = false; got(c); if (roomDone()) roomEnd(); else objectiveFor({ complete: false }); });
+      andThen(() => { play.busy = false; got(c); if (roomDone()) roomEnd(); else if (glassLast()) glassCall(); else objectiveFor({ complete: false }); });
       return true;
+    }
+    /* (R87, 2 Dec 2026: "If the only objective left is the window reflection objective, make the objective label update and
+       change to 'Look at the window reflection'. Also have pho say something to look at the window."; his line picked at
+       Chad's word, R100: "Look at the window. The glass shows what the eye passes over.") Once a sitting, as the window's
+       reflection becomes the one look left: his teacher turns his eyes to the glass and says it, and the order (its own
+       words, objGlass) comes after his words (v21.21) */
+    const glassLast = () => phase === 'room' && looksFound() === 3 && !play.found.has('g') && !play.glassSaid;
+    function glassCall() {
+      play.glassSaid = true; play.busy = true;
+      if (cast.pho) gaze(cast.pho, [SPOT.glass.x, SPOT.glass.y, SPOT.glass.z], { secs: 0.8, reach: 0.7 });
+      say('ph51r6');
+      andThen(() => { play.busy = false; if (cast.pho) gazeRest(cast.pho); objectiveFor({ complete: false }); });
     }
     /* THE FIRST TWO ORDERS: his hands at the jug and at the lighter (a reach of the hands' library), the water rising in the
        bowl, the candle catching (WORLD.candleLit) */
@@ -860,14 +872,18 @@
         queueGap(LITFLY.home + 0.2);
       });
     }
-    /* HER PHONE lights up every 20 s (the plan's 8.1), buzzing; she leans toward the door (her look goes over her shoulder) */
+    /* HER PHONE lights up every 20 s (the plan's 8.1), buzzing; she looks down at it (R101; the lab's dbg.lookPhone is this) */
+    const lookPhone5 = () => gaze(cast.grace, [SPOT.herPhone.x, SPOT.herPhone.y, SPOT.herPhone.z], { secs: 0.6, reach: 0.85 });
     function phoneTick(wdt) {
       fx.phoneLit = Math.max(0, fx.phoneLit - wdt / 2.6);
       if (fx.phoneGlow) { const k = smo(c01(fx.phoneLit * 1.6)); fx.phoneGlow.material.opacity = 0.85 * k; if (fx.phoneSpill) fx.phoneSpill.material.opacity = 0.35 * k; }
       if (phase !== 'room' || dayClock.t < room5.phoneAt) return;
       room5.phoneAt = dayClock.t + 20;
       fx.phoneLit = 1; sfx5('u51buzz', 0.45, panTo(SPOT.herPhone.x, SPOT.herPhone.z));
-      if (cast.grace && !grace5.up) { gaze(cast.grace, [HER.door.x, 1.0, HER.door.z], { secs: 0.8, reach: 0.8 }); const run = play.run; after(3.2, () => { if (live(run) && !grace5.up) gazeRest(cast.grace); }); }
+      /* (R101, 2 Dec 2026: "Whenever the phone vibrates, grace look like shes looking up at the ceiling, why dont u make her look
+         down at her phone instead.": her eyes went to the door behind her shoulder at a metre up, and her neck's reach turned
+         that into a look over her shoulder and up. Now she looks down at the phone on the seat beside her as it buzzes) */
+      if (cast.grace && !grace5.up) { lookPhone5(); const run = play.run; after(3.2, () => { if (live(run) && !grace5.up) gazeRest(cast.grace); }); }
       pullFor(3);
     }
     /* M3, the pull: heard wherever the pull is shown (her phone, her standing, the red line), a few seconds at a time */

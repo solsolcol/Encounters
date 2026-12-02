@@ -252,6 +252,15 @@
       "prompt": "[gentle] Sit. A little longer."
     },
     {
+      "key": "ph51r6",
+      "who": "ph",
+      "at": "room",
+      "where": "play, the room: once, when the window's reflection is the one look left (R87; his line picked at Chad's word, R100), his eyes on the glass; its order after his words",
+      "text": "Look at the window. The glass shows what the eye passes over.",
+      "secs": 4.37,
+      "prompt": "[calm] Look at the window. The glass shows what the eye passes over."
+    },
+    {
       "key": "ph51k1",
       "who": "ph",
       "at": "keepsake",

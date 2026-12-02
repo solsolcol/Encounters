@@ -338,5 +338,9 @@
  "gr51c2": {
   "take": "d",
   "heard": "It's quiet now. I feel like myself again."
+ },
+ "ph51r6": {
+  "take": "b",
+  "heard": "Look at the window. The glass shows what the eye passes over."
  }
 }

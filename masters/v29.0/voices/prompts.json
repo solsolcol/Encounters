@@ -186,6 +186,14 @@
   "prompt": "[gentle] Sit. A little longer."
  },
  {
+  "key": "ph51r6",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[calm] Look at the window. The glass shows what the eye passes over."
+ },
+ {
   "key": "ph51k1",
   "speaker": "ph",
   "voice_id": "xYmBpJREC3WfqEFpbPvO",
@@ -218,6 +226,38 @@
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[calm] Slowly. Again."
+ },
+ {
+  "key": "zv51s1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[tense] The holy water bowl, it's shaking..."
+ },
+ {
+  "key": "zv51s2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[strained] Why is it so hard to balance it?"
+ },
+ {
+  "key": "zv51s3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[strained] It's pushing back against me."
+ },
+ {
+  "key": "zv51s4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[tense] Steady. Keep it still."
  },
  {
   "key": "ph51c1",
@@ -258,6 +298,14 @@
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[grateful] I won't. Thank you, Grandmaster."
+ },
+ {
+  "key": "gr51c2",
+  "speaker": "gr",
+  "voice_id": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[relieved] It's quiet now. I feel like myself again."
  },
  {
   "key": "gr51c1",
@@ -662,37 +710,5 @@
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[regretful] I went looking. It found me first."
- },
- {
-  "key": "zv51s1",
-  "speaker": "zv",
-  "voice_id": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "takes": 3,
-  "prompt": "[tense] The holy water bowl, it's shaking..."
- },
- {
-  "key": "zv51s2",
-  "speaker": "zv",
-  "voice_id": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "takes": 3,
-  "prompt": "[strained] Why is it so hard to balance it?"
- },
- {
-  "key": "zv51s3",
-  "speaker": "zv",
-  "voice_id": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "takes": 3,
-  "prompt": "[strained] It's pushing back against me."
- },
- {
-  "key": "zv51s4",
-  "speaker": "zv",
-  "voice_id": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "takes": 3,
-  "prompt": "[tense] Steady. Keep it still."
  }
 ]

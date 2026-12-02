@@ -2763,6 +2763,8 @@
       text: "[pleading] Grace, please.", secs: 1.53 },
     { id: "ph51r5", who: "pho", ch: "e5c1", where: "play, the room: each time Grace stands up, after Marcus",
       text: "[gentle] Sit. A little longer.", secs: 2.24 },
+    { id: "ph51r6", who: "pho", ch: "e5c1", where: "play, the room: once, when the window's reflection is the one look left (R87; his line picked at Chad's word, R100), his eyes on the glass; its order after his words",
+      text: "[calm] Look at the window. The glass shows what the eye passes over.", secs: 4.37 },
     { id: "ph51k1", who: "pho", ch: "e5c1", where: "film, the keepsake: his open hand held out to Grace (0.8 s)",
       text: "[gentle] May I hold it? Only for a while.", secs: 2.81 },
     { id: "ph51k2", who: "pho", ch: "e5c1", where: "film, the keepsake: to his student, the bowl lifted (23.0 s)",
