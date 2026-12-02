@@ -1915,8 +1915,12 @@
     /* (2 Dec 2026, photographed on build 20: the film opens Spirit Vision as the strand snaps, and the vision draws the world
        as a black-and-white NEGATIVE: pale smoke over the white cloth came out a shade off the cloth's own dark and could not
        be seen in a single frame. DARK smoke now, larger and denser, for longer: over the white cloth it is dark in the room's
-       own colour, and in the vision's negative it is light over the cloth's dark: seen either way) */
-    const SMOKE1 = { n: 40, every: 0.1, life: 2.6, rise: 0.5, r0: 0.06, r1: 0.32, alpha: 0.75, flecks: 16, fleckFor: 1.5, fleckLife: 0.18 };
+       own colour, and in the vision's negative it is light over the cloth's dark: seen either way. READ IN THE PAGE after
+       (tools/probes/smokeread.mjs): every puff was drawn, at its opacity, but the lens looks steeply down on the packet and
+       a puff 17 cm over it already stood at the picture's top, 23 cm over it above the picture: the column rose out of the
+       frame. The lens now tilts up from the packet as it smokes (cordKeys1, SMOKEAT1), and the smoke climbs 0.32 m, spreading
+       wider as it goes) */
+    const SMOKE1 = { n: 40, every: 0.1, life: 2.6, rise: 0.32, r0: 0.06, r1: 0.32, alpha: 0.75, flecks: 16, fleckFor: 1.5, fleckLife: 0.18, drift: 0.16 };
     const smokeH1 = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
     const smokeMat1 = [], smokeSp1 = [], fleckSp1 = [];
     for (let i = 0; i < SMOKE1.n; i++) {
@@ -1945,7 +1949,7 @@
         const u = age / SMOKE1.life, ax = smokeH1(i, 1) - 0.5, az = smokeH1(i, 2) - 0.5, ph = smokeH1(i, 3) * 6.283;
         const y = top + SMOKE1.rise * Math.pow(u, 0.75);
         const curl = 0.035 * u * Math.sin(ph + age * 3.1);
-        sp.position.set(_smk.x + ax * 0.04 + (ax * 0.12 + curl) * u, y, _smk.z + az * 0.03 + (az * 0.1 - curl * 0.6) * u);
+        sp.position.set(_smk.x + ax * 0.04 + (ax * SMOKE1.drift + curl) * u, y, _smk.z + az * 0.03 + (az * SMOKE1.drift * 0.8 - curl * 0.6) * u);
         sp.scale.setScalar(SMOKE1.r0 + (SMOKE1.r1 - SMOKE1.r0) * Math.pow(u, 0.7) * (0.8 + 0.4 * smokeH1(i, 4)));
         /* (thick at first, thinning: the first puffs the densest, each fading in quickly and out slowly) */
         const strength = 1 - 0.65 * i / SMOKE1.n;
@@ -2049,6 +2053,9 @@
     /* (the packet wrapped in white cloth and bound: there is no model of it wrapped yet, so the insert shows his teacher's
        hands binding it with the white thread from the spool, the packet as it is: FILMS.md lists the model needed) */
     function knotWhite1() {}
+    /* (R94: how far over the packet his eyes rest while it smokes, metres: the packet in the picture's lower half, the column
+       above it, on a phone's and a desk's lens) */
+    const SMOKEAT1 = 0.13;
     function cordKeys1(T) {
       const eye = [HER.him.x, KNEEL_EYE, HER.him.z];
       const pk = [ON_CLOTH.plate.x, CLOTH_Y + 0.03, ON_CLOTH.plate.z];
@@ -2064,8 +2071,11 @@
            aside and 4 cm under it) */
         { t: 0, name: 'cord', eye: UNTIE1, at: [lp(pk[0], UNTIE1[0] - 0.24, 0.35), pk[1] + 0.02, lp(pk[2], UNTIE1[2] - 0.16, 0.35)], fp: 38, fd: 32 },
         { t: T.snap - 0.2, name: 'cord', eye: UNTIE1, at: [lp(pk[0], UNTIE1[0] - 0.24, 0.33), pk[1] + 0.02, lp(pk[2], UNTIE1[2] - 0.16, 0.33)], fp: 38, fd: 32 },
-        /* (the lens narrows across the slow: a smooth function of the film's clock) */
-        { t: T.cry - 0.05, name: 'cord', eye: UNTIE1, at: [lp(pk[0], UNTIE1[0] - 0.24, 0.33), pk[1] + 0.02, lp(pk[2], UNTIE1[2] - 0.16, 0.33)], fp: 32, fd: 27 },
+        /* (R94: his eyes lift from the packet as it smokes, to the column rising off it: the packet low in the picture, the
+           smoke through its middle, SMOKEAT1 over it; the lens narrows a little across the slow, a smooth function of the
+           film's clock) */
+        { t: T.snap + 0.7, name: 'cord', eye: UNTIE1, at: [pk[0], pk[1] + SMOKEAT1, pk[2]], fp: 38, fd: 32 },
+        { t: T.cry - 0.05, name: 'cord', eye: UNTIE1, at: [pk[0], pk[1] + SMOKEAT1, pk[2]], fp: 36, fd: 30 },
         /* his eyes across the table: Grace and Marcus kneeling beside her */
         { t: T.cry, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.05, g[1] - 0.5, g[2] + 0.3]; }, fp: 46, fd: 40, cut: true,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
