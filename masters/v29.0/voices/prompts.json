@@ -348,6 +348,14 @@
   "prompt": "[reflective] Everyone thought that was the end of it."
  },
  {
+  "key": "zv51n0",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[pained] Nnnngh... hhhh."
+ },
+ {
   "key": "zv51n1",
   "speaker": "zv",
   "voice_id": "bP8FJDHmWVEgXJDitdQd",

@@ -31,7 +31,7 @@ TAG = {
  'ph51c4': 'warm', 'ph51c5': 'warm', 'zv51c2': 'modest',
  'gr51c2': 'relieved',   # (R93: voiced in Grace's pass 2 only, prompts2.py, as all her lines since build 18)
  # home and the night
- 'zv51h1': 'reflective', 'zv51n1': 'pained', 'zv51n2': 'pained', 'zv51n3': 'afraid', 'zv51n4': 'afraid',
+ 'zv51h1': 'reflective', 'zv51n0': 'pained', 'zv51n1': 'pained', 'zv51n2': 'pained', 'zv51n3': 'afraid', 'zv51n4': 'afraid',
  # the barrier (through the phone)
  'ph51x1': 'serious', 'ph51x2': 'firm', 'ph51x3': 'firm', 'ph51x4': 'calm', 'ph51x5': 'relieved', 'zv51x1': 'exhausted',
  'ph51x6': 'calm',
