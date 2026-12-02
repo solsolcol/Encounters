@@ -1108,7 +1108,9 @@
           const q = new THREE.Mesh(gB, mB); q.position.set(x, B.y, zc); hisG.add(q);
           const d = new THREE.Mesh(gD, mD); d.position.set(x, B.y - B.h - 0.0015, zc); hisG.add(d);
         } }
-      place('corrShoes', 'w5shoecab', HX - 5.95, 0, CORR.z0 + 0.185, 0, { parent: hisG, s: 0.35 / 0.53, solid: [0.62, 0.38, 0.75] });
+      /* (its own paint is a red lacquer, rosewooded in episode 4 chapter 5; photographed here, it stood out of his corridor as
+         a red chest: a dark wood, as the neighbours' doors are tinted) */
+      place('corrShoes', 'w5shoecab', HX - 5.95, 0, CORR.z0 + 0.185, 0, { parent: hisG, s: 0.35 / 0.53, solid: [0.62, 0.38, 0.75], done: tint(0x7a6656, 0.7) });
       place('corrSlippers', 'w5slippers', HX + 1.55, 0, CORR.z0 + 0.42, 12 * Math.PI / 180, { parent: hisG });
       stand('w5frontdoor', HX - 6.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
       stand('w5frontdoor', HX + 1.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
