@@ -4660,7 +4660,82 @@
       /* DAWN's sun through his glass: long warm patches across his floor (their mullions' gaps between) */
       things.sunPatches = [];
       for (let x = LIV.x0 + 0.1; x < LIV.x1 - 0.5; x += 1.25) things.sunPatches.push(pool(x + 0.62, 0.005, 1.0, 1.05, 3.0, 0xffc070, 0.5, { map: rectTex, parent: hisG, look: 'dawn', rz: 0.32 }));
+      /* R110 (2 Dec 2026, Chad's idea 1, "the city's cold glow ... at 3 AM"): THE CITY'S LIGHT THROUGH HIS GLASS AT NIGHT, cold
+         and soft, laid on his floor in the glass's panes (their mullions' gaps between) and washed up his ceiling by the glass;
+         shown in his night looks (HOME, NIGHT: the look 'cityglow') */
+      for (let x = LIV.x0 + 0.1; x < LIV.x1 - 0.5; x += 1.25) pool(x + 0.62, 0.0047, LIV.z1 - 1.05, 1.05, 2.1, 0x8faad8, 0.12, { map: rectTex, parent: hisG, look: 'cityglow' });
+      pool((LIV.x0 + LIV.x1) / 2, FLAT.ceil - 0.012, LIV.z1 - 0.9, LIV.x1 - LIV.x0 - 0.4, 1.8, 0x8faad8, 0.07, { rx: Math.PI / 2, parent: hisG, look: 'cityglow' });
     }
+    /* R110 (his idea 1, "sunbeams with dust in the air at dawn"): THE MORNING SUN'S BEAMS through his glass, a soft shaft of
+       light from each pane down onto its patch of sun on his floor (the key light's own way in: DAWN's key from +x, +y, +z),
+       each a long card of light turned about its own length to face the lens every frame, brightest at the glass and fading
+       as it reaches the floor; the look 'dawn's. The dust in them is the films' (c_yfilm2.js F2DUST), lit where it is in a beam */
+    const SUNBEAMS = { list: [], dir: new THREE.Vector3(-1.6, -1.0, -3.0).normalize() };
+    {
+      const [c, x] = wCanvas(64, 256);
+      const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.08, 'rgba(255,255,255,0.9)'); g.addColorStop(0.55, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 256);
+      const im = x.getImageData(0, 0, 64, 256); for (let i = 0; i < 64; i++) { const w = Math.pow(Math.sin(Math.PI * (i + 0.5) / 64), 1.6); for (let j = 0; j < 256; j++) im.data[(j * 64 + i) * 4 + 3] *= w; }
+      x.putImageData(im, 0, 0);
+      const beamTex = tex(done(THREE, c, false));
+      for (let px = LIV.x0 + 0.1; px < LIV.x1 - 0.5; px += 1.25) {
+        /* (from the pane's top half, at the glass, down the sun's way until it meets the floor: its patch's middle) */
+        const top = new THREE.Vector3(px + 0.62 + 0.55, 2.1, LIV.z1 - 0.02), len = (top.y - 0.02) / -SUNBEAMS.dir.y;
+        const bottom = top.clone().addScaledVector(SUNBEAMS.dir, len), mid = top.clone().add(bottom).multiplyScalar(0.5);
+        const m = new THREE.MeshBasicMaterial({ map: beamTex, color: 0xffd9a0, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+        if (ONEPASS) m.forceSinglePass = true; mats.push(m);
+        const q = new THREE.Mesh(new THREE.PlaneGeometry(0.9, len), m); owned.push(q.geometry); q.name = 'a beam of the morning sun (R110)'; q.renderOrder = 2; q.frustumCulled = false;
+        q.position.copy(mid); hisG.add(q);
+        pools.push({ q, m, o0: 0.1, look: 'dawn' });
+        SUNBEAMS.list.push({ q, mid, top, bottom, len });
+      }
+    }
+    const _sbA = new THREE.Vector3(), _sbT = new THREE.Vector3(), _sbN = new THREE.Vector3(), _sbM = new THREE.Matrix4();
+    /* each beam turned about its own length to face the lens (its long side along the sun's way) */
+    function sunBeamsFace(camW) {
+      for (const B of SUNBEAMS.list) { if (!B.q.visible) continue;
+        _sbA.copy(SUNBEAMS.dir).negate();                                            // (the card's +y: up the beam, toward the glass)
+        _sbT.subVectors(camW, B.mid); _sbT.addScaledVector(_sbA, -_sbT.dot(_sbA)); if (_sbT.lengthSq() < 1e-8) continue; _sbT.normalize();   // (its face toward the lens, square to its length)
+        _sbN.crossVectors(_sbA, _sbT).normalize();                                   // (its +x)
+        _sbM.makeBasis(_sbN, _sbA, _sbT); B.q.quaternion.setFromRotationMatrix(_sbM); }
+    }
+    /* R110 (his idea 1, "warmer lamp and candle glow on faces at Grace's"): THE LIGHT OF HER LAMP AND HIS TEACHER'S CANDLE ON
+       THEIR SKIN, painted into the people's own shading (no lamp added: v9.4; a light costs the phone a shadow pass and builds
+       shaders on screen, v15.1). Each of their materials is given two warm lights of its own: the lamp on her bookshelf,
+       steady, and the lit candle on the cloth, flickering; each falling off with distance and lighting the side turned to it,
+       with a little wrap round as a flame's light has. Their strengths follow the look (her lamp in the blue and lamp looks, the
+       candle while it is lit) and are nothing on his side of the city. Grandmaster Pho is not given it: his look is unlit but
+       for his robe (v24.52, Chad's own) */
+    const SKINLIGHT = { lamp: new THREE.Vector3(HER.shelf.x - 0.18, 1.72, HER.shelf.z - 0.02), cand: new THREE.Vector3(ON_CLOTH.candle1.x, ON_CLOTH.candle1.y + 0.26, ON_CLOTH.candle1.z),
+      cand2: new THREE.Vector3(ON_CLOTH.candle2.x, ON_CLOTH.candle2.y + 0.26, ON_CLOTH.candle2.z),
+      U: { uW5Lamp: { value: new THREE.Vector3() }, uW5Cand: { value: new THREE.Vector3() }, uW5LampC: { value: new THREE.Color(0xffb070) }, uW5CandC: { value: new THREE.Color(0xff9440) },
+           uW5LampK: { value: 0 }, uW5CandK: { value: 0 } },
+      mats: new Set(), roots: [], swept: 0 };
+    SKINLIGHT.U.uW5Lamp.value.copy(SKINLIGHT.lamp); SKINLIGHT.U.uW5Cand.value.copy(SKINLIGHT.cand);
+    function skinLight(obj) {
+      if (!obj) return;
+      obj.traverse(o => { if (!o.isMesh) return; for (const mm of [].concat(o.material)) {
+        if (!mm || SKINLIGHT.mats.has(mm) || !(mm.isMeshStandardMaterial || mm.isMeshLambertMaterial || mm.isMeshPhongMaterial)) continue;
+        SKINLIGHT.mats.add(mm);
+        const prev = mm.onBeforeCompile, prevKey = mm.customProgramCacheKey;
+        mm.onBeforeCompile = function (sh, r) {
+          if (prev) prev.call(this, sh, r);
+          Object.assign(sh.uniforms, SKINLIGHT.U);
+          sh.vertexShader = 'varying vec3 vW5P;\nvarying vec3 vW5N;\n' + sh.vertexShader
+            .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n  vW5N = normalize(mat3(modelMatrix) * objectNormal);')
+            .replace('#include <skinning_vertex>', '#include <skinning_vertex>\n  vW5P = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+          sh.fragmentShader = 'varying vec3 vW5P;\nvarying vec3 vW5N;\nuniform vec3 uW5Lamp, uW5Cand, uW5LampC, uW5CandC;\nuniform float uW5LampK, uW5CandK;\n' + sh.fragmentShader
+            .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n'
+              + '  { vec3 n5 = normalize(vW5N); vec3 l1 = uW5Lamp - vW5P; float d1 = length(l1); l1 /= max(d1, 1e-4); vec3 l2 = uW5Cand - vW5P; float d2 = length(l2); l2 /= max(d2, 1e-4);\n'
+              + '    float w1 = clamp(dot(n5, l1) * 0.8 + 0.2, 0.0, 1.0) / (1.0 + d1 * d1 / 4.0); float w2 = clamp(dot(n5, l2) * 0.75 + 0.25, 0.0, 1.0) / (1.0 + d2 * d2 / 1.2);\n'
+              + '    reflectedLight.directDiffuse += diffuseColor.rgb * (uW5LampC * (w1 * uW5LampK) + uW5CandC * (w2 * uW5CandK)); }');
+        };
+        mm.customProgramCacheKey = function () { return (prevKey ? prevKey.call(this) : '') + '|e5c1skin'; };
+        mm.needsUpdate = true;
+      } });
+    }
+    /* a person's root kept lit as it gains its other bodies (the near and far skins land later): swept four times a second */
+    function skinLightOn(root) { if (!root) return; if (!SKINLIGHT.roots.includes(root)) SKINLIGHT.roots.push(root); skinLight(root); }
     /* CONTACT SHADOWS, painted (CLAUDE.md v9.3: on a phone nothing casts shadows, so where a thing meets what it stands on a
        soft dark is laid under it): every piece of furniture on its floor and every small thing on its surface */
     {
@@ -4677,11 +4752,11 @@
        it; the world's own tick follows the sky on its own when the scene's background is a preset's (the play and the
        films ask kit.daylight; nothing else is needed) */
     const LOOKS_ON = {
-      BLUE:  { lamp: 1, candle1: 0, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1 },
-      LAMP:  { lamp: 1, candle1: 1, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1 },
-      HOME:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1 },
-      NIGHT: { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1 },
-      DAWN:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 0, corr: 1, bath: 0, dawn: 1, city: 0, night: 0 }
+      BLUE:  { lamp: 1, candle1: 0, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 0 },
+      LAMP:  { lamp: 1, candle1: 1, candle2: 0, tube: 1, street: 1, altar: 0, corr: 0, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 0 },
+      HOME:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 1 },
+      NIGHT: { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 1, corr: 1, bath: 0, dawn: 0, city: 1, night: 1, cityglow: 1 },
+      DAWN:  { lamp: 0, candle1: 0, candle2: 0, tube: 0, street: 0, altar: 0, corr: 1, bath: 0, dawn: 1, city: 0, night: 0, cityglow: 0 }
     };
     let lookNameW = 'LAMP';
     const lookOver = {};                                                // a film's or the play's own setting of one light: { candle: 0 }
@@ -4760,6 +4835,14 @@
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       /* (the opening's sky: in the blue look, outside her flat and off his side of the city, round the lens: R58) */
       if (SUNSKY.g) { const on = lookNameW === 'BLUE' && !inside && !his; SUNSKY.g.visible = on; if (on) SUNSKY.g.position.copy(_camW); }
+      /* (R110: the lamp's and the candle's light on their skin, by the look and the candle; the morning's beams to the lens) */
+      { const L = LOOKS_ON[lookNameW] || {}, lampK = lookOver.lamp != null ? lookOver.lamp : (L.lamp || 0), candK = lookOver.candle1 != null ? lookOver.candle1 : (L.candle1 || 0);
+        const cand2 = lookOver.candle2 != null ? lookOver.candle2 : (L.candle2 || 0);      // (the second, lit by his own hand: the light grows as it catches)
+        const fl = 0.86 + 0.08 * Math.sin(now * 9.1) + 0.06 * Math.sin(now * 23.7 + 1.3);
+        SKINLIGHT.U.uW5Cand.value.copy(SKINLIGHT.cand); if (cand2 > 0.01) SKINLIGHT.U.uW5Cand.value.lerp(SKINLIGHT.cand2, 0.5 * cand2 / Math.max(0.01, candK + cand2));
+        SKINLIGHT.U.uW5LampK.value = his ? 0 : 0.5 * lampK; SKINLIGHT.U.uW5CandK.value = his ? 0 : 0.9 * (candK + 0.8 * cand2) * fl;
+        if (now - SKINLIGHT.swept > 0.25) { SKINLIGHT.swept = now; for (const r of SKINLIGHT.roots) skinLight(r); } }
+      if (his && lookNameW === 'DAWN') sunBeamsFace(_camW);
     }
     const prevBR = scene.onBeforeRender;
     scene.onBeforeRender = function (r, s, cam, rt) {
@@ -4863,7 +4946,9 @@
       glass.add(w); glass.userData.water = true;
     }
     const WORLD = { things, reflect, look: worldLook, light: worldLight, cloth, herDoor, streetDoor, hisDoor, bedDoor, balconyDoor, shutter,
-                    stairTube, bathLight, candleLit, ovenClock, cityWindows, insideHer, state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), refl: reflect.state(), waiting: [...waiting] }) };
+                    stairTube, bathLight, candleLit, ovenClock, cityWindows, insideHer, state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), refl: reflect.state(), waiting: [...waiting] }),
+                    /* (R110: the warm skin light given to a person, and where the morning's beams stand, for the dust in them) */
+                    skinLightOn, sunBeams: SUNBEAMS, skinLightU: SKINLIGHT.U };
     ROOMTHINGS.api = WORLD; FLATTHINGS.api = WORLD;
 
     /* ====================================================== THE DRAWN SURFACES' HELPERS (chapter 3's own, as chapters 4
@@ -6869,6 +6954,7 @@
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
       whenReady(cast.grace, () => graceDouble());              // (her body's own copy, made once she is: riseFwd, her standing reflection)
       whenReady(cast.grace, () => liftInit5(cast.grace, GRACE_LIFT));   // (R104: her hands lifted by her elbows while she sits)
+      whenReady(cast.grace, (P) => WORLD.skinLightOn(P.group));   // (R110: her lamp's and the candle's light on her skin)
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       /* (R43, 1 Dec 2026: "Did you apply some finger manipulation again?" YES, found that day: the hands' pass copied in from
          chapter 5 (handsTrue: each finger's two outer joints forced onto one hinge read off the knuckles' line at rest and
@@ -6947,6 +7033,7 @@
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       cast.marcus.ht = null; }   // (R43: no hands' pass on him: Grace's note above)
     whenReady(cast.marcus, (P) => feetOut(P, MARCUS_FEET));
+    whenReady(cast.marcus, (P) => WORLD.skinLightOn(P.group));   // (R110: her lamp's and the candle's light on his skin)
     /* (his hands clasped loosely in his lap, as a man waiting does (pexels 5699431), laid as Grace's (claspHands): his
        rig's bind holds the palms FORWARD (measured from its file: palms facing +z, arms at its sides), so a palm laid flat
        down needs the forearm turned about 180 degrees, more than a forearm with no twist bone can carry; on its edge, about
@@ -8564,6 +8651,9 @@
         prompt: W.evStillTitle,
         secs: SURGE[i], band: BRK.band, push0: BRK.push0[i], push1: BRK.push1[i], tap: BRK.tap, wrong: BRK.wrong,
         flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], flipTo0: BRK.to0[i], flipTo1: BRK.to1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
+        /* (R110, his idea 6: each good tap answered by the brass bowl's own soft ring, a little higher as it comes level, and a
+           burst of gold light at the tapped end: the engine's seesaw `good`) */
+        good: { sound: 'u51brass', vol: 0.22 },
         onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 });
           if (i === 2) after(1.6, () => { if (live(run)) tense('zv51s3'); }); },   // (R95) "It's pushing back against me."
         onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a);
@@ -8871,6 +8961,10 @@
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; madeTex.push(tx);
       const sm = new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }); mats.push(sm);
       const g = new THREE.Group(), body = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.136), sm); g.add(body);
+      /* (R110, Chad's idea 1, "his phone's light on him at 3 AM": the screen's cold light blooming round it in the dark as he
+         holds it, drawn first and behind it so the screen itself stays sharp) */
+      { const gm = new THREE.SpriteMaterial({ map: glowTex, color: 0x9cc4ff, transparent: true, opacity: 0.38, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false });
+        mats.push(gm); const gs = new THREE.Sprite(gm); gs.name = "his phone's light (R110)"; gs.scale.set(0.34, 0.42, 1); gs.position.set(0, 0, -0.004); gs.renderOrder = -1; gs.frustumCulled = false; g.add(gs); }
       if (things.hisPhone && things.hisPhone.userData.model) { const m = things.hisPhone.userData.model.clone(true); m.traverse(q => { if (q.isMesh) q.frustumCulled = false; });
         /* (its screen toward him and its top up, and the lit screen laid just in front of the model's own glass, sized to it:
            photographed 30 Nov, the model's glass stood in front of the lit screen and it read as the phone's black back,
@@ -8977,10 +9071,11 @@
     const WARM = {
       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
-      breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
+      breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh',
+                 'u51brass'],                                                // (R110: the seesaw's good taps)
       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
-      ask: ['u51bthree', 'u51m6a', 'u51heart']
+      ask: ['u51bthree', 'u51m6a', 'u51heart', 'u51brass']             // (R110: the circle's soft ring at each eighth, in every ending)
     };
     /* (R79/R81: WHAT A PHASE WILL NEED, DECODED AT ITS START, its lines first. A film from play warms its own cues only as it
        begins (kit.film), and a cue sounds only from a decoded sample, so a film's first seconds (the keepsake's question at
@@ -11904,27 +11999,64 @@
        as a glow of its own in the vision (spiritAura: the vision draws the world as a negative) */
     const F2G = { rings: 7, R0: F2P.circle.r + 0.03, H: 1.32 };
     const f2GoldRingMat = B({ color: F2GOLD, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
-    const f2GoldRingGeo = new THREE.TorusGeometry(1, 0.006, 6, 120); f2GoldRingGeo.rotateX(Math.PI / 2); owned.push(f2GoldRingGeo);
+    /* (R110, 2 Dec 2026, his idea 2, "the gold dome richer": each ring 6 mm to 8.5 mm, and a halo round each, a fat ring at a
+       fifth of its light, so a ring reads as a band of light with its own soft bloom, not a flat stripe: run r110a's phone
+       pictures at A 54 and 58.5 s, flat orange bars across the picture) */
+    const f2GoldRingGeo = new THREE.TorusGeometry(1, 0.0085, 6, 120); f2GoldRingGeo.rotateX(Math.PI / 2); owned.push(f2GoldRingGeo);
+    const f2GoldHaloGeo = new THREE.TorusGeometry(1, 0.034, 8, 120); f2GoldHaloGeo.rotateX(Math.PI / 2); owned.push(f2GoldHaloGeo);
     const f2Gold = new THREE.Group(); f2Gold.name = 'the gold round him'; f2Gold.position.set(F2P.circle.x, 0, F2P.circle.z); f2Gold.visible = false; hisSideG.add(f2Gold);
     const f2Rings = [];
     for (let i = 0; i < F2G.rings; i++) { const m = new THREE.Mesh(f2GoldRingGeo, f2GoldRingMat.clone()); mats.push(m.material); m.frustumCulled = false; f2Gold.add(m); f2Rings.push(m); }
     /* the dome's skin: an upper half of a sphere stretched to the rings' crown, lit by a picture of light made in its own small
        program (light only, no lamp): brightest edgewise, bands climbing it */
-    const f2DomeMat = new THREE.ShaderMaterial({
-      uniforms: { uK: { value: 0 }, uT: { value: 0 }, uCol: { value: new THREE.Color(F2GOLD) }, uPush: { value: 0 } },
-      vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vY; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vY = position.y;'
-        + ' vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: 'uniform float uK; uniform float uT; uniform vec3 uCol; uniform float uPush; varying vec3 vN; varying vec3 vV; varying float vY;'
-        + ' void main() { float f = 1.0 - abs(dot(vN, vV)); float rim = pow(f, 2.2);'
-        + ' float bands = 0.5 + 0.5 * sin(vY * 26.0 - uT * 3.2); bands = pow(bands, 6.0);'
-        + ' float a = uK * (0.10 + 0.55 * rim + 0.22 * bands * (0.4 + uPush)) * (1.0 - smoothstep(0.92, 1.0, vY));'
-        + ' gl_FragColor = vec4(uCol * a, 1.0); }',
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false
-    });
-    mats.push(f2DomeMat);
+    /* (R110: the dome's skin richer. Seen from inside, where he sits, a face of it is turned to the lens and its edge light
+       is nothing, so the dome was unseen there (run r110a's phone pictures at A 50 and 54 s): now a faint veil wherever it is
+       seen from inside, threads of light climbing it all round (`st`), its foot bright where it rises from the white thread
+       (`base`), and where a red thread meets it a ripple of light running out over it from that place (`uRip`: each touch's
+       angle about him, its age, its strength). The same skin is drawn twice: added to the world while his sight is shut,
+       and laid on in his sight's own layer while it is open (the vision lays a spirit's colour on by its own strength,
+       vision.js: "LAID ON, never added"; light added to the vision's white room was lost) */
+    const F2RIP = 7;
+    function f2DomeShaderMat(vision) {
+      const U = { uK: { value: 0 }, uT: { value: 0 }, uCol: { value: new THREE.Color(F2GOLD) }, uPush: { value: 0 },
+                  uRip: { value: Array.from({ length: F2RIP }, () => new THREE.Vector4(0, 9, 0, 0)) } };
+      const m = new THREE.ShaderMaterial({ uniforms: U,
+        vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vY; varying vec2 vP; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vY = position.y; vP = position.xz;'
+          + ' vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }',
+        fragmentShader: 'uniform float uK; uniform float uT; uniform vec3 uCol; uniform float uPush; uniform vec4 uRip[' + F2RIP + ']; varying vec3 vN; varying vec3 vV; varying float vY; varying vec2 vP;'
+          + ' void main() { float f = 1.0 - abs(dot(vN, vV)); float rim = pow(f, 2.2);'
+          + ' float bands = 0.5 + 0.5 * sin(vY * 26.0 - uT * 3.2); bands = pow(bands, 6.0);'
+          + ' float az = atan(vP.y, vP.x);'
+          + ' float st = pow(0.5 + 0.5 * sin(az * 23.0 + 1.7 * sin(az * 5.0 + uT * 0.4)), 14.0) * (0.55 + 0.45 * sin(vY * 7.0 - uT * 2.2 + az * 2.0)) * (1.0 - 0.7 * vY);'
+          + ' float base = exp(-vY * 24.0);'
+          + ' float inner = gl_FrontFacing ? 0.0 : 0.05;'
+          + ' float rip = 0.0; for (int i = 0; i < ' + F2RIP + '; i++) { vec4 r = uRip[i]; if (r.z <= 0.0) continue;'
+          + ' float da = abs(mod(az - r.x + 3.14159265, 6.2831853) - 3.14159265); float dist = sqrt(da * da * 0.36 + vY * vY * 2.2);'
+          + ' rip += r.z * exp(-pow((dist - r.y * 1.25) * 9.0, 2.0)) * exp(-r.y * 2.2); }'
+          /* (photographed, run r110b at A 54, 58.5 and 65.95 s: from inside, the bands climbing the skin crossed the whole picture
+             as stripes, so seen from inside they are a third as strong; and in his sight the veil laid peach over the vision's
+             whole white room and dulled the red threads on it, so there no veil: the climbing light, the edge, the foot and the
+             ripples only) */
+          + ' float inb = gl_FrontFacing ? 1.0 : 0.35;'
+          + ' float a = uK * (' + (vision ? '0.0' : '0.08 + inner') + ' + 0.55 * rim + 0.22 * bands * (0.4 + uPush) * inb + ' + (vision ? '0.3' : '0.6') + ' * st + 0.9 * base) * (1.0 - smoothstep(0.92, 1.0, vY)) + uK * rip;'
+          + (vision ? ' float al = clamp(a * 0.6, 0.0, 0.85); gl_FragColor = vec4(mix(uCol, vec3(1.0, 0.95, 0.8), clamp(uK * rip, 0.0, 1.0)) * al, al); }'
+                    : ' gl_FragColor = vec4(uCol * a + vec3(1.0, 0.9, 0.7) * uK * rip * 0.6, 1.0); }'),
+        transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+      if (vision) { m.depthTest = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; }
+      else m.blending = THREE.AdditiveBlending;
+      mats.push(m); return m;
+    }
+    const f2DomeMat = f2DomeShaderMat(false);
     const f2DomeGeo = new THREE.SphereGeometry(1, 64, 20, 0, Math.PI * 2, 0, Math.PI / 2); owned.push(f2DomeGeo);
     const f2Dome = new THREE.Mesh(f2DomeGeo, f2DomeMat); f2Dome.name = 'the gold dome'; f2Dome.scale.set(F2G.R0, F2G.H, F2G.R0); f2Dome.frustumCulled = false; f2Gold.add(f2Dome);
-    const f2GoldPool = pool(F2P.circle.x, 0.006, F2P.circle.z, 2.2, 2.2, F2GOLD, 0.0, { parent: hisSideG, look: null });
+    /* (R110: its twin in his sight's layer, the same skin laid on there) */
+    const f2DomeV = new THREE.Mesh(f2DomeGeo, f2DomeShaderMat(true)); f2DomeV.name = 'the gold dome (in his sight, R110)'; f2DomeV.scale.copy(f2Dome.scale); f2DomeV.frustumCulled = false;
+    if (ctx.visionLayer != null) f2DomeV.layers.set(ctx.visionLayer); else f2DomeV.visible = false;
+    f2Gold.add(f2DomeV);
+    /* (R110, "the glow lighting the room around him": the pool of its light on his floor 2.2 m to 3.0 m and stronger, the one on
+       his ceiling stronger: f2BarrierFx) */
+    const f2GoldPool = pool(F2P.circle.x, 0.006, F2P.circle.z, 3.0, 3.0, F2GOLD, 0.0, { parent: hisSideG, look: null });
     const f2GoldCeil = pool(F2P.circle.x, FLAT.ceil - 0.01, F2P.circle.z, 3.4, 3.4, 0xffb850, 0.0, { rx: Math.PI / 2, parent: hisSideG, look: null });
     /* in the vision: the rings and the dome's skin as glows of the vision's own (Grandmaster Pho's gold in it, as chapter 5
        lays his) */
@@ -11932,6 +12064,9 @@
        glow alone the rings stood as pale peach lines on the vision's white, run p11's phone at D 88.8 s) */
     const f2GoldAura = ctx.spiritAura ? ctx.spiritAura(f2Dome, { color: F2GOLD, fill: 0.08, rim: 1.25, power: 2.0, flicker: 0.12, xray: 1 }) : null;
     const f2RingAuras = ctx.spiritAura ? f2Rings.map(m => ctx.spiritAura(m, { color: F2GOLD, fill: 0.7, rim: 1.2, power: 2.0, flicker: 0.12, xray: 1 })) : [];
+    /* (R110: each ring's halo, made after its glow in his sight so that glow is the thin ring's alone: a fat ring under the
+       vision's glow stood as a wide orange band; the vision's own blur gives its rings their bloom there) */
+    const f2Halos = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldHaloGeo, f2GoldRingMat.clone()); mats.push(h.material); h.frustumCulled = false; h.name = "a gold ring's halo (R110)"; m.add(h); return h; });
 
     /* ---------------------------------------------------------------- THE RED THREADS (the plan's 12): fine filaments of
        red that come in under his front door and through his glass, feeling along the floor, following his footsteps toward
@@ -12027,6 +12162,176 @@
     const _sM = new THREE.Matrix4(), _sQ = new THREE.Quaternion(), _sP = new THREE.Vector3(), _sS = new THREE.Vector3(), _sE = new THREE.Euler();
     const f2Hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
+    /* ---------------------------------------------------------------- R110 (2 Dec 2026, Chad: "Do 1, 2, 3, 6, 9"): his idea 2,
+       "the gold dome richer, and the red threads burning up with real sparks, embers and ash, the glow lighting the room
+       around him"; 3, "the red band burns off in sparks and ash, instead of the plain soft flash"; 6, "the thread brightens
+       as the circle closes". Photographed before (run r110a, a phone at 390 x 844 drawn at two pixels a point): from inside
+       the dome the gold was a few flat orange stripes and the dome itself unseen; in his sight the burning was specks a few
+       pixels wide, ash like grit; the band's burn a soft round light.
+       THE POINTS: soft round lights, one draw a set, each a pure function of the film's clock (v6.4: born at a moment from a
+       hashed seed, flown, faded: a seek and a slow phone land on the same picture). A set is drawn in the world (light added),
+       in his sight's own layer (laid on by its own strength, so it reads on the vision's white room: vision.js), or dark (ash,
+       laid on as a dark fleck); sized in metres at its distance on this screen's own scale (e4c5's points). Every set stands
+       in the scene from the start, empty, so its program is built under the curtain with the rest */
+    function f2PtsSet(n, o) {
+      const g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), siz = new Float32Array(n), alp = new Float32Array(n);
+      const at = (a, k) => { const b = new THREE.BufferAttribute(a, k); b.setUsage(THREE.DynamicDrawUsage); return b; };
+      g.setAttribute('position', at(pos, 3)); g.setAttribute('aC', at(col, 3)); g.setAttribute('aS', at(siz, 1)); g.setAttribute('aA', at(alp, 1));
+      g.setDrawRange(0, 0); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4); owned.push(g);
+      const vision = !!o.vision, dark = !!o.dark;
+      const shade = dark ? ' float f = pow(1.0 - d, 0.8); vec3 c = vC;'
+                         : ' float f = pow(1.0 - d, 1.6); vec3 c = vC + vec3(pow(1.0 - d, 6.0) * ' + (o.core != null ? o.core : 0.6).toFixed(2) + ');';
+      const out = vision ? ' float a = clamp(vA * f, 0.0, 1.0); gl_FragColor = vec4(c * a, a); }'
+                : dark ? ' gl_FragColor = vec4(c, clamp(vA * f, 0.0, 1.0)); }'
+                : ' gl_FragColor = vec4(c * vA * f, 1.0); }';
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: !vision && o.depthTest !== false, toneMapped: false, fog: false,
+        uniforms: { uScale: { value: 500 } },
+        vertexShader: 'attribute vec3 aC; attribute float aS; attribute float aA; varying vec3 vC; varying float vA; uniform float uScale; void main(){ vC = aC; vA = aA; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aS * uScale / max(0.05, -mv.z); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;' + shade + out });
+      if (dark) m.blending = THREE.NormalBlending;
+      else { m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; }
+      if (vision && dark) { m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; }
+      mats.push(m);
+      const p = new THREE.Points(g, m); p.frustumCulled = false; p.renderOrder = o.order || 5; p.name = o.name || 'points (R110)';
+      if (vision) { if (ctx.visionLayer != null) p.layers.set(ctx.visionLayer); else p.visible = false; }
+      (o.parent || hisSideG).add(p);
+      return { p, g, m, pos, col, siz, alp, n, k: 0, vision };
+    }
+    function f2PtsBegin(S) { if (S) S.k = 0; }
+    function f2PtsAdd(S, x, y, z, c, s, a) {
+      if (!S || S.k >= S.n || !(a > 0.003) || !(s > 0)) return;
+      const i = S.k++, j = i * 3; S.pos[j] = x; S.pos[j + 1] = y; S.pos[j + 2] = z; S.col[j] = c.r; S.col[j + 1] = c.g; S.col[j + 2] = c.b; S.siz[i] = s; S.alp[i] = Math.min(1, a);
+    }
+    function f2PtsEnd(S, cam) {
+      if (!S) return;
+      S.g.setDrawRange(0, S.k);
+      if (S.k) {
+        for (const nm of ['position', 'aC', 'aS', 'aA']) S.g.attributes[nm].needsUpdate = true;
+        /* (his sight's layer is drawn at half the screen's size: vision.js, "every spirit into SPIRIT, at half the size") */
+        const fov = (cam || camera).fov, pr = Math.min(devicePixelRatio || 1, LOW ? 1.6 : 2);
+        S.m.uniforms.uScale.value = (S.vision ? 0.5 : 1) * pr * innerHeight / (2 * Math.tan(fov * Math.PI / 360));
+      }
+    }
+    const F2PW = f2PtsSet(300, { name: 'the gold motes (R110, in the world)' });
+    const F2PV = f2PtsSet(1300, { name: 'the gold, the sparks and the embers (R110, in his sight)', vision: true });
+    const F2PA = f2PtsSet(480, { name: 'the ash (R110, in his sight)', vision: true, dark: true });
+    const _cGold = new THREE.Color(1.0, 0.78, 0.34), _cFlare = new THREE.Color(1.0, 0.9, 0.62), _cTip = new THREE.Color(1.0, 0.82, 0.5), _cTipHalo = new THREE.Color(1.0, 0.42, 0.12);
+    const _cSparkHot = new THREE.Color(1.0, 0.93, 0.66), _cSparkCool = new THREE.Color(1.0, 0.42, 0.08), _cEmber = new THREE.Color(1.0, 0.5, 0.12), _cEmberCool = new THREE.Color(0.62, 0.1, 0.04);
+    const _cAsh = new THREE.Color(0.17, 0.14, 0.13), _cAshW = new THREE.Color(0.2, 0.18, 0.17), _cMix = new THREE.Color(), _pp = new THREE.Vector3();
+    /* THE GOLD'S MOTES: ninety small lights climbing inside the dome round him, each on its own slow round, fading in at the
+       floor and out at the crown; in the world while his sight is shut, in his sight while it is open */
+    function f2GoldMotes(t, c0, gk, onWorld) {
+      if (!(gk > 0.002)) return;
+      const C = F2P.circle, visK = 1 - onWorld;
+      for (let i = 0; i < 90; i++) {
+        const h1 = f2Hash(i * 7.1 + 1), h2 = f2Hash(i * 3.7 + 2), h3 = f2Hash(i * 5.3 + 3), h4 = f2Hash(i * 9.9 + 4);
+        const P = 3.0 + 2.2 * h1, since = t - c0;
+        if (since < h2 * P * 0.6) continue;                                        // (the first ones rise as the rings begin)
+        const u0 = since / P + h2, u = u0 - Math.floor(u0);
+        const y = 0.03 + F2G.H * 0.94 * Math.pow(u, 0.9), rr = F2G.R0 * (0.5 + 0.46 * h3) * Math.sqrt(Math.max(0, 1 - Math.pow(y / F2G.H, 2)));
+        const a = 6.2832 * h4 + 0.6 * u + 0.25 * Math.sin(u * 6.2832 + h1 * 9);
+        const x = C.x + Math.sin(a) * rr, z = C.z + Math.cos(a) * rr;
+        const al = gk * Math.pow(Math.sin(Math.PI * u), 0.7) * (0.6 + 0.4 * Math.sin(t * 7.3 + i * 1.7)), s = 0.011 + 0.011 * h3;
+        if (onWorld > 0.01) f2PtsAdd(F2PW, x, y, z, _cGold, s, al * onWorld * 0.9);
+        if (visK > 0.01) f2PtsAdd(F2PV, x, y, z, _cGold, s * 1.3, al * visK);
+      }
+    }
+    /* THE BREAK: as it breaks, a ring of the gold's light running out along his floor from the thread, fading (1.2 s) */
+    function f2BreakRing(t, Bm, onWorld) {
+      const age = t - Bm.brk; if (age < 0 || age > 1.2) return;
+      const C = F2P.circle, R = F2G.R0 + 2.6 * (1 - Math.pow(1 - age / 1.2, 2)), al = Math.pow(1 - age / 1.2, 1.4), visK = 1 - onWorld;
+      /* (r110b's phone picture at A 75.2 s: 72 of them read as a string of beads; 150, larger, run together as one ring) */
+      for (let i = 0; i < 150; i++) { const a = i / 150 * 6.2832, x = C.x + Math.sin(a) * R, z = C.z + Math.cos(a) * R;
+        if (onWorld > 0.01) f2PtsAdd(F2PW, x, 0.02, z, _cFlare, 0.1, al * onWorld);
+        if (visK > 0.01) f2PtsAdd(F2PV, x, 0.02, z, _cFlare, 0.12, al * visK); }
+    }
+    /* THE BURNING (in his sight, where the threads are): for each thread the threads' own loop found burning this frame (its
+       way, how long since it met the gold, how fast it burns back, where its head is now): the flare where it met the gold,
+       its burning tip, sparks flung from where the tip was and falling, white-hot to orange; embers rising slowly on the heat,
+       swaying, cooling to a dull red; ash lifted a little then drifting down to lie on the floor. Where a thing was born
+       along the thread is kept once worked out (a thread's way at a moment is fixed: the ending's, so the store is the
+       ending's, F2.k) */
+    const F2BURN = [];
+    function f2BirthAt(B, kind, j, b) {
+      const T = B.T; if (T.bcK !== F2.k) { T.bc = new Map(); T.bcK = F2.k; }
+      const key = kind * 100000 + j; let v = T.bc.get(key);
+      if (!v) { const sb = Math.max(0, B.Lhit - b * B.rate); f2WayAt(T.W, sb, B.tTouch + b, _pp); v = [_pp.x, _pp.y, _pp.z, sb]; T.bc.set(key, v); }
+      return v;
+    }
+    function f2BurnFx(te) {
+      const G = -3.0;
+      for (const B of F2BURN) {
+        const T = B.T, burnT = B.burnT;
+        /* the flare where it met the gold, the moment it touches */
+        if (burnT >= 0 && burnT < 0.7) { const v = f2BirthAt(B, 0, 0, 0), k1 = burnT < 0.08 ? burnT / 0.08 : Math.pow(1 - (burnT - 0.08) / 0.62, 1.5);
+          f2PtsAdd(F2PV, v[0], v[1] + 0.03, v[2], _cFlare, 0.16 * (0.6 + 0.4 * k1), 0.95 * k1); }
+        /* its burning tip, where it is now */
+        /* (r110b's phone pictures: at 5 cm the tip was lost on the vision's white room: now 9 cm in a 22 cm halo, and behind it
+           the last 15 cm of the thread glowing as it burns, a fuse cooling from white-hot to red) */
+        if (B.alive && burnT >= 0) { f2WayAt(T.W, B.head, te, _pp); const fl = 0.8 + 0.2 * Math.sin(te * 31 + T.i * 5);
+          f2PtsAdd(F2PV, _pp.x, _pp.y + 0.01, _pp.z, _cTipHalo, 0.22 * fl, 0.55); f2PtsAdd(F2PV, _pp.x, _pp.y + 0.008, _pp.z, _cTip, 0.09 * fl, 0.95);
+          for (let q = 1; q <= 6; q++) { const sb = B.head - q * 0.025; if (sb <= 0) break; f2WayAt(T.W, sb, te, _pp); _cMix.copy(_cSparkHot).lerp(_cEmberCool, q / 6);
+            f2PtsAdd(F2PV, _pp.x, _pp.y + 0.006, _pp.z, _cMix, 0.05 * (1 - q / 8) * fl, 0.9 * (1 - q / 7)); } }
+        /* sparks: one every 0.05 s from where the tip was */
+        for (let j = Math.max(0, Math.floor((burnT - 0.95) / 0.05)); j * 0.05 <= burnT; j++) {
+          const b = j * 0.05, age = burnT - b, h1 = f2Hash(T.i * 31 + j * 1.3), h2 = f2Hash(T.i * 17 + j * 2.9), h3 = f2Hash(T.i * 7 + j * 4.1), h4 = f2Hash(T.i * 3 + j * 6.7);
+          const life = 0.5 + 0.4 * h4; if (age > life) continue;
+          const v = f2BirthAt(B, 1, j, b); if (v[3] <= 0.02 && b > 0) continue;
+          const vx = (h1 - 0.5) * 1.5, vz = (h2 - 0.5) * 1.5, vy = 0.5 + 1.2 * h3;
+          let y = v[1] + vy * age + 0.5 * G * age * age; if (y < 0.006) y = 0.006;
+          const q = age / life; _cMix.copy(_cSparkHot).lerp(_cSparkCool, Math.min(1, q * 1.4));
+          f2PtsAdd(F2PV, v[0] + vx * age, y, v[2] + vz * age, _cMix, 0.04 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
+        }
+        /* embers: one every 0.12 s along what has burned */
+        for (let j = Math.max(0, Math.floor((burnT - 2.8) / 0.12)); j * 0.12 <= burnT; j++) {
+          const b = j * 0.12, age = burnT - b, h1 = f2Hash(T.i * 13 + j * 2.3 + 0.5), h2 = f2Hash(T.i * 29 + j * 3.1 + 0.25), h3 = f2Hash(T.i * 11 + j * 5.7 + 0.75);
+          const life = 1.8 + 0.9 * h3; if (age > life) continue;
+          const v = f2BirthAt(B, 2, j, b); if (v[3] <= 0.02 && b > 0) continue;
+          const x = v[0] + (h1 - 0.5) * 0.12 * age + 0.03 * Math.sin(age * 3.1 + h1 * 9), y = v[1] + 0.02 + (0.10 + 0.12 * h2) * age, z = v[2] + (h2 - 0.5) * 0.12 * age + 0.03 * Math.cos(age * 2.7 + h2 * 7);
+          const q = age / life; _cMix.copy(_cEmber).lerp(_cEmberCool, q);
+          f2PtsAdd(F2PV, x, y, z, _cMix, 0.026 + 0.012 * h3, 0.95 * (1 - q * q) * (0.65 + 0.35 * Math.sin(te * 13 + j * 2.1 + T.i)));
+        }
+        /* ash: one every 0.08 s from where the tip was, up on the heat, then down to lie on the floor */
+        for (let j = Math.max(0, Math.floor((burnT - 3.4) / 0.08)); j * 0.08 <= burnT; j++) {
+          const b = j * 0.08, age = burnT - b, h1 = f2Hash(T.i * 19 + j * 1.9 + 0.1), h2 = f2Hash(T.i * 23 + j * 2.7 + 0.2), h3 = f2Hash(T.i * 37 + j * 3.3 + 0.3);
+          const life = 2.4 + 1.0 * h3; if (age > life) continue;
+          const v = f2BirthAt(B, 3, j, b); if (v[3] <= 0.02 && b > 0) continue;
+          let y = v[1] + 0.03 + 0.35 * age * Math.exp(-age * 1.6) - 0.04 * age; if (y < 0.005) y = 0.005;
+          const x = v[0] + (h1 - 0.5) * 0.10 * age + 0.025 * Math.sin(age * 5.0 + h1 * 7), z = v[2] + (h2 - 0.5) * 0.10 * age + 0.025 * Math.cos(age * 4.3 + h2 * 5);
+          const q = age / life; _cMix.copy(_cAsh).lerp(_cAshW, h1);
+          f2PtsAdd(F2PA, x, y, z, _cMix, 0.016 + 0.01 * h3, 0.85 * (1 - q * q));
+        }
+      }
+    }
+    /* THE WHITE THREAD BRIGHTENING AS IT IS LAID (his idea 6): a soft light along the laid thread growing as the circle closes,
+       and at the end being laid a small light that brightens with each eighth of the way round (F2.cirPing, the event's)
+       and is gone once it meets the other end (the spark takes over there) */
+    const f2CircleHalo = (() => {
+      const g = new THREE.TubeGeometry(f2Circle.curve, F2C.N, F2C.r * 3.4, F2C.R, false); owned.push(g);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xfff3d6, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      mats.push(m.material); m.name = "the white thread's light as it is laid (R110)"; m.frustumCulled = false; m.visible = false; m.renderOrder = 3; hisSideG.add(m);
+      return { m, g };
+    })();
+    const f2TipGlow = glow(F2P.circle.x, 0.03, F2P.circle.z, 0.14, 0xfff4dc, 0.0, hisSideG, null);
+    const f2Emis0 = new THREE.Color(0x34342e), f2EmisLit = new THREE.Color(0xb8b2a0);
+    function f2CircleGlow(lay, k, ping) {
+      const on = lay > 0.002 && k > 0.002;
+      f2CircleHalo.m.visible = on; f2CircleHalo.g.setDrawRange(0, Math.max(0, Math.min(F2C.N, Math.round(F2C.N * c01(lay)))) * f2Circle.per);
+      f2CircleHalo.m.material.opacity = on ? (0.10 + 0.28 * c01(lay)) * k : 0;
+      if (f2Circle.m.material && f2Circle.m.material.emissive) f2Circle.m.material.emissive.copy(f2Emis0).lerp(f2EmisLit, c01(lay) * k);
+      const tipOn = on && lay < 0.995;
+      if (tipOn) { f2Circle.curve.getPoint(c01(lay), _pp); f2TipGlow.q.position.set(_pp.x, _pp.y + 0.01, _pp.z); }
+      f2TipGlow.q.visible = tipOn; f2TipGlow.m.opacity = tipOn ? (0.35 + 0.65 * c01(ping)) * k : 0; f2TipGlow.q.scale.setScalar(0.1 + 0.08 * c01(ping));
+    }
+    /* everything above taken down (outside the barrier, at the film's end and on a reset) */
+    function f2FxOff() {
+      for (const S of [F2PW, F2PV, F2PA]) { f2PtsBegin(S); f2PtsEnd(S); }
+      F2BURN.length = 0; f2CircleGlow(0, 0, 0);
+      if (F2W.burnB) { f2PtsBegin(F2W.burnB); f2PtsEnd(F2W.burnB); f2PtsBegin(F2W.burnA); f2PtsEnd(F2W.burnA); }
+    }
+
     /* ---------------------------------------------------------------- THE FOOTSTEPS OF ENDING C (the plan's 9.8 C: "the red
        footsteps end at the sofa"): his steps of the night after the decision, from his table to the kitchen drawer and the
        tap, and to the sofa, red in Spirit Vision as the play's are (PLAY.md 4); the play's own from his door to his bed are
@@ -12121,6 +12426,10 @@
         const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; owned.push(tx);
         const fm = new THREE.SpriteMaterial({ map: tx, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }); mats.push(fm);
         F2W.flashSp = new THREE.Sprite(fm); F2W.flashSp.name = "the burn's flash at his wrist (ending D)"; F2W.flashSp.frustumCulled = false; F2W.flashSp.renderOrder = 4; F2W.flashSp.visible = false; wr.parent.add(F2W.flashSp); }
+      /* (R110, his idea 3: the band's burning, drawn in the hands' own pass round his wrist: sparks and embers as light, ash
+         as dark flecks; f2WristBurn) */
+      F2W.burnB = f2PtsSet(120, { name: "the band's sparks and embers (ending D, R110)", parent: wr.parent, order: 5 });
+      F2W.burnA = f2PtsSet(60, { name: "the band's ash (ending D, R110)", parent: wr.parent, dark: true, order: 5 });
       /* IN SPIRIT VISION THE BAND IS A SPIRIT: the vision draws his hands black and white with the world (everything but the
          entities: its rule since episode 4 chapter 4), so the red band in the hands' pass read there as a grey ring (run 7's
          photograph at the barrier). Its twin in the world's vision layer is laid each frame exactly where the hands' pass
@@ -12184,6 +12493,62 @@
       F2W.mark.visible = mark > 0.001; F2W.mark.material.opacity = 0.85 * mark;
       F2W.thread.visible = thread > 0.5; F2W.thread2.visible = thread > 1.5;
       f2KnotLay(thread > 0.5);
+    }
+    /* R110 (his idea 3): THE BAND BURNING OFF, a function of the film's clock from its burn (Bm.burn): it catches a moment
+       before (white-hot lights round it, flickering), then forty sparks flung out from round it and falling, sixteen embers
+       drifting up off the wrist and cooling, twenty-four flecks of ash falling away. Laid in the frame of his forearm, whose
+       own units are not metres (the fit's `sp`: a metre is 1 / sp of them), with the hands' world's down turned into it each
+       frame, so a spark falls down the picture however the arm lies */
+    const _wm3 = new THREE.Matrix3(), _wDown = new THREE.Vector3(), _wUp = new THREE.Vector3(), _wRad = new THREE.Vector3(), _wAx = new THREE.Vector3();
+    const _wRed = new THREE.Color(F2RED), _wHot = new THREE.Color(1.0, 0.9, 0.62);
+    function f2WristBurn(t, Bm) {
+      const Bp = F2W.burnB, Ap = F2W.burnA; if (!Bp || !Ap || !F2W.band) return;
+      f2PtsBegin(Bp); f2PtsBegin(Ap);
+      const u = t - Bm.burn, f = F2W.band.userData.fit, sp = f.sp || 1;
+      /* the band's own colour: its red, catching white-hot over its last 0.15 s and as it fades */
+      F2W.band.material.color.copy(_wRed).lerp(_wHot, c01((u + 0.15) / 0.15));
+      if (u > -0.2 && u < 2.6) {
+        if (!f.mid) { f.mid = new THREE.Vector3(); for (const q of f.pts) f.mid.add(q); f.mid.multiplyScalar(1 / f.pts.length); }
+        const fa = F2W.band.parent; fa.updateWorldMatrix(true, false);
+        _wm3.setFromMatrix4(fa.matrixWorld).invert(); _wDown.set(0, -1, 0).applyMatrix3(_wm3).normalize(); _wUp.copy(_wDown).negate();
+        _wAx.copy(f.axLocal || _wUp);
+        const N = f.pts.length, M = 1 / sp;
+        /* catching fire: lights round the band, white-hot, flickering (u -0.15 to 0.4) */
+        if (u > -0.15 && u < 0.4) { const k = u < 0 ? (u + 0.15) / 0.15 : 1 - u / 0.4;
+          for (let i = 0; i < N; i += 2) { const p = f.pts[i], fl = 0.7 + 0.3 * Math.sin(t * 43 + i * 1.7);
+            _cMix.copy(_cSparkHot).lerp(_cEmber, c01(u / 0.4)); f2PtsAdd(Bp, p.x, p.y, p.z, _cMix, 0.008 * fl, 0.9 * k); } }
+        /* sparks */
+        for (let j = 0; j < 40; j++) {
+          const h1 = f2Hash(j * 1.7 + 0.11), h2 = f2Hash(j * 2.3 + 0.37), h3 = f2Hash(j * 3.1 + 0.59), h4 = f2Hash(j * 4.7 + 0.73), h5 = f2Hash(j * 5.9 + 0.91);
+          const b = 0.3 * h1, age = u - b, life = 0.35 + 0.4 * h2; if (age < 0 || age > life) continue;
+          const p = f.pts[Math.floor(h3 * N) % N]; _wRad.copy(p).sub(f.mid).normalize();
+          const v = (0.5 + 0.8 * h4) * M, up = (0.2 + 0.6 * h5) * M, g = 2.6 * M, a2 = 0.5 * g * age * age;
+          const x = p.x + (_wRad.x * v + _wUp.x * up) * age + _wDown.x * a2, y = p.y + (_wRad.y * v + _wUp.y * up) * age + _wDown.y * a2, z = p.z + (_wRad.z * v + _wUp.z * up) * age + _wDown.z * a2;
+          const q = age / life; _cMix.copy(_cSparkHot).lerp(_cSparkCool, Math.min(1, q * 1.4));
+          f2PtsAdd(Bp, x, y, z, _cMix, 0.005 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
+        }
+        /* embers */
+        for (let j = 0; j < 16; j++) {
+          const h1 = f2Hash(j * 6.1 + 0.13), h2 = f2Hash(j * 7.3 + 0.29), h3 = f2Hash(j * 8.9 + 0.47), h4 = f2Hash(j * 9.7 + 0.61);
+          const b = 0.05 + 0.45 * h1, age = u - b, life = 0.9 + 0.7 * h2; if (age < 0 || age > life) continue;
+          const p = f.pts[Math.floor(h3 * N) % N]; _wRad.copy(p).sub(f.mid).normalize();
+          const sw = 0.012 * Math.sin(age * 3.3 + h4 * 9) * M, rise = (0.08 + 0.1 * h4) * M * age, out = 0.05 * M * age;
+          const x = p.x + _wRad.x * out + _wUp.x * rise + _wAx.x * sw, y = p.y + _wRad.y * out + _wUp.y * rise + _wAx.y * sw, z = p.z + _wRad.z * out + _wUp.z * rise + _wAx.z * sw;
+          const q = age / life; _cMix.copy(_cEmber).lerp(_cEmberCool, q);
+          f2PtsAdd(Bp, x, y, z, _cMix, 0.006 + 0.003 * h3, 0.9 * (1 - q * q) * (0.65 + 0.35 * Math.sin(t * 17 + j * 2.3)));
+        }
+        /* ash */
+        for (let j = 0; j < 24; j++) {
+          const h1 = f2Hash(j * 3.7 + 0.17), h2 = f2Hash(j * 4.9 + 0.31), h3 = f2Hash(j * 6.3 + 0.53), h4 = f2Hash(j * 7.9 + 0.79);
+          const b = 0.15 + 0.5 * h1, age = u - b, life = 1.2 + 1.0 * h2; if (age < 0 || age > life) continue;
+          const p = f.pts[Math.floor(h3 * N) % N]; _wRad.copy(p).sub(f.mid).normalize();
+          const fall = (0.05 + 0.07 * h4) * M * age, out = 0.03 * M * age, fl = 0.01 * Math.sin(age * 5.1 + h4 * 7) * M;
+          const x = p.x + _wRad.x * out + _wDown.x * fall + _wAx.x * fl, y = p.y + _wRad.y * out + _wDown.y * fall + _wAx.y * fl, z = p.z + _wRad.z * out + _wDown.z * fall + _wAx.z * fl;
+          const q = age / life; _cMix.copy(_cAsh).lerp(_cAshW, h1);
+          f2PtsAdd(Ap, x, y, z, _cMix, 0.005 + 0.003 * h3, 0.85 * (1 - q * q));
+        }
+      }
+      const vc = F2.api && F2.api.vmCam; f2PtsEnd(Bp, vc); f2PtsEnd(Ap, vc);
     }
 
     /* ---------------------------------------------------------------- THE FILMS' FRAME, AND WHAT EACH ONE OWNS
@@ -12418,6 +12783,10 @@
       /* the thread: laid by the event (or closed past it) */
       const lay = t < Bm.circle - 1e-3 ? 0 : (t >= Bm.after - 1e-3 || F2.cirDone) ? 1 : F2.cirShow;
       f2CircleLay(lay);
+      /* (R110, his idea 6: the laid thread's light, growing as the circle closes, its end brightening at each eighth of the way
+         round (the event's, on the wall: the film's clock stands while it runs), and fading as the gold rises from it) */
+      { const ping = t < Bm.after ? Math.exp(-Math.max(0, performance.now() / 1000 - (F2.cirPing || -9)) * 5) : 0;
+        f2CircleGlow(lay, t < Bm.after ? 1 : 1 - f2smo(f2win(t, Bm.chant, Bm.chant + 3.0)), ping); }
       if (f2Circle.aura) f2Circle.aura.set('uAlpha', 1);
       const spark = lay >= 1 ? Math.max(0, 1 - (t - Bm.circle) / 0.9) : 0;
       f2Spark.q.visible = spark > 0.01; f2Spark.m.opacity = spark; f2Spark.q.scale.setScalar(0.08 + 0.2 * spark);
@@ -12435,6 +12804,10 @@
       const onWorld = 1 - c01((F2.visR || 0) / 1.5);
       f2DomeMat.uniforms.uK.value = onWorld * gk * (0.85 + 0.4 * push) * (1 - 0.6 * f2smo(f2win(t, Bm.brk, Bm.brk + 1.0)));
       f2DomeMat.uniforms.uT.value = t; f2DomeMat.uniforms.uPush.value = push;
+      /* (R110: its twin in his sight, the same skin laid on while his sight is open) */
+      { const dv = f2DomeV.material.uniforms; dv.uK.value = (1 - onWorld) * gk * (0.85 + 0.4 * push) * (1 - 0.6 * f2smo(f2win(t, Bm.brk, Bm.brk + 1.0)));
+        dv.uT.value = t; dv.uPush.value = push;
+        for (let i = 0; i < F2RIP; i++) { f2DomeMat.uniforms.uRip.value[i].z = 0; dv.uRip.value[i].z = 0; } }
       for (let i = 0; i < f2Rings.length; i++) {
         /* each ring climbs from the floor to the crown over 4.4 s, one every 0.9 s from the chant's start, then round again */
         const ph = ((t - c0 - 0.3 - i * 0.9) / 4.4), cyc = ph - Math.floor(ph), born = t >= c0 + 0.3 + i * 0.9;
@@ -12443,14 +12816,17 @@
         const fadeTop = 1 - f2smo(c01((cyc - 0.78) / 0.22)), fadeBot = f2smo(c01(cyc / 0.06));
         const op = born ? gk * fadeTop * fadeBot * (0.75 + 0.35 * push) : 0;
         m.visible = op > 0.002; m.material.opacity = op * onWorld;
+        if (f2Halos[i]) f2Halos[i].material.opacity = op * onWorld * 0.22;
         if (f2RingAuras[i]) f2RingAuras[i].set('uAlpha', Math.min(1, op * 1.15));
       }
       if (f2GoldAura) f2GoldAura.set('uAlpha', gk * (0.8 + 0.4 * push));
-      f2GoldPool.m.opacity = onWorld * 0.2 * gk * (0.8 + 0.4 * push); f2GoldPool.q.visible = f2GoldPool.m.opacity > 0.002;
-      f2GoldCeil.m.opacity = onWorld * 0.07 * gk; f2GoldCeil.q.visible = f2GoldCeil.m.opacity > 0.002;
+      /* (R110: stronger, and breathing with the rings) */
+      f2GoldPool.m.opacity = onWorld * 0.3 * gk * (0.8 + 0.4 * push) * (0.88 + 0.12 * Math.sin(t * 2.6)); f2GoldPool.q.visible = f2GoldPool.m.opacity > 0.002;
+      f2GoldCeil.m.opacity = onWorld * 0.12 * gk; f2GoldCeil.q.visible = f2GoldCeil.m.opacity > 0.002;
       /* THE RED THREADS: in from the door and the glass from the vision's opening, to the gold; each meets it and burns back */
       const tv = Bm.vis0 + 0.4, burnK = 0.9, te = (F2.E && F2.E.slow) ? F2.E.slow(t) : t;
       let sparkN = 0, ashN = 0;
+      F2BURN.length = 0;
       for (const T of F2THREADS) {
         const t0 = tv + T.t0 * (o.near ? 0.4 : 1), grow = Math.max(0, te - t0), Lhit = T.W.L;
         /* (ending B and C: the threads are already at his feet: they begin most of the way along) */
@@ -12464,6 +12840,10 @@
         if (burnT > 0) { head = Math.max(0, Lhit - burnT * burnK * (1 + 0.15 * T.i)); alive = head > 0.02 ? 1 : 0; }
         const shown = te >= t0 && head > tail + 0.01 && alive && t < Bm.calm + 2;
         T.m.visible = shown;
+        /* (R110: what its burning needs this frame, and the ripple its touch sends over the dome from where it met it) */
+        if (burnT > -0.05 && t < Bm.calm + 2) F2BURN.push({ T, burnT, rate: burnK * (1 + 0.15 * T.i), Lhit, tTouch, head, alive: !!alive && burnT > 0 });
+        if (T.i < F2RIP && burnT >= 0 && burnT < 1.6) { const az = Math.atan2(Math.cos(T.aim), Math.sin(T.aim));
+          f2DomeMat.uniforms.uRip.value[T.i].set(az, burnT, 1, 0); f2DomeV.material.uniforms.uRip.value[T.i].set(az, burnT, 1, 0); }
         if (shown) { f2TubeLay(T.g, (s, out) => f2WayAt(T.W, s, te, out), tail, head, F2T.r); if (T.sp) T.sp.set('uAlpha', 0.85); }
         /* its sparks: where it burns, a few motes a tenth of a second, born at the burning head */
         if (burnT > -0.05 && head > 0.02) {
@@ -12491,9 +12871,17 @@
       }
       f2Sparks.count = sparkN; f2Sparks.visible = sparkN > 0; f2Sparks.instanceMatrix.needsUpdate = true;
       f2Ash.count = ashN; f2Ash.visible = ashN > 0; f2Ash.instanceMatrix.needsUpdate = true;
+      /* (R110) the gold's motes, the burning, the break's ring of light */
+      f2PtsBegin(F2PW); f2PtsBegin(F2PV); f2PtsBegin(F2PA);
+      f2GoldMotes(t, c0 + 0.3, gk, onWorld); f2BurnFx(te); f2BreakRing(t, Bm, onWorld);
+      f2PtsEnd(F2PW); f2PtsEnd(F2PV); f2PtsEnd(F2PA);
       /* D: the band of red light round his left wrist until the gold burns it off (a white flash), the red mark it leaves */
+      /* (R110, his idea 3, "the red band burns off in sparks and ash, instead of the plain soft flash": it catches white-hot a
+         moment before and fades out over a third of a second as the mark comes up under it; the soft round light kept at half,
+         a hot heart under the sparks; f2WristBurn) */
       if (o.band) { const fl = f2bell(t, Bm.burn - 0.12, Bm.burn, Bm.burn + 0.1, Bm.burn + 0.45);
-        f2WristShow(t < Bm.burn ? 1 : 0, t >= Bm.burn ? 1 : 0, 0, fl); }
+        f2WristShow(t < Bm.burn ? 1 : Math.max(0, 1 - (t - Bm.burn) / 0.35), t >= Bm.burn ? c01((t - Bm.burn) / 0.3) : 0, 0, fl * 0.5);
+        f2WristBurn(t, Bm); }
       /* the bottle on his altar: trembling with the pressure, still the moment the barrier holds */
       f2Bottle(t < Bm.brk ? 0.6 + 0.4 * Math.max(0, Math.sin((t - Bm.b0) * 2 * Math.PI / 8.0 - 0.4)) : 0, t);
     }
@@ -12799,6 +13187,7 @@
     const END2 = {
       begin(k, api, s, E) {
         F2.api = api; F2.s = s; F2.k = k; F2.E = E; F2.on = true; F2.look = null; F2.cirK = 0; F2.cirShow = 0; F2.cirDone = false; F2.cirWall = 0;
+        F2.cirN = 0; F2.cirPing = -9; f2FxOff();                                    // (R110: the circle's eighths, its last ping; the points emptied)
         F2.closeSaid = false; F2.held = null; F2.barKeys = null; F2.chantKeys = null; F2.said = new Set(); f2BottleRest = null;
         F2.p0 = (S && S.info && S.info().story && Number.isFinite(S.info().story.pressure)) ? S.info().story.pressure : 0.55;
         if (!(F2.p0 > 0.2)) F2.p0 = 0.55;
@@ -12855,14 +13244,15 @@
            11:52 by his phone's 3:03, the world's own setting) */
         worldOven(t >= E.d0 ? '7:10' : k === 'B' ? (t >= E.cut ? '3:41' : '3:03') : k === 'C' ? (t >= E.forced ? E.clock : '3:03') : k === 'D' ? (t >= E.phone ? E.clock : '3:03') : (E.clock || '3:03'));
         if (t >= E.b0 && t < E.d0) { f2BarrierFx(t, Bm, { push: k === 'B', near: k === 'B' || k === 'C', band: k === 'D' }); f2BarrierHands(t, Bm); }
-        else if (t < E.b0) { f2CircleLay(0); f2EndFx(t, E, k); f2EndHands(t, E, k); }
-        else { f2DawnFx(t - E.d0, E.dawn, k); }
+        else if (t < E.b0) { f2CircleLay(0); f2FxOff(); f2EndFx(t, E, k); f2EndHands(t, E, k); }
+        else { f2FxOff(); f2DawnFx(t - E.d0, E.dawn, k); }
         /* (the circle scaled only by the dawn's winding: before it, whole) */
-        if (t < E.d0) { f2CircleWound(0); f2DustAt(0, 0); f2DawnOff(); }
+        if (t < E.d0) { f2CircleWound(0); f2DustAt(0, 0); f2BeamDust(0, 0); f2DawnOff(); }
       },
       end() {
         if (!F2.on) return;
         F2.on = false;
+        f2FxOff(); f2BeamDust(0, 0);                                                  // (R110: the points, the thread's light and the beams' dust taken down)
         f2Press(0); if (kit && kit.press) kit.press(0, { secs: 0, cine: false });
         if (F2.vis && kit && kit.vision) kit.vision(null); F2.vis = false;
         if (kit && kit.captions) kit.captions(null);
@@ -12898,7 +13288,12 @@
         return { kind: 'craft', label: Wd.evCircleTitle, brief: TOUCHY ? Wd.evCircleTouch : Wd.evCircleKey, demo: 'circle',
                  steps: [{ g: 'twist', turns: 1, fast: 1e9, word: Wd.evCircleTitle }],
                  at: () => ({ sx: 0.5, sy: 0.56 }),
-                 onProgress: (i, k) => { F2.cirK = Math.max(F2.cirK, c01(k)); },
+                 /* (R110, his idea 6: each eighth of the way round answered by a soft ring of the brass bowl, a little higher each
+                    time, and the end being laid brightening: f2CircleGlow) */
+                 onProgress: (i, k) => { F2.cirK = Math.max(F2.cirK, c01(k));
+                   const n = Math.floor(c01(k) * 8 + 1e-6);
+                   if (n > (F2.cirN || 0) && n < 8) { F2.cirN = n; F2.cirPing = performance.now() / 1000;
+                     if (worldSfx && !(soundOff && soundOff())) worldSfx('u51brass', 0.2, 1.0 + 0.06 * n, 0); } },
                  onStep: () => { F2.cirK = 1; } };
       },
       circleDone() { F2.cirK = 1; F2.cirDone = true; F2.cirShow = 1; },
@@ -13555,8 +13950,31 @@
       if (bag && bag.visible && F2.on) bag.visible = false;
       F2M.food.visible = false; F2M.spoolPho.visible = false; F2M.spoolTable.visible = false; f2Lift.m.visible = false;
     }
+    /* R110 (Chad's idea 1, "sunbeams with dust in the air at dawn"): DUST CAUGHT IN THE BEAMS (WORLD.sunBeams: a soft shaft of
+       the low sun from each pane down to its patch on the floor): in each beam motes drifting slowly in it, twinkling as they
+       turn in the light, brightest by the glass and gone at the beam's edges, a pure function of the dawn's clock */
+    const F2PD = f2PtsSet(260, { name: 'the dust in the morning beams (R110)' });
+    const _bdU = new THREE.Vector3(0, 1, 0), _bdP1 = new THREE.Vector3(), _bdP2 = new THREE.Vector3(), _cDust = new THREE.Color(1.0, 0.9, 0.72);
+    function f2BeamDust(u, k) {
+      f2PtsBegin(F2PD);
+      const SB = WORLD.sunBeams;
+      if (k > 0.002 && SB && SB.list.length) {
+        const dir = SB.dir; _bdP1.crossVectors(dir, _bdU).normalize(); _bdP2.crossVectors(dir, _bdP1).normalize();
+        SB.list.forEach((B, bi) => {
+          for (let i = 0; i < 40; i++) {
+            const h1 = f2Hash(bi * 101 + i * 1.7), h2 = f2Hash(bi * 53 + i * 2.9), h3 = f2Hash(bi * 29 + i * 4.3), ph = f2Hash(bi * 7 + i * 6.1) * 6.28;
+            const s = 0.06 + 0.88 * h1 + 0.02 * Math.sin(0.1 * u + ph), r1 = (h2 - 0.5) * 0.7 + 0.03 * Math.sin(0.17 * u + ph * 1.3), r2 = (h3 - 0.5) * 0.24 + 0.02 * Math.cos(0.13 * u + ph);
+            const x = B.top.x + dir.x * B.len * s + _bdP1.x * r1 + _bdP2.x * r2, y = B.top.y + dir.y * B.len * s + _bdP1.y * r1 + _bdP2.y * r2 + 0.003 * u, z = B.top.z + dir.z * B.len * s + _bdP1.z * r1 + _bdP2.z * r2;
+            const edge = Math.max(0, 1 - Math.pow(Math.abs(r1) / 0.42, 2)), tw = 0.35 + 0.65 * Math.pow(Math.max(0, Math.sin(u * 1.3 + ph * 5)), 3);
+            f2PtsAdd(F2PD, x, y, z, _cDust, 0.009 + 0.006 * h3, k * edge * tw * (0.45 + 0.55 * (1 - s)));
+          }
+        });
+      }
+      f2PtsEnd(F2PD);
+    }
     function f2DawnFx(u, D, k) {
       f2DustAt(u, f2smo(f2win(u, 0.0, 1.5)));
+      f2BeamDust(u, f2smo(f2win(u, 0.0, 1.5)));
       f2Gold.visible = false; f2GoldPool.q.visible = false; f2GoldCeil.q.visible = false;
       for (const T of F2THREADS) T.m.visible = false; f2Sparks.visible = false; f2Ash.visible = false;
       f2FloorPhone.visible = u < D.door - D.d0; f2Spark.q.visible = false;
