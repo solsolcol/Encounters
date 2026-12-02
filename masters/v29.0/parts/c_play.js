@@ -1920,7 +1920,7 @@
       breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
-      ask: ['u51bthree', 'u51m6a', 'u51heart']
+      ask: ['u51bthree', 'u51m6a', 'u51heart', 'u51brass']             // (R110: the circle's soft ring at each eighth, in every ending)
     };
     /* (R79/R81: WHAT A PHASE WILL NEED, DECODED AT ITS START, its lines first. A film from play warms its own cues only as it
        begins (kit.film), and a cue sounds only from a decoded sample, so a film's first seconds (the keepsake's question at
