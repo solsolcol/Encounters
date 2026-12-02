@@ -4440,7 +4440,12 @@
       stand('w5frontdoor', 0.4, 0, 0, 0, { parent: dp, done: tint(0x5a4a40, 0.55) });
       things.hisDoorSolid = solidBox(0.8, 2.1, 0.1, HIS.door.x, 1.05, LIV.z0 - 0.075);
       const bp = new THREE.Group(); bp.position.set(BED.x0 - 0.075, 0, HIS.bedDoor.hingeZ); bp.name = 'his bedroom door'; hisG.add(bp); things.bedDoorPivot = bp;
-      stand('w4doorleaf', 0, 0, -0.45, Math.PI / 2, { parent: bp, done: (m) => { matteOf(m); tint(0xd8d2c8, 1.2)(m); } });
+      /* R110 (2 Dec 2026, Chad's pick of idea 9, "the bedroom door's ragged edge by its hinge"): his bedroom door was episode 4
+         chapter 4's timber leaf (w4doorleaf), and it stands open square in his films and his play with its hinge edge to the
+         lens; that edge is the generated model's own, torn, its hinges in broken pieces (photographed, run r110door: the home
+         film at 31.5 and 32.5 s, the leaf filling a phone's picture). A door leaf is a few clean shapes, so it is made in code
+         (R13, his word, held to the v25.2 bar): codeDoorLeaf. Her own doors keep the timber leaf: seen from the front only */
+      bp.add(codeDoorLeaf(0.9, 2.04, 0.04));
       bp.rotation.y = -BEDDOOR_OPEN * DEG;                                         // open into the bedroom, square to its wall
       /* (R15, 30 Nov, CLIP's lensclip: at -82 degrees the leaf ran out across the walkway at a slant past its blocker, a thin box
          set square at the hinge, and walking along it his eye came within 2 mm of it, the near plane cutting it open. Opened
@@ -4665,6 +4670,56 @@
          shown in his night looks (HOME, NIGHT: the look 'cityglow') */
       for (let x = LIV.x0 + 0.1; x < LIV.x1 - 0.5; x += 1.25) pool(x + 0.62, 0.0047, LIV.z1 - 1.05, 1.05, 2.1, 0x8faad8, 0.12, { map: rectTex, parent: hisG, look: 'cityglow' });
       pool((LIV.x0 + LIV.x1) / 2, FLAT.ceil - 0.012, LIV.z1 - 0.9, LIV.x1 - LIV.x0 - 0.4, 1.8, 0x8faad8, 0.07, { rx: Math.PI / 2, parent: hisG, look: 'cityglow' });
+    }
+    /* R110 (idea 9): HIS BEDROOM DOOR'S LEAF, made in code: a slab of the door's own width, height and thickness with a real
+       bevel round every edge (a rounded rectangle extruded, its edges bevelled 3.5 mm), dark red-brown wood with its grain
+       running up it (painted on a canvas from a seeded stream: the timber leaf's own colour, which the films were lit for),
+       a satin brass lever and rose on each face at the latch side with a keyhole under, and three hinges along the hinge edge.
+       Laid in the door's pivot (its hinge at the pivot, its width along the pivot's -z, its faces square to x) */
+    function codeDoorLeaf(w, h, t) {
+      const G = new THREE.Group(); G.name = 'his bedroom door (made in code, R110)';
+      const [c, x] = wCanvas(256, 1024), R = rng(51110);
+      x.fillStyle = '#4a1b15'; x.fillRect(0, 0, 256, 1024);
+      for (let i = 0; i < 150; i++) { const a = 0.05 + R() * 0.12, dark = R() < 0.55;
+        x.strokeStyle = dark ? 'rgba(28,7,5,' + a.toFixed(3) + ')' : 'rgba(136,66,48,' + a.toFixed(3) + ')'; x.lineWidth = 0.6 + R() * 2.2; x.beginPath();
+        let px = R() * 256; x.moveTo(px, 0); for (let y = 32; y <= 1024; y += 32) { px += (R() - 0.5) * 2.4; x.lineTo(px, y); } x.stroke(); }
+      for (let i = 0; i < 7; i++) { const cy = R() * 1024, cx = R() * 256, gr = x.createRadialGradient(cx, cy, 2, cx, cy, 40 + R() * 70);
+        gr.addColorStop(0, 'rgba(112,48,34,0.16)'); gr.addColorStop(1, 'rgba(112,48,34,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 1024); }
+      const woodTex = tex(done(THREE, c, true));
+      const mWood = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.55, metalness: 0 }); mats.push(mWood);
+      const mBrass = new THREE.MeshStandardMaterial({ color: 0xd6bd86, roughness: 0.42, metalness: 0.3 }); mats.push(mBrass);
+      const mHole = new THREE.MeshBasicMaterial({ color: 0x0c0806 }); mats.push(mHole);
+      /* the slab */
+      const r = 0.004, sh = new THREE.Shape();
+      sh.moveTo(-w / 2 + r, 0); sh.lineTo(w / 2 - r, 0); sh.quadraticCurveTo(w / 2, 0, w / 2, r); sh.lineTo(w / 2, h - r); sh.quadraticCurveTo(w / 2, h, w / 2 - r, h);
+      sh.lineTo(-w / 2 + r, h); sh.quadraticCurveTo(-w / 2, h, -w / 2, h - r); sh.lineTo(-w / 2, r); sh.quadraticCurveTo(-w / 2, 0, -w / 2 + r, 0);
+      const bev = 0.0035, sg = new THREE.ExtrudeGeometry(sh, { depth: t - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 3 });
+      sg.translate(0, 0, -(t - 2 * bev) / 2);
+      { const uv = sg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / w + 0.5, uv.getY(i) / h); uv.needsUpdate = true; }
+      owned.push(sg); G.add(new THREE.Mesh(sg, mWood));
+      /* the lever, its rose and its keyhole, on each face, 6.5 cm in from the latch edge (+x), the lever toward the hinge */
+      const rose = new THREE.CylinderGeometry(0.026, 0.026, 0.008, 24); rose.rotateX(Math.PI / 2);
+      const neck = new THREE.CylinderGeometry(0.008, 0.009, 0.05, 12); neck.rotateX(Math.PI / 2);
+      const lever = new THREE.BoxGeometry(0.12, 0.016, 0.016), esc = new THREE.CylinderGeometry(0.016, 0.016, 0.006, 20); esc.rotateX(Math.PI / 2);
+      const hole = new THREE.BoxGeometry(0.005, 0.016, 0.002); owned.push(rose, neck, lever, esc, hole);
+      for (const sd of [1, -1]) {
+        const fz = sd * (t / 2), hx = w / 2 - 0.065;
+        const a = new THREE.Mesh(rose, mBrass); a.position.set(hx, 1.0, fz + sd * 0.004); G.add(a);
+        const n = new THREE.Mesh(neck, mBrass); n.position.set(hx, 1.0, fz + sd * 0.029); G.add(n);
+        const l = new THREE.Mesh(lever, mBrass); l.position.set(hx - 0.055, 1.0, fz + sd * 0.054); G.add(l);
+        const e = new THREE.Mesh(esc, mBrass); e.position.set(hx, 0.9, fz + sd * 0.003); G.add(e);
+        const k = new THREE.Mesh(hole, mHole); k.position.set(hx, 0.9, fz + sd * 0.0065); G.add(k);
+      }
+      /* the three hinges on the hinge edge (-x): a leaf on the edge and its knuckle */
+      const knuckle = new THREE.CylinderGeometry(0.0075, 0.0075, 0.09, 14), plate = new THREE.BoxGeometry(0.0025, 0.09, 0.026); owned.push(knuckle, plate);
+      for (const y of [0.24, 1.0, 1.78]) {
+        const p = new THREE.Mesh(plate, mBrass); p.position.set(-w / 2 - 0.0012, y, t / 2 - 0.016); G.add(p);
+        const kn = new THREE.Mesh(knuckle, mBrass); kn.position.set(-w / 2 - 0.006, y, t / 2 - 0.002); G.add(kn);
+      }
+      G.traverse(q => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = false; } });
+      /* (its width along the pivot's -z from the hinge, its faces square to the pivot's x: turned a quarter about up) */
+      G.rotation.y = Math.PI / 2; G.position.set(0, 0.008, -w / 2 - 0.003);
+      return G;
     }
     /* R110 (his idea 1, "sunbeams with dust in the air at dawn"): THE MORNING SUN'S BEAMS through his glass, a soft shaft of
        light from each pane down onto its patch of sun on his floor (the key light's own way in: DAWN's key from +x, +y, +z),
