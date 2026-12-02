@@ -457,3 +457,8 @@ pictures (page images, row 5): only by drawing them in a canvas; the cost to be 
   his word that the first body looked the best, that body's 14 source files went up too (193 MiB, chunks 79 and 80, tip
   4588c25c read back); only his second and third bodies, which nothing uses, are left out by rule. Chapter 4's had
   sat on this machine alone for three days after Meshy's own copies were due to go.
+
+- **E (2 Dec 2026, found while reading for e5c1's R109): episode 3 chapter 1's stair cheek, `sh.closePath()` swallowed into a
+  `//` comment** (src/chapters/e3/e3c1.js, the line ending "where the model's own cheek walls were cut sh.closePath();"). An
+  extruded shape closes its own outline, so nothing drawn differs; an old chapter's finding, listed for Chad and left (v26.12).
+  chaptertest's new check (no code swallowed by a comment) names it as a reminder on every run instead of failing.

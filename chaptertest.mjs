@@ -760,17 +760,24 @@ for (const [k, ch] of Object.entries(chapters)) {
 /* v29.0 (2 Dec 2026): NO CODE SWALLOWED BY A COMMENT (the v19.5 law, broken by 21285dc in episode 5 chapter 1: a targeted edit
    put a call and its `//` comment in front of `if (kit.pose) kit.pose('standing', ...)`, which became part of the comment
    and never ran again). A line that has code before its `//` and a comment that itself ends as a statement does
-   (`);`) and reads like one (an `if (`, a `kit.` or `WORLD.` call, a `const` or `let`) fails, in every chapter and the
-   engine. Proved by breaking it: the swallowed line put back on a copy fails with its file and line */
-{ const swallowed = /\b(if \(|kit\.|WORLD\.|const |let )/;
+   (`);`) and holds a call (`name(` or `a.b(`) fails, in every chapter and the engine. Proved by breaking it: the
+   swallowed line put back on a copy fails with its file and line. A second was found the same day by widening the test
+   from `if (`/`kit.`/`WORLD.`/`const`/`let` to any call: the barrier's `owned.push(f2SparkGeo)`, put back too.
+   OLD: one in a finished chapter, left at his word that an old chapter's finding is listed, never started (v26.12): e3c1's
+   stair cheek, its `sh.closePath()` (an extruded shape closes its own outline, so nothing drawn differs); docs/OPEN-ITEMS.md */
+{ const swallowed = /[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*\(/;
+  const OLD = [['src/chapters/e3/e3c1.js', "where the model's own cheek walls were cut sh.closePath();"]];
   let lines = 0;
   for (const f of [...files.map(x => join(chapDir, x)), join(DIR, 'src', 'main.js')]) {
+    const rel = f.slice(DIR.length).replace(/^\//, '');
     readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
       const c = line.indexOf('//'); if (c < 0) return;
       if (/https?:$/.test(line.slice(0, c))) return;
       const code = line.slice(0, c).trim(), com = line.slice(c + 2);
       lines++;
-      if (code && /\)\s*;\s*$/.test(com) && swallowed.test(com)) errs.push(`${f.slice(DIR.length).replace(/^\//, '')}:${i + 1}: code swallowed by a comment (v19.5): ${line.trim().slice(0, 160)}`);
+      if (!(code && /\)\s*;\s*$/.test(com) && swallowed.test(com))) return;
+      if (OLD.some(([of, txt]) => of === rel && line.includes(txt))) { console.log(`  REMINDER — ${rel}:${i + 1}: an old chapter's swallowed call, listed for Chad and left (v26.12)`); return; }
+      errs.push(`${rel}:${i + 1}: code swallowed by a comment (v19.5): ${line.trim().slice(0, 160)}`);
     });
   }
   console.log(`no code swallowed by a comment: ${!errs.some(e => /swallowed by a comment/.test(e))} (${lines} lines with a comment read)`); }
