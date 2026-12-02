@@ -147,7 +147,9 @@
        sank 5.0 to 5.4 cm into her thigh (467 to 661 of its 946 points over 3 mm under), her left 1.5 to 3.0 cm; lifted 10 and
        6 degrees, 1.3 to 2.5 and 0 to 0.5; 14 and 8, the right at most 1.2 cm at one moment (2 points), the left clear by 0.2
        to 0.8; 18 and 10, both clear, the right by 0.8 to 2.6 cm (over it). So 16 and 9: on her thighs, not over them) */
-    const GRACE_LIFT = { takes: { gsofa: 1 }, R: 16, L: 9 };
+    /* (and `rise`: while her stand-up's take still has her seated, by how far she has NOT risen (its own weight less its risen
+       share, personSettle's riseK), so her hands come up off her thighs as she pushes up and are her take's own once standing) */
+    const GRACE_LIFT = { takes: { gsofa: 1 }, rise: true, R: 16, L: 9 };
     const _lfA = new THREE.Vector3(), _lfB = new THREE.Vector3(), _lfC = new THREE.Vector3(), _lfU = new THREE.Vector3(), _lfQ = new THREE.Quaternion(), _lfR = new THREE.Quaternion();
     function liftInit5(P, O) {
       const bone = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
@@ -162,6 +164,7 @@
     function liftLay5(P) {
       const H = P.lift5; if (!H) return;
       let k = 0; for (const n in H.take) k += (P.w[n] || 0) * H.take[n];
+      if (H.O.rise && P.rise && P.w.rise > 0) k += Math.max(0, P.w.rise - (P.riseK || 0));
       if (!(k > 1e-4)) return; k = Math.min(1, k);
       for (const sd in H.S) {
         const R = H.S[sd], deg = +H.O[sd] || 0; if (!deg) continue;
