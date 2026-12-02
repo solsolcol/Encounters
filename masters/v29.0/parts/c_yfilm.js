@@ -1207,8 +1207,12 @@
     /* her sit (below): where her hips stand in the rise take's standing moment against the group at the seat, facing it
        (x, z in metres, measured on her body: people/RECORD.md), and how long the sofa take takes over from the rise */
     const GR_SIT1 = { off: [0.06, 0.34], out: 0.4 };
-    /* (R85: how much further out than her seat's standing spot she stops and turns, and over how long of her sitting it is given back) */
-    const GRSOFA1 = { clear: 0.09, back: 1.1 };
+    /* (R85: how much further out than her seat's standing spot she stops and turns, and over how long of her sitting it is given back.
+       2 Dec 2026, measured on build 20 as the opening plays (bodyin LIVE): given back over her sit's first 1.1 s, it slid her
+       feet back into the sofa's front before her knees had bent: 57.97 to 58.42 s, up to 5.4 cm in, the frame her legs fold
+       forward (0.8 s in) the last of it. Now 12 cm, all of it kept until 0.9 s into her sit (her legs forward and clear, the
+       measured frames' feet 3.5 cm or more in front of the front), then given back over 0.9 s as she settles onto the seat) */
+    const GRSOFA1 = { clear: 0.12, from: 0.9, back: 0.9 };
     /* (the standing hips' place is READ from her own body once, the first time the film asks: the rise take posed at its
        standing moment with the group at the seat, facing it; GR_SIT1.off is only the fallback for a body with no rise. A
        number of the take, not of the clock, so the film stays a pure function of its clock) */
@@ -1283,7 +1287,7 @@
       else { const e1 = pts[pts.length - 1], e = [e1[0] - fx1 * CL, e1[1] - fz1 * CL], k = smo(c01((t - T.sofaSit) / T.sitBlend));
         const S = T.sitFrom - T.sitTo, E = T.sitEase, u = t - T.sofaSit, x = u - (S - E);
         const c = T.sitFrom - (u < S - E ? u : x < 2 * E ? (S - E) + x - x * x / (4 * E) : S);
-        const back = CL * (1 - smo(c01(u / GRSOFA1.back)));   // (R85: the turn's clearance given back as she lowers)
+        const back = CL * (1 - smo(c01((u - GRSOFA1.from) / GRSOFA1.back)));   // (R85: the turn's clearance given back once her legs are forward)
         if (P.acts.rise) { const f = fSm(c) + back; put(P, lp(e[0], st.x + fx1 * f, k) + (1 - k) * fx1 * back, lp(e[1], st.z + fz1 * f, k) + (1 - k) * fz1 * back, st.ry, 0);
           const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
@@ -1560,6 +1564,11 @@
        picture's foot (`drop` metres under the place it has as he looks down into it), its water seen from above (tilted
        FLOAT1.tilt to the lens), at the one size every bowl is drawn at, S.plan.BOWL_S. The engine's `bowl` and `bottle`
        poses read out of a real hand's range (jointscan, FILMS.md 4) and are not drawn */
+    /* (R89, the jar filled and floating up into his view as his teacher looks at him: photographed on build 19 in the middle,
+       0.13 m low, it stood over his teacher's face; on build 20 0.1 m lower, only its cork showed at the picture's foot, his
+       face filling the frame above it. Beside his face, to its right (his face from 0.105 m left of the middle to 0.033 right
+       at the jar's depth on a phone), whole, its top near his mouth's height: JARBY1) */
+    const JARBY1 = { at: [0.085, -0.115, -0.42], tilt: 0.12 };
     const FLOAT1 = { bowl: { at: [0.043, -0.039, -0.487], tilt: 0.75 }, bottle: { at: [0.0, -0.13, -0.42], tilt: 0.12 },
                      handCard: { at: [0.03, -0.07, -0.40], tilt: -0.35 }, handBottleR: { at: [0.02, -0.11, -0.42], tilt: 0.1 }, handPhone: { at: [0.03, -0.10, -0.40], tilt: -0.9 } };
     /* (hung on the hands' root itself, its other children, his arms, hidden while a thing floats and shown again when none
@@ -1581,13 +1590,13 @@
       g.position.set(A.at[0], A.at[1] - drop - 0.35 * (1 - smo(c01(k))), A.at[2]);
       g.rotation.set(A.tilt, 0, 0); if (sc) g.scale.setScalar(sc);
     }
-    function f1HandsHold(api, which, k, drop = 0) {
+    function f1HandsHold(api, which, k, drop = 0, place) {
       if (!api) return;
       if (F1.held && F1.held !== which) { const gp = PROPS1[holdOf1(F1.held).prop]; if (gp) gp.visible = false; F1.held = null; }
       if (k > 0.001 && which) {
         F1.held = which; const H = holdOf1(which), g = PROPS1[H.prop];
         const sc = which === "bowl" ? ((S && S.plan && S.plan.BOWL_S) || H.s || 1) : (H.s || 1);
-        f1Float1(api, g, FLOAT1[which] || FLOAT1.bottle, k, drop, sc);
+        f1Float1(api, g, place || FLOAT1[which] || FLOAT1.bottle, k, drop, sc);
       } else { if (F1.held) { const g = PROPS1[holdOf1(F1.held).prop]; if (g) g.visible = false; F1.held = null; } f1ArmsBack1(api); }
     }
     /* the water in his bowl: the candle's warm point on it, still; a ring for each drop of wax (from `wax`), and the cord's
@@ -1711,7 +1720,7 @@
         if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb);
           if (notHim && PROPS1.handBowl) PROPS1.handBowl.visible = false; }
         else if (t < T.give) f1HandsHold(api, null, 0);
-        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)), 0.1);   // (floating lower than the walk home holds it: photographed, it stood over his teacher's face)
+        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)), 0, JARBY1);   // (R89: beside his teacher's face, whole: JARBY1)
         cordBottle1(t, T, api);
         f1Track(t, cordKeys1(T));
         /* (the breath of a held shot as he holds the bowl: a slight sway, a smooth function of the clock) */
