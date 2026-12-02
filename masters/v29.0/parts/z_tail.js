@@ -174,19 +174,22 @@
        The strand now snaps at 2.4 s and every moment after it comes 6.2 s sooner (the slow with it: c_yfilm.js CORD_SLOW1);
        M4's end, cut 6.2 s later (u51m4cord from 68.5 s), still lands its full stop on the snap) */
     const D = 6.2;
-    const T = { snap: 8.6 - D, cry: 12.0 - D, c1: 15.0 - D, phone: 24.0 - D, z1: 29.0 - D, wrap: 32.0 - D, c2: 33.0 - D };
+    /* (R94: the packet smoking is held a second longer than the wisp was, so the smoke is seen rising before the cut to
+       Grace: every moment from her crying on is 5.2 s sooner than the old film's, the snap 6.2) */
+    const D2 = D - 1.0;
+    const T = { snap: 8.6 - D, cry: 12.0 - D2, c1: 15.0 - D2, phone: 24.0 - D2, z1: 29.0 - D2, wrap: 32.0 - D2, c2: 33.0 - D2 };
     /* (R93: "After pho says its alright its finished, the camera looks at grace for a long period of silence. Have grace say
        something during this period of silence." Her line in the quiet after his, as she cries, before her phone buzzes) */
     T.gr2 = T.c1 + SECS.ph51c1 + 1.2;                           // "It's quiet now. I feel like myself again."
     T.phone = Math.max(T.phone, T.gr2 + SECS.gr51c2 + 1.0);
-    T.c3 = Math.max(37.5 - D, T.c2 + SECS.ph51c2 + 0.35);      // "Don't let her meet him alone. A friend is medicine too."
-    T.m1 = Math.max(41.0 - D, T.c3 + SECS.ph51c3 + 0.3);       // "I won't. Thank you, Grandmaster."
-    T.g1 = Math.max(43.0 - D, T.m1 + SECS.mk51c1 + 0.25);      // "Thank you."
+    T.c3 = Math.max(37.5 - D2, T.c2 + SECS.ph51c2 + 0.35);      // "Don't let her meet him alone. A friend is medicine too."
+    T.m1 = Math.max(41.0 - D2, T.c3 + SECS.ph51c3 + 0.3);       // "I won't. Thank you, Grandmaster."
+    T.g1 = Math.max(43.0 - D2, T.m1 + SECS.mk51c1 + 0.25);      // "Thank you."
     /* (R89, 2 Dec 2026: "The part after pho says it is finished, his arms is contorted trying to pour the water or something,
        remove the animation. The filled jar can just float up in the user's view while pho looks at the player." No pour and
        no cork now: at T.pour the bowl goes down out of his view onto the cloth; the jar, filled, floats up into it while his
        teacher looks at him) */
-    T.pour = Math.max(44.0 - D, T.g1 + SECS.gr51c1 + 0.3);     // the bowl set down out of his view
+    T.pour = Math.max(44.0 - D2, T.g1 + SECS.gr51c1 + 0.3);     // the bowl set down out of his view
     T.give = T.pour + 1.4;                                      // the filled jar floats up into his view
     T.c4 = T.give + 0.4;                                        // "For your altar."
     T.take = T.give + 1.3;                                      // the jar held before him

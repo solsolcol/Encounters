@@ -1711,7 +1711,7 @@
         if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb);
           if (notHim && PROPS1.handBowl) PROPS1.handBowl.visible = false; }
         else if (t < T.give) f1HandsHold(api, null, 0);
-        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)));
+        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)), 0.1);   // (floating lower than the walk home holds it: photographed, it stood over his teacher's face)
         cordBottle1(t, T, api);
         f1Track(t, cordKeys1(T));
         /* (the breath of a held shot as he holds the bowl: a slight sway, a smooth function of the clock) */
@@ -1806,7 +1806,7 @@
     function cordPacket1(tau, T, t) {
       const g = things.keepsake; if (!g) return;
       f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
-      scorch1(g, 0.6 * smo(c01((tau - T.snap - 0.1) / 1.8)));
+      scorch1(g, 0.6 * smo(c01((t - T.snap - 0.1) / 1.8)));
       const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= T.c3 - WRAP1.cut;
       if (w) { if (white) f1Drop(w, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6); w.visible = white; }
       g.visible = !white;
@@ -1915,7 +1915,9 @@
       const src = g && g.visible ? g : (w && w.visible ? w : g);
       if (!src) { cordSmokeOff1(); return; }
       src.updateWorldMatrix(true, false); src.getWorldPosition(_smk);
-      const top = _smk.y + 0.034, u0 = tau - (T.snap + 0.05);
+      /* (on the FILM's clock, as its sizzle and scream are (z_tail.js), from the snap: on the story's slowed clock it began a
+         second late and had risen 0.7 s of smoke when the shot cut to Grace, photographed: none to be seen) */
+      const top = _smk.y + 0.034, u0 = t - (T.snap + 0.05);
       /* the smoke: puff i leaves the packet at u0 = i * every, lives `life` s, rising and spreading, its own drift and curl */
       for (let i = 0; i < SMOKE1.n; i++) {
         const sp = smokeSp1[i], age = u0 - i * SMOKE1.every;
