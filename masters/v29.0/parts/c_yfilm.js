@@ -1923,8 +1923,10 @@
        frame. The lens now tilts up from the packet as it smokes (cordKeys1, SMOKEAT1), and the smoke climbs 0.32 m, spreading
        wider as it goes. Photographed then in the room's colour: a dark blot on the cloth and nothing over the dark floor
        behind the table. NOW REAL SMOKE: each puff a wisp (smokeTex1: a soft edge broken by turbulence), turning as it climbs,
-       MID GREY, which stands off the white cloth and the dark floor alike, and the vision's negative of each) */
-    const SMOKE1 = { n: 40, every: 0.1, life: 2.6, rise: 0.32, r0: 0.08, r1: 0.36, alpha: 0.85, flecks: 24, fleckFor: 1.5, fleckLife: 0.22, drift: 0.16, spin: 1.4 };
+       MID GREY, which stands off the white cloth and the dark floor alike, and the vision's negative of each. The sizzle's
+       sparks (bright points spat off its top) live only inside the vision the film opens at the snap, whose negative turned
+       each into a dark dot: none drawn, flecks 0; the sizzle is heard (u51sizzle)) */
+    const SMOKE1 = { n: 40, every: 0.1, life: 2.6, rise: 0.32, r0: 0.08, r1: 0.36, alpha: 0.85, flecks: 0, fleckFor: 1.5, fleckLife: 0.22, drift: 0.16, spin: 1.4 };
     /* (each puff's picture: a soft fall-off from its middle broken by four octaves of value noise from a fixed hash, so every
        build draws the same smoke; its edge ragged, its middle uneven, a little lighter where it is thick) */
     const smokeTex1 = (() => {
