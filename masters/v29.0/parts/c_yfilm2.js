@@ -165,6 +165,10 @@
       const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.136), F2SCRMAT); owned.push(scr.geometry); scr.position.z = 0.0062; g.add(scr);
       const src = things.hisPhone && things.hisPhone.userData.model;
       if (src) { const m = src.clone(true); m.traverse(q => { if (q.isMesh) q.frustumCulled = false; }); m.rotation.x = Math.PI / 2; m.position.z = -0.006; g.add(m); }
+      /* (R110, Chad's idea 1, "his phone's light on him at 3 AM": its screen's cold light blooming round it in the dark, as the
+         play's held phone has it (c_play.js holdPhone): drawn first and behind, so the screen stays sharp; dark with the screen) */
+      { const gm = new THREE.SpriteMaterial({ map: glowTex, color: 0x9cc4ff, transparent: true, opacity: 0.38, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false });
+        mats.push(gm); const gs = new THREE.Sprite(gm); gs.name = "his phone's light (the endings, R110)"; gs.scale.set(0.34, 0.42, 1); gs.position.set(0, 0, 0.002); gs.renderOrder = -1; gs.frustumCulled = false; g.add(gs); F2M.phoneLight = gs; }
       return g;
     }
     /* (R17: his phone at a call FLOATS before him with no hand, f2PhoneIn; the held phone of the first builds, turned in his
@@ -1496,6 +1500,7 @@
            still going at seven in the morning, photographed) */
         else if (t < E.bar.lie) f2Screen('call', t - E.connect, E.clock);
         else f2Screen('off');
+        if (F2M.phoneLight) F2M.phoneLight.material.opacity = t < E.bar.lie ? 0.38 : 0;   // (R110: his phone's light, dark with its screen)
         /* (his oven's clock at the ending's own time, in every ending and at dawn: only B's was set, and A's desk picture showed
            11:52 by his phone's 3:03, the world's own setting) */
         worldOven(t >= E.d0 ? '7:10' : k === 'B' ? (t >= E.cut ? '3:41' : '3:03') : k === 'C' ? (t >= E.forced ? E.clock : '3:03') : k === 'D' ? (t >= E.phone ? E.clock : '3:03') : (E.clock || '3:03'));
