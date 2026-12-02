@@ -10541,17 +10541,21 @@
     /* R94 THE PACKET NEUTRALIZED (Chad, 2 Dec 2026: "Instead of showing the red cord from the object going to the holy water
        bowl, why not show the object sizzling up with smoke rising up from it, to illustrate it being neutralized, with
        screaming sounds coming from the object"). The wisp above is no longer called (wispG1 kept hidden). As the strand snaps
-       the packet on the plate SIZZLES: bright flecks spit off its top for a second and a half, and pale smoke rises from it
-       in soft puffs, thick at first and thinning, curling as it climbs and spreading as it thins, over four and a half
-       seconds of the story's clock (the slow carries it); its cloth darkens as if scorched (cordPacket1); the sizzle and a
+       the packet on the plate SIZZLES: bright flecks spit off its top for a second and a half, and dark smoke rises from it
+       in soft puffs, thick at first and thinning, curling as it climbs and spreading as it thins, over six and a half
+       seconds of the film's clock (its sounds' clock); its cloth darkens as if scorched (cordPacket1); the sizzle and a
        thin scream come out of it (z_tail.js). Each puff and fleck is a pure function of the story's clock (a hash of its
        number, no stream: a seek lands on the same smoke), drawn with the world as soft unlit cards, normal-blended (grey
        smoke over the white cloth, never summed to white: v8.8), no light added (v9.4) */
-    const SMOKE1 = { n: 24, every: 0.12, life: 2.4, rise: 0.42, r0: 0.03, r1: 0.17, alpha: 0.5, flecks: 16, fleckFor: 1.5, fleckLife: 0.18 };
+    /* (2 Dec 2026, photographed on build 20: the film opens Spirit Vision as the strand snaps, and the vision draws the world
+       as a black-and-white NEGATIVE: pale smoke over the white cloth came out a shade off the cloth's own dark and could not
+       be seen in a single frame. DARK smoke now, larger and denser, for longer: over the white cloth it is dark in the room's
+       own colour, and in the vision's negative it is light over the cloth's dark: seen either way) */
+    const SMOKE1 = { n: 40, every: 0.1, life: 2.6, rise: 0.5, r0: 0.06, r1: 0.32, alpha: 0.75, flecks: 16, fleckFor: 1.5, fleckLife: 0.18 };
     const smokeH1 = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
     const smokeMat1 = [], smokeSp1 = [], fleckSp1 = [];
     for (let i = 0; i < SMOKE1.n; i++) {
-      const m = new THREE.SpriteMaterial({ map: softDot(), color: 0x9d968c, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      const m = new THREE.SpriteMaterial({ map: softDot(), color: 0x2a2420, transparent: true, opacity: 0, depthWrite: false, fog: false });
       mats.push(m); smokeMat1.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 3; world.add(sp); smokeSp1.push(sp);
     }
     for (let i = 0; i < SMOKE1.flecks; i++) {
