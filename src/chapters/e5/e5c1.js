@@ -94,13 +94,14 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 82 of 82 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 87 of 87 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv51o1': 1.15, 'zv51o2': 5.51, 'zv51o3': 4.57, 'zv51r1': 3.21, 'zv51r2': 2.89, 'zv51r3': 3.13, 'zv51r4': 4.49,
-    'zv51r5': 4.19, 'zv51r6': 3.29, 'zv51c1': 2.97, 'zv51c2': 2.97, 'zv51h1': 2.01, 'zv51n1': 2.17, 'zv51n2': 5.37,
-    'zv51n3': 2.25, 'zv51n4': 3.85, 'zv51x1': 1.05, 'zv51A1': 4.81, 'zv51B1': 4.25, 'zv51B2': 2.81, 'zv51B3': 1.29,
-    'zv51B4': 1.61, 'zv51C1': 2.41, 'zv51C2': 2.97, 'zv51C3': 3.45, 'zv51D1': 1.29, 'zv51D2': 2.97, 'zv51w1': 1.69,
-    'zv51w2': 3.05, 'zv51A': 2.49, 'zv51B': 2.49, 'zv51C': 3.05, 'zv51D': 2.81,
+    'zv51r5': 4.19, 'zv51r6': 3.29, 'zv51s1': 2.81, 'zv51s2': 2.57, 'zv51s3': 2.33, 'zv51s4': 1.93, 'zv51c1': 2.97,
+    'zv51c2': 2.97, 'zv51h1': 2.01, 'zv51n1': 2.17, 'zv51n2': 5.37, 'zv51n3': 2.25, 'zv51n4': 3.85, 'zv51x1': 1.05,
+    'zv51A1': 4.81, 'zv51B1': 4.25, 'zv51B2': 2.81, 'zv51B3': 1.29, 'zv51B4': 1.61, 'zv51C1': 2.41, 'zv51C2': 2.97,
+    'zv51C3': 3.45, 'zv51D1': 1.29, 'zv51D2': 2.97, 'zv51w1': 1.69, 'zv51w2': 3.05, 'zv51A': 2.49, 'zv51B': 2.49,
+    'zv51C': 3.05, 'zv51D': 2.81,
     /* Grandmaster Pho */
     'ph51o1': 1.42, 'ph51r1': 4.38, 'ph51r2': 3.28, 'ph51r3': 3.84, 'ph51r4': 1.84, 'ph51r5': 2.24, 'ph51k1': 2.81,
     'ph51k2': 3.85, 'ph51ratana': 44.38, 'ph51s1': 2.49, 'ph51c1': 2.73, 'ph51c2': 5.37, 'ph51c3': 4.41,
@@ -109,7 +110,7 @@
     'ph51B1': 2.09, 'ph51B2': 2.76, 'ph51B3': 4.57, 'ph51B4': 4.89, 'ph51C1': 0.92, 'ph51C2': 4.54, 'ph51C3': 7.29,
     'ph51D1': 0.93, 'ph51D2': 4.01, 'ph51D3': 4.39, 'ph51D4': 2.39, 'ph51w1': 3.93, 'ph51w2': 7.37, 'ph51w3': 6.31,
     /* Grace */
-    'gr51o1': 2.65, 'gr51r1': 3.72, 'gr51r2': 1.28, 'gr51r3': 1.18, 'gr51c1': 1.09,
+    'gr51o1': 2.65, 'gr51r1': 3.72, 'gr51r2': 1.28, 'gr51r3': 1.18, 'gr51c2': 3.49, 'gr51c1': 1.09,
     /* Marcus */
     'mk51o1': 3.91, 'mk51o2': 2.22, 'mk51r1': 2.45, 'mk51r2': 1.53, 'mk51c1': 2.41
   };
@@ -142,11 +143,16 @@
     'ph51k2': ['ph', 'keepsake', "Hold the water. Whatever happens, keep it still."],
     'ph51ratana': ['ph', 'keepsake', "Yaṅ-kiñci vittaṁ idha vā huraṁ vā Saggesu vā yaṁ ratanaṁ paṇītaṁ Na no samaṁ atthi Tathāgatena. Idam-pi Buddhe ratanaṁ paṇītaṁ Etena saccena suvatthi hotu. Khayaṁ virāgaṁ amataṁ paṇītaṁ Yad-ajjhagā Sakyamunī samāhito Na tena dhammena sam’atthi kiñci. Idam-pi dhamme ratanaṁ paṇītaṁ Etena saccena suvatthi hotu. Yam-buddha-seṭṭho parivaṇṇayī suciṁ Samādhim-ānantarik’aññam-āhu Samādhinā tena samo na vijjati. Idam-pi dhamme ratanaṁ paṇītaṁ Etena saccena suvatthi hotu."],
     'ph51s1': ['ph', 'breaking', "Slowly. Again."],
+    'zv51s1': ['zv', 'breaking', "The holy water bowl, it's shaking..."],
+    'zv51s2': ['zv', 'breaking', "Why is it so hard to balance it?"],
+    'zv51s3': ['zv', 'breaking', "It's pushing back against me."],
+    'zv51s4': ['zv', 'breaking', "Steady. Keep it still."],
     'ph51c1': ['ph', 'cord', "It's alright. It's finished."],
     'zv51c1': ['zv', 'cord', "For the first time all evening, she let it ring."],
     'ph51c2': ['ph', 'cord', "Rest tonight. Tomorrow, stay close to people who listen to you."],
     'ph51c3': ['ph', 'cord', "Don't let her meet him alone. A friend is medicine too."],
     'mk51c1': ['mk', 'cord', "I won't. Thank you, Grandmaster."],
+    'gr51c2': ['gr', 'cord', "It's quiet now. I feel like myself again."],
     'gr51c1': ['gr', 'cord', "Thank you."],
     'ph51c4': ['ph', 'cord', "For your altar."],
     'ph51c5': ['ph', 'cord', "You held it well."],
@@ -203,8 +209,8 @@
     open: ['zv51o1', 'zv51o2', 'mk51o1', 'ph51o1', 'mk51o2', 'gr51o1', 'zv51o3'],
     room: ['zv51r1', 'ph51r1', 'zv51r2', 'ph51r2', 'zv51r3', 'ph51r3', 'zv51r4', 'ph51r4', 'zv51r5', 'gr51r1', 'mk51r1', 'zv51r6', 'gr51r2', 'gr51r3', 'mk51r2', 'ph51r5'],
     keepsake: ['ph51k1', 'ph51k2', 'ph51ratana'],
-    breaking: ['ph51s1'],
-    cord: ['ph51c1', 'zv51c1', 'ph51c2', 'ph51c3', 'mk51c1', 'gr51c1', 'ph51c4', 'ph51c5', 'zv51c2'],
+    breaking: ['ph51s1', 'zv51s1', 'zv51s2', 'zv51s3', 'zv51s4'],
+    cord: ['ph51c1', 'zv51c1', 'ph51c2', 'ph51c3', 'mk51c1', 'gr51c2', 'gr51c1', 'ph51c4', 'ph51c5', 'zv51c2'],
     home: ['zv51h1'],
     night: ['zv51n1', 'zv51n2', 'zv51n3', 'zv51n4'],
     barrier: ['ph51x1', 'ph51x2', 'ph51x3', 'ph51x4', 'ph51jina', 'ph51x5', 'zv51x1', 'ph51x6'],
@@ -370,6 +376,7 @@
       objPour: 'Pour water into the bowl.',
       objLight: 'Light the candle.',
       objWatch: 'Watch Grace. Find what is pulling her.',
+      objGlass: 'Look at the window reflection.',              // (R87: Chad's words, the full stop mine: the one look left)
       objVision: 'Open Spirit Vision and look at Grace.',
       hotJug: 'Pour the water',
       hotLighter: 'Light the candle',
@@ -406,7 +413,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download (about 29 MB of these). The films and the play cue each by its literal name; until every one
      is, this list keeps them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C1 FX */
-  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51carpet', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cork', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wax', 'u51wburn', 'u51whoosh', 'u51wick', 'u51wrist', 'u51zip'];
+  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51carpet', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51scream', 'u51sizzle', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wburn', 'u51whoosh', 'u51wick', 'u51zip'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's
      4.3, 5, 8, 9 and 12). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v29.0/WORLD.md writes every one of them out for PLAY and FILMS.
@@ -3969,7 +3976,11 @@
       him:    { x: WORLD_AT.kneel.x, z: WORLD_AT.kneel.z, ry: WORLD_AT.kneel.ry },   // he kneels at Pho's right, by her windows
       sofa:   { x: 0.5, z: -0.35, w: 1.5, d: 0.87, seat: 0.51 * SOFA_LOW, ry: 0 },   // (seat: its cushions' top, measured 0.51 at the file's height; drawn at SOFA_LOW of it)   // her two-seat sofa, its back to the door
       grace:  { x: 0.42, z: -0.25, ry: 0 },   // (PLAY, 27 Nov: from z -0.32, with the sofa made lower, R16: her knees past its front face)                           // where she sits on it (her right-hand seat, facing him and Pho)
-      rattan: { x: -1.55, z: -0.95, ry: 0.77, seat: 0.42 },   // (seat: its cushion's top, measured)           // the rattan chair by the door, turned to the table: Marcus
+      /* (R91, 2 Dec 2026: "Reposition marcus and marcus's chair so that the red cord dont look like its going to him, move him
+         to the left slightly away from the door area." From his kneeling eye (1.45, 1.9) the chair at (-1.55, -0.95) stood
+         219 to 228 degrees round and the door 222 to 229, so the red line's end at the door was behind Marcus. Moved along
+         the same distance to 237 degrees, to the left of the door and 2 m from it; still turned to the table) */
+      rattan: { x: -2.02, z: -0.36, ry: 1.03, seat: 0.42 },   // (seat: its cushion's top, measured)           // the rattan chair by the door, turned to the table: Marcus
       door:   { x: FRONT.x0, z: -2.375, w: 0.95, hingeZ: -2.85 },     // her front door, in the back wall off the landing
       shelf:  { x: -1.6, z: 2.78, ry: Math.PI },                      // the bookshelf against the +z wall
       fan:    { x: 0.45, z: 0.75 },                                   // the ceiling fan over the table
@@ -6560,6 +6571,7 @@
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.04; }
     }
     function worldFrame(wdt, st) {
+      if (st !== 'cine') talkTick5();   // (R86: Grace's speaking look, before the looks are laid)
       peopleTick(wdt, st !== 'cine');
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }
@@ -6724,8 +6736,19 @@
       const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
       if (P.talkTake && !(P === cast.grace && grace5.up)) talk(P, SECS[name] || 2.5);
-      gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
-      after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gazeRest(P); });
+      /* (R86: Grace's look while she speaks is a point moved about the lens as she talks, made every frame: talkTick5) */
+      if (P === cast.grace) { P.talk5 = { t0: wallNow(), secs: SECS[name] || 2.5 }; P.talkTg5 = P.talkTg5 || [0, 0, 0]; talkTick5(); gaze(P, P.talkTg5, { secs: 0.7, reach: 0.7 }); }
+      else gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
+      after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && (P.gaze.target === 'lens' || P.gaze.target === P.talkTg5)) gazeRest(P); });
+    }
+    /* R86: the point Grace looks at while she speaks in play, the lens moved by talkNod5 (c_yfilm.js) on the wall's clock, made
+       every frame before the people's looks are laid (worldFrame) */
+    const _tk5 = new THREE.Vector3();
+    function talkTick5() {
+      const P = cast.grace; if (!P || !P.talk5 || !P.talkTg5) return;
+      camera.getWorldPosition(_tk5);
+      const g = talkNod5(P, wallNow() - P.talk5.t0, P.talk5.secs, [_tk5.x, _tk5.y, _tk5.z]);
+      P.talkTg5[0] = g[0]; P.talkTg5[1] = g[1]; P.talkTg5[2] = g[2];
     }
     /* A LINE IS A BEAT, HEARD OR NOT (e3c3's law): a muted game speaks it silently on its own length, a line whose bytes
        have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
@@ -6896,7 +6919,9 @@
       if (phase === 'room') {
         if (!play.found.has('w')) { o = W.objPour; wp = SPOT.jug; }
         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.lighter; }
-        else if (looksFound() < 4) { o = W.objWatch; wp = nextLook(); }
+        /* (R87, 2 Dec 2026: "If the only objective left is the window reflection objective, make the objective label update and
+           change to 'Look at the window reflection'") */
+        else if (looksFound() < 4) { o = looksFound() === 3 && !play.found.has('g') ? W.objGlass : W.objWatch; wp = nextLook(); }
         else if (!play.found.has('v')) { o = W.objVision; urge = true; }
       }
       else if (phase === 'night') {
@@ -7554,7 +7579,13 @@
       WORLD.reflect.set('graceUp', { k: up ? 1 : 0 });
       WORLD.reflect.set('grace', up ? { k: 0, face: null } : (inRoom ? { k: 1, face: half + angTo(half, door) * k } : { k: 1 }));
       /* (R61: while her rise is on, her body carried forward over her planted feet, by the take's own time) */
-      if (G.acts.rise) { const w = G.acts.rise.getEffectiveWeight(), st = STATION.room.grace;
+      /* (R85, 2 Dec 2026: "Grace still clips into the sofa before trying to sit down". This is the PLAY's stand-ups' carry, and
+         it ran under the films too (this tick runs every frame): the opening's sit and the keepsake's stand put her by the
+         film's own clock, then this put her on her seat by the take's weight, drawn so. MEASURED as the opening plays
+         (tools/probes/bodyin.mjs LIVE): at the sit's first frames her standing body stood 0.44 m back inside the sofa, both legs
+         through it, and came forward over 0.3 s. A film owns her place: F1.film, set by each film's begin and cleared by
+         its end) */
+      if (G.acts.rise && !F1.film) { const w = G.acts.rise.getEffectiveWeight(), st = STATION.room.grace;
         if (w > 0.001 || grace5.fwd) { const f = riseFwd(G.acts.rise.time) * Math.min(1, w); grace5.fwd = w > 0.001;
           G.group.position.x = st.x + Math.sin(st.ry) * f; G.group.position.z = st.z + Math.cos(st.ry) * f; } }
     }
@@ -8043,7 +8074,7 @@
       warm('breaking');
       if (things.holyBowl) things.holyBowl.visible = true;
       if (WORLD.candleLit) WORLD.candleLit('candle2', true);
-      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: true });
+      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: true, tense: new Set(), shk: { t: -1, dy: 0, dx: 0 } });
       holdBowl(true);
       if (kit.lens) kit.lens(isNarrow() ? 50 : 44, { secs: 0.6 });
       if (kit.vision) { kit.vision(true); kit.vision({ lock: true, why: W.visionHeld }); }
@@ -8053,6 +8084,26 @@
       objectiveFor({ complete: false });
       const run = play.run; after(0.4, () => { if (live(run)) surge(0, false); });
     }
+    /* R95 (2 Dec 2026, Chad: "during the mini game, have some player voicelines to add tension to the game. Like 'the holy water
+       bowl, it's shaking.. ' , 'why is it so hard to balance it' etc"): his four lines over the seesaw, each once a run, his
+       thoughts while the chant goes on (the line queue waits for any live voice: v5.30): the first surge's first tip toward
+       the edge, the second surge's first flip, the third surge's start, and its first tip toward the edge */
+    const TENSE5 = { tip: 0.6 };
+    function tense(key) { if (!brk.tense || brk.tense.has(key)) return; brk.tense.add(key); say(key); }
+    /* R96 (2 Dec 2026, Chad: "Whenever the seesaw changes direction, add a screen shake effect and add small damage to
+       awareness"): each flip shakes the picture for a third of a second (the look, laid on as deltas and taken off again
+       every frame: v11.1, so his own look stays his) and costs 1 Awareness (a minigame's price, paid on the spot through
+       evCut: v9.3) */
+    const SHAKE5 = { amp: 0.016, decay: 0.09, secs: 0.34 };
+    function flipShake5(stop) {
+      const S0 = brk.shk; if (!S0) return;
+      yaw.rotation.y -= S0.dy; pitch.rotation.x -= S0.dx; S0.dy = 0; S0.dx = 0;
+      if (stop) { S0.t = -1; return; }
+      const e = wallNow() - S0.t; if (!(S0.t >= 0 && e >= 0 && e < SHAKE5.secs)) return;
+      const a = SHAKE5.amp * Math.exp(-e / SHAKE5.decay);
+      S0.dy = a * Math.sin(e * 90); S0.dx = 0.7 * a * Math.sin(e * 67 + 1.3);
+      yaw.rotation.y += S0.dy; pitch.rotation.x += S0.dx;
+    }
     function surge(i, again) {
       if (phase !== 'breaking' || !kit || !kit.event) return;
       brk.i = i; const run = play.run, first = i === 0 && !again;
@@ -8060,10 +8111,16 @@
         prompt: W.evStillTitle,
         secs: SURGE[i], band: BRK.band, push0: BRK.push0[i], push1: BRK.push1[i], tap: BRK.tap, wrong: BRK.wrong,
         flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], flipTo0: BRK.to0[i], flipTo1: BRK.to1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
-        onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 }); },
-        onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a); },
-        onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); sfx5('u51whoosh', 0.3); }
+        onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 });
+          if (i === 2) after(1.6, () => { if (live(run)) tense('zv51s3'); }); },   // (R95) "It's pushing back against me."
+        onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a);
+          flipShake5(false);                                                                      // (R96: the flip's shake, frame by frame)
+          if (Math.abs(a) > TENSE5.tip) { if (i === 0) tense('zv51s1'); else if (i === 2) tense('zv51s4'); } },   // (R95) the bowl shaking; "Steady. Keep it still."
+        onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); sfx5('u51whoosh', 0.3);
+          if (brk.shk) brk.shk.t = wallNow(); kit.award('awareness', -1, { minigame: true });   // (R96) the shake, and a little Awareness
+          if (i === 1) tense('zv51s2'); }                                                        // (R95) "Why is it so hard to balance it?"
       }).then(r => {
+        flipShake5(true);                                                                         // (R96: no shake left laid on the look)
         if (!live(run) || !r || r.aborted) return;
         RATANA.swell(false); if (kit.tremble) kit.tremble(0, { secs: 0.6 });
         if (!r.ok && r.score === 0 && !brk.retook && !r.skipped && r.t < SURGE[i] - 0.05) { spill(i); return; }
@@ -8448,7 +8505,7 @@
        said early in a phase waited on its decode behind the phase's music. Now each phase decodes, at its start, the lines it
        can say and every cue of the films it leads into, read from the films themselves: the room the keepsake's, the breaking
        the cord's and home's. The endings are the decision's, warmed by the engine with the decision) */
-    const LINE_WARM = { room: /^(zv|ph|gr|mk)51r/, breaking: /^ph51s/, night: /^(zv51n|zv51x|ph51x)/ };
+    const LINE_WARM = { room: /^(zv|ph|gr|mk)51r/, breaking: /^(ph51s|zv51s)/, night: /^(zv51n|zv51x|ph51x)/ };   // (R95: his seesaw lines with the breaking's)
     /* (R81: AND WHAT IS DONE WITH IS LET GO. Every decoded sample stayed decoded to the chapter's end: about 480 MB by the
        endings, on a phone the page the browser throws away in the background. At each hand-off what nothing later can ask for
        is let go (the engine's releaseSounds: its bytes stay in the pack, so a replay decodes it again): the opening's own as
@@ -8581,7 +8638,8 @@
       if (kit && kit.captions) kit.captions(null);
       RATANA.reset(); playClear(); soundReset();
       Object.assign(room5, { t0: 0, ups: 0, phoneAt: 0 }); Object.assign(grace5, { up: false, reflK: 0, reflWant: 0, feetAt: null, fwd: false }); if (WORLD.reflect) { WORLD.reflect.set('graceUp', { k: 0 }); WORLD.reflect.set('grace', { k: 1, face: null }); } Object.assign(glass5, { n: 0, t: 0, wait: 0, from: null, idle: 0, lastLooks: -1 });
-      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: false, drift: 0, share: undefined });
+      flipShake5(true);
+      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: false, drift: 0, share: undefined, tense: new Set(), shk: { t: -1, dy: 0, dx: 0 } });
       Object.assign(night5, { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, handed: false });
       fx.waterK = 0; fx.pourT = 0; fx.phoneLit = 0; fx.footRun = 0; footSet(0); lastPos = null;
       if (things.holyBowl) things.holyBowl.visible = true; if (things.hisPhone) things.hisPhone.visible = true; if (things.bottle) things.bottle.visible = false;
@@ -8977,6 +9035,31 @@
       if (A.tk === rest[0]) { pose(P, rest[0], rest[4] ? rT : rT + 0.6 * (t - s.t0) * W, !!rest[3]); return; }   // (a windowed rest stays in its window as he talks: build 9)
       pose(P, A.tk, tt(A), true, rest[0], 1 - W, rT);
     }
+    /* R86 (2 Dec 2026, Chad: "When grace talks, her head can subtly move to show that shes talking"). While a line of hers is
+       said, the point her look is on moves a little up and down (two quick nods' rhythm, 4 degrees at most) and from side to
+       side (a slower turn, under 3), eased in over its first 0.2 s and out over 0.35 s past its end; her head follows it by
+       the look it already has (lookNow, natLook: within a neck's reach), no bone turned any other way. A pure function of
+       the time since the line began: a film's clock in a film (P.talkF1, [[start, seconds], ...]), the wall's in play
+       (c_play.js speakerStarts, talkTick5) */
+    const TALKNOD5 = { pitch: 0.07, yaw: 0.045, inT: 0.2, outT: 0.35 };
+    const _tn5 = new THREE.Vector3(), _tn5d = new THREE.Vector3(), _tn5r = new THREE.Vector3(), _tn5u = new THREE.Vector3(0, 1, 0), _tn5q = new THREE.Quaternion();
+    function talkNod5(P, u, secs, tg) {
+      if (!P || !P.head || !tg || !(u >= 0) || u > secs + TALKNOD5.outT) return tg;
+      const env = smo(c01(u / TALKNOD5.inT)) * (1 - smo(c01((u - secs) / TALKNOD5.outT)));
+      if (!(env > 0)) return tg;
+      const dp = TALKNOD5.pitch * env * (0.6 * Math.sin(u * 2 * Math.PI * 1.9) + 0.4 * Math.sin(u * 2 * Math.PI * 3.1 + 1.1));
+      const dy = TALKNOD5.yaw * env * Math.sin(u * 2 * Math.PI * 0.8 + 0.4);
+      P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_tn5);
+      _tn5d.set(tg[0] - _tn5.x, tg[1] - _tn5.y, tg[2] - _tn5.z);
+      _tn5r.crossVectors(_tn5d, _tn5u); if (_tn5r.lengthSq() < 1e-8) return tg; _tn5r.normalize();
+      _tn5d.applyQuaternion(_tn5q.setFromAxisAngle(_tn5r, dp)).applyQuaternion(_tn5q.setFromAxisAngle(_tn5u, dy));
+      return [_tn5.x + _tn5d.x, _tn5.y + _tn5d.y, _tn5.z + _tn5d.z];
+    }
+    function f1Talk(P, t, tg) {
+      const L = P && P.talkF1; if (!L) return tg;
+      for (const [t0, secs] of L) { const u = t - t0; if (u >= 0 && u <= secs + TALKNOD5.outT) return talkNod5(P, u, secs, tg); }
+      return tg;
+    }
     /* A LOOK THAT MOVES FROM ONE THING TO THE NEXT (chapter 5's fmGaze): `list` [[t, target, secs], ...] (a point, a function
        of one, or 'lens'), each from its own time, carried from the last over its secs (0.6) */
     const _f1G = new THREE.Vector3();
@@ -8987,9 +9070,9 @@
       if (t < list[0][0]) return;
       const A = list[i], B = list[i - 1], u = B ? smo(c01((t - A[0]) / (A[2] || 0.6))) : smo(c01((t - A[0]) / (A[2] || 0.6)));
       const ga = at(A[1]); if (!ga) return;
-      if (!B) { lookNow(P, ga, k * u, reach, down); return; }
+      if (!B) { lookNow(P, f1Talk(P, t, ga), k * u, reach, down); return; }
       const gb = at(B[1]); const tg = u >= 1 || !gb ? ga : lp3(gb, ga, u);
-      lookNow(P, tg, k, reach, down);
+      lookNow(P, f1Talk(P, t, tg), k, reach, down);   // (R86: her head moving as she talks)
     }
 
     /* ---------------------------------------------------------------- A THING IN A HAND (chapter 5's handHold5): its offset
@@ -9526,7 +9609,7 @@
       inEye:   [[-1.55, 2.0], [-0.3, 2.55], [1.2, 2.42], [1.45, 1.9]],
       graceIn: { x: -2.05, z: -2.3, ry: Math.PI / 2 - 0.3 },             // just inside her door, a step back and aside from it (clear of its leaf), facing the room
       graceSofa: [[-2.05, -2.3], [-0.75, -1.3], [-0.5, 0.3], [0.38, 0.42]],
-      marcusIn: [[-2.3, -1.95], [-1.85, -1.5], [-1.6, -1.05]]
+      marcusIn: [[-2.3, -1.95], [-2.24, -1.3], [-2.1, -0.62]]   // (R91: to his chair's new place, along the wall away from the door)
     };
     FILMS1.open = {
       begin(api, s) {
@@ -9775,6 +9858,8 @@
     /* her sit (below): where her hips stand in the rise take's standing moment against the group at the seat, facing it
        (x, z in metres, measured on her body: people/RECORD.md), and how long the sofa take takes over from the rise */
     const GR_SIT1 = { off: [0.06, 0.34], out: 0.4 };
+    /* (R85: how much further out than her seat's standing spot she stops and turns, and over how long of her sitting it is given back) */
+    const GRSOFA1 = { clear: 0.09, back: 1.1 };
     /* (the standing hips' place is READ from her own body once, the first time the film asks: the rise take posed at its
        standing moment with the group at the seat, facing it; GR_SIT1.off is only the fallback for a body with no rise. A
        number of the take, not of the clock, so the film stays a pure function of its clock) */
@@ -9793,6 +9878,7 @@
     const gsofaUp1 = (t) => GSOFA_WIN[0] + GSOFA_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / GSOFA_WIN[2]));
     function openGrace1(t, T) {
       const P = cast.grace; if (!P) return;
+      P.talkF1 = [[T.gr1, SECS.gr51o1]];   // (R86: her line at her door)
       const shown = t > T.lock + 0.2; f1Show(P, shown); if (!shown) { PROPS1.grPhone.visible = false; if (WORLD.reflect) WORLD.reflect.set('grace', { face: null }); return; }
       if (!P.ready) return;
       if (t < T.inn) {
@@ -9832,7 +9918,12 @@
          Now it is averaged over 0.36 s of take, so she settles back into the sofa and comes to rest, no corner in it) */
       const fSm = (c) => { let a = 0; for (let j = -3; j <= 3; j++) a += riseFwd(Math.max(T.sitTo, c + j * 0.06)); return a / 7; };
       const st = STATION.room.grace, off = graceSitOff1(P, st, T), fS = fSm(T.sitFrom), fx1 = Math.sin(st.ry), fz1 = Math.cos(st.ry);
-      const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * fS, st.z + off[1] + fz1 * fS]]);
+      /* (R85, 2 Dec 2026: "Grace still clips into the sofa before trying to sit down". MEASURED as the opening plays
+         (tools/probes/bodyin.mjs LIVE): turning to the seat at her walk's end, her feet went 7 cm into the sofa's front for 1.6 s
+         (standing, a foot either side of her, one of them swept toward the sofa as she turned). She stops and turns
+         GRSOFA1.clear further out, and that distance is given back over the sit's first GRSOFA1.back s, as she lowers) */
+      const CL = GRSOFA1.clear;
+      const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * (fS + CL), st.z + off[1] + fz1 * (fS + CL)]]);
       const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
       /* (R74, 1 Dec 2026: "When grace is about to sit on the sofa in the intro cutscene, she still jerks and moves positions in an
          abrupt manner before sitting down". Read every 0.02 s: at her walk's end she spun 95 degrees on the spot in half a second
@@ -9840,10 +9931,11 @@
          end, her hips at 0.62 m a second one frame and still the next. Now the turn takes T.sitTurn (1.3 s, under 110 degrees a
          second), and the take slows to its stop over its last T.sitEase s, at no faster than its own pace) */
       if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0, turn: T.sitTurn });
-      else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
+      else { const e1 = pts[pts.length - 1], e = [e1[0] - fx1 * CL, e1[1] - fz1 * CL], k = smo(c01((t - T.sofaSit) / T.sitBlend));
         const S = T.sitFrom - T.sitTo, E = T.sitEase, u = t - T.sofaSit, x = u - (S - E);
         const c = T.sitFrom - (u < S - E ? u : x < 2 * E ? (S - E) + x - x * x / (4 * E) : S);
-        if (P.acts.rise) { const f = fSm(c); put(P, lp(e[0], st.x + fx1 * f, k), lp(e[1], st.z + fz1 * f, k), st.ry, 0);
+        const back = CL * (1 - smo(c01(u / GRSOFA1.back)));   // (R85: the turn's clearance given back as she lowers)
+        if (P.acts.rise) { const f = fSm(c) + back; put(P, lp(e[0], st.x + fx1 * f, k) + (1 - k) * fx1 * back, lp(e[1], st.z + fz1 * f, k) + (1 - k) * fz1 * back, st.ry, 0);
           const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
           else pose(P, 'rise', c, false, GR_REST1[0], 1 - k, restTime1(GR_REST1, t)); }
@@ -9938,7 +10030,7 @@
       frame(t) {
         const T = KS51, api = F1.api; F1.t = t;
         /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
-        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.chant) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });
+        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.lift) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });   // (R88: M2 goes as the bowl is lifted)
         WORLD.cloth(1); WORLD.candleLit('candle1', true);
         keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn
@@ -9974,7 +10066,7 @@
          picture); the packet is seen on the plate after the cut; the wax falls into the bowl from above the picture, where
          his hand was never drawn) */
       f1Lean(P, 0, -0.55 * turnK);
-      f1Gaze(P, t, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], keepGraceH1(t, T))], [T.place - 0.4, [ON_CLOTH.plate.x, CLOTH_Y, ON_CLOTH.plate.z], 0.6], [T.turn, 'lens', 0.8], [T.wax - 1.0, [ON_CLOTH.bowl.x + 0.3, 0.72, ON_CLOTH.bowl.z + 0.35], 0.8]], 0.85, 0.75, 0.03);
+      f1Gaze(P, t, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], keepGraceH1(t, T))], [T.place - 0.4, [ON_CLOTH.plate.x, CLOTH_Y, ON_CLOTH.plate.z], 0.6], [T.turn, 'lens', 0.8], [T.down - 0.6, [ON_CLOTH.bowl.x + 0.3, 0.72, ON_CLOTH.bowl.z + 0.35], 0.8]], 0.85, 0.75, 0.03);
     }
     /* SHE STANDS TO GIVE IT (photographed 27 Nov: seated on her sofa and he on his cushion, they sit 2.2 m apart across the
        table, and two seated arms with all the lean a body has reach 1.6 m: her hand and his palm never met, 0.4 m and more
@@ -10006,6 +10098,7 @@
     const keepGraceStep1 = () => 0;
     const keepGraceH1 = (t, T) => lp(GRACE_HEAD_SEATED, KEEPG1.head, keepGraceUp1(t, T));
     function keepGrace1(t, T) {
+      if (cast.grace) cast.grace.talkF1 = null;   // (R86: she says nothing in this film)
       const P = cast.grace; if (!P || !P.ready) return;
       f1LeanBack(P);
       const st = STATION.room.grace;
@@ -10084,9 +10177,10 @@
       const lifted = t >= T.lift;
       const wb = things.holyBowl; if (wb) wb.visible = !lifted;
       /* (lifted into the picture's foot as he watches his teacher, raised as his look goes down into it, 26.4 to 33.4 s) */
-      const up = smo(c01((t - T.lift - 0.4) / (T.wax - 2.0 - T.lift)));
+      /* (R88: raised as his look goes down into it, by T.down: no drops of wax, the seesaw next) */
+      const up = smo(c01((t - T.lift - 0.4) / Math.max(0.5, T.down - T.lift - 0.4)));
       f1HandsHold(api, "bowl", lifted ? smo(c01((t - T.lift) / 1.2)) : 0, BOWLDROP1 * (1 - up));
-      f1Water(t, T.wax, lifted ? 1 : 0);
+      f1Water(t, null, lifted ? 1 : 0);
     }
     /* WHAT HIS HANDS HOLD in a film (his left hand under it, drawn in the hands' pass: kit.hold; the engine's own pose for
        it at k: `bowl`, episode 4 chapter 4's holy water, the left palm under it; `bottle`, episode 3 chapter 5's, both hands
@@ -10210,9 +10304,9 @@
         /* (the bowl rises in his hands over the picture's lower half, drawn over the world: photographed 27 Nov, its rim crossed
            his teacher's mouth. The look goes a little lower, so his face stands above the rim as he watches it lifted) */
         { t: T.lift + 0.4, name: 'pho', eye, at: () => { const f = phoFace(); return [f[0] + 0.15, f[1] - 0.42, f[2] - 0.05]; }, fp: 52, fd: 44 },
-        /* INSERT, his eyes looking down into the bowl in his hands: the candle tilted over it, three drops of wax */
-        { t: T.wax - 1.6, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
-        { t: T.end - 1.6, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
+        /* his eyes looking down into the bowl in his hands (R88: no drops of wax now: the seesaw's brief comes up on it) */
+        { t: T.down, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
+        { t: T.end - 1.2, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
         /* (the lens opens to the event's own as its brief comes up: the breaking begins on this view) */
         { t: T.end - 0.05, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.95, fp: 50, fd: 44 }
       ];
@@ -10229,7 +10323,8 @@
     /* THE SLOW (the plan's 4.4: once in play's story, on the film's own clock): the story's clock runs at 0.35 of the film's
        from SL0, eased into and out of it over a third of a second each way, so no speed steps; every picture of the snap reads
        the story's clock; the sounds are on the film's (they are what is heard as it happens) */
-    const CORD_SLOW1 = { a: 8.0, b: 12.0, k: 0.35, ramp: 0.3 };
+    /* (R92: from the snap's 2.4 s, 6.2 s sooner as every moment of the film is: z_tail.js CD51) */
+    const CORD_SLOW1 = { a: 1.8, b: 5.8, k: 0.35, ramp: 0.3 };
     function cordTau1(t) {
       const { a, b, k, ramp } = CORD_SLOW1;
       /* the story's clock is the integral of a speed that eases from 1 to k over [a, a + ramp] and back over [b - ramp, b] */
@@ -10254,7 +10349,7 @@
         WORLD.cloth(1); WORLD.candleLit('candle1', true);
         /* Spirit Vision: the film opens it as the strand snaps, for three seconds of the film's (its 8 to 11), then home */
         f1Vision(t, T.snap - 0.05, 0.45, T.snap + 2.6, 1.4);
-        cordPho1(t, T); cordGrace1(t, T, t); cordMarcus1(t, T); cordPacket1(t, T, t); cordWisp1(t, tau, T);
+        cordPho1(t, T); cordGrace1(t, T, t); cordMarcus1(t, T); cordPacket1(t, T, t); cordSmoke1(t, tau, T);   // (R94: the smoke, not the wisp)
         /* (R64: her reflection, standing and turned to the stairs while the pull held her, is her own again as the strand
            snaps: seated, as she is) */
         f1ReflUp(t < T.snap);
@@ -10262,10 +10357,12 @@
         /* (at the picture's foot below the packet and the people across the table, BOWLDROP1; his hands hidden in the two
            inserts that are not his eyes, from behind her shoulder and from above the plate) */
         const notHim = t >= T.phone && t < T.phone + 2.45;   // (the insert over her shoulder is not his eyes: the bowl he holds is not in it)
-        if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb, T.snap + 0.55);
+        /* (R94: no ring spreads across the water: no wisp touches it now. R89: the bowl goes down out of his view onto the
+           cloth (no hand of his teacher's takes it), and the jar, filled, floats up into his view from T.give, no hand drawn) */
+        if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb);
           if (notHim && PROPS1.handBowl) PROPS1.handBowl.visible = false; }
-        else if (t < T.take) f1HandsHold(api, null, 0);
-        else f1HandsHold(api, 'bottle', smo(c01((t - T.take) / 0.7)));
+        else if (t < T.give) f1HandsHold(api, null, 0);
+        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)));
         cordBottle1(t, T, api);
         f1Track(t, cordKeys1(T));
         /* (the breath of a held shot as he holds the bowl: a slight sway, a smooth function of the clock) */
@@ -10278,6 +10375,7 @@
         f1HandsHold(F1.api, null, 0); glintMat1.opacity = 0; ringMat1.opacity = 0; if (things.holyBowl) things.holyBowl.visible = true; F1.api = null;
         PROPS1.clothBottle.visible = false; if (PROPS1.pourBowl) PROPS1.pourBowl.visible = false; if (PROPS1.spool) PROPS1.spool.visible = false; if (things.bottle) things.bottle.visible = false;
         if (PROPS1.wrapped) PROPS1.wrapped.visible = false; if (things.keepsake) things.keepsake.visible = true; f1LeanBack(cast.pho);
+        scorchBack1(); cordSmokeOff1();   // (R94: the packet's own colours back, the smoke away)
         { const ph = herPhone1(); if (ph && F1.phoneRy != null) { ph.rotation.set(0, F1.phoneRy, 0); ph.position.y = F1.phoneY; } F1.phoneRy = null; phoneLit1.m.opacity = 0; phoneLit1.q.visible = false; }
         }
     };
@@ -10295,13 +10393,14 @@
       const untie = 0, bind = f1Env(tau, T.wrap - 0.6, T.pour - 0.4, 0.6, 0.6), work = Math.min(1, untie + bind);
       /* (his shoulders turned to his student, a third of a right angle, to take the bowl from him and to hold the bottle out to
          him, square to the cloth for the pour and the cork between: his look to him goes the rest) */
-      const toHim = Math.max(f1Env(tau, T.pour - 0.9, T.pour + 1.0, 0.6, 0.6), f1Env(tau, T.give - 0.5, T.end + 9, 0.9, 0.5));
+      /* (R89: turned to him from the moment the bowl goes down, and held there while the jar floats up to him) */
+      const toHim = f1Env(tau, T.pour - 0.5, T.end + 9, 0.9, 0.5);
       /* (bent over the packet as he works it: measured 27 Nov, seated and leaning half a radian his hands reach about 0.6 m
          out from his cushion, and the plate stands 1.0 m from it (ON_CLOTH.plate: a layout call put to WORLD, the report); at
          0.65 rad his hands reach the place it is asked to move to) */
       /* (and his shoulders turned a little to his left, to it: 27 Nov, photographed, at 0.65 rad square to the cloth his right
          hand fell short of the packet and hung by the incense) */
-      f1Lean(P, 0.68 * work + 0.22 * f1Env(tau, T.pour - 0.3, T.take + 0.8, 0.6, 0.7), -0.5 * toHim + 0.3 * work);   // (at 0.75 his chest met the incense sticks' tips: clipscan)
+      f1Lean(P, 0.68 * work, -0.5 * toHim + 0.3 * work);   // (at 0.75 his chest met the incense sticks' tips: clipscan. R89: no lean into a pour)
       /* (each palm placed so its fingertips, about 9.5 cm on along the fingers, come to the packet's top at its near corners:
          27 Nov, with the plate moved within his reach, palms 7 and 17 cm from the packet put his left fingertips 1.7 cm down
          into the plate and his right ones on the cloth 13 cm from the knot) */
@@ -10310,33 +10409,16 @@
       if (work > 0.001) { const w = 0.012 * Math.sin(tau * 7.3);
         handTo(P, 'L', [pk[0] + 0.0 + w, pk[1] + 0.108, pk[2] + 0.08], [-0.2, -0.7, -0.6], [0.1, -0.65, 0.75], work, { out: 0.22, down: 0.25 });
         handTo(P, 'R', [pk[0] + 0.076 - w, pk[1] + 0.109, pk[2] + 0.056], [-0.5, -0.7, -0.4], [0.25, -0.6, 0.75], work, { out: 0.22, down: 0.25 }); }
-      /* THE POUR (27 Nov: the first build set the bowl back on the cloth untouched and laid his hand on the bottle while the
-         pour was heard): his right hand takes the bowl from his student, carries it by its rim over the bottle standing on
-         the cloth before him, tilts it and pours, and sets it down at its place; his left hand steadies the bottle the while;
-         then his right hand corks it (POUR1, cordBowl1 carries the bowl where the hand is) */
-      const pr = pourAt1(tau, T);
-      /* (his hand on the bowl's near rim: the fingers over it and down inside, the palm to the bowl, turned to the bottle.
-         27 Nov, photographed: palm up, his hand lay flat over the water) */
-      if (pr.k > 0.001) { const dx = CB1.x - pr.hand[0], dz = CB1.z - pr.hand[2], L = Math.max(1e-3, Math.hypot(dx, dz)), ux = dx / L, uz = dz / L;
-        handTo(P, 'R', pr.hand, [0.3 * ux, -0.95, 0.3 * uz], [ux, 0.1, uz], pr.k, { out: 0.24, down: 0.25 }); }
-      const steady = f1Env(tau, T.pour + 0.85, T.pour + 3.55, 0.4, 0.3);
-      /* (his palm against the bottle's side, his fingers round its front: 27 Nov, clipscan, 3.5 cm off its middle his fingers
-         went through it, 287 crossings) */
-      /* (his left hand steadies the bottle where it reaches it: a bottle before his right knee is out of its reach) */
-      if (steady > 0.001 && CB1.x < 0.5) handTo(P, 'L', [CB1.x - 0.05, CLOTH_Y + 0.07, CB1.z + 0.02], [0.2, -0.3, -0.9], [1, 0.1, 0.1], steady, { out: 0.22, down: 0.28 });
-      const cork = f1Env(tau, T.pour + 3.0, T.pour + 3.6, 0.25, 0.2);
-      if (cork > 0.001) handTo(P, 'R', [CB1.x + 0.005, CLOTH_Y + 0.17, CB1.z + 0.01], [-0.1, -0.9, -0.3], [0.2, 0.2, 0.95], cork, { out: 0.24, down: 0.25 });
-      const give = f1Env(tau, T.give, T.take + 0.7, 0.9, 0.6);
-      /* (the bottle held out to him on his palm, his fingers along his forearm's line toward him: measured 27 Nov, the fingers
-         turned to his side bent his wrist back 105 degrees, past a real wrist's 70) */
-      /* (held out at GIVE1, on the line from his eyes to his teacher's face and below it, so one picture holds the face and
-         the bottle and his hands rise to it there: 27 Nov, held out to 1.04, 0.74, 1.62 it stood 34 degrees off his look, out
-         of a phone's picture) */
-      if (give > 0.001) { const g = smo(c01((tau - T.give) / 0.9)); handTo(P, 'R', [lp(CB1.x, GIVE1[0], g), lp(CLOTH_Y + 0.12, GIVE1[1], g), lp(CB1.z, GIVE1[2], g)], [0.75, -0.2, -0.1], [0, 1, 0.2], give, { out: 0.25, down: 0.25 }); }
-      f1Gaze(P, tau, [[0, pk], [T.snap + 1.0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 1.0], [T.wrap - 0.4, pk, 0.7], [T.c2 + 0.2, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 0.7], [T.c3, () => f1Head(cast.marcus, [KEEP1.mkStand.x, 1.6, KEEP1.mkStand.z], 1.6), 0.8], [T.pour - 0.4, 'lens', 0.8], [T.pour + 1.0, [CB1.x, CLOTH_Y + 0.05, CB1.z], 0.6], [T.give, 'lens', 0.8]], 0.85, 0.75, 0.03);
+      /* (R89, 2 Dec 2026: "The part after pho says it is finished, his arms is contorted trying to pour the water or something,
+         remove the animation. The filled jar can just float up in the user's view while pho looks at the player." THE POUR,
+         the steadying hand, the cork and the bottle held out on his palm, all laid on his arms by code, are gone: his hands
+         rest; the bowl goes down out of his student's view and the filled jar floats up into it (the frame above), while
+         he looks at him) */
+      f1Gaze(P, tau, [[0, pk], [T.snap + 1.0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 1.0], [T.wrap - 0.4, pk, 0.7], [T.c2 + 0.2, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 0.7], [T.c3, () => f1Head(cast.marcus, [KEEP1.mkStand.x, 1.6, KEEP1.mkStand.z], 1.6), 0.8], [T.pour - 0.4, 'lens', 0.8]], 0.85, 0.75, 0.03);   // (R89: on him from the bowl going down, through the jar floating up)
     }
     function cordGrace1(tau, T, t) {
       const P = cast.grace; if (!P || !P.ready) return;
+      P.talkF1 = [[T.gr2, SECS.gr51c2], [T.g1, SECS.gr51c1]];   // (R86: her two lines in it, on the film's clock its sounds are on)
       const st = STATION.room.grace; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* her long breath out, then quiet crying, her hands over her face (her written take's EARLY window only: its later fold
          to her knees is far more than the plan's "cries quietly": people/RECORD.md 4); her phone; her small thank you */
@@ -10364,9 +10446,18 @@
       else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, MK_REST1, [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.55]]); }
       f1Gaze(P, tau, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED)], [T.c3 - 0.2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.8]], 0.8, 0.75, 0.04);
     }
+    /* (R94: the packet's cloth darkened as if scorched as it smokes, by the story's clock; every colour kept and given back) */
+    const SCORCH1 = new Map(), SCORCHTO1 = new THREE.Color(0x2a1d14);
+    function scorch1(g, k) {
+      g.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) { if (!mt || !mt.color) continue;
+        if (!SCORCH1.has(mt)) SCORCH1.set(mt, mt.color.clone());
+        mt.color.copy(SCORCH1.get(mt)).lerp(SCORCHTO1, k); } });
+    }
+    function scorchBack1() { for (const [mt, c] of SCORCH1) mt.color.copy(c); }
     function cordPacket1(tau, T, t) {
       const g = things.keepsake; if (!g) return;
       f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
+      scorch1(g, 0.6 * smo(c01((tau - T.snap - 0.1) / 1.8)));
       const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= T.c3 - WRAP1.cut;
       if (w) { if (white) f1Drop(w, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6); w.visible = white; }
       g.visible = !white;
@@ -10447,6 +10538,59 @@
       /* (the faint ring round his wrist is not drawn: R17, no wrist of his is: wristRing1 is kept, never shown) */
       wristMat1.opacity = 0;
     }
+    /* R94 THE PACKET NEUTRALIZED (Chad, 2 Dec 2026: "Instead of showing the red cord from the object going to the holy water
+       bowl, why not show the object sizzling up with smoke rising up from it, to illustrate it being neutralized, with
+       screaming sounds coming from the object"). The wisp above is no longer called (wispG1 kept hidden). As the strand snaps
+       the packet on the plate SIZZLES: bright flecks spit off its top for a second and a half, and pale smoke rises from it
+       in soft puffs, thick at first and thinning, curling as it climbs and spreading as it thins, over four and a half
+       seconds of the story's clock (the slow carries it); its cloth darkens as if scorched (cordPacket1); the sizzle and a
+       thin scream come out of it (z_tail.js). Each puff and fleck is a pure function of the story's clock (a hash of its
+       number, no stream: a seek lands on the same smoke), drawn with the world as soft unlit cards, normal-blended (grey
+       smoke over the white cloth, never summed to white: v8.8), no light added (v9.4) */
+    const SMOKE1 = { n: 24, every: 0.12, life: 2.4, rise: 0.42, r0: 0.03, r1: 0.17, alpha: 0.5, flecks: 16, fleckFor: 1.5, fleckLife: 0.18 };
+    const smokeH1 = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const smokeMat1 = [], smokeSp1 = [], fleckSp1 = [];
+    for (let i = 0; i < SMOKE1.n; i++) {
+      const m = new THREE.SpriteMaterial({ map: softDot(), color: 0x9d968c, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      mats.push(m); smokeMat1.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 3; world.add(sp); smokeSp1.push(sp);
+    }
+    for (let i = 0; i < SMOKE1.flecks; i++) {
+      const m = new THREE.SpriteMaterial({ map: softDot(), color: 0xfff2d8, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 4; world.add(sp); fleckSp1.push(sp);
+    }
+    const _smk = new THREE.Vector3();
+    function cordSmokeOff1() { for (const sp of smokeSp1) sp.visible = false; for (const sp of fleckSp1) sp.visible = false; }
+    function cordSmoke1(t, tau, T) {
+      wispG1.visible = false; wristMat1.opacity = 0;
+      const g = things.keepsake, w = PROPS1.wrapped;
+      const src = g && g.visible ? g : (w && w.visible ? w : g);
+      if (!src) { cordSmokeOff1(); return; }
+      src.updateWorldMatrix(true, false); src.getWorldPosition(_smk);
+      const top = _smk.y + 0.034, u0 = tau - (T.snap + 0.05);
+      /* the smoke: puff i leaves the packet at u0 = i * every, lives `life` s, rising and spreading, its own drift and curl */
+      for (let i = 0; i < SMOKE1.n; i++) {
+        const sp = smokeSp1[i], age = u0 - i * SMOKE1.every;
+        if (age < 0 || age > SMOKE1.life) { sp.visible = false; continue; }
+        const u = age / SMOKE1.life, ax = smokeH1(i, 1) - 0.5, az = smokeH1(i, 2) - 0.5, ph = smokeH1(i, 3) * 6.283;
+        const y = top + SMOKE1.rise * Math.pow(u, 0.75);
+        const curl = 0.035 * u * Math.sin(ph + age * 3.1);
+        sp.position.set(_smk.x + ax * 0.04 + (ax * 0.12 + curl) * u, y, _smk.z + az * 0.03 + (az * 0.1 - curl * 0.6) * u);
+        sp.scale.setScalar(SMOKE1.r0 + (SMOKE1.r1 - SMOKE1.r0) * Math.pow(u, 0.7) * (0.8 + 0.4 * smokeH1(i, 4)));
+        /* (thick at first, thinning: the first puffs the densest, each fading in quickly and out slowly) */
+        const strength = 1 - 0.65 * i / SMOKE1.n;
+        smokeMat1[i].opacity = SMOKE1.alpha * strength * Math.min(1, age / 0.12) * Math.pow(1 - u, 1.4);
+        sp.visible = smokeMat1[i].opacity > 0.004;
+      }
+      /* the sizzle: flecks spitting off the packet's top, each a brief bright point thrown up and out */
+      for (let i = 0; i < SMOKE1.flecks; i++) {
+        const sp = fleckSp1[i], at = smokeH1(i, 7) * SMOKE1.fleckFor, age = u0 - at;
+        if (age < 0 || age > SMOKE1.fleckLife) { sp.visible = false; continue; }
+        const u = age / SMOKE1.fleckLife, ang = smokeH1(i, 8) * 6.283, out = 0.02 + 0.05 * smokeH1(i, 9);
+        sp.position.set(_smk.x + Math.cos(ang) * out * u, top + 0.06 * u - 0.05 * u * u, _smk.z + Math.sin(ang) * out * u);
+        sp.scale.setScalar(0.006 + 0.004 * smokeH1(i, 10));
+        sp.material.opacity = 0.95 * (1 - u); sp.visible = true;
+      }
+    }
     /* THE BOTTLE (on the cloth by his teacher's right knee): filled and corked there, held out to him, taken into his hands;
        THE BOWL back on the cloth once his teacher has it; THE SPOOL of white thread out for the binding, the packet's cloth
        wrapped white as the hands work (a white wrap over the red: the knot's red is covered) */
@@ -10498,7 +10642,9 @@
       const bb = new THREE.Box3().setFromObject(m); BOWL1.R = Math.max(0.04, (bb.max.x - bb.min.x + bb.max.z - bb.min.z) / 4); BOWL1.H = Math.max(0.02, bb.max.y - bb.min.y); });
     function cordBowl1(t, T) {
       const W = things.holyBowl, g = PROPS1.pourBowl, pr = pourAt1(t, T), P = cast.pho;
-      const set = t >= T.pour + 3.0, held = t >= T.pour + 0.9 && !set;
+      /* (R89: nobody pours from it: the cloth's own bowl is back at its place as his goes down out of his view, and the copy
+         that his teacher's hand carried is never shown) */
+      const set = t >= T.pour + 0.9, held = false;
       /* (the bowl at the one size every bowl is drawn at, PLAY's S.plan.BOWL_S (0.62 of the file, 0.198 m across: PLAY.md 2),
          from his hands to his teacher's, eased onto the cloth's bowl's own place and turn, and the cloth's own shown again
          there. 27 Nov, photographed: drawn at the file's size it was 0.45 m across in one of his hands) */
@@ -10522,7 +10668,8 @@
     function cordBottle1(t, T, api) {
       const b = PROPS1.clothBottle;
       cordBowl1(t, T);
-      if (b) { const on = t >= T.pour + 0.9 && t < T.take + 0.2;
+      /* (R89: filled and corked on the cloth from the bowl's setting down, until it floats up to him at T.give) */
+      if (b) { const on = t >= T.pour + 0.9 && t < T.give;
         if (on) { if (t < T.give) { f1Drop(b, CB1.x, CLOTH_Y, CB1.z, 0); }
           else { const P = cast.pho; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1PalmOn(P, 'Right', _f1A, 0.012); if (pm) f1Drop(b, pm.x, pm.y, pm.z, 0); } } }   // (stood on his palm held out: his seated body has no finger bones, and at f1Palm it stood 5 cm under his wrist)
         b.visible = on; }
@@ -13273,9 +13420,15 @@
        keep their own spacing (his teacher's turn, his word, the bowl lifted, the wax) but for the 1.5 s taken out before the
        wax: the film is 5.75 s shorter) */
     T.turn = T.onPlate + 2.4;
-    Object.assign(T, { k2: T.turn + 1.0, lift: T.turn + 4.0, chant: T.turn + 8.5, wax: T.turn + 11.5, m4: T.turn + 14.5 });
+    Object.assign(T, { k2: T.turn + 1.0, lift: T.turn + 4.0 });
     T.k2 = Math.max(T.k2, T.k1 + SECS.ph51k1 + 0.4);
-    T.end = T.turn + 18.5;
+    /* (R88, 2 Dec 2026: "Before the see saw mini game starts, why was there 3 drop of water into the holy water bowl? Was that
+       necessary? I think that part can be removed and go straight into the minigame". The three drops of wax let fall into
+       the water from his teacher's candle, 7 s of the film before the seesaw, are cut: the bowl lifted into his hands as his
+       teacher asks him to hold the water, his look down into it as the words end, and the seesaw's brief on that view. The
+       film is 10.3 s shorter) */
+    T.down = Math.max(T.lift + 2.4, T.k2 + SECS.ph51k2 + 0.8);    // his look down into the bowl in his hands
+    T.end = T.down + 1.8;
     return T;
   })();
   function filmKeepsake(c, s, api) {
@@ -13289,12 +13442,11 @@
     sfx(T.k2, 'ph51k2', 1);                                                    // "Hold the water. Whatever happens, keep it still."
     sfx(T.lift - 0.18, 'u51bowlup', 0.7);                                      // brass lifted off the cloth, the water's small slap
     /* (R77: the chant no longer begins in this film: it is the seesaw's, from its first surge's start: c_play.js RATANA.stanza) */
-    sfx(T.wax - 0.03, 'u51wax', 0.6); sfx(T.wax + 1.5 - 0.03, 'u51wax', 0.6); sfx(T.wax + 3.0 - 0.03, 'u51wax', 0.6);   // a tiny hiss with each drop
+    /* (R88: no drops of wax, and so no hiss of them: u51wax retired) */
     /* (R81: M4 comes in from its loop, the breaking's own, which the play then carries: the 103 s piece decoded 40 MB for these
        4 s and was never heard again) */
-    /* (R77/R73: and from where the chant began, now the seesaw's, so the bowl lifted and the wax are not left in a hush: M4 rises
-       under them as M2 goes, 10 s into the breaking) */
-    sfx(T.chant - 0.5, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
+    /* (R77/R73, R88: M4 rises under the bowl lifted into his hands as M2 goes, and hands over to the breaking's own) */
+    sfx(T.lift + 0.2, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
     step(T.end, () => F.end());
     /* (it ends on its own view, the lens down into the bowl in his hands: the breaking begins there, PLAY.md 2) */
     c.keep.view = true;
@@ -13303,14 +13455,28 @@
   /* THE CORD (the plan's 9.3): from the breaking, straight into home. Where a measured line runs past the plan's next
      second, the next waits for it (his teacher's two lines to Grace and Marcus are 5.37 and 4.41 s: the bottle at 47 s) */
   const CD51 = (() => {
-    const T = { snap: 8.6, cry: 12.0, c1: 15.0, phone: 24.0, z1: 29.0, wrap: 32.0, c2: 33.0 };
-    T.c3 = Math.max(37.5, T.c2 + SECS.ph51c2 + 0.35);          // "Don't let her meet him alone. A friend is medicine too."
-    T.m1 = Math.max(41.0, T.c3 + SECS.ph51c3 + 0.3);           // "I won't. Thank you, Grandmaster."
-    T.g1 = Math.max(43.0, T.m1 + SECS.mk51c1 + 0.25);          // "Thank you."
-    T.pour = Math.max(44.0, T.g1 + SECS.gr51c1 + 0.3);         // the bowl to his teacher; the pour; the cork
-    T.give = T.pour + 3.5;                                      // the bottle held out to him (after the pour and the cork: c_yfilm.js pourAt1)
+    /* (R92, 2 Dec 2026: "After finishing the mini game there is a long delay of silence before the red cord from the object
+       goes to the holy water bowl". The film opened on 8.6 s of the packet before its strand snapped, held there by the
+       chant's last verse until R77 made the chant the seesaw's, ending with it: 8.6 s of a still packet and quiet music.
+       The strand now snaps at 2.4 s and every moment after it comes 6.2 s sooner (the slow with it: c_yfilm.js CORD_SLOW1);
+       M4's end, cut 6.2 s later (u51m4cord from 68.5 s), still lands its full stop on the snap) */
+    const D = 6.2;
+    const T = { snap: 8.6 - D, cry: 12.0 - D, c1: 15.0 - D, phone: 24.0 - D, z1: 29.0 - D, wrap: 32.0 - D, c2: 33.0 - D };
+    /* (R93: "After pho says its alright its finished, the camera looks at grace for a long period of silence. Have grace say
+       something during this period of silence." Her line in the quiet after his, as she cries, before her phone buzzes) */
+    T.gr2 = T.c1 + SECS.ph51c1 + 1.2;                           // "It's quiet now. I feel like myself again."
+    T.phone = Math.max(T.phone, T.gr2 + SECS.gr51c2 + 1.0);
+    T.c3 = Math.max(37.5 - D, T.c2 + SECS.ph51c2 + 0.35);      // "Don't let her meet him alone. A friend is medicine too."
+    T.m1 = Math.max(41.0 - D, T.c3 + SECS.ph51c3 + 0.3);       // "I won't. Thank you, Grandmaster."
+    T.g1 = Math.max(43.0 - D, T.m1 + SECS.mk51c1 + 0.25);      // "Thank you."
+    /* (R89, 2 Dec 2026: "The part after pho says it is finished, his arms is contorted trying to pour the water or something,
+       remove the animation. The filled jar can just float up in the user's view while pho looks at the player." No pour and
+       no cork now: at T.pour the bowl goes down out of his view onto the cloth; the jar, filled, floats up into it while his
+       teacher looks at him) */
+    T.pour = Math.max(44.0 - D, T.g1 + SECS.gr51c1 + 0.3);     // the bowl set down out of his view
+    T.give = T.pour + 1.4;                                      // the filled jar floats up into his view
     T.c4 = T.give + 0.4;                                        // "For your altar."
-    T.take = T.give + 1.3;                                      // his hands take it
+    T.take = T.give + 1.3;                                      // the jar held before him
     T.c5 = T.c4 + SECS.ph51c4 + 0.45;                           // "You held it well."
     T.wrist = T.c5 + SECS.ph51c5 + 0.3;                         // his look drops to his wrist for 1.5 s
     T.z2 = T.wrist;                                             // "My part was small. I only held the water."
@@ -13328,14 +13494,20 @@
     step(T.snap, () => { const ch = stage && stage.chant; if (ch && ch.state && ch.state().on && ch.stop) ch.stop(); });
     sfx(T.snap - 0.6, 'u51vison', 0.55);                                     // Spirit Vision forced open as the strand goes
     sfx(T.snap - 0.86, 'u51snap', 0.85);                                       // a taut string snapping (its reverse swell before it)
-    sfx(T.snap + 0.1 - 0.25, 'u51whoosh', 0.7);                                // a low whoosh crossing toward him
-    sfx(T.snap + 0.4 - 0.15, 'u51wrist', 0.65);                                // a thin glassy ring as it touches his wrist
+    /* (R94, 2 Dec 2026: "Instead of showing the red cord from the object going to the holy water bowl, why not show the
+       object sizzling up with smoke rising up from it, to illustrate it being neutralized, with screaming sounds coming from
+       the object". No wisp, so no whoosh toward him and no glassy ring at his wrist (u51wrist retired): the packet sizzles
+       as the strand goes (u51sizzle, its hit at 0.15 s) and a thin scream comes out of it (u51scream, its hit at 0.92 s,
+       its peak a second after the snap), the smoke rising from it: c_yfilm.js cordSmoke1) */
+    sfx(T.snap + 0.05 - 0.15, 'u51sizzle', 0.75);                              // the packet sizzling
+    sfx(T.snap + 1.0 - 0.92, 'u51scream', 0.62);                               // a thin scream out of it
     sfx(T.snap + 2.7, 'u51visoff', 0.45);
     /* (R68: M4's end, as the plan's 9.3 has it and it never sounded: its third surge under the last of the chant, the snap's full
        stop on the strand's (8.6 s), 1.5 s of silence, the warm chord at 10.2 s and its resolution under the words after; it
        takes over from the breaking's loop of M4, which the film lets go, fading in over its first 2 s) */
     sfx(0, 'u51m4cord', 0.5); sfxFade(T.black, T.end - 0.15, 'u51m4cord');
     sfx(T.c1, 'ph51c1', 1);                                                    // "It's alright. It's finished."
+    sfx(T.gr2, 'gr51c2', 1);                                                   // (R93) "It's quiet now. I feel like myself again."
     sfx(T.phone, 'u51buzz', 0.55); sfx(T.phone + 0.85, 'u51buzz', 0.55); sfx(T.phone + 1.7, 'u51buzz', 0.5);   // her phone's vibration
     sfx(T.phone + 3.0 - 0.07, 'u51facedown', 0.6);                             // face down
     sfx(T.z1, 'zv51c1', 1);                                                    // "For the first time all evening, she let it ring."
@@ -13345,7 +13517,7 @@
     sfx(T.m1 - 1.6, 'u51knot', 0.45);                                          // the thread wound and knotted
     sfx(T.m1, 'mk51c1', 1);                                                    // "I won't. Thank you, Grandmaster."
     sfx(T.g1, 'gr51c1', 1);                                                    // "Thank you."
-    sfx(T.pour + 1.2, 'u51cork', 0.65);                                       // the pour from the bowl into the bottle (its trickle 0.2 to 1.7 s into it), then its cork
+    /* (R89: no pour and no cork, so no trickle and no cork's pop: u51cork retired) */
     sfx(T.c4, 'ph51c4', 1);                                                    // "For your altar."
     sfx(T.c5, 'ph51c5', 1);                                                    // "You held it well."
     sfx(T.z2, 'zv51c2', 1);                                                    // "My part was small. I only held the water."
