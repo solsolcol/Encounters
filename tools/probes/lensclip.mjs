@@ -315,6 +315,13 @@ export async function reachFilm(p, job, { PHONE, ASK = 'ask' }) {
       if (!self) {
         await p.waitForFunction((ph) => window.__enc.stage.phase === ph.split(':')[0] && window.__enc.getState() === 'play', ph, { timeout: 600000, polling: 500 });
         await blackDown(p); await p.waitForTimeout(1500);
+        /* (VISOFF=1: a phase that holds Spirit Vision open (e5c1's breaking) has it let go and shut first, as play does
+           before the film that follows it; without it every picture of that film is drawn through the vision's grey) */
+        if (process.env.VISOFF === '1') {
+          await p.evaluate(() => { const k = window.__enc.kit; if (k && k.vision) { k.vision(null); k.vision(false); } });
+          await p.waitForFunction(() => { const k = window.__enc.kit, v = k && k.vision ? k.vision() : null; return !v || (!v.on && !(v.k > 0.001)); },
+            null, { timeout: 180000, polling: 500 }).catch(() => {});
+        }
         await p.evaluate((k) => window.__enc.kit.film(k), key);
       }
     }
