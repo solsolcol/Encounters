@@ -781,17 +781,17 @@
           const v = (0.7 + 0.9 * h4) * M, up = (0.2 + 0.6 * h5) * M, g = 2.6 * M, a2 = 0.5 * g * age * age;
           const x = p.x + (_wRad.x * v + _wUp.x * up) * age + _wDown.x * a2, y = p.y + (_wRad.y * v + _wUp.y * up) * age + _wDown.y * a2, z = p.z + (_wRad.z * v + _wUp.z * up) * age + _wDown.z * a2;
           const q = age / life; _cMix.copy(_cSparkHot).lerp(_cSparkCool, Math.min(1, q * 1.4));
-          f2PtsAdd(Bp, x, y, z, _cMix, 0.0032 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
+          f2PtsAdd(Bp, x, y, z, _cMix, 0.0042 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
         }
         /* embers */
-        for (let j = 0; j < 20; j++) {
+        for (let j = 0; j < 32; j++) {
           const h1 = f2Hash(j * 6.1 + 0.13), h2 = f2Hash(j * 7.3 + 0.29), h3 = f2Hash(j * 8.9 + 0.47), h4 = f2Hash(j * 9.7 + 0.61);
           const b = 0.05 + 0.45 * h1, age = u - b, life = 0.9 + 0.7 * h2; if (age < 0 || age > life) continue;
           const p = f.pts[Math.floor(h3 * N) % N]; _wRad.copy(p).sub(f.mid).normalize();
           const sw = 0.012 * Math.sin(age * 3.3 + h4 * 9) * M, rise = (0.08 + 0.1 * h4) * M * age, out = 0.05 * M * age;
           const x = p.x + _wRad.x * out + _wUp.x * rise + _wAx.x * sw, y = p.y + _wRad.y * out + _wUp.y * rise + _wAx.y * sw, z = p.z + _wRad.z * out + _wUp.z * rise + _wAx.z * sw;
           const q = age / life; _cMix.copy(_cEmber).lerp(_cEmberCool, q);
-          f2PtsAdd(Bp, x, y, z, _cMix, 0.0042 + 0.002 * h3, 0.9 * (1 - q * q) * (0.65 + 0.35 * Math.sin(t * 17 + j * 2.3)));
+          f2PtsAdd(Bp, x, y, z, _cMix, 0.0056 + 0.0024 * h3, 0.95 * (1 - q * q) * (0.65 + 0.35 * Math.sin(t * 17 + j * 2.3)));
         }
         /* ash */
         for (let j = 0; j < 30; j++) {
