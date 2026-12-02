@@ -1570,7 +1570,8 @@
          ends. You decide which is better"): HERE, as play begins, where the pressure is first SEEN (its red edge closing in,
          his heart on the monitor), so the groan lands on its cause (v13.0); the film's last seconds keep their silence and
          the clock. Each time the night begins with him in bed (a Continue too); the order to get up after it (v21.21) */
-      if (!found.includes('u')) { play.busy = true; say('zv51n0'); andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); }
+      if (!found.includes('u')) { play.busy = true; if (kit.objective) kit.objective(null); if (kit.waypoint) kit.waypoint(null);   // (no order on screen while he groans: v21.21)
+        say('zv51n0'); andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); }
       else objectiveFor({ complete: false });
     }
     function getUp() {

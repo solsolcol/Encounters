@@ -304,6 +304,7 @@
        flat's own porcelain, fine specks through them; it was carpet) */
     const mCorrTile = M({ map: wPic(wTiles(512, 2, [178, 176, 168], '#77736b', 51031, 0.04, 90), 1.2, 1.2), roughness: 0.35 });
     const mCorrWall = M({ map: wPic(wPaint('#d8cdb8', 51023), 1.4, 1.4), roughness: 0.92, emissive: 0x161208 });
+    const mCorrCeil = M({ map: wPic(wPaint('#efeee8', 51042, 60, 0.008), 1.4, 1.4), roughness: 0.95, emissive: 0x242422 });   // (R103: its ceiling white)
     const mBathTile = M({ map: wPic(wTiles(256, 4, [232, 232, 228], '#b8b8b0', 51024, 0.03), 0.6, 0.6), roughness: 0.25, emissive: 0x3a3a36 });
     const mSlab = M({ color: 0x9a9890, roughness: 0.9 });                              // his block's own concrete
     const mTower = [M({ color: 0x3c4048, roughness: 0.9 }), M({ color: 0x4a4a46, roughness: 0.9 }), M({ color: 0x34383e, roughness: 0.9 }), M({ color: 0x504c48, roughness: 0.9 })];
@@ -686,7 +687,7 @@
       /* the ceilings */
       for (const R of [LIV, PASS, BED]) ceilQ(mHisCeil, R.x0, R.z0, R.x1, R.z1, H);
       ceilQ(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 2.4);
-      ceilQ(mCorrWall, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 2.6);
+      ceilQ(mCorrCeil, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 2.6);
       ceilQ(mSlab, BALC.x0, BALC.z0, BALC.x1, BALC.z1, H);
       /* THE LIVING ROOM'S WALLS: -x (the altar's), -z with his front door (x -4.2..-3.4) and the kitchen along it, +x with
          the passage's opening (z 0.2..1.8); the glass on +z is below */
@@ -776,6 +777,154 @@
          the concrete's grey and the white paint fighting over 2.8 m² each (coplanar.mjs). Each face stands 3 mm back inside
          his wall now, v19.3's law; its outer face is where it was) */
       boxW(mSlab, HX - 4.75 - 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63); boxW(mSlab, HX + 8.35 + 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63);
+      /* R103 (Chad, 2 Dec 2026: "For the cutscene back at the player's apartment, improve the look of the corridor, its still
+         too basic and plain"). A Singapore residential corridor at night, as the real kind of place is (v24.22), every piece
+         made in code (R13: a few clean shapes each, never a block of colour: each has its own texture and its proud edges):
+         THE WALLS two-toned as such corridors are, a warm grey dado to 1.05 m under a slim aluminium rail, the cream paint
+         over it, a dark tile skirting at the foot; each FRONT DOOR set in a timber-laminate surround with its unit number on
+         a brushed-steel plate and a coir mat before it; THE STAIR'S FIRE DOOR near the window end, grey enamel, its wired
+         vision panel and push bar, a KEEP CLOSED notice, and the green EXIT sign lit over it; a red HOSE REEL cabinet and
+         an extinguisher on the far wall; the electrical RISER's louvred steel doors across from his own door; a white
+         CEILING with its smoke detectors, sprinkler heads and a camera dome; the WINDOW at the end framed in dark
+         aluminium (a mullion, a transom, a stone sill); and the light bars' long reflections on the polished floor (painted,
+         look 'corr'). Nothing here is walked into: every piece stands on a wall or lies on the floor */
+      {
+        const NW = LIV.z0 - 0.15, FW = CORR.z0;                       // the near wall's corridor face (his flat's), the far wall's
+        const zc = (CORR.z0 + CORR.z1) / 2;
+        const art = (w, h, draw) => { const [c, x] = wCanvas(w, h); draw(x, w, h); return tex(done(THREE, c, false)); };
+        const mDado = M({ map: wPic(wPaint('#b4a894', 51041, 120, 0.014), 1.4, 1.4), roughness: 0.82, emissive: 0x100d08 });
+        const mSkirtT = M({ map: wPic(wTiles(256, 1, [72, 70, 66], '#3a3936', 51043, 0.06, 30), 0.6, 0.1), roughness: 0.35 });
+        const mRail = M({ color: 0xb8bcbf, roughness: 0.35, metalness: 0.55 });
+        /* timber laminate, its grain upright: a warm teak, each strip its own shade, the grain's fine lines drawn along it */
+        const grain = (() => { const [c, x] = wCanvas(256, 512), r = rng(51044);
+          x.fillStyle = '#7a5638'; x.fillRect(0, 0, 256, 512);
+          for (let s = 0; s < 8; s++) { const k = 0.9 + r() * 0.18; x.fillStyle = `rgba(${(122 * k) | 0},${(86 * k) | 0},${(56 * k) | 0},0.55)`; x.fillRect(s * 32, 0, 32, 512);
+            x.fillStyle = 'rgba(40,24,14,0.35)'; x.fillRect(s * 32, 0, 1, 512); }
+          for (let g = 0; g < 260; g++) { const gx = r() * 256, a = 0.05 + r() * 0.12, wv = 1 + r() * 3; x.strokeStyle = `rgba(52,32,18,${a})`; x.lineWidth = 0.6 + r();
+            x.beginPath(); x.moveTo(gx, 0); for (let y = 0; y <= 512; y += 32) x.lineTo(gx + Math.sin(y / 70 + g) * wv, y); x.stroke(); }
+          return c; })();
+        const mLam = M({ map: wPic(grain, 0.64, 1.28), roughness: 0.55 });
+        /* a front door's surround (its two sides and its head, 2 mm proud of the wall) and its unit plate; f +1 a wall facing +z */
+        const surround = (x, Z, f, half, plate, side) => {
+          const zp = Z + f * 0.002, faces = f > 0 ? 1 : 2;
+          for (const s of [-1, 1]) boxW(mLam, x + s * (half + 0.16), 1.17, zp - f * 0.001, 0.32, 2.34, 0.002, faces);
+          boxW(mLam, x, 2.27, zp - f * 0.001, 2 * half, 0.14, 0.002, faces);
+          const tP = art(256, 112, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#d6d6d2'); g.addColorStop(1, '#a9aaa6'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+            for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${0.05 + (i % 3) * 0.03})`; c.fillRect(0, (i * 37) % h, w, 1); }
+            c.strokeStyle = '#7a7b78'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+            c.fillStyle = '#1b1c1e'; c.font = 'bold 64px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(plate, w / 2, h / 2 + 3); });
+          const mP = M({ map: tP, roughness: 0.4, metalness: 0.3 });
+          const px = x + side * (half + 0.16), pz = zp + f * 0.004;
+          const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.07), mP); q.position.set(px, 1.58, pz); q.rotation.y = f > 0 ? 0 : Math.PI; hisG.add(q); owned.push(q.geometry);
+        };
+        /* the two neighbours' doors on the far wall (their models stand 4 cm off it), his own on the near wall (its jambs at
+           -4.25 and -3.35, the reader at -3.32: its surround starts past the reader) */
+        surround(HX - 6.8, FW, 1, 0.56, '#21-06', -1);
+        surround(HX + 1.8, FW, 1, 0.56, '#21-04', 1);
+        { const zp = NW - 0.002; for (const [a, b] of [[HX - 4.62, HX - 4.28], [HX - 3.26, HX - 2.94]]) boxW(mLam, (a + b) / 2, 1.17, zp + 0.001, b - a, 2.34, 0.002, 2);
+          boxW(mLam, HX - 3.8, 2.27, zp + 0.001, 0.94, 0.14, 0.002, 2); }
+        { const tP = art(256, 112, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#d6d6d2'); g.addColorStop(1, '#a9aaa6'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+            for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${0.05 + (i % 3) * 0.03})`; c.fillRect(0, (i * 37) % h, w, 1); }
+            c.strokeStyle = '#7a7b78'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+            c.fillStyle = '#1b1c1e'; c.font = 'bold 64px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('#21-05', w / 2, h / 2 + 3); });
+          const mP = M({ map: tP, roughness: 0.4, metalness: 0.3 });
+          const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.07), mP); q.position.set(HX - 4.45, 1.58, NW - 0.005); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry); }
+        /* THE TWO-TONED WALLS: the dado to 1.05 under its rail, the skirting at the foot; each run broken where a door's
+           surround or a door stands (the fire door, his door, the riser, the neighbours') */
+        const runs = (Z, f, cuts) => { const faces = f > 0 ? 1 : 2; let a = CORR.x0;
+          const piece = (a, b) => { if (b - a < 0.02) return; const cx = (a + b) / 2, w = b - a;
+            boxW(mDado, cx, 0.59, Z + f * 0.0015, w, 0.92, 0.002, faces);
+            boxW(mSkirtT, cx, 0.065, Z + f * 0.006, w, 0.13, 0.01, faces | 16);
+            boxW(mRail, cx, 1.06, Z + f * 0.008, w, 0.024, 0.014, faces | 16 | 32); };
+          for (const [c0, c1] of cuts.slice().sort((p, q) => p[0] - q[0])) { piece(a, c0); a = c1; }
+          piece(a, CORR.x1); };
+        runs(FW, 1, [[HX - 6.8 - 0.88, HX - 6.8 + 0.88], [HX + 1.8 - 0.88, HX + 1.8 + 0.88], [HX - 3.12, HX - 1.88]]);
+        runs(NW, -1, [[HX - 4.62, HX - 2.94], [HX - 9.06, HX - 7.94]]);
+        /* THE CEILING: white, its detectors (a squat white drum), sprinkler heads (a small chrome rose) and a camera dome */
+        const mWhite = M({ color: 0xf2f2ee, roughness: 0.6 });
+        const disc = (mat, x, y, z, r, h, n = 20) => geo(mat, new THREE.CylinderGeometry(r, r * 1.04, h, n, 1, false), _gm.makeTranslation(x, y, z));
+        for (const x of [HX - 7.0, HX - 4.4, HX - 1.8, HX + 0.8]) { disc(mWhite, x, 2.585, zc + 0.25, 0.055, 0.03); disc(mWhite, x, 2.566, zc + 0.25, 0.045, 0.012); }
+        for (const x of [HX - 9.0, HX - 6.4, HX - 3.8, HX - 1.2, HX + 1.4]) { disc(mRail, x, 2.592, zc - 0.3, 0.018, 0.016, 12); disc(mRail, x, 2.578, zc - 0.3, 0.006, 0.014, 8); }
+        { const mDome = M({ color: 0x14171a, roughness: 0.12, metalness: 0.5 });
+          disc(mWhite, HX - 8.2, 2.582, CORR.z0 + 0.32, 0.085, 0.035);
+          geo(mDome, new THREE.SphereGeometry(0.062, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), _gm.makeTranslation(HX - 8.2, 2.565, CORR.z0 + 0.32)); }
+        /* THE STAIR'S FIRE DOOR on the near wall, its frame, its vision panel, its push bar and its notice */
+        { const x = HX - 8.5, Z = NW, mEn = M({ color: 0x868b8e, roughness: 0.42, metalness: 0.15 }), mFr = M({ color: 0x5a5f62, roughness: 0.5 });
+          const mVis = M({ color: 0x16202a, roughness: 0.08, metalness: 0.35 });
+          boxW(mEn, x, 1.04, Z - 0.022, 0.92, 2.08, 0.04, 2 | 4 | 8 | 16);
+          for (const s of [-1, 1]) boxW(mFr, x + s * 0.5, 1.07, Z - 0.026, 0.07, 2.14, 0.05, 2 | 4 | 8);
+          boxW(mFr, x, 2.165, Z - 0.026, 1.07, 0.07, 0.05, 2 | 16 | 32);
+          boxW(mFr, x + 0.24, 1.5, Z - 0.0435, 0.19, 0.66, 0.001, 2);              // (the leaf's face at Z - 0.042; its frame 2 mm out,
+          boxW(mVis, x + 0.24, 1.5, Z - 0.0455, 0.15, 0.62, 0.001, 2);             //  the wired glass 2 mm out again)
+          bar(mRail, [x - 0.36, 1.0, Z - 0.09], [x + 0.36, 1.0, Z - 0.09], 0.017, 10);
+          for (const s of [-1, 1]) bar(mRail, [x + s * 0.36, 1.0, Z - 0.09], [x + s * 0.36, 1.0, Z - 0.042], 0.012, 8);
+          const tN = art(256, 96, (c, w, h) => { c.fillStyle = '#c8211b'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.font = 'bold 30px Arial, Helvetica, sans-serif'; c.fillText('FIRE DOOR', w / 2, 32); c.font = 'bold 24px Arial, Helvetica, sans-serif'; c.fillText('KEEP CLOSED', w / 2, 68); });
+          const mN = M({ map: tN, roughness: 0.5 });
+          const qn = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.083), mN); qn.position.set(x - 0.16, 1.5, Z - 0.044); qn.rotation.y = Math.PI; hisG.add(qn); owned.push(qn.geometry);
+          /* the EXIT sign over it, lit: a white housing, its green face (a running figure and the word), its glow */
+          const tE = art(256, 96, (c, w, h) => { c.fillStyle = '#0f8a3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8fff0'; c.lineWidth = 5; c.strokeRect(5, 5, w - 10, h - 10);
+            c.fillStyle = '#f2fff6'; c.font = 'bold 54px Arial, Helvetica, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('EXIT', 104, h / 2 + 2);
+            c.save(); c.translate(56, h / 2); c.lineCap = 'round'; c.strokeStyle = '#f2fff6'; c.lineWidth = 7;
+            c.beginPath(); c.arc(6, -26, 7, 0, Math.PI * 2); c.fillStyle = '#f2fff6'; c.fill();
+            c.beginPath(); c.moveTo(2, -16); c.lineTo(-4, 6); c.lineTo(10, 26); c.moveTo(-4, 6); c.lineTo(-18, 22); c.moveTo(0, -10); c.lineTo(16, -2); c.moveTo(0, -10); c.lineTo(-16, -6); c.stroke(); c.restore(); });
+          const mE = new THREE.MeshBasicMaterial({ map: tE }); mats.push(mE);
+          boxW(mWhite, x, 2.33, Z - 0.03, 0.4, 0.16, 0.06, 2 | 4 | 8 | 16 | 32);
+          const qe = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.135), mE); qe.position.set(x, 2.33, Z - 0.0612); qe.rotation.y = Math.PI; hisG.add(qe); owned.push(qe.geometry);
+          glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, hisG, 'corr');
+          pool(x, 2.33, Z - 0.004, 1.3, 0.9, 0x40ff90, 0.08, { rx: 0, ry: Math.PI, parent: hisG, look: 'corr' }); }
+        /* THE HOSE REEL cabinet on the far wall, near the window end, the reel seen through its glass; an extinguisher by it */
+        { const x = HX - 8.62, Z = FW, mRed = M({ color: 0xb2231b, roughness: 0.4, metalness: 0.1 });
+          boxW(mRed, x, 1.42, Z + 0.08, 0.74, 0.96, 0.16, 1 | 4 | 8 | 16 | 32);
+          const tR = art(256, 320, (c, w, h) => { c.fillStyle = '#b2231b'; c.fillRect(0, 0, w, h);
+            c.fillStyle = '#ffffff'; c.font = 'bold 34px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('HOSE REEL', w / 2, 30);
+            c.fillStyle = '#2a0f0c'; c.fillRect(22, 58, w - 44, h - 80);
+            c.save(); c.translate(w / 2, 58 + (h - 80) / 2);
+            for (let r = 92; r > 30; r -= 7) { c.strokeStyle = r % 2 ? '#7a1712' : '#a11f17'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke(); }
+            c.fillStyle = '#c8c8c4'; c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fill(); c.fillStyle = '#6a6a66'; c.beginPath(); c.arc(0, 0, 9, 0, Math.PI * 2); c.fill(); c.restore();
+            const g = c.createLinearGradient(0, 58, w, h); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.45, 'rgba(255,255,255,0.16)'); g.addColorStop(0.55, 'rgba(255,255,255,0.0)');
+            c.fillStyle = g; c.fillRect(22, 58, w - 44, h - 80);
+            c.strokeStyle = '#7d1812'; c.lineWidth = 6; c.strokeRect(19, 55, w - 38, h - 74); });
+          const mRf = M({ map: tR, roughness: 0.35 });
+          const qr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.875), mRf); qr.position.set(x, 1.42, Z + 0.1615); hisG.add(qr); owned.push(qr.geometry);
+          const ex = x + 0.58, ez = Z + 0.13, mBlk = M({ color: 0x1a1a1a, roughness: 0.6 });
+          geo(mRed, new THREE.CylinderGeometry(0.075, 0.075, 0.44, 20, 1, false), _gm.makeTranslation(ex, 0.25, ez));
+          geo(mRed, new THREE.SphereGeometry(0.075, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), _gm.makeTranslation(ex, 0.47, ez));
+          disc(mBlk, ex, 0.565, ez, 0.022, 0.05, 12); boxW(mBlk, ex + 0.02, 0.6, ez, 0.12, 0.018, 0.03);
+          bar(mBlk, [ex - 0.03, 0.56, ez + 0.02], [ex - 0.09, 0.3, ez + 0.07], 0.009, 8);
+          const tL = art(128, 128, (c, w, h) => { c.fillStyle = '#f4f2ea'; c.fillRect(0, 0, w, h); c.fillStyle = '#b2231b'; c.fillRect(0, 0, w, 22);
+            c.fillStyle = '#222'; for (let i = 0; i < 6; i++) c.fillRect(12, 34 + i * 14, 70 + ((i * 29) % 34), 5); });
+          const mL = M({ map: tL, roughness: 0.6 });
+          geo(mL, new THREE.CylinderGeometry(0.0765, 0.0765, 0.16, 20, 1, true, -0.9, 1.8), _gm.makeTranslation(ex, 0.28, ez)); }
+        /* THE RISER: louvred steel doors on the far wall, across from his own */
+        { const x = HX - 2.5, Z = FW, mSt = M({ color: 0x7c8284, roughness: 0.45, metalness: 0.2 }), mFr = M({ color: 0x5a5f62, roughness: 0.5 });
+          const tLv = art(128, 256, (c, w, h) => { c.fillStyle = '#7c8284'; c.fillRect(0, 0, w, h); for (let y = 8; y < h - 8; y += 12) { c.fillStyle = '#4a4f52'; c.fillRect(10, y, w - 20, 5); c.fillStyle = '#9aa0a2'; c.fillRect(10, y + 5, w - 20, 2); } });
+          const mLv = M({ map: tLv, roughness: 0.5, metalness: 0.2 });
+          for (const s of [-1, 1]) { boxW(mSt, x + s * 0.28, 1.04, Z + 0.02, 0.55, 2.06, 0.03, 1 | 4 | 8 | 16);
+            const ql = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.62), mLv); ql.position.set(x + s * 0.28, 0.52, Z + 0.0362); hisG.add(ql); owned.push(ql.geometry);
+            const qu = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.4), mLv); qu.position.set(x + s * 0.28, 1.72, Z + 0.0362); hisG.add(qu); owned.push(qu.geometry); }
+          for (const s of [-1, 1]) boxW(mFr, x + s * 0.585, 1.07, Z + 0.024, 0.05, 2.14, 0.045, 1 | 4 | 8);
+          boxW(mFr, x, 2.165, Z + 0.024, 1.22, 0.06, 0.045, 1 | 16 | 32);
+          bar(mRail, [x - 0.05, 0.98, Z + 0.07], [x - 0.05, 1.18, Z + 0.07], 0.01, 8); bar(mRail, [x + 0.05, 0.98, Z + 0.07], [x + 0.05, 1.18, Z + 0.07], 0.01, 8);
+          const tS = art(256, 64, (c, w, h) => { c.fillStyle = '#f2f2ee'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; c.font = 'bold 30px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ELECTRICAL RISER', w / 2, h / 2 + 1); });
+          const mS = M({ map: tS, roughness: 0.5 });
+          const qs = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.075), mS); qs.position.set(x + 0.28, 1.42, Z + 0.0372); hisG.add(qs); owned.push(qs.geometry); }
+        /* COIR MATS at the three doors: a woven brown, a darker border */
+        { const tC = art(256, 160, (c, w, h) => { c.fillStyle = '#7d5f3c'; c.fillRect(0, 0, w, h); const r = rng(51045);
+            for (let i = 0; i < 2600; i++) { const k = r(); c.fillStyle = k < 0.5 ? 'rgba(48,32,16,0.35)' : 'rgba(176,140,92,0.35)'; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1); }
+            c.strokeStyle = '#3f2c18'; c.lineWidth = 16; c.strokeRect(8, 8, w - 16, h - 16); });
+          const mC = M({ map: tC, roughness: 1.0 });
+          for (const [x, z] of [[HX - 6.8, FW + 0.34], [HX + 1.8, FW + 0.34], [HX - 3.8, NW - 0.3]]) {
+            const m = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.012, 0.44), mC); m.position.set(x, 0.006, z); hisG.add(m); owned.push(m.geometry); } }
+        /* THE WINDOW AT THE END: dark aluminium round it, a mullion and a transom, a stone sill */
+        { const X = CORR.x0 - 0.075, mFr = M({ color: 0x3e4246, roughness: 0.42, metalness: 0.45 }), za = CORR.z0 + 0.3, zb = CORR.z1 - 0.3, zm = (za + zb) / 2;
+          boxW(mFr, X, 2.27, zm, 0.08, 0.06, zb - za, 63); boxW(mFr, X, 0.83, zm, 0.08, 0.06, zb - za, 63);
+          for (const z of [za + 0.03, zb - 0.03]) boxW(mFr, X, 1.55, z, 0.08, 1.5, 0.06, 63);
+          boxW(mFr, X, 1.55, zm, 0.07, 1.38, 0.045, 63); boxW(mFr, X, 1.98, zm, 0.07, 0.04, zb - za - 0.12, 63);
+          boxW(mStoneTop, CORR.x0 + 0.06, 0.785, zm, 0.2, 0.03, zb - za + 0.1, 63); }
+        /* the light bars' long reflections in the polished tiles */
+        for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
+      }
       flush(hisG);
     }
 
@@ -785,8 +934,20 @@
        foot of his block, the ground. All inside 155 m of his glass (the far plane, v8.9) */
     const towerWins = [];                                                // [x, y, z, ry, w, h] of every window pane
     const TOWERS = [];
+    const towerMats = []; let mTowerStrip = null;                        // (R103: the blocks' paints and their corridors' light, set by the look)
+    /* R103 (Chad, 2 Dec 2026: "Also improve the look of the blocks opposite his house that can be seen through the windows").
+       The blocks as Singapore's are, made in code (R13: each a few clean shapes, with real texture, never a block of colour):
+       every face PAINTED by the storey (a pale paint over its slab's band, a pilaster between the bays: one picture a bay,
+       3.2 m by a 3 m storey, laid by the world's metres and aligned to the windows), faintly seen at night as the city's
+       glow lights it (its own paint as an emissive: no light added); every window FRAMED (its sash, a mullion, a transom, the
+       room's light brightest under its ceiling and curtains at its sides); TWO KINDS, by their own proportions: HDB slabs
+       (one face their CORRIDOR's, its parapet a band at every storey, its ceiling lit by a row of lamps, its kitchen windows
+       small and high; a lift motor room and a water tank on the roof; the BLOCK NUMBER painted high on each end) and condo
+       towers (wider glass, a balcony's edge at every storey); a red aviation lamp on the tallest roofs. Their layout, sizes and
+       turns are the ones they always had (the same seeded stream: v6.15); what is new draws from a stream of its own */
+    const towerStrips = [];                                              // the corridors' lit ceilings, one quad a storey (HDB)
     {
-      const r = rng(51050);
+      const r = rng(51050), r2 = rng(51052);
       const sites = [];
       for (let i = 0; i < 26; i++) {
         let x, z, ok = false;
@@ -798,33 +959,102 @@
         if (!ok) continue;
         sites.push([x, z]);
       }
-      /* (and a few to his corridor's west, seen through its end window) */
-      for (const [dx, dz] of [[-60, -18], [-92, 12], [-74, 40]]) sites.push([HX + dx, dz]);
+      /* (and a few to his corridor's west, seen through its end window; R103: the nearest moved onto the corridor's own line,
+         (-60, -18) to (-50, -6), so the window at its end holds a block's lit storeys, not the empty sky; the stream's draws are
+         by order, so every block keeps its size) */
+      for (const [dx, dz] of [[-50, -6], [-92, 12], [-74, 40]]) sites.push([HX + dx, dz]);
+      /* the paints: a bay of a storey each (128 px a 3.2 m bay by a 3 m storey), its slab's band at the foot, a pilaster at
+         its left; the corridor's face of an HDB block its own: the parapet (a band to 1 m), the corridor's shadow over it,
+         the slab's edge at the top */
+      const bay = (hex, kind, seed) => { const [c, x] = wCanvas(128, 120), rr = rng(seed);
+        x.fillStyle = hex; x.fillRect(0, 0, 128, 120);
+        for (let i = 0; i < 90; i++) { x.fillStyle = rr() < 0.5 ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)'; x.fillRect(rr() * 128, rr() * 120, 2 + rr() * 6, 1 + rr() * 3); }
+        if (kind === 'corr') {
+          x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(0, 80, 128, 40);          // the parapet, to 1 m (v 0..1 is the picture's foot)
+          x.fillStyle = 'rgba(0,0,0,0.6)'; x.fillRect(0, 10, 128, 70);                 // the corridor's own shadow, 1 to 2.75 m
+          x.fillStyle = 'rgba(255,255,255,0.12)'; x.fillRect(0, 0, 128, 10);           // the next slab's edge
+        } else {
+          x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(0, 108, 128, 12);         // the slab's band at the storey's foot
+          x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(0, 0, 8, 120);                  // a pilaster between the bays
+          if (kind === 'condo') { x.fillStyle = 'rgba(190,220,235,0.22)'; x.fillRect(0, 96, 128, 3); }   // a balcony's glass edge
+        }
+        return c; };
+      const PAINT = { hdb: ['#d9d2bc', '#c3ccd2', '#dcc2ab', '#cfd3c4'], condo: ['#a8adb0', '#cbc9c3', '#8f979c'] };
+      const towerMat = (hex, kind, seed) => { const c = bay(hex, kind, seed), t = wPic(c, 3.2, 3.0, 4);
+        const m = M({ map: t, roughness: 0.92, emissive: 0x5a6070, emissiveMap: t, emissiveIntensity: 0.42 }); return m; };
+      const MAT = { hdb: PAINT.hdb.map((h, i) => towerMat(h, 'hdb', 51060 + i)), condo: PAINT.condo.map((h, i) => towerMat(h, 'condo', 51070 + i)),
+                    corr: PAINT.hdb.map((h, i) => towerMat(h, 'corr', 51080 + i)) };
+      towerMats.push(...MAT.hdb, ...MAT.condo, ...MAT.corr);
+      const mRoofBox = M({ color: 0x6c6e70, roughness: 0.95, emissive: 0x2a2c30 });
+      let blockNo = 401 + ((r2() * 300) | 0);
       for (const [x, z] of sites) {
         const w = 18 + r() * 14, d = 16 + r() * 12, top = -10 + r() * 70, ry = (r() - 0.5) * 0.5;
-        TOWERS.push({ x, z, w, d, top, ry });
-        const mat = mTower[(r() * mTower.length) | 0];
-        /* the slab (its faces drawn turned by its own turn) */
+        r();                                                             // (the old single paint's draw, kept so the stream is as it was)
+        /* (the kind, from the block's own shape: a long low-ish slab an HDB block, a squarer or taller one a condo; and the
+           west blocks seen from his corridor HDB, as the island's are) */
+        const hdb = w / d > 1.15 || top < 25 || x < HX - 40;
+        const kind = hdb ? 'hdb' : 'condo', pi = (r2() * PAINT[kind].length) | 0;
+        const mat = MAT[kind][pi];
+        TOWERS.push({ x, z, w, d, top, ry, kind });
         const c = Math.cos(ry), s = Math.sin(ry), hw = w / 2, hd = d / 2, P = (lx, y, lz) => [x + lx * c + lz * s, y, z - lx * s + lz * c];
         const ya = GH, yb = top;
-        quad(mat, P(-hw, ya, hd), P(hw, ya, hd), P(hw, yb, hd), P(-hw, yb, hd));
-        quad(mat, P(hw, ya, hd), P(hw, ya, -hd), P(hw, yb, -hd), P(hw, yb, hd));
-        quad(mat, P(hw, ya, -hd), P(-hw, ya, -hd), P(-hw, yb, -hd), P(hw, yb, -hd));
-        quad(mat, P(-hw, ya, -hd), P(-hw, ya, hd), P(-hw, yb, hd), P(-hw, yb, -hd));
-        quad(mat, P(-hw, yb, hd), P(hw, yb, hd), P(hw, yb, -hd), P(-hw, yb, -hd));
-        /* its windows: 1.5 x 1.7 panes on a 3.2 x 3.0 m grid, on every face, a hair proud of it */
+        /* which face is its corridor's (an HDB block's): the one most toward his flat (its outward normal against the way to him) */
         const faces = [[0, hd, 0], [Math.PI / 2, hw, 1], [Math.PI, hd, 0], [-Math.PI / 2, hw, 1]];
-        for (const [fr, off, side] of faces) {
+        let corrFace = -1;
+        if (hdb) { let best = -2; faces.forEach(([fr], i) => { const nx = Math.sin(ry + fr), nz = Math.cos(ry + fr), tx = HX - x, tz = 0 - z, tl = Math.hypot(tx, tz) || 1;
+          const dd = (nx * tx + nz * tz) / tl; if (dd > best) { best = dd; corrFace = i; } }); }
+        /* the slab's four faces and its roof, each face's paint aligned so a bay's middle is a window's middle and a storey's
+           foot a slab (u0, v0: the quad's own metres) */
+        const faceQuad = (i, m) => { const [fr, off, side] = faces[i], span = side ? d : w, cols = Math.max(1, Math.floor((span - 2) / 3.2));
+          const first = span / 2 - ((cols - 1) * 3.2) / 2, u0 = 1.6 - first;
+          if (i === 0) quad(m, P(-hw, ya, hd), P(hw, ya, hd), P(hw, yb, hd), P(-hw, yb, hd), u0, 0);
+          if (i === 1) quad(m, P(hw, ya, hd), P(hw, ya, -hd), P(hw, yb, -hd), P(hw, yb, hd), u0, 0);
+          if (i === 2) quad(m, P(hw, ya, -hd), P(-hw, ya, -hd), P(-hw, yb, -hd), P(hw, yb, -hd), u0, 0);
+          if (i === 3) quad(m, P(-hw, ya, -hd), P(-hw, ya, hd), P(-hw, yb, hd), P(-hw, yb, -hd), u0, 0); };
+        for (let i = 0; i < 4; i++) faceQuad(i, i === corrFace ? MAT.corr[pi % MAT.corr.length] : mat);
+        quad(mRoofBox, P(-hw, yb, hd), P(hw, yb, hd), P(hw, yb, -hd), P(-hw, yb, -hd));
+        /* its windows: on a 3.2 m bay by a 3 m storey, every face, a hair proud of it; a condo's wide and tall, an HDB
+           block's a pair's width, its corridor's small and high in the corridor's shadow */
+        for (let fi = 0; fi < 4; fi++) {
+          const [fr, off, side] = faces[fi];
           const span = side ? d : w, cols = Math.floor((span - 2) / 3.2), rows = Math.floor((yb - ya - 6) / 3.0);
+          const isCorr = fi === corrFace, ww = isCorr ? 1.3 : hdb ? 2.2 : 2.6, wh = isCorr ? 0.75 : hdb ? 1.45 : 2.0, wy = isCorr ? 1.95 : hdb ? 1.5 : 1.45;
           for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-            const u = -((cols - 1) * 3.2) / 2 + i * 3.2, y = ya + 4.5 + j * 3.0;
+            const u = -((cols - 1) * 3.2) / 2 + i * 3.2, y = ya + 3.0 + wy + j * 3.0;
             const lx = fr === 0 ? u : fr === Math.PI ? -u : (fr > 0 ? off + 0.03 : -off - 0.03), lz = fr === 0 ? off + 0.03 : fr === Math.PI ? -off - 0.03 : (fr > 0 ? -u : u);
-            const p = P(lx, y, lz); towerWins.push([p[0], p[1], p[2], ry + fr, 1.5, 1.7]);
+            const p = P(lx, y, lz); towerWins.push([p[0], p[1], p[2], ry + fr, ww, wh]);
+          }
+          /* the corridor's lit ceiling, a storey at a time (laid 5 cm proud of the face, its lamps every bay) */
+          if (isCorr) for (let j = 0; j < rows; j++) {
+            const y0 = ya + 3.0 + 2.45 + j * 3.0, y1 = y0 + 0.35, e = span / 2 - 0.6;
+            const at = (u, y) => { const lx = fr === 0 ? u : fr === Math.PI ? -u : (fr > 0 ? off + 0.05 : -off - 0.05), lz = fr === 0 ? off + 0.05 : fr === Math.PI ? -off - 0.05 : (fr > 0 ? -u : u); return P(lx, y, lz); };
+            towerStrips.push([at(-e, y0), at(e, y0), at(e, y1), at(-e, y1), 1.6 - (span / 2 - ((cols - 1) * 3.2) / 2) + 0.6]);
           }
         }
+        /* on an HDB block's roof its lift motor room and its water tank; its number high on each end */
+        if (hdb) {
+          const [mx, mz] = [(r2() - 0.5) * (w - 8), (r2() - 0.5) * (d - 7)], q = P(mx, yb, mz);
+          boxW(mRoofBox, q[0], yb + 1.75, q[2], 6, 3.5, 5, 63);
+          const q2 = P(mx + (mx > 0 ? -5 : 5), yb, mz);
+          boxW(mat, q2[0], yb + 2.6, q2[2], 4, 2.2, 4, 63); for (const [ox, oz] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) boxW(mRoofBox, q2[0] + ox, yb + 0.75, q2[2] + oz, 0.25, 1.5, 0.25, 63);
+          const no = String(blockNo); blockNo += 1 + ((r2() * 7) | 0);
+          const [cn, xn] = wCanvas(256, 128); xn.clearRect(0, 0, 256, 128); xn.fillStyle = '#efe9d6'; xn.font = 'bold 104px Arial, Helvetica, sans-serif'; xn.textAlign = 'center'; xn.textBaseline = 'middle'; xn.fillText(no, 128, 70);
+          const tn = tex(done(THREE, cn, false)), mn = B({ map: tn, transparent: true, color: 0x8c8880 });
+          for (const fi of [1, 3]) { if (fi === corrFace) continue; const [fr, off] = faces[fi], H0 = yb - 7, H1 = yb - 2.6, half = Math.min(3.6, d / 2 - 1.5);
+            const at = (u, y) => P(fr > 0 ? off + 0.06 : -off - 0.06, y, fr > 0 ? -u : u);
+            quadUV(mn, at(-half, H0), at(half, H0), at(half, H1), at(-half, H1)); }
+        }
         /* a red aviation lamp on the tallest roofs (painted) */
-        if (top > 30) glow(x, top + 1.2, z, 2.2, 0xff2a20, 0.9, cityG, 'city');
+        if (top > 30) glow(x, top + (hdb ? 4.8 : 1.2), z, 2.2, 0xff2a20, 0.9, cityG, 'city');
       }
+      /* the corridors' lit ceilings: one picture a bay (its lamp's hot spot over the bay's middle, the ceiling's glow along
+         it), cool white, added over the dark corridor */
+      { const [c, x] = wCanvas(128, 32), g = x.createLinearGradient(0, 0, 0, 32); g.addColorStop(0, 'rgba(210,228,240,0.9)'); g.addColorStop(0.55, 'rgba(160,190,210,0.45)'); g.addColorStop(1, 'rgba(120,150,170,0.0)');
+        x.fillStyle = g; x.fillRect(0, 0, 128, 32);
+        const h = x.createRadialGradient(64, 4, 1, 64, 4, 22); h.addColorStop(0, 'rgba(255,255,255,1)'); h.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = h; x.fillRect(30, 0, 68, 32);
+        const t = wPic(c, 3.2, 0.35, 4); t.wrapT = THREE.ClampToEdgeWrapping;
+        mTowerStrip = B({ map: t, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, color: 0xe8f2f8 });
+        for (const [a, b, cc, dd, u0] of towerStrips) quad(mTowerStrip, a, b, cc, dd, u0, 0); }
       /* the ground under the city, and his block's own foot: the pool (lit from inside), its deck, a path */
       floor(mGround, HX - 160, -20, HX + 160, 160, GH);
       floor(mDeck, HX - 9, 9, HX + 13, 27, GH + 0.02);
@@ -841,7 +1071,15 @@
     }
     /* THE TOWERS' WINDOWS: every pane one instance (two triangles a window, one draw for the whole city) */
     const winGeo = new THREE.PlaneGeometry(1, 1); owned.push(winGeo);
-    const winMat = B({ color: 0xffffff });
+    /* (R103: each pane framed: its sash, a mullion and a transom; the room's light brightest under its ceiling, curtains at
+       its sides; the instance's colour lights it or leaves it dark) */
+    const winTex = (() => { const [c, x] = wCanvas(64, 64);
+      const g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#b4b4b4'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+      const sg = x.createLinearGradient(0, 0, 64, 0); sg.addColorStop(0, 'rgba(0,0,0,0.38)'); sg.addColorStop(0.2, 'rgba(0,0,0,0)'); sg.addColorStop(0.8, 'rgba(0,0,0,0)'); sg.addColorStop(1, 'rgba(0,0,0,0.38)');
+      x.fillStyle = sg; x.fillRect(0, 0, 64, 64);
+      x.fillStyle = '#23272b'; x.fillRect(0, 0, 64, 4); x.fillRect(0, 60, 64, 4); x.fillRect(0, 0, 4, 64); x.fillRect(60, 0, 4, 64); x.fillRect(30, 0, 4, 64); x.fillRect(0, 17, 64, 3);
+      return tex(done(THREE, c, false)); })();
+    const winMat = B({ color: 0xffffff, map: winTex });
     const winIM = new THREE.InstancedMesh(winGeo, winMat, towerWins.length); winIM.name = 'the city windows'; owned.push(winIM);
     {
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
@@ -863,6 +1101,9 @@
         winIM.setColorAt(i, _wc);
       }
       if (winIM.instanceColor) winIM.instanceColor.needsUpdate = true;
+      /* (R103: the blocks' own paint seen by the city's glow at night, by the day at dawn; the corridors lit at night only) */
+      for (const m of towerMats) m.emissiveIntensity = look === 'DAWN' ? 0.05 : 0.42;
+      if (mTowerStrip) mTowerStrip.opacity = look === 'DAWN' ? 0 : look === 'NIGHT' ? 0.75 : 0.85;
     }
     cityWindows('HOME');
     /* THE EXPRESSWAY'S LIGHTS moving: heads (white, toward -x) on its near side, tails (red, toward +x) on its far side,
