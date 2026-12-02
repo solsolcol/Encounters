@@ -886,5 +886,14 @@
   "why": "b: distinct steps, 89 % where a phone plays, peak -6.5 dBFS, 4.4 dB of swing (a: 76 %, its steps blurred together, 1.8 dB of swing); levelled to -18 (its loudest 50 ms), so the limiter takes 3 dB of its heels, not 7",
   "tail": 0.12,
   "level": -18
+ },
+ "u51showerin": {
+  "kind": "fx",
+  "take": "u51showerin_a",
+  "where": "home 24.0-29.6 s: the shower from under it (R103)",
+  "hit": 0.15,
+  "why": "a: wordless (transcribed), 95 % where a phone plays, steady from 0.5 to 6.6 s within 6 dB, its own clean fade by 7.0 s, the brighter splatter (centroid 5.3 kHz; b 4.6 kHz, 93 %, a bump at its very end); levelled to -18 (its loudest 50 ms)",
+  "tail": 0.12,
+  "level": -18
  }
 }

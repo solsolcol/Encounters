@@ -1945,5 +1945,39 @@
   "swing": 4.4,
   "holes": [],
   "words": ""
+ },
+ "u51showerin_a": {
+  "len": 8.0,
+  "asked": 8.0,
+  "peak": -16.9,
+  "level": -46.4,
+  "loud": -35.7,
+  "silent": 0.05,
+  "first": 0.15,
+  "last": 7.75,
+  "phone": 0.95,
+  "voice": 0.24,
+  "sub120": 0.05,
+  "median": -46.6,
+  "swing": 15.5,
+  "holes": [],
+  "words": ""
+ },
+ "u51showerin_b": {
+  "len": 8.0,
+  "asked": 8.0,
+  "peak": -26.5,
+  "level": -46.8,
+  "loud": -40.4,
+  "silent": 0.06,
+  "first": 0.0,
+  "last": 7.95,
+  "phone": 0.93,
+  "voice": 0.42,
+  "sub120": 0.06,
+  "median": -46.3,
+  "swing": 9.4,
+  "holes": [],
+  "words": ""
  }
 }

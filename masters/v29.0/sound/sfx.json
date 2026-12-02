@@ -350,6 +350,16 @@
   "where": "home 0-6 s: his steps to his door on the corridor's tiles (R98: it was carpet, u51carpet, retired)"
  },
  {
+  "name": "u51showerin",
+  "secs": 8.0,
+  "loop": false,
+  "takes": 2,
+  "influence": 0.45,
+  "prompt": "Standing under a rain shower head in a small tiled bathroom: warm water pouring steadily onto a man's head and shoulders, close and full, soft drumming splatter on skin and hair, water splashing and running on the tiled floor and into the drain, a little room echo. Steady, natural, intimate. No voice, no music.",
+  "family": "fx",
+  "where": "home 24.0-30.4 s: the shower from under it (R103: \"improve the shower scene to actually look like he is taking a shower\")"
+ },
+ {
   "name": "u51keycard",
   "secs": 0.8,
   "loop": false,
