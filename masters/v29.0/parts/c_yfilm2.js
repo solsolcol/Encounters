@@ -289,8 +289,13 @@
           + ' float rip = 0.0; for (int i = 0; i < ' + F2RIP + '; i++) { vec4 r = uRip[i]; if (r.z <= 0.0) continue;'
           + ' float da = abs(mod(az - r.x + 3.14159265, 6.2831853) - 3.14159265); float dist = sqrt(da * da * 0.36 + vY * vY * 2.2);'
           + ' rip += r.z * exp(-pow((dist - r.y * 1.25) * 9.0, 2.0)) * exp(-r.y * 2.2); }'
-          + ' float a = uK * (0.08 + inner + 0.55 * rim + 0.22 * bands * (0.4 + uPush) + 0.6 * st + 0.9 * base) * (1.0 - smoothstep(0.92, 1.0, vY)) + uK * rip;'
-          + (vision ? ' float al = clamp(a * 0.75, 0.0, 0.9); gl_FragColor = vec4(mix(uCol, vec3(1.0, 0.95, 0.8), clamp(uK * rip, 0.0, 1.0)) * al, al); }'
+          /* (photographed, run r110b at A 54, 58.5 and 65.95 s: from inside, the bands climbing the skin crossed the whole picture
+             as stripes, so seen from inside they are a third as strong; and in his sight the veil laid peach over the vision's
+             whole white room and dulled the red threads on it, so there no veil: the climbing light, the edge, the foot and the
+             ripples only) */
+          + ' float inb = gl_FrontFacing ? 1.0 : 0.35;'
+          + ' float a = uK * (' + (vision ? '0.0' : '0.08 + inner') + ' + 0.55 * rim + 0.22 * bands * (0.4 + uPush) * inb + ' + (vision ? '0.3' : '0.6') + ' * st + 0.9 * base) * (1.0 - smoothstep(0.92, 1.0, vY)) + uK * rip;'
+          + (vision ? ' float al = clamp(a * 0.6, 0.0, 0.85); gl_FragColor = vec4(mix(uCol, vec3(1.0, 0.95, 0.8), clamp(uK * rip, 0.0, 1.0)) * al, al); }'
                     : ' gl_FragColor = vec4(uCol * a + vec3(1.0, 0.9, 0.7) * uK * rip * 0.6, 1.0); }'),
         transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
       if (vision) { m.depthTest = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
@@ -465,8 +470,8 @@
         S.m.uniforms.uScale.value = (S.vision ? 0.5 : 1) * pr * innerHeight / (2 * Math.tan(fov * Math.PI / 360));
       }
     }
-    const F2PW = f2PtsSet(200, { name: 'the gold motes (R110, in the world)' });
-    const F2PV = f2PtsSet(1000, { name: 'the gold, the sparks and the embers (R110, in his sight)', vision: true });
+    const F2PW = f2PtsSet(300, { name: 'the gold motes (R110, in the world)' });
+    const F2PV = f2PtsSet(1300, { name: 'the gold, the sparks and the embers (R110, in his sight)', vision: true });
     const F2PA = f2PtsSet(480, { name: 'the ash (R110, in his sight)', vision: true, dark: true });
     const _cGold = new THREE.Color(1.0, 0.78, 0.34), _cFlare = new THREE.Color(1.0, 0.9, 0.62), _cTip = new THREE.Color(1.0, 0.82, 0.5), _cTipHalo = new THREE.Color(1.0, 0.42, 0.12);
     const _cSparkHot = new THREE.Color(1.0, 0.93, 0.66), _cSparkCool = new THREE.Color(1.0, 0.42, 0.08), _cEmber = new THREE.Color(1.0, 0.5, 0.12), _cEmberCool = new THREE.Color(0.62, 0.1, 0.04);
@@ -493,9 +498,10 @@
     function f2BreakRing(t, Bm, onWorld) {
       const age = t - Bm.brk; if (age < 0 || age > 1.2) return;
       const C = F2P.circle, R = F2G.R0 + 2.6 * (1 - Math.pow(1 - age / 1.2, 2)), al = Math.pow(1 - age / 1.2, 1.4), visK = 1 - onWorld;
-      for (let i = 0; i < 72; i++) { const a = i / 72 * 6.2832, x = C.x + Math.sin(a) * R, z = C.z + Math.cos(a) * R;
-        if (onWorld > 0.01) f2PtsAdd(F2PW, x, 0.02, z, _cFlare, 0.05, al * onWorld);
-        if (visK > 0.01) f2PtsAdd(F2PV, x, 0.02, z, _cFlare, 0.06, al * visK); }
+      /* (r110b's phone picture at A 75.2 s: 72 of them read as a string of beads; 150, larger, run together as one ring) */
+      for (let i = 0; i < 150; i++) { const a = i / 150 * 6.2832, x = C.x + Math.sin(a) * R, z = C.z + Math.cos(a) * R;
+        if (onWorld > 0.01) f2PtsAdd(F2PW, x, 0.02, z, _cFlare, 0.1, al * onWorld);
+        if (visK > 0.01) f2PtsAdd(F2PV, x, 0.02, z, _cFlare, 0.12, al * visK); }
     }
     /* THE BURNING (in his sight, where the threads are): for each thread the threads' own loop found burning this frame (its
        way, how long since it met the gold, how fast it burns back, where its head is now): the flare where it met the gold,
@@ -518,8 +524,12 @@
         if (burnT >= 0 && burnT < 0.7) { const v = f2BirthAt(B, 0, 0, 0), k1 = burnT < 0.08 ? burnT / 0.08 : Math.pow(1 - (burnT - 0.08) / 0.62, 1.5);
           f2PtsAdd(F2PV, v[0], v[1] + 0.03, v[2], _cFlare, 0.16 * (0.6 + 0.4 * k1), 0.95 * k1); }
         /* its burning tip, where it is now */
+        /* (r110b's phone pictures: at 5 cm the tip was lost on the vision's white room: now 9 cm in a 22 cm halo, and behind it
+           the last 15 cm of the thread glowing as it burns, a fuse cooling from white-hot to red) */
         if (B.alive && burnT >= 0) { f2WayAt(T.W, B.head, te, _pp); const fl = 0.8 + 0.2 * Math.sin(te * 31 + T.i * 5);
-          f2PtsAdd(F2PV, _pp.x, _pp.y + 0.01, _pp.z, _cTipHalo, 0.12 * fl, 0.5); f2PtsAdd(F2PV, _pp.x, _pp.y + 0.008, _pp.z, _cTip, 0.05 * fl, 0.95); }
+          f2PtsAdd(F2PV, _pp.x, _pp.y + 0.01, _pp.z, _cTipHalo, 0.22 * fl, 0.55); f2PtsAdd(F2PV, _pp.x, _pp.y + 0.008, _pp.z, _cTip, 0.09 * fl, 0.95);
+          for (let q = 1; q <= 6; q++) { const sb = B.head - q * 0.025; if (sb <= 0) break; f2WayAt(T.W, sb, te, _pp); _cMix.copy(_cSparkHot).lerp(_cEmberCool, q / 6);
+            f2PtsAdd(F2PV, _pp.x, _pp.y + 0.006, _pp.z, _cMix, 0.05 * (1 - q / 8) * fl, 0.9 * (1 - q / 7)); } }
         /* sparks: one every 0.05 s from where the tip was */
         for (let j = Math.max(0, Math.floor((burnT - 0.95) / 0.05)); j * 0.05 <= burnT; j++) {
           const b = j * 0.05, age = burnT - b, h1 = f2Hash(T.i * 31 + j * 1.3), h2 = f2Hash(T.i * 17 + j * 2.9), h3 = f2Hash(T.i * 7 + j * 4.1), h4 = f2Hash(T.i * 3 + j * 6.7);
@@ -528,7 +538,7 @@
           const vx = (h1 - 0.5) * 1.5, vz = (h2 - 0.5) * 1.5, vy = 0.5 + 1.2 * h3;
           let y = v[1] + vy * age + 0.5 * G * age * age; if (y < 0.006) y = 0.006;
           const q = age / life; _cMix.copy(_cSparkHot).lerp(_cSparkCool, Math.min(1, q * 1.4));
-          f2PtsAdd(F2PV, v[0] + vx * age, y, v[2] + vz * age, _cMix, 0.024 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
+          f2PtsAdd(F2PV, v[0] + vx * age, y, v[2] + vz * age, _cMix, 0.04 * (1 - 0.5 * q), Math.pow(1 - q, 1.1));
         }
         /* embers: one every 0.12 s along what has burned */
         for (let j = Math.max(0, Math.floor((burnT - 2.8) / 0.12)); j * 0.12 <= burnT; j++) {
@@ -537,7 +547,7 @@
           const v = f2BirthAt(B, 2, j, b); if (v[3] <= 0.02 && b > 0) continue;
           const x = v[0] + (h1 - 0.5) * 0.12 * age + 0.03 * Math.sin(age * 3.1 + h1 * 9), y = v[1] + 0.02 + (0.10 + 0.12 * h2) * age, z = v[2] + (h2 - 0.5) * 0.12 * age + 0.03 * Math.cos(age * 2.7 + h2 * 7);
           const q = age / life; _cMix.copy(_cEmber).lerp(_cEmberCool, q);
-          f2PtsAdd(F2PV, x, y, z, _cMix, 0.015 + 0.01 * h3, 0.9 * (1 - q * q) * (0.65 + 0.35 * Math.sin(te * 13 + j * 2.1 + T.i)));
+          f2PtsAdd(F2PV, x, y, z, _cMix, 0.026 + 0.012 * h3, 0.95 * (1 - q * q) * (0.65 + 0.35 * Math.sin(te * 13 + j * 2.1 + T.i)));
         }
         /* ash: one every 0.08 s from where the tip was, up on the heat, then down to lie on the floor */
         for (let j = Math.max(0, Math.floor((burnT - 3.4) / 0.08)); j * 0.08 <= burnT; j++) {
@@ -547,7 +557,7 @@
           let y = v[1] + 0.03 + 0.35 * age * Math.exp(-age * 1.6) - 0.04 * age; if (y < 0.005) y = 0.005;
           const x = v[0] + (h1 - 0.5) * 0.10 * age + 0.025 * Math.sin(age * 5.0 + h1 * 7), z = v[2] + (h2 - 0.5) * 0.10 * age + 0.025 * Math.cos(age * 4.3 + h2 * 5);
           const q = age / life; _cMix.copy(_cAsh).lerp(_cAshW, h1);
-          f2PtsAdd(F2PA, x, y, z, _cMix, 0.013 + 0.009 * h3, 0.85 * (1 - q * q));
+          f2PtsAdd(F2PA, x, y, z, _cMix, 0.016 + 0.01 * h3, 0.85 * (1 - q * q));
         }
       }
     }

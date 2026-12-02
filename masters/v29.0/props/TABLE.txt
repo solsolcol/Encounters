@@ -12,7 +12,7 @@ bookshelf     w51shelf      0.80  w  30000  1024  0
 laptop        w51laptop     0.32  w   6000  1024  0
 takeaway      w51takeaway   0.22  w  12000  1024  0
 hissofa       w51sofa       2.10  w  30000  1024  0
-histable      w51dintable   1.60  w  16000  1024  0
+histable      w51dintable   1.60  w  16000  2048  0
 hischair      w51dinchair   0.82  h  12000  1024  0
 hisbed        w51bed        1.70  w  30000  1024  0
 altarcab      w51altarcab   0.90  w  20000  2048  0
@@ -33,3 +33,5 @@ snakeplant    w51snake      0.60  h  20000  2048  0
 arecapalm     w51palm       1.20  h  40000  1024  0
 # (30 Nov, the coordinator: the paper bag made in code read as a plain block in the dawn film: made again at Meshy his way, the same key)
 paperbag      w51paperbag   0.16  w  12000  2048  0
+# (R110, 2 Dec 2026, Chad's pick of idea 9, "the dining table blurry up close": histable 1024 to 2048, re-prepared from its own
+#  remesh in src/props with tools/prepmeshy.mjs directly (no credit spent): 323 texels a metre on a phone within a metre, now 646)
