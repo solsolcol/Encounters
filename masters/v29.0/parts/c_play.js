@@ -1431,7 +1431,7 @@
        every frame: v11.1, so his own look stays his) and costs 1 Awareness (a minigame's price, paid on the spot through
        evCut: v9.3) */
     const SHAKE5 = { amp: 0.016, decay: 0.09, secs: 0.34 };
-    function shakeTick(stop) {
+    function flipShake5(stop) {
       const S0 = brk.shk; if (!S0) return;
       yaw.rotation.y -= S0.dy; pitch.rotation.x -= S0.dx; S0.dy = 0; S0.dx = 0;
       if (stop) { S0.t = -1; return; }
@@ -1450,13 +1450,13 @@
         onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 });
           if (i === 2) after(1.6, () => { if (live(run)) tense('zv51s3'); }); },   // (R95) "It's pushing back against me."
         onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a);
-          shakeTick(false);                                                                      // (R96: the flip's shake, frame by frame)
+          flipShake5(false);                                                                      // (R96: the flip's shake, frame by frame)
           if (Math.abs(a) > TENSE5.tip) { if (i === 0) tense('zv51s1'); else if (i === 2) tense('zv51s4'); } },   // (R95) the bowl shaking; "Steady. Keep it still."
         onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); sfx5('u51whoosh', 0.3);
           if (brk.shk) brk.shk.t = wallNow(); kit.award('awareness', -1, { minigame: true });   // (R96) the shake, and a little Awareness
           if (i === 1) tense('zv51s2'); }                                                        // (R95) "Why is it so hard to balance it?"
       }).then(r => {
-        shakeTick(true);                                                                         // (R96: no shake left laid on the look)
+        flipShake5(true);                                                                         // (R96: no shake left laid on the look)
         if (!live(run) || !r || r.aborted) return;
         RATANA.swell(false); if (kit.tremble) kit.tremble(0, { secs: 0.6 });
         if (!r.ok && r.score === 0 && !brk.retook && !r.skipped && r.t < SURGE[i] - 0.05) { spill(i); return; }
@@ -1974,7 +1974,7 @@
       if (kit && kit.captions) kit.captions(null);
       RATANA.reset(); playClear(); soundReset();
       Object.assign(room5, { t0: 0, ups: 0, phoneAt: 0 }); Object.assign(grace5, { up: false, reflK: 0, reflWant: 0, feetAt: null, fwd: false }); if (WORLD.reflect) { WORLD.reflect.set('graceUp', { k: 0 }); WORLD.reflect.set('grace', { k: 1, face: null }); } Object.assign(glass5, { n: 0, t: 0, wait: 0, from: null, idle: 0, lastLooks: -1 });
-      shakeTick(true);
+      flipShake5(true);
       Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: false, drift: 0, share: undefined, tense: new Set(), shk: { t: -1, dy: 0, dx: 0 } });
       Object.assign(night5, { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, handed: false });
       fx.waterK = 0; fx.pourT = 0; fx.phoneLit = 0; fx.footRun = 0; footSet(0); lastPos = null;
