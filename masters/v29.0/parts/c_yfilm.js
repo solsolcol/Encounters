@@ -2201,7 +2201,7 @@
       if (rings) { for (let i = 0; i < 90; i++) { const cx = r() * 128, cy = r() * 256, rr = 2 + r() * 7; x.strokeStyle = `rgba(255,255,255,${0.06 + r() * 0.14})`; x.lineWidth = 0.8 + r() * 0.7;
           for (const oy of [-256, 0, 256]) { x.beginPath(); x.ellipse(cx, cy + oy, rr * 1.6, rr, 0, 0, Math.PI * 2); x.stroke(); } } }
       else { for (let i = 0; i < 46; i++) { const cx = r() * 128, w = 1 + r() * 3, a = 0.12 + r() * 0.3; x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w;
-          x.beginPath(); for (let y = -8; y <= 264; y += 8) x.lineTo(cx + Math.sin(y / 23 + i) * 2.5, y); x.stroke(); } }
+          x.beginPath(); for (let y = -8; y <= 264; y += 8) x.lineTo(cx + Math.sin(y * Math.PI * 2 * 3 / 256 + i) * 2.5, y); x.stroke(); } }   // (a whole number of waves down the picture: no seam where it repeats)
       const t = tex(done(THREE, c, true)); return t; };
     const wallSheetT1 = sheetTex1(false), floorSheetT1 = sheetTex1(true);
     const sheetFade1 = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);

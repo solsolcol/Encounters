@@ -813,7 +813,7 @@
         x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(4, 4, 56, 30);
         const mF = B({ map: tex(done(THREE, c, false)) }), q = new THREE.Mesh(new THREE.PlaneGeometry(0.052, 0.104), mF);
         q.position.set(HX - 3.32, 1.05, LIV.z0 - 0.1705); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry);
-        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.03, 0x40ff80, 0.9, hisG, 'corr'); }
+        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, hisG, 'corr'); }
       for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
       boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
       /* HIS BLOCK'S FACE round his windows (the neighbours' balconies beside and over and under his, the tower's walls),

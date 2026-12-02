@@ -143,7 +143,11 @@
        (by its weight: none while she stands or walks); laid after the shoulders' hold and taken off with the others before
        the mixer runs again (v11.5; assemble.py hooks it into the people's machinery). MEASURED (handSink, her hand's skin
        against her lap's surface without her arms, over the take's whole window): below, in the tracker */
-    const GRACE_LIFT = { takes: { gsofa: 1 }, R: 7, L: 4 };
+    /* (MEASURED, 2 Dec 2026, handSink over her take's window, three moments each: as Meshy's take holds them her right hand
+       sank 5.0 to 5.4 cm into her thigh (467 to 661 of its 946 points over 3 mm under), her left 1.5 to 3.0 cm; lifted 10 and
+       6 degrees, 1.3 to 2.5 and 0 to 0.5; 14 and 8, the right at most 1.2 cm at one moment (2 points), the left clear by 0.2
+       to 0.8; 18 and 10, both clear, the right by 0.8 to 2.6 cm (over it). So 16 and 9: on her thighs, not over them) */
+    const GRACE_LIFT = { takes: { gsofa: 1 }, R: 16, L: 9 };
     const _lfA = new THREE.Vector3(), _lfB = new THREE.Vector3(), _lfC = new THREE.Vector3(), _lfU = new THREE.Vector3(), _lfQ = new THREE.Quaternion(), _lfR = new THREE.Quaternion();
     function liftInit5(P, O) {
       const bone = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
