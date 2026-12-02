@@ -9868,8 +9868,10 @@
        feet back into the sofa's front before her knees had bent: 57.97 to 58.42 s, up to 5.4 cm in, the frame her legs fold
        forward (0.8 s in) the last of it. Now 12 cm, all of it kept until 0.9 s into her sit (her legs forward and clear, the
        measured frames' feet 3.5 cm or more in front of the front), then given back over 0.6 s as she settles onto the seat,
-       done as her sofa take comes in (GR_SIT1.down)) */
-    const GRSOFA1 = { clear: 0.12, from: 0.9, back: 0.6 };
+       done as her sofa take comes in (GR_SIT1.down)). Measured again (bodyin LIVE to 61.2 s): the walk, the turn and the
+       lowering all clear; given back to 1.5 s her hips slid back 14 cm on the seat after landing: given back by 1.35 s, as
+       she lowers) */
+    const GRSOFA1 = { clear: 0.12, from: 0.9, back: 0.45 };
     /* (the standing hips' place is READ from her own body once, the first time the film asks: the rise take posed at its
        standing moment with the group at the seat, facing it; GR_SIT1.off is only the fallback for a body with no rise. A
        number of the take, not of the clock, so the film stays a pure function of its clock) */
