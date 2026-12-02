@@ -651,6 +651,9 @@
     const BEDDOOR_OPEN = 90;                                                                // his bedroom door open in play: square to its wall (R15)
     const BED = { x0: HX + 4.4, x1: HX + 8.2, z0: -1.0, z1: 2.5 };                        // his bedroom
     const BATH = { x0: HX + 4.4, x1: HX + 6.4, z0: -2.5, z1: -1.12 };                     // his bathroom
+    /* (R103: his shower, the bathroom's -x end behind its glass: 0.85 m wide, a man's width; its rain head over the middle of it,
+       0.14 m round, on an arm from the side wall) */
+    const SHOWER = { x0: HX + 4.4, x1: HX + 5.25, z0: -2.5, z1: -1.5, head: [HX + 4.84, 2.16, -1.98], r: 0.14 };
     const PASS = { x0: HX + 3.0, x1: HX + 4.4, z0: 0.2, z1: 1.8 };                        // the passage to his bedroom
     const CORR = { x0: HX - 9.5, x1: HX + 3.0, z0: -4.3, z1: -2.62 };                     // his corridor
     /* (R98: its ceiling light bars: where, how long, the batten's section, the ceiling's height, the diffuser and the light) */
@@ -3366,6 +3369,7 @@
        flat's own porcelain, fine specks through them; it was carpet) */
     const mCorrTile = M({ map: wPic(wTiles(512, 2, [178, 176, 168], '#77736b', 51031, 0.04, 90), 1.2, 1.2), roughness: 0.35 });
     const mCorrWall = M({ map: wPic(wPaint('#d8cdb8', 51023), 1.4, 1.4), roughness: 0.92, emissive: 0x161208 });
+    const mCorrCeil = M({ map: wPic(wPaint('#efeee8', 51042, 60, 0.008), 1.4, 1.4), roughness: 0.95, emissive: 0x242422 });   // (R103: its ceiling white)
     const mBathTile = M({ map: wPic(wTiles(256, 4, [232, 232, 228], '#b8b8b0', 51024, 0.03), 0.6, 0.6), roughness: 0.25, emissive: 0x3a3a36 });
     const mSlab = M({ color: 0x9a9890, roughness: 0.9 });                              // his block's own concrete
     const mTower = [M({ color: 0x3c4048, roughness: 0.9 }), M({ color: 0x4a4a46, roughness: 0.9 }), M({ color: 0x34383e, roughness: 0.9 }), M({ color: 0x504c48, roughness: 0.9 })];
@@ -3748,7 +3752,7 @@
       /* the ceilings */
       for (const R of [LIV, PASS, BED]) ceilQ(mHisCeil, R.x0, R.z0, R.x1, R.z1, H);
       ceilQ(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 2.4);
-      ceilQ(mCorrWall, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 2.6);
+      ceilQ(mCorrCeil, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 2.6);
       ceilQ(mSlab, BALC.x0, BALC.z0, BALC.x1, BALC.z1, H);
       /* THE LIVING ROOM'S WALLS: -x (the altar's), -z with his front door (x -4.2..-3.4) and the kitchen along it, +x with
          the passage's opening (z 0.2..1.8); the glass on +z is below */
@@ -3765,7 +3769,46 @@
       wallRun(mBathTile, 'z', BATH.x0 - 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 1 });
       wallRun(mBathTile, 'z', BATH.x1 + 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 2 });
       wallRun(mBathTile, 'x', BATH.z0 - 0.075, 0.15, BATH.x0, BATH.x1, 0, H, [], { sides: 1 });
-      boxW(mGlassHis, HX + 5.0, 1.0, BATH.z0 + 0.55, 0.01, 2.0, 1.1, 4 | 8);              // the shower's glass
+      /* THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower scene to actually look like he is taking a shower"): its glass
+         screen (moved from x 5.0, which left a stall 0.6 m wide, to SHOWER.x1), on a chrome channel at its foot and a bar to the
+         wall at its top; a chrome RAIN HEAD on its arm from the side wall, its face of nozzles; the MIXER on the side wall
+         under it; a LINEAR DRAIN along the back wall's foot; a chrome shelf in the back corner with his two bottles. Each made
+         in code (R13: a few clean shapes, their own surfaces) */
+      boxW(mGlassHis, SHOWER.x1, 1.0, (SHOWER.z0 + SHOWER.z1) / 2, 0.01, 2.0, SHOWER.z1 - SHOWER.z0, 4 | 8);              // the shower's glass
+      { const mChr = M({ color: 0xe0e4e6, roughness: 0.16, metalness: 0.35, emissive: 0x1c1e20 }), [hx, hy, hz] = SHOWER.head;
+        const disc = (mat, x, y, z, r, h, n = 32) => geo(mat, new THREE.CylinderGeometry(r, r, h, n, 1, false), _gm.makeTranslation(x, y, z));
+        boxW(mChr, SHOWER.x1, 0.012, (SHOWER.z0 + SHOWER.z1) / 2, 0.03, 0.024, SHOWER.z1 - SHOWER.z0, 63);           // its foot's channel
+        bar(mChr, [SHOWER.x1, 2.0, SHOWER.z1 - 0.02], [SHOWER.x0, 2.0, SHOWER.z1 - 0.02], 0.009, 10);               // its stay to the wall
+        /* the rain head: its arm out of the side wall, the drop to the head, the head's chrome rim and its face of nozzles */
+        geo(mChr, new THREE.CylinderGeometry(0.032, 0.032, 0.012, 24, 1, false), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(SHOWER.x0 + 0.006, 2.24, hz));   // (its wall flange)
+        bar(mChr, [SHOWER.x0, 2.24, hz], [hx, 2.24, hz], 0.011, 12); bar(mChr, [hx, 2.24, hz], [hx, hy + 0.008, hz], 0.009, 10);
+        disc(mChr, hx, hy, hz, SHOWER.r, 0.014, 48);
+        const tN = (() => { const [c, x] = wCanvas(256, 256); x.fillStyle = '#b8bcbe'; x.fillRect(0, 0, 256, 256);
+          x.fillStyle = '#2c3034'; for (let r = 18; r < 118; r += 13) { const n = Math.round(2 * Math.PI * r / 15); for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + r;
+            x.beginPath(); x.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 2.6, 0, Math.PI * 2); x.fill(); } }
+          return tex(done(THREE, c, false)); })();
+        const mFace = M({ map: tN, roughness: 0.3, metalness: 0.3, emissive: 0x151617 });
+        const face = new THREE.Mesh(new THREE.CircleGeometry(SHOWER.r * 0.93, 48), mFace); face.rotation.x = Math.PI / 2; face.position.set(hx, hy - 0.0075, hz); hisG.add(face); owned.push(face.geometry);
+        /* the mixer on the side wall under it: its round plate and its lever */
+        geo(mChr, new THREE.CylinderGeometry(0.072, 0.072, 0.012, 32, 1, false), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(SHOWER.x0 + 0.006, 1.1, hz));
+        disc(mChr, SHOWER.x0 + 0.03, 1.1, hz, 0.02, 0.03, 16); boxW(mChr, SHOWER.x0 + 0.05, 1.1, hz + 0.05, 0.022, 0.02, 0.11, 63);
+        /* the linear drain along the back wall's foot: its stainless frame and its slotted grate */
+        boxW(mChr, (SHOWER.x0 + SHOWER.x1) / 2, 0.002, SHOWER.z0 + 0.07, 0.7, 0.004, 0.07, 16);
+        const tG = (() => { const [c, x] = wCanvas(256, 32); x.fillStyle = '#a8acae'; x.fillRect(0, 0, 256, 32); x.fillStyle = '#1c1e20'; for (let i = 6; i < 250; i += 9) x.fillRect(i, 8, 4, 16); return tex(done(THREE, c, false)); })();
+        const mGr = M({ map: tG, roughness: 0.3, metalness: 0.3 });
+        const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.05), mGr); gr.rotation.x = -Math.PI / 2; gr.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.0045, SHOWER.z0 + 0.07); hisG.add(gr); owned.push(gr.geometry);
+        /* a chrome shelf in the back corner, and his two bottles on it (a white one, a teal one, each its cap) */
+        boxW(mChr, SHOWER.x0 + 0.2, 1.15, SHOWER.z0 + 0.065, 0.32, 0.01, 0.11, 63);
+        const bottle = (mat, cap, x, z, h) => { const pts = []; for (const [r, y] of [[0, 0], [0.028, 0], [0.031, 0.006], [0.031, h * 0.72], [0.026, h * 0.86], [0.012, h * 0.93], [0.012, h], [0, h]]) pts.push(new THREE.Vector2(r, y));
+          geo(mat, new THREE.LatheGeometry(pts, 20), _gm.makeTranslation(x, 1.155, z)); disc(cap, x, 1.155 + h + 0.015, z, 0.016, 0.03, 16); };
+        const mB1 = M({ color: 0xeeeeea, roughness: 0.45 }), mB2 = M({ color: 0x2f8f8a, roughness: 0.4 }), mCap = M({ color: 0x1c1c1c, roughness: 0.5 });
+        bottle(mB1, mCap, SHOWER.x0 + 0.11, SHOWER.z0 + 0.06, 0.19); bottle(mB2, mB1, SHOWER.x0 + 0.24, SHOWER.z0 + 0.065, 0.16);
+        /* the bathroom's light: its ceiling's downlight, its spill on the shower's walls (look 'bath': on with bathLight) */
+        disc(mChr, HX + 5.4, 2.395, -1.8, 0.06, 0.01, 24);
+        glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');
+        pool(SHOWER.x0 + 0.004, 1.5, (SHOWER.z0 + SHOWER.z1) / 2, 1.0, 1.6, 0xffeedd, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'bath' });
+        pool((SHOWER.x0 + SHOWER.x1) / 2, 1.4, SHOWER.z0 + 0.004, 0.85, 1.8, 0xffeedd, 0.14, { rx: 0, parent: hisG, look: 'bath' });
+        pool((SHOWER.x0 + SHOWER.x1) / 2, 0.006, (SHOWER.z0 + SHOWER.z1) / 2, 0.8, 0.95, 0xffeedd, 0.18, { parent: hisG, look: 'bath' }); }
       /* the skirting */
       /* (R84: the -z wall's skirting stops at his front door's jambs, x -4.25 and -3.35: it ran on across the doorway, a
          white board 8 cm high in front of the door's foot, photographed from his living room) */
@@ -3838,6 +3881,154 @@
          the concrete's grey and the white paint fighting over 2.8 m² each (coplanar.mjs). Each face stands 3 mm back inside
          his wall now, v19.3's law; its outer face is where it was) */
       boxW(mSlab, HX - 4.75 - 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63); boxW(mSlab, HX + 8.35 + 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63);
+      /* R103 (Chad, 2 Dec 2026: "For the cutscene back at the player's apartment, improve the look of the corridor, its still
+         too basic and plain"). A Singapore residential corridor at night, as the real kind of place is (v24.22), every piece
+         made in code (R13: a few clean shapes each, never a block of colour: each has its own texture and its proud edges):
+         THE WALLS two-toned as such corridors are, a warm grey dado to 1.05 m under a slim aluminium rail, the cream paint
+         over it, a dark tile skirting at the foot; each FRONT DOOR set in a timber-laminate surround with its unit number on
+         a brushed-steel plate and a coir mat before it; THE STAIR'S FIRE DOOR near the window end, grey enamel, its wired
+         vision panel and push bar, a KEEP CLOSED notice, and the green EXIT sign lit over it; a red HOSE REEL cabinet and
+         an extinguisher on the far wall; the electrical RISER's louvred steel doors across from his own door; a white
+         CEILING with its smoke detectors, sprinkler heads and a camera dome; the WINDOW at the end framed in dark
+         aluminium (a mullion, a transom, a stone sill); and the light bars' long reflections on the polished floor (painted,
+         look 'corr'). Nothing here is walked into: every piece stands on a wall or lies on the floor */
+      {
+        const NW = LIV.z0 - 0.15, FW = CORR.z0;                       // the near wall's corridor face (his flat's), the far wall's
+        const zc = (CORR.z0 + CORR.z1) / 2;
+        const art = (w, h, draw) => { const [c, x] = wCanvas(w, h); draw(x, w, h); return tex(done(THREE, c, false)); };
+        const mDado = M({ map: wPic(wPaint('#b4a894', 51041, 120, 0.014), 1.4, 1.4), roughness: 0.82, emissive: 0x100d08 });
+        const mSkirtT = M({ map: wPic(wTiles(256, 1, [72, 70, 66], '#3a3936', 51043, 0.06, 30), 0.6, 0.1), roughness: 0.35 });
+        const mRail = M({ color: 0xb8bcbf, roughness: 0.35, metalness: 0.55 });
+        /* timber laminate, its grain upright: a warm teak, each strip its own shade, the grain's fine lines drawn along it */
+        const grain = (() => { const [c, x] = wCanvas(256, 512), r = rng(51044);
+          x.fillStyle = '#7a5638'; x.fillRect(0, 0, 256, 512);
+          for (let s = 0; s < 8; s++) { const k = 0.9 + r() * 0.18; x.fillStyle = `rgba(${(122 * k) | 0},${(86 * k) | 0},${(56 * k) | 0},0.55)`; x.fillRect(s * 32, 0, 32, 512);
+            x.fillStyle = 'rgba(40,24,14,0.35)'; x.fillRect(s * 32, 0, 1, 512); }
+          for (let g = 0; g < 260; g++) { const gx = r() * 256, a = 0.05 + r() * 0.12, wv = 1 + r() * 3; x.strokeStyle = `rgba(52,32,18,${a})`; x.lineWidth = 0.6 + r();
+            x.beginPath(); x.moveTo(gx, 0); for (let y = 0; y <= 512; y += 32) x.lineTo(gx + Math.sin(y / 70 + g) * wv, y); x.stroke(); }
+          return c; })();
+        const mLam = M({ map: wPic(grain, 0.64, 1.28), roughness: 0.55 });
+        /* a front door's surround (its two sides and its head, 2 mm proud of the wall) and its unit plate; f +1 a wall facing +z */
+        const surround = (x, Z, f, half, plate, side) => {
+          const zp = Z + f * 0.002, faces = f > 0 ? 1 : 2;
+          for (const s of [-1, 1]) boxW(mLam, x + s * (half + 0.16), 1.17, zp - f * 0.001, 0.32, 2.34, 0.002, faces);
+          boxW(mLam, x, 2.27, zp - f * 0.001, 2 * half, 0.14, 0.002, faces);
+          const tP = art(256, 112, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#d6d6d2'); g.addColorStop(1, '#a9aaa6'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+            for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${0.05 + (i % 3) * 0.03})`; c.fillRect(0, (i * 37) % h, w, 1); }
+            c.strokeStyle = '#7a7b78'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+            c.fillStyle = '#1b1c1e'; c.font = 'bold 64px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(plate, w / 2, h / 2 + 3); });
+          const mP = M({ map: tP, roughness: 0.4, metalness: 0.3 });
+          const px = x + side * (half + 0.16), pz = zp + f * 0.004;
+          const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.07), mP); q.position.set(px, 1.58, pz); q.rotation.y = f > 0 ? 0 : Math.PI; hisG.add(q); owned.push(q.geometry);
+        };
+        /* the two neighbours' doors on the far wall (their models stand 4 cm off it), his own on the near wall (its jambs at
+           -4.25 and -3.35, the reader at -3.32: its surround starts past the reader) */
+        surround(HX - 6.8, FW, 1, 0.56, '#21-06', -1);
+        surround(HX + 1.8, FW, 1, 0.56, '#21-04', 1);
+        { const zp = NW - 0.002; for (const [a, b] of [[HX - 4.62, HX - 4.28], [HX - 3.26, HX - 2.94]]) boxW(mLam, (a + b) / 2, 1.17, zp + 0.001, b - a, 2.34, 0.002, 2);
+          boxW(mLam, HX - 3.8, 2.27, zp + 0.001, 0.94, 0.14, 0.002, 2); }
+        { const tP = art(256, 112, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#d6d6d2'); g.addColorStop(1, '#a9aaa6'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+            for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${0.05 + (i % 3) * 0.03})`; c.fillRect(0, (i * 37) % h, w, 1); }
+            c.strokeStyle = '#7a7b78'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+            c.fillStyle = '#1b1c1e'; c.font = 'bold 64px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('#21-05', w / 2, h / 2 + 3); });
+          const mP = M({ map: tP, roughness: 0.4, metalness: 0.3 });
+          const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.07), mP); q.position.set(HX - 4.45, 1.58, NW - 0.005); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry); }
+        /* THE TWO-TONED WALLS: the dado to 1.05 under its rail, the skirting at the foot; each run broken where a door's
+           surround or a door stands (the fire door, his door, the riser, the neighbours') */
+        const runs = (Z, f, cuts) => { const faces = f > 0 ? 1 : 2; let a = CORR.x0;
+          const piece = (a, b) => { if (b - a < 0.02) return; const cx = (a + b) / 2, w = b - a;
+            boxW(mDado, cx, 0.59, Z + f * 0.0015, w, 0.92, 0.002, faces);
+            boxW(mSkirtT, cx, 0.065, Z + f * 0.006, w, 0.13, 0.01, faces | 16);
+            boxW(mRail, cx, 1.06, Z + f * 0.008, w, 0.024, 0.014, faces | 16 | 32); };
+          for (const [c0, c1] of cuts.slice().sort((p, q) => p[0] - q[0])) { piece(a, c0); a = c1; }
+          piece(a, CORR.x1); };
+        runs(FW, 1, [[HX - 6.8 - 0.88, HX - 6.8 + 0.88], [HX + 1.8 - 0.88, HX + 1.8 + 0.88], [HX - 3.12, HX - 1.88]]);
+        runs(NW, -1, [[HX - 4.62, HX - 2.94], [HX - 9.06, HX - 7.94]]);
+        /* THE CEILING: white, its detectors (a squat white drum), sprinkler heads (a small chrome rose) and a camera dome */
+        const mWhite = M({ color: 0xf2f2ee, roughness: 0.6 });
+        const disc = (mat, x, y, z, r, h, n = 20) => geo(mat, new THREE.CylinderGeometry(r, r * 1.04, h, n, 1, false), _gm.makeTranslation(x, y, z));
+        for (const x of [HX - 7.0, HX - 4.4, HX - 1.8, HX + 0.8]) { disc(mWhite, x, 2.585, zc + 0.25, 0.055, 0.03); disc(mWhite, x, 2.566, zc + 0.25, 0.045, 0.012); }
+        for (const x of [HX - 9.0, HX - 6.4, HX - 3.8, HX - 1.2, HX + 1.4]) { disc(mRail, x, 2.592, zc - 0.3, 0.018, 0.016, 12); disc(mRail, x, 2.578, zc - 0.3, 0.006, 0.014, 8); }
+        { const mDome = M({ color: 0x14171a, roughness: 0.12, metalness: 0.5 });
+          disc(mWhite, HX - 8.2, 2.582, CORR.z0 + 0.32, 0.085, 0.035);
+          geo(mDome, new THREE.SphereGeometry(0.062, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), _gm.makeTranslation(HX - 8.2, 2.565, CORR.z0 + 0.32)); }
+        /* THE STAIR'S FIRE DOOR on the near wall, its frame, its vision panel, its push bar and its notice */
+        { const x = HX - 8.5, Z = NW, mEn = M({ color: 0x868b8e, roughness: 0.42, metalness: 0.15 }), mFr = M({ color: 0x5a5f62, roughness: 0.5 });
+          const mVis = M({ color: 0x16202a, roughness: 0.08, metalness: 0.35 });
+          boxW(mEn, x, 1.04, Z - 0.022, 0.92, 2.08, 0.04, 2 | 4 | 8 | 16);
+          for (const s of [-1, 1]) boxW(mFr, x + s * 0.5, 1.07, Z - 0.026, 0.07, 2.14, 0.05, 2 | 4 | 8);
+          boxW(mFr, x, 2.165, Z - 0.026, 1.07, 0.07, 0.05, 2 | 16 | 32);
+          boxW(mFr, x + 0.24, 1.5, Z - 0.0435, 0.19, 0.66, 0.001, 2);              // (the leaf's face at Z - 0.042; its frame 2 mm out,
+          boxW(mVis, x + 0.24, 1.5, Z - 0.0455, 0.15, 0.62, 0.001, 2);             //  the wired glass 2 mm out again)
+          bar(mRail, [x - 0.36, 1.0, Z - 0.09], [x + 0.36, 1.0, Z - 0.09], 0.017, 10);
+          for (const s of [-1, 1]) bar(mRail, [x + s * 0.36, 1.0, Z - 0.09], [x + s * 0.36, 1.0, Z - 0.042], 0.012, 8);
+          const tN = art(256, 96, (c, w, h) => { c.fillStyle = '#c8211b'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.font = 'bold 30px Arial, Helvetica, sans-serif'; c.fillText('FIRE DOOR', w / 2, 32); c.font = 'bold 24px Arial, Helvetica, sans-serif'; c.fillText('KEEP CLOSED', w / 2, 68); });
+          const mN = M({ map: tN, roughness: 0.5 });
+          const qn = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.083), mN); qn.position.set(x - 0.16, 1.5, Z - 0.044); qn.rotation.y = Math.PI; hisG.add(qn); owned.push(qn.geometry);
+          /* the EXIT sign over it, lit: a white housing, its green face (a running figure and the word), its glow */
+          const tE = art(256, 96, (c, w, h) => { c.fillStyle = '#0f8a3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8fff0'; c.lineWidth = 5; c.strokeRect(5, 5, w - 10, h - 10);
+            c.fillStyle = '#f2fff6'; c.font = 'bold 54px Arial, Helvetica, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('EXIT', 104, h / 2 + 2);
+            c.save(); c.translate(56, h / 2); c.lineCap = 'round'; c.strokeStyle = '#f2fff6'; c.lineWidth = 7;
+            c.beginPath(); c.arc(6, -26, 7, 0, Math.PI * 2); c.fillStyle = '#f2fff6'; c.fill();
+            c.beginPath(); c.moveTo(2, -16); c.lineTo(-4, 6); c.lineTo(10, 26); c.moveTo(-4, 6); c.lineTo(-18, 22); c.moveTo(0, -10); c.lineTo(16, -2); c.moveTo(0, -10); c.lineTo(-16, -6); c.stroke(); c.restore(); });
+          const mE = new THREE.MeshBasicMaterial({ map: tE }); mats.push(mE);
+          boxW(mWhite, x, 2.33, Z - 0.03, 0.4, 0.16, 0.06, 2 | 4 | 8 | 16 | 32);
+          const qe = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.135), mE); qe.position.set(x, 2.33, Z - 0.0612); qe.rotation.y = Math.PI; hisG.add(qe); owned.push(qe.geometry);
+          glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, hisG, 'corr');
+          pool(x, 2.33, Z - 0.004, 1.3, 0.9, 0x40ff90, 0.08, { rx: 0, ry: Math.PI, parent: hisG, look: 'corr' }); }
+        /* THE HOSE REEL cabinet on the far wall, near the window end, the reel seen through its glass; an extinguisher by it */
+        { const x = HX - 8.62, Z = FW, mRed = M({ color: 0xb2231b, roughness: 0.4, metalness: 0.1 });
+          boxW(mRed, x, 1.42, Z + 0.08, 0.74, 0.96, 0.16, 1 | 4 | 8 | 16 | 32);
+          const tR = art(256, 320, (c, w, h) => { c.fillStyle = '#b2231b'; c.fillRect(0, 0, w, h);
+            c.fillStyle = '#ffffff'; c.font = 'bold 34px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('HOSE REEL', w / 2, 30);
+            c.fillStyle = '#2a0f0c'; c.fillRect(22, 58, w - 44, h - 80);
+            c.save(); c.translate(w / 2, 58 + (h - 80) / 2);
+            for (let r = 92; r > 30; r -= 7) { c.strokeStyle = r % 2 ? '#7a1712' : '#a11f17'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke(); }
+            c.fillStyle = '#c8c8c4'; c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fill(); c.fillStyle = '#6a6a66'; c.beginPath(); c.arc(0, 0, 9, 0, Math.PI * 2); c.fill(); c.restore();
+            const g = c.createLinearGradient(0, 58, w, h); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.45, 'rgba(255,255,255,0.16)'); g.addColorStop(0.55, 'rgba(255,255,255,0.0)');
+            c.fillStyle = g; c.fillRect(22, 58, w - 44, h - 80);
+            c.strokeStyle = '#7d1812'; c.lineWidth = 6; c.strokeRect(19, 55, w - 38, h - 74); });
+          const mRf = M({ map: tR, roughness: 0.35 });
+          const qr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.875), mRf); qr.position.set(x, 1.42, Z + 0.1615); hisG.add(qr); owned.push(qr.geometry);
+          const ex = x + 0.58, ez = Z + 0.13, mBlk = M({ color: 0x1a1a1a, roughness: 0.6 });
+          geo(mRed, new THREE.CylinderGeometry(0.075, 0.075, 0.44, 20, 1, false), _gm.makeTranslation(ex, 0.25, ez));
+          geo(mRed, new THREE.SphereGeometry(0.075, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), _gm.makeTranslation(ex, 0.47, ez));
+          disc(mBlk, ex, 0.565, ez, 0.022, 0.05, 12); boxW(mBlk, ex + 0.02, 0.6, ez, 0.12, 0.018, 0.03);
+          bar(mBlk, [ex - 0.03, 0.56, ez + 0.02], [ex - 0.09, 0.3, ez + 0.07], 0.009, 8);
+          const tL = art(128, 128, (c, w, h) => { c.fillStyle = '#f4f2ea'; c.fillRect(0, 0, w, h); c.fillStyle = '#b2231b'; c.fillRect(0, 0, w, 22);
+            c.fillStyle = '#222'; for (let i = 0; i < 6; i++) c.fillRect(12, 34 + i * 14, 70 + ((i * 29) % 34), 5); });
+          const mL = M({ map: tL, roughness: 0.6 });
+          geo(mL, new THREE.CylinderGeometry(0.0765, 0.0765, 0.16, 20, 1, true, -0.9, 1.8), _gm.makeTranslation(ex, 0.28, ez)); }
+        /* THE RISER: louvred steel doors on the far wall, across from his own */
+        { const x = HX - 2.5, Z = FW, mSt = M({ color: 0x7c8284, roughness: 0.45, metalness: 0.2 }), mFr = M({ color: 0x5a5f62, roughness: 0.5 });
+          const tLv = art(128, 256, (c, w, h) => { c.fillStyle = '#7c8284'; c.fillRect(0, 0, w, h); for (let y = 8; y < h - 8; y += 12) { c.fillStyle = '#4a4f52'; c.fillRect(10, y, w - 20, 5); c.fillStyle = '#9aa0a2'; c.fillRect(10, y + 5, w - 20, 2); } });
+          const mLv = M({ map: tLv, roughness: 0.5, metalness: 0.2 });
+          for (const s of [-1, 1]) { boxW(mSt, x + s * 0.28, 1.04, Z + 0.02, 0.55, 2.06, 0.03, 1 | 4 | 8 | 16);
+            const ql = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.62), mLv); ql.position.set(x + s * 0.28, 0.52, Z + 0.0362); hisG.add(ql); owned.push(ql.geometry);
+            const qu = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.4), mLv); qu.position.set(x + s * 0.28, 1.72, Z + 0.0362); hisG.add(qu); owned.push(qu.geometry); }
+          for (const s of [-1, 1]) boxW(mFr, x + s * 0.585, 1.07, Z + 0.024, 0.05, 2.14, 0.045, 1 | 4 | 8);
+          boxW(mFr, x, 2.165, Z + 0.024, 1.22, 0.06, 0.045, 1 | 16 | 32);
+          bar(mRail, [x - 0.05, 0.98, Z + 0.07], [x - 0.05, 1.18, Z + 0.07], 0.01, 8); bar(mRail, [x + 0.05, 0.98, Z + 0.07], [x + 0.05, 1.18, Z + 0.07], 0.01, 8);
+          const tS = art(256, 64, (c, w, h) => { c.fillStyle = '#f2f2ee'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; c.font = 'bold 30px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ELECTRICAL RISER', w / 2, h / 2 + 1); });
+          const mS = M({ map: tS, roughness: 0.5 });
+          const qs = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.075), mS); qs.position.set(x + 0.28, 1.42, Z + 0.0372); hisG.add(qs); owned.push(qs.geometry); }
+        /* COIR MATS at the three doors: a woven brown, a darker border */
+        { const tC = art(256, 160, (c, w, h) => { c.fillStyle = '#7d5f3c'; c.fillRect(0, 0, w, h); const r = rng(51045);
+            for (let i = 0; i < 2600; i++) { const k = r(); c.fillStyle = k < 0.5 ? 'rgba(48,32,16,0.35)' : 'rgba(176,140,92,0.35)'; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1); }
+            c.strokeStyle = '#3f2c18'; c.lineWidth = 16; c.strokeRect(8, 8, w - 16, h - 16); });
+          const mC = M({ map: tC, roughness: 1.0 });
+          for (const [x, z] of [[HX - 6.8, FW + 0.34], [HX + 1.8, FW + 0.34], [HX - 3.8, NW - 0.3]]) {
+            const m = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.012, 0.44), mC); m.position.set(x, 0.006, z); hisG.add(m); owned.push(m.geometry); } }
+        /* THE WINDOW AT THE END: dark aluminium round it, a mullion and a transom, a stone sill */
+        { const X = CORR.x0 - 0.075, mFr = M({ color: 0x3e4246, roughness: 0.42, metalness: 0.45 }), za = CORR.z0 + 0.3, zb = CORR.z1 - 0.3, zm = (za + zb) / 2;
+          boxW(mFr, X, 2.27, zm, 0.08, 0.06, zb - za, 63); boxW(mFr, X, 0.83, zm, 0.08, 0.06, zb - za, 63);
+          for (const z of [za + 0.03, zb - 0.03]) boxW(mFr, X, 1.55, z, 0.08, 1.5, 0.06, 63);
+          boxW(mFr, X, 1.55, zm, 0.07, 1.38, 0.045, 63); boxW(mFr, X, 1.98, zm, 0.07, 0.04, zb - za - 0.12, 63);
+          boxW(mStoneTop, CORR.x0 + 0.06, 0.785, zm, 0.2, 0.03, zb - za + 0.1, 63); }
+        /* the light bars' long reflections in the polished tiles */
+        for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
+      }
       flush(hisG);
     }
 
@@ -3847,8 +4038,20 @@
        foot of his block, the ground. All inside 155 m of his glass (the far plane, v8.9) */
     const towerWins = [];                                                // [x, y, z, ry, w, h] of every window pane
     const TOWERS = [];
+    const towerMats = []; let mTowerStrip = null;                        // (R103: the blocks' paints and their corridors' light, set by the look)
+    /* R103 (Chad, 2 Dec 2026: "Also improve the look of the blocks opposite his house that can be seen through the windows").
+       The blocks as Singapore's are, made in code (R13: each a few clean shapes, with real texture, never a block of colour):
+       every face PAINTED by the storey (a pale paint over its slab's band, a pilaster between the bays: one picture a bay,
+       3.2 m by a 3 m storey, laid by the world's metres and aligned to the windows), faintly seen at night as the city's
+       glow lights it (its own paint as an emissive: no light added); every window FRAMED (its sash, a mullion, a transom, the
+       room's light brightest under its ceiling and curtains at its sides); TWO KINDS, by their own proportions: HDB slabs
+       (one face their CORRIDOR's, its parapet a band at every storey, its ceiling lit by a row of lamps, its kitchen windows
+       small and high; a lift motor room and a water tank on the roof; the BLOCK NUMBER painted high on each end) and condo
+       towers (wider glass, a balcony's edge at every storey); a red aviation lamp on the tallest roofs. Their layout, sizes and
+       turns are the ones they always had (the same seeded stream: v6.15); what is new draws from a stream of its own */
+    const towerStrips = [];                                              // the corridors' lit ceilings, one quad a storey (HDB)
     {
-      const r = rng(51050);
+      const r = rng(51050), r2 = rng(51052);
       const sites = [];
       for (let i = 0; i < 26; i++) {
         let x, z, ok = false;
@@ -3860,33 +4063,102 @@
         if (!ok) continue;
         sites.push([x, z]);
       }
-      /* (and a few to his corridor's west, seen through its end window) */
-      for (const [dx, dz] of [[-60, -18], [-92, 12], [-74, 40]]) sites.push([HX + dx, dz]);
+      /* (and a few to his corridor's west, seen through its end window; R103: the nearest moved onto the corridor's own line,
+         (-60, -18) to (-50, -6), so the window at its end holds a block's lit storeys, not the empty sky; the stream's draws are
+         by order, so every block keeps its size) */
+      for (const [dx, dz] of [[-50, -6], [-92, 12], [-74, 40]]) sites.push([HX + dx, dz]);
+      /* the paints: a bay of a storey each (128 px a 3.2 m bay by a 3 m storey), its slab's band at the foot, a pilaster at
+         its left; the corridor's face of an HDB block its own: the parapet (a band to 1 m), the corridor's shadow over it,
+         the slab's edge at the top */
+      const bay = (hex, kind, seed) => { const [c, x] = wCanvas(128, 120), rr = rng(seed);
+        x.fillStyle = hex; x.fillRect(0, 0, 128, 120);
+        for (let i = 0; i < 90; i++) { x.fillStyle = rr() < 0.5 ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)'; x.fillRect(rr() * 128, rr() * 120, 2 + rr() * 6, 1 + rr() * 3); }
+        if (kind === 'corr') {
+          x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(0, 80, 128, 40);          // the parapet, to 1 m (v 0..1 is the picture's foot)
+          x.fillStyle = 'rgba(0,0,0,0.6)'; x.fillRect(0, 10, 128, 70);                 // the corridor's own shadow, 1 to 2.75 m
+          x.fillStyle = 'rgba(255,255,255,0.12)'; x.fillRect(0, 0, 128, 10);           // the next slab's edge
+        } else {
+          x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(0, 108, 128, 12);         // the slab's band at the storey's foot
+          x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(0, 0, 8, 120);                  // a pilaster between the bays
+          if (kind === 'condo') { x.fillStyle = 'rgba(190,220,235,0.22)'; x.fillRect(0, 96, 128, 3); }   // a balcony's glass edge
+        }
+        return c; };
+      const PAINT = { hdb: ['#d9d2bc', '#c3ccd2', '#dcc2ab', '#cfd3c4'], condo: ['#a8adb0', '#cbc9c3', '#8f979c'] };
+      const towerMat = (hex, kind, seed) => { const c = bay(hex, kind, seed), t = wPic(c, 3.2, 3.0, 4);
+        const m = M({ map: t, roughness: 0.92, emissive: 0x5a6070, emissiveMap: t, emissiveIntensity: 0.42 }); return m; };
+      const MAT = { hdb: PAINT.hdb.map((h, i) => towerMat(h, 'hdb', 51060 + i)), condo: PAINT.condo.map((h, i) => towerMat(h, 'condo', 51070 + i)),
+                    corr: PAINT.hdb.map((h, i) => towerMat(h, 'corr', 51080 + i)) };
+      towerMats.push(...MAT.hdb, ...MAT.condo, ...MAT.corr);
+      const mRoofBox = M({ color: 0x6c6e70, roughness: 0.95, emissive: 0x2a2c30 });
+      let blockNo = 401 + ((r2() * 300) | 0);
       for (const [x, z] of sites) {
         const w = 18 + r() * 14, d = 16 + r() * 12, top = -10 + r() * 70, ry = (r() - 0.5) * 0.5;
-        TOWERS.push({ x, z, w, d, top, ry });
-        const mat = mTower[(r() * mTower.length) | 0];
-        /* the slab (its faces drawn turned by its own turn) */
+        r();                                                             // (the old single paint's draw, kept so the stream is as it was)
+        /* (the kind, from the block's own shape: a long low-ish slab an HDB block, a squarer or taller one a condo; and the
+           west blocks seen from his corridor HDB, as the island's are) */
+        const hdb = w / d > 1.15 || top < 25 || x < HX - 40;
+        const kind = hdb ? 'hdb' : 'condo', pi = (r2() * PAINT[kind].length) | 0;
+        const mat = MAT[kind][pi];
+        TOWERS.push({ x, z, w, d, top, ry, kind });
         const c = Math.cos(ry), s = Math.sin(ry), hw = w / 2, hd = d / 2, P = (lx, y, lz) => [x + lx * c + lz * s, y, z - lx * s + lz * c];
         const ya = GH, yb = top;
-        quad(mat, P(-hw, ya, hd), P(hw, ya, hd), P(hw, yb, hd), P(-hw, yb, hd));
-        quad(mat, P(hw, ya, hd), P(hw, ya, -hd), P(hw, yb, -hd), P(hw, yb, hd));
-        quad(mat, P(hw, ya, -hd), P(-hw, ya, -hd), P(-hw, yb, -hd), P(hw, yb, -hd));
-        quad(mat, P(-hw, ya, -hd), P(-hw, ya, hd), P(-hw, yb, hd), P(-hw, yb, -hd));
-        quad(mat, P(-hw, yb, hd), P(hw, yb, hd), P(hw, yb, -hd), P(-hw, yb, -hd));
-        /* its windows: 1.5 x 1.7 panes on a 3.2 x 3.0 m grid, on every face, a hair proud of it */
+        /* which face is its corridor's (an HDB block's): the one most toward his flat (its outward normal against the way to him) */
         const faces = [[0, hd, 0], [Math.PI / 2, hw, 1], [Math.PI, hd, 0], [-Math.PI / 2, hw, 1]];
-        for (const [fr, off, side] of faces) {
+        let corrFace = -1;
+        if (hdb) { let best = -2; faces.forEach(([fr], i) => { const nx = Math.sin(ry + fr), nz = Math.cos(ry + fr), tx = HX - x, tz = 0 - z, tl = Math.hypot(tx, tz) || 1;
+          const dd = (nx * tx + nz * tz) / tl; if (dd > best) { best = dd; corrFace = i; } }); }
+        /* the slab's four faces and its roof, each face's paint aligned so a bay's middle is a window's middle and a storey's
+           foot a slab (u0, v0: the quad's own metres) */
+        const faceQuad = (i, m) => { const [fr, off, side] = faces[i], span = side ? d : w, cols = Math.max(1, Math.floor((span - 2) / 3.2));
+          const first = span / 2 - ((cols - 1) * 3.2) / 2, u0 = 1.6 - first;
+          if (i === 0) quad(m, P(-hw, ya, hd), P(hw, ya, hd), P(hw, yb, hd), P(-hw, yb, hd), u0, 0);
+          if (i === 1) quad(m, P(hw, ya, hd), P(hw, ya, -hd), P(hw, yb, -hd), P(hw, yb, hd), u0, 0);
+          if (i === 2) quad(m, P(hw, ya, -hd), P(-hw, ya, -hd), P(-hw, yb, -hd), P(hw, yb, -hd), u0, 0);
+          if (i === 3) quad(m, P(-hw, ya, -hd), P(-hw, ya, hd), P(-hw, yb, hd), P(-hw, yb, -hd), u0, 0); };
+        for (let i = 0; i < 4; i++) faceQuad(i, i === corrFace ? MAT.corr[pi % MAT.corr.length] : mat);
+        quad(mRoofBox, P(-hw, yb, hd), P(hw, yb, hd), P(hw, yb, -hd), P(-hw, yb, -hd));
+        /* its windows: on a 3.2 m bay by a 3 m storey, every face, a hair proud of it; a condo's wide and tall, an HDB
+           block's a pair's width, its corridor's small and high in the corridor's shadow */
+        for (let fi = 0; fi < 4; fi++) {
+          const [fr, off, side] = faces[fi];
           const span = side ? d : w, cols = Math.floor((span - 2) / 3.2), rows = Math.floor((yb - ya - 6) / 3.0);
+          const isCorr = fi === corrFace, ww = isCorr ? 1.3 : hdb ? 2.2 : 2.6, wh = isCorr ? 0.75 : hdb ? 1.45 : 2.0, wy = isCorr ? 1.95 : hdb ? 1.5 : 1.45;
           for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-            const u = -((cols - 1) * 3.2) / 2 + i * 3.2, y = ya + 4.5 + j * 3.0;
+            const u = -((cols - 1) * 3.2) / 2 + i * 3.2, y = ya + 3.0 + wy + j * 3.0;
             const lx = fr === 0 ? u : fr === Math.PI ? -u : (fr > 0 ? off + 0.03 : -off - 0.03), lz = fr === 0 ? off + 0.03 : fr === Math.PI ? -off - 0.03 : (fr > 0 ? -u : u);
-            const p = P(lx, y, lz); towerWins.push([p[0], p[1], p[2], ry + fr, 1.5, 1.7]);
+            const p = P(lx, y, lz); towerWins.push([p[0], p[1], p[2], ry + fr, ww, wh]);
+          }
+          /* the corridor's lit ceiling, a storey at a time (laid 5 cm proud of the face, its lamps every bay) */
+          if (isCorr) for (let j = 0; j < rows; j++) {
+            const y0 = ya + 3.0 + 2.45 + j * 3.0, y1 = y0 + 0.35, e = span / 2 - 0.6;
+            const at = (u, y) => { const lx = fr === 0 ? u : fr === Math.PI ? -u : (fr > 0 ? off + 0.05 : -off - 0.05), lz = fr === 0 ? off + 0.05 : fr === Math.PI ? -off - 0.05 : (fr > 0 ? -u : u); return P(lx, y, lz); };
+            towerStrips.push([at(-e, y0), at(e, y0), at(e, y1), at(-e, y1), 1.6 - (span / 2 - ((cols - 1) * 3.2) / 2) + 0.6]);
           }
         }
+        /* on an HDB block's roof its lift motor room and its water tank; its number high on each end */
+        if (hdb) {
+          const [mx, mz] = [(r2() - 0.5) * (w - 8), (r2() - 0.5) * (d - 7)], q = P(mx, yb, mz);
+          boxW(mRoofBox, q[0], yb + 1.75, q[2], 6, 3.5, 5, 63);
+          const q2 = P(mx + (mx > 0 ? -5 : 5), yb, mz);
+          boxW(mat, q2[0], yb + 2.6, q2[2], 4, 2.2, 4, 63); for (const [ox, oz] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) boxW(mRoofBox, q2[0] + ox, yb + 0.75, q2[2] + oz, 0.25, 1.5, 0.25, 63);
+          const no = String(blockNo); blockNo += 1 + ((r2() * 7) | 0);
+          const [cn, xn] = wCanvas(256, 128); xn.clearRect(0, 0, 256, 128); xn.fillStyle = '#efe9d6'; xn.font = 'bold 104px Arial, Helvetica, sans-serif'; xn.textAlign = 'center'; xn.textBaseline = 'middle'; xn.fillText(no, 128, 70);
+          const tn = tex(done(THREE, cn, false)), mn = B({ map: tn, transparent: true, color: 0x8c8880 });
+          for (const fi of [1, 3]) { if (fi === corrFace) continue; const [fr, off] = faces[fi], H0 = yb - 7, H1 = yb - 2.6, half = Math.min(3.6, d / 2 - 1.5);
+            const at = (u, y) => P(fr > 0 ? off + 0.06 : -off - 0.06, y, fr > 0 ? -u : u);
+            quadUV(mn, at(-half, H0), at(half, H0), at(half, H1), at(-half, H1)); }
+        }
         /* a red aviation lamp on the tallest roofs (painted) */
-        if (top > 30) glow(x, top + 1.2, z, 2.2, 0xff2a20, 0.9, cityG, 'city');
+        if (top > 30) glow(x, top + (hdb ? 4.8 : 1.2), z, 2.2, 0xff2a20, 0.9, cityG, 'city');
       }
+      /* the corridors' lit ceilings: one picture a bay (its lamp's hot spot over the bay's middle, the ceiling's glow along
+         it), cool white, added over the dark corridor */
+      { const [c, x] = wCanvas(128, 32), g = x.createLinearGradient(0, 0, 0, 32); g.addColorStop(0, 'rgba(210,228,240,0.9)'); g.addColorStop(0.55, 'rgba(160,190,210,0.45)'); g.addColorStop(1, 'rgba(120,150,170,0.0)');
+        x.fillStyle = g; x.fillRect(0, 0, 128, 32);
+        const h = x.createRadialGradient(64, 4, 1, 64, 4, 22); h.addColorStop(0, 'rgba(255,255,255,1)'); h.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = h; x.fillRect(30, 0, 68, 32);
+        const t = wPic(c, 3.2, 0.35, 4); t.wrapT = THREE.ClampToEdgeWrapping;
+        mTowerStrip = B({ map: t, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, color: 0xe8f2f8 });
+        for (const [a, b, cc, dd, u0] of towerStrips) quad(mTowerStrip, a, b, cc, dd, u0, 0); }
       /* the ground under the city, and his block's own foot: the pool (lit from inside), its deck, a path */
       floor(mGround, HX - 160, -20, HX + 160, 160, GH);
       floor(mDeck, HX - 9, 9, HX + 13, 27, GH + 0.02);
@@ -3903,7 +4175,15 @@
     }
     /* THE TOWERS' WINDOWS: every pane one instance (two triangles a window, one draw for the whole city) */
     const winGeo = new THREE.PlaneGeometry(1, 1); owned.push(winGeo);
-    const winMat = B({ color: 0xffffff });
+    /* (R103: each pane framed: its sash, a mullion and a transom; the room's light brightest under its ceiling, curtains at
+       its sides; the instance's colour lights it or leaves it dark) */
+    const winTex = (() => { const [c, x] = wCanvas(64, 64);
+      const g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#b4b4b4'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+      const sg = x.createLinearGradient(0, 0, 64, 0); sg.addColorStop(0, 'rgba(0,0,0,0.38)'); sg.addColorStop(0.2, 'rgba(0,0,0,0)'); sg.addColorStop(0.8, 'rgba(0,0,0,0)'); sg.addColorStop(1, 'rgba(0,0,0,0.38)');
+      x.fillStyle = sg; x.fillRect(0, 0, 64, 64);
+      x.fillStyle = '#23272b'; x.fillRect(0, 0, 64, 4); x.fillRect(0, 60, 64, 4); x.fillRect(0, 0, 4, 64); x.fillRect(60, 0, 4, 64); x.fillRect(30, 0, 4, 64); x.fillRect(0, 17, 64, 3);
+      return tex(done(THREE, c, false)); })();
+    const winMat = B({ color: 0xffffff, map: winTex });
     const winIM = new THREE.InstancedMesh(winGeo, winMat, towerWins.length); winIM.name = 'the city windows'; owned.push(winIM);
     {
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
@@ -3925,6 +4205,9 @@
         winIM.setColorAt(i, _wc);
       }
       if (winIM.instanceColor) winIM.instanceColor.needsUpdate = true;
+      /* (R103: the blocks' own paint seen by the city's glow at night, by the day at dawn; the corridors lit at night only) */
+      for (const m of towerMats) m.emissiveIntensity = look === 'DAWN' ? 0.05 : 0.42;
+      if (mTowerStrip) mTowerStrip.opacity = look === 'DAWN' ? 0 : look === 'NIGHT' ? 0.75 : 0.85;
     }
     cityWindows('HOME');
     /* THE EXPRESSWAY'S LIGHTS moving: heads (white, toward -x) on its near side, tails (red, toward +x) on its far side,
@@ -8318,7 +8601,8 @@
          ends. You decide which is better"): HERE, as play begins, where the pressure is first SEEN (its red edge closing in,
          his heart on the monitor), so the groan lands on its cause (v13.0); the film's last seconds keep their silence and
          the clock. Each time the night begins with him in bed (a Continue too); the order to get up after it (v21.21) */
-      if (!found.includes('u')) { play.busy = true; say('zv51n0'); andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); }
+      if (!found.includes('u')) { play.busy = true; if (kit.objective) kit.objective(null); if (kit.waypoint) kit.waypoint(null);   // (no order on screen while he groans: v21.21)
+        say('zv51n0'); andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); }
       else objectiveFor({ complete: false });
     }
     function getUp() {
@@ -10953,6 +11237,132 @@
       ];
     }
 
+    /* ================================================================ THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower
+       scene to actually look like he is taking a shower"). In place of the bathroom's door seen from the bedroom, his eyes
+       under the water, HM51.bed to HM51.sit: looking up into the rain head, the water coming down at him and running over
+       his eyes (drops sliding on the lens); his head bowing under it, the water falling past his face onto the tiles,
+       sheeting down the back wall into the drain, splashing; the steam rising and the glass misting; the water off
+       (HM51.showerOff) and its last drops. All of it a pure function of the film's clock (v6.4): each stream a thin streak
+       fallen from its nozzle on its own phase, never one emitted after the water is off; each splash a droplet thrown up
+       where the water lands; each wisp of steam rising and spreading. No hand of his drawn (R17): the mixer is turned off
+       out of the shot, heard. Drawn only in this film's shower (showerOff1 hides it all) */
+    const SHW1 = { n: 320, v: [3.4, 5.0], len: [0.08, 0.19], wid: [0.0026, 0.0052], spread: 0.09, splash: 110, splashLife: 0.26, steam: 20,
+                   colour: 0xd6e6f2, alpha: 0.5, drops: 0.6 };
+    const shwH1 = (i, k) => { const x = Math.sin(i * 91.7 + k * 47.3 + 3.1) * 43758.5453; return x - Math.floor(x); };
+    const showerG1 = new THREE.Group(); showerG1.name = 'the shower (film)'; showerG1.visible = false; world.add(showerG1);
+    /* a streak: a thin bright core, soft at both ends (a falling drop, blurred by its own speed) */
+    const streakTex1 = (() => { const c = document.createElement('canvas'); c.width = 16; c.height = 64; const x = c.getContext('2d'), im = x.createImageData(16, 64);
+      for (let py = 0; py < 64; py++) for (let px = 0; px < 16; px++) { const u = (px - 7.5) / 7.5, v = py / 63, k = (py * 16 + px) * 4;
+        const a = Math.exp(-u * u * 5) * smo(c01(v / 0.25)) * smo(c01((1 - v) / 0.3));
+        im.data[k] = 255; im.data[k + 1] = 255; im.data[k + 2] = 255; im.data[k + 3] = Math.round(255 * a); }
+      x.putImageData(im, 0, 0); return tex(done(THREE, c, false)); })();
+    const dropTex1 = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 15);
+      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return tex(done(THREE, c, false)); })();
+    const streakMat1 = new THREE.MeshBasicMaterial({ map: streakTex1, color: SHW1.colour, transparent: true, opacity: SHW1.alpha, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    const splashMat1 = new THREE.MeshBasicMaterial({ map: dropTex1, color: SHW1.colour, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    mats.push(streakMat1, splashMat1);
+    const quad1 = new THREE.PlaneGeometry(1, 1); owned.push(quad1);
+    const streakIM1 = new THREE.InstancedMesh(quad1, streakMat1, SHW1.n); streakIM1.frustumCulled = false; streakIM1.renderOrder = 5; showerG1.add(streakIM1); owned.push(streakIM1);
+    const splashIM1 = new THREE.InstancedMesh(quad1, splashMat1, SHW1.splash); splashIM1.frustumCulled = false; splashIM1.renderOrder = 5; showerG1.add(splashIM1); owned.push(splashIM1);
+    /* the water down the back wall (rivulets running), on the floor (rings drawn toward the drain), and the mist on the glass */
+    const sheetTex1 = (rings) => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'), r = rng(rings ? 51091 : 51090);
+      x.clearRect(0, 0, 128, 256);
+      if (rings) { for (let i = 0; i < 70; i++) { const cx = r() * 128, cy = r() * 256, rr = 3 + r() * 12; x.strokeStyle = `rgba(255,255,255,${0.12 + r() * 0.25})`; x.lineWidth = 1 + r();
+          for (const oy of [-256, 0, 256]) { x.beginPath(); x.ellipse(cx, cy + oy, rr * 1.6, rr, 0, 0, Math.PI * 2); x.stroke(); } } }
+      else { for (let i = 0; i < 46; i++) { const cx = r() * 128, w = 1 + r() * 3, a = 0.12 + r() * 0.3; x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w;
+          x.beginPath(); for (let y = -8; y <= 264; y += 8) x.lineTo(cx + Math.sin(y / 23 + i) * 2.5, y); x.stroke(); } }
+      const t = tex(done(THREE, c, true)); return t; };
+    const wallSheetT1 = sheetTex1(false), floorSheetT1 = sheetTex1(true);
+    const wallSheetM1 = new THREE.MeshBasicMaterial({ map: wallSheetT1, color: 0xcfdfe8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const floorSheetM1 = new THREE.MeshBasicMaterial({ map: floorSheetT1, color: 0xcfdfe8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const fogTex1 = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'), r = rng(51092);
+      for (let i = 0; i < 900; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); const cx = r() * 128, cy = r() * 256, rr = 4 + r() * 16;
+        x.fillStyle = `rgba(236,242,246,${0.04 + r() * 0.06})`; x.beginPath(); x.arc(cx, cy, rr, 0, Math.PI * 2); x.fill(); }
+      x.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 9; i++) { const cx = 8 + r() * 112, y0 = r() * 140; x.strokeStyle = 'rgba(0,0,0,0.85)'; x.lineWidth = 2 + r() * 2; x.beginPath(); x.moveTo(cx, y0); x.lineTo(cx + (r() - 0.5) * 4, 256); x.stroke(); }
+      return tex(done(THREE, c, false)); })();
+    const fogM1 = new THREE.MeshBasicMaterial({ map: fogTex1, color: 0xe8eef2, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false });
+    mats.push(wallSheetM1, floorSheetM1, fogM1);
+    { const w = SHOWER.x1 - SHOWER.x0 - 0.08, q = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.95), wallSheetM1); q.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.98, SHOWER.z0 + 0.004); q.renderOrder = 4; showerG1.add(q); owned.push(q.geometry);
+      wallSheetT1.repeat.set(w / 0.6, 1.95 / 1.2); }
+    { const w = SHOWER.x1 - SHOWER.x0 - 0.04, d = SHOWER.z1 - SHOWER.z0 - 0.02, q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), floorSheetM1); q.rotation.x = -Math.PI / 2; q.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.007, (SHOWER.z0 + SHOWER.z1) / 2); q.renderOrder = 4; showerG1.add(q); owned.push(q.geometry);
+      floorSheetT1.repeat.set(w / 0.5, d / 1.0); }
+    { const q = new THREE.Mesh(new THREE.PlaneGeometry(SHOWER.z1 - SHOWER.z0, 1.85), fogM1); q.rotation.y = Math.PI / 2; q.position.set(SHOWER.x1 - 0.008, 1.05, (SHOWER.z0 + SHOWER.z1) / 2); q.renderOrder = 4; showerG1.add(q); owned.push(q.geometry); }
+    /* the steam: soft wisps (the smoke's own picture, white), rising slowly in the stall and spreading under the ceiling */
+    const steamMat1 = [], steamSp1 = [];
+    for (let i = 0; i < SHW1.steam; i++) { const m = new THREE.SpriteMaterial({ map: smokeTex1, color: 0xe4eaee, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      mats.push(m); steamMat1.push(m); const sp = new THREE.Sprite(m); sp.renderOrder = 6; showerG1.add(sp); steamSp1.push(sp); }
+    /* the drops on his eyes (the lens): a sheet of them laid in front of the lens, sliding down, while he looks up into it */
+    const lensTex1 = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'), r = rng(51093);
+      x.clearRect(0, 0, 256, 512);
+      for (let i = 0; i < 70; i++) { const cx = r() * 256, cy = r() * 512, rr = 3 + r() * r() * 14;
+        for (const oy of [-512, 0, 512]) { const y = cy + oy, g = x.createRadialGradient(cx - rr * 0.3, y - rr * 0.35, rr * 0.1, cx, y, rr);
+          g.addColorStop(0, 'rgba(255,255,255,0.85)'); g.addColorStop(0.35, 'rgba(220,232,240,0.18)'); g.addColorStop(0.85, 'rgba(30,40,48,0.28)'); g.addColorStop(1, 'rgba(30,40,48,0)');
+          x.fillStyle = g; x.beginPath(); x.arc(cx, y, rr, 0, Math.PI * 2); x.fill();
+          if (rr > 7) { x.strokeStyle = 'rgba(210,225,235,0.18)'; x.lineWidth = rr * 0.5; x.beginPath(); x.moveTo(cx, y - rr); x.lineTo(cx + (r() - 0.5) * 3, y - rr - 20 - r() * 60); x.stroke(); } } }
+      const t = tex(done(THREE, c, true)); return t; })();
+    const lensM1 = new THREE.MeshBasicMaterial({ map: lensTex1, transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false });
+    mats.push(lensM1);
+    const lensQ1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), lensM1); lensQ1.renderOrder = 58; lensQ1.frustumCulled = false; owned.push(lensQ1.geometry);
+    function lensOff1() { if (lensQ1.parent) lensQ1.parent.remove(lensQ1); lensM1.opacity = 0; }
+    function showerOff1() { showerG1.visible = false; lensOff1(); }
+    const _sw = new THREE.Vector3(), _sc = new THREE.Vector3(), _sf = new THREE.Vector3(), _sx = new THREE.Vector3(), _sy = new THREE.Vector3(), _sz = new THREE.Vector3(), _sm = new THREE.Matrix4();
+    function homeShower1(t, T) {
+      if (t < T.bed - 0.05 || t > T.sit) { showerOff1(); return; }
+      showerG1.visible = true;
+      const [hx, hy, hz] = SHOWER.head, R = SHOWER.r * 0.9, L = hy - 0.01;
+      camera.getWorldPosition(_sc);
+      /* the streams: drop i leaves its nozzle at te = t - s / v, s its fall; none leaves after the water is off */
+      for (let i = 0; i < SHW1.n; i++) {
+        const a = shwH1(i, 1) * 6.2832, rr = R * Math.sqrt(shwH1(i, 2)), v = lp(SHW1.v[0], SHW1.v[1], shwH1(i, 3));
+        const s = (((t - T.bed) * v + shwH1(i, 4) * L) % L + L) % L, te = t - s / v;
+        if (te > T.showerOff || te < T.bed - 3) { _sm.makeScale(0, 0, 0); streakIM1.setMatrixAt(i, _sm); continue; }
+        const k = s / L, ox = Math.cos(a) * (rr + SHW1.spread * k * (0.5 + rr / R)), oz = Math.sin(a) * (rr + SHW1.spread * k * (0.5 + rr / R));
+        _sw.set(hx + ox, hy - 0.01 - s, hz + oz);
+        _sf.set(Math.cos(a) * SHW1.spread / L, -1, Math.sin(a) * SHW1.spread / L).normalize();               // (its fall's line)
+        _sx.subVectors(_sc, _sw).cross(_sf); if (_sx.lengthSq() < 1e-8) _sx.set(1, 0, 0); _sx.normalize();
+        _sz.crossVectors(_sx, _sf);
+        const len = lp(SHW1.len[0], SHW1.len[1], shwH1(i, 5)) * (0.6 + 0.4 * v / SHW1.v[1]), wid = lp(SHW1.wid[0], SHW1.wid[1], shwH1(i, 6));
+        _sm.makeBasis(_sx.multiplyScalar(wid), _sy.copy(_sf).multiplyScalar(-len), _sz).setPosition(_sw);
+        streakIM1.setMatrixAt(i, _sm);
+      }
+      streakIM1.instanceMatrix.needsUpdate = true;
+      /* the splashes where it lands: droplet j thrown up from the floor, its own cycle; none once the last water has landed */
+      for (let j = 0; j < SHW1.splash; j++) {
+        const P = 0.16 + 0.22 * shwH1(j, 11), u = (((t - T.bed) + shwH1(j, 12) * P) % P + P) % P, c0 = t - u;
+        const a = shwH1(j, 13) * 6.2832, rr = (R + 0.06) * Math.sqrt(shwH1(j, 14));
+        if (u > SHW1.splashLife || c0 > T.showerOff + 0.45) { _sm.makeScale(0, 0, 0); splashIM1.setMatrixAt(j, _sm); continue; }
+        const vy = 0.5 + 0.9 * shwH1(j, 15), vx = (shwH1(j, 16) - 0.5) * 0.7, vz = (shwH1(j, 17) - 0.5) * 0.7, sz = 0.005 + 0.008 * shwH1(j, 18);
+        _sw.set(hx + Math.cos(a) * rr + vx * u, 0.01 + vy * u - 4.9 * u * u, hz + Math.sin(a) * rr + vz * u);
+        if (_sw.y < 0.004) { _sm.makeScale(0, 0, 0); splashIM1.setMatrixAt(j, _sm); continue; }
+        _sm.lookAt(_sc, _sw, camera.up).scale(_sz.set(sz, sz, 1)).setPosition(_sw);
+        splashIM1.setMatrixAt(j, _sm);
+      }
+      splashIM1.instanceMatrix.needsUpdate = true;
+      /* the water down the wall and over the floor, running while it is on and a moment after; the glass misting over */
+      const on = 1 - smo(c01((t - T.showerOff) / 1.2));
+      wallSheetM1.opacity = 0.3 * on; floorSheetM1.opacity = 0.32 * on;
+      wallSheetT1.offset.y = (t * 0.85) % 1; floorSheetT1.offset.y = (-t * 0.35) % 1;
+      fogM1.opacity = 0.42 + 0.33 * smo(c01((t - T.bed) / 5.0));
+      /* the steam: wisp k born every 0.4 s (some already risen as the shot begins), living 4.5 s */
+      for (let k = 0; k < SHW1.steam; k++) {
+        const P = SHW1.steam * 0.4, u = (((t - T.bed) + k * 0.4) % P + P) % P, life = 4.5, sp = steamSp1[k];
+        if (u > life) { sp.visible = false; continue; }
+        const f = u / life, bx = SHOWER.x0 + 0.1 + 0.65 * shwH1(k, 21), bz = SHOWER.z0 + 0.1 + 0.8 * shwH1(k, 22);
+        sp.position.set(bx + (shwH1(k, 23) - 0.5) * 0.3 * f, 0.9 + 0.9 * shwH1(k, 24) + 1.2 * f, bz + (shwH1(k, 25) - 0.5) * 0.3 * f);
+        sp.position.y = Math.min(2.3, sp.position.y);
+        sp.scale.setScalar(0.45 + 0.9 * f * (0.7 + 0.6 * shwH1(k, 26)));
+        steamMat1[k].rotation = shwH1(k, 27) * 6.28 + f * (shwH1(k, 28) - 0.5) * 1.2;
+        steamMat1[k].opacity = 0.16 * smo(c01(f / 0.2)) * (1 - smo(c01((f - 0.6) / 0.4)));
+        sp.visible = true;
+      }
+      /* the drops on the lens while he looks up into the water, sliding down; gone as his head bows and the water runs off */
+      const lk = SHW1.drops * (1 - smo(c01((t - T.bed - 1.7) / 0.9)));
+      if (lk < 0.004) { lensOff1(); }
+      else { if (lensQ1.parent !== camera) camera.add(lensQ1);
+        const d = 0.2, h = Math.tan(camera.fov * Math.PI / 360) * d, w = h * camera.aspect;
+        lensQ1.position.set(0, 0, -d); lensQ1.scale.set(w * 2, h * 2, 1); lensM1.opacity = lk; lensTex1.repeat.set(2 * camera.aspect, 1); lensTex1.offset.y = (t - T.bed) * 0.07; }
+    }
     /* ================================================================ HOME (the plan's 9.4; its clock HM51; 11:52 PM). The
        condominium's corridor at night, carpet and wall lights, a window at its end with the city in it; his keycard, the
        lock, the door on his dark flat and the city glowing through the glass; the bottle set on his altar beside the candle,
@@ -10979,7 +11389,7 @@
         acLed1.m.opacity = t >= T.lie ? 0.9 : 0.35; acLed1.q.visible = true;
         /* the clock's face: 11:58 at the insert, 3:00 as his eyes open */
         clockMat1.opacity = 1; clockSet1(t < T.open ? (t < T.clock - 6 ? '11:52' : '11:58') : '3:00');
-        homeHands1(t, T, api); homeKeyDish1(t, T);
+        homeHands1(t, T, api); homeKeyDish1(t, T); homeShower1(t, T);
         f1Track(t, homeKeys1(T));
         /* his walk's small bob down the corridor and across his flat */
         const walking = (t > 0.3 && t < 5.2) || (t > T.walkIn + 0.1 && t < T.altar - 0.25) || (t > T.table0 && t < T.phone - 0.1);
@@ -10991,7 +11401,7 @@
         f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
-      end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; lidsOff1(); WORLD.bathLight(0); WORLD.light('altar', null); WORLD.hisDoor(0); WORLD.bedDoor(1);
+      end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; lidsOff1(); showerOff1(); WORLD.bathLight(0); WORLD.light('altar', null); WORLD.hisDoor(0); WORLD.bedDoor(1);
         if (things.bottle) things.bottle.visible = true; if (things.hisPhone) things.hisPhone.visible = true; acLed1.m.opacity = 0.9;
         clockSet1('3:00'); homeKeyDish1(HM51.end, HM51); f1HandR(F1.api, null, null, 0); if (F1.api && F1.api.handPose) F1.api.handPose('pray', 0); F1.api = null; }
     };
@@ -11076,7 +11486,10 @@
       const LB = LIEAT1(), lieEye = [LB.x, LB.y, LB.z];
       const ceil = [LB.x - 1.2, FLAT.ceil, LB.z + 0.05];
       const clk = [HIS.clock.x, HIS.clock.y + 0.04, HIS.clock.z];
-      const bath = [(BATH.x0 + 0.7 + BATH.x0 + 1.4) / 2, 1.1, BATH.z1];
+      /* (R103: the shower's lens, under the rain head: up into it, then bowed to the back wall's foot) */
+      const [shx, shy, shz] = SHOWER.head;
+      const shA = [shx - 0.02, 1.6, shz + 0.24], shUp = [shx, shy, shz - 0.02], shA2 = [shx - 0.03, 1.59, shz + 0.25], shUp2 = [shx + 0.02, shy - 0.06, shz - 0.04];
+      const shB = [shx - 0.03, 1.5, shz + 0.27], shDn = [shx - 0.05, 0.85, SHOWER.z0 + 0.02], shB2 = [shx - 0.03, 1.49, shz + 0.26], shDn2 = [shx - 0.08, 0.72, SHOWER.z0 + 0.02];
       /* (27 Nov, measured: every walk at a walk's pace, a metre a second, and every turn of his head inside 90 degrees a
          second; the first build ran the eye 2.1 m through a 107 degree turn in 0.6 s into the room, 3.4 m from the altar to
          the table in 2 s looking at the floor, and whipped his look 225 degrees a second as he woke) */
@@ -11107,9 +11520,13 @@
         { t: T.phone, name: 'table', eye: tableEye, at: [FILMPLACE.phoneAt.x, FILMPLACE.phoneAt.y, FILMPLACE.phoneAt.z], fp: 56, fd: 48 },
         { t: T.charge + 1.4, name: 'table', eye: tableEye, at: [FILMPLACE.phoneAt.x + 0.1, FILMPLACE.phoneAt.y + 0.05, FILMPLACE.phoneAt.z], fp: 56, fd: 48 },
         { t: T.bed - 0.05, name: 'table', eye: tableEye, at: [FILMPLACE.phoneAt.x + 0.1, FILMPLACE.phoneAt.y + 0.05, FILMPLACE.phoneAt.z], fp: 56, fd: 48 },
-        /* the bedroom: the bathroom door open on its light, the shower; then the bed's edge, looking out at the city's glow */
-        { t: T.bed, name: 'bath', eye: [BED.x0 + 0.85, EYE, 0.7], at: bath, fp: 66, fd: 58, cut: true },
-        { t: T.sit - 0.05, name: 'bath', eye: [BED.x0 + 0.85, EYE, 0.68], at: [bath[0], bath[1] + 0.05, bath[2]], fp: 66, fd: 58 },
+        /* THE SHOWER (R103: "improve the shower scene to actually look like he is taking a shower"): under the water, his eyes
+           up into the rain head, the water coming down at him; his head bowing (71 degrees a second at most) to the back wall's
+           tiles and the drain, the water falling past his face; the water off; then the bed's edge, looking out at the city */
+        { t: T.bed, name: 'shower', eye: shA, at: shUp, fp: 66, fd: 58, cut: true },
+        { t: T.bed + 1.9, name: 'shower', eye: shA2, at: shUp2, fp: 66, fd: 58 },
+        { t: T.bed + 3.3, name: 'shower', eye: shB, at: shDn, fp: 64, fd: 56, flow: true },
+        { t: T.sit - 0.05, name: 'shower', eye: shB2, at: shDn2, fp: 64, fd: 56 },
         { t: T.sit, name: 'bed', eye: bedEye, at: [BED.x0 - 1.0, 1.15, 1.4], fp: 66, fd: 58, cut: true },
         { t: T.lie - 0.1, name: 'bed', eye: bedEye, at: [BED.x0 - 1.2, 1.1, 1.5], fp: 66, fd: 58 },
         /* he lies down (eased over 1.5 s): the ceiling, the air-conditioner's light, the bedroom door ajar on the living room */
@@ -13749,7 +14166,8 @@
        after the plan's; the altar to the table is a cut, and waking a slow roll of his head on the pillow: the clock, then
        the room where he will get up) */
     const T = { m5: 0.5, card: 6.2, lock: 6.6, door: 7.0, walkIn: 7.9, altar: 11.8, setb: 12.9, palms: 14.5, table0: 17.2, phone: 18.1, charge: 19.2, keys: 21.0,
-                bed: 24.0, shower: 24.0, showerOff: 28.0, sit: 28.4, lie: 31.0, clock: 34.0, close: 40.0, h1: 41.0, tick: 45.0, press: 46.0, open: 49.5 };
+                bed: 24.0, shower: 24.0, showerOff: 30.0, sit: 30.4, lie: 33.0, clock: 36.0, close: 42.0, h1: 43.0, tick: 47.0, press: 48.0, open: 51.5 };
+    /* (R103: the shower seen from under it, 6.4 s where the bathroom's door was seen for 4.4: everything after it 2 s later) */
     T.h1 = Math.max(T.h1, T.close + 0.8);
     T.cut = T.open;
     T.end = T.open + 6.9;                                       // the ceiling held, the clock read (3:00), the ceiling again, and the room: where play begins
@@ -13774,7 +14192,8 @@
     sfx(T.table0 + 0.1, 'u51tile', 0.2); sfx(T.table0 + 0.65, 'u51tile', 0.18);   // the last two steps to his table
     sfx(T.charge - 0.18, 'u51charger', 0.55);                                  // the charger's chirp
     sfx(T.keys - 0.05, 'u51keys', 0.5);                                        // the keys in a bowl
-    sfx(T.shower, 'u51shower', 0.55); sfxFade(T.showerOff - 0.1, T.showerOff + 0.25, 'u51shower');
+    sfx(T.shower, 'u51showerin', 0.62); sfxFade(T.showerOff - 0.1, T.showerOff + 0.3, 'u51showerin');   // (R103: the water on him, from under it)
+    sfx(T.shower, 'u51shower', 0.3); sfxFade(T.showerOff - 0.1, T.showerOff + 0.25, 'u51shower');        // (and the room's running water under it)
     sfx(T.showerOff, 'u51showeroff', 0.6);                                     // the shower off
     sfx(T.lie + 0.6 - 0.17, 'u51liedown', 0.6);                                // the bed
     sfx(T.clock, 'u51clock', 0.55);                                            // the clock's soft tick
