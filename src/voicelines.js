@@ -2767,7 +2767,7 @@
       text: "[gentle] May I hold it? Only for a while.", secs: 2.81 },
     { id: "ph51k2", who: "pho", ch: "e5c1", where: "film, the keepsake: to his student, the bowl lifted (23.0 s)",
       text: "[serious] Hold the water. Whatever happens, keep it still.", secs: 3.85 },
-    { id: "ph51ratana", who: "pho", ch: "e5c1", where: "film, the keepsake (32.0 s), and on under the breaking and the cord: the chant of the water, three drops of wax in it",
+    { id: "ph51ratana", who: "pho", ch: "e5c1", where: "the breaking: from the seesaw's first surge (R77), verse by verse under its three surges, its last verse into the cord film's first seconds: the chant over the water",
       text: "[chanting slowly, deep and solemn] Yang kinci vittang idha va hurang va, Saggesu va yang ratanang panitang, Na no samang atthi Tathagatena. Idam pi Buddhe ratanang panitang, Etena saccena suvatthi hotu. Khayang viragang amatang panitang, Yad ajjhaga Sakyamuni samahito, Na tena dhammena samatthi kinci. Idam pi dhamme ratanang panitang, Etena saccena suvatthi hotu. Yam buddha settho parivannayi sucing, Samadhim anantarikannam ahu, Samadhina tena samo na vijjati. Idam pi dhamme ratanang panitang, Etena saccena suvatthi hotu.", secs: 44.38,
       note: "the plan names the Ratana Sutta's opening verses; the guide carries only these six protective verses of it, so the first three are taken (said to the coordinator). Captions timed on the take's breaths once voiced (v21.31). To Chad before it is voiced." },
     { id: "ph51s1", who: "pho", ch: "e5c1", where: "play, the breaking: the light stayed out of the ring too long; his hand comes under the bowl (that surge taken once more)",
