@@ -8923,6 +8923,11 @@
       if (!(wdt > 0)) return;
       const want = {}; for (const k of BED_NAMES) want[k] = 0;
       if (st === 'cine') { if (BEDS.film) for (const k in BEDS.film) if (k in want) want[k] = BEDS.film[k]; }
+      /* (R107, 2 Dec 2026: "Why at the results and outcome part, the player's panting voice can still be heard at that part?":
+         after an ending's film the phase is still the question's, so the outcome card and the rank card were mixed as the
+         night (his breath, the three o'clock bed, M6, the tinnitus), faded back in under the card's own music. The cards
+         after an ending carry none of the night) */
+      else if (st === 'result' || st === 'complete') { /* every bed eases to nothing */ }
       else if (st !== 'title' && st !== 'chapter' && phase) {
         if (phase === 'room') { want.flat = BED_VOL.flat; want.m2 = BED_VOL.m2; if (dayClock.t < pullTill || visOpen()) want.m3 = BED_VOL.m3; }
         else if (phase === 'breaking') { want.flat = BED_VOL.flat * 0.6; want.lap = ev5() ? BED_VOL.lap * (0.6 + 0.4 * Math.min(1, brk.drift || 0)) : 0; want.m4 = BED_VOL.m4; }
