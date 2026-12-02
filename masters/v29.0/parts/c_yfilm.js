@@ -1567,8 +1567,9 @@
     /* (R89, the jar filled and floating up into his view as his teacher looks at him: photographed on build 19 in the middle,
        0.13 m low, it stood over his teacher's face; on build 20 0.1 m lower, only its cork showed at the picture's foot, his
        face filling the frame above it. Beside his face, to its right (his face from 0.105 m left of the middle to 0.033 right
-       at the jar's depth on a phone), whole, its top near his mouth's height: JARBY1) */
-    const JARBY1 = { at: [0.085, -0.115, -0.42], tilt: 0.12 };
+       at the jar's depth on a phone), whole: JARBY1. Photographed on build 21's first try at 0.085 right: whole beside his
+       face from his brow to his chin, its glass cut by a phone's right edge; 0.07 right brings it inside) */
+    const JARBY1 = { at: [0.07, -0.115, -0.42], tilt: 0.12 };
     const FLOAT1 = { bowl: { at: [0.043, -0.039, -0.487], tilt: 0.75 }, bottle: { at: [0.0, -0.13, -0.42], tilt: 0.12 },
                      handCard: { at: [0.03, -0.07, -0.40], tilt: -0.35 }, handBottleR: { at: [0.02, -0.11, -0.42], tilt: 0.1 }, handPhone: { at: [0.03, -0.10, -0.40], tilt: -0.9 } };
     /* (hung on the hands' root itself, its other children, his arms, hidden while a thing floats and shown again when none
