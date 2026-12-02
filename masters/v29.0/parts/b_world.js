@@ -1645,6 +1645,7 @@
        candle while it is lit) and are nothing on his side of the city. Grandmaster Pho is not given it: his look is unlit but
        for his robe (v24.52, Chad's own) */
     const SKINLIGHT = { lamp: new THREE.Vector3(HER.shelf.x - 0.18, 1.72, HER.shelf.z - 0.02), cand: new THREE.Vector3(ON_CLOTH.candle1.x, ON_CLOTH.candle1.y + 0.26, ON_CLOTH.candle1.z),
+      cand2: new THREE.Vector3(ON_CLOTH.candle2.x, ON_CLOTH.candle2.y + 0.26, ON_CLOTH.candle2.z),
       U: { uW5Lamp: { value: new THREE.Vector3() }, uW5Cand: { value: new THREE.Vector3() }, uW5LampC: { value: new THREE.Color(0xffb070) }, uW5CandC: { value: new THREE.Color(0xff9440) },
            uW5LampK: { value: 0 }, uW5CandK: { value: 0 } },
       mats: new Set(), roots: [], swept: 0 };
@@ -1774,8 +1775,10 @@
       if (SUNSKY.g) { const on = lookNameW === 'BLUE' && !inside && !his; SUNSKY.g.visible = on; if (on) SUNSKY.g.position.copy(_camW); }
       /* (R110: the lamp's and the candle's light on their skin, by the look and the candle; the morning's beams to the lens) */
       { const L = LOOKS_ON[lookNameW] || {}, lampK = lookOver.lamp != null ? lookOver.lamp : (L.lamp || 0), candK = lookOver.candle1 != null ? lookOver.candle1 : (L.candle1 || 0);
+        const cand2 = lookOver.candle2 != null ? lookOver.candle2 : (L.candle2 || 0);      // (the second, lit by his own hand: the light grows as it catches)
         const fl = 0.86 + 0.08 * Math.sin(now * 9.1) + 0.06 * Math.sin(now * 23.7 + 1.3);
-        SKINLIGHT.U.uW5LampK.value = his ? 0 : 0.5 * lampK; SKINLIGHT.U.uW5CandK.value = his ? 0 : 0.9 * candK * fl;
+        SKINLIGHT.U.uW5Cand.value.copy(SKINLIGHT.cand); if (cand2 > 0.01) SKINLIGHT.U.uW5Cand.value.lerp(SKINLIGHT.cand2, 0.5 * cand2 / Math.max(0.01, candK + cand2));
+        SKINLIGHT.U.uW5LampK.value = his ? 0 : 0.5 * lampK; SKINLIGHT.U.uW5CandK.value = his ? 0 : 0.9 * (candK + 0.8 * cand2) * fl;
         if (now - SKINLIGHT.swept > 0.25) { SKINLIGHT.swept = now; for (const r of SKINLIGHT.roots) skinLight(r); } }
       if (his && lookNameW === 'DAWN') sunBeamsFace(_camW);
     }
