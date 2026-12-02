@@ -1038,6 +1038,19 @@ await lbl('press');
   R.drawsWhenOn = s2.ok === true && s2.err === 0 && s2.drawn >= 3 && s2.copied >= 3 && s2.tex === true && s2.k === 1 && s2.live === true;
   const B = await pics();
   R.readable = await p.evaluate(() => window.__enc.kit.pressState().k === 1 && window.__enc.kit.pressState().to === 1);
+  /* v29.0 (R105): `tint`, `beat`, `flare`: the closing edge a colour where it was black (the edges' red well over their
+     green and blue), each kept as named; and a call naming null and the defaults puts the edges back as they were (black,
+     against the same press's picture before any tint) */
+  const chan = (buf, c) => { let t = 0, n = 0; for (let i = c; i < buf.length; i += 3) { t += buf[i]; n++; } return t / n; };
+  await p.evaluate(() => window.__enc.kit.press(1, { secs: 0, tint: [0.6, 0.03, 0.02], beat: 0.6, flare: 1 })); await fr(3);
+  const Rd = await pics(), sT = await st();
+  R.tintRed = chan(Rd.e, 0) > 1.5 * chan(Rd.e, 1) + 6 && chan(Rd.e, 0) > 1.5 * chan(Rd.e, 2) + 6
+    && Array.isArray(sT.tint) && sT.tint[0] === 0.6 && sT.beatK === 0.6 && sT.flare === 1;
+  await p.evaluate(() => window.__enc.kit.press(1, { secs: 0, tint: null, beat: 0.15, flare: 0 })); await fr(3);
+  const Bk = await pics(), sU = await st();
+  R.tintGone = sU.tint === null && sU.beatK === 0.15 && sU.flare === 0 && diff(Bk.e, B.e) <= Math.max(6, 4 * diff(A.e, A2.e))
+    && !(chan(Bk.e, 0) > 1.3 * chan(Bk.e, 1) + 6);
+  console.log('press: tinted edges r/g/b', [0, 1, 2].map(c => chan(Rd.e, c).toFixed(1)).join('/'), '| untinted again', [0, 1, 2].map(c => chan(Bk.e, c).toFixed(1)).join('/'));
   /* off at once, and the picture taken again straight away: the world moves on between pictures (its own noise grows with
      the time between two), so each claim is read between two pictures taken one step apart */
   await p.evaluate(() => window.__enc.kit.press(0, { secs: 0 }));
@@ -1759,6 +1772,23 @@ K.wardBleedsFirst = await p.evaluate(() => {
     && e.ward().charge === 0 && e.stats.sanity < window.__s0 && e.getState() === 'play'
     // v14.11: a bleed cracks it on its batched ticks, and breaks it exactly once
     && e.ward().cracks > window.__fxB.cracks && e.ward().breaks === window.__fxB.breaks + 1;
+});
+/* v29.0 (R105): a bleed asked with `frame: false` takes sanity as any bleed does and lays no red frame of its own (the
+   panic frame never 'hurt'); asked without it, the frame as always; and cleared, nothing left */
+K.hurtNoFrame = await p.evaluate(async () => {
+  const e = window.__enc, frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+  const st = e.worldState(); st.stats.sanity = Math.max(st.stats.sanity, 80); st.ward = { charge: 0, ep: st.ward.ep, enter: 0 }; e.applyState(st);
+  const el = document.getElementById('panic');
+  e.kit.hurt({ perSec: 4, frame: false });
+  const s0 = e.stats.sanity, t0 = performance.now(); let seenHurt = false;
+  while (performance.now() - t0 < 1500) { await frames(1); if (el.classList.contains('hurt')) seenHurt = true; }
+  const bled = e.stats.sanity < s0 - 0.5, noFrame = !seenHurt && e.kitDebug().hurt.frame === false;
+  e.kit.hurt({ perSec: 0 }); await frames(3);
+  const framed = el.classList.contains('hurt') && e.kitDebug().hurt.frame === true;
+  e.kit.hurt(null); await frames(2);
+  const gone = !el.classList.contains('hurt') && e.kitDebug().hurt === null;
+  if (!(bled && noFrame && framed && gone)) console.log('hurtNoFrame', JSON.stringify({ bled, noFrame, framed, gone, s0, s1: e.stats.sanity }));
+  return bled && noFrame && framed && gone;
 });
 /* v14.13 · THE MINIGAME GUARD. Chad, of the LP Tim Khun Paen: "Reduce all
    kinds of damage from minigame events by 50% ... across all minigames
@@ -3650,7 +3680,8 @@ K.lensClearedByReset = await p.evaluate(() => { const l = window.__enc.lens(); r
 K.hushClearedByReset = await p.evaluate(() => { const h = window.__enc.hush(); return h.k === 0 && h.wired === false; });                 // v26.0 (S48)
 K.barClearedByReset = await p.evaluate(() => window.__enc.kitBar() === null);                                                       // v27.0 (S52)
 K.stakesClearedByReset = await p.evaluate(() => { const q = window.__enc.stakes(); return q.life.on === false && q.edge.to === 0 && q.edge.k === 0 && q.spray.col === null && q.spray.scale === 1 && q.urge === false && q.wave.on === false && q.show === null; });   // v27.0 (S54, S56, S55, S57)
-K.pressClearedByReset = await p.evaluate(() => { const q = window.__enc.press(); return q.k === 0 && q.to === 0 && q.cine === false && q.tex === false && q.beat === 0; });   // v29.0 (seam 81)
+K.pressClearedByReset = await p.evaluate(() => { const q = window.__enc.press(); return q.k === 0 && q.to === 0 && q.cine === false && q.tex === false && q.beat === 0
+  && q.tint === null && q.beatK === 0.15 && q.flare === 0; });   // (v29.0, R105: and its tint, beat and flare)   // v29.0 (seam 81)
 K.glowClearedByReset = await p.evaluate(() => !document.body.classList.contains('wpnGlow') && window.__enc.weaponGlowOn() === false);   // v27.0 (seam 67)
 /* v27.0 (S50): a chapter that declares no vision takes the seam down (no eye, no state, no class): what setChapter's
    kitReset does on a real change of chapter. The swap above is rebuildStage alone, which builds the next stage and keeps

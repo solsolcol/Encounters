@@ -1537,14 +1537,24 @@
        as if pressed from outside; the bottle of holy water on his altar trembling. At the table he picks up his phone: 3:03,
        his teacher's name. The decision */
     const PR = { up: 0.018, look: 0.03, ease: 0.035, floor: 0.12, waveUp: 0.15, waveRise: 1.5, waveKeep: 0.33, gap: [7, 9], knee: 2.0, after: 0.7, slow: 0.6 };
-    const night5 = { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false };
+    /* R105 (Chad, 2 Dec 2026: "During the playable scene where objective says something is pressing on the head, make that
+       vignette effect red, and pulsing more strongly while sanity is slowly dropping"): the pressure's closing edge RED
+       (kit.press `tint`, a deep blood red, the band inside it reddened), every heartbeat pressing it in harder (`beat`, the
+       share of the pressure a beat adds) and flaring it brighter (`flare`), both growing with the share of his sanity the
+       night has taken (`full` points: all of it); and the night TAKING it, slowly: the engine's own bleed (kit.hurt, its red
+       frame left off: the edge is the red), PRESSAN.base + PRESSAN.k x the pressure a second (a little less while he is
+       still in bed), never under PRESSAN.floor (never a fail: v7.4), never under the decision (v11.4) */
+    const PRESSRED = { tint: [0.55, 0.035, 0.03], beat0: 0.3, beatK: 0.5, flare0: 0.6, flareK: 1.0, full: 18 };
+    const PRESSAN = { base: 0.12, k: 0.3, bed: 0.6, floor: 25 };
+    const night5 = { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false, san0: null, rate: 0 };
     function nRand() { night5.seed = (night5.seed + 0x6D2B79F5) | 0; let t = night5.seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
     function nightBegin(found) {
       play.found = new Set(found); lookAt0(LOOK_OF.night); warm('night');
       /* (R81: the room's, the breaking's and their three films' let go: M2, M3, M4's loop and end, M5, the chant, the lines) */
       letGoBefore('night', [filmKeepsake, filmCord, filmHome].flatMap(cuesIn).concat(WARM.room, WARM.breaking, linesOf('room'), linesOf('breaking'),
         AMB5.room.list.map(x => x[0]), AMB5.breaking.list.map(x => x[0]), ['u51bflat', 'u51m2room', 'u51m3pull', 'u51m4loop', 'u51lap']));
-      Object.assign(night5, { p: found.includes('u') ? 0.3 : 0.18, waves: [], nextWave: dayClock.t + 2.5, kneeT: 0, tipSaid: found.includes('u'), forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false });
+      if (night5.rate && kit && kit.hurt) kit.hurt(null);
+      Object.assign(night5, { p: found.includes('u') ? 0.3 : 0.18, waves: [], nextWave: dayClock.t + 2.5, kneeT: 0, tipSaid: found.includes('u'), forced: 0, said: new Set(), last: null, getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, ask: false, san0: null, rate: 0 });
       if (WORLD.bedDoor) WORLD.bedDoor(1);
       /* (his oven's clock at three in the morning: it read the evening's 11:52 all night, FILMS-2's finding, 30 Nov; the
          decision's 3:03 is his phone's, a minute or two on from here) */
@@ -1555,7 +1565,13 @@
       if (found.includes('u')) { unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 }); const a = STATION.night.at; yaw.position.set(a.x, yaw.position.y, a.z); yaw.rotation.y = a.ry; pitch.rotation.x = -0.05; }
       else seatHim(STATION.night.bed, LIE);
       if (kit.pulse) kit.pulse({ bpm: 82, secs: 2, sound: 'u51heart', vol: 0.5 });
-      objectiveFor({ complete: false });
+      /* R103 (Chad, 2 Dec 2026: "at the end of the cutscene, shouldnt there be some groaning sound from the player or
+         something to show that hes having a headache? Or play that at the start of the playable scene after that cutscene
+         ends. You decide which is better"): HERE, as play begins, where the pressure is first SEEN (its red edge closing in,
+         his heart on the monitor), so the groan lands on its cause (v13.0); the film's last seconds keep their silence and
+         the clock. Each time the night begins with him in bed (a Continue too); the order to get up after it (v21.21) */
+      if (!found.includes('u')) { play.busy = true; say('zv51n0'); andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); }
+      else objectiveFor({ complete: false });
     }
     function getUp() {
       if (phase !== 'night' || play.busy || play.found.has('u')) return false;
@@ -1613,7 +1629,7 @@
     function waveVal(w) { const r = PR.waveRise; return w.t < r ? smo(w.t / r) : PR.waveKeep + (1 - PR.waveKeep) * Math.exp(-(w.t - r) / 1.2); }
     let lastPos = null;
     function pressureTick(wdt) {
-      if (phase !== 'night' && phase !== 'ask') { lastPos = null; return; }
+      if (phase !== 'night' && phase !== 'ask') { lastPos = null; if (night5.rate) { night5.rate = 0; if (kit && kit.hurt) kit.hurt(null); } return; }
       const asking = phase === 'ask';
       /* how much he moved this frame (and his steps slowed by the pressure: the walk is the engine's, so the step is taken
          back by the share the pressure asks, along the line he just walked, which he has already been through) */
@@ -1643,7 +1659,14 @@
       }
       /* SEEN, FELT, HEARD (nothing presses under a panel: v11.4 — at the decision it stands where it was, no waves) */
       const p = night5.p;
-      if (kit.press) kit.press(p, { secs: 0.12 });
+      /* (R105: how much of his sanity the night has taken since it began, 0 to 1 over PRESSRED.full points) */
+      const san = kit.stat ? kit.stat('sanity') : null;
+      if (night5.san0 == null && san != null) night5.san0 = san;
+      const drop = san != null && night5.san0 != null ? Math.max(0, Math.min(1, (night5.san0 - san) / PRESSRED.full)) : 0;
+      if (kit.press) kit.press(p, { secs: 0.12, tint: PRESSRED.tint, beat: PRESSRED.beat0 + PRESSRED.beatK * drop, flare: PRESSRED.flare0 + PRESSRED.flareK * drop });
+      /* (the bleed set only when its rate changes by a twentieth: each call starts the engine's bleed clock again) */
+      if (kit.hurt) { const r = !asking && san != null && san > PRESSAN.floor ? (PRESSAN.base + PRESSAN.k * p) * (up ? 1 : PRESSAN.bed) : 0, rq = Math.round(r * 20) / 20;
+        if (rq !== night5.rate) { night5.rate = rq; kit.hurt(rq > 0 ? { perSec: rq, frame: false } : null); } }
       if (kit.pulse) kit.pulse({ bpm: 70 + 70 * p, secs: 1.5, erratic: p > 0.8 ? 0.25 : 0, sound: 'u51heart', vol: 0.35 + 0.3 * p });
       if (kit.hush) kit.hush(Math.min(0.85, p * 0.95), { secs: 0.25, floor: 1 - 0.45 * p });
       if (kit.lens) kit.lens(72 - 10 * p, { secs: 0.3 });
@@ -1956,7 +1979,10 @@
          given back, so an ending's film starts clean and lays its own pressure: PLAY.md 2. Never again after, so a film's
          own settings are never overwritten) */
       if (st === 'cine' && phase === 'ask' && !night5.handed && kit) { night5.handed = true;
-        if (kit.hush) kit.hush(0, { secs: 0.4 }); if (kit.pulse) kit.pulse(null); if (kit.lens) kit.lens(null, { secs: 0 }); }
+        if (kit.hush) kit.hush(0, { secs: 0.4 }); if (kit.pulse) kit.pulse(null); if (kit.lens) kit.lens(null, { secs: 0 });
+        /* (R105's red is the play's: an ending's film lays its own pressure as it always did, black; and no bleed) */
+        if (kit.press && kit.pressState) kit.press(kit.pressState().to, { tint: null, beat: 0.15, flare: 0 });
+        if (kit.hurt && night5.rate) { night5.rate = 0; kit.hurt(null); } }
     }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
@@ -1965,7 +1991,8 @@
     function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'room'); saveMark(); }
     function playClear() {
       if (!kit) return;
-      if (kit.press) kit.press(0, { secs: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
+      if (kit.press) kit.press(0, { secs: 0, tint: null, beat: 0.15, flare: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
+      if (kit.hurt && night5.rate) { night5.rate = 0; kit.hurt(null); }   // (R105: the night's slow bleed)
       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
       holdBowl(false); holdPhone(false); flReset(); unseat();
       if (WORLD.ovenClock) WORLD.ovenClock('11:52');             // (the world's evening time until three o'clock sets its own) if (kit.pose) kit.pose('standing', { secs: 0.05 });

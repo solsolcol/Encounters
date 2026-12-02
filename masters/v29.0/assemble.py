@@ -62,6 +62,15 @@ COPY_FROM = {
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
+    # (R104, 2 Dec 2026: "grace's hands, her right hand tend to clip easily into her thighs, see if you can make her hands
+    # slightly higher") the people machinery copied from chapter 5 lays one more layer after the mixer, a body's ELBOW LIFT
+    # (c_cast.js liftLay5: her forearms turned up about their own elbows, no hand, wrist or finger bone touched), in a
+    # film's pose and in play's tick alike, after the shoulders' hold; and takes it off with the others before the mixer
+    ("function armsBack(P) { lookBack(P);", "function armsBack(P) { lookBack(P); if (P.lift5) liftBack5(P);"),
+    ("      if (P.shd) shouldersLay(P);\n      if (P.restLegs) seatLegsLay(P);",
+     "      if (P.shd) shouldersLay(P);\n      if (P.lift5) liftLay5(P);\n      if (P.restLegs) seatLegsLay(P);"),
+    ("        if (P.shd) shouldersLay(P);\n        if (P.gaze || P.gazeK > 0) gazeTick(P, wdt);",
+     "        if (P.shd) shouldersLay(P);\n        if (P.lift5) liftLay5(P);\n        if (P.gaze || P.gazeK > 0) gazeTick(P, wdt);"),
     # (the people machinery copied from chapter 5) a body drawn without mipmaps: this chapter's own (p51...), and its
     # stand-ins as their own chapters drew them (p4mala of chapter 4, p5collector of chapter 5): their sheets' rules
     ("const NOMIP = /^p5/;", "const NOMIP = /^p(51|5|4)/;"),

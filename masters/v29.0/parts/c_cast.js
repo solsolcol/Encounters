@@ -135,6 +135,44 @@
       if (P.restHands && C.drop) for (const sd of ['L', 'R']) { const r = P.restHands.R[sd]; if (r) r.W.y -= C.drop; }
     }
     function graceRestHands(P) { claspHands(P, GRACE_FLAT, /^gsofa$/); }
+    /* R104 (Chad, 2 Dec 2026: "Also grace's hands, her right hand tend to clip easily into her thighs, see if you can make her
+       hands slightly higher"). Her hands are Meshy's sitting take as it comes (R35 to R37: no hand, wrist or finger bone of
+       hers is bent by code, and none is here). They are LIFTED BY HER ELBOWS: each forearm turned up about its own elbow's
+       hinge (the axis square to her upper arm and her forearm, so the arm stays in its own plane, as a real elbow keeps it:
+       v25.3) by GRACE_LIFT degrees, the hand carried up with it exactly as the take holds it, while her seated take is worn
+       (by its weight: none while she stands or walks); laid after the shoulders' hold and taken off with the others before
+       the mixer runs again (v11.5; assemble.py hooks it into the people's machinery). MEASURED (handSink, her hand's skin
+       against her lap's surface without her arms, over the take's whole window): below, in the tracker */
+    const GRACE_LIFT = { takes: { gsofa: 1 }, R: 7, L: 4 };
+    const _lfA = new THREE.Vector3(), _lfB = new THREE.Vector3(), _lfC = new THREE.Vector3(), _lfU = new THREE.Vector3(), _lfQ = new THREE.Quaternion(), _lfR = new THREE.Quaternion();
+    function liftInit5(P, O) {
+      const bone = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
+      const S = {};
+      for (const sd of ['Left', 'Right']) {
+        const up = bone(new RegExp('^(mixamorig:?)?' + sd + 'Arm$')), fo = bone(new RegExp('^(mixamorig:?)?' + sd + 'ForeArm$')), hd = bone(new RegExp('^(mixamorig:?)?' + sd + 'Hand$'));
+        if (!up || !fo || !hd || fo.parent !== up) { console.warn(P.key + ': no ' + sd + ' arm to lift'); continue; }
+        S[sd[0]] = { up, fo, hd, sv: new THREE.Quaternion(), on: false };
+      }
+      P.lift5 = { S, O, take: Object.assign({}, O.takes) };
+    }
+    function liftLay5(P) {
+      const H = P.lift5; if (!H) return;
+      let k = 0; for (const n in H.take) k += (P.w[n] || 0) * H.take[n];
+      if (!(k > 1e-4)) return; k = Math.min(1, k);
+      for (const sd in H.S) {
+        const R = H.S[sd], deg = +H.O[sd] || 0; if (!deg) continue;
+        R.up.updateWorldMatrix(true, true);
+        R.up.getWorldPosition(_lfA); R.fo.getWorldPosition(_lfB); R.hd.getWorldPosition(_lfC);
+        _lfU.subVectors(_lfB, _lfA); _lfC.sub(_lfB);                 // (the upper arm, shoulder to elbow; the forearm, elbow to wrist)
+        const ax = _lfU.cross(_lfC); if (ax.lengthSq() < 1e-10) continue;   // (a straight arm has no hinge to read)
+        ax.normalize();                                              // (u x f: a turn about it by a positive angle bends the elbow more)
+        R.up.getWorldQuaternion(_lfQ); ax.applyQuaternion(_lfQ.invert());    // (in the upper arm's frame, the forearm's parent)
+        _lfR.setFromAxisAngle(ax, deg * Math.PI / 180 * k);
+        R.sv.copy(R.fo.quaternion); R.fo.quaternion.premultiply(_lfR); R.on = true;
+        R.fo.updateWorldMatrix(false, true);
+      }
+    }
+    function liftBack5(P) { const H = P.lift5; if (!H) return; for (const sd in H.S) { const R = H.S[sd]; if (R.on) { R.fo.quaternion.copy(R.sv); R.on = false; } } }
 
     /* (MARCUS the same, measured by the same clipscan: his calves through the rattan chair's front, 1,046 crossings from
        0.09 to 0.42 m up; his feet laid `MARCUS_FEET` forward along his own facing, the chair's) */
@@ -164,6 +202,7 @@
         skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
       whenReady(cast.grace, () => graceDouble());              // (her body's own copy, made once she is: riseFwd, her standing reflection)
+      whenReady(cast.grace, () => liftInit5(cast.grace, GRACE_LIFT));   // (R104: her hands lifted by her elbows while she sits)
       cast.grace.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       /* (R43, 1 Dec 2026: "Did you apply some finger manipulation again?" YES, found that day: the hands' pass copied in from
          chapter 5 (handsTrue: each finger's two outer joints forced onto one hinge read off the knuckles' line at rest and

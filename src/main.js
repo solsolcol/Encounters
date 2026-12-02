@@ -2412,12 +2412,19 @@ function chillPaint(show) {
    light, no new program on any material the world draws). Its one small program is built at the first call, any k:
    a chapter that calls kit.press(0) from build() has it compiled under the curtain, never on screen. At k 0 its texture
    is let go and NOTHING runs (no copy, no draw); a chapter that never calls it draws every frame bit for bit as before.
-   In a film's letterbox it presses from the band's own edges. kitReset takes it back (and so does leaving a chapter). */
+   In a film's letterbox it presses from the band's own edges. kitReset takes it back (and so does leaving a chapter).
+   v29.0 (R105, Chad, 2 Dec 2026: "make that vignette effect red, and pulsing more strongly while sanity is slowly
+   dropping"): three opt-ins a call may name, each kept until a call names it again and given back by kitReset: `tint`
+   [r, g, b] 0..1, the colour the edge closes to (and the band inside it reddened toward), in place of black (null: black
+   again); `beat`, how much harder a heartbeat presses (the share of k it adds at the beat, 0.15 when never named); `flare`,
+   how much brighter the tint is at a beat (0 when never named). A call naming none of them draws exactly as before: the
+   untinted path is the shader's own branch, bit for bit the old one. */
 const press = { k: 0, to: 0, secs: 1, last: 0, beat: 0, cine: false, tex: null, mesh: null, scene: null, cam: null, w: 0, h: 0,
-                ok: true, check: false, drawn: 0, copied: 0, err: 0, calls: 0 };
+                ok: true, check: false, drawn: 0, copied: 0, err: 0, calls: 0, tint: null, beatK: 0.15, flare: 0 };
 const _prv = new THREE.Vector2(), _prs = new THREE.Vector2();
 const PRESS_FRAG = `
 uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float k; uniform float L; uniform float P; uniform float S;
+uniform vec3 E; uniform float T;
 varying vec2 vUv;
 void main() {
   vec2 p = vUv * res;
@@ -2434,14 +2441,18 @@ void main() {
   float v1 = 1.0 - 0.22 * k, v0 = max(0.05, v1 - 0.25 - 0.4 * k);
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(col, vec3(lum), smoothstep(max(0.0, v0 - 0.25), v1, mv) * min(1.0, 0.4 + k));
-  col *= 1.0 - smoothstep(v0, v1, mv);
+  if (T > 0.5) {
+    float rb = smoothstep(max(0.0, v0 - 0.35), v1, mv);
+    col = mix(col, col * vec3(1.0, 0.32, 0.28) + E * 0.35, rb * 0.85);
+    col = mix(col, E, smoothstep(v0, v1, mv));
+  } else col *= 1.0 - smoothstep(v0, v1, mv);
   gl_FragColor = vec4(col, 1.0);
 }`;
 function pressBuild() {
   if (press.mesh) return;
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
-                k: { value: 0 }, L: { value: 1 }, P: { value: 0 }, S: { value: 0 } },
+                k: { value: 0 }, L: { value: 1 }, P: { value: 0 }, S: { value: 0 }, E: { value: new THREE.Vector3(0, 0, 0) }, T: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: PRESS_FRAG, depthTest: false, depthWrite: false, toneMapped: false
   });
@@ -2456,6 +2467,9 @@ function kitPress(k, opts = {}) {
   if (opts.secs !== undefined) press.secs = Math.max(0.01, +opts.secs || 0.01);
   if (opts.secs === 0) press.k = press.to;
   if (opts.cine !== undefined) press.cine = !!opts.cine;
+  if (opts.tint !== undefined) press.tint = Array.isArray(opts.tint) && opts.tint.length === 3 ? opts.tint.map(v => Math.max(0, Math.min(1, +v || 0))) : null;
+  if (opts.beat !== undefined) press.beatK = Math.max(0, +opts.beat || 0);
+  if (opts.flare !== undefined) press.flare = Math.max(0, +opts.flare || 0);
   if (!press.last) press.last = performance.now();
   press.calls++;
   pressBuild();
@@ -2496,17 +2510,19 @@ function pressPass(band) {
     const U = press.mesh.material.uniforms, pr = renderer.getPixelRatio();
     let y0 = 0, y1 = h;
     if (band && letterbox) { renderer.getSize(_prs); const sy = h / Math.max(1, _prs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
-    const ke = Math.min(1, press.k * (1 + 0.15 * press.beat));
+    const ke = Math.min(1, press.k * (1 + press.beatK * press.beat));
     const Lb = 0.85 * Math.min(w, y1 - y0) / 2;
     U.map.value = press.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
     U.k.value = ke; U.L.value = Math.max(1, Lb); U.P.value = 0.22 * ke * Lb; U.S.value = 3.5 * ke * pr;
+    if (press.tint) { const f = 1 + press.flare * press.beat; U.E.value.set(Math.min(1, press.tint[0] * f), Math.min(1, press.tint[1] * f), Math.min(1, press.tint[2] * f)); U.T.value = 1; }
+    else U.T.value = 0;
     renderer.autoClear = false;
     renderer.render(press.scene, press.cam);
     renderer.autoClear = true;
     press.drawn++;
   } catch (err) { press.ok = false; pressFree(); renderer.autoClear = true; console.warn('press: off for this session', err); }
 }
-function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; press.cine = false; pressFree(); }
+function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; press.cine = false; press.tint = null; press.beatK = 0.15; press.flare = 0; pressFree(); }
 /* the heart. Beats are SPIKES on the wall clock — { t, kind } with kind 0 a beat, 1 an early wide one, 2 one that
    never comes — so the monitor can draw the P wave before a beat that has not landed yet and the T wave after one
    that has, and a page that freezes for a second draws the beats it missed without playing them late */
@@ -8322,8 +8338,10 @@ function kitWarm(o = {}) {
     return performance.now() - t0;
   });
 }
+/* v29.0 (R105): `frame: false` bleeds without the red frame (a chapter that paints its own red: episode 5 chapter 1's
+   pressure); absent, the frame as always */
 function kitHurtSet(o) {
-  kitHurt = o ? { perSec: Math.max(0, +o.perSec || 0), floor: o.floor === undefined ? 5 : Math.max(0, +o.floor), last: 0 } : null;
+  kitHurt = o ? { perSec: Math.max(0, +o.perSec || 0), floor: o.floor === undefined ? 5 : Math.max(0, +o.floor), last: 0, frame: o.frame !== false } : null;
   if (!kitHurt) { const el = $('panic'); if (el) { el.classList.remove('critical'); el.classList.remove('hurt'); if (state !== 'play') el.style.opacity = '0'; } }
 }
 /* v21.0 · THE TWENTY-SIXTH SEAM — A CUTSCENE FROM PLAY THAT HANDS BACK TO
@@ -9991,7 +10009,7 @@ const KIT = {
 // for the probes and harnesses: the whole kit, read by state
 function kitDebug() {
   return { phase: kitPhase, pose: kitPose, eyeY: +eyeY.toFixed(3), presence: chapterPresence,
-           rooted: kitRooted, hurt: kitHurt ? { perSec: kitHurt.perSec } : null,   // v11.1
+           rooted: kitRooted, hurt: kitHurt ? { perSec: kitHurt.perSec, frame: kitHurt.frame } : null,   // v11.1 (v29.0: frame)
            torch: torchLight ? { on: torchOn, red: torchIsRed, avail: torchAvail(), item: torchDecl && torchDecl.item || null } : null,
            urge: invUrge,   // v11.6
            weapon: weaponDecl ? { out: weaponWant(), avail: weaponAvail(), shown: weaponShown, busy: weaponBusy, rounds: weaponRounds, mags: weaponMags, item: weaponDecl.item || null, prop: !!weaponProp,
@@ -20359,8 +20377,10 @@ function tick(now = 0) {
       if (lost > 0) { stats.sanity -= lost; noteDrain(lost); syncBars(); if (stats.sanity <= 0) lose(); }
       else if (wardLeft() !== had) syncBars();          // all of it went to the amulet: its yellow still moved
     }
+    if (kitHurt.frame) {                                  // v29.0 (R105): unless the chapter paints its own
     ui.panic.style.opacity = '1';
     ui.panic.classList.add('critical'); ui.panic.classList.add('hurt');   // v11.3: `hurt` thins the frame to the edges (shell.html)
+    }
   } else if (kitHurt) kitHurt.last = 0;
 
   /* Four separate calls into the chapter rather than one, because the ghost
@@ -20918,7 +20938,7 @@ window.__enc = { yaw, pitch, stats, groundAt, collideAt: collide, getState: () =
                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),
                                  ok: press.ok, err: press.err, drawn: press.drawn, copied: press.copied, calls: press.calls,
-                                 tex: !!press.tex, built: !!press.mesh }),
+                                 tex: !!press.tex, built: !!press.mesh, tint: press.tint ? press.tint.slice() : null, beatK: press.beatK, flare: press.flare }),
                  gest: GEST, gestLayout,                   // v20.1: …and try its numbers
                  vmCam, handsRoot, rightHand: () => rightHandModel, prayArm: () => prayerArmL,   // v16.5: probes measure the clasp on screen
                  weaponFire, weaponReload, weaponReloadTap, weaponLog, weaponProp: () => weaponProp, weaponMixer: () => weaponMixer,      // v12.0, probes
