@@ -3875,7 +3875,7 @@
         x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(4, 4, 56, 30);
         const mF = B({ map: tex(done(THREE, c, false)) }), q = new THREE.Mesh(new THREE.PlaneGeometry(0.052, 0.104), mF);
         q.position.set(HX - 3.32, 1.05, LIV.z0 - 0.1705); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry);
-        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.03, 0x40ff80, 0.9, hisG, 'corr'); }
+        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, hisG, 'corr'); }
       for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
       boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
       /* HIS BLOCK'S FACE round his windows (the neighbours' balconies beside and over and under his, the tower's walls),
@@ -6796,7 +6796,11 @@
        (by its weight: none while she stands or walks); laid after the shoulders' hold and taken off with the others before
        the mixer runs again (v11.5; assemble.py hooks it into the people's machinery). MEASURED (handSink, her hand's skin
        against her lap's surface without her arms, over the take's whole window): below, in the tracker */
-    const GRACE_LIFT = { takes: { gsofa: 1 }, R: 7, L: 4 };
+    /* (MEASURED, 2 Dec 2026, handSink over her take's window, three moments each: as Meshy's take holds them her right hand
+       sank 5.0 to 5.4 cm into her thigh (467 to 661 of its 946 points over 3 mm under), her left 1.5 to 3.0 cm; lifted 10 and
+       6 degrees, 1.3 to 2.5 and 0 to 0.5; 14 and 8, the right at most 1.2 cm at one moment (2 points), the left clear by 0.2
+       to 0.8; 18 and 10, both clear, the right by 0.8 to 2.6 cm (over it). So 16 and 9: on her thighs, not over them) */
+    const GRACE_LIFT = { takes: { gsofa: 1 }, R: 16, L: 9 };
     const _lfA = new THREE.Vector3(), _lfB = new THREE.Vector3(), _lfC = new THREE.Vector3(), _lfU = new THREE.Vector3(), _lfQ = new THREE.Quaternion(), _lfR = new THREE.Quaternion();
     function liftInit5(P, O) {
       const bone = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
@@ -11287,7 +11291,7 @@
       if (rings) { for (let i = 0; i < 90; i++) { const cx = r() * 128, cy = r() * 256, rr = 2 + r() * 7; x.strokeStyle = `rgba(255,255,255,${0.06 + r() * 0.14})`; x.lineWidth = 0.8 + r() * 0.7;
           for (const oy of [-256, 0, 256]) { x.beginPath(); x.ellipse(cx, cy + oy, rr * 1.6, rr, 0, 0, Math.PI * 2); x.stroke(); } } }
       else { for (let i = 0; i < 46; i++) { const cx = r() * 128, w = 1 + r() * 3, a = 0.12 + r() * 0.3; x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w;
-          x.beginPath(); for (let y = -8; y <= 264; y += 8) x.lineTo(cx + Math.sin(y / 23 + i) * 2.5, y); x.stroke(); } }
+          x.beginPath(); for (let y = -8; y <= 264; y += 8) x.lineTo(cx + Math.sin(y * Math.PI * 2 * 3 / 256 + i) * 2.5, y); x.stroke(); } }   // (a whole number of waves down the picture: no seam where it repeats)
       const t = tex(done(THREE, c, true)); return t; };
     const wallSheetT1 = sheetTex1(false), floorSheetT1 = sheetTex1(true);
     const sheetFade1 = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
