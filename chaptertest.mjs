@@ -757,5 +757,23 @@ for (const [k, ch] of Object.entries(chapters)) {
     for (const [k, ch] of Object.entries(chapters)) if ((ch.episode || 1) >= 2 && !ch.preview && (ch.id || 0) < 90 && !walked.has(k)) errs.push(`${k}: is in the run and is not in walktest.mjs's list of chapters to walk`);
     console.log(`walktest's list: ${walked.size} chapters, every chapter of episode 2 on that is in the run among them: ${!errs.some(e => /walktest/.test(e))}`); } }
 
+/* v29.0 (2 Dec 2026): NO CODE SWALLOWED BY A COMMENT (the v19.5 law, broken by 21285dc in episode 5 chapter 1: a targeted edit
+   put a call and its `//` comment in front of `if (kit.pose) kit.pose('standing', ...)`, which became part of the comment
+   and never ran again). A line that has code before its `//` and a comment that itself ends as a statement does
+   (`);`) and reads like one (an `if (`, a `kit.` or `WORLD.` call, a `const` or `let`) fails, in every chapter and the
+   engine. Proved by breaking it: the swallowed line put back on a copy fails with its file and line */
+{ const swallowed = /\b(if \(|kit\.|WORLD\.|const |let )/;
+  let lines = 0;
+  for (const f of [...files.map(x => join(chapDir, x)), join(DIR, 'src', 'main.js')]) {
+    readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      const c = line.indexOf('//'); if (c < 0) return;
+      if (/https?:$/.test(line.slice(0, c))) return;
+      const code = line.slice(0, c).trim(), com = line.slice(c + 2);
+      lines++;
+      if (code && /\)\s*;\s*$/.test(com) && swallowed.test(com)) errs.push(`${f.slice(DIR.length).replace(/^\//, '')}:${i + 1}: code swallowed by a comment (v19.5): ${line.trim().slice(0, 160)}`);
+    });
+  }
+  console.log(`no code swallowed by a comment: ${!errs.some(e => /swallowed by a comment/.test(e))} (${lines} lines with a comment read)`); }
+
 console.log('errors:', errs.length ? errs : 'none');
 if (errs.length) process.exit(1);
