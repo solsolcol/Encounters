@@ -9773,6 +9773,14 @@
        look back down at the street door; at her door: two knocks, his line; in, to his chair by the door */
     /* (build 9, 30 Nov: Meshy's plain Idle at its own pace, as it comes: Idle_3 held both arms out, palms forward) */
     const MK_REST1 = ['Idle', 1.4, 1, true, IDLE_WIN];   // (its calm stretch only: c_cast.js IDLE_WIN)
+    /* (R102, 2 Dec 2026: "After pho says 'show us the way', marcus head spins in many directions at fast speed before
+       settling". His look went to his teacher, up to her windows and back down to the stair door within a second, and as his
+       walk began his head was let go of its look (the walk's own head, straight ahead, at once) while the walk turned his
+       body 168 degrees by chasing its heading a share a frame: done in a few frames. NOW he turns on the spot from `lead` s
+       before the walk to `walk` s after its old start, a smooth function of the film's clock, his head going to the door
+       first and staying on it; he steps off facing the stair (the cut to the stair stays where it was)) */
+    const MKTURN1 = { lead: 0.45, walk: 0.55, look: 0.8 };
+    const MKDOOR1 = [1.15, GY + 1.3, -3.7];
     function openMarcus1(t, T) {
       const P = cast.marcus; if (!P || !P.ready) return;
       if (t < T.stair) {
@@ -9783,19 +9791,22 @@
              a phone? Is it unnecessary?"): it served nothing he says or does, and a held phone needs a closed hand (R20). His
              hands hang at rest, flat: f1FlatAll) */
           PROPS1.mkPhone.visible = false;
-        } else if (t < T.turn) {
+        } else if (t < T.turn + MKTURN1.walk) {
           /* (to meet them, under the five-foot way, turned to his teacher and a little toward him, so his face is seen) */
           const mRy = faceTo(OPEN1.meet.x, OPEN1.meet.z, OPEN1.phoAt.x + 0.3, OPEN1.phoAt.z + 0.1);
           const walked = f1Walk(P, t, T.mk1 - 1.4, [[st.x, st.z], [OPEN1.meet.x, OPEN1.meet.z]], 0.9, MK_REST1, mRy, { y: GY, ry0: P.group.rotation.y });
-          if (!walked && t > T.mk1 - 0.3) { put(P, OPEN1.meet.x, OPEN1.meet.z, mRy, GY);
+          /* (R102: his about-turn to the stair door a smooth function of the film's clock, MKTURN1) */
+          if (!walked && t > T.mk1 - 0.3) { put(P, OPEN1.meet.x, OPEN1.meet.z, f1Turn(t, T.turn - MKTURN1.lead, T.turn + MKTURN1.walk, mRy, f1PathHead(OPEN1.stairIn, 0)), GY);
             f1Speak(P, t, MK_REST1, [[T.mk1, SECS.mk51o1, 'Stand_and_Chat', 0.55]]); }
-          /* his look: to his teacher as he speaks, then a glance up toward her flat over the five-foot way's ceiling (M3: the
-             windows are over the covered way, so from under it a glance up is toward her rooms, never at the glass), then to
-             the stair door */
-          f1Gaze(P, t, [[T.mk1 - 1.4, () => f1Head(phoStand, [OPEN1.phoAt.x, GY + 1.6, OPEN1.phoAt.z], 1.6)], [T.look, [2.3, GY + 2.9, -2.15], 1.1], [T.turn - 0.4, [1.15, GY + 1.3, -3.7], 0.6]], 0.9, 0.9, 0.0);
+          /* his look: to his teacher as he speaks and as his teacher answers, then, as he turns, to the stair door, leading his
+             body round (R102: the glance up toward her flat that came between was dropped: in the same second as the door it
+             swung his head three ways at once) */
+          f1Gaze(P, t, [[T.mk1 - 1.4, () => f1Head(phoStand, [OPEN1.phoAt.x, GY + 1.6, OPEN1.phoAt.z], 1.6)], [T.turn - MKTURN1.lead - 0.2, MKDOOR1, MKTURN1.look]], 0.9, 0.9, 0.0);
           PROPS1.mkPhone.visible = false;
         } else {
-          f1Walk(P, t, T.turn, OPEN1.stairIn, 1.0, MK_REST1, -Math.PI / 2, { y: GY, ry0: P.group.rotation.y });
+          /* (facing the stair already: the walk starts on the path's own heading, so nothing snaps; his head stays on the door) */
+          f1Walk(P, t, T.turn + MKTURN1.walk, OPEN1.stairIn, 1.0, MK_REST1, -Math.PI / 2, { y: GY, ry0: f1PathHead(OPEN1.stairIn, 0) });
+          f1Gaze(P, t, [[T.turn - MKTURN1.lead - 0.2, MKDOOR1, MKTURN1.look]], 0.9, 0.9, 0.0);
           PROPS1.mkPhone.visible = false;
         }
         return;
