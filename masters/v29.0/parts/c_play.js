@@ -2036,7 +2036,11 @@
       if (kit.hurt && night5.rate) { night5.rate = 0; kit.hurt(null); }   // (R105: the night's slow bleed)
       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
       holdBowl(false); holdPhone(false); flReset(); unseat();
-      if (WORLD.ovenClock) WORLD.ovenClock('11:52');             // (the world's evening time until three o'clock sets its own) if (kit.pose) kit.pose('standing', { secs: 0.05 });
+      /* (the world's evening time until three o'clock sets its own) */
+      if (WORLD.ovenClock) WORLD.ovenClock('11:52');
+      /* (2 Dec 2026: this stand was swallowed into the comment above it by 21285dc's edit, the v19.5 trap; found while reading
+         for R109, put back as its own line) */
+      if (kit.pose) kit.pose('standing', { secs: 0.05 });
       grace5.up = false; grace5.reflWant = 0; fx.fray = 0; fx.taut = 0;
       for (const [o, s] of shake) { o.position.copy(s.base); o.rotation.copy(s.rot); } shake.clear();
     }
