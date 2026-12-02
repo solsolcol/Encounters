@@ -1830,7 +1830,11 @@ body.inplay .cBtn.hide{display:none}
 /* v29.0 · THE SEESAW (the eighty-second seam): the plank across the screen's lower middle on its pivot, tilted by --sa; the
    HIGH end lit and pulsing, and its half of the screen faintly lit (tap there); red as it nears the ground, blinking while
    it lies there; a white flash as it flips. The halves are the screen's own (fixed), so a tap anywhere on one counts */
-#evSeesaw{position:fixed;left:50%;top:66%;width:0;height:0;pointer-events:none;z-index:1;--sw:min(80vw,460px)}
+/* (R90, 2 Dec 2026: "On mobile, the minigame collides with the chanting subtitle, reposition it so that it does not collide":
+   at 66 % its low end and the time bar under it (to 83 px below its middle on a phone) stood over the caption's box (its top
+   about 570 px of 844 with two lines of Pali over two of their meaning); at 52 % they end 25 px or more above it, a desk's
+   wider seesaw likewise above its caption) */
+#evSeesaw{position:fixed;left:50%;top:52%;width:0;height:0;pointer-events:none;z-index:1;--sw:min(80vw,460px)}
 #evSeesaw .ssgl,#evSeesaw .ssgr{position:fixed;top:0;bottom:0;width:50vw;opacity:0;transition:opacity .12s}
 #evSeesaw .ssgl{left:0;background:linear-gradient(90deg,rgba(255,200,110,.38),rgba(255,200,110,.10) 55%,rgba(255,200,110,0) 92%);
   box-shadow:inset 6px 0 0 rgba(255,214,140,.75)}

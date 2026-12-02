@@ -222,6 +222,7 @@
       objPour: 'Pour water into the bowl.',
       objLight: 'Light the candle.',
       objWatch: 'Watch Grace. Find what is pulling her.',
+      objGlass: 'Look at the window reflection.',              // (R87: Chad's words, the full stop mine: the one look left)
       objVision: 'Open Spirit Vision and look at Grace.',
       hotJug: 'Pour the water',
       hotLighter: 'Light the candle',

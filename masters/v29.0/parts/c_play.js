@@ -78,8 +78,19 @@
       const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
       if (P.talkTake && !(P === cast.grace && grace5.up)) talk(P, SECS[name] || 2.5);
-      gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
-      after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gazeRest(P); });
+      /* (R86: Grace's look while she speaks is a point moved about the lens as she talks, made every frame: talkTick5) */
+      if (P === cast.grace) { P.talk5 = { t0: wallNow(), secs: SECS[name] || 2.5 }; P.talkTg5 = P.talkTg5 || [0, 0, 0]; talkTick5(); gaze(P, P.talkTg5, { secs: 0.7, reach: 0.7 }); }
+      else gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
+      after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && (P.gaze.target === 'lens' || P.gaze.target === P.talkTg5)) gazeRest(P); });
+    }
+    /* R86: the point Grace looks at while she speaks in play, the lens moved by talkNod5 (c_yfilm.js) on the wall's clock, made
+       every frame before the people's looks are laid (worldFrame) */
+    const _tk5 = new THREE.Vector3();
+    function talkTick5() {
+      const P = cast.grace; if (!P || !P.talk5 || !P.talkTg5) return;
+      camera.getWorldPosition(_tk5);
+      const g = talkNod5(P, wallNow() - P.talk5.t0, P.talk5.secs, [_tk5.x, _tk5.y, _tk5.z]);
+      P.talkTg5[0] = g[0]; P.talkTg5[1] = g[1]; P.talkTg5[2] = g[2];
     }
     /* A LINE IS A BEAT, HEARD OR NOT (e3c3's law): a muted game speaks it silently on its own length, a line whose bytes
        have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
@@ -250,7 +261,9 @@
       if (phase === 'room') {
         if (!play.found.has('w')) { o = W.objPour; wp = SPOT.jug; }
         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.lighter; }
-        else if (looksFound() < 4) { o = W.objWatch; wp = nextLook(); }
+        /* (R87, 2 Dec 2026: "If the only objective left is the window reflection objective, make the objective label update and
+           change to 'Look at the window reflection'") */
+        else if (looksFound() < 4) { o = looksFound() === 3 && !play.found.has('g') ? W.objGlass : W.objWatch; wp = nextLook(); }
         else if (!play.found.has('v')) { o = W.objVision; urge = true; }
       }
       else if (phase === 'night') {
@@ -1397,7 +1410,7 @@
       warm('breaking');
       if (things.holyBowl) things.holyBowl.visible = true;
       if (WORLD.candleLit) WORLD.candleLit('candle2', true);
-      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: true });
+      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: true, tense: new Set(), shk: { t: -1, dy: 0, dx: 0 } });
       holdBowl(true);
       if (kit.lens) kit.lens(isNarrow() ? 50 : 44, { secs: 0.6 });
       if (kit.vision) { kit.vision(true); kit.vision({ lock: true, why: W.visionHeld }); }
@@ -1407,6 +1420,26 @@
       objectiveFor({ complete: false });
       const run = play.run; after(0.4, () => { if (live(run)) surge(0, false); });
     }
+    /* R95 (2 Dec 2026, Chad: "during the mini game, have some player voicelines to add tension to the game. Like 'the holy water
+       bowl, it's shaking.. ' , 'why is it so hard to balance it' etc"): his four lines over the seesaw, each once a run, his
+       thoughts while the chant goes on (the line queue waits for any live voice: v5.30): the first surge's first tip toward
+       the edge, the second surge's first flip, the third surge's start, and its first tip toward the edge */
+    const TENSE5 = { tip: 0.6 };
+    function tense(key) { if (!brk.tense || brk.tense.has(key)) return; brk.tense.add(key); say(key); }
+    /* R96 (2 Dec 2026, Chad: "Whenever the seesaw changes direction, add a screen shake effect and add small damage to
+       awareness"): each flip shakes the picture for a third of a second (the look, laid on as deltas and taken off again
+       every frame: v11.1, so his own look stays his) and costs 1 Awareness (a minigame's price, paid on the spot through
+       evCut: v9.3) */
+    const SHAKE5 = { amp: 0.016, decay: 0.09, secs: 0.34 };
+    function shakeTick(stop) {
+      const S0 = brk.shk; if (!S0) return;
+      yaw.rotation.y -= S0.dy; pitch.rotation.x -= S0.dx; S0.dy = 0; S0.dx = 0;
+      if (stop) { S0.t = -1; return; }
+      const e = wallNow() - S0.t; if (!(S0.t >= 0 && e >= 0 && e < SHAKE5.secs)) return;
+      const a = SHAKE5.amp * Math.exp(-e / SHAKE5.decay);
+      S0.dy = a * Math.sin(e * 90); S0.dx = 0.7 * a * Math.sin(e * 67 + 1.3);
+      yaw.rotation.y += S0.dy; pitch.rotation.x += S0.dx;
+    }
     function surge(i, again) {
       if (phase !== 'breaking' || !kit || !kit.event) return;
       brk.i = i; const run = play.run, first = i === 0 && !again;
@@ -1414,10 +1447,16 @@
         prompt: W.evStillTitle,
         secs: SURGE[i], band: BRK.band, push0: BRK.push0[i], push1: BRK.push1[i], tap: BRK.tap, wrong: BRK.wrong,
         flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], flipTo0: BRK.to0[i], flipTo1: BRK.to1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
-        onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 }); },
-        onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a); },
-        onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); sfx5('u51whoosh', 0.3); }
+        onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 });
+          if (i === 2) after(1.6, () => { if (live(run)) tense('zv51s3'); }); },   // (R95) "It's pushing back against me."
+        onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a);
+          shakeTick(false);                                                                      // (R96: the flip's shake, frame by frame)
+          if (Math.abs(a) > TENSE5.tip) { if (i === 0) tense('zv51s1'); else if (i === 2) tense('zv51s4'); } },   // (R95) the bowl shaking; "Steady. Keep it still."
+        onFlip: () => { sfx5('u51tremor', 0.4 + 0.08 * i); sfx5('u51whoosh', 0.3);
+          if (brk.shk) brk.shk.t = wallNow(); kit.award('awareness', -1, { minigame: true });   // (R96) the shake, and a little Awareness
+          if (i === 1) tense('zv51s2'); }                                                        // (R95) "Why is it so hard to balance it?"
       }).then(r => {
+        shakeTick(true);                                                                         // (R96: no shake left laid on the look)
         if (!live(run) || !r || r.aborted) return;
         RATANA.swell(false); if (kit.tremble) kit.tremble(0, { secs: 0.6 });
         if (!r.ok && r.score === 0 && !brk.retook && !r.skipped && r.t < SURGE[i] - 0.05) { spill(i); return; }
@@ -1802,7 +1841,7 @@
        said early in a phase waited on its decode behind the phase's music. Now each phase decodes, at its start, the lines it
        can say and every cue of the films it leads into, read from the films themselves: the room the keepsake's, the breaking
        the cord's and home's. The endings are the decision's, warmed by the engine with the decision) */
-    const LINE_WARM = { room: /^(zv|ph|gr|mk)51r/, breaking: /^ph51s/, night: /^(zv51n|zv51x|ph51x)/ };
+    const LINE_WARM = { room: /^(zv|ph|gr|mk)51r/, breaking: /^(ph51s|zv51s)/, night: /^(zv51n|zv51x|ph51x)/ };   // (R95: his seesaw lines with the breaking's)
     /* (R81: AND WHAT IS DONE WITH IS LET GO. Every decoded sample stayed decoded to the chapter's end: about 480 MB by the
        endings, on a phone the page the browser throws away in the background. At each hand-off what nothing later can ask for
        is let go (the engine's releaseSounds: its bytes stay in the pack, so a replay decodes it again): the opening's own as
@@ -1935,7 +1974,8 @@
       if (kit && kit.captions) kit.captions(null);
       RATANA.reset(); playClear(); soundReset();
       Object.assign(room5, { t0: 0, ups: 0, phoneAt: 0 }); Object.assign(grace5, { up: false, reflK: 0, reflWant: 0, feetAt: null, fwd: false }); if (WORLD.reflect) { WORLD.reflect.set('graceUp', { k: 0 }); WORLD.reflect.set('grace', { k: 1, face: null }); } Object.assign(glass5, { n: 0, t: 0, wait: 0, from: null, idle: 0, lastLooks: -1 });
-      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: false, drift: 0, share: undefined });
+      shakeTick(true);
+      Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: false, drift: 0, share: undefined, tense: new Set(), shk: { t: -1, dy: 0, dx: 0 } });
       Object.assign(night5, { p: 0, waves: [], nextWave: 0, kneeT: 0, tipSaid: false, forced: 0, said: new Set(), getUpT: 0, from: null, moving: 0, seed: 0x5101, waveN: 0, handed: false });
       fx.waterK = 0; fx.pourT = 0; fx.phoneLit = 0; fx.footRun = 0; footSet(0); lastPos = null;
       if (things.holyBowl) things.holyBowl.visible = true; if (things.hisPhone) things.hisPhone.visible = true; if (things.bottle) things.bottle.visible = false;

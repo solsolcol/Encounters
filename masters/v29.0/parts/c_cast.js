@@ -268,6 +268,7 @@
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.04; }
     }
     function worldFrame(wdt, st) {
+      if (st !== 'cine') talkTick5();   // (R86: Grace's speaking look, before the looks are laid)
       peopleTick(wdt, st !== 'cine');
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }

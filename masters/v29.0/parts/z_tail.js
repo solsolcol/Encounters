@@ -133,9 +133,15 @@
        keep their own spacing (his teacher's turn, his word, the bowl lifted, the wax) but for the 1.5 s taken out before the
        wax: the film is 5.75 s shorter) */
     T.turn = T.onPlate + 2.4;
-    Object.assign(T, { k2: T.turn + 1.0, lift: T.turn + 4.0, chant: T.turn + 8.5, wax: T.turn + 11.5, m4: T.turn + 14.5 });
+    Object.assign(T, { k2: T.turn + 1.0, lift: T.turn + 4.0 });
     T.k2 = Math.max(T.k2, T.k1 + SECS.ph51k1 + 0.4);
-    T.end = T.turn + 18.5;
+    /* (R88, 2 Dec 2026: "Before the see saw mini game starts, why was there 3 drop of water into the holy water bowl? Was that
+       necessary? I think that part can be removed and go straight into the minigame". The three drops of wax let fall into
+       the water from his teacher's candle, 7 s of the film before the seesaw, are cut: the bowl lifted into his hands as his
+       teacher asks him to hold the water, his look down into it as the words end, and the seesaw's brief on that view. The
+       film is 10.3 s shorter) */
+    T.down = Math.max(T.lift + 2.4, T.k2 + SECS.ph51k2 + 0.8);    // his look down into the bowl in his hands
+    T.end = T.down + 1.8;
     return T;
   })();
   function filmKeepsake(c, s, api) {
@@ -149,12 +155,11 @@
     sfx(T.k2, 'ph51k2', 1);                                                    // "Hold the water. Whatever happens, keep it still."
     sfx(T.lift - 0.18, 'u51bowlup', 0.7);                                      // brass lifted off the cloth, the water's small slap
     /* (R77: the chant no longer begins in this film: it is the seesaw's, from its first surge's start: c_play.js RATANA.stanza) */
-    sfx(T.wax - 0.03, 'u51wax', 0.6); sfx(T.wax + 1.5 - 0.03, 'u51wax', 0.6); sfx(T.wax + 3.0 - 0.03, 'u51wax', 0.6);   // a tiny hiss with each drop
+    /* (R88: no drops of wax, and so no hiss of them: u51wax retired) */
     /* (R81: M4 comes in from its loop, the breaking's own, which the play then carries: the 103 s piece decoded 40 MB for these
        4 s and was never heard again) */
-    /* (R77/R73: and from where the chant began, now the seesaw's, so the bowl lifted and the wax are not left in a hush: M4 rises
-       under them as M2 goes, 10 s into the breaking) */
-    sfx(T.chant - 0.5, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
+    /* (R77/R73, R88: M4 rises under the bowl lifted into his hands as M2 goes, and hands over to the breaking's own) */
+    sfx(T.lift + 0.2, 'u51m4loop', 0.45); sfxFade(T.end - 1.4, T.end - 0.1, 'u51m4loop');
     step(T.end, () => F.end());
     /* (it ends on its own view, the lens down into the bowl in his hands: the breaking begins there, PLAY.md 2) */
     c.keep.view = true;
@@ -163,14 +168,28 @@
   /* THE CORD (the plan's 9.3): from the breaking, straight into home. Where a measured line runs past the plan's next
      second, the next waits for it (his teacher's two lines to Grace and Marcus are 5.37 and 4.41 s: the bottle at 47 s) */
   const CD51 = (() => {
-    const T = { snap: 8.6, cry: 12.0, c1: 15.0, phone: 24.0, z1: 29.0, wrap: 32.0, c2: 33.0 };
-    T.c3 = Math.max(37.5, T.c2 + SECS.ph51c2 + 0.35);          // "Don't let her meet him alone. A friend is medicine too."
-    T.m1 = Math.max(41.0, T.c3 + SECS.ph51c3 + 0.3);           // "I won't. Thank you, Grandmaster."
-    T.g1 = Math.max(43.0, T.m1 + SECS.mk51c1 + 0.25);          // "Thank you."
-    T.pour = Math.max(44.0, T.g1 + SECS.gr51c1 + 0.3);         // the bowl to his teacher; the pour; the cork
-    T.give = T.pour + 3.5;                                      // the bottle held out to him (after the pour and the cork: c_yfilm.js pourAt1)
+    /* (R92, 2 Dec 2026: "After finishing the mini game there is a long delay of silence before the red cord from the object
+       goes to the holy water bowl". The film opened on 8.6 s of the packet before its strand snapped, held there by the
+       chant's last verse until R77 made the chant the seesaw's, ending with it: 8.6 s of a still packet and quiet music.
+       The strand now snaps at 2.4 s and every moment after it comes 6.2 s sooner (the slow with it: c_yfilm.js CORD_SLOW1);
+       M4's end, cut 6.2 s later (u51m4cord from 68.5 s), still lands its full stop on the snap) */
+    const D = 6.2;
+    const T = { snap: 8.6 - D, cry: 12.0 - D, c1: 15.0 - D, phone: 24.0 - D, z1: 29.0 - D, wrap: 32.0 - D, c2: 33.0 - D };
+    /* (R93: "After pho says its alright its finished, the camera looks at grace for a long period of silence. Have grace say
+       something during this period of silence." Her line in the quiet after his, as she cries, before her phone buzzes) */
+    T.gr2 = T.c1 + SECS.ph51c1 + 1.2;                           // "It's quiet now. I feel like myself again."
+    T.phone = Math.max(T.phone, T.gr2 + SECS.gr51c2 + 1.0);
+    T.c3 = Math.max(37.5 - D, T.c2 + SECS.ph51c2 + 0.35);      // "Don't let her meet him alone. A friend is medicine too."
+    T.m1 = Math.max(41.0 - D, T.c3 + SECS.ph51c3 + 0.3);       // "I won't. Thank you, Grandmaster."
+    T.g1 = Math.max(43.0 - D, T.m1 + SECS.mk51c1 + 0.25);      // "Thank you."
+    /* (R89, 2 Dec 2026: "The part after pho says it is finished, his arms is contorted trying to pour the water or something,
+       remove the animation. The filled jar can just float up in the user's view while pho looks at the player." No pour and
+       no cork now: at T.pour the bowl goes down out of his view onto the cloth; the jar, filled, floats up into it while his
+       teacher looks at him) */
+    T.pour = Math.max(44.0 - D, T.g1 + SECS.gr51c1 + 0.3);     // the bowl set down out of his view
+    T.give = T.pour + 1.4;                                      // the filled jar floats up into his view
     T.c4 = T.give + 0.4;                                        // "For your altar."
-    T.take = T.give + 1.3;                                      // his hands take it
+    T.take = T.give + 1.3;                                      // the jar held before him
     T.c5 = T.c4 + SECS.ph51c4 + 0.45;                           // "You held it well."
     T.wrist = T.c5 + SECS.ph51c5 + 0.3;                         // his look drops to his wrist for 1.5 s
     T.z2 = T.wrist;                                             // "My part was small. I only held the water."
@@ -188,14 +207,20 @@
     step(T.snap, () => { const ch = stage && stage.chant; if (ch && ch.state && ch.state().on && ch.stop) ch.stop(); });
     sfx(T.snap - 0.6, 'u51vison', 0.55);                                     // Spirit Vision forced open as the strand goes
     sfx(T.snap - 0.86, 'u51snap', 0.85);                                       // a taut string snapping (its reverse swell before it)
-    sfx(T.snap + 0.1 - 0.25, 'u51whoosh', 0.7);                                // a low whoosh crossing toward him
-    sfx(T.snap + 0.4 - 0.15, 'u51wrist', 0.65);                                // a thin glassy ring as it touches his wrist
+    /* (R94, 2 Dec 2026: "Instead of showing the red cord from the object going to the holy water bowl, why not show the
+       object sizzling up with smoke rising up from it, to illustrate it being neutralized, with screaming sounds coming from
+       the object". No wisp, so no whoosh toward him and no glassy ring at his wrist (u51wrist retired): the packet sizzles
+       as the strand goes (u51sizzle, its hit at 0.15 s) and a thin scream comes out of it (u51scream, its hit at 0.92 s,
+       its peak a second after the snap), the smoke rising from it: c_yfilm.js cordSmoke1) */
+    sfx(T.snap + 0.05 - 0.15, 'u51sizzle', 0.75);                              // the packet sizzling
+    sfx(T.snap + 1.0 - 0.92, 'u51scream', 0.62);                               // a thin scream out of it
     sfx(T.snap + 2.7, 'u51visoff', 0.45);
     /* (R68: M4's end, as the plan's 9.3 has it and it never sounded: its third surge under the last of the chant, the snap's full
        stop on the strand's (8.6 s), 1.5 s of silence, the warm chord at 10.2 s and its resolution under the words after; it
        takes over from the breaking's loop of M4, which the film lets go, fading in over its first 2 s) */
     sfx(0, 'u51m4cord', 0.5); sfxFade(T.black, T.end - 0.15, 'u51m4cord');
     sfx(T.c1, 'ph51c1', 1);                                                    // "It's alright. It's finished."
+    sfx(T.gr2, 'gr51c2', 1);                                                   // (R93) "It's quiet now. I feel like myself again."
     sfx(T.phone, 'u51buzz', 0.55); sfx(T.phone + 0.85, 'u51buzz', 0.55); sfx(T.phone + 1.7, 'u51buzz', 0.5);   // her phone's vibration
     sfx(T.phone + 3.0 - 0.07, 'u51facedown', 0.6);                             // face down
     sfx(T.z1, 'zv51c1', 1);                                                    // "For the first time all evening, she let it ring."
@@ -205,7 +230,7 @@
     sfx(T.m1 - 1.6, 'u51knot', 0.45);                                          // the thread wound and knotted
     sfx(T.m1, 'mk51c1', 1);                                                    // "I won't. Thank you, Grandmaster."
     sfx(T.g1, 'gr51c1', 1);                                                    // "Thank you."
-    sfx(T.pour + 1.2, 'u51cork', 0.65);                                       // the pour from the bowl into the bottle (its trickle 0.2 to 1.7 s into it), then its cork
+    /* (R89: no pour and no cork, so no trickle and no cork's pop: u51cork retired) */
     sfx(T.c4, 'ph51c4', 1);                                                    // "For your altar."
     sfx(T.c5, 'ph51c5', 1);                                                    // "You held it well."
     sfx(T.z2, 'zv51c2', 1);                                                    // "My part was small. I only held the water."

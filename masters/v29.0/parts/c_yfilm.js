@@ -384,6 +384,31 @@
       if (A.tk === rest[0]) { pose(P, rest[0], rest[4] ? rT : rT + 0.6 * (t - s.t0) * W, !!rest[3]); return; }   // (a windowed rest stays in its window as he talks: build 9)
       pose(P, A.tk, tt(A), true, rest[0], 1 - W, rT);
     }
+    /* R86 (2 Dec 2026, Chad: "When grace talks, her head can subtly move to show that shes talking"). While a line of hers is
+       said, the point her look is on moves a little up and down (two quick nods' rhythm, 4 degrees at most) and from side to
+       side (a slower turn, under 3), eased in over its first 0.2 s and out over 0.35 s past its end; her head follows it by
+       the look it already has (lookNow, natLook: within a neck's reach), no bone turned any other way. A pure function of
+       the time since the line began: a film's clock in a film (P.talkF1, [[start, seconds], ...]), the wall's in play
+       (c_play.js speakerStarts, talkTick5) */
+    const TALKNOD5 = { pitch: 0.07, yaw: 0.045, inT: 0.2, outT: 0.35 };
+    const _tn5 = new THREE.Vector3(), _tn5d = new THREE.Vector3(), _tn5r = new THREE.Vector3(), _tn5u = new THREE.Vector3(0, 1, 0), _tn5q = new THREE.Quaternion();
+    function talkNod5(P, u, secs, tg) {
+      if (!P || !P.head || !tg || !(u >= 0) || u > secs + TALKNOD5.outT) return tg;
+      const env = smo(c01(u / TALKNOD5.inT)) * (1 - smo(c01((u - secs) / TALKNOD5.outT)));
+      if (!(env > 0)) return tg;
+      const dp = TALKNOD5.pitch * env * (0.6 * Math.sin(u * 2 * Math.PI * 1.9) + 0.4 * Math.sin(u * 2 * Math.PI * 3.1 + 1.1));
+      const dy = TALKNOD5.yaw * env * Math.sin(u * 2 * Math.PI * 0.8 + 0.4);
+      P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_tn5);
+      _tn5d.set(tg[0] - _tn5.x, tg[1] - _tn5.y, tg[2] - _tn5.z);
+      _tn5r.crossVectors(_tn5d, _tn5u); if (_tn5r.lengthSq() < 1e-8) return tg; _tn5r.normalize();
+      _tn5d.applyQuaternion(_tn5q.setFromAxisAngle(_tn5r, dp)).applyQuaternion(_tn5q.setFromAxisAngle(_tn5u, dy));
+      return [_tn5.x + _tn5d.x, _tn5.y + _tn5d.y, _tn5.z + _tn5d.z];
+    }
+    function f1Talk(P, t, tg) {
+      const L = P && P.talkF1; if (!L) return tg;
+      for (const [t0, secs] of L) { const u = t - t0; if (u >= 0 && u <= secs + TALKNOD5.outT) return talkNod5(P, u, secs, tg); }
+      return tg;
+    }
     /* A LOOK THAT MOVES FROM ONE THING TO THE NEXT (chapter 5's fmGaze): `list` [[t, target, secs], ...] (a point, a function
        of one, or 'lens'), each from its own time, carried from the last over its secs (0.6) */
     const _f1G = new THREE.Vector3();
@@ -394,9 +419,9 @@
       if (t < list[0][0]) return;
       const A = list[i], B = list[i - 1], u = B ? smo(c01((t - A[0]) / (A[2] || 0.6))) : smo(c01((t - A[0]) / (A[2] || 0.6)));
       const ga = at(A[1]); if (!ga) return;
-      if (!B) { lookNow(P, ga, k * u, reach, down); return; }
+      if (!B) { lookNow(P, f1Talk(P, t, ga), k * u, reach, down); return; }
       const gb = at(B[1]); const tg = u >= 1 || !gb ? ga : lp3(gb, ga, u);
-      lookNow(P, tg, k, reach, down);
+      lookNow(P, f1Talk(P, t, tg), k, reach, down);   // (R86: her head moving as she talks)
     }
 
     /* ---------------------------------------------------------------- A THING IN A HAND (chapter 5's handHold5): its offset
@@ -933,7 +958,7 @@
       inEye:   [[-1.55, 2.0], [-0.3, 2.55], [1.2, 2.42], [1.45, 1.9]],
       graceIn: { x: -2.05, z: -2.3, ry: Math.PI / 2 - 0.3 },             // just inside her door, a step back and aside from it (clear of its leaf), facing the room
       graceSofa: [[-2.05, -2.3], [-0.75, -1.3], [-0.5, 0.3], [0.38, 0.42]],
-      marcusIn: [[-2.3, -1.95], [-1.85, -1.5], [-1.6, -1.05]]
+      marcusIn: [[-2.3, -1.95], [-2.24, -1.3], [-2.1, -0.62]]   // (R91: to his chair's new place, along the wall away from the door)
     };
     FILMS1.open = {
       begin(api, s) {
@@ -1200,6 +1225,7 @@
     const gsofaUp1 = (t) => GSOFA_WIN[0] + GSOFA_WIN[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / GSOFA_WIN[2]));
     function openGrace1(t, T) {
       const P = cast.grace; if (!P) return;
+      P.talkF1 = [[T.gr1, SECS.gr51o1]];   // (R86: her line at her door)
       const shown = t > T.lock + 0.2; f1Show(P, shown); if (!shown) { PROPS1.grPhone.visible = false; if (WORLD.reflect) WORLD.reflect.set('grace', { face: null }); return; }
       if (!P.ready) return;
       if (t < T.inn) {
@@ -1345,7 +1371,7 @@
       frame(t) {
         const T = KS51, api = F1.api; F1.t = t;
         /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
-        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.chant) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });
+        f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.lift) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });   // (R88: M2 goes as the bowl is lifted)
         WORLD.cloth(1); WORLD.candleLit('candle1', true);
         keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn
@@ -1381,7 +1407,7 @@
          picture); the packet is seen on the plate after the cut; the wax falls into the bowl from above the picture, where
          his hand was never drawn) */
       f1Lean(P, 0, -0.55 * turnK);
-      f1Gaze(P, t, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], keepGraceH1(t, T))], [T.place - 0.4, [ON_CLOTH.plate.x, CLOTH_Y, ON_CLOTH.plate.z], 0.6], [T.turn, 'lens', 0.8], [T.wax - 1.0, [ON_CLOTH.bowl.x + 0.3, 0.72, ON_CLOTH.bowl.z + 0.35], 0.8]], 0.85, 0.75, 0.03);
+      f1Gaze(P, t, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], keepGraceH1(t, T))], [T.place - 0.4, [ON_CLOTH.plate.x, CLOTH_Y, ON_CLOTH.plate.z], 0.6], [T.turn, 'lens', 0.8], [T.down - 0.6, [ON_CLOTH.bowl.x + 0.3, 0.72, ON_CLOTH.bowl.z + 0.35], 0.8]], 0.85, 0.75, 0.03);
     }
     /* SHE STANDS TO GIVE IT (photographed 27 Nov: seated on her sofa and he on his cushion, they sit 2.2 m apart across the
        table, and two seated arms with all the lean a body has reach 1.6 m: her hand and his palm never met, 0.4 m and more
@@ -1413,6 +1439,7 @@
     const keepGraceStep1 = () => 0;
     const keepGraceH1 = (t, T) => lp(GRACE_HEAD_SEATED, KEEPG1.head, keepGraceUp1(t, T));
     function keepGrace1(t, T) {
+      if (cast.grace) cast.grace.talkF1 = null;   // (R86: she says nothing in this film)
       const P = cast.grace; if (!P || !P.ready) return;
       f1LeanBack(P);
       const st = STATION.room.grace;
@@ -1491,9 +1518,10 @@
       const lifted = t >= T.lift;
       const wb = things.holyBowl; if (wb) wb.visible = !lifted;
       /* (lifted into the picture's foot as he watches his teacher, raised as his look goes down into it, 26.4 to 33.4 s) */
-      const up = smo(c01((t - T.lift - 0.4) / (T.wax - 2.0 - T.lift)));
+      /* (R88: raised as his look goes down into it, by T.down: no drops of wax, the seesaw next) */
+      const up = smo(c01((t - T.lift - 0.4) / Math.max(0.5, T.down - T.lift - 0.4)));
       f1HandsHold(api, "bowl", lifted ? smo(c01((t - T.lift) / 1.2)) : 0, BOWLDROP1 * (1 - up));
-      f1Water(t, T.wax, lifted ? 1 : 0);
+      f1Water(t, null, lifted ? 1 : 0);
     }
     /* WHAT HIS HANDS HOLD in a film (his left hand under it, drawn in the hands' pass: kit.hold; the engine's own pose for
        it at k: `bowl`, episode 4 chapter 4's holy water, the left palm under it; `bottle`, episode 3 chapter 5's, both hands
@@ -1617,9 +1645,9 @@
         /* (the bowl rises in his hands over the picture's lower half, drawn over the world: photographed 27 Nov, its rim crossed
            his teacher's mouth. The look goes a little lower, so his face stands above the rim as he watches it lifted) */
         { t: T.lift + 0.4, name: 'pho', eye, at: () => { const f = phoFace(); return [f[0] + 0.15, f[1] - 0.42, f[2] - 0.05]; }, fp: 52, fd: 44 },
-        /* INSERT, his eyes looking down into the bowl in his hands: the candle tilted over it, three drops of wax */
-        { t: T.wax - 1.6, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
-        { t: T.end - 1.6, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
+        /* his eyes looking down into the bowl in his hands (R88: no drops of wax now: the seesaw's brief comes up on it) */
+        { t: T.down, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
+        { t: T.end - 1.2, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.98, fp: 36, fd: 30 },
         /* (the lens opens to the event's own as its brief comes up: the breaking begins on this view) */
         { t: T.end - 0.05, name: "bowl", eye, yaw: STATION.room.at.ry, pitch: -0.95, fp: 50, fd: 44 }
       ];
@@ -1636,7 +1664,8 @@
     /* THE SLOW (the plan's 4.4: once in play's story, on the film's own clock): the story's clock runs at 0.35 of the film's
        from SL0, eased into and out of it over a third of a second each way, so no speed steps; every picture of the snap reads
        the story's clock; the sounds are on the film's (they are what is heard as it happens) */
-    const CORD_SLOW1 = { a: 8.0, b: 12.0, k: 0.35, ramp: 0.3 };
+    /* (R92: from the snap's 2.4 s, 6.2 s sooner as every moment of the film is: z_tail.js CD51) */
+    const CORD_SLOW1 = { a: 1.8, b: 5.8, k: 0.35, ramp: 0.3 };
     function cordTau1(t) {
       const { a, b, k, ramp } = CORD_SLOW1;
       /* the story's clock is the integral of a speed that eases from 1 to k over [a, a + ramp] and back over [b - ramp, b] */
@@ -1661,7 +1690,7 @@
         WORLD.cloth(1); WORLD.candleLit('candle1', true);
         /* Spirit Vision: the film opens it as the strand snaps, for three seconds of the film's (its 8 to 11), then home */
         f1Vision(t, T.snap - 0.05, 0.45, T.snap + 2.6, 1.4);
-        cordPho1(t, T); cordGrace1(t, T, t); cordMarcus1(t, T); cordPacket1(t, T, t); cordWisp1(t, tau, T);
+        cordPho1(t, T); cordGrace1(t, T, t); cordMarcus1(t, T); cordPacket1(t, T, t); cordSmoke1(t, tau, T);   // (R94: the smoke, not the wisp)
         /* (R64: her reflection, standing and turned to the stairs while the pull held her, is her own again as the strand
            snaps: seated, as she is) */
         f1ReflUp(t < T.snap);
@@ -1669,10 +1698,12 @@
         /* (at the picture's foot below the packet and the people across the table, BOWLDROP1; his hands hidden in the two
            inserts that are not his eyes, from behind her shoulder and from above the plate) */
         const notHim = t >= T.phone && t < T.phone + 2.45;   // (the insert over her shoulder is not his eyes: the bowl he holds is not in it)
-        if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb, T.snap + 0.55);
+        /* (R94: no ring spreads across the water: no wisp touches it now. R89: the bowl goes down out of his view onto the
+           cloth (no hand of his teacher's takes it), and the jar, filled, floats up into his view from T.give, no hand drawn) */
+        if (t < T.pour + 0.9) { const kb = t < T.pour + 0.2 ? 1 : 1 - smo(c01((t - T.pour - 0.2) / 0.7)); f1HandsHold(api, "bowl", kb, BOWLDROP1); f1Water(t, null, kb);
           if (notHim && PROPS1.handBowl) PROPS1.handBowl.visible = false; }
-        else if (t < T.take) f1HandsHold(api, null, 0);
-        else f1HandsHold(api, 'bottle', smo(c01((t - T.take) / 0.7)));
+        else if (t < T.give) f1HandsHold(api, null, 0);
+        else f1HandsHold(api, 'bottle', smo(c01((t - T.give) / 1.2)));
         cordBottle1(t, T, api);
         f1Track(t, cordKeys1(T));
         /* (the breath of a held shot as he holds the bowl: a slight sway, a smooth function of the clock) */
@@ -1685,6 +1716,7 @@
         f1HandsHold(F1.api, null, 0); glintMat1.opacity = 0; ringMat1.opacity = 0; if (things.holyBowl) things.holyBowl.visible = true; F1.api = null;
         PROPS1.clothBottle.visible = false; if (PROPS1.pourBowl) PROPS1.pourBowl.visible = false; if (PROPS1.spool) PROPS1.spool.visible = false; if (things.bottle) things.bottle.visible = false;
         if (PROPS1.wrapped) PROPS1.wrapped.visible = false; if (things.keepsake) things.keepsake.visible = true; f1LeanBack(cast.pho);
+        scorchBack1(); cordSmokeOff1();   // (R94: the packet's own colours back, the smoke away)
         { const ph = herPhone1(); if (ph && F1.phoneRy != null) { ph.rotation.set(0, F1.phoneRy, 0); ph.position.y = F1.phoneY; } F1.phoneRy = null; phoneLit1.m.opacity = 0; phoneLit1.q.visible = false; }
         }
     };
@@ -1702,13 +1734,14 @@
       const untie = 0, bind = f1Env(tau, T.wrap - 0.6, T.pour - 0.4, 0.6, 0.6), work = Math.min(1, untie + bind);
       /* (his shoulders turned to his student, a third of a right angle, to take the bowl from him and to hold the bottle out to
          him, square to the cloth for the pour and the cork between: his look to him goes the rest) */
-      const toHim = Math.max(f1Env(tau, T.pour - 0.9, T.pour + 1.0, 0.6, 0.6), f1Env(tau, T.give - 0.5, T.end + 9, 0.9, 0.5));
+      /* (R89: turned to him from the moment the bowl goes down, and held there while the jar floats up to him) */
+      const toHim = f1Env(tau, T.pour - 0.5, T.end + 9, 0.9, 0.5);
       /* (bent over the packet as he works it: measured 27 Nov, seated and leaning half a radian his hands reach about 0.6 m
          out from his cushion, and the plate stands 1.0 m from it (ON_CLOTH.plate: a layout call put to WORLD, the report); at
          0.65 rad his hands reach the place it is asked to move to) */
       /* (and his shoulders turned a little to his left, to it: 27 Nov, photographed, at 0.65 rad square to the cloth his right
          hand fell short of the packet and hung by the incense) */
-      f1Lean(P, 0.68 * work + 0.22 * f1Env(tau, T.pour - 0.3, T.take + 0.8, 0.6, 0.7), -0.5 * toHim + 0.3 * work);   // (at 0.75 his chest met the incense sticks' tips: clipscan)
+      f1Lean(P, 0.68 * work, -0.5 * toHim + 0.3 * work);   // (at 0.75 his chest met the incense sticks' tips: clipscan. R89: no lean into a pour)
       /* (each palm placed so its fingertips, about 9.5 cm on along the fingers, come to the packet's top at its near corners:
          27 Nov, with the plate moved within his reach, palms 7 and 17 cm from the packet put his left fingertips 1.7 cm down
          into the plate and his right ones on the cloth 13 cm from the knot) */
@@ -1717,33 +1750,16 @@
       if (work > 0.001) { const w = 0.012 * Math.sin(tau * 7.3);
         handTo(P, 'L', [pk[0] + 0.0 + w, pk[1] + 0.108, pk[2] + 0.08], [-0.2, -0.7, -0.6], [0.1, -0.65, 0.75], work, { out: 0.22, down: 0.25 });
         handTo(P, 'R', [pk[0] + 0.076 - w, pk[1] + 0.109, pk[2] + 0.056], [-0.5, -0.7, -0.4], [0.25, -0.6, 0.75], work, { out: 0.22, down: 0.25 }); }
-      /* THE POUR (27 Nov: the first build set the bowl back on the cloth untouched and laid his hand on the bottle while the
-         pour was heard): his right hand takes the bowl from his student, carries it by its rim over the bottle standing on
-         the cloth before him, tilts it and pours, and sets it down at its place; his left hand steadies the bottle the while;
-         then his right hand corks it (POUR1, cordBowl1 carries the bowl where the hand is) */
-      const pr = pourAt1(tau, T);
-      /* (his hand on the bowl's near rim: the fingers over it and down inside, the palm to the bowl, turned to the bottle.
-         27 Nov, photographed: palm up, his hand lay flat over the water) */
-      if (pr.k > 0.001) { const dx = CB1.x - pr.hand[0], dz = CB1.z - pr.hand[2], L = Math.max(1e-3, Math.hypot(dx, dz)), ux = dx / L, uz = dz / L;
-        handTo(P, 'R', pr.hand, [0.3 * ux, -0.95, 0.3 * uz], [ux, 0.1, uz], pr.k, { out: 0.24, down: 0.25 }); }
-      const steady = f1Env(tau, T.pour + 0.85, T.pour + 3.55, 0.4, 0.3);
-      /* (his palm against the bottle's side, his fingers round its front: 27 Nov, clipscan, 3.5 cm off its middle his fingers
-         went through it, 287 crossings) */
-      /* (his left hand steadies the bottle where it reaches it: a bottle before his right knee is out of its reach) */
-      if (steady > 0.001 && CB1.x < 0.5) handTo(P, 'L', [CB1.x - 0.05, CLOTH_Y + 0.07, CB1.z + 0.02], [0.2, -0.3, -0.9], [1, 0.1, 0.1], steady, { out: 0.22, down: 0.28 });
-      const cork = f1Env(tau, T.pour + 3.0, T.pour + 3.6, 0.25, 0.2);
-      if (cork > 0.001) handTo(P, 'R', [CB1.x + 0.005, CLOTH_Y + 0.17, CB1.z + 0.01], [-0.1, -0.9, -0.3], [0.2, 0.2, 0.95], cork, { out: 0.24, down: 0.25 });
-      const give = f1Env(tau, T.give, T.take + 0.7, 0.9, 0.6);
-      /* (the bottle held out to him on his palm, his fingers along his forearm's line toward him: measured 27 Nov, the fingers
-         turned to his side bent his wrist back 105 degrees, past a real wrist's 70) */
-      /* (held out at GIVE1, on the line from his eyes to his teacher's face and below it, so one picture holds the face and
-         the bottle and his hands rise to it there: 27 Nov, held out to 1.04, 0.74, 1.62 it stood 34 degrees off his look, out
-         of a phone's picture) */
-      if (give > 0.001) { const g = smo(c01((tau - T.give) / 0.9)); handTo(P, 'R', [lp(CB1.x, GIVE1[0], g), lp(CLOTH_Y + 0.12, GIVE1[1], g), lp(CB1.z, GIVE1[2], g)], [0.75, -0.2, -0.1], [0, 1, 0.2], give, { out: 0.25, down: 0.25 }); }
-      f1Gaze(P, tau, [[0, pk], [T.snap + 1.0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 1.0], [T.wrap - 0.4, pk, 0.7], [T.c2 + 0.2, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 0.7], [T.c3, () => f1Head(cast.marcus, [KEEP1.mkStand.x, 1.6, KEEP1.mkStand.z], 1.6), 0.8], [T.pour - 0.4, 'lens', 0.8], [T.pour + 1.0, [CB1.x, CLOTH_Y + 0.05, CB1.z], 0.6], [T.give, 'lens', 0.8]], 0.85, 0.75, 0.03);
+      /* (R89, 2 Dec 2026: "The part after pho says it is finished, his arms is contorted trying to pour the water or something,
+         remove the animation. The filled jar can just float up in the user's view while pho looks at the player." THE POUR,
+         the steadying hand, the cork and the bottle held out on his palm, all laid on his arms by code, are gone: his hands
+         rest; the bowl goes down out of his student's view and the filled jar floats up into it (the frame above), while
+         he looks at him) */
+      f1Gaze(P, tau, [[0, pk], [T.snap + 1.0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 1.0], [T.wrap - 0.4, pk, 0.7], [T.c2 + 0.2, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED), 0.7], [T.c3, () => f1Head(cast.marcus, [KEEP1.mkStand.x, 1.6, KEEP1.mkStand.z], 1.6), 0.8], [T.pour - 0.4, 'lens', 0.8]], 0.85, 0.75, 0.03);   // (R89: on him from the bowl going down, through the jar floating up)
     }
     function cordGrace1(tau, T, t) {
       const P = cast.grace; if (!P || !P.ready) return;
+      P.talkF1 = [[T.gr2, SECS.gr51c2], [T.g1, SECS.gr51c1]];   // (R86: her two lines in it, on the film's clock its sounds are on)
       const st = STATION.room.grace; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* her long breath out, then quiet crying, her hands over her face (her written take's EARLY window only: its later fold
          to her knees is far more than the plan's "cries quietly": people/RECORD.md 4); her phone; her small thank you */
@@ -1771,9 +1787,18 @@
       else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, MK_REST1, [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.55]]); }
       f1Gaze(P, tau, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED)], [T.c3 - 0.2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.8]], 0.8, 0.75, 0.04);
     }
+    /* (R94: the packet's cloth darkened as if scorched as it smokes, by the story's clock; every colour kept and given back) */
+    const SCORCH1 = new Map(), SCORCHTO1 = new THREE.Color(0x2a1d14);
+    function scorch1(g, k) {
+      g.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) { if (!mt || !mt.color) continue;
+        if (!SCORCH1.has(mt)) SCORCH1.set(mt, mt.color.clone());
+        mt.color.copy(SCORCH1.get(mt)).lerp(SCORCHTO1, k); } });
+    }
+    function scorchBack1() { for (const [mt, c] of SCORCH1) mt.color.copy(c); }
     function cordPacket1(tau, T, t) {
       const g = things.keepsake; if (!g) return;
       f1Drop(g, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6);
+      scorch1(g, 0.6 * smo(c01((tau - T.snap - 0.1) / 1.8)));
       const w = PROPS1.wrapped, white = !!(w && w.userData.model) && t >= T.c3 - WRAP1.cut;
       if (w) { if (white) f1Drop(w, ON_CLOTH.plate.x, CLOTH_Y + 0.018, ON_CLOTH.plate.z, 0.6); w.visible = white; }
       g.visible = !white;
@@ -1854,6 +1879,59 @@
       /* (the faint ring round his wrist is not drawn: R17, no wrist of his is: wristRing1 is kept, never shown) */
       wristMat1.opacity = 0;
     }
+    /* R94 THE PACKET NEUTRALIZED (Chad, 2 Dec 2026: "Instead of showing the red cord from the object going to the holy water
+       bowl, why not show the object sizzling up with smoke rising up from it, to illustrate it being neutralized, with
+       screaming sounds coming from the object"). The wisp above is no longer called (wispG1 kept hidden). As the strand snaps
+       the packet on the plate SIZZLES: bright flecks spit off its top for a second and a half, and pale smoke rises from it
+       in soft puffs, thick at first and thinning, curling as it climbs and spreading as it thins, over four and a half
+       seconds of the story's clock (the slow carries it); its cloth darkens as if scorched (cordPacket1); the sizzle and a
+       thin scream come out of it (z_tail.js). Each puff and fleck is a pure function of the story's clock (a hash of its
+       number, no stream: a seek lands on the same smoke), drawn with the world as soft unlit cards, normal-blended (grey
+       smoke over the white cloth, never summed to white: v8.8), no light added (v9.4) */
+    const SMOKE1 = { n: 24, every: 0.12, life: 2.4, rise: 0.42, r0: 0.03, r1: 0.17, alpha: 0.5, flecks: 16, fleckFor: 1.5, fleckLife: 0.18 };
+    const smokeH1 = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const smokeMat1 = [], smokeSp1 = [], fleckSp1 = [];
+    for (let i = 0; i < SMOKE1.n; i++) {
+      const m = new THREE.SpriteMaterial({ map: softDot(), color: 0x9d968c, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      mats.push(m); smokeMat1.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 3; world.add(sp); smokeSp1.push(sp);
+    }
+    for (let i = 0; i < SMOKE1.flecks; i++) {
+      const m = new THREE.SpriteMaterial({ map: softDot(), color: 0xfff2d8, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 4; world.add(sp); fleckSp1.push(sp);
+    }
+    const _smk = new THREE.Vector3();
+    function cordSmokeOff1() { for (const sp of smokeSp1) sp.visible = false; for (const sp of fleckSp1) sp.visible = false; }
+    function cordSmoke1(t, tau, T) {
+      wispG1.visible = false; wristMat1.opacity = 0;
+      const g = things.keepsake, w = PROPS1.wrapped;
+      const src = g && g.visible ? g : (w && w.visible ? w : g);
+      if (!src) { cordSmokeOff1(); return; }
+      src.updateWorldMatrix(true, false); src.getWorldPosition(_smk);
+      const top = _smk.y + 0.034, u0 = tau - (T.snap + 0.05);
+      /* the smoke: puff i leaves the packet at u0 = i * every, lives `life` s, rising and spreading, its own drift and curl */
+      for (let i = 0; i < SMOKE1.n; i++) {
+        const sp = smokeSp1[i], age = u0 - i * SMOKE1.every;
+        if (age < 0 || age > SMOKE1.life) { sp.visible = false; continue; }
+        const u = age / SMOKE1.life, ax = smokeH1(i, 1) - 0.5, az = smokeH1(i, 2) - 0.5, ph = smokeH1(i, 3) * 6.283;
+        const y = top + SMOKE1.rise * Math.pow(u, 0.75);
+        const curl = 0.035 * u * Math.sin(ph + age * 3.1);
+        sp.position.set(_smk.x + ax * 0.04 + (ax * 0.12 + curl) * u, y, _smk.z + az * 0.03 + (az * 0.1 - curl * 0.6) * u);
+        sp.scale.setScalar(SMOKE1.r0 + (SMOKE1.r1 - SMOKE1.r0) * Math.pow(u, 0.7) * (0.8 + 0.4 * smokeH1(i, 4)));
+        /* (thick at first, thinning: the first puffs the densest, each fading in quickly and out slowly) */
+        const strength = 1 - 0.65 * i / SMOKE1.n;
+        smokeMat1[i].opacity = SMOKE1.alpha * strength * Math.min(1, age / 0.12) * Math.pow(1 - u, 1.4);
+        sp.visible = smokeMat1[i].opacity > 0.004;
+      }
+      /* the sizzle: flecks spitting off the packet's top, each a brief bright point thrown up and out */
+      for (let i = 0; i < SMOKE1.flecks; i++) {
+        const sp = fleckSp1[i], at = smokeH1(i, 7) * SMOKE1.fleckFor, age = u0 - at;
+        if (age < 0 || age > SMOKE1.fleckLife) { sp.visible = false; continue; }
+        const u = age / SMOKE1.fleckLife, ang = smokeH1(i, 8) * 6.283, out = 0.02 + 0.05 * smokeH1(i, 9);
+        sp.position.set(_smk.x + Math.cos(ang) * out * u, top + 0.06 * u - 0.05 * u * u, _smk.z + Math.sin(ang) * out * u);
+        sp.scale.setScalar(0.006 + 0.004 * smokeH1(i, 10));
+        sp.material.opacity = 0.95 * (1 - u); sp.visible = true;
+      }
+    }
     /* THE BOTTLE (on the cloth by his teacher's right knee): filled and corked there, held out to him, taken into his hands;
        THE BOWL back on the cloth once his teacher has it; THE SPOOL of white thread out for the binding, the packet's cloth
        wrapped white as the hands work (a white wrap over the red: the knot's red is covered) */
@@ -1905,7 +1983,9 @@
       const bb = new THREE.Box3().setFromObject(m); BOWL1.R = Math.max(0.04, (bb.max.x - bb.min.x + bb.max.z - bb.min.z) / 4); BOWL1.H = Math.max(0.02, bb.max.y - bb.min.y); });
     function cordBowl1(t, T) {
       const W = things.holyBowl, g = PROPS1.pourBowl, pr = pourAt1(t, T), P = cast.pho;
-      const set = t >= T.pour + 3.0, held = t >= T.pour + 0.9 && !set;
+      /* (R89: nobody pours from it: the cloth's own bowl is back at its place as his goes down out of his view, and the copy
+         that his teacher's hand carried is never shown) */
+      const set = t >= T.pour + 0.9, held = false;
       /* (the bowl at the one size every bowl is drawn at, PLAY's S.plan.BOWL_S (0.62 of the file, 0.198 m across: PLAY.md 2),
          from his hands to his teacher's, eased onto the cloth's bowl's own place and turn, and the cloth's own shown again
          there. 27 Nov, photographed: drawn at the file's size it was 0.45 m across in one of his hands) */
@@ -1929,7 +2009,8 @@
     function cordBottle1(t, T, api) {
       const b = PROPS1.clothBottle;
       cordBowl1(t, T);
-      if (b) { const on = t >= T.pour + 0.9 && t < T.take + 0.2;
+      /* (R89: filled and corked on the cloth from the bowl's setting down, until it floats up to him at T.give) */
+      if (b) { const on = t >= T.pour + 0.9 && t < T.give;
         if (on) { if (t < T.give) { f1Drop(b, CB1.x, CLOTH_Y, CB1.z, 0); }
           else { const P = cast.pho; if (P && P.ready) { P.group.updateWorldMatrix(true, true); const pm = f1PalmOn(P, 'Right', _f1A, 0.012); if (pm) f1Drop(b, pm.x, pm.y, pm.z, 0); } } }   // (stood on his palm held out: his seated body has no finger bones, and at f1Palm it stood 5 cm under his wrist)
         b.visible = on; }
