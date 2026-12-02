@@ -2168,6 +2168,132 @@
       ];
     }
 
+    /* ================================================================ THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower
+       scene to actually look like he is taking a shower"). In place of the bathroom's door seen from the bedroom, his eyes
+       under the water, HM51.bed to HM51.sit: looking up into the rain head, the water coming down at him and running over
+       his eyes (drops sliding on the lens); his head bowing under it, the water falling past his face onto the tiles,
+       sheeting down the back wall into the drain, splashing; the steam rising and the glass misting; the water off
+       (HM51.showerOff) and its last drops. All of it a pure function of the film's clock (v6.4): each stream a thin streak
+       fallen from its nozzle on its own phase, never one emitted after the water is off; each splash a droplet thrown up
+       where the water lands; each wisp of steam rising and spreading. No hand of his drawn (R17): the mixer is turned off
+       out of the shot, heard. Drawn only in this film's shower (showerOff1 hides it all) */
+    const SHW1 = { n: 320, v: [3.4, 5.0], len: [0.08, 0.19], wid: [0.0026, 0.0052], spread: 0.09, splash: 110, splashLife: 0.26, steam: 20,
+                   colour: 0xd6e6f2, alpha: 0.5, drops: 0.6 };
+    const shwH1 = (i, k) => { const x = Math.sin(i * 91.7 + k * 47.3 + 3.1) * 43758.5453; return x - Math.floor(x); };
+    const showerG1 = new THREE.Group(); showerG1.name = 'the shower (film)'; showerG1.visible = false; world.add(showerG1);
+    /* a streak: a thin bright core, soft at both ends (a falling drop, blurred by its own speed) */
+    const streakTex1 = (() => { const c = document.createElement('canvas'); c.width = 16; c.height = 64; const x = c.getContext('2d'), im = x.createImageData(16, 64);
+      for (let py = 0; py < 64; py++) for (let px = 0; px < 16; px++) { const u = (px - 7.5) / 7.5, v = py / 63, k = (py * 16 + px) * 4;
+        const a = Math.exp(-u * u * 5) * smo(c01(v / 0.25)) * smo(c01((1 - v) / 0.3));
+        im.data[k] = 255; im.data[k + 1] = 255; im.data[k + 2] = 255; im.data[k + 3] = Math.round(255 * a); }
+      x.putImageData(im, 0, 0); return tex(done(THREE, c, false)); })();
+    const dropTex1 = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 15);
+      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return tex(done(THREE, c, false)); })();
+    const streakMat1 = new THREE.MeshBasicMaterial({ map: streakTex1, color: SHW1.colour, transparent: true, opacity: SHW1.alpha, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    const splashMat1 = new THREE.MeshBasicMaterial({ map: dropTex1, color: SHW1.colour, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    mats.push(streakMat1, splashMat1);
+    const quad1 = new THREE.PlaneGeometry(1, 1); owned.push(quad1);
+    const streakIM1 = new THREE.InstancedMesh(quad1, streakMat1, SHW1.n); streakIM1.frustumCulled = false; streakIM1.renderOrder = 5; showerG1.add(streakIM1); owned.push(streakIM1);
+    const splashIM1 = new THREE.InstancedMesh(quad1, splashMat1, SHW1.splash); splashIM1.frustumCulled = false; splashIM1.renderOrder = 5; showerG1.add(splashIM1); owned.push(splashIM1);
+    /* the water down the back wall (rivulets running), on the floor (rings drawn toward the drain), and the mist on the glass */
+    const sheetTex1 = (rings) => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'), r = rng(rings ? 51091 : 51090);
+      x.clearRect(0, 0, 128, 256);
+      if (rings) { for (let i = 0; i < 70; i++) { const cx = r() * 128, cy = r() * 256, rr = 3 + r() * 12; x.strokeStyle = `rgba(255,255,255,${0.12 + r() * 0.25})`; x.lineWidth = 1 + r();
+          for (const oy of [-256, 0, 256]) { x.beginPath(); x.ellipse(cx, cy + oy, rr * 1.6, rr, 0, 0, Math.PI * 2); x.stroke(); } } }
+      else { for (let i = 0; i < 46; i++) { const cx = r() * 128, w = 1 + r() * 3, a = 0.12 + r() * 0.3; x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w;
+          x.beginPath(); for (let y = -8; y <= 264; y += 8) x.lineTo(cx + Math.sin(y / 23 + i) * 2.5, y); x.stroke(); } }
+      const t = tex(done(THREE, c, true)); return t; };
+    const wallSheetT1 = sheetTex1(false), floorSheetT1 = sheetTex1(true);
+    const wallSheetM1 = new THREE.MeshBasicMaterial({ map: wallSheetT1, color: 0xcfdfe8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const floorSheetM1 = new THREE.MeshBasicMaterial({ map: floorSheetT1, color: 0xcfdfe8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const fogTex1 = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'), r = rng(51092);
+      for (let i = 0; i < 900; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); const cx = r() * 128, cy = r() * 256, rr = 4 + r() * 16;
+        x.fillStyle = `rgba(236,242,246,${0.04 + r() * 0.06})`; x.beginPath(); x.arc(cx, cy, rr, 0, Math.PI * 2); x.fill(); }
+      x.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 9; i++) { const cx = 8 + r() * 112, y0 = r() * 140; x.strokeStyle = 'rgba(0,0,0,0.85)'; x.lineWidth = 2 + r() * 2; x.beginPath(); x.moveTo(cx, y0); x.lineTo(cx + (r() - 0.5) * 4, 256); x.stroke(); }
+      return tex(done(THREE, c, false)); })();
+    const fogM1 = new THREE.MeshBasicMaterial({ map: fogTex1, color: 0xe8eef2, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false });
+    mats.push(wallSheetM1, floorSheetM1, fogM1);
+    { const w = SHOWER.x1 - SHOWER.x0 - 0.08, q = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.95), wallSheetM1); q.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.98, SHOWER.z0 + 0.004); q.renderOrder = 4; showerG1.add(q); owned.push(q.geometry);
+      wallSheetT1.repeat.set(w / 0.6, 1.95 / 1.2); }
+    { const w = SHOWER.x1 - SHOWER.x0 - 0.04, d = SHOWER.z1 - SHOWER.z0 - 0.02, q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), floorSheetM1); q.rotation.x = -Math.PI / 2; q.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.007, (SHOWER.z0 + SHOWER.z1) / 2); q.renderOrder = 4; showerG1.add(q); owned.push(q.geometry);
+      floorSheetT1.repeat.set(w / 0.5, d / 1.0); }
+    { const q = new THREE.Mesh(new THREE.PlaneGeometry(SHOWER.z1 - SHOWER.z0, 1.85), fogM1); q.rotation.y = Math.PI / 2; q.position.set(SHOWER.x1 - 0.008, 1.05, (SHOWER.z0 + SHOWER.z1) / 2); q.renderOrder = 4; showerG1.add(q); owned.push(q.geometry); }
+    /* the steam: soft wisps (the smoke's own picture, white), rising slowly in the stall and spreading under the ceiling */
+    const steamMat1 = [], steamSp1 = [];
+    for (let i = 0; i < SHW1.steam; i++) { const m = new THREE.SpriteMaterial({ map: smokeTex1, color: 0xe4eaee, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      mats.push(m); steamMat1.push(m); const sp = new THREE.Sprite(m); sp.renderOrder = 6; showerG1.add(sp); steamSp1.push(sp); }
+    /* the drops on his eyes (the lens): a sheet of them laid in front of the lens, sliding down, while he looks up into it */
+    const lensTex1 = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'), r = rng(51093);
+      x.clearRect(0, 0, 256, 512);
+      for (let i = 0; i < 70; i++) { const cx = r() * 256, cy = r() * 512, rr = 3 + r() * r() * 14;
+        for (const oy of [-512, 0, 512]) { const y = cy + oy, g = x.createRadialGradient(cx - rr * 0.3, y - rr * 0.35, rr * 0.1, cx, y, rr);
+          g.addColorStop(0, 'rgba(255,255,255,0.85)'); g.addColorStop(0.35, 'rgba(220,232,240,0.18)'); g.addColorStop(0.85, 'rgba(30,40,48,0.28)'); g.addColorStop(1, 'rgba(30,40,48,0)');
+          x.fillStyle = g; x.beginPath(); x.arc(cx, y, rr, 0, Math.PI * 2); x.fill();
+          if (rr > 7) { x.strokeStyle = 'rgba(210,225,235,0.18)'; x.lineWidth = rr * 0.5; x.beginPath(); x.moveTo(cx, y - rr); x.lineTo(cx + (r() - 0.5) * 3, y - rr - 20 - r() * 60); x.stroke(); } } }
+      const t = tex(done(THREE, c, true)); return t; })();
+    const lensM1 = new THREE.MeshBasicMaterial({ map: lensTex1, transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false });
+    mats.push(lensM1);
+    const lensQ1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), lensM1); lensQ1.renderOrder = 58; lensQ1.frustumCulled = false; owned.push(lensQ1.geometry);
+    function lensOff1() { if (lensQ1.parent) lensQ1.parent.remove(lensQ1); lensM1.opacity = 0; }
+    function showerOff1() { showerG1.visible = false; lensOff1(); }
+    const _sw = new THREE.Vector3(), _sc = new THREE.Vector3(), _sf = new THREE.Vector3(), _sx = new THREE.Vector3(), _sy = new THREE.Vector3(), _sz = new THREE.Vector3(), _sm = new THREE.Matrix4();
+    function homeShower1(t, T) {
+      if (t < T.bed - 0.05 || t > T.sit) { showerOff1(); return; }
+      showerG1.visible = true;
+      const [hx, hy, hz] = SHOWER.head, R = SHOWER.r * 0.9, L = hy - 0.01;
+      camera.getWorldPosition(_sc);
+      /* the streams: drop i leaves its nozzle at te = t - s / v, s its fall; none leaves after the water is off */
+      for (let i = 0; i < SHW1.n; i++) {
+        const a = shwH1(i, 1) * 6.2832, rr = R * Math.sqrt(shwH1(i, 2)), v = lp(SHW1.v[0], SHW1.v[1], shwH1(i, 3));
+        const s = (((t - T.bed) * v + shwH1(i, 4) * L) % L + L) % L, te = t - s / v;
+        if (te > T.showerOff || te < T.bed - 3) { _sm.makeScale(0, 0, 0); streakIM1.setMatrixAt(i, _sm); continue; }
+        const k = s / L, ox = Math.cos(a) * (rr + SHW1.spread * k * (0.5 + rr / R)), oz = Math.sin(a) * (rr + SHW1.spread * k * (0.5 + rr / R));
+        _sw.set(hx + ox, hy - 0.01 - s, hz + oz);
+        _sf.set(Math.cos(a) * SHW1.spread / L, -1, Math.sin(a) * SHW1.spread / L).normalize();               // (its fall's line)
+        _sx.subVectors(_sc, _sw).cross(_sf); if (_sx.lengthSq() < 1e-8) _sx.set(1, 0, 0); _sx.normalize();
+        _sz.crossVectors(_sx, _sf);
+        const len = lp(SHW1.len[0], SHW1.len[1], shwH1(i, 5)) * (0.6 + 0.4 * v / SHW1.v[1]), wid = lp(SHW1.wid[0], SHW1.wid[1], shwH1(i, 6));
+        _sm.makeBasis(_sx.multiplyScalar(wid), _sy.copy(_sf).multiplyScalar(-len), _sz).setPosition(_sw);
+        streakIM1.setMatrixAt(i, _sm);
+      }
+      streakIM1.instanceMatrix.needsUpdate = true;
+      /* the splashes where it lands: droplet j thrown up from the floor, its own cycle; none once the last water has landed */
+      for (let j = 0; j < SHW1.splash; j++) {
+        const P = 0.16 + 0.22 * shwH1(j, 11), u = (((t - T.bed) + shwH1(j, 12) * P) % P + P) % P, c0 = t - u;
+        const a = shwH1(j, 13) * 6.2832, rr = (R + 0.06) * Math.sqrt(shwH1(j, 14));
+        if (u > SHW1.splashLife || c0 > T.showerOff + 0.45) { _sm.makeScale(0, 0, 0); splashIM1.setMatrixAt(j, _sm); continue; }
+        const vy = 0.5 + 0.9 * shwH1(j, 15), vx = (shwH1(j, 16) - 0.5) * 0.7, vz = (shwH1(j, 17) - 0.5) * 0.7, sz = 0.005 + 0.008 * shwH1(j, 18);
+        _sw.set(hx + Math.cos(a) * rr + vx * u, 0.01 + vy * u - 4.9 * u * u, hz + Math.sin(a) * rr + vz * u);
+        if (_sw.y < 0.004) { _sm.makeScale(0, 0, 0); splashIM1.setMatrixAt(j, _sm); continue; }
+        _sm.lookAt(_sc, _sw, camera.up).scale(_sz.set(sz, sz, 1)).setPosition(_sw);
+        splashIM1.setMatrixAt(j, _sm);
+      }
+      splashIM1.instanceMatrix.needsUpdate = true;
+      /* the water down the wall and over the floor, running while it is on and a moment after; the glass misting over */
+      const on = 1 - smo(c01((t - T.showerOff) / 1.2));
+      wallSheetM1.opacity = 0.3 * on; floorSheetM1.opacity = 0.32 * on;
+      wallSheetT1.offset.y = (t * 0.85) % 1; floorSheetT1.offset.y = (-t * 0.35) % 1;
+      fogM1.opacity = 0.42 + 0.33 * smo(c01((t - T.bed) / 5.0));
+      /* the steam: wisp k born every 0.4 s (some already risen as the shot begins), living 4.5 s */
+      for (let k = 0; k < SHW1.steam; k++) {
+        const P = SHW1.steam * 0.4, u = (((t - T.bed) + k * 0.4) % P + P) % P, life = 4.5, sp = steamSp1[k];
+        if (u > life) { sp.visible = false; continue; }
+        const f = u / life, bx = SHOWER.x0 + 0.1 + 0.65 * shwH1(k, 21), bz = SHOWER.z0 + 0.1 + 0.8 * shwH1(k, 22);
+        sp.position.set(bx + (shwH1(k, 23) - 0.5) * 0.3 * f, 0.9 + 0.9 * shwH1(k, 24) + 1.2 * f, bz + (shwH1(k, 25) - 0.5) * 0.3 * f);
+        sp.position.y = Math.min(2.3, sp.position.y);
+        sp.scale.setScalar(0.45 + 0.9 * f * (0.7 + 0.6 * shwH1(k, 26)));
+        steamMat1[k].rotation = shwH1(k, 27) * 6.28 + f * (shwH1(k, 28) - 0.5) * 1.2;
+        steamMat1[k].opacity = 0.16 * smo(c01(f / 0.2)) * (1 - smo(c01((f - 0.6) / 0.4)));
+        sp.visible = true;
+      }
+      /* the drops on the lens while he looks up into the water, sliding down; gone as his head bows and the water runs off */
+      const lk = SHW1.drops * (1 - smo(c01((t - T.bed - 1.7) / 0.9)));
+      if (lk < 0.004) { lensOff1(); }
+      else { if (lensQ1.parent !== camera) camera.add(lensQ1);
+        const d = 0.2, h = Math.tan(camera.fov * Math.PI / 360) * d, w = h * camera.aspect;
+        lensQ1.position.set(0, 0, -d); lensQ1.scale.set(w * 2, h * 2, 1); lensM1.opacity = lk; lensTex1.repeat.set(2 * camera.aspect, 1); lensTex1.offset.y = (t - T.bed) * 0.07; }
+    }
     /* ================================================================ HOME (the plan's 9.4; its clock HM51; 11:52 PM). The
        condominium's corridor at night, carpet and wall lights, a window at its end with the city in it; his keycard, the
        lock, the door on his dark flat and the city glowing through the glass; the bottle set on his altar beside the candle,
@@ -2194,7 +2320,7 @@
         acLed1.m.opacity = t >= T.lie ? 0.9 : 0.35; acLed1.q.visible = true;
         /* the clock's face: 11:58 at the insert, 3:00 as his eyes open */
         clockMat1.opacity = 1; clockSet1(t < T.open ? (t < T.clock - 6 ? '11:52' : '11:58') : '3:00');
-        homeHands1(t, T, api); homeKeyDish1(t, T);
+        homeHands1(t, T, api); homeKeyDish1(t, T); homeShower1(t, T);
         f1Track(t, homeKeys1(T));
         /* his walk's small bob down the corridor and across his flat */
         const walking = (t > 0.3 && t < 5.2) || (t > T.walkIn + 0.1 && t < T.altar - 0.25) || (t > T.table0 && t < T.phone - 0.1);
@@ -2206,7 +2332,7 @@
         f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
-      end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; lidsOff1(); WORLD.bathLight(0); WORLD.light('altar', null); WORLD.hisDoor(0); WORLD.bedDoor(1);
+      end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; lidsOff1(); showerOff1(); WORLD.bathLight(0); WORLD.light('altar', null); WORLD.hisDoor(0); WORLD.bedDoor(1);
         if (things.bottle) things.bottle.visible = true; if (things.hisPhone) things.hisPhone.visible = true; acLed1.m.opacity = 0.9;
         clockSet1('3:00'); homeKeyDish1(HM51.end, HM51); f1HandR(F1.api, null, null, 0); if (F1.api && F1.api.handPose) F1.api.handPose('pray', 0); F1.api = null; }
     };
@@ -2291,7 +2417,10 @@
       const LB = LIEAT1(), lieEye = [LB.x, LB.y, LB.z];
       const ceil = [LB.x - 1.2, FLAT.ceil, LB.z + 0.05];
       const clk = [HIS.clock.x, HIS.clock.y + 0.04, HIS.clock.z];
-      const bath = [(BATH.x0 + 0.7 + BATH.x0 + 1.4) / 2, 1.1, BATH.z1];
+      /* (R103: the shower's lens, under the rain head: up into it, then bowed to the back wall's foot) */
+      const [shx, shy, shz] = SHOWER.head;
+      const shA = [shx - 0.02, 1.6, shz + 0.24], shUp = [shx, shy, shz - 0.02], shA2 = [shx - 0.03, 1.59, shz + 0.25], shUp2 = [shx + 0.02, shy - 0.06, shz - 0.04];
+      const shB = [shx - 0.03, 1.5, shz + 0.27], shDn = [shx - 0.05, 0.85, SHOWER.z0 + 0.02], shB2 = [shx - 0.03, 1.49, shz + 0.26], shDn2 = [shx - 0.08, 0.72, SHOWER.z0 + 0.02];
       /* (27 Nov, measured: every walk at a walk's pace, a metre a second, and every turn of his head inside 90 degrees a
          second; the first build ran the eye 2.1 m through a 107 degree turn in 0.6 s into the room, 3.4 m from the altar to
          the table in 2 s looking at the floor, and whipped his look 225 degrees a second as he woke) */
@@ -2322,9 +2451,13 @@
         { t: T.phone, name: 'table', eye: tableEye, at: [FILMPLACE.phoneAt.x, FILMPLACE.phoneAt.y, FILMPLACE.phoneAt.z], fp: 56, fd: 48 },
         { t: T.charge + 1.4, name: 'table', eye: tableEye, at: [FILMPLACE.phoneAt.x + 0.1, FILMPLACE.phoneAt.y + 0.05, FILMPLACE.phoneAt.z], fp: 56, fd: 48 },
         { t: T.bed - 0.05, name: 'table', eye: tableEye, at: [FILMPLACE.phoneAt.x + 0.1, FILMPLACE.phoneAt.y + 0.05, FILMPLACE.phoneAt.z], fp: 56, fd: 48 },
-        /* the bedroom: the bathroom door open on its light, the shower; then the bed's edge, looking out at the city's glow */
-        { t: T.bed, name: 'bath', eye: [BED.x0 + 0.85, EYE, 0.7], at: bath, fp: 66, fd: 58, cut: true },
-        { t: T.sit - 0.05, name: 'bath', eye: [BED.x0 + 0.85, EYE, 0.68], at: [bath[0], bath[1] + 0.05, bath[2]], fp: 66, fd: 58 },
+        /* THE SHOWER (R103: "improve the shower scene to actually look like he is taking a shower"): under the water, his eyes
+           up into the rain head, the water coming down at him; his head bowing (71 degrees a second at most) to the back wall's
+           tiles and the drain, the water falling past his face; the water off; then the bed's edge, looking out at the city */
+        { t: T.bed, name: 'shower', eye: shA, at: shUp, fp: 66, fd: 58, cut: true },
+        { t: T.bed + 1.9, name: 'shower', eye: shA2, at: shUp2, fp: 66, fd: 58 },
+        { t: T.bed + 3.3, name: 'shower', eye: shB, at: shDn, fp: 64, fd: 56, flow: true },
+        { t: T.sit - 0.05, name: 'shower', eye: shB2, at: shDn2, fp: 64, fd: 56 },
         { t: T.sit, name: 'bed', eye: bedEye, at: [BED.x0 - 1.0, 1.15, 1.4], fp: 66, fd: 58, cut: true },
         { t: T.lie - 0.1, name: 'bed', eye: bedEye, at: [BED.x0 - 1.2, 1.1, 1.5], fp: 66, fd: 58 },
         /* he lies down (eased over 1.5 s): the ceiling, the air-conditioner's light, the bedroom door ajar on the living room */

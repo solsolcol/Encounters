@@ -248,7 +248,8 @@
        after the plan's; the altar to the table is a cut, and waking a slow roll of his head on the pillow: the clock, then
        the room where he will get up) */
     const T = { m5: 0.5, card: 6.2, lock: 6.6, door: 7.0, walkIn: 7.9, altar: 11.8, setb: 12.9, palms: 14.5, table0: 17.2, phone: 18.1, charge: 19.2, keys: 21.0,
-                bed: 24.0, shower: 24.0, showerOff: 28.0, sit: 28.4, lie: 31.0, clock: 34.0, close: 40.0, h1: 41.0, tick: 45.0, press: 46.0, open: 49.5 };
+                bed: 24.0, shower: 24.0, showerOff: 30.0, sit: 30.4, lie: 33.0, clock: 36.0, close: 42.0, h1: 43.0, tick: 47.0, press: 48.0, open: 51.5 };
+    /* (R103: the shower seen from under it, 6.4 s where the bathroom's door was seen for 4.4: everything after it 2 s later) */
     T.h1 = Math.max(T.h1, T.close + 0.8);
     T.cut = T.open;
     T.end = T.open + 6.9;                                       // the ceiling held, the clock read (3:00), the ceiling again, and the room: where play begins
@@ -273,7 +274,8 @@
     sfx(T.table0 + 0.1, 'u51tile', 0.2); sfx(T.table0 + 0.65, 'u51tile', 0.18);   // the last two steps to his table
     sfx(T.charge - 0.18, 'u51charger', 0.55);                                  // the charger's chirp
     sfx(T.keys - 0.05, 'u51keys', 0.5);                                        // the keys in a bowl
-    sfx(T.shower, 'u51shower', 0.55); sfxFade(T.showerOff - 0.1, T.showerOff + 0.25, 'u51shower');
+    sfx(T.shower, 'u51showerin', 0.62); sfxFade(T.showerOff - 0.1, T.showerOff + 0.3, 'u51showerin');   // (R103: the water on him, from under it)
+    sfx(T.shower, 'u51shower', 0.3); sfxFade(T.showerOff - 0.1, T.showerOff + 0.25, 'u51shower');        // (and the room's running water under it)
     sfx(T.showerOff, 'u51showeroff', 0.6);                                     // the shower off
     sfx(T.lie + 0.6 - 0.17, 'u51liedown', 0.6);                                // the bed
     sfx(T.clock, 'u51clock', 0.55);                                            // the clock's soft tick

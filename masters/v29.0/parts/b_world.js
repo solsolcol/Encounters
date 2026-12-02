@@ -91,6 +91,9 @@
     const BEDDOOR_OPEN = 90;                                                                // his bedroom door open in play: square to its wall (R15)
     const BED = { x0: HX + 4.4, x1: HX + 8.2, z0: -1.0, z1: 2.5 };                        // his bedroom
     const BATH = { x0: HX + 4.4, x1: HX + 6.4, z0: -2.5, z1: -1.12 };                     // his bathroom
+    /* (R103: his shower, the bathroom's -x end behind its glass: 0.85 m wide, a man's width; its rain head over the middle of it,
+       0.14 m round, on an arm from the side wall) */
+    const SHOWER = { x0: HX + 4.4, x1: HX + 5.25, z0: -2.5, z1: -1.5, head: [HX + 4.84, 2.16, -1.98], r: 0.14 };
     const PASS = { x0: HX + 3.0, x1: HX + 4.4, z0: 0.2, z1: 1.8 };                        // the passage to his bedroom
     const CORR = { x0: HX - 9.5, x1: HX + 3.0, z0: -4.3, z1: -2.62 };                     // his corridor
     /* (R98: its ceiling light bars: where, how long, the batten's section, the ceiling's height, the diffuser and the light) */
@@ -704,7 +707,46 @@
       wallRun(mBathTile, 'z', BATH.x0 - 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 1 });
       wallRun(mBathTile, 'z', BATH.x1 + 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 2 });
       wallRun(mBathTile, 'x', BATH.z0 - 0.075, 0.15, BATH.x0, BATH.x1, 0, H, [], { sides: 1 });
-      boxW(mGlassHis, HX + 5.0, 1.0, BATH.z0 + 0.55, 0.01, 2.0, 1.1, 4 | 8);              // the shower's glass
+      /* THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower scene to actually look like he is taking a shower"): its glass
+         screen (moved from x 5.0, which left a stall 0.6 m wide, to SHOWER.x1), on a chrome channel at its foot and a bar to the
+         wall at its top; a chrome RAIN HEAD on its arm from the side wall, its face of nozzles; the MIXER on the side wall
+         under it; a LINEAR DRAIN along the back wall's foot; a chrome shelf in the back corner with his two bottles. Each made
+         in code (R13: a few clean shapes, their own surfaces) */
+      boxW(mGlassHis, SHOWER.x1, 1.0, (SHOWER.z0 + SHOWER.z1) / 2, 0.01, 2.0, SHOWER.z1 - SHOWER.z0, 4 | 8);              // the shower's glass
+      { const mChr = M({ color: 0xe0e4e6, roughness: 0.16, metalness: 0.35, emissive: 0x1c1e20 }), [hx, hy, hz] = SHOWER.head;
+        const disc = (mat, x, y, z, r, h, n = 32) => geo(mat, new THREE.CylinderGeometry(r, r, h, n, 1, false), _gm.makeTranslation(x, y, z));
+        boxW(mChr, SHOWER.x1, 0.012, (SHOWER.z0 + SHOWER.z1) / 2, 0.03, 0.024, SHOWER.z1 - SHOWER.z0, 63);           // its foot's channel
+        bar(mChr, [SHOWER.x1, 2.0, SHOWER.z1 - 0.02], [SHOWER.x0, 2.0, SHOWER.z1 - 0.02], 0.009, 10);               // its stay to the wall
+        /* the rain head: its arm out of the side wall, the drop to the head, the head's chrome rim and its face of nozzles */
+        geo(mChr, new THREE.CylinderGeometry(0.032, 0.032, 0.012, 24, 1, false), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(SHOWER.x0 + 0.006, 2.24, hz));   // (its wall flange)
+        bar(mChr, [SHOWER.x0, 2.24, hz], [hx, 2.24, hz], 0.011, 12); bar(mChr, [hx, 2.24, hz], [hx, hy + 0.008, hz], 0.009, 10);
+        disc(mChr, hx, hy, hz, SHOWER.r, 0.014, 48);
+        const tN = (() => { const [c, x] = wCanvas(256, 256); x.fillStyle = '#b8bcbe'; x.fillRect(0, 0, 256, 256);
+          x.fillStyle = '#2c3034'; for (let r = 18; r < 118; r += 13) { const n = Math.round(2 * Math.PI * r / 15); for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + r;
+            x.beginPath(); x.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 2.6, 0, Math.PI * 2); x.fill(); } }
+          return tex(done(THREE, c, false)); })();
+        const mFace = M({ map: tN, roughness: 0.3, metalness: 0.3, emissive: 0x151617 });
+        const face = new THREE.Mesh(new THREE.CircleGeometry(SHOWER.r * 0.93, 48), mFace); face.rotation.x = Math.PI / 2; face.position.set(hx, hy - 0.0075, hz); hisG.add(face); owned.push(face.geometry);
+        /* the mixer on the side wall under it: its round plate and its lever */
+        geo(mChr, new THREE.CylinderGeometry(0.072, 0.072, 0.012, 32, 1, false), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(SHOWER.x0 + 0.006, 1.1, hz));
+        disc(mChr, SHOWER.x0 + 0.03, 1.1, hz, 0.02, 0.03, 16); boxW(mChr, SHOWER.x0 + 0.05, 1.1, hz + 0.05, 0.022, 0.02, 0.11, 63);
+        /* the linear drain along the back wall's foot: its stainless frame and its slotted grate */
+        boxW(mChr, (SHOWER.x0 + SHOWER.x1) / 2, 0.002, SHOWER.z0 + 0.07, 0.7, 0.004, 0.07, 16);
+        const tG = (() => { const [c, x] = wCanvas(256, 32); x.fillStyle = '#a8acae'; x.fillRect(0, 0, 256, 32); x.fillStyle = '#1c1e20'; for (let i = 6; i < 250; i += 9) x.fillRect(i, 8, 4, 16); return tex(done(THREE, c, false)); })();
+        const mGr = M({ map: tG, roughness: 0.3, metalness: 0.3 });
+        const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.05), mGr); gr.rotation.x = -Math.PI / 2; gr.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.0045, SHOWER.z0 + 0.07); hisG.add(gr); owned.push(gr.geometry);
+        /* a chrome shelf in the back corner, and his two bottles on it (a white one, a teal one, each its cap) */
+        boxW(mChr, SHOWER.x0 + 0.2, 1.15, SHOWER.z0 + 0.065, 0.32, 0.01, 0.11, 63);
+        const bottle = (mat, cap, x, z, h) => { const pts = []; for (const [r, y] of [[0, 0], [0.028, 0], [0.031, 0.006], [0.031, h * 0.72], [0.026, h * 0.86], [0.012, h * 0.93], [0.012, h], [0, h]]) pts.push(new THREE.Vector2(r, y));
+          geo(mat, new THREE.LatheGeometry(pts, 20), _gm.makeTranslation(x, 1.155, z)); disc(cap, x, 1.155 + h + 0.015, z, 0.016, 0.03, 16); };
+        const mB1 = M({ color: 0xeeeeea, roughness: 0.45 }), mB2 = M({ color: 0x2f8f8a, roughness: 0.4 }), mCap = M({ color: 0x1c1c1c, roughness: 0.5 });
+        bottle(mB1, mCap, SHOWER.x0 + 0.11, SHOWER.z0 + 0.06, 0.19); bottle(mB2, mB1, SHOWER.x0 + 0.24, SHOWER.z0 + 0.065, 0.16);
+        /* the bathroom's light: its ceiling's downlight, its spill on the shower's walls (look 'bath': on with bathLight) */
+        disc(mChr, HX + 5.4, 2.395, -1.8, 0.06, 0.01, 24);
+        glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');
+        pool(SHOWER.x0 + 0.004, 1.5, (SHOWER.z0 + SHOWER.z1) / 2, 1.0, 1.6, 0xffeedd, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'bath' });
+        pool((SHOWER.x0 + SHOWER.x1) / 2, 1.4, SHOWER.z0 + 0.004, 0.85, 1.8, 0xffeedd, 0.14, { rx: 0, parent: hisG, look: 'bath' });
+        pool((SHOWER.x0 + SHOWER.x1) / 2, 0.006, (SHOWER.z0 + SHOWER.z1) / 2, 0.8, 0.95, 0xffeedd, 0.18, { parent: hisG, look: 'bath' }); }
       /* the skirting */
       /* (R84: the -z wall's skirting stops at his front door's jambs, x -4.25 and -3.35: it ran on across the doorway, a
          white board 8 cm high in front of the door's foot, photographed from his living room) */
