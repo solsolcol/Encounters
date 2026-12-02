@@ -10572,12 +10572,31 @@
        (tools/probes/smokeread.mjs): every puff was drawn, at its opacity, but the lens looks steeply down on the packet and
        a puff 17 cm over it already stood at the picture's top, 23 cm over it above the picture: the column rose out of the
        frame. The lens now tilts up from the packet as it smokes (cordKeys1, SMOKEAT1), and the smoke climbs 0.32 m, spreading
-       wider as it goes) */
-    const SMOKE1 = { n: 40, every: 0.1, life: 2.6, rise: 0.32, r0: 0.06, r1: 0.32, alpha: 0.75, flecks: 16, fleckFor: 1.5, fleckLife: 0.18, drift: 0.16 };
+       wider as it goes. Photographed then in the room's colour: a dark blot on the cloth and nothing over the dark floor
+       behind the table. NOW REAL SMOKE: each puff a wisp (smokeTex1: a soft edge broken by turbulence), turning as it climbs,
+       MID GREY, which stands off the white cloth and the dark floor alike, and the vision's negative of each) */
+    const SMOKE1 = { n: 40, every: 0.1, life: 2.6, rise: 0.32, r0: 0.08, r1: 0.36, alpha: 0.85, flecks: 24, fleckFor: 1.5, fleckLife: 0.22, drift: 0.16, spin: 1.4 };
+    /* (each puff's picture: a soft fall-off from its middle broken by four octaves of value noise from a fixed hash, so every
+       build draws the same smoke; its edge ragged, its middle uneven, a little lighter where it is thick) */
+    const smokeTex1 = (() => {
+      const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), im = x.createImageData(N, N);
+      const h = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const vn = (u, v) => { const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, su = fu * fu * (3 - 2 * fu), sv = fv * fv * (3 - 2 * fv);
+        return lp(lp(h(i, j), h(i + 1, j), su), lp(h(i, j + 1), h(i + 1, j + 1), su), sv); };
+      for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) {
+        const u = px / N, v = py / N, r = Math.hypot(u - 0.5, v - 0.5) * 2;
+        let n = 0, a = 0.5, f = 4; for (let o = 0; o < 4; o++) { n += a * vn(u * f + 17, v * f + 5); a *= 0.5; f *= 2; }
+        n /= 0.9375;
+        const fall = r >= 1 ? 0 : r <= 0.2 ? 1 : 1 - smo((r - 0.2) / 0.8);
+        const al = fall * smo(c01((n - 0.28) / 0.5)), k = (py * N + px) * 4, sh = Math.round(Math.min(255, 205 + 50 * n));
+        im.data[k] = sh; im.data[k + 1] = sh; im.data[k + 2] = sh; im.data[k + 3] = Math.round(255 * al);
+      }
+      x.putImageData(im, 0, 0); return tex(done(THREE, c, false));
+    })();
     const smokeH1 = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
     const smokeMat1 = [], smokeSp1 = [], fleckSp1 = [];
     for (let i = 0; i < SMOKE1.n; i++) {
-      const m = new THREE.SpriteMaterial({ map: softDot(), color: 0x2a2420, transparent: true, opacity: 0, depthWrite: false, fog: false });
+      const m = new THREE.SpriteMaterial({ map: smokeTex1, color: 0x8c8781, transparent: true, opacity: 0, depthWrite: false, fog: false });
       mats.push(m); smokeMat1.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 3; world.add(sp); smokeSp1.push(sp);
     }
     for (let i = 0; i < SMOKE1.flecks; i++) {
@@ -10604,6 +10623,7 @@
         const curl = 0.035 * u * Math.sin(ph + age * 3.1);
         sp.position.set(_smk.x + ax * 0.04 + (ax * SMOKE1.drift + curl) * u, y, _smk.z + az * 0.03 + (az * SMOKE1.drift * 0.8 - curl * 0.6) * u);
         sp.scale.setScalar(SMOKE1.r0 + (SMOKE1.r1 - SMOKE1.r0) * Math.pow(u, 0.7) * (0.8 + 0.4 * smokeH1(i, 4)));
+        smokeMat1[i].rotation = smokeH1(i, 5) * 6.283 + age * (smokeH1(i, 6) - 0.5) * SMOKE1.spin;   // (each wisp turning as it climbs)
         /* (thick at first, thinning: the first puffs the densest, each fading in quickly and out slowly) */
         const strength = 1 - 0.65 * i / SMOKE1.n;
         smokeMat1[i].opacity = SMOKE1.alpha * strength * Math.min(1, age / 0.12) * Math.pow(1 - u, 1.4);
@@ -10615,7 +10635,7 @@
         if (age < 0 || age > SMOKE1.fleckLife) { sp.visible = false; continue; }
         const u = age / SMOKE1.fleckLife, ang = smokeH1(i, 8) * 6.283, out = 0.02 + 0.05 * smokeH1(i, 9);
         sp.position.set(_smk.x + Math.cos(ang) * out * u, top + 0.06 * u - 0.05 * u * u, _smk.z + Math.sin(ang) * out * u);
-        sp.scale.setScalar(0.006 + 0.004 * smokeH1(i, 10));
+        sp.scale.setScalar(0.012 + 0.008 * smokeH1(i, 10));
         sp.material.opacity = 0.95 * (1 - u); sp.visible = true;
       }
     }
