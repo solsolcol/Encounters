@@ -6521,9 +6521,10 @@ function evSeesawBuild(e) {
   e.rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
   e.sa = 0; e.sv = 0; e.sdir = e.rnd() < 0.5 ? -1 : 1; e.sinT = 0; e.sliveT = 0; e.sground = 0; e.sflips = 0; e.sflipAt = -9; e.staps = 0; e.sq = [];
   e.spend = 0; e.slevelT = 0; e.sstepAt = -9;              // (R78: a tap's step still to lay on; how long it has been level; the last step)
+  e.sgoodAt = -9; e.sgoodS = 0; e.sgoodP = 0;               // (R110: the last GOOD tap, its side, which of the burst's two names it plays)
   e.snextFlip = o.lead ?? 0.8;                             // (R78: the first tip comes as it goes live; every later one once it is held level)
   e.ssBuilt = true;
-  if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground', 'level'); el.style.setProperty('--sa', '0deg'); el.style.setProperty('--su', '0'); }
+  if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground', 'level', 'good', 'goodL', 'goodR', 'gp0', 'gp1'); el.style.setProperty('--sa', '0deg'); el.style.setProperty('--su', '0'); }
 }
 /* a tap on a side: `side` -1 the left, 1 the right, or 0 to read it from where it landed (`x`; the middle 4 % is neither) */
 function seesawTap(e, x, side) {
@@ -6531,8 +6532,16 @@ function seesawTap(e, x, side) {
   let s = side;
   if (!s) { if (x == null) return; const dx = x - innerWidth / 2; if (Math.abs(dx) < innerWidth * 0.02) return; s = dx < 0 ? -1 : 1; }
   if (e.t <= (e.o.lead ?? 0.8)) return;
+  /* v29.0 (R110, Chad, 2 Dec 2026: "The two minigames react to each good move with a soft sound and a glow", his pick): a
+     chapter that names `good: { sound, vol, rate }` hears a GOOD tap (on the HIGH side of a plank not yet level, read where it
+     will stand once the steps already given are laid on) answered by its own sound, a little higher the nearer level it
+     comes, and the tapped end's burst of light (the frame's `good` classes); every other tap clicks as always. Absent, every
+     tap clicks exactly as before and no class is set (fixturetest seesawGood, seesawGoodAbsent) */
+  const G = e.o.good, at = e.sa + e.spend, good = !!G && at * s < 0 && Math.abs(at) > 0.02;
   e.sq.push(s); e.staps++; e.hits++;
-  snd('uiclick', 0.1, s < 0 ? 1.15 : 1.3);
+  if (good) { snd(G.sound, G.vol == null ? 0.3 : +G.vol, (G.rate == null ? 1 : +G.rate) * (1 + 0.22 * Math.max(0, 1 - Math.min(1, Math.abs(at) / 0.8))));
+    e.sgoodAt = e.t; e.sgoodS = s; e.sgoodP ^= 1; }
+  else snd('uiclick', 0.1, s < 0 ? 1.15 : 1.3);
   if (e.o.haptic !== false) haptic(8);
 }
 function evSeesawFrame(e, o, wdt, bar) {
@@ -6593,6 +6602,11 @@ function evSeesawFrame(e, o, wdt, bar) {
     /* (R71: the cues are the seesaw's own: level is lit gold, and the time left is the bar under its pivot) */
     el.classList.toggle('level', live && level);
     el.style.setProperty('--su', u.toFixed(3));
+    /* (R110: a good tap's burst at the tapped end and the plank's glow, a third of a second; the two names take turns so each
+       good tap plays it from its start) */
+    if (o.good) { const gl = live && e.t - e.sgoodAt < 0.34;
+      el.classList.toggle('good', gl); el.classList.toggle('goodL', gl && e.sgoodS < 0); el.classList.toggle('goodR', gl && e.sgoodS > 0);
+      el.classList.toggle('gp0', gl && !e.sgoodP); el.classList.toggle('gp1', gl && !!e.sgoodP); }
   }
   const host = evEl();
   if (host) {

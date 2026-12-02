@@ -1504,6 +1504,9 @@
         prompt: W.evStillTitle,
         secs: SURGE[i], band: BRK.band, push0: BRK.push0[i], push1: BRK.push1[i], tap: BRK.tap, wrong: BRK.wrong,
         flipGap0: BRK.flip0[i], flipGap1: BRK.flip1[i], flipTo0: BRK.to0[i], flipTo1: BRK.to1[i], grace: brk.retook ? Infinity : BRK.grace, pass: 0.5, seed: 31 + i * 7 + (again ? 3 : 0), lead: 0.8,
+        /* (R110, his idea 6: each good tap answered by the brass bowl's own soft ring, a little higher as it comes level, and a
+           burst of gold light at the tapped end: the engine's seesaw `good`) */
+        good: { sound: 'u51brass', vol: 0.22 },
         onBegin: () => { if (!live(run)) return; RATANA.stanza(i); RATANA.swell(true); sfx5('u51tremor', 0.45); if (kit.tremble) kit.tremble(0.35, { secs: 0.5 });
           if (i === 2) after(1.6, () => { if (live(run)) tense('zv51s3'); }); },   // (R95) "It's pushing back against me."
         onTilt: (a) => { brk.tilt = a; if (kit.tremble) kit.tremble(0.15 + 0.55 * Math.min(1, Math.abs(a)), { secs: 0.15 }); brk.drift = Math.abs(a);
@@ -1917,7 +1920,8 @@
     const WARM = {
       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
-      breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh'],
+      breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh',
+                 'u51brass'],                                                // (R110: the seesaw's good taps)
       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
       ask: ['u51bthree', 'u51m6a', 'u51heart', 'u51brass']             // (R110: the circle's soft ring at each eighth, in every ending)

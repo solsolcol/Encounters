@@ -1859,6 +1859,15 @@ body.inplay .cBtn.hide{display:none}
 #evSeesaw.ground .ssplank{animation:sout .3s ease-in-out infinite}
 #evSeesaw.flip .ssplank{box-shadow:0 0 44px rgba(255,255,255,.95),0 0 0 2px #fff}
 #evSeesaw.step:not(.flip) .ssplank{filter:brightness(1.35)}
+/* v29.0 (R110): a GOOD tap answered (a chapter's `good`): a ring of gold light bursting out of the tapped end, and the plank
+   glowing gold a moment; the two names (gp0, gp1) take turns so each good tap plays the burst from its start */
+#evSeesaw .ssl::after,#evSeesaw .ssr::after{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+  box-sizing:border-box;border:3px solid rgba(255,226,150,.95);box-shadow:0 0 18px rgba(255,214,120,.9),inset 0 0 12px rgba(255,236,190,.7);opacity:0;pointer-events:none}
+#evSeesaw.goodL.gp0 .ssl::after,#evSeesaw.goodR.gp0 .ssr::after{animation:ssGood0 .34s ease-out 1 both}
+#evSeesaw.goodL.gp1 .ssl::after,#evSeesaw.goodR.gp1 .ssr::after{animation:ssGood1 .34s ease-out 1 both}
+@keyframes ssGood0{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.3);opacity:0}}
+@keyframes ssGood1{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.3);opacity:0}}
+#evSeesaw.good:not(.flip):not(.danger) .ssplank{box-shadow:0 0 0 1px rgba(60,36,8,.9),0 0 30px rgba(255,214,120,.9)}
 /* (R71) THE CUES ON THE SEESAW ITSELF: over the HIGH end a fingertip tapping down onto it, with chevrons falling toward
    it (tap here, push it down), kept upright whatever the tilt; the plank glowing gold while it is level; red and blinking
    near and on the ground; a flash and a shake as it flips; the time left a thin bar under the pivot */

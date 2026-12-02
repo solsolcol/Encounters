@@ -1396,6 +1396,25 @@ r = await runEvent({ kind: 'seesaw', secs: 600, push0: 0, push1: 0, inst: 0, dam
   const a2 = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d ? d.sa : null; });
   K.evSeesawKeys = a1 != null && a2 != null && a1 > a0 + 0.05 && a2 < a1 - 0.05;
   if (!K.evSeesawKeys) console.log('seesaw keys', a0, a1, a2);
+  /* v29.0 (R110): with no `good` asked for, the A taps that brought it back (on its high side) set no class: as before */
+  K.seesawGoodAbsent = !(await p.evaluate(() => ['good', 'goodL', 'goodR', 'gp0', 'gp1'].some(c => document.getElementById('evSeesaw').classList.contains(c))));
+  if (!K.seesawGoodAbsent) console.log('seesaw good absent', await p.evaluate(() => document.getElementById('evSeesaw').className));
+  await p.evaluate(() => { if (window.__enc.kitDebug().event) window.__enc.kit.abortEvent(); });
+});
+/* v29.0 (R110, Chad: "The two minigames react to each good move with a soft sound and a glow"): a chapter's `good` answers a
+   GOOD tap (on the high side of a plank not level) with the tapped end's burst (`good`, its side's class); a tap on a level
+   plank, or on its low side, is no good tap and sets none */
+r = await runEvent({ kind: 'seesaw', secs: 600, push0: 0, push1: 0, inst: 0, damp: 0.5, tap: 0.3, wrong: 0.3, flipGap0: 999, flipGap1: 999, grace: 999, lead: 0.1,
+                     good: { sound: 'uiclick', vol: 0.05 } }, async () => {
+  await untilT(0.3);
+  for (let i = 0; i < 2; i++) { await p.keyboard.press('KeyD'); }
+  await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !d || d.sa > 0.3; }, null, { timeout: 30000 }).catch(() => {});
+  const g0 = await p.evaluate(() => document.getElementById('evSeesaw').classList.contains('good'));
+  await p.keyboard.press('KeyA');
+  const g1 = await p.waitForFunction(() => { const el = document.getElementById('evSeesaw'); return el.classList.contains('good') && el.classList.contains('goodL') && !el.classList.contains('goodR'); },
+    null, { timeout: 15000, polling: 'raf' }).then(() => true).catch(() => false);
+  K.seesawGood = !g0 && g1;
+  if (!K.seesawGood) console.log('seesaw good', g0, g1, await p.evaluate(() => document.getElementById('evSeesaw').className));
   await p.evaluate(() => { if (window.__enc.kitDebug().event) window.__enc.kit.abortEvent(); });
 });
 /* v22.0: a TIMED event's own words — `waitWord` until the window opens, `goWord` after */
