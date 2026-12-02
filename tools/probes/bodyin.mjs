@@ -94,6 +94,7 @@ const SETUP = ({ WHO, THING, TOL }) => {
   const b = await chromium.launch(LAUNCH), p = await b.newPage(VIEWS.desktop), errs = [], log = (...a) => console.log(...a);
   await boot(p, CH, log, errs);
   await reachFilm(p, JOB, { PHONE: false });
+  await p.evaluate((w) => { window.__bodyWho = w; }, WHO);
   const su = await p.evaluate(SETUP, { WHO, THING, TOL });
   console.log('setup', JSON.stringify(su));
   if (!su.ok) { await b.close(); process.exit(2); }
@@ -116,8 +117,13 @@ const SETUP = ({ WHO, THING, TOL }) => {
        before FROM the page's clock advances exactly STEP seconds a drawn frame (filmlive.mjs's slowed clock), each drawn
        frame between FROM and UNTIL read in the page as it is drawn */
     await p.evaluate(({ FROM, UNTIL, STEP, DIAG }) => {
-      window.__bodyInDrawn = true; window.__bodyDiag = !!DIAG;
-      const E = window.__enc, rows = window.__bodyLive = []; window.__bodyLiveDone = false;
+      window.__bodyInDrawn = true; window.__bodyDiag = DIAG === 1;
+      const E = window.__enc, rows = window.__bodyLive = [];
+      /* (DIAG=2: every write of the person's place that moves it 10 cm or more at once, with the code that made it) */
+      if (DIAG === 2) { const P = E.stage.dbg.cast[window.__bodyWho], pos = P && P.group.position; window.__bodyJumps = [];
+        if (pos) { const set0 = pos.set.bind(pos); pos.set = function (x, y, z) { const d = Math.hypot(x - this.x, z - this.z);
+          if (d > 0.1 && E.cine.active() && E.cine.t() > FROM - 1) window.__bodyJumps.push({ t: +E.cine.t().toFixed(3), from: [+this.x.toFixed(3), +this.z.toFixed(3)], to: [+x.toFixed(3), +z.toFixed(3)], stack: String(new Error().stack).split('\n').slice(2, 9).map(l => l.trim().slice(0, 160)) });
+          return set0(x, y, z); }; } } window.__bodyLiveDone = false;
       const realNow = performance.now.bind(performance), realRaf = window.requestAnimationFrame.bind(window);
       let virt = 0, slow = false;
       const slowDown = () => { slow = true; virt = realNow(); performance.now = () => virt;
@@ -131,9 +137,10 @@ const SETUP = ({ WHO, THING, TOL }) => {
         realRaf(f);
       };
       realRaf(f);
-    }, { FROM, UNTIL, STEP, DIAG: process.env.DIAG === '1' });
+    }, { FROM, UNTIL, STEP, DIAG: +(process.env.DIAG || 0) });
     await p.waitForFunction(() => window.__bodyLiveDone, null, { timeout: 2400000, polling: 1000 });
     R = await p.evaluate(() => window.__bodyLive);
+    if (process.env.DIAG === '2') for (const j of await p.evaluate(() => window.__bodyJumps || [])) console.log('JUMP', JSON.stringify(j));
   } else if (process.env.RENDER === '1') {
     await p.evaluate(() => { window.__bodyInDrawn = true; });
     const dur = await p.evaluate(() => window.__enc.cine.dur()); R = [];

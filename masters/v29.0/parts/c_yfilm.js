@@ -1207,6 +1207,8 @@
     /* her sit (below): where her hips stand in the rise take's standing moment against the group at the seat, facing it
        (x, z in metres, measured on her body: people/RECORD.md), and how long the sofa take takes over from the rise */
     const GR_SIT1 = { off: [0.06, 0.34], out: 0.4 };
+    /* (R85: how much further out than her seat's standing spot she stops and turns, and over how long of her sitting it is given back) */
+    const GRSOFA1 = { clear: 0.09, back: 1.1 };
     /* (the standing hips' place is READ from her own body once, the first time the film asks: the rise take posed at its
        standing moment with the group at the seat, facing it; GR_SIT1.off is only the fallback for a body with no rise. A
        number of the take, not of the clock, so the film stays a pure function of its clock) */
@@ -1265,7 +1267,12 @@
          Now it is averaged over 0.36 s of take, so she settles back into the sofa and comes to rest, no corner in it) */
       const fSm = (c) => { let a = 0; for (let j = -3; j <= 3; j++) a += riseFwd(Math.max(T.sitTo, c + j * 0.06)); return a / 7; };
       const st = STATION.room.grace, off = graceSitOff1(P, st, T), fS = fSm(T.sitFrom), fx1 = Math.sin(st.ry), fz1 = Math.cos(st.ry);
-      const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * fS, st.z + off[1] + fz1 * fS]]);
+      /* (R85, 2 Dec 2026: "Grace still clips into the sofa before trying to sit down". MEASURED as the opening plays
+         (tools/probes/bodyin.mjs LIVE): turning to the seat at her walk's end, her feet went 7 cm into the sofa's front for 1.6 s
+         (standing, a foot either side of her, one of them swept toward the sofa as she turned). She stops and turns
+         GRSOFA1.clear further out, and that distance is given back over the sit's first GRSOFA1.back s, as she lowers) */
+      const CL = GRSOFA1.clear;
+      const pts = OPEN1.graceSofa.slice(0, -1).concat([[st.x + off[0] + fx1 * (fS + CL), st.z + off[1] + fz1 * (fS + CL)]]);
       const v = f1PathLen(pts) / Math.max(0.5, T.sofaWalk - 0.45);
       /* (R74, 1 Dec 2026: "When grace is about to sit on the sofa in the intro cutscene, she still jerks and moves positions in an
          abrupt manner before sitting down". Read every 0.02 s: at her walk's end she spun 95 degrees on the spot in half a second
@@ -1273,10 +1280,11 @@
          end, her hips at 0.62 m a second one frame and still the next. Now the turn takes T.sitTurn (1.3 s, under 110 degrees a
          second), and the take slows to its stop over its last T.sitEase s, at no faster than its own pace) */
       if (t < T.sofaSit) f1Walk(P, t, T.sofa, pts, v, GR_REST1, st.ry, { ry0: G.ry, y: 0, turn: T.sitTurn });
-      else { const e = pts[pts.length - 1], k = smo(c01((t - T.sofaSit) / T.sitBlend));
+      else { const e1 = pts[pts.length - 1], e = [e1[0] - fx1 * CL, e1[1] - fz1 * CL], k = smo(c01((t - T.sofaSit) / T.sitBlend));
         const S = T.sitFrom - T.sitTo, E = T.sitEase, u = t - T.sofaSit, x = u - (S - E);
         const c = T.sitFrom - (u < S - E ? u : x < 2 * E ? (S - E) + x - x * x / (4 * E) : S);
-        if (P.acts.rise) { const f = fSm(c); put(P, lp(e[0], st.x + fx1 * f, k), lp(e[1], st.z + fz1 * f, k), st.ry, 0);
+        const back = CL * (1 - smo(c01(u / GRSOFA1.back)));   // (R85: the turn's clearance given back as she lowers)
+        if (P.acts.rise) { const f = fSm(c) + back; put(P, lp(e[0], st.x + fx1 * f, k) + (1 - k) * fx1 * back, lp(e[1], st.z + fz1 * f, k) + (1 - k) * fz1 * back, st.ry, 0);
           const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
           else pose(P, 'rise', c, false, GR_REST1[0], 1 - k, restTime1(GR_REST1, t)); }

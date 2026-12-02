@@ -921,7 +921,13 @@
       WORLD.reflect.set('graceUp', { k: up ? 1 : 0 });
       WORLD.reflect.set('grace', up ? { k: 0, face: null } : (inRoom ? { k: 1, face: half + angTo(half, door) * k } : { k: 1 }));
       /* (R61: while her rise is on, her body carried forward over her planted feet, by the take's own time) */
-      if (G.acts.rise) { const w = G.acts.rise.getEffectiveWeight(), st = STATION.room.grace;
+      /* (R85, 2 Dec 2026: "Grace still clips into the sofa before trying to sit down". This is the PLAY's stand-ups' carry, and
+         it ran under the films too (this tick runs every frame): the opening's sit and the keepsake's stand put her by the
+         film's own clock, then this put her on her seat by the take's weight, drawn so. MEASURED as the opening plays
+         (tools/probes/bodyin.mjs LIVE): at the sit's first frames her standing body stood 0.44 m back inside the sofa, both legs
+         through it, and came forward over 0.3 s. A film owns her place: F1.film, set by each film's begin and cleared by
+         its end) */
+      if (G.acts.rise && !F1.film) { const w = G.acts.rise.getEffectiveWeight(), st = STATION.room.grace;
         if (w > 0.001 || grace5.fwd) { const f = riseFwd(G.acts.rise.time) * Math.min(1, w); grace5.fwd = w > 0.001;
           G.group.position.x = st.x + Math.sin(st.ry) * f; G.group.position.z = st.z + Math.cos(st.ry) * f; } }
     }
