@@ -1617,9 +1617,9 @@
     function codeDoorLeaf(w, h, t) {
       const G = new THREE.Group(); G.name = 'his bedroom door (made in code, R110)';
       const [c, x] = wCanvas(256, 1024), R = rng(51110);
-      x.fillStyle = '#4a1b15'; x.fillRect(0, 0, 256, 1024);
+      x.fillStyle = '#682a1f'; x.fillRect(0, 0, 256, 1024);                     // (r110door2: at #4a1b15 it read near black beside the old leaf's maroon)
       for (let i = 0; i < 150; i++) { const a = 0.05 + R() * 0.12, dark = R() < 0.55;
-        x.strokeStyle = dark ? 'rgba(28,7,5,' + a.toFixed(3) + ')' : 'rgba(136,66,48,' + a.toFixed(3) + ')'; x.lineWidth = 0.6 + R() * 2.2; x.beginPath();
+        x.strokeStyle = dark ? 'rgba(36,9,6,' + a.toFixed(3) + ')' : 'rgba(156,78,56,' + a.toFixed(3) + ')'; x.lineWidth = 0.6 + R() * 2.2; x.beginPath();
         let px = R() * 256; x.moveTo(px, 0); for (let y = 32; y <= 1024; y += 32) { px += (R() - 0.5) * 2.4; x.lineTo(px, y); } x.stroke(); }
       for (let i = 0; i < 7; i++) { const cy = R() * 1024, cx = R() * 256, gr = x.createRadialGradient(cx, cy, 2, cx, cy, 40 + R() * 70);
         gr.addColorStop(0, 'rgba(112,48,34,0.16)'); gr.addColorStop(1, 'rgba(112,48,34,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 1024); }
