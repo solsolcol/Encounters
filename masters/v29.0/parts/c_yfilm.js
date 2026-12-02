@@ -2178,7 +2178,7 @@
        where the water lands; each wisp of steam rising and spreading. No hand of his drawn (R17): the mixer is turned off
        out of the shot, heard. Drawn only in this film's shower (showerOff1 hides it all) */
     const SHW1 = { n: 320, v: [3.4, 5.0], len: [0.08, 0.19], wid: [0.0026, 0.0052], spread: 0.09, splash: 110, splashLife: 0.26, steam: 20,
-                   colour: 0xd6e6f2, alpha: 0.5, drops: 0.6 };
+                   colour: 0xd6e6f2, alpha: 0.5, drops: 0.85 };
     const shwH1 = (i, k) => { const x = Math.sin(i * 91.7 + k * 47.3 + 3.1) * 43758.5453; return x - Math.floor(x); };
     const showerG1 = new THREE.Group(); showerG1.name = 'the shower (film)'; showerG1.visible = false; world.add(showerG1);
     /* a streak: a thin bright core, soft at both ends (a falling drop, blurred by its own speed) */
@@ -2198,13 +2198,15 @@
     /* the water down the back wall (rivulets running), on the floor (rings drawn toward the drain), and the mist on the glass */
     const sheetTex1 = (rings) => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'), r = rng(rings ? 51091 : 51090);
       x.clearRect(0, 0, 128, 256);
-      if (rings) { for (let i = 0; i < 70; i++) { const cx = r() * 128, cy = r() * 256, rr = 3 + r() * 12; x.strokeStyle = `rgba(255,255,255,${0.12 + r() * 0.25})`; x.lineWidth = 1 + r();
+      if (rings) { for (let i = 0; i < 90; i++) { const cx = r() * 128, cy = r() * 256, rr = 2 + r() * 7; x.strokeStyle = `rgba(255,255,255,${0.06 + r() * 0.14})`; x.lineWidth = 0.8 + r() * 0.7;
           for (const oy of [-256, 0, 256]) { x.beginPath(); x.ellipse(cx, cy + oy, rr * 1.6, rr, 0, 0, Math.PI * 2); x.stroke(); } } }
       else { for (let i = 0; i < 46; i++) { const cx = r() * 128, w = 1 + r() * 3, a = 0.12 + r() * 0.3; x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w;
           x.beginPath(); for (let y = -8; y <= 264; y += 8) x.lineTo(cx + Math.sin(y / 23 + i) * 2.5, y); x.stroke(); } }
       const t = tex(done(THREE, c, true)); return t; };
     const wallSheetT1 = sheetTex1(false), floorSheetT1 = sheetTex1(true);
-    const wallSheetM1 = new THREE.MeshBasicMaterial({ map: wallSheetT1, color: 0xcfdfe8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const sheetFade1 = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
+      g.addColorStop(0, '#000'); g.addColorStop(0.22, '#fff'); g.addColorStop(0.9, '#fff'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 4, 128); return tex(done(THREE, c, false)); })();
+    const wallSheetM1 = new THREE.MeshBasicMaterial({ map: wallSheetT1, alphaMap: sheetFade1, color: 0xcfdfe8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
     const floorSheetM1 = new THREE.MeshBasicMaterial({ map: floorSheetT1, color: 0xcfdfe8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
     const fogTex1 = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'), r = rng(51092);
       for (let i = 0; i < 900; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); const cx = r() * 128, cy = r() * 256, rr = 4 + r() * 16;
@@ -2226,11 +2228,15 @@
     /* the drops on his eyes (the lens): a sheet of them laid in front of the lens, sliding down, while he looks up into it */
     const lensTex1 = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'), r = rng(51093);
       x.clearRect(0, 0, 256, 512);
-      for (let i = 0; i < 70; i++) { const cx = r() * 256, cy = r() * 512, rr = 3 + r() * r() * 14;
-        for (const oy of [-512, 0, 512]) { const y = cy + oy, g = x.createRadialGradient(cx - rr * 0.3, y - rr * 0.35, rr * 0.1, cx, y, rr);
-          g.addColorStop(0, 'rgba(255,255,255,0.85)'); g.addColorStop(0.35, 'rgba(220,232,240,0.18)'); g.addColorStop(0.85, 'rgba(30,40,48,0.28)'); g.addColorStop(1, 'rgba(30,40,48,0)');
-          x.fillStyle = g; x.beginPath(); x.arc(cx, y, rr, 0, Math.PI * 2); x.fill();
-          if (rr > 7) { x.strokeStyle = 'rgba(210,225,235,0.18)'; x.lineWidth = rr * 0.5; x.beginPath(); x.moveTo(cx, y - rr); x.lineTo(cx + (r() - 0.5) * 3, y - rr - 20 - r() * 60); x.stroke(); } } }
+      /* (each drop clear water: a faint body, a thin bright rim brightest at its foot where the light gathers, a small highlight
+         up and to one side; the larger ones each leaving a faint trail above them) */
+      for (let i = 0; i < 60; i++) { const cx = r() * 256, cy = r() * 512, rr = 2.5 + r() * r() * 11;
+        for (const oy of [-512, 0, 512]) { const y = cy + oy;
+          x.fillStyle = 'rgba(235,242,248,0.07)'; x.beginPath(); x.arc(cx, y, rr, 0, Math.PI * 2); x.fill();
+          const g = x.createLinearGradient(0, y - rr, 0, y + rr); g.addColorStop(0, 'rgba(255,255,255,0.08)'); g.addColorStop(1, 'rgba(255,255,255,0.42)');
+          x.strokeStyle = g; x.lineWidth = Math.max(0.8, rr * 0.16); x.beginPath(); x.arc(cx, y, rr * 0.92, 0, Math.PI * 2); x.stroke();
+          x.fillStyle = 'rgba(255,255,255,0.75)'; x.beginPath(); x.arc(cx - rr * 0.35, y - rr * 0.4, Math.max(0.8, rr * 0.16), 0, Math.PI * 2); x.fill();
+          if (rr > 6) { x.strokeStyle = 'rgba(230,238,244,0.1)'; x.lineWidth = rr * 0.45; x.beginPath(); x.moveTo(cx, y - rr); x.lineTo(cx + (r() - 0.5) * 3, y - rr - 18 - r() * 50); x.stroke(); } } }
       const t = tex(done(THREE, c, true)); return t; })();
     const lensM1 = new THREE.MeshBasicMaterial({ map: lensTex1, transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false });
     mats.push(lensM1);
@@ -2272,7 +2278,7 @@
       splashIM1.instanceMatrix.needsUpdate = true;
       /* the water down the wall and over the floor, running while it is on and a moment after; the glass misting over */
       const on = 1 - smo(c01((t - T.showerOff) / 1.2));
-      wallSheetM1.opacity = 0.3 * on; floorSheetM1.opacity = 0.32 * on;
+      wallSheetM1.opacity = 0.3 * on; floorSheetM1.opacity = 0.22 * on;
       wallSheetT1.offset.y = (t * 0.85) % 1; floorSheetT1.offset.y = (-t * 0.35) % 1;
       fogM1.opacity = 0.42 + 0.33 * smo(c01((t - T.bed) / 5.0));
       /* the steam: wisp k born every 0.4 s (some already risen as the shot begins), living 4.5 s */

@@ -727,6 +727,7 @@
       const P = cast[who]; if (!P || !P.ready) return null;
       const top = lapTop(P, { legs: !!P.handsFlat }), v = new THREE.Vector3(), out = {};      // (R20: the lap a flat hand was laid on)
       if (P.restHands) restHandsLay(P);
+      if (P.lift5) { liftLay5(P); P.group.updateMatrixWorld(true); }                          // (R104: her hands as her elbows lift them; lapTop took the layers off)
       P.group.updateMatrixWorld(true);
       for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw) continue;
         const fb = q.skeleton.bones.map(b => (/(Left|Right)Hand((Index|Middle|Ring|Pinky|Thumb)\d)?$/.exec(b.name) || [])[1] || '');

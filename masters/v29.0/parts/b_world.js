@@ -736,11 +736,18 @@
         const mGr = M({ map: tG, roughness: 0.3, metalness: 0.3 });
         const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.05), mGr); gr.rotation.x = -Math.PI / 2; gr.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.0045, SHOWER.z0 + 0.07); hisG.add(gr); owned.push(gr.geometry);
         /* a chrome shelf in the back corner, and his two bottles on it (a white one, a teal one, each its cap) */
-        boxW(mChr, SHOWER.x0 + 0.2, 1.15, SHOWER.z0 + 0.065, 0.32, 0.01, 0.11, 63);
-        const bottle = (mat, cap, x, z, h) => { const pts = []; for (const [r, y] of [[0, 0], [0.028, 0], [0.031, 0.006], [0.031, h * 0.72], [0.026, h * 0.86], [0.012, h * 0.93], [0.012, h], [0, h]]) pts.push(new THREE.Vector2(r, y));
-          geo(mat, new THREE.LatheGeometry(pts, 20), _gm.makeTranslation(x, 1.155, z)); disc(cap, x, 1.155 + h + 0.015, z, 0.016, 0.03, 16); };
+        { const mFr = M({ color: 0xdfe6ea, roughness: 0.25, transparent: true, opacity: 0.55, depthWrite: false });
+          boxW(mFr, SHOWER.x0 + 0.2, 1.15, SHOWER.z0 + 0.065, 0.32, 0.008, 0.11, 63);
+          bar(mChr, [SHOWER.x0 + 0.04, 1.162, SHOWER.z0 + 0.118], [SHOWER.x0 + 0.36, 1.162, SHOWER.z0 + 0.118], 0.005, 8);
+          for (const x of [SHOWER.x0 + 0.06, SHOWER.x0 + 0.34]) bar(mChr, [x, 1.145, SHOWER.z0 + 0.004], [x, 1.145, SHOWER.z0 + 0.118], 0.005, 8); }
+        const label = (bg, ink, seed) => { const [c, x] = wCanvas(128, 128), r = rng(seed); x.fillStyle = bg; x.fillRect(0, 0, 128, 128);
+          x.fillStyle = ink; x.fillRect(14, 22, 60, 12); for (let i = 0; i < 5; i++) x.fillRect(14, 50 + i * 12, 40 + r() * 50, 4); x.fillRect(14, 112, 100, 2); return tex(done(THREE, c, false)); };
+        const bottle = (mat, cap, lab, x, z, h) => { const pts = []; for (const [r, y] of [[0, 0], [0.028, 0], [0.031, 0.006], [0.031, h * 0.72], [0.026, h * 0.86], [0.012, h * 0.93], [0.012, h], [0, h]]) pts.push(new THREE.Vector2(r, y));
+          geo(mat, new THREE.LatheGeometry(pts, 20), _gm.makeTranslation(x, 1.155, z)); disc(cap, x, 1.155 + h + 0.015, z, 0.016, 0.03, 16);
+          geo(lab, new THREE.CylinderGeometry(0.0314, 0.0314, h * 0.42, 20, 1, true, -1.2, 2.4), _gm.makeTranslation(x, 1.155 + h * 0.36, z)); };
         const mB1 = M({ color: 0xeeeeea, roughness: 0.45 }), mB2 = M({ color: 0x2f8f8a, roughness: 0.4 }), mCap = M({ color: 0x1c1c1c, roughness: 0.5 });
-        bottle(mB1, mCap, SHOWER.x0 + 0.11, SHOWER.z0 + 0.06, 0.19); bottle(mB2, mB1, SHOWER.x0 + 0.24, SHOWER.z0 + 0.065, 0.16);
+        const mL1 = M({ map: label('#f6f4ee', '#3a5a7a', 51094), roughness: 0.4 }), mL2 = M({ map: label('#e8f2ee', '#1e5c58', 51095), roughness: 0.4 });
+        bottle(mB1, mCap, mL1, SHOWER.x0 + 0.11, SHOWER.z0 + 0.06, 0.19); bottle(mB2, mB1, mL2, SHOWER.x0 + 0.24, SHOWER.z0 + 0.065, 0.16);
         /* the bathroom's light: its ceiling's downlight, its spill on the shower's walls (look 'bath': on with bathLight) */
         disc(mChr, HX + 5.4, 2.395, -1.8, 0.06, 0.01, 24);
         glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');
@@ -797,7 +804,16 @@
          veneer and plaster fighting there seen from the corridor (coplanar.mjs): it sits 3 mm lower now, its underside
          over the soffit and 3 mm down into its jambs' tops, so no gap opens over them) */
       boxW(mVeneer, HX - 3.8, 2.16 - 0.003, LIV.z0 - 0.15, 0.92, 0.08, 0.04, 63);           // his door's head
-      boxW(mAlu, HX - 3.32, 1.05, LIV.z0 - 0.16, 0.06, 0.12, 0.02, 63);                     // the keycard reader beside it
+      /* the keycard reader beside it (R103: a reader, not a block: a slim dark housing, its black glass face with the
+         contactless mark and a small green lamp) */
+      { const mH = M({ color: 0x24272a, roughness: 0.35, metalness: 0.3 });
+        boxW(mH, HX - 3.32, 1.05, LIV.z0 - 0.16, 0.06, 0.12, 0.02, 63);
+        const [c, x] = wCanvas(64, 128); x.fillStyle = '#0c0e10'; x.fillRect(0, 0, 64, 128);
+        x.strokeStyle = 'rgba(220,230,240,0.85)'; x.lineWidth = 3; for (const r of [8, 15, 22]) { x.beginPath(); x.arc(22, 56, r, -0.75, 0.75); x.stroke(); }
+        x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(4, 4, 56, 30);
+        const mF = B({ map: tex(done(THREE, c, false)) }), q = new THREE.Mesh(new THREE.PlaneGeometry(0.052, 0.104), mF);
+        q.position.set(HX - 3.32, 1.05, LIV.z0 - 0.1705); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry);
+        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.03, 0x40ff80, 0.9, hisG, 'corr'); }
       for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
       boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
       /* HIS BLOCK'S FACE round his windows (the neighbours' balconies beside and over and under his, the tower's walls),
@@ -1023,7 +1039,7 @@
         return c; };
       const PAINT = { hdb: ['#d9d2bc', '#c3ccd2', '#dcc2ab', '#cfd3c4'], condo: ['#a8adb0', '#cbc9c3', '#8f979c'] };
       const towerMat = (hex, kind, seed) => { const c = bay(hex, kind, seed), t = wPic(c, 3.2, 3.0, 4);
-        const m = M({ map: t, roughness: 0.92, emissive: 0x5a6070, emissiveMap: t, emissiveIntensity: 0.42 }); return m; };
+        const m = M({ map: t, roughness: 0.92, emissive: 0x5a6070, emissiveMap: t, emissiveIntensity: 0.26 }); return m; };
       const MAT = { hdb: PAINT.hdb.map((h, i) => towerMat(h, 'hdb', 51060 + i)), condo: PAINT.condo.map((h, i) => towerMat(h, 'condo', 51070 + i)),
                     corr: PAINT.hdb.map((h, i) => towerMat(h, 'corr', 51080 + i)) };
       towerMats.push(...MAT.hdb, ...MAT.condo, ...MAT.corr);
@@ -1144,7 +1160,7 @@
       }
       if (winIM.instanceColor) winIM.instanceColor.needsUpdate = true;
       /* (R103: the blocks' own paint seen by the city's glow at night, by the day at dawn; the corridors lit at night only) */
-      for (const m of towerMats) m.emissiveIntensity = look === 'DAWN' ? 0.05 : 0.42;
+      for (const m of towerMats) m.emissiveIntensity = look === 'DAWN' ? 0.05 : 0.26;
       if (mTowerStrip) mTowerStrip.opacity = look === 'DAWN' ? 0 : look === 'NIGHT' ? 0.75 : 0.85;
     }
     cityWindows('HOME');
