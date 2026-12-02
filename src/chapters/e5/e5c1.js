@@ -6802,7 +6802,13 @@
        to 0.8; 18 and 10, both clear, the right by 0.8 to 2.6 cm (over it). So 16 and 9: on her thighs, not over them) */
     /* (and `rise`: while her stand-up's take still has her seated, by how far she has NOT risen (its own weight less its risen
        share, personSettle's riseK), so her hands come up off her thighs as she pushes up and are her take's own once standing) */
-    const GRACE_LIFT = { takes: { gsofa: 1 }, rise: true, R: 16, L: 9 };
+    /* (R106, 2 Dec 2026: "Cant you see the hands clipping into each other? One hand should be above the other". In Meshy's own
+       take her LEFT hand lies on her RIGHT, 1 cm clear of it everywhere they cross (handOver, c_play.js); build 24's lift
+       raised the lower one (her right, 16) far more than the upper (9) and pushed it up through the left, 4 to 8 cm deep.
+       MEASURED with the right at 16 (on her thigh, 0 to 1.1 cm): the left at 16, still 1.1 to 1.5 cm into the right at 7 to
+       10 points; at 20, on it and touching (0 to 0.1 cm), no point into it; at 24 and 28, 2 to 3 cm over it. So 16 and 20:
+       the left on top of the right, as the take has it) */
+    const GRACE_LIFT = { takes: { gsofa: 1 }, rise: true, R: 16, L: 20 };
     const _lfA = new THREE.Vector3(), _lfB = new THREE.Vector3(), _lfC = new THREE.Vector3(), _lfU = new THREE.Vector3(), _lfQ = new THREE.Quaternion(), _lfR = new THREE.Quaternion();
     function liftInit5(P, O) {
       const bone = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
