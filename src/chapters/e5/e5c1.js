@@ -12061,11 +12061,30 @@
     /* (R110, 2 Dec 2026, his idea 2, "the gold dome richer": each ring 6 mm to 8.5 mm, and a halo round each, a fat ring at a
        fifth of its light, so a ring reads as a band of light with its own soft bloom, not a flat stripe: run r110a's phone
        pictures at A 54 and 58.5 s, flat orange bars across the picture) */
-    const f2GoldRingGeo = new THREE.TorusGeometry(1, 0.0085, 6, 120); f2GoldRingGeo.rotateX(Math.PI / 2); owned.push(f2GoldRingGeo);
-    const f2GoldHaloGeo = new THREE.TorusGeometry(1, 0.034, 8, 120); f2GoldHaloGeo.rotateX(Math.PI / 2); owned.push(f2GoldHaloGeo);
+    /* (R111, 2 Dec 2026, Chad: "The golden light rings should have more bloom and glow around it, it looks too flat. It should
+       actually look like beams of light, with more diffuse edge": each ring is now drawn as a BEAM. Its light falls off smoothly
+       from its middle line to nothing at its edges (f2BeamMat: as bright as the tube faces the lens, so a ring's cross-section is
+       a soft bright core with no edge), round it a wider glow and round that a wide faint bloom, each soft the same way; the
+       core white-hot gold, the glows gold. The same three in his sight's own layer, laid on there (vision.js), where the rings
+       were flat orange bands: the rings' old glow in it held at nothing) */
+    const f2GoldRingGeo = new THREE.TorusGeometry(1, 0.012, 10, 120); f2GoldRingGeo.rotateX(Math.PI / 2); owned.push(f2GoldRingGeo);
+    const f2GoldHaloGeo = new THREE.TorusGeometry(1, 0.045, 12, 120); f2GoldHaloGeo.rotateX(Math.PI / 2); owned.push(f2GoldHaloGeo);
+    const f2GoldBloomGeo = new THREE.TorusGeometry(1, 0.11, 12, 120); f2GoldBloomGeo.rotateX(Math.PI / 2); owned.push(f2GoldBloomGeo);
+    function f2BeamMat(vision, pow, hex, boost = 1) {
+      const m = new THREE.ShaderMaterial({ uniforms: { uCol: { value: new THREE.Color(hex).multiplyScalar(boost) }, uOp: { value: 0 }, uPow: { value: pow } },
+        vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform vec3 uCol; uniform float uOp; uniform float uPow; varying vec3 vN; varying vec3 vV; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); float a = pow(f, uPow) * uOp;'
+          + (vision ? ' float al = clamp(a, 0.0, 0.95); gl_FragColor = vec4(uCol * al, al); }' : ' gl_FragColor = vec4(uCol * a, 1.0); }'),
+        transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+      m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+      m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation;
+      if (vision) m.depthTest = false;
+      mats.push(m); return m;
+    }
+    const F2BEAM = { core: 0xfff0c8, glow: 0xffbe55, coreBoost: 1.35 };
     const f2Gold = new THREE.Group(); f2Gold.name = 'the gold round him'; f2Gold.position.set(F2P.circle.x, 0, F2P.circle.z); f2Gold.visible = false; hisSideG.add(f2Gold);
     const f2Rings = [];
-    for (let i = 0; i < F2G.rings; i++) { const m = new THREE.Mesh(f2GoldRingGeo, f2GoldRingMat.clone()); mats.push(m.material); m.frustumCulled = false; f2Gold.add(m); f2Rings.push(m); }
+    for (let i = 0; i < F2G.rings; i++) { const m = new THREE.Mesh(f2GoldRingGeo, f2BeamMat(false, 1.3, F2BEAM.core, F2BEAM.coreBoost)); m.frustumCulled = false; m.name = 'a gold ring (its beam, R111)'; f2Gold.add(m); f2Rings.push(m); }
     /* the dome's skin: an upper half of a sphere stretched to the rings' crown, lit by a picture of light made in its own small
        program (light only, no lamp): brightest edgewise, bands climbing it */
     /* (R110: the dome's skin richer. Seen from inside, where he sits, a face of it is turned to the lens and its edge light
@@ -12125,7 +12144,12 @@
     const f2RingAuras = ctx.spiritAura ? f2Rings.map(m => ctx.spiritAura(m, { color: F2GOLD, fill: 0.7, rim: 1.2, power: 2.0, flicker: 0.12, xray: 1 })) : [];
     /* (R110: each ring's halo, made after its glow in his sight so that glow is the thin ring's alone: a fat ring under the
        vision's glow stood as a wide orange band; the vision's own blur gives its rings their bloom there) */
-    const f2Halos = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldHaloGeo, f2GoldRingMat.clone()); mats.push(h.material); h.frustumCulled = false; h.name = "a gold ring's halo (R110)"; m.add(h); return h; });
+    const f2Halos = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldHaloGeo, f2BeamMat(false, 2.2, F2BEAM.glow)); h.frustumCulled = false; h.name = "a gold ring's glow (R111)"; m.add(h); return h; });
+    /* (R111: and round each a wide faint bloom; and the beam's twins in his sight's layer, its core and its glow) */
+    const f2Blooms = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldBloomGeo, f2BeamMat(false, 3.0, F2BEAM.glow)); h.frustumCulled = false; h.name = "a gold ring's bloom (R111)"; m.add(h); return h; });
+    const f2RingsV = f2Rings.map(m => { const c = new THREE.Mesh(f2GoldRingGeo, f2BeamMat(true, 1.3, F2BEAM.core)), g = new THREE.Mesh(f2GoldHaloGeo, f2BeamMat(true, 2.2, F2BEAM.glow));
+      for (const q of [c, g]) { q.frustumCulled = false; q.name = 'a gold ring in his sight (R111)'; if (ctx.visionLayer != null) q.layers.set(ctx.visionLayer); else q.visible = false; m.add(q); }
+      return { c, g }; });
 
     /* ---------------------------------------------------------------- THE RED THREADS (the plan's 12): fine filaments of
        red that come in under his front door and through his glass, feeling along the floor, following his footsteps toward
@@ -12874,9 +12898,12 @@
         const m = f2Rings[i]; m.position.y = Math.max(0.004, h); m.scale.set(Math.max(0.02, rr), 1, Math.max(0.02, rr));
         const fadeTop = 1 - f2smo(c01((cyc - 0.78) / 0.22)), fadeBot = f2smo(c01(cyc / 0.06));
         const op = born ? gk * fadeTop * fadeBot * (0.75 + 0.35 * push) : 0;
-        m.visible = op > 0.002; m.material.opacity = op * onWorld;
-        if (f2Halos[i]) f2Halos[i].material.opacity = op * onWorld * 0.22;
-        if (f2RingAuras[i]) f2RingAuras[i].set('uAlpha', Math.min(1, op * 1.15));
+        m.visible = op > 0.002; m.material.uniforms.uOp.value = op * onWorld;
+        /* (R111: the beam's glow and bloom round it, and its twins in his sight; the rings' old flat glow there held at nothing) */
+        if (f2Halos[i]) f2Halos[i].material.uniforms.uOp.value = op * onWorld * 0.55;
+        if (f2Blooms[i]) f2Blooms[i].material.uniforms.uOp.value = op * onWorld * 0.2;
+        if (f2RingsV[i]) { f2RingsV[i].c.material.uniforms.uOp.value = op * (1 - onWorld) * 1.1; f2RingsV[i].g.material.uniforms.uOp.value = op * (1 - onWorld) * 0.45; }
+        if (f2RingAuras[i]) f2RingAuras[i].set('uAlpha', 0);
       }
       if (f2GoldAura) f2GoldAura.set('uAlpha', gk * (0.8 + 0.4 * push));
       /* (R110: stronger, and breathing with the rings) */
