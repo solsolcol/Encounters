@@ -408,6 +408,12 @@ pictures (page images, row 5): only by drawing them in a canvas; the cost to be 
 
 ## E. Housekeeping
 
+- **fixturetest leaves play partway through its press block on this box** (found 2 Dec 2026, build 24, outside the ask,
+  left as it was). Run alone on build 24's snapshot, the fixture's two film checks there were refused (the game already in
+  a cutscene: `started` false, `cineSeen` true) and the run then timed out at its hotspot event (line 1590); on build 23's
+  snapshot, before build 24's engine change, it left play in the same block and timed out sooner (line 1083). Build 24's
+  own new checks pass (tintRed, tintGone in the run; hurtNoFrame alone). To do: find what takes the fixture out of play
+  over that long block on a slow box (its haunting draining him to a faint is the first suspect) and hold it in play there.
 - **restarttest's finished path is stale** (found 19 Nov 2026, build 43, outside the ask, left as it was). It was
   written when chapter 1 was the only chapter: "walk it again" restarted it in place. Since chapter 2 exists the button
   ADVANCES to it (its opening film, its own spawn and pile), so six of its checks (playing, hudBack, backAtSpawn,
