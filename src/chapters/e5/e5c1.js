@@ -12084,7 +12084,7 @@
     const F2BEAM = { core: 0xfff0c8, glow: 0xffbe55, coreBoost: 1.35 };
     const f2Gold = new THREE.Group(); f2Gold.name = 'the gold round him'; f2Gold.position.set(F2P.circle.x, 0, F2P.circle.z); f2Gold.visible = false; hisSideG.add(f2Gold);
     const f2Rings = [];
-    for (let i = 0; i < F2G.rings; i++) { const m = new THREE.Mesh(f2GoldRingGeo, f2BeamMat(false, 1.3, F2BEAM.core, F2BEAM.coreBoost)); m.frustumCulled = false; m.name = 'a gold ring (its beam, R111)'; f2Gold.add(m); f2Rings.push(m); }
+    for (let i = 0; i < F2G.rings; i++) { const m = new THREE.Mesh(f2GoldRingGeo, f2BeamMat(false, 2.0, F2BEAM.core, F2BEAM.coreBoost)); m.frustumCulled = false; m.name = 'a gold ring (its beam, R111)'; f2Gold.add(m); f2Rings.push(m); }
     /* the dome's skin: an upper half of a sphere stretched to the rings' crown, lit by a picture of light made in its own small
        program (light only, no lamp): brightest edgewise, bands climbing it */
     /* (R110: the dome's skin richer. Seen from inside, where he sits, a face of it is turned to the lens and its edge light
@@ -12144,9 +12144,9 @@
     const f2RingAuras = ctx.spiritAura ? f2Rings.map(m => ctx.spiritAura(m, { color: F2GOLD, fill: 0.7, rim: 1.2, power: 2.0, flicker: 0.12, xray: 1 })) : [];
     /* (R110: each ring's halo, made after its glow in his sight so that glow is the thin ring's alone: a fat ring under the
        vision's glow stood as a wide orange band; the vision's own blur gives its rings their bloom there) */
-    const f2Halos = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldHaloGeo, f2BeamMat(false, 2.2, F2BEAM.glow)); h.frustumCulled = false; h.name = "a gold ring's glow (R111)"; m.add(h); return h; });
+    const f2Halos = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldHaloGeo, f2BeamMat(false, 2.4, F2BEAM.glow)); h.frustumCulled = false; h.name = "a gold ring's glow (R111)"; m.add(h); return h; });
     /* (R111: and round each a wide faint bloom; and the beam's twins in his sight's layer, its core and its glow) */
-    const f2Blooms = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldBloomGeo, f2BeamMat(false, 3.0, F2BEAM.glow)); h.frustumCulled = false; h.name = "a gold ring's bloom (R111)"; m.add(h); return h; });
+    const f2Blooms = f2Rings.map(m => { const h = new THREE.Mesh(f2GoldBloomGeo, f2BeamMat(false, 3.4, F2BEAM.glow)); h.frustumCulled = false; h.name = "a gold ring's bloom (R111)"; m.add(h); return h; });
     const f2RingsV = f2Rings.map(m => { const c = new THREE.Mesh(f2GoldRingGeo, f2BeamMat(true, 1.3, F2BEAM.core)), g = new THREE.Mesh(f2GoldHaloGeo, f2BeamMat(true, 2.2, F2BEAM.glow));
       for (const q of [c, g]) { q.frustumCulled = false; q.name = 'a gold ring in his sight (R111)'; if (ctx.visionLayer != null) q.layers.set(ctx.visionLayer); else q.visible = false; m.add(q); }
       return { c, g }; });
@@ -12898,10 +12898,12 @@
         const m = f2Rings[i]; m.position.y = Math.max(0.004, h); m.scale.set(Math.max(0.02, rr), 1, Math.max(0.02, rr));
         const fadeTop = 1 - f2smo(c01((cyc - 0.78) / 0.22)), fadeBot = f2smo(c01(cyc / 0.06));
         const op = born ? gk * fadeTop * fadeBot * (0.75 + 0.35 * push) : 0;
-        m.visible = op > 0.002; m.material.uniforms.uOp.value = op * onWorld;
+        /* (r111's phone picture at A 54 s: at full strength the core summed to white across the whole tube, a flat white band;
+           at half, with a steeper fall to its edges, its light runs from a bright middle out to nothing) */
+        m.visible = op > 0.002; m.material.uniforms.uOp.value = op * onWorld * 0.5;
         /* (R111: the beam's glow and bloom round it, and its twins in his sight; the rings' old flat glow there held at nothing) */
-        if (f2Halos[i]) f2Halos[i].material.uniforms.uOp.value = op * onWorld * 0.55;
-        if (f2Blooms[i]) f2Blooms[i].material.uniforms.uOp.value = op * onWorld * 0.2;
+        if (f2Halos[i]) f2Halos[i].material.uniforms.uOp.value = op * onWorld * 0.42;
+        if (f2Blooms[i]) f2Blooms[i].material.uniforms.uOp.value = op * onWorld * 0.16;
         if (f2RingsV[i]) { f2RingsV[i].c.material.uniforms.uOp.value = op * (1 - onWorld) * 1.1; f2RingsV[i].g.material.uniforms.uOp.value = op * (1 - onWorld) * 0.45; }
         if (f2RingAuras[i]) f2RingAuras[i].set('uAlpha', 0);
       }
