@@ -9857,13 +9857,19 @@
     const GR_REST1 = ['Idle', 2.2, 1, true, IDLE_WIN];   // (build 9: Meshy's plain Idle, its calm stretch: c_cast.js IDLE_WIN)
     /* her sit (below): where her hips stand in the rise take's standing moment against the group at the seat, facing it
        (x, z in metres, measured on her body: people/RECORD.md), and how long the sofa take takes over from the rise */
-    const GR_SIT1 = { off: [0.06, 0.34], out: 0.4 };
+    /* (R85, 2 Dec 2026, measured as the opening plays on build 21's first try, bodyin LIVE to 60.2 s: once she was down, the
+       rise's own seated end (made on a lower seat than this sofa's) put her thighs 11 to 17 cm into the seat and her calves
+       4 cm into its front, 59.27 to 60.17 s, until her sofa take came in at T.seated. Her sofa take now comes in as her hips
+       reach the seat's height, `down` s into her sit (her hips at 0.6 m at 1.2 s), over `out` s: the rise's seated end is never
+       seen. T.seated is left where it was: the film's black stands on it) */
+    const GR_SIT1 = { off: [0.06, 0.34], out: 0.6, down: 1.2 };
     /* (R85: how much further out than her seat's standing spot she stops and turns, and over how long of her sitting it is given back.
        2 Dec 2026, measured on build 20 as the opening plays (bodyin LIVE): given back over her sit's first 1.1 s, it slid her
        feet back into the sofa's front before her knees had bent: 57.97 to 58.42 s, up to 5.4 cm in, the frame her legs fold
        forward (0.8 s in) the last of it. Now 12 cm, all of it kept until 0.9 s into her sit (her legs forward and clear, the
-       measured frames' feet 3.5 cm or more in front of the front), then given back over 0.9 s as she settles onto the seat) */
-    const GRSOFA1 = { clear: 0.12, from: 0.9, back: 0.9 };
+       measured frames' feet 3.5 cm or more in front of the front), then given back over 0.6 s as she settles onto the seat,
+       done as her sofa take comes in (GR_SIT1.down)) */
+    const GRSOFA1 = { clear: 0.12, from: 0.9, back: 0.6 };
     /* (the standing hips' place is READ from her own body once, the first time the film asks: the rise take posed at its
        standing moment with the group at the seat, facing it; GR_SIT1.off is only the fallback for a body with no rise. A
        number of the take, not of the clock, so the film stays a pure function of its clock) */
@@ -9914,7 +9920,7 @@
          group at the seat (GR_SIT1.off, measured on her body) and turns her to the seat's own facing; the take plays backward
          AT ITS OWN PACE from standing (T.sitFrom) to settled (T.sitTo), eased in from her rest over T.sitBlend while the
          group goes from her feet to the seat by that same weight (so her hips stay where they are), and eased out into her
-         sofa take at T.seated over GR_SIT1.out */
+         sofa take at T.seated over GR_SIT1.out (R85: from GR_SIT1.down into her sit, below) */
       /* (R56: her feet kept where she sits them: the body carried forward by what the rise draws them back, riseFwd; her walk
          ends that much further from the sofa, standing over the feet she will sit on) */
       /* (R74, measured again on build 17: her hips down at the seat's height, she then slid 12 cm back in 0.3 s and stopped dead,
@@ -9940,7 +9946,7 @@
         const c = T.sitFrom - (u < S - E ? u : x < 2 * E ? (S - E) + x - x * x / (4 * E) : S);
         const back = CL * (1 - smo(c01((u - GRSOFA1.from) / GRSOFA1.back)));   // (R85: the turn's clearance given back once her legs are forward)
         if (P.acts.rise) { const f = fSm(c) + back; put(P, lp(e[0], st.x + fx1 * f, k) + (1 - k) * fx1 * back, lp(e[1], st.z + fz1 * f, k) + (1 - k) * fz1 * back, st.ry, 0);
-          const ko = P.acts.gsofa ? smo(c01((t - T.seated) / GR_SIT1.out)) : 0;
+          const ko = P.acts.gsofa ? smo(c01((t - T.sofaSit - GR_SIT1.down) / GR_SIT1.out)) : 0;
           if (ko > 0) pose(P, 'gsofa', 0.25, false, 'rise', 1 - ko, c);
           else pose(P, 'rise', c, false, GR_REST1[0], 1 - k, restTime1(GR_REST1, t)); }
         else put(P, st.x, st.z, st.ry, 0); }
@@ -10218,8 +10224,9 @@
     /* (R89, the jar filled and floating up into his view as his teacher looks at him: photographed on build 19 in the middle,
        0.13 m low, it stood over his teacher's face; on build 20 0.1 m lower, only its cork showed at the picture's foot, his
        face filling the frame above it. Beside his face, to its right (his face from 0.105 m left of the middle to 0.033 right
-       at the jar's depth on a phone), whole, its top near his mouth's height: JARBY1) */
-    const JARBY1 = { at: [0.085, -0.115, -0.42], tilt: 0.12 };
+       at the jar's depth on a phone), whole: JARBY1. Photographed on build 21's first try at 0.085 right: whole beside his
+       face from his brow to his chin, its glass cut by a phone's right edge; 0.07 right brings it inside) */
+    const JARBY1 = { at: [0.07, -0.115, -0.42], tilt: 0.12 };
     const FLOAT1 = { bowl: { at: [0.043, -0.039, -0.487], tilt: 0.75 }, bottle: { at: [0.0, -0.13, -0.42], tilt: 0.12 },
                      handCard: { at: [0.03, -0.07, -0.40], tilt: -0.35 }, handBottleR: { at: [0.02, -0.11, -0.42], tilt: 0.1 }, handPhone: { at: [0.03, -0.10, -0.40], tilt: -0.9 } };
     /* (hung on the hands' root itself, its other children, his arms, hidden while a thing floats and shown again when none
