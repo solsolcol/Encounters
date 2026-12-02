@@ -662,5 +662,37 @@
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[regretful] I went looking. It found me first."
+ },
+ {
+  "key": "zv51s1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[tense] The holy water bowl, it's shaking..."
+ },
+ {
+  "key": "zv51s2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[strained] Why is it so hard to balance it?"
+ },
+ {
+  "key": "zv51s3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[strained] It's pushing back against me."
+ },
+ {
+  "key": "zv51s4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[tense] Steady. Keep it still."
  }
 ]

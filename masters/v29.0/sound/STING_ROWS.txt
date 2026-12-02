@@ -26,7 +26,6 @@
   u51cloth: ['u51cloth', 1],      // fx, 1.31 s, cue ~0.8: opening 46.5 s; its hit at 0.61 s
   u51clunk: ['u51clunk', 1],      // fx, 1.00 s, cue ~0.8: home 6.6 s; its hit at 0.49 s
   u51connect: ['u51connect', 1],  // fx, 0.60 s, cue ~0.8: the endings: a call connecting; its hit at 0.18 s
-  u51cork: ['u51cork', 1],        // fx, 2.88 s, cue ~0.8: cord 44.5 s; its hit at 0.53 s
   u51cups: ['u51cups', 1],        // fx, 1.20 s, cue ~0.8: dawn: the kopi set down; its hit at 0.15 s
   u51cushion: ['u51cushion', 1],  // fx, 1.00 s, cue ~0.8: ending C; its hit at 0.35 s
   u51dip: ['u51dip', 1],          // fx, 0.92 s, cue ~0.8: the breaking: the fan dipped; its hit at 0.12 s
@@ -90,6 +89,8 @@
   u51slam: ['u51slam', 1],        // fx, 1.52 s, cue ~0.8: ending D; its hit at 1.03 s
   u51slide: ['u51slide', 1],      // fx, 2.48 s, cue ~0.8: ending D; its hit at 1.95 s
   u51snap: ['u51snap', 1],        // fx, 1.28 s, cue ~0.8: cord 8.6 s (the snap: its crack near the end); its hit at 0.86 s
+  u51scream: ['u51scream', 1],    // fx, cue ~0.8: cord (R94): the packet's scream as it smokes; its hit at 0.92 s
+  u51sizzle: ['u51sizzle', 1],    // fx, cue ~0.8: cord (R94): the packet sizzling, its smoke rising; its hit at 0.15 s
   u51sofa: ['u51sofa', 1],        // fx, 1.36 s, cue ~0.8: opening 56.0 s; its hit at 0.43 s
   u51spill: ['u51spill', 1],      // fx, 1.48 s, cue ~0.8: the breaking: a spill; its hit at 0.37 s
   u51spool: ['u51spool', 1],      // copy, 2.48 s, cue ~0.8: barrier 6-12 s: the spool
@@ -112,9 +113,7 @@
   u51vison: ['u51vison', 1],      // copy, 2.00 s, cue ~0.8: Spirit Vision opened (the room, three o'clock, the barrier)
   u51walk: ['u51walk', 1],        // fx, 4.04 s, cue ~0.8: opening 15.5-24 s: his steps on the five-foot way; its hit at 1.28 s
   u51wave: ['u51wave', 1],        // fx, 3.88 s, cue ~0.8: three o'clock: each pressure wave; its hit at 1.24 s
-  u51wax: ['u51wax', 1],          // fx, 0.84 s, cue ~0.8: keepsake 35.0, 36.5, 38.0 s; its hit at 0.03 s
   u51wburn: ['u51wburn', 1],      // fx, 1.48 s, cue ~0.8: ending D: the burn at the wrist; its hit at 0.2 s
   u51whoosh: ['u51whoosh', 1],    // fx, 1.48 s, cue ~0.8: cord 8.7 s; its hit at 0.25 s
   u51wick: ['u51wick', 1],        // copy, 1.00 s, cue ~0.8: the room: the candle catching from the lighter
-  u51wrist: ['u51wrist', 1],      // fx, 2.00 s, cue ~0.8: cord 9.0 s: it touches his wrist; its hit at 0.15 s
   u51zip: ['u51zip', 1],          // copy, 1.76 s, cue ~0.8: keepsake 9.0 s (her bag); barrier 6-12 s (his bag)

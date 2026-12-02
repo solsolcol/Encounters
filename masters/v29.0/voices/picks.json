@@ -4335,5 +4335,221 @@
     "heard": "I went looking. It found me first."
    }
   }
+ },
+ "zv51s1": {
+  "who": "zv",
+  "text": "[tense] The holy water bowl, it's shaking...",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.92,
+  "takes": {
+   "a": {
+    "len": 3.76,
+    "first": 0.0,
+    "last": 3.74,
+    "e_first": 0.0,
+    "e_last": 3.74,
+    "tail_db": -39.7,
+    "tail_rel": -19.7,
+    "hole": 1.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.6,
+    "heard": "The holy water bowl, it's shaking..."
+   },
+   "b": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.78,
+    "e_first": 0.12,
+    "e_last": 2.78,
+    "tail_db": -44.5,
+    "tail_rel": -29.9,
+    "hole": 0.82,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.26,
+    "heard": "The holy water bowl, it's shaking..."
+   },
+   "c": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 3.02,
+    "e_first": 0.1,
+    "e_last": 3.02,
+    "tail_db": -43.9,
+    "tail_rel": -27.4,
+    "hole": 1.08,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.05,
+    "heard": "The holy water bowl, it's shaking..."
+   }
+  }
+ },
+ "zv51s2": {
+  "who": "zv",
+  "text": "[strained] Why is it so hard to balance it?",
+  "pick": "c",
+  "why": "the tighter read",
+  "med": 2.52,
+  "takes": {
+   "a": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.54,
+    "e_first": 0.02,
+    "e_last": 2.7,
+    "tail_db": -33.2,
+    "tail_rel": -17.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.99,
+    "heard": "Why is it so hard to balance it?"
+   },
+   "b": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 2.22,
+    "e_first": 0.0,
+    "e_last": 2.3,
+    "tail_db": -23.0,
+    "tail_rel": -7.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.48,
+    "heard": "Why is it so hard to balance it?"
+   },
+   "c": {
+    "len": 2.56,
+    "first": 0.0,
+    "last": 2.28,
+    "e_first": 0.02,
+    "e_last": 2.54,
+    "tail_db": -42.9,
+    "tail_rel": -25.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.17,
+    "heard": "Why is it so hard to balance it?"
+   }
+  }
+ },
+ "zv51s3": {
+  "who": "zv",
+  "text": "[strained] It's pushing back against me.",
+  "pick": "c",
+  "why": "the tighter read",
+  "med": 2.2199999999999998,
+  "takes": {
+   "a": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 2.26,
+    "e_first": 0.0,
+    "e_last": 2.38,
+    "tail_db": -27.2,
+    "tail_rel": -12.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.1,
+    "heard": "It's pushing back against me."
+   },
+   "b": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 2.02,
+    "e_first": 0.04,
+    "e_last": 2.06,
+    "tail_db": -23.7,
+    "tail_rel": -8.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.48,
+    "heard": "It's pushing back against me."
+   },
+   "c": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 2.18,
+    "e_first": 0.08,
+    "e_last": 2.3,
+    "tail_db": -19.9,
+    "tail_rel": -6.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.25,
+    "heard": "It's pushing back against me."
+   }
+  }
+ },
+ "zv51s4": {
+  "who": "zv",
+  "text": "[tense] Steady. Keep it still.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.7399999999999998,
+  "takes": {
+   "a": {
+    "len": 1.92,
+    "first": 0.0,
+    "last": 1.48,
+    "e_first": 0.02,
+    "e_last": 1.82,
+    "tail_db": -57.7,
+    "tail_rel": -41.2,
+    "hole": 0.26,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.22,
+    "heard": "Steady. Keep it still."
+   },
+   "b": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.58,
+    "e_first": 0.04,
+    "e_last": 2.78,
+    "tail_db": -26.2,
+    "tail_rel": -7.9,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.46,
+    "heard": "Steady. Keep it still."
+   },
+   "c": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 3.14,
+    "e_first": 0.0,
+    "e_last": 3.26,
+    "tail_db": -23.1,
+    "tail_rel": -4.2,
+    "hole": 0.64,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.23,
+    "heard": "Steady. Keep it still."
+   }
+  }
  }
 }

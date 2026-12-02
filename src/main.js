@@ -12108,10 +12108,10 @@ const ADULT_TAKES = new Set([
   'q5A', 'q5B', 'q5C', 'q5D',
   /* E4C5 ADULT END */
   /* E5C1 ADULT BEGIN: v29.0, episode 5 chapter 1 (masters/v29.0/voices/install.py) */
-  'zv51o1', 'zv51o2', 'zv51o3', 'zv51r1', 'zv51r2', 'zv51r3', 'zv51r4', 'zv51r5', 'zv51r6', 'zv51c1',
-  'zv51c2', 'zv51h1', 'zv51n1', 'zv51n2', 'zv51n3', 'zv51n4', 'zv51x1', 'zv51A1', 'zv51B1', 'zv51B2',
-  'zv51B3', 'zv51B4', 'zv51C1', 'zv51C2', 'zv51C3', 'zv51D1', 'zv51D2', 'zv51w1', 'zv51w2', 'zv51A',
-  'zv51B', 'zv51C', 'zv51D',
+  'zv51o1', 'zv51o2', 'zv51o3', 'zv51r1', 'zv51r2', 'zv51r3', 'zv51r4', 'zv51r5', 'zv51r6', 'zv51s1',
+  'zv51s2', 'zv51s3', 'zv51s4', 'zv51c1', 'zv51c2', 'zv51h1', 'zv51n1', 'zv51n2', 'zv51n3', 'zv51n4',
+  'zv51x1', 'zv51A1', 'zv51B1', 'zv51B2', 'zv51B3', 'zv51B4', 'zv51C1', 'zv51C2', 'zv51C3', 'zv51D1',
+  'zv51D2', 'zv51w1', 'zv51w2', 'zv51A', 'zv51B', 'zv51C', 'zv51D',
   /* E5C1 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -12236,11 +12236,11 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   /* E5C1 CAST BEGIN: v29.0, episode 5 chapter 1: Grandmaster Pho, Grace, Marcus, and Pho on the phone (masters/v29.0/voices/install.py) */
   'mk51o1', 'ph51o1', 'mk51o2', 'gr51o1', 'ph51r1', 'ph51r2', 'ph51r3', 'ph51r4', 'gr51r1', 'mk51r1',
   'gr51r2', 'gr51r3', 'mk51r2', 'ph51r5', 'ph51k1', 'ph51k2', 'ph51s1', 'ph51c1', 'ph51c2', 'ph51c3',
-  'mk51c1', 'gr51c1', 'ph51c4', 'ph51c5', 'ph51x1', 'ph51x2', 'ph51x3', 'ph51x4', 'ph51x5', 'ph51x6',
-  'ph51A1', 'ph51A2', 'ph51A3', 'ph51B1', 'ph51B2', 'ph51B3', 'ph51B4', 'ph51C1', 'ph51C2', 'ph51C3',
-  'ph51D1', 'ph51D2', 'ph51D3', 'ph51D4', 'ph51w1', 'ph51w2', 'ph51w3', 'ph51x1tel', 'ph51x2tel', 'ph51x3tel',
-  'ph51x4tel', 'ph51x5tel', 'ph51x6tel', 'ph51A1tel', 'ph51A2tel', 'ph51B1tel', 'ph51B2tel', 'ph51B3tel', 'ph51C1tel', 'ph51C2tel',
-  'ph51D1tel', 'ph51D2tel',
+  'mk51c1', 'gr51c2', 'gr51c1', 'ph51c4', 'ph51c5', 'ph51x1', 'ph51x2', 'ph51x3', 'ph51x4', 'ph51x5',
+  'ph51x6', 'ph51A1', 'ph51A2', 'ph51A3', 'ph51B1', 'ph51B2', 'ph51B3', 'ph51B4', 'ph51C1', 'ph51C2',
+  'ph51C3', 'ph51D1', 'ph51D2', 'ph51D3', 'ph51D4', 'ph51w1', 'ph51w2', 'ph51w3', 'ph51x1tel', 'ph51x2tel',
+  'ph51x3tel', 'ph51x4tel', 'ph51x5tel', 'ph51x6tel', 'ph51A1tel', 'ph51A2tel', 'ph51B1tel', 'ph51B2tel', 'ph51B3tel', 'ph51C1tel',
+  'ph51C2tel', 'ph51D1tel', 'ph51D2tel',
   /* E5C1 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
@@ -17536,8 +17536,9 @@ const STING_SAMPLE = {
   ph51r2: ['ph51r2', 1], zv51r3: ['zv51r3', 1], ph51r3: ['ph51r3', 1], zv51r4: ['zv51r4', 1], ph51r4: ['ph51r4', 1],
   zv51r5: ['zv51r5', 1], gr51r1: ['gr51r1', 1], mk51r1: ['mk51r1', 1], zv51r6: ['zv51r6', 1], gr51r2: ['gr51r2', 1],
   gr51r3: ['gr51r3', 1], mk51r2: ['mk51r2', 1], ph51r5: ['ph51r5', 1], ph51k1: ['ph51k1', 1], ph51k2: ['ph51k2', 1],
-  ph51ratana: ['ph51ratana', 1], ph51s1: ['ph51s1', 1], ph51c1: ['ph51c1', 1], zv51c1: ['zv51c1', 1],
-  ph51c2: ['ph51c2', 1], ph51c3: ['ph51c3', 1], mk51c1: ['mk51c1', 1], gr51c1: ['gr51c1', 1], ph51c4: ['ph51c4', 1],
+  ph51ratana: ['ph51ratana', 1], ph51s1: ['ph51s1', 1], zv51s1: ['zv51s1', 1], zv51s2: ['zv51s2', 1],
+  zv51s3: ['zv51s3', 1], zv51s4: ['zv51s4', 1], ph51c1: ['ph51c1', 1], zv51c1: ['zv51c1', 1], ph51c2: ['ph51c2', 1],
+  ph51c3: ['ph51c3', 1], mk51c1: ['mk51c1', 1], gr51c2: ['gr51c2', 1], gr51c1: ['gr51c1', 1], ph51c4: ['ph51c4', 1],
   ph51c5: ['ph51c5', 1], zv51c2: ['zv51c2', 1], zv51h1: ['zv51h1', 1], zv51n1: ['zv51n1', 1], zv51n2: ['zv51n2', 1],
   zv51n3: ['zv51n3', 1], zv51n4: ['zv51n4', 1], ph51x1: ['ph51x1', 1], ph51x2: ['ph51x2', 1], ph51x3: ['ph51x3', 1],
   ph51x4: ['ph51x4', 1], ph51jina: ['ph51jina', 1], ph51x5: ['ph51x5', 1], zv51x1: ['zv51x1', 1],
@@ -17580,7 +17581,6 @@ const STING_SAMPLE = {
   u51cloth: ['u51cloth', 1],      // fx, 1.31 s, cue ~0.8: opening 46.5 s; its hit at 0.61 s
   u51clunk: ['u51clunk', 1],      // fx, 1.00 s, cue ~0.8: home 6.6 s; its hit at 0.49 s
   u51connect: ['u51connect', 1],  // fx, 0.60 s, cue ~0.8: the endings: a call connecting; its hit at 0.18 s
-  u51cork: ['u51cork', 1],        // fx, 2.88 s, cue ~0.8: cord 44.5 s; its hit at 0.53 s
   u51cups: ['u51cups', 1],        // fx, 1.20 s, cue ~0.8: dawn: the kopi set down; its hit at 0.15 s
   u51cushion: ['u51cushion', 1],  // fx, 1.00 s, cue ~0.8: ending C; its hit at 0.35 s
   u51dip: ['u51dip', 1],          // fx, 0.92 s, cue ~0.8: the breaking: the fan dipped; its hit at 0.12 s
@@ -17644,6 +17644,8 @@ const STING_SAMPLE = {
   u51slam: ['u51slam', 1],        // fx, 1.52 s, cue ~0.8: ending D; its hit at 1.03 s
   u51slide: ['u51slide', 1],      // fx, 2.48 s, cue ~0.8: ending D; its hit at 1.95 s
   u51snap: ['u51snap', 1],        // fx, 1.28 s, cue ~0.8: cord 8.6 s (the snap: its crack near the end); its hit at 0.86 s
+  u51scream: ['u51scream', 1],    // fx, cue ~0.8: cord (R94): the packet's scream as it smokes; its hit at 0.92 s
+  u51sizzle: ['u51sizzle', 1],    // fx, cue ~0.8: cord (R94): the packet sizzling, its smoke rising; its hit at 0.15 s
   u51sofa: ['u51sofa', 1],        // fx, 1.36 s, cue ~0.8: opening 56.0 s; its hit at 0.43 s
   u51spill: ['u51spill', 1],      // fx, 1.48 s, cue ~0.8: the breaking: a spill; its hit at 0.37 s
   u51spool: ['u51spool', 1],      // copy, 2.48 s, cue ~0.8: barrier 6-12 s: the spool
@@ -17666,11 +17668,9 @@ const STING_SAMPLE = {
   u51vison: ['u51vison', 1],      // copy, 2.00 s, cue ~0.8: Spirit Vision opened (the room, three o'clock, the barrier)
   u51walk: ['u51walk', 1],        // fx, 4.04 s, cue ~0.8: opening 15.5-24 s: his steps on the five-foot way; its hit at 1.28 s
   u51wave: ['u51wave', 1],        // fx, 3.88 s, cue ~0.8: three o'clock: each pressure wave; its hit at 1.24 s
-  u51wax: ['u51wax', 1],          // fx, 0.84 s, cue ~0.8: keepsake 35.0, 36.5, 38.0 s; its hit at 0.03 s
   u51wburn: ['u51wburn', 1],      // fx, 1.48 s, cue ~0.8: ending D: the burn at the wrist; its hit at 0.2 s
   u51whoosh: ['u51whoosh', 1],    // fx, 1.48 s, cue ~0.8: cord 8.7 s; its hit at 0.25 s
   u51wick: ['u51wick', 1],        // copy, 1.00 s, cue ~0.8: the room: the candle catching from the lighter
-  u51wrist: ['u51wrist', 1],      // fx, 2.00 s, cue ~0.8: cord 9.0 s: it touches his wrist; its hit at 0.15 s
   u51zip: ['u51zip', 1],          // copy, 1.76 s, cue ~0.8: keepsake 9.0 s (her bag); barrier 6-12 s (his bag)
   /* E5C1 FX END */
 };

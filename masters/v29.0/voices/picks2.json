@@ -4958,5 +4958,67 @@
     "loud": 9.4
    }
   }
+ },
+ "gr51c2": {
+  "who": "gr",
+  "text": "It's quiet now. I feel like myself again.",
+  "prompt": "[relieved] [tearful] It's quiet now. I feel like myself again.",
+  "pick": "d",
+  "why": "equal by every measure: the first",
+  "med": 3.28,
+  "raw": "raw2",
+  "takes": {
+   "d": {
+    "len": 3.52,
+    "first": 0.0,
+    "last": 3.26,
+    "e_first": 0.1,
+    "e_last": 3.38,
+    "tail_db": -73.6,
+    "tail_rel": -56.7,
+    "hole": 0.54,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.44,
+    "heard": "It's quiet now. I feel like myself again.",
+    "pitch": 4.6,
+    "loud": 13.8
+   },
+   "e": {
+    "len": 3.68,
+    "first": 0.0,
+    "last": 3.34,
+    "e_first": 0.12,
+    "e_last": 3.54,
+    "tail_db": -82.4,
+    "tail_rel": -65.1,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.34,
+    "heard": "It's quiet now. I feel like myself again.",
+    "pitch": 4.4,
+    "loud": 14.9
+   },
+   "f": {
+    "len": 3.52,
+    "first": 0.0,
+    "last": 3.18,
+    "e_first": 0.1,
+    "e_last": 3.38,
+    "tail_db": -80.8,
+    "tail_rel": -65.2,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.44,
+    "heard": "It's quiet now. I feel like myself again.",
+    "pitch": 4.5,
+    "loud": 14.4
+   }
+  }
  }
 }

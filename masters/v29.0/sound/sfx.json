@@ -768,5 +768,25 @@
   "prompt": "Two takeaway coffee cups set down on a wooden table, soft taps. Clear in the middle and high frequencies, no deep sub bass. No voice, no words.",
   "family": "fx",
   "where": "dawn: the kopi set down"
+ },
+ {
+  "name": "u51scream",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "influence": 0.5,
+  "prompt": "A thin, distorted, ghostly scream coming out of a small cursed charm as it is destroyed: a high, warped, inhuman wail that rises, cracks and fades away into a hiss, muffled as if from inside a small object. Eerie, not loud. Clear in the middle and high frequencies, no deep sub bass. No words.",
+  "family": "fx",
+  "where": "cord (R94): the packet neutralized, a scream from it as it smokes"
+ },
+ {
+  "name": "u51sizzle",
+  "secs": 4.0,
+  "loop": false,
+  "takes": 2,
+  "influence": 0.5,
+  "prompt": "Holy water hitting something cursed and hot: a fierce sizzle and crackling hiss like water on red-hot metal, steam hissing out in bursts, then dying down to a faint smoking crackle. Clear in the middle and high frequencies, no deep sub bass. No voice, no words.",
+  "family": "fx",
+  "where": "cord (R94): the packet sizzles, smoke rising from it"
  }
 ]

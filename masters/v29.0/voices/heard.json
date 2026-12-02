@@ -318,5 +318,25 @@
  "zv51D": {
   "take": "a",
   "heard": "I went looking. It found me first."
+ },
+ "zv51s1": {
+  "take": "b",
+  "heard": "The holy water bowl, it's shaking."
+ },
+ "zv51s2": {
+  "take": "c",
+  "heard": "Why is it so hard to balance it?"
+ },
+ "zv51s3": {
+  "take": "c",
+  "heard": "It's pushing back against me."
+ },
+ "zv51s4": {
+  "take": "a",
+  "heard": "Steady. Keep it still."
+ },
+ "gr51c2": {
+  "take": "d",
+  "heard": "It's quiet now. I feel like myself again."
  }
 }

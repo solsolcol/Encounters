@@ -169,7 +169,8 @@
   "where": "cord 44.5 s",
   "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
   "hit": 0.53,
-  "why": "a: 99 % where a phone plays, loudest 50 ms -33.1 dBFS; its 0.15 s silent head cut"
+  "why": "a: 99 % where a phone plays, loudest 50 ms -33.1 dBFS; its 0.15 s silent head cut",
+  "retired": "R89 (2 Dec 2026): his teacher no longer pours the bowl into the bottle nor corks it at Chad's word (\"remove the animation. The filled jar can just float up in the user's view\"); nothing plays it"
  },
  "u51cups": {
   "kind": "fx",
@@ -784,7 +785,8 @@
   "where": "keepsake 35.0, 36.5, 38.0 s",
   "hit": 0.03,
   "why": "b: 99 % where a phone plays, loudest 50 ms -28.3 dBFS (others, phone/loudest: a 1.00/-29.4); it ended on its own sound: its last 0.08 s faded",
-  "tail": 0.08
+  "tail": 0.08,
+  "retired": "R88 (2 Dec 2026): the three drops of wax in the keepsake film cut at Chad's word (\"I think that part can be removed and go straight into the minigame\"); nothing plays it"
  },
  "u51wburn": {
   "kind": "fx",
@@ -812,7 +814,8 @@
   "take": "u51wrist_b",
   "where": "cord 9.0 s: it touches his wrist",
   "hit": 0.15,
-  "why": "b: 100 % where a phone plays, loudest 50 ms -6.0 dBFS (others, phone/loudest: a 1.00/-8.6)"
+  "why": "b: 100 % where a phone plays, loudest 50 ms -6.0 dBFS (others, phone/loudest: a 1.00/-8.6)",
+  "retired": "R94 (2 Dec 2026): no red wisp reaches his wrist now (\"Instead of showing the red cord from the object going to the holy water bowl ... show the object sizzling up with smoke\"); nothing plays it"
  },
  "u51zip": {
   "kind": "copy",
@@ -848,15 +851,30 @@
   "cut": [
    [
     0,
-    62.3
+    68.5
    ],
    [
     72.3,
     79.4
    ]
   ],
-  "fadein": 2.0,
-  "where": "M4's end for the cord film: its third surge, the snap's full stop on the strand's snap (8.6 s), 1.5 s of silence, the warm chord (10.15 s) and its resolution (R68)",
-  "why": "R68: the plan's 9.3 ('9.0 to 10.5 the music drops out; 10.5 M4 resolves to a warm chord') never sounded; M4 from 62.3 s (so its snap at 70.9 s lands on the film's 8.6 s), the same 8.6 s of silence cut to 1.5 s as M4's own, faded in over 2 s where it takes over from the loop"
+  "fadein": 1.2,
+  "where": "M4's end for the cord film: the last of its third surge, the snap's full stop on the strand's snap (2.4 s), 1.5 s of silence, the warm chord (3.95 s) and its resolution (R68; R92 the film's wait before the snap cut from 8.6 s to 2.4 s)",
+  "why": "R68: the plan's 9.3 ('9.0 to 10.5 the music drops out; 10.5 M4 resolves to a warm chord') never sounded; M4 from 62.3 s (so its snap at 70.9 s lands on the film's 8.6 s), the same 8.6 s of silence cut to 1.5 s as M4's own, faded in over 2 s where it takes over from the loop; R92 (2 Dec 2026, Chad: \"After finishing the mini game there is a long delay of silence before the red cord from the object goes to the holy water bowl\"): from 68.5 s, so its snap lands on the film's 2.4 s, faded in over 1.2 s"
+ },
+ "u51scream": {
+  "kind": "fx",
+  "take": "u51scream_a",
+  "where": "cord (R94): the packet neutralized, a scream from it as it smokes",
+  "af": "atrim=start=0.27,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.92,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -14.5 dBFS (others, phone/loudest: b 1.00/-21.2); its 0.30 s silent head cut"
+ },
+ "u51sizzle": {
+  "kind": "fx",
+  "take": "u51sizzle_b",
+  "where": "cord (R94): the packet sizzles, smoke rising from it",
+  "hit": 0.15,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -13.8 dBFS (others, phone/loudest: a 1.00/-17.0)"
  }
 }

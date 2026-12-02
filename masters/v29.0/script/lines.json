@@ -344,6 +344,46 @@
       "prompt": "[calm] Slowly. Again."
     },
     {
+      "key": "zv51s1",
+      "who": "zv",
+      "at": "breaking",
+      "where": "play, the seesaw (R95): the first time the bowl tips toward the edge",
+      "thought": true,
+      "text": "The holy water bowl, it's shaking...",
+      "secs": 2.81,
+      "prompt": "[tense] The holy water bowl, it's shaking..."
+    },
+    {
+      "key": "zv51s2",
+      "who": "zv",
+      "at": "breaking",
+      "where": "play, the seesaw (R95): the second surge, its first flip",
+      "thought": true,
+      "text": "Why is it so hard to balance it?",
+      "secs": 2.57,
+      "prompt": "[strained] Why is it so hard to balance it?"
+    },
+    {
+      "key": "zv51s3",
+      "who": "zv",
+      "at": "breaking",
+      "where": "play, the seesaw (R95): the third surge begins",
+      "thought": true,
+      "text": "It's pushing back against me.",
+      "secs": 2.33,
+      "prompt": "[strained] It's pushing back against me."
+    },
+    {
+      "key": "zv51s4",
+      "who": "zv",
+      "at": "breaking",
+      "where": "play, the seesaw (R95): the third surge, the first time it tips toward the edge",
+      "thought": true,
+      "text": "Steady. Keep it still.",
+      "secs": 1.93,
+      "prompt": "[tense] Steady. Keep it still."
+    },
+    {
       "key": "ph51c1",
       "who": "ph",
       "at": "cord",
@@ -388,6 +428,15 @@
       "text": "I won't. Thank you, Grandmaster.",
       "secs": 2.41,
       "prompt": "[grateful] I won't. Thank you, Grandmaster."
+    },
+    {
+      "key": "gr51c2",
+      "who": "gr",
+      "at": "cord",
+      "where": "film, the cord (R93): after his teacher's \"It's alright. It's finished.\", in her quiet crying",
+      "text": "It's quiet now. I feel like myself again.",
+      "secs": 3.49,
+      "prompt": "[relieved] [tearful] It's quiet now. I feel like myself again."
     },
     {
       "key": "gr51c1",

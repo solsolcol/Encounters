@@ -7,6 +7,10 @@ zv51r3
 zv51r4
 zv51r5
 zv51r6
+zv51s1
+zv51s2
+zv51s3
+zv51s4
 zv51c1
 zv51c2
 zv51h1

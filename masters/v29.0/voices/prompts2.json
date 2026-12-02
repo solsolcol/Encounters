@@ -718,5 +718,14 @@
   "takes": 3,
   "prompt": "[haunted] [whispers] I went looking. It found me first.",
   "text": "I went looking. It found me first."
+ },
+ {
+  "key": "gr51c2",
+  "speaker": "gr",
+  "voice_id": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v4",
+  "takes": 3,
+  "prompt": "[relieved] [tearful] It's quiet now. I feel like myself again.",
+  "text": "It's quiet now. I feel like myself again."
  }
 ]
