@@ -94,7 +94,7 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 87 of 87 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 88 of 88 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv51o1': 1.15, 'zv51o2': 5.51, 'zv51o3': 4.57, 'zv51r1': 3.21, 'zv51r2': 2.89, 'zv51r3': 3.13, 'zv51r4': 4.49,
     'zv51r5': 4.19, 'zv51r6': 3.29, 'zv51s1': 2.81, 'zv51s2': 2.57, 'zv51s3': 2.33, 'zv51s4': 1.93, 'zv51c1': 2.97,
@@ -103,9 +103,9 @@
     'zv51C3': 3.45, 'zv51D1': 1.29, 'zv51D2': 2.97, 'zv51w1': 1.69, 'zv51w2': 3.05, 'zv51A': 2.49, 'zv51B': 2.49,
     'zv51C': 3.05, 'zv51D': 2.81,
     /* Grandmaster Pho */
-    'ph51o1': 1.42, 'ph51r1': 4.38, 'ph51r2': 3.28, 'ph51r3': 3.84, 'ph51r4': 1.84, 'ph51r5': 2.24, 'ph51k1': 2.81,
-    'ph51k2': 3.85, 'ph51ratana': 44.38, 'ph51s1': 2.49, 'ph51c1': 2.73, 'ph51c2': 5.37, 'ph51c3': 4.41,
-    'ph51c4': 1.21, 'ph51c5': 1.75, 'ph51x1': 6.86, 'ph51x2': 5.34, 'ph51x3': 0.73, 'ph51x4': 4.64,
+    'ph51o1': 1.42, 'ph51r1': 4.38, 'ph51r2': 3.28, 'ph51r3': 3.84, 'ph51r4': 1.84, 'ph51r5': 2.24, 'ph51r6': 4.37,
+    'ph51k1': 2.81, 'ph51k2': 3.85, 'ph51ratana': 44.38, 'ph51s1': 2.49, 'ph51c1': 2.73, 'ph51c2': 5.37,
+    'ph51c3': 4.41, 'ph51c4': 1.21, 'ph51c5': 1.75, 'ph51x1': 6.86, 'ph51x2': 5.34, 'ph51x3': 0.73, 'ph51x4': 4.64,
     'ph51jina': 36.63, 'ph51x5': 2.19, 'ph51x6': 7.45, 'ph51A1': 2.72, 'ph51A2': 3.27, 'ph51A3': 6.89,
     'ph51B1': 2.09, 'ph51B2': 2.76, 'ph51B3': 4.57, 'ph51B4': 4.89, 'ph51C1': 0.92, 'ph51C2': 4.54, 'ph51C3': 7.29,
     'ph51D1': 0.93, 'ph51D2': 4.01, 'ph51D3': 4.39, 'ph51D4': 2.39, 'ph51w1': 3.93, 'ph51w2': 7.37, 'ph51w3': 6.31,
@@ -139,6 +139,7 @@
     'gr51r3': ['gr', 'room', "I should go."],
     'mk51r2': ['mk', 'room', "Grace, please."],
     'ph51r5': ['ph', 'room', "Sit. A little longer."],
+    'ph51r6': ['ph', 'room', "Look at the window. The glass shows what the eye passes over."],
     'ph51k1': ['ph', 'keepsake', "May I hold it? Only for a while."],
     'ph51k2': ['ph', 'keepsake', "Hold the water. Whatever happens, keep it still."],
     'ph51ratana': ['ph', 'keepsake', "Yaṅ-kiñci vittaṁ idha vā huraṁ vā Saggesu vā yaṁ ratanaṁ paṇītaṁ Na no samaṁ atthi Tathāgatena. Idam-pi Buddhe ratanaṁ paṇītaṁ Etena saccena suvatthi hotu. Khayaṁ virāgaṁ amataṁ paṇītaṁ Yad-ajjhagā Sakyamunī samāhito Na tena dhammena sam’atthi kiñci. Idam-pi dhamme ratanaṁ paṇītaṁ Etena saccena suvatthi hotu. Yam-buddha-seṭṭho parivaṇṇayī suciṁ Samādhim-ānantarik’aññam-āhu Samādhinā tena samo na vijjati. Idam-pi dhamme ratanaṁ paṇītaṁ Etena saccena suvatthi hotu."],
@@ -207,7 +208,7 @@
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
     open: ['zv51o1', 'zv51o2', 'mk51o1', 'ph51o1', 'mk51o2', 'gr51o1', 'zv51o3'],
-    room: ['zv51r1', 'ph51r1', 'zv51r2', 'ph51r2', 'zv51r3', 'ph51r3', 'zv51r4', 'ph51r4', 'zv51r5', 'gr51r1', 'mk51r1', 'zv51r6', 'gr51r2', 'gr51r3', 'mk51r2', 'ph51r5'],
+    room: ['zv51r1', 'ph51r1', 'zv51r2', 'ph51r2', 'zv51r3', 'ph51r3', 'zv51r4', 'ph51r4', 'zv51r5', 'gr51r1', 'mk51r1', 'zv51r6', 'gr51r2', 'gr51r3', 'mk51r2', 'ph51r5', 'ph51r6'],
     keepsake: ['ph51k1', 'ph51k2', 'ph51ratana'],
     breaking: ['ph51s1', 'zv51s1', 'zv51s2', 'zv51s3', 'zv51s4'],
     cord: ['ph51c1', 'zv51c1', 'ph51c2', 'ph51c3', 'mk51c1', 'gr51c2', 'gr51c1', 'ph51c4', 'ph51c5', 'zv51c2'],
@@ -413,7 +414,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download (about 29 MB of these). The films and the play cue each by its literal name; until every one
      is, this list keeps them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C1 FX */
-  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51carpet', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51scream', 'u51sizzle', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wburn', 'u51whoosh', 'u51wick', 'u51zip'];
+  const U51_SOUNDS = ['u51band', 'u51bbalc', 'u51bcorr', 'u51bdawn', 'u51bflat', 'u51bloom', 'u51bnight', 'u51bottle', 'u51bowlup', 'u51brass', 'u51breath', 'u51bstair', 'u51bstreet', 'u51bthree', 'u51burn', 'u51busaway', 'u51buzz', 'u51charger', 'u51clock', 'u51closed', 'u51cloth', 'u51clunk', 'u51connect', 'u51cups', 'u51cushion', 'u51dip', 'u51door', 'u51drag', 'u51drawer', 'u51exhale', 'u51facedown', 'u51fantick', 'u51flick', 'u51floor', 'u51foil', 'u51fold', 'u51frames', 'u51fray', 'u51gecko', 'u51glass', 'u51gtick1', 'u51gtick2', 'u51heart', 'u51hinge', 'u51keycard', 'u51keys', 'u51knee', 'u51knock', 'u51knot', 'u51koel', 'u51lap', 'u51liedown', 'u51liftfar', 'u51lighter', 'u51m1blue', 'u51m2room', 'u51m3pull', 'u51m4cord', 'u51m4loop', 'u51m5city', 'u51m6a', 'u51m6b', 'u51m6c', 'u51m7circle', 'u51m8dawnA', 'u51m8dawnB', 'u51m8dawnC', 'u51m8dawnD', 'u51moto', 'u51mynah', 'u51palms', 'u51paper', 'u51phoneup', 'u51plate', 'u51pop', 'u51pour', 'u51press', 'u51rewind', 'u51ring', 'u51setglass', 'u51shoe', 'u51shower', 'u51showeroff', 'u51slam', 'u51slide', 'u51scream', 'u51sizzle', 'u51snap', 'u51sofa', 'u51spill', 'u51spool', 'u51stair', 'u51stand', 'u51strap', 'u51swell', 'u51tap', 'u51taxiin', 'u51taxiout', 'u51threads', 'u51ticklast', 'u51tilestep', 'u51tile', 'u51tinnitus', 'u51tremor', 'u51tube', 'u51unlock', 'u51vice', 'u51visoff', 'u51vison', 'u51walk', 'u51wave', 'u51wburn', 'u51whoosh', 'u51wick', 'u51zip'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's
      4.3, 5, 8, 9 and 12). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v29.0/WORLD.md writes every one of them out for PLAY and FILMS.
@@ -460,7 +461,8 @@
     e4bag: "his own grey canvas bag by his front door, the white thread in it (the plan's 9.7): episode 4 chapter 2's, his",
     e4phone: "his own phone on his dining table: episode 4 chapter 2's, the same man's (props/RECORD.md)",
     w4bigbowl: "Grandmaster Pho's own bowl for the holy water (props/RECORD.md)",
-    w5walllamp: "the wall lights of his corridor: episode 4 chapter 5's walkway lamps",
+    w5shoecab: "a shoe cabinet by a neighbour's door on his corridor (R98): episode 4 chapter 5's, at its size there",
+    w5slippers: "a pair of slippers by his other neighbour's door (R98): episode 4 chapter 5's slippers by the door",
     w5frame: "the two pictures in his passage that tap the wall at three o'clock: episode 4 chapter 5's wall frame"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
@@ -650,6 +652,8 @@
     const BATH = { x0: HX + 4.4, x1: HX + 6.4, z0: -2.5, z1: -1.12 };                     // his bathroom
     const PASS = { x0: HX + 3.0, x1: HX + 4.4, z0: 0.2, z1: 1.8 };                        // the passage to his bedroom
     const CORR = { x0: HX - 9.5, x1: HX + 3.0, z0: -4.3, z1: -2.62 };                     // his corridor
+    /* (R98: its ceiling light bars: where, how long, the batten's section, the ceiling's height, the diffuser and the light) */
+    const CORRBAR = { xs: [HX - 8.3, HX - 5.7, HX - 3.1, HX - 0.5, HX + 2.1], len: 1.2, w: 0.075, h: 0.045, r: 0.014, y: 2.6, glow: 0xf4f8ff, light: 0xe4eeff };
     const BALC = { x0: HX - 4.6, x1: HX + 3.0, z0: 2.62, z1: 4.1, rail: 1.1 };            // his balcony
     const GH = -78.0;                                                                      // the ground under his block
     const EYE = 1.62;
@@ -3290,15 +3294,7 @@
         x.fillStyle = `rgb(${Math.min(255, R * k) | 0},${Math.min(255, G * k) | 0},${Math.min(255, Bl * k) | 0})`; x.fillRect(0, j, 64, 1); }
       return c;
     }
-    /* a carpet's weave and a quiet border pattern (the condominium's corridor) */
-    function wCarpet(seed) {
-      const [c, x] = wCanvas(256, 256), r = rng(seed);
-      x.fillStyle = '#4a4e5a'; x.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 6000; i++) { const v = r(); x.fillStyle = v < 0.5 ? 'rgba(30,32,40,0.3)' : 'rgba(110,114,126,0.22)'; x.fillRect(r() * 256, r() * 256, 1, 1); }
-      x.strokeStyle = 'rgba(150,140,120,0.35)'; x.lineWidth = 3;
-      for (let k = 0; k < 2; k++) { x.beginPath(); x.moveTo(0, 64 + k * 128); for (let u = 0; u <= 256; u += 32) x.lineTo(u, 64 + k * 128 + ((u / 32) % 2 ? -10 : 10)); x.stroke(); }
-      return c;
-    }
+    /* (the corridor's carpet, wCarpet, retired with R98: the corridor is tiled) */
     /* a radial pool of light (a lamp's on a ceiling, a street lamp's on the road): drawn as a picture, never a light */
     const poolTex = (() => { const [c, x] = wCanvas(128, 128);
       const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -3363,7 +3359,9 @@
     const mStoneTop = M({ color: 0x3a3a3c, roughness: 0.28 });
     const mAlu = M({ color: 0x9ea2a6, roughness: 0.4, metalness: 0.5 });
     const mGlassHis = M({ color: 0x9fb2c8, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide });
-    const mCarpet = M({ map: wPic(wCarpet(51022), 1.6, 1.6), roughness: 0.95 });
+    /* (R98: his corridor's floor tiled, as a Singapore block's corridors are: homogeneous 600 mm tiles, a cooler grey than his
+       flat's own porcelain, fine specks through them; it was carpet) */
+    const mCorrTile = M({ map: wPic(wTiles(512, 2, [178, 176, 168], '#77736b', 51031, 0.04, 90), 1.2, 1.2), roughness: 0.35 });
     const mCorrWall = M({ map: wPic(wPaint('#d8cdb8', 51023), 1.4, 1.4), roughness: 0.92, emissive: 0x161208 });
     const mBathTile = M({ map: wPic(wTiles(256, 4, [232, 232, 228], '#b8b8b0', 51024, 0.03), 0.6, 0.6), roughness: 0.25, emissive: 0x3a3a36 });
     const mSlab = M({ color: 0x9a9890, roughness: 0.9 });                              // his block's own concrete
@@ -3731,7 +3729,7 @@
       floor(mPorcelain, PASS.x0, PASS.z0, PASS.x1, PASS.z1, 0);
       floor(mPorcelain, BED.x0, BED.z0, BED.x1, BED.z1, 0);
       floor(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 0);
-      floor(mCarpet, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 0);
+      floor(mCorrTile, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 0);
       floor(mPorcelain, BALC.x0, BALC.z0, BALC.x1, BALC.z1, -0.05);
       /* THE DOORWAYS' FLOORS (R84, Chad: "Yes fix the doorways"): each room's floor stopped at its wall, so where a doorway
          is cut through the wall its thickness had no floor under it, the night's navy showing through
@@ -4110,7 +4108,7 @@
           pic.mt.map = t; pic.mt.color.setHex(0xffffff); pic.mt.needsUpdate = true; }).catch(() => {}); } });
       place('altarCandle', 'w51candle', HIS.altar.x + 0.12, HIS.altar.top, HIS.altar.z - 0.24, 0);
       place('jasmine', 'w51jasmine', HIS.altar.x - 0.04, HIS.altar.top, HIS.altar.z - 0.34, 0);
-      place('bottle', 'w51bottle', HIS.altar.x + 0.14, HIS.altar.top, HIS.altar.z - 0.08, 0); things.bottle.visible = false;   // set down by the film of home (9.4)
+      place('bottle', 'w51bottle', HIS.altar.x + 0.14, HIS.altar.top, HIS.altar.z - 0.08, 0, { done: (m) => bottleWater(m) }); things.bottle.visible = false;   // set down by the film of home (9.4); its water R97
       place('hisSofa', 'w51sofa', HIS.sofa.x, 0, HIS.sofa.z, HIS.sofa.ry, { solid: [2.1, 0.9, 0.9] });
       place('dining', 'w51dintable', HIS.dining.x, 0, HIS.dining.z, HIS.dining.ry, { solid: [HIS.dining.w, HIS.dining.d, 0.9] });
       place('chair1', 'w51dinchair', HIS.chair1.x, 0, HIS.chair1.z, HIS.chair1.ry, { solid: [0.56, 0.6, 0.9] });
@@ -4152,11 +4150,25 @@
         for (const [cx, cy, bw, bh] of [[x0 + w / 2, 0.06, w, fr], [x0 + w / 2, h, w, fr], [x0 + fr / 2, h / 2, fr, h], [x0 + w - fr / 2, h / 2, fr, h]]) {
           const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.05), mAlu); m.position.set(cx, cy, LIV.z1 - 0.035); sd.add(m); owned.push(m.geometry); }
         const gm = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * fr, h - fr), mGlassHis); gm.position.set(x0 + w / 2, h / 2 + 0.03, LIV.z1 - 0.035); sd.add(gm); owned.push(gm.geometry); }
-      /* the corridor: its wall lights, his neighbours' doors */
-      /* (R15, 30 Nov, FILMS-1's clipscan of home: two lamps' backs inside the corridor's wall. Each is set by its own drawn
-         back on the wall's face, 3 mm off it, v19.3) */
-      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) place('corrLamp' + x, 'w5walllamp', x, 1.85, CORR.z0 + 0.02, 0, { lift: 1.5,
-        done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (!bb.isEmpty()) g.position.z += CORR.z0 + 0.003 - bb.min.z; } });
+      /* the corridor: its ceiling light bars, his neighbours' doors (R98, 2 Dec 2026: "The corridor of the player going back
+         to his house can be improved. And those lights mounted on the corridors dont look like singapore. It should ve overhead
+         light bars instead mounted on the ceiling"; the wall lamps gone). A Singapore block's corridor is lit by LIGHT BARS on
+         its ceiling: a long white batten, its opal diffuser a cool white. Made here (a few clean shapes, R13): the batten a
+         rounded section drawn out along the corridor, its diffuser under it, down the corridor's middle; their light painted
+         (below, look 'corr'). By one neighbour's door a shoe cabinet, by the other's a pair of slippers (both episode 4
+         chapter 5's, declared) */
+      { const B = CORRBAR, sh = new THREE.Shape(), w = B.w / 2, h = B.h, r = B.r;
+        sh.moveTo(-w, 0); sh.lineTo(w, 0); sh.lineTo(w, -h + r); sh.quadraticCurveTo(w, -h, w - r, -h); sh.lineTo(-w + r, -h); sh.quadraticCurveTo(-w, -h, -w, -h + r); sh.lineTo(-w, 0);
+        const gB = new THREE.ExtrudeGeometry(sh, { depth: B.len, bevelEnabled: false, curveSegments: 6 }); gB.translate(0, 0, -B.len / 2); gB.rotateY(Math.PI / 2); owned.push(gB);
+        const gD = new THREE.BoxGeometry(B.len - 0.03, 0.004, B.w - 0.016); owned.push(gD);
+        const mB = M({ color: 0xe8e8e4, roughness: 0.55 }), mD = new THREE.MeshBasicMaterial({ color: B.glow }); mats.push(mD);
+        const zc = (CORR.z0 + CORR.z1) / 2;
+        for (const x of B.xs) {
+          const q = new THREE.Mesh(gB, mB); q.position.set(x, B.y, zc); hisG.add(q);
+          const d = new THREE.Mesh(gD, mD); d.position.set(x, B.y - B.h - 0.0015, zc); hisG.add(d);
+        } }
+      place('corrShoes', 'w5shoecab', HX - 5.95, 0, CORR.z0 + 0.185, 0, { parent: hisG, s: 0.35 / 0.53, solid: [0.62, 0.38, 0.75] });
+      place('corrSlippers', 'w5slippers', HX + 1.55, 0, CORR.z0 + 0.42, 12 * Math.PI / 180, { parent: hisG });
       stand('w5frontdoor', HX - 6.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
       stand('w5frontdoor', HX + 1.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
     }
@@ -4329,8 +4341,16 @@
         const fl = new THREE.Sprite(fm); fl.position.set(HIS.altar.x + 0.12, HIS.altar.top + 0.255, HIS.altar.z - 0.24); fl.scale.set(0.022, 0.045, 1); hisG.add(fl);
         pools.push({ q: fl, m: fm, o0: 1, look: 'altar' }); things.altarFlame = fl; }
       things.altarPool = pool(LIV.x0 + 0.01, 1.3, HIS.altar.z, 1.6, 1.4, 0xffa050, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'altar' });
-      /* the corridor's lamps */
-      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) { glow(x, 2.0, CORR.z0 + 0.12, 0.5, 0xffd8a0, 0.6, hisG, 'corr'); pool(x, 1.8, CORR.z0 + 0.003, 1.6, 1.8, 0xffd8a0, 0.2, { rx: 0, parent: hisG, look: 'corr' }); }
+      /* the corridor's light bars' light (R98): a soft glow along each bar, and its cool white laid on the floor under it, on
+         the ceiling round it and on both walls beside it */
+      { const B = CORRBAR, zc = (CORR.z0 + CORR.z1) / 2;
+        for (const x of B.xs) {
+          for (const dx of [-0.4, 0, 0.4]) glow(x + dx, B.y - B.h - 0.02, zc, 0.42, B.light, 0.3, hisG, 'corr');
+          pool(x, 0.004, zc, 2.3, 1.55, B.light, 0.2, { parent: hisG, look: 'corr' });
+          pool(x, B.y - 0.002, zc, 2.0, 1.2, B.light, 0.12, { rx: Math.PI / 2, parent: hisG, look: 'corr' });
+          pool(x, 1.75, CORR.z0 + 0.004, 2.3, 2.1, B.light, 0.09, { rx: 0, parent: hisG, look: 'corr' });
+          pool(x, 1.75, CORR.z1 - 0.004, 2.3, 2.1, B.light, 0.09, { rx: 0, ry: Math.PI, parent: hisG, look: 'corr' });
+        } }
       /* the bathroom's light, spilling out of its open door into the bedroom (9.4: the shower; `bathLight(k)`) */
       things.bathPool = pool(HX + 5.45, 0.004, -0.4, 1.4, 1.6, 0xfff2e0, 0.35, { parent: hisG, look: 'bath' });
       /* DAWN's sun through his glass: long warm patches across his floor (their mullions' gaps between) */
@@ -4512,6 +4532,32 @@
     const ROOMTHINGS = Object.assign({ ON_CLOTH, CLOTH_Y, WIN, MIRROR_X, KNEEL_EYE, GY, STAIR, LOBBY, FRONT, BACKR, UNITS, FILMPLACE, reflect, things }, HER);
     const FLATTHINGS = Object.assign({ LIV, BED, BATH, PASS, CORR, BALC, GH, TOWERS: TOWERS.length, windows: towerWins.length }, HIS);
     /* THE WORLD'S HANDLES for the films and the play (ROOMTHINGS.api, d_play's stage.plan): each a setting, never a timer */
+    /* (R97, 2 Dec 2026: "When grandmaster passes the holy water for the player's altar once the blessing was done, that bottle is
+       empty. It should be filled with water."): THE WATER IN THE BOTTLE, wherever the bottle is seen (on the cloth, floating up
+       to him, carried home, on his altar through the night and the endings). Turned from the glass's own outline: its
+       widest reach at each of `bands` heights, less the glass's `wall`, from its thick `foot` up to its shoulder (the first
+       height whose reach falls under `fill` of the body's), flat on top. Its material is the glass's own, copied (the same
+       program: nothing new built on screen), pale water-blue and clearer, drawn before the glass so the glass lies over it */
+    const BOTTLEWATER = { bands: 40, wall: 0.06, foot: 0.1, fill: 0.86, color: 0x9ec3cb, opacity: 0.5 };
+    function bottleWater(m) {
+      let glass = null; m.traverse(q => { if (!glass && q.isMesh && [].concat(q.material).some(mt => mt && /glass/i.test(mt.name || ''))) glass = q; });
+      if (!glass || glass.userData.water || !glass.geometry.attributes.position) return;
+      const P = glass.geometry.attributes.position, B = BOTTLEWATER, n = B.bands;
+      let y0 = Infinity, y1 = -Infinity; for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const dy = (y1 - y0) / n, rad = new Float32Array(n);
+      for (let i = 0; i < P.count; i++) { const k = Math.min(n - 1, Math.floor((P.getY(i) - y0) / dy)); rad[k] = Math.max(rad[k], Math.hypot(P.getX(i), P.getZ(i))); }
+      for (let k = 0; k < n; k++) if (!(rad[k] > 0)) rad[k] = Math.max(rad[k - 1] || 0, rad[k + 1] || 0);   // (a band with no point takes its neighbours')
+      let body = 0; for (let k = 0; k < n; k++) body = Math.max(body, rad[k]);
+      let top = n - 1; for (let k = Math.floor(n * 0.3); k < n; k++) if (rad[k] < B.fill * body) { top = k - 1; break; }
+      const pts = [new THREE.Vector2(0, y0 + B.foot)];
+      for (let k = 0; k <= top; k++) { const y = y0 + (k + 0.5) * dy; if (y > y0 + B.foot) pts.push(new THREE.Vector2(Math.max(0.001, rad[k] - B.wall), y)); }
+      pts.push(new THREE.Vector2(0, y0 + (top + 0.5) * dy));
+      const gm = [].concat(glass.material).find(mt => mt && /glass/i.test(mt.name || ''));
+      const mat = gm.clone(); mat.name = 'holy water'; mat.color.set(B.color); mat.opacity = B.opacity; mat.transparent = true; mat.depthWrite = false;
+      const geo = new THREE.LatheGeometry(pts, 32); mats.push(mat); owned.push(geo);
+      const w = new THREE.Mesh(geo, mat); w.name = 'the holy water in the bottle'; w.renderOrder = (glass.renderOrder || 0) - 1;
+      glass.add(w); glass.userData.water = true;
+    }
     const WORLD = { things, reflect, look: worldLook, light: worldLight, cloth, herDoor, streetDoor, hisDoor, bedDoor, balconyDoor, shutter,
                     stairTube, bathLight, candleLit, ovenClock, cityWindows, insideHer, state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), refl: reflect.state(), waiting: [...waiting] }) };
     ROOMTHINGS.api = WORLD; FLATTHINGS.api = WORLD;
@@ -7476,7 +7522,7 @@
     const room5 = { t0: 0, ups: 0, phoneAt: 0 };
     const grace5 = { up: false, reflK: 0, reflWant: 0 };
     function roomBegin(found) {
-      play.found = new Set(found); lookAt0(LOOK_OF.room); seatHim(STATION.room.at, KNEEL);
+      play.found = new Set(found); play.glassSaid = false; lookAt0(LOOK_OF.room); seatHim(STATION.room.at, KNEEL);
       fx.waterK = play.found.has('w') ? 1 : 0; fx.pourT = 0;      // (a Continue lands with the water where it was, never rising)
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       warm('room');
@@ -7495,8 +7541,20 @@
       play.busy = true; if (kit) kit.waypoint(null);
       if (before) before();
       for (const n of lines) { if (n === '|') queueGap(1.4); else say(n); }
-      andThen(() => { play.busy = false; got(c); if (roomDone()) roomEnd(); else objectiveFor({ complete: false }); });
+      andThen(() => { play.busy = false; got(c); if (roomDone()) roomEnd(); else if (glassLast()) glassCall(); else objectiveFor({ complete: false }); });
       return true;
+    }
+    /* (R87, 2 Dec 2026: "If the only objective left is the window reflection objective, make the objective label update and
+       change to 'Look at the window reflection'. Also have pho say something to look at the window."; his line picked at
+       Chad's word, R100: "Look at the window. The glass shows what the eye passes over.") Once a sitting, as the window's
+       reflection becomes the one look left: his teacher turns his eyes to the glass and says it, and the order (its own
+       words, objGlass) comes after his words (v21.21) */
+    const glassLast = () => phase === 'room' && looksFound() === 3 && !play.found.has('g') && !play.glassSaid;
+    function glassCall() {
+      play.glassSaid = true; play.busy = true;
+      if (cast.pho) gaze(cast.pho, [SPOT.glass.x, SPOT.glass.y, SPOT.glass.z], { secs: 0.8, reach: 0.7 });
+      say('ph51r6');
+      andThen(() => { play.busy = false; if (cast.pho) gazeRest(cast.pho); objectiveFor({ complete: false }); });
     }
     /* THE FIRST TWO ORDERS: his hands at the jug and at the lighter (a reach of the hands' library), the water rising in the
        bowl, the candle catching (WORLD.candleLit) */
@@ -7518,14 +7576,18 @@
         queueGap(LITFLY.home + 0.2);
       });
     }
-    /* HER PHONE lights up every 20 s (the plan's 8.1), buzzing; she leans toward the door (her look goes over her shoulder) */
+    /* HER PHONE lights up every 20 s (the plan's 8.1), buzzing; she looks down at it (R101; the lab's dbg.lookPhone is this) */
+    const lookPhone5 = () => gaze(cast.grace, [SPOT.herPhone.x, SPOT.herPhone.y, SPOT.herPhone.z], { secs: 0.6, reach: 0.85 });
     function phoneTick(wdt) {
       fx.phoneLit = Math.max(0, fx.phoneLit - wdt / 2.6);
       if (fx.phoneGlow) { const k = smo(c01(fx.phoneLit * 1.6)); fx.phoneGlow.material.opacity = 0.85 * k; if (fx.phoneSpill) fx.phoneSpill.material.opacity = 0.35 * k; }
       if (phase !== 'room' || dayClock.t < room5.phoneAt) return;
       room5.phoneAt = dayClock.t + 20;
       fx.phoneLit = 1; sfx5('u51buzz', 0.45, panTo(SPOT.herPhone.x, SPOT.herPhone.z));
-      if (cast.grace && !grace5.up) { gaze(cast.grace, [HER.door.x, 1.0, HER.door.z], { secs: 0.8, reach: 0.8 }); const run = play.run; after(3.2, () => { if (live(run) && !grace5.up) gazeRest(cast.grace); }); }
+      /* (R101, 2 Dec 2026: "Whenever the phone vibrates, grace look like shes looking up at the ceiling, why dont u make her look
+         down at her phone instead.": her eyes went to the door behind her shoulder at a metre up, and her neck's reach turned
+         that into a look over her shoulder and up. Now she looks down at the phone on the seat beside her as it buzzes) */
+      if (cast.grace && !grace5.up) { lookPhone5(); const run = play.run; after(3.2, () => { if (live(run) && !grace5.up) gazeRest(cast.grace); }); }
       pullFor(3);
     }
     /* M3, the pull: heard wherever the pull is shown (her phone, her standing, the red line), a few seconds at a time */
@@ -8191,6 +8253,7 @@
       /* (his oven's clock at three in the morning: it read the evening's 11:52 all night, FILMS-2's finding, 30 Nov; the
          decision's 3:03 is his phone's, a minute or two on from here) */
       if (WORLD.ovenClock) WORLD.ovenClock('3:01');
+      if (WORLD.bedClock) WORLD.bedClock('3:00');   // (R99: his bedside clock reads three on a Continue too)
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       footSet(found.includes('f') ? 1 : 0);
       if (found.includes('u')) { unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 }); const a = STATION.night.at; yaw.position.set(a.x, yaw.position.y, a.z); yaw.rotation.y = a.ry; pitch.rotation.x = -0.05; }
@@ -9460,8 +9523,8 @@
       keycard: stand('w51keycard', 0, -50, 0, 0, { parent: world }),
       /* the small corked bottle: on the cloth as his teacher fills and corks it (the cord), then in his hands (the hands'
          pass); the one on his altar is the world's (things.bottle) */
-      clothBottle: stand('w51bottle', 0, -50, 0, 0, { parent: world, done: (m) => glassOff1(m) }),
-      handBottle: stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } }),
+      clothBottle: stand('w51bottle', 0, -50, 0, 0, { parent: world, done: (m) => { glassOff1(m); bottleWater(m); } }),
+      handBottle: stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); bottleWater(m); handsPass1(m); } }),
       /* (its paint is the play's: the metal brass and the water poured, laid by stage.plan.bowlLook once it has landed, so the
          film's last picture and the event's first are one bowl: PLAY.md 2) */
       handBowl: stand('w4bigbowl', 0, 0, 0, 0, { parent: nowhere1, lift: 3, near: true, done: (m) => handsPass1(m) })
@@ -9547,12 +9610,24 @@
     function clockSet1(text) { if (text === clockShown1) return; clockShown1 = text; clockX1.clearRect(0, 0, 128, 64); clockX1.fillStyle = 'rgba(0,0,0,0)'; clockX1.fillRect(0, 0, 128, 64);
       clockX1.fillStyle = '#7cf0b8'; clockX1.font = 'bold 40px monospace'; clockX1.textAlign = 'center'; clockX1.textBaseline = 'middle'; clockX1.fillText(text, 64, 34); clockTex1.needsUpdate = true; }
     clockSet1('11:52');
-    whenThing1(things.bedClock, (g, m) => { const bb = new THREE.Box3().setFromObject(m), c = bb.getCenter(new THREE.Vector3());
-      /* (its face looks toward the bed: the clock is turned to it, HIS.clock.ry; laid 4 mm proud of the face's middle) */
-      const f = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), HIS.clock.ry);
-      const d = Math.max(0.005, Math.abs((bb.max.x - bb.min.x) * f.x) / 2 + Math.abs((bb.max.z - bb.min.z) * f.z) / 2);
-      clockFace1.position.set(c.x + f.x * (d + 0.004), c.y + 0.004, c.z + f.z * (d + 0.004)); clockFace1.rotation.set(0, HIS.clock.ry, 0);
-      clockFace1.scale.setScalar(Math.max(0.6, Math.min(2.2, (bb.max.y - bb.min.y) / 0.06))); });
+    /* (R99, 2 Dec 2026: "Also the clock in the player's room, the time numbers are not aligned and centered properly on the face
+       of the clock". The digits were laid from the clock's WORLD box: the clock turned to the bed, that box was 13.5 cm deep
+       for a clock 6.3 cm deep, and they stood about 5 cm in front of its face, sliding across it as the eye moved. Now laid
+       in the clock's OWN frame, a child of its group: its middle and front measured with the group unturned (its display
+       faces +z), the digits centred on the display (CLOCKFACE1: the display's middle and the digits' width as shares of the
+       clock's front, photographed) and `proud` m off its face) */
+    const CLOCKFACE1 = { cx: 0.5, cy: 0.5, w: 0.62, proud: 0.0015 };
+    whenThing1(things.bedClock, (g, m) => {
+      const ry = g.rotation.y; g.rotation.y = 0; g.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(m), gp = g.getWorldPosition(new THREE.Vector3()), k = 1 / (g.scale.x || 1);
+      g.rotation.y = ry; g.updateMatrixWorld(true);
+      const W = bb.max.x - bb.min.x, H = bb.max.y - bb.min.y, C = CLOCKFACE1;
+      g.add(clockFace1);
+      clockFace1.position.set((bb.min.x - gp.x + W * C.cx) * k, (bb.min.y - gp.y + H * C.cy) * k, (bb.max.z - gp.z + C.proud) * k);
+      clockFace1.rotation.set(0, 0, 0);
+      clockFace1.scale.setScalar(W * C.w / 0.075 * k); });
+    /* (the night's own clock: a Continue into the night plays no film of home, and its face stood blank: the play lays 3:00) */
+    WORLD.bedClock = (text) => { clockMat1.opacity = 1; clockSet1(text); };
 
     /* ================================================================ THE FILMS */
     const FILMS1 = {};
@@ -10843,7 +10918,7 @@
        thing in his right hand (kit.hold) and its pose eased in and out, drawn only while they are in the frame */
     PROPS1.handPhone = stand('e4phone', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
     PROPS1.handCard = stand('w51keycard', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
-    PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } });
+    PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); bottleWater(m); handsPass1(m); } });
     /* HIS KEY DISH (the plan's 9.4, 21.0 s: "the keys in a bowl"; THINGS' w51keydish, made in code: 0.16 across, 0.045 tall, its
        floor 0.012 up, its base at 0) on his dining table, 0.2 m from his phone, where the table's shot sees both on a phone and
        a desk; a thing of his flat from now on. His keycard (w51keycard: the card and its keys, 0.15 x 0.087, lying flat)
@@ -13015,7 +13090,7 @@
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
       chant: RATANA, beds: BEDS, releaseSounds: (names) => soundsLetGo(names),
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), layRest: (n) => { const P = cast[n]; if (!P || !P.ready) return false; armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); } if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); } if (P.restHands) restHandsLay(P); thumbTick(); P.group.updateWorldMatrix(true, true); return true; }, flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, lookPhone: lookPhone5, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), layRest: (n) => { const P = cast[n]; if (!P || !P.ready) return false; armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); } if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); } if (P.restHands) restHandsLay(P); thumbTick(); P.group.updateWorldMatrix(true, true); return true; }, flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
@@ -13604,7 +13679,7 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0, 0.9, 1, 0);                                                        // (from the cord's black)
     sfx(0.0, 'u51bcorr', 0.55);                                                // the corridor's hush, the air vents
-    sfx(0.1, 'u51carpet', 0.6); sfx(3.9, 'u51carpet', 0.5); sfxFade(5.3, 5.9, 'u51carpet');   // his steps on carpet, to his door
+    sfx(0.1, 'u51tilestep', 0.6); sfx(3.9, 'u51tilestep', 0.5); sfxFade(5.3, 5.9, 'u51tilestep');   // his steps on the corridor's tiles, to his door (R98)
     sfx(T.m5, 'u51m5city', 0.7);                                               // M5 "Night City": an electric piano, two chords, a pad
     sfx(2.6, 'u51liftfar', 0.3);                                               // a lift's motor far off
     sfx(T.card - 0.36, 'u51keycard', 0.7);                                     // the reader's beep
