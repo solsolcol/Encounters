@@ -1549,6 +1549,7 @@
       /* (his oven's clock at three in the morning: it read the evening's 11:52 all night, FILMS-2's finding, 30 Nov; the
          decision's 3:03 is his phone's, a minute or two on from here) */
       if (WORLD.ovenClock) WORLD.ovenClock('3:01');
+      if (WORLD.bedClock) WORLD.bedClock('3:00');   // (R99: his bedside clock reads three on a Continue too)
       if (kit && kit.vision) { kit.vision(null); kit.vision(false); }
       footSet(found.includes('f') ? 1 : 0);
       if (found.includes('u')) { unseat(); if (kit.pose) kit.pose('standing', { secs: 0.05 }); const a = STATION.night.at; yaw.position.set(a.x, yaw.position.y, a.z); yaw.rotation.y = a.ry; pitch.rotation.x = -0.05; }

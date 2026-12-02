@@ -260,7 +260,7 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0, 0.9, 1, 0);                                                        // (from the cord's black)
     sfx(0.0, 'u51bcorr', 0.55);                                                // the corridor's hush, the air vents
-    sfx(0.1, 'u51carpet', 0.6); sfx(3.9, 'u51carpet', 0.5); sfxFade(5.3, 5.9, 'u51carpet');   // his steps on carpet, to his door
+    sfx(0.1, 'u51tilestep', 0.6); sfx(3.9, 'u51tilestep', 0.5); sfxFade(5.3, 5.9, 'u51tilestep');   // his steps on the corridor's tiles, to his door (R98)
     sfx(T.m5, 'u51m5city', 0.7);                                               // M5 "Night City": an electric piano, two chords, a pad
     sfx(2.6, 'u51liftfar', 0.3);                                               // a lift's motor far off
     sfx(T.card - 0.36, 'u51keycard', 0.7);                                     // the reader's beep

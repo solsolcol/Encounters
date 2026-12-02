@@ -17574,7 +17574,7 @@ const STING_SAMPLE = {
   u51burn: ['u51burn', 1],        // fx, 1.52 s, cue ~0.8: barrier from 32.0 s: each thread meeting the gold; its hit at 0.46 s
   u51busaway: ['u51busaway', 1],  // copy, 7.00 s, cue ~0.8: opening 8.0 s: a bus pulls away (diesel, the air-brake's hiss)
   u51buzz: ['u51buzz', 1],        // copy, 0.45 s, cue ~0.8: the room: her phone's vibration every 20 s; cord 24.0 s
-  u51carpet: ['u51carpet', 1],    // fx, 4.04 s, cue ~0.8: home 0-6 s; its hit at 2.95 s
+  u51tilestep: ['u51tilestep', 1],    // fx, 4.0 s, cue ~0.6: home 0-6 s, his steps on the corridor's tiles (R98; u51carpet retired); its hit at 0.35 s
   u51charger: ['u51charger', 1],  // fx, 0.64 s, cue ~0.8: home 19.0 s; its hit at 0.18 s
   u51clock: ['u51clock', 1],      // copy, 8.12 s, cue ~0.8: home 34 and 45 s: the clock's tick (a loop)
   u51closed: ['u51closed', 1],    // fx, 1.48 s, cue ~0.8: barrier: the circle closing; its hit at 0.02 s

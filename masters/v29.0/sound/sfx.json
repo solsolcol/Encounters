@@ -340,6 +340,16 @@
   "where": "home 0-6 s"
  },
  {
+  "name": "u51tilestep",
+  "secs": 4.0,
+  "loop": false,
+  "takes": 2,
+  "influence": 0.45,
+  "prompt": "A man's footsteps walking unhurried along a tiled corridor floor at night, hard shoe soles tapping softly on smooth floor tiles, a faint echo off painted walls. Clear in the middle and high frequencies, no deep sub bass. No voice, no words.",
+  "family": "fx",
+  "where": "home 0-6 s: his steps to his door on the corridor's tiles (R98: it was carpet, u51carpet, retired)"
+ },
+ {
   "name": "u51keycard",
   "secs": 0.8,
   "loop": false,

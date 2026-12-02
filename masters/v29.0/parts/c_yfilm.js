@@ -809,8 +809,8 @@
       keycard: stand('w51keycard', 0, -50, 0, 0, { parent: world }),
       /* the small corked bottle: on the cloth as his teacher fills and corks it (the cord), then in his hands (the hands'
          pass); the one on his altar is the world's (things.bottle) */
-      clothBottle: stand('w51bottle', 0, -50, 0, 0, { parent: world, done: (m) => glassOff1(m) }),
-      handBottle: stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } }),
+      clothBottle: stand('w51bottle', 0, -50, 0, 0, { parent: world, done: (m) => { glassOff1(m); bottleWater(m); } }),
+      handBottle: stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); bottleWater(m); handsPass1(m); } }),
       /* (its paint is the play's: the metal brass and the water poured, laid by stage.plan.bowlLook once it has landed, so the
          film's last picture and the event's first are one bowl: PLAY.md 2) */
       handBowl: stand('w4bigbowl', 0, 0, 0, 0, { parent: nowhere1, lift: 3, near: true, done: (m) => handsPass1(m) })
@@ -896,12 +896,24 @@
     function clockSet1(text) { if (text === clockShown1) return; clockShown1 = text; clockX1.clearRect(0, 0, 128, 64); clockX1.fillStyle = 'rgba(0,0,0,0)'; clockX1.fillRect(0, 0, 128, 64);
       clockX1.fillStyle = '#7cf0b8'; clockX1.font = 'bold 40px monospace'; clockX1.textAlign = 'center'; clockX1.textBaseline = 'middle'; clockX1.fillText(text, 64, 34); clockTex1.needsUpdate = true; }
     clockSet1('11:52');
-    whenThing1(things.bedClock, (g, m) => { const bb = new THREE.Box3().setFromObject(m), c = bb.getCenter(new THREE.Vector3());
-      /* (its face looks toward the bed: the clock is turned to it, HIS.clock.ry; laid 4 mm proud of the face's middle) */
-      const f = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), HIS.clock.ry);
-      const d = Math.max(0.005, Math.abs((bb.max.x - bb.min.x) * f.x) / 2 + Math.abs((bb.max.z - bb.min.z) * f.z) / 2);
-      clockFace1.position.set(c.x + f.x * (d + 0.004), c.y + 0.004, c.z + f.z * (d + 0.004)); clockFace1.rotation.set(0, HIS.clock.ry, 0);
-      clockFace1.scale.setScalar(Math.max(0.6, Math.min(2.2, (bb.max.y - bb.min.y) / 0.06))); });
+    /* (R99, 2 Dec 2026: "Also the clock in the player's room, the time numbers are not aligned and centered properly on the face
+       of the clock". The digits were laid from the clock's WORLD box: the clock turned to the bed, that box was 13.5 cm deep
+       for a clock 6.3 cm deep, and they stood about 5 cm in front of its face, sliding across it as the eye moved. Now laid
+       in the clock's OWN frame, a child of its group: its middle and front measured with the group unturned (its display
+       faces +z), the digits centred on the display (CLOCKFACE1: the display's middle and the digits' width as shares of the
+       clock's front, photographed) and `proud` m off its face) */
+    const CLOCKFACE1 = { cx: 0.5, cy: 0.5, w: 0.62, proud: 0.0015 };
+    whenThing1(things.bedClock, (g, m) => {
+      const ry = g.rotation.y; g.rotation.y = 0; g.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(m), gp = g.getWorldPosition(new THREE.Vector3()), k = 1 / (g.scale.x || 1);
+      g.rotation.y = ry; g.updateMatrixWorld(true);
+      const W = bb.max.x - bb.min.x, H = bb.max.y - bb.min.y, C = CLOCKFACE1;
+      g.add(clockFace1);
+      clockFace1.position.set((bb.min.x - gp.x + W * C.cx) * k, (bb.min.y - gp.y + H * C.cy) * k, (bb.max.z - gp.z + C.proud) * k);
+      clockFace1.rotation.set(0, 0, 0);
+      clockFace1.scale.setScalar(W * C.w / 0.075 * k); });
+    /* (the night's own clock: a Continue into the night plays no film of home, and its face stood blank: the play lays 3:00) */
+    WORLD.bedClock = (text) => { clockMat1.opacity = 1; clockSet1(text); };
 
     /* ================================================================ THE FILMS */
     const FILMS1 = {};
@@ -2192,7 +2204,7 @@
        thing in his right hand (kit.hold) and its pose eased in and out, drawn only while they are in the frame */
     PROPS1.handPhone = stand('e4phone', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
     PROPS1.handCard = stand('w51keycard', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => handsPass1(m) });
-    PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); handsPass1(m); } });
+    PROPS1.handBottleR = stand('w51bottle', 0, 0, 0, 0, { parent: nowhere1, near: true, done: (m) => { glassOff1(m); bottleWater(m); handsPass1(m); } });
     /* HIS KEY DISH (the plan's 9.4, 21.0 s: "the keys in a bowl"; THINGS' w51keydish, made in code: 0.16 across, 0.045 tall, its
        floor 0.012 up, its base at 0) on his dining table, 0.2 m from his phone, where the table's shot sees both on a phone and
        a desk; a thing of his flat from now on. His keycard (w51keycard: the card and its keys, 0.15 x 0.087, lying flat)

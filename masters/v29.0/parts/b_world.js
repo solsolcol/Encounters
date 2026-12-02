@@ -44,7 +44,8 @@
     e4bag: "his own grey canvas bag by his front door, the white thread in it (the plan's 9.7): episode 4 chapter 2's, his",
     e4phone: "his own phone on his dining table: episode 4 chapter 2's, the same man's (props/RECORD.md)",
     w4bigbowl: "Grandmaster Pho's own bowl for the holy water (props/RECORD.md)",
-    w5walllamp: "the wall lights of his corridor: episode 4 chapter 5's walkway lamps",
+    w5shoecab: "a shoe cabinet by a neighbour's door on his corridor (R98): episode 4 chapter 5's, at its size there",
+    w5slippers: "a pair of slippers by his other neighbour's door (R98): episode 4 chapter 5's slippers by the door",
     w5frame: "the two pictures in his passage that tap the wall at three o'clock: episode 4 chapter 5's wall frame"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
@@ -92,6 +93,8 @@
     const BATH = { x0: HX + 4.4, x1: HX + 6.4, z0: -2.5, z1: -1.12 };                     // his bathroom
     const PASS = { x0: HX + 3.0, x1: HX + 4.4, z0: 0.2, z1: 1.8 };                        // the passage to his bedroom
     const CORR = { x0: HX - 9.5, x1: HX + 3.0, z0: -4.3, z1: -2.62 };                     // his corridor
+    /* (R98: its ceiling light bars: where, how long, the batten's section, the ceiling's height, the diffuser and the light) */
+    const CORRBAR = { xs: [HX - 8.3, HX - 5.7, HX - 3.1, HX - 0.5, HX + 2.1], len: 1.2, w: 0.075, h: 0.045, r: 0.014, y: 2.6, glow: 0xf4f8ff, light: 0xe4eeff };
     const BALC = { x0: HX - 4.6, x1: HX + 3.0, z0: 2.62, z1: 4.1, rail: 1.1 };            // his balcony
     const GH = -78.0;                                                                      // the ground under his block
     const EYE = 1.62;
@@ -232,15 +235,7 @@
         x.fillStyle = `rgb(${Math.min(255, R * k) | 0},${Math.min(255, G * k) | 0},${Math.min(255, Bl * k) | 0})`; x.fillRect(0, j, 64, 1); }
       return c;
     }
-    /* a carpet's weave and a quiet border pattern (the condominium's corridor) */
-    function wCarpet(seed) {
-      const [c, x] = wCanvas(256, 256), r = rng(seed);
-      x.fillStyle = '#4a4e5a'; x.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 6000; i++) { const v = r(); x.fillStyle = v < 0.5 ? 'rgba(30,32,40,0.3)' : 'rgba(110,114,126,0.22)'; x.fillRect(r() * 256, r() * 256, 1, 1); }
-      x.strokeStyle = 'rgba(150,140,120,0.35)'; x.lineWidth = 3;
-      for (let k = 0; k < 2; k++) { x.beginPath(); x.moveTo(0, 64 + k * 128); for (let u = 0; u <= 256; u += 32) x.lineTo(u, 64 + k * 128 + ((u / 32) % 2 ? -10 : 10)); x.stroke(); }
-      return c;
-    }
+    /* (the corridor's carpet, wCarpet, retired with R98: the corridor is tiled) */
     /* a radial pool of light (a lamp's on a ceiling, a street lamp's on the road): drawn as a picture, never a light */
     const poolTex = (() => { const [c, x] = wCanvas(128, 128);
       const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -305,7 +300,9 @@
     const mStoneTop = M({ color: 0x3a3a3c, roughness: 0.28 });
     const mAlu = M({ color: 0x9ea2a6, roughness: 0.4, metalness: 0.5 });
     const mGlassHis = M({ color: 0x9fb2c8, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide });
-    const mCarpet = M({ map: wPic(wCarpet(51022), 1.6, 1.6), roughness: 0.95 });
+    /* (R98: his corridor's floor tiled, as a Singapore block's corridors are: homogeneous 600 mm tiles, a cooler grey than his
+       flat's own porcelain, fine specks through them; it was carpet) */
+    const mCorrTile = M({ map: wPic(wTiles(512, 2, [178, 176, 168], '#77736b', 51031, 0.04, 90), 1.2, 1.2), roughness: 0.35 });
     const mCorrWall = M({ map: wPic(wPaint('#d8cdb8', 51023), 1.4, 1.4), roughness: 0.92, emissive: 0x161208 });
     const mBathTile = M({ map: wPic(wTiles(256, 4, [232, 232, 228], '#b8b8b0', 51024, 0.03), 0.6, 0.6), roughness: 0.25, emissive: 0x3a3a36 });
     const mSlab = M({ color: 0x9a9890, roughness: 0.9 });                              // his block's own concrete
@@ -673,7 +670,7 @@
       floor(mPorcelain, PASS.x0, PASS.z0, PASS.x1, PASS.z1, 0);
       floor(mPorcelain, BED.x0, BED.z0, BED.x1, BED.z1, 0);
       floor(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 0);
-      floor(mCarpet, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 0);
+      floor(mCorrTile, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 0);
       floor(mPorcelain, BALC.x0, BALC.z0, BALC.x1, BALC.z1, -0.05);
       /* THE DOORWAYS' FLOORS (R84, Chad: "Yes fix the doorways"): each room's floor stopped at its wall, so where a doorway
          is cut through the wall its thickness had no floor under it, the night's navy showing through
@@ -1052,7 +1049,7 @@
           pic.mt.map = t; pic.mt.color.setHex(0xffffff); pic.mt.needsUpdate = true; }).catch(() => {}); } });
       place('altarCandle', 'w51candle', HIS.altar.x + 0.12, HIS.altar.top, HIS.altar.z - 0.24, 0);
       place('jasmine', 'w51jasmine', HIS.altar.x - 0.04, HIS.altar.top, HIS.altar.z - 0.34, 0);
-      place('bottle', 'w51bottle', HIS.altar.x + 0.14, HIS.altar.top, HIS.altar.z - 0.08, 0); things.bottle.visible = false;   // set down by the film of home (9.4)
+      place('bottle', 'w51bottle', HIS.altar.x + 0.14, HIS.altar.top, HIS.altar.z - 0.08, 0, { done: (m) => bottleWater(m) }); things.bottle.visible = false;   // set down by the film of home (9.4); its water R97
       place('hisSofa', 'w51sofa', HIS.sofa.x, 0, HIS.sofa.z, HIS.sofa.ry, { solid: [2.1, 0.9, 0.9] });
       place('dining', 'w51dintable', HIS.dining.x, 0, HIS.dining.z, HIS.dining.ry, { solid: [HIS.dining.w, HIS.dining.d, 0.9] });
       place('chair1', 'w51dinchair', HIS.chair1.x, 0, HIS.chair1.z, HIS.chair1.ry, { solid: [0.56, 0.6, 0.9] });
@@ -1094,11 +1091,25 @@
         for (const [cx, cy, bw, bh] of [[x0 + w / 2, 0.06, w, fr], [x0 + w / 2, h, w, fr], [x0 + fr / 2, h / 2, fr, h], [x0 + w - fr / 2, h / 2, fr, h]]) {
           const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.05), mAlu); m.position.set(cx, cy, LIV.z1 - 0.035); sd.add(m); owned.push(m.geometry); }
         const gm = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * fr, h - fr), mGlassHis); gm.position.set(x0 + w / 2, h / 2 + 0.03, LIV.z1 - 0.035); sd.add(gm); owned.push(gm.geometry); }
-      /* the corridor: its wall lights, his neighbours' doors */
-      /* (R15, 30 Nov, FILMS-1's clipscan of home: two lamps' backs inside the corridor's wall. Each is set by its own drawn
-         back on the wall's face, 3 mm off it, v19.3) */
-      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) place('corrLamp' + x, 'w5walllamp', x, 1.85, CORR.z0 + 0.02, 0, { lift: 1.5,
-        done: (m, g) => { g.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(m); if (!bb.isEmpty()) g.position.z += CORR.z0 + 0.003 - bb.min.z; } });
+      /* the corridor: its ceiling light bars, his neighbours' doors (R98, 2 Dec 2026: "The corridor of the player going back
+         to his house can be improved. And those lights mounted on the corridors dont look like singapore. It should ve overhead
+         light bars instead mounted on the ceiling"; the wall lamps gone). A Singapore block's corridor is lit by LIGHT BARS on
+         its ceiling: a long white batten, its opal diffuser a cool white. Made here (a few clean shapes, R13): the batten a
+         rounded section drawn out along the corridor, its diffuser under it, down the corridor's middle; their light painted
+         (below, look 'corr'). By one neighbour's door a shoe cabinet, by the other's a pair of slippers (both episode 4
+         chapter 5's, declared) */
+      { const B = CORRBAR, sh = new THREE.Shape(), w = B.w / 2, h = B.h, r = B.r;
+        sh.moveTo(-w, 0); sh.lineTo(w, 0); sh.lineTo(w, -h + r); sh.quadraticCurveTo(w, -h, w - r, -h); sh.lineTo(-w + r, -h); sh.quadraticCurveTo(-w, -h, -w, -h + r); sh.lineTo(-w, 0);
+        const gB = new THREE.ExtrudeGeometry(sh, { depth: B.len, bevelEnabled: false, curveSegments: 6 }); gB.translate(0, 0, -B.len / 2); gB.rotateY(Math.PI / 2); owned.push(gB);
+        const gD = new THREE.BoxGeometry(B.len - 0.03, 0.004, B.w - 0.016); owned.push(gD);
+        const mB = M({ color: 0xe8e8e4, roughness: 0.55 }), mD = new THREE.MeshBasicMaterial({ color: B.glow }); mats.push(mD);
+        const zc = (CORR.z0 + CORR.z1) / 2;
+        for (const x of B.xs) {
+          const q = new THREE.Mesh(gB, mB); q.position.set(x, B.y, zc); hisG.add(q);
+          const d = new THREE.Mesh(gD, mD); d.position.set(x, B.y - B.h - 0.0015, zc); hisG.add(d);
+        } }
+      place('corrShoes', 'w5shoecab', HX - 5.95, 0, CORR.z0 + 0.185, 0, { parent: hisG, s: 0.35 / 0.53, solid: [0.62, 0.38, 0.75] });
+      place('corrSlippers', 'w5slippers', HX + 1.55, 0, CORR.z0 + 0.42, 12 * Math.PI / 180, { parent: hisG });
       stand('w5frontdoor', HX - 6.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
       stand('w5frontdoor', HX + 1.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
     }
@@ -1271,8 +1282,16 @@
         const fl = new THREE.Sprite(fm); fl.position.set(HIS.altar.x + 0.12, HIS.altar.top + 0.255, HIS.altar.z - 0.24); fl.scale.set(0.022, 0.045, 1); hisG.add(fl);
         pools.push({ q: fl, m: fm, o0: 1, look: 'altar' }); things.altarFlame = fl; }
       things.altarPool = pool(LIV.x0 + 0.01, 1.3, HIS.altar.z, 1.6, 1.4, 0xffa050, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'altar' });
-      /* the corridor's lamps */
-      for (const x of [HX - 8.2, HX - 5.4, HX - 2.4, HX + 0.6]) { glow(x, 2.0, CORR.z0 + 0.12, 0.5, 0xffd8a0, 0.6, hisG, 'corr'); pool(x, 1.8, CORR.z0 + 0.003, 1.6, 1.8, 0xffd8a0, 0.2, { rx: 0, parent: hisG, look: 'corr' }); }
+      /* the corridor's light bars' light (R98): a soft glow along each bar, and its cool white laid on the floor under it, on
+         the ceiling round it and on both walls beside it */
+      { const B = CORRBAR, zc = (CORR.z0 + CORR.z1) / 2;
+        for (const x of B.xs) {
+          for (const dx of [-0.4, 0, 0.4]) glow(x + dx, B.y - B.h - 0.02, zc, 0.42, B.light, 0.3, hisG, 'corr');
+          pool(x, 0.004, zc, 2.3, 1.55, B.light, 0.2, { parent: hisG, look: 'corr' });
+          pool(x, B.y - 0.002, zc, 2.0, 1.2, B.light, 0.12, { rx: Math.PI / 2, parent: hisG, look: 'corr' });
+          pool(x, 1.75, CORR.z0 + 0.004, 2.3, 2.1, B.light, 0.09, { rx: 0, parent: hisG, look: 'corr' });
+          pool(x, 1.75, CORR.z1 - 0.004, 2.3, 2.1, B.light, 0.09, { rx: 0, ry: Math.PI, parent: hisG, look: 'corr' });
+        } }
       /* the bathroom's light, spilling out of its open door into the bedroom (9.4: the shower; `bathLight(k)`) */
       things.bathPool = pool(HX + 5.45, 0.004, -0.4, 1.4, 1.6, 0xfff2e0, 0.35, { parent: hisG, look: 'bath' });
       /* DAWN's sun through his glass: long warm patches across his floor (their mullions' gaps between) */
@@ -1454,6 +1473,32 @@
     const ROOMTHINGS = Object.assign({ ON_CLOTH, CLOTH_Y, WIN, MIRROR_X, KNEEL_EYE, GY, STAIR, LOBBY, FRONT, BACKR, UNITS, FILMPLACE, reflect, things }, HER);
     const FLATTHINGS = Object.assign({ LIV, BED, BATH, PASS, CORR, BALC, GH, TOWERS: TOWERS.length, windows: towerWins.length }, HIS);
     /* THE WORLD'S HANDLES for the films and the play (ROOMTHINGS.api, d_play's stage.plan): each a setting, never a timer */
+    /* (R97, 2 Dec 2026: "When grandmaster passes the holy water for the player's altar once the blessing was done, that bottle is
+       empty. It should be filled with water."): THE WATER IN THE BOTTLE, wherever the bottle is seen (on the cloth, floating up
+       to him, carried home, on his altar through the night and the endings). Turned from the glass's own outline: its
+       widest reach at each of `bands` heights, less the glass's `wall`, from its thick `foot` up to its shoulder (the first
+       height whose reach falls under `fill` of the body's), flat on top. Its material is the glass's own, copied (the same
+       program: nothing new built on screen), pale water-blue and clearer, drawn before the glass so the glass lies over it */
+    const BOTTLEWATER = { bands: 40, wall: 0.06, foot: 0.1, fill: 0.86, color: 0x9ec3cb, opacity: 0.5 };
+    function bottleWater(m) {
+      let glass = null; m.traverse(q => { if (!glass && q.isMesh && [].concat(q.material).some(mt => mt && /glass/i.test(mt.name || ''))) glass = q; });
+      if (!glass || glass.userData.water || !glass.geometry.attributes.position) return;
+      const P = glass.geometry.attributes.position, B = BOTTLEWATER, n = B.bands;
+      let y0 = Infinity, y1 = -Infinity; for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const dy = (y1 - y0) / n, rad = new Float32Array(n);
+      for (let i = 0; i < P.count; i++) { const k = Math.min(n - 1, Math.floor((P.getY(i) - y0) / dy)); rad[k] = Math.max(rad[k], Math.hypot(P.getX(i), P.getZ(i))); }
+      for (let k = 0; k < n; k++) if (!(rad[k] > 0)) rad[k] = Math.max(rad[k - 1] || 0, rad[k + 1] || 0);   // (a band with no point takes its neighbours')
+      let body = 0; for (let k = 0; k < n; k++) body = Math.max(body, rad[k]);
+      let top = n - 1; for (let k = Math.floor(n * 0.3); k < n; k++) if (rad[k] < B.fill * body) { top = k - 1; break; }
+      const pts = [new THREE.Vector2(0, y0 + B.foot)];
+      for (let k = 0; k <= top; k++) { const y = y0 + (k + 0.5) * dy; if (y > y0 + B.foot) pts.push(new THREE.Vector2(Math.max(0.001, rad[k] - B.wall), y)); }
+      pts.push(new THREE.Vector2(0, y0 + (top + 0.5) * dy));
+      const gm = [].concat(glass.material).find(mt => mt && /glass/i.test(mt.name || ''));
+      const mat = gm.clone(); mat.name = 'holy water'; mat.color.set(B.color); mat.opacity = B.opacity; mat.transparent = true; mat.depthWrite = false;
+      const geo = new THREE.LatheGeometry(pts, 32); mats.push(mat); owned.push(geo);
+      const w = new THREE.Mesh(geo, mat); w.name = 'the holy water in the bottle'; w.renderOrder = (glass.renderOrder || 0) - 1;
+      glass.add(w); glass.userData.water = true;
+    }
     const WORLD = { things, reflect, look: worldLook, light: worldLight, cloth, herDoor, streetDoor, hisDoor, bedDoor, balconyDoor, shutter,
                     stairTube, bathLight, candleLit, ovenClock, cityWindows, insideHer, state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), refl: reflect.state(), waiting: [...waiting] }) };
     ROOMTHINGS.api = WORLD; FLATTHINGS.api = WORLD;

@@ -118,7 +118,8 @@
   "harm": true,
   "hit": 2.95,
   "why": "a: 2 % where a phone plays, loudest 50 ms -19.5 dBFS; HARMONISED (a phone plays under 35 % of it); it ended on its own sound: its last 0.12 s faded",
-  "tail": 0.12
+  "tail": 0.12,
+  "retired": "R98 (2 Dec 2026): his corridor is tiled now (\"The corridor of the player going back to his house can be improved\"): his steps on it are u51tilestep"
  },
  "u51charger": {
   "kind": "fx",
@@ -876,5 +877,14 @@
   "where": "cord (R94): the packet sizzles, smoke rising from it",
   "hit": 0.15,
   "why": "b: 100 % where a phone plays, loudest 50 ms -13.8 dBFS (others, phone/loudest: a 1.00/-17.0)"
+ },
+ "u51tilestep": {
+  "kind": "fx",
+  "take": "u51tilestep_b",
+  "where": "home 0-6 s: his steps to his door on the corridor's tiles (R98; it was carpet)",
+  "hit": 0.35,
+  "why": "b: distinct steps, 89 % where a phone plays, peak -6.5 dBFS, 4.4 dB of swing (a: 76 %, its steps blurred together, 1.8 dB of swing); levelled to -18 (its loudest 50 ms), so the limiter takes 3 dB of its heels, not 7",
+  "tail": 0.12,
+  "level": -18
  }
 }
