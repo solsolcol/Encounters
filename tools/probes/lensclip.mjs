@@ -281,6 +281,10 @@ export const LIB = () => {
 export const frames = (p, n = 3) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 export const VIEWS = { phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, desktop: { viewport: { width: 1280, height: 800 } } };
 export async function boot(p, CH, log, errs) {
+  /* (CHFILE=<a chapter file on disk>: that chapter served in place of the snapshot's own, so a chapter's change is
+     photographed on the last build's assets without building again; e5c1lab.mjs's own way) */
+  if (process.env.CHFILE) { const src = fs.readFileSync(process.env.CHFILE, 'utf8');
+    await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: src })); }
   p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   p.on('console', m => { if (m.type() === 'error' || /failed|threw/i.test(m.text())) errs.push('CONSOLE ' + m.text().slice(0, 240)); });
   await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 240000 });
