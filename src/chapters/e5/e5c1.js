@@ -7791,6 +7791,40 @@
           if (d > 0.003) K.n++; if (d > K.sink && d < 0.08) K.sink = +d.toFixed(3); if (-d < K.clear && d < 0.08) K.clear = +(-d).toFixed(3); } }
       return out;
     }
+    /* R106 (Chad, 2 Dec 2026: "Cant you see the hands clipping into each other? One hand should be above the other"): where
+       her two hands cross in her lap, the LOWER hand's top (the highest of its skin in each 1.2 cm cell, every triangle laid
+       into the cells it covers, as lapTop reads a lap) against every point of the UPPER hand over it: `deep` the most a point
+       of the upper hand stands under the lower's top (a clip), `n` how many more than 3 mm under, `over` how many of its
+       points lie over the lower hand at all, `gap` the least clearance there (under 0: a clip). handSink measures each hand
+       against her thighs and never saw this (build 24) */
+    function handOver(who, up = 'Right') {
+      const P = cast[who]; if (!P || !P.ready) return null;
+      const lo = up === 'Right' ? 'Left' : 'Right', C = 0.012, M = new Map(), v = new THREE.Vector3();
+      if (P.lift5) { armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) uprightLay(P); if (P.restLegs) seatLegsLay(P); liftLay5(P); }   // (as play lays her)
+      P.group.updateMatrixWorld(true);
+      const key = (i, k) => i * 4096 + k, out = { up, n: 0, over: 0, deep: 0, gap: null, pts: 0 };
+      for (const q of P.lv[1] || []) { if (!q || !q.isSkinnedMesh) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight, ix = q.geometry.index; if (!pos || !si || !sw) continue;
+        const side = q.skeleton.bones.map(b => (/(Left|Right)Hand/.exec(b.name) || [])[1] || '');
+        const W = new Float32Array(pos.count * 3), S = new Uint8Array(pos.count);
+        for (let i = 0; i < pos.count; i++) { let wl = 0, wu = 0; for (let c = 0; c < 4; c++) { const sd = side[si.getComponent(i, c)]; if (sd === lo) wl += sw.getComponent(i, c); else if (sd === up) wu += sw.getComponent(i, c); }
+          if (wl < 0.5 && wu < 0.5) continue; q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          W[3 * i] = v.x; W[3 * i + 1] = v.y; W[3 * i + 2] = v.z; S[i] = wl >= 0.5 ? 1 : 2;
+          if (S[i] === 1) { const k = key(Math.round(v.x / C), Math.round(v.z / C)); if (!(M.get(k) >= v.y)) M.set(k, v.y); } }
+        if (ix) { const t = ix.array;
+          for (let j = 0; j < t.length; j += 3) { const a = t[j], b = t[j + 1], c = t[j + 2]; if (S[a] !== 1 || S[b] !== 1 || S[c] !== 1) continue;
+            const ax = W[3 * a], az = W[3 * a + 2], bx = W[3 * b], bz = W[3 * b + 2], cx = W[3 * c], cz = W[3 * c + 2];
+            const den = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(den) < 1e-12) continue;
+            const i0 = Math.round(Math.min(ax, bx, cx) / C), i1 = Math.round(Math.max(ax, bx, cx) / C), k0 = Math.round(Math.min(az, bz, cz) / C), k1 = Math.round(Math.max(az, bz, cz) / C);
+            for (let ii = i0; ii <= i1; ii++) for (let kk = k0; kk <= k1; kk++) { const px = ii * C, pz = kk * C;
+              const l0 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / den, l1 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / den, l2 = 1 - l0 - l1;
+              if (l0 < -0.01 || l1 < -0.01 || l2 < -0.01) continue;
+              const y = l0 * W[3 * a + 1] + l1 * W[3 * b + 1] + l2 * W[3 * c + 1], kq = key(ii, kk); if (!(M.get(kq) >= y)) M.set(kq, y); } } }
+        for (let i = 0; i < pos.count; i++) { if (S[i] !== 2) continue; out.pts++;
+          const top = M.get(key(Math.round(W[3 * i] / C), Math.round(W[3 * i + 2] / C))); if (top === undefined) continue; out.over++;
+          const d = top - W[3 * i + 1]; if (d > out.deep) out.deep = d; if (out.gap === null || -d < out.gap) out.gap = -d; if (d > 0.003) out.n++; } }
+      out.deep = +out.deep.toFixed(3); if (out.gap !== null) out.gap = +out.gap.toFixed(3);
+      return out;
+    }
     /* (and the knobs of her seat, turned live for the lab: `dy` her height (+ lower), each ankle's place in her own frame
        (`ankZ` ahead of her place, `ankX` aside), each knee's pole, her trunk (`upright`, uprightLay's own terms) and her
        hands (`hands`, restHands' own terms, or false) */
@@ -13619,7 +13653,7 @@
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
       chant: RATANA, beds: BEDS, releaseSounds: (names) => soundsLetGo(names),
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, lookPhone: lookPhone5, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, graceLift: (R, L) => { const P = cast.grace; if (!P || !P.lift5) return null; if (R != null) P.lift5.O = Object.assign({}, P.lift5.O, { R, L: L != null ? L : P.lift5.O.L }); return Object.assign({}, P.lift5.O); }, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), layRest: (n) => { const P = cast[n]; if (!P || !P.ready) return false; armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); } if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); } if (P.restHands) restHandsLay(P); thumbTick(); P.group.updateWorldMatrix(true, true); return true; }, flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, lookPhone: lookPhone5, bowl: BOWLFIT, sofaRest: SOFAREST, altarRest: ALTARREST, held: () => ({ bowl: brk.held, phone: phone5.g }), legScan, seatScan, graceTune, armRead, handSink, handRead, handOver, graceLift: (R, L) => { const P = cast.grace; if (!P || !P.lift5) return null; if (R != null) P.lift5.O = Object.assign({}, P.lift5.O, { R, L: L != null ? L : P.lift5.O.L }); return Object.assign({}, P.lift5.O); }, handsFlat: (who, w) => handsFlat(cast[who], w), twistProof, layHands: () => thumbTick(), lapTop: (n) => lapTop(cast[n]), layRest: (n) => { const P = cast[n]; if (!P || !P.ready) return false; armsBack(P); P.group.updateWorldMatrix(true, true); if (P.upr) { uprightLay(P); P.group.updateMatrixWorld(true); } if (P.restLegs) { seatLegsLay(P); P.group.updateMatrixWorld(true); } if (P.restHands) restHandsLay(P); thumbTick(); P.group.updateWorldMatrix(true, true); return true; }, flAt, fl: FL, lab: LAB, thumb: THUMB, curlM: CURL_M, clasp: (who, C, re) => claspHands(cast[who], C, re), fn: { span, rest, take, pose, hold, put, gaze } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
