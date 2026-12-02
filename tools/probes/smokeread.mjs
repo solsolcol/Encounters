@@ -30,7 +30,8 @@ const read = (COLOR) => p.evaluate((COLOR) => {
   return out; }, COLOR);
 for (const t of TS) {
   await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(4);
-  const r = await read(COLOR); log('VIS', t, JSON.stringify({ shown: r.shown, vision: r.vision, ops: r.ops.slice(0, 12), ndc: r.ndc.slice(0, 6), world: r.world.slice(0, 4) }));
+  const r = await read(COLOR), ys = r.ndc.map(n => n[1]), inBand = r.ndc.filter(n => Math.abs(n[0]) <= 1 && Math.abs(n[1]) <= 0.78).length;
+  log('VIS', t, JSON.stringify({ shown: r.shown, inBand, ndcY: ys.length ? [Math.min(...ys), Math.max(...ys)] : null, vision: r.vision, ops: r.ops.slice(0, 12), world: r.world.slice(0, 3) }));
   await p.screenshot({ path: `${OUT}/vis-${t}.png`, timeout: 240000 });
 }
 /* the vision kept shut: the kit's vision answers its state but opens nothing */
