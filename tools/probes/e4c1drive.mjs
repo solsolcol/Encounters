@@ -17,9 +17,12 @@ const OPT = process.env.OPT || 'A', OPT_I = 'ABCD'.indexOf(OPT);
 const ASK = process.env.ASK || 'all', LED = process.env.LED || 'fact', CHG = process.env.CHG || 'right';
 const OUT = process.env.OUT || '/tmp/e4c1drive';
 fs.mkdirSync(OUT, { recursive: true });
-const W = 390, H = 844;
+/* (v29.1, R121) VIEW=desktop: 1280 x 800, the mouse and the keys (a new game lands with the mouse LOCKED: E presses, as
+   the badge says; a window's buttons are clicked) */
+const DESK = process.env.VIEW === 'desktop';
+const W = DESK ? 1280 : 390, H = DESK ? 800 : 844;
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+const ctx = await b.newContext(DESK ? { viewport: { width: W, height: H }, deviceScaleFactor: 1 } : { viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
 const p = await ctx.newPage();
 const errs = [];
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message + ' | ' + String(e.stack || '').split('\n').slice(1, 3).join(' ')));
@@ -27,7 +30,7 @@ p.on('console', m => { if (m.type() === 'error' || /failed|threw/i.test(m.text()
 const T0 = Date.now(), el = () => ((Date.now() - T0) / 1000).toFixed(0) + 's', log = (...a) => console.log(el(), ...a);
 const wait = (ms) => p.waitForTimeout(ms);
 const frames = (n = 3) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
-const tap = (x, y) => p.touchscreen.tap(Math.round(x), Math.round(y));
+const tap = (x, y) => DESK ? p.mouse.click(Math.round(x), Math.round(y)) : p.touchscreen.tap(Math.round(x), Math.round(y));
 let shotN = 0;
 const shot = async (tag) => { try { await p.screenshot({ path: `${OUT}/${String(++shotN).padStart(2, '0')}-${tag}.jpg`, quality: 65, timeout: 240000 }); } catch { /* a slow frame */ } };
 const box = (sel) => p.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return null;
@@ -79,6 +82,8 @@ async function aimAt(s, move = true) {
 async function press(s) {
   const kneeling = await p.evaluate(() => { const S = window.__enc.stage; return !!(S.play && S.play.state && S.play.state.kneeling); });
   await aimAt(s, !kneeling);
+  /* (R121) a desktop with the mouse locked: E, as the badge says */
+  if (DESK && await p.evaluate(() => !!document.pointerLockElement)) { await p.keyboard.press('KeyE'); await frames(2); if (await gone(s.id)) return 'E'; }
   /* 1 · the badge, as a thumb taps it */
   const bg = await box('#interact .ibadge');
   if (bg) { await tap(bg.x, bg.y); await frames(2); if (await gone(s.id)) return 'badge'; }
