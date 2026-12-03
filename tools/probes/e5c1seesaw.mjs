@@ -3,14 +3,19 @@
    picture under its title); START tapped as a finger taps it; left alone a moment (photographed tipped, its high side lit,
    the bowl tipped with it); then the high side tapped by real touches each frame for a few seconds (photographed near
    level); the event's state printed at each step (tilt, flips, taps, share level) and every page error.
-     ENC_DIST=<snapshot> CHROMIUM_PATH=... [OUT=dir] [HOLD=4] node tools/probes/e5c1seesaw.mjs */
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... [OUT=dir] [HOLD=4] [VIEW=desktop INPUT=keys|mouse] node tools/probes/e5c1seesaw.mjs
+   (v29.1, R117) VIEW=desktop: 1280 x 800, the mouse and the keys; START clicked; the high side pressed with A or D
+   (INPUT=keys, the brief's own words) or clicked on its half of the screen (INPUT=mouse) */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c1seesaw'; fs.mkdirSync(OUT, { recursive: true });
 const HOLD = +(process.env.HOLD || 4);
+const DESK = process.env.VIEW === 'desktop', INPUT = process.env.INPUT || 'keys';
+const W0 = DESK ? 1280 : 390, H0 = DESK ? 800 : 844;
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+const ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }
+                                    : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 300)); });
@@ -25,7 +30,7 @@ await p.evaluate(() => window.__enc.stage.setPhase('breaking'));
 await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !!(d && d.briefing); }, null, { timeout: 300000, polling: 300 });
 await frames(10);
 await p.screenshot({ timeout: 240000, path: `${OUT}/1-brief.png` }); console.log('PIC brief', JSON.stringify(await ev()));
-const tap = async (x, y) => { const c = await p.context().newCDPSession(p);
+const tap = async (x, y) => { if (DESK) { await p.mouse.click(x, y); return; } const c = await p.context().newCDPSession(p);
   await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await c.detach(); };
 /* (R90: the chant's caption at its tallest, two lines of Pali over two of their meaning, up from before START, so the
    seesaw is measured against it while the round is live: measured after a wait instead, the first round had already been
@@ -45,7 +50,7 @@ await p.screenshot({ timeout: 240000, path: `${OUT}/2-tipped.png` }); console.lo
 /* the high side tapped each frame for HOLD seconds of the event's clock (a finger's real touches through CDP) */
 const t0 = (await ev()).t; let n = 0;
 for (;;) { const d = await ev(); if (!d || d.t > t0 + HOLD) break;
-  if (Math.abs(d.sa) > 0.03) { await tap(d.sa > 0 ? 70 : 320, 520); n++; } else await frames(1); }
+  if (Math.abs(d.sa) > 0.03) { if (DESK && INPUT === 'keys') await p.keyboard.press(d.sa > 0 ? 'KeyA' : 'KeyD'); else await tap(d.sa > 0 ? Math.round(W0 * 0.18) : Math.round(W0 * 0.82), Math.round(H0 * 0.62)); n++; } else await frames(1); }
 await p.screenshot({ timeout: 240000, path: `${OUT}/3-held.png` }); console.log('PIC held', n, 'taps', JSON.stringify(await ev()));
 console.log('errors', errs.length ? errs.join('\n') : 'none');
 await b.close();

@@ -964,7 +964,11 @@
           for (const s of [-1, 1]) boxW(mFr, x + s * 0.585, 1.07, Z + 0.024, 0.05, 2.14, 0.045, 1 | 4 | 8);
           boxW(mFr, x, 2.165, Z + 0.024, 1.22, 0.06, 0.045, 1 | 16 | 32);
           bar(mRail, [x - 0.05, 0.98, Z + 0.07], [x - 0.05, 1.18, Z + 0.07], 0.01, 8); bar(mRail, [x + 0.05, 0.98, Z + 0.07], [x + 0.05, 1.18, Z + 0.07], 0.01, 8);
-          const tS = art(256, 64, (c, w, h) => { c.fillStyle = '#f2f2ee'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; c.font = 'bold 30px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ELECTRICAL RISER', w / 2, h / 2 + 1); });
+          /* (v29.1, R117: on a desktop the plate read "LECTRICAL RISE": at 30 px the words were wider than the plate's 256; the
+             size now fitted to nine tenths of it) */
+          const tS = art(256, 64, (c, w, h) => { c.fillStyle = '#f2f2ee'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; let fs = 30; c.font = 'bold ' + fs + 'px Arial, Helvetica, sans-serif';
+            const tw = c.measureText('ELECTRICAL RISER').width; if (tw > w * 0.9) { fs = Math.floor(fs * w * 0.9 / tw); c.font = 'bold ' + fs + 'px Arial, Helvetica, sans-serif'; }
+            c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ELECTRICAL RISER', w / 2, h / 2 + 1); });
           const mS = M({ map: tS, roughness: 0.5 });
           const qs = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.075), mS); qs.position.set(x + 0.28, 1.42, Z + 0.0372); hisG.add(qs); owned.push(qs.geometry); }
         /* COIR MATS at the three doors: a woven brown, a darker border */
@@ -1342,6 +1346,22 @@
         /* (no `have()` here: it reads only this chapter's own keys, and the photograph is a reused one, declared in `reuseInEpisode`; a
            missing file reads as null and the frame keeps its plain picture) */
         if (!pic) return;
+        /* (v29.1, R117: the desktop's pictures of the film of home showed the frame empty, a flat blue-grey: the model's
+           picture face came with NO texture coordinates, so the photograph was drawn as the one pixel at its corner, the
+           light grey behind him darkened by the room. Coordinates laid across the face here, as glTF lays them: from its
+           top left as he who faces it sees it, the face's own up the model's up laid into its plane) */
+        if (!pic.q.geometry.attributes.uv) {
+          const g = pic.q.geometry, P = g.attributes.position, N = g.attributes.normal, n = new THREE.Vector3(), t = new THREE.Vector3();
+          if (N) for (let i = 0; i < N.count; i++) n.add(t.fromBufferAttribute(N, i));
+          if (n.lengthSq() < 1e-10) n.set(0, 0, 1);
+          n.normalize();
+          const up = new THREE.Vector3(0, 1, 0).addScaledVector(n, -n.y).normalize(), right = new THREE.Vector3().crossVectors(up, n).normalize();
+          const uv = new Float32Array(P.count * 2); let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+          for (let i = 0; i < P.count; i++) { t.fromBufferAttribute(P, i); const u = t.dot(right), v = t.dot(up); uv[2 * i] = u; uv[2 * i + 1] = v;
+            u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+          for (let i = 0; i < P.count; i++) { uv[2 * i] = (uv[2 * i] - u0) / Math.max(1e-6, u1 - u0); uv[2 * i + 1] = 1 - (uv[2 * i + 1] - v0) / Math.max(1e-6, v1 - v0); }
+          g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        }
         pic.q.geometry.computeBoundingBox(); const bb = pic.q.geometry.boundingBox, d = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z].sort((a, b) => b - a), qa = d[1] / Math.max(1e-4, d[0]);   // (portrait: width over height)
         loadImageTexture('w3t_hpicpho', 'image/jpeg').then(t => { if (!t || !alive) return; madeTex.push(t);
           const ia = t.image.width / t.image.height; if (ia > qa) { t.repeat.set(qa / ia, 1); t.offset.set((1 - qa / ia) / 2, 0); } else { t.repeat.set(1, ia / qa); t.offset.set(0, (1 - ia / qa) / 2); }
@@ -1365,7 +1385,26 @@
       place('aircon', 'w51aircon', HIS.aircon.x, HIS.aircon.y, HIS.aircon.z, HIS.aircon.ry);
       place('kettle', 'w51kettle', HIS.kettle.x, 0.92, HIS.kettle.z, 0.4);
       place('hisBag', 'e4bag', HIS.bag.x, 0, HIS.bag.z, HIS.bag.ry);                                // his grey canvas bag by the door, the white thread in it (9.7)
-      HIS.frames.forEach((f, i) => place('frame' + i, 'w5frame', f.x, f.y, f.z, Math.PI, { s: 0.55 }));
+      /* (v29.1, R117: on a desktop at three o'clock the two frames in his passage hung EMPTY, their white card bare: the
+         frame is episode 4 chapter 5's, whose card is the chapter's to fill (e4c5 laid its ink landscapes on it). Two prints
+         of his own, painted here and nobody in them: a sea at first light and hills in mist, each laid on the card where
+         e4c5 laid its own, in the frame's own measure, so it hangs and taps with the frame) */
+      const framePics = [
+        (c, w, h) => { const sky = c.createLinearGradient(0, 0, 0, h * 0.58); sky.addColorStop(0, '#7f9fc4'); sky.addColorStop(0.65, '#e7c9a8'); sky.addColorStop(1, '#f3dcc0');
+          c.fillStyle = sky; c.fillRect(0, 0, w, h * 0.58);
+          c.fillStyle = 'rgba(255,240,215,0.9)'; c.beginPath(); c.arc(w * 0.66, h * 0.55, 18, 0, Math.PI * 2); c.fill();
+          const sea = c.createLinearGradient(0, h * 0.58, 0, h); sea.addColorStop(0, '#9fb3c6'); sea.addColorStop(1, '#4f6a86'); c.fillStyle = sea; c.fillRect(0, h * 0.58, w, h * 0.42);
+          c.fillStyle = 'rgba(255,236,205,0.5)'; for (let k = 0; k < 14; k++) { const ww = 70 - k * 4; c.fillRect(w * 0.66 - ww / 2, h * 0.6 + k * 8, ww, 2); }
+          c.fillStyle = 'rgba(60,70,90,0.35)'; c.fillRect(0, h * 0.575, w, 2); },
+        (c, w, h) => { const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#d9e2e4'); sky.addColorStop(1, '#eef0ea'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
+          const ridge = (base, amp, col, seed) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, h);
+            for (let x = 0; x <= w; x += 8) c.lineTo(x, base - amp * (0.5 + 0.5 * Math.sin(x * 0.012 + seed) * Math.cos(x * 0.005 + seed * 2))); c.lineTo(w, h); c.fill(); };
+          ridge(h * 0.55, 60, 'rgba(120,140,150,0.55)', 1); ridge(h * 0.7, 50, 'rgba(80,100,110,0.7)', 2.3); ridge(h * 0.85, 40, 'rgba(50,66,72,0.85)', 4.1);
+          c.fillStyle = 'rgba(240,242,238,0.35)'; c.fillRect(0, h * 0.62, w, 22); }];
+      HIS.frames.forEach((f, i) => place('frame' + i, 'w5frame', f.x, f.y, f.z, Math.PI, { s: 0.55, done: (m) => {
+        const [pc, px] = wCanvas(512, 320); framePics[i % 2](px, 512, 320);
+        const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.33), M({ map: tex(done(THREE, pc, false)), roughness: 0.6 }));
+        pm.position.set(0, 0.2305, 0.0255); m.add(pm); owned.push(pm.geometry); } }));
       /* the balcony: two plastic chairs, his clothes rack, a plant */
       place('bchair1', 'w51bchair', HX - 3.4, -0.05, 3.3, 0.3); place('bchair2', 'w51bchair', HX - 2.6, -0.05, 3.4, -0.2);
       place('rack', 'w51rack', HX + 1.9, -0.05, 3.35, 0);
