@@ -405,7 +405,7 @@ Each found by measurement on the live build (docs/V29.1-OLDER-BATCH.md, C7) and 
    e2c4 4, e3c1 4, e3c2 1, e3c3 2, the haunting 2): many may end on a breath or a shout by design. Old chapters: never
    started unasked.
 
-### C16 · R120 to R124's checks: one thing put to him, three listed (3 Dec 2026)
+### C16 · R120 to R124's checks: one thing put to him, four listed (3 Dec 2026)
 
 Found by code and by measure (docs/V29.1-OLDER-BATCH.md §7); everything else they found was fixed in the batch.
 1. PUT TO HIM (it changes how every later chapter is lit on his phone: CLAUDE.md v19.2): episode 1 chapter 1's fire light
@@ -424,6 +424,12 @@ Found by code and by measure (docs/V29.1-OLDER-BATCH.md §7); everything else th
    cells), as since v25.0.
 4. LISTED (episode 5 chapter 1, small): hairline dotted seams along a few wall and door edges on a desktop
    (tools/probes/cracks.mjs measures them by colour).
+5. LISTED (the engine's Spirit Vision, build 6's measure): its glowing things are drawn on a layer half the screen's size
+   with no smoothing (src/vision.js V.spirit), so a thin red line far off and nearly level climbs in steps and reads as a
+   broken dashed line (episode 5 chapter 1's ending C at 20.4 s, its threads across his floor; DUMP=1 in
+   tools/probes/e5c1ends.mjs names each one, its red pixels read row by row: whole lines, about two pixels thick). The
+   cure is that layer drawn smoothed, as the world is; it changes how the vision looks in episode 4 chapters 4 and 5 too,
+   so it is his word.
 
 ## D. Not built yet
 
