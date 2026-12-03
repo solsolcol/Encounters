@@ -394,6 +394,10 @@ Each found by measurement on the live build (docs/V29.1-OLDER-BATCH.md, C7) and 
    kneel (where the Nang Kwak sat). The fix if he wants it: the piece a few cm across the tray.
 3. Episode 4 chapter 1, the endings' own music at the samnak (A's tender khaen, B's questioning phin, D's warm Thai folk
    and phin; C's is a dark pulse already): each the outcome's own feeling; made darker only on his word.
+5. (R116's blind look, 3 Dec 2026) Pong's seated hands in episode 4 chapter 2 (his own cross-legged take holds them
+   hanging beside his knees, fingers spread): CLOSED AT HIS WORD (R119, "Keep it as it is"): his take stays as delivered,
+   here and in e4c1's samnak; never ask again. Pong's floor spot moved to x 1.5, z 0 at build 4 (deploy
+   6b11c65a49019974a7eacc8d): in no close shot on a phone, 16:10 or 16:9.
 4. LISTED, NOT TOUCHED (a lead, never verified by ear): the voice pickers of masters/v25.0 to v29.0 read a take's end from
    the mp3's container length and some transcribed with the script as their prompt (fixed in masters/v29.1/voices/
    pick.py). A scan of every shipped line's last 10 ms against its own speech (no credits) found none cut in episodes 4
