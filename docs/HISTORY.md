@@ -9774,6 +9774,16 @@ What the baseline contains, by release:
   player's resting hand; the six cues of the samnak's endings A, B and D made dark (no khaen, no phin; ending D's solo
   cello as a viola, the cello lost on a phone; 16,140 ElevenLabs credits), each at the loudness of the cue it replaced,
   his reels for his ear. The yard music's take d stays (a pick "all of it" does not make).
+  R116 the same day ("What is still not done? Did you check comprehensively"): real-input play-throughs, a low phone and a
+  blind look at every changed picture; build 4 (deploy `6b11c65a49019974a7eacc8d`): Pong's floor spot (x 1.5, z 0) picked
+  from fifteen measured, out of every desktop close shot. R119 ("Keep it as it is"): Pong's own floor take, closed. R120
+  to R124 ("You should know logically with the changes u made, what else could break"): every change read for what it
+  touches, by code and by measure (docs/V29.1-OLDER-BATCH.md §7); build 5 (deploy `6b11e99825623ae54c82e53f`): e3c5's
+  look after the incense onto the one bowl that answers a press, its carried things freed when the chapter is left; a
+  Continue into e4c2's decision puts Pong at the shutter; the visit's last desktop shot holds him whole; his walk to the
+  shutter round Ton's carton; e5c1's film hold widens the lens for what the pull cannot hold, inside the film's bars (the
+  stair holds both climbers on a desk, the cord film's shots of Grace hold Marcus); the menu and leak harnesses read the
+  game's own facts; the browser queue in turn. Put to Chad: chapter 1's fire light, carried into every Continue.
 
 ## The sheet, version by version
 
