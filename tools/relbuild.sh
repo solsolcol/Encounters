@@ -22,7 +22,8 @@ exec 7>/tmp/encounters-build.lock; flock 7
 cd "$ROOT" || exit 2
 H=$(git rev-parse --short HEAD); echo "relbuild: HEAD $(git log --oneline -1 | cut -c1-110)"
 # the generated chapters: key, chapter file, its assembler's folder
-GEN="e4c4:src/chapters/e4/e4c4.js:masters/v27.0 e4c5:src/chapters/e4/e4c5.js:masters/v28.0 e5c1:src/chapters/e5/e5c1.js:masters/v29.0"
+# (v29.1) episode 4's chapters 2 and 3 too: their assemblers copy from frozen copies of the chapter before (pinned/)
+GEN="e4c2:src/chapters/e4/e4c2.js:masters/v25.0 e4c3:src/chapters/e4/e4c3.js:masters/v26.0 e4c4:src/chapters/e4/e4c4.js:masters/v27.0 e4c5:src/chapters/e4/e4c5.js:masters/v28.0 e5c1:src/chapters/e5/e5c1.js:masters/v29.0"
 PROVED=""
 for g in $GEN; do
   key=${g%%:*}; rest=${g#*:}; ch=${rest%%:*}; asm=${rest#*:}
@@ -30,6 +31,7 @@ for g in $GEN; do
   T="$W/$key"; rm -rf "$T"; mkdir -p "$T"
   P="$asm/assemble.py $asm/parts src/chapters"
   git cat-file -e "HEAD:$asm/script" 2>/dev/null && P="$P $asm/script"
+  git cat-file -e "HEAD:$asm/pinned" 2>/dev/null && P="$P $asm/pinned"
   git archive --format=tar HEAD -- $P | tar -x -C "$T" || { echo "relbuild: git archive failed for $key"; exit 2; }
   ln -s "$ROOT/assets" "$T/assets"; ln -s "$ROOT/tools" "$T/tools"; [ -d "$ROOT/node_modules" ] && ln -s "$ROOT/node_modules" "$T/node_modules"
   python3 -I "$T/$asm/assemble.py" > "$T/assemble.log" 2>&1 || { echo "relbuild: $key does not assemble from HEAD's parts"; tail -5 "$T/assemble.log"; exit 1; }
