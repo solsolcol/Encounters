@@ -380,6 +380,24 @@ like Chrome now, and ?diag again (rows 6 and 7 say which way his phone took; 8 t
 STILL OPEN, his pick when he has seen it: the page's own colours (row 1): the HUD's bars, coloured words, the bag's item
 pictures (page images, row 5): only by drawing them in a canvas; the cost to be put to him first.
 
+### C15 · v29.1's checks (R113): three things put to him, one lead listed (3 Dec 2026)
+
+Each found by measurement on the live build (docs/V29.1-OLDER-BATCH.md, C7) and left as built until his word:
+1. Episode 4 chapter 2, Pong on the floor: on a WIDE DESKTOP screen his blurred hand and arm sit at the right edge of a
+   few close shots of Lersi Chin (the examination 0-1 s and 10-11 s, the clearing 0-20.5 s; on a phone none of him
+   shows in those shots). The fix if he wants it: Pong a hand's width further from Lersi Chin, every shot of him then
+   photographed again.
+2. Episode 4 chapter 1, the tray: after the choice the player's own resting hand covers most of the Phra Ngan from the
+   kneel (where the Nang Kwak sat). The fix if he wants it: the piece a few cm across the tray.
+3. Episode 4 chapter 1, the endings' own music at the samnak (A's tender khaen, B's questioning phin, D's warm Thai folk
+   and phin; C's is a dark pulse already): each the outcome's own feeling; made darker only on his word.
+4. LISTED, NOT TOUCHED (a lead, never verified by ear): the voice pickers of masters/v25.0 to v29.0 read a take's end from
+   the mp3's container length and some transcribed with the script as their prompt (fixed in masters/v29.1/voices/
+   pick.py). A scan of every shipped line's last 10 ms against its own speech (no credits) found none cut in episodes 4
+   and 5, and 66 old lines in episodes 1 to 3 that end loud (ch3 8, e2c3 13, ch2 4, ch5 6, e2c1 9, ch1 3, ch4 6, e2c2 4,
+   e2c4 4, e3c1 4, e3c2 1, e3c3 2, the haunting 2): many may end on a breath or a shout by design. Old chapters: never
+   started unasked.
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).

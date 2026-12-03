@@ -127,6 +127,11 @@ the list that fits it, with its version.
   matter the status"). (v27.0)
 - Efficiency first: build and deploy at once, tests after on the live build, rebuild only on a new finding (the top
   block). (v27.0) My own small fixes batched into one deploy ("I think you deploy way too excessively now"). (v28.0, R77)
+- His sessions keep the FULL 1M CONTEXT ("Why is my context limited at 400k? Set it back to 1m", 3 Dec 2026): the 400k was
+  Claude Code's auto-compact window, whose default on 1M models became 400k; the repo's `.claude/settings.json` holds
+  `modelSettings` `autoCompactWindow` 1,000,000 for Opus 5.5 and Fable 5.2 (code.claude.com/docs/en/model-config, "Use the
+  full 1M in cloud sessions"), never taken out; a session already running takes it only from his own `/autocompact 1M`
+  (a session cannot run it for itself), and a new model he moves to gets its own entry. (v29.1, R114)
 - A restart loses nothing of his ("how can you lose my transcript due to a restart? you are supposed to build resilience
   for such scenarios"; "make sure there is zero possbility that somehow some of my messages got skipped"): each message
   goes word for word into the chapter plan's §0 AND is committed and pushed on arrival, before any work on it (a restart
@@ -1489,6 +1494,14 @@ git (5124aa7) and masters/v16.8.
   **`src/chapters/e4/e4c5.js` is GENERATED** by masters/v28.0/assemble.py from masters/v28.0/parts/*.js: edit the parts,
   never the chapter file.
 
+**v29.1, six changes to older episodes** (3 Dec 2026, R112 and R113; LIVE, build 2, deploy `6b117f607dba70ac38f64bc7`):
+DRIVORA for the car camera brand (episode 3), e3c5's offerings one press a step, e4c1's samnak under dark music from its
+first sight (the opening film's arrival and the yard), the first master's Nang Kwak a Phra Ngan everywhere it goes (his
+altar's own Nang Kwak kept), Pong on the floor at Lersi Chin's side, ending D's "Somdej from Wat Ban Rai". Plan, tracker
+and every check: docs/V29.1-OLDER-BATCH.md. **`src/chapters/e4/e4c2.js` and `e4c3.js` are GENERATED** too
+(masters/v25.0/assemble.py, masters/v26.0/assemble.py, from their parts and FROZEN copies of the chapter before,
+`pinned/`): edit the parts.
+
 **Grandmaster Pho's model** (`assets/pho.glb`, key `pho`; masters/v24.49/make.sh; made over v24.40 to v24.56, version by
 version in the diary). His look is D: "unlit, except for the robe"; never put lit against it again. Waiting on his
 choice: his hands in the floor sit (raised onto the robe, his saved file's robe for that take, or as it is). Each
@@ -1517,13 +1530,14 @@ masters/v29.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v160, PUBLISHED 25 Nov 2026** (`masters/v28.0/masterz-text-v160.xlsx`: v159 with R151's line,
-  `voice.ph5c2` "The Naga protects us. It always has.", its words and length, made from the tree build 105 was built from).
-  The link to give Chad: https://docs.google.com/spreadsheets/d/1U0JNqfSo6liE5JyDeUNZONln14T_dy4TJmc7YtBv9dA/edit
+- **THE SHEET IS v161, PUBLISHED 3 Dec 2026** (`masters/v29.1/masterz-text-v161.xlsx`: v160 with v29.1's words (the Phra
+  Ngan, e3c5's offerings, Pong's two lines and "Somdej from Wat Ban Rai") and episode 5 chapter 1 as it stands, its own
+  EPISODE 5 tab and 89 voice lines; made from the tree v29.1's build 2 was built from; 12,684 cells read back, 0 mismatched).
+  The link to give Chad: https://docs.google.com/spreadsheets/d/1aFLziwid9MlZWM0Riqnt5JnmS9dQ6XjjyW8-LLAUubY/edit
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
   `get_values` and compare every cell before the link goes to him (docs/EDITING-TEXT.md, "THE CURRENT SHEET"). Every
-  sheet version's diff, v160 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
+  sheet version's diff, v161 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
   goes at its top).
 - `docs/LEARNINGS.md`: every hard-won lesson (CSP traps, audio traps, cutscene staging, test flakiness). When something
   here looks weird it is probably load-bearing: check there first.

@@ -9747,8 +9747,40 @@ What the baseline contains, by release:
   growing at the moment the Naga bursts out of the stick (they had started about five seconds earlier, as the two powers
   reached its carved head) and shrink back exactly as before, shortly after the NAGA word fades. With it build 117: the
   violet light after the fight gathers on the middle of Master Zavier's head.
+- **v29.1 (3 Dec 2026; LIVE, deploy `6b1172f1f3e9d51bb8fde1c1`, then build 2, deploy `6b117f607dba70ac38f64bc7`).** Chad's R112, six
+  changes to OLDER episodes (plan and tracker docs/V29.1-OLDER-BATCH.md, his words there verbatim): the car camera brand
+  Roadeye renamed DRIVORA everywhere (episode 3 chapters 1, 2 and 5: screens, cartons, stickers, the dashboard); episode 3
+  chapter 5's offerings one press a step, each still shown done for the three children one after another; episode 4
+  chapter 1's samnak under dark music from outside (the yard's khaen and phin and the stilt house's luk thung radio let go;
+  four takes of a dark bed, take d in the game until his ear); the first master's Nang Kwak made a Phra Ngan (real
+  photographs studied, a checked reference picture, Meshy's image-to-3D, his icon style; its words, Pong's two lines
+  re-voiced; Lersi Chin's shelf at 20 cm), the altar's own Nang Kwak kept; Pong (Chad wrote "Ton") seated on the floor at
+  Lersi Chin's side, up under the clearing's white where no lens sees him rise, standing a step clear of the stool;
+  ending D's reply "Somdej from Wat Ban Rai" (the old line said "A temple in Ayutthaya"). R113 ("Make sure all the
+  changes i asked for are thoroughly and comprehensively checked"): every ask checked in every place it reaches (the
+  tracker's C7, each with what was measured), and what the check found went out as build 2: the voice picker had read
+  each take's end from the mp3's container length (30 to 40 ms of silence past its last sample) and transcribed with the
+  script as its prompt (so it wrote the script back), so `q2D2` (its "you" cut, "Somdej" said "someday") became take a
+  and `pg1nk` was said again for 106 credits (take c says Phra Ngan the Thai way and its end fades); the opening film's
+  arrival at the samnak (the turn onto its lane to "Here, here! This is Ajahn's samnak.") went from the score's khaen and
+  the pickup's radio to the yard's dark take (`w4arrive`, its swell on the thunder). Put to Chad: Pong's blurred hand at
+  a wide desktop's edge in a few close shots of Lersi Chin; his own resting hand over the Phra Ngan on the tray; the
+  endings' own music at the samnak. R114 the same day ("Why is my context limited at 400k? Set it back to 1m"): the
+  repo's .claude/settings.json gives Opus 5.5 and Fable 5.2 the full 1M auto-compact window (Claude Code's default had
+  become 400k on 1M models); a running session takes it from /autocompact 1M. The sheet: v161.
 
 ## The sheet, version by version
+
+**v161, PUBLISHED 3 Dec 2026** (`masters/v29.1/masterz-text-v161.xlsx`, sha256 eac84658...d3ec5c34; id
+`1aFLziwid9MlZWM0Riqnt5JnmS9dQ6XjjyW8-LLAUubY`): made by `textsync export` from the tree v29.1's build 2 was built from
+(commit 2b26f26). Against v160: UI TEXT 2 cells changed (`item.nangkwak.name` "Nang Kwak" to "Phra Ngan", its `desc`) and 6
+rows added (`credits.sky51`, `credits.sky51Who`, `credits.sky51Link`, `event.seesaw`, `event.seesawHigh`,
+`event.seesawFlip`); EPISODE 3 4 changed (`e3c5.words.objDrinks`, `objSticks`, `hotPlace`, `hotBowl`: R112's one press a
+step), 1 added (`objGiveDrinks`), 3 removed (`objGiveRed`, `objGiveShy`, `objGiveLittle`); EPISODE 4 1 changed
+(`e4c1.words.note_nangkwak`); EPISODE 5 a NEW TAB (50 rows, episode 5 chapter 1 as it stands); VOICE LINES 3 changed
+(`voice.pg1nk`, `voice.pg1Ank`, `voice.q2D2`: words and lengths) and 89 added (episode 5 chapter 1's lines). 12,684 cells
+read back tab by tab, mismatched 0. v160 was checked first: created 19:24:59.3, modified 19:25:00.5, the conversion
+itself.
 
 **v160, PUBLISHED 25 Nov 2026** (`masters/v28.0/masterz-text-v160.xlsx`, sha256 08d37f8a...9c449ad1; id
 `1U0JNqfSo6liE5JyDeUNZONln14T_dy4TJmc7YtBv9dA`): v159 with exactly two cells changed, made by `textsync export` from the

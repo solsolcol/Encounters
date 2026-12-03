@@ -44,9 +44,11 @@ async function phaseCheck(label, R) {
 const MODE = process.env.MODE || 'play';
 let r = null;
 if (MODE === 'play') {
-  r = await phaseCheck('arrive', [0.25, 0.38, 0, 0.005]);
+  /* (v29.1, R112/R113) the yard's dark bed plays at 0.59, steady over the whole yard (masters/v29.1/make.sh: it is quieter as
+     built than the khaen it replaced, -21.5 LUFS to -17.7), where v24.34's khaen eased from 0.38 down to 0.25 by the radio */
+  r = await phaseCheck('arrive', [0.55, 0.6, 0, 0.005]);
   log('muted', r.muted, 'decoded music:', r.dec.join(' ') || '(none)');
-  for (const [ph, R] of [['called', [0.25, 0.38, 0, 0.005]], ['consult', [0, 0.005, 0.2, 0.23]], ['items', [0, 0.005, 0.2, 0.23]],
+  for (const [ph, R] of [['called', [0.55, 0.6, 0, 0.005]], ['consult', [0, 0.005, 0.2, 0.23]], ['items', [0, 0.005, 0.2, 0.23]],
                          ['work', [0, 0.005, 0, 0.005]]]) {
     await p.evaluate((ph) => window.__enc.stage.applyPhase(ph), ph);
     r = await phaseCheck(ph, R);
