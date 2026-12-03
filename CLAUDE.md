@@ -1494,10 +1494,11 @@ git (5124aa7) and masters/v16.8.
   **`src/chapters/e4/e4c5.js` is GENERATED** by masters/v28.0/assemble.py from masters/v28.0/parts/*.js: edit the parts,
   never the chapter file.
 
-**v29.1, six changes to older episodes** (3 Dec 2026, R112 and R113; LIVE, build 2, deploy `6b117f607dba70ac38f64bc7`):
+**v29.1, six changes to older episodes** (3 Dec 2026, R112, R113 and R115; LIVE, build 3, deploy `6b118a1e7c2e109c90101a0a`):
 DRIVORA for the car camera brand (episode 3), e3c5's offerings one press a step, e4c1's samnak under dark music from its
 first sight (the opening film's arrival and the yard), the first master's Nang Kwak a Phra Ngan everywhere it goes (his
-altar's own Nang Kwak kept), Pong on the floor at Lersi Chin's side, ending D's "Somdej from Wat Ban Rai". Plan, tracker
+altar's own Nang Kwak kept), Pong on the floor at Lersi Chin's side, ending D's "Somdej from Wat Ban Rai"; then (R115)
+the samnak endings' own music dark, the Phra Ngan across the tray, Pong 20 cm further aside. Plan, tracker
 and every check: docs/V29.1-OLDER-BATCH.md. **`src/chapters/e4/e4c2.js` and `e4c3.js` are GENERATED** too
 (masters/v25.0/assemble.py, masters/v26.0/assemble.py, from their parts and FROZEN copies of the chapter before,
 `pinned/`): edit the parts.

@@ -83,8 +83,10 @@ await p.evaluate(() => window.__enc.stage.applyPhase('decide'));
 r = await phaseCheck('decide', [0, 0.005, 0.1, 0.116]);
 /* an ending (OPT, default D): the option tapped on the panel, then each of its new cues seeked to and heard */
 const OPT = process.env.OPT || 'D';
-const CUES = { A: [['w4endA0', 4.5], ['w4codamus', 70.2]], B: [['w4endB0', null], ['w4codamus', 84.1]],
-               C: [['w4codamus', 51.8]], D: [['w4endD0', 7.6], ['w4codamus', 60.6]] };
+/* (v29.1, R115) each ending's own music too, since it was made dark: A's at the pickup (T.cab + 0.1), B's under the master's
+   long look (T.look + 1.2), D's at the shelter (T.shelter + 10) */
+const CUES = { A: [['w4endA0', 4.5], ['w4endA', 57.1], ['w4codamus', 70.2]], B: [['w4endB0', null], ['w4endB', 15.6], ['w4codamus', 84.1]],
+               C: [['w4codamus', 51.8]], D: [['w4endD0', 7.6], ['w4endD', 46.0], ['w4codamus', 60.6]] };
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 600000, polling: 500 });
 await p.waitForFunction(() => { const P = document.querySelector('#decide .panel'); return P && P.getAnimations().every(a => a.playState === 'finished'); }, null, { timeout: 120000, polling: 200 });
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')]; const q = B[i] && B[i].getBoundingClientRect();

@@ -382,6 +382,9 @@ pictures (page images, row 5): only by drawing them in a canvas; the cost to be 
 
 ### C15 · v29.1's checks (R113): three things put to him, one lead listed (3 Dec 2026)
 
+DONE at his word (R115, "Do all of it", build 3, deploy `6b118a1e7c2e109c90101a0a`): 1, 2 and 3 below (Pong 20 cm
+further aside; the Phra Ngan across the tray; the samnak endings' music dark). Item 4 stays a lead, listed.
+
 Each found by measurement on the live build (docs/V29.1-OLDER-BATCH.md, C7) and left as built until his word:
 1. Episode 4 chapter 2, Pong on the floor: on a WIDE DESKTOP screen his blurred hand and arm sit at the right edge of a
    few close shots of Lersi Chin (the examination 0-1 s and 10-11 s, the clearing 0-20.5 s; on a phone none of him

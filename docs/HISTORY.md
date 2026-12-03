@@ -9768,6 +9768,12 @@ What the baseline contains, by release:
   endings' own music at the samnak. R114 the same day ("Why is my context limited at 400k? Set it back to 1m"): the
   repo's .claude/settings.json gives Opus 5.5 and Fable 5.2 the full 1M auto-compact window (Claude Code's default had
   become 400k on 1M models); a running session takes it from /autocompact 1M. The sheet: v161.
+  R115 the same day ("Do all of it", of the three things put to him and the yard music's pick), build 3 (deploy
+  `6b118a1e7c2e109c90101a0a`): Pong 20 cm further from Lersi Chin (12 cm left 12 % of him at the clearing's wide shots'
+  edge on a desktop), clear of the stool by 10.6 cm; the Phra Ngan across the tray to its right edge, out from under the
+  player's resting hand; the six cues of the samnak's endings A, B and D made dark (no khaen, no phin; ending D's solo
+  cello as a viola, the cello lost on a phone; 16,140 ElevenLabs credits), each at the loudness of the cue it replaced,
+  his reels for his ear. The yard music's take d stays (a pick "all of it" does not make).
 
 ## The sheet, version by version
 
