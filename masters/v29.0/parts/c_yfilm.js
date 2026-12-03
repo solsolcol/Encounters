@@ -1701,15 +1701,13 @@
            holds his face and his hand) */
         /* (R35, 30 Nov: no hand reaches across the cloth now: his teacher asks, and the picture holds HER, whom he asks, from where
            he kneels; the desk's wider lens holds his teacher's face beside hers) */
-        /* (v29.1, R124: tools/probes/edgecut.py) A DESK AIMS BETWEEN THE TWO FACES IT HOLDS: aimed at her, his teacher's face
-           stood about 41 degrees off, past the edge of any lens up to its fmax (the hold failed without a word, and he was out
-           of the picture: R35's "the desk's wider lens holds his teacher's face beside hers" never held); a phone stays on her
-           (atP: the aim it always had) */
-        { t: 0, name: 'ask', eye, at: () => { const g = graceFace(), q = phoFace(); return [lp(g[0] + 0.05, q[0], 0.45), lp(g[1] - 0.18, q[1] + 0.08, 0.45), lp(g[2] + 0.12, q[2], 0.45)]; },
-          atP: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.18, g[2] + 0.12]; }, fp: 48, fd: 46, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
+        /* (v29.1, R124: tools/probes/edgecut.py) R35's desk hold of his teacher's face beside hers cannot be kept from where he
+           kneels: aimed at her he stands past any lens up to fmax, and aimed between them (tried) he came half into the edge;
+           so the shot stays a clean single of her, his teacher out of the picture, as it has always drawn (the hold says so
+           once in the console) */
+        { t: 0, name: 'ask', eye, at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.18, g[2] + 0.12]; }, fp: 48, fd: 46, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
           holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
-        { t: T.bag - 0.6, name: 'ask', eye: [eye[0] - 0.08, eye[1], eye[2] - 0.05], at: () => { const g = graceFace(), q = phoFace(); return [lp(g[0] + 0.05, q[0], 0.45), lp(g[1] - 0.2, q[1] + 0.08, 0.45), lp(g[2] + 0.12, q[2], 0.45)]; },
-          atP: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.2, g[2] + 0.12]; }, fp: 46, fd: 44, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
+        { t: T.bag - 0.6, name: 'ask', eye: [eye[0] - 0.08, eye[1], eye[2] - 0.05], at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.2, g[2] + 0.12]; }, fp: 46, fd: 44, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
           holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
         /* (R65, 1 Dec 2026: no shot of her at her bag. The picture stays on her as he asks and her zip is heard, and cuts to
            the packet on the plate as the zip ends) */
@@ -2153,9 +2151,13 @@
         { t: T.snap + 0.7, name: 'cord', eye: UNTIE1, at: [pk[0], pk[1] + SMOKEAT1, pk[2]], fp: 38, fd: 32 },
         { t: T.cry - 0.05, name: 'cord', eye: UNTIE1, at: [pk[0], pk[1] + SMOKEAT1, pk[2]], fp: 36, fd: 30 },
         /* his eyes across the table: Grace and Marcus kneeling beside her */
-        { t: T.cry, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.05, g[1] - 0.5, g[2] + 0.3]; }, fp: 46, fd: 40, cut: true,
+        /* (v29.1, R124: tools/probes/edgecut.py) aimed a quarter metre higher than it was (her hands at 0.5 under her face, now
+           0.25): Marcus stands behind the sofa (his kneel is not among his takes), and from the old aim no lens within the
+           shot's fmax could hold his head (it needed 59 degrees; it stood out of the top of a desk's frame, under the bar on a
+           phone); from here the hold keeps it with a desk's lens near 44 */
+        { t: T.cry, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.05, g[1] - 0.25, g[2] + 0.3]; }, fp: 46, fd: 40, cut: true,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
-        { t: T.phone - 0.05, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
+        { t: T.phone - 0.05, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.27, g[2] + 0.32]; }, fp: 46, fd: 40,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT: her phone on the cushion beside her, her right hand turning it face down: from above and behind her right
            shoulder, over the sofa's back (Marcus kneels before the sofa then, so its back is free; the first build stood this
@@ -2165,12 +2167,12 @@
         /* (R17: cut back to his eyes on her before her hand comes to the phone: she turns it face down in the wider shot, and
            his teacher's words to her (33.0) are said over her face, the camera on what they are about; the insert of his
            teacher's hands binding the packet is not shown) */
-        { t: T.phone + 2.45, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40, cut: true,
+        { t: T.phone + 2.45, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.27, g[2] + 0.32]; }, fp: 46, fd: 40, cut: true,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT from above: his teacher's hands binding the packet with the white thread, as he speaks to her */
         /* (from the side away from his teacher, his hands coming to it from beyond: the plate is within his reach now, and
            he bends over it) */
-        { t: T.c3 - 0.35, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
+        { t: T.c3 - 0.35, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.27, g[2] + 0.32]; }, fp: 46, fd: 40,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* his eyes: his teacher's words to Marcus, Marcus's answer and her own small thank you, the two of them (Marcus standing
            behind the sofa at her shoulder: he rose while the insert was on); the camera on what the words are about (v21.30) */
