@@ -39,6 +39,8 @@ const read = () => p.evaluate((CH) => {
   const out = { state: E.getState(), saved: E.kit && E.kit.getPhase ? E.kit.getPhase() : null, phase: i.phase || null, mark: i.mark || null,
                 obj: ((document.querySelector('#objective .obox') || document.getElementById('objTxt') || {}).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70) };
   try { const B = (window.__CHAPTERS__[CH].ambience || {}).beds || []; const beds = {}; for (const r of B) if (r[1] > 0.01) beds[r[0]] = +r[1].toFixed(2); out.beds = beds; } catch { /* */ }
+  /* (episode 3 chapter 5: the step its offerings are at, and their receipts) */
+  if (i.care) out.care = i.care;
   const person = (P) => { if (!P) return null; let v = true; for (let q = P.group; q; q = q.parent) if (!q.visible) v = false;
     return { shown: v, ready: !!P.ready, at: [P.group.position.x, P.group.position.z].map(x => +x.toFixed(2)), sitW: +(+(P.sitW || 0)).toFixed(2) }; };
   if (S.cast) { out.pong = person(S.cast.pong); out.lersi = person(S.cast.lersi); }

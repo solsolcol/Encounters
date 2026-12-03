@@ -24,7 +24,9 @@ await toPlay(p, 1500000);
 await p.waitForTimeout(4000);
 await p.evaluate(() => window.__enc.stage.applyPhase('clearing:k,b,tA,x,c'));
 await p.waitForFunction(() => { const P = window.__enc.stage.cast.pong; return P && P.ready && !!P.walk; }, null, { timeout: 900000, polling: 100 });
-const r = await p.evaluate(() => {
+/* PATHS: the paths swept, as JSON { name: [[x, z], ...] } (default: today's and build 3's) */
+const PATHS = process.env.PATHS ? JSON.parse(process.env.PATHS) : { now: [[1.5, 0.12], [1.4, 1.6], [0.9, 2.5]], before: [[1.2, -0.18], [1.4, 1.6], [0.9, 2.5]] };
+const r = await p.evaluate((PATHS) => {
   const E = window.__enc, S = E.stage, P = S.cast.pong, W = S.film.worldS; W.updateWorldMatrix(true, true); P.group.updateWorldMatrix(true, true);
   const V = E.camera.position.constructor, M4 = E.camera.matrixWorld.constructor, Q = E.camera.quaternion.constructor, v = new V();
   /* his skin in his own frame */
@@ -70,10 +72,10 @@ const r = await p.evaluate(() => {
         worst.clip = Math.max(worst.clip, t.clip); worst.near = Math.max(worst.near, t.near); } }
     return { worst, rows: rows.filter(q => q.travel.clip || q.travel.near || q.worst8.clip) }; };
   return { bodyPts: body.length, cells: grid.size, meshes: names.length, groupAt: [P.group.position.x, P.group.position.z].map(x => +x.toFixed(2)),
-           now: sweep([[1.5, 0.12], [1.4, 1.6], [0.9, 2.5]]), before: sweep([[1.2, -0.18], [1.4, 1.6], [0.9, 2.5]]) };
-});
+           paths: Object.fromEntries(Object.entries(PATHS).map(([k, pth]) => [k, sweep(pth)])) };
+}, PATHS);
 console.log('body points', r.bodyPts, 'solid cells', r.cells, 'meshes', r.meshes, 'he is at', JSON.stringify(r.groupAt));
-for (const k of ['now', 'before']) { console.log('== path', k, 'worst along the way (travelling):', JSON.stringify(r[k].worst));
-  for (const q of r[k].rows) console.log('  ', JSON.stringify(q)); }
+for (const [k, v] of Object.entries(r.paths)) { console.log('== path', k, JSON.stringify(PATHS[k]), 'worst along the way (travelling):', JSON.stringify(v.worst));
+  for (const q of v.rows) console.log('  ', JSON.stringify(q)); }
 console.log('errors', errs.length ? errs.slice(0, 6).join('\n') : 'none');
 await b.close();

@@ -1052,11 +1052,17 @@
        clearing with `c` in it is a save in the warning, and a Continue from it plays the warning again and then opens the
        decision, as the first time (it opened the decision at once, and the warning the fourth answer names was never
        heard; found by the Continue probe) */
+    /* (v29.1, R124: tools/probes/pongsweep.mjs) HIS WAY TO THE SHUTTER, round the left of Ton's half-unpacked carton (1.35,
+       0.9, by the right cabinet, chapter 1's set): every way he walked since v25.0 went through it (the last, from where he
+       stands up, 1,708 of his skin's points inside it at the worst step), and the last leg brushed the flower stand's ribbon
+       by the door. This way passes the kneeling client's right a step off the mat's edge, nothing of the shop within 2 cm of
+       him until the shutter, where the stand's ribbon stands a centimetre off his shoulder (the endings' own spot, as before) */
+    const PG_OUT = [[0.8, 0.55], [0.78, 1.5], [0.82, 2.2]];
     function warning(resumed) {
       const run = play.run;
       after(resumed ? 1.0 : 0.6, () => { if (!live(run)) return;
         line('lc2w1', cast.lersi); queueGap(0.6);
-        queueFn(() => { if (!live(run)) return; pgBlockOn(false); whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, [[1.4, 1.6], [PONG_DOOR.x, PONG_DOOR.z]], { speed: 0.9, ry: Math.PI }); }); });
+        queueFn(() => { if (!live(run)) return; pgBlockOn(false); whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, PG_OUT.concat([[PONG_DOOR.x, PONG_DOOR.z]]), { speed: 0.9, ry: Math.PI }); }); });
         line('pg2w1', cast.pong);
         queueFn(() => { if (live(run)) decideBegin(false); }); });
     }
