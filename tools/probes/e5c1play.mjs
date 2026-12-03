@@ -59,9 +59,17 @@ async function tapMark(id) {
       E.yaw.rotation.y = Math.atan2(-dx, -dz); E.pitch.rotation.x = Math.max(-1.0, Math.min(0.6, Math.atan2(my, Math.hypot(dx, dz)))); }, id);
     await frames(6); q = await p.evaluate((id) => window.__enc.hotMarkAt(id), id); log('  turned to', id); }
   if (!q || q.z >= 1 || q.x < 0 || q.y < 0 || q.x > W0 || q.y > H0) { log('  mark not on screen:', id, JSON.stringify(q)); return false; }
+  /* (v29.1, R117) a desktop player lands in play with the mouse LOCKED (the key that skips the opening re-locks it, as a
+     new game always has): no cursor, so a click on a mark is no press; the badge says E, and E is what he presses */
+  if (!PHONE && await locked()) { const badge = await p.evaluate(() => ((document.getElementById('interact') || {}).textContent || '').trim().slice(0, 60));
+    await p.keyboard.press('KeyE'); log('  pressed', id, 'with E (mouse locked; the badge read', JSON.stringify(badge) + ')'); await frames(3); return true; }
   await press(q.x, q.y); log('  pressed', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3); return true;
 }
+const locked = () => p.evaluate(() => !!document.pointerLockElement);
 async function tapEl(sel) {
+  /* (v29.1, R117) under the lock a click on a HUD button never reaches it (Chromium sends it to the locked canvas): the
+     button's own key, as its label shows a desktop player */
+  if (!PHONE && sel === '#visionBtn' && await locked()) { await p.keyboard.press('KeyV'); log('  pressed', sel, 'with V (mouse locked)'); await frames(3); return true; }
   const r = await p.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width }; }, sel);
   if (!r || !r.w) { log('  no element', sel); return false; }
   await press(r.x, r.y); log('  pressed', sel); await frames(3); return true;
@@ -90,7 +98,7 @@ await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
 await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 1500000);
 await wait(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, 900);
-log('play, ready');
+log('play, ready', PHONE ? '' : '(mouse ' + ((await locked()) ? 'LOCKED' : 'free') + ')');
 const people = await p.evaluate(() => { const c = window.__enc.stage.films && window.__enc.stage.films.cast; if (!c) return null; const o = {};
   for (const k in c) { const P = c[k]; o[k] = { key: P.key, ready: P.ready, take: P.cur, seated: P.seated || null, pos: P.group.position.toArray().map(v => +v.toFixed(3)) }; } return o; });
 log('PEOPLE', JSON.stringify(people));
