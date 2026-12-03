@@ -9362,10 +9362,16 @@
     function f1Levels() { camera.updateMatrixWorld(true); lodTick(); peopleLevels(); }
     const f1v = (o) => (typeof o === 'function' ? o() : o);
     /* A SHOT SOLVED FOR THE SCREEN IT IS DRAWN ON (chapter 5's fmHold, R25; CLAUDE.md v21.8): a key's `hold` lists places
-       [x, y, z, r] that must stand inside 0.86 of the half-width and 0.88 of the half-height of THIS screen; the eye is drawn
+       [x, y, z, r] that must stand inside 0.86 of the half-width and F1BAND (0.74; 0.88 until v29.1) of the half-height of THIS screen; the eye is drawn
        back along its own line of sight until they do (at most `back`, 0.6 m unless said: these are his eyes, a lean, never a
        walk), never through a solid (it stops 0.3 m short and the lens widens for the rest, to `fmax`) */
     const _f1E = new THREE.Vector3(), _f1R = new THREE.Ray(), _f1H = new THREE.Vector3();
+    /* (v29.1, R124: tools/probes/holdband.mjs) THE HEIGHT A HELD POINT MAY STAND AT, inside the film's black bars: they
+       cover 11 % of the screen at the top and at the bottom (shell.html .cineBar), so 0.78 of the half-height is all that is
+       seen, and a point held to 0.88 stood under a bar (Grace's hair through the cord film's shots of her); 0.74 keeps a
+       held thing a little clear of the bar's edge */
+    const F1BAND = 0.74;
+    const f1Short = new WeakSet();                       // (the keys whose hold no lens within their fmax can keep: said once each)
     let f1Solids = null;
     function f1PullOf(K) {
       const H = K && K.hold ? f1v(K.hold) : null; if (!H || !H.length) return 0;
@@ -9375,7 +9381,7 @@
       for (const h of H) { if (!h) continue; const dx = h[0] - _f1E.x, dy = h[1] - _f1E.y, dz = h[2] - _f1E.z, r = h[3] || 0;
         const z = -(dx * e[8] + dy * e[9] + dz * e[10]); if (z <= 0.05) continue;
         const x = dx * e[0] + dy * e[1] + dz * e[2], y = dx * e[4] + dy * e[5] + dz * e[6];
-        d = Math.max(d, (Math.abs(x) + r) / (tw * 0.86) - z, (Math.abs(y) + r) / (th * (h[4] || K.band || 0.88)) - z); }
+        d = Math.max(d, (Math.abs(x) + r) / (tw * 0.86) - z, (Math.abs(y) + r) / (th * (h[4] || K.band || F1BAND)) - z); }
       return Math.min(K.back != null ? K.back : 0.6, Math.max(0, d));
     }
     function f1NeedTh(K) {
@@ -9384,7 +9390,7 @@
       for (const h of H) { if (!h) continue; const dx = h[0] - _f1E.x, dy = h[1] - _f1E.y, dz = h[2] - _f1E.z, r = h[3] || 0;
         const z = -(dx * e[8] + dy * e[9] + dz * e[10]); if (z <= 0.05) continue;
         const x = dx * e[0] + dy * e[1] + dz * e[2], y = dx * e[4] + dy * e[5] + dz * e[6];
-        th = Math.max(th, (Math.abs(x) + r) / (z * 0.86 * camera.aspect), (Math.abs(y) + r) / (z * (h[4] || K.band || 0.88))); }
+        th = Math.max(th, (Math.abs(x) + r) / (z * 0.86 * camera.aspect), (Math.abs(y) + r) / (z * (h[4] || K.band || F1BAND))); }
       return th;
     }
     /* EACH KEY'S HOLD IS SOLVED AT THE KEY'S OWN POSE (its eye, its aim, its lens, on this screen), and a move between two
@@ -9413,8 +9419,18 @@
         let dd = d;
         for (const bb of f1Solids) { if (bb.containsPoint(_f1E)) continue; const hit = _f1R.intersectBox(bb, _f1H); if (hit) dd = Math.min(dd, Math.max(0, _f1E.distanceTo(hit) - 0.3)); }
         out.x = _f1R.direction.x * dd; out.y = _f1R.direction.y * dd; out.z = _f1R.direction.z * dd;
-        if (dd < d - 1e-3) { yaw.position.addScaledVector(_f1R.direction, dd); camera.updateMatrixWorld(true);
-          const f = Math.min(K.fmax || 76, 2 * Math.atan(f1NeedTh(K)) * 180 / Math.PI); if (f > out.f) out.f = f; }
+        /* (v29.1, R124: tools/probes/holdband.mjs) the lens widens for whatever the pull could not hold, wherever the pull
+           stopped: at a solid, or at `back`. It widened only at a solid, so a pull that ran out at `back` held nothing more
+           and the hold failed without a word (the cord film's shots of Grace: Marcus, standing behind the sofa, out of the
+           top of a desk's frame to 1.19 of the half-height, the lens left at 40). Where the pull holds every point the lens
+           asked for is kept exactly (f1NeedTh answers it unchanged) */
+        yaw.position.addScaledVector(_f1R.direction, dd); camera.updateMatrixWorld(true);
+        /* (and only where the widening HOLDS them, within the key's fmax: a lens widened to fmax that still cannot hold a point
+           turned a clean single into a face cut by the edge (the keepsake's first desk shot, aimed at Grace, 44 -> 60 with his
+           teacher's face still half out); such a key keeps the lens it asked for and says so once) */
+        const fn = 2 * Math.atan(f1NeedTh(K)) * 180 / Math.PI;
+        if (fn <= (K.fmax || 76) + 1e-6) { if (fn > out.f) out.f = fn; }
+        else if (!f1Short.has(K)) { f1Short.add(K); console.warn('e5c1 film: the hold of shot "' + K.name + '" at ' + K.t.toFixed(1) + ' s needs ' + fn.toFixed(1) + ' degrees, past its fmax ' + (K.fmax || 76) + ': the lens left as asked'); }
       }
       yaw.position.copy(_f1Sv.p); yaw.rotation.y = _f1Sv.ry; pitch.rotation.x = _f1Sv.rx; camera.rotation.z = _f1Sv.rz; f1Lens(_f1Sv.f);
       camera.updateMatrixWorld(true);
@@ -10705,8 +10721,17 @@
         { t: T.turn + 0.2, name: 'door', eye: [OPEN1.eyeAt[0] - 0.05, GY + EYE, OPEN1.eyeAt[1] - 0.08], at: [1.15, GY + 1.45, -3.72], fp: 60, fd: 52 },
         { t: T.stair - 0.05, name: 'door', eye: [2.72, GY + EYE, -1.6], at: [1.15, GY + 1.4, -3.72], fp: 60, fd: 52 },
         /* THE STAIR: climbing behind his teacher and Marcus, looking up the flight */
-        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, cut: true },
-        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin' },
+        /* (v29.1, R124: tools/probes/edgecut.py) THE STAIR HOLDS BOTH OF THEM, as the plan's 9.1 has it ("HOLD: both figures on
+           the stair"): the keys held nothing, and Marcus's head, a flight above, climbed under the top bar on a desk for 4.7 s
+           (a phone 1.0 s). Each head where he stands on the stair (f1Head: his place, never his living head), a lean back of
+           0.3 m at most and the lens widened for the rest */
+        /* (and a desk aims 0.45 m higher up the stair: from the old aim no lens within fmax held Marcus a flight above and Grandmaster
+           Pho below together, and Marcus's head went out of the top for 0.7 s; a phone keeps its own aim, atP, its picture
+           unchanged by the hold: the top of Marcus's crown under the top bar at 30.5 to 31.2 s, open in the tracker) */
+        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, cut: true,
+          hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
+        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin',
+          hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
         /* THE LANDING: at the top of the stair, level with her; her door, Marcus's knock; Grace, her head, both hands and the
            door's edge held */
         { t: T.land, name: 'land', eye: OPEN1.land.eye, at: [-2.95, 1.38, -2.12], fp: 52, fd: 44, cut: true },
@@ -11010,6 +11035,10 @@
            holds his face and his hand) */
         /* (R35, 30 Nov: no hand reaches across the cloth now: his teacher asks, and the picture holds HER, whom he asks, from where
            he kneels; the desk's wider lens holds his teacher's face beside hers) */
+        /* (v29.1, R124: tools/probes/edgecut.py) R35's desk hold of his teacher's face beside hers cannot be kept from where he
+           kneels: aimed at her he stands past any lens up to fmax, and aimed between them (tried) he came half into the edge;
+           so the shot stays a clean single of her, his teacher out of the picture, as it has always drawn (the hold says so
+           once in the console) */
         { t: 0, name: 'ask', eye, at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.18, g[2] + 0.12]; }, fp: 48, fd: 46, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
           holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
         { t: T.bag - 0.6, name: 'ask', eye: [eye[0] - 0.08, eye[1], eye[2] - 0.05], at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.2, g[2] + 0.12]; }, fp: 46, fd: 44, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
@@ -11456,9 +11485,13 @@
         { t: T.snap + 0.7, name: 'cord', eye: UNTIE1, at: [pk[0], pk[1] + SMOKEAT1, pk[2]], fp: 38, fd: 32 },
         { t: T.cry - 0.05, name: 'cord', eye: UNTIE1, at: [pk[0], pk[1] + SMOKEAT1, pk[2]], fp: 36, fd: 30 },
         /* his eyes across the table: Grace and Marcus kneeling beside her */
-        { t: T.cry, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.05, g[1] - 0.5, g[2] + 0.3]; }, fp: 46, fd: 40, cut: true,
+        /* (v29.1, R124: tools/probes/edgecut.py) aimed a quarter metre higher than it was (her hands at 0.5 under her face, now
+           0.25): Marcus stands behind the sofa (his kneel is not among his takes), and from the old aim no lens within the
+           shot's fmax could hold his head (it needed 59 degrees; it stood out of the top of a desk's frame, under the bar on a
+           phone); from here the hold keeps it with a desk's lens near 44 */
+        { t: T.cry, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.05, g[1] - 0.25, g[2] + 0.3]; }, fp: 46, fd: 40, cut: true,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
-        { t: T.phone - 0.05, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
+        { t: T.phone - 0.05, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.27, g[2] + 0.32]; }, fp: 46, fd: 40,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT: her phone on the cushion beside her, her right hand turning it face down: from above and behind her right
            shoulder, over the sofa's back (Marcus kneels before the sofa then, so its back is free; the first build stood this
@@ -11468,12 +11501,12 @@
         /* (R17: cut back to his eyes on her before her hand comes to the phone: she turns it face down in the wider shot, and
            his teacher's words to her (33.0) are said over her face, the camera on what they are about; the insert of his
            teacher's hands binding the packet is not shown) */
-        { t: T.phone + 2.45, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40, cut: true,
+        { t: T.phone + 2.45, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.27, g[2] + 0.32]; }, fp: 46, fd: 40, cut: true,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* INSERT from above: his teacher's hands binding the packet with the white thread, as he speaks to her */
         /* (from the side away from his teacher, his hands coming to it from beyond: the plate is within his reach now, and
            he bends over it) */
-        { t: T.c3 - 0.35, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.52, g[2] + 0.32]; }, fp: 46, fd: 40,
+        { t: T.c3 - 0.35, name: 'grace', eye, at: () => { const g = graceFace(); return [g[0] - 0.03, g[1] - 0.27, g[2] + 0.32]; }, fp: 46, fd: 40,
           hold: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16], [KEEP1.mkStand.x, 1.62, KEEP1.mkStand.z, 0.18]]; }, back: 0.45, fmax: 58 },
         /* his eyes: his teacher's words to Marcus, Marcus's answer and her own small thank you, the two of them (Marcus standing
            behind the sofa at her shoulder: he rose while the insert was on); the camera on what the words are about (v21.30) */

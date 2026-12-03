@@ -1394,9 +1394,12 @@
            the stair"): the keys held nothing, and Marcus's head, a flight above, climbed under the top bar on a desk for 4.7 s
            (a phone 1.0 s). Each head where he stands on the stair (f1Head: his place, never his living head), a lean back of
            0.3 m at most and the lens widened for the rest */
-        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, cut: true,
+        /* (and a desk aims 0.45 m higher up the stair: from the old aim no lens within fmax held Marcus a flight above and Grandmaster
+           Pho below together, and Marcus's head went out of the top for 0.7 s; a phone keeps its own aim, atP, its picture
+           unchanged by the hold: the top of Marcus's crown under the top bar at 30.5 to 31.2 s, open in the tracker) */
+        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, cut: true,
           hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
-        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin',
+        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin',
           hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
         /* THE LANDING: at the top of the stair, level with her; her door, Marcus's knock; Grace, her head, both hands and the
            door's edge held */
