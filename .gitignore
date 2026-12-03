@@ -128,3 +128,11 @@ masters/*/sound/_tmp/
 masters/v29.0/src/**
 !masters/v29.0/src/*/
 !masters/v29.0/src/*/jobs.json
+
+# v29.1: photographs of the real Phra Ngan figures studied for its model (other sites' pictures: kept here, never committed)
+masters/v29.1/ref/
+
+# v29.1 (R112): the Phra Ngan's Meshy sources stay on this machine, as v29.0's
+masters/v29.1/src/**
+!masters/v29.1/src/*/
+!masters/v29.1/src/*/jobs.json

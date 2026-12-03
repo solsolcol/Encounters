@@ -193,7 +193,7 @@
     /* (v24.15, Chad's models: Pong, Pa Noi, the woman at the stall and the presence are his own — `e4pong` and `e4noi`
        are his files under the stand-ins' keys, `e4stall` replaces `e4joy`, and `e4ghost`, his old woman, replaces episode
        1's `granny`; nothing in the chapter is a stand-in for a person any more) */
-    assets: ['firstmaster', 'fmshadow', 'e4sky', 'e4pong', 'e4noi', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4ghostjar', 'e4pickup', 'e4nangkwak', 'e4takrut', 'e4phayant',
+    assets: ['firstmaster', 'fmshadow', 'e4sky', 'e4pong', 'e4noi', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4ghostjar', 'e4pickup', 'e4nangkwak', 'e4phrangan', 'e4takrut', 'e4phayant',
              'e4bamboo', 'e4takhian', 'e4raintree', 'e4mango', 'e4raintreehd', 'e4mangohd', 'e4buffalo', 'e4sandalsa', 'e4sandalsb', 'e4rahu', 'e4sedan', 'e4truck', 'e4suv', 'e4sedanfar', 'e4truckfar', 'e4suvfar', 'e4moto',
              'e4seat', 'owner', 'sitman', 'sitclap', 'sitshout',
              'e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4meedmor', 'e4bucha', 'e4takrutsm', 'filmlaptop',
@@ -294,7 +294,8 @@
       // the card's What you did (§4.9)
       noteAsked: 'You asked who he was. Nobody knew.',
       noteNeverAsked: 'You never asked who he was.',
-      note_nangkwak: 'You took a Nang Kwak for the shop.',
+      // (v29.1, R112) the piece is a Phra Ngan; its id stays 'nangkwak', so a save carrying it keeps it
+      note_nangkwak: 'You took a Phra Ngan for the shop.',
       note_takrut: 'You took a takrut for the shop.',
       note_phayant: 'You took a pha yant for the shop.',
       // the opening film's message (§4.0 O4): the chat over the picture, and his phone's lock screen
@@ -331,8 +332,8 @@
       'q1K1': 6.25, 'q1K2': 1.61, 'q1K3': 2.09, 'q1A': 4.63, 'q1B': 4.33, 'q1C': 3.13, 'q1D': 3.45,
     /* pg */
       'pg1car': 5.29, 'pg1here': 2.4, 'pg1come': 2.62, 'pg1me': 6.87, 'pg1go': 2.46, 'pg1tree': 3.01,
-      'pg1shop': 1.85, 'pg1th1': 2.97, 'pg1good': 5.77, 'pg1read': 7.81, 'pg1items': 3.2, 'pg1nk': 3.53,
-      'pg1tk': 5.26, 'pg1py': 4.89, 'pg1offer': 4.17, 'pg1eyes': 3.72, 'pg1power': 3.67, 'pg1Ank': 8.33,
+      'pg1shop': 1.85, 'pg1th1': 2.97, 'pg1good': 5.77, 'pg1read': 7.81, 'pg1items': 3.2, 'pg1nk': 3.13,
+      'pg1tk': 5.26, 'pg1py': 4.89, 'pg1offer': 4.17, 'pg1eyes': 3.72, 'pg1power': 3.67, 'pg1Ank': 7.08,
       'pg1Atk': 7.69, 'pg1Apy': 8.65, 'pg1A1': 3.61, 'pg1A2': 0.94, 'pg1B1': 3.73, 'pg1B2': 4.3, 'pg1B3': 6.84,
       'pg1B4': 1.65, 'pg1B5': 4.21, 'pg1B6': 2.99, 'pg1B7': 4.01, 'pg1C1': 3.35, 'pg1C2': 2.49, 'pg1D1': 3.87,
       'pg1D2': 3, 'pg1D3': 4.37,
@@ -6146,8 +6147,8 @@
     }
 
     /* ================================================================ P5 · THE ITEMS */
-    /* the tray Pa Noi brings: red lacquer on a short pedestal, set on the floor beside his mat — a small Nang Kwak
-       medallion on its card, a takrut on its cord, a pha yant folded — and, once he has given it, his envelope */
+    /* the tray Pa Noi brings: red lacquer on a short pedestal, set on the floor beside his mat — a small Phra Ngan (v29.1,
+       R112: a Nang Kwak until then), a takrut on its cord, a pha yant folded — and, once he has given it, his envelope */
     const tray = (() => {
       const g = new THREE.Group(); g.position.set(0.5, 0, -0.42); g.rotation.y = -0.35; g.visible = false; g.userData.dyn = true; worldR.add(g);
       const mk = (geo, mat, x, y, z) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); g.add(o); return o; };
@@ -6156,16 +6157,19 @@
       mk(new THREE.CylinderGeometry(0.2, 0.19, 0.022, 32), lacq, 0, 0.081, 0);
       mk(new THREE.TorusGeometry(0.2, 0.008, 6, 40), gold, 0, 0.094, 0).rotation.x = Math.PI / 2;
       const T = 0.093;
-      /* the Nang Kwak: a gilt medallion of her, beckoning, on a red card */
+      /* the Phra Ngan's stand-in until its model lands (v4.7; v29.1, R112: it was a gilt Nang Kwak medallion): a dark cast
+         medallion of him seated, his topknot bent over, on a red card */
       const nk = new THREE.Group(); nk.position.set(-0.1, T, 0.03); g.add(nk);
       const card = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.004, 0.1), M({ color: 0xa81e22, roughness: 0.7 })); card.position.y = 0.002; nk.add(card);
-      const med = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.005, 24), gold); med.position.set(0, 0.0065, 0.01); nk.add(med);
-      const medT = (() => { const [c, x] = cnv(64); x.fillStyle = '#c89a3a'; x.fillRect(0, 0, 64, 64); x.strokeStyle = '#6a4a14'; x.lineWidth = 3;
+      const med = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.005, 24), M({ color: 0x2a221e, roughness: 0.45, metalness: 0.7 })); med.position.set(0, 0.0065, 0.01); nk.add(med);
+      const medT = (() => { const [c, x] = cnv(64); x.fillStyle = '#2a221e'; x.fillRect(0, 0, 64, 64); x.strokeStyle = '#a8673c'; x.lineWidth = 3;
         x.beginPath(); x.arc(32, 32, 28, 0, Math.PI * 2); x.stroke();
-        x.beginPath(); x.arc(32, 20, 6, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.moveTo(32, 26); x.quadraticCurveTo(22, 44, 26, 54); x.lineTo(38, 54); x.quadraticCurveTo(42, 44, 32, 26); x.stroke();
-        x.beginPath(); x.moveTo(36, 32); x.lineTo(44, 24); x.lineTo(46, 18); x.stroke();
+        x.beginPath(); x.arc(32, 24, 5, 0, Math.PI * 2); x.stroke();
+        x.beginPath(); x.moveTo(30, 19); x.quadraticCurveTo(28, 9, 36, 8); x.stroke();
+        x.beginPath(); x.moveTo(25, 46); x.quadraticCurveTo(25, 31, 32, 31); x.quadraticCurveTo(39, 31, 39, 46); x.stroke();
+        x.beginPath(); x.moveTo(18, 50); x.quadraticCurveTo(32, 42, 46, 50); x.quadraticCurveTo(32, 56, 18, 50); x.stroke();
         return tex(done(THREE, c, false)); })();
-      const face = new THREE.Mesh(new THREE.CircleGeometry(0.023, 24), M({ map: medT, roughness: 0.35, metalness: 0.6 })); face.rotation.x = -Math.PI / 2; face.position.set(0, 0.0095, 0.01); nk.add(face);
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.023, 24), M({ map: medT, roughness: 0.45, metalness: 0.6 })); face.rotation.x = -Math.PI / 2; face.position.set(0, 0.0095, 0.01); nk.add(face);
       /* the takrut: a small dark metal roll on its cord */
       const tk = new THREE.Group(); tk.position.set(0.06, T, -0.07); g.add(tk);
       const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.06, 10), M({ color: 0x3a3430, roughness: 0.4, metalness: 0.8 })); roll.rotation.z = Math.PI / 2; roll.position.y = 0.008; tk.add(roll);
@@ -6182,7 +6186,8 @@
       /* his envelope, white, set across the tray's front */
       const env = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.003, 0.06), M({ color: 0xf6f4ee, roughness: 0.85 })); env.position.set(-0.04, T + 0.006, -0.1); env.rotation.y = 0.25; env.visible = false; g.add(env);
       g.userData.pieces = { nangkwak: nk, takrut: tk, phayant: py }; g.userData.env = env;
-      /* (v24.17) the three pieces are Chad's own scans (masters/v24.15/make.sh): a bronze Nang Kwak seated on her stepped
+      /* (v24.17) the three pieces are Chad's own scans (masters/v24.15/make.sh; since v29.1 the first is the Phra Ngan made
+         from real photographs, masters/v29.1/make.sh): a bronze Nang Kwak seated on her stepped
          base, a takrut with its metal caps and rings, a pha yant rolled with its yant showing — each the LIGHT cut here (a
          few centimetres on a tray: a phone draws nothing finer at this size), the full scan in the bag's own views
          (ITEM_DEFS, the amulet rule). Each is sized by its own box and set on the tray's top; the drawn piece stands until
@@ -6194,11 +6199,13 @@
         const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3());
         m.scale.setScalar(size / sz[axis]); m.updateMatrixWorld(true); bb.setFromObject(m);
         m.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
-        m.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; if (key === 'e4nangkwak') bronzeLift(o); } });
+        m.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; if (key === 'e4nangkwak' || key === 'e4phrangan') bronzeLift(o); } });
         for (const c of [...grp.children]) c.visible = false;
         grp.add(m);
       }).catch(err => { console.warn(key + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(key, err); });
-      real('e4nangkwak', nk, 0.075, 'y', -0.52, 0);             // seated, 7.5 cm, her face to the client on his mat (atan2(−0.5, 0.42) less the tray's own −0.35)
+      /* (v29.1, R112) the Phra Ngan, 10 cm to the tip of his topknot (the Nang Kwak was 7.5 cm, and a third of his height is
+         topknot): his face to the client on his mat, as hers was (atan2(-0.5, 0.42) less the tray's own -0.35) */
+      real('e4phrangan', nk, 0.1, 'y', -0.52, 0);
       real('e4takrut', tk, 0.066, 'x', 0, Math.PI / 2);          // lying along the tray, 6.6 cm
       real('e4phayant', py, 0.085, 'x', 0.3, 0);                 // the rolled cloth, 8.5 cm
       return g;
@@ -9827,7 +9834,7 @@
       sfx(T.bless + 0.3, 'fm1blessA', 1);                    // "May your trade go well..."  (→ ~16.4)
       /* Pong's word for the piece he took (all three written out, so the engine warms each) */
       const it = api.stage && api.stage.play ? api.stage.play.state.item : '';
-      if (it === 'nangkwak') sfx(T.bless + 3.5, 'pg1Ank', 1);         // "...Put the Nang Kwak facing your door..."  (→ ~25.2)
+      if (it === 'nangkwak') sfx(T.bless + 3.5, 'pg1Ank', 1);         // "...And the Phra Ngan, ah — keep him low, away from your Buddha." (v29.1, R112: the piece is a Phra Ngan; 7.08 s, ends T.bless + 10.6, the frogs from + 9.5 hold the wait to the master's)
       else if (it === 'phayant') sfx(T.bless + 3.5, 'pg1Apy', 1);     // "...The pha yant — facing your door, under the Buddha."
       else sfx(T.bless + 3.5, 'pg1Atk', 1);                           // "...Wear the takrut every day, on its cord."
       sfx(T.bless + 12.55, 'fm1Abye', 1);                    // "Go well, come back well."  (→ ~27.9) (v24.5, L3 P1: 0.15 s after the pha yant's line — a frame late on a slow phone and they touched)

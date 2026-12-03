@@ -4672,7 +4672,7 @@
         const H = film.root.userData.chart, [cv, x] = H.cv;
         H.k = H.at !== undefined ? H.at : Math.min(1, H.k + 0.004);   // v19.0: the film's own clock drives it (a frame count crawled on a slow box)
         x.fillStyle = '#f5f7fa'; x.fillRect(0, 0, 256, 256);
-        x.fillStyle = '#1f2a3a'; x.font = 'bold 20px sans-serif'; x.fillText('ROADEYE · ORDERS', 14, 30);
+        x.fillStyle = '#1f2a3a'; x.font = 'bold 20px sans-serif'; x.fillText('DRIVORA · ORDERS', 14, 30);
         x.strokeStyle = '#d0d6de'; x.lineWidth = 1;
         for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(14, 60 + i * 40); x.lineTo(244, 60 + i * 40); x.stroke(); }
         x.strokeStyle = '#1d9a5a'; x.lineWidth = 5; x.beginPath();
@@ -5695,7 +5695,7 @@ vec3 frameCol(float d, vec2 q, float w){ float t = d / w;
     const S = 256, [c, x] = cnv(S);
     x.fillStyle = '#b48c5c'; x.fillRect(0, 0, S, S);
     x.fillStyle = '#1b1f26'; x.fillRect(20, 40, S - 40, S - 80);
-    x.fillStyle = '#f2b429'; x.font = 'bold 38px sans-serif'; x.textAlign = 'center'; x.fillText('ROADEYE', S / 2, 104);
+    x.fillStyle = '#f2b429'; x.font = 'bold 38px sans-serif'; x.textAlign = 'center'; x.fillText('DRIVORA', S / 2, 104);
     x.fillStyle = '#e8ecf2'; x.font = 'bold 22px sans-serif'; x.fillText('DASHCAM · 1080P', S / 2, 146);
     x.fillStyle = '#3a4a5c'; x.beginPath(); x.arc(S / 2, 186, 16, 0, Math.PI * 2); x.fill();
     x.fillStyle = '#8ab4ff'; x.beginPath(); x.arc(S / 2 + 4, 182, 5, 0, Math.PI * 2); x.fill();

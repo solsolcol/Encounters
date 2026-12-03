@@ -1,0 +1,66 @@
+#!/bin/bash
+# v29.1 · R112 (Chad, 3 Dec 2026): six changes to the older episodes — their voices, music and sounds, from the masters.
+# The plan and tracker: docs/V29.1-OLDER-BATCH.md. Run from anywhere: bash masters/v29.1/make.sh
+#
+# THE VOICES — ElevenLabs flow SpcVH2rWA5MJrnPSevBF, eleven_v3, two takes a line (voices/raw/<id>_a|b.mp3), the
+# words exactly the registry's (src/voicelines.js); picked by voices/pick.py (copied from v25.0's: faster-whisper here,
+# nothing uploaded; a CLEAN END first, then NO ODD HOLE, then the TIGHTER READ, no tag spoken; voices/picks.json).
+#   q2D2  him (Brian, bP8FJDHmWVEgXJDitdQd), episode 4 chapter 2's ending D: "[warm] This one? Somdej from Wat Ban Rai.
+#         The card is inside, let me show you." (Chad: "Change that to say somdej from Wat Ban Rai"; it said "A temple in
+#         Ayutthaya", masters/v25.0/voices/raw/q2D2_b.mp3, kept there). Takes a 6.77 s, b 6.19 s; both heard whole.
+#   pg1nk   Pong (Zie, bcdIY58WBBzAMmef52NW, v24.0's cast), episode 4 chapter 1, the room as he chooses: "Phra Ngan! Very
+#           strong — he pull the customer to you." (Chad: "change the nang kwak to phra ngan instead"; it said "Nang Kwak!
+#           Good choice — she call the customer in for you.", masters/v24.0/voices/raw/pg1nk_b.mp3, kept there). Takes a
+#           3.63 s, b 3.16 s.
+#   pg1Ank  Pong, ending A, if he took it: "He say may your shop do well, may you get rich. And the Phra Ngan, ah — keep
+#           him low, away from your Buddha." (a keeper's rule in every source, docs/research/V29.1-PHRANGAN.md: never on
+#           the Buddha's altar, lower and apart; it said "...put her facing your door, she call the customer in.", 8.33 s).
+#           Takes a 7.08 s, b 8.75 s (b drew "And" out a second).
+# THE CHAIN for him (v25.0's, unchanged): mono, high-passed at 70 Hz, peak-matched to -6.85 (mp3) / -6.6 (ogg) for his
+# own bus (v16.0); the last 0.12 s faded (eleven_v3 ends a take on its last sample, v5.30). THE CAST'S (v24.0's, for
+# Pong): levelled by RMS to -16 dBFS for the flat cast bus (v11.1's level.py), the same fade.
+set -e
+cd "$(dirname "$0")"
+peak() { python3 ../v9.7/peak.py "$1" | sed 's/.*peak //; s/ dBFS.*//'; }
+enc() { # name src target_mp3 target_ogg opus_bitrate channels — peak-matched, two passes (the encoders move it)
+  n=$1; src=$2; tm=$3; to=$4; br=$5; ch=$6
+  ffmpeg -v error -y -i "$src" -ar 48000 -ac $ch e_$n.wav
+  p=$(peak e_$n.wav); gm=$(python3 -c "print(f'{$tm-($p):.2f}')"); go=$gm
+  for pass in 1 2; do
+    ffmpeg -v error -y -i e_$n.wav -af "volume=${gm}dB" -map_metadata -1 -c:a libmp3lame -b:a 128k -ar 44100 ../../assets/audio/$n.mp3
+    ffmpeg -v error -y -i e_$n.wav -af "volume=${go}dB" -map_metadata -1 -c:a libopus   -b:a $br  -ar 48000 ../../assets/audio-opus/$n.ogg
+    pm=$(peak ../../assets/audio/$n.mp3); po=$(peak ../../assets/audio-opus/$n.ogg)
+    gm=$(python3 -c "print(f'{$gm+($tm-($pm)):.2f}')"); go=$(python3 -c "print(f'{$go+($to-($po)):.2f}')")
+  done
+  echo "$n <- $src  mp3 $pm  ogg $po  (want $tm / $to)"
+  rm -f e_$n.wav
+}
+him() { n=$1; s=$2; shift 2; python3 ../v21.0/prep.py "$s" p_$n.wav "$@" >/dev/null
+  ffmpeg -v error -y -i p_$n.wav -af "highpass=f=70:poles=2" -ar 48000 -ac 1 h_$n.wav; enc $n h_$n.wav -6.85 -6.6 64k 1; rm -f h_$n.wav p_$n.wav; }
+cast() { n=$1; s=$2; lv=$3; shift 3; python3 ../v21.0/prep.py "$s" p_$n.wav "$@" >/dev/null
+  python3 ../v11.1/level.py p_$n.wav wc_$n.wav $lv
+  ffmpeg -v error -y -i wc_$n.wav -map_metadata -1 -c:a libmp3lame -b:a 128k -ar 44100 ../../assets/audio/$n.mp3
+  ffmpeg -v error -y -i wc_$n.wav -map_metadata -1 -c:a libopus -b:a 64k -ar 48000 ../../assets/audio-opus/$n.ogg
+  echo "$n <- $s  (cast, RMS $lv)"; rm -f wc_$n.wav wc_$n.wav.f32 p_$n.wav; }
+F="--fade 0.12"
+him  q2D2      voices/raw/q2D2_b.mp3        $F                             # the tighter read; voice 0.00-6.14 s (the other 6.62 s)
+cast pg1nk     voices/raw/pg1nk_b.mp3       -16 $F                         # the tighter read; words exact, a clean end
+cast pg1Ank    voices/raw/pg1Ank_a.mp3      -16 $F                         # the tighter read (b drew "And" out a second); words exact
+
+# THE PHRA NGAN (R112: "change the nang kwak to phra ngan instead so that it is more fitting for a black ajahn, the model
+# need to be changed"): the piece the first master offers on his tray in episode 4 chapter 1 (`e4phrangan`), in the bag
+# (`e4phranganhd`, `iconphrangan`) and on the shelf by Pong's door in chapter 2. His way (v25.2): the real piece's
+# photographs first (masters/v29.1/ref/phrangan/, git-ignored; docs/research/V29.1-PHRANGAN.md: what each shows, its
+# source and checksum, which parts are classic and which this maker's), a reference picture on white made from them and
+# checked against them (masters/v29.1/src/props/phrangan/ref_b.png of four, ElevenLabs flow JQBMyxLD2CPDFbTgtOVz), then
+# Meshy's image-to-3D at its best (props/meshy.py: latest model, 4k geometry, meshy-7 textures at 8k, 300,000 triangles,
+# 40 credits) and its remesh at 50,000. Sources in masters/v29.1/src/props (git-ignored; Meshy keeps a job three days):
+#   phrangan  image-to-3d 01a23c07-be06-762b-9fc5-87972bceeac7  remesh 01a23c0d-1c13-7287-b2f1-7ba093d99faa (50,000)
+# Prepped 12 cm tall (each place sizes it: 10 cm on the tray, 20 cm on the shelf), facing +z, metal kept (bronzeLift):
+#   the light cut for the tray and the shelf, 1024 sheets; the full piece for the bag's turning view, 4096 sheets.
+(cd ../.. && node tools/prepmeshy.mjs masters/v29.1/src/props/remeshed-phrangan-50000.glb assets/e4phrangan.glb 0.12 h 1 0 1024)
+(cd ../.. && node tools/prepmeshy.mjs masters/v29.1/src/props/original-phrangan.glb assets/e4phranganhd.glb 0.12 h 1 0 4096)
+# THE ICON in Chad's own style (v24.20's recipe: his `icontorch` and `iconamulet` as the style references beside the
+# piece's own reference picture; GPT Image 2.6, 1:1, 2K, max): two takes (src/icons/iconphrangan-a|b.png, git-ignored),
+# a picked, the closer face. The master kept here is 1024 px; the game's is 384 px JPEG q 88, made from it:
+(cd ../.. && python3 -c "from PIL import Image; Image.open('masters/v29.1/icons/iconphrangan-1k.jpg').convert('RGB').resize((384, 384), Image.LANCZOS).save('assets/iconphrangan.jpg', quality=88, optimize=True)")

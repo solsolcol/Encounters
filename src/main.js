@@ -13092,7 +13092,9 @@ const ITEM_DEFS = {
      v24.18: and their ICONS are pictures of those models (Chad: "why are you still using drawn icons, when you already
      have the full models"): each full scan rendered three-quarter on a dark textured ground, in the manner of his painted
      torch and amulet icons (masters/v24.18/icons), on the bag's squares and the choose window's cards. */
-  nangkwak: { icon: 'e-nangkwak', art: 'iconnangkwak', slot: 'hand', model: 'e4nangkwakhd', rarity: 'common' },
+  /* (v29.1, R112) the black ajahn's piece is a Phra Ngan: its id stays 'nangkwak' (a save carrying it keeps it), its
+     picture, model and icon are the Phra Ngan's */
+  nangkwak: { icon: 'e-phrangan', art: 'iconphrangan', slot: 'hand', model: 'e4phranganhd', rarity: 'common' },
   takrut: { icon: 'e-takrut', art: 'icontakrut', slot: 'hand', model: 'e4takruthd', rarity: 'common' },
   phayant: { icon: 'e-phayant', art: 'iconphayant', slot: 'hand', model: 'e4phayanthd', rarity: 'common' },
   /* v27.0: the HOLY WATER (episode 4 chapter 4): the small silver bowl Grandmaster Pho fills for the blessing, taken

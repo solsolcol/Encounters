@@ -2886,7 +2886,7 @@
       k = Math.round(Math.min(1, Math.max(0, k)) * 96) / 96; if (k === chartK) return; chartK = k;
       const x = chX;
       x.fillStyle = '#f5f7fa'; x.fillRect(0, 0, 256, 256);
-      x.fillStyle = '#1f2a3a'; x.font = 'bold 20px sans-serif'; x.fillText('ROADEYE · ORDERS', 14, 30);
+      x.fillStyle = '#1f2a3a'; x.font = 'bold 20px sans-serif'; x.fillText('DRIVORA · ORDERS', 14, 30);
       x.strokeStyle = '#d0d6de'; x.lineWidth = 1;
       for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(14, 60 + i * 40); x.lineTo(244, 60 + i * 40); x.stroke(); }
       x.strokeStyle = '#1d9a5a'; x.lineWidth = 5; x.beginPath();
@@ -3432,7 +3432,7 @@
     const S = 128, [c, x] = cnv(S);
     x.fillStyle = '#e9e6e0'; x.fillRect(0, 0, S, S);
     x.fillStyle = '#0c1a33'; x.fillRect(0, 0, S, 30);
-    x.fillStyle = '#ffd25a'; x.font = 'bold 18px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ROADEYE', S / 2, 15);
+    x.fillStyle = '#ffd25a'; x.font = 'bold 18px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('DRIVORA', S / 2, 15);
     x.fillStyle = '#1a1a1c'; x.fillRect(38, 48, 52, 36); x.fillStyle = '#34405a'; x.beginPath(); x.arc(76, 66, 11, 0, Math.PI * 2); x.fill();
     x.fillStyle = '#4a5260'; x.font = '11px sans-serif'; x.fillText('4K DASHCAM', S / 2, 104);
     return done(THREE, c, false);
@@ -3733,7 +3733,7 @@
      plane's own proportions, so a letter is drawn the shape it is seen.
      (v18.0 passed height ÷ width — 0.32, 0.18, 0.2 — into a square canvas
      that scaled its y BY that number: every letter was squashed twice, and
-     the chant-book shelf's sign and both ROADEYE signs read as a thin dashed
+     the chant-book shelf's sign and both DRIVORA signs read as a thin dashed
      line. Photographed: phone-look/011-shelf-h3.) */
   function makeSignTex(THREE, cnv, text, bg, fg, aspect) {
     const W = aspect > 8 ? 2048 : 1024, Hh = Math.max(32, Math.round(W / aspect)), [c, x] = cnv(W);

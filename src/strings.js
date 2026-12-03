@@ -527,8 +527,11 @@ Object.assign(window.__TEXT__, {
      (bkktattoostudio13.com — the Five Rows page for Hah Taew Chat Petch, the
      Gao Yord page, the Necklace page for Sroi Sangwan), kept to their key
      points, because this teaches the player what each design is. */
-  'item.nangkwak.name':  'Nang Kwak',
-  'item.nangkwak.desc':  'A small bronze Nang Kwak, the beckoning lady, her right hand raised to call the customers in. Shopkeepers keep her facing the door.',
+  /* v29.1 (R112, Chad, 3 Dec 2026: "change the nang kwak to phra ngan instead so that it is more fitting for a black
+     ajahn"): the black ajahn's piece is a Phra Ngan, a bulging-eyed Ngang with a skull in his lap, modelled on a real
+     piece (docs/research/V29.1-PHRANGAN.md); its id stays 'nangkwak', so a save carrying it keeps it */
+  'item.nangkwak.name':  'Phra Ngan',
+  'item.nangkwak.desc':  'A small dark Phra Ngan, a Khmer charm with bulging eyes and a skull in his lap. His keepers set him apart from the Buddha, feed him liquor, and believe he draws people and trade to them.',
   'item.holywater.name': 'Holy water',
   'item.holywater.desc': 'A small silver bowl of water, blessed by Grandmaster Pho for the night’s work. A flick of the fingers sends it where it is needed.',
   'item.takrut.name':    'Takrut',

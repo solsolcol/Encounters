@@ -10,7 +10,9 @@
        frame, hands low, parked; it breathes on the cross-legged sit, which is a loop of his own */
     const LC_STAND = 'Talk_with_Hands_Open', LC_STAND_AT = 0.05;
     const MAT_TOP = 0.012;                                                       // the woven mat's top over the tiles
-    const PONG_RY = Math.atan2(MAT.x - PSTOOL.x, MAT.z - PSTOOL.z);              // Pong on his stool, turned to the mat
+    /* (v29.1, R112) Pong on the floor, turned as an interpreter sits (chapter 1's room, v24.5): half way between the master
+       and the one he brought, so a look at either is a third of a turn, never over his shoulder */
+    const PONG_RY = (Math.atan2(LC.x - PFLOOR.x, LC.z - PFLOOR.z) + Math.atan2(CL.x - PFLOOR.x, CL.z - PFLOOR.z)) / 2;
     function buildCast() {
       cast.lersi = mkPerson('lersichin', { parent: worldS, x: LC.x, z: LC.z, ry: 0, height: 1.68, sizeTake: 'Walking',
         posture: 'sit', sit: 'Sit_Cross_Legged_on_Floor', stand: LC_STAND, walk: 'Walking', talk: 'Sitting_Answering_Questions', talkHead: false,
@@ -29,9 +31,11 @@
           P.preLook = lcPreLook;
           P.after = bodyAfter;
         } });
-      cast.pong = mkPerson('e4pong', { parent: worldS, x: PSTOOL.x, z: PSTOOL.z, ry: PONG_RY, height: 1.7, sizeTake: 'Idle_4',
-        posture: 'sit', stand: 'Idle_4', sit: 'Sit_Upright', talk: 'Talk_with_Right_Hand_Open', seatH: 0.71, seatFloor: 0, feet: true,
-        look: 0.9, noMip: true, hidden: true });
+      /* (v29.1, R112) on the floor: his own cross-legged take, as chapter 1's room seats him (seatH on the tiles); he rises
+         where he sits (seatFwd 0: the stool's step forward, 0.42 m, would have carried him into the master's knee) */
+      cast.pong = mkPerson('e4pong', { parent: worldS, x: PFLOOR.x, z: PFLOOR.z, ry: PONG_RY, height: 1.7, sizeTake: 'Idle_4',
+        posture: 'sit', stand: 'Idle_4', sit: 'Sit_Cross_Legged_on_Floor', talk: 'Talk_with_Right_Hand_Open', seatH: 0.004, seatFloor: 0, seatFwd: 0,
+        look: 0.8, noMip: true, hidden: true });
       cast.goldman = mkPerson('staffman', { parent: worldS, x: -3.2, z: 9.95, ry: Math.PI, height: 1.66, sizeTake: 'Idle_9', posture: 'stand', stand: 'Idle_9', walk: false, look: 0, noShadow: true });
       cast.mallA = mkPerson('sitwoman', { parent: worldS, x: 3.4, z: 4.15, ry: -Math.PI / 2, height: 1.56, anims: 'wifewalk', sizeTake: 'Walking', posture: 'stand', stand: 'Walking', look: 0, noShadow: true, hidden: true });
       cast.mallB = mkPerson('sitangry', { parent: worldS, x: 4.0, z: 6.9, ry: -Math.PI / 2, height: 1.7, anims: 'fatherwalk', sizeTake: 'Walking', posture: 'stand', stand: 'Walking', look: 0, noShadow: true, hidden: true });
@@ -916,14 +920,18 @@
     }
 
     /* ================================================================ P4–P8 · THE CLEARING, IN HIS SHOP AT NIGHT
-       Lersi Chin on his mat before the counter, the altar's Buddha over his shoulder; Pong on a stool at the side. */
+       Lersi Chin on his mat before the counter, the altar's Buddha over his shoulder; Pong on the floor at his side (v29.1). */
     function clearStage(cleared) {
       look(cleared ? 'CLEAR' : 'VISIT', 0); fog(!cleared, 0.01);
       shopCtl.night(true); shopCtl.shutter(0.42, 0); shopCtl.lights(0.9, 0); shopCtl.ceiling(0, 0); shopCtl.lap(''); shopCtl.phone('');
       for (const P of [cast.goldman, cast.mallA, cast.mallB]) whenReady(P, (Q) => { Q.group.visible = false; });
       whenReady(cast.lersi, (P) => { P.group.visible = true; personPut(P, LC.x, LC.z, 0, 0); seatNow(P, true); lcPose(null, 0); });
       lcBlockOn(true);
-      whenReady(cast.pong, (P) => { P.group.visible = true; personPut(P, PSTOOL.x, PSTOOL.z, PONG_RY, 0); seatNow(P, true); });
+      /* (v29.1) cleared, he stands a step from where he sat (PSTAND, clear of the stool behind him): he got up under the
+         clearing's white (clearShots), as his file has no take
+         for getting up off a floor and a blend of his cross-legged sit into his stand passes through a crouch with his
+         legs still crossed (photographed: tools/probes/pongfilms.mjs) */
+      whenReady(cast.pong, (P) => { const at = cleared ? PSTAND : PFLOOR; P.group.visible = true; personPut(P, at.x, at.z, PONG_RY, 0); seatNow(P, !cleared); }); pgBlockOn(true);
       props.lcThings.visible = true; props.matK = 1; props.note.visible = true; props.wallet.visible = false;
       pieceShow(!play.examined); props.cloth.userData.piece = play.examined;
       clothPiece(play.examined);
@@ -1048,7 +1056,7 @@
       const run = play.run;
       after(resumed ? 1.0 : 0.6, () => { if (!live(run)) return;
         line('lc2w1', cast.lersi); queueGap(0.6);
-        queueFn(() => { if (!live(run)) return; whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, [[1.4, 1.6], [0.9, 2.5]], { speed: 0.9, ry: Math.PI }); }); });
+        queueFn(() => { if (!live(run)) return; pgBlockOn(false); whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, [[1.4, 1.6], [0.9, 2.5]], { speed: 0.9, ry: Math.PI }); }); });
         line('pg2w1', cast.pong);
         queueFn(() => { if (live(run)) decideBegin(false); }); });
     }

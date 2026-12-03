@@ -289,17 +289,18 @@
       objWater: 'Give them their water',
       /* (v24.7, Chad: "it is not very clear that the player must turn his back to face the computer table" — the two orders
          done at the desk name it, and a waypoint stands on the thing there: deskMark) */
-      objDrinks: 'Make their drinks at the desk · {n}/3',
-      objGiveRed: 'Give it to the red one',
-      objGiveShy: 'Give it to the shy one',
-      objGiveLittle: 'Give it to the little one',
+      /* (v29.1, R112, Chad: "Streamline it so that each action is only clicked or done once, and each action once done will
+         show the player doing it for all three kumans anyway. So one click = 3 kumans all done, but still show the player
+         doing it one by one for all 3.") one order for the three drinks, one to give them, one for the sticks: no counts */
+      objDrinks: 'Make their drinks at the desk',
+      objGiveDrinks: 'Give them their drinks',
       objIncense: 'Light their incense at the desk',
-      objSticks: 'Give each one his stick · {n}/3',          // (v24.2, L6-5: "stick", as the badge, his line and the card say)
+      objSticks: 'Give each one his stick',                  // (v24.2, L6-5: "stick", as the badge, his line and the card say; v29.1: no count)
       hotJug: 'Their water',
       hotDrinks: 'Their drinks',
-      hotPlace: 'Give it to him',
+      hotPlace: 'Give them their drinks',
       hotPacket: 'Their incense',
-      hotBowl: 'His stick',
+      hotBowl: 'Their sticks',
       briefCapTitle: 'His drink',
       briefCap: 'Twist the cap off gently: circle your finger slowly around it. Then slide the straw in, and bend it to him.',
       briefCapKey: 'Twist the cap off gently: hold the mouse button and drag slowly in a circle around it, or hold E. Then slide the straw in, and bend it to him.',
@@ -538,7 +539,7 @@
        Chapter 4's room, by its own code and numbers (its `buildRoom`: the walls round the window, the desk and its
        drawer, the lamp and its painted pool, the laptop, the clocks, the medium's talisman, the bed, the shelf and the
        small Buddha, the door), BUILT OUT for a night of care (§4.1): the altar under the window and the three on it,
-       the window's four states, the bed and the desk made real, his ROADEYE cartons, the wardrobe, a ceiling fan, the
+       the window's four states, the bed and the desk made real, his DRIVORA cartons, the wardrobe, a ceiling fan, the
        aircon, the calendar and the cork board, the shelf's books, the floor's things, the door onto the dark flat.
        Every light here is painted (v15.1: the light count never changes on screen) — the lamp's pool and its glow up
        the wall, the window's on the floor, the three embers, the screens, the LEDs. The walls are chapter 4's tiled
@@ -875,7 +876,7 @@
         for (let i = 0; i < 7; i++) roomLive.receipts.push(card(0.06, 0.09, tex(makeReceiptT(THREE, cnv, i)), -0.13 + i * 0.065, -0.11 + (i % 2) * 0.012, (i % 3 - 1) * 0.04));
         roomLive.yantBoard = cb; }
       { const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.36), M({ map: tex(makeCalendarT(THREE, cnv)), roughness: 0.85 })); cal.position.set(0.85, 1.5, z0 + 0.008); R.add(cal); roomLive.calendar = cal; }
-      /* ---- THE ROADEYE CORNER by the desk: twelve of his cartons, a tape dispenser, a roll of bubble wrap */
+      /* ---- THE DRIVORA CORNER by the desk: twelve of his cartons, a tape dispenser, a roll of bubble wrap */
       { const tBox = tex(makeDashBox(THREE, cnv)), mBoxF = M({ map: tBox, roughness: 0.85 }), mBoxS = M({ color: 0xb48c5c, roughness: 0.85 });
         const mats6 = [mBoxS, mBoxS, mBoxS, mBoxS, mBoxF, mBoxS];
         const r = rng(5211), cGeo = mergeGroups(new THREE.BoxGeometry(0.2, 0.13, 0.16), mats6);   // (one shape for all twelve: three draws each)
@@ -2573,19 +2574,19 @@
       if (sticksN() < 3) return 'stick';
       return 'sit';
     }
-    const KEYCAP = { red: 'Red', shy: 'Shy', little: 'Little' };
     function careObjective() {
       if (careBusy) return null;
       const s = careStep();
       if (s === 'water') return W.objWater;
-      if (s === 'drink') return W.objDrinks.replace('{n}', String(drinksN()));
-      if (s === 'carry') return W['objGive' + KEYCAP[KIDS[careLive.carry].key]];
+      if (s === 'drink') return W.objDrinks;
+      if (s === 'carry') return W.objGiveDrinks;
       if (s === 'light') return W.objIncense;
-      if (s === 'stick') return W.objSticks.replace('{n}', String(sticksN()));
+      if (s === 'stick') return W.objSticks;
       return W.objSit;
     }
     const careOk = () => phase === 'care' && !careBusy && quiet();
     const nextKid = () => KIDS.findIndex(K => !careDone.has('d.' + K.key));
+    const nextStick = () => KIDS.findIndex(K => !careDone.has('i.' + K.key));      // (v29.1: the one press for the sticks is at the first still owed)
     /* the viewmodel's lens (its own: 52°, at the origin of the hands' scene, looking down −z) — what a held thing's point
        on the screen is, for the craft's `at` (S37: a thing in his hand is projected by the chapter) */
     const VM_T = Math.tan(26 * Math.PI / 180), _vp = new THREE.Vector3();
@@ -2769,52 +2770,129 @@
       }).then((r) => {
         if (!alive || (r && r.aborted)) return;
         careLive.slide = 1; careLive.bend = 1;
-        deskBottle(false);
-        kit.hold(H.g, { pos: HELD_R.pos, rot: HELD_R.rot, bare: true });   // in his right hand now, as he stands (the hand out of sight: CP13)
-        careLive.carry = i;
-        standUp();
-        viewTo(altarYaw(ROW.back, ALTAR_Z[i], STAND_UP), -0.42, 0.9);   // and his look goes to the one it is for (by photograph: it stayed on the desk)
-        after(0.95, () => { careBusy = false; objectiveFor('care'); placeRing(i, true); });   // (once the look has arrived: the turn writes it till then)
+        drinkDone(i);                                      // (v29.1, R112: the next one opens by itself; after the last he takes all three)
       });
+    }
+    /* (v29.1, R112: Chad, 3 Dec 2026, "Streamline it so that each action is only clicked or done once, and each action once
+       done will show the player doing it for all three kumans anyway. So one click = 3 kumans all done, but still show the
+       player doing it one by one for all 3.") THE OTHER TWO OPEN BY THEMSELVES. He twists the first cap (the craft above);
+       each drink made is stood aside on the desk, opened, and the next comes out of the bag and opens before him on its
+       own, as the first did under his finger: its cap turned off on the ratchet (the little one's stiff, and "Come on...
+       open..."), the sleeve torn, the straw slid in and bent. Then he stands with the three together and the order is to
+       give them their drinks: one press, and he gives each its own, one after another (placeDrinks). Each drink's receipt
+       is still its own (`d.red`, ...), written as it is given, so a Continue between two lands with the rest to make. */
+    const MADE_AT = [[-0.27, -1.262], [-0.205, -1.262]];         // where a made drink waits on the desk (right of WORK, short of the caps)
+    function drinkDone(i) {
+      careLive.madeList.push(i);
+      const left = KIDS.map((K, j) => j).filter(j => !careDone.has('d.' + KIDS[j].key) && !careLive.madeList.includes(j));
+      if (!left.length) { carryDrinks(); return; }
+      madeAside(i);                                              // this one aside, opened
+      after(0.35, () => autoOpen(left[0]));
+    }
+    function madeAside(i) {
+      const B = careLive.madeB[i], at = MADE_AT[Math.min(careLive.madeList.length - 1, MADE_AT.length - 1)];
+      deskBottle(false);
+      if (B) { B.g.position.set(at[0], DESK.top + 0.018, at[1]); B.g.visible = true; }
+      sfxAt('k5set', 0.35, CHAIR.x, CHAIR.z - 0.4);
+    }
+    function autoOpen(i) {
+      if (!alive || phase !== 'care') return;
+      const K = KIDS[i];
+      heldReset();                                              // a fresh bottle: cap on, straw in its sleeve over it
+      sfxAt('k5bottleout', 0.85, CHAIR.x, CHAIR.z - 0.4);
+      deskBottle(true);                                         // out of the bag, stood on the desk before him
+      careLive.auto = { i, t0: dayClock.t, tw: K.capTurns > 1.6 ? 2.4 : 1.4, clicks: 0, sealed: false, off: false, slid: false, bent: false, done: false };
+      if (K.capTurns > 1.6) queueLine('z5stiff');               // the little one's stiff cap: "Come on... open..." (§4.2), as his own twist of it said
+    }
+    /* the opening that plays, on the chapter's clock (a Retry drops it: careReset), the craft's own sounds at the craft's
+       own moments: a ratchet click every 30°, the seal at 270°, the cap off and the sleeve torn, the straw, its bend */
+    function autoFrame() {
+      const A = careLive.auto; if (!A) return;
+      const K = KIDS[A.i], u = dayClock.t - A.t0, T0 = 0.45, T1 = T0 + A.tw;
+      if (!A.off) {
+        const deg = smooth(cl01((u - T0) / A.tw)) * K.capTurns * 360;
+        careLive.capA = deg * Math.PI / 180;
+        while (A.clicks < Math.floor(deg / 30)) { A.clicks++; sfxAt(K.capTurns > 1.6 ? 'k5stiff' : 'k5ratchet', 0.32, CHAIR.x, CHAIR.z - 0.4); }
+        if (!A.sealed && deg >= 270) { A.sealed = true; sfxAt('k5seal', 0.5, CHAIR.x, CHAIR.z - 0.4); sfxAt('k5hiss', 0.35, CHAIR.x, CHAIR.z - 0.4); }
+        if (u >= T1) {
+          A.off = true; sfxAt('k5capoff', 0.45, CHAIR.x, CHAIR.z - 0.4); careLive.capOff = true; capAside(A.i);
+          sfxAt('k5tear', 0.35, CHAIR.x, CHAIR.z - 0.4); careLive.sleeveOff = true; sleeveAside(A.i);
+        }
+        return;
+      }
+      const S0 = T1 + 0.3, S1 = S0 + 0.6, B0 = S1 + 0.15, B1 = B0 + 0.35;
+      careLive.slide = cl01((u - S0) / (S1 - S0)); careLive.bend = cl01((u - B0) / (B1 - B0));
+      if (!A.slid && u >= S0) {
+        A.slid = true; sfxAt('k5slide', 0.4, CHAIR.x, CHAIR.z - 0.4); after(0.3, () => sfxAt('k5bubbles', 0.3, CHAIR.x, CHAIR.z - 0.4));
+        if (K.key === 'shy') after(1.1, () => sfxAt('k5plip', 0.22, CHAIR.x, CHAIR.z - 0.4));   // one bubble back up: almost a giggle (§4.2)
+      }
+      if (!A.bent && u >= B0) { A.bent = true; sfxAt('k5bend', 0.35, CHAIR.x, CHAIR.z - 0.4); }
+      if (!A.done && u >= B1 + 0.25) { A.done = true; careLive.auto = null; careLive.slide = 1; careLive.bend = 1; drinkDone(A.i); }
+    }
+    /* the three made: off the desk into his hands together (the hands out of sight, CP13), and he stands; his look goes to
+       the first of them, and the order is to give them their drinks */
+    function carryDrinks() {
+      const C = careLive.carry3, list = careLive.madeList.slice();
+      deskBottle(false);
+      for (const B of careLive.madeB) B.g.visible = false;
+      C.list.forEach((b, j) => { b.g.visible = list.includes(j); });
+      kit.hold(C.g, { pos: HELD_R.pos, rot: HELD_R.rot, bare: true });
+      const first = Math.min(...list);
+      careLive.carry = first;
+      standUp();
+      viewTo(altarYaw(ROW.back, ALTAR_Z[first], STAND_UP), -0.42, 0.9);   // (his look to the first of them, as it went to the one a drink was for)
+      after(0.95, () => { careBusy = false; objectiveFor('care'); placeRing(first, true); });   // (once the look has arrived: the turn writes it till then)
     }
     /* TO HIM: the place before the child glows on the runner; a press there crouches him (the eye dips to 1.0), his hand
        sets the bottle down with its straw's bend turned to the child's mouth, he says his line, and the child's eyes catch
        the lamp for a moment — a glint, the first hint, nothing more (§4.2) */
     const HELD_R = { pos: [0.02, -0.17, -0.15], rot: [0.15, 0, 0] };   // (by photograph, CP6)
     function placeRing(i, on) { for (let j = 0; j < 3; j++) if (careLive.rings[j]) careLive.rings[j].visible = on && j === i; }
-    function placeDrink(i) {
-      if (careStep() !== 'carry' || careLive.carry !== i || !careOk() || !kit) return false;
-      const K = KIDS[i];
-      careBusy = true; kit.objective(null); placeRing(i, false);
-      kneelBefore(i, ROW.back, ALTAR_Z[i] + 0.06);
-      if (kit.handPose) kit.handPose('place', 1, { secs: 0.5 });
-      after(0.65, () => {
-        kit.hold(null);
-        if (kit.handPose) kit.handPose(null, 0, { secs: 0.5 });
-        careLive.placed[i] = true; bottleShow(i, true);
-        sfxAt('k5set', 0.8, ROW.back, ALTAR_Z[i]);
-        /* (v24.3: one khim note as each drink is given — C, E, G across the three) */
-        if (worldSfx && !(soundOff && soundOff())) worldSfx('k5given', 0.41, [1, 1.26, 1.5][i], 0);
-        careDone.add('d.' + K.key); careLive.carry = -1;
-      });
-      queueGap(0.9);
-      /* his line to that child (each name written out, so chaptertest checks all three), and the glint halfway through it */
-      const glintAt = (name) => () => after(Math.max(0.6, (SECS[name] || 2.4) * 0.5), () => glint(i));
-      if (i === 0) queueLine('z5red', glintAt('z5red'));
-      else if (i === 1) queueLine('z5shy', glintAt('z5shy'));
-      else queueLine('z5little', glintAt('z5little'));
-      queueGap(0.3);
-      queueFn(() => {
-        kit.pose('standing', { secs: 0.6 }); kit.root(false);
-        if (drinksN() === 3 && !careLive.foamed && !careDone.has('foam') && !careDone.has('care')) {      // their drinks, prepared with care (the receipt is the note, v7.3)
-          careDone.add('care'); if (kit.conduct) kit.conduct({ a: 3, note: W.noteCare });
-        }
-        careSave();                                   // (the drink's receipt and the award's, together, after his line — CP13)
-        /* and his look goes back to the desk, where the next drink (or, after the third, the incense) waits — by photograph:
-           standing up 0.4 m from the altar, the little one's head filled a phone's frame and the next order was behind him */
-        lookToDesk(1.1);
-        after(1.15, () => { careBusy = false; objectiveFor('care'); });
-      });
+    /* (v29.1, R112) ONE PRESS GIVES ALL THREE: at the first of them, and he gives each its own drink in turn, as each was
+       given by its own press before — he crouches before that child (the glide along the altar), sets it down with its
+       straw's bend to the child's mouth, says his line, the glint; then on to the next, still crouched. Each drink's
+       receipt is written after its own line (CP13), the care award after the third, as before */
+    function placeDrinks(i0) {
+      if (careStep() !== 'carry' || careLive.carry !== i0 || !careOk() || !kit) return false;
+      careBusy = true; kit.objective(null); placeRing(-1, false);
+      const order = careLive.madeList.filter(j => !careDone.has('d.' + KIDS[j].key)).sort((a, b) => a - b);
+      const one = (n) => {
+        if (!alive) return;
+        const i = order[n], K = KIDS[i], last = n === order.length - 1;
+        kneelBefore(i, ROW.back, ALTAR_Z[i] + 0.06);
+        if (kit.handPose) kit.handPose('place', 1, { secs: 0.5 });
+        after(0.65, () => {
+          const C = careLive.carry3; if (C && C.list[i]) C.list[i].g.visible = false;   // that one out of his hands
+          if (last) { kit.hold(null); careLive.carry = -1; careLive.madeList = []; }
+          if (kit.handPose) kit.handPose(null, 0, { secs: 0.5 });
+          careLive.placed[i] = true; bottleShow(i, true);
+          sfxAt('k5set', 0.8, ROW.back, ALTAR_Z[i]);
+          /* (v24.3: one khim note as each drink is given — C, E, G across the three) */
+          if (worldSfx && !(soundOff && soundOff())) worldSfx('k5given', 0.41, [1, 1.26, 1.5][i], 0);
+          careDone.add('d.' + K.key);
+        });
+        queueGap(0.9);
+        /* his line to that child (each name written out, so chaptertest checks all three), and the glint halfway through it */
+        const glintAt = (name) => () => after(Math.max(0.6, (SECS[name] || 2.4) * 0.5), () => glint(i));
+        if (i === 0) queueLine('z5red', glintAt('z5red'));
+        else if (i === 1) queueLine('z5shy', glintAt('z5shy'));
+        else queueLine('z5little', glintAt('z5little'));
+        queueGap(0.3);
+        queueFn(() => {
+          if (!alive) return;
+          if (!last) { careSave(); one(n + 1); return; }   // (that drink's receipt after its line; on to the next, still crouched)
+          kit.pose('standing', { secs: 0.6 }); kit.root(false);
+          if (drinksN() === 3 && !careLive.foamed && !careDone.has('foam') && !careDone.has('care')) {      // their drinks, prepared with care (the receipt is the note, v7.3)
+            careDone.add('care'); if (kit.conduct) kit.conduct({ a: 3, note: W.noteCare });
+          }
+          careSave();                                   // (the drink's receipt and the award's, together, after his line — CP13)
+          /* and his look goes back to the desk, where the incense waits — by photograph: standing up 0.4 m from the altar,
+             the little one's head filled a phone's frame and the next order was behind him */
+          lookToDesk(1.1);
+          after(1.15, () => { careBusy = false; objectiveFor('care'); });
+        });
+      };
+      one(0);
       return true;
     }
     function glint(i, quiet) { const G = careLive.glints[i]; if (G) { G.t = 0.0001; G.sp.visible = true; if (!quiet) sfxAt('k5glint', 0.22, RISER.x, ALTAR_Z[i]); } }   // (v24.3, L3-6: it was silent)
@@ -2922,38 +3000,39 @@
     }
     const LIGHTER_L = { pos: [-0.012, -0.03, -0.15], rot: [0, 0, 0] };   // (by photograph, CP6)
     const STICKS_R = { pos: [0.012, -0.06, -0.15], rot: [-0.3, 0, 0] };  // (by photograph, CP6)
-    /* ORDER 3 · ONE STICK EACH: a press at each sand bowl pushes one stick into the sand; its smoke rises straight up */
-    function giveStick(i) {
-      const K = KIDS[i];
-      if (careStep() !== 'stick' || careDone.has('i.' + K.key) || !careOk()) return false;
-      careBusy = true;
-      kneelBefore(i, ROW.mid, ALTAR_Z[i]);
-      if (kit.handPose) kit.handPose('place', 1, { secs: 0.4 });
-      after(0.65, () => {
-        careDone.add('i.' + K.key); careSave(); stickShow(i, true);
-        sfxAt('k5sand', 0.4, ROW.mid, ALTAR_Z[i]);
-        const n = sticksN() - 1, St = careLive.sticks;                    // one fewer in his hand
-        if (St.g.children[n]) St.g.children[n].visible = false;
-        if (kit.handPose) kit.handPose(null, 0, { secs: 0.4 });
-        if (sticksN() === 3) { kit.hold(null); setPhase('sit'); }
-        after(0.6, () => {
-          kit.pose('standing', { secs: 0.5 }); kit.root(false);
-          /* the third given, the mat is beside him and below the frame (by photograph): his look goes down to it, its mark at
-             the frame's foot — unless he stands on it already, when careFrame sits him */
-          const mdx = MAT.x - yaw.position.x, mdz = MAT.z - yaw.position.z;
-          /* and before that, stood again with a stick still in his hand, his look goes down to the next one's bowl (CP13,
-             the play's vision review: standing reset the look to the level, and a phone held the block outside the
-             window, the next child under the bottom edge) */
-          const nx = KIDS.findIndex(Kn => !careDone.has('i.' + Kn.key));
-          if (phase === 'sit' && Math.hypot(mdx, mdz) > 0.28) { viewTo(Math.atan2(-mdx, -mdz), -0.85, 0.9); after(0.95, () => { careBusy = false; objectiveFor(phase); }); }
-          else if (phase !== 'sit' && nx >= 0) {
-            const bx = ROW.mid - yaw.position.x, bz = ALTAR_Z[nx] - yaw.position.z;
-            viewTo(Math.atan2(-bx, -bz), Math.max(-1.0, Math.atan2(ALTAR.top + 0.1 - 1.62, Math.hypot(bx, bz) || 0.3)), 0.9);
-            after(0.95, () => { careBusy = false; objectiveFor(phase); });
-          }
-          else { careBusy = false; objectiveFor(phase); }
+    /* ORDER 3 · ONE STICK EACH: a press at the sand bowls, and he pushes one stick into each child's sand in turn; its smoke
+       rises straight up. (v29.1, R112: ONE press for the three, at the first still owed — "one click = 3 kumans all done,
+       but still show the player doing it one by one for all 3" — he crouches before each in turn, as each press did
+       before, and stays down from one to the next; each stick's receipt the moment it is given, as before) */
+    function giveSticks(i0) {
+      if (careStep() !== 'stick' || i0 !== nextStick() || !careOk() || !kit) return false;
+      careBusy = true; kit.objective(null);
+      const order = KIDS.map((K, j) => j).filter(j => !careDone.has('i.' + KIDS[j].key));
+      const one = (n) => {
+        if (!alive) return;
+        const i = order[n], K = KIDS[i];
+        kneelBefore(i, ROW.mid, ALTAR_Z[i]);
+        if (kit.handPose) kit.handPose('place', 1, { secs: 0.4 });
+        after(0.65, () => {
+          careDone.add('i.' + K.key); careSave(); stickShow(i, true);
+          sfxAt('k5sand', 0.4, ROW.mid, ALTAR_Z[i]);
+          const m = sticksN() - 1, St = careLive.sticks;                    // one fewer in his hand
+          if (St.g.children[m]) St.g.children[m].visible = false;
+          if (kit.handPose) kit.handPose(null, 0, { secs: 0.4 });
+          if (sticksN() === 3) { kit.hold(null); setPhase('sit'); }
+          after(0.6, () => {
+            if (!alive) return;
+            if (n < order.length - 1) { one(n + 1); return; }
+            kit.pose('standing', { secs: 0.5 }); kit.root(false);
+            /* the third given, the mat is beside him and below the frame (by photograph): his look goes down to it, its mark
+               at the frame's foot — unless he stands on it already, when careFrame sits him */
+            const mdx = MAT.x - yaw.position.x, mdz = MAT.z - yaw.position.z;
+            if (phase === 'sit' && Math.hypot(mdx, mdz) > 0.28) { viewTo(Math.atan2(-mdx, -mdz), -0.85, 0.9); after(0.95, () => { careBusy = false; objectiveFor(phase); }); }
+            else { careBusy = false; objectiveFor(phase); }
+          });
         });
-      });
+      };
+      one(0);
       return true;
     }
     /* ORDER 4 · SIT WITH THEM: the mat; the music box wound (one turn of its key — the cap taught the gesture, so no brief,
@@ -3017,7 +3096,8 @@
                        bowT: 0, held: null, heldStraw: null, heldSleeve: null, lighter: null, sticks: null,
                        bottles: [], placed: [false, false, false], rings: [], glints: [], sticksSet: [], capsDesk: [], sleevesDesk: [],
                        deskBag: null, drinksBag: null, packet: null, pourS: null, pourAt: 0,
-                       cupN: 0, keyN: 0, flameS: null, lullW: 0, incLight: null };   // (v24.3: the cups poured, the key's clicks, the flame's sound; the box's tune, v24.5; the lighting that plays, v24.7)
+                       cupN: 0, keyN: 0, flameS: null, lullW: 0, incLight: null,   // (v24.3: the cups poured, the key's clicks, the flame's sound; the box's tune, v24.5; the lighting that plays, v24.7)
+                       madeB: [], madeList: [], carry3: null, auto: null };   // (v29.1, R112: the drinks made waiting on the desk; those made this round; the three carried together; the opening that plays)
     /* where a drink is opened: on the desk before his chair, in front of the laptop (its base's front edge at z −1.315),
        straight ahead of him; the eye at the desk */
     const WORK = { x: -0.34, z: -1.265 }, DESK_EYE = 1.18;
@@ -3062,6 +3142,20 @@
       { const pk = new THREE.Group(); pk.position.set(DESK_AT.packet[0], DT + 0.036, DESK_AT.packet[1]); pk.rotation.set(0, 0.5, Math.PI / 2 - 0.02); R.add(pk);
         box(0.036, 0.22, 0.012, 0, 0.11, 0, M({ map: tex(makeIncensePackT(THREE, cnv)), roughness: 0.8 }), pk, false);
         careLive.packet = pk; }
+      /* (v29.1, R112) the drinks made, each waiting on the desk (opened, its straw in and bent) while the next is opened;
+         and the three carried to them together, the two in front side by side and the third behind (the hand out of sight) */
+      for (let i = 0; i < 3; i++) {
+        const b = makeBottle(), st = makeStraw(); b.cap.visible = false;
+        st.g.position.y = 0.012; st.top.rotation.z = -1.15; b.g.add(st.g);
+        b.g.rotation.y = 0.6; b.g.visible = false; R.add(b.g); careLive.madeB.push(b);
+      }
+      { const g = new THREE.Group(), list = [], AT = [[-0.032, 0.012], [0.032, 0.012], [0, -0.046]];
+        for (let i = 0; i < 3; i++) {
+          const b = makeBottle(), st = makeStraw(); b.cap.visible = false;
+          st.g.position.y = 0.012; st.top.rotation.z = -1.15; b.g.add(st.g);
+          b.g.position.set(AT[i][0], 0, AT[i][1]); b.g.rotation.y = Math.PI / 2; g.add(b.g); list.push(b);
+        }
+        careLive.carry3 = { g, list }; }
       // the things that ride his hands (never in the world: kit.hold carries them)
       { const b = makeBottle(), st = makeStraw(), sl = makeSleeve();
         b.g.add(st.g); b.g.add(sl);
@@ -3133,8 +3227,9 @@
       if ((phase === 'sit' || phase === 'open3') && !seated && !careBusy && !openLive.busy && getState() === 'play'
           && Math.hypot(yaw.position.x - MAT.x, yaw.position.z - MAT.z) < 0.28) { if (phase === 'sit') sitWithThem(); else sitAgain(); }
       if (careLive.incLight) incLightFrame();                 // (v24.7: the lighting plays — it moves catchK, which incenseFrame leans the sticks by)
+      if (careLive.auto) autoFrame();                         // (v29.1, R112: a drink opening by itself)
       if (careLive.incDesk) incenseFrame();
-      else if (careLive.carry >= 0 && careLive.held && careLive.held.g.parent && !careLive.grip) carryFrame(careLive.held.g, 0.06);
+      else if (careLive.carry >= 0 && careLive.carry3 && careLive.carry3.g.parent && !careLive.grip) carryFrame(careLive.carry3.g, 0.06);   // (v29.1: the three together)
       else if (careDone.has('lit') && sticksN() < 3 && careLive.sticks && careLive.sticks.g.parent) carryFrame(careLive.sticks.g, 0.05);
       const H = careLive.held;
       if (H && careLive.onDesk && !careLive.capOff) { H.cap.rotation.y = careLive.capA; H.cap.position.y = BOTTLE_CAP_Y + 0.004 * cl01(careLive.capA / (Math.PI * 3)); }
@@ -3164,6 +3259,8 @@
       careDone.clear();
       for (const r of String(tagStr || '').split(',')) if (CARE_ORDER.includes(r)) careDone.add(r);
       careBusy = false; careLive.carry = -1; careLive.grip = ''; careLive.seat = false;
+      careLive.madeList = []; careLive.auto = null; for (const B of careLive.madeB) B.g.visible = false;   // (v29.1: a drink made and not given is made again)
+      if (careLive.carry3) careLive.carry3.list.forEach(b => { b.g.visible = true; });
       careLive.pour = careDone.has('water') ? 1 : 0; careLive.foamed = careDone.has('foam');
       careLive.cupN = careDone.has('water') ? 3 : 0;
       KIDS.forEach((K, i) => {
@@ -3192,7 +3289,10 @@
       careDone.clear(); careBusy = false;
       Object.assign(careLive, { carry: -1, pour: 0, foamed: false, foamT: 0, briefed: false, bagSaid: false, seat: false, grip: '',
                                 capA: 0, slide: 0, bend: 0, capOff: false, sleeveOff: false, catchK: 0, sparkT: 0, boxOpen: 0, boxOpenTo: 0, bowT: 0,
-                                lighterOn: false, cupN: 0, keyN: 0, lullW: 0, incLight: null });   // (v24.7: incLight, the lighting that plays)
+                                lighterOn: false, cupN: 0, keyN: 0, lullW: 0, incLight: null,   // (v24.7: incLight, the lighting that plays)
+                                madeList: [], auto: null });                                     // (v29.1, R112: the drinks made this round; the opening that plays)
+      for (const B of careLive.madeB) B.g.visible = false;
+      if (careLive.carry3) careLive.carry3.list.forEach(b => { b.g.visible = true; });
       sfxDown(careLive.flameS, 0.1); careLive.flameS = null;          // (v24.3: the lighter's flame, and the cups' and the key's counts)
       deskBottle(false); deskIncense(false);
       if (careLive.deskBag) careLive.deskBag.visible = false;        // (play's desk: tonight's bag of drinks, CP13)
@@ -3563,7 +3663,7 @@
       { t: RFT.stand, p: [MAT.x, STAND_EYE, MAT.z], look: [RISER.x, 1.0, ALTAR_Z[0]] },
       { t: RFT.march, p: [MAT.x, STAND_EYE, MAT.z], look: [RISER.x, 1.0, ALTAR_Z[0]] },
       { t: RFT.win, p: [1.0, STAND_EYE, 1.32], look: [1.75, 1.05, 0.55] },          // the window: the curtain aside, the city below
-      { t: RFT.desk, p: [0.72, STAND_EYE, -0.92], look: [0.62, 0.22, -1.58] },      // the ROADEYE stack, its top carton
+      { t: RFT.desk, p: [0.72, STAND_EYE, -0.92], look: [0.62, 0.22, -1.58] },      // the DRIVORA stack, its top carton
       { t: RFT.back, p: [0.92, STAND_EYE, 0.12], look: [RISER.x, 0.95, ALTAR_Z[0]] },// back at the altar, his own place
       { t: RFT.flop, p: [0.92, STAND_EYE, 0.12], look: [RISER.x, 0.95, ALTAR_Z[0]] },
       { t: RFT.flop + 0.6, p: [MAT.x, MAT_EYE, MAT.z], look: [RISER.x, 0.92, ALTAR_Z[0]] },
@@ -6255,14 +6355,14 @@
            tap box stays on the drink's place) */
         id: 'place_' + K.key, pos: { x: RISER.x, y: ALTAR.top + 0.1, z: ALTAR_Z[i] }, radius: 2.0, aim: 0.32, pressAim: true, markY: K.h + 0.1, prompt: W.hotPlace,   // (v24.2, L1-2/L1-5: in reach, and its "!" over his head inside its own cone)
         hits: tapBox(ROW.back - 0.06, ALTAR.top, ALTAR_Z[i] + 0.0, ROW.back + 0.06, ALTAR.top + 0.2, ALTAR_Z[i] + 0.12),
-        enabled: () => careStep() === 'carry' && careLive.carry === i && careOk(), onInteract() { return placeDrink(i); } })),
+        enabled: () => careStep() === 'carry' && careLive.carry === i && careOk(), onInteract() { return placeDrinks(i); } })),
       { id: 'packet', pos: { x: DESK_AT.packet[0], y: DESK.top + 0.08, z: DESK_AT.packet[1] }, radius: 2.8, aim: 0.3, pressAim: true, markY: 0.16, prompt: W.hotPacket,
         hits: tapBox(DESK_AT.packet[0] - 0.13, DESK.top, DESK_AT.packet[1] - 0.08, DESK_AT.packet[0] + 0.13, DESK.top + 0.08, DESK_AT.packet[1] + 0.08),
         enabled: () => careStep() === 'light' && careOk(), onInteract() { return atDeskIncense(); } },
       ...KIDS.map((K, i) => ({
         id: 'sand_' + K.key, pos: { x: ROW.mid, y: ALTAR.top + 0.06, z: ALTAR_Z[i] }, radius: 2.0, aim: 0.16, pressAim: true, markY: 0.12, prompt: W.hotBowl,
         hits: tapBox(ROW.mid - 0.05, ALTAR.top, ALTAR_Z[i] - 0.05, ROW.mid + 0.05, ALTAR.top + 0.08, ALTAR_Z[i] + 0.05),
-        enabled: () => careStep() === 'stick' && !careDone.has('i.' + K.key) && careOk(), onInteract() { return giveStick(i); } })),
+        enabled: () => careStep() === 'stick' && i === nextStick() && careOk(), onInteract() { return giveSticks(i); } })),   // (v29.1: one press, at the first still owed)
       /* (a tap on the rug or on its mark sits him, as a press does — by photograph, a phone's tap on the "!" pressed
          nothing — and stepping onto it does too: careFrame) */
       ...KIDS.map((K, i) => ({
@@ -6475,7 +6575,7 @@
       } else if (sh === 'a2b') {                             // from the floor: the window grey-pink, the red one's bottle empty
         const k = ss(cl01((t - T.a2b) / (T.a3 - T.a2b)));
         camAt(BYBED.x, 0.58, BYBED.z, ROW.back, ALTAR.top + 0.10 + 0.22 * (1 - k), ALTAR_Z[0] + 0.1);
-      } else if (sh === 'a3') {                              // the ROADEYE stack, untouched: dust, his note
+      } else if (sh === 'a3') {                              // the DRIVORA stack, untouched: dust, his note
         lensTo(46);
         const k = ss(cl01((t - T.a3) / 4)), C = roomLive.cartonTop;
         const cx = C ? C.position.x : 0.705, cy = C ? C.position.y : 0.195, cz = C ? C.position.z : -1.49;
@@ -6810,7 +6910,7 @@
       } else if (sh === 'c1') {                                  // close to the red one, his joined hands at his lips
         lensTo(50);
         camAt(ROW.mid - 0.30, 0.98, ALTAR_Z[0] - 0.02, RISER.x, ALTAR.top + ALTAR.riser + KIDS[0].h * 0.62, ALTAR_Z[0]);
-      } else if (sh === 'c2a') {                                 // the next days: the ROADEYE stack going out, carton by carton
+      } else if (sh === 'c2a') {                                 // the next days: the DRIVORA stack going out, carton by carton
         lensTo(56);
         const out = Math.floor(ss(cl01((t - T.c2) / (T.c2b - T.c2 - 0.3))) * 9);
         (roomLive.cartons || []).forEach((b2, k) => { b2.visible = k < 12 - out; });
@@ -7953,7 +8053,7 @@
 
   /* ====================================================== THE ROOM'S DRAWN SURFACES (CP4)
      Every sheet is drawn here, on a canvas (CSP-safe, no download). Chapter 4's room drawers are copied by their own
-     code (makeTeak, makeRoomWallT, makeAlarmFaceT, makeFuT); chapter 1's ROADEYE carton (makeDashBox) and its yant
+     code (makeTeak, makeRoomWallT, makeAlarmFaceT, makeFuT); chapter 1's DRIVORA carton (makeDashBox) and its yant
      cloths (makeYantCloth and the Khom letters under it) likewise — a chapter imports nothing. The words on them are
      world art: a card says what is written on it (the jetty sign's precedent, v14.5). */
   function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -9009,18 +9109,18 @@
     x.fillStyle = 'rgba(30,60,140,0.7)'; x.beginPath(); x.ellipse(118, 206, 22, 14, -0.2, 0, Math.PI * 2); x.fill();   // the temple's stamp
     return done(THREE, c, false);
   }
-  /* the ROADEYE sticker and an order slip (§4.1 9) */
+  /* the DRIVORA sticker and an order slip (§4.1 9) */
   function makeStickerT(THREE, cnv) {
     const [c, x] = sized(cnv, 256, 96);
     x.fillStyle = '#1b1f26'; x.fillRect(0, 0, 256, 96);
-    x.fillStyle = '#f2b429'; x.font = 'bold 44px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ROADEYE', 128, 50);
+    x.fillStyle = '#f2b429'; x.font = 'bold 44px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('DRIVORA', 128, 50);
     return done(THREE, c, false);
   }
   function makeOrderSlipT(THREE, cnv) {
     const [c, x] = sized(cnv, 200, 260), r = rng(5197);
     x.fillStyle = '#fbfaf6'; x.fillRect(0, 0, 200, 260);
     x.fillStyle = '#20242c'; x.font = 'bold 15px sans-serif'; x.fillText('ORDER #4417', 14, 26);
-    x.font = '12px sans-serif'; ['1 x ROADEYE 1080P', '1 x 64GB card', 'ship: Tampines'].forEach((l, k) => x.fillText(l, 14, 56 + k * 20));
+    x.font = '12px sans-serif'; ['1 x DRIVORA 1080P', '1 x 64GB card', 'ship: Tampines'].forEach((l, k) => x.fillText(l, 14, 56 + k * 20));
     for (let k = 0; k < 6; k++) { x.fillStyle = 'rgba(40,44,52,0.25)'; x.fillRect(14, 132 + k * 14, 60 + r() * 100, 2); }
     return done(THREE, c, false);
   }
@@ -9035,24 +9135,24 @@
     x.fillText(title, 0, 0); x.restore();
     return done(THREE, c, false);
   }
-  /* chapter 1's: a ROADEYE dashcam carton */
+  /* chapter 1's: a DRIVORA dashcam carton */
   function makeDashBox(THREE, cnv) {
     const S = 256, [c, x] = cnv(S);
     x.fillStyle = '#b48c5c'; x.fillRect(0, 0, S, S);
     x.fillStyle = '#1b1f26'; x.fillRect(20, 40, S - 40, S - 80);
-    x.fillStyle = '#f2b429'; x.font = 'bold 38px sans-serif'; x.textAlign = 'center'; x.fillText('ROADEYE', S / 2, 104);
+    x.fillStyle = '#f2b429'; x.font = 'bold 38px sans-serif'; x.textAlign = 'center'; x.fillText('DRIVORA', S / 2, 104);
     x.fillStyle = '#e8ecf2'; x.font = 'bold 22px sans-serif'; x.fillText('DASHCAM · 1080P', S / 2, 146);
     x.fillStyle = '#3a4a5c'; x.beginPath(); x.arc(S / 2, 186, 16, 0, Math.PI * 2); x.fill();
     x.fillStyle = '#8ab4ff'; x.beginPath(); x.arc(S / 2 + 4, 182, 5, 0, Math.PI * 2); x.fill();
     return done(THREE, c, false);
   }
-  /* the second monitor: the ROADEYE dashboard — the week's orders climbing, the packing queue */
+  /* the second monitor: the DRIVORA dashboard — the week's orders climbing, the packing queue */
   function makeDashboardT(THREE, cnv, late = false) {
     const [c, x] = sized(cnv, 512, 300), r = rng(5203);
     if (late) {                                    // ending A's days (CP8): nothing shipped, the queue grown, every order late
       x.fillStyle = '#121620'; x.fillRect(0, 0, 512, 300);
       x.fillStyle = '#1b2230'; x.fillRect(0, 0, 512, 36);
-      x.fillStyle = '#f2b429'; x.font = 'bold 18px sans-serif'; x.fillText('ROADEYE · DASHBOARD', 14, 24);
+      x.fillStyle = '#f2b429'; x.font = 'bold 18px sans-serif'; x.fillText('DRIVORA · DASHBOARD', 14, 24);
       x.fillStyle = '#8a94a8'; x.font = '12px sans-serif'; x.fillText('Shipped this week', 14, 60); x.fillText('Waiting', 300, 60);
       x.fillStyle = '#e8ecf2'; x.font = 'bold 34px sans-serif'; x.fillText('0', 14, 98); x.fillStyle = '#ff5a4a'; x.fillText('41', 300, 98);
       let px = 20, py = 150; x.strokeStyle = '#c86a5a'; x.lineWidth = 3; x.beginPath(); x.moveTo(px, py);
@@ -9063,13 +9163,13 @@
     }
     x.fillStyle = '#121620'; x.fillRect(0, 0, 512, 300);
     x.fillStyle = '#1b2230'; x.fillRect(0, 0, 512, 36);
-    x.fillStyle = '#f2b429'; x.font = 'bold 18px sans-serif'; x.fillText('ROADEYE · DASHBOARD', 14, 24);
+    x.fillStyle = '#f2b429'; x.font = 'bold 18px sans-serif'; x.fillText('DRIVORA · DASHBOARD', 14, 24);
     x.fillStyle = '#8a94a8'; x.font = '12px sans-serif'; x.fillText('This week', 14, 60); x.fillText('To pack', 300, 60);
     x.fillStyle = '#e8ecf2'; x.font = 'bold 34px sans-serif'; x.fillText('148', 14, 98); x.fillText('12', 300, 98);
     let px = 20, py = 260; x.strokeStyle = '#5ac87a'; x.lineWidth = 3; x.beginPath(); x.moveTo(px, py);
     for (let i = 1; i <= 12; i++) { px = 20 + i * 22; py = 260 - i * 9 - r() * 14; x.lineTo(px, py); }
     x.stroke();
-    for (let k = 0; k < 6; k++) { x.fillStyle = k % 2 ? '#1b2230' : '#171d29'; x.fillRect(300, 120 + k * 26, 196, 24); x.fillStyle = '#c8d0e0'; x.font = '11px sans-serif'; x.fillText('#44' + (12 + k) + '  ROADEYE 1080P', 308, 136 + k * 26); }
+    for (let k = 0; k < 6; k++) { x.fillStyle = k % 2 ? '#1b2230' : '#171d29'; x.fillRect(300, 120 + k * 26, 196, 24); x.fillStyle = '#c8d0e0'; x.font = '11px sans-serif'; x.fillText('#44' + (12 + k) + '  DRIVORA 1080P', 308, 136 + k * 26); }
     return done(THREE, c, false);
   }
   /* the laptop: his orders, late at night (the home film's weeks) — in its dark mode (CP13, the play's vision review: a
@@ -9079,10 +9179,10 @@
     x.fillStyle = '#141922'; x.fillRect(0, 0, 512, 322);
     x.fillStyle = '#1d2430'; x.fillRect(0, 0, 512, 26);
     for (const [cx, col] of [[14, '#ff5f57'], [30, '#febc2e'], [46, '#28c840']]) { x.fillStyle = col; x.beginPath(); x.arc(cx, 13, 5, 0, Math.PI * 2); x.fill(); }
-    x.fillStyle = '#d8dee8'; x.font = 'bold 20px sans-serif'; x.fillText('ROADEYE · ORDERS', 24, 60);
+    x.fillStyle = '#d8dee8'; x.font = 'bold 20px sans-serif'; x.fillText('DRIVORA · ORDERS', 24, 60);
     for (let k = 0; k < 7; k++) {
       x.fillStyle = k % 2 ? '#1a202a' : '#1e2531'; x.fillRect(24, 76 + k * 32, 464, 30);
-      x.fillStyle = '#b8c2d4'; x.font = '13px sans-serif'; x.fillText(`#44${11 + k}   ROADEYE 1080P   ${['Tampines', 'Bedok', 'Jurong W', 'Yishun', 'Clementi', 'Hougang', 'Woodlands'][k]}`, 34, 96 + k * 32);
+      x.fillStyle = '#b8c2d4'; x.font = '13px sans-serif'; x.fillText(`#44${11 + k}   DRIVORA 1080P   ${['Tampines', 'Bedok', 'Jurong W', 'Yishun', 'Clementi', 'Hougang', 'Woodlands'][k]}`, 34, 96 + k * 32);
       x.fillStyle = k < 4 ? '#5ac87a' : '#f2a43a'; x.fillText(k < 4 ? 'packed' : 'to pack', 410, 96 + k * 32);
     }
     return done(THREE, c, false);

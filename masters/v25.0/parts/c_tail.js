@@ -583,7 +583,7 @@
       sfx(T.morning + 3.2, 'x2pat', 0.5); sfx(T.morning + 3.75, 'x2wallet', 0.5);  // his pocket — and the wallet in it
       sfx(T.cu2a2 - 1.6, 'x2heelsin', 0.45);                         // her shoes coming back up to his counter
       sfx(T.cu2a2, 'cu2a2', 1);                                      // "Boss, this one... from which temple ah?"
-      sfx(T.q2D2, 'q2D2', 1);                                        // "This one? A temple in Ayutthaya. The card is inside, let me show you."
+      sfx(T.q2D2, 'q2D2', 1);                                        // "This one? Somdej from Wat Ban Rai. The card is inside, let me show you." (v29.1, R112)
       /* (v25.5) the cased piece lies on the glass and is only looked at: the sound of it lifted from the tray is out (x2case, retired) */
       sfx(T.q2D3, 'q2D3', 1);                                        // "I had enough to decide. There was nothing more worth proving."
       sfxFade(T.coda - 1.2, T.coda + 0.2, 'x2endD');

@@ -84,7 +84,7 @@
     'q2jacket': 1.53, 'q2where': 1.51, 'q2fridge': 1.65, 'q2flowers': 3.05, 'q2note': 1.05, 'q2c1': 8.57,
     'q2c2': 2.41, 'q2c3': 0.97, 'q2v1': 6.57, 'q2tA': 16.43, 'q2e1': 0.73,
     'q2e2': 1.37, 'q2e3': 0.89, 'q2e4': 1.93, 'q2e5': 2.73, 'q2e6': 1.12, 'q2A1': 1.77, 'q2A2': 1.51, 'q2A3': 5.61,
-    'q2B1': 8.83, 'q2B2': 6.49, 'q2C1': 5.61, 'q2C2': 1.65, 'q2C3': 8.49, 'q2D1': 1.79, 'q2D2': 5.61, 'q2D3': 4.41,
+    'q2B1': 8.83, 'q2B2': 6.49, 'q2C1': 5.61, 'q2C2': 1.65, 'q2C3': 8.49, 'q2D1': 1.79, 'q2D2': 6.19, 'q2D3': 4.41,
     'q2K1': 10.01, 'q2K2': 9.93, 'q2K3': 10.73, 'q2K4': 7.13, 'q2A': 3.77, 'q2B': 3.53, 'q2C': 3.61, 'q2D': 3.29,
     /* the customers */
     'cu2a1': 4.55, 'cu2a1b': 2.73, 'cu2b1': 2.57, 'cu2a2': 2.81,
@@ -223,7 +223,7 @@
     /* (§3.2) declared reuse, each with its reason — the shop is his (chapter 1's World S, Chad's direction, 9 Nov); Pong
        is the friend who sent him and now vouches first-hand; the piece he took in chapter 1 comes back to be seen as
        what it is; the mall's people are the same mall's */
-    assets: ['lersichin', 'e4pong', 'e4nangkwak', 'e4takrut', 'e4phayant', 'e4khannam', 'e4phan',
+    assets: ['lersichin', 'e4pong', 'e4phrangan', 'e4takrut', 'e4phayant', 'e4khannam', 'e4phan',
              'e4till', 'e4bag', 'e4jacket', 'e4water', 'e4drinks', 'e4wallet', 'e4switch', 'e4shelf', 'e4cloth', 'e4yaam', 'e4phone', 'e4calc', 'e4wreath', 'e4notebook',
              'e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4meedmor', 'e4bucha', 'e4takrutsm', 'filmlaptop',
              'staffman', 'sitwoman', 'wifewalk', 'sitangry', 'fatherwalk', 'e4stall'],
@@ -237,7 +237,7 @@
              sitangry: "a man walking past his shop at noon, the same mall's people as in chapter 1" },
     reuseInEpisode: { e4stall: "THE WOMAN AT HIS COUNTER in the opening film and ending D (seen since v25.5: Chad, 'there is no female customer in that cut scene, can you add one?'). Chad's own model, and his pick for the part on 11 Nov 2026 after the Yin shop's keeper and then episode 1's auntie had worn it: 'Dont use this auntie as she has been used many times. Use the thai green shoplady that has never been shown to the player before'. She is chapter 1's woman at the roadside stall, who stands far off as the pickup passes in ending C: told to him",
              e4pong: "Pong, the Bangkok dealer of chapter 1 — he sent him to the first master on someone else's word, and vouches first-hand for Lersi Chin here (§3.2)",
-             e4nangkwak: "the piece he took from the first master's tray in chapter 1, standing by his door as he was told to put it — Lersi Chin sees it and advises a temple (§2.2 #6)",
+             e4phrangan: "the piece he took from the first master's tray in chapter 1 (a Phra Ngan since v29.1, R112; a Nang Kwak before), on a small shelf by his door, away from his Buddha as he was told — Lersi Chin sees it and advises a temple (§2.2 #6)",
              e4takrut: "the same, when the piece he took was the takrut",
              e4phayant: "the same, when it was the pha yant",
              e4somdej: "his shop's own stock (chapter 1's World S is his shop, and Chad put this chapter in it)",
@@ -571,7 +571,11 @@
       /* each stands 4 to 5 cm toward the door from the shelf's middle: the wall cabinet's end (its corner post at
          x -1.94, z 2.11) hid whatever stood at the middle from where he kneels in the examination, and the look that
          turns to "the piece standing by the door" found half of it (measured, then photographed through that lens) */
-      nangkwak: { key: 'e4nangkwak', size: 0.19, axis: 'y', ry: 0, rz: 0, at: [-0.012, 0.05], turn: 0, taper: 0.6 },
+      /* (v29.1, R112: Chad, "the size need to be adjusted so that it is big enough to be visible") the Phra Ngan in the
+         Nang Kwak's place, 20 cm to the tip of his topknot: a third of his height is that thin topknot, so his body
+         stands about as large as her 19 cm did (photographed from behind the counter and through the examination's
+         lens); his outline narrows more to his head than hers (taper) */
+      nangkwak: { key: 'e4phrangan', size: 0.2, axis: 'y', ry: 0, rz: 0, at: [-0.012, 0.05], turn: 0, taper: 0.5 },
       /* the two that lie are laid along the wall, a little askew: pointing out from it (chapter 1's way on the tray) a
          man facing the shelf saw each end-on, a disc, and at 21 cm the roll's far end was in the wall (photographed) */
       takrut:   { key: 'e4takrut', size: 0.2, axis: 'x', ry: 0, rz: Math.PI / 2, at: [-0.017, 0.05], turn: 0.95, round: true },
@@ -603,7 +607,17 @@
     const BOWL_W = 0.22, BOWL_WATER = [0.72, 0.4];                            // the bowl across; the water's height and radius
     const PHAN_W = 0.26, PHAN_TOP = 0.86;                                     // the tray across; where the candles stand in its flowers
     const CL = { x: 0, z: 0.78 };                                              // where he kneels before him, facing the altar
-    const PSTOOL = { x: 1.15, z: COUNTER.z + COUNTER.d / 2 + 0.42 };           // the customers' right stool (buildShop's): Pong's
+    const PSTOOL = { x: 1.15, z: COUNTER.z + COUNTER.d / 2 + 0.42 };           // the customers' right stool (buildShop's): Pong's until v29.1
+    /* (v29.1, R112: Chad, 3 Dec 2026, "ton at the back should not be sitting on a high chair, he should be seated on the floor
+       next to or behind lersi chin"; the man on the stool is Pong) PONG ON THE FLOOR at the master's left, cross-legged on
+       the tiles beside the mat, a little forward of the stool he sat on (which stays where it stood): clear of the master's
+       knee and of the stool behind him, by his skin (docs/V29.1-OLDER-BATCH.md §3) */
+    const PFLOOR = { x: 1.0, z: -0.3 };
+    /* (v29.1) where he STANDS once up, under the clearing's white: 12 cm toward the room from where he sat. On the spot
+       itself his right hand hung 2 cm over the rim of the stool behind him (measured, tools/probes/pongstool.mjs: the
+       hand's lowest point at 0.712 m over a seat whose top is 0.71, 3.4 cm from its nearest vertex), and from where the
+       player kneels it read as resting on the stool */
+    const PSTAND = { x: PFLOOR.x, z: PFLOOR.z + 0.12 };
     const MAT = { x: 0, z: 0.18, w: 1.24, d: 2.1 };                            // the woven mat under both
     const KNEEL = { y: 0.88, span: 1.15, lo: -0.85, hi: 0.5 };                 // his eye kneeling (sat back on his heels, his head no higher than it need be), how far he may look about
     const faceLC = () => Math.atan2(-(LC.x - CL.x), -(LC.z - CL.z));         // his view from the mat, onto Lersi Chin and the altar
@@ -1504,7 +1518,7 @@
         const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3());
         m.scale.setScalar(size / sz[axis]); m.updateMatrixWorld(true); bb.setFromObject(m);
         m.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
-        m.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; if (key === 'e4nangkwak') bronzeLift(o); } });
+        m.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; if (key === 'e4nangkwak' || key === 'e4phrangan') bronzeLift(o); } });
         /* (v25.0) its size as placed */
         m.userData.fit = { x: bb.max.x - bb.min.x, y: bb.max.y - bb.min.y, z: bb.max.z - bb.min.z };
         grp.add(m);
@@ -2278,7 +2292,9 @@
        frame, hands low, parked; it breathes on the cross-legged sit, which is a loop of his own */
     const LC_STAND = 'Talk_with_Hands_Open', LC_STAND_AT = 0.05;
     const MAT_TOP = 0.012;                                                       // the woven mat's top over the tiles
-    const PONG_RY = Math.atan2(MAT.x - PSTOOL.x, MAT.z - PSTOOL.z);              // Pong on his stool, turned to the mat
+    /* (v29.1, R112) Pong on the floor, turned as an interpreter sits (chapter 1's room, v24.5): half way between the master
+       and the one he brought, so a look at either is a third of a turn, never over his shoulder */
+    const PONG_RY = (Math.atan2(LC.x - PFLOOR.x, LC.z - PFLOOR.z) + Math.atan2(CL.x - PFLOOR.x, CL.z - PFLOOR.z)) / 2;
     function buildCast() {
       cast.lersi = mkPerson('lersichin', { parent: worldS, x: LC.x, z: LC.z, ry: 0, height: 1.68, sizeTake: 'Walking',
         posture: 'sit', sit: 'Sit_Cross_Legged_on_Floor', stand: LC_STAND, walk: 'Walking', talk: 'Sitting_Answering_Questions', talkHead: false,
@@ -2297,9 +2313,11 @@
           P.preLook = lcPreLook;
           P.after = bodyAfter;
         } });
-      cast.pong = mkPerson('e4pong', { parent: worldS, x: PSTOOL.x, z: PSTOOL.z, ry: PONG_RY, height: 1.7, sizeTake: 'Idle_4',
-        posture: 'sit', stand: 'Idle_4', sit: 'Sit_Upright', talk: 'Talk_with_Right_Hand_Open', seatH: 0.71, seatFloor: 0, feet: true,
-        look: 0.9, noMip: true, hidden: true });
+      /* (v29.1, R112) on the floor: his own cross-legged take, as chapter 1's room seats him (seatH on the tiles); he rises
+         where he sits (seatFwd 0: the stool's step forward, 0.42 m, would have carried him into the master's knee) */
+      cast.pong = mkPerson('e4pong', { parent: worldS, x: PFLOOR.x, z: PFLOOR.z, ry: PONG_RY, height: 1.7, sizeTake: 'Idle_4',
+        posture: 'sit', stand: 'Idle_4', sit: 'Sit_Cross_Legged_on_Floor', talk: 'Talk_with_Right_Hand_Open', seatH: 0.004, seatFloor: 0, seatFwd: 0,
+        look: 0.8, noMip: true, hidden: true });
       cast.goldman = mkPerson('staffman', { parent: worldS, x: -3.2, z: 9.95, ry: Math.PI, height: 1.66, sizeTake: 'Idle_9', posture: 'stand', stand: 'Idle_9', walk: false, look: 0, noShadow: true });
       cast.mallA = mkPerson('sitwoman', { parent: worldS, x: 3.4, z: 4.15, ry: -Math.PI / 2, height: 1.56, anims: 'wifewalk', sizeTake: 'Walking', posture: 'stand', stand: 'Walking', look: 0, noShadow: true, hidden: true });
       cast.mallB = mkPerson('sitangry', { parent: worldS, x: 4.0, z: 6.9, ry: -Math.PI / 2, height: 1.7, anims: 'fatherwalk', sizeTake: 'Walking', posture: 'stand', stand: 'Walking', look: 0, noShadow: true, hidden: true });
@@ -3184,14 +3202,18 @@
     }
 
     /* ================================================================ P4–P8 · THE CLEARING, IN HIS SHOP AT NIGHT
-       Lersi Chin on his mat before the counter, the altar's Buddha over his shoulder; Pong on a stool at the side. */
+       Lersi Chin on his mat before the counter, the altar's Buddha over his shoulder; Pong on the floor at his side (v29.1). */
     function clearStage(cleared) {
       look(cleared ? 'CLEAR' : 'VISIT', 0); fog(!cleared, 0.01);
       shopCtl.night(true); shopCtl.shutter(0.42, 0); shopCtl.lights(0.9, 0); shopCtl.ceiling(0, 0); shopCtl.lap(''); shopCtl.phone('');
       for (const P of [cast.goldman, cast.mallA, cast.mallB]) whenReady(P, (Q) => { Q.group.visible = false; });
       whenReady(cast.lersi, (P) => { P.group.visible = true; personPut(P, LC.x, LC.z, 0, 0); seatNow(P, true); lcPose(null, 0); });
       lcBlockOn(true);
-      whenReady(cast.pong, (P) => { P.group.visible = true; personPut(P, PSTOOL.x, PSTOOL.z, PONG_RY, 0); seatNow(P, true); });
+      /* (v29.1) cleared, he stands a step from where he sat (PSTAND, clear of the stool behind him): he got up under the
+         clearing's white (clearShots), as his file has no take
+         for getting up off a floor and a blend of his cross-legged sit into his stand passes through a crouch with his
+         legs still crossed (photographed: tools/probes/pongfilms.mjs) */
+      whenReady(cast.pong, (P) => { const at = cleared ? PSTAND : PFLOOR; P.group.visible = true; personPut(P, at.x, at.z, PONG_RY, 0); seatNow(P, !cleared); }); pgBlockOn(true);
       props.lcThings.visible = true; props.matK = 1; props.note.visible = true; props.wallet.visible = false;
       pieceShow(!play.examined); props.cloth.userData.piece = play.examined;
       clothPiece(play.examined);
@@ -3316,7 +3338,7 @@
       const run = play.run;
       after(resumed ? 1.0 : 0.6, () => { if (!live(run)) return;
         line('lc2w1', cast.lersi); queueGap(0.6);
-        queueFn(() => { if (!live(run)) return; whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, [[1.4, 1.6], [0.9, 2.5]], { speed: 0.9, ry: Math.PI }); }); });
+        queueFn(() => { if (!live(run)) return; pgBlockOn(false); whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, [[1.4, 1.6], [0.9, 2.5]], { speed: 0.9, ry: Math.PI }); }); });
         line('pg2w1', cast.pong);
         queueFn(() => { if (live(run)) decideBegin(false); }); });
     }
@@ -3532,6 +3554,11 @@
     const lcBlock = new THREE.Box3();
     const lcBlockOn = (on) => { if (on) { lcBlock.min.set(LC.x - 0.42, 0, LC.z - 0.4); lcBlock.max.set(LC.x + 0.42, 1.4, LC.z + 0.36); } else lcBlock.makeEmpty(); };
     lcBlockOn(false);
+    /* (v29.1, R112) Pong seated on the floor is a body the player walks round (the stool he sat on is boxed for itself):
+       his seated skin measured x 0.565 to 1.299, z −0.607 to 0.121 (tools/probes/pongfloor.mjs), the box a little round it */
+    const pgBlock = new THREE.Box3();
+    const pgBlockOn = (on) => { if (on) { pgBlock.min.set(PFLOOR.x - 0.5, 0, PFLOOR.z - 0.32); pgBlock.max.set(PFLOOR.x + 0.32, 1.2, PFLOOR.z + 0.45); } else pgBlock.makeEmpty(); };
+    pgBlockOn(false);
 
     const FL = { key: '', lit: '', stings: [], api: null, hand: null, shopOn: false, once: new Set() };
     const c01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v), smo = (k) => k * k * (3 - 2 * k), sgk = (t, a, b) => c01((t - a) / (b - a));
@@ -3958,7 +3985,9 @@
     }
     /* Lersi Chin seated on his mat, as play keeps him */
     function lcSeated() { const P = cast.lersi; if (!P || !P.ready) return; fPut(P, LC.x, LC.z, 0, { y: 0, seated: true }); }
-    function pongSeated() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PSTOOL.x, PSTOOL.z, PONG_RY, { y: 0, seated: true }); }
+    function pongSeated() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PFLOOR.x, PFLOOR.z, PONG_RY, { y: 0, seated: true }); }
+    /* (v29.1) up off the floor, a step toward the room (PSTAND) */
+    function pongStood() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PSTAND.x, PSTAND.z, PONG_RY, { y: 0, seated: false }); }
     /* Pong at the shutter (P8: "Bro, I wait outside"), turned into the shop */
     const PONG_DOOR = { x: 0.9, z: 2.5 };
     function pongDoor() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PONG_DOOR.x, PONG_DOOR.z, faceTo(PONG_DOOR.x, PONG_DOOR.z, CL.x, CL.z), { y: 0, seated: false }); }
@@ -4523,7 +4552,7 @@
         shot(e, [0, 0.0, lp(-0.6, 0.6, smo(sgk(t, V.mat, matT)))], 58, 50);
         return;
       }
-      /* seated now, his things set out; Pong on his stool; the master looks up at him */
+      /* seated now, his things set out; Pong on the floor at his side (v29.1); the master looks up at him */
       propsAt({ mat: 1 });
       for (const o of [props.bowl, props.cloth, props.khan, props.yaam]) if (o) o.visible = true;
       lcSeated(); pongSeated(); lcBlockOn(true);
@@ -4752,7 +4781,9 @@
       fLook(lift ? 'CLEAR' : 'VISIT', 0);
       shopAt({ u: 0.42, led: lp(0.9, 1, lift), ceil: 0, night: true });
       castVis({ goldman: false, mallA: false, mallB: false, lersi: true, pong: true });
-      lcSeated(); pongSeated();
+      /* (v29.1) Pong up off the floor under the white, where no lens sees him rise (his file has no take for it): from
+         here to the film's end, and in play after it, he stands where he sat, and at the warning walks to the shutter */
+      lcSeated(); if (lift) pongStood(); else pongSeated();
       props.lcThings.visible = true; propsAt({ mat: 1 });
       pieceShow(false); clothPiece(true);
       const L = cast.lersi, P = cast.pong;
@@ -5358,7 +5389,7 @@
       for (const P of people) { P.walk = null; P.lookAt = null; P.neck = null; P.talkUntil = 0; P.turnTo = null; P.bow = 0; P.lookK = null; P.gripK = 0; P.grip = null; P.waiOn = false; P.holdObj = null; if (P.one) P.one.until = 0; }
       lcBody(null);                                       // (v25.2) his body's lean and hands given back to his take
       whenReady(cast.lersi, (P) => { P.group.visible = false; personPut(P, LC.x, LC.z, 0, 0); seatNow(P, true); });
-      whenReady(cast.pong, (P) => { P.group.visible = false; personPut(P, PSTOOL.x, PSTOOL.z, PONG_RY, 0); seatNow(P, true); });
+      whenReady(cast.pong, (P) => { P.group.visible = false; personPut(P, PFLOOR.x, PFLOOR.z, PONG_RY, 0); seatNow(P, true); }); pgBlockOn(false);
       whenReady(cast.goldman, (P) => { P.group.visible = true; });
       for (const k of ['mallA', 'mallB', 'woman']) whenReady(cast[k], (P) => { P.group.visible = false; P.filmWalk = 0; });
     }
@@ -5369,6 +5400,7 @@
       for (const w of walls) b(w);
       for (const s of solids) solid(s);
       out.push(lcBlock);                                                // (opened and closed by lcBlockOn)
+      out.push(pgBlock);                                                // (v29.1: opened and closed by pgBlockOn)
       return out;
     }
     function dispose() {
@@ -5417,7 +5449,7 @@
       get phase() { return phase; },
       setPhase, applyPhase, after, dayClock, sayLine, queueLine, queueFn, queueGap,
       look, presets: PRESETS, shop: shopCtl, shopState: shop, props, films,
-      film: { SX, SHOP, COR, COUNTER, HIS, TILL, BAG, STOOL, FRIDGE, NOTE, SWITCH, SHELF, STAND, LC, CL, PSTOOL, MAT, KNEEL, worldS },
+      film: { SX, SHOP, COR, COUNTER, HIS, TILL, BAG, STOOL, FRIDGE, NOTE, SWITCH, SHELF, STAND, LC, CL, PSTOOL, PFLOOR, PSTAND, MAT, KNEEL, worldS },
       cast, person: { talk: personTalk, do: personDo, rest: personRest, walk: personWalk, put: personPut, sit: personSit, ready: whenReady, pose: lcPose },
       play: { state: play, search, fridgeOpen, reveal, watch, callPong, kneel, bow, tellIt, bowHead, kneelZone, pieces: PIECES },
       castInfo: () => Object.fromEntries(Object.entries(cast).map(([k, P]) => [k, P && { ready: P.ready, diag: P.diag || null,
@@ -6599,7 +6631,7 @@
       sfx(T.morning + 3.2, 'x2pat', 0.5); sfx(T.morning + 3.75, 'x2wallet', 0.5);  // his pocket — and the wallet in it
       sfx(T.cu2a2 - 1.6, 'x2heelsin', 0.45);                         // her shoes coming back up to his counter
       sfx(T.cu2a2, 'cu2a2', 1);                                      // "Boss, this one... from which temple ah?"
-      sfx(T.q2D2, 'q2D2', 1);                                        // "This one? A temple in Ayutthaya. The card is inside, let me show you."
+      sfx(T.q2D2, 'q2D2', 1);                                        // "This one? Somdej from Wat Ban Rai. The card is inside, let me show you." (v29.1, R112)
       /* (v25.5) the cased piece lies on the glass and is only looked at: the sound of it lifted from the tray is out (x2case, retired) */
       sfx(T.q2D3, 'q2D3', 1);                                        // "I had enough to decide. There was nothing more worth proving."
       sfxFade(T.coda - 1.2, T.coda + 0.2, 'x2endD');

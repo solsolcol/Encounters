@@ -30,6 +30,11 @@
     const lcBlock = new THREE.Box3();
     const lcBlockOn = (on) => { if (on) { lcBlock.min.set(LC.x - 0.42, 0, LC.z - 0.4); lcBlock.max.set(LC.x + 0.42, 1.4, LC.z + 0.36); } else lcBlock.makeEmpty(); };
     lcBlockOn(false);
+    /* (v29.1, R112) Pong seated on the floor is a body the player walks round (the stool he sat on is boxed for itself):
+       his seated skin measured x 0.565 to 1.299, z −0.607 to 0.121 (tools/probes/pongfloor.mjs), the box a little round it */
+    const pgBlock = new THREE.Box3();
+    const pgBlockOn = (on) => { if (on) { pgBlock.min.set(PFLOOR.x - 0.5, 0, PFLOOR.z - 0.32); pgBlock.max.set(PFLOOR.x + 0.32, 1.2, PFLOOR.z + 0.45); } else pgBlock.makeEmpty(); };
+    pgBlockOn(false);
 
 //@@COPY 6777-6906
 
@@ -258,7 +263,9 @@
     }
     /* Lersi Chin seated on his mat, as play keeps him */
     function lcSeated() { const P = cast.lersi; if (!P || !P.ready) return; fPut(P, LC.x, LC.z, 0, { y: 0, seated: true }); }
-    function pongSeated() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PSTOOL.x, PSTOOL.z, PONG_RY, { y: 0, seated: true }); }
+    function pongSeated() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PFLOOR.x, PFLOOR.z, PONG_RY, { y: 0, seated: true }); }
+    /* (v29.1) up off the floor, a step toward the room (PSTAND) */
+    function pongStood() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PSTAND.x, PSTAND.z, PONG_RY, { y: 0, seated: false }); }
     /* Pong at the shutter (P8: "Bro, I wait outside"), turned into the shop */
     const PONG_DOOR = { x: 0.9, z: 2.5 };
     function pongDoor() { const P = cast.pong; if (!P || !P.ready) return; fPut(P, PONG_DOOR.x, PONG_DOOR.z, faceTo(PONG_DOOR.x, PONG_DOOR.z, CL.x, CL.z), { y: 0, seated: false }); }
@@ -823,7 +830,7 @@
         shot(e, [0, 0.0, lp(-0.6, 0.6, smo(sgk(t, V.mat, matT)))], 58, 50);
         return;
       }
-      /* seated now, his things set out; Pong on his stool; the master looks up at him */
+      /* seated now, his things set out; Pong on the floor at his side (v29.1); the master looks up at him */
       propsAt({ mat: 1 });
       for (const o of [props.bowl, props.cloth, props.khan, props.yaam]) if (o) o.visible = true;
       lcSeated(); pongSeated(); lcBlockOn(true);
@@ -1052,7 +1059,9 @@
       fLook(lift ? 'CLEAR' : 'VISIT', 0);
       shopAt({ u: 0.42, led: lp(0.9, 1, lift), ceil: 0, night: true });
       castVis({ goldman: false, mallA: false, mallB: false, lersi: true, pong: true });
-      lcSeated(); pongSeated();
+      /* (v29.1) Pong up off the floor under the white, where no lens sees him rise (his file has no take for it): from
+         here to the film's end, and in play after it, he stands where he sat, and at the warning walks to the shutter */
+      lcSeated(); if (lift) pongStood(); else pongSeated();
       props.lcThings.visible = true; propsAt({ mat: 1 });
       pieceShow(false); clothPiece(true);
       const L = cast.lersi, P = cast.pong;
@@ -1658,7 +1667,7 @@
       for (const P of people) { P.walk = null; P.lookAt = null; P.neck = null; P.talkUntil = 0; P.turnTo = null; P.bow = 0; P.lookK = null; P.gripK = 0; P.grip = null; P.waiOn = false; P.holdObj = null; if (P.one) P.one.until = 0; }
       lcBody(null);                                       // (v25.2) his body's lean and hands given back to his take
       whenReady(cast.lersi, (P) => { P.group.visible = false; personPut(P, LC.x, LC.z, 0, 0); seatNow(P, true); });
-      whenReady(cast.pong, (P) => { P.group.visible = false; personPut(P, PSTOOL.x, PSTOOL.z, PONG_RY, 0); seatNow(P, true); });
+      whenReady(cast.pong, (P) => { P.group.visible = false; personPut(P, PFLOOR.x, PFLOOR.z, PONG_RY, 0); seatNow(P, true); }); pgBlockOn(false);
       whenReady(cast.goldman, (P) => { P.group.visible = true; });
       for (const k of ['mallA', 'mallB', 'woman']) whenReady(cast[k], (P) => { P.group.visible = false; P.filmWalk = 0; });
     }
@@ -1669,6 +1678,7 @@
       for (const w of walls) b(w);
       for (const s of solids) solid(s);
       out.push(lcBlock);                                                // (opened and closed by lcBlockOn)
+      out.push(pgBlock);                                                // (v29.1: opened and closed by pgBlockOn)
       return out;
     }
     function dispose() {
@@ -1717,7 +1727,7 @@
       get phase() { return phase; },
       setPhase, applyPhase, after, dayClock, sayLine, queueLine, queueFn, queueGap,
       look, presets: PRESETS, shop: shopCtl, shopState: shop, props, films,
-      film: { SX, SHOP, COR, COUNTER, HIS, TILL, BAG, STOOL, FRIDGE, NOTE, SWITCH, SHELF, STAND, LC, CL, PSTOOL, MAT, KNEEL, worldS },
+      film: { SX, SHOP, COR, COUNTER, HIS, TILL, BAG, STOOL, FRIDGE, NOTE, SWITCH, SHELF, STAND, LC, CL, PSTOOL, PFLOOR, PSTAND, MAT, KNEEL, worldS },
       cast, person: { talk: personTalk, do: personDo, rest: personRest, walk: personWalk, put: personPut, sit: personSit, ready: whenReady, pose: lcPose },
       play: { state: play, search, fridgeOpen, reveal, watch, callPong, kneel, bow, tellIt, bowHead, kneelZone, pieces: PIECES },
       castInfo: () => Object.fromEntries(Object.entries(cast).map(([k, P]) => [k, P && { ready: P.ready, diag: P.diag || null,

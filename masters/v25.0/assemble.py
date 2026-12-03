@@ -20,7 +20,10 @@ any edit does not match exactly once.
 import hashlib, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SRC1 = os.path.join(ROOT, 'src/chapters/e4/e4c1.js')
+# (v29.1, R112) the lines are copied from a FROZEN copy of chapter 1 as pinned below (masters/v25.0/pinned/e4c1.js, its
+# bytes exactly those of src/chapters/e4/e4c1.js at v25.5), so chapter 1 itself may change (the Phra Ngan, the yard's
+# music) without moving a single copied line under this chapter: what it copies stays what it always copied
+SRC1 = os.path.join(ROOT, 'masters/v25.0/pinned/e4c1.js')
 OUT = os.path.join(ROOT, 'src/chapters/e4/e4c2.js')
 PARTS = ['a_head.js', 'b_build1.js', 'b_build2.js', 'b_build3.js', 'b_build4.js', 'c_tail.js']
 E4C1_SHA1 = '6478290170e949336994e9544c45c8e63ce167ee'      # chapter 1 as of v25.5 (eight lines changed in place since v24.39 — the shop's three, the yard's and the street's cars — none added or removed: the line numbers hold)

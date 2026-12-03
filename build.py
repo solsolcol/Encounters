@@ -439,10 +439,15 @@ ASSETS = {
     'e4nangkwak':   ('assets/e4nangkwak.glb', True, False),   # e4c1 v24.17: Chad's Nang Kwak, a bronze seated figure on her stepped base — the light cut (52,604 of 1,753,494 triangles, 1024 / 512 sheets) for the master's tray and his altar (tools/prepamulet.mjs THICK FACE=pos; masters/v24.15/make.sh)
     'e4takrut':     ('assets/e4takrut.glb', True, False),     # e4c1 v24.17: Chad's takrut — the light cut (29,472 of 147,376) for the tray
     'e4phayant':    ('assets/e4phayant.glb', True, False),    # e4c1 v24.17: Chad's pha yant, a cloth rolled with its yant showing — the light cut (30,864 of 617,280) for the tray (LYING)
-    'e4nangkwakhd': ('assets/e4nangkwakhd.glb', True, False), # e4c1 v24.17: the Nang Kwak at FULL detail for the bag's views (every triangle, colour 4096 — the amulet rule, v14.14); fetched only when he takes it
+    # v29.1 (R112, Chad, 3 Dec 2026: "change the nang kwak to phra ngan instead so that it is more fitting for a black ajahn"):
+    # the black ajahn's piece is a Phra Ngan, a bulging-eyed Ngang with a skull in his lap, made his way (a reference picture
+    # from real photographs, then Meshy image-to-3D at its best; masters/v29.1/make.sh, docs/research/V29.1-PHRANGAN.md);
+    # the Nang Kwak's bag files (e4nangkwakhd, iconnangkwak) retired with it: nothing else drew them
+    'e4phrangan':   ('assets/e4phrangan.glb', True, False),   # e4c1 v29.1: the Phra Ngan, Meshy's own remesh at 50,000 triangles, 1024 sheets, for the master's tray (e4c1) and Lersi Chin's shelf (e4c2)
+    'e4phranganhd': ('assets/e4phranganhd.glb', True, False), # e4c1 v29.1: the Phra Ngan at FULL detail for the bag's views (all 300,000 triangles, colour 4096 — the amulet rule, v14.14); fetched only when he takes it
     'e4takruthd':   ('assets/e4takruthd.glb', True, False),   # e4c1 v24.17: the takrut at full detail for the bag's views
     'e4phayanthd':  ('assets/e4phayanthd.glb', True, False),  # e4c1 v24.17: the pha yant at full detail for the bag's views
-    'iconnangkwak': ('assets/iconnangkwak.jpg', True, False),  # e4c1 v24.18: the Nang Kwak's icon; v24.20: painted in the style of Chad's own (GPT Image, his torch and amulet icons as the style references and her full scan's render as the object — masters/v24.20/icons)
+    'iconphrangan': ('assets/iconphrangan.jpg', True, False),  # e4c1 v29.1: the Phra Ngan's icon, painted in the style of Chad's own (GPT Image, his torch and amulet icons as the style references and the Phra Ngan's reference picture as the object — masters/v29.1/icons)
     'icontakrut':   ('assets/icontakrut.jpg', True, False),    # e4c1 v24.18: the takrut's icon; v24.20: in Chad's icon style, the same way
     'iconphayant':  ('assets/iconphayant.jpg', True, False),   # e4c1 v24.18: the pha yant's icon; v24.20: in Chad's icon style, the same way
     'e4bamboo':     ('assets/e4bamboo.glb', True, False),     # e4c1 v24.19: the bamboo clump — generated (a GPT Image reference on white, Meshy image-to-3D and remesh), 37,374 triangles, base colour + metal-roughness + normal at 1024, one metre tall for the stand (tools/prepmeshy.mjs, masters/v24.19/make.sh)
@@ -1085,7 +1090,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'traynear', 'trayfar', 'amushelf', 'altarrowfar', 'monkshop', 'hanuamulet', 'hanuamuletlod',
            'lersiamulet', 'lersiamuletlod', 'towkay',
            'kumanred', 'kumanshy', 'kumanlittle',
-           'firstmaster', 'e4sky', 'fmshadow', 'e4noi', 'e4pong', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4pickup', 'e4nangkwak', 'e4takrut', 'e4phayant', 'e4nangkwakhd', 'e4takruthd', 'e4phayanthd', 'iconnangkwak', 'icontakrut', 'iconphayant',
+           'firstmaster', 'e4sky', 'fmshadow', 'e4noi', 'e4pong', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4pickup', 'e4nangkwak', 'e4takrut', 'e4phayant', 'e4phrangan', 'e4phranganhd', 'e4takruthd', 'e4phayanthd', 'iconphrangan', 'icontakrut', 'iconphayant',
            'e4bamboo', 'e4takhian', 'e4raintree', 'e4mango', 'e4raintreehd', 'e4mangohd', 'e4buffalo', 'e4sandalsa', 'e4sandalsb', 'e4rahu', 'e4sedan', 'e4truck', 'e4suv', 'e4sedanfar', 'e4truckfar', 'e4suvfar', 'e4moto', 'e4seat',
            'e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4meedmor', 'e4bucha', 'e4takrutsm',
            'e4kuman', 'e4ngang', 'e4tani', 'e4phraioil', 'e4phraitab', 'e4praicase', 'e4tanitab', 'e4ghostjar', 'lersichin', 'e4khannam', 'e4phan',

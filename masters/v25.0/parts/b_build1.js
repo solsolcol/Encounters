@@ -70,7 +70,11 @@
       /* each stands 4 to 5 cm toward the door from the shelf's middle: the wall cabinet's end (its corner post at
          x -1.94, z 2.11) hid whatever stood at the middle from where he kneels in the examination, and the look that
          turns to "the piece standing by the door" found half of it (measured, then photographed through that lens) */
-      nangkwak: { key: 'e4nangkwak', size: 0.19, axis: 'y', ry: 0, rz: 0, at: [-0.012, 0.05], turn: 0, taper: 0.6 },
+      /* (v29.1, R112: Chad, "the size need to be adjusted so that it is big enough to be visible") the Phra Ngan in the
+         Nang Kwak's place, 20 cm to the tip of his topknot: a third of his height is that thin topknot, so his body
+         stands about as large as her 19 cm did (photographed from behind the counter and through the examination's
+         lens); his outline narrows more to his head than hers (taper) */
+      nangkwak: { key: 'e4phrangan', size: 0.2, axis: 'y', ry: 0, rz: 0, at: [-0.012, 0.05], turn: 0, taper: 0.5 },
       /* the two that lie are laid along the wall, a little askew: pointing out from it (chapter 1's way on the tray) a
          man facing the shelf saw each end-on, a disc, and at 21 cm the roll's far end was in the wall (photographed) */
       takrut:   { key: 'e4takrut', size: 0.2, axis: 'x', ry: 0, rz: Math.PI / 2, at: [-0.017, 0.05], turn: 0.95, round: true },
@@ -102,7 +106,17 @@
     const BOWL_W = 0.22, BOWL_WATER = [0.72, 0.4];                            // the bowl across; the water's height and radius
     const PHAN_W = 0.26, PHAN_TOP = 0.86;                                     // the tray across; where the candles stand in its flowers
     const CL = { x: 0, z: 0.78 };                                              // where he kneels before him, facing the altar
-    const PSTOOL = { x: 1.15, z: COUNTER.z + COUNTER.d / 2 + 0.42 };           // the customers' right stool (buildShop's): Pong's
+    const PSTOOL = { x: 1.15, z: COUNTER.z + COUNTER.d / 2 + 0.42 };           // the customers' right stool (buildShop's): Pong's until v29.1
+    /* (v29.1, R112: Chad, 3 Dec 2026, "ton at the back should not be sitting on a high chair, he should be seated on the floor
+       next to or behind lersi chin"; the man on the stool is Pong) PONG ON THE FLOOR at the master's left, cross-legged on
+       the tiles beside the mat, a little forward of the stool he sat on (which stays where it stood): clear of the master's
+       knee and of the stool behind him, by his skin (docs/V29.1-OLDER-BATCH.md §3) */
+    const PFLOOR = { x: 1.0, z: -0.3 };
+    /* (v29.1) where he STANDS once up, under the clearing's white: 12 cm toward the room from where he sat. On the spot
+       itself his right hand hung 2 cm over the rim of the stool behind him (measured, tools/probes/pongstool.mjs: the
+       hand's lowest point at 0.712 m over a seat whose top is 0.71, 3.4 cm from its nearest vertex), and from where the
+       player kneels it read as resting on the stool */
+    const PSTAND = { x: PFLOOR.x, z: PFLOOR.z + 0.12 };
     const MAT = { x: 0, z: 0.18, w: 1.24, d: 2.1 };                            // the woven mat under both
     const KNEEL = { y: 0.88, span: 1.15, lo: -0.85, hi: 0.5 };                 // his eye kneeling (sat back on his heels, his head no higher than it need be), how far he may look about
     const faceLC = () => Math.atan2(-(LC.x - CL.x), -(LC.z - CL.z));         // his view from the mat, onto Lersi Chin and the altar
