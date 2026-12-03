@@ -618,7 +618,15 @@
        (tools/probes/pongscan.mjs: 12 % of his drawn skin at their edge); at 20 cm a faint blur in one high shot's corner
        and nothing in the examination. Clear of everything (tools/probes/pongnear.mjs): seated, the stool's seat 10.6 cm
        away; standing, nothing within 6 cm */
-    const PFLOOR = { x: 1.2, z: -0.3 };
+    /* (v29.1, R116's blind look at the changed pictures: "a blurred, disembodied hand" in the clearing's first shot) at
+       x 1.2 the clearing still showed him on a 1280 x 800 desktop (6.2 % of his drawn skin at 1.5 s, his hand in the top
+       right corner; 3.4 % at 10.25 to 16 s at the bottom right), and more on a 16:9 screen (13.8 %). Fifteen floor spots
+       measured in one boot through both films that hold the master's close shots, at 16:10, 16:9, 2:1 and 21:9
+       (tools/probes/pongspot.mjs): at x 1.5, z 0 (level with the middle of the mat, beside it, between the master and
+       where the player kneels) none of him in the examination or the clearing at 16:10, 16:9 or 2:1 (2.5 % in one moment
+       of the clearing at 21:9), out of the kneeling look straight ahead on a 16:10 desktop, and 27 cm from the nearest
+       drawn thing */
+    const PFLOOR = { x: 1.5, z: 0 };
     /* (v29.1) where he STANDS once up, under the clearing's white: 12 cm toward the room from where he sat. On the spot
        itself his right hand hung 2 cm over the rim of the stool behind him (measured, tools/probes/pongstool.mjs: the
        hand's lowest point at 0.712 m over a seat whose top is 0.71, 3.4 cm from its nearest vertex), and from where the
