@@ -64,3 +64,24 @@ cast pg1Ank    voices/raw/pg1Ank_a.mp3      -16 $F                         # the
 # piece's own reference picture; GPT Image 2.6, 1:1, 2K, max): two takes (src/icons/iconphrangan-a|b.png, git-ignored),
 # a picked, the closer face. The master kept here is 1024 px; the game's is 384 px JPEG q 88, made from it:
 (cd ../.. && python3 -c "from PIL import Image; Image.open('masters/v29.1/icons/iconphrangan-1k.jpg').convert('RGB').resize((384, 384), Image.LANCZOS).save('assets/iconphrangan.jpg', quality=88, optimize=True)")
+
+# THE YARD'S MUSIC (R112: "replace the thai background music with something creepier even before entering the house.
+# From the outside the creepy music should already start."): the bed under the samnak's yard in episode 4 chapter 1
+# (`w4yardmus`, its khaen and phin of v24.34 let go; masters/v24.34/music/raw/w4yardmus_a.mp3 kept there), and the stilt
+# house's luk thung radio no longer heard in the yard (e4c1.js: its bed went; the pickup's radio in the opening film is
+# the same file and stays). Flow Ev8pzDokLmVEgb8MO21G, eleven_music_v2_5, instrumental, 90 s, four takes
+# (music/raw/w4yardmus2_a..d.mp3), the prompt: "Dark horror ambient, instrumental: slow detuned bowed violas and cellos in
+# their middle register bending between dissonant notes, a cold glassy string harmonic hanging high above, faint scrapes
+# of bowed metal and a distant bronze gong that swells up and fades now and then, eerie and foreboding, as if something
+# unseen is watching. No bass, no sub-bass, no low drone, no drums, no melody, no sudden hits. Very slow, a steady quiet
+# level from start to end." Measured by ../v24.34/music/meas.py (music/meas.txt, the old yard and room beds beside them):
+#   b SCREENED: 43.6 % under 120 Hz, 6.6 dB lost on a phone;  c SCREENED: 38.5 % in 1-4 kHz, it would sit on the voices;
+#   a  0.7 dB lost, 13.8 % in 1-4 kHz, 1 s spread 14.2 dB (swells every few seconds);
+#   d  2.7 dB lost, 6.8 % in 1-4 kHz (the old bed 9.2), 1 s spread 10.7 dB: the steadier, IN THE GAME until his ear.
+# His reel (v10.6): previews/e4-samnak-yard-music-1-then-2.mp3, 25 s of each loop at -23 LUFS, 1 = a, 2 = d.
+mbed() { # name take seconds — a music bed: looped, padded, peak -3 (v24.34's)
+  n=$1; t=$2; L=$3
+  (cd music && python3 ../../v21.2/musicloop.py raw/$t.mp3 $L)
+  python3 ../v24.34/music/padloop.py music/w_$t.wav p_$n.wav
+  enc $n p_$n.wav -3.0 -3.0 128k 2; rm -f p_$n.wav music/w_$t.wav; }
+mbed w4yardmus w4yardmus2_d 60
