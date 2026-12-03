@@ -2,68 +2,98 @@
  "q2D2": {
   "who": "jamesAdult",
   "text": "[warm] This one? Somdej from Wat Ban Rai. The card is inside, let me show you.",
-  "pick": "b",
+  "pick": "a",
   "why": [
-   "the tighter read"
+   "only clean/valid take"
   ],
   "takes": {
    "a": {
-    "len": 6.766,
+    "len": 6.72,
     "first": 0.0,
     "last": 6.62,
-    "tail": 0.146,
-    "tail_db": -91.0,
-    "hole": 1.16,
-    "sim": 1.0,
+    "tail": 0.1,
+    "tail_db": -44.0,
+    "under": 27.5,
+    "hole": 1.18,
+    "sim": 0.933,
     "tag_said": false,
     "clean_end": true,
-    "heard": "This one? Somdej from Wat Ban Rai. The card is inside, let me show you."
+    "heard": "This one? Some ditch, from Wat Ban Rai. The card is inside, let me show you."
    },
    "b": {
-    "len": 6.191,
+    "len": 6.16,
     "first": 0.0,
     "last": 6.14,
-    "tail": 0.051,
-    "tail_db": -36.2,
-    "hole": 0.94,
-    "sim": 1.0,
+    "tail": 0.02,
+    "tail_db": -36.6,
+    "under": 19.0,
+    "hole": 0.9,
+    "sim": 0.933,
     "tag_said": false,
-    "clean_end": true,
-    "heard": "This one? Somdej from Wat Ban Rai. The card is inside, let me show you."
+    "clean_end": false,
+    "heard": "This one? Someday, from Wat Ban Rai, the card is inside. Let me show you."
    }
   }
  },
  "pg1nk": {
   "who": "pong",
   "text": "Phra Ngan! Very strong — he pull the customer to you.",
-  "pick": "b",
+  "pick": "c",
   "why": [
-   "the tighter read"
+   "the Thai word: a says 'Frang-an' (heard ฟรังอัน, an f), b ends on full voice inside 'you' (3 dB under its speech), d 'Clang man'; c says Phra Ngan the Thai way (heard พร่างงาน) and ends 20 dB under its speech, the last of 'you' fading: faded 0.06 s in the chain, not 0.12, so the fade takes no more of the word"
   ],
   "takes": {
    "a": {
-    "len": 3.631,
+    "len": 3.6,
     "first": 0.0,
     "last": 3.58,
-    "tail": 0.051,
-    "tail_db": -91.0,
-    "hole": 0.28,
-    "sim": 1.0,
+    "tail": 0.02,
+    "tail_db": -55.1,
+    "under": 37.5,
+    "hole": 0.48,
+    "sim": 0.7,
     "tag_said": false,
     "clean_end": true,
-    "heard": "Phra Ngan! Very strong — he pull the customer to you."
+    "heard": "Frank An, very strong, he pulled the customer to you."
    },
    "b": {
-    "len": 3.161,
+    "len": 3.12,
     "first": 0.0,
     "last": 3.1,
-    "tail": 0.061,
-    "tail_db": -70.3,
-    "hole": 0.24,
-    "sim": 1.0,
+    "tail": 0.02,
+    "tail_db": -19.9,
+    "under": 3.3,
+    "hole": 0.4,
+    "sim": 0.7,
     "tag_said": false,
-    "clean_end": true,
-    "heard": "Phra Ngan! Very strong — he pull the customer to you."
+    "clean_end": false,
+    "heard": "Prangan, very strong, he pulled the customer to you."
+   },
+   "c": {
+    "len": 3.12,
+    "first": 0.0,
+    "last": 3.1,
+    "tail": 0.02,
+    "tail_db": -36.6,
+    "under": 19.9,
+    "hole": 0.38,
+    "sim": 0.7,
+    "tag_said": false,
+    "clean_end": false,
+    "heard": "Prangan, very strong, he pulled the customer to you."
+   },
+   "d": {
+    "len": 3.6,
+    "first": 0.0,
+    "last": 3.5,
+    "tail": 0.1,
+    "tail_db": -37.8,
+    "under": 20.0,
+    "hole": 0.5,
+    "sim": 0.7,
+    "tag_said": false,
+    "clean_end": false,
+    "heard": "Plangman, very strong, he pulled the customer to you."
    }
   }
  },
@@ -76,28 +106,30 @@
   ],
   "takes": {
    "a": {
-    "len": 7.079,
+    "len": 7.04,
     "first": 0.0,
     "last": 6.86,
-    "tail": 0.219,
-    "tail_db": -64.9,
-    "hole": 0.72,
-    "sim": 1.0,
+    "tail": 0.18,
+    "tail_db": -46.6,
+    "under": 29.4,
+    "hole": 0.68,
+    "sim": 0.826,
     "tag_said": false,
     "clean_end": true,
-    "heard": "He say may your shop do well, may you get rich. And the Phra Ngan, ah — keep him low, away from your Buddha."
+    "heard": "He said, may your shop do well, may you get rich. And the pranang ganga, keep him low, away from your Buddha."
    },
    "b": {
-    "len": 8.751,
+    "len": 8.72,
     "first": 0.0,
     "last": 8.48,
-    "tail": 0.271,
-    "tail_db": -91.0,
+    "tail": 0.24,
+    "tail_db": -59.9,
+    "under": 41.7,
     "hole": 1.24,
-    "sim": 1.0,
+    "sim": 0.87,
     "tag_said": false,
     "clean_end": true,
-    "heard": "He say may your shop do well, may you get rich. And the Phra Ngan, ah — keep him low, away from your Buddha."
+    "heard": "He say, may your shop do well, may you get rich. And the Pangang, keep him low, away from your Buddha."
    }
   }
  }

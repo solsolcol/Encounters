@@ -38,8 +38,11 @@ await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 1500000);
 await p.waitForTimeout(6000);
 for (const [film, ts] of FILMS) {
-  await bookmark('clearing:k,b,tA');
-  console.log(el(), 'film', film, await p.evaluate((k) => window.__enc.kit.film(k), film));
+  /* (R113) the examined bookmark: 'clearing:k,b,tA' starts the examination film by itself 0.6 s after it is applied (applyPhase:
+     told, not examined), so a film asked for after that was refused and the EXAMINATION was photographed under its name */
+  await bookmark('clearing:k,b,tA,x');
+  const okFilm = await p.evaluate((k) => window.__enc.kit.film(k), film); console.log(el(), 'film', film, okFilm);
+  if (okFilm !== true) { console.log('FAIL: the film', film, 'was refused'); process.exitCode = 1; await b.close(); process.exit(1); }
   await p.waitForFunction(() => window.__enc.cine.active() && window.__enc.cine.t() > 0.2, null, { timeout: 900000, polling: 300 });
   for (const t of ts) {
     await p.evaluate((t) => window.__enc.cine.seek(t), t);

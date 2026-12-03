@@ -25,6 +25,11 @@ src = open(os.path.join(HERE, '..', 'script', 'lines.py'), encoding='utf-8').rea
 exec(compile(src.split("if __name__")[0], 'lines.py', 'exec'), ns)
 LINES = ns['LINES']
 CHANTS = {'lc2namo', 'lc2sak1', 'lc2sak2', 'lc2sak3'}
+# (R113) a pick made by ear-for-the-language over the rule's order, with its reason (the rule cannot hear a Thai word):
+# the multilingual model told the span is Thai writes what it hears in Thai letters (masters/v29.1/voices/thaiword.py)
+OVERRIDE = {'pg1nk': ('c', "the Thai word: a says 'Frang-an' (heard ฟรังอัน, an f), b ends on full voice inside 'you' (3 dB under its "
+                           "speech), d 'Clang man'; c says Phra Ngan the Thai way (heard พร่างงาน) and ends 20 dB under its speech, "
+                           "the last of 'you' fading: faded 0.06 s in the chain, not 0.12, so the fade takes no more of the word")}
 
 def norm(s):
     s = re.sub(r'\[[^\]]*\]', ' ', s)
@@ -34,17 +39,28 @@ def norm(s):
 def tags(s):
     return [w.lower() for t in re.findall(r'\[([^\]]*)\]', s) for w in re.findall(r'[A-Za-z]+', t)]
 
-def probe_len(path):
-    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', path], capture_output=True, text=True).stdout
-    return float(out.strip() or 0)
+def decoded(path, sr=16000):
+    """the take's samples as a player hears them (mono, 16 kHz)"""
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-i', path, '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
 
-def tail_db(path, secs=0.06):
-    """the loudness of a file's last `secs` (dBFS, RMS)"""
-    d = probe_len(path)
-    out = subprocess.run(['ffmpeg', '-v', 'info', '-ss', f'{max(0, d - secs):.3f}', '-i', path, '-af', 'volumedetect', '-f', 'null', '-'],
-                         capture_output=True, text=True).stderr          # (-v info: volumedetect reports at info, so -v error read nothing)
-    m = re.search(r'mean_volume:\s*(-?[\d.]+) dB', out)
-    return float(m.group(1)) if m else -99.0
+def probe_len(path):
+    """(R113, 3 Dec 2026) the DECODED length: an mp3's container duration (ffprobe's format=duration, used here until
+    then) runs 30 to 40 ms past its last sample, so the end's loudness was read over silence that is not in the take
+    (-91 dB for an end on full voice) and every take's end passed as clean"""
+    return len(decoded(path)) / 16000
+
+def tail_db(path, secs=0.01):
+    """(R113) the loudness of the take's LAST `secs` of decoded samples (dBFS, RMS), and how far that is UNDER the
+    take's own speech (the RMS of its 10 ms frames over -45 dBFS): an end 3 dB under the speech is a word cut off,
+    one 25 dB or more under it a word that had ended"""
+    import numpy as np
+    x = decoded(path); n = int(16000 * secs); f = x[:len(x) // 160 * 160].reshape(-1, 160)
+    db = 20 * np.log10(np.maximum(np.sqrt((f ** 2).mean(1)), 1e-9)); act = db[db > -45]
+    speech = 10 * np.log10(np.mean(10 ** (act / 10))) if len(act) else -99.0
+    end = 20 * np.log10(max(float(np.sqrt(np.mean(x[-n:] ** 2))), 1e-9))
+    return round(end, 1), round(speech - end, 1)
 
 def speech_span(path, sr=16000):
     """where the voice is, by energy: 20 ms frames over the peak - 38 dB, gaps under 0.24 s bridged"""
@@ -63,10 +79,10 @@ def rescore():
     for lid, v in res.items():
         for k, t in v['takes'].items():
             path = os.path.join(RAW, f'{lid}_{k}.mp3')
-            t['tail_db'] = round(tail_db(path), 1)
+            t['tail_db'], t['under'] = tail_db(path)
             e0, e1 = speech_span(path)
             t['e_first'], t['e_last'] = e0, e1
-            on_signal = t['tail_db'] > -45
+            on_signal = t['under'] < 25
             # an end ON signal is clean only if the last word (whisper's timing) ended 0.12 s or more before it: the
             # chain fades a take's last 0.12 s (eleven_v3 ends on its last sample, v5.30), which must never eat a word
             t['clean_end'] = bool((not on_signal) or (t['len'] - t['last']) >= 0.12)
@@ -96,14 +112,15 @@ def main():
     for lid, who, where, text in LINES:
         want = norm(text)
         takes = {}
-        for k in ('a', 'b'):
+        for k in ('a', 'b', 'c', 'd'):
             path = os.path.join(RAW, f'{lid}_{k}.mp3')
             if not os.path.exists(path):
                 continue
             pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
             audio = np.frombuffer(pcm, dtype=np.float32).copy()          # (decoded here: this machine's PyAV is older than faster-whisper's)
-            segs, _ = model.transcribe(audio, language='en', word_timestamps=True, beam_size=5, vad_filter=False,
-                                       initial_prompt=None if lid in CHANTS else re.sub(r'\[[^\]]*\]\s*', '', text))
+            # (R113) no prompt: given the script as its prompt the model wrote the script back, whatever was said
+            # ("Somdej" heard so in a take that says "someday"), so the words were never really checked
+            segs, _ = model.transcribe(audio, language='en', word_timestamps=True, beam_size=5, vad_filter=False)
             words = [w for s in segs for w in (s.words or [])]
             heard = ' '.join(w.word.strip() for w in words)
             L = probe_len(path)
@@ -111,15 +128,15 @@ def main():
             last = words[-1].end if words else 0.0
             gaps = [words[i + 1].start - words[i].end for i in range(len(words) - 1)]
             hole = max(gaps) if gaps else 0.0
-            tdb = tail_db(path)
+            tdb, under = tail_db(path)
             hw = norm(heard)
             got = sum(1 for w in want if w in hw)
             sim = got / max(1, len(want))
             tg = tags(text)
             tag_said = bool(tg) and lid not in CHANTS and any(w in tg for w in hw[:2]) and not any(w in want[:2] for w in hw[:2])
-            on_signal = tdb > -45
-            clean_end = (not on_signal) or (L - last) > 0.03          # an end on signal must close a whole word
-            takes[k] = dict(len=round(L, 3), first=round(first, 3), last=round(last, 3), tail=round(L - last, 3), tail_db=round(tdb, 1),
+            on_signal = under < 25                                    # (R113: against the take's own speech, not -45 dBFS)
+            clean_end = (not on_signal) or (L - last) >= 0.12         # the chain's fade must never eat a word
+            takes[k] = dict(len=round(L, 3), first=round(first, 3), last=round(last, 3), tail=round(L - last, 3), tail_db=tdb, under=under,
                             hole=round(hole, 3), sim=round(sim, 3), tag_said=tag_said, clean_end=clean_end, heard=heard)
         def score(k):
             t = takes[k]; chant = lid in CHANTS
@@ -131,6 +148,10 @@ def main():
         if pick and len(takes) == 2:
             o = 'b' if pick == 'a' else 'a'; s0, s1 = score(pick), score(o)
             why.append('only clean/valid take' if s0[0] < s1[0] else 'no odd hole' if s0[1] < s1[1] else 'the tighter read')
+        if pick and len(takes) > 2 and not why:
+            why.append('only clean/valid take' if sum(1 for k in takes if score(k)[0] == 0) == 1 and score(pick)[0] == 0 else 'the tighter read')
+        if lid in OVERRIDE and OVERRIDE[lid][0] in takes:
+            pick, why = OVERRIDE[lid][0], [OVERRIDE[lid][1]]
         res[lid] = dict(who=who, text=text, pick=pick, why=why, takes=takes)
         t = takes.get(pick, {})
         flag = '' if t and t['clean_end'] and not t['tag_said'] and (lid in CHANTS or t['sim'] >= 0.8) else '  <-- CHECK'

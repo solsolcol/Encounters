@@ -53,7 +53,7 @@ const info = () => p.evaluate(() => {
   const kind = evOn ? (host.className.match(/\b(craft|yield|surface|steady|timed|beat|drag|bar|rapid|resist)\b/) || [])[1] || '?' : null;
   const o = document.getElementById('objective');
   const L = E.stage.careLive || {};
-  return { st: E.getState(), phase: i.phase, world: i.world, evOn, kind, care: i.care,
+  return { st: E.getState(), phase: i.phase, world: i.world, evOn, kind, brief: evOn && host.classList.contains('brief'), care: i.care,
            obj: o && !o.classList.contains('hide') ? (document.getElementById('objTxt') || o).textContent.trim() : null,
            auto: L.auto ? L.auto.i : null, placed: (L.placed || []).map(Boolean), made: (L.madeList || []).slice(), heard: (i.heard || []).slice(-3) };
 });
@@ -129,7 +129,7 @@ async function playCare(tag, STOP = 30 * 60 * 1000) {
       last = key; await shot(`${tag}-${(I.care && I.care.step) || I.st}`); lastSnap = Date.now(); }
     else if (I.care && I.care.busy && Date.now() - lastSnap > SNAP) { await shot(`${tag}-busy`); lastSnap = Date.now(); }
     if (I.care && I.care.step === 'sit' && !I.care.busy && I.st === 'play') break;
-    if (I.evOn && I.kind === 'craft') { await playCraft(); continue; }
+    if (I.evOn && (I.kind === 'craft' || I.brief)) { await playCraft(); continue; }   // (a step's brief is up first, its START unpressed)
     if (I.st === 'play' && I.care && !I.care.busy) {
       const S = await spots();
       if (S.length) { const s = S[0]; const how = await press(s); log('  pressed', s.id, JSON.stringify(s.prompt), how); if (how === 'REFUSED') { refused++; await wait(1500); } else await wait(1500); continue; }

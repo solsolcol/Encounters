@@ -43,9 +43,21 @@ cast() { n=$1; s=$2; lv=$3; shift 3; python3 ../v21.0/prep.py "$s" p_$n.wav "$@"
   ffmpeg -v error -y -i wc_$n.wav -map_metadata -1 -c:a libopus -b:a 64k -ar 48000 ../../assets/audio-opus/$n.ogg
   echo "$n <- $s  (cast, RMS $lv)"; rm -f wc_$n.wav wc_$n.wav.f32 p_$n.wav; }
 F="--fade 0.12"
-him  q2D2      voices/raw/q2D2_b.mp3        $F                             # the tighter read; voice 0.00-6.14 s (the other 6.62 s)
-cast pg1nk     voices/raw/pg1nk_b.mp3       -16 $F                         # the tighter read; words exact, a clean end
-cast pg1Ank    voices/raw/pg1Ank_a.mp3      -16 $F                         # the tighter read (b drew "And" out a second); words exact
+# (R113, 3 Dec 2026: the picks made again. pick.py read each take's end from the mp3's container length, 30 to 40 ms past
+# its last sample, so it measured silence that is not in the take and passed every end as clean; and it gave the model
+# the script as its prompt, so it wrote the script back whatever was said. Measured on the decoded samples and heard with
+# no prompt (and the Thai word by the multilingual model told it is Thai, voices/thaiword.py):
+#   q2D2 b, first shipped, ends 19 dB under its own speech, the release of "you" cut, and says "someday" for Somdej;
+#   a ends 27.5 dB under it, 0.10 s after its last word, and says "som-dit" (heard สมดิจ: Thai สมเด็จ is som-det):
+#   a, 6.72 s; its pauses (1.04 s after "This one?", 1.18 s after "Rai.") as the first line's were (1.02 s, 0.74 s).
+#   pg1nk b, first shipped, ends on full voice INSIDE "you" (3 dB under its speech); a ends clean but says "Frang-an"
+#   (heard ฟรังอัน, an f where Thai has พร); so the line was said again, unchanged, two takes more (same flow, node
+#   Av2c5KnM6hdQDDZRG4wB, generations bjkIQl3oZgmkyNgajoIL = c, PGKDimvVn3ssx33w2SRa = d, 106 credits): d says "Clang
+#   man"; c says Phra Ngan the Thai way (heard พร่างงาน) and ends 20 dB under its speech with "you" fading: c, faded
+#   0.06 s (its fade starts 10 dB under the speech, so it takes no more of the word than a click needs).)
+him  q2D2      voices/raw/q2D2_a.mp3        $F                             # a clean end and Somdej said nearer the Thai (R113)
+cast pg1nk     voices/raw/pg1nk_c.mp3       -16 --fade 0.06                # the Thai word right, the end fading (R113)
+cast pg1Ank    voices/raw/pg1Ank_a.mp3      -16 $F                         # a clean end (29 dB under its speech) and Phra Ngan said the Thai way (heard พร่างง่าง; b's พังงัง) (R113)
 
 # THE PHRA NGAN (R112: "change the nang kwak to phra ngan instead so that it is more fitting for a black ajahn, the model
 # need to be changed"): the piece the first master offers on his tray in episode 4 chapter 1 (`e4phrangan`), in the bag

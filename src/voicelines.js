@@ -1961,7 +1961,7 @@
     { id: "cu2a2", who: "cust2a", ch: "e4c2", where: "Ending D: the next morning, the woman from the opening, back at his counter",
       text: "Boss, this one... from which temple ah?", secs: 2.81 },
     { id: "q2D2", who: "jamesAdult", ch: "e4c2", where: "Ending D: he follows every word, and answers simply",
-      text: "[warm] This one? Somdej from Wat Ban Rai. The card is inside, let me show you.", secs: 6.19 },
+      text: "[warm] This one? Somdej from Wat Ban Rai. The card is inside, let me show you.", secs: 6.73 },
     { id: "q2D3", who: "jamesAdult", ch: "e4c2", where: "Ending D: the last line",
       text: "[calm] I had enough to decide. There was nothing more worth proving.", secs: 4.41 },
     { id: "q2K1", who: "jamesAdult", ch: "e4c2", where: "The coda: months later, the forum on his laptop (the case file)",
