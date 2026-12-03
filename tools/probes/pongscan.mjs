@@ -9,7 +9,7 @@
    screen; what share of those points falls inside the picture between the letterbox bars, and the box they make there.
    Then, for each stretch he is in view, the frame where he is biggest and its first and last, photographed at the
    screen's real size, and a line naming each. A run's table is written to OUT/scan.json.
-     ENC_DIST=<snap> CHROMIUM_PATH=... VIEW=phone|desktop [OUT=dir] [STEP=0.25] [FILMS=visit,exam,clear]
+     ENC_DIST=<snap> CHROMIUM_PATH=... VIEW=phone|desktop [OUT=dir] [STEP=0.25] [FILMS=visit,exam,clear] [SWAPJS=e4c2=<file>]
        sh tools/bslot.sh node tools/probes/pongscan.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -22,6 +22,9 @@ const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }
                                      : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 const p = await ctx.newPage(); const errs = [];
+/* (R115) SWAPJS=e4c2=<file>: the chapter served from a file (a candidate's assembly), nothing else changed */
+for (const [key, file] of (process.env.SWAPJS || '').split(',').filter(Boolean).map(q => q.split('=')))
+  await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(file) }));
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 200)); });
 const T0 = Date.now(), el = () => ((Date.now() - T0) / 1000).toFixed(0) + 's';

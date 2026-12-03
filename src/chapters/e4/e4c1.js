@@ -6163,7 +6163,11 @@
       const T = 0.093;
       /* the Phra Ngan's stand-in until its model lands (v4.7; v29.1, R112: it was a gilt Nang Kwak medallion): a dark cast
          medallion of him seated, his topknot bent over, on a red card */
-      const nk = new THREE.Group(); nk.position.set(-0.1, T, 0.03); g.add(nk);
+      /* (v29.1, R115: Chad, "Do all of it", of "your own hand covers most of the Phra Ngan. Should I move it a few cm on the
+         tray?") across to the tray's right edge, where the player's resting hand never comes over it as he looks down from
+         his mat (tools/probes/traygrid.mjs: the near-left quarter, where it sat, is the one the hand covers); 1 cm clear of
+         the takrut's cord and of the pha yant, inside the rim. It was at (-0.1, 0.03) */
+      const nk = new THREE.Group(); nk.position.set(0.14, T, -0.02); g.add(nk);
       const card = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.004, 0.1), M({ color: 0xa81e22, roughness: 0.7 })); card.position.y = 0.002; nk.add(card);
       const med = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.005, 24), M({ color: 0x2a221e, roughness: 0.45, metalness: 0.7 })); med.position.set(0, 0.0065, 0.01); nk.add(med);
       const medT = (() => { const [c, x] = cnv(64); x.fillStyle = '#2a221e'; x.fillRect(0, 0, 64, 64); x.strokeStyle = '#a8673c'; x.lineWidth = 3;
@@ -6209,7 +6213,8 @@
       }).catch(err => { console.warn(key + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(key, err); });
       /* (v29.1, R112) the Phra Ngan, 10 cm to the tip of his topknot (the Nang Kwak was 7.5 cm, and a third of his height is
          topknot): his face to the client on his mat, as hers was (atan2(-0.5, 0.42) less the tray's own -0.35) */
-      real('e4phrangan', nk, 0.1, 'y', -0.52, 0);
+      /* (v29.1, R115) still facing the client on his mat, from where it now stands: atan2(-0.638, 0.391) less the tray's -0.35 */
+      real('e4phrangan', nk, 0.1, 'y', -0.67, 0);
       real('e4takrut', tk, 0.066, 'x', 0, Math.PI / 2);          // lying along the tray, 6.6 cm
       real('e4phayant', py, 0.085, 'x', 0.3, 0);                 // the rolled cloth, 8.5 cm
       return g;
@@ -9870,10 +9875,10 @@
       sfx(T.cab + 0.2, 'w4diesel', 0.45);
       sfx(T.cab + 0.6, 'pg1A2', 1);                          // "Strong, right?"  (→ ~58.8)
       sfx(T.cab + 2.4, 'q1A3', 1);                           // "...Maybe."  (→ ~60.7)
-      sfx(T.cab + 0.1, 'w4endA', 0.75);                      // the khaen, alone
+      sfx(T.cab + 0.1, 'w4endA', 0.58);                      // (v29.1, R115) a lone viola, dark: the khaen let go; 0.58 plays it where the khaen played (-21.4 LUFS)
       /* (v24.34) and the music before it: from the blessing to the cab (the khaen and low strings; it thins as he climbs in,
          and the khaen alone takes over) */
-      sfx(4.5, 'w4endA0', 0.55);
+      sfx(4.5, 'w4endA0', 0.78);                             // (v29.1, R115) dark strings, a false calm (-22.6 LUFS, where the khaen's lead-in was)
       sfxFade(T.cab - 0.5, T.cab + 1.5, 'w4endA0');
       sfx(T.wide + 0.4, 'q1A4', 1);                          // "I didn't know what I'd seen in that room. So I let it stay unknown."  (→ ~69.4)
       sfxFade(T.coda - 1.2, T.coda + 0.2, 'w4endA');
@@ -9908,9 +9913,9 @@
       sfx(T.ask + 0.1, 'pg1B1', 1);                          // "Behind? ...Okay. I ask."  (→ ~7.9)
       sfx(T.ask + 4.25, 'pg1B2', 1);                         // (Pong asks the master, in Thai)  (→ ~13.5) (v24.5, L3 P1: 0.17 s after his own line)
       sfx(T.look + 0.6, 'w4frogs', 0.35);
-      sfx(T.look + 1.2, 'w4endB', 0.6);                      // the curious motif, low
+      sfx(T.look + 1.2, 'w4endB', 0.88);                     // (v29.1, R115) the questioning motif, dark: low harp and muted piano over strings, the phin let go (-20.5 LUFS)
       /* (v24.34) and before it, under his question and Pong's: a low phin over a hush, settling as the master looks */
-      sfx(0.6, 'w4endB0', 0.5);
+      sfx(0.6, 'w4endB0', 0.42);                             // (v29.1, R115) a muted piano note over a dissonant drone (-21.3 LUFS)
       sfxFade(T.look + 0.6, T.look + 2.2, 'w4endB0');
       sfx(T.look + 5.2, 'fm1B1', 1);                         // "That one has been in this house longer than me..."  (→ ~25.4)
       sfx(T.pong + 0.2, 'pg1B3', 1);                         // "He say... that one stay in this house longer than him..."  (→ ~34.1)
@@ -10027,10 +10032,10 @@
       sfx(T.shelter + 11.6, 'q1D4', 1);                      // "Some things I don't need to understand today."  (→ ~51.1)
       sfx(T.shelter + 11.6, 'w4pen', 0.4);
       sfx(T.shelter + 13.2, 'w4pen', 0.4);                   // (v24.5, L3-6: and here, writing on to 50.9)
-      sfx(T.shelter + 10.0, 'w4endD', 0.7);                  // the phin
+      sfx(T.shelter + 10.0, 'w4endD', 0.62);                 // (v29.1, R115) a solo viola, grave and calm: the phin let go (-19.1 LUFS)
       /* (v24.34) and the music before it: from his "This is enough for me today", after the bell, through the yard and the
          shelter — warm and unhurried, thinning as the phin comes in */
-      sfx(T.ask + 0.6, 'w4endD0', 0.45);
+      sfx(T.ask + 0.6, 'w4endD0', 0.5);                      // (v29.1, R115) low strings, calm and grave (-22.2 LUFS, where the Thai folk was)
       sfxFade(T.shelter + 9.5, T.shelter + 11.0, 'w4endD0');
       sfx(T.dusk + 0.6, 'q1D5', 1);                          // "I didn't need to understand it to know it was time to go."  (→ ~58.1)
       sfxFade(T.coda - 1.2, T.coda + 0.2, 'w4endD');

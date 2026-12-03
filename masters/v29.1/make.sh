@@ -104,3 +104,31 @@ mbed w4yardmus w4yardmus2_d 60
 # 66.0 (e4c1.js; the score and the radio go down on the lane). `w4arrive`, a row of its own in main.js's STING_SAMPLE.
 (cd music && ffmpeg -v error -y -ss 59.0 -t 10.0 -i raw/w4yardmus2_d.mp3 -af "afade=t=in:st=0:d=1.5,afade=t=out:st=9.4:d=0.6" -ar 48000 -ac 2 w_arrive.wav)
 enc w4arrive music/w_arrive.wav -3.0 -3.0 128k 2; rm -f music/w_arrive.wav
+# THE ENDINGS' OWN MUSIC AT THE SAMNAK, MADE DARK (R115, 3 Dec 2026: "Do all of it", of "The endings' music at the samnak
+# (A, B, D) still has the Thai khaen and lute. Make it darker too?"): the six cues of endings A, B and D (v24.0's w4endA,
+# w4endB, w4endD; v24.34's lead-ins w4endA0, w4endB0, w4endD0; their raw takes kept in masters/v24.0 and v24.34) made again
+# with no khaen and no phin, each keeping its ending's own feeling, length and arc (A: a false calm, nothing decided; B:
+# being watched and seen; D: a calm, grave goodbye). ElevenLabs flow JEeAQGnMZcWq2yVnuPRe, eleven_music_v2_5, instrumental,
+# four takes each (music/raw/w4end*x_a..d.mp3; ending D's solo cello again as a solo viola, w4endDv_a..d, all four cello
+# takes losing 9 to 15 dB on a phone): 16,140 credits in all. Measured by ../v24.34/music/meas.py (music/meas-endings.txt;
+# the old picks in music/meas-endings-old.txt). THE SCREEN (left out of his reels): over 40 % under 120 Hz (A0 b, A b, B0 d,
+# D0 a and c, every cello D), the voices' 1-4 kHz band over 15 % (A0 a 23.3, A c 19.6, D viola b 24.3 and d 24.2), hits
+# (B0 b: onsets 42.7 %, loud from its first sample), a silent first half (D viola c). PICKS (in the game until his ear;
+# previews/e4-ending*.mp3, every passing take loudness-matched at -23 LUFS, the pick first):
+#   w4endA0 c  57 s, 2.3 dB lost on a phone, 1-4 kHz 5.0 %, soft for 2.5 s, swelling through the middle, thin from 50 s
+#   w4endA  a  30 s, 2.3 dB lost, 4.8 %; present from 2.5 s (the ending plays its first 13 s)
+#   w4endB0 c  18 s, 3.9 dB lost, 1.8 %, steady and settling (a, 33.7 % in 500 Hz-3 kHz, sits more in the voices)
+#   w4endB  a  72 s, 3.2 dB lost, 0.4 %, onsets 16.7 % (the fewest), rising out of near silence over 12 s, holding, thin from 65 s
+#   w4endD0 d  42 s, 3.6 dB lost, 0.4 %, the steadiest (1 s spread 9.5), its swell at 20-32 s as they go out to the shelter
+#   w4endD  viola a  25 s, 2.3 dB lost, 7.5 %, present from the first second
+# Generation ids: A0 c cjjMCdK14plIc9oCFTVy; A a ULNOWdGOWW6Y3MiBLKuA; B0 c Fuq1AL8SxCZb4zFt4hGX; B a eIb4p4eNjzcyp9zpIAho;
+# D0 d Op8mI0ZZ2TAgaIrQ0pIZ; D viola a FpxeE41CuCoypjglFn90. Each encoded as v24.34's music (peak -3), and its volume in
+# e4c1.js set so it plays at the loudness the cue it replaces played (as built x volume): A0 -20.4 LUFS x 0.78 = -22.6;
+# A -16.6 x 0.58 = -21.4; B0 -13.7 x 0.42 = -21.3; B -19.4 x 0.88 = -20.5; D0 -16.1 x 0.50 = -22.2; D -15.0 x 0.62 = -19.1.
+mus() { n=$1; s=$2; af=${3:-anull}; ffmpeg -v error -y -i "$s" -af "$af" -ar 48000 m_$n.wav; enc $n m_$n.wav -3.0 -3.0 128k 2; rm -f m_$n.wav; }
+mus w4endA0 music/raw/w4endA0x_c.mp3
+mus w4endA  music/raw/w4endAx_a.mp3
+mus w4endB0 music/raw/w4endB0x_c.mp3
+mus w4endB  music/raw/w4endBx_a.mp3
+mus w4endD0 music/raw/w4endD0x_d.mp3
+mus w4endD  music/raw/w4endDv_a.mp3

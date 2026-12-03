@@ -1,0 +1,56 @@
+w4endA0x_a.mp3        57.0s pk -20.0 rms -37.0  sub  0.8% 120-500 59.4% 500-3k 37.1% >3k  2.7%  cen  833  phone-lost  1.6dB  1-4k 23.3%  onset5 13.9%  1s-spread 10.0 drops 6  on 0.80 end 53.40 head -180.0 tail  -88.8
+   arc(2.5s, dB vs median -39.0): -13 -6 -3 +1 +5 +7 +4 +3 +2 -1 -0 +6 +2 +2 +5 +5 -1 +1 -2 -4 -8 -21 -34
+w4endA0x_b.mp3        57.0s pk -14.5 rms -30.2  sub 55.4% 120-500 34.5% 500-3k  9.4% >3k  0.8%  cen  258  phone-lost  8.8dB  1-4k  4.0%  onset5 13.8%  1s-spread 12.4 drops 8  on 1.30 end 53.10 head -180.0 tail  -84.5
+   arc(2.5s, dB vs median -32.1): -18 -11 -7 -4 -2 +1 +2 +4 -1 +1 +2 -1 +2 +5 +6 +4 +5 +4 +8 +1 -12 -25 -39
+w4endA0x_c.mp3        57.0s pk -17.7 rms -35.6  sub  0.0% 120-500 62.4% 500-3k 37.2% >3k  0.3%  cen  539  phone-lost  2.3dB  1-4k  5.0%  onset5 16.4%  1s-spread 12.9 drops 6  on 1.00 end 53.45 head -180.0 tail -100.7
+   arc(2.5s, dB vs median -37.8): -6 -2 -1 -3 +3 +3 +1 +0 -1 +6 +6 +4 +5 +4 +7 +6 -1 -0 -1 -2 -9 -20 -53
+w4endA0x_d.mp3        57.0s pk -13.1 rms -30.5  sub  0.4% 120-500 81.3% 500-3k 18.2% >3k  0.1%  cen  354  phone-lost  5.0dB  1-4k  6.2%  onset5 15.9%  1s-spread 22.2 drops 13  on 2.95 end 52.25 head -180.0 tail  -77.7
+   arc(2.5s, dB vs median -32.8): -32 -16 -7 -3 +1 +3 -0 -0 +4 -0 +4 +3 +4 +10 +6 +7 +3 -1 -8 -12 -14 -27 -37
+w4endAx_a.mp3         30.0s pk -22.8 rms -40.1  sub  0.1% 120-500 79.6% 500-3k 20.0% >3k  0.3%  cen  458  phone-lost  2.3dB  1-4k  4.8%  onset5 13.3%  1s-spread 10.6 drops 5  on 0.90 end 28.40 head -180.0 tail  -90.5
+   arc(2.5s, dB vs median -42.0): -15 -2 +1 +3 +1 +6 +1 +1 +7 -1 -5 -22
+w4endAx_b.mp3         30.0s pk  -4.4 rms -18.4  sub 78.8% 120-500 10.2% 500-3k 11.0% >3k  0.0%  cen  158  phone-lost  9.7dB  1-4k  0.6%  onset5 12.7%  1s-spread  8.6 drops 3  on 0.15 end 28.80 head  -65.4 tail  -82.3
+   arc(2.5s, dB vs median -20.2): +0 +2 +1 +5 -5 +5 +5 +0 +5 -1 -8 -23
+w4endAx_c.mp3         30.0s pk -18.3 rms -34.7  sub  0.6% 120-500 71.0% 500-3k 24.2% >3k  4.1%  cen  570  phone-lost  4.9dB  1-4k 19.6%  onset5 15.6%  1s-spread  9.8 drops 3  on 1.30 end 29.20 head -180.0 tail  -82.7
+   arc(2.5s, dB vs median -38.9): -16 -7 +3 +12 +8 -0 +2 +4 +4 -1 -4 -12
+w4endAx_d.mp3         30.0s pk -18.4 rms -34.1  sub 10.6% 120-500 80.5% 500-3k  9.0% >3k  0.0%  cen  233  phone-lost  7.4dB  1-4k  1.9%  onset5 15.4%  1s-spread 27.6 drops 4  on 1.90 end 28.40 head -180.0 tail  -89.1
+   arc(2.5s, dB vs median -38.5): -18 -1 +8 +5 -5 +8 +6 -4 +6 +9 -2 -18
+w4endB0x_a.mp3        18.0s pk -20.5 rms -35.5  sub  1.0% 120-500 65.2% 500-3k 33.7% >3k  0.1%  cen  447  phone-lost  2.4dB  1-4k  4.2%  onset5 11.1%  1s-spread  9.1 drops 3  on 0.20 end 16.85 head -180.0 tail  -82.8
+   arc(2.5s, dB vs median -36.1): -4 +3 +2 +2 +3 -1 -16
+w4endB0x_b.mp3        18.0s pk  -5.8 rms -27.5  sub 19.1% 120-500 80.1% 500-3k  0.8% >3k  0.0%  cen  203  phone-lost  7.3dB  1-4k  0.0%  onset5 42.7%  1s-spread  9.3 drops 1  on 0.00 end 16.05 head  -22.8 tail  -82.1
+   arc(2.5s, dB vs median -39.1): +18 +1 -3 +15 +6 -1 -6
+w4endB0x_c.mp3        18.0s pk -24.7 rms -38.6  sub  0.9% 120-500 84.1% 500-3k 15.0% >3k  0.0%  cen  323  phone-lost  3.9dB  1-4k  1.8%  onset5 11.4%  1s-spread  8.3 drops 2  on 0.30 end 17.35 head -180.0 tail  -85.6
+   arc(2.5s, dB vs median -38.5): -10 +0 +1 +2 +3 +0 -11
+w4endB0x_d.mp3        18.0s pk -16.4 rms -29.7  sub 90.7% 120-500  8.8% 500-3k  0.5% >3k  0.0%  cen  114  phone-lost 15.8dB  1-4k  0.1%  onset5 14.4%  1s-spread 12.4 drops 3  on 0.55 end 16.40 head -180.0 tail  -83.9
+   arc(2.5s, dB vs median -35.8): -6 +4 +11 +10 +6 -4 -15
+w4endBx_a.mp3         72.0s pk -11.8 rms -28.5  sub  0.0% 120-500 92.2% 500-3k  7.7% >3k  0.0%  cen  333  phone-lost  3.2dB  1-4k  0.4%  onset5 16.7%  1s-spread 15.6 drops 11  on 2.15 end 67.90 head -180.0 tail  -96.2
+   arc(2.5s, dB vs median -29.2): -27 -17 -8 -5 -0 +4 +1 +1 +3 +7 -0 +3 +2 +1 +3 +2 -0 +2 +0 -1 -2 -1 +3 +3 +1 -0 -13 -27 -53
+w4endBx_b.mp3         72.0s pk -10.8 rms -27.4  sub 10.9% 120-500 87.1% 500-3k  2.0% >3k  0.0%  cen  242  phone-lost  6.3dB  1-4k  0.1%  onset5 27.4%  1s-spread 19.5 drops 9  on 2.30 end 69.95 head -180.0 tail  -83.3
+   arc(2.5s, dB vs median -27.8): -29 -15 -6 -1 +1 +0 +2 +4 +0 +1 +1 +1 +4 +4 +0 +1 +1 +1 +4 +1 +2 +0 +1 -1 -1 -2 -7 -13 -35
+w4endBx_c.mp3         72.0s pk  -1.6 rms -20.6  sub 41.2% 120-500 45.3% 500-3k 13.5% >3k  0.0%  cen  260  phone-lost  5.8dB  1-4k  0.2%  onset5 35.3%  1s-spread 14.7 drops 14  on 2.35 end 65.05 head -180.0 tail  -93.3
+   arc(2.5s, dB vs median -23.5): -24 -14 -12 -0 -3 -6 +1 -1 +4 -1 +5 +1 +8 +4 +7 +3 +7 +7 +7 +5 +5 +6 +3 +1 -3 -10 -22 -32 -55
+w4endBx_d.mp3         72.0s pk  -3.6 rms -24.4  sub  0.6% 120-500 93.6% 500-3k  5.7% >3k  0.0%  cen  393  phone-lost  1.9dB  1-4k  0.4%  onset5 29.5%  1s-spread 12.3 drops 15  on 2.30 end 67.85 head -180.0 tail  -90.3
+   arc(2.5s, dB vs median -27.7): -23 -14 -15 +1 -8 -1 +6 +4 +3 -2 +6 +6 +7 +7 -0 +8 +7 +7 +4 -2 +6 +1 +1 +5 -2 +2 -12 -22 -40
+w4endD0x_a.mp3        42.0s pk -11.8 rms -24.2  sub 89.9% 120-500  9.2% 500-3k  0.8% >3k  0.0%  cen  124  phone-lost 13.2dB  1-4k  0.1%  onset5 15.5%  1s-spread 14.7 drops 8  on 0.90 end 38.40 head -180.0 tail  -92.3
+   arc(2.5s, dB vs median -25.6): -10 +2 +5 +4 +4 -1 +2 +0 +3 +3 +3 +2 -0 -2 -18 -28 -42
+w4endD0x_b.mp3        42.0s pk -12.7 rms -31.1  sub 23.0% 120-500 68.6% 500-3k  8.4% >3k  0.0%  cen  324  phone-lost  3.7dB  1-4k  1.4%  onset5 19.1%  1s-spread  9.8 drops 6  on 1.55 end 40.05 head -180.0 tail  -85.0
+   arc(2.5s, dB vs median -33.5): -21 -8 -6 +1 +7 +2 -0 +1 +6 +10 +4 +1 +0 -0 -5 -10 -26
+w4endD0x_c.mp3        42.0s pk -11.5 rms -27.0  sub 74.7% 120-500 23.3% 500-3k  2.0% >3k  0.0%  cen  162  phone-lost 10.1dB  1-4k  0.5%  onset5 13.0%  1s-spread 13.8 drops 8  on 1.30 end 38.55 head -180.0 tail  -91.4
+   arc(2.5s, dB vs median -30.3): -19 -7 -5 -1 +1 +2 +0 +4 +6 +9 +6 +10 +3 +1 -6 -21 -39
+w4endD0x_d.mp3        42.0s pk -14.2 rms -30.1  sub  0.6% 120-500 84.1% 500-3k 15.3% >3k  0.0%  cen  324  phone-lost  3.6dB  1-4k  0.4%  onset5 13.3%  1s-spread  9.5 drops 4  on 0.60 end 40.35 head -180.0 tail  -82.6
+   arc(2.5s, dB vs median -34.0): -5 +0 -4 +1 -0 -1 +2 -1 +9 +11 +8 +6 +4 -2 -6 -11 -25
+w4endDx_a.mp3         25.0s pk  -4.0 rms -18.5  sub 88.4% 120-500 10.8% 500-3k  0.8% >3k  0.0%  cen  118  phone-lost 15.2dB  1-4k  0.1%  onset5 15.5%  1s-spread 12.4 drops 4  on 0.45 end 23.05 head -180.0 tail  -85.8
+   arc(2.5s, dB vs median -19.4): -4 +0 +2 -6 +5 +5 +2 -0 -6 -28
+w4endDx_b.mp3         25.0s pk  -4.5 rms -19.5  sub 70.4% 120-500 28.2% 500-3k  1.4% >3k  0.0%  cen  138  phone-lost 12.7dB  1-4k  0.1%  onset5 20.2%  1s-spread 13.0 drops 5  on 0.65 end 22.85 head -180.0 tail  -86.1
+   arc(2.5s, dB vs median -20.1): -2 +3 -2 +1 -1 +3 +5 +1 -4 -28
+w4endDx_c.mp3         25.0s pk   2.2 rms -13.2  sub 36.3% 120-500 59.0% 500-3k  4.7% >3k  0.0%  cen  205  phone-lost  9.0dB  1-4k  1.2%  onset5 15.8%  1s-spread 10.2 drops 2  on 0.50 end 22.90 head -180.0 tail  -81.0
+   arc(2.5s, dB vs median -14.5): +2 +3 +2 +2 +4 +2 -1 +1 -2 -24
+w4endDx_d.mp3         25.0s pk  -8.4 rms -24.1  sub 46.1% 120-500 46.1% 500-3k  7.9% >3k  0.0%  cen  210  phone-lost  8.7dB  1-4k  1.0%  onset5 20.4%  1s-spread 16.5 drops 6  on 0.95 end 21.55 head -180.0 tail  -86.3
+   arc(2.5s, dB vs median -32.6): +5 +14 +7 -9 +10 +14 +0 -1 -10 -31
+w4endDv_a.mp3         25.0s pk -13.6 rms -29.7  sub  0.0% 120-500 78.7% 500-3k 20.5% >3k  0.7%  cen  488  phone-lost  2.3dB  1-4k  7.5%  onset5 10.6%  1s-spread 11.2 drops 4  on 0.70 end 23.10 head -180.0 tail  -85.9
+   arc(2.5s, dB vs median -31.6): -7 +0 +5 +1 +5 +7 +2 -2 -6 -24
+w4endDv_b.mp3         25.0s pk  -4.5 rms -24.6  sub  0.0% 120-500 53.9% 500-3k 45.0% >3k  1.1%  cen  883  phone-lost  0.8dB  1-4k 24.3%  onset5 14.8%  1s-spread 13.9 drops 5  on 0.65 end 21.70 head -180.0 tail  -88.2
+   arc(2.5s, dB vs median -29.1): -5 +9 +1 -3 +11 +6 +3 +1 -7 -31
+w4endDv_c.mp3         25.0s pk -20.9 rms -37.5  sub  0.0% 120-500 66.3% 500-3k 33.3% >3k  0.4%  cen  483  phone-lost  2.0dB  1-4k  2.5%  onset5 21.8%  1s-spread 62.4 drops 12  on 12.60 end 24.00 head -180.0 tail  -77.7
+   arc(2.5s, dB vs median -66.7): -81 -78 -113 -78 -32 +32 +32 +34 +33 +19
+w4endDv_d.mp3         25.0s pk -17.0 rms -33.0  sub  0.0% 120-500 57.4% 500-3k 41.2% >3k  1.4%  cen  740  phone-lost  1.5dB  1-4k 24.2%  onset5 13.6%  1s-spread  8.6 drops 2  on 0.20 end 23.85 head -138.0 tail  -85.5
+   arc(2.5s, dB vs median -35.3): -2 +6 +3 +4 +6 -2 +2 -0 -7 -16

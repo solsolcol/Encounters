@@ -111,7 +111,13 @@
        next to or behind lersi chin"; the man on the stool is Pong) PONG ON THE FLOOR at the master's left, cross-legged on
        the tiles beside the mat, a little forward of the stool he sat on (which stays where it stood): clear of the master's
        knee and of the stool behind him, by his skin (docs/V29.1-OLDER-BATCH.md §3) */
-    const PFLOOR = { x: 1.0, z: -0.3 };
+    /* (v29.1, R115: Chad, "Do all of it", of "On a wide desktop screen only, Pong's blurred hand shows at the edge of a few
+       close-ups of Lersi Chin. Should I move him a hand's width further away?") 20 cm further from the master, x 1.0 to 1.2:
+       at 12 cm the examination's close shots on a wide desktop showed none of him but the clearing's wider ones still did
+       (tools/probes/pongscan.mjs: 12 % of his drawn skin at their edge); at 20 cm a faint blur in one high shot's corner
+       and nothing in the examination. Clear of everything (tools/probes/pongnear.mjs): seated, the stool's seat 10.6 cm
+       away; standing, nothing within 6 cm */
+    const PFLOOR = { x: 1.2, z: -0.3 };
     /* (v29.1) where he STANDS once up, under the clearing's white: 12 cm toward the room from where he sat. On the spot
        itself his right hand hung 2 cm over the rim of the stool behind him (measured, tools/probes/pongstool.mjs: the
        hand's lowest point at 0.712 m over a seat whose top is 0.71, 3.4 cm from its nearest vertex), and from where the
