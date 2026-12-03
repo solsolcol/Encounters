@@ -405,6 +405,26 @@ Each found by measurement on the live build (docs/V29.1-OLDER-BATCH.md, C7) and 
    e2c4 4, e3c1 4, e3c2 1, e3c3 2, the haunting 2): many may end on a breath or a shout by design. Old chapters: never
    started unasked.
 
+### C16 · R120 to R124's checks: one thing put to him, three listed (3 Dec 2026)
+
+Found by code and by measure (docs/V29.1-OLDER-BATCH.md §7); everything else they found was fixed in the batch.
+1. PUT TO HIM (it changes how every later chapter is lit on his phone: CLAUDE.md v19.2): episode 1 chapter 1's fire light
+   is added to the scene and never freed (src/chapters/ch1.js: `scene.add(fireLight)` with no `owned.push`), and the page
+   always builds chapter 1 first, so every Continue carries an orange light (11.8, reaching 16 m, at -1.2, 0.95, -7.5)
+   into the saved chapter, and a replay of chapter 1 adds another (tools/probes/leakdiag.mjs MODE=lights). Measured the
+   same frame with and without it (tools/probes/lightleak.mjs): Ton's shop in episode 4 chapter 2 warmer at the top (a
+   tenth of the picture changed); episode 5 chapter 1 and episode 3 chapter 5 untouched (too far off). It is also one more
+   light in every lit pixel's sum on his phone. The fix: one line in chapter 1 (the light freed with the chapter).
+2. LISTED, NOT TOUCHED: episode 4 chapter 5's film code (masters/v28.0/parts/c_yfilm.js f1Solve / its hold) has the gap
+   episode 5 chapter 1's had: a shot's hold widens only where a wall stops the eye's pull, so a pull that runs out at its
+   limit holds nothing more, and a held point may stand under the film's bars (0.88 of the half-height where 0.78 is
+   seen). Whether any of its shots shows it is unmeasured (tools/probes/edgecut.py reads a films probe's rows).
+3. LISTED, NOT TOUCHED: episode 4 chapter 2's shutter spot (PONG_DOOR, 0.9, 2.5: the endings' and the warning walk's end):
+   Pong's shoulder within a centimetre or two of the flower stand's hanging ribbon (tools/probes/pongsweep.mjs, 2 cm
+   cells), as since v25.0.
+4. LISTED (episode 5 chapter 1, small): hairline dotted seams along a few wall and door edges on a desktop
+   (tools/probes/cracks.mjs measures them by colour).
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).

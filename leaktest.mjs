@@ -150,7 +150,13 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
      is read — the film's boy is fifteen geometries that arrive by promise,
      and two agreeing frames can both precede him. The engine's ready() is
      the chapter's ready() (hdb + boy for chapter 1); wait on it, bounded. */
-  const landed = async () => { for (let i = 0; i < 300; i++) { const r = e.ready && e.ready(); if (!r || r.hdb) break; await drawn(); } await drawn(); };
+  /* v29.1 (R124: tools/probes/leakdiag.mjs): and the chapter's DOWNLOADS must have landed (the engine's own tracker,
+     e.loads, as the chapters' loop above already waits). Run after all twenty-one chapters were built, the boot chapter's
+     models arrived during the measured cycles: the first count read 23, the last 46, a "slope" of 2.88 on a world that,
+     measured once everything had landed, stays at 46 through every rebuild. Bounded at three minutes, polled */
+  const landed = async () => { for (let i = 0; i < 300; i++) { const r = e.ready && e.ready(); if (!r || r.hdb) break; await drawn(); }
+    for (const t0 = performance.now(); e.loads && e.loads().pending > 0 && performance.now() - t0 < 180000; ) await new Promise(r => setTimeout(r, 250));
+    await drawn(); };
   await landed();
   let first = count();
   for (let tries = 0; tries < 10; tries++) {
