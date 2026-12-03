@@ -71,6 +71,11 @@
     /* A KEY'S OWN AIM AND HOLD FOR A PHONE (`atP`, `holdP`; 27 Nov, photographed: on a phone, a third of a desk's width, the
        keepsake's first shot could hold his teacher's face or his open hand, never both, and held neither): a key that names
        them is aimed and held by them on a narrow screen, and by `at` and `hold` on a wide one */
+    /* the aim point `a` seen from `e`, raised so the look tilts up by `deg` more (its distance kept) */
+    function f1Tilt(e, a, deg) {
+      const D = Math.hypot(a[0] - e[0], a[2] - e[2]), p0 = Math.atan2(a[1] - e[1], Math.max(1e-3, D));
+      return [a[0], e[1] + D * Math.tan(p0 + deg * Math.PI / 180), a[2]];
+    }
     const f1Shape = (K, nar) => (K && nar && (K.atP || K.holdP) ? Object.assign({}, K, { at: K.atP || K.at, hold: K.holdP || K.hold }) : K);
     function f1Solve(K0, nar) {
       const K = f1Shape(K0, nar), f0 = nar ? K.fp : K.fd, out = { x: 0, y: 0, z: 0, f: f0 };
@@ -99,7 +104,9 @@
            teacher's face still half out); such a key keeps the lens it asked for and says so once) */
         const fn = 2 * Math.atan(f1NeedTh(K)) * 180 / Math.PI;
         if (fn <= (K.fmax || 76) + 1e-6) { if (fn > out.f) out.f = fn; }
-        else if (!f1Short.has(K)) { f1Short.add(K); console.warn('e5c1 film: the hold of shot "' + K.name + '" at ' + K.t.toFixed(1) + ' s needs ' + fn.toFixed(1) + ' degrees, past its fmax ' + (K.fmax || 76) + ': the lens left as asked'); }
+        /* (said once for each key as written: on a phone f1Shape hands a fresh copy each frame, and a note keyed on the copy
+           was printed every frame of the shot, holdband on build 5) */
+        else if (!f1Short.has(K0)) { f1Short.add(K0); console.warn('e5c1 film: the hold of shot "' + K.name + '" at ' + K.t.toFixed(1) + ' s needs ' + fn.toFixed(1) + ' degrees, past its fmax ' + (K.fmax || 76) + ': the lens left as asked'); }
       }
       yaw.position.copy(_f1Sv.p); yaw.rotation.y = _f1Sv.ry; pitch.rotation.x = _f1Sv.rx; camera.rotation.z = _f1Sv.rz; f1Lens(_f1Sv.f);
       camera.updateMatrixWorld(true);
@@ -1395,11 +1402,13 @@
            (a phone 1.0 s). Each head where he stands on the stair (f1Head: his place, never his living head), a lean back of
            0.3 m at most and the lens widened for the rest */
         /* (and a desk aims 0.45 m higher up the stair: from the old aim no lens within fmax held Marcus a flight above and Grandmaster
-           Pho below together, and Marcus's head went out of the top for 0.7 s; a phone keeps its own aim, atP, its picture
-           unchanged by the hold: the top of Marcus's crown under the top bar at 30.5 to 31.2 s, open in the tracker) */
-        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, cut: true,
+           Pho below together, and Marcus's head went out of the top for 0.7 s. A phone's look is tilted up 5 degrees (f1Tilt):
+           from its old aim the hold needed 74.7 to 75.2 degrees, past its 74, so it held nothing and the top of Marcus's crown
+           stood under the top bar at 30.5 to 31.2 s (holdband: his skin to 0.88 of the half-height); tilted, his crown is
+           inside the bar and Grandmaster Pho's head, low in the picture, still well clear of the bottom one) */
+        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => f1Tilt(highEye(F1.t), highAt(F1.t), 5), fp: 64, fd: 56, cut: true,
           hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
-        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin',
+        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => f1Tilt(highEye(F1.t), highAt(F1.t), 5), fp: 64, fd: 56, ease: 'lin',
           hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
         /* THE LANDING: at the top of the stair, level with her; her door, Marcus's knock; Grace, her head, both hands and the
            door's edge held */

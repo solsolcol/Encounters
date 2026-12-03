@@ -111,7 +111,25 @@ for (const k of ENDS) {
     const passCircle = async (t, shotAt) => { if (!circled && t >= circleT - 1e-3) { circled = true; await seekTo(circleT + 0.02); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       log(k, 'the circle:', await circle(p, k, shotAt)); } };
     const shoot = async (name) => { await p.evaluate(() => new Promise(r => { let n = 0; const f = () => (++n >= 3 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); })); await sleep(SETTLE);
-      const f = `${OUT}/end${k}-${VIEW}-${name}.png`; await p.screenshot({ path: f, timeout: 240000 }); log(k, 'picture', f); };
+      const f = `${OUT}/end${k}-${VIEW}-${name}.png`; await p.screenshot({ path: f, timeout: 240000 }); log(k, 'picture', f);
+      /* (v29.1, R124: DUMP=1 lists every glowing thing of the vision drawn in that picture (a mesh with the spirit material):
+         its name, its geometry's kind and size, its draw range, where it lies and how far from the lens, its see-through
+         and alpha, so a line on the screen is named by measure) */
+      if (process.env.DUMP === '1') log(k, 'dump', JSON.stringify(await p.evaluate(() => {
+        const E = window.__enc, cam = E.camera, V = cam.position.constructor, ce = new V(), v = new V(); cam.getWorldPosition(ce);
+        const out = [];
+        E.scene.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || !m.uniforms || !m.uniforms.uXray) return;
+          for (let q = o; q; q = q.parent) if (!q.visible) return;
+          const g = o.geometry, pos = g && g.attributes.position; if (!pos || !pos.count) { out.push({ name: o.name, type: g && g.type, n: 0 }); return; }
+          o.updateWorldMatrix(true, false); const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; let dmin = 1e9, dmax = 0;
+          const st = Math.max(1, (pos.count / 400) | 0);
+          for (let i = 0; i < pos.count; i += st) { if (o.isSkinnedMesh) o.getVertexPosition(i, v); else v.fromBufferAttribute(pos, i); v.applyMatrix4(o.matrixWorld);
+            mn[0] = Math.min(mn[0], v.x); mn[1] = Math.min(mn[1], v.y); mn[2] = Math.min(mn[2], v.z); mx[0] = Math.max(mx[0], v.x); mx[1] = Math.max(mx[1], v.y); mx[2] = Math.max(mx[2], v.z);
+            const d = v.distanceTo(ce); dmin = Math.min(dmin, d); dmax = Math.max(dmax, d); }
+          out.push({ name: o.name || (o.parent && o.parent.name) || '?', type: g.type, n: pos.count, dr: [g.drawRange.start, g.drawRange.count], mn: mn.map(x => +x.toFixed(3)), mx: mx.map(x => +x.toFixed(3)),
+            d: [+dmin.toFixed(2), +dmax.toFixed(2)], xray: m.uniforms.uXray.value, a: +(+m.uniforms.uAlpha.value).toFixed(2), sc: o.scale.toArray().map(x => +x.toFixed(4)) }); });
+        return { eye: ce.toArray().map(x => +x.toFixed(2)), fov: cam.fov, list: out }; })));
+    };
     if (MODE === 'seek') {
       const res = { view: VIEW, mode: MODE, job: 'end:' + k, dur, labels, step: STEP, rows: [], rowsD: BOTH ? [] : undefined, clips: [], errs, marks: M };
       res.solids = await p.evaluate(() => (window.__enc.stage.blockers || []).map(b => b.isEmpty() ? null : [b.min.x, b.max.x, b.min.z, b.max.z]));

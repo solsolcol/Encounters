@@ -401,8 +401,14 @@
       { minX: ROOM.x0, maxX: ROOM.x1, minZ: ROOM.z0, maxZ: ROOM.z1 },
       { minX: FLAT.x0, maxX: FLAT.x1, minZ: FLAT.z0, maxZ: FLAT.z1 } ] };
     /* EACH LATER GROUND, walked by the walk test (v26.18): his flat at three o'clock, put in place as a Continue lands */
+    /* (v29.1, R124: walktest on build 5 failed both of its checks here, "where it puts him (307.46, 0.8) is on open floor" and
+       "can WALK to hotspot phone": since the night began in his bed (getting up a press, R103's groan before it) the ground
+       put him IN the bed and the walk flooded from inside its blocker. Getting up is a press that stands him beside the bed
+       (getUp: STATION.night.at), as a door pressed carries him into a room (an arrival); so the ground walked is the night
+       after it, as a Continue saved after getting up lands: 'night:u', applied with its mark as a save is (setPhase takes
+       a bare phase)) */
     const GROUNDS = [
-      { what: 'his flat at three in the morning', enter: () => { if (S && S.setPhase) S.setPhase('night'); }, ready: () => worldAt === 'night' && worldReady() }
+      { what: 'his flat at three in the morning', enter: () => { if (S && S.applyPhase) S.applyPhase('night:u'); }, ready: () => worldAt === 'night' && worldReady() }
     ];
     /* EACH THING TO PRESS IS TRIED BY THE WALK TEST IN THE GROUND IT BELONGS TO (v26.18 `ground`): the night's in his flat */
     const GROUND_OF = { getup: GROUNDS[0].what, phone: GROUNDS[0].what };

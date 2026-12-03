@@ -7233,8 +7233,14 @@
       { minX: ROOM.x0, maxX: ROOM.x1, minZ: ROOM.z0, maxZ: ROOM.z1 },
       { minX: FLAT.x0, maxX: FLAT.x1, minZ: FLAT.z0, maxZ: FLAT.z1 } ] };
     /* EACH LATER GROUND, walked by the walk test (v26.18): his flat at three o'clock, put in place as a Continue lands */
+    /* (v29.1, R124: walktest on build 5 failed both of its checks here, "where it puts him (307.46, 0.8) is on open floor" and
+       "can WALK to hotspot phone": since the night began in his bed (getting up a press, R103's groan before it) the ground
+       put him IN the bed and the walk flooded from inside its blocker. Getting up is a press that stands him beside the bed
+       (getUp: STATION.night.at), as a door pressed carries him into a room (an arrival); so the ground walked is the night
+       after it, as a Continue saved after getting up lands: 'night:u', applied with its mark as a save is (setPhase takes
+       a bare phase)) */
     const GROUNDS = [
-      { what: 'his flat at three in the morning', enter: () => { if (S && S.setPhase) S.setPhase('night'); }, ready: () => worldAt === 'night' && worldReady() }
+      { what: 'his flat at three in the morning', enter: () => { if (S && S.applyPhase) S.applyPhase('night:u'); }, ready: () => worldAt === 'night' && worldReady() }
     ];
     /* EACH THING TO PRESS IS TRIED BY THE WALK TEST IN THE GROUND IT BELONGS TO (v26.18 `ground`): the night's in his flat */
     const GROUND_OF = { getup: GROUNDS[0].what, phone: GROUNDS[0].what };
@@ -9402,6 +9408,11 @@
     /* A KEY'S OWN AIM AND HOLD FOR A PHONE (`atP`, `holdP`; 27 Nov, photographed: on a phone, a third of a desk's width, the
        keepsake's first shot could hold his teacher's face or his open hand, never both, and held neither): a key that names
        them is aimed and held by them on a narrow screen, and by `at` and `hold` on a wide one */
+    /* the aim point `a` seen from `e`, raised so the look tilts up by `deg` more (its distance kept) */
+    function f1Tilt(e, a, deg) {
+      const D = Math.hypot(a[0] - e[0], a[2] - e[2]), p0 = Math.atan2(a[1] - e[1], Math.max(1e-3, D));
+      return [a[0], e[1] + D * Math.tan(p0 + deg * Math.PI / 180), a[2]];
+    }
     const f1Shape = (K, nar) => (K && nar && (K.atP || K.holdP) ? Object.assign({}, K, { at: K.atP || K.at, hold: K.holdP || K.hold }) : K);
     function f1Solve(K0, nar) {
       const K = f1Shape(K0, nar), f0 = nar ? K.fp : K.fd, out = { x: 0, y: 0, z: 0, f: f0 };
@@ -9430,7 +9441,9 @@
            teacher's face still half out); such a key keeps the lens it asked for and says so once) */
         const fn = 2 * Math.atan(f1NeedTh(K)) * 180 / Math.PI;
         if (fn <= (K.fmax || 76) + 1e-6) { if (fn > out.f) out.f = fn; }
-        else if (!f1Short.has(K)) { f1Short.add(K); console.warn('e5c1 film: the hold of shot "' + K.name + '" at ' + K.t.toFixed(1) + ' s needs ' + fn.toFixed(1) + ' degrees, past its fmax ' + (K.fmax || 76) + ': the lens left as asked'); }
+        /* (said once for each key as written: on a phone f1Shape hands a fresh copy each frame, and a note keyed on the copy
+           was printed every frame of the shot, holdband on build 5) */
+        else if (!f1Short.has(K0)) { f1Short.add(K0); console.warn('e5c1 film: the hold of shot "' + K.name + '" at ' + K.t.toFixed(1) + ' s needs ' + fn.toFixed(1) + ' degrees, past its fmax ' + (K.fmax || 76) + ': the lens left as asked'); }
       }
       yaw.position.copy(_f1Sv.p); yaw.rotation.y = _f1Sv.ry; pitch.rotation.x = _f1Sv.rx; camera.rotation.z = _f1Sv.rz; f1Lens(_f1Sv.f);
       camera.updateMatrixWorld(true);
@@ -10726,11 +10739,13 @@
            (a phone 1.0 s). Each head where he stands on the stair (f1Head: his place, never his living head), a lean back of
            0.3 m at most and the lens widened for the rest */
         /* (and a desk aims 0.45 m higher up the stair: from the old aim no lens within fmax held Marcus a flight above and Grandmaster
-           Pho below together, and Marcus's head went out of the top for 0.7 s; a phone keeps its own aim, atP, its picture
-           unchanged by the hold: the top of Marcus's crown under the top bar at 30.5 to 31.2 s, open in the tracker) */
-        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, cut: true,
+           Pho below together, and Marcus's head went out of the top for 0.7 s. A phone's look is tilted up 5 degrees (f1Tilt):
+           from its old aim the hold needed 74.7 to 75.2 degrees, past its 74, so it held nothing and the top of Marcus's crown
+           stood under the top bar at 30.5 to 31.2 s (holdband: his skin to 0.88 of the half-height); tilted, his crown is
+           inside the bar and Grandmaster Pho's head, low in the picture, still well clear of the bottom one) */
+        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => f1Tilt(highEye(F1.t), highAt(F1.t), 5), fp: 64, fd: 56, cut: true,
           hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
-        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => highAt(F1.t), fp: 64, fd: 56, ease: 'lin',
+        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => f1Tilt(highEye(F1.t), highAt(F1.t), 5), fp: 64, fd: 56, ease: 'lin',
           hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
         /* THE LANDING: at the top of the stair, level with her; her door, Marcus's knock; Grace, her head, both hands and the
            door's edge held */
@@ -11937,8 +11952,14 @@
     function f2Lens(fov) { if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); } }
     /* (a key's eye or aim may be a function of nothing, read each frame: a look that follows a person who walks, read from
        where the film stands him, never from his living head: v25.5) */
-    const f2Val = (K, nar) => { const e = typeof K.e === 'function' ? K.e() : K.e, a = typeof K.a === 'function' ? K.a() : K.a;
+    /* (v29.1, R124: a key may name a desk's own aim, `aD`, where a desk's wider picture must be aimed apart from a phone's) */
+    const f2Val = (K, nar) => { const e = typeof K.e === 'function' ? K.e() : K.e, A0 = !nar && K.aD ? K.aD : K.a, a = typeof A0 === 'function' ? A0() : A0;
       return [e[0], e[1], e[2], a[0], a[1], a[2], nar ? K.fp : K.fd, K.roll || 0]; };
+    /* the aim point `a` seen from `e`, raised so the look tilts up by `deg` more (its distance kept) */
+    function f2Tilt(e, a, deg) {
+      const D = Math.hypot(a[0] - e[0], a[2] - e[2]), p0 = Math.atan2(a[1] - e[1], Math.max(1e-3, D));
+      return [a[0], e[1] + D * Math.tan(p0 + deg * Math.PI / 180), a[2]];
+    }
     function f2Keys(K, t) {
       const nar = f2Narrow();
       if (!K.length) return null;
@@ -13004,7 +13025,11 @@
         if (burnT > -0.05 && t < Bm.calm + 2) F2BURN.push({ T, burnT, rate: burnK * (1 + 0.15 * T.i), Lhit, tTouch, head, alive: !!alive && burnT > 0 });
         if (T.i < F2RIP && burnT >= 0 && burnT < 1.6) { const az = Math.atan2(Math.cos(T.aim), Math.sin(T.aim));
           f2DomeMat.uniforms.uRip.value[T.i].set(az, burnT, 1, 0); f2DomeV.material.uniforms.uRip.value[T.i].set(az, burnT, 1, 0); }
-        if (shown) { f2TubeLay(T.g, (s, out) => f2WayAt(T.W, s, te, out), tail, head, F2T.r); if (T.sp) T.sp.set('uAlpha', 0.85); }
+        /* (v29.1, R124, from R117's desk pass at 83.1 s: in the insert of his front door's foot the threads' way out in the
+           corridor, behind the shut leaf, was drawn through it at 0.6, so they climbed the door's face before they came
+           under it; through the insert they are hidden by what stands before them, so they come in under the door; 0.6
+           everywhere else, as the play draws them) */
+        if (shown) { f2TubeLay(T.g, (s, out) => f2WayAt(T.W, s, te, out), tail, head, F2T.r); if (T.sp) { T.sp.set('uAlpha', 0.85); T.sp.set('uXray', t >= Bm.door0 && t < Bm.door1 + 0.001 ? 0 : 0.6); } }
         /* its sparks: where it burns, a few motes a tenth of a second, born at the burning head */
         if (burnT > -0.05 && head > 0.02) {
           for (let j = 0; j < 7 && sparkN < F2S.n; j++) {
@@ -13052,7 +13077,7 @@
         const W = T.Wn, L = W.L, start = L * 0.55, grow = Math.max(0, te - o.t0 - T.t0 * 0.4);
         const head = Math.min(L - 0.04 - 0.05 * Math.sin(te * 1.7 + T.i), start + grow * T.v);
         T.m.visible = head > 0.05;
-        if (T.m.visible) { f2TubeLay(T.g, (s2, out) => f2WayAt(W, s2, te, out), 0, head, F2T.r); if (T.sp) T.sp.set('uAlpha', 0.85); }
+        if (T.m.visible) { f2TubeLay(T.g, (s2, out) => f2WayAt(W, s2, te, out), 0, head, F2T.r); if (T.sp) { T.sp.set('uAlpha', 0.85); T.sp.set('uXray', 0.6); } }
       }
     }
     /* ENDING D'S THREADS: streaming in from the dark beyond the city's lights, all from one direction, across his balcony and
@@ -13794,8 +13819,13 @@
         { t: u(D.table), e: tE, a: across, fp: 50, fd: 42, n: 'dawn:table', cut: true },
         /* (R17, a TURN: a cut in to his face as he begins to talk, his talking hands under the picture: drawn at the table's
            width they gestured open over its edge) */
-        { t: uTalk, e: [tE[0], tE[1] - 0.03, tE[2] - 0.12], a: [across[0], 1.2, across[2]], fp: 34, fd: 28, n: 'dawn:talk', cut: true },
-        { t: u(D.tie) - 0.05, e: [tE[0], tE[1] - 0.06, tE[2] - 0.3], a: [across[0], 1.2, across[2]], fp: 32, fd: 26, n: 'dawn:talk2', stop: true },
+        /* (v29.1, R124, tools/probes/handsin.py over R117's rows: on a desk's wider picture his right hand still came up into
+           its foot at the left as he gestured (148.5 s in B, the same moment of his talk in every ending), and the top of his
+           head stood under the top bar through most of the talk (his skin to 0.84 to 0.96 of the half-height, the bar at
+           0.78). A desk's look is tilted up 4.3 degrees (everything 0.30 of the half-height lower: his eyes near a third down,
+           his crown inside, the gesturing hand under the bar); a phone's, which held both, as it was) */
+        { t: uTalk, e: [tE[0], tE[1] - 0.03, tE[2] - 0.12], a: [across[0], 1.2, across[2]], aD: f2Tilt([tE[0], tE[1] - 0.03, tE[2] - 0.12], [across[0], 1.2, across[2]], 4.3), fp: 34, fd: 28, n: 'dawn:talk', cut: true },
+        { t: u(D.tie) - 0.05, e: [tE[0], tE[1] - 0.06, tE[2] - 0.3], a: [across[0], 1.2, across[2]], aD: f2Tilt([tE[0], tE[1] - 0.06, tE[2] - 0.3], [across[0], 1.2, across[2]], 4.3), fp: 32, fd: 26, n: 'dawn:talk2', stop: true },
         /* TIE (R17, a CUT AWAY and a TURN): his teacher's face as he ties it, his eyes down to the wrist and his hands under the
            picture (his left hand has no finger bones and lay straight along the wrist); then, his hands drawn back, an insert
            from his eyes of the white thread knotted round his own wrist, his fingers under the letterbox (f2WristLow); then
@@ -14078,7 +14108,10 @@
         /* (the held hand placed for the insert before the left is laid as its mirror: F2TUNE.tieArm, metres in the hands' pass) */
         const T = F2TUNE.tieArm; if (A.armR && T) { A.armR.position.x += T[0]; A.armR.position.y += T[1]; A.armR.position.z += T[2]; }
         const Ia = F2DW.insArm; if (A.armR && Ia) { A.armR.position.x += Ia[0]; A.armR.position.y += Ia[1]; A.armR.position.z += Ia[2]; }
-        f2MirrorLeft(true); f2WristLow(-0.62); }
+        /* (v29.1, R124, from R117's desk pass at 141.4 s: with the knot at 0.62 of the half-height down, the back of his hand
+           filled the picture's foot to the bar, its fingers under it, and read as a stump; at 0.70 the knot still stands
+           clear over the bar, which begins at 0.78, and the hand goes out of the picture under it) */
+        f2MirrorLeft(true); f2WristLow(-0.70); }
       else { f2Hands(false); f2MirrorLeft(false); }
       /* (in D the red mark the band left stays on his wrist, the white thread tied over it) */
       f2WristShow(0, k === 'D' && show ? 1 : 0, show ? 2 : 0, 0);

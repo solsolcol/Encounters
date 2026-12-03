@@ -66,8 +66,14 @@
     function f2Lens(fov) { if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); } }
     /* (a key's eye or aim may be a function of nothing, read each frame: a look that follows a person who walks, read from
        where the film stands him, never from his living head: v25.5) */
-    const f2Val = (K, nar) => { const e = typeof K.e === 'function' ? K.e() : K.e, a = typeof K.a === 'function' ? K.a() : K.a;
+    /* (v29.1, R124: a key may name a desk's own aim, `aD`, where a desk's wider picture must be aimed apart from a phone's) */
+    const f2Val = (K, nar) => { const e = typeof K.e === 'function' ? K.e() : K.e, A0 = !nar && K.aD ? K.aD : K.a, a = typeof A0 === 'function' ? A0() : A0;
       return [e[0], e[1], e[2], a[0], a[1], a[2], nar ? K.fp : K.fd, K.roll || 0]; };
+    /* the aim point `a` seen from `e`, raised so the look tilts up by `deg` more (its distance kept) */
+    function f2Tilt(e, a, deg) {
+      const D = Math.hypot(a[0] - e[0], a[2] - e[2]), p0 = Math.atan2(a[1] - e[1], Math.max(1e-3, D));
+      return [a[0], e[1] + D * Math.tan(p0 + deg * Math.PI / 180), a[2]];
+    }
     function f2Keys(K, t) {
       const nar = f2Narrow();
       if (!K.length) return null;
@@ -1133,7 +1139,11 @@
         if (burnT > -0.05 && t < Bm.calm + 2) F2BURN.push({ T, burnT, rate: burnK * (1 + 0.15 * T.i), Lhit, tTouch, head, alive: !!alive && burnT > 0 });
         if (T.i < F2RIP && burnT >= 0 && burnT < 1.6) { const az = Math.atan2(Math.cos(T.aim), Math.sin(T.aim));
           f2DomeMat.uniforms.uRip.value[T.i].set(az, burnT, 1, 0); f2DomeV.material.uniforms.uRip.value[T.i].set(az, burnT, 1, 0); }
-        if (shown) { f2TubeLay(T.g, (s, out) => f2WayAt(T.W, s, te, out), tail, head, F2T.r); if (T.sp) T.sp.set('uAlpha', 0.85); }
+        /* (v29.1, R124, from R117's desk pass at 83.1 s: in the insert of his front door's foot the threads' way out in the
+           corridor, behind the shut leaf, was drawn through it at 0.6, so they climbed the door's face before they came
+           under it; through the insert they are hidden by what stands before them, so they come in under the door; 0.6
+           everywhere else, as the play draws them) */
+        if (shown) { f2TubeLay(T.g, (s, out) => f2WayAt(T.W, s, te, out), tail, head, F2T.r); if (T.sp) { T.sp.set('uAlpha', 0.85); T.sp.set('uXray', t >= Bm.door0 && t < Bm.door1 + 0.001 ? 0 : 0.6); } }
         /* its sparks: where it burns, a few motes a tenth of a second, born at the burning head */
         if (burnT > -0.05 && head > 0.02) {
           for (let j = 0; j < 7 && sparkN < F2S.n; j++) {
@@ -1181,7 +1191,7 @@
         const W = T.Wn, L = W.L, start = L * 0.55, grow = Math.max(0, te - o.t0 - T.t0 * 0.4);
         const head = Math.min(L - 0.04 - 0.05 * Math.sin(te * 1.7 + T.i), start + grow * T.v);
         T.m.visible = head > 0.05;
-        if (T.m.visible) { f2TubeLay(T.g, (s2, out) => f2WayAt(W, s2, te, out), 0, head, F2T.r); if (T.sp) T.sp.set('uAlpha', 0.85); }
+        if (T.m.visible) { f2TubeLay(T.g, (s2, out) => f2WayAt(W, s2, te, out), 0, head, F2T.r); if (T.sp) { T.sp.set('uAlpha', 0.85); T.sp.set('uXray', 0.6); } }
       }
     }
     /* ENDING D'S THREADS: streaming in from the dark beyond the city's lights, all from one direction, across his balcony and
@@ -1923,8 +1933,13 @@
         { t: u(D.table), e: tE, a: across, fp: 50, fd: 42, n: 'dawn:table', cut: true },
         /* (R17, a TURN: a cut in to his face as he begins to talk, his talking hands under the picture: drawn at the table's
            width they gestured open over its edge) */
-        { t: uTalk, e: [tE[0], tE[1] - 0.03, tE[2] - 0.12], a: [across[0], 1.2, across[2]], fp: 34, fd: 28, n: 'dawn:talk', cut: true },
-        { t: u(D.tie) - 0.05, e: [tE[0], tE[1] - 0.06, tE[2] - 0.3], a: [across[0], 1.2, across[2]], fp: 32, fd: 26, n: 'dawn:talk2', stop: true },
+        /* (v29.1, R124, tools/probes/handsin.py over R117's rows: on a desk's wider picture his right hand still came up into
+           its foot at the left as he gestured (148.5 s in B, the same moment of his talk in every ending), and the top of his
+           head stood under the top bar through most of the talk (his skin to 0.84 to 0.96 of the half-height, the bar at
+           0.78). A desk's look is tilted up 4.3 degrees (everything 0.30 of the half-height lower: his eyes near a third down,
+           his crown inside, the gesturing hand under the bar); a phone's, which held both, as it was) */
+        { t: uTalk, e: [tE[0], tE[1] - 0.03, tE[2] - 0.12], a: [across[0], 1.2, across[2]], aD: f2Tilt([tE[0], tE[1] - 0.03, tE[2] - 0.12], [across[0], 1.2, across[2]], 4.3), fp: 34, fd: 28, n: 'dawn:talk', cut: true },
+        { t: u(D.tie) - 0.05, e: [tE[0], tE[1] - 0.06, tE[2] - 0.3], a: [across[0], 1.2, across[2]], aD: f2Tilt([tE[0], tE[1] - 0.06, tE[2] - 0.3], [across[0], 1.2, across[2]], 4.3), fp: 32, fd: 26, n: 'dawn:talk2', stop: true },
         /* TIE (R17, a CUT AWAY and a TURN): his teacher's face as he ties it, his eyes down to the wrist and his hands under the
            picture (his left hand has no finger bones and lay straight along the wrist); then, his hands drawn back, an insert
            from his eyes of the white thread knotted round his own wrist, his fingers under the letterbox (f2WristLow); then
@@ -2207,7 +2222,10 @@
         /* (the held hand placed for the insert before the left is laid as its mirror: F2TUNE.tieArm, metres in the hands' pass) */
         const T = F2TUNE.tieArm; if (A.armR && T) { A.armR.position.x += T[0]; A.armR.position.y += T[1]; A.armR.position.z += T[2]; }
         const Ia = F2DW.insArm; if (A.armR && Ia) { A.armR.position.x += Ia[0]; A.armR.position.y += Ia[1]; A.armR.position.z += Ia[2]; }
-        f2MirrorLeft(true); f2WristLow(-0.62); }
+        /* (v29.1, R124, from R117's desk pass at 141.4 s: with the knot at 0.62 of the half-height down, the back of his hand
+           filled the picture's foot to the bar, its fingers under it, and read as a stump; at 0.70 the knot still stands
+           clear over the bar, which begins at 0.78, and the hand goes out of the picture under it) */
+        f2MirrorLeft(true); f2WristLow(-0.70); }
       else { f2Hands(false); f2MirrorLeft(false); }
       /* (in D the red mark the band left stays on his wrist, the white thread tied over it) */
       f2WristShow(0, k === 'D' && show ? 1 : 0, show ? 2 : 0, 0);
