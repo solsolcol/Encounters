@@ -4581,11 +4581,12 @@
       if (L) { lcBow(L, 0); lcLook(t, [[matT - 0.01, matT, [LC.x, 0.1, LC.z + 0.33]], [matT + 0.45, matT + 1.15, 'lens']], 1.1); }
       if (P) { P.lookAt = L && L.head ? L.head : null; P.neck = null; }
       const e = [-0.95, 1.62, 1.25];
-      /* (v29.1, R124: tools/probes/visitfit.mjs) ON A DESKTOP the look turns 9 degrees to his right, onto the two of them:
-         aimed at the master's head, the 46-degree lens cut Pong (on the floor at his side since build 4) at the frame's
-         right edge, his skin out to 1.00 of the half-width at 16:9, 1.11 at 16:10 and 1.33 at 4:3; turned, all of him is
-         inside 0.95 from 4:3 on, the master left of the middle. A phone keeps the master alone, Pong far outside it */
-      const h = LC_HEAD(), tw = isNarrow() ? 0 : -9 * Math.PI / 180, hx = h[0] - e[0], hz = h[2] - e[2];
+      /* (v29.1, R124: tools/probes/visitfit.mjs) ON A DESKTOP the look turns 10.5 degrees to his right, onto the two of
+         them: aimed at the master's head, the 46-degree lens cut Pong (on the floor at his side since build 4) at the frame's
+         right edge, his skin out to 1.00 of the half-width at 16:9, 1.11 at 16:10 and 1.33 at 4:3 (an iPad held across);
+         turned 9 degrees, 0.73, 0.81 and 0.97: the half-degree and more beyond that keeps him clear of a 4:3 frame's edge,
+         the master left of the middle. A phone keeps the master alone, Pong far outside it */
+      const h = LC_HEAD(), tw = isNarrow() ? 0 : -10.5 * Math.PI / 180, hx = h[0] - e[0], hz = h[2] - e[2];
       shot(e, [e[0] + hx * Math.cos(tw) + hz * Math.sin(tw), h[1], e[2] - hx * Math.sin(tw) + hz * Math.cos(tw)], 54, 46);
     }
 

@@ -56,24 +56,28 @@ out.tenTabs = await p.evaluate(() => document.querySelectorAll('#chTabs .chTab')
 /* v23.6: episode 4 has a chapter now (as a preview until v24.0), so the unwritten case is episode 5; episode 4's first
    row is a real chapter row, locked on a fresh profile (a preview is locked and says so; a released one is locked until
    reached), and the other four are unwritten */
-await p.click('#chTabs .chTab[data-ep="4"]'); await p.waitForTimeout(200);
-out.writtenRowLocked = await p.evaluate(() => {
+/* v29.1 (R124): THE EPISODES ARE READ FROM THE REGISTRY, never written here. These checks named episode 4's four chapters
+   and an empty episode 5, and failed from v28.0 (episode 4's fifth) and v29.0 (episode 5's first) on a menu that was right:
+   now the last episode with a chapter is the written case (its n real rows locked on a fresh profile, the rest unwritten)
+   and the first episode with none is the empty one, so a chapter added never breaks the menu's test again */
+const EPN = await p.evaluate(() => { const by = {}; for (const c of Object.values(window.__CHAPTERS__)) if ((c.id || 0) < 90) by[c.episode || 1] = (by[c.episode || 1] || 0) + 1; return by; });
+const EP_W = Math.max(...Object.keys(EPN).map(Number)), EP_E = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find(e => !EPN[e]);
+console.log('episodes read from the registry:', JSON.stringify({ written: EPN, lastWritten: EP_W, firstEmpty: EP_E }));   // (said, never a check: every key of `out` is one)
+await p.click(`#chTabs .chTab[data-ep="${EP_W}"]`); await p.waitForTimeout(200);
+out.writtenRowLocked = await p.evaluate(([ep, n]) => {
   const r = [...document.querySelectorAll('#chList .chTile')];
-  /* v25.0: and its second (Not Every Master Should Be Trusted): two real rows, both locked on a fresh profile, three unwritten */
-  /* v26.0: and its third (I Finally Found My Answers): three real rows, all locked on a fresh profile, two unwritten */
-  /* v27.0: and its fourth (The Woman Who Rose From Her Wheelchair): four real rows, all locked on a fresh profile, one unwritten */
-  return r.length === 5 && r[0].dataset.ch === 'e4c1' && r[1].dataset.ch === 'e4c2' && r[2].dataset.ch === 'e4c3' && r[3].dataset.ch === 'e4c4'
-    && r.slice(0, 4).every(x => x.disabled && x.classList.contains('locked') && !x.classList.contains('unwritten'))
-    && r.slice(4).every(x => x.classList.contains('unwritten') && x.disabled)
-    && document.getElementById('chEpName').textContent.includes('Episode 4');
-});
-await p.click('#chTabs .chTab[data-ep="5"]'); await p.waitForTimeout(200);
-out.emptyEpisodeRows = await p.evaluate(() => {
+  return r.length === 5 && n >= 1 && r.slice(0, n).every((x, i) => x.dataset.ch === (ep === 1 ? 'ch' : 'e' + ep + 'c') + (i + 1))
+    && r.slice(0, n).every(x => x.disabled && x.classList.contains('locked') && !x.classList.contains('unwritten'))
+    && r.slice(n).every(x => x.classList.contains('unwritten') && x.disabled)
+    && document.getElementById('chEpName').textContent.includes('Episode ' + ep);
+}, [EP_W, EPN[EP_W]]);
+await p.click(`#chTabs .chTab[data-ep="${EP_E}"]`); await p.waitForTimeout(200);
+out.emptyEpisodeRows = await p.evaluate((ep) => {
   const r = [...document.querySelectorAll('#chList .chTile')];
   return r.length === 5 && r.every(x => x.classList.contains('unwritten') && x.disabled)
-    && document.querySelector('#chTabs .chTab.on')?.dataset.ep === '5'
-    && document.getElementById('chEpName').textContent.includes('Episode 5');
-});
+    && document.querySelector('#chTabs .chTab.on')?.dataset.ep === String(ep)
+    && document.getElementById('chEpName').textContent.includes('Episode ' + ep);
+}, EP_E);
 await p.click('#chTabs .chTab[data-ep="2"]'); await p.waitForTimeout(200);
 out.laterEpisodeLocked = await p.evaluate(() => {
   const r = [...document.querySelectorAll('#chList .chTile')];
@@ -100,17 +104,16 @@ out.railStates = await p.evaluate(() => {
   return st.join(',') === 'done,done,open,locked,locked' && node(0) === 'S' && node(1) === 'B'
     && !r[0].disabled && !r[2].disabled && r[3].disabled;
 });
-out.caseCardLit = await p.evaluate(() => {
+out.caseCardLit = await p.evaluate(([EPN, EP_E]) => {
   const on = document.querySelector('#chTabs .chTab.on'), strip = document.getElementById('chTabs');
   const dots = [...on.querySelectorAll('.epDots i')].map(i => i.className).join(',');
   const a = on.getBoundingClientRect(), s = strip.getBoundingClientRect();
+  /* (v29.1: every episode with a chapter is a written case, the first without one an empty case: read, never listed) */
   return on.dataset.ep === '1' && dots === 'done,done,open,locked,locked'
     && a.left >= s.left - 1 && a.right <= s.right + 1      // the open case is in view
-    && document.querySelector('#chTabs .chTab[data-ep="5"]').classList.contains('empty')      // v23.6: episode 4 is written
-    && !document.querySelector('#chTabs .chTab[data-ep="4"]').classList.contains('empty')
-    && !document.querySelector('#chTabs .chTab[data-ep="3"]').classList.contains('empty')
-    && !document.querySelector('#chTabs .chTab[data-ep="2"]').classList.contains('empty');   // v7.1: a written case
-});
+    && document.querySelector(`#chTabs .chTab[data-ep="${EP_E}"]`).classList.contains('empty')
+    && Object.keys(EPN).every(ep => !document.querySelector(`#chTabs .chTab[data-ep="${ep}"]`).classList.contains('empty'));
+}, [EPN, EP_E]);
 out.headingCounts = await p.evaluate(() => /2 of 5/.test(document.getElementById('chEpName').textContent));
 await p.click('#chClose'); await p.waitForTimeout(200);
 await p.evaluate(() => { try { localStorage.removeItem('mz.encounters.progress'); } catch {} });   // back to a fresh profile for the rest

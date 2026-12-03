@@ -31,10 +31,15 @@
     function f1Levels() { camera.updateMatrixWorld(true); lodTick(); peopleLevels(); }
     const f1v = (o) => (typeof o === 'function' ? o() : o);
     /* A SHOT SOLVED FOR THE SCREEN IT IS DRAWN ON (chapter 5's fmHold, R25; CLAUDE.md v21.8): a key's `hold` lists places
-       [x, y, z, r] that must stand inside 0.86 of the half-width and 0.88 of the half-height of THIS screen; the eye is drawn
+       [x, y, z, r] that must stand inside 0.86 of the half-width and F1BAND (0.74; 0.88 until v29.1) of the half-height of THIS screen; the eye is drawn
        back along its own line of sight until they do (at most `back`, 0.6 m unless said: these are his eyes, a lean, never a
        walk), never through a solid (it stops 0.3 m short and the lens widens for the rest, to `fmax`) */
     const _f1E = new THREE.Vector3(), _f1R = new THREE.Ray(), _f1H = new THREE.Vector3();
+    /* (v29.1, R124: tools/probes/holdband.mjs) THE HEIGHT A HELD POINT MAY STAND AT, inside the film's black bars: they
+       cover 11 % of the screen at the top and at the bottom (shell.html .cineBar), so 0.78 of the half-height is all that is
+       seen, and a point held to 0.88 stood under a bar (Grace's hair through the cord film's shots of her); 0.74 keeps a
+       held thing a little clear of the bar's edge */
+    const F1BAND = 0.74;
     let f1Solids = null;
     function f1PullOf(K) {
       const H = K && K.hold ? f1v(K.hold) : null; if (!H || !H.length) return 0;
@@ -44,7 +49,7 @@
       for (const h of H) { if (!h) continue; const dx = h[0] - _f1E.x, dy = h[1] - _f1E.y, dz = h[2] - _f1E.z, r = h[3] || 0;
         const z = -(dx * e[8] + dy * e[9] + dz * e[10]); if (z <= 0.05) continue;
         const x = dx * e[0] + dy * e[1] + dz * e[2], y = dx * e[4] + dy * e[5] + dz * e[6];
-        d = Math.max(d, (Math.abs(x) + r) / (tw * 0.86) - z, (Math.abs(y) + r) / (th * (h[4] || K.band || 0.88)) - z); }
+        d = Math.max(d, (Math.abs(x) + r) / (tw * 0.86) - z, (Math.abs(y) + r) / (th * (h[4] || K.band || F1BAND)) - z); }
       return Math.min(K.back != null ? K.back : 0.6, Math.max(0, d));
     }
     function f1NeedTh(K) {
@@ -53,7 +58,7 @@
       for (const h of H) { if (!h) continue; const dx = h[0] - _f1E.x, dy = h[1] - _f1E.y, dz = h[2] - _f1E.z, r = h[3] || 0;
         const z = -(dx * e[8] + dy * e[9] + dz * e[10]); if (z <= 0.05) continue;
         const x = dx * e[0] + dy * e[1] + dz * e[2], y = dx * e[4] + dy * e[5] + dz * e[6];
-        th = Math.max(th, (Math.abs(x) + r) / (z * 0.86 * camera.aspect), (Math.abs(y) + r) / (z * (h[4] || K.band || 0.88))); }
+        th = Math.max(th, (Math.abs(x) + r) / (z * 0.86 * camera.aspect), (Math.abs(y) + r) / (z * (h[4] || K.band || F1BAND))); }
       return th;
     }
     /* EACH KEY'S HOLD IS SOLVED AT THE KEY'S OWN POSE (its eye, its aim, its lens, on this screen), and a move between two
@@ -82,8 +87,13 @@
         let dd = d;
         for (const bb of f1Solids) { if (bb.containsPoint(_f1E)) continue; const hit = _f1R.intersectBox(bb, _f1H); if (hit) dd = Math.min(dd, Math.max(0, _f1E.distanceTo(hit) - 0.3)); }
         out.x = _f1R.direction.x * dd; out.y = _f1R.direction.y * dd; out.z = _f1R.direction.z * dd;
-        if (dd < d - 1e-3) { yaw.position.addScaledVector(_f1R.direction, dd); camera.updateMatrixWorld(true);
-          const f = Math.min(K.fmax || 76, 2 * Math.atan(f1NeedTh(K)) * 180 / Math.PI); if (f > out.f) out.f = f; }
+        /* (v29.1, R124: tools/probes/holdband.mjs) the lens widens for whatever the pull could not hold, wherever the pull
+           stopped: at a solid, or at `back`. It widened only at a solid, so a pull that ran out at `back` held nothing more
+           and the hold failed without a word (the cord film's shots of Grace: Marcus, standing behind the sofa, out of the
+           top of a desk's frame to 1.19 of the half-height, the lens left at 40). Where the pull holds every point the lens
+           asked for is kept exactly (f1NeedTh answers it unchanged) */
+        yaw.position.addScaledVector(_f1R.direction, dd); camera.updateMatrixWorld(true);
+        const f = Math.min(K.fmax || 76, 2 * Math.atan(f1NeedTh(K)) * 180 / Math.PI); if (f > out.f) out.f = f;
       }
       yaw.position.copy(_f1Sv.p); yaw.rotation.y = _f1Sv.ry; pitch.rotation.x = _f1Sv.rx; camera.rotation.z = _f1Sv.rz; f1Lens(_f1Sv.f);
       camera.updateMatrixWorld(true);

@@ -23,7 +23,8 @@ if (TRACE) await p.addInitScript(() => {
   const iv = setInterval(() => { if (!hook()) return; clearInterval(iv);
     const BG = Object.getPrototypeOf(window.__enc.scene.children.find(o => o.geometry)?.geometry || {}).constructor;
     let G = null; window.__enc.scene.traverse(o => { if (!G && o.geometry && o.geometry.isBufferGeometry) G = Object.getPrototypeOf(o.geometry); });
-    while (G && G.constructor && G.constructor.name !== 'BufferGeometry' && Object.getPrototypeOf(G) && Object.getPrototypeOf(G) !== Object.prototype) G = Object.getPrototypeOf(G);
+    /* (the built game's class names are minified: the prototype is found by what it owns, never by its name) */
+    while (G && !Object.prototype.hasOwnProperty.call(G, 'setAttribute')) G = Object.getPrototypeOf(G);
     if (!G) return; void BG;
     const disp = G.dispose;
     G.dispose = function () { const t = window.__geoTrace.live.get(this.uuid); if (t) window.__geoTrace.live.delete(this.uuid); return disp.apply(this, arguments); };
@@ -35,7 +36,25 @@ if (TRACE) await p.addInitScript(() => {
   }, 50);
 });
 await p.goto(PAGE, { waitUntil: 'load', timeout: 300000 });
-await p.waitForFunction(() => !!window.__enc && !!window.__enc.rebuildStage, null, { timeout: 300000 });
+await p.waitForFunction(() => !!window.__enc && !!window.__enc.rebuildStage && window.__enc.ready().hdb, null, { timeout: 300000 });
+/* as leaktest does: the title is an opaque cover under which no world is drawn (v15), so it is taken off the canvas and the
+   engine's own tick draws as in play (without it every count read an empty GPU: one geometry) */
+await p.evaluate(() => document.getElementById('title').classList.add('hide'));
+/* MODE=lights: the boot chapter drawn, then the page's own way into another chapter (rebuildStage, as a Continue's
+   setChapter does) for each of TO, and every light the scene holds listed after it (kind, colour, strength, reach, place,
+   whose: a light left from a chapter disposed is named by where it stands) */
+if (MODE === 'lights') {
+  const TO = (process.env.TO || 'ch2,e4c2,e5c1').split(',');
+  const L = await p.evaluate(async (TO) => {
+    const e = window.__enc, drawn = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const list = () => { const o = []; e.scene.traverse(q => { if (!q.isLight || q.isAmbientLight) return; const w = q.getWorldPosition(new q.position.constructor());
+      o.push([q.type, '#' + (q.color ? q.color.getHexString() : '?'), +(+q.intensity).toFixed(2), q.distance != null ? +q.distance.toFixed(1) : null, [w.x, w.y, w.z].map(x => +x.toFixed(2)), q.parent === e.scene ? 'scene' : (q.parent && (q.parent.name || q.parent.type)), q.visible]); }); return o; };
+    const out = { ch1: list() }; await drawn();
+    for (const k of TO) { e.rebuildStage(window.__CHAPTERS__[k]); await drawn(); await drawn(); out[k] = list(); }
+    return out; }, TO);
+  for (const [k, v] of Object.entries(L)) { console.log('== after building', k, '(' + v.length + ' lights)'); for (const q of v) console.log('   ', JSON.stringify(q)); }
+  await b.close(); process.exit(0);
+}
 const out = await p.evaluate(async ({ MODE, CYCLES }) => {
   const e = window.__enc, r = e.renderer, log = { cycles: [] };
   const drawn = () => new Promise(res => { let n = 0; const f = () => (++n >= 2 ? res() : requestAnimationFrame(f)); requestAnimationFrame(f); });
@@ -50,15 +69,20 @@ const out = await p.evaluate(async ({ MODE, CYCLES }) => {
       log.cycles.push(['built ' + k, count()]); } catch (err) { log.cycles.push(['threw ' + k, String(err && err.message)]); } }
   e.rebuildStage(window.__CHAPTERS__[KEYS[0]]); await drawn();
   log.cycles.push(['back to ' + KEYS[0], await settle()]);
+  const kidName = (o) => { let n = 0; o.traverse(q => { if (q.geometry) n++; }); return (o.name || o.type) + '#' + o.id + (o.isMesh ? '(mesh)' : '') + '[' + n + ' geo, ' + o.children.length + ' kids' + (o.userData && Object.keys(o.userData).length ? ', ud ' + Object.keys(o.userData).slice(0, 4).join('/') : '') + ']'; };
+  const kids0 = new Set(e.scene.children);
   for (let i = 0; i < 3; i++) { await e.rebuildStage(); await drawn(); }
   log.cycles.push(['after 3 warm', await settle()]);
   if (window.__geoTrace) window.__geoTrace.live = new Map();          // only what the measured cycles make
   for (let i = 0; i < CYCLES; i++) { await e.rebuildStage(); await drawn(); log.cycles.push(['cycle ' + (i + 1), await settle()]); }
+  log.newKids = e.scene.children.filter(o => !kids0.has(o)).map(kidName); log.allKids = e.scene.children.map(kidName);
   if (window.__geoTrace && window.__geoTrace.hooked) { const inScene = new Set(); e.scene.traverse(o => { if (o.geometry) inScene.add(o.geometry.uuid); });
     const by = {}; let n = 0; for (const [u, t] of window.__geoTrace.live) if (!inScene.has(u)) { by[t] = (by[t] || 0) + 1; n++; }
     log.leakedN = n; log.liveByTag = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 40); }
   return log; }, { MODE, CYCLES });
 for (const [k, v] of out.cycles) console.log(k.padEnd(18), JSON.stringify(v));
+console.log('-- the scene\'s children added during the cycles:', (out.newKids || []).length); for (const k of (out.newKids || [])) console.log('   ', k);
+console.log('-- all the scene\'s children at the end:'); for (const k of (out.allKids || [])) console.log('   ', k);
 if (out.liveByTag) { console.log('-- drawn in the measured cycles, never disposed and no longer in the scene:', out.leakedN, '(by maker)'); for (const [t, n] of out.liveByTag) console.log(String(n).padStart(4), t); }
 console.log('errors', errs.length ? errs.slice(0, 6).join('\n') : 'none');
 await b.close();

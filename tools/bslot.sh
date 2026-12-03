@@ -13,7 +13,10 @@ flock 6; n=$(cat "$Q/.next" 2>/dev/null || echo 0); echo $((n + 1)) > "$Q/.next"
 t=$(printf '%09d' "$n")
 # (v29.0: ENC_SLOT_FIRST=1, the coordinator's only, for one of Chad's own asks in progress: the ticket goes ahead of every
 # numbered one, still behind any probe already running; never for a helper's own work)
-[ "$ENC_SLOT_FIRST" = 1 ] && t="000000000-$$"
+# (v29.1, R124: in their own turn too. The ticket was "000000000-<pid>", so the first-asked were ordered by their process
+# number read as text, not by when they asked: a probe whose number began with a 9 waited behind every later one whose
+# number began lower, sixteen minutes and counting. Now by the same numbered ticket as every caller)
+[ "$ENC_SLOT_FIRST" = 1 ] && t="000000000-$t"
 echo $$ > "$Q/$t"
 trap 'rm -f "$Q/$t"' EXIT
 trap 'rm -f "$Q/$t"; exit 130' INT TERM
