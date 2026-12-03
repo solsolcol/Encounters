@@ -60,8 +60,9 @@ if (MODE === 'play') {
 }
 /* a film's music cue PLAYED, from its own sample: the stings log (__enc.stings(): kind, and how it sounded) read from an
    index taken BEFORE the cue (v8.2's baseline law); 'sample' is the decoded file, anything else is silence */
-async function cueCheck(label, kind, at) {
-  const i0 = await p.evaluate(() => window.__enc.stings().length);
+async function cueCheck(label, kind, at, from = null) {
+  /* (v29.1) `from`: a sting index taken before the film began (its first cue may sound before the film is seen active) */
+  const i0 = from != null ? from : await p.evaluate(() => window.__enc.stings().length);
   if (at != null) await p.evaluate((t) => { window.__enc.cine.seek(t); window.__enc.cine.resume(); }, Math.max(0, at - 0.6));
   let how = 'never';
   try {
@@ -75,10 +76,9 @@ async function cueCheck(label, kind, at) {
 const st0 = await p.evaluate(() => window.__enc.stings().length);
 await p.evaluate(() => window.__enc.stage.applyPhase('storm'));
 await p.waitForFunction(() => window.__enc.cine.active(), null, { timeout: 300000, polling: 300 });
-await cueCheck('the storm film', 'w4stormmus', null);
+await cueCheck('the storm film', 'w4stormmus', null, st0);   // (v29.1: from st0, taken before the phase; the cue is at 0.2 s)
 await p.evaluate(() => { const C = window.__enc.cine; C.seek(C.dur() - 0.3); C.resume(); });
 await p.waitForFunction(() => !window.__enc.cine.active(), null, { timeout: 300000, polling: 500 });
-void st0;
 await p.evaluate(() => window.__enc.stage.applyPhase('decide'));
 r = await phaseCheck('decide', [0, 0.005, 0.1, 0.116]);
 /* an ending (OPT, default D): the option tapped on the panel, then each of its new cues seeked to and heard */
@@ -91,9 +91,12 @@ await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { time
 await p.waitForFunction(() => { const P = document.querySelector('#decide .panel'); return P && P.getAnimations().every(a => a.playState === 'finished'); }, null, { timeout: 120000, polling: 200 });
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')]; const q = B[i] && B[i].getBoundingClientRect();
   return q ? { x: q.left + q.width / 2, y: q.top + q.height / 2 } : null; }, 'ABCD'.indexOf(OPT));
+/* (v29.1) the cue log's baseline taken BEFORE the tap (v8.2's law): a cue at the scene's first second (B's lead-in, at no
+   seek) sounds before the scene is seen to begin on this box, and a baseline taken after it never finds it */
+const e0 = await p.evaluate(() => window.__enc.stings().length);
 await p.touchscreen.tap(Math.round(bt.x), Math.round(bt.y));
 await p.waitForFunction(() => window.__enc.cine.active() && window.__enc.getState() === 'cine', null, { timeout: 1500000, polling: 500 });
-for (const [kind, at] of CUES[OPT]) await cueCheck('ending ' + OPT, kind, at);
+for (const [kind, at] of CUES[OPT]) await cueCheck('ending ' + OPT, kind, at, at == null ? e0 : null);
 const L = await read();
 log(`in the ending: yard music ${(L.loops.w4yardmus || 0).toFixed(3)}  room music ${(L.loops.w4roommus || 0).toFixed(3)} (a film cues its own)`);
 log('decoded music now:', r.dec.join(' '));
