@@ -2944,7 +2944,15 @@
         kit.hold(St.g, { pos: STICKS_R.pos, rot: STICKS_R.rot, bare: true });   // (the sticks to his hand, to carry to them — the hand out of sight)
         careDone.add('lit');
         queueGap(0.3); queueLine('z5incense');
-        queueFn(() => { careSave(); standUp(); viewTo(altarYaw(ROW.mid, ALTAR_Z[1], STAND_UP), -0.42, 0.9); after(0.95, () => { careBusy = false; objectiveFor('care'); }); });
+        /* (v29.1, R124: the code review) his look to the bowl a press answers: since R112 that is only the first stick still
+           owed (one press gives all three), and the middle one's bowl, where the look went while any bowl took a press, lay
+           0.26 rad from the first's, outside its 0.16 cone, so E and a click did nothing until he turned (v7.5: a mark the
+           chapter turns him to is inside its aim). The look is the one the sticks' own turn to the next bowl used before
+           R112 (onto a point 0.1 m over the altar's top at that bowl: by photograph, CP13) */
+        queueFn(() => { careSave(); standUp();
+          const n = Math.max(0, nextStick()), bx = ROW.mid - STAND_UP.x, bz = ALTAR_Z[n] - STAND_UP.z;
+          viewTo(altarYaw(ROW.mid, ALTAR_Z[n], STAND_UP), Math.max(-1.0, Math.atan2(ALTAR.top + 0.1 - 1.62, Math.hypot(bx, bz) || 0.3)), 0.9);
+          after(0.95, () => { careBusy = false; objectiveFor('care'); }); });
       });
       return true;
     }
@@ -7974,6 +7982,11 @@
           m.dispose();
         }
       })).catch(() => {});
+      /* (v29.1, R124: the code review) the things that ride his hands are built outside the world (kit.hold carries them),
+         so the sweep above never met their shapes: the three drinks carried together (R112), and the one bottle, the
+         lighter and the sticks before them; their shapes are freed with the world's (their materials are the chapter's
+         own, made by M and freed with `mats`) */
+      for (const h of [careLive.held, careLive.carry3, careLive.lighter, careLive.sticks]) if (h && h.g) h.g.traverse(o => { if (o.geometry) geos.add(o.geometry); });
       scene.remove(world);
       for (const o of owned) { if (o.parent) o.parent.remove(o); o.dispose?.(); }
       owned.length = 0;

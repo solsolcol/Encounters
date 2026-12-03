@@ -10,7 +10,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
-const W = +(process.env.W || 1280), H = +(process.env.H || 800), T = +(process.env.T || 25);
+const W = +(process.env.W || 1280), H = +(process.env.H || 800), TENV = process.env.T ? +process.env.T : null;   // T: seconds into the film; absent, two before its end (inside the last shot: mat + 2.1 to mat + 4.4, then a second of black)
 const FOVS = (process.env.FOVS || '46,48,50,52,54,56').split(',').map(Number);
 const OUT = process.env.OUT || '/tmp/visitfit'; fs.mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch(LAUNCH);
@@ -30,10 +30,12 @@ await p.waitForFunction(() => { const S = window.__enc.stage; return window.__en
 const ok = await p.evaluate(() => window.__enc.kit.film('visit'));
 if (ok !== true) { console.log('FAIL: the visit was refused'); process.exit(1); }
 await p.waitForFunction(() => window.__enc.cine.active() && window.__enc.cine.t() > 0.2, null, { timeout: 900000, polling: 300 });
+const T = TENV !== null ? TENV : +(await p.evaluate(() => window.__enc.cine.dur())) - 2.0;
+console.log('film length', await p.evaluate(() => window.__enc.cine.dur()), 'seek', T);
 await p.evaluate((t) => window.__enc.cine.seek(t), T); await frames(3); await p.waitForTimeout(800);
 const r = await p.evaluate((FOVS) => {
   const E = window.__enc, S = E.stage, P = S.cast.pong, L = S.cast.lersi, cam = E.camera;
-  cam.updateMatrixWorld(true); P.group.updateWorldMatrix(true, true);
+  P.group.updateWorldMatrix(true, true);
   const V = cam.position.constructor, v = new V(), pts = [];
   P.group.traverse(o => { if (!o.isMesh || !o.visible) return; const pos = o.geometry.attributes.position;
     for (let i = 0; i < pos.count; i += 4) { if (o.isSkinnedMesh) o.getVertexPosition(i, v); else v.fromBufferAttribute(pos, i); v.applyMatrix4(o.matrixWorld); pts.push(v.clone()); } });
@@ -42,10 +44,13 @@ const r = await p.evaluate((FOVS) => {
   const band = [+(1 - 2 * y1 / innerHeight).toFixed(3), +(1 - 2 * y0 / innerHeight).toFixed(3)];
   const head = L.head ? L.head.getWorldPosition(new V()) : null;
   const c2 = cam.clone(), out = { fov: +cam.fov.toFixed(2), aspect: +cam.aspect.toFixed(3), band, pongAt: [P.group.position.x, P.group.position.z].map(x => +x.toFixed(2)), sitW: +(+P.sitW).toFixed(2), rows: [] };
-  for (const f of [cam.fov].concat(FOVS)) { c2.fov = f; c2.updateProjectionMatrix(); c2.updateMatrixWorld(true);
-    let x0 = 9, x1 = -9, ya = 9, yb = -9; for (const q of pts) { const s = q.clone().project(c2); x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); ya = Math.min(ya, s.y); yb = Math.max(yb, s.y); }
+  /* the copy keeps the lens's PLACE: a clone has no parent (the lens rides the look's rig), so its own matrices are set from
+     the real one's and never recomputed from its local transform (which put it at the origin: every point read as behind) */
+  cam.updateWorldMatrix(true, false); c2.matrixAutoUpdate = false; c2.matrixWorld.copy(cam.matrixWorld); c2.matrixWorldInverse.copy(cam.matrixWorld).invert();
+  for (const f of [cam.fov].concat(FOVS)) { c2.fov = f; c2.updateProjectionMatrix();
+    let x0 = 9, x1 = -9, ya = 9, yb = -9, behind = 0; for (const q of pts) { if (q.clone().applyMatrix4(c2.matrixWorldInverse).z > -0.05) { behind++; continue; } const s = q.clone().project(c2); x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); ya = Math.min(ya, s.y); yb = Math.max(yb, s.y); }
     const h = head ? head.clone().project(c2) : null;
-    out.rows.push({ fov: f, pongX: [+x0.toFixed(3), +x1.toFixed(3)], pongY: [+ya.toFixed(3), +yb.toFixed(3)], whole: x1 <= 0.95 && x0 >= -0.95 && ya >= band[0] && yb <= band[1], head: h ? [+h.x.toFixed(3), +h.y.toFixed(3)] : null }); }
+    out.rows.push({ fov: f, behind, pongX: [+x0.toFixed(3), +x1.toFixed(3)], pongY: [+ya.toFixed(3), +yb.toFixed(3)], whole: x1 <= 0.95 && x0 >= -0.95 && ya >= band[0] && yb <= band[1], head: h ? [+h.x.toFixed(3), +h.y.toFixed(3)] : null }); }
   return out; }, FOVS);
 console.log(JSON.stringify(r));
 await p.screenshot({ path: `${OUT}/visit-${W}x${H}-${T}.png`, timeout: 240000 });

@@ -125,7 +125,7 @@ async function playChoose() {
   const card = await box('#choList .choCard');
   if (!card) { log('  CHOOSE: no card'); return; }
   const cards = await p.evaluate(() => [...document.querySelectorAll('#choList .choCard')].map(c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: c.textContent.trim().slice(0, 40) }; }));
-  const pick = cards[Math.min(cards.length - 1, 1)];
+  const pick = cards[Math.min(cards.length - 1, process.env.CARD ? +process.env.CARD : 1)];   // (v29.1: CARD=0 the Phra Ngan, 1 the takrut, 2 the pha yant; the second by default, as before)
   await tap(pick.x, pick.y); log('  choose: tapped', JSON.stringify(pick.t), 'of', cards.length);
   await wait(1400);
   if ((await p.evaluate(() => window.__enc.getState())) !== 'choose') { log('  choose closed on the pick (a plain pick)'); return; }
@@ -137,6 +137,7 @@ async function playChoose() {
 async function playUnlock() {
   await wait(1500);
   const c = await box('#unClose');
+  try { await p.screenshot({ path: `${OUT}/unlock-${String(++shotN).padStart(2, '0')}.png`, timeout: 240000 }); } catch { /* a slow frame */ }   // (v29.1: the piece turning in the splash, at full size)
   if (c) { await tap(c.x, c.y); log('  unlock: Close'); } else log('  UNLOCK: no Close');
   await wait(1500);
 }

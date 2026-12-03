@@ -61,8 +61,17 @@ const base = await p.evaluate(() => window.__enc.loadCheckpoint());
 say('base save keys', Object.keys(base || {}).join(','));
 const rows = [];
 let n = 0;
+/* a run in progress carries where he stood (`at`); one without it is a chapter-boundary save, which the engine opens at the
+   chapter's start with its film and no phase (main.js resumeRun): so each case stands him on the chapter's own spawn, read
+   from the chapter's source (an unloaded chapter is not in the page's registry yet) */
+const chFile = (function find(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = d + '/' + e.name;
+  if (e.isDirectory()) { const r = find(f); if (r) return r; } else if (e.name === CH + '.js') return f; } return null; })(new URL('../../src/chapters', import.meta.url).pathname);
+const spM = fs.readFileSync(chFile, 'utf8').match(/spawn:\s*\{\s*x:\s*([^,]+),\s*y:\s*([^,]+),\s*z:\s*([^,]+),\s*rot:\s*([^}]+?)\s*\}/);
+const num = (e) => Function('"use strict"; return (' + e + ')')();
+const SPAWN = { x: num(spM[1]), y: num(spM[2]), z: num(spM[3]), ry: num(spM[4]) };
+say('spawn of', CH, JSON.stringify(SPAWN));
 for (const ph of PHASES) {
-  const s = JSON.parse(JSON.stringify(base)); s.ch = CH; s.phase = ph; delete s.at;
+  const s = JSON.parse(JSON.stringify(base)); s.ch = CH; s.phase = ph; s.at = { ...SPAWN }; s.done = false;
   const e0 = errs.length;
   await continueFrom(s); const r = await read();
   rows.push([ph, r]);

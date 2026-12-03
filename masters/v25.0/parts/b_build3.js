@@ -1056,10 +1056,15 @@
       const run = play.run;
       after(resumed ? 1.0 : 0.6, () => { if (!live(run)) return;
         line('lc2w1', cast.lersi); queueGap(0.6);
-        queueFn(() => { if (!live(run)) return; pgBlockOn(false); whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, [[1.4, 1.6], [0.9, 2.5]], { speed: 0.9, ry: Math.PI }); }); });
+        queueFn(() => { if (!live(run)) return; pgBlockOn(false); whenReady(cast.pong, (P) => { personSit(P, false); personWalk(P, [[1.4, 1.6], [PONG_DOOR.x, PONG_DOOR.z]], { speed: 0.9, ry: Math.PI }); }); });
         line('pg2w1', cast.pong);
         queueFn(() => { if (live(run)) decideBegin(false); }); });
     }
+    /* (v29.1, R124: the Continue probe, tools/probes/oldsave.mjs) A CONTINUE INTO THE DECISION finds Pong where the
+       warning's walk leaves him: at the shutter (PONG_DOOR, the walk's last point, the endings' own), turned into the shop
+       as the walk ends. It stood him where he rose from the floor, beside the master (clearStage's cleared spot), so the
+       decision's world was not the one play reaches (before v29.1 he sat on his stool there, as wrong) */
+    function pongAtDoor() { pgBlockOn(false); whenReady(cast.pong, (P) => { P.group.visible = true; personPut(P, PONG_DOOR.x, PONG_DOOR.z, Math.PI, 0); seatNow(P, false); }); }
     function decideBegin(resumed) {
       setPhase('decide', { complete: false });
       /* (v25.2) he begins to pack as it opens (packTick); a Continue lands with him already bent to it */
@@ -1216,6 +1221,8 @@
       if (R.p === 'clearing' || R.p === 'decide') {
         play.examined = R.examined; play.cleared = R.cleared || R.p === 'decide';
         clearStage(play.cleared);
+        /* (v29.1, R124) at the shutter, where the warning's walk leaves him */
+        if (R.p === 'decide') pongAtDoor();
         if (R.knelt || R.p === 'decide') { yaw.position.x = CL.x; yaw.position.z = CL.z; yaw.rotation.y = faceLC(); pitch.rotation.x = -0.06;
           if (kit) kit.pose('lying', { y: KNEEL.y, yaw: faceLC(), span: KNEEL.span, pitchLo: KNEEL.lo, pitchHi: KNEEL.hi, secs: 0.05 }); }
         return 'clearing';
@@ -1233,7 +1240,7 @@
       if (R.p === 'decide') { play.knelt = play.bowed = play.examined = play.cleared = true; play.told = play.told || 'A'; }
       clearingBegin(play.knelt);
       if (play.knelt) kneel(true);
-      if (R.p === 'decide') { decideBegin(true); return; }
+      if (R.p === 'decide') { pongAtDoor(); decideBegin(true); return; }
       if (play.cleared) { warning(true); return; }
       if (play.examined) { objectiveFor('clearing', { complete: false }); return; }
       if (play.told) { after(0.6, examBegin); return; }
