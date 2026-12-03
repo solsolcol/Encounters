@@ -14,7 +14,8 @@ import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/phrshelf'; fs.mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+/* (v29.1, R116) W, H: a low phone (360 x 780, the house's VIEW=low) or any other size; two pixels a point */
+const ctx = await b.newContext({ viewport: { width: +(process.env.W || 390), height: +(process.env.H || 844) }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error' || /failed to load|threw/i.test(m.text())) errs.push('CONSOLE ' + m.text().slice(0, 200)); });
