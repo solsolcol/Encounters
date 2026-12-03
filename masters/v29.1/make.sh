@@ -97,3 +97,10 @@ mbed() { # name take seconds — a music bed: looped, padded, peak -3 (v24.34's)
   python3 ../v24.34/music/padloop.py music/w_$t.wav p_$n.wav
   enc $n p_$n.wav -3.0 -3.0 128k 2; rm -f p_$n.wav music/w_$t.wav; }
 mbed w4yardmus w4yardmus2_d 60
+# THE ARRIVAL'S MUSIC (R113, 3 Dec 2026: the check of "From the outside the creepy music should already start" found the
+# opening film's arrival at the samnak, the turn onto its lane to "Here, here! This is Ajahn's samnak.", still under the
+# score's khaen and the pickup's luk thung radio): ten seconds of the same take, from 59.0 s, faded in over 1.5 s and out
+# over its last 0.6, peak -3, so its swell (-13.8 dBFS RMS) lands 3.0 s in: the film cues it at 63.0, on the thunder at
+# 66.0 (e4c1.js; the score and the radio go down on the lane). `w4arrive`, a row of its own in main.js's STING_SAMPLE.
+(cd music && ffmpeg -v error -y -ss 59.0 -t 10.0 -i raw/w4yardmus2_d.mp3 -af "afade=t=in:st=0:d=1.5,afade=t=out:st=9.4:d=0.6" -ar 48000 -ac 2 w_arrive.wav)
+enc w4arrive music/w_arrive.wav -3.0 -3.0 128k 2; rm -f music/w_arrive.wav

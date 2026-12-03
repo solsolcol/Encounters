@@ -9776,7 +9776,10 @@
     /* (v24.24, L2-1 and Chad: "the music still cuts off too abruptly when going from the intro cutscene to the title" — the
        radio's song played on alone under the black, the loudest thing left, and the film's end cut it in 0.3 s: it goes
        off with the ignition) */
-    sfxFade(O.stop - 0.3, O.stop + 0.3, 'w4radio');
+    /* (v29.1, R113: "From the outside the creepy music should already start") it goes down as the pickup turns off the
+       road onto the samnak's lane, with the gravel: no Thai music from where the samnak is first seen. It had gone off with
+       the ignition, at the stop (v24.24) */
+    sfxFade(O.o7 + 1.0, O.o7 + 3.6, 'w4radio');
     sfx(51.6, 'pg1car', 1);                    // "This Ajahn very strong one, brother. Business, family, everything... you will see!"  (→ ~57.6)
     sfx(O.o6 + 1.1, 'w4drops', 0.4);           // the first fat drops on the windscreen
     sfx(58.2, 'q1pro5', 1);                    // "A Thai master... I did not know very well."  (→ ~62.8)
@@ -9790,7 +9793,13 @@
        cue but speech in 0.3 s, which cut it off at full under the black, the abrupt half of the hand-over */
     /* (v24.24: over four seconds from the engine's stop, not the last 1.85 — and the thunder's tail and the engine's dying,
        still sounding at the film's last frame, go down with the picture too, so nothing is left for the end to cut) */
-    sfxFade(O.stop - 0.2, O.end - 0.05, 'w4open');
+    /* (v29.1, R113) the score's khaen goes down on the samnak's lane (63.4 to 66.4), as the dark music the yard keeps in
+       play comes up under it: `w4arrive`, ten seconds of the yard's own take (masters/v29.1/make.sh), its swell on the
+       thunder at 66.0, its tail under "Here, here! This is Ajahn's samnak.", down with the picture. Until then the score
+       ran on to the black (v24.21, faded from the stop) */
+    sfxFade(O.o7 + 2.0, O.o7 + 5.0, 'w4open');
+    sfx(63.0, 'w4arrive', 0.7);
+    sfxFade(O.black - 0.6, O.end - 0.05, 'w4arrive');
     sfxFade(O.black - 0.6, O.end - 0.05, 'w4thunder');
     sfxFade(O.black - 0.6, O.end - 0.05, 'w4engoff');
     step(O.end, () => stage.films.end());

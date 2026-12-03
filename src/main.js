@@ -17307,6 +17307,8 @@ const STING_SAMPLE = {
      cutscenes") — the yard's and the room's beds in play, the storm film's, the lead-ins to endings A, B and D, the coda's */
   w4yardmus: ['w4yardmus', 1], w4roommus: ['w4roommus', 1], w4stormmus: ['w4stormmus', 1],
   w4endA0: ['w4endA0', 1], w4endB0: ['w4endB0', 1], w4endD0: ['w4endD0', 1], w4codamus: ['w4codamus', 1],
+  /* v29.1 (R113): the opening film's arrival at the samnak, the yard's dark take (masters/v29.1/make.sh) */
+  w4arrive: ['w4arrive', 1],
   /* v25.0 · episode 4 chapter 2: its voices, effects, beds and music (masters/v25.0/make.sh) */
   q2o1: ['q2o1', 1], cu2a1: ['cu2a1', 1], q2o2b: ['q2o2b', 1], cu2a1b: ['cu2a1b', 1], q2o2: ['q2o2', 1],
   q2o3: ['q2o3', 1], q2o4: ['q2o4', 1], q2till: ['q2till', 1], q2bag: ['q2bag', 1], q2jacket: ['q2jacket', 1],
