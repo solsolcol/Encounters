@@ -35,6 +35,16 @@ const ALL = {
   taken:     ['safe', 'CAFE', 0.55, 1.45, -1.45,  2.25, 0.95, -1.45, 0],                       // (4 Dec: Darren slumped as the taking-over left him)
   back:      ['sit', 'CAFE', 0.55, 1.45, -1.45,   2.25, 0.95, -1.45, 0],                       // (and sitting up again, himself)
   tap:       ['safe', 'CAFE', -1.55, 1.62, -5.35, -1.55, 1.0, -6.33, 0],
+  /* (build 6: the espresso machine from the staff's side and the customers', the grinder and the pothos on the back bar, the
+     monstera by the glass, the rubber plant by the bench's head end) */
+  espresso:  ['safe', 'CAFE', -1.2, 1.62, -5.5,   -1.2, 1.15, -4.6, 0],
+  custside:  ['safe', 'CAFE', -0.9, 1.62, -3.3,   -1.2, 1.2, -4.6, 0],
+  backbar:   ['safe', 'CAFE', -1.3, 1.62, -4.95,  -1.3, 1.05, -6.3, PHONE ? 74 : 62],
+  grinder:   ['safe', 'CAFE', -0.08, 1.45, -5.4,  -0.08, 1.15, -6.26, 0],
+  pothos:    ['safe', 'CAFE', -2.0, 1.45, -5.4,   -2.22, 1.05, -6.28, 0],
+  monstera:  ['safe', 'CAFE', -0.7, 1.62, 1.0,    -2.2, 0.6, 2.58, 0],
+  monwin:    ['safe', 'CAFE', -1.5, 1.2, 1.6,     -1.9, 0.7, 2.8, PHONE ? 74 : 62],
+  rubber:    ['safe', 'CAFE', 0.9, 1.62, -1.0,    2.25, 0.5, -2.7, 0],
   till:      ['safe', 'CAFE', -1.1, 1.62, -3.2,   -2.4, 1.35, -4.6, 0],
   store:     ['safe', 'CAFE', 1.55, 1.62, -5.6,   1.55, 1.2, -8.6, 0, [0, 1, 1]],
   instore:   ['safe', 'CAFE', 1.4, 1.62, -6.9,   -2.0, 0.9, -7.7, 0, [0, 1, 0]],

@@ -998,6 +998,11 @@ ASSETS = {
     'w52chair':     ('assets/w52chair.glb', True, False),     # the cafe chair (Meshy his way, 4 Dec): a dark walnut bentwood bistro chair, 0.85 tall, seat 0.46; half the tables carry two upturned on them after closing
     'w52amulet':    ('assets/w52amulet.glb', True, False),     # Darrens Yin amulet (Phrai Krasip, docs/research/V30.0-YIN.md; Meshy his way): a carved bone ghost face, 0.105 tall with its cord loop. FAULT put to Chad: Meshy made the clear case solid (RECORD.md)
     'w52jacket':    ('assets/w52jacket.glb', True, False),     # Darrens navy zip jacket hanging from its own small brass hook (Meshy his way, 4 Dec), 0.70 tall
+    'w52espresso':  ('assets/w52espresso.glb', True, False),     # the cafe's two-group espresso machine (Meshy his way, 4 Dec; read as brushed steel at prep, build 6): 0.76 x 0.50, on the counter facing the staff
+    'w52grinder':   ('assets/w52grinder.glb', True, False),     # the cafe's coffee grinder cut from the espresso picture (Meshy his way; brushed steel), 0.60 tall, on the back bar
+    'w52monstera':  ('assets/w52monstera.glb', True, False),     # a monstera in a terracotta pot cut from the plants picture (Meshy his way; its stray leaf dropped, build 6), 0.90 tall, by the glass
+    'w52pothos':    ('assets/w52pothos.glb', True, False),     # a small pothos in a white pot cut from the plants picture (Meshy his way), 0.35 tall, on the back bar
+    'w52rubber':    ('assets/w52rubber.glb', True, False),     # a rubber plant in a grey pot cut from the plants picture (Meshy his way), 0.70 tall, by the bench's head end
     # <<< e5c2 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1183,7 +1188,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # >>> e5c2 keys (masters/v30.0/keys.py) >>>
            'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table',
            'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass',
-           'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
+           'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso',
+           'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber',
            # <<< e5c2 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

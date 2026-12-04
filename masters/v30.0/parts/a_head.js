@@ -13,18 +13,11 @@
    its 6 the tug of war, its 7 the decision, its 8 the four endings, its 9 the lesson card, its 10 the films, its 11 the
    sound); docs/V30.0-E5C2-BUILD.md is where the build stands (read it first).
 
-   WHAT THIS FILE IS TODAY: THE SKELETON (the tracker's M1). The chapter's data and every word of it are in place; its
-   places, its people, its play and its films are stand-ins, each marked where it stands with the piece that builds it:
-     TODO-WORLD   the places (b_world.js: plain shells of the café after closing, its street, the back lane, the bus stop,
-                  and Grandmaster Pho's room in Thailand; the plan's 3 and 10)
-     TODO-CAST    Darren (c_cast.js: one of the game's own men wears the role until his own body lands, p52darren; M3)
-     TODO-PLAY    a phase's play (c_play.js: one thing to press for each order; the tug of war the engine's own kind at
-                  its own numbers, ENGINE's eighty-third seam; the plan's 5 and 6)
-     TODO-FILM    a film or an ending (z_tail.js, y_endings.js: its lines shown over a held picture; the plan's 5, 8, 10)
-     TODO-SOUND   a line's take and its measured length (lines.json; every length here is PROVISIONAL), the two languages,
-                  the beds, the music, the effects (the plan's 11)
-   A line whose take has not landed is shown as a caption for its provisional length, so the skeleton can be walked and
-   read from its first frame to its four endings.
+   WHAT THIS FILE IS (begun 4 Dec 2026 as the tracker's M1 skeleton; built since): the places (b_world.js), Darren's own body
+   (c_cast.js), the play (c_play.js: the three orders, the tug of war, the water, the confession, the thread in Spirit
+   Vision, the question), the films (c_yfilm.js, z_tail.js, y_endings.js), the voices and the sound (a_sounds.js; the play's
+   own beds and sounds in c_play.js, build 6). A line whose take has not landed would be shown as a caption for its length,
+   so a beat chained on a line never stops (none is missing today).
 
    CHAD'S DIRECTION (4 Dec 2026, the plan's 0): the café after closing (R8); Darren, no apron (R8: "Darren but no apron");
    a small Yin amulet in a clear case (R8); lesson card 1 (R8); the choice and its four answers as written, Grandmaster
@@ -159,16 +152,19 @@
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 4 chapters 4 and 5 and episode 5 chapter 1 tuned it): offered from
        the first play (the plan's 6); the dark glow over Darren, thickest at his forehead (ctx.spiritAura), the thread from the
        amulet (ctx.spirit), Grandmaster Pho's gold in the call. Its reach is the café and the street through its glass.
-       TODO-SOUND: its own two sounds (u52...), never another chapter's; until they land it is silent */
+       Its own two sounds (build 6): chapter 4's, copied under this chapter's names (u52vison, u52visoff: v7.1), as episode 5
+       chapter 1 copies them; no bed of its own: the café's and the Pee's murmur play under it (c_play.js) */
     vision: { rmax: 70, sky: 70, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
-              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1 },
+              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
+              sound: { on: 'u52vison', off: 'u52visoff', vol: 0.85 } },
     /* (in the run from its first build: Chad's rule of v27.0, every build a full release; never a preview chapter) */
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v30.0/keys.py (edit its table, not this list) >>> */
       'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
       'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
-      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
+      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso', 'w52grinder',
+      'w52monstera', 'w52pothos', 'w52rubber',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
          and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's
@@ -186,9 +182,12 @@
     items: [],
 
     musicVol: 0,
-    /* THE BEDS (the plan's 11) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat.
-       TODO-SOUND: none yet (u52...: the café, the back lane, the bus stop, Thailand; the tug of war's line) */
-    ambience: { beds: [] },
+    /* THE BEDS (the plan's 11) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
+       (c_play.js bedsTick, build 6): the café after closing, its fridge's hum, the drone and the Pee's murmur while Darren
+       is held, the tug of war's music, the wall clock and his breath under it, the confession's music. A film's own are its
+       sfx cues (z_tail.js, y_endings.js): under a film every one of these is 0 */
+    ambience: { beds: [['u52bcafe', 0], ['u52fridge', 0], ['u52drone', 0], ['u52pee', 0], ['u52m3tug', 0], ['u52m6conf', 0],
+                       ['u52clock', 0], ['u52breath', 0, 0, 1]] },
     voiceLine: null,
 
     words: {
@@ -218,6 +217,9 @@
       // SIT WITH HIM (the plan's 5, beat 6)
       objWater: 'Get him some water.',
       objSit: 'Sit with him.',
+      /* (the thread, the plan's 5 beat 6: "Spirit Vision on it: a faint dark thread from the amulet to him"; the order is mine,
+         so the beat is guaranteed to be seen before the question opens: v21.17; a press of the eye: v21.9) */
+      objThread: 'Look at the amulet with your Spirit Vision.',
       hotTap: 'Fill a glass',
       hotSit: 'Sit down',
       /* (the decision's thing to press, the amulet set on the table between them; mine) */

@@ -112,5 +112,35 @@
   "key": "w52jacket",
   "file": "assets/w52jacket.glb",
   "note": "Darrens navy zip jacket hanging from its own small brass hook (Meshy his way, 4 Dec), 0.70 tall"
+ },
+ {
+  "group": "things",
+  "key": "w52espresso",
+  "file": "assets/w52espresso.glb",
+  "note": "the cafe's two-group espresso machine (Meshy his way, 4 Dec; read as brushed steel at prep, build 6): 0.76 x 0.50, on the counter facing the staff"
+ },
+ {
+  "group": "things",
+  "key": "w52grinder",
+  "file": "assets/w52grinder.glb",
+  "note": "the cafe's coffee grinder cut from the espresso picture (Meshy his way; brushed steel), 0.60 tall, on the back bar"
+ },
+ {
+  "group": "things",
+  "key": "w52monstera",
+  "file": "assets/w52monstera.glb",
+  "note": "a monstera in a terracotta pot cut from the plants picture (Meshy his way; its stray leaf dropped, build 6), 0.90 tall, by the glass"
+ },
+ {
+  "group": "things",
+  "key": "w52pothos",
+  "file": "assets/w52pothos.glb",
+  "note": "a small pothos in a white pot cut from the plants picture (Meshy his way), 0.35 tall, on the back bar"
+ },
+ {
+  "group": "things",
+  "key": "w52rubber",
+  "file": "assets/w52rubber.glb",
+  "note": "a rubber plant in a grey pot cut from the plants picture (Meshy his way), 0.70 tall, by the bench's head end"
  }
 ]

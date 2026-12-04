@@ -13,18 +13,11 @@
    its 6 the tug of war, its 7 the decision, its 8 the four endings, its 9 the lesson card, its 10 the films, its 11 the
    sound); docs/V30.0-E5C2-BUILD.md is where the build stands (read it first).
 
-   WHAT THIS FILE IS TODAY: THE SKELETON (the tracker's M1). The chapter's data and every word of it are in place; its
-   places, its people, its play and its films are stand-ins, each marked where it stands with the piece that builds it:
-     TODO-WORLD   the places (b_world.js: plain shells of the café after closing, its street, the back lane, the bus stop,
-                  and Grandmaster Pho's room in Thailand; the plan's 3 and 10)
-     TODO-CAST    Darren (c_cast.js: one of the game's own men wears the role until his own body lands, p52darren; M3)
-     TODO-PLAY    a phase's play (c_play.js: one thing to press for each order; the tug of war the engine's own kind at
-                  its own numbers, ENGINE's eighty-third seam; the plan's 5 and 6)
-     TODO-FILM    a film or an ending (z_tail.js, y_endings.js: its lines shown over a held picture; the plan's 5, 8, 10)
-     TODO-SOUND   a line's take and its measured length (lines.json; every length here is PROVISIONAL), the two languages,
-                  the beds, the music, the effects (the plan's 11)
-   A line whose take has not landed is shown as a caption for its provisional length, so the skeleton can be walked and
-   read from its first frame to its four endings.
+   WHAT THIS FILE IS (begun 4 Dec 2026 as the tracker's M1 skeleton; built since): the places (b_world.js), Darren's own body
+   (c_cast.js), the play (c_play.js: the three orders, the tug of war, the water, the confession, the thread in Spirit
+   Vision, the question), the films (c_yfilm.js, z_tail.js, y_endings.js), the voices and the sound (a_sounds.js; the play's
+   own beds and sounds in c_play.js, build 6). A line whose take has not landed would be shown as a caption for its length,
+   so a beat chained on a line never stops (none is missing today).
 
    CHAD'S DIRECTION (4 Dec 2026, the plan's 0): the café after closing (R8); Darren, no apron (R8: "Darren but no apron");
    a small Yin amulet in a clear case (R8); lesson card 1 (R8); the choice and its four answers as written, Grandmaster
@@ -245,16 +238,19 @@
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 4 chapters 4 and 5 and episode 5 chapter 1 tuned it): offered from
        the first play (the plan's 6); the dark glow over Darren, thickest at his forehead (ctx.spiritAura), the thread from the
        amulet (ctx.spirit), Grandmaster Pho's gold in the call. Its reach is the café and the street through its glass.
-       TODO-SOUND: its own two sounds (u52...), never another chapter's; until they land it is silent */
+       Its own two sounds (build 6): chapter 4's, copied under this chapter's names (u52vison, u52visoff: v7.1), as episode 5
+       chapter 1 copies them; no bed of its own: the café's and the Pee's murmur play under it (c_play.js) */
     vision: { rmax: 70, sky: 70, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
-              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1 },
+              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
+              sound: { on: 'u52vison', off: 'u52visoff', vol: 0.85 } },
     /* (in the run from its first build: Chad's rule of v27.0, every build a full release; never a preview chapter) */
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v30.0/keys.py (edit its table, not this list) >>> */
       'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
       'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
-      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
+      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso', 'w52grinder',
+      'w52monstera', 'w52pothos', 'w52rubber',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
          and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's
@@ -272,9 +268,12 @@
     items: [],
 
     musicVol: 0,
-    /* THE BEDS (the plan's 11) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat.
-       TODO-SOUND: none yet (u52...: the café, the back lane, the bus stop, Thailand; the tug of war's line) */
-    ambience: { beds: [] },
+    /* THE BEDS (the plan's 11) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
+       (c_play.js bedsTick, build 6): the café after closing, its fridge's hum, the drone and the Pee's murmur while Darren
+       is held, the tug of war's music, the wall clock and his breath under it, the confession's music. A film's own are its
+       sfx cues (z_tail.js, y_endings.js): under a film every one of these is 0 */
+    ambience: { beds: [['u52bcafe', 0], ['u52fridge', 0], ['u52drone', 0], ['u52pee', 0], ['u52m3tug', 0], ['u52m6conf', 0],
+                       ['u52clock', 0], ['u52breath', 0, 0, 1]] },
     voiceLine: null,
 
     words: {
@@ -304,6 +303,9 @@
       // SIT WITH HIM (the plan's 5, beat 6)
       objWater: 'Get him some water.',
       objSit: 'Sit with him.',
+      /* (the thread, the plan's 5 beat 6: "Spirit Vision on it: a faint dark thread from the amulet to him"; the order is mine,
+         so the beat is guaranteed to be seen before the question opens: v21.17; a press of the eye: v21.9) */
+      objThread: 'Look at the amulet with your Spirit Vision.',
       hotTap: 'Fill a glass',
       hotSit: 'Sit down',
       /* (the decision's thing to press, the amulet set on the table between them; mine) */
@@ -359,7 +361,8 @@
     counter: 'w52counter', till: 'w52till', table: 'w52table', bench: 'w52bench', shelf: 'w52shelf', menu: 'w52menu',
     clock: 'w52clock', sign: 'w52sign', hook: 'w52hook', bin: 'w52bin', busstop: 'w52busstop', cup: 'w52cup',
     kopi: 'w52kopi', saucer: 'w52saucer', glass: 'w52glass',
-    espresso: 'w52espresso', chair: 'w52chair', plant: 'w52plant', jacket: 'w52jacket'
+    espresso: 'w52espresso', chair: 'w52chair', jacket: 'w52jacket',
+    grinder: 'w52grinder', monstera: 'w52monstera', pothos: 'w52pothos', rubber: 'w52rubber'
   };
 
   function build(ctx) {
@@ -3563,7 +3566,10 @@
     /* (the till faces the staff: its screen to -z) */
     place('till', WK.till, TILL.x, TILL.y, TILL.z, Math.PI, { done: (m) => m.traverse(q => { if (!q.isMesh) return;
       for (const mt of [].concat(q.material)) if (mt && /screen/i.test(mt.name || '')) { mt.emissive = new THREE.Color(0x6a90c8); mt.emissiveIntensity = 0.9; things.tillScreen = mt; } }) });
-    place('espresso', WK.espresso, -1.2, COUNTER.top, -4.62, Math.PI);
+    /* (the machine's body 0.65 deep to its drip tray's front, the group handles 10 cm more: its back 3 cm in from the customers'
+       edge, its drip tray 3 cm in from the staff's, the handles out over the staff's side as a real machine's; build 6, measured
+       slice by slice) */
+    place('espresso', WK.espresso, -1.2, COUNTER.top, -4.60, Math.PI);
     place('shelf', WK.shelf, SHELF.x, SHELF.y, SHELF.z, Math.PI / 2);
     place('menu', WK.menu, -0.55, 1.72, CAFE_IN.z0 + 0.017, 0);
     place('hook', WK.hook, 2.25, 1.6, CAFE_IN.z0 + 0.042, 0);
@@ -3620,6 +3626,11 @@
       many(WK.cup, L, cafeG, 0.02);
       const G = []; for (let i = 0; i < 5; i++) G.push({ x: -1.62 + i * 0.09, y: 1.838, z: BACKBAR.z0 + 0.12, ry: 0 });
       many(WK.glass, G, cafeG, 0.02); }
+    /* ON THE BACK BAR (build 6): the grinder at its +x end, its fork to the staff (+z), its back 2 cm off the upstand, seen from
+       the room in the gap past the counter's end (at x -0.6 the room saw it through the empty cake case's glass, a grinder in
+       the case); a pothos at its -x end under the cups' shelf (0.35 tall: its top 0.57 under the shelf) */
+    place('grinder', WK.grinder, -0.08, BACKBAR.top, BACKBAR.z0 + 0.04 + 0.2, 0);
+    place('pothos', WK.pothos, -2.22, BACKBAR.top, BACKBAR.z0 + 0.05 + 0.17, 0);
 
     /* ================================================================ THE SEATING (the front half): the bench seat along the
        +x wall (w52bench), Darren's table before it (w52table) with the two cups of kopi on it and his chair across
@@ -3655,7 +3666,11 @@
     place('wallclock', WK.clock, CLOCK.x - 0.02, CLOCK.y, CLOCK.z, -Math.PI / 2, { done: (m) => clockHands(m) });
     place('sign', WK.sign, 0, 1.42, -0.03, 0, { parent: things.frontDoorPivot });
     things.sign.position.set(-(DOOR_FRONT.x1 - DOOR_FRONT.x0) / 2, 1.42, -0.03);   // (in the door's frame: on its glass, inside, CLOSED to the street)
-    place('plantA', WK.plant, -2.22, 0, 2.72, 0.4); place('plantB', WK.plant, 2.3, 0, -2.7, 1.1);
+    /* THE PLANTS (build 6): a monstera in the corner by the glass (0.78 by 0.56 by 0.9 tall: turned its narrow way to the -x wall,
+       2 cm off it and the glass, 7 cm clear of the window table), a rubber plant by the bench's head end (0.4 by 0.3 by 0.7, 15 cm
+       off the bench, clear of Darren's arms where he lies); their collision their pots (measured: 0.3 and 0.22 across) */
+    place('monstera', WK.monstera, -2.2, 0, 2.58, Math.PI / 2, { solid: [0.36, 0.36, 0.9] });
+    place('rubber', WK.rubber, 2.25, 0, -2.7, Math.PI / 2, { solid: [0.26, 0.26, 0.7] });
     /* THE PENDANTS: black enamel domes on cords from small ceiling roses; three over the counter and the one over Darren's
        table lit (the service lights left on), the four over the other tables off */
     const PENDANTS = [{ x: -2.0, z: COUNTER.cz, y: 2.05, on: 'counter' }, { x: -1.25, z: COUNTER.cz, y: 2.05, on: 'counter' }, { x: -0.5, z: COUNTER.cz, y: 2.05, on: 'counter' },
@@ -6340,8 +6355,9 @@
     /* THE RECEIPTS a phase can carry on the phase string:
          safe   t the table moved, l him laid on the bench, c him checked on, v Spirit Vision opened on him (his line heard)
          tug    (none: the event is one beat, and a Continue opens its brief again)
-         sit    w the water brought, s sat with him (the confession heard, the amulet on the table) */
-    const RECEIPTS = { safe: ['t', 'l', 'c', 'v'], tug: [], sit: ['w', 's'], ask: [] };
+         sit    w the water brought, s sat with him (the confession heard, the amulet on the table)
+         ask    e the thread seen through Spirit Vision (the question then opens; a Continue after it opens the question) */
+    const RECEIPTS = { safe: ['t', 'l', 'c', 'v'], tug: [], sit: ['w', 's'], ask: ['e'] };
     const play = { run: 0, busy: false, found: new Set() };
     let phase = null, booted = false, decOpen = false, lookName = 'CAFE';
     const live = (run) => alive && run === play.run;
@@ -6362,6 +6378,7 @@
     function book(p) {
       phase = p; play.found = new Set();
       if (kit) { kit.setPhase(p + ':'); kit.objective(null); kit.waypoint(null); if (kit.visionUrge) kit.visionUrge(false); }
+      strain.urge = false;
     }
 
     /* ---------------------------------------------------------------- the light of each phase (the chapter's own presets) */
@@ -6509,15 +6526,30 @@
       if (g && g.parent) g.parent.remove(g);
       if (g) FL.held.delete(g);
       if (FL.held.size) return;
-      for (const c of FL.hid) c.visible = true; FL.hid.clear();
+      /* (his arms stay out of the root while the chapter plays: flNoArms; given back only as the chapter is left) */
       if (FL.root && FL.rootVis != null) FL.root.visible = FL.rootVis; FL.rootVis = null;
+    }
+    /* (build 6: AND NO HAND OF HIS AT REST. The engine draws his right hand at its walking rest in every chapter's play; here,
+       sitting across the table from Darren, it hung flat at the foot of the picture, fingers out, a hand nobody holds so (R17:
+       shown right, or not shown; this part's own word above: no hand of his is drawn). So on every frame but a film's his arms
+       are kept out of the hands' root (derived on the frame, v11.1: the engine shows them again after a film, and this hides
+       them again before a frame of play is drawn); a film hides them itself (noHands); they are given back as the chapter is
+       left (flRestore(true)). No light of the root is touched, so the light count never changes on screen: v15.1) */
+    function flNoArms(st) {
+      if (st === 'cine') return;
+      const root = FL.root || (st === 'play' ? flRoot() : null); if (!root) return;
+      for (const c of root.children) if (!FL.held.has(c) && c.visible && !hasLight(c)) { FL.hid.add(c); c.visible = false; }
     }
     /* a thing floated before him: `name` its place in FLOAT52; null puts it away */
     function carry(g, name) { if (!g) return; if (name) FL.held.set(g, { at: FLOAT52[name], k: 0 }); else flPutAway(g); }
     function flTick(wdt, st) {
+      flNoArms(st);
       for (const [g, H] of FL.held) { H.k = Math.min(1, H.k + (wdt || 0) / 0.5); if (st === 'cine') g.visible = false; else flShow(g, H.at, H.k); }
     }
-    function flRestore() { for (const g of [...FL.held.keys()]) flPutAway(g); }
+    function flRestore(leaving) {
+      for (const g of [...FL.held.keys()]) flPutAway(g);
+      if (leaving) { for (const c of FL.hid) c.visible = true; FL.hid.clear(); }
+    }
     /* the glass of water he brings (TODO-THINGS: a real glass, w52...; a plain stand-in until it lands) */
     const glass52 = (() => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.1, 20), M({ color: 0xcfe0ea, roughness: 0.1, transparent: true, opacity: 0.5, depthWrite: false })); owned.push(m.geometry); g.add(m); g.name = 'the glass of water (stand-in)'; return g; })();
     /* HIS PHONE, its screen to him (the call's phone is the film's: this is the play's, for a film that hands to play with it,
@@ -6595,6 +6627,7 @@
     }
     /* Spirit Vision opened on him: the murmur he cannot make out (his line, once) */
     function onVision(on) {
+      if (on && phase === 'ask' && thread.asked && !play.found.has('e')) { threadSeen(); return; }
       if (!on || phase !== 'safe' || play.found.has('v')) return;
       got('v'); say('zv52k1');                                 // "It's saying something. I can't make out any of it."
     }
@@ -6602,12 +6635,18 @@
     /* ================================================================ PLAY II · THE TUG OF WAR (the plan's 6): the engine's
        own kind, `tug` (ENGINE, M2: the eighty-third seam, docs/V30.0-E5C2-SEAMS.md): the line from the foot of the screen
        to his forehead, the warned pull-backs, the cost through evCut, the strength that always runs out. The wall clock runs
-       10:14 to 10:57 with the strength he spends (1 - ts: the seam's own suggestion). TODO-PLAY: its numbers, its heart
-       (kit.pulse), its sound, Darren's shaking with it */
+       10:14 to 10:57 with the strength he spends (1 - ts: the seam's own suggestion). Its numbers the seam's own (about
+       45 s of holding to spend him: drain 0.025 a second, a pull-back every 3.6 to 6 s warned 0.9 s). Build 6, the plan's 11:
+       the taut line's creak as a hold begins, the yank's snap on every pull-back and the breath knocked out of him on one held
+       through, his heart (kit.pulse) quicker as his strength runs down, his breath shortening under the music with it (the
+       beds: bedsTick); Darren trembling as a pull-back is warned and jolted as it comes. His sight is shut as it begins (an
+       event takes every input: the eye could not be shut again until it ends) */
     const TUG = { from: [10, 14], to: [10, 57] };
     function clockOf(k) { const m0 = TUG.from[0] * 60 + TUG.from[1], m1 = TUG.to[0] * 60 + TUG.to[1], m = Math.round(m0 + (m1 - m0) * c01(k)); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
     function tugBegin() {
       lookAt0(LOOK_OF.tug); warm('tug');
+      if (kit && kit.vision) kit.vision(false);
+      tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0; tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false;
       worldPhase('tug'); darrenLaid();
       /* (looking down at his forehead from where he stands at Darren's head) */
       { const H = SPOT.head, dx = H.x - yaw.position.x, dz = H.z - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(H.y - EYE, Math.hypot(dx, dz)); }
@@ -6617,10 +6656,29 @@
       after(0.6, () => { if (!live(run) || !kit || !kit.event) return;
         const brief = W.evTugBrief + ' ' + (TOUCHY ? W.evTugTouch : W.evTugKey);
         kit.event({ kind: 'tug', label: W.evTugTitle, brief, at: () => SPOT.head,
-                    onLevel: (tm, ts) => { if (live(run) && WORLD.clock) WORLD.clock(clockOf(1 - ts)); } })
+                    onLevel: (tm, ts, held, state, info) => { if (!live(run)) return; if (WORLD.clock) WORLD.clock(clockOf(1 - ts)); tugLevel(ts, held, state, info); },
+                    onYank: (rep) => { if (live(run)) tugYank(rep); } })
           .then(r => { if (!live(run) || !r || r.aborted) return; tugDone(); }); });
     }
+    /* the tug's sound and his body, every frame of it (its numbers: the seam's report) */
+    const tug52 = { held: false, creakAt: 0, bpm: 0 };
+    function tugLevel(ts, held, state, info) {
+      tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done'; tugMix.warnK = state === 'warn' ? ((info && info.warnK) || 0) : 0;
+      shake52.k = state === 'warn' ? 0.35 + 0.65 * tugMix.warnK : 0;
+      /* (the creak as a hold begins: its take rises over 3.9 s, so one at most every 2.4 s) */
+      if (held && !tug52.held && dayClock.t >= tug52.creakAt) { sfx52('u52creak', 0.3, 0); tug52.creakAt = dayClock.t + 2.4; }
+      tug52.held = !!held;
+      /* (his heart: 96 a minute as it begins, 160 as his strength runs out) */
+      const bpm = Math.round(96 + 64 * (1 - ts));
+      if (kit && kit.pulse && Math.abs(bpm - tug52.bpm) >= 4) { tug52.bpm = bpm; kit.pulse({ bpm, secs: 1.5, sound: 'u52heart', vol: 0.36 }); }
+    }
+    function tugYank(rep) {
+      sfx52('u52yank', 0.45, 0); shake52.jolt = 1;
+      if (rep && rep.result === 'held') { const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.5, 0); }); if (kit && kit.pulse) kit.pulse({ kick: true }); }
+    }
     function tugDone() {
+      if (kit && kit.pulse) kit.pulse(null);
+      tugMix.on = false; shakeOff();
       if (WORLD.clock) WORLD.clock(clockOf(1));
       book('sit');
       film('call', () => film('teach', () => { worldPhase('sit'); sitBegin([]); }));
@@ -6640,6 +6698,7 @@
     function fetchWater() {
       if (phase !== 'sit' || play.busy || play.found.has('w')) return false;
       got('w'); kit.objective(null, { complete: true });
+      sfx52('u52tap', 0.45, panTo(SPOT.tap.x, SPOT.tap.z));    // (the tap run into the glass: build 6)
       carry(glass52, 'glass');                                 // (the glass floats before him: R17)
       objectiveFor();
       return true;
@@ -6653,14 +6712,15 @@
       if (kit.fade) kit.fade(1, 0.3);
       after(0.4, () => { if (!live(run)) return;
         carry(glass52, null); WORLD.glassOn(true); WORLD.amuletAt('table');
-        const A = STATION.ask.at; yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.2;
+        sfx52('u52glass', 0.4, 0);                             // (the glass set down by him, in the dark)
+        seatHim();
         if (kit.fade) kit.fade(0, 0.6);
         after(0.7, () => { if (!live(run)) return;
           say('dr52s1');                                       // the confession
           andThen(() => { got('s'); play.busy = false; confessed(); }); }); });
       return true;
     }
-    /* the amulet on the table between them (TODO-THINGS: w52amulet), the thread in Spirit Vision (TODO-PLAY), the decision */
+    /* the amulet on the table between them (w52amulet), the thread in Spirit Vision (build 6: THE THREAD, below), the decision */
     function confessed() {
       if (phase !== 'sit') return;
       book('ask'); askBegin();
@@ -6673,21 +6733,239 @@
       decOpen = true;
       if (getState() === 'play') startDecision();
     }
+    /* (build 6, the plan's 5 beat 6: "Spirit Vision on it: a faint dark thread from the amulet to him". A beat that matters is
+       guaranteed to be seen (v21.17): the question opens only once he has looked at the amulet through his sight, by a press of
+       the eye (v21.9: never a timer for looking), the eye asking for it; his sight already open, it is seen at once. The thread
+       stands 3.6 s, then the order is done and the question opens. A Continue after it (`ask:e`) opens the question) */
+    /* SEATED IN HIS CHAIR ACROSS THE TABLE (build 6: "Sit with him" stood him at his chair's place at standing height, 1.62,
+       the table and the amulet under the foot of the picture). As episode 5 chapter 1 seats him (kit.pose 'lying' holds the eye
+       low, kit.root keeps him there): his eyes at the films' own height in that chair (c_yfilm.js TABLE_EYE, 1.18), looking
+       down on the amulet with Darren above it, the look free about the table and the bench; let go by playClear */
+    /* (the look as he sits: on a desk -0.3, the amulet low in the picture, Darren's face above it; on a phone -0.14, as the stats
+       stand over the picture's top fifth there: at -0.36 his face stood under them, the amulet then at the foot of the picture.
+       Measured from his chair: his face 1.28 m off at +5 degrees, the amulet 0.62 m off at -34) */
+    const SEAT52 = { y: 1.18, span: 1.15, lo: -0.95, hi: 0.5, get pitch() { return isNarrow() ? -0.14 : -0.3; } };
+    let seated52 = false;
+    function seatHim() {
+      if (!kit) return;
+      const A = STATION.ask.at;
+      yaw.position.set(A.x, SEAT52.y, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = SEAT52.pitch;
+      if (kit.pose) kit.pose('lying', { y: SEAT52.y, yaw: A.ry, span: SEAT52.span, pitchLo: SEAT52.lo, pitchHi: SEAT52.hi, secs: 0.05 });
+      if (kit.root) kit.root(true);
+      seated52 = true;
+    }
+    function unseat52() { if (seated52 && kit && kit.root) kit.root(false); seated52 = false; }
     function askBegin() {
       lookAt0(LOOK_OF.ask); warm('ask');
+      if (!seated52) seatHim();
       WORLD.glassOn(true); WORLD.amuletAt('table'); WORLD.parcelAt('none');
       if (kit) { kit.objective(null, { complete: false }); kit.waypoint(null); }
-      const run = play.run; after(1.2, () => { if (live(run)) openDecision(); });
+      thread.asked = false; thread.shown = false;
+      const run = play.run;
+      if (play.found.has('e')) { after(1.2, () => { if (live(run)) openDecision(); }); return; }
+      after(1.0, () => { if (!live(run)) return;
+        thread.asked = true;
+        if (visOpen()) { threadSeen(); return; }
+        thread.shown = true;
+        if (kit) { kit.objective(W.objThread); kit.waypoint(SPOT.amulet); } });
+    }
+    function threadSeen() {
+      if (play.busy || play.found.has('e')) return;
+      play.busy = true; const run = play.run;
+      if (kit) kit.waypoint(null);
+      const done = () => { if (!live(run)) return;
+        if (thread.hold) { after(0.5, done); return; }         // (a probe's hold, to photograph the thread: stage.dbg.thread)
+        play.busy = false; got('e');
+        if (kit) kit.objective(null, thread.shown ? { complete: true } : undefined);
+        after(0.8, () => { if (live(run)) openDecision(); }); };
+      after(3.6, done);
     }
 
-    /* ================================================================ THE PLAY'S SOUND (the plan's 11; TODO-SOUND). The
-       sounds each phase can ask for are warmed as it begins (v10.2); the lines are warmed by their place */
+    /* ================================================================ THE PLAY'S SOUND (the plan's 11; build 6: until then the
+       play was silent but for its voices, every sound the films'). The sounds each phase can ask for are warmed as it begins
+       (v10.2), its lines with them.
+       THE BEDS (a_head.js `ambience`), eased by phase and beat: the café after closing; in `safe` under it the low drone that
+       took the fridge's place at the turn, up once he has checked on him (the plan's 5 beat 2), and while his sight is open
+       the Pee's murmur in it; in the tug of war its music, the wall clock, the drone and the murmur up as each pull-back is
+       warned, his breath shortening as his strength runs down (its rate raised with it); after the call the fridge's hum back
+       (the room a room again) and the confession's music, under the question too. Under a film, and under the cards after an
+       ending (e5c1's R107), every one is 0: a film's own are its cues. LEVELS (v5.26): the café's where the opening film leaves
+       it (0.5); the rest by their measured loudness (masters/v30.0/sound/measures-out.json: about -14.5 dBFS each, the café's
+       -27.3, the murmur's -20.4, the tug's music -12.2, the confession's -13.0) to sit at -31 to -37 dBFS, the music at about
+       -27; every bed is ducked under a voice by the engine */
+    /* (a bed's short name is never a sound's name: the assembler reads quoted names: the clock's is episode 1's) */
+    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth'];
+    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath' };
+    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6 };
+    const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
+    const BEDS = { mix: {}, at: {} };
+    for (const k of BED_NAMES) BEDS.mix[k] = 0;
+    DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BEDS.at[k] = i; });
+    const tugMix = { ts: 1, warnK: 0, on: false };
+    const visOpen = () => { const v = kit && kit.vision ? kit.vision() : null; return !!(v && (v.on || v.held)); };
+    function bedsTick(wdt, st) {
+      if (!(wdt > 0)) return;
+      const want = {}; for (const k of BED_NAMES) want[k] = 0;
+      const B = DATA.ambience.beds;
+      if (BED_ON.has(st) && phase) {
+        const sight = visOpen();
+        if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; }
+        else if (phase === 'tug') {
+          const spent = 1 - tugMix.ts;
+          want.cafe = 0.3; want.drone = 0.13 + 0.1 * tugMix.warnK; want.pee = 0.14 + 0.16 * tugMix.warnK; want.m3 = tugMix.on ? 0.2 : 0.1;
+          want.wallclk = 0.1; want.brth = tugMix.on ? 0.05 + 0.1 * spent : 0;
+          if (B[BEDS.at.brth]) B[BEDS.at.brth][3] = 1 + 0.35 * spent;
+        }
+        else { want.cafe = 0.5; want.fridge = 0.07; want.m6 = 0.18; want.wallclk = 0.05; if (phase === 'ask' && sight) want.pee = 0.06; }
+      }
+      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
+    }
+    /* THE PLACE'S OWN SMALL SOUNDS (v21.13): one at a time from a seeded stream on the play's clock, each panned to where it
+       comes from, held back while a voice speaks, only in the phases they fit, rewound by reset(): the espresso machine
+       ticking as it cools, a motorbike and a far bus through the glass, now and then a gecko on the wall outside (where each
+       comes from: atMachine the machine on the counter, atStreet the road through the glass) */
+    const AMB_AT = { atMachine: () => [-1.2, -4.6], atStreet: () => [0.6, 7.0] };
+    const AMB52 = {
+      safe: { gap: [6.0, 11.0], list: [['u52espresso', 0.2, 'atMachine'], ['u52moto', 0.15, 'atStreet'], ['u52bus', 0.11, 'atStreet'], ['u52gecko', 0.13, 'atStreet']] },
+      sit:  { gap: [7.0, 13.0], list: [['u52espresso', 0.18, 'atMachine'], ['u52moto', 0.13, 'atStreet'], ['u52bus', 0.1, 'atStreet']] },
+      ask:  { gap: [8.0, 14.0], list: [['u52moto', 0.11, 'atStreet'], ['u52bus', 0.09, 'atStreet']] }
+    };
+    const amb52 = { next: -1, q: 1, phase: '' };
+    const ambRnd = () => ((amb52.q = (amb52.q * 9301 + 49297) % 233280) / 233280);
+    function ambTick() {
+      const A = AMB52[phase]; if (!A) return;
+      if (amb52.phase !== phase) { amb52.phase = phase; amb52.q = 1 + phase.length * 17; amb52.next = dayClock.t + 3 + ambRnd() * 3; }
+      if (dayClock.t < amb52.next) return;
+      if (lineBusy()) { amb52.next = dayClock.t + 1.5; return; }
+      const it = A.list[Math.floor(ambRnd() * A.list.length) % A.list.length], at = AMB_AT[it[2]] ? AMB_AT[it[2]]() : null;
+      sfx52(it[0], it[1], at ? panTo(at[0], at[1]) : 0);
+      amb52.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
+    }
+    /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
+    function sfx52(name, vol, pan = 0) { if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
+    function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
+    function soundReset() {
+      for (const k of BED_NAMES) BEDS.mix[k] = 0;
+      for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; }
+      amb52.next = -1; amb52.q = 1; amb52.phase = '';
+      tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
+    }
     const LINE_WARM = { safe: /^zv52k/, tug: /^$/, sit: /^dr52s/, ask: /^zv52[A-D]$/ };
+    const WARM52 = {
+      safe: ['u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart'],
+      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart'],
+      sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart'],
+      ask: ['u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart']
+    };
     function warm(p) {
       if (!warmSounds) return;
       const L = Object.keys(LINES).filter(k => LINE_WARM[p] && LINE_WARM[p].test(k) && VOICED.has(k));
-      if (L.length) warmSounds(L);
+      warmSounds([...L, ...(WARM52[p] || [])]);
     }
+
+    /* ================================================================ THE THREAD (the plan's 5, beat 6: "Spirit Vision on it:
+       a faint dark thread from the amulet to him"; build 6). Seen only through Spirit Vision (ctx.spirit: the vision's own
+       layer, drawn nowhere else), from the amulet where he set it on the table to Darren's chest (his rig's upper spine, a
+       little before it), sagging a little; a slow beat runs along it from the amulet to him, and a small dark knot holds it at
+       the amulet. Drawn only while the question stands (`ask`, not under a film or the cards after it); its pieces rebuilt only
+       when his chest or the amulet has moved a millimetre (e5c1's red line's way). Never made where the vision has no picture
+       (a plain tube must never be drawn in the world) */
+    const THREAD_N = 12, THREAD_R = 0.005, THREAD_LOOK = { color: 0x5a2696, fill: 0.75, rim: 1.1, flicker: 0.12, xray: 0.6 };
+    const thread = { segs: [], fx: [], knot: null, knotFx: null, key: '', k: 0, t: 0, asked: false, shown: false, dead: false, hold: false };
+    const _ta = new THREE.Vector3(), _tc = new THREE.Vector3(), _tf = new THREE.Vector3();
+    function threadEnds() {
+      const a = WORLD.things.amulet; if (!a || !a.visible) return false;
+      a.getWorldPosition(_ta); _ta.y += 0.012;
+      const P = cast.darren, b = P && P.ready && !P.hidden && P.bone && (P.bone.Spine || P.bone.Spine01 || P.bone.neck);
+      if (b) { b.getWorldPosition(_tc); _tf.set(0, 0, 1).applyQuaternion(P.group.quaternion); _tf.y = 0; if (_tf.lengthSq() > 1e-6) _tf.normalize(); _tc.addScaledVector(_tf, 0.09); _tc.y -= 0.05; }
+      else _tc.set(DARREN_SIT.x - 0.1, BENCH.seat + 0.55, DARREN_SIT.z);
+      return true;
+    }
+    function threadMake() {
+      if (!ctx.spirit) { thread.dead = true; return; }
+      for (let i = 0; i < THREAD_N; i++) {
+        const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial()); m.visible = false; m.frustumCulled = false; m.name = 'the thread ' + i;
+        world.add(m); thread.segs.push(m);
+        const sp = ctx.spirit(m, THREAD_LOOK); if (!sp) { thread.dead = true; return; } thread.fx.push(sp);
+      }
+      const km = new THREE.Mesh(new THREE.SphereGeometry(0.02, 12, 10), new THREE.MeshBasicMaterial()); km.visible = false; km.frustumCulled = false; km.name = 'the thread\'s knot';
+      world.add(km); thread.knot = km; thread.knotFx = ctx.spirit(km, Object.assign({}, THREAD_LOOK, { fill: 0.5, rim: 1.4, flicker: 0.25 }));
+      if (!thread.knotFx) thread.dead = true;
+    }
+    function threadShape() {
+      const d = _tc.clone().sub(_ta), mid = (u, sag) => _ta.clone().addScaledVector(d, u).add(new THREE.Vector3(0, sag, 0));
+      const C = new THREE.CatmullRomCurve3([_ta.clone(), mid(0.33, -0.022), mid(0.66, -0.016), _tc.clone()]);
+      for (let i = 0; i < THREAD_N; i++) {
+        const pts = []; for (let j = 0; j <= 4; j++) pts.push(C.getPoint((i + j / 4) / THREAD_N));
+        const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 6, THREAD_R, 8, false), m = thread.segs[i];
+        m.geometry.dispose(); m.geometry = g;
+      }
+      thread.knot.position.copy(_ta);
+    }
+    function threadTick(wdt, st) {
+      if (thread.dead) return;
+      const want = phase === 'ask' && BED_ON.has(st) ? 1 : 0;
+      thread.k += (want - thread.k) * (1 - Math.exp(-(wdt || 0) / 0.5)); thread.t += wdt || 0;
+      const on = thread.k > 0.01 && threadEnds();
+      if (!on) { if (thread.knot && thread.knot.visible) { for (const m of thread.segs) m.visible = false; thread.knot.visible = false; } return; }
+      if (!thread.segs.length) { threadMake(); if (thread.dead) return; }
+      const key = [_ta.x, _ta.y, _ta.z, _tc.x, _tc.y, _tc.z].map(v => v.toFixed(3)).join(',');
+      if (key !== thread.key) { thread.key = key; threadShape(); }
+      /* (the beat along it: a soft swell from the amulet to him every 3.2 s) */
+      const front = (thread.t / 3.2) % 1 * 1.6 - 0.3;
+      for (let i = 0; i < THREAD_N; i++) {
+        const u = i / (THREAD_N - 1), b = Math.exp(-Math.pow((u - front) / 0.14, 2));
+        thread.segs[i].visible = true; thread.fx[i].set('uAlpha', thread.k * (0.55 + 0.45 * b));
+      }
+      thread.knot.visible = true; thread.knotFx.set('uAlpha', thread.k * (0.7 + 0.3 * Math.sin(thread.t * 2.1)));
+    }
+    function threadReset() { thread.k = 0; thread.t = 0; thread.key = ''; thread.asked = false; thread.shown = false; for (const m of thread.segs) m.visible = false; if (thread.knot) thread.knot.visible = false; }
+
+    /* ================================================================ SPIRIT VISION'S STRAIN (the plan's 6: "strained as
+       there", episode 4 chapter 4's, build 6): his heart climbs while his sight is open and settles while it is shut, drawn as
+       the ring on the eye (the fifty-ninth seam), red from 0.85, where the eye asks him to close it; past full his nerve
+       (Sanity) drains a point a second, never under 20. A full ring is 40 s of sight; shut, it empties in 3 s. The eye asks him
+       to OPEN while the order to look at the amulet stands. Never in the tug of war (his sight is shut as it begins; the
+       tug's heart is its own) */
+    const STRAIN = { up: 1 / 40, down: 1 / 3.0, drain: 1.0, floor: 20, warn: 0.85 };
+    const strain = { heat: 0, step: -1, urge: false };
+    function strainTick(wdt) {
+      if (!kit || !kit.vision) return;
+      if (phase === 'tug') { strain.heat = Math.max(0, strain.heat - STRAIN.down * wdt); strain.step = -1; if (kit.visionStrain) kit.visionStrain(null); return; }
+      const open = visOpen();
+      strain.heat = Math.max(0, Math.min(1.2, strain.heat + (open ? STRAIN.up : -STRAIN.down) * wdt));
+      const step = !open ? -1 : strain.heat >= 1 ? 3 : strain.heat >= 0.75 ? 2 : strain.heat >= 0.45 ? 1 : 0;
+      if (step !== strain.step) {
+        if (kit.pulse) kit.pulse(step < 0 ? null : { bpm: [100, 116, 134, 156][step], secs: 2, erratic: step === 3 ? 0.35 : 0, sound: 'u52heart', vol: 0.28 });
+        strain.step = step;
+      }
+      if (open && strain.heat >= 1 && getState() === 'play') {
+        const v = kit.stat ? kit.stat('sanity') : null, room = (Number.isFinite(v) ? v : 100) - STRAIN.floor;
+        if (room > 0) kit.award('sanity', -Math.min(room, STRAIN.drain * wdt), { minigame: true });
+      }
+      if (kit.visionStrain) kit.visionStrain(strain.heat > 0.002 ? Math.min(1, strain.heat) : null, { warn: STRAIN.warn });
+      if (kit.visionUrge) {
+        const want = open && strain.heat >= STRAIN.warn ? 'close' : (phase === 'ask' && thread.asked && !play.found.has('e') && !play.busy && !open) ? 'open' : false;
+        if (want !== strain.urge) { strain.urge = want; kit.visionUrge(want); }
+      }
+    }
+    function strainReset() { strain.heat = 0; strain.step = -1; strain.urge = false; if (kit && kit.visionStrain) kit.visionStrain(null); }
+
+    /* ================================================================ DARREN IN THE TUG OF WAR (build 6): trembling as a
+       pull-back is warned and jolted as it comes, laid on his group's place as a few millimetres and taken off again (never a
+       pose: his take is left as it is); off under a film and whenever the phase is left */
+    const shake52 = { k: 0, jolt: 0, base: null, t: 0 };
+    function shakeTick(wdt, st) {
+      const P = cast.darren; if (!P || !P.group) return;
+      shake52.jolt = Math.max(0, shake52.jolt - (wdt || 0) / 0.3);
+      const on = phase === 'tug' && st === 'play' && (shake52.k > 0.001 || shake52.jolt > 0.001);
+      if (!on) { if (shake52.base) { P.group.position.copy(shake52.base); shake52.base = null; } return; }
+      if (!shake52.base) shake52.base = P.group.position.clone();
+      shake52.t += wdt || 0;
+      const t = shake52.t, a = 0.0028 * shake52.k, j = 0.012 * shake52.jolt * shake52.jolt, B = shake52.base;
+      P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j, B.y, B.z + a * Math.sin(t * 97 + 0.7));
+    }
+    function shakeOff() { const P = cast.darren; if (shake52.base && P && P.group) P.group.position.copy(shake52.base); shake52.base = null; shake52.k = 0; shake52.jolt = 0; }
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
@@ -6708,8 +6986,8 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) {}
-    function fxTick(wdt, st) { flTick(wdt, st); }
+    function storyTick(wdt) { ambTick(); strainTick(wdt); }
+    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
        test's later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is
@@ -6719,6 +6997,7 @@
       if (!kit) return;
       if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
+      shakeOff(); strainReset(); threadReset(); unseat52();
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -6742,6 +7021,7 @@
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
+      soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();
       safe52.tableK = 0; tableAt(0);
@@ -7742,7 +8022,7 @@
 
     function dispose() {
       alive = false;
-      flRestore();                                             // (the hands' root as the engine had it: c_play.js R17)
+      flRestore(true);                                         // (the hands' root as the engine had it, his arms given back: c_play.js R17)
       const geos = new Set(), ms = new Set();
       world.traverse(o => {
         if (o.geometry) geos.add(o.geometry);
@@ -7783,7 +8063,9 @@
       onVision,
       plan: { CAFE_IN, COUNTER, BENCH, TABLE, STREET, LANE, BUS, THAIRM, STATION, SPOT, FILMPLACE, WORLD },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, lieTake } },
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, lieTake },
+             /* (a probe holds the question back while it photographs the thread: thread.hold; nothing in play sets it) */
+             thread },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap(), world: WORLD.state() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,

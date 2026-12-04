@@ -40,7 +40,8 @@
     counter: 'w52counter', till: 'w52till', table: 'w52table', bench: 'w52bench', shelf: 'w52shelf', menu: 'w52menu',
     clock: 'w52clock', sign: 'w52sign', hook: 'w52hook', bin: 'w52bin', busstop: 'w52busstop', cup: 'w52cup',
     kopi: 'w52kopi', saucer: 'w52saucer', glass: 'w52glass',
-    espresso: 'w52espresso', chair: 'w52chair', plant: 'w52plant', jacket: 'w52jacket'
+    espresso: 'w52espresso', chair: 'w52chair', jacket: 'w52jacket',
+    grinder: 'w52grinder', monstera: 'w52monstera', pothos: 'w52pothos', rubber: 'w52rubber'
   };
 
   function build(ctx) {
@@ -601,7 +602,10 @@
     /* (the till faces the staff: its screen to -z) */
     place('till', WK.till, TILL.x, TILL.y, TILL.z, Math.PI, { done: (m) => m.traverse(q => { if (!q.isMesh) return;
       for (const mt of [].concat(q.material)) if (mt && /screen/i.test(mt.name || '')) { mt.emissive = new THREE.Color(0x6a90c8); mt.emissiveIntensity = 0.9; things.tillScreen = mt; } }) });
-    place('espresso', WK.espresso, -1.2, COUNTER.top, -4.62, Math.PI);
+    /* (the machine's body 0.65 deep to its drip tray's front, the group handles 10 cm more: its back 3 cm in from the customers'
+       edge, its drip tray 3 cm in from the staff's, the handles out over the staff's side as a real machine's; build 6, measured
+       slice by slice) */
+    place('espresso', WK.espresso, -1.2, COUNTER.top, -4.60, Math.PI);
     place('shelf', WK.shelf, SHELF.x, SHELF.y, SHELF.z, Math.PI / 2);
     place('menu', WK.menu, -0.55, 1.72, CAFE_IN.z0 + 0.017, 0);
     place('hook', WK.hook, 2.25, 1.6, CAFE_IN.z0 + 0.042, 0);
@@ -658,6 +662,11 @@
       many(WK.cup, L, cafeG, 0.02);
       const G = []; for (let i = 0; i < 5; i++) G.push({ x: -1.62 + i * 0.09, y: 1.838, z: BACKBAR.z0 + 0.12, ry: 0 });
       many(WK.glass, G, cafeG, 0.02); }
+    /* ON THE BACK BAR (build 6): the grinder at its +x end, its fork to the staff (+z), its back 2 cm off the upstand, seen from
+       the room in the gap past the counter's end (at x -0.6 the room saw it through the empty cake case's glass, a grinder in
+       the case); a pothos at its -x end under the cups' shelf (0.35 tall: its top 0.57 under the shelf) */
+    place('grinder', WK.grinder, -0.08, BACKBAR.top, BACKBAR.z0 + 0.04 + 0.2, 0);
+    place('pothos', WK.pothos, -2.22, BACKBAR.top, BACKBAR.z0 + 0.05 + 0.17, 0);
 
     /* ================================================================ THE SEATING (the front half): the bench seat along the
        +x wall (w52bench), Darren's table before it (w52table) with the two cups of kopi on it and his chair across
@@ -693,7 +702,11 @@
     place('wallclock', WK.clock, CLOCK.x - 0.02, CLOCK.y, CLOCK.z, -Math.PI / 2, { done: (m) => clockHands(m) });
     place('sign', WK.sign, 0, 1.42, -0.03, 0, { parent: things.frontDoorPivot });
     things.sign.position.set(-(DOOR_FRONT.x1 - DOOR_FRONT.x0) / 2, 1.42, -0.03);   // (in the door's frame: on its glass, inside, CLOSED to the street)
-    place('plantA', WK.plant, -2.22, 0, 2.72, 0.4); place('plantB', WK.plant, 2.3, 0, -2.7, 1.1);
+    /* THE PLANTS (build 6): a monstera in the corner by the glass (0.78 by 0.56 by 0.9 tall: turned its narrow way to the -x wall,
+       2 cm off it and the glass, 7 cm clear of the window table), a rubber plant by the bench's head end (0.4 by 0.3 by 0.7, 15 cm
+       off the bench, clear of Darren's arms where he lies); their collision their pots (measured: 0.3 and 0.22 across) */
+    place('monstera', WK.monstera, -2.2, 0, 2.58, Math.PI / 2, { solid: [0.36, 0.36, 0.9] });
+    place('rubber', WK.rubber, 2.25, 0, -2.7, Math.PI / 2, { solid: [0.26, 0.26, 0.7] });
     /* THE PENDANTS: black enamel domes on cords from small ceiling roses; three over the counter and the one over Darren's
        table lit (the service lights left on), the four over the other tables off */
     const PENDANTS = [{ x: -2.0, z: COUNTER.cz, y: 2.05, on: 'counter' }, { x: -1.25, z: COUNTER.cz, y: 2.05, on: 'counter' }, { x: -0.5, z: COUNTER.cz, y: 2.05, on: 'counter' },

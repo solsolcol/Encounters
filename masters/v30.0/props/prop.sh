@@ -19,11 +19,16 @@ for n in "$@"; do
   [ -f $SRC/remeshed-$n-$polys.glb ] || { echo "$n: remesh failed"; continue; }
   R=$SRC/remeshed-$n-$polys.glb
   case $n in
+    # (build 6: the machine and the grinder came back fully metal and mirror-smooth and drew near black where the picture is
+    #  brushed stainless; read as paint, the metal x 0.3, the roughness at least 0.4, the colour x (1 - 0.35 x its metal):
+    #  photographed against refs/espresso.png, brushed steel as the picture)
     espresso) node masters/v30.0/props/mend/labels.mjs $R $SRC/$n.labels 2
-              node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-espresso.glb $SRC/$n.labels 0; prep $SRC/piece-espresso.glb w52espresso 0.50 h $px
-              node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-grinder.glb $SRC/$n.labels 1; prep $SRC/piece-grinder.glb w52grinder 0.60 h $px;;
+              node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-espresso.glb $SRC/$n.labels 0; PAINT=0.3,0.4,0.35 prep $SRC/piece-espresso.glb w52espresso 0.50 h $px
+              node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-grinder.glb $SRC/$n.labels 1; PAINT=0.3,0.4,0.35 prep $SRC/piece-grinder.glb w52grinder 0.60 h $px;;
     plants)   node masters/v30.0/props/mend/labels.mjs $R $SRC/$n.labels 3
               node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-monstera.glb $SRC/$n.labels 0; prep $SRC/piece-monstera.glb w52monstera 0.90 h $px
+              # (build 6: the cut left the monstera a single leaf floating off to its right, a piece of 136 triangles: dropped)
+              node tools/droploose.mjs assets/w52monstera.glb assets/w52monstera.glb
               node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-pothos.glb $SRC/$n.labels 1; prep $SRC/piece-pothos.glb w52pothos 0.35 h $px
               node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-rubber.glb $SRC/$n.labels 2; prep $SRC/piece-rubber.glb w52rubber 0.70 h $px;;
     *)        prep $R $key $size $ax $px;;
