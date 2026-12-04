@@ -1868,6 +1868,8 @@ ecd611e862a4739a792df4996c63a6032940b4272ad5e73fa97f5314e5680367  masters/v29.0/
 9d6f325ddaf9c1b79d92c3342d7f36a7267e558fddeed044a754bb4a1f2fb8ae  masters/v29.0/src/people/rigged-grace3.glb
 420d0758e9a278698b9dace5a9faebd6519b0a23f22ef720533f1b53308b64fc  masters/v29.0/src/people/rigged-marcus.fbx
 93d7fcdecc0aac38c67593182259f114c422461578e2e1de328fb8022f5b3b9f  masters/v29.0/src/people/rigged-marcus.glb
+a349f6c7d5eba238f41bd2dbda3223318ba98a86f98a6f52b89b90d6cb1a42c7  masters/v29.0/src/people/rigged-marcus3.glb
+0a8a067fa4039c8f73532a369d3067194eed77dafad8d2d3a7f093d965b9c8e0  masters/v29.0/src/people/rigged-marcus5.glb
 b0ac3b7fd1d98013fc2d0cbe6dd7202cc6a758a2248b4f6c01c486579e83ba70  masters/v29.0/src/people/second/second-original-marcus.glb
 d149f577a0154b58b926afc56e05fef03f75c882b1cbe564c08421e187cb96a5  masters/v29.0/src/people/second/second-preremesh-marcus.glb
 812cf49a5e5fccb3d1910f49f8f62b113874c6a68a68a21246e7d4fc9710ca8b  masters/v29.0/src/people/second/second-remeshed-marcus-40000.glb
@@ -1897,6 +1899,12 @@ dc9d7de160dbed76b25ffaff94d6c549d884c9d461b4a6b55e8751e1c0fea183  masters/v29.0/
 ffbc2ee999174743b724c47afca45eb496cb0ae3309c5a0e9d32693e6f3196e0  masters/v29.0/src/people/take-grace-walking.fbx
 149908d806d1552e3506dda2407e0b203fcbfff91a70685d902961407afc5b61  masters/v29.0/src/people/take-grace-walking.glb
 405d4fc7cbf0e89de541847bd67728267141a82b51754868fa0527cea796ed44  masters/v29.0/src/people/take-grace-walking_armature.glb
+22b10b08780343aa86eb4a8fbd2c73a324223d5b0f6a176f65bdc36026708c4b  masters/v29.0/src/people/take-grace1-idle0.glb
+4eb468ebc94e77b3c41ca1be567969c7e2e1ff2fe59134999026215a22a522dc  masters/v29.0/src/people/take-grace1-lib.glb
+54f325ac82cd066cd68f73d6d0e219a388b18b9fd9940fd7a6f35e8e2108dd8f  masters/v29.0/src/people/take-grace1-mstand.glb
+a4aa53a296aae78b904e0263f1c608b9c81d313be0f4cf5e9a137c9272ba961b  masters/v29.0/src/people/take-grace1-walking.glb
+4be22e707e957fa5c9111f7f5b8387e4f8f0aa8ec2a9520170925f8b8a76e4da  masters/v29.0/src/people/take-grace3-lib.glb
+a844f57e6e659bc86ed1e6c393cf11c5eedd91549c5d6a799b124a6d39a647e9  masters/v29.0/src/people/take-grace3-mstand.glb
 c7d19cee079b250b5ac8f43ab85615fb9159e9360ec6890a29c905624e4ec2c9  masters/v29.0/src/people/take-marcus-mknock.fbx
 9a9053b8a42fb3dd92c9fd4c9f16353d89b51b56dc95e442ef6f2b3e1ca56346  masters/v29.0/src/people/take-marcus-mknock.glb
 cffee0b2adf65be37c06129527681fe888e977699e27fe9133b7f43707e1cb2e  masters/v29.0/src/people/take-marcus-running.fbx
