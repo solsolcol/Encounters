@@ -9469,3 +9469,15 @@ caught bar never drawn below the line. Photographed full size on a phone and a d
 only reason the flip was found before he saw it. (3) THE PROBE: this machine draws about a frame a second and a probe acts
 only between frames, so a bot misses most bars and no score here means anything; the fixture's proofs space their bars
 seven seconds apart with a 1.5 s window, and real play (his phone) is the test of feel.
+
+**SOFT ON A 2D CANVAS IS DRAWN SMALL, NOT IN BANDS OR ROWS OF PUFFS (v30.0, build 10, R25 and R26: "Tweak the minigame so it
+doesn't look that out of place in this spiritual game"; "Now it looks too cartoonish like guitar hero").** The rhythm game's
+streaks were to read as dark smoke edged in light. Three tries failed in full-size pictures, each for its own reason: a filled
+outline with a bright rim read as a vector blade (a cartoon again); soft sprites laid along a line read as a chain of puffs on
+a phone (each sprite's own falloff shows wherever the spacing is more than a fraction of its size); one ribbon stroked in
+three soft bands showed each band's edge as a contour line. What works and costs almost nothing: draw the soft parts (the
+dark body, the coloured haze, a held one's light) on two small canvases a fifth of the screen's size, then draw them up to
+the full screen with smoothing on (the scaling IS the blur), the light one with 'lighter', the dark one over it; only the
+parts that must be crisp (the bright line where a streak begins, so a press can be timed) are drawn at full size on top.
+And never clip a blurred layer with a hard rectangle: erase it with a gradient ('destination-out') where it must fade.
+No shadowBlur anywhere: on a phone it is the slow path.

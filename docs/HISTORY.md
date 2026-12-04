@@ -9791,7 +9791,7 @@ What the baseline contains, by release:
   walk check from where getting up stands him. Measured and taken back: thicker far threads (the "dashes" are the vision
   layer's unsmoothed steps, an engine matter listed for him).
 
-- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 9, deploy `6b131c39c67e19be4c144e14`).**
+- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 10, deploy `6b1333c06a6fc183d0e5b037`).**
   EPISODE 5 CHAPTER 2, *The Language I Couldn't Understand* (S1·17, case five, his third year): a friend taken over in his
   own café after closing, the tug of war he cannot win, Grandmaster Pho on a video call from Thailand, Thep and Pee, the
   Yin amulet's unkept promise. Plan docs/V30.0-E5C2-PLAN.md (§0 his words, R0 to R22), tracker docs/V30.0-E5C2-BUILD.md
@@ -9836,8 +9836,24 @@ What the baseline contains, by release:
   talking hand went 3.6 cm into it, and his phone in ending B lay under it), the café's clock 10:59 after the call (a Continue
   into the question had shown the reset's 10:12), his Spirit Vision shut as the question opens (it was read over the sight's
   grey with his heart still beating), and his heart silent under the rhythm game's music.
+  Build 10, R25 ("Tweak the minigame so it doesn't look that out of place in this spiritual game") and R26 ("Now it looks too
+  cartoonish like guitar hero"): the rhythm game drawn as the spirit world, its play exactly as it was. Three threads of light
+  (moonlight blue, lotus pink, candle amber) run from Darren's forehead to three small circles of light, motes of light
+  sliding down them on the beat; dark streaks of smoke edged in their thread's light come down them, bright across where each
+  begins and fainter where it ends; a held one burns to light into its circle, motes rising; a lost one runs on ashen and its
+  circle turns red a moment; the thing a dark knot of smoke drawn down the middle thread. No highway, no solid bars, no button
+  pads, no PERFECT or MISSED, no count; the words under it in a soft light with no box, named for what is seen (HOLD EACH
+  STREAK; eight words retired). It took four rounds of full-size pictures to get there: outlined blades, then a chain of
+  puffs, then a ribbon whose soft bands each showed an edge; the smoke is now drawn on a small canvas a fifth of the screen's
+  size and drawn up to it, the cheapest blur there is, and faded out under the circles rather than clipped. Learned: on a
+  canvas, soft is not made of bands or of sprites laid in a row (each shows its own edge or its own puff): draw it small and
+  let the scaling blur it. In the same build, my own from build 9's checks: Darren seated at the opening's cut to the table,
+  not a quarter second before it in the door's shot; ending A's eyes lifting from his phone to Darren instead of a cut that
+  moved a desktop's lens 16 cm and 8 degrees with Darren where he was; the jacket's footprint solid.
 
 ## The sheet, version by version
+
+**v164, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v164.xlsx`, sha256 a9b7c121...7b81fcc; id `1-whds4TwDj-wBXGDa-1RwUv3EqkJRX3zC3oK-3hRVdA`): made by `textsync export` from the tree episode 5 chapter 2's build 10 is built from (commit b69aac1). Against v163, exactly the rows changed: UI TEXT `event.rhythm` (HOLD EACH STREAK), `event.rhythmWhere` and `event.rhythmWhereKey` changed, `event.rhythmPerfect`, `rhythmGreat`, `rhythmGood`, `rhythmEarly`, `rhythmLate`, `rhythmMiss`, `rhythmLetGo` and `rhythmSoon` removed (R25, R26: no words over the lanes); EPISODE 5 `e5c2.words.evTugBrief`, `evTugTouch` and `evTugKey` changed (the brief names the threads, the streaks and the circles). 13,100 cells read back, mismatched 0; v163 checked first (created 20:04:47.8, modified 20:04:48.8: the conversion itself).
 
 **v163, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v163.xlsx`, sha256 2a12c51c...febfd815c2; id
 `1FScCAA03InX0XyT-phtuLY7qmNSIRDzfSaDecocS1W8`): made by `textsync export` from the tree episode 5 chapter 2's build 9 is
