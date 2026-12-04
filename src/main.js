@@ -10647,7 +10647,7 @@ function kitDebug() {
                          tm: ev.tm, ts: ev.ts, tState: ev.tState, tHeld: ev.tHeld, tYanks: ev.tYanks, tGood: ev.tGood, tThrough: ev.tThrough,
                          tPulls: ev.tPulls, tTorn: ev.tTorn, tMax: ev.tMax, tF: ev.tF, tG: ev.tG, tNeedUp: ev.tNeedUp,
                          /* v30.0 (S84): the rhythm game — its clock, the knot, his strength, what each bar found, the lanes held */
-                         rc: ev.rc, rm: ev.rm, rs: ev.rs, rHits: ev.rHits, rMisses: ev.rMisses, rThrough: ev.rThrough, rDropped: ev.rDropped,
+                         rc: ev.rc, rcWall: ev.rcWall, rm: ev.rm, rs: ev.rs, rHits: ev.rHits, rMisses: ev.rMisses, rThrough: ev.rThrough, rDropped: ev.rDropped,
                          rClean: ev.rClean, rCombo: ev.rCombo, rPresses: ev.rPresses, rMax: ev.rMax, rF: ev.rF, rLy: ev.rLy,
                          rLanes: ev.rLanes ? ev.rLanes.map(L => ({ down: L.down, held: !!L.note, n: L.holders.size, needUp: L.needUp })) : undefined,
                          rNotes: ev.rNotes ? ev.rNotes.length : undefined, rNext: ev.rNotes ? ev.rNotes.filter(n => !n.res).slice(0, 6).map(n => [n.lane, n.t0, n.t1]) : undefined,

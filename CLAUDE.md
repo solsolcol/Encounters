@@ -1562,20 +1562,22 @@ Darren's throat no longer folds in his close-ups); build 6 live the same day (de
 play's own sound, the amulet's thread through Spirit Vision, seated at the table, no hand of his in play, the café's
 espresso machine, grinder and plants); build 7 live the same day (deploy `6b130ed0654cc4f4ebbf2ebe`: the black after the
 teaching lifted, the tug's knot on his forehead, the glass); build 8 live the same day (deploy `6b1310e8cabcbf882af9d189`: the
-table back at the question). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+table back at the question); build 9 live the same day (deploy `6b131c39c67e19be4c144e14`: R23 and R24, the tug of war a
+rhythm game, the engine's eighty-fourth seam, on its own music; the water glass off Darren's hand and phone, the café's
+clock after the call, his sight shut as the question opens). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v162, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v162.xlsx`: v161 with episode 5 chapter 2's
-  words (43 rows), its 40 voice lines and the tug of war's 8 screen words; made from the tree of e5c2's build 7; 13,088 cells
-  read back, 0 mismatched).
-  The link to give Chad: https://docs.google.com/spreadsheets/d/1O7indF9yN4HgQOC6a-UmGLf_hxWIR7NjJpUj2lclhxQ/edit
+- **THE SHEET IS v163, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v163.xlsx`: v162 with the rhythm game's 12
+  screen words and the tug of war's 3 brief lines as a rhythm game (R23, R24); made from the tree of e5c2's build 9; 13,124
+  cells read back, 0 mismatched).
+  The link to give Chad: https://docs.google.com/spreadsheets/d/1FScCAA03InX0XyT-phtuLY7qmNSIRDzfSaDecocS1W8/edit
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
   `get_values` and compare every cell before the link goes to him (docs/EDITING-TEXT.md, "THE CURRENT SHEET"). Every
-  sheet version's diff, v162 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
+  sheet version's diff, v163 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
   goes at its top).
 - `docs/LEARNINGS.md`: every hard-won lesson (CSP traps, audio traps, cutscene staging, test flakiness). When something
   here looks weird it is probably load-bearing: check there first.

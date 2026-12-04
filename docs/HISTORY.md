@@ -9791,7 +9791,7 @@ What the baseline contains, by release:
   walk check from where getting up stands him. Measured and taken back: thicker far threads (the "dashes" are the vision
   layer's unsmoothed steps, an engine matter listed for him).
 
-- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 8, deploy `6b1310e8cabcbf882af9d189`).**
+- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 9, deploy `6b131c39c67e19be4c144e14`).**
   EPISODE 5 CHAPTER 2, *The Language I Couldn't Understand* (S1·17, case five, his third year): a friend taken over in his
   own café after closing, the tug of war he cannot win, Grandmaster Pho on a video call from Thailand, Thep and Pee, the
   Yin amulet's unkept promise. Plan docs/V30.0-E5C2-PLAN.md (§0 his words, R0 to R22), tracker docs/V30.0-E5C2-BUILD.md
@@ -9819,8 +9819,35 @@ What the baseline contains, by release:
   play can be silent while every film is full, so the beds are read by number in each phase (tools/probes/e5c2thread.mjs);
   and a phase reached by a jump is laid out by applyPhase, so only a play-through from the phase before finds what the
   natural hand-off forgets (the black, the table).
+  Build 9, R23 ("Why not make the tug of war minigame more like a music rhythm game? Like a guitar hero type of game where
+  there are 3 colour bars, and they will move to the player at high speed, and the player has to hold the keys for each long
+  bar that comes down, hit and release at the proper timing. And it gets progressively harder and harder until the end.") and
+  R24 ("On desktop, find 3 different keys for player to press. On mobile, player has to use their fingers for all 3 bars."):
+  the engine's EIGHTY-FOURTH SEAM, event kind `rhythm` (docs/V30.0-E5C2-SEAMS.md §2): three coloured lanes from Darren's
+  forehead down to three pads, long bars pressed as their heads reach the line, held, and let go as their tails do, both
+  ends graded on the engine's own ladder; a bar let pass or held past its end pulls the knot back, tears his strength and is
+  paid through evCut, one let go too soon only slips; faster, closer, shorter and two at once toward its end, on its own
+  music, u52m3beat (made for it at ElevenLabs, two takes, 3,000 credits; take a measured by sound/beat.py at 120.02 beats a
+  minute from 0.4791 s, steady in every 20 s window), so every bar lands on a beat that is heard; J K L (and A S D, the
+  arrows) on a desktop, a finger per lane on a phone, never the mouse. It is his exception to v24.12 (written beside that rule
+  in CLAUDE.md), and still cannot be won. Its first pictures drew the highway flipped up over the screen (the perspective
+  turned over past the line) and a held bar stretched below it: fixed before it went live, the perspective milder so a bar's
+  travel is even. In the same build, my own: the water glass on the table moved to its middle line (measured: Darren's
+  talking hand went 3.6 cm into it, and his phone in ending B lay under it), the café's clock 10:59 after the call (a Continue
+  into the question had shown the reset's 10:12), his Spirit Vision shut as the question opens (it was read over the sight's
+  grey with his heart still beating), and his heart silent under the rhythm game's music.
 
 ## The sheet, version by version
+
+**v163, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v163.xlsx`, sha256 2a12c51c...febfd815c2; id
+`1FScCAA03InX0XyT-phtuLY7qmNSIRDzfSaDecocS1W8`): made by `textsync export` from the tree episode 5 chapter 2's build 9 is
+built from (commit 0e805bc). Against v162: UI TEXT 12 rows added (the rhythm game's own words, R23 and R24: `event.rhythm`,
+`event.rhythmWhere`, `event.rhythmWhereKey`, `event.rhythmPerfect`, `event.rhythmGreat`, `event.rhythmGood`,
+`event.rhythmEarly`, `event.rhythmLate`, `event.rhythmMiss`, `event.rhythmLetGo`, `event.rhythmSoon`, `event.rhythmDone`);
+EPISODE 5 3 cells changed (`e5c2.words.evTugBrief`, `evTugTouch`, `evTugKey`: the tug of war's window as a rhythm game);
+nothing else changed, added or taken out. Read back: the six word tabs in one get_spreadsheet call, VOICE LINES by
+get_values, both saved by the harness to files; 13,124 cells compared by `tools/sheetcmp.py`, mismatched 0. v162 checked
+first: created 18:56:32.8, modified 18:56:33.8, the conversion itself (not edited by him).
 
 **v162, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v162.xlsx`, sha256 262094a3...691cef349; id
 `1O7indF9yN4HgQOC6a-UmGLf_hxWIR7NjJpUj2lclhxQ`): made by `textsync export` from the tree build 7 of episode 5 chapter 2 is

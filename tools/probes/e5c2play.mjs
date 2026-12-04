@@ -78,6 +78,37 @@ async function tapEl(sel) {
 }
 /* A FINGER ON THE SCREEN FOR THE TUG: down, lifted as the line darkens (or held through the first if HOLD1), down again once it
    has pulled back; until the event ends */
+/* (build 9, R23: the tug of war is a rhythm game: each bar pressed on its lane as its head reaches the line and let go as its
+   tail does, by real touches on the lanes' thirds (a touch id a lane, several down at once) or the keys J K L; the event's
+   clock read in the page as it stands this instant (its last frame's clock and the wall since). On this machine a frame takes
+   about a second and a probe can only act between frames, so most bars are missed here: what this proves is the flow (the
+   game takes the input, ends, and the call follows), not a score) */
+async function rhythmPlay() {
+  const KEY = ['KeyJ', 'KeyK', 'KeyL'], X = (l) => Math.round(W0 * (l + 0.5) / 3), Y = Math.round(H0 * 0.72);
+  const held = [false, false, false], until = [0, 0, 0]; let presses = 0; const t0 = Date.now();
+  const touches = () => held.map((h, l) => h ? { x: X(l), y: Y, id: 20 + l } : null).filter(Boolean);
+  const set = async (l, on) => {
+    held[l] = on;
+    /* (CDP: a touchStart lists every point down with the new one; a lift with others still down is a touchMove listing those
+       left; the last lift a touchEnd with none) */
+    if (PHONE) { const pts = touches(); await cdp.send('Input.dispatchTouchEvent', { type: on ? 'touchStart' : pts.length ? 'touchMove' : 'touchEnd', touchPoints: pts }); }
+    else if (on) await p.keyboard.down(KEY[l]); else await p.keyboard.up(KEY[l]);
+  };
+  for (let k = 0; k < 40000; k++) {
+    const o = await p.evaluate(() => { const d = window.__enc.kitDebug().event; if (!d || d.kind !== 'rhythm' || d.briefing) return { live: !!d };
+      return { live: true, now: d.rc + (performance.now() / 1000 - (d.rcWall || performance.now() / 1000)), next: d.rNext || [], hits: d.rHits, misses: d.rMisses }; });
+    if (!o.live) break;
+    if (o.now != null) {
+      for (const [lane, a, b] of o.next) if (!held[lane] && a - o.now <= 0.04 && o.now - a < 0.25) { await set(lane, true); until[lane] = b; presses++; }
+      for (let l = 0; l < 3; l++) if (held[l] && o.now >= until[l] - 0.03) await set(l, false);
+    }
+    if ((Date.now() - t0) / 1000 > 600) { log('  rhythm: ten minutes, given up'); break; }
+    await sleep(15);
+  }
+  for (let l = 0; l < 3; l++) if (held[l]) await set(l, false);
+  const r = await p.evaluate(() => window.__enc.stage.info().story);
+  return { presses, secs: Math.round((Date.now() - t0) / 1000), story: r && r.phase };
+}
 async function tugPlay() {
   const at = { x: W0 / 2, y: H0 * 0.7 };
   const down = async () => { if (PHONE) await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: at.x, y: at.y, id: 9 }] }); else { await p.mouse.move(at.x, at.y); await p.mouse.down(); } };
@@ -129,7 +160,7 @@ if (PART.includes('tug')) {
   await wait(() => window.__enc.kit.eventActive(), null, 120).catch(() => log('  no event'));
   await sleep(1500); await pic('tug-brief');
   await tapEl('#evBtn'); await sleep(900); await pic('tug-start');
-  const r = await tugPlay(); log('  tug', JSON.stringify(r));
+  const r = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d && d.kind; }) === 'rhythm' ? await rhythmPlay() : await tugPlay(); log('  tug', JSON.stringify(r));
   await filmThrough('the call'); await filmThrough('the teaching');
   await wait(() => window.__enc.stage.info().story.phase === 'sit' && window.__enc.getState() === 'play', null, 300).catch(() => log('  no sit'));
   log('tug done');
