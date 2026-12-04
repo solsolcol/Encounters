@@ -446,11 +446,21 @@ The chapter is built end to end and live (docs/V30.0-E5C2-BUILD.md, its log). On
    b beats at half the tempo and wanders early), the reel at masters/v30.0/sound/previews/u52m3beat.mp3; and the game's
    difficulty as built (its first bars a second apart, its last four a second with chords; about 17 lost bars end it): his
    play decides whether it is too hard or too easy (EV_DEFAULT.rhythm and the chapter's numbers, one line each).
+3b. (build 10, R25 and R26) The rhythm game's look as the spirit world: threads of light from his forehead, dark streaks
+   of smoke edged in their light, small circles of light, in soft moonlight blue, lotus pink and candle amber (RH_COLORS,
+   one line): his eye decides. Its music (3a) was left as it is (drums, plucked strings, a dark bass): whether it should
+   sound more like a temple's drums and gongs is his ear's, put to him in build 10's report.
 LISTED, NOT TOUCHED:
 4. The amulet's thread through Spirit Vision climbs in small steps along its edge, as C16's item 5 says of every glowing
    line (the vision's layer drawn at half the screen with no smoothing): the same engine cure would smooth it, his word.
 5. Darren's lighter body (drawn past 2.2 m) opens a seam at his right elbow in his seated talk, 2.8 cm; small at that
    distance.
+6. (build 10, mine) fixturetest on this one-frame-a-second box: every proof build 10 can touch passes in every run (the
+   rhythm game 19 of 19, the tug of war, the tag mode); the harness was made to hold (5733948: the faint of its test game
+   before the tag block, the early press, the mash, the vision lock's words, the no-skip film, a slot wait that crashed),
+   but old timing checks still flip from run to run here (the screen-press effect's middle reading, a 0.2 s tap sequence)
+   and in two runs of nine its test game still fainted where no pin held: a watch now names the section (9b0a943).
+   Mine to finish; it is the harness, not the game.
 
 ## D. Not built yet
 

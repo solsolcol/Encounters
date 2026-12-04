@@ -9850,6 +9850,10 @@ What the baseline contains, by release:
   let the scaling blur it. In the same build, my own from build 9's checks: Darren seated at the opening's cut to the table,
   not a quarter second before it in the door's shot; ending A's eyes lifting from his phone to Darren instead of a cut that
   moved a desktop's lens 16 cm and 8 degrees with Darren where he was; the jacket's footprint solid.
+  The backup bundle for the milestone: part 3, everything since the two halves of 24 Nov (8f0d3e9) to 9b0a943 with the tag
+  v30.0, 28 pieces, 556 MB, verified and sent with its restore notes. fixturetest, red since the tug of war's proofs made
+  the run minutes longer, was made to hold on this slow box (its test game had fainted before the tag block; five old
+  timing checks made exact or patient); two old checks still flip from run to run here (docs/OPEN-ITEMS.md C17 6).
 
 ## The sheet, version by version
 
