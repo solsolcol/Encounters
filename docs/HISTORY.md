@@ -9816,6 +9816,15 @@ What the baseline contains, by release:
 
 ## The sheet, version by version
 
+**v162, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v162.xlsx`, sha256 262094a3...691cef349; id
+`1O7indF9yN4HgQOC6a-UmGLf_hxWIR7NjJpUj2lclhxQ`): made by `textsync export` from the tree build 7 of episode 5 chapter 2 is
+built from (commit eab9657). Against v161: UI TEXT 8 rows added (the tug of war's own words, `event.tug` to
+`event.tugStrength`); EPISODE 5 43 rows added (episode 5 chapter 2's words: its title, card, brief, prompt, lesson, its
+orders and marks with `objThread`, the tug's window, the four answers with their lines and teachings); VOICE LINES 40 rows
+added (its forty voiced lines); nothing changed or taken out. Read back: the six word tabs in one get_spreadsheet call,
+VOICE LINES by get_values, both saved by the harness to files; 13,088 cells compared by `tools/sheetcmp.py`, mismatched 0.
+v161 checked first: created 14:46:34.8, modified 14:46:35.9, the conversion itself (not edited by him).
+
 **v161, PUBLISHED 3 Dec 2026** (`masters/v29.1/masterz-text-v161.xlsx`, sha256 eac84658...d3ec5c34; id
 `1aFLziwid9MlZWM0Riqnt5JnmS9dQ6XjjyW8-LLAUubY`): made by `textsync export` from the tree v29.1's build 2 was built from
 (commit 2b26f26). Against v160: UI TEXT 2 cells changed (`item.nangkwak.name` "Nang Kwak" to "Phra Ngan", its `desc`) and 6
