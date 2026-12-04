@@ -74,3 +74,35 @@ full size. Facing: every thing's FRONT toward glTF +z (Blender -Y), as every pro
 
 All sixteen: FLICKER 0 and their base on y 0 (coplanar.mjs). Together in one simple lit set at their own sizes:
 shots/scene-q.jpg (scene.py; not the chapter's layout, which is WORLD's): every thing at a sensible size beside the others.
+
+## CP4.2 and CP4.4 · AT MESHY (4 Dec 2026, after Chad's top-up; the coordinator's go)
+
+Meshy read 985 before (CAST's Darren done). Image-to-3D at its highest (meshy.py `model jobs-later.json`: `latest`, ultra
+geometry, 8k PBR, should_remesh; the amulet and the plants symmetry off, the plants at standard geometry as e5c1's palm),
+ONE job each, none failed: 195 credits; read 790 after. Then the coordinator's later word (Chad's R13 of this chapter:
+every picture opened by the coordinator before ANY Meshy spend) arrived while the remeshes ran: I stopped at once (the
+jacket's remesh was already at Meshy, 90 %), told the coordinator every job and picture, and sent nothing more. None of the
+five pictures was changed by code (each the PNG as GPT Image returned it; the -1024.jpg files are record copies only).
+
+| thing | picture | image-to-3D | remesh | game file | state, and what is wrong |
+|---|---|---|---|---|---|
+| amulet | refs/amulet.png | 01a24111-241b-7540-b17d-4da187735ebe (40) | 20000: 01a24117-4b05-743f-b9b4-021c532fc1b7 (5) | assets/w52amulet.glb: 0.053 x 0.023 x 0.105 (the loop of cord to its top), 19,999 tris, 2048 sheets | MADE, **FAULT**: as foretold, Meshy made the CASE OPAQUE and SOLID: a bone-coloured block with stepped top points; the carved plaque does not sit inside it but stands proud OF its front face (side view: shots/w52amulet-side.jpg), and the oil is only an orange stain painted low on it. The skull came back a full, deep, crisp skull (more macabre than the real piece's worn grin). Good: the shield outline, the stepped points, the steel jump ring, the drilled dots, the diamond on the brow, the knotted cord loop whole. Options for Chad: keep it as it is (it reads as a carved bone amulet on a cord, not a cased one); mend it here at no credits (a clear acrylic case made in code laid round it, `acrylic` material, and the skull's relief softened in the sheet only: the model's triangles untouched); or another picture and job (339 ElevenLabs, 45 Meshy) with no more promise of clear plastic |
+| chair | refs/chair.png | 01a24111-330d-70fd-8893-3f8d89c7beb1 (40) | 16000: 01a24119-58c2-740d-9877-8e602e7cfb74 (5) | assets/w52chair.glb: 0.46 x 0.64 x 0.85, 15,999 tris, 1024 sheets | MADE. True to its picture: steam-bent hoops, round seat with its grain, the ring under it, worn paler edges, black glides. A little redder than the picture's walnut brown (a runtime tint if wanted). FLICKER 0 |
+| jacket | refs/jacket.png | 01a24111-41b5-7624-944e-883fc4cba022 (40) | 16000: 01a2411d-9f13-74e2-a044-930be8e0a00e (5, sent before the stop; its file NOT fetched) | — | made at Meshy; the remesh's file is fetched (free) and prepared on the coordinator's go. Its picture carries its own small round brass hook (not w52hook's double hook) |
+| espresso (machine + grinder) | refs/espresso.png | 01a24111-2a8f-7615-b328-5741981f248c (40) | NOT SENT (waits for the go) | — | cut apart after the remesh into w52espresso and w52grinder (prop.sh: mend/labels.mjs, mend/piece.mjs) |
+| plants (monstera, pothos, rubber plant) | refs/plants.png | 01a24111-3a76-702d-9c7c-1e07b2151f6b (35) | NOT SENT (waits for the go) | — | cut apart into w52monstera, w52pothos, w52rubber. The picture's monstera touches the top edge; the rubber plant's new leaf is red, as a real one's is |
+
+To finish once the coordinator says go: `sh masters/v30.0/props/prop.sh espresso plants` (two remeshes, 10 credits) and
+`sh masters/v30.0/props/prop.sh jacket` (its remesh is done at Meshy: prop.sh fetches it under the same id only if
+meshy.py's remesh finds it in the ledger; else `meshy.py refetch`). Originals: masters/v30.0/src/props/ (ignored by git).
+
+**Later the same day (stopped at the coordinator's word, Chad: no helpers):** the jacket's remesh fetched and prepared
+(assets/w52jacket.glb, 0.46 x 0.19 x 0.70 with its own brass hook, 16,000 tris; looked at: clean, navy twill, zip, ribbed
+cuffs). On the coordinator's go: espresso remesh 30000 01a24121-f9f3-72bf-9ccc-625daa3c99eb, plants remesh 40000
+01a24124-50c0-724f-ae4c-0cac8c983f27 (5 each), both done and cut apart and prepared (assets/w52espresso.glb 0.76 x 0.75 x 0.50,
+w52grinder.glb 0.26 x 0.40 x 0.60, w52monstera.glb, w52pothos.glb, w52rubber.glb) but NOT YET LOOKED AT: HALF-DONE, not
+saved (their photographs in the scratch folder /tmp/claude-0/things/meshy/). The espresso piece's depth 0.75 is suspect
+(a stray part may have joined it). The amulet photographed close in a café's warm light on a phone's frame
+(code/closeshot.mjs: shots/w52amulet-close-0.jpg at 0.32 m, w52amulet-insert-0.jpg and -180.jpg at 0.14 m): in that
+light the solid case reads as amber resin round the carving; its back carries a faint invented leaf pattern (no letters).
+Meshy read 671 at the stop. Every job id: this file and masters/v30.0/src/jobs.json.

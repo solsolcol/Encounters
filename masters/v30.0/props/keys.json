@@ -94,5 +94,23 @@
   "key": "w52busstop",
   "file": "assets/w52busstop.glb",
   "note": "the bus stop shelter, made in code: 4.30 x 1.80 x 2.80, grey posts, a blank fascia, a perforated back screen, a slatted seat with dividers, a route panel whose faces are a material named panel (UV 0..1, blank: no operator), open to the road at +z"
+ },
+ {
+  "group": "things",
+  "key": "w52chair",
+  "file": "assets/w52chair.glb",
+  "note": "the cafe chair (Meshy his way, 4 Dec): a dark walnut bentwood bistro chair, 0.85 tall, seat 0.46; half the tables carry two upturned on them after closing"
+ },
+ {
+  "group": "things",
+  "key": "w52amulet",
+  "file": "assets/w52amulet.glb",
+  "note": "Darrens Yin amulet (Phrai Krasip, docs/research/V30.0-YIN.md; Meshy his way): a carved bone ghost face, 0.105 tall with its cord loop. FAULT put to Chad: Meshy made the clear case solid (RECORD.md)"
+ },
+ {
+  "group": "things",
+  "key": "w52jacket",
+  "file": "assets/w52jacket.glb",
+  "note": "Darrens navy zip jacket hanging from its own small brass hook (Meshy his way, 4 Dec), 0.70 tall"
  }
 ]
