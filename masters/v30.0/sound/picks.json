@@ -1,0 +1,26 @@
+{
+ "_voices": {
+  "darren": {
+   "voice": "Adam Faris",
+   "id": "6EYhQ5gVgyv1Z20WprFH",
+   "model": "eleven_v3",
+   "why": "of three unused Singaporean-English library men (Kai, Wayne, Adam Faris; Edison, Gavin and Amir already speak for others): Adam ends the confession line clean (Kai and Wayne end it on signal, and the transcriber hears Kai add a word, 'And there's'), 2.19 words a second on it (the game's median about 2.3), median pitch 121-160 Hz, apart from Master Zavier's Brian. Line 1 ends on signal for Adam and Wayne (a take fault, re-taken per line). UNSURE: the library gives him no age; Darren is early thirties. The measured pick until Chad's ear (previews/voice_darren.mp3)"
+  },
+  "maker": {
+   "voice": "Tristan - Calm, Confident and Direct",
+   "id": "7DHxEfwQzXWuiEldRcxx",
+   "model": "eleven_v3",
+   "why": "of three unused older Singaporean-English library men (Wee, Tristan, Ericio): Tristan is the only one whose two lines both end clean; the slowest and lowest (1.77 words a second over the sleepy first line with its pause, median pitch 99-125 Hz), an older man woken by a call. The measured pick until Chad's ear (previews/voice_maker.mp3)"
+  },
+  "zavier": {
+   "voice": "Brian",
+   "id": "bP8FJDHmWVEgXJDitdQd",
+   "why": "as every chapter since episode 3 (masters/v29.0/voices/prompts2.py)"
+  },
+  "pho": {
+   "voice": "Grandmaster Pho's own",
+   "id": "xYmBpJREC3WfqEFpbPvO",
+   "why": "as e5c1 (masters/v29.0/voices/prompts2.py)"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "darren": {"lines": ["[friendly] Thanks for coming, bro. I know it's late.", "[hesitant] There's something I didn't tell you. Three years ago the shop almost closed down."],
+  "voices": [{"tag": "kai", "name": "Kai - Friendly, Casual, Real", "id": "O3B4h9iVPqH69Lunrme0"},
+             {"tag": "wayne", "name": "Wayne", "id": "Y4QW1GVPTWtbS9vlIcVk"},
+             {"tag": "adam", "name": "Adam Faris", "id": "6EYhQ5gVgyv1Z20WprFH"}]},
+ "maker": {"lines": ["[sleepy] Hello? ... Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.", "[kindly] No problem. Come when you're ready."],
+  "voices": [{"tag": "wee", "name": "Wee - Calm", "id": "LNlKb2yThiogtBjGTMF7"},
+             {"tag": "tristan", "name": "Tristan - Calm, Confident and Direct", "id": "7DHxEfwQzXWuiEldRcxx"},
+             {"tag": "ericio", "name": "Ericio - Singaporean & Malaysian Accent", "id": "0d0btqUpg5UTLMysAubm"}]}
+}

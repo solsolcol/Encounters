@@ -1,0 +1,134 @@
+{
+ "darren_kai_1": {
+  "len": 2.56,
+  "heard": "Thanks for coming, bro. I know it's late.",
+  "said": "Thanks for coming, bro. I know it's late.",
+  "tag_spoken": false,
+  "head": 0.05,
+  "tail": 0.36,
+  "end_on_signal": false,
+  "wps": 3.96,
+  "f0": 198.0
+ },
+ "darren_kai_2": {
+  "len": 5.52,
+  "heard": "And there's something I didn't tell you. Three years ago, the shop almost closed down.",
+  "said": "There's something I didn't tell you. Three years ago the shop almost closed down.",
+  "tag_spoken": false,
+  "head": 0.0,
+  "tail": 0.02,
+  "end_on_signal": true,
+  "wps": 2.57,
+  "f0": 155.0
+ },
+ "darren_wayne_1": {
+  "len": 2.24,
+  "heard": "Thanks for coming bro, I know it's late.",
+  "said": "Thanks for coming, bro. I know it's late.",
+  "tag_spoken": false,
+  "head": 0.05,
+  "tail": 0.04,
+  "end_on_signal": true,
+  "wps": 4.08,
+  "f0": 104.0
+ },
+ "darren_wayne_2": {
+  "len": 5.28,
+  "heard": "There's something I didn't tell you. Three years ago, the shop almost closed down.",
+  "said": "There's something I didn't tell you. Three years ago the shop almost closed down.",
+  "tag_spoken": false,
+  "head": 0.15,
+  "tail": 0.03,
+  "end_on_signal": true,
+  "wps": 2.75,
+  "f0": 110.0
+ },
+ "darren_adam_1": {
+  "len": 2.48,
+  "heard": "Thanks for coming, bro. I know it's late.",
+  "said": "Thanks for coming, bro. I know it's late.",
+  "tag_spoken": false,
+  "head": 0.1,
+  "tail": 0.03,
+  "end_on_signal": true,
+  "wps": 3.42,
+  "f0": 160.0
+ },
+ "darren_adam_2": {
+  "len": 6.64,
+  "heard": "There's something I didn't tell you. Three years ago, the shop almost closed down.",
+  "said": "There's something I didn't tell you. Three years ago the shop almost closed down.",
+  "tag_spoken": false,
+  "head": 0.05,
+  "tail": 0.04,
+  "end_on_signal": false,
+  "wps": 2.19,
+  "f0": 121.0
+ },
+ "maker_wee_1": {
+  "len": 8.4,
+  "heard": "Hello? Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+  "said": "Hello? ... Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+  "tag_spoken": false,
+  "head": 0.1,
+  "tail": 0.05,
+  "end_on_signal": true,
+  "wps": 1.83,
+  "f0": 108.0
+ },
+ "maker_wee_2": {
+  "len": 2.0,
+  "heard": "No problem. Come when you're ready.",
+  "said": "No problem. Come when you're ready.",
+  "tag_spoken": false,
+  "head": 0.1,
+  "tail": 0.05,
+  "end_on_signal": true,
+  "wps": 3.45,
+  "f0": 136.0
+ },
+ "maker_tristan_1": {
+  "len": 8.64,
+  "heard": "Hello? Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+  "said": "Hello? ... Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+  "tag_spoken": false,
+  "head": 0.05,
+  "tail": 0.04,
+  "end_on_signal": false,
+  "wps": 1.77,
+  "f0": 99.0
+ },
+ "maker_tristan_2": {
+  "len": 2.24,
+  "heard": "No problem. Come when you're ready.",
+  "said": "No problem. Come when you're ready.",
+  "tag_spoken": false,
+  "head": 0.1,
+  "tail": 0.14,
+  "end_on_signal": false,
+  "wps": 3.09,
+  "f0": 125.0
+ },
+ "maker_ericio_1": {
+  "len": 8.16,
+  "heard": "Hello. Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+  "said": "Hello? ... Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+  "tag_spoken": false,
+  "head": 0.1,
+  "tail": 0.01,
+  "end_on_signal": true,
+  "wps": 1.95,
+  "f0": 100.0
+ },
+ "maker_ericio_2": {
+  "len": 2.08,
+  "heard": "No problem. Come when you're ready.",
+  "said": "No problem. Come when you're ready.",
+  "tag_spoken": false,
+  "head": 0.0,
+  "tail": 0.03,
+  "end_on_signal": false,
+  "wps": 3.53,
+  "f0": 131.0
+ }
+}
