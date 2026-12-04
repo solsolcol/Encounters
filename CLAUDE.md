@@ -1554,7 +1554,8 @@ closing, the forty-five-minute tug of war he cannot win, Grandmaster Pho on a vi
 the Yin amulet's unkept promise) is BEING BUILT from 4 Dec 2026 (R8 and R9: the plan approved whole by his picks:
 the café, Darren with no apron, a small Yin amulet, lesson card 1). Build 1 live 4 Dec 2026 (deploy `6b12b8969511a0ce473263d0`: the
 chapter in the run on stand-ins); build 2 live the same day (deploy `6b12d8d2869072dc32143521`: R20, Darren's poses fitted by
-measure, lying on the floor before the bench). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+measure, lying on the floor before the bench); build 3 live the same day (deploy `6b12e3d9ea632974ae51b817`: the call, the
+teaching and the four endings directed and voiced). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
