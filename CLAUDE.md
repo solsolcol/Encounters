@@ -1559,7 +1559,9 @@ teaching and the four endings directed and voiced); build 4 live the same day (d
 Grandmaster Pho live on the phone's screen in the video call); build 5 live the same day (deploy `6b12fe5ca4d39bb08b9db5ee`:
 Darren's throat no longer folds in his close-ups); build 6 live the same day (deploy `6b1308e3543ff4d3b54f9ae3`: the
 play's own sound, the amulet's thread through Spirit Vision, seated at the table, no hand of his in play, the café's
-espresso machine, grinder and plants). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+espresso machine, grinder and plants); build 7 live the same day (deploy `6b130ed0654cc4f4ebbf2ebe`: the black after the
+teaching lifted, the tug's knot on his forehead, the glass); build 8 live the same day (deploy `6b1310e8cabcbf882af9d189`: the
+table back at the question). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
