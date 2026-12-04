@@ -2,7 +2,7 @@
    tools/probes/e5c1save.mjs made for this chapter). On a phone page (390 x 844 at 2, a touch context): a save of the game's own
    making given each phase in turn, the page reloaded and Continue TAPPED on the title; what each lands on is read (the phase
    and its receipts, where he is and how he holds himself, the order up, the event's brief, the question, Darren's take, the
-   table, the beds) and photographed. Then a SAME-SITTING Continue (the menu, Back to the title screen, Continue, all tapped)
+   table, the beds, the café's clock: 10:59 from the call's end on, build 9) and photographed. Then a SAME-SITTING Continue (the menu, Back to the title screen, Continue, all tapped)
    from sitting with him: it must land where a reload's does. Then a REPLAY (stage.reset, what a same-chapter replay runs:
    v8.1) from the tug of war: the play's state read against a fresh start's, key by key; and a REAL replay by the selector.
      ENC_DIST=<snapshot> CHROMIUM_PATH=... [OUT=dir] [CHFILE=<e5c2.js>] node tools/probes/e5c2save.mjs */
@@ -51,10 +51,10 @@ const CASES = [
   ['safe:t,l', (r) => r.phase === 'safe' && r.found === 't,l' && /Check on him/.test(r.obj) && r.table === 1],
   ['safe:t,l,c,v', (r) => r.phase === 'safe' && r.found === 't,l,c,v' && /draw it out/i.test(r.obj)],
   ['tug:', (r) => r.phase === 'tug' && r.ev && r.table === 1],
-  ['sit:', (r) => r.phase === 'sit' && r.found === '' && /some water/.test(r.obj) && r.table === 0 && r.held === 0 && /m6conf/.test(r.beds)],
-  ['sit:w', (r) => r.phase === 'sit' && r.found === 'w' && /Sit with him/.test(r.obj) && r.held === 1],
-  ['ask:', (r) => r.phase === 'ask' && r.state === 'play' && r.pose === 'lying' && Math.abs(r.at[1] - 1.18) < 0.05 && /Spirit Vision/.test(r.obj)],
-  ['ask:e', (r) => r.phase === 'ask' && r.state === 'decide' && r.pose === 'lying']
+  ['sit:', (r) => r.phase === 'sit' && r.found === '' && /some water/.test(r.obj) && r.table === 0 && r.held === 0 && /m6conf/.test(r.beds) && r.clock === '10:59'],
+  ['sit:w', (r) => r.phase === 'sit' && r.found === 'w' && /Sit with him/.test(r.obj) && r.held === 1 && r.clock === '10:59'],
+  ['ask:', (r) => r.phase === 'ask' && r.state === 'play' && r.pose === 'lying' && Math.abs(r.at[1] - 1.18) < 0.05 && /Spirit Vision/.test(r.obj) && r.clock === '10:59'],
+  ['ask:e', (r) => r.phase === 'ask' && r.state === 'decide' && r.pose === 'lying' && r.clock === '10:59']
 ];
 let n = 0;
 for (const [ph, want] of CASES) {

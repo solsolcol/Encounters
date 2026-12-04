@@ -348,5 +348,11 @@
   "from": "u5murmur3",
   "where": "the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)",
   "why": "DECLARED REUSE (the plan's 11): episode 4 chapter 5's u5murmur3, his own wordless trance murmur, byte for byte under this chapter's name (v7.1)"
+ },
+ "u52m3beat": {
+  "kind": "music",
+  "take": "u52m3beat_a",
+  "where": "M3b The Tug of War as a rhythm game (R23, R24): its own music from START, every bar on its beat (sound/beat.py: 120.02 beats a minute, the first at 0.479 s), cut off by the tug's end",
+  "why": "a: 120.02 beats a minute and steady in every 20 s window (119.93 to 120.06; its phase against the whole grid within 6 ms but for one window whose off-beats ran stronger), its beat clear (comb 6.7), and it builds 2.5 dB to the end as the bars quicken; b beats at 60 (half time) and its phase wandered 0.49 s and 0.24 s in its first 40 s, its level flat. Encoded with nothing cut from its head, so its grid stands where beat.py found it"
  }
 }

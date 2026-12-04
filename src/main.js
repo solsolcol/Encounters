@@ -5388,6 +5388,7 @@ const EV_DEMO = {
   guard: 'guard',                        // v27.0: an eye lit, its wave running out; a green shape drifting at a person; a fingertip's flick of water and the shape gone
   seesaw: 'seesaw',                      // v29.0: a plank tipping, a fingertip tapping its high end down to level, then a sudden flip and the other end tapped
   tug: 'tug',                            // v30.0: a rope of light between a fingertip and a glowing knot, pulled taut, darkening, the finger letting go, the knot yanked back
+  rhythm: 'rhythm',                      // v30.0 (R23): three coloured lanes, long bars coming down them, a fingertip pressed on a pad as a bar's head reaches it, held, lifted at its tail
 };
 const EV_DEFAULT = {
   tap:       { secs: 4 },
@@ -5491,7 +5492,18 @@ const EV_DEFAULT = {
      no press until lifted; `idle` the seconds without a hold before the chapter is told; `secs` the wall-clock backstop */
   tug:       { secs: 150, lead: 0.6, guard: 0.35, pull: 0.06, slip: 0.015, cap: 0.66, drain: 0.025, rest: 0, gap0: 3.6, gap1: 6.0,
                warn: 0.9, yankBack: 0.22, yankCost: 0.12, cost: 4, costStat: 'sanity', gain: 0, gainStat: 'awareness', seed: 5,
-               pass: 0.5, idle: 12 }
+               pass: 0.5, idle: 12 },
+  /* v30.0 (R23, the eighty-fourth seam): THE RHYTHM GAME. The chart made from `bpm` and `beat0` (the music's grid) from `first`
+     to `len` seconds, `seed` its stream; each bar crossing the highway in `fall0` seconds at the start and `fall1` at the end,
+     coming every `gap0` to `gap1` beats and lasting `hold0` to `hold1`, two at once from `chordFrom` (`chord0` to `chord1`),
+     `ramp` the curve, `easy` the share with no overlaps; `catchWin` seconds either side of a head or a tail to count; `pull` a
+     caught press draws the knot out, `pullHold` a second held, `cap` never passed; a bar lost pulls it back `yankBack`, tears
+     `missCost` of his strength and costs `cost` of `costStat` (through evCut) up to `costMax`; `drain` his strength a second
+     while he holds; `secs` the wall-clock backstop */
+  rhythm:    { secs: 150, guard: 0.35, bpm: 120, beat0: 0, first: 0, len: 90, seed: 7, fall0: 2.0, fall1: 0.95, gap0: 2, gap1: 0.5,
+               hold0: 2, hold1: 0.5, chordFrom: 0.3, chord0: 0.05, chord1: 0.35, ramp: 1.3, easy: 0.3, catchWin: 0.3, pull: 0.03,
+               pullHold: 0.012, cap: 0.66, yankBack: 0.08, missCost: 0.06, cost: 2, costMax: 20, costStat: 'sanity', drain: 0.003,
+               pass: 0.5, idle: 10, musicVol: 0.8, latency: 0 }
 };
 // the literals texttest looks for; the kind picks the row
 const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', hold: 'event.hold',
@@ -5499,7 +5511,7 @@ const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', h
                    sequence: 'event.sequence', match: 'event.match', resist: 'event.resist',
                    steady: 'event.steady', craft: 'event.craft', yield: 'event.yield', surface: 'event.surface',
                    change: 'event.change', breath: 'event.breath', gate: 'event.gate', seesaw: 'event.seesaw',
-                   tug: 'event.tug' };
+                   tug: 'event.tug', rhythm: 'event.rhythm' };
 /* ------------------------------------------------------ v9.3 · THE LADDER
    Chad, of the minigames: "no stakes, no damage, no repercussions ... they
    were supposed to require precise timing to pass, and every mistimed tap or
@@ -5779,6 +5791,7 @@ function kitEvent(opts = {}) {
   for (const n of EV_SOUNDS) WARM_WANT.add(n);
   packWarm(EV_SOUNDS);
   if (opts.popSound) { WARM_WANT.add(opts.popSound); packWarm([opts.popSound]); }   // v21.2: a steady light's chime
+  if (kind === 'rhythm' && opts.music) { WARM_WANT.add(opts.music); packWarm([opts.music]); }   // v30.0 (S84): the rhythm game's music
   if (kind === 'timed') o.secs = o.close;
   return new Promise(res => {
     document.body.classList.add('evopen');   // v12.2: a kit event owns the screen (the weapon HUD and the reticle go)
@@ -5820,7 +5833,7 @@ function evBrief() {
   /* v22.0: `low` — the briefing stands at the FOOT of the screen, not the middle, so the thing it is about stays in
      sight above it (episode 3 chapter 4's Hanuman: the vision is the reason for LET GO, and a centred briefing lay
      across its face on a phone and a desktop alike). Absent, the middle, as every event already shipped. */
-  host.className = 'layer full brief' + ((o.low ?? (e.kind === 'tug')) ? ' low' : '');   // (v30.0: the tug of war's briefing stands low unless the chapter says, so the forehead it is about stays in view)
+  host.className = 'layer full brief' + ((o.low ?? (e.kind === 'tug' || e.kind === 'rhythm')) ? ' low' : '');   // (v30.0: the tug of war's briefing stands low unless the chapter says, so the forehead it is about stays in view)
   $('evLabel').textContent = o.label || T('event.ready');
   $('evPrompt').textContent = o.brief;
   $('evNote').textContent = '';
@@ -5848,7 +5861,7 @@ function evBrief() {
   $('evMatch').classList.add('hide');
   $('evDot').classList.add('hide');
   $('evSteady')?.classList.add('hide');   // v22.0
-  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
+  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
   snd('uiclick', 0.3);
 }
 function evStart() {
@@ -5872,7 +5885,7 @@ function evBegin() {
   /* v27.0: HOLD THE ROOM is its briefing: START hands the screen back to play at once (the fifty-second seam) */
   if (e.kind === 'guard') { evResolve({ ok: true, score: 1 }); return; }
   if (!host) return;
-  host.className = 'layer ' + (e.layout === 'full' ? 'full ' : '') + e.kind + ((o.low ?? (e.kind === 'tug')) ? ' low' : '');
+  host.className = 'layer ' + (e.layout === 'full' ? 'full ' : '') + e.kind + ((o.low ?? (e.kind === 'tug' || e.kind === 'rhythm')) ? ' low' : '');
   $('evLabel').textContent = o.label || '';
   /* v21.0: a desktop has no light to TAP — it clicks (the v18.5 resist rule,
      for the focus kind; no episode-1 or -2 chapter opens a focus event) */
@@ -5942,6 +5955,8 @@ function evBegin() {
   else if (e.kind === 'seesaw') { evSeesawBuild(e); document.exitPointerLock?.(); }
   /* v30.0: the tug of war is a hold anywhere (a finger, the mouse, E or Space): it keeps the lock, as a breath does */
   else if (e.kind === 'tug') evTugBuild(e);
+  /* v30.0 (R23, R24): the rhythm game is keys and fingers on its lanes (no cursor needed: it keeps the lock) */
+  else if (e.kind === 'rhythm') evRhythmBuild(e);
   /* v24.0: WHAT CHANGED? is a tap ON the thing — a desktop needs its cursor back (as the graded focus) */
   else if (e.kind === 'change') { evChangeBuild(e); document.exitPointerLock?.(); $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.changeWhere' : 'event.changeWhereKey'); }
   snd('uiclick', 0.3);
@@ -5992,7 +6007,7 @@ function evResolve(extra) {
     $('evDot').classList.add('hide'); $('evDrag').classList.add('hide');
     $('evDot').classList.remove('steady', 'pop');   // v21.2: a steady light's own look goes with its event
     $('evSteady')?.classList.add('hide');            // v22.0: and the steady ring with its
-    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
+    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
     $('evMatch').classList.add('hide');
     $('evIcon').textContent = ''; $('evCombo').textContent = '';
     $('evSrc').textContent = ''; $('evDst').textContent = '';
@@ -6015,6 +6030,9 @@ function evResolve(extra) {
     r.unopened = r.breaths.filter(b => b.result === 'unopened').length; }
   /* v30.0 (S83): the tug of war — how much of himself he kept (the score), what he did, and how it ended */
   if (e.kind === 'tug' && e.tBuilt) Object.assign(r, evTugReport(e), { ended: extra.ended || (r.aborted ? 'aborted' : r.skipped ? 'skipped' : 'other') });
+  /* v30.0 (S84): the rhythm game — the same, and its music let go with it */
+  if (e.kind === 'rhythm') { rhythmMusicStop(e, r.aborted ? 0.15 : 0.8);
+    if (e.rBuilt) Object.assign(r, evRhythmReport(e), { ended: extra.ended || (r.aborted ? 'aborted' : r.skipped ? 'skipped' : 'other') }); }
   const aw = e.o.award;
   if (aw && aw.stat && !r.aborted && !r.skipped) {
     if (e.band.length) {
@@ -6191,7 +6209,10 @@ function resistTap(e) {
    A stamp far from now (an old browser's epoch time) falls back to the clock */
 function evStamp(e) { const pn = performance.now(); return (e && e.timeStamp > 0 && Math.abs(e.timeStamp - pn) < 5000 ? e.timeStamp : pn) / 1000; }
 /* a press: from the overlay, the button, a key, or a mouse under pointer lock */
-function evPress(x, y, pid, ts) {
+function evPress(x, y, pid, ts, ptype) {
+  /* v30.0 (R24): on the rhythm game's lanes every finger is its own press on the lane it lands in (the screen's thirds); a
+     mouse plays nothing there (a desktop plays it on its keys); START is pressed as any briefing's */
+  if (ev && ev.started && !ev.briefing && ev.kind === 'rhythm') { if (pid !== undefined && ptype !== 'mouse' && ev.rBuilt) rhythmDown(ev, rhythmLaneOfX(x), ts, 'p' + pid); return; }
   /* v18.3: in a rapid-tap fight EVERY finger counts — two thumbs drumming
      put the second down before the first is up, and that press was dropped
      because the event was still "down". A held key cannot cheat it: evKey
@@ -6314,7 +6335,8 @@ function evPress(x, y, pid, ts) {
 /* v22.0: a steady drag is one finger's; v23.0 CP13: and so are the hands-on gestures — a second finger landing on a
    phone (the hand that holds it) moved a twist's circle and its lifting let go of a held yield */
 const ONE_FINGER = new Set(['steady', 'craft', 'yield', 'surface', 'breath', 'gate', 'tug']);
-function evRelease(pid) {
+function evRelease(pid, ts) {
+  if (ev && ev.started && !ev.briefing && ev.kind === 'rhythm') { if (pid !== undefined && ev.rBuilt) for (let l = 0; l < 3; l++) rhythmUp(ev, l, ts, 'p' + pid); return; }   // v30.0 (R24)
   const e = ev; if (!e || !e.down) return;
   // v22.0: a steady drag is one finger's — a second thumb lifting does not end it
   if (ONE_FINGER.has(e.kind) && e.pid !== undefined && pid !== undefined && pid !== e.pid) return;
@@ -6808,6 +6830,381 @@ function evTugFrame(e, o, wdt) {
     const kept = Math.max(0, 1 - e.tTorn / e.ts0);
     evResolve({ ok: kept >= (+o.pass || 0) && e.tPulls > 0, score: kept, ended: spent ? 'spent' : 'time' });
   }
+}
+/* ---------------------------------------------------------- v30.0 · THE RHYTHM GAME (the eighty-fourth seam)
+   Episode 5 chapter 2's tug of war made a rhythm game at Chad's word (R23, 4 Dec 2026: "more like a music rhythm game ...
+   3 colour bars, and they will move to the player at high speed, and the player has to hold the keys for each long bar that
+   comes down, hit and release at the proper timing. And it gets progressively harder and harder until the end"; R24: "On
+   desktop, find 3 different keys for player to press. On mobile, player has to use their fingers for all 3 bars").
+   THREE LANES in their colours (`colors`) run from the point the chapter gives (`at`, as evAt reads it: where the thing has
+   hold) down to three PADS across the foot of the screen, over the words and the strength bar. Down them come BARS (the
+   chart: `chart`, [{ lane, t0, t1 }] in seconds of the event's clock, or made here from `bpm`, `beat0`, `first`, `len`,
+   `seed` and the ramps below), each a long note PRESSED as its head reaches the line (graded on the engine's own ladder,
+   EV_BANDS, read as the heartbeat's: PERFECT within 45 ms, GREAT 105, GOOD 181, SLIGHT 302; a press further than `catchWin`
+   from any head catches none), HELD down its length, and LET GO as its tail reaches the line (graded the same way). A bar
+   caught draws the knot out (`pull` by the press's grade, `pullHold` a second while it is held), slower as it nears `cap`,
+   which it NEVER passes: the case is one he could not win. A head let pass `catchWin` late is MISSED; a bar still held
+   `catchWin` past its tail is HELD THROUGH: each pulls the knot back `yankBack`, tears `missCost` of his strength away and
+   costs `cost` of `costStat` on the spot, through evCut (a minigame's price), up to `costMax` in all; let go `catchWin`
+   before its tail a bar is DROPPED (the knot slips back half as far; nothing paid). His strength drains while he holds a bar
+   (`drain` a second); when it is gone the event ENDS ('spent'); the chart's end ends it ('done'), and `secs` of wall time
+   ('time'): a failure state that always comes. IT GETS HARDER TO THE END (R23): the bars fall faster (each crosses in `fall0`
+   seconds at the start and `fall1` at the end, the whole highway's scroll eased between, so no bar ever overtakes another),
+   come closer together (`gap0` to `gap1` beats), shorter (`hold0` to `hold1` beats), and two lanes at once from `chordFrom` of
+   the way on (`chord0` to `chord1` of the bars), the curve `ramp`; in its first `easy` share no bar overlaps the next. THE
+   INPUT (R24): on a desktop three keys, one a lane (`keys`: J K L, and A S D and the arrows ← ↓ → as well), their letters on
+   the pads where the pointer is fine; on a phone a finger on each lane (the screen's thirds), held for a long bar, two at once
+   where two come together (every finger its own, by its id; a mouse never plays it). THE CLOCK is the wall's from START (a
+   hidden tab's time never counts); with `music` (a sound name, `musicVol`) it is that music's own position, so each bar
+   lands on the beat that is heard (the device's output latency and `latency` taken off what is drawn and graded), the music
+   brought back to the chart if a hidden tab let it run on. Its own picture under the briefing's title (EV_DEMO, #evDemo.rhythm);
+   its canvas and words #evRhythm (shell.html). The chapter is handed every frame `onLevel(tm, ts, held, state, info)` (state
+   'lead' | 'play' | 'done'; info { t, wall, warnK (a miss's jolt, 1 falling to 0), hits, misses, combo, lanes }),
+   `onMiss(report)` as a bar is missed or held through, `onHit(report)` as one is caught, `onRelease(report)` as one is let go
+   on time, `onIdle()` once after `idle` seconds of bars with nothing pressed. The answer's score is how much of himself he
+   KEPT (the share of his strength not torn away), `ok` that over `pass` with one bar caught at least. No chapter before
+   episode 5 chapter 2 opens one, and none of this runs for any other kind */
+const RH_WIN = 0.26, RH_ZONE = 5.8;                 // (the heartbeat's own window and zone: the v12.3 milliseconds)
+const RH_PULL = { 3: 1, 2: 0.85, 1: 0.65, 0: 0.4 };  // (a caught press's share of `pull` by its band)
+const RH_KEYS = [['KeyJ', 'KeyA', 'ArrowLeft'], ['KeyK', 'KeyS', 'ArrowDown'], ['KeyL', 'KeyD', 'ArrowRight']];
+function rhythmRand(seed) { let q = (Math.abs(Math.round(+seed)) || 7) * 9301 + 49297; return () => ((q = (q * 9301 + 49297) % 233280) / 233280); }
+/* THE CHART, made from the music's grid when the chapter gives none: a bar every `gap` beats, on half beats, each `hold`
+   beats long, on a lane that is free (no bar on one lane begins within half a beat of the last one's end); a short gap moves
+   the hand to another lane; a second lane with it once `chordFrom` of the way on */
+function rhythmChart(o) {
+  const rnd = rhythmRand(o.seed), B = 60 / Math.max(30, +o.bpm || 120), b0 = +o.beat0 || 0;
+  const first = Math.max(+o.first || 0, (+o.fall0 || 2) + 0.6), end = Math.max(first + 4, +o.len || 90);
+  const lerp = (a, b, u) => a + (b - a) * u, q2 = (x) => Math.max(0.5, Math.round(x * 2) / 2);
+  const free = [-9, -9, -9], notes = [];
+  let beat = Math.ceil((first - b0) / B - 1e-9), prev = -1;
+  for (let guard = 0; guard < 4000; guard++) {
+    const t = b0 + beat * B; if (t > end) break;
+    const u = Math.max(0, Math.min(1, (t - first) / Math.max(1e-6, end - first))), k = Math.pow(u, +o.ramp || 1.3);
+    const gap = q2(lerp(+o.gap0 || 2, +o.gap1 || 0.5, k));
+    let hold = lerp(+o.hold0 || 2, +o.hold1 || 0.5, k) * (0.75 + 0.5 * rnd());
+    if (u < (+o.easy || 0)) hold = Math.min(hold, gap - 0.5);
+    hold = q2(hold);
+    const freeAt = (l) => free[l] <= t - 0.5 * B + 1e-6;
+    let lane = Math.floor(rnd() * 3);
+    if (lane === prev && gap <= 1 && rnd() < 0.75) lane = (lane + 1 + Math.floor(rnd() * 2)) % 3;
+    if (!freeAt(lane)) { const alt = [0, 1, 2].filter(freeAt); lane = alt.length ? alt[Math.floor(rnd() * alt.length)] : -1; }
+    if (lane >= 0) {
+      notes.push({ lane, t0: +t.toFixed(4), t1: +(t + hold * B).toFixed(4) }); free[lane] = t + hold * B;
+      const cf = +o.chordFrom || 0.3;
+      if (u >= cf && rnd() < lerp(+o.chord0 || 0.05, +o.chord1 || 0.35, (u - cf) / Math.max(1e-6, 1 - cf))) {
+        const alt = [0, 1, 2].filter(l => l !== lane && freeAt(l));
+        if (alt.length) { const l2 = alt[Math.floor(rnd() * alt.length)], h2 = q2(hold * (0.6 + 0.6 * rnd()));
+          notes.push({ lane: l2, t0: +t.toFixed(4), t1: +(t + h2 * B).toFixed(4) }); free[l2] = t + h2 * B; }
+      }
+      prev = lane;
+    }
+    beat += gap;
+  }
+  return notes;
+}
+/* THE SCROLL: how far the highway has run by a moment of the chart (a bar crosses the whole highway in one unit), from
+   `fall0` seconds a crossing at the first bar to `fall1` at the last, eased by the chart's own ramp; tabulated once */
+function rhythmScroll(e, o) {
+  const notes = e.rNotes, a = notes.length ? notes[0].t0 : 0, b = notes.length ? notes[notes.length - 1].t1 : 10;
+  const f0 = Math.max(0.3, +o.fall0 || 2), f1 = Math.max(0.3, +o.fall1 || 1), span = Math.max(1e-6, b - a), pw = +o.ramp || 1.3;
+  const lo = -12, hi = b + 12, dt = 0.02, n = Math.ceil((hi - lo) / dt) + 1, D = new Float64Array(n);
+  for (let i = 1; i < n; i++) {
+    const t = lo + (i - 0.5) * dt, u = Math.max(0, Math.min(1, (t - a) / span)), fall = f0 + (f1 - f0) * Math.pow(u, pw);
+    D[i] = D[i - 1] + dt / fall;
+  }
+  e.rD = { lo, dt, D, n };
+}
+function rhythmAt(e, t) {
+  const S = e.rD; if (!S) return t;
+  const x = (t - S.lo) / S.dt; if (x <= 0) return S.D[0] + x * S.dt / 2; if (x >= S.n - 1) return S.D[S.n - 1] + (x - S.n + 1) * S.dt;
+  const i = Math.floor(x), f = x - i; return S.D[i] + (S.D[i + 1] - S.D[i]) * f;
+}
+/* the event's clock at a moment of the page's own clock (a press's or a lift's time stamp, seconds) */
+function rhythmClockAt(e, ts) { const now = performance.now() / 1000; return e.rc + ((Number.isFinite(ts) ? ts : now) - (e.rcWall || now)); }
+function rhythmLatency(e) { const o = e.o; let l = +o.latency || 0; if (e.mSrc && actx) l += Math.max(0, Math.min(0.15, +(actx.outputLatency || actx.baseLatency || 0))); return l; }
+function rhythmMusicStart(e, at) {
+  const o = e.o; if (!o.music || muted) return;
+  rhythmMusicStop(e, 0.04);
+  const s = snd(o.music, o.musicVol == null ? 0.8 : +o.musicVol, 1, 0, Math.max(0, at));
+  if (!s || !actx) { e.mSrc = null; return; }
+  e.mSrc = s; e.mT0 = actx.currentTime - Math.max(0, at);
+}
+function rhythmMusicStop(e, fade) {
+  const s = e && e.mSrc; if (!s) return; e.mSrc = null;
+  try { if (actx && s.__g) { const g = s.__g.gain, n = actx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(0, n + (fade || 0.05)); }
+        s.stop(actx ? actx.currentTime + (fade || 0.05) + 0.02 : 0); } catch {}
+}
+function evRhythmBuild(e) {
+  const o = e.o, el = $('evRhythm');
+  const chart = Array.isArray(o.chart) && o.chart.length ? o.chart : rhythmChart(o);
+  e.rNotes = chart.map((n, i) => ({ i, lane: Math.max(0, Math.min(2, n.lane | 0)), t0: +n.t0, t1: Math.max(+n.t0, +n.t1), res: null }))
+                  .sort((a, b) => a.t0 - b.t0 || a.lane - b.lane);
+  e.rNotes.forEach((n, i) => { n.i = i; });
+  rhythmScroll(e, o);
+  e.rLanes = [0, 1, 2].map(() => ({ holders: new Set(), down: false, note: null, needUp: false, flash: -9, flashKind: '', word: '', wordAt: -9 }));
+  e.rc = 0; e.rcWall = performance.now() / 1000; e.rIdx = 0;
+  e.ts0 = Math.max(0.01, Math.min(1, o.strength == null ? 1 : +o.strength)); e.rs = e.ts0; e.rm = 0; e.rMax = 0;
+  e.rHits = 0; e.rMisses = 0; e.rThrough = 0; e.rDropped = 0; e.rClean = 0; e.rCombo = 0; e.rBest = 0; e.rPresses = 0;
+  e.rBand = { 3: 0, 2: 0, 1: 0, 0: 0 }; e.rTorn = 0; e.rSpent = 0; e.rPaid = 0; e.rPaidAbs = 0; e.rJolt = 0; e.rIdle = 0; e.rIdled = false;
+  e.rFoot = null; e.rCv = null; e.rWordLast = ''; e.rLog = [];
+  e.rLast = e.rNotes.length ? e.rNotes[e.rNotes.length - 1].t1 : 0;
+  e.rBuilt = true;
+  if (el) { el.classList.remove('hide', 'held', 'weak', 'done', 'jolt'); el.style.setProperty('--ts', '1'); }
+  rhythmMusicStart(e, 0);
+}
+function evRhythmReport(e) {
+  return { kept: +Math.max(0, 1 - e.rTorn / e.ts0).toFixed(3), strength: +Math.max(0, e.rs).toFixed(3), notes: e.rNotes.length,
+           hits: e.rHits, perfect: e.rBand[3], great: e.rBand[2], good: e.rBand[1], slight: e.rBand[0], clean: e.rClean,
+           misses: e.rMisses, heldThrough: e.rThrough, dropped: e.rDropped, bestCombo: e.rBest, presses: e.rPresses,
+           furthest: +e.rMax.toFixed(3), torn: +e.rTorn.toFixed(3), spent: +e.rSpent.toFixed(3), paid: +e.rPaid.toFixed(3),
+           secs: +e.rc.toFixed(2), wall: +(e.wt || 0).toFixed(2), log: e.rLog.slice(-40) };
+}
+function rhythmCall(f, ...a) { if (typeof f === 'function') { try { return f(...a); } catch (err) { console.warn('rhythm callback failed', err); } } return undefined; }
+function rhythmWord(e, l, word, kind) { const L = e.rLanes[l]; L.word = word; L.wordAt = e.rc; L.wordKind = kind || ''; }
+function rhythmSlow(e, o) { const cap = Math.max(0, Math.min(1, +o.cap)); return Math.max(0.12, 1 - e.rm / Math.max(1e-3, cap)); }
+/* A BAR LOST (missed, or held through): the knot back, his strength torn, the price paid on the spot (through evCut, to
+   `costMax` in all), the lane flashed red, the chapter told */
+function rhythmLose(e, n, how) {
+  const o = e.o, L = e.rLanes[n.lane];
+  n.res = how; e.rCombo = 0; e.rJolt = 1;
+  if (how === 'missed') e.rMisses++; else e.rThrough++;
+  e.rm = Math.max(0, e.rm - (+o.yankBack || 0));
+  const tk = Math.min(e.rs, Math.max(0, +o.missCost || 0)); e.rs -= tk; e.rTorn += tk;
+  const rep = { i: n.i, lane: n.lane, result: how, mark: +e.rm.toFixed(3), strength: +e.rs.toFixed(3), t: +e.rc.toFixed(2), torn: +tk.toFixed(3) };
+  const room = Math.max(0, (+o.costMax || Infinity) - e.rPaidAbs), c = Math.min(Math.abs(+o.cost || 0), room);
+  if (c > 0) { rep.paid = evCut(-c); kitAward(o.costStat, rep.paid, EV_PRICE); e.rPaid += rep.paid; e.rPaidAbs += c; }
+  L.flash = e.rc; L.flashKind = 'miss';
+  rhythmWord(e, n.lane, how === 'missed' ? (o.missWord || T('event.rhythmMiss')) : (o.throughWord || T('event.rhythmLetGo')), 'miss');
+  snd('beatmiss', 0.4); if (o.haptic !== false) haptic([30, 22, 40]);
+  kitFlashSet({ color: 'rgba(150,20,16,0.26)', secs: 0.22 });
+  e.rLog.push(rep);
+  rhythmCall(o.onMiss, rep);
+}
+/* A LANE PRESSED (a key or a finger, `src` its own name): the lane's next bar whose head is within `catchWin` of the press
+   is caught and graded; a press inside `guard` of START is none until it lifts; a second holder on a held lane adds nothing */
+function rhythmDown(e, l, ts, src) {
+  const o = e.o, L = e.rLanes && e.rLanes[l]; if (!L) return;
+  const was = L.holders.size > 0; L.holders.add(src); if (was) return;
+  L.down = true;
+  const tp = rhythmClockAt(e, ts) - rhythmLatency(e);
+  if (e.rc < (+o.guard || 0)) { L.needUp = true; return; }
+  e.rPresses++;
+  const W = +o.catchWin || 0.3;
+  let best = null;
+  for (let i = e.rIdx; i < e.rNotes.length; i++) {
+    const n = e.rNotes[i]; if (n.t0 - tp > W) break;
+    if (n.lane === l && !n.res && Math.abs(n.t0 - tp) <= W) { best = n; break; }
+  }
+  if (!best) { snd('uiclick', 0.12, 0.8); return; }
+  const g = evGrade(Math.abs(tp - best.t0) / RH_WIN, RH_ZONE), aw = Math.max(0, g.aw);
+  best.res = 'held'; best.headDt = +(tp - best.t0).toFixed(3); best.headAw = g.aw; L.note = best;
+  e.rHits++; e.rBand[Math.min(3, aw)]++; e.rCombo++; e.rBest = Math.max(e.rBest, e.rCombo);
+  e.rm = Math.min(Math.max(0, Math.min(1, +o.cap)), e.rm + (+o.pull || 0) * (RH_PULL[Math.min(3, aw)] || 0.4) * rhythmSlow(e, o));
+  e.rMax = Math.max(e.rMax, e.rm);
+  L.flash = e.rc; L.flashKind = aw >= 2 ? 'great' : 'ok';
+  /* (the rhythm game's own short words for the four bands a caught press can land in: early or late for the widest) */
+  const gw = aw >= 3 ? 'event.rhythmPerfect' : aw === 2 ? 'event.rhythmGreat' : aw === 1 ? 'event.rhythmGood' : tp < best.t0 ? 'event.rhythmEarly' : 'event.rhythmLate';
+  rhythmWord(e, l, T(gw), aw >= 3 ? 'perfect' : 'hit');
+  snd(aw >= 2 ? 'beatperfect' : 'beathit', aw >= 2 ? 0.42 : 0.36);
+  if (o.haptic !== false) haptic(aw >= 3 ? [12, 30, 12] : 16);
+  const rep = { i: best.i, lane: l, grade: g.word.replace('event.', ''), dt: best.headDt, mark: +e.rm.toFixed(3), strength: +e.rs.toFixed(3), t: +e.rc.toFixed(2), combo: e.rCombo };
+  rhythmCall(o.onHit, rep);
+}
+/* A LANE LET GO: its caught bar graded at its tail (on time: clean, a little more drawn out and a soft answer; too soon: dropped) */
+function rhythmUp(e, l, ts, src) {
+  const o = e.o, L = e.rLanes && e.rLanes[l]; if (!L || !L.holders.has(src)) return;
+  L.holders.delete(src); if (L.holders.size) return;
+  L.down = false; L.needUp = false;
+  const n = L.note; L.note = null; if (!n || n.res !== 'held') return;
+  const tr = rhythmClockAt(e, ts) - rhythmLatency(e), W = +o.catchWin || 0.3;
+  if (tr < n.t1 - W) {
+    n.res = 'dropped'; e.rDropped++; e.rCombo = 0;
+    e.rm = Math.max(0, e.rm - (+o.yankBack || 0) * 0.5);
+    rhythmWord(e, l, o.soonWord || T('event.rhythmSoon'), 'soon'); snd('uiclick', 0.2, 0.7);
+    const rep = { i: n.i, lane: l, result: 'dropped', early: +(n.t1 - tr).toFixed(3), mark: +e.rm.toFixed(3), t: +e.rc.toFixed(2) };
+    e.rLog.push(rep); rhythmCall(o.onMiss, rep);
+    return;
+  }
+  const g = evGrade(Math.abs(tr - n.t1) / RH_WIN, RH_ZONE), aw = Math.max(0, g.aw);
+  n.res = 'clean'; n.tailDt = +(tr - n.t1).toFixed(3); e.rClean++;
+  e.rm = Math.min(Math.max(0, Math.min(1, +o.cap)), e.rm + (+o.pull || 0) * 0.5 * (RH_PULL[Math.min(3, aw)] || 0.4) * rhythmSlow(e, o));
+  e.rMax = Math.max(e.rMax, e.rm);
+  L.flash = e.rc; L.flashKind = 'clean';
+  if (o.good !== false) { const G = o.good || {}; snd(G.sound || 'uiconfirm', G.vol == null ? 0.22 : +G.vol, G.rate == null ? 1.25 : +G.rate); }
+  const rep = { i: n.i, lane: l, result: 'clean', grade: g.word.replace('event.', ''), dt: n.tailDt, mark: +e.rm.toFixed(3), strength: +e.rs.toFixed(3), t: +e.rc.toFixed(2) };
+  e.rLog.push(rep); rhythmCall(o.onRelease, rep);
+}
+function rhythmKeyLane(e, code) {
+  const K = Array.isArray(e.o.keys) ? e.o.keys : RH_KEYS;
+  for (let l = 0; l < 3; l++) { const k = K[l]; if (Array.isArray(k) ? k.includes(code) : k === code) return l; }
+  return -1;
+}
+function rhythmLaneOfX(x) { const W = innerWidth; return x < W / 3 ? 0 : x < (2 * W) / 3 ? 1 : 2; }
+function rhythmLaneHeld(e) { return !!(e.rLanes && e.rLanes.some(L => L.note && L.note.res === 'held')); }
+function evRhythmFrame(e, o, wdt) {
+  if (!e.rBuilt) evRhythmBuild(e);
+  /* THE CLOCK: the wall's (a frame credits a second at most; a hidden tab's time none: the mark seeded again); with the music
+     playing, the music's own position, and the music brought back to the chart if it has run away from it */
+  const now = performance.now() / 1000;
+  if (!e.rcWall) e.rcWall = now;
+  const step = Math.min(1.0, Math.max(0, now - e.rcWall)); e.rcWall = now; e.rc += step;
+  if (e.mSrc && actx && actx.state === 'running') {
+    const mp = actx.currentTime - e.mT0;
+    if (Math.abs(mp - e.rc) > 0.3) rhythmMusicStart(e, e.rc); else e.rc = mp;
+  }
+  const t = e.rc - rhythmLatency(e), W = +o.catchWin || 0.3, cap = Math.max(0, Math.min(1, +o.cap));
+  /* bars whose heads have gone by uncaught are missed; caught bars held past their tails are held through */
+  while (e.rIdx < e.rNotes.length && e.rNotes[e.rIdx].res && e.rNotes[e.rIdx].t0 + W < t) e.rIdx++;
+  for (let i = e.rIdx; i < e.rNotes.length; i++) {
+    const n = e.rNotes[i]; if (n.t0 + W >= t) break;
+    if (!n.res) rhythmLose(e, n, 'missed');
+    if (ev !== e) return;
+  }
+  for (const L of e.rLanes) if (L.note && L.note.res === 'held' && t > L.note.t1 + W) { const n = L.note; L.note = null; rhythmLose(e, n, 'through'); if (ev !== e) return; }
+  /* a caught bar held down its length draws the knot on; any bar held spends his strength */
+  const held = rhythmLaneHeld(e);
+  if (held) {
+    for (const L of e.rLanes) if (L.note && L.note.res === 'held' && t >= L.note.t0 && t <= L.note.t1) { e.rm += (+o.pullHold || 0) * wdt * rhythmSlow(e, o); break; }
+    const d = Math.min(e.rs, (+o.drain || 0) * wdt); e.rs -= d; e.rSpent += d;
+  }
+  e.rm = Math.max(0, Math.min(cap, e.rm)); e.rMax = Math.max(e.rMax, e.rm);
+  e.rJolt = Math.max(0, e.rJolt - wdt / 0.5);
+  e.score = Math.max(0, 1 - e.rTorn / e.ts0);
+  const firstT = e.rNotes.length ? e.rNotes[0].t0 : 0;
+  if (t > firstT - 0.2 && !e.rPresses) { e.rIdle += wdt; if (+o.idle > 0 && e.rIdle >= +o.idle && !e.rIdled) { e.rIdled = true; rhythmCall(o.onIdle); if (ev !== e) return; } }
+  const spent = e.rs <= 1e-6, done = t > e.rLast + Math.max(1, W * 2), timeUp = +o.secs > 0 && (e.wt || 0) >= +o.secs;
+  const state = spent || done ? 'done' : t < firstT - (+o.fall0 || 2) ? 'lead' : 'play';
+  rhythmDraw(e, o, t, held, state);
+  rhythmCall(o.onLevel, e.rm, e.rs, held, state, { t: +t.toFixed(3), wall: e.wt || 0, warnK: e.rJolt, hits: e.rHits, misses: e.rMisses + e.rThrough,
+                                                   combo: e.rCombo, lanes: e.rLanes.map(L => L.down) });
+  if (ev !== e) return;
+  if (spent || done || timeUp) {
+    const kept = Math.max(0, 1 - e.rTorn / e.ts0);
+    evResolve({ ok: kept >= (+o.pass || 0) && e.rHits > 0, score: kept, ended: spent ? 'spent' : done ? 'done' : 'time' });
+  }
+}
+/* DRAWN: the highway on a canvas of its own (the screen's size at its pixel ratio, two at most), the words and the strength
+   bar in the page under it (#evRhythm .rfoot) */
+function rhythmDraw(e, o, t, held, state) {
+  const el = $('evRhythm'); if (!el) return;
+  const W = innerWidth, H = innerHeight;
+  let cv = e.rCv; if (!cv) { cv = e.rCv = el.querySelector('canvas'); }
+  if (!cv) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  /* the words, first: what he is doing, where his fingers go until the first press, his strength */
+  const firstT = e.rNotes.length ? e.rNotes[0].t0 : 0;
+  const word = state === 'done' ? (o.doneWord || T('event.rhythmDone')) : held ? (o.pullingWord || T('event.tugPulling')) : (o.prompt || T('event.rhythm'));
+  if (word !== e.rWordLast) { const we = el.querySelector('.rword'); if (we) we.textContent = word; e.rWordLast = word; }
+  const where = e.rPresses ? '' : (o.whereWord != null ? o.whereWord : T(HAS_TOUCH ? 'event.rhythmWhere' : 'event.rhythmWhereKey'));
+  const wh = el.querySelector('.rwhere'); if (wh && wh.textContent !== where) wh.textContent = where;
+  const sw = o.strengthWord != null ? o.strengthWord : T('event.tugStrength');
+  const sl = el.querySelector('.rlab'); if (sl && sl.textContent !== sw) sl.textContent = sw;
+  el.style.setProperty('--ts', (e.rs / e.ts0).toFixed(3));
+  el.classList.toggle('held', held); el.classList.toggle('weak', e.rs / e.ts0 < 0.25); el.classList.toggle('done', state === 'done');
+  el.classList.toggle('jolt', e.rJolt > 0.5);
+  /* the line stands just over the words and the bar: measured once their words are in, again if the screen changes */
+  if (!e.rFoot || e.rFoot.w !== W || e.rFoot.h !== H) {
+    const ft = el.querySelector('.rfoot'), top = ft ? ft.getBoundingClientRect().top : H - 90;
+    e.rFoot = { w: W, h: H, y: Math.max(H * 0.55, Math.min(H - 60, top - 44)) };
+  }
+  const Ly = e.rFoot.y, cx = W / 2, near = Math.min(W * 0.92, 430), laneW = near / 3;
+  let F = o.at ? evAt(e) : { x: cx, y: H * 0.3, on: true };
+  if (!F.on || !Number.isFinite(F.x) || !Number.isFinite(F.y)) F = { x: cx, y: H * 0.3, on: false };
+  const fx = Math.max(W * 0.12, Math.min(W * 0.88, F.x)), fy = Math.max(H * 0.06, Math.min(Ly - H * 0.24, F.y));
+  e.rF = { x: +fx.toFixed(1), y: +fy.toFixed(1), on: !!F.on }; e.rLy = +Ly.toFixed(1);
+  /* (the depth: the far end Z times as deep again as the line, so a bar comes on a little faster as it nears, never so much
+     that its last half second is all its travel; a point past the line is held short of the depth's own vanishing, where the
+     projection would turn over: build 9's first pictures drew the highway flipped up over the top of the screen) */
+  const far = near * 0.16, Z = 1.5, kf = 1 / (1 + Z);
+  const gOf = (s) => { const z = Math.max(0.2, 1 + Z * (1 - Math.min(s, 1 + 0.8 / Z))); return (1 / z - kf) / (1 - kf); };
+  const P = (lane, a, s) => { const g = gOf(s), xn = cx + (lane - 1 + a) * laneW, xf = fx + (lane - 1 + a) * (far / 3); return [xf + (xn - xf) * g, fy + (Ly - fy) * g]; };
+  const x2 = cv.getContext('2d'); if (!x2) return;
+  x2.setTransform(dpr, 0, 0, dpr, 0, 0); x2.clearRect(0, 0, W, H);
+  const COL = Array.isArray(o.colors) && o.colors.length >= 3 ? o.colors : ['#46C8FF', '#FF5C8A', '#FFB347'];
+  const SMAX = 1.06;                 // (a lost bar runs this far past the line before it is gone)
+  /* the highway: dark under the lanes so the bars read over any floor, each lane faintly its colour, the dividers */
+  const quad = (pts, fill) => { x2.beginPath(); x2.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) x2.lineTo(pts[i][0], pts[i][1]); x2.closePath(); x2.fillStyle = fill; x2.fill(); };
+  quad([P(0, -0.5, 0), P(2, 0.5, 0), P(2, 0.5, 1), P(0, -0.5, 1)], 'rgba(5,6,10,0.5)');
+  for (let l = 0; l < 3; l++) {
+    const gr = x2.createLinearGradient(0, fy, 0, Ly); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, COL[l] + '30');
+    quad([P(l, -0.5, 0), P(l, 0.5, 0), P(l, 0.5, 1), P(l, -0.5, 1)], gr);
+  }
+  x2.lineWidth = 1; x2.strokeStyle = 'rgba(255,255,255,0.16)';
+  for (let k = 0; k <= 3; k++) { const a = P(0, k - 0.5, 0), b = P(0, k - 0.5, 1); x2.beginPath(); x2.moveTo(a[0], a[1]); x2.lineTo(b[0], b[1]); x2.stroke(); }
+  /* beat lines across the highway, on the music's grid, so the speed is felt */
+  if (+o.bpm > 0) {
+    const B = 60 / +o.bpm, b0 = +o.beat0 || 0, Dn = rhythmAt(e, t);
+    x2.strokeStyle = 'rgba(255,255,255,0.07)';
+    for (let k = Math.ceil((t - b0) / B); k < Math.ceil((t - b0) / B) + 40; k++) {
+      const s = 1 - (rhythmAt(e, b0 + k * B) - Dn); if (s < 0) break; if (s > 1) continue;
+      const a = P(0, -0.5, s), b = P(2, 0.5, s); x2.beginPath(); x2.moveTo(a[0], a[1]); x2.lineTo(b[0], b[1]); x2.stroke();
+    }
+  }
+  /* the knot: how far out the thing has come, on the middle line from where it has hold toward his hands; the thread behind it */
+  { const s = Math.max(0, Math.min(1, e.rm)), k0 = P(1, 0, 0), k1 = P(1, 0, s), g = gOf(s);
+    x2.strokeStyle = 'rgba(120,60,170,0.55)'; x2.lineWidth = 2; x2.beginPath(); x2.moveTo(k0[0], k0[1]); x2.lineTo(k1[0], k1[1]); x2.stroke();
+    const r = 9 + 10 * g, rg = x2.createRadialGradient(k1[0], k1[1], 0, k1[0], k1[1], r * 1.9);
+    rg.addColorStop(0, 'rgba(20,4,30,0.95)'); rg.addColorStop(0.35, 'rgba(110,40,170,0.85)'); rg.addColorStop(1, 'rgba(110,40,170,0)');
+    x2.fillStyle = rg; x2.beginPath(); x2.arc(k1[0], k1[1], r * 1.9, 0, Math.PI * 2); x2.fill(); }
+  /* the bars, far ones first: each from its tail to its head, its head a bright block; a caught bar held burns white down its
+     middle and is eaten at the line; a lost one goes grey and runs on past it */
+  const Dn = rhythmAt(e, t), vis = [];
+  for (let i = e.rIdx; i < e.rNotes.length; i++) {
+    const n = e.rNotes[i]; const sh = 1 - (rhythmAt(e, n.t0) - Dn); if (sh < -0.02) break;
+    vis.push([n, sh]);
+  }
+  for (let i = Math.max(0, e.rIdx - 24); i < e.rIdx; i++) { const n = e.rNotes[i]; if (n.res === 'missed' || n.res === 'through' || n.res === 'held') vis.push([n, 1 - (rhythmAt(e, n.t0) - Dn)]); }
+  vis.sort((a, b) => a[1] - b[1]);
+  for (const [n, sh0] of vis) {
+    const caught = n.res === 'held', lost = n.res === 'missed' || n.res === 'through', gone = n.res === 'clean' || n.res === 'dropped';
+    if (gone) continue;
+    const st = 1 - (rhythmAt(e, n.t1) - Dn);
+    let sh = caught ? Math.min(1, sh0) : sh0;
+    if (st > SMAX || sh < 0) continue;
+    /* (a caught bar is eaten at the line: nothing of it is drawn below it, even held past its end inside the window) */
+    const s0 = caught ? Math.min(1, Math.max(0, st)) : Math.max(0, st), s1 = Math.min(caught ? 1 : SMAX, sh);
+    if (s1 <= s0) continue;
+    const c = lost ? 'rgba(120,118,128,0.55)' : COL[n.lane], hw = 0.34;
+    const body = [P(n.lane, -hw, s0), P(n.lane, hw, s0), P(n.lane, hw, s1), P(n.lane, -hw, s1)];
+    x2.globalAlpha = lost ? 0.6 : caught ? 0.95 : 0.78; quad(body, c);
+    if (!lost) { x2.globalAlpha = caught ? 0.95 : 0.55; quad([P(n.lane, -0.08, s0), P(n.lane, 0.08, s0), P(n.lane, 0.08, s1), P(n.lane, -0.08, s1)], caught ? '#FFFFFF' : 'rgba(255,255,255,0.75)'); }
+    x2.globalAlpha = 1;
+    /* the head: a block a little wider than the bar, its edge lit */
+    if (!caught && sh0 >= 0 && sh0 <= SMAX) {
+      const a = P(n.lane, -0.42, sh0), b = P(n.lane, 0.42, sh0), g = gOf(sh0), hh = 5 + 9 * g;
+      x2.fillStyle = lost ? 'rgba(150,148,160,0.7)' : c; x2.beginPath(); x2.moveTo(a[0], a[1] - hh); x2.lineTo(b[0], b[1] - hh); x2.lineTo(b[0], b[1] + hh * 0.35); x2.lineTo(a[0], a[1] + hh * 0.35); x2.closePath(); x2.fill();
+      if (!lost) { x2.strokeStyle = 'rgba(255,255,255,0.9)'; x2.lineWidth = 1 + g; x2.beginPath(); x2.moveTo(a[0], a[1] - hh); x2.lineTo(b[0], b[1] - hh); x2.stroke(); }
+    }
+  }
+  /* the line and the three pads: each its colour's ring, lit while its lane is held, a burst on a catch or a clean let-go,
+     red on a loss; its key's letter where the pointer is fine */
+  x2.strokeStyle = 'rgba(255,255,255,0.55)'; x2.lineWidth = 2;
+  { const a = P(0, -0.5, 1), b = P(2, 0.5, 1); x2.beginPath(); x2.moveTo(a[0], a[1]); x2.lineTo(b[0], b[1]); x2.stroke(); }
+  const fine = !HAS_TOUCH, KL = Array.isArray(o.keyLabels) ? o.keyLabels : ['J', 'K', 'L'];
+  for (let l = 0; l < 3; l++) {
+    const L = e.rLanes[l], [px, py] = P(l, 0, 1), r = Math.min(laneW * 0.3, 34), age = e.rc - L.flash, c = COL[l];
+    x2.lineWidth = 3; x2.strokeStyle = c;
+    x2.fillStyle = L.down ? c : 'rgba(10,12,18,0.72)';
+    x2.beginPath(); x2.arc(px, py, r, 0, Math.PI * 2); x2.fill(); x2.stroke();
+    if (L.down && L.note) { x2.fillStyle = 'rgba(255,255,255,0.85)'; x2.beginPath(); x2.arc(px, py, r * 0.45, 0, Math.PI * 2); x2.fill(); }
+    if (age >= 0 && age < 0.35) {
+      const k = age / 0.35, rr = r * (1 + 0.9 * k);
+      x2.strokeStyle = L.flashKind === 'miss' ? `rgba(255,70,60,${(1 - k).toFixed(3)})` : L.flashKind === 'great' || L.flashKind === 'clean' ? `rgba(255,255,255,${(1 - k).toFixed(3)})` : c;
+      x2.globalAlpha = L.flashKind === 'ok' ? 1 - k : 1; x2.lineWidth = 4 * (1 - k) + 1; x2.beginPath(); x2.arc(px, py, rr, 0, Math.PI * 2); x2.stroke(); x2.globalAlpha = 1;
+    }
+    if (fine) { x2.font = '700 15px system-ui, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillStyle = L.down ? '#0A0C12' : c; x2.fillText(KL[l] || '', px, py + 1); }
+    /* the word over the pad: rising, fading over 0.7 s */
+    const wa = e.rc - L.wordAt;
+    if (L.word && wa >= 0 && wa < 0.7) {
+      const k = wa / 0.7; x2.globalAlpha = 1 - k * k; x2.font = '800 15px system-ui, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'alphabetic';
+      x2.fillStyle = L.wordKind === 'miss' ? '#FF6B5C' : L.wordKind === 'soon' ? '#C8C2D8' : L.wordKind === 'perfect' ? '#FFFFFF' : c;
+      x2.fillText(L.word, px, py - r - 10 - 22 * k); x2.globalAlpha = 1;
+    }
+  }
+  /* the run of bars caught clean, once it counts */
+  if (e.rCombo >= 4) { const [px, py] = P(1, 0, 1); x2.font = '800 13px system-ui, sans-serif'; x2.textAlign = 'center'; x2.fillStyle = 'rgba(255,255,255,0.8)';
+    x2.fillText(e.rCombo + '×', px, py + Math.min(laneW * 0.3, 34) + 18); }
 }
 /* ---------------------------------------------------------- v23.0 · HANDS ON
    Three kinds for episode 3 chapter 5, where the play is in his HANDS (the drinks he opens for three children every
@@ -7423,6 +7820,7 @@ function evFrame(dt, dLookX, dLookY) {
     case 'gate': evGateFrame(e, o, wdt); break;            // v26.3: the forty-ninth
     case 'seesaw': evSeesawFrame(e, o, wdt, bar); break;   // v29.0: the eighty-second
     case 'tug': evTugFrame(e, o, wdt); break;              // v30.0: the eighty-third
+    case 'rhythm': evRhythmFrame(e, o, wdt); break;        // v30.0 (R23): the eighty-fourth
     case 'stabilise': {
       if (!e.down) { if (e.t > o.grace && e.downAt < 0) evResolve({ ok: false, score: 0 }); break; }
       const steady = 1 - Math.min(1, e.look / o.tol);
@@ -7602,6 +8000,13 @@ function evKey(e, isDown) {
     e.preventDefault(); if (isDown && !e.repeat) seesawTap(ev, null, (e.code === 'KeyA' || e.code === 'ArrowLeft') ? -1 : 1); return true;
   }
   if (ev.kind === 'seesaw' && !ev.briefing && (e.code === 'Space' || e.code === 'KeyE')) { e.preventDefault(); return true; }   // (a key with no side is no tap)
+  /* v30.0 (R24: "On desktop, find 3 different keys for player to press"): the rhythm game's lanes on J K L (and A S D, and
+     ← ↓ →), each key its own holder of its lane, timed by its own stamp; a held key's repeats are nothing; no other key plays */
+  if (ev.kind === 'rhythm' && !ev.briefing) {
+    const l = rhythmKeyLane(ev, e.code);
+    if (l >= 0) { e.preventDefault(); if (!e.repeat && ev.rBuilt) (isDown ? rhythmDown : rhythmUp)(ev, l, evStamp(e), 'k' + e.code); return true; }
+    if (e.code === 'Space' || e.code === 'KeyE' || e.code === 'Enter') { e.preventDefault(); return true; }
+  }
   if (e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'KeyE' && !up) return false;
   /* v24.2 (L1-4): a key still held from the press that OPENED a hold — E on the jug, on a child — is that hold: its
      first repeat begins it (a briefing's START never comes from one; a key held from a step before stays needUp's).
@@ -7659,15 +8064,15 @@ function kitInit() {
       if (e.pointerType === 'mouse' && e.button !== 0) return false;
       return true;
     };
-    host.addEventListener('pointerdown', e => { if (!pressFrom(e)) return; e.preventDefault(); evPress(e.clientX, e.clientY, e.pointerId, evStamp(e)); });
+    host.addEventListener('pointerdown', e => { if (!pressFrom(e)) return; e.preventDefault(); evPress(e.clientX, e.clientY, e.pointerId, evStamp(e), e.pointerType); });
     host.addEventListener('pointermove', e => { if (ev && ev.down) evMove(e.clientX, e.clientY, e.pointerId, evStamp(e)); });
-    for (const k of ['pointerup', 'pointercancel']) host.addEventListener(k, e => evRelease(e.pointerId));
+    for (const k of ['pointerup', 'pointercancel']) host.addEventListener(k, e => evRelease(e.pointerId, evStamp(e)));   // (v30.0: with the lift's own time, which the rhythm game grades)
     // a mouse press under pointer lock never reaches the overlay
     addEventListener('pointerdown', e => {
       if (!ev || !ev.started || e.target.closest?.('#event') || e.target.closest?.('.soundBtn') || e.target.closest?.('#volWrap')) return;   // (v24.5, L1-4: nor the volume slider)
       if (e.pointerType === 'mouse' && e.button === 0) evPress(innerWidth / 2, innerHeight / 2, undefined, evStamp(e));   // v14.4: primary only (v24.5, R3-2: with the press's own time)
     });
-    addEventListener('pointerup', e => { if (ev && ev.down) evRelease(e.pointerId); });
+    addEventListener('pointerup', e => { if (ev && (ev.down || ev.kind === 'rhythm')) evRelease(e.pointerId, evStamp(e)); });
   }
 }
 let poseWall = 0, dayWall = 0;
@@ -10241,6 +10646,13 @@ function kitDebug() {
                          /* v30.0: the tug of war — how far out the mark is, his strength, its state, what each pull-back found */
                          tm: ev.tm, ts: ev.ts, tState: ev.tState, tHeld: ev.tHeld, tYanks: ev.tYanks, tGood: ev.tGood, tThrough: ev.tThrough,
                          tPulls: ev.tPulls, tTorn: ev.tTorn, tMax: ev.tMax, tF: ev.tF, tG: ev.tG, tNeedUp: ev.tNeedUp,
+                         /* v30.0 (S84): the rhythm game — its clock, the knot, his strength, what each bar found, the lanes held */
+                         rc: ev.rc, rm: ev.rm, rs: ev.rs, rHits: ev.rHits, rMisses: ev.rMisses, rThrough: ev.rThrough, rDropped: ev.rDropped,
+                         rClean: ev.rClean, rCombo: ev.rCombo, rPresses: ev.rPresses, rMax: ev.rMax, rF: ev.rF, rLy: ev.rLy,
+                         rLanes: ev.rLanes ? ev.rLanes.map(L => ({ down: L.down, held: !!L.note, n: L.holders.size, needUp: L.needUp })) : undefined,
+                         rNotes: ev.rNotes ? ev.rNotes.length : undefined, rNext: ev.rNotes ? ev.rNotes.filter(n => !n.res).slice(0, 6).map(n => [n.lane, n.t0, n.t1]) : undefined,
+                         rMusic: !!ev.mSrc, rLog: ev.rLog ? ev.rLog.length : undefined,
+                         rChart: ev.rNotes ? ev.rNotes.map(n => [n.lane, n.t0, n.t1]) : undefined,
                          /* v23.0: the hands-on kinds — a craft's step and its progress, a yield's fill, a surface's level */
                          si: ev.si, sk: ev.sk, steps: ev.steps ? ev.steps.length : undefined, care: ev.care, keyHeld: !!ev.keyHeld,
                          yk: ev.yk, lv: ev.lv, slips: ev.slips, goalT: ev.goalT, pulls: ev.pullN,
@@ -11895,6 +12307,7 @@ document.addEventListener('visibilitychange', () => {
   if (ev && ev.started && !ev.briefing) {
     ev.wallLast = 0;
     if (ev.kind === 'resist') { ev.taps = []; ev.backAt = ev.t; }
+    if (ev.kind === 'rhythm') ev.rcWall = 0;      // v30.0 (S84): nor on the rhythm game's (its music brought back to it on the next frame)
   }
   /* v21.1: and the kit's fade, which steps on the wall too: the first frame
      back leapt up to half a second of it */
@@ -17945,6 +18358,7 @@ const STING_SAMPLE = {
   u52koel: ['u52koel', 1],          // copy, 3.01 s, cue ~0.8: ending A: first light, a koel
   u52m1open: ['u52m1open', 1],      // music, 75.01 s, cue ~0.7: M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn
   u52m2turn: ['u52m2turn', 1],      // music, 30.01 s, cue ~0.7: M2 The Turn: the friend stops mid-word, the cup rattles, his eyes roll up (the opening film's last 25 s, into play)
+  u52m3beat: ['u52m3beat', 1],      // music, 100.01 s, cue ~0.7: M3b The Tug of War as a rhythm game (R23, R24): its own music from START, every bar on its beat (sound/beat.py: 120.02 beats a minute, the first at 0.479 s), cut off by the tug's end
   u52m3tug: ['u52m3tug', 1],        // mbed, 34.41 s, cue ~0.7: M3 The Tug of War: under the minigame, a loop (the 10:14 to 10:57 clock) (a loop)
   u52m4call: ['u52m4call', 1],      // music, 60.01 s, cue ~0.7: M4 The Call: spent on the floor, the video call to Thailand, Pho watching (about 2 min, under the call before the murmur)
   u52m5lift: ['u52m5lift', 1],      // music, 45.01 s, cue ~0.7: M5 The Lift: Pho's murmur reaches the cafe as gold and the dark lifts off the friend's forehead

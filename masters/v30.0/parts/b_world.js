@@ -1288,7 +1288,10 @@
       const w = new THREE.Mesh(new THREE.CylinderGeometry(0.0325, 0.0272, 0.06, 28, 1, false), mWater);
       w.position.set(0, 0.042, 0); w.renderOrder = 2; w.name = 'the water in the glass'; owned.push(w.geometry); g.add(w); return w;
     }
-    things.glassT = stand(WK.glass, TABLE.x + 0.16, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG, done: (m, g) => glassWater(g) });
+    /* (build 9, measured: tools/probes/e5c2talk.mjs GLASS: at TABLE.x + 0.16 Darren's talking hand went 3.6 cm into it at 35
+       moments of his take, and his own phone in ending B lay 2.8 cm from its foot, under it; on the table's middle line his
+       nearest hand is 10.4 cm clear over every take he sits in (talking, resting, dozing), his phone 14 cm off) */
+    things.glassT = stand(WK.glass, TABLE.x, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG, done: (m, g) => glassWater(g) });
     things.glassT.name = 'the glass of water (on the table)'; things.glassT.visible = false;
     /* (R20's pictures: a parcel made in code read as a grey block. The amulet stands instead on a clean paper napkin, THINGS'
        w52napkin folded again to three fifths of its square, which fits the top board's one clear gap between the plates and the

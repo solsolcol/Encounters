@@ -17,6 +17,10 @@ const STEP = +(process.env.STEP || 0.1), DX = (process.env.DX || '0').split(',')
    frame, where it stands at 0.2,0.08) */
 const THINGS = (process.env.THINGS || '').split(',').filter(Boolean);
 const CUP = (process.env.CUP || '').split(';').filter(Boolean).map(s => s.split(',').map(Number));
+/* (build 9: the water glass set before him as he sits, `glassT`, hidden in the phase this reads; GLASS='dx,dz;dx,dz' shows it
+   and tries it moved by each offset from where it stands (world metres), THINGS naming it: his hands' nearest approach to it
+   over every take, so its place on the table is chosen by number, as the cup's was) */
+const GLASS = (process.env.GLASS || '').split(';').filter(Boolean).map(s => s.split(',').map(Number));
 const b = await chromium.launch(LAUNCH);
 const p = await (await b.newContext({ viewport: { width: 640, height: 400 } })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -29,7 +33,7 @@ await p.evaluate(() => window.__enc.stage.setPhase('sit'));
 await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 600000, polling: 300 });
 await p.waitForFunction(() => { const C = window.__enc.stage.dbg.cast; return C && C.darren && C.darren.ready; }, null, { timeout: 600000, polling: 300 });
 await p.evaluate(() => new Promise(r => { let k = 0; const f = () => (++k >= 8 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
-const out = await p.evaluate(([TAKES, STEP, DX, TOP_T, THINGS, CUP]) => {
+const out = await p.evaluate(([TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS]) => {
   const S = window.__enc.stage, P = S.dbg.cast.darren, F = S.dbg.fn, W = S.plan.WORLD.things, TB = S.plan.TABLE;
   const V3 = P.group.position.constructor, v = new V3(), tw = new V3(), cw = new V3();
   const takes = Object.keys(P.acts);
@@ -59,15 +63,19 @@ const out = await p.evaluate(([TAKES, STEP, DX, TOP_T, THINGS, CUP]) => {
     return [r3(hx), r3(deepT), inT, r3(cupGap), inCup, r3(lowOver), ...near.map(r3)];
   };
   const cup0 = W.cupDarren.position.clone(), cups = CUP.length ? CUP : [[cup0.x, cup0.z]];
+  const gl = W.glassT, g0 = gl ? gl.position.clone() : null, gvis = gl ? gl.visible : false, glasses = GLASS.length ? GLASS : [[0, 0]];
+  if (GLASS.length && gl) gl.visible = true;
+  for (const [gx, gz] of glasses) { if (gl && g0) gl.position.set(g0.x + gx, g0.y, g0.z + gz);
   for (const [cx, cz] of cups) for (const dx of DX) { tg.position.x = x0 + dx; W.cupDarren.position.set(cx, cup0.y, cz);
     for (const name of TAKES) { if (!P.acts[name]) { res[dx + ' ' + name] = 'NO SUCH TAKE'; continue; }
       const len = P.acts[name].getClip().duration, rows = [];
       for (let t = 0; t <= len + 1e-6; t += STEP) { F.pose(P, name, t, false); rows.push([+t.toFixed(2), ...measure()]); }
-      res['cup ' + cx + ',' + cz + ' dx ' + dx + ' ' + name] = { len: +len.toFixed(2), rows }; } }
+      res[(GLASS.length ? 'glass ' + gx + ',' + gz + ' ' : '') + 'cup ' + cx + ',' + cz + ' dx ' + dx + ' ' + name] = { len: +len.toFixed(2), rows }; } } }
+  if (gl && g0) { gl.position.copy(g0); gl.visible = gvis; }
   W.cupDarren.position.copy(cup0);
   tg.position.x = x0;
   return { takes, res, table: [tw.x, tw.z], top: TB.top, r: TB.r };
-}, [TAKES, STEP, DX, TOP_T, THINGS, CUP]);
+}, [TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS]);
 console.log('TAKES OF HIS', out.takes.join(', '));
 console.log('table at', JSON.stringify(out.table), 'top', out.top, 'r', out.r, '(each row: t, hands least x, deepest in the top, points in it, hand to cup side, hand points in the cup, hands lowest over the table)');
 for (const [k, R] of Object.entries(out.res)) {

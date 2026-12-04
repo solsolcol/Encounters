@@ -297,9 +297,10 @@
       hotDraw: 'Draw it out',
       // THE TUG OF WAR (the plan's 6): its window's words, START first (v8.7); the input named for the device (v18.5)
       evTugTitle: 'PULL IT OUT',
-      evTugBrief: 'Something has hold of him. Hold to pull it out from his forehead. When it pulls back, let go, or it costs you.',
-      evTugTouch: 'Hold a finger anywhere on the screen to pull. Lift it when the line goes dark.',
-      evTugKey: 'Hold the mouse button, E or Space to pull. Let go when the line goes dark.',
+      /* (R23, R24: a rhythm game, its bars coming down three lanes from his forehead) */
+      evTugBrief: 'Something has hold of him. Pull it out in time with the bars coming down the three lanes. Hold each bar as it reaches its circle, and let go as it ends. Miss one and it pulls back, and that costs you.',
+      evTugTouch: 'Hold a finger on a lane for each bar. Two bars can come at once.',
+      evTugKey: 'Hold J, K or L for the left, middle or right lane. Two bars can come at once.',
       // SIT WITH HIM (the plan's 5, beat 6)
       objWater: 'Get him some water.',
       objSit: 'Sit with him.',
@@ -318,7 +319,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
      them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
-  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52fridge', 'u52gecko', 'u52glass', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m2turn', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moto', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phonering', 'u52run', 'u52tap', 'u52thep', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52yank', 'u52zmurmur', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'zv52c3', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
+  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52fridge', 'u52gecko', 'u52glass', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moto', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phonering', 'u52run', 'u52tap', 'u52thep', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52yank', 'u52zmurmur', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'zv52c3', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
@@ -4252,7 +4253,10 @@
       const w = new THREE.Mesh(new THREE.CylinderGeometry(0.0325, 0.0272, 0.06, 28, 1, false), mWater);
       w.position.set(0, 0.042, 0); w.renderOrder = 2; w.name = 'the water in the glass'; owned.push(w.geometry); g.add(w); return w;
     }
-    things.glassT = stand(WK.glass, TABLE.x + 0.16, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG, done: (m, g) => glassWater(g) });
+    /* (build 9, measured: tools/probes/e5c2talk.mjs GLASS: at TABLE.x + 0.16 Darren's talking hand went 3.6 cm into it at 35
+       moments of his take, and his own phone in ending B lay 2.8 cm from its foot, under it; on the table's middle line his
+       nearest hand is 10.4 cm clear over every take he sits in (talking, resting, dozing), his phone 14 cm off) */
+    things.glassT = stand(WK.glass, TABLE.x, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG, done: (m, g) => glassWater(g) });
     things.glassT.name = 'the glass of water (on the table)'; things.glassT.visible = false;
     /* (R20's pictures: a parcel made in code read as a grey block. The amulet stands instead on a clean paper napkin, THINGS'
        w52napkin folded again to three fifths of its square, which fits the top board's one clear gap between the plates and the
@@ -6669,6 +6673,10 @@
        beds: bedsTick); Darren trembling as a pull-back is warned and jolted as it comes. His sight is shut as it begins (an
        event takes every input: the eye could not be shut again until it ends) */
     const TUG = { from: [10, 14], to: [10, 57] };
+    /* (after the call: the phone says 'Call ended' at 10:58 as the teaching ends, so the café's clock reads 10:59 while he
+       sits with Darren and through the question, whichever way he came there (played through, sitBegin had put it back to
+       10:57, a minute behind the phone; a Continue into the question left the reset's 10:12: build 9, e5c2save.mjs) */
+    const AFTER_CALL = '10:59';
     function clockOf(k) { const m0 = TUG.from[0] * 60 + TUG.from[1], m1 = TUG.to[0] * 60 + TUG.to[1], m = Math.round(m0 + (m1 - m0) * c01(k)); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
     function tugBegin() {
       lookAt0(LOOK_OF.tug); warm('tug');
@@ -6682,26 +6690,45 @@
       const run = play.run;
       after(0.6, () => { if (!live(run) || !kit || !kit.event) return;
         const brief = W.evTugBrief + ' ' + (TOUCHY ? W.evTugTouch : W.evTugKey);
-        kit.event({ kind: 'tug', label: W.evTugTitle, brief, at: () => SPOT.head,
-                    onLevel: (tm, ts, held, state, info) => { if (!live(run)) return; if (WORLD.clock) WORLD.clock(clockOf(1 - ts)); tugLevel(ts, held, state, info); },
-                    onYank: (rep) => { if (live(run)) tugYank(rep); } })
+        /* (R23, 4 Dec 2026: "more like a music rhythm game ... 3 colour bars ... hold the keys for each long bar that comes
+           down, hit and release at the proper timing. And it gets progressively harder and harder until the end"; R24: three
+           keys on a desktop, a finger on each lane on a phone): the engine's rhythm game (the eighty-fourth seam), its bars
+           coming down from his forehead, on its own music's beat (sound/beat.py: u52m3beat at 120.02 beats a minute, the first
+           at 0.4791 s), faster and closer to the end of its 92 s; it cannot be won (the knot never past two thirds) and his
+           strength runs out first for nearly everyone: the call to Thailand follows either way */
+        kit.event({ kind: 'rhythm', label: W.evTugTitle, brief, at: () => SPOT.head, music: 'u52m3beat', musicVol: 0.85,
+                    bpm: TUGR.bpm, beat0: TUGR.beat0, first: TUGR.first, len: TUGR.len, seed: 52,
+                    good: { sound: 'u52tap', vol: 0.16, rate: 1.6 },
+                    onLevel: (tm, ts, held, state, info) => { if (!live(run)) return;
+                      if (WORLD.clock) WORLD.clock(clockOf(Math.max(1 - ts, ((info && info.t) || 0) / TUGR.len))); tugLevel(ts, held, state, info); },
+                    onMiss: (rep) => { if (live(run)) tugYank(rep); } })
           .then(r => { if (!live(run) || !r || r.aborted) return; tugDone(); }); });
     }
     /* the tug's sound and his body, every frame of it (its numbers: the seam's report) */
     const tug52 = { held: false, creakAt: 0, bpm: 0 };
+    /* (the rhythm game's grid: its music measured by sound/beat.py; its first bar on the 7th beat, 3.48 s in, so the first
+       bars fall the whole highway into view before they are pressed; its chart to 92 s of the music's 100) */
+    const TUGR = { bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92 };
     function tugLevel(ts, held, state, info) {
-      tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done'; tugMix.warnK = state === 'warn' ? ((info && info.warnK) || 0) : 0;
-      shake52.k = state === 'warn' ? 0.35 + 0.65 * tugMix.warnK : 0;
+      tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done';
+      /* (a bar lost jolts the line, Darren and the drone; `warnK` is the game's jolt, 1 falling to 0 over half a second) */
+      tugMix.warnK = (info && info.warnK) || 0;
+      shake52.k = tugMix.warnK > 0.02 ? 0.35 + 0.65 * tugMix.warnK : 0;
       /* (the creak as a hold begins: its take rises over 3.9 s, so one at most every 2.4 s) */
-      if (held && !tug52.held && dayClock.t >= tug52.creakAt) { sfx52('u52creak', 0.3, 0); tug52.creakAt = dayClock.t + 2.4; }
+      if (held && !tug52.held && dayClock.t >= tug52.creakAt) { sfx52('u52creak', 0.16, 0); tug52.creakAt = dayClock.t + 3.2; }
       tug52.held = !!held;
       /* (his heart: 96 a minute as it begins, 160 as his strength runs out) */
       const bpm = Math.round(96 + 64 * (1 - ts));
-      if (kit && kit.pulse && Math.abs(bpm - tug52.bpm) >= 4) { tug52.bpm = bpm; kit.pulse({ bpm, secs: 1.5, sound: 'u52heart', vol: 0.36 }); }
+      /* (R23: his heart is drawn on the HUD but not heard while the rhythm game's music plays: a heartbeat at its own rate
+         beat against the music's 120, and the bars are played to the music) */
+      if (kit && kit.pulse && Math.abs(bpm - tug52.bpm) >= 4) { tug52.bpm = bpm; kit.pulse({ bpm, secs: 1.5, sound: null }); }
     }
     function tugYank(rep) {
-      sfx52('u52yank', 0.45, 0); shake52.jolt = 1;
-      if (rep && rep.result === 'held') { const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.5, 0); }); if (kit && kit.pulse) kit.pulse({ kick: true }); }
+      /* (a bar missed or held past its end: the line yanked back and the breath knocked out of him; one let go too soon only
+         slips, a smaller sound) */
+      if (rep && rep.result === 'dropped') { sfx52('u52creak', 0.12, 0); return; }
+      sfx52('u52yank', 0.32, 0); shake52.jolt = 1;
+      const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.36, 0); }); if (kit && kit.pulse) kit.pulse({ kick: true });
     }
     function tugDone() {
       if (kit && kit.pulse) kit.pulse(null);
@@ -6723,7 +6750,7 @@
       safe52.tableK = 0; tableAt(0);
       WORLD.glassOn(found.includes('s')); WORLD.amuletAt(found.includes('s') ? 'table' : 'shelf'); WORLD.parcelAt('none');
       for (const c of found) play.found.add(c);
-      if (WORLD.clock) WORLD.clock(clockOf(1));
+      if (WORLD.clock) WORLD.clock(AFTER_CALL);
       if (kit && kit.vision) kit.vision(false);
       /* (a Continue after the water: the glass back before him until he sits; build 7, e5c2save.mjs: it was put away, the order
          "Sit with him." standing with nothing carried) */
@@ -6767,6 +6794,11 @@
        step back (d_play.js: the pile is live only while the question stands) */
     function openDecision() {
       decOpen = true;
+      /* (build 9, the real play-through: his sight stayed open as the question opened, so it was read over his sight's grey
+         with his heart still beating from its strain. The thread has been seen: his sight is shut as the question opens and
+         the strain's heart let go, nothing of play left running under the panel, v11.4) */
+      if (kit && kit.vision && visOpen()) kit.vision(false);
+      if (kit && kit.pulse) kit.pulse(null); strain.step = -1;
       if (getState() === 'play') startDecision();
     }
     /* (build 6, the plan's 5 beat 6: "Spirit Vision on it: a faint dark thread from the amulet to him". A beat that matters is
@@ -6795,6 +6827,7 @@
       lookAt0(LOOK_OF.ask); warm('ask');
       if (!seated52) seatHim();
       WORLD.glassOn(true); WORLD.amuletAt('table'); WORLD.parcelAt('none');
+      if (WORLD.clock) WORLD.clock(AFTER_CALL);
       if (kit) { kit.objective(null, { complete: false }); kit.waypoint(null); }
       thread.asked = false; thread.shown = false;
       const run = play.run;
@@ -6848,8 +6881,10 @@
         if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; }
         else if (phase === 'tug') {
           const spent = 1 - tugMix.ts;
-          want.cafe = 0.3; want.drone = 0.13 + 0.1 * tugMix.warnK; want.pee = 0.14 + 0.16 * tugMix.warnK; want.m3 = tugMix.on ? 0.2 : 0.1;
-          want.wallclk = 0.1; want.brth = tugMix.on ? 0.05 + 0.1 * spent : 0;
+          /* (R23: the rhythm game plays its own music, u52m3beat; the old tug's bed is silent under it, the café low, the wall
+             clock's tick down so it never fights the beat) */
+          want.cafe = 0.22; want.drone = 0.08 + 0.1 * tugMix.warnK; want.pee = 0.08 + 0.14 * tugMix.warnK; want.m3 = 0;
+          want.wallclk = 0.03; want.brth = tugMix.on ? 0.04 + 0.08 * spent : 0;
           if (B[BEDS.at.brth]) B[BEDS.at.brth][3] = 1 + 0.35 * spent;
         }
         else { want.cafe = 0.5; want.fridge = 0.07; want.m6 = 0.18; want.wallclk = 0.05; if (phase === 'ask' && sight) want.pee = 0.06; }
@@ -6889,7 +6924,7 @@
     const LINE_WARM = { safe: /^zv52k/, tug: /^$/, sit: /^dr52s/, ask: /^zv52[A-D]$/ };
     const WARM52 = {
       safe: ['u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart'],
-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart'],
+      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52m3beat', 'u52tap'],
       sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart'],
       ask: ['u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart']
     };

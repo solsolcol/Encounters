@@ -1398,6 +1398,8 @@ body.inplay .cBtn.hide{display:none}
    the scene barely dimmed, so the line and the forehead it reaches are never covered; its briefing stands low (`low`) */
 #event.full.tug{background:rgba(4,5,8,.06)}
 #event.full.tug .evpanel{display:none}
+#event.full.rhythm{background:rgba(4,5,8,.06)}
+#event.full.rhythm .evpanel{display:none}
 /* v23.0 · twist — a fingertip circling a cap round and round, the cap turning with it (craft: the drinks' caps, the
    music box's key) */
 #evDemo.twist .dto,#evDemo.twist .dtc,#evDemo.twist .dtf{display:block}
@@ -1628,6 +1630,33 @@ body.inplay .cBtn.hide{display:none}
   56%{transform:translate(56px,-24px) scale(.8)}58%{transform:translate(56px,-30px) scale(1)}60%{transform:translate(54px,-22px) scale(.8)}
   62%{transform:translate(54px,-26px) scale(1)}64%{transform:translate(52px,-18px) scale(.8)}68%{opacity:.95;transform:translate(50px,-22px) scale(1)}
   74%,100%{opacity:0;transform:translate(50px,-22px) scale(1)}}
+/* v30.0 · rhythm — THE RHYTHM GAME (the eighty-fourth seam, R23): three lanes coming down to three pads; a blue bar falls in
+   the left lane, a fingertip presses its pad as the bar's head reaches it and holds while the bar is eaten into the pad, and
+   lifts as its end goes in; then an orange bar in the right lane, the same */
+#evDemo.rhythm{overflow:hidden}
+#evDemo.rhythm .drl,#evDemo.rhythm .drp,#evDemo.rhythm .drb,#evDemo.rhythm .drf{display:block}
+#evDemo .drl{position:absolute;top:0;width:30px;height:64px;box-sizing:border-box;border-left:1px solid rgba(255,255,255,.16);border-right:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.07))}
+#evDemo .drl.l0{left:63px}#evDemo .drl.l1{left:95px}#evDemo .drl.l2{left:127px}
+#evDemo .drp{position:absolute;top:44px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:2px solid;box-sizing:border-box;background:rgba(10,12,18,.75)}
+#evDemo .drp.p0{left:78px;border-color:#46C8FF;animation:drP0 4.8s linear infinite}
+#evDemo .drp.p1{left:110px;border-color:#FF5C8A}
+#evDemo .drp.p2{left:142px;border-color:#FFB347;animation:drP2 4.8s linear infinite}
+#evDemo .drb{position:absolute;top:-24px;width:12px;height:24px;margin-left:-6px;border-radius:3px;transform-origin:50% 100%;opacity:0}
+#evDemo .drb.b0{left:78px;background:linear-gradient(90deg,#46C8FF,#BFEFFF 50%,#46C8FF);animation:drB0 4.8s linear infinite}
+#evDemo .drb.b2{left:142px;background:linear-gradient(90deg,#FFB347,#FFE6C2 50%,#FFB347);animation:drB2 4.8s linear infinite}
+#evDemo .drf{position:absolute;top:45px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:rgba(255,255,255,.92);
+  box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.5);opacity:0}
+#evDemo .drf.f0{left:78px;animation:drF0 4.8s ease-in-out infinite}
+#evDemo .drf.f2{left:142px;animation:drF2 4.8s ease-in-out infinite}
+@keyframes drB0{0%{transform:translateY(0) scaleY(1);opacity:0}3%{opacity:1}24%{transform:translateY(62px) scaleY(1);opacity:1}
+  44%{transform:translateY(62px) scaleY(0);opacity:1}45%,100%{transform:translateY(62px) scaleY(0);opacity:0}}
+@keyframes drB2{0%,38%{transform:translateY(0) scaleY(1);opacity:0}41%{opacity:1}60%{transform:translateY(62px) scaleY(1);opacity:1}
+  80%{transform:translateY(62px) scaleY(0);opacity:1}81%,100%{transform:translateY(62px) scaleY(0);opacity:0}}
+@keyframes drP0{0%,23%{background:rgba(10,12,18,.75);box-shadow:none}24%,44%{background:#46C8FF;box-shadow:0 0 12px rgba(70,200,255,.9)}46%,100%{background:rgba(10,12,18,.75);box-shadow:none}}
+@keyframes drP2{0%,59%{background:rgba(10,12,18,.75);box-shadow:none}60%,80%{background:#FFB347;box-shadow:0 0 12px rgba(255,179,71,.9)}82%,100%{background:rgba(10,12,18,.75);box-shadow:none}}
+@keyframes drF0{0%,19%{opacity:0;transform:scale(1)}23%{opacity:.95;transform:scale(1)}25%{transform:scale(.8)}44%{opacity:.95;transform:scale(.8)}47%{opacity:.95;transform:scale(1)}50%,100%{opacity:0}}
+@keyframes drF2{0%,55%{opacity:0;transform:scale(1)}59%{opacity:.95;transform:scale(1)}61%{transform:scale(.8)}80%{opacity:.95;transform:scale(.8)}83%{opacity:.95;transform:scale(1)}86%,100%{opacity:0}}
 /* v30.0 · tug — THE TUG OF WAR (the eighty-third seam): a rope of light between a fingertip (right) and a glowing knot
    (left, out of a dark source); the fingertip presses and holds and the knot is drawn toward it, the rope taut; the rope
    darkens and trembles (the warning), the fingertip lifts, a gold ring bursts at it (let go in time), and the knot is yanked
@@ -1965,6 +1994,23 @@ body.inplay .cBtn.hide{display:none}
 #evTug.yank.cost .trope{background:#FF6B5C;box-shadow:0 0 28px rgba(255,80,60,.95)}
 #evTug.yank.kept .tgrip,#evTug.good .tgrip{border-color:#FFE3A6;background:rgba(255,226,150,.28);box-shadow:0 0 24px rgba(255,214,120,.95)}
 #evTug.off .tline,#evTug.off .tgrip{opacity:0}
+/* v30.0 (S84) · THE RHYTHM GAME's layer: the highway on a canvas the screen's size (drawn by the engine each frame), and
+   under the pads the words and the strength bar, as the tug of war's */
+#evRhythm{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:1;--ts:1}
+#evRhythm canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+#evRhythm .rfoot{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(80vw,300px);
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 12px 8px;border-radius:10px;box-sizing:border-box;
+  background:rgba(7,8,11,.5);font-family:var(--ui);text-align:center}
+#evRhythm .rword{font-size:1.02rem;letter-spacing:.16em;font-weight:700;color:#FFE3A6;text-shadow:0 0 12px rgba(255,210,140,.55);min-height:1.2em}
+#evRhythm.jolt .rword{color:#FF6B5C;text-shadow:0 0 14px rgba(255,80,60,.7)}
+#evRhythm .rwhere{font-size:.8rem;line-height:1.25;color:#EDE6D4;opacity:.9;letter-spacing:.04em}
+#evRhythm .rwhere:empty{display:none}
+#evRhythm .rstr{display:flex;align-items:center;gap:8px;width:100%}
+#evRhythm .rlab{font-size:.7rem;letter-spacing:.14em;color:#EDE6D4;opacity:.85}
+#evRhythm .rtrack{position:relative;flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);overflow:hidden}
+#evRhythm .rfill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ts) * 100%);background:linear-gradient(90deg,#E9C46A,#FFE3A6)}
+#evRhythm.weak .rfill{background:linear-gradient(90deg,#C4302B,#E08A3C)}
+#evRhythm.jolt .rtrack{border-color:rgba(255,90,70,.9);box-shadow:0 0 12px rgba(255,80,60,.7)}
 #evTug .tfoot{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(80vw,300px);
   display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 12px 8px;border-radius:10px;box-sizing:border-box;
   background:rgba(7,8,11,.5);font-family:var(--ui);text-align:center}
@@ -4678,7 +4724,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <span class="stencil" id="evLabel"></span>
     <!-- v10.3: the briefing's looping illustration - a tile dragged from the
          left column onto its slot on the right (shown for demo: 'drag') -->
-    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span><i class="dus"></i><i class="dud"></i><i class="dur"></i><b class="duk"></b><span class="duf"></span><i class="dug"></i></div>
+    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span><i class="dus"></i><i class="dud"></i><i class="dur"></i><b class="duk"></b><span class="duf"></span><i class="dug"></i><i class="drl l0"></i><i class="drl l1"></i><i class="drl l2"></i><i class="drp p0"></i><i class="drp p1"></i><i class="drp p2"></i><i class="drb b0"></i><i class="drb b2"></i><span class="drf f0"></span><span class="drf f2"></span></div>
     <!-- v9.7: THREE rings in flight, not one. A single ring had to both
          approach the next beat and show that you were late for the last one,
          and it could do neither: it froze on the target for the whole late
@@ -4704,6 +4750,8 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   <div id="evSeesaw" class="hide" aria-hidden="true"><i class="ssgl"></i><i class="ssgr"></i><i class="sslevel"></i><span class="ssplank"><i class="ssl"><b class="sscue"></b></i><i class="ssr"><b class="sscue"></b></i></span><i class="sspivot"></i><i class="sstime"><i class="sstfill"></i></i></div>
   <!-- v30.0: THE TUG OF WAR — the line from his grip to the point (the rope he pulls, the thread not yet out, the knot, the
        dark glow at the point), his grip, and under them his word, where the hold goes and his strength -->
+  <!-- v30.0 (S84): THE RHYTHM GAME — its highway's canvas, and under it his word, where his fingers go and his strength -->
+  <div id="evRhythm" class="hide" aria-hidden="true"><canvas></canvas><span class="rfoot"><b class="rword"></b><span class="rwhere"></span><span class="rstr"><span class="rlab"></span><i class="rtrack"><i class="rfill"></i></i></span></span></div>
   <div id="evTug" class="hide" aria-hidden="true"><span class="tline"><span class="tin"><i class="tthread"></i><i class="trope"></i><b class="tknot"></b><i class="tsrc"></i></span></span><i class="tgrip"></i><span class="tfoot"><b class="tword"></b><span class="twhere"></span><span class="tstr"><span class="tlab"></span><i class="ttrack"><i class="tfill"></i></i></span></span></div>
   <!-- v23.0: the hands-on kinds' hints, drawn AT the thing they are about: a craft step's fingertip and its progress
        ring at the prop, a yield's ring filling round the figure, the surface's gauge -->

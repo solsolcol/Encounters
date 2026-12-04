@@ -1143,6 +1143,12 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
   K.circleDemo = await demo('circle', ['.dcib', '.dcit', '.dcis', '.dcif'], '.dtc');
   K.seesawDemo = await demo('seesaw', ['.dssp', '.dssk', '.dssf'], '.dbo');   // v29.0: the seesaw's own picture
   K.tugDemo = await demo('tug', ['.dus', '.dud', '.dur', '.duk', '.duf', '.dug'], '.dssp');   // v30.0: the tug of war's own picture
+  K.rhythmDemo = await demo('rhythm', ['.drl', '.drp', '.drb', '.drf'], '.dus');                 // v30.0 (S84): the rhythm game's own picture
+  await p.evaluate(() => { const E = window.__enc; E.kit.event(E.stage.eventDemos.rhythm); });
+  K.rhythmBriefLow = await until(() => { const d = window.__enc.kitDebug(); return !!(d.event && d.event.briefing); }, 30000)
+    .then(() => p.evaluate(() => { const h = document.getElementById('event'); return h.classList.contains('brief') && h.classList.contains('low'); }), () => false);
+  await p.evaluate(() => window.__enc.kit.abortEvent());
+  await settle();
   /* (and its briefing stands LOW, so the forehead it is about stays in view above it) */
   await p.evaluate(() => { const E = window.__enc; E.kit.event(E.stage.eventDemos.tug); });
   K.tugBriefLow = await until(() => { const d = window.__enc.kitDebug(); return !!(d.event && d.event.briefing); }, 30000)
@@ -1252,6 +1258,10 @@ async function runEvent(opts, drive) {
       o.onYank = (r) => { G.yanks.push(r); }; o.onGood = (r) => { G.goods.push(r); }; o.onWarn = (i) => { G.warns.push(i); }; o.onIdle = () => { G.idle++; };
       o.onLevel = (m, st0, held, st, info) => { G.levels++; G.max = Math.max(G.max, m); G.minS = Math.min(G.minS, st0); G.info = info;
         if (st === 'yank') G.yankMin = Math.min(G.yankMin, m); if (G.states[G.states.length - 1] !== st) G.states.push(st); }; }
+    // v30.0 (S84): the rhythm game's bars caught, lost and let go, its idle and every frame's level, the same way
+    if (o.rhythmTag) { const t = o.rhythmTag, G = window[t] = { hits: [], misses: [], rels: [], idle: 0, levels: 0, max: 0, states: [] };
+      o.onHit = (r) => { G.hits.push(r); }; o.onMiss = (r) => { G.misses.push(r); }; o.onRelease = (r) => { G.rels.push(r); }; o.onIdle = () => { G.idle++; };
+      o.onLevel = (m, st0, held, st, info) => { G.levels++; G.max = Math.max(G.max, m); if (G.states[G.states.length - 1] !== st) G.states.push(st); }; }
     // v21.2: a steady focus target's ready() reads a flag the check flips
     if (o.readyTag) { const t = o.readyTag; o.targets = o.targets.map(q => Object.assign({}, q, { ready: () => !!window[t] })); }
     // a rapid-tap event is tapped from inside the page, on its own timer
@@ -2988,6 +2998,98 @@ K.tugAbsent = await p.evaluate(() => { const el = document.getElementById('evTug
   });
 }
 console.log('tug:', JSON.stringify(Object.fromEntries(Object.entries(K).filter(([k]) => /^tug/.test(k)))));   // (said here too, so a later section's failure cannot hide them)
+
+/* S84 · THE RHYTHM GAME (v30.0, R23 and R24): three lanes, bars held from head to tail, graded at both ends; a bar let pass
+   is missed, one held past its end is held through (each pulls the knot back, tears his strength and is paid through evCut),
+   one let go too soon is dropped (nothing paid); a key per lane on a desktop (J K L), a finger per lane on a phone (the
+   screen's thirds, two at once for two bars); a press inside the guard is none; the knot never passes the cap; its end always
+   comes (spent, the chart done, or the clock); the chart it makes gets harder to its end. By the REAL keyboard and real
+   pointer events on the overlay (each finger its own id), waiting on the event's own clock. Absent: its layer untouched */
+K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('evRhythm'); return !!el && el.className === 'hide' && el.getAttribute('style') === null; });
+{
+  const tag = () => p.evaluate(() => window.__rg);
+  const VW = await p.evaluate(() => innerWidth);
+  const fx = (lane) => Math.round(VW * (lane + 0.5) / 3), fy = C.y + 80;
+  const untilRc = (x, ms = 60000) => untilEv((x) => { const d = window.__enc.kitDebug().event; return !d || (d.rc != null && d.rc >= x); }, x, ms);
+  let G;
+  /* ONE RUN, FIVE BARS AND A CHORD: J catches the first and lets go on time (clean); the second is let pass (missed: the
+     price, half of it with the LP Tim worn, on awareness, which nothing drains); a finger on the right third catches the
+     third and holds it past its end (held through: paid again); a finger on the left third catches the fourth and lifts long
+     before its end (dropped: nothing paid); two fingers catch the chord together and let go on time; the chart done, it ends */
+  await p.evaluate(() => { const e = window.__enc; e.kit.give('timkp'); e.kit.equip('timkp'); e.stats.awareness = 50; });
+  const chart = [{ lane: 0, t0: 4, t1: 7 }, { lane: 1, t0: 9, t1: 9.5 }, { lane: 2, t0: 12, t1: 15 }, { lane: 0, t0: 17, t1: 21 },
+                 { lane: 0, t0: 23, t1: 25 }, { lane: 2, t0: 23, t1: 25 }];
+  let mid = null;
+  r = await runEvent({ kind: 'rhythm', chart, at: { sx: 0.5, sy: 0.3 }, guard: 0, catchWin: 1.0, fall0: 3, fall1: 3, pull: 0.3, pullHold: 0.05, cap: 0.5,
+                       yankBack: 0.3, missCost: 0.2, cost: 4, costStat: 'awareness', drain: 0.001, secs: 600, rhythmTag: '__rg' }, async () => {
+    await untilRc(3.9); await p.keyboard.down('KeyJ');
+    await untilRc(6.9); await p.keyboard.up('KeyJ');
+    mid = await p.evaluate(() => {
+      const el = document.getElementById('evRhythm'), d = window.__enc.kitDebug().event, ft = el.querySelector('.rfoot').getBoundingClientRect();
+      const cv = el.querySelector('canvas');
+      return { shown: !el.classList.contains('hide'), canvas: !!cv && cv.width > 0 && cv.height > 0, word: el.querySelector('.rword').textContent,
+               lineAboveFoot: d.rLy > innerHeight * 0.5 && d.rLy < ft.top, far: d.rF, panelGone: getComputedStyle(document.querySelector('#event .evpanel')).display === 'none' };
+    });
+    await untilRc(11.9); await ptr('pointerdown', fx(2), fy, { id: 41 });
+    await untilRc(16.2); await ptr('pointerup', fx(2), fy, { id: 41 });
+    await untilRc(16.9); await ptr('pointerdown', fx(0), fy, { id: 42 });
+    await untilRc(18.0); await ptr('pointerup', fx(0), fy, { id: 42 });
+    await untilRc(22.9); await ptr('pointerdown', fx(0), fy, { id: 51 }); await ptr('pointerdown', fx(2), fy, { id: 52 });
+    await untilRc(24.9); await ptr('pointerup', fx(0), fy, { id: 51 }); await ptr('pointerup', fx(2), fy, { id: 52 });
+  });
+  G = await tag();
+  const aw = await p.evaluate(() => window.__enc.stats.awareness);
+  K.rhythmKey = (G.hits[0] || {}).lane === 0 && (G.rels[0] || {}).lane === 0 && (G.rels[0] || {}).result === 'clean';
+  K.rhythmMiss = G.misses.some(m => m.lane === 1 && m.result === 'missed' && m.torn === 0.2 && m.paid === -2);
+  K.rhythmFingerLane = (G.hits[1] || {}).lane === 2 && (G.hits[2] || {}).lane === 0;
+  K.rhythmHeldThrough = G.misses.some(m => m.lane === 2 && m.result === 'through' && m.paid === -2);
+  K.rhythmDropped = G.misses.some(m => m.lane === 0 && m.result === 'dropped' && m.paid === undefined) && r.dropped === 1;
+  K.rhythmChord = G.hits.filter(h => h.t >= 22).map(h => h.lane).sort().join() === '0,2' && G.rels.filter(q => q.t >= 24).length === 2;
+  K.rhythmCap = r.furthest <= 0.5 + 1e-9 && G.max <= 0.5 + 1e-9;
+  K.rhythmDone = r.kind === 'rhythm' && r.ended === 'done' && r.notes === 6 && r.hits === 5 && r.misses === 1 && r.heldThrough === 1 && r.clean === 3
+    && Math.abs(r.kept - 0.6) < 1e-6 && Math.abs(aw - 46) < 1e-9 && r.paid === -4 && !r.aborted;
+  K.rhythmDrawn = !!mid && mid.shown && mid.canvas && mid.lineAboveFoot && mid.panelGone && !!mid.far && Math.abs(mid.far.y - C.y * 0.6) < C.y && mid.word.length > 0;
+  if (!(K.rhythmKey && K.rhythmMiss && K.rhythmFingerLane && K.rhythmHeldThrough && K.rhythmDropped && K.rhythmChord && K.rhythmCap && K.rhythmDone && K.rhythmDrawn))
+    console.log('rhythm run', JSON.stringify({ r, G, aw, mid }));
+  K.rhythmGoneAfter = await p.evaluate(() => document.getElementById('evRhythm').classList.contains('hide') && !document.getElementById('event').classList.contains('rhythm'));
+  await p.evaluate(() => { const e = window.__enc; e.kit.take('timkp'); e.stats.awareness = 50; });
+  /* THE GUARD: a key held from inside the guard of START is no press until it lifts; aborted, its layer goes */
+  r = await runEvent({ kind: 'rhythm', chart: [{ lane: 1, t0: 30, t1: 31 }], guard: 3, catchWin: 0.3, secs: 600 }, async () => {
+    await untilRc(0.2); await p.keyboard.down('KeyK');
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || (d.rLanes && d.rLanes[1].needUp); });
+    const d = await evd(); K.rhythmGuard = !!d && d.rPresses === 0 && d.rLanes[1].needUp === true && d.rLanes[1].down === true;
+    await p.keyboard.up('KeyK');
+    await p.evaluate(() => window.__enc.kit.abortEvent());
+  });
+  K.rhythmAborted = r.kind === 'rhythm' && r.aborted === true && r.ended === 'aborted' && r.presses === 0;
+  /* SPENT: two bars let pass, each tearing half his strength: it ends on that frame */
+  r = await runEvent({ kind: 'rhythm', chart: [{ lane: 0, t0: 1, t1: 1.5 }, { lane: 1, t0: 2, t1: 2.5 }], guard: 0, catchWin: 0.3, missCost: 0.5, cost: 0, secs: 600 }, null);
+  K.rhythmSpent = r.ended === 'spent' && r.strength === 0 && r.misses === 2 && r.ok === false && !r.aborted;
+  /* NEVER TOUCHED: told once (onIdle) and the clock ends it: no soft-lock */
+  r = await runEvent({ kind: 'rhythm', chart: [{ lane: 0, t0: 1.0, t1: 1.5 }, { lane: 2, t0: 40, t1: 41 }], guard: 0, catchWin: 0.3, idle: 0.4, cost: 0, secs: 3, rhythmTag: '__rg' }, null);
+  G = await tag();
+  K.rhythmNeverLocks = r.ended === 'time' && r.presses === 0 && G.idle === 1 && r.ok === false;
+  /* THE CHART IT MAKES (episode 5 chapter 2's numbers): every head on the half-beat grid; no lane's bars overlapping; closer
+     together and shorter at the end than at the start; two lanes at once only past `chordFrom`, and some there; the highway
+     faster at the end */
+  await p.evaluate(() => { window.__enc.kit.event({ kind: 'rhythm', bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92, seed: 52, fall0: 2, fall1: 0.95 }); });
+  await untilEv(() => { const d = window.__enc.kitDebug().event; return !!d && d.started && d.rNotes > 0; });
+  const CH = await p.evaluate(() => window.__enc.kitDebug().event.rChart);
+  await p.evaluate(() => window.__enc.kit.abortEvent()); await settle();
+  { const B = 60 / 120.02, b0 = 0.4791, heads = [...new Set(CH.map(n => n[1]))].sort((a, b) => a - b);
+    const onGrid = CH.every(n => Math.abs(((n[1] - b0) / B) * 2 - Math.round(((n[1] - b0) / B) * 2)) < 1e-3);
+    const byLane = [0, 1, 2].map(l => CH.filter(n => n[0] === l).sort((a, b) => a[1] - b[1]));
+    const noOverlap = byLane.every(L => L.every((n, i) => i === 0 || n[1] >= L[i - 1][2] + 0.5 * B - 1e-3));
+    const q = (lo, hi) => { const h = heads.filter(t => t >= lo && t < hi); const g = h.slice(1).map((t, i) => t - h[i]); return g.reduce((a, b) => a + b, 0) / Math.max(1, g.length); };
+    const holdOf = (lo, hi) => { const n = CH.filter(x => x[1] >= lo && x[1] < hi); return n.reduce((a, x) => a + x[2] - x[1], 0) / Math.max(1, n.length); };
+    const t0 = 3.48, L = 92 - t0, early = [t0, t0 + L / 4], late = [92 - L / 4, 92.01];
+    const chordsAt = heads.filter(t => CH.filter(n => n[1] === t).length > 1);
+    const firstChord = chordsAt.length ? chordsAt[0] : 999;
+    K.rhythmChartGrid = CH.length > 60 && onGrid && noOverlap;
+    K.rhythmChartHarder = q(...early) > 2 * q(...late) && holdOf(...early) > 1.5 * holdOf(...late) && firstChord >= t0 + 0.3 * L - 1e-6 && chordsAt.filter(t => t >= late[0]).length >= 3;
+    if (!K.rhythmChartGrid || !K.rhythmChartHarder) console.log('rhythm chart', JSON.stringify({ n: CH.length, onGrid, noOverlap, gapEarly: q(...early), gapLate: q(...late), holdEarly: holdOf(...early), holdLate: holdOf(...late), firstChord, chordsLate: chordsAt.filter(t => t >= late[0]).length })); }
+}
+console.log('rhythm:', JSON.stringify(Object.fromEntries(Object.entries(K).filter(([k]) => /^rhythm/.test(k)))));
 /* S39 · SURFACE: a finger dragging up climbs back; left alone it slips — sanity paid, never under the floor — and
    after `secs` it gives up for him (never a soft-lock) */
 r = await runEvent({ kind: 'surface', secs: 40, start: 0.3, sink: 0.04, pull: 0.04, goal: 0.8, hold: 0.2, lead: 0.2 }, async () => {

@@ -211,9 +211,10 @@
       hotDraw: 'Draw it out',
       // THE TUG OF WAR (the plan's 6): its window's words, START first (v8.7); the input named for the device (v18.5)
       evTugTitle: 'PULL IT OUT',
-      evTugBrief: 'Something has hold of him. Hold to pull it out from his forehead. When it pulls back, let go, or it costs you.',
-      evTugTouch: 'Hold a finger anywhere on the screen to pull. Lift it when the line goes dark.',
-      evTugKey: 'Hold the mouse button, E or Space to pull. Let go when the line goes dark.',
+      /* (R23, R24: a rhythm game, its bars coming down three lanes from his forehead) */
+      evTugBrief: 'Something has hold of him. Pull it out in time with the bars coming down the three lanes. Hold each bar as it reaches its circle, and let go as it ends. Miss one and it pulls back, and that costs you.',
+      evTugTouch: 'Hold a finger on a lane for each bar. Two bars can come at once.',
+      evTugKey: 'Hold J, K or L for the left, middle or right lane. Two bars can come at once.',
       // SIT WITH HIM (the plan's 5, beat 6)
       objWater: 'Get him some water.',
       objSit: 'Sit with him.',

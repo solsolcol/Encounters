@@ -312,6 +312,21 @@ Object.assign(window.__TEXT__, {
   'event.tugWhere':      'Hold a finger anywhere to pull',
   'event.tugWhereKey':   'Hold the mouse button, E or Space to pull',
   'event.tugStrength':   'STRENGTH',
+  /* v30.0 (S84, R23 and R24): THE RHYTHM GAME — its word while nothing is held, where the fingers or the keys go (said until
+     the first press), what each bar did (its grades for a press caught early or late, a bar missed, held past its end, let go
+     too soon), and its last word */
+  'event.rhythm':        'HOLD EACH BAR',
+  'event.rhythmWhere':   'A finger on each lane: hold it as a bar reaches its circle, lift it as the bar ends',
+  'event.rhythmWhereKey': 'J, K and L, one key for each lane: hold it as a bar reaches its circle, let go as the bar ends',
+  'event.rhythmPerfect': 'PERFECT',
+  'event.rhythmGreat':   'GREAT',
+  'event.rhythmGood':    'GOOD',
+  'event.rhythmEarly':   'EARLY',
+  'event.rhythmLate':    'LATE',
+  'event.rhythmMiss':    'MISSED',
+  'event.rhythmLetGo':   'LET GO',
+  'event.rhythmSoon':    'TOO SOON',
+  'event.rhythmDone':    'TOO STRONG',
   /* v23.0: the hands-on kinds — a craft's five steps (the order; where a finger goes; where a desktop's goes), the
      yield, the surface */
   'event.craft':         'CAREFULLY',

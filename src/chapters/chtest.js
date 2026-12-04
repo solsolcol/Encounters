@@ -685,7 +685,11 @@
         /* v30.0: the tug of war (the eighty-third seam: episode 5 chapter 2's PULL IT OUT), its own picture, its line drawn to
            a point in this world (a man's forehead height, four metres before the spawn) */
         tug: { kind: 'tug', label: 'PULL IT OUT', at: { x: 0, y: 1.5, z: 5 },
-               brief: 'Something has hold of him. Hold to pull it out from his forehead. When it pulls back, let go, or it costs you.' }
+               brief: 'Something has hold of him. Hold to pull it out from his forehead. When it pulls back, let go, or it costs you.' },
+        /* v30.0 (R23): the rhythm game (the eighty-fourth seam: episode 5 chapter 2's PULL IT OUT made a rhythm game), its own
+           picture, its lanes drawn from the same point */
+        rhythm: { kind: 'rhythm', label: 'PULL IT OUT', at: { x: 0, y: 1.5, z: 5 }, chart: [{ lane: 1, t0: 30, t1: 31 }],
+                  brief: 'Hold each bar as it reaches its circle, and let go as it ends.' }
       }
     });
   }

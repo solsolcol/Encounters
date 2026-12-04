@@ -67,7 +67,8 @@ const DIST = process.env.ENC_DIST || 'dist', CHF = process.env.CHFILE || fs.read
 let CHSRC = fs.readFileSync(process.env.CHFILE || DIST + '/assets/' + CHF, 'utf8');
 const HOOKED = true;
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, hasTouch: true, isMobile: true }
+/* (VIEW=low: a low phone, 360 x 780 points, its faces judged there too: CLAUDE.md, v26.1; DPR=2 for its real pictures) */
+const ctx = await b.newContext(PHONE ? { viewport: VIEW === 'low' ? { width: 360, height: 780 } : { width: 390, height: 844 }, deviceScaleFactor: DPR, hasTouch: true, isMobile: true }
                                      : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: DPR });
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 log(VIEW, MODE, 'chapter', CHF, HOOKED ? '(its own handle)' : '(handle laid in)', 'jobs', JOBS.join(','));
@@ -148,7 +149,9 @@ async function reach(p, job) {
        and the Naga film was photographed from the walkway, the front door shut. Wait for the chapter's own start first) */
     await p.waitForFunction(() => window.__enc.stage && window.__enc.stage.phase != null, null, { timeout: 900000, polling: 500 });
     if (job.startsWith('end:')) {
-      await p.evaluate(() => window.__enc.stage.applyPhase('ask'));
+      /* (build 6 on: the question opens once he has looked at the amulet through Spirit Vision, its receipt `e`; the bare
+         phase waits for that look, so the endings are reached by the phase with the look already taken) */
+      await p.evaluate(() => window.__enc.stage.applyPhase('ask:e'));
       await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 900000, polling: 500 });
       await p.waitForTimeout(2500);
       await p.waitForFunction(() => { const P = document.querySelector('#decide .panel'); return P && P.getAnimations().every(a => a.playState === 'finished'); }, null, { timeout: 120000, polling: 200 });
