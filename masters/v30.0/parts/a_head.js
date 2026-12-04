@@ -170,10 +170,10 @@
       'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
       'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
       /* <<< this chapter's own keys <<< */
-      /* the shared cast's reuse and stand-ins (masters/v30.0/parts/c_cast.js), each declared in `reuseInEpisode`:
-         Grandmaster Pho as episode 4 and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his
-         crossed legs; and Darren's stand-in until his own body lands (TODO-CAST) */
-      'pho', 'w3pholap', 'p4ravi', 'p4ravim', 'p4ravih'
+      /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
+         and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's
+         stand-in, Ravi, went when Darren's own body landed: 4 Dec 2026) */
+      'pho', 'w3pholap'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
@@ -181,12 +181,8 @@
        own model lands */
     reuseInEpisode: {
       pho: "Grandmaster Pho, Chad's own model, as episode 4 chapters 3 to 5 and episode 5 chapter 1 cast him (his look D): seated cross-legged in his room in Thailand on the call, framed head and shoulders (the plan's 4 and 10)",
-      w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall, as episode 5 chapter 1 seats him",
-      p4ravi: "STAND-IN for Darren until his own body lands (p52darren, CAST, M3): Ravi, Amma's son, met only in episode 4 chapter 4 and never in episode 5; standing only (he has no seated or lying take), so he is drawn where Darren stands and hidden where Darren sits or lies",
-      p4ravim: "Ravi's lighter body, with the stand-in", p4ravih: "Ravi's full body within 2.2 m, with the stand-in" },
-    placeholders: {
-      p4ravi: "Darren's stand-in: goes when p52darren lands (docs/V30.0-E5C2-BUILD.md M3)",
-      p4ravim: "Darren's stand-in (its lighter body)", p4ravih: "Darren's stand-in (its full body)" },
+      w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall, as episode 5 chapter 1 seats him" },
+    placeholders: {},
     items: [],
 
     musicVol: 0,

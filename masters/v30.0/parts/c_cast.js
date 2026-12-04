@@ -6,10 +6,8 @@
          cast.pho     Grandmaster Pho SEATED cross-legged on his cushion in his room in Thailand, in his look D (Chad's pick,
                       v24.52: "unlit, except for the robe"), as episode 5 chapter 1 seats him at Grace's table: framed head
                       and shoulders on the call, his hands never in the picture (the plan's 4: R17)
-         cast.darren  DARREN (the plan's 4). TODO-CAST: until his own body lands, Ravi of episode 4 chapter 4 (p4ravi, met
-                      there only, never in episode 5) wears the role, STANDING ONLY: he has no seated or lying take, so he is
-                      drawn only where Darren stands and hidden where Darren sits on the bench or lies on it (invisible is
-                      better than wrong: the play's presses and the films' shots stand on Darren's PLACE, never his body)
+         cast.darren  DARREN (the plan's 4), his own body (p52darren, made here at Meshy, R12): seated on the bench, lying on
+                      it, sitting up; his takes Meshy's own on his own rig
        Nobody is a block figure: a body is not drawn at all until its model has landed (v21.16). */
 
     /* ---------------------------------------------------------------- GRANDMASTER PHO'S LAWS, copied from episode 5
@@ -36,15 +34,42 @@
         win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: false, look: lookD, blobW: 1.05, blobD: 0.85,
         talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD, cross: CROSS });
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
-    /* DARREN'S STAND-IN (TODO-CAST): Ravi as episode 4 chapter 4 stands him (his Idle_3, his Stand_and_Chat to talk, his full
-       body within 2.2 m: v26.5), standing; hidden wherever Darren sits or lies (worldPhase) */
-    const DARREN_KEY = 'p4ravi';
+    /* DARREN (the plan's 4; R8, "Darren but no apron"; R12, his second body made from the clean picture, every take Meshy's
+       own on his own rig, NO finger bones, played as they come; his hair smoothed here: people/hairsmooth.mjs MODE=radial,
+       masters/v30.0/people/RECORD.md). SEATED on the bench by his own body (episode 5 chapter 1's seatDown, as Grace on her
+       sofa): his group on the floor, each sitting take set down by his skin onto the bench's top (BENCH.seat), his soles on
+       the floor. LYING on his side on it (Lie_Side): his group on the bench's top, the take turned so his head lies at the
+       bench's -z end (BENCH.head) and set down by the lowest of his skin (darrenLie). His full body within 2.2 m and in close
+       shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
+    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Sit_and_Doze_Off)$/;
+    const DARREN_REST = 'Chair_Sit_Idle_M';
     { const S0 = at0('open', 'darren');
-      cast.darren = mkPerson(DARREN_KEY, S0.x, S0.z, S0.ry, { take: 'Idle_3', phase: 0.55,
-        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: 'p4ravih', 2: 'p4ravim' }, blobW: 0.8, blobD: 0.6, hidden: true });
+      cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
+        talk: 'Sitting_Answering_Questions', skins: { 0: 'p52darrenh' }, blobW: 0.8, blobD: 0.6,
+        seat: { y: BENCH.seat, takes: DARREN_SITS, down: Object.assign({}, MASTER_DOWN) } });
       cast.darren.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
-      /* (the stand-in can only stand: a station that sits or lies hides him) */
-      cast.darren.standOnly = true; }
+      cast.darren.ht = null;
+      whenReady(cast.darren, (P) => darrenLie(P)); }
+    /* LYING ON HIS SIDE ON THE BENCH: Lie_Side measured once on his own body (its moment LIE_AT): the way his head lies from
+       his hips in his own frame (P.lieTurn: the turn that lays his head toward -z) and the lowest of his skin (its first
+       hundredth, so a hand hanging off is not the bench), brought to the bench's top less a centimetre of give */
+    const LIE_AT = 1.0;
+    function darrenLie(P) {
+      if (!P.acts.Lie_Side || !P.lv[1] || !P.head || !P.hips) return;
+      const keepW = Object.assign({}, P.w), keepT = {}; for (const k in P.acts) keepT[k] = P.acts[k].time;
+      for (const k in P.acts) P.acts[k].setEffectiveWeight(k === 'Lie_Side' ? 1 : 0);
+      P.acts.Lie_Side.time = LIE_AT; P.mixer.update(0); P.model.position.set(0, 0, 0); P.group.updateMatrixWorld(true);
+      const v = new THREE.Vector3(), hd = new THREE.Vector3(), hp = new THREE.Vector3();
+      P.head.getWorldPosition(hd); P.group.worldToLocal(hd); P.hips.getWorldPosition(hp); P.group.worldToLocal(hp);
+      P.lieTurn = Math.PI - Math.atan2(hd.x - hp.x, hd.z - hp.z);
+      const ys = [];
+      for (const q of P.lv[1]) { const pos = q.geometry.attributes.position; if (!pos) continue;
+        for (let i = 0; i < pos.count; i += 2) { q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); ys.push(v.y); } }
+      if (ys.length > 100) { ys.sort((a, b) => a - b); P.offY.Lie_Side = ys[Math.floor(ys.length * 0.01)] + 0.01; }
+      for (const k in P.acts) { P.acts[k].setEffectiveWeight(keepW[k] || 0); P.acts[k].time = keepT[k]; }
+      P.mixer.update(0); personSettle(P);
+      P.lieRead = { turn: +P.lieTurn.toFixed(3), offY: P.offY.Lie_Side != null ? +P.offY.Lie_Side.toFixed(3) : null };
+    }
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Grandmaster Pho is always in
@@ -53,7 +78,12 @@
     function standAt(P, st) {
       if (!P) return;
       if (!st || (P.standOnly && (st.sit || st.lie))) { P.hidden = true; P.group.visible = false; return; }
-      P.hidden = false; put(P, st.x, st.z, st.ry, st.y != null ? st.y : (P.home && P.home.y) || 0);
+      P.hidden = false;
+      /* (Darren seated: his group on the floor, the seat his takes' own (seatDown); lying: on the bench's top, turned so his
+         head lies at its -z end, in Lie_Side) */
+      if (P === cast.darren && st.sit) { put(P, st.x, st.z, st.ry, 0); take(P, DARREN_REST, 0.4); }
+      else if (P === cast.darren && st.lie) { put(P, st.x, st.z, P.lieTurn != null ? P.lieTurn : st.ry, st.y != null ? st.y : BENCH.seat); take(P, 'Lie_Side', 0.4); }
+      else put(P, st.x, st.z, st.ry, st.y != null ? st.y : (P.home && P.home.y) || 0);
       if (P.ready) P.group.visible = true;
     }
     function worldPhase(p, place = true) {
