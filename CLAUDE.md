@@ -1542,7 +1542,8 @@ masters/v29.0/parts/*.js: edit the parts, never the chapter file.
 **e5c2, The Language I Couldn't Understand** (S1·17, case five, his third year: a friend taken over in his café after
 closing, the forty-five-minute tug of war he cannot win, Grandmaster Pho on a video call from Thailand, Thep and Pee,
 the Yin amulet's unkept promise) is BEING BUILT from 4 Dec 2026 (R8 and R9: the plan approved whole by his picks:
-the café, Darren with no apron, a small Yin amulet, lesson card 1). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+the café, Darren with no apron, a small Yin amulet, lesson card 1). Build 1 live 4 Dec 2026 (deploy `6b12b8969511a0ce473263d0`: the
+chapter in the run on stand-ins). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
