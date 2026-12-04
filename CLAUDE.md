@@ -1556,7 +1556,8 @@ the café, Darren with no apron, a small Yin amulet, lesson card 1). Build 1 liv
 chapter in the run on stand-ins); build 2 live the same day (deploy `6b12d8d2869072dc32143521`: R20, Darren's poses fitted by
 measure, lying on the floor before the bench); build 3 live the same day (deploy `6b12e3d9ea632974ae51b817`: the call, the
 teaching and the four endings directed and voiced); build 4 live the same day (deploy `6b12f29edbb033d934f23feb`: R21,
-Grandmaster Pho live on the phone's screen in the video call). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+Grandmaster Pho live on the phone's screen in the video call); build 5 live the same day (deploy `6b12fe5ca4d39bb08b9db5ee`:
+Darren's throat no longer folds in his close-ups). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
