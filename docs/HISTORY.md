@@ -9791,7 +9791,7 @@ What the baseline contains, by release:
   walk check from where getting up stands him. Measured and taken back: thicker far threads (the "dashes" are the vision
   layer's unsmoothed steps, an engine matter listed for him).
 
-- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 6, deploy `6b1308e3543ff4d3b54f9ae3`).**
+- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 8, deploy `6b1310e8cabcbf882af9d189`).**
   EPISODE 5 CHAPTER 2, *The Language I Couldn't Understand* (S1·17, case five, his third year): a friend taken over in his
   own café after closing, the tug of war he cannot win, Grandmaster Pho on a video call from Thailand, Thep and Pee, the
   Yin amulet's unkept promise. Plan docs/V30.0-E5C2-PLAN.md (§0 his words, R0 to R22), tracker docs/V30.0-E5C2-BUILD.md
@@ -9811,8 +9811,14 @@ What the baseline contains, by release:
   play's own sound (it had none outside its films), Spirit Vision's own sounds and its strain, the amulet's dark thread to
   Darren through Spirit Vision before the question opens, seated at the table for the confession and the question, no hand
   of his drawn in play (the world probe hid the hands, so no picture had shown it), Darren trembling in the tug, the
-  espresso machine, grinder and plants placed. Learned: a probe that hides the hands cannot see a hand; a chapter's play
-  can be silent while every film is full, so the beds are read by number in each phase (tools/probes/e5c2thread.mjs).
+  espresso machine, grinder and plants placed. Builds 7 and 8, from the first REAL play-through (tools/probes/e5c2play.mjs:
+  real touches, walked to the tap) and the saves (e5c2save.mjs): the teaching film's black never lifted (the water fetched in
+  the dark since build 3), the table never came back after the tug (the amulet and the glass in the air at the question),
+  a Continue after the water dropped the glass, the tug's knot on his neck (now on his forehead, measured), the carried glass
+  a plain cylinder (now the café's glass with water). Learned: a probe that hides the hands cannot see a hand; a chapter's
+  play can be silent while every film is full, so the beds are read by number in each phase (tools/probes/e5c2thread.mjs);
+  and a phase reached by a jump is laid out by applyPhase, so only a play-through from the phase before finds what the
+  natural hand-off forgets (the black, the table).
 
 ## The sheet, version by version
 
