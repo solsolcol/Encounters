@@ -12331,7 +12331,11 @@ const ADULT_TAKES = new Set([
   'zv51s2', 'zv51s3', 'zv51s4', 'zv51c1', 'zv51c2', 'zv51h1', 'zv51n0', 'zv51n1', 'zv51n2', 'zv51n3',
   'zv51n4', 'zv51x1', 'zv51A1', 'zv51B1', 'zv51B2', 'zv51B3', 'zv51B4', 'zv51C1', 'zv51C2', 'zv51C3',
   'zv51D1', 'zv51D2', 'zv51w1', 'zv51w2', 'zv51A', 'zv51B', 'zv51C', 'zv51D',
-  /* E5C1 ADULT END */]);
+  /* E5C1 ADULT END */
+  /* E5C2 ADULT BEGIN: v30.0, episode 5 chapter 2 (masters/v30.0/voices/install.py) */
+  'zv52o1', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'zv52c3', 'zv52t1', 'zv52ea1', 'zv52ea2',
+  'zv52eb1', 'zv52eb2', 'zv52ec1', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D',
+  /* E5C2 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
 const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
@@ -12460,7 +12464,13 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'ph51C2', 'ph51C3', 'ph51D1', 'ph51D2', 'ph51D3', 'ph51D4', 'ph51w1', 'ph51w2', 'ph51w3', 'ph51x1tel',
   'ph51x2tel', 'ph51x3tel', 'ph51x4tel', 'ph51x5tel', 'ph51x6tel', 'ph51A1tel', 'ph51A2tel', 'ph51B1tel', 'ph51B2tel', 'ph51B3tel',
   'ph51C1tel', 'ph51C2tel', 'ph51D1tel', 'ph51D2tel',
-  /* E5C1 CAST END */]);
+  /* E5C1 CAST END */
+  /* E5C2 CAST BEGIN: v30.0, episode 5 chapter 2: Grandmaster Pho, Darren, the maker, and the phone copies (masters/v30.0/voices/install.py) */
+  'dr52o1', 'dr52o2', 'dr52o3', 'ph52c1', 'ph52c2', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1',
+  'ph52ea1', 'dr52ea1', 'dr52ea2', 'am52eb1', 'ph52eb1', 'dr52eb1', 'am52eb2', 'ph52ec1', 'dr52ed1', 'dr52ed2',
+  'ph52ed1', 'ph52ed2', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel',
+  'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel',
+  /* E5C2 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
    reactions "almost whispering to himself" and they were re-voiced as
@@ -17897,6 +17907,69 @@ const STING_SAMPLE = {
   u51wick: ['u51wick', 1],        // copy, 1.00 s, cue ~0.8: the room: the candle catching from the lighter
   u51zip: ['u51zip', 1],          // copy, 1.76 s, cue ~0.8: keepsake 9.0 s (her bag); barrier 6-12 s (his bag)
   /* E5C1 FX END */
+  /* E5C2 VOICES BEGIN: v30.0, episode 5 chapter 2's voices and phone copies (masters/v30.0/voices/install.py) */
+  zv52o1: ['zv52o1', 1], dr52o1: ['dr52o1', 1], dr52o2: ['dr52o2', 1], dr52o3: ['dr52o3', 1], zv52o2: ['zv52o2', 1],
+  zv52k1: ['zv52k1', 1], zv52k2: ['zv52k2', 1], zv52c1: ['zv52c1', 1], zv52c2: ['zv52c2', 1], ph52c1: ['ph52c1', 1],
+  zv52c3: ['zv52c3', 1], ph52c2: ['ph52c2', 1], zv52t1: ['zv52t1', 1], ph52t1: ['ph52t1', 1], ph52t2: ['ph52t2', 1],
+  ph52t3: ['ph52t3', 1], ph52t4: ['ph52t4', 1], dr52s1: ['dr52s1', 1], ph52ea1: ['ph52ea1', 1],
+  dr52ea1: ['dr52ea1', 1], dr52ea2: ['dr52ea2', 1], zv52ea1: ['zv52ea1', 1], zv52ea2: ['zv52ea2', 1],
+  am52eb1: ['am52eb1', 1], ph52eb1: ['ph52eb1', 1], zv52eb1: ['zv52eb1', 1], dr52eb1: ['dr52eb1', 1],
+  am52eb2: ['am52eb2', 1], zv52eb2: ['zv52eb2', 1], ph52ec1: ['ph52ec1', 1], zv52ec1: ['zv52ec1', 1],
+  dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], ph52ed1: ['ph52ed1', 1], ph52ed2: ['ph52ed2', 1],
+  zv52ed1: ['zv52ed1', 1], zv52A: ['zv52A', 1], zv52B: ['zv52B', 1], zv52C: ['zv52C', 1], zv52D: ['zv52D', 1],
+  ph52c1tel: ['ph52c1tel', 1], ph52c2tel: ['ph52c2tel', 1], ph52t1tel: ['ph52t1tel', 1], ph52t2tel: ['ph52t2tel', 1],
+  ph52t3tel: ['ph52t3tel', 1], ph52t4tel: ['ph52t4tel', 1], ph52ea1tel: ['ph52ea1tel', 1],
+  ph52eb1tel: ['ph52eb1tel', 1], ph52ec1tel: ['ph52ec1tel', 1], ph52ed1tel: ['ph52ed1tel', 1],
+  ph52ed2tel: ['ph52ed2tel', 1], am52eb1tel: ['am52eb1tel', 1], am52eb2tel: ['am52eb2tel', 1],
+  dr52ed2tel: ['dr52ed2tel', 1],
+  /* E5C2 VOICES END */
+  /* E5C2 FX BEGIN: v30.0, episode 5 chapter 2's effects, beds and music (masters/v30.0/sound/STING_ROWS.txt; every pick and why in masters/v30.0/sound/picks.json) */
+  u52bcafe: ['u52bcafe', 1],        // bed, 22.13 s, cue ~0.55: CAFE bed: inside the cafe after closing (the opening, play, the call, the confession, endings A to C inside)
+  u52bin: ['u52bin', 1],            // fx, 3.01 s, cue ~0.8: ending C: the lid of a large rubbish bin in the back lane, lifted and dropped; its hit at 1.64 s
+  u52blane: ['u52blane', 1],        // bed, 18.13 s, cue ~0.55: BACK LANE bed: ending C, the bin in the back lane under one lamp
+  u52breath: ['u52breath', 1],      // copy, 3.63 s, cue ~0.7: the tug of war: his breath shortening as his strength runs down (a loop, its rate raised as it runs down)
+  u52bstop: ['u52bstop', 1],        // bed, 18.13 s, cue ~0.55: BUS STOP bed: ending D, an empty bus stop on a wide road late at night
+  u52bthai: ['u52bthai', 1],        // bed, 22.13 s, cue ~0.55: THAILAND bed: Pho's small teak room at night, heard through and around the call
+  u52bus: ['u52bus', 1],            // fx, 7.79 s, cue ~0.8: the street through the glass / ending A's first bus at first light: a far bus passing; its hit at 3.3 s
+  u52clock: ['u52clock', 1],        // copy, 8.13 s, cue ~0.7: the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)
+  u52creak: ['u52creak', 1],        // fx, 3.89 s, cue ~0.8: the tug of war: the taut line's creak as he pulls (rising); its hit at 3.32 s
+  u52cup: ['u52cup', 1],            // fx, 4.01 s, cue ~0.8: the opening: the cup rattling on its saucer as his arm trembles; its hit at 1.29 s
+  u52door: ['u52door', 1],          // fx, 2.49 s, cue ~0.8: the opening and ending D: the cafe's glass door pushed open (a small bell); its hit at 0.0 s
+  u52drone: ['u52drone', 1],        // loop, 11.63 s, cue ~0.7: the turn and play: the low drone that takes the fridge's place (Spirit Vision's presence)
+  u52espresso: ['u52espresso', 1],  // fx, 6.05 s, cue ~0.8: the cafe: the espresso machine ticking and hissing softly as it cools after closing; its hit at 0.92 s
+  u52fridge: ['u52fridge', 1],      // loop, 9.63 s, cue ~0.7: the cafe: a drinks fridge's hum (the opening; drops out under the drone at the turn)
+  u52gecko: ['u52gecko', 1],        // copy, 2.01 s, cue ~0.8: Thailand: a gecko (with u52bthai); the cafe now and then
+  u52glass: ['u52glass', 1],        // fx, 1.21 s, cue ~0.8: sit with him: the glass set down on the table; its hit at 0.0 s
+  u52hawker: ['u52hawker', 1],      // fx, 9.74 s, cue ~0.8: across the road: a hawker centre's clatter (ending A as it switches on at first light; far, through glass); its hit at 3.72 s
+  u52heart: ['u52heart', 1],        // copy, 1.01 s, cue ~0.8: the tug of war: his heart (kit.pulse)
+  u52koel: ['u52koel', 1],          // copy, 3.01 s, cue ~0.8: ending A: first light, a koel
+  u52m1open: ['u52m1open', 1],      // music, 75.01 s, cue ~0.7: M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn
+  u52m2turn: ['u52m2turn', 1],      // music, 30.01 s, cue ~0.7: M2 The Turn: the friend stops mid-word, the cup rattles, his eyes roll up (the opening film's last 25 s, into play)
+  u52m3tug: ['u52m3tug', 1],        // mbed, 34.41 s, cue ~0.7: M3 The Tug of War: under the minigame, a loop (the 10:14 to 10:57 clock) (a loop)
+  u52m4call: ['u52m4call', 1],      // music, 60.01 s, cue ~0.7: M4 The Call: spent on the floor, the video call to Thailand, Pho watching (about 2 min, under the call before the murmur)
+  u52m5lift: ['u52m5lift', 1],      // music, 45.01 s, cue ~0.7: M5 The Lift: Pho's murmur reaches the cafe as gold and the dark lifts off the friend's forehead
+  u52m6conf: ['u52m6conf', 1],      // mbed, 40.13 s, cue ~0.7: M6 The Confession: sitting with him, the water, his confession and the amulet set down (a loop) (a loop)
+  u52m7endA: ['u52m7endA', 1],      // music, 50.01 s, cue ~0.7: M7 Ending A: kept safe on the top shelf, Pho's voice note, the window at first light (warm)
+  u52m7endB: ['u52m7endB', 1],      // music, 50.01 s, cue ~0.7: M7 Ending B: the call to the maker, Pho stepping in first, a lesson in waiting (thoughtful)
+  u52m7endC: ['u52m7endC', 1],      // music, 50.01 s, cue ~0.7: M7 Ending C: thrown in the bin in the back lane, the pressure, brought back in, a long night (heavy)
+  u52m7endD: ['u52m7endD', 1],      // music, 50.01 s, cue ~0.7: M7 Ending D: kept for the shop, the bus stop, the phone call, running back (dark, urgent, then sorrowful)
+  u52m8card: ['u52m8card', 1],      // music, 35.01 s, cue ~0.7: M8 The Lesson: under the lesson card
+  u52moto: ['u52moto', 1],          // copy, 3.32 s, cue ~0.8: the street: a motorbike passing far off
+  u52mynah: ['u52mynah', 1],        // copy, 4.01 s, cue ~0.8: ending A: first light, mynas
+  u52oof: ['u52oof', 1],            // fx, 1.36 s, cue ~0.8: the tug of war: the breath knocked out of him on a surge held through; its hit at 0.57 s
+  u52pant: ['u52pant', 1],          // fx, 6.01 s, cue ~0.8: the call's start: spent against the counter, breathing hard (as after a run); its hit at 4.62 s
+  u52pee: ['u52pee', 1],            // loop, 11.63 s, cue ~0.7: THE PEE'S MURMUR: low, guttural, wordless, close and wrong (Spirit Vision over him in play; the drone's voice; ending C's and D's return)
+  u52phonering: ['u52phonering', 1],// copy, 1.01 s, cue ~0.8: endings B and D: his phone ringing
+  u52run: ['u52run', 1],            // fx, 5.05 s, cue ~0.8: ending D: running back along the empty street; its hit at 0.99 s
+  u52tap: ['u52tap', 1],            // copy, 2.49 s, cue ~0.8: sit with him: water from the tap into a glass
+  u52thep: ['u52thep', 1],          // fx, 9.45 s, cue ~0.8: PHO'S THEP: his murmur through the phone's speaker (the call, after "Let me see him."), the gold reaching the cafe
+  u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
+  u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)
+  u52vjoin: ['u52vjoin', 1],        // copy, 0.61 s, cue ~0.8: the call: the call connecting
+  u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
+  u52zmurmur: ['u52zmurmur', 1],    // copy, 16.13 s, cue ~0.8: the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)
+  /* E5C2 FX END */
 };
 /* Which kinds the synth below can actually fake. Everything else in
    STING_SAMPLE is sample-only: if its buffer is not decoded yet it stays

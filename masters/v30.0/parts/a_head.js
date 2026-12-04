@@ -166,6 +166,9 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v30.0/keys.py (edit its table, not this list) >>> */
+      'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
+      'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
+      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's reuse and stand-ins (masters/v30.0/parts/c_cast.js), each declared in `reuseInEpisode`:
          Grandmaster Pho as episode 4 and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his

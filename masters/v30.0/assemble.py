@@ -241,6 +241,10 @@ def assemble(skip):
     # a quoted name that is some OTHER chapter's sound: build.py would count this chapter as asking for it (v27.0)
     # (27 Nov 2026: a line's phone copy, `phone` in the script, is the chapter's own sound too: Pho on the speaker)
     own = {r['key'] for r in rows} | {r['phone'] for r in rows if r.get('phone')} | REUSED_SOUNDS
+    # (4 Dec 2026: this chapter's phone copies are listed in masters/v30.0/voices/phone.json, each a line's key + 'tel',
+    #  Pho, Darren and the maker heard through a phone's speaker: the chapter's own sounds as much as the lines themselves)
+    PHONE = os.path.join(HERE, 'voices', 'phone.json')
+    if os.path.isfile(PHONE): own |= {k + 'tel' for k in json.load(open(PHONE, encoding='utf-8'))}
     if os.path.isdir(AUDIO):
         theirs = sorted(s[:-4] for s in os.listdir(AUDIO) if s.endswith('.mp3') and s[:-4] not in own and not s.startswith(OWN_FX)
                         and ("'%s'" % s[:-4]) in text)

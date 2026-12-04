@@ -93,19 +93,19 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 0 of 40 MEASURED from their takes; the other 40 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 40 of 40 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv52o1': 3.48, 'zv52o2': 4.78, 'zv52k1': 4.35, 'zv52k2': 5.65, 'zv52c1': 7.83, 'zv52c2': 6.09, 'zv52c3': 6.09,
-    'zv52t1': 3.91, 'zv52ea1': 2.61, 'zv52ea2': 7.39, 'zv52eb1': 1.74, 'zv52eb2': 9.13, 'zv52ec1': 4.35,
-    'zv52ed1': 6.96, 'zv52A': 3.91, 'zv52B': 3.04, 'zv52C': 2.61, 'zv52D': 3.91,
+    'zv52o1': 2.97, 'zv52o2': 3.85, 'zv52k1': 3.45, 'zv52k2': 5.61, 'zv52c1': 6.89, 'zv52c2': 4.41, 'zv52c3': 4.57,
+    'zv52t1': 2.65, 'zv52ea1': 2.09, 'zv52ea2': 6.89, 'zv52eb1': 1.29, 'zv52eb2': 6.25, 'zv52ec1': 2.41,
+    'zv52ed1': 5.29, 'zv52A': 3.29, 'zv52B': 2.17, 'zv52C': 1.77, 'zv52D': 3.13,
     /* Grandmaster Pho */
-    'ph52c1': 3.04, 'ph52c2': 8.7, 'ph52t1': 9.57, 'ph52t2': 9.57, 'ph52t3': 5.65, 'ph52t4': 1.74, 'ph52ea1': 9.13,
-    'ph52eb1': 10.43, 'ph52ec1': 12.61, 'ph52ed1': 10, 'ph52ed2': 5.22,
+    'ph52c1': 2.66, 'ph52c2': 8.47, 'ph52t1': 12.89, 'ph52t2': 11.06, 'ph52t3': 4.87, 'ph52t4': 1.7,
+    'ph52ea1': 10.2, 'ph52eb1': 8.52, 'ph52ec1': 10.61, 'ph52ed1': 8.41, 'ph52ed2': 4.41,
     /* Darren */
-    'dr52o1': 3.48, 'dr52o2': 2.61, 'dr52o3': 16.09, 'dr52s1': 24.78, 'dr52ea1': 3.48, 'dr52ea2': 1.74,
-    'dr52eb1': 6.52, 'dr52ed1': 2.61, 'dr52ed2': 3.91,
+    'dr52o1': 2.74, 'dr52o2': 3.05, 'dr52o3': 19.69, 'dr52s1': 24.49, 'dr52ea1': 2.73, 'dr52ea2': 2.01,
+    'dr52eb1': 5.05, 'dr52ed1': 2.79, 'dr52ed2': 4.33,
     /* The amulet's maker */
-    'am52eb1': 6.52, 'am52eb2': 2.61
+    'am52eb1': 10.01, 'am52eb2': 2.09
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -169,7 +169,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set([]);
+  const VOICED = new Set(['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'zv52c3', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ph: "Grandmaster Pho", dr: "Darren", am: "The amulet's maker" };
   /* LINES END */
@@ -252,6 +252,9 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v30.0/keys.py (edit its table, not this list) >>> */
+      'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
+      'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
+      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's reuse and stand-ins (masters/v30.0/parts/c_cast.js), each declared in `reuseInEpisode`:
          Grandmaster Pho as episode 4 and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his
@@ -312,25 +315,55 @@
     },
     sayPrefix: 'zv52'
   };
+  /* ================================================================ THE CHAPTER'S SOUNDS, CLAIMED (v30.0)
+     Every one of the chapter's effects, beds and music cues (masters/v30.0/sound: picks.json, make.sh) named here once,
+     so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
+     player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
+     them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
+  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52fridge', 'u52gecko', 'u52glass', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m2turn', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moto', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phonering', 'u52run', 'u52tap', 'u52thep', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52yank', 'u52zmurmur', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'zv52c3', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
-     TODO-WORLD: TODAY A STAND-IN of plain shells (WORDS, M1), so the play and the films have somewhere to stand; WORLD
-     replaces every piece of it with the café itself (masters/v30.0/WORLD.md will write every number out).
+     masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
+     0 faces +z; the lens at a yaw of 0 looks -z.
      TWO POCKET WORLDS, each past the lens's far plane (160 m) from the other (v8.9):
-       THE CAFÉ at the origin: a shophouse unit, its glass front on +z (z 3.0) onto the five-foot way (z 3.0..5.0), the
-                 road beyond (z 5.5..13.5) and the row opposite (its front at z 14); its back wall at z -4.0, the back door
-                 to the back lane (z -4.0..-7.0) at its +x end; the bus stop down the road at x 36 (ending D)
-       THAILAND 300 m along +x: Grandmaster Pho's small teak room at night, one warm lamp, an altar soft behind him (no
-                 sacred figure guessed: none is drawn), the garden dark through a window (the plan's 10) */
+       THE CAFÉ at the origin: a small modern café in an old shophouse unit (inside x -2.5..2.5, z -6.5..3.0, its ceiling
+                 3.6), its glass front in black steel on +z (z 3.0) onto the five-foot way (z 3.06..5.0) under the upper
+                 floors; the road beyond (z 5.6..12.4); across it a hawker centre, shut for the night, and the row opposite
+                 either side of it; the back lane behind the row (z -8.2..-12.2), reached through the café's store; a bus stop
+                 down the road past the side street (x 38). Its row is a late (Art Deco) shophouse row: flat plastered faces,
+                 ledges over the windows, its shops shut behind grilles and shutters
+       THAILAND 300 m along +x: Grandmaster Pho's small teak room at night, one warm lamp, an altar of white and gold soft
+                 behind him (no sacred figure guessed: none is drawn), the garden dark through a window (the plan's 10)
+     WHAT b_world.js CHANGES IN THE SKELETON'S DATA (said in WORLD.md, because the places decide it): the spawn, the
+     decision's anchor (Darren's table, the one still down), the bounds of what he walks, and the models of the game the
+     places stand, declared with their reasons (v17.4) */
   const HX = 300.0;                                    // Thailand's pocket: Grandmaster Pho's room's middle on x
   const WORLD_AT = {
-    stand: { x: 1.6, z: -0.2, ry: -1.09 },             // where he stands as play begins: by the one table, looking at Darren on the bench
-    table: { x: 2.3, z: -1.0 }                         // the one table still down (the cups, the amulet set down): the decision's anchor
+    stand: { x: 0.6, z: -0.85, ry: -1.24 },            // where he stands as play begins: up from his chair, looking at Darren on the bench
+    table: { x: 1.5, z: -1.45 }                        // Darren's table, the one still down (the cups, the amulet set down): the decision's anchor
   };
   Object.assign(DATA.spawn, { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, rot: WORLD_AT.stand.ry });
   Object.assign(DATA.shrine, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
   Object.assign(DATA.ghostHome, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
-  Object.assign(DATA.bounds, { minX: -8.0, maxX: HX + 4.0, minZ: -7.5, maxZ: 6.0 });
+  Object.assign(DATA.bounds, { minX: -2.6, maxX: HX + 2.0, minZ: -6.6, maxZ: 3.1 });
+  /* the models of the game the places stand (each of episode 4; none of episodes 1 to 3: `reuse` stays empty), and why
+     each is the thing itself */
+  const WORLD_REUSE = {
+    w4angsana: "the angsana trees on the grass by the bus stop and along the far pavement (a Singapore road's shade tree): episode 4 chapter 4's estate tree, never seen in episode 5",
+    e4banana: "the banana plants in Grandmaster Pho's garden in Thailand, dark through his window: episode 4 chapter 1's (his Thailand)"
+  };
+  for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
+  Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
+  /* THE CAFÉ'S THINGS, by the keys THINGS lands them under (masters/v30.0/props/keys.json; keys.py adds a landed one to
+     `assets`): each stood now at its place with an invisible stand-in for its collision, drawn the moment its file is in
+     the build, so nothing moves when it lands (v4.7). The ones not made yet (Meshy's, after the top-up) are named here
+     by the keys this part expects; a different key is one line here */
+  const WK = {
+    counter: 'w52counter', till: 'w52till', table: 'w52table', bench: 'w52bench', shelf: 'w52shelf', menu: 'w52menu',
+    clock: 'w52clock', sign: 'w52sign', hook: 'w52hook', bin: 'w52bin', busstop: 'w52busstop', cup: 'w52cup',
+    kopi: 'w52kopi', saucer: 'w52saucer', glass: 'w52glass',
+    espresso: 'w52espresso', chair: 'w52chair', plant: 'w52plant', jacket: 'w52jacket'
+  };
 
   function build(ctx) {
     /* ================================================================ THE MACHINERY, COPIED (masters/v30.0/assemble.py
@@ -480,23 +513,42 @@
     const isNarrow = () => camera.aspect < 1;
     const TOUCHY = !!((window.matchMedia && matchMedia('(pointer: coarse)').matches) || 'ontouchstart' in window);   // (the engine's HAS_TOUCH: which words a brief gives)
 
-    /* ================================================================ THE PLACES (TODO-WORLD: the stand-in; units metres,
-       y up; a Mixamo body at a turn of 0 faces +z, the lens at 0 looks -z)
-       THE CAFÉ: inside x -3.5..3.5, z -4.0..3.0, the ceiling 3.2; the counter along the back wall's -x half (its front at
-         z -2.6, its top 1.0), the till and the owner's shelf at its +x end, the tap behind it; the bench seat along the +x
-         wall (its seat 0.45 high), the one table still down in front of it with a chair across; the glass front with its
-         door at x 2.4..3.3; the back door at x 2.4..3.3 in the back wall; the wall clock over the bench on the back wall
+    /* ================================================================ THE PLACES (WORLD, M5; masters/v30.0/WORLD.md)
+       THE CAFÉ: inside x -2.5..2.5 (5 m between its party walls), z -6.5..3.0, the ceiling 3.6 (an old shophouse's ground
+         floor). The glass front at z 3.0, its door at x 1.15..2.05; the seating in its front half (the bench seat along the
+         +x wall, Darren's table before it, five more tables, three with their chairs up); the counter across its back half
+         (x -2.45..-0.05, its customers' face at z -4.225), the till at its -x end and the owner's shelf on the -x wall
+         beside it; behind the counter the back bar along the partition (its sink and tap), the fridge; the store behind the
+         partition (z -8.0..-6.62, its door at x 1.1..1.95, shut), the back door in its back wall onto the back lane
        THAILAND: x HX-1.8..HX+1.8, z -1.8..1.8, the ceiling 2.6; Grandmaster Pho on his cushion at (HX, -0.8) facing +z */
-    const CAFE_IN = { x0: -3.5, x1: 3.5, z0: -4.0, z1: 3.0, ceil: 3.2 };
-    const COUNTER = { x0: -3.4, x1: -0.6, z0: -3.4, z1: -2.6, top: 1.0 };
-    const BENCH = { x0: 2.95, x1: 3.5, z0: -2.6, z1: 0.6, seat: 0.45 };
-    const TABLE = { x: WORLD_AT.table.x, z: WORLD_AT.table.z, top: 0.74, r: 0.38 };
-    const DOOR_FRONT = { x0: 2.4, x1: 3.3 }, DOOR_BACK = { x0: 2.4, x1: 3.3 };
-    const STREET = { z0: 3.0, way: 5.0, kerb: 5.5, road: [5.5, 13.5], across: 14.0, x0: -60, x1: 60 };
-    const LANE = { x0: -3.5, x1: 6.0, z0: -7.0, z1: -4.0 };
-    const BUS = { x: 36.0, z: 4.6 };
+    const CAFE_IN = { x0: -2.5, x1: 2.5, z0: -6.5, z1: 3.0, ceil: 3.6 };
+    const STORE = { x0: -2.5, x1: 2.5, z0: -8.0, z1: -6.62, ceil: 3.0 };
+    const COUNTER = { x0: -2.48, x1: -0.02, z0: -4.902, z1: -4.198, top: 1.05, cx: -1.25, cz: -4.55 };   // (w52counter's own: 2.46 x 0.704)
+    const BACKBAR = { x0: -2.5, x1: 0.1, z0: -6.5, z1: -5.9, top: 0.9, sink: -1.55 };
+    const FRIDGE = { x0: 0.22, x1: 0.92, z0: -6.5, z1: -5.82, h: 1.95 };
+    const BENCH = { x0: 2.0, x1: 2.5, z0: -2.35, z1: -0.55, seat: 0.45, cz: -1.45, head: -2.15, foot: -0.75 };
+    const TABLE = { x: WORLD_AT.table.x, z: WORLD_AT.table.z, top: 0.75, r: 0.35, away: { x: 1.15, z: 0.45 } };
+    const HIS_CHAIR = { x: 0.88, z: -1.45, ry: Math.PI / 2, seat: 0.46 };
+    const TABLES = [   // the five other tables: [x, z, chairs up?]
+      { x: -1.5, z: 2.25, up: false, name: 'window' }, { x: 0.35, z: 2.25, up: true, name: 't3' },
+      { x: -1.8, z: 0.35, up: true, name: 't4' }, { x: -1.8, z: -1.35, up: true, name: 't5' }, { x: 0.05, z: -0.15, up: false, name: 't6' }];
+    const WINDOW_SEAT = { x: -1.5, z: 1.6, ry: 0, seat: 0.46 };   // ending A: the chair at the window table, facing the glass
+    const DOOR_FRONT = { x0: 1.15, x1: 2.05, h: 2.25 }, DOOR_STORE = { x0: 1.1, x1: 1.95, h: 2.1 }, DOOR_BACK = { x0: 1.1, x1: 2.0, h: 2.1 };
+    const CLOCK = { x: 2.5, y: 1.6, z: -2.3 };                     // its base on the +x wall over the bench's head end (its face's centre 0.15 higher)
+    const TILL = { x: -1.95, y: 1.05, z: -4.6 };
+    const SHELF = { x: -2.4, y: 1.22, z: -4.6 };                    // the owner's shelf on the -x wall beside the till (its brackets' foot; its back on the wall at x -2.5)
+    const TAP = { x: BACKBAR.sink, y: 1.18, z: -6.33 };
+    /* THE STREET (the café's unit is x -2.6..2.6 of a row of 5.2 m units, x -39..23.4; the side street x 23.4..31) */
+    const GY_WAY = -0.02, GY_KERB = -0.30, GY_ROAD = -0.45, GY_LANE = -0.10;
+    const STREET = { z0: 3.06, way: 5.0, drain: 5.45, kerb: 5.6, road: [5.6, 12.4], far: 12.55, across: 15.2, x0: -39.0, x1: 23.4,
+                     side: [23.4, 31.0], soffit: 3.5, up1: 7.1, up2: 10.5, top: 11.3, unit: 5.2, y: GY_WAY };
+    const HAWKER = { x0: -21, x1: 21, z0: 16.5, z1: 33.5, y: -0.15, eave: 5.2, ridge: 8.6 };
+    const LANE = { x0: -39.0, x1: 23.4, z0: -12.2, z1: -8.2, y: GY_LANE, lamp: { x: 1.55, y: 2.55, z: -8.32 } };
+    const BUS = { x: 38.0, z: 4.55, y: GY_KERB, seat: 0.42 };
     const THAIRM = { x0: HX - 1.8, x1: HX + 1.8, z0: -1.8, z1: 1.8, ceil: 2.6 };
+    const CUSHION = { x: HX, z: -0.8, top: 0.12 };
     const EYE = 1.62;
+    const DEG = Math.PI / 180;
     const world = new THREE.Group(); world.name = 'e5c2'; scene.add(world);
     const solids = [];
     const matProxy = M({ color: 0x8d7a66, roughness: 0.9 });
@@ -3022,117 +3074,1161 @@
       }
     }
 
-    /* ---------------------------------------------- the ground: the café, its street and the back lane are one level (the
-       five-foot way's step is TODO-WORLD), and Thailand's room another, each floor at y 0 (the walk test floods them) */
-    function flatGround(x, z) { return 0; }
+    /* ---------------------------------------------- THE GROUND. Play stands only on the café's floor (y 0: the walk test
+       floods it, stage.keepIn holds it). Outside, each surface's own height, for a film's lens and its people: the five-foot
+       way a step down, the drain and the kerbs, the road, the back lane, the bus stop's pavement; Thailand's room y 0 */
+    function flatGround(x, z) {
+      if (x > 150) return 0;
+      if (x > CAFE_IN.x0 - 0.01 && x < CAFE_IN.x1 + 0.01 && z > STORE.z0 - 0.01 && z < CAFE_IN.z1 + 0.01) return 0;
+      if (z < STREET.z0 && z > LANE.z0 - 0.5 && z < LANE.z1) return GY_LANE;
+      if (x > STREET.side[0] && x < STREET.side[1]) return GY_ROAD;
+      if (z >= STREET.z0 && z < STREET.way && x < STREET.x1) return GY_WAY;
+      if (z >= STREET.road[0] && z < STREET.road[1]) return GY_ROAD;
+      if (z >= STREET.road[1] && z < HAWKER.z0) return GY_KERB;
+      if (x > STREET.side[1] && z < STREET.road[0]) return GY_KERB;
+      if (z >= HAWKER.z0 && z < HAWKER.z1 && x > HAWKER.x0 && x < HAWKER.x1) return HAWKER.y;
+      return GY_KERB;
+    }
 
-    /* ================================================================ THE STAND-IN SHELLS (TODO-WORLD: every piece here goes
-       when the café is built; painted plain, never a figure). Floors, walls with their openings, the glass front, the
-       counter, the bench, the table, the street and the row opposite as slabs, the back lane, Thailand's room */
+    /* ================================================================ THE SURFACES (painted here, each at its real size: a
+       metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
+       warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
+    const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+    const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; return t; };
+    /* soft spots over a ground, wrapping with no seam */
+    function wSpots(x, W, H, r, n, k, lo = 8, hi = 34) {
+      for (let s = 0; s < n; s++) { const cx0 = r() * W, cy0 = r() * H, q = lo + r() * (hi - lo), dark = r() < 0.55;
+        for (const ox of [-W, 0, W]) for (const oy of [-H, 0, H]) { const cx = cx0 + ox, cy = cy0 + oy;
+          if (cx + q < 0 || cx - q > W || cy + q < 0 || cy - q > H) continue;
+          const g = x.createRadialGradient(cx, cy, 0, cx, cy, q); g.addColorStop(0, dark ? `rgba(0,0,0,${k})` : `rgba(255,255,255,${k * 1.2})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+          x.fillStyle = g; x.fillRect(cx - q, cy - q, q * 2, q * 2); } }
+    }
+    /* plaster painted: an even colour with soft spots */
+    function wPaint(hex, seed, spots = 110, k = 0.012) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = hex; x.fillRect(0, 0, 256, 256); wSpots(x, 256, 256, r, spots, k); return c;
+    }
+    /* a weathered face: the paint, and the dark streaks rain leaves running down from every ledge (the picture is one
+       storey tall: its top is the ledge's underside) */
+    function wWeather(hex, seed) {
+      const [c, x] = wCanvas(256, 512), r = rng(seed);
+      x.fillStyle = hex; x.fillRect(0, 0, 256, 512); wSpots(x, 256, 512, r, 160, 0.025, 10, 50);
+      for (let i = 0; i < 26; i++) { const sx = r() * 256, w = 2 + r() * 9, L = 60 + r() * 300, a = 0.04 + r() * 0.08;
+        const g = x.createLinearGradient(0, 0, 0, L); g.addColorStop(0, `rgba(40,36,30,${a})`); g.addColorStop(1, 'rgba(40,36,30,0)');
+        x.fillStyle = g; for (const ox of [-256, 0, 256]) x.fillRect(sx + ox, 0, w, L); }
+      const g2 = x.createLinearGradient(0, 380, 0, 512); g2.addColorStop(0, 'rgba(30,28,24,0)'); g2.addColorStop(1, 'rgba(30,28,24,0.12)'); x.fillStyle = g2; x.fillRect(0, 380, 256, 132);
+      return c;
+    }
+    /* rectangular tiles (`nu` across, `nv` up), each a little varied, their grout, a few specks */
+    function wTiles(W, H, nu, nv, base, grout, seed, vary = 0.08, speck = 0, bond = 0) {
+      const [c, x] = wCanvas(W, H), r = rng(seed), TU = W / nu, TV = H / nv, [R, G, Bl] = base;
+      x.fillStyle = grout; x.fillRect(0, 0, W, H);
+      for (let j = 0; j < nv; j++) for (let i = -1; i < nu; i++) {
+        const k = 1 - vary / 2 + r() * vary, ox = (j % 2) * bond * TU;
+        x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`; x.fillRect(i * TU + ox + 1.5, j * TV + 1.5, TU - 3, TV - 3);
+        if (i === -1 && ox > 0) x.fillRect(i * TU + ox + W + 1.5, j * TV + 1.5, TU - 3, TV - 3);
+        for (let s = 0; s < speck; s++) { x.fillStyle = r() < 0.5 ? 'rgba(40,36,30,0.22)' : 'rgba(255,255,250,0.2)';
+          x.fillRect(i * TU + ox + 2 + r() * (TU - 4), j * TV + 2 + r() * (TV - 4), 1 + r() * 1.6, 1 + r() * 1.6); }
+      }
+      return c;
+    }
+    /* boards along u: timber, each board its own shade, a dark joint between, the grain drawn with each */
+    function wBoards(seed, base, bw = 32, wrapW = 512, joint = '#2a1c12') {
+      const [c, x] = wCanvas(wrapW, 512), r = rng(seed), [R, G, Bl] = base;
+      x.fillStyle = joint; x.fillRect(0, 0, wrapW, 512);
+      for (let j = 0; j * bw < 512; j++) { let px = -r() * 200; const px0 = px;
+        while (px < px0 + wrapW) { const L = Math.min(150 + r() * 260, px0 + wrapW - px), k = 0.86 + r() * 0.2, gr = [];
+          for (let s = 0; s < 5; s++) gr.push([j * bw + 3 + r() * (bw - 6), (r() - 0.5) * 3, 0.08 + r() * 0.1]);
+          for (const off of [0, wrapW, -wrapW]) { const qx = px + off;
+            x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`; x.fillRect(qx + 1, j * bw + 1, L - 2, bw - 2);
+            for (const [yy, dy, a] of gr) { x.strokeStyle = `rgba(40,24,12,${a})`; x.lineWidth = 1; x.beginPath(); x.moveTo(qx + 2, yy); x.lineTo(qx + L - 2, yy + dy); x.stroke(); } }
+          px += L; } }
+      return c;
+    }
+    /* the same boards standing upright (a teak wall's) */
+    function wBoardsUp(seed, base, bw) { const s = wBoards(seed, base, bw), [c, x] = wCanvas(512, 512); x.translate(256, 256); x.rotate(Math.PI / 2); x.drawImage(s, -256, -256); return c; }
+    /* POLISHED CONCRETE: a grey screed, clouded where it was troweled, fine aggregate showing, two hairline cracks, scuffs */
+    function wConcrete(seed) {
+      const [c, x] = wCanvas(512, 512), r = rng(seed);
+      x.fillStyle = '#8c8982'; x.fillRect(0, 0, 512, 512); wSpots(x, 512, 512, r, 90, 0.06, 30, 120); wSpots(x, 512, 512, r, 220, 0.04, 4, 16);
+      for (let i = 0; i < 5000; i++) { const v = 90 + r() * 90; x.fillStyle = `rgba(${v},${v - 2},${v - 6},${0.15 + r() * 0.25})`; x.fillRect(r() * 512, r() * 512, 1 + r(), 1 + r()); }
+      /* two hairline cracks, wandering little from their line; the trowel's faint sweeps */
+      for (let k = 0; k < 2; k++) { let px = r() * 512, py = r() * 512; const a0 = r() * Math.PI; x.strokeStyle = 'rgba(46,44,40,0.28)'; x.lineWidth = 0.7; x.beginPath(); x.moveTo(px, py);
+        for (let i = 0; i < 26; i++) { const a = a0 + (r() - 0.5) * 0.7; px += Math.cos(a) * 7; py += Math.sin(a) * 7; x.lineTo(px, py); } x.stroke(); }
+      for (let i = 0; i < 18; i++) { x.strokeStyle = `rgba(255,255,250,${0.012 + r() * 0.018})`; x.lineWidth = 6 + r() * 10; x.beginPath(); const a = r() * 512, b = r() * 512; x.arc(a, b, 40 + r() * 80, r() * 6, r() * 6 + 0.8); x.stroke(); }
+      return c;
+    }
+    /* OLD BRICK (the café's party wall, its plaster taken back to the brick): 230 x 76 mm bricks in stretcher bond, worn
+       lime mortar, each brick its own red, a few soot-dark and a few pale, the last of an old whitewash in patches */
+    function wBrick(seed) {
+      const [c, x] = wCanvas(512, 512), r = rng(seed), CH = 512 / 14, BW = 512 / 5;
+      /* the mortar: old lime, greyed and recessed (in its own shadow) */
+      x.fillStyle = '#6e665a'; x.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 6000; i++) { const v = 80 + r() * 70; x.fillStyle = `rgba(${v},${v - 6},${v - 14},0.35)`; x.fillRect(r() * 512, r() * 512, 1 + r() * 2, 1); }
+      const PAL = [[132, 64, 44], [118, 58, 42], [144, 82, 58], [104, 52, 40], [126, 74, 54], [96, 48, 38]];
+      for (let j = 0; j < 14; j++) for (let i = -1; i <= 5; i++) {
+        const ox = (j % 2) * BW / 2, kind = r(), k = 0.86 + r() * 0.22;
+        const [R, G, Bl] = kind < 0.06 ? [70, 42, 34] : PAL[(r() * PAL.length) | 0];
+        /* each brick a hand-made one: its edges a little off true, a corner or two knocked */
+        const bx = i * BW + ox + 2 + r() * 1.5, by = j * CH + 2 + r() * 1.2, bw = BW - 4 - r() * 2.5, bh = CH - 4 - r() * 1.6;
+        for (const wx of [0, 512]) { const X0 = bx - wx; if (X0 + bw < 0 || X0 > 512) continue;
+          x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`;
+          x.beginPath(); x.moveTo(X0 + (r() < 0.3 ? 3 : 0), by); x.lineTo(X0 + bw, by + (r() < 0.2 ? 2 : 0)); x.lineTo(X0 + bw - (r() < 0.3 ? 3 : 0), by + bh); x.lineTo(X0, by + bh - (r() < 0.2 ? 2 : 0)); x.closePath(); x.fill();
+          /* its face: fired unevenly (a darker end, a lighter patch), pitted, a little lime left on it */
+          const g = x.createLinearGradient(X0, 0, X0 + bw, 0); const e = r() < 0.5; g.addColorStop(0, `rgba(30,14,8,${e ? 0.22 : 0})`); g.addColorStop(1, `rgba(30,14,8,${e ? 0 : 0.18})`);
+          x.fillStyle = g; x.fillRect(X0, by, bw, bh);
+          for (let s2 = 0; s2 < 26; s2++) { x.fillStyle = `rgba(${r() < 0.6 ? '30,14,8' : '200,160,130'},${0.06 + r() * 0.12})`; x.fillRect(X0 + r() * bw, by + r() * bh, 1 + r() * 2.5, 1 + r() * 1.5); }
+          if (r() < 0.12) { x.fillStyle = `rgba(214,206,190,${0.18 + r() * 0.2})`; x.fillRect(X0 + r() * bw * 0.6, by + r() * bh * 0.5, 6 + r() * 20, 3 + r() * 6); }
+          x.strokeStyle = 'rgba(20,10,6,0.25)'; x.lineWidth = 1; x.strokeRect(X0 + 0.5, by + 0.5, bw - 1, bh - 1); }
+      }
+      return c;
+    }
+    /* RED QUARRY TILES (the five-foot way): 200 mm squares, terracotta, each its own, worn pale along the walking line,
+       dark grout, chips at the corners */
+    function wQuarry(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed), T = 64;
+      x.fillStyle = '#3e2a22'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = 0.8 + r() * 0.3;
+        x.fillStyle = `rgb(${(152 * k) | 0},${(72 * k) | 0},${(50 * k) | 0})`; x.fillRect(i * T + 2, j * T + 2, T - 4, T - 4);
+        for (let s = 0; s < 30; s++) { x.fillStyle = `rgba(${r() < 0.5 ? '40,20,14' : '220,170,140'},${0.05 + r() * 0.12})`; x.fillRect(i * T + 2 + r() * (T - 6), j * T + 2 + r() * (T - 6), 1 + r() * 3, 1 + r() * 3); }
+        if (r() < 0.3) { x.fillStyle = '#4a3026'; x.beginPath(); x.moveTo(i * T + 2, j * T + 2); x.lineTo(i * T + 8 + r() * 6, j * T + 2); x.lineTo(i * T + 2, j * T + 8 + r() * 6); x.fill(); } }
+      wSpots(x, 256, 256, r, 40, 0.06, 20, 60);
+      return c;
+    }
+    /* asphalt, with its patches and its stones */
+    function wAsphalt(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = '#34363a'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4200; i++) { const v = 30 + r() * 50; x.fillStyle = `rgba(${v},${v},${v + 4},${0.25 + r() * 0.3})`; x.fillRect(r() * 256, r() * 256, 1, 1); }
+      wSpots(x, 256, 256, r, 30, 0.05, 20, 70);
+      return c;
+    }
+    /* a roller shutter's slats (painted steel, its paint rubbed back to grey along the slats' edges) */
+    function wShutter(base, seed) {
+      const [c, x] = wCanvas(64, 256), r = rng(seed), [R, G, Bl] = base;
+      for (let j = 0; j < 256; j++) { const u = (j % 16) / 16, k = u < 0.12 ? 0.45 : 0.78 + 0.3 * Math.sin(u * Math.PI);
+        x.fillStyle = `rgb(${Math.min(255, R * k) | 0},${Math.min(255, G * k) | 0},${Math.min(255, Bl * k) | 0})`; x.fillRect(0, j, 64, 1); }
+      for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(${r() < 0.6 ? '120,72,40' : '200,200,196'},${0.1 + r() * 0.2})`; x.fillRect(r() * 64, r() * 256, 1 + r() * 4, 1 + r() * 2); }
+      return c;
+    }
+    /* a folding steel gate's lattice (cut out of its picture: alpha) */
+    function wGrille(seed) {
+      const [c, x] = wCanvas(128, 256); x.clearRect(0, 0, 128, 256);
+      x.strokeStyle = '#3a3c3e'; x.lineCap = 'butt';
+      for (const px of [6, 64, 122]) { x.lineWidth = 7; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, 256); x.stroke(); }
+      x.lineWidth = 4;
+      for (let y = -64; y < 320; y += 64) { x.beginPath(); x.moveTo(6, y); x.lineTo(64, y + 32); x.lineTo(122, y); x.moveTo(6, y + 64); x.lineTo(64, y + 32); x.lineTo(122, y + 64); x.stroke(); }
+      return c;
+    }
+    /* a sign's board: its ground, its words (drawn into the world: art, v14.5; generic, never a real name: v9.3) */
+    function wSignBoard(ground, ink, words, sub, seed, font = 'bold 54px Georgia, serif') {
+      const [c, x] = wCanvas(512, 96), r = rng(seed);
+      x.fillStyle = ground; x.fillRect(0, 0, 512, 96); wSpots(x, 512, 96, r, 30, 0.05, 6, 30);
+      x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = font; x.fillText(words, 256, sub ? 40 : 50);
+      if (sub) { x.font = 'bold 20px Arial, Helvetica, sans-serif'; x.fillText(sub, 256, 78); }
+      x.strokeStyle = 'rgba(0,0,0,0.35)'; x.lineWidth = 3; x.strokeRect(3, 3, 506, 90);
+      return c;
+    }
+    /* a window's curtain, drawn from behind (lit: a room's lamp behind it) */
+    function wCurtain(hex, seed) {
+      const [c, x] = wCanvas(128, 128), r = rng(seed);
+      x.fillStyle = hex; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 128; i += 2) { const k = 0.6 + 0.4 * Math.abs(Math.sin(i / 128 * Math.PI * (5 + r() * 0.2))); x.fillStyle = `rgba(0,0,0,${0.45 * (1 - k)})`; x.fillRect(i, 0, 2, 128); }
+      return c;
+    }
+    /* an air-conditioner's outdoor unit, its face: white casing, the round fan grille, its louvred side */
+    function wACFace(seed) {
+      const [c, x] = wCanvas(256, 192), r = rng(seed);
+      x.fillStyle = '#d8d8d2'; x.fillRect(0, 0, 256, 192); wSpots(x, 256, 192, r, 40, 0.06, 6, 30);
+      x.fillStyle = '#1c1d1e'; x.beginPath(); x.arc(96, 96, 78, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = '#a8a8a2'; x.lineWidth = 2; for (let q = 14; q < 80; q += 9) { x.beginPath(); x.arc(96, 96, q, 0, Math.PI * 2); x.stroke(); }
+      for (let a = 0; a < 8; a++) { x.beginPath(); x.moveTo(96, 96); x.lineTo(96 + 78 * Math.cos(a * Math.PI / 4), 96 + 78 * Math.sin(a * Math.PI / 4)); x.stroke(); }
+      x.fillStyle = '#b8b8b2'; for (let y = 24; y < 170; y += 8) x.fillRect(190, y, 50, 3);
+      const g = x.createLinearGradient(0, 120, 0, 192); g.addColorStop(0, 'rgba(70,60,40,0)'); g.addColorStop(1, 'rgba(70,60,40,0.3)'); x.fillStyle = g; x.fillRect(0, 120, 256, 72);
+      return c;
+    }
+    /* a woven reed mat (Grandmaster Pho's floor): a two-over-two weave, the reeds pale gold, worn */
+    function wReedMat(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      for (let j = 0; j < 32; j++) for (let i = 0; i < 32; i++) { const k = 0.82 + r() * 0.22, along = ((i >> 1) + (j >> 1)) % 2;
+        x.fillStyle = `rgb(${(196 * k) | 0},${(164 * k) | 0},${(104 * k) | 0})`; x.fillRect(i * 8, j * 8, 8, 8);
+        x.fillStyle = 'rgba(60,40,10,0.25)'; if (along) x.fillRect(i * 8, j * 8, 8, 1); else x.fillRect(i * 8, j * 8, 1, 8); }
+      x.strokeStyle = 'rgba(120,30,24,0.8)'; x.lineWidth = 6; x.strokeRect(10, 10, 236, 236);
+      return c;
+    }
+    /* a cushion's cloth: deep red, a gold band near its edge, a fine weave */
+    function wCushion(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = '#6a1e1a'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 256; i += 2) { x.fillStyle = `rgba(0,0,0,${0.06 + r() * 0.05})`; x.fillRect(i, 0, 1, 256); x.fillRect(0, i, 256, 1); }
+      x.strokeStyle = '#b8903a'; x.lineWidth = 10; x.strokeRect(22, 22, 212, 212); x.lineWidth = 2; x.strokeRect(36, 36, 184, 184);
+      return c;
+    }
+    /* a radial pool of light, a soft-edged rectangle, a glow: pictures of light, never a light */
+    const poolTex = (() => { const [c, x] = wCanvas(128, 128);
+      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128); return tex(done(THREE, c, false)); })();
+    const rectTex = (() => { const [c, x] = wCanvas(64, 128); x.clearRect(0, 0, 64, 128);
+      x.filter = 'blur(4px)'; x.fillStyle = '#ffffff'; x.fillRect(8, 8, 48, 112); return tex(done(THREE, c, false)); })();
+    const glowTex = (() => { const [c, x] = wCanvas(64, 64);
+      const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64); return tex(done(THREE, c, false)); })();
+
+    /* the café's surfaces (a night look: each warmed a little by its own emissive, as the service lights would) */
+    const mConcrete = M({ map: wPic(wConcrete(52001), 2.4, 2.4), roughness: 0.42, metalness: 0.05, emissive: 0x0e0c0a });
+    const mBrick = M({ map: wPic(wBrick(52002), 1.2, 1.2), roughness: 0.92, emissive: 0x1a0e08 });
+    const mLime = M({ map: wPic(wPaint('#e4dfd2', 52003, 130, 0.02), 1.4, 1.4), roughness: 0.94, emissive: 0x1c1812 });
+    const mDado = M({ map: wPic(wPaint('#2f4a3e', 52004, 90, 0.03), 1.2, 1.2), roughness: 0.5, emissive: 0x060a08 });   // the bench wall's deep green to the dado
+    const mSubway = M({ map: wPic(wTiles(512, 512, 4, 8, [236, 234, 226], '#a8a49a', 52005, 0.04, 6, 0.5), 0.6, 0.6), roughness: 0.22, emissive: 0x141412 });
+    const mCeil = M({ map: wPic(wBoards(52006, [222, 218, 206], 40, 512, '#b4b0a6'), 2.0, 2.0), roughness: 0.9, emissive: 0x3a362e });   // the upper floor's boards from below, painted
+    const mJoist = M({ color: 0xdcd8cc, roughness: 0.85, emissive: 0x141210 });
+    const mJoistDark = M({ color: 0x4a3020, roughness: 0.45 });          // the dado's timber rail, oiled
+    const mSteel = M({ color: 0x1c1d1e, roughness: 0.45, metalness: 0.5 });             // the glass front's black steel
+    const mSteelBr = M({ color: 0xa8acb0, roughness: 0.32, metalness: 0.75 });          // brushed stainless (the back bar's top, the fridge, the sink)
+    const mWhiteCab = M({ color: 0xeae8e2, roughness: 0.4 });
+    const mOakDark = M({ map: wPic(wBoards(52007, [104, 72, 44], 24), 1.0, 1.0), roughness: 0.5 });
+    const mDoorGreen = M({ map: wPic(wPaint('#2c463c', 52008, 60, 0.04), 1.0, 1.0), roughness: 0.55 });
+    const mDoorSteel = M({ map: wPic(wPaint('#5a6066', 52009, 90, 0.06), 1.0, 1.0), roughness: 0.55, metalness: 0.3 });
+    const mCarton = M({ map: wPic(wPaint('#a88a5c', 52010, 60, 0.05), 0.6, 0.6), roughness: 0.95 });
+    const mGlassFront = M({ color: 0x9cb0c0, roughness: 0.06, metalness: 0.3, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
+    const mGlassCase = M({ color: 0xd8e4ea, roughness: 0.04, metalness: 0.4, transparent: true, opacity: 0.24, depthWrite: false, side: THREE.DoubleSide, emissive: 0x101418 });
+    const mShadeBlack = M({ color: 0x18191a, roughness: 0.35, metalness: 0.4 });
+    const mShadeIn = M({ color: 0xf2eee4, roughness: 0.6, emissive: 0x3a3428 });
+    const mBrass = M({ color: 0xa88850, roughness: 0.35, metalness: 0.8 });
+    const mCord = M({ color: 0x141414, roughness: 0.8 });
+    const mBulbOn = B({ color: 0xffe6b8 }), mBulbOff = M({ color: 0x8a847a, roughness: 0.2, emissive: 0x0a0806 });
+    const mRubber = M({ color: 0x1a1a1a, roughness: 0.9 });
+    /* the street's surfaces */
+    const mQuarry = M({ map: wPic(wQuarry(52020), 0.8, 0.8), roughness: 0.62 });
+    const mFaces = ['#e8e2d2', '#cfd2cc', '#d9c9a8', '#c6cfc6', '#e2d6c6', '#b9bdb8'].map((h, i) => M({ map: wPic(wWeather(h, 52021 + i), 2.4, 3.4), roughness: 0.92 }));
+    const mMould = M({ map: wPic(wPaint('#efece2', 52030, 60, 0.03), 1.0, 1.0), roughness: 0.85 });
+    const mSoffit = M({ map: wPic(wPaint('#d4d0c4', 52031, 80, 0.03), 1.6, 1.6), roughness: 0.95, emissive: 0x0e0c0a });
+    const mAsphalt = M({ map: wPic(wAsphalt(52032), 3, 3), roughness: 0.92 });
+    const mKerb = M({ map: wPic(wPaint('#8e8c86', 52033, 80, 0.05), 0.8, 0.8), roughness: 0.9 });
+    const mGrate = M({ map: wPic((() => { const [c, x] = wCanvas(64, 64); x.fillStyle = '#2a2c2e'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#0c0d0e'; for (let i = 0; i < 8; i++) x.fillRect(i * 8 + 2, 0, 4, 64); return c; })(), 0.25, 0.25), roughness: 0.7, metalness: 0.3 });
+    const mPave = M({ map: wPic(wTiles(256, 256, 4, 4, [150, 146, 138], '#5e5b55', 52034, 0.1, 30), 1.2, 1.2), roughness: 0.85 });
+    const mGrass = M({ map: wPic((() => { const [c, x] = wCanvas(128, 128), r = rng(52035); x.fillStyle = '#26381e'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 3000; i++) { const g = 40 + r() * 60; x.fillStyle = `rgba(${g * 0.6 | 0},${g | 0},${g * 0.4 | 0},0.5)`; x.fillRect(r() * 128, r() * 128, 1, 2 + r() * 3); } return c; })(), 1.0, 1.0), roughness: 1.0 });
+    const mLineW = B({ color: 0xcfcfc6 }), mLineY = B({ color: 0xb8922c });
+    const mShutters = [[118, 132, 140], [90, 110, 96], [150, 150, 146], [132, 96, 78]].map((b, i) => M({ map: wPic(wShutter(b, 52040 + i), 0.6, 1.2), roughness: 0.6, metalness: 0.25 }));
+    const mGrille = M({ map: wPic(wGrille(52045), 0.5, 1.0), roughness: 0.5, metalness: 0.5, alphaTest: 0.5, side: THREE.DoubleSide });
+    const mDarkShop = B({ color: 0x0c0e12 });                                         // a shut shop behind its glass, unlit
+    const mPaneOut = M({ color: 0x1a2232, roughness: 0.08, metalness: 0.35, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide });
+    const mDarkRoom = B({ color: 0x141820 });
+    const mLitCurt = [B({ map: wPic(wCurtain('#e8b878', 52046), 1, 1), color: 0xc08a50 }), B({ map: wPic(wCurtain('#d8dce8', 52047), 1, 1), color: 0x8a94a8 })];
+    const mDarkCurt = M({ map: wPic(wCurtain('#5a5048', 52048), 1, 1), roughness: 0.95 });
+    /* a block's window from outside: its frame, its two panes, behind them a curtain (lit or not) */
+    function wWindow(cur, seed) { const [c, x] = wCanvas(128, 96), r = rng(seed); x.fillStyle = '#3a3c3e'; x.fillRect(0, 0, 128, 96);
+      x.drawImage(wCurtain(cur, seed), 6, 6, 116, 84); x.fillStyle = '#3a3c3e'; x.fillRect(62, 0, 4, 96); x.fillRect(0, 44, 128, 3);
+      x.fillStyle = 'rgba(255,255,255,0.06)'; x.fillRect(8, 8, 50, 30); return c; }
+    const mLitWin = [B({ map: tex(done(THREE, wWindow('#e8b878', 52057), false)), color: 0xb07a48 }), B({ map: tex(done(THREE, wWindow('#d8dce8', 52058), false)), color: 0x7a8498 })];
+    const mDarkWin = B({ map: tex(done(THREE, wWindow('#2a2a30', 52059), false)), color: 0x606068 });
+    const mBreeze = M({ map: wPic((() => { const [c, x] = wCanvas(128, 128); x.fillStyle = '#d8d4c8'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#1e1c1a';
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(i * 32 + 16, j * 32 + 16, 11, 0, Math.PI * 2); x.fill(); } return c; })(), 0.6, 0.6), roughness: 0.9 });
+    const mRoofTile = M({ map: wPic((() => { const [c, x] = wCanvas(256, 256), r = rng(52049); x.fillStyle = '#4a2a20'; x.fillRect(0, 0, 256, 256);
+      for (let j = 0; j < 16; j++) for (let i = -1; i < 13; i++) { const k = 0.75 + r() * 0.3, ox = (j % 2) * 10.7; x.fillStyle = `rgb(${(130 * k) | 0},${(66 * k) | 0},${(48 * k) | 0})`; x.fillRect(i * 21.3 + ox, j * 16 + 1, 19, 13); } return c; })(), 1.6, 1.2), roughness: 0.85 });
+    const mSigns = [wSignBoard('#1e2a3a', '#e8e4d8', 'HARDWARE', 'TOOLS · PAINT · KEYS', 52050), wSignBoard('#efe9dc', '#7a1e18', 'LAUNDRY', 'WASH · IRON · ALTERATION', 52051),
+                    wSignBoard('#2a3a2e', '#e8dcb8', 'PRINTING', 'NAME CARDS · STAMPS', 52052), wSignBoard('#7a2a20', '#f0dca0', 'TRADING', 'DRIED GOODS', 52053),
+                    wSignBoard('#e8e0cc', '#1e2a3a', 'TAILOR', 'SUITS · UNIFORMS', 52054), wSignBoard('#3a3230', '#e6d8b0', 'TRAVEL', 'TICKETS · TOURS', 52055)]
+                   .map(c => M({ map: tex(done(THREE, c, false)), roughness: 0.75, emissive: 0x080604 }));
+    /* the café's own board over its door: its name (a plain word, no brand) and a cup, white on black */
+    const mCafeSign = (() => { const [c, x] = wCanvas(512, 96), r = rng(52056); x.fillStyle = '#141414'; x.fillRect(0, 0, 512, 96); wSpots(x, 512, 96, r, 20, 0.04);
+      x.fillStyle = '#efeae0'; x.font = '600 44px Helvetica, Arial, sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('COFFEE  &  BAKES', 150, 50);
+      x.strokeStyle = '#efeae0'; x.lineWidth = 4; x.beginPath(); x.moveTo(70, 34); x.lineTo(74, 70); x.lineTo(108, 70); x.lineTo(112, 34); x.stroke(); x.beginPath(); x.arc(118, 48, 9, -Math.PI / 2, Math.PI / 2); x.stroke();
+      x.beginPath(); x.moveTo(62, 76); x.lineTo(120, 76); x.stroke();
+      return M({ map: tex(done(THREE, c, false)), roughness: 0.5, emissive: 0x101010 }); })();
+    /* the hawker centre's (a big open-sided shed: its columns, its roof's underside, its stalls shut behind their shutters,
+       its fixed tables and stools; its fluorescent tubes off at night) */
+    const mColumn = M({ map: wPic(wPaint('#d6d0c0', 52060, 80, 0.04), 1.2, 1.2), roughness: 0.9 });
+    const mRoofUnder = M({ map: wPic(wShutter([190, 192, 190], 52061), 0.4, 1.6), roughness: 0.7, metalness: 0.2 });
+    const mRoofTop = M({ map: wPic(wShutter([86, 96, 104], 52062), 0.4, 1.6), roughness: 0.6, metalness: 0.3 });
+    const mHawkerFloor = M({ map: wPic(wTiles(256, 256, 4, 4, [128, 120, 110], '#4a4640', 52063, 0.08, 20), 1.2, 1.2), roughness: 0.6 });
+    const mStallWall = M({ map: wPic(wTiles(256, 256, 8, 8, [214, 216, 210], '#9a9c96', 52064, 0.04, 4), 0.8, 0.8), roughness: 0.4 });
+    const mTableTop = M({ map: wPic(wPaint('#e8e6de', 52065, 50, 0.04), 0.8, 0.8), roughness: 0.3 });
+    const mStoolTop = M({ color: 0xe4e2d8, roughness: 0.35 });
+    const mPedestal = M({ color: 0x4a4c4e, roughness: 0.5, metalness: 0.4 });
+    const mTubeOn = B({ color: 0xf2f8ff }), mTubeOff = M({ color: 0xbcc0c4, roughness: 0.3, emissive: 0x060606 });
+    /* the far blocks (housing board slabs behind the hawker centre and past the bus stop) */
+    const mHdb = M({ map: wPic(wWeather('#d8d4cc', 52070), 3.0, 3.0), roughness: 0.92 });
+    const mHdbBand = M({ map: wPic(wWeather('#b8846a', 52071), 3.0, 3.0), roughness: 0.92 });
+    /* the back lane's */
+    const mLaneFloor = M({ map: wPic((() => { const [c, x] = wCanvas(256, 256), r = rng(52080); x.fillStyle = '#6e6c66'; x.fillRect(0, 0, 256, 256); wSpots(x, 256, 256, r, 70, 0.08, 10, 60);
+      for (let i = 0; i < 2600; i++) { const v = 70 + r() * 60; x.fillStyle = `rgba(${v},${v},${v - 4},0.3)`; x.fillRect(r() * 256, r() * 256, 1, 1); } return c; })(), 1.8, 1.8), roughness: 0.9 });
+    const mRearWall = M({ map: wPic(wWeather('#c8c0b0', 52081), 2.4, 3.0), roughness: 0.93 });
+    const mPipe = M({ color: 0x8c8e8a, roughness: 0.6 }), mPipeBlack = M({ color: 0x232426, roughness: 0.55, metalness: 0.3 });
+    const mAC = M({ map: tex(done(THREE, wACFace(52082), false)), roughness: 0.55 });
+    const mACside = M({ color: 0xcfcfc8, roughness: 0.55 });
+    const mMeter = M({ color: 0x9a9c98, roughness: 0.6, metalness: 0.2 });
+    /* Thailand's (teak, his mat, his cushion, the altar's white lacquer and gold, brass) */
+    const mTeakWall = M({ map: wPic(wBoardsUp(52090, [112, 70, 40], 42), 1.4, 1.4), roughness: 0.6, emissive: 0x120a04 });
+    const mTeakFloor = M({ map: wPic(wBoards(52091, [104, 64, 36], 44), 1.6, 1.6), roughness: 0.45, emissive: 0x0c0703 });
+    const mTeakDark = M({ map: wPic(wBoards(52092, [72, 44, 24], 30), 1.0, 1.0), roughness: 0.5 });
+    const mMat = M({ map: tex(done(THREE, wReedMat(52093), false)), roughness: 0.9 });
+    const mCushion = M({ map: tex(done(THREE, wCushion(52094), false)), roughness: 0.85 });
+    const mLacquer = M({ color: 0xeeeae0, roughness: 0.3, emissive: 0x2a2618 });
+    const mGold = M({ color: 0xc8a050, roughness: 0.3, metalness: 0.85, emissive: 0x2a1e08 });
+    const mCloth = M({ color: 0xf4f0e6, roughness: 0.9, emissive: 0x302a20 });
+    const mShade = M({ color: 0xf0dcb0, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
+    const mGarden = M({ color: 0x141a10, roughness: 1.0 });
+    const mNightOut = B({ color: 0x0a0e16 });
+
+    /* AT NIGHT THE OUTSIDE IS PAINTED DARKER than the café (the scene's light is one for the whole chapter, and the café's
+       look is the one it is set for: CLAUDE.md, a film set painted at half the brightness wanted): the street and the lane
+       at 0.5, the hawker centre under its unlit roof at 0.32, the far blocks at 0.4 */
+    for (const m of [mQuarry, ...mFaces, mMould, mSoffit, mAsphalt, mKerb, mPave, mGrass, ...mShutters, mBreeze, mRoofTile, ...mSigns, mPipe, mPipeBlack,
+                     mLaneFloor, mRearWall, mAC, mACside, mMeter, mDoorSteel]) m.color.multiplyScalar(0.5);
+    for (const m of [mColumn, mRoofUnder, mRoofTop, mStallWall, mTableTop, mStoolTop, mPedestal]) m.color.multiplyScalar(0.32);
+    mHawkerFloor.color.multiplyScalar(0.2);
+    for (const m of [mHdb, mHdbBand]) m.color.multiplyScalar(0.4);
+
+    /* ---------------------------------------------- a wall's piece with its picture laid by the world's own metres on every
+       face: `faces` 1 +z, 2 -z, 4 +x, 8 -x, 16 top, 32 bottom */
+    function boxW(mat, cx, cy, cz, w, h, d, faces = 63) {
+      const hw = w / 2, hh = h / 2, hd = d / 2, y0 = cy - hh, y1 = cy + hh;
+      if (faces & 1) quad(mat, [cx - hw, y0, cz + hd], [cx + hw, y0, cz + hd], [cx + hw, y1, cz + hd], [cx - hw, y1, cz + hd], cx - hw, y0);
+      if (faces & 2) quad(mat, [cx + hw, y0, cz - hd], [cx - hw, y0, cz - hd], [cx - hw, y1, cz - hd], [cx + hw, y1, cz - hd], -(cx + hw), y0);
+      if (faces & 4) quad(mat, [cx + hw, y0, cz + hd], [cx + hw, y0, cz - hd], [cx + hw, y1, cz - hd], [cx + hw, y1, cz + hd], -(cz + hd), y0);
+      if (faces & 8) quad(mat, [cx - hw, y0, cz - hd], [cx - hw, y0, cz + hd], [cx - hw, y1, cz + hd], [cx - hw, y1, cz - hd], cz - hd, y0);
+      if (faces & 16) quad(mat, [cx - hw, y1, cz + hd], [cx + hw, y1, cz + hd], [cx + hw, y1, cz - hd], [cx - hw, y1, cz - hd], cx - hw, -(cz + hd));
+      if (faces & 32) quad(mat, [cx - hw, y0, cz - hd], [cx + hw, y0, cz - hd], [cx + hw, y0, cz + hd], [cx - hw, y0, cz + hd], cx - hw, cz - hd);
+    }
+    /* A VERTICAL QUAD in the plane x = X (z0 to z1, y0 to y1) facing +x (f 1) or -x (f -1), or in the plane z = Z facing
+       +z or -z; its picture in metres, or laid once whole (`once`); a CEILING quad facing down */
+    function vquadX(mat, X, z0, z1, y0, y1, f, once = false) {
+      const a = f > 0 ? [X, y0, z1] : [X, y0, z0], b = f > 0 ? [X, y0, z0] : [X, y0, z1], c = f > 0 ? [X, y1, z0] : [X, y1, z1], d = f > 0 ? [X, y1, z1] : [X, y1, z0];
+      if (once) quadUV(mat, a, b, c, d); else quad(mat, a, b, c, d, f > 0 ? -z1 : z0, y0);
+    }
+    function vquadZ(mat, Z, x0, x1, y0, y1, f, once = false) {
+      const a = f > 0 ? [x0, y0, Z] : [x1, y0, Z], b = f > 0 ? [x1, y0, Z] : [x0, y0, Z], c = f > 0 ? [x1, y1, Z] : [x0, y1, Z], d = f > 0 ? [x0, y1, Z] : [x1, y1, Z];
+      if (once) quadUV(mat, a, b, c, d); else quad(mat, a, b, c, d, f > 0 ? x0 : -x1, y0);
+    }
+    const ceilQ = (mat, x0, z0, x1, z1, y) => quad(mat, [x0, y, z1], [x0, y, z0], [x1, y, z0], [x1, y, z1], z0, x0);
+    /* a quad whose picture is laid on it once, whole (a sign, a face): UVs 0..1 */
+    function quadUV(mat, a, b, c, d) {
+      const Bt = batchOf(mat); let nx = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
+      const nl = Math.hypot(nx, ny, nz) || 1, P = [a, b, c, a, c, d], U = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
+      for (let i = 0; i < 6; i++) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(nx / nl, ny / nl, nz / nl); Bt.u.push(U[i][0], U[i][1]); }
+    }
+    /* a quad turned to face up (or down): a roof's top or its underside, whichever way its corners were given */
+    function orientQ(mat, a, b, c, d, up) {
+      const ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]);
+      if ((ny > 0) === up) quad(mat, a, b, c, d); else quad(mat, a, d, c, b);
+    }
+    /* A BOX WITH ITS EDGES ROUNDED (a cabinet, a fridge, a door: R13's bevel, never a sharp block): a rounded rectangle
+       extruded and bevelled by `r`; its pictures in metres; turned ry about y */
+    const _rm = new THREE.Matrix4(), _rq = new THREE.Quaternion(), _rv = new THREE.Vector3(), _rs = new THREE.Vector3(1, 1, 1), _ry = new THREE.Vector3(0, 1, 0);
+    function rbox(mat, cx, cy, cz, w, h, d, r = 0.01, ry = 0) {
+      r = Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4);
+      const sh = new THREE.Shape(), x0 = -w / 2 + r, x1 = w / 2 - r, y0 = -h / 2 + r, y1 = h / 2 - r;
+      sh.moveTo(x0, y0); sh.lineTo(x1, y0); sh.lineTo(x1, y1); sh.lineTo(x0, y1); sh.lineTo(x0, y0);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(1e-4, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 2, curveSegments: 2 });
+      g.translate(0, 0, -(d - 2 * r) / 2);
+      g.computeVertexNormals();
+      _rq.setFromAxisAngle(_ry, ry); _rm.compose(_rv.set(cx, cy, cz), _rq, _rs);
+      geo(mat, g, _rm);
+    }
+    /* A TURNED PIECE (a lamp's shade, a stool, a candlestick, a column): a profile [[radius, y], ...] spun about y, its
+       picture wrapped once round it; `inside` turns its faces in (a shade's inside) */
+    function lathe(mat, prof, x, y, z, n = 24, inside = false, s = 1) {
+      const pts = (inside ? prof.slice().reverse() : prof).map(([rr, yy]) => new THREE.Vector2(Math.max(1e-4, rr * s), yy * s));
+      const g = new THREE.LatheGeometry(pts, n);
+      _rm.makeTranslation(x, y, z); geo(mat, g, _rm);
+    }
+    /* A WALL along x (its middle at z = mid, `d` thick) or along z (at x = mid), from a0 to a1, y0 to y1, with openings
+       [{ a0, a1, y0, y1 }] cut through it, each with its reveals; every piece solid where it stands on the floor he walks
+       (v5.03). o: solid, sides (1 the +z / +x face, 2 the -z / -x face), mat2 (the second side's paint), reveals */
+    function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
+      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false;
+      const cuts = opens.slice().sort((p, q) => p.a0 - q.a0); let at = a0; const hd = d / 2;
+      const piece = (a, b, ya, yb, sol) => { if (b - a < 0.005 || yb - ya < 0.005) return;
+        const c = (a + b) / 2, h = yb - ya, yc = (ya + yb) / 2;
+        if (along === 'x') {
+          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); boxW(mat, c, yc, mid, b - a, h, d, 16 | 32);
+          if (sol && solid) solidBox(b - a, Math.max(1.2, h), d, c, Math.max(0.6, yc), mid); }
+        else {
+          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); boxW(mat, mid, yc, c, d, h, b - a, 16 | 32);
+          if (sol && solid) solidBox(d, Math.max(1.2, h), b - a, mid, Math.max(0.6, yc), c); } };
+      const reveal = (a, ya, yb, f) => { if (!reveals || yb - ya < 0.005) return;
+        if (along === 'x') vquadX(mat, a, mid - hd, mid + hd, ya, yb, f); else vquadZ(mat, a, mid - hd, mid + hd, ya, yb, f); };
+      for (const op of cuts) {
+        piece(at, op.a0, y0, y1, true); piece(op.a0, op.a1, y0, op.y0, op.y0 > 0.3); piece(op.a0, op.a1, op.y1, y1, false);
+        const ya = Math.max(y0, op.y0), yb = Math.min(y1, op.y1); reveal(op.a0, ya, yb, 1); reveal(op.a1, ya, yb, -1);
+        at = op.a1; }
+      piece(at, a1, y0, y1, true);
+    }
+    /* a flat card of painted light lying on a surface or standing in the air (never a light: v9.4); a glow round a bulb */
+    const pools = [];
+    function pool(x, y, z, w, h, color, opacity, o = {}) {
+      const m = new THREE.MeshBasicMaterial({ map: o.map || poolTex, color, transparent: true, opacity, depthWrite: false, blending: o.add === false ? THREE.NormalBlending : THREE.AdditiveBlending, fog: o.fog !== false });
+      if (ONEPASS) m.forceSinglePass = true; mats.push(m);
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); owned.push(q.geometry);
+      q.position.set(x, y, z);
+      q.rotation.order = 'YXZ';
+      if (o.ry != null) q.rotation.y = o.ry;
+      q.rotation.x = o.rx != null ? o.rx : -Math.PI / 2;
+      if (o.rz != null) q.rotation.z = o.rz;
+      q.renderOrder = 2; (o.parent || sideOf(x)).add(q);
+      const rec = { q, m, o0: opacity, look: o.look || null }; pools.push(rec); return rec;
+    }
+    function glow(x, y, z, s, color, opacity, look = null, parent = null) {
+      const m = new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending });
+      mats.push(m); const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.set(s, s, 1); (parent || sideOf(x)).add(sp);
+      const rec = { q: sp, m, o0: opacity, look }; pools.push(rec); return rec;
+    }
+    /* a mesh switched by a look (a lit tube, a lit window): shown and hidden with it */
+    const looked = [];
+
+    /* ---------------------------------------------- the groups, each place's own (the world's tick draws each only while the
+       lens can see it: Thailand only from inside its pocket; the back lane only from behind the row) */
+    const cafeG = new THREE.Group(); cafeG.name = 'the café'; world.add(cafeG);
+    const streetG = new THREE.Group(); streetG.name = 'the street'; world.add(streetG);
+    const hawkerG = new THREE.Group(); hawkerG.name = 'the hawker centre'; world.add(hawkerG);
+    const laneG = new THREE.Group(); laneG.name = 'the back lane'; world.add(laneG);
+    const thaiG = new THREE.Group(); thaiG.name = 'Thailand'; world.add(thaiG);
+    const sideOf = (x) => (x > 150 ? thaiG : cafeG);
     const things = {};
-    const cafeG = new THREE.Group(); cafeG.name = 'the café (stand-in)'; world.add(cafeG);
-    const thaiG = new THREE.Group(); thaiG.name = 'Thailand (stand-in)'; world.add(thaiG);
-    const mFloor = M({ color: 0x5a4a3e, roughness: 0.85 }), mWall = M({ color: 0xb8ad9c, roughness: 0.9 }), mCeil = M({ color: 0x9a9286, roughness: 0.95 });
-    const mWood = M({ color: 0x6e5038, roughness: 0.7 }), mTop = M({ color: 0x3a3430, roughness: 0.5 }), mSeat = M({ color: 0x5c3a30, roughness: 0.8 });
-    const mRoad = M({ color: 0x2a2a2e, roughness: 0.95 }), mWay = M({ color: 0x77706a, roughness: 0.9 }), mRow = M({ color: 0x6a6460, roughness: 0.9 });
-    const mGlass = M({ color: 0x9fb8c8, roughness: 0.1, transparent: true, opacity: 0.18, depthWrite: false });
-    const mTeak = M({ color: 0x5a3a22, roughness: 0.75 }), mWhite = M({ color: 0xe8e4da, roughness: 0.8 }), mGold = M({ color: 0xc8a24a, roughness: 0.45, metalness: 0.6 });
-    const mLamp = B({ color: 0xffd9a0 });
-    function slab(g, mat, w, h, d, x, y, z, ry = 0) {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.y = ry; g.add(m); owned.push(m.geometry); return m;
-    }
-    /* the café's room */
-    { const C = CAFE_IN, w = C.x1 - C.x0, d = C.z1 - C.z0, cx = (C.x0 + C.x1) / 2, cz = (C.z0 + C.z1) / 2;
-      slab(cafeG, mFloor, w, 0.04, d, cx, -0.02, cz);
-      slab(cafeG, mCeil, w, 0.04, d, cx, C.ceil + 0.02, cz);
-      slab(cafeG, mWall, 0.1, C.ceil, d, C.x0 - 0.05, C.ceil / 2, cz); solidXZ(C.x0 - 0.2, C.z0, C.x0, C.z1);
-      slab(cafeG, mWall, 0.1, C.ceil, d, C.x1 + 0.05, C.ceil / 2, cz); solidXZ(C.x1, C.z0, C.x1 + 0.2, C.z1);
-      /* the back wall, the back door's gap at its +x end */
-      slab(cafeG, mWall, DOOR_BACK.x0 - C.x0, C.ceil, 0.1, (C.x0 + DOOR_BACK.x0) / 2, C.ceil / 2, C.z0 - 0.05); solidXZ(C.x0, C.z0 - 0.2, DOOR_BACK.x0, C.z0);
-      slab(cafeG, mWall, C.x1 - DOOR_BACK.x1, C.ceil, 0.1, (C.x1 + DOOR_BACK.x1) / 2, C.ceil / 2, C.z0 - 0.05); solidXZ(DOOR_BACK.x1, C.z0 - 0.2, C.x1, C.z0);
-      slab(cafeG, mWall, DOOR_BACK.x1 - DOOR_BACK.x0, C.ceil - 2.1, 0.1, (DOOR_BACK.x0 + DOOR_BACK.x1) / 2, 2.1 + (C.ceil - 2.1) / 2, C.z0 - 0.05);
-      things.backDoorSolid = solidXZ(DOOR_BACK.x0, C.z0 - 0.2, DOOR_BACK.x1, C.z0);   // (shut: the back lane is ending C's, opened by its film)
-      /* the glass front, its door's gap at +x */
-      slab(cafeG, mGlass, DOOR_FRONT.x0 - C.x0, C.ceil, 0.02, (C.x0 + DOOR_FRONT.x0) / 2, C.ceil / 2, C.z1); solidXZ(C.x0, C.z1, DOOR_FRONT.x0, C.z1 + 0.2);
-      slab(cafeG, mGlass, C.x1 - DOOR_FRONT.x1, C.ceil, 0.02, (C.x1 + DOOR_FRONT.x1) / 2, C.ceil / 2, C.z1); solidXZ(DOOR_FRONT.x1, C.z1, C.x1, C.z1 + 0.2);
-      things.frontDoorSolid = solidXZ(DOOR_FRONT.x0, C.z1, DOOR_FRONT.x1, C.z1 + 0.2);   // (shut after closing: the films open it)
-    }
-    /* the counter, its till and the shelf beside it; the tap behind it */
-    { const K = COUNTER;
-      slab(cafeG, mWood, K.x1 - K.x0, K.top, K.z1 - K.z0, (K.x0 + K.x1) / 2, K.top / 2, (K.z0 + K.z1) / 2); solidXZ(K.x0, K.z0, K.x1, K.z1, K.top);
-      things.till = slab(cafeG, mTop, 0.36, 0.2, 0.3, K.x1 - 0.35, K.top + 0.1, (K.z0 + K.z1) / 2);
-      things.shelf = slab(cafeG, mWood, 0.5, 0.04, 0.22, K.x1 - 0.3, 1.55, CAFE_IN.z0 + 0.12);
-      things.tap = slab(cafeG, mTop, 0.06, 0.25, 0.06, -2.6, K.top + 0.12, CAFE_IN.z0 + 0.25); }
-    /* the bench seat along the +x wall, the one table still down before it, his chair across */
-    { const Bn = BENCH;
-      slab(cafeG, mSeat, Bn.x1 - Bn.x0, Bn.seat, Bn.z1 - Bn.z0, (Bn.x0 + Bn.x1) / 2, Bn.seat / 2, (Bn.z0 + Bn.z1) / 2); solidXZ(Bn.x0, Bn.z0, Bn.x1, Bn.z1, Bn.seat);
-      things.table = new THREE.Group(); things.table.position.set(TABLE.x, 0, TABLE.z); cafeG.add(things.table);
-      slab(things.table, mTop, TABLE.r * 2, 0.04, TABLE.r * 2, 0, TABLE.top, 0); slab(things.table, mWood, 0.08, TABLE.top, 0.08, 0, TABLE.top / 2, 0);
-      things.tableSolid = solidBox(TABLE.r * 2, TABLE.top, TABLE.r * 2, TABLE.x, TABLE.top / 2, TABLE.z);
-      things.chair = slab(cafeG, mWood, 0.42, 0.45, 0.42, TABLE.x - 0.8, 0.225, TABLE.z); solidBox(0.42, 0.45, 0.42, TABLE.x - 0.8, 0.225, TABLE.z);
-      /* the other tables, their chairs up on them (the plan's 3: chairs up on half the tables) */
-      for (const [x, z] of [[-1.6, 0.6], [0.2, 0.6], [-1.6, -1.2], [0.2, -1.2]]) {
-        slab(cafeG, mTop, 0.7, 0.04, 0.7, x, 0.74, z); slab(cafeG, mWood, 0.08, 0.74, 0.08, x, 0.37, z); solidBox(0.7, 0.74, 0.7, x, 0.37, z); } }
-    /* the wall clock over the bench on the back wall (it reads 10:12 to 10:57: TODO-WORLD paints its hands) */
-    things.clock = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), mWhite); things.clock.position.set(2.6, 2.3, CAFE_IN.z0 + 0.02); cafeG.add(things.clock); owned.push(things.clock.geometry);
-    /* the service lights: two warm panels over the counter and the table (painted light: v9.4) */
-    for (const x of [-2.0, 2.3]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), mLamp); q.rotation.x = Math.PI / 2; q.position.set(x, CAFE_IN.ceil - 0.01, x > 0 ? TABLE.z : -2.0); cafeG.add(q); owned.push(q.geometry); }
-    /* the five-foot way, the road, the row opposite (slabs), the back lane (TODO-WORLD) */
-    slab(cafeG, mWay, STREET.x1 - STREET.x0, 0.04, STREET.way - STREET.z0, 0, -0.02, (STREET.z0 + STREET.way) / 2);
-    slab(cafeG, mRoad, STREET.x1 - STREET.x0, 0.04, STREET.road[1] - STREET.road[0] + 0.5, 0, -0.17, (STREET.way + STREET.road[1]) / 2);
-    slab(cafeG, mRow, STREET.x1 - STREET.x0, 9, 2, 0, 4.5, STREET.across + 1);
-    slab(cafeG, mRow, STREET.x1 - STREET.x0, 9, 1, 0, 4.5 + CAFE_IN.ceil, STREET.z0 - 3.5);
-    slab(cafeG, mWay, LANE.x1 - LANE.x0, 0.04, LANE.z1 - LANE.z0, (LANE.x0 + LANE.x1) / 2, -0.02, (LANE.z0 + LANE.z1) / 2);
-    things.bin = slab(cafeG, mTop, 0.6, 1.0, 0.6, 4.6, 0.5, -5.6);
-    things.busStop = slab(cafeG, mWay, 3.0, 0.08, 1.4, BUS.x, 2.4, BUS.z);
-    /* THAILAND: a small teak room, the lamp beside him, the altar soft behind (white and gold, no figure), the window */
-    { const T = THAIRM, w = T.x1 - T.x0, d = T.z1 - T.z0;
-      slab(thaiG, mTeak, w, 0.04, d, HX, -0.02, 0); slab(thaiG, mTeak, w, 0.04, d, HX, T.ceil + 0.02, 0);
-      slab(thaiG, mTeak, 0.1, T.ceil, d, T.x0 - 0.05, T.ceil / 2, 0); slab(thaiG, mTeak, 0.1, T.ceil, d, T.x1 + 0.05, T.ceil / 2, 0);
-      slab(thaiG, mTeak, w, T.ceil, 0.1, HX, T.ceil / 2, T.z0 - 0.05); slab(thaiG, mTeak, w, T.ceil, 0.1, HX, T.ceil / 2, T.z1 + 0.05);
-      slab(thaiG, mWhite, 1.0, 0.9, 0.35, HX + 0.2, 0.45, T.z0 + 0.25); slab(thaiG, mGold, 0.9, 0.03, 0.3, HX + 0.2, 0.92, T.z0 + 0.25);
-      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), mLamp); lamp.position.set(HX - 0.7, 0.75, -0.6); thaiG.add(lamp); owned.push(lamp.geometry); }
 
-    /* ---------------------------------------------- the looks (the chapter's presets: a_head.js), set by name */
+    /* ================================================================ THE CAFÉ (the plan's 3 A): a small modern café in an
+       old shophouse unit, after closing. Its floor polished concrete; its -x party wall the old brick laid bare; its +x wall
+       lime-washed, a deep green to the dado behind the bench; the partition at the back white tiles behind the back bar;
+       the ceiling the upper floor's boards and joists, painted */
+    {
+      const C = CAFE_IN, H = C.ceil;
+      floor(mConcrete, C.x0, C.z0, C.x1, C.z1, 0);
+      ceilQ(mCeil, C.x0, STORE.z1, C.x1, C.z1, H);
+      for (let z = C.z1 - 0.55; z > STORE.z1 + 0.2; z -= 0.9) boxW(mJoist, 0, H - 0.11, z, C.x1 - C.x0, 0.22, 0.08, 1 | 2 | 32);
+      /* the party walls (0.2 thick), their insides */
+      vquadX(mBrick, C.x0, STORE.z0, C.z1, 0, H, 1); solidXZ(C.x0 - 0.2, STORE.z0, C.x0, C.z1);
+      vquadX(mDado, C.x1, C.z0, C.z1, 0, 1.12, -1); vquadX(mLime, C.x1, C.z0, C.z1, 1.12, H, -1); solidXZ(C.x1, STORE.z0, C.x1 + 0.2, C.z1);
+      boxW(mJoistDark, C.x1 - 0.012, 1.13, (C.z0 + C.z1) / 2, 0.024, 0.04, C.z1 - C.z0 - 0.02, 8 | 16 | 32);   // the dado's rail
+      /* THE PARTITION (z -6.62..-6.5): the store's door in it at x 1.1..1.95, white tiles to 1.6 behind the back bar */
+      wallRun(mLime, 'x', (STORE.z1 + C.z0) / 2, 0.12, C.x0, C.x1, 0, H, [{ a0: DOOR_STORE.x0, a1: DOOR_STORE.x1, y0: 0, y1: DOOR_STORE.h }], { sides: 3 });
+      vquadZ(mSubway, C.z0 + 0.003, C.x0, BACKBAR.x1 + 0.1, BACKBAR.top, 1.62, 1);
+      things.storeSolid = solidXZ(DOOR_STORE.x0, STORE.z1, DOOR_STORE.x1, C.z0);
+      /* the door frame's architrave on the café side */
+      for (const xx of [DOOR_STORE.x0 - 0.035, DOOR_STORE.x1 + 0.035]) boxW(mJoist, xx, DOOR_STORE.h / 2, C.z0 + 0.012, 0.07, DOOR_STORE.h, 0.024, 63);
+      boxW(mJoist, (DOOR_STORE.x0 + DOOR_STORE.x1) / 2, DOOR_STORE.h + 0.035, C.z0 + 0.012, DOOR_STORE.x1 - DOOR_STORE.x0 + 0.14, 0.07, 0.024, 63);
+      /* the skirting along the lime wall */
+      boxW(mSteel, C.x1 - 0.008, 0.05, (C.z0 + C.z1) / 2, 0.016, 0.1, C.z1 - C.z0, 8 | 16);
+      flush(cafeG);
+    }
+    /* ---------------------------------------------- THE GLASS FRONT (z 3.0): black steel frames, a black kick panel, the
+       door at x 1.15..2.05 (a push bar, a pull handle, the CLOSED sign hung on its glass inside), the transom over the door
+       head, the steel fascia to the ceiling; on its outside the café's board over the five-foot way */
+    const FZ = CAFE_IN.z1;
+    {
+      const X0 = CAFE_IN.x0, X1 = CAFE_IN.x1, Hd = DOOR_FRONT.h, Hg = 3.0;
+      for (const [a, b] of [[X0, DOOR_FRONT.x0], [DOOR_FRONT.x1, X1]]) {
+        vquadZ(mGlassFront, FZ + 0.02, a, b, 0.18, Hd, 1);                          // the fixed panes, sill to door head
+        boxW(mSteel, (a + b) / 2, 0.09, FZ + 0.02, b - a, 0.18, 0.05, 63);          // the kick panel
+      }
+      vquadZ(mGlassFront, FZ + 0.02, X0, X1, Hd + 0.05, Hg, 1);                     // the transom's glass
+      boxW(mSteel, 0, Hd + 0.025, FZ + 0.02, X1 - X0, 0.05, 0.08, 63);              // the transom bar
+      boxW(mSteel, 0, Hg + 0.02, FZ + 0.02, X1 - X0, 0.04, 0.08, 63);
+      boxW(mSteel, 0, (Hg + CAFE_IN.ceil) / 2 + 0.02, FZ + 0.02, X1 - X0, CAFE_IN.ceil - Hg - 0.04, 0.06, 1 | 2);   // the fascia
+      for (const xx of [X0 + 0.03, -0.65, DOOR_FRONT.x0 - 0.025, DOOR_FRONT.x1 + 0.025, X1 - 0.03]) boxW(mSteel, xx, Hg / 2, FZ + 0.02, 0.05, Hg, 0.08, 63);
+      boxW(mSteel, (X0 - 0.65) / 2, 1.05, FZ + 0.02, -0.65 - X0, 0.035, 0.05, 63);   // a mid rail in the wide pane
+      vquadZ(mSteel, FZ + 0.06, X0 - 0.2, X1 + 0.2, GY_WAY - 0.005, 0.0, 1);   // the threshold's edge, down to the five-foot way
+      solidXZ(X0, FZ, DOOR_FRONT.x0, FZ + 0.1, 2.4); solidXZ(DOOR_FRONT.x1, FZ, X1, FZ + 0.1, 2.4);
+      flush(cafeG);
+    }
+    /* THE FRONT DOOR'S LEAF on its own pivot (hinge at x 2.05, it opens outward onto the five-foot way: `frontDoor(k)`):
+       black steel stiles and rails round one tall pane, a long steel pull outside, a push bar inside */
+    {
+      const w = DOOR_FRONT.x1 - DOOR_FRONT.x0 - 0.01, h = DOOR_FRONT.h - 0.01;
+      const piv = new THREE.Group(); piv.position.set(DOOR_FRONT.x1 - 0.005, 0, FZ + 0.02); cafeG.add(piv); things.frontDoorPivot = piv;
+      const g = new THREE.Group(); piv.add(g);
+      rbox(mSteel, -w / 2, h - 0.04, 0, w, 0.08, 0.045, 0.006); rbox(mSteel, -w / 2, 0.11, 0, w, 0.22, 0.045, 0.006);
+      rbox(mSteel, -0.035, h / 2, 0, 0.07, h, 0.045, 0.006); rbox(mSteel, -w + 0.035, h / 2, 0, 0.07, h, 0.045, 0.006);
+      vquadZ(mGlassFront, 0, -w + 0.07, -0.07, 0.22, h - 0.08, 1);
+      bar(mSteelBr, [-w + 0.1, 0.7, 0.06], [-w + 0.1, 1.5, 0.06], 0.014, 10);             // the pull outside (by the latch edge)
+      bar(mSteelBr, [-w + 0.1, 0.7, 0.035], [-w + 0.1, 0.7, 0.06], 0.01, 8); bar(mSteelBr, [-w + 0.1, 1.5, 0.035], [-w + 0.1, 1.5, 0.06], 0.01, 8);
+      bar(mSteelBr, [-w + 0.1, 1.05, -0.06], [-0.12, 1.05, -0.06], 0.014, 10);            // the push bar inside
+      flush(g);
+      things.frontDoorSolid = solidXZ(DOOR_FRONT.x0, FZ, DOOR_FRONT.x1, FZ + 0.1, 2.4);
+    }
+
+    /* ================================================================ THE COUNTER'S SIDE (the back half): the counter
+       (w52counter), the till on it at its -x end (w52till), the espresso machine (Meshy's, later), the cake case (made
+       here: a glass case on a steel plinth, empty for the night), the owner's shelf on the wall beside the till (w52shelf);
+       behind it the back bar along the partition (made here: white cabinets, a brushed steel top, the sink sunk in it and a
+       gooseneck tap), the cups' shelf over it, the menu board (w52menu), the fridge (made here); the pendants over the
+       counter; the coat hook by the store's door (w52hook) and the jacket on it */
+    /* a model at a place, its collision a stand-in box from the floor (w along its own x, d along its own z) that stays
+       whether the model has landed or not */
+    function place(name, key, x, y, z, ry, o = {}) {
+      const g = stand(key, x, y, z, ry, Object.assign({ parent: o.parent || sideOf(x) }, o));
+      g.name = name; things[name] = g;
+      if (o.solid) { const [w, d, h] = o.solid; things[name + 'Solid'] = solidBox(w, h || 1.2, d, x, (h || 1.2) / 2, z, ry); }
+      return g;
+    }
+    place('counter', WK.counter, COUNTER.cx, 0, COUNTER.cz, 0, { solid: [COUNTER.x1 - COUNTER.x0, COUNTER.z1 - COUNTER.z0, COUNTER.top] });
+    /* (the till faces the staff: its screen to -z) */
+    place('till', WK.till, TILL.x, TILL.y, TILL.z, Math.PI, { done: (m) => m.traverse(q => { if (!q.isMesh) return;
+      for (const mt of [].concat(q.material)) if (mt && /screen/i.test(mt.name || '')) { mt.emissive = new THREE.Color(0x6a90c8); mt.emissiveIntensity = 0.9; things.tillScreen = mt; } }) });
+    place('espresso', WK.espresso, -1.2, COUNTER.top, -4.62, Math.PI);
+    place('shelf', WK.shelf, SHELF.x, SHELF.y, SHELF.z, Math.PI / 2);
+    place('menu', WK.menu, -0.55, 1.72, CAFE_IN.z0 + 0.017, 0);
+    place('hook', WK.hook, 2.25, 1.6, CAFE_IN.z0 + 0.042, 0);
+    place('jacket', WK.jacket, 2.25, 0.98, CAFE_IN.z0 + 0.145, 0);   // (hung on the hook's tip: its top at 1.68)
+    {
+      /* THE CAKE CASE (empty, its light off for the night): a steel plinth, glass on four sides and its top, two glass shelves */
+      const x = -0.45, z = COUNTER.cz, y0 = COUNTER.top, w = 0.62, d = 0.46, h = 0.42;
+      rbox(mSteelBr, x, y0 + 0.03, z, w, 0.06, d, 0.006);
+      for (const [a, b, c2, dd] of [[x - w / 2 + 0.005, z, 0.01, d], [x + w / 2 - 0.005, z, 0.01, d]]) rbox(mSteel, a, y0 + 0.06 + h / 2, b, c2, h, dd, 0.003);
+      vquadZ(mGlassCase, z + d / 2 - 0.005, x - w / 2 + 0.01, x + w / 2 - 0.01, y0 + 0.06, y0 + 0.06 + h, 1);
+      vquadZ(mGlassCase, z - d / 2 + 0.005, x - w / 2 + 0.01, x + w / 2 - 0.01, y0 + 0.06, y0 + 0.06 + h, -1);
+      quad(mGlassCase, [x - w / 2, y0 + 0.06 + h, z + d / 2], [x + w / 2, y0 + 0.06 + h, z + d / 2], [x + w / 2, y0 + 0.06 + h, z - d / 2], [x - w / 2, y0 + 0.06 + h, z - d / 2]);
+      quad(mGlassCase, [x - w / 2 + 0.01, y0 + 0.26, z + d / 2 - 0.01], [x + w / 2 - 0.01, y0 + 0.26, z + d / 2 - 0.01], [x + w / 2 - 0.01, y0 + 0.26, z - d / 2 + 0.01], [x - w / 2 + 0.01, y0 + 0.26, z - d / 2 + 0.01]);
+      rbox(mSteel, x, y0 + 0.06 + h + 0.012, z, w, 0.024, d, 0.004);
+      /* THE BACK BAR along the partition: white cabinets on a black plinth, a brushed steel top with its upstand, the sink
+         sunk in it, a gooseneck tap; a timber shelf over it with the cups (w52cup, w52glass) */
+      const B0 = BACKBAR;
+      rbox(mSteel, (B0.x0 + B0.x1) / 2, 0.05, (B0.z0 + B0.z1) / 2 + 0.03, B0.x1 - B0.x0 - 0.02, 0.1, B0.z1 - B0.z0 - 0.08, 0.004);
+      rbox(mWhiteCab, (B0.x0 + B0.x1) / 2, 0.1 + (B0.top - 0.14) / 2, (B0.z0 + B0.z1) / 2, B0.x1 - B0.x0 - 0.01, B0.top - 0.14, B0.z1 - B0.z0 - 0.02, 0.008);
+      for (let xx = B0.x0 + 0.33; xx < B0.x1 - 0.1; xx += 0.6) boxW(mSteelBr, xx, B0.top - 0.12, B0.z1 + 0.003, 0.12, 0.012, 0.012, 63);   // the doors' pulls
+      for (let xx = B0.x0 + 0.6; xx < B0.x1 - 0.1; xx += 0.6) boxW(mSteel, xx, 0.1 + (B0.top - 0.14) / 2, B0.z1 + 0.001, 0.004, B0.top - 0.16, 0.004, 1);
+      const s0 = B0.sink - 0.24, s1 = B0.sink + 0.24, sz0 = B0.z0 + 0.1, sz1 = B0.z1 - 0.1, ty = B0.top - 0.02;
+      boxW(mSteelBr, (B0.x0 + s0) / 2, ty, (B0.z0 + B0.z1) / 2, s0 - B0.x0, 0.04, B0.z1 - B0.z0, 63);
+      boxW(mSteelBr, (s1 + B0.x1) / 2, ty, (B0.z0 + B0.z1) / 2, B0.x1 - s1, 0.04, B0.z1 - B0.z0, 63);
+      boxW(mSteelBr, B0.sink, ty, (B0.z0 + sz0) / 2, s1 - s0, 0.04, sz0 - B0.z0, 63); boxW(mSteelBr, B0.sink, ty, (sz1 + B0.z1) / 2, s1 - s0, 0.04, B0.z1 - sz1, 63);
+      /* the basin: its four sides and its floor, 0.18 deep, a drain */
+      const by = ty - 0.2;
+      vquadX(mSteelBr, s0, sz0, sz1, by, ty, 1); vquadX(mSteelBr, s1, sz0, sz1, by, ty, -1);
+      vquadZ(mSteelBr, sz0, s0, s1, by, ty, 1); vquadZ(mSteelBr, sz1, s0, s1, by, ty, -1); floor(mSteelBr, s0, sz0, s1, sz1, by);
+      lathe(mRubber, [[0.0, 0], [0.03, 0], [0.03, 0.002], [0, 0.002]], B0.sink, by + 0.001, (sz0 + sz1) / 2, 16);
+      boxW(mSteelBr, (B0.x0 + B0.x1) / 2, B0.top + 0.06, B0.z0 + 0.01, B0.x1 - B0.x0, 0.12, 0.02, 1 | 16);   // the upstand
+      /* the tap: a round foot, a gooseneck swung over the basin, its lever */
+      lathe(mSteelBr, [[0, 0], [0.028, 0], [0.028, 0.012], [0.018, 0.02], [0.016, 0.2], [0, 0.2]], TAP.x, B0.top, TAP.z - 0.02, 20);
+      { const pts = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI; pts.push([TAP.x, B0.top + 0.2 + Math.sin(a) * 0.09, TAP.z - 0.02 + (1 - Math.cos(a)) * 0.08]); }
+        for (let i = 0; i < pts.length - 1; i++) bar(mSteelBr, pts[i], pts[i + 1], 0.011, 10);
+        lathe(mSteelBr, [[0, 0], [0.013, 0], [0.013, 0.03], [0, 0.03]], TAP.x, B0.top + 0.17, TAP.z + 0.14, 12);
+        bar(mSteelBr, [TAP.x + 0.02, B0.top + 0.16, TAP.z - 0.02], [TAP.x + 0.1, B0.top + 0.2, TAP.z - 0.02], 0.007, 8); }
+      /* the cups' shelf: a timber board on two hidden pins, the cups on it upside down in a row */
+      rbox(mOakDark, -1.8, 1.82, B0.z0 + 0.13, 1.2, 0.035, 0.24, 0.004);
+      /* THE FRIDGE: an upright stainless chiller, a solid door, a recessed handle, its kick grille, a small blue light */
+      const F = FRIDGE, fx = (F.x0 + F.x1) / 2, fz = (F.z0 + F.z1) / 2;
+      rbox(mSteelBr, fx, F.h / 2 + 0.06, fz, F.x1 - F.x0, F.h - 0.12, F.z1 - F.z0, 0.012);
+      rbox(mSteel, fx, 0.04, fz + 0.03, F.x1 - F.x0 - 0.04, 0.08, F.z1 - F.z0 - 0.06, 0.004);
+      boxW(mSteel, fx, F.h - 0.1, F.z1 + 0.002, F.x1 - F.x0 - 0.06, 0.004, 0.004, 1);
+      rbox(mSteel, F.x0 + 0.06, 1.15, F.z1 + 0.012, 0.03, 0.5, 0.02, 0.008);
+      /* the pendants over the counter (three: on) */
+      flush(cafeG);
+      solidXZ(B0.x0, B0.z0, B0.x1, B0.z1, B0.top); solidXZ(F.x0, F.z0, F.x1, F.z1, F.h);
+    }
+    /* the tap's spout, where the glass is filled (c_play.js SPOT.tap reads its place) */
+    things.tap = new THREE.Object3D(); things.tap.name = 'the tap'; things.tap.position.set(TAP.x, TAP.y, TAP.z); cafeG.add(things.tap);
+    /* the cups on their shelf, upside down (THINGS' w52cup), and the glasses (w52glass); the cake case's glass is above */
+    { const L = []; for (let i = 0; i < 6; i++) L.push({ x: -2.3 + i * 0.12, y: 1.838 + 0.068, z: BACKBAR.z0 + 0.13, ry: 0.3 * i, rx: Math.PI });
+      many(WK.cup, L, cafeG, 0.02);
+      const G = []; for (let i = 0; i < 5; i++) G.push({ x: -1.62 + i * 0.09, y: 1.838, z: BACKBAR.z0 + 0.12, ry: 0 });
+      many(WK.glass, G, cafeG, 0.02); }
+
+    /* ================================================================ THE SEATING (the front half): the bench seat along the
+       +x wall (w52bench), Darren's table before it (w52table) with the two cups of kopi on it and his chair across
+       (w52chair), five more tables, three with their chairs up for the night, the window table's chair down (ending A);
+       the wall clock over the bench's head end (w52clock); plants by the glass (Meshy's, later) */
+    place('bench', WK.bench, (BENCH.x0 + BENCH.x1) / 2, 0, BENCH.cz, -Math.PI / 2, { solid: [BENCH.z1 - BENCH.z0, BENCH.x1 - BENCH.x0, BENCH.seat] });
+    /* DARREN'S TABLE moves (the first order: "Move the table away from him"): its group, its model, its two cups, its
+       collision move together (`WORLD.tableAt(k)`: 0 where it stands, 1 slid clear toward the window) */
+    {
+      const g = new THREE.Group(); g.name = 'Darren\'s table'; g.position.set(TABLE.x, 0, TABLE.z); cafeG.add(g); things.table = g;
+      const m = stand(WK.table, 0, 0, 0, 0, { parent: g }); m.name = 'the table';
+      things.cupDarren = stand(WK.saucer, 0.2, TABLE.top + 0.001, 0.08, 0, { parent: g });
+      stand(WK.kopi, 0, 0.0085, 0, 0.6, { parent: things.cupDarren });
+      things.cupHis = stand(WK.saucer, -0.18, TABLE.top + 0.001, -0.1, 0, { parent: g });
+      stand(WK.kopi, 0, 0.0085, 0, 2.4, { parent: things.cupHis });
+      things.tableSolid = solidBox(TABLE.r * 2, TABLE.top, TABLE.r * 2, TABLE.x, TABLE.top / 2, TABLE.z);
+    }
+    place('hisChair', WK.chair, HIS_CHAIR.x, 0, HIS_CHAIR.z, HIS_CHAIR.ry, { solid: [0.44, 0.46, 0.9] });
+    for (const T of TABLES) {
+      place('table_' + T.name, WK.table, T.x, 0, T.z, 0, { solid: [0.7, 0.7, 0.75] });
+      if (T.up) for (const s of [-1, 1]) {
+        /* a chair upturned on the table: its seat flat on the top, its legs up; its height measured as it lands */
+        const g = place('chairUp_' + T.name + (s > 0 ? 'b' : 'a'), WK.chair, T.x, TABLE.top, T.z + s * 0.2, s > 0 ? 0 : Math.PI, {
+          done: (m) => { m.rotation.x = Math.PI; m.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m); m.position.y -= bb.min.y - TABLE.top; } });
+        g.userData.up = true;
+      }
+    }
+    place('windowChair', WK.chair, WINDOW_SEAT.x, 0, WINDOW_SEAT.z, WINDOW_SEAT.ry, { solid: [0.44, 0.46, 0.9] });
+    place('t6chair', WK.chair, 0.05, 0, -0.8, 0, { solid: [0.44, 0.46, 0.9] });
+    place('wallclock', WK.clock, CLOCK.x - 0.02, CLOCK.y, CLOCK.z, -Math.PI / 2, { done: (m) => clockHands(m) });
+    place('sign', WK.sign, 0, 1.42, -0.03, 0, { parent: things.frontDoorPivot });
+    things.sign.position.set(-(DOOR_FRONT.x1 - DOOR_FRONT.x0) / 2, 1.42, -0.03);   // (in the door's frame: on its glass, inside, CLOSED to the street)
+    place('plantA', WK.plant, -2.22, 0, 2.72, 0.4); place('plantB', WK.plant, 2.3, 0, -2.7, 1.1);
+    /* THE PENDANTS: black enamel domes on cords from small ceiling roses; three over the counter and the one over Darren's
+       table lit (the service lights left on), the four over the other tables off */
+    const PENDANTS = [{ x: -2.0, z: COUNTER.cz, y: 2.05, on: 'counter' }, { x: -1.25, z: COUNTER.cz, y: 2.05, on: 'counter' }, { x: -0.5, z: COUNTER.cz, y: 2.05, on: 'counter' },
+      { x: TABLE.x, z: TABLE.z, y: 2.1, on: 'seat' }, ...TABLES.slice(0, 4).map(T => ({ x: T.x, z: T.z, y: 2.1, on: null }))];
+    for (const P of PENDANTS) {
+      const H = CAFE_IN.ceil;
+      lathe(mShadeBlack, [[0.02, 0.2], [0.04, 0.19], [0.1, 0.13], [0.15, 0.04], [0.16, 0.0]], P.x, P.y, P.z, 28, true);
+      lathe(mShadeIn, [[0.02, 0.198], [0.04, 0.188], [0.1, 0.128], [0.15, 0.038], [0.158, 0.002]], P.x, P.y, P.z, 28);
+      lathe(mBrass, [[0.0, 0.2], [0.022, 0.2], [0.022, 0.24], [0.0, 0.24]], P.x, P.y, P.z, 14);
+      lathe(P.on ? mBulbOn : mBulbOff, [[0.0, 0.07], [0.03, 0.08], [0.035, 0.11], [0.02, 0.15], [0.0, 0.15]], P.x, P.y, P.z, 14);
+      bar(mCord, [P.x, P.y + 0.24, P.z], [P.x, H - 0.03, P.z], 0.004, 6);
+      lathe(mShadeBlack, [[0.0, 0], [0.05, 0], [0.05, 0.03], [0.0, 0.03]], P.x, H - 0.03, P.z, 16);
+    }
+    flush(cafeG);
+
+    /* ================================================================ THE STORE (behind the partition, seen only through its
+       doors in ending C's film): a steel rack of cartons, a mop sink, the back door onto the lane */
+    {
+      const S0 = STORE;
+      floor(mConcrete, S0.x0, S0.z0, S0.x1, S0.z1, 0);
+      vquadX(mLime, S0.x1, S0.z0, S0.z1, 0, S0.ceil, -1);
+      ceilQ(mLime, S0.x0, S0.z0, S0.x1, S0.z1, S0.ceil);
+      for (let i = 0; i < 4; i++) { const y = 0.15 + i * 0.5; boxW(mSteelBr, -1.4, y, -7.65, 1.8, 0.025, 0.5, 63);
+        for (let k = 0; k < 4; k++) if ((i + k) % 3) rbox(mCarton, -2.1 + k * 0.45, y + 0.16, -7.65, 0.38, 0.28, 0.4, 0.008); }
+      for (const xx of [-2.28, -0.52]) for (const zz of [-7.88, -7.42]) bar(mSteelBr, [xx, 0, zz], [xx, 1.9, zz], 0.012, 6);
+      rbox(mSteelBr, 0.3, 0.3, -7.7, 0.55, 0.6, 0.5, 0.01);
+      /* the back wall (0.2 thick) with its door at x 1.1..2.0: the lane's side is the lane's */
+      wallRun(mLime, 'x', S0.z0 - 0.1, 0.2, S0.x0, S0.x1, 0, S0.ceil, [{ a0: DOOR_BACK.x0, a1: DOOR_BACK.x1, y0: 0, y1: DOOR_BACK.h }], { sides: 1, solid: false });
+      flush(cafeG);
+    }
+    /* THE STORE'S DOOR and THE BACK DOOR, each a leaf made here on its own pivot (`storeDoor(k)`, `backDoor(k)`, 1 open):
+       the store's a painted timber door with a round vision window and a steel kick plate; the back door a steel door */
+    function doorLeaf(mat, w, h, porthole) {
+      const g = new THREE.Group();
+      rbox(mat, -w / 2, h / 2, 0, w, h, 0.045, 0.008);
+      if (porthole) { lathe(mSteelBr, [[0.13, -0.026], [0.15, -0.026], [0.15, 0.026], [0.13, 0.026]], 0, 0, 0, 24); }
+      boxW(mSteelBr, -w / 2, 0.12, 0.025, w - 0.04, 0.22, 0.003, 1); boxW(mSteelBr, -w / 2, 0.12, -0.025, w - 0.04, 0.22, 0.003, 2);
+      bar(mSteelBr, [-w + 0.08, 1.02, 0.04], [-w + 0.08, 1.02, -0.04], 0.009, 8);
+      for (const s of [1, -1]) bar(mSteelBr, [-w + 0.08, 1.02, s * 0.04], [-w + 0.16, 1.02, s * 0.05], 0.009, 8);
+      flush(g);
+      return g;
+    }
+    {
+      const ws = DOOR_STORE.x1 - DOOR_STORE.x0 - 0.01;
+      const piv = new THREE.Group(); piv.position.set(DOOR_STORE.x1 - 0.005, 0, (STORE.z1 + CAFE_IN.z0) / 2); cafeG.add(piv); things.storeDoorPivot = piv;
+      piv.add(doorLeaf(mDoorGreen, ws, DOOR_STORE.h - 0.01, false));
+      /* (its round window: a ring of steel and its glass, in the leaf's own frame) */
+      const ring = new THREE.Group(); ring.position.set(-ws / 2, 1.5, 0); ring.rotation.x = Math.PI / 2; piv.add(ring);
+      lathe(mSteelBr, [[0.12, -0.03], [0.145, -0.03], [0.145, 0.03], [0.12, 0.03]], 0, 0, 0, 28); flush(ring);
+      const gl = new THREE.Mesh(new THREE.CircleGeometry(0.12, 28), mGlassCase); gl.position.set(-ws / 2, 1.5, 0); piv.add(gl); owned.push(gl.geometry);
+      const wb = DOOR_BACK.x1 - DOOR_BACK.x0 - 0.01;
+      const pb = new THREE.Group(); pb.position.set(DOOR_BACK.x1 - 0.005, 0, STORE.z0 - 0.1); cafeG.add(pb); things.backDoorPivot = pb;
+      pb.add(doorLeaf(mDoorSteel, wb, DOOR_BACK.h - 0.01, false));
+    }
+
+    /* ================================================================ THE STREET AT NIGHT (the plan's 3 A, 10, 11): the row's
+       front, its five-foot way of red quarry tiles under the upper floors, its piers, the shops either side shut for the
+       night behind roller shutters and folding grilles, their boards; the café's own board; the drain, the kerbs, the two
+       lanes of the road; the far pavement and its lamps; the hawker centre across the road; the row opposite either side
+       of it; the housing blocks behind; the side street at x 23.4..31; the bus stop past it. Generic words only (v9.3) */
+    const UNITS = []; for (let k = -7; k <= 4; k++) UNITS.push({ cx: k * STREET.unit, x0: k * STREET.unit - 2.6, x1: k * STREET.unit + 2.6, cafe: k === 0, k });
+    {
+      const rr = rng(52100), S0 = STREET, FACE = S0.way, XA = S0.x0, XB = S0.x1;
+      /* the five-foot way, its soffit (the upper floor's slab), the step down to the drain, the drain's grating, the kerb */
+      floor(mQuarry, XA, CAFE_IN.z1, XB, FACE, GY_WAY);
+      ceilQ(mSoffit, XA, S0.z0, XB, FACE, S0.soffit);
+      vquadZ(mKerb, FACE, XA, XB, GY_KERB, GY_WAY, 1);
+      floor(mGrate, XA, FACE, XB, S0.drain, GY_KERB);
+      floor(mKerb, XA, S0.drain, XB, S0.kerb, GY_KERB);
+      vquadZ(mKerb, S0.kerb, XA - 30, XB, GY_ROAD, GY_KERB, 1); vquadZ(mKerb, S0.kerb, S0.side[1], XB + 60, GY_ROAD, GY_KERB, 1);
+      floor(mPave, XA - 30, FACE, XA, S0.kerb, GY_KERB);
+      /* THE ROAD (two lanes; a broken centre line; the double yellow lines along both kerbs: no stopping), across the side
+         street too, and its far kerb */
+      floor(mAsphalt, XA - 30, S0.road[0], XB + 60, S0.road[1], GY_ROAD);
+      for (let x = XA - 30; x < XB + 60; x += 6) boxW(mLineW, x + 1.5, GY_ROAD + 0.002, (S0.road[0] + S0.road[1]) / 2, 3.0, 0.004, 0.12, 16);
+      for (const zo of [0.25, 0.4]) { boxW(mLineY, (XA + XB + 30) / 2, GY_ROAD + 0.002, S0.road[0] + zo, XB - XA + 90, 0.004, 0.08, 16); boxW(mLineY, (XA + XB + 30) / 2, GY_ROAD + 0.002, S0.road[1] - zo, XB - XA + 90, 0.004, 0.08, 16); }
+      vquadZ(mKerb, S0.road[1], XA - 30, XB + 60, GY_ROAD, GY_KERB, -1);
+      floor(mPave, XA - 30, S0.road[1], XB + 60, HAWKER.z0, GY_KERB);
+      /* the side street (x 23.4..31): its road from the main road back past the lane, its kerbs */
+      floor(mAsphalt, S0.side[0], -16, S0.side[1], S0.road[0], GY_ROAD);
+      for (const [xx, f] of [[S0.side[0], 1], [S0.side[1], -1]]) vquadX(mKerb, xx, -16, S0.road[0], GY_ROAD, GY_KERB, f);
+      floor(mPave, S0.side[1], 0, S0.side[1] + 40, S0.road[0], GY_KERB);     // (the pavement past the side street: the bus stop's)
+      vquadX(mKerb, S0.side[0], LANE.z0, LANE.z1, GY_ROAD, GY_LANE, 1);              // (the lane's mouth, a step down to the side street)
+      /* THE ROW: a pier at every party wall to the soffit; over the five-foot way the upper floors' faces (z 5.0) with their
+         windows (real: glass, a frame, a curtain or a dark room behind), a concrete ledge over each, a band of breeze blocks
+         under the parapet, the parapet; behind it the roof's clay tiles back to the lane */
+      for (const U of UNITS) {
+        const mat = U.cafe ? mFaces[0] : mFaces[(rr() * mFaces.length) | 0];
+        /* the piers */
+        boxW(mat, U.x0, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32);
+        /* the upper face, its three windows a floor */
+        const wins = [-1.55, 0, 1.55].map(o => ({ a0: U.cx + o - 0.55, a1: U.cx + o + 0.55 }));
+        for (const [y0, y1] of [[S0.soffit, S0.up1], [S0.up1, S0.up2]]) {
+          const wy0 = y0 + 0.95, wy1 = y0 + 2.6;
+          wallRun(mat, 'x', FACE + 0.1, 0.2, U.x0, U.x1, y0, y1, wins.map(w => ({ a0: w.a0, a1: w.a1, y0: wy0, y1: wy1 })), { solid: false, sides: 1 });
+          for (const w of wins) {
+            const lit = rr(), back = lit < 0.22 ? mLitCurt[lit < 0.11 ? 0 : 1] : lit < 0.6 ? mDarkCurt : mDarkRoom;
+            vquadZ(mPaneOut, FACE + 0.06, w.a0, w.a1, wy0, wy1, 1);
+            vquadZ(back, FACE - 0.05, w.a0, w.a1, wy0, wy1, 1);
+            boxW(mMould, (w.a0 + w.a1) / 2, (wy0 + wy1) / 2, FACE + 0.085, 0.03, wy1 - wy0, 0.03, 63);       // the casement's mullion
+            boxW(mMould, (w.a0 + w.a1) / 2, wy1 + 0.09, FACE + 0.38, w.a1 - w.a0 + 0.5, 0.08, 0.56, 63);     // the ledge over it (its shade)
+            boxW(mMould, (w.a0 + w.a1) / 2, wy0 - 0.04, FACE + 0.24, w.a1 - w.a0 + 0.1, 0.06, 0.12, 63);     // the sill
+          }
+          boxW(mMould, U.cx, y1 - 0.06, FACE + 0.23, 5.2, 0.12, 0.06, 1 | 16 | 32);                          // the floor's band
+        }
+        /* the breeze-block band and the parapet, its middle stepped up */
+        vquadZ(mBreeze, FACE + 0.2, U.x0 + 0.3, U.x1 - 0.3, S0.up2, S0.up2 + 0.42, 1);
+        boxW(mat, U.cx, S0.up2 + 0.21, FACE + 0.1, 5.2, 0.42, 0.2, 2 | 16);
+        boxW(mat, U.cx, (S0.up2 + 0.42 + S0.top) / 2, FACE + 0.1, 5.2, S0.top - S0.up2 - 0.42, 0.2, 63 & ~32);
+        boxW(mat, U.cx, S0.top + 0.25, FACE + 0.1, 1.8, 0.5, 0.2, 63 & ~32);
+        boxW(mMould, U.cx, S0.top + 0.03, FACE + 0.12, 5.2, 0.06, 0.26, 63);
+        boxW(mat, U.x0, (S0.soffit + S0.top) / 2, FACE + 0.12, 0.3, S0.top - S0.soffit, 0.24, 63 & ~32);   // the pilaster at the party wall
+        /* THE SHOP FRONT under it (the café's is its glass, above): a roller shutter down, or a folding grille drawn across a
+           dark shop's glass; the board over it */
+        if (!U.cafe) {
+          const kind = rr(), a = U.x0 + 0.24, b = U.x1 - 0.24;
+          if (kind < 0.62) vquadZ(mShutters[(rr() * mShutters.length) | 0], S0.z0, a, b, GY_WAY, 2.85, 1);
+          else { vquadZ(mDarkShop, S0.z0 - 0.08, a, b, GY_WAY, 2.85, 1); vquadZ(mPaneOut, S0.z0 - 0.04, a, b, 0.1, 2.85, 1); vquadZ(mGrille, S0.z0 + 0.02, a, b, GY_WAY, 2.6, 1); boxW(mSteel, (a + b) / 2, 2.62, S0.z0 + 0.02, b - a, 0.05, 0.06, 63); }
+          boxW(mat, (a + b) / 2, 2.97, S0.z0 + 0.06, b - a, 0.24, 0.12, 1 | 16 | 32);                          // the shutter's box
+          vquadZ(mat, S0.z0, a, b, 3.09, S0.soffit, 1);
+          if (rr() < 0.85) { const sm = mSigns[(U.k + 7) % mSigns.length]; boxW(mMould, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); vquadZ(sm, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.62, 4.28, 1, true); }
+        } else {
+          /* the café's own board on the soffit's edge over the five-foot way, facing the street */
+          boxW(mSteel, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); vquadZ(mCafeSign, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.62, 4.28, 1, true);
+        }
+      }
+      /* the party walls' faces along the five-foot way between piers and shop fronts (inside a pier's depth), and each shop
+         front's side reveal */
+      for (const xx of UNITS.map(U => U.x0).concat([XB])) {
+        boxW(mFaces[1], xx, (GY_WAY + S0.soffit) / 2, S0.z0 + 0.05, 0.48, S0.soffit - GY_WAY, 0.1, 63 & ~32);
+        if (xx === XB) boxW(mFaces[1], xx, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32); }
+      /* the roof: clay tiles from behind the parapet up to the ridge and down to the lane */
+      const ridge = S0.top + 2.4;
+      quad(mRoofTile, [XA, S0.top - 0.2, FACE - 0.2], [XB, S0.top - 0.2, FACE - 0.2], [XB, ridge, -1.6], [XA, ridge, -1.6]);
+      quad(mRoofTile, [XA, ridge, -1.6], [XB, ridge, -1.6], [XB, S0.top - 0.6, LANE.z1 + 0.2], [XA, S0.top - 0.6, LANE.z1 + 0.2]);
+      /* the row's two ends: its gable at the side street (x 23.4, its windows real), and a taller block closing it at -x */
+      wallRun(mFaces[2], 'z', XB + 0.1, 0.2, LANE.z1, FACE, GY_WAY, S0.top, [{ a0: -4, a1: -2.8, y0: 4.4, y1: 6.0 }, { a0: -4, a1: -2.8, y0: 7.9, y1: 9.5 }, { a0: 0.4, a1: 1.6, y0: 4.4, y1: 6.0 }], { solid: false, sides: 1 });
+      for (const [a0, y0] of [[-4, 4.4], [-4, 7.9], [0.4, 4.4]]) { vquadX(mDarkRoom, XB + 0.02, a0, a0 + 1.2, y0, y0 + 1.6, 1); vquadX(mPaneOut, XB + 0.18, a0, a0 + 1.2, y0, y0 + 1.6, 1); }
+      tri(mFaces[2], [XB + 0.2, S0.top - 0.2, FACE - 0.2], [XB + 0.2, S0.top - 0.6, LANE.z1 + 0.2], [XB + 0.2, ridge, -1.6]);
+      boxW(mFaces[3], XA - 15, 9, -3.5, 30, 18, 17, 63 & ~32);
+      for (let i = 0; i < 14; i++) for (let j = 0; j < 4; j++) vquadZ(rr() < 0.2 ? mLitCurt[1] : mDarkRoom, 5.012, XA - 29 + i * 2.05, XA - 28 + i * 2.05, 2 + j * 4, 3.6 + j * 4, 1);
+      flush(streetG);
+    }
+    /* ---------------------------------------------- THE HAWKER CENTRE ACROSS THE ROAD (shut for the night: its fluorescent
+       tubes off, the look 'hawker' switching them on toward dawn for ending A): a big open-sided shed on round concrete
+       columns, a two-tier roof of profiled metal with a raised clerestory, a low wall and planters round it; along its back
+       the stalls, their roller shutters down and their blank boards; inside, fixed round tables with their stools */
+    {
+      const Hc = HAWKER, rr = rng(52200), y = Hc.y;
+      floor(mHawkerFloor, Hc.x0, Hc.z0, Hc.x1, Hc.z1, y);
+      vquadZ(mKerb, Hc.z0, Hc.x0, Hc.x1, GY_KERB, y, -1); vquadZ(mKerb, Hc.z1, Hc.x0, Hc.x1, GY_KERB, y, 1);
+      vquadX(mKerb, Hc.x0, Hc.z0, Hc.z1, GY_KERB, y, -1); vquadX(mKerb, Hc.x1, Hc.z0, Hc.z1, GY_KERB, y, 1);
+      floor(mPave, Hc.x0 - 40, Hc.z0, Hc.x0, Hc.z1 + 4, GY_KERB); floor(mPave, Hc.x1, Hc.z0, Hc.x1 + 40, Hc.z1 + 4, GY_KERB);
+      floor(mGrass, Hc.x0 - 40, Hc.z1 + 4, Hc.x1 + 40, 48, GY_KERB);
+      /* the columns, a grid 6 m by 5.5 */
+      const XS = [], ZS = [Hc.z0 + 0.6, Hc.z0 + 6.2, Hc.z0 + 11.4, Hc.z1 - 0.6];
+      for (let x = Hc.x0 + 0.6; x <= Hc.x1 - 0.5; x += 6.8) XS.push(x);
+      for (const x of XS) for (const z of ZS) { lathe(mColumn, [[0.26, 0], [0.26, 0.25], [0.22, 0.3], [0.22, Hc.eave - 0.4], [0.3, Hc.eave - 0.15], [0.3, Hc.eave]], x, y, z, 16); }
+      /* the roof: the lower tier's two slopes from the eaves up to the clerestory, the clerestory's open sides, its own roof;
+         seen from below as profiled sheet on its purlins */
+      const zc = (Hc.z0 + Hc.z1) / 2, ex = 1.6, cl = 3.4, X0 = Hc.x0 - ex, X1 = Hc.x1 + ex;
+      for (const [za, zb] of [[Hc.z0 - ex, zc - cl], [Hc.z1 + ex, zc + cl]]) {
+        const ya = Hc.eave, yb = Hc.ridge - 1.4;
+        orientQ(mRoofUnder, [X0, ya, za], [X1, ya, za], [X1, yb, zb], [X0, yb, zb], false);
+        orientQ(mRoofTop, [X0, ya + 0.12, za], [X1, ya + 0.12, za], [X1, yb + 0.12, zb], [X0, yb + 0.12, zb], true);
+        boxW(mMould, (X0 + X1) / 2, ya - 0.2, za, X1 - X0, 0.4, 0.08, 63);                                         // the fascia
+      }
+      for (const zz of [zc - cl, zc + cl]) { for (let x = X0; x < X1; x += 2.2) boxW(mColumn, x, Hc.ridge - 0.7, zz, 0.12, 1.4, 0.12, 63); }
+      for (const zz of [zc - cl - 0.6, zc + cl + 0.6]) {
+        orientQ(mRoofTop, [X0, Hc.ridge, zz], [X1, Hc.ridge, zz], [X1, Hc.ridge + 0.9, zc], [X0, Hc.ridge + 0.9, zc], true);
+        orientQ(mRoofUnder, [X0, Hc.ridge - 0.02, zz], [X1, Hc.ridge - 0.02, zz], [X1, Hc.ridge + 0.88, zc], [X0, Hc.ridge + 0.88, zc], false); }
+      /* the stalls along the back: a tiled back wall, each stall's front a shutter down and a blank board over it */
+      const sz = Hc.z1 - 3.2;
+      wallRun(mStallWall, 'x', Hc.z1 - 0.1, 0.2, Hc.x0 + 0.4, Hc.x1 - 0.4, y, 3.4, [], { solid: false, sides: 2 });
+      for (let x = Hc.x0 + 1.2; x < Hc.x1 - 2.6; x += 3.0) {
+        vquadZ(mShutters[(rr() * 3) | 0], sz, x, x + 2.8, y, y + 2.4, -1);
+        boxW(mStallWall, x + 2.9, y + 1.7, sz + (Hc.z1 - sz) / 2, 0.2, 3.4, Hc.z1 - sz, 63 & ~32);
+        boxW(mMould, x + 1.4, y + 2.75, sz - 0.05, 2.8, 0.6, 0.1, 63 & ~2);
+        vquadZ(mDarkShop, sz - 0.102, x + 0.1, x + 2.7, y + 2.51, y + 2.99, -1);
+      }
+      ceilQ(mRoofUnder, Hc.x0 + 0.4, sz, Hc.x1 - 0.4, Hc.z1 - 0.2, y + 3.4);
+      /* the low wall round its front with planters on it */
+      for (const [a, b] of [[Hc.x0, -2], [2, Hc.x1]]) boxW(mColumn, (a + b) / 2, y + 0.3, Hc.z0 + 0.15, b - a, 0.6, 0.3, 63 & ~32);
+      /* the tubes under the roof (each a lit or unlit batten: the look 'hawker') */
+      const tubesOn = [], tubesOff = [];
+      for (let x = Hc.x0 + 3.2; x < Hc.x1 - 2; x += 6.8) for (const z of [Hc.z0 + 3.4, Hc.z0 + 8.8, Hc.z0 + 13.8]) {
+        boxW(mJoist, x, Hc.eave + 0.4, z, 1.24, 0.05, 0.12, 63);
+        tubesOn.push([x, Hc.eave + 0.36, z]); }
+      flush(hawkerG);
+      /* the tubes themselves, lit and unlit in two meshes the look shows one of */
+      const tube = (mat) => { const g = new THREE.Group(); for (const [x, yy, z] of tubesOn) { _rm.makeRotationZ(Math.PI / 2); _rm.setPosition(x, yy, z); geo(mat, new THREE.CylinderGeometry(0.016, 0.016, 1.2, 8, 1, true), _rm); } flush(g); hawkerG.add(g); return g; };
+      looked.push({ q: tube(mTubeOn), look: 'hawker', on: true }); looked.push({ q: tube(mTubeOff), look: 'hawker', on: false });
+      things.hawkerTubes = tubesOn;
+      /* THE TABLES: fixed round tops on pedestals, four stools each on their own posts (made here: turned) */
+      const tset = new THREE.Group(); hawkerG.add(tset);
+      lathe(mTableTop, [[0, 0.74], [0.42, 0.74], [0.44, 0.73], [0.44, 0.71], [0.42, 0.7], [0, 0.7]], 0, 0, 0, 28);
+      lathe(mPedestal, [[0.05, 0], [0.05, 0.7], [0.0, 0.7]], 0, 0, 0, 10);
+      lathe(mPedestal, [[0.0, 0.0], [0.14, 0.0], [0.14, 0.02], [0.0, 0.02]], 0, 0, 0, 16);
+      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4, sx = Math.cos(a) * 0.62, sz2 = Math.sin(a) * 0.62;
+        lathe(mStoolTop, [[0, 0.46], [0.15, 0.46], [0.16, 0.45], [0.16, 0.43], [0.15, 0.42], [0, 0.42]], sx, 0, sz2, 20);
+        lathe(mPedestal, [[0.03, 0], [0.03, 0.42], [0, 0.42]], sx, 0, sz2, 8); }
+      flush(tset); tset.visible = false;
+      const insts = []; for (let x = Hc.x0 + 2.8; x < Hc.x1 - 2; x += 3.4) for (let z = Hc.z0 + 2.2; z < sz - 1.4; z += 2.6) insts.push([x + (rr() - 0.5) * 0.2, z + (rr() - 0.5) * 0.2, rr() * 1.6]);
+      for (const mesh of tset.children) { const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, insts.length);
+        insts.forEach(([x, z, r], i) => { _rq.setFromAxisAngle(_ry, r); _rm.compose(_rv.set(x, y, z), _rq, _rs); im.setMatrixAt(i, _rm); });
+        im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); hawkerG.add(im); owned.push(im); }
+    }
+    /* ---------------------------------------------- THE ROW OPPOSITE either side of the hawker centre (x -60..-24, 24..60:
+       three-storey blocks with real depth, their shops shut, their windows real), the housing blocks behind the hawker
+       centre and past the bus stop (twelve storeys: their corridors' rails, their windows a few lit), the bus stop's side
+       of the road past the side street (its pavement, its grass, its trees) */
+    {
+      const rr = rng(52300), Z = HAWKER.z0;
+      for (const [xa, xb] of [[-62, -25], [25, 62]]) {
+        for (let x = xa; x < xb - 0.5; x += 5.5) { const mat = mFaces[(rr() * mFaces.length) | 0], w = Math.min(5.5, xb - x);
+          boxW(mat, x + w / 2, 5.4, Z + 7, w, 11.4, 14, 1 | 2 | 4 | 8 | 16);
+          vquadZ(mShutters[(rr() * mShutters.length) | 0], Z - 0.012, x + 0.3, x + w - 0.3, GY_KERB, 2.8, -1);
+          boxW(mMould, x + w / 2, 3.4, Z - 0.3, w, 0.12, 0.6, 63);
+          for (const yy of [4.4, 7.9]) for (const o of [0.25, 0.62]) { const wa = x + w * o - 0.55;
+            vquadZ(rr() < 0.18 ? mLitCurt[0] : mDarkRoom, Z - 0.014, wa, wa + 1.1, yy, yy + 1.6, -1);
+            vquadZ(mPaneOut, Z - 0.06, wa, wa + 1.1, yy, yy + 1.6, -1);
+            boxW(mMould, wa + 0.55, yy + 1.72, Z - 0.25, 1.5, 0.07, 0.5, 63); } } }
+      /* the housing blocks: a slab of twelve storeys, its corridors' parapets in bands, the flats' windows behind */
+      /* (a block's corridor side: each storey a corridor behind its parapet, the flats' windows over the parapet in their
+         frames, a few lit: each window a framed picture of its curtain, set back behind the parapet's line) */
+      const slab = (x0, x1, z0, z1, face, f, n) => {
+        const H = n * 2.9 + 1.6;
+        boxW(mHdb, (x0 + x1) / 2, H / 2 - 0.3, (z0 + z1) / 2, x1 - x0, H, z1 - z0, 63 & ~32);
+        for (let k = 1; k <= n; k++) { const yy = k * 2.9 - 0.6;
+          boxW(mHdbBand, (x0 + x1) / 2, yy + 0.5, face + f * 1.4, x1 - x0, 1.0, 0.14, 63);
+          vquadZ(mDarkRoom, face + f * 0.02, x0 + 0.3, x1 - 0.3, yy + 1.0, yy + 2.6, f);
+          for (let x = x0 + 1.0; x < x1 - 1.6; x += 2.6) { const q = rr(); vquadZ(q < 0.22 ? mLitWin[q < 0.13 ? 0 : 1] : mDarkWin, face + f * 0.04, x, x + 1.2, yy + 1.15, yy + 2.15, f, true); } }
+      };
+      slab(-40, 40, 66, 78, 66, -1, 10);
+      slab(38, 70, -46, -34, -34, 1, 10);
+      /* past the side street: the grass behind the pavement */
+      floor(mGrass, STREET.side[1], -28, STREET.side[1] + 40, 0, GY_KERB + 0.01);
+      vquadZ(mKerb, 0, STREET.side[1], STREET.side[1] + 40, GY_KERB, GY_KERB + 0.12, 1);
+      flush(streetG);
+      /* trees: two angsanas on the grass by the bus stop, three along the far pavement (the game's own: WORLD_REUSE) */
+      many('w4angsana', [{ x: 33.5, y: GY_KERB, z: -4.5, ry: 1.1, s: 0.9 }, { x: 45.5, y: GY_KERB, z: -6.0, ry: 2.6, s: 1.0 },
+        { x: -32, y: GY_KERB, z: 14.0, ry: 0.4, s: 0.85 }, { x: 31, y: GY_KERB, z: 14.0, ry: 2.0, s: 0.95 }, { x: 56, y: GY_KERB, z: 14.0, ry: 4.0, s: 0.9 }], streetG, 0.03,
+        (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) mt.color.multiplyScalar(0.42); });
+    }
+    /* ---------------------------------------------- THE STREET LAMPS (made here: a tall grey pole, its curved arm, an LED
+       head over the road), on the far pavement and by the bus stop; the junction's older lamp, sodium */
+    const LAMPS = [{ x: -30, z: 13.0, f: -1, kind: 'led' }, { x: -4, z: 13.0, f: -1, kind: 'led' }, { x: 22, z: 13.0, f: -1, kind: 'led' }, { x: 48, z: 13.0, f: -1, kind: 'led' },
+      { x: 30.6, z: 5.2, f: 1, kind: 'sodium' }, { x: 41.5, z: 5.25, f: 1, kind: 'led' }];
+    {
+      for (const L of LAMPS) {
+        const y0 = GY_KERB, H = 9.0;
+        lathe(mPipe, [[0.14, 0], [0.14, 0.5], [0.1, 0.6], [0.075, H - 0.3], [0.06, H]], L.x, y0, L.z, 10);
+        const pts = []; for (let i = 0; i <= 6; i++) { const a = i / 6; pts.push([L.x, y0 + H - 0.2 + Math.sin(a * Math.PI / 2) * 0.5, L.z + L.f * a * 1.9]); }
+        for (let i = 0; i < pts.length - 1; i++) bar(mPipe, pts[i], pts[i + 1], 0.045, 8);
+        const hx = L.x, hz = L.z + L.f * 2.1, hy = y0 + H + 0.25;
+        rbox(L.kind === 'led' ? mPipe : mMeter, hx, hy, hz, 0.34, 0.1, 0.62, 0.03);
+        boxW(L.kind === 'led' ? mTubeOn : mBulbOn, hx, hy - 0.052, hz, 0.24, 0.003, 0.46, 32);
+        L.head = [hx, hy - 0.06, hz];
+      }
+      flush(streetG);
+    }
+    /* ---------------------------------------------- THE BUS STOP (ending D): THINGS' shelter (w52busstop, its route panel
+       blank: no operator's name, v9.3), open to the road; the stop's pole of the same grey */
+    place('busstop', WK.busstop, BUS.x, BUS.y, BUS.z, 0, { parent: streetG, solid: [4.2, 1.7, 2.8] });
+
+    /* ================================================================ THE BACK LANE (ending C): narrow and concrete, a drain
+       along it, the backs of both rows: grimy plaster, back doors of painted steel, barred windows, downpipes and the
+       soil stacks, the air-conditioners' outdoor units on their brackets, meter boxes; the café's back door with ONE lamp
+       over it, and the bin under it (w52bin) */
+    {
+      const L0 = LANE, rr = rng(52400), y = L0.y;
+      floor(mLaneFloor, L0.x0, L0.z0, STREET.side[0], L0.z1, y);
+      floor(mGrate, L0.x0, L0.z0 + 0.3, STREET.side[0], L0.z0 + 0.65, y + 0.004);
+      for (const [face, f, mat0] of [[L0.z1, -1, mRearWall], [L0.z0, 1, mRearWall]]) {
+        for (const U of UNITS) {
+          const mine = U.cafe && f < 0;
+          const opens = [];
+          const dx = mine ? (DOOR_BACK.x0 + DOOR_BACK.x1) / 2 : U.cx + (rr() - 0.5) * 2.4;
+          opens.push({ a0: dx - 0.45, a1: dx + 0.45, y0: 0, y1: DOOR_BACK.h + y });
+          const wx = dx < U.cx ? U.cx + 1.2 : U.cx - 1.6;
+          if (!mine) opens.push({ a0: wx, a1: wx + 0.8, y0: 1.3, y1: 2.1 });
+          for (const yy of [4.4, 7.8]) opens.push({ a0: U.cx - 1.6, a1: U.cx - 0.6, y0: yy, y1: yy + 1.4 }, { a0: U.cx + 0.6, a1: U.cx + 1.6, y0: yy, y1: yy + 1.4 });
+          /* (the café's own: a skin 2 cm thick on its store's back wall, which stands behind it to z -8.0 with its own reveals) */
+          const dd = mine ? 0.02 : 0.2;
+          wallRun(mat0, 'x', face + (mine ? f * 0.01 : -f * 0.1), dd, U.x0, U.x1, y, STREET.top, opens, { solid: false, sides: f > 0 ? 1 : 2 });
+          /* the door (painted steel, set in its opening) and the barred window, a dark room behind each */
+          if (!mine) { vquadZ(mDoorSteel, face - f * 0.08, dx - 0.45, dx + 0.45, y, y + DOOR_BACK.h, f); }
+          if (!mine) vquadZ(mDarkRoom, face - f * 0.12, wx, wx + 0.8, 1.3, 2.1, f);
+          if (!mine) for (let b = 0; b < 6; b++) bar(mPipeBlack, [wx + 0.07 + b * 0.13, 1.3, face + f * 0.04], [wx + 0.07 + b * 0.13, 2.1, face + f * 0.04], 0.008, 5);
+          for (const yy of [4.4, 7.8]) for (const xo of [-1.6, 0.6]) { const lit = rr() < 0.15; vquadZ(lit ? mLitCurt[1] : mDarkRoom, face - f * 0.12, U.cx + xo, U.cx + xo + 1.0, yy, yy + 1.4, f); vquadZ(mPaneOut, face - f * 0.04, U.cx + xo, U.cx + xo + 1.0, yy, yy + 1.4, f); }
+          /* the pipes: a grey downpipe and a black soil stack, each with its brackets */
+          const px = U.x0 + 0.45 + rr() * 0.3;
+          post(mPipe, px, face + f * 0.12, 0.05, y, STREET.top, 8); post(mPipeBlack, px + 0.22, face + f * 0.13, 0.06, y, STREET.top - 1, 8);
+          lathe(mPipe, [[0.0, 0], [0.09, 0], [0.09, 0.06], [0.0, 0.06]], px, y, face + f * 0.12, 10);
+          /* the air-conditioners' outdoor units on their brackets (one to three a unit) */
+          const n = 1 + ((rr() * 3) | 0);
+          for (let k = 0; k < n; k++) { const ax = U.cx - 1.5 + rr() * 2.8, ay = k === 0 ? 2.5 : 4.0 + rr() * 5;
+            if (mine && Math.abs(ax - L0.lamp.x) < 1.0 && ay < 3.2) continue;
+            boxW(mACside, ax, ay, face + f * 0.22, 0.8, 0.55, 0.28, 4 | 8 | 16 | 32);
+            vquadZ(mAC, face + f * 0.36, ax - 0.4, ax + 0.4, ay - 0.275, ay + 0.275, f, true);
+            for (const s of [-1, 1]) bar(mPipeBlack, [ax + s * 0.35, ay - 0.3, face], [ax + s * 0.35, ay - 0.3, face + f * 0.4], 0.015, 5);
+            bar(mPipe, [ax + 0.3, ay, face + f * 0.08], [ax + 0.3, y + 0.3, face + f * 0.08], 0.012, 5); }
+          /* a meter box by the door */
+          rbox(mMeter, dx + 0.75, 1.5, face + f * 0.08, 0.36, 0.5, 0.14, 0.01);
+        }
+      }
+      /* the café's back wall from the lane (its door's opening: the store's back door) */
+      flush(laneG);
+      /* the lane's west end: a wall and a gate across it */
+      boxW(mRearWall, L0.x0, 1.3, (L0.z0 + L0.z1) / 2, 0.2, 2.6, L0.z1 - L0.z0, 63);
+    }
+    place('bin', WK.bin, 0.35, LANE.y, LANE.z1 - 0.5, Math.PI, { parent: laneG });
+
+    /* ================================================================ THAILAND (the plan's 10): Grandmaster Pho's small teak
+       room at night. Teak boards on its walls and floor, a teak ceiling on its beams; his reed mat and his cushion; behind
+       him to his left (the phone's right) an altar of white lacquer and gold, two tiers, a white cloth, brass candlesticks
+       and a bowl, lit candles soft (NO sacred figure: none is guessed, none is drawn); the window in the same wall to his
+       right (the phone's left), its shutters open on the dark garden (banana plants, a fence, the night: built with depth,
+       never painted); one warm lamp beside him on a low table */
+    const THAI = { lamp: { x: HX - 0.72, y: 0.86, z: -0.62 }, altar: { x: HX + 0.62, z: -1.55, top: 0.98 }, window: { x0: HX - 0.78, x1: HX - 0.16, y0: 1.0, y1: 2.05 } };
+    {
+      const T = THAIRM, H = T.ceil, W = THAI.window;
+      floor(mTeakFloor, T.x0, T.z0, T.x1, T.z1, 0);
+      ceilQ(mTeakDark, T.x0, T.z0, T.x1, T.z1, H);
+      for (const xx of [HX - 0.9, HX + 0.9]) boxW(mTeakDark, xx, H - 0.09, 0, 0.12, 0.18, T.z1 - T.z0, 4 | 8 | 32);
+      vquadX(mTeakWall, T.x0, T.z0, T.z1, 0, H, 1); vquadX(mTeakWall, T.x1, T.z0, T.z1, 0, H, -1); vquadZ(mTeakWall, T.z1, T.x0, T.x1, 0, H, -1);
+      wallRun(mTeakWall, 'x', T.z0 - 0.06, 0.12, T.x0, T.x1, 0, H, [{ a0: W.x0, a1: W.x1, y0: W.y0, y1: W.y1 }], { solid: false, sides: 1 });
+      for (const [xx, f] of [[T.x0, 1], [T.x1, -1]]) boxW(mTeakDark, xx + f * 0.02, 0.06, 0, 0.04, 0.12, T.z1 - T.z0, f > 0 ? 4 | 16 : 8 | 16);
+      /* the window's frame, its sill, its two shutters folded open against the outside wall, its bars */
+      boxW(mTeakDark, (W.x0 + W.x1) / 2, W.y0 - 0.03, T.z0 - 0.02, W.x1 - W.x0 + 0.16, 0.06, 0.22, 63);
+      boxW(mTeakDark, (W.x0 + W.x1) / 2, W.y1 + 0.04, T.z0 - 0.02, W.x1 - W.x0 + 0.16, 0.08, 0.16, 63);
+      for (const xx of [W.x0 - 0.04, W.x1 + 0.04]) boxW(mTeakDark, xx, (W.y0 + W.y1) / 2, T.z0 - 0.02, 0.08, W.y1 - W.y0, 0.16, 63);
+      for (let b = 1; b < 5; b++) bar(mTeakDark, [W.x0 + b * (W.x1 - W.x0) / 5, W.y0, T.z0 - 0.06], [W.x0 + b * (W.x1 - W.x0) / 5, W.y1, T.z0 - 0.06], 0.012, 6);
+      for (const [xx, s] of [[W.x0, -1], [W.x1, 1]]) rbox(mTeakDark, xx + s * 0.24, (W.y0 + W.y1) / 2, T.z0 - 0.2, 0.44, W.y1 - W.y0, 0.03, 0.006, s * 0.35);
+      /* the outside wall round the window (the house's teak, seen from the garden only through the window) and the night */
+      vquadZ(mTeakWall, T.z0 - 0.12, T.x0 - 0.4, T.x1 + 0.4, -0.9, H + 0.4, -1);
+      floor(mGarden, HX - 16, -24, HX + 16, T.z0 - 0.12, -0.95);
+      for (let x = HX - 15; x < HX + 15; x += 1.6) { boxW(mTeakDark, x, -0.35, -9.0, 0.08, 1.2, 0.08, 63); }
+      boxW(mTeakDark, HX, -0.2, -9.0, 30, 0.06, 0.05, 63); boxW(mTeakDark, HX, -0.6, -9.0, 30, 0.06, 0.05, 63);
+      vquadZ(mNightOut, -24, HX - 16, HX + 16, -0.95, 14, 1);
+      /* HIS MAT AND HIS CUSHION (its top 0.12: c_cast seats him on it) */
+      quadUV(mMat, [HX - 0.75, 0.004, -0.15], [HX + 0.75, 0.004, -0.15], [HX + 0.75, 0.004, -1.45], [HX - 0.75, 0.004, -1.45]);
+      rbox(mCushion, CUSHION.x, CUSHION.top / 2 + 0.004, CUSHION.z, 0.62, CUSHION.top - 0.004, 0.62, 0.035);
+      /* the triangle cushion behind him, against the wall (a Thai floor cushion, plain) */
+      { const sh = new THREE.Shape(); sh.moveTo(-0.22, 0); sh.lineTo(0.22, 0); sh.lineTo(0, 0.38); sh.lineTo(-0.22, 0);
+        const eg = new THREE.ExtrudeGeometry(sh, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 }); eg.translate(0, 0.03, -0.18);
+        _rq.setFromAxisAngle(_ry, Math.PI / 2); _rm.compose(_rv.set(HX - 0.35, 0.004, -1.55), _rq, _rs); geo(mCushion, eg, _rm); }
+      /* THE ALTAR (white lacquer, gold edging), two tiers, its white cloth, two brass candlesticks with their candles, a
+         brass bowl, a small brass vase of jasmine-white flowers; nothing on its top step: no figure is guessed */
+      const A = THAI.altar;
+      for (const [w, h, d, z] of [[0.95, 0.62, 0.46, A.z], [0.7, 0.36, 0.3, A.z - 0.06]]) {
+        const y0 = z === A.z ? 0 : 0.62;
+        rbox(mLacquer, A.x, y0 + h / 2, z, w, h, d, 0.012);
+        boxW(mGold, A.x, y0 + h - 0.015, z + d / 2 + 0.002, w - 0.02, 0.022, 0.004, 1);
+        boxW(mGold, A.x, y0 + 0.04, z + d / 2 + 0.002, w - 0.02, 0.022, 0.004, 1);
+      }
+      quad(mCloth, [A.x - 0.36, 0.625, A.z + 0.24], [A.x + 0.36, 0.625, A.z + 0.24], [A.x + 0.36, 0.625, A.z - 0.2], [A.x - 0.36, 0.625, A.z - 0.2]);
+      quad(mCloth, [A.x - 0.36, 0.42, A.z + 0.245], [A.x + 0.36, 0.42, A.z + 0.245], [A.x + 0.36, 0.625, A.z + 0.245], [A.x - 0.36, 0.625, A.z + 0.245]);
+      for (const s of [-1, 1]) {
+        lathe(mBrass, [[0, 0], [0.05, 0], [0.05, 0.01], [0.015, 0.03], [0.012, 0.16], [0.03, 0.17], [0.03, 0.18], [0, 0.18]], A.x + s * 0.3, 0.625, A.z + 0.15, 16);
+        lathe(mLacquer, [[0, 0], [0.012, 0], [0.012, 0.11], [0, 0.11]], A.x + s * 0.3, 0.805, A.z + 0.15, 10);
+      }
+      lathe(mBrass, [[0, 0], [0.04, 0], [0.07, 0.03], [0.085, 0.07], [0.08, 0.075], [0, 0.075]], A.x, 0.625, A.z + 0.15, 20);
+      lathe(mBrass, [[0, 0], [0.03, 0], [0.035, 0.02], [0.02, 0.1], [0.035, 0.15], [0, 0.15]], A.x + 0.12, 0.98, A.z - 0.06, 14);
+      lathe(mCloth, [[0, 0.15], [0.05, 0.16], [0.07, 0.2], [0.04, 0.25], [0, 0.26]], A.x + 0.12, 0.98, A.z - 0.06, 12);
+      /* THE LAMP on its low teak table: a turned brass base, a pleated paper shade (lit: the look 'thai') */
+      const Lp = THAI.lamp;
+      rbox(mTeakDark, Lp.x, 0.21, Lp.z, 0.42, 0.04, 0.42, 0.01);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) rbox(mTeakDark, Lp.x + sx * 0.17, 0.1, Lp.z + sz * 0.17, 0.04, 0.2, 0.04, 0.006);
+      lathe(mBrass, [[0, 0], [0.07, 0], [0.07, 0.02], [0.03, 0.05], [0.025, 0.2], [0.04, 0.24], [0.012, 0.3], [0, 0.3]], Lp.x, 0.23, Lp.z, 18);
+      lathe(mShade, [[0.11, 0.3], [0.16, 0.5], [0.155, 0.52], [0.105, 0.32]], Lp.x, 0.23, Lp.z, 24);
+      /* a low cabinet on the +x wall, closed */
+      rbox(mTeakDark, T.x1 - 0.22, 0.4, 0.6, 0.42, 0.8, 1.2, 0.012);
+      boxW(mBrass, T.x1 - 0.43, 0.55, 0.45, 0.004, 0.06, 0.02, 8); boxW(mBrass, T.x1 - 0.43, 0.55, 0.75, 0.004, 0.06, 0.02, 8);
+      flush(thaiG);
+      /* the garden: banana plants dark beyond the fence and nearer the window (the game's own: WORLD_REUSE) */
+      /* (e4banana is baked to the one-metre contract, as episode 4 chapter 1 grows its own: s is the plant's height) */
+      many('e4banana', [{ x: HX - 2.6, y: -0.95, z: -4.5, ry: 0.3, s: 2.8 }, { x: HX - 0.4, y: -0.95, z: -7.2, ry: 2.2, s: 3.4 }, { x: HX + 2.8, y: -0.95, z: -5.6, ry: 4.1, s: 2.6 },
+        { x: HX - 6.5, y: -0.95, z: -12, ry: 1.0, s: 3.6 }, { x: HX + 5.5, y: -0.95, z: -13, ry: 3.3, s: 3.2 }], thaiG, 0.03);
+    }
+
+    /* ================================================================ THE PAINTED LIGHT (v9.4: no lamp is added): each a
+       picture of light where a lamp, a tube, a screen or the street would lay it, shown by the look it belongs to */
+    {
+      /* the pendants: a glow under each lit shade, its warm pool on the counter or the table, the floor and the ceiling */
+      for (const P of PENDANTS) if (P.on) {
+        glow(P.x, P.y + 0.09, P.z, 0.55, 0xffcf90, 0.75, P.on);
+        const top = P.on === 'counter' ? COUNTER.top + 0.003 : TABLE.top + 0.004;
+        if (P.on === 'counter') pool(P.x, top, COUNTER.cz + 0.05, 0.9, 0.62, 0xffb870, 0.45, { look: P.on });
+        pool(P.x, 0.004, P.on === 'counter' ? COUNTER.z1 + 0.6 : P.z, 2.3, 2.3, 0xffb070, 0.22, { look: P.on });
+        pool(P.x, CAFE_IN.ceil - 0.012, P.z, 1.0, 1.0, 0xffc890, 0.06, { look: P.on, rx: Math.PI / 2 });
+      }
+      /* Darren's table's own pool rides the table (it moves with it), and the bench under the lamp */
+      things.seatPool = pool(0, TABLE.top + 0.004, 0, 0.9, 0.9, 0xffb070, 0.45, { look: 'seat', parent: things.table });
+      pool(BENCH.x0 + 0.27, BENCH.seat + 0.006, BENCH.cz, 0.7, 1.6, 0xffb070, 0.18, { look: 'seat' });
+      pool(CAFE_IN.x1 - 0.004, 1.5, BENCH.cz, 2.2, 1.6, 0xffb070, 0.12, { look: 'seat', rx: 0, ry: -Math.PI / 2 });
+      /* the counter's light on the wall behind it, the partition */
+      pool(-1.25, 1.6, CAFE_IN.z0 + 0.006, 3.4, 1.8, 0xffb070, 0.12, { look: 'counter', rx: 0 });
+      /* the till's small screen (its glow, before and after its model lands) */
+      things.tillGlow = glow(TILL.x, TILL.y + 0.2, TILL.z - 0.05, 0.4, 0x8ab0ff, 0.35, 'till');
+      /* the fridge's small blue light by its handle */
+      glow(FRIDGE.x0 + 0.12, 1.75, FRIDGE.z1 + 0.02, 0.07, 0x60a0ff, 0.8, 'counter');
+      /* THE STREET THROUGH THE GLASS: the lamps' white and the junction's sodium laid on the floor inside in the panes'
+         shapes, and the café's own warmth thrown out across the five-foot way */
+      for (const [x0, x1] of [[CAFE_IN.x0 + 0.1, -0.7], [-0.6, DOOR_FRONT.x0 - 0.05], [DOOR_FRONT.x0 + 0.05, DOOR_FRONT.x1 - 0.05]])
+        pool((x0 + x1) / 2, 0.003, FZ - 0.75, x1 - x0, 1.4, 0xb8c8e0, 0.07, { map: rectTex, look: 'street' });
+      pool(-1.0, 0.0035, FZ - 1.6, 3.2, 1.6, 0xffa050, 0.035, { look: 'sodium' });
+      pool(0, GY_WAY + 0.004, (STREET.z0 + STREET.way) / 2, 5.0, 1.9, 0xffb878, 0.14, { look: 'counter' });
+      /* the street lamps: their glows and their pools on the road and the pavements */
+      for (const L of LAMPS) { const [hx, hy, hz] = L.head, col = L.kind === 'led' ? 0xe8f0ff : 0xffa040;
+        glow(hx, hy, hz, 1.4, col, 0.85, L.kind === 'led' ? 'street' : 'sodium', streetG);
+        pool(hx, GY_ROAD + 0.006, hz, 10, 10, L.kind === 'led' ? 0xc8d8f0 : 0xff9030, 0.26, { look: L.kind === 'led' ? 'street' : 'sodium', parent: streetG }); }
+      /* the hawker centre's tubes' light on its floor and its tables (toward dawn: the look 'hawker') */
+      for (const [x, , z] of things.hawkerTubes) pool(x, HAWKER.y + 0.004, z, 4.5, 3.4, 0xe8f2ff, 0.18, { look: 'hawker', parent: hawkerG });
+      /* the back lane's ONE lamp over the café's back door: a caged bulkhead, its glow, its pool on the lane and the bin, and
+         on the wall round it */
+      { const Lm = LANE.lamp;
+        rbox(mACside, Lm.x, Lm.y, Lm.z, 0.26, 0.16, 0.12, 0.03);
+        boxW(mBulbOn, Lm.x, Lm.y, Lm.z - 0.062, 0.2, 0.1, 0.002, 2);
+        for (let b = 0; b < 4; b++) bar(mPipeBlack, [Lm.x - 0.1 + b * 0.066, Lm.y - 0.06, Lm.z - 0.07], [Lm.x - 0.1 + b * 0.066, Lm.y + 0.06, Lm.z - 0.07], 0.004, 4);
+        flush(laneG);
+        glow(Lm.x, Lm.y, Lm.z - 0.1, 0.9, 0xdce8ff, 0.8, 'lane', laneG);
+        pool(Lm.x - 0.4, LANE.y + 0.008, LANE.z1 - 1.2, 4.6, 3.2, 0xd0dcf0, 0.3, { look: 'lane', parent: laneG });
+        pool(Lm.x, 1.6, LANE.z1 - 0.035, 3.6, 3.4, 0xd0dcf0, 0.14, { look: 'lane', parent: laneG, rx: 0, ry: Math.PI }); }
+      /* THAILAND: the lamp's glow, its warmth on the floor, the wall behind it and the ceiling; the altar's two candles
+         (soft flames, their warmth on the lacquer) */
+      { const Lp = THAI.lamp, A = THAI.altar;
+        glow(Lp.x, Lp.y - 0.08, Lp.z, 0.9, 0xffc080, 0.7, 'thai', thaiG);
+        pool(Lp.x + 0.2, 0.006, Lp.z, 2.6, 2.6, 0xffa860, 0.3, { look: 'thai', parent: thaiG });
+        pool(THAIRM.x0 + 0.006, 1.2, Lp.z, 2.4, 2.2, 0xffa860, 0.22, { look: 'thai', parent: thaiG, rx: 0, ry: Math.PI / 2 });
+        pool(Lp.x + 0.6, THAIRM.ceil - 0.006, Lp.z, 2.6, 2.6, 0xffa860, 0.14, { look: 'thai', parent: thaiG, rx: Math.PI / 2 });
+        pool(HX, 1.3, THAIRM.z0 + 0.006, 3.4, 2.2, 0xffa860, 0.12, { look: 'thai', parent: thaiG, rx: 0 });
+        const flameTex = (() => { const [c, x] = wCanvas(32, 64);
+          const g = x.createRadialGradient(16, 44, 1, 16, 40, 22); g.addColorStop(0, 'rgba(255,250,220,1)'); g.addColorStop(0.35, 'rgba(255,190,90,0.95)'); g.addColorStop(1, 'rgba(255,120,30,0)');
+          x.fillStyle = g; x.beginPath(); x.moveTo(16, 2); x.quadraticCurveTo(30, 40, 16, 62); x.quadraticCurveTo(2, 40, 16, 2); x.fill(); return tex(done(THREE, c, false)); })();
+        for (const s of [-1, 1]) { const fm = new THREE.SpriteMaterial({ map: flameTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(fm);
+          const fl = new THREE.Sprite(fm); fl.position.set(A.x + s * 0.3, 0.935, A.z + 0.15); fl.scale.set(0.02, 0.04, 1); thaiG.add(fl); pools.push({ q: fl, m: fm, o0: 1, look: 'thai' });
+          glow(A.x + s * 0.3, 0.935, A.z + 0.15, 0.26, 0xffb060, 0.8, 'thai', thaiG); }
+        pool(A.x, 1.1, THAIRM.z0 + 0.007, 1.3, 1.0, 0xffa050, 0.16, { look: 'thai', parent: thaiG, rx: 0 }); }
+    }
+
+    /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):
+       what each shows of the painted light. The world follows the sky by itself (the scene's background is a preset's
+       `bg`); `worldLook(name)` forces one; `worldLight(what, k)` sets one light from a film or the play (null gives it back) */
+    const LOOKS_ON = {
+      CAFE:   { counter: 1, seat: 1, till: 1, street: 1, sodium: 1, hawker: 0, lane: 1, thai: 0 },
+      STREET: { counter: 1, seat: 1, till: 1, street: 1, sodium: 1, hawker: 0, lane: 1, thai: 0 },
+      LANE:   { counter: 1, seat: 1, till: 1, street: 1, sodium: 1, hawker: 0, lane: 1, thai: 0 },
+      THAI:   { counter: 0, seat: 0, till: 0, street: 0, sodium: 0, hawker: 0, lane: 0, thai: 1 },
+      FIRST:  { counter: 1, seat: 0.6, till: 1, street: 0.35, sodium: 0.3, hawker: 1, lane: 0.6, thai: 0 }
+    };
     let lookNameW = 'CAFE';
-    function worldLook(name) { lookNameW = name; }
-    /* the wall clock's time (TODO-WORLD: its hands; the tug of war runs it 10:14 to 10:57) */
+    const lookOver = {};
+    function lightK(what) { const L = LOOKS_ON[lookNameW] || {}; return lookOver[what] != null ? lookOver[what] : (L[what] != null ? L[what] : 1); }
+    function worldLook(name) {
+      if (!LOOKS_ON[name]) return false;
+      lookNameW = name;
+      for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
+      for (const L of looked) if (L) { const k = lightK(L.look); L.q.visible = L.on ? k > 0.5 : k <= 0.5; }
+      if (things.tillScreen) things.tillScreen.emissiveIntensity = 0.9 * lightK('till');
+      return true;
+    }
+    function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
+    const BG_OF = Object.fromEntries(Object.entries(PRESETS).map(([n, P]) => [P.bg, n]));
+
+    /* ================================================================ THE WALL CLOCK (the plan's 3: it reads 10:12 to 10:57
+       across the tug of war). THINGS' clock carries its two hands as nodes of their own (`hourHand`, `minuteHand`, each drawn
+       pointing at 12); the moment it lands each is hung on a pivot at the face's middle (where its own bounds say the
+       centre is), so a turn about the face's axis sweeps it clockwise. `wallClockAt('10:14')` sets them; a time set before
+       it lands is kept and laid on as it lands */
     let clockText = '10:12';
-    function wallClockAt(text) { clockText = text; }
+    const CLOCKHANDS = { hour: null, minute: null };
+    function clockHands(m) {
+      m.updateMatrixWorld(true);
+      for (const [k, re] of [['hour', /hour/i], ['minute', /minute/i]]) {
+        let node = null; m.traverse(q => { if (!node && re.test(q.name || '')) node = q; });
+        if (!node) { console.warn('e5c2 world: the clock has no ' + k + ' hand node'); continue; }
+        const bb = new THREE.Box3().setFromObject(node), inv = new THREE.Matrix4().copy(m.matrixWorld).invert();
+        /* the face's centre in the model's own frame: the hand's width centred on x 0, its pivot at y 0.150 (the script's),
+           its depth the hand's own */
+        const c = new THREE.Vector3(0, 0.15, 0).applyMatrix4(m.matrixWorld);
+        const z = bb.getCenter(new THREE.Vector3()); const piv = new THREE.Group(); piv.name = k + ' pivot';
+        const cl = c.clone(); cl.applyMatrix4(inv); const zl = z.clone().applyMatrix4(inv); piv.position.set(cl.x, cl.y, zl.z);
+        m.add(piv); piv.updateMatrixWorld(true); piv.attach(node); CLOCKHANDS[k] = piv;
+      }
+      wallClockAt(clockText);
+    }
+    function wallClockAt(text) {
+      clockText = text;
+      const mm = /^(\d+):(\d+)$/.exec(String(text)); if (!mm) return;
+      const h = +mm[1], m = +mm[2];
+      if (CLOCKHANDS.minute) CLOCKHANDS.minute.rotation.z = -2 * Math.PI * m / 60;
+      if (CLOCKHANDS.hour) CLOCKHANDS.hour.rotation.z = -2 * Math.PI * ((h % 12) + m / 60) / 12;
+    }
+
+    /* ================================================================ THE WORLD'S OWN TICK: run by the renderer before each
+       drawing of the scene, so it sees the lens the frame is drawn from, in play and in a film alike: each place drawn only
+       while the lens can see it, and the look following the sky */
+    const _camW = new THREE.Vector3();
+    function worldTick(cam) {
+      cam.getWorldPosition(_camW);
+      const thai = _camW.x > 150;
+      thaiG.visible = thai; cafeG.visible = streetG.visible = hawkerG.visible = !thai;
+      laneG.visible = !thai && (_camW.z < CAFE_IN.z0 - 0.05 || _camW.x > STREET.x1 - 0.5);
+      const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
+      if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
+    }
+    const prevBR = scene.onBeforeRender;
+    scene.onBeforeRender = function (r, s, cam, rt) {
+      if (!alive) { if (scene.onBeforeRender !== prevBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
+      try { worldTick(cam); } catch (e) { console.warn('e5c2 worldTick', e); }
+      return prevBR.call(this, r, s, cam, rt);
+    };
+    worldLook('CAFE');
+
+    /* ---------------------------------------------- the things the films and the play turn (each a pure setting of its
+       argument, so a film's track can drive it from its own clock: v6.4) */
+    const doorTo = (piv, deg) => { if (piv) piv.rotation.y = deg * DEG; };
+    function frontDoor(k) { doorTo(things.frontDoorPivot, k * 95); things.frontDoorSolid.position.y = k > 0.05 ? -5 : 1.2; }      // opens out onto the five-foot way
+    function storeDoor(k) { doorTo(things.storeDoorPivot, -k * 95); things.storeSolid.position.y = k > 0.05 ? -5 : 1.1; }           // swings into the store
+    function backDoor(k) { doorTo(things.backDoorPivot, -k * 100); }                                                               // opens out into the lane
+    /* Darren's table, moved by the first order: 0 where it stands before the bench, 1 slid clear toward the window (its
+       cups and its pool with it, its collision with it) */
+    function worldTableAt(k) {
+      const x = lp(TABLE.x, TABLE.away.x, c01(k)), z = lp(TABLE.z, TABLE.away.z, c01(k));
+      things.table.position.set(x, 0, z); things.tableSolid.position.set(x, TABLE.top / 2, z);
+    }
+    frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12');
 
     /* ================================================================ WHERE EACH PHASE PUTS HIM AND THE PEOPLE (the
        plan's 5: each phase a save, a Continue lands at its start). `at` is where he stands at the phase's start; a person's
-       station is where that person is while the phase is played (y: a seat's height; `lie`: lying on his side on the bench;
-       null: not in the place) */
+       station is where that person is while the phase is played (y: a seat's height; `lie`: lying on his side on the bench,
+       his head at the bench's -z end, BENCH.head; null: not in the place) */
+    const DARREN_SIT = { x: (BENCH.x0 + BENCH.x1) / 2 + 0.03, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, sit: true };
     const STATION = {
-      safe:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry },
-               darren: { x: 3.2, z: -1.0, ry: -Math.PI / 2, sit: true } },
-      tug:   { at: { x: 2.45, z: -0.25, ry: -0.8 }, darren: { x: 3.2, z: -1.2, ry: -Math.PI / 2, lie: true } },
-      sit:   { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: { x: 3.2, z: -1.0, ry: -Math.PI / 2, sit: true } },
-      ask:   { at: { x: TABLE.x - 0.8, z: TABLE.z, ry: -Math.PI / 2 }, darren: { x: 3.2, z: -1.0, ry: -Math.PI / 2, sit: true } },
-      open:  { at: { x: TABLE.x - 0.8, z: TABLE.z, ry: -Math.PI / 2 }, darren: { x: 3.2, z: -1.0, ry: -Math.PI / 2, sit: true } },
+      safe:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
+      tug:   { at: { x: 1.12, z: -2.05, ry: -1.48 }, darren: { x: (BENCH.x0 + BENCH.x1) / 2, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, lie: true } },
+      sit:   { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
+      ask:   { at: { x: HIS_CHAIR.x - 0.02, z: HIS_CHAIR.z, ry: -Math.PI / 2 }, darren: DARREN_SIT },
+      open:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
       /* (Thailand: Grandmaster Pho on his cushion, facing +z; the call's phone sees him from 1.2 m) */
-      thai:  { pho: { x: HX, z: -0.8, ry: 0 } }
+      thai:  { pho: { x: CUSHION.x, z: CUSHION.z, ry: 0 } }
     };
-    /* the films' places (TODO-WORLD, TODO-FILM: the plan's 10) */
+    /* THE FILMS' PLACES (the plan's 10; WORLD.md names each and what it sees): an eye and the point it looks at */
     const FILMPLACE = {
-      outside: { eye: [1.2, 1.6, 9.0], at: [1.6, 1.4, 1.0] },          // the opening: the café's last lights from across the five-foot way
-      inside:  { eye: [TABLE.x - 0.8, 1.2, TABLE.z], at: [3.2, 1.0, TABLE.z] },   // his eyes in his chair, on Darren across the table
-      floor:   { eye: [-0.4, 0.95, -2.2], at: [3.2, 0.6, -1.2] },      // the call: his eye height on the floor by the counter
-      phone:   { eye: [HX, 0.95, 0.4], at: [HX, 0.9, -0.8] },          // Thailand: what the phone sees of Grandmaster Pho
-      window:  { eye: [1.0, 1.25, 2.4], at: [1.0, 1.4, 12.0] },        // ending A: at the window toward first light
-      lane:    { eye: [3.6, 1.6, -4.6], at: [4.6, 0.6, -5.6] },        // ending C: the back lane, the bin
-      bus:     { eye: [BUS.x - 2.0, 1.62, BUS.z - 0.5], at: [BUS.x + 6, 1.5, BUS.z] },   // ending D: the bus stop
-      glass:   { eye: [1.2, 1.62, 4.2], at: [-1.0, 0.5, -2.8] }        // ending D: back through the glass, Darren by the till
+      outside: { eye: [0.4, GY_ROAD + 1.6, 9.2], at: [1.2, 1.3, 3.0] },             // the opening: the café's last lights from the road
+      door:    { eye: [1.6, GY_WAY + 1.55, 6.0], at: [1.6, 1.45, 3.0] },            // the opening: the sign turned to CLOSED, from the five-foot way
+      inside:  { eye: [HIS_CHAIR.x, 1.2, HIS_CHAIR.z], at: [2.25, 1.0, BENCH.cz] },  // his eyes in his chair, on Darren across the table
+      cups:    { eye: [1.05, 1.05, -1.2], at: [1.7, 0.78, -1.37] },                  // the cup rattling on its saucer (Darren's cup)
+      floor:   { eye: [-0.45, 0.92, -3.95], at: [2.2, 0.55, BENCH.cz] },             // the call: on the floor, his back to the counter
+      tug:     { eye: [1.12, 1.1, -2.05], at: [2.2, 0.62, BENCH.head] },             // kneeling by Darren's head (the clock over him)
+      phone:   { eye: [HX, 0.95, 0.4], at: [HX, 0.92, -0.8] },                       // Thailand: what the phone sees of Grandmaster Pho
+      tap:     { eye: [TAP.x, EYE, -5.35], at: [TAP.x, 1.0, TAP.z] },                // behind the counter at the sink
+      till:    { eye: [-1.1, EYE, -3.2], at: [-2.4, 1.4, -4.6] },                    // the till and the owner's shelf beside it
+      window:  { eye: [WINDOW_SEAT.x, 1.2, WINDOW_SEAT.z], at: [-0.6, 1.6, 20.0] },  // ending A: at the window, the hawker centre across the road
+      lane:    { eye: [3.6, GY_LANE + 1.6, -11.6], at: [1.0, 1.0, LANE.z1] },       // ending C: the back lane, the back door, the bin under the one lamp
+      backdoor:{ eye: [1.55, 1.6, -7.2], at: [0.6, 0.5, -9.0] },                      // ending C: through the store to the back door
+      bus:     { eye: [BUS.x - 0.8, GY_KERB + 1.62, BUS.z + 0.2], at: [8, 1.0, 4.5] }, // ending D: at the bus stop, looking back down the road
+      busOut:  { eye: [43.0, GY_ROAD + 1.5, 9.6], at: [BUS.x, 1.0, BUS.z] },          // ending D: the stop from across the road
+      glass:   { eye: [-1.15, GY_WAY + 1.6, 4.3], at: [-1.9, 0.35, -3.9] }            // ending D: back through the glass, Darren on the floor by the till
     };
-    /* where the walk test starts from (each phase's own place), what he may walk in (the café: stage.keepIn), the grounds */
-    const ARRIVALS = [{ x: STATION.safe.at.x, z: STATION.safe.at.z }];
-    const KEEP = { x0: CAFE_IN.x0, x1: CAFE_IN.x1, z0: CAFE_IN.z0, z1: CAFE_IN.z1 };
+    /* where the walk test starts from (the spawn and each phase's own place), what he may walk in (the café, behind the
+       counter included: stage.keepIn), the grounds (one: the café's floor) */
+    const ARRIVALS = [{ what: 'the spawn', x: STATION.safe.at.x, z: STATION.safe.at.z }, { what: 'the tug of war (by his head)', x: STATION.tug.at.x, z: STATION.tug.at.z },
+      { what: 'the tap (behind the counter)', x: TAP.x, z: -5.35 }, { what: 'the window table', x: WINDOW_SEAT.x + 0.5, z: WINDOW_SEAT.z - 0.3 }];
+    const KEEP = { what: 'the café (behind the counter included)', minX: CAFE_IN.x0, maxX: CAFE_IN.x1, minZ: CAFE_IN.z0, maxZ: CAFE_IN.z1 };
     const GROUNDS = [];
-    function worldSkyAt() { return yaw.position.x > 100 ? { x: HX, z: 0 } : null; }
-    /* (the world's hotspots are the play's: c_play.js hotspots; a mark the world adds would join them here) */
+    function worldSkyAt() { return yaw.position.x > 150 ? { x: HX, z: 0 } : null; }
+    /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, clock: wallClockAt, state: () => ({ look: lookNameW, clock: clockText, waiting: [...waiting] }) };
+    const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt,
+                    place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
+                    state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 
     /* ====================================================== THE DRAWN SURFACES' HELPERS (chapter 3's own, as episode 4 and
        episode 5 chapter 1 have them) */

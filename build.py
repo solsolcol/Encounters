@@ -973,6 +973,31 @@ ASSETS = {
     'w51sky':       ('assets/w51sky.jpg', True, False),     # the opening's sunset sky (R58): Poly Haven's Table Mountain 2 (Pure Sky), CC0, its upper half graded (masters/v29.0/sky/make.py), 4096 x 1024
     # <<< e5c1 keys: the rows end <<<
     # >>> e5c2 keys: written by masters/v30.0/keys.py from its table (edit the table, not these rows) >>>
+    # e5c2 (people): people
+    'p52darren':    ('assets/p52darren.glb', True, False),     # Darren, the near body (40,000 triangles, Meshy's own remesh laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Idle, Walking, Sit_Rest, Taken, Lie_Side, Sit_Up, Sitting_Answering_Questions, Sit_Lie_Bed, Phone_Conversation; 1.72 m, feet at 0, facing +z; P.ht = null (no code bends his hands); faults and each take's measures in people/RECORD.md
+    'p52darrenh':   ('assets/p52darrenh.glb', True, False),     # Darren, his full body (300,000 triangles, every triangle the generator made), drawn within 2.2 m and in close shots; no takes of its own: bound at run time to p52darren's bones by name (v26.5)
+    'p52darreneyes':('assets/p52darreneyes.webp', True, False),     # p52darren's sheet (2048, the same layout) with his irises and pupils painted out to his own whites, a faint red at the rims: swapped in for the half-conscious stretch (loadImageTexture(key, 'image/webp'); flipY false and sRGB, as the glTF's own sheet)
+    'p52darrenheyes':('assets/p52darrenheyes.webp', True, False),     # p52darrenh's sheet with the same eyes rolled up (the full body's own layout: never swapped onto the near body)
+    # e5c2 (props): things
+    'w52counter':   ('assets/w52counter.glb', True, False),     # the service counter, made in code: 2.46 x 0.70 x 1.05 (its quartz top; the body 2.40), oak battens on the customers face (+z), the staff side (-z) open shelves and a cupboard
+    'w52till':      ('assets/w52till.glb', True, False),     # the till on the counter, made in code: a cash drawer 0.42 x 0.44 x 0.10, a touchscreen whose glass is its own material named screen (UV 0..1: the chapter lays the small glow on it), a card terminal; the drawer front and the screen face +z (the staff)
+    'w52table':     ('assets/w52table.glb', True, False),     # a cafe table, made in code: a 0.70 square honed marble top on a black cast-iron pedestal, 0.75 high
+    'w52bench':     ('assets/w52bench.glb', True, False),     # the bench seat along the wall, made in code: 1.80 x 0.52, its teal vinyl seat top at 0.45 (Darren lies on it), its back (-z) against the wall
+    'w52shelf':     ('assets/w52shelf.glb', True, False),     # the owners shelf by the till, made in code: two oak boards 0.90 x 0.20 on black brackets (0.81 tall, base the lower brackets foot), books, a coffee-bean jar (its glass a material named glass), a tea tin, saucers, a box, a ledger, a mug of pens; the amulets dish on the lower board at (0.260, 0.201, 0.000) and a brass cup hook for its cord at (0.380, 0.140, 0.082), both in the game files metres; its back (-z) on the wall
+    'w52menu':      ('assets/w52menu.glb', True, False),     # the menu board, made in code: a black felt letter board 0.62 x 0.80 in an oak frame, white letters (kopi, teh, latte, toast: generic words, prices, no brand); its back (-z) on the wall
+    'w52clock':     ('assets/w52clock.glb', True, False),     # the wall clock, made in code: 0.30 across, walnut case, cream face; its hands are their own nodes hourHand and minuteHand, drawn pointing at 12, turning about z through (0, 0.150, 0.004): minute by -2*pi*m/60, hour by -2*pi*(h%12+m/60)/12; its back (-z) on the wall
+    'w52sign':      ('assets/w52sign.glb', True, False),     # the door sign, made in code: a black board 0.26 x 0.095, CLOSED on its front (+z) and OPEN on its back, on a cord from a clear suction hook (0.20 tall in all)
+    'w52kopi':      ('assets/w52kopi.glb', True, False),     # a cup of kopi on its own (it stands on w52saucer and can rattle there), made in code: thick white cup with a green band, 0.068 tall, kopi to 0.052; its body axis on the origin, the handle toward +x
+    'w52cup':       ('assets/w52cup.glb', True, False),     # the same cup empty, made in code (its body axis on the origin, the handle toward +x)
+    'w52saucer':    ('assets/w52saucer.glb', True, False),     # its saucer with a steel teaspoon, made in code: 0.135 across, 0.018 tall, the cup well at 0.0085; its body axis on the origin, the spoon toward +x
+    'w52glass':     ('assets/w52glass.glb', True, False),     # the glass of water, made in code: a heavy tumbler 0.105 tall, water to 0.072; its materials glass and water are see-through (draw them with depthWrite off)
+    'w52napkin':    ('assets/w52napkin.glb', True, False),     # a white paper napkin folded in four, made in code: 0.165 square, 3 mm thick (ending A wraps the amulet in it)
+    'w52hook':      ('assets/w52hook.glb', True, False),     # the coat hook by the back door, made in code: an oak plate 0.16 x 0.05 with a brass double hook 0.07 proud; its back (-z) on the wall, its base the plates bottom edge
+    'w52bin':       ('assets/w52bin.glb', True, False),     # the back lanes wheeled bin, made in code: a generic 240-litre dark green bin 0.58 x 0.74 x 1.07 with its lid, its wheels and handle at its back (-z); no crest or words
+    'w52busstop':   ('assets/w52busstop.glb', True, False),     # the bus stop shelter, made in code: 4.30 x 1.80 x 2.80, grey posts, a blank fascia, a perforated back screen, a slatted seat with dividers, a route panel whose faces are a material named panel (UV 0..1, blank: no operator), open to the road at +z
+    'w52chair':     ('assets/w52chair.glb', True, False),     # the cafe chair (Meshy his way, 4 Dec): a dark walnut bentwood bistro chair, 0.85 tall, seat 0.46; half the tables carry two upturned on them after closing
+    'w52amulet':    ('assets/w52amulet.glb', True, False),     # Darrens Yin amulet (Phrai Krasip, docs/research/V30.0-YIN.md; Meshy his way): a carved bone ghost face, 0.105 tall with its cord loop. FAULT put to Chad: Meshy made the clear case solid (RECORD.md)
+    'w52jacket':    ('assets/w52jacket.glb', True, False),     # Darrens navy zip jacket hanging from its own small brass hook (Meshy his way, 4 Dec), 0.70 tall
     # <<< e5c2 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1156,6 +1181,9 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w51sky',
            # <<< e5c1 keys <<<
            # >>> e5c2 keys (masters/v30.0/keys.py) >>>
+           'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table',
+           'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass',
+           'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
            # <<< e5c2 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
