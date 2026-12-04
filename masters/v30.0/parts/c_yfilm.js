@@ -31,27 +31,6 @@
         end() { F1.film = ''; }
       };
     }
-    /* ================================================================ DARREN'S EYES ROLLED UP (the plan's 5, beat 1: "his
-       eyes roll up (the whites)"): each of his two bodies' sheets swapped for its own copy with the irises painted out to
-       his whites (people/eyes.py: p52darreneyes for the near body, p52darrenheyes for the full one, each in its own layout);
-       loaded once, the first time it is asked for; given back at once (the original sheets are kept, never disposed) */
-    const EYES = { tex: {}, orig: new Map(), want: false };
-    function darrenEyes(on) {
-      EYES.want = !!on;
-      const P = cast.darren; if (!P || !P.ready) return;
-      for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) {
-        const skins = P.lv[lv]; if (!skins || !skins.length) continue;
-        if (on && !EYES.tex[key] && have(key)) { EYES.tex[key] = 'loading';
-          loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true;
-            madeTex.push(tx); EYES.tex[key] = tx; if (EYES.want) darrenEyes(true); }).catch(() => { EYES.tex[key] = null; }); }
-        const tx = EYES.tex[key];
-        for (const q of skins) for (const m of [].concat(q.material)) { if (!m) continue;
-          if (!EYES.orig.has(m)) EYES.orig.set(m, m.map);
-          const want = on && tx && tx !== 'loading' ? tx : EYES.orig.get(m);
-          if (want && m.map !== want) { m.map = want; m.needsUpdate = true; } }
-      }
-    }
-
     /* ================================================================ THE OPENING, "AFTER CLOSING" (the plan's 5, beat 1;
        its clock OP52 is z_tail.js's). Black, his voice ("This was my third year under Grandmaster Pho."); then from across the
        road the café's last lights, the CLOSED sign on the door's glass still swinging where Darren has just turned it, Darren
@@ -96,10 +75,12 @@
       if (t < T.turn) {
         const spk = [['dr52o1', T.dr52o1], ['dr52o2', T.dr52o2], ['dr52o3', T.dr52o3]].find(([k, s0]) => t >= s0 - 0.2 && t < s0 + SECS[k] + 0.3);
         if (spk) pose(P, 'Sitting_Answering_Questions', DTALK.from + ((t - spk[1] + 0.2) % DTALK.len), false);
-        else pose(P, DARREN_REST, t, true);
+        else pose(P, DARREN_REST, winT(REST_WIN, t), false);
         darrenEyes(false); return; }
-      /* THE TAKING-OVER: Meshy's own take from its start; his eyes roll up as his head tips back */
-      pose(P, 'Taken', t - T.turn, false);
+      /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN_WIN, R20: past 4 s it leans him
+         back through the backrest), then there and back in it; his eyes roll up as his head tips back */
+      const tk = t - T.turn;
+      pose(P, 'Taken', tk < TAKEN_WIN[0] ? tk : winT(TAKEN_WIN, tk - TAKEN_WIN[0]), false);
       darrenEyes(t - T.turn > TAKEN_EYES);
     }
     /* (Darren's seated talk is played in its quieter stretch: its head turns to 53 degrees at its widest, past what Chad has

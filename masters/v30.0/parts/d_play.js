@@ -98,7 +98,7 @@
       onVision,
       plan: { CAFE_IN, COUNTER, BENCH, TABLE, STREET, LANE, BUS, THAIRM, STATION, SPOT, FILMPLACE, WORLD },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, lieTake } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap(), world: WORLD.state() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,

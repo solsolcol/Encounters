@@ -22,6 +22,18 @@ const ALL = {
   tug:       ['safe', 'CAFE', 1.12, 1.1, -2.05,   2.3, 1.0, -2.2, 0],
   lying:     ['tug', 'CAFE', 1.12, 1.1, -2.05,   2.2, 0.62, -2.15, 0],                       // (4 Dec: Darren lying on the bench, from where the tug kneels)
   lying2:    ['tug', 'CAFE', 0.55, 1.45, -1.45,  2.25, 0.6, -1.45, 0],                        // (and from across the table, his whole length)
+  lyside:    ['tug', 'CAFE', 1.05, 0.62, -1.45,  2.3, 0.6, -1.45, PHONE ? 70 : 60],          // (level with the seat: where he meets it)
+  lyhead:    ['tug', 'CAFE', 2.15, 0.75, -2.75,  2.2, 0.6, -1.45, PHONE ? 66 : 56],          // (from past his head, down his length)
+  lytop:     ['tug', 'CAFE', 2.05, 2.75, -1.42,  2.05, 0.5, -1.3, PHONE ? 58 : 48],          // (from above: his whole footprint on the seat)
+  fltop:     ['tug', 'CAFE', 0.55, 1.95, -1.6,   1.5, 0.0, -1.55, PHONE ? 62 : 52],          // (R20: lying on the floor, from above the room side)
+  tugplay:   ['tug', 'CAFE', 0.8, 1.62, -2.55,   1.45, 0.18, -2.25, 0],                     // (where the tug of war stands him, at Darren's head)
+  flhigh:    ['tug', 'CAFE', 0.2, 2.0, -0.9,     1.45, 0.0, -1.75, PHONE ? 66 : 56],          // (his whole length on the floor, from high on the room side)
+  safeside:  ['safe', 'CAFE', 2.05, 0.8, 0.3,    2.15, 0.75, -1.45, PHONE ? 62 : 52],         // (slumped: from the bench's open end, his back against it)
+  sitside:   ['sit', 'CAFE', 2.05, 0.8, 0.3,     2.15, 0.75, -1.45, PHONE ? 62 : 52],         // (sitting up: the same)
+  flside:    ['tug', 'CAFE', 0.45, 0.42, -1.35,  1.6, 0.12, -1.35, PHONE ? 72 : 62],          // (level with the floor: where he meets it)
+  flend:     ['tug', 'CAFE', 1.6, 0.55, 0.25,    1.6, 0.1, -1.4, PHONE ? 66 : 56],           // (from past his feet, down his length)
+  taken:     ['safe', 'CAFE', 0.55, 1.45, -1.45,  2.25, 0.95, -1.45, 0],                       // (4 Dec: Darren slumped as the taking-over left him)
+  back:      ['sit', 'CAFE', 0.55, 1.45, -1.45,   2.25, 0.95, -1.45, 0],                       // (and sitting up again, himself)
   tap:       ['safe', 'CAFE', -1.55, 1.62, -5.35, -1.55, 1.0, -6.33, 0],
   till:      ['safe', 'CAFE', -1.1, 1.62, -3.2,   -2.4, 1.35, -4.6, 0],
   store:     ['safe', 'CAFE', 1.55, 1.62, -5.6,   1.55, 1.2, -8.6, 0, [0, 1, 1]],
@@ -104,7 +116,10 @@ for (const name of pick) {
   const [phase, look, x, y, z, tx, ty, tz, fov, doors] = v;
   const yawD = Math.atan2(-(tx - x), -(tz - z)) * 180 / Math.PI, pitchD = Math.atan2(ty - y, Math.hypot(tx - x, tz - z)) * 180 / Math.PI;
   if (phase !== curPhase) { await p.evaluate((ph) => window.__enc.stage.setPhase(ph), phase); curPhase = phase;
-    await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 600000, polling: 300 }); await frames(4); }
+    await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 600000, polling: 300 }); await frames(4);
+    /* LIE=name:at:from:len:period lays Darren in that lying take of his (stage.dbg.fn.lieTake), the measure of R20 */
+    if (phase === 'tug' && process.env.LIE) { const [n, at, a, b2, c] = process.env.LIE.split(':');
+      console.log('laid', n, JSON.stringify(await p.evaluate((A) => window.__enc.stage.dbg.fn.lieTake(A[0], A[1], A[2]), [n, +at, [+a, +b2, +c]]))); await frames(4); } }
   await p.evaluate(([look, x, y, z, yawD, pitchD, fov, open]) => { const E = window.__enc, S = E.stage, d = Math.PI / 180;
     if (S.presets && S.presets[look]) E.kit.daylight(S.presets[look], 0);
     const W = S.plan && S.plan.WORLD; if (W) { W.frontDoor(open[0]); W.storeDoor(open[1]); W.backDoor(open[2]); }

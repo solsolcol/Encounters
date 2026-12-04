@@ -17,7 +17,8 @@
   const HX = 300.0;                                    // Thailand's pocket: Grandmaster Pho's room's middle on x
   const WORLD_AT = {
     stand: { x: 0.6, z: -0.85, ry: -1.24 },            // where he stands as play begins: up from his chair, looking at Darren on the bench
-    table: { x: 1.5, z: -1.45 }                        // Darren's table, the one still down (the cups, the amulet set down): the decision's anchor
+    /* (x 1.42, not 1.5: its X-shaped foot reached his shoes where he sits, 1.75 against 1.68; R20, measured) */
+    table: { x: 1.42, z: -1.45 }                       // Darren's table, the one still down (the cups, the amulet set down): the decision's anchor
   };
   Object.assign(DATA.spawn, { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, rot: WORLD_AT.stand.ry });
   Object.assign(DATA.shrine, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
@@ -1216,6 +1217,11 @@
     function worldTableAt(k) {
       const x = lp(TABLE.x, TABLE.away.x, c01(k)), z = lp(TABLE.z, TABLE.away.z, c01(k));
       things.table.position.set(x, 0, z); things.tableSolid.position.set(x, TABLE.top / 2, z);
+      /* (his own chair pushed back with it, so the floor before the bench is clear for Darren to lie on: R20, photographed with
+         his arm under it) */
+      const u = c01(k), cx = HIS_CHAIR.x - 0.30 * u, cz = HIS_CHAIR.z + 0.15 * u, cr = HIS_CHAIR.ry + 0.35 * u;
+      if (things.hisChair) { things.hisChair.position.set(cx, 0, cz); things.hisChair.rotation.y = cr; }
+      if (things.hisChairSolid) { things.hisChairSolid.position.set(cx, things.hisChairSolid.position.y, cz); things.hisChairSolid.rotation.y = cr; }
     }
     frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12');
 
@@ -1223,10 +1229,22 @@
        plan's 5: each phase a save, a Continue lands at its start). `at` is where he stands at the phase's start; a person's
        station is where that person is while the phase is played (y: a seat's height; `lie`: lying on his side on the bench,
        his head at the bench's -z end, BENCH.head; null: not in the place) */
-    const DARREN_SIT = { x: (BENCH.x0 + BENCH.x1) / 2 + 0.03, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, sit: true };
+    /* (4 Dec 2026, R20, measured against the bench, tools/probes/e5c2bench.mjs: at (x0 + x1) / 2 + 0.03 his back stood 7 cm into
+       the backrest and his heels 5 to 9 cm into its front. His hips 14 cm forward of that, at 2.14, clear both: the back
+       4 to 10 cm off the backrest in every take he sits in, the heels 5 to 9 cm in front of the bench) */
+    const DARREN_SIT = { x: (BENCH.x0 + BENCH.x1) / 2 - 0.11, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, sit: true };
+    /* (Meshy's lying take lays both his arms out on the floor, 1.1 m hand to hand: between the bench's front (x 2.0) and his own
+       chair (x 0.88, z -1.67..-1.23) his middle at x 1.45, 20 cm further toward the bench's head end than the chair, so his
+       left arm passes behind the chair: R20, measured and photographed) */
+    const FLOOR_LIE = { x: 1.45, z: -1.68 };
+    /* (his body lying is solid to the player: a box over him while he lies on the floor, put away when he does not) */
+    things.darrenSolid = solidBox(0.62, 1.2, 1.85, FLOOR_LIE.x, -5, FLOOR_LIE.z + 0.08);
     const STATION = {
       safe:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
-      tug:   { at: { x: 1.12, z: -2.05, ry: -1.48 }, darren: { x: (BENCH.x0 + BENCH.x1) / 2, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, lie: true } },
+      /* (LYING ON THE FLOOR before the bench, where the table stood (R20, measured: the bench's 32 cm seat holds no lying take of
+         Meshy's; each hung off its front or went through its backrest by 9 to 73 cm). FLOOR_LIE his hips' spot */
+      /* (he stands at Darren's head, on the side away from the bench, his head at his feet's end of the floor: R20) */
+      tug:   { at: { x: 0.8, z: -2.55, ry: -2.0 }, darren: { x: FLOOR_LIE.x, z: FLOOR_LIE.z, ry: -Math.PI / 2, y: 0, lie: true } },
       sit:   { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
       ask:   { at: { x: HIS_CHAIR.x - 0.02, z: HIS_CHAIR.z, ry: -Math.PI / 2 }, darren: DARREN_SIT },
       open:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
@@ -1238,7 +1256,7 @@
       outside: { eye: [0.4, GY_ROAD + 1.6, 9.2], at: [1.2, 1.3, 3.0] },             // the opening: the café's last lights from the road
       door:    { eye: [1.6, GY_WAY + 1.55, 6.0], at: [1.6, 1.45, 3.0] },            // the opening: the sign turned to CLOSED, from the five-foot way
       inside:  { eye: [HIS_CHAIR.x, 1.2, HIS_CHAIR.z], at: [2.25, 1.0, BENCH.cz] },  // his eyes in his chair, on Darren across the table
-      cups:    { eye: [1.05, 1.05, -1.2], at: [1.7, 0.78, -1.37] },                  // the cup rattling on its saucer (Darren's cup)
+      cups:    { eye: [TABLE.x - 0.45, 1.05, TABLE.z + 0.25], at: [TABLE.x + 0.2, 0.78, TABLE.z + 0.08] },   // the cup rattling on its saucer (Darren's cup)
       floor:   { eye: [-0.45, 0.92, -3.95], at: [2.2, 0.55, BENCH.cz] },             // the call: on the floor, his back to the counter
       tug:     { eye: [1.12, 1.1, -2.05], at: [2.2, 0.62, BENCH.head] },             // kneeling by Darren's head (the clock over him)
       phone:   { eye: [HX, 0.95, 0.4], at: [HX, 0.92, -0.8] },                       // Thailand: what the phone sees of Grandmaster Pho

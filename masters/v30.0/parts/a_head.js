@@ -203,7 +203,7 @@
          the plan's own (its 5), word for word; the marks' words are mine (each names the thing by what the player sees) */
       // KEEP HIM SAFE (the plan's 5, beat 2)
       objTable: 'Move the table away from him.',
-      objLay: 'Get him lying on the bench.',
+      objLay: 'Get him lying on the floor.',
       objCheck: 'Check on him.',
       objDraw: 'Try to draw it out from his forehead.',
       hotTable: 'Move the table',

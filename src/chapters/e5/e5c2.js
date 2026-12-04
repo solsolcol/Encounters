@@ -289,7 +289,7 @@
          the plan's own (its 5), word for word; the marks' words are mine (each names the thing by what the player sees) */
       // KEEP HIM SAFE (the plan's 5, beat 2)
       objTable: 'Move the table away from him.',
-      objLay: 'Get him lying on the bench.',
+      objLay: 'Get him lying on the floor.',
       objCheck: 'Check on him.',
       objDraw: 'Try to draw it out from his forehead.',
       hotTable: 'Move the table',
@@ -336,7 +336,8 @@
   const HX = 300.0;                                    // Thailand's pocket: Grandmaster Pho's room's middle on x
   const WORLD_AT = {
     stand: { x: 0.6, z: -0.85, ry: -1.24 },            // where he stands as play begins: up from his chair, looking at Darren on the bench
-    table: { x: 1.5, z: -1.45 }                        // Darren's table, the one still down (the cups, the amulet set down): the decision's anchor
+    /* (x 1.42, not 1.5: its X-shaped foot reached his shoes where he sits, 1.75 against 1.68; R20, measured) */
+    table: { x: 1.42, z: -1.45 }                       // Darren's table, the one still down (the cups, the amulet set down): the decision's anchor
   };
   Object.assign(DATA.spawn, { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, rot: WORLD_AT.stand.ry });
   Object.assign(DATA.shrine, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
@@ -4178,6 +4179,11 @@
     function worldTableAt(k) {
       const x = lp(TABLE.x, TABLE.away.x, c01(k)), z = lp(TABLE.z, TABLE.away.z, c01(k));
       things.table.position.set(x, 0, z); things.tableSolid.position.set(x, TABLE.top / 2, z);
+      /* (his own chair pushed back with it, so the floor before the bench is clear for Darren to lie on: R20, photographed with
+         his arm under it) */
+      const u = c01(k), cx = HIS_CHAIR.x - 0.30 * u, cz = HIS_CHAIR.z + 0.15 * u, cr = HIS_CHAIR.ry + 0.35 * u;
+      if (things.hisChair) { things.hisChair.position.set(cx, 0, cz); things.hisChair.rotation.y = cr; }
+      if (things.hisChairSolid) { things.hisChairSolid.position.set(cx, things.hisChairSolid.position.y, cz); things.hisChairSolid.rotation.y = cr; }
     }
     frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12');
 
@@ -4185,10 +4191,22 @@
        plan's 5: each phase a save, a Continue lands at its start). `at` is where he stands at the phase's start; a person's
        station is where that person is while the phase is played (y: a seat's height; `lie`: lying on his side on the bench,
        his head at the bench's -z end, BENCH.head; null: not in the place) */
-    const DARREN_SIT = { x: (BENCH.x0 + BENCH.x1) / 2 + 0.03, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, sit: true };
+    /* (4 Dec 2026, R20, measured against the bench, tools/probes/e5c2bench.mjs: at (x0 + x1) / 2 + 0.03 his back stood 7 cm into
+       the backrest and his heels 5 to 9 cm into its front. His hips 14 cm forward of that, at 2.14, clear both: the back
+       4 to 10 cm off the backrest in every take he sits in, the heels 5 to 9 cm in front of the bench) */
+    const DARREN_SIT = { x: (BENCH.x0 + BENCH.x1) / 2 - 0.11, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, sit: true };
+    /* (Meshy's lying take lays both his arms out on the floor, 1.1 m hand to hand: between the bench's front (x 2.0) and his own
+       chair (x 0.88, z -1.67..-1.23) his middle at x 1.45, 20 cm further toward the bench's head end than the chair, so his
+       left arm passes behind the chair: R20, measured and photographed) */
+    const FLOOR_LIE = { x: 1.45, z: -1.68 };
+    /* (his body lying is solid to the player: a box over him while he lies on the floor, put away when he does not) */
+    things.darrenSolid = solidBox(0.62, 1.2, 1.85, FLOOR_LIE.x, -5, FLOOR_LIE.z + 0.08);
     const STATION = {
       safe:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
-      tug:   { at: { x: 1.12, z: -2.05, ry: -1.48 }, darren: { x: (BENCH.x0 + BENCH.x1) / 2, z: BENCH.cz, ry: -Math.PI / 2, y: BENCH.seat, lie: true } },
+      /* (LYING ON THE FLOOR before the bench, where the table stood (R20, measured: the bench's 32 cm seat holds no lying take of
+         Meshy's; each hung off its front or went through its backrest by 9 to 73 cm). FLOOR_LIE his hips' spot */
+      /* (he stands at Darren's head, on the side away from the bench, his head at his feet's end of the floor: R20) */
+      tug:   { at: { x: 0.8, z: -2.55, ry: -2.0 }, darren: { x: FLOOR_LIE.x, z: FLOOR_LIE.z, ry: -Math.PI / 2, y: 0, lie: true } },
       sit:   { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
       ask:   { at: { x: HIS_CHAIR.x - 0.02, z: HIS_CHAIR.z, ry: -Math.PI / 2 }, darren: DARREN_SIT },
       open:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
@@ -4200,7 +4218,7 @@
       outside: { eye: [0.4, GY_ROAD + 1.6, 9.2], at: [1.2, 1.3, 3.0] },             // the opening: the café's last lights from the road
       door:    { eye: [1.6, GY_WAY + 1.55, 6.0], at: [1.6, 1.45, 3.0] },            // the opening: the sign turned to CLOSED, from the five-foot way
       inside:  { eye: [HIS_CHAIR.x, 1.2, HIS_CHAIR.z], at: [2.25, 1.0, BENCH.cz] },  // his eyes in his chair, on Darren across the table
-      cups:    { eye: [1.05, 1.05, -1.2], at: [1.7, 0.78, -1.37] },                  // the cup rattling on its saucer (Darren's cup)
+      cups:    { eye: [TABLE.x - 0.45, 1.05, TABLE.z + 0.25], at: [TABLE.x + 0.2, 0.78, TABLE.z + 0.08] },   // the cup rattling on its saucer (Darren's cup)
       floor:   { eye: [-0.45, 0.92, -3.95], at: [2.2, 0.55, BENCH.cz] },             // the call: on the floor, his back to the counter
       tug:     { eye: [1.12, 1.1, -2.05], at: [2.2, 0.62, BENCH.head] },             // kneeling by Darren's head (the clock over him)
       phone:   { eye: [HX, 0.95, 0.4], at: [HX, 0.92, -0.8] },                       // Thailand: what the phone sees of Grandmaster Pho
@@ -6086,44 +6104,100 @@
        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
     const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Sit_and_Doze_Off)$/;
     const DARREN_REST = 'Chair_Sit_Idle_M';
+    /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
+       second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there
+       and back (REST_WIN: from, length, period). Meshy's Taken (his taking-over, a text-to-motion clip) leans him back 55
+       degrees from 5.5 s on, his head 0.42 m into the backrest: he is held in its stretch 2.6 to 3.3 s, sitting stiff, his
+       face turned up, which clears the backrest and the wall behind his head by measure (past 3.6 s the back of his head is on
+       the wall: TAKEN_WIN). winT: a window's time on a clock, there and back) */
+    const REST_WIN = [0.2, 1.2, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];
+    const winT = (W, t) => W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t) / W[2]));
     { const S0 = at0('open', 'darren');
       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
         talk: 'Sitting_Answering_Questions', skins: { 0: 'p52darrenh' }, blobW: 0.8, blobD: 0.6,
-        seat: { y: BENCH.seat, takes: DARREN_SITS, down: Object.assign({}, MASTER_DOWN) } });
+        /* (hipOver 0.18, not the monks' 0.11: this body's trousers hang 19 cm under his hip joints, and set 11 cm over the
+           seat they went 8 to 10 cm into the cushion; at 0.18 his talking hands rest on the table's top, not 2 cm into it: R20,
+           measured) */
+        seat: { y: BENCH.seat, takes: DARREN_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.18 }) } });
       cast.darren.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       cast.darren.ht = null;
       whenReady(cast.darren, (P) => darrenLie(P)); }
     /* LYING ON HIS SIDE ON THE BENCH: Lie_Side measured once on his own body (its moment LIE_AT): the way his head lies from
        his hips in his own frame (P.lieTurn: the turn that lays his head toward -z) and the lowest of his skin (its first
        hundredth, so a hand hanging off is not the bench), brought to the bench's top less a centimetre of give */
-    const LIE_AT = 1.0;
+    /* (4 Dec 2026, R20, measured against the bench (tools/probes/e5c2bench.mjs): Meshy's library Sleep_Normally, 267, on his
+       back, his hands on his chest: the narrowest of his lying takes, nothing out to the side. Wake_Up_and_Look_Up (271) holds
+       one arm out, 0.73 m through the backrest; Lie_Side, the text-to-motion clip the plan first named, holds his hips nine
+       centimetres over the line of his head and feet. Both stay in his file unused) */
+    let LIE_TAKE = 'Wake_Up_and_Look_Up', LIE_AT = 0.3, LIE_WIN = [0.1, 0.6, 6.0];
+    const LIE_SINK = 0.0;                                   // (a tiled floor gives nothing: his lowest skin on it)
+    /* (a probe's choice among his lying takes, each laid by the same measure: stage.dbg.fn.lieTake(name, at, win)) */
+    function lieTake(name, at, win) { const P = cast.darren; if (!P || !P.acts[name]) return false;
+      LIE_TAKE = name; LIE_AT = at; LIE_WIN = win; darrenLie(P); standAt(P, STATION.tug.darren); return P.lieRead; }
     /* (4 Dec 2026, photographed on the bench: Meshy's Lie_Side lays him about fifteen degrees head-down in its own frame, his
        head drooping off the bench's end and his hips in the air. The whole body is LEVELLED, never a bone bent: the turn
        that lays his head-to-hips line flat (P.lieQuat), on his model while he lies (lieTilt), measured with it on) */
     function darrenLie(P) {
-      if (!P.acts.Lie_Side || !P.lv[1] || !P.head || !P.hips) return;
+      if (!P.acts[LIE_TAKE] || !P.lv[1] || !P.head || !P.hips) return;
       const keepW = Object.assign({}, P.w), keepT = {}; for (const k in P.acts) keepT[k] = P.acts[k].time;
-      for (const k in P.acts) P.acts[k].setEffectiveWeight(k === 'Lie_Side' ? 1 : 0);
-      P.acts.Lie_Side.time = LIE_AT; P.mixer.update(0); P.model.position.set(0, 0, 0); P.model.quaternion.identity(); P.group.updateMatrixWorld(true);
+      for (const k in P.acts) P.acts[k].setEffectiveWeight(k === LIE_TAKE ? 1 : 0);
+      P.acts[LIE_TAKE].time = LIE_AT; P.mixer.update(0); P.model.position.set(0, 0, 0); P.model.quaternion.identity(); P.group.updateMatrixWorld(true);
       const v = new THREE.Vector3(), hd = new THREE.Vector3(), hp = new THREE.Vector3();
       P.head.getWorldPosition(hd); P.group.worldToLocal(hd); P.hips.getWorldPosition(hp); P.group.worldToLocal(hp);
-      const d = hd.clone().sub(hp), dh = new THREE.Vector3(d.x, 0, d.z);
-      P.lieQuat = dh.lengthSq() > 1e-6 ? new THREE.Quaternion().setFromUnitVectors(d.clone().normalize(), dh.clone().normalize()) : new THREE.Quaternion();
-      P.lieTilt = +(Math.atan2(d.y, dh.length()) * 180 / Math.PI).toFixed(1);
-      /* measured again with the levelling on: where his hips lie (brought onto his spot) and the lowest of his skin */
+      /* (4 Dec 2026, measured on the bench, R20: levelled by his head and hips BONES, Meshy's sleeping take tipped his feet
+         down and the lowest of his skin (a heel) held his whole body some fifteen centimetres over the seat. He is laid by
+         what TOUCHES: the lowest of his head's skin and the lowest of his lower legs', each found along his length, made
+         level; then set down by the lowest of what rests (head, back, hips, legs), a centimetre into the cushion) */
+      const ax = new THREE.Vector3(hd.x - hp.x, 0, hd.z - hp.z); if (ax.lengthSq() < 1e-6) ax.set(0, 0, -1); ax.normalize();
+      const partOf = (nm) => /Head|Neck/.test(nm) ? 'head' : /Hand|Arm|Shoulder/.test(nm) ? 'arm' : /UpLeg/.test(nm) ? 'thigh' : /Leg|Foot|Toe/.test(nm) ? 'leg' : 'trunk';
+      const pts = [];
+      for (const q of P.lv[1]) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
+        const roles = q.skeleton.bones.map(b => partOf(b.name));
+        for (let i = 0; i < pos.count; i += 2) { let bi = 0, bw = -1; for (let c = 0; c < 4; c++) { const w = sw.getComponent(i, c); if (w > bw) { bw = w; bi = si.getComponent(i, c); } }
+          q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); pts.push([v.x, v.y, v.z, roles[bi] || 'trunk']); } }
+      let H = null, L = null;
+      for (const p of pts) { if (p[3] === 'head' && (!H || p[1] < H[1])) H = p; if (p[3] === 'leg' && (!L || p[1] < L[1])) L = p; }
+      let q0 = new THREE.Quaternion();
+      if (H && L) { const sH = (H[0] - hp.x) * ax.x + (H[2] - hp.z) * ax.z, sL = (L[0] - hp.x) * ax.x + (L[2] - hp.z) * ax.z;
+        const ang = Math.atan2(H[1] - L[1], sH - sL), side = new THREE.Vector3(0, 1, 0).cross(ax).normalize();
+        q0 = new THREE.Quaternion().setFromAxisAngle(side, ang); P.lieTilt = +(ang * 180 / Math.PI).toFixed(1); }
+      P.lieQuat = q0;
+      /* measured again with the levelling on: where his hips lie (brought onto his spot) and the lowest of what rests */
       P.model.quaternion.copy(P.lieQuat); P.group.updateMatrixWorld(true);
       P.head.getWorldPosition(hd); P.group.worldToLocal(hd); P.hips.getWorldPosition(hp); P.group.worldToLocal(hp);
       P.lieTurn = Math.PI - Math.atan2(hd.x - hp.x, hd.z - hp.z);
-      P.off.Lie_Side = [hp.x, hp.z];
-      const ys = [];
+      P.off[LIE_TAKE] = [hp.x, hp.z];
+      const ys = []; let low = Infinity;
       for (const q of P.lv[1]) { const pos = q.geometry.attributes.position; if (!pos) continue;
-        for (let i = 0; i < pos.count; i += 2) { q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); ys.push(v.y); } }
-      if (ys.length > 100) { ys.sort((a, b) => a - b); P.offY.Lie_Side = ys[Math.floor(ys.length * 0.01)] + 0.01; }
+        for (let i = 0; i < pos.count; i += 2) { q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); ys.push(v.y); if (v.y < low) low = v.y; } }
+      if (ys.length > 100) { ys.sort((a, b) => a - b); P.offY[LIE_TAKE] = ys[Math.floor(ys.length * 0.004)] + LIE_SINK; }
       P.model.quaternion.identity();
       for (const k in P.acts) { P.acts[k].setEffectiveWeight(keepW[k] || 0); P.acts[k].time = keepT[k]; }
       P.mixer.update(0); personSettle(P);
-      P.lieRead = { turn: +P.lieTurn.toFixed(3), tilt: P.lieTilt, offY: P.offY.Lie_Side != null ? +P.offY.Lie_Side.toFixed(3) : null };
+      P.lieRead = { take: LIE_TAKE, turn: +P.lieTurn.toFixed(3), tilt: P.lieTilt, offY: P.offY[LIE_TAKE] != null ? +P.offY[LIE_TAKE].toFixed(3) : null,
+                    head: H ? +H[1].toFixed(3) : null, leg: L ? +L[1].toFixed(3) : null, low: +low.toFixed(3) };
     }
+    /* ================================================================ DARREN'S EYES ROLLED UP (the plan's 5, beat 1: "his
+       eyes roll up (the whites)"): each of his two bodies' sheets swapped for its own copy with the irises painted out to
+       his whites (people/eyes.py: p52darreneyes for the near body, p52darrenheyes for the full one, each in its own layout);
+       loaded once, the first time it is asked for; given back at once (the original sheets are kept, never disposed) */
+    const EYES = { tex: {}, orig: new Map(), want: false };
+    function darrenEyes(on) {
+      EYES.want = !!on;
+      const P = cast.darren; if (!P || !P.ready) return;
+      for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) {
+        const skins = P.lv[lv]; if (!skins || !skins.length) continue;
+        if (on && !EYES.tex[key] && have(key)) { EYES.tex[key] = 'loading';
+          loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true;
+            madeTex.push(tx); EYES.tex[key] = tx; if (EYES.want) darrenEyes(true); }).catch(() => { EYES.tex[key] = null; }); }
+        const tx = EYES.tex[key];
+        for (const q of skins) for (const m of [].concat(q.material)) { if (!m) continue;
+          if (!EYES.orig.has(m)) EYES.orig.set(m, m.map);
+          const want = on && tx && tx !== 'loading' ? tx : EYES.orig.get(m);
+          if (want && m.map !== want) { m.map = want; m.needsUpdate = true; } }
+      }
+    }
+
     /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
     function lieTilt(P, on) { if (!P || !P.model) return; if (on && P.lieQuat) P.model.quaternion.copy(P.lieQuat); else P.model.quaternion.identity(); }
 
@@ -6137,8 +6211,8 @@
       P.hidden = false;
       /* (Darren seated: his group on the floor, the seat his takes' own (seatDown); lying: on the bench's top, turned so his
          head lies at its -z end, in Lie_Side) */
-      if (P === cast.darren && st.sit) { put(P, st.x, st.z, st.ry, 0); take(P, DARREN_REST, 0.4); lieTilt(P, false); }
-      else if (P === cast.darren && st.lie) { put(P, st.x, st.z, P.lieTurn != null ? P.lieTurn : st.ry, st.y != null ? st.y : BENCH.seat); take(P, 'Lie_Side', 0); lieTilt(P, true); }
+      if (P === cast.darren && st.sit) { put(P, st.x, st.z, st.ry, 0); hold(P, DARREN_REST, REST_WIN[0], REST_WIN[1], 0.4, REST_WIN[2]); lieTilt(P, false); }
+      else if (P === cast.darren && st.lie) { put(P, st.x, st.z, P.lieTurn != null ? P.lieTurn : st.ry, st.y != null ? st.y : BENCH.seat); hold(P, LIE_TAKE, LIE_WIN[0], LIE_WIN[1], 0, LIE_WIN[2]); lieTilt(P, true); }
       else put(P, st.x, st.z, st.ry, st.y != null ? st.y : (P.home && P.home.y) || 0);
       if (P.ready) P.group.visible = true;
     }
@@ -6300,8 +6374,8 @@
        height it is read at: v7.5; each a press on the thing itself: v14.7). TODO-WORLD gives each its real place */
     const SPOT = {
       table: { x: TABLE.x, y: TABLE.top + 0.1, z: TABLE.z },
-      bench: { x: (BENCH.x0 + BENCH.x1) / 2, y: BENCH.seat + 0.2, z: -0.4 },
-      head:  { x: (BENCH.x0 + BENCH.x1) / 2, y: BENCH.seat + 0.25, z: -2.1 },            // his head, lying on the bench (his forehead)
+      bench: { x: DARREN_SIT.x - 0.12, y: BENCH.seat + 0.55, z: BENCH.cz },               // on him where he sits (his chest)
+      head:  { x: STATION.tug.darren.x, y: 0.18, z: -2.25 },                            // his forehead, lying on the floor (R20; laid: read from his head, headSpot)
       tap:   { x: things.tap.position.x, y: COUNTER.top + 0.2, z: things.tap.position.z },
       chair: { x: TABLE.x - 0.8, y: 0.6, z: TABLE.z },
       amulet: { x: TABLE.x, y: TABLE.top + 0.05, z: TABLE.z }
@@ -6376,16 +6450,29 @@
 
     /* ================================================================ PLAY I · KEEP HIM SAFE (the plan's 5, beat 2) */
     const safe52 = { tableK: 0 };
+    /* DARREN AS THE TAKING-OVER LEFT HIM (the plan's 5, beat 2: "half-slumped on the bench seat, shaking, eyes half open,
+       white"): his Taken take held in its stretch that clears the backrest (TAKEN_WIN, c_cast.js: R20), his eyes rolled up;
+       laid on the bench, his lying (c_cast.js standAt), his eyes still rolled up, until the call brings him back */
+    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); }
+    function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
+    /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
+    function headSpot(P) { if (!P || !P.head) return; if (P.mixer) P.mixer.update(0); P.group.updateMatrixWorld(true); const v = new THREE.Vector3(); P.head.getWorldPosition(v);
+      SPOT.head.x = v.x; SPOT.head.y = v.y + 0.09; SPOT.head.z = v.z - 0.04; }
+    function darrenBack() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); darrenEyes(false); lyingSolid(false); }
+    function lyingSolid(on) { if (things.darrenSolid) things.darrenSolid.position.y = on ? 0.6 : -5; }
     function safeBegin(found) {
       lookAt0(LOOK_OF.safe); warm('safe');
       for (const c of found) play.found.add(c);
       if (play.found.has('t')) safe52.tableK = 1;
       tableAt(safe52.tableK);
+      if (play.found.has('l')) darrenLaid(); else darrenTaken();
       if (kit && kit.vision) kit.vision(false);
       objectiveFor({ complete: false });
     }
     /* the table slides clear of him (no hands drawn: R17), on the wall clock */
-    function tableAt(k) { if (things.table) { things.table.position.x = TABLE.x - 0.9 * k; } if (things.tableSolid) things.tableSolid.position.x = TABLE.x - 0.9 * k; }
+    /* (WORLD's own: the table slid clear toward the window with its cups, its pool and its collision; c_play's first one slid
+       it 0.9 m along -x, onto his chair) */
+    function tableAt(k) { if (WORLD.tableAt) WORLD.tableAt(k); }
     function moveTable() {
       if (phase !== 'safe' || play.busy || play.found.has('t')) return false;
       got('t'); kit.objective(null, { complete: true });
@@ -6397,8 +6484,10 @@
     function layDown() {
       if (phase !== 'safe' || play.busy || !play.found.has('t') || play.found.has('l')) return false;
       got('l'); kit.objective(null, { complete: true });
-      standAt(cast.darren, STATION.tug.darren);                // (he slides down onto his side: his own take, TODO-CAST/PLAY)
-      objectiveFor();
+      /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12) */
+      play.busy = true; const run = play.run;
+      if (kit.fade) kit.fade(1, 0.3);
+      after(0.4, () => { if (!live(run)) return; darrenLaid(); if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
       return true;
     }
     function checkOn() {
@@ -6430,7 +6519,9 @@
     function clockOf(k) { const m0 = TUG.from[0] * 60 + TUG.from[1], m1 = TUG.to[0] * 60 + TUG.to[1], m = Math.round(m0 + (m1 - m0) * c01(k)); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
     function tugBegin() {
       lookAt0(LOOK_OF.tug); warm('tug');
-      worldPhase('tug');
+      worldPhase('tug'); darrenLaid();
+      /* (looking down at his forehead from where he stands at Darren's head) */
+      { const H = SPOT.head, dx = H.x - yaw.position.x, dz = H.z - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(H.y - EYE, Math.hypot(dx, dz)); }
       if (WORLD.clock) WORLD.clock(clockOf(0));
       objectiveFor({ complete: false });
       const run = play.run;
@@ -6448,7 +6539,7 @@
 
     /* ================================================================ PLAY III · SIT WITH HIM (the plan's 5, beat 6) */
     function sitBegin(found) {
-      lookAt0(LOOK_OF.sit); warm('sit');
+      lookAt0(LOOK_OF.sit); warm('sit'); darrenBack();
       for (const c of found) play.found.add(c);
       if (WORLD.clock) WORLD.clock(clockOf(1));
       if (kit && kit.vision) kit.vision(false);
@@ -6542,7 +6633,9 @@
       if (kit && kit.captions) kit.captions(null);
       if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
       playClear();
-      safe52.tableK = R.p === 'safe' ? 0 : 1; tableAt(safe52.tableK);
+      /* (the table: where it stands in `safe` until he moves it; slid clear while Darren lies on the floor (`tug`); back between
+         them once he sits up again (`sit`, `ask`: put back in the black after the call) */
+      safe52.tableK = R.p === 'tug' ? 1 : 0; tableAt(safe52.tableK);
       worldPhase(R.p);
       if (R.p === 'safe') safeBegin(R.found);
       else if (R.p === 'tug') tugBegin();
@@ -6750,27 +6843,6 @@
         end() { F1.film = ''; }
       };
     }
-    /* ================================================================ DARREN'S EYES ROLLED UP (the plan's 5, beat 1: "his
-       eyes roll up (the whites)"): each of his two bodies' sheets swapped for its own copy with the irises painted out to
-       his whites (people/eyes.py: p52darreneyes for the near body, p52darrenheyes for the full one, each in its own layout);
-       loaded once, the first time it is asked for; given back at once (the original sheets are kept, never disposed) */
-    const EYES = { tex: {}, orig: new Map(), want: false };
-    function darrenEyes(on) {
-      EYES.want = !!on;
-      const P = cast.darren; if (!P || !P.ready) return;
-      for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) {
-        const skins = P.lv[lv]; if (!skins || !skins.length) continue;
-        if (on && !EYES.tex[key] && have(key)) { EYES.tex[key] = 'loading';
-          loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true;
-            madeTex.push(tx); EYES.tex[key] = tx; if (EYES.want) darrenEyes(true); }).catch(() => { EYES.tex[key] = null; }); }
-        const tx = EYES.tex[key];
-        for (const q of skins) for (const m of [].concat(q.material)) { if (!m) continue;
-          if (!EYES.orig.has(m)) EYES.orig.set(m, m.map);
-          const want = on && tx && tx !== 'loading' ? tx : EYES.orig.get(m);
-          if (want && m.map !== want) { m.map = want; m.needsUpdate = true; } }
-      }
-    }
-
     /* ================================================================ THE OPENING, "AFTER CLOSING" (the plan's 5, beat 1;
        its clock OP52 is z_tail.js's). Black, his voice ("This was my third year under Grandmaster Pho."); then from across the
        road the café's last lights, the CLOSED sign on the door's glass still swinging where Darren has just turned it, Darren
@@ -6815,10 +6887,12 @@
       if (t < T.turn) {
         const spk = [['dr52o1', T.dr52o1], ['dr52o2', T.dr52o2], ['dr52o3', T.dr52o3]].find(([k, s0]) => t >= s0 - 0.2 && t < s0 + SECS[k] + 0.3);
         if (spk) pose(P, 'Sitting_Answering_Questions', DTALK.from + ((t - spk[1] + 0.2) % DTALK.len), false);
-        else pose(P, DARREN_REST, t, true);
+        else pose(P, DARREN_REST, winT(REST_WIN, t), false);
         darrenEyes(false); return; }
-      /* THE TAKING-OVER: Meshy's own take from its start; his eyes roll up as his head tips back */
-      pose(P, 'Taken', t - T.turn, false);
+      /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN_WIN, R20: past 4 s it leans him
+         back through the backrest), then there and back in it; his eyes roll up as his head tips back */
+      const tk = t - T.turn;
+      pose(P, 'Taken', tk < TAKEN_WIN[0] ? tk : winT(TAKEN_WIN, tk - TAKEN_WIN[0]), false);
       darrenEyes(t - T.turn > TAKEN_EYES);
     }
     /* (Darren's seated talk is played in its quieter stretch: its head turns to 53 degrees at its widest, past what Chad has
@@ -6989,7 +7063,7 @@
       onVision,
       plan: { CAFE_IN, COUNTER, BENCH, TABLE, STREET, LANE, BUS, THAIRM, STATION, SPOT, FILMPLACE, WORLD },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze } },
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, lieTake } },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap(), world: WORLD.state() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,

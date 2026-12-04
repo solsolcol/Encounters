@@ -142,8 +142,8 @@
        height it is read at: v7.5; each a press on the thing itself: v14.7). TODO-WORLD gives each its real place */
     const SPOT = {
       table: { x: TABLE.x, y: TABLE.top + 0.1, z: TABLE.z },
-      bench: { x: (BENCH.x0 + BENCH.x1) / 2, y: BENCH.seat + 0.2, z: -0.4 },
-      head:  { x: (BENCH.x0 + BENCH.x1) / 2, y: BENCH.seat + 0.25, z: -2.1 },            // his head, lying on the bench (his forehead)
+      bench: { x: DARREN_SIT.x - 0.12, y: BENCH.seat + 0.55, z: BENCH.cz },               // on him where he sits (his chest)
+      head:  { x: STATION.tug.darren.x, y: 0.18, z: -2.25 },                            // his forehead, lying on the floor (R20; laid: read from his head, headSpot)
       tap:   { x: things.tap.position.x, y: COUNTER.top + 0.2, z: things.tap.position.z },
       chair: { x: TABLE.x - 0.8, y: 0.6, z: TABLE.z },
       amulet: { x: TABLE.x, y: TABLE.top + 0.05, z: TABLE.z }
@@ -218,16 +218,29 @@
 
     /* ================================================================ PLAY I · KEEP HIM SAFE (the plan's 5, beat 2) */
     const safe52 = { tableK: 0 };
+    /* DARREN AS THE TAKING-OVER LEFT HIM (the plan's 5, beat 2: "half-slumped on the bench seat, shaking, eyes half open,
+       white"): his Taken take held in its stretch that clears the backrest (TAKEN_WIN, c_cast.js: R20), his eyes rolled up;
+       laid on the bench, his lying (c_cast.js standAt), his eyes still rolled up, until the call brings him back */
+    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); }
+    function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
+    /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
+    function headSpot(P) { if (!P || !P.head) return; if (P.mixer) P.mixer.update(0); P.group.updateMatrixWorld(true); const v = new THREE.Vector3(); P.head.getWorldPosition(v);
+      SPOT.head.x = v.x; SPOT.head.y = v.y + 0.09; SPOT.head.z = v.z - 0.04; }
+    function darrenBack() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); darrenEyes(false); lyingSolid(false); }
+    function lyingSolid(on) { if (things.darrenSolid) things.darrenSolid.position.y = on ? 0.6 : -5; }
     function safeBegin(found) {
       lookAt0(LOOK_OF.safe); warm('safe');
       for (const c of found) play.found.add(c);
       if (play.found.has('t')) safe52.tableK = 1;
       tableAt(safe52.tableK);
+      if (play.found.has('l')) darrenLaid(); else darrenTaken();
       if (kit && kit.vision) kit.vision(false);
       objectiveFor({ complete: false });
     }
     /* the table slides clear of him (no hands drawn: R17), on the wall clock */
-    function tableAt(k) { if (things.table) { things.table.position.x = TABLE.x - 0.9 * k; } if (things.tableSolid) things.tableSolid.position.x = TABLE.x - 0.9 * k; }
+    /* (WORLD's own: the table slid clear toward the window with its cups, its pool and its collision; c_play's first one slid
+       it 0.9 m along -x, onto his chair) */
+    function tableAt(k) { if (WORLD.tableAt) WORLD.tableAt(k); }
     function moveTable() {
       if (phase !== 'safe' || play.busy || play.found.has('t')) return false;
       got('t'); kit.objective(null, { complete: true });
@@ -239,8 +252,10 @@
     function layDown() {
       if (phase !== 'safe' || play.busy || !play.found.has('t') || play.found.has('l')) return false;
       got('l'); kit.objective(null, { complete: true });
-      standAt(cast.darren, STATION.tug.darren);                // (he slides down onto his side: his own take, TODO-CAST/PLAY)
-      objectiveFor();
+      /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12) */
+      play.busy = true; const run = play.run;
+      if (kit.fade) kit.fade(1, 0.3);
+      after(0.4, () => { if (!live(run)) return; darrenLaid(); if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
       return true;
     }
     function checkOn() {
@@ -272,7 +287,9 @@
     function clockOf(k) { const m0 = TUG.from[0] * 60 + TUG.from[1], m1 = TUG.to[0] * 60 + TUG.to[1], m = Math.round(m0 + (m1 - m0) * c01(k)); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
     function tugBegin() {
       lookAt0(LOOK_OF.tug); warm('tug');
-      worldPhase('tug');
+      worldPhase('tug'); darrenLaid();
+      /* (looking down at his forehead from where he stands at Darren's head) */
+      { const H = SPOT.head, dx = H.x - yaw.position.x, dz = H.z - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(H.y - EYE, Math.hypot(dx, dz)); }
       if (WORLD.clock) WORLD.clock(clockOf(0));
       objectiveFor({ complete: false });
       const run = play.run;
@@ -290,7 +307,7 @@
 
     /* ================================================================ PLAY III · SIT WITH HIM (the plan's 5, beat 6) */
     function sitBegin(found) {
-      lookAt0(LOOK_OF.sit); warm('sit');
+      lookAt0(LOOK_OF.sit); warm('sit'); darrenBack();
       for (const c of found) play.found.add(c);
       if (WORLD.clock) WORLD.clock(clockOf(1));
       if (kit && kit.vision) kit.vision(false);
@@ -384,7 +401,9 @@
       if (kit && kit.captions) kit.captions(null);
       if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
       playClear();
-      safe52.tableK = R.p === 'safe' ? 0 : 1; tableAt(safe52.tableK);
+      /* (the table: where it stands in `safe` until he moves it; slid clear while Darren lies on the floor (`tug`); back between
+         them once he sits up again (`sit`, `ask`: put back in the black after the call) */
+      safe52.tableK = R.p === 'tug' ? 1 : 0; tableAt(safe52.tableK);
       worldPhase(R.p);
       if (R.p === 'safe') safeBegin(R.found);
       else if (R.p === 'tug') tugBegin();

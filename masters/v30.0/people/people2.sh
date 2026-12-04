@@ -24,6 +24,9 @@
 #   Sitting_Answering_Questions, Sit_and_Doze_Off, Chair_Sit_Idle_M: Meshy's library 307, 268, 33 on his rig
 #   Wake_Up_and_Look_Up, Sleep_Normally: Meshy's library 271, 267 (4 Dec: Lie_Side lay him 15 degrees head-down, his head off
 #   the bench's end; Wake_Up_and_Look_Up lies flat on his back, hands flat at his sides, then lifts his head: lying and coming round)
+#   sleep (269, in the same file as 267 and 271), Cough_While_Sleeping, Groan_Holding_Stomach_in_Sleep: Meshy's library 264, 265
+#   (4 Dec, R20: Sleep_Normally's hands held 10 to 15 cm over his chest on his body; the lying takes with the hands lower, measured
+#   on the bench before one is cast; 269 was bought a second time in lie3 by mistake, 3 credits, and is taken from lie2)
 cd "$(dirname "$0")/../../.."
 SRC=masters/v30.0/src/people
 prep() { # prep <in> <out> <sheet px> <log>
@@ -35,7 +38,8 @@ node tools/mergetakes.mjs merge $SRC/hair-$n-40000.glb $SRC/merged-$n.glb \
   $SRC/takes-$n-dstand.glb:Idle $SRC/takes-$n-walking.glb:Walking $SRC/takes-$n-dsit2.glb:Sit_Rest \
   $SRC/takes-$n-dtake.glb:Taken $SRC/takes-$n-dlie.glb:Lie_Side $SRC/takes-$n-dsitup2.glb:Sit_Up \
   $SRC/take-$n-lib.glb:Sitting_Answering_Questions,Sit_and_Doze_Off,Chair_Sit_Idle_M \
-  $SRC/take-$n-lie2.glb:Wake_Up_and_Look_Up,Sleep_Normally >> $log 2>&1 || { echo "merge failed (see $log)"; exit 1; }
+  $SRC/take-$n-lie2.glb:-,Sleep_Normally,Wake_Up_and_Look_Up,sleep \
+  $SRC/take-$n-lie3.glb:Cough_While_Sleeping,Groan_Holding_Stomach_in_Sleep,- >> $log 2>&1 || { echo "merge failed (see $log)"; exit 1; }
 if prep $SRC/merged-$n.glb $SRC/out-p52$n.glb 2048 $log; then rm $SRC/merged-$n.glb; else echo "prep failed (see $log)"; exit 1; fi
 # (NEARONLY=1: the near body alone, when only its takes changed; the full body has no takes of its own)
 if [ -z "$NEARONLY" ]; then PHEADK=${HHEADK:-1} prep $SRC/hair-rigged-$n.glb $SRC/out-p52${n}h.glb 2048 $log || { echo "full prep failed (see $log)"; exit 1; }; fi
