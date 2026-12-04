@@ -54,6 +54,12 @@
     { const S0 = at0('open', 'darren');
       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
         talk: 'Sitting_Answering_Questions', skins: { 0: 'p52darrenh' }, blobW: 0.8, blobD: 0.6,
+        /* (build 5: his talk's head turns laid half way back toward his rest's (the head damp Pho's talk has): at the far end
+           of the talk's turn, his face up and to one side, the skin of his throat folded over (a pale two-triangle patch in
+           every close shot of him talking: about 55 triangles within 14 cm of his neck turned inside out, tools/probes/
+           e5c2films.mjs FOLDS=1; his paint clean there, his seams holding). Smoothing his rig's weights at the throat moved
+           the fold to his collar each way it was tried (tools/wzone.mjs, kept for a rig that needs it) */
+        headDamp: { Sitting_Answering_Questions: [0.5] }, hdBones: ['Spine', 'neck', 'Head'],   // (about the talk's own middle; his rig's upper chest, neck and head)
         /* (hipOver 0.18, not the monks' 0.11: this body's trousers hang 19 cm under his hip joints, and set 11 cm over the
            seat they went 8 to 10 cm into the cushion; at 0.18 his talking hands rest on the table's top, not 2 cm into it: R20,
            measured) */

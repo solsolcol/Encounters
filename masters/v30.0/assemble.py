@@ -84,6 +84,10 @@ EDITS = [
     ("const PHO_LEVEL1 = { BLUE: 0.8, LAMP: 0.7, HOME: 0.55, NIGHT: 0.55, DAWN: 1 };",
      "const PHO_LEVEL1 = { CAFE: 0.7, STREET: 0.6, THAI: 0.6, LANE: 0.55, FIRST: 0.85 };"),
     ("kit.daylight(PRESETS[name] || LAMP, secs); } }", "kit.daylight(PRESETS[name] || CAFE, secs); } }"),
+    # (build 5) the head damp's bones named by the person where its rig names them otherwise (Darren's Meshy rig: Spine, the
+    # one under his neck, then neck and Head; a Mixamo rig's Spine2, Neck, Head as before, unchanged for everyone else)
+    ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
+     "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
 ]
 
 AT = ['open', 'safe', 'tug', 'call', 'teach', 'sit', 'endA', 'endB', 'endC', 'endD', 'card']

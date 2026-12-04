@@ -48,6 +48,15 @@ const LIMBS = process.env.LIMBS === '1', LIMBSRC = LIMBS ? fs.readFileSync(new U
    stands now) and his cup (a cylinder 6.5 cm round from its saucer to 10 cm over it): [the hands' least x, the deepest of his
    points in the table top, how many, the nearest of his hands to the cup's side (negative: inside), how many inside]) */
 const HANDX = process.env.HANDX === '1';
+const MATS = (process.env.MATS || '').split(',').filter(Boolean);
+/* (v30.0, build 5: TWINS=1: at each picture's moment, Darren's points that share one place in his bind (a seam's two sides)
+   read where his pose puts each: the groups whose points come apart, the worst first, with where they are and the bone each
+   follows most: a seam that opens as he moves) */
+const TWINS = process.env.TWINS === '1';
+/* (FOLDS=1: at each picture's moment, Darren's shown body's triangles within 14 cm of his throat that his pose turns inside out:
+   each triangle's face as posed against its face in the bind carried by the bone it follows most (negative: turned over), the
+   worst first, with where it is) */
+const FOLDS = process.env.FOLDS === '1';
 /* clipscan's own measure, its text read and made a function here */
 const CS = fs.readFileSync(new URL('./clipscan.mjs', import.meta.url), 'utf8'), A0 = CS.indexOf('const ANALYSE = '), A1 = CS.indexOf('\n};\n', A0);
 const ANALYSE = (0, eval)('(' + CS.slice(A0 + 'const ANALYSE = '.length, A1 + 2) + ')');
@@ -245,7 +254,52 @@ for (const job of JOBS) {
     if (PICS[job]) {
       await p.addStyleTag({ content: '#caption{display:none !important}' }).catch(() => {});
       for (const t of PICS[job]) { await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(p, 3); await p.waitForTimeout(SETTLE);
-        const f = `${OUT}/${job.replace(':', '')}-${VIEW}-${String(t.toFixed(2)).padStart(6, '0')}.png`; await p.screenshot({ path: f, timeout: 240000 }); log(job, 'picture', f); }
+        const f = `${OUT}/${job.replace(':', '')}-${VIEW}-${String(t.toFixed(2)).padStart(6, '0')}.png`; await p.screenshot({ path: f, timeout: 240000 }); log(job, 'picture', f);
+        if (FOLDS) log(job, 'folds at', t, JSON.stringify(await p.evaluate(() => { const P = window.__enc.stage.dbg.cast.darren, V3 = P.group.position.constructor, M4 = P.group.matrixWorld.constructor;
+          P.group.updateMatrixWorld(true); const nk = new V3(); const neck = P.bone && (P.bone.Neck || P.bone.neck); (neck || P.head).getWorldPosition(nk);
+          const out = [];
+          for (const [li, lv] of P.lv.entries()) for (const q of (lv || [])) { if (!q.isSkinnedMesh || !q.visible) continue; q.skeleton.update();
+            const pos = q.geometry.attributes.position, idx = q.geometry.index, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight;
+            const bones = q.skeleton.bones, inv = q.skeleton.boneInverses, n = idx ? idx.count : pos.count;
+            const pa = new V3(), pb = new V3(), pc = new V3(), ba = new V3(), bb = new V3(), bc = new V3(), m = new M4(), e = new V3();
+            let near = 0, over = 0; const worst = [];
+            for (let t = 0; t < n; t += 3) { const ia = idx ? idx.getX(t) : t, ib = idx ? idx.getX(t + 1) : t + 1, ic = idx ? idx.getX(t + 2) : t + 2;
+              q.getVertexPosition(ia, pa).applyMatrix4(q.matrixWorld); if (pa.distanceTo(nk) > 0.14) continue;
+              q.getVertexPosition(ib, pb).applyMatrix4(q.matrixWorld); q.getVertexPosition(ic, pc).applyMatrix4(q.matrixWorld); near++;
+              const fp = pb.clone().sub(pa).cross(pc.clone().sub(pa)); if (fp.length() < 1e-12) continue; fp.normalize();
+              ba.fromBufferAttribute(pos, ia).applyMatrix4(q.bindMatrix); bb.fromBufferAttribute(pos, ib).applyMatrix4(q.bindMatrix); bc.fromBufferAttribute(pos, ic).applyMatrix4(q.bindMatrix);
+              let best = 0, bw = -1; for (let c = 0; c < 4; c++) { const w = sw.getComponent(ia, c); if (w > bw) { bw = w; best = si.getComponent(ia, c); } }
+              m.multiplyMatrices(bones[best].matrixWorld, inv[best]);
+              const fb = bb.clone().sub(ba).cross(bc.clone().sub(ba)); if (fb.length() < 1e-12) continue; fb.transformDirection(m);
+              const d = fp.dot(fb); if (d < 0.2) { over++; worst.push([+d.toFixed(2), pa.clone().add(pb).add(pc).multiplyScalar(1 / 3).toArray().map(x => +x.toFixed(3)), bones[best].name, t / 3]); } }
+            worst.sort((x, y) => x[0] - y[0]); out.push({ level: li, near, turned: over, worst: worst.slice(0, 6), ids: worst.filter(w => w[0] < 0).map(w => w[3]), at: worst.filter(w => w[0] < 0).map(w => [w[3], ...w[1]]) }); }
+          return { neck: nk.toArray().map(x => +x.toFixed(3)), out }; })));
+        if (TWINS) log(job, 'twins at', t, JSON.stringify(await p.evaluate(() => { const P = window.__enc.stage.dbg.cast.darren, V3 = P.group.position.constructor, v = new V3(), out = [];
+          P.group.updateMatrixWorld(true);
+          for (const [li, lv] of P.lv.entries()) for (const q of (lv || [])) { if (!q.isSkinnedMesh) continue; const shown = q.visible;
+            const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight, names = q.skeleton.bones.map(b => b.name);
+            q.skeleton.update(); const groups = new Map();
+            for (let i = 0; i < pos.count; i++) { const k = Math.round(pos.getX(i) * 1e4) + ',' + Math.round(pos.getY(i) * 1e4) + ',' + Math.round(pos.getZ(i) * 1e4); let g = groups.get(k); if (!g) groups.set(k, g = []); g.push(i); }
+            let n2 = 0, worst = []; for (const g of groups.values()) { if (g.length < 2) continue; n2++;
+              const ps = g.map(i => { q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); return v.clone(); });
+              let d = 0; for (let a = 0; a < ps.length; a++) for (let b = a + 1; b < ps.length; b++) d = Math.max(d, ps[a].distanceTo(ps[b]));
+              if (d > 0.001) { let best = -1, bw = -1; for (let c = 0; c < 4; c++) { const w = sw.getComponent(g[0], c); if (w > bw) { bw = w; best = si.getComponent(g[0], c); } }
+                worst.push([+(d * 1000).toFixed(1), ps[0].toArray().map(x => +x.toFixed(3)), names[best] || '?', g.length]); } }
+            worst.sort((a, b) => b[0] - a[0]);
+            out.push({ level: li, shown, verts: pos.count, twinGroups: n2, apart: worst.length, worst: worst.slice(0, 12) }); }
+          return out; })));
+        /* (v30.0, build 5: MATS=unlit,normals: the same moment again with Darren drawn by his paint alone (unlit) and by his
+           shape alone (grey, lit, no paint), to tell a mark in his paint from one in his surface; his own materials put back) */
+        for (const mode of MATS) {
+          await p.evaluate((mode) => { const P = window.__enc.stage.dbg.cast.darren, keep = window.__keepMats = window.__keepMats || new Map();
+            P.group.traverse(q => { if (!q.isMesh) return; if (!keep.has(q)) keep.set(q, q.material); const m0 = keep.get(q), m = m0.clone();
+              if (mode === 'unlit') { if (m.emissive) { m.emissive.setRGB(1, 1, 1); m.emissiveMap = m0.map; m.emissiveIntensity = 1; } if (m.color) m.color.setRGB(0, 0, 0); }
+              else { m.map = null; if (m.color) m.color.setRGB(0.75, 0.75, 0.75); m.roughness = 1; m.metalness = 0; }
+              q.material = m; }); }, mode);
+          await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(p, 3); await p.waitForTimeout(SETTLE);
+          const g = f.replace(/\.png$/, '-' + mode + '.png'); await p.screenshot({ path: g, timeout: 240000 }); log(job, 'picture', g);
+          await p.evaluate(() => { const keep = window.__keepMats; if (keep) for (const [q, m] of keep) q.material = m; }); }
+      }
     }
     if (MODE !== 'pics') { const f = `${OUT}/${VIEW}-${MODE}-${job.replace(':', '')}.json`; fs.writeFileSync(f, JSON.stringify(res)); log(job, res.rows.length, 'rows,', res.clips.length, 'clip scans ->', f); }
     if (errs.length) log(job, 'errs', JSON.stringify(errs.slice(0, 6)));
