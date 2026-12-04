@@ -2896,6 +2896,11 @@ const gateDrag = async (k, id = 21) => { const L = k * 0.34 * C.h, y0 = C.y + L 
    in time, it is answered; strength drains while held and its end always comes; the knot never passes the cap. Each by REAL
    pointer events on the overlay (one finger, its own id) and the real keyboard, waiting on the event's own state. Absent
    (every kind above has run, and the briefing picture opened): its layer untouched, as it shipped */
+/* (sanity HELD through the tug of war's and the rhythm game's checks, as the tag mode's block holds it: the fixture's ghost
+   drains it all the while, and at build 9, the run longer by the rhythm game's proofs, it fainted inside tugSpent (an abort at
+   half a second) and again before the tag block, whose button was then never shown. Nothing in these two blocks reads
+   sanity: their prices are paid on awareness) */
+await p.evaluate(() => { const E = window.__enc; E.stats.sanity = 100; window.__evPin = setInterval(() => { if (E.stats.sanity < 50) E.stats.sanity = 100; }, 1000); });
 K.tugAbsent = await p.evaluate(() => { const el = document.getElementById('evTug'); return !!el && el.className === 'hide' && el.getAttribute('style') === null; });
 {
   const tag = () => p.evaluate(() => window.__tg);
@@ -3092,6 +3097,7 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     if (!K.rhythmChartGrid || !K.rhythmChartHarder) console.log('rhythm chart', JSON.stringify({ n: CH.length, onGrid, noOverlap, gapEarly: q(...early), gapLate: q(...late), holdEarly: holdOf(...early), holdLate: holdOf(...late), firstChord, chordsLate: chordsAt.filter(t => t >= late[0]).length })); }
 }
 console.log('rhythm:', JSON.stringify(Object.fromEntries(Object.entries(K).filter(([k]) => /^rhythm/.test(k)))));
+await p.evaluate(() => { clearInterval(window.__evPin); window.__enc.stats.sanity = 100; });
 /* S39 · SURFACE: a finger dragging up climbs back; left alone it slips — sanity paid, never under the floor — and
    after `secs` it gives up for him (never a soft-lock) */
 r = await runEvent({ kind: 'surface', secs: 40, start: 0.3, sink: 0.04, pull: 0.04, goal: 0.8, hold: 0.2, lead: 0.2 }, async () => {
