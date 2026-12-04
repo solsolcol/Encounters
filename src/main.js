@@ -6975,8 +6975,11 @@ function rhythmLose(e, n, how) {
   if (c > 0) { rep.paid = evCut(-c); kitAward(o.costStat, rep.paid, EV_PRICE); e.rPaid += rep.paid; e.rPaidAbs += c; }
   L.flash = e.rc; L.flashKind = 'miss';
   rhythmWord(e, n.lane, how === 'missed' ? (o.missWord || T('event.rhythmMiss')) : (o.throughWord || T('event.rhythmLetGo')), 'miss');
-  snd('beatmiss', 0.4); if (o.haptic !== false) haptic([30, 22, 40]);
-  kitFlashSet({ color: 'rgba(150,20,16,0.26)', secs: 0.22 });
+  /* (the sound, the buzz and the red edge once in a quarter second at most: near the end bars can be lost four a second, and
+     each its own sound piled into a din; the pad's flash and its word stay every bar's) */
+  if (!(e.rc < (e.rLoseFxAt || -9))) { e.rLoseFxAt = e.rc + 0.25;
+    snd('beatmiss', 0.4); if (o.haptic !== false) haptic([30, 22, 40]);
+    kitFlashSet({ color: 'rgba(150,20,16,0.26)', secs: 0.22 }); }
   e.rLog.push(rep);
   rhythmCall(o.onMiss, rep);
 }
@@ -7048,6 +7051,8 @@ function evRhythmFrame(e, o, wdt) {
   const now = performance.now() / 1000;
   if (!e.rcWall) e.rcWall = now;
   const step = Math.min(1.0, Math.max(0, now - e.rcWall)); e.rcWall = now; e.rc += step;
+  /* (its music not yet decoded at START, or the audio not yet running: tried again each frame, begun where the chart is) */
+  if (o.music && !e.mSrc && !muted && e.rc < e.rLast && actx && actx.state === 'running') rhythmMusicStart(e, Math.max(0, e.rc));
   if (e.mSrc && actx && actx.state === 'running') {
     const mp = actx.currentTime - e.mT0;
     if (Math.abs(mp - e.rc) > 0.3) rhythmMusicStart(e, e.rc); else e.rc = mp;
@@ -7156,6 +7161,8 @@ function rhythmDraw(e, o, t, held, state) {
   }
   for (let i = Math.max(0, e.rIdx - 24); i < e.rIdx; i++) { const n = e.rNotes[i]; if (n.res === 'missed' || n.res === 'through' || n.res === 'held') vis.push([n, 1 - (rhythmAt(e, n.t0) - Dn)]); }
   vis.sort((a, b) => a[1] - b[1]);
+  /* (a bar run past the line is cut off just under the pads, so it never slides down over the words and the strength bar) */
+  x2.save(); x2.beginPath(); x2.rect(0, 0, W, Ly + Math.min(laneW * 0.3, 34) + 4); x2.clip();
   for (const [n, sh0] of vis) {
     const caught = n.res === 'held', lost = n.res === 'missed' || n.res === 'through', gone = n.res === 'clean' || n.res === 'dropped';
     if (gone) continue;
@@ -7177,6 +7184,7 @@ function rhythmDraw(e, o, t, held, state) {
       if (!lost) { x2.strokeStyle = 'rgba(255,255,255,0.9)'; x2.lineWidth = 1 + g; x2.beginPath(); x2.moveTo(a[0], a[1] - hh); x2.lineTo(b[0], b[1] - hh); x2.stroke(); }
     }
   }
+  x2.restore();
   /* the line and the three pads: each its colour's ring, lit while its lane is held, a burst on a catch or a clean let-go,
      red on a loss; its key's letter where the pointer is fine */
   x2.strokeStyle = 'rgba(255,255,255,0.55)'; x2.lineWidth = 2;

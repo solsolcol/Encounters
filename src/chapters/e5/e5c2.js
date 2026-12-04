@@ -6681,7 +6681,7 @@
     function tugBegin() {
       lookAt0(LOOK_OF.tug); warm('tug');
       if (kit && kit.vision) kit.vision(false);
-      tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0; tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false;
+      tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0; tug52.yankAt = 0; tug52.oofAt = 0; tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false;
       worldPhase('tug'); darrenLaid();
       /* (looking down at his forehead from where he stands at Darren's head) */
       { const H = SPOT.head, dx = H.x - yaw.position.x, dz = H.z - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(H.y - EYE, Math.hypot(dx, dz)); }
@@ -6727,8 +6727,10 @@
       /* (a bar missed or held past its end: the line yanked back and the breath knocked out of him; one let go too soon only
          slips, a smaller sound) */
       if (rep && rep.result === 'dropped') { sfx52('u52creak', 0.12, 0); return; }
-      sfx52('u52yank', 0.32, 0); shake52.jolt = 1;
-      const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.36, 0); }); if (kit && kit.pulse) kit.pulse({ kick: true });
+      shake52.jolt = 1;
+      /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
+      if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
+      if (dayClock.t >= (tug52.oofAt || 0)) { tug52.oofAt = dayClock.t + 1.5; const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.36, 0); }); }
     }
     function tugDone() {
       if (kit && kit.pulse) kit.pulse(null);
