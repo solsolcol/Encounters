@@ -54,22 +54,35 @@
        his hips in his own frame (P.lieTurn: the turn that lays his head toward -z) and the lowest of his skin (its first
        hundredth, so a hand hanging off is not the bench), brought to the bench's top less a centimetre of give */
     const LIE_AT = 1.0;
+    /* (4 Dec 2026, photographed on the bench: Meshy's Lie_Side lays him about fifteen degrees head-down in its own frame, his
+       head drooping off the bench's end and his hips in the air. The whole body is LEVELLED, never a bone bent: the turn
+       that lays his head-to-hips line flat (P.lieQuat), on his model while he lies (lieTilt), measured with it on) */
     function darrenLie(P) {
       if (!P.acts.Lie_Side || !P.lv[1] || !P.head || !P.hips) return;
       const keepW = Object.assign({}, P.w), keepT = {}; for (const k in P.acts) keepT[k] = P.acts[k].time;
       for (const k in P.acts) P.acts[k].setEffectiveWeight(k === 'Lie_Side' ? 1 : 0);
-      P.acts.Lie_Side.time = LIE_AT; P.mixer.update(0); P.model.position.set(0, 0, 0); P.group.updateMatrixWorld(true);
+      P.acts.Lie_Side.time = LIE_AT; P.mixer.update(0); P.model.position.set(0, 0, 0); P.model.quaternion.identity(); P.group.updateMatrixWorld(true);
       const v = new THREE.Vector3(), hd = new THREE.Vector3(), hp = new THREE.Vector3();
       P.head.getWorldPosition(hd); P.group.worldToLocal(hd); P.hips.getWorldPosition(hp); P.group.worldToLocal(hp);
+      const d = hd.clone().sub(hp), dh = new THREE.Vector3(d.x, 0, d.z);
+      P.lieQuat = dh.lengthSq() > 1e-6 ? new THREE.Quaternion().setFromUnitVectors(d.clone().normalize(), dh.clone().normalize()) : new THREE.Quaternion();
+      P.lieTilt = +(Math.atan2(d.y, dh.length()) * 180 / Math.PI).toFixed(1);
+      /* measured again with the levelling on: where his hips lie (brought onto his spot) and the lowest of his skin */
+      P.model.quaternion.copy(P.lieQuat); P.group.updateMatrixWorld(true);
+      P.head.getWorldPosition(hd); P.group.worldToLocal(hd); P.hips.getWorldPosition(hp); P.group.worldToLocal(hp);
       P.lieTurn = Math.PI - Math.atan2(hd.x - hp.x, hd.z - hp.z);
+      P.off.Lie_Side = [hp.x, hp.z];
       const ys = [];
       for (const q of P.lv[1]) { const pos = q.geometry.attributes.position; if (!pos) continue;
         for (let i = 0; i < pos.count; i += 2) { q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); ys.push(v.y); } }
       if (ys.length > 100) { ys.sort((a, b) => a - b); P.offY.Lie_Side = ys[Math.floor(ys.length * 0.01)] + 0.01; }
+      P.model.quaternion.identity();
       for (const k in P.acts) { P.acts[k].setEffectiveWeight(keepW[k] || 0); P.acts[k].time = keepT[k]; }
       P.mixer.update(0); personSettle(P);
-      P.lieRead = { turn: +P.lieTurn.toFixed(3), offY: P.offY.Lie_Side != null ? +P.offY.Lie_Side.toFixed(3) : null };
+      P.lieRead = { turn: +P.lieTurn.toFixed(3), tilt: P.lieTilt, offY: P.offY.Lie_Side != null ? +P.offY.Lie_Side.toFixed(3) : null };
     }
+    /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
+    function lieTilt(P, on) { if (!P || !P.model) return; if (on && P.lieQuat) P.model.quaternion.copy(P.lieQuat); else P.model.quaternion.identity(); }
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Grandmaster Pho is always in
@@ -81,8 +94,8 @@
       P.hidden = false;
       /* (Darren seated: his group on the floor, the seat his takes' own (seatDown); lying: on the bench's top, turned so his
          head lies at its -z end, in Lie_Side) */
-      if (P === cast.darren && st.sit) { put(P, st.x, st.z, st.ry, 0); take(P, DARREN_REST, 0.4); }
-      else if (P === cast.darren && st.lie) { put(P, st.x, st.z, P.lieTurn != null ? P.lieTurn : st.ry, st.y != null ? st.y : BENCH.seat); take(P, 'Lie_Side', 0.4); }
+      if (P === cast.darren && st.sit) { put(P, st.x, st.z, st.ry, 0); take(P, DARREN_REST, 0.4); lieTilt(P, false); }
+      else if (P === cast.darren && st.lie) { put(P, st.x, st.z, P.lieTurn != null ? P.lieTurn : st.ry, st.y != null ? st.y : BENCH.seat); take(P, 'Lie_Side', 0); lieTilt(P, true); }
       else put(P, st.x, st.z, st.ry, st.y != null ? st.y : (P.home && P.home.y) || 0);
       if (P.ready) P.group.visible = true;
     }

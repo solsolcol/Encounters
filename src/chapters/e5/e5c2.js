@@ -256,10 +256,10 @@
       'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
       'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
       /* <<< this chapter's own keys <<< */
-      /* the shared cast's reuse and stand-ins (masters/v30.0/parts/c_cast.js), each declared in `reuseInEpisode`:
-         Grandmaster Pho as episode 4 and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his
-         crossed legs; and Darren's stand-in until his own body lands (TODO-CAST) */
-      'pho', 'w3pholap', 'p4ravi', 'p4ravim', 'p4ravih'
+      /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
+         and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's
+         stand-in, Ravi, went when Darren's own body landed: 4 Dec 2026) */
+      'pho', 'w3pholap'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
@@ -267,12 +267,8 @@
        own model lands */
     reuseInEpisode: {
       pho: "Grandmaster Pho, Chad's own model, as episode 4 chapters 3 to 5 and episode 5 chapter 1 cast him (his look D): seated cross-legged in his room in Thailand on the call, framed head and shoulders (the plan's 4 and 10)",
-      w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall, as episode 5 chapter 1 seats him",
-      p4ravi: "STAND-IN for Darren until his own body lands (p52darren, CAST, M3): Ravi, Amma's son, met only in episode 4 chapter 4 and never in episode 5; standing only (he has no seated or lying take), so he is drawn where Darren stands and hidden where Darren sits or lies",
-      p4ravim: "Ravi's lighter body, with the stand-in", p4ravih: "Ravi's full body within 2.2 m, with the stand-in" },
-    placeholders: {
-      p4ravi: "Darren's stand-in: goes when p52darren lands (docs/V30.0-E5C2-BUILD.md M3)",
-      p4ravim: "Darren's stand-in (its lighter body)", p4ravih: "Darren's stand-in (its full body)" },
+      w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall, as episode 5 chapter 1 seats him" },
+    placeholders: {},
     items: [],
 
     musicVol: 0,
@@ -4247,10 +4243,8 @@
          cast.pho     Grandmaster Pho SEATED cross-legged on his cushion in his room in Thailand, in his look D (Chad's pick,
                       v24.52: "unlit, except for the robe"), as episode 5 chapter 1 seats him at Grace's table: framed head
                       and shoulders on the call, his hands never in the picture (the plan's 4: R17)
-         cast.darren  DARREN (the plan's 4). TODO-CAST: until his own body lands, Ravi of episode 4 chapter 4 (p4ravi, met
-                      there only, never in episode 5) wears the role, STANDING ONLY: he has no seated or lying take, so he is
-                      drawn only where Darren stands and hidden where Darren sits on the bench or lies on it (invisible is
-                      better than wrong: the play's presses and the films' shots stand on Darren's PLACE, never his body)
+         cast.darren  DARREN (the plan's 4), his own body (p52darren, made here at Meshy, R12): seated on the bench, lying on
+                      it, sitting up; his takes Meshy's own on his own rig
        Nobody is a block figure: a body is not drawn at all until its model has landed (v21.16). */
 
     /* ---------------------------------------------------------------- GRANDMASTER PHO'S LAWS, copied from episode 5
@@ -6083,15 +6077,55 @@
         win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: false, look: lookD, blobW: 1.05, blobD: 0.85,
         talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD, cross: CROSS });
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
-    /* DARREN'S STAND-IN (TODO-CAST): Ravi as episode 4 chapter 4 stands him (his Idle_3, his Stand_and_Chat to talk, his full
-       body within 2.2 m: v26.5), standing; hidden wherever Darren sits or lies (worldPhase) */
-    const DARREN_KEY = 'p4ravi';
+    /* DARREN (the plan's 4; R8, "Darren but no apron"; R12, his second body made from the clean picture, every take Meshy's
+       own on his own rig, NO finger bones, played as they come; his hair smoothed here: people/hairsmooth.mjs MODE=radial,
+       masters/v30.0/people/RECORD.md). SEATED on the bench by his own body (episode 5 chapter 1's seatDown, as Grace on her
+       sofa): his group on the floor, each sitting take set down by his skin onto the bench's top (BENCH.seat), his soles on
+       the floor. LYING on his side on it (Lie_Side): his group on the bench's top, the take turned so his head lies at the
+       bench's -z end (BENCH.head) and set down by the lowest of his skin (darrenLie). His full body within 2.2 m and in close
+       shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
+    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Sit_and_Doze_Off)$/;
+    const DARREN_REST = 'Chair_Sit_Idle_M';
     { const S0 = at0('open', 'darren');
-      cast.darren = mkPerson(DARREN_KEY, S0.x, S0.z, S0.ry, { take: 'Idle_3', phase: 0.55,
-        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: 'p4ravih', 2: 'p4ravim' }, blobW: 0.8, blobD: 0.6, hidden: true });
+      cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
+        talk: 'Sitting_Answering_Questions', skins: { 0: 'p52darrenh' }, blobW: 0.8, blobD: 0.6,
+        seat: { y: BENCH.seat, takes: DARREN_SITS, down: Object.assign({}, MASTER_DOWN) } });
       cast.darren.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
-      /* (the stand-in can only stand: a station that sits or lies hides him) */
-      cast.darren.standOnly = true; }
+      cast.darren.ht = null;
+      whenReady(cast.darren, (P) => darrenLie(P)); }
+    /* LYING ON HIS SIDE ON THE BENCH: Lie_Side measured once on his own body (its moment LIE_AT): the way his head lies from
+       his hips in his own frame (P.lieTurn: the turn that lays his head toward -z) and the lowest of his skin (its first
+       hundredth, so a hand hanging off is not the bench), brought to the bench's top less a centimetre of give */
+    const LIE_AT = 1.0;
+    /* (4 Dec 2026, photographed on the bench: Meshy's Lie_Side lays him about fifteen degrees head-down in its own frame, his
+       head drooping off the bench's end and his hips in the air. The whole body is LEVELLED, never a bone bent: the turn
+       that lays his head-to-hips line flat (P.lieQuat), on his model while he lies (lieTilt), measured with it on) */
+    function darrenLie(P) {
+      if (!P.acts.Lie_Side || !P.lv[1] || !P.head || !P.hips) return;
+      const keepW = Object.assign({}, P.w), keepT = {}; for (const k in P.acts) keepT[k] = P.acts[k].time;
+      for (const k in P.acts) P.acts[k].setEffectiveWeight(k === 'Lie_Side' ? 1 : 0);
+      P.acts.Lie_Side.time = LIE_AT; P.mixer.update(0); P.model.position.set(0, 0, 0); P.model.quaternion.identity(); P.group.updateMatrixWorld(true);
+      const v = new THREE.Vector3(), hd = new THREE.Vector3(), hp = new THREE.Vector3();
+      P.head.getWorldPosition(hd); P.group.worldToLocal(hd); P.hips.getWorldPosition(hp); P.group.worldToLocal(hp);
+      const d = hd.clone().sub(hp), dh = new THREE.Vector3(d.x, 0, d.z);
+      P.lieQuat = dh.lengthSq() > 1e-6 ? new THREE.Quaternion().setFromUnitVectors(d.clone().normalize(), dh.clone().normalize()) : new THREE.Quaternion();
+      P.lieTilt = +(Math.atan2(d.y, dh.length()) * 180 / Math.PI).toFixed(1);
+      /* measured again with the levelling on: where his hips lie (brought onto his spot) and the lowest of his skin */
+      P.model.quaternion.copy(P.lieQuat); P.group.updateMatrixWorld(true);
+      P.head.getWorldPosition(hd); P.group.worldToLocal(hd); P.hips.getWorldPosition(hp); P.group.worldToLocal(hp);
+      P.lieTurn = Math.PI - Math.atan2(hd.x - hp.x, hd.z - hp.z);
+      P.off.Lie_Side = [hp.x, hp.z];
+      const ys = [];
+      for (const q of P.lv[1]) { const pos = q.geometry.attributes.position; if (!pos) continue;
+        for (let i = 0; i < pos.count; i += 2) { q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v); ys.push(v.y); } }
+      if (ys.length > 100) { ys.sort((a, b) => a - b); P.offY.Lie_Side = ys[Math.floor(ys.length * 0.01)] + 0.01; }
+      P.model.quaternion.identity();
+      for (const k in P.acts) { P.acts[k].setEffectiveWeight(keepW[k] || 0); P.acts[k].time = keepT[k]; }
+      P.mixer.update(0); personSettle(P);
+      P.lieRead = { turn: +P.lieTurn.toFixed(3), tilt: P.lieTilt, offY: P.offY.Lie_Side != null ? +P.offY.Lie_Side.toFixed(3) : null };
+    }
+    /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
+    function lieTilt(P, on) { if (!P || !P.model) return; if (on && P.lieQuat) P.model.quaternion.copy(P.lieQuat); else P.model.quaternion.identity(); }
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Grandmaster Pho is always in
@@ -6100,7 +6134,12 @@
     function standAt(P, st) {
       if (!P) return;
       if (!st || (P.standOnly && (st.sit || st.lie))) { P.hidden = true; P.group.visible = false; return; }
-      P.hidden = false; put(P, st.x, st.z, st.ry, st.y != null ? st.y : (P.home && P.home.y) || 0);
+      P.hidden = false;
+      /* (Darren seated: his group on the floor, the seat his takes' own (seatDown); lying: on the bench's top, turned so his
+         head lies at its -z end, in Lie_Side) */
+      if (P === cast.darren && st.sit) { put(P, st.x, st.z, st.ry, 0); take(P, DARREN_REST, 0.4); lieTilt(P, false); }
+      else if (P === cast.darren && st.lie) { put(P, st.x, st.z, P.lieTurn != null ? P.lieTurn : st.ry, st.y != null ? st.y : BENCH.seat); take(P, 'Lie_Side', 0); lieTilt(P, true); }
+      else put(P, st.x, st.z, st.ry, st.y != null ? st.y : (P.home && P.home.y) || 0);
       if (P.ready) P.group.visible = true;
     }
     function worldPhase(p, place = true) {
@@ -6711,12 +6750,123 @@
         end() { F1.film = ''; }
       };
     }
-    /* THE OPENING (the plan's 5, beat 1): the café's last lights from the five-foot way; inside, Darren across the table */
-    /* (its marks are its clock's, z_tail.js OP52: the cut inside after his voice over black) */
-    const picOpen = stubFilm('open', [key0(0, 'outside', FP.outside), key0(OP52.in, 'inside', FP.inside)], [[0, 'STREET'], [OP52.in, 'CAFE']],
-      (t) => { const P = cast.darren; if (!P) return;
-        /* (the stand-in stands at the door turning the sign until the cut inside, where Darren sits: hidden) */
-        if (t < OP52.in) { put(P, 2.0, 2.5, 0); f1Show(P, true); } else f1Show(P, false); });
+    /* ================================================================ DARREN'S EYES ROLLED UP (the plan's 5, beat 1: "his
+       eyes roll up (the whites)"): each of his two bodies' sheets swapped for its own copy with the irises painted out to
+       his whites (people/eyes.py: p52darreneyes for the near body, p52darrenheyes for the full one, each in its own layout);
+       loaded once, the first time it is asked for; given back at once (the original sheets are kept, never disposed) */
+    const EYES = { tex: {}, orig: new Map(), want: false };
+    function darrenEyes(on) {
+      EYES.want = !!on;
+      const P = cast.darren; if (!P || !P.ready) return;
+      for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) {
+        const skins = P.lv[lv]; if (!skins || !skins.length) continue;
+        if (on && !EYES.tex[key] && have(key)) { EYES.tex[key] = 'loading';
+          loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true;
+            madeTex.push(tx); EYES.tex[key] = tx; if (EYES.want) darrenEyes(true); }).catch(() => { EYES.tex[key] = null; }); }
+        const tx = EYES.tex[key];
+        for (const q of skins) for (const m of [].concat(q.material)) { if (!m) continue;
+          if (!EYES.orig.has(m)) EYES.orig.set(m, m.map);
+          const want = on && tx && tx !== 'loading' ? tx : EYES.orig.get(m);
+          if (want && m.map !== want) { m.map = want; m.needsUpdate = true; } }
+      }
+    }
+
+    /* ================================================================ THE OPENING, "AFTER CLOSING" (the plan's 5, beat 1;
+       its clock OP52 is z_tail.js's). Black, his voice ("This was my third year under Grandmaster Pho."); then from across the
+       road the café's last lights, the CLOSED sign on the door's glass still swinging where Darren has just turned it, Darren
+       behind it; the door close: he turns and goes back in (his walk, Meshy's own); INSIDE, his eyes from his chair across
+       the table: Darren on the bench, his three lines (his seated talk, Meshy's own, in its quieter stretch), a slow push in;
+       the cup on its saucer rattling (his arm out of the picture: R17, no hand drawn); back on Darren: the take of the
+       taking-over (stills, shakes, his head tipping back), his eyes rolling up to the whites as it does, the lens closing on
+       his face; then his own eyes (play's place and look), his line, the black. Every frame a function of the clock (v6.4) */
+    const OPW = { from: [1.15, 2.35], door: [1.6, 2.45], walk: [[1.6, 2.45], [1.95, 1.1], [2.05, -0.45]] };
+    const opOrig = { cup: null, sign: null };
+    function opRattle(t, on) {
+      const c = things.cupDarren; if (!c) return;
+      if (!opOrig.cup) opOrig.cup = { x: c.position.x, y: c.position.y, z: c.position.z, ry: c.rotation.y };
+      const O = opOrig.cup;
+      if (!on) { c.position.set(O.x, O.y, O.z); c.rotation.y = O.ry; return; }
+      /* (a hand's tremor through the cup: a few millimetres, several frequencies, the saucer's chatter; a function of t) */
+      const a = 0.0016 * on;
+      c.position.set(O.x + a * (Math.sin(t * 71.0) + 0.6 * Math.sin(t * 43.7)), O.y + 0.0006 * on * Math.abs(Math.sin(t * 59.3)), O.z + a * (Math.sin(t * 63.1 + 1.3) + 0.5 * Math.sin(t * 37.9)));
+      c.rotation.y = O.ry + 0.02 * on * Math.sin(t * 29.7);
+    }
+    function opSign(t, swing) {
+      const g = things.sign; if (!g) return;
+      if (!opOrig.sign) opOrig.sign = { rz: g.rotation.z };
+      g.rotation.z = opOrig.sign.rz + (swing > 0 ? 0.16 * Math.exp(-swing / 1.6) * Math.sin(swing * 5.2) : 0);
+    }
+    /* Darren, by the film's clock: at the door, walking in, seated (rest and talk), taken over */
+    function opDarren(t) {
+      const P = cast.darren; if (!P || !P.ready) return;
+      const T = OP52;
+      if (t < T.door + 0.35) {                                   // behind the door's glass, the sign just turned, looking out
+        put(P, OPW.door[0], OPW.door[1], 0, 0); f1Show(P, true); pose(P, 'Idle', t, true); return; }
+      if (t < T.in - 0.25) {                                     // he turns and goes back in toward the bench
+        const u = c01((t - T.door - 0.35) / Math.max(0.5, T.in - 0.25 - T.door - 0.35));
+        const W = OPW.walk, seg = u < 0.5 ? 0 : 1, v = seg ? (u - 0.5) * 2 : u * 2;
+        const x = lp(W[seg][0], W[seg + 1][0], v), z = lp(W[seg][1], W[seg + 1][1], v);
+        const ry = Math.atan2(W[seg + 1][0] - W[seg][0], W[seg + 1][1] - W[seg][1]);
+        const turn = c01((t - T.door - 0.35) / 0.5), ry0 = 0;
+        put(P, x, z, ry0 + angTo(ry0, ry) * smo(turn), 0); f1Show(P, true);
+        pose(P, 'Walking', (t - T.door) * 1.0, true); return; }
+      /* seated on the bench across the table from him */
+      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true);
+      if (t < T.turn) {
+        const spk = [['dr52o1', T.dr52o1], ['dr52o2', T.dr52o2], ['dr52o3', T.dr52o3]].find(([k, s0]) => t >= s0 - 0.2 && t < s0 + SECS[k] + 0.3);
+        if (spk) pose(P, 'Sitting_Answering_Questions', DTALK.from + ((t - spk[1] + 0.2) % DTALK.len), false);
+        else pose(P, DARREN_REST, t, true);
+        darrenEyes(false); return; }
+      /* THE TAKING-OVER: Meshy's own take from its start; his eyes roll up as his head tips back */
+      pose(P, 'Taken', t - T.turn, false);
+      darrenEyes(t - T.turn > TAKEN_EYES);
+    }
+    /* (Darren's seated talk is played in its quieter stretch: its head turns to 53 degrees at its widest, past what Chad has
+       called too much (56, e4c3); DTALK the window measured on his body, TODO: people/bodyfk.mjs) */
+    const DTALK = { from: 0.4, len: 3.2 };
+    const TAKEN_EYES = 2.2;
+    const picOpen = {
+      begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12'); },
+      frame(t) {
+        const T = OP52;
+        f1Look(t < T.in ? 'STREET' : 'CAFE');
+        opSign(t, t >= 0 ? t + 1.2 : 0);
+        opRattle(t, t >= T.cup && t < T.turn + 1.2 ? smo(c01((t - T.cup) / 0.3)) * (1 - smo(c01((t - T.turn - 0.6) / 0.6))) : 0);
+        opDarren(t);
+        f1Show(cast.pho, false);
+        f1Track(t, OP_KEYS());
+        f1Levels();
+      },
+      end() { F1.film = ''; opRattle(0, 0); opSign(0, 0); darrenEyes(false); }
+    };
+    /* the opening's camera (a function, so the keys read OP52 and the people where the film has put them) */
+    let opKeysMemo = null;
+    function OP_KEYS() {
+      if (opKeysMemo) return opKeysMemo;
+      const T = OP52, sitHead = [DARREN_SIT.x, 1.22, DARREN_SIT.z], chair = [HIS_CHAIR.x - 0.05, 1.18, HIS_CHAIR.z + 0.02];
+      opKeysMemo = [
+        /* across the road, the café's front, a slow drift in (black until T.up) */
+        { t: 0, name: 'road', eye: [0.25, GY_ROAD + 1.6, 9.4], at: [1.25, 1.35, 3.0], fp: 58, fd: 46, cut: true },
+        { t: T.door, name: 'road2', eye: [0.55, GY_ROAD + 1.6, 8.0], at: [1.4, 1.35, 3.0], fp: 54, fd: 43 },
+        /* the door: the sign on its glass, Darren behind it turning away */
+        { t: T.door, name: 'door', eye: [1.45, GY_WAY + 1.55, 5.6], at: [1.6, 1.4, 3.0], fp: 52, fd: 40, cut: true },
+        { t: T.in, name: 'door2', eye: [1.5, GY_WAY + 1.52, 4.7], at: [1.7, 1.3, 2.0], fp: 50, fd: 38 },
+        /* inside: his eyes from his chair, Darren across the table on the bench */
+        { t: T.in, name: 'table', eye: chair, at: [DARREN_SIT.x, 1.0, DARREN_SIT.z], fp: 54, fd: 44, cut: true },
+        { t: T.dr52o3, name: 'table2', eye: chair, at: [DARREN_SIT.x, 1.05, DARREN_SIT.z], fp: 50, fd: 40 },
+        { t: T.reach, name: 'face', eye: [chair[0] + 0.1, 1.2, chair[2]], at: sitHead, fp: 38, fd: 30 },
+        /* the cup on its saucer */
+        { t: T.cup, name: 'cup', eye: FILMPLACE.cups.eye, at: FILMPLACE.cups.at, fp: 40, fd: 32, cut: true },
+        { t: T.turn, name: 'cup2', eye: [1.1, 1.02, -1.25], at: FILMPLACE.cups.at, fp: 36, fd: 29 },
+        /* back on him: the taking-over, the lens closing on his face */
+        { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z], fp: 46, fd: 36, cut: true },
+        { t: T.eyes, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
+        /* his own eyes: where play begins (b_world's spawn), looking at Darren on the bench */
+        { t: T.eyes, name: 'his', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
+        { t: T.end, name: 'his2', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1 }
+      ];
+      return opKeysMemo;
+    }
     /* THE CALL (beat 4): his eye on the floor by the counter, Darren on the bench; the phone's eye on Grandmaster Pho */
     /* (its marks are its clock's, z_tail.js CL52: the cut to Thailand as Grandmaster Pho answers) */
     const picCall = stubFilm('call', [key0(0, 'floor', FP.floor), key0(CL52.thai, 'thailand', FP.phone, { fp: 46, fd: 40 })], [[0, 'CAFE'], [CL52.thai, 'THAI']],
@@ -6913,20 +7063,46 @@
      take has landed: y_endings.js capLine); FILMS cues each take by its literal name once it lands, every cue a literal call
      of the film language's sound verb (v10.2), none past the film's last track (v12.3). */
 
-  /* THE OPENING · "After Closing" (the plan's 5, beat 1; about 80 s when built): his voice over black; the café's last
-     lights from outside; inside, Darren across the table, his three lines, the turn; his line as it happens */
+  /* THE OPENING · "After Closing" (the plan's 5, beat 1; the picture c_yfilm.js's picOpen): his voice over black; across
+     the road the café's last lights, the CLOSED sign still swinging on the door's glass, a motorbike; the door, Darren
+     turning back inside; his eyes from his chair: Darren's three lines; the cup rattling; the taking-over; his own eyes
+     and his line; the black. Every line and sound a literal cue of the film language (v10.2), none past its last track */
   const OP52 = (() => {
-    const T = tl(0.8, [['zv52o1', 0.8], ['@in'], [0.8], ['dr52o1', 0.6], ['dr52o2', 0.9], ['dr52o3', 1.6], ['@turn'], [2.0], ['zv52o2', 1.0], ['@black']]);
-    T.end = T.black + 1.2;
+    const T = tl(0.9, [['zv52o1', 0.5], ['@up'], [1.0], ['@moto'], [3.2], ['@door'], [3.6], ['@in'], [0.8], ['dr52o1', 0.5], ['dr52o2', 1.1],
+                       ['dr52o3', 0.5], ['@reach'], [0.4], ['@cup'], [2.6], ['@turn'], [5.2], ['@eyes'], [0.4], ['zv52o2', 1.2], ['@black']]);
+    T.end = T.black + 1.3;
     return T;
   })();
   function intro(c, s, api) {
-    const { tr, step, fade, rawK, stage } = api, T = OP52, F = stage.films.films.open;
+    const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = OP52, F = stage.films.films.open;
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    fade(T.zv52o1 + SECS.zv52o1 + 0.2, T.in + 0.6, 1, 0);                  // (black, his voice, then the picture)
-    for (const key of SAID.open) step(T[key], () => capLine(api, key));
+    fade(T.up, T.up + 1.1, 1, 0);                                              // (black, his voice, then the picture)
+    /* THE STREET AT NIGHT, then the café after closing */
+    sfx(0.2, 'u52hawker', 0.25);                                              // across the road, the last stalls closing up
+    sfx(T.zv52o1, 'zv52o1', 1);                                                // "This was my third year under Grandmaster Pho."
+    sfx(T.up - 0.8, 'u52m1open', 0.6);                                         // M1: an ordinary night, warm, sparse
+    sfx(T.up + 0.6, 'u52bus', 0.4);                                            // a far bus along the road
+    sfx(T.moto, 'u52moto', 0.6);                                               // a motorbike passing
+    sfx(T.door + 0.2, 'u52door', 0.35);                                        // the door's latch behind the sign
+    sfxFade(T.in - 0.4, T.in + 0.2, 'u52hawker');
+    sfx(T.in - 0.3, 'u52bcafe', 0.55);                                         // inside: the café after closing
+    sfx(T.in, 'u52fridge', 0.45);                                              // the fridge's hum
+    sfx(T.in + 1.2, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
+    sfx(T.dr52o1, 'dr52o1', 1);                                                // "Thanks for coming, bro. I know it's late."
+    sfx(T.dr52o2, 'dr52o2', 1);                                                // "Business okay lah. Slow this week."
+    sfx(T.dr52o3, 'dr52o3', 1);                                                // "Can I tell you something a bit weird? ..."
+    /* THE TURN: the cup on its saucer, the fridge going out under a low drone, M2 */
+    sfxFade(T.cup - 0.6, T.cup + 0.3, 'u52m1open');
+    sfx(T.cup + 0.1, 'u52cup', 0.75);                                          // the cup rattling on its saucer
+    sfx(T.cup + 0.3, 'u52m2turn', 0.6);                                        // M2: dread
+    sfxFade(T.cup + 0.4, T.cup + 1.4, 'u52fridge');                            // (the fridge's hum drops out)
+    sfx(T.cup + 0.6, 'u52drone', 0.55);                                        // the low drone under it
+    sfx(T.turn + 2.6, 'u52pee', 0.3);                                          // the murmur, faint, as his head goes back
+    sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
+    sfxFade(T.black, T.end - 0.2, 'u52m2turn');                                // (the music goes down with the picture: v15.3)
+    sfxFade(T.black, T.end - 0.2, 'u52bcafe');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
   }

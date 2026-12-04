@@ -21,7 +21,9 @@
 #   Taken        dtake, text-to-motion: the taking-over (stills, shakes, head back, slumped)
 #   Lie_Side     dlie, text-to-motion: on his right side on a bench, shivering
 #   Sit_Up       dsitup, text-to-motion: wakes and sits up from lying
-#   Sitting_Answering_Questions, Sit_Lie_Bed, Phone_Conversation: Meshy's library 307, 371, 312 on his rig
+#   Sitting_Answering_Questions, Sit_and_Doze_Off, Chair_Sit_Idle_M: Meshy's library 307, 268, 33 on his rig
+#   Wake_Up_and_Look_Up, Sleep_Normally: Meshy's library 271, 267 (4 Dec: Lie_Side lay him 15 degrees head-down, his head off
+#   the bench's end; Wake_Up_and_Look_Up lies flat on his back, hands flat at his sides, then lifts his head: lying and coming round)
 cd "$(dirname "$0")/../../.."
 SRC=masters/v30.0/src/people
 prep() { # prep <in> <out> <sheet px> <log>
@@ -32,9 +34,11 @@ n=darren2; k=darren; log=$SRC/$n-people.log; : > $log
 node tools/mergetakes.mjs merge $SRC/hair-$n-40000.glb $SRC/merged-$n.glb \
   $SRC/takes-$n-dstand.glb:Idle $SRC/takes-$n-walking.glb:Walking $SRC/takes-$n-dsit2.glb:Sit_Rest \
   $SRC/takes-$n-dtake.glb:Taken $SRC/takes-$n-dlie.glb:Lie_Side $SRC/takes-$n-dsitup2.glb:Sit_Up \
-  $SRC/take-$n-lib.glb:Sitting_Answering_Questions,Sit_and_Doze_Off,Chair_Sit_Idle_M >> $log 2>&1 || { echo "merge failed (see $log)"; exit 1; }
+  $SRC/take-$n-lib.glb:Sitting_Answering_Questions,Sit_and_Doze_Off,Chair_Sit_Idle_M \
+  $SRC/take-$n-lie2.glb:Wake_Up_and_Look_Up,Sleep_Normally >> $log 2>&1 || { echo "merge failed (see $log)"; exit 1; }
 if prep $SRC/merged-$n.glb $SRC/out-p52$n.glb 2048 $log; then rm $SRC/merged-$n.glb; else echo "prep failed (see $log)"; exit 1; fi
-PHEADK=${HHEADK:-1} prep $SRC/hair-rigged-$n.glb $SRC/out-p52${n}h.glb 2048 $log || { echo "full prep failed (see $log)"; exit 1; }
-mv $SRC/out-p52$n.glb assets/p52$k.glb && mv $SRC/out-p52${n}h.glb assets/p52${k}h.glb
+# (NEARONLY=1: the near body alone, when only its takes changed; the full body has no takes of its own)
+if [ -z "$NEARONLY" ]; then PHEADK=${HHEADK:-1} prep $SRC/hair-rigged-$n.glb $SRC/out-p52${n}h.glb 2048 $log || { echo "full prep failed (see $log)"; exit 1; }; fi
+mv $SRC/out-p52$n.glb assets/p52$k.glb && { [ -n "$NEARONLY" ] || mv $SRC/out-p52${n}h.glb assets/p52${k}h.glb; }
 echo "$n -> assets/p52$k.glb ($(node tools/tricount.mjs --n assets/p52$k.glb)), assets/p52${k}h.glb ($(node tools/tricount.mjs --n assets/p52${k}h.glb))"
 echo PEOPLE DONE

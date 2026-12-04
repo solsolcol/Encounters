@@ -20,6 +20,8 @@ const ALL = {
   front:     ['safe', 'CAFE', -0.2, 1.62, -3.7,   0.6, 1.3, 3.0, 0],
   counter:   ['safe', 'CAFE', 0.5, 1.62, 1.4,    -1.2, 1.1, -4.6, 0],
   tug:       ['safe', 'CAFE', 1.12, 1.1, -2.05,   2.3, 1.0, -2.2, 0],
+  lying:     ['tug', 'CAFE', 1.12, 1.1, -2.05,   2.2, 0.62, -2.15, 0],                       // (4 Dec: Darren lying on the bench, from where the tug kneels)
+  lying2:    ['tug', 'CAFE', 0.55, 1.45, -1.45,  2.25, 0.6, -1.45, 0],                        // (and from across the table, his whole length)
   tap:       ['safe', 'CAFE', -1.55, 1.62, -5.35, -1.55, 1.0, -6.33, 0],
   till:      ['safe', 'CAFE', -1.1, 1.62, -3.2,   -2.4, 1.35, -4.6, 0],
   store:     ['safe', 'CAFE', 1.55, 1.62, -5.6,   1.55, 1.2, -8.6, 0, [0, 1, 1]],
@@ -73,7 +75,7 @@ const frameGL = () => p.evaluate(async () => { const C = window.__glc; await new
   C.calls = 0; C.tris = 0; C.on = true; await new Promise(r => requestAnimationFrame(r)); await new Promise(r => requestAnimationFrame(r)); C.on = false;
   return { tris: Math.round(C.tris / 2), draws: Math.round(C.calls / 2) }; });
 if (process.env.HANDS !== '1') await p.evaluate(() => { if (window.__enc.handsRoot) window.__enc.handsRoot.visible = false; });
-await p.addStyleTag({ content: '#hud, #objective, #reticle, .hudel, #hotBadge, #caption, #captions, #vignette { opacity: 0 !important; }' });
+await p.addStyleTag({ content: '#hud, #objective, #reticle, .hudel, #hotBadge, #caption, #captions, #vignette' + (process.env.HIDEEV ? ', #event' : '') + ' { opacity: 0 !important; }' });
 const frames = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 let curPhase = null;
 /* (no MEASURE here) */

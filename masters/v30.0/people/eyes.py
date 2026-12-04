@@ -125,17 +125,57 @@ for side, (xa, xb) in (('his left', (0.008, 0.06)), ('his right', (-0.06, -0.008
         a, b = cs.min(), cs.max()
         lw = np.where(wm[r, max(0, a - 60):a])[0]; rw = np.where(wm[r, b + 1:b + 61])[0]
         if len(lw) and len(rw):
-            cl = img[r, max(0, a - 60) + lw[-3:]].mean(0); cr = img[r, b + 1 + rw[:3]].mean(0); good[r] = (cl, cr)
+            cl = img[r, max(0, a - 60) + lw[-4:]].mean(0); cr = img[r, b + 1 + rw[:4]].mean(0); good[r] = (cl, cr)
     rows_good = np.array(sorted(good)) if good else None
+    # (R19, 4 Dec 2026: "The rolled up eye colour is not even done properly": the first fill gave rows without white on both
+    #  sides the nearest good row's colours, so the patch came out one flat grey-lilac with a hard edge. Now a row's two whites
+    #  are read off the rows above and below it, eased between them; the white is shaded as a real eye's is, darkest under
+    #  the upper lid, a little toward the lower; a thin crescent of the iris's lower edge is left showing under the upper
+    #  lid, the eye rolled up and not painted blank; and the whole patch is feathered into the eye over two pixels)
+    def whites_at(r):
+        if rows_good is None: return paint, paint
+        if r in good: return good[r]
+        up = rows_good[rows_good < r]; dn = rows_good[rows_good > r]
+        if len(up) and len(dn):
+            ra, rb = up[-1], dn[0]; k = (r - ra) / (rb - ra)
+            return tuple((1 - k) * np.array(good[ra][i]) + k * np.array(good[rb][i]) for i in range(2))
+        rr = (up[-1] if len(up) else dn[0]); return good[rr]
     for r in range(H):
         cs = np.where(iris[r])[0]
         if not len(cs): continue
-        a, b = cs.min(), cs.max()
-        if rows_good is None: cl = cr = paint
-        else: rr = rows_good[np.argmin(np.abs(rows_good - r))]; cl, cr = good[rr]
+        a, b = cs.min(), cs.max(); cl, cr = whites_at(r)
         t_ = np.linspace(0, 1, b - a + 1)[:, None]
         fill[r, a:b + 1] = (1 - t_) * cl + t_ * cr
-    fill = 0.8 * fill + 0.2 * hi
+    fill = 0.88 * fill + 0.12 * hi
+    # THE SHADING, column by column over the PAINTED white itself (its first row is where the upper lid's shadow lies, its
+    # last the lower lid): darkest under the upper lid, a little toward the lower (the opening's own top lies 2 to 3 mm
+    # higher, under the lashes, so a shading read from it left the white flat: R19)
+    shade = np.ones((H, W), np.float32)
+    sm = lambda e0, e1, x: np.clip((x - e0) / (e1 - e0), 0, 1) ** 2 * (3 - 2 * np.clip((x - e0) / (e1 - e0), 0, 1))
+    for c in range(W):
+        rr2 = np.where(iris[:, c])[0]
+        if len(rr2) < 3: continue
+        t0, t1 = rr2.min(), rr2.max(); s_ = (np.arange(H) - t0) / max(1, t1 - t0)
+        shade[:, c] = 1 - 0.40 * (1 - sm(0.0, 0.6, s_)) - 0.06 * sm(0.8, 1.0, s_)
+    fill = fill * shade[..., None]
+    # THE IRIS'S LOWER EDGE, rolled up under the lid: its own circle lifted until SLIV of it shows under the top of the painted
+    # white at its middle column (a thin dark crescent: the eye rolled up, not painted blank)
+    SLIV = int(0.00050 / RES)
+    cxi = int(round(cx)); col = np.where(iris[:, cxi])[0] if 0 <= cxi < W else np.array([], int)
+    dk_ = disc & hit & ~lash & (L < 120)
+    irisCol = np.median(img[dk_], axis=0) if dk_.any() else np.array([70, 50, 40], np.float32)
+    ink = np.zeros((H, W), np.float32); lidY = None
+    if len(col):
+        lidY = col.min(); cy2 = lidY + SLIV - rad
+        d2 = np.sqrt((xx_ - cx) ** 2 + (yy_ - cy2) ** 2) - rad      # < 0 inside the lifted circle
+        ink = np.clip(0.5 - d2 / 3.0, 0, 1) * iris                    # a soft edge three pixels wide
+        fill = fill * (1 - ink[..., None]) + irisCol * ink[..., None]
+    rr = col
+    # feathered into the eye: the patch's own edge blended over two pixels with what was there
+    inner = iris.copy()
+    for _ in range(2): inner = inner & np.roll(inner, 1, 0) & np.roll(inner, -1, 0) & np.roll(inner, 1, 1) & np.roll(inner, -1, 1)
+    alpha = np.where(inner, 1.0, 0.6)[..., None]
+    fill = alpha * fill + (1 - alpha) * img
     acc = {}
     ys, xs = np.where(iris); n_iris = len(ys)
     for (yy, xx) in zip(ys, xs):
