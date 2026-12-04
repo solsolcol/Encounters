@@ -62,9 +62,15 @@ function describe(doc) {
 const IDENT = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 function mul(a, b) { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let v = 0; for (let k = 0; k < 4; k++) v += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = v; } return o; }
 function inv(m) {                     // a rigid transform's inverse (rotation and translation; a scale is refused)
+  // (v30.0, CAST: a UNIFORM scale is inverted too, the rotation part divided by its square: Darren's plain rig (no finger
+  //  bones) has the armature's 0.01, and its library file's parents stand the same in the world to 2e-6, not the 1e-6 the
+  //  skip below asks, so the inverse was asked of a scaled parent and refused. At a scale of 1 the numbers are the old
+  //  ones exactly; a scale that differs between axes is still refused.)
   const sx = Math.hypot(m[0], m[1], m[2]), sy = Math.hypot(m[4], m[5], m[6]), sz = Math.hypot(m[8], m[9], m[10]);
-  if (Math.abs(sx - 1) > 1e-4 || Math.abs(sy - 1) > 1e-4 || Math.abs(sz - 1) > 1e-4) die('a scaled parent: ' + [sx, sy, sz]);
-  const o = [m[0], m[4], m[8], 0, m[1], m[5], m[9], 0, m[2], m[6], m[10], 0, 0, 0, 0, 1];
+  const s = (sx + sy + sz) / 3;
+  if (Math.abs(sx - s) > 1e-4 * s || Math.abs(sy - s) > 1e-4 * s || Math.abs(sz - s) > 1e-4 * s) die('a scaled parent: ' + [sx, sy, sz]);
+  const k = Math.abs(s - 1) > 1e-4 ? 1 / (s * s) : 1;
+  const o = [m[0] * k, m[4] * k, m[8] * k, 0, m[1] * k, m[5] * k, m[9] * k, 0, m[2] * k, m[6] * k, m[10] * k, 0, 0, 0, 0, 1];
   o[12] = -(o[0] * m[12] + o[4] * m[13] + o[8] * m[14]); o[13] = -(o[1] * m[12] + o[5] * m[13] + o[9] * m[14]); o[14] = -(o[2] * m[12] + o[6] * m[13] + o[10] * m[14]);
   return o;
 }

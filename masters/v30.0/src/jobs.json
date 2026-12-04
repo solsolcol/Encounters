@@ -1,0 +1,129 @@
+{
+ "_motions": {
+  "dlie": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1796645295194,
+   "prompt": "A man lies on his right side on a narrow bench, his head resting on his right arm, his knees a little bent, his left arm lying along his side. His eyes are closed and his body shivers slightly from the cold, his shoulders trembling now and then. He stays lying down the whole time.",
+   "size": 16967824,
+   "task": "01a240f4-1692-7345-bef1-77c6067a7cb1"
+  },
+  "dsit": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796645277857,
+   "prompt": "A tired man sits still on a low wooden bench seat, his back upright, facing straight ahead. Both of his hands rest flat on the tops of his thighs, halfway between his hips and his knees, palms down, fingers straight and together. His feet are flat on the floor, apart. He breathes slowly and does not move his hands at all.",
+   "size": 16881968,
+   "task": "01a240f4-1370-72cb-94c1-ba5126e1de53"
+  },
+  "dsitup": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796645290534,
+   "prompt": "A man lying on his right side on a bench slowly wakes, pushes himself up with his arms to sit, swings his legs down to the floor and sits on the bench, hunched and tired, both hands resting on his thighs.",
+   "size": 16881968,
+   "task": "01a240f4-14dc-71d3-8b1e-ece6bfe426fb"
+  },
+  "dstand": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796645283993,
+   "prompt": "A person stands upright, relaxed and still, weight on both feet, shoulders down and back, both arms hanging loosely straight down at the sides with the palms facing the thighs, fingers straight and relaxed, held together. Breathes slowly and looks ahead with a small natural sway. No gestures, no bending forward.",
+   "size": 16881968,
+   "task": "01a240f4-14e0-74ec-b340-cfefe3bda53d"
+  },
+  "dtake": {
+   "credits": 10,
+   "duration": 10.0,
+   "expires_at": 1796645304509,
+   "prompt": "A man sits on a bench, hands resting on his thighs. He suddenly goes still, then his shoulders begin to tremble and his whole upper body shakes in small fast shivers. His head slowly tips back until his face points up at the ceiling, his arms go limp at his sides, and he stays slumped back like that, half conscious, still shaking.",
+   "size": 16943504,
+   "task": "01a240f4-1645-739c-b46a-2a5dd3665d7f"
+  }
+ },
+ "darren": {
+  "credits": 40,
+  "expires_at": 1796645799478,
+  "image": "masters/v30.0/src/people/refs/darren-a2w.png",
+  "image_to_3d": "01a240f9-3810-7785-87d2-4b4cdbda25e4",
+  "remesh": {
+   "40000": "01a240fe-a6ee-75f5-8a37-1d27fcd7727c"
+  },
+  "rig": "01a240fc-91fe-7757-b61f-82848ee0c7ad",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "01a240f9-3810-7785-87d2-4b4cdbda25e4",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 74338928,
+   "walk": 74318888
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 67854160,
+   "pre": 9719556
+  },
+  "takes": {
+   "dlie": {
+    "credits": 3,
+    "motion": "01a240f4-1692-7345-bef1-77c6067a7cb1",
+    "size": 74589000,
+    "task": "01a240fe-a6c5-75c7-894a-5287fe696af5"
+   },
+   "dsit": {
+    "credits": 3,
+    "motion": "01a240f4-1370-72cb-94c1-ba5126e1de53",
+    "size": 74531184,
+    "task": "01a240fe-a705-743b-94c8-5e5e9c89bdef"
+   },
+   "dsitup": {
+    "credits": 3,
+    "motion": "01a240f4-14dc-71d3-8b1e-ece6bfe426fb",
+    "size": 74531156,
+    "task": "01a240fe-a6ea-754c-9d14-2e75fea58ce5"
+   },
+   "dstand": {
+    "credits": 3,
+    "motion": "01a240f4-14e0-74ec-b340-cfefe3bda53d",
+    "size": 74531240,
+    "task": "01a240fe-a6eb-7594-9fd1-5317304bf42e"
+   },
+   "dtake": {
+    "credits": 3,
+    "motion": "01a240f4-1645-739c-b46a-2a5dd3665d7f",
+    "size": 74646884,
+    "task": "01a240fe-a59f-76e6-8804-9a3de92a2c0f"
+   },
+   "lib": {
+    "actions": [
+     307,
+     371,
+     312
+    ],
+    "credits": 9,
+    "size": 74272964,
+    "task": "01a240fe-a6eb-76cd-bd8d-debbf87277b4"
+   }
+  }
+ }
+}

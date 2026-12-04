@@ -1,0 +1,6 @@
+[
+ {"group": "people", "key": "p52darren", "file": "p52darren.glb", "note": "Darren, the near body (40,000 triangles, Meshy's own remesh laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Idle, Walking, Sit_Rest, Taken, Lie_Side, Sit_Up, Sitting_Answering_Questions, Sit_Lie_Bed, Phone_Conversation; 1.72 m, feet at 0, facing +z; P.ht = null (no code bends his hands); faults and each take's measures in people/RECORD.md"},
+ {"group": "people", "key": "p52darrenh", "file": "p52darrenh.glb", "note": "Darren, his full body (300,000 triangles, every triangle the generator made), drawn within 2.2 m and in close shots; no takes of its own: bound at run time to p52darren's bones by name (v26.5)"},
+ {"group": "people", "key": "p52darreneyes", "file": "p52darreneyes.webp", "note": "p52darren's sheet (2048, the same layout) with his irises and pupils painted out to his own whites, a faint red at the rims: swapped in for the half-conscious stretch (loadImageTexture(key, 'image/webp'); flipY false and sRGB, as the glTF's own sheet)"},
+ {"group": "people", "key": "p52darrenheyes", "file": "p52darrenheyes.webp", "note": "p52darrenh's sheet with the same eyes rolled up (the full body's own layout: never swapped onto the near body)"}
+]

@@ -1,0 +1,55 @@
+PROMPTS · Darren's reference picture (v30.0, episode 5 chapter 2; helper CAST, 4 Dec 2026). Made up: no real person's face
+or name went to the picture service. Chad's A-pose photograph (a real person) was only READ on this machine by
+tools/probes/apose.py, never sent anywhere, never committed.
+
+ROUND a · ElevenLabs flow ubptEdDqn4Pn8Pq2ttoB, node 5LPOvHf896ET7eB01y06, gpt-image-2.6-sunburst, quality max, 2K, 2:3,
+background opaque, 4 variations (priced by estimate_only first: 5,419 credits; 1,355 a picture). Generations
+NVXOfRNwY3EjxdkIW2aG (a1), DWk3cqPRYRgx4VWpYwsr (a2), fTB7q9dfflgcDlbnJj8y (a3), UBmpkfoUABZ2mwug19RF (a4).
+---
+Use: a clean full-body character reference photograph for building a 3D model of a person. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: one made-up man, Singaporean Chinese, early thirties, the owner of a small neighbourhood cafe at the end of a long day. Ordinary build, average height. Short neat black hair. Clean-shaven. A tired face: slightly heavy eyelids, faint dark circles under the eyes, a calm closed mouth, looking straight into the lens. Wearing a plain mid-grey crew-neck cotton T-shirt with short sleeves, no print, no logo, the hem untucked and straight; plain charcoal chino trousers, full length, a little loose; simple plain black leather shoes. No apron, no watch, no jewellery, no bag, nothing in his hands, nothing in his pockets.
+
+The whole body is in frame from the top of the hair to the soles of the shoes, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. He stands straight and still, weight even, feet hip-width apart and pointing forward.
+
+The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the elbow, angled about 30 degrees out from the side of the body, with clear white background showing between each arm and the torso. Each wrist is perfectly straight, so each hand continues the exact straight line of its forearm, with no bend up, down or sideways. Each palm faces straight down toward the floor, the backs of the hands facing up. Seen from this camera in front, each hand is therefore almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight along the upper edge of the hand. Neither the palm nor the back of the hand faces the camera. All four fingers are straight and pressed together side by side like a flat blade, not spread, not curled, no gaps between them. Both hands are a real adult man's size, each hand about three quarters as long as his forearm and a little longer than his face from chin to hairline, the two hands the same size.
+
+Photorealistic, natural skin texture, true colours.
+
+Constraints: exactly one person; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no apron; no logos; no extra objects; no shadow on the white.
+---
+
+ROUND b (the one more picture allowed) · the same flow, node KgkzsvyxpCQDRxsC8WI1, an EDIT of a2 (its static node
+fsfhy6vLOeGdgmfgdgnL), the same settings, 4 variations (priced first: 5,716; 1,429 a picture). Generations
+taqnHuQTVK69i9RrtKGv (b1), Qwof2cBVxZSPkgwOS7ER (b2), QUP7B0WuvyREpcQWiJFw (b3), DqOrcuolCRGha2d8Ks5k (b4).
+---
+Change: only the two wrists. Right now each hand is bent slightly INWARD at the wrist, toward his legs, so the hand hangs a little more vertically than the forearm. Turn each hand slightly OUTWARD at the wrist, away from his body, by about eight degrees, so that each wrist is perfectly straight and each hand continues the exact straight line of its forearm, as if the forearm and hand were one straight rigid stick from elbow to fingertips. Keep each palm facing straight down at the floor, so from this camera in front each hand stays almost edge-on, a narrow shape showing the thumb side, the thumb lying straight along the upper edge. All four fingers stay straight and pressed together side by side like a flat blade. Keep both hands exactly the same size and length as they are now.
+
+Preserve: the same man, his face, expression, tired eyes, hair, skin; the grey crew-neck T-shirt, the charcoal trousers, the black shoes; the arms' angle out from the body and their straightness; his stance and feet; the framing, scale, camera, lighting and the plain white background.
+
+Constraints: no other change; exactly one person; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no extra objects; no shadow on the white.
+---
+
+MEASURED (tools/probes/apose.py; right / left; the bar: wrist within 5, width/length <= 0.25, kink <= 10, hand 0.105 to
+0.12 of the height):
+  his photograph  wrist  1.1 /  2.6   w/l 0.21 / 0.07   kinks <= 6   hand 0.117 / 0.108
+  a1              wrist -5.6 / -3.0   w/l 0.11 / 0.17   kinks <= 8   hand 0.106 / 0.102   FAIL (right wrist, left hand short)
+  a2              wrist -6.4 / -8.2   w/l 0.02 / 0.14   kinks <= 7   hand 0.110 / 0.110   FAIL (both wrists in)
+  a3              wrist -9.8 / -8.9   w/l 0.12 / 0.17   kinks <= 9   hand 0.113 / 0.106   FAIL
+  a4              wrist -9.7 / -9.2   w/l 0.15 / 0.10   kinks <= 9   hand 0.106 / 0.113   FAIL
+  b1              wrist -12.1 / -15.2 w/l 0.05 / 0.09   kinks <= 8   hand 0.108 / 0.109   FAIL (the edit bent them further in)
+  b2              wrist -13.3 / -12.6 w/l 0.07 / 0.14   kinks <= 10  hand 0.101 / 0.106   FAIL
+  b3              wrist -10.2 / -12.0 w/l 0.09 / 0.13   kinks <= 5   hand 0.106 / 0.107   FAIL
+  b4              wrist -8.2 / -8.4   w/l 0.07 / 0.16   kinks <= 7   hand 0.103 / 0.112   FAIL
+  (- = the hand turned in toward the body's middle: every picture, both rounds, the same way)
+
+ROUND c · NO picture service: a2 (whose hands pass on size, edge-on and fingers) with each hand TURNED ABOUT ITS OWN WRIST by
+its measured bend (people/wristfix.py: everything past a cut a little above the wrist turned, the cut feathered; every pixel
+outside a disc round each hand the picture's own, counted: 0 changed). Right turned 6.4 degrees, left 8.2.
+  a2w             wrist -1.5 /  1.4   w/l 0.03 / 0.20   kinks <= 7   hand 0.108 / 0.112   PASS
+  sha256 a2  4227d7d62ef970689b01828bdec5cbb40f7099037c5efd809459d47372c6d6f7
+  sha256 a2w f6c29b7a15574abd57381f049253a3d1ecc72c7bdd1fa75a80cac8a2a7438dc5  (masters/v30.0/src/people/refs, not committed)
+LOOKED AT full size (whole, then each hand before and after at twice size): the same man as a2; short black hair, tired eyes
+with dark circles, mouth closed; plain grey crew-neck T-shirt, no print; charcoal chinos; black lace-up shoes; NO APRON;
+clean white between arms and body; each hand edge-on, thumb along the upper edge, the four fingers straight and together;
+at each wrist the skin's outline runs on, its outer edge a little soft over the feathered band (a few pixels).

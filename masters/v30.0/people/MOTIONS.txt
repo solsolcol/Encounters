@@ -1,0 +1,17 @@
+v30.0 · Darren's motions that Meshy's library does not have, asked of Meshy's own text-to-motion (prime, 10 credits a clip,
+skeleton-free, kept three days; laid on his rig BY MESHY for 3 credits: R35 to R37, the whole flow Meshy's). Each prompt
+under 400 characters, sent one by one by hand (never parsed from this file: v29.0's `kept` slip). A clip is judged on his
+body, full size, front and side, and measured as a motion (head and hips travel, headturn, jointscan, feetscan) before it
+is cast (people/RECORD.md). dstand and dsit are v29.0's mstand and msit2 that passed, the seat named for his bench.
+
+name     secs  what for (plan)                                  prompt
+dstand   6     standing rest (opening, ending D)                A person stands upright, relaxed and still, weight on both feet, shoulders down and back, both arms hanging loosely straight down at the sides with the palms facing the thighs, fingers straight and relaxed, held together. Breathes slowly and looks ahead with a small natural sway. No gestures, no bending forward.
+dsit     6     seated rest at the table (beats 1, 6, 7)         A tired man sits still on a low wooden bench seat, his back upright, facing straight ahead. Both of his hands rest flat on the tops of his thighs, halfway between his hips and his knees, palms down, fingers straight and together. His feet are flat on the floor, apart. He breathes slowly and does not move his hands at all.
+dtake    10    the taking-over (beat 1's end, beat 2's start)   A man sits on a bench, hands resting on his thighs. He suddenly goes still, then his shoulders begin to tremble and his whole upper body shakes in small fast shivers. His head slowly tips back until his face points up at the ceiling, his arms go limp at his sides, and he stays slumped back like that, half conscious, still shaking.
+dlie     8     lying on his side on the bench, shivering        A man lies on his right side on a narrow bench, his head resting on his right arm, his knees a little bent, his left arm lying along his side. His eyes are closed and his body shivers slightly from the cold, his shoulders trembling now and then. He stays lying down the whole time.
+dsitup   6     coming round, sitting up from lying (beat 6)     A man lying on his right side on a bench slowly wakes, pushes himself up with his arms to sit, swings his legs down to the floor and sits on the bench, hunched and tired, both hands resting on his thighs.
+
+Library actions (3 credits each on his rig; docs.meshy.ai's library, 804 entries, the scratch copy library.json):
+  307 Sitting_Answering_Questions (seated talk)   371 Sit_Lie_Bed (seated to lying down: "he slides down onto his side")
+  312 Phone_Conversation (a phone to the ear; R17: where its hand cannot be shown right, the shot cuts away)
+His rig's own free walk is his few steps (endings C and D).
