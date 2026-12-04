@@ -442,6 +442,10 @@ The chapter is built end to end and live (docs/V30.0-E5C2-BUILD.md, its log). On
    masters/v30.0/sound/previews); ending B's is take a (b plays only 36 % of itself where a phone plays).
 3. Pho's Thep (his murmur through the phone) is a HUM in his own voice: whether it reads as a language is his ear's
    (masters/v30.0/sound/previews/u52thep.mp3, every take).
+3a. (build 9, R23) The rhythm game's music, u52m3beat: take a of two (120.02 beats a minute, steady, building to its end;
+   b beats at half the tempo and wanders early), the reel at masters/v30.0/sound/previews/u52m3beat.mp3; and the game's
+   difficulty as built (its first bars a second apart, its last four a second with chords; about 17 lost bars end it): his
+   play decides whether it is too hard or too easy (EV_DEFAULT.rhythm and the chapter's numbers, one line each).
 LISTED, NOT TOUCHED:
 4. The amulet's thread through Spirit Vision climbs in small steps along its edge, as C16's item 5 says of every glowing
    line (the vision's layer drawn at half the screen with no smoothing): the same engine cure would smooth it, his word.

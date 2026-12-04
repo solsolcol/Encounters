@@ -75,5 +75,17 @@
   "takes": 3,
   "where": "M8 The Lesson: under the lesson card",
   "prompt": "A calm, reflective, wise closing theme: a soft piano and warm strings with a faint glint of a Thai khim, the hammered zither, gentle and hopeful, a teaching remembered, unhurried; it ends softly and fully resolved. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m3beat",
+  "secs": 100,
+  "takes": 2,
+  "where": "M3b The Tug of War as a rhythm game (R23, R24): its own music from START, every bar on its beat",
+  "prompt": "An instrumental rhythm track for a tense supernatural struggle, a tug of war against something unseen, at exactly 120 beats per minute with a steady, unchanging tempo and a clear, punchy beat from the very first second: a deep frame drum and a tight low tom hitting on every beat, sharp hand claps on beats two and four, a taut plucked low string ostinato in eighth notes, a dark pulsing synth bass locked to the beat. It builds in layers the whole way through, from tense and spare at the start to relentless and frantic at the end: faster sixteenth-note percussion joins, rising string stabs, a strained high violin line, louder and more urgent, never slowing down, never stopping. Dark and driving, not heroic. No intro and no fade-out: it starts on the beat and ends on the beat.",
+  "node": "Mnwe2PeknJktWiWZ4PT8",
+  "gens": [
+   "mo90eE170JbWg9YD1rYQ",
+   "QGqHCqmDDymuhKkhrmCu"
+  ]
  }
 ]
