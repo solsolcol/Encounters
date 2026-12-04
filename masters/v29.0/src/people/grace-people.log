@@ -1,0 +1,32 @@
+wrote masters/v29.0/src/people/merged-grace.glb 25195408 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","gsofa (72 ch, 11.33 s)","rise (72 ch, 4.70 s)","Sitting_Answering_Questions (72 ch, 9.67 s)","Walking (66 ch, 1.07 s)","Idle (72 ch, 5.97 s)"]
+  fins: 149 triangles hanging from the body by one edge taken out (1106.3 mm2 in all, the largest 55.9 mm2, if the file is in metres); edges of one triangle left: 159
+prune: Removed types... Texture (1)
+  54678 vertices in 20067 positions; 36194 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 54678 points joined into 20067 places; 40520 triangles
+  repaint [   0.0s] the face 2562 triangles, the rest of the head 12378, the hands 1600, the body 23980 (looking [-0.0, 0.0, 1.0])
+  repaint [   7.0s] xatlas: 2459 charts, 78% of the square used
+  repaint [   9.9s] packed again: 2459 charts in a 3604x3631 square drawn at 2048 (80% used), a margin of 3.4 pixels at 2048
+  repaint [  10.0s] texels a metre at 2048, before -> now: face 1170 -> 1865, head 1633 -> 1426, hands 1155 -> 938, body 814 -> 693; 2459 charts, margin 3.4 px
+  repaint [  10.1s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  18.2s] baked
+  repaint [  18.2s] written
+  repaint: 54678 points -> 59084 (4406 copied along the new seams), 40520 triangles; texels a metre at 2048, before -> now: face 1170 -> 1865, head 1633 -> 1426, hands 1155 -> 938, body 814 -> 693; 2459 charts, margin 3.4 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p51grace.glb: tris 40669 -> 40520, 6 takes, 2079 KB
+  fins: 558 triangles hanging from the body by one edge taken out (195.5 mm2 in all, the largest 21.1 mm2, if the file is in metres); edges of one triangle left: 301
+prune: Removed types... Texture (2), Accessor (68)
+  389966 vertices in 153089 positions; 263649 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.1s] 389966 points joined into 153090 places; 306784 triangles
+  repaint [   0.2s] the face 23999 triangles, the rest of the head 118565, the hands 6988, the body 157232 (looking [-0.0, 0.0, 1.0])
+  repaint [2424.7s] xatlas: 18175 charts, 83% of the square used
+  repaint [2439.7s] packed again: 18175 charts in a 7144x7148 square drawn at 2048 (70% used), a margin of 4.0 pixels at 2048
+  repaint [2440.1s] texels a metre at 2048, before -> now: face 1254 -> 994, head 1708 -> 462, hands 944 -> 531, body 765 -> 381; 18175 charts, margin 4.0 px
+  repaint [2440.7s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [2447.2s] baked
+  repaint [2447.2s] written
+  repaint: 389966 points -> 423765 (33799 copied along the new seams), 306784 triangles; texels a metre at 2048, before -> now: face 1254 -> 994, head 1708 -> 462, hands 944 -> 531, body 765 -> 381; 18175 charts, margin 4.0 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p51graceh.glb: tris 307342 -> 306784, 1 takes, 7784 KB

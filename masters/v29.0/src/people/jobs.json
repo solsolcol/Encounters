@@ -29,6 +29,30 @@
    "prompt": "A man standing in front of a closed door raises his right hand and knocks twice on the door with his knuckles, then lowers his hand to his side and waits, standing still.",
    "size": 16825904,
    "task": "01a21b45-80e1-7056-a6cf-76fbd90fc14c"
+  },
+  "msit": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796339777455,
+   "prompt": "A man sits upright on a chair, calm and still, both hands resting flat on the tops of his thighs, palms down, fingers straight and together. He breathes slowly and glances to the side once, a little worried. No hand gestures, no leaning forward, feet flat on the floor.",
+   "size": 16881968,
+   "task": "01a22ebe-6860-76b4-b46a-2de2cd4068f4"
+  },
+  "msit2": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796387419592,
+   "prompt": "A man sits still on a wooden armchair, his back upright, facing straight ahead. Both of his hands rest flat on the tops of his thighs, halfway between his hips and his knees, palms down, fingers straight and together. His feet are flat on the floor, apart. He breathes calmly and does not move his hands at all.",
+   "size": 16881968,
+   "task": "01a23195-56b8-71bc-b13f-b7cd1dfd6777"
+  },
+  "mstand": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796363966972,
+   "prompt": "A person stands upright, relaxed and still, weight on both feet, shoulders down and back, both arms hanging loosely straight down at the sides with the palms facing the thighs, fingers straight and relaxed, held together. Breathes slowly and looks ahead with a small natural sway. No gestures, no bending forward.",
+   "size": 16881968,
+   "task": "01a2302f-9c17-71e9-8b70-b0557275c3a6"
   }
  },
  "grace": {
@@ -81,6 +105,137 @@
   "sizes": {
    "glb": 68480152,
    "pre": 14042628
+  }
+ },
+ "grace1": {
+  "model_file": "masters/v29.0/src/people/first/first-original-grace.glb",
+  "rig": "01a22e4c-ee42-77d0-9c78-cd9928b9cc16",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 73106588,
+   "walk": 73348280
+  },
+  "takes": {
+   "idle0": {
+    "actions": [
+     0
+    ],
+    "credits": 3,
+    "size": 73743080,
+    "task": "01a22e73-3b36-7310-a0ca-22127fc648e1"
+   },
+   "lib": {
+    "actions": [
+     32,
+     52,
+     307,
+     243
+    ],
+    "credits": 12,
+    "size": 77465820,
+    "task": "01a22e50-ac55-7183-a44c-e9435c4be767"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 74004472,
+    "task": "01a23030-0e4e-719b-91d7-c923e4d04490"
+   }
+  }
+ },
+ "grace2": {
+  "credits": 40,
+  "expires_at": 1796365525722,
+  "image": "masters/v29.0/src/people/refs/grace-c2-2k.png",
+  "image_to_3d": "01a23042-3674-71f8-aa76-6c00eea1a00c",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71214432,
+   "pre": 26824888
+  }
+ },
+ "grace3": {
+  "credits": 40,
+  "expires_at": 1796369550502,
+  "image": "masters/v29.0/src/people/refs/grace-e4-2k.png",
+  "image_to_3d": "01a23080-4013-7051-8464-f6764ef540c4",
+  "remesh": {
+   "40000": "01a2308b-59ea-7689-827e-6faa8f697084"
+  },
+  "rig": "01a23088-a36e-7326-9446-83f4bce18552",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": false,
+   "input_task_id": "01a23080-4013-7051-8464-f6764ef540c4",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 89741736,
+   "walk": 89722560
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 75522044,
+   "pre": 34129956
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     32,
+     52,
+     307
+    ],
+    "credits": 9,
+    "size": 87316940,
+    "task": "01a2308b-587b-77e6-896b-d1af830383e5"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 89933520,
+    "task": "01a2308b-5871-7747-af7a-d970a9cb0751"
+   }
   }
  },
  "grace_first": {
@@ -191,6 +346,198 @@
     "motion": "01a21b45-80e1-7056-a6cf-76fbd90fc14c",
     "size": 51017628,
     "task": "01a21c0f-22ec-7656-bb08-17fe06c5c070"
+   }
+  }
+ },
+ "marcus3": {
+  "model_file": "masters/v29.0/src/people/original-marcus.glb",
+  "rig": "01a22e4c-edca-777c-a57f-86c802105db2",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 50370868,
+   "walk": 50621976
+  },
+  "takes": {
+   "armsx": {
+    "actions": [
+     364
+    ],
+    "credits": 3,
+    "size": 50806156,
+    "task": "01a22e7b-7de0-73ea-a3ad-fd6004f4d652"
+   },
+   "idle0": {
+    "actions": [
+     0
+    ],
+    "credits": 3,
+    "size": 51032024,
+    "task": "01a22e72-bdb5-7285-8a9c-08fb6bfd901d"
+   },
+   "lib": {
+    "actions": [
+     33,
+     307,
+     243,
+     56,
+     313,
+     441
+    ],
+    "credits": 18,
+    "size": 54516400,
+    "task": "01a22e50-ac85-70a7-9524-2ed2df1b3409"
+   },
+   "msit": {
+    "credits": 3,
+    "motion": "01a22ebe-6860-76b4-b46a-2de2cd4068f4",
+    "size": 51303084,
+    "task": "01a22ebf-1d41-7779-974c-da138fc484f4"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 51303196,
+    "task": "01a23030-0de5-7221-aeca-27f227c5de2b"
+   },
+   "sitf": {
+    "actions": [
+     32
+    ],
+    "credits": 3,
+    "size": 52043400,
+    "task": "01a22ea2-28ca-76ea-8793-e2e6ce2db397"
+   }
+  }
+ },
+ "marcus4": {
+  "credits": 40,
+  "expires_at": 1796365491096,
+  "image": "masters/v29.0/src/people/refs/marcus-c1-2k.png",
+  "image_to_3d": "01a23042-3e86-74d5-a531-85a55fb7ba56",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 35133680,
+   "pre": 8460036
+  }
+ },
+ "marcus5": {
+  "credits": 40,
+  "expires_at": 1796369415676,
+  "image": "masters/v29.0/src/people/refs/marcus-c1-2k.png",
+  "image_to_3d": "01a2307e-c523-7654-846d-42cb40a1c1e4",
+  "remesh": {
+   "40000": "01a2308a-f5c6-74e5-bfa8-991f9ef20e2c"
+  },
+  "rig": "01a23088-a379-7249-bf6b-616d5f857009",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "01a2307e-c523-7654-846d-42cb40a1c1e4",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 56130956,
+   "walk": 56111684
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 48416052,
+   "pre": 10705668
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     307,
+     56,
+     313
+    ],
+    "credits": 9,
+    "size": 55890928,
+    "task": "01a2308a-f5c1-7344-9272-a6da24cba500"
+   },
+   "msit": {
+    "credits": 3,
+    "motion": "01a22ebe-6860-76b4-b46a-2de2cd4068f4",
+    "size": 56322944,
+    "task": "01a2308a-f5bb-758e-9c76-3faa6234b576"
+   },
+   "msit2": {
+    "credits": 3,
+    "motion": "01a23195-56b8-71bc-b13f-b7cd1dfd6777",
+    "size": 56322948,
+    "task": "01a23195-d3f3-7156-a805-9e9b543385ff"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "01a2302f-9c17-71e9-8b70-b0557275c3a6",
+    "size": 56323008,
+    "task": "01a2308a-f462-7724-b1fb-832ba025ef27"
+   },
+   "sit57": {
+    "actions": [
+     57
+    ],
+    "credits": 3,
+    "size": 56209936,
+    "task": "01a23193-0eaf-7070-890b-ff2338f78086"
+   },
+   "sit58": {
+    "actions": [
+     58
+    ],
+    "credits": 3,
+    "size": 56234672,
+    "task": "01a2314c-a7ce-769e-aae0-c58b6797d67d"
+   },
+   "sitlib": {
+    "actions": [
+     32,
+     33
+    ],
+    "credits": 6,
+    "size": 55911020,
+    "task": "01a230bd-e038-72d4-aeb3-a20e9d9a861d"
    }
   }
  },
