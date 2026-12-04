@@ -61,8 +61,10 @@
       const T = OP52;
       if (t < T.door + 0.35) {                                   // behind the door's glass, the sign just turned, looking out
         put(P, OPW.door[0], OPW.door[1], 0, 0); f1Show(P, true); pose(P, 'Idle', t, true); return; }
-      if (t < T.in - 0.25) {                                     // he turns and goes back in toward the bench
-        const u = c01((t - T.door - 0.35) / Math.max(0.5, T.in - 0.25 - T.door - 0.35));
+      /* (until the cut to the table, never before it: build 9's film measure found him seated a quarter second early, gone from
+         the door's shot on a desktop before it cut) */
+      if (t < T.in) {                                            // he turns and goes back in toward the bench
+        const u = c01((t - T.door - 0.35) / Math.max(0.5, T.in - T.door - 0.35));
         const W = OPW.walk, seg = u < 0.5 ? 0 : 1, v = seg ? (u - 0.5) * 2 : u * 2;
         const x = lp(W[seg][0], W[seg + 1][0], v), z = lp(W[seg][1], W[seg + 1][1], v);
         const ry = Math.atan2(W[seg + 1][0] - W[seg][0], W[seg + 1][1] - W[seg][1]);
@@ -566,7 +568,9 @@
         { t: T.msg, name: 'msg', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.9, TABLE.z], fp: 50, fd: 42, cut: true },
         { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: [TABLE.x + 0.42, 0.92, TABLE.z], fp: 49, fd: 41 },
         /* Pho's voice note playing; Darren listening across the table */
-        { t: T.ph52ea1 + 1.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
+        /* (his eyes lift from the phone to Darren, the phone lowered out of the frame as they do: build 9's film measure found
+           the cut here moved a desktop's lens 16 cm and 8 degrees with Darren where he was, a jolt) */
+        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38 },
         { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.08, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 1.0, DARREN_SIT.z], fp: 43, fd: 36 },
         /* Darren: "Three years I just pretended it wasn't there." ... his own: "Don't be sorry. Go and sleep." */
         { t: T.dr52ea1, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 38, fd: 32, cut: true },
@@ -591,9 +595,9 @@
           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));
           f1Track(t, keys);
           /* his phone: the message typed and sent, Pho's voice note under it */
-          if (t >= T.msg - 0.3 && t < T.ph52ea1 + 1.2) {
-            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.2)), sent = t >= T.msg + 2.6;
-            phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))), -0.42, false, 0.2);
+          if (t >= T.msg - 0.3 && t < T.ph52ea1 + 2.2) {
+            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.2)), sent = t >= T.msg + 2.6, down = smo(c01((t - T.ph52ea1 - 1.2) / 0.9));
+            phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))) - 0.36 * down, -0.42, false, 0.2);
             phone2Screen('message', { name: 'Grandmaster Pho', text: MSG_A.slice(0, Math.max(1, n)), sub: t >= T.ph52ea1 - 0.5 ? '▶  Voice message  0:10' : sent ? '' : '', clock: '11:22' });
           } else phone2At(false);
           f1Levels();

@@ -211,10 +211,11 @@
       hotDraw: 'Draw it out',
       // THE TUG OF WAR (the plan's 6): its window's words, START first (v8.7); the input named for the device (v18.5)
       evTugTitle: 'PULL IT OUT',
-      /* (R23, R24: a rhythm game, its bars coming down three lanes from his forehead) */
-      evTugBrief: 'Something has hold of him. Pull it out in time with the bars coming down the three lanes. Hold each bar as it reaches its circle, and let go as it ends. Miss one and it pulls back, and that costs you.',
-      evTugTouch: 'Hold a finger on a lane for each bar. Two bars can come at once.',
-      evTugKey: 'Hold J, K or L for the left, middle or right lane. Two bars can come at once.',
+      /* (R23, R24: a rhythm game, coming down three lanes from his forehead; R25, R26: drawn as threads of light and dark
+         streaks, the words naming what is seen) */
+      evTugBrief: 'Something has hold of him. Pull it out: dark streaks of it come down three threads of light toward you. Hold each one as it reaches the circle at the foot of its thread, and let go as it ends. Miss one and it pulls back, and that costs you.',
+      evTugTouch: 'Hold a finger down above the circle a streak is coming to. Two can come at once.',
+      evTugKey: 'Hold J, K or L for the left, middle or right thread. Two can come at once.',
       // SIT WITH HIM (the plan's 5, beat 6)
       objWater: 'Get him some water.',
       objSit: 'Sit with him.',

@@ -609,7 +609,9 @@
     place('shelf', WK.shelf, SHELF.x, SHELF.y, SHELF.z, Math.PI / 2);
     place('menu', WK.menu, -0.55, 1.72, CAFE_IN.z0 + 0.017, 0);
     place('hook', WK.hook, 2.25, 1.6, CAFE_IN.z0 + 0.042, 0);
-    place('jacket', WK.jacket, 2.25, 0.98, CAFE_IN.z0 + 0.145, 0);   // (hung on the hook's tip: its top at 1.68)
+    /* (its own footprint solid, 0.46 wide and 0.28 out from the wall, 5 cm clear of the store door's frame: build 9's lens
+       measure, tools/probes/lensclip.mjs, walked the eye 6 cm into it from the corner beside it, and looking up into the hook) */
+    place('jacket', WK.jacket, 2.25, 0.98, CAFE_IN.z0 + 0.145, 0, { solid: [0.46, 0.28, 1.7] });   // (hung on the hook's tip: its top at 1.68)
     {
       /* THE CAKE CASE (empty, its light off for the night): a steel plinth, glass on four sides and its top, two glass shelves */
       const x = -0.45, z = COUNTER.cz, y0 = COUNTER.top, w = 0.62, d = 0.46, h = 0.42;

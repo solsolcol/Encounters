@@ -315,17 +315,9 @@ Object.assign(window.__TEXT__, {
   /* v30.0 (S84, R23 and R24): THE RHYTHM GAME — its word while nothing is held, where the fingers or the keys go (said until
      the first press), what each bar did (its grades for a press caught early or late, a bar missed, held past its end, let go
      too soon), and its last word */
-  'event.rhythm':        'HOLD EACH BAR',
-  'event.rhythmWhere':   'A finger on each lane: hold it as a bar reaches its circle, lift it as the bar ends',
-  'event.rhythmWhereKey': 'J, K and L, one key for each lane: hold it as a bar reaches its circle, let go as the bar ends',
-  'event.rhythmPerfect': 'PERFECT',
-  'event.rhythmGreat':   'GREAT',
-  'event.rhythmGood':    'GOOD',
-  'event.rhythmEarly':   'EARLY',
-  'event.rhythmLate':    'LATE',
-  'event.rhythmMiss':    'MISSED',
-  'event.rhythmLetGo':   'LET GO',
-  'event.rhythmSoon':    'TOO SOON',
+  'event.rhythm':        'HOLD EACH STREAK',
+  'event.rhythmWhere':   'As a dark streak reaches its circle, hold a finger down above that circle. Lift it as the streak ends.',
+  'event.rhythmWhereKey': 'As a dark streak reaches its circle, hold J, K or L for the left, middle or right one. Let go as the streak ends.',
   'event.rhythmDone':    'TOO STRONG',
   /* v23.0: the hands-on kinds — a craft's five steps (the order; where a finger goes; where a desktop's goes), the
      yield, the surface */

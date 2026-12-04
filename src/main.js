@@ -6934,6 +6934,28 @@ function rhythmMusicStop(e, fade) {
   try { if (actx && s.__g) { const g = s.__g.gain, n = actx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(0, n + (fade || 0.05)); }
         s.stop(actx ? actx.currentTime + (fade || 0.05) + 0.02 : 0); } catch {}
 }
+/* (the threads' colours, soft: moonlight blue, lotus pink, candle amber; R25/R26 in place of build 9's arcade blue, pink and
+   orange) */
+const RH_COLORS = ['#8FC4FF', '#F2A9C8', '#FFC98A'];
+const RH_SPR = { glow: new Map(), smoke: null };
+function rhythmRgb(c) { const h = String(c || '').replace('#', ''), v = h.length === 3 ? h.split('').map(q => q + q).join('') : h.slice(0, 6), n = parseInt(v, 16) || 0;
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+/* a soft round glow in a colour, 64 px, made once a colour */
+function rhythmGlow(c) {
+  let sp = RH_SPR.glow.get(c); if (sp) return sp;
+  sp = document.createElement('canvas'); sp.width = sp.height = 64;
+  const q = sp.getContext('2d'), [r, g, b] = rhythmRgb(c), gr = q.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(0.22, `rgba(${r},${g},${b},0.5)`); gr.addColorStop(0.6, `rgba(${r},${g},${b},0.1)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  q.fillStyle = gr; q.fillRect(0, 0, 64, 64); RH_SPR.glow.set(c, sp); return sp;
+}
+/* a puff of dark smoke, 64 px, a few soft blobs laid together (seeded, so it is the same puff every time), made once */
+function rhythmSmoke() {
+  if (RH_SPR.smoke) return RH_SPR.smoke;
+  const sp = document.createElement('canvas'); sp.width = sp.height = 64; const q = sp.getContext('2d'), rnd = rhythmRand(11);
+  for (let k = 0; k < 7; k++) { const x = 20 + 24 * rnd(), y = 20 + 24 * rnd(), rr = 10 + 12 * rnd(), gr = q.createRadialGradient(x, y, 0, x, y, rr);
+    gr.addColorStop(0, 'rgba(10,5,16,0.5)'); gr.addColorStop(1, 'rgba(10,5,16,0)'); q.fillStyle = gr; q.fillRect(0, 0, 64, 64); }
+  RH_SPR.smoke = sp; return sp;
+}
 function evRhythmBuild(e) {
   const o = e.o, el = $('evRhythm');
   const chart = Array.isArray(o.chart) && o.chart.length ? o.chart : rhythmChart(o);
@@ -6941,12 +6963,12 @@ function evRhythmBuild(e) {
                   .sort((a, b) => a.t0 - b.t0 || a.lane - b.lane);
   e.rNotes.forEach((n, i) => { n.i = i; });
   rhythmScroll(e, o);
-  e.rLanes = [0, 1, 2].map(() => ({ holders: new Set(), down: false, note: null, needUp: false, flash: -9, flashKind: '', word: '', wordAt: -9 }));
+  e.rLanes = [0, 1, 2].map(() => ({ holders: new Set(), down: false, note: null, needUp: false, flash: -9, flashKind: '', flashSeen: -9, moteAcc: 0 }));
   e.rc = 0; e.rcWall = performance.now() / 1000; e.rIdx = 0;
   e.ts0 = Math.max(0.01, Math.min(1, o.strength == null ? 1 : +o.strength)); e.rs = e.ts0; e.rm = 0; e.rMax = 0;
   e.rHits = 0; e.rMisses = 0; e.rThrough = 0; e.rDropped = 0; e.rClean = 0; e.rCombo = 0; e.rBest = 0; e.rPresses = 0;
   e.rBand = { 3: 0, 2: 0, 1: 0, 0: 0 }; e.rTorn = 0; e.rSpent = 0; e.rPaid = 0; e.rPaidAbs = 0; e.rJolt = 0; e.rIdle = 0; e.rIdled = false;
-  e.rFoot = null; e.rCv = null; e.rWordLast = ''; e.rLog = [];
+  e.rFoot = null; e.rCv = null; e.rWordLast = ''; e.rLog = []; e.rMotes = []; e.rMoteRnd = null; e.rDrawAt = 0;
   e.rLast = e.rNotes.length ? e.rNotes[e.rNotes.length - 1].t1 : 0;
   e.rBuilt = true;
   if (el) { el.classList.remove('hide', 'held', 'weak', 'done', 'jolt'); el.style.setProperty('--ts', '1'); }
@@ -6960,10 +6982,9 @@ function evRhythmReport(e) {
            secs: +e.rc.toFixed(2), wall: +(e.wt || 0).toFixed(2), log: e.rLog.slice(-40) };
 }
 function rhythmCall(f, ...a) { if (typeof f === 'function') { try { return f(...a); } catch (err) { console.warn('rhythm callback failed', err); } } return undefined; }
-function rhythmWord(e, l, word, kind) { const L = e.rLanes[l]; L.word = word; L.wordAt = e.rc; L.wordKind = kind || ''; }
 function rhythmSlow(e, o) { const cap = Math.max(0, Math.min(1, +o.cap)); return Math.max(0.12, 1 - e.rm / Math.max(1e-3, cap)); }
-/* A BAR LOST (missed, or held through): the knot back, his strength torn, the price paid on the spot (through evCut, to
-   `costMax` in all), the lane flashed red, the chapter told */
+/* A STREAK LOST (missed, or held through): the knot back, his strength torn, the price paid on the spot (through evCut, to
+   `costMax` in all), its circle guttering red, the chapter told */
 function rhythmLose(e, n, how) {
   const o = e.o, L = e.rLanes[n.lane];
   n.res = how; e.rCombo = 0; e.rJolt = 1;
@@ -6974,9 +6995,8 @@ function rhythmLose(e, n, how) {
   const room = Math.max(0, (+o.costMax || Infinity) - e.rPaidAbs), c = Math.min(Math.abs(+o.cost || 0), room);
   if (c > 0) { rep.paid = evCut(-c); kitAward(o.costStat, rep.paid, EV_PRICE); e.rPaid += rep.paid; e.rPaidAbs += c; }
   L.flash = e.rc; L.flashKind = 'miss';
-  rhythmWord(e, n.lane, how === 'missed' ? (o.missWord || T('event.rhythmMiss')) : (o.throughWord || T('event.rhythmLetGo')), 'miss');
-  /* (the sound, the buzz and the red edge once in a quarter second at most: near the end bars can be lost four a second, and
-     each its own sound piled into a din; the pad's flash and its word stay every bar's) */
+  /* (the sound, the buzz and the red edge once in a quarter second at most: near the end streaks can be lost four a second,
+     and each its own sound piled into a din; the circle's guttering stays every streak's) */
   if (!(e.rc < (e.rLoseFxAt || -9))) { e.rLoseFxAt = e.rc + 0.25;
     snd('beatmiss', 0.4); if (o.haptic !== false) haptic([30, 22, 40]);
     kitFlashSet({ color: 'rgba(150,20,16,0.26)', secs: 0.22 }); }
@@ -7005,9 +7025,6 @@ function rhythmDown(e, l, ts, src) {
   e.rm = Math.min(Math.max(0, Math.min(1, +o.cap)), e.rm + (+o.pull || 0) * (RH_PULL[Math.min(3, aw)] || 0.4) * rhythmSlow(e, o));
   e.rMax = Math.max(e.rMax, e.rm);
   L.flash = e.rc; L.flashKind = aw >= 2 ? 'great' : 'ok';
-  /* (the rhythm game's own short words for the four bands a caught press can land in: early or late for the widest) */
-  const gw = aw >= 3 ? 'event.rhythmPerfect' : aw === 2 ? 'event.rhythmGreat' : aw === 1 ? 'event.rhythmGood' : tp < best.t0 ? 'event.rhythmEarly' : 'event.rhythmLate';
-  rhythmWord(e, l, T(gw), aw >= 3 ? 'perfect' : 'hit');
   snd(aw >= 2 ? 'beatperfect' : 'beathit', aw >= 2 ? 0.42 : 0.36);
   if (o.haptic !== false) haptic(aw >= 3 ? [12, 30, 12] : 16);
   const rep = { i: best.i, lane: l, grade: g.word.replace('event.', ''), dt: best.headDt, mark: +e.rm.toFixed(3), strength: +e.rs.toFixed(3), t: +e.rc.toFixed(2), combo: e.rCombo };
@@ -7023,7 +7040,7 @@ function rhythmUp(e, l, ts, src) {
   if (tr < n.t1 - W) {
     n.res = 'dropped'; e.rDropped++; e.rCombo = 0;
     e.rm = Math.max(0, e.rm - (+o.yankBack || 0) * 0.5);
-    rhythmWord(e, l, o.soonWord || T('event.rhythmSoon'), 'soon'); snd('uiclick', 0.2, 0.7);
+    L.flash = e.rc; L.flashKind = 'soon'; snd('uiclick', 0.2, 0.7);
     const rep = { i: n.i, lane: l, result: 'dropped', early: +(n.t1 - tr).toFixed(3), mark: +e.rm.toFixed(3), t: +e.rc.toFixed(2) };
     e.rLog.push(rep); rhythmCall(o.onMiss, rep);
     return;
@@ -7088,8 +7105,15 @@ function evRhythmFrame(e, o, wdt) {
     evResolve({ ok: kept >= (+o.pass || 0) && e.rHits > 0, score: kept, ended: spent ? 'spent' : done ? 'done' : 'time' });
   }
 }
-/* DRAWN: the highway on a canvas of its own (the screen's size at its pixel ratio, two at most), the words and the strength
-   bar in the page under it (#evRhythm .rfoot) */
+/* DRAWN (R25, R26, 4 Dec 2026: Chad, "Tweak the minigame so it doesn't look that out of place in this spiritual game", then
+   "Now it looks too cartoonish like guitar hero"): nothing of an arcade's (no highway, no blocks, no button pads, no words or
+   counts over the lanes). Three threads of light run from where the thing has hold (the `at` point: Darren's forehead) down
+   to three small circles of light at his hands, motes of light sliding down them on the music's beat; down each thread come
+   dark streaks, smoke edged in the thread's own light, bright where each begins and fainter where it ends; a streak held as
+   it reaches its circle burns to light there, motes rising from it; a lost one runs on past it ashen and the circle gutters
+   red; the thing itself a dark knot on the middle thread, drawn down toward his hands on a dark tendril. On a canvas of its
+   own (the screen's size at its pixel ratio, two at most); the words and the strength line in the page under it (#evRhythm
+   .rfoot). Its glows are sprites made once (rhythmGlow, rhythmSmoke), never a shadow's blur (slow on a phone). */
 function rhythmDraw(e, o, t, held, state) {
   const el = $('evRhythm'); if (!el) return;
   const W = innerWidth, H = innerHeight;
@@ -7126,93 +7150,175 @@ function rhythmDraw(e, o, t, held, state) {
   const P = (lane, a, s) => { const g = gOf(s), xn = cx + (lane - 1 + a) * laneW, xf = fx + (lane - 1 + a) * (far / 3); return [xf + (xn - xf) * g, fy + (Ly - fy) * g]; };
   const x2 = cv.getContext('2d'); if (!x2) return;
   x2.setTransform(dpr, 0, 0, dpr, 0, 0); x2.clearRect(0, 0, W, H);
-  const COL = Array.isArray(o.colors) && o.colors.length >= 3 ? o.colors : ['#46C8FF', '#FF5C8A', '#FFB347'];
-  const SMAX = 1.06;                 // (a lost bar runs this far past the line before it is gone)
-  /* the highway: dark under the lanes so the bars read over any floor, each lane faintly its colour, the dividers */
-  const quad = (pts, fill) => { x2.beginPath(); x2.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) x2.lineTo(pts[i][0], pts[i][1]); x2.closePath(); x2.fillStyle = fill; x2.fill(); };
-  quad([P(0, -0.5, 0), P(2, 0.5, 0), P(2, 0.5, 1), P(0, -0.5, 1)], 'rgba(5,6,10,0.5)');
+  const COL = Array.isArray(o.colors) && o.colors.length >= 3 ? o.colors : RH_COLORS;
+  const RGB = COL.map(rhythmRgb), rgba = (l, a) => `rgba(${RGB[l][0]},${RGB[l][1]},${RGB[l][2]},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  const SMAX = 1.06;                 // (a lost streak runs this far past its circle before it is gone)
+  const now = performance.now() / 1000, dtw = Math.min(0.1, Math.max(0, now - (e.rDrawAt || now))); e.rDrawAt = now;
+  const r = Math.min(laneW * 0.2, 24), Dn = rhythmAt(e, t), TAU = Math.PI * 2;
+  const glow = (c, x, y, R, a) => { if (a <= 0.003) return; x2.globalAlpha = Math.min(1, a); x2.drawImage(rhythmGlow(c), x - R, y - R, R * 2, R * 2); x2.globalAlpha = 1; };
+  const ring = (x, y, R, w, st) => { x2.lineWidth = w; x2.strokeStyle = st; x2.beginPath(); x2.arc(x, y, R, 0, TAU); x2.stroke(); };
+  const B = +o.bpm > 0 ? 60 / +o.bpm : 0, b0 = +o.beat0 || 0, bph = B ? ((((t - b0) / B) % 1) + 1) % 1 : 0, bk = B ? Math.exp(-5 * bph) : 0;
+  /* the air round his hands a little darker, so the threads read over any floor: one soft pool, no edge to it */
+  { const pr = Math.max(W * 0.75, (Ly - fy) * 0.9), gr = x2.createRadialGradient(cx, Ly, 0, cx, Ly, pr);
+    gr.addColorStop(0, 'rgba(4,3,8,0.42)'); gr.addColorStop(0.55, 'rgba(4,3,8,0.18)'); gr.addColorStop(1, 'rgba(4,3,8,0)');
+    x2.fillStyle = gr; x2.fillRect(0, 0, W, H); }
+  /* the threads: a soft wide light and a fine bright one each, faint where they leave him and clearer at his hands */
+  x2.globalCompositeOperation = 'lighter';
+  const strip = (l, a, s0, s1) => { const A1 = P(l, -a, s0), B1 = P(l, a, s0), C1 = P(l, a, s1), D1 = P(l, -a, s1);
+    x2.beginPath(); x2.moveTo(A1[0], A1[1]); x2.lineTo(B1[0], B1[1]); x2.lineTo(C1[0], C1[1]); x2.lineTo(D1[0], D1[1]); x2.closePath(); };
   for (let l = 0; l < 3; l++) {
-    const gr = x2.createLinearGradient(0, fy, 0, Ly); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, COL[l] + '30');
-    quad([P(l, -0.5, 0), P(l, 0.5, 0), P(l, 0.5, 1), P(l, -0.5, 1)], gr);
+    const a0 = P(l, 0, 0.04), a1 = P(l, 0, 1);
+    const gw = x2.createLinearGradient(a0[0], a0[1], a1[0], a1[1]); gw.addColorStop(0, rgba(l, 0)); gw.addColorStop(0.5, rgba(l, 0.05)); gw.addColorStop(1, rgba(l, 0.15));
+    x2.fillStyle = gw; strip(l, 0.05, 0.04, 1); x2.fill();
+    const gc = x2.createLinearGradient(a0[0], a0[1], a1[0], a1[1]); gc.addColorStop(0, rgba(l, 0)); gc.addColorStop(0.45, rgba(l, 0.3)); gc.addColorStop(1, rgba(l, 0.72));
+    x2.fillStyle = gc; strip(l, 0.008, 0.04, 1); x2.fill();
   }
-  x2.lineWidth = 1; x2.strokeStyle = 'rgba(255,255,255,0.16)';
-  for (let k = 0; k <= 3; k++) { const a = P(0, k - 0.5, 0), b = P(0, k - 0.5, 1); x2.beginPath(); x2.moveTo(a[0], a[1]); x2.lineTo(b[0], b[1]); x2.stroke(); }
-  /* beat lines across the highway, on the music's grid, so the speed is felt */
-  if (+o.bpm > 0) {
-    const B = 60 / +o.bpm, b0 = +o.beat0 || 0, Dn = rhythmAt(e, t);
-    x2.strokeStyle = 'rgba(255,255,255,0.07)';
-    for (let k = Math.ceil((t - b0) / B); k < Math.ceil((t - b0) / B) + 40; k++) {
-      const s = 1 - (rhythmAt(e, b0 + k * B) - Dn); if (s < 0) break; if (s > 1) continue;
-      const a = P(0, -0.5, s), b = P(2, 0.5, s); x2.beginPath(); x2.moveTo(a[0], a[1]); x2.lineTo(b[0], b[1]); x2.stroke();
+  /* motes of light sliding down the threads on the music's beat, so its speed is felt */
+  if (B) {
+    const k0 = Math.ceil((t - b0) / B);
+    for (let k = k0; k < k0 + 40; k++) {
+      const s = 1 - (rhythmAt(e, b0 + k * B) - Dn); if (s < 0) break; if (s > 0.98 || s < 0.06) continue;
+      const g = gOf(s), R = 3 + 8 * g;
+      for (let l = 0; l < 3; l++) { const q = P(l, 0, s); glow(COL[l], q[0], q[1], R, 0.1 + 0.32 * g); }
     }
   }
-  /* the knot: how far out the thing has come, on the middle line from where it has hold toward his hands; the thread behind it */
-  { const s = Math.max(0, Math.min(1, e.rm)), k0 = P(1, 0, 0), k1 = P(1, 0, s), g = gOf(s);
-    x2.strokeStyle = 'rgba(120,60,170,0.55)'; x2.lineWidth = 2; x2.beginPath(); x2.moveTo(k0[0], k0[1]); x2.lineTo(k1[0], k1[1]); x2.stroke();
-    const r = 9 + 10 * g, rg = x2.createRadialGradient(k1[0], k1[1], 0, k1[0], k1[1], r * 1.9);
-    rg.addColorStop(0, 'rgba(20,4,30,0.95)'); rg.addColorStop(0.35, 'rgba(110,40,170,0.85)'); rg.addColorStop(1, 'rgba(110,40,170,0)');
-    x2.fillStyle = rg; x2.beginPath(); x2.arc(k1[0], k1[1], r * 1.9, 0, Math.PI * 2); x2.fill(); }
-  /* the bars, far ones first: each from its tail to its head, its head a bright block; a caught bar held burns white down its
-     middle and is eaten at the line; a lost one goes grey and runs on past it */
-  const Dn = rhythmAt(e, t), vis = [];
+  /* THE THING: dark where it has hold of him, and the knot of it drawn down the middle thread toward his hands on a dark
+     tendril (how far out it has come), wavering like smoke */
+  { const ks = Math.max(0, Math.min(1, e.rm)), K0 = P(1, 0, 0), K1 = P(1, 0, ks), kg = gOf(ks), rk = 9 + 13 * kg;
+    if (ks > 0.01) {
+      const N = 16, path = () => { x2.beginPath(); for (let i = 0; i <= N; i++) { const u = i / N, sq = ks * u, q = P(1, 0, sq), wob = (2 + 6 * gOf(sq)) * Math.sin(Math.PI * u) * Math.sin(now * 3.1 + u * 9);
+        if (i) x2.lineTo(q[0] + wob, q[1]); else x2.moveTo(q[0] + wob, q[1]); } };
+      x2.lineCap = 'round'; x2.lineJoin = 'round';
+      path(); x2.strokeStyle = 'rgba(120,60,190,0.14)'; x2.lineWidth = 8; x2.stroke();
+      x2.globalCompositeOperation = 'source-over'; path(); x2.strokeStyle = 'rgba(14,6,22,0.72)'; x2.lineWidth = 2.4; x2.stroke();
+      x2.globalCompositeOperation = 'lighter';
+    }
+    /* (where it has hold, a soft violet light only: build 10's first pictures had dark puffs there, a bruise on his forehead) */
+    glow('#7A3CC0', K0[0], K0[1], 26, 0.26 + 0.08 * Math.sin(now * 2.3));
+    const kin = Math.min(1, Math.max(0, (ks - 0.02) / 0.08));
+    if (kin > 0) {
+      glow('#7A3CC0', K1[0], K1[1], rk * 2.4, (0.36 + 0.3 * e.rJolt) * kin);
+      x2.globalCompositeOperation = 'source-over';
+      const sm0 = rhythmSmoke();
+      for (let k = 0; k < 5; k++) {
+        const ang = now * (0.7 + 0.13 * k) + k * 2.1, d = rk * 0.35, x = K1[0] + Math.cos(ang) * d, y = K1[1] + Math.sin(ang * 1.3) * d * 0.8, z = rk * (1.5 + 0.25 * Math.sin(now * 1.7 + k));
+        x2.globalAlpha = 0.85 * kin; x2.drawImage(sm0, x - z, y - z, z * 2, z * 2); }
+      x2.globalAlpha = 1; }
+    x2.globalCompositeOperation = 'source-over'; }
+  /* THE STREAKS, far ones first: each dark smoke from where it ends to where it begins, in its thread's light, bright across
+     where it begins (that is when to hold) and fainter across where it ends (when to let go); one held burns to light down to
+     his circle; a lost one goes on past it ashen and fades */
+  const vis = [];
   for (let i = e.rIdx; i < e.rNotes.length; i++) {
     const n = e.rNotes[i]; const sh = 1 - (rhythmAt(e, n.t0) - Dn); if (sh < -0.02) break;
     vis.push([n, sh]);
   }
-  for (let i = Math.max(0, e.rIdx - 24); i < e.rIdx; i++) { const n = e.rNotes[i]; if (n.res === 'missed' || n.res === 'through' || n.res === 'held') vis.push([n, 1 - (rhythmAt(e, n.t0) - Dn)]); }
+  for (let i = Math.max(0, e.rIdx - 24); i < e.rIdx; i++) { const n = e.rNotes[i]; if (n.res === 'missed' || n.res === 'through' || n.res === 'held' || n.res === 'dropped') vis.push([n, 1 - (rhythmAt(e, n.t0) - Dn)]); }
   vis.sort((a, b) => a[1] - b[1]);
-  /* (a bar run past the line is cut off just under the pads, so it never slides down over the words and the strength bar) */
-  x2.save(); x2.beginPath(); x2.rect(0, 0, W, Ly + Math.min(laneW * 0.3, 34) + 4); x2.clip();
+  /* (their soft parts, the smoke and the light round it, on two small canvases a fifth of the screen's size drawn up to it,
+     the cheapest blur there is, so no edge of them is hard: build 10's pictures had outlined blades, then a chain of puffs,
+     then a ribbon whose bands each showed an edge) */
+  const LK = 0.2, lw = Math.ceil(W * LK) + 2, lh = Math.ceil(H * LK) + 2;
+  const lowOf = (key) => { let c = e[key]; if (!c) c = e[key] = document.createElement('canvas');
+    if (c.width !== lw || c.height !== lh) { c.width = lw; c.height = lh; }
+    const q = c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, lw, lh); q.setTransform(LK, 0, 0, LK, 0, 0); return [c, q]; };
+  const [cD, qD] = lowOf('rLowD'), [cL, qL] = lowOf('rLowL');
+  const sm = rhythmSmoke(), crisp = [];
+  /* (out of him softly: nothing of a streak at full strength until it is a little way down its thread) */
+  const emerge = (sq) => Math.min(1, Math.max(0, (sq - 0.04) / 0.2));
   for (const [n, sh0] of vis) {
-    const caught = n.res === 'held', lost = n.res === 'missed' || n.res === 'through', gone = n.res === 'clean' || n.res === 'dropped';
-    if (gone) continue;
+    const caught = n.res === 'held', lost = n.res === 'missed' || n.res === 'through' || n.res === 'dropped';
+    if (n.res === 'clean') continue;
     const st = 1 - (rhythmAt(e, n.t1) - Dn);
-    let sh = caught ? Math.min(1, sh0) : sh0;
+    const sh = caught ? Math.min(1, sh0) : sh0;
     if (st > SMAX || sh < 0) continue;
-    /* (a caught bar is eaten at the line: nothing of it is drawn below it, even held past its end inside the window) */
+    /* (a held streak is eaten at its circle: nothing of it is drawn below it, even held past its end inside the window) */
     const s0 = caught ? Math.min(1, Math.max(0, st)) : Math.max(0, st), s1 = Math.min(caught ? 1 : SMAX, sh);
     if (s1 <= s0) continue;
-    const c = lost ? 'rgba(120,118,128,0.55)' : COL[n.lane], hw = 0.34;
-    const body = [P(n.lane, -hw, s0), P(n.lane, hw, s0), P(n.lane, hw, s1), P(n.lane, -hw, s1)];
-    x2.globalAlpha = lost ? 0.6 : caught ? 0.95 : 0.78; quad(body, c);
-    if (!lost) { x2.globalAlpha = caught ? 0.95 : 0.55; quad([P(n.lane, -0.08, s0), P(n.lane, 0.08, s0), P(n.lane, 0.08, s1), P(n.lane, -0.08, s1)], caught ? '#FFFFFF' : 'rgba(255,255,255,0.75)'); }
-    x2.globalAlpha = 1;
-    /* the head: a block a little wider than the bar, its edge lit */
-    if (!caught && sh0 >= 0 && sh0 <= SMAX) {
-      const a = P(n.lane, -0.42, sh0), b = P(n.lane, 0.42, sh0), g = gOf(sh0), hh = 5 + 9 * g;
-      x2.fillStyle = lost ? 'rgba(150,148,160,0.7)' : c; x2.beginPath(); x2.moveTo(a[0], a[1] - hh); x2.lineTo(b[0], b[1] - hh); x2.lineTo(b[0], b[1] + hh * 0.35); x2.lineTo(a[0], a[1] + hh * 0.35); x2.closePath(); x2.fill();
-      if (!lost) { x2.strokeStyle = 'rgba(255,255,255,0.9)'; x2.lineWidth = 1 + g; x2.beginPath(); x2.moveTo(a[0], a[1] - hh); x2.lineTo(b[0], b[1] - hh); x2.stroke(); }
+    const fade = lost ? Math.max(0, Math.min(1, 1 - (Math.max(1, s1) - 1) / (SMAX - 1) * 0.7)) * 0.75 : 1;
+    const len = P(n.lane, 0, s1)[1] - P(n.lane, 0, s0)[1], M = Math.max(2, Math.min(26, Math.round(len / 9)));
+    const pts = [];
+    for (let i = 0; i <= M; i++) { const u = i / M, sq = s0 + (s1 - s0) * u, wob = 0.02 * Math.sin(now * 4.2 + sq * 28 + n.i * 1.7);
+      pts.push([P(n.lane, wob, sq), gOf(sq), emerge(sq), u]); }          // (u: 0 where it ends, 1 where it begins)
+    const wMid = laneW * (0.15 + 0.12 * gOf((s0 + s1) / 2)), emA = emerge(s0), emB = emerge(s1);
+    const band = (q, w, st0) => { q.lineWidth = w; q.strokeStyle = st0; q.lineCap = 'round'; q.lineJoin = 'round'; q.beginPath();
+      pts.forEach(([pt], i) => (i ? q.lineTo(pt[0], pt[1]) : q.moveTo(pt[0], pt[1]))); q.stroke(); };
+    const fadeIn = (q, st0) => { const gr = q.createLinearGradient(pts[0][0][0], pts[0][0][1], pts[M][0][0], pts[M][0][1]);
+      gr.addColorStop(0, st0(emA)); gr.addColorStop(1, st0(emB)); return gr; };
+    const across = (sq, w, col, lwd, a) => { if (a <= 0.003) return; const A1 = P(n.lane, -w, sq), B1 = P(n.lane, w, sq);
+      x2.globalAlpha = Math.min(1, a); x2.strokeStyle = col; x2.lineWidth = lwd; x2.lineCap = 'round'; x2.beginPath(); x2.moveTo(A1[0], A1[1]); x2.lineTo(B1[0], B1[1]); x2.stroke(); x2.globalAlpha = 1; };
+    if (caught) {
+      /* held: what is left of it burning to light down to his circle, where it ends still marked (when to let go) */
+      band(qL, wMid * 1.7, fadeIn(qL, a => rgba(n.lane, 0.3 * a))); band(qL, wMid * 0.7, fadeIn(qL, a => `rgba(255,255,255,${(0.55 * a).toFixed(3)})`));
+      crisp.push(() => { x2.globalCompositeOperation = 'lighter';
+        across(s0, 0.09, rgba(n.lane, 1), 1.4 + 0.8 * gOf(s0), 0.7 * emA);
+        const q = P(n.lane, 0, 1), f = 0.8 + 0.2 * Math.sin(now * 31 + n.i); glow('#FFFFFF', q[0], q[1], r * 2.2, 0.75 * f); glow(COL[n.lane], q[0], q[1], r * 3.2, 0.5 * f); });
+      continue;
     }
+    const dk = lost ? 0.5 * fade : 1;
+    /* its thread's light round it, then the dark of it, then smoke drifting on it */
+    if (!lost) { band(qL, wMid * 2.4, fadeIn(qL, a => rgba(n.lane, 0.3 * a))); band(qL, wMid * 1.4, fadeIn(qL, a => rgba(n.lane, 0.3 * a))); }
+    band(qD, wMid * 1.15, fadeIn(qD, a => (lost ? `rgba(40,38,44,${(0.6 * a * dk).toFixed(3)})` : `rgba(8,4,14,${(0.6 * a).toFixed(3)})`)));
+    if (!lost) band(qD, wMid * 0.6, fadeIn(qD, a => `rgba(8,4,14,${(0.55 * a).toFixed(3)})`));
+    for (let i = 0; i <= M; i += 2) { const [q, , em, u] = pts[i], z = wMid * (0.6 + 0.25 * Math.sin(now * 1.9 + u * 5 + n.i)), ox = wMid * 0.25 * Math.sin(now * 2.6 + i * 1.3 + n.i);
+      qD.globalAlpha = Math.min(1, 0.5 * em * dk); qD.drawImage(sm, q[0] + ox - z, q[1] - z, z * 2, z * 2); }
+    qD.globalAlpha = 1;
+    if (lost) continue;
+    /* where it ends: a faint line of light across it; where it begins: bright across, a glow on it (that is when to hold) */
+    crisp.push(() => { x2.globalCompositeOperation = 'lighter';
+      across(s0, 0.09, rgba(n.lane, 1), 1.2 + 0.8 * gOf(s0), 0.6 * emA);
+      if (sh0 <= 1.02) { const g = gOf(Math.min(1, sh0)), em = emerge(sh0), H0 = P(n.lane, 0, s1);
+        glow(COL[n.lane], H0[0], H0[1], laneW * (0.12 + 0.18 * g), 0.6 * em);
+        across(s1, 0.13, rgba(n.lane, 1), 2 + 1.6 * g, 0.95 * em); across(s1, 0.1, '#FFFFFF', 0.9 + 0.6 * g, 0.85 * em); } });
   }
+  /* (a streak run past its circle fades out just under it, so it never slides down over the words and the strength line:
+     a hard clip there cut its haze in a straight line) */
+  { const gy0 = Ly + r * 0.3, gy1 = Ly + r + 22;
+    for (const q of [qD, qL]) { q.globalCompositeOperation = 'destination-out';
+      const gr = q.createLinearGradient(0, gy0, 0, gy1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+      q.fillStyle = gr; q.fillRect(0, gy0, W, gy1 - gy0); q.fillStyle = '#000'; q.fillRect(0, gy1, W, H - gy1 + 10); q.globalCompositeOperation = 'source-over'; } }
+  x2.save();
+  x2.imageSmoothingEnabled = true; try { x2.imageSmoothingQuality = 'high'; } catch { /* (older browsers: the default) */ }
+  x2.globalCompositeOperation = 'lighter'; x2.drawImage(cL, 0, 0, lw, lh, 0, 0, lw / LK, lh / LK);
+  x2.globalCompositeOperation = 'source-over'; x2.drawImage(cD, 0, 0, lw, lh, 0, 0, lw / LK, lh / LK);
+  for (const f of crisp) f();
+  x2.globalCompositeOperation = 'source-over';
   x2.restore();
-  /* the line and the three pads: each its colour's ring, lit while its lane is held, a burst on a catch or a clean let-go,
-     red on a loss; its key's letter where the pointer is fine */
-  x2.strokeStyle = 'rgba(255,255,255,0.55)'; x2.lineWidth = 2;
-  { const a = P(0, -0.5, 1), b = P(2, 0.5, 1); x2.beginPath(); x2.moveTo(a[0], a[1]); x2.lineTo(b[0], b[1]); x2.stroke(); }
+  x2.globalCompositeOperation = 'source-over';
+  /* HIS CIRCLES: a small ring of light at the foot of each thread, breathing with the beat; filled with light while held; a
+     ripple going out on a catch or a clean let-go; guttering red when one is lost; its key's letter where the pointer is fine */
   const fine = !HAS_TOUCH, KL = Array.isArray(o.keyLabels) ? o.keyLabels : ['J', 'K', 'L'];
   for (let l = 0; l < 3; l++) {
-    const L = e.rLanes[l], [px, py] = P(l, 0, 1), r = Math.min(laneW * 0.3, 34), age = e.rc - L.flash, c = COL[l];
-    x2.lineWidth = 3; x2.strokeStyle = c;
-    x2.fillStyle = L.down ? c : 'rgba(10,12,18,0.72)';
-    x2.beginPath(); x2.arc(px, py, r, 0, Math.PI * 2); x2.fill(); x2.stroke();
-    if (L.down && L.note) { x2.fillStyle = 'rgba(255,255,255,0.85)'; x2.beginPath(); x2.arc(px, py, r * 0.45, 0, Math.PI * 2); x2.fill(); }
-    if (age >= 0 && age < 0.35) {
-      const k = age / 0.35, rr = r * (1 + 0.9 * k);
-      x2.strokeStyle = L.flashKind === 'miss' ? `rgba(255,70,60,${(1 - k).toFixed(3)})` : L.flashKind === 'great' || L.flashKind === 'clean' ? `rgba(255,255,255,${(1 - k).toFixed(3)})` : c;
-      x2.globalAlpha = L.flashKind === 'ok' ? 1 - k : 1; x2.lineWidth = 4 * (1 - k) + 1; x2.beginPath(); x2.arc(px, py, rr, 0, Math.PI * 2); x2.stroke(); x2.globalAlpha = 1;
-    }
-    if (fine) { x2.font = '700 15px system-ui, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillStyle = L.down ? '#0A0C12' : c; x2.fillText(KL[l] || '', px, py + 1); }
-    /* the word over the pad: rising, fading over 0.7 s */
-    const wa = e.rc - L.wordAt;
-    if (L.word && wa >= 0 && wa < 0.7) {
-      const k = wa / 0.7; x2.globalAlpha = 1 - k * k; x2.font = '800 15px system-ui, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'alphabetic';
-      x2.fillStyle = L.wordKind === 'miss' ? '#FF6B5C' : L.wordKind === 'soon' ? '#C8C2D8' : L.wordKind === 'perfect' ? '#FFFFFF' : c;
-      x2.fillText(L.word, px, py - r - 10 - 22 * k); x2.globalAlpha = 1;
-    }
+    const L = e.rLanes[l], [px, py] = P(l, 0, 1), age = e.rc - L.flash, bad = L.flashKind === 'miss';
+    const dg = x2.createRadialGradient(px, py, 0, px, py, r * 1.7); dg.addColorStop(0, 'rgba(3,2,6,0.55)'); dg.addColorStop(1, 'rgba(3,2,6,0)');
+    x2.fillStyle = dg; x2.beginPath(); x2.arc(px, py, r * 1.7, 0, TAU); x2.fill();
+    let jx = 0;
+    const hurt = bad && age >= 0 && age < 0.45 ? 1 - age / 0.45 : 0;
+    if (hurt) jx = 3 * hurt * Math.sin(now * 70 + l);
+    x2.globalCompositeOperation = 'lighter';
+    if (hurt) glow('#E0402E', px, py, r * 2.2, 0.35 * hurt);
+    glow(L.down ? '#FFFFFF' : COL[l], px + jx, py, r * 2.4, L.down ? 0.6 : 0.14 + 0.2 * bk);
+    ring(px + jx, py, r, 5, rgba(l, L.down ? 0.3 : 0.16));
+    ring(px + jx, py, r, 1.6, L.down ? 'rgba(255,255,255,0.95)' : rgba(l, 0.75 * (1 - hurt)));
+    if (hurt) ring(px + jx, py, r, 1.8, `rgba(235,70,55,${(0.9 * hurt).toFixed(3)})`);
+    if (L.down) glow('#FFFFFF', px + jx, py, r * 1.1, 0.8);
+    if (!bad && L.flashKind !== 'soon' && age >= 0 && age < 0.6) { const k = age / 0.6; ring(px, py, r * (1 + 1.5 * k), 1.4, `rgba(255,255,255,${(0.75 * (1 - k) * (L.flashKind === 'ok' ? 0.6 : 1)).toFixed(3)})`); }
+    x2.globalCompositeOperation = 'source-over';
+    if (fine) { x2.font = '600 12px system-ui, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillStyle = L.down ? 'rgba(12,10,18,0.85)' : 'rgba(255,255,255,0.62)'; x2.fillText(KL[l] || '', px + jx, py + 1); }
   }
-  /* the run of bars caught clean, once it counts */
-  if (e.rCombo >= 4) { const [px, py] = P(1, 0, 1); x2.font = '800 13px system-ui, sans-serif'; x2.textAlign = 'center'; x2.fillStyle = 'rgba(255,255,255,0.8)';
-    x2.fillText(e.rCombo + '×', px, py + Math.min(laneW * 0.3, 34) + 18); }
+  /* MOTES: rising light where a streak burns at his circle (a stream while held, a few more on a catch or a clean let-go),
+     ash where one is lost or let go too soon; a stream of their own (seeded), never the chart's */
+  { const MO = e.rMotes || (e.rMotes = []), rnd = e.rMoteRnd || (e.rMoteRnd = rhythmRand((+o.seed || 7) + 101));
+    const add = (l, ash) => { const q = P(l, 0, 1); if (MO.length > 220) MO.shift();
+      MO.push({ x: q[0] + (rnd() - 0.5) * r * 1.2, y: q[1] - r * 0.15, vx: (rnd() - 0.5) * (ash ? 50 : 28), vy: -(ash ? 20 + 40 * rnd() : 40 + 70 * rnd()), age: 0, life: 0.45 + 0.55 * rnd(), l, ash, z: 2 + 3 * rnd() }); };
+    for (let l = 0; l < 3; l++) { const L = e.rLanes[l];
+      if (L.flash !== L.flashSeen) { L.flashSeen = L.flash; const ash = L.flashKind === 'miss' || L.flashKind === 'soon';
+        for (let k = 0, nb = ash ? 4 : L.flashKind === 'ok' ? 6 : 11; k < nb; k++) add(l, ash); }
+      if (L.down && L.note && L.note.res === 'held' && t >= L.note.t0 - 0.05 && t <= L.note.t1) { L.moteAcc = (L.moteAcc || 0) + dtw * 28; while (L.moteAcc >= 1) { L.moteAcc--; add(l, false); } } }
+    for (let i = MO.length - 1; i >= 0; i--) { const m = MO[i]; m.age += dtw; if (m.age >= m.life) { MO.splice(i, 1); continue; }
+      m.x += m.vx * dtw; m.y += m.vy * dtw; m.vy *= 0.985; const a = 1 - m.age / m.life;
+      if (m.ash) { const z = m.z * (1.6 + 3 * (m.age / m.life)); x2.globalAlpha = 0.32 * a; x2.drawImage(rhythmSmoke(), m.x - z, m.y - z, z * 2, z * 2); x2.globalAlpha = 1; }
+      else { x2.globalCompositeOperation = 'lighter'; glow(m.age < 0.15 ? '#FFFFFF' : COL[m.l], m.x, m.y, m.z * 2.2, 0.8 * a); x2.globalCompositeOperation = 'source-over'; } } }
 }
 /* ---------------------------------------------------------- v23.0 · HANDS ON
    Three kinds for episode 3 chapter 5, where the play is in his HANDS (the drinks he opens for three children every

@@ -297,10 +297,11 @@
       hotDraw: 'Draw it out',
       // THE TUG OF WAR (the plan's 6): its window's words, START first (v8.7); the input named for the device (v18.5)
       evTugTitle: 'PULL IT OUT',
-      /* (R23, R24: a rhythm game, its bars coming down three lanes from his forehead) */
-      evTugBrief: 'Something has hold of him. Pull it out in time with the bars coming down the three lanes. Hold each bar as it reaches its circle, and let go as it ends. Miss one and it pulls back, and that costs you.',
-      evTugTouch: 'Hold a finger on a lane for each bar. Two bars can come at once.',
-      evTugKey: 'Hold J, K or L for the left, middle or right lane. Two bars can come at once.',
+      /* (R23, R24: a rhythm game, coming down three lanes from his forehead; R25, R26: drawn as threads of light and dark
+         streaks, the words naming what is seen) */
+      evTugBrief: 'Something has hold of him. Pull it out: dark streaks of it come down three threads of light toward you. Hold each one as it reaches the circle at the foot of its thread, and let go as it ends. Miss one and it pulls back, and that costs you.',
+      evTugTouch: 'Hold a finger down above the circle a streak is coming to. Two can come at once.',
+      evTugKey: 'Hold J, K or L for the left, middle or right thread. Two can come at once.',
       // SIT WITH HIM (the plan's 5, beat 6)
       objWater: 'Get him some water.',
       objSit: 'Sit with him.',
@@ -3574,7 +3575,9 @@
     place('shelf', WK.shelf, SHELF.x, SHELF.y, SHELF.z, Math.PI / 2);
     place('menu', WK.menu, -0.55, 1.72, CAFE_IN.z0 + 0.017, 0);
     place('hook', WK.hook, 2.25, 1.6, CAFE_IN.z0 + 0.042, 0);
-    place('jacket', WK.jacket, 2.25, 0.98, CAFE_IN.z0 + 0.145, 0);   // (hung on the hook's tip: its top at 1.68)
+    /* (its own footprint solid, 0.46 wide and 0.28 out from the wall, 5 cm clear of the store door's frame: build 9's lens
+       measure, tools/probes/lensclip.mjs, walked the eye 6 cm into it from the corner beside it, and looking up into the hook) */
+    place('jacket', WK.jacket, 2.25, 0.98, CAFE_IN.z0 + 0.145, 0, { solid: [0.46, 0.28, 1.7] });   // (hung on the hook's tip: its top at 1.68)
     {
       /* THE CAKE CASE (empty, its light off for the night): a steel plinth, glass on four sides and its top, two glass shelves */
       const x = -0.45, z = COUNTER.cz, y0 = COUNTER.top, w = 0.62, d = 0.46, h = 0.42;
@@ -6695,7 +6698,10 @@
            keys on a desktop, a finger on each lane on a phone): the engine's rhythm game (the eighty-fourth seam), its bars
            coming down from his forehead, on its own music's beat (sound/beat.py: u52m3beat at 120.02 beats a minute, the first
            at 0.4791 s), faster and closer to the end of its 92 s; it cannot be won (the knot never past two thirds) and his
-           strength runs out first for nearly everyone: the call to Thailand follows either way */
+           strength runs out first for nearly everyone: the call to Thailand follows either way. R25, R26 (the same day: "Tweak
+           the minigame so it doesn't look that out of place in this spiritual game"; "Now it looks too cartoonish like guitar
+           hero"): the engine draws it as threads of light from his forehead with dark streaks coming down them, its colours
+           soft (the engine's own, RH_COLORS) */
         kit.event({ kind: 'rhythm', label: W.evTugTitle, brief, at: () => SPOT.head, music: 'u52m3beat', musicVol: 0.85,
                     bpm: TUGR.bpm, beat0: TUGR.beat0, first: TUGR.first, len: TUGR.len, seed: 52,
                     good: { sound: 'u52tap', vol: 0.16, rate: 1.6 },
@@ -6706,8 +6712,8 @@
     }
     /* the tug's sound and his body, every frame of it (its numbers: the seam's report) */
     const tug52 = { held: false, creakAt: 0, bpm: 0 };
-    /* (the rhythm game's grid: its music measured by sound/beat.py; its first bar on the 7th beat, 3.48 s in, so the first
-       bars fall the whole highway into view before they are pressed; its chart to 92 s of the music's 100) */
+    /* (the rhythm game's grid: its music measured by sound/beat.py; its first streak on the 7th beat, 3.48 s in, so the first
+       come the whole length of their threads into view before they are held; its chart to 92 s of the music's 100) */
     const TUGR = { bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92 };
     function tugLevel(ts, held, state, info) {
       tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done';
@@ -7324,8 +7330,10 @@
       const T = OP52;
       if (t < T.door + 0.35) {                                   // behind the door's glass, the sign just turned, looking out
         put(P, OPW.door[0], OPW.door[1], 0, 0); f1Show(P, true); pose(P, 'Idle', t, true); return; }
-      if (t < T.in - 0.25) {                                     // he turns and goes back in toward the bench
-        const u = c01((t - T.door - 0.35) / Math.max(0.5, T.in - 0.25 - T.door - 0.35));
+      /* (until the cut to the table, never before it: build 9's film measure found him seated a quarter second early, gone from
+         the door's shot on a desktop before it cut) */
+      if (t < T.in) {                                            // he turns and goes back in toward the bench
+        const u = c01((t - T.door - 0.35) / Math.max(0.5, T.in - T.door - 0.35));
         const W = OPW.walk, seg = u < 0.5 ? 0 : 1, v = seg ? (u - 0.5) * 2 : u * 2;
         const x = lp(W[seg][0], W[seg + 1][0], v), z = lp(W[seg][1], W[seg + 1][1], v);
         const ry = Math.atan2(W[seg + 1][0] - W[seg][0], W[seg + 1][1] - W[seg][1]);
@@ -7829,7 +7837,9 @@
         { t: T.msg, name: 'msg', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.9, TABLE.z], fp: 50, fd: 42, cut: true },
         { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: [TABLE.x + 0.42, 0.92, TABLE.z], fp: 49, fd: 41 },
         /* Pho's voice note playing; Darren listening across the table */
-        { t: T.ph52ea1 + 1.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
+        /* (his eyes lift from the phone to Darren, the phone lowered out of the frame as they do: build 9's film measure found
+           the cut here moved a desktop's lens 16 cm and 8 degrees with Darren where he was, a jolt) */
+        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38 },
         { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.08, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 1.0, DARREN_SIT.z], fp: 43, fd: 36 },
         /* Darren: "Three years I just pretended it wasn't there." ... his own: "Don't be sorry. Go and sleep." */
         { t: T.dr52ea1, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 38, fd: 32, cut: true },
@@ -7854,9 +7864,9 @@
           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));
           f1Track(t, keys);
           /* his phone: the message typed and sent, Pho's voice note under it */
-          if (t >= T.msg - 0.3 && t < T.ph52ea1 + 1.2) {
-            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.2)), sent = t >= T.msg + 2.6;
-            phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))), -0.42, false, 0.2);
+          if (t >= T.msg - 0.3 && t < T.ph52ea1 + 2.2) {
+            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.2)), sent = t >= T.msg + 2.6, down = smo(c01((t - T.ph52ea1 - 1.2) / 0.9));
+            phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))) - 0.36 * down, -0.42, false, 0.2);
             phone2Screen('message', { name: 'Grandmaster Pho', text: MSG_A.slice(0, Math.max(1, n)), sub: t >= T.ph52ea1 - 0.5 ? '▶  Voice message  0:10' : sent ? '' : '', clock: '11:22' });
           } else phone2At(false);
           f1Levels();

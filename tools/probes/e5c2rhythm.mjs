@@ -59,10 +59,13 @@ await p.waitForFunction(() => window.__enc.getState() === 'cine' || window.__enc
 if (await p.evaluate(() => window.__enc.getState() === 'cine')) { await p.evaluate(() => { const s = document.getElementById('cineSkip'); if (s) s.click(); }); }
 await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 900000, polling: 300 });
 await p.evaluate(() => { window.__enc.kit.event({ kind: 'rhythm', label: 'PULL IT OUT', brief: 'The later stretch.', bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92, seed: 52,
-  fall0: 2, fall1: 0.95, missCost: 0, cost: 0, at: { sx: 0.5, sy: 0.3 }, secs: 200 }); });
+  fall0: 2, fall1: 0.95, missCost: 0, cost: 0, at: { sx: 0.5, sy: 0.3 }, secs: 200, catchWin: 1.0 }); });
 await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !!d && d.kind === 'rhythm' && d.briefing; }, null, { timeout: 600000, polling: 300 });
 await tapStart();
 await untilRc(45); await pic('45s');
+/* (R25/R26's look held: on this slow box a press on the chapter's own window often lands a frame late; here the window is
+   a second, so the next streak is surely caught and photographed burning into its circle, then let go) */
+{ const nx2 = (await evd()).next[0]; if (nx2) { await untilRc(nx2[1] - 0.05); await down(nx2[0], 71); await untilRc(Math.min(nx2[2] - 0.1, nx2[1] + 0.3)); await pic('held-burning'); await untilRc(nx2[2]); await up(nx2[0], 71); await untilRc(nx2[2] + 0.12); await pic('letgo-ripple'); } }
 await untilRc(80); await pic('80s');
 await p.evaluate(() => window.__enc.kit.abortEvent());
 say('page errors', errs.length, errs.slice(0, 5).join(' | '));

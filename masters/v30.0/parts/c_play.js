@@ -348,7 +348,10 @@
            keys on a desktop, a finger on each lane on a phone): the engine's rhythm game (the eighty-fourth seam), its bars
            coming down from his forehead, on its own music's beat (sound/beat.py: u52m3beat at 120.02 beats a minute, the first
            at 0.4791 s), faster and closer to the end of its 92 s; it cannot be won (the knot never past two thirds) and his
-           strength runs out first for nearly everyone: the call to Thailand follows either way */
+           strength runs out first for nearly everyone: the call to Thailand follows either way. R25, R26 (the same day: "Tweak
+           the minigame so it doesn't look that out of place in this spiritual game"; "Now it looks too cartoonish like guitar
+           hero"): the engine draws it as threads of light from his forehead with dark streaks coming down them, its colours
+           soft (the engine's own, RH_COLORS) */
         kit.event({ kind: 'rhythm', label: W.evTugTitle, brief, at: () => SPOT.head, music: 'u52m3beat', musicVol: 0.85,
                     bpm: TUGR.bpm, beat0: TUGR.beat0, first: TUGR.first, len: TUGR.len, seed: 52,
                     good: { sound: 'u52tap', vol: 0.16, rate: 1.6 },
@@ -359,8 +362,8 @@
     }
     /* the tug's sound and his body, every frame of it (its numbers: the seam's report) */
     const tug52 = { held: false, creakAt: 0, bpm: 0 };
-    /* (the rhythm game's grid: its music measured by sound/beat.py; its first bar on the 7th beat, 3.48 s in, so the first
-       bars fall the whole highway into view before they are pressed; its chart to 92 s of the music's 100) */
+    /* (the rhythm game's grid: its music measured by sound/beat.py; its first streak on the 7th beat, 3.48 s in, so the first
+       come the whole length of their threads into view before they are held; its chart to 92 s of the music's 100) */
     const TUGR = { bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92 };
     function tugLevel(ts, held, state, info) {
       tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done';

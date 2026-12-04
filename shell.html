@@ -1630,21 +1630,23 @@ body.inplay .cBtn.hide{display:none}
   56%{transform:translate(56px,-24px) scale(.8)}58%{transform:translate(56px,-30px) scale(1)}60%{transform:translate(54px,-22px) scale(.8)}
   62%{transform:translate(54px,-26px) scale(1)}64%{transform:translate(52px,-18px) scale(.8)}68%{opacity:.95;transform:translate(50px,-22px) scale(1)}
   74%,100%{opacity:0;transform:translate(50px,-22px) scale(1)}}
-/* v30.0 · rhythm — THE RHYTHM GAME (the eighty-fourth seam, R23): three lanes coming down to three pads; a blue bar falls in
-   the left lane, a fingertip presses its pad as the bar's head reaches it and holds while the bar is eaten into the pad, and
-   lifts as its end goes in; then an orange bar in the right lane, the same */
+/* v30.0 · rhythm — THE RHYTHM GAME (the eighty-fourth seam, R23; drawn since R25/R26 as the game is): three threads of
+   light coming down to three small circles of light; a dark streak edged in blue comes down the left thread, a fingertip
+   holds its circle as the streak's bright front reaches it and the circle fills with light while the streak is burned into
+   it, and lifts as its end goes in; then one edged in amber down the right thread, the same */
 #evDemo.rhythm{overflow:hidden}
 #evDemo.rhythm .drl,#evDemo.rhythm .drp,#evDemo.rhythm .drb,#evDemo.rhythm .drf{display:block}
-#evDemo .drl{position:absolute;top:0;width:30px;height:64px;box-sizing:border-box;border-left:1px solid rgba(255,255,255,.16);border-right:1px solid rgba(255,255,255,.16);
-  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.07))}
-#evDemo .drl.l0{left:63px}#evDemo .drl.l1{left:95px}#evDemo .drl.l2{left:127px}
-#evDemo .drp{position:absolute;top:44px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:2px solid;box-sizing:border-box;background:rgba(10,12,18,.75)}
-#evDemo .drp.p0{left:78px;border-color:#46C8FF;animation:drP0 4.8s linear infinite}
-#evDemo .drp.p1{left:110px;border-color:#FF5C8A}
-#evDemo .drp.p2{left:142px;border-color:#FFB347;animation:drP2 4.8s linear infinite}
-#evDemo .drb{position:absolute;top:-24px;width:12px;height:24px;margin-left:-6px;border-radius:3px;transform-origin:50% 100%;opacity:0}
-#evDemo .drb.b0{left:78px;background:linear-gradient(90deg,#46C8FF,#BFEFFF 50%,#46C8FF);animation:drB0 4.8s linear infinite}
-#evDemo .drb.b2{left:142px;background:linear-gradient(90deg,#FFB347,#FFE6C2 50%,#FFB347);animation:drB2 4.8s linear infinite}
+#evDemo .drl{position:absolute;top:0;width:2px;height:56px;margin-left:14px;box-sizing:border-box;border-radius:1px;
+  background:linear-gradient(rgba(255,255,255,0),var(--c));box-shadow:0 0 6px var(--c)}
+#evDemo .drl.l0{left:63px;--c:rgba(143,196,255,.75)}#evDemo .drl.l1{left:95px;--c:rgba(242,169,200,.75)}#evDemo .drl.l2{left:127px;--c:rgba(255,201,138,.75)}
+#evDemo .drp{position:absolute;top:46px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:1.5px solid;box-sizing:border-box;background:rgba(3,2,6,.45)}
+#evDemo .drp.p0{left:78px;border-color:#8FC4FF;box-shadow:0 0 8px rgba(143,196,255,.6);animation:drP0 4.8s linear infinite}
+#evDemo .drp.p1{left:110px;border-color:#F2A9C8;box-shadow:0 0 8px rgba(242,169,200,.6)}
+#evDemo .drp.p2{left:142px;border-color:#FFC98A;box-shadow:0 0 8px rgba(255,201,138,.6);animation:drP2 4.8s linear infinite}
+#evDemo .drb{position:absolute;top:-24px;width:8px;height:24px;margin-left:-4px;border-radius:4px 4px 3px 3px;box-sizing:border-box;transform-origin:50% 100%;opacity:0;
+  background:linear-gradient(rgba(10,5,16,.3),rgba(10,5,16,.9));border:1px solid;border-bottom-width:2px}
+#evDemo .drb.b0{left:78px;border-color:rgba(143,196,255,.9);box-shadow:0 0 6px rgba(143,196,255,.55);animation:drB0 4.8s linear infinite}
+#evDemo .drb.b2{left:142px;border-color:rgba(255,201,138,.9);box-shadow:0 0 6px rgba(255,201,138,.55);animation:drB2 4.8s linear infinite}
 #evDemo .drf{position:absolute;top:45px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:rgba(255,255,255,.92);
   box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.5);opacity:0}
 #evDemo .drf.f0{left:78px;animation:drF0 4.8s ease-in-out infinite}
@@ -1653,8 +1655,8 @@ body.inplay .cBtn.hide{display:none}
   44%{transform:translateY(62px) scaleY(0);opacity:1}45%,100%{transform:translateY(62px) scaleY(0);opacity:0}}
 @keyframes drB2{0%,38%{transform:translateY(0) scaleY(1);opacity:0}41%{opacity:1}60%{transform:translateY(62px) scaleY(1);opacity:1}
   80%{transform:translateY(62px) scaleY(0);opacity:1}81%,100%{transform:translateY(62px) scaleY(0);opacity:0}}
-@keyframes drP0{0%,23%{background:rgba(10,12,18,.75);box-shadow:none}24%,44%{background:#46C8FF;box-shadow:0 0 12px rgba(70,200,255,.9)}46%,100%{background:rgba(10,12,18,.75);box-shadow:none}}
-@keyframes drP2{0%,59%{background:rgba(10,12,18,.75);box-shadow:none}60%,80%{background:#FFB347;box-shadow:0 0 12px rgba(255,179,71,.9)}82%,100%{background:rgba(10,12,18,.75);box-shadow:none}}
+@keyframes drP0{0%,23%{background:rgba(3,2,6,.45);box-shadow:0 0 8px rgba(143,196,255,.6)}24%,44%{background:rgba(255,255,255,.88);box-shadow:0 0 14px rgba(255,255,255,.9),0 0 22px rgba(143,196,255,.8)}46%,100%{background:rgba(3,2,6,.45);box-shadow:0 0 8px rgba(143,196,255,.6)}}
+@keyframes drP2{0%,59%{background:rgba(3,2,6,.45);box-shadow:0 0 8px rgba(255,201,138,.6)}60%,80%{background:rgba(255,255,255,.88);box-shadow:0 0 14px rgba(255,255,255,.9),0 0 22px rgba(255,201,138,.8)}82%,100%{background:rgba(3,2,6,.45);box-shadow:0 0 8px rgba(255,201,138,.6)}}
 @keyframes drF0{0%,19%{opacity:0;transform:scale(1)}23%{opacity:.95;transform:scale(1)}25%{transform:scale(.8)}44%{opacity:.95;transform:scale(.8)}47%{opacity:.95;transform:scale(1)}50%,100%{opacity:0}}
 @keyframes drF2{0%,55%{opacity:0;transform:scale(1)}59%{opacity:.95;transform:scale(1)}61%{transform:scale(.8)}80%{opacity:.95;transform:scale(.8)}83%{opacity:.95;transform:scale(1)}86%,100%{opacity:0}}
 /* v30.0 · tug — THE TUG OF WAR (the eighty-third seam): a rope of light between a fingertip (right) and a glowing knot
@@ -1994,23 +1996,24 @@ body.inplay .cBtn.hide{display:none}
 #evTug.yank.cost .trope{background:#FF6B5C;box-shadow:0 0 28px rgba(255,80,60,.95)}
 #evTug.yank.kept .tgrip,#evTug.good .tgrip{border-color:#FFE3A6;background:rgba(255,226,150,.28);box-shadow:0 0 24px rgba(255,214,120,.95)}
 #evTug.off .tline,#evTug.off .tgrip{opacity:0}
-/* v30.0 (S84) · THE RHYTHM GAME's layer: the highway on a canvas the screen's size (drawn by the engine each frame), and
-   under the pads the words and the strength bar, as the tug of war's */
+/* v30.0 (S84) · THE RHYTHM GAME's layer: the threads on a canvas the screen's size (drawn by the engine each frame), and
+   under the circles the words and the strength line; since R25/R26 no box under them, only a soft dark pool, the words
+   in a pale light and the strength a fine line of it */
 #evRhythm{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:1;--ts:1}
 #evRhythm canvas{position:absolute;left:0;top:0;width:100%;height:100%}
-#evRhythm .rfoot{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(80vw,300px);
-  display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 12px 8px;border-radius:10px;box-sizing:border-box;
-  background:rgba(7,8,11,.5);font-family:var(--ui);text-align:center}
-#evRhythm .rword{font-size:1.02rem;letter-spacing:.16em;font-weight:700;color:#FFE3A6;text-shadow:0 0 12px rgba(255,210,140,.55);min-height:1.2em}
-#evRhythm.jolt .rword{color:#FF6B5C;text-shadow:0 0 14px rgba(255,80,60,.7)}
-#evRhythm .rwhere{font-size:.8rem;line-height:1.25;color:#EDE6D4;opacity:.9;letter-spacing:.04em}
+#evRhythm .rfoot{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(84vw,320px);
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 16px 10px;box-sizing:border-box;
+  background:radial-gradient(closest-side,rgba(4,3,8,.55),rgba(4,3,8,.3) 60%,rgba(4,3,8,0));font-family:var(--ui);text-align:center}
+#evRhythm .rword{font-size:.96rem;letter-spacing:.22em;font-weight:600;color:#F3EEE4;text-shadow:0 0 10px rgba(220,226,255,.4),0 1px 2px rgba(0,0,0,.7);min-height:1.2em}
+#evRhythm.jolt .rword{color:#FFB9AE;text-shadow:0 0 12px rgba(255,90,70,.55),0 1px 2px rgba(0,0,0,.7)}
+#evRhythm .rwhere{font-size:.8rem;line-height:1.3;color:#ECE7DD;opacity:.92;letter-spacing:.03em;text-shadow:0 1px 2px rgba(0,0,0,.8)}
 #evRhythm .rwhere:empty{display:none}
-#evRhythm .rstr{display:flex;align-items:center;gap:8px;width:100%}
-#evRhythm .rlab{font-size:.7rem;letter-spacing:.14em;color:#EDE6D4;opacity:.85}
-#evRhythm .rtrack{position:relative;flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);overflow:hidden}
-#evRhythm .rfill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ts) * 100%);background:linear-gradient(90deg,#E9C46A,#FFE3A6)}
-#evRhythm.weak .rfill{background:linear-gradient(90deg,#C4302B,#E08A3C)}
-#evRhythm.jolt .rtrack{border-color:rgba(255,90,70,.9);box-shadow:0 0 12px rgba(255,80,60,.7)}
+#evRhythm .rstr{display:flex;align-items:center;gap:10px;width:100%}
+#evRhythm .rlab{font-size:.64rem;letter-spacing:.2em;color:#ECE7DD;opacity:.72;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#evRhythm .rtrack{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+#evRhythm .rfill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;width:calc(var(--ts) * 100%);background:linear-gradient(90deg,rgba(232,238,255,.7),#FFFFFF);box-shadow:0 0 8px rgba(222,230,255,.75)}
+#evRhythm.weak .rfill{background:linear-gradient(90deg,#C4302B,#E08A3C);box-shadow:0 0 8px rgba(230,80,50,.7)}
+#evRhythm.jolt .rtrack{box-shadow:0 0 10px rgba(255,80,60,.7)}
 #evTug .tfoot{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(80vw,300px);
   display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 12px 8px;border-radius:10px;box-sizing:border-box;
   background:rgba(7,8,11,.5);font-family:var(--ui);text-align:center}
