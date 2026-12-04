@@ -9783,7 +9783,7 @@ What the baseline contains, by release:
   Continue into e4c2's decision puts Pong at the shutter; the visit's last desktop shot holds him whole; his walk to the
   shutter round Ton's carton; e5c1's film hold widens the lens for what the pull cannot hold, inside the film's bars (the
   stair holds both climbers on a desk, the cord film's shots of Grace hold Marcus); the menu and leak harnesses read the
-  game's own facts; the browser queue in turn. Put to Chad: chapter 1's fire light, carried into every Continue. Build 6
+  game's own facts; the browser queue in turn. Put to Chad: chapter 1's fire light, carried into every Continue (4 Dec 2026, R126: "Leave it", closed for good). Build 6
   (deploy `6b11f249218d4a9fa600e9f8`), episode 5 chapter 1 from the desktop pass of its endings and the walk check: the red
   threads at his door's foot come in under it (they were drawn through the shut door), his teacher's talk at the table on
   a desk tilted up 4.3 degrees (his gesturing hand under the picture, his head inside it), the knot's insert with the hand

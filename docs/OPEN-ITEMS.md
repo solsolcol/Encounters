@@ -405,10 +405,11 @@ Each found by measurement on the live build (docs/V29.1-OLDER-BATCH.md, C7) and 
    e2c4 4, e3c1 4, e3c2 1, e3c3 2, the haunting 2): many may end on a breath or a shout by design. Old chapters: never
    started unasked.
 
-### C16 · R120 to R124's checks: one thing put to him, four listed (3 Dec 2026)
+### C16 · R120 to R124's checks: one thing put to him (closed at his word: leave it), four listed (3 Dec 2026)
 
 Found by code and by measure (docs/V29.1-OLDER-BATCH.md §7); everything else they found was fixed in the batch.
-1. PUT TO HIM (it changes how every later chapter is lit on his phone: CLAUDE.md v19.2): episode 1 chapter 1's fire light
+1. CLOSED AT HIS WORD (4 Dec 2026, R126 of docs/V29.0-E5C1-PLAN.md: "Leave it"): left exactly as it is, never put to him
+   again (v5.23). What it was: episode 1 chapter 1's fire light
    is added to the scene and never freed (src/chapters/ch1.js: `scene.add(fireLight)` with no `owned.push`), and the page
    always builds chapter 1 first, so every Continue carries an orange light (11.8, reaching 16 m, at -1.2, 0.95, -7.5)
    into the saved chapter, and a replay of chapter 1 adds another (tools/probes/leakdiag.mjs MODE=lights). Measured the
