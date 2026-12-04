@@ -60,8 +60,11 @@ Text-to-motion prompts: people/MOTIONS.txt. The clips stay at Meshy until about 
   in points at the sides and standing off the leg (side view: a bulge; measured by rays through the thighs: no leg surface
   under the bulge between 0.85 and 1.05 m, the flap IS the surface there; only its lower points lie over a leg). It reads
   as a short apron or kilt over the trousers, the thing Chad said he must not have ("Darren but no apron"), plainest at
-  2.2 m on a phone's frame and when he sits (the panels flare out over the knees like a skirt). Not in the reference
-  picture (its trousers are plain chinos): the generator's own invention.
+  2.2 m on a phone's frame and when he sits (the panels flare out over the knees like a skirt). **MY FAULT, NOT MESHY'S**
+  (corrected 4 Dec 2026, the coordinator's finding; my report had called it the generator's invention): the flaps are IN
+  darren-a2w.png, the picture I sent. wristfix's first version turned everything inside a disc round each hand, the discs
+  took in both hips, and the trousers' sides were dragged out into jagged points with white smears at the waist. I counted
+  the pixels changed OUTSIDE the discs (0) and looked only at the hands. §7 is the redo.
 - His hair: the top is a crest of thick horn-like spikes (front, three-quarter and side, close); at 2.2 m it reads as
   spiky hair.
 - His nostrils' rims raw red; the dark circles strong (asked: "tired").
@@ -88,3 +91,24 @@ faint. Not yet seen in the game's own light at a film's distance (owed when FILM
 | D · a new picture first, then C | the trousers asked slim and plain (no panels, no pockets standing off) | ElevenLabs about 5,700 (four pictures) + Meshy 74 |
 Takes owed whatever is picked: a seated rest that passes R20 (Sit_Rest fails), a sit-up onto the bench (Sit_Up does not),
 and none for the phone (the shots cut away): 13 Meshy each as text-to-motion and its laying, 3 for a library take.
+
+## 7 · THE REDO FROM A CLEAN PICTURE (Chad, R12: "Redo from clean picture"; 4 Dec 2026)
+THE CAUSE (§4): a picture changed by code was checked only where the change was meant to be. THE LESSON: a picture changed
+by code is checked against its source over the WHOLE picture (every pixel that differs counted, and where), and the
+change's mask is the thing's OWN pixels (the hand segmented from the white round it), never a shape drawn round it.
+
+**refs/darren-a2h.png** (masters/v30.0/src/people/refs/, not committed): darren-a2.png with ONLY its two hands straightened
+(people/wristfix.py, rewritten): each hand segmented as the dark pixels joined to its middle knuckle past a cut across the
+forearm just above the wrist crease; bent by its measured angle about that cut, the bend eased over the wrist (0 at the cut,
+whole a third of the hand down), so the outline runs on with no step; laid back where the hand was or lands, that region
+grown 3 pixels into the white and refused if it touched any dark pixel that is not the hand.
+- Counted over the whole picture against darren-a2.png: **25,833 pixels changed, all inside the two hands' regions (13,738
+  right, 13,914 left); outside them 0; inside the body's box (x 380..984, from the shoulders to the feet: the shirt, the
+  waist, the hips, the trousers' outline) 0.**
+- apose.py, right / left: **wrist 0.0 / 3.7** (bar within 5), **width/length 0.04 / 0.22** (<= 0.25), **finger kinks
+  index 1/0, middle 8/5, ring 8/6, little 6/6** (<= 10), thumb 2 / 10 off the hand's line, **hand 0.109 / 0.110 of the
+  height** (0.105 to 0.12), 0.75 / 0.80 of the forearm, arms 24.7 / 23.8 out. **PASS.**
+- Looked at full size whole, and each hand and each hip beside darren-a2.png at three times full resolution: the hips and
+  waist identical; each hand straight on its forearm, the thumb along its upper edge, the four fingers together, the wrist's
+  outline unbroken.
+- STOPPED before Meshy: the coordinator opens it full size first; nothing is spent until his "go".
