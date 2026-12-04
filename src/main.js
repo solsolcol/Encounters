@@ -6684,7 +6684,7 @@ function evTugBuild(e) {
   e.tYankAt = -9; e.tYankFrom = 0; e.tYankTo = 0; e.tLast = null; e.tGoodAt = -9; e.tGoodP = 0; e.tGoodF = 0; e.tLog = [];
   e.tNext = (+o.lead || 0) + tugGap(e); e.tFoot = null; e.score = 1;
   e.tBuilt = true;
-  if (el) { el.classList.remove('hide', 'held', 'warn', 'yank', 'cost', 'kept', 'good', 'gp0', 'gp1', 'weak', 'off', 'done');
+  if (el) { el.classList.remove('hide', 'held', 'warn', 'yank', 'cost', 'kept', 'safe', 'good', 'gp0', 'gp1', 'weak', 'off', 'done');
     el.style.setProperty('--ts', e.ts.toFixed(3)); el.style.setProperty('--wk', '0'); }
 }
 function evTugReport(e) {
@@ -6794,6 +6794,7 @@ function evTugFrame(e, o, wdt) {
     el.classList.toggle('yank', e.tState === 'yank');
     el.classList.toggle('cost', e.tState === 'yank' && e.tLast === 'held');
     el.classList.toggle('kept', e.tState === 'yank' && e.tLast === 'good');
+    el.classList.toggle('safe', e.tState === 'warn' && e.tGoodGiven && !held);   // (let go in time: the words gold again before it comes)
     el.classList.toggle('weak', e.ts / e.ts0 < 0.25);
     el.classList.toggle('done', e.tState === 'done');
     /* (a let-go's burst a third of a second and three drawn frames at least, the v13.1 law; the two names take turns) */

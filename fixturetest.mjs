@@ -904,6 +904,7 @@ await settle();
    past the guard a real click on Close shuts it, the chapter is told once, play and the world's drawing come back, the
    spot is retired, and the picture and its pixels are let go. Opened again from the kit, Esc shuts it */
 await lbl('picture');
+await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinned again; on a loaded box the ghost's drain fainted the run in the press checks, twice: see the note at 'own')
 const picFrom = await p.evaluate(() => { const e = window.__enc;
   return { x: e.yaw.position.x, y: e.yaw.position.y, z: e.yaw.position.z, ry: e.yaw.rotation.y, px: e.pitch.rotation.x, cov: e.worldCovered() }; });
 K.pictureRefusesUnknown = await p.evaluate(() => { const E = window.__enc;
@@ -956,6 +957,7 @@ await settle();
    back; kit.smear lays the last frame over this one (it draws and copies, with no GL error) and at 0 frees its
    texture. Before and after, nothing of any of them is left: no layer, no filter, no heart, no texture */
 await lbl('cold');
+await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinned again; on a loaded box the ghost's drain fainted the run in the press checks, twice: see the note at 'own')
 K.coldSeam = await p.evaluate(async () => {
   const E = window.__enc;
   const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
@@ -1004,6 +1006,7 @@ await settle();
    paints none of it; a film that asks (`cine: true`) paints it, and gives it back. (kitReset's clear: at the end, with
    the others.) And the two briefing pictures the chapter names, 'bowl' and 'circle', open with their own pieces drawn */
 await lbl('press');
+await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinned again; on a loaded box the ghost's drain fainted the run in the press checks, twice: see the note at 'own')
 {
   const vp = p.viewportSize();
   const grab = async (x, y, w, h) => (await sharp(await p.screenshot({ clip: { x, y, width: w, height: h } })).removeAlpha().raw().toBuffer());
@@ -2984,6 +2987,7 @@ K.tugAbsent = await p.evaluate(() => { const el = document.getElementById('evTug
     await p.evaluate(() => window.__enc.kit.abortEvent());
   });
 }
+console.log('tug:', JSON.stringify(Object.fromEntries(Object.entries(K).filter(([k]) => /^tug/.test(k)))));   // (said here too, so a later section's failure cannot hide them)
 /* S39 · SURFACE: a finger dragging up climbs back; left alone it slips — sanity paid, never under the floor — and
    after `secs` it gives up for him (never a soft-lock) */
 r = await runEvent({ kind: 'surface', secs: 40, start: 0.3, sink: 0.04, pull: 0.04, goal: 0.8, hold: 0.2, lead: 0.2 }, async () => {
