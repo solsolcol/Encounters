@@ -432,6 +432,22 @@ Found by code and by measure (docs/V29.1-OLDER-BATCH.md §7); everything else th
    cure is that layer drawn smoothed, as the world is; it changes how the vision looks in episode 4 chapters 4 and 5 too,
    so it is his word.
 
+### C17 · Episode 5 chapter 2 (S1·17), what stands on a default until his word (4 Dec 2026, build 6)
+
+The chapter is built end to end and live (docs/V30.0-E5C2-BUILD.md, its log). On a measured default until he hears it
+(v10.6, v5.18: his ear decides):
+1. The voices: Darren (Adam Faris) and the maker in ending B (Tristan), each the pick of three auditioned by measure; the
+   reels in masters/v30.0/voices (91a415d).
+2. The music: eleven cues, each the measured pick of two or three takes (masters/v30.0/sound/picks.json, the reels in
+   masters/v30.0/sound/previews); ending B's is take a (b plays only 36 % of itself where a phone plays).
+3. Pho's Thep (his murmur through the phone) is a HUM in his own voice: whether it reads as a language is his ear's
+   (masters/v30.0/sound/previews/u52thep.mp3, every take).
+LISTED, NOT TOUCHED:
+4. The amulet's thread through Spirit Vision climbs in small steps along its edge, as C16's item 5 says of every glowing
+   line (the vision's layer drawn at half the screen with no smoothing): the same engine cure would smooth it, his word.
+5. Darren's lighter body (drawn past 2.2 m) opens a seam at his right elbow in his seated talk, 2.8 cm; small at that
+   distance.
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).

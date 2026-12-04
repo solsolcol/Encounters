@@ -35,7 +35,7 @@
   let S = null;
 
   /* ---------------------------------------------------- the light (painted, never a lamp added on screen: v15.1)
-     WORLD's to tune (masters/v30.0/parts/b_world.js builds the places these light; TODO-WORLD). The looks of the plan's 3
+     tuned by WORLD (masters/v30.0/parts/b_world.js builds the places these light). The looks of the plan's 3
      and 10, each the sky, the fog and the three global lights. A key's direction is where its light comes from: the street
      is to the café's +z (its glass front), Thailand's lamp beside Grandmaster Pho. */
   const sky = (o) => Object.assign({ stars: 0, moon: 0, sun: 0, clouds: 0 }, o);
@@ -222,7 +222,7 @@
        the player's and the friend's. No Pali term (v11.10) */
     core: 'A gift is not the same as mastery.<br><i>If you receive, you must return.</i>',
 
-    /* THE WORLD (masters/v30.0/parts/b_world.js; the plan's 3 and 10): units metres, y up. TODO-WORLD: two pocket worlds
+    /* THE WORLD (masters/v30.0/parts/b_world.js; the plan's 3 and 10): units metres, y up. Two pocket worlds
        past the lens's far plane (160 m) from each other (v8.9): the café and its street at the origin (the glass front on
        +z, the back lane behind -z, the bus stop down the road), Grandmaster Pho's room in Thailand 300 m along +x. b_world.js
        sets the spawn, the decision's anchor and the bounds from its places. */
@@ -4244,7 +4244,15 @@
     const SET = { shelfLow: 1.415, shelfTop: 1.775, table: 0.754 };
     things.amulet = stand('w52amulet', SHELF.x, SET.shelfLow, -4.62, Math.PI / 2, { parent: cafeG });
     things.amulet.name = "Darren's Yin amulet";
-    things.glassT = stand(WK.glass, TABLE.x + 0.16, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG });
+    /* THE WATER IN THE GLASS (build 6: the glass on the table was the café's empty tumbler, and the one he carries a plain
+       cylinder): a column of clear water inside w52glass, measured (0.10 tall, its thick foot to 0.012, its inside 0.0275 across
+       at the foot to 0.033 at 0.072), its top the water's surface; one look for both glasses */
+    const mWater = M({ color: 0xd6e9ef, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.38, depthWrite: false });
+    function glassWater(g) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.0325, 0.0272, 0.06, 28, 1, false), mWater);
+      w.position.set(0, 0.042, 0); w.renderOrder = 2; w.name = 'the water in the glass'; owned.push(w.geometry); g.add(w); return w;
+    }
+    things.glassT = stand(WK.glass, TABLE.x + 0.16, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG, done: (m, g) => glassWater(g) });
     things.glassT.name = 'the glass of water (on the table)'; things.glassT.visible = false;
     /* (R20's pictures: a parcel made in code read as a grey block. The amulet stands instead on a clean paper napkin, THINGS'
        w52napkin folded again to three fifths of its square, which fits the top board's one clear gap between the plates and the
@@ -6166,8 +6174,8 @@
     const cast = {};
     const at0 = (p, k) => (STATION[p] && STATION[p][k]) || null;
     /* GRANDMASTER PHO SEATED CROSS-LEGGED on his cushion in Thailand: chapter 3's hall seat, its numbers (CROSS) and its
-       cloth (w3pholap, a declared reuse), as episode 5 chapter 1 seats him. TODO-WORLD: the cushion's own height when its
-       model stands (chapter 1's was 0.12 m) */
+       cloth (w3pholap, a declared reuse), as episode 5 chapter 1 seats him. The cushion in his room is built to this height
+       (b_world.js CUSHION.top, chapter 1's 0.12 m) */
     const CUSHION_TOP = 0.12;
     { const S0 = at0('thai', 'pho');
       cast.pho = mkPerson('pho', S0.x, S0.z, S0.ry, { y: CUSHION_TOP, take: 'Sit_to_Stand_Transition_M', centre: true,
@@ -6334,11 +6342,11 @@
        (episode 4 chapter 4's R51; v14.15) */
     function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
     /* ================================================================ THE PLAY (masters/v30.0/parts/c_play.js: PLAY's, M6;
-       the plan's 5 and 6, its 7; begun by WORDS as the skeleton's play: TODO-PLAY marks what is a stand-in)
+       the plan's 5 and 6, its 7; begun by WORDS as the skeleton's play, built by build 6)
        THE PHASES (the plan's 5: each a save): safe -> tug -> sit -> ask.
          safe   KEEP HIM SAFE (beat 2): Darren half-slumped on the bench, shaking. The orders one at a time, each a press:
-                move the table away from him, get him lying on the bench, check on him; then "Try to draw it out from his
-                forehead.", a press at his forehead. Spirit Vision offered (the dark glow over him: TODO-PLAY, ctx.spiritAura;
+                move the table away from him, get him lying on the floor (R20), check on him; then "Try to draw it out from his
+                forehead.", a press at his forehead. Spirit Vision offered (the dark glow over him: c_cast.js, ctx.spiritAura;
                 the murmur in the drone, his line once)
          tug    THE TUG OF WAR (beat 3, the plan's 6): the clock 10:14 to 10:57 across it; never won; ends when his strength
                 is gone: the engine's own kind (`tug`, ENGINE's eighty-third seam) at the engine's numbers until PLAY tunes it
@@ -6476,7 +6484,7 @@
     }
 
     /* ================================================================ WHERE HE IS AND WHAT HE PRESSES (each mark at the
-       height it is read at: v7.5; each a press on the thing itself: v14.7). TODO-WORLD gives each its real place */
+       height it is read at: v7.5; each a press on the thing itself: v14.7), at WORLD's places */
     const SPOT = {
       table: { x: TABLE.x, y: TABLE.top + 0.1, z: TABLE.z },
       bench: { x: DARREN_SIT.x - 0.12, y: BENCH.seat + 0.55, z: BENCH.cz },               // on him where he sits (his chest)
@@ -6498,7 +6506,7 @@
        SHOWN RIGHT"): NO HAND OF HIS IS DRAWN. What he carries floats in the hands' own scene (the lens's frame), found once
        through the engine's right arm, as episode 5 chapter 1 floats its bowl and his phone (its flRoot, flShow, flPutAway);
        the arms the root holds are hidden while a thing floats, and given back when nothing does. Under a film nothing is
-       floated: the film draws its own. TODO-PLAY/TODO-FILM: FLOAT52's places are a first guess (chapter 1's numbers) */
+       floated: the film draws its own. FLOAT52's places chapter 1's numbers (its floated bowl and phone), the glass's photographed */
     const FL = { root: null, hid: new Set(), rootVis: null, held: new Map() };
     const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 } };
     function flRoot() {
@@ -6550,8 +6558,10 @@
       for (const g of [...FL.held.keys()]) flPutAway(g);
       if (leaving) { for (const c of FL.hid) c.visible = true; FL.hid.clear(); }
     }
-    /* the glass of water he brings (TODO-THINGS: a real glass, w52...; a plain stand-in until it lands) */
-    const glass52 = (() => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.1, 20), M({ color: 0xcfe0ea, roughness: 0.1, transparent: true, opacity: 0.5, depthWrite: false })); owned.push(m.geometry); g.add(m); g.name = 'the glass of water (stand-in)'; return g; })();
+    /* the glass of water he brings: the café's own glass (w52glass, its full level: it is only ever seen close, before him)
+       with the water in it (b_world.js glassWater), floated as R17 floats a carried thing (build 6: it was a plain cylinder) */
+    const glass52 = (() => { const g = new THREE.Group(); g.name = 'the glass of water he carries';
+      stand(WK.glass, 0, -0.05, 0, 0, { parent: g, near: true, done: (m, gg) => glassWater(gg) }); return g; })();
     /* HIS PHONE, its screen to him (the call's phone is the film's: this is the play's, for a film that hands to play with it,
        and for the endings' stubs): the clock and the name lit, as chapter 1's three o'clock lights its screen */
     const phone52 = { g: null };
@@ -6576,8 +6586,20 @@
     function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
     function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); auraOf(1, 0); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
     /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
-    function headSpot(P) { if (!P || !P.head) return; if (P.mixer) P.mixer.update(0); P.group.updateMatrixWorld(true); const v = new THREE.Vector3(); P.head.getWorldPosition(v);
-      SPOT.head.x = v.x; SPOT.head.y = v.y + 0.09; SPOT.head.z = v.z - 0.04; }
+    /* (build 7: ON HIS FOREHEAD, read from his head's own bones as his take lays them: his rig's Head (the skull's foot),
+       head_end (its crown) and headfront (his face). MEASURED as he lies (tools/probes/e5c2head.mjs, his head's own skin, 41,404
+       points): it runs from 0.032 below Head to 0.267 along the crown, and its forehead (two thirds of that, the skin furthest
+       out on the face's side) is 0.171 along the crown and 0.143 out: 0.687 of head_end's way and 0.944 of headfront's, laid
+       1 cm proud of the skin. It had been his Head bone 9 cm straight up and 4 cm along -z: as he lies face up that hung over
+       his face, and the tug's lens, at his head's end, drew it on his neck below his chin) */
+    const _hH = new THREE.Vector3(), _hE = new THREE.Vector3(), _hF = new THREE.Vector3();
+    function headSpot(P) { if (!P || !P.head) return; if (P.mixer) P.mixer.update(0); P.group.updateMatrixWorld(true); P.head.getWorldPosition(_hH);
+      const be = P.bone && (P.bone.head_end || P.bone.Head_end), bf = P.bone && (P.bone.headfront || P.bone.HeadFront);
+      if (be && bf) { be.getWorldPosition(_hE); bf.getWorldPosition(_hF);
+        const up = _hE.clone().sub(_hH), out = _hF.clone().sub(_hH); out.addScaledVector(up, -out.dot(up) / Math.max(1e-6, up.lengthSq()));
+        const v = _hH.clone().addScaledVector(up, 0.687).addScaledVector(out, 0.944);
+        SPOT.head.x = v.x; SPOT.head.y = v.y; SPOT.head.z = v.z; return; }
+      SPOT.head.x = _hH.x; SPOT.head.y = _hH.y + 0.09; SPOT.head.z = _hH.z - 0.04; }
     function darrenBack() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); darrenEyes(false); lyingSolid(false); auraOf(0, 0); }
     function lyingSolid(on) { if (things.darrenSolid) things.darrenSolid.position.y = on ? 0.6 : -5; }
     function safeBegin(found) {
@@ -6608,7 +6630,12 @@
       /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12) */
       play.busy = true; const run = play.run;
       if (kit.fade) kit.fade(1, 0.3);
-      after(0.4, () => { if (!live(run)) return; darrenLaid(); if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
+      after(0.4, () => { if (!live(run)) return; darrenLaid();
+        /* (build 7: in the same black his eyes go down to Darren where he now lies, his head and chest in the picture, where the
+           next order is: from the bench he had looked at, Darren was under the foot of the picture, the order's mark at its edge) */
+        { const L = STATION.tug.darren, dx = L.x - yaw.position.x, dz = (L.z - 0.25) - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz);
+          pitch.rotation.x = Math.max(-1.0, Math.atan2(0.2 - EYE, Math.hypot(dx, dz))); }
+        if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
       return true;
     }
     function checkOn() {
@@ -6681,7 +6708,10 @@
       tugMix.on = false; shakeOff();
       if (WORLD.clock) WORLD.clock(clockOf(1));
       book('sit');
-      film('call', () => film('teach', () => { worldPhase('sit'); sitBegin([]); }));
+      /* (the teaching ends on its own black, handed to the kit's fade (z_tail.js keepFade): it is lifted here once Darren is
+         back on the bench and he is at his place, 0.8 s. Build 7, found by the real play-through (tools/probes/e5c2play.mjs):
+         nothing lifted it, so from build 3 on the water was fetched in the dark, the picture back only as he sat down) */
+      film('call', () => film('teach', () => { worldPhase('sit'); sitBegin([]); if (kit && kit.fade) kit.fade(0, 0.8); }));
     }
 
     /* ================================================================ PLAY III · SIT WITH HIM (the plan's 5, beat 6) */
@@ -6691,7 +6721,9 @@
       for (const c of found) play.found.add(c);
       if (WORLD.clock) WORLD.clock(clockOf(1));
       if (kit && kit.vision) kit.vision(false);
-      if (play.found.has('w')) carry(glass52, null);
+      /* (a Continue after the water: the glass back before him until he sits; build 7, e5c2save.mjs: it was put away, the order
+         "Sit with him." standing with nothing carried) */
+      if (play.found.has('w') && !play.found.has('s')) carry(glass52, 'glass');
       objectiveFor({ complete: false });
       if (play.found.has('s')) { confessed(); }
     }
@@ -7030,7 +7062,7 @@
     }
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, table: +safe52.tableK.toFixed(2), held: FL.held.size }; }
     /* ================================================================ THE FILMS' PICTURES (masters/v30.0/parts/c_yfilm.js:
-       FILMS', M7; begun by WORDS as the skeleton's: every film a few held shots at its places, TODO-FILM). Each frame of each
+       FILMS', M7; begun by WORDS as the skeleton's held shots, directed since build 3). Each frame of each
        film is a PURE FUNCTION of the film's clock (v6.4): people posed at the moment the clock asks for, every place, light
        and effect a function of it, so a seek, a skip and a slow phone land on one picture. THE CLOCKS are z_tail.js's and
        y_endings.js's (built by tl() from SECS, so a measured take moves everything after it: v5.15).
@@ -7203,9 +7235,8 @@
     const f1Show = (P, on) => { if (!P) return; P.hidden = !on; if (P.ready) P.group.visible = on; };
     const f1Bone = (P, nm) => { if (!P || !P.bone) return null; const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
 
-    /* ---------------------------------------------------------------- THE SKELETON'S FILMS (TODO-FILM: every one of these is
-       a stand-in, a few held shots at the film's places with the people at their stations; FILMS builds each film the plan's
-       5, 8 and 10 describe). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
+    /* ---------------------------------------------------------------- THE FILMS (begun as the skeleton's held shots at the
+       film's places; each now the film the plan's 5, 8 and 10 describe, directed shot by shot: build 3 on). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
     const FP = FILMPLACE;
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 60, fd: 50, cut: true }, o);
     function stubFilm(name, keys, looks, onFrame) {
@@ -8078,7 +8109,7 @@
     });
   }
   /* ================================================================ THE FOUR ENDINGS: THEIR CLOCKS AND CUES (masters/v30.0/
-     parts/y_endings.js: FILMS', M7; begun by WORDS as the skeleton's stubs, TODO-FILM). Their pictures are c_yfilm.js's
+     parts/y_endings.js: FILMS', M7; begun by WORDS as the skeleton's stubs, directed and voiced since build 3). Their pictures are c_yfilm.js's
      (stage.films.end). The registration that names scEndA to scEndD stays in z_tail.js.
      THE FOUR ENDINGS (the plan's 8), each a whole story (v21.30), none past that night (A, the latest, at first light):
        A  "Keep it safe. When Grandmaster Pho is back, go settle it with him."  the napkin, the top shelf, his message to
@@ -8228,11 +8259,11 @@
     c.endFade = 1; c.keepFade = true;
   }
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v30.0/parts/z_tail.js:
-     FILMS', M7; begun by WORDS as the skeleton's stubs, TODO-FILM): the opening, the call and the teaching; their pictures
+     FILMS', M7; begun by WORDS as the skeleton's stubs, directed and voiced since build 3): the opening, the call and the teaching; their pictures
      are the stage's (c_yfilm.js, reached as api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a
-     measured take moves everything after it (v5.15). TODAY each line is SHOWN as a caption on its provisional length (no
-     take has landed: y_endings.js capLine); FILMS cues each take by its literal name once it lands, every cue a literal call
-     of the film language's sound verb (v10.2), none past the film's last track (v12.3). */
+     measured take moves everything after it (v5.15). Every line is cued by its literal name, its measured length in SECS
+     (all forty voiced), every cue a literal call of the film language's sound verb (v10.2), none past the film's last
+     track (v12.3). */
 
   /* THE OPENING · "After Closing" (the plan's 5, beat 1; the picture c_yfilm.js's picOpen): his voice over black; across
      the road the café's last lights, the CLOSED sign still swinging on the door's glass, a motorbike; the door, Darren

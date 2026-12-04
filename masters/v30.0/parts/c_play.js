@@ -1,9 +1,9 @@
     /* ================================================================ THE PLAY (masters/v30.0/parts/c_play.js: PLAY's, M6;
-       the plan's 5 and 6, its 7; begun by WORDS as the skeleton's play: TODO-PLAY marks what is a stand-in)
+       the plan's 5 and 6, its 7; begun by WORDS as the skeleton's play, built by build 6)
        THE PHASES (the plan's 5: each a save): safe -> tug -> sit -> ask.
          safe   KEEP HIM SAFE (beat 2): Darren half-slumped on the bench, shaking. The orders one at a time, each a press:
-                move the table away from him, get him lying on the bench, check on him; then "Try to draw it out from his
-                forehead.", a press at his forehead. Spirit Vision offered (the dark glow over him: TODO-PLAY, ctx.spiritAura;
+                move the table away from him, get him lying on the floor (R20), check on him; then "Try to draw it out from his
+                forehead.", a press at his forehead. Spirit Vision offered (the dark glow over him: c_cast.js, ctx.spiritAura;
                 the murmur in the drone, his line once)
          tug    THE TUG OF WAR (beat 3, the plan's 6): the clock 10:14 to 10:57 across it; never won; ends when his strength
                 is gone: the engine's own kind (`tug`, ENGINE's eighty-third seam) at the engine's numbers until PLAY tunes it
@@ -141,7 +141,7 @@
     }
 
     /* ================================================================ WHERE HE IS AND WHAT HE PRESSES (each mark at the
-       height it is read at: v7.5; each a press on the thing itself: v14.7). TODO-WORLD gives each its real place */
+       height it is read at: v7.5; each a press on the thing itself: v14.7), at WORLD's places */
     const SPOT = {
       table: { x: TABLE.x, y: TABLE.top + 0.1, z: TABLE.z },
       bench: { x: DARREN_SIT.x - 0.12, y: BENCH.seat + 0.55, z: BENCH.cz },               // on him where he sits (his chest)
@@ -163,7 +163,7 @@
        SHOWN RIGHT"): NO HAND OF HIS IS DRAWN. What he carries floats in the hands' own scene (the lens's frame), found once
        through the engine's right arm, as episode 5 chapter 1 floats its bowl and his phone (its flRoot, flShow, flPutAway);
        the arms the root holds are hidden while a thing floats, and given back when nothing does. Under a film nothing is
-       floated: the film draws its own. TODO-PLAY/TODO-FILM: FLOAT52's places are a first guess (chapter 1's numbers) */
+       floated: the film draws its own. FLOAT52's places chapter 1's numbers (its floated bowl and phone), the glass's photographed */
     const FL = { root: null, hid: new Set(), rootVis: null, held: new Map() };
     const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 } };
     function flRoot() {
@@ -215,8 +215,10 @@
       for (const g of [...FL.held.keys()]) flPutAway(g);
       if (leaving) { for (const c of FL.hid) c.visible = true; FL.hid.clear(); }
     }
-    /* the glass of water he brings (TODO-THINGS: a real glass, w52...; a plain stand-in until it lands) */
-    const glass52 = (() => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.1, 20), M({ color: 0xcfe0ea, roughness: 0.1, transparent: true, opacity: 0.5, depthWrite: false })); owned.push(m.geometry); g.add(m); g.name = 'the glass of water (stand-in)'; return g; })();
+    /* the glass of water he brings: the café's own glass (w52glass, its full level: it is only ever seen close, before him)
+       with the water in it (b_world.js glassWater), floated as R17 floats a carried thing (build 6: it was a plain cylinder) */
+    const glass52 = (() => { const g = new THREE.Group(); g.name = 'the glass of water he carries';
+      stand(WK.glass, 0, -0.05, 0, 0, { parent: g, near: true, done: (m, gg) => glassWater(gg) }); return g; })();
     /* HIS PHONE, its screen to him (the call's phone is the film's: this is the play's, for a film that hands to play with it,
        and for the endings' stubs): the clock and the name lit, as chapter 1's three o'clock lights its screen */
     const phone52 = { g: null };
@@ -241,8 +243,20 @@
     function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
     function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); auraOf(1, 0); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
     /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
-    function headSpot(P) { if (!P || !P.head) return; if (P.mixer) P.mixer.update(0); P.group.updateMatrixWorld(true); const v = new THREE.Vector3(); P.head.getWorldPosition(v);
-      SPOT.head.x = v.x; SPOT.head.y = v.y + 0.09; SPOT.head.z = v.z - 0.04; }
+    /* (build 7: ON HIS FOREHEAD, read from his head's own bones as his take lays them: his rig's Head (the skull's foot),
+       head_end (its crown) and headfront (his face). MEASURED as he lies (tools/probes/e5c2head.mjs, his head's own skin, 41,404
+       points): it runs from 0.032 below Head to 0.267 along the crown, and its forehead (two thirds of that, the skin furthest
+       out on the face's side) is 0.171 along the crown and 0.143 out: 0.687 of head_end's way and 0.944 of headfront's, laid
+       1 cm proud of the skin. It had been his Head bone 9 cm straight up and 4 cm along -z: as he lies face up that hung over
+       his face, and the tug's lens, at his head's end, drew it on his neck below his chin) */
+    const _hH = new THREE.Vector3(), _hE = new THREE.Vector3(), _hF = new THREE.Vector3();
+    function headSpot(P) { if (!P || !P.head) return; if (P.mixer) P.mixer.update(0); P.group.updateMatrixWorld(true); P.head.getWorldPosition(_hH);
+      const be = P.bone && (P.bone.head_end || P.bone.Head_end), bf = P.bone && (P.bone.headfront || P.bone.HeadFront);
+      if (be && bf) { be.getWorldPosition(_hE); bf.getWorldPosition(_hF);
+        const up = _hE.clone().sub(_hH), out = _hF.clone().sub(_hH); out.addScaledVector(up, -out.dot(up) / Math.max(1e-6, up.lengthSq()));
+        const v = _hH.clone().addScaledVector(up, 0.687).addScaledVector(out, 0.944);
+        SPOT.head.x = v.x; SPOT.head.y = v.y; SPOT.head.z = v.z; return; }
+      SPOT.head.x = _hH.x; SPOT.head.y = _hH.y + 0.09; SPOT.head.z = _hH.z - 0.04; }
     function darrenBack() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); darrenEyes(false); lyingSolid(false); auraOf(0, 0); }
     function lyingSolid(on) { if (things.darrenSolid) things.darrenSolid.position.y = on ? 0.6 : -5; }
     function safeBegin(found) {
@@ -273,7 +287,12 @@
       /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12) */
       play.busy = true; const run = play.run;
       if (kit.fade) kit.fade(1, 0.3);
-      after(0.4, () => { if (!live(run)) return; darrenLaid(); if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
+      after(0.4, () => { if (!live(run)) return; darrenLaid();
+        /* (build 7: in the same black his eyes go down to Darren where he now lies, his head and chest in the picture, where the
+           next order is: from the bench he had looked at, Darren was under the foot of the picture, the order's mark at its edge) */
+        { const L = STATION.tug.darren, dx = L.x - yaw.position.x, dz = (L.z - 0.25) - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz);
+          pitch.rotation.x = Math.max(-1.0, Math.atan2(0.2 - EYE, Math.hypot(dx, dz))); }
+        if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
       return true;
     }
     function checkOn() {
@@ -346,7 +365,10 @@
       tugMix.on = false; shakeOff();
       if (WORLD.clock) WORLD.clock(clockOf(1));
       book('sit');
-      film('call', () => film('teach', () => { worldPhase('sit'); sitBegin([]); }));
+      /* (the teaching ends on its own black, handed to the kit's fade (z_tail.js keepFade): it is lifted here once Darren is
+         back on the bench and he is at his place, 0.8 s. Build 7, found by the real play-through (tools/probes/e5c2play.mjs):
+         nothing lifted it, so from build 3 on the water was fetched in the dark, the picture back only as he sat down) */
+      film('call', () => film('teach', () => { worldPhase('sit'); sitBegin([]); if (kit && kit.fade) kit.fade(0, 0.8); }));
     }
 
     /* ================================================================ PLAY III · SIT WITH HIM (the plan's 5, beat 6) */
@@ -356,7 +378,9 @@
       for (const c of found) play.found.add(c);
       if (WORLD.clock) WORLD.clock(clockOf(1));
       if (kit && kit.vision) kit.vision(false);
-      if (play.found.has('w')) carry(glass52, null);
+      /* (a Continue after the water: the glass back before him until he sits; build 7, e5c2save.mjs: it was put away, the order
+         "Sit with him." standing with nothing carried) */
+      if (play.found.has('w') && !play.found.has('s')) carry(glass52, 'glass');
       objectiveFor({ complete: false });
       if (play.found.has('s')) { confessed(); }
     }

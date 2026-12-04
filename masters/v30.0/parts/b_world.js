@@ -1280,7 +1280,15 @@
     const SET = { shelfLow: 1.415, shelfTop: 1.775, table: 0.754 };
     things.amulet = stand('w52amulet', SHELF.x, SET.shelfLow, -4.62, Math.PI / 2, { parent: cafeG });
     things.amulet.name = "Darren's Yin amulet";
-    things.glassT = stand(WK.glass, TABLE.x + 0.16, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG });
+    /* THE WATER IN THE GLASS (build 6: the glass on the table was the café's empty tumbler, and the one he carries a plain
+       cylinder): a column of clear water inside w52glass, measured (0.10 tall, its thick foot to 0.012, its inside 0.0275 across
+       at the foot to 0.033 at 0.072), its top the water's surface; one look for both glasses */
+    const mWater = M({ color: 0xd6e9ef, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.38, depthWrite: false });
+    function glassWater(g) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.0325, 0.0272, 0.06, 28, 1, false), mWater);
+      w.position.set(0, 0.042, 0); w.renderOrder = 2; w.name = 'the water in the glass'; owned.push(w.geometry); g.add(w); return w;
+    }
+    things.glassT = stand(WK.glass, TABLE.x + 0.16, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG, done: (m, g) => glassWater(g) });
     things.glassT.name = 'the glass of water (on the table)'; things.glassT.visible = false;
     /* (R20's pictures: a parcel made in code read as a grey block. The amulet stands instead on a clean paper napkin, THINGS'
        w52napkin folded again to three fifths of its square, which fits the top board's one clear gap between the plates and the

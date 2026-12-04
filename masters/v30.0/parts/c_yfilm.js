@@ -1,5 +1,5 @@
     /* ================================================================ THE FILMS' PICTURES (masters/v30.0/parts/c_yfilm.js:
-       FILMS', M7; begun by WORDS as the skeleton's: every film a few held shots at its places, TODO-FILM). Each frame of each
+       FILMS', M7; begun by WORDS as the skeleton's held shots, directed since build 3). Each frame of each
        film is a PURE FUNCTION of the film's clock (v6.4): people posed at the moment the clock asks for, every place, light
        and effect a function of it, so a seek, a skip and a slow phone land on one picture. THE CLOCKS are z_tail.js's and
        y_endings.js's (built by tl() from SECS, so a measured take moves everything after it: v5.15).
@@ -13,9 +13,8 @@
        chapter's looks for Grandmaster Pho's look D */
 //@@COPY 9353-9512 :: const F1 = { s: null, lit: '', vis: false, shot: '', beds: null, film: '', once: new Set(), hands: false, press: false };
 
-    /* ---------------------------------------------------------------- THE SKELETON'S FILMS (TODO-FILM: every one of these is
-       a stand-in, a few held shots at the film's places with the people at their stations; FILMS builds each film the plan's
-       5, 8 and 10 describe). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
+    /* ---------------------------------------------------------------- THE FILMS (begun as the skeleton's held shots at the
+       film's places; each now the film the plan's 5, 8 and 10 describe, directed shot by shot: build 3 on). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
     const FP = FILMPLACE;
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 60, fd: 50, cut: true }, o);
     function stubFilm(name, keys, looks, onFrame) {

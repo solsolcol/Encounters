@@ -1,5 +1,5 @@
   /* ================================================================ THE FOUR ENDINGS: THEIR CLOCKS AND CUES (masters/v30.0/
-     parts/y_endings.js: FILMS', M7; begun by WORDS as the skeleton's stubs, TODO-FILM). Their pictures are c_yfilm.js's
+     parts/y_endings.js: FILMS', M7; begun by WORDS as the skeleton's stubs, directed and voiced since build 3). Their pictures are c_yfilm.js's
      (stage.films.end). The registration that names scEndA to scEndD stays in z_tail.js.
      THE FOUR ENDINGS (the plan's 8), each a whole story (v21.30), none past that night (A, the latest, at first light):
        A  "Keep it safe. When Grandmaster Pho is back, go settle it with him."  the napkin, the top shelf, his message to

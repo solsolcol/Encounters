@@ -58,6 +58,18 @@ async function tapMark(id) {
   if (!PHONE && await locked()) { await p.keyboard.press('KeyE'); log('  pressed', id, 'with E (mouse locked)'); await frames(3); return true; }
   await press(q.x, q.y); log('  pressed', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3); return true;
 }
+/* HE WALKS (as e5c1play walks three o'clock): a step of 12 cm every 0.1 s along the way given, facing where he goes; the walk
+   test walks the ground itself (walktest.mjs), this only brings him where a press can be made */
+async function walk(way, label) {
+  for (const [bx, bz] of way) {
+    for (let k = 0; k < 400; k++) {
+      const r = await p.evaluate(([bx, bz]) => { const E = window.__enc, x = E.yaw.position.x, z = E.yaw.position.z, dx = bx - x, dz = bz - z, d = Math.hypot(dx, dz);
+        if (d < 0.08) return 'next'; const s = Math.min(d, 0.12); E.yaw.position.x += dx / d * s; E.yaw.position.z += dz / d * s; E.yaw.rotation.y = Math.atan2(-dx, -dz); E.pitch.rotation.x = -0.15; return 'walk'; }, [bx, bz]);
+      if (r === 'next') break; await sleep(100);
+    }
+  }
+  await frames(4); log('  walked', label);
+}
 async function tapEl(sel) {
   if (!PHONE && sel === '#visionBtn' && await locked()) { await p.keyboard.press('KeyV'); log('  pressed', sel, 'with V (mouse locked)'); await frames(3); return true; }
   const r = await p.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width }; }, sel);
@@ -125,7 +137,10 @@ if (PART.includes('tug')) {
 if (PART.includes('sit')) {
   if (!PART.includes('tug')) { await p.evaluate(() => window.__enc.stage.setPhase('sit')); await toPlay(p, 1500000); }
   await frames(8); await sleep(2500); await pic('sit-start');
+  /* behind the counter to the tap, round its open end; then back to his chair */
+  await walk([[0.55, -3.7], [0.4, -5.3], [-1.5, -5.4]], 'to the tap');
   await tapMark('tap'); await idle(); await sleep(800); await pic('sit-water');
+  await walk([[0.4, -5.3], [0.55, -3.7], [0.62, -2.3]], 'back to his chair');
   await tapMark('besidehim'); await sleep(1500); await pic('sit-down');
   await wait(() => window.__enc.stage.info().story.phase === 'ask', null, 120).catch(() => log('  no ask'));
   log('sit done');

@@ -1,9 +1,9 @@
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v30.0/parts/z_tail.js:
-     FILMS', M7; begun by WORDS as the skeleton's stubs, TODO-FILM): the opening, the call and the teaching; their pictures
+     FILMS', M7; begun by WORDS as the skeleton's stubs, directed and voiced since build 3): the opening, the call and the teaching; their pictures
      are the stage's (c_yfilm.js, reached as api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a
-     measured take moves everything after it (v5.15). TODAY each line is SHOWN as a caption on its provisional length (no
-     take has landed: y_endings.js capLine); FILMS cues each take by its literal name once it lands, every cue a literal call
-     of the film language's sound verb (v10.2), none past the film's last track (v12.3). */
+     measured take moves everything after it (v5.15). Every line is cued by its literal name, its measured length in SECS
+     (all forty voiced), every cue a literal call of the film language's sound verb (v10.2), none past the film's last
+     track (v12.3). */
 
   /* THE OPENING · "After Closing" (the plan's 5, beat 1; the picture c_yfilm.js's picOpen): his voice over black; across
      the road the café's last lights, the CLOSED sign still swinging on the door's glass, a motorbike; the door, Darren

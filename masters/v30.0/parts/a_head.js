@@ -35,7 +35,7 @@
   let S = null;
 
   /* ---------------------------------------------------- the light (painted, never a lamp added on screen: v15.1)
-     WORLD's to tune (masters/v30.0/parts/b_world.js builds the places these light; TODO-WORLD). The looks of the plan's 3
+     tuned by WORLD (masters/v30.0/parts/b_world.js builds the places these light). The looks of the plan's 3
      and 10, each the sky, the fog and the three global lights. A key's direction is where its light comes from: the street
      is to the café's +z (its glass front), Thailand's lamp beside Grandmaster Pho. */
   const sky = (o) => Object.assign({ stars: 0, moon: 0, sun: 0, clouds: 0 }, o);
@@ -136,7 +136,7 @@
        the player's and the friend's. No Pali term (v11.10) */
     core: 'A gift is not the same as mastery.<br><i>If you receive, you must return.</i>',
 
-    /* THE WORLD (masters/v30.0/parts/b_world.js; the plan's 3 and 10): units metres, y up. TODO-WORLD: two pocket worlds
+    /* THE WORLD (masters/v30.0/parts/b_world.js; the plan's 3 and 10): units metres, y up. Two pocket worlds
        past the lens's far plane (160 m) from each other (v8.9): the café and its street at the origin (the glass front on
        +z, the back lane behind -z, the bus stop down the road), Grandmaster Pho's room in Thailand 300 m along +x. b_world.js
        sets the spawn, the decision's anchor and the bounds from its places. */

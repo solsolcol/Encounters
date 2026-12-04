@@ -39,7 +39,10 @@
 #   sha256sum -c M.txt
 import hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0']
+GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v30.0']
+# (v30.0, 4 Dec 2026) episode 5 chapter 2's people and things, all made here (Darren's two bodies, his reference pictures:
+# a made-up man; Meshy's café things and their thumbnails), scanned as the first set was (no link, no key, no address). The
+# photographs of real amulets studied for the amulet are in masters/v30.0/ref, not a source folder: never read here.
 # (v29.0, 27 Nov 2026) episode 5 chapter 1's people and things, all made here; its src has folders (people/, props/,
 # people/first/, people/second/), so files() walks a version's src whole (the older versions' are flat: no change for
 # them), and passes over a src folder this machine does not hold and a download still being written (*.part).

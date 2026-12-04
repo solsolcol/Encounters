@@ -9432,3 +9432,15 @@ the change's mask is the changed thing's own pixels (each hand segmented from th
 round it; (4) when a model comes back wrong, its picture is the first suspect, opened before anything is blamed on the
 generator. The redo (darren-a2h.png): 25,833 pixels changed, all in the two hands' rows, none in the body's column; both
 hands on the forearm's line, apose wrists 0.0 and 3.7 degrees.
+
+**A probe that hides the hands cannot see a hand; a chapter's play can be silent while its films are full (v30.0, e5c2
+build 6, 4 Dec 2026).** Five builds of episode 5 chapter 2 went live with the engine's resting right hand drawn flat at the
+foot of every picture of its play (seen at last at the table, as large as Darren's chest), though the chapter's own code
+said "no hand of his is drawn": every picture of its places came from tools/probes/e5c2world.mjs, which hides the hands'
+root unless HANDS=1, and the films hide them themselves. The same five builds had no sound in play but the voices: the
+chapter declared no beds (`ambience: { beds: [] }`) and its play cued nothing, while every film was full of cues, so every
+film probe heard sound and no check asked the play. The rules: (1) a picture that judges PLAY is taken through the play's
+own path with the HUD and the hands as the player has them (tools/probes/e5c2thread.mjs, e5c2play.mjs), never only from a
+world probe; (2) a chapter's beds are READ BY NUMBER in each phase of its play (the probe prints them) and a phase where
+nothing but the café's bed plays is a finding; (3) "TODO-" marks are searched before a chapter is called done
+(`grep -n "TODO-" masters/<v>/parts/*.js`), each one either built or its comment made true.

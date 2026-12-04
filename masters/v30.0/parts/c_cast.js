@@ -26,8 +26,8 @@
     const cast = {};
     const at0 = (p, k) => (STATION[p] && STATION[p][k]) || null;
     /* GRANDMASTER PHO SEATED CROSS-LEGGED on his cushion in Thailand: chapter 3's hall seat, its numbers (CROSS) and its
-       cloth (w3pholap, a declared reuse), as episode 5 chapter 1 seats him. TODO-WORLD: the cushion's own height when its
-       model stands (chapter 1's was 0.12 m) */
+       cloth (w3pholap, a declared reuse), as episode 5 chapter 1 seats him. The cushion in his room is built to this height
+       (b_world.js CUSHION.top, chapter 1's 0.12 m) */
     const CUSHION_TOP = 0.12;
     { const S0 = at0('thai', 'pho');
       cast.pho = mkPerson('pho', S0.x, S0.z, S0.ry, { y: CUSHION_TOP, take: 'Sit_to_Stand_Transition_M', centre: true,

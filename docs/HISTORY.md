@@ -9791,6 +9791,29 @@ What the baseline contains, by release:
   walk check from where getting up stands him. Measured and taken back: thicker far threads (the "dashes" are the vision
   layer's unsmoothed steps, an engine matter listed for him).
 
+- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 6, deploy `6b1308e3543ff4d3b54f9ae3`).**
+  EPISODE 5 CHAPTER 2, *The Language I Couldn't Understand* (S1·17, case five, his third year): a friend taken over in his
+  own café after closing, the tug of war he cannot win, Grandmaster Pho on a video call from Thailand, Thep and Pee, the
+  Yin amulet's unkept promise. Plan docs/V30.0-E5C2-PLAN.md (§0 his words, R0 to R22), tracker docs/V30.0-E5C2-BUILD.md
+  (its log: every build). R3 made a standing rule (every line said as that person would say it, never in an AI's cadence);
+  R8 and R9 his picks (the café, Darren with no apron, a small Yin amulet, lesson card 1, the plan whole); R14 the standing
+  rule against helpers, after five were started again from a word that lived only in the last chapter's plan. Built: the
+  eighty-third seam, THE TUG OF WAR (hold to pull, let go when it pulls back, never won; docs/V30.0-E5C2-SEAMS.md); Darren
+  made his way (his A-pose picture measured, Meshy's model, rig without finger bones, Meshy's own takes; his hair laid on
+  one smooth shell, his rolled-up eyes made from his own whites); the café after closing, its street, the hawker centre
+  across the road, the back lane, the bus stop and Pho's teak room; sixteen things made in code and five at Meshy; the
+  amulet researched (a Phrai Krasip, from real photographs); forty lines voiced (Darren Adam Faris, the maker Tristan, on
+  measured picks), eleven music cues, the two languages wordless through the transcriber. Build 2 (R20): Darren's poses fitted by
+  measure, lying on the floor before the bench. Build 3: the call, the teaching and the four endings directed and voiced.
+  Build 4 (R21, "Shouldn't video call show pho's face"): Pho live on the phone's screen, his room drawn from his phone's
+  camera every frame it is seen. Build 5: Darren's throat folded over at the far end of his talk's head turn (his talk's
+  turns laid half way to its own middle). Build 6 (R22, "what else? continue all the way until its totally done"): the
+  play's own sound (it had none outside its films), Spirit Vision's own sounds and its strain, the amulet's dark thread to
+  Darren through Spirit Vision before the question opens, seated at the table for the confession and the question, no hand
+  of his drawn in play (the world probe hid the hands, so no picture had shown it), Darren trembling in the tug, the
+  espresso machine, grinder and plants placed. Learned: a probe that hides the hands cannot see a hand; a chapter's play
+  can be silent while every film is full, so the beds are read by number in each phase (tools/probes/e5c2thread.mjs).
+
 ## The sheet, version by version
 
 **v161, PUBLISHED 3 Dec 2026** (`masters/v29.1/masterz-text-v161.xlsx`, sha256 eac84658...d3ec5c34; id
