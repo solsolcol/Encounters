@@ -681,7 +681,11 @@
         circle: { kind: 'craft', label: 'THE CIRCLE', brief: 'Lay the thread all the way round you.', demo: 'circle',
                   at: { sx: 0.5, sy: 0.5 }, steps: [{ g: 'twist', turns: 1 }] },
         /* v29.0: the seesaw kind (the eighty-second seam: episode 5 chapter 1's breaking, R67), its own picture */
-        seesaw: { kind: 'seesaw', label: 'THE SEESAW', brief: 'Tap the high side to keep it level.', secs: 2, lead: 0.2, grace: 5 }
+        seesaw: { kind: 'seesaw', label: 'THE SEESAW', brief: 'Tap the high side to keep it level.', secs: 2, lead: 0.2, grace: 5 },
+        /* v30.0: the tug of war (the eighty-third seam: episode 5 chapter 2's PULL IT OUT), its own picture, its line drawn to
+           a point in this world (a man's forehead height, four metres before the spawn) */
+        tug: { kind: 'tug', label: 'PULL IT OUT', at: { x: 0, y: 1.5, z: 5 },
+               brief: 'Something has hold of him. Hold to pull it out from his forehead. When it pulls back, let go, or it costs you.' }
       }
     });
   }

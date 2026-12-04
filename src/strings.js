@@ -302,6 +302,16 @@ Object.assign(window.__TEXT__, {
   'event.seesaw':        'KEEP IT LEVEL',                      // v29.0: the seesaw
   'event.seesawHigh':    'TAP THE HIGH SIDE!',
   'event.seesawFlip':    'IT FLIPPED!',
+  // v30.0 · S83: THE TUG OF WAR — its word at his grip (waiting; holding; the pull-back coming; after it, let go or held),
+  // where the hold goes (a phone; a desktop) until the first pull, and the bar's name
+  'event.tug':           'HOLD TO PULL',
+  'event.tugPulling':    'PULLING',
+  'event.tugLetGo':      'LET GO!',
+  'event.tugKept':       'STRENGTH KEPT',
+  'event.tugBack':       'IT PULLED BACK',
+  'event.tugWhere':      'Hold a finger anywhere to pull',
+  'event.tugWhereKey':   'Hold the mouse button, E or Space to pull',
+  'event.tugStrength':   'STRENGTH',
   /* v23.0: the hands-on kinds — a craft's five steps (the order; where a finger goes; where a desktop's goes), the
      yield, the surface */
   'event.craft':         'CAREFULLY',

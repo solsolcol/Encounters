@@ -1139,6 +1139,13 @@ await lbl('press');
   K.bowlDemo = await demo('bowl', ['.dbo', '.dbor', '.dbol', '.dbof'], '.dqr');
   K.circleDemo = await demo('circle', ['.dcib', '.dcit', '.dcis', '.dcif'], '.dtc');
   K.seesawDemo = await demo('seesaw', ['.dssp', '.dssk', '.dssf'], '.dbo');   // v29.0: the seesaw's own picture
+  K.tugDemo = await demo('tug', ['.dus', '.dud', '.dur', '.duk', '.duf', '.dug'], '.dssp');   // v30.0: the tug of war's own picture
+  /* (and its briefing stands LOW, so the forehead it is about stays in view above it) */
+  await p.evaluate(() => { const E = window.__enc; E.kit.event(E.stage.eventDemos.tug); });
+  K.tugBriefLow = await until(() => { const d = window.__enc.kitDebug(); return !!(d.event && d.event.briefing); }, 30000)
+    .then(() => p.evaluate(() => { const h = document.getElementById('event'); return h.classList.contains('brief') && h.classList.contains('low'); }), () => false);
+  await p.evaluate(() => window.__enc.kit.abortEvent());
+  await settle();
 }
 await settle();
 
@@ -1237,6 +1244,11 @@ async function runEvent(opts, drive) {
       o.onIdle = (i) => { G.idle.push(i); };
       o.onLevel = (k, held, i, st, gk) => { G.levels++; G.max = Math.max(G.max, k); if (gk != null) G.gk = Math.max(G.gk || 0, gk); const L = G.states[G.states.length - 1];
         if (!L || L[0] !== st || L[1] !== i) G.states.push([st, i, window.__enc.kitDebug().event.t]); }; }
+    // v30.0: the tug of war's reports, its warnings, its let-goes, its idle and every frame's level, the same way
+    if (o.tugTag) { const t = o.tugTag, G = window[t] = { yanks: [], goods: [], warns: [], idle: 0, levels: 0, max: 0, minS: 1, states: [], yankMin: 9, info: null };
+      o.onYank = (r) => { G.yanks.push(r); }; o.onGood = (r) => { G.goods.push(r); }; o.onWarn = (i) => { G.warns.push(i); }; o.onIdle = () => { G.idle++; };
+      o.onLevel = (m, st0, held, st, info) => { G.levels++; G.max = Math.max(G.max, m); G.minS = Math.min(G.minS, st0); G.info = info;
+        if (st === 'yank') G.yankMin = Math.min(G.yankMin, m); if (G.states[G.states.length - 1] !== st) G.states.push(st); }; }
     // v21.2: a steady focus target's ready() reads a flag the check flips
     if (o.readyTag) { const t = o.readyTag; o.targets = o.targets.map(q => Object.assign({}, q, { ready: () => !!window[t] })); }
     // a rapid-tap event is tapped from inside the page, on its own timer
@@ -2865,6 +2877,112 @@ const gateDrag = async (k, id = 21) => { const L = k * 0.34 * C.h, y0 = C.y + L 
   r = await runEvent({ kind: 'gate', breaths: [{ enough: 0.4, edge: 60 }], lead: 0.1, idle: 0.5, breathTag: '__br' }, null);
   G = await tag();
   K.gateNeverLocks = r.unopened === 1 && r.ok === false && G.idle.join() === '0' && G.reps.length === 1 && G.reps[0].again === false;
+}
+/* S83 · THE TUG OF WAR (v30.0), PULL IT OUT: hold to draw the knot out along a line from his grip to the point the chapter
+   gives; every pull-back warned (the line dark and trembling) before it yanks; held through, it costs (through evCut); let go
+   in time, it is answered; strength drains while held and its end always comes; the knot never passes the cap. Each by REAL
+   pointer events on the overlay (one finger, its own id) and the real keyboard, waiting on the event's own state. Absent
+   (every kind above has run, and the briefing picture opened): its layer untouched, as it shipped */
+K.tugAbsent = await p.evaluate(() => { const el = document.getElementById('evTug'); return !!el && el.className === 'hide' && el.getAttribute('style') === null; });
+{
+  const tag = () => p.evaluate(() => window.__tg);
+  let G;
+  const down = (id = 31) => ptr('pointerdown', C.x, C.y + 80, { id }), up = (id = 31) => ptr('pointerup', C.x, C.y + 80, { id });
+  const st = (s) => { const d = window.__enc.kitDebug().event; return !d || d.tState === s; };
+  /* ON: a press inside the guard is no press until lifted; then held, the knot comes out to the cap and never past it, the
+     strength drains, the line runs from the grip at the foot to the point, the knot drawn where the mark says; where the hold
+     goes is said until the first pull; aborted, its layer goes */
+  r = await runEvent({ kind: 'tug', at: { sx: 0.5, sy: 0.3 }, lead: 0.2, guard: 3, pull: 3, cap: 0.5, drain: 0.02, gap0: 999, gap1: 999, secs: 600, tugTag: '__tg' }, async () => {
+    const where0 = await p.evaluate(() => document.querySelector('#evTug .twhere').textContent);
+    await down();
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tNeedUp === true; });
+    await untilT(3.3);
+    { const d = await evd(); K.tugGuard = !!d && d.tm === 0 && d.tPulls === 0 && d.tNeedUp === true && d.ts === 1; if (!K.tugGuard) console.log('tug guard', JSON.stringify(d)); }
+    await up(); await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tNeedUp === false; });
+    await down();
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tm >= 0.5 - 1e-6; });
+    const t0 = (await evd()).t; await untilT(t0 + 1.5);
+    const d = await evd();
+    K.tugCap = !!d && d.tMax <= 0.5 + 1e-9 && d.tm >= 0.5 - 1e-6 && (await tag()).max <= 0.5 + 1e-9;
+    K.tugDrains = !!d && d.ts < 1 && d.tPulls === 1;
+    K.tugWhere = /pull/i.test(where0) && await p.evaluate(() => document.querySelector('#evTug .twhere').textContent === '');
+    K.tugLine = await p.evaluate(() => {
+      const el = document.getElementById('evTug'), d = window.__enc.kitDebug().event, W = innerWidth, H = innerHeight;
+      const k = document.querySelector('#evTug .tknot').getBoundingClientRect(), kx = k.left + k.width / 2, ky = k.top + k.height / 2;
+      const wantX = d.tF.x + d.tm * (d.tG.x - d.tF.x), wantY = d.tF.y + d.tm * (d.tG.y - d.tF.y);
+      const foot = document.querySelector('#evTug .tfoot').getBoundingClientRect();
+      return !el.classList.contains('hide') && el.classList.contains('held') && Math.abs(d.tF.x - W * 0.5) < 1 && Math.abs(d.tF.y - H * 0.3) < 1
+        && d.tG.x === W / 2 && d.tG.y > H * 0.5 && d.tG.y < foot.top && Math.hypot(kx - wantX, ky - wantY) < 3;
+    });
+    if (!K.tugLine) console.log('tug line', JSON.stringify(await evd()));
+    await p.evaluate(() => window.__enc.kit.abortEvent());
+    await up();
+  });
+  K.tugAborted = r.kind === 'tug' && r.aborted === true && r.ended === 'aborted' && r.pulls === 1 && r.heldThrough === 0 && r.furthest <= 0.5 + 1e-9;
+  K.tugGoneAfter = await p.evaluate(() => document.getElementById('evTug').classList.contains('hide') && !document.getElementById('event').classList.contains('tug'));
+  /* HELD THROUGH A PULL-BACK: warned first, then the knot taken back, his strength torn and the price paid through evCut (proven
+     on awareness, which nothing drains, with the LP Tim worn: half) */
+  await p.evaluate(() => { const e = window.__enc; e.kit.give('timkp'); e.kit.equip('timkp'); e.stats.awareness = 50; });
+  r = await runEvent({ kind: 'tug', lead: 0.2, guard: 0, pull: 0.3, cap: 0.6, drain: 0.001, gap0: 0.8, gap1: 0.8, warn: 0.5, yankBack: 0.3, yankCost: 0.2,
+                       cost: 4, costStat: 'awareness', secs: 600, tugTag: '__tg' }, async () => {
+    await down();
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tState === 'warn'; });
+    K.tugWarnDrawn = await p.evaluate(() => { const el = document.getElementById('evTug'); return el.classList.contains('warn') && getComputedStyle(el.querySelector('.tin')).animationName !== 'none'
+      && document.querySelector('#evTug .tword').textContent === 'LET GO!'; });
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tYanks >= 1; });
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tState === 'calm'; });
+    await p.evaluate(() => window.__enc.kit.abortEvent());
+    await up();
+  });
+  G = await tag();
+  { const y = G.yanks[0] || {};
+    K.tugHeldThrough = y.result === 'held' && y.torn === 0.2 && G.warns.length >= 1 && G.states.join().includes('warn,yank') && r.heldThrough === 1 && Math.abs(r.kept - 0.8) < 1e-6
+      && G.yankMin <= Math.max(0, y.mark - 0.3) + 1e-6;
+    K.tugPaidThroughEvCut = y.paid === -2 && r.paid === -2 && Math.abs(await p.evaluate(() => window.__enc.stats.awareness) - 48) < 1e-9;
+    if (!K.tugHeldThrough || !K.tugPaidThroughEvCut) console.log('tug held', JSON.stringify({ r, G })); }
+  await p.evaluate(() => { const e = window.__enc; e.kit.take('timkp'); e.stats.awareness = 50; });
+  /* LET GO IN TIME: held into the warning and lifted: answered at once (the gold burst at the grip, onGood), and when it yanks
+     nothing is paid and nothing torn */
+  r = await runEvent({ kind: 'tug', lead: 0.2, guard: 0, pull: 0.3, cap: 0.6, drain: 0.001, gap0: 0.8, gap1: 0.8, warn: 2.0, yankCost: 0.2,
+                       cost: 4, costStat: 'awareness', secs: 600, tugTag: '__tg' }, async () => {
+    await down();
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tState === 'warn'; });
+    await up();
+    K.tugGoodGlow = await p.waitForFunction(() => { const el = document.getElementById('evTug'); return el.classList.contains('good') && (el.classList.contains('gp0') || el.classList.contains('gp1')); },
+      null, { timeout: 15000, polling: 'raf' }).then(() => true, () => false);
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tYanks >= 1; });
+    await p.evaluate(() => window.__enc.kit.abortEvent());
+  });
+  G = await tag();
+  K.tugGood = G.goods.length === 1 && (G.yanks[0] || {}).result === 'good' && G.yanks[0].paid === undefined && G.yanks[0].torn === undefined
+    && r.letGo === 1 && r.heldThrough === 0 && r.kept === 1 && Math.abs(await p.evaluate(() => window.__enc.stats.awareness) - 50) < 1e-9;
+  if (!K.tugGood) console.log('tug good', JSON.stringify({ r, G }));
+  /* SPENT: held on, his strength runs out and it ENDS on that frame (a failure state that always comes) */
+  r = await runEvent({ kind: 'tug', lead: 0.1, guard: 0, pull: 0.1, drain: 0.8, gap0: 999, gap1: 999, secs: 600 }, async () => { await down(); });
+  await up();
+  K.tugSpent = r.kind === 'tug' && r.ended === 'spent' && r.strength === 0 && r.spent >= 0.999 && r.kept === 1 && r.ok === true && !r.aborted;
+  if (!K.tugSpent) console.log('tug spent', JSON.stringify(r));
+  /* NEVER TOUCHED: the chapter told once (onIdle), every pull-back a rest (nothing paid), and the clock ends it: no soft-lock */
+  r = await runEvent({ kind: 'tug', lead: 0.1, secs: 2, idle: 0.5, gap0: 0.4, gap1: 0.4, warn: 0.3, cost: 4, costStat: 'awareness', tugTag: '__tg' }, null);
+  G = await tag();
+  K.tugNeverLocks = r.ended === 'time' && r.ok === false && r.pulls === 0 && G.idle === 1 && r.paid === 0 && r.heldThrough === 0 && G.yanks.every(q => q.result === 'rest');
+  if (!K.tugNeverLocks) console.log('tug idle', JSON.stringify({ r, G }));
+  /* THE KEYS: E held pulls; and a WORLD point is projected every frame, so the line follows the lens */
+  r = await runEvent({ kind: 'tug', at: { x: 0, y: 1.5, z: 5 }, lead: 0.1, guard: 0, pull: 0.3, cap: 0.6, drain: 0.001, gap0: 999, gap1: 999, secs: 600 }, async () => {
+    await untilT(0.2);
+    await p.keyboard.down('KeyE');
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || d.tm > 0.05; });
+    await p.keyboard.up('KeyE');
+    K.tugKey = (await evd()).tm > 0.05;
+    const f0 = (await evd()).tF;
+    await p.evaluate(() => { window.__enc.yaw.rotation.y += 0.15; });
+    await untilEv((x) => { const d = window.__enc.kitDebug().event; return !d || (d.tF && Math.abs(d.tF.x - x) > 5); }, f0.x, 20000);
+    const f1 = (await evd()).tF;
+    await p.evaluate(() => { window.__enc.yaw.rotation.y -= 0.15; });
+    K.tugFollows = !!f0 && !!f1 && Number.isFinite(f0.x) && Math.abs(f1.x - f0.x) > 5;
+    if (!K.tugFollows) console.log('tug follows', JSON.stringify({ f0, f1 }));
+    await p.evaluate(() => window.__enc.kit.abortEvent());
+  });
 }
 /* S39 · SURFACE: a finger dragging up climbs back; left alone it slips — sanity paid, never under the floor — and
    after `secs` it gives up for him (never a soft-lock) */

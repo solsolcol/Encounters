@@ -5387,6 +5387,7 @@ const EV_DEMO = {
   gate: 'gate',                          // v26.3: a fingertip dragging a little gate open, lights coming through it, and dragging it shut
   guard: 'guard',                        // v27.0: an eye lit, its wave running out; a green shape drifting at a person; a fingertip's flick of water and the shape gone
   seesaw: 'seesaw',                      // v29.0: a plank tipping, a fingertip tapping its high end down to level, then a sudden flip and the other end tapped
+  tug: 'tug',                            // v30.0: a rope of light between a fingertip and a glowing knot, pulled taut, darkening, the finger letting go, the knot yanked back
 };
 const EV_DEFAULT = {
   tap:       { secs: 4 },
@@ -5480,14 +5481,25 @@ const EV_DEFAULT = {
      level; `grace` how long it may rest on the ground; `maxDeg` the plank's full tilt as drawn; `danger` the tilt past which
      the water is in danger (the score is the share of the time it is not). `inst`, `damp` and `flipKeep` are no longer read */
   seesaw:    { secs: 10, lead: 0.8, band: 0.22, push0: 0.12, push1: 0.28, tap: 0.13, wrong: 0.06,
-               flipGap0: 1.3, flipGap1: 0.7, flipTo0: 0.6, flipTo1: 0.82, danger: 0.72, grace: 1.3, pass: 0.5, maxDeg: 24 }
+               flipGap0: 1.3, flipGap1: 0.7, flipTo0: 0.6, flipTo1: 0.82, danger: 0.72, grace: 1.3, pass: 0.5, maxDeg: 24 },
+  /* v30.0: THE TUG OF WAR (the eighty-third seam, see evTugFrame). `pull` how fast a hold draws the mark out (a share of the
+     line a second, slowing as it nears `cap`, which it never passes); `slip` how fast it sinks back while let go; `drain` the
+     strength a second of holding costs, `rest` what a second let go gives back (0: none); the pull-backs every `gap0` to `gap1`
+     seconds (a seeded stream, `seed`), each warned for `warn` seconds (and three drawn frames at least) before it YANKS: the
+     mark taken back `yankBack` of the line; held through, `yankCost` of his strength and `cost` of `costStat` (a minigame's
+     price, through evCut), let go in time `gain` of `gainStat` (0: nothing); a press begun inside `guard` seconds of START is
+     no press until lifted; `idle` the seconds without a hold before the chapter is told; `secs` the wall-clock backstop */
+  tug:       { secs: 150, lead: 0.6, guard: 0.35, pull: 0.06, slip: 0.015, cap: 0.66, drain: 0.025, rest: 0, gap0: 3.6, gap1: 6.0,
+               warn: 0.9, yankBack: 0.22, yankCost: 0.12, cost: 4, costStat: 'sanity', gain: 0, gainStat: 'awareness', seed: 5,
+               pass: 0.5, idle: 12 }
 };
 // the literals texttest looks for; the kind picks the row
 const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', hold: 'event.hold',
                    stabilise: 'event.stabilise', heartbeat: 'event.heartbeat', focus: 'event.focus',
                    sequence: 'event.sequence', match: 'event.match', resist: 'event.resist',
                    steady: 'event.steady', craft: 'event.craft', yield: 'event.yield', surface: 'event.surface',
-                   change: 'event.change', breath: 'event.breath', gate: 'event.gate', seesaw: 'event.seesaw' };
+                   change: 'event.change', breath: 'event.breath', gate: 'event.gate', seesaw: 'event.seesaw',
+                   tug: 'event.tug' };
 /* ------------------------------------------------------ v9.3 · THE LADDER
    Chad, of the minigames: "no stakes, no damage, no repercussions ... they
    were supposed to require precise timing to pass, and every mistimed tap or
@@ -5808,7 +5820,7 @@ function evBrief() {
   /* v22.0: `low` — the briefing stands at the FOOT of the screen, not the middle, so the thing it is about stays in
      sight above it (episode 3 chapter 4's Hanuman: the vision is the reason for LET GO, and a centred briefing lay
      across its face on a phone and a desktop alike). Absent, the middle, as every event already shipped. */
-  host.className = 'layer full brief' + (o.low ? ' low' : '');
+  host.className = 'layer full brief' + ((o.low ?? (e.kind === 'tug')) ? ' low' : '');   // (v30.0: the tug of war's briefing stands low unless the chapter says, so the forehead it is about stays in view)
   $('evLabel').textContent = o.label || T('event.ready');
   $('evPrompt').textContent = o.brief;
   $('evNote').textContent = '';
@@ -5836,7 +5848,7 @@ function evBrief() {
   $('evMatch').classList.add('hide');
   $('evDot').classList.add('hide');
   $('evSteady')?.classList.add('hide');   // v22.0
-  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank)
+  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
   snd('uiclick', 0.3);
 }
 function evStart() {
@@ -5860,7 +5872,7 @@ function evBegin() {
   /* v27.0: HOLD THE ROOM is its briefing: START hands the screen back to play at once (the fifty-second seam) */
   if (e.kind === 'guard') { evResolve({ ok: true, score: 1 }); return; }
   if (!host) return;
-  host.className = 'layer ' + (e.layout === 'full' ? 'full ' : '') + e.kind + (o.low ? ' low' : '');
+  host.className = 'layer ' + (e.layout === 'full' ? 'full ' : '') + e.kind + ((o.low ?? (e.kind === 'tug')) ? ' low' : '');
   $('evLabel').textContent = o.label || '';
   /* v21.0: a desktop has no light to TAP — it clicks (the v18.5 resist rule,
      for the focus kind; no episode-1 or -2 chapter opens a focus event) */
@@ -5928,6 +5940,8 @@ function evBegin() {
   else if (e.kind === 'gate') document.exitPointerLock?.();
   /* v29.0: the seesaw is tapped on a HALF of the screen: a desktop's click needs its cursor back to say which */
   else if (e.kind === 'seesaw') { evSeesawBuild(e); document.exitPointerLock?.(); }
+  /* v30.0: the tug of war is a hold anywhere (a finger, the mouse, E or Space): it keeps the lock, as a breath does */
+  else if (e.kind === 'tug') evTugBuild(e);
   /* v24.0: WHAT CHANGED? is a tap ON the thing — a desktop needs its cursor back (as the graded focus) */
   else if (e.kind === 'change') { evChangeBuild(e); document.exitPointerLock?.(); $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.changeWhere' : 'event.changeWhereKey'); }
   snd('uiclick', 0.3);
@@ -5978,7 +5992,7 @@ function evResolve(extra) {
     $('evDot').classList.add('hide'); $('evDrag').classList.add('hide');
     $('evDot').classList.remove('steady', 'pop');   // v21.2: a steady light's own look goes with its event
     $('evSteady')?.classList.add('hide');            // v22.0: and the steady ring with its
-    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's)
+    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
     $('evMatch').classList.add('hide');
     $('evIcon').textContent = ''; $('evCombo').textContent = '';
     $('evSrc').textContent = ''; $('evDst').textContent = '';
@@ -5999,6 +6013,8 @@ function evResolve(extra) {
   if (e.kind === 'breath' || e.kind === 'gate') { r.breaths = (e.bLog || []).slice();
     r.closed = r.breaths.filter(b => b.result === 'closed').length; r.held = r.breaths.filter(b => b.result === 'held').length;
     r.unopened = r.breaths.filter(b => b.result === 'unopened').length; }
+  /* v30.0 (S83): the tug of war — how much of himself he kept (the score), what he did, and how it ended */
+  if (e.kind === 'tug' && e.tBuilt) Object.assign(r, evTugReport(e), { ended: extra.ended || (r.aborted ? 'aborted' : r.skipped ? 'skipped' : 'other') });
   const aw = e.o.award;
   if (aw && aw.stat && !r.aborted && !r.skipped) {
     if (e.band.length) {
@@ -6297,7 +6313,7 @@ function evPress(x, y, pid, ts) {
 }
 /* v22.0: a steady drag is one finger's; v23.0 CP13: and so are the hands-on gestures — a second finger landing on a
    phone (the hand that holds it) moved a twist's circle and its lifting let go of a held yield */
-const ONE_FINGER = new Set(['steady', 'craft', 'yield', 'surface', 'breath', 'gate']);
+const ONE_FINGER = new Set(['steady', 'craft', 'yield', 'surface', 'breath', 'gate', 'tug']);
 function evRelease(pid) {
   const e = ev; if (!e || !e.down) return;
   // v22.0: a steady drag is one finger's — a second thumb lifting does not end it
@@ -6626,6 +6642,170 @@ function evSeesawFrame(e, o, wdt, bar) {
     evResolve({ ok: false, score: 0 });
   } else if (e.t >= o.secs) {
     evResolve({ ok: e.share >= o.pass, score: e.share });
+  }
+}
+/* ---------------------------------------------------------- v30.0 · THE TUG OF WAR (the eighty-third seam)
+   Episode 5 chapter 2 (docs/V30.0-E5C2-PLAN.md §6, approved by Chad, 4 Dec 2026): something has hold of his friend, and he
+   tries to draw it out from the friend's forehead. A LINE of light from the foot of the screen (his pull: no hand drawn) to a
+   point the chapter gives (`at`: a point in the world, projected every frame so it follows the lens, or one on the screen,
+   as evAt reads it), a KNOT on it that is how far out the thing has come (`tm`, 0 at the forehead), and his STRENGTH on a
+   bar under it. HOLDING (a finger anywhere, one finger's; the mouse; E or Space) draws the knot toward him at `pull` a share
+   of the line a second, slowing as it nears `cap`, which it NEVER passes: the case is one he could not win. Let go, it sinks
+   back at `slip`. Every `gap0` to `gap1` seconds (a seeded stream) the line DARKENS AND TREMBLES for `warn` seconds and
+   three drawn frames at least (most of a second: nothing here tests a reaction), then it YANKS: the knot taken back
+   `yankBack` of the line whatever he does, and
+     held through it      -> 'held'  `yankCost` of his strength torn away and `cost` of `costStat` paid on the spot, a
+                                     minigame's price (evCut); the screen's edge flashes red
+     let go in time       -> 'good'  (he held during the warning and was up when it came) he keeps his strength; `gain` of
+                                     `gainStat` if a chapter names one. Answered the moment he lets go inside the warning:
+                                     a soft sound (`good: { sound, vol, rate }`, the engine's soft confirm if none; `good:
+                                     false` none) and a gold burst at his grip, as the seesaw's `good` answers a good tap
+     not holding at all   -> 'rest'  nothing paid, nothing kept
+   Holding costs `drain` of his strength a second (`rest` a second given back while let go: 0, none, by default, so he ends
+   spent, as the case says); when it is gone the event ENDS ('spent'), a failure state that always comes for a player who
+   pulls; one who never does is ended by `secs` of wall time ('time'), and told once after `idle` seconds (`onIdle`). A press
+   begun inside `guard` seconds of START is no press until lifted. The answer's score is how much of himself he KEPT: the
+   share of his strength not torn away by pull-backs held through; `ok` is that over `pass` with at least one pull. The
+   chapter is handed every frame `onLevel(tm, ts, held, state, info)` (state 'lead' | 'calm' | 'warn' | 'yank' | 'done';
+   info { t, wall, warnK, yanks, letGo, heldThrough, pulls }), so it can run its wall clock, its heart and its sound on it;
+   `onWarn(i)` as a warning begins, `onYank(report)` as it yanks, `onGood(report)` as he lets go in time. Its own picture
+   under the briefing's title (EV_DEMO, #evDemo.tug); its line #evTug (shell.html). No chapter before episode 5 chapter 2
+   opens one, and none of this runs for any other kind */
+const TUG_SNAP = 0.22, TUG_YANK = 0.5;     // the knot's snap back (s), and how long the pull-back stands before the line is his again
+function tugGap(e) { const o = e.o, a = +o.gap0 || 0, b = Math.max(a, +o.gap1 || 0); return a + (b - a) * e.trnd(); }
+function evTugBuild(e) {
+  const o = e.o, el = $('evTug');
+  let q = (+o.seed || 5) * 9301 + 49297;
+  e.trnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+  e.ts0 = Math.max(0.01, Math.min(1, o.strength == null ? 1 : +o.strength));
+  e.tm = 0; e.ts = e.ts0; e.tState = 'lead'; e.tHeld = false; e.tRaw = false; e.tNeedUp = false;
+  e.tYanks = 0; e.tGood = 0; e.tThrough = 0; e.tRested = 0; e.tPulls = 0; e.tTorn = 0; e.tSpent = 0; e.tPaid = 0; e.tGained = 0; e.tMax = 0;
+  e.tIdle = 0; e.tIdled = false; e.tWarnAt = -9; e.tWarnF = 0; e.tWarnHeld = false; e.tGoodGiven = false;
+  e.tYankAt = -9; e.tYankFrom = 0; e.tYankTo = 0; e.tLast = null; e.tGoodAt = -9; e.tGoodP = 0; e.tGoodF = 0; e.tLog = [];
+  e.tNext = (+o.lead || 0) + tugGap(e); e.tFoot = null; e.score = 1;
+  e.tBuilt = true;
+  if (el) { el.classList.remove('hide', 'held', 'warn', 'yank', 'cost', 'kept', 'good', 'gp0', 'gp1', 'weak', 'off', 'done');
+    el.style.setProperty('--ts', e.ts.toFixed(3)); el.style.setProperty('--wk', '0'); }
+}
+function evTugReport(e) {
+  return { kept: +Math.max(0, 1 - e.tTorn / e.ts0).toFixed(3), strength: +Math.max(0, e.ts).toFixed(3), pulls: e.tPulls,
+           yanks: e.tYanks, letGo: e.tGood, heldThrough: e.tThrough, rested: e.tRested, furthest: +e.tMax.toFixed(3),
+           spent: +e.tSpent.toFixed(3), torn: +e.tTorn.toFixed(3), paid: +e.tPaid.toFixed(3), gained: +e.tGained.toFixed(3),
+           secs: +e.t.toFixed(2), wall: +(e.wt || 0).toFixed(2), log: e.tLog.slice() };
+}
+function evTugFrame(e, o, wdt) {
+  if (!e.tBuilt) evTugBuild(e);
+  const call = (f, ...a) => { if (typeof f === 'function') { try { return f(...a); } catch (err) { console.warn('tug callback failed', err); } } return undefined; };
+  const cap = Math.max(0, Math.min(1, +o.cap)), lead = +o.lead || 0;
+  /* the hold: a finger down (one finger's, ONE_FINGER), the mouse, E or Space; one begun inside `guard` of START is none
+     until it lifts (the second half of a double tap on START) */
+  const raw = !!(e.down || e.keyHeld);
+  if (raw && !e.tRaw && e.t < (+o.guard || 0)) e.tNeedUp = true;
+  if (!raw) e.tNeedUp = false;
+  e.tRaw = raw;
+  const live = e.t >= lead;
+  const held = raw && !e.tNeedUp && live, was = e.tHeld;
+  e.tHeld = held;
+  if (held && !was) e.tPulls++;
+  /* LET GO IN TIME, answered the moment it happens: a soft sound and a gold burst at the grip */
+  if (was && !held && e.tState === 'warn' && !e.tGoodGiven) {
+    e.tGoodGiven = true; e.tGoodAt = e.t; e.tGoodP ^= 1; e.tGoodF = 3;
+    if (o.good !== false) { const G = o.good || {}; snd(G.sound || 'uiconfirm', G.vol == null ? 0.22 : +G.vol, G.rate == null ? 1.25 : +G.rate); }
+    if (o.haptic !== false) haptic(14);
+    call(o.onGood, { i: e.tYanks, mark: +e.tm.toFixed(3), strength: +e.ts.toFixed(3), t: +e.t.toFixed(2) });
+  }
+  if (live && !e.tPulls) { e.tIdle += wdt; if (+o.idle > 0 && e.tIdle >= +o.idle && !e.tIdled) { e.tIdled = true; call(o.onIdle); } }
+  switch (e.tState) {
+    case 'lead': if (live) e.tState = 'calm'; break;
+    case 'calm':
+      if (e.t >= e.tNext) { e.tState = 'warn'; e.tWarnAt = e.t; e.tWarnF = 0; e.tWarnHeld = held; e.tGoodGiven = false; call(o.onWarn, e.tYanks); }
+      break;
+    case 'warn':
+      e.tWarnF++; if (held) e.tWarnHeld = true;
+      if (e.t - e.tWarnAt >= (+o.warn || 0) && e.tWarnF >= 3) {
+        /* IT PULLS BACK */
+        const res = held ? 'held' : e.tWarnHeld ? 'good' : 'rest';
+        e.tYanks++; e.tState = 'yank'; e.tYankAt = e.t; e.tYankFrom = e.tm; e.tYankTo = Math.max(0, e.tm - (+o.yankBack || 0));
+        const rep = { i: e.tYanks - 1, result: res, mark: +e.tm.toFixed(3), t: +e.t.toFixed(2) };
+        if (res === 'held') {
+          e.tThrough++;
+          const tk = Math.min(e.ts, Math.max(0, +o.yankCost || 0)); e.ts -= tk; e.tTorn += tk; rep.torn = +tk.toFixed(3);
+          if (+o.cost) { rep.paid = evCut(-Math.abs(+o.cost)); kitAward(o.costStat, rep.paid, EV_PRICE); e.tPaid += rep.paid; }
+          snd('beatmiss', 0.45); if (o.haptic !== false) haptic([40, 30, 60]);
+          kitFlashSet({ color: 'rgba(150,20,16,0.36)', secs: 0.3 });
+        } else if (res === 'good') {
+          e.tGood++;
+          if (+o.gain) { const s0 = stats[o.gainStat]; kitAward(o.gainStat, Math.abs(+o.gain), EV_PRICE); rep.gain = +((stats[o.gainStat] - s0) || 0).toFixed(3); e.tGained += rep.gain; }
+        } else e.tRested++;
+        rep.strength = +e.ts.toFixed(3);
+        e.tLast = res; e.tLog.push(rep);
+        call(o.onYank, rep);
+      }
+      break;
+    case 'yank':
+      if (e.t - e.tYankAt >= TUG_YANK) { e.tState = 'calm'; e.tNext = e.t + tugGap(e); }
+      break;
+    default: break;
+  }
+  /* the knot: snapped back by a pull-back; drawn toward him while held, slower as it nears the cap and never past it; sinking
+     back while let go */
+  if (e.tState === 'yank') { const k = Math.min(1, (e.t - e.tYankAt) / TUG_SNAP); e.tm = e.tYankFrom + (e.tYankTo - e.tYankFrom) * (1 - Math.pow(1 - k, 3)); }
+  else if (held) e.tm += (+o.pull || 0) * wdt * Math.max(0.12, 1 - e.tm / Math.max(1e-3, cap));
+  else if (live) e.tm -= (+o.slip || 0) * wdt;
+  e.tm = Math.max(0, Math.min(cap, e.tm));
+  e.tMax = Math.max(e.tMax, e.tm);
+  /* his strength: spent while he holds, torn away by a pull-back held through (above) */
+  if (held) { const d = Math.min(e.ts, (+o.drain || 0) * wdt); e.ts -= d; e.tSpent += d; }
+  else if (live && +o.rest > 0 && e.ts > 0) e.ts = Math.min(e.ts0, e.ts + (+o.rest) * wdt);
+  e.score = Math.max(0, 1 - e.tTorn / e.ts0);
+  const spent = e.ts <= 1e-6, timeUp = +o.secs > 0 && (e.wt || 0) >= +o.secs;
+  if (spent) { e.ts = 0; e.tState = 'done'; }
+  /* drawn: the line from his grip at the foot (over the words and the strength bar) to the point, the knot along it */
+  const el = $('evTug');
+  if (el) {
+    const word = e.tState === 'warn' ? (e.tGoodGiven && !held ? (o.keptWord || T('event.tugKept')) : (o.letGoWord || T('event.tugLetGo')))
+               : e.tState === 'yank' ? (e.tLast === 'good' ? (o.keptWord || T('event.tugKept')) : (o.backWord || T('event.tugBack')))
+               : held ? (o.pullingWord || T('event.tugPulling')) : (o.prompt || T('event.tug'));
+    const we = el.querySelector('.tword'); if (we && we.textContent !== word) we.textContent = word;
+    /* where the hold goes, until the first pull (a declared empty word is none: v14.1) */
+    const where = e.tPulls ? '' : (o.whereWord != null ? o.whereWord : T(HAS_TOUCH ? 'event.tugWhere' : 'event.tugWhereKey'));
+    const wh = el.querySelector('.twhere'); if (wh && wh.textContent !== where) wh.textContent = where;
+    const sw = o.strengthWord != null ? o.strengthWord : T('event.tugStrength');
+    const sl = el.querySelector('.tlab'); if (sl && sl.textContent !== sw) sl.textContent = sw;
+  }
+  if (el) {
+    /* (his grip stands just over the words and the bar: measured once their words are in, again if the screen changes) */
+    const W = innerWidth, H = innerHeight;
+    if (!e.tFoot || e.tFoot.w !== W || e.tFoot.h !== H) {
+      const ft = el.querySelector('.tfoot'), top = ft ? ft.getBoundingClientRect().top : H - 80;
+      e.tFoot = { w: W, h: H, y: Math.max(H * 0.5, Math.min(H - 40, top - 24)) };
+    }
+    const F = o.at ? evAt(e) : { x: W / 2, y: H * 0.36, on: true };   // (no point given: the screen's middle, a little high)
+    const gx = W / 2, gy = e.tFoot.y, dx = F.x - gx, dy = F.y - gy, L = Math.max(1, Math.hypot(dx, dy));
+    e.tF = { x: +F.x.toFixed(1), y: +F.y.toFixed(1), on: !!F.on }; e.tG = { x: gx, y: +gy.toFixed(1) }; e.tL = L;
+    el.style.setProperty('--tx', gx.toFixed(1) + 'px'); el.style.setProperty('--ty', gy.toFixed(1) + 'px');
+    el.style.setProperty('--tl', L.toFixed(1) + 'px'); el.style.setProperty('--ta', Math.atan2(dy, dx).toFixed(4) + 'rad');
+    el.style.setProperty('--kd', ((1 - e.tm) * L).toFixed(1) + 'px'); el.style.setProperty('--ts', (e.ts / e.ts0).toFixed(3));
+    const warnK = e.tState === 'warn' ? Math.min(1, (e.t - e.tWarnAt) / Math.max(0.05, +o.warn || 0)) : 0;
+    el.style.setProperty('--wk', warnK.toFixed(3));
+    el.classList.toggle('off', !F.on);
+    el.classList.toggle('held', held);
+    el.classList.toggle('warn', e.tState === 'warn');
+    el.classList.toggle('yank', e.tState === 'yank');
+    el.classList.toggle('cost', e.tState === 'yank' && e.tLast === 'held');
+    el.classList.toggle('kept', e.tState === 'yank' && e.tLast === 'good');
+    el.classList.toggle('weak', e.ts / e.ts0 < 0.25);
+    el.classList.toggle('done', e.tState === 'done');
+    /* (a let-go's burst a third of a second and three drawn frames at least, the v13.1 law; the two names take turns) */
+    const gl = e.t - e.tGoodAt < 0.4 || e.tGoodF > 0; if (e.tGoodF > 0) e.tGoodF--;
+    el.classList.toggle('good', gl); el.classList.toggle('gp0', gl && !e.tGoodP); el.classList.toggle('gp1', gl && !!e.tGoodP);
+  }
+  call(o.onLevel, e.tm, e.ts, held, e.tState, { t: e.t, wall: e.wt || 0, warnK: e.tState === 'warn' ? Math.min(1, (e.t - e.tWarnAt) / Math.max(0.05, +o.warn || 0)) : 0,
+                                                 yanks: e.tYanks, letGo: e.tGood, heldThrough: e.tThrough, pulls: e.tPulls });
+  if (ev !== e) return;                       // (a callback may have ended it)
+  if (spent || timeUp) {
+    const kept = Math.max(0, 1 - e.tTorn / e.ts0);
+    evResolve({ ok: kept >= (+o.pass || 0) && e.tPulls > 0, score: kept, ended: spent ? 'spent' : 'time' });
   }
 }
 /* ---------------------------------------------------------- v23.0 · HANDS ON
@@ -7241,6 +7421,7 @@ function evFrame(dt, dLookX, dLookY) {
     case 'breath': evBreathFrame(e, o, wdt); break;        // v26.0: the forty-sixth
     case 'gate': evGateFrame(e, o, wdt); break;            // v26.3: the forty-ninth
     case 'seesaw': evSeesawFrame(e, o, wdt, bar); break;   // v29.0: the eighty-second
+    case 'tug': evTugFrame(e, o, wdt); break;              // v30.0: the eighty-third
     case 'stabilise': {
       if (!e.down) { if (e.t > o.grace && e.downAt < 0) evResolve({ ok: false, score: 0 }); break; }
       const steady = 1 - Math.min(1, e.look / o.tol);
@@ -7430,7 +7611,7 @@ function evKey(e, isDown) {
   e.preventDefault();
   /* v23.0: a hands-on kind knows the press is a KEY's (E held twists, slides and holds; a press taps, flicks and
      strikes the surface up) — never the press that closes a briefing */
-  if (ev.kind === 'craft' || ev.kind === 'yield' || ev.kind === 'surface' || ev.kind === 'breath') ev.keyHeld = isDown && !ev.briefing;   // (v26.0: a breath is held by E or Space too)
+  if (ev.kind === 'craft' || ev.kind === 'yield' || ev.kind === 'surface' || ev.kind === 'breath' || ev.kind === 'tug') ev.keyHeld = isDown && !ev.briefing;   // (v26.0: a breath is held by E or Space too; v30.0: and the tug of war)
   /* v24.0 (CP13): WHAT CHANGED? is a tap ON a thing — a key has nowhere to tap, and the screen's centre was a false tap;
      its brief's START still takes the key */
   if (ev.kind === 'change' && !ev.briefing) return true;
@@ -10056,6 +10237,9 @@ function kitDebug() {
                          /* v29.0: the seesaw — its tilt (-1 the left side down, 1 the right), its speed, the side pushed down,
                             its flips, the taps counted, how long it has lain on the ground */
                          sa: ev.sa, sv: ev.sv, sdir: ev.sdir, sflips: ev.sflips, staps: ev.staps, sground: ev.sground,
+                         /* v30.0: the tug of war — how far out the mark is, his strength, its state, what each pull-back found */
+                         tm: ev.tm, ts: ev.ts, tState: ev.tState, tHeld: ev.tHeld, tYanks: ev.tYanks, tGood: ev.tGood, tThrough: ev.tThrough,
+                         tPulls: ev.tPulls, tTorn: ev.tTorn, tMax: ev.tMax, tF: ev.tF, tG: ev.tG, tNeedUp: ev.tNeedUp,
                          /* v23.0: the hands-on kinds — a craft's step and its progress, a yield's fill, a surface's level */
                          si: ev.si, sk: ev.sk, steps: ev.steps ? ev.steps.length : undefined, care: ev.care, keyHeld: !!ev.keyHeld,
                          yk: ev.yk, lv: ev.lv, slips: ev.slips, goalT: ev.goalT, pulls: ev.pullN,

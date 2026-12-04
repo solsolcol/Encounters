@@ -1394,6 +1394,10 @@ body.inplay .cBtn.hide{display:none}
 #event.seesaw.danger .evpanel{border-color:rgba(232,72,58,.9);animation:rise .3s var(--ease),resistShake .12s linear infinite}
 #event.seesaw #evBar{background:linear-gradient(90deg,#B98A3E,#FFE3A6);transition:none}
 #event.seesaw #evNote{font-size:.8rem;color:#EDE6D4;opacity:.9;letter-spacing:.05em;text-transform:none}
+/* v30.0: THE TUG OF WAR runs with no panel (its words stand at his grip, over his strength, at the foot of the screen) and
+   the scene barely dimmed, so the line and the forehead it reaches are never covered; its briefing stands low (`low`) */
+#event.full.tug{background:rgba(4,5,8,.06)}
+#event.full.tug .evpanel{display:none}
 /* v23.0 · twist — a fingertip circling a cap round and round, the cap turning with it (craft: the drinks' caps, the
    music box's key) */
 #evDemo.twist .dto,#evDemo.twist .dtc,#evDemo.twist .dtf{display:block}
@@ -1624,6 +1628,41 @@ body.inplay .cBtn.hide{display:none}
   56%{transform:translate(56px,-24px) scale(.8)}58%{transform:translate(56px,-30px) scale(1)}60%{transform:translate(54px,-22px) scale(.8)}
   62%{transform:translate(54px,-26px) scale(1)}64%{transform:translate(52px,-18px) scale(.8)}68%{opacity:.95;transform:translate(50px,-22px) scale(1)}
   74%,100%{opacity:0;transform:translate(50px,-22px) scale(1)}}
+/* v30.0 · tug — THE TUG OF WAR (the eighty-third seam): a rope of light between a fingertip (right) and a glowing knot
+   (left, out of a dark source); the fingertip presses and holds and the knot is drawn toward it, the rope taut; the rope
+   darkens and trembles (the warning), the fingertip lifts, a gold ring bursts at it (let go in time), and the knot is yanked
+   back; the fingertip presses again and pulls */
+#evDemo.tug .dus,#evDemo.tug .dud,#evDemo.tug .dur,#evDemo.tug .duk,#evDemo.tug .duf,#evDemo.tug .dug{display:block}
+#evDemo .dus{position:absolute;left:11px;top:21px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,8,40,.95) 0 30%,rgba(120,60,170,.55) 58%,transparent 74%);animation:duS 5.2s ease-in-out infinite}
+#evDemo .dud{position:absolute;left:22px;top:31px;width:162px;height:2px;border-radius:1px;background:rgba(138,108,200,.55)}
+#evDemo .dur{position:absolute;left:22px;top:30px;width:162px;height:4px;border-radius:2px;background-color:#FFE3A6;
+  box-shadow:0 0 8px rgba(255,214,140,.8);transform-origin:100% 50%;animation:duR 5.2s linear infinite}
+#evDemo .duk{position:absolute;left:14px;top:24px;width:16px;height:16px;border-radius:50%;background-color:#FFE9BA;
+  box-shadow:0 0 12px rgba(255,214,140,.95);animation:duK 5.2s linear infinite}
+#evDemo .duf{position:absolute;left:175px;top:23px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.92);
+  box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.5);opacity:0;animation:duF 5.2s ease-in-out infinite}
+#evDemo .dug{position:absolute;left:173px;top:21px;width:22px;height:22px;border-radius:50%;box-sizing:border-box;
+  border:2px solid rgba(255,226,150,.95);box-shadow:0 0 12px rgba(255,214,120,.9);opacity:0;animation:duG 5.2s ease-out infinite}
+@keyframes duR{0%,10%{transform:translateY(0) scaleX(1);opacity:.55;background-color:#FFE3A6}12%{opacity:1}
+  36%{transform:translateY(0) scaleX(.728)}40%{transform:translateY(0) scaleX(.716);background-color:#FFE3A6}
+  42%{transform:translateY(-2px) scaleX(.716);background-color:#8A2E6E}44%{transform:translateY(2px) scaleX(.716)}
+  46%{transform:translateY(-2px) scaleX(.716);opacity:1}48%{transform:translateY(2px) scaleX(.716);opacity:.6}
+  50%{transform:translateY(-2px) scaleX(.716)}52%{transform:translateY(2px) scaleX(.716)}54%{transform:translateY(-2px) scaleX(.716)}
+  56%{transform:translateY(0) scaleX(.716);background-color:#8A2E6E}57%{background-color:#FFFFFF}
+  59%{transform:translateY(0) scaleX(.975);background-color:#FFE3A6}62%{transform:translateY(0) scaleX(1);opacity:.55}
+  66%{opacity:.55}68%{transform:translateY(0) scaleX(1);opacity:1}88%{transform:translateY(0) scaleX(.815);opacity:1}
+  92%{transform:translateY(0) scaleX(.815);opacity:.55}100%{transform:translateY(0) scaleX(1);opacity:.55;background-color:#FFE3A6}}
+@keyframes duK{0%,10%{transform:translate(0,0);background-color:#FFE9BA}36%{transform:translate(44px,0)}
+  40%{transform:translate(46px,0);background-color:#FFE9BA}42%{transform:translate(46px,-2px);background-color:#C0407E}
+  44%{transform:translate(46px,2px)}46%{transform:translate(46px,-2px)}48%{transform:translate(46px,2px)}50%{transform:translate(46px,-2px)}
+  52%{transform:translate(46px,2px)}54%{transform:translate(46px,-2px)}56%{transform:translate(46px,0);background-color:#C0407E}
+  59%{transform:translate(4px,0);background-color:#FFFFFF}62%,68%{transform:translate(0,0);background-color:#FFE9BA}
+  88%,92%{transform:translate(30px,0)}100%{transform:translate(0,0);background-color:#FFE9BA}}
+@keyframes duF{0%{opacity:0;transform:scale(1)}6%{opacity:.95;transform:scale(1)}10%,46%{opacity:.95;transform:scale(.8)}
+  48%,64%{opacity:.5;transform:scale(1)}68%,88%{opacity:.95;transform:scale(.8)}92%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes duG{0%,47%{opacity:0;transform:scale(.6)}49%{opacity:1;transform:scale(.8)}60%,100%{opacity:0;transform:scale(2.4)}}
+@keyframes duS{0%,38%{transform:scale(1);opacity:.85}48%{transform:scale(1.25);opacity:1}57%{transform:scale(1.4);opacity:1}66%,100%{transform:scale(1);opacity:.85}}
 /* v29.0 · bowl — KEEP THE WATER STILL (episode 5 chapter 1's breaking: the steady kind, named by `demo: 'bowl'`): a brass
    bowl of water seen from above, the candle's light on it drifting out of the ring at its middle as the water shivers,
    the ring going red, and a fingertip coming down on the light and drawing it back in; ripples running out from it */
@@ -1886,6 +1925,60 @@ body.inplay .cBtn.hide{display:none}
 @keyframes ssShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 #evSeesaw .sstime{position:absolute;left:-60px;top:52px;width:120px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
 #evSeesaw .sstfill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--su,0) * 100%);background:linear-gradient(90deg,#B98A3E,#FFE3A6)}
+/* v30.0 · THE TUG OF WAR (the eighty-third seam): a line of light from his grip at the foot of the screen to the point the
+   chapter gives (--tx/--ty the grip, --tl its length, --ta its angle), bright from the grip to the knot (his pull), dark
+   violet from the knot to the point (the thing, not yet out); the knot at --kd from the grip; a dark glow at the point. Held,
+   the grip lit and the rope bright; the warning: the rope and knot dark red-violet and trembling; the pull-back: a white
+   flash (red if held through); a let-go in time: a gold ring bursting at the grip. Under it his word, where the hold goes
+   (until the first pull), and his STRENGTH, red when a quarter is left */
+#evTug{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:1;--tx:50vw;--ty:80vh;--tl:200px;--ta:-1.57rad;--kd:200px;--ts:1;--wk:0}
+#evTug .tline{position:fixed;left:var(--tx);top:var(--ty);width:var(--tl);height:0;transform:rotate(var(--ta));transform-origin:0 0;transition:opacity .2s}
+#evTug .tin{position:absolute;left:0;top:0;width:100%;height:0}
+#evTug .tthread{position:absolute;left:var(--kd);right:0;top:-1.5px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(150,110,215,.9),rgba(60,24,80,.85));box-shadow:0 0 8px rgba(120,80,190,.55)}
+#evTug .trope{position:absolute;left:0;top:-2.5px;width:var(--kd);height:5px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(255,244,214,.98),#FFE3A6 55%,#FFC870);box-shadow:0 0 10px rgba(255,220,150,.9),0 0 24px rgba(255,200,110,.45);
+  opacity:.5;transition:opacity .12s}
+#evTug.held .trope{opacity:1}
+#evTug .tknot{position:absolute;left:var(--kd);top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;
+  background:radial-gradient(circle,#FFFFFF 0 24%,#FFE3A6 44%,rgba(255,200,110,0) 72%);box-shadow:0 0 18px rgba(255,214,140,.9)}
+#evTug .tsrc{position:absolute;left:100%;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,6,34,.9) 0 26%,rgba(100,46,150,.5) 54%,transparent 72%);animation:tSrc 1.8s ease-in-out infinite}
+@keyframes tSrc{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+#evTug .tgrip{position:fixed;left:var(--tx);top:var(--ty);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;box-sizing:border-box;
+  border:2px solid rgba(255,236,190,.55);background:rgba(255,236,190,.1);transition:background .12s,box-shadow .12s}
+#evTug.held .tgrip{border-color:#FFF4D6;background:radial-gradient(circle,#FFFDF4 0 38%,#FFE3A6 62%,rgba(255,214,140,.9) 100%);box-shadow:0 0 22px rgba(255,214,140,.95)}
+#evTug .tgrip::after{content:'';position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;box-sizing:border-box;
+  border:3px solid rgba(255,226,150,.95);box-shadow:0 0 18px rgba(255,214,120,.9),inset 0 0 12px rgba(255,236,190,.7);opacity:0}
+#evTug.good.gp0 .tgrip::after{animation:tGood0 .45s ease-out 1 both}
+#evTug.good.gp1 .tgrip::after{animation:tGood1 .45s ease-out 1 both}
+@keyframes tGood0{0%{transform:scale(.6);opacity:1}100%{transform:scale(3);opacity:0}}
+@keyframes tGood1{0%{transform:scale(.6);opacity:1}100%{transform:scale(3);opacity:0}}
+#evTug.warn .trope{background:linear-gradient(90deg,#6A2248,#40102E 55%,#24081C);box-shadow:0 0 12px rgba(190,40,80,.7)}
+#evTug.warn .tknot{background:radial-gradient(circle,#1A0410 0 26%,#7A1838 50%,rgba(120,20,60,0) 74%);box-shadow:0 0 22px rgba(210,40,80,.9)}
+#evTug.warn.held .tgrip{border-color:#E0607E;background:radial-gradient(circle,#F4C2CE 0 34%,#B8466A 66%,rgba(150,30,70,.9) 100%);box-shadow:0 0 22px rgba(210,50,90,.9)}
+#evTug.warn .tthread{background:linear-gradient(90deg,#5A1E5E,#1E0624)}
+#evTug.warn .tin{animation:tShake .1s linear infinite}
+#evTug.warn .tsrc{animation:tSrc .4s ease-in-out infinite}
+@keyframes tShake{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+#evTug.yank .trope{background:#FFFFFF;box-shadow:0 0 28px rgba(255,255,255,.95);opacity:1}
+#evTug.yank.cost .trope{background:#FF6B5C;box-shadow:0 0 28px rgba(255,80,60,.95)}
+#evTug.yank.kept .tgrip,#evTug.good .tgrip{border-color:#FFE3A6;background:rgba(255,226,150,.28);box-shadow:0 0 24px rgba(255,214,120,.95)}
+#evTug.off .tline,#evTug.off .tgrip{opacity:0}
+#evTug .tfoot{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(80vw,300px);
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 12px 8px;border-radius:10px;box-sizing:border-box;
+  background:rgba(7,8,11,.5);font-family:var(--ui);text-align:center}
+#evTug .tword{font-size:1.02rem;letter-spacing:.16em;font-weight:700;color:#FFE3A6;text-shadow:0 0 12px rgba(255,210,140,.55);min-height:1.2em}
+#evTug.warn .tword{color:#FF8FB0;text-shadow:0 0 14px rgba(230,70,130,.75)}
+#evTug.yank.cost .tword{color:#FF6B5C;text-shadow:0 0 14px rgba(255,80,60,.7)}
+#evTug .twhere{font-size:.8rem;line-height:1.25;color:#EDE6D4;opacity:.9;letter-spacing:.04em}
+#evTug .twhere:empty{display:none}   /* (gone after the first pull: the box closes up under his grip, which stays where it was measured) */
+#evTug .tstr{display:flex;align-items:center;gap:8px;width:100%}
+#evTug .tlab{font-size:.7rem;letter-spacing:.14em;color:#EDE6D4;opacity:.85}
+#evTug .ttrack{position:relative;flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);overflow:hidden}
+#evTug .tfill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ts) * 100%);background:linear-gradient(90deg,#E9C46A,#FFE3A6)}
+#evTug.weak .tfill{background:linear-gradient(90deg,#C4302B,#E08A3C)}
+#evTug.yank.cost .ttrack{border-color:rgba(255,90,70,.9);box-shadow:0 0 12px rgba(255,80,60,.7)}
 #event.resist .evpanel{width:min(84vw,320px);gap:6px;padding:9px 16px;background:rgba(7,8,11,.5);
   transition:border-color .25s,box-shadow .25s}
 #event.resist #evPrompt{font-size:1.02rem;letter-spacing:.16em;min-height:1.2em;transition:color .2s}
@@ -4584,7 +4677,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <span class="stencil" id="evLabel"></span>
     <!-- v10.3: the briefing's looping illustration - a tile dragged from the
          left column onto its slot on the right (shown for demo: 'drag') -->
-    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span></div>
+    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span><i class="dus"></i><i class="dud"></i><i class="dur"></i><b class="duk"></b><span class="duf"></span><i class="dug"></i></div>
     <!-- v9.7: THREE rings in flight, not one. A single ring had to both
          approach the next beat and show that you were late for the last one,
          and it could do neither: it froze on the target for the whole late
@@ -4608,6 +4701,9 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   <!-- v29.0: THE SEESAW — the two halves of the screen (the high one lit: tap there), the level line, the plank and its two
        ends, the pivot under it -->
   <div id="evSeesaw" class="hide" aria-hidden="true"><i class="ssgl"></i><i class="ssgr"></i><i class="sslevel"></i><span class="ssplank"><i class="ssl"><b class="sscue"></b></i><i class="ssr"><b class="sscue"></b></i></span><i class="sspivot"></i><i class="sstime"><i class="sstfill"></i></i></div>
+  <!-- v30.0: THE TUG OF WAR — the line from his grip to the point (the rope he pulls, the thread not yet out, the knot, the
+       dark glow at the point), his grip, and under them his word, where the hold goes and his strength -->
+  <div id="evTug" class="hide" aria-hidden="true"><span class="tline"><span class="tin"><i class="tthread"></i><i class="trope"></i><b class="tknot"></b><i class="tsrc"></i></span></span><i class="tgrip"></i><span class="tfoot"><b class="tword"></b><span class="twhere"></span><span class="tstr"><span class="tlab"></span><i class="ttrack"><i class="tfill"></i></i></span></span></div>
   <!-- v23.0: the hands-on kinds' hints, drawn AT the thing they are about: a craft step's fingertip and its progress
        ring at the prop, a yield's ring filling round the figure, the surface's gauge -->
   <div id="evCraft" class="hide" aria-hidden="true"><i class="cprog"></i><i class="cpath"></i><i class="cline"></i><span class="cfinger"></span></div>
