@@ -447,6 +447,16 @@ the list that fits it, with its version.
   zinger ("I told him to keep it. It kept him."), a neat closing line stuck on every scene. Wisdom (v26.0) is said
   plainly, the way a teacher talks, never as an epigram. Each line is read aloud as that person before it goes to him;
   one that sounds written is rewritten. (v30.0, R3)
+- NO HELPERS: I DO IT ALL ("Your helpers approach have been complete crap so far and they do a worse job than the crap you
+  are already doing. Who told you that helpers were the way to do it?", 30 Nov 2026, and his pick of "No helpers, I do
+  it all", R31 and R32 of docs/V29.0-E5C1-PLAN.md; then, when episode 5 chapter 2 was set up with five helpers again
+  because that word lived only in the last chapter's plan: "I thought i told you to stop fucking using helpers", 4 Dec
+  2026, R14 of docs/V30.0-E5C2-PLAN.md). Every piece of the work is done by me, in this session: building, models,
+  sound, research, checks and reviews. No subagent, helper, background agent, reviewer or reader is started for any of
+  it, at any effort. Where an older rule here names a helper, an independent reviewer or a reader (the effort fitted to
+  the work, v28.0; the end check's independent reviewer, v24.35; a blind reader's leads, R28/R30; the independent
+  reader of a fact, v21.22), that checking is done by me and by the measures, never by a helper. A long job runs in the
+  background as a command (a build, a probe, a deploy), never as an agent. (v29.0, R32; v30.0, R14)
 
 ### How the work is done and checked
 
