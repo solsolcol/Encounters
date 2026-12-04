@@ -22,5 +22,331 @@
    "id": "xYmBpJREC3WfqEFpbPvO",
    "why": "as e5c1 (masters/v29.0/voices/prompts2.py)"
   }
+ },
+ "u52bcafe": {
+  "kind": "bed",
+  "take": "u52bcafe_b",
+  "where": "CAFE bed: inside the cafe after closing (the opening, play, the call, the confession, endings A to C inside)",
+  "why": "b: 60 % where a phone plays, loudest 50 ms -34.2 dBFS, swing 0.9 dB (others, phone/loudest: a 0.49/-26.9)"
+ },
+ "u52bin": {
+  "kind": "fx",
+  "take": "u52bin_b",
+  "where": "ending C: the lid of a large rubbish bin in the back lane, lifted and dropped",
+  "hit": 1.64,
+  "why": "b: 69 % where a phone plays, loudest 50 ms -8.4 dBFS (others, phone/loudest: a 0.58/-8.3)"
+ },
+ "u52blane": {
+  "kind": "bed",
+  "take": "u52blane_a",
+  "where": "BACK LANE bed: ending C, the bin in the back lane under one lamp",
+  "why": "a: 83 % where a phone plays, loudest 50 ms -38.8 dBFS, swing 1.8 dB (others, phone/loudest: b 0.68/-35.0)"
+ },
+ "u52breath": {
+  "kind": "copy",
+  "from": "u51breath",
+  "where": "the tug of war: his breath shortening as his strength runs down (a loop, its rate raised as it runs down)",
+  "why": "e5c1's breath loop: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52bstop": {
+  "kind": "bed",
+  "take": "u52bstop_b",
+  "where": "BUS STOP bed: ending D, an empty bus stop on a wide road late at night",
+  "why": "b: 59 % where a phone plays, loudest 50 ms -39.0 dBFS, swing 4.3 dB (others, phone/loudest: a 0.63/-35.3)"
+ },
+ "u52bthai": {
+  "kind": "bed",
+  "take": "u52bthai_b",
+  "where": "THAILAND bed: Pho's small teak room at night, heard through and around the call",
+  "why": "b: 98 % where a phone plays, loudest 50 ms -24.4 dBFS, swing 18.4 dB (others, phone/loudest: a 0.86/-30.3)"
+ },
+ "u52bus": {
+  "kind": "fx",
+  "take": "u52bus_a",
+  "where": "the street through the glass / ending A's first bus at first light: a far bus passing",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 3.3,
+  "why": "a: 78 % where a phone plays, loudest 50 ms -17.1 dBFS (others, phone/loudest: b 0.72/-18.0); its 0.25 s silent head cut"
+ },
+ "u52case": {
+  "kind": "notmade",
+  "why": "NOT MADE: the amulet case set on the table: u52glass (a set-down on the same table) stands in"
+ },
+ "u52chairs": {
+  "kind": "notmade",
+  "why": "NOT MADE: chairs going up on the tables: the opening can use the bed alone, or ask for it"
+ },
+ "u52clock": {
+  "kind": "copy",
+  "from": "u5clock",
+  "where": "the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)",
+  "why": "chapter 5's wall clock, a tick a second: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52creak": {
+  "kind": "fx",
+  "take": "u52creak_b",
+  "where": "the tug of war: the taut line's creak as he pulls (rising)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 3.32,
+  "why": "b: 96 % where a phone plays, loudest 50 ms -23.6 dBFS (others, phone/loudest: a 0.97/-28.7); its 0.15 s silent head cut"
+ },
+ "u52cup": {
+  "kind": "fx",
+  "take": "u52cup_a",
+  "where": "the opening: the cup rattling on its saucer as his arm trembles",
+  "hit": 1.29,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -14.6 dBFS (others, phone/loudest: b 1.00/-14.9)"
+ },
+ "u52door": {
+  "kind": "fx",
+  "take": "u52door_a",
+  "where": "the opening and ending D: the cafe's glass door pushed open (a small bell)",
+  "hit": 0.0,
+  "why": "a: 96 % where a phone plays, loudest 50 ms -14.7 dBFS (others, phone/loudest: b 0.97/-25.0)"
+ },
+ "u52drone": {
+  "kind": "loop",
+  "take": "u52drone_b",
+  "where": "the turn and play: the low drone that takes the fridge's place (Spirit Vision's presence)",
+  "harm": true,
+  "why": "b: 0 % where a phone plays, loudest 50 ms -3.4 dBFS (others, phone/loudest: a 0.01/-12.8); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u52espresso": {
+  "kind": "fx",
+  "take": "u52espresso_a",
+  "where": "the cafe: the espresso machine ticking and hissing softly as it cools after closing",
+  "hit": 0.92,
+  "why": "a: 83 % where a phone plays, loudest 50 ms -38.1 dBFS (others, phone/loudest: b 0.75/-47.3); it ended on its own sound: its last 0.8 s faded",
+  "tail": 0.8
+ },
+ "u52fridge": {
+  "kind": "loop",
+  "take": "u52fridge_b",
+  "where": "the cafe: a drinks fridge's hum (the opening; drops out under the drone at the turn)",
+  "why": "b: 75 % where a phone plays, loudest 50 ms -39.0 dBFS (others, phone/loudest: a 0.51/-35.0)"
+ },
+ "u52gecko": {
+  "kind": "copy",
+  "from": "u4os5",
+  "where": "Thailand: a gecko (with u52bthai); the cafe now and then",
+  "why": "chapter 4's gecko chirp at night: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52glass": {
+  "kind": "fx",
+  "take": "u52glass_b",
+  "where": "sit with him: the glass set down on the table",
+  "hit": 0.0,
+  "why": "b: 96 % where a phone plays, loudest 50 ms -19.5 dBFS (others, phone/loudest: a 0.96/-22.8)"
+ },
+ "u52hawker": {
+  "kind": "fx",
+  "take": "u52hawker_b",
+  "where": "across the road: a hawker centre's clatter (ending A as it switches on at first light; far, through glass)",
+  "af": "atrim=start=0.27,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 3.72,
+  "why": "b: 98 % where a phone plays, loudest 50 ms -13.2 dBFS (others, phone/loudest: a 0.89/-31.0 REFUSED (\"Watch the road not to school today.\")); its 0.30 s silent head cut"
+ },
+ "u52heart": {
+  "kind": "copy",
+  "from": "u4heart",
+  "where": "the tug of war: his heart (kit.pulse)",
+  "why": "chapter 4's single heartbeat, lub-dub: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52koel": {
+  "kind": "copy",
+  "from": "k5koel",
+  "where": "ending A: first light, a koel",
+  "why": "episode 3 chapter 5's koel calling: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52m1open": {
+  "kind": "music",
+  "take": "u52m1open_c",
+  "where": "M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn",
+  "why": "c: 88 % where a phone plays, median -17.9 dBFS, holes in its body [8, 15, 16, 67, 68, 69] (a 21 %, holes [33, 34, 35, 36, 37, 38, 39, 40, 41, 67, 68, 69], b 75 %, holes [69])"
+ },
+ "u52m2turn": {
+  "kind": "music",
+  "take": "u52m2turn_b",
+  "where": "M2 The Turn: the friend stops mid-word, the cup rattles, his eyes roll up (the opening film's last 25 s, into play)",
+  "why": "b: 92 % where a phone plays, median -33.0 dBFS, holes in its body none (a 56 %, holes none, c 13 %, holes none)"
+ },
+ "u52m3tug": {
+  "kind": "mbed",
+  "take": "u52m3tug_b",
+  "secs": 36,
+  "start": 2,
+  "where": "M3 The Tug of War: under the minigame, a loop (the 10:14 to 10:57 clock)",
+  "why": "b: 75 % where a phone plays, median -21.3 dBFS, holes in its body none (a 25 %, holes none, c 23 %, holes none); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade)"
+ },
+ "u52m4call": {
+  "kind": "music",
+  "take": "u52m4call_c",
+  "where": "M4 The Call: spent on the floor, the video call to Thailand, Pho watching (about 2 min, under the call before the murmur)",
+  "why": "c: 85 % where a phone plays, median -32.1 dBFS, holes in its body none (a 36 %, holes none, b 15 %, holes none)"
+ },
+ "u52m5lift": {
+  "kind": "music",
+  "take": "u52m5lift_b",
+  "where": "M5 The Lift: Pho's murmur reaches the cafe as gold and the dark lifts off the friend's forehead",
+  "why": "b: 78 % where a phone plays, median -20.2 dBFS, holes in its body [2] (a 14 %, holes [31, 32, 33], c 54 %, holes none)"
+ },
+ "u52m6conf": {
+  "kind": "mbed",
+  "take": "u52m6conf_b",
+  "secs": 40,
+  "start": 3,
+  "where": "M6 The Confession: sitting with him, the water, his confession and the amulet set down (a loop)",
+  "why": "b: 99 % where a phone plays, median -23.6 dBFS, holes in its body none (a 80 %, holes none, c 70 %, holes none); a loop of 40 s cut from its body (musicloop: the flattest window, a 2 s crossfade)"
+ },
+ "u52m7endA": {
+  "kind": "music",
+  "take": "u52m7endA_a",
+  "where": "M7 Ending A: kept safe on the top shelf, Pho's voice note, the window at first light (warm)",
+  "why": "a: 83 % where a phone plays, median -19.9 dBFS, holes in its body none (b 80 %, holes none)"
+ },
+ "u52m7endB": {
+  "kind": "music",
+  "take": "u52m7endB_a",
+  "where": "M7 Ending B: the call to the maker, Pho stepping in first, a lesson in waiting (thoughtful)",
+  "why": "a: 89 % where a phone plays, median -18.8 dBFS, holes in its body [4, 5, 9, 10, 15, 16, 20, 21] (b 36 %, holes none)"
+ },
+ "u52m7endC": {
+  "kind": "music",
+  "take": "u52m7endC_b",
+  "where": "M7 Ending C: thrown in the bin in the back lane, the pressure, brought back in, a long night (heavy)",
+  "why": "b: 60 % where a phone plays, median -17.3 dBFS, holes in its body none (a 47 %, holes none)"
+ },
+ "u52m7endD": {
+  "kind": "music",
+  "take": "u52m7endD_b",
+  "where": "M7 Ending D: kept for the shop, the bus stop, the phone call, running back (dark, urgent, then sorrowful)",
+  "why": "b: 89 % where a phone plays, median -23.3 dBFS, holes in its body none (a 46 %, holes none)"
+ },
+ "u52m8card": {
+  "kind": "music",
+  "take": "u52m8card_b",
+  "where": "M8 The Lesson: under the lesson card",
+  "why": "b: 97 % where a phone plays, median -19.8 dBFS, holes in its body [29] (a 90 %, holes none, c 91 %, holes none)"
+ },
+ "u52moto": {
+  "kind": "copy",
+  "from": "u51moto",
+  "where": "the street: a motorbike passing far off",
+  "why": "e5c1's motorbike passing: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52msg": {
+  "kind": "notmade",
+  "why": "NOT MADE: a message sent: the phone UI cue the engine already has, or none"
+ },
+ "u52mynah": {
+  "kind": "copy",
+  "from": "u5mynah",
+  "where": "ending A: first light, mynas",
+  "why": "chapter 5's mynah birds: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52napkin": {
+  "kind": "notmade",
+  "why": "NOT MADE: the napkin folded over it: too soft to carry on a phone speaker"
+ },
+ "u52oof": {
+  "kind": "fx",
+  "take": "u52oof_a",
+  "where": "the tug of war: the breath knocked out of him on a surge held through",
+  "af": "atrim=start=0.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.57,
+  "why": "a: 96 % where a phone plays, loudest 50 ms -28.2 dBFS (others, phone/loudest: b 0.89/-28.8); its 0.20 s silent head cut; it ended on its own sound: its last 0.3 s faded",
+  "tail": 0.3
+ },
+ "u52pant": {
+  "kind": "fx",
+  "take": "u52pant_b",
+  "where": "the call's start: spent against the counter, breathing hard (as after a run)",
+  "hit": 4.62,
+  "why": "b: 96 % where a phone plays, loudest 50 ms -22.9 dBFS (others, phone/loudest: a 0.86/-26.1)"
+ },
+ "u52pee": {
+  "kind": "loop",
+  "take": "u52pee_d",
+  "level": -20,
+  "where": "THE PEE'S MURMUR: low, guttural, wordless, close and wrong (Spirit Vision over him in play; the drone's voice; ending C's and D's return)",
+  "why": "d: no word (a REFUSED: the transcriber writes \"so\"; b and c wordless too), 78 % where a phone plays (b 56, c 59), 59 % in the voice band (b 13, c 22): the one whose murmur sits where a phone and an ear hear a voice; the steadiest (swing 11 dB). A short loop (0.5 s crossfade by hand). Its level set lower than an effect (-20 at its loudest 50 ms): it lives under the drone"
+ },
+ "u52phonering": {
+  "kind": "copy",
+  "from": "u51ring",
+  "where": "endings B and D: his phone ringing",
+  "why": "e5c1's phone ringing: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52run": {
+  "kind": "fx",
+  "take": "u52run_b",
+  "where": "ending D: running back along the empty street",
+  "hit": 0.99,
+  "why": "b: 96 % where a phone plays, loudest 50 ms -17.1 dBFS (others, phone/loudest: a 0.84/-27.3); it ended on its own sound: its last 0.8 s faded",
+  "tail": 0.8
+ },
+ "u52sign": {
+  "kind": "notmade",
+  "why": "NOT MADE: the sign flipped to CLOSED: a soft card tap, lost under the bed; the film can cut on it silent"
+ },
+ "u52tap": {
+  "kind": "copy",
+  "from": "u51tap",
+  "where": "sit with him: water from the tap into a glass",
+  "why": "e5c1's tap running: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52thep": {
+  "kind": "fx",
+  "take": "u52thep2_b",
+  "level": -16,
+  "af": "atrim=start=1.6,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,highpass=f=300:poles=2,highpass=f=300:poles=2,lowpass=f=3400:poles=2,lowpass=f=3400:poles=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=2,afade=t=out:st=8.8:d=0.6",
+  "where": "PHO'S THEP: his murmur through the phone's speaker (the call, after \"Let me see him.\"), the gold reaching the cafe",
+  "why": "u52thep2 b, his OWN voice (xYmBpJREC3WfqEFpbPvO, eleven_v4, a hum), its first 1.6 s cut (where the tag was hummed) and put through the phone's band, the voice chain's own (300 to 3400 Hz, masters/v29.0/voices/chain.py BAND): so the transcriber writes NOTHING (heard.py, the house's settings). WHAT WAS REFUSED, all in his voice: u52thep a/b/c, slow syllables, written as words ('Tare om nasa o tira'); u52thep2 a/b/c whole, written 'hmm'/'Mmm' (as v29.0 refused 'Mm.'); a and c through the band still 'Hmm'/'Mmm... hmm'; u52thep3 a/b, a generated wordless murmur (u52thepsrc b) put through the voice changer into his voice, came back a held 50 Hz hum and a held 175 Hz drone ('Heeee...'), no voice in either. UNSURE: it is a HUM, his ear decides whether it reads as a language (previews/u52thep.mp3, every take)"
+ },
+ "u52tslide": {
+  "kind": "notmade",
+  "why": "NOT MADE: the table slid away: under the drone, unheard on a phone"
+ },
+ "u52vcall": {
+  "kind": "copy",
+  "from": "u51ring",
+  "where": "the call: a call ringing out",
+  "why": "e5c1's phone ringing: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52vend": {
+  "kind": "notmade",
+  "why": "NOT MADE: the call ending: the film cuts the call on its picture"
+ },
+ "u52visoff": {
+  "kind": "copy",
+  "from": "u4visoff",
+  "where": "Spirit Vision closed",
+  "why": "chapter 4's own: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52vison": {
+  "kind": "copy",
+  "from": "u4vison",
+  "where": "Spirit Vision opened (play, the call forced open, the amulet)",
+  "why": "chapter 4's own: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52vjoin": {
+  "kind": "copy",
+  "from": "u51connect",
+  "where": "the call: the call connecting",
+  "why": "e5c1's call connecting: a COPY under this chapter's name, byte for byte (v7.1)"
+ },
+ "u52yank": {
+  "kind": "fx",
+  "take": "u52yank_a",
+  "where": "the tug of war: the surge, the line yanked back hard",
+  "af": "atrim=start=0.52,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.14,
+  "why": "a: 69 % where a phone plays, loudest 50 ms -15.7 dBFS (others, phone/loudest: b 0.15/-10.3); its 0.55 s silent head cut"
+ },
+ "u52zmurmur": {
+  "kind": "copy",
+  "from": "u5murmur3",
+  "where": "the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)",
+  "why": "DECLARED REUSE (the plan's 11): episode 4 chapter 5's u5murmur3, his own wordless trance murmur, byte for byte under this chapter's name (v7.1)"
  }
 }

@@ -71,7 +71,23 @@ COPY = {
  'u52gecko': ('u4os5', 'Thailand: a gecko (with u52bthai); the cafe now and then', "chapter 4's gecko chirp at night"),
  'u52koel': ('k5koel', 'ending A: first light, a koel', "episode 3 chapter 5's koel calling"),
  'u52mynah': ('u5mynah', 'ending A: first light, mynas', "chapter 5's mynah birds"),
+ # (not generated: what e5c1 already made IS the thing; credits kept for what is new)
+ 'u52moto': ('u51moto', 'the street: a motorbike passing far off', "e5c1's motorbike passing"),
+ 'u52tap': ('u51tap', 'sit with him: water from the tap into a glass', "e5c1's tap running"),
+ 'u52vjoin': ('u51connect', 'the call: the call connecting', "e5c1's call connecting"),
+ 'u52vcall': ('u51ring', 'the call: a call ringing out', "e5c1's phone ringing"),
+ 'u52phonering': ('u51ring', 'endings B and D: his phone ringing', "e5c1's phone ringing"),
 }
+NOTMADE = {   # in sfx.json, never generated (credits kept): each a small sound a film can do without, or take from the bed
+ 'u52sign': 'the sign flipped to CLOSED: a soft card tap, lost under the bed; the film can cut on it silent',
+ 'u52chairs': 'chairs going up on the tables: the opening can use the bed alone, or ask for it',
+ 'u52tslide': 'the table slid away: under the drone, unheard on a phone',
+ 'u52case': 'the amulet case set on the table: u52glass (a set-down on the same table) stands in',
+ 'u52napkin': 'the napkin folded over it: too soft to carry on a phone speaker',
+ 'u52msg': 'a message sent: the phone UI cue the engine already has, or none',
+ 'u52vend': 'the call ending: the film cuts the call on its picture',
+}
+for n, w in NOTMADE.items(): P[n] = {'kind': 'notmade', 'why': 'NOT MADE: ' + w}
 for n, (f, w, y) in COPY.items(): P[n] = {'kind': 'copy', 'from': f, 'where': w, 'why': y + ": a COPY under this chapter's name, byte for byte (v7.1)"}
 for n, t in json.load(open(os.path.join(R, 'tails.json'))).items() if os.path.exists(os.path.join(R, 'tails.json')) else []:
     if n in P: P[n]['tail'] = t; P[n]['why'] += f'; it ended on its own sound: its last {t} s faded'

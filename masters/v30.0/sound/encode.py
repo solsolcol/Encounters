@@ -140,6 +140,7 @@ def mbed(n, src, secs, start, af):
     mus(n, p, 'anull')
 for n, o in PICKS.items():
     if only and n not in only: continue
+    if n.startswith('_') or o.get('kind') == 'notmade': continue   # (v30.0: the voices' record and the sounds not made)
     if o.get('retired') and not only: continue                    # (a retired sound is not made again unless named)
     k = o['kind']; src = (os.path.join(R, 'raw', o['take'] + '.mp3') if os.path.exists(os.path.join(R, 'raw', o['take'] + '.mp3')) else os.path.join(os.environ.get('RAW', ''), o['take'] + '.mp3')) if o.get('take') else None
     af = o.get('af'); fc = HARM if o.get('harm') else None

@@ -1,0 +1,101 @@
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52bcafe_l.wav: RMS -30.00 dBFS  peak -17.23 dBFS
+  loop 22.00 s by hand (2.0 s crossfade): the joint steps -61.7 dBFS (a sample to the next typically -54.6); 250 ms before it -30.1, after it -30.2 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52bcafe_p.wav: loop 22.00 s, file 22.12 s; the engine wraps from L[-1] to L[0]: step -61.7 dBFS
+u52bcafe       mp3 peak  -17.7  ogg peak  -17.3
+u52bin_l.wav: loudest 50 ms -9.5 -> -14.0 dBFS, peak -1.0 -> -5.6 dBFS, the limiter took 0.0 dB at most
+u52bin         mp3 peak   -6.1  ogg peak   -5.0
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52blane_l.wav: RMS -30.00 dBFS  peak -12.17 dBFS
+  loop 18.00 s by hand (2.0 s crossfade): the joint steps -43.2 dBFS (a sample to the next typically -46.3); 250 ms before it -30.6, after it -30.9 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52blane_p.wav: loop 18.00 s, file 18.12 s; the engine wraps from L[-1] to L[0]: step -43.2 dBFS
+u52blane       mp3 peak  -15.1  ogg peak  -14.7
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52bstop_l.wav: RMS -30.00 dBFS  peak -15.58 dBFS
+u52breath      copy of u51breath
+  loop 18.00 s by hand (2.0 s crossfade): the joint steps -43.1 dBFS (a sample to the next typically -52.4); 250 ms before it -28.9, after it -30.0 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52bstop_p.wav: loop 18.00 s, file 18.12 s; the engine wraps from L[-1] to L[0]: step -43.1 dBFS
+u52bstop       mp3 peak  -15.9  ogg peak  -15.2
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52bthai_l.wav: RMS -30.09 dBFS  peak -12.00 dBFS
+  loop 22.00 s by hand (2.0 s crossfade): the joint steps -48.9 dBFS (a sample to the next typically -41.9); 250 ms before it -30.9, after it -30.9 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52bthai_p.wav: loop 22.00 s, file 22.12 s; the engine wraps from L[-1] to L[0]: step -48.9 dBFS
+u52bthai       mp3 peak  -11.9  ogg peak  -10.7
+u52bus_l.wav: loudest 50 ms -19.3 -> -14.0 dBFS, peak -7.2 -> -2.0 dBFS, the limiter took 0.0 dB at most
+u52bus         mp3 peak   -2.3  ogg peak   -1.8
+u52creak_l.wav: loudest 50 ms -26.5 -> -14.4 dBFS, peak -8.4 -> -2.0 dBFS, the limiter took 6.1 dB at most
+u52clock       copy of u5clock
+u52creak       mp3 peak   -1.7  ogg peak   -1.3
+u52cup_l.wav: loudest 50 ms -15.1 -> -14.0 dBFS, peak -1.0 -> -2.0 dBFS, the limiter took 2.1 dB at most
+u52cup         mp3 peak   -2.2  ogg peak   -1.8
+u52door_l.wav: loudest 50 ms -17.2 -> -14.0 dBFS, peak -2.7 -> -2.0 dBFS, the limiter took 2.5 dB at most
+u52door        mp3 peak   -2.3  ogg peak   -1.8
+u52drone_l.wav: loudest 50 ms -5.5 -> -14.0 dBFS, peak -1.1 -> -9.6 dBFS, the limiter took 0.0 dB at most
+  loop 11.50 s by hand (0.5 s crossfade): the joint steps -73.4 dBFS (a sample to the next typically -74.7); 250 ms before it -30.1, after it -26.7 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52drone_p.wav: loop 11.50 s, file 11.62 s; the engine wraps from L[-1] to L[0]: step -73.4 dBFS
+u52drone       mp3 peak   -9.9  ogg peak   -6.3
+u52espresso_l.wav: loudest 50 ms -40.4 -> -14.0 dBFS, peak -25.8 -> -2.0 dBFS, the limiter took 2.6 dB at most
+u52espresso    mp3 peak   -2.4  ogg peak   -2.1
+u52fridge_l.wav: loudest 50 ms -41.3 -> -14.0 dBFS, peak -30.0 -> -2.7 dBFS, the limiter took 0.0 dB at most
+  loop 9.50 s by hand (0.5 s crossfade): the joint steps -35.7 dBFS (a sample to the next typically -37.0); 250 ms before it -15.8, after it -16.4 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52fridge_p.wav: loop 9.50 s, file 9.62 s; the engine wraps from L[-1] to L[0]: step -35.7 dBFS
+u52fridge      mp3 peak   -3.3  ogg peak   -2.7
+u52glass_l.wav: loudest 50 ms -22.5 -> -14.2 dBFS, peak -10.1 -> -2.0 dBFS, the limiter took 0.4 dB at most
+u52gecko       copy of u4os5
+u52glass       mp3 peak   -2.5  ogg peak   -2.2
+u52hawker_l.wav: loudest 50 ms -13.9 -> -14.1 dBFS, peak -1.6 -> -2.0 dBFS, the limiter took 0.3 dB at most
+u52hawker      mp3 peak   -2.6  ogg peak   -0.6
+u52heart       copy of u4heart
+u52koel        copy of k5koel
+u52m1open      mp3 peak   -3.4  ogg peak   -3.0
+u52m1open      music: mp3 -3.0  ogg -3.0
+u52m2turn      mp3 peak   -3.5  ogg peak   -2.9
+u52m2turn      music: mp3 -2.9  ogg -2.9
+u52m3tug_w       window   2.0- 36.3 s (34.3 s)  1s rms std 1.75 dB  mean -24.0  min -27.5  head~tail +0.37  joint -36.8 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52m3tug_p.wav: loop 34.28 s, file 34.40 s; the engine wraps from L[-1] to L[0]: step -36.8 dBFS
+u52m3tug       mp3 peak   -3.6  ogg peak   -3.0
+u52m3tug       music: mp3 -2.4  ogg -3.0
+u52m4call      mp3 peak   -3.6  ogg peak   -3.1
+u52m4call      music: mp3 -2.9  ogg -3.1
+u52m5lift      mp3 peak   -3.4  ogg peak   -2.8
+u52m5lift      music: mp3 -2.6  ogg -3.0
+u52m6conf_w      window   3.0- 43.0 s (40.0 s)  1s rms std 4.21 dB  mean -28.0  min -39.1  head~tail +0.72  joint -52.1 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52m6conf_p.wav: loop 40.00 s, file 40.12 s; the engine wraps from L[-1] to L[0]: step -52.1 dBFS
+u52m6conf      mp3 peak   -3.5  ogg peak   -2.8
+u52m6conf      music: mp3 -2.7  ogg -3.2
+u52m7endA      mp3 peak   -3.4  ogg peak   -3.0
+u52m7endA      music: mp3 -3.1  ogg -3.0
+u52m7endB      mp3 peak   -3.4  ogg peak   -2.9
+u52m7endB      music: mp3 -3.0  ogg -2.9
+u52m7endC      mp3 peak   -3.5  ogg peak   -3.2
+u52m7endC      music: mp3 -3.0  ogg -2.9
+u52m7endD      mp3 peak   -3.3  ogg peak   -3.2
+u52m7endD      music: mp3 -2.9  ogg -3.0
+u52m8card      mp3 peak   -3.5  ogg peak   -2.8
+u52m8card      music: mp3 -2.9  ogg -3.0
+u52oof_l.wav: loudest 50 ms -31.1 -> -14.0 dBFS, peak -20.7 -> -3.5 dBFS, the limiter took 0.0 dB at most
+u52moto        copy of u51moto
+u52mynah       copy of u5mynah
+u52oof         mp3 peak   -4.0  ogg peak   -3.2
+u52pant_l.wav: loudest 50 ms -25.5 -> -14.0 dBFS, peak -17.6 -> -6.1 dBFS, the limiter took 0.0 dB at most
+u52pant        mp3 peak   -6.2  ogg peak   -5.4
+u52pee_l.wav: loudest 50 ms -38.7 -> -20.0 dBFS, peak -27.5 -> -8.8 dBFS, the limiter took 0.0 dB at most
+  loop 11.50 s by hand (0.5 s crossfade): the joint steps -38.2 dBFS (a sample to the next typically -51.6); 250 ms before it -24.1, after it -24.3 dBFS
+/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/u52enc__7wavy98/u52pee_p.wav: loop 11.50 s, file 11.62 s; the engine wraps from L[-1] to L[0]: step -38.2 dBFS
+u52pee         mp3 peak   -9.2  ogg peak   -8.7
+u52run_l.wav: loudest 50 ms -18.4 -> -15.0 dBFS, peak -1.3 -> -2.0 dBFS, the limiter took 5.1 dB at most
+u52phonering   copy of u51ring
+u52run         mp3 peak   -2.2  ogg peak   -1.2
+u52thep_l.wav: loudest 50 ms -25.2 -> -16.0 dBFS, peak -16.4 -> -7.2 dBFS, the limiter took 0.0 dB at most
+u52tap         copy of u51tap
+u52thep        mp3 peak  -10.7  ogg peak  -10.3
+u52yank_l.wav: loudest 50 ms -18.0 -> -14.2 dBFS, peak -0.9 -> -2.0 dBFS, the limiter took 5.0 dB at most
+u52vcall       copy of u51ring
+u52visoff      copy of u4visoff
+u52vison       copy of u4vison
+u52vjoin       copy of u51connect
+u52yank        mp3 peak   -1.8  ogg peak   -2.0
+u52zmurmur     copy of u5murmur3
+EXIT 0
+u52espresso_l.wav: loudest 50 ms -40.4 -> -14.0 dBFS, peak -25.8 -> -2.0 dBFS, the limiter took 2.6 dB at most
+u52espresso    mp3 peak   -2.4  ogg peak   -2.1
+u52oof_l.wav: loudest 50 ms -31.1 -> -14.0 dBFS, peak -20.7 -> -3.5 dBFS, the limiter took 0.0 dB at most
+u52oof         mp3 peak   -4.0  ogg peak   -3.2
+u52run_l.wav: loudest 50 ms -18.4 -> -15.0 dBFS, peak -1.3 -> -2.0 dBFS, the limiter took 5.1 dB at most
+u52run         mp3 peak   -2.2  ogg peak   -1.2

@@ -25,7 +25,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW = os.path.join(HERE, 'raw')
+RAW = os.path.join(HERE, "raw")
 PROMPTS = json.load(open(os.path.join(HERE, 'prompts.json'), encoding='utf-8'))
 PACE = 2.3                                            # the game's median, words a second (v5.30)
 _rs = os.path.join(HERE, 'sessions-resay.json')       # lines said again: their takes c, d, e were given this prompt (the same words; another tag)
@@ -96,7 +96,9 @@ REFUSED = {}
 # it least, and why (written into make.sh's voices section too). And PICKS MADE BY THE WORDS: every pick was heard again by
 # an UNPROMPTED transcriber (finish.py; the prompted one writes the script back, R110 of episode 4 chapter 5), and where
 # the measured pick's word was heard as another and another clean take's was heard right, that take is taken
-CHOSEN = {}
+CHOSEN = {  # (v30.0) lines whose every take has a hole over the speaker's limit: the hole is the script's own written pause
+    'dr52o3': ('b', 'every take holds the script\'s written pause ("Sometimes I feel... off."): b the shortest of them (1.58 s; a 1.98, c 2.12), its end clean'),
+    'am52eb1': ('a', 'every take holds the script\'s written pause ("Hello? ... Ah, it\'s you."), a sleepy man woken by a call: a the shortest of them (1.44 s; b 2.04, c 1.64), its end clean')}
 
 def score(t, who, nwords, med=None):
     ok = t['clean_end'] and not t['tag_said'] and t['sim'] >= 0.8 and not t.get('refused')

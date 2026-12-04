@@ -5,6 +5,7 @@ import json, os, subprocess, sys
 import numpy as np
 D = sys.argv[1]; R = os.path.dirname(os.path.abspath(__file__)); P = json.load(open(os.path.join(R, 'picks.json'))); res = {}; bad = 0
 for n, o in sorted(P.items()):
+    if n.startswith('_') or o.get('kind') == 'notmade': continue
     for ext, d in (('.mp3', 'audio'), ('.ogg', 'audio-opus')):
         x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(D, d, n + ext), '-ac', '2', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(float).reshape(-1, 2)
         m = (x ** 2).mean(1); w = 2400; c = np.cumsum(np.concatenate([[0], m])); e = np.sqrt((c[w:] - c[:-w]) / w)

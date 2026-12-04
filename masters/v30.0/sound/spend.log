@@ -23,3 +23,24 @@
 2026-12-04T12:33:34Z u52m6conf 3 takes eleven_music_v2_5 50 s node YZBiBmzFRmuvg7btnPXf gens FuSplHES8TKwKypKUEbl 6fiCKcYYM8BvFHm3U9AK b0byF36vwf5TOAaOjc9h 2250 credits (M6)
 2026-12-04T12:34:17Z u52m7endA 2 takes eleven_music_v2_5 50 s node m4vsFHRhPt6eqvarQDie gens XghYcMJyc6ILWPkcr8ne DniXGQUXQsCBPbhzimA2 1500 credits (M7 A)
 2026-12-04T12:35:42Z u52m7endB 2 takes eleven_music_v2_5 50 s node oWpivvuPPVrnsvIl4ywS gens Ly8KECp1BRbMN4vipiRV tkCOQerR7PPB1obTVeSf 1500 credits (M7 B)
+2026-12-04T12:36:57Z u52m7endC 2 takes eleven_music_v2_5 50 s node KoqvulI0uYl8hvl5N3nh gens w9fNtBIp7pS8Kqq8eiyB xHSnuNngS2nddA0rtM3b 1500 credits (M7 C)
+2026-12-04T12:38:11Z u52m7endD 2 takes eleven_music_v2_5 50 s node svf68YnFZ0bKmcJlutTU gens 3YhPFRYO1bBFxMbNtryD loikeRbrvgpky6iyphTu 1500 credits (M7 D)
+2026-12-04T12:39:30Z u52m8card 3 takes eleven_music_v2_5 35 s node IGKDr6rlX69dcximEvqT gens oQo8Ijg8jxPqUZ5sMZ2D HPfbABP6YBSoa5eILCC2 v4JRnuNk7h4ISMDZ28SW 1575 credits (M8)
+2026-12-04T12:52:31Z u52bcafe 2 takes eleven_text_to_sound_v3 24 s loop infl 0.35 node JFSC1b6ycqvSefqG1VrJ gens zKSDnh5xN4AcdjkFuMX2 K4bmTao5SKgB89cAIiyM 160 credits
+2026-12-04T12:53:57Z u52blane 2 takes eleven_text_to_sound_v3 20 s loop node eUe4hvNtMx2vizqXBQA9 gens QqV1TLB1FguRTu74Q5YI hPT0uvVASO3NMl8R0vLh 133 credits
+2026-12-04T12:53:57Z u52bstop 2 takes eleven_text_to_sound_v3 20 s loop node BqW12D6XlA7ZsFRoj523 gens kBohIG3DmlXu8otM2xws N4xzgiyHvZZgUjm4zVna 133 credits
+2026-12-04T12:55:14Z u52creak 2 takes eleven_text_to_sound_v3 4 s node YBoimT5YLB7dNO6PqwMK gens tGjaUNM2Fv0GfI4OIKzz u1tpfVPloaPBwcqGOWow 27 credits
+2026-12-04T12:55:22Z u52bthai 2 takes eleven_text_to_sound_v3 24 s loop infl 0.35 node oTeoUQIwoc2FcXoZg9nr gens eF0B7OKa4JchV3nYc3MC lLyinSkkSdzIp8bmHu7y 160 credits
+2026-12-04T12:56:00Z u52oof 2 takes eleven_text_to_sound_v3 1.5 s node SQ2ZIodVb5LfKttW2O5Y gens Avpt1TMLHrAiyDHdGyod fYegppkyir1p2kBtSiIF 10 credits
+2026-12-04T12:56:01Z u52fridge 2 takes eleven_text_to_sound_v3 10 s loop node qXjwtZHHawNoZFfrLevt gens xuzHtkJwautSLPKWgQDE z5YPpwHU11nHKfeHcfnJ 67 credits
+2026-12-04T12:56:01Z u52espresso 2 takes eleven_text_to_sound_v3 6 s node CSgn2HdtPik4AkB2XAdP gens 3zow1QKrqoS51gh0Wm1s tvMWqsKw5safy7Kc1v4I 40 credits
+2026-12-04T12:56:15Z u52cup 2 takes eleven_text_to_sound_v3 4 s node ZsvYFD9H1yKmKyHD7YHn gens GgWyOGam7tbgLy6sJlJc 3KLuVA9ywZB8FagE2NuV 27 credits
+2026-12-04T12:56:34Z u52hawker 2 takes eleven_text_to_sound_v3 10 s infl 0.35 node PQ1gCSGtRFX0DlEgu9WX gens XuXssm5bkAlFFEmAkNtn kRYZTH3TLvszAhh0YCqG 67 credits
+2026-12-04T12:56:34Z u52drone 2 takes eleven_text_to_sound_v3 12 s loop node gh7ZICePP8IHbIp2DW5Y gens XzoTiSZ0SyDLGwNvD7cQ C35gUjHmjl3h4FPa3COP 80 credits
+2026-12-04T12:56:34Z u52yank 2 takes eleven_text_to_sound_v3 1.5 s node JP65zY9WL04cLKjcrUAn gens zN8FUnwVJiF2avLMcXeJ 7AE6puX5ii8y9WZu4KeR 10 credits
+2026-12-04T12:57:16Z u52bus 2 takes eleven_text_to_sound_v3 8 s infl 0.4 node NohOOtpZd8rOtQEgbrO0 gens JpsdAcV3qcefqnm8IOAg THS6VydD6yZsf4dlvYCT 53 credits
+2026-12-04T12:57:16Z u52glass 2 takes eleven_text_to_sound_v3 1.2 s node fTupn5asigamtMCC2FjP gens YjVVAHdE4hFcd7czpMRs tUN3Ua7mwssJ5Z1Wr0OM 8 credits
+2026-12-04T12:57:16Z u52bin 2 takes eleven_text_to_sound_v3 3 s node eSKYPxnhNNRKSs6Pxv0n gens i8XdflSdDWnFPJ4A08e1 s6gbyfM2uTVMMyIsV1nS 20 credits
+2026-12-04T12:57:23Z u52pant 2 takes eleven_text_to_sound_v3 6 s node ZMZOnoluZD4Rs6FqlBhq gens d3uRApXa67bcn7OJ0JaK IKU847NQ6SfI2gFDtFVg 40 credits
+2026-12-04T12:57:53Z u52run 2 takes eleven_text_to_sound_v3 5 s node rnrmFrTJtb1NB04LegcB gens hxNMStAKFeDdLPxPsVZ6 uXgi0GmVyu5FOeAE976g 33 credits
+2026-12-04T12:57:53Z u52door 2 takes eleven_text_to_sound_v3 2.5 s node 5EZVgTezWZH7H9ZgmYp0 gens a4Dj4E5u6TzKeTbMYwUK lY1uzpG2Ub7MQd4uiKgL 17 credits
