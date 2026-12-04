@@ -656,7 +656,12 @@ K.visionSeam = await p.evaluate(async () => {
   await frames(2);
   const s5 = E.kit.vision(), vb = document.getElementById('visionBtn'), nf = document.getElementById('nofire');
   R.lockRefuses = s5.on === true && s5.held === true && E.vision().switches === sw0;
-  R.lockWords = !!nf && nf.textContent === 'fixture lock words';
+  /* (the refusal's words keep a pause of 0.9 s from the last words said (weaponBlockSay), and the fixture's plain page draws
+     fast, so both presses above could fall inside the pause left by the held check's refusal and nothing new was said: it
+     failed in three runs of four. Pressed again, a frame at a time, until the pause is over and the lock's words are said,
+     as a player pressing twice sees them; 8 s at most) */
+  R.lockWords = !!nf && await poll(() => { if (document.getElementById('nofire').textContent === 'fixture lock words') return true;
+    document.getElementById('visionBtn').click(); return false; }, 8000);
   R.lockLit = vb.classList.contains('locked') && vb.classList.contains('on') && !vb.classList.contains('held');
   R.lockWaveRuns = await poll(() => E.vision().r > 3, 90000);
   E.kit.vision(false); await frames(2);
@@ -1311,10 +1316,14 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });
 await lbl('events');
 r = await runEvent({ kind: 'tap', secs: 3 }, tapOnce);                      K.evTap = r.ok === true && r.kind === 'tap';
 r = await runEvent({ kind: 'tap', secs: 0.15 });                           K.evTapTimesOut = r.ok === false;
-r = await runEvent({ kind: 'timed', open: 0.15, close: 0.9 }, tapOnce);    K.evTimedEarly = r.ok === false && r.early === true;
+/* (an early press is read with its window two seconds off: this box steps an event's clock up to 0.25 s a drawn frame, so a
+   window opening at 0.15 s had often opened before the harness's tap arrived: build 10's run read evTimedEarly false) */
+r = await runEvent({ kind: 'timed', open: 2, close: 3 }, tapOnce);          K.evTimedEarly = r.ok === false && r.early === true;
 r = await runEvent({ kind: 'timed', open: 0.15, close: 0.9 }, async () => { await untilT(0.16); await tapOnce(); });
 K.evTimed = r.ok === true;
-r = await runEvent({ kind: 'mash', secs: 0.3, start: 0.5, decay: 0.3, gain: 0.2 }, async () => { for (let i = 0; i < 4; i++) { await tapOnce(); await p.waitForTimeout(150); } });
+/* (the mash lasts three seconds of its own clock, its bar draining slowly: at 0.3 s it was over on this box before a third
+   tap from the harness could land, build 10's run read evMash false; what it proves is unchanged: every tap counted, ok) */
+r = await runEvent({ kind: 'mash', secs: 3, start: 0.5, decay: 0.1, gain: 0.2 }, async () => { for (let i = 0; i < 4; i++) { await tapOnce(); await p.waitForTimeout(150); } });
 K.evMash = r.ok === true && r.hits >= 3;
 r = await runEvent({ kind: 'mash', secs: 2, start: 0.2, decay: 6, gain: 0.1 });   K.evMashFails = r.ok === false;
 r = await runEvent({ kind: 'hold', secs: 0.25, grace: 2 }, press);         K.evHold = r.ok === true; await release();
@@ -1510,8 +1519,10 @@ K.evHeartbeatRewardsTiming = beatAnswered > r.sum;
 if (!K.evHeartbeatRewardsTiming) console.log('heartbeat answered:', JSON.stringify({ sum: beatRun.sum, band: beatRun.band, hits: beatRun.hits, misses: beatRun.misses }), 'missed:', JSON.stringify({ sum: r.sum, band: r.band }));
 K.evHeartMissCostsSanity = await p.evaluate(s0 => window.__enc.stats.sanity < s0, san0);
 /* v9.3: wait until the CURRENT sequence item's slot clock has reached t */
+/* (or the event over: on this box a whole 0.2 s item can pass between two polls, and a wait for a slot that never comes
+   crashed the run (build 10's first and eighth runs) where it should have read its checks false) */
 const untilSlot = (t) => p.waitForFunction(
-  (tt) => { const d = window.__enc.kitDebug(); return !!(d.event && d.event.slotT >= tt); },
+  (tt) => { const d = window.__enc.kitDebug(); return !d.event || d.event.slotT >= tt; },
   t, { timeout: 60000 });
 const untilDot = () => p.waitForFunction(() => !document.getElementById('evDot').classList.contains('hide'), null, { timeout: 60000 });
 r = await runEvent({ kind: 'focus', targets: [{ sx: 0.5, sy: 0.5 }, { sx: 0.5, sy: 0.5 }], each: 2 }, async () => { await untilDot(); await tapOnce(); await untilIdx(1); await untilDot(); await tapOnce(); });
@@ -2900,7 +2911,8 @@ const gateDrag = async (k, id = 21) => { const L = k * 0.34 * C.h, y0 = C.y + L 
    drains it all the while, and at build 9, the run longer by the rhythm game's proofs, it fainted inside tugSpent (an abort at
    half a second) and again before the tag block, whose button was then never shown. Nothing in these two blocks reads
    sanity: their prices are paid on awareness) */
-await p.evaluate(() => { const E = window.__enc; E.stats.sanity = 100; window.__evPin = setInterval(() => { if (E.stats.sanity < 50) E.stats.sanity = 100; }, 1000); });
+await p.evaluate(() => { const E = window.__enc; E.stats.sanity = 100; window.__evPin = setInterval(() => { if (!window.__lostAt && E.getState() === 'lost') window.__lostAt = (window.__lbl || '') + ' at ' + Math.round(performance.now() / 1000) + ' s';
+  if (!window.__noPin && E.stats.sanity < 50) E.stats.sanity = 100; }, 1000); });
 K.tugAbsent = await p.evaluate(() => { const el = document.getElementById('evTug'); return !!el && el.className === 'hide' && el.getAttribute('style') === null; });
 {
   const tag = () => p.evaluate(() => window.__tg);
@@ -3097,7 +3109,10 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     if (!K.rhythmChartGrid || !K.rhythmChartHarder) console.log('rhythm chart', JSON.stringify({ n: CH.length, onGrid, noOverlap, gapEarly: q(...early), gapLate: q(...late), holdEarly: holdOf(...early), holdLate: holdOf(...late), firstChord, chordsLate: chordsAt.filter(t => t >= late[0]).length })); }
 }
 console.log('rhythm:', JSON.stringify(Object.fromEntries(Object.entries(K).filter(([k]) => /^rhythm/.test(k)))));
-await p.evaluate(() => { clearInterval(window.__evPin); window.__enc.stats.sanity = 100; });
+/* (the pin held on through the surface's checks and the films after it, to the tag block's own: their minutes on this box
+   drained her sanity to a faint, and the tag block's first check found its button under the loss card: build 10's run read
+   state 'lost', body.cardup. Held off, __noPin, only while the slip's floor is read) */
+await p.evaluate(() => { window.__enc.stats.sanity = 100; });
 /* S39 · SURFACE: a finger dragging up climbs back; left alone it slips — sanity paid, never under the floor — and
    after `secs` it gives up for him (never a soft-lock) */
 r = await runEvent({ kind: 'surface', secs: 40, start: 0.3, sink: 0.04, pull: 0.04, goal: 0.8, hold: 0.2, lead: 0.2 }, async () => {
@@ -3110,14 +3125,19 @@ r = await runEvent({ kind: 'surface', secs: 40, start: 0.3, sink: 0.04, pull: 0.
 K.surfaceDragWins = r.kind === 'surface' && r.ok === true && !r.gaveUp && r.score > 0;
 /* (the fixture's own ghost drains sanity the whole time, so the slip is read from what IT charged, and the floor at
    the moment it charged) */
-await p.evaluate(() => { window.__enc.stats.sanity = 30; window.__sanAtSlip = null; });
+/* (held off the full pin while the floor is read, but never left to faint: the ghost's drain took a sanity the slips had
+   brought to their floor of 10 on to nothing, and the tag block's check found its button under the loss card: build 10's
+   fifth run. A pin at 10.5, four times a second, keeps him standing and can never hide a slip charged under the floor,
+   which the slip's own callback reads the moment it is charged) */
+await p.evaluate(() => { const E = window.__enc; window.__noPin = true; window.__lowPin = setInterval(() => { if (E.stats.sanity < 10.5) E.stats.sanity = 10.5; }, 250);
+  E.stats.sanity = 30; window.__sanAtSlip = null; });
 r = await runEvent({ kind: 'surface', secs: 2.4, start: 0.3, sink: 0.6, pull: 0.2, pullGap0: 0.5, pullGap1: 0.6, floorK: 0.2, slip: 25, minSanity: 10, lead: 0.1,
                      slipTag: '__surfSlip' }, null);
 const sanFloor = await p.evaluate(() => window.__sanAtSlip);
 K.surfaceGivesUp = r.ok === true && r.gaveUp === true && r.score === 0;
 K.surfaceSlipCosts = r.slips >= 1 && r.slipPaid > 0;
 K.surfaceFloorHolds = sanFloor !== null && sanFloor >= 10 - 1e-9;
-await p.evaluate(() => { window.__enc.stats.sanity = 100; });
+await p.evaluate(() => { clearInterval(window.__lowPin); window.__noPin = false; window.__enc.stats.sanity = 100; });
 r = await runEvent({ kind: 'surface', secs: 40, start: 0.5, sink: 0.02, pull: 0.02, goal: 0.8, hold: 0.2, keyRise: 0.08, lead: 0.2 }, async () => {
   for (let i = 0; i < 40; i++) { await p.keyboard.press('KeyW'); if (await p.evaluate(() => window.__evR !== null)) break; }
 });
@@ -3158,7 +3178,9 @@ if (K.noSkipFilm) {
   K.noSkipNoButton = await p.evaluate(() => window.__enc.cine.noSkip() === true && window.__enc.cine.skipShown() === false);
   await p.keyboard.press('Escape'); await p.keyboard.press('Space');
   await p.evaluate(() => document.getElementById('cineSkip').click());     // even a click on the (hidden) button
-  K.noSkipIgnoresKeys = await p.evaluate(() => window.__enc.getState() === 'cine');
+  /* (what it proves read exactly: still playing, or ended by itself, never skipped: the film is 3.6 s long and on this box,
+     a frame a second, it could end of itself between the keys and the read; build 10's sixth run read 'play' there) */
+  K.noSkipIgnoresKeys = await p.evaluate(() => window.__enc.getState() === 'cine' || (!!window.__filmDone && window.__filmDone.skipped === false));
   K.noSkipEndsItself = await until(() => window.__filmDone && window.__enc.getState() === 'play', 60000).then(() => true, () => false)
     && await p.evaluate(() => window.__filmDone.skipped === false);
   await until(() => window.__enc.kit.getFade() < 0.02, 30000).catch(() => {});
@@ -3258,7 +3280,7 @@ await lbl('tag');
 /* (sanity PINNED for the whole block, as every block before it is: her drain runs on wall time, about 0.8 a second, and
    these checks wait for what they prove, minutes in all. Nothing here tests sanity but the red edge, which sets its own
    and puts it back, with the pin held off while it looks) */
-await p.evaluate(() => { const E = window.__enc; E.stats.sanity = 100;
+await p.evaluate(() => { const E = window.__enc; clearInterval(window.__evPin); E.stats.sanity = 100;
   window.__tagPin = setInterval(() => { if (!window.__noPin && E.stats.sanity < 50) E.stats.sanity = 100; }, 1000); });
 /* (the mouse free, as a player who presses Esc has it: under the walk's pointer lock every click is the lens's, and a
    button of the chapter's own is pressed by its key there; the block's clicks are a free mouse's) */
@@ -3299,6 +3321,8 @@ K.buttonShown = await tagCheckSrc('button', `
   /* (21 Nov) the chapter's button stands ABOVE the eye, the eye a row lower, so the eye's ask hangs below it in free space */
   R.aboveTheEye = Math.abs(rb.left - re.left) < 1 && rb.bottom + 4 <= re.top && rb.width === re.width;
   R.label = b.querySelector('.invLabel span').textContent === 'SNIFF' && b.getAttribute('aria-label') === 'SNIFF';
+  /* (read for the log only, a leading _: what hides a button when it is hidden, the screen's state and the page's marks) */
+  R._state = E.getState(); R._lostAt = window.__lostAt || null; R._body = document.body.className; R._buttons = E.buttons(); R._event = E.kitDebug().event ? E.kitDebug().event.kind : null;
   return R;`);
 await p.click('.cBtn');
 await p.keyboard.press('KeyN');
