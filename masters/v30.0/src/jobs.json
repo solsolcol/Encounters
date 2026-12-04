@@ -16,6 +16,14 @@
    "size": 16881968,
    "task": "01a240f4-1370-72cb-94c1-ba5126e1de53"
   },
+  "dsit2": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796648073996,
+   "prompt": "A man sits upright on a low bench, his back straight and not leaning back, his knees together and bent at a right angle, feet flat on the floor. His forearms rest along the tops of his thighs and both palms lie flat face down on his thighs just behind his knees, fingers straight and together. He breathes slowly and keeps his hands completely still.",
+   "size": 16881968,
+   "task": "01a2411e-5785-7289-a4d7-4e8fb137c8a5"
+  },
   "dsitup": {
    "credits": 10,
    "duration": 6.0,
@@ -23,6 +31,14 @@
    "prompt": "A man lying on his right side on a bench slowly wakes, pushes himself up with his arms to sit, swings his legs down to the floor and sits on the bench, hunched and tired, both hands resting on his thighs.",
    "size": 16881968,
    "task": "01a240f4-14dc-71d3-8b1e-ece6bfe426fb"
+  },
+  "dsitup2": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796648078553,
+   "prompt": "A man lies on his right side along a low bench. He slowly pushes himself up with his left hand on the bench, lowers his feet to the floor in front of the bench and ends sitting upright on the bench, both feet flat on the floor and both hands resting on his thighs.",
+   "size": 16881968,
+   "task": "01a2411e-5768-72c4-8ca4-f47dc59455e9"
   },
   "dstand": {
    "credits": 10,
@@ -39,6 +55,67 @@
    "prompt": "A man sits on a bench, hands resting on his thighs. He suddenly goes still, then his shoulders begin to tremble and his whole upper body shakes in small fast shivers. His head slowly tips back until his face points up at the ceiling, his arms go limp at his sides, and he stays slumped back like that, half conscious, still shaking.",
    "size": 16943504,
    "task": "01a240f4-1645-739c-b46a-2a5dd3665d7f"
+  }
+ },
+ "amulet": {
+  "credits": 40,
+  "expires_at": 1796647539255,
+  "image": "masters/v30.0/props/refs/amulet.png",
+  "image_to_3d": "01a24111-241b-7540-b17d-4da187735ebe",
+  "remesh": {
+   "20000": "01a24117-4b05-743f-b9b4-021c532fc1b7"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 76180828
+  }
+ },
+ "chair": {
+  "credits": 40,
+  "expires_at": 1796647548220,
+  "image": "masters/v30.0/props/refs/chair.png",
+  "image_to_3d": "01a24111-330d-70fd-8893-3f8d89c7beb1",
+  "remesh": {
+   "16000": "01a24119-58c2-740d-9877-8e602e7cfb74"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68018384
   }
  },
  "darren": {
@@ -124,6 +201,179 @@
     "size": 74272964,
     "task": "01a240fe-a6eb-76cd-bd8d-debbf87277b4"
    }
+  }
+ },
+ "darren2": {
+  "credits": 40,
+  "expires_at": 1796648207330,
+  "image": "masters/v30.0/src/people/refs/darren-a2h.png",
+  "image_to_3d": "01a2411e-565f-714e-8552-2ee1049a1ceb",
+  "remesh": {
+   "40000": "01a24123-3cb2-7318-aa24-78eecae08b26"
+  },
+  "rig": "01a24121-4381-7661-aec9-cc00749619ce",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "01a2411e-565f-714e-8552-2ee1049a1ceb",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75218060,
+   "walk": 75198148
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68459108,
+   "pre": 13950420
+  },
+  "takes": {
+   "dlie": {
+    "credits": 3,
+    "motion": "01a240f4-1692-7345-bef1-77c6067a7cb1",
+    "size": 75467912,
+    "task": "01a24123-3d61-7618-a6d5-768f3ef1dfe2"
+   },
+   "dsit2": {
+    "credits": 3,
+    "motion": "01a2411e-5785-7289-a4d7-4e8fb137c8a5",
+    "size": 75410116,
+    "task": "01a24123-3d2e-768c-a5d1-65baf99dc3b9"
+   },
+   "dsitup2": {
+    "credits": 3,
+    "motion": "01a2411e-5768-72c4-8ca4-f47dc59455e9",
+    "size": 75410084,
+    "task": "01a24123-3a50-76d4-b598-91ca5c8f2480"
+   },
+   "dstand": {
+    "credits": 3,
+    "motion": "01a240f4-14e0-74ec-b340-cfefe3bda53d",
+    "size": 75410144,
+    "task": "01a24123-3d01-71a8-b13b-bebf954803f4"
+   },
+   "dtake": {
+    "credits": 3,
+    "motion": "01a240f4-1645-739c-b46a-2a5dd3665d7f",
+    "size": 75525792,
+    "task": "01a24123-3c54-7085-9448-0695463baa31"
+   },
+   "lib": {
+    "actions": [
+     307,
+     268,
+     33
+    ],
+    "task": "01a24123-3c4e-750f-800e-f725fc2adf7b"
+   }
+  }
+ },
+ "espresso": {
+  "credits": 40,
+  "expires_at": 1796647449265,
+  "image": "masters/v30.0/props/refs/espresso.png",
+  "image_to_3d": "01a24111-2a8f-7615-b328-5741981f248c",
+  "remesh": {
+   "30000": "01a24121-f9f3-72bf-9ccc-625daa3c99eb"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 64474372
+  }
+ },
+ "jacket": {
+  "credits": 40,
+  "expires_at": 1796647466294,
+  "image": "masters/v30.0/props/refs/jacket.png",
+  "image_to_3d": "01a24111-41b5-7624-944e-883fc4cba022",
+  "remesh": {
+   "16000": "01a2411d-9f13-74e2-a044-930be8e0a00e"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 55474624
+  }
+ },
+ "plants": {
+  "credits": 35,
+  "expires_at": 1796647354874,
+  "image": "masters/v30.0/props/refs/plants.png",
+  "image_to_3d": "01a24111-3a76-702d-9c7c-1e07b2151f6b",
+  "remesh": {
+   "40000": "01a24124-50c0-724f-ae4c-0cac8c983f27"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 67045388
   }
  }
 }

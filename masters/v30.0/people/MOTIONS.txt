@@ -15,3 +15,10 @@ Library actions (3 credits each on his rig; docs.meshy.ai's library, 804 entries
   307 Sitting_Answering_Questions (seated talk)   371 Sit_Lie_Bed (seated to lying down: "he slides down onto his side")
   312 Phone_Conversation (a phone to the ear; R17: where its hand cannot be shown right, the shot cuts away)
 His rig's own free walk is his few steps (endings C and D).
+
+THE REDO (R12, 4 Dec 2026): dstand, dtake, dlie, dsit, dsitup are laid again on the new rig (3 each, while Meshy keeps the
+clips, until about 7 Dec). dsit FAILED R20 (palms 68 / 96 degrees off facing down, his right hand sunk 2.9 cm) and dsitup
+never sits up onto a seat: their replacements, each measured by people/bodyfk.mjs before it is kept:
+dsit2    6     seated rest, hands flat (R20's numbers)          A man sits upright on a low bench, his back straight and not leaning back, his knees together and bent at a right angle, feet flat on the floor. His forearms rest along the tops of his thighs and both palms lie flat face down on his thighs just behind his knees, fingers straight and together. He breathes slowly and keeps his hands completely still.
+dsitup2  6     sitting up from lying on a bench                 A man lies on his right side along a low bench. He slowly pushes himself up with his left hand on the bench, lowers his feet to the floor in front of the bench and ends sitting upright on the bench, both feet flat on the floor and both hands resting on his thighs.
+Library to try for the seated rest beside it (3 each): 268 Sit_and_Doze_Off, 33 Chair_Sit_Idle_M.
