@@ -438,6 +438,15 @@ the list that fits it, with its version.
   the 'strike'? Stop inventing shortcut words that no one understands", of the eight ideas for the Naga film): a moment,
   part or step is said as what happens ("when they bring the stick down onto the ground"), never by a name from the code
   or the plan (the strike, the braid, the surge, the lift). (v28.0, R156)
+- EVERY LINE IS WRITTEN AS THAT PERSON WOULD REALLY SAY IT, NEVER IN AN AI'S CADENCE ("You have a very ai cadence to the
+  way you write those lines. Its extremely annoying", of e5c2's draft endings): Grandmaster Pho in his own short, plain
+  English, as he talks in e5c1 ("Slowly. Again." "Forty minutes. Why did you wait?"); a Singaporean as Singaporeans
+  talk; Master Zavier's thoughts in Master Z's own case-file voice, his own sentences first wherever they fit. Never the
+  shapes that mark machine writing: a coined saying or metaphor ("A promise is a road you have already started on"), a
+  mirrored pair or reversal ("Right thing. Wrong order.", "You threw away the reminder, not the promise."), a twist-ending
+  zinger ("I told him to keep it. It kept him."), a neat closing line stuck on every scene. Wisdom (v26.0) is said
+  plainly, the way a teacher talks, never as an epigram. Each line is read aloud as that person before it goes to him;
+  one that sounds written is rewritten. (v30.0, R3)
 
 ### How the work is done and checked
 
