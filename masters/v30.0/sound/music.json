@@ -1,0 +1,79 @@
+[
+ {
+  "name": "u52m1open",
+  "secs": 75,
+  "takes": 3,
+  "where": "M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn",
+  "prompt": "Quiet warm opening for a late night in a small Singapore neighbourhood cafe after closing: a soft felt piano playing a few slow, simple, warm notes with space between them, a gentle nylon guitar answering now and then, an ordinary, tired, friendly night; very sparse and intimate, leaving room for two men talking; near the end it thins to a single held note that hangs, slightly unresolved, and fades. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m2turn",
+  "secs": 30,
+  "takes": 3,
+  "where": "M2 The Turn: the friend stops mid-word, the cup rattles, his eyes roll up (the opening film's last 25 s, into play)",
+  "prompt": "Dread arriving in a quiet room: a low sustained string cluster that slowly swells and tightens, a high glassy violin harmonic trembling above it, a soft uneasy pulse of a muted low drum underneath; it grows colder and closer for twenty seconds and settles into a held, tense, dark chord that does not resolve. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m3tug",
+  "secs": 45,
+  "takes": 3,
+  "where": "M3 The Tug of War: under the minigame, a loop (the 10:14 to 10:57 clock)",
+  "prompt": "A tense struggle, a tug of war against something unseen: a steady pulse on a low taut plucked string and a muted frame drum at about 70 beats a minute that tightens and slackens in waves, short tense string ostinatos rising as it pulls and falling back as it slips, a strained high violin note sustained; urgent but not loud, leaving room for a breath and a heartbeat. Loopable: a steady level from its first seconds to its last, no intro, no ending, no climax, no build. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m4call",
+  "secs": 60,
+  "takes": 3,
+  "where": "M4 The Call: spent on the floor, the video call to Thailand, Pho watching (about 2 min, under the call before the murmur)",
+  "prompt": "Distance and exhaustion late at night: a thin, high, sustained violin line that hangs over a soft dark low pad, a few far-off notes of a Thai khim, the hammered zither, struck softly with long gaps, like a call reaching across the sea to another country at night; still, lonely, waiting, hopeful underneath. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m5lift",
+  "secs": 45,
+  "takes": 3,
+  "where": "M5 The Lift: Pho's murmur reaches the cafe as gold and the dark lifts off the friend's forehead",
+  "prompt": "A clear, still, sacred lift: soft bowed strings rising slowly from a quiet hush into a warm, bright, open major chord, small bells and a gentle shimmer of a Thai khim, the hammered zither, glinting above, light breaking in and the darkness thinning away; peaceful, gentle, luminous, unhurried; never a chant, never a hymn. It settles into calm at the end. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m6conf",
+  "secs": 50,
+  "takes": 3,
+  "where": "M6 The Confession: sitting with him, the water, his confession and the amulet set down (a loop)",
+  "prompt": "A quiet, sad, tender piano underscore for a man confessing something he is ashamed of to a friend: a soft felt piano, slow simple chords and a few single notes, a little regret, a little warmth, much space for speech, a faint warm low string pad underneath. Loopable: a steady level from its first seconds to its last, no intro, no ending, no climax, no build. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m7endA",
+  "secs": 50,
+  "takes": 2,
+  "where": "M7 Ending A: kept safe on the top shelf, Pho's voice note, the window at first light (warm)",
+  "prompt": "A warm, quiet ending at dawn: a soft felt piano and gentle strings, calm and relieved, tired but at peace, the first light coming through a window over an empty street; it grows a little fuller and warmer and ends softly on a resolved chord. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m7endB",
+  "secs": 50,
+  "takes": 2,
+  "where": "M7 Ending B: the call to the maker, Pho stepping in first, a lesson in waiting (thoughtful)",
+  "prompt": "A thoughtful, gently uneasy ending: a soft piano with a slow nylon guitar, a little embarrassment and a lesson quietly learned, unresolved at first, then settling into a modest, humble, calm close; sparse, leaving room for phone voices. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m7endC",
+  "secs": 50,
+  "takes": 2,
+  "where": "M7 Ending C: thrown in the bin in the back lane, the pressure, brought back in, a long night (heavy)",
+  "prompt": "A heavy, regretful ending at night: low sustained strings, a slow dark pulse, a sense of a mistake that made things worse, the tension slowly easing but never fully gone; a long, tired, sombre close on a low held chord that fades. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m7endD",
+  "secs": 50,
+  "takes": 2,
+  "where": "M7 Ending D: kept for the shop, the bus stop, the phone call, running back (dark, urgent, then sorrowful)",
+  "prompt": "A dark ending: an empty street late at night, a cold sustained high string note and a slow unsettling pulse that quickens into urgency, a few seconds of tense driving strings, then it falls away into a sorrowful, grave, quiet close on a low unresolved chord. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ },
+ {
+  "name": "u52m8card",
+  "secs": 35,
+  "takes": 3,
+  "where": "M8 The Lesson: under the lesson card",
+  "prompt": "A calm, reflective, wise closing theme: a soft piano and warm strings with a faint glint of a Thai khim, the hammered zither, gentle and hopeful, a teaching remembered, unhurried; it ends softly and fully resolved. Instrumental only: no singing, no choir, no humming, no vocals of any kind. No deep sub bass: the low end carried by cellos and low strings a small phone speaker can play."
+ }
+]

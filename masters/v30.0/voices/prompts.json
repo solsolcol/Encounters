@@ -1,0 +1,362 @@
+[
+ {
+  "key": "zv52o1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[reflective] This was my third year under Grandmaster Puu.",
+  "text": "This was my third year under Grandmaster Pho."
+ },
+ {
+  "key": "dr52o1",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[friendly] Thanks for coming, bro. I know it's late.",
+  "text": "Thanks for coming, bro. I know it's late."
+ },
+ {
+  "key": "dr52o2",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[tired] Business okay lah. Slow this week.",
+  "text": "Business okay lah. Slow this week."
+ },
+ {
+  "key": "dr52o3",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[hesitant] Can I tell you something a bit weird? Sometimes I feel... off. Like I'm not really there. I lose time. Ten, fifteen minutes. My mum keeps telling me to see someone. You know about these things, right?",
+  "text": "Can I tell you something a bit weird? Sometimes I feel... off. Like I'm not really there. I lose time. Ten, fifteen minutes. My mum keeps telling me to see someone. You know about these things, right?"
+ },
+ {
+  "key": "zv52o2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[uneasy] While we were still talking, it happened in front of me.",
+  "text": "While we were still talking, it happened in front of me."
+ },
+ {
+  "key": "zv52k1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[uneasy] It's saying something. I can't make out any of it.",
+  "text": "It's saying something. I can't make out any of it."
+ },
+ {
+  "key": "zv52k2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[determined] Puu was not around. I was still an amateur, but I tried anyway.",
+  "text": "Pho was not around. I was still an amateur, but I tried anyway."
+ },
+ {
+  "key": "zv52c1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[exhausted] Forty-five minutes later it was still there, and I was completely spent. Like I'd just run five kilometres.",
+  "text": "Forty-five minutes later it was still there, and I was completely spent. Like I'd just run five kilometres."
+ },
+ {
+  "key": "zv52c2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[resigned] In the end I had no choice but to video call Puu in Thailand.",
+  "text": "In the end I had no choice but to video call Pho in Thailand."
+ },
+ {
+  "key": "ph52c1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[calm] Turn the phone. Let me see him.",
+  "text": "Turn the phone. Let me see him."
+ },
+ {
+  "key": "zv52c3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[awed] It was the same language I'd murmured myself, the night my Lersi came in.",
+  "text": "It was the same language I'd murmured myself, the night my Lersi came in."
+ },
+ {
+  "key": "ph52c2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[calm] Okay. It's gone. I told it, when I come back, I will settle with it. Whatever it thinks he owes.",
+  "text": "Okay. It's gone. I told it, when I come back, I will settle with it. Whatever it thinks he owes."
+ },
+ {
+  "key": "zv52t1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[curious] What was that? What did you say to it?",
+  "text": "What was that? What did you say to it?"
+ },
+ {
+  "key": "ph52t1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[patient] That one I used is Thep. Higher beings. Devas, Lersi. The one holding your friend is Pee. Ghosts, lower spirits. Different language.",
+  "text": "That one I used is Thep. Higher beings. Devas, Lersi. The one holding your friend is Pee. Ghosts, lower spirits. Different language."
+ },
+ {
+  "key": "ph52t2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[gentle] You heard it, right? You can feel them already. You have the connection. But you cannot understand yet. That comes with cultivation.",
+  "text": "You heard it, right? You can feel them already. You have the connection. But you cannot understand yet. That comes with cultivation."
+ },
+ {
+  "key": "ph52t3",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[serious] Next time, don't keep fighting it by yourself. You will only get tired.",
+  "text": "Next time, don't keep fighting it by yourself. You will only get tired."
+ },
+ {
+  "key": "ph52t4",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[kind] Stay with him tonight.",
+  "text": "Stay with him tonight."
+ },
+ {
+  "key": "dr52s1",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[ashamed] There's something I didn't tell you. Three years ago the shop almost closed down. A friend brought me to see this master, and he made me this. I asked for one thing, to keep the shop going. After that, business came back. I said I'd go back and thank him properly. Make an offering. I never went.",
+  "text": "There's something I didn't tell you. Three years ago the shop almost closed down. A friend brought me to see this master, and he made me this. I asked for one thing, to keep the shop going. After that, business came back. I said I'd go back and thank him properly. Make an offering. I never went."
+ },
+ {
+  "key": "ph52ea1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[approving] Okay. Good. Keep it up there. Don't open it, don't pray to it. Two weeks, I'm back. Then we go together.",
+  "text": "Okay. Good. Keep it up there. Don't open it, don't pray to it. Two weeks, I'm back. Then we go together."
+ },
+ {
+  "key": "dr52ea1",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[ashamed] Three years I just pretended it wasn't there.",
+  "text": "Three years I just pretended it wasn't there."
+ },
+ {
+  "key": "dr52ea2",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[embarrassed] Sorry ah, for tonight.",
+  "text": "Sorry ah, for tonight."
+ },
+ {
+  "key": "zv52ea1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[kind] Don't be sorry. Go and sleep.",
+  "text": "Don't be sorry. Go and sleep."
+ },
+ {
+  "key": "zv52ea2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[reflective] I had the connection. I could receive the signal. I simply did not have the translator yet.",
+  "text": "I had the connection. I could receive the signal. I simply did not have the translator yet."
+ },
+ {
+  "key": "am52eb1",
+  "speaker": "am",
+  "voice_id": "7DHxEfwQzXWuiEldRcxx",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[sleepy] Hello? ... Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+  "text": "Hello? ... Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised."
+ },
+ {
+  "key": "ph52eb1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[concerned] He called the master already? I told the spirit I will settle it. Let me talk to it first. After that, he can go.",
+  "text": "He called the master already? I told the spirit I will settle it. Let me talk to it first. After that, he can go."
+ },
+ {
+  "key": "zv52eb1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[agreeable] Okay. I'll tell him.",
+  "text": "Okay. I'll tell him."
+ },
+ {
+  "key": "dr52eb1",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[embarrassed] Sorry uncle, can I come a bit later? My friend's teacher wants to help first.",
+  "text": "Sorry uncle, can I come a bit later? My friend's teacher wants to help first."
+ },
+ {
+  "key": "am52eb2",
+  "speaker": "am",
+  "voice_id": "7DHxEfwQzXWuiEldRcxx",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[kindly] No problem. Come when you're ready.",
+  "text": "No problem. Come when you're ready."
+ },
+ {
+  "key": "zv52eb2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[regretful] I'd asked Puu to step in, and then I tried to go around him. I should have let him finish first.",
+  "text": "I'd asked Pho to step in, and then I tried to go around him. I should have let him finish first."
+ },
+ {
+  "key": "ph52ec1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[stern] Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back.",
+  "text": "Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back."
+ },
+ {
+  "key": "zv52ec1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[regretful] I should never have told him to throw it away.",
+  "text": "I should never have told him to throw it away."
+ },
+ {
+  "key": "dr52ed1",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[relieved] Okay. I'll just be more careful.",
+  "text": "Okay. I'll just be more careful."
+ },
+ {
+  "key": "dr52ed2",
+  "speaker": "dr",
+  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[frightened] Bro, I don't feel so good. I think it's...",
+  "text": "Bro, I don't feel so good. I think it's..."
+ },
+ {
+  "key": "ph52ed1",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[stern] You told him to keep it? He hasn't paid what he owes. If he keeps it like that, it will keep coming back.",
+  "text": "You told him to keep it? He hasn't paid what he owes. If he keeps it like that, it will keep coming back."
+ },
+ {
+  "key": "ph52ed2",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[firm] Stay with him tonight. When I come back, we settle it properly.",
+  "text": "Stay with him tonight. When I come back, we settle it properly."
+ },
+ {
+  "key": "zv52ed1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[regretful] I told him to keep it because the shop was doing well. That was a mistake.",
+  "text": "I told him to keep it because the shop was doing well. That was a mistake."
+ },
+ {
+  "key": "zv52A",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[relieved] He'll keep his promise. Puu will go with him.",
+  "text": "He'll keep his promise. Pho will go with him."
+ },
+ {
+  "key": "zv52B",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[regretful] I should have let Puu finish first.",
+  "text": "I should have let Pho finish first."
+ },
+ {
+  "key": "zv52C",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[ashamed] Throwing it out made it worse.",
+  "text": "Throwing it out made it worse."
+ },
+ {
+  "key": "zv52D",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[haunted] I told him to keep it. I was wrong.",
+  "text": "I told him to keep it. I was wrong."
+ }
+]

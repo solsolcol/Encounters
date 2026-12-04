@@ -1,0 +1,276 @@
+[
+ {
+  "name": "u52bcafe",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "infl": 0.35,
+  "family": "bed",
+  "where": "CAFE bed: inside the cafe after closing (the opening, play, the call, the confession, endings A to C inside)",
+  "prompt": "Inside a small closed neighbourhood cafe late at night: the low steady hum of a drinks fridge, an aircon unit's soft whir, and through the shop's glass front the muffled street outside, light traffic now and then, a quiet steady indoor ambience. Clear in the middle and high frequencies, no deep sub bass. No voice, no words, no music."
+ },
+ {
+  "name": "u52blane",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "infl": 0.35,
+  "family": "bed",
+  "where": "BACK LANE bed: ending C, the bin in the back lane under one lamp",
+  "prompt": "A narrow back lane behind Singapore shophouses late at night: water trickling in a concrete drain, the rattling hum of aircon compressor units on the walls, a far-off traffic wash, an occasional distant cat, quiet and slightly eerie. Clear in the middle and high frequencies, no deep sub bass. No voice, no words, no music."
+ },
+ {
+  "name": "u52bstop",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "infl": 0.35,
+  "family": "bed",
+  "where": "BUS STOP bed: ending D, an empty bus stop on a wide road late at night",
+  "prompt": "An empty bus stop beside a wide city road late at night: the electrical buzz of sodium street lamps, very sparse distant traffic, a faint breeze, crickets in the grass verge, lonely and still. Clear in the middle and high frequencies, no deep sub bass. No voice, no words, no music."
+ },
+ {
+  "name": "u52bthai",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "infl": 0.35,
+  "family": "bed",
+  "where": "THAILAND bed: Pho's small teak room at night, heard through and around the call",
+  "prompt": "A small wooden room in rural Thailand at night with the window open: dense insects and crickets outside, a gecko calling now and then, the soft steady whir of an old electric fan, calm and warm. Clear in the middle and high frequencies, no deep sub bass. No voice, no words, no music."
+ },
+ {
+  "name": "u52creak",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the tug of war: the taut line's creak as he pulls (rising)",
+  "prompt": "A thick taut rope creaking and straining under heavy tension, slowly tightening, fibres stretching, a rising groaning creak."
+ },
+ {
+  "name": "u52yank",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the tug of war: the surge, the line yanked back hard",
+  "prompt": "A sudden hard yank of a taut rope, a sharp snapping jerk and a whip-like thud, short and violent."
+ },
+ {
+  "name": "u52oof",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 3,
+  "infl": 0.5,
+  "where": "the tug of war: the breath knocked out of him on a surge held through",
+  "prompt": "A man's sharp involuntary exhale as the wind is knocked out of him, a short grunt of breath, close, no words."
+ },
+ {
+  "name": "u52cup",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the opening: the cup rattling on its saucer as his arm trembles",
+  "prompt": "A ceramic coffee cup rattling and chattering on its saucer on a table, trembling faster and faster, close."
+ },
+ {
+  "name": "u52fridge",
+  "secs": 10,
+  "loop": true,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the cafe: a drinks fridge's hum (the opening; drops out under the drone at the turn)",
+  "prompt": "The steady low electric hum of a glass-door drinks fridge in a quiet shop, a faint compressor buzz, constant. Clear in the middle and high frequencies, no deep sub bass."
+ },
+ {
+  "name": "u52espresso",
+  "secs": 6,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the cafe: the espresso machine ticking and hissing softly as it cools after closing",
+  "prompt": "An espresso machine cooling down after closing: small metallic ticks and pings, a faint last hiss of steam, quiet, in an empty cafe."
+ },
+ {
+  "name": "u52bus",
+  "secs": 8,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.4,
+  "where": "the street through the glass / ending A's first bus at first light: a far bus passing",
+  "prompt": "A city bus passing on a road some distance away, its diesel engine rising and fading, heard from inside a shop through glass. Clear in the middle and high frequencies, no deep sub bass."
+ },
+ {
+  "name": "u52moto",
+  "secs": 5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.4,
+  "where": "the street: a motorbike passing far off",
+  "prompt": "A small motorbike passing by on a street outside some distance away at night, buzzing past and fading. Clear in the middle and high frequencies, no deep sub bass."
+ },
+ {
+  "name": "u52hawker",
+  "secs": 10,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.35,
+  "where": "across the road: a hawker centre's clatter (ending A as it switches on at first light; far, through glass)",
+  "prompt": "A hawker centre across the road heard faintly from a distance in the early morning: woks and metal ladles clattering, plates and cups, stalls opening up, a distant busy murmur of activity, no clear voices. Clear in the middle and high frequencies, no deep sub bass."
+ },
+ {
+  "name": "u52sign",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the opening: the sign on the glass door flipped to CLOSED",
+  "prompt": "A small hanging plastic sign on a glass shop door being flipped over, a light clack and tap against the glass."
+ },
+ {
+  "name": "u52chairs",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the opening: chairs going up on the tables",
+  "prompt": "Wooden cafe chairs being lifted and turned upside down onto tables, two soft wooden knocks and scrapes."
+ },
+ {
+  "name": "u52tslide",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "play: the table slid away from him",
+  "prompt": "A small wooden cafe table being dragged a short distance across a tiled floor, a quick scrape."
+ },
+ {
+  "name": "u52drone",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the turn and play: the low drone that takes the fridge's place (Spirit Vision's presence)",
+  "prompt": "A dark low unsettling drone with a slow pulsing throb, an oppressive presence filling a small room, cold and wrong. Clear in the middle and high frequencies, no deep sub bass. No voice, no words, no music."
+ },
+ {
+  "name": "u52vcall",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the call: a video call ringing out (generic tone)",
+  "prompt": "A generic smartphone video call ringing tone, a soft repeating electronic two-note ring, from a phone speaker."
+ },
+ {
+  "name": "u52vjoin",
+  "secs": 1,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the call: the call connecting",
+  "prompt": "A short soft electronic chime of a video call connecting on a smartphone."
+ },
+ {
+  "name": "u52vend",
+  "secs": 1,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the call: the call ending",
+  "prompt": "A short soft descending electronic blip of a video call ending on a smartphone."
+ },
+ {
+  "name": "u52tap",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "sit with him: water from the tap into a glass",
+  "prompt": "Water running from a sink tap into a drinking glass, filling it, then the tap turned off."
+ },
+ {
+  "name": "u52glass",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "sit with him: the glass set down on the table",
+  "prompt": "A glass of water set down gently on a wooden table, a soft knock."
+ },
+ {
+  "name": "u52case",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the confession: the amulet in its clear plastic case set on the table",
+  "prompt": "A small clear plastic amulet case set down on a wooden table, a light hard plastic click."
+ },
+ {
+  "name": "u52napkin",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "ending A: the napkin folded over it",
+  "prompt": "A paper napkin being unfolded and folded over a small object, soft paper rustle."
+ },
+ {
+  "name": "u52bin",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "ending C: the lid of a large rubbish bin in the back lane, lifted and dropped",
+  "prompt": "The heavy plastic lid of a large wheeled rubbish bin lifted and dropped shut in an outdoor lane, a hollow bang."
+ },
+ {
+  "name": "u52msg",
+  "secs": 1,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "ending A: a message sent / a voice note arriving",
+  "prompt": "A short soft smartphone message notification sound, a gentle pop."
+ },
+ {
+  "name": "u52phonering",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "endings B and D: his phone ringing",
+  "prompt": "A smartphone ringing with a generic simple ringtone, on vibrate and ringing, close."
+ },
+ {
+  "name": "u52run",
+  "secs": 5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "ending D: running back along the empty street",
+  "prompt": "Footsteps of a man running fast on a concrete pavement at night, hurried, getting breathless."
+ },
+ {
+  "name": "u52door",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the opening and ending D: the cafe's glass door pushed open (a small bell)",
+  "prompt": "A glass shop door pushed open, a small brass bell above it jingling."
+ },
+ {
+  "name": "u52pant",
+  "secs": 6,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "the call's start: spent against the counter, breathing hard (as after a run)",
+  "prompt": "A man breathing hard and heavily, exhausted after a long struggle, slowly catching his breath, close, no words."
+ }
+]

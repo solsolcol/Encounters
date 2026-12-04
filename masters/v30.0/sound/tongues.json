@@ -1,0 +1,53 @@
+[
+ {
+  "name": "u52pee",
+  "secs": 12,
+  "loop": true,
+  "takes": 4,
+  "infl": 0.55,
+  "family": "tongue",
+  "where": "THE PEE'S MURMUR: low, guttural, wordless, close and wrong (Spirit Vision over him in play; the drone's voice; ending C's and D's return)",
+  "prompt": "A low guttural wordless murmuring very close to the ear, a throaty growling mutter that rises and sinks, wet and wrong, inhuman under a human breath, slow, menacing, no words, no music.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "name": "u52thep",
+  "secs": 13,
+  "loop": false,
+  "takes": 3,
+  "family": "tongue",
+  "where": "PHO'S THEP, first asking: syllables in his own voice",
+  "prompt": "[softly] [slowly] Ahnn... thaa reh... ohhm... naa saa... ohhh... thee raa... ahhhn... mmmm... naa thoh... ohhm... reh saa... ahhhn...",
+  "model": "eleven_v4 Pho xYmBpJREC3WfqEFpbPvO"
+ },
+ {
+  "name": "u52thep2",
+  "secs": 12,
+  "loop": false,
+  "takes": 3,
+  "family": "tongue",
+  "where": "PHO'S THEP, second asking: a hum in his own voice",
+  "prompt": "[humming softly] [slowly] Mmmmm... mmm mmmmm... hmmmm... mmmm mmm... mmmmmm... hmmm mmm... mmmmm...",
+  "model": "eleven_v4 Pho xYmBpJREC3WfqEFpbPvO"
+ },
+ {
+  "name": "u52thepsrc",
+  "secs": 14,
+  "loop": false,
+  "takes": 4,
+  "family": "tongue",
+  "where": "a generated wordless murmur, the source for the voice changer",
+  "prompt": "A calm old man murmuring softly and evenly under his breath, a slow warm steady wordless incantation, unhurried, close and intimate, soft rising and falling tones, no words, no singing, no music.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "name": "u52thep3",
+  "secs": 14,
+  "loop": false,
+  "takes": 2,
+  "family": "tongue",
+  "where": "u52thepsrc b through the voice changer into Pho's voice",
+  "prompt": "(eleven_multilingual_sts_v2, voice xYmBpJREC3WfqEFpbPvO, source u52thepsrc_b)",
+  "model": "eleven_multilingual_sts_v2"
+ }
+]
