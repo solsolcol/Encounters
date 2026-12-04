@@ -374,6 +374,10 @@
     /* ================================================================ PLAY III · SIT WITH HIM (the plan's 5, beat 6) */
     function sitBegin(found) {
       lookAt0(LOOK_OF.sit); warm('sit'); darrenBack();
+      /* (the table and his chair back between them, in the black after the call: build 8, found by the real play-through.
+         Only a Continue (applyPhase) put them back; played through, the table stayed slid clear from the tug of war, and at
+         the question the amulet and the glass stood in the air where its top should be) */
+      safe52.tableK = 0; tableAt(0);
       WORLD.glassOn(found.includes('s')); WORLD.amuletAt(found.includes('s') ? 'table' : 'shelf'); WORLD.parcelAt('none');
       for (const c of found) play.found.add(c);
       if (WORLD.clock) WORLD.clock(clockOf(1));
