@@ -366,6 +366,10 @@ await p.evaluate(() => { const E = window.__enc; window.__sanTrace = []; let ls 
     if (ls === null || Math.abs(s - ls) >= 3 || st !== lst) { window.__sanTrace.push([Math.round(performance.now() / 1000), s, st, window.__lbl || '']); ls = s; lst = st; } }, 500); });
 const lbl = (l) => p.evaluate(x => { window.__lbl = x; }, l);
 await lbl('own');
+/* (build 10: where a loss comes, named: the section's label and the page's second, read by the tag button's parts; the
+   fixture's ghost drains sanity by the clock, and on this box two runs of six fainted somewhere no pin held) */
+await p.evaluate(() => { window.__lostWatch = setInterval(() => { if (!window.__lostAt && window.__enc.getState() === 'lost')
+  window.__lostAt = (window.__lbl || '') + ' at ' + Math.round(performance.now() / 1000) + ' s'; }, 250); });
 K.ownSeam = await p.evaluate(async () => {
   const E = window.__enc, R = {};
   const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
@@ -2902,6 +2906,7 @@ const gateDrag = async (k, id = 21) => { const L = k * 0.34 * C.h, y0 = C.y + L 
   G = await tag();
   K.gateNeverLocks = r.unopened === 1 && r.ok === false && G.idle.join() === '0' && G.reps.length === 1 && G.reps[0].again === false;
 }
+await lbl('tug');
 /* S83 · THE TUG OF WAR (v30.0), PULL IT OUT: hold to draw the knot out along a line from his grip to the point the chapter
    gives; every pull-back warned (the line dark and trembling) before it yanks; held through, it costs (through evCut); let go
    in time, it is answered; strength drains while held and its end always comes; the knot never passes the cap. Each by REAL
@@ -3016,6 +3021,7 @@ K.tugAbsent = await p.evaluate(() => { const el = document.getElementById('evTug
 }
 console.log('tug:', JSON.stringify(Object.fromEntries(Object.entries(K).filter(([k]) => /^tug/.test(k)))));   // (said here too, so a later section's failure cannot hide them)
 
+await lbl('rhythm');
 /* S84 · THE RHYTHM GAME (v30.0, R23 and R24): three lanes, bars held from head to tail, graded at both ends; a bar let pass
    is missed, one held past its end is held through (each pulls the knot back, tears his strength and is paid through evCut),
    one let go too soon is dropped (nothing paid); a key per lane on a desktop (J K L), a finger per lane on a phone (the
@@ -3113,6 +3119,7 @@ console.log('rhythm:', JSON.stringify(Object.fromEntries(Object.entries(K).filte
    drained her sanity to a faint, and the tag block's first check found its button under the loss card: build 10's run read
    state 'lost', body.cardup. Held off, __noPin, only while the slip's floor is read) */
 await p.evaluate(() => { window.__enc.stats.sanity = 100; });
+await lbl('surface');
 /* S39 · SURFACE: a finger dragging up climbs back; left alone it slips — sanity paid, never under the floor — and
    after `secs` it gives up for him (never a soft-lock) */
 r = await runEvent({ kind: 'surface', secs: 40, start: 0.3, sink: 0.04, pull: 0.04, goal: 0.8, hold: 0.2, lead: 0.2 }, async () => {
@@ -3169,6 +3176,7 @@ for (const [kind, pic, extra] of [['craft', 'twist', { steps: [{ g: 'tap' }] }],
   });
   K['brief_' + kind] = shown && r.ok === true;
 }
+await lbl('noskip');
 /* S41 · a film with noSkip: past the 3.0 s mark there is no Skip button, and the keys and the skip do nothing; it
    ends by itself and hands back. The same film without it shows its Skip (unchanged). */
 K.noSkipFilm = await p.evaluate(() => { const e = window.__enc; window.__filmDone = null;
@@ -3202,6 +3210,7 @@ K.sealedBefore = await p.evaluate(() => {
     return st.sealedBefore('ch1') === true && st.sealedBefore('ch2') === false;
   } finally { if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); }
 });
+await lbl('poses');
 /* S40 · THE POSES. From idle, asking for k 0 writes nothing at all (bit for bit); every pose draws (the arm moves, a
    two-handed pose shows the left hand, a one-handed one does not); eased in and back out, the arm ends EXACTLY where
    it began; kit.pray on over a pose eases to the clasp and hands it to kit.pray; the child's clasp is lower; the
