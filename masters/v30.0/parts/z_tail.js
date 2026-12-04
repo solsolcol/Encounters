@@ -49,33 +49,76 @@
     c.keepFade = true; c.endFade = 1;
   }
 
-  /* THE CALL (beat 4; about 2 min when built): from the tug of war's end, into the teaching */
+  /* THE CALL (the plan's 5, beat 4): from the tug of war's end, into the teaching. Its pictures c_yfilm.js picCall */
   const CL52 = (() => {
-    const T = tl(0.6, [['zv52c1', 0.8], ['zv52c2', 0.6], ['@thai'], [0.6], ['ph52c1', 1.2], ['@murmur'], [3.0], ['zv52c3', 2.0], ['ph52c2', 0.8]]);
+    const T = tl(0.6, [[0.9], ['zv52c1', 0.7], ['zv52c2', 0.3], [2.4], ['@thai'], [0.7], ['ph52c1', 0.6], ['@turn'], [1.6], ['@murmur'], [3.2],
+                       ['zv52c3', 2.6], ['@lift'], [3.4], ['ph52c2', 1.2]]);
     return T;
   })();
   function filmCall(c, s, api) {
-    const { tr, step, fade, rawK, stage } = api, T = CL52, F = stage.films.films.call;
+    const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = CL52, F = stage.films.films.call;
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    fade(0, 0.6, 1, 0);
-    for (const key of SAID.call) step(T[key], () => capLine(api, key));
+    fade(0, 0.7, 1, 0);
+    /* the café spent and quiet: the fridge, his breath, the music of the call under it until the murmur */
+    sfx(0.0, 'u52fridge', 0.45);
+    sfx(0.2, 'u52pant', 0.85);
+    sfx(0.6, 'u52m4call', 0.55);
+    sfx(T.zv52c1, 'zv52c1', 1);                                                // "Forty-five minutes later it was still there, and I was completely spent. ..."
+    sfx(T.zv52c1 + 1.0, 'u52clock', 0.6);                                     // (the clock over the bench: its tick)
+    sfx(T.zv52c2, 'zv52c2', 1);                                                // "In the end I had no choice but to video call Pho in Thailand."
+    sfx(T.zv52c2 + 1.9, 'u52vcall', 0.7);                                     // the call ringing out
+    sfx(T.zv52c2 + 3.1, 'u52vcall', 0.7);
+    sfx(T.zv52c2 + 4.3, 'u52vcall', 0.7);
+    sfx(T.zv52c2 + 5.5, 'u52vcall', 0.7);
+    /* THAILAND: Pho answers, his room at night */
+    sfx(T.thai, 'u52vjoin', 0.8);
+    sfx(T.thai, 'u52bthai', 0.55);
+    sfx(T.thai + 0.9, 'u52gecko', 0.5);
+    sfx(T.ph52c1, 'ph52c1', 1);                                                // "Turn the phone. Let me see him."
+    /* his murmur through the phone: the gold */
+    sfxFade(T.murmur - 0.4, T.murmur + 2.0, 'u52m4call');
+    sfx(T.murmur - 0.3, 'u52vison', 0.7);
+    sfx(T.murmur, 'u52thep', 1);
+    sfx(T.murmur + 0.2, 'u52m5lift', 0.5);
+    sfx(T.murmur + 1.0, 'u52zmurmur', 0.32);
+    sfx(T.murmur + 1.0, 'u52pee', 0.35);
+    sfxFade(T.murmur + 3.0, T.murmur + 8.0, 'u52pee');
+    sfx(T.zv52c3, 'zv52c3', 1);                                                // "It was the same language I'd murmured myself, the night my Lersi came in."
+    sfxFade(T.lift - 1.0, T.lift + 2.0, 'u52zmurmur');
+    /* his eyes come back */
+    sfx(T.lift + 0.1, 'u52breath', 0.8);
+    sfx(T.lift + 0.8, 'u52visoff', 0.6);
+    sfx(T.ph52c2, 'ph52c2tel', 1);                                             // "Okay. It's gone. I told it, when I come back, I will settle with it. ..." (through the phone)
+    sfxFade(T.end - 1.0, T.end, 'u52m5lift');
+    sfxFade(T.end - 1.0, T.end, 'u52bthai');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keep.view = true;
   }
 
-  /* THE TEACHING (beat 5; about 60 s when built): Pho still on the call, before Darren is up; into sit with him */
+  /* THE TEACHING (the plan's 5, beat 5): Pho still on the call, before Darren is up; into sit with him. Its pictures picTeach */
   const TC52 = (() => {
-    const T = tl(0.3, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['ph52t3', 0.8], ['ph52t4', 1.0], ['@black']]);
+    const T = tl(0.4, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['ph52t3', 0.8], ['ph52t4', 1.0], ['@black']]);
     T.end = T.black + 1.0;
     return T;
   })();
   function filmTeach(c, s, api) {
-    const { tr, step, fade, rawK, stage } = api, T = TC52, F = stage.films.films.teach;
+    const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = TC52, F = stage.films.films.teach;
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    for (const key of SAID.teach) step(T[key], () => capLine(api, key));
+    sfx(0.0, 'u52fridge', 0.4);
+    sfx(0.0, 'u52bthai', 0.45);
+    sfx(T.zv52t1, 'zv52t1', 1);                                                // "What was that? What did you say to it?"
+    sfx(T.ph52t1, 'ph52t1', 1);                                                // "That one I used is Thep. ..."
+    sfx(T.ph52t1 + 6.0, 'u52gecko', 0.4);
+    sfx(T.ph52t2, 'ph52t2', 1);                                                // "You heard it, right? ..."
+    sfx(T.ph52t2 + 4.0, 'u52breath', 0.5);
+    sfx(T.ph52t3, 'ph52t3', 1);                                                // "Next time, don't keep fighting it by yourself. ..."
+    sfx(T.ph52t4, 'ph52t4tel', 1);                                             // "Stay with him tonight." (through the phone)
+    sfx(T.ph52t4 + SECS.ph52t4 + 0.2, 'u52vjoin', 0.6);                       // (the call ends)
     fade(T.black, T.end - 0.15, 0, 1);
+    sfxFade(T.black, T.end - 0.15, 'u52fridge');
+    sfxFade(T.black, T.end - 0.15, 'u52bthai');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
   }

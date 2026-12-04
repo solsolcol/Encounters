@@ -140,6 +140,24 @@
     /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
     function lieTilt(P, on) { if (!P || !P.model) return; if (on && P.lieQuat) P.model.quaternion.copy(P.lieQuat); else P.model.quaternion.identity(); }
 
+    /* ================================================================ WHAT SPIRIT VISION SEES ON HIM (the plan's 5, beats 2 to
+       4): the thing that holds him as a dark glow over his body (the Pee: a deep bruised violet, flickering, seen only in
+       Spirit Vision: ctx.spiritAura, the fiftieth seam's own glow), and in the call Grandmaster Pho's GOLD laid over him as the
+       dark lifts (gold is Pho's alone: v25.5). Each laid once on his body when it is ready, both drawn only where Spirit
+       Vision reaches; auraOf(dark, gold) sets how much of each (0..1): play's phases and the call's clock call it */
+    const AURA = { dark: null, gold: null, want: [1, 0] };
+    const PEE_VIOLET = 0x6a2fb0, PHO_GOLD = 0xffd27a;
+    whenReady(cast.darren, (P) => {
+      if (!ctx.spiritAura) return;
+      AURA.dark = ctx.spiritAura(P.model, { color: PEE_VIOLET, fill: 0.1, rim: 1.6, power: 2.2, flicker: 0.22, xray: 0.25 });
+      AURA.gold = ctx.spiritAura(P.model, { color: PHO_GOLD, fill: 0.08, rim: 1.7, power: 1.9, flicker: 0.08, xray: 0.35 });
+      auraOf(AURA.want[0], AURA.want[1]); });
+    function auraOf(dark, gold) {
+      AURA.want = [dark, gold];
+      if (AURA.dark) { AURA.dark.set('uAlpha', dark); AURA.dark.set('uFill', 0.1 * dark); }
+      if (AURA.gold) { AURA.gold.set('uAlpha', gold); AURA.gold.set('uFill', 0.08 * gold); }
+    }
+
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Grandmaster Pho is always in
        his room in Thailand (only the call's shots see it); Darren is at his station of the phase */

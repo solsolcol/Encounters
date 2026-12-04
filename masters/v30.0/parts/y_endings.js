@@ -17,39 +17,134 @@
      warm scan and chaptertest read), none written past the film's last track (v12.3). */
 
   /* the message he sends Grandmaster Pho in ending A: WRITTEN on his phone's screen (the plan's 8 A), art in the world, never
-     said (TODO-FILM: drawn on the phone; shown here as a caption until then) */
+     said (drawn on his phone: c_yfilm.js phone2Screen 'message') */
   const MSG_A = 'He’ll go and settle it. With you, when you’re back.';
-  /* each ending's clock: its lines in the script's order (SAID), each after the one before with a breath between */
-  const END52 = (() => {
-    const out = {};
-    for (const k of ['A', 'B', 'C', 'D']) {
-      const list = [];
-      if (k === 'A') list.push(['@msg'], [3.2]);
-      for (const key of SAID['end' + k]) list.push([key, 0.7]);
-      list.push([1.2], ['@black']);
-      const T = tl(0.6, list); T.end = T.black + 1.4;
-      out[k] = T;
-    }
-    return out;
-  })();
-  /* a line shown as a caption while its take has not landed, on the film's own call (a skip runs it in order) */
-  function capLine(api, key) {
-    const K = api.kit, L = LINES[key];
-    if (K && K.captions && L) K.captions([{ at: 0, end: (SECS[key] || 2.5) + 0.3, text: L[2], sub: WHO[L[0]] || '' }]);
-  }
-  function capText(api, text, secs) { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: secs, text, sub: '' }]); }
-  function ending(k, c, s, api) {
-    const { tr, step, fade, rawK, stage } = api, T = END52[k], F = stage.films.end(k, T.end);
-    step(0, () => F.begin(api, s));
-    tr(0, T.end, (kk, t) => F.frame(t), rawK);
+  /* EACH ENDING'S CLOCK (built by tl() from SECS: v5.15) and its marks, which its pictures read (c_yfilm.js END_PICS) */
+  const END52 = {
+    /* A: the napkin; the top shelf; his message and Pho's voice note; Darren's two lines and his; asleep; the window at first light */
+    A: (() => { const T = tl(0.6, [['@wrap'], [2.6], ['@shelf'], [2.8], ['@msg'], [3.2], ['ph52ea1', 0.9], ['dr52ea1', 0.9], ['dr52ea2', 0.7], ['zv52ea1', 1.4],
+                                   ['@sleep'], [3.2], ['@window'], [2.4], ['zv52ea2', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
+    /* B: Darren on speaker to the maker; Pho calls him; Darren calls the maker back; his thought */
+    B: (() => { const T = tl(0.6, [['@dial'], [2.6], ['am52eb1', 0.9], ['@pho'], [2.2], ['ph52eb1', 0.6], ['zv52eb1', 1.0], ['@back'], [2.4], ['dr52eb1', 0.6],
+                                   ['am52eb2', 1.2], ['@after'], [0.6], ['zv52eb2', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
+    /* C: the back lane, the bin; the pressure; it comes back up out of the bin; Pho on the phone; the top shelf; asleep */
+    C: (() => { const T = tl(0.6, [['@lane'], [2.8], ['@drop'], [1.4], ['@press'], [3.6], ['@fetch'], [2.6], ['@call'], [1.0], ['ph52ec1', 1.0], ['@shelf'], [2.8],
+                                   ['@sleep'], [2.2], ['zv52ec1', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
+    /* D: kept by the till; the empty street; the bus stop and the cold; Darren's call; running back; through the glass; Pho's
+       murmur through the phone until it lets go; his thought */
+    D: (() => { const T = tl(0.6, [['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
+                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [8.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
+                T.end = T.black + 1.6; return T; })()
+  };
+  function endBegin(k, api, s) { const F = api.stage.films.end(k, END52[k]); F.begin(api, s); return F; }
+  function scEndA(c, s, api) {
+    const { tr, step, sfx, sfxFade, fade, rawK } = api, T = END52.A; let F = null;
+    step(0, () => { F = endBegin('A', api, s); });
+    tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
-    if (k === 'A') step(T.msg, () => capText(api, MSG_A, 3.0));
-    for (const key of SAID['end' + k]) step(T[key], () => capLine(api, key));
+    sfx(0.0, 'u52fridge', 0.35);
+    sfx(0.6, 'u52m7endA', 0.55);
+    sfx(T.msg + 2.6, 'u52vjoin', 0.5);                                         // (the message sent)
+    sfx(T.ph52ea1, 'ph52ea1tel', 1);                                           // Pho's voice note: "Okay. Good. Keep it up there. ..."
+    sfx(T.dr52ea1, 'dr52ea1', 1);                                              // "Three years I just pretended it wasn't there."
+    sfx(T.dr52ea2, 'dr52ea2', 1);                                              // "Sorry ah, for tonight."
+    sfx(T.zv52ea1, 'zv52ea1', 1);                                              // "Don't be sorry. Go and sleep."
+    sfx(T.sleep + 0.6, 'u52clock', 0.4);
+    sfxFade(T.window - 0.6, T.window, 'u52fridge');
+    sfx(T.window, 'u52koel', 0.55);
+    sfx(T.window + 0.8, 'u52hawker', 0.4);
+    sfx(T.window + 2.2, 'u52mynah', 0.45);
+    sfx(T.zv52ea2 - 0.4, 'u52bus', 0.3);
+    sfx(T.zv52ea2, 'zv52ea2', 1);                                              // "I had the connection. I could receive the signal. ..."
     fade(T.black, T.end - 0.2, 0, 1);
-    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+    sfxFade(T.black, T.end - 0.2, 'u52m7endA');
+    step(T.end, () => { if (F) F.end(); });
     c.endFade = 1; c.keepFade = true;
   }
-  function scEndA(c, s, api) { ending('A', c, s, api); }
-  function scEndB(c, s, api) { ending('B', c, s, api); }
-  function scEndC(c, s, api) { ending('C', c, s, api); }
-  function scEndD(c, s, api) { ending('D', c, s, api); }
+  function scEndB(c, s, api) {
+    const { tr, step, sfx, sfxFade, fade, rawK } = api, T = END52.B; let F = null;
+    step(0, () => { F = endBegin('B', api, s); });
+    tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
+    fade(0, 0.6, 1, 0);
+    sfx(0.0, 'u52fridge', 0.35);
+    sfx(0.6, 'u52m7endB', 0.5);
+    sfx(T.dial + 0.4, 'u52vcall', 0.55);                                       // Darren's phone on the table, on speaker, ringing out
+    sfx(T.dial + 1.6, 'u52vcall', 0.55);
+    sfx(T.am52eb1, 'am52eb1tel', 1);                                           // the maker: "Hello? ... Ah, it's you. Long time. ..."
+    sfx(T.pho, 'u52phonering', 0.8);                                           // his own phone: Pho
+    sfx(T.pho + 1.1, 'u52phonering', 0.8);
+    sfx(T.ph52eb1, 'ph52eb1tel', 1);                                           // "He called the master already? ..."
+    sfx(T.zv52eb1, 'zv52eb1', 1);                                              // "Okay. I'll tell him."
+    sfx(T.back + 0.5, 'u52vcall', 0.55);                                       // Darren calls the maker back
+    sfx(T.dr52eb1, 'dr52eb1', 1);                                              // "Sorry uncle, can I come a bit later? ..."
+    sfx(T.am52eb2, 'am52eb2tel', 1);                                           // "No problem. Come when you're ready."
+    sfx(T.zv52eb2, 'zv52eb2', 1);                                              // "I'd asked Pho to step in, and then I tried to go around him. ..."
+    fade(T.black, T.end - 0.2, 0, 1);
+    sfxFade(T.black, T.end - 0.2, 'u52m7endB');
+    sfxFade(T.black, T.end - 0.2, 'u52fridge');
+    step(T.end, () => { if (F) F.end(); });
+    c.endFade = 1; c.keepFade = true;
+  }
+  function scEndC(c, s, api) {
+    const { tr, step, sfx, sfxFade, fade, rawK } = api, T = END52.C; let F = null;
+    step(0, () => { F = endBegin('C', api, s); });
+    tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
+    fade(0, 0.6, 1, 0);
+    sfx(0.0, 'u52blane', 0.5);
+    sfx(0.6, 'u52m7endC', 0.5);
+    sfx(T.drop + 0.35, 'u52bin', 0.9);                                         // the lid comes down on it
+    sfx(T.press, 'u52pee', 0.7);                                               // the murmur, louder; the pressure
+    sfx(T.press + 0.2, 'u52drone', 0.5);
+    sfx(T.press + 0.4, 'u52heart', 0.6);
+    sfx(T.press + 1.4, 'u52heart', 0.6);
+    sfx(T.press + 2.4, 'u52heart', 0.6);
+    sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52pee');
+    sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52drone');
+    sfx(T.call, 'u52vjoin', 0.6);
+    sfx(T.ph52ec1, 'ph52ec1tel', 1);                                           // "Don't throw it. Throwing doesn't settle anything, ..."
+    sfxFade(T.shelf - 0.4, T.shelf + 0.4, 'u52blane');
+    sfx(T.shelf, 'u52fridge', 0.3);
+    sfx(T.sleep + 0.4, 'u52clock', 0.4);
+    sfx(T.zv52ec1, 'zv52ec1', 1);                                              // "I should never have told him to throw it away."
+    fade(T.black, T.end - 0.2, 0, 1);
+    sfxFade(T.black, T.end - 0.2, 'u52m7endC');
+    sfxFade(T.black, T.end - 0.2, 'u52fridge');
+    step(T.end, () => { if (F) F.end(); });
+    c.endFade = 1; c.keepFade = true;
+  }
+  function scEndD(c, s, api) {
+    const { tr, step, sfx, sfxFade, fade, rawK } = api, T = END52.D; let F = null;
+    step(0, () => { F = endBegin('D', api, s); });
+    tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
+    fade(0, 0.6, 1, 0);
+    sfx(0.0, 'u52fridge', 0.35);
+    sfx(T.dr52ed1, 'dr52ed1', 1);                                              // "Okay. I'll just be more careful."
+    sfx(T.hang + 0.4, 'u52m7endD', 0.5);
+    sfx(T.leave, 'u52door', 0.7);
+    sfxFade(T.leave, T.leave + 0.8, 'u52fridge');
+    sfx(T.leave + 0.3, 'u52bstop', 0.45);
+    sfx(T.leave + 1.6, 'u52moto', 0.3);
+    sfx(T.cold, 'u52pee', 0.45);                                               // the cold on the back of his neck; the murmur, closer
+    sfx(T.cold + 0.2, 'u52breath', 0.5);
+    sfx(T.ring, 'u52phonering', 0.85);
+    sfx(T.ring + 1.1, 'u52phonering', 0.85);
+    sfx(T.dr52ed2, 'dr52ed2tel', 1);                                           // "Bro, I don't feel so good. I think it's..."
+    sfxFade(T.run - 0.2, T.run + 0.6, 'u52pee');
+    sfx(T.run, 'u52run', 0.85);
+    sfxFade(T.glass - 0.4, T.glass + 0.4, 'u52bstop');
+    sfx(T.glass + 0.2, 'u52pee', 0.55);
+    sfx(T.inside, 'u52door', 0.6);
+    sfx(T.inside + 0.4, 'u52fridge', 0.3);
+    sfx(T.murmur, 'u52vjoin', 0.6);
+    sfx(T.murmur + 0.4, 'u52thep', 0.9);                                       // Pho's murmur through the phone, until it lets go
+    sfxFade(T.murmur + 6.4, T.murmur + 7.8, 'u52thep');                       // (his murmur done before he speaks: one voice at a time)
+    sfxFade(T.murmur + 2.0, T.murmur + 5.0, 'u52pee');
+    sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
+    sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
+    sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I told him to keep it because the shop was doing well. That was a mistake."
+    fade(T.black, T.end - 0.2, 0, 1);
+    sfxFade(T.black, T.end - 0.2, 'u52m7endD');
+    sfxFade(T.black, T.end - 0.2, 'u52fridge');
+    step(T.end, () => { if (F) F.end(); });
+    c.endFade = 1; c.keepFade = true;
+  }

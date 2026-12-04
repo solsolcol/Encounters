@@ -1225,6 +1225,37 @@
     }
     frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12');
 
+    /* ================================================================ THE AMULET, THE GLASS AND THE PARCEL (the plan's 5, beat 6;
+       its 8): Darren's Yin amulet (THINGS' w52amulet, 0.105 tall) stands on the lower board of the owner's shelf by the till
+       until he brings it to the table; set on the table it lies on its back between them. The glass of water he brings
+       (w52glass) on the table by Darren once he sits. Ending A's parcel: the amulet wrapped in a paper napkin, a small white
+       bundle made in code (a few rounded shapes, the napkin's paper white). The heights are the boards' and the table's own
+       tops, measured (tools/probes/e5c2top.mjs: the shelf's boards 1.415 and 1.775, the table 0.754) */
+    const SET = { shelfLow: 1.415, shelfTop: 1.775, table: 0.754 };
+    things.amulet = stand('w52amulet', SHELF.x, SET.shelfLow, -4.62, Math.PI / 2, { parent: cafeG });
+    things.amulet.name = "Darren's Yin amulet";
+    things.glassT = stand(WK.glass, TABLE.x + 0.16, SET.table + 0.001, TABLE.z - 0.14, 0, { parent: cafeG });
+    things.glassT.name = 'the glass of water (on the table)'; things.glassT.visible = false;
+    /* (R20's pictures: a parcel made in code read as a grey block. The amulet stands instead on a clean paper napkin, THINGS'
+       w52napkin folded again to three fifths of its square, which fits the top board's one clear gap between the plates and the
+       books, measured: z -4.74 to -4.88) */
+    things.parcel = stand('w52napkin', TABLE.x + 0.06, SET.table + 0.001, TABLE.z + 0.04, 0.5, { parent: cafeG, done: (m) => { m.scale.x *= 0.6; m.scale.z *= 0.6; } });
+    things.parcel.name = 'the napkin under the amulet'; things.parcel.visible = false;
+    /* where the amulet is: 'shelf' (the lower board by the till), 'table' (on its back between them), 'top' (the top board,
+       away from everything), 'none' (in the bin, or away); the parcel likewise ('table', 'top', 'none') */
+    function amuletAt(where) { const a = things.amulet; if (!a) return;
+      a.visible = where !== 'none';
+      if (where === 'table') { a.position.set(TABLE.x + 0.06, SET.table + 0.011, TABLE.z + 0.06); a.rotation.set(-Math.PI / 2, 0, 0.5); }
+      else if (where === 'top') { a.position.set(SHELF.x + 0.005, SET.shelfTop, -4.81); a.rotation.set(0, Math.PI / 2, 0); }
+      else { a.position.set(SHELF.x + 0.005, SET.shelfLow, -4.62); a.rotation.set(0, Math.PI / 2, 0); } }
+    /* the napkin with the amulet standing on it: on the table, or up on the top board (the amulet's own place set with it) */
+    function parcelAt(where) { const g = things.parcel, a = things.amulet; g.visible = where !== 'none'; if (where === 'none') return;
+      if (where === 'table') { g.position.set(TABLE.x + 0.06, SET.table + 0.001, TABLE.z + 0.04); g.rotation.set(0, 0.5, 0); }
+      else { g.position.set(SHELF.x + 0.01, SET.shelfTop + 0.001, -4.81); g.rotation.set(0, 0.1, 0); }
+      if (a) { a.visible = true; a.position.set(g.position.x, g.position.y + 0.003, g.position.z); a.rotation.set(0, Math.PI / 2, 0); } }
+    function glassOn(on) { if (things.glassT) things.glassT.visible = !!on; }
+    amuletAt('shelf');
+
     /* ================================================================ WHERE EACH PHASE PUTS HIM AND THE PEOPLE (the
        plan's 5: each phase a save, a Continue lands at its start). `at` is where he stands at the phase's start; a person's
        station is where that person is while the phase is played (y: a seat's height; `lie`: lying on his side on the bench,
@@ -1278,7 +1309,7 @@
     function worldSkyAt() { return yaw.position.x > 150 ? { x: HX, z: 0 } : null; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt,
+    const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET,
                     place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 

@@ -221,15 +221,16 @@
     /* DARREN AS THE TAKING-OVER LEFT HIM (the plan's 5, beat 2: "half-slumped on the bench seat, shaking, eyes half open,
        white"): his Taken take held in its stretch that clears the backrest (TAKEN_WIN, c_cast.js: R20), his eyes rolled up;
        laid on the bench, his lying (c_cast.js standAt), his eyes still rolled up, until the call brings him back */
-    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); }
-    function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
+    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
+    function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); auraOf(1, 0); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
     /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
     function headSpot(P) { if (!P || !P.head) return; if (P.mixer) P.mixer.update(0); P.group.updateMatrixWorld(true); const v = new THREE.Vector3(); P.head.getWorldPosition(v);
       SPOT.head.x = v.x; SPOT.head.y = v.y + 0.09; SPOT.head.z = v.z - 0.04; }
-    function darrenBack() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); darrenEyes(false); lyingSolid(false); }
+    function darrenBack() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); darrenEyes(false); lyingSolid(false); auraOf(0, 0); }
     function lyingSolid(on) { if (things.darrenSolid) things.darrenSolid.position.y = on ? 0.6 : -5; }
     function safeBegin(found) {
       lookAt0(LOOK_OF.safe); warm('safe');
+      WORLD.glassOn(false); WORLD.amuletAt('shelf'); WORLD.parcelAt('none');
       for (const c of found) play.found.add(c);
       if (play.found.has('t')) safe52.tableK = 1;
       tableAt(safe52.tableK);
@@ -308,6 +309,7 @@
     /* ================================================================ PLAY III · SIT WITH HIM (the plan's 5, beat 6) */
     function sitBegin(found) {
       lookAt0(LOOK_OF.sit); warm('sit'); darrenBack();
+      WORLD.glassOn(found.includes('s')); WORLD.amuletAt(found.includes('s') ? 'table' : 'shelf'); WORLD.parcelAt('none');
       for (const c of found) play.found.add(c);
       if (WORLD.clock) WORLD.clock(clockOf(1));
       if (kit && kit.vision) kit.vision(false);
@@ -325,10 +327,17 @@
     function sitDown() {
       if (phase !== 'sit' || play.busy || !play.found.has('w') || play.found.has('s')) return false;
       kit.objective(null, { complete: true });
-      carry(glass52, null);                                    // (set down on the table: TODO-PLAY)
-      play.busy = true;
-      say('dr52s1');                                           // the confession
-      andThen(() => { got('s'); play.busy = false; confessed(); });
+      /* (he sits down across the table from Darren in a short dip to black: the glass set down by Darren, the amulet he has
+         brought from the shelf on the table between them; his place at his chair, his eyes on Darren: v24.12) */
+      play.busy = true; const run = play.run;
+      if (kit.fade) kit.fade(1, 0.3);
+      after(0.4, () => { if (!live(run)) return;
+        carry(glass52, null); WORLD.glassOn(true); WORLD.amuletAt('table');
+        const A = STATION.ask.at; yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.2;
+        if (kit.fade) kit.fade(0, 0.6);
+        after(0.7, () => { if (!live(run)) return;
+          say('dr52s1');                                       // the confession
+          andThen(() => { got('s'); play.busy = false; confessed(); }); }); });
       return true;
     }
     /* the amulet on the table between them (TODO-THINGS: w52amulet), the thread in Spirit Vision (TODO-PLAY), the decision */
@@ -346,6 +355,7 @@
     }
     function askBegin() {
       lookAt0(LOOK_OF.ask); warm('ask');
+      WORLD.glassOn(true); WORLD.amuletAt('table'); WORLD.parcelAt('none');
       if (kit) { kit.objective(null, { complete: false }); kit.waypoint(null); }
       const run = play.run; after(1.2, () => { if (live(run)) openDecision(); });
     }
