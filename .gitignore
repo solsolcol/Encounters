@@ -136,3 +136,13 @@ masters/v29.1/ref/
 masters/v29.1/src/**
 !masters/v29.1/src/*/
 !masters/v29.1/src/*/jobs.json
+
+# v30.0 (episode 5 chapter 2): the model sources stay on this machine, as v29.0's (backed up to the sources branch by
+# tools/srcbackup.py at the release); only the Meshy ledgers are kept in git; photographs of real amulets studied for the
+# Yin amulet's model (other sites' pictures) are kept here and never committed
+masters/v30.0/src/**
+!masters/v30.0/src/*/
+!masters/v30.0/src/jobs.json
+!masters/v30.0/src/*/jobs.json
+masters/v30.0/src/**/*.lock
+masters/v30.0/ref/
