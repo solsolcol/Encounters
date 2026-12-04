@@ -17,8 +17,8 @@ kopi     w52kopi    0.068 h 1024 FILL=1,AXIS=0.0418 cup
 glass    w52glass   0.105 h 1024 -      glass
 napkin   w52napkin  0.165 l 1024 -      napkin
 till     w52till    0.42  w 1024 -      till
-counter  w52counter 2.40  w 2048 -      counter
-table    w52table   0.75  h 1024 -      table
+counter  w52counter 1.05  h 2048 -      counter
+table    w52table   0.70  w 1024 -      table
 bench    w52bench   1.80  w 2048 -      bench
 shelf    w52shelf   0.90  w 2048 -      shelf
 menu     w52menu    0.62  w 2048 -      menu
@@ -26,7 +26,7 @@ clock    w52clock   0.30  w 1024 -      clock
 sign     w52sign    0.26  w 1024 -      sign
 hook     w52hook    0.16  w 1024 -      hook
 bin      w52bin     1.07  h 1024 -      bin
-busstop  w52busstop 4.20  w 2048 -      busstop
+busstop  w52busstop 2.80  h 2048 -      busstop
 T
 ) || { echo "$n: no row"; continue; }
   set -- $row; nm=$1; key=$2; size=$3; ax=$4; px=$5; ev=$6; scr=$7

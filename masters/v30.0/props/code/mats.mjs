@@ -11,7 +11,7 @@ import fs from 'fs';
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 const F = process.argv[2]; const d = await io.read(F); let n = 0;
-const LOOK = { glass: [0.86, 0.92, 0.94, 0.20, 0.05], water: [0.80, 0.90, 0.93, 0.28, 0.02], acrylic: [0.93, 0.95, 0.95, 0.16, 0.04] };
+const LOOK = { glass: [0.86, 0.92, 0.94, 0.14, 0.05], water: [0.72, 0.84, 0.88, 0.12, 0.02], acrylic: [0.93, 0.95, 0.95, 0.16, 0.04] };
 for (const m of d.getRoot().listMaterials()) {
   const k = Object.keys(LOOK).find(k => m.getName().startsWith(k)); if (!k) continue;
   const [r, g, b, a, rough] = LOOK[k];

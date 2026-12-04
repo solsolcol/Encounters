@@ -52,9 +52,9 @@ def plastic(name, base, shade, rough=0.45, texture=150, ribs=None):
     """moulded plastic (a bin, a till): a fine matte grain, a darker scuffed tone"""
     m = M(name); co = m.coord('Object')
     g = m.noise(co, texture, detail=3); sc = m.noise(co, 5, detail=4)
-    scuff = m.math('GREATER_THAN', m.noise(m.mapping(co, scale=(1, 1, 6)), 40, detail=5), 0.62)
+    scuff = m.math('MULTIPLY', m.noise(m.mapping(co, scale=(1, 1, 6)), 40, detail=5), m.noise(co, 3, detail=2))
     c = m.mix(m.math('MULTIPLY', sc, 0.4), base, shade)
-    m.col = m.mix(m.math('MULTIPLY', scuff, 0.35), c, '#cfcfc8', 'SCREEN')
+    m.col = m.mix(m.math('MULTIPLY', scuff, 0.10), c, '#9a9a94')       # a faint scuffed sheen, never spots
     m.rough = m.math('ADD', rough, m.math('MULTIPLY', g, 0.1))
     m.height = g; m.bump_strength = 0.04; m.bump_dist = 0.0003
     return proc(m)
@@ -69,13 +69,15 @@ def paper(name, base='#f7f5ef', shade='#e6e2d6', emboss=None):
     return proc(m)
 
 def marble(name, base='#ecebe6', vein='#9a9a96', gloss=0.18):
-    """a honed white marble top: soft grey veins (distorted waves), a faint cloud under them"""
+    """a honed white marble top: a few soft grey veins (the thin level lines of a distorted noise), a faint cloud under"""
     m = M(name); co = m.coord('Object')
-    v = m.wave(m.mapping(co, rot=(0.3, 0.6, 0.9)), 3.0, dist=14.0, detail=6, dscale=1.6, kind='BANDS', axis='X', prof='SIN')
-    vv = m.math('POWER', m.math('ABSOLUTE', m.math('SUBTRACT', v, 0.5)), 0.25)
+    n = m.noise(m.mapping(co, scale=(1.0, 2.2, 1.0), rot=(0.2, 0.4, 0.7)), 2.2, detail=9, rough=0.62, dist=1.4)
+    v = m.math('ABSOLUTE', m.math('SUBTRACT', n, 0.5))
+    line = m.math('MULTIPLY', m.math('SUBTRACT', 1.0, m.math('MINIMUM', m.math('DIVIDE', v, 0.018), 1.0)), 0.55)
+    haze = m.math('MULTIPLY', m.math('SUBTRACT', 1.0, m.math('MINIMUM', m.math('DIVIDE', v, 0.08), 1.0)), 0.18)
     cloud = m.noise(co, 4, detail=5)
-    c = m.mix(m.math('MULTIPLY', m.math('SUBTRACT', 1.0, vv), 1.6), base, vein)
-    m.col = m.mix(m.math('MULTIPLY', cloud, 0.25), c, '#d9d6cd')
+    c = m.mix(m.math('ADD', line, haze), base, vein)
+    m.col = m.mix(m.math('MULTIPLY', cloud, 0.18), c, '#dcd9d0')
     m.rough = m.math('ADD', gloss, m.math('MULTIPLY', cloud, 0.08))
     m.height = m.noise(co, 300, detail=2); m.bump_strength = 0.01; m.bump_dist = 0.0002
     return proc(m)
@@ -115,7 +117,7 @@ def rubber(name, base='#1c1c1c'):
 def text_obj(name, s, size, at=(0, 0, 0), depth=0.0006, align='CENTER', rot=(math.radians(90), 0, 0), mat=None, bev=0.0):
     """a word as real geometry (letters cut and set proud), Blender's own font; rot (90, 0, 0) stands it facing -Y"""
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.size = size; cu.extrude = depth
-    cu.align_x = align; cu.align_y = 'CENTER'; cu.bevel_depth = bev; cu.resolution_u = 4
+    cu.align_x = align; cu.align_y = 'CENTER'; cu.bevel_depth = bev; cu.resolution_u = 12
     ob = link(bpy.data.objects.new(name, cu)); ob.rotation_euler = rot; ob.location = at
     bpy.context.view_layer.objects.active = ob
     for o in bpy.context.selected_objects: o.select_set(False)

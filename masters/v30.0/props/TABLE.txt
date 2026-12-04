@@ -1,0 +1,10 @@
+# v30.0 · the things of episode 5 chapter 2 made at MESHY (his way: a checked picture, then image-to-3D at its highest and
+# its remesh, ONCE each), waiting for Chad's top-up (Meshy read 109 on 4 Dec 2026, about 90 of it Darren's): name, asset
+# key, size in metres, the dimension it is sized on (h height, w width on x, l length on z), the triangle count asked of
+# Meshy's remesh, the sheets' size, the turn in degrees (settled by a photograph once made). A set picture (espresso,
+# plants) is cut apart by its connected parts after the remesh (masters/v29.0/props/mend/piece.mjs, as e5c1's ritual set).
+amulet     w52amulet    0.105 h  20000  2048  0
+espresso   w52espresso  0.70  w  30000  2048  0
+chair      w52chair     0.85  h  16000  1024  0
+plants     w52plants    -     -  40000  2048  0
+jacket     w52jacket    0.70  h  16000  2048  0

@@ -1,0 +1,7 @@
+[
+ {"name": "amulet", "kind": "prop", "image": "masters/v30.0/props/refs/amulet.png", "sym": "off"},
+ {"name": "espresso", "kind": "prop", "image": "masters/v30.0/props/refs/espresso.png"},
+ {"name": "chair", "kind": "prop", "image": "masters/v30.0/props/refs/chair.png"},
+ {"name": "plants", "kind": "prop", "image": "masters/v30.0/props/refs/plants.png", "geo": "standard", "sym": "off"},
+ {"name": "jacket", "kind": "prop", "image": "masters/v30.0/props/refs/jacket.png"}
+]

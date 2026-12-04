@@ -1,0 +1,98 @@
+[
+ {
+  "group": "things",
+  "key": "w52counter",
+  "file": "assets/w52counter.glb",
+  "note": "the service counter, made in code: 2.46 x 0.70 x 1.05 (its quartz top; the body 2.40), oak battens on the customers face (+z), the staff side (-z) open shelves and a cupboard"
+ },
+ {
+  "group": "things",
+  "key": "w52till",
+  "file": "assets/w52till.glb",
+  "note": "the till on the counter, made in code: a cash drawer 0.42 x 0.44 x 0.10, a touchscreen whose glass is its own material named screen (UV 0..1: the chapter lays the small glow on it), a card terminal; the drawer front and the screen face +z (the staff)"
+ },
+ {
+  "group": "things",
+  "key": "w52table",
+  "file": "assets/w52table.glb",
+  "note": "a cafe table, made in code: a 0.70 square honed marble top on a black cast-iron pedestal, 0.75 high"
+ },
+ {
+  "group": "things",
+  "key": "w52bench",
+  "file": "assets/w52bench.glb",
+  "note": "the bench seat along the wall, made in code: 1.80 x 0.52, its teal vinyl seat top at 0.45 (Darren lies on it), its back (-z) against the wall"
+ },
+ {
+  "group": "things",
+  "key": "w52shelf",
+  "file": "assets/w52shelf.glb",
+  "note": "the owners shelf by the till, made in code: two oak boards 0.90 x 0.20 on black brackets (0.81 tall, base the lower brackets foot), books, a coffee-bean jar (its glass a material named glass), a tea tin, saucers, a box, a ledger, a mug of pens; the amulets dish on the lower board at (0.260, 0.201, 0.000) and a brass cup hook for its cord at (0.380, 0.140, 0.082), both in the game files metres; its back (-z) on the wall"
+ },
+ {
+  "group": "things",
+  "key": "w52menu",
+  "file": "assets/w52menu.glb",
+  "note": "the menu board, made in code: a black felt letter board 0.62 x 0.80 in an oak frame, white letters (kopi, teh, latte, toast: generic words, prices, no brand); its back (-z) on the wall"
+ },
+ {
+  "group": "things",
+  "key": "w52clock",
+  "file": "assets/w52clock.glb",
+  "note": "the wall clock, made in code: 0.30 across, walnut case, cream face; its hands are their own nodes hourHand and minuteHand, drawn pointing at 12, turning about z through (0, 0.150, 0.004): minute by -2*pi*m/60, hour by -2*pi*(h%12+m/60)/12; its back (-z) on the wall"
+ },
+ {
+  "group": "things",
+  "key": "w52sign",
+  "file": "assets/w52sign.glb",
+  "note": "the door sign, made in code: a black board 0.26 x 0.095, CLOSED on its front (+z) and OPEN on its back, on a cord from a clear suction hook (0.20 tall in all)"
+ },
+ {
+  "group": "things",
+  "key": "w52kopi",
+  "file": "assets/w52kopi.glb",
+  "note": "a cup of kopi on its own (it stands on w52saucer and can rattle there), made in code: thick white cup with a green band, 0.068 tall, kopi to 0.052; its body axis on the origin, the handle toward +x"
+ },
+ {
+  "group": "things",
+  "key": "w52cup",
+  "file": "assets/w52cup.glb",
+  "note": "the same cup empty, made in code (its body axis on the origin, the handle toward +x)"
+ },
+ {
+  "group": "things",
+  "key": "w52saucer",
+  "file": "assets/w52saucer.glb",
+  "note": "its saucer with a steel teaspoon, made in code: 0.135 across, 0.018 tall, the cup well at 0.0085; its body axis on the origin, the spoon toward +x"
+ },
+ {
+  "group": "things",
+  "key": "w52glass",
+  "file": "assets/w52glass.glb",
+  "note": "the glass of water, made in code: a heavy tumbler 0.105 tall, water to 0.072; its materials glass and water are see-through (draw them with depthWrite off)"
+ },
+ {
+  "group": "things",
+  "key": "w52napkin",
+  "file": "assets/w52napkin.glb",
+  "note": "a white paper napkin folded in four, made in code: 0.165 square, 3 mm thick (ending A wraps the amulet in it)"
+ },
+ {
+  "group": "things",
+  "key": "w52hook",
+  "file": "assets/w52hook.glb",
+  "note": "the coat hook by the back door, made in code: an oak plate 0.16 x 0.05 with a brass double hook 0.07 proud; its back (-z) on the wall, its base the plates bottom edge"
+ },
+ {
+  "group": "things",
+  "key": "w52bin",
+  "file": "assets/w52bin.glb",
+  "note": "the back lanes wheeled bin, made in code: a generic 240-litre dark green bin 0.58 x 0.74 x 1.07 with its lid, its wheels and handle at its back (-z); no crest or words"
+ },
+ {
+  "group": "things",
+  "key": "w52busstop",
+  "file": "assets/w52busstop.glb",
+  "note": "the bus stop shelter, made in code: 4.30 x 1.80 x 2.80, grey posts, a blank fascia, a perforated back screen, a slatted seat with dividers, a route panel whose faces are a material named panel (UV 0..1, blank: no operator), open to the road at +z"
+ }
+]
