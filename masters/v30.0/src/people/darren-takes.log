@@ -1,0 +1,56 @@
+started animation darren lib 01a240fe-a6eb-76cd-bd8d-debbf87277b4
+  anim darren lib IN_PROGRESS 1%
+  motion darren dstand IN_PROGRESS 1%
+  motion darren dtake IN_PROGRESS 1%
+  motion darren dsit IN_PROGRESS 1%
+  motion darren dsitup IN_PROGRESS 1%
+  motion darren dlie IN_PROGRESS 1%
+  motion darren dstand IN_PROGRESS 42%
+  motion darren dtake IN_PROGRESS 42%
+  motion darren dsit IN_PROGRESS 42%
+  motion darren dsitup IN_PROGRESS 42%
+  motion darren dlie IN_PROGRESS 42%
+  anim darren lib IN_PROGRESS 56%
+  motion darren dstand SUCCEEDED 100%
+  motion darren dsit SUCCEEDED 100%
+  motion darren dtake SUCCEEDED 100%
+  motion darren dsitup SUCCEEDED 100%
+  motion darren dlie SUCCEEDED 100%
+motion done darren dstand 74531240
+motion done darren dsit 74531184
+motion done darren dlie 74589000
+motion done darren dtake 74646884
+motion done darren dsitup 74531156
+body identical to masters/v30.0/src/people/rigged-darren.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren-dsit.glb 191908 bytes ["retarget_clip (72 ch, 5.97 s)"]
+darren dsit strip exit 0
+body identical to masters/v30.0/src/people/rigged-darren.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren-dtake.glb 307604 bytes ["retarget_clip (72 ch, 9.97 s)"]
+body identical to masters/v30.0/src/people/rigged-darren.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren-dsitup.glb 191908 bytes ["retarget_clip (72 ch, 5.97 s)"]
+darren dsitup strip exit 0
+darren dtake strip exit 0
+body identical to masters/v30.0/src/people/rigged-darren.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren-dstand.glb 191908 bytes ["retarget_clip (72 ch, 5.97 s)"]
+body identical to masters/v30.0/src/people/rigged-darren.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren-dlie.glb 249756 bytes ["retarget_clip (72 ch, 7.97 s)"]
+darren dstand strip exit 0
+darren dlie strip exit 0
+darren t2m done
+  anim darren lib IN_PROGRESS 83%
+  anim darren lib IN_PROGRESS 87%
+  anim darren lib IN_PROGRESS 91%
+  anim darren lib IN_PROGRESS 94%
+  anim darren lib IN_PROGRESS 95%
+  anim darren lib SUCCEEDED 100%
+animation done darren lib 74272964
+a re-export of masters/v30.0/src/people/rigged-darren.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v30.0/src/people/takes-darren-lib.glb 272872 bytes ["Sitting_Answering_Questions (72 ch, 9.67 s)","Sit_Lie_Bed (72 ch, 7.63 s)","Phone_Conversation (72 ch, 4.83 s)"]
+darren lib strip exit 0
+darren lib done

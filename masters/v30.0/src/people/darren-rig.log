@@ -1,0 +1,10 @@
+started rig darren 01a240fc-91fe-7757-b61f-82848ee0c7ad
+  rig darren IN_PROGRESS 0%
+  rig darren IN_PROGRESS 42%
+  rig darren IN_PROGRESS 84%
+  rig darren IN_PROGRESS 90%
+  rig darren SUCCEEDED 100%
+rig done darren {'rigged': 74338928, 'walk': 74318888}
+body identical to masters/v30.0/src/people/rigged-darren.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v30.0/src/people/takes-darren-walking.glb 45480 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]

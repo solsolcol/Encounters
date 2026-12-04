@@ -1,0 +1,33 @@
+wrote masters/v30.0/src/people/merged-darren.glb 25650276 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Idle (72 ch, 5.97 s)","Walking (66 ch, 1.07 s)","Sit_Rest (72 ch, 5.97 s)","Taken (72 ch, 9.97 s)","Lie_Side (72 ch, 7.97 s)","Sit_Up (72 ch, 5.97 s)","Sitting_Answering_Questions (72 ch, 9.67 s)","Sit_Lie_Bed (72 ch, 7.63 s)","Phone_Conversation (72 ch, 4.83 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  27717 vertices in 19978 positions; 7228 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 27717 points joined into 19978 places; 40000 triangles
+  repaint [   0.0s] the face 4067 triangles, the rest of the head 7757, the hands 2916, the body 25260 (looking [0.0, 0.0, 1.0])
+  repaint [   8.9s] xatlas: 638 charts, 73% of the square used
+  repaint [  10.6s] packed again: 638 charts in a 3390x3392 square drawn at 2048 (73% used), a margin of 3.6 pixels at 2048
+  repaint [  10.7s] texels a metre at 2048, before -> now: face 1142 -> 2212, head 1149 -> 1741, hands 1110 -> 1009, body 1140 -> 834; 638 charts, margin 3.6 px
+  repaint [  10.8s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  18.5s] baked
+  repaint [  18.5s] written
+  repaint: 27717 points -> 33215 (5498 copied along the new seams), 40000 triangles; texels a metre at 2048, before -> now: face 1142 -> 2212, head 1149 -> 1741, hands 1110 -> 1009, body 1140 -> 834; 638 charts, margin 3.6 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p52darren.glb: tris 40000 -> 40000, 10 takes, 1717 KB
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (2), Accessor (68)
+  177893 vertices in 149978 positions; 8170 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.1s] 177893 points joined into 149978 places; 300000 triangles
+  repaint [   0.3s] the face 31190 triangles, the rest of the head 62124, the hands 20412, the body 186274 (looking [0.0, 0.0, 1.0])
+  repaint [ 189.3s] xatlas: 2405 charts, 77% of the square used
+  repaint [ 194.9s] packed again: 2405 charts in a 3425x3451 square drawn at 2048 (82% used), a margin of 3.6 pixels at 2048
+  repaint [ 201.9s] 10 triangles reached across the sheet from a corner xatlas never placed: each given its neighbours' place (10, 1 of them laid back whole in the chart round them, 9 at one point); together 31.5 mm2 of the body, the largest 7.196 mm2 with an edge of 7.02 mm
+  repaint [ 202.0s] texels a metre at 2048, before -> now: face 1149 -> 2270, head 1148 -> 1145, hands 1109 -> 1143, body 1144 -> 877; 2405 charts, margin 3.6 px; 10 unplaced corners mended
+  repaint [ 202.6s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [ 215.2s] baked
+  repaint [ 215.3s] written
+  repaint: 177893 points -> 210343 (32450 copied along the new seams), 300000 triangles; texels a metre at 2048, before -> now: face 1149 -> 2270, head 1148 -> 1145, hands 1109 -> 1143, body 1144 -> 877; 2405 charts, margin 3.6 px; 10 unplaced corners mended
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p52darrenh.glb: tris 300000 -> 300000, 1 takes, 4011 KB

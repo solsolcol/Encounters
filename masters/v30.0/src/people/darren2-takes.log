@@ -1,0 +1,53 @@
+  motion darren2 dsitup2 IN_PROGRESS 1%
+started animation darren2 lib 01a24123-3c4e-750f-800e-f725fc2adf7b
+  motion darren2 dstand IN_PROGRESS 1%
+  motion darren2 dtake IN_PROGRESS 1%
+  anim darren2 lib IN_PROGRESS 1%
+  motion darren2 dsit2 IN_PROGRESS 1%
+  motion darren2 dlie IN_PROGRESS 1%
+  motion darren2 dsitup2 IN_PROGRESS 42%
+  motion darren2 dstand IN_PROGRESS 42%
+  motion darren2 dtake IN_PROGRESS 42%
+  motion darren2 dsit2 IN_PROGRESS 42%
+  motion darren2 dlie IN_PROGRESS 42%
+  motion darren2 dsitup2 SUCCEEDED 100%
+  motion darren2 dtake IN_PROGRESS 84%
+  motion darren2 dstand IN_PROGRESS 95%
+  motion darren2 dsit2 SUCCEEDED 100%
+  motion darren2 dlie IN_PROGRESS 84%
+motion done darren2 dsitup2 75410084
+motion done darren2 dsit2 75410116
+body identical to masters/v30.0/src/people/rigged-darren2.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren2-dsitup2.glb 192024 bytes ["retarget_clip (72 ch, 5.97 s)"]
+darren2 dsitup2 strip exit 0
+body identical to masters/v30.0/src/people/rigged-darren2.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren2-dsit2.glb 192024 bytes ["retarget_clip (72 ch, 5.97 s)"]
+darren2 dsit2 strip exit 0
+  motion darren2 dtake SUCCEEDED 100%
+  motion darren2 dstand SUCCEEDED 100%
+  anim darren2 lib IN_PROGRESS 82%
+  motion darren2 dlie SUCCEEDED 100%
+motion done darren2 dtake 75525792
+motion done darren2 dstand 75410144
+motion done darren2 dlie 75467912
+body identical to masters/v30.0/src/people/rigged-darren2.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren2-dstand.glb 192024 bytes ["retarget_clip (72 ch, 5.97 s)"]
+darren2 dstand strip exit 0
+body identical to masters/v30.0/src/people/rigged-darren2.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren2-dlie.glb 249872 bytes ["retarget_clip (72 ch, 7.97 s)"]
+darren2 dlie strip exit 0
+body identical to masters/v30.0/src/people/rigged-darren2.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren2-dtake.glb 307720 bytes ["retarget_clip (72 ch, 9.97 s)"]
+darren2 dtake strip exit 0
+darren2 t2m done
+  anim darren2 lib IN_PROGRESS 85%
+  anim darren2 lib IN_PROGRESS 89%
+  anim darren2 lib IN_PROGRESS 93%
+  anim darren2 lib IN_PROGRESS 95%
+Terminated
+darren2 lib done

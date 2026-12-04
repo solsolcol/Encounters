@@ -1,0 +1,17 @@
+wrote masters/v30.0/src/people/merged-darren2.glb 102655348 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Idle (72 ch, 5.97 s)","Walking (66 ch, 1.07 s)","Sit_Rest (72 ch, 5.97 s)","Taken (72 ch, 9.97 s)","Lie_Side (72 ch, 7.97 s)","Sit_Up (72 ch, 5.97 s)","Sitting_Answering_Questions (72 ch, 9.67 s)","Sit_and_Doze_Off (72 ch, 17.30 s)","Chair_Sit_Idle_M (72 ch, 10.67 s)","Sleep_Normally (72 ch, 1.70 s)","Wake_Up_and_Look_Up (72 ch, 3.50 s)","sleep (72 ch, 5.70 s)","Cough_While_Sleeping (72 ch, 1.67 s)","Groan_Holding_Stomach_in_Sleep (72 ch, 2.17 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  29921 vertices in 19724 positions; 3175 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 29921 points joined into 19724 places; 40000 triangles
+  repaint [   0.0s] the face 5810 triangles, the rest of the head 14734, the hands 2200, the body 17256 (looking [-0.0, 0.0, 1.0])
+  repaint [   6.7s] xatlas: 1520 charts, 75% of the square used
+  repaint [   8.7s] packed again: 1520 charts in a 3411x3369 square drawn at 2048 (79% used), a margin of 3.6 pixels at 2048
+  repaint [   8.7s] texels a metre at 2048, before -> now: face 1195 -> 2217, head 1210 -> 1693, hands 1134 -> 1032, body 1157 -> 823; 1520 charts, margin 3.6 px
+  repaint [   8.9s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  14.5s] baked
+  repaint [  14.5s] written
+  repaint: 29921 points -> 39098 (9177 copied along the new seams), 40000 triangles; texels a metre at 2048, before -> now: face 1195 -> 2217, head 1210 -> 1693, hands 1134 -> 1032, body 1157 -> 823; 1520 charts, margin 3.6 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p52darren2.glb: tris 40000 -> 40000, 15 takes, 2031 KB
