@@ -1905,6 +1905,7 @@ ffbc2ee999174743b724c47afca45eb496cb0ae3309c5a0e9d32693e6f3196e0  masters/v29.0/
 a4aa53a296aae78b904e0263f1c608b9c81d313be0f4cf5e9a137c9272ba961b  masters/v29.0/src/people/take-grace1-walking.glb
 4be22e707e957fa5c9111f7f5b8387e4f8f0aa8ec2a9520170925f8b8a76e4da  masters/v29.0/src/people/take-grace3-lib.glb
 a844f57e6e659bc86ed1e6c393cf11c5eedd91549c5d6a799b124a6d39a647e9  masters/v29.0/src/people/take-grace3-mstand.glb
+b994567e8bc806de19b02f4b36798b543e10df127e26e374a48e918ff2f24cb0  masters/v29.0/src/people/take-grace3-walking.glb
 c7d19cee079b250b5ac8f43ab85615fb9159e9360ec6890a29c905624e4ec2c9  masters/v29.0/src/people/take-marcus-mknock.fbx
 9a9053b8a42fb3dd92c9fd4c9f16353d89b51b56dc95e442ef6f2b3e1ca56346  masters/v29.0/src/people/take-marcus-mknock.glb
 cffee0b2adf65be37c06129527681fe888e977699e27fe9133b7f43707e1cb2e  masters/v29.0/src/people/take-marcus-running.fbx
@@ -1913,6 +1914,16 @@ f13f2412b1f0c63c226de1eff1485a5c518fc4ef867479c739b045e89308bc4c  masters/v29.0/
 63b7eccdba9161e9c5fed3be367fdf5510004ec172c8cfcd5b58560ee6a03edc  masters/v29.0/src/people/take-marcus-walking.fbx
 794ce8a4572cab83dd5363bfbefb0fd4c6ef3a817aad16ee50403fa803a47ba3  masters/v29.0/src/people/take-marcus-walking.glb
 1846a936c991882fefba9950c31570d4eda72f93fc61b648d20213db71c76eb4  masters/v29.0/src/people/take-marcus-walking_armature.glb
+8f051cd192d123bc9f316c32df24cdba3bd4075eda20aa5a56612e8b7743cb13  masters/v29.0/src/people/take-marcus3-armsx.glb
+9fdd69d1ae7683ed8becaf8199e6124be87fb78196903919cf0550ae10aa6a8a  masters/v29.0/src/people/take-marcus3-idle0.glb
+3eacb0de0e2b40e25d416bf9775447ffc5651d3476cee153e33a670108c9024c  masters/v29.0/src/people/take-marcus3-lib.glb
+592834ba5231c13936309d9300dcf3c02978d0f08376262add5bb22dc16372dc  masters/v29.0/src/people/take-marcus3-msit.glb
+27163301ff740475bd19e86333d521acde05bb93468dba77768075b4c68fb5f2  masters/v29.0/src/people/take-marcus3-mstand.glb
+a25c1e9a4535e3bd0362d999d30b4d53cec2a6954ff4ad5120ecf61b11859b7e  masters/v29.0/src/people/take-marcus3-sitf.glb
+b5b0e1f6fd792a29c7ba26634d4e1bf615f0fc679d3a64ec7f287793195ec7b4  masters/v29.0/src/people/take-marcus3-walking.glb
+0d96bf1b344c8f10fed8d15d8e1e8aaf01fb2d4e2650eeb21956777b2426bd81  masters/v29.0/src/people/take-marcus5-lib.glb
+e91587ee5a80dbc4e0a80fdd47f9f893dfc2faf3060ee34ba22a787d26e1bc19  masters/v29.0/src/people/take-marcus5-msit.glb
+ff39409f3ebd6f2fa10d1ea5f54b794a9d8d80465f5026debe8cb3591856b662  masters/v29.0/src/people/take-marcus5-msit2.glb
 e7f5829eefc3b63a9bfbe77f3dbe06b62c6ee6fd87e5bc7c23a375f5ed893c4f  masters/v29.0/src/people/thumb-grace-back.png
 a483da10d67d5aaf8a9213f97bddf3b058c2613128e85de1185b26e7b62047ea  masters/v29.0/src/people/thumb-grace-front.png
 565ccb77c12b02ad1dac65fb401ab49dabf53832baa1d750e04382fb6ac722b9  masters/v29.0/src/people/thumb-grace-left.png
