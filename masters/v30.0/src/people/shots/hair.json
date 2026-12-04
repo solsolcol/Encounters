@@ -1,0 +1,10 @@
+{"bg":"#5a5e66","light":"studio","env":0.35,"exposure":1.15,"floor":0,"models":[
+ {"file":"masters/v30.0/src/people/rigged-darren2.glb","h":1.72,"x":0,"z":0,"ry":0,"aniso":4},
+ {"file":"masters/v30.0/src/people/hair-test-full.glb","h":1.72,"x":4,"z":0,"ry":0,"aniso":4}],
+"shots":[
+ {"name":"before-face","w":1200,"h":1200,"fov":14,"pos":[0,1.62,1.2],"at":[0,1.6,0]},
+ {"name":"after-face","w":1200,"h":1200,"fov":14,"pos":[4,1.62,1.2],"at":[4,1.6,0]},
+ {"name":"before-34","w":1200,"h":1200,"fov":14,"pos":[0.85,1.65,0.85],"at":[0,1.6,0]},
+ {"name":"after-34","w":1200,"h":1200,"fov":14,"pos":[4.85,1.65,0.85],"at":[4,1.6,0]},
+ {"name":"before-side","w":1200,"h":1200,"fov":14,"pos":[1.2,1.62,0],"at":[0,1.6,0]},
+ {"name":"after-side","w":1200,"h":1200,"fov":14,"pos":[5.2,1.62,0],"at":[4,1.6,0]}]}
