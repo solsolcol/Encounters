@@ -106,3 +106,13 @@ saved (their photographs in the scratch folder /tmp/claude-0/things/meshy/). The
 (code/closeshot.mjs: shots/w52amulet-close-0.jpg at 0.32 m, w52amulet-insert-0.jpg and -180.jpg at 0.14 m): in that
 light the solid case reads as amber resin round the carving; its back carries a faint invented leaf pattern (no letters).
 Meshy read 671 at the stop. Every job id: this file and masters/v30.0/src/jobs.json.
+
+## The five Meshy things THINGS left unsaved at R14 (looked at by me, 4 Dec 2026; not yet wired or placed)
+- w52espresso (and w52grinder cut from the same job): drawn here as BLACK glossy metal where the picture is brushed
+  stainless steel (the generator's paint read as mirror metal with nothing to reflect: prepmeshy's PAINT pass owed, as
+  CLAUDE.md "A generated body's paint comes fully metal"); its 0.75 m depth to be measured against a real two-group
+  machine (about 0.55 to 0.6 m) before it is placed. The grinder's hopper came back opaque white where the picture's is
+  smoked clear. Both kept as made until mended here.
+- w52monstera: good, but a stray single leaf floats off to its right (a piece of the cut that belongs to nothing): to be
+  removed before it is placed.
+- w52pothos, w52rubber: good as made (the pothos's leaves a little smooth and bright).
