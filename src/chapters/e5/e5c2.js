@@ -7557,8 +7557,8 @@
         { t: T.drop - 0.75, name: 'lane2', eye: [LANEEYE[0] + 0.05, LANEEYE[1], LANEEYE[2] + 0.2], at: [0.78, GY_LANE + 1.05, BIN.z - 0.35], fp: 52, fd: 42 },
         /* (build 4) the drop, close: into the open bin from above its front, the amulet falling in from over the frame and the
            lid coming down on it (R17: his hand out of the picture) */
-        { t: T.drop - 0.75, name: 'drop', eye: [BIN.x - 0.25, GY_LANE + 1.80, BIN.z - 0.70], at: [BIN.x, GY_LANE + 0.95, BIN.z - 0.05], fp: 40, fd: 34, cut: true },
-        { t: T.press, name: 'drop2', eye: [BIN.x - 0.23, GY_LANE + 1.75, BIN.z - 0.65], at: [BIN.x, GY_LANE + 0.95, BIN.z - 0.05], fp: 38, fd: 32 },
+        { t: T.drop - 0.75, name: 'drop', eye: [BIN.x - 0.55, GY_LANE + 2.05, BIN.z - 1.05], at: [BIN.x, GY_LANE + 1.0, BIN.z], fp: 46, fd: 38, cut: true },
+        { t: T.press, name: 'drop2', eye: [BIN.x - 0.5, GY_LANE + 1.98, BIN.z - 0.97], at: [BIN.x, GY_LANE + 1.0, BIN.z], fp: 44, fd: 36 },
         /* the pressure: the lens trembling, closing in on him */
         { t: T.press, name: 'press', eye: [LANEEYE[0] + 0.15, LANEEYE[1], LANEEYE[2] + 0.45], at: [DLANE.x - 0.05, GY_LANE + 1.5, DLANE.z], fp: 42, fd: 35, cut: true },
         { t: T.fetch, name: 'press2', eye: [LANEEYE[0] + 0.3, LANEEYE[1] - 0.02, LANEEYE[2] + 0.7], at: [DLANE.x - 0.05, GY_LANE + 1.52, DLANE.z], fp: 38, fd: 32 },
@@ -7598,7 +7598,7 @@
           if (WORLD.binLid) WORLD.binLid(!lane ? 0 : t < T.drop + 0.05 ? 1 : t < T.fetch ? 1 - lidU * lidU : 1);
           const a = things.amulet;
           if (a && lane) {
-            if (t >= T.drop - 0.55 && t < T.drop) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.55 - 1.2 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
+            if (t >= T.drop - 0.55 && t < T.drop) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.75 - 1.4 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
             else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 0.3) / 1.6)); a.visible = true; a.position.set(BIN.x + 0.05 + 0.35 * u, GY_LANE + 1.0 + 0.42 * u, BIN.z - 0.2 * u); a.rotation.set(0, 1.2 + 0.4 * u, 0); }
             else a.visible = false;
           }
