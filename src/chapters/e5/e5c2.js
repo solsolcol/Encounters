@@ -3631,7 +3631,10 @@
     {
       const g = new THREE.Group(); g.name = 'Darren\'s table'; g.position.set(TABLE.x, 0, TABLE.z); cafeG.add(g); things.table = g;
       const m = stand(WK.table, 0, 0, 0, 0, { parent: g }); m.name = 'the table';
-      things.cupDarren = stand(WK.saucer, 0.2, TABLE.top + 0.001, 0.08, 0, { parent: g });
+      /* (his cup on his left, 22 cm along the table from its middle: where it stood, 0.2 toward him, his hands went into it as he
+         talked with his forearms on the table, 6.5 cm in; here his hands keep 12 cm and more from it over every take he sits in:
+         tools/probes/e5c2talk.mjs, build 4) */
+      things.cupDarren = stand(WK.saucer, 0.0, TABLE.top + 0.001, 0.22, 0, { parent: g });
       stand(WK.kopi, 0, 0.0085, 0, 0.6, { parent: things.cupDarren });
       things.cupHis = stand(WK.saucer, -0.18, TABLE.top + 0.001, -0.1, 0, { parent: g });
       stand(WK.kopi, 0, 0.0085, 0, 2.4, { parent: things.cupHis });
@@ -3964,7 +3967,37 @@
       /* the lane's west end: a wall and a gate across it */
       boxW(mRearWall, L0.x0, 1.3, (L0.z0 + L0.z1) / 2, 0.2, 2.6, L0.z1 - L0.z0, 63);
     }
-    place('bin', WK.bin, 0.35, LANE.y, LANE.z1 - 0.5, Math.PI, { parent: laneG });
+    /* (build 4: the bin's LID is its own six pieces in the model (the plate, its four ribs and its front lip, all above the tub's
+       rim at 1.02 m): at landing they are drawn as a mesh of their own on a hinge at the lid's back edge, so ending C can stand
+       it open for the amulet to go in and come back out; the tub keeps every other piece. Pieces found by what joins them
+       (each vertex welded by place, every triangle joining its corners), never by a height that would cut the rim) */
+    place('bin', WK.bin, 0.35, LANE.y, LANE.z1 - 0.5, Math.PI, { parent: laneG, done: (m) => binLidSplit(m) });
+    function binLidSplit(m) {
+      let mesh = null; m.traverse(q => { if (q.isMesh && !mesh) mesh = q; });
+      if (!mesh || !mesh.geometry || !mesh.geometry.index) return;
+      const G = mesh.geometry, P = G.attributes.position, I = G.index, n = P.count, ids = new Int32Array(n), weld = new Map();
+      mesh.updateMatrix(); const v = new THREE.Vector3(), Y = new Float32Array(n);
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i).applyMatrix4(mesh.matrix); Y[i] = v.y;
+        const k = Math.round(v.x * 2000) + ',' + Math.round(v.y * 2000) + ',' + Math.round(v.z * 2000); if (!weld.has(k)) weld.set(k, weld.size); ids[i] = weld.get(k); }
+      const par = new Int32Array(weld.size); for (let i = 0; i < par.length; i++) par[i] = i;
+      const f = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+      for (let t = 0; t < I.count; t += 3) { const a = f(ids[I.getX(t)]), b = f(ids[I.getX(t + 1)]), c = f(ids[I.getX(t + 2)]); par[a] = b; par[f(b)] = f(c); }
+      const low = new Map(); for (let i = 0; i < n; i++) { const r = f(ids[i]); low.set(r, Math.min(low.has(r) ? low.get(r) : 9, Y[i])); }
+      const lidIdx = [], tubIdx = [];
+      for (let t = 0; t < I.count; t += 3) { const tri = [I.getX(t), I.getX(t + 1), I.getX(t + 2)]; (low.get(f(ids[tri[0]])) > 1.008 ? lidIdx : tubIdx).push(...tri); }
+      if (!lidIdx.length || !tubIdx.length) return;
+      const part = (idx) => { const g = new THREE.BufferGeometry(); for (const nm in G.attributes) g.setAttribute(nm, G.attributes[nm]); g.setIndex(idx);
+        g.boundingBox = G.boundingBox ? G.boundingBox.clone() : null; g.boundingSphere = G.boundingSphere ? G.boundingSphere.clone() : null; owned.push(g); return g; };
+      mesh.geometry = part(tubIdx);
+      /* the hinge: the lid's back edge (the model's -z, its lip at +z), at the plate's height */
+      const piv = new THREE.Object3D(); piv.name = 'the bin\'s lid (its hinge)'; piv.position.set(0, 1.04, -0.37); mesh.parent.add(piv);
+      const lid = new THREE.Mesh(part(lidIdx), mesh.material); lid.name = 'the bin\'s lid';
+      lid.position.copy(mesh.position).sub(piv.position); lid.quaternion.copy(mesh.quaternion); lid.scale.copy(mesh.scale); piv.add(lid);
+      things.binLid = piv; binLid(binLidK);
+    }
+    /* the lid open by k (0 shut, 1 stood up on its hinge, 92 degrees: clear of the wall behind) */
+    let binLidK = 0;
+    function binLid(k) { binLidK = k; if (things.binLid) things.binLid.rotation.x = -k * 92 * DEG; }
 
     /* ================================================================ THAILAND (the plan's 10): Grandmaster Pho's small teak
        room at night. Teak boards on its walls and floor, a teak ceiling on its beams; his reed mat and his cushion; behind
@@ -4249,7 +4282,7 @@
       outside: { eye: [0.4, GY_ROAD + 1.6, 9.2], at: [1.2, 1.3, 3.0] },             // the opening: the café's last lights from the road
       door:    { eye: [1.6, GY_WAY + 1.55, 6.0], at: [1.6, 1.45, 3.0] },            // the opening: the sign turned to CLOSED, from the five-foot way
       inside:  { eye: [HIS_CHAIR.x, 1.2, HIS_CHAIR.z], at: [2.25, 1.0, BENCH.cz] },  // his eyes in his chair, on Darren across the table
-      cups:    { eye: [TABLE.x - 0.45, 1.05, TABLE.z + 0.25], at: [TABLE.x + 0.2, 0.78, TABLE.z + 0.08] },   // the cup rattling on its saucer (Darren's cup)
+      cups:    { eye: [TABLE.x - 0.65, 1.05, TABLE.z + 0.39], at: [TABLE.x + 0.0, 0.78, TABLE.z + 0.22] },   // the cup rattling on its saucer (Darren's cup; the shot moved with it, build 4)
       floor:   { eye: [-0.45, 0.92, -3.95], at: [2.2, 0.55, BENCH.cz] },             // the call: on the floor, his back to the counter
       tug:     { eye: [1.12, 1.1, -2.05], at: [2.2, 0.62, BENCH.head] },             // kneeling by Darren's head (the clock over him)
       phone:   { eye: [HX, 0.95, 0.4], at: [HX, 0.92, -0.8] },                       // Thailand: what the phone sees of Grandmaster Pho
@@ -4271,7 +4304,7 @@
     function worldSkyAt() { return yaw.position.x > 150 ? { x: HX, z: 0 } : null; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET,
+    const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,
                     place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 
@@ -6141,7 +6174,7 @@
        degrees from 5.5 s on, his head 0.42 m into the backrest: he is held in its stretch 2.6 to 3.3 s, sitting stiff, his
        face turned up, which clears the backrest and the wall behind his head by measure (past 3.6 s the back of his head is on
        the wall: TAKEN_WIN). winT: a window's time on a clock, there and back) */
-    const REST_WIN = [0.2, 1.2, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];
+    const REST_WIN = [0.2, 1.0, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
     const winT = (W, t) => W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t) / W[2]));
     { const S0 = at0('open', 'darren');
       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
@@ -6959,8 +6992,10 @@
     const DTALK = { from: 0.4, len: 3.2 };
     const TAKEN_EYES = 2.2;
     const picOpen = {
-      begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12'); },
+      begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12'); },
       frame(t) {
+        /* (build 4: his first-person hand was drawn all through the opening, from the street shot on; R17: none in a film) */
+        noHands();
         const T = OP52;
         f1Look(t < T.in ? 'STREET' : 'CAFE');
         opSign(t, t >= 0 ? t + 1.2 : 0);
@@ -6970,7 +7005,9 @@
         f1Track(t, OP_KEYS());
         f1Levels();
       },
-      end() { F1.film = ''; opRattle(0, 0); opSign(0, 0); darrenEyes(false); }
+      end() { F1.film = ''; opRattle(0, 0); opSign(0, 0); darrenEyes(false);
+        /* (and given back for play, which always shows them: the engine does so after a film from play, not after the opening) */
+        const A = F1.api; if (A && A.handsRoot) A.handsRoot.visible = true; }
     };
     /* the opening's camera (a function, so the keys read OP52 and the people where the film has put them) */
     let opKeysMemo = null;
@@ -6990,7 +7027,7 @@
         { t: T.reach, name: 'face', eye: [chair[0] + 0.1, 1.2, chair[2]], at: sitHead, fp: 38, fd: 30 },
         /* the cup on its saucer */
         { t: T.cup, name: 'cup', eye: FILMPLACE.cups.eye, at: FILMPLACE.cups.at, fp: 40, fd: 32, cut: true },
-        { t: T.turn, name: 'cup2', eye: [1.1, 1.02, -1.25], at: FILMPLACE.cups.at, fp: 36, fd: 29 },
+        { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },   // (with his cup, build 4)
         /* back on him: the taking-over, the lens closing on his face */
         { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z], fp: 46, fd: 36, cut: true },
         { t: T.eyes, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
@@ -7054,6 +7091,16 @@
       const sm = new THREE.MeshBasicMaterial({ map: o.tx, toneMapped: false }); mats.push(sm);
       const sg = new THREE.PlaneGeometry(W - 0.004, H - 0.004); owned.push(sg);
       const scr = new THREE.Mesh(sg, sm); scr.position.z = 0.0043; g.add(scr);   // (in front of the body's bevel, 0.0040)
+      o.scr = scr; o.sm = sm;
+      /* (R21: his phone's screen on the video call: Grandmaster Pho live, drawn by phvDraw into the call's own picture the
+         frame this screen is drawn showing it, the call's words laid over it from a canvas of their own) */
+      if (who === 'his') {
+        phvInit();
+        o.cv2 = document.createElement('canvas'); o.cv2.width = 288; o.cv2.height = 612; o.ctx3 = o.cv2.getContext('2d'); o.key2 = '';
+        o.tx2 = new THREE.CanvasTexture(o.cv2); o.tx2.colorSpace = THREE.SRGBColorSpace; madeTex.push(o.tx2);
+        o.vm = phvMaterial(o.tx2); mats.push(o.vm);
+        scr.onBeforeRender = (r, sc, cam) => { if (scr.material === o.vm && PHV.want) { PHV.want = false; phvDraw(r, PHV.rt, cam, false); } };
+      }
       g.visible = false; world.add(g); o.g = g;
       if (who === 'his' && ctx.spiritAura) { o.aura = ctx.spiritAura(body, { color: PHO_GOLD, fill: 0.5, rim: 1.6, power: 1.6, flicker: 0.1, xray: 0.6 }); if (o.aura) o.aura.set('uAlpha', 0); }
       PHONES[who] = o; return o;
@@ -7063,6 +7110,10 @@
     /* the screen, drawn again only when what it shows changes (state, the words, the pulse's step) */
     function phone2Screen(state, o = {}, who = 'his') {
       const P = phoneObj(who);
+      /* (R21: the video call: the picture of Grandmaster Pho, asked for this frame, his name and the minutes over it) */
+      const vid = state === 'video' && !!P.vm;
+      if (P.scr) P.scr.material = vid ? P.vm : P.sm;
+      if (vid) { PHV.want = true; phvWords(P, o); return; }
       const key = state + '|' + (o.name || '') + '|' + (o.sub || '') + '|' + (o.text || '') + '|' + (o.step || 0) + '|' + (o.clock || '');
       if (key === P.key) return; P.key = key;
       const x = P.ctx2, w = P.cv.width, h = P.cv.height;
@@ -7103,6 +7154,142 @@
     }
     function phone2Off() { if (PH2.g) PH2.g.visible = false; if (PH2.aura) PH2.aura.set('uAlpha', 0); }
 
+    /* ================================================================ R21 (Chad, 4 Dec 2026: "Shouldn't video call show pho's
+       face"): HIS PHONE'S SCREEN ON THE VIDEO CALL SHOWS GRANDMASTER PHO LIVE, as Pho's own phone sees him in his room in
+       Thailand (where the film's own Thailand shots stand: those ARE that phone's camera, so the screen and the cut to his
+       room show one picture): a camera there draws his room into a picture of its own, the screen's shape (a render target,
+       sRGB so the night's darks keep their steps, four samples for its edges), in HIS ROOM'S OWN LIGHT (the THAI preset's
+       background, fog and three lights, his room's painted lamps, which the world's tick lays on by the background, Pho's
+       own level and his full body at that distance), every frame the screen is drawn showing the call and only then (the
+       screen's own onBeforeRender, once a frame: the film asks for it), everything it changes put back before it returns
+       (three's nested render, as its mirrors do). The call's words (his name, the minutes) on a canvas laid over it. Under
+       the curtain a mesh never shown (the engine's warm passes alone draw it) draws his room once into the picture and once
+       to the canvas, so every program either needs is built before the black lifts (v14.15) */
+    const PHV = { rt: null, cam: null, want: false, busy: false, warmed: false, lit: null, sc: null };
+    const PHV_W = 320, PHV_H = 700, PHV_FOV = 54;
+    const PHV_EYE = [HX, 0.98, 0.18], PHV_AT = [HX, 0.76, -0.8];        // (the film's 'thai' shot, [HX, 0.99, 0.22] to [HX, 0.9, -0.8], tipped down so his face stands in the screen's upper third, clear of the film's bar where the phone runs under it)
+    function phvInit() {
+      if (PHV.rt) return;
+      const rt = new THREE.WebGLRenderTarget(PHV_W, PHV_H, { samples: LOW ? 0 : 4, colorSpace: THREE.SRGBColorSpace, depthBuffer: true, stencilBuffer: false,
+        generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+      madeTex.push(rt); PHV.rt = rt;
+      const C = new THREE.PerspectiveCamera(PHV_FOV, PHV_W / PHV_H, 0.05, 30);
+      C.position.set(PHV_EYE[0], PHV_EYE[1], PHV_EYE[2]); C.lookAt(PHV_AT[0], PHV_AT[1], PHV_AT[2]); C.updateMatrixWorld(true); PHV.cam = C;
+    }
+    /* the screen's material on the call: the picture, tone-mapped as the world is (so his room on the screen is his room in
+       the cut), and the call's words over it as drawn (not tone-mapped: the screen's own white, as every other screen state) */
+    function phvMaterial(ui) {
+      return new THREE.ShaderMaterial({
+        uniforms: { uVid: { value: PHV.rt.texture }, uUI: { value: ui } },
+        vertexShader: 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: ['uniform sampler2D uVid; uniform sampler2D uUI; varying vec2 vUv;',
+          'void main() {',
+          '  vec3 v = texture2D(uVid, vUv).rgb;',
+          '#ifdef TONE_MAPPING',
+          '  v = toneMapping(v);',
+          '#endif',
+          '  vec4 ui = texture2D(uUI, vUv);',
+          '  gl_FragColor = vec4(mix(v, ui.rgb, ui.a), 1.0);',
+          '  #include <colorspace_fragment>',
+          '}'].join('\n'),
+        toneMapped: true, fog: false });
+    }
+    /* the engine's three lights (its hemisphere, its key: the one that casts, its fill), found once among the scene's own
+       children, so his room's light can be laid on them for the picture and taken off again */
+    function phvLights() {
+      if (PHV.lit) return PHV.lit;
+      let hemi = null, key = null, fill = null;
+      for (const q of scene.children) {
+        if (q.isHemisphereLight) { if (!hemi) hemi = q; }
+        else if (q.isDirectionalLight) { if (q.castShadow) { if (!key) key = q; } else if (!fill) fill = q; }
+      }
+      return (PHV.lit = { hemi, key, fill });
+    }
+    const PHVK = { bg: 0, fc: 0, fd: 0, hc: 0, hg: 0, hi: 0, kc: 0, ki: 0, kp: new THREE.Vector3(), lc: 0, li: 0, lv: null };
+    function phvDraw(r, target, outerCam, warm) {
+      if (PHV.busy || !PHV.cam) return;
+      PHV.busy = true;
+      const L = phvLights(), D = PRESETS.THAI, K = PHVK, fog = scene.fog;
+      const bgc = scene.background && scene.background.isColor ? scene.background : null;
+      const prevT = r.getRenderTarget(), ar = r.info.autoReset, su = r.shadowMap.autoUpdate, sn = r.shadowMap.needsUpdate, mwa = scene.matrixWorldAutoUpdate;
+      const PL = (typeof phoLook === 'object' && phoLook && phoLook.level) ? phoLook.level : null;
+      if (bgc) K.bg = bgc.getHex();
+      if (fog) { K.fc = fog.color.getHex(); K.fd = fog.density; }
+      if (L.hemi) { K.hc = L.hemi.color.getHex(); K.hg = L.hemi.groundColor.getHex(); K.hi = L.hemi.intensity; }
+      if (L.key) { K.kc = L.key.color.getHex(); K.ki = L.key.intensity; K.kp.copy(L.key.position); }
+      if (L.fill) { K.lc = L.fill.color.getHex(); K.li = L.fill.intensity; }
+      K.lv = PL ? PL.value : null;
+      try {
+        if (bgc) bgc.setHex(D.bg);
+        if (fog) { fog.color.setHex(D.fog[0]); fog.density = D.fog[1]; }
+        if (L.hemi) { L.hemi.color.setHex(D.hemi[0]); L.hemi.groundColor.setHex(D.hemi[1]); L.hemi.intensity = D.hemi[2]; }
+        if (L.key) { L.key.color.setHex(D.key[0]); L.key.intensity = D.key[1]; L.key.position.set(D.key[2], D.key[3], D.key[4]); L.key.updateMatrixWorld(); }
+        if (L.fill) { L.fill.color.setHex(D.fill[0]); L.fill.intensity = D.fill[1]; }
+        f1PhoLevel('THAI');
+        if (!warm) peopleLevels(PHV.cam);
+        /* (Pho's body taken off the main lens by the engine's sphere culling (v15: his meshes' layers emptied while his
+           sphere is outside that lens, 300 m away in the café) is put on this lens's for the picture, and off again after) */
+        { const u = cast.pho && cast.pho.group && cast.pho.group.userData.__sc;
+          if (u && u.out && u.meshes && u.masks) { PHV.sc = u; u.meshes.forEach((m, i) => { m.layers.mask = u.masks[i]; }); } }
+        r.info.autoReset = false; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = false;
+        if (!warm) scene.matrixWorldAutoUpdate = false;           // (every matrix is this frame's already: the outer drawing made them)
+        r.setRenderTarget(target);
+        r.render(scene, PHV.cam);
+      } catch (e) { console.warn('e5c2: the phone\'s picture of the call', e); }
+      finally {
+        r.setRenderTarget(prevT);
+        if (PHV.sc) { const u = PHV.sc; PHV.sc = null; if (u.out) u.meshes.forEach((m) => { m.layers.mask = 0; }); }
+        scene.matrixWorldAutoUpdate = mwa; r.info.autoReset = ar; r.shadowMap.autoUpdate = su; r.shadowMap.needsUpdate = sn;
+        if (bgc) bgc.setHex(K.bg);
+        if (fog) { fog.color.setHex(K.fc); fog.density = K.fd; }
+        if (L.hemi) { L.hemi.color.setHex(K.hc); L.hemi.groundColor.setHex(K.hg); L.hemi.intensity = K.hi; }
+        if (L.key) { L.key.color.setHex(K.kc); L.key.intensity = K.ki; L.key.position.copy(K.kp); L.key.updateMatrixWorld(); }
+        if (L.fill) { L.fill.color.setHex(K.lc); L.fill.intensity = K.li; }
+        if (PL && K.lv != null) PL.value = K.lv;
+        if (!warm) peopleLevels(camera);
+        try { worldTick(outerCam || camera); } catch (e) { /* (the places shown and the look follow the frame's own lens again) */ }
+        PHV.busy = false;
+      }
+    }
+    /* the warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing, under
+       the curtain) ever draw it; the first such pass with the world ready draws his room into the picture and to the canvas */
+    {
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3)); owned.push(g);
+      const m = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }); mats.push(m);
+      const q = new THREE.Mesh(g, m); q.name = 'the phone call\'s warm (drawn only by the engine\'s warm passes)';
+      q.visible = false; q.frustumCulled = false; world.add(q);
+      q.onBeforeRender = (r, sc, cam) => {
+        if (PHV.warmed || PHV.busy || !worldReady() || !(cast.pho && cast.pho.ready)) return;
+        PHV.warmed = true; phvInit(); phoneObj('his');
+        phvDraw(r, PHV.rt, cam, true); phvDraw(r, null, cam, true);
+      };
+    }
+    /* the call's words over the picture: his name and the call's minutes at the top on a soft dark band, the call's three
+       buttons at the foot (the microphone, the camera, the red one that ends it); drawn again only when the minutes change */
+    function phvWords(P, o) {
+      const key = (o.name || '') + '|' + (o.clock || '');
+      if (key === P.key2) return; P.key2 = key;
+      const x = P.ctx3, w = P.cv2.width, h = P.cv2.height;
+      x.clearRect(0, 0, w, h);
+      let gr = x.createLinearGradient(0, 0, 0, 130); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, 130);
+      gr = x.createLinearGradient(0, h - 140, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.5)'); x.fillStyle = gr; x.fillRect(0, h - 140, w, 140);
+      x.textAlign = 'center'; x.fillStyle = '#f2f5f8'; x.font = '600 24px sans-serif'; x.fillText(o.name || 'Grandmaster Pho', w / 2, 54);
+      x.fillStyle = '#d6dde6'; x.font = '19px sans-serif'; x.fillText(o.clock || '0:00', w / 2, 82);
+      const by = h - 62, round = (cx, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, by, 27, 0, Math.PI * 2); x.fill(); };
+      round(w / 2 - 82, 'rgba(255,255,255,0.22)'); round(w / 2, 'rgba(255,255,255,0.22)'); round(w / 2 + 82, '#d9413b');
+      x.strokeStyle = '#ffffff'; x.fillStyle = '#ffffff'; x.lineWidth = 3; x.lineCap = 'round';
+      /* the microphone */
+      const mx = w / 2 - 82; roundRect2(x, mx - 6, by - 15, 12, 20, 6); x.fill();
+      x.beginPath(); x.arc(mx, by + 1, 10, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke(); x.beginPath(); x.moveTo(mx, by + 11); x.lineTo(mx, by + 16); x.stroke();
+      /* the camera */
+      const cx = w / 2; roundRect2(x, cx - 14, by - 8, 19, 16, 3); x.fill();
+      x.beginPath(); x.moveTo(cx + 6, by - 2); x.lineTo(cx + 14, by - 7); x.lineTo(cx + 14, by + 7); x.lineTo(cx + 6, by + 2); x.closePath(); x.fill();
+      /* the handset, laid down: the call's end */
+      const ex = w / 2 + 82; x.lineWidth = 7; x.beginPath(); x.arc(ex, by + 9, 13, 1.2 * Math.PI, 1.8 * Math.PI); x.stroke();
+      P.tx2.needsUpdate = true;
+    }
+    const callClock = (s) => { const k = Math.max(0, Math.floor(s)); return Math.floor(k / 60) + ':' + String(k % 60).padStart(2, '0'); };
+
     /* ================================================================ THE CALL (the plan's 5, beat 4; its clock CL52, z_tail.js).
        On the floor against the counter, spent, his breath; the clock over the bench at 10:57; his phone up before him, the
        video call ringing out to Thailand; Grandmaster Pho's room at night, Pho answering, as the phone's own camera sees
@@ -7120,7 +7307,7 @@
     const picCall = {
       begin(api, s) { F1.s = s; F1.film = 'call'; F1.lit = ''; F1.api = api; noHands();
         if (WORLD.tableAt) WORLD.tableAt(1); if (WORLD.clock) WORLD.clock('10:57');
-        standAt(cast.darren, STATION.tug.darren); darrenEyes(true); auraOf(1, 0); phone2(); },
+        standAt(cast.darren, STATION.tug.darren); darrenEyes(true); auraOf(1, 0); phone2(); PHV.filmWarm = false; },
       frame(t) {
         noHands(); const T = CL52, thai = callThai(t);
         f1Look(thai ? 'THAI' : 'CAFE');
@@ -7145,6 +7332,9 @@
         else { const reach = smo(c01((t - T.turn) / 1.2));
           phone2At(true, 0.025 + 0.02 * reach, -0.1 - 0.02 * reach - 0.18 * down, -0.46 - 0.04 * reach, true, 0.25);
           phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a video call' }); }
+        /* (R21: under the film's opening black, its first frame, the call's own screen drawn once in front of the lens: its
+           program and Pho's picture are made where nothing is seen, before the teaching shows them) */
+        if (!PHV.filmWarm && t < 0.05) { PHV.filmWarm = true; phone2At(true, 0.02, -0.115, -0.45, false, 0.18); phone2Screen('video', { name: 'Grandmaster Pho', clock: '0:00' }); }
         if (PH2.aura) PH2.aura.set('uAlpha', thai ? 0 : smo(c01((t - T.murmur) / 1.5)) * (1 - smo(c01((t - T.lift) / 2.0))));
         f1Levels();
       },
@@ -7203,7 +7393,10 @@
         auraOf(0, 0.12 * (1 - smo(c01((t - T.ph52t2) / 3))));
         f1Track(t, TEACH_KEYS());
         if (thai) phone2At(false);
-        else { phone2At(true, 0.02, -0.12, -0.45, false, 0.2); phone2Screen('live', { name: 'Grandmaster Pho', sub: t >= T.ph52t4 + SECS.ph52t4 ? 'Call ended' : 'On a video call' }); }
+        else { phone2At(true, 0.02, -0.12, -0.45, false, 0.2);
+          /* (R21: Grandmaster Pho live on the screen, the call a minute and five seconds in as the teaching begins; then ended) */
+          if (t >= T.ph52t4 + SECS.ph52t4) phone2Screen('live', { name: 'Grandmaster Pho', sub: 'Call ended', clock: '10:58' });
+          else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(65 + t) }); }
         f1Levels();
       },
       end() { F1.film = ''; phone2Off(); auraOf(0, 0); }
@@ -7361,7 +7554,11 @@
       const keys = [
         /* the back lane under its one lamp: Darren at the bin */
         { t: 0, name: 'lane', eye: LANEEYE, at: [0.82, GY_LANE + 1.1, BIN.z - 0.4], fp: 56, fd: 45, cut: true },
-        { t: T.drop, name: 'lane2', eye: [LANEEYE[0] + 0.05, LANEEYE[1], LANEEYE[2] + 0.2], at: [0.78, GY_LANE + 1.05, BIN.z - 0.35], fp: 52, fd: 42 },
+        { t: T.drop - 0.75, name: 'lane2', eye: [LANEEYE[0] + 0.05, LANEEYE[1], LANEEYE[2] + 0.2], at: [0.78, GY_LANE + 1.05, BIN.z - 0.35], fp: 52, fd: 42 },
+        /* (build 4) the drop, close: into the open bin from above its front, the amulet falling in from over the frame and the
+           lid coming down on it (R17: his hand out of the picture) */
+        { t: T.drop - 0.75, name: 'drop', eye: [BIN.x - 0.25, GY_LANE + 1.80, BIN.z - 0.70], at: [BIN.x, GY_LANE + 0.95, BIN.z - 0.05], fp: 40, fd: 34, cut: true },
+        { t: T.press, name: 'drop2', eye: [BIN.x - 0.23, GY_LANE + 1.75, BIN.z - 0.65], at: [BIN.x, GY_LANE + 0.95, BIN.z - 0.05], fp: 38, fd: 32 },
         /* the pressure: the lens trembling, closing in on him */
         { t: T.press, name: 'press', eye: [LANEEYE[0] + 0.15, LANEEYE[1], LANEEYE[2] + 0.45], at: [DLANE.x - 0.05, GY_LANE + 1.5, DLANE.z], fp: 42, fd: 35, cut: true },
         { t: T.fetch, name: 'press2', eye: [LANEEYE[0] + 0.3, LANEEYE[1] - 0.02, LANEEYE[2] + 0.7], at: [DLANE.x - 0.05, GY_LANE + 1.52, DLANE.z], fp: 38, fd: 32 },
@@ -7393,10 +7590,15 @@
           if (kit && kit.press) kit.press(0.55 * pr, { cine: true });
           f1Track(t, keys);
           if (pr > 0.001) { yaw.position.x += 0.004 * pr * Math.sin(t * 37.0); yaw.position.y += 0.003 * pr * Math.sin(t * 29.0 + 1.0); }
-          /* the amulet: dropped into the bin (falling past its rim), and coming back up out of it (it floats: R17) */
+          /* the amulet: dropped into the bin and coming back up out of it (it floats: R17). Build 4: the bin's lid (its own
+             mesh on a hinge, b_world's binLidSplit) stands open in the lane; in the close shot into the bin the amulet falls in from
+             above the frame, the lid comes down on it (u52bin at T.drop + 0.35, as the sound was written), and at the cut to the
+             bin again (T.fetch) the lid is open and it rises out through the open top. It went through the shut lid before */
+          const lidU = c01((t - T.drop - 0.05) / 0.3);                     // (the lid falling shut: faster as it goes)
+          if (WORLD.binLid) WORLD.binLid(!lane ? 0 : t < T.drop + 0.05 ? 1 : t < T.fetch ? 1 - lidU * lidU : 1);
           const a = things.amulet;
           if (a && lane) {
-            if (t >= T.drop - 0.6 && t < T.drop + 0.4) { const u = c01((t - T.drop + 0.6) / 1.0); a.visible = true; a.position.set(BIN.x + 0.05, GY_LANE + 1.25 - 0.6 * u * u, BIN.z); a.rotation.set(0.3 * u, 1.2, 0); }
+            if (t >= T.drop - 0.55 && t < T.drop) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.55 - 1.2 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
             else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 0.3) / 1.6)); a.visible = true; a.position.set(BIN.x + 0.05 + 0.35 * u, GY_LANE + 1.0 + 0.42 * u, BIN.z - 0.2 * u); a.rotation.set(0, 1.2 + 0.4 * u, 0); }
             else a.visible = false;
           }
@@ -7406,7 +7608,7 @@
           else phone2At(false);
           f1Levels();
         },
-        end() { F1.film = ''; phone2Off(); if (kit && kit.press) kit.press(0); }
+        end() { F1.film = ''; phone2Off(); if (kit && kit.press) kit.press(0); if (WORLD.binLid) WORLD.binLid(0); }
       };
     }
 

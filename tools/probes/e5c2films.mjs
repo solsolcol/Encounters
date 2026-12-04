@@ -43,6 +43,11 @@ const OUT = process.env.OUT || '/tmp/e5c2films'; fs.mkdirSync(OUT, { recursive: 
 const PICS = {}; for (const it of (process.env.PICS || '').split(';').filter(Boolean)) { const i = it.lastIndexOf('@'); PICS[it.slice(0, i)] = it.slice(i + 1).split(',').map(Number); }
 const WAY = { call: 'tug', teach: 'tug' };   // (v30.0, episode 5 chapter 2: the call and the teaching from the tug of war's phase)
 const LIMBS = process.env.LIMBS === '1', LIMBSRC = LIMBS ? fs.readFileSync(new URL('./limbclip.js', import.meta.url), 'utf8') : '';
+/* (v30.0, build 4: HANDX=1: every row also carries Darren's HANDS against his table and his cup (H): his skin's points
+   (every second, his near body) bound most to a hand bone, read against the table's top (a disc 4 cm thick where the table
+   stands now) and his cup (a cylinder 6.5 cm round from its saucer to 10 cm over it): [the hands' least x, the deepest of his
+   points in the table top, how many, the nearest of his hands to the cup's side (negative: inside), how many inside]) */
+const HANDX = process.env.HANDX === '1';
 /* clipscan's own measure, its text read and made a function here */
 const CS = fs.readFileSync(new URL('./clipscan.mjs', import.meta.url), 'utf8'), A0 = CS.indexOf('const ANALYSE = '), A1 = CS.indexOf('\n};\n', A0);
 const ANALYSE = (0, eval)('(' + CS.slice(A0 + 'const ANALYSE = '.length, A1 + 2) + ')');
@@ -171,6 +176,22 @@ for (const job of JOBS) {
     await p.evaluate(INSTALL);
     /* (LIMBS=1, R76: every row carries the limbs' own check, K: tools/probes/limbclip.js, read by limbread.py) */
     if (LIMBS) { await p.evaluate(LIMBSRC); await p.evaluate(() => { const r0 = window.__row; window.__row = (t, nt) => { const r = r0(t, nt); r.K = window.__limbs(); return r; }; }); }
+    if (HANDX) await p.evaluate(() => {
+      window.__handx = () => { const S = window.__enc.stage, P = S.dbg.cast.darren; if (!P || !P.ready || !P.group.visible) return null;
+        const W = S.plan.WORLD.things, TB = S.plan.TABLE, V3 = P.group.position.constructor, v = new V3(), tw = new V3(), cw = new V3();
+        W.table.updateWorldMatrix(true, false); W.table.getWorldPosition(tw); W.cupDarren.updateWorldMatrix(true, false); W.cupDarren.getWorldPosition(cw);
+        let hx = 9, inT = 0, deepT = 0, cupGap = 9, inCup = 0; P.group.updateMatrixWorld(true);
+        for (const q of [].concat(...P.lv.map(l => l || []))) { if (!q.visible) continue; const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si) continue;
+          const names = q.skeleton.bones.map(b => b.name); q.skeleton.update();
+          for (let i = 0; i < pos.count; i += 2) { let best = -1, bw = -1; for (let c = 0; c < 4; c++) { const w = sw.getComponent(i, c); if (w > bw) { bw = w; best = si.getComponent(i, c); } }
+            q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld);
+            const hand = /Hand/.test(names[best] || '');
+            const rT = Math.hypot(v.x - tw.x, v.z - tw.z);
+            if (rT < TB.r && v.y < TB.top + 0.003 && v.y > TB.top - 0.045) { inT++; deepT = Math.max(deepT, Math.min(TB.top + 0.003 - v.y, TB.r - rT)); }
+            if (hand) { hx = Math.min(hx, v.x); if (v.y > cw.y - 0.005 && v.y < cw.y + 0.10) { const d = Math.hypot(v.x - cw.x, v.z - cw.z) - 0.065; if (d < 0) inCup++; cupGap = Math.min(cupGap, d); } } } }
+        const r3 = (x) => +x.toFixed(3);
+        return [r3(hx), r3(deepT), inT, r3(cupGap), inCup]; };
+      const r0 = window.__row; window.__row = (t, nt) => { const r = r0(t, nt); r.H = window.__handx(); return r; }; });
     const dur = await p.evaluate(() => window.__enc.cine.dur()), labels = await p.evaluate(() => window.__labels());
     log(job, 'dur', dur.toFixed(2), 'people', labels.length, ready ? 'all ready' : 'NOT ALL READY');
     const res = { view: VIEW, mode: MODE, job, dur, labels, step: STEP, rows: [], rowsD: BOTH ? [] : undefined, clips: [], errs };

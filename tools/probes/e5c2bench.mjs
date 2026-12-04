@@ -102,6 +102,12 @@ for (const ph0 of PHASES) for (const LA of (ph0 === 'tug' ? LIEAS : [null])) {
       let inT = 0, deepT = 0, deepTAt = null; const TB = S.plan.TABLE, tg = S.plan.WORLD.things.table;
       if (TB && tg) { tg.updateWorldMatrix(true, false); const cx = tg.position.x, cz = tg.position.z;
         for (const [x, y, z] of pts) if (Math.hypot(x - cx, z - cz) < TB.r && y < TB.top + 0.003 && y > TB.top - 0.045) { inT++; const d = Math.min(TB.top + 0.003 - y, TB.r - Math.hypot(x - cx, z - cz)); if (d > deepT) { deepT = d; deepTAt = [r3(x), r3(y), r3(z)]; } } }
+      /* (v30.0, build 4: HIS CUP on the table, things.cupDarren, a cylinder 6.5 cm round from the saucer to 10 cm over it: his
+         points inside it, and the nearest of his points to its axis within that height: how far his hands keep from it) */
+      let inCup = 0, cupGap = null; const cupG = S.plan.WORLD.things.cupDarren;
+      if (cupG) { cupG.updateWorldMatrix(true, false); const cw = new V3(); cupG.getWorldPosition(cw);
+        for (const [x, y, z] of pts) if (y > cw.y - 0.005 && y < cw.y + 0.10) { const d = Math.hypot(x - cw.x, z - cw.z) - 0.065; if (d < 0) inCup++; if (cupGap == null || d < cupGap) cupGap = d; }
+        res.cupAt = [r3(cw.x), r3(cw.y), r3(cw.z)]; }
       if (HANDS) { const v = new V3(), hand = { Left: [], Right: [] }, body = [];
         for (const q of P.lv[1]) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si) continue;
           const names = q.skeleton.bones.map(b => b.name);
@@ -129,7 +135,7 @@ for (const ph0 of PHASES) for (const LA of (ph0 === 'tug' ? LIEAS : [null])) {
       const hd = new V3(), hp = new V3(); P.head.getWorldPosition(hd); P.hips.getWorldPosition(hp);
       res.push({ dx, take, t: +t.toFixed(2), len: +len.toFixed(2), hips: hp.toArray().map(r3), head: hd.toArray().map(r3), zRange: [r3(zmin), r3(zmax)], footY: r3(ymin),
         seat, front, rear: Object.fromEntries(Object.entries(rear).map(([k, v]) => [k, r3(v)])),
-        inBack, deepBack: r3(deepBack), deepBackAt, inSeat, deepSeat: r3(deepSeat), deepSeatAt, inT, deepT: r3(deepT), deepTAt, pts: pts.length });
+        inBack, deepBack: r3(deepBack), deepBackAt, inSeat, deepSeat: r3(deepSeat), deepSeatAt, inT, deepT: r3(deepT), deepTAt, inCup, cupGap: cupGap == null ? null : r3(cupGap), pts: pts.length });
     }
     P.model.position.copy(keepMP); P.model.quaternion.copy(keepMQ);
     P.group.position.x = x0; act.time = t0; if (TAKE) for (const k in P.acts) P.acts[k].setEffectiveWeight(keepW[k]); P.mixer.update(0);
@@ -142,7 +148,7 @@ for (const ph0 of PHASES) for (const LA of (ph0 === 'tug' ? LIEAS : [null])) {
   let first = true;
   for (const r of out.res) {
     if (first) { console.log('  seat top by x', JSON.stringify(r.seat)); console.log('  bench front by y', JSON.stringify(r.front)); first = false; }
-    console.log(`  dx ${r.dx} ${r.take} t ${r.t}/${r.len} hips ${JSON.stringify(r.hips)} head ${JSON.stringify(r.head)} z ${JSON.stringify(r.zRange)} low ${r.footY} | IN BENCH ${r.inBack} (>1cm ${r.inSeat[0]}, >2cm ${r.inSeat[1]}, >4cm ${r.inSeat[2]}) deepest ${r.deepBack} at ${JSON.stringify(r.deepBackAt)} | over the edge ${r.deepSeat} by ${r.deepSeatAt} | IN TABLE ${r.inT} deepest ${r.deepT} at ${JSON.stringify(r.deepTAt)}`);
+    console.log(`  dx ${r.dx} ${r.take} t ${r.t}/${r.len} hips ${JSON.stringify(r.hips)} head ${JSON.stringify(r.head)} z ${JSON.stringify(r.zRange)} low ${r.footY} | IN BENCH ${r.inBack} (>1cm ${r.inSeat[0]}, >2cm ${r.inSeat[1]}, >4cm ${r.inSeat[2]}) deepest ${r.deepBack} at ${JSON.stringify(r.deepBackAt)} | over the edge ${r.deepSeat} by ${r.deepSeatAt} | IN TABLE ${r.inT} deepest ${r.deepT} at ${JSON.stringify(r.deepTAt)} | IN CUP ${r.inCup} gap ${r.cupGap}`);
     if (process.env.REAR) console.log('    rear by y', JSON.stringify(r.rear));
   }
 }

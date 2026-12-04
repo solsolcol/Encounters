@@ -669,7 +669,10 @@
     {
       const g = new THREE.Group(); g.name = 'Darren\'s table'; g.position.set(TABLE.x, 0, TABLE.z); cafeG.add(g); things.table = g;
       const m = stand(WK.table, 0, 0, 0, 0, { parent: g }); m.name = 'the table';
-      things.cupDarren = stand(WK.saucer, 0.2, TABLE.top + 0.001, 0.08, 0, { parent: g });
+      /* (his cup on his left, 22 cm along the table from its middle: where it stood, 0.2 toward him, his hands went into it as he
+         talked with his forearms on the table, 6.5 cm in; here his hands keep 12 cm and more from it over every take he sits in:
+         tools/probes/e5c2talk.mjs, build 4) */
+      things.cupDarren = stand(WK.saucer, 0.0, TABLE.top + 0.001, 0.22, 0, { parent: g });
       stand(WK.kopi, 0, 0.0085, 0, 0.6, { parent: things.cupDarren });
       things.cupHis = stand(WK.saucer, -0.18, TABLE.top + 0.001, -0.1, 0, { parent: g });
       stand(WK.kopi, 0, 0.0085, 0, 2.4, { parent: things.cupHis });
@@ -1002,7 +1005,37 @@
       /* the lane's west end: a wall and a gate across it */
       boxW(mRearWall, L0.x0, 1.3, (L0.z0 + L0.z1) / 2, 0.2, 2.6, L0.z1 - L0.z0, 63);
     }
-    place('bin', WK.bin, 0.35, LANE.y, LANE.z1 - 0.5, Math.PI, { parent: laneG });
+    /* (build 4: the bin's LID is its own six pieces in the model (the plate, its four ribs and its front lip, all above the tub's
+       rim at 1.02 m): at landing they are drawn as a mesh of their own on a hinge at the lid's back edge, so ending C can stand
+       it open for the amulet to go in and come back out; the tub keeps every other piece. Pieces found by what joins them
+       (each vertex welded by place, every triangle joining its corners), never by a height that would cut the rim) */
+    place('bin', WK.bin, 0.35, LANE.y, LANE.z1 - 0.5, Math.PI, { parent: laneG, done: (m) => binLidSplit(m) });
+    function binLidSplit(m) {
+      let mesh = null; m.traverse(q => { if (q.isMesh && !mesh) mesh = q; });
+      if (!mesh || !mesh.geometry || !mesh.geometry.index) return;
+      const G = mesh.geometry, P = G.attributes.position, I = G.index, n = P.count, ids = new Int32Array(n), weld = new Map();
+      mesh.updateMatrix(); const v = new THREE.Vector3(), Y = new Float32Array(n);
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i).applyMatrix4(mesh.matrix); Y[i] = v.y;
+        const k = Math.round(v.x * 2000) + ',' + Math.round(v.y * 2000) + ',' + Math.round(v.z * 2000); if (!weld.has(k)) weld.set(k, weld.size); ids[i] = weld.get(k); }
+      const par = new Int32Array(weld.size); for (let i = 0; i < par.length; i++) par[i] = i;
+      const f = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+      for (let t = 0; t < I.count; t += 3) { const a = f(ids[I.getX(t)]), b = f(ids[I.getX(t + 1)]), c = f(ids[I.getX(t + 2)]); par[a] = b; par[f(b)] = f(c); }
+      const low = new Map(); for (let i = 0; i < n; i++) { const r = f(ids[i]); low.set(r, Math.min(low.has(r) ? low.get(r) : 9, Y[i])); }
+      const lidIdx = [], tubIdx = [];
+      for (let t = 0; t < I.count; t += 3) { const tri = [I.getX(t), I.getX(t + 1), I.getX(t + 2)]; (low.get(f(ids[tri[0]])) > 1.008 ? lidIdx : tubIdx).push(...tri); }
+      if (!lidIdx.length || !tubIdx.length) return;
+      const part = (idx) => { const g = new THREE.BufferGeometry(); for (const nm in G.attributes) g.setAttribute(nm, G.attributes[nm]); g.setIndex(idx);
+        g.boundingBox = G.boundingBox ? G.boundingBox.clone() : null; g.boundingSphere = G.boundingSphere ? G.boundingSphere.clone() : null; owned.push(g); return g; };
+      mesh.geometry = part(tubIdx);
+      /* the hinge: the lid's back edge (the model's -z, its lip at +z), at the plate's height */
+      const piv = new THREE.Object3D(); piv.name = 'the bin\'s lid (its hinge)'; piv.position.set(0, 1.04, -0.37); mesh.parent.add(piv);
+      const lid = new THREE.Mesh(part(lidIdx), mesh.material); lid.name = 'the bin\'s lid';
+      lid.position.copy(mesh.position).sub(piv.position); lid.quaternion.copy(mesh.quaternion); lid.scale.copy(mesh.scale); piv.add(lid);
+      things.binLid = piv; binLid(binLidK);
+    }
+    /* the lid open by k (0 shut, 1 stood up on its hinge, 92 degrees: clear of the wall behind) */
+    let binLidK = 0;
+    function binLid(k) { binLidK = k; if (things.binLid) things.binLid.rotation.x = -k * 92 * DEG; }
 
     /* ================================================================ THAILAND (the plan's 10): Grandmaster Pho's small teak
        room at night. Teak boards on its walls and floor, a teak ceiling on its beams; his reed mat and his cushion; behind
@@ -1287,7 +1320,7 @@
       outside: { eye: [0.4, GY_ROAD + 1.6, 9.2], at: [1.2, 1.3, 3.0] },             // the opening: the café's last lights from the road
       door:    { eye: [1.6, GY_WAY + 1.55, 6.0], at: [1.6, 1.45, 3.0] },            // the opening: the sign turned to CLOSED, from the five-foot way
       inside:  { eye: [HIS_CHAIR.x, 1.2, HIS_CHAIR.z], at: [2.25, 1.0, BENCH.cz] },  // his eyes in his chair, on Darren across the table
-      cups:    { eye: [TABLE.x - 0.45, 1.05, TABLE.z + 0.25], at: [TABLE.x + 0.2, 0.78, TABLE.z + 0.08] },   // the cup rattling on its saucer (Darren's cup)
+      cups:    { eye: [TABLE.x - 0.65, 1.05, TABLE.z + 0.39], at: [TABLE.x + 0.0, 0.78, TABLE.z + 0.22] },   // the cup rattling on its saucer (Darren's cup; the shot moved with it, build 4)
       floor:   { eye: [-0.45, 0.92, -3.95], at: [2.2, 0.55, BENCH.cz] },             // the call: on the floor, his back to the counter
       tug:     { eye: [1.12, 1.1, -2.05], at: [2.2, 0.62, BENCH.head] },             // kneeling by Darren's head (the clock over him)
       phone:   { eye: [HX, 0.95, 0.4], at: [HX, 0.92, -0.8] },                       // Thailand: what the phone sees of Grandmaster Pho
@@ -1309,7 +1342,7 @@
     function worldSkyAt() { return yaw.position.x > 150 ? { x: HX, z: 0 } : null; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET,
+    const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,
                     place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 
