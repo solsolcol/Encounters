@@ -9413,3 +9413,22 @@ chapter's own light: a dark granite strip, the real kind of threshold, read at n
 Two traps in the measure itself: a ceiling of the room below (her five-foot way's, 30 cm under her floor) faces down and
 hides nothing from above, but counted it covers every cell (DEPTH 0.1 there, or FACING=1); and the lens's own position is
 in its rig's frame, so the eye's world place is `camera.getWorldPosition`.
+
+
+## A reference picture is opened by the coordinator, whole, before a model is made from it (v30.0, R11 to R13, 4 Dec 2026)
+
+Darren's body came back from Meshy with a pointed flap over each thigh, like a short apron, the one thing Chad had said
+he must not have ("Darren but no apron"). The picture GPT Image made was clean. No picture it made held the A pose's
+wrists within 5 degrees, so the helper straightened each hand in code, turning a DISC round each hand; at the hands'
+height the discs took in both hips, and the turn dragged the trousers' sides out into jagged points with white smears at
+the waist. Its own check counted "0 px changed outside the discs", which was true and beside the point: the damage was
+inside them. It said it looked at the picture full size; it passed it; its report then called the flaps Meshy's
+invention. I never opened the picture before Meshy spent 124 credits on it. Chad: "You didnt even check the reference
+image?" The rules since: (1) the coordinator opens every reference picture whole, at full size, and the parts a change
+touched at three times, BEFORE any credits go to a model made from it (a helper stops and waits for "go"); (2) a picture
+changed by code is diffed against its source over the WHOLE picture, and the diff's extent is read against what must not
+move (the body's column: here every changed pixel lay outside x 380 to 984, the shirt, the waist and the trousers); (3)
+the change's mask is the changed thing's own pixels (each hand segmented from the white round it), never a shape drawn
+round it; (4) when a model comes back wrong, its picture is the first suspect, opened before anything is blamed on the
+generator. The redo (darren-a2h.png): 25,833 pixels changed, all in the two hands' rows, none in the body's column; both
+hands on the forearm's line, apose wrists 0.0 and 3.7 degrees.
