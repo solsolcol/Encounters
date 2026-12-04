@@ -2344,3 +2344,11 @@ ce6b0fcbd801c10524da08eea5ed69875f84c2bc99efdf6e4093773b68e38bd7  masters/v30.0/
 9c738b471c2310db892dcbb5f89913243e738b49eba76f3425ef4e147366581a  masters/v30.0/src/props/original-plants.glb
 ca4ecdbcd965ba3c7df7b93824a1b5fa73a0f7da1fa90169bdf7826bc7be165a  masters/v30.0/src/props/piece-espresso.glb
 bfd7ae1cf053197e2cb5b8c4f81a9f00a6905ce36174c2603c8835b0b771dd72  masters/v30.0/src/props/piece-grinder.glb
+c9f5e6821f9eb2ff92ee934c5b2c00bb3523e5bcc90e24554980b3fa6230a028  masters/v30.0/src/props/piece-monstera.glb
+21c5a9de81d55cd4a08e07a6623bced7c8d9dbfd5a10a4702fa9830ebfd19fee  masters/v30.0/src/props/piece-pothos.glb
+ac90023aa411a0f30e874844a0cf0fc22966fda675e4ce9594a1ffa903a006c2  masters/v30.0/src/props/piece-rubber.glb
+a39dcc01f9625cf87781f680d8908889b0d5ce874c6ca461802c609a8019ee98  masters/v30.0/src/props/plants.labels
+97544a6b4260a6b11fe69e9f8e5ad0a8e100b1c8bb97ddcda6bbaeb360162856  masters/v30.0/src/props/props.log
+cb64c1b3e50fb29ef5b67f8efb76289e2e771da4ae3b96d27ca7438f69b9b050  masters/v30.0/src/props/remeshed-amulet-20000.glb
+fa0a67279324affa2811001e860e882ecaa35808ae380fe5de575506cf224cc6  masters/v30.0/src/props/remeshed-chair-16000.glb
+765cbaa4f77bc527b811e61720a77e88e26b7a027df37819cd2727d9bb44f28c  masters/v30.0/src/props/remeshed-espresso-30000.glb
