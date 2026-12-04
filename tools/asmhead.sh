@@ -6,6 +6,7 @@
 # the chapters it copies from) are assembled apart from the tree, the result is written over <chapter-file>, and the
 # caller then runs chaptertest and commits that one file. A part still being edited on disk is left out by construction.
 #   sh tools/asmhead.sh masters/v29.0 src/chapters/e5/e5c1.js
+#   sh tools/asmhead.sh masters/v30.0 src/chapters/e5/e5c2.js   (v30.0: episode 5 chapter 2, copying from e5c1.js by its pin)
 asm=$1; ch=$2; [ -n "$asm" ] && [ -n "$ch" ] || { echo "asmhead: give the masters folder and the chapter file"; exit 2; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd) || exit 2
 cd "$ROOT" || exit 2

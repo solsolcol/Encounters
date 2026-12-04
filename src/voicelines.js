@@ -244,6 +244,9 @@
     marcus51: { name: "Marcus, her colleague (episode 5, chapter 1)", voice: "PHS7Re4X5gu9oeMk7Pms", model: "eleven_v3",
               note: "Amir. Early thirties, Singaporean Chinese, respectful, a little out of place, persistent: the measured pick of three (masters/v29.0/sound/audition; the library calls him middle-aged), until Chad's ear. RMS -16." },
         /* E5C1 SPEAKERS END */
+    /* E5C2 SPEAKERS BEGIN: episode 5 chapter 2's two new people, Darren and the amulet's maker (docs/V30.0-E5C2-PLAN.md 4 and 11:
+       each auditioned three ways, loudness-matched, Chad picks by ear: v5.18). SOUND adds their rows here once cast (darren52, maker52) */
+        /* E5C2 SPEAKERS END */
     /* E4C1 SPEAKERS END */
   };
 
@@ -2908,6 +2911,9 @@
       text: "[regretful] I went looking. It found me first.", secs: 2.81,
       note: "as zv51A" },
         /* E5C1 LINES END */
+        /* E5C2 LINES BEGIN: episode 5 chapter 2's lines, written by masters/v30.0/script/registry.py from masters/v30.0/script/lines.json
+           (a row only once its take is on disk: chaptertest) */
+        /* E5C2 LINES END */
   ];
 
   // What a chapter key means on the sheet.
@@ -2930,7 +2936,8 @@
     e4c3: "Episode 4 · Chapter 3 · I Finally Found My Answers",
     e4c4: "Episode 4 · Chapter 4 · The Woman Who Rose From Her Wheelchair",
     e4c5: "Episode 4 · Chapter 5 · The House With Nine Prai",
-    e5c1: "Episode 5 · Chapter 1 · The Love Spell That Followed Me Home"
+    e5c1: "Episode 5 · Chapter 1 · The Love Spell That Followed Me Home",
+    e5c2: "Episode 5 · Chapter 2 · The Language I Couldn't Understand"
   };
 
   window.__VOICE__ = { SPEAKERS, LINES, CHAPTERS };

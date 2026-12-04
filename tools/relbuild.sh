@@ -2,7 +2,7 @@
 # relbuild.sh <snapshot-dir> [--check]   (v29.0) THE RELEASE BUILD, FROM WHAT IS COMMITTED ONLY.
 # Several helpers work in one tree, so a release is never built from what their half-done edits left on disk:
 #   1. one build at a time on this machine (the same lock as tools/buildlock.sh);
-#   2. every GENERATED chapter whose assembler is at HEAD (episode 4's chapters 4 and 5, episode 5's chapter 1, ...) is
+#   2. every GENERATED chapter whose assembler is at HEAD (episode 4's chapters 2 to 5, episode 5's chapters 1 and 2) is
 #      assembled apart from the tree, from HEAD's own parts and HEAD's own copies of the chapters it copies from, and
 #      must be byte for byte the chapter file HEAD carries (a part committed without its assembly stops the release);
 #   3. the engine's files, every chapter file and every asset must be on disk exactly as HEAD has them, and no untracked
@@ -23,7 +23,8 @@ cd "$ROOT" || exit 2
 H=$(git rev-parse --short HEAD); echo "relbuild: HEAD $(git log --oneline -1 | cut -c1-110)"
 # the generated chapters: key, chapter file, its assembler's folder
 # (v29.1) episode 4's chapters 2 and 3 too: their assemblers copy from frozen copies of the chapter before (pinned/)
-GEN="e4c2:src/chapters/e4/e4c2.js:masters/v25.0 e4c3:src/chapters/e4/e4c3.js:masters/v26.0 e4c4:src/chapters/e4/e4c4.js:masters/v27.0 e4c5:src/chapters/e4/e4c5.js:masters/v28.0 e5c1:src/chapters/e5/e5c1.js:masters/v29.0"
+# (v30.0) and episode 5's chapter 2: its assembler copies from episode 5 chapter 1's file, pinned by its sha1 (in src/chapters)
+GEN="e4c2:src/chapters/e4/e4c2.js:masters/v25.0 e4c3:src/chapters/e4/e4c3.js:masters/v26.0 e4c4:src/chapters/e4/e4c4.js:masters/v27.0 e4c5:src/chapters/e4/e4c5.js:masters/v28.0 e5c1:src/chapters/e5/e5c1.js:masters/v29.0 e5c2:src/chapters/e5/e5c2.js:masters/v30.0"
 PROVED=""
 for g in $GEN; do
   key=${g%%:*}; rest=${g#*:}; ch=${rest%%:*}; asm=${rest#*:}
