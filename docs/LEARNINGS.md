@@ -9451,3 +9451,21 @@ amulet and the glass in the air at the question); a Continue after the water put
 setPhase or a Continue is laid out WHOLE by applyPhase; the natural hand-off (a film's onDone) lays out only what its
 author remembered. So (4) every phase hand-off is driven once through the real path from the phase before, and a film
 from play that keeps its black is lifted (kit.fade(0, s)) by the code its onDone calls, in the same edit that hands off.
+
+**A rhythm game's clock is its music's, its highway is held short of its vanishing, and a slow box cannot play it (v30.0,
+e5c2 build 9, R23, 4 Dec 2026).** Three laws from making the tug of war a rhythm game (the eighty-fourth seam). (1) THE
+CLOCK: an event's own clock steps at most a quarter second a drawn frame (v9.7's cap), so on a slow phone it falls behind
+the wall and any music; a rhythm game's chart runs on its music's own position (`actx.currentTime` from the moment it was
+started, the device's output latency taken off) and otherwise on the uncapped wall (a frame credits a second at most, a
+hidden tab nothing), and a press or a lift is graded at its OWN time stamp mapped onto that clock (`rc + (stamp - rcWall)`),
+never at the frame that read it. The music is made for the game and MEASURED before the chart is written on it
+(masters/v30.0/sound/beat.py: tempo by the onset autocorrelation, refined by a comb; the first beat by the comb's phase;
+steadiness window by window), and encoded with nothing cut from its head so the grid stands where it was measured.
+(2) THE PICTURE: a perspective highway drawn from the far point to the line turns over past the line once the depth reaches
+its vanishing (1 + Z(1 - s) <= 0): build 9's first pictures drew grey wedges up over the top of the screen and a held bar
+stretched to the screen's edge, though every number said the game ran. Every drawn point is held short of the vanishing,
+the depth kept mild (Z 1.5, so a bar's last half second is not all its travel), bars clipped just under the pads, and a
+caught bar never drawn below the line. Photographed full size on a phone and a desktop before it went live, which is the
+only reason the flip was found before he saw it. (3) THE PROBE: this machine draws about a frame a second and a probe acts
+only between frames, so a bot misses most bars and no score here means anything; the fixture's proofs space their bars
+seven seconds apart with a 1.5 s window, and real play (his phone) is the test of feel.

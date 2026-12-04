@@ -3017,25 +3017,27 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
      third and holds it past its end (held through: paid again); a finger on the left third catches the fourth and lifts long
      before its end (dropped: nothing paid); two fingers catch the chord together and let go on time; the chart done, it ends */
   await p.evaluate(() => { const e = window.__enc; e.kit.give('timkp'); e.kit.equip('timkp'); e.stats.awareness = 50; });
-  const chart = [{ lane: 0, t0: 4, t1: 7 }, { lane: 1, t0: 9, t1: 9.5 }, { lane: 2, t0: 12, t1: 15 }, { lane: 0, t0: 17, t1: 21 },
-                 { lane: 0, t0: 23, t1: 25 }, { lane: 2, t0: 23, t1: 25 }];
+  /* (each bar 4 s long and 7 s from the next, its window 1.5 s either side: this machine draws about a frame a second and a
+     probe acts between frames, so a press lands up to a second and more after the clock it waited for) */
+  const chart = [{ lane: 0, t0: 5, t1: 9 }, { lane: 1, t0: 12, t1: 12.5 }, { lane: 2, t0: 19, t1: 23 }, { lane: 0, t0: 26, t1: 30 },
+                 { lane: 0, t0: 33, t1: 37 }, { lane: 2, t0: 33, t1: 37 }];
   let mid = null;
-  r = await runEvent({ kind: 'rhythm', chart, at: { sx: 0.5, sy: 0.3 }, guard: 0, catchWin: 1.0, fall0: 3, fall1: 3, pull: 0.3, pullHold: 0.05, cap: 0.5,
+  r = await runEvent({ kind: 'rhythm', chart, at: { sx: 0.5, sy: 0.3 }, guard: 0, catchWin: 1.5, fall0: 3, fall1: 3, pull: 0.3, pullHold: 0.05, cap: 0.5,
                        yankBack: 0.3, missCost: 0.2, cost: 4, costStat: 'awareness', drain: 0.001, secs: 600, rhythmTag: '__rg' }, async () => {
-    await untilRc(3.9); await p.keyboard.down('KeyJ');
-    await untilRc(6.9); await p.keyboard.up('KeyJ');
+    await untilRc(4.7); await p.keyboard.down('KeyJ');
+    await untilRc(8.7); await p.keyboard.up('KeyJ');
     mid = await p.evaluate(() => {
       const el = document.getElementById('evRhythm'), d = window.__enc.kitDebug().event, ft = el.querySelector('.rfoot').getBoundingClientRect();
       const cv = el.querySelector('canvas');
       return { shown: !el.classList.contains('hide'), canvas: !!cv && cv.width > 0 && cv.height > 0, word: el.querySelector('.rword').textContent,
                lineAboveFoot: d.rLy > innerHeight * 0.5 && d.rLy < ft.top, far: d.rF, panelGone: getComputedStyle(document.querySelector('#event .evpanel')).display === 'none' };
     });
-    await untilRc(11.9); await ptr('pointerdown', fx(2), fy, { id: 41 });
-    await untilRc(16.2); await ptr('pointerup', fx(2), fy, { id: 41 });
-    await untilRc(16.9); await ptr('pointerdown', fx(0), fy, { id: 42 });
-    await untilRc(18.0); await ptr('pointerup', fx(0), fy, { id: 42 });
-    await untilRc(22.9); await ptr('pointerdown', fx(0), fy, { id: 51 }); await ptr('pointerdown', fx(2), fy, { id: 52 });
-    await untilRc(24.9); await ptr('pointerup', fx(0), fy, { id: 51 }); await ptr('pointerup', fx(2), fy, { id: 52 });
+    await untilRc(18.7); await ptr('pointerdown', fx(2), fy, { id: 41 });
+    await untilRc(24.7); await ptr('pointerup', fx(2), fy, { id: 41 });
+    await untilRc(25.7); await ptr('pointerdown', fx(0), fy, { id: 42 });
+    await untilRc(26.6); await ptr('pointerup', fx(0), fy, { id: 42 });
+    await untilRc(32.7); await ptr('pointerdown', fx(0), fy, { id: 51 }); await ptr('pointerdown', fx(2), fy, { id: 52 });
+    await untilRc(36.7); await ptr('pointerup', fx(0), fy, { id: 51 }); await ptr('pointerup', fx(2), fy, { id: 52 });
   });
   G = await tag();
   const aw = await p.evaluate(() => window.__enc.stats.awareness);
@@ -3044,7 +3046,7 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   K.rhythmFingerLane = (G.hits[1] || {}).lane === 2 && (G.hits[2] || {}).lane === 0;
   K.rhythmHeldThrough = G.misses.some(m => m.lane === 2 && m.result === 'through' && m.paid === -2);
   K.rhythmDropped = G.misses.some(m => m.lane === 0 && m.result === 'dropped' && m.paid === undefined) && r.dropped === 1;
-  K.rhythmChord = G.hits.filter(h => h.t >= 22).map(h => h.lane).sort().join() === '0,2' && G.rels.filter(q => q.t >= 24).length === 2;
+  K.rhythmChord = G.hits.filter(h => h.t >= 31).map(h => h.lane).sort().join() === '0,2' && G.rels.filter(q => q.t >= 35).length === 2;
   K.rhythmCap = r.furthest <= 0.5 + 1e-9 && G.max <= 0.5 + 1e-9;
   K.rhythmDone = r.kind === 'rhythm' && r.ended === 'done' && r.notes === 6 && r.hits === 5 && r.misses === 1 && r.heldThrough === 1 && r.clean === 3
     && Math.abs(r.kept - 0.6) < 1e-6 && Math.abs(aw - 46) < 1e-9 && r.paid === -4 && !r.aborted;
