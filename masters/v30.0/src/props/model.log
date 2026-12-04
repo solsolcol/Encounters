@@ -1,0 +1,25 @@
+started image-to-3d amulet 01a24111-241b-7540-b17d-4da187735ebe
+started image-to-3d espresso 01a24111-2a8f-7615-b328-5741981f248c
+started image-to-3d chair 01a24111-330d-70fd-8893-3f8d89c7beb1
+started image-to-3d plants 01a24111-3a76-702d-9c7c-1e07b2151f6b
+started image-to-3d jacket 01a24111-41b5-7624-944e-883fc4cba022
+  amulet IN_PROGRESS 1%
+  amulet IN_PROGRESS 11%
+  amulet IN_PROGRESS 27%
+  amulet IN_PROGRESS 30%
+  amulet IN_PROGRESS 34%
+  amulet IN_PROGRESS 38%
+  amulet IN_PROGRESS 45%
+  amulet IN_PROGRESS 58%
+  amulet IN_PROGRESS 67%
+  amulet IN_PROGRESS 99%
+  amulet SUCCEEDED 100%
+done amulet {'glb': 76180828} credits 40
+  espresso SUCCEEDED 100%
+done espresso {'glb': 64474372} credits 40
+  chair SUCCEEDED 100%
+done chair {'glb': 68018384} credits 40
+  plants SUCCEEDED 100%
+done plants {'glb': 67045388} credits 35
+  jacket SUCCEEDED 100%
+done jacket {'glb': 55474624} credits 40
