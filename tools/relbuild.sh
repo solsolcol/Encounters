@@ -33,6 +33,8 @@ for g in $GEN; do
   P="$asm/assemble.py $asm/parts src/chapters"
   git cat-file -e "HEAD:$asm/script" 2>/dev/null && P="$P $asm/script"
   git cat-file -e "HEAD:$asm/pinned" 2>/dev/null && P="$P $asm/pinned"
+  # (v30.0: episode 5 chapter 2's assembler reads its phone copies' names from voices/phone.json)
+  git cat-file -e "HEAD:$asm/voices/phone.json" 2>/dev/null && P="$P $asm/voices/phone.json"
   git archive --format=tar HEAD -- $P | tar -x -C "$T" || { echo "relbuild: git archive failed for $key"; exit 2; }
   ln -s "$ROOT/assets" "$T/assets"; ln -s "$ROOT/tools" "$T/tools"; [ -d "$ROOT/node_modules" ] && ln -s "$ROOT/node_modules" "$T/node_modules"
   python3 -I "$T/$asm/assemble.py" > "$T/assemble.log" 2>&1 || { echo "relbuild: $key does not assemble from HEAD's parts"; tail -5 "$T/assemble.log"; exit 1; }
