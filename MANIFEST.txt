@@ -2162,3 +2162,9 @@ c46429c81645a29b0cc006c7ce8010123618f8bd4defe152b739765aaad5ab43  masters/v30.0/
 03f6967b3a62017ed831f68b4edeb65bac2158164ad0f489e969626cc3bc5d3a  masters/v30.0/src/people/darren2-rig.log
 44bdc36fddeaa076df0d85bf59dd248ab0581f949451d33bd440b5e6c234aa7f  masters/v30.0/src/people/darren2-takes.log
 c0e8c7ca7b25a6248e6b2b3efef1e422b2d05ffa81c791c0aeb25eed955234ab  masters/v30.0/src/people/hair-darren2-40000.glb
+1eb72ebcea49d6ca7fe39ad5ced0950ba8ce705e13110f4c78f9fb5edcd43dc5  masters/v30.0/src/people/hair-rigged-darren2.glb
+8239c4b0026cc810c34d1baad412bd9ee2ba24fb2240c9bbe319a03e29292e0b  masters/v30.0/src/people/hair-test-full.glb
+edb43b7b94ec48adce1d20d0048c2aaed258bdeed29b8d024b62689e6160f359  masters/v30.0/src/people/hair-test-near.glb
+8ed24a0a72679dbc25a6ee84cd514c5f99a8f69472b8aba8beb1de1b8f00a628  masters/v30.0/src/people/hair2-test-near.glb
+f1b21e4be827b2ca7a1bed2cd89d75d633a19c8432445c5e3685a106ce973f4f  masters/v30.0/src/people/hair3-0.075.glb
+06b5fc69254f5536a5602683654eecd0e8390052187e5ea7d831303552b04ecb  masters/v30.0/src/people/hair3-0.09.glb
