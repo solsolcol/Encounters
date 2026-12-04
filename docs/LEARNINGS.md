@@ -9444,3 +9444,10 @@ own path with the HUD and the hands as the player has them (tools/probes/e5c2thr
 world probe; (2) a chapter's beds are READ BY NUMBER in each phase of its play (the probe prints them) and a phase where
 nothing but the café's bed plays is a finding; (3) "TODO-" marks are searched before a chapter is called done
 (`grep -n "TODO-" masters/<v>/parts/*.js`), each one either built or its comment made true.
+The same day, the first REAL play-through (from the tug of war on, by real touches, walking to the tap) found three more
+that five builds of jump-to-phase probes had passed: the teaching film ends on its own black (keepFade), handed to the
+kit's fade, and nothing lifted it (the water fetched in the dark); the table slid clear in the tug never came back (the
+amulet and the glass in the air at the question); a Continue after the water put the glass away. A phase reached by
+setPhase or a Continue is laid out WHOLE by applyPhase; the natural hand-off (a film's onDone) lays out only what its
+author remembered. So (4) every phase hand-off is driven once through the real path from the phase before, and a film
+from play that keeps its black is lifted (kit.fade(0, s)) by the code its onDone calls, in the same edit that hands off.
