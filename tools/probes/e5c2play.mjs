@@ -58,6 +58,14 @@ async function tapMark(id) {
   if (!PHONE && await locked()) { await p.keyboard.press('KeyE'); log('  pressed', id, 'with E (mouse locked)'); await frames(3); return true; }
   await press(q.x, q.y); log('  pressed', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3); return true;
 }
+/* he turns to Darren's face (the order's waypoint is on him), as a player does to look at him */
+async function turnToDarren() {
+  await p.evaluate(() => { const E = window.__enc, P = E.stage.dbg.cast.darren, v = P.group.position.clone();
+    if (P.head) P.head.getWorldPosition(v); else v.y = 1.5;
+    const dx = v.x - E.yaw.position.x, dz = v.z - E.yaw.position.z, my = v.y - (E.camera ? E.camera.getWorldPosition(v.clone()).y : 1.62);
+    E.yaw.rotation.y = Math.atan2(-dx, -dz); E.pitch.rotation.x = Math.max(-1.0, Math.min(0.6, Math.atan2(my, Math.hypot(dx, dz)))); });
+  await frames(6); log('  turned to Darren');
+}
 /* HE WALKS (as e5c1play walks three o'clock): a step of 12 cm every 0.1 s along the way given, facing where he goes; the walk
    test walks the ground itself (walktest.mjs), this only brings him where a press can be made */
 async function walk(way, label) {
@@ -155,7 +163,10 @@ if (PART.includes('close')) {
   await walk([[0.3, -1.8], [-1.25, -3.55]], 'to the counter by the till');
   await tapMark('coffee'); await sleep(900); await pic('close-coffee');
   await tapMark('amuletShelf'); await idle(); await pic('close-amulet');
-  await tapEl('#visionBtn'); await wait(() => (window.__enc.stage.info().heard || []).includes('zv52o6'), null, 90).catch(() => log('  no zv52o6'));
+  /* (build 13's debug: the sight counts only with Darren in view, as the order and its waypoint say, so he turns to him as a
+     player would: opened at the shelf it waits) */
+  await tapEl('#visionBtn'); await sleep(1500); await turnToDarren();
+  await wait(() => (window.__enc.stage.info().heard || []).includes('zv52o6'), null, 90).catch(() => log('  no zv52o6'));
   await sleep(600); await pic('close-vision');
   await tapEl('#visionBtn'); await sleep(1500); await idle();
   await walk([[0.3, -2.0], [0.62, -1.0]], 'to his table');

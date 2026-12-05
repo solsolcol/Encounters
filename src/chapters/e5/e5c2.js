@@ -619,6 +619,12 @@
       { x: -1.5, z: 2.25, up: false, name: 'window' }, { x: 0.35, z: 2.25, up: true, name: 't3' },
       { x: -1.8, z: 0.35, up: true, name: 't4' }, { x: -1.8, z: -1.35, up: true, name: 't5' }, { x: 0.05, z: -0.15, up: false, name: 't6' }];
     const WINDOW_SEAT = { x: -1.5, z: 1.6, ry: 0, seat: 0.46 };   // ending A: the chair at the window table, facing the glass
+    /* A CHAIR UP ON A TABLE (R48's debug, build 13): its SEAT flat on the top and its back hanging over the edge, as a café puts
+       them up. The chair's seat top measured from its own points (assets/w52chair.glb: the whole seat's last slice at 0.453 m,
+       its back above from 0.455, its uprights' inner face 0.09 m behind the model's middle); set from its lowest point, as before,
+       every chair up stood on the tip of its back with its seat 0.39 m over the marble. UP_OFF: the chair's middle from the
+       table's, so its back's uprights clear the top's edge (0.35) by 6.5 cm and two seats on one table meet with 1 cm between */
+    const CHAIR_SEAT = 0.455, UP_OFF = 0.325;
     const DOOR_FRONT = { x0: 1.15, x1: 2.05, h: 2.25 }, DOOR_STORE = { x0: 1.1, x1: 1.95, h: 2.1 }, DOOR_BACK = { x0: 1.1, x1: 2.0, h: 2.1 };
     const CLOCK = { x: 2.5, y: 1.6, z: -2.3 };                     // its base on the +x wall over the bench's head end (its face's centre 0.15 higher)
     const TILL = { x: -1.95, y: 1.05, z: -4.6 };
@@ -3743,9 +3749,9 @@
     for (const T of TABLES) {
       place('table_' + T.name, WK.table, T.x, 0, T.z, 0, { solid: [0.7, 0.7, 0.75] });
       if (T.up) for (const s of [-1, 1]) {
-        /* a chair upturned on the table: its seat flat on the top, its legs up; its height measured as it lands */
-        const g = place('chairUp_' + T.name + (s > 0 ? 'b' : 'a'), WK.chair, T.x, TABLE.top, T.z + s * 0.2, s > 0 ? 0 : Math.PI, {
-          done: (m) => { m.rotation.x = Math.PI; m.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m); m.position.y -= bb.min.y - TABLE.top; } });
+        /* a chair upturned on the table: its seat flat on the top (2 mm over it: v19.3), its legs up, its back over the edge */
+        const g = place('chairUp_' + T.name + (s > 0 ? 'b' : 'a'), WK.chair, T.x, TABLE.top, T.z + s * UP_OFF, s > 0 ? 0 : Math.PI, {
+          done: (m) => { m.rotation.x = Math.PI; m.position.y = CHAIR_SEAT + 0.002; } });
         g.userData.up = true;
       }
     }
@@ -4592,18 +4598,26 @@
     for (const k in CHAIRUP) { const g = things[k]; CHAIRUP[k].home = { x: g.position.x, y: g.position.y, z: g.position.z, ry: g.rotation.y }; CHAIRUP[k].k = 0; }
     function chairUp(name, k) {
       const C = CHAIRUP[name], g = things[name]; if (!C || !g) return;
-      const u = c01(k), e = u * u * (3 - 2 * u), H = C.home, T = C.table, m = g.userData.model;
-      const ux = T.x, uz = T.z + C.side * 0.2;
+      const u = c01(k), H = C.home, T = C.table, m = g.userData.model;
+      const ux = T.x, uz = T.z + C.side * UP_OFF;
       /* (turned as the café's other chairs up are, `side` > 0 facing 0, else half a turn, so its back hangs over the table's
          edge and never through its top: photographed, the first try left the window chair's back through the marble) */
       const uRy = C.side > 0 ? 0 : Math.PI;
-      g.position.set(lp(H.x, ux, e), lp(H.y, TABLE.top, e) + 0.42 * Math.sin(Math.PI * e), lp(H.z, uz, e));
-      g.rotation.y = H.ry + angTo(H.ry, uRy) * e;
+      /* (R48's debug, build 13: put up as a person puts a chair up, its every point measured against its table at each twentieth
+         of the lift: drawn out from under the table's edge, raised clear, turned over above the top about its own middle, set
+         down on its seat. The old arc turned it about its feet as it came across, and its seat and back went through the
+         marble for a fifth of the lift. A chair turned about its middle (PIV) reaches 0.1 m under that middle's height at most) */
+      const dx = H.x - T.x, dz = H.z - T.z, dl = Math.hypot(dx, dz) || 1;
+      const sA = smo(c01(u / 0.3)), sB = smo(c01((u - 0.1) / 0.35)), sH = smo(c01((u - 0.35) / 0.4)), sF = smo(c01((u - 0.3) / 0.45)), sD = smo(c01((u - 0.75) / 0.25));
+      const PIV = 0.43, CLEAR = TABLE.top + 0.12, REST = TABLE.top + CHAIR_SEAT + 0.002 - 2 * PIV;
+      const ox = H.x + dx / dl * 0.14 * sA, oz = H.z + dz / dl * 0.14 * sA;
+      g.position.set(lp(ox, ux, sH), lp(lp(H.y + 0.06 * sA, CLEAR, sB), REST, sD), lp(oz, uz, sH));
+      g.rotation.y = H.ry + angTo(H.ry, uRy) * sH;
       if (m) {
-        /* (its lift on the table measured once, the model turned over: its lowest point onto the top, as the others are laid) */
-        if (C.dy == null) { const rx = m.rotation.x, py = m.position.y, gy = g.position.y; m.rotation.x = Math.PI; m.position.y = 0; g.position.y = TABLE.top;
-          g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m); C.dy = TABLE.top - bb.min.y; m.rotation.x = rx; m.position.y = py; g.position.y = gy; }
-        m.rotation.x = Math.PI * e; m.position.y = C.dy * e;
+        /* (its seat's top onto the table's at the end, as the others are laid: CHAIR_SEAT; the turn about the middle carries it
+           2 PIV up inside its group, so the group stands at REST) */
+        const th = Math.PI * sF;
+        m.rotation.x = th; m.position.y = PIV - PIV * Math.cos(th); m.position.z = -PIV * Math.sin(th);
       }
       const s = things[name + 'Solid'];
       if (s && (u > 0.5) !== (C.k > 0.5)) { if (typeof reblock === 'function') reblock(s, u > 0.5); }
@@ -8162,10 +8176,14 @@
       const P = cast.darren; if (!P || !P.ready) return;
       const T = OP52, D = OPWALK[0];
       if (t < T.walk) { put(P, D[0], D[1], 0, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false); pose(P, 'Idle', t, true); return; }
-      const w = t - T.walk, at = walkAt(OPWALK, Math.max(0, (w - 0.3) * 1.15)), turn = smo(c01(w / 0.6));
+      /* (R48's debug: the walk eased in over half a second, as a man sets off; begun at full pace in one frame, his hips went
+         from standing to 1.15 m a second between two rows of the film's measure, a slide before his legs took it up. The take's
+         clock follows the ground covered, so his feet keep their hold as he gathers pace: v7.1) */
+      const w = t - T.walk, wu = Math.max(0, w - 0.3), RAMP = 0.5, wd = wu < RAMP ? wu * wu / (2 * RAMP) : wu - RAMP / 2;
+      const at = walkAt(OPWALK, wd * 1.15), turn = smo(c01(w / 0.6));
       put(P, at.x, at.z, angTo(0, at.ry) * turn, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false);
       const kIdle = 1 - smo(c01(w / 0.4)), dI = P.acts.Idle ? P.acts.Idle.getClip().duration : 1;
-      pose(P, 'Walking', w * 1.0, true, 'Idle', kIdle, ((t % dI) + dI) % dI);
+      pose(P, 'Walking', w < 0.3 ? w : 0.3 + wd, true, 'Idle', kIdle, ((t % dI) + dI) % dI);
     }
     const TAKEN_EYES = 2.2;
     const picOpen = {
@@ -8953,9 +8971,13 @@
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
           f1Track(t, keys);
           /* his phone: Darren calling at the stop; held to Darren on the floor while Pho murmurs */
-          if (t >= T.ring - 0.2 && t < T.run - 0.2) { phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.ring + 0.2) / 0.5))), -0.43, false, 0.2);
+          /* (R48's debug: the phone came up from 7 cm inside the frame's foot, and went 0.2 s before the cut to the run, then came
+             and went at his side in the middle of a shot: each now rises in from under the frame and goes on the cut or down out
+             of it, as a hand brings a phone up and lowers it: v24.12) */
+          if (t >= T.ring - 0.2 && t < T.run) { phone2At(true, 0.02, -0.11 - 0.2 * (1 - smo(c01((t - T.ring + 0.2) / 0.5))), -0.43, false, 0.2);
             phone2Screen(t < T.dr52ed2 - 0.3 ? 'incoming' : 'live', { name: 'Darren', initials: 'D', sub: t < T.dr52ed2 - 0.3 ? 'Incoming call…' : 'On a call', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:41' }); }
-          else if (t >= T.murmur - 0.2 && t < T.zv52ed1) { phone2At(true, 0.055, -0.13, -0.47, true, 0.35); phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:46' }); }
+          else if (t >= T.murmur - 0.2 && t < T.zv52ed1) { const up = smo(c01((t - T.murmur + 0.2) / 0.5)) * (1 - smo(c01((t - T.zv52ed1 + 0.6) / 0.6)));
+            phone2At(true, 0.055, -0.13 - 0.2 * (1 - up), -0.47, true, 0.35); phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:46' }); }
           else phone2At(false);
           f1Levels();
         },

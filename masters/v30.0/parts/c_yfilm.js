@@ -72,10 +72,14 @@
       const P = cast.darren; if (!P || !P.ready) return;
       const T = OP52, D = OPWALK[0];
       if (t < T.walk) { put(P, D[0], D[1], 0, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false); pose(P, 'Idle', t, true); return; }
-      const w = t - T.walk, at = walkAt(OPWALK, Math.max(0, (w - 0.3) * 1.15)), turn = smo(c01(w / 0.6));
+      /* (R48's debug: the walk eased in over half a second, as a man sets off; begun at full pace in one frame, his hips went
+         from standing to 1.15 m a second between two rows of the film's measure, a slide before his legs took it up. The take's
+         clock follows the ground covered, so his feet keep their hold as he gathers pace: v7.1) */
+      const w = t - T.walk, wu = Math.max(0, w - 0.3), RAMP = 0.5, wd = wu < RAMP ? wu * wu / (2 * RAMP) : wu - RAMP / 2;
+      const at = walkAt(OPWALK, wd * 1.15), turn = smo(c01(w / 0.6));
       put(P, at.x, at.z, angTo(0, at.ry) * turn, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false);
       const kIdle = 1 - smo(c01(w / 0.4)), dI = P.acts.Idle ? P.acts.Idle.getClip().duration : 1;
-      pose(P, 'Walking', w * 1.0, true, 'Idle', kIdle, ((t % dI) + dI) % dI);
+      pose(P, 'Walking', w < 0.3 ? w : 0.3 + wd, true, 'Idle', kIdle, ((t % dI) + dI) % dI);
     }
     const TAKEN_EYES = 2.2;
     const picOpen = {
@@ -863,9 +867,13 @@
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
           f1Track(t, keys);
           /* his phone: Darren calling at the stop; held to Darren on the floor while Pho murmurs */
-          if (t >= T.ring - 0.2 && t < T.run - 0.2) { phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.ring + 0.2) / 0.5))), -0.43, false, 0.2);
+          /* (R48's debug: the phone came up from 7 cm inside the frame's foot, and went 0.2 s before the cut to the run, then came
+             and went at his side in the middle of a shot: each now rises in from under the frame and goes on the cut or down out
+             of it, as a hand brings a phone up and lowers it: v24.12) */
+          if (t >= T.ring - 0.2 && t < T.run) { phone2At(true, 0.02, -0.11 - 0.2 * (1 - smo(c01((t - T.ring + 0.2) / 0.5))), -0.43, false, 0.2);
             phone2Screen(t < T.dr52ed2 - 0.3 ? 'incoming' : 'live', { name: 'Darren', initials: 'D', sub: t < T.dr52ed2 - 0.3 ? 'Incoming call…' : 'On a call', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:41' }); }
-          else if (t >= T.murmur - 0.2 && t < T.zv52ed1) { phone2At(true, 0.055, -0.13, -0.47, true, 0.35); phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:46' }); }
+          else if (t >= T.murmur - 0.2 && t < T.zv52ed1) { const up = smo(c01((t - T.murmur + 0.2) / 0.5)) * (1 - smo(c01((t - T.zv52ed1 + 0.6) / 0.6)));
+            phone2At(true, 0.055, -0.13 - 0.2 * (1 - up), -0.47, true, 0.35); phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:46' }); }
           else phone2At(false);
           f1Levels();
         },
