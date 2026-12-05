@@ -131,10 +131,12 @@
       const P = cast.darren; if (!P || !P.ready) return;
       const T = TN52;
       if (t < T.turn) { darrenSits(t, [[T.dr52o3, SECS.dr52o3], [T.dr52o8, SECS.dr52o8]]); return; }
-      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true); lieTilt(P, false);
       /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN2_WIN), then there and back in it;
-         a fine tremble laid on his place (millimetres, a function of the clock), his eyes rolling up as his head goes back */
+         a fine tremble laid on his place (millimetres, a function of the clock), his eyes rolling up as his head goes back; he
+         slides forward on the seat as his arms drop (TAKEN2_DX, eased over the drop: where play holds him, his hands clear of
+         the bench) */
       const tk = t - T.turn, k2 = P.acts.Taken2 ? 'Taken2' : 'Taken', W = k2 === 'Taken2' ? TAKEN2_WIN : TAKEN_WIN;
+      put(P, DARREN_SIT.x + (k2 === 'Taken2' ? TAKEN2_DX * smo(c01(tk / 2.6)) : 0), DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true); lieTilt(P, false);
       pose(P, k2, tk < W[0] ? tk : winT(W, tk - W[0]), false);
       const a = 0.0024 * smo(c01(tk / 0.8));
       P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);

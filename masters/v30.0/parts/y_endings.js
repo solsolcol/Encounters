@@ -157,11 +157,15 @@
     sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
     for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']]) capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
     sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
+    /* (build 13's R48 debug: the night's music, 50 s from 4 s in, ran out under Pho's second line and left his thought and the
+       black to the room alone; once it has let go, the tired calm comes in under Pho's lines as the night's music goes) */
+    sfx(T.ph52ed1 - 1.0, 'u52m6after', 0.42);
+    sfxFade(T.ph52ed1 - 1.0, T.ph52ed1 + 4.0, 'u52m7endD');
     sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
     sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I told him to keep it because the shop was doing well. That was a mistake."
     fade(T.black, T.end - 0.2, 0, 1);
-    sfxFade(T.black, T.end - 0.2, 'u52m7endD');
+    sfxFade(T.black, T.end - 0.2, 'u52m6after');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');
     step(T.end, () => { if (F) F.end(); });
     c.endFade = 1; c.keepFade = true;

@@ -53,6 +53,12 @@
     /* (build 13, R30: Meshy's Taken2, the arms dropped limp beside the bench; its still stretch from 3 s, where the drop is done:
        measured against the bench and his legs before it was cast, tools/probes/e5c2bench.mjs HANDS=1) */
     const TAKEN2_WIN = [3.2, 5.6, 12.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
+    /* (build 13's R48 debug: held on the seat where he sat before, Taken2's limp hands hung beside his hips INTO the bench's seat,
+       11.7 cm at their deepest (tools/probes/e5c2bench.mjs HANDS=1, 1,144 points of his skin in the seat at 4.4 s); slid
+       16 cm forward on it, toward its front edge, they hang clear in front of it, his seat still on the cushion (37 to 74
+       points 0.5 to 1.4 cm into it: a body sinks a little into what it rests on, v9.3), nothing in his legs or the table:
+       the place fitted to the take, R35 to R37's rule) */
+    const TAKEN2_DX = -0.16;
     /* (R28, 5 Dec 2026, Chad: "his talking animations seem to loop in a very abrupt jerky manner". His talk is Meshy's whole
        take, looped as it comes: its end meets its start (0.4 degrees summed over his 24 bones, tools/probes/e5c2loop.mjs).
        Each time he starts talking it starts DTALK_FROM in, where its head faces his front (the take turns his head about 56

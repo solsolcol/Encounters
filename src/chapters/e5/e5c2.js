@@ -6606,6 +6606,12 @@
     /* (build 13, R30: Meshy's Taken2, the arms dropped limp beside the bench; its still stretch from 3 s, where the drop is done:
        measured against the bench and his legs before it was cast, tools/probes/e5c2bench.mjs HANDS=1) */
     const TAKEN2_WIN = [3.2, 5.6, 12.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
+    /* (build 13's R48 debug: held on the seat where he sat before, Taken2's limp hands hung beside his hips INTO the bench's seat,
+       11.7 cm at their deepest (tools/probes/e5c2bench.mjs HANDS=1, 1,144 points of his skin in the seat at 4.4 s); slid
+       16 cm forward on it, toward its front edge, they hang clear in front of it, his seat still on the cushion (37 to 74
+       points 0.5 to 1.4 cm into it: a body sinks a little into what it rests on, v9.3), nothing in his legs or the table:
+       the place fitted to the take, R35 to R37's rule) */
+    const TAKEN2_DX = -0.16;
     /* (R28, 5 Dec 2026, Chad: "his talking animations seem to loop in a very abrupt jerky manner". His talk is Meshy's whole
        take, looped as it comes: its end meets its start (0.4 degrees summed over his 24 bones, tools/probes/e5c2loop.mjs).
        Each time he starts talking it starts DTALK_FROM in, where its head faces his front (the take turns his head about 56
@@ -7148,7 +7154,8 @@
        hands clear of his legs and his back of the backrest, measured (tools/probes/e5c2bench.mjs HANDS=1); Taken where his file
        has no Taken2) */
     function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT);
-      whenReady(P, () => { if (P.acts.Taken2) hold(P, 'Taken2', TAKEN2_WIN[0], TAKEN2_WIN[1], 0.4, TAKEN2_WIN[2]); else hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); });
+      whenReady(P, () => { if (P.acts.Taken2) { hold(P, 'Taken2', TAKEN2_WIN[0], TAKEN2_WIN[1], 0.4, TAKEN2_WIN[2]); P.group.position.x = DARREN_SIT.x + TAKEN2_DX; }
+                           else hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); });
       darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
     function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); auraOf(1, 0); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
     /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
@@ -8206,10 +8213,12 @@
       const P = cast.darren; if (!P || !P.ready) return;
       const T = TN52;
       if (t < T.turn) { darrenSits(t, [[T.dr52o3, SECS.dr52o3], [T.dr52o8, SECS.dr52o8]]); return; }
-      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true); lieTilt(P, false);
       /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN2_WIN), then there and back in it;
-         a fine tremble laid on his place (millimetres, a function of the clock), his eyes rolling up as his head goes back */
+         a fine tremble laid on his place (millimetres, a function of the clock), his eyes rolling up as his head goes back; he
+         slides forward on the seat as his arms drop (TAKEN2_DX, eased over the drop: where play holds him, his hands clear of
+         the bench) */
       const tk = t - T.turn, k2 = P.acts.Taken2 ? 'Taken2' : 'Taken', W = k2 === 'Taken2' ? TAKEN2_WIN : TAKEN_WIN;
+      put(P, DARREN_SIT.x + (k2 === 'Taken2' ? TAKEN2_DX * smo(c01(tk / 2.6)) : 0), DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true); lieTilt(P, false);
       pose(P, k2, tk < W[0] ? tk : winT(W, tk - W[0]), false);
       const a = 0.0024 * smo(c01(tk / 0.8));
       P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);
@@ -9238,11 +9247,15 @@
     sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
     for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']]) capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
     sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
+    /* (build 13's R48 debug: the night's music, 50 s from 4 s in, ran out under Pho's second line and left his thought and the
+       black to the room alone; once it has let go, the tired calm comes in under Pho's lines as the night's music goes) */
+    sfx(T.ph52ed1 - 1.0, 'u52m6after', 0.42);
+    sfxFade(T.ph52ed1 - 1.0, T.ph52ed1 + 4.0, 'u52m7endD');
     sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
     sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I told him to keep it because the shop was doing well. That was a mistake."
     fade(T.black, T.end - 0.2, 0, 1);
-    sfxFade(T.black, T.end - 0.2, 'u52m7endD');
+    sfxFade(T.black, T.end - 0.2, 'u52m6after');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');
     step(T.end, () => { if (F) F.end(); });
     c.endFade = 1; c.keepFade = true;

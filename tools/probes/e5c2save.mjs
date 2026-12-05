@@ -33,7 +33,9 @@ const read = () => p.evaluate(() => { const E = window.__enc, S = E.stage, i = S
   return { state: E.getState(), phase: i.story.phase, found: i.story.found.join(','), saved: E.kit.getPhase(), at: [E.yaw.position.x, E.yaw.position.y, E.yaw.position.z].map(v => +v.toFixed(2)),
            pose: E.kit.getPose(), ev: !!E.kit.eventActive(), obj: ((document.querySelector('#objective .obox') || {}).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70),
            vis: (E.kit.vision() || {}).on, table: i.story.table, held: i.story.held, darren: D ? (D.hidden ? '-' : D.cur) : null, dpos: D ? D.group.position.toArray().map(v => +v.toFixed(2)) : null,
-           beds: window.__CHAPTERS__.e5c2.ambience.beds.filter(b => b[1] > 0.01).map(b => b[0].replace('u52', '')).join(','), clock: (i.world || {}).clock || null }; });
+           beds: window.__CHAPTERS__.e5c2.ambience.beds.filter(b => b[1] > 0.01).map(b => b[0].replace('u52', '')).join(','), clock: (i.world || {}).clock || null,
+           /* (build 13: the closing-up beat's own state: where the coffees are) */
+           cups: S.plan.WORLD.cups ? S.plan.WORLD.cups() : null }; });
 /* (the save laid by a one-shot script that runs before the page's own, on the next load: e5c1save's way) */
 let saveN = 0;
 async function continueFrom(save) {
@@ -47,8 +49,15 @@ await p.evaluate(() => window.__enc.saveCheckpoint && window.__enc.saveCheckpoin
 const base = await p.evaluate(() => window.__enc.loadCheckpoint());
 say('base save', JSON.stringify(base).slice(0, 200));
 const CASES = [
+  /* (build 13, R43: CLOSING UP, the chapter's first phase: each of its receipts) */
+  ['close:', (r) => r.phase === 'close' && r.found === '' && /Put the chairs up/.test(r.obj) && r.cups === 'counter' && r.darren !== '-'],
+  ['close:a', (r) => r.phase === 'close' && r.found === 'a' && /Put the chairs up/.test(r.obj)],
+  ['close:a,b,k', (r) => r.phase === 'close' && r.found === 'a,b,k' && /amulet/i.test(r.obj)],
+  ['close:a,b,k,m', (r) => r.phase === 'close' && r.found === 'a,b,k,m' && /Spirit Vision/.test(r.obj)],
+  ['close:a,b,k,m,v', (r) => r.phase === 'close' && r.found === 'a,b,k,m,v' && /coffees to the table/.test(r.obj)],
   ['safe:', (r) => r.phase === 'safe' && r.found === '' && r.pose === 'standing' && /Move the table/.test(r.obj) && r.table === 0 && /cafe/.test(r.beds)],
   ['safe:t,l', (r) => r.phase === 'safe' && r.found === 't,l' && /Check on him/.test(r.obj) && r.table === 1],
+  ['safe:t,l,c', (r) => r.phase === 'safe' && r.found === 't,l,c' && /Spirit Vision/.test(r.obj) && r.table === 1],
   ['safe:t,l,c,v', (r) => r.phase === 'safe' && r.found === 't,l,c,v' && /draw it out/i.test(r.obj)],
   ['tug:', (r) => r.phase === 'tug' && r.ev && r.table === 1],
   ['sit:', (r) => r.phase === 'sit' && r.found === '' && /some water/.test(r.obj) && r.table === 0 && r.held === 0 && /m6conf/.test(r.beds) && r.clock === '10:59'],
@@ -87,7 +96,8 @@ for (const [ph, want] of CASES) {
   if (tile) { await p.touchscreen.tap(tile.x, tile.y); await sleep(900); await tapEl('chYes'); }
   await toPlay(p, 1500000); await landed(); await sleep(3000);
   const R = await read();
-  ok('replay by the selector: the café as a fresh start', !!tile && R.phase === 'safe' && R.found === '' && R.pose === 'standing' && R.table === 0 && R.held === 0 && !R.vis && !R.ev && /Move the table/.test(R.obj), R);
+  /* (build 13: a fresh start is closing up, at the door, the coffees on the counter) */
+  ok('replay by the selector: the café as a fresh start', !!tile && R.phase === 'close' && R.found === '' && R.pose === 'standing' && R.table === 0 && R.held === 0 && !R.vis && !R.ev && /Put the chairs up/.test(R.obj) && R.cups === 'counter', R);
   await p.screenshot({ path: `${OUT}/${++n}-replay-selector.png`, timeout: 300000 }); }
 fs.writeFileSync(OUT + '/save.json', JSON.stringify({ res, errs }, null, 1));
 for (const e of errs.slice(0, 12)) say(e);
