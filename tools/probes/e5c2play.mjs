@@ -58,6 +58,13 @@ async function tapMark(id) {
   if (!PHONE && await locked()) { await p.keyboard.press('KeyE'); log('  pressed', id, 'with E (mouse locked)'); await frames(3); return true; }
   await press(q.x, q.y); log('  pressed', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3); return true;
 }
+/* he walks toward a hotspot until he is within `dist` of it (the press's reach is the spot's radius) */
+async function walkNear(id, dist) {
+  await wait((id) => { const h = window.__enc.stage.hotspots.find(s => s.id === id); return h && h.enabled(); }, id, 240).catch(() => log('  never offered:', id));
+  const at = await p.evaluate(([id, dist]) => { const E = window.__enc, h = E.stage.hotspots.find(s => s.id === id); const x = E.yaw.position.x, z = E.yaw.position.z;
+    const dx = h.pos.x - x, dz = h.pos.z - z, d = Math.hypot(dx, dz); if (d <= dist) return null; const k = (d - dist) / d; return [x + dx * k, z + dz * k]; }, [id, dist]);
+  if (at) await walk([at], 'up to ' + id);
+}
 /* he turns to Darren's face (the order's waypoint is on him), as a player does to look at him */
 async function turnToDarren() {
   await p.evaluate(() => { const E = window.__enc, P = E.stage.dbg.cast.darren, v = P.group.position.clone();
@@ -180,6 +187,9 @@ if (PART.includes('safe')) {
   await frames(8); await sleep(2500); await pic('safe-start');
   await tapMark('table'); await idle(); await pic('safe-table');
   await tapMark('lay'); await idle(); await sleep(1200); await pic('safe-laid');
+  /* (build 13's debug: laid before the bench his head is about 2 m from where the table left him, past the mark's 1.8 m
+     reach, so he steps up to it first, as a player walks to a mark before pressing it) */
+  await walkNear('check', 1.1);
   await tapMark('check'); await idle(); await pic('safe-checked');
   await tapEl('#visionBtn'); await wait(() => (window.__enc.stage.info().heard || []).includes('zv52k1'), null, 60).catch(() => log('  no zv52k1'));
   await sleep(2200); await pic('safe-vision');
