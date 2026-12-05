@@ -60,27 +60,32 @@ const CASES = [
   ['safe:t,l,c', (r) => r.phase === 'safe' && r.found === 't,l,c' && /Spirit Vision/.test(r.obj) && r.table === 1],
   ['safe:t,l,c,v', (r) => r.phase === 'safe' && r.found === 't,l,c,v' && /draw it out/i.test(r.obj)],
   ['tug:', (r) => r.phase === 'tug' && r.ev && r.table === 1],
-  ['sit:', (r) => r.phase === 'sit' && r.found === '' && /some water/.test(r.obj) && r.table === 0 && r.held === 0 && /m6conf/.test(r.beds) && r.clock === '10:59'],
+  /* (build 13: the phase opens on his "Hey. You okay?" and Darren's answer, the order after them (R35, R36): read once they
+     are done; its bed the calm after the call, u52m6after, the confession's music later) */
+  ['sit:', (r) => r.phase === 'sit' && r.found === '' && /some water/.test(r.obj) && r.table === 0 && r.held === 0 && /m6after/.test(r.beds) && r.clock === '10:59'],
   ['sit:w', (r) => r.phase === 'sit' && r.found === 'w' && /Sit with him/.test(r.obj) && r.held === 1 && r.clock === '10:59'],
   ['ask:', (r) => r.phase === 'ask' && r.state === 'play' && r.pose === 'lying' && Math.abs(r.at[1] - 1.18) < 0.05 && /Spirit Vision/.test(r.obj) && r.clock === '10:59'],
   ['ask:e', (r) => r.phase === 'ask' && r.state === 'decide' && r.pose === 'lying' && r.clock === '10:59']
 ];
 let n = 0;
+const ONLY = process.env.ONLY ? process.env.ONLY.split(';') : null;   // (build 13: a few cases by their phases, ';' between)
+const settle = () => p.waitForFunction(() => { const i = window.__enc.stage.info(); return !i.story.busy && i.queued === 0; }, null, { timeout: 120000, polling: 250 }).catch(() => say('  (not settled)'));
 for (const [ph, want] of CASES) {
+  if (ONLY && !ONLY.includes(ph)) continue;
   const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c2'; s.phase = ph;
-  await continueFrom(s); const r = await read();
+  await continueFrom(s); await settle(); await sleep(600); const r = await read();
   ok('continue ' + ph, want(r), r);
   await p.screenshot({ path: `${OUT}/${++n}-continue-${ph.replace(/[:,]/g, '_')}.png`, timeout: 300000 });
 }
 /* a same-sitting Continue from sitting with him: the menu, the title, Continue, all tapped */
-{ const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c2'; s.phase = 'sit:w';
+if (!ONLY) { const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c2'; s.phase = 'sit:w';
   await continueFrom(s); await sleep(6000); const before = await read();
   await tapEl('menuBtn'); await sleep(800); await tapEl('menuTitle'); await sleep(1500); await tapEl('startBtn'); await landed();
   const r = await read();
   ok('same-sitting continue: lands where a reload does', r.phase === 'sit' && r.found === 'w' && r.held === 1 && /Sit with him/.test(r.obj), { before, r });
   await p.screenshot({ path: `${OUT}/${++n}-samesitting.png`, timeout: 300000 }); }
 /* a replay: reset from the tug of war, read against a fresh start */
-{ const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c2'; s.phase = 'tug:';
+if (!ONLY) { const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c2'; s.phase = 'tug:';
   await continueFrom(s); await sleep(4000);
   await p.evaluate(() => { const E = window.__enc; if (E.kit.eventActive() && E.kit.abortEvent) E.kit.abortEvent(); E.kit.setPhase(null); E.stage.reset(); });
   await frames(10); await sleep(1500);
@@ -88,7 +93,7 @@ for (const [ph, want] of CASES) {
     return { story: S.info().story, pulse: !!E.kit.getPulse(), strain: E.stakes().strain, urge: E.stakes().urge, beds: window.__CHAPTERS__.e5c2.ambience.beds.map(b => +b[1].toFixed(3)), rate: window.__CHAPTERS__.e5c2.ambience.beds.find(b => b[0] === 'u52breath')[3], thread: { k: t.k, asked: t.asked, hold: t.hold } }; });
   ok('replay: the play\'s state back to a fresh start', A.story.found.length === 0 && !A.story.busy && A.story.table === 0 && A.story.held === 0 && !A.pulse && A.rate === 1 && A.thread.k === 0 && !A.thread.asked, A); }
 /* a REAL replay by the selector (v8.2, v7.3): from sitting with him, the menu, Select a chapter, this chapter, Play it, all tapped */
-{ const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c2'; s.phase = 'sit:w';
+if (!ONLY) { const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c2'; s.phase = 'sit:w';
   await p.evaluate(() => localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c2' })));
   await continueFrom(s); await sleep(5000);
   await tapEl('menuBtn'); await sleep(800); await tapEl('menuChapters'); await sleep(1500);
