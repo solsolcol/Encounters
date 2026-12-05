@@ -442,7 +442,8 @@ The chapter is built end to end and live (docs/V30.0-E5C2-BUILD.md, its log). On
    long line beside Kai, loudness-matched (masters/v30.0/previews/darren-voice/reel-kai-lee-roy.mp3, sent to him): his ear
    picks, Kai stands until he does.
 2. The music: eleven cues, each the measured pick of two or three takes (masters/v30.0/sound/picks.json, the reels in
-   masters/v30.0/sound/previews); ending B's is take a (b plays only 36 % of itself where a phone plays).
+   masters/v30.0/sound/previews); ending B's is take a (b plays only 36 % of itself where a phone plays). The ten reels
+   not yet heard, the maker's voices, Thep and Pee SENT TO HIM 5 Dec 2026 (R29), with which take plays in the game.
 3. Pho's Thep (his murmur through the phone) is a HUM in his own voice: whether it reads as a language is his ear's
    (masters/v30.0/sound/previews/u52thep.mp3, every take).
 3a. (build 9, R23) The rhythm game's music, u52m3beat: take a of two (120.02 beats a minute, steady, building to its end;
