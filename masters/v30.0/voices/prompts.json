@@ -122,8 +122,8 @@
   "voice_id": "xYmBpJREC3WfqEFpbPvO",
   "model": "eleven_v3",
   "takes": 3,
-  "prompt": "[patient] That one I used is Thep. Higher beings. Devas, Lersi. The one holding your friend is Pee. Ghosts, lower spirits. Different language.",
-  "text": "That one I used is Thep. Higher beings. Devas, Lersi. The one holding your friend is Pee. Ghosts, lower spirits. Different language."
+  "prompt": "[patient] I talked to it in its own language. There is Thep, for the higher beings. Devas, Lersi. And Pee, for ghosts, lower spirits. This one is Pee.",
+  "text": "I talked to it in its own language. There is Thep, for the higher beings. Devas, Lersi. And Phi, for ghosts, lower spirits. This one is Phi."
  },
  {
   "key": "ph52t2",
@@ -133,6 +133,24 @@
   "takes": 3,
   "prompt": "[gentle] You heard it, right? You can feel them already. You have the connection. But you cannot understand yet. That comes with cultivation.",
   "text": "You heard it, right? You can feel them already. You have the connection. But you cannot understand yet. That comes with cultivation."
+ },
+ {
+  "key": "ph52t5",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[patient] It's not fighting you. It wants something. You cannot understand it, so you just pull.",
+  "text": "It's not fighting you. It wants something. You cannot understand it, so you just pull."
+ },
+ {
+  "key": "ph52t6",
+  "speaker": "ph",
+  "voice_id": "xYmBpJREC3WfqEFpbPvO",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[serious] Same thing it kept saying. He promised. He never came back.",
+  "text": "Same thing it kept saying. He promised. He never came back."
  },
  {
   "key": "ph52t3",

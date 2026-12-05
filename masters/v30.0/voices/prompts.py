@@ -63,6 +63,8 @@ TAG = {
  'zv52s3': '[gentle]',
  'zv52s4': '[uneasy]',
  'dr52s4': '[frightened]',
+ 'ph52t5': '[patient]',
+ 'ph52t6': '[serious]',
 }
 out = []
 for r in L:

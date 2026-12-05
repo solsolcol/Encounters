@@ -156,9 +156,10 @@
       "key": "ph52t1",
       "who": "ph",
       "at": "teach",
-      "where": "the teaching: Pho",
-      "text": "That one I used is Thep. Higher beings. Devas, Lersi. The one holding your friend is Pee. Ghosts, lower spirits. Different language.",
-      "secs": 12.89
+      "where": "the teaching: Pho, answering what he said to it (R46: he spoke the Phi's own language; rewritten 5 Dec 2026, the old words \"That one I used is Thep...\" retired)",
+      "text": "I talked to it in its own language. There is Thep, for the higher beings. Devas, Lersi. And Phi, for ghosts, lower spirits. This one is Phi.",
+      "say": "I talked to it in its own language. There is Thep, for the higher beings. Devas, Lersi. And Pee, for ghosts, lower spirits. This one is Pee.",
+      "secs": 13.2
     },
     {
       "key": "ph52t2",
@@ -167,6 +168,22 @@
       "where": "the teaching: Pho, after a beat",
       "text": "You heard it, right? You can feel them already. You have the connection. But you cannot understand yet. That comes with cultivation.",
       "secs": 11.06
+    },
+    {
+      "key": "ph52t5",
+      "who": "ph",
+      "at": "teach",
+      "where": "the teaching: Pho, after \"I kept pulling, and it kept pulling back.\" (R44: why the pulling never worked)",
+      "text": "It's not fighting you. It wants something. You cannot understand it, so you just pull.",
+      "secs": 6.25
+    },
+    {
+      "key": "ph52t6",
+      "who": "ph",
+      "at": "teach",
+      "where": "the teaching: Pho, after \"What does it want?\" (R44: the Phi's words translated; its dark marks turn into these words)",
+      "text": "Same thing it kept saying. He promised. He never came back.",
+      "secs": 4.91
     },
     {
       "key": "ph52t3",

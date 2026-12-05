@@ -51,10 +51,6 @@
   "take": "c",
   "heard": "What was that? What did you say to it?"
  },
- "ph52t1": {
-  "take": "b",
-  "heard": "That one I use is Tev. Higher Beings, Dehvah, Lirzi. The one holding your friend is Pi. Ghost, lower spirits, different language."
- },
  "ph52t2": {
   "take": "c",
   "heard": "You heard it right, you can feel them already. You have the connection, but you cannot understand yet. That comes with cultivation."
@@ -310,5 +306,17 @@
  "dr52s4": {
   "take": "b",
   "heard": "So what do I do now?"
+ },
+ "ph52t5": {
+  "take": "a",
+  "heard": "It's not fighting you. It wants something. You cannot understand it, so you just pull."
+ },
+ "ph52t6": {
+  "take": "c",
+  "heard": "Same thing it kept saying, he promised, he never came back."
+ },
+ "ph52t1": {
+  "take": "b",
+  "heard": "I talked to it in its own language. There is a tip for the higher beings. There was lucy, and pea for ghosts, lower spirits. This one is pea."
  }
 }
