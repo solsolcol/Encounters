@@ -1570,14 +1570,14 @@ masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v165, PUBLISHED 5 Dec 2026** (`masters/v30.0/masterz-text-v165.xlsx`: v164 with Darren's nine voice lines'
-  lengths as Kai says them (R28: his every line said again in a clearer voice; the words unchanged); made from the tree of
-  e5c2's build 11; 13,100 cells read back, 0 mismatched).
-  The link to give Chad: https://docs.google.com/spreadsheets/d/1pqHP4Sh8EqVeR1VsXWECoSuokEMFkGcLn0x-mpwz0so/edit
+- **THE SHEET IS v166, PUBLISHED 5 Dec 2026** (`masters/v30.0/masterz-text-v166.xlsx`: v165 with e5c2's build 13 (R30 to
+  R48): the closing-up phase's words, `objLookHim`, `phiMeaning`, forty new voice lines, `ph52t1` rewritten and `zv52c3`
+  retired; made from the tree of build 13's debug; 13,367 cells read back, 0 mismatched).
+  The link to give Chad: https://docs.google.com/spreadsheets/d/1yF23Af_3iUHlBlQCUx7AY6h36t8aeq0qGN-u1U5glF8/edit
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
   `get_values` and compare every cell before the link goes to him (docs/EDITING-TEXT.md, "THE CURRENT SHEET"). Every
-  sheet version's diff, v165 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
+  sheet version's diff, v166 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
   goes at its top).
 - `docs/LEARNINGS.md`: every hard-won lesson (CSP traps, audio traps, cutscene staging, test flakiness). When something
   here looks weird it is probably load-bearing: check there first.
