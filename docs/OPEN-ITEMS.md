@@ -436,8 +436,11 @@ Found by code and by measure (docs/V29.1-OLDER-BATCH.md §7); everything else th
 
 The chapter is built end to end and live (docs/V30.0-E5C2-BUILD.md, its log). On a measured default until he hears it
 (v10.6, v5.18: his ear decides):
-1. The voices: Darren (Adam Faris) and the maker in ending B (Tristan), each the pick of three auditioned by measure; the
-   reels in masters/v30.0/voices (91a415d).
+1. The voices: Darren and the maker in ending B (Tristan), each the pick of three auditioned by measure; the reels in
+   masters/v30.0/voices (91a415d). Darren since R28 (5 Dec 2026, Chad: "darren's voice sound extremely muffled. Change all
+   of his voicelines to another voice"): Kai in place of Adam Faris, every line said again (build 11); Lee and Roy read his
+   long line beside Kai, loudness-matched (masters/v30.0/previews/darren-voice/reel-kai-lee-roy.mp3, sent to him): his ear
+   picks, Kai stands until he does.
 2. The music: eleven cues, each the measured pick of two or three takes (masters/v30.0/sound/picks.json, the reels in
    masters/v30.0/sound/previews); ending B's is take a (b plays only 36 % of itself where a phone plays).
 3. Pho's Thep (his murmur through the phone) is a HUM in his own voice: whether it reads as a language is his ear's

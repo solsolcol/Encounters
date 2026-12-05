@@ -9854,8 +9854,21 @@ What the baseline contains, by release:
   v30.0, 28 pieces, 556 MB, verified and sent with its restore notes. fixturetest, red since the tug of war's proofs made
   the run minutes longer, was made to hold on this slow box (its test game had fainted before the tag block; five old
   timing checks made exact or patient); two old checks still flip from run to run here (docs/OPEN-ITEMS.md C17 6).
+  BUILD 11 (5 Dec 2026, deploy `6b139960161459a26389770b`), his R28: "darren's voice sound extremely muffled. Change all of
+  his voicelines to another voice. Also his talking animations seem to loop in a very abrupt jerky manner, whats up with
+  that?" The muffling was the voice, measured before anything was changed: Adam Faris's takes held a tenth of a percent of
+  their energy over 4 kHz, 95 % of it under 2.1 kHz, as if through a wall; the game's path (the cast bus, RMS -16) adds
+  nothing of the kind. Every one of his nine lines said again by Kai, the clearest of the Singaporean men by the same
+  measure (95 % under 7.1 kHz), three takes each, picked clean, levelled, their lengths into the films' clocks (sheet v165);
+  Lee and Roy read his long line beside Kai for Chad's ear. The jerk: the films played a 3.2 s slice of his talking take
+  and jumped back to its start each time, his head thrown about 26 degrees and his hands up to 40 cm in one frame (read
+  every 0.05 s through the opening); Meshy's whole take loops as it comes (its end meets its start), on one clock through
+  each stretch of his speaking, eased in and out of his rest. Learned: a take cut to a window is a loop only if the window's
+  ends meet; measure the seam (tools/probes/e5c2loop.mjs) before choosing one, and prefer the take whole.
 
 ## The sheet, version by version
+
+**v165, PUBLISHED 5 Dec 2026** (`masters/v30.0/masterz-text-v165.xlsx`, sha256 d55a4b5a...bc057e24; id `1pqHP4Sh8EqVeR1VsXWECoSuokEMFkGcLn0x-mpwz0so`): made by `textsync export` from the tree episode 5 chapter 2's build 11 is built from (commit 3910367). Against v164, exactly the cells changed: VOICE LINES' `secs` of Darren's nine lines (R28, said again by Kai: dr52o1 2.74 to 2.54, dr52o2 3.05 to 2.6, dr52o3 19.69 to 17.81, dr52s1 24.49 to 18.31, dr52ea1 2.73 to 3.05, dr52ea2 2.01 to 1.9, dr52eb1 5.05 to 5.24, dr52ed1 2.79 to 2.38, dr52ed2 4.33 to 3.2), nothing else (the words unchanged). Read back (the six word tabs in one `get_spreadsheet`, VOICE LINES by `get_values`) and compared by `tools/sheetcmp.py`: 13,100 cells, 0 mismatched. v164 checked first: created 21:44:36.8, modified 21:44:37.8 (the conversion itself), no edit of his.
 
 **v164, PUBLISHED 4 Dec 2026** (`masters/v30.0/masterz-text-v164.xlsx`, sha256 a9b7c121...7b81fcc; id `1-whds4TwDj-wBXGDa-1RwUv3EqkJRX3zC3oK-3hRVdA`): made by `textsync export` from the tree episode 5 chapter 2's build 10 is built from (commit b69aac1). Against v163, exactly the rows changed: UI TEXT `event.rhythm` (HOLD EACH STREAK), `event.rhythmWhere` and `event.rhythmWhereKey` changed, `event.rhythmPerfect`, `rhythmGreat`, `rhythmGood`, `rhythmEarly`, `rhythmLate`, `rhythmMiss`, `rhythmLetGo` and `rhythmSoon` removed (R25, R26: no words over the lanes); EPISODE 5 `e5c2.words.evTugBrief`, `evTugTouch` and `evTugKey` changed (the brief names the threads, the streaks and the circles). 13,100 cells read back, mismatched 0; v163 checked first (created 20:04:47.8, modified 20:04:48.8: the conversion itself).
 

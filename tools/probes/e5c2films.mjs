@@ -57,6 +57,7 @@ const TWINS = process.env.TWINS === '1';
    each triangle's face as posed against its face in the bind carried by the bone it follows most (negative: turned over), the
    worst first, with where it is) */
 const FOLDS = process.env.FOLDS === '1';
+const HEADX = process.env.HEADX === '1';   // (R28's checks: each person's head's own drawn extent, the row's last field)
 /* clipscan's own measure, its text read and made a function here */
 const CS = fs.readFileSync(new URL('./clipscan.mjs', import.meta.url), 'utf8'), A0 = CS.indexOf('const ANALYSE = '), A1 = CS.indexOf('\n};\n', A0);
 const ANALYSE = (0, eval)('(' + CS.slice(A0 + 'const ANALYSE = '.length, A1 + 2) + ')');
@@ -115,7 +116,20 @@ const INSTALL = () => {
         /* (R175: and its nod, up positive, so a look's turn is read both ways) */
         face = [+(Math.atan2(f.x, f.z) * 180 / Math.PI).toFixed(1), +(Math.acos(Math.max(-1, Math.min(1, f.dot(tl)))) * 180 / Math.PI).toFixed(1),
                 +(Math.asin(Math.max(-1, Math.min(1, f.y))) * 180 / Math.PI).toFixed(1)]; }
-      return [vis, +g.position.x.toFixed(3), +g.position.z.toFixed(3), hip, head, ext, Q.lvShown != null ? Q.lvShown : -9, hands[0], hands[1], face]; });
+      /* (HEADX=1, R28's checks: where the HEAD is drawn on this screen, read from its own bones: the middle of the head (half
+         way from its root to its crown, head_end) and its face's front (headfront), each in NDC, and the crown's; a face's place
+         read from where the head's roll takes it, not from its root alone. The skin's own points are not read on the CPU here:
+         this rig's skinned points come back offset from where they are drawn) */
+      let hx = null;
+      if (vis && window.__HEADX && Q.head) {
+        if (!Q.__hb) { Q.__hb = {}; Q.head.traverse(o => { if (/head_?end$/i.test(o.name)) Q.__hb.end = o; if (/headfront$/i.test(o.name)) Q.__hb.front = o; }); }
+        const pr = (o) => { if (!o) return null; o.getWorldPosition(v); n.copy(v).project(cam); return [+n.x.toFixed(3), +n.y.toFixed(3)]; };
+        const root = Q.head.getWorldPosition(new V3()), crown = Q.__hb.end ? Q.__hb.end.getWorldPosition(new V3()) : null;
+        let mid = null; if (crown) { v.copy(root).add(crown).multiplyScalar(0.5); n.copy(v).project(cam); mid = [+n.x.toFixed(3), +n.y.toFixed(3)];
+          /* the head's half width on screen: 11 cm at the middle's distance */
+          const dd = v.distanceTo(w), hw = 0.11 / (dd * Math.tan(cam.fov * Math.PI / 360) * cam.aspect); mid.push(+hw.toFixed(3)); }
+        hx = { mid, crown: pr(Q.__hb.end), front: pr(Q.__hb.front) }; }
+      return [vis, +g.position.x.toFixed(3), +g.position.z.toFixed(3), hip, head, ext, Q.lvShown != null ? Q.lvShown : -9, hands[0], hands[1], face, hx]; });
     const T = {};
     if (!noThings)
     for (const o of things()) { const vis = seen(o) ? 1 : 0; o.getWorldPosition(v); const k = o.name + '|' + o.uuid.slice(0, 4);
@@ -185,7 +199,7 @@ for (const job of JOBS) {
   try {
     errs = await reach(p, job);
     const ready = await p.waitForFunction(() => { try { return !!window.__enc.stage.ready(); } catch { return true; } }, null, { timeout: 300000, polling: 500 }).then(() => true, () => false);
-    await p.evaluate(INSTALL);
+    await p.evaluate(INSTALL); if (HEADX) await p.evaluate(() => { window.__HEADX = true; });
     /* (LIMBS=1, R76: every row carries the limbs' own check, K: tools/probes/limbclip.js, read by limbread.py) */
     if (LIMBS) { await p.evaluate(LIMBSRC); await p.evaluate(() => { const r0 = window.__row; window.__row = (t, nt) => { const r = r0(t, nt); r.K = window.__limbs(); return r; }; }); }
     if (HANDX) await p.evaluate(() => {
