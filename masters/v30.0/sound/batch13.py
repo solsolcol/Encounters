@@ -56,6 +56,10 @@ PICKS = {
  'u52stthread': ('u52stthread_a', -15, None), 'u52sttrans': ('u52sttrans_c', -16, None), 'u52stcold': ('u52stcold_c', -16, 'harm'),
  'u52stback': ('u52stback_b', -18, None), 'u52stbin': ('u52stbin_a', -14, 'harm'), 'u52stcall': ('u52stcall_b', -14, 'harm'),
  'u52flicker': ('u52flicker_b', -20, None), 'u52rattle': ('u52rattle_c', -18, None),
+ # CLOSING UP (R43): a chair turned over onto its table (c is the knock alone, at 2.65 s: taken from 2.0 s so it lands as the
+ # chair does, 0.75 s after the press; a has six knocks, b a slide before its knock); the table pushed clear of him (a: one
+ # drag, 0.15 to 1.45 s; b peaks at -0.1, c is faint)
+ 'u52chair': ('u52chair_c', -16, 'from2.0'), 'u52scrape': ('u52scrape_a', -18, None),
 }
 def run(*a): subprocess.run(list(a), check=True)
 def chans(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=channels', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.split()[0])
@@ -71,7 +75,9 @@ only = set(sys.argv[1:])
 for n, (take, lv, how) in PICKS.items():
     if only and n not in only: continue
     src = os.path.join(R, 'raw', take + '.mp3'); ch = chans(src); w = os.path.join(TMP, n + '_w.wav'); l = os.path.join(TMP, n + '_l.wav')
+    ss = []
+    if how and how.startswith('from'): ss = ['-ss', how[4:]]; how = None      # (a take begun later: its lead cut)
     fc = PHI if how == 'phi' else HARM if how == 'harm' else TEL if how == 'tel' else 'anull'
-    run('ffmpeg', '-v', 'error', '-y', '-i', src, '-filter_complex' if how in ('phi', 'harm') else '-af', fc, '-ar', '48000', w)
+    run('ffmpeg', '-v', 'error', '-y', *ss, '-i', src, '-filter_complex' if how in ('phi', 'harm') else '-af', fc, '-ar', '48000', w)
     run('python3', '-I', os.path.join(M, 'v26.0/sound/level_fx.py'), w, l, str(lv), '-2')
     flat(n, l, 1 if how in ('phi', 'tel') else ch)

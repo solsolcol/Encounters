@@ -310,12 +310,14 @@
   "why": "e5c1's tap running: a COPY under this chapter's name, byte for byte (v7.1)"
  },
  "u52thep": {
-  "kind": "fx",
+  "kind": "retired",
   "take": "u52thep2_b",
   "level": -16,
   "af": "atrim=start=1.6,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,highpass=f=300:poles=2,highpass=f=300:poles=2,lowpass=f=3400:poles=2,lowpass=f=3400:poles=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=2,afade=t=out:st=8.8:d=0.6",
   "where": "PHO'S THEP: his murmur through the phone's speaker (the call, after \"Let me see him.\"), the gold reaching the cafe",
-  "why": "u52thep2 b, his OWN voice (xYmBpJREC3WfqEFpbPvO, eleven_v4, a hum), its first 1.6 s cut (where the tag was hummed) and put through the phone's band, the voice chain's own (300 to 3400 Hz, masters/v29.0/voices/chain.py BAND): so the transcriber writes NOTHING (heard.py, the house's settings). WHAT WAS REFUSED, all in his voice: u52thep a/b/c, slow syllables, written as words ('Tare om nasa o tira'); u52thep2 a/b/c whole, written 'hmm'/'Mmm' (as v29.0 refused 'Mm.'); a and c through the band still 'Hmm'/'Mmm... hmm'; u52thep3 a/b, a generated wordless murmur (u52thepsrc b) put through the voice changer into his voice, came back a held 50 Hz hum and a held 175 Hz drone ('Heeee...'), no voice in either. UNSURE: it is a HUM, his ear decides whether it reads as a language (previews/u52thep.mp3, every take)"
+  "why": "u52thep2 b, his OWN voice (xYmBpJREC3WfqEFpbPvO, eleven_v4, a hum), its first 1.6 s cut (where the tag was hummed) and put through the phone's band, the voice chain's own (300 to 3400 Hz, masters/v29.0/voices/chain.py BAND): so the transcriber writes NOTHING (heard.py, the house's settings). WHAT WAS REFUSED, all in his voice: u52thep a/b/c, slow syllables, written as words ('Tare om nasa o tira'); u52thep2 a/b/c whole, written 'hmm'/'Mmm' (as v29.0 refused 'Mm.'); a and c through the band still 'Hmm'/'Mmm... hmm'; u52thep3 a/b, a generated wordless murmur (u52thepsrc b) put through the voice changer into his voice, came back a held 50 Hz hum and a held 175 Hz drone ('Heeee...'), no voice in either. UNSURE: it is a HUM, his ear decides whether it reads as a language (previews/u52thep.mp3, every take)",
+  "was_kind": "fx",
+  "retired": "build 13 (R45, R46): Pho WHISPERS in the Phi's language now (u52pho1..3, batch13.py), never a hum: nothing cues it; its takes stay in raw/"
  },
  "u52tslide": {
   "kind": "notmade",
@@ -358,9 +360,11 @@
   "why": "a: 69 % where a phone plays, loudest 50 ms -15.7 dBFS (others, phone/loudest: b 0.15/-10.3); its 0.55 s silent head cut"
  },
  "u52zmurmur": {
-  "kind": "copy",
+  "kind": "retired",
   "from": "u5murmur3",
   "where": "the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)",
-  "why": "DECLARED REUSE (the plan's 11): episode 4 chapter 5's u5murmur3, his own wordless trance murmur, byte for byte under this chapter's name (v7.1)"
+  "why": "DECLARED REUSE (the plan's 11): episode 4 chapter 5's u5murmur3, his own wordless trance murmur, byte for byte under this chapter's name (v7.1)",
+  "was_kind": "copy",
+  "retired": "build 13 (R46): his own murmur under Pho's hum in the call, gone with the hum: nothing cues it; its takes stay in raw/"
  }
 }

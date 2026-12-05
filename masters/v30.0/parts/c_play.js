@@ -1,6 +1,10 @@
     /* ================================================================ THE PLAY (masters/v30.0/parts/c_play.js: PLAY's, M6;
        the plan's 5 and 6, its 7; begun by WORDS as the skeleton's play, built by build 6)
-       THE PHASES (the plan's 5: each a save): safe -> tug -> sit -> ask.
+       THE PHASES (the plan's 5: each a save; build 13 put CLOSE before them): close -> safe -> tug -> sit -> ask.
+         close  CLOSING UP (build 13, R43: docs/V30.0-E5C2-STORY2.md beat 2): from inside the door, Darren behind the counter
+                talking as he works: the two chairs still down put up on their tables, the two coffees picked up from the
+                counter by the till, the amulet on the shelf there, Spirit Vision on Darren (the faint dark round him and the
+                Phi's whisper, first heard), the coffees to his table; the film of the turn (`turn`) hands to safe
          safe   KEEP HIM SAFE (beat 2): Darren half-slumped on the bench, shaking. The orders one at a time, each a press:
                 move the table away from him, get him lying on the floor (R20), check on him; then "Try to draw it out from his
                 forehead.", a press at his forehead. Spirit Vision offered (the dark glow over him: c_cast.js, ctx.spiritAura;
@@ -16,13 +20,16 @@
        from the tug of war's end into `sit`. The next phase is BOOKED before its film begins (a film from play saves first:
        v21.1), so a game closed in the middle of a film comes back at the start of the phase the film hands to. */
     const W = DATA.words;
-    const PHASES = ['safe', 'tug', 'sit', 'ask'];
+    const PHASES = ['close', 'safe', 'tug', 'sit', 'ask'];
     /* THE RECEIPTS a phase can carry on the phase string:
-         safe   t the table moved, l him laid on the bench, c him checked on, v Spirit Vision opened on him (his line heard)
+         close  a, b the two chairs up, k the coffees picked up (carried), m the amulet asked about, v Darren seen through
+                Spirit Vision (the coffees set down ends the phase: the turn's film, `safe` booked before it)
+         safe   t the table moved, l him laid on the floor, c him checked on, v Spirit Vision opened on him (an order since
+                build 13: R38, R44)
          tug    (none: the event is one beat, and a Continue opens its brief again)
          sit    w the water brought, s sat with him (the confession heard, the amulet on the table)
          ask    e the thread seen through Spirit Vision (the question then opens; a Continue after it opens the question) */
-    const RECEIPTS = { safe: ['t', 'l', 'c', 'v'], tug: [], sit: ['w', 's'], ask: ['e'] };
+    const RECEIPTS = { close: ['a', 'b', 'k', 'm', 'v'], safe: ['t', 'l', 'c', 'v'], tug: [], sit: ['w', 's'], ask: ['e'] };
     const play = { run: 0, busy: false, found: new Set() };
     let phase = null, booted = false, decOpen = false, lookName = 'CAFE';
     const live = (run) => alive && run === play.run;
@@ -32,7 +39,7 @@
     function mark() { return (RECEIPTS[phase] || []).filter(c => play.found.has(c)).join(','); }
     function readMark(p0) {
       const [p1, tag = ''] = String(p0 || '').split(':');
-      const p = PHASES.includes(p1) ? p1 : 'safe', f = new Set(tag.split(',').filter(Boolean));
+      const p = PHASES.includes(p1) ? p1 : 'close', f = new Set(tag.split(',').filter(Boolean));   // (build 13: a chapter-start save, no phase, begins at closing up)
       return { p, found: RECEIPTS[p].filter(c => f.has(c)) };
     }
     function saveMark() { if (kit) kit.setPhase(phase + ':' + mark()); }
@@ -47,7 +54,7 @@
     }
 
     /* ---------------------------------------------------------------- the light of each phase (the chapter's own presets) */
-    const LOOK_OF = { safe: 'CAFE', tug: 'CAFE', sit: 'CAFE', ask: 'CAFE' };
+    const LOOK_OF = { close: 'CAFE', safe: 'CAFE', tug: 'CAFE', sit: 'CAFE', ask: 'CAFE' };
     function lookAt0(name, secs = 0) { lookName = name; worldLook(name); if (kit && kit.daylight) kit.daylight(PRESETS[name] || CAFE, secs); }
 
     /* ---------------------------------------------------------------- the chapter's clock and its one voice at a time
@@ -73,7 +80,8 @@
     function speakerStarts(name) {
       const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
-      if (P.talkTake) { const fresh = P.cur !== P.talkTake && !(P.w[P.talkTake] >= 0.01); talk(P, SECS[name] || 2.5);
+      /* (build 13: standing behind his counter in `close`, Darren is never given his talk, which is a seated take: he only looks) */
+      if (P.talkTake && !(P === cast.darren && phase === 'close')) { const fresh = P.cur !== P.talkTake && !(P.w[P.talkTake] >= 0.01); talk(P, SECS[name] || 2.5);
         if (fresh && P === cast.darren && P.acts[P.talkTake]) P.acts[P.talkTake].time = DTALK_FROM; }   // (R28: his talk begins where its head faces his front)
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
       after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null, { secs: 1.0 }); });
@@ -112,6 +120,25 @@
     }
     /* a line of the script, by its key */
     function say(name) { if (!LINES[name]) console.warn('e5c2: no line ' + name + ' in the script'); queueLine(name); }
+    /* (build 13: a line of Darren's heard from where he is, his voice panned to him; his own two places: behind his counter in
+       `close`, before him on the bench or the floor after) */
+    function sayDarren(name) { if (!LINES[name]) console.warn('e5c2: no line ' + name + ' in the script'); queueLine(name, null, 1, darrenPan()); }
+    function darrenPan() { const P = cast.darren; if (!P || !P.group) return 0; return panTo(P.group.position.x, P.group.position.z); }
+    /* THE PHI'S LANGUAGE AS A VOICE (build 13, R44 to R46; its words and lengths a_head.js PHI_WORDS, PHI_SECS): a phrase through
+       Darren's mouth on the line queue (one voice at a time: v5.30), from where he is; its words where captions go AS HEARD,
+       never translated (he cannot understand it: the case's "the signal" with no "translator"), its glow over him swelling
+       with it in Spirit Vision (phi52.k). Muted or not landed, its words and its length still pass (a beat is never lost) */
+    const phi52 = { k: 0, until: 0 };
+    function phiSay(name, vol = 0.9, gap = 0.35) {
+      queueFn(() => {
+        const s = PHI_SECS[name] || 3.0;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
+        speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
+        phiCaption(name, s);
+        phi52.until = wallClock.t + s;
+      });
+    }
+    function phiCaption(name, s) { if (kit && kit.captions && PHI_WORDS[name]) kit.captions([{ at: 0.1, end: (s || PHI_SECS[name] || 3) + 0.15, text: PHI_WORDS[name], sub: '' }]); }
     /* what follows the lines now queued, once every one of them is done (v21.21); dropped if the phase has been left */
     function andThen(fn) { const run = play.run; queueFn(() => { if (live(run)) fn(); }); }
 
@@ -120,10 +147,18 @@
     function objectiveFor(opts) {
       if (!kit || play.busy) return;                           // a line is handing off: the order waits for it
       let o = null, wp = null;
-      if (phase === 'safe') {
+      if (phase === 'close') {
+        if (!play.found.has('a') || !play.found.has('b')) { o = W.objChairs; wp = play.found.has('a') ? SPOT.chairB : SPOT.chairA; }
+        else if (!play.found.has('k')) { o = W.objCoffee; wp = SPOT.coffee; }
+        else if (!play.found.has('m')) { o = W.objAmulet; wp = SPOT.amuletShelf; }
+        else if (!play.found.has('v')) { o = W.objSeeDarren; wp = SPOT.darrenCounter; }
+        else { o = W.objCoffeeTable; wp = SPOT.table; }
+      }
+      else if (phase === 'safe') {
         if (!play.found.has('t')) { o = W.objTable; wp = SPOT.table; }
         else if (!play.found.has('l')) { o = W.objLay; wp = SPOT.bench; }
         else if (!play.found.has('c')) { o = W.objCheck; wp = SPOT.head; }
+        else if (!play.found.has('v')) { o = W.objLookHim; wp = SPOT.head; }
         else { o = W.objDraw; wp = SPOT.head; }
       }
       else if (phase === 'sit') {
@@ -149,7 +184,13 @@
       head:  { x: STATION.tug.darren.x, y: 0.18, z: -2.25 },                            // his forehead, lying on the floor (R20; laid: read from his head, headSpot)
       tap:   { x: things.tap.position.x, y: COUNTER.top + 0.2, z: things.tap.position.z },
       chair: { x: TABLE.x - 0.8, y: 0.6, z: TABLE.z },
-      amulet: { x: TABLE.x, y: TABLE.top + 0.05, z: TABLE.z }
+      amulet: { x: TABLE.x, y: TABLE.top + 0.05, z: TABLE.z },
+      /* (build 13, closing up: each at the height it is read at) */
+      chairA: { x: 0.05, y: 0.85, z: -0.8 },                                            // the chair still down by the middle table
+      chairB: { x: WINDOW_SEAT.x, y: 0.85, z: WINDOW_SEAT.z },                           // the chair still down at the window table
+      coffee: { x: -1.63, y: COUNTER.top + 0.1, z: -4.48 },                              // the two coffees on the counter by the till
+      amuletShelf: { x: SHELF.x + 0.02, y: 1.47, z: -4.62 },                             // the amulet on the shelf's lower board
+      darrenCounter: { x: -1.0, y: 1.55, z: -5.3 }                                       // Darren behind the counter, his face
     };
     const _hv = new THREE.Vector3();
     /* a mark pressed as the thing itself (a tap or a click within a share of the screen of where it is drawn) */
@@ -166,7 +207,8 @@
        the arms the root holds are hidden while a thing floats, and given back when nothing does. Under a film nothing is
        floated: the film draws its own. FLOAT52's places chapter 1's numbers (its floated bowl and phone), the glass's photographed */
     const FL = { root: null, hid: new Set(), rootVis: null, held: new Map() };
-    const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 } };
+    const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 },
+                      cups: { at: [0.0, -0.15, -0.44], tilt: 0.32 } };
     function flRoot() {
       if (FL.root) return FL.root;
       if (!kit || !kit.hold) return null;
@@ -220,6 +262,11 @@
        with the water in it (b_world.js glassWater), floated as R17 floats a carried thing (build 6: it was a plain cylinder) */
     const glass52 = (() => { const g = new THREE.Group(); g.name = 'the glass of water he carries';
       stand(WK.glass, 0, -0.05, 0, 0, { parent: g, near: true, done: (m, gg) => glassWater(gg) }); return g; })();
+    /* THE TWO COFFEES HE CARRIES (build 13, closing up): the café's own cups on their saucers, as they stand on the table, floated
+       before him as R17 floats a carried thing (the real two hidden while he carries them: WORLD.cupsAt) */
+    const cups52 = (() => { const g = new THREE.Group(); g.name = 'the two coffees he carries';
+      for (const [x, z, ry] of [[-0.07, 0.0, 0.6], [0.075, -0.05, 2.4]]) { const s = stand(WK.saucer, x, -0.03, z, 0, { parent: g, near: true }); stand(WK.kopi, 0, 0.0085, 0, ry, { parent: s, near: true }); }
+      return g; })();
     /* HIS PHONE, its screen to him (the call's phone is the film's: this is the play's, for a film that hands to play with it,
        and for the endings' stubs): the clock and the name lit, as chapter 1's three o'clock lights its screen */
     const phone52 = { g: null };
@@ -236,12 +283,114 @@
       phone52.g = g; carry(g, 'phone');
     }
 
+    /* ================================================================ PLAY 0 · CLOSING UP (build 13: R43, "It feels like there isnt
+       really any meat in this chapter"; R42, what passes between them; R44, the language first heard; docs/V30.0-E5C2-STORY2.md
+       beat 2). From inside the door, where the opening leaves him, Darren behind his counter: the two chairs still down go up
+       on their tables (a press on each: the chair rises and turns over onto its table, no hand drawn: R17), Darren talking as
+       he works (the shop slow this week, almost closed three years ago: the seed of his confession); the two coffees he has
+       made, on the counter by the till (a press: carried floating, R17); the amulet on the shelf beside them (a press: his
+       question, "Long story lah."); Spirit Vision on Darren (an order, the eye asking for it: the faint dark round his head and
+       the whisper he can almost hear, the Phi's language first heard); the coffees to his table (a press there). Darren:
+       "Thanks. Sit, sit." and the film of the turn (z_tail.js `turn`), `safe` booked before it (a film from play saves first) */
+    const CLOSE52 = { chairs: { a: 't6chair', b: 'windowChair' }, k: { a: 0, b: 0 } };
+    /* Darren behind his counter: standing, his own Idle (Meshy's, on his own rig), the counter hiding his hands; the faint dark
+       round him that only Spirit Vision sees */
+    function darrenCounter() { const P = cast.darren; if (!P) return; standAt(P, STATION.close.darren); hold(P, 'Idle', 0.2, 5.4, 0.4, 11.0);
+      darrenEyes(false); lyingSolid(false); auraOf(AURA_FAINT, 0); }
+    const AURA_FAINT = 0.24;
+    function closeBegin(found) {
+      lookAt0(LOOK_OF.close); warm('close');
+      WORLD.glassOn(false); WORLD.amuletAt('shelf'); WORLD.parcelAt('none');
+      for (const c of found) play.found.add(c);
+      for (const s of ['a', 'b']) { CLOSE52.k[s] = play.found.has(s) ? 1 : 0; WORLD.chairUp(CLOSE52.chairs[s], CLOSE52.k[s]); }
+      WORLD.cupsAt(play.found.has('k') ? 'carried' : 'counter');
+      if (play.found.has('k')) carry(cups52, 'cups');
+      darrenCounter();
+      if (kit && kit.vision) kit.vision(false);
+      objectiveFor({ complete: false });
+      /* (a Continue after the amulet: the eye asks for Darren again) */
+      const run = play.run;
+      if (play.found.has('m') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenDarren(); });
+    }
+    /* A CHAIR PUT UP: it rises off the floor, turns over and lands on its table's top (WORLD.chairUp, 0.75 s on the wall clock),
+       a wooden knock as it lands; the first sets Darren talking (the shop) */
+    function chairPut(s) {
+      if (phase !== 'close' || play.busy || play.found.has(s)) return false;
+      got(s); kit.objective(null, { complete: play.found.has('a') && play.found.has('b') });
+      const run = play.run, t0 = wallClock.t, name = CLOSE52.chairs[s], at = s === 'a' ? SPOT.chairA : SPOT.chairB;
+      sfx52('u52chair', 0.5, panTo(at.x, at.z));
+      const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.75); CLOSE52.k[s] = k; WORLD.chairUp(name, k);
+        if (k < 1) after(0.02, step); };
+      step();
+      if (play.found.has('a') && play.found.has('b')) { play.busy = true; after(0.9, () => { if (!live(run)) return; andThen(() => { play.busy = false; objectiveFor(); }); }); }
+      else if (!heard.has('dr52o2')) {
+        /* (the first chair: Darren from behind his counter, the shop; his friend answering; three years ago) */
+        play.busy = true;
+        after(0.5, () => { if (!live(run)) return;
+          sayDarren('dr52o2'); say('zv52o4'); sayDarren('dr52o5');
+          andThen(() => { play.busy = false; objectiveFor(); }); });
+      }
+      else objectiveFor();
+      return true;
+    }
+    /* THE TWO COFFEES picked up (the real two hidden, his two floated: R17); then the amulet beside them on the shelf */
+    function coffeePick() {
+      if (phase !== 'close' || play.busy || !play.found.has('a') || !play.found.has('b') || play.found.has('k')) return false;
+      got('k'); kit.objective(null, { complete: false });
+      sfx52('u52cup', 0.35, panTo(SPOT.coffee.x, SPOT.coffee.z));
+      WORLD.cupsAt('carried'); carry(cups52, 'cups');
+      objectiveFor();
+      return true;
+    }
+    /* THE AMULET BY THE TILL: his question; "That one? Long story lah."; then the eye asks for Darren */
+    function amuletLook() {
+      if (phase !== 'close' || play.busy || !play.found.has('k') || play.found.has('m')) return false;
+      got('m'); kit.objective(null, { complete: true });
+      play.busy = true; const run = play.run;
+      say('zv52o5'); sayDarren('dr52o6');
+      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenDarren(); });
+      return true;
+    }
+    /* SPIRIT VISION ON DARREN (the order "Look at Darren with your Spirit Vision."): the faint dark round him swelling a little,
+       the Phi's mutter under his breath, heard and not understood (u52phi5: no words a transcriber could write, so no caption:
+       a whisper you can almost hear); his own thought */
+    function seenDarren() {
+      if (phase !== 'close' || play.busy || !play.found.has('m') || play.found.has('v')) return;
+      got('v'); kit.objective(null, { complete: true });
+      play.busy = true; const run = play.run;
+      sfx52('u52stlook', 0.35, 0);
+      after(0.3, () => { if (!live(run)) return; phi52.until = wallClock.t + 6.0; if (worldSfx && !(soundOff && soundOff())) worldSfx('u52phi5', 0.32, 1, darrenPan()); });
+      queueGap(1.6); say('zv52o6');
+      andThen(() => { play.busy = false; objectiveFor(); });
+    }
+    /* THE COFFEES SET DOWN ON HIS TABLE: Darren comes round ("Thanks. Sit, sit."), and the turn's film */
+    function coffeeDown() {
+      if (phase !== 'close' || play.busy || !play.found.has('v')) return false;
+      kit.objective(null, { complete: true });
+      play.busy = true; const run = play.run;
+      carry(cups52, null); WORLD.cupsAt('table');
+      sfx52('u52cup', 0.4, panTo(TABLE.x, TABLE.z));
+      sayDarren('dr52o7');
+      andThen(() => { if (!live(run)) return;
+        if (kit.fade) kit.fade(1, 0.5);
+        after(0.6, () => { if (!live(run)) return;
+          play.busy = false; book('safe');
+          film('turn', () => { worldPhase('safe'); safeBegin([]); if (kit && kit.fade) kit.fade(0, 0.6); }); }); });
+      return true;
+    }
+
     /* ================================================================ PLAY I · KEEP HIM SAFE (the plan's 5, beat 2) */
     const safe52 = { tableK: 0 };
     /* DARREN AS THE TAKING-OVER LEFT HIM (the plan's 5, beat 2: "half-slumped on the bench seat, shaking, eyes half open,
        white"): his Taken take held in its stretch that clears the backrest (TAKEN_WIN, c_cast.js: R20), his eyes rolled up;
        laid on the bench, his lying (c_cast.js standAt), his eyes still rolled up, until the call brings him back */
-    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
+    /* (build 13, R30: "His hands are clipping through his legs": Taken's hands sank 8 cm into his thighs in the stretch he was held
+       in; Meshy's Taken2 (bought for it: his arms dropped limp beside the bench, trembling) in its still stretch TAKEN2_WIN, his
+       hands clear of his legs and his back of the backrest, measured (tools/probes/e5c2bench.mjs HANDS=1); Taken where his file
+       has no Taken2) */
+    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT);
+      whenReady(P, () => { if (P.acts.Taken2) hold(P, 'Taken2', TAKEN2_WIN[0], TAKEN2_WIN[1], 0.4, TAKEN2_WIN[2]); else hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); });
+      darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
     function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); auraOf(1, 0); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
     /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
     /* (build 7: ON HIS FOREHEAD, read from his head's own bones as his take lays them: his rig's Head (the skull's foot),
@@ -269,6 +418,10 @@
       if (play.found.has('l')) darrenLaid(); else darrenTaken();
       if (kit && kit.vision) kit.vision(false);
       objectiveFor({ complete: false });
+      groan52.next = dayClock.t + 2.5;
+      /* (a Continue after he was checked on: the eye asks for him again) */
+      const run = play.run;
+      if (play.found.has('c') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenHim(); });
     }
     /* the table slides clear of him (no hands drawn: R17), on the wall clock */
     /* (WORLD's own: the table slid clear toward the window with its cups, its pool and its collision; c_play's first one slid
@@ -278,43 +431,72 @@
       if (phase !== 'safe' || play.busy || play.found.has('t')) return false;
       got('t'); kit.objective(null, { complete: true });
       const run = play.run, t0 = wallClock.t;
-      const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.8); safe52.tableK = k; tableAt(k); if (k < 1) after(0.05, step); else objectiveFor(); };
+      sfx52('u52scrape', 0.45, panTo(TABLE.x, TABLE.z));
+      const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.8); safe52.tableK = k; tableAt(k); if (k < 1) after(0.05, step);
+        else { play.busy = true; say('zv52k4'); andThen(() => { play.busy = false; objectiveFor(); }); } };   // "Okay. Okay, I got you." (build 13)
       step();
       return true;
     }
     function layDown() {
       if (phase !== 'safe' || play.busy || !play.found.has('t') || play.found.has('l')) return false;
       got('l'); kit.objective(null, { complete: true });
-      /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12) */
+      /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12. Build 13,
+         R31 and R32: his words to Darren as he lays him down, Darren's groan in the dark, and from here the brooding music) */
       play.busy = true; const run = play.run;
+      say('zv52k5');                                           // "Come. Lie down. Slowly."
       if (kit.fade) kit.fade(1, 0.3);
-      after(0.4, () => { if (!live(run)) return; darrenLaid();
+      after(0.9, () => { if (live(run)) sfx52('u52grn2', 0.55, darrenPan()); });
+      after(1.0, () => { if (!live(run)) return; darrenLaid(); safe52.music = true;
         /* (build 7: in the same black his eyes go down to Darren where he now lies, his head and chest in the picture, where the
            next order is: from the bench he had looked at, Darren was under the foot of the picture, the order's mark at its edge) */
         { const L = STATION.tug.darren, dx = L.x - yaw.position.x, dz = (L.z - 0.25) - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz);
           pitch.rotation.x = Math.max(-1.0, Math.atan2(0.2 - EYE, Math.hypot(dx, dz))); }
-        if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
+        if (kit.fade) kit.fade(0, 0.6);
+        say('zv52k6');                                         // "Stay with me, Darren."
+        andThen(() => { play.busy = false; objectiveFor(); }); });
       return true;
     }
     function checkOn() {
       if (phase !== 'safe' || play.busy || !play.found.has('l') || play.found.has('c')) return false;
       got('c'); kit.objective(null, { complete: true });
-      play.busy = true;
+      play.busy = true; const run = play.run;
+      /* (build 13, R42 and R44: he speaks to Darren and IT answers, in its own language, not him; ice cold to the touch) */
+      say('zv52k3');                                           // "Darren. Darren, can you hear me?"
+      queueFn(() => { sfx52('u52stcold', 0.45, 0); shake52.jolt = 1; });
+      queueGap(0.5);
+      phiSay('u52phi4', 0.85);                                 // "Ngoh khruam... motuu ngaa." (it, through him)
+      say('zv52k7');                                           // "His body was ice cold. And it was talking. Not in any language I knew."
       say('zv52k2');                                           // "Pho was not around. I was still an amateur, but I tried anyway."
-      andThen(() => { play.busy = false; objectiveFor(); });
+      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenHim(); });
       return true;
     }
+    /* SPIRIT VISION ON HIM (build 13: an order, R38 and R44): the dark over him swelling, thickest at his forehead; it speaks
+       again (u52phi1, the phrase it keeps saying, captioned as heard); his two lines */
+    function seenHim() {
+      if (phase !== 'safe' || play.busy || !play.found.has('c') || play.found.has('v')) return;
+      got('v'); kit.objective(null, { complete: true });
+      play.busy = true;
+      sfx52('u52stlook', 0.5, 0);
+      queueGap(0.6);
+      phiSay('u52phi1', 0.9);                                  // "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+      say('zv52k1');                                           // "It's saying something. I can't make out any of it."
+      say('zv52k8');                                           // "It's sitting right on his forehead."
+      andThen(() => { play.busy = false; objectiveFor(); });
+    }
     function drawOut() {
-      if (phase !== 'safe' || play.busy || !play.found.has('c')) return false;
+      if (phase !== 'safe' || play.busy || !play.found.has('c') || !play.found.has('v')) return false;
       kit.objective(null, { complete: true });
-      book('tug'); tugBegin();
+      play.busy = true; const run = play.run;
+      say('zv52k9');                                           // "Okay. Let's try." (build 13)
+      andThen(() => { if (!live(run)) return; play.busy = false; book('tug'); tugBegin(); });
       return true;
     }
     /* Spirit Vision opened on him: the murmur he cannot make out (his line, once) */
     function onVision(on) {
       if (on && phase === 'ask' && thread.asked && !play.found.has('e')) { threadSeen(); return; }
-      if (!on || phase !== 'safe' || play.found.has('v')) return;
-      got('v'); say('zv52k1');                                 // "It's saying something. I can't make out any of it."
+      /* (build 13: each sight an order of its own, seen when the order stands; opened before it, nothing is spent) */
+      if (on && phase === 'close' && play.found.has('m') && !play.found.has('v')) { seenDarren(); return; }
+      if (on && phase === 'safe' && play.found.has('c') && !play.found.has('v')) { seenHim(); return; }
     }
 
     /* ================================================================ PLAY II · THE TUG OF WAR (the plan's 6): the engine's
@@ -353,14 +535,100 @@
            the minigame so it doesn't look that out of place in this spiritual game"; "Now it looks too cartoonish like guitar
            hero"): the engine draws it as threads of light from his forehead with dark streaks coming down them, its colours
            soft (the engine's own, RH_COLORS) */
+        /* (build 13, R33, Chad: "a sound as each bar comes down ... right, wrong and miss sounds with variations ... player
+           voicelines as it gets harder ... every miss or imperfect: Darren growls and sways side to side, the screen shakes, a
+           short red vignette, damage to all three stats ... a wraith's sound for each bar cleared": tugFx below. The engine's
+           own clean-release sound is off (good: false): a bar cleared is the wraith's cry) */
+        sfx52('u52sttug', 0.5, 0);
         kit.event({ kind: 'rhythm', label: W.evTugTitle, brief, at: () => SPOT.head, music: 'u52m3beat', musicVol: 0.85,
                     bpm: TUGR.bpm, beat0: TUGR.beat0, first: TUGR.first, len: TUGR.len, seed: 52,
-                    good: { sound: 'u52tap', vol: 0.16, rate: 1.6 },
+                    good: false,
+                    onSpawn: (rep) => { if (live(run)) tugSpawn(rep); },
+                    onHit: (rep) => { if (live(run)) tugHit(rep); },
+                    onRelease: (rep) => { if (live(run)) tugClear(rep); },
                     onLevel: (tm, ts, held, state, info) => { if (!live(run)) return;
                       if (WORLD.clock) WORLD.clock(clockOf(Math.max(1 - ts, ((info && info.t) || 0) / TUGR.len))); tugLevel(ts, held, state, info); },
                     onMiss: (rep) => { if (live(run)) tugYank(rep); } })
-          .then(r => { if (!live(run) || !r || r.aborted) return; tugDone(); }); });
+          .then(r => { if (!live(run) || !r || r.aborted) return; tugDone(r); }); });
     }
+    /* THE TUG OF WAR'S ANSWERS (build 13, R33). Every sound one of its variations, taken in turn from a seeded stream (so a
+       replay hears the same), each at most so often (near the end several bars a second come and go: a din otherwise):
+         a bar coming into view   u52rspawn1..3, panned to its thread (left, middle, right)
+         caught on time           u52rgood1..3 (the cord of light thrums); a PERFECT or GREAT
+         caught off time          u52roff1..2 (it slips): a GOOD or SLIGHT, and a bar let go too soon: tugHurt(0.5)
+         lost (let pass, held through)   u52rmiss1..3 (it yanks back): tugHurt(1)
+         cleared (let go on time)  u52wraith1..3: a piece of it torn away, its cry
+       tugHurt: Darren growls through it (u52grl1..3, the Phi's chain) or groans (u52grn1..4) and jerks side to side (laid on his
+       place as a few centimetres and a few degrees about his length, taken off again: never a pose), the picture shakes (laid
+       on the look as deltas and taken off again: v11.1), a short red edge (kit.flash), and all three stats down (Chad's own
+       word for this game, R33: Wisdom too, the exception to v7.0), through evCut, a little each time and never past TUGCOST's
+       caps; the engine's own price (Sanity, its `cost` and `costMax`) stays as it was. Now and then, on a lost bar, it shouts
+       in its own language (u52phi3, "Let go!" to him; its words where captions go) */
+    const TUGFX = { q: 52, spawnAt: -9, goodAt: -9, offAt: -9, missAt: -9, clearAt: -9, growlAt: -9, phiAt: -9, voiceTo: -9, lineI: 0,
+                    paid: { sanity: 0, awareness: 0, wisdom: 0 }, sway: 0, swayDir: 1, swayT: 0, shake: 0, shakeT: 0 };
+    const TUGCOST = { miss: { sanity: 0, awareness: 1.0, wisdom: 0.5 }, off: { sanity: 0.6, awareness: 0.4, wisdom: 0.2 },
+                      cap: { sanity: 8, awareness: 12, wisdom: 6 } };
+    const tugRnd = () => ((TUGFX.q = (TUGFX.q * 9301 + 49297) % 233280) / 233280);
+    const tugPick = (list) => list[Math.floor(tugRnd() * list.length) % list.length];
+    const lanePan = (l) => [-0.45, 0, 0.45][l] || 0;
+    function tugSpawn(rep) {
+      const now = wallClock.t; if (now < TUGFX.spawnAt) return; TUGFX.spawnAt = now + 0.22;
+      sfx52(tugPick(['u52rspawn1', 'u52rspawn2', 'u52rspawn3']), 0.3, lanePan(rep.lane));
+    }
+    function tugHit(rep) {
+      const now = wallClock.t, g = rep && rep.grade;
+      if (g === 'perfect' || g === 'great') { if (now >= TUGFX.goodAt) { TUGFX.goodAt = now + 0.18; sfx52(tugPick(['u52rgood1', 'u52rgood2', 'u52rgood3']), 0.42, lanePan(rep.lane)); } return; }
+      if (now >= TUGFX.offAt) { TUGFX.offAt = now + 0.25; sfx52(tugPick(['u52roff1', 'u52roff2']), 0.45, lanePan(rep.lane)); }
+      tugHurt(0.5, 'off');
+    }
+    function tugClear(rep) {
+      const now = wallClock.t; if (now < TUGFX.clearAt) return; TUGFX.clearAt = now + 0.4;
+      sfx52(tugPick(['u52wraith1', 'u52wraith2', 'u52wraith3']), 0.4, lanePan(rep.lane) * 0.6);
+    }
+    function tugHurt(k, kind) {
+      const now = wallClock.t;
+      shake52.jolt = Math.max(shake52.jolt, k);
+      TUGFX.sway = Math.max(TUGFX.sway, k); TUGFX.swayDir = -TUGFX.swayDir; TUGFX.swayT = 0;
+      TUGFX.shake = Math.max(TUGFX.shake, k); TUGFX.shakeT = 0;
+      if (kit && kit.flash) kit.flash({ color: 'rgba(150,14,10,' + (0.16 + 0.1 * k).toFixed(2) + ')', secs: 0.28 });
+      if (now >= TUGFX.growlAt && now >= TUGFX.voiceTo) { TUGFX.growlAt = now + 1.6 + tugRnd() * 1.4;
+        sfx52(tugPick(k >= 1 ? ['u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn3'] : ['u52grn2', 'u52grn4', 'u52grl2']), k >= 1 ? 0.55 : 0.42, darrenPan()); }
+      const C = TUGCOST[kind] || TUGCOST.miss;
+      for (const st of ['sanity', 'awareness', 'wisdom']) {
+        const room = TUGCOST.cap[st] - TUGFX.paid[st], c = Math.min(C[st] || 0, room);
+        if (c > 0 && kit && kit.award) { TUGFX.paid[st] += c; kit.award(st, -c, { minigame: true }); }
+      }
+    }
+    /* HIS LINES CLIMBING AS IT GETS HARDER (R33: "There should be player voicelines as it gets harder and harder"), each once,
+       on the rhythm game's own clock (its share of the chart) or as his strength runs low, never over another voice (the
+       engine's beat sounds aside); after "What do you want?" it answers him in its own language (u52phi2, "It is owed.") */
+    const TUG_LINES = [[0.07, 'zv52g1'], [0.2, 'zv52g2'], [0.33, 'zv52g3'], [0.47, 'zv52g4'], [0.6, 'zv52g5'], [0.72, 'zv52g6'], [0.86, 'zv52g7']];
+    function tugLines(u, ts) {
+      const now = wallClock.t; if (now < TUGFX.voiceTo || TUGFX.lineI >= TUG_LINES.length) return;
+      const [at, name] = TUG_LINES[TUGFX.lineI];
+      if (u < at && !(name === 'zv52g7' && ts < 0.25)) return;
+      TUGFX.lineI++;
+      if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
+      heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
+      if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phiCaption('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+        TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
+    }
+    /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
+    const tugShake = { yaw: 0, pitch: 0 };
+    function tugShakeTick(wdt, st) {
+      /* (the last frame's delta off first, so the look stays his: v11.1) */
+      if (tugShake.yaw || tugShake.pitch) { yaw.rotation.y -= tugShake.yaw; pitch.rotation.x -= tugShake.pitch; tugShake.yaw = 0; tugShake.pitch = 0; }
+      TUGFX.shake = Math.max(0, TUGFX.shake - (wdt || 0) / 0.35); TUGFX.shakeT += wdt || 0;
+      TUGFX.sway = Math.max(0, TUGFX.sway - (wdt || 0) / 0.9); TUGFX.swayT += wdt || 0;
+      if (phase !== 'tug' || st !== 'play' || !(TUGFX.shake > 0.001)) return;
+      const a = 0.011 * TUGFX.shake * TUGFX.shake, t = TUGFX.shakeT;
+      tugShake.yaw = a * Math.sin(t * 97); tugShake.pitch = a * 0.8 * Math.sin(t * 83 + 1.1);
+      yaw.rotation.y += tugShake.yaw; pitch.rotation.x += tugShake.pitch;
+    }
+    function tugShakeOff() { if (tugShake.yaw || tugShake.pitch) { yaw.rotation.y -= tugShake.yaw; pitch.rotation.x -= tugShake.pitch; } tugShake.yaw = 0; tugShake.pitch = 0; TUGFX.shake = 0; TUGFX.sway = 0; }
+    function tugFxReset() { Object.assign(TUGFX, { q: 52, spawnAt: -9, goodAt: -9, offAt: -9, missAt: -9, clearAt: -9, growlAt: -9, phiAt: -9, voiceTo: -9, lineI: 0,
+      paid: { sanity: 0, awareness: 0, wisdom: 0 }, sway: 0, swayDir: 1, swayT: 0, shake: 0, shakeT: 0 }); tugShakeOff(); }
     /* the tug's sound and his body, every frame of it (its numbers: the seam's report) */
     const tug52 = { held: false, creakAt: 0, bpm: 0 };
     /* (the rhythm game's grid: its music measured by sound/beat.py; its first streak on the 7th beat, 3.48 s in, so the first
@@ -368,6 +636,7 @@
     const TUGR = { bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92 };
     function tugLevel(ts, held, state, info) {
       tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done';
+      if (tugMix.on) tugLines(((info && info.t) || 0) / TUGR.len, ts);
       /* (a bar lost jolts the line, Darren and the drone; `warnK` is the game's jolt, 1 falling to 0 over half a second) */
       tugMix.warnK = (info && info.warnK) || 0;
       shake52.k = tugMix.warnK > 0.02 ? 0.35 + 0.65 * tugMix.warnK : 0;
@@ -383,15 +652,23 @@
     function tugYank(rep) {
       /* (a bar missed or held past its end: the line yanked back and the breath knocked out of him; one let go too soon only
          slips, a smaller sound) */
-      if (rep && rep.result === 'dropped') { sfx52('u52creak', 0.12, 0); return; }
+      if (rep && rep.result === 'dropped') { sfx52('u52creak', 0.12, 0); if (wallClock.t >= TUGFX.offAt) { TUGFX.offAt = wallClock.t + 0.25; sfx52(tugPick(['u52roff1', 'u52roff2']), 0.45, lanePan(rep.lane)); } tugHurt(0.5, 'off'); return; }
       shake52.jolt = 1;
+      if (wallClock.t >= TUGFX.missAt) { TUGFX.missAt = wallClock.t + 0.3; sfx52(tugPick(['u52rmiss1', 'u52rmiss2', 'u52rmiss3']), 0.5, lanePan(rep.lane)); }
+      tugHurt(1, 'miss');
+      /* (now and then it shouts at him in its own language: "Let go!") */
+      if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
+        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan());
+          phiCaption('u52phi3'); phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
       if (dayClock.t >= (tug52.oofAt || 0)) { tug52.oofAt = dayClock.t + 1.5; const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.36, 0); }); }
     }
-    function tugDone() {
+    function tugDone(r) {
       if (kit && kit.pulse) kit.pulse(null);
-      tugMix.on = false; shakeOff();
+      tugMix.on = false; shakeOff(); tugShakeOff();
+      /* (his strength spent: the sting; build 13) */
+      sfx52('u52stspent', 0.55, 0);
       if (WORLD.clock) WORLD.clock(clockOf(1));
       book('sit');
       /* (the teaching ends on its own black, handed to the kit's fade (z_tail.js keepFade): it is lifted here once Darren is
@@ -414,8 +691,17 @@
       /* (a Continue after the water: the glass back before him until he sits; build 7, e5c2save.mjs: it was put away, the order
          "Sit with him." standing with nothing carried) */
       if (play.found.has('w') && !play.found.has('s')) carry(glass52, 'glass');
+      if (play.found.has('s')) { confessed(); return; }
+      /* (build 13, R35 and R36: as the black lifts, he asks; Darren, weak, is thirsty: the order follows them) */
+      if (!play.found.has('w')) {
+        play.busy = true; const run = play.run;
+        after(0.9, () => { if (!live(run)) return;
+          say('zv52s1');                                       // "Hey. You okay?"
+          sayDarren('dr52s2');                                 // "Ya... okay. Just very thirsty."
+          andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); });
+        return;
+      }
       objectiveFor({ complete: false });
-      if (play.found.has('s')) { confessed(); }
     }
     function fetchWater() {
       if (phase !== 'sit' || play.busy || play.found.has('w')) return false;
@@ -438,10 +724,15 @@
         seatHim();
         if (kit.fade) kit.fade(0, 0.6);
         after(0.7, () => { if (!live(run)) return;
-          say('dr52s1');                                       // the confession
+          /* (build 13, R42: what passes between them before he admits it; the music turns to the confession's as he starts) */
+          sayDarren('dr52s3');                                 // "Thanks, bro."
+          say('zv52s2');                                       // "Darren. Pho says you promised it something. You know what he means?"
+          queueFn(() => { sit52.conf = true; });
+          sayDarren('dr52s1');                                 // the confession
           andThen(() => { got('s'); play.busy = false; confessed(); }); }); });
       return true;
     }
+    const sit52 = { conf: false };
     /* the amulet on the table between them (w52amulet), the thread in Spirit Vision (build 6: THE THREAD, below), the decision */
     function confessed() {
       if (phase !== 'sit') return;
@@ -491,22 +782,33 @@
       thread.asked = false; thread.shown = false;
       const run = play.run;
       if (play.found.has('e')) { after(1.2, () => { if (live(run)) openDecision(); }); return; }
-      after(1.0, () => { if (!live(run)) return;
-        thread.asked = true;
-        if (visOpen()) { threadSeen(); return; }
-        thread.shown = true;
-        if (kit) { kit.objective(W.objThread); kit.waypoint(SPOT.amulet); } });
+      /* (build 13, R38: "After darren admits about not going back, the player should also say something before objective asks to
+         open spirit vision") */
+      play.busy = true;
+      after(0.8, () => { if (!live(run)) return;
+        say('zv52s3');                                         // "Can I look at it?"
+        andThen(() => { if (!live(run)) return; play.busy = false;
+          thread.asked = true;
+          if (visOpen()) { threadSeen(); return; }
+          thread.shown = true;
+          if (kit) { kit.objective(W.objThread); kit.waypoint(SPOT.amulet); } }); });
     }
     function threadSeen() {
       if (play.busy || play.found.has('e')) return;
       play.busy = true; const run = play.run;
       if (kit) kit.waypoint(null);
+      /* (build 13, R39 and R44: the thread's sting; from the amulet its whisper in its own language, the phrase it kept saying
+         quieter now, its words where captions go; his line; Darren's question, and then the decision) */
+      sfx52('u52stthread', 0.45, 0);
+      after(0.9, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi6', 0.7, 1, panTo(TABLE.x, TABLE.z)); phiCaption('u52phi6'); });
       const done = () => { if (!live(run)) return;
         if (thread.hold) { after(0.5, done); return; }         // (a probe's hold, to photograph the thread: stage.dbg.thread)
-        play.busy = false; got('e');
+        got('e');
         if (kit) kit.objective(null, thread.shown ? { complete: true } : undefined);
-        after(0.8, () => { if (live(run)) openDecision(); }); };
-      after(3.6, done);
+        say('zv52s4');                                         // "It's still tied to you. Right into your chest."
+        sayDarren('dr52s4');                                   // "So what do I do now?"
+        andThen(() => { play.busy = false; after(0.4, () => { if (live(run)) openDecision(); }); }); };
+      after(4.6, done);
     }
 
     /* ================================================================ THE PLAY'S SOUND (the plan's 11; build 6: until then the
@@ -522,9 +824,9 @@
        -27.3, the murmur's -20.4, the tug's music -12.2, the confession's -13.0) to sit at -31 to -37 dBFS, the music at about
        -27; every bed is ducked under a voice by the engine */
     /* (a bed's short name is never a sound's name: the assembler reads quoted names: the clock's is episode 1's) */
-    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth'];
-    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath' };
-    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6 };
+    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a'];
+    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after' };
+    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -537,7 +839,10 @@
       const B = DATA.ambience.beds;
       if (BED_ON.has(st) && phase) {
         const sight = visOpen();
-        if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; }
+        /* (build 13: closing up, the café after closing and its fridge, nothing wrong yet but a breath of the Pee's murmur under his
+           sight; KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
+        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; }
+        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; }
         else if (phase === 'tug') {
           const spent = 1 - tugMix.ts;
           /* (R23: the rhythm game plays its own music, u52m3beat; the old tug's bed is silent under it, the café low, the wall
@@ -546,7 +851,8 @@
           want.wallclk = 0.03; want.brth = tugMix.on ? 0.04 + 0.08 * spent : 0;
           if (B[BEDS.at.brth]) B[BEDS.at.brth][3] = 1 + 0.35 * spent;
         }
-        else { want.cafe = 0.5; want.fridge = 0.07; want.m6 = 0.18; want.wallclk = 0.05; if (phase === 'ask' && sight) want.pee = 0.06; }
+        /* (after the call: the tired calm, R42, until he starts to admit it; then the confession's music, under the question too) */
+        else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; if (phase === 'ask' && sight) want.pee = 0.06; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
     }
@@ -554,9 +860,11 @@
        comes from, held back while a voice speaks, only in the phases they fit, rewound by reset(): the espresso machine
        ticking as it cools, a motorbike and a far bus through the glass, now and then a gecko on the wall outside (where each
        comes from: atMachine the machine on the counter, atStreet the road through the glass) */
-    const AMB_AT = { atMachine: () => [-1.2, -4.6], atStreet: () => [0.6, 7.0] };
+    const AMB_AT = { atMachine: () => [-1.2, -4.6], atStreet: () => [0.6, 7.0], atPendant: () => [-0.5, -4.55], atCups: () => [TABLE.x, TABLE.z] };
     const AMB52 = {
-      safe: { gap: [6.0, 11.0], list: [['u52espresso', 0.2, 'atMachine'], ['u52moto', 0.15, 'atStreet'], ['u52bus', 0.11, 'atStreet'], ['u52gecko', 0.13, 'atStreet']] },
+      close: { gap: [5.0, 9.0], list: [['u52espresso', 0.22, 'atMachine'], ['u52moto', 0.16, 'atStreet'], ['u52bus', 0.12, 'atStreet'], ['u52gecko', 0.13, 'atStreet']] },
+      /* (build 13, R37: the café wrong once it has him: a light flickering, the cups rattling on their own) */
+      safe: { gap: [5.0, 9.0], list: [['u52espresso', 0.2, 'atMachine'], ['u52moto', 0.15, 'atStreet'], ['u52flicker', 0.3, 'atPendant'], ['u52rattle', 0.3, 'atCups'], ['u52bus', 0.11, 'atStreet'], ['u52gecko', 0.13, 'atStreet']] },
       sit:  { gap: [7.0, 13.0], list: [['u52espresso', 0.18, 'atMachine'], ['u52moto', 0.13, 'atStreet'], ['u52bus', 0.1, 'atStreet']] },
       ask:  { gap: [8.0, 14.0], list: [['u52moto', 0.11, 'atStreet'], ['u52bus', 0.09, 'atStreet']] }
     };
@@ -569,6 +877,8 @@
       if (lineBusy()) { amb52.next = dayClock.t + 1.5; return; }
       const it = A.list[Math.floor(ambRnd() * A.list.length) % A.list.length], at = AMB_AT[it[2]] ? AMB_AT[it[2]]() : null;
       sfx52(it[0], it[1], at ? panTo(at[0], at[1]) : 0);
+      /* (the light that flickers with its sound: the pendant over the counter dips, eased back: WORLD.light) */
+      if (it[0] === 'u52flicker' && WORLD.flicker) WORLD.flicker(1.6);
       amb52.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
     }
     /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
@@ -580,12 +890,16 @@
       amb52.next = -1; amb52.q = 1; amb52.phase = '';
       tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
     }
-    const LINE_WARM = { safe: /^zv52k/, tug: /^$/, sit: /^dr52s/, ask: /^zv52[A-D]$/ };
+    const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
     const WARM52 = {
-      safe: ['u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart'],
-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52m3beat', 'u52tap'],
+      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
+      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+             'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+            'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+            'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
       sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart'],
-      ask: ['u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart']
+      ask: ['u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread', 'u52phi6']
     };
     function warm(p) {
       if (!warmSounds) return;
@@ -688,18 +1002,31 @@
     function shakeTick(wdt, st) {
       const P = cast.darren; if (!P || !P.group) return;
       shake52.jolt = Math.max(0, shake52.jolt - (wdt || 0) / 0.3);
-      const on = phase === 'tug' && st === 'play' && (shake52.k > 0.001 || shake52.jolt > 0.001);
+      const on = (phase === 'tug' || phase === 'safe') && st === 'play' && (shake52.k > 0.001 || shake52.jolt > 0.001 || TUGFX.sway > 0.001);
       if (!on) { if (shake52.base) { P.group.position.copy(shake52.base); shake52.base = null; } return; }
       if (!shake52.base) shake52.base = P.group.position.clone();
       shake52.t += wdt || 0;
       const t = shake52.t, a = 0.0028 * shake52.k, j = 0.012 * shake52.jolt * shake52.jolt, B = shake52.base;
-      P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j, B.y, B.z + a * Math.sin(t * 97 + 0.7));
+      /* (build 13, R33: jerked side to side on a lost bar, across his length, dying away in under a second) */
+      const sw = 0.035 * TUGFX.sway * Math.sin(TUGFX.swayT * 13) * TUGFX.swayDir;
+      P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j + sw, B.y, B.z + a * Math.sin(t * 97 + 0.7));
     }
     function shakeOff() { const P = cast.darren; if (shake52.base && P && P.group) P.group.position.copy(shake52.base); shake52.base = null; shake52.k = 0; shake52.jolt = 0; }
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
     const hotspots = [
+      /* (build 13, closing up) */
+      { id: 'chairA', pos: SPOT.chairA, radius: 1.8, prompt: W.hotChair, markY: 0, hits: markHit(() => SPOT.chairA),
+        enabled: () => phase === 'close' && !play.busy && !play.found.has('a'), onInteract() { return chairPut('a'); } },
+      { id: 'chairB', pos: SPOT.chairB, radius: 1.8, prompt: W.hotChair, markY: 0, hits: markHit(() => SPOT.chairB),
+        enabled: () => phase === 'close' && !play.busy && !play.found.has('b'), onInteract() { return chairPut('b'); } },
+      { id: 'coffee', pos: SPOT.coffee, radius: 1.8, prompt: W.hotCoffee, markY: 0, hits: markHit(() => SPOT.coffee),
+        enabled: () => phase === 'close' && !play.busy && play.found.has('a') && play.found.has('b') && !play.found.has('k'), onInteract() { return coffeePick(); } },
+      { id: 'amuletShelf', pos: SPOT.amuletShelf, radius: 1.9, prompt: W.hotAmuletShelf, markY: 0, hits: markHit(() => SPOT.amuletShelf),
+        enabled: () => phase === 'close' && !play.busy && play.found.has('k') && !play.found.has('m'), onInteract() { return amuletLook(); } },
+      { id: 'coffeeTable', pos: SPOT.table, radius: 1.8, prompt: W.hotCoffeeTable, markY: 0, hits: markHit(() => SPOT.table),
+        enabled: () => phase === 'close' && !play.busy && play.found.has('v'), onInteract() { return coffeeDown(); } },
       { id: 'table', pos: SPOT.table, radius: 1.8, prompt: W.hotTable, markY: 0, hits: markHit(() => SPOT.table),
         enabled: () => phase === 'safe' && !play.busy && !play.found.has('t'), onInteract() { return moveTable(); } },
       { id: 'lay', pos: SPOT.bench, radius: 1.8, prompt: W.hotLay, markY: 0, hits: markHit(() => SPOT.bench),
@@ -707,7 +1034,7 @@
       { id: 'check', pos: SPOT.head, radius: 1.8, prompt: W.hotCheck, markY: 0, hits: markHit(() => SPOT.head),
         enabled: () => phase === 'safe' && !play.busy && play.found.has('l') && !play.found.has('c'), onInteract() { return checkOn(); } },
       { id: 'draw', pos: SPOT.head, radius: 1.8, prompt: W.hotDraw, markY: 0, hits: markHit(() => SPOT.head),
-        enabled: () => phase === 'safe' && !play.busy && play.found.has('c'), onInteract() { return drawOut(); } },
+        enabled: () => phase === 'safe' && !play.busy && play.found.has('c') && play.found.has('v'), onInteract() { return drawOut(); } },
       { id: 'tap', pos: SPOT.tap, radius: 1.8, prompt: W.hotTap, markY: 0, hits: markHit(() => SPOT.tap),
         enabled: () => phase === 'sit' && !play.busy && !play.found.has('w'), onInteract() { return fetchWater(); } },
       { id: 'besidehim', pos: SPOT.chair, radius: 1.8, prompt: W.hotSit, markY: 0, hits: markHit(() => SPOT.chair),
@@ -716,18 +1043,41 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { ambTick(); strainTick(wdt); }
-    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
+    /* DARREN WHILE IT HAS HIM (build 13, R34: "his body should have some shaking and he should groan from time to time"): a fine
+       tremble all through `safe` (shake52.k), and every 5 to 9 s, when nobody is speaking, a groan or a moan from him with a
+       jolt through his body (seated, his groans; lying, softer) */
+    const groan52 = { next: 0, q: 7 };
+    function groanTick() {
+      if (phase !== 'safe') return;
+      shake52.k = 0.45;
+      if (dayClock.t < groan52.next) return;
+      if (lineBusy()) { groan52.next = dayClock.t + 1.2; return; }
+      groan52.q = (groan52.q * 9301 + 49297) % 233280; const u = groan52.q / 233280;
+      const laid = play.found.has('l'), list = laid ? ['u52moan1', 'u52moan2', 'u52moan3', 'u52grn4'] : ['u52grn1', 'u52grn2', 'u52grn3', 'u52moan2'];
+      sfx52(list[Math.floor(u * list.length) % list.length], laid ? 0.4 : 0.5, darrenPan());
+      shake52.jolt = laid ? 0.6 : 1;
+      groan52.next = dayClock.t + 5 + 4 * u;
+    }
+    /* THE PHI'S GLOW WITH ITS WORDS (build 13, R44: how the language is seen): while it speaks the dark over Darren swells in
+       Spirit Vision and settles after (eased; in play only: a film sets its own) */
+    function phiGlowTick(wdt, st) {
+      phi52.k += ((wallClock.t < phi52.until ? 1 : 0) - phi52.k) * (1 - Math.exp(-(wdt || 0) / 0.35));
+      if (st !== 'play' || !(phase === 'close' || phase === 'safe' || phase === 'tug')) return;
+      const base = phase === 'close' ? AURA_FAINT : 1;
+      auraOf(base * (1 + 0.6 * phi52.k), 0);
+    }
+    function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); }
+    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
        test's later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is
        covered, and anything else is the first) */
-    function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'safe'); saveMark(); }
+    function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'close'); saveMark(); }
     function playClear() {
       if (!kit) return;
       if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
-      shakeOff(); strainReset(); threadReset(); unseat52();
+      shakeOff(); tugShakeOff(); strainReset(); threadReset(); unseat52();
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -743,8 +1093,13 @@
       /* (the table: where it stands in `safe` until he moves it; slid clear while Darren lies on the floor (`tug`); back between
          them once he sits up again (`sit`, `ask`: put back in the black after the call) */
       safe52.tableK = R.p === 'tug' ? 1 : 0; tableAt(safe52.tableK);
+      /* (build 13: the chairs put up and the coffees on his table from `safe` on; closing up sets its own from its receipts) */
+      for (const s of ['a', 'b']) { CLOSE52.k[s] = R.p === 'close' ? 0 : 1; WORLD.chairUp(CLOSE52.chairs[s], CLOSE52.k[s]); }
+      WORLD.cupsAt(R.p === 'close' ? 'counter' : 'table');
+      safe52.music = R.p === 'safe' && R.found.includes('l'); sit52.conf = false; phi52.until = 0; tugFxReset();
       worldPhase(R.p);
-      if (R.p === 'safe') safeBegin(R.found);
+      if (R.p === 'close') closeBegin(R.found);
+      else if (R.p === 'safe') safeBegin(R.found);
       else if (R.p === 'tug') tugBegin();
       else if (R.p === 'sit') sitBegin(R.found);
       else { phase = 'ask'; worldPhase('ask'); askBegin(); }
@@ -755,6 +1110,10 @@
       if (kit && kit.captions) kit.captions(null);
       playClear();
       safe52.tableK = 0; tableAt(0);
+      /* (build 13: the café as the opening leaves it: the two chairs still down, the coffees on the counter) */
+      for (const s of ['a', 'b']) { CLOSE52.k[s] = 0; WORLD.chairUp(CLOSE52.chairs[s], 0); }
+      WORLD.cupsAt('counter');
+      safe52.music = false; sit52.conf = false; phi52.k = 0; phi52.until = 0; groan52.next = 0; groan52.q = 7; tugFxReset();
       if (WORLD.clock) WORLD.clock('10:12');
       lookAt0('CAFE');
     }

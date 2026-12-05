@@ -5,13 +5,15 @@
      (all forty voiced), every cue a literal call of the film language's sound verb (v10.2), none past the film's last
      track (v12.3). */
 
-  /* THE OPENING · "After Closing" (the plan's 5, beat 1; the picture c_yfilm.js's picOpen): his voice over black; across
-     the road the café's last lights, the CLOSED sign still swinging on the door's glass, a motorbike; the door, Darren
-     turning back inside; his eyes from his chair: Darren's three lines; the cup rattling; the taking-over; his own eyes
-     and his line; the black. Every line and sound a literal cue of the film language (v10.2), none past its last track */
+  /* THE OPENING · "After Closing" (the plan's 5, beat 1; the picture c_yfilm.js's picOpen; build 13 ends it at the door, R43:
+     the café closed up in play before the turn): his voice over black; across the road the café's last lights, the CLOSED
+     sign still swinging on the door's glass, a motorbike; the door opened, Darren in it: "Thanks for coming, bro. I know it's
+     late." "No problem. What's going on?" "Come in first. Help me close up, then we talk."; he goes in ahead toward his
+     counter, the eyes following him in through the door; the black. Every line and sound a literal cue of the film language
+     (v10.2), none past its last track */
   const OP52 = (() => {
-    const T = tl(0.9, [['zv52o1', 0.5], ['@up'], [1.0], ['@moto'], [3.2], ['@door'], [3.6], ['@in'], [0.8], ['dr52o1', 0.5], ['dr52o2', 1.1],
-                       ['dr52o3', 0.5], ['@reach'], [0.4], ['@cup'], [2.6], ['@turn'], [5.2], ['@eyes'], [0.4], ['zv52o2', 1.2], ['@black']]);
+    const T = tl(0.9, [['zv52o1', 0.5], ['@up'], [1.0], ['@moto'], [3.2], ['@door'], [1.0], ['dr52o1', 0.45], ['zv52o3', 0.4], ['dr52o4', 0.3],
+                       ['@walk'], [1.4], ['@in'], [2.8], ['@black']]);
     T.end = T.black + 1.3;
     return T;
   })();
@@ -26,33 +28,79 @@
     sfx(T.up - 0.8, 'u52m1open', 0.6);                                         // M1: an ordinary night, warm, sparse
     sfx(T.up + 0.6, 'u52bus', 0.4);                                            // a far bus along the road
     sfx(T.moto, 'u52moto', 0.6);                                               // a motorbike passing
-    sfx(T.door + 0.2, 'u52door', 0.35);                                        // the door's latch behind the sign
+    sfx(T.door + 0.2, 'u52door', 0.4);                                         // the door opened, its small bell
+    sfx(T.dr52o1, 'dr52o1', 1);                                                // "Thanks for coming, bro. I know it's late."
+    sfx(T.zv52o3, 'zv52o3', 1);                                                // "No problem. What's going on?"
+    sfx(T.dr52o4, 'dr52o4', 1);                                                // "Come in first. Help me close up, then we talk."
     sfxFade(T.in - 0.4, T.in + 0.2, 'u52hawker');
     sfx(T.in - 0.3, 'u52bcafe', 0.55);                                         // inside: the café after closing
     sfx(T.in, 'u52fridge', 0.45);                                              // the fridge's hum
-    sfx(T.in + 1.2, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
-    sfx(T.dr52o1, 'dr52o1', 1);                                                // "Thanks for coming, bro. I know it's late."
-    sfx(T.dr52o2, 'dr52o2', 1);                                                // "Business okay lah. Slow this week."
+    sfx(T.in + 1.0, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
+    fade(T.black, T.end - 0.2, 0, 1);
+    sfxFade(T.black, T.end - 0.2, 'u52m1open');                                // (the music goes down with the picture: v15.3)
+    sfxFade(T.black, T.end - 0.2, 'u52bcafe');
+    sfxFade(T.black, T.end - 0.2, 'u52fridge');
+    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+    c.keepFade = true; c.endFade = 1;
+  }
+
+  /* THE TURN (build 13, R43 and R44; the plan's 5, beat 1's end; its pictures c_yfilm.js picTurn): from play, the coffees on
+     his table, in the black after "Thanks. Sit, sit.": his eyes from his chair across the table, Darren on the bench, his
+     question ("Can I tell you something a bit weird? ...") with a second voice faint under his (the Phi's mutter); "How long
+     has this been happening?" "Few months. Since..." and he stops; the cup rattling; the taking-over (Meshy's Taken2: his arms
+     drop, he goes rigid and shakes, his eyes roll up); IT speaks through him, its words where captions go, not understood;
+     "Darren? Darren!"; his own eyes, his line; the black, into KEEP HIM SAFE */
+  const TN52 = (() => {
+    const T = tl(0.6, [[0.5], ['@in'], [0.5], ['dr52o3', 0.4], ['zv52o7', 0.4], ['dr52o8', 0.0], ['@reach'], [0.5], ['@cup'], [2.0], ['@turn'], [1.6],
+                       ['@phi'], [PHI_SECS.u52phi1 + 0.3], ['zv52o8', 0.6], ['@eyes'], [0.4], ['zv52o2', 1.2], ['@black']]);
+    T.end = T.black + 1.3;
+    return T;
+  })();
+  function filmTurn(c, s, api) {
+    const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = TN52, F = stage.films.films.turn;
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    fade(0, T.in + 0.4, 1, 0);
+    sfx(0.0, 'u52bcafe', 0.5);
+    sfx(0.0, 'u52fridge', 0.42);
+    sfx(T.in, 'u52m1open', 0.42);                                              // M1 again, low: an ordinary night, still
     sfx(T.dr52o3, 'dr52o3', 1);                                                // "Can I tell you something a bit weird? ..."
+    sfx(T.dr52o3 + 9.0, 'u52phi5', 0.2);                                       // (a second voice under his, faint: the Phi's mutter)
+    sfx(T.zv52o7, 'zv52o7', 1);                                                // "How long has this been happening?"
+    sfx(T.dr52o8, 'dr52o8', 1);                                                // "Few months. Since..."
     /* THE TURN: the cup on its saucer, the fridge going out under a low drone, M2 */
     sfxFade(T.cup - 0.6, T.cup + 0.3, 'u52m1open');
     sfx(T.cup + 0.1, 'u52cup', 0.75);                                          // the cup rattling on its saucer
     sfx(T.cup + 0.3, 'u52m2turn', 0.6);                                        // M2: dread
     sfxFade(T.cup + 0.4, T.cup + 1.4, 'u52fridge');                            // (the fridge's hum drops out)
     sfx(T.cup + 0.6, 'u52drone', 0.55);                                        // the low drone under it
-    sfx(T.turn + 2.6, 'u52pee', 0.3);                                          // the murmur, faint, as his head goes back
+    sfx(T.turn + 0.2, 'u52grn1', 0.5);                                         // his groan as it takes him
+    sfx(T.turn + 1.2, 'u52pee', 0.28);                                         // the murmur, faint, as his head goes back
+    sfx(T.phi, 'u52phi1', 0.95);                                               // IT, through him: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+    step(T.phi, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.15, text: PHI_WORDS.u52phi1, sub: '' }]); });
+    sfx(T.zv52o8, 'zv52o8', 1);                                                // "Darren? Darren!"
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m2turn');                                // (the music goes down with the picture: v15.3)
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
+    sfxFade(T.black, T.end - 0.2, 'u52drone');
+    sfxFade(T.black, T.end - 0.2, 'u52pee');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
   }
 
-  /* THE CALL (the plan's 5, beat 4): from the tug of war's end, into the teaching. Its pictures c_yfilm.js picCall */
+  /* THE CALL (the plan's 5, beat 4): from the tug of war's end, into the teaching. Its pictures c_yfilm.js picCall. Build 13
+     (R44 to R46): he tells Pho what has happened; Pho has the phone turned to Darren; IT speaks through Darren and Pho WHISPERS
+     BACK IN ITS OWN LANGUAGE, three times each way (never a hum again: R45), every phrase's words where captions go, never
+     translated (a conversation he watches and cannot read); it goes quiet and lets go under Pho's gold; Darren comes back
+     ("What... what happened?"), Pho's promise, his thanks. "It was the same language I'd murmured myself, the night my Lersi
+     came in" is gone: with Pho speaking the Phi's language (R46) it would say his Lersi spoke Phi (said to Chad). T.murmur
+     stays the name of the exchange's start (the pictures read it) */
   const CL52 = (() => {
-    const T = tl(0.6, [[0.9], ['zv52c1', 0.7], ['zv52c2', 0.3], [2.4], ['@thai'], [0.7], ['ph52c1', 0.6], ['@turn'], [1.6], ['@murmur'], [3.2],
-                       ['zv52c3', 2.6], ['@lift'], [3.4], ['ph52c2', 1.2]]);
+    const T = tl(0.6, [[0.9], ['zv52c1', 0.7], ['zv52c2', 0.3], [2.4], ['@thai'], [0.6], ['zv52c4', 0.5], ['ph52c1', 0.6], ['@turn'], [1.2],
+                       ['@murmur'], ['@phiA'], [PHI_SECS.u52phi1 + 0.4], ['@phoA'], [PHI_SECS.u52pho1 + 0.45], ['@phiB'], [PHI_SECS.u52phi2 + 0.4],
+                       ['@phoB'], [PHI_SECS.u52pho2 + 0.45], ['@phiC'], [PHI_SECS.u52phi6 + 0.35], ['@phoC'], [PHI_SECS.u52pho3 + 0.7],
+                       ['@lift'], [2.6], ['dr52c1', 0.6], ['ph52c2', 0.6], ['zv52c5', 1.0]]);
     return T;
   })();
   function filmCall(c, s, api) {
@@ -73,23 +121,32 @@
     sfx(T.zv52c2 + 5.5, 'u52vcall', 0.7);
     /* THAILAND: Pho answers, his room at night */
     sfx(T.thai, 'u52vjoin', 0.8);
+    sfx(T.thai + 0.1, 'u52stcall', 0.45);                                      // (a sting as the call connects: build 13)
     sfx(T.thai, 'u52bthai', 0.55);
     sfx(T.thai + 0.9, 'u52gecko', 0.5);
+    sfx(T.zv52c4, 'zv52c4', 1);                                                // "Master, sorry to call so late. Something's got hold of my friend. I can't get it out."
     sfx(T.ph52c1, 'ph52c1', 1);                                                // "Turn the phone. Let me see him."
-    /* his murmur through the phone: the gold */
+    /* THE CONVERSATION IN ITS LANGUAGE: it through Darren, Pho whispering back through the phone; the gold */
     sfxFade(T.murmur - 0.4, T.murmur + 2.0, 'u52m4call');
     sfx(T.murmur - 0.3, 'u52vison', 0.7);
-    sfx(T.murmur, 'u52thep', 1);
-    sfx(T.murmur + 0.2, 'u52m5lift', 0.5);
-    sfx(T.murmur + 1.0, 'u52zmurmur', 0.32);
-    sfx(T.murmur + 1.0, 'u52pee', 0.35);
-    sfxFade(T.murmur + 3.0, T.murmur + 8.0, 'u52pee');
-    sfx(T.zv52c3, 'zv52c3', 1);                                                // "It was the same language I'd murmured myself, the night my Lersi came in."
-    sfxFade(T.lift - 1.0, T.lift + 2.0, 'u52zmurmur');
+    sfx(T.murmur + 0.2, 'u52pee', 0.22);
+    sfx(T.phiA, 'u52phi1', 0.95);                                              // it: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+    sfx(T.phoA, 'u52pho1', 0.95);                                              // Pho: "Ngarueh. Tosa, iya... Khalim moreh, sawiang thila."
+    sfx(T.phoA + 0.4, 'u52m5lift', 0.45);
+    sfx(T.phiB, 'u52phi2', 0.9);                                               // it: "Khaem thoruu... tosa, tosa."
+    sfx(T.phoB, 'u52pho2', 0.95);                                              // Pho: "Saruem... saruem. Sawiang thila. Ruunga nureh."
+    sfx(T.phiC, 'u52phi6', 0.75);                                              // it, quieter: "Tosa... khalim... tosa."
+    sfx(T.phoC, 'u52pho3', 0.95);                                              // Pho: "Ruunga. Ruunga, nureh."
+    sfxFade(T.phoB, T.lift + 1.0, 'u52pee');
+    for (const [at, n] of [['phiA', 'u52phi1'], ['phoA', 'u52pho1'], ['phiB', 'u52phi2'], ['phoB', 'u52pho2'], ['phiC', 'u52phi6'], ['phoC', 'u52pho3']])
+      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
     /* his eyes come back */
+    sfx(T.lift, 'u52stback', 0.45);
     sfx(T.lift + 0.1, 'u52breath', 0.8);
     sfx(T.lift + 0.8, 'u52visoff', 0.6);
+    sfx(T.dr52c1, 'dr52c1', 1);                                                // "What... what happened?"
     sfx(T.ph52c2, 'ph52c2tel', 1);                                             // "Okay. It's gone. I told it, when I come back, I will settle with it. ..." (through the phone)
+    sfx(T.zv52c5, 'zv52c5', 1);                                                // "Thank you, Master."
     sfxFade(T.end - 1.0, T.end, 'u52m5lift');
     sfxFade(T.end - 1.0, T.end, 'u52bthai');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -97,8 +154,12 @@
   }
 
   /* THE TEACHING (the plan's 5, beat 5): Pho still on the call, before Darren is up; into sit with him. Its pictures picTeach */
+  /* (build 13, R44 and R46, docs/V30.0-E5C2-STORY2.md beat 7: Pho's first answer said again (he spoke the Phi's own language);
+     why the pulling never worked; what it wants. THE TRANSLATOR SEEN: the phrase it kept saying all night heard once more and
+     its words where captions go, as he heard them; as Pho says what it means, the meaning appears under the same words) */
   const TC52 = (() => {
-    const T = tl(0.4, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['ph52t3', 0.8], ['ph52t4', 1.0], ['@black']]);
+    const T = tl(0.4, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['zv52t2', 0.5], ['ph52t5', 0.8], ['zv52t3', 0.6], ['@trans'],
+                       [PHI_SECS.u52phi1 + 0.4], ['ph52t6', 1.2], ['ph52t3', 0.8], ['zv52t4', 0.5], ['ph52t4', 1.0], ['@black']]);
     T.end = T.black + 1.0;
     return T;
   })();
@@ -109,11 +170,21 @@
     sfx(0.0, 'u52fridge', 0.4);
     sfx(0.0, 'u52bthai', 0.45);
     sfx(T.zv52t1, 'zv52t1', 1);                                                // "What was that? What did you say to it?"
-    sfx(T.ph52t1, 'ph52t1', 1);                                                // "That one I used is Thep. ..."
+    sfx(T.ph52t1, 'ph52t1', 1);                                                // "I talked to it in its own language. There is Thep, ... This one is Phi."
     sfx(T.ph52t1 + 6.0, 'u52gecko', 0.4);
     sfx(T.ph52t2, 'ph52t2', 1);                                                // "You heard it, right? ..."
     sfx(T.ph52t2 + 4.0, 'u52breath', 0.5);
+    sfx(T.zv52t2, 'zv52t2', 1);                                                // "I kept pulling, and it kept pulling back."
+    sfx(T.ph52t5, 'ph52t5', 1);                                                // "It's not fighting you. It wants something. ..."
+    sfx(T.zv52t3, 'zv52t3', 1);                                                // "What does it want?"
+    /* THE TRANSLATOR: the phrase once more, its words as he heard them; then, as Pho says it, its meaning under them */
+    sfx(T.trans, 'u52phi1', 0.5);
+    step(T.trans, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.3, text: PHI_WORDS.u52phi1, sub: '' },
+      { at: T.ph52t6 - T.trans, end: T.ph52t6 - T.trans + SECS.ph52t6 + 1.4, text: PHI_WORDS.u52phi1, sub: PHI_MEANS.u52phi1 }]); });
+    sfx(T.ph52t6 - 0.2, 'u52sttrans', 0.45);
+    sfx(T.ph52t6, 'ph52t6', 1);                                                // "Same thing it kept saying. He promised. He never came back."
     sfx(T.ph52t3, 'ph52t3', 1);                                                // "Next time, don't keep fighting it by yourself. ..."
+    sfx(T.zv52t4, 'zv52t4', 1);                                                // "Yes, Master."
     sfx(T.ph52t4, 'ph52t4tel', 1);                                             // "Stay with him tonight." (through the phone)
     sfx(T.ph52t4 + SECS.ph52t4 + 0.2, 'u52vjoin', 0.6);                       // (the call ends)
     fade(T.black, T.end - 0.15, 0, 1);
@@ -126,7 +197,7 @@
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c2 = Object.assign(DATA, {
     build,
     intro,
-    films: { call: filmCall, teach: filmTeach },
+    films: { turn: filmTurn, call: filmCall, teach: filmTeach },
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();

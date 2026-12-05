@@ -49,7 +49,10 @@
        degrees from 5.5 s on, his head 0.42 m into the backrest: he is held in its stretch 2.6 to 3.3 s, sitting stiff, his
        face turned up, which clears the backrest and the wall behind his head by measure (past 3.6 s the back of his head is on
        the wall: TAKEN_WIN). winT: a window's time on a clock, there and back) */
-    const REST_WIN = [0.2, 1.0, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
+    const REST_WIN = [0.2, 1.0, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];
+    /* (build 13, R30: Meshy's Taken2, the arms dropped limp beside the bench; its still stretch from 3 s, where the drop is done:
+       measured against the bench and his legs before it was cast, tools/probes/e5c2bench.mjs HANDS=1) */
+    const TAKEN2_WIN = [3.2, 5.6, 12.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
     /* (R28, 5 Dec 2026, Chad: "his talking animations seem to loop in a very abrupt jerky manner". His talk is Meshy's whole
        take, looped as it comes: its end meets its start (0.4 degrees summed over his 24 bones, tools/probes/e5c2loop.mjs).
        Each time he starts talking it starts DTALK_FROM in, where its head faces his front (the take turns his head about 56
@@ -193,6 +196,7 @@
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.12; }
     }
     function worldFrame(wdt, st) {
+      flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
       peopleTick(wdt, st !== 'cine');
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }

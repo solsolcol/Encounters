@@ -90,7 +90,7 @@ EDITS = [
      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
 ]
 
-AT = ['open', 'safe', 'tug', 'call', 'teach', 'sit', 'endA', 'endB', 'endC', 'endD', 'card']
+AT = ['open', 'close', 'turn', 'safe', 'tug', 'call', 'teach', 'sit', 'ask', 'endA', 'endB', 'endC', 'endD', 'card']   # (build 13: close, turn and ask, the new beats' places)
 ABBREV = re.compile(r'\bL\.?P\b\.?')                  # chaptertest's own test (v21.8): a title's letters
 SCANS = ['tools/probes/usebefore.mjs', 'tools/probes/undefscan.mjs', 'tools/probes/dupfuncs.mjs']
 

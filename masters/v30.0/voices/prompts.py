@@ -16,7 +16,7 @@ VOICE = {'zv': 'bP8FJDHmWVEgXJDitdQd', 'ph': 'xYmBpJREC3WfqEFpbPvO', 'dr': 'O3B4
 TAG = {
  'zv52o1': '[reflective]', 'dr52o1': '[friendly]', 'dr52o2': '[tired]', 'dr52o3': '[hesitant]', 'zv52o2': '[uneasy]',
  'zv52k1': '[uneasy]', 'zv52k2': '[determined]', 'zv52c1': '[exhausted]', 'zv52c2': '[resigned]',
- 'ph52c1': '[calm]', 'zv52c3': '[awed]', 'ph52c2': '[calm]',
+ 'ph52c1': '[calm]', 'ph52c2': '[calm]',
  'zv52t1': '[curious]', 'ph52t1': '[patient]', 'ph52t2': '[gentle]', 'ph52t3': '[serious]', 'ph52t4': '[kind]',
  'dr52s1': '[ashamed]',
  'ph52ea1': '[approving]', 'dr52ea1': '[ashamed]', 'dr52ea2': '[embarrassed]', 'zv52ea1': '[kind]', 'zv52ea2': '[reflective]',

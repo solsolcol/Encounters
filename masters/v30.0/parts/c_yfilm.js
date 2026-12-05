@@ -31,14 +31,15 @@
       };
     }
     /* ================================================================ THE OPENING, "AFTER CLOSING" (the plan's 5, beat 1;
-       its clock OP52 is z_tail.js's). Black, his voice ("This was my third year under Grandmaster Pho."); then from across the
+       its clock OP52 is z_tail.js's). BUILD 13 (R43) ends it at the door, Darren holding it open and his friend following him
+       in; the café is closed up in play; the table, the talk, the cup and the taking-over are the film of THE TURN below (its
+       clock TN52). As it was before build 13: black, his voice ("This was my third year under Grandmaster Pho."); then from across the
        road the café's last lights, the CLOSED sign on the door's glass still swinging where Darren has just turned it, Darren
        behind it; the door close: he turns and goes back in (his walk, Meshy's own); INSIDE, his eyes from his chair across
        the table: Darren on the bench, his three lines (his seated talk, Meshy's own, in its quieter stretch), a slow push in;
        the cup on its saucer rattling (his arm out of the picture: R17, no hand drawn); back on Darren: the take of the
        taking-over (stills, shakes, his head tipping back), his eyes rolling up to the whites as it does, the lens closing on
        his face; then his own eyes (play's place and look), his line, the black. Every frame a function of the clock (v6.4) */
-    const OPW = { from: [1.15, 2.35], door: [1.6, 2.45], walk: [[1.6, 2.45], [1.95, 1.1], [2.05, -0.45]] };
     const opOrig = { cup: null, sign: null };
     function opRattle(t, on) {
       const c = things.cupDarren; if (!c) return;
@@ -55,50 +56,45 @@
       if (!opOrig.sign) opOrig.sign = { rz: g.rotation.z };
       g.rotation.z = opOrig.sign.rz + (swing > 0 ? 0.16 * Math.exp(-swing / 1.6) * Math.sin(swing * 5.2) : 0);
     }
-    /* Darren, by the film's clock: at the door, walking in, seated (rest and talk), taken over */
+    /* Darren, by the film's clock (build 13: the opening ends at the door, R43): in his door, which he holds open for his
+       friend, his Idle; then going in ahead of him, past the tables and round the end of his counter (his rig's own walk, eased
+       out of his Idle over 0.4 s as he turns: R28's checks), the eyes following him in through the door */
+    const OPWALK = [[1.55, 2.75], [0.9, 0.4], [0.35, -4.0], [0.3, -5.25], [-1.0, -5.3]];
+    function walkAt(path, d) {
+      let acc = 0;
+      for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        if (d <= acc + L || i === path.length - 2) { const u = c01((d - acc) / Math.max(1e-6, L)); return { x: lp(A[0], B[0], u), z: lp(A[1], B[1], u), ry: Math.atan2(B[0] - A[0], B[1] - A[1]) }; }
+        acc += L; }
+      return { x: path[0][0], z: path[0][1], ry: 0 };
+    }
     function opDarren(t) {
       const P = cast.darren; if (!P || !P.ready) return;
-      const T = OP52;
-      if (t < T.door + 0.35) {                                   // behind the door's glass, the sign just turned, looking out
-        put(P, OPW.door[0], OPW.door[1], 0, 0); f1Show(P, true); pose(P, 'Idle', t, true); return; }
-      /* (until the cut to the table, never before it: build 9's film measure found him seated a quarter second early, gone from
-         the door's shot on a desktop before it cut) */
-      if (t < T.in) {                                            // he turns and goes back in toward the bench
-        const u = c01((t - T.door - 0.35) / Math.max(0.5, T.in - T.door - 0.35));
-        const W = OPW.walk, seg = u < 0.5 ? 0 : 1, v = seg ? (u - 0.5) * 2 : u * 2;
-        const x = lp(W[seg][0], W[seg + 1][0], v), z = lp(W[seg][1], W[seg + 1][1], v);
-        const ry = Math.atan2(W[seg + 1][0] - W[seg][0], W[seg + 1][1] - W[seg][1]);
-        const turn = c01((t - T.door - 0.35) / 0.5), ry0 = 0;
-        put(P, x, z, ry0 + angTo(ry0, ry) * smo(turn), 0); f1Show(P, true);
-        /* (R28's checks: eased out of his Idle into the walk over 0.4 s as he turns; it switched in one frame, his hand 24 cm
-           and his head 9 cm, in the door's shot: the films probe, opening at 8.95 s) */
-        const kIdle = 1 - smo(c01((t - T.door - 0.35) / 0.4)), dI = P.acts.Idle ? P.acts.Idle.getClip().duration : 1;
-        pose(P, 'Walking', (t - T.door) * 1.0, true, 'Idle', kIdle, ((t % dI) + dI) % dI); return; }
-      /* seated on the bench across the table from him */
-      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true);
-      if (t < T.turn) { darrenSits(t, [[T.dr52o1, SECS.dr52o1], [T.dr52o2, SECS.dr52o2], [T.dr52o3, SECS.dr52o3]]); return; }   // (R28: eased in and out of his talk, on one clock)
-      /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN_WIN, R20: past 4 s it leans him
-         back through the backrest), then there and back in it; his eyes roll up as his head tips back */
-      const tk = t - T.turn;
-      pose(P, 'Taken', tk < TAKEN_WIN[0] ? tk : winT(TAKEN_WIN, tk - TAKEN_WIN[0]), false);
-      darrenEyes(t - T.turn > TAKEN_EYES);
+      const T = OP52, D = OPWALK[0];
+      if (t < T.walk) { put(P, D[0], D[1], 0, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false); pose(P, 'Idle', t, true); return; }
+      const w = t - T.walk, at = walkAt(OPWALK, Math.max(0, (w - 0.3) * 1.15)), turn = smo(c01(w / 0.6));
+      put(P, at.x, at.z, angTo(0, at.ry) * turn, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false);
+      const kIdle = 1 - smo(c01(w / 0.4)), dI = P.acts.Idle ? P.acts.Idle.getClip().duration : 1;
+      pose(P, 'Walking', w * 1.0, true, 'Idle', kIdle, ((t % dI) + dI) % dI);
     }
     const TAKEN_EYES = 2.2;
     const picOpen = {
-      begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12'); },
+      begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12');
+        /* (the café as closing up finds it: the two chairs still down, his two coffees on the counter, Darren made them) */
+        if (WORLD.chairUp) { WORLD.chairUp('t6chair', 0); WORLD.chairUp('windowChair', 0); } if (WORLD.cupsAt) WORLD.cupsAt('counter'); },
       frame(t) {
         /* (build 4: his first-person hand was drawn all through the opening, from the street shot on; R17: none in a film) */
         noHands();
         const T = OP52;
         f1Look(t < T.in ? 'STREET' : 'CAFE');
         opSign(t, t >= 0 ? t + 1.2 : 0);
-        opRattle(t, t >= T.cup && t < T.turn + 1.2 ? smo(c01((t - T.cup) / 0.3)) * (1 - smo(c01((t - T.turn - 0.6) / 0.6))) : 0);
+        /* (the door: opened by Darren as the shot comes to it, held open while they talk, swung to behind them as they go in) */
+        if (WORLD.frontDoor) WORLD.frontDoor(t < T.door ? 0 : t < T.in ? smo(c01((t - T.door - 0.1) / 0.6)) : 0);
         opDarren(t);
         f1Show(cast.pho, false);
         f1Track(t, OP_KEYS());
         f1Levels();
       },
-      end() { F1.film = ''; opRattle(0, 0); opSign(0, 0); darrenEyes(false);
+      end() { F1.film = ''; opSign(0, 0); darrenEyes(false); if (WORLD.frontDoor) WORLD.frontDoor(0);
         /* (and given back for play, which always shows them: the engine does so after a film from play, not after the opening) */
         const A = F1.api; if (A && A.handsRoot) A.handsRoot.visible = true; }
     };
@@ -106,29 +102,80 @@
     let opKeysMemo = null;
     function OP_KEYS() {
       if (opKeysMemo) return opKeysMemo;
-      const T = OP52, sitHead = [DARREN_SIT.x, 1.22, DARREN_SIT.z - 0.025], chair = [HIS_CHAIR.x - 0.05, 1.18, HIS_CHAIR.z + 0.02];
+      const T = OP52, DH = [OPWALK[0][0], 1.58, OPWALK[0][1]], D0 = WORLD_AT.door;
       opKeysMemo = [
         /* across the road, the café's front, a slow drift in (black until T.up) */
         { t: 0, name: 'road', eye: [0.25, GY_ROAD + 1.6, 9.4], at: [1.25, 1.35, 3.0], fp: 58, fd: 46, cut: true },
         { t: T.door, name: 'road2', eye: [0.55, GY_ROAD + 1.6, 8.0], at: [1.4, 1.35, 3.0], fp: 54, fd: 43 },
-        /* the door: the sign on its glass, Darren behind it turning away */
-        { t: T.door, name: 'door', eye: [1.45, GY_WAY + 1.55, 5.6], at: [1.6, 1.4, 3.0], fp: 52, fd: 40, cut: true },
-        { t: T.in, name: 'door2', eye: [1.5, GY_WAY + 1.52, 4.7], at: [1.7, 1.3, 2.0], fp: 50, fd: 38 },
-        /* inside: his eyes from his chair, Darren across the table on the bench */
-        { t: T.in, name: 'table', eye: chair, at: [DARREN_SIT.x, 1.0, DARREN_SIT.z], fp: 54, fd: 44, cut: true },
-        { t: T.dr52o3, name: 'table2', eye: chair, at: [DARREN_SIT.x, 1.10, DARREN_SIT.z], fp: 50, fd: 40 },   // (R28's checks: 1.05 before; his crown clear of a desktop's top bar)
-        { t: T.reach, name: 'face', eye: [chair[0] + 0.1, 1.2, chair[2]], at: sitHead, fp: 48, fd: 33 },   // (R28's checks: fp 38 before; a phone's lens that holds his whole head through his talk, measured: HOLDHEAD below)
+        /* at the door on the five-foot way: Darren in it, holding it open; his three lines, his friend's one */
+        { t: T.door, name: 'door', eye: [1.42, GY_WAY + 1.6, 5.0], at: [DH[0], DH[1] - 0.12, DH[2]], fp: 50, fd: 40, cut: true },
+        { t: T.walk, name: 'door2', eye: [1.45, GY_WAY + 1.6, 4.45], at: [DH[0], DH[1] - 0.06, DH[2]], fp: 46, fd: 37 },
+        /* he turns and goes in */
+        { t: T.walk + 1.4, name: 'door3', eye: [1.48, GY_WAY + 1.6, 4.1], at: [1.2, 1.4, 1.4], fp: 48, fd: 38 },
+        /* inside the door, his own eyes as play will have them: Darren going on ahead toward his counter */
+        { t: T.in, name: 'in', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
+        { t: T.end, name: 'in2', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1 }
+      ];
+      return opKeysMemo;
+    }
+    /* ================================================================ THE TURN (build 13, R43 and R44; its clock TN52 is z_tail.js's):
+       from play, the coffees set down, in the black after "Thanks. Sit, sit.". INSIDE, his eyes from his chair across the
+       table: Darren on the bench, his question (his seated talk, Meshy's own), the second voice faint under his; his friend's
+       question, "Few months. Since..." and he stops; a slow push in; the cup on its saucer rattling (his arm out of the
+       picture: R17, no hand drawn); back on Darren: Meshy's Taken2 (his arms dropping limp beside the bench, rigid, shaking:
+       R30, nothing through his legs), his eyes rolling up to the whites as it does, the lens closing on his face; IT speaks
+       through him (its words where captions go); "Darren? Darren!"; his own eyes (play's place and look), his line, the black.
+       Every frame a function of the clock (v6.4) */
+    function opDarrenTurn(t) {
+      const P = cast.darren; if (!P || !P.ready) return;
+      const T = TN52;
+      if (t < T.turn) { darrenSits(t, [[T.dr52o3, SECS.dr52o3], [T.dr52o8, SECS.dr52o8]]); return; }
+      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true); lieTilt(P, false);
+      /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN2_WIN), then there and back in it;
+         a fine tremble laid on his place (millimetres, a function of the clock), his eyes rolling up as his head goes back */
+      const tk = t - T.turn, k2 = P.acts.Taken2 ? 'Taken2' : 'Taken', W = k2 === 'Taken2' ? TAKEN2_WIN : TAKEN_WIN;
+      pose(P, k2, tk < W[0] ? tk : winT(W, tk - W[0]), false);
+      const a = 0.0024 * smo(c01(tk / 0.8));
+      P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);
+      darrenEyes(tk > TAKEN_EYES);
+    }
+    const picTurn = {
+      begin(api, s) { F1.s = s; F1.film = 'turn'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:13');
+        if (WORLD.chairUp) { WORLD.chairUp('t6chair', 1); WORLD.chairUp('windowChair', 1); } if (WORLD.cupsAt) WORLD.cupsAt('table'); opOrig.cup = null; auraOf(1, 0); },
+      frame(t) {
+        noHands();
+        const T = TN52;
+        f1Look('CAFE');
+        opRattle(t, t >= T.cup && t < T.turn + 1.2 ? smo(c01((t - T.cup) / 0.3)) * (1 - smo(c01((t - T.turn - 0.6) / 0.6))) : 0);
+        opDarrenTurn(t);
+        f1Show(cast.pho, false);
+        f1Track(t, TURN_KEYS());
+        f1Levels();
+      },
+      end() { F1.film = ''; opRattle(0, 0); }
+    };
+    let turnKeysMemo = null;
+    function TURN_KEYS() {
+      if (turnKeysMemo) return turnKeysMemo;
+      const T = TN52, sitHead = [DARREN_SIT.x, 1.22, DARREN_SIT.z - 0.025], chair = [HIS_CHAIR.x - 0.05, 1.18, HIS_CHAIR.z + 0.02];
+      turnKeysMemo = [
+        /* his eyes from his chair, Darren across the table on the bench */
+        { t: 0, name: 'table', eye: chair, at: [DARREN_SIT.x, 1.0, DARREN_SIT.z], fp: 54, fd: 44, cut: true },
+        { t: T.dr52o3, name: 'table2', eye: chair, at: [DARREN_SIT.x, 1.10, DARREN_SIT.z], fp: 50, fd: 40 },   // (R28's checks: his crown clear of a desktop's top bar)
+        { t: T.zv52o7, name: 'table3', eye: chair, at: [DARREN_SIT.x, 1.10, DARREN_SIT.z], fp: 50, fd: 40 },
+        { t: T.reach, name: 'face', eye: [chair[0] + 0.1, 1.2, chair[2]], at: sitHead, fp: 48, fd: 33 },     // (R28's checks: a phone's lens that holds his whole head through his talk: HOLDHEAD)
         /* the cup on its saucer */
         { t: T.cup, name: 'cup', eye: FILMPLACE.cups.eye, at: FILMPLACE.cups.at, fp: 40, fd: 32, cut: true },
-        { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },   // (with his cup, build 4)
-        /* back on him: the taking-over, the lens closing on his face */
+        { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },
+        /* back on him: the taking-over, the lens closing on his face; it speaks through him */
         { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z], fp: 46, fd: 36, cut: true },
-        { t: T.eyes, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
-        /* his own eyes: where play begins (b_world's spawn), looking at Darren on the bench */
+        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z], fp: 34, fd: 27 },
+        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
+        /* his own eyes: where KEEP HIM SAFE begins (STATION.safe), looking at Darren on the bench */
         { t: T.eyes, name: 'his', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
         { t: T.end, name: 'his2', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1 }
       ];
-      return opKeysMemo;
+      return turnKeysMemo;
     }
     /* ================================================================ A PERSON TALKING OVER HIS LINES IN A FILM (episode 5 chapter
        1's f1Speak and its rest's clock, copied: c_yfilm.js of masters/v29.0): `lines` [[t0, secs, take, weight], ...] each from
@@ -396,7 +443,13 @@
       const open = smo(c01((t - T.murmur - 0.2) / 2.2)), shut = 1 - smo(c01((t - T.lift - 0.8) / 1.6));
       return 70 * open * shut;
     }
-    const callThai = (t) => (t >= CL52.thai && t < CL52.turn) || (t >= CL52.murmur + 3.4 && t < CL52.murmur + 6.4);
+    /* (build 13, R44 to R46: the conversation in its language, cut between them: Darren on the floor while IT speaks, Pho in his
+       room as the phone sees him while he whispers back) */
+    const callThai = (t) => { const T = CL52; return (t >= T.thai && t < T.turn) || (t >= T.phoA && t < T.phiB) || (t >= T.phoB && t < T.phiC) || (t >= T.phoC && t < T.lift); };
+    /* (the dark over Darren swelling while IT speaks: each of its three phrases, eased in and out) */
+    const callPhi = (t) => { const T = CL52; let k = 0;
+      for (const [a, n] of [[T.phiA, 'u52phi1'], [T.phiB, 'u52phi2'], [T.phiC, 'u52phi6']]) k = Math.max(k, smo(c01((t - a) / 0.4)) * (1 - smo(c01((t - a - PHI_SECS[n]) / 0.6))));
+      return k; };
     const picCall = {
       begin(api, s) { F1.s = s; F1.film = 'call'; F1.lit = ''; F1.api = api; noHands();
         if (WORLD.tableAt) WORLD.tableAt(1); if (WORLD.clock) WORLD.clock('10:57');
@@ -407,13 +460,14 @@
         /* Darren on the floor: his lying's still stretch; his eyes back at the lift, his look on Zavier */
         const P = cast.darren;
         if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift); }
-        /* Grandmaster Pho in his room: his line, his murmur (a little of his talking take), his rest between */
-        f2Speak(cast.pho, t, PHO_REST, [[T.ph52c1, SECS.ph52c1, 'Sitting_Answering_Questions', 0.6], [T.murmur, 9.45, 'Sitting_Answering_Questions', 0.22],
+        /* Grandmaster Pho in his room: his lines, his whispers (a little of his talking take), his rest between */
+        f2Speak(cast.pho, t, PHO_REST, [[T.ph52c1, SECS.ph52c1, 'Sitting_Answering_Questions', 0.6], [T.phoA, PHI_SECS.u52pho1, 'Sitting_Answering_Questions', 0.22],
+                                        [T.phoB, PHI_SECS.u52pho2, 'Sitting_Answering_Questions', 0.22], [T.phoC, PHI_SECS.u52pho3, 'Sitting_Answering_Questions', 0.22],
                                         [T.ph52c2, SECS.ph52c2, 'Sitting_Answering_Questions', 0.6]]);
         f1Show(cast.pho, true);
-        /* the dark thinning, Pho's gold laid over him (seen in Spirit Vision only) */
-        const gold = smo(c01((t - T.murmur - 1.5) / 3.5)) * (1 - 0.85 * smo(c01((t - T.lift - 0.5) / 2.5)));
-        const dark = 1 - smo(c01((t - T.murmur - 3.5) / 4.5));
+        /* the dark swelling as it speaks and thinning as Pho answers, Pho's gold laid over him (seen in Spirit Vision only) */
+        const gold = smo(c01((t - T.phoA) / Math.max(1, T.lift - T.phoA))) * (1 - 0.85 * smo(c01((t - T.lift - 0.5) / 2.5)));
+        const dark = (1 - smo(c01((t - T.phoB) / Math.max(1, T.lift + 0.5 - T.phoB)))) * (1 + 0.45 * callPhi(t));
         auraOf(dark, gold);
         if (kit && kit.vision) kit.vision({ r: callVision(t) });
         f1Track(t, CALL_KEYS());
@@ -428,7 +482,7 @@
         /* (R21: under the film's opening black, its first frame, the call's own screen drawn once in front of the lens: its
            program and Pho's picture are made where nothing is seen, before the teaching shows them) */
         if (!PHV.filmWarm && t < 0.05) { PHV.filmWarm = true; phone2At(true, 0.02, -0.115, -0.45, false, 0.18); phone2Screen('video', { name: 'Grandmaster Pho', clock: '0:00' }); }
-        if (PH2.aura) PH2.aura.set('uAlpha', thai ? 0 : smo(c01((t - T.murmur) / 1.5)) * (1 - smo(c01((t - T.lift) / 2.0))));
+        if (PH2.aura) PH2.aura.set('uAlpha', thai ? 0 : smo(c01((t - T.phoA) / 1.5)) * (1 - smo(c01((t - T.lift) / 2.0))));
         f1Levels();
       },
       end() { F1.film = ''; phone2Off(); if (kit && kit.vision) kit.vision(null); }
@@ -437,7 +491,7 @@
     function CALL_KEYS() {
       if (callKeysMemo) return callKeysMemo;
       const T = CL52, E = CALLSPOT.eye, H = CALLSPOT.head();
-      const ph = [HX, 0.99, 0.22], phAt = [HX, 0.9, -0.8];
+      const ph = [HX, 0.99, 0.22], phAt = [HX, 0.9, -0.8], pa = [phAt[0], phAt[1] + 0.01, phAt[2]];
       callKeysMemo = [
         /* spent on the floor against the counter: Darren on the floor before the bench, the clock over it */
         { t: 0, name: 'floor', eye: E, at: [H[0] + 0.15, 0.35, H[2] + 0.25], fp: 54, fd: 44, cut: true },
@@ -448,20 +502,31 @@
         /* back on the floor; his phone comes up */
         { t: T.zv52c1 + 3.6, name: 'floor2', eye: [E[0] + 0.03, E[1] - 0.01, E[2] + 0.04], at: [H[0] + 0.1, 0.4, H[2] + 0.2], fp: 50, fd: 41, cut: true },
         { t: T.thai, name: 'floor3', eye: [E[0] + 0.05, E[1] - 0.01, E[2] + 0.06], at: [H[0] + 0.05, 0.42, H[2] + 0.15], fp: 48, fd: 40 },
-        /* THAILAND: as his phone's camera sees Grandmaster Pho, close, a little wide */
+        /* THAILAND: as his phone's camera sees Grandmaster Pho, close, a little wide; he hears what has happened */
         { t: T.thai, name: 'thai', eye: ph, at: phAt, fp: 56, fd: 46, cut: true },
         { t: T.turn, name: 'thai2', eye: [ph[0], ph[1] - 0.005, ph[2] - 0.02], at: phAt, fp: 55, fd: 45 },
-        /* the phone turned to Darren; Pho's murmur; the push in toward him */
+        /* the phone turned to Darren; IT speaks through him; the push in toward him */
         { t: T.turn, name: 'turn', eye: [E[0] + 0.1, E[1], E[2] + 0.1], at: [H[0], 0.3, H[2] + 0.2], fp: 48, fd: 40, cut: true },
-        { t: T.murmur + 3.4, name: 'turn2', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.25, H[2] + 0.15], fp: 44, fd: 37 },
-        /* Pho murmuring in his room */
-        { t: T.murmur + 3.4, name: 'thai3', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.12], at: [phAt[0], phAt[1] + 0.01, phAt[2]], fp: 52, fd: 43, cut: true },
-        { t: T.murmur + 6.4, name: 'thai4', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: [phAt[0], phAt[1] + 0.01, phAt[2]], fp: 51, fd: 42 },
-        /* the gold over him; closer, his face; his eyes come back */
-        { t: T.murmur + 6.4, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
-        { t: T.lift, name: 'gold2', eye: [H[0] + 0.02, 0.88, H[2] + 0.34], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33 },
-        { t: T.ph52c2, name: 'face', eye: [H[0] + 0.02, 0.84, H[2] + 0.28], at: [H[0], H[1] - 0.01, H[2] - 0.03], fp: 37, fd: 31 },
-        /* "Okay. It's gone.": back on the floor, the phone lowered */
+        { t: T.phoA, name: 'turn2', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.25, H[2] + 0.15], fp: 44, fd: 37 },
+        /* Pho whispering back in its language */
+        { t: T.phoA, name: 'thai3', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.12], at: pa, fp: 52, fd: 43, cut: true },
+        { t: T.phiB, name: 'thai3b', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42 },
+        /* IT again, through him: closer */
+        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0], H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
+        /* Pho */
+        { t: T.phoB, name: 'thai4', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42, cut: true },
+        { t: T.phiC, name: 'thai4b', eye: [ph[0] + 0.02, ph[1] - 0.012, ph[2] - 0.19], at: pa, fp: 50, fd: 41 },
+        /* IT, quieter now; the gold over him */
+        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0], H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
+        /* Pho: "Ruunga. Ruunga, nureh." */
+        { t: T.phoC, name: 'thai5', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.2], at: pa, fp: 50, fd: 41, cut: true },
+        { t: T.lift, name: 'thai5b', eye: [ph[0] + 0.01, ph[1] - 0.012, ph[2] - 0.23], at: pa, fp: 49, fd: 40 },
+        /* it lets go: closer, his face; his eyes come back; "What... what happened?" */
+        { t: T.lift, name: 'gold2', eye: [H[0] + 0.02, 0.88, H[2] + 0.34], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33, cut: true },
+        { t: T.dr52c1, name: 'face', eye: [H[0] + 0.02, 0.84, H[2] + 0.28], at: [H[0], H[1] - 0.01, H[2] - 0.03], fp: 37, fd: 31 },
+        /* "Okay. It's gone.": back on the floor, the phone lowered; his thanks */
         { t: T.ph52c2 + 3.2, name: 'after', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.3, H[2] + 0.25], fp: 48, fd: 40, cut: true },
         { t: T.end, name: 'after2', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.3, H[2] + 0.25], fp: 47, fd: 39 }
       ];
@@ -471,16 +536,20 @@
     /* ================================================================ THE TEACHING (the plan's 5, beat 5; its clock TC52): Pho
        still on the call, Darren on the floor breathing, his eyes his own. His question from the floor; Pho's answers in his
        room as the phone sees him; Darren once between; "Stay with him tonight." and the call ends, into the black */
+    /* (build 13, R44 and R46: his two new questions and Pho's two new answers; the phrase it kept saying heard once more over
+       the two of them on the floor, and its meaning under its words as Pho says it) */
+    const teachThai = (t) => { const T = TC52; return (t >= T.ph52t1 - 0.2 && t < T.ph52t2 + 3.6) || (t >= T.ph52t5 - 0.2 && t < T.zv52t3) || (t >= T.ph52t6 - 0.2 && t < T.zv52t4); };
     const picTeach = {
       begin(api, s) { F1.s = s; F1.film = 'teach'; F1.lit = ''; F1.api = api; noHands();
         if (WORLD.tableAt) WORLD.tableAt(1); if (WORLD.clock) WORLD.clock('10:58');
         standAt(cast.darren, STATION.tug.darren); darrenEyes(false); auraOf(0, 0.12); phone2(); },
       frame(t) {
-        noHands(); const T = TC52, thai = t >= T.ph52t1 - 0.2 && !(t >= T.ph52t2 + 3.6 && t < T.ph52t2 + 7.2) && t < T.ph52t4 - 0.2;
+        noHands(); const T = TC52, thai = teachThai(t);
         f1Look(thai ? 'THAI' : 'CAFE');
         const P = cast.darren;
         if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t + 3), false); darrenEyes(false); }
         f2Speak(cast.pho, t, PHO_REST, [[T.ph52t1, SECS.ph52t1, 'Sitting_Answering_Questions', 0.6], [T.ph52t2, SECS.ph52t2, 'Sitting_Answering_Questions', 0.6],
+                                        [T.ph52t5, SECS.ph52t5, 'Sitting_Answering_Questions', 0.6], [T.ph52t6, SECS.ph52t6, 'Sitting_Answering_Questions', 0.6],
                                         [T.ph52t3, SECS.ph52t3, 'Sitting_Answering_Questions', 0.6], [T.ph52t4, SECS.ph52t4, 'Sitting_Answering_Questions', 0.5]]);
         f1Show(cast.pho, true);
         auraOf(0, 0.12 * (1 - smo(c01((t - T.ph52t2) / 3))));
@@ -499,21 +568,31 @@
       if (teachKeysMemo) return teachKeysMemo;
       const T = TC52, E = CALLSPOT.eye, H = CALLSPOT.head();
       const ph = [HX, 0.99, 0.22], phAt = [HX, 0.9, -0.8];
+      const floorA = (dx, dz, fp, fd) => ({ eye: [E[0] + dx, E[1] - 0.02, E[2] + dz], at: [H[0], 0.35, H[2] + 0.25], fp, fd });
       teachKeysMemo = [
         /* his question, from the floor, Darren breathing before the bench, the phone before him */
-        { t: 0, name: 'ask', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.35, H[2] + 0.25], fp: 48, fd: 40, cut: true },
-        { t: T.ph52t1 - 0.2, name: 'ask2', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.35, H[2] + 0.25], fp: 47, fd: 39 },
+        Object.assign({ t: 0, name: 'ask', cut: true }, floorA(0.32, 0.42, 48, 40)),
+        Object.assign({ t: T.ph52t1 - 0.2, name: 'ask2' }, floorA(0.34, 0.44, 47, 39)),
         /* Pho in his room, as the phone sees him; slowly closer over his answer */
         { t: T.ph52t1 - 0.2, name: 'pho1', eye: ph, at: phAt, fp: 56, fd: 46, cut: true },
         { t: T.ph52t2 + 3.6, name: 'pho2', eye: [ph[0], ph[1] - 0.005, ph[2] - 0.1], at: phAt, fp: 53, fd: 44 },
         /* Darren on the floor while Pho tells him what he has */
         { t: T.ph52t2 + 3.6, name: 'dar', eye: [H[0] + 0.02, 0.9, H[2] + 0.38], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 42, fd: 35, cut: true },
-        { t: T.ph52t2 + 7.2, name: 'dar2', eye: [H[0] + 0.02, 0.88, H[2] + 0.35], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33 },
-        /* Pho again: "Next time, don't keep fighting it by yourself." */
-        { t: T.ph52t2 + 7.2, name: 'pho3', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.14], at: phAt, fp: 52, fd: 43, cut: true },
-        { t: T.ph52t4 - 0.2, name: 'pho4', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.18], at: phAt, fp: 51, fd: 42 },
-        /* "Stay with him tonight.": his eyes on Darren; the call ends */
-        { t: T.ph52t4 - 0.2, name: 'stay', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.32, H[2] + 0.2], fp: 47, fd: 39, cut: true },
+        { t: T.zv52t2, name: 'dar2', eye: [H[0] + 0.02, 0.88, H[2] + 0.35], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33 },
+        /* "I kept pulling, and it kept pulling back.": the two of them on the floor, the phone before him */
+        Object.assign({ t: T.zv52t2, name: 'ask3', cut: true }, floorA(0.34, 0.44, 47, 39)),
+        Object.assign({ t: T.ph52t5 - 0.2, name: 'ask4' }, floorA(0.35, 0.45, 46, 38)),
+        /* Pho: "It's not fighting you. It wants something." */
+        { t: T.ph52t5 - 0.2, name: 'pho3', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.12], at: phAt, fp: 52, fd: 43, cut: true },
+        { t: T.zv52t3, name: 'pho3b', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.15], at: phAt, fp: 51, fd: 42 },
+        /* "What does it want?"; the phrase it kept saying, once more, over the two of them */
+        Object.assign({ t: T.zv52t3, name: 'ask5', cut: true }, floorA(0.35, 0.45, 46, 38)),
+        Object.assign({ t: T.ph52t6 - 0.2, name: 'ask6' }, floorA(0.38, 0.5, 43, 36)),
+        /* Pho says what it means; "Next time, don't keep fighting it by yourself." */
+        { t: T.ph52t6 - 0.2, name: 'pho4', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.16], at: phAt, fp: 51, fd: 42, cut: true },
+        { t: T.zv52t4, name: 'pho4b', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.2], at: phAt, fp: 50, fd: 41 },
+        /* "Yes, Master." "Stay with him tonight.": his eyes on Darren; the call ends */
+        { t: T.zv52t4, name: 'stay', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.32, H[2] + 0.2], fp: 47, fd: 39, cut: true },
         { t: T.end, name: 'stay2', eye: [E[0] + 0.36, E[1] - 0.02, E[2] + 0.46], at: [H[0], 0.32, H[2] + 0.2], fp: 46, fd: 38 }
       ];
       return teachKeysMemo;
@@ -607,6 +686,9 @@
           const dawn = t >= T.window;
           f1Look(dawn ? 'FIRST' : 'CAFE');
           if (WORLD.clock) WORLD.clock(dawn ? '6:42' : t >= T.sleep ? '11:40' : '11:20');
+          /* (build 13: the window table's chair, put up as the café closed, taken down again to sit by the glass at first light:
+             changed on the cut to the window, never in view: v24.12) */
+          if (WORLD.chairUp) WORLD.chairUp('windowChair', dawn ? 0 : 1);
           /* the amulet, then the parcel on the table, then the parcel up on the top shelf */
           if (t < T.wrap + 1.3) { WORLD.parcelAt('none'); WORLD.amuletAt('table'); } else WORLD.parcelAt(t < T.shelf ? 'table' : 'top');
           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));
@@ -766,7 +848,7 @@
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
-          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.murmur + 3.5);
+          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.phoD2 + 1.5);   // (build 13: his eyes his own once Pho's last whisper lets it go)
           /* the cold at the stop */
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
@@ -786,7 +868,7 @@
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, call: picCall, teach: picTeach },
+      films: { open: picOpen, turn: picTurn, call: picCall, teach: picTeach },
       end: picEnd,
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels, head: f1Head, show: f1Show, bone: f1Bone, run: f1Run, env: f1Env, tilt: f1Tilt, floatAt: FLOAT52 },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),

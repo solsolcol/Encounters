@@ -16,11 +16,13 @@
      places stand, declared with their reasons (v17.4) */
   const HX = 300.0;                                    // Thailand's pocket: Grandmaster Pho's room's middle on x
   const WORLD_AT = {
-    stand: { x: 0.6, z: -0.85, ry: -1.24 },            // where he stands as play begins: up from his chair, looking at Darren on the bench
+    stand: { x: 0.6, z: -0.85, ry: -1.24 },            // where he stands as KEEP HIM SAFE begins: up from his chair, looking at Darren on the bench
+    /* (build 13, R43: play now begins at the door, closing up: inside it, looking down the café to Darren behind his counter) */
+    door: { x: 1.55, z: 2.2, ry: 0.33 },
     /* (x 1.42, not 1.5: its X-shaped foot reached his shoes where he sits, 1.75 against 1.68; R20, measured) */
     table: { x: 1.42, z: -1.45 }                       // Darren's table, the one still down (the cups, the amulet set down): the decision's anchor
   };
-  Object.assign(DATA.spawn, { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, rot: WORLD_AT.stand.ry });
+  Object.assign(DATA.spawn, { x: WORLD_AT.door.x, z: WORLD_AT.door.z, rot: WORLD_AT.door.ry });
   Object.assign(DATA.shrine, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
   Object.assign(DATA.ghostHome, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
   Object.assign(DATA.bounds, { minX: -2.6, maxX: HX + 2.0, minZ: -6.6, maxZ: 3.1 });
@@ -699,8 +701,9 @@
         g.userData.up = true;
       }
     }
-    place('windowChair', WK.chair, WINDOW_SEAT.x, 0, WINDOW_SEAT.z, WINDOW_SEAT.ry, { solid: [0.44, 0.46, 0.9] });
-    place('t6chair', WK.chair, 0.05, 0, -0.8, 0, { solid: [0.44, 0.46, 0.9] });
+    /* (build 13: these two are the chairs he puts up as the café closes: `moves`, so their level is read from where they are) */
+    place('windowChair', WK.chair, WINDOW_SEAT.x, 0, WINDOW_SEAT.z, WINDOW_SEAT.ry, { solid: [0.44, 0.46, 0.9], moves: true });
+    place('t6chair', WK.chair, 0.05, 0, -0.8, 0, { solid: [0.44, 0.46, 0.9], moves: true });
     place('wallclock', WK.clock, CLOCK.x - 0.02, CLOCK.y, CLOCK.z, -Math.PI / 2, { done: (m) => clockHands(m) });
     place('sign', WK.sign, 0, 1.42, -0.03, 0, { parent: things.frontDoorPivot });
     things.sign.position.set(-(DOOR_FRONT.x1 - DOOR_FRONT.x0) / 2, 1.42, -0.03);   // (in the door's frame: on its glass, inside, CLOSED to the street)
@@ -1271,7 +1274,55 @@
       if (things.hisChair) { things.hisChair.position.set(cx, 0, cz); things.hisChair.rotation.y = cr; }
       if (things.hisChairSolid) { things.hisChairSolid.position.set(cx, things.hisChairSolid.position.y, cz); things.hisChairSolid.rotation.y = cr; }
     }
-    frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12');
+    /* ================================================================ CLOSING UP (build 13, R43): THE TWO CHAIRS STILL DOWN put up
+       on their tables, as the other three tables' are (seat flat on the top, legs up: their own `done`), and THE TWO COFFEES'
+       places. `chairUp(name, k)`: 0 where it stands on the floor, 1 up on its table; between, it rises in an arc and turns over
+       (its model about the group's own base: no hand drawn, R17); its collision taken off the floor as it goes up (reblock,
+       d_play.js: the engine reads the list in place) and put back as it comes down. The table each goes on, and the side */
+    const CHAIRUP = { t6chair: { table: TABLES.find(T => T.name === 't6'), side: -1 }, windowChair: { table: TABLES.find(T => T.name === 'window'), side: -1 } };
+    for (const k in CHAIRUP) { const g = things[k]; CHAIRUP[k].home = { x: g.position.x, y: g.position.y, z: g.position.z, ry: g.rotation.y }; CHAIRUP[k].k = 0; }
+    function chairUp(name, k) {
+      const C = CHAIRUP[name], g = things[name]; if (!C || !g) return;
+      const u = c01(k), e = u * u * (3 - 2 * u), H = C.home, T = C.table, m = g.userData.model;
+      const ux = T.x, uz = T.z + C.side * 0.2;
+      g.position.set(lp(H.x, ux, e), lp(H.y, TABLE.top, e) + 0.42 * Math.sin(Math.PI * e), lp(H.z, uz, e));
+      g.rotation.y = H.ry;
+      if (m) {
+        /* (its lift on the table measured once, the model turned over: its lowest point onto the top, as the others are laid) */
+        if (C.dy == null) { const rx = m.rotation.x, py = m.position.y, gy = g.position.y; m.rotation.x = Math.PI; m.position.y = 0; g.position.y = TABLE.top;
+          g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m); C.dy = TABLE.top - bb.min.y; m.rotation.x = rx; m.position.y = py; g.position.y = gy; }
+        m.rotation.x = Math.PI * e; m.position.y = C.dy * e;
+      }
+      const s = things[name + 'Solid'];
+      if (s && (u > 0.5) !== (C.k > 0.5)) { if (typeof reblock === 'function') reblock(s, u > 0.5); }
+      C.k = u;
+    }
+    /* THE TWO COFFEES (things.cupDarren, things.cupHis: each a saucer with its cup): on his table, in its group (where the films
+       have always had them); on the counter by the till as play begins (Darren made them: closing up); or carried (hidden: the
+       play floats its own two, R17). `cupsAt('table' | 'counter' | 'carried')` */
+    const CUPS_HOME = { d: things.cupDarren.position.clone(), h: things.cupHis.position.clone() };
+    const CUPS_COUNTER = { d: [-1.635, COUNTER.top + 0.001, -4.36], h: [-1.625, COUNTER.top + 0.001, -4.6] };
+    let cupsWhere = 'table';
+    function cupsAt(where) {
+      const counterG = things.counter.parent || world;
+      for (const [c, k] of [[things.cupDarren, 'd'], [things.cupHis, 'h']]) {
+        if (where === 'counter') { if (c.parent !== counterG) counterG.add(c); c.position.set(CUPS_COUNTER[k][0], CUPS_COUNTER[k][1], CUPS_COUNTER[k][2]); c.visible = true; }
+        else { if (c.parent !== things.table) things.table.add(c); c.position.copy(CUPS_HOME[k]); c.visible = where !== 'carried'; }
+      }
+      cupsWhere = where;
+    }
+    /* THE LIGHT OVER THE COUNTER FLICKERING (build 13, R37: the café wrong once it has him): its painted pools dip and catch,
+       `secs` long, and are given back (worldLight; the bulbs themselves stay as they are) */
+    const flick = { t: -1, secs: 0 };
+    function flicker(secs) { flick.t = 0; flick.secs = Math.max(0.3, +secs || 1.2); }
+    function flickTick(wdt) {
+      if (flick.t < 0) return;
+      flick.t += wdt || 0;
+      if (flick.t >= flick.secs) { flick.t = -1; worldLight('counter', null); return; }
+      const t = flick.t, k = 0.25 + 0.75 * (Math.sin(t * 37) > 0.2 ? 1 : 0.15) * (0.6 + 0.4 * Math.sin(t * 11.3));
+      worldLight('counter', Math.max(0.12, Math.min(1, k)));
+    }
+    frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12'); cupsAt('counter');
 
     /* ================================================================ THE AMULET, THE GLASS AND THE PARCEL (the plan's 5, beat 6;
        its 8): Darren's Yin amulet (THINGS' w52amulet, 0.105 tall) stands on the lower board of the owner's shelf by the till
@@ -1335,6 +1386,9 @@
          Meshy's; each hung off its front or went through its backrest by 9 to 73 cm). FLOOR_LIE his hips' spot */
       /* (he stands at Darren's head, on the side away from the bench, his head at his feet's end of the floor: R20) */
       tug:   { at: { x: 0.8, z: -2.55, ry: -2.0 }, darren: { x: FLOOR_LIE.x, z: FLOOR_LIE.z, ry: -Math.PI / 2, y: 0, lie: true } },
+      /* (build 13, closing up: he at the door; Darren behind his counter, between the espresso machine and the cake case,
+         facing the café, standing) */
+      close: { at: { x: WORLD_AT.door.x, z: WORLD_AT.door.z, ry: WORLD_AT.door.ry }, darren: { x: -1.0, z: -5.3, ry: 0, y: 0 } },
       sit:   { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
       ask:   { at: { x: HIS_CHAIR.x - 0.02, z: HIS_CHAIR.z, ry: -Math.PI / 2 }, darren: DARREN_SIT },
       open:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
@@ -1361,7 +1415,8 @@
     };
     /* where the walk test starts from (the spawn and each phase's own place), what he may walk in (the café, behind the
        counter included: stage.keepIn), the grounds (one: the café's floor) */
-    const ARRIVALS = [{ what: 'the spawn', x: STATION.safe.at.x, z: STATION.safe.at.z }, { what: 'the tug of war (by his head)', x: STATION.tug.at.x, z: STATION.tug.at.z },
+    const ARRIVALS = [{ what: 'the spawn (closing up, inside the door)', x: STATION.close.at.x, z: STATION.close.at.z }, { what: 'keep him safe (up from his chair)', x: STATION.safe.at.x, z: STATION.safe.at.z },
+      { what: 'the tug of war (by his head)', x: STATION.tug.at.x, z: STATION.tug.at.z },
       { what: 'the tap (behind the counter)', x: TAP.x, z: -5.35 }, { what: 'the window table', x: WINDOW_SEAT.x + 0.5, z: WINDOW_SEAT.z - 0.3 }];
     const KEEP = { what: 'the café (behind the counter included)', minX: CAFE_IN.x0, maxX: CAFE_IN.x1, minZ: CAFE_IN.z0, maxZ: CAFE_IN.z1 };
     const GROUNDS = [];
@@ -1369,6 +1424,7 @@
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,
+                    chairUp, cupsAt, flicker, flickTick, cups: () => cupsWhere,
                     place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 

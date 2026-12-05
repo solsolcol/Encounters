@@ -86,17 +86,22 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 40 of 40 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 79 of 79 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv52o1': 2.97, 'zv52o2': 3.85, 'zv52k1': 3.45, 'zv52k2': 5.61, 'zv52c1': 6.89, 'zv52c2': 4.41, 'zv52c3': 4.57,
-    'zv52t1': 2.65, 'zv52ea1': 2.09, 'zv52ea2': 6.89, 'zv52eb1': 1.29, 'zv52eb2': 6.25, 'zv52ec1': 2.41,
-    'zv52ed1': 5.29, 'zv52A': 3.29, 'zv52B': 2.17, 'zv52C': 1.77, 'zv52D': 3.13,
+    'zv52o1': 2.97, 'zv52o2': 3.85, 'zv52k1': 3.45, 'zv52k2': 5.61, 'zv52c1': 6.89, 'zv52c2': 4.41, 'zv52t1': 2.65,
+    'zv52ea1': 2.09, 'zv52ea2': 6.89, 'zv52eb1': 1.29, 'zv52eb2': 6.25, 'zv52ec1': 2.41, 'zv52ed1': 5.29,
+    'zv52A': 3.29, 'zv52B': 2.17, 'zv52C': 1.77, 'zv52D': 3.13, 'zv52o3': 1.85, 'zv52o4': 1.85, 'zv52o5': 3.45,
+    'zv52o6': 5.13, 'zv52o7': 1.77, 'zv52o8': 1.93, 'zv52k3': 2.41, 'zv52k4': 2.01, 'zv52k5': 2.73, 'zv52k6': 1.51,
+    'zv52k7': 7.21, 'zv52k8': 2.33, 'zv52k9': 1.9, 'zv52g1': 1.57, 'zv52g2': 1.29, 'zv52g3': 2.65, 'zv52g4': 1.21,
+    'zv52g5': 2.33, 'zv52g6': 1.37, 'zv52g7': 2.87, 'zv52c4': 5.77, 'zv52c5': 1.31, 'zv52t2': 3.21, 'zv52t3': 1.37,
+    'zv52t4': 0.89, 'zv52s1': 1.85, 'zv52s2': 5.37, 'zv52s3': 1.41, 'zv52s4': 3.21,
     /* Grandmaster Pho */
-    'ph52c1': 2.66, 'ph52c2': 8.47, 'ph52t1': 12.89, 'ph52t2': 11.06, 'ph52t3': 4.87, 'ph52t4': 1.7,
-    'ph52ea1': 10.2, 'ph52eb1': 8.52, 'ph52ec1': 10.61, 'ph52ed1': 8.41, 'ph52ed2': 4.41,
+    'ph52c1': 2.66, 'ph52c2': 8.47, 'ph52t1': 13.2, 'ph52t2': 11.06, 'ph52t5': 6.25, 'ph52t6': 4.91, 'ph52t3': 4.87,
+    'ph52t4': 1.7, 'ph52ea1': 10.2, 'ph52eb1': 8.52, 'ph52ec1': 10.61, 'ph52ed1': 8.41, 'ph52ed2': 4.41,
     /* Darren */
     'dr52o1': 2.54, 'dr52o2': 2.6, 'dr52o3': 17.81, 'dr52s1': 18.31, 'dr52ea1': 3.05, 'dr52ea2': 1.9,
-    'dr52eb1': 5.24, 'dr52ed1': 2.38, 'dr52ed2': 3.2,
+    'dr52eb1': 5.24, 'dr52ed1': 2.38, 'dr52ed2': 3.2, 'dr52o4': 3.19, 'dr52o5': 3.19, 'dr52o6': 2.25,
+    'dr52o7': 1.29, 'dr52o8': 1.56, 'dr52c1': 1.62, 'dr52s2': 3.53, 'dr52s3': 0.65, 'dr52s4': 2.19,
     /* The amulet's maker */
     'am52eb1': 10.01, 'am52eb2': 2.09
   };
@@ -112,11 +117,12 @@
     'zv52c1': ['zv', 'call', "Forty-five minutes later it was still there, and I was completely spent. Like I'd just run five kilometres."],
     'zv52c2': ['zv', 'call', "In the end I had no choice but to video call Pho in Thailand."],
     'ph52c1': ['ph', 'call', "Turn the phone. Let me see him."],
-    'zv52c3': ['zv', 'call', "It was the same language I'd murmured myself, the night my Lersi came in."],
     'ph52c2': ['ph', 'call', "Okay. It's gone. I told it, when I come back, I will settle with it. Whatever it thinks he owes."],
     'zv52t1': ['zv', 'teach', "What was that? What did you say to it?"],
-    'ph52t1': ['ph', 'teach', "That one I used is Thep. Higher beings. Devas, Lersi. The one holding your friend is Pee. Ghosts, lower spirits. Different language."],
+    'ph52t1': ['ph', 'teach', "I talked to it in its own language. There is Thep, for the higher beings. Devas, Lersi. And Phi, for ghosts, lower spirits. This one is Phi."],
     'ph52t2': ['ph', 'teach', "You heard it, right? You can feel them already. You have the connection. But you cannot understand yet. That comes with cultivation."],
+    'ph52t5': ['ph', 'teach', "It's not fighting you. It wants something. You cannot understand it, so you just pull."],
+    'ph52t6': ['ph', 'teach', "Same thing it kept saying. He promised. He never came back."],
     'ph52t3': ['ph', 'teach', "Next time, don't keep fighting it by yourself. You will only get tired."],
     'ph52t4': ['ph', 'teach', "Stay with him tonight."],
     'dr52s1': ['dr', 'sit', "There's something I didn't tell you. Three years ago the shop almost closed down. A friend brought me to see this master, and he made me this. I asked for one thing, to keep the shop going. After that, business came back. I said I'd go back and thank him properly. Make an offering. I never went."],
@@ -141,15 +147,57 @@
     'zv52A': ['zv', 'card', "He'll keep his promise. Pho will go with him."],
     'zv52B': ['zv', 'card', "I should have let Pho finish first."],
     'zv52C': ['zv', 'card', "Throwing it out made it worse."],
-    'zv52D': ['zv', 'card', "I told him to keep it. I was wrong."]
+    'zv52D': ['zv', 'card', "I told him to keep it. I was wrong."],
+    'zv52o3': ['zv', 'open', "No problem. What's going on?"],
+    'dr52o4': ['dr', 'open', "Come in first. Help me close up, then we talk."],
+    'zv52o4': ['zv', 'close', "Still better than before, right?"],
+    'dr52o5': ['dr', 'close', "Ya. Three years ago I almost closed down already."],
+    'zv52o5': ['zv', 'close', "That amulet by your till. Where's it from?"],
+    'dr52o6': ['dr', 'close', "That one? Long story lah."],
+    'zv52o6': ['zv', 'close', "There was something around him. Faint. I could almost hear it."],
+    'dr52o7': ['dr', 'close', "Thanks. Sit, sit."],
+    'zv52o7': ['zv', 'turn', "How long has this been happening?"],
+    'dr52o8': ['dr', 'turn', "Few months. Since..."],
+    'zv52o8': ['zv', 'turn', "Darren? Darren!"],
+    'zv52k3': ['zv', 'safe', "Darren. Darren, can you hear me?"],
+    'zv52k4': ['zv', 'safe', "Okay. Okay, I got you."],
+    'zv52k5': ['zv', 'safe', "Come. Lie down. Slowly."],
+    'zv52k6': ['zv', 'safe', "Stay with me, Darren."],
+    'zv52k7': ['zv', 'safe', "His body was ice cold. And it was talking. Not in any language I knew."],
+    'zv52k8': ['zv', 'safe', "It's sitting right on his forehead."],
+    'zv52k9': ['zv', 'safe', "Okay. Let's try."],
+    'zv52g1': ['zv', 'tug', "Come out."],
+    'zv52g2': ['zv', 'tug', "Let him go."],
+    'zv52g3': ['zv', 'tug', "Come on... come on."],
+    'zv52g4': ['zv', 'tug', "It's not moving."],
+    'zv52g5': ['zv', 'tug', "It just keeps pulling back."],
+    'zv52g6': ['zv', 'tug', "What do you want?"],
+    'zv52g7': ['zv', 'tug', "I can't hold it much longer."],
+    'zv52c4': ['zv', 'call', "Master, sorry to call so late. Something's got hold of my friend. I can't get it out."],
+    'dr52c1': ['dr', 'call', "What... what happened?"],
+    'zv52c5': ['zv', 'call', "Thank you, Master."],
+    'zv52t2': ['zv', 'teach', "I kept pulling, and it kept pulling back."],
+    'zv52t3': ['zv', 'teach', "What does it want?"],
+    'zv52t4': ['zv', 'teach', "Yes, Master."],
+    'zv52s1': ['zv', 'sit', "Hey. You okay?"],
+    'dr52s2': ['dr', 'sit', "Ya... okay. Just very thirsty."],
+    'dr52s3': ['dr', 'sit', "Thanks, bro."],
+    'zv52s2': ['zv', 'sit', "Darren. Pho says you promised it something. You know what he means?"],
+    'zv52s3': ['zv', 'ask', "Can I look at it?"],
+    'zv52s4': ['zv', 'ask', "It's still tied to you. Right into your chest."],
+    'dr52s4': ['dr', 'ask', "So what do I do now?"]
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
-    open: ['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2'],
-    safe: ['zv52k1', 'zv52k2'],
-    call: ['zv52c1', 'zv52c2', 'ph52c1', 'zv52c3', 'ph52c2'],
-    teach: ['zv52t1', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4'],
-    sit: ['dr52s1'],
+    open: ['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52o3', 'dr52o4'],
+    close: ['zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7'],
+    turn: ['zv52o7', 'dr52o8', 'zv52o8'],
+    safe: ['zv52k1', 'zv52k2', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9'],
+    tug: ['zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7'],
+    call: ['zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52c4', 'dr52c1', 'zv52c5'],
+    teach: ['zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'zv52t2', 'zv52t3', 'zv52t4'],
+    sit: ['dr52s1', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2'],
+    ask: ['zv52s3', 'zv52s4', 'dr52s4'],
     endA: ['ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2'],
     endB: ['am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2'],
     endC: ['ph52ec1', 'zv52ec1'],
@@ -162,10 +210,26 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'zv52c3', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D']);
+  const VOICED = new Set(['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ph: "Grandmaster Pho", dr: "Darren", am: "The amulet's maker" };
   /* LINES END */
+
+  /* THE PHI'S LANGUAGE (R44 to R46, 5 Dec 2026; docs/V30.0-E5C2-STORY2.md): the spirit's own words, heard through Darren's
+     mouth all night (u52phi1..6: his voice taken down, an octave under it, a reversed echo before each phrase:
+     masters/v30.0/sound/batch13.py) and, on the call, whispered back by Grandmaster Pho through the phone (u52pho1..3). Made-up
+     words (never English or Thai: every take heard by a transcriber, those it wrote English from refused). Wherever it is heard
+     its words stand where captions go, AS HEARD, never translated: he cannot understand them (the case: "I had the
+     connection ... I simply did not have the translator yet"). The teaching gives the meaning of the one it kept saying,
+     under the same words (PHI_MEANS). Each phrase's length, measured (assets/audio-opus) */
+  const PHI_WORDS = {
+    u52phi1: 'Ngarueh tosa… khalim nureh. Ngarueh tosa.', u52phi2: 'Khaem thoruu… tosa, tosa.', u52phi3: 'Ruunga! Khalim, ruunga!',
+    u52phi4: 'Ngoh khruam… motuu ngaa.', u52phi6: 'Tosa… khalim… tosa.',
+    u52pho1: 'Ngarueh. Tosa, iya… Khalim moreh, sawiang thila.', u52pho2: 'Saruem… saruem. Sawiang thila. Ruunga nureh.',
+    u52pho3: 'Ruunga. Ruunga, nureh.' };
+  const PHI_MEANS = { u52phi1: 'He promised. He never came back.' };
+  const PHI_SECS = { u52phi1: 5.06, u52phi2: 3.38, u52phi3: 2.82, u52phi4: 4.42, u52phi5: 8.66, u52phi6: 3.54,
+                     u52pho1: 4.97, u52pho2: 5.05, u52pho3: 2.97 };
 
   /* A FILM'S TIMES are built from SECS (chapter 3's tl, as episode 4 and episode 5 chapter 1 have it): a list of ['line',
      gap], [secs] (a pause) and ['@mark'] (a named moment); the answer maps every line and mark to its start on the film's
@@ -273,7 +337,7 @@
        is held, the tug of war's music, the wall clock and his breath under it, the confession's music. A film's own are its
        sfx cues (z_tail.js, y_endings.js): under a film every one of these is 0 */
     ambience: { beds: [['u52bcafe', 0], ['u52fridge', 0], ['u52drone', 0], ['u52pee', 0], ['u52m3tug', 0], ['u52m6conf', 0],
-                       ['u52clock', 0], ['u52breath', 0, 0, 1]] },
+                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0]] },
     voiceLine: null,
 
     words: {
@@ -286,10 +350,22 @@
       actLineTouch: 'Tap to answer',
       /* EVERY WORD THE PLAYER READS IS PLAIN, DIRECT, EVERYDAY ENGLISH (Chad, R112 of episode 4 chapter 5). The orders are
          the plan's own (its 5), word for word; the marks' words are mine (each names the thing by what the player sees) */
+      // CLOSING UP (build 13, R43: docs/V30.0-E5C2-STORY2.md beat 2; mine, plain words: R112)
+      objChairs: 'Put the chairs up on the tables.',
+      objCoffee: 'Pick up the two coffees from the counter.',
+      objAmulet: 'Look at the amulet on the shelf by the till.',
+      objSeeDarren: 'Look at Darren with your Spirit Vision.',
+      objCoffeeTable: 'Take the coffees to the table by the bench.',
+      hotChair: 'Put the chair up',
+      hotCoffee: 'Pick up the coffees',
+      hotAmuletShelf: 'Look at the amulet',
+      hotCoffeeTable: 'Put them down',
       // KEEP HIM SAFE (the plan's 5, beat 2)
       objTable: 'Move the table away from him.',
       objLay: 'Get him lying on the floor.',
       objCheck: 'Check on him.',
+      /* (build 13, R38 and R44: an order of its own, so the language is seen and heard before he pulls) */
+      objLookHim: 'Look at him with your Spirit Vision.',
       objDraw: 'Try to draw it out from his forehead.',
       hotTable: 'Move the table',
       hotLay: 'Lay him down',
@@ -320,7 +396,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
      them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
-  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52fridge', 'u52gecko', 'u52glass', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moto', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phonering', 'u52run', 'u52tap', 'u52thep', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52yank', 'u52zmurmur', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'zv52c3', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
+  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
@@ -339,11 +415,13 @@
      places stand, declared with their reasons (v17.4) */
   const HX = 300.0;                                    // Thailand's pocket: Grandmaster Pho's room's middle on x
   const WORLD_AT = {
-    stand: { x: 0.6, z: -0.85, ry: -1.24 },            // where he stands as play begins: up from his chair, looking at Darren on the bench
+    stand: { x: 0.6, z: -0.85, ry: -1.24 },            // where he stands as KEEP HIM SAFE begins: up from his chair, looking at Darren on the bench
+    /* (build 13, R43: play now begins at the door, closing up: inside it, looking down the café to Darren behind his counter) */
+    door: { x: 1.55, z: 2.2, ry: 0.33 },
     /* (x 1.42, not 1.5: its X-shaped foot reached his shoes where he sits, 1.75 against 1.68; R20, measured) */
     table: { x: 1.42, z: -1.45 }                       // Darren's table, the one still down (the cups, the amulet set down): the decision's anchor
   };
-  Object.assign(DATA.spawn, { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, rot: WORLD_AT.stand.ry });
+  Object.assign(DATA.spawn, { x: WORLD_AT.door.x, z: WORLD_AT.door.z, rot: WORLD_AT.door.ry });
   Object.assign(DATA.shrine, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
   Object.assign(DATA.ghostHome, { x: WORLD_AT.table.x, z: WORLD_AT.table.z });
   Object.assign(DATA.bounds, { minX: -2.6, maxX: HX + 2.0, minZ: -6.6, maxZ: 3.1 });
@@ -3665,8 +3743,9 @@
         g.userData.up = true;
       }
     }
-    place('windowChair', WK.chair, WINDOW_SEAT.x, 0, WINDOW_SEAT.z, WINDOW_SEAT.ry, { solid: [0.44, 0.46, 0.9] });
-    place('t6chair', WK.chair, 0.05, 0, -0.8, 0, { solid: [0.44, 0.46, 0.9] });
+    /* (build 13: these two are the chairs he puts up as the café closes: `moves`, so their level is read from where they are) */
+    place('windowChair', WK.chair, WINDOW_SEAT.x, 0, WINDOW_SEAT.z, WINDOW_SEAT.ry, { solid: [0.44, 0.46, 0.9], moves: true });
+    place('t6chair', WK.chair, 0.05, 0, -0.8, 0, { solid: [0.44, 0.46, 0.9], moves: true });
     place('wallclock', WK.clock, CLOCK.x - 0.02, CLOCK.y, CLOCK.z, -Math.PI / 2, { done: (m) => clockHands(m) });
     place('sign', WK.sign, 0, 1.42, -0.03, 0, { parent: things.frontDoorPivot });
     things.sign.position.set(-(DOOR_FRONT.x1 - DOOR_FRONT.x0) / 2, 1.42, -0.03);   // (in the door's frame: on its glass, inside, CLOSED to the street)
@@ -4237,7 +4316,55 @@
       if (things.hisChair) { things.hisChair.position.set(cx, 0, cz); things.hisChair.rotation.y = cr; }
       if (things.hisChairSolid) { things.hisChairSolid.position.set(cx, things.hisChairSolid.position.y, cz); things.hisChairSolid.rotation.y = cr; }
     }
-    frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12');
+    /* ================================================================ CLOSING UP (build 13, R43): THE TWO CHAIRS STILL DOWN put up
+       on their tables, as the other three tables' are (seat flat on the top, legs up: their own `done`), and THE TWO COFFEES'
+       places. `chairUp(name, k)`: 0 where it stands on the floor, 1 up on its table; between, it rises in an arc and turns over
+       (its model about the group's own base: no hand drawn, R17); its collision taken off the floor as it goes up (reblock,
+       d_play.js: the engine reads the list in place) and put back as it comes down. The table each goes on, and the side */
+    const CHAIRUP = { t6chair: { table: TABLES.find(T => T.name === 't6'), side: -1 }, windowChair: { table: TABLES.find(T => T.name === 'window'), side: -1 } };
+    for (const k in CHAIRUP) { const g = things[k]; CHAIRUP[k].home = { x: g.position.x, y: g.position.y, z: g.position.z, ry: g.rotation.y }; CHAIRUP[k].k = 0; }
+    function chairUp(name, k) {
+      const C = CHAIRUP[name], g = things[name]; if (!C || !g) return;
+      const u = c01(k), e = u * u * (3 - 2 * u), H = C.home, T = C.table, m = g.userData.model;
+      const ux = T.x, uz = T.z + C.side * 0.2;
+      g.position.set(lp(H.x, ux, e), lp(H.y, TABLE.top, e) + 0.42 * Math.sin(Math.PI * e), lp(H.z, uz, e));
+      g.rotation.y = H.ry;
+      if (m) {
+        /* (its lift on the table measured once, the model turned over: its lowest point onto the top, as the others are laid) */
+        if (C.dy == null) { const rx = m.rotation.x, py = m.position.y, gy = g.position.y; m.rotation.x = Math.PI; m.position.y = 0; g.position.y = TABLE.top;
+          g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m); C.dy = TABLE.top - bb.min.y; m.rotation.x = rx; m.position.y = py; g.position.y = gy; }
+        m.rotation.x = Math.PI * e; m.position.y = C.dy * e;
+      }
+      const s = things[name + 'Solid'];
+      if (s && (u > 0.5) !== (C.k > 0.5)) { if (typeof reblock === 'function') reblock(s, u > 0.5); }
+      C.k = u;
+    }
+    /* THE TWO COFFEES (things.cupDarren, things.cupHis: each a saucer with its cup): on his table, in its group (where the films
+       have always had them); on the counter by the till as play begins (Darren made them: closing up); or carried (hidden: the
+       play floats its own two, R17). `cupsAt('table' | 'counter' | 'carried')` */
+    const CUPS_HOME = { d: things.cupDarren.position.clone(), h: things.cupHis.position.clone() };
+    const CUPS_COUNTER = { d: [-1.635, COUNTER.top + 0.001, -4.36], h: [-1.625, COUNTER.top + 0.001, -4.6] };
+    let cupsWhere = 'table';
+    function cupsAt(where) {
+      const counterG = things.counter.parent || world;
+      for (const [c, k] of [[things.cupDarren, 'd'], [things.cupHis, 'h']]) {
+        if (where === 'counter') { if (c.parent !== counterG) counterG.add(c); c.position.set(CUPS_COUNTER[k][0], CUPS_COUNTER[k][1], CUPS_COUNTER[k][2]); c.visible = true; }
+        else { if (c.parent !== things.table) things.table.add(c); c.position.copy(CUPS_HOME[k]); c.visible = where !== 'carried'; }
+      }
+      cupsWhere = where;
+    }
+    /* THE LIGHT OVER THE COUNTER FLICKERING (build 13, R37: the café wrong once it has him): its painted pools dip and catch,
+       `secs` long, and are given back (worldLight; the bulbs themselves stay as they are) */
+    const flick = { t: -1, secs: 0 };
+    function flicker(secs) { flick.t = 0; flick.secs = Math.max(0.3, +secs || 1.2); }
+    function flickTick(wdt) {
+      if (flick.t < 0) return;
+      flick.t += wdt || 0;
+      if (flick.t >= flick.secs) { flick.t = -1; worldLight('counter', null); return; }
+      const t = flick.t, k = 0.25 + 0.75 * (Math.sin(t * 37) > 0.2 ? 1 : 0.15) * (0.6 + 0.4 * Math.sin(t * 11.3));
+      worldLight('counter', Math.max(0.12, Math.min(1, k)));
+    }
+    frontDoor(0); storeDoor(0); backDoor(0); worldTableAt(0); wallClockAt('10:12'); cupsAt('counter');
 
     /* ================================================================ THE AMULET, THE GLASS AND THE PARCEL (the plan's 5, beat 6;
        its 8): Darren's Yin amulet (THINGS' w52amulet, 0.105 tall) stands on the lower board of the owner's shelf by the till
@@ -4301,6 +4428,9 @@
          Meshy's; each hung off its front or went through its backrest by 9 to 73 cm). FLOOR_LIE his hips' spot */
       /* (he stands at Darren's head, on the side away from the bench, his head at his feet's end of the floor: R20) */
       tug:   { at: { x: 0.8, z: -2.55, ry: -2.0 }, darren: { x: FLOOR_LIE.x, z: FLOOR_LIE.z, ry: -Math.PI / 2, y: 0, lie: true } },
+      /* (build 13, closing up: he at the door; Darren behind his counter, between the espresso machine and the cake case,
+         facing the café, standing) */
+      close: { at: { x: WORLD_AT.door.x, z: WORLD_AT.door.z, ry: WORLD_AT.door.ry }, darren: { x: -1.0, z: -5.3, ry: 0, y: 0 } },
       sit:   { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
       ask:   { at: { x: HIS_CHAIR.x - 0.02, z: HIS_CHAIR.z, ry: -Math.PI / 2 }, darren: DARREN_SIT },
       open:  { at: { x: WORLD_AT.stand.x, z: WORLD_AT.stand.z, ry: WORLD_AT.stand.ry }, darren: DARREN_SIT },
@@ -4327,7 +4457,8 @@
     };
     /* where the walk test starts from (the spawn and each phase's own place), what he may walk in (the café, behind the
        counter included: stage.keepIn), the grounds (one: the café's floor) */
-    const ARRIVALS = [{ what: 'the spawn', x: STATION.safe.at.x, z: STATION.safe.at.z }, { what: 'the tug of war (by his head)', x: STATION.tug.at.x, z: STATION.tug.at.z },
+    const ARRIVALS = [{ what: 'the spawn (closing up, inside the door)', x: STATION.close.at.x, z: STATION.close.at.z }, { what: 'keep him safe (up from his chair)', x: STATION.safe.at.x, z: STATION.safe.at.z },
+      { what: 'the tug of war (by his head)', x: STATION.tug.at.x, z: STATION.tug.at.z },
       { what: 'the tap (behind the counter)', x: TAP.x, z: -5.35 }, { what: 'the window table', x: WINDOW_SEAT.x + 0.5, z: WINDOW_SEAT.z - 0.3 }];
     const KEEP = { what: 'the café (behind the counter included)', minX: CAFE_IN.x0, maxX: CAFE_IN.x1, minZ: CAFE_IN.z0, maxZ: CAFE_IN.z1 };
     const GROUNDS = [];
@@ -4335,6 +4466,7 @@
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,
+                    chairUp, cupsAt, flicker, flickTick, cups: () => cupsWhere,
                     place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 
@@ -6196,7 +6328,7 @@
        the floor. LYING on his side on it (Lie_Side): his group on the bench's top, the take turned so his head lies at the
        bench's -z end (BENCH.head) and set down by the lowest of his skin (darrenLie). His full body within 2.2 m and in close
        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
-    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Sit_and_Doze_Off)$/;
+    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Taken2|Sit_and_Doze_Off)$/;
     const DARREN_REST = 'Chair_Sit_Idle_M';
     /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
        second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there
@@ -6204,7 +6336,10 @@
        degrees from 5.5 s on, his head 0.42 m into the backrest: he is held in its stretch 2.6 to 3.3 s, sitting stiff, his
        face turned up, which clears the backrest and the wall behind his head by measure (past 3.6 s the back of his head is on
        the wall: TAKEN_WIN). winT: a window's time on a clock, there and back) */
-    const REST_WIN = [0.2, 1.0, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
+    const REST_WIN = [0.2, 1.0, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];
+    /* (build 13, R30: Meshy's Taken2, the arms dropped limp beside the bench; its still stretch from 3 s, where the drop is done:
+       measured against the bench and his legs before it was cast, tools/probes/e5c2bench.mjs HANDS=1) */
+    const TAKEN2_WIN = [3.2, 5.6, 12.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
     /* (R28, 5 Dec 2026, Chad: "his talking animations seem to loop in a very abrupt jerky manner". His talk is Meshy's whole
        take, looped as it comes: its end meets its start (0.4 degrees summed over his 24 bones, tools/probes/e5c2loop.mjs).
        Each time he starts talking it starts DTALK_FROM in, where its head faces his front (the take turns his head about 56
@@ -6348,6 +6483,7 @@
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.12; }
     }
     function worldFrame(wdt, st) {
+      flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
       peopleTick(wdt, st !== 'cine');
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }
@@ -6357,7 +6493,11 @@
     function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
     /* ================================================================ THE PLAY (masters/v30.0/parts/c_play.js: PLAY's, M6;
        the plan's 5 and 6, its 7; begun by WORDS as the skeleton's play, built by build 6)
-       THE PHASES (the plan's 5: each a save): safe -> tug -> sit -> ask.
+       THE PHASES (the plan's 5: each a save; build 13 put CLOSE before them): close -> safe -> tug -> sit -> ask.
+         close  CLOSING UP (build 13, R43: docs/V30.0-E5C2-STORY2.md beat 2): from inside the door, Darren behind the counter
+                talking as he works: the two chairs still down put up on their tables, the two coffees picked up from the
+                counter by the till, the amulet on the shelf there, Spirit Vision on Darren (the faint dark round him and the
+                Phi's whisper, first heard), the coffees to his table; the film of the turn (`turn`) hands to safe
          safe   KEEP HIM SAFE (beat 2): Darren half-slumped on the bench, shaking. The orders one at a time, each a press:
                 move the table away from him, get him lying on the floor (R20), check on him; then "Try to draw it out from his
                 forehead.", a press at his forehead. Spirit Vision offered (the dark glow over him: c_cast.js, ctx.spiritAura;
@@ -6373,13 +6513,16 @@
        from the tug of war's end into `sit`. The next phase is BOOKED before its film begins (a film from play saves first:
        v21.1), so a game closed in the middle of a film comes back at the start of the phase the film hands to. */
     const W = DATA.words;
-    const PHASES = ['safe', 'tug', 'sit', 'ask'];
+    const PHASES = ['close', 'safe', 'tug', 'sit', 'ask'];
     /* THE RECEIPTS a phase can carry on the phase string:
-         safe   t the table moved, l him laid on the bench, c him checked on, v Spirit Vision opened on him (his line heard)
+         close  a, b the two chairs up, k the coffees picked up (carried), m the amulet asked about, v Darren seen through
+                Spirit Vision (the coffees set down ends the phase: the turn's film, `safe` booked before it)
+         safe   t the table moved, l him laid on the floor, c him checked on, v Spirit Vision opened on him (an order since
+                build 13: R38, R44)
          tug    (none: the event is one beat, and a Continue opens its brief again)
          sit    w the water brought, s sat with him (the confession heard, the amulet on the table)
          ask    e the thread seen through Spirit Vision (the question then opens; a Continue after it opens the question) */
-    const RECEIPTS = { safe: ['t', 'l', 'c', 'v'], tug: [], sit: ['w', 's'], ask: ['e'] };
+    const RECEIPTS = { close: ['a', 'b', 'k', 'm', 'v'], safe: ['t', 'l', 'c', 'v'], tug: [], sit: ['w', 's'], ask: ['e'] };
     const play = { run: 0, busy: false, found: new Set() };
     let phase = null, booted = false, decOpen = false, lookName = 'CAFE';
     const live = (run) => alive && run === play.run;
@@ -6389,7 +6532,7 @@
     function mark() { return (RECEIPTS[phase] || []).filter(c => play.found.has(c)).join(','); }
     function readMark(p0) {
       const [p1, tag = ''] = String(p0 || '').split(':');
-      const p = PHASES.includes(p1) ? p1 : 'safe', f = new Set(tag.split(',').filter(Boolean));
+      const p = PHASES.includes(p1) ? p1 : 'close', f = new Set(tag.split(',').filter(Boolean));   // (build 13: a chapter-start save, no phase, begins at closing up)
       return { p, found: RECEIPTS[p].filter(c => f.has(c)) };
     }
     function saveMark() { if (kit) kit.setPhase(phase + ':' + mark()); }
@@ -6404,7 +6547,7 @@
     }
 
     /* ---------------------------------------------------------------- the light of each phase (the chapter's own presets) */
-    const LOOK_OF = { safe: 'CAFE', tug: 'CAFE', sit: 'CAFE', ask: 'CAFE' };
+    const LOOK_OF = { close: 'CAFE', safe: 'CAFE', tug: 'CAFE', sit: 'CAFE', ask: 'CAFE' };
     function lookAt0(name, secs = 0) { lookName = name; worldLook(name); if (kit && kit.daylight) kit.daylight(PRESETS[name] || CAFE, secs); }
 
     /* ---------------------------------------------------------------- the chapter's clock and its one voice at a time
@@ -6430,7 +6573,8 @@
     function speakerStarts(name) {
       const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
-      if (P.talkTake) { const fresh = P.cur !== P.talkTake && !(P.w[P.talkTake] >= 0.01); talk(P, SECS[name] || 2.5);
+      /* (build 13: standing behind his counter in `close`, Darren is never given his talk, which is a seated take: he only looks) */
+      if (P.talkTake && !(P === cast.darren && phase === 'close')) { const fresh = P.cur !== P.talkTake && !(P.w[P.talkTake] >= 0.01); talk(P, SECS[name] || 2.5);
         if (fresh && P === cast.darren && P.acts[P.talkTake]) P.acts[P.talkTake].time = DTALK_FROM; }   // (R28: his talk begins where its head faces his front)
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
       after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null, { secs: 1.0 }); });
@@ -6469,6 +6613,25 @@
     }
     /* a line of the script, by its key */
     function say(name) { if (!LINES[name]) console.warn('e5c2: no line ' + name + ' in the script'); queueLine(name); }
+    /* (build 13: a line of Darren's heard from where he is, his voice panned to him; his own two places: behind his counter in
+       `close`, before him on the bench or the floor after) */
+    function sayDarren(name) { if (!LINES[name]) console.warn('e5c2: no line ' + name + ' in the script'); queueLine(name, null, 1, darrenPan()); }
+    function darrenPan() { const P = cast.darren; if (!P || !P.group) return 0; return panTo(P.group.position.x, P.group.position.z); }
+    /* THE PHI'S LANGUAGE AS A VOICE (build 13, R44 to R46; its words and lengths a_head.js PHI_WORDS, PHI_SECS): a phrase through
+       Darren's mouth on the line queue (one voice at a time: v5.30), from where he is; its words where captions go AS HEARD,
+       never translated (he cannot understand it: the case's "the signal" with no "translator"), its glow over him swelling
+       with it in Spirit Vision (phi52.k). Muted or not landed, its words and its length still pass (a beat is never lost) */
+    const phi52 = { k: 0, until: 0 };
+    function phiSay(name, vol = 0.9, gap = 0.35) {
+      queueFn(() => {
+        const s = PHI_SECS[name] || 3.0;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
+        speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
+        phiCaption(name, s);
+        phi52.until = wallClock.t + s;
+      });
+    }
+    function phiCaption(name, s) { if (kit && kit.captions && PHI_WORDS[name]) kit.captions([{ at: 0.1, end: (s || PHI_SECS[name] || 3) + 0.15, text: PHI_WORDS[name], sub: '' }]); }
     /* what follows the lines now queued, once every one of them is done (v21.21); dropped if the phase has been left */
     function andThen(fn) { const run = play.run; queueFn(() => { if (live(run)) fn(); }); }
 
@@ -6477,10 +6640,18 @@
     function objectiveFor(opts) {
       if (!kit || play.busy) return;                           // a line is handing off: the order waits for it
       let o = null, wp = null;
-      if (phase === 'safe') {
+      if (phase === 'close') {
+        if (!play.found.has('a') || !play.found.has('b')) { o = W.objChairs; wp = play.found.has('a') ? SPOT.chairB : SPOT.chairA; }
+        else if (!play.found.has('k')) { o = W.objCoffee; wp = SPOT.coffee; }
+        else if (!play.found.has('m')) { o = W.objAmulet; wp = SPOT.amuletShelf; }
+        else if (!play.found.has('v')) { o = W.objSeeDarren; wp = SPOT.darrenCounter; }
+        else { o = W.objCoffeeTable; wp = SPOT.table; }
+      }
+      else if (phase === 'safe') {
         if (!play.found.has('t')) { o = W.objTable; wp = SPOT.table; }
         else if (!play.found.has('l')) { o = W.objLay; wp = SPOT.bench; }
         else if (!play.found.has('c')) { o = W.objCheck; wp = SPOT.head; }
+        else if (!play.found.has('v')) { o = W.objLookHim; wp = SPOT.head; }
         else { o = W.objDraw; wp = SPOT.head; }
       }
       else if (phase === 'sit') {
@@ -6506,7 +6677,13 @@
       head:  { x: STATION.tug.darren.x, y: 0.18, z: -2.25 },                            // his forehead, lying on the floor (R20; laid: read from his head, headSpot)
       tap:   { x: things.tap.position.x, y: COUNTER.top + 0.2, z: things.tap.position.z },
       chair: { x: TABLE.x - 0.8, y: 0.6, z: TABLE.z },
-      amulet: { x: TABLE.x, y: TABLE.top + 0.05, z: TABLE.z }
+      amulet: { x: TABLE.x, y: TABLE.top + 0.05, z: TABLE.z },
+      /* (build 13, closing up: each at the height it is read at) */
+      chairA: { x: 0.05, y: 0.85, z: -0.8 },                                            // the chair still down by the middle table
+      chairB: { x: WINDOW_SEAT.x, y: 0.85, z: WINDOW_SEAT.z },                           // the chair still down at the window table
+      coffee: { x: -1.63, y: COUNTER.top + 0.1, z: -4.48 },                              // the two coffees on the counter by the till
+      amuletShelf: { x: SHELF.x + 0.02, y: 1.47, z: -4.62 },                             // the amulet on the shelf's lower board
+      darrenCounter: { x: -1.0, y: 1.55, z: -5.3 }                                       // Darren behind the counter, his face
     };
     const _hv = new THREE.Vector3();
     /* a mark pressed as the thing itself (a tap or a click within a share of the screen of where it is drawn) */
@@ -6523,7 +6700,8 @@
        the arms the root holds are hidden while a thing floats, and given back when nothing does. Under a film nothing is
        floated: the film draws its own. FLOAT52's places chapter 1's numbers (its floated bowl and phone), the glass's photographed */
     const FL = { root: null, hid: new Set(), rootVis: null, held: new Map() };
-    const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 } };
+    const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 },
+                      cups: { at: [0.0, -0.15, -0.44], tilt: 0.32 } };
     function flRoot() {
       if (FL.root) return FL.root;
       if (!kit || !kit.hold) return null;
@@ -6577,6 +6755,11 @@
        with the water in it (b_world.js glassWater), floated as R17 floats a carried thing (build 6: it was a plain cylinder) */
     const glass52 = (() => { const g = new THREE.Group(); g.name = 'the glass of water he carries';
       stand(WK.glass, 0, -0.05, 0, 0, { parent: g, near: true, done: (m, gg) => glassWater(gg) }); return g; })();
+    /* THE TWO COFFEES HE CARRIES (build 13, closing up): the café's own cups on their saucers, as they stand on the table, floated
+       before him as R17 floats a carried thing (the real two hidden while he carries them: WORLD.cupsAt) */
+    const cups52 = (() => { const g = new THREE.Group(); g.name = 'the two coffees he carries';
+      for (const [x, z, ry] of [[-0.07, 0.0, 0.6], [0.075, -0.05, 2.4]]) { const s = stand(WK.saucer, x, -0.03, z, 0, { parent: g, near: true }); stand(WK.kopi, 0, 0.0085, 0, ry, { parent: s, near: true }); }
+      return g; })();
     /* HIS PHONE, its screen to him (the call's phone is the film's: this is the play's, for a film that hands to play with it,
        and for the endings' stubs): the clock and the name lit, as chapter 1's three o'clock lights its screen */
     const phone52 = { g: null };
@@ -6593,12 +6776,114 @@
       phone52.g = g; carry(g, 'phone');
     }
 
+    /* ================================================================ PLAY 0 · CLOSING UP (build 13: R43, "It feels like there isnt
+       really any meat in this chapter"; R42, what passes between them; R44, the language first heard; docs/V30.0-E5C2-STORY2.md
+       beat 2). From inside the door, where the opening leaves him, Darren behind his counter: the two chairs still down go up
+       on their tables (a press on each: the chair rises and turns over onto its table, no hand drawn: R17), Darren talking as
+       he works (the shop slow this week, almost closed three years ago: the seed of his confession); the two coffees he has
+       made, on the counter by the till (a press: carried floating, R17); the amulet on the shelf beside them (a press: his
+       question, "Long story lah."); Spirit Vision on Darren (an order, the eye asking for it: the faint dark round his head and
+       the whisper he can almost hear, the Phi's language first heard); the coffees to his table (a press there). Darren:
+       "Thanks. Sit, sit." and the film of the turn (z_tail.js `turn`), `safe` booked before it (a film from play saves first) */
+    const CLOSE52 = { chairs: { a: 't6chair', b: 'windowChair' }, k: { a: 0, b: 0 } };
+    /* Darren behind his counter: standing, his own Idle (Meshy's, on his own rig), the counter hiding his hands; the faint dark
+       round him that only Spirit Vision sees */
+    function darrenCounter() { const P = cast.darren; if (!P) return; standAt(P, STATION.close.darren); hold(P, 'Idle', 0.2, 5.4, 0.4, 11.0);
+      darrenEyes(false); lyingSolid(false); auraOf(AURA_FAINT, 0); }
+    const AURA_FAINT = 0.24;
+    function closeBegin(found) {
+      lookAt0(LOOK_OF.close); warm('close');
+      WORLD.glassOn(false); WORLD.amuletAt('shelf'); WORLD.parcelAt('none');
+      for (const c of found) play.found.add(c);
+      for (const s of ['a', 'b']) { CLOSE52.k[s] = play.found.has(s) ? 1 : 0; WORLD.chairUp(CLOSE52.chairs[s], CLOSE52.k[s]); }
+      WORLD.cupsAt(play.found.has('k') ? 'carried' : 'counter');
+      if (play.found.has('k')) carry(cups52, 'cups');
+      darrenCounter();
+      if (kit && kit.vision) kit.vision(false);
+      objectiveFor({ complete: false });
+      /* (a Continue after the amulet: the eye asks for Darren again) */
+      const run = play.run;
+      if (play.found.has('m') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenDarren(); });
+    }
+    /* A CHAIR PUT UP: it rises off the floor, turns over and lands on its table's top (WORLD.chairUp, 0.75 s on the wall clock),
+       a wooden knock as it lands; the first sets Darren talking (the shop) */
+    function chairPut(s) {
+      if (phase !== 'close' || play.busy || play.found.has(s)) return false;
+      got(s); kit.objective(null, { complete: play.found.has('a') && play.found.has('b') });
+      const run = play.run, t0 = wallClock.t, name = CLOSE52.chairs[s], at = s === 'a' ? SPOT.chairA : SPOT.chairB;
+      sfx52('u52chair', 0.5, panTo(at.x, at.z));
+      const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.75); CLOSE52.k[s] = k; WORLD.chairUp(name, k);
+        if (k < 1) after(0.02, step); };
+      step();
+      if (play.found.has('a') && play.found.has('b')) { play.busy = true; after(0.9, () => { if (!live(run)) return; andThen(() => { play.busy = false; objectiveFor(); }); }); }
+      else if (!heard.has('dr52o2')) {
+        /* (the first chair: Darren from behind his counter, the shop; his friend answering; three years ago) */
+        play.busy = true;
+        after(0.5, () => { if (!live(run)) return;
+          sayDarren('dr52o2'); say('zv52o4'); sayDarren('dr52o5');
+          andThen(() => { play.busy = false; objectiveFor(); }); });
+      }
+      else objectiveFor();
+      return true;
+    }
+    /* THE TWO COFFEES picked up (the real two hidden, his two floated: R17); then the amulet beside them on the shelf */
+    function coffeePick() {
+      if (phase !== 'close' || play.busy || !play.found.has('a') || !play.found.has('b') || play.found.has('k')) return false;
+      got('k'); kit.objective(null, { complete: false });
+      sfx52('u52cup', 0.35, panTo(SPOT.coffee.x, SPOT.coffee.z));
+      WORLD.cupsAt('carried'); carry(cups52, 'cups');
+      objectiveFor();
+      return true;
+    }
+    /* THE AMULET BY THE TILL: his question; "That one? Long story lah."; then the eye asks for Darren */
+    function amuletLook() {
+      if (phase !== 'close' || play.busy || !play.found.has('k') || play.found.has('m')) return false;
+      got('m'); kit.objective(null, { complete: true });
+      play.busy = true; const run = play.run;
+      say('zv52o5'); sayDarren('dr52o6');
+      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenDarren(); });
+      return true;
+    }
+    /* SPIRIT VISION ON DARREN (the order "Look at Darren with your Spirit Vision."): the faint dark round him swelling a little,
+       the Phi's mutter under his breath, heard and not understood (u52phi5: no words a transcriber could write, so no caption:
+       a whisper you can almost hear); his own thought */
+    function seenDarren() {
+      if (phase !== 'close' || play.busy || !play.found.has('m') || play.found.has('v')) return;
+      got('v'); kit.objective(null, { complete: true });
+      play.busy = true; const run = play.run;
+      sfx52('u52stlook', 0.35, 0);
+      after(0.3, () => { if (!live(run)) return; phi52.until = wallClock.t + 6.0; if (worldSfx && !(soundOff && soundOff())) worldSfx('u52phi5', 0.32, 1, darrenPan()); });
+      queueGap(1.6); say('zv52o6');
+      andThen(() => { play.busy = false; objectiveFor(); });
+    }
+    /* THE COFFEES SET DOWN ON HIS TABLE: Darren comes round ("Thanks. Sit, sit."), and the turn's film */
+    function coffeeDown() {
+      if (phase !== 'close' || play.busy || !play.found.has('v')) return false;
+      kit.objective(null, { complete: true });
+      play.busy = true; const run = play.run;
+      carry(cups52, null); WORLD.cupsAt('table');
+      sfx52('u52cup', 0.4, panTo(TABLE.x, TABLE.z));
+      sayDarren('dr52o7');
+      andThen(() => { if (!live(run)) return;
+        if (kit.fade) kit.fade(1, 0.5);
+        after(0.6, () => { if (!live(run)) return;
+          play.busy = false; book('safe');
+          film('turn', () => { worldPhase('safe'); safeBegin([]); if (kit && kit.fade) kit.fade(0, 0.6); }); }); });
+      return true;
+    }
+
     /* ================================================================ PLAY I · KEEP HIM SAFE (the plan's 5, beat 2) */
     const safe52 = { tableK: 0 };
     /* DARREN AS THE TAKING-OVER LEFT HIM (the plan's 5, beat 2: "half-slumped on the bench seat, shaking, eyes half open,
        white"): his Taken take held in its stretch that clears the backrest (TAKEN_WIN, c_cast.js: R20), his eyes rolled up;
        laid on the bench, his lying (c_cast.js standAt), his eyes still rolled up, until the call brings him back */
-    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT); hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
+    /* (build 13, R30: "His hands are clipping through his legs": Taken's hands sank 8 cm into his thighs in the stretch he was held
+       in; Meshy's Taken2 (bought for it: his arms dropped limp beside the bench, trembling) in its still stretch TAKEN2_WIN, his
+       hands clear of his legs and his back of the backrest, measured (tools/probes/e5c2bench.mjs HANDS=1); Taken where his file
+       has no Taken2) */
+    function darrenTaken() { const P = cast.darren; if (!P) return; standAt(P, DARREN_SIT);
+      whenReady(P, () => { if (P.acts.Taken2) hold(P, 'Taken2', TAKEN2_WIN[0], TAKEN2_WIN[1], 0.4, TAKEN2_WIN[2]); else hold(P, 'Taken', TAKEN_WIN[0], TAKEN_WIN[1], 0.4, TAKEN_WIN[2]); });
+      darrenEyes(true); lyingSolid(false); auraOf(1, 0); }
     function darrenLaid() { const P = cast.darren; if (!P) return; standAt(P, STATION.tug.darren); darrenEyes(true); lyingSolid(true); auraOf(1, 0); whenReady(P, headSpot); after(0.3, () => headSpot(cast.darren)); }
     /* (his forehead where he lies, read from his own head as the take lays it: the marks and the tug's line end there) */
     /* (build 7: ON HIS FOREHEAD, read from his head's own bones as his take lays them: his rig's Head (the skull's foot),
@@ -6626,6 +6911,10 @@
       if (play.found.has('l')) darrenLaid(); else darrenTaken();
       if (kit && kit.vision) kit.vision(false);
       objectiveFor({ complete: false });
+      groan52.next = dayClock.t + 2.5;
+      /* (a Continue after he was checked on: the eye asks for him again) */
+      const run = play.run;
+      if (play.found.has('c') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenHim(); });
     }
     /* the table slides clear of him (no hands drawn: R17), on the wall clock */
     /* (WORLD's own: the table slid clear toward the window with its cups, its pool and its collision; c_play's first one slid
@@ -6635,43 +6924,72 @@
       if (phase !== 'safe' || play.busy || play.found.has('t')) return false;
       got('t'); kit.objective(null, { complete: true });
       const run = play.run, t0 = wallClock.t;
-      const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.8); safe52.tableK = k; tableAt(k); if (k < 1) after(0.05, step); else objectiveFor(); };
+      sfx52('u52scrape', 0.45, panTo(TABLE.x, TABLE.z));
+      const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.8); safe52.tableK = k; tableAt(k); if (k < 1) after(0.05, step);
+        else { play.busy = true; say('zv52k4'); andThen(() => { play.busy = false; objectiveFor(); }); } };   // "Okay. Okay, I got you." (build 13)
       step();
       return true;
     }
     function layDown() {
       if (phase !== 'safe' || play.busy || !play.found.has('t') || play.found.has('l')) return false;
       got('l'); kit.objective(null, { complete: true });
-      /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12) */
+      /* (from sitting to lying is no take of his: the change is made in a short dip to black, never in view: v24.12. Build 13,
+         R31 and R32: his words to Darren as he lays him down, Darren's groan in the dark, and from here the brooding music) */
       play.busy = true; const run = play.run;
+      say('zv52k5');                                           // "Come. Lie down. Slowly."
       if (kit.fade) kit.fade(1, 0.3);
-      after(0.4, () => { if (!live(run)) return; darrenLaid();
+      after(0.9, () => { if (live(run)) sfx52('u52grn2', 0.55, darrenPan()); });
+      after(1.0, () => { if (!live(run)) return; darrenLaid(); safe52.music = true;
         /* (build 7: in the same black his eyes go down to Darren where he now lies, his head and chest in the picture, where the
            next order is: from the bench he had looked at, Darren was under the foot of the picture, the order's mark at its edge) */
         { const L = STATION.tug.darren, dx = L.x - yaw.position.x, dz = (L.z - 0.25) - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz);
           pitch.rotation.x = Math.max(-1.0, Math.atan2(0.2 - EYE, Math.hypot(dx, dz))); }
-        if (kit.fade) kit.fade(0, 0.6); play.busy = false; objectiveFor(); });
+        if (kit.fade) kit.fade(0, 0.6);
+        say('zv52k6');                                         // "Stay with me, Darren."
+        andThen(() => { play.busy = false; objectiveFor(); }); });
       return true;
     }
     function checkOn() {
       if (phase !== 'safe' || play.busy || !play.found.has('l') || play.found.has('c')) return false;
       got('c'); kit.objective(null, { complete: true });
-      play.busy = true;
+      play.busy = true; const run = play.run;
+      /* (build 13, R42 and R44: he speaks to Darren and IT answers, in its own language, not him; ice cold to the touch) */
+      say('zv52k3');                                           // "Darren. Darren, can you hear me?"
+      queueFn(() => { sfx52('u52stcold', 0.45, 0); shake52.jolt = 1; });
+      queueGap(0.5);
+      phiSay('u52phi4', 0.85);                                 // "Ngoh khruam... motuu ngaa." (it, through him)
+      say('zv52k7');                                           // "His body was ice cold. And it was talking. Not in any language I knew."
       say('zv52k2');                                           // "Pho was not around. I was still an amateur, but I tried anyway."
-      andThen(() => { play.busy = false; objectiveFor(); });
+      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenHim(); });
       return true;
     }
+    /* SPIRIT VISION ON HIM (build 13: an order, R38 and R44): the dark over him swelling, thickest at his forehead; it speaks
+       again (u52phi1, the phrase it keeps saying, captioned as heard); his two lines */
+    function seenHim() {
+      if (phase !== 'safe' || play.busy || !play.found.has('c') || play.found.has('v')) return;
+      got('v'); kit.objective(null, { complete: true });
+      play.busy = true;
+      sfx52('u52stlook', 0.5, 0);
+      queueGap(0.6);
+      phiSay('u52phi1', 0.9);                                  // "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+      say('zv52k1');                                           // "It's saying something. I can't make out any of it."
+      say('zv52k8');                                           // "It's sitting right on his forehead."
+      andThen(() => { play.busy = false; objectiveFor(); });
+    }
     function drawOut() {
-      if (phase !== 'safe' || play.busy || !play.found.has('c')) return false;
+      if (phase !== 'safe' || play.busy || !play.found.has('c') || !play.found.has('v')) return false;
       kit.objective(null, { complete: true });
-      book('tug'); tugBegin();
+      play.busy = true; const run = play.run;
+      say('zv52k9');                                           // "Okay. Let's try." (build 13)
+      andThen(() => { if (!live(run)) return; play.busy = false; book('tug'); tugBegin(); });
       return true;
     }
     /* Spirit Vision opened on him: the murmur he cannot make out (his line, once) */
     function onVision(on) {
       if (on && phase === 'ask' && thread.asked && !play.found.has('e')) { threadSeen(); return; }
-      if (!on || phase !== 'safe' || play.found.has('v')) return;
-      got('v'); say('zv52k1');                                 // "It's saying something. I can't make out any of it."
+      /* (build 13: each sight an order of its own, seen when the order stands; opened before it, nothing is spent) */
+      if (on && phase === 'close' && play.found.has('m') && !play.found.has('v')) { seenDarren(); return; }
+      if (on && phase === 'safe' && play.found.has('c') && !play.found.has('v')) { seenHim(); return; }
     }
 
     /* ================================================================ PLAY II · THE TUG OF WAR (the plan's 6): the engine's
@@ -6710,14 +7028,100 @@
            the minigame so it doesn't look that out of place in this spiritual game"; "Now it looks too cartoonish like guitar
            hero"): the engine draws it as threads of light from his forehead with dark streaks coming down them, its colours
            soft (the engine's own, RH_COLORS) */
+        /* (build 13, R33, Chad: "a sound as each bar comes down ... right, wrong and miss sounds with variations ... player
+           voicelines as it gets harder ... every miss or imperfect: Darren growls and sways side to side, the screen shakes, a
+           short red vignette, damage to all three stats ... a wraith's sound for each bar cleared": tugFx below. The engine's
+           own clean-release sound is off (good: false): a bar cleared is the wraith's cry) */
+        sfx52('u52sttug', 0.5, 0);
         kit.event({ kind: 'rhythm', label: W.evTugTitle, brief, at: () => SPOT.head, music: 'u52m3beat', musicVol: 0.85,
                     bpm: TUGR.bpm, beat0: TUGR.beat0, first: TUGR.first, len: TUGR.len, seed: 52,
-                    good: { sound: 'u52tap', vol: 0.16, rate: 1.6 },
+                    good: false,
+                    onSpawn: (rep) => { if (live(run)) tugSpawn(rep); },
+                    onHit: (rep) => { if (live(run)) tugHit(rep); },
+                    onRelease: (rep) => { if (live(run)) tugClear(rep); },
                     onLevel: (tm, ts, held, state, info) => { if (!live(run)) return;
                       if (WORLD.clock) WORLD.clock(clockOf(Math.max(1 - ts, ((info && info.t) || 0) / TUGR.len))); tugLevel(ts, held, state, info); },
                     onMiss: (rep) => { if (live(run)) tugYank(rep); } })
-          .then(r => { if (!live(run) || !r || r.aborted) return; tugDone(); }); });
+          .then(r => { if (!live(run) || !r || r.aborted) return; tugDone(r); }); });
     }
+    /* THE TUG OF WAR'S ANSWERS (build 13, R33). Every sound one of its variations, taken in turn from a seeded stream (so a
+       replay hears the same), each at most so often (near the end several bars a second come and go: a din otherwise):
+         a bar coming into view   u52rspawn1..3, panned to its thread (left, middle, right)
+         caught on time           u52rgood1..3 (the cord of light thrums); a PERFECT or GREAT
+         caught off time          u52roff1..2 (it slips): a GOOD or SLIGHT, and a bar let go too soon: tugHurt(0.5)
+         lost (let pass, held through)   u52rmiss1..3 (it yanks back): tugHurt(1)
+         cleared (let go on time)  u52wraith1..3: a piece of it torn away, its cry
+       tugHurt: Darren growls through it (u52grl1..3, the Phi's chain) or groans (u52grn1..4) and jerks side to side (laid on his
+       place as a few centimetres and a few degrees about his length, taken off again: never a pose), the picture shakes (laid
+       on the look as deltas and taken off again: v11.1), a short red edge (kit.flash), and all three stats down (Chad's own
+       word for this game, R33: Wisdom too, the exception to v7.0), through evCut, a little each time and never past TUGCOST's
+       caps; the engine's own price (Sanity, its `cost` and `costMax`) stays as it was. Now and then, on a lost bar, it shouts
+       in its own language (u52phi3, "Let go!" to him; its words where captions go) */
+    const TUGFX = { q: 52, spawnAt: -9, goodAt: -9, offAt: -9, missAt: -9, clearAt: -9, growlAt: -9, phiAt: -9, voiceTo: -9, lineI: 0,
+                    paid: { sanity: 0, awareness: 0, wisdom: 0 }, sway: 0, swayDir: 1, swayT: 0, shake: 0, shakeT: 0 };
+    const TUGCOST = { miss: { sanity: 0, awareness: 1.0, wisdom: 0.5 }, off: { sanity: 0.6, awareness: 0.4, wisdom: 0.2 },
+                      cap: { sanity: 8, awareness: 12, wisdom: 6 } };
+    const tugRnd = () => ((TUGFX.q = (TUGFX.q * 9301 + 49297) % 233280) / 233280);
+    const tugPick = (list) => list[Math.floor(tugRnd() * list.length) % list.length];
+    const lanePan = (l) => [-0.45, 0, 0.45][l] || 0;
+    function tugSpawn(rep) {
+      const now = wallClock.t; if (now < TUGFX.spawnAt) return; TUGFX.spawnAt = now + 0.22;
+      sfx52(tugPick(['u52rspawn1', 'u52rspawn2', 'u52rspawn3']), 0.3, lanePan(rep.lane));
+    }
+    function tugHit(rep) {
+      const now = wallClock.t, g = rep && rep.grade;
+      if (g === 'perfect' || g === 'great') { if (now >= TUGFX.goodAt) { TUGFX.goodAt = now + 0.18; sfx52(tugPick(['u52rgood1', 'u52rgood2', 'u52rgood3']), 0.42, lanePan(rep.lane)); } return; }
+      if (now >= TUGFX.offAt) { TUGFX.offAt = now + 0.25; sfx52(tugPick(['u52roff1', 'u52roff2']), 0.45, lanePan(rep.lane)); }
+      tugHurt(0.5, 'off');
+    }
+    function tugClear(rep) {
+      const now = wallClock.t; if (now < TUGFX.clearAt) return; TUGFX.clearAt = now + 0.4;
+      sfx52(tugPick(['u52wraith1', 'u52wraith2', 'u52wraith3']), 0.4, lanePan(rep.lane) * 0.6);
+    }
+    function tugHurt(k, kind) {
+      const now = wallClock.t;
+      shake52.jolt = Math.max(shake52.jolt, k);
+      TUGFX.sway = Math.max(TUGFX.sway, k); TUGFX.swayDir = -TUGFX.swayDir; TUGFX.swayT = 0;
+      TUGFX.shake = Math.max(TUGFX.shake, k); TUGFX.shakeT = 0;
+      if (kit && kit.flash) kit.flash({ color: 'rgba(150,14,10,' + (0.16 + 0.1 * k).toFixed(2) + ')', secs: 0.28 });
+      if (now >= TUGFX.growlAt && now >= TUGFX.voiceTo) { TUGFX.growlAt = now + 1.6 + tugRnd() * 1.4;
+        sfx52(tugPick(k >= 1 ? ['u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn3'] : ['u52grn2', 'u52grn4', 'u52grl2']), k >= 1 ? 0.55 : 0.42, darrenPan()); }
+      const C = TUGCOST[kind] || TUGCOST.miss;
+      for (const st of ['sanity', 'awareness', 'wisdom']) {
+        const room = TUGCOST.cap[st] - TUGFX.paid[st], c = Math.min(C[st] || 0, room);
+        if (c > 0 && kit && kit.award) { TUGFX.paid[st] += c; kit.award(st, -c, { minigame: true }); }
+      }
+    }
+    /* HIS LINES CLIMBING AS IT GETS HARDER (R33: "There should be player voicelines as it gets harder and harder"), each once,
+       on the rhythm game's own clock (its share of the chart) or as his strength runs low, never over another voice (the
+       engine's beat sounds aside); after "What do you want?" it answers him in its own language (u52phi2, "It is owed.") */
+    const TUG_LINES = [[0.07, 'zv52g1'], [0.2, 'zv52g2'], [0.33, 'zv52g3'], [0.47, 'zv52g4'], [0.6, 'zv52g5'], [0.72, 'zv52g6'], [0.86, 'zv52g7']];
+    function tugLines(u, ts) {
+      const now = wallClock.t; if (now < TUGFX.voiceTo || TUGFX.lineI >= TUG_LINES.length) return;
+      const [at, name] = TUG_LINES[TUGFX.lineI];
+      if (u < at && !(name === 'zv52g7' && ts < 0.25)) return;
+      TUGFX.lineI++;
+      if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
+      heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
+      if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phiCaption('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+        TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
+    }
+    /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
+    const tugShake = { yaw: 0, pitch: 0 };
+    function tugShakeTick(wdt, st) {
+      /* (the last frame's delta off first, so the look stays his: v11.1) */
+      if (tugShake.yaw || tugShake.pitch) { yaw.rotation.y -= tugShake.yaw; pitch.rotation.x -= tugShake.pitch; tugShake.yaw = 0; tugShake.pitch = 0; }
+      TUGFX.shake = Math.max(0, TUGFX.shake - (wdt || 0) / 0.35); TUGFX.shakeT += wdt || 0;
+      TUGFX.sway = Math.max(0, TUGFX.sway - (wdt || 0) / 0.9); TUGFX.swayT += wdt || 0;
+      if (phase !== 'tug' || st !== 'play' || !(TUGFX.shake > 0.001)) return;
+      const a = 0.011 * TUGFX.shake * TUGFX.shake, t = TUGFX.shakeT;
+      tugShake.yaw = a * Math.sin(t * 97); tugShake.pitch = a * 0.8 * Math.sin(t * 83 + 1.1);
+      yaw.rotation.y += tugShake.yaw; pitch.rotation.x += tugShake.pitch;
+    }
+    function tugShakeOff() { if (tugShake.yaw || tugShake.pitch) { yaw.rotation.y -= tugShake.yaw; pitch.rotation.x -= tugShake.pitch; } tugShake.yaw = 0; tugShake.pitch = 0; TUGFX.shake = 0; TUGFX.sway = 0; }
+    function tugFxReset() { Object.assign(TUGFX, { q: 52, spawnAt: -9, goodAt: -9, offAt: -9, missAt: -9, clearAt: -9, growlAt: -9, phiAt: -9, voiceTo: -9, lineI: 0,
+      paid: { sanity: 0, awareness: 0, wisdom: 0 }, sway: 0, swayDir: 1, swayT: 0, shake: 0, shakeT: 0 }); tugShakeOff(); }
     /* the tug's sound and his body, every frame of it (its numbers: the seam's report) */
     const tug52 = { held: false, creakAt: 0, bpm: 0 };
     /* (the rhythm game's grid: its music measured by sound/beat.py; its first streak on the 7th beat, 3.48 s in, so the first
@@ -6725,6 +7129,7 @@
     const TUGR = { bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92 };
     function tugLevel(ts, held, state, info) {
       tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done';
+      if (tugMix.on) tugLines(((info && info.t) || 0) / TUGR.len, ts);
       /* (a bar lost jolts the line, Darren and the drone; `warnK` is the game's jolt, 1 falling to 0 over half a second) */
       tugMix.warnK = (info && info.warnK) || 0;
       shake52.k = tugMix.warnK > 0.02 ? 0.35 + 0.65 * tugMix.warnK : 0;
@@ -6740,15 +7145,23 @@
     function tugYank(rep) {
       /* (a bar missed or held past its end: the line yanked back and the breath knocked out of him; one let go too soon only
          slips, a smaller sound) */
-      if (rep && rep.result === 'dropped') { sfx52('u52creak', 0.12, 0); return; }
+      if (rep && rep.result === 'dropped') { sfx52('u52creak', 0.12, 0); if (wallClock.t >= TUGFX.offAt) { TUGFX.offAt = wallClock.t + 0.25; sfx52(tugPick(['u52roff1', 'u52roff2']), 0.45, lanePan(rep.lane)); } tugHurt(0.5, 'off'); return; }
       shake52.jolt = 1;
+      if (wallClock.t >= TUGFX.missAt) { TUGFX.missAt = wallClock.t + 0.3; sfx52(tugPick(['u52rmiss1', 'u52rmiss2', 'u52rmiss3']), 0.5, lanePan(rep.lane)); }
+      tugHurt(1, 'miss');
+      /* (now and then it shouts at him in its own language: "Let go!") */
+      if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
+        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan());
+          phiCaption('u52phi3'); phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
       if (dayClock.t >= (tug52.oofAt || 0)) { tug52.oofAt = dayClock.t + 1.5; const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.36, 0); }); }
     }
-    function tugDone() {
+    function tugDone(r) {
       if (kit && kit.pulse) kit.pulse(null);
-      tugMix.on = false; shakeOff();
+      tugMix.on = false; shakeOff(); tugShakeOff();
+      /* (his strength spent: the sting; build 13) */
+      sfx52('u52stspent', 0.55, 0);
       if (WORLD.clock) WORLD.clock(clockOf(1));
       book('sit');
       /* (the teaching ends on its own black, handed to the kit's fade (z_tail.js keepFade): it is lifted here once Darren is
@@ -6771,8 +7184,17 @@
       /* (a Continue after the water: the glass back before him until he sits; build 7, e5c2save.mjs: it was put away, the order
          "Sit with him." standing with nothing carried) */
       if (play.found.has('w') && !play.found.has('s')) carry(glass52, 'glass');
+      if (play.found.has('s')) { confessed(); return; }
+      /* (build 13, R35 and R36: as the black lifts, he asks; Darren, weak, is thirsty: the order follows them) */
+      if (!play.found.has('w')) {
+        play.busy = true; const run = play.run;
+        after(0.9, () => { if (!live(run)) return;
+          say('zv52s1');                                       // "Hey. You okay?"
+          sayDarren('dr52s2');                                 // "Ya... okay. Just very thirsty."
+          andThen(() => { play.busy = false; objectiveFor({ complete: false }); }); });
+        return;
+      }
       objectiveFor({ complete: false });
-      if (play.found.has('s')) { confessed(); }
     }
     function fetchWater() {
       if (phase !== 'sit' || play.busy || play.found.has('w')) return false;
@@ -6795,10 +7217,15 @@
         seatHim();
         if (kit.fade) kit.fade(0, 0.6);
         after(0.7, () => { if (!live(run)) return;
-          say('dr52s1');                                       // the confession
+          /* (build 13, R42: what passes between them before he admits it; the music turns to the confession's as he starts) */
+          sayDarren('dr52s3');                                 // "Thanks, bro."
+          say('zv52s2');                                       // "Darren. Pho says you promised it something. You know what he means?"
+          queueFn(() => { sit52.conf = true; });
+          sayDarren('dr52s1');                                 // the confession
           andThen(() => { got('s'); play.busy = false; confessed(); }); }); });
       return true;
     }
+    const sit52 = { conf: false };
     /* the amulet on the table between them (w52amulet), the thread in Spirit Vision (build 6: THE THREAD, below), the decision */
     function confessed() {
       if (phase !== 'sit') return;
@@ -6848,22 +7275,33 @@
       thread.asked = false; thread.shown = false;
       const run = play.run;
       if (play.found.has('e')) { after(1.2, () => { if (live(run)) openDecision(); }); return; }
-      after(1.0, () => { if (!live(run)) return;
-        thread.asked = true;
-        if (visOpen()) { threadSeen(); return; }
-        thread.shown = true;
-        if (kit) { kit.objective(W.objThread); kit.waypoint(SPOT.amulet); } });
+      /* (build 13, R38: "After darren admits about not going back, the player should also say something before objective asks to
+         open spirit vision") */
+      play.busy = true;
+      after(0.8, () => { if (!live(run)) return;
+        say('zv52s3');                                         // "Can I look at it?"
+        andThen(() => { if (!live(run)) return; play.busy = false;
+          thread.asked = true;
+          if (visOpen()) { threadSeen(); return; }
+          thread.shown = true;
+          if (kit) { kit.objective(W.objThread); kit.waypoint(SPOT.amulet); } }); });
     }
     function threadSeen() {
       if (play.busy || play.found.has('e')) return;
       play.busy = true; const run = play.run;
       if (kit) kit.waypoint(null);
+      /* (build 13, R39 and R44: the thread's sting; from the amulet its whisper in its own language, the phrase it kept saying
+         quieter now, its words where captions go; his line; Darren's question, and then the decision) */
+      sfx52('u52stthread', 0.45, 0);
+      after(0.9, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi6', 0.7, 1, panTo(TABLE.x, TABLE.z)); phiCaption('u52phi6'); });
       const done = () => { if (!live(run)) return;
         if (thread.hold) { after(0.5, done); return; }         // (a probe's hold, to photograph the thread: stage.dbg.thread)
-        play.busy = false; got('e');
+        got('e');
         if (kit) kit.objective(null, thread.shown ? { complete: true } : undefined);
-        after(0.8, () => { if (live(run)) openDecision(); }); };
-      after(3.6, done);
+        say('zv52s4');                                         // "It's still tied to you. Right into your chest."
+        sayDarren('dr52s4');                                   // "So what do I do now?"
+        andThen(() => { play.busy = false; after(0.4, () => { if (live(run)) openDecision(); }); }); };
+      after(4.6, done);
     }
 
     /* ================================================================ THE PLAY'S SOUND (the plan's 11; build 6: until then the
@@ -6879,9 +7317,9 @@
        -27.3, the murmur's -20.4, the tug's music -12.2, the confession's -13.0) to sit at -31 to -37 dBFS, the music at about
        -27; every bed is ducked under a voice by the engine */
     /* (a bed's short name is never a sound's name: the assembler reads quoted names: the clock's is episode 1's) */
-    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth'];
-    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath' };
-    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6 };
+    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a'];
+    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after' };
+    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -6894,7 +7332,10 @@
       const B = DATA.ambience.beds;
       if (BED_ON.has(st) && phase) {
         const sight = visOpen();
-        if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; }
+        /* (build 13: closing up, the café after closing and its fridge, nothing wrong yet but a breath of the Pee's murmur under his
+           sight; KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
+        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; }
+        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; }
         else if (phase === 'tug') {
           const spent = 1 - tugMix.ts;
           /* (R23: the rhythm game plays its own music, u52m3beat; the old tug's bed is silent under it, the café low, the wall
@@ -6903,7 +7344,8 @@
           want.wallclk = 0.03; want.brth = tugMix.on ? 0.04 + 0.08 * spent : 0;
           if (B[BEDS.at.brth]) B[BEDS.at.brth][3] = 1 + 0.35 * spent;
         }
-        else { want.cafe = 0.5; want.fridge = 0.07; want.m6 = 0.18; want.wallclk = 0.05; if (phase === 'ask' && sight) want.pee = 0.06; }
+        /* (after the call: the tired calm, R42, until he starts to admit it; then the confession's music, under the question too) */
+        else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; if (phase === 'ask' && sight) want.pee = 0.06; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
     }
@@ -6911,9 +7353,11 @@
        comes from, held back while a voice speaks, only in the phases they fit, rewound by reset(): the espresso machine
        ticking as it cools, a motorbike and a far bus through the glass, now and then a gecko on the wall outside (where each
        comes from: atMachine the machine on the counter, atStreet the road through the glass) */
-    const AMB_AT = { atMachine: () => [-1.2, -4.6], atStreet: () => [0.6, 7.0] };
+    const AMB_AT = { atMachine: () => [-1.2, -4.6], atStreet: () => [0.6, 7.0], atPendant: () => [-0.5, -4.55], atCups: () => [TABLE.x, TABLE.z] };
     const AMB52 = {
-      safe: { gap: [6.0, 11.0], list: [['u52espresso', 0.2, 'atMachine'], ['u52moto', 0.15, 'atStreet'], ['u52bus', 0.11, 'atStreet'], ['u52gecko', 0.13, 'atStreet']] },
+      close: { gap: [5.0, 9.0], list: [['u52espresso', 0.22, 'atMachine'], ['u52moto', 0.16, 'atStreet'], ['u52bus', 0.12, 'atStreet'], ['u52gecko', 0.13, 'atStreet']] },
+      /* (build 13, R37: the café wrong once it has him: a light flickering, the cups rattling on their own) */
+      safe: { gap: [5.0, 9.0], list: [['u52espresso', 0.2, 'atMachine'], ['u52moto', 0.15, 'atStreet'], ['u52flicker', 0.3, 'atPendant'], ['u52rattle', 0.3, 'atCups'], ['u52bus', 0.11, 'atStreet'], ['u52gecko', 0.13, 'atStreet']] },
       sit:  { gap: [7.0, 13.0], list: [['u52espresso', 0.18, 'atMachine'], ['u52moto', 0.13, 'atStreet'], ['u52bus', 0.1, 'atStreet']] },
       ask:  { gap: [8.0, 14.0], list: [['u52moto', 0.11, 'atStreet'], ['u52bus', 0.09, 'atStreet']] }
     };
@@ -6926,6 +7370,8 @@
       if (lineBusy()) { amb52.next = dayClock.t + 1.5; return; }
       const it = A.list[Math.floor(ambRnd() * A.list.length) % A.list.length], at = AMB_AT[it[2]] ? AMB_AT[it[2]]() : null;
       sfx52(it[0], it[1], at ? panTo(at[0], at[1]) : 0);
+      /* (the light that flickers with its sound: the pendant over the counter dips, eased back: WORLD.light) */
+      if (it[0] === 'u52flicker' && WORLD.flicker) WORLD.flicker(1.6);
       amb52.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
     }
     /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
@@ -6937,12 +7383,16 @@
       amb52.next = -1; amb52.q = 1; amb52.phase = '';
       tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
     }
-    const LINE_WARM = { safe: /^zv52k/, tug: /^$/, sit: /^dr52s/, ask: /^zv52[A-D]$/ };
+    const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
     const WARM52 = {
-      safe: ['u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart'],
-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52m3beat', 'u52tap'],
+      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
+      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+             'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+            'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+            'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
       sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart'],
-      ask: ['u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart']
+      ask: ['u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread', 'u52phi6']
     };
     function warm(p) {
       if (!warmSounds) return;
@@ -7045,18 +7495,31 @@
     function shakeTick(wdt, st) {
       const P = cast.darren; if (!P || !P.group) return;
       shake52.jolt = Math.max(0, shake52.jolt - (wdt || 0) / 0.3);
-      const on = phase === 'tug' && st === 'play' && (shake52.k > 0.001 || shake52.jolt > 0.001);
+      const on = (phase === 'tug' || phase === 'safe') && st === 'play' && (shake52.k > 0.001 || shake52.jolt > 0.001 || TUGFX.sway > 0.001);
       if (!on) { if (shake52.base) { P.group.position.copy(shake52.base); shake52.base = null; } return; }
       if (!shake52.base) shake52.base = P.group.position.clone();
       shake52.t += wdt || 0;
       const t = shake52.t, a = 0.0028 * shake52.k, j = 0.012 * shake52.jolt * shake52.jolt, B = shake52.base;
-      P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j, B.y, B.z + a * Math.sin(t * 97 + 0.7));
+      /* (build 13, R33: jerked side to side on a lost bar, across his length, dying away in under a second) */
+      const sw = 0.035 * TUGFX.sway * Math.sin(TUGFX.swayT * 13) * TUGFX.swayDir;
+      P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j + sw, B.y, B.z + a * Math.sin(t * 97 + 0.7));
     }
     function shakeOff() { const P = cast.darren; if (shake52.base && P && P.group) P.group.position.copy(shake52.base); shake52.base = null; shake52.k = 0; shake52.jolt = 0; }
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
     const hotspots = [
+      /* (build 13, closing up) */
+      { id: 'chairA', pos: SPOT.chairA, radius: 1.8, prompt: W.hotChair, markY: 0, hits: markHit(() => SPOT.chairA),
+        enabled: () => phase === 'close' && !play.busy && !play.found.has('a'), onInteract() { return chairPut('a'); } },
+      { id: 'chairB', pos: SPOT.chairB, radius: 1.8, prompt: W.hotChair, markY: 0, hits: markHit(() => SPOT.chairB),
+        enabled: () => phase === 'close' && !play.busy && !play.found.has('b'), onInteract() { return chairPut('b'); } },
+      { id: 'coffee', pos: SPOT.coffee, radius: 1.8, prompt: W.hotCoffee, markY: 0, hits: markHit(() => SPOT.coffee),
+        enabled: () => phase === 'close' && !play.busy && play.found.has('a') && play.found.has('b') && !play.found.has('k'), onInteract() { return coffeePick(); } },
+      { id: 'amuletShelf', pos: SPOT.amuletShelf, radius: 1.9, prompt: W.hotAmuletShelf, markY: 0, hits: markHit(() => SPOT.amuletShelf),
+        enabled: () => phase === 'close' && !play.busy && play.found.has('k') && !play.found.has('m'), onInteract() { return amuletLook(); } },
+      { id: 'coffeeTable', pos: SPOT.table, radius: 1.8, prompt: W.hotCoffeeTable, markY: 0, hits: markHit(() => SPOT.table),
+        enabled: () => phase === 'close' && !play.busy && play.found.has('v'), onInteract() { return coffeeDown(); } },
       { id: 'table', pos: SPOT.table, radius: 1.8, prompt: W.hotTable, markY: 0, hits: markHit(() => SPOT.table),
         enabled: () => phase === 'safe' && !play.busy && !play.found.has('t'), onInteract() { return moveTable(); } },
       { id: 'lay', pos: SPOT.bench, radius: 1.8, prompt: W.hotLay, markY: 0, hits: markHit(() => SPOT.bench),
@@ -7064,7 +7527,7 @@
       { id: 'check', pos: SPOT.head, radius: 1.8, prompt: W.hotCheck, markY: 0, hits: markHit(() => SPOT.head),
         enabled: () => phase === 'safe' && !play.busy && play.found.has('l') && !play.found.has('c'), onInteract() { return checkOn(); } },
       { id: 'draw', pos: SPOT.head, radius: 1.8, prompt: W.hotDraw, markY: 0, hits: markHit(() => SPOT.head),
-        enabled: () => phase === 'safe' && !play.busy && play.found.has('c'), onInteract() { return drawOut(); } },
+        enabled: () => phase === 'safe' && !play.busy && play.found.has('c') && play.found.has('v'), onInteract() { return drawOut(); } },
       { id: 'tap', pos: SPOT.tap, radius: 1.8, prompt: W.hotTap, markY: 0, hits: markHit(() => SPOT.tap),
         enabled: () => phase === 'sit' && !play.busy && !play.found.has('w'), onInteract() { return fetchWater(); } },
       { id: 'besidehim', pos: SPOT.chair, radius: 1.8, prompt: W.hotSit, markY: 0, hits: markHit(() => SPOT.chair),
@@ -7073,18 +7536,41 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { ambTick(); strainTick(wdt); }
-    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
+    /* DARREN WHILE IT HAS HIM (build 13, R34: "his body should have some shaking and he should groan from time to time"): a fine
+       tremble all through `safe` (shake52.k), and every 5 to 9 s, when nobody is speaking, a groan or a moan from him with a
+       jolt through his body (seated, his groans; lying, softer) */
+    const groan52 = { next: 0, q: 7 };
+    function groanTick() {
+      if (phase !== 'safe') return;
+      shake52.k = 0.45;
+      if (dayClock.t < groan52.next) return;
+      if (lineBusy()) { groan52.next = dayClock.t + 1.2; return; }
+      groan52.q = (groan52.q * 9301 + 49297) % 233280; const u = groan52.q / 233280;
+      const laid = play.found.has('l'), list = laid ? ['u52moan1', 'u52moan2', 'u52moan3', 'u52grn4'] : ['u52grn1', 'u52grn2', 'u52grn3', 'u52moan2'];
+      sfx52(list[Math.floor(u * list.length) % list.length], laid ? 0.4 : 0.5, darrenPan());
+      shake52.jolt = laid ? 0.6 : 1;
+      groan52.next = dayClock.t + 5 + 4 * u;
+    }
+    /* THE PHI'S GLOW WITH ITS WORDS (build 13, R44: how the language is seen): while it speaks the dark over Darren swells in
+       Spirit Vision and settles after (eased; in play only: a film sets its own) */
+    function phiGlowTick(wdt, st) {
+      phi52.k += ((wallClock.t < phi52.until ? 1 : 0) - phi52.k) * (1 - Math.exp(-(wdt || 0) / 0.35));
+      if (st !== 'play' || !(phase === 'close' || phase === 'safe' || phase === 'tug')) return;
+      const base = phase === 'close' ? AURA_FAINT : 1;
+      auraOf(base * (1 + 0.6 * phi52.k), 0);
+    }
+    function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); }
+    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
        test's later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is
        covered, and anything else is the first) */
-    function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'safe'); saveMark(); }
+    function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'close'); saveMark(); }
     function playClear() {
       if (!kit) return;
       if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
-      shakeOff(); strainReset(); threadReset(); unseat52();
+      shakeOff(); tugShakeOff(); strainReset(); threadReset(); unseat52();
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -7100,8 +7586,13 @@
       /* (the table: where it stands in `safe` until he moves it; slid clear while Darren lies on the floor (`tug`); back between
          them once he sits up again (`sit`, `ask`: put back in the black after the call) */
       safe52.tableK = R.p === 'tug' ? 1 : 0; tableAt(safe52.tableK);
+      /* (build 13: the chairs put up and the coffees on his table from `safe` on; closing up sets its own from its receipts) */
+      for (const s of ['a', 'b']) { CLOSE52.k[s] = R.p === 'close' ? 0 : 1; WORLD.chairUp(CLOSE52.chairs[s], CLOSE52.k[s]); }
+      WORLD.cupsAt(R.p === 'close' ? 'counter' : 'table');
+      safe52.music = R.p === 'safe' && R.found.includes('l'); sit52.conf = false; phi52.until = 0; tugFxReset();
       worldPhase(R.p);
-      if (R.p === 'safe') safeBegin(R.found);
+      if (R.p === 'close') closeBegin(R.found);
+      else if (R.p === 'safe') safeBegin(R.found);
       else if (R.p === 'tug') tugBegin();
       else if (R.p === 'sit') sitBegin(R.found);
       else { phase = 'ask'; worldPhase('ask'); askBegin(); }
@@ -7112,6 +7603,10 @@
       if (kit && kit.captions) kit.captions(null);
       playClear();
       safe52.tableK = 0; tableAt(0);
+      /* (build 13: the café as the opening leaves it: the two chairs still down, the coffees on the counter) */
+      for (const s of ['a', 'b']) { CLOSE52.k[s] = 0; WORLD.chairUp(CLOSE52.chairs[s], 0); }
+      WORLD.cupsAt('counter');
+      safe52.music = false; sit52.conf = false; phi52.k = 0; phi52.until = 0; groan52.next = 0; groan52.q = 7; tugFxReset();
       if (WORLD.clock) WORLD.clock('10:12');
       lookAt0('CAFE');
     }
@@ -7308,14 +7803,15 @@
       };
     }
     /* ================================================================ THE OPENING, "AFTER CLOSING" (the plan's 5, beat 1;
-       its clock OP52 is z_tail.js's). Black, his voice ("This was my third year under Grandmaster Pho."); then from across the
+       its clock OP52 is z_tail.js's). BUILD 13 (R43) ends it at the door, Darren holding it open and his friend following him
+       in; the café is closed up in play; the table, the talk, the cup and the taking-over are the film of THE TURN below (its
+       clock TN52). As it was before build 13: black, his voice ("This was my third year under Grandmaster Pho."); then from across the
        road the café's last lights, the CLOSED sign on the door's glass still swinging where Darren has just turned it, Darren
        behind it; the door close: he turns and goes back in (his walk, Meshy's own); INSIDE, his eyes from his chair across
        the table: Darren on the bench, his three lines (his seated talk, Meshy's own, in its quieter stretch), a slow push in;
        the cup on its saucer rattling (his arm out of the picture: R17, no hand drawn); back on Darren: the take of the
        taking-over (stills, shakes, his head tipping back), his eyes rolling up to the whites as it does, the lens closing on
        his face; then his own eyes (play's place and look), his line, the black. Every frame a function of the clock (v6.4) */
-    const OPW = { from: [1.15, 2.35], door: [1.6, 2.45], walk: [[1.6, 2.45], [1.95, 1.1], [2.05, -0.45]] };
     const opOrig = { cup: null, sign: null };
     function opRattle(t, on) {
       const c = things.cupDarren; if (!c) return;
@@ -7332,50 +7828,45 @@
       if (!opOrig.sign) opOrig.sign = { rz: g.rotation.z };
       g.rotation.z = opOrig.sign.rz + (swing > 0 ? 0.16 * Math.exp(-swing / 1.6) * Math.sin(swing * 5.2) : 0);
     }
-    /* Darren, by the film's clock: at the door, walking in, seated (rest and talk), taken over */
+    /* Darren, by the film's clock (build 13: the opening ends at the door, R43): in his door, which he holds open for his
+       friend, his Idle; then going in ahead of him, past the tables and round the end of his counter (his rig's own walk, eased
+       out of his Idle over 0.4 s as he turns: R28's checks), the eyes following him in through the door */
+    const OPWALK = [[1.55, 2.75], [0.9, 0.4], [0.35, -4.0], [0.3, -5.25], [-1.0, -5.3]];
+    function walkAt(path, d) {
+      let acc = 0;
+      for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        if (d <= acc + L || i === path.length - 2) { const u = c01((d - acc) / Math.max(1e-6, L)); return { x: lp(A[0], B[0], u), z: lp(A[1], B[1], u), ry: Math.atan2(B[0] - A[0], B[1] - A[1]) }; }
+        acc += L; }
+      return { x: path[0][0], z: path[0][1], ry: 0 };
+    }
     function opDarren(t) {
       const P = cast.darren; if (!P || !P.ready) return;
-      const T = OP52;
-      if (t < T.door + 0.35) {                                   // behind the door's glass, the sign just turned, looking out
-        put(P, OPW.door[0], OPW.door[1], 0, 0); f1Show(P, true); pose(P, 'Idle', t, true); return; }
-      /* (until the cut to the table, never before it: build 9's film measure found him seated a quarter second early, gone from
-         the door's shot on a desktop before it cut) */
-      if (t < T.in) {                                            // he turns and goes back in toward the bench
-        const u = c01((t - T.door - 0.35) / Math.max(0.5, T.in - T.door - 0.35));
-        const W = OPW.walk, seg = u < 0.5 ? 0 : 1, v = seg ? (u - 0.5) * 2 : u * 2;
-        const x = lp(W[seg][0], W[seg + 1][0], v), z = lp(W[seg][1], W[seg + 1][1], v);
-        const ry = Math.atan2(W[seg + 1][0] - W[seg][0], W[seg + 1][1] - W[seg][1]);
-        const turn = c01((t - T.door - 0.35) / 0.5), ry0 = 0;
-        put(P, x, z, ry0 + angTo(ry0, ry) * smo(turn), 0); f1Show(P, true);
-        /* (R28's checks: eased out of his Idle into the walk over 0.4 s as he turns; it switched in one frame, his hand 24 cm
-           and his head 9 cm, in the door's shot: the films probe, opening at 8.95 s) */
-        const kIdle = 1 - smo(c01((t - T.door - 0.35) / 0.4)), dI = P.acts.Idle ? P.acts.Idle.getClip().duration : 1;
-        pose(P, 'Walking', (t - T.door) * 1.0, true, 'Idle', kIdle, ((t % dI) + dI) % dI); return; }
-      /* seated on the bench across the table from him */
-      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true);
-      if (t < T.turn) { darrenSits(t, [[T.dr52o1, SECS.dr52o1], [T.dr52o2, SECS.dr52o2], [T.dr52o3, SECS.dr52o3]]); return; }   // (R28: eased in and out of his talk, on one clock)
-      /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN_WIN, R20: past 4 s it leans him
-         back through the backrest), then there and back in it; his eyes roll up as his head tips back */
-      const tk = t - T.turn;
-      pose(P, 'Taken', tk < TAKEN_WIN[0] ? tk : winT(TAKEN_WIN, tk - TAKEN_WIN[0]), false);
-      darrenEyes(t - T.turn > TAKEN_EYES);
+      const T = OP52, D = OPWALK[0];
+      if (t < T.walk) { put(P, D[0], D[1], 0, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false); pose(P, 'Idle', t, true); return; }
+      const w = t - T.walk, at = walkAt(OPWALK, Math.max(0, (w - 0.3) * 1.15)), turn = smo(c01(w / 0.6));
+      put(P, at.x, at.z, angTo(0, at.ry) * turn, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false);
+      const kIdle = 1 - smo(c01(w / 0.4)), dI = P.acts.Idle ? P.acts.Idle.getClip().duration : 1;
+      pose(P, 'Walking', w * 1.0, true, 'Idle', kIdle, ((t % dI) + dI) % dI);
     }
     const TAKEN_EYES = 2.2;
     const picOpen = {
-      begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12'); },
+      begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12');
+        /* (the café as closing up finds it: the two chairs still down, his two coffees on the counter, Darren made them) */
+        if (WORLD.chairUp) { WORLD.chairUp('t6chair', 0); WORLD.chairUp('windowChair', 0); } if (WORLD.cupsAt) WORLD.cupsAt('counter'); },
       frame(t) {
         /* (build 4: his first-person hand was drawn all through the opening, from the street shot on; R17: none in a film) */
         noHands();
         const T = OP52;
         f1Look(t < T.in ? 'STREET' : 'CAFE');
         opSign(t, t >= 0 ? t + 1.2 : 0);
-        opRattle(t, t >= T.cup && t < T.turn + 1.2 ? smo(c01((t - T.cup) / 0.3)) * (1 - smo(c01((t - T.turn - 0.6) / 0.6))) : 0);
+        /* (the door: opened by Darren as the shot comes to it, held open while they talk, swung to behind them as they go in) */
+        if (WORLD.frontDoor) WORLD.frontDoor(t < T.door ? 0 : t < T.in ? smo(c01((t - T.door - 0.1) / 0.6)) : 0);
         opDarren(t);
         f1Show(cast.pho, false);
         f1Track(t, OP_KEYS());
         f1Levels();
       },
-      end() { F1.film = ''; opRattle(0, 0); opSign(0, 0); darrenEyes(false);
+      end() { F1.film = ''; opSign(0, 0); darrenEyes(false); if (WORLD.frontDoor) WORLD.frontDoor(0);
         /* (and given back for play, which always shows them: the engine does so after a film from play, not after the opening) */
         const A = F1.api; if (A && A.handsRoot) A.handsRoot.visible = true; }
     };
@@ -7383,29 +7874,80 @@
     let opKeysMemo = null;
     function OP_KEYS() {
       if (opKeysMemo) return opKeysMemo;
-      const T = OP52, sitHead = [DARREN_SIT.x, 1.22, DARREN_SIT.z - 0.025], chair = [HIS_CHAIR.x - 0.05, 1.18, HIS_CHAIR.z + 0.02];
+      const T = OP52, DH = [OPWALK[0][0], 1.58, OPWALK[0][1]], D0 = WORLD_AT.door;
       opKeysMemo = [
         /* across the road, the café's front, a slow drift in (black until T.up) */
         { t: 0, name: 'road', eye: [0.25, GY_ROAD + 1.6, 9.4], at: [1.25, 1.35, 3.0], fp: 58, fd: 46, cut: true },
         { t: T.door, name: 'road2', eye: [0.55, GY_ROAD + 1.6, 8.0], at: [1.4, 1.35, 3.0], fp: 54, fd: 43 },
-        /* the door: the sign on its glass, Darren behind it turning away */
-        { t: T.door, name: 'door', eye: [1.45, GY_WAY + 1.55, 5.6], at: [1.6, 1.4, 3.0], fp: 52, fd: 40, cut: true },
-        { t: T.in, name: 'door2', eye: [1.5, GY_WAY + 1.52, 4.7], at: [1.7, 1.3, 2.0], fp: 50, fd: 38 },
-        /* inside: his eyes from his chair, Darren across the table on the bench */
-        { t: T.in, name: 'table', eye: chair, at: [DARREN_SIT.x, 1.0, DARREN_SIT.z], fp: 54, fd: 44, cut: true },
-        { t: T.dr52o3, name: 'table2', eye: chair, at: [DARREN_SIT.x, 1.10, DARREN_SIT.z], fp: 50, fd: 40 },   // (R28's checks: 1.05 before; his crown clear of a desktop's top bar)
-        { t: T.reach, name: 'face', eye: [chair[0] + 0.1, 1.2, chair[2]], at: sitHead, fp: 48, fd: 33 },   // (R28's checks: fp 38 before; a phone's lens that holds his whole head through his talk, measured: HOLDHEAD below)
+        /* at the door on the five-foot way: Darren in it, holding it open; his three lines, his friend's one */
+        { t: T.door, name: 'door', eye: [1.42, GY_WAY + 1.6, 5.0], at: [DH[0], DH[1] - 0.12, DH[2]], fp: 50, fd: 40, cut: true },
+        { t: T.walk, name: 'door2', eye: [1.45, GY_WAY + 1.6, 4.45], at: [DH[0], DH[1] - 0.06, DH[2]], fp: 46, fd: 37 },
+        /* he turns and goes in */
+        { t: T.walk + 1.4, name: 'door3', eye: [1.48, GY_WAY + 1.6, 4.1], at: [1.2, 1.4, 1.4], fp: 48, fd: 38 },
+        /* inside the door, his own eyes as play will have them: Darren going on ahead toward his counter */
+        { t: T.in, name: 'in', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
+        { t: T.end, name: 'in2', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1 }
+      ];
+      return opKeysMemo;
+    }
+    /* ================================================================ THE TURN (build 13, R43 and R44; its clock TN52 is z_tail.js's):
+       from play, the coffees set down, in the black after "Thanks. Sit, sit.". INSIDE, his eyes from his chair across the
+       table: Darren on the bench, his question (his seated talk, Meshy's own), the second voice faint under his; his friend's
+       question, "Few months. Since..." and he stops; a slow push in; the cup on its saucer rattling (his arm out of the
+       picture: R17, no hand drawn); back on Darren: Meshy's Taken2 (his arms dropping limp beside the bench, rigid, shaking:
+       R30, nothing through his legs), his eyes rolling up to the whites as it does, the lens closing on his face; IT speaks
+       through him (its words where captions go); "Darren? Darren!"; his own eyes (play's place and look), his line, the black.
+       Every frame a function of the clock (v6.4) */
+    function opDarrenTurn(t) {
+      const P = cast.darren; if (!P || !P.ready) return;
+      const T = TN52;
+      if (t < T.turn) { darrenSits(t, [[T.dr52o3, SECS.dr52o3], [T.dr52o8, SECS.dr52o8]]); return; }
+      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true); lieTilt(P, false);
+      /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN2_WIN), then there and back in it;
+         a fine tremble laid on his place (millimetres, a function of the clock), his eyes rolling up as his head goes back */
+      const tk = t - T.turn, k2 = P.acts.Taken2 ? 'Taken2' : 'Taken', W = k2 === 'Taken2' ? TAKEN2_WIN : TAKEN_WIN;
+      pose(P, k2, tk < W[0] ? tk : winT(W, tk - W[0]), false);
+      const a = 0.0024 * smo(c01(tk / 0.8));
+      P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);
+      darrenEyes(tk > TAKEN_EYES);
+    }
+    const picTurn = {
+      begin(api, s) { F1.s = s; F1.film = 'turn'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:13');
+        if (WORLD.chairUp) { WORLD.chairUp('t6chair', 1); WORLD.chairUp('windowChair', 1); } if (WORLD.cupsAt) WORLD.cupsAt('table'); opOrig.cup = null; auraOf(1, 0); },
+      frame(t) {
+        noHands();
+        const T = TN52;
+        f1Look('CAFE');
+        opRattle(t, t >= T.cup && t < T.turn + 1.2 ? smo(c01((t - T.cup) / 0.3)) * (1 - smo(c01((t - T.turn - 0.6) / 0.6))) : 0);
+        opDarrenTurn(t);
+        f1Show(cast.pho, false);
+        f1Track(t, TURN_KEYS());
+        f1Levels();
+      },
+      end() { F1.film = ''; opRattle(0, 0); }
+    };
+    let turnKeysMemo = null;
+    function TURN_KEYS() {
+      if (turnKeysMemo) return turnKeysMemo;
+      const T = TN52, sitHead = [DARREN_SIT.x, 1.22, DARREN_SIT.z - 0.025], chair = [HIS_CHAIR.x - 0.05, 1.18, HIS_CHAIR.z + 0.02];
+      turnKeysMemo = [
+        /* his eyes from his chair, Darren across the table on the bench */
+        { t: 0, name: 'table', eye: chair, at: [DARREN_SIT.x, 1.0, DARREN_SIT.z], fp: 54, fd: 44, cut: true },
+        { t: T.dr52o3, name: 'table2', eye: chair, at: [DARREN_SIT.x, 1.10, DARREN_SIT.z], fp: 50, fd: 40 },   // (R28's checks: his crown clear of a desktop's top bar)
+        { t: T.zv52o7, name: 'table3', eye: chair, at: [DARREN_SIT.x, 1.10, DARREN_SIT.z], fp: 50, fd: 40 },
+        { t: T.reach, name: 'face', eye: [chair[0] + 0.1, 1.2, chair[2]], at: sitHead, fp: 48, fd: 33 },     // (R28's checks: a phone's lens that holds his whole head through his talk: HOLDHEAD)
         /* the cup on its saucer */
         { t: T.cup, name: 'cup', eye: FILMPLACE.cups.eye, at: FILMPLACE.cups.at, fp: 40, fd: 32, cut: true },
-        { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },   // (with his cup, build 4)
-        /* back on him: the taking-over, the lens closing on his face */
+        { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },
+        /* back on him: the taking-over, the lens closing on his face; it speaks through him */
         { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z], fp: 46, fd: 36, cut: true },
-        { t: T.eyes, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
-        /* his own eyes: where play begins (b_world's spawn), looking at Darren on the bench */
+        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z], fp: 34, fd: 27 },
+        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
+        /* his own eyes: where KEEP HIM SAFE begins (STATION.safe), looking at Darren on the bench */
         { t: T.eyes, name: 'his', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
         { t: T.end, name: 'his2', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1 }
       ];
-      return opKeysMemo;
+      return turnKeysMemo;
     }
     /* ================================================================ A PERSON TALKING OVER HIS LINES IN A FILM (episode 5 chapter
        1's f1Speak and its rest's clock, copied: c_yfilm.js of masters/v29.0): `lines` [[t0, secs, take, weight], ...] each from
@@ -7673,7 +8215,13 @@
       const open = smo(c01((t - T.murmur - 0.2) / 2.2)), shut = 1 - smo(c01((t - T.lift - 0.8) / 1.6));
       return 70 * open * shut;
     }
-    const callThai = (t) => (t >= CL52.thai && t < CL52.turn) || (t >= CL52.murmur + 3.4 && t < CL52.murmur + 6.4);
+    /* (build 13, R44 to R46: the conversation in its language, cut between them: Darren on the floor while IT speaks, Pho in his
+       room as the phone sees him while he whispers back) */
+    const callThai = (t) => { const T = CL52; return (t >= T.thai && t < T.turn) || (t >= T.phoA && t < T.phiB) || (t >= T.phoB && t < T.phiC) || (t >= T.phoC && t < T.lift); };
+    /* (the dark over Darren swelling while IT speaks: each of its three phrases, eased in and out) */
+    const callPhi = (t) => { const T = CL52; let k = 0;
+      for (const [a, n] of [[T.phiA, 'u52phi1'], [T.phiB, 'u52phi2'], [T.phiC, 'u52phi6']]) k = Math.max(k, smo(c01((t - a) / 0.4)) * (1 - smo(c01((t - a - PHI_SECS[n]) / 0.6))));
+      return k; };
     const picCall = {
       begin(api, s) { F1.s = s; F1.film = 'call'; F1.lit = ''; F1.api = api; noHands();
         if (WORLD.tableAt) WORLD.tableAt(1); if (WORLD.clock) WORLD.clock('10:57');
@@ -7684,13 +8232,14 @@
         /* Darren on the floor: his lying's still stretch; his eyes back at the lift, his look on Zavier */
         const P = cast.darren;
         if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift); }
-        /* Grandmaster Pho in his room: his line, his murmur (a little of his talking take), his rest between */
-        f2Speak(cast.pho, t, PHO_REST, [[T.ph52c1, SECS.ph52c1, 'Sitting_Answering_Questions', 0.6], [T.murmur, 9.45, 'Sitting_Answering_Questions', 0.22],
+        /* Grandmaster Pho in his room: his lines, his whispers (a little of his talking take), his rest between */
+        f2Speak(cast.pho, t, PHO_REST, [[T.ph52c1, SECS.ph52c1, 'Sitting_Answering_Questions', 0.6], [T.phoA, PHI_SECS.u52pho1, 'Sitting_Answering_Questions', 0.22],
+                                        [T.phoB, PHI_SECS.u52pho2, 'Sitting_Answering_Questions', 0.22], [T.phoC, PHI_SECS.u52pho3, 'Sitting_Answering_Questions', 0.22],
                                         [T.ph52c2, SECS.ph52c2, 'Sitting_Answering_Questions', 0.6]]);
         f1Show(cast.pho, true);
-        /* the dark thinning, Pho's gold laid over him (seen in Spirit Vision only) */
-        const gold = smo(c01((t - T.murmur - 1.5) / 3.5)) * (1 - 0.85 * smo(c01((t - T.lift - 0.5) / 2.5)));
-        const dark = 1 - smo(c01((t - T.murmur - 3.5) / 4.5));
+        /* the dark swelling as it speaks and thinning as Pho answers, Pho's gold laid over him (seen in Spirit Vision only) */
+        const gold = smo(c01((t - T.phoA) / Math.max(1, T.lift - T.phoA))) * (1 - 0.85 * smo(c01((t - T.lift - 0.5) / 2.5)));
+        const dark = (1 - smo(c01((t - T.phoB) / Math.max(1, T.lift + 0.5 - T.phoB)))) * (1 + 0.45 * callPhi(t));
         auraOf(dark, gold);
         if (kit && kit.vision) kit.vision({ r: callVision(t) });
         f1Track(t, CALL_KEYS());
@@ -7705,7 +8254,7 @@
         /* (R21: under the film's opening black, its first frame, the call's own screen drawn once in front of the lens: its
            program and Pho's picture are made where nothing is seen, before the teaching shows them) */
         if (!PHV.filmWarm && t < 0.05) { PHV.filmWarm = true; phone2At(true, 0.02, -0.115, -0.45, false, 0.18); phone2Screen('video', { name: 'Grandmaster Pho', clock: '0:00' }); }
-        if (PH2.aura) PH2.aura.set('uAlpha', thai ? 0 : smo(c01((t - T.murmur) / 1.5)) * (1 - smo(c01((t - T.lift) / 2.0))));
+        if (PH2.aura) PH2.aura.set('uAlpha', thai ? 0 : smo(c01((t - T.phoA) / 1.5)) * (1 - smo(c01((t - T.lift) / 2.0))));
         f1Levels();
       },
       end() { F1.film = ''; phone2Off(); if (kit && kit.vision) kit.vision(null); }
@@ -7714,7 +8263,7 @@
     function CALL_KEYS() {
       if (callKeysMemo) return callKeysMemo;
       const T = CL52, E = CALLSPOT.eye, H = CALLSPOT.head();
-      const ph = [HX, 0.99, 0.22], phAt = [HX, 0.9, -0.8];
+      const ph = [HX, 0.99, 0.22], phAt = [HX, 0.9, -0.8], pa = [phAt[0], phAt[1] + 0.01, phAt[2]];
       callKeysMemo = [
         /* spent on the floor against the counter: Darren on the floor before the bench, the clock over it */
         { t: 0, name: 'floor', eye: E, at: [H[0] + 0.15, 0.35, H[2] + 0.25], fp: 54, fd: 44, cut: true },
@@ -7725,20 +8274,31 @@
         /* back on the floor; his phone comes up */
         { t: T.zv52c1 + 3.6, name: 'floor2', eye: [E[0] + 0.03, E[1] - 0.01, E[2] + 0.04], at: [H[0] + 0.1, 0.4, H[2] + 0.2], fp: 50, fd: 41, cut: true },
         { t: T.thai, name: 'floor3', eye: [E[0] + 0.05, E[1] - 0.01, E[2] + 0.06], at: [H[0] + 0.05, 0.42, H[2] + 0.15], fp: 48, fd: 40 },
-        /* THAILAND: as his phone's camera sees Grandmaster Pho, close, a little wide */
+        /* THAILAND: as his phone's camera sees Grandmaster Pho, close, a little wide; he hears what has happened */
         { t: T.thai, name: 'thai', eye: ph, at: phAt, fp: 56, fd: 46, cut: true },
         { t: T.turn, name: 'thai2', eye: [ph[0], ph[1] - 0.005, ph[2] - 0.02], at: phAt, fp: 55, fd: 45 },
-        /* the phone turned to Darren; Pho's murmur; the push in toward him */
+        /* the phone turned to Darren; IT speaks through him; the push in toward him */
         { t: T.turn, name: 'turn', eye: [E[0] + 0.1, E[1], E[2] + 0.1], at: [H[0], 0.3, H[2] + 0.2], fp: 48, fd: 40, cut: true },
-        { t: T.murmur + 3.4, name: 'turn2', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.25, H[2] + 0.15], fp: 44, fd: 37 },
-        /* Pho murmuring in his room */
-        { t: T.murmur + 3.4, name: 'thai3', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.12], at: [phAt[0], phAt[1] + 0.01, phAt[2]], fp: 52, fd: 43, cut: true },
-        { t: T.murmur + 6.4, name: 'thai4', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: [phAt[0], phAt[1] + 0.01, phAt[2]], fp: 51, fd: 42 },
-        /* the gold over him; closer, his face; his eyes come back */
-        { t: T.murmur + 6.4, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
-        { t: T.lift, name: 'gold2', eye: [H[0] + 0.02, 0.88, H[2] + 0.34], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33 },
-        { t: T.ph52c2, name: 'face', eye: [H[0] + 0.02, 0.84, H[2] + 0.28], at: [H[0], H[1] - 0.01, H[2] - 0.03], fp: 37, fd: 31 },
-        /* "Okay. It's gone.": back on the floor, the phone lowered */
+        { t: T.phoA, name: 'turn2', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.25, H[2] + 0.15], fp: 44, fd: 37 },
+        /* Pho whispering back in its language */
+        { t: T.phoA, name: 'thai3', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.12], at: pa, fp: 52, fd: 43, cut: true },
+        { t: T.phiB, name: 'thai3b', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42 },
+        /* IT again, through him: closer */
+        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0], H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
+        /* Pho */
+        { t: T.phoB, name: 'thai4', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42, cut: true },
+        { t: T.phiC, name: 'thai4b', eye: [ph[0] + 0.02, ph[1] - 0.012, ph[2] - 0.19], at: pa, fp: 50, fd: 41 },
+        /* IT, quieter now; the gold over him */
+        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0], H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
+        /* Pho: "Ruunga. Ruunga, nureh." */
+        { t: T.phoC, name: 'thai5', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.2], at: pa, fp: 50, fd: 41, cut: true },
+        { t: T.lift, name: 'thai5b', eye: [ph[0] + 0.01, ph[1] - 0.012, ph[2] - 0.23], at: pa, fp: 49, fd: 40 },
+        /* it lets go: closer, his face; his eyes come back; "What... what happened?" */
+        { t: T.lift, name: 'gold2', eye: [H[0] + 0.02, 0.88, H[2] + 0.34], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33, cut: true },
+        { t: T.dr52c1, name: 'face', eye: [H[0] + 0.02, 0.84, H[2] + 0.28], at: [H[0], H[1] - 0.01, H[2] - 0.03], fp: 37, fd: 31 },
+        /* "Okay. It's gone.": back on the floor, the phone lowered; his thanks */
         { t: T.ph52c2 + 3.2, name: 'after', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.3, H[2] + 0.25], fp: 48, fd: 40, cut: true },
         { t: T.end, name: 'after2', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.3, H[2] + 0.25], fp: 47, fd: 39 }
       ];
@@ -7748,16 +8308,20 @@
     /* ================================================================ THE TEACHING (the plan's 5, beat 5; its clock TC52): Pho
        still on the call, Darren on the floor breathing, his eyes his own. His question from the floor; Pho's answers in his
        room as the phone sees him; Darren once between; "Stay with him tonight." and the call ends, into the black */
+    /* (build 13, R44 and R46: his two new questions and Pho's two new answers; the phrase it kept saying heard once more over
+       the two of them on the floor, and its meaning under its words as Pho says it) */
+    const teachThai = (t) => { const T = TC52; return (t >= T.ph52t1 - 0.2 && t < T.ph52t2 + 3.6) || (t >= T.ph52t5 - 0.2 && t < T.zv52t3) || (t >= T.ph52t6 - 0.2 && t < T.zv52t4); };
     const picTeach = {
       begin(api, s) { F1.s = s; F1.film = 'teach'; F1.lit = ''; F1.api = api; noHands();
         if (WORLD.tableAt) WORLD.tableAt(1); if (WORLD.clock) WORLD.clock('10:58');
         standAt(cast.darren, STATION.tug.darren); darrenEyes(false); auraOf(0, 0.12); phone2(); },
       frame(t) {
-        noHands(); const T = TC52, thai = t >= T.ph52t1 - 0.2 && !(t >= T.ph52t2 + 3.6 && t < T.ph52t2 + 7.2) && t < T.ph52t4 - 0.2;
+        noHands(); const T = TC52, thai = teachThai(t);
         f1Look(thai ? 'THAI' : 'CAFE');
         const P = cast.darren;
         if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t + 3), false); darrenEyes(false); }
         f2Speak(cast.pho, t, PHO_REST, [[T.ph52t1, SECS.ph52t1, 'Sitting_Answering_Questions', 0.6], [T.ph52t2, SECS.ph52t2, 'Sitting_Answering_Questions', 0.6],
+                                        [T.ph52t5, SECS.ph52t5, 'Sitting_Answering_Questions', 0.6], [T.ph52t6, SECS.ph52t6, 'Sitting_Answering_Questions', 0.6],
                                         [T.ph52t3, SECS.ph52t3, 'Sitting_Answering_Questions', 0.6], [T.ph52t4, SECS.ph52t4, 'Sitting_Answering_Questions', 0.5]]);
         f1Show(cast.pho, true);
         auraOf(0, 0.12 * (1 - smo(c01((t - T.ph52t2) / 3))));
@@ -7776,21 +8340,31 @@
       if (teachKeysMemo) return teachKeysMemo;
       const T = TC52, E = CALLSPOT.eye, H = CALLSPOT.head();
       const ph = [HX, 0.99, 0.22], phAt = [HX, 0.9, -0.8];
+      const floorA = (dx, dz, fp, fd) => ({ eye: [E[0] + dx, E[1] - 0.02, E[2] + dz], at: [H[0], 0.35, H[2] + 0.25], fp, fd });
       teachKeysMemo = [
         /* his question, from the floor, Darren breathing before the bench, the phone before him */
-        { t: 0, name: 'ask', eye: [E[0] + 0.32, E[1] - 0.02, E[2] + 0.42], at: [H[0], 0.35, H[2] + 0.25], fp: 48, fd: 40, cut: true },
-        { t: T.ph52t1 - 0.2, name: 'ask2', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.35, H[2] + 0.25], fp: 47, fd: 39 },
+        Object.assign({ t: 0, name: 'ask', cut: true }, floorA(0.32, 0.42, 48, 40)),
+        Object.assign({ t: T.ph52t1 - 0.2, name: 'ask2' }, floorA(0.34, 0.44, 47, 39)),
         /* Pho in his room, as the phone sees him; slowly closer over his answer */
         { t: T.ph52t1 - 0.2, name: 'pho1', eye: ph, at: phAt, fp: 56, fd: 46, cut: true },
         { t: T.ph52t2 + 3.6, name: 'pho2', eye: [ph[0], ph[1] - 0.005, ph[2] - 0.1], at: phAt, fp: 53, fd: 44 },
         /* Darren on the floor while Pho tells him what he has */
         { t: T.ph52t2 + 3.6, name: 'dar', eye: [H[0] + 0.02, 0.9, H[2] + 0.38], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 42, fd: 35, cut: true },
-        { t: T.ph52t2 + 7.2, name: 'dar2', eye: [H[0] + 0.02, 0.88, H[2] + 0.35], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33 },
-        /* Pho again: "Next time, don't keep fighting it by yourself." */
-        { t: T.ph52t2 + 7.2, name: 'pho3', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.14], at: phAt, fp: 52, fd: 43, cut: true },
-        { t: T.ph52t4 - 0.2, name: 'pho4', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.18], at: phAt, fp: 51, fd: 42 },
-        /* "Stay with him tonight.": his eyes on Darren; the call ends */
-        { t: T.ph52t4 - 0.2, name: 'stay', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.32, H[2] + 0.2], fp: 47, fd: 39, cut: true },
+        { t: T.zv52t2, name: 'dar2', eye: [H[0] + 0.02, 0.88, H[2] + 0.35], at: [H[0], H[1] - 0.02, H[2] - 0.02], fp: 40, fd: 33 },
+        /* "I kept pulling, and it kept pulling back.": the two of them on the floor, the phone before him */
+        Object.assign({ t: T.zv52t2, name: 'ask3', cut: true }, floorA(0.34, 0.44, 47, 39)),
+        Object.assign({ t: T.ph52t5 - 0.2, name: 'ask4' }, floorA(0.35, 0.45, 46, 38)),
+        /* Pho: "It's not fighting you. It wants something." */
+        { t: T.ph52t5 - 0.2, name: 'pho3', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.12], at: phAt, fp: 52, fd: 43, cut: true },
+        { t: T.zv52t3, name: 'pho3b', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.15], at: phAt, fp: 51, fd: 42 },
+        /* "What does it want?"; the phrase it kept saying, once more, over the two of them */
+        Object.assign({ t: T.zv52t3, name: 'ask5', cut: true }, floorA(0.35, 0.45, 46, 38)),
+        Object.assign({ t: T.ph52t6 - 0.2, name: 'ask6' }, floorA(0.38, 0.5, 43, 36)),
+        /* Pho says what it means; "Next time, don't keep fighting it by yourself." */
+        { t: T.ph52t6 - 0.2, name: 'pho4', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.16], at: phAt, fp: 51, fd: 42, cut: true },
+        { t: T.zv52t4, name: 'pho4b', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.2], at: phAt, fp: 50, fd: 41 },
+        /* "Yes, Master." "Stay with him tonight.": his eyes on Darren; the call ends */
+        { t: T.zv52t4, name: 'stay', eye: [E[0] + 0.34, E[1] - 0.02, E[2] + 0.44], at: [H[0], 0.32, H[2] + 0.2], fp: 47, fd: 39, cut: true },
         { t: T.end, name: 'stay2', eye: [E[0] + 0.36, E[1] - 0.02, E[2] + 0.46], at: [H[0], 0.32, H[2] + 0.2], fp: 46, fd: 38 }
       ];
       return teachKeysMemo;
@@ -7884,6 +8458,9 @@
           const dawn = t >= T.window;
           f1Look(dawn ? 'FIRST' : 'CAFE');
           if (WORLD.clock) WORLD.clock(dawn ? '6:42' : t >= T.sleep ? '11:40' : '11:20');
+          /* (build 13: the window table's chair, put up as the café closed, taken down again to sit by the glass at first light:
+             changed on the cut to the window, never in view: v24.12) */
+          if (WORLD.chairUp) WORLD.chairUp('windowChair', dawn ? 0 : 1);
           /* the amulet, then the parcel on the table, then the parcel up on the top shelf */
           if (t < T.wrap + 1.3) { WORLD.parcelAt('none'); WORLD.amuletAt('table'); } else WORLD.parcelAt(t < T.shelf ? 'table' : 'top');
           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));
@@ -8043,7 +8620,7 @@
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
-          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.murmur + 3.5);
+          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.phoD2 + 1.5);   // (build 13: his eyes his own once Pho's last whisper lets it go)
           /* the cold at the stop */
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
@@ -8063,7 +8640,7 @@
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, call: picCall, teach: picTeach },
+      films: { open: picOpen, turn: picTurn, call: picCall, teach: picTeach },
       end: picEnd,
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels, head: f1Head, show: f1Show, bone: f1Bone, run: f1Run, env: f1Env, tilt: f1Tilt, floatAt: FLOAT52 },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
@@ -8121,11 +8698,18 @@
     }
 
     /* what he cannot walk through: every solid of the place, a column from the floor (v5.03) */
+    var BX52 = null;   // (each solid's box in the list the engine reads: var, so b_world.js's chairUp may ask before this part has run)
     function blockers() {
-      const out = [];
-      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); }
+      const out = []; BX52 = new Map();
+      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); BX52.set(s, bb); }
       return out;
     }
+    /* (build 13) A SOLID TAKEN OFF THE FLOOR OR PUT BACK after the build (a chair put up on its table): its box in the engine's
+       list changed in place (the engine reads the list itself, never a copy: main.js BLOCKERS); `gone` empties it (no point is
+       in an empty box, and the engine passes empty ones by) */
+    function reblock(s, gone) { const bb = BX52 && BX52.get(s); if (!bb) return;
+      if (gone) { bb.makeEmpty(); return; }
+      s.updateWorldMatrix(true, false); bb.setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
 
     function dispose() {
       alive = false;
@@ -8218,8 +8802,11 @@
                                    ['@sleep'], [2.2], ['zv52ec1', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* D: kept by the till; the empty street; the bus stop and the cold; Darren's call; running back; through the glass; Pho's
        murmur through the phone until it lets go; his thought */
+    /* (build 13, R44 to R46: back inside, IT speaks through Darren on the floor by the till, and Pho WHISPERS BACK IN ITS
+       LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go) */
     D: (() => { const T = tl(0.6, [['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
-                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [8.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
+                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [0.3], ['@phiD'], [PHI_SECS.u52phi1 + 0.4], ['@phoD'],
+                                   [PHI_SECS.u52pho2 + 0.4], ['@phoD2'], [PHI_SECS.u52pho3 + 0.8], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END52[k]); F.begin(api, s); return F; }
@@ -8279,7 +8866,10 @@
     sfx(0.0, 'u52blane', 0.5);
     sfx(0.6, 'u52m7endC', 0.5);
     sfx(T.drop + 0.35, 'u52bin', 0.9);                                         // the lid comes down on it
+    sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
     sfx(T.press, 'u52pee', 0.7);                                               // the murmur, louder; the pressure
+    sfx(T.press + 0.5, 'u52phi2', 0.85);                                       // (build 13, R44: its voice from the bin, in its own language: "Khaem thoruu... tosa, tosa.")
+    step(T.press + 0.5, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi2 + 0.15, text: PHI_WORDS.u52phi2, sub: '' }]); });
     sfx(T.press + 0.2, 'u52drone', 0.5);
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
@@ -8322,9 +8912,12 @@
     sfx(T.inside, 'u52door', 0.6);
     sfx(T.inside + 0.4, 'u52fridge', 0.3);
     sfx(T.murmur, 'u52vjoin', 0.6);
-    sfx(T.murmur + 0.4, 'u52thep', 0.9);                                       // Pho's murmur through the phone, until it lets go
-    sfxFade(T.murmur + 6.4, T.murmur + 7.8, 'u52thep');                       // (his murmur done before he speaks: one voice at a time)
-    sfxFade(T.murmur + 2.0, T.murmur + 5.0, 'u52pee');
+    sfx(T.phiD, 'u52phi1', 0.9);                                               // IT, through Darren on the floor: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+    sfx(T.phoD, 'u52pho2', 0.95);                                              // Pho through the phone: "Saruem... saruem. Sawiang thila. Ruunga nureh."
+    sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
+    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']])
+      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
+    sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
     sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
     sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I told him to keep it because the shop was doing well. That was a mistake."
@@ -8341,13 +8934,15 @@
      (all forty voiced), every cue a literal call of the film language's sound verb (v10.2), none past the film's last
      track (v12.3). */
 
-  /* THE OPENING · "After Closing" (the plan's 5, beat 1; the picture c_yfilm.js's picOpen): his voice over black; across
-     the road the café's last lights, the CLOSED sign still swinging on the door's glass, a motorbike; the door, Darren
-     turning back inside; his eyes from his chair: Darren's three lines; the cup rattling; the taking-over; his own eyes
-     and his line; the black. Every line and sound a literal cue of the film language (v10.2), none past its last track */
+  /* THE OPENING · "After Closing" (the plan's 5, beat 1; the picture c_yfilm.js's picOpen; build 13 ends it at the door, R43:
+     the café closed up in play before the turn): his voice over black; across the road the café's last lights, the CLOSED
+     sign still swinging on the door's glass, a motorbike; the door opened, Darren in it: "Thanks for coming, bro. I know it's
+     late." "No problem. What's going on?" "Come in first. Help me close up, then we talk."; he goes in ahead toward his
+     counter, the eyes following him in through the door; the black. Every line and sound a literal cue of the film language
+     (v10.2), none past its last track */
   const OP52 = (() => {
-    const T = tl(0.9, [['zv52o1', 0.5], ['@up'], [1.0], ['@moto'], [3.2], ['@door'], [3.6], ['@in'], [0.8], ['dr52o1', 0.5], ['dr52o2', 1.1],
-                       ['dr52o3', 0.5], ['@reach'], [0.4], ['@cup'], [2.6], ['@turn'], [5.2], ['@eyes'], [0.4], ['zv52o2', 1.2], ['@black']]);
+    const T = tl(0.9, [['zv52o1', 0.5], ['@up'], [1.0], ['@moto'], [3.2], ['@door'], [1.0], ['dr52o1', 0.45], ['zv52o3', 0.4], ['dr52o4', 0.3],
+                       ['@walk'], [1.4], ['@in'], [2.8], ['@black']]);
     T.end = T.black + 1.3;
     return T;
   })();
@@ -8362,33 +8957,79 @@
     sfx(T.up - 0.8, 'u52m1open', 0.6);                                         // M1: an ordinary night, warm, sparse
     sfx(T.up + 0.6, 'u52bus', 0.4);                                            // a far bus along the road
     sfx(T.moto, 'u52moto', 0.6);                                               // a motorbike passing
-    sfx(T.door + 0.2, 'u52door', 0.35);                                        // the door's latch behind the sign
+    sfx(T.door + 0.2, 'u52door', 0.4);                                         // the door opened, its small bell
+    sfx(T.dr52o1, 'dr52o1', 1);                                                // "Thanks for coming, bro. I know it's late."
+    sfx(T.zv52o3, 'zv52o3', 1);                                                // "No problem. What's going on?"
+    sfx(T.dr52o4, 'dr52o4', 1);                                                // "Come in first. Help me close up, then we talk."
     sfxFade(T.in - 0.4, T.in + 0.2, 'u52hawker');
     sfx(T.in - 0.3, 'u52bcafe', 0.55);                                         // inside: the café after closing
     sfx(T.in, 'u52fridge', 0.45);                                              // the fridge's hum
-    sfx(T.in + 1.2, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
-    sfx(T.dr52o1, 'dr52o1', 1);                                                // "Thanks for coming, bro. I know it's late."
-    sfx(T.dr52o2, 'dr52o2', 1);                                                // "Business okay lah. Slow this week."
+    sfx(T.in + 1.0, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
+    fade(T.black, T.end - 0.2, 0, 1);
+    sfxFade(T.black, T.end - 0.2, 'u52m1open');                                // (the music goes down with the picture: v15.3)
+    sfxFade(T.black, T.end - 0.2, 'u52bcafe');
+    sfxFade(T.black, T.end - 0.2, 'u52fridge');
+    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+    c.keepFade = true; c.endFade = 1;
+  }
+
+  /* THE TURN (build 13, R43 and R44; the plan's 5, beat 1's end; its pictures c_yfilm.js picTurn): from play, the coffees on
+     his table, in the black after "Thanks. Sit, sit.": his eyes from his chair across the table, Darren on the bench, his
+     question ("Can I tell you something a bit weird? ...") with a second voice faint under his (the Phi's mutter); "How long
+     has this been happening?" "Few months. Since..." and he stops; the cup rattling; the taking-over (Meshy's Taken2: his arms
+     drop, he goes rigid and shakes, his eyes roll up); IT speaks through him, its words where captions go, not understood;
+     "Darren? Darren!"; his own eyes, his line; the black, into KEEP HIM SAFE */
+  const TN52 = (() => {
+    const T = tl(0.6, [[0.5], ['@in'], [0.5], ['dr52o3', 0.4], ['zv52o7', 0.4], ['dr52o8', 0.0], ['@reach'], [0.5], ['@cup'], [2.0], ['@turn'], [1.6],
+                       ['@phi'], [PHI_SECS.u52phi1 + 0.3], ['zv52o8', 0.6], ['@eyes'], [0.4], ['zv52o2', 1.2], ['@black']]);
+    T.end = T.black + 1.3;
+    return T;
+  })();
+  function filmTurn(c, s, api) {
+    const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = TN52, F = stage.films.films.turn;
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    fade(0, T.in + 0.4, 1, 0);
+    sfx(0.0, 'u52bcafe', 0.5);
+    sfx(0.0, 'u52fridge', 0.42);
+    sfx(T.in, 'u52m1open', 0.42);                                              // M1 again, low: an ordinary night, still
     sfx(T.dr52o3, 'dr52o3', 1);                                                // "Can I tell you something a bit weird? ..."
+    sfx(T.dr52o3 + 9.0, 'u52phi5', 0.2);                                       // (a second voice under his, faint: the Phi's mutter)
+    sfx(T.zv52o7, 'zv52o7', 1);                                                // "How long has this been happening?"
+    sfx(T.dr52o8, 'dr52o8', 1);                                                // "Few months. Since..."
     /* THE TURN: the cup on its saucer, the fridge going out under a low drone, M2 */
     sfxFade(T.cup - 0.6, T.cup + 0.3, 'u52m1open');
     sfx(T.cup + 0.1, 'u52cup', 0.75);                                          // the cup rattling on its saucer
     sfx(T.cup + 0.3, 'u52m2turn', 0.6);                                        // M2: dread
     sfxFade(T.cup + 0.4, T.cup + 1.4, 'u52fridge');                            // (the fridge's hum drops out)
     sfx(T.cup + 0.6, 'u52drone', 0.55);                                        // the low drone under it
-    sfx(T.turn + 2.6, 'u52pee', 0.3);                                          // the murmur, faint, as his head goes back
+    sfx(T.turn + 0.2, 'u52grn1', 0.5);                                         // his groan as it takes him
+    sfx(T.turn + 1.2, 'u52pee', 0.28);                                         // the murmur, faint, as his head goes back
+    sfx(T.phi, 'u52phi1', 0.95);                                               // IT, through him: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+    step(T.phi, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.15, text: PHI_WORDS.u52phi1, sub: '' }]); });
+    sfx(T.zv52o8, 'zv52o8', 1);                                                // "Darren? Darren!"
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m2turn');                                // (the music goes down with the picture: v15.3)
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
+    sfxFade(T.black, T.end - 0.2, 'u52drone');
+    sfxFade(T.black, T.end - 0.2, 'u52pee');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
   }
 
-  /* THE CALL (the plan's 5, beat 4): from the tug of war's end, into the teaching. Its pictures c_yfilm.js picCall */
+  /* THE CALL (the plan's 5, beat 4): from the tug of war's end, into the teaching. Its pictures c_yfilm.js picCall. Build 13
+     (R44 to R46): he tells Pho what has happened; Pho has the phone turned to Darren; IT speaks through Darren and Pho WHISPERS
+     BACK IN ITS OWN LANGUAGE, three times each way (never a hum again: R45), every phrase's words where captions go, never
+     translated (a conversation he watches and cannot read); it goes quiet and lets go under Pho's gold; Darren comes back
+     ("What... what happened?"), Pho's promise, his thanks. "It was the same language I'd murmured myself, the night my Lersi
+     came in" is gone: with Pho speaking the Phi's language (R46) it would say his Lersi spoke Phi (said to Chad). T.murmur
+     stays the name of the exchange's start (the pictures read it) */
   const CL52 = (() => {
-    const T = tl(0.6, [[0.9], ['zv52c1', 0.7], ['zv52c2', 0.3], [2.4], ['@thai'], [0.7], ['ph52c1', 0.6], ['@turn'], [1.6], ['@murmur'], [3.2],
-                       ['zv52c3', 2.6], ['@lift'], [3.4], ['ph52c2', 1.2]]);
+    const T = tl(0.6, [[0.9], ['zv52c1', 0.7], ['zv52c2', 0.3], [2.4], ['@thai'], [0.6], ['zv52c4', 0.5], ['ph52c1', 0.6], ['@turn'], [1.2],
+                       ['@murmur'], ['@phiA'], [PHI_SECS.u52phi1 + 0.4], ['@phoA'], [PHI_SECS.u52pho1 + 0.45], ['@phiB'], [PHI_SECS.u52phi2 + 0.4],
+                       ['@phoB'], [PHI_SECS.u52pho2 + 0.45], ['@phiC'], [PHI_SECS.u52phi6 + 0.35], ['@phoC'], [PHI_SECS.u52pho3 + 0.7],
+                       ['@lift'], [2.6], ['dr52c1', 0.6], ['ph52c2', 0.6], ['zv52c5', 1.0]]);
     return T;
   })();
   function filmCall(c, s, api) {
@@ -8409,23 +9050,32 @@
     sfx(T.zv52c2 + 5.5, 'u52vcall', 0.7);
     /* THAILAND: Pho answers, his room at night */
     sfx(T.thai, 'u52vjoin', 0.8);
+    sfx(T.thai + 0.1, 'u52stcall', 0.45);                                      // (a sting as the call connects: build 13)
     sfx(T.thai, 'u52bthai', 0.55);
     sfx(T.thai + 0.9, 'u52gecko', 0.5);
+    sfx(T.zv52c4, 'zv52c4', 1);                                                // "Master, sorry to call so late. Something's got hold of my friend. I can't get it out."
     sfx(T.ph52c1, 'ph52c1', 1);                                                // "Turn the phone. Let me see him."
-    /* his murmur through the phone: the gold */
+    /* THE CONVERSATION IN ITS LANGUAGE: it through Darren, Pho whispering back through the phone; the gold */
     sfxFade(T.murmur - 0.4, T.murmur + 2.0, 'u52m4call');
     sfx(T.murmur - 0.3, 'u52vison', 0.7);
-    sfx(T.murmur, 'u52thep', 1);
-    sfx(T.murmur + 0.2, 'u52m5lift', 0.5);
-    sfx(T.murmur + 1.0, 'u52zmurmur', 0.32);
-    sfx(T.murmur + 1.0, 'u52pee', 0.35);
-    sfxFade(T.murmur + 3.0, T.murmur + 8.0, 'u52pee');
-    sfx(T.zv52c3, 'zv52c3', 1);                                                // "It was the same language I'd murmured myself, the night my Lersi came in."
-    sfxFade(T.lift - 1.0, T.lift + 2.0, 'u52zmurmur');
+    sfx(T.murmur + 0.2, 'u52pee', 0.22);
+    sfx(T.phiA, 'u52phi1', 0.95);                                              // it: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+    sfx(T.phoA, 'u52pho1', 0.95);                                              // Pho: "Ngarueh. Tosa, iya... Khalim moreh, sawiang thila."
+    sfx(T.phoA + 0.4, 'u52m5lift', 0.45);
+    sfx(T.phiB, 'u52phi2', 0.9);                                               // it: "Khaem thoruu... tosa, tosa."
+    sfx(T.phoB, 'u52pho2', 0.95);                                              // Pho: "Saruem... saruem. Sawiang thila. Ruunga nureh."
+    sfx(T.phiC, 'u52phi6', 0.75);                                              // it, quieter: "Tosa... khalim... tosa."
+    sfx(T.phoC, 'u52pho3', 0.95);                                              // Pho: "Ruunga. Ruunga, nureh."
+    sfxFade(T.phoB, T.lift + 1.0, 'u52pee');
+    for (const [at, n] of [['phiA', 'u52phi1'], ['phoA', 'u52pho1'], ['phiB', 'u52phi2'], ['phoB', 'u52pho2'], ['phiC', 'u52phi6'], ['phoC', 'u52pho3']])
+      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
     /* his eyes come back */
+    sfx(T.lift, 'u52stback', 0.45);
     sfx(T.lift + 0.1, 'u52breath', 0.8);
     sfx(T.lift + 0.8, 'u52visoff', 0.6);
+    sfx(T.dr52c1, 'dr52c1', 1);                                                // "What... what happened?"
     sfx(T.ph52c2, 'ph52c2tel', 1);                                             // "Okay. It's gone. I told it, when I come back, I will settle with it. ..." (through the phone)
+    sfx(T.zv52c5, 'zv52c5', 1);                                                // "Thank you, Master."
     sfxFade(T.end - 1.0, T.end, 'u52m5lift');
     sfxFade(T.end - 1.0, T.end, 'u52bthai');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -8433,8 +9083,12 @@
   }
 
   /* THE TEACHING (the plan's 5, beat 5): Pho still on the call, before Darren is up; into sit with him. Its pictures picTeach */
+  /* (build 13, R44 and R46, docs/V30.0-E5C2-STORY2.md beat 7: Pho's first answer said again (he spoke the Phi's own language);
+     why the pulling never worked; what it wants. THE TRANSLATOR SEEN: the phrase it kept saying all night heard once more and
+     its words where captions go, as he heard them; as Pho says what it means, the meaning appears under the same words) */
   const TC52 = (() => {
-    const T = tl(0.4, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['ph52t3', 0.8], ['ph52t4', 1.0], ['@black']]);
+    const T = tl(0.4, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['zv52t2', 0.5], ['ph52t5', 0.8], ['zv52t3', 0.6], ['@trans'],
+                       [PHI_SECS.u52phi1 + 0.4], ['ph52t6', 1.2], ['ph52t3', 0.8], ['zv52t4', 0.5], ['ph52t4', 1.0], ['@black']]);
     T.end = T.black + 1.0;
     return T;
   })();
@@ -8445,11 +9099,21 @@
     sfx(0.0, 'u52fridge', 0.4);
     sfx(0.0, 'u52bthai', 0.45);
     sfx(T.zv52t1, 'zv52t1', 1);                                                // "What was that? What did you say to it?"
-    sfx(T.ph52t1, 'ph52t1', 1);                                                // "That one I used is Thep. ..."
+    sfx(T.ph52t1, 'ph52t1', 1);                                                // "I talked to it in its own language. There is Thep, ... This one is Phi."
     sfx(T.ph52t1 + 6.0, 'u52gecko', 0.4);
     sfx(T.ph52t2, 'ph52t2', 1);                                                // "You heard it, right? ..."
     sfx(T.ph52t2 + 4.0, 'u52breath', 0.5);
+    sfx(T.zv52t2, 'zv52t2', 1);                                                // "I kept pulling, and it kept pulling back."
+    sfx(T.ph52t5, 'ph52t5', 1);                                                // "It's not fighting you. It wants something. ..."
+    sfx(T.zv52t3, 'zv52t3', 1);                                                // "What does it want?"
+    /* THE TRANSLATOR: the phrase once more, its words as he heard them; then, as Pho says it, its meaning under them */
+    sfx(T.trans, 'u52phi1', 0.5);
+    step(T.trans, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.3, text: PHI_WORDS.u52phi1, sub: '' },
+      { at: T.ph52t6 - T.trans, end: T.ph52t6 - T.trans + SECS.ph52t6 + 1.4, text: PHI_WORDS.u52phi1, sub: PHI_MEANS.u52phi1 }]); });
+    sfx(T.ph52t6 - 0.2, 'u52sttrans', 0.45);
+    sfx(T.ph52t6, 'ph52t6', 1);                                                // "Same thing it kept saying. He promised. He never came back."
     sfx(T.ph52t3, 'ph52t3', 1);                                                // "Next time, don't keep fighting it by yourself. ..."
+    sfx(T.zv52t4, 'zv52t4', 1);                                                // "Yes, Master."
     sfx(T.ph52t4, 'ph52t4tel', 1);                                             // "Stay with him tonight." (through the phone)
     sfx(T.ph52t4 + SECS.ph52t4 + 0.2, 'u52vjoin', 0.6);                       // (the call ends)
     fade(T.black, T.end - 0.15, 0, 1);
@@ -8462,7 +9126,7 @@
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c2 = Object.assign(DATA, {
     build,
     intro,
-    films: { call: filmCall, teach: filmTeach },
+    films: { turn: filmTurn, call: filmCall, teach: filmTeach },
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();

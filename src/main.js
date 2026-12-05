@@ -12870,11 +12870,11 @@ const ADULT_TAKES = new Set([
   'zv51D1', 'zv51D2', 'zv51w1', 'zv51w2', 'zv51A', 'zv51B', 'zv51C', 'zv51D',
   /* E5C1 ADULT END */
   /* E5C2 ADULT BEGIN: v30.0, episode 5 chapter 2 (masters/v30.0/voices/install.py) */
-  'zv52o1', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'zv52c3', 'zv52t1', 'zv52ea1', 'zv52ea2',
-  'zv52eb1', 'zv52eb2', 'zv52ec1', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'zv52o4',
-  'zv52o5', 'zv52o6', 'zv52o7', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8',
-  'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5',
-  'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2', 'zv52s3', 'zv52s4',
+  'zv52o1', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'zv52t1', 'zv52ea1', 'zv52ea2', 'zv52eb1',
+  'zv52eb2', 'zv52ec1', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'zv52o4', 'zv52o5',
+  'zv52o6', 'zv52o7', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9',
+  'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5', 'zv52t2',
+  'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2', 'zv52s3', 'zv52s4',
   /* E5C2 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -18451,23 +18451,23 @@ const STING_SAMPLE = {
   /* E5C2 VOICES BEGIN: v30.0, episode 5 chapter 2's voices and phone copies (masters/v30.0/voices/install.py) */
   zv52o1: ['zv52o1', 1], dr52o1: ['dr52o1', 1], dr52o2: ['dr52o2', 1], dr52o3: ['dr52o3', 1], zv52o2: ['zv52o2', 1],
   zv52k1: ['zv52k1', 1], zv52k2: ['zv52k2', 1], zv52c1: ['zv52c1', 1], zv52c2: ['zv52c2', 1], ph52c1: ['ph52c1', 1],
-  zv52c3: ['zv52c3', 1], ph52c2: ['ph52c2', 1], zv52t1: ['zv52t1', 1], ph52t1: ['ph52t1', 1], ph52t2: ['ph52t2', 1],
-  ph52t5: ['ph52t5', 1], ph52t6: ['ph52t6', 1], ph52t3: ['ph52t3', 1], ph52t4: ['ph52t4', 1], dr52s1: ['dr52s1', 1],
-  ph52ea1: ['ph52ea1', 1], dr52ea1: ['dr52ea1', 1], dr52ea2: ['dr52ea2', 1], zv52ea1: ['zv52ea1', 1],
-  zv52ea2: ['zv52ea2', 1], am52eb1: ['am52eb1', 1], ph52eb1: ['ph52eb1', 1], zv52eb1: ['zv52eb1', 1],
-  dr52eb1: ['dr52eb1', 1], am52eb2: ['am52eb2', 1], zv52eb2: ['zv52eb2', 1], ph52ec1: ['ph52ec1', 1],
-  zv52ec1: ['zv52ec1', 1], dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], ph52ed1: ['ph52ed1', 1],
-  ph52ed2: ['ph52ed2', 1], zv52ed1: ['zv52ed1', 1], zv52A: ['zv52A', 1], zv52B: ['zv52B', 1], zv52C: ['zv52C', 1],
-  zv52D: ['zv52D', 1], zv52o3: ['zv52o3', 1], dr52o4: ['dr52o4', 1], zv52o4: ['zv52o4', 1], dr52o5: ['dr52o5', 1],
-  zv52o5: ['zv52o5', 1], dr52o6: ['dr52o6', 1], zv52o6: ['zv52o6', 1], dr52o7: ['dr52o7', 1], zv52o7: ['zv52o7', 1],
-  dr52o8: ['dr52o8', 1], zv52o8: ['zv52o8', 1], zv52k3: ['zv52k3', 1], zv52k4: ['zv52k4', 1], zv52k5: ['zv52k5', 1],
-  zv52k6: ['zv52k6', 1], zv52k7: ['zv52k7', 1], zv52k8: ['zv52k8', 1], zv52k9: ['zv52k9', 1], zv52g1: ['zv52g1', 1],
-  zv52g2: ['zv52g2', 1], zv52g3: ['zv52g3', 1], zv52g4: ['zv52g4', 1], zv52g5: ['zv52g5', 1], zv52g6: ['zv52g6', 1],
-  zv52g7: ['zv52g7', 1], zv52c4: ['zv52c4', 1], dr52c1: ['dr52c1', 1], zv52c5: ['zv52c5', 1], zv52t2: ['zv52t2', 1],
-  zv52t3: ['zv52t3', 1], zv52t4: ['zv52t4', 1], zv52s1: ['zv52s1', 1], dr52s2: ['dr52s2', 1], dr52s3: ['dr52s3', 1],
-  zv52s2: ['zv52s2', 1], zv52s3: ['zv52s3', 1], zv52s4: ['zv52s4', 1], dr52s4: ['dr52s4', 1],
-  ph52c1tel: ['ph52c1tel', 1], ph52c2tel: ['ph52c2tel', 1], ph52t1tel: ['ph52t1tel', 1], ph52t2tel: ['ph52t2tel', 1],
-  ph52t5tel: ['ph52t5tel', 1], ph52t6tel: ['ph52t6tel', 1], ph52t3tel: ['ph52t3tel', 1], ph52t4tel: ['ph52t4tel', 1],
+  ph52c2: ['ph52c2', 1], zv52t1: ['zv52t1', 1], ph52t1: ['ph52t1', 1], ph52t2: ['ph52t2', 1], ph52t5: ['ph52t5', 1],
+  ph52t6: ['ph52t6', 1], ph52t3: ['ph52t3', 1], ph52t4: ['ph52t4', 1], dr52s1: ['dr52s1', 1], ph52ea1: ['ph52ea1', 1],
+  dr52ea1: ['dr52ea1', 1], dr52ea2: ['dr52ea2', 1], zv52ea1: ['zv52ea1', 1], zv52ea2: ['zv52ea2', 1],
+  am52eb1: ['am52eb1', 1], ph52eb1: ['ph52eb1', 1], zv52eb1: ['zv52eb1', 1], dr52eb1: ['dr52eb1', 1],
+  am52eb2: ['am52eb2', 1], zv52eb2: ['zv52eb2', 1], ph52ec1: ['ph52ec1', 1], zv52ec1: ['zv52ec1', 1],
+  dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], ph52ed1: ['ph52ed1', 1], ph52ed2: ['ph52ed2', 1],
+  zv52ed1: ['zv52ed1', 1], zv52A: ['zv52A', 1], zv52B: ['zv52B', 1], zv52C: ['zv52C', 1], zv52D: ['zv52D', 1],
+  zv52o3: ['zv52o3', 1], dr52o4: ['dr52o4', 1], zv52o4: ['zv52o4', 1], dr52o5: ['dr52o5', 1], zv52o5: ['zv52o5', 1],
+  dr52o6: ['dr52o6', 1], zv52o6: ['zv52o6', 1], dr52o7: ['dr52o7', 1], zv52o7: ['zv52o7', 1], dr52o8: ['dr52o8', 1],
+  zv52o8: ['zv52o8', 1], zv52k3: ['zv52k3', 1], zv52k4: ['zv52k4', 1], zv52k5: ['zv52k5', 1], zv52k6: ['zv52k6', 1],
+  zv52k7: ['zv52k7', 1], zv52k8: ['zv52k8', 1], zv52k9: ['zv52k9', 1], zv52g1: ['zv52g1', 1], zv52g2: ['zv52g2', 1],
+  zv52g3: ['zv52g3', 1], zv52g4: ['zv52g4', 1], zv52g5: ['zv52g5', 1], zv52g6: ['zv52g6', 1], zv52g7: ['zv52g7', 1],
+  zv52c4: ['zv52c4', 1], dr52c1: ['dr52c1', 1], zv52c5: ['zv52c5', 1], zv52t2: ['zv52t2', 1], zv52t3: ['zv52t3', 1],
+  zv52t4: ['zv52t4', 1], zv52s1: ['zv52s1', 1], dr52s2: ['dr52s2', 1], dr52s3: ['dr52s3', 1], zv52s2: ['zv52s2', 1],
+  zv52s3: ['zv52s3', 1], zv52s4: ['zv52s4', 1], dr52s4: ['dr52s4', 1], ph52c1tel: ['ph52c1tel', 1],
+  ph52c2tel: ['ph52c2tel', 1], ph52t1tel: ['ph52t1tel', 1], ph52t2tel: ['ph52t2tel', 1], ph52t5tel: ['ph52t5tel', 1],
+  ph52t6tel: ['ph52t6tel', 1], ph52t3tel: ['ph52t3tel', 1], ph52t4tel: ['ph52t4tel', 1],
   ph52ea1tel: ['ph52ea1tel', 1], ph52eb1tel: ['ph52eb1tel', 1], ph52ec1tel: ['ph52ec1tel', 1],
   ph52ed1tel: ['ph52ed1tel', 1], ph52ed2tel: ['ph52ed2tel', 1], am52eb1tel: ['am52eb1tel', 1],
   am52eb2tel: ['am52eb2tel', 1], dr52ed2tel: ['dr52ed2tel', 1],
@@ -18480,6 +18480,7 @@ const STING_SAMPLE = {
   u52bstop: ['u52bstop', 1],        // bed, 18.13 s, cue ~0.55: BUS STOP bed: ending D, an empty bus stop on a wide road late at night
   u52bthai: ['u52bthai', 1],        // bed, 22.13 s, cue ~0.55: THAILAND bed: Pho's small teak room at night, heard through and around the call
   u52bus: ['u52bus', 1],            // fx, 7.79 s, cue ~0.8: the street through the glass / ending A's first bus at first light: a far bus passing; its hit at 3.3 s
+  u52chair: ['u52chair', 1],        // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52chair_c, loudest 50 ms -16 dBFS)
   u52clock: ['u52clock', 1],        // copy, 8.13 s, cue ~0.7: the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)
   u52creak: ['u52creak', 1],        // fx, 3.89 s, cue ~0.8: the tug of war: the taut line's creak as he pulls (rising); its hit at 3.32 s
   u52cup: ['u52cup', 1],            // fx, 4.01 s, cue ~0.8: the opening: the cup rattling on its saucer as his arm trembles; its hit at 1.29 s
@@ -18544,6 +18545,7 @@ const STING_SAMPLE = {
   u52rspawn2: ['u52rspawn2', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_d, loudest 50 ms -24 dBFS)
   u52rspawn3: ['u52rspawn3', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_a, loudest 50 ms -24 dBFS)
   u52run: ['u52run', 1],            // fx, 5.05 s, cue ~0.8: ending D: running back along the empty street; its hit at 0.99 s
+  u52scrape: ['u52scrape', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52scrape_a, loudest 50 ms -18 dBFS)
   u52stback: ['u52stback', 1],      // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stback_b, loudest 50 ms -18 dBFS)
   u52stbin: ['u52stbin', 1],        // fx, 2.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stbin_a, loudest 50 ms -14 dBFS)
   u52stcall: ['u52stcall', 1],      // fx, 2.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stcall_b, loudest 50 ms -14 dBFS)
@@ -18554,7 +18556,6 @@ const STING_SAMPLE = {
   u52sttrans: ['u52sttrans', 1],    // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttrans_c, loudest 50 ms -16 dBFS)
   u52sttug: ['u52sttug', 1],        // fx, 3.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttug_c, loudest 50 ms -13 dBFS)
   u52tap: ['u52tap', 1],            // copy, 2.49 s, cue ~0.8: sit with him: water from the tap into a glass
-  u52thep: ['u52thep', 1],          // fx, 9.45 s, cue ~0.8: PHO'S THEP: his murmur through the phone's speaker (the call, after "Let me see him."), the gold reaching the cafe
   u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
   u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)
@@ -18563,7 +18564,6 @@ const STING_SAMPLE = {
   u52wraith2: ['u52wraith2', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_c, loudest 50 ms -16 dBFS)
   u52wraith3: ['u52wraith3', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_d, loudest 50 ms -16 dBFS)
   u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
-  u52zmurmur: ['u52zmurmur', 1],    // copy, 16.13 s, cue ~0.8: the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)
   /* E5C2 FX END */
 };
 /* Which kinds the synth below can actually fake. Everything else in

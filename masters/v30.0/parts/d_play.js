@@ -49,11 +49,18 @@
     }
 
     /* what he cannot walk through: every solid of the place, a column from the floor (v5.03) */
+    var BX52 = null;   // (each solid's box in the list the engine reads: var, so b_world.js's chairUp may ask before this part has run)
     function blockers() {
-      const out = [];
-      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); }
+      const out = []; BX52 = new Map();
+      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); BX52.set(s, bb); }
       return out;
     }
+    /* (build 13) A SOLID TAKEN OFF THE FLOOR OR PUT BACK after the build (a chair put up on its table): its box in the engine's
+       list changed in place (the engine reads the list itself, never a copy: main.js BLOCKERS); `gone` empties it (no point is
+       in an empty box, and the engine passes empty ones by) */
+    function reblock(s, gone) { const bb = BX52 && BX52.get(s); if (!bb) return;
+      if (gone) { bb.makeEmpty(); return; }
+      s.updateWorldMatrix(true, false); bb.setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
 
     function dispose() {
       alive = false;

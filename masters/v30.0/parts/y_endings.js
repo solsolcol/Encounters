@@ -32,8 +32,11 @@
                                    ['@sleep'], [2.2], ['zv52ec1', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* D: kept by the till; the empty street; the bus stop and the cold; Darren's call; running back; through the glass; Pho's
        murmur through the phone until it lets go; his thought */
+    /* (build 13, R44 to R46: back inside, IT speaks through Darren on the floor by the till, and Pho WHISPERS BACK IN ITS
+       LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go) */
     D: (() => { const T = tl(0.6, [['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
-                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [8.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
+                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [0.3], ['@phiD'], [PHI_SECS.u52phi1 + 0.4], ['@phoD'],
+                                   [PHI_SECS.u52pho2 + 0.4], ['@phoD2'], [PHI_SECS.u52pho3 + 0.8], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END52[k]); F.begin(api, s); return F; }
@@ -93,7 +96,10 @@
     sfx(0.0, 'u52blane', 0.5);
     sfx(0.6, 'u52m7endC', 0.5);
     sfx(T.drop + 0.35, 'u52bin', 0.9);                                         // the lid comes down on it
+    sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
     sfx(T.press, 'u52pee', 0.7);                                               // the murmur, louder; the pressure
+    sfx(T.press + 0.5, 'u52phi2', 0.85);                                       // (build 13, R44: its voice from the bin, in its own language: "Khaem thoruu... tosa, tosa.")
+    step(T.press + 0.5, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi2 + 0.15, text: PHI_WORDS.u52phi2, sub: '' }]); });
     sfx(T.press + 0.2, 'u52drone', 0.5);
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
@@ -136,9 +142,12 @@
     sfx(T.inside, 'u52door', 0.6);
     sfx(T.inside + 0.4, 'u52fridge', 0.3);
     sfx(T.murmur, 'u52vjoin', 0.6);
-    sfx(T.murmur + 0.4, 'u52thep', 0.9);                                       // Pho's murmur through the phone, until it lets go
-    sfxFade(T.murmur + 6.4, T.murmur + 7.8, 'u52thep');                       // (his murmur done before he speaks: one voice at a time)
-    sfxFade(T.murmur + 2.0, T.murmur + 5.0, 'u52pee');
+    sfx(T.phiD, 'u52phi1', 0.9);                                               // IT, through Darren on the floor: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
+    sfx(T.phoD, 'u52pho2', 0.95);                                              // Pho through the phone: "Saruem... saruem. Sawiang thila. Ruunga nureh."
+    sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
+    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']])
+      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
+    sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
     sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
     sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I told him to keep it because the shop was doing well. That was a mistake."

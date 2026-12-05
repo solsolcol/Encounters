@@ -9,6 +9,7 @@
   u52bstop: ['u52bstop', 1],        // bed, 18.13 s, cue ~0.55: BUS STOP bed: ending D, an empty bus stop on a wide road late at night
   u52bthai: ['u52bthai', 1],        // bed, 22.13 s, cue ~0.55: THAILAND bed: Pho's small teak room at night, heard through and around the call
   u52bus: ['u52bus', 1],            // fx, 7.79 s, cue ~0.8: the street through the glass / ending A's first bus at first light: a far bus passing; its hit at 3.3 s
+  u52chair: ['u52chair', 1],        // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52chair_c, loudest 50 ms -16 dBFS)
   u52clock: ['u52clock', 1],        // copy, 8.13 s, cue ~0.7: the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)
   u52creak: ['u52creak', 1],        // fx, 3.89 s, cue ~0.8: the tug of war: the taut line's creak as he pulls (rising); its hit at 3.32 s
   u52cup: ['u52cup', 1],            // fx, 4.01 s, cue ~0.8: the opening: the cup rattling on its saucer as his arm trembles; its hit at 1.29 s
@@ -73,6 +74,7 @@
   u52rspawn2: ['u52rspawn2', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_d, loudest 50 ms -24 dBFS)
   u52rspawn3: ['u52rspawn3', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_a, loudest 50 ms -24 dBFS)
   u52run: ['u52run', 1],            // fx, 5.05 s, cue ~0.8: ending D: running back along the empty street; its hit at 0.99 s
+  u52scrape: ['u52scrape', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52scrape_a, loudest 50 ms -18 dBFS)
   u52stback: ['u52stback', 1],      // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stback_b, loudest 50 ms -18 dBFS)
   u52stbin: ['u52stbin', 1],        // fx, 2.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stbin_a, loudest 50 ms -14 dBFS)
   u52stcall: ['u52stcall', 1],      // fx, 2.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stcall_b, loudest 50 ms -14 dBFS)
@@ -83,7 +85,6 @@
   u52sttrans: ['u52sttrans', 1],    // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttrans_c, loudest 50 ms -16 dBFS)
   u52sttug: ['u52sttug', 1],        // fx, 3.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttug_c, loudest 50 ms -13 dBFS)
   u52tap: ['u52tap', 1],            // copy, 2.49 s, cue ~0.8: sit with him: water from the tap into a glass
-  u52thep: ['u52thep', 1],          // fx, 9.45 s, cue ~0.8: PHO'S THEP: his murmur through the phone's speaker (the call, after "Let me see him."), the gold reaching the cafe
   u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
   u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)
@@ -92,5 +93,4 @@
   u52wraith2: ['u52wraith2', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_c, loudest 50 ms -16 dBFS)
   u52wraith3: ['u52wraith3', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_d, loudest 50 ms -16 dBFS)
   u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
-  u52zmurmur: ['u52zmurmur', 1],    // copy, 16.13 s, cue ~0.8: the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)
 // NOT MADE (in sfx.json, never generated; each why in picks.json): u52case, u52chairs, u52msg, u52napkin, u52sign, u52tslide, u52vend

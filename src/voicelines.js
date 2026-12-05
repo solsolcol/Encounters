@@ -2941,8 +2941,6 @@
       text: "In the end I had no choice but to video call Puu in Thailand.", secs: 4.41 },
     { id: "ph52c1", who: "pho", ch: "e5c2", where: "the call: Pho answering in his room in Thailand, through the phone",
       text: "Turn the phone. Let me see him.", secs: 2.66 },
-    { id: "zv52c3", who: "jamesAdult", ch: "e5c2", where: "the call: under Pho's murmur, faintly, his own murmur from episode 4 chapter 5 comes back to him",
-      text: "It was the same language I'd murmured myself, the night my Lersi came in.", secs: 4.57 },
     { id: "ph52c2", who: "pho", ch: "e5c2", where: "the call: the dark glow gone from Darren's forehead, his eyes back",
       text: "Okay. It's gone. I told it, when I come back, I will settle with it. Whatever it thinks he owes.", secs: 8.47 },
     { id: "zv52t1", who: "jamesAdult", ch: "e5c2", where: "the teaching: his question to Pho on the call (said aloud)",

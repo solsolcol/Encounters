@@ -90,15 +90,6 @@
   "text": "Turn the phone. Let me see him."
  },
  {
-  "key": "zv52c3",
-  "speaker": "zv",
-  "voice_id": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "takes": 3,
-  "prompt": "[awed] It was the same language I'd murmured myself, the night my Lersi came in.",
-  "text": "It was the same language I'd murmured myself, the night my Lersi came in."
- },
- {
   "key": "ph52c2",
   "speaker": "ph",
   "voice_id": "xYmBpJREC3WfqEFpbPvO",

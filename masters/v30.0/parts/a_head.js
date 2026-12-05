@@ -216,10 +216,22 @@
       actLineTouch: 'Tap to answer',
       /* EVERY WORD THE PLAYER READS IS PLAIN, DIRECT, EVERYDAY ENGLISH (Chad, R112 of episode 4 chapter 5). The orders are
          the plan's own (its 5), word for word; the marks' words are mine (each names the thing by what the player sees) */
+      // CLOSING UP (build 13, R43: docs/V30.0-E5C2-STORY2.md beat 2; mine, plain words: R112)
+      objChairs: 'Put the chairs up on the tables.',
+      objCoffee: 'Pick up the two coffees from the counter.',
+      objAmulet: 'Look at the amulet on the shelf by the till.',
+      objSeeDarren: 'Look at Darren with your Spirit Vision.',
+      objCoffeeTable: 'Take the coffees to the table by the bench.',
+      hotChair: 'Put the chair up',
+      hotCoffee: 'Pick up the coffees',
+      hotAmuletShelf: 'Look at the amulet',
+      hotCoffeeTable: 'Put them down',
       // KEEP HIM SAFE (the plan's 5, beat 2)
       objTable: 'Move the table away from him.',
       objLay: 'Get him lying on the floor.',
       objCheck: 'Check on him.',
+      /* (build 13, R38 and R44: an order of its own, so the language is seen and heard before he pulls) */
+      objLookHim: 'Look at him with your Spirit Vision.',
       objDraw: 'Try to draw it out from his forehead.',
       hotTable: 'Move the table',
       hotLay: 'Lay him down',
