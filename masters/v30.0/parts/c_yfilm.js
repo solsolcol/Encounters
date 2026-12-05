@@ -709,7 +709,7 @@
           /* his phone: the message typed and sent, Pho's voice note under it */
           if (t >= T.msg - 0.3 && t < T.ph52ea1 + 2.2) {
             const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.2)), sent = t >= T.msg + 2.6, down = smo(c01((t - T.ph52ea1 - 1.2) / 0.9));
-            phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))) - 0.36 * down, -0.42, false, 0.2);
+            phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))) - 0.36 * down, -0.42, false, 0.2);
             phone2Screen('message', { name: 'Grandmaster Pho', text: MSG_A.slice(0, Math.max(1, n)), sub: t >= T.ph52ea1 - 0.5 ? '▶  Voice message  0:10' : sent ? '' : '', clock: '11:22' });
           } else phone2At(false);
           f1Levels();
@@ -748,8 +748,10 @@
           phone2Screen(st, { name: 'Master', initials: 'M', sub: st === 'live' ? 'On speaker' : 'Calling…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:21' }, 'darren');
           f1Track(t, keys);
           /* his phone: Pho calling, answered */
+          /* (R48's debug: it rose from inside the frame's foot and vanished 0.3 s before the cut; now it comes up from under
+             the frame and is lowered out of it as the call ends, as a hand does) */
           if (t >= T.pho - 0.2 && t < T.back - 0.3) {
-            phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.pho + 0.2) / 0.5))), -0.43, false, 0.2);
+            phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.pho + 0.2) / 0.5))) - 0.36 * smo(c01((t - T.back + 0.8) / 0.5)), -0.43, false, 0.2);
             phone2Screen(t < T.ph52eb1 - 0.3 ? 'incoming' : 'live', { name: 'Grandmaster Pho', sub: t < T.ph52eb1 - 0.3 ? 'Incoming call…' : 'On a call', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:22' });
           } else phone2At(false);
           f1Levels();
@@ -809,12 +811,14 @@
           if (WORLD.binLid) WORLD.binLid(!lane ? 0 : t < T.drop + 0.05 ? 1 : t < T.fetch ? 1 - lidU * lidU : 1);
           const a = things.amulet;
           if (a && lane) {
-            if (t >= T.drop - 0.55 && t < T.drop) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.75 - 1.4 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
-            else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 0.3) / 1.6)); a.visible = true; a.position.set(BIN.x + 0.05 + 0.35 * u, GY_LANE + 1.0 + 0.42 * u, BIN.z - 0.2 * u); a.rotation.set(0, 1.2 + 0.4 * u, 0); }
+            /* (R48's debug: after the drop it was taken away, and came back 0.4 s into the fetch's shot in the air over the bin;
+               now it lies where it fell, in the bin, and rises out of it from there) */
+            if (t >= T.drop - 0.55 && t < T.fetch + 0.3) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.75 - 1.4 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
+            else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 0.3) / 1.6)); a.visible = true; a.position.set(BIN.x + 0.03 + 0.37 * u, GY_LANE + 0.35 + 1.07 * u, BIN.z - 0.02 - 0.18 * u); a.rotation.set(0.5 * (1 - u), 1.2 + 0.4 * u, 0.3 * (1 - u)); }
             else a.visible = false;
           }
           /* his phone to Pho */
-          if (t >= T.call - 0.2 && t < T.shelf - 0.2) { phone2At(true, 0.02, -0.11 - 0.12 * (1 - smo(c01((t - T.call + 0.2) / 0.5))), -0.43, false, 0.2);
+          if (t >= T.call - 0.2 && t < T.shelf - 0.2) { phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.call + 0.2) / 0.5))) - 0.36 * smo(c01((t - T.shelf + 0.7) / 0.5)), -0.43, false, 0.2);
             phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:31' }); }
           else phone2At(false);
           f1Levels();
