@@ -1028,7 +1028,10 @@
       if (!on) { if (shake52.base) { P.group.position.copy(shake52.base); shake52.base = null; } return; }
       if (!shake52.base) shake52.base = P.group.position.clone();
       shake52.t += wdt || 0;
-      const t = shake52.t, a = 0.0028 * shake52.k, j = 0.012 * shake52.jolt * shake52.jolt, B = shake52.base;
+      /* (R48's debug, R34: "his body should have some shaking": 0.0028 a unit of k was 1.3 mm at `safe`'s 0.45, under a pixel
+         of a phone at the distance he is met; 0.008 is 3.6 mm there, about four pixels, a shiver, and 8 mm as the tug's line
+         darkens) */
+      const t = shake52.t, a = 0.008 * shake52.k, j = 0.012 * shake52.jolt * shake52.jolt, B = shake52.base;
       /* (build 13, R33: jerked side to side on a lost bar, across his length, dying away in under a second) */
       const sw = 0.035 * TUGFX.sway * Math.sin(TUGFX.swayT * 13) * TUGFX.swayDir;
       P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j + sw, B.y, B.z + a * Math.sin(t * 97 + 0.7));

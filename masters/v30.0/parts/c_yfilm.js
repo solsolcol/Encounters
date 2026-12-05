@@ -138,7 +138,8 @@
       const tk = t - T.turn, k2 = P.acts.Taken2 ? 'Taken2' : 'Taken', W = k2 === 'Taken2' ? TAKEN2_WIN : TAKEN_WIN;
       put(P, DARREN_SIT.x + (k2 === 'Taken2' ? TAKEN2_DX * smo(c01(tk / 2.6)) : 0), DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true); lieTilt(P, false);
       pose(P, k2, tk < W[0] ? tk : winT(W, tk - W[0]), false);
-      const a = 0.0024 * smo(c01(tk / 0.8));
+      /* (R48's debug, R34: a shiver the eye can see, as play's) */
+      const a = 0.0045 * smo(c01(tk / 0.8));
       P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);
       darrenEyes(tk > TAKEN_EYES);
     }
