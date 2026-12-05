@@ -12861,7 +12861,10 @@ const ADULT_TAKES = new Set([
   /* E5C1 ADULT END */
   /* E5C2 ADULT BEGIN: v30.0, episode 5 chapter 2 (masters/v30.0/voices/install.py) */
   'zv52o1', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'zv52c3', 'zv52t1', 'zv52ea1', 'zv52ea2',
-  'zv52eb1', 'zv52eb2', 'zv52ec1', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D',
+  'zv52eb1', 'zv52eb2', 'zv52ec1', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'zv52o4',
+  'zv52o5', 'zv52o6', 'zv52o7', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8',
+  'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5',
+  'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2', 'zv52s3', 'zv52s4',
   /* E5C2 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -12995,8 +12998,9 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   /* E5C2 CAST BEGIN: v30.0, episode 5 chapter 2: Grandmaster Pho, Darren, the maker, and the phone copies (masters/v30.0/voices/install.py) */
   'dr52o1', 'dr52o2', 'dr52o3', 'ph52c1', 'ph52c2', 'ph52t1', 'ph52t2', 'ph52t3', 'ph52t4', 'dr52s1',
   'ph52ea1', 'dr52ea1', 'dr52ea2', 'am52eb1', 'ph52eb1', 'dr52eb1', 'am52eb2', 'ph52ec1', 'dr52ed1', 'dr52ed2',
-  'ph52ed1', 'ph52ed2', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel',
-  'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel',
+  'ph52ed1', 'ph52ed2', 'dr52o4', 'dr52o5', 'dr52o6', 'dr52o7', 'dr52o8', 'dr52c1', 'dr52s2', 'dr52s3',
+  'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel',
+  'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel',
   /* E5C2 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
@@ -18444,11 +18448,18 @@ const STING_SAMPLE = {
   am52eb2: ['am52eb2', 1], zv52eb2: ['zv52eb2', 1], ph52ec1: ['ph52ec1', 1], zv52ec1: ['zv52ec1', 1],
   dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], ph52ed1: ['ph52ed1', 1], ph52ed2: ['ph52ed2', 1],
   zv52ed1: ['zv52ed1', 1], zv52A: ['zv52A', 1], zv52B: ['zv52B', 1], zv52C: ['zv52C', 1], zv52D: ['zv52D', 1],
-  ph52c1tel: ['ph52c1tel', 1], ph52c2tel: ['ph52c2tel', 1], ph52t1tel: ['ph52t1tel', 1], ph52t2tel: ['ph52t2tel', 1],
-  ph52t3tel: ['ph52t3tel', 1], ph52t4tel: ['ph52t4tel', 1], ph52ea1tel: ['ph52ea1tel', 1],
-  ph52eb1tel: ['ph52eb1tel', 1], ph52ec1tel: ['ph52ec1tel', 1], ph52ed1tel: ['ph52ed1tel', 1],
-  ph52ed2tel: ['ph52ed2tel', 1], am52eb1tel: ['am52eb1tel', 1], am52eb2tel: ['am52eb2tel', 1],
-  dr52ed2tel: ['dr52ed2tel', 1],
+  zv52o3: ['zv52o3', 1], dr52o4: ['dr52o4', 1], zv52o4: ['zv52o4', 1], dr52o5: ['dr52o5', 1], zv52o5: ['zv52o5', 1],
+  dr52o6: ['dr52o6', 1], zv52o6: ['zv52o6', 1], dr52o7: ['dr52o7', 1], zv52o7: ['zv52o7', 1], dr52o8: ['dr52o8', 1],
+  zv52o8: ['zv52o8', 1], zv52k3: ['zv52k3', 1], zv52k4: ['zv52k4', 1], zv52k5: ['zv52k5', 1], zv52k6: ['zv52k6', 1],
+  zv52k7: ['zv52k7', 1], zv52k8: ['zv52k8', 1], zv52k9: ['zv52k9', 1], zv52g1: ['zv52g1', 1], zv52g2: ['zv52g2', 1],
+  zv52g3: ['zv52g3', 1], zv52g4: ['zv52g4', 1], zv52g5: ['zv52g5', 1], zv52g6: ['zv52g6', 1], zv52g7: ['zv52g7', 1],
+  zv52c4: ['zv52c4', 1], dr52c1: ['dr52c1', 1], zv52c5: ['zv52c5', 1], zv52t2: ['zv52t2', 1], zv52t3: ['zv52t3', 1],
+  zv52t4: ['zv52t4', 1], zv52s1: ['zv52s1', 1], dr52s2: ['dr52s2', 1], dr52s3: ['dr52s3', 1], zv52s2: ['zv52s2', 1],
+  zv52s3: ['zv52s3', 1], zv52s4: ['zv52s4', 1], dr52s4: ['dr52s4', 1], ph52c1tel: ['ph52c1tel', 1],
+  ph52c2tel: ['ph52c2tel', 1], ph52t1tel: ['ph52t1tel', 1], ph52t2tel: ['ph52t2tel', 1], ph52t3tel: ['ph52t3tel', 1],
+  ph52t4tel: ['ph52t4tel', 1], ph52ea1tel: ['ph52ea1tel', 1], ph52eb1tel: ['ph52eb1tel', 1],
+  ph52ec1tel: ['ph52ec1tel', 1], ph52ed1tel: ['ph52ed1tel', 1], ph52ed2tel: ['ph52ed2tel', 1],
+  am52eb1tel: ['am52eb1tel', 1], am52eb2tel: ['am52eb2tel', 1], dr52ed2tel: ['dr52ed2tel', 1],
   /* E5C2 VOICES END */
   /* E5C2 FX BEGIN: v30.0, episode 5 chapter 2's effects, beds and music (masters/v30.0/sound/STING_ROWS.txt; every pick and why in masters/v30.0/sound/picks.json) */
   u52bcafe: ['u52bcafe', 1],        // bed, 22.13 s, cue ~0.55: CAFE bed: inside the cafe after closing (the opening, play, the call, the confession, endings A to C inside)

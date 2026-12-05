@@ -158,5 +158,157 @@
  "zv52D": {
   "take": "a",
   "heard": "I told him to keep it. I was wrong."
+ },
+ "zv52o3": {
+  "take": "b",
+  "heard": "No problem. What's going on?"
+ },
+ "dr52o4": {
+  "take": "b",
+  "heard": "Come in first, help me close up, then we talk."
+ },
+ "zv52o4": {
+  "take": "a",
+  "heard": "Still better than before, right?"
+ },
+ "dr52o5": {
+  "take": "c",
+  "heard": "Yeah, three years ago, I almost closed down already."
+ },
+ "zv52o5": {
+  "take": "c",
+  "heard": "That amulet by your till. Where's it from?"
+ },
+ "dr52o6": {
+  "take": "b",
+  "heard": "That one? Long story, lah."
+ },
+ "zv52o6": {
+  "take": "b",
+  "heard": "There was something around him. Faint. I could almost hear it."
+ },
+ "dr52o7": {
+  "take": "b",
+  "heard": "Thanks. Sit. Sit."
+ },
+ "zv52o7": {
+  "take": "b",
+  "heard": "How long has this been happening?"
+ },
+ "dr52o8": {
+  "take": "a",
+  "heard": "few months since"
+ },
+ "zv52o8": {
+  "take": "c",
+  "heard": "Darrin? Darrin!"
+ },
+ "zv52k3": {
+  "take": "b",
+  "heard": "Darren? Darren, can you hear me?"
+ },
+ "zv52k4": {
+  "take": "a",
+  "heard": "Okay, okay, I got you."
+ },
+ "zv52k5": {
+  "take": "b",
+  "heard": "Come, lie down, slowly."
+ },
+ "zv52k6": {
+  "take": "a",
+  "heard": "Stay with me, Darren."
+ },
+ "zv52k7": {
+  "take": "b",
+  "heard": "His body was ice cold, and it was talking, not in any language I knew."
+ },
+ "zv52k8": {
+  "take": "c",
+  "heard": "It's sitting right on his forehead."
+ },
+ "zv52k9": {
+  "take": "b",
+  "heard": "Okay, let's try."
+ },
+ "zv52g1": {
+  "take": "c",
+  "heard": "Come out!"
+ },
+ "zv52g2": {
+  "take": "b",
+  "heard": "Let him go."
+ },
+ "zv52g3": {
+  "take": "c",
+  "heard": "Come on. Come on."
+ },
+ "zv52g4": {
+  "take": "b",
+  "heard": "It's not moving."
+ },
+ "zv52g5": {
+  "take": "a",
+  "heard": "It just keeps pulling back."
+ },
+ "zv52g6": {
+  "take": "a",
+  "heard": "What do you want?"
+ },
+ "zv52g7": {
+  "take": "c",
+  "heard": "I can't hold it much longer."
+ },
+ "zv52c4": {
+  "take": "b",
+  "heard": "Master, sorry to call so late. Something's got hold of my friend. I can't get it out."
+ },
+ "dr52c1": {
+  "take": "c",
+  "heard": "What? What happened?"
+ },
+ "zv52c5": {
+  "take": "c",
+  "heard": "Thank you, Master."
+ },
+ "zv52t2": {
+  "take": "b",
+  "heard": "I kept pulling, and it kept pulling back."
+ },
+ "zv52t3": {
+  "take": "b",
+  "heard": "What does it want?"
+ },
+ "zv52t4": {
+  "take": "c",
+  "heard": "Yes, Master."
+ },
+ "zv52s1": {
+  "take": "b",
+  "heard": "Hey, you okay?"
+ },
+ "dr52s2": {
+  "take": "b",
+  "heard": "Yeah, okay, just very thirsty."
+ },
+ "dr52s3": {
+  "take": "a",
+  "heard": "Thanks, bro."
+ },
+ "zv52s2": {
+  "take": "a",
+  "heard": "Darren, Pooh says you promised it something. You know what he means?"
+ },
+ "zv52s3": {
+  "take": "b",
+  "heard": "Can I look at it?"
+ },
+ "zv52s4": {
+  "take": "c",
+  "heard": "It's still tied to you, right into your chest."
+ },
+ "dr52s4": {
+  "take": "b",
+  "heard": "So what do I do now?"
  }
 }

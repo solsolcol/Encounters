@@ -386,6 +386,386 @@
       "text": "I told him to keep it. I was wrong.",
       "note": "as zv52A",
       "secs": 3.13
+    },
+    {
+      "key": "zv52o3",
+      "who": "zv",
+      "at": "open",
+      "where": "the street: at the door, to Darren",
+      "thought": false,
+      "text": "No problem. What's going on?",
+      "say": "No problem. What's going on?",
+      "secs": 1.85
+    },
+    {
+      "key": "dr52o4",
+      "who": "dr",
+      "at": "open",
+      "where": "the street: at the door, letting him in",
+      "thought": false,
+      "text": "Come in first. Help me close up, then we talk.",
+      "say": "Come in first. Help me close up, then we talk.",
+      "secs": 3.19
+    },
+    {
+      "key": "zv52o4",
+      "who": "zv",
+      "at": "close",
+      "where": "closing up: as the chairs go up, to Darren",
+      "thought": false,
+      "text": "Still better than before, right?",
+      "say": "Still better than before, right?",
+      "secs": 1.85
+    },
+    {
+      "key": "dr52o5",
+      "who": "dr",
+      "at": "close",
+      "where": "closing up: behind the counter",
+      "thought": false,
+      "text": "Ya. Three years ago I almost closed down already.",
+      "say": "Ya. Three years ago I almost closed down already.",
+      "secs": 3.19
+    },
+    {
+      "key": "zv52o5",
+      "who": "zv",
+      "at": "close",
+      "where": "closing up: the amulet by the till",
+      "thought": false,
+      "text": "That amulet by your till. Where's it from?",
+      "say": "That amulet by your till. Where's it from?",
+      "secs": 3.45
+    },
+    {
+      "key": "dr52o6",
+      "who": "dr",
+      "at": "close",
+      "where": "closing up: the amulet by the till",
+      "thought": false,
+      "text": "That one? Long story lah.",
+      "say": "That one? Long story lah.",
+      "secs": 2.25
+    },
+    {
+      "key": "zv52o6",
+      "who": "zv",
+      "at": "close",
+      "where": "closing up: Spirit Vision on Darren (his thought)",
+      "thought": true,
+      "text": "There was something around him. Faint. I could almost hear it.",
+      "say": "There was something around him. Faint. I could almost hear it.",
+      "secs": 5.13
+    },
+    {
+      "key": "dr52o7",
+      "who": "dr",
+      "at": "close",
+      "where": "closing up: the kopi brought to the table",
+      "thought": false,
+      "text": "Thanks. Sit, sit.",
+      "say": "Thanks. Sit, sit.",
+      "secs": 1.29
+    },
+    {
+      "key": "zv52o7",
+      "who": "zv",
+      "at": "turn",
+      "where": "the turn: after \"You know about these things, right?\"",
+      "thought": false,
+      "text": "How long has this been happening?",
+      "say": "How long has this been happening?",
+      "secs": 1.77
+    },
+    {
+      "key": "dr52o8",
+      "who": "dr",
+      "at": "turn",
+      "where": "the turn: he stops in the middle of a word",
+      "thought": false,
+      "text": "Few months. Since...",
+      "say": "Few months. Since...",
+      "secs": 1.56
+    },
+    {
+      "key": "zv52o8",
+      "who": "zv",
+      "at": "turn",
+      "where": "the turn: his eyes roll up",
+      "thought": false,
+      "text": "Darren? Darren!",
+      "say": "Darren? Darren!",
+      "secs": 1.93
+    },
+    {
+      "key": "zv52k3",
+      "who": "zv",
+      "at": "safe",
+      "where": "keep him safe: checking on him",
+      "thought": false,
+      "text": "Darren. Darren, can you hear me?",
+      "say": "Darren. Darren, can you hear me?",
+      "secs": 2.41
+    },
+    {
+      "key": "zv52k4",
+      "who": "zv",
+      "at": "safe",
+      "where": "keep him safe: the table moved away",
+      "thought": false,
+      "text": "Okay. Okay, I got you.",
+      "say": "Okay. Okay, I got you.",
+      "secs": 2.01
+    },
+    {
+      "key": "zv52k5",
+      "who": "zv",
+      "at": "safe",
+      "where": "keep him safe: laying him down",
+      "thought": false,
+      "text": "Come. Lie down. Slowly.",
+      "say": "Come. Lie down. Slowly.",
+      "secs": 2.73
+    },
+    {
+      "key": "zv52k6",
+      "who": "zv",
+      "at": "safe",
+      "where": "keep him safe: once he is lying down",
+      "thought": false,
+      "text": "Stay with me, Darren.",
+      "say": "Stay with me, Darren.",
+      "secs": 1.51
+    },
+    {
+      "key": "zv52k7",
+      "who": "zv",
+      "at": "safe",
+      "where": "keep him safe: his cold skin and the voice (his thought)",
+      "thought": true,
+      "text": "His body was ice cold. And it was talking. Not in any language I knew.",
+      "say": "His body was ice cold. And it was talking. Not in any language I knew.",
+      "secs": 7.21
+    },
+    {
+      "key": "zv52k8",
+      "who": "zv",
+      "at": "safe",
+      "where": "keep him safe: Spirit Vision on him, the first sight (his thought)",
+      "thought": true,
+      "text": "It's sitting right on his forehead.",
+      "say": "It's sitting right on his forehead.",
+      "secs": 2.33
+    },
+    {
+      "key": "zv52k9",
+      "who": "zv",
+      "at": "safe",
+      "where": "keep him safe: as he begins to draw it out",
+      "thought": false,
+      "text": "Okay. Let's try.",
+      "say": "Okay. Let's try.",
+      "secs": 1.9
+    },
+    {
+      "key": "zv52g1",
+      "who": "zv",
+      "at": "tug",
+      "where": "the tug of war: early",
+      "thought": false,
+      "text": "Come out.",
+      "say": "Come out.",
+      "secs": 1.57
+    },
+    {
+      "key": "zv52g2",
+      "who": "zv",
+      "at": "tug",
+      "where": "the tug of war: early",
+      "thought": false,
+      "text": "Let him go.",
+      "say": "Let him go.",
+      "secs": 1.29
+    },
+    {
+      "key": "zv52g3",
+      "who": "zv",
+      "at": "tug",
+      "where": "the tug of war: a hard pull",
+      "thought": false,
+      "text": "Come on... come on.",
+      "say": "Come on... come on.",
+      "secs": 2.65
+    },
+    {
+      "key": "zv52g4",
+      "who": "zv",
+      "at": "tug",
+      "where": "the tug of war: the middle",
+      "thought": false,
+      "text": "It's not moving.",
+      "say": "It's not moving.",
+      "secs": 1.21
+    },
+    {
+      "key": "zv52g5",
+      "who": "zv",
+      "at": "tug",
+      "where": "the tug of war: the middle",
+      "thought": false,
+      "text": "It just keeps pulling back.",
+      "say": "It just keeps pulling back.",
+      "secs": 2.33
+    },
+    {
+      "key": "zv52g6",
+      "who": "zv",
+      "at": "tug",
+      "where": "the tug of war: late, to it (it answers in its own language)",
+      "thought": false,
+      "text": "What do you want?",
+      "say": "What do you want?",
+      "secs": 1.37
+    },
+    {
+      "key": "zv52g7",
+      "who": "zv",
+      "at": "tug",
+      "where": "the tug of war: near the end",
+      "thought": false,
+      "text": "I can't hold it much longer.",
+      "say": "I can't hold it much longer.",
+      "secs": 2.87
+    },
+    {
+      "key": "zv52c4",
+      "who": "zv",
+      "at": "call",
+      "where": "the call: as Pho answers",
+      "thought": false,
+      "text": "Master, sorry to call so late. Something's got hold of my friend. I can't get it out.",
+      "say": "Master, sorry to call so late. Something's got hold of my friend. I can't get it out.",
+      "secs": 5.77
+    },
+    {
+      "key": "dr52c1",
+      "who": "dr",
+      "at": "call",
+      "where": "the call: coming back",
+      "thought": false,
+      "text": "What... what happened?",
+      "say": "What... what happened?",
+      "secs": 1.62
+    },
+    {
+      "key": "zv52c5",
+      "who": "zv",
+      "at": "call",
+      "where": "the call: after \"Whatever it thinks he owes.\"",
+      "thought": false,
+      "text": "Thank you, Master.",
+      "say": "Thank you, Master.",
+      "secs": 1.31
+    },
+    {
+      "key": "zv52t2",
+      "who": "zv",
+      "at": "teach",
+      "where": "the teaching: after \"That comes with cultivation.\"",
+      "thought": false,
+      "text": "I kept pulling, and it kept pulling back.",
+      "say": "I kept pulling, and it kept pulling back.",
+      "secs": 3.21
+    },
+    {
+      "key": "zv52t3",
+      "who": "zv",
+      "at": "teach",
+      "where": "the teaching: asking what it wanted",
+      "thought": false,
+      "text": "What does it want?",
+      "say": "What does it want?",
+      "secs": 1.37
+    },
+    {
+      "key": "zv52t4",
+      "who": "zv",
+      "at": "teach",
+      "where": "the teaching: after \"You will only get tired.\"",
+      "thought": false,
+      "text": "Yes, Master.",
+      "say": "Yes, Master.",
+      "secs": 0.89
+    },
+    {
+      "key": "zv52s1",
+      "who": "zv",
+      "at": "sit",
+      "where": "sit with him: as he sits up (R35)",
+      "thought": false,
+      "text": "Hey. You okay?",
+      "say": "Hey. You okay?",
+      "secs": 1.85
+    },
+    {
+      "key": "dr52s2",
+      "who": "dr",
+      "at": "sit",
+      "where": "sit with him: his answer (R36)",
+      "thought": false,
+      "text": "Ya... okay. Just very thirsty.",
+      "say": "Ya... okay. Just very thirsty.",
+      "secs": 3.53
+    },
+    {
+      "key": "dr52s3",
+      "who": "dr",
+      "at": "sit",
+      "where": "sit with him: the glass of water",
+      "thought": false,
+      "text": "Thanks, bro.",
+      "say": "Thanks, bro.",
+      "secs": 0.65
+    },
+    {
+      "key": "zv52s2",
+      "who": "zv",
+      "at": "sit",
+      "where": "sit with him: before the confession",
+      "thought": false,
+      "text": "Darren. Pho says you promised it something. You know what he means?",
+      "say": "Darren. Puu says you promised it something. You know what he means?",
+      "secs": 5.37
+    },
+    {
+      "key": "zv52s3",
+      "who": "zv",
+      "at": "ask",
+      "where": "after the confession, before his sight (R38)",
+      "thought": false,
+      "text": "Can I look at it?",
+      "say": "Can I look at it?",
+      "secs": 1.41
+    },
+    {
+      "key": "zv52s4",
+      "who": "zv",
+      "at": "ask",
+      "where": "the thread seen through his sight (R39)",
+      "thought": false,
+      "text": "It's still tied to you. Right into your chest.",
+      "say": "It's still tied to you. Right into your chest.",
+      "secs": 3.21
+    },
+    {
+      "key": "dr52s4",
+      "who": "dr",
+      "at": "ask",
+      "where": "the thread: before the question",
+      "thought": false,
+      "text": "So what do I do now?",
+      "say": "So what do I do now?",
+      "secs": 2.19
     }
   ]
 }

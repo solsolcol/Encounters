@@ -358,5 +358,347 @@
   "takes": 3,
   "prompt": "[haunted] I told him to keep it. I was wrong.",
   "text": "I told him to keep it. I was wrong."
+ },
+ {
+  "key": "zv52o3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[friendly] No problem. What's going on?",
+  "text": "No problem. What's going on?"
+ },
+ {
+  "key": "dr52o4",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[friendly] Come in first. Help me close up, then we talk.",
+  "text": "Come in first. Help me close up, then we talk."
+ },
+ {
+  "key": "zv52o4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[warm] Still better than before, right?",
+  "text": "Still better than before, right?"
+ },
+ {
+  "key": "dr52o5",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[tired] Ya. Three years ago I almost closed down already.",
+  "text": "Ya. Three years ago I almost closed down already."
+ },
+ {
+  "key": "zv52o5",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[curious] That amulet by your till. Where's it from?",
+  "text": "That amulet by your till. Where's it from?"
+ },
+ {
+  "key": "dr52o6",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[evasive] That one? Long story lah.",
+  "text": "That one? Long story lah."
+ },
+ {
+  "key": "zv52o6",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[uneasy] There was something around him. Faint. I could almost hear it.",
+  "text": "There was something around him. Faint. I could almost hear it."
+ },
+ {
+  "key": "dr52o7",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[friendly] Thanks. Sit, sit.",
+  "text": "Thanks. Sit, sit."
+ },
+ {
+  "key": "zv52o7",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[concerned] How long has this been happening?",
+  "text": "How long has this been happening?"
+ },
+ {
+  "key": "dr52o8",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[hesitant] Few months. Since...",
+  "text": "Few months. Since..."
+ },
+ {
+  "key": "zv52o8",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[alarmed] Darren? Darren!",
+  "text": "Darren? Darren!"
+ },
+ {
+  "key": "zv52k3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[urgent] Darren. Darren, can you hear me?",
+  "text": "Darren. Darren, can you hear me?"
+ },
+ {
+  "key": "zv52k4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[urgent] Okay. Okay, I got you.",
+  "text": "Okay. Okay, I got you."
+ },
+ {
+  "key": "zv52k5",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[gentle] Come. Lie down. Slowly.",
+  "text": "Come. Lie down. Slowly."
+ },
+ {
+  "key": "zv52k6",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[worried] Stay with me, Darren.",
+  "text": "Stay with me, Darren."
+ },
+ {
+  "key": "zv52k7",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[uneasy] His body was ice cold. And it was talking. Not in any language I knew.",
+  "text": "His body was ice cold. And it was talking. Not in any language I knew."
+ },
+ {
+  "key": "zv52k8",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[awed] It's sitting right on his forehead.",
+  "text": "It's sitting right on his forehead."
+ },
+ {
+  "key": "zv52k9",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[determined] Okay. Let's try.",
+  "text": "Okay. Let's try."
+ },
+ {
+  "key": "zv52g1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[strained] Come out.",
+  "text": "Come out."
+ },
+ {
+  "key": "zv52g2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[strained] Let him go.",
+  "text": "Let him go."
+ },
+ {
+  "key": "zv52g3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[strained] Come on... come on.",
+  "text": "Come on... come on."
+ },
+ {
+  "key": "zv52g4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[frustrated] It's not moving.",
+  "text": "It's not moving."
+ },
+ {
+  "key": "zv52g5",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[frustrated] It just keeps pulling back.",
+  "text": "It just keeps pulling back."
+ },
+ {
+  "key": "zv52g6",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[desperate] What do you want?",
+  "text": "What do you want?"
+ },
+ {
+  "key": "zv52g7",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[exhausted] I can't hold it much longer.",
+  "text": "I can't hold it much longer."
+ },
+ {
+  "key": "zv52c4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[desperate] Master, sorry to call so late. Something's got hold of my friend. I can't get it out.",
+  "text": "Master, sorry to call so late. Something's got hold of my friend. I can't get it out."
+ },
+ {
+  "key": "dr52c1",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[dazed] What... what happened?",
+  "text": "What... what happened?"
+ },
+ {
+  "key": "zv52c5",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[grateful] Thank you, Master.",
+  "text": "Thank you, Master."
+ },
+ {
+  "key": "zv52t2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[tired] I kept pulling, and it kept pulling back.",
+  "text": "I kept pulling, and it kept pulling back."
+ },
+ {
+  "key": "zv52t3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[curious] What does it want?",
+  "text": "What does it want?"
+ },
+ {
+  "key": "zv52t4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[humble] Yes, Master.",
+  "text": "Yes, Master."
+ },
+ {
+  "key": "zv52s1",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[concerned] Hey. You okay?",
+  "text": "Hey. You okay?"
+ },
+ {
+  "key": "dr52s2",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[weak] Ya... okay. Just very thirsty.",
+  "text": "Ya... okay. Just very thirsty."
+ },
+ {
+  "key": "dr52s3",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[weak] Thanks, bro.",
+  "text": "Thanks, bro."
+ },
+ {
+  "key": "zv52s2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[gentle] Darren. Puu says you promised it something. You know what he means?",
+  "text": "Darren. Pho says you promised it something. You know what he means?"
+ },
+ {
+  "key": "zv52s3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[gentle] Can I look at it?",
+  "text": "Can I look at it?"
+ },
+ {
+  "key": "zv52s4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[uneasy] It's still tied to you. Right into your chest.",
+  "text": "It's still tied to you. Right into your chest."
+ },
+ {
+  "key": "dr52s4",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[frightened] So what do I do now?",
+  "text": "So what do I do now?"
  }
 ]
