@@ -9499,3 +9499,18 @@ No shadowBlur anywhere: on a phone it is the slow path.
 - A pose switched in one frame is a jerk even inside a film: Darren's Idle to his walk at the door (his hand 24 cm in one
   0.05 s step). Blend one take into the next with pose()'s second take and a smooth weight.
 
+
+## A thing laid on another, and a thing turned over (v30.0, e5c2 build 13's debug, 5 Dec 2026)
+
+- A thing laid by its LOWEST point rests on whatever part reaches lowest, which is not always the part that rests. Every café
+  chair put up on a table was turned over and set by its bounding box's floor: it stood on the tip of its back with its
+  seat 0.39 m over the marble, in every film and play since build 1, and no check saw it (the clip scan reads crossings, not
+  gaps). Find the surface that should touch from the model's own points (a slice of its points at each height: the chair's
+  seat is the last full-width slice, 0.453 m; dbg-chairgeo reads a prepared file with gltf-transform) and lay that on the
+  other thing; then photograph it from the side at a sitter's eye.
+- A thing turned over about its base sweeps everything above the base through what lies beside it. The two chairs he puts up
+  turned about their feet as they came across, and their seats and backs went through the table's top for a fifth of the
+  lift. Turn about the middle (m.position = c - R c, so the group's own place is where it is laid), raise it clear first,
+  and measure every point against the solid it passes at each twentieth of the motion: a still at each end shows neither.
+- A model laid in a place it was never laid before is placed by its parts' extents, not by eye: two seats on one 0.70 m table
+  meet only if each overhangs it, and a back hangs clear of an edge only if the upright's INNER face is past it.
