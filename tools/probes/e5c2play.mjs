@@ -13,14 +13,15 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
-const VIEW = process.env.VIEW || 'phone', PHONE = VIEW === 'phone';
-const W0 = PHONE ? 390 : 1280, H0 = PHONE ? 844 : 800;
+/* (build 13's debug: VIEW=low, a low-resolution phone, 360 x 780 points at two pixels a point, as e4c3beats.mjs's) */
+const VIEW = process.env.VIEW || 'phone', LOW = VIEW === 'low', PHONE = VIEW === 'phone' || LOW;
+const W0 = LOW ? 360 : PHONE ? 390 : 1280, H0 = LOW ? 780 : PHONE ? 844 : 800;
 const OUT = (process.env.OUT || '/tmp/e5c2play') + '-' + VIEW;
 fs.mkdirSync(OUT, { recursive: true });
 const PART = (process.env.PART || 'close,safe,tug,sit,ask').split(',');   // (build 13: closing up first)
 const PICS = process.env.PICS !== '0', OPT = process.env.OPT || 'A', PLAYFILMS = process.env.FILMS === 'play';
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }
+const ctx = await b.newContext(PHONE ? { viewport: { width: W0, height: H0 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }
                                      : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 const p = await ctx.newPage(); const errs = [];
 if (process.env.CHFILE) { const CHSRC = fs.readFileSync(process.env.CHFILE, 'utf8');
