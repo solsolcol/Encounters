@@ -9481,3 +9481,21 @@ the full screen with smoothing on (the scaling IS the blur), the light one with 
 parts that must be crisp (the bright line where a streak begins, so a press can be timed) are drawn at full size on top.
 And never clip a blurred layer with a hard rectangle: erase it with a gradient ('destination-out') where it must fade.
 No shadowBlur anywhere: on a phone it is the slow path.
+
+## A talking take looped, and the shot that watches it (v30.0, e5c2 builds 11 and 12, 5 Dec 2026)
+
+- A window cut from a take loops only if its ends meet. Darren's films played 0.4 to 3.6 s of his seated talk and jumped back
+  every 3.2 s: 286 degrees summed over his bones at the jump, his head about 26 degrees and his hands up to 40 cm in one
+  frame, which Chad saw as "loop in a very abrupt jerky manner". tools/probes/e5c2loop.mjs measures a take's seam and its
+  best windows (pose and speed both); the whole take's own seam was 0.4. Loop the whole take, on one clock through each
+  stretch of speaking (never restarting at each line inside it), eased in and out of the rest; begin each stretch where the
+  take faces front.
+- A take played whole shows its whole travel, and a close shot made for a slice may not hold it. Read a head's place on the
+  screen from its own bones (Head, its crown head_end, its face headfront: e5c2films.mjs HEADX=1), never from skinned
+  points computed on the CPU (on this rig getVertexPosition and localToWorld land metres from where the head is drawn);
+  and even the bones' read sat about 0.15 of the half-width off the drawn head: it finds the worst moments, the full-size
+  picture at each of them decides. Aim at the middle of the head's travel (a head damp about the take's own middle holds
+  it to one side), then open the lens until the travel fits, phone and desktop each by its own pictures.
+- A pose switched in one frame is a jerk even inside a film: Darren's Idle to his walk at the door (his hand 24 cm in one
+  0.05 s step). Blend one take into the next with pose()'s second take and a smooth weight.
+

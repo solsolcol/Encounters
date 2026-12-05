@@ -9791,7 +9791,7 @@ What the baseline contains, by release:
   walk check from where getting up stands him. Measured and taken back: thicker far threads (the "dashes" are the vision
   layer's unsmoothed steps, an engine matter listed for him).
 
-- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 10, deploy `6b1333c06a6fc183d0e5b037`).**
+- **v30.0 (4 Dec 2026; LIVE from build 1, deploy `6b12b8969511a0ce473263d0`, to build 12, deploy `6b13abf51a843c609728cdf2`).**
   EPISODE 5 CHAPTER 2, *The Language I Couldn't Understand* (S1·17, case five, his third year): a friend taken over in his
   own café after closing, the tug of war he cannot win, Grandmaster Pho on a video call from Thailand, Thep and Pee, the
   Yin amulet's unkept promise. Plan docs/V30.0-E5C2-PLAN.md (§0 his words, R0 to R22), tracker docs/V30.0-E5C2-BUILD.md
@@ -9865,6 +9865,14 @@ What the baseline contains, by release:
   every 0.05 s through the opening); Meshy's whole take loops as it comes (its end meets its start), on one clock through
   each stretch of his speaking, eased in and out of his rest. Learned: a take cut to a window is a loop only if the window's
   ends meet; measure the seam (tools/probes/e5c2loop.mjs) before choosing one, and prefer the take whole.
+  BUILD 12 (the same day, deploy `6b13abf51a843c609728cdf2`), build 11's checks, mine: each stretch of his speaking begins
+  the take where it faces his front; his walk from the door eased out of standing (it had switched in one frame); and the
+  close shots of him talking hold his whole head on a phone and a desktop. His head had passed a phone's edge in every one
+  of them, in build 10 as well (its slice), found only now by reading his head's own bones on the screen
+  every 0.05 s and then photographing each shot's worst moments: the shots aimed at the middle of his head's travel (his
+  talk leans it to one side), the phone's lenses opened to 48 to 50, a desktop's 3 degrees. Learned: a living head's place
+  on the screen is read from its bones (on this rig the skin's points come back offset on the CPU), and even the bones are
+  only a lead: the full-size picture at the worst moment decides.
 
 ## The sheet, version by version
 
