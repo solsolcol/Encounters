@@ -93,7 +93,9 @@
     u52phi4: 'Ngoh khruam… motuu ngaa.', u52phi6: 'Tosa… khalim… tosa.',
     u52pho1: 'Ngarueh. Tosa, iya… Khalim moreh, sawiang thila.', u52pho2: 'Saruem… saruem. Sawiang thila. Ruunga nureh.',
     u52pho3: 'Ruunga. Ruunga, nureh.' };
-  const PHI_MEANS = { u52phi1: 'He promised. He never came back.' };
+  /* (PHI_MEANS, the one meaning the teaching gives in English, is read from DATA.words.phiMeaning after DATA: a sentence the
+     player reads, so on the sheet with every other (R48's debug, words lens); the made-up words above are the takes' own, as
+     a voice line's are, and change only with the takes) */
   const PHI_SECS = { u52phi1: 5.06, u52phi2: 3.38, u52phi3: 2.82, u52phi4: 4.42, u52phi5: 8.66, u52phi6: 3.54,
                      u52pho1: 4.97, u52pho2: 5.05, u52pho3: 2.97 };
 
@@ -253,7 +255,10 @@
       hotTap: 'Fill a glass',
       hotSit: 'Sit down',
       /* (the decision's thing to press, the amulet set on the table between them; mine) */
-      hotAmulet: 'The amulet'
+      hotAmulet: 'The amulet',
+      phiMeaning: 'He promised. He never came back.'
     },
     sayPrefix: 'zv52'
   };
+  /* the meaning the teaching lays under the Phi's words (DATA.words: the sheet's) */
+  const PHI_MEANS = { u52phi1: DATA.words.phiMeaning };
