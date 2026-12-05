@@ -1107,7 +1107,7 @@
       } else if (st === 'cine') WORLD.trainsAt(WORLD.trainFilmT());
     }
     function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); sightTick(); }
-    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); mrtTick(wdt, st); }
+    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); mrtTick(wdt, st); frontFaces(cast.darren); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
        test's later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is

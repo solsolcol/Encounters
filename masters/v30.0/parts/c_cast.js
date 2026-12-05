@@ -159,6 +159,16 @@
       }
     }
 
+    /* (R48's debug, build 13: his bodies come from Meshy marked to be drawn from both sides, so where his arm presses into his
+       side in the seated talk, the inside of his skin pushed out through it: a pale jagged patch under his left arm in ending
+       B's close shot, there since build 12 at least (photographed; gone with his faces drawn from the front only, nothing
+       opened behind it: a closed body has no inside to show). Every level of his body drawn from the front: read each frame
+       (fxTick), as the full body is added only when a film first comes close to him (the copied people's fullOn) */
+    function frontFaces(P) {
+      if (!P || !P.ready || !P.lv) return;
+      for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.side !== THREE.FrontSide) { m.side = THREE.FrontSide; m.needsUpdate = true; }
+    }
+
     /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
     function lieTilt(P, on) { if (!P || !P.model) return; if (on && P.lieQuat) P.model.quaternion.copy(P.lieQuat); else P.model.quaternion.identity(); }
 
