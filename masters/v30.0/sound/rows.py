@@ -13,6 +13,13 @@ def dur(n):
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                  os.path.join(ROOT, 'assets', 'audio-opus', n + '.ogg')], capture_output=True, text=True, check=True).stdout)
 names = sorted(n for n, o in P.items() if not n.startswith('_') and o['kind'] != 'notmade')
+# (build 13, R30 to R46: the sounds made by batch13.py, its PICKS read as written, never run here)
+import ast
+_t = ast.parse(open(os.path.join(R, 'batch13.py')).read())
+B13 = next(ast.literal_eval(n.value) for n in _t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'PICKS')
+for n, (take, lv, how) in B13.items():
+    P[n] = {'kind': 'fx', 'where': 'build 13 (R30 to R46): ' + ('the Phi\'s language through Darren' if how == 'phi' and n.startswith('u52phi') else 'its growl through Darren' if how == 'phi' else 'Grandmaster Pho whispering the Phi\'s language, through the phone' if how == 'tel' else 'see masters/v30.0/sound/batch13.py') + f' (from {take}, loudest 50 ms {lv} dBFS)'}
+names = sorted(n for n, o in P.items() if not n.startswith('_') and o['kind'] != 'notmade')
 out = ["// v30.0 · episode 5 chapter 2 (e5c2): its effects, beds and music (masters/v30.0/sound/picks.json, make.sh). Every row's gain is 1,",
        "// as v29.0's: a cue's volume is set where it is cued (the suggested volume and what each is for in the comment).",
        "// masters/v30.0/voices/install.py puts them in STING_SAMPLE between E5C2 FX markers (the coordinator runs it).",

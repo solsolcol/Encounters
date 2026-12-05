@@ -42,7 +42,7 @@ for o in json.load(open(os.path.join(R, 'sfx.json'))):
     if kind == 'fx': d['hit'] = hit(k, cut)
     d['why'] = why; P[n] = d
 M = json.load(open(os.path.join(R, 'music.json')))
-LOOPS = {'u52m3tug': (36, 2), 'u52m6conf': (40, 3)}
+LOOPS = {'u52m3tug': (36, 2), 'u52m6conf': (40, 3), 'u52m6after': (36, 3)}
 for o in M:
     n = o['name']; takes = [f"{n}_{'abcd'[i]}" for i in range(o['takes']) if f"{n}_{'abcd'[i]}" in ms]
     if not takes: continue
@@ -91,5 +91,7 @@ for n, w in NOTMADE.items(): P[n] = {'kind': 'notmade', 'why': 'NOT MADE: ' + w}
 for n, (f, w, y) in COPY.items(): P[n] = {'kind': 'copy', 'from': f, 'where': w, 'why': y + ": a COPY under this chapter's name, byte for byte (v7.1)"}
 for n, t in json.load(open(os.path.join(R, 'tails.json'))).items() if os.path.exists(os.path.join(R, 'tails.json')) else []:
     if n in P: P[n]['tail'] = t; P[n]['why'] += f'; it ended on its own sound: its last {t} s faded'
+# (R23: the rhythm game's music is picked by its beat, sound/beat.py, not here: its pick is kept as it stands)
+if 'u52m3beat' in old: P['u52m3beat'] = old['u52m3beat']
 json.dump(dict(sorted(P.items())), open(os.path.join(R, 'picks.json'), 'w'), indent=1, ensure_ascii=False)
 print(len(P), 'picks;', sum(1 for v in P.values() if v.get('harm')), 'harmonised;', sum(1 for v in P.values() if v.get('kind') == 'copy'), 'copies')

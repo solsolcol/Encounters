@@ -45,3 +45,35 @@
 2026-12-04T12:57:53Z u52run 2 takes eleven_text_to_sound_v3 5 s node rnrmFrTJtb1NB04LegcB gens hxNMStAKFeDdLPxPsVZ6 uXgi0GmVyu5FOeAE976g 33 credits
 2026-12-04T12:57:53Z u52door 2 takes eleven_text_to_sound_v3 2.5 s node 5EZVgTezWZH7H9ZgmYp0 gens a4Dj4E5u6TzKeTbMYwUK lY1uzpG2Ub7MQd4uiKgL 17 credits
 2026-12-04T19:39:03Z u52m3beat 2 takes eleven_music_v2_5 100 s instrumental node Mnwe2PeknJktWiWZ4PT8 gens mo90eE170JbWg9YD1rYQ QGqHCqmDDymuhKkhrmCu 3000 credits (M3 the rhythm tug of war, R23)
+2026-12-05T16:42:12Z u52phi1 3 takes eleven_v4 Kai [whispers][menacing] node dJwfBo5vIIoNVcSeTKla gens eVQcIKHvZ43hW457EC1T XSGqTmozNcMndIXF0L0G dhqL7hwcHsKmdSXtJJ0t 195 credits (R44-R46: the Phi language through Darren's voice)
+2026-12-05T16:42:12Z u52pho1 3 takes eleven_v4 Pho [whispers][calm] node oYrUa84LuWHUogVrHZgz gens XQlF9HPMY6uKKiH3y6Oz f3FYMHw3iU57lApzjYzG 3HVwMoJf6qLVysQFTiw0 204 credits (R45/R46: Pho whispering the Phi language)
+2026-12-05T16:42:12Z u52phi2 3 takes eleven_v4 Kai [whispers][menacing] node 0CwIWxWnarGfyR8nbV5K 147 credits
+2026-12-05T16:42:13Z u52phi3 3 takes eleven_v4 Kai [raspy][angry] node SwdRxBusBbogScXdduXF 117 credits
+2026-12-05T16:42:13Z u52phi4 3 takes eleven_v4 Kai [whispers][menacing] node WWl97bghQahufn2Pzwjo 159 credits
+2026-12-05T16:42:14Z u52phi5 3 takes eleven_v4 Kai [whispers] node BHnocq6hv7EqqcYvGfON 327 credits
+2026-12-05T16:42:14Z u52phi6 3 takes eleven_v4 Kai [whispers][sad] node wqpki5512yQXQXXhZrWs 120 credits
+2026-12-05T16:42:15Z u52pho2 3 takes eleven_v4 Pho [whispers][calm] node bkWJXcEk1xQgWtUm243c 174 credits
+2026-12-05T16:42:15Z u52pho3 3 takes eleven_v4 Pho [whispers][firm] node hVbmWYo11QzZfB1H9vwc 120 credits
+2026-12-05T16:44:35Z u52rspawn 4 takes eleven_text_to_sound_v3 0.9 s node yAutl3pDXlNX3CaPT4uS 12 credits (R33: each streak as it comes)
+2026-12-05T16:44:35Z u52wraith 4 takes eleven_text_to_sound_v3 2.2 s node ayvXM3ftWoQseGV8lIVs 28 credits (R33: a bar cleared, a piece of it torn away)
+2026-12-05T16:44:36Z u52rmiss 4 takes eleven_text_to_sound_v3 1.5 s node RddNHhDJWgECuaaNXhDc 20 credits (R33: a miss, it yanks back)
+2026-12-05T16:45:18Z u52rgood 3 takes eleven_text_to_sound_v3 1.2 s node HhjHYuc1ap3GYAw8XPho 12 credits (R33: a clean pull)
+2026-12-05T16:45:18Z u52roff 3 takes eleven_text_to_sound_v3 1.2 s node Z2964lcf9BqjZAIkR6Sb 12 credits (R33: an off timing)
+2026-12-05T16:45:19Z u52sttug 3 takes eleven_text_to_sound_v3 3.5 s node wOyMfABRVu8iOwjin1il 36 credits (R42: the tug begins)
+2026-12-05T16:45:19Z u52stspent 3 takes eleven_text_to_sound_v3 3.5 s node 1L82HgZa787Etyz8FTBq 36 credits (R42: his strength gone)
+2026-12-05T16:45:39Z u52stlook 3 takes eleven_text_to_sound_v3 2.5 s node Eu4jEfn5frOhl0RS1yZm 24 credits (R44: the first sight of it)
+2026-12-05T16:45:39Z u52stthread 3 takes eleven_text_to_sound_v3 3 s node BN9wWTDj0BKi7yWcEV3L 30 credits (R39: the thread seen)
+2026-12-05T16:45:39Z u52sttrans 3 takes eleven_text_to_sound_v3 3 s node 0TVIerHQBiM1KvZvlnec 30 credits (R44: the translation)
+2026-12-05T16:45:40Z u52stcold 3 takes eleven_text_to_sound_v3 2 s node ElV4ynukDSWRLYG7ifyJ 21 credits (R42: his cold skin)
+2026-12-05T16:46:07Z u52stback 3 takes eleven_text_to_sound_v3 3 s node CwMPikV8DWN7uvR2ZixF 30 credits (R42: Darren comes back)
+2026-12-05T16:46:07Z u52flicker 3 takes eleven_text_to_sound_v3 2 s node JLNl1cNI2dKI6OHekr6J 21 credits (R42: the lights dip as it answers)
+2026-12-05T16:46:07Z u52rattle 3 takes eleven_text_to_sound_v3 2 s node prmuNift25vTvZye9vLO 21 credits (R42: the cups rattle)
+2026-12-05T16:46:08Z u52stbin 3 takes eleven_text_to_sound_v3 2.5 s node fGHshnBOKzlvaKqH7klP 24 credits (R42: ending C, it answers from the bin)
+2026-12-05T16:46:08Z u52stcall 3 takes eleven_text_to_sound_v3 2.5 s node wgQPcVI5iq5eFYsOc4hG 24 credits (R42: ending D, Darren's call)
+2026-12-05T16:46:52Z u52drg1 4 takes eleven_v4 Kai [groaning in pain] node vVJ18x56BkMcs0VGrOeb 152 credits (R33/R34: Darren's groans)
+2026-12-05T16:46:52Z u52drg2 4 takes eleven_v4 Kai [growls] node fEXTpjfgGgAXiRiPg99q 104 credits (R33: it growls through him)
+2026-12-05T16:46:53Z u52drg3 4 takes eleven_v4 Kai [groans] node BWGCnTSsEz5WNK0Ay042 92 credits (R34: soft groans while he lies)
+2026-12-05T16:46:53Z u52phi4 3 takes eleven_v4 Kai [whispers][menacing] node N4czOVgJyljFAviip3VE 183 credits (the first take set heard 'We're here' in all three: refused, raw/refused/)
+2026-12-05T16:46:54Z u52pho2 3 takes eleven_v4 Pho [whispers][calm] node M4F1yFn26I2yY8GQnEzA 192 credits (the first set heard 'Yeah, yeah': refused, raw/refused/)
+2026-12-05T16:46:54Z u52m6after 2 takes eleven_music_v2_5 45 s instrumental node z1guWFBAkKmMC60IUTqA 1350 credits (R42: after the call, a tired calm)
+2026-12-05T16:54:16Z u52phi2 3 takes eleven_v4 Kai [whispers][menacing] node KmN41VtQe4AFZfY2i4m6 147 credits (the first asking, 'Hruu sawiang', heard 'Who's so young?' through the spirit's chain: refused, raw/refused/)

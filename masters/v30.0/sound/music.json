@@ -87,5 +87,14 @@
    "mo90eE170JbWg9YD1rYQ",
    "QGqHCqmDDymuhKkhrmCu"
   ]
+ },
+ {
+  "name": "u52m6after",
+  "secs": 45,
+  "loop": true,
+  "takes": 2,
+  "where": "M6a After the call (R42): sitting with Darren after the call, a tired calm before the confession (a play loop under the water and the sit; the confession's M6 takes over at his question)",
+  "prompt": "A fragile, tired calm after a long ordeal, late at night in a small cafe: a soft felt piano playing a few slow, gentle notes with long spaces between them, a faint warm low pad, a hint of unease that has not fully gone. Loopable: a steady level from its first second to its last, no build and no ending. Instrumental only: no singing, no choir, no humming, no vocals of any kind.",
+  "model": "eleven_music_v2_5"
  }
 ]

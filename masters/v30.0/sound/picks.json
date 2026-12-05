@@ -170,6 +170,12 @@
   "where": "M2 The Turn: the friend stops mid-word, the cup rattles, his eyes roll up (the opening film's last 25 s, into play)",
   "why": "b: 92 % where a phone plays, median -33.0 dBFS, holes in its body none (a 56 %, holes none, c 13 %, holes none)"
  },
+ "u52m3beat": {
+  "kind": "music",
+  "take": "u52m3beat_a",
+  "where": "M3b The Tug of War as a rhythm game (R23, R24): its own music from START, every bar on its beat (sound/beat.py: 120.02 beats a minute, the first at 0.479 s), cut off by the tug's end",
+  "why": "a: 120.02 beats a minute and steady in every 20 s window (119.93 to 120.06; its phase against the whole grid within 6 ms but for one window whose off-beats ran stronger), its beat clear (comb 6.7), and it builds 2.5 dB to the end as the bars quicken; b beats at 60 (half time) and its phase wandered 0.49 s and 0.24 s in its first 40 s, its level flat. Encoded with nothing cut from its head, so its grid stands where beat.py found it"
+ },
  "u52m3tug": {
   "kind": "mbed",
   "take": "u52m3tug_b",
@@ -189,6 +195,14 @@
   "take": "u52m5lift_b",
   "where": "M5 The Lift: Pho's murmur reaches the cafe as gold and the dark lifts off the friend's forehead",
   "why": "b: 78 % where a phone plays, median -20.2 dBFS, holes in its body [2] (a 14 %, holes [31, 32, 33], c 54 %, holes none)"
+ },
+ "u52m6after": {
+  "kind": "mbed",
+  "take": "u52m6after_a",
+  "secs": 36,
+  "start": 3,
+  "where": "M6a After the call (R42): sitting with Darren after the call, a tired calm before the confession (a play loop under the water and the sit; the confession's M6 takes over at his question)",
+  "why": "a: 99 % where a phone plays, median -15.2 dBFS, holes in its body none (b 96 %, holes [31, 32]); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade)"
  },
  "u52m6conf": {
   "kind": "mbed",
@@ -348,11 +362,5 @@
   "from": "u5murmur3",
   "where": "the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)",
   "why": "DECLARED REUSE (the plan's 11): episode 4 chapter 5's u5murmur3, his own wordless trance murmur, byte for byte under this chapter's name (v7.1)"
- },
- "u52m3beat": {
-  "kind": "music",
-  "take": "u52m3beat_a",
-  "where": "M3b The Tug of War as a rhythm game (R23, R24): its own music from START, every bar on its beat (sound/beat.py: 120.02 beats a minute, the first at 0.479 s), cut off by the tug's end",
-  "why": "a: 120.02 beats a minute and steady in every 20 s window (119.93 to 120.06; its phase against the whole grid within 6 ms but for one window whose off-beats ran stronger), its beat clear (comb 6.7), and it builds 2.5 dB to the end as the bars quicken; b beats at 60 (half time) and its phase wandered 0.49 s and 0.24 s in its first 40 s, its level flat. Encoded with nothing cut from its head, so its grid stands where beat.py found it"
  }
 }

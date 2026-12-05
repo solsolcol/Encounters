@@ -15,9 +15,17 @@
   u52door: ['u52door', 1],          // fx, 2.49 s, cue ~0.8: the opening and ending D: the cafe's glass door pushed open (a small bell); its hit at 0.0 s
   u52drone: ['u52drone', 1],        // loop, 11.63 s, cue ~0.7: the turn and play: the low drone that takes the fridge's place (Spirit Vision's presence)
   u52espresso: ['u52espresso', 1],  // fx, 6.05 s, cue ~0.8: the cafe: the espresso machine ticking and hissing softly as it cools after closing; its hit at 0.92 s
+  u52flicker: ['u52flicker', 1],    // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52flicker_b, loudest 50 ms -20 dBFS)
   u52fridge: ['u52fridge', 1],      // loop, 9.63 s, cue ~0.7: the cafe: a drinks fridge's hum (the opening; drops out under the drone at the turn)
   u52gecko: ['u52gecko', 1],        // copy, 2.01 s, cue ~0.8: Thailand: a gecko (with u52bthai); the cafe now and then
   u52glass: ['u52glass', 1],        // fx, 1.21 s, cue ~0.8: sit with him: the glass set down on the table; its hit at 0.0 s
+  u52grl1: ['u52grl1', 1],          // fx, 3.70 s, cue ~0.8: build 13 (R30 to R46): its growl through Darren (from u52drg2_a, loudest 50 ms -15 dBFS)
+  u52grl2: ['u52grl2', 1],          // fx, 4.02 s, cue ~0.8: build 13 (R30 to R46): its growl through Darren (from u52drg2_b, loudest 50 ms -15 dBFS)
+  u52grl3: ['u52grl3', 1],          // fx, 4.02 s, cue ~0.8: build 13 (R30 to R46): its growl through Darren (from u52drg2_c, loudest 50 ms -15 dBFS)
+  u52grn1: ['u52grn1', 1],          // fx, 2.57 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_a, loudest 50 ms -16 dBFS)
+  u52grn2: ['u52grn2', 1],          // fx, 2.41 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_b, loudest 50 ms -16 dBFS)
+  u52grn3: ['u52grn3', 1],          // fx, 2.57 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_c, loudest 50 ms -16 dBFS)
+  u52grn4: ['u52grn4', 1],          // fx, 2.65 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_d, loudest 50 ms -16 dBFS)
   u52hawker: ['u52hawker', 1],      // fx, 9.74 s, cue ~0.8: across the road: a hawker centre's clatter (ending A as it switches on at first light; far, through glass); its hit at 3.72 s
   u52heart: ['u52heart', 1],        // copy, 1.01 s, cue ~0.8: the tug of war: his heart (kit.pulse)
   u52koel: ['u52koel', 1],          // copy, 3.01 s, cue ~0.8: ending A: first light, a koel
@@ -27,25 +35,62 @@
   u52m3tug: ['u52m3tug', 1],        // mbed, 34.41 s, cue ~0.7: M3 The Tug of War: under the minigame, a loop (the 10:14 to 10:57 clock) (a loop)
   u52m4call: ['u52m4call', 1],      // music, 60.01 s, cue ~0.7: M4 The Call: spent on the floor, the video call to Thailand, Pho watching (about 2 min, under the call before the murmur)
   u52m5lift: ['u52m5lift', 1],      // music, 45.01 s, cue ~0.7: M5 The Lift: Pho's murmur reaches the cafe as gold and the dark lifts off the friend's forehead
+  u52m6after: ['u52m6after', 1],    // mbed, 35.13 s, cue ~0.7: M6a After the call (R42): sitting with Darren after the call, a tired calm before the confession (a play loop under the water and the sit; the confession's M6 takes over at his question) (a loop)
   u52m6conf: ['u52m6conf', 1],      // mbed, 40.13 s, cue ~0.7: M6 The Confession: sitting with him, the water, his confession and the amulet set down (a loop) (a loop)
   u52m7endA: ['u52m7endA', 1],      // music, 50.01 s, cue ~0.7: M7 Ending A: kept safe on the top shelf, Pho's voice note, the window at first light (warm)
   u52m7endB: ['u52m7endB', 1],      // music, 50.01 s, cue ~0.7: M7 Ending B: the call to the maker, Pho stepping in first, a lesson in waiting (thoughtful)
   u52m7endC: ['u52m7endC', 1],      // music, 50.01 s, cue ~0.7: M7 Ending C: thrown in the bin in the back lane, the pressure, brought back in, a long night (heavy)
   u52m7endD: ['u52m7endD', 1],      // music, 50.01 s, cue ~0.7: M7 Ending D: kept for the shop, the bus stop, the phone call, running back (dark, urgent, then sorrowful)
   u52m8card: ['u52m8card', 1],      // music, 35.01 s, cue ~0.7: M8 The Lesson: under the lesson card
+  u52moan1: ['u52moan1', 1],        // fx, 3.37 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg3_a, loudest 50 ms -20 dBFS)
+  u52moan2: ['u52moan2', 1],        // fx, 3.37 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg3_c, loudest 50 ms -20 dBFS)
+  u52moan3: ['u52moan3', 1],        // fx, 3.45 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg3_d, loudest 50 ms -20 dBFS)
   u52moto: ['u52moto', 1],          // copy, 3.32 s, cue ~0.8: the street: a motorbike passing far off
   u52mynah: ['u52mynah', 1],        // copy, 4.01 s, cue ~0.8: ending A: first light, mynas
   u52oof: ['u52oof', 1],            // fx, 1.36 s, cue ~0.8: the tug of war: the breath knocked out of him on a surge held through; its hit at 0.57 s
   u52pant: ['u52pant', 1],          // fx, 6.01 s, cue ~0.8: the call's start: spent against the counter, breathing hard (as after a run); its hit at 4.62 s
   u52pee: ['u52pee', 1],            // loop, 11.63 s, cue ~0.7: THE PEE'S MURMUR: low, guttural, wordless, close and wrong (Spirit Vision over him in play; the drone's voice; ending C's and D's return)
+  u52phi1: ['u52phi1', 1],          // fx, 5.06 s, cue ~0.8: build 13 (R30 to R46): the Phi's language through Darren (from u52phi1_a, loudest 50 ms -15 dBFS)
+  u52phi2: ['u52phi2', 1],          // fx, 3.38 s, cue ~0.8: build 13 (R30 to R46): the Phi's language through Darren (from u52phi2_b, loudest 50 ms -15 dBFS)
+  u52phi3: ['u52phi3', 1],          // fx, 2.82 s, cue ~0.8: build 13 (R30 to R46): the Phi's language through Darren (from u52phi3_c, loudest 50 ms -13 dBFS)
+  u52phi4: ['u52phi4', 1],          // fx, 4.42 s, cue ~0.8: build 13 (R30 to R46): the Phi's language through Darren (from u52phi4_b, loudest 50 ms -15 dBFS)
+  u52phi5: ['u52phi5', 1],          // fx, 8.66 s, cue ~0.8: build 13 (R30 to R46): the Phi's language through Darren (from u52phi5_b, loudest 50 ms -17 dBFS)
+  u52phi6: ['u52phi6', 1],          // fx, 3.54 s, cue ~0.8: build 13 (R30 to R46): the Phi's language through Darren (from u52phi6_b, loudest 50 ms -16 dBFS)
+  u52pho1: ['u52pho1', 1],          // fx, 4.97 s, cue ~0.8: build 13 (R30 to R46): Grandmaster Pho whispering the Phi's language, through the phone (from u52pho1_a, loudest 50 ms -15 dBFS)
+  u52pho2: ['u52pho2', 1],          // fx, 5.05 s, cue ~0.8: build 13 (R30 to R46): Grandmaster Pho whispering the Phi's language, through the phone (from u52pho2_b, loudest 50 ms -15 dBFS)
+  u52pho3: ['u52pho3', 1],          // fx, 2.97 s, cue ~0.8: build 13 (R30 to R46): Grandmaster Pho whispering the Phi's language, through the phone (from u52pho3_a, loudest 50 ms -15 dBFS)
   u52phonering: ['u52phonering', 1],// copy, 1.01 s, cue ~0.8: endings B and D: his phone ringing
+  u52rattle: ['u52rattle', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rattle_c, loudest 50 ms -18 dBFS)
+  u52rgood1: ['u52rgood1', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_a, loudest 50 ms -18 dBFS)
+  u52rgood2: ['u52rgood2', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_b, loudest 50 ms -18 dBFS)
+  u52rgood3: ['u52rgood3', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_c, loudest 50 ms -18 dBFS)
+  u52rmiss1: ['u52rmiss1', 1],      // fx, 1.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rmiss_b, loudest 50 ms -14 dBFS)
+  u52rmiss2: ['u52rmiss2', 1],      // fx, 1.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rmiss_c, loudest 50 ms -14 dBFS)
+  u52rmiss3: ['u52rmiss3', 1],      // fx, 1.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rmiss_d, loudest 50 ms -14 dBFS)
+  u52roff1: ['u52roff1', 1],        // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52roff_b, loudest 50 ms -18 dBFS)
+  u52roff2: ['u52roff2', 1],        // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52roff_c, loudest 50 ms -18 dBFS)
+  u52rspawn1: ['u52rspawn1', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_c, loudest 50 ms -24 dBFS)
+  u52rspawn2: ['u52rspawn2', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_d, loudest 50 ms -24 dBFS)
+  u52rspawn3: ['u52rspawn3', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_a, loudest 50 ms -24 dBFS)
   u52run: ['u52run', 1],            // fx, 5.05 s, cue ~0.8: ending D: running back along the empty street; its hit at 0.99 s
+  u52stback: ['u52stback', 1],      // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stback_b, loudest 50 ms -18 dBFS)
+  u52stbin: ['u52stbin', 1],        // fx, 2.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stbin_a, loudest 50 ms -14 dBFS)
+  u52stcall: ['u52stcall', 1],      // fx, 2.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stcall_b, loudest 50 ms -14 dBFS)
+  u52stcold: ['u52stcold', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stcold_c, loudest 50 ms -16 dBFS)
+  u52stlook: ['u52stlook', 1],      // fx, 2.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stlook_c, loudest 50 ms -15 dBFS)
+  u52stspent: ['u52stspent', 1],    // fx, 3.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stspent_a, loudest 50 ms -14 dBFS)
+  u52stthread: ['u52stthread', 1],  // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stthread_a, loudest 50 ms -15 dBFS)
+  u52sttrans: ['u52sttrans', 1],    // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttrans_c, loudest 50 ms -16 dBFS)
+  u52sttug: ['u52sttug', 1],        // fx, 3.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttug_c, loudest 50 ms -13 dBFS)
   u52tap: ['u52tap', 1],            // copy, 2.49 s, cue ~0.8: sit with him: water from the tap into a glass
   u52thep: ['u52thep', 1],          // fx, 9.45 s, cue ~0.8: PHO'S THEP: his murmur through the phone's speaker (the call, after "Let me see him."), the gold reaching the cafe
   u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
   u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)
   u52vjoin: ['u52vjoin', 1],        // copy, 0.61 s, cue ~0.8: the call: the call connecting
+  u52wraith1: ['u52wraith1', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_a, loudest 50 ms -16 dBFS)
+  u52wraith2: ['u52wraith2', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_c, loudest 50 ms -16 dBFS)
+  u52wraith3: ['u52wraith3', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_d, loudest 50 ms -16 dBFS)
   u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
   u52zmurmur: ['u52zmurmur', 1],    // copy, 16.13 s, cue ~0.8: the call: under Pho's Thep, faintly, his OWN trance murmur from that night (a memory in the sound)
 // NOT MADE (in sfx.json, never generated; each why in picks.json): u52case, u52chairs, u52msg, u52napkin, u52sign, u52tslide, u52vend
