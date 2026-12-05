@@ -73,7 +73,8 @@
     function speakerStarts(name) {
       const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
-      if (P.talkTake) talk(P, SECS[name] || 2.5);
+      if (P.talkTake) { const fresh = P.cur !== P.talkTake && !(P.w[P.talkTake] >= 0.01); talk(P, SECS[name] || 2.5);
+        if (fresh && P === cast.darren && P.acts[P.talkTake]) P.acts[P.talkTake].time = DTALK_FROM; }   // (R28: his talk begins where its head faces his front)
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
       after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null, { secs: 1.0 }); });
     }

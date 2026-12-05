@@ -69,4 +69,9 @@ for lid, v in items:
 for f in os.listdir(TMP): os.remove(os.path.join(TMP, f))
 os.rmdir(TMP)
 if not only: open(os.path.join(HERE, 'CHAIN.txt'), 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
+else:   # (R28: a run of some lines puts their rows in the record in place of the old ones, the rest kept as they were)
+    cp = os.path.join(HERE, 'CHAIN.txt'); new = {r.split()[0]: r for r in rows}
+    old = open(cp, encoding='utf-8').read().rstrip('\n').split('\n')
+    out = [new.pop(r.split()[0], r) if r.strip() else r for r in old] + list(new.values())
+    open(cp, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print(len(rows), 'lines made')

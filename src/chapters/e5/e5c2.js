@@ -95,8 +95,8 @@
     'ph52c1': 2.66, 'ph52c2': 8.47, 'ph52t1': 12.89, 'ph52t2': 11.06, 'ph52t3': 4.87, 'ph52t4': 1.7,
     'ph52ea1': 10.2, 'ph52eb1': 8.52, 'ph52ec1': 10.61, 'ph52ed1': 8.41, 'ph52ed2': 4.41,
     /* Darren */
-    'dr52o1': 2.74, 'dr52o2': 3.05, 'dr52o3': 19.69, 'dr52s1': 24.49, 'dr52ea1': 2.73, 'dr52ea2': 2.01,
-    'dr52eb1': 5.05, 'dr52ed1': 2.79, 'dr52ed2': 4.33,
+    'dr52o1': 2.54, 'dr52o2': 2.6, 'dr52o3': 17.81, 'dr52s1': 18.31, 'dr52ea1': 3.05, 'dr52ea2': 1.9,
+    'dr52eb1': 5.24, 'dr52ed1': 2.38, 'dr52ed2': 3.2,
     /* The amulet's maker */
     'am52eb1': 10.01, 'am52eb2': 2.09
   };
@@ -6205,6 +6205,13 @@
        face turned up, which clears the backrest and the wall behind his head by measure (past 3.6 s the back of his head is on
        the wall: TAKEN_WIN). winT: a window's time on a clock, there and back) */
     const REST_WIN = [0.2, 1.0, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
+    /* (R28, 5 Dec 2026, Chad: "his talking animations seem to loop in a very abrupt jerky manner". His talk is Meshy's whole
+       take, looped as it comes: its end meets its start (0.4 degrees summed over his 24 bones, tools/probes/e5c2loop.mjs).
+       Each time he starts talking it starts DTALK_FROM in, where its head faces his front (the take turns his head about 56
+       degrees aside at 0.2 to 1.8 s and about 30 at 5.0 to 8.2, halved by his head damp). The slice the films played before,
+       0.4 to 3.6 s jumped back to its start every 3.2 s, threw his head about 26 degrees and every bone with it, 286 degrees
+       summed, in one frame) */
+    const DTALK_FROM = 2.0;
     const winT = (W, t) => W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t) / W[2]));
     { const S0 = at0('open', 'darren');
       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
@@ -6423,7 +6430,8 @@
     function speakerStarts(name) {
       const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
-      if (P.talkTake) talk(P, SECS[name] || 2.5);
+      if (P.talkTake) { const fresh = P.cur !== P.talkTake && !(P.w[P.talkTake] >= 0.01); talk(P, SECS[name] || 2.5);
+        if (fresh && P === cast.darren && P.acts[P.talkTake]) P.acts[P.talkTake].time = DTALK_FROM; }   // (R28: his talk begins where its head faces his front)
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
       after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null, { secs: 1.0 }); });
     }
@@ -7342,20 +7350,13 @@
         pose(P, 'Walking', (t - T.door) * 1.0, true); return; }
       /* seated on the bench across the table from him */
       put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); f1Show(P, true);
-      if (t < T.turn) {
-        const spk = [['dr52o1', T.dr52o1], ['dr52o2', T.dr52o2], ['dr52o3', T.dr52o3]].find(([k, s0]) => t >= s0 - 0.2 && t < s0 + SECS[k] + 0.3);
-        if (spk) pose(P, 'Sitting_Answering_Questions', DTALK.from + ((t - spk[1] + 0.2) % DTALK.len), false);
-        else pose(P, DARREN_REST, winT(REST_WIN, t), false);
-        darrenEyes(false); return; }
+      if (t < T.turn) { darrenSits(t, [[T.dr52o1, SECS.dr52o1], [T.dr52o2, SECS.dr52o2], [T.dr52o3, SECS.dr52o3]]); return; }   // (R28: eased in and out of his talk, on one clock)
       /* THE TAKING-OVER: Meshy's own take from its start, until the stretch play holds (TAKEN_WIN, R20: past 4 s it leans him
          back through the backrest), then there and back in it; his eyes roll up as his head tips back */
       const tk = t - T.turn;
       pose(P, 'Taken', tk < TAKEN_WIN[0] ? tk : winT(TAKEN_WIN, tk - TAKEN_WIN[0]), false);
       darrenEyes(t - T.turn > TAKEN_EYES);
     }
-    /* (Darren's seated talk is played in its quieter stretch: its head turns to 53 degrees at its widest, past what Chad has
-       called too much (56, e4c3); DTALK the window measured on his body, TODO: people/bodyfk.mjs) */
-    const DTALK = { from: 0.4, len: 3.2 };
     const TAKEN_EYES = 2.2;
     const picOpen = {
       begin(api, s) { F1.s = s; F1.film = 'open'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:12'); },
@@ -7795,16 +7796,24 @@
        y_endings.js). Each a whole story (v21.30), every person posed by the clock, every thing where the story has put it */
     const TABLE_EYE = [HIS_CHAIR.x - 0.02, 1.18, HIS_CHAIR.z];                    // his eyes in his chair, across the table
     const DHEAD = [DARREN_SIT.x - 0.06, 1.13, DARREN_SIT.z];                       // Darren's head where he sits
-    const DTALK2 = [0.4, 3.2, 6.4];                                                // (his seated talk in its quieter stretch, there and back)
+    /* (R28: his talk on ONE clock through a scene's lines, running only while he talks, so a new line never jumps the take
+       back: each line's window from its start - 0.15 s to its end + 0.5 s, the blend's own, overlapping windows counted once;
+       from DTALK_FROM, c_cast.js. It played a slice there and back before: 0.4 to 3.6 s and back again in 6.4 s) */
+    function talkClock(t, lines) {
+      const W = lines.map(([t0, secs]) => [t0 - 0.15, t0 + secs + 0.5]).sort((a, b) => a[0] - b[0]);
+      let acc = 0, end = -Infinity;
+      for (const [a, b] of W) { const a2 = Math.max(a, end); if (b > a2) acc += Math.max(0, Math.min(t, b) - a2); end = Math.max(end, b); }
+      return DTALK_FROM + acc;
+    }
     /* Darren on the bench: his rest, or talking over his lines (eased in and out of his talk), or asleep sitting up */
     function darrenSits(t, lines = [], asleep = 0) {
       const P = cast.darren; if (!P || !P.ready) return;
       put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false);
       const rT = winT(REST_WIN, t);
       if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', 2.0 + (t % 12), false, DARREN_REST, 1 - asleep, rT); return; }
-      let W = 0, l0 = 0;
-      for (const [t0, secs] of lines) { const w = smo(c01((t - t0 + 0.15) / 0.35)) * (1 - smo(c01((t - t0 - secs) / 0.5))); if (w > W) { W = w; l0 = t0; } }
-      if (W > 0.001) pose(P, 'Sitting_Answering_Questions', winT(DTALK2, t - l0), false, DARREN_REST, 1 - W, rT);
+      let W = 0;
+      for (const [t0, secs] of lines) { const w = smo(c01((t - t0 + 0.15) / 0.35)) * (1 - smo(c01((t - t0 - secs) / 0.5))); if (w > W) W = w; }
+      if (W > 0.001) pose(P, 'Sitting_Answering_Questions', talkClock(t, lines), true, DARREN_REST, 1 - W, rT);
       else pose(P, DARREN_REST, rT, false);
     }
     /* Darren standing (his Idle) at a place, turned to face a point */

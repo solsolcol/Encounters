@@ -25,7 +25,7 @@
     "dr": {
       "name": "Darren",
       "registry": "darren52",
-      "voice": "TO BE CAST (three Singaporean men auditioned, loudness-matched, Chad's ear: v5.18; SOUND sets it)"
+      "voice": "Kai, since R28 (5 Dec 2026: Adam Faris before, muffled); Lee and Roy read beside him for Chad's ear"
     },
     "am": {
       "name": "The amulet's maker",
@@ -50,7 +50,7 @@
       "at": "open",
       "where": "the opening, inside: Darren sits at the one table still down",
       "text": "Thanks for coming, bro. I know it's late.",
-      "secs": 2.74
+      "secs": 2.54
     },
     {
       "key": "dr52o2",
@@ -58,7 +58,7 @@
       "at": "open",
       "where": "the opening: small talk",
       "text": "Business okay lah. Slow this week.",
-      "secs": 3.05
+      "secs": 2.6
     },
     {
       "key": "dr52o3",
@@ -67,7 +67,7 @@
       "where": "the opening: then, quieter (he laughs at himself after it, reaches for his cup, and stops in the middle of a word)",
       "text": "Can I tell you something a bit weird? Sometimes I feel... off. Like I'm not really there. I lose time. Ten, fifteen minutes. My mum keeps telling me to see someone. You know about these things, right?",
       "note": "one speech in the plan, one take (SOUND may join two, the words unchanged)",
-      "secs": 19.69
+      "secs": 17.81
     },
     {
       "key": "zv52o2",
@@ -191,7 +191,7 @@
       "where": "play, sit with him: the confession, after \"Sit with him.\" (he takes the amulet from the shelf by the till and sets it on the table between them)",
       "text": "There's something I didn't tell you. Three years ago the shop almost closed down. A friend brought me to see this master, and he made me this. I asked for one thing, to keep the shop going. After that, business came back. I said I'd go back and thank him properly. Make an offering. I never went.",
       "note": "one speech in the plan, one take (SOUND may join two, the words unchanged)",
-      "secs": 24.49
+      "secs": 18.31
     },
     {
       "key": "ph52ea1",
@@ -207,7 +207,7 @@
       "at": "endA",
       "where": "ending A: Darren, after a while",
       "text": "Three years I just pretended it wasn't there.",
-      "secs": 2.73
+      "secs": 3.05
     },
     {
       "key": "dr52ea2",
@@ -215,7 +215,7 @@
       "at": "endA",
       "where": "ending A: Darren, after a pause",
       "text": "Sorry ah, for tonight.",
-      "secs": 2.01
+      "secs": 1.9
     },
     {
       "key": "zv52ea1",
@@ -266,7 +266,7 @@
       "at": "endB",
       "where": "ending B: Darren calls the master back, a bit embarrassed",
       "text": "Sorry uncle, can I come a bit later? My friend's teacher wants to help first.",
-      "secs": 5.05
+      "secs": 5.24
     },
     {
       "key": "am52eb2",
@@ -309,7 +309,7 @@
       "at": "endD",
       "where": "ending D: Darren, relieved, hanging it back up next to the till",
       "text": "Okay. I'll just be more careful.",
-      "secs": 2.79
+      "secs": 2.38
     },
     {
       "key": "dr52ed2",
@@ -318,7 +318,7 @@
       "where": "ending D: Darren on the phone at the bus stop; his voice changes halfway through a word",
       "text": "Bro, I don't feel so good. I think it's...",
       "note": "the change in his voice is SOUND's and FILMS' (the plan's 8 D): the words as written",
-      "secs": 4.33
+      "secs": 3.2
     },
     {
       "key": "ph52ed1",

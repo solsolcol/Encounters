@@ -9,7 +9,10 @@ as they were auditioned). Three takes a line through the ElevenLabs connector (f
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(HERE, '..', 'script', 'lines.json'), encoding='utf-8'))['lines']
-VOICE = {'zv': 'bP8FJDHmWVEgXJDitdQd', 'ph': 'xYmBpJREC3WfqEFpbPvO', 'dr': '6EYhQ5gVgyv1Z20WprFH', 'am': '7DHxEfwQzXWuiEldRcxx'}
+# (R28, 5 Dec 2026: "darren's voice sound extremely muffled. Change all of his voicelines to another voice": Darren is Kai,
+#  O3B4h9iVPqH69Lunrme0, in place of Adam Faris, 6EYhQ5gVgyv1Z20WprFH, whose takes carried almost nothing over 4 kHz; the
+#  old takes kept in raw/adam/)
+VOICE = {'zv': 'bP8FJDHmWVEgXJDitdQd', 'ph': 'xYmBpJREC3WfqEFpbPvO', 'dr': 'O3B4h9iVPqH69Lunrme0', 'am': '7DHxEfwQzXWuiEldRcxx'}
 TAG = {
  'zv52o1': '[reflective]', 'dr52o1': '[friendly]', 'dr52o2': '[tired]', 'dr52o3': '[hesitant]', 'zv52o2': '[uneasy]',
  'zv52k1': '[uneasy]', 'zv52k2': '[determined]', 'zv52c1': '[exhausted]', 'zv52c2': '[resigned]',

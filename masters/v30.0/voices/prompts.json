@@ -11,7 +11,7 @@
  {
   "key": "dr52o1",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[friendly] Thanks for coming, bro. I know it's late.",
@@ -20,7 +20,7 @@
  {
   "key": "dr52o2",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[tired] Business okay lah. Slow this week.",
@@ -29,7 +29,7 @@
  {
   "key": "dr52o3",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[hesitant] Can I tell you something a bit weird? Sometimes I feel... off. Like I'm not really there. I lose time. Ten, fifteen minutes. My mum keeps telling me to see someone. You know about these things, right?",
@@ -155,7 +155,7 @@
  {
   "key": "dr52s1",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[ashamed] There's something I didn't tell you. Three years ago the shop almost closed down. A friend brought me to see this master, and he made me this. I asked for one thing, to keep the shop going. After that, business came back. I said I'd go back and thank him properly. Make an offering. I never went.",
@@ -173,7 +173,7 @@
  {
   "key": "dr52ea1",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[ashamed] Three years I just pretended it wasn't there.",
@@ -182,7 +182,7 @@
  {
   "key": "dr52ea2",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[embarrassed] Sorry ah, for tonight.",
@@ -236,7 +236,7 @@
  {
   "key": "dr52eb1",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[embarrassed] Sorry uncle, can I come a bit later? My friend's teacher wants to help first.",
@@ -281,7 +281,7 @@
  {
   "key": "dr52ed1",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[relieved] Okay. I'll just be more careful.",
@@ -290,7 +290,7 @@
  {
   "key": "dr52ed2",
   "speaker": "dr",
-  "voice_id": "6EYhQ5gVgyv1Z20WprFH",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
   "prompt": "[frightened] Bro, I don't feel so good. I think it's...",

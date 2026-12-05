@@ -50,6 +50,13 @@
        face turned up, which clears the backrest and the wall behind his head by measure (past 3.6 s the back of his head is on
        the wall: TAKEN_WIN). winT: a window's time on a clock, there and back) */
     const REST_WIN = [0.2, 1.0, 6.0], TAKEN_WIN = [2.6, 0.7, 4.0];   // (REST to 1.2, not 1.4: at 1.4 his hands rose under the table's edge, 2.8 cm in: build 4)
+    /* (R28, 5 Dec 2026, Chad: "his talking animations seem to loop in a very abrupt jerky manner". His talk is Meshy's whole
+       take, looped as it comes: its end meets its start (0.4 degrees summed over his 24 bones, tools/probes/e5c2loop.mjs).
+       Each time he starts talking it starts DTALK_FROM in, where its head faces his front (the take turns his head about 56
+       degrees aside at 0.2 to 1.8 s and about 30 at 5.0 to 8.2, halved by his head damp). The slice the films played before,
+       0.4 to 3.6 s jumped back to its start every 3.2 s, threw his head about 26 degrees and every bone with it, 286 degrees
+       summed, in one frame) */
+    const DTALK_FROM = 2.0;
     const winT = (W, t) => W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t) / W[2]));
     { const S0 = at0('open', 'darren');
       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
