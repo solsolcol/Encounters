@@ -9873,6 +9873,30 @@ What the baseline contains, by release:
   talk leans it to one side), the phone's lenses opened to 48 to 50, a desktop's 3 degrees. Learned: a living head's place
   on the screen is read from its bones (on this rig the skin's points come back offset on the CPU), and even the bones are
   only a lead: the full-size picture at the worst moment decides.
+  BUILD 13 (5 Dec 2026), his R30 to R48 (the plan's §0; the story's design docs/V30.0-E5C2-STORY2.md, built as proposed at
+  R47's word: "Just keep doing everything until its all done, dont wait for my response"). WAVE 1 LIVE (deploy
+  `6b14563d6bc301a938f26c03`): CLOSING UP, a new first phase (R43: "It feels like there isnt really any meat in this
+  chapter"): the opening ends at the door; in play he puts the two chairs up on their tables, carries the two coffees from
+  the till, asks about the amulet on the shelf beside it, sees Darren through Spirit Vision (the dark already over him, the
+  Phi's whisper first heard), and takes the coffees to the table; the film of the turn follows (the cup rattling, Meshy's
+  Taken2 as he goes, the Phi speaking through him, "Darren? Darren!"). His and Darren's lines through every beat (38 new,
+  R31, R34 to R36, R38, R39, R42), Darren trembling and groaning while it has him (R34), the brooding music from the moment he
+  lies down (R32), the tug of war's own sounds and its stakes (R33: a sound as each streak comes, a wraith's cry for each one
+  cleared, a growl, a jolt side to side, the picture shaken, a red edge and all three stats down on a miss), the call a
+  conversation in the Phi's language between it and Grandmaster Pho (R44 to R46; Pho whispers its own language back
+  through the phone, no hum), the teaching's translation of the one thing it kept saying, the poltergeist's small sounds,
+  the calm after the call (R37, R42). The play probe found, before the deploy: the window chair's back through its table,
+  Darren's hand brushing a chair as he walked in, the coffees too big in the frame, the Phi's film captions lost to a seek,
+  Spirit Vision spent facing the shelf; and after it, on the live build, Darren laid INSIDE the bench by the new tremble
+  (it held his seat's place: it now follows wherever he is put). WAVE 2 LIVE (deploy `6b145e7dc0222f56e6fd31af`), R41, his
+  option A: the MRT behind the hawker centre (an elevated line on piers, the station KEMUNING (a made-up name) with an
+  island platform under a curved lit roof, Meshy's two cars made a six-car train with its windows lit, a timetable as a
+  pure function of its clock, heard arriving and pulling out), ending A's last shot rising to the morning's first train;
+  the street's lamps, trees, lit flats, the row opposite's shop boards, the hawker stalls' names and its own board, the bus
+  stop's zigzag and pole. A side platform toward the road hid the train completely from the café (the eye looks up at a
+  station from below; the near platform's edge stood over the windows): photographed, then rebuilt with the tracks outside.
+  Learned: a thing seen from below across a road is designed by its sight lines first (what stands nearer and higher hides
+  what is behind it), and photographed from where the player stands before anything is dressed onto it.
 
 ## The sheet, version by version
 
