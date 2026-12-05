@@ -6964,7 +6964,7 @@ function evRhythmBuild(e) {
   e.rNotes.forEach((n, i) => { n.i = i; });
   rhythmScroll(e, o);
   e.rLanes = [0, 1, 2].map(() => ({ holders: new Set(), down: false, note: null, needUp: false, flash: -9, flashKind: '', flashSeen: -9, moteAcc: 0 }));
-  e.rc = 0; e.rcWall = performance.now() / 1000; e.rIdx = 0;
+  e.rc = 0; e.rcWall = performance.now() / 1000; e.rIdx = 0; e.rSpawn = 0;
   e.ts0 = Math.max(0.01, Math.min(1, o.strength == null ? 1 : +o.strength)); e.rs = e.ts0; e.rm = 0; e.rMax = 0;
   e.rHits = 0; e.rMisses = 0; e.rThrough = 0; e.rDropped = 0; e.rClean = 0; e.rCombo = 0; e.rBest = 0; e.rPresses = 0;
   e.rBand = { 3: 0, 2: 0, 1: 0, 0: 0 }; e.rTorn = 0; e.rSpent = 0; e.rPaid = 0; e.rPaidAbs = 0; e.rJolt = 0; e.rIdle = 0; e.rIdled = false;
@@ -7075,6 +7075,16 @@ function evRhythmFrame(e, o, wdt) {
     if (Math.abs(mp - e.rc) > 0.3) rhythmMusicStart(e, e.rc); else e.rc = mp;
   }
   const t = e.rc - rhythmLatency(e), W = +o.catchWin || 0.3, cap = Math.max(0, Math.min(1, +o.cap));
+  /* v30.0 (R33, opt-in: `onSpawn`): each bar told once, in order, as its head comes into view at the top of its thread (a bar
+     crosses the whole way in one unit of the scroll): { i, lane, t0, t1, t }. Absent, nothing is read or called */
+  if (typeof o.onSpawn === 'function') {
+    const top = rhythmAt(e, t) + 1;
+    while (e.rSpawn < e.rNotes.length && rhythmAt(e, e.rNotes[e.rSpawn].t0) <= top) {
+      const n = e.rNotes[e.rSpawn++];
+      rhythmCall(o.onSpawn, { i: n.i, lane: n.lane, t0: n.t0, t1: n.t1, t: +t.toFixed(3) });
+      if (ev !== e) return;
+    }
+  }
   /* bars whose heads have gone by uncaught are missed; caught bars held past their tails are held through */
   while (e.rIdx < e.rNotes.length && e.rNotes[e.rIdx].res && e.rNotes[e.rIdx].t0 + W < t) e.rIdx++;
   for (let i = e.rIdx; i < e.rNotes.length; i++) {

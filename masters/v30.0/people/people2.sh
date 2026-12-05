@@ -19,6 +19,9 @@
 #   Walking      his rig's own walk
 #   Sit_Rest     dsit, text-to-motion: upright on a bench, hands flat on the thighs
 #   Taken        dtake, text-to-motion: the taking-over (stills, shakes, head back, slumped)
+#   Taken2       dtake2, text-to-motion (5 Dec 2026, R30: Taken's hands went into his thighs as he sat taken): rigid, the arms
+#                dropped limp beside the bench, the head a little back, trembling (13 Meshy: the clip 10, laid 3; prep repeats byte for
+#                byte, so the near body's paint and the rolled-up eyes' sheet are unchanged: checked on a scratch run, 5 Dec)
 #   Lie_Side     dlie, text-to-motion: on his right side on a bench, shivering
 #   Sit_Up       dsitup, text-to-motion: wakes and sits up from lying
 #   Sitting_Answering_Questions, Sit_and_Doze_Off, Chair_Sit_Idle_M: Meshy's library 307, 268, 33 on his rig
@@ -39,7 +42,8 @@ node tools/mergetakes.mjs merge $SRC/hair-$n-40000.glb $SRC/merged-$n.glb \
   $SRC/takes-$n-dtake.glb:Taken $SRC/takes-$n-dlie.glb:Lie_Side $SRC/takes-$n-dsitup2.glb:Sit_Up \
   $SRC/take-$n-lib.glb:Sitting_Answering_Questions,Sit_and_Doze_Off,Chair_Sit_Idle_M \
   $SRC/take-$n-lie2.glb:-,Sleep_Normally,Wake_Up_and_Look_Up,sleep \
-  $SRC/take-$n-lie3.glb:Cough_While_Sleeping,Groan_Holding_Stomach_in_Sleep,- >> $log 2>&1 || { echo "merge failed (see $log)"; exit 1; }
+  $SRC/take-$n-lie3.glb:Cough_While_Sleeping,Groan_Holding_Stomach_in_Sleep,- \
+  $SRC/takes-$n-dtake2.glb:Taken2 >> $log 2>&1 || { echo "merge failed (see $log)"; exit 1; }
 if prep $SRC/merged-$n.glb $SRC/out-p52$n.glb 2048 $log; then rm $SRC/merged-$n.glb; else echo "prep failed (see $log)"; exit 1; fi
 # (NEARONLY=1: the near body alone, when only its takes changed; the full body has no takes of its own)
 if [ -z "$NEARONLY" ]; then PHEADK=${HHEADK:-1} prep $SRC/hair-rigged-$n.glb $SRC/out-p52${n}h.glb 2048 $log || { echo "full prep failed (see $log)"; exit 1; }; fi

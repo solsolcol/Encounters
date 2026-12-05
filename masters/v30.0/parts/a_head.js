@@ -81,6 +81,22 @@
 
 //@@LINES
 
+  /* THE PHI'S LANGUAGE (R44 to R46, 5 Dec 2026; docs/V30.0-E5C2-STORY2.md): the spirit's own words, heard through Darren's
+     mouth all night (u52phi1..6: his voice taken down, an octave under it, a reversed echo before each phrase:
+     masters/v30.0/sound/batch13.py) and, on the call, whispered back by Grandmaster Pho through the phone (u52pho1..3). Made-up
+     words (never English or Thai: every take heard by a transcriber, those it wrote English from refused). Wherever it is heard
+     its words stand where captions go, AS HEARD, never translated: he cannot understand them (the case: "I had the
+     connection ... I simply did not have the translator yet"). The teaching gives the meaning of the one it kept saying,
+     under the same words (PHI_MEANS). Each phrase's length, measured (assets/audio-opus) */
+  const PHI_WORDS = {
+    u52phi1: 'Ngarueh tosa… khalim nureh. Ngarueh tosa.', u52phi2: 'Khaem thoruu… tosa, tosa.', u52phi3: 'Ruunga! Khalim, ruunga!',
+    u52phi4: 'Ngoh khruam… motuu ngaa.', u52phi6: 'Tosa… khalim… tosa.',
+    u52pho1: 'Ngarueh. Tosa, iya… Khalim moreh, sawiang thila.', u52pho2: 'Saruem… saruem. Sawiang thila. Ruunga nureh.',
+    u52pho3: 'Ruunga. Ruunga, nureh.' };
+  const PHI_MEANS = { u52phi1: 'He promised. He never came back.' };
+  const PHI_SECS = { u52phi1: 5.06, u52phi2: 3.38, u52phi3: 2.82, u52phi4: 4.42, u52phi5: 8.66, u52phi6: 3.54,
+                     u52pho1: 4.97, u52pho2: 5.05, u52pho3: 2.97 };
+
   /* A FILM'S TIMES are built from SECS (chapter 3's tl, as episode 4 and episode 5 chapter 1 have it): a list of ['line',
      gap], [secs] (a pause) and ['@mark'] (a named moment); the answer maps every line and mark to its start on the film's
      own clock, and `end` to where the list ends, so the cues and the pictures read the same numbers, and a measured take
@@ -187,7 +203,7 @@
        is held, the tug of war's music, the wall clock and his breath under it, the confession's music. A film's own are its
        sfx cues (z_tail.js, y_endings.js): under a film every one of these is 0 */
     ambience: { beds: [['u52bcafe', 0], ['u52fridge', 0], ['u52drone', 0], ['u52pee', 0], ['u52m3tug', 0], ['u52m6conf', 0],
-                       ['u52clock', 0], ['u52breath', 0, 0, 1]] },
+                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0]] },
     voiceLine: null,
 
     words: {

@@ -1271,6 +1271,8 @@ async function runEvent(opts, drive) {
     if (o.rhythmTag) { const t = o.rhythmTag, G = window[t] = { hits: [], misses: [], rels: [], idle: 0, levels: 0, max: 0, states: [] };
       o.onHit = (r) => { G.hits.push(r); }; o.onMiss = (r) => { G.misses.push(r); }; o.onRelease = (r) => { G.rels.push(r); }; o.onIdle = () => { G.idle++; };
       o.onLevel = (m, st0, held, st, info) => { G.levels++; G.max = Math.max(G.max, m); if (G.states[G.states.length - 1] !== st) G.states.push(st); }; }
+    // v30.0 (R33): the rhythm game's bars told as each comes into view (its opt-in onSpawn), the same way
+    if (o.spawnTag) { const t = o.spawnTag; window[t] = []; o.onSpawn = (r) => { window[t].push(r); }; }
     // v21.2: a steady focus target's ready() reads a flag the check flips
     if (o.readyTag) { const t = o.readyTag; o.targets = o.targets.map(q => Object.assign({}, q, { ready: () => !!window[t] })); }
     // a rapid-tap event is tapped from inside the page, on its own timer
@@ -3094,6 +3096,15 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   r = await runEvent({ kind: 'rhythm', chart: [{ lane: 0, t0: 1.0, t1: 1.5 }, { lane: 2, t0: 40, t1: 41 }], guard: 0, catchWin: 0.3, idle: 0.4, cost: 0, secs: 3, rhythmTag: '__rg' }, null);
   G = await tag();
   K.rhythmNeverLocks = r.ended === 'time' && r.presses === 0 && G.idle === 1 && r.ok === false;
+  /* v30.0 (R33, opt-in): EACH BAR TOLD ONCE, IN ORDER, AS ITS HEAD COMES INTO VIEW: never before a whole crossing (1.5 s here)
+     ahead of its head, and before its head reaches its circle; a chord's two told in lane order; no run above ever asked for it
+     (each of their checks unchanged) */
+  r = await runEvent({ kind: 'rhythm', chart: [{ lane: 2, t0: 2.0, t1: 2.5 }, { lane: 0, t0: 3.0, t1: 3.5 }, { lane: 1, t0: 3.0, t1: 3.4 }], guard: 0, catchWin: 0.3,
+                       fall0: 1.5, fall1: 1.5, cost: 0, missCost: 0, secs: 600, spawnTag: '__rs' }, null);
+  { const SP = await p.evaluate(() => window.__rs || []);
+    K.rhythmSpawn = r.kind === 'rhythm' && SP.length === 3 && SP.map(q => q.i).join() === '0,1,2' && SP.map(q => q.lane).join() === '2,0,1'
+      && SP.every(q => q.t >= q.t0 - 1.5 - 1e-3 && q.t <= q.t0);
+    if (!K.rhythmSpawn) console.log('rhythm spawn', JSON.stringify({ r, SP })); }
   /* THE CHART IT MAKES (episode 5 chapter 2's numbers): every head on the half-beat grid; no lane's bars overlapping; closer
      together and shorter at the end than at the start; two lanes at once only past `chordFrom`, and some there; the highway
      faster at the end */

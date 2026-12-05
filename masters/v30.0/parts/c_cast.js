@@ -41,7 +41,7 @@
        the floor. LYING on his side on it (Lie_Side): his group on the bench's top, the take turned so his head lies at the
        bench's -z end (BENCH.head) and set down by the lowest of his skin (darrenLie). His full body within 2.2 m and in close
        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
-    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Sit_and_Doze_Off)$/;
+    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Taken2|Sit_and_Doze_Off)$/;
     const DARREN_REST = 'Chair_Sit_Idle_M';
     /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
        second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there

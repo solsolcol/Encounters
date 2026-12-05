@@ -22,3 +22,8 @@ never sits up onto a seat: their replacements, each measured by people/bodyfk.mj
 dsit2    6     seated rest, hands flat (R20's numbers)          A man sits upright on a low bench, his back straight and not leaning back, his knees together and bent at a right angle, feet flat on the floor. His forearms rest along the tops of his thighs and both palms lie flat face down on his thighs just behind his knees, fingers straight and together. He breathes slowly and keeps his hands completely still.
 dsitup2  6     sitting up from lying on a bench                 A man lies on his right side along a low bench. He slowly pushes himself up with his left hand on the bench, lowers his feet to the floor in front of the bench and ends sitting upright on the bench, both feet flat on the floor and both hands resting on his thighs.
 Library to try for the seated rest beside it (3 each): 268 Sit_and_Doze_Off, 33 Chair_Sit_Idle_M.
+
+R30 (5 Dec 2026, Chad: "His hands are clipping through his legs"): Taken's hands sink into his thighs while he sits taken
+(tools/probes/e5c2bench.mjs HANDS=1: 8 cm, 0.3 to 4.5 s; past 5.6 s they hang clear but the take leans him 55 degrees back
+into the backrest). One more clip, laid on his rig by Meshy (10 + 3):
+dtake2   10    taken, seated, the arms hanging clear              A man sits upright on a low bench. Suddenly he goes rigid and his hands slide off his thighs: both arms drop limp and hang straight down beside the bench, hands away from his legs. His head tips back a little so his face turns up, and his whole upper body trembles in small fast shivers. He stays sitting like that, slumped and shaking, arms hanging at his sides.
