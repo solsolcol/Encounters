@@ -9897,6 +9897,25 @@ What the baseline contains, by release:
   station from below; the near platform's edge stood over the windows): photographed, then rebuilt with the tracks outside.
   Learned: a thing seen from below across a road is designed by its sight lines first (what stands nearer and higher hides
   what is behind it), and photographed from where the player stands before anything is dressed onto it.
+  R48, THE COMPREHENSIVE DEBUG ("Debug everything comprehensively after you r completely done with everything"), over the
+  whole chapter once both waves were live, by the deep-debug method's lenses; two batches of its fixes live (deploys
+  `6b146c73c5e51d1409ac380f` and `6b147c3599f7ea7fc83e0f43`, each byte for byte). Played by real input on a phone to every
+  ending (A from Start with every film played; B, C and D from the question; C again from Start on a desktop; the
+  closing-up beats on a low phone), every picture opened full size; every film measured as a move on a phone and a desktop
+  with the clip scan; saves and replays; the walk, leak, fixture and chapter harnesses; the engine's one change since build
+  12 read. FOUND AND MENDED: every chair up on a table stood on the tip of its back with its seat 0.39 m over the marble
+  (laid by its lowest point since build 1) and the two he puts up turned through the table as they went up; Darren's
+  shiver laid him inside the bench and his Taken2 hands hung into its seat (wave 1); ending D's night music ran out 12 s
+  early; the opening's walk set off at full pace in one frame; the phone in endings A to D came up from inside the frame
+  and went before the cut; ending C's amulet vanished after the drop and came back in the air; a pale jagged patch under
+  Darren's left arm in ending B (his bodies drawn from both sides: the inside of his skin pushed out where the arm presses
+  in). Read and left: joints the clip scan names (the bench against the skirting, the door's frame, the bin's hinge, the
+  row's ledges), the question's panel opening over his sight still closing on a slow box, the rhythm game's threads held
+  above the circles when the view is turned far down (the engine's look stays live under a key-played minigame), the
+  probe's own misses (it opened his sight at the shelf and pressed the check from 2 m: now it turns to Darren and steps
+  up, as a player does). Sheet v166. Learned: a thing laid by its lowest point rests on whatever reaches lowest, so find
+  the surface that should touch from the model's own points, and a thing turned over about its base sweeps through what
+  is beside it (docs/LEARNINGS.md).
 
 ## The sheet, version by version
 
