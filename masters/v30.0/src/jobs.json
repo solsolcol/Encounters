@@ -381,6 +381,68 @@
    "glb": 55474624
   }
  },
+ "mrtlead": {
+  "credits": 40,
+  "expires_at": 1796752762185,
+  "image": "masters/v30.0/props/refs/mrtlead.png",
+  "image_to_3d": "01a2475a-0245-71ca-82a4-38657e06f3f3",
+  "remesh": {
+   "12000": "01a24768-2114-76f0-ba3a-c77a0b11d4b2",
+   "30000": "01a24761-3979-708b-9b1d-946f01feeff5"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 54830132
+  }
+ },
+ "mrtmid": {
+  "credits": 40,
+  "expires_at": 1796752787150,
+  "image": "masters/v30.0/props/refs/mrtmid.png",
+  "image_to_3d": "01a2475a-08ea-7472-b915-ba760acaca71",
+  "remesh": {
+   "12000": "01a24769-839c-73d3-bc7f-e52289479505",
+   "30000": "01a24762-c345-711b-a35a-09a3a6802bdb"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 61633432
+  }
+ },
  "plants": {
   "credits": 35,
   "expires_at": 1796647354874,

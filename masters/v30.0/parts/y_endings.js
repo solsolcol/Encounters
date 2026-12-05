@@ -16,6 +16,15 @@
      literal name once it lands (v10.2: every cue a literal call of the film language's sound verb, which the engine's
      warm scan and chaptertest read), none written past the film's last track (v12.3). */
 
+  /* A CAPTION IN A FILM, AS A TRACK (build 13): the Phi's words where captions go between `t0` and `t0 + secs` of the film's
+     clock. A track, never a step: a seek (and a probe's) runs no steps, a track every frame it covers (v6.12), so the caption
+     stands however the film is reached; set once a window (a key per film run), with what is left of its own time */
+  function capTrack(api, t0, secs, text, sub = '') {
+    const { tr, rawK } = api; let key = null;
+    tr(t0, t0 + secs, (k, t) => { const K = api.kit; if (!K || !K.captions) return;
+      const want = t0 + '|' + text + '|' + sub; if (key === want) return; key = want;
+      K.captions([{ at: 0, end: Math.max(0.2, t0 + secs - (Number.isFinite(t) ? t : t0)), text, sub }]); }, rawK);
+  }
   /* the message he sends Grandmaster Pho in ending A: WRITTEN on his phone's screen (the plan's 8 A), art in the world, never
      said (drawn on his phone: c_yfilm.js phone2Screen 'message') */
   const MSG_A = 'He’ll go and settle it. With you, when you’re back.';
@@ -99,7 +108,7 @@
     sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
     sfx(T.press, 'u52pee', 0.7);                                               // the murmur, louder; the pressure
     sfx(T.press + 0.5, 'u52phi2', 0.85);                                       // (build 13, R44: its voice from the bin, in its own language: "Khaem thoruu... tosa, tosa.")
-    step(T.press + 0.5, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi2 + 0.15, text: PHI_WORDS.u52phi2, sub: '' }]); });
+    capTrack(api, T.press + 0.6, PHI_SECS.u52phi2 + 0.1, PHI_WORDS.u52phi2);
     sfx(T.press + 0.2, 'u52drone', 0.5);
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
@@ -145,8 +154,7 @@
     sfx(T.phiD, 'u52phi1', 0.9);                                               // IT, through Darren on the floor: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
     sfx(T.phoD, 'u52pho2', 0.95);                                              // Pho through the phone: "Saruem... saruem. Sawiang thila. Ruunga nureh."
     sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
-    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']])
-      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
+    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']]) capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
     sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
     sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."

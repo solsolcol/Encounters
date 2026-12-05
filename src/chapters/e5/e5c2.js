@@ -4327,8 +4327,11 @@
       const C = CHAIRUP[name], g = things[name]; if (!C || !g) return;
       const u = c01(k), e = u * u * (3 - 2 * u), H = C.home, T = C.table, m = g.userData.model;
       const ux = T.x, uz = T.z + C.side * 0.2;
+      /* (turned as the café's other chairs up are, `side` > 0 facing 0, else half a turn, so its back hangs over the table's
+         edge and never through its top: photographed, the first try left the window chair's back through the marble) */
+      const uRy = C.side > 0 ? 0 : Math.PI;
       g.position.set(lp(H.x, ux, e), lp(H.y, TABLE.top, e) + 0.42 * Math.sin(Math.PI * e), lp(H.z, uz, e));
-      g.rotation.y = H.ry;
+      g.rotation.y = H.ry + angTo(H.ry, uRy) * e;
       if (m) {
         /* (its lift on the table measured once, the model turned over: its lowest point onto the top, as the others are laid) */
         if (C.dy == null) { const rx = m.rotation.x, py = m.position.y, gy = g.position.y; m.rotation.x = Math.PI; m.position.y = 0; g.position.y = TABLE.top;
@@ -6701,7 +6704,7 @@
        floated: the film draws its own. FLOAT52's places chapter 1's numbers (its floated bowl and phone), the glass's photographed */
     const FL = { root: null, hid: new Set(), rootVis: null, held: new Map() };
     const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 },
-                      cups: { at: [0.0, -0.15, -0.44], tilt: 0.32 } };
+                      cups: { at: [0.0, -0.21, -0.64], tilt: 0.36 } };   // (photographed: at 0.44 m the two filled half the screen's foot)
     function flRoot() {
       if (FL.root) return FL.root;
       if (!kit || !kit.hold) return null;
@@ -6803,7 +6806,7 @@
       objectiveFor({ complete: false });
       /* (a Continue after the amulet: the eye asks for Darren again) */
       const run = play.run;
-      if (play.found.has('m') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenDarren(); });
+      if (play.found.has('m') && !play.found.has('v')) after(0.4, () => { if (live(run)) sightTick(); });
     }
     /* A CHAIR PUT UP: it rises off the floor, turns over and lands on its table's top (WORLD.chairUp, 0.75 s on the wall clock),
        a wooden knock as it lands; the first sets Darren talking (the shop) */
@@ -6841,7 +6844,7 @@
       got('m'); kit.objective(null, { complete: true });
       play.busy = true; const run = play.run;
       say('zv52o5'); sayDarren('dr52o6');
-      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenDarren(); });
+      andThen(() => { play.busy = false; objectiveFor(); sightTick(); });
       return true;
     }
     /* SPIRIT VISION ON DARREN (the order "Look at Darren with your Spirit Vision."): the faint dark round him swelling a little,
@@ -6914,7 +6917,7 @@
       groan52.next = dayClock.t + 2.5;
       /* (a Continue after he was checked on: the eye asks for him again) */
       const run = play.run;
-      if (play.found.has('c') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenHim(); });
+      if (play.found.has('c') && !play.found.has('v')) after(0.4, () => { if (live(run)) sightTick(); });
     }
     /* the table slides clear of him (no hands drawn: R17), on the wall clock */
     /* (WORLD's own: the table slid clear toward the window with its cups, its pool and its collision; c_play's first one slid
@@ -6960,7 +6963,7 @@
       phiSay('u52phi4', 0.85);                                 // "Ngoh khruam... motuu ngaa." (it, through him)
       say('zv52k7');                                           // "His body was ice cold. And it was talking. Not in any language I knew."
       say('zv52k2');                                           // "Pho was not around. I was still an amateur, but I tried anyway."
-      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenHim(); });
+      andThen(() => { play.busy = false; objectiveFor(); sightTick(); });
       return true;
     }
     /* SPIRIT VISION ON HIM (build 13: an order, R38 and R44): the dark over him swelling, thickest at his forehead; it speaks
@@ -6987,9 +6990,21 @@
     /* Spirit Vision opened on him: the murmur he cannot make out (his line, once) */
     function onVision(on) {
       if (on && phase === 'ask' && thread.asked && !play.found.has('e')) { threadSeen(); return; }
-      /* (build 13: each sight an order of its own, seen when the order stands; opened before it, nothing is spent) */
-      if (on && phase === 'close' && play.found.has('m') && !play.found.has('v')) { seenDarren(); return; }
-      if (on && phase === 'safe' && play.found.has('c') && !play.found.has('v')) { seenHim(); return; }
+      /* (build 13: each sight of Darren an order of its own, seen when the order stands AND he is in view: opened facing the
+         shelf, the first try spent the moment on the wall (photographed); sightTick below waits for him to be looked at) */
+      sightTick();
+    }
+    const _dv = new THREE.Vector3();
+    function darrenInView() {
+      const P = cast.darren; if (!P || !P.ready || P.hidden) return false;
+      if (P.head) P.head.getWorldPosition(_dv); else _dv.set(P.group.position.x, 1.2, P.group.position.z);
+      camera.updateMatrixWorld(); _dv.project(camera);
+      return _dv.z < 1 && Math.abs(_dv.x) < 0.75 && Math.abs(_dv.y) < 0.8;
+    }
+    function sightTick() {
+      if (play.busy || !visOpen() || getState() !== 'play') return;
+      if (phase === 'close' && play.found.has('m') && !play.found.has('v') && darrenInView()) seenDarren();
+      else if (phase === 'safe' && play.found.has('c') && !play.found.has('v') && darrenInView()) seenHim();
     }
 
     /* ================================================================ PLAY II · THE TUG OF WAR (the plan's 6): the engine's
@@ -7482,7 +7497,10 @@
       }
       if (kit.visionStrain) kit.visionStrain(strain.heat > 0.002 ? Math.min(1, strain.heat) : null, { warn: STRAIN.warn });
       if (kit.visionUrge) {
-        const want = open && strain.heat >= STRAIN.warn ? 'close' : (phase === 'ask' && thread.asked && !play.found.has('e') && !play.busy && !open) ? 'open' : false;
+        /* (build 13: the eye asks to open for each order to look: the thread's, and Darren's in closing up and keep him safe) */
+        const asks = !play.busy && !open && ((phase === 'ask' && thread.asked && !play.found.has('e')) || (phase === 'close' && play.found.has('m') && !play.found.has('v'))
+                     || (phase === 'safe' && play.found.has('c') && !play.found.has('v')));
+        const want = open && strain.heat >= STRAIN.warn ? 'close' : asks ? 'open' : false;
         if (want !== strain.urge) { strain.urge = want; kit.visionUrge(want); }
       }
     }
@@ -7491,11 +7509,17 @@
     /* ================================================================ DARREN IN THE TUG OF WAR (build 6): trembling as a
        pull-back is warned and jolted as it comes, laid on his group's place as a few millimetres and taken off again (never a
        pose: his take is left as it is); off under a film and whenever the phase is left */
-    const shake52 = { k: 0, jolt: 0, base: null, t: 0 };
+    const shake52 = { k: 0, jolt: 0, base: null, t: 0, last: null };
+    /* (build 13: whoever else puts him somewhere (laying him down, a phase's station) has moved his base: a place that is not
+       the one this wrote last is taken as the new base, and the old one is never put back over it. Built first with the
+       base kept, the tremble that runs all through `safe` held him at his seat's place as he was laid, and he lay inside the
+       bench: the play's probe, measured from his bones) */
+    function shakeMoved(P) { return !!(shake52.base && shake52.last && P.group.position.distanceToSquared(shake52.last) > 1e-12); }
     function shakeTick(wdt, st) {
       const P = cast.darren; if (!P || !P.group) return;
       shake52.jolt = Math.max(0, shake52.jolt - (wdt || 0) / 0.3);
       const on = (phase === 'tug' || phase === 'safe') && st === 'play' && (shake52.k > 0.001 || shake52.jolt > 0.001 || TUGFX.sway > 0.001);
+      if (shakeMoved(P)) shake52.base = null;
       if (!on) { if (shake52.base) { P.group.position.copy(shake52.base); shake52.base = null; } return; }
       if (!shake52.base) shake52.base = P.group.position.clone();
       shake52.t += wdt || 0;
@@ -7503,8 +7527,9 @@
       /* (build 13, R33: jerked side to side on a lost bar, across his length, dying away in under a second) */
       const sw = 0.035 * TUGFX.sway * Math.sin(TUGFX.swayT * 13) * TUGFX.swayDir;
       P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j + sw, B.y, B.z + a * Math.sin(t * 97 + 0.7));
+      shake52.last = (shake52.last || P.group.position.clone()).copy(P.group.position);
     }
-    function shakeOff() { const P = cast.darren; if (shake52.base && P && P.group) P.group.position.copy(shake52.base); shake52.base = null; shake52.k = 0; shake52.jolt = 0; }
+    function shakeOff() { const P = cast.darren; if (shake52.base && P && P.group && !shakeMoved(P)) P.group.position.copy(shake52.base); shake52.base = null; shake52.last = null; shake52.k = 0; shake52.jolt = 0; }
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
@@ -7559,7 +7584,7 @@
       const base = phase === 'close' ? AURA_FAINT : 1;
       auraOf(base * (1 + 0.6 * phi52.k), 0);
     }
-    function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); }
+    function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); sightTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
@@ -7831,7 +7856,8 @@
     /* Darren, by the film's clock (build 13: the opening ends at the door, R43): in his door, which he holds open for his
        friend, his Idle; then going in ahead of him, past the tables and round the end of his counter (his rig's own walk, eased
        out of his Idle over 0.4 s as he turns: R28's checks), the eyes following him in through the door */
-    const OPWALK = [[1.55, 2.75], [0.9, 0.4], [0.35, -4.0], [0.3, -5.25], [-1.0, -5.3]];
+    /* (photographed: his hand brushed the middle table's chair as he passed it at x 0.6; his way now keeps 0.3 m and more off it) */
+    const OPWALK = [[1.55, 2.75], [1.0, 0.4], [0.62, -2.2], [0.42, -4.0], [0.3, -5.25], [-1.0, -5.3]];
     function walkAt(path, d) {
       let acc = 0;
       for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
@@ -8786,6 +8812,15 @@
      literal name once it lands (v10.2: every cue a literal call of the film language's sound verb, which the engine's
      warm scan and chaptertest read), none written past the film's last track (v12.3). */
 
+  /* A CAPTION IN A FILM, AS A TRACK (build 13): the Phi's words where captions go between `t0` and `t0 + secs` of the film's
+     clock. A track, never a step: a seek (and a probe's) runs no steps, a track every frame it covers (v6.12), so the caption
+     stands however the film is reached; set once a window (a key per film run), with what is left of its own time */
+  function capTrack(api, t0, secs, text, sub = '') {
+    const { tr, rawK } = api; let key = null;
+    tr(t0, t0 + secs, (k, t) => { const K = api.kit; if (!K || !K.captions) return;
+      const want = t0 + '|' + text + '|' + sub; if (key === want) return; key = want;
+      K.captions([{ at: 0, end: Math.max(0.2, t0 + secs - (Number.isFinite(t) ? t : t0)), text, sub }]); }, rawK);
+  }
   /* the message he sends Grandmaster Pho in ending A: WRITTEN on his phone's screen (the plan's 8 A), art in the world, never
      said (drawn on his phone: c_yfilm.js phone2Screen 'message') */
   const MSG_A = 'He’ll go and settle it. With you, when you’re back.';
@@ -8869,7 +8904,7 @@
     sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
     sfx(T.press, 'u52pee', 0.7);                                               // the murmur, louder; the pressure
     sfx(T.press + 0.5, 'u52phi2', 0.85);                                       // (build 13, R44: its voice from the bin, in its own language: "Khaem thoruu... tosa, tosa.")
-    step(T.press + 0.5, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi2 + 0.15, text: PHI_WORDS.u52phi2, sub: '' }]); });
+    capTrack(api, T.press + 0.6, PHI_SECS.u52phi2 + 0.1, PHI_WORDS.u52phi2);
     sfx(T.press + 0.2, 'u52drone', 0.5);
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
@@ -8915,8 +8950,7 @@
     sfx(T.phiD, 'u52phi1', 0.9);                                               // IT, through Darren on the floor: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
     sfx(T.phoD, 'u52pho2', 0.95);                                              // Pho through the phone: "Saruem... saruem. Sawiang thila. Ruunga nureh."
     sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
-    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']])
-      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
+    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']]) capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
     sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
     sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
@@ -9006,7 +9040,7 @@
     sfx(T.turn + 0.2, 'u52grn1', 0.5);                                         // his groan as it takes him
     sfx(T.turn + 1.2, 'u52pee', 0.28);                                         // the murmur, faint, as his head goes back
     sfx(T.phi, 'u52phi1', 0.95);                                               // IT, through him: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
-    step(T.phi, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.15, text: PHI_WORDS.u52phi1, sub: '' }]); });
+    capTrack(api, T.phi + 0.1, PHI_SECS.u52phi1 + 0.05, PHI_WORDS.u52phi1);
     sfx(T.zv52o8, 'zv52o8', 1);                                                // "Darren? Darren!"
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
@@ -9068,7 +9102,7 @@
     sfx(T.phoC, 'u52pho3', 0.95);                                              // Pho: "Ruunga. Ruunga, nureh."
     sfxFade(T.phoB, T.lift + 1.0, 'u52pee');
     for (const [at, n] of [['phiA', 'u52phi1'], ['phoA', 'u52pho1'], ['phiB', 'u52phi2'], ['phoB', 'u52pho2'], ['phiC', 'u52phi6'], ['phoC', 'u52pho3']])
-      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
+      capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
     /* his eyes come back */
     sfx(T.lift, 'u52stback', 0.45);
     sfx(T.lift + 0.1, 'u52breath', 0.8);
@@ -9108,8 +9142,8 @@
     sfx(T.zv52t3, 'zv52t3', 1);                                                // "What does it want?"
     /* THE TRANSLATOR: the phrase once more, its words as he heard them; then, as Pho says it, its meaning under them */
     sfx(T.trans, 'u52phi1', 0.5);
-    step(T.trans, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.3, text: PHI_WORDS.u52phi1, sub: '' },
-      { at: T.ph52t6 - T.trans, end: T.ph52t6 - T.trans + SECS.ph52t6 + 1.4, text: PHI_WORDS.u52phi1, sub: PHI_MEANS.u52phi1 }]); });
+    capTrack(api, T.trans + 0.1, PHI_SECS.u52phi1 + 0.2, PHI_WORDS.u52phi1);
+    capTrack(api, T.ph52t6 - 0.1, SECS.ph52t6 + 1.5, PHI_WORDS.u52phi1, PHI_MEANS.u52phi1);
     sfx(T.ph52t6 - 0.2, 'u52sttrans', 0.45);
     sfx(T.ph52t6, 'ph52t6', 1);                                                // "Same thing it kept saying. He promised. He never came back."
     sfx(T.ph52t3, 'ph52t3', 1);                                                // "Next time, don't keep fighting it by yourself. ..."

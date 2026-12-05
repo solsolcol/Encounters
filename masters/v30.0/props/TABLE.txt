@@ -8,3 +8,5 @@ espresso   w52espresso  0.70  w  30000  2048  0
 chair      w52chair     0.85  h  16000  1024  0
 plants     w52plants    -     -  40000  2048  0
 jacket     w52jacket    0.70  h  16000  2048  0
+mrtlead    w52mrtlead   3.9   h  12000  1024  0
+mrtmid     w52mrtmid    3.9   h  12000  1024  0

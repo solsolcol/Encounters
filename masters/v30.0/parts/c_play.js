@@ -208,7 +208,7 @@
        floated: the film draws its own. FLOAT52's places chapter 1's numbers (its floated bowl and phone), the glass's photographed */
     const FL = { root: null, hid: new Set(), rootVis: null, held: new Map() };
     const FLOAT52 = { phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 }, glass: { at: [0.02, -0.12, -0.42], tilt: 0.05 },
-                      cups: { at: [0.0, -0.15, -0.44], tilt: 0.32 } };
+                      cups: { at: [0.0, -0.21, -0.64], tilt: 0.36 } };   // (photographed: at 0.44 m the two filled half the screen's foot)
     function flRoot() {
       if (FL.root) return FL.root;
       if (!kit || !kit.hold) return null;
@@ -310,7 +310,7 @@
       objectiveFor({ complete: false });
       /* (a Continue after the amulet: the eye asks for Darren again) */
       const run = play.run;
-      if (play.found.has('m') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenDarren(); });
+      if (play.found.has('m') && !play.found.has('v')) after(0.4, () => { if (live(run)) sightTick(); });
     }
     /* A CHAIR PUT UP: it rises off the floor, turns over and lands on its table's top (WORLD.chairUp, 0.75 s on the wall clock),
        a wooden knock as it lands; the first sets Darren talking (the shop) */
@@ -348,7 +348,7 @@
       got('m'); kit.objective(null, { complete: true });
       play.busy = true; const run = play.run;
       say('zv52o5'); sayDarren('dr52o6');
-      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenDarren(); });
+      andThen(() => { play.busy = false; objectiveFor(); sightTick(); });
       return true;
     }
     /* SPIRIT VISION ON DARREN (the order "Look at Darren with your Spirit Vision."): the faint dark round him swelling a little,
@@ -421,7 +421,7 @@
       groan52.next = dayClock.t + 2.5;
       /* (a Continue after he was checked on: the eye asks for him again) */
       const run = play.run;
-      if (play.found.has('c') && !play.found.has('v')) after(0.4, () => { if (live(run) && visOpen()) seenHim(); });
+      if (play.found.has('c') && !play.found.has('v')) after(0.4, () => { if (live(run)) sightTick(); });
     }
     /* the table slides clear of him (no hands drawn: R17), on the wall clock */
     /* (WORLD's own: the table slid clear toward the window with its cups, its pool and its collision; c_play's first one slid
@@ -467,7 +467,7 @@
       phiSay('u52phi4', 0.85);                                 // "Ngoh khruam... motuu ngaa." (it, through him)
       say('zv52k7');                                           // "His body was ice cold. And it was talking. Not in any language I knew."
       say('zv52k2');                                           // "Pho was not around. I was still an amateur, but I tried anyway."
-      andThen(() => { play.busy = false; objectiveFor(); if (visOpen()) seenHim(); });
+      andThen(() => { play.busy = false; objectiveFor(); sightTick(); });
       return true;
     }
     /* SPIRIT VISION ON HIM (build 13: an order, R38 and R44): the dark over him swelling, thickest at his forehead; it speaks
@@ -494,9 +494,21 @@
     /* Spirit Vision opened on him: the murmur he cannot make out (his line, once) */
     function onVision(on) {
       if (on && phase === 'ask' && thread.asked && !play.found.has('e')) { threadSeen(); return; }
-      /* (build 13: each sight an order of its own, seen when the order stands; opened before it, nothing is spent) */
-      if (on && phase === 'close' && play.found.has('m') && !play.found.has('v')) { seenDarren(); return; }
-      if (on && phase === 'safe' && play.found.has('c') && !play.found.has('v')) { seenHim(); return; }
+      /* (build 13: each sight of Darren an order of its own, seen when the order stands AND he is in view: opened facing the
+         shelf, the first try spent the moment on the wall (photographed); sightTick below waits for him to be looked at) */
+      sightTick();
+    }
+    const _dv = new THREE.Vector3();
+    function darrenInView() {
+      const P = cast.darren; if (!P || !P.ready || P.hidden) return false;
+      if (P.head) P.head.getWorldPosition(_dv); else _dv.set(P.group.position.x, 1.2, P.group.position.z);
+      camera.updateMatrixWorld(); _dv.project(camera);
+      return _dv.z < 1 && Math.abs(_dv.x) < 0.75 && Math.abs(_dv.y) < 0.8;
+    }
+    function sightTick() {
+      if (play.busy || !visOpen() || getState() !== 'play') return;
+      if (phase === 'close' && play.found.has('m') && !play.found.has('v') && darrenInView()) seenDarren();
+      else if (phase === 'safe' && play.found.has('c') && !play.found.has('v') && darrenInView()) seenHim();
     }
 
     /* ================================================================ PLAY II · THE TUG OF WAR (the plan's 6): the engine's
@@ -989,7 +1001,10 @@
       }
       if (kit.visionStrain) kit.visionStrain(strain.heat > 0.002 ? Math.min(1, strain.heat) : null, { warn: STRAIN.warn });
       if (kit.visionUrge) {
-        const want = open && strain.heat >= STRAIN.warn ? 'close' : (phase === 'ask' && thread.asked && !play.found.has('e') && !play.busy && !open) ? 'open' : false;
+        /* (build 13: the eye asks to open for each order to look: the thread's, and Darren's in closing up and keep him safe) */
+        const asks = !play.busy && !open && ((phase === 'ask' && thread.asked && !play.found.has('e')) || (phase === 'close' && play.found.has('m') && !play.found.has('v'))
+                     || (phase === 'safe' && play.found.has('c') && !play.found.has('v')));
+        const want = open && strain.heat >= STRAIN.warn ? 'close' : asks ? 'open' : false;
         if (want !== strain.urge) { strain.urge = want; kit.visionUrge(want); }
       }
     }
@@ -998,11 +1013,17 @@
     /* ================================================================ DARREN IN THE TUG OF WAR (build 6): trembling as a
        pull-back is warned and jolted as it comes, laid on his group's place as a few millimetres and taken off again (never a
        pose: his take is left as it is); off under a film and whenever the phase is left */
-    const shake52 = { k: 0, jolt: 0, base: null, t: 0 };
+    const shake52 = { k: 0, jolt: 0, base: null, t: 0, last: null };
+    /* (build 13: whoever else puts him somewhere (laying him down, a phase's station) has moved his base: a place that is not
+       the one this wrote last is taken as the new base, and the old one is never put back over it. Built first with the
+       base kept, the tremble that runs all through `safe` held him at his seat's place as he was laid, and he lay inside the
+       bench: the play's probe, measured from his bones) */
+    function shakeMoved(P) { return !!(shake52.base && shake52.last && P.group.position.distanceToSquared(shake52.last) > 1e-12); }
     function shakeTick(wdt, st) {
       const P = cast.darren; if (!P || !P.group) return;
       shake52.jolt = Math.max(0, shake52.jolt - (wdt || 0) / 0.3);
       const on = (phase === 'tug' || phase === 'safe') && st === 'play' && (shake52.k > 0.001 || shake52.jolt > 0.001 || TUGFX.sway > 0.001);
+      if (shakeMoved(P)) shake52.base = null;
       if (!on) { if (shake52.base) { P.group.position.copy(shake52.base); shake52.base = null; } return; }
       if (!shake52.base) shake52.base = P.group.position.clone();
       shake52.t += wdt || 0;
@@ -1010,8 +1031,9 @@
       /* (build 13, R33: jerked side to side on a lost bar, across his length, dying away in under a second) */
       const sw = 0.035 * TUGFX.sway * Math.sin(TUGFX.swayT * 13) * TUGFX.swayDir;
       P.group.position.set(B.x + a * Math.sin(t * 83) + a * 0.6 * Math.sin(t * 131 + 1.3) + j + sw, B.y, B.z + a * Math.sin(t * 97 + 0.7));
+      shake52.last = (shake52.last || P.group.position.clone()).copy(P.group.position);
     }
-    function shakeOff() { const P = cast.darren; if (shake52.base && P && P.group) P.group.position.copy(shake52.base); shake52.base = null; shake52.k = 0; shake52.jolt = 0; }
+    function shakeOff() { const P = cast.darren; if (shake52.base && P && P.group && !shakeMoved(P)) P.group.position.copy(shake52.base); shake52.base = null; shake52.last = null; shake52.k = 0; shake52.jolt = 0; }
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
@@ -1066,7 +1088,7 @@
       const base = phase === 'close' ? AURA_FAINT : 1;
       auraOf(base * (1 + 0.6 * phi52.k), 0);
     }
-    function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); }
+    function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); sightTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk

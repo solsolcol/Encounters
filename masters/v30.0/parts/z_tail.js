@@ -77,7 +77,7 @@
     sfx(T.turn + 0.2, 'u52grn1', 0.5);                                         // his groan as it takes him
     sfx(T.turn + 1.2, 'u52pee', 0.28);                                         // the murmur, faint, as his head goes back
     sfx(T.phi, 'u52phi1', 0.95);                                               // IT, through him: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
-    step(T.phi, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.15, text: PHI_WORDS.u52phi1, sub: '' }]); });
+    capTrack(api, T.phi + 0.1, PHI_SECS.u52phi1 + 0.05, PHI_WORDS.u52phi1);
     sfx(T.zv52o8, 'zv52o8', 1);                                                // "Darren? Darren!"
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
@@ -139,7 +139,7 @@
     sfx(T.phoC, 'u52pho3', 0.95);                                              // Pho: "Ruunga. Ruunga, nureh."
     sfxFade(T.phoB, T.lift + 1.0, 'u52pee');
     for (const [at, n] of [['phiA', 'u52phi1'], ['phoA', 'u52pho1'], ['phiB', 'u52phi2'], ['phoB', 'u52pho2'], ['phiC', 'u52phi6'], ['phoC', 'u52pho3']])
-      step(T[at], () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS[n] + 0.15, text: PHI_WORDS[n], sub: '' }]); });
+      capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
     /* his eyes come back */
     sfx(T.lift, 'u52stback', 0.45);
     sfx(T.lift + 0.1, 'u52breath', 0.8);
@@ -179,8 +179,8 @@
     sfx(T.zv52t3, 'zv52t3', 1);                                                // "What does it want?"
     /* THE TRANSLATOR: the phrase once more, its words as he heard them; then, as Pho says it, its meaning under them */
     sfx(T.trans, 'u52phi1', 0.5);
-    step(T.trans, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0.1, end: PHI_SECS.u52phi1 + 0.3, text: PHI_WORDS.u52phi1, sub: '' },
-      { at: T.ph52t6 - T.trans, end: T.ph52t6 - T.trans + SECS.ph52t6 + 1.4, text: PHI_WORDS.u52phi1, sub: PHI_MEANS.u52phi1 }]); });
+    capTrack(api, T.trans + 0.1, PHI_SECS.u52phi1 + 0.2, PHI_WORDS.u52phi1);
+    capTrack(api, T.ph52t6 - 0.1, SECS.ph52t6 + 1.5, PHI_WORDS.u52phi1, PHI_MEANS.u52phi1);
     sfx(T.ph52t6 - 0.2, 'u52sttrans', 0.45);
     sfx(T.ph52t6, 'ph52t6', 1);                                                // "Same thing it kept saying. He promised. He never came back."
     sfx(T.ph52t3, 'ph52t3', 1);                                                // "Next time, don't keep fighting it by yourself. ..."

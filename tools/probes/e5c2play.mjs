@@ -17,7 +17,7 @@ const VIEW = process.env.VIEW || 'phone', PHONE = VIEW === 'phone';
 const W0 = PHONE ? 390 : 1280, H0 = PHONE ? 844 : 800;
 const OUT = (process.env.OUT || '/tmp/e5c2play') + '-' + VIEW;
 fs.mkdirSync(OUT, { recursive: true });
-const PART = (process.env.PART || 'safe,tug,sit,ask').split(',');
+const PART = (process.env.PART || 'close,safe,tug,sit,ask').split(',');   // (build 13: closing up first)
 const PICS = process.env.PICS !== '0', OPT = process.env.OPT || 'A', PLAYFILMS = process.env.FILMS === 'play';
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }
@@ -144,7 +144,28 @@ await toPlay(p, 1500000);
 await wait(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, 900);
 log('play, ready', PHONE ? '' : '(mouse ' + ((await locked()) ? 'LOCKED' : 'free') + ')');
 
+/* (build 13, R43) CLOSING UP: the two chairs put up, the coffees picked up by the till, the amulet beside them, Spirit Vision on
+   Darren behind his counter, the coffees to his table; the turn's film into keep him safe */
+if (PART.includes('close')) {
+  await frames(8); await sleep(2500); await pic('close-start');
+  await walk([[0.9, 0.7], [0.45, -0.25]], 'to the middle table');
+  await tapMark('chairA'); await sleep(1400); await pic('close-chairA'); await idle(); await pic('close-talked');
+  await walk([[-0.6, 0.9]], 'to the window table');
+  await tapMark('chairB'); await sleep(1400); await idle(); await pic('close-chairs');
+  await walk([[0.3, -1.8], [-1.25, -3.55]], 'to the counter by the till');
+  await tapMark('coffee'); await sleep(900); await pic('close-coffee');
+  await tapMark('amuletShelf'); await idle(); await pic('close-amulet');
+  await tapEl('#visionBtn'); await wait(() => (window.__enc.stage.info().heard || []).includes('zv52o6'), null, 90).catch(() => log('  no zv52o6'));
+  await sleep(600); await pic('close-vision');
+  await tapEl('#visionBtn'); await sleep(1500); await idle();
+  await walk([[0.3, -2.0], [0.62, -1.0]], 'to his table');
+  await tapMark('coffeeTable'); await sleep(1500); await pic('close-down');
+  await filmThrough('the turn');
+  await wait(() => window.__enc.stage.info().story.phase === 'safe' && window.__enc.getState() === 'play', null, 300).catch(() => log('  no safe'));
+  log('close done');
+}
 if (PART.includes('safe')) {
+  if (!PART.includes('close')) await p.evaluate(() => window.__enc.stage.setPhase('safe'));
   await frames(8); await sleep(2500); await pic('safe-start');
   await tapMark('table'); await idle(); await pic('safe-table');
   await tapMark('lay'); await idle(); await sleep(1200); await pic('safe-laid');

@@ -59,7 +59,8 @@
     /* Darren, by the film's clock (build 13: the opening ends at the door, R43): in his door, which he holds open for his
        friend, his Idle; then going in ahead of him, past the tables and round the end of his counter (his rig's own walk, eased
        out of his Idle over 0.4 s as he turns: R28's checks), the eyes following him in through the door */
-    const OPWALK = [[1.55, 2.75], [0.9, 0.4], [0.35, -4.0], [0.3, -5.25], [-1.0, -5.3]];
+    /* (photographed: his hand brushed the middle table's chair as he passed it at x 0.6; his way now keeps 0.3 m and more off it) */
+    const OPWALK = [[1.55, 2.75], [1.0, 0.4], [0.62, -2.2], [0.42, -4.0], [0.3, -5.25], [-1.0, -5.3]];
     function walkAt(path, d) {
       let acc = 0;
       for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);

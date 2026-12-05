@@ -31,6 +31,13 @@ for n in "$@"; do
               node tools/droploose.mjs assets/w52monstera.glb assets/w52monstera.glb
               node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-pothos.glb $SRC/$n.labels 1; prep $SRC/piece-pothos.glb w52pothos 0.35 h $px
               node masters/v30.0/props/mend/piece.mjs $R $SRC/piece-rubber.glb $SRC/$n.labels 2; prep $SRC/piece-rubber.glb w52rubber 0.70 h $px;;
+    # (build 13, R41: the two cars of the MRT train. Meshy made them stubby (a car 3.86 times as long as it is tall where a
+    #  real one is about 6): sized by a real car's height over its rail, 3.9 m, every proportion its own (a car 15 m long, a
+    #  mid car 14, six of them a train of 86 m), never stretched; their stainless body read as paint, as the espresso machine.
+    #  Seen only across the road and behind the hawker centre (45 m and more), each is Meshy's remesh to 12,000 triangles and
+    #  its sheets 1024: a train of six is 72,000 triangles and 33 MB of a phone's graphics memory where 30,000 and 2048 asked
+    #  180,000 and 134 MB for nothing the eye could see at that distance)
+    mrtlead|mrtmid) PAINT=0.3,0.4,0.35 prep $R $key $size $ax $px;;
     *)        prep $R $key $size $ax $px;;
   esac
 done

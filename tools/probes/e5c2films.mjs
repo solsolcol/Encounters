@@ -41,7 +41,7 @@ const FROM = +(process.env.FROM || 0), UNTIL = +(process.env.UNTIL || 1e9), DPR 
 const JOBS = (process.env.JOBS || 'open,call,teach').split(',').filter(Boolean);
 const OUT = process.env.OUT || '/tmp/e5c2films'; fs.mkdirSync(OUT, { recursive: true });
 const PICS = {}; for (const it of (process.env.PICS || '').split(';').filter(Boolean)) { const i = it.lastIndexOf('@'); PICS[it.slice(0, i)] = it.slice(i + 1).split(',').map(Number); }
-const WAY = { call: 'tug', teach: 'tug' };   // (v30.0, episode 5 chapter 2: the call and the teaching from the tug of war's phase)
+const WAY = { call: 'tug', teach: 'tug', turn: 'close:a,b,k,m,v' };   // (v30.0, episode 5 chapter 2: the call and the teaching from the tug of war's phase; build 13: the turn from closing up's last order)
 const LIMBS = process.env.LIMBS === '1', LIMBSRC = LIMBS ? fs.readFileSync(new URL('./limbclip.js', import.meta.url), 'utf8') : '';
 /* (v30.0, build 4: HANDX=1: every row also carries Darren's HANDS against his table and his cup (H): his skin's points
    (every second, his near body) bound most to a hand bone, read against the table's top (a disc 4 cm thick where the table

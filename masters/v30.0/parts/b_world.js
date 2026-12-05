@@ -1285,8 +1285,11 @@
       const C = CHAIRUP[name], g = things[name]; if (!C || !g) return;
       const u = c01(k), e = u * u * (3 - 2 * u), H = C.home, T = C.table, m = g.userData.model;
       const ux = T.x, uz = T.z + C.side * 0.2;
+      /* (turned as the café's other chairs up are, `side` > 0 facing 0, else half a turn, so its back hangs over the table's
+         edge and never through its top: photographed, the first try left the window chair's back through the marble) */
+      const uRy = C.side > 0 ? 0 : Math.PI;
       g.position.set(lp(H.x, ux, e), lp(H.y, TABLE.top, e) + 0.42 * Math.sin(Math.PI * e), lp(H.z, uz, e));
-      g.rotation.y = H.ry;
+      g.rotation.y = H.ry + angTo(H.ry, uRy) * e;
       if (m) {
         /* (its lift on the table measured once, the model turned over: its lowest point onto the top, as the others are laid) */
         if (C.dy == null) { const rx = m.rotation.x, py = m.position.y, gy = g.position.y; m.rotation.x = Math.PI; m.position.y = 0; g.position.y = TABLE.top;
