@@ -1003,6 +1003,8 @@ ASSETS = {
     'w52monstera':  ('assets/w52monstera.glb', True, False),     # a monstera in a terracotta pot cut from the plants picture (Meshy his way; its stray leaf dropped, build 6), 0.90 tall, by the glass
     'w52pothos':    ('assets/w52pothos.glb', True, False),     # a small pothos in a white pot cut from the plants picture (Meshy his way), 0.35 tall, on the back bar
     'w52rubber':    ('assets/w52rubber.glb', True, False),     # a rubber plant in a grey pot cut from the plants picture (Meshy his way), 0.70 tall, by the bench's head end
+    'w52mrtlead':   ('assets/w52mrtlead.glb', True, False),     # an MRT train's end car with its cab (Meshy his way, R41), 15.06 x 3.90 x 2.29, its cab at -x; Meshy's remesh to 12,000 triangles, sheets 1024 (seen only across the road)
+    'w52mrtmid':    ('assets/w52mrtmid.glb', True, False),     # an MRT train's middle car (Meshy his way, R41), 13.99 x 3.90 x 2.13, its gangway's bellows at +x; Meshy's remesh to 12,000 triangles, sheets 1024
     # <<< e5c2 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1189,7 +1191,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table',
            'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass',
            'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso',
-           'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber',
+           'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid',
            # <<< e5c2 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

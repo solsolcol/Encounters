@@ -1088,8 +1088,22 @@
       const base = phase === 'close' ? AURA_FAINT : 1;
       auraOf(base * (1 + 0.6 * phi52.k), 0);
     }
+    /* THE MRT'S TRAINS IN PLAY (build 13, R41): their own clock, wall time while the café is played (a tenth of a second a frame
+       at most: a hidden tab's time never counts), the world's timetable laid from it every frame (b_world.js trainsAt); under a
+       film the film's own clock for them, or none; each train heard as it comes in and as it pulls out, from its side,
+       softer under the tug of war */
+    const mrt52 = { t: 0 };
+    function mrtTick(wdt, st) {
+      if (!WORLD.trainsAt) return;
+      if (st === 'play') {
+        const t0 = mrt52.t; mrt52.t += Math.min(0.1, wdt || 0); WORLD.trainFilm(null); WORLD.trainsAt(mrt52.t);
+        for (const c of WORLD.trainCues(t0, mrt52.t)) {
+          const v = phase === 'tug' ? 0.3 : 0.45, pan = panTo(c.x, c.z);
+          if (c.arrive) sfx52('u52mrtin', v, pan); else sfx52('u52mrtout', v, pan); }
+      } else if (st === 'cine') WORLD.trainsAt(WORLD.trainFilmT());
+    }
     function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); sightTick(); }
-    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); }
+    function fxTick(wdt, st) { flTick(wdt, st); shakeTick(wdt, st); tugShakeTick(wdt, st); phiGlowTick(wdt, st); bedsTick(wdt, st); threadTick(wdt, st); mrtTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk
        test's later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is
@@ -1128,6 +1142,7 @@
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
+      mrt52.t = 0; if (WORLD.trainFilm) { WORLD.trainFilm(null); WORLD.trainsAt(null); }
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();

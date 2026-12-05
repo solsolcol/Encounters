@@ -107,7 +107,9 @@
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
       dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, lieTake },
              /* (a probe holds the question back while it photographs the thread: thread.hold; nothing in play sets it) */
-             thread },
+             thread,
+             /* (build 13: the trains' clock in play, which a probe sets to photograph a train where it wants one) */
+             mrt: mrt52 },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap(), world: WORLD.state() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,

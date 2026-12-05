@@ -60,6 +60,12 @@ PICKS = {
  # chair does, 0.75 s after the press; a has six knocks, b a slide before its knock); the table pushed clear of him (a: one
  # drag, 0.15 to 1.45 s; b peaks at -0.1, c is faint)
  'u52chair': ('u52chair_c', -16, 'from2.0'), 'u52scrape': ('u52scrape_a', -18, None),
+ # THE MRT (R41, his option A): a train arriving at the station behind the hawker centre and pulling out again, heard across
+ # the road through the glass (eleven_text_to_sound_v3, 14 s, prompt influence 0.35). Arriving: b rises from far off (-46 dB)
+ # to its loudest at 6 s and settles as it stops, nothing heard in it (a heard "Music", its peak 9 dB over the others; c begins
+ # already near); pulling out: b loudest as it starts and fading away to the end, nothing heard (a heard "We'll be right back."
+ # REFUSED; c heard "Music")
+ 'u52mrtin': ('u52mrtin_b', -20, None), 'u52mrtout': ('u52mrtout_b', -20, None),
 }
 def run(*a): subprocess.run(list(a), check=True)
 def chans(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=channels', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.split()[0])

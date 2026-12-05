@@ -142,5 +142,17 @@
   "key": "w52rubber",
   "file": "assets/w52rubber.glb",
   "note": "a rubber plant in a grey pot cut from the plants picture (Meshy his way), 0.70 tall, by the bench's head end"
+ },
+ {
+  "group": "things",
+  "key": "w52mrtlead",
+  "file": "assets/w52mrtlead.glb",
+  "note": "an MRT train's end car with its cab (Meshy his way, R41), 15.06 x 3.90 x 2.29, its cab at -x; Meshy's remesh to 12,000 triangles, sheets 1024 (seen only across the road)"
+ },
+ {
+  "group": "things",
+  "key": "w52mrtmid",
+  "file": "assets/w52mrtmid.glb",
+  "note": "an MRT train's middle car (Meshy his way, R41), 13.99 x 3.90 x 2.13, its gangway's bellows at +x; Meshy's remesh to 12,000 triangles, sheets 1024"
  }
 ]

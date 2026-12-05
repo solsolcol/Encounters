@@ -678,7 +678,9 @@
         { t: T.window, name: 'sleep2', eye: [0.5, 1.5, -0.65], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 44, fd: 37 },
         /* at the window until the street begins to get light */
         { t: T.window, name: 'window', eye: [WINDOW_SEAT.x, 1.2, WINDOW_SEAT.z], at: [-0.6, 1.7, 20.0], fp: 54, fd: 44, cut: true },
-        { t: T.end, name: 'window2', eye: [WINDOW_SEAT.x + 0.04, 1.2, WINDOW_SEAT.z + 0.18], at: [-0.6, 1.75, 20.0], fp: 50, fd: 41 }
+        /* (build 13, R41: his eyes lift slowly from the street to the station over the hawker centre's roof, where the morning's
+           first train slides in and stops as he sits there: 15 degrees up by the black, the street still at the frame's foot) */
+        { t: T.end, name: 'window2', eye: [WINDOW_SEAT.x + 0.04, 1.2, WINDOW_SEAT.z + 0.18], at: [-0.6, 6.1, 20.0], fp: 50, fd: 41 }
       ];
       return {
         begin(api, s) { F1.s = s; F1.film = 'endA'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); },
@@ -690,6 +692,9 @@
           /* (build 13: the window table's chair, put up as the café closed, taken down again to sit by the glass at first light:
              changed on the cut to the window, never in view: v24.12) */
           if (WORLD.chairUp) WORLD.chairUp('windowChair', dawn ? 0 : 1);
+          /* (build 13, R41: the morning's trains running again: one slides into the station behind the hawker centre as he sits at
+             the window, its stop 7 s into the shot; the timetable's own train, laid by the film's clock) */
+          { const tt = dawn ? 26 + (t - T.window - 7) : null; if (WORLD.trainFilm) { WORLD.trainFilm(tt); WORLD.trainsAt(tt); } }
           /* the amulet, then the parcel on the table, then the parcel up on the top shelf */
           if (t < T.wrap + 1.3) { WORLD.parcelAt('none'); WORLD.amuletAt('table'); } else WORLD.parcelAt(t < T.shelf ? 'table' : 'top');
           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));

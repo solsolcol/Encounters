@@ -66,6 +66,7 @@
     sfx(T.window, 'u52koel', 0.55);
     sfx(T.window + 0.8, 'u52hawker', 0.4);
     sfx(T.window + 2.2, 'u52mynah', 0.45);
+    sfx(T.window + 0.4, 'u52mrtin', 0.35);                                     // (build 13, R41) the first train coming in behind the hawker centre
     sfx(T.zv52ea2 - 0.4, 'u52bus', 0.3);
     sfx(T.zv52ea2, 'zv52ea2', 1);                                              // "I had the connection. I could receive the signal. ..."
     fade(T.black, T.end - 0.2, 0, 1);
