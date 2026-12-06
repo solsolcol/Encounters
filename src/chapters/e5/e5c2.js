@@ -4380,7 +4380,9 @@
       { who: 'koh', kind: 'walk', path: [[-66, 15.25], [66, 15.25]], phase: 12, gap: 34, parent: streetG },
       { who: 'ravi', kind: 'walk', path: [[66, 14.85], [-66, 14.85]], phase: 71, gap: 26, parent: streetG },
       { who: 'jun', kind: 'walk', path: XWAYS.way, phase: 18, gap: 38, parent: streetG },
-      { who: 'mala', kind: 'stand', x: 39.1, y: GY_KERB, z: 3.7, ry: 0, phase: 2.0, parent: streetG },
+      /* (in front of the shelter's bench under its roof, looking up the road for her bus: at z 3.7 the shelter's back panel hid all
+         of her but her feet, photographed) */
+      { who: 'mala', kind: 'stand', x: 39.4, y: GY_KERB, z: 4.95, ry: -1.2, phase: 2.0, parent: streetG },
       { who: 'koh', kind: 'stand', x: -9.0, y: XPT, z: 42.55, ry: Math.PI, phase: 0.7, parent: mrtG },
       { who: 'jun', kind: 'stand', x: -2.4, y: XPT, z: 42.7, ry: Math.PI - 0.3, phase: 3.1, parent: mrtG },
       { who: 'ravi', kind: 'stand', x: 3.6, y: XPT, z: 42.6, ry: Math.PI + 0.2, phase: 5.3, parent: mrtG },
@@ -4428,7 +4430,21 @@
             m.updateMatrixWorld(true); const dv = new THREE.Vector3(dx, 0, dz).applyMatrix3(new THREE.Matrix3().setFromMatrix4(hips.parent.matrixWorld));
             const sp = Math.hypot(dv.x, dv.z) / Math.max(0.1, c0.duration); X.speed = sp > 0.6 && sp < 2.2 ? sp : 1.25; X.paceRead = +sp.toFixed(3); }
         }
-        const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; X.ready = true;
+        const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration;
+        /* (these Walking takes are the library's, walked on the spot already (no travel in their hips: measured, 0): the pace is
+           read from the PLANTED FOOT, as the rule for an on-the-spot take has it (v26.0): sampled through one length of the
+           take, the lower foot's speed backward under the body while it stays the lower, its median the walking speed, so
+           the feet keep their hold on the ground) */
+        if (R.kind !== 'stand') {
+          const feet = []; m.traverse(q => { if (q.isBone && /^(mixamorig:?)?(Left|Right)Foot$/.test(q.name)) feet.push(q); });
+          if (feet.length === 2) { const N = 48, v3 = new THREE.Vector3(), rows = [];
+            for (let i = 0; i <= N; i++) { a.time = clip.duration * i / N; X.mixer.update(0); m.updateMatrixWorld(true);
+              const ps = feet.map(f => { f.getWorldPosition(v3); g.worldToLocal(v3); return [v3.y, v3.z]; }); rows.push(ps[0][0] < ps[1][0] ? [0, ps[0][1]] : [1, ps[1][1]]); }
+            const vs = []; for (let i = 1; i < rows.length; i++) if (rows[i][0] === rows[i - 1][0]) vs.push(-(rows[i][1] - rows[i - 1][1]) / (clip.duration / N));
+            vs.sort((p, q) => p - q); const sp = vs.length ? vs[vs.length >> 1] : 0;
+            if (sp > 0.6 && sp < 2.2) { X.speed = sp; X.paceRead = +sp.toFixed(3); } else X.paceRead = -(+sp.toFixed(3) || 0.001); }
+        }
+        X.ready = true;
         if (XT.t != null) extrasAt(XT.t);
       }).catch(err => { console.warn('e5c2 outside: ' + near + ' / ' + mid + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(mid, err); });
       return X;
