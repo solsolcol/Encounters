@@ -9952,6 +9952,16 @@ What the baseline contains, by release:
   inside a pier; the first floor's air-conditioners over the shops' boards; nothing past the station (the ground, the
   school's blocks); Sims Avenue's pavements bare of its trees. LIVE: deploy `6b159116157798fe4e7f0aea`. Learned: the sky
   stands where the lens is once a world spreads past ten metres; a flat outline's facing is read from its whole area.
+  BUILD 16 (6 Dec 2026), his R53 ("The outside still feels and looks very empty"), sent while build 15 was being
+  photographed. THE BUILD (masters/v30.0/WORLD.md §10): the night's traffic as a pure function of the people's clock (five
+  cars round Lorong 25A's loop with a stop at the station's set-down, eight on Sims Avenue both ways, left-hand), lamps lit and
+  the white thrown ahead on the road; two taxis waiting in the stand's bay, their roof signs lit; the coffee shop open late
+  with its two hands and two customers; a woman waiting for her lift, two at the taxi stand, a fifth on the platform; two
+  motorbikes and the bins on the coffee shop's forecourt; a passing car heard at the glass (u52car). Its first photographs
+  caught, and the build closed before it went live: the first cast was Amma, Ton, the woman at Grandmaster Pho's bench and a
+  master in red (people the player knows, never passers-by: recast to the Wai Kru's crowd; nobody sits, as only those
+  people were made with a seated take); Sims Avenue's cars all one way, two on the wrong side for a left-hand road; a taxi's
+  yellow-green come out olive. Learned: a body cast as a passer-by is first asked who the player knows it as.
 
 ## The sheet, version by version
 

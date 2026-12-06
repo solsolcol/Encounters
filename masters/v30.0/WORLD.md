@@ -258,3 +258,24 @@ hawker centre, the row opposite and the two housing slabs of §8 are gone: none 
 - THE SIGN SHEET (make.py, SIGNCELL): the station's entrance board (0,0)-(1024,200), its platform boards (1024,0)-(1536,224)
   and (1536,0)-(2048,224); boards 0..17 the row's shops, 12 the coffee shop, 18 the food court, 19 the taxi stand, 20 the
   pylon's strip.
+
+## 10 · Build 16 (R53, 6 Dec 2026: "The outside still feels and looks very empty")
+- THE TRAFFIC (b_world.js THE TRAFFIC), a pure function of the people's clock (extrasAt calls trafficAt): Lorong 25A's loop
+  (TRAF_LOOP, Catmull-Rom through its points, a point every 0.5 m) up the northbound lane at z 11.0, round the turning area
+  under the station with a 5.5 s stop by the station's footpath (16.0, 18.6), back down the southbound lane at z 7.4: five
+  cars on one 96 s clock, 19 s apart; Sims Avenue both ways (SIMS_LANES: east along `d` at o +1.65 and +4.95, the north half,
+  the bus stop's; west at -1.65 and -4.95), eight cars, two a lane, a period a lane (34 or 38 s), spaced by phase. Left-hand as Singapore drives: going
+  along `d` the north (+n) is on the driver's left (d x up = -n, measured). The cars: e4sedanfar and e4suvfar (30,000
+  triangles each), painted per car, lamps as glow points (white 1.5 m ahead, red 0.85 m behind), the white thrown on the road
+  ahead (a 2.8 x 7.5 m pool). The nose at -z (episode 4 chapter 1's own laying).
+- THE TAXIS: two sedans in the stand's bay (x 15.9 and 20.7, z 14.0), blue and white, each with a lit TAXI roof sign.
+- THE PEOPLE ADDED (XROLES, all standing in their own Idle_3, all from the Wai Kru's crowd, episode 4 chapter 3, declared):
+  the coffee shop's two hands in their white polos with orange trim (devg at the drinks stall (-14.2, -7.6), devb among the
+  tables (-11.4, -4.1)), devh at the stall's counter (-13.4, -6.55), devd at its front (-11.7, 2.3, clear of the middle pier
+  at x -13.0); devf by the station's footpath (-17.6, 23.3); deve and devc at the taxi stand (the bay's middle less 1.3 and
+  2.4, the far footpath 1.2 and 0.9 out); deva on the platform (the station's frame, x 15.2). Barefoot bodies, every one
+  12 m and more from any lens that sees it.
+- THE THINGS: two motorbikes (e4moto, darkened) and two bins on the coffee shop's forecourt west of the block's cut end;
+  one bin by the driveway (9.2, 4.4).
+- THE SOUND: u52car as each Lorong 25A car passes the glass (trafficCues: 20 m short of the café northbound, 6 m short of it
+  pulling out southbound), panned from where it is, 0.34 (0.2 under the tug of war).

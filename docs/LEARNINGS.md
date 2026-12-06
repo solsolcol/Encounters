@@ -9546,3 +9546,16 @@ No shadowBlur anywhere: on a phone it is the slow path.
 - A five-foot way runs out at its block's end: an end wall drawn the block's full depth closed it like a corridor, and two
   of ending D's shots stood in a pier (its lens 11 cm from the pier's face). Put a lens in the way's middle and read the
   piers' places from the code, not from memory.
+
+## A passer-by is first asked who the player knows it as (R53, 6 Dec 2026)
+
+- BEFORE A BODY IS CAST AS A PASSER-BY, SAY WHO THE PLAYER KNOWS IT AS. e5c2's street was first filled with the bodies that
+  had the takes it wanted (a seated take for the coffee shop, a walk for the field): Amma, the woman who rose from her
+  wheelchair, talking at a coffee shop table; a master in red from the Wai Kru across from her; Ton walking the field; the
+  woman from Grandmaster Pho's bench at the taxi stand. Each a person the player met by name or watched the story turn on,
+  set down in Aljunied at eleven at night as nobody. The WORLD_REUSE line written for each said so in its own words and
+  still passed, because it was written to declare the reuse, not to judge it. The photographs showed them; recast to the
+  Wai Kru's crowd. A take a body lacks is never borrowed from another (R35 to R37): where only the important people have
+  the take a part wants (sitting), the part is played another way or the take is bought for a crowd body, and he is told.
+- A LEFT-HAND ROAD IS DRIVEN ON ITS LEFT: going along d, the driver's left is up x d (with y up, his right is d x up). Sims
+  Avenue's cars were laid in lanes counted from one kerb, all the same way: two of three ran on the wrong side.

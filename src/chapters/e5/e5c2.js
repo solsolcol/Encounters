@@ -448,26 +448,30 @@
     p5jun: "Jun's body (episode 4 chapter 5, the second follower in the white tee): only its takes are read, for a young man walking along the café's side and down the five-foot way past its glass, and one on the platform (R49)",
     p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those two",
     /* (R52: the real street's parked cars and the station's bicycle park) */
-    e4sedanfar: "the cars parked along Lorong 25A's far kerb and in the car park (the satellite pictures' cars): episode 4 chapter 1's sedan, its lighter file, each its own paint, never seen in episode 5",
+    e4sedanfar: "the cars parked along Lorong 25A's far kerb and in the car park (the satellite pictures' cars), the two taxis at the stand and the sedans in the night's traffic (R53): episode 4 chapter 1's sedan, its lighter file, each its own paint, never seen in episode 5",
     w4bicycle: "the bicycles in the station's bicycle park at the Lorong 25A end (its photograph): episode 4 chapter 4's bicycle against a corridor wall, never seen in episode 5",
     /* (R53, "The outside still feels and looks very empty": the night's traffic, the coffee shop's people, more passers-by) */
-    e4suvfar: "the dark SUV and the blue one in the night's traffic on Lorong 25A and Sims Avenue: episode 4 chapter 1's night-traffic SUV, its lighter file, its own paint each, never seen in episode 5",
-    p4amma: "Amma's body (episode 4 chapter 4, her sari and shawl, the woman who rose from her wheelchair): only its takes are read, for her sitting at a coffee shop table, talking (her own Sitting_Answering_Questions)",
-    p4ammam: "Amma's lighter body (episode 4 chapter 4), drawn for her at the coffee shop, never near the lens",
-    e4red: "the master in red at the Wai Kru (episode 4 chapter 3, his red suit): only its takes are read, for an uncle sitting across from her at the coffee shop, listening (his own Chair_Sit_Idle_M)",
-    e4redm: "his lighter body (episode 4 chapter 3), drawn at the coffee shop across the road",
-    e4devg: "a devotee at the Wai Kru (episode 4 chapter 3, the young man in the white polo with orange trim): only its takes are read, for the man at the coffee shop's drinks stall",
-    e4devgm: "his lighter body (episode 4 chapter 3), deep in the coffee shop",
-    e4devh: "a devotee at the Wai Kru (episode 4 chapter 3, the old man in glasses, his white shirt): only its takes are read, for a man at the drinks stall's counter",
-    e4devhm: "his lighter body (episode 4 chapter 3), in the coffee shop",
-    e4devc: "a devotee at the Wai Kru (episode 4 chapter 3, the young man with the sling bag): only its takes are read, for a man waiting by the station's footpath for his lift",
-    e4devcm: "his lighter body (episode 4 chapter 3), at the turning area across the road",
-    e4deve: "a devotee at the Wai Kru (episode 4 chapter 3, the auntie with grey curls): only its takes are read, for a woman waiting at the taxi stand",
+    e4suvfar: "the SUVs in the night's traffic on Lorong 25A and Sims Avenue (black, dark grey, blue): episode 4 chapter 1's night-traffic SUV, its lighter file, its own paint each, never seen in episode 5",
+    /* (the people: eight of the Wai Kru's crowd, nobody the story turns on (build 16's first cast had Amma, Ton, the woman at
+       Grandmaster Pho's bench and a master in red there: people the player knows by name, never passers-by; recast before it
+       went live). Each was made for the temple's ground, barefoot: every one stands 12 m and more from any lens that sees
+       it (the taxi stand from ending D's run, the nearest), where a foot is a few pixels) */
+    e4devg: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the young man in the white polo with orange trim): only its takes are read, for the coffee shop's man at its drinks stall, his polo its staff's",
+    e4devgm: "his lighter body (episode 4 chapter 3), behind the coffee shop's drinks stall",
+    e4devb: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the woman in the same white polo with orange trim): only its takes are read, for the coffee shop's other hand, among its tables",
+    e4devbm: "her lighter body (episode 4 chapter 3), among the coffee shop's tables",
+    e4devh: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the old man in glasses, his white shirt): only its takes are read, for a man at the drinks stall's counter waiting for his drink",
+    e4devhm: "his lighter body (episode 4 chapter 3), at the coffee shop's counter",
+    e4devd: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the old man in the pale lilac shirt and trousers): only its takes are read, for an uncle standing at the coffee shop's front by the road",
+    e4devdm: "his lighter body (episode 4 chapter 3), at the coffee shop's front",
+    e4devc: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the young man with the sling bag, his white tee and khaki trousers): only its takes are read, for a man waiting at the taxi stand",
+    e4devcm: "his lighter body (episode 4 chapter 3), at the taxi stand across the road",
+    e4deve: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the auntie with grey curls): only its takes are read, for a woman waiting at the taxi stand",
     e4devem: "her lighter body (episode 4 chapter 3), at the taxi stand across the road",
-    e4ton: "Ton's body (episode 4 chapter 3, the group's shirt, white trousers): only its takes are read, for a young man walking the far footpath down to Sims Avenue",
-    e4tonm: "Ton's lighter body (episode 4 chapter 3), drawn for that walk, across the road",
-    e4bench: "the woman from Grandmaster Pho's bench (episode 4 chapter 3, white lace, a long white skirt): only its takes are read, for a woman waiting at the taxi stand",
-    e4benchm: "her lighter body (episode 4 chapter 3), drawn at the taxi stand across the road",
+    e4devf: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the young woman in the white blouse): only its takes are read, for a woman by the station's footpath waiting for her lift",
+    e4devfm: "her lighter body (episode 4 chapter 3), at the turning area across the road",
+    e4deva: "a devotee in the Wai Kru's crowd (episode 4 chapter 3, the young woman with long hair, her white tee): only its takes are read, for one more on the station's platform, waiting for a late train",
+    e4devam: "her lighter body (episode 4 chapter 3), on the platform, 7 m up and 30 m off",
     e4moto: "two motorbikes parked on the coffee shop's forecourt: episode 4 chapter 1's underbone with its front basket, never seen in episode 5"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
@@ -4110,7 +4114,6 @@
         lathe(mPedestal, [[0.03, 0], [0.03, 0.42], [0, 0.42]], sx, 0, sz2, 8); }
       flush(tset); tset.visible = false;
       const insts = [[-16.2, -6.0], [-12.9, -6.2], [-9.8, -5.8], [-16.4, -2.4], [-12.8, -2.6], [-9.7, -2.2], [-16.0, 1.1], [-10.0, 1.2]].map(([x, z]) => [x, z, rr() * 1.6]);
-      things.kopiTables = insts;                             // (R53: where its customers sit: THE PEOPLE OUTSIDE)
       for (const mesh of tset.children) { const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, insts.length);
         insts.forEach(([x, z, r], i) => { _rq.setFromAxisAngle(_ry, r); _rm.compose(_rv.set(x, GY_WAY, z), _rq, _rs); im.setMatrixAt(i, _rm); });
         im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); streetG.add(im); owned.push(im); }
@@ -4284,12 +4287,13 @@
     for (const C of PARKED) stand('e4sedanfar', C.x, GY_ROAD + 0.01, C.z, C.ry, { parent: streetG, done: (m) => m.traverse(q => { if (!q.isMesh) return;
       for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(C.tint[0], C.tint[1], C.tint[2]); }) });
     /* (R53) TWO TAXIS waiting in the stand's bay for fares from the station, nose up the road: the game's sedan in a taxi's blue
-       and in its pale yellow-green (two of the city's liveries' colours, no operator's name or mark: v9.3), each with its roof
+       and in white (two of the city's taxi colours, no operator's name or mark: v9.3; a pale yellow-green came out olive
+       through the car's own paint, photographed), each with its roof
        sign lit, TAXI on both its faces; and on the coffee shop's forecourt two motorbikes parked, and the row's bins out */
     {
       const mTaxiSign = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(128, 48); x.fillStyle = '#f2ecd2'; x.fillRect(0, 0, 128, 48);
         x.fillStyle = '#1c1c1c'; x.font = 'bold 30px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TAXI', 64, 26); return c; })(), false)), color: 0xd8d4c0 });
-      for (const [x, tint] of [[15.9, [0.1, 0.24, 0.62]], [20.7, [0.56, 0.64, 0.3]]]) {
+      for (const [x, tint] of [[15.9, [0.1, 0.24, 0.62]], [20.7, [0.86, 0.86, 0.87]]]) {
         const g = stand('e4sedanfar', x, GY_ROAD + 0.01, 14.0, Math.PI / 2, { parent: streetG, done: (m) => m.traverse(q => { if (!q.isMesh) return;
           for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(tint[0], tint[1], tint[2]); }) });
         const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
@@ -4877,10 +4881,9 @@
        twice is never near itself: a platform's figure is 7 m up and 30 m off */
     const XT = { list: [], clipOf: {}, t: null };
     const XBODY = { koh: ['p5koh', 'p5kohm'], ravi: ['p4ravi', 'p4ravim'], mala: ['p4mala', 'p4malam'], jun: ['p5jun', 'p5junm'],
-      /* (R53: episode 4's people only, each with its lighter body: episodes 1 to 3 stay their own, FRESH; a body with no lighter
-         file would be drawn from its own, kept for that) */
-      amma: ['p4amma', 'p4ammam'], ton: ['e4ton', 'e4tonm'], bench: ['e4bench', 'e4benchm'], red: ['e4red', 'e4redm'],
-      devc: ['e4devc', 'e4devcm'], deve: ['e4deve', 'e4devem'], devg: ['e4devg', 'e4devgm'], devh: ['e4devh', 'e4devhm'] };
+      /* (R53: the Wai Kru's crowd from episode 4, each with its lighter body: episodes 1 to 3 stay their own, FRESH) */
+      deva: ['e4deva', 'e4devam'], devb: ['e4devb', 'e4devbm'], devc: ['e4devc', 'e4devcm'], devd: ['e4devd', 'e4devdm'],
+      deve: ['e4deve', 'e4devem'], devf: ['e4devf', 'e4devfm'], devg: ['e4devg', 'e4devgm'], devh: ['e4devh', 'e4devhm'] };
     const XPT = STN.plat;                                      // (the platform's top, in the station's own frame)
     const XWAYS = {
       /* (R52) Jun: along the five-foot way from block B past the café's glass to the coffee shop, out over its forecourt and the
@@ -4914,26 +4917,25 @@
       /* (at first light: two walking to the station's first train, the bodies not otherwise in ending A's window) */
       { who: 'mala', kind: 'walk', path: XWAYS.dawn1, phase: 4.2, gap: 14, when: 'dawn', parent: streetG },
       { who: 'ravi', kind: 'walk', path: XWAYS.dawn2, phase: 30.4, gap: 20, when: 'dawn', parent: streetG },
-      /* (R53: THE COFFEE SHOP'S PEOPLE, open late: a young man in his white polo at its drinks stall, an old man in glasses at
-         the stall's counter waiting for his drink; at its front table by the road an older woman talking and an uncle in red
-         across from her listening, each on a stool in their own seated takes, their places from the tables' own
-         (things.kopiTables), her stool the one on the shop's side, so her face is to the road) */
+      /* (R53: THE COFFEE SHOP'S PEOPLE, open late: its two hands in their white polos, one at its drinks stall and one among
+         its tables, an old man in glasses at the stall's counter waiting for his drink, an uncle at its front by the road. Nobody
+         sits: of the bodies the game has, only people the story turns on (Amma, two of the Wai Kru's masters) were made with a
+         seated take, and a take is never laid on another body (R35 to R37)) */
       { who: 'devg', kind: 'stand', x: -14.2, y: GY_WAY, z: -7.6, ry: 0, phase: 1.3, parent: streetG },
       { who: 'devh', kind: 'stand', x: -13.4, y: GY_WAY, z: -6.55, ry: Math.PI + 0.3, phase: 2.6, parent: streetG },
-      { who: 'amma', kind: 'sit', take: 'Sitting_Answering_Questions', table: 7, side: -1, phase: 0.4, parent: streetG },
-      { who: 'red', kind: 'sit', take: 'Chair_Sit_Idle_M', table: 7, side: 1, phase: 2.2, parent: streetG },
-      /* (a young man with a sling bag waiting by the station's footpath for his lift, and an auntie at the taxi stand) */
-      { who: 'devc', kind: 'stand', x: -17.6, y: GY_KERB, z: 23.3, ry: 2.2, phase: 0.2, parent: streetG },
+      { who: 'devb', kind: 'stand', x: -11.4, y: GY_WAY, z: -4.1, ry: 1.1, phase: 0.6, parent: streetG },
+      { who: 'devd', kind: 'stand', x: -11.7, y: GY_WAY, z: 2.3, ry: 0.35, phase: 2.0, parent: streetG },
+      /* (a young woman by the station's footpath waiting for her lift; at the taxi stand an auntie and a young man with his sling
+         bag, facing the road and the way the taxis come) */
+      { who: 'devf', kind: 'stand', x: -17.6, y: GY_KERB, z: 23.3, ry: 2.2, phase: 0.2, parent: streetG },
       { who: 'deve', kind: 'stand', x: (BAYS.taxi[0] + BAYS.taxi[1]) / 2 - 1.3, y: GY_KERB, z: STREET.far + 1.2, ry: Math.PI - 0.2, phase: 3.4, parent: streetG },
-      /* (R53: more on the street: a young man cutting across the field by its worn path to the station, at night (first light
-         has its own walker there); a woman waiting at the taxi stand, facing the road and the way the taxis come) */
-      { who: 'ton', kind: 'walk', path: XWAYS.dawn2, phase: 9, gap: 22, when: 'night', parent: streetG },
-      { who: 'bench', kind: 'stand', x: (BAYS.taxi[0] + BAYS.taxi[1]) / 2 - 2.3, y: GY_KERB, z: STREET.far + 0.9, ry: Math.PI - 0.35, phase: 0.9, parent: streetG }
+      { who: 'devc', kind: 'stand', x: (BAYS.taxi[0] + BAYS.taxi[1]) / 2 - 2.4, y: GY_KERB, z: STREET.far + 0.9, ry: Math.PI - 0.35, phase: 0.9, parent: streetG },
+      /* (one more on the platform, toward Exit A's end, away from the four) */
+      { who: 'deva', kind: 'stand', x: 15.2, y: XPT, z: -2.8, ry: Math.PI - 0.15, phase: 2.4, parent: stnG }
     ];
     /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
     function xtraClips(who) {
       if (!XT.clipOf[who]) XT.clipOf[who] = parseOnce(XBODY[who][0]).then(({ scene: src, animations }) => {
-        if (!XBODY[who][1]) return animations || [];          // (R53: a body with no lighter file is drawn from this one: its sheets kept)
         src.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
           const tx = m[k]; if (!tx) continue; if (tx.image && typeof tx.image.close === 'function') tx.image.close(); tx.dispose(); m[k] = null; } });
         return animations || []; });
@@ -4947,20 +4949,10 @@
         acc += L; }
       return [P[0][0], P[0][1], 0];
     }
-    /* (R53) a coffee shop table's stool for a sitter: the table's four stools (at 0.62 m, a quarter turn apart, turned with the
-       table), the one furthest toward the shop (side -1) or toward the road (side 1); [x, z, the turn that faces the table] */
-    function kopiSeat(table, side) {
-      const T = (things.kopiTables || [])[table]; if (!T) return [0, 0, 0];
-      let best = null;
-      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4, lx = Math.cos(a) * 0.62, lz = Math.sin(a) * 0.62, c = Math.cos(T[2]), sn = Math.sin(T[2]);
-        const x = T[0] + lx * c + lz * sn, z = T[1] - lx * sn + lz * c;
-        if (!best || side * (z - best[1]) > 0) best = [x, z, Math.atan2(T[0] - x, T[1] - z)]; }
-      return best;
-    }
     function mkExtra(R) {
       const g = new THREE.Group(); g.name = 'outside: ' + R.who + ' (' + R.kind + ')'; g.visible = false; (R.parent || streetG).add(g);
       const X = Object.assign({ g, ready: false, mixer: null, act: null, len: 1, speed: 1.25, L: R.path ? pathLen(R.path) : 0 }, R); XT.list.push(X);
-      const [near, mid0] = XBODY[R.who], mid = mid0 || near;
+      const [near, mid] = XBODY[R.who];
       if (!have(near) || !have(mid)) { waiting.add(have(near) ? mid : near); return X; }
       Promise.all([parseOnce(mid), xtraClips(R.who)]).then(([body, clips]) => {
         if (!alive) return;
@@ -4969,10 +4961,10 @@
           if (q.isSkinnedMesh) { q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; for (const mm of [].concat(q.material)) if (mm && mm.map) sheetOf(mid, mm.map); }
           if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) hips = q; });
         g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
-        const want = R.take || (R.kind === 'walk' ? 'Walking' : 'Idle_3'), c0 = clips.find(c => c.name === want);
+        const want = R.kind === 'stand' ? 'Idle_3' : 'Walking', c0 = clips.find(c => c.name === want);
         if (!c0) { console.warn('e5c2 outside: ' + near + ' has no take ' + want + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
         let clip = c0;
-        if (R.kind === 'walk') {
+        if (R.kind !== 'stand') {
           /* (walked on the spot: the hips' travel over the take taken out of its own copy, their sway and rise kept; the pace is
              that travel over the take's length, in metres through the armature's own frame) */
           clip = c0.clone(); const tr = clip.tracks.find(t => /Hips\.position$/.test(t.name));
@@ -4982,16 +4974,11 @@
             const sp = Math.hypot(dv.x, dv.z) / Math.max(0.1, c0.duration); X.speed = sp > 0.6 && sp < 2.2 ? sp : 1.25; X.paceRead = +sp.toFixed(3); }
         }
         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration;
-        /* (R53: A SEAT: the take's hips at its first frame measured in the group's frame, and the body moved inside the group so
-           they stand over the stool's middle, 0.1 m over its top (the stool's top 0.46); the group at the stool, turned to the
-           table: the take's own hips travel stays its own) */
-        if (R.kind === 'sit' && hips) { a.time = 0; X.mixer.update(0); m.updateMatrixWorld(true); const hp = new THREE.Vector3(); hips.getWorldPosition(hp); g.updateMatrixWorld(true); g.worldToLocal(hp);
-          m.position.x -= hp.x; m.position.z -= hp.z; m.position.y += 0.56 - hp.y; X.seatRead = [+hp.x.toFixed(3), +hp.y.toFixed(3), +hp.z.toFixed(3)]; }
         /* (these Walking takes are the library's, walked on the spot already (no travel in their hips: measured, 0): the pace is
            read from the PLANTED FOOT, as the rule for an on-the-spot take has it (v26.0): sampled through one length of the
            take, the lower foot's speed backward under the body while it stays the lower, its median the walking speed, so
            the feet keep their hold on the ground) */
-        if (R.kind === 'walk') {
+        if (R.kind !== 'stand') {
           const feet = []; m.traverse(q => { if (q.isBone && /^(mixamorig:?)?(Left|Right)Foot$/.test(q.name)) feet.push(q); });
           if (feet.length === 2) { const N = 48, v3 = new THREE.Vector3(), rows = [];
             for (let i = 0; i <= N; i++) { a.time = clip.duration * i / N; X.mixer.update(0); m.updateMatrixWorld(true);
@@ -5013,11 +5000,10 @@
       const dawn = lightK('dawn') > 0.5;
       for (const X of XT.list) {
         if (!X.ready) continue;
-        const on = XT.t != null && (X.when === 'dawn' ? dawn : X.when === 'night' ? !dawn : true);
+        const on = XT.t != null && (X.when === 'dawn' ? dawn : true);
         if (!on) { X.g.visible = false; continue; }
         const T = XT.t + (X.phase || 0);
         if (X.kind === 'stand') { X.g.position.set(X.x, X.y, X.z); X.g.rotation.y = X.ry; X.act.time = ((T % X.len) + X.len) % X.len; }
-        else if (X.kind === 'sit') { const S = X.seat || (X.seat = kopiSeat(X.table, X.side)); X.g.position.set(S[0], GY_WAY, S[1]); X.g.rotation.y = S[2]; X.act.time = ((T % X.len) + X.len) % X.len; }
         else {
           const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
           if (d > X.L) { X.g.visible = false; continue; }
@@ -5089,16 +5075,30 @@
                                [-19.6, 8.6], [-15.6, 6.9], [-10.5, 7.1], [-4, 7.4], [40, 7.4], [99, 7.4]]);
     const TRAF_LOOP_STOP = (() => { let best = 0, bd = 1e9; TRAF_LOOP.P.forEach((p, i) => { const d = Math.hypot(p[0] + 16.0, p[1] - 18.6); if (d < bd) { bd = d; best = TRAF_LOOP.S[i]; } }); return best; })();
     const TRAF_LOOP_CLOCK = trafClock(TRAF_LOOP, (s) => { const [x] = trafAt(TRAF_LOOP, s); return lp(4.2, 8.5, c01((x + 3) / 14)); }, TRAF_LOOP_STOP, 5.5);
-    /* SIMS AVENUE: east along its lanes from west of the junction to past Lorong 27 */
-    const TRAF_SIMS = [0, 1, 2].map(k => { const o = -SIMS.half + 1.65 + k * 3.3; return trafWay([simsAtW(-48, o), simsAtW(36, o), simsAtW(122, o)]); });
+    /* SIMS AVENUE, both ways, as the left-hand road it is: east (along d) in the two lanes of its north half, the bus stop's
+       (a driver going along d has the north on his left: measured, d x up is -n), west in the two of its south half; each lane
+       from beyond the junction to past Lorong 27 */
+    const SIMS_LANES = [[1.65, 1], [4.95, 1], [-1.65, -1], [-4.95, -1]];
+    const TRAF_SIMS = SIMS_LANES.map(([o, dir]) => { const P = [simsAtW(-48, o), simsAtW(36, o), simsAtW(122, o)]; return trafWay(dir > 0 ? P : P.reverse()); });
     const TRAF_SIMS_CLOCK = TRAF_SIMS.map(W => trafClock(W, () => 12.5, null, 0));
+    /* (one clock a way and a period a lane, the cars of a lane spaced by their phases alone: two in one lane on one clock never
+       meet; Lorong 25A's five 19 s apart, so one is coming or going most of the time, none closer than its stop allows) */
     const TRAF_CARS = [
       { key: 'e4sedanfar', tint: [0.62, 0.62, 0.64], way: 'loop', period: 96, phase: 0, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], way: 'loop', period: 96, phase: 32, half: 2.4, lamp: 0.86 },
-      { key: 'e4sedanfar', tint: [0.44, 0.07, 0.06], way: 'loop', period: 96, phase: 64, half: 2.2, lamp: 0.72 },
-      { key: 'e4sedanfar', tint: [0.8, 0.8, 0.82], way: 0, period: 37, phase: 5, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.18, 0.22, 0.32], way: 1, period: 43, phase: 21, half: 2.4, lamp: 0.86 },
-      { key: 'e4sedanfar', tint: [0.3, 0.3, 0.32], way: 2, period: 51, phase: 37, half: 2.2, lamp: 0.72 }
+      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], way: 'loop', period: 96, phase: 19, half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.44, 0.07, 0.06], way: 'loop', period: 96, phase: 38, half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.82, 0.82, 0.84], way: 'loop', period: 96, phase: 58, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.26, 0.27, 0.3], way: 'loop', period: 96, phase: 77, half: 2.4, lamp: 0.86 },
+      /* (Sims Avenue busier than the lane, as the real one is at eleven: eight, two a lane, each on the road 13.6 s of every 34
+         or 38: some car in sight of the bus stop four moments in five) */
+      { key: 'e4sedanfar', tint: [0.8, 0.8, 0.82], way: 0, period: 34, phase: 3, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], way: 0, period: 34, phase: 20, half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.88, 0.88, 0.9], way: 1, period: 38, phase: 11, half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.42, 0.43, 0.46], way: 1, period: 38, phase: 30, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.18, 0.22, 0.32], way: 2, period: 34, phase: 9, half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.55, 0.47, 0.36], way: 2, period: 34, phase: 26, half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.3, 0.3, 0.32], way: 3, period: 38, phase: 0, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.6, 0.6, 0.62], way: 3, period: 38, phase: 19, half: 2.4, lamp: 0.86 }
     ];
     const mCarHead = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     const mCarTail = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
