@@ -9917,6 +9917,23 @@ What the baseline contains, by release:
   the surface that should touch from the model's own points, and a thing turned over about its base sweeps through what
   is beside it (docs/LEARNINGS.md).
 
+  BUILD 14 (6 Dec 2026), his R49 and R50. R50 ("Why does your debug not have you looking deeply into code? It is just looking
+  at pictures? This is your idea of a comprehensive debug?") was right: R48's debug was probes and pictures, its engine lens
+  one change. THE CODE REVIEW, done by reading (docs/V30.0-E5C2-CODEREVIEW.md): every part of the chapter line by line, the
+  films for their clock and their ends, the engine's rhythm kind. F1: the world's hook (scene.onBeforeRender) let itself
+  go with `!== prevBR`, right only while it heads the chain; rebuildStage builds the next chapter with no frame between, so
+  the next chapter wrapped the dead hook, which at the first frame set the chain back past it: arriving from e5c1 (the way
+  every player comes) e5c2's world stopped following its lens after one frame (Thailand undrawn on the call's screen and in
+  the teaching, the back lane in ending C, the looks never following the sky). No probe had seen it: each loaded ?ch=e5c2
+  fresh. Fixed (`=== own`, given back in dispose; e5c1's one line too), proved on the live build. F2: a Continue after the
+  first chair lost Darren's shop lines; said with the second now. R49: the station is Aljunied (EW9), real and of this
+  kind, its board in English, Chinese and Tamil with its line's code; the street's boards in Chinese and English (one sign
+  sheet drawn here: a phone may lack the fonts); Sims Ave's plates; the bus stop Aft Aljunied Stn 81011; the blocks' void
+  decks, corridor lights, numbers; people outside from four existing bodies' lighter files (Mr Koh, Jun, Ravi, Mala; Jun's
+  the close role, the one body in shoes), on a clock of play's or each film's. LIVE: deploys `6b14b0434c42290a2d9c9440` and
+  `6b14b540ff8593a7ab3454de`. Learned: a debug reads the code, not only the pictures; a probe that loads one chapter fresh
+  cannot see what the chapter before leaves behind: test the advance itself.
+
 ## The sheet, version by version
 
 **v166, PUBLISHED 5 Dec 2026** (`masters/v30.0/masterz-text-v166.xlsx`, sha256 12af1d9a...0f03cadc89; id `1yF23Af_3iUHlBlQCUx7AY6h36t8aeq0qGN-u1U5glF8`): made by `textsync export` from the tree of episode 5 chapter 2's build 13 debug (commit e5ca4f8). Against v165, exactly the rows changed: EPISODE 5 eleven rows added (`e5c2.words.objChairs`, `objCoffee`, `objAmulet`, `objSeeDarren`, `objCoffeeTable`, `hotChair`, `hotCoffee`, `hotAmuletShelf`, `hotCoffeeTable`: the closing-up phase, R43; `objLookHim`: his sight on Darren an order of its own, R38 and R44; `phiMeaning`: the one English sentence laid under the Phi's words, R46); VOICE LINES forty rows added (Master Zavier's and Darren's 38 new lines, R31, R34 to R36, R38, R39, R42; Grandmaster Pho's `ph52t5` and `ph52t6`, R44 to R47), `voice.ph52t1` changed (words, where it plays, length 13.2 s: he spoke the Phi's own language) and `voice.zv52c3` retired; every other tab unchanged. 13,367 cells read back (the six word tabs in one `get_spreadsheet` call, VOICE LINES by `get_values`, both saved by the harness to files), mismatched 0.

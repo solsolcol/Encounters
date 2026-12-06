@@ -9514,3 +9514,16 @@ No shadowBlur anywhere: on a phone it is the slow path.
   and measure every point against the solid it passes at each twentieth of the motion: a still at each end shows neither.
 - A model laid in a place it was never laid before is placed by its parts' extents, not by eye: two seats on one 0.70 m table
   meet only if each overhangs it, and a back hangs clear of an edge only if the upright's INNER face is past it.
+
+## A hook on the scene, and a probe that only ever loads one chapter (R50, 6 Dec 2026)
+
+- A chapter that chains itself onto `scene.onBeforeRender` lets itself go ONLY WHILE IT IS THE HEAD of the chain (`if
+  (scene.onBeforeRender === myHook) scene.onBeforeRender = prevBR`), and gives itself back in dispose. rebuildStage
+  disposes one chapter and builds the next with no frame between, so the next chapter always wraps the dead hook; the old
+  test (`!== prevBR`) then set the chain back past the NEW chapter's hook at its first frame. e5c1 and e5c2 had it; e4c5
+  had it right. Arriving from e5c1, e5c2's world stopped following its lens after one frame.
+- Every probe of a chapter loaded `?ch=<key>` fresh, so none had a chapter before it: what the last chapter leaves behind
+  is met only by driving the advance itself (dbg-hookchain: `?ch=e5c1`, then rebuildStage of the next, then read the hook
+  after a drawn frame). A debug reads the code for such things; pictures cannot show a hook that is gone until a shot needs it.
+- A library walk is walked ON THE SPOT already (its hips travel nothing over the take): its pace is read from the PLANTED
+  FOOT (the lower foot's speed back under the body), never from the hips, or the feet slide.
