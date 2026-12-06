@@ -3182,7 +3182,10 @@
       if (x > 150) return 0;
       if (x > CAFE_IN.x0 - 0.01 && x < CAFE_IN.x1 + 0.01 && z > STORE.z0 - 0.01 && z < CAFE_IN.z1 + 0.01) return 0;
       if (z < STREET.z0 && z > LANE.z0 - 0.5 && z < LANE.z1) return GY_LANE;
-      if (x > STREET.side[0] && x < STREET.side[1]) return GY_ROAD;
+      /* (R50's code review, L8: the side street runs from the main road back past the lane (z -16 to the road's near kerb); read
+         at every z, the far pavement over its width was road, 15 cm under the pavement drawn there: the walkers across the road
+         sank into it for 7.6 m) */
+      if (x > STREET.side[0] && x < STREET.side[1] && z < STREET.road[1]) return GY_ROAD;
       if (z >= STREET.z0 && z < STREET.way && x < STREET.x1) return GY_WAY;
       if (z >= STREET.road[0] && z < STREET.road[1]) return GY_ROAD;
       if (z >= STREET.road[1] && z < HAWKER.z0) return GY_KERB;
