@@ -7313,7 +7313,11 @@
       const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.75); CLOSE52.k[s] = k; WORLD.chairUp(name, k);
         if (k < 1) after(0.02, step); };
       step();
-      if (play.found.has('a') && play.found.has('b')) { play.busy = true; after(0.9, () => { if (!live(run)) return; andThen(() => { play.busy = false; objectiveFor(); }); }); }
+      /* (R50's code review, F2: Darren's lines about the shop come with the first chair; a Continue saved after it, before they
+         were heard, put the second chair up in silence and the seed of his confession was lost: they are said with it now) */
+      if (play.found.has('a') && play.found.has('b') && !heard.has('dr52o2')) { play.busy = true;
+        after(0.5, () => { if (!live(run)) return; sayDarren('dr52o2'); say('zv52o4'); sayDarren('dr52o5'); andThen(() => { play.busy = false; objectiveFor(); }); }); }
+      else if (play.found.has('a') && play.found.has('b')) { play.busy = true; after(0.9, () => { if (!live(run)) return; andThen(() => { play.busy = false; objectiveFor(); }); }); }
       else if (!heard.has('dr52o2')) {
         /* (the first chair: Darren from behind his counter, the shop; his friend answering; three years ago) */
         play.busy = true;
@@ -8328,11 +8332,12 @@
        film's places; each now the film the plan's 5, 8 and 10 describe, directed shot by shot: build 3 on). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
     /* (R49: THE PEOPLE OUTSIDE by each film's own clock (b_world.js extrasAt): each film its own start on their clock, so a seek,
        a skip and a slow phone land on one picture, and its walkers are where its shots look) */
-    /* (open 26.5: Ravi, coming along the five-foot way, passes the café's front as the opening's street shot comes up (4.4 s)
-       and is gone left of the door's frame by the door's shot (8.6 s), never through its talk; endA 1: Mr Koh walks past the
+    /* (open 24.8: Ravi, coming along the five-foot way, crosses before the café's door as the opening's first picture comes up
+       (in a phone's narrow frame from 4.9 to 6.5 s; at 26.5 he had passed it before the picture was up, measured) and is gone
+       left of the door's frame by the door's shot (8.6 s), never through its talk; endA 1: Mr Koh walks past the
        hawker centre across the window's shot at first light (33.5 to 45 s), Mala in her gap; endD 300: nobody near the bus
        stop's eye but Jun waiting behind it, Ravi far down the five-foot way through the glass shot) */
-    const XFILM = { stub: 0, open: 26.5, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 300 };
+    const XFILM = { stub: 0, open: 24.8, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 300 };
     function xtraFilm(name, t) { if (WORLD.extrasAt) WORLD.extrasAt((XFILM[name] || 0) + t); }
     const FP = FILMPLACE;
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 60, fd: 50, cut: true }, o);

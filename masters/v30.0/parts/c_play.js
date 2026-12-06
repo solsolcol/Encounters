@@ -322,7 +322,11 @@
       const step = () => { if (!live(run)) return; const k = c01((wallClock.t - t0) / 0.75); CLOSE52.k[s] = k; WORLD.chairUp(name, k);
         if (k < 1) after(0.02, step); };
       step();
-      if (play.found.has('a') && play.found.has('b')) { play.busy = true; after(0.9, () => { if (!live(run)) return; andThen(() => { play.busy = false; objectiveFor(); }); }); }
+      /* (R50's code review, F2: Darren's lines about the shop come with the first chair; a Continue saved after it, before they
+         were heard, put the second chair up in silence and the seed of his confession was lost: they are said with it now) */
+      if (play.found.has('a') && play.found.has('b') && !heard.has('dr52o2')) { play.busy = true;
+        after(0.5, () => { if (!live(run)) return; sayDarren('dr52o2'); say('zv52o4'); sayDarren('dr52o5'); andThen(() => { play.busy = false; objectiveFor(); }); }); }
+      else if (play.found.has('a') && play.found.has('b')) { play.busy = true; after(0.9, () => { if (!live(run)) return; andThen(() => { play.busy = false; objectiveFor(); }); }); }
       else if (!heard.has('dr52o2')) {
         /* (the first chair: Darren from behind his counter, the shop; his friend answering; three years ago) */
         play.busy = true;
