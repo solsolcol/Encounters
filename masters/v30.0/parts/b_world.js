@@ -1345,11 +1345,12 @@
       for (let i = 0; i < 9; i++) { const ta = BT - 9 + i * 2, o0 = Hh - 0.33 + (i % 2 ? 0.22 : -0.22), o1 = Hh - 0.33 + (i % 2 ? -0.22 : 0.22); strip(mLineY, simsAt(ta, o0), simsAt(ta + 2, o1), 0.1, y + 0.003); }
       /* the stop line and the signalled crossing's two lines at the junction, across the road */
       for (const t of [-9.0, -6.2, -3.6]) strip(mLineW, simsAt(t, -Hh + 0.2), simsAt(t, Hh - 0.2), t < -8 ? 0.4 : 0.16, y + 0.003);
-      /* THE TRAFFIC LIGHTS at the junction's corners: black poles, their signal heads (red lit, the others dark) */
+      /* THE TRAFFIC LIGHTS at the junction's corners: black poles, their signal heads (green lit, the bottom lamp, the others dark:
+         R53's traffic goes through them; red, it ran the red) */
       for (const [t, o] of [[-2.5, Hh + 0.7], [4.0, -Hh - 0.7], [-8.0, -Hh - 0.7]]) { const [x, z] = simsAt(t, o);
         post(mPipeBlack, x, z, 0.07, GY_KERB, GY_KERB + 3.6, 10);
         rbox(mPipeBlack, x, GY_KERB + 3.1, z, 0.32, 0.92, 0.26, 0.04);
-        glow(x - SIMS.d[0] * 0.15, GY_KERB + 3.4, z - SIMS.d[1] * 0.15, 0.55, 0xff3018, 0.9, 'street', simsG); }
+        glow(x - SIMS.d[0] * 0.15, GY_KERB + 2.82, z - SIMS.d[1] * 0.15, 0.55, 0x2cff9a, 0.9, 'street', simsG); }
       /* THE BUILDINGS ALONG ITS SOUTH SIDE (the map's: a church hall, a clinic, a Buddhist centre, offices and flats, two to six
          storeys): each a block with its arcade, its shutters, its windows a few lit */
       for (let t = T0; t < T1 - 6; ) { const w = 10 + rr() * 12, h = 3.6 * (1 + ((rr() * 4) | 0)) + 1.2, d = 14, o0 = -Hh - KW - 0.2;
@@ -1847,10 +1848,14 @@
          café's door at the same moment of the opening) */
       way: [[66.1, 4.1], [-14.6, 4.1], [-19.6, 8.2], [-17.6, 24.0], [-6.2, 54.0]],
       /* Mr Koh: from Sims Avenue's north pavement, past the bus stop, over Lorong 25A's mouth at the junction, up the far footpath
-         to the turning area and along the station's footpath to Exit A */
-      far: [simsAtW(96, 8.3), simsAtW(9, 8.3), [100.6, 16.2], [-7.6, 16.2], [-16.0, 22.8], [-15.6, 26.0], [-2.0, 62.0]],
-      /* Mala: from the station's footpath down the far footpath toward Sims Avenue */
-      back: [[-2.4, 62.4], [-16.1, 25.6], [-12.0, 20.4], [-7.5, 16.0], [97.0, 16.0]],
+         to the turning area and along the station's footpath to Exit A (on Sims Avenue 9.45 m off its middle, behind the bus
+         stop's shelter, whose back stands at 8.9: at 8.3 he walked through it, measured, build 16) */
+      far: [simsAtW(96, 9.45), simsAtW(9, 9.45), [100.6, 16.2], [-7.6, 16.2], [-16.0, 22.8], [-15.6, 26.0], [-2.0, 62.0]],
+      /* Mala: from the station's footpath down the far footpath toward Sims Avenue, over Lorong 25A's mouth and east along Sims
+         Avenue's north pavement past the bus stop (build 16: her way ended on the far footpath by the junction, where ending D's
+         look down the five-foot way saw her vanish, measured; it ends now where Koh's begins, behind the row and the bus
+         stop's lens) */
+      back: [[-2.4, 62.4], [-16.1, 25.6], [-12.0, 20.4], [-7.5, 16.0], [97.0, 16.0], [100.6, 16.2], simsAtW(9, 9.45), simsAtW(96, 9.45)],
       /* at first light: two walking along the station's foot to its first train, one by the field's worn path */
       dawn1: [[-6.0, 16.1], [-16.0, 22.6], [-15.6, 25.8], [-0.6, 65.0], [2.6, 74.0]],
       dawn2: [[47.6, 16.6], [35.8, 27.9], [31.5, 37.9], [29.1, 45.2], [21.4, 58.3], [10.3, 73.1], [2.4, 76.0]]
@@ -1989,9 +1994,18 @@
        (extrasAt: play's own, or a film's), so a seek, a skip and a slow phone land on one picture (v6.4); the model's nose at
        -z (measured: episode 4 chapter 1 laid them so) */
     const TRAF = { list: [], t: null };
-    /* a way through points, smoothed (Catmull-Rom, a point every half metre), with its lengths along */
-    function trafWay(ctrl) {
-      const P = [];
+    /* a way through points, smoothed (Catmull-Rom, a point every half metre), with its lengths along; its long straight runs first
+       cut into pieces of 6 m at most (trafDense): a uniform Catmull-Rom through points spaced unevenly overshoots and folds back on
+       itself where a short turn meets a long run (measured at the junction's turn, build 16: 176 degrees in a metre; evened, the
+       sharpest anywhere is the turning area's 26 degrees a metre, at walking pace) */
+    function trafDense(ctrl, step) {
+      const out = [ctrl[0]];
+      for (let i = 1; i < ctrl.length; i++) { const a = ctrl[i - 1], b = ctrl[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+        for (let k = 1; k <= n; k++) out.push([lp(a[0], b[0], k / n), lp(a[1], b[1], k / n)]); }
+      return out;
+    }
+    function trafWay(ctrl0) {
+      const ctrl = trafDense(ctrl0, 6), P = [];
       for (let i = 0; i < ctrl.length - 1; i++) {
         const p0 = ctrl[Math.max(0, i - 1)], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
         const n = Math.max(1, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 0.5));
@@ -2025,17 +2039,31 @@
       let lo = 0, hi = ts.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= u) lo = m; else hi = m; }
       const k = (u - ts[lo]) / Math.max(1e-6, ts[hi] - ts[lo]); return lp(C.ss[lo], C.ss[hi], k);
     }
-    /* LORONG 25A: up the northbound lane (z 11.0), round the turning area under the station (its stop by the station's
-       footpath), back down the southbound lane (z 7.4) to Sims Avenue */
-    const TRAF_LOOP = trafWay([[99, 11.0], [40, 11.0], [-2, 11.0], [-8.5, 12.2], [-12.8, 16.2], [-16.0, 18.6], [-19.4, 17.0], [-21.2, 12.8],
-                               [-19.6, 8.6], [-15.6, 6.9], [-10.5, 7.1], [-4, 7.4], [40, 7.4], [99, 7.4]]);
+    /* LORONG 25A: in from Sims Avenue (its north kerb lane, turning left), up the northbound lane (z 11.0), round the turning
+       area under the station (its stop by the station's footpath), back down the southbound lane (z 7.4) and left onto Sims
+       Avenue again, east. Every way BEGINS AND ENDS OUT OF SIGHT (build 16's measure of ending D: a car stopped short at the
+       junction and one at Sims Avenue's west end, each vanishing on screen): far west on Sims Avenue, past the far plane from
+       every lens that looks that way, and far east, behind the row and behind the bus stop's lens */
+    const TRAF_LOOP = trafWay([simsAtW(-125, 4.95), simsAtW(-40, 4.95), simsAtW(-14, 4.95), simsAtW(-7, 4.95), [106.2, 12.3], [102.5, 11.0],
+                               [99, 11.0], [40, 11.0], [-2, 11.0], [-8.5, 12.2], [-12.8, 16.2], [-16.0, 18.6], [-19.4, 17.0], [-21.2, 12.8],
+                               [-19.6, 8.6], [-15.6, 6.9], [-10.5, 7.1], [-4, 7.4], [40, 7.4], [97, 7.4], [101.0, 7.0], [103.4, 4.6],
+                               simsAtW(10, 4.95), simsAtW(40, 4.95), simsAtW(190, 4.95)]);
     const TRAF_LOOP_STOP = (() => { let best = 0, bd = 1e9; TRAF_LOOP.P.forEach((p, i) => { const d = Math.hypot(p[0] + 16.0, p[1] - 18.6); if (d < bd) { bd = d; best = TRAF_LOOP.S[i]; } }); return best; })();
-    const TRAF_LOOP_CLOCK = trafClock(TRAF_LOOP, (s) => { const [x] = trafAt(TRAF_LOOP, s); return lp(4.2, 8.5, c01((x + 3) / 14)); }, TRAF_LOOP_STOP, 5.5);
-    /* SIMS AVENUE, both ways, as the left-hand road it is: east (along d) in the two lanes of its north half, the bus stop's
-       (a driver going along d has the north on his left: measured, d x up is -n), west in the two of its south half; each lane
-       from beyond the junction to past Lorong 27 */
-    const SIMS_LANES = [[1.65, 1], [4.95, 1], [-1.65, -1], [-4.95, -1]];
-    const TRAF_SIMS = SIMS_LANES.map(([o, dir]) => { const P = [simsAtW(-48, o), simsAtW(36, o), simsAtW(122, o)]; return trafWay(dir > 0 ? P : P.reverse()); });
+    /* (its speed by where it is: on Sims Avenue 11.5 m/s, slowing to 5.5 for the turn at the junction; on Lorong 25A 8.5, slowing
+       to 5.5 for the junction's turn and to 4.2 in the turning area; every change spread over 14 m or more) */
+    function trafLoopV(s) {
+      const [x, z] = trafAt(TRAF_LOOP, s), dx = x - SIMS.o[0], dz = z - SIMS.o[1];
+      const st = dx * SIMS.d[0] + dz * SIMS.d[1], so = dx * SIMS.n[0] + dz * SIMS.n[1];
+      if (Math.abs(so) < SIMS.half + 1) return lp(5.5, 11.5, c01((Math.abs(st) - 8) / 30));
+      return Math.min(lp(4.2, 8.5, c01((x + 3) / 14)), lp(5.5, 8.5, c01((99 - x) / 18)));
+    }
+    const TRAF_LOOP_CLOCK = trafClock(TRAF_LOOP, trafLoopV, TRAF_LOOP_STOP, 5.5);
+    /* SIMS AVENUE: ONE WAY, EAST (along d), four lanes, as the real one is (the map; docs/research/V30.0-ALJUNIED.md: build 16's
+       first cut ran two of its lanes west, which the street never does): its three outer lanes the avenue's own traffic, its north
+       kerb lane (the bus stop's) the cars turning into and out of Lorong 25A; each lane from far west to far east, out of sight
+       at both ends */
+    const SIMS_LANES = [-4.95, -1.65, 1.65];
+    const TRAF_SIMS = SIMS_LANES.map(o => trafWay([simsAtW(-125, o), simsAtW(-40, o), simsAtW(36, o), simsAtW(110, o), simsAtW(190, o)]));
     const TRAF_SIMS_CLOCK = TRAF_SIMS.map(W => trafClock(W, () => 12.5, null, 0));
     /* (one clock a way and a period a lane, the cars of a lane spaced by their phases alone: two in one lane on one clock never
        meet; Lorong 25A's five 19 s apart, so one is coming or going most of the time, none closer than its stop allows) */
@@ -2045,16 +2073,16 @@
       { key: 'e4sedanfar', tint: [0.44, 0.07, 0.06], way: 'loop', period: 96, phase: 38, half: 2.2, lamp: 0.72 },
       { key: 'e4sedanfar', tint: [0.82, 0.82, 0.84], way: 'loop', period: 96, phase: 58, half: 2.2, lamp: 0.72 },
       { key: 'e4suvfar', tint: [0.26, 0.27, 0.3], way: 'loop', period: 96, phase: 77, half: 2.4, lamp: 0.86 },
-      /* (Sims Avenue busier than the lane, as the real one is at eleven: eight, two a lane, each on the road 13.6 s of every 34
-         or 38: some car in sight of the bus stop four moments in five) */
-      { key: 'e4sedanfar', tint: [0.8, 0.8, 0.82], way: 0, period: 34, phase: 3, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], way: 0, period: 34, phase: 20, half: 2.4, lamp: 0.86 },
-      { key: 'e4sedanfar', tint: [0.88, 0.88, 0.9], way: 1, period: 38, phase: 11, half: 2.2, lamp: 0.72 },
-      { key: 'e4sedanfar', tint: [0.42, 0.43, 0.46], way: 1, period: 38, phase: 30, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.18, 0.22, 0.32], way: 2, period: 34, phase: 9, half: 2.4, lamp: 0.86 },
-      { key: 'e4sedanfar', tint: [0.55, 0.47, 0.36], way: 2, period: 34, phase: 26, half: 2.2, lamp: 0.72 },
-      { key: 'e4sedanfar', tint: [0.3, 0.3, 0.32], way: 3, period: 38, phase: 0, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.6, 0.6, 0.62], way: 3, period: 38, phase: 19, half: 2.4, lamp: 0.86 }
+      /* (Sims Avenue busier than the lane, as the real one is at eleven: eight in its three lanes, each 25 s on its 315 m, spaced
+         11 to 20 s in a lane: about two cars at a time on the stretch the bus stop sees) */
+      { key: 'e4sedanfar', tint: [0.8, 0.8, 0.82], way: 0, period: 36, phase: 2, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], way: 0, period: 36, phase: 14, half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.88, 0.88, 0.9], way: 0, period: 36, phase: 26, half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.42, 0.43, 0.46], way: 1, period: 33, phase: 8, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.18, 0.22, 0.32], way: 1, period: 33, phase: 19, half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.55, 0.47, 0.36], way: 1, period: 33, phase: 30, half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.3, 0.3, 0.32], way: 2, period: 40, phase: 5, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.6, 0.6, 0.62], way: 2, period: 40, phase: 25, half: 2.4, lamp: 0.86 }
     ];
     const mCarHead = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     const mCarTail = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
