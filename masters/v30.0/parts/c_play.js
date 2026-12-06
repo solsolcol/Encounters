@@ -1100,7 +1100,7 @@
     function mrtTick(wdt, st) {
       if (!WORLD.trainsAt) return;
       if (st === 'play') {
-        const t0 = mrt52.t; mrt52.t += Math.min(0.1, wdt || 0); WORLD.trainFilm(null); WORLD.trainsAt(mrt52.t);
+        const t0 = mrt52.t; mrt52.t += Math.min(0.1, wdt || 0); WORLD.trainFilm(null); WORLD.trainsAt(mrt52.t); if (WORLD.extrasAt) WORLD.extrasAt(mrt52.t);
         for (const c of WORLD.trainCues(t0, mrt52.t)) {
           const v = phase === 'tug' ? 0.3 : 0.45, pan = panTo(c.x, c.z);
           if (c.arrive) sfx52('u52mrtin', v, pan); else sfx52('u52mrtout', v, pan); }
@@ -1146,7 +1146,7 @@
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
-      mrt52.t = 0; if (WORLD.trainFilm) { WORLD.trainFilm(null); WORLD.trainsAt(null); }
+      mrt52.t = 0; if (WORLD.trainFilm) { WORLD.trainFilm(null); WORLD.trainsAt(null); } if (WORLD.extrasAt) WORLD.extrasAt(null);
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();

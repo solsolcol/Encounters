@@ -182,7 +182,7 @@
       'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
       'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
       'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso', 'w52grinder',
-      'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid',
+      'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
          and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's

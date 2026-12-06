@@ -30,7 +30,16 @@
      each is the thing itself */
   const WORLD_REUSE = {
     w4angsana: "the angsana trees on the grass by the bus stop and along the far pavement (a Singapore road's shade tree): episode 4 chapter 4's estate tree, never seen in episode 5",
-    e4banana: "the banana plants in Grandmaster Pho's garden in Thailand, dark through his window: episode 4 chapter 1's (his Thailand)"
+    e4banana: "the banana plants in Grandmaster Pho's garden in Thailand, dark through his window: episode 4 chapter 1's (his Thailand)",
+    /* (R49: the people outside, each from its lighter body, its takes read from its near file: b_world.js THE PEOPLE OUTSIDE) */
+    p5koh: "Mr Koh's body (episode 4 chapter 5, the devotee in the red polo): only its takes are read, for a man walking the far pavement, one on the station's platform and one at a stall at first light (R49: people outside, no new model)",
+    p5kohm: "Mr Koh's lighter body (episode 4 chapter 5), drawn for those three, far from the café and from each other",
+    p4ravi: "Ravi's body (episode 4 chapter 4, Amma's son in the navy polo): only its takes are read, for a man walking the far pavement the other way, one on the platform and one at a stall at first light (R49)",
+    p4ravim: "Ravi's lighter body (episode 4 chapter 4), drawn for those three",
+    p4mala: "Mala's body (episode 4 chapter 4, Amma's daughter in the yellow kurta): only its takes are read, for a woman waiting at the bus stop and one on the platform (R49)",
+    p4malam: "Mala's lighter body (episode 4 chapter 4), drawn for those two",
+    p5jun: "Jun's body (episode 4 chapter 5, the second follower in the white tee): only its takes are read, for a young man walking along the five-foot way past the café's glass and one on the platform (R49)",
+    p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those two"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
@@ -372,10 +381,39 @@
       for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(i * 32 + 16, j * 32 + 16, 11, 0, Math.PI * 2); x.fill(); } return c; })(), 0.6, 0.6), roughness: 0.9 });
     const mRoofTile = M({ map: wPic((() => { const [c, x] = wCanvas(256, 256), r = rng(52049); x.fillStyle = '#4a2a20'; x.fillRect(0, 0, 256, 256);
       for (let j = 0; j < 16; j++) for (let i = -1; i < 13; i++) { const k = 0.75 + r() * 0.3, ox = (j % 2) * 10.7; x.fillStyle = `rgb(${(130 * k) | 0},${(66 * k) | 0},${(48 * k) | 0})`; x.fillRect(i * 21.3 + ox, j * 16 + 1, 19, 13); } return c; })(), 1.6, 1.2), roughness: 0.85 });
-    const mSigns = [wSignBoard('#1e2a3a', '#e8e4d8', 'HARDWARE', 'TOOLS · PAINT · KEYS', 52050), wSignBoard('#efe9dc', '#7a1e18', 'LAUNDRY', 'WASH · IRON · ALTERATION', 52051),
-                    wSignBoard('#2a3a2e', '#e8dcb8', 'PRINTING', 'NAME CARDS · STAMPS', 52052), wSignBoard('#7a2a20', '#f0dca0', 'TRADING', 'DRIED GOODS', 52053),
-                    wSignBoard('#e8e0cc', '#1e2a3a', 'TAILOR', 'SUITS · UNIFORMS', 52054), wSignBoard('#3a3230', '#e6d8b0', 'TRAVEL', 'TICKETS · TOURS', 52055)]
-                   .map(c => M({ map: tex(done(THREE, c, false)), roughness: 0.75, emissive: 0x080604 }));
+    /* THE STREET'S SIGNS AS ONE PICTURE (R49, 5 Dec 2026: "What the hell is even kemuning? Use a real station name, make it look
+       more singapore. And the street outside dont even look like singapore"): every board that carries Chinese or Tamil, the
+       station's (Aljunied, EW9), the hawker centre's and thirty shops' and stalls', each in English and Chinese as Singapore's
+       are, drawn once by masters/v30.0/props/signs/make.py with the fonts of the machine that drew it (a phone's canvas may have
+       no Chinese or Tamil font, and would draw boxes): assets/w52signs.webp, 2048 x 1024. SIGNCELL is its layout, make.py's
+       numbers; each board a rectangle of it laid on its quad (signQ), turned the right way up (the picture is an image bitmap,
+       never flipped: v 0 its top row). Each material stays unseen until the picture has landed (no blank board is drawn) */
+    const SIGNTEX = { W: 2048, H: 1024, tx: null, mats: [] };
+    const SIGNCELL = { station: [0, 0, 2048, 224], hawker: [0, 224, 2048, 368],
+                       board: (i) => [(i % 4) * 512, 368 + ((i / 4) | 0) * 80, (i % 4) * 512 + 512, 368 + ((i / 4) | 0) * 80 + 80] };
+    function signMat(lit, k, emissive = 0x080604) {
+      const m = lit ? B({ color: 0xffffff }) : M({ color: 0xffffff, roughness: 0.72, emissive });
+      m.color.multiplyScalar(k); m.visible = !!SIGNTEX.tx; if (SIGNTEX.tx) m.map = SIGNTEX.tx; SIGNTEX.mats.push(m); return m;
+    }
+    if (have('w52signs')) { parsePend++;
+      loadImageTexture('w52signs', 'image/webp').then(tx => { parsePend--; if (!alive) return;
+        if (!tx) { console.warn('e5c2 world: the street\'s signs (w52signs) did not load: their boards stay unseen'); return; }
+        tx.flipY = false; tx.needsUpdate = true; madeTex.push(tx); SIGNTEX.tx = tx;
+        for (const m of SIGNTEX.mats) { m.map = tx; m.visible = true; m.needsUpdate = true; } }); }
+    /* a board of the sheet on a quad (a, b, c, d: its corners from the bottom left, anticlockwise as seen) */
+    function signQ(mat, a, b, c, d, cell) {
+      const [x0, y0, x1, y1] = cell, u0 = x0 / SIGNTEX.W, u1 = x1 / SIGNTEX.W, vT = y0 / SIGNTEX.H, vB = y1 / SIGNTEX.H, Bt = batchOf(mat);
+      const nx = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
+      const nl = Math.hypot(nx, ny, nz) || 1, P = [a, b, c, a, c, d], U = [[u0, vB], [u1, vB], [u1, vT], [u0, vB], [u1, vT], [u0, vT]];
+      for (let i = 0; i < 6; i++) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(nx / nl, ny / nl, nz / nl); Bt.u.push(U[i][0], U[i][1]); }
+    }
+    /* a board standing in the plane z = Z (x0..x1, y0..y1), facing +z (f 1) or -z (f -1), as vquadZ lays a picture once */
+    function signZ(mat, Z, x0, x1, y0, y1, f, cell) {
+      signQ(mat, f > 0 ? [x0, y0, Z] : [x1, y0, Z], f > 0 ? [x1, y0, Z] : [x0, y0, Z], f > 0 ? [x1, y1, Z] : [x0, y1, Z], f > 0 ? [x0, y1, Z] : [x1, y1, Z], cell);
+    }
+    /* (the boards' looks: the shops' at night as the street's paint is painted, half; a lit box left on; the stalls under the
+       hawker centre's dark roof at a third; the station's own board lit) */
+    const mSignRow = signMat(false, 0.5), mSignLit = signMat(true, 0.85), mSignStall = signMat(false, 0.32, 0x000000), mSignHawker = signMat(false, 0.5, 0x06080a), mSignStation = signMat(true, 0.86);
     /* the café's own board over its door: its name (a plain word, no brand) and a cup, white on black */
     const mCafeSign = (() => { const [c, x] = wCanvas(512, 96), r = rng(52056); x.fillStyle = '#141414'; x.fillRect(0, 0, 512, 96); wSpots(x, 512, 96, r, 20, 0.04);
       x.fillStyle = '#efeae0'; x.font = '600 44px Helvetica, Arial, sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('COFFEE  &  BAKES', 150, 50);
@@ -420,7 +458,7 @@
     /* AT NIGHT THE OUTSIDE IS PAINTED DARKER than the café (the scene's light is one for the whole chapter, and the café's
        look is the one it is set for: CLAUDE.md, a film set painted at half the brightness wanted): the street and the lane
        at 0.5, the hawker centre under its unlit roof at 0.32, the far blocks at 0.4 */
-    for (const m of [mQuarry, ...mFaces, mMould, mSoffit, mAsphalt, mKerb, mPave, mGrass, ...mShutters, mBreeze, mRoofTile, ...mSigns, mPipe, mPipeBlack,
+    for (const m of [mQuarry, ...mFaces, mMould, mSoffit, mAsphalt, mKerb, mPave, mGrass, ...mShutters, mBreeze, mRoofTile, mPipe, mPipeBlack,
                      mLaneFloor, mRearWall, mAC, mACside, mMeter, mDoorSteel]) m.color.multiplyScalar(0.5);
     for (const m of [mColumn, mRoofUnder, mRoofTop, mStallWall, mTableTop, mStoolTop, mPedestal]) m.color.multiplyScalar(0.32);
     mHawkerFloor.color.multiplyScalar(0.2);
@@ -848,7 +886,7 @@
           else { vquadZ(mDarkShop, S0.z0 - 0.08, a, b, GY_WAY, 2.85, 1); vquadZ(mPaneOut, S0.z0 - 0.04, a, b, 0.1, 2.85, 1); vquadZ(mGrille, S0.z0 + 0.02, a, b, GY_WAY, 2.6, 1); boxW(mSteel, (a + b) / 2, 2.62, S0.z0 + 0.02, b - a, 0.05, 0.06, 63); }
           boxW(mat, (a + b) / 2, 2.97, S0.z0 + 0.06, b - a, 0.24, 0.12, 1 | 16 | 32);                          // the shutter's box
           vquadZ(mat, S0.z0, a, b, 3.09, S0.soffit, 1);
-          if (rr() < 0.85) { const sm = mSigns[(U.k + 7) % mSigns.length]; boxW(mMould, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); vquadZ(sm, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.62, 4.28, 1, true); }
+          if (rr() < 0.85) { boxW(mMould, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); signZ(mSignRow, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.68, 4.22, 1, SIGNCELL.board((U.k + 7) % 6)); }
         } else {
           /* the café's own board on the soffit's edge over the five-foot way, facing the street */
           boxW(mSteel, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); vquadZ(mCafeSign, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.62, 4.28, 1, true);
@@ -903,26 +941,20 @@
       const sz = Hc.z1 - 3.2;
       /* (build 13, R41: each stall's board its name and its number, shut for the night, as a real hawker centre's are: dishes,
          never a brand) */
-      const STALL = [['CHICKEN RICE', '01-12'], ['FISHBALL NOODLE', '01-13'], ['CHAR KWAY TEOW', '01-14'], ['ECONOMIC RICE', '01-15'], ['PRAWN MEE', '01-16'],
-                     ['DRINKS', '01-17'], ['NASI LEMAK', '01-18'], ['CARROT CAKE', '01-19'], ['WANTON MEE', '01-20'], ['YONG TAU FOO', '01-21'], ['BAK CHOR MEE', '01-22'], ['ROTI PRATA', '01-23']]
-        .map(([w, no], i) => { const c = wSignBoard(['#e8e2d0', '#f2d24a', '#d8e4ea', '#f0e6dc'][i % 4], ['#7a1e18', '#1e2a3a', '#14324a', '#3a2418'][i % 4], w, 'STALL ' + no, 52210 + i, 'bold 48px Arial, Helvetica, sans-serif');
-          const m = M({ map: tex(done(THREE, c, false)), roughness: 0.7 }); m.color.multiplyScalar(0.32); return m; });
+      /* (R49: each its dish in Chinese and English and its unit number, the sign sheet's boards 18 to 29) */
       let si = 0;
       wallRun(mStallWall, 'x', Hc.z1 - 0.1, 0.2, Hc.x0 + 0.4, Hc.x1 - 0.4, y, 3.4, [], { solid: false, sides: 2 });
       for (let x = Hc.x0 + 1.2; x < Hc.x1 - 2.6; x += 3.0) {
         vquadZ(mShutters[(rr() * 3) | 0], sz, x, x + 2.8, y, y + 2.4, -1);
         boxW(mStallWall, x + 2.9, y + 1.7, sz + (Hc.z1 - sz) / 2, 0.2, 3.4, Hc.z1 - sz, 63 & ~32);
         boxW(mMould, x + 1.4, y + 2.75, sz - 0.05, 2.8, 0.6, 0.1, 63 & ~2);
-        vquadZ(STALL[si++ % STALL.length], sz - 0.102, x + 0.1, x + 2.7, y + 2.51, y + 2.99, -1, true);
+        signZ(mSignStall, sz - 0.102, x + 0.1, x + 2.7, y + 2.545, y + 2.955, -1, SIGNCELL.board(18 + (si++ % 12)));
       }
       /* (build 13, R41) ITS NAME, on a board under the fascia toward the road: a block's market and food centre (generic) */
-      { const [c, x] = wCanvas(1024, 96); x.fillStyle = '#1e3448'; x.fillRect(0, 0, 1024, 96); x.fillStyle = '#eef0f0'; x.textAlign = 'center'; x.textBaseline = 'middle';
-        /* (7.2 m: whole in a phone's frame from the café's window, where 11.2 m ran out of it at both sides) */
-        x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.fillText('MARKET & FOOD CENTRE', 560, 50);
-        x.font = 'bold 30px Arial, Helvetica, sans-serif'; x.fillText('BLK 42', 92, 50);
-        const mN = M({ map: tex(done(THREE, c, false)), roughness: 0.7, emissive: 0x06080a }); mN.color.multiplyScalar(0.5);
+      { /* (7.2 m: whole in a phone's frame from the café's window, where 11.2 m ran out of it at both sides; R49: its Chinese beside
+           its English, the sign sheet's own board) */
         boxW(mMould, 0, Hc.eave - 0.69, Hc.z0 - ex + 0.02, 7.4, 0.58, 0.08, 63);
-        vquadZ(mN, Hc.z0 - ex - 0.025, -3.6, 3.6, Hc.eave - 0.95, Hc.eave - 0.43, -1, true); }
+        signZ(mSignHawker, Hc.z0 - ex - 0.025, -3.6, 3.6, Hc.eave - 0.94, Hc.eave - 0.44, -1, SIGNCELL.hawker); }
       ceilQ(mRoofUnder, Hc.x0 + 0.4, sz, Hc.x1 - 0.4, Hc.z1 - 0.2, y + 3.4);
       /* the low wall round its front with planters on it */
       for (const [a, b] of [[Hc.x0, -2], [2, Hc.x1]]) boxW(mColumn, (a + b) / 2, y + 0.3, Hc.z0 + 0.15, b - a, 0.6, 0.3, 63 & ~32);
@@ -967,30 +999,46 @@
             boxW(mMould, wa + 0.55, yy + 1.72, Z - 0.25, 1.5, 0.07, 0.5, 63); } } }
       /* (build 13, R41) THE ROW OPPOSITE'S SHOP BOARDS over their shutters, on the ledge's face: the shops of a Singapore
          neighbourhood (generic words, no brand: v9.3), one in four lit for the night (its sign box left on) */
-      { const SB = [['#1d4a2e', '#f4f0e0', 'MINIMART', 'OPEN 24 HOURS', 1], ['#f2efe6', '#1e3a6a', 'CLINIC', 'GENERAL PRACTITIONER', 0], ['#6a2a1e', '#f6e4b8', 'BAKERY', 'BREAD · CAKES · BUNS', 0],
-                    ['#202428', '#e8e4dc', 'HAIR SALON', 'CUT · COLOUR · PERM', 0], ['#e8e2d2', '#2a2e34', 'OPTICAL', 'SPECTACLES · CONTACT LENS', 0], ['#1e3a5a', '#f2f2ee', 'PHARMACY', 'MEDICINE · HEALTH', 1],
-                    ['#3a2a20', '#ecdcb8', 'KOPITIAM', 'COFFEE · TEA · TOAST', 0], ['#f0ece2', '#7a2a24', 'LAUNDROMAT', 'SELF SERVICE · 24 HOURS', 1], ['#2a3a2a', '#e8e0c0', 'FLORIST', 'WREATHS · BOUQUETS', 0],
-                    ['#5a1e24', '#f2e6c8', 'MONEY CHANGER', 'REMITTANCE', 0], ['#e6e0d0', '#24363e', 'TUITION CENTRE', 'PRIMARY · SECONDARY', 0], ['#2c2c30', '#f0d890', 'HARDWARE', 'TOOLS · PAINT · KEYS', 0]];
-        const SM = SB.map(([g, ink, w, sub, lit], i) => { const c = wSignBoard(g, ink, w, sub, 52320 + i, 'bold 50px Arial, Helvetica, sans-serif');
-          if (lit) return B({ map: tex(done(THREE, c, false)), color: 0xd8d4cc });
-          const m = M({ map: tex(done(THREE, c, false)), roughness: 0.75, emissive: 0x080604 }); m.color.multiplyScalar(0.5); return m; });
+      { /* (R49: each in Chinese and English, the sign sheet's boards 6 to 17 in the old order: the minimart, the pharmacy and the
+           laundromat lit for the night) */
+        const LIT = new Set([0, 5, 7]);
         let n = 0;
         for (const [xa, xb] of [[-62, -25], [25, 62]]) for (let x = xa; x < xb - 0.5; x += 5.5) { const w = Math.min(5.5, xb - x);
-          if (w < 3) continue; vquadZ(SM[(n++ * 5 + 3) % SM.length], Z - 0.61, x + 0.5, x + w - 0.5, 3.48, 4.12, -1, true); } }
+          if (w < 3) continue; const i = (n++ * 5 + 3) % 12, h = (w - 1) / 6.4;
+          signZ(LIT.has(i) ? mSignLit : mSignRow, Z - 0.61, x + 0.5, x + w - 0.5, 3.8 - h / 2, 3.8 + h / 2, -1, SIGNCELL.board(6 + i)); } }
       /* the housing blocks: a slab of twelve storeys, its corridors' parapets in bands, the flats' windows behind */
       /* (a block's corridor side: each storey a corridor behind its parapet, the flats' windows over the parapet in their
          frames, a few lit: each window a framed picture of its curtain, set back behind the parapet's line) */
-      const slab = (x0, x1, z0, z1, face, f, n) => {
+      /* (R49: a Singapore housing board block as one is seen at night: its ground floor open on its pillars (the void deck), lit;
+         each corridor's ceiling lights left on all night, a row of white strips behind every parapet; its number painted big
+         near its top at both ends of its face and on each end wall. None of these draws a random number: the windows' pattern
+         (rr) is the one it was) */
+      const mVoid = B({ color: 0x0b0d10 }), mCorrLit = B({ color: 0xe8eef4 });
+      const numMat = (txt) => { const [c, x] = wCanvas(256, 256); x.clearRect(0, 0, 256, 256); x.fillStyle = '#2a2c30'; x.font = 'bold 190px Arial, Helvetica, sans-serif';
+        x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 136);
+        const m = M({ map: tex(done(THREE, c, false)), roughness: 0.9, transparent: true, alphaTest: 0.5, depthWrite: true }); m.color.multiplyScalar(0.4); return m; };
+      const slab = (x0, x1, z0, z1, face, f, n, num) => {
         const H = n * 2.9 + 1.6;
-        boxW(mHdb, (x0 + x1) / 2, H / 2 - 0.3, (z0 + z1) / 2, x1 - x0, H, z1 - z0, 63 & ~32);
+        /* (R49's code read: the top storey's corridor and windows reached 0.7 m over the roof at H; the block now stands to its
+           roof storey, H + 2.7, a plain wall over the last corridor where its number is painted) */
+        boxW(mHdb, (x0 + x1) / 2, (H + 3.0) / 2 - 0.3, (z0 + z1) / 2, x1 - x0, H + 3.0, z1 - z0, 63 & ~32);
         for (let k = 1; k <= n; k++) { const yy = k * 2.9 - 0.6;
           boxW(mHdbBand, (x0 + x1) / 2, yy + 0.5, face + f * 1.4, x1 - x0, 1.0, 0.14, 63);
           vquadZ(mDarkRoom, face + f * 0.02, x0 + 0.3, x1 - 0.3, yy + 1.0, yy + 2.6, f);
           /* (build 13, R41: two in five of the flats lit at ten at night, where one in five were) */
-          for (let x = x0 + 1.0; x < x1 - 1.6; x += 2.6) { const q = rr(); vquadZ(q < 0.4 ? mLitWin[q < 0.24 ? 0 : 1] : mDarkWin, face + f * 0.04, x, x + 1.2, yy + 1.15, yy + 2.15, f, true); } }
+          for (let x = x0 + 1.0; x < x1 - 1.6; x += 2.6) { const q = rr(); vquadZ(q < 0.4 ? mLitWin[q < 0.24 ? 0 : 1] : mDarkWin, face + f * 0.04, x, x + 1.2, yy + 1.15, yy + 2.15, f, true); }
+          for (let x = x0 + 1.9; x < x1 - 1.0; x += 3.9) vquadZ(mCorrLit, face + f * 1.2, x, x + 0.62, yy + 2.47, yy + 2.53, f); }
+        /* the void deck: the ground floor's dark open space behind its pillars, its tubes on */
+        vquadZ(mVoid, face + f * 0.03, x0 + 0.3, x1 - 0.3, -0.3, 2.25, f);
+        for (let x = x0 + 0.9; x < x1 - 0.5; x += 6.2) boxW(mHdb, x, 0.98, face + f * 1.15, 0.5, 2.56, 0.5, 63 & ~32);
+        for (let x = x0 + 3.6; x < x1 - 2.0; x += 6.2) vquadZ(mCorrLit, face + f * 0.6, x, x + 1.1, 2.12, 2.17, f);
+        /* its number, on the roof storey's wall at both ends of its face and on each end wall */
+        const mN = numMat(num), y0 = H + 0.45, y1 = H + 2.6, hw = (y1 - y0) / 2;
+        for (const xc of [x0 + 2.4, x1 - 2.4]) vquadZ(mN, face + f * 0.02, xc - hw, xc + hw, y0, y1, f, true);
+        for (const [xx, g] of [[x0 - 0.02, -1], [x1 + 0.02, 1]]) vquadX(mN, xx, (z0 + z1) / 2 - hw, (z0 + z1) / 2 + hw, y0, y1, g, true);
       };
-      slab(-40, 40, 66, 78, 66, -1, 10);
-      slab(38, 70, -46, -34, -34, 1, 10);
+      slab(-40, 40, 66, 78, 66, -1, 10, '44');
+      slab(38, 70, -46, -34, -34, 1, 10, '51');
       /* past the side street: the grass behind the pavement */
       floor(mGrass, STREET.side[1], -28, STREET.side[1] + 40, 0, GY_KERB + 0.01);
       vquadZ(mKerb, 0, STREET.side[1], STREET.side[1] + 40, GY_KERB, GY_KERB + 0.12, 1);
@@ -1021,6 +1069,18 @@
       }
       flush(streetG);
     }
+    /* (R49) THE ROAD'S NAME, as Singapore names its roads at a corner: Sims Avenue, the road Aljunied station stands over, its
+       shophouses along its south side as the café's row is; white on green (LTA's plate since the early 2000s: Wikipedia, "Road
+       signs in Singapore"), on a grey pole, at the side street's corner on the café's kerb and across the road by the hawker
+       centre's front, each plate read from both sides */
+    { const [c, x] = wCanvas(256, 64); x.fillStyle = '#0e6a45'; x.fillRect(0, 0, 256, 64); x.strokeStyle = '#e6efe9'; x.lineWidth = 3; x.strokeRect(5, 5, 246, 54);
+      x.fillStyle = '#f2f6f2'; x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Sims Ave', 128, 35);
+      const mRoad = M({ map: tex(done(THREE, c, false)), roughness: 0.55 }); mRoad.color.multiplyScalar(0.62);
+      for (const [px, pz] of [[22.75, 5.52], [-12.6, 12.85]]) {
+        bar(mPipe, [px, GY_KERB, pz], [px, GY_KERB + 2.86, pz], 0.03, 8);
+        boxW(mPipe, px, GY_KERB + 2.56, pz, 1.16, 0.32, 0.026, 4 | 8 | 16 | 32);
+        for (const f of [-1, 1]) vquadZ(mRoad, pz + f * 0.016, px - 0.56, px + 0.56, GY_KERB + 2.42, GY_KERB + 2.70, f, true); }
+      flush(streetG); }
     /* ---------------------------------------------- THE BUS STOP (ending D): THINGS' shelter (w52busstop, its route panel
        blank: no operator's name, v9.3), open to the road; the stop's pole of the same grey */
     place('busstop', WK.busstop, BUS.x, BUS.y, BUS.z, 0, { parent: streetG, solid: [4.2, 1.7, 2.8] });
@@ -1028,7 +1088,7 @@
        number and the words, no operator's mark (v9.3) */
     { const [c, x] = wCanvas(128, 160); x.fillStyle = '#f2f2ee'; x.fillRect(0, 0, 128, 160); x.fillStyle = '#1e2a36'; x.fillRect(6, 6, 116, 60);
       x.fillStyle = '#f2f2ee'; x.font = 'bold 26px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('BUS', 64, 24); x.fillText('STOP', 64, 50);
-      x.fillStyle = '#1e2a36'; x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.fillText('42019', 64, 108); x.font = '18px Arial, Helvetica, sans-serif'; x.fillText('Kemuning Stn', 64, 140);
+      x.fillStyle = '#1e2a36'; x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.fillText('81011', 64, 108); x.font = 'bold 17px Arial, Helvetica, sans-serif'; x.fillText('Aft Aljunied Stn', 64, 140);
       const mSign = M({ map: tex(done(THREE, c, false)), roughness: 0.6 }); mSign.color.multiplyScalar(0.5);
       const px = BUS.x - 2.6, pz = STREET.kerb - 0.35;
       bar(mPipe, [px, GY_KERB, pz], [px, GY_KERB + 2.75, pz], 0.035, 8);
@@ -1041,7 +1101,9 @@
        be improved much more"; his option A, R47): an elevated line along the road behind the hawker centre (x -170..170, its
        middle at z 45.5) on piers every 30 m; its station behind the hawker centre (x -40..50: two side platforms with their
        half-height screen doors under a long curved roof, lit for the night, its name on a board under the eave toward the
-       road: a made-up name, no operator's mark or line colour, v9.3); its trains (THINGS: w52mrtlead and w52mrtmid, Meshy's,
+       road: R49, a real station's, ALJUNIED, EW9 on the East West Line, an elevated station of just this kind (an island platform
+       under a segmented roof, half-height screen doors), in English, Chinese and Tamil with its line's code, no operator's or
+       network's mark, v9.3); its trains (THINGS: w52mrtlead and w52mrtmid, Meshy's,
        six cars a train, their windows lit) on a timetable that is a pure function of its clock (trainsAt).
        THE HEIGHT IS THE SIGHT LINE. From the café's glass (the eye 1.6 m up at z 2.5) over the front edge of the hawker
        centre's clerestory (8.6 m at z 21) the line of sight is 17.1 m up over the near track: the rails stand at 16 m (a
@@ -1072,10 +1134,7 @@
       const mConcourse = B({ map: wPic((() => { const [c, x] = wCanvas(128, 64), r = rng(52506); x.fillStyle = '#30343a'; x.fillRect(0, 0, 128, 64);
         for (let i = 0; i < 4; i++) { const k = 0.7 + r() * 0.3; x.fillStyle = `rgb(${(214 * k) | 0},${(222 * k) | 0},${(230 * k) | 0})`; x.fillRect(i * 32 + 3, 5, 26, 54); }
         return c; })(), 3.2, 3.6), color: 0x8a9098 });
-      /* the station's name: white on a dark board, lit (a made-up place: no operator's mark, no line colour) */
-      const mName = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(1024, 128); x.fillStyle = '#18222e'; x.fillRect(0, 0, 1024, 128);
-        x.fillStyle = '#f2f4f6'; x.font = '600 80px Helvetica, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('K E M U N I N G', 512, 68);
-        return c; })(), false)), color: 0xd8dde2 });
+      /* (the station's name: R49, a real station's, Aljunied, its board on the sign sheet: mSignStation, signZ below) */
       /* THE GROUND under it: the grass behind the hawker centre on to the housing blocks, and either side past the row opposite */
       floor(mGrass, HAWKER.x0 - 40, 48, HAWKER.x1 + 40, 66, GY_KERB);
       floor(mGrass, MRT.x0 - 5, HAWKER.z0, HAWKER.x0 - 40, 66, GY_KERB);
@@ -1142,7 +1201,7 @@
       /* its name, on a board hung under the eave toward the road (12 m, over the café's own line: whole in ending A's last
          frame on a phone, where 16 m over the station's middle ran out of it) */
       boxW(mStClad, 0, EV - 1.15, Z - RW - 0.12, 12.6, 1.6, 0.14, 63);
-      vquadZ(mName, Z - RW - 0.195, -6, 6, EV - 1.9, EV - 0.4, -1, true);
+      signZ(mSignStation, Z - RW - 0.195, -6, 6, EV - 1.81, EV - 0.5, -1, SIGNCELL.station);
       /* the lift and stair towers near its two ends, behind the near track (clear of the viaduct and of the row opposite's
          backs at z 30.5), down to the street, their windows lit */
       for (const x of [S0 + 3, S1 - 3]) { rbox(mStClad, x, (GY_KERB + PT + 3) / 2, Z - 11, 6, PT + 3.3 - GY_KERB, 7, 0.12);
@@ -1244,6 +1303,118 @@
     /* a film's own trains: its clock for them (null, none), set by the film; the play's frame lays them from its own */
     let trainFilmT = null;
     function trainFilm(t) { trainFilmT = Number.isFinite(t) ? t : null; }
+
+    /* ================================================================ THE PEOPLE OUTSIDE (R49, 5 Dec 2026: "why are there totally
+       no people outside at all? Dont generate any new person models outside, use existing ones"). Four bodies the game already
+       has, each declared (v17.4) with where the player met it (WORLD_REUSE above): Mr Koh in his red polo (episode 4 chapter 5),
+       Ravi in his navy polo and Mala in her yellow kurta (episode 4 chapter 4), Jun in his white tee (episode 4 chapter 5).
+       Each is drawn from its LIGHTER body (its own `m` file, 8,300 triangles, its sheet 1024), never its near one: the near
+       file is read only for its takes (Walking, Idle_3, on the same bones by name) and its sheets let go at once, so no 2048
+       sheet is ever sent to a phone's graphics for a passer-by. A walker walks ON THE SPOT, as the people machinery walks
+       its people (the take's travel taken out of its hips), carried along its way at the pace its own take covers ground,
+       its feet on the ground under it; a stander stands in its Idle_3. Where each is, is a PURE FUNCTION OF A CLOCK
+       (extrasAt): the play's own (c_play.js mrtTick: the trains' clock), or a film's, laid by the film's own frame, so a
+       seek, a skip and a slow phone land on one picture (v6.4). Nobody is drawn until both of its files have landed (v21.16).
+       WHERE: two walking the far pavement under the row opposite's ledges, one each way; one coming along the café's side
+       from beyond the bus stop, over the side street's mouth and down the five-foot way past the café's glass, and on past
+       the row's end; one waiting at the bus stop; four on the station's platform behind its screen doors; and at first light
+       (ending A, the hawker centre's tubes on) two at its stalls. The same body twice is never near itself: a platform's
+       figure is 17 m up and 45 m off */
+    const XT = { list: [], clipOf: {}, t: null };
+    const XBODY = { koh: ['p5koh', 'p5kohm'], ravi: ['p4ravi', 'p4ravim'], mala: ['p4mala', 'p4malam'], jun: ['p5jun', 'p5junm'] };
+    const XPT = 16.0 + 1.05;                                   // (the station's platform top: MRT.rail + 1.05, b_world.js's PT)
+    const XWAYS = {
+      /* (the five-foot way walker's way: from the pavement past the bus stop (behind its shelter), over the side street's mouth
+         on the kerb's line clear of the gable's end, up onto the five-foot way, along it 0.9 m off the café's glass, out past
+         the row's end onto the pavement before the tall block) */
+      way: [[64, 1.6], [33.2, 1.6], [31.6, 4.6], [23.2, 5.3], [21.2, 4.1], [-37.8, 4.1], [-39.6, 5.3], [-66, 5.3]]
+    };
+    const XROLES = [
+      { who: 'koh', kind: 'walk', path: [[-66, 15.25], [66, 15.25]], phase: 12, gap: 34, parent: streetG },
+      { who: 'ravi', kind: 'walk', path: [[66, 14.85], [-66, 14.85]], phase: 71, gap: 26, parent: streetG },
+      { who: 'jun', kind: 'walk', path: XWAYS.way, phase: 18, gap: 38, parent: streetG },
+      { who: 'mala', kind: 'stand', x: 39.1, y: GY_KERB, z: 3.7, ry: 0, phase: 2.0, parent: streetG },
+      { who: 'koh', kind: 'stand', x: -9.0, y: XPT, z: 42.55, ry: Math.PI, phase: 0.7, parent: mrtG },
+      { who: 'jun', kind: 'stand', x: -2.4, y: XPT, z: 42.7, ry: Math.PI - 0.3, phase: 3.1, parent: mrtG },
+      { who: 'ravi', kind: 'stand', x: 3.6, y: XPT, z: 42.6, ry: Math.PI + 0.2, phase: 5.3, parent: mrtG },
+      { who: 'mala', kind: 'stand', x: 9.4, y: XPT, z: 42.8, ry: Math.PI, phase: 1.6, parent: mrtG },
+      { who: 'koh', kind: 'stand', x: -3.4, y: HAWKER.y, z: 29.35, ry: 0, phase: 4.2, when: 'dawn', parent: hawkerG },
+      { who: 'ravi', kind: 'stand', x: -18.4, y: HAWKER.y, z: 29.4, ry: 0.15, phase: 0.4, when: 'dawn', parent: hawkerG }
+    ];
+    /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
+    function xtraClips(who) {
+      if (!XT.clipOf[who]) XT.clipOf[who] = parseOnce(XBODY[who][0]).then(({ scene: src, animations }) => {
+        src.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
+          const tx = m[k]; if (!tx) continue; if (tx.image && typeof tx.image.close === 'function') tx.image.close(); tx.dispose(); m[k] = null; } });
+        return animations || []; });
+      return XT.clipOf[who];
+    }
+    const pathLen = (P) => { let L = 0; for (let i = 0; i < P.length - 1; i++) L += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); return L; };
+    function xtraAlong(P, d) {
+      let acc = 0;
+      for (let i = 0; i < P.length - 1; i++) { const A = P[i], B2 = P[i + 1], L = Math.hypot(B2[0] - A[0], B2[1] - A[1]);
+        if (d <= acc + L || i === P.length - 2) { const u = c01((d - acc) / Math.max(1e-6, L)); return [lp(A[0], B2[0], u), lp(A[1], B2[1], u), Math.atan2(B2[0] - A[0], B2[1] - A[1])]; }
+        acc += L; }
+      return [P[0][0], P[0][1], 0];
+    }
+    function mkExtra(R) {
+      const g = new THREE.Group(); g.name = 'outside: ' + R.who + ' (' + R.kind + ')'; g.visible = false; (R.parent || streetG).add(g);
+      const X = Object.assign({ g, ready: false, mixer: null, act: null, len: 1, speed: 1.25, L: R.path ? pathLen(R.path) : 0 }, R); XT.list.push(X);
+      const [near, mid] = XBODY[R.who];
+      if (!have(near) || !have(mid)) { waiting.add(have(near) ? mid : near); return X; }
+      Promise.all([parseOnce(mid), xtraClips(R.who)]).then(([body, clips]) => {
+        if (!alive) return;
+        const m = cloneSkinned(body.scene); let hips = null;
+        m.traverse(q => {
+          if (q.isSkinnedMesh) { q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; for (const mm of [].concat(q.material)) if (mm && mm.map) sheetOf(mid, mm.map); }
+          if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) hips = q; });
+        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+        const want = R.kind === 'stand' ? 'Idle_3' : 'Walking', c0 = clips.find(c => c.name === want);
+        if (!c0) { console.warn('e5c2 outside: ' + near + ' has no take ' + want + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
+        let clip = c0;
+        if (R.kind !== 'stand') {
+          /* (walked on the spot: the hips' travel over the take taken out of its own copy, their sway and rise kept; the pace is
+             that travel over the take's length, in metres through the armature's own frame) */
+          clip = c0.clone(); const tr = clip.tracks.find(t => /Hips\.position$/.test(t.name));
+          if (tr && hips && hips.parent) { const v = tr.values, n = v.length / 3, dx = v[(n - 1) * 3] - v[0], dz = v[(n - 1) * 3 + 2] - v[2];
+            for (let i = 0; i < n; i++) { const k = n > 1 ? i / (n - 1) : 0; v[i * 3] -= dx * k; v[i * 3 + 2] -= dz * k; }
+            m.updateMatrixWorld(true); const dv = new THREE.Vector3(dx, 0, dz).applyMatrix3(new THREE.Matrix3().setFromMatrix4(hips.parent.matrixWorld));
+            const sp = Math.hypot(dv.x, dv.z) / Math.max(0.1, c0.duration); X.speed = sp > 0.6 && sp < 2.2 ? sp : 1.25; X.paceRead = +sp.toFixed(3); }
+        }
+        const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; X.ready = true;
+        if (XT.t != null) extrasAt(XT.t);
+      }).catch(err => { console.warn('e5c2 outside: ' + near + ' / ' + mid + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(mid, err); });
+      return X;
+    }
+    for (const R of XROLES) mkExtra(R);
+    /* THE PEOPLE OUTSIDE AT TIME t (null: nobody): each placed and posed from t alone */
+    function extrasAt(t) {
+      XT.t = Number.isFinite(t) ? t : null;
+      const dawn = lightK('hawker') > 0.5;
+      for (const X of XT.list) {
+        if (!X.ready) continue;
+        const on = XT.t != null && (X.when === 'dawn' ? dawn : true);
+        if (!on) { X.g.visible = false; continue; }
+        const T = XT.t + (X.phase || 0);
+        if (X.kind === 'stand') { X.g.position.set(X.x, X.y, X.z); X.g.rotation.y = X.ry; X.act.time = ((T % X.len) + X.len) % X.len; }
+        else {
+          const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
+          if (d > X.L) { X.g.visible = false; continue; }
+          const [x, z, ry] = xtraAlong(X.path, d), [xa, za] = xtraAlong(X.path, Math.max(0, d - 0.35)), [xb, zb] = xtraAlong(X.path, Math.min(X.L, d + 0.35));
+          /* (the ground under him, its steps eased over a stride: a kerb is climbed, never popped) */
+          const y = (flatGround(xa, za) + flatGround(x, z) + flatGround(xb, zb)) / 3;
+          /* (a turn eased round its corner: the heading a little ahead and behind averaged) */
+          const [, , ra] = xtraAlong(X.path, Math.max(0, d - 0.6)), [, , rb] = xtraAlong(X.path, Math.min(X.L, d + 0.6));
+          X.g.position.set(x, y, z); X.g.rotation.y = ra + angTo(ra, rb) * 0.5;
+          X.act.time = ((u % X.len) + X.len) % X.len;
+        }
+        X.mixer.update(0); X.g.visible = true;
+      }
+    }
+    const extrasT = () => XT.t;
+    /* (a probe's read: who is outside, where, and whether each has landed) */
+    function extrasRead() { return XT.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
+      at: X.g.visible ? [+X.g.position.x.toFixed(2), +X.g.position.y.toFixed(2), +X.g.position.z.toFixed(2)] : null })); }
 
     /* ================================================================ THE BACK LANE (ending C): narrow and concrete, a drain
        along it, the backs of both rows: grimy plaster, back doors of painted steel, barred windows, downpipes and the
@@ -1710,7 +1881,7 @@
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,
                     chairUp, cupsAt, flicker, flickTick, cups: () => cupsWhere,
-                    trainsAt, trainCues, trainFilm, trainFilmT: () => trainFilmT, trainT: () => trainT, MRT,
+                    trainsAt, trainCues, trainFilm, trainFilmT: () => trainFilmT, trainT: () => trainT, MRT, extrasAt, extrasT, extrasRead,
                     place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 

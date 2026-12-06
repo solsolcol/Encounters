@@ -154,5 +154,11 @@
   "key": "w52mrtmid",
   "file": "assets/w52mrtmid.glb",
   "note": "an MRT train's middle car (Meshy his way, R41), 13.99 x 3.90 x 2.13, its gangway's bellows at +x; Meshy's remesh to 12,000 triangles, sheets 1024"
+ },
+ {
+  "group": "things",
+  "key": "w52signs",
+  "file": "assets/w52signs.webp",
+  "note": "the street's signs as one picture (R49): the station's board (Aljunied, EW9, its Chinese and Tamil names), the hawker centre's board, thirty shop and stall boards in English and Chinese; drawn by masters/v30.0/props/signs/make.py, 2048 x 1024"
  }
 ]

@@ -15,12 +15,17 @@
 
     /* ---------------------------------------------------------------- THE FILMS (begun as the skeleton's held shots at the
        film's places; each now the film the plan's 5, 8 and 10 describe, directed shot by shot: build 3 on). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
+    /* (R49: THE PEOPLE OUTSIDE by each film's own clock (b_world.js extrasAt): each film its own start on their clock, so a seek,
+       a skip and a slow phone land on one picture, and its walkers are where its shots look) */
+    const XFILM = { stub: 0, open: 16, turn: 40, call: 80, teach: 140, endA: 200, endB: 240, endC: 260, endD: 300 };
+    function xtraFilm(name, t) { if (WORLD.extrasAt) WORLD.extrasAt((XFILM[name] || 0) + t); }
     const FP = FILMPLACE;
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 60, fd: 50, cut: true }, o);
     function stubFilm(name, keys, looks, onFrame) {
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; },
         frame(t) {
+          xtraFilm('stub', t);
           let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
           f1Look(lk);
           if (onFrame) onFrame(t);
@@ -87,6 +92,7 @@
         /* (the café as closing up finds it: the two chairs still down, his two coffees on the counter, Darren made them) */
         if (WORLD.chairUp) { WORLD.chairUp('t6chair', 0); WORLD.chairUp('windowChair', 0); } if (WORLD.cupsAt) WORLD.cupsAt('counter'); },
       frame(t) {
+        xtraFilm('open', t);
         /* (build 4: his first-person hand was drawn all through the opening, from the street shot on; R17: none in a film) */
         noHands();
         const T = OP52;
@@ -151,6 +157,7 @@
       begin(api, s) { F1.s = s; F1.film = 'turn'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:13');
         if (WORLD.chairUp) { WORLD.chairUp('t6chair', 1); WORLD.chairUp('windowChair', 1); } if (WORLD.cupsAt) WORLD.cupsAt('table'); opOrig.cup = null; auraOf(1, 0); },
       frame(t) {
+        xtraFilm('turn', t);
         noHands();
         const T = TN52;
         f1Look('CAFE');
@@ -463,6 +470,7 @@
         if (WORLD.tableAt) WORLD.tableAt(1); if (WORLD.clock) WORLD.clock('10:57');
         standAt(cast.darren, STATION.tug.darren); darrenEyes(true); auraOf(1, 0); phone2(); PHV.filmWarm = false; },
       frame(t) {
+        xtraFilm('call', t);
         noHands(); const T = CL52, thai = callThai(t);
         f1Look(thai ? 'THAI' : 'CAFE');
         /* Darren on the floor: his lying's still stretch; his eyes back at the lift, his look on Zavier */
@@ -552,6 +560,7 @@
         if (WORLD.tableAt) WORLD.tableAt(1); if (WORLD.clock) WORLD.clock('10:58');
         standAt(cast.darren, STATION.tug.darren); darrenEyes(false); auraOf(0, 0.12); phone2(); },
       frame(t) {
+        xtraFilm('teach', t);
         noHands(); const T = TC52, thai = teachThai(t);
         f1Look(thai ? 'THAI' : 'CAFE');
         const P = cast.darren;
@@ -692,6 +701,7 @@
       return {
         begin(api, s) { F1.s = s; F1.film = 'endA'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); },
         frame(t) {
+          xtraFilm('endA', t);
           noHands();
           const dawn = t >= T.window;
           f1Look(dawn ? 'FIRST' : 'CAFE');
@@ -740,6 +750,7 @@
         begin(api, s) { F1.s = s; F1.film = 'endB'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20');
           const g = DP().g; g.position.set(TABLE.x + 0.14, WORLD.SET.table + 0.0045, TABLE.z - 0.16); g.rotation.set(-Math.PI / 2, 0, 1.9 + Math.PI); g.visible = true; },
         frame(t) {
+          xtraFilm('endB', t);
           noHands();
           f1Look('CAFE');
           darrenSits(t, [[T.dr52eb1, SECS.dr52eb1], [T.dial, 1.2]]);
@@ -791,6 +802,7 @@
       return {
         begin(api, s) { F1.s = s; F1.film = 'endC'; F1.lit = ''; F1.api = api; noHands(); endBase(); WORLD.amuletAt('none'); if (WORLD.clock) WORLD.clock('11:25'); },
         frame(t) {
+          xtraFilm('endC', t);
           noHands();
           const lane = t < T.shelf;
           f1Look(lane ? 'LANE' : 'CAFE');
@@ -858,6 +870,7 @@
       return {
         begin(api, s) { F1.s = s; F1.film = 'endD'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); },
         frame(t) {
+          xtraFilm('endD', t);
           noHands();
           const out = t >= T.leave && t < T.glass;
           f1Look(out || t >= T.glass && t < T.inside ? 'STREET' : 'CAFE');
