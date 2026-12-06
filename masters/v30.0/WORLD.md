@@ -186,3 +186,75 @@ only from its pocket, the back lane only from the store, the lane or the side st
   trains' in play (c_play.js mrtTick), each film's own in its frame (c_yfilm.js xtraFilm: the opening's 24.8 puts Jun before
   the café's door as its first picture comes up; ending A's 1 Mr Koh past the hawker centre in the window's shot; ending D's
   47 Jun down the row as the door opens).
+
+## 9 · Build 15 (R52, 6 Dec 2026): the real Aljunied
+
+His R52: "Match the real aljunied, do your research , get photos, and do it properly and accurately". Every place below is
+measured from the map (OpenStreetMap), two satellite pictures, the 2021 street map and forty photographs (docs/research/
+V30.0-ALJUNIED.md, "R52"; the photographs on the working machine only, `masters/v30.0/ref/aljunied/`). §3's street, the
+hawker centre, the row opposite and the two housing slabs of §8 are gone: none of them stands where the real station is.
+- THE FRAME: the café is No. 84 Lorong 25A Geylang, the third unit from the station's side; x runs along the row (+x south to
+  Sims Avenue), +z out of the door (west-north-west across the road); the row's front line is the real one's (12.4 degrees
+  east of north); the café's front centre the game's (0, 3).
+- THE ROW (b_world.js UNITS, ROWB): block A, Nos. 90 to 82 (x -18.2..7.8), three storeys under a flat roof, its real face:
+  a cream ledge at each floor, a band of red brick tiles (mTileA), aluminium windows (three a floor), a hood over them and
+  the louvred vents above (mLouvreA), cream pilasters, the parapet, an air-conditioner on most floors; its north end cut back
+  toward the station (the real tip 2 to 4 m from the station's side). Nos. 88 and 90: THE COFFEE SHOP (KOPI: its white tiles,
+  its tubes on (look `kopi`), its round tables and stools inside, a drinks stall at the back, red awnings, its board
+  "HOCK SENG EATING HOUSE", a made-up name). The driveway to the back lane x 7.8..15.6 (the map's service road). Block B and
+  the corner block x 15.6..97: two storeys under red clay tiles, their shutters and boards, No. 62 a minimart lit all night,
+  the corner unit a food court facing both roads, its side along Sims Avenue back to the back lane's mouth.
+- LORONG 25A: two lanes z 5.6..12.8 (a broken centre line), the far parking bays 12.8..15.2 (white lots, the taxi bay in
+  yellow), double yellow lines at both kerbs, the far kerb and footpath to z 17.0; the turning area at the north end (TURN)
+  under the station's side, its big white-hatched box (the photograph from the road's end); the taxi stand (TAXI 德士站)
+  at x 18; three cars parked at the far kerb and two in the car park (e4sedanfar, declared); lamps along the far footpath.
+- ACROSS THE ROAD (FIELD): the open grass field, its worn dirt paths where the map has them, the footpath along the station's
+  foot, Lorong 25 and its footpath at the far side, the car park toward Sims Avenue, twelve angsanas (the clump to the
+  south-west, a few along the paths), the church far off (four storeys, white), Aljunied Road's band at the far plane.
+- ALJUNIED STATION (STN; its own group stnG turned onto its line: a along it, c across it, + north): its island platform's
+  middle line from (-49.3, -22.0) to (4.5, 120.3), its middle STN.o (-23.8, 49.7); the concourse at the ground (a plain grey
+  rendered wall to 2.9 m, a band of grey louvres in framed panels to 4.25, a pale band to 4.75, the platform's dark underside
+  sloping out to the walkway's box; Exit A at a 52..60 on the south side: the opening 3.6 m deep, the concourse dim inside, a
+  deep cream canopy along the face over six granite steps with yellow nosings and three handrails, the lit teal "EW9
+  Aljunied" board under the canopy's front, the pylon light grey with its plain teal square and its name strip); the
+  platform at 7.4 m, island 10.7 m (granite, the yellow line, the half-height screen doors with their green band, the blue
+  light troughs with their strips and the station's boards hung under them, "Aljunied" over 阿裕尼 or அல்ஜூனிட்,
+  alternating); the tracks at c ±7.0, rails at 6.35; the outer walkways out to the grey-blue box (its face at c ±12.3, 6.4 to
+  7.75 m) with a steel railing (three rails, posts) between the knees; 25 cream ribs over 24 shells, each rib the thick lip
+  of a shell (its middle line a squarish arch, |cos| and |sin| to the power 0.77, from its foot 8.0 m up, 12.8 m off the
+  middle, to its crown at 16.2; 1.3 m wide narrowing to 1.0, 0.8 deep, drawn smooth along its length; bowed 2.5 m toward
+  the east end in plan), each rising from a knee hanging below the walkway (4.75 to 8.35 m, out to 13.35, its foot cut
+  back); each shell from its edge 10.9 m up over the top (weathered white metal above, cream below lit from the platform, the
+  ribs' undersides lit too), a cream tube along each edge; a plant room in the arch at each end; the bicycle park with its
+  teal roof at the Lorong 25A end (three bicycles, w4bicycle, declared); each track's single viaduct out of each end, drawing
+  apart (0.06 m a metre past the ends).
+- BEYOND THE STATION: a dark apron of ground under the far plane everywhere (below the roads' level, so it hides nothing);
+  grass on the station's north side; the school there as the map has it (Geylang Methodist School's nine blocks, two to six
+  storeys: pale walls, a corridor along each floor, a few of its lights on).
+- THE TRAINS: the timetable unchanged (a train every 150 s each way), laid in the station's frame, each car on its track at
+  its own place (trackC, trackSlope); the westbound train on the south track, the café's side. Their sounds (trainCues) from
+  where the track is in the world.
+- SIMS AVENUE (SIMS, simsG): one way, four lanes going east, its middle line through the junction (110.5, 7.9) along
+  (-0.3634, -0.9317); its lanes, the double yellow lines, the bus stop's zigzag, the stop line and the crossing, traffic
+  lights at the corners, pavements both sides, lamps both sides, angsanas along both pavements (ten: five on the south,
+  three on the north between the junction and the stop and past it, two more on the south); along its south side blocks of
+  two to six storeys; on its
+  north side the corner block's side, the back lane's mouth (gated), the row facing Lorong 27. THE BUS STOP 81011 (BUS: 51 m
+  east of the junction, 8 m off its middle line, its open front to the road): THINGS' shelter, its pole (81011, Aft Aljunied
+  Stn), bollards banded orange.
+- THE PEOPLE OUTSIDE (XWAYS, XROLES): Mr Koh from Sims Avenue past the bus stop, over Lorong 25A's mouth, up the far footpath
+  and along the station's foot; Mala the other way down the far footpath; Jun along the five-foot way past the glass to the
+  coffee shop and on to the station's footpath (his way starts 2 m further, so the opening's timing holds); Ravi at the bus
+  stop; four on the platform (the station's frame, facing the café's side); at first light (look `dawn`) two walking to the
+  first train (the station's foot; the field's worn path).
+- THE FILMS: the opening's road shot as it was (the café's new face behind Darren); ending A's window (his eyes lift from
+  the street and turn 22 degrees right to the station, where the first train slides in on the café's side); ending D's out
+  (down Lorong 25A's five-foot way toward Sims Avenue, the lens in the way's middle at z 3.85, clear of its piers from 4.56),
+  stop (on Sims Avenue's pavement past the shelter, looking back to the junction), run (up the five-foot way from x 32 to 6
+  at z 3.9, the station at the street's end). Block A's south end and block B's north end leave the five-foot way open onto
+  the driveway (their walls over it only from the soffit up).
+- THE SKY stands where the lens is (worldSkyAt), in play and in a film: left at the origin, its 150 m dome was cut by the
+  far plane once the lens was 10 m off it.
+- THE SIGN SHEET (make.py, SIGNCELL): the station's entrance board (0,0)-(1024,200), its platform boards (1024,0)-(1536,224)
+  and (1536,0)-(2048,224); boards 0..17 the row's shops, 12 the coffee shop, 18 the food court, 19 the taxi stand, 20 the
+  pylon's strip.

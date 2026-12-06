@@ -862,16 +862,17 @@
         /* kept by the till: back on its shelf */
         { t: T.hang, name: 'shelf', eye: [-1.2, 1.45, -3.5], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 36, fd: 30, cut: true },
         { t: T.leave, name: 'shelf2', eye: [-1.25, 1.46, -3.58], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 33, fd: 28 },
-        /* out of the door onto the empty street: down Lorong 25A's five-foot way toward Sims Avenue */
-        { t: T.leave, name: 'out', eye: [2.4, GY_WAY + 1.58, 4.45], at: [40.0, 1.6, 4.65], fp: 60, fd: 50, cut: true },
-        { t: T.stop, name: 'out2', eye: [4.2, GY_WAY + 1.6, 4.45], at: [42.0, 1.6, 4.65], fp: 58, fd: 48 },
+        /* out of the door onto the empty street: down Lorong 25A's five-foot way toward Sims Avenue (R52: the lens in the way's middle,
+           clear of its piers, which stand at its kerb side from z 4.56) */
+        { t: T.leave, name: 'out', eye: [2.2, GY_WAY + 1.58, 3.85], at: [40.0, 1.6, 4.1], fp: 60, fd: 50, cut: true },
+        { t: T.stop, name: 'out2', eye: [4.2, GY_WAY + 1.6, 3.85], at: [42.0, 1.6, 4.1], fp: 58, fd: 48 },
         /* the bus stop round the corner on Sims Avenue, the cold */
         { t: T.stop, name: 'stop', eye: STOP, at: [JN[0], 1.4, JN[1]], fp: 56, fd: 46, cut: true },
         { t: T.ring, name: 'stop2', eye: [STOP[0] + 0.06, STOP[1] - 0.02, STOP[2] + 0.08], at: [JN[0], 1.4, JN[1]], fp: 50, fd: 42 },
         { t: T.run, name: 'stop3', eye: [STOP[0] + 0.07, STOP[1] - 0.02, STOP[2] + 0.1], at: [JN[0], 1.4, JN[1]], fp: 49, fd: 41 },
         /* running back round the corner and up Lorong 25A's five-foot way, the station's long lit roof at the street's end */
-        { t: T.run, name: 'run', eye: [32.0, GY_WAY + 1.6, 4.3], at: [-12, 2.4, 4.3], fp: 60, fd: 50, cut: true, ease: 'lin' },
-        { t: T.glass, name: 'run2', eye: [6.0, GY_WAY + 1.6, 4.3], at: [-12, 2.4, 4.3], fp: 60, fd: 50, ease: 'lin' },
+        { t: T.run, name: 'run', eye: [32.0, GY_WAY + 1.6, 3.9], at: [-12, 2.4, 4.1], fp: 60, fd: 50, cut: true, ease: 'lin' },
+        { t: T.glass, name: 'run2', eye: [6.0, GY_WAY + 1.6, 3.9], at: [-12, 2.4, 4.1], fp: 60, fd: 50, ease: 'lin' },
         /* through the glass: Darren on the floor by the till */
         { t: T.glass, name: 'glass', eye: [-1.15, GY_WAY + 1.6, 4.3], at: [DFLOOR.x - 0.1, 0.35, DFLOOR.z], fp: 40, fd: 33, cut: true },
         { t: T.inside, name: 'glass2', eye: [-1.17, GY_WAY + 1.58, 4.0], at: [DFLOOR.x - 0.1, 0.3, DFLOOR.z], fp: 36, fd: 30 },

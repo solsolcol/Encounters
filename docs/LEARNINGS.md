@@ -9527,3 +9527,22 @@ No shadowBlur anywhere: on a phone it is the slow path.
   after a drawn frame). A debug reads the code for such things; pictures cannot show a hook that is gone until a shot needs it.
 - A library walk is walked ON THE SPOT already (its hips travel nothing over the take): its pace is read from the PLANTED
   FOOT (the lower foot's speed back under the body), never from the hips, or the feet slide.
+
+## A sky left at the origin, and an outline read from its first corner (R52, 6 Dec 2026)
+
+- THE SKY STANDS WHERE THE LENS IS once a world spreads past ten metres. The dome is a 150 m sphere and the far plane is at
+  160 m, so from a lens d metres off the dome's middle every part of it further than 160 m is cut away: past d = 10 the far
+  side's cap goes, and what shows there is the clear colour, a dark disc in the sky (round from one place, a wedge from
+  another) in every view that looks away from the origin. e5c2's street ran 100 m out for R52 and every view looking north
+  had one; the pixel picker (tools/probes/e5c2pick.mjs) found nothing of the world at those pixels, which is how it was
+  known to be the sky. The chapter's `stage.skyAt()` now answers the lens's own x and z (play and films both move the yaw
+  rig), Thailand its own middle.
+- A FLAT OUTLINE'S FACING IS READ FROM ITS WHOLE AREA, never from its first three corners, and it is cut into triangles
+  that stay inside it. groundPoly tested the turn at its first corner and fanned from it: the field's first piece of grass
+  turned in at its second corner, so the test read it the wrong way round and every triangle faced down: from above, the
+  field was never drawn, and the sky showed through the ground in every view across Lorong 25A. Now three's ear-clipping
+  (ShapeUtils.triangulateShape) cuts it and each triangle is turned up on its own. A ray cast with no culling (the picker)
+  hits a surface that faces away, so "the ray found the grass" does not mean the grass is drawn: look at the picture.
+- A five-foot way runs out at its block's end: an end wall drawn the block's full depth closed it like a corridor, and two
+  of ending D's shots stood in a pier (its lens 11 cm from the pier's face). Put a lens in the way's middle and read the
+  piers' places from the code, not from memory.

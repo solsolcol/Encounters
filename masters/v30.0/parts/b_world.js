@@ -439,6 +439,14 @@
     const mDirt = M({ map: wPic(wPaint('#6a573e', 52122, 120, 0.08), 1.6, 1.6), roughness: 1.0 });
     const mDirtEdge = M({ map: wPic(wPaint('#4e4a32', 52123, 120, 0.08), 1.6, 1.6), roughness: 1.0 });
     const mChurch = M({ map: wPic(wWeather('#e8e6e0', 52124), 3.0, 3.0), roughness: 0.9 });
+    /* (R52) the ground beyond the built street, under the far plane; the school's floors (one storey, 3.6 m, tiled along: the
+       parapet of its corridor, the dark of the corridor behind it, the slab's edge); its corridors' lights */
+    const mFarGround = M({ map: wPic(wPaint('#202a1c', 52441, 160, 0.06), 6.0, 6.0), roughness: 1.0 });
+    const mSchoolFace = M({ map: wPic((() => { const [c, x] = wCanvas(128, 128), r = rng(52442); x.fillStyle = '#d8d6cc'; x.fillRect(0, 0, 128, 128);
+      x.fillStyle = '#3a3f46'; x.fillRect(0, 10, 128, 62); for (let i = 0; i < 4; i++) { x.fillStyle = '#20252c'; x.fillRect(6 + i * 32, 20, 22, 48); }
+      x.fillStyle = '#ebe9e0'; x.fillRect(0, 72, 128, 34); x.fillStyle = '#b8b6ae'; x.fillRect(0, 104, 128, 4); x.fillRect(0, 6, 128, 4);
+      wSpots(x, 128, 128, r, 30, 0.05, 6, 20); return c; })(), 4.0, 3.6), roughness: 0.92 });
+    const mSchoolLamp = B({ color: 0xe8ecd8 });
     const mBollard = M({ map: wPic((() => { const [c, x] = wCanvas(64, 128); x.fillStyle = '#8e9294'; x.fillRect(0, 0, 64, 128);
       x.fillStyle = '#e07a1c'; x.fillRect(0, 18, 64, 34); x.fillStyle = '#8e9294'; for (let i = -2; i < 6; i++) { x.beginPath(); x.moveTo(i * 16, 52); x.lineTo(i * 16 + 8, 52); x.lineTo(i * 16 + 24, 18); x.lineTo(i * 16 + 16, 18); x.fill(); }
       return c; })(), 0.48, 0.95), roughness: 0.6 });
@@ -481,7 +489,9 @@
     const mSignRow = signMat(false, 0.5), mSignLit = signMat(true, 0.85), mSignStation = signMat(true, 0.86);
     /* the café's own board over its door: its name (a plain word, no brand) and a cup, white on black */
     const mCafeSign = (() => { const [c, x] = wCanvas(512, 96), r = rng(52056); x.fillStyle = '#141414'; x.fillRect(0, 0, 512, 96); wSpots(x, 512, 96, r, 20, 0.04);
-      x.fillStyle = '#efeae0'; x.font = '600 44px Helvetica, Arial, sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('COFFEE  &  BAKES', 150, 50);
+      /* (R52: its words fitted to the board, measured: at 44 px they ran past its edge, "BAKES" cut to "BAKI") */
+      x.fillStyle = '#efeae0'; x.font = '600 44px Helvetica, Arial, sans-serif'; const cw = x.measureText('COFFEE  &  BAKES').width;
+      x.font = `600 ${Math.min(44, Math.floor(44 * 336 / Math.max(1, cw)))}px Helvetica, Arial, sans-serif`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('COFFEE  &  BAKES', 150, 50);
       x.strokeStyle = '#efeae0'; x.lineWidth = 4; x.beginPath(); x.moveTo(70, 34); x.lineTo(74, 70); x.lineTo(108, 70); x.lineTo(112, 34); x.stroke(); x.beginPath(); x.arc(118, 48, 9, -Math.PI / 2, Math.PI / 2); x.stroke();
       x.beginPath(); x.moveTo(62, 76); x.lineTo(120, 76); x.stroke();
       return M({ map: tex(done(THREE, c, false)), roughness: 0.5, emissive: 0x101010 }); })();
@@ -521,6 +531,7 @@
                      mBollard, mBollardTop, mRoofUnder]) m.color.multiplyScalar(0.5);
     for (const m of [mDirt, mDirtEdge]) m.color.multiplyScalar(0.45);
     mChurch.color.multiplyScalar(0.4);
+    mSchoolFace.color.multiplyScalar(0.4);                  // (R52: the school's floors, as far off as the church)
     for (const m of [mTableTop, mStoolTop, mPedestal]) m.color.multiplyScalar(0.85);
 
     /* ---------------------------------------------- a wall's piece with its picture laid by the world's own metres on every
@@ -902,9 +913,16 @@
       orientQ(mat, [a[0] - nx, y, a[1] - nz], [b[0] - nx, y, b[1] - nz], [b[0] + nx, y, b[1] + nz], [a[0] + nx, y, a[1] + nz], true);
     }
     /* a flat piece of ground of any convex outline [[x, z], ...], facing up */
-    function groundPoly(mat, pts, y) { const P = pts.map(([x, z]) => [x, y, z]);
-      const ny = (P[1][2] - P[0][2]) * (P[2][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[2][2] - P[0][2]);
-      planar(mat, ny > 0 ? P : P.slice().reverse()); }
+    /* a flat piece of ground of any outline, facing up: (R52) its way round read from its whole area, never its first corner,
+       and cut into triangles that stay inside it (three's ear-clipping), so an outline with a corner turned in is drawn whole
+       (the field's first piece, turned in at its second corner, faced down and was never drawn); its picture in metres (x, -z) */
+    function groundPoly(mat, pts, y) {
+      const V = pts.map(([x, z]) => new THREE.Vector2(x, z)), tris = THREE.ShapeUtils.triangulateShape(V, []), Bt = batchOf(mat);
+      for (const [i0, i1, i2] of tris) {
+        const a = pts[i0], b = pts[i1], c = pts[i2], up = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]) > 0;
+        for (const q of up ? [a, b, c] : [a, c, b]) { Bt.p.push(q[0], y, q[1]); Bt.n.push(0, 1, 0); Bt.u.push(q[0], -q[1]); }
+      }
+    }
     /* an upright wall from (x0, z0) to (x1, z1) seen from the side its outward normal `f` points (±1 flips it) */
     function wallXZ(mat, x0, z0, x1, z1, y0, y1, f = 1) { if (f > 0) wall(mat, x0, z0, x1, z1, y0, y1); else wall(mat, x1, z1, x0, z0, y0, y1); }
 
@@ -941,7 +959,9 @@
           vquadZ(mLouvreA, F, a, b, wy1 + 0.1, wy1 + 0.62, 1);                                            // the louvred vents
           vquadZ(mCreamA, F, a, b, wy1 + 0.62, y1, 1);
           /* an air-conditioner on its bracket in front of the tiles (one a floor in most units) */
-          if (rr() < 0.8) { const ax = U.cx + (rr() - 0.5) * 3.2, ay = y0 + 0.66;
+          /* (R52: on the first floor it hangs at the windows' foot at one side of the unit, clear of the shop's board on the tiles below,
+             as the row's own do; the same draws from the stream, so nothing else on the row moves) */
+          if (rr() < 0.8) { const r1 = rr(), first = y0 === S0.soffit, ax = first ? (r1 < 0.5 ? U.x0 + 0.78 : U.x1 - 0.78) : U.cx + (r1 - 0.5) * 3.2, ay = first ? y0 + 1.42 : y0 + 0.66;
             boxW(mACside, ax, ay, F + 0.3, 0.8, 0.55, 0.28, 4 | 8 | 16 | 32); vquadZ(mAC, F + 0.442, ax - 0.4, ax + 0.4, ay - 0.275, ay + 0.275, 1, true);
             for (const s of [-1, 1]) bar(mPipeBlack, [ax + s * 0.35, ay - 0.3, F], [ax + s * 0.35, ay - 0.3, F + 0.44], 0.014, 5); }
         }
@@ -965,7 +985,10 @@
       /* the party walls' faces along the five-foot way, and the block's south end (at the driveway) */
       for (const xx of UNITS.map(U => U.x0).concat([XB])) boxW(mCreamA, xx, (GY_WAY + S0.soffit) / 2, S0.z0 + 0.05, 0.48, S0.soffit - GY_WAY, 0.1, 63 & ~32);
       boxW(mCreamA, XB, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32);
-      wallRun(mFacesA, 'z', XB + 0.1, 0.2, LANE.z1, FACE + 0.2, GY_WAY, S0.top, [{ a0: -4.2, a1: -3.0, y0: 4.6, y1: 6.0 }, { a0: -4.2, a1: -3.0, y0: 8.1, y1: 9.5 }, { a0: 0.2, a1: 1.4, y0: 4.6, y1: 6.0 }], { solid: false, sides: 1 });
+      /* (R52: back to the shops' fronts at full height; over the five-foot way only from its soffit up, so the way runs out onto
+         the driveway, as a five-foot way does) */
+      wallRun(mFacesA, 'z', XB + 0.1, 0.2, LANE.z1, S0.z0, GY_WAY, S0.top, [{ a0: -4.2, a1: -3.0, y0: 4.6, y1: 6.0 }, { a0: -4.2, a1: -3.0, y0: 8.1, y1: 9.5 }, { a0: 0.2, a1: 1.4, y0: 4.6, y1: 6.0 }], { solid: false, sides: 1 });
+      wallRun(mFacesA, 'z', XB + 0.1, 0.2, S0.z0, FACE + 0.2, S0.soffit, S0.top, [], { solid: false, sides: 1 });
       for (const [a0, y0] of [[-4.2, 4.6], [-4.2, 8.1], [0.2, 4.6]]) { vquadX(mDarkRoom, XB + 0.02, a0, a0 + 1.2, y0, y0 + 1.4, 1); vquadX(mPaneOut, XB + 0.18, a0, a0 + 1.2, y0, y0 + 1.4, 1); }
       /* the flat roof behind the parapet, back to the lane */
       floor(mRoofFlat, XA, LANE.z1, XB + 0.2, FACE, S0.top - 0.35);
@@ -1033,6 +1056,8 @@
       /* the driveway: its asphalt from the road back past the lane, its kerbs */
       floor(mAsphalt, S0.side[0], LANE.z0 - 4, S0.side[1], S0.road[0], GY_ROAD);
       for (const [xx, f] of [[S0.side[0], 1], [S0.side[1], -1]]) vquadX(mKerb, xx, LANE.z1, S0.road[0], GY_ROAD, GY_KERB, f);
+      /* (R52) the five-foot ways' raised ends where they run out onto it */
+      for (const [xx, f] of [[S0.side[0], 1], [S0.side[1], -1]]) vquadX(mKerb, xx, S0.z0, FACE, GY_KERB, GY_WAY, f);
       /* the five-foot way of block B and the corner block, its soffit, its drain and kerb */
       floor(mQuarry, B0, S0.z0 - 0.06, BE, FACE, GY_WAY);
       ceilQ(mSoffit, B0, S0.z0, BE, FACE, S0.soffit);
@@ -1065,7 +1090,8 @@
         if (board >= 0) { boxW(mMould, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); signZ(U.i === MINI ? mSignLit : mSignRow, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.68, 4.22, 1, SIGNCELL.board(board)); }
       }
       /* block B's north end at the driveway: its side wall up to its gable */
-      wallRun(mFaces[2], 'z', B0 - 0.1, 0.2, LANE.z1, FACE + 0.2, GY_WAY, TOPB, [{ a0: -3.8, a1: -2.6, y0: 4.4, y1: 5.8 }, { a0: 0.4, a1: 1.6, y0: 4.4, y1: 5.8 }], { solid: false, sides: 2 });
+      wallRun(mFaces[2], 'z', B0 - 0.1, 0.2, LANE.z1, S0.z0, GY_WAY, TOPB, [{ a0: -3.8, a1: -2.6, y0: 4.4, y1: 5.8 }, { a0: 0.4, a1: 1.6, y0: 4.4, y1: 5.8 }], { solid: false, sides: 2 });
+      wallRun(mFaces[2], 'z', B0 - 0.1, 0.2, S0.z0, FACE + 0.2, S0.soffit, TOPB, [], { solid: false, sides: 2 });
       tri(mFaces[2], [B0 - 0.2, TOPB - 0.2, LANE.z1 + 0.2], [B0 - 0.2, TOPB - 0.2, FACE - 0.2], [B0 - 0.2, RIDGE, -2.4]);
       /* the clay-tiled roofs, eaves to the ridge and down to the lane */
       quad(mRoofTile, [B0, TOPB - 0.2, FACE - 0.2], [BE, TOPB - 0.2, FACE - 0.2], [BE, RIDGE, -2.4], [B0, RIDGE, -2.4]);
@@ -1307,6 +1333,10 @@
       /* trees along its south pavement (the game's angsana) */
       many('w4angsana', [[-22, -Hh - 2.4], [8, -Hh - 2.4], [38, -Hh - 2.4], [68, -Hh - 2.4], [96, -Hh - 2.4]].map(([t, o], i) => { const [x, z] = simsAt(t, o); return { x, y: GY_KERB, z, ry: i * 1.7, s: 0.66 }; }), simsG, 0.03,
         (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) mt.color.multiplyScalar(0.42); });
+      /* (R52: its photographs, a road under big trees on both sides) more of them: on the north pavement between the junction and the
+         stop and past it, on the south one between the first; their own set, so it is drawn only where Sims Avenue is seen */
+      many('w4angsana', [[17, Hh + 1.1, 0.74], [37, Hh + 1.1, 0.8], [72, Hh + 1.1, 0.76], [23, -Hh - 2.4, 0.7], [53, -Hh - 2.4, 0.72]].map(([t, o, sc], i) => { const [x, z] = simsAt(t, o); return { x, y: GY_KERB, z, ry: 0.9 + i * 2.3, s: sc }; }), simsG, 0.03,
+        (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) mt.color.multiplyScalar(0.42); });
     }
     /* ---------------------------------------------- THE BUS STOP 81011, "After Aljunied Station" (ending D), on Sims Avenue's north
        kerb 51 m east of the junction (the map's node; the satellite pictures' shelter): THINGS' shelter (w52busstop, its route
@@ -1332,24 +1362,27 @@
        platform's middle line from behind the row on the right (its east end) to straight ahead about 120 m off (its west end),
        a group (stnG) turned onto that line, so along its length is the group's x (a, -76..76) and across it the group's z (c,
        + its north side, - the café's), its ground the field's. WHAT STANDS IN IT, each as the photographs show it:
-         THE CONCOURSE at the ground, 23 m wide: grey louvred walls between cream piers, a cream band over them; Exit A on its south
-           side near the west end (granite steps up to it, its teal board lit, the pylon with the name, the bank's machine dark);
-           its glass lit where its shops are
+         THE CONCOURSE at the ground, 23 m wide: a plain grey rendered wall, a band of grey louvres in framed panels over it, a pale
+           band over them, the platform's dark underside sloping out above; Exit A on its south side near the west end (the opening
+           under a deep cream canopy, its granite steps with yellow nosings and handrails, its teal board lit, the concourse dim
+           inside, the pylon with the name, the bank's machine dark)
          THE PLATFORM, an island 10.7 m wide at 7.4 m up: granite paving, its yellow line and studs, the half-height screen doors
            (black frames, a green band along their top) along both edges, the deep blue light troughs over them with their
            strip lights and the station's boards hung under them ("Aljunied" over its Chinese, or over its Tamil, as the real
-           ones alternate), lit for the night; its tracks either side on their beds; grey-blue panels with a rail along both
-           outer edges; a plant room in the arch at each end
-         THE ROOF: 24 bays between 25 cream ribs; each rib springs from a chunky cream knee over the concourse (5 m up, 12.4 m off
-           the middle), rises and arches over (16.2 m at its crown), bowed 2.5 m toward the east end in plan, so the roof reads
-           as overlapping segments, the "caterpillar"; the shell between the ribs white above, pale grey below, lit from the
-           platform; open at the sides between the panels and the shell's edge
+           ones alternate), lit for the night; its tracks either side on their beds; the outer walkways, each ending in a grey-blue
+           box with a steel railing (three rails) between the knees; a plant room in the arch at each end
+         THE ROOF: 24 shells between 25 cream ribs (each rib the thick lip of a shell); each rib rises from a chunky cream knee that
+           hangs below the walkway (4.75..8.35 m up, out to 13.35 m from the middle, its foot cut back), upright at first, then
+           arching over (16.2 m at its crown's middle), 1.3 m wide narrowing to 1.0, bowed 2.5 m toward the east end in plan, so
+           the roof reads as overlapping segments, the "caterpillar"; each shell from its edge 10.9 m up over the top, weathered
+           white metal above, cream below lit from the platform, a cream tube along each edge; open at the sides between the
+           railing and the shell's edge
          THE BICYCLE PARK along its south side at the Lorong 25A end (two-tier racks under a teal roof, a few bicycles: the
            game's, declared), and the racks along the footpath
          THE VIADUCTS: each track on its own single-track girder out of each end, the two drawing apart (the map's)
        The trains run on its two tracks on its own frame (trainsAt): the timetable as it was, each car laid on its track */
-    const STN = { ox: -23.8, oz: 49.7, ry: Math.atan2(-0.9354, 0.3536), end: 74.4, isl: 5.35, track: 7.0, bed: 9.0, edge: 11.7,
-                  wall: 11.5, knee: 12.4, span: 12.2, spring: 6.4, rise: 9.8, bow: 2.5, bays: 24, plat: 7.4, rail: 6.35, conc: 4.6, flare: 0.06 };
+    const STN = { ox: -23.8, oz: 49.7, ry: Math.atan2(-0.9354, 0.3536), end: 74.4, isl: 5.35, track: 7.0, bed: 9.0, edge: 11.85,
+                  wall: 11.5, bow: 2.5, bays: 24, plat: 7.4, rail: 6.35, conc: 4.6, flare: 0.06 };
     STN.cos = Math.cos(STN.ry); STN.sin = Math.sin(STN.ry);
     /* a station point (a along, c across) in the world's x, z; and a world point in the station's a, c */
     const stnW = (a, c) => [STN.ox + a * STN.cos + c * STN.sin, STN.oz - a * STN.sin + c * STN.cos];
@@ -1363,10 +1396,10 @@
     {
       const S = STN, E = S.end, rr = rng(52500);
       /* (painted for the night as the street is: its concrete and its cream at under half; its lit parts unlit pictures) */
-      const mCreamS = M({ map: wPic(wWeather('#e6dcc2', 52501), 2.4, 3.0), roughness: 0.85 });
+      const mCreamS = M({ map: wPic(wWeather('#efede6', 52501), 2.4, 3.0), roughness: 0.85 });
       const mRoofTopS = M({ map: wPic(wShutter([236, 236, 232], 52502), 0.4, 1.6), roughness: 0.5, metalness: 0.25 });
       const mRoofUnderS = B({ map: wPic(wPaint('#d8d6d0', 52503, 60, 0.03), 2.0, 2.0), color: 0x8a8c8e });
-      const mPanelS = M({ map: wPic(wPaint('#9eb2be', 52504, 70, 0.04), 1.2, 1.2), roughness: 0.6 });
+      const mPanelS = M({ map: wPic(wPaint('#a8bac4', 52504, 70, 0.04), 1.2, 1.2), roughness: 0.6 });
       const mLouvreS = M({ map: wPic(wLouvre([150, 158, 162], 52505), 0.6, 0.8), roughness: 0.7 });
       const mViaS = M({ map: wPic(wWeather('#c9c4b8', 52506), 3.0, 3.0), roughness: 0.9 });
       const mViaUnderS = M({ map: wPic(wWeather('#9a968e', 52507), 3.0, 3.0), roughness: 0.95 });
@@ -1374,7 +1407,15 @@
       const mPlantS = M({ map: wPic(wPaint('#b4c2c8', 52508, 70, 0.06), 1.2, 1.2), roughness: 0.7 });
       const mTealS = M({ map: wPic(wShutter([40, 128, 128], 52509), 0.4, 1.4), roughness: 0.5, metalness: 0.25 });
       const mGraniteS = M({ map: wPic(wTiles(256, 256, 4, 4, [176, 172, 164], '#8a8680', 52510, 0.06, 40), 1.2, 1.2), roughness: 0.6 });
-      for (const m of [mCreamS, mRoofTopS, mPanelS, mLouvreS, mViaS, mViaUnderS, mRailS, mPlantS, mTealS, mGraniteS]) m.color.multiplyScalar(0.45);
+      /* (R52, its photographs) the grey render of its walls, the platform's dark underside, the pylon's light grey */
+      const mWallS = M({ map: wPic(wWeather('#bcc1c2', 52513), 2.4, 3.0), roughness: 0.92 });
+      const mSoffitS = M({ map: wPic(wPaint('#8a9196', 52514, 70, 0.05), 2.0, 2.0), roughness: 0.9 });
+      const mPylonS = M({ map: wPic(wPaint('#cfd4d6', 52515, 40, 0.03), 1.0, 1.0), roughness: 0.5, metalness: 0.2 });
+      for (const m of [mRoofTopS, mLouvreS, mViaS, mViaUnderS, mRailS, mPlantS, mTealS, mGraniteS, mWallS, mSoffitS]) m.color.multiplyScalar(0.45);
+      /* (the walkway's grey-blue box the brightest band along its side, as in its photographs; the pylon by the lit entrance) */
+      mPanelS.color.multiplyScalar(0.65); mPylonS.color.multiplyScalar(0.75);
+      /* (its cream a little brighter for the night than the rest: pale concrete catching the street's and the platform's light) */
+      mCreamS.color.multiplyScalar(0.72);
       /* lit for the night: painted, unlit (never a light: v9.4) */
       const mPlatS = B({ map: wPic(wTiles(256, 256, 4, 4, [186, 184, 178], '#7a7872', 52511, 0.05, 30), 1.0, 1.0), color: 0x8e9092 });
       const mTactileS = B({ color: 0x9a8a34 });
@@ -1382,53 +1423,126 @@
       const mPsdTopS = B({ color: 0x1e8a4e });
       const mTroughS = B({ color: 0x173a78 });
       const mStripS = B({ color: 0xf4f8ff });
-      const mConcLitS = B({ map: wPic((() => { const [c, x] = wCanvas(128, 64), r = rng(52512); x.fillStyle = '#30343a'; x.fillRect(0, 0, 128, 64);
-        for (let i = 0; i < 4; i++) { const k = 0.7 + r() * 0.3; x.fillStyle = `rgb(${(226 * k) | 0},${(230 * k) | 0},${(232 * k) | 0})`; x.fillRect(i * 32 + 3, 5, 26, 54); }
-        return c; })(), 3.2, 3.6), color: 0x9aa0a6 });
-      const mShopLitS = B({ color: 0xd8dee6 });
+      /* (R52: the lit glass panels drawn for Exit A's opening and for shops along its sides went: the photographs show the concourse
+         dim through its opening, and no shop fronts on its sides) */
       const mDarkS = B({ color: 0x0c0e12 });
-      /* ---- THE CONCOURSE at the ground (c -11.5..11.5, a -E..E, y 0..4.6): its walls (louvres between cream piers, its band) */
+      /* (R52) the ribs' undersides and the shells' lit from the platform; the steps' yellow nosings; the pylon's teal square; the
+         concourse seen through Exit A (its ceiling's lights, the trains' board, its columns, the fare gates: a picture, laid once) */
+      const mRibInS = B({ map: wPic(wPaint('#e6e0d2', 52516, 60, 0.03), 2.0, 2.0), color: 0x8e8a80 });
+      const mNoseS = B({ color: 0x6a5a1a });
+      const mTealSqS = B({ color: 0x0c4a4c });
+      const mConcInS = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(512, 192), r = rng(52517);
+        const g = x.createLinearGradient(0, 0, 0, 192); g.addColorStop(0, '#2c3036'); g.addColorStop(0.6, '#20242a'); g.addColorStop(1, '#3a3e44'); x.fillStyle = g; x.fillRect(0, 0, 512, 192);
+        x.fillStyle = '#5a6068'; x.fillRect(0, 0, 512, 10);
+        for (let i = 0; i < 9; i++) { x.fillStyle = '#eef3f8'; x.fillRect(18 + i * 56, 16, 34, 4); }
+        x.fillStyle = '#0d3b3c'; x.fillRect(96, 44, 320, 18); for (let i = 0; i < 12; i++) { x.fillStyle = r() < 0.5 ? '#79c9b8' : '#e0b060'; x.fillRect(104 + i * 26, 50, 14, 5); }
+        for (const cx of [60, 250, 450]) { x.fillStyle = '#181b20'; x.fillRect(cx, 24, 18, 168); }
+        for (let i = 0; i < 7; i++) { const gx = 70 + i * 58; x.fillStyle = '#464c54'; x.fillRect(gx, 132, 36, 40); x.fillStyle = r() < 0.8 ? '#36e07a' : '#ff4a3a'; x.fillRect(gx + 4, 128, 8, 4); }
+        const f = x.createLinearGradient(0, 172, 0, 192); f.addColorStop(0, 'rgba(220,228,236,0)'); f.addColorStop(1, 'rgba(220,228,236,0.25)'); x.fillStyle = f; x.fillRect(0, 172, 512, 20);
+        return c; })(), false)), color: 0xb0b4b8 });
+      /* ---- THE CONCOURSE at the ground (c -11.5..11.5, a -E..E, y 0..4.75), its sides as the photographs from Lorong 25A's end
+         show them (R52): a plain grey rendered wall, a band of grey louvres over it in framed panels, a pale band over them; then
+         the platform's underside sloping out and up to the walkway's grey-blue box (y 6.4..7.75) */
       floor(mGraniteS, -E, -S.wall, E, S.wall, 0.9);
+      /* a long face along a on one side (`sd` -1 south, 1 north) from the line (c0, y0) to (c1, y1), facing out from the station
+         (and down where it slopes out, up where it runs in); a cap across a at `a` of a flat outline [c, y] facing +a (f 1) or -a */
+      const sideQ = (mat, sd, a0, a1, c0, y0, c1, y1) => { const A = sd > 0 ? a0 : a1, Bq = sd > 0 ? a1 : a0;
+        quad(mat, [A, y0, sd * c0], [Bq, y0, sd * c0], [Bq, y1, sd * c1], [A, y1, sd * c1]); };
+      const capX = (mat, a, prof, sd, f) => { const pts = prof.map(([c, y]) => [a, y, sd * c]);
+        const n = (pts[1][1] - pts[0][1]) * (pts[2][2] - pts[0][2]) - (pts[1][2] - pts[0][2]) * (pts[2][1] - pts[0][1]);
+        planar(mat, n * f > 0 ? pts : pts.slice().reverse()); };
+      const XA = { a0: -E + 20 * (2 * E / S.bays) + 0.4, a1: -E + 22 * (2 * E / S.bays) - 0.4 };      // Exit A's opening (south side)
       for (const sd of [-1, 1]) {
-        const C = sd * S.wall, f = sd;
-        for (let i = 0; i < S.bays; i++) { const a0 = -E + i * (2 * E / S.bays), a1 = a0 + 2 * E / S.bays;
-          /* Exit A's bays (south side near the west end) open and lit; the shops' bays glazed and lit; the rest louvred */
-          const exitA = sd < 0 && i >= 20 && i <= 21, shop = (sd < 0 && i >= 17 && i <= 19) || (sd > 0 && i >= 16 && i <= 20);
-          if (exitA) vquadZ(mConcLitS, C - f * 0.6, a0 + 0.4, a1 - 0.4, 0.9, 3.8, f);
-          else if (shop) vquadZ(mShopLitS, C - f * 0.05, a0 + 0.4, a1 - 0.4, 0.9, 3.2, f);
-          else vquadZ(mLouvreS, C, a0 + 0.4, a1 - 0.4, 0, 3.8, f);
-          boxW(mCreamS, a0, 1.9, C, 0.8, 3.8, 0.7, 63 & ~32); }
-        boxW(mCreamS, 0, 4.2, C, 2 * E + 0.8, 0.8, 0.9, 63);                                   // the cream band over them
+        const C = sd * S.wall;
+        for (const [a0, a1] of sd < 0 ? [[-E, XA.a0 - 1.2], [XA.a1 + 1.2, E]] : [[-E, E]]) {
+          vquadZ(mWallS, C, a0, a1, 0, 2.9, sd);
+          vquadZ(mLouvreS, C, a0, a1, 2.9, 4.25, sd);
+          for (let a = a0 + 0.04; a <= a1 - 0.04 + 1e-6; a += (a1 - a0 - 0.08) / Math.max(1, Math.round((a1 - a0) / 1.55))) boxW(mWallS, a, 3.575, C + sd * 0.03, 0.08, 1.35, 0.06, (sd > 0 ? 1 : 2) | 4 | 8);
+        }
+        boxW(mCreamS, 0, 4.5, C + sd * 0.1, 2 * E, 0.5, 0.2, 63 & ~32);                       // the pale band over them
+        sideQ(mSoffitS, sd, -E, E, 11.6, 4.75, 12.3, 6.4);                                       // the platform's underside
       }
-      for (const a of [-E, E]) vquadX(mLouvreS, a, -S.wall, S.wall, 0, 4.6, a > 0 ? 1 : -1);
+      for (const a of [-E, E]) { vquadX(mWallS, a, -S.wall, S.wall, 0, 2.9, a > 0 ? 1 : -1); vquadX(mLouvreS, a, -S.wall, S.wall, 2.9, 4.75, a > 0 ? 1 : -1); }
       /* the structure under the platform's level: the slab and its beams, from the band up to the trackbeds */
       boxW(mViaUnderS, 0, (S.conc + S.rail - 0.5) / 2, 0, 2 * E, S.rail - 0.5 - S.conc, 2 * S.wall, 1 | 2 | 4 | 8 | 32);
-      /* ---- THE KNEES AND THE RIBS: a chunky bracket at each rib's foot, both sides, and the rib swept over the roof */
+      /* ---- THE ROOF (R52, its photographs from the road's end and from above): 25 cream ribs, each the thick lip of one shell of
+         the roof, rising from a chunky knee that hangs below the walkway, upright at first and arching over (its line a squarish
+         arch: |cos| and |sin| to the power 0.77), bowed 2.5 m toward the east end at its crown, 1.3 m wide at its foot narrowing
+         to 1.0 at its crown, 0.8 deep, drawn smooth along its length; between each pair a shell from its edge 3.5 m over the
+         walkway up over the top (its top weathered white metal, its underside cream lit from the platform), a cream tube along
+         each of its edges; the walkway's grey-blue box and its steel railing between the knees */
+      const RIB = { p: 0.77, y0: 8.0, hy: 8.2, rc: 12.8, hd: 0.4 };
       const ribA = (i) => -E + i * (2 * E / S.bays);
-      const ribPt = (i, th, off = 0) => { const R = S.span + off, H = S.rise + off; return [ribA(i) - S.bow * Math.sin(th), S.spring + H * Math.sin(th), -R * Math.cos(th)]; };
-      const NTH = 18, TH0 = 0, TH1 = Math.PI;
-      for (let i = 0; i <= S.bays; i++) {
-        for (const sd of [-1, 1]) { const c0 = sd * S.wall, c1 = sd * (S.knee + 0.4);
-          /* the knee: a block over the band, its foot tapering back into the wall */
-          boxW(mCreamS, ribA(i), 5.95, (c0 + c1) / 2, 1.1, 1.3, Math.abs(c1 - c0), 63);
-          quad(mCreamS, [ribA(i) - 0.55, 5.3, c1], [ribA(i) + 0.55, 5.3, c1], [ribA(i) + 0.55, 4.6, c0 + sd * 0.3], [ribA(i) - 0.55, 4.6, c0 + sd * 0.3]);
-          quad(mCreamS, [ribA(i) + 0.55, 5.3, c1], [ribA(i) - 0.55, 5.3, c1], [ribA(i) - 0.55, 4.6, c0 + sd * 0.3], [ribA(i) + 0.55, 4.6, c0 + sd * 0.3]); }
-        /* the rib: a cream member 1.1 m wide and 0.8 deep swept along its arch from knee to knee */
-        for (let k = 0; k < NTH; k++) { const t0 = TH0 + (TH1 - TH0) * k / NTH, t1 = TH0 + (TH1 - TH0) * (k + 1) / NTH;
-          const o0 = ribPt(i, t0, 0.4), o1 = ribPt(i, t1, 0.4), n0 = ribPt(i, t0, -0.4), n1 = ribPt(i, t1, -0.4), w = 0.55;
-          quad(mCreamS, [o0[0] - w, o0[1], o0[2]], [o0[0] + w, o0[1], o0[2]], [o1[0] + w, o1[1], o1[2]], [o1[0] - w, o1[1], o1[2]]);          // its outer face
-          quad(mCreamS, [n1[0] - w, n1[1], n1[2]], [n1[0] + w, n1[1], n1[2]], [n0[0] + w, n0[1], n0[2]], [n0[0] - w, n0[1], n0[2]]);          // its inner face
-          quad(mCreamS, [n0[0] - w, n0[1], n0[2]], [o0[0] - w, o0[1], o0[2]], [o1[0] - w, o1[1], o1[2]], [n1[0] - w, n1[1], n1[2]]);          // its east side
-          quad(mCreamS, [o0[0] + w, o0[1], o0[2]], [n0[0] + w, n0[1], n0[2]], [n1[0] + w, n1[1], n1[2]], [o1[0] + w, o1[1], o1[2]]); }        // its west side
+      /* the rib's middle line at th (0 its south foot, PI its north): [its shift along a, y, c] */
+      const ribLine = (th) => { const s = Math.abs(Math.sin(th)), c = Math.cos(th), k = Math.pow(s, RIB.p);
+        return [-S.bow * k, RIB.y0 + RIB.hy * k, -RIB.rc * Math.sign(c) * Math.pow(Math.abs(c), RIB.p)]; };
+      /* that line laid out by its length: N + 1 points evenly along it from th0 to th1, each with its tangent T, its outward normal N
+         (in the arch's own plane, away from its middle) and its width's way W, and its length s from the first */
+      function ribRun(th0, th1, N) {
+        const D = 720, raw = [], len = [0];
+        for (let j = 0; j <= D; j++) raw.push(ribLine(th0 + (th1 - th0) * j / D));
+        for (let j = 1; j <= D; j++) len.push(len[j - 1] + Math.hypot(raw[j][0] - raw[j - 1][0], raw[j][1] - raw[j - 1][1], raw[j][2] - raw[j - 1][2]));
+        const L = len[D], out = []; let j = 0;
+        for (let k = 0; k <= N; k++) { const want = L * k / N; while (j < D - 1 && len[j + 1] < want) j++;
+          const f = Math.min(1, (want - len[j]) / Math.max(1e-9, len[j + 1] - len[j])); out.push({ P: [0, 1, 2].map(q => raw[j][q] + (raw[j + 1][q] - raw[j][q]) * f), s: want }); }
+        for (let k = 0; k <= N; k++) { const A = out[Math.max(0, k - 1)].P, Bq = out[Math.min(N, k + 1)].P, P = out[k].P;
+          let tx = Bq[0] - A[0], ty = Bq[1] - A[1], tz = Bq[2] - A[2]; const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+          let ny = -tz, nz = ty; if (ny * (P[1] - RIB.y0) + nz * P[2] < 0) { ny = -ny; nz = -nz; } const nl = Math.hypot(ny, nz) || 1; ny /= nl; nz /= nl;
+          out[k].T = [tx, ty, tz]; out[k].N = [0, ny, nz]; out[k].W = [ny * tz - nz * ty, nz * tx, -ny * tx]; }
+        return out;
       }
-      /* ---- THE ROOF'S SHELL between each pair of ribs: from its edge at the sides (12 m up) over the top; white metal above,
-         pale grey below (lit from the platform) */
-      const SH0 = Math.asin((12.0 - S.spring) / S.rise), SH1 = Math.PI - SH0, NS = 12;
-      for (let i = 0; i < S.bays; i++) for (let k = 0; k < NS; k++) {
-        const t0 = SH0 + (SH1 - SH0) * k / NS, t1 = SH0 + (SH1 - SH0) * (k + 1) / NS;
-        const a0 = ribPt(i, t0), a1 = ribPt(i, t1), b0 = ribPt(i + 1, t0), b1 = ribPt(i + 1, t1);
-        orientQ(mRoofTopS, [a0[0] + 0.5, a0[1] + 0.06, a0[2]], [b0[0] - 0.5, b0[1] + 0.06, b0[2]], [b1[0] - 0.5, b1[1] + 0.06, b1[2]], [a1[0] + 0.5, a1[1] + 0.06, a1[2]], true);
-        orientQ(mRoofUnderS, [a0[0] + 0.5, a0[1], a0[2]], [b0[0] - 0.5, b0[1], b0[2]], [b1[0] - 0.5, b1[1], b1[2]], [a1[0] + 0.5, a1[1], a1[2]], false); }
+      /* a strip of surface between two long edges (each a function of a laid-out point), its normals shared along it, turned to face
+         `want` (a function of the point); its UVs metres: u its width, v along it (`swap`: u along it, v across) */
+      function runStrip(pts, edgeA, edgeB, want, swap = false) {
+        const pos = [], uv = [], idx = [];
+        pts.forEach((q) => { const a = edgeA(q), b = edgeB(q); pos.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+          const wd = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (swap) uv.push(q.s, 0, q.s, wd); else uv.push(0, q.s, wd, q.s); });
+        for (let k = 0; k < pts.length - 1; k++) { const i0 = 2 * k; idx.push(i0, i0 + 1, i0 + 3, i0, i0 + 3, i0 + 2); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+        g.setIndex(idx); g.computeVertexNormals();
+        const nA = g.attributes.normal, w = want(pts[1]);
+        if (nA.getX(2) * w[0] + nA.getY(2) * w[1] + nA.getZ(2) * w[2] < 0) { for (let t = 0; t < idx.length; t += 3) { const s = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = s; } g.setIndex(idx); g.computeVertexNormals(); }
+        return g;
+      }
+      const add3 = (P, U, k, V, m) => [P[0] + U[0] * k + V[0] * m, P[1] + U[1] * k + V[1] * m, P[2] + U[2] * k + V[2] * m];
+      const neg = (V) => [-V[0], -V[1], -V[2]];
+      const RN = 44, ribPts = ribRun(0, Math.PI, RN);
+      const hwAt = (q) => 0.65 - 0.15 * Math.max(0, Math.min(1, (q.P[1] - RIB.y0) / RIB.hy));
+      const RIBG = {
+        out: runStrip(ribPts, q => add3(q.P, q.N, RIB.hd, q.W, -hwAt(q)), q => add3(q.P, q.N, RIB.hd, q.W, hwAt(q)), q => q.N),
+        inn: runStrip(ribPts, q => add3(q.P, q.N, -RIB.hd, q.W, -hwAt(q)), q => add3(q.P, q.N, -RIB.hd, q.W, hwAt(q)), q => neg(q.N)),
+        sA: runStrip(ribPts, q => add3(q.P, q.N, -RIB.hd, q.W, hwAt(q)), q => add3(q.P, q.N, RIB.hd, q.W, hwAt(q)), q => q.W),
+        sB: runStrip(ribPts, q => add3(q.P, q.N, -RIB.hd, q.W, -hwAt(q)), q => add3(q.P, q.N, RIB.hd, q.W, -hwAt(q)), q => neg(q.W)) };
+      const KNEE = [[11.5, 4.75], [12.45, 4.75], [13.35, 5.65], [13.35, 8.35], [11.5, 8.35]];
+      for (let i = 0; i <= S.bays; i++) {
+        const ax = ribA(i);
+        _rm.makeTranslation(ax, 0, 0);
+        geo(mCreamS, RIBG.out.clone(), _rm); geo(mRibInS, RIBG.inn.clone(), _rm); geo(mCreamS, RIBG.sA.clone(), _rm); geo(mCreamS, RIBG.sB.clone(), _rm);
+        /* its knees: a block hanging below the walkway on each side, its foot cut back toward the wall */
+        for (const sd of [-1, 1]) {
+          for (let e = 0; e < KNEE.length - 2; e++) sideQ(mCreamS, sd, ax - 0.8, ax + 0.8, KNEE[e][0], KNEE[e][1], KNEE[e + 1][0], KNEE[e + 1][1]);
+          sideQ(mCreamS, sd, ax - 0.8, ax + 0.8, KNEE[3][0], KNEE[3][1], KNEE[4][0], KNEE[4][1]);
+          capX(mCreamS, ax - 0.8, KNEE, sd, -1); capX(mCreamS, ax + 0.8, KNEE, sd, 1); }
+      }
+      for (const g of Object.values(RIBG)) g.dispose();
+      /* the shells: on the ribs' middle line, its top 0.12 out from it, its underside on it, from its edge on one side to the other */
+      const SY = 10.9, thS = Math.asin(Math.pow((SY - RIB.y0) / RIB.hy, 1 / RIB.p)), shPts = ribRun(thS, Math.PI - thS, 30);
+      for (let i = 0; i < S.bays; i++) {
+        const aL = ribA(i) + 0.6, aR = ribA(i + 1) - 0.6, X = [1, 0, 0];
+        geo(mRoofTopS, runStrip(shPts, q => add3(q.P, q.N, 0.12, X, aL), q => add3(q.P, q.N, 0.12, X, aR), q => q.N, true), _rm.identity());
+        geo(mRoofUnderS, runStrip(shPts, q => add3(q.P, q.N, 0.0, X, aL), q => add3(q.P, q.N, 0.0, X, aR), q => neg(q.N), true), _rm.identity());
+        /* the tube along each edge, under its lip */
+        for (const q of [shPts[0], shPts[shPts.length - 1]]) { const P = add3(q.P, q.N, 0.1, [0, -1, 0], 0.16);
+          bar(mCreamS, [aL + P[0] - 0.05, P[1], P[2]], [aR + P[0] + 0.05, P[1], P[2]], 0.19, 10); }
+        /* the walkway's box between the knees on each side: its grey-blue face, its top, its steel railing (three rails, posts) */
+        for (const sd of [-1, 1]) {
+          const bL = ribA(i) + 0.8, bR = ribA(i + 1) - 0.8;
+          sideQ(mPanelS, sd, bL, bR, 12.3, 6.4, 12.3, 7.75);
+          sideQ(mPanelS, sd, bL, bR, 12.3, 7.75, 11.85, 7.75);
+          for (const y of [8.05, 8.45, 8.85]) bar(mSteelBr, [bL, y, sd * 12.1], [bR, y, sd * 12.1], 0.022, 6);
+          const n = Math.max(2, Math.round((bR - bL) / 1.6)); for (let k = 0; k <= n; k++) { const a = bL + (bR - bL) * k / n; bar(mSteelBr, [a, 7.75, sd * 12.1], [a, 8.87, sd * 12.1], 0.026, 6); }
+        }
+      }
       /* ---- THE PLATFORM LEVEL: the island's top (lit), its edges' yellow line and studs, the screen doors, the trackbeds and their
          rails, the outer walkways with their grey-blue panels and rail, the plant rooms at each end */
       boxW(mPlatS, 0, S.plat, 0, 2 * E - 6, 0.0, 2 * S.isl, 16);
@@ -1444,8 +1558,8 @@
         boxW(mViaS, 0, S.rail - 0.45, sd * (S.isl + S.bed) / 2, 2 * E, 0.3, S.bed - S.isl, 16);
         for (const o of [-0.7175, 0.7175]) boxW(mRailS, 0, S.rail - 0.15, sd * S.track + o, 2 * E, 0.3, 0.07, 1 | 2 | 16);
         boxW(mViaS, 0, S.plat - 0.4, sd * (S.bed + S.edge) / 2, 2 * E, 0.8, S.edge - S.bed, 16 | 32);
-        vquadZ(mPanelS, sd * S.edge, -E, E, S.plat - 0.8, S.plat + 1.2, sd);
-        boxW(mSteelBr, 0, S.plat + 1.25, sd * S.edge, 2 * E, 0.06, 0.08, 63);
+        /* (R52: the walkway's box, its face and its railing, are built between the knees above; here its inner face, the walkway's side) */
+        sideQ(mPanelS, sd, -E, E, S.edge, S.plat + 0.35, S.edge, S.plat);
         /* the blue light troughs over the screen doors, their lit strips under them, and the station's boards hung below */
         boxW(mTroughS, 0, S.plat + 2.85, sd * (S.isl - 0.4), 2 * E - 10, 0.62, 0.86, 1 | 2 | 4 | 8 | 16);
         boxW(mStripS, 0, S.plat + 2.53, sd * (S.isl - 0.4), 2 * E - 12, 0.0, 0.3, 32);
@@ -1459,18 +1573,34 @@
       for (const sd of [-1, 1]) { const a = sd * (E - 1.6);
         boxW(mPlantS, a, S.plat + 2.6, 0, 3.2, 5.2, 2 * S.isl - 1.0, 63 & ~32);
         boxW(mSteelBr, a, S.plat + 5.75, 0, 3.2, 0.05, 2 * S.isl - 1.0, 1 | 2 | 16); }
-      /* ---- EXIT A on the south side near the west end: granite steps up to the concourse, the canopy over them with its lit
-         board, the pylon with the name, the bank's machine (dark: no bank's name) */
-      { const a0 = -E + 20 * (2 * E / S.bays) + 0.4, a1 = -E + 22 * (2 * E / S.bays) - 0.4, am = (a0 + a1) / 2, C = -S.wall;
-        for (let s = 0; s < 6; s++) boxW(mGraniteS, am, 0.075 + s * 0.15, C - 2.9 + s * 0.48, a1 - a0, 0.15, 0.48, 1 | 16);
-        boxW(mCreamS, am, 4.0, C - 1.4, a1 - a0 + 1.2, 0.3, 2.8, 63);
-        signZ(mSignStation, C - 2.81, am - 2.4, am + 2.4, 3.08, 3.82, -1, SIGNCELL.entrance);
-        boxW(mDarkS, am - 0.02, 3.45, C - 2.79, 4.9, 0.8, 0.02, 63);
-        /* the pylon (its square for the network's mark left plain: v9.3) and its name strip, lit */
+      /* ---- EXIT A on the south side near the west end, as its photographs show it (R52): the opening under a deep cream canopy that
+         runs along the face either side of it, its lit board hung under the canopy's front, six granite steps up to the concourse
+         with their yellow nosings and three steel handrails, the concourse dim inside (its lights, its fare gates); the pylon with
+         the name (light grey, its square for the network's mark left plain, teal: v9.3; its name on green), the bank's machine dark
+         (no bank's name) */
+      { const a0 = XA.a0, a1 = XA.a1, am = (a0 + a1) / 2, C = -S.wall, w = a1 - a0;
+        /* the opening: its reveals, its ceiling, the concourse inside (a picture of it, 3.6 m in) */
+        vquadZ(mConcInS, C + 3.6, a0 - 1.2, a1 + 1.2, 0.9, 4.25, -1, true);
+        vquadX(mWallS, a0 - 1.2, C, C + 3.6, 0, 4.25, 1); vquadX(mWallS, a1 + 1.2, C, C + 3.6, 0, 4.25, -1);
+        ceilQ(mSoffitS, a0 - 1.2, C, a1 + 1.2, C + 3.6, 4.25);
+        /* the steps, each filled to the ground (its front, its sides, its tread), its yellow nosing */
+        for (let s = 0; s < 6; s++) { const yt = (s + 1) * 0.15, cf = C - 2.88 + s * 0.48;
+          boxW(mGraniteS, am, yt / 2, (cf + C) / 2, w, yt, C - cf, 2 | 4 | 8 | 16);
+          boxW(mNoseS, am, yt + 0.003, cf + 0.035, w - 0.06, 0.006, 0.06, 16); }
+        /* its handrails: a post at each end, a rail along the steps' slope */
+        for (const ra of [a0 + 0.25, am, a1 - 0.25]) {
+          bar(mSteelBr, [ra, 0, C - 3.05], [ra, 0.95, C - 3.05], 0.03, 8); bar(mSteelBr, [ra, 0.9, C + 0.2], [ra, 1.85, C + 0.2], 0.03, 8);
+          bar(mSteelBr, [ra, 0.95, C - 3.05], [ra, 1.85, C + 0.2], 0.026, 8); }
+        /* the canopy: a deep cream band along the face either side of the opening, out over the steps; its downlights; the board */
+        boxW(mCreamS, am, 3.95, C - 1.25, w + 9.0, 1.1, 2.7, 63);
+        for (let k = 0; k < 5; k++) boxW(mStripS, a0 + 0.6 + k * (w - 1.2) / 4, 3.395, C - 1.9, 0.16, 0.0, 0.16, 32);
+        signZ(mSignStation, C - 2.62, am - 2.4, am + 2.4, 2.78, 3.38, -1, SIGNCELL.entrance);
+        boxW(mDarkS, am, 3.08, C - 2.6, 4.9, 0.66, 0.03, 63);
+        /* the pylon: its teal square near the top, its name strip lit, both faces */
         const pa = a0 - 2.2, pc = C - 3.4;
-        boxW(mPanelS, pa, 2.0, pc, 1.25, 4.0, 0.3, 63 & ~32);
-        boxW(mTroughS, pa, 3.4, pc - 0.16, 0.8, 0.8, 0.02, 63);
-        signZ(mSignStation, pc - 0.162, pa - 0.56, pa + 0.56, 2.05, 2.29, -1, SIGNCELL.board(20));
+        boxW(mPylonS, pa, 2.1, pc, 1.1, 4.2, 0.34, 63 & ~32);
+        for (const f of [-1, 1]) { vquadZ(mTealSqS, pc + f * 0.172, pa - 0.36, pa + 0.36, 3.15, 3.87, f);
+          signZ(mSignStation, pc + f * 0.172, pa - 0.5, pa + 0.5, 2.0, 2.28, f, SIGNCELL.board(20)); }
         boxW(mDarkS, a1 + 1.4, 1.0, C - 0.4, 1.1, 2.0, 0.6, 63 & ~32); }
       flush(stnG);
       /* the platform's light on its floor, and on the tracks' beds either side */
@@ -1495,14 +1625,48 @@
       }
       flush(stnG);
     }
+    /* ---------------------------------------------- (R52) BEYOND THE STATION: the ground runs on under the far plane everywhere (a
+       dark apron below the roads' own level, so nothing over it is ever hidden, and the view never looks through the world into
+       the sky's lower half); grass on the station's north side (the map's open land and the school's fields); and the SCHOOL
+       there, as the map has it (Geylang Methodist School's blocks: their outlines, their storeys), pale walls with a corridor
+       along each floor, dark for the night but for a few of the corridors' lights */
+    {
+      floor(mFarGround, -200, -230, 200, 230, GY_ROAD - 0.05);
+      groundPoly(mGrass, [stnW(-STN.end - 12, 11.0), stnW(STN.end + 12, 11.0), stnW(STN.end + 12, 125), stnW(-STN.end - 12, 125)], GY_KERB - 0.005);
+      /* each block: [its middle x, z, its length, its depth, the way its length runs (its angle), its storeys] (OSM) */
+      const SCHOOL = [[-100.5, 89.3, 76.1, 19.8, 0.242, 6], [-120.5, 18.8, 67.2, 23.3, 0.247, 4], [-103.8, 32.2, 26.8, 15.1, -2.897, 3],
+        [-135.5, 86.1, 56.0, 9.4, -1.320, 2], [-146.8, 69.9, 37.1, 25.4, -2.893, 2], [-140.9, -42.3, 58.7, 26.7, 0.238, 4],
+        [-105.2, -70.9, 37.0, 20.0, -2.926, 4], [-100.7, -33.5, 30.9, 38.2, -1.346, 4], [-82.3, -44.5, 11.0, 21.2, 1.838, 3]];
+      const rr = rng(52440);
+      for (const [cx, cz, w, d, ang, lv] of SCHOOL) {
+        const H = lv * 3.6 + 1.1, ry = ang - Math.PI / 2, c = Math.cos(ry), sn = Math.sin(ry);
+        box(mChurch, cx, GY_KERB + H / 2, cz, w, H, d, ry);
+        const P = (lx, ly, lz) => [cx + lx * c + lz * sn, GY_KERB + ly, cz - lx * sn + lz * c];
+        /* its long faces: the floors' picture laid on them (a corridor's parapet, the dark of the corridor behind it), and a few
+           of the corridors' lights */
+        for (const f of [-1, 1]) { const z0 = f * (d / 2 + 0.03), A = P(-f * w / 2, 0.4, z0), B2 = P(f * w / 2, 0.4, z0);
+          quad(mSchoolFace, A, B2, [B2[0], GY_KERB + H - 0.7, B2[2]], [A[0], GY_KERB + H - 0.7, A[2]], 0, 0.4);
+          for (let k = 1; k <= lv; k++) for (let x = -w / 2 + 2.0; x < w / 2 - 2.0; x += 6.5) if (rr() < 0.22) {
+            const L0 = P(-f * (x - 0.3), k * 3.6 - 0.75, f * (d / 2 + 0.05)), L1 = P(-f * (x + 0.3), k * 3.6 - 0.75, f * (d / 2 + 0.05));
+            quad(mSchoolLamp, L0, L1, [L1[0], L1[1] + 0.12, L1[2]], [L0[0], L0[1] + 0.12, L0[2]]); } }
+      }
+      flush(streetG);
+    }
+
     /* THE BICYCLE PARK along the station's south side at the Lorong 25A end (the photograph from the road's end: two-tier racks
        under a teal roof, bollards banded yellow), and a few bicycles in it (the game's bicycle, declared) */
     {
       const S = STN, a0 = -46, a1 = -20, c = -S.wall - 1.6;
       for (let a = a0; a <= a1; a += 3.25) bar(mPipe, [a, 0, c - 1.1], [a, 2.6, c - 1.1], 0.04, 8);
-      orientQ(M({ map: wPic(wShutter([40, 128, 128], 52520), 0.4, 1.4), roughness: 0.5, metalness: 0.25, color: 0x707070 }), [a0, 2.7, c - 1.4], [a1, 2.7, c - 1.4], [a1, 2.45, c + 1.3], [a0, 2.45, c + 1.3], true);
+      /* (R52: its roof drawn from below as the road sees it, a low ridge over the racks, its teal edge along the front) */
+      const mTealRoof = M({ map: wPic(wShutter([70, 150, 140], 52520), 0.4, 1.4), roughness: 0.5, metalness: 0.2, color: 0x8a8a8a, side: THREE.DoubleSide });
+      const RF = [[c - 1.55, 2.5], [c - 0.2, 2.82], [c + 1.35, 2.7]];
+      for (let k = 0; k < 2; k++) quad(mTealRoof, [a0, RF[k][1], RF[k][0]], [a1, RF[k][1], RF[k][0]], [a1, RF[k + 1][1], RF[k + 1][0]], [a0, RF[k + 1][1], RF[k + 1][0]]);
+      boxW(M({ color: 0x2c6e66, roughness: 0.5 }), (a0 + a1) / 2, 2.42, c - 1.57, a1 - a0, 0.2, 0.04, 2 | 16 | 32);
       for (let a = a0 + 0.6; a < a1; a += 0.62) { bar(mSteelBr, [a, 0.05, c - 0.6], [a, 0.05, c + 0.9], 0.02, 4); bar(mSteelBr, [a, 1.05, c - 0.4], [a, 1.05, c + 0.9], 0.02, 4); }
-      for (let a = a0; a <= a1; a += 2.6) { post(mBollard, a, c - 1.7, 0.07, 0, 0.9, 10); }
+      const mBollardY = M({ map: wPic((() => { const [cv, x] = wCanvas(32, 128); x.fillStyle = '#c8a020'; x.fillRect(0, 0, 32, 128); x.fillStyle = '#161616'; for (const y of [8, 44, 80]) x.fillRect(0, y, 32, 16); return cv; })(), 0.44, 0.9), roughness: 0.5 });
+      mBollardY.color.multiplyScalar(0.6);
+      for (let a = a0; a <= a1; a += 2.6) { post(mBollardY, a, c - 1.7, 0.07, 0, 0.85, 10); }
       flush(stnG);
       for (const [a, cc, ry] of [[-41.2, c + 0.2, Math.PI / 2], [-37.5, c + 0.25, Math.PI / 2], [-29.9, c + 0.2, -Math.PI / 2]]) stand('w4bicycle', a, 0, cc, ry, { parent: stnG,
         done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.5); }) });
@@ -2208,7 +2372,10 @@
       { what: 'the tap (behind the counter)', x: TAP.x, z: -5.35 }, { what: 'the window table', x: WINDOW_SEAT.x + 0.5, z: WINDOW_SEAT.z - 0.3 }];
     const KEEP = { what: 'the café (behind the counter included)', minX: CAFE_IN.x0, maxX: CAFE_IN.x1, minZ: CAFE_IN.z0, maxZ: CAFE_IN.z1 };
     const GROUNDS = [];
-    function worldSkyAt() { return yaw.position.x > 150 ? { x: HX, z: 0 } : null; }
+    /* (R52: the street now runs 100 m and more from the café, so the sky stands WHERE THE LENS IS, in play and in a film alike: a
+       dome of 150 m left at the origin was cut by the far plane at 160 m once the lens was 10 m off it, its cut part drawn as a
+       dark disc in every view looking north; Thailand keeps its own) */
+    function worldSkyAt() { return yaw.position.x > 150 ? { x: HX, z: 0 } : { x: yaw.position.x, z: yaw.position.z }; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,

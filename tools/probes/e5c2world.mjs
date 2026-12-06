@@ -66,10 +66,11 @@ const ALL = {
   field:     ['safe', 'STREET', 24, GK + 1.6, 40,    -16, 9.0, 44, 0],
   exita:     ['safe', 'STREET', 22, GK + 1.6, 88,    8, 3.5, 98.5, 0],
   stnwest:   ['safe', 'STREET', 42, GK + 1.6, 108,   4, 10.0, 121, 0],
-  platform:  ['safe', 'STREET', -14.5, GK + 7.4 + 1.6, 46.0, 4.0, GK + 8.6, 95.0, 0],
+  platform:  ['safe', 'STREET', -36.75, GK + 9.0, 22.52, -10.59, GK + 8.6, 87.47, 0],          // (on the island, 2.5 m off its middle, looking west along it)
+  stnside:   ['safe', 'STREET', 7.8, GK + 1.6, 48.4, -10.91, 7.5, 55.52, 0],                    // (R52: the station's south side from the field, 20 m off)
   lane:      ['safe', 'LANE', 2.9, GL + 1.6, -10.9, 0.4, 0.6, -8.65, 0, [0, 0, 1]],
-  out:       ['safe', 'STREET', 2.4, GW + 1.58, 4.45, 40, 1.6, 4.65, 0],
-  run:       ['safe', 'STREET', 40, GW + 1.6, 4.3,   -10, 2.0, 4.3, 0],
+  out:       ['safe', 'STREET', 2.2, GW + 1.58, 3.85, 40, 1.6, 4.1, 0],                         // (R52: ending D's 'out', in the five-foot way's middle)
+  run:       ['safe', 'STREET', 32, GW + 1.6, 3.9,   -12, 2.4, 4.1, 0],                         // (R52: ending D's 'run' as it begins)
   bus:       ['safe', 'STREET', 87.6, GK + 1.62, -35.4, 113.3, 1.2, 6.8, 0],
   busout:    ['safe', 'STREET', 96, GR + 1.6, -40.5, 84.1, 1.4, -36.8, 0],
   glass:     ['safe', 'STREET', -0.4, GW + 1.6, 4.3, -1.9, 0.35, -3.9, 0],
