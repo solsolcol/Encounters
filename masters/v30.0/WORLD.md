@@ -159,6 +159,12 @@ only from its pocket, the back lane only from the store, the lane or the side st
 
 (section 7 is written from tools/probes/e5c2world.mjs's GL counts: see below)
 
+Build 16 on a phone (390 x 844 at two pixels a point, the live snapshot; triangles and draws in the frame): through the door
+504,000 and 132; through the glass 502,000 and 118; from the window seat 555,000 (first light) and 569,000 (night), 130;
+the coffee shop's front from the road 718,000 and 142; the taxi stand 1.03 million and 258; ending D's out 962,000 and 192,
+its run 1.18 million and 295, the bus stop 1.57 million and 349 (Sims Avenue's trees and blocks; the films, not play). Each
+car 30,000 (the sedan's and the SUV's lighter files), each person 8,300 (their lighter files).
+
 ## 8 · Build 14 (R49, 6 Dec 2026): a real station, a Singapore street, people outside
 
 - THE STATION is Aljunied, EW9 on the East West Line: a real elevated station of just this kind (an island platform under a
