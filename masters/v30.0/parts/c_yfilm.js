@@ -20,9 +20,11 @@
     /* (open 24.8: Jun, coming along the five-foot way, crosses before the café's door as the opening's first picture comes up
        (in a phone's narrow frame from 4.9 to 6.5 s; at 26.5 he had passed it before the picture was up, measured) and is gone
        left of the door's frame by the door's shot (8.6 s), never through its talk; endA 1: Mr Koh walks past the
-       hawker centre across the window's shot at first light (33.5 to 45 s), Mala in her gap; endD 300: nobody near the bus
-       stop's eye but Ravi waiting behind it, Jun far down the five-foot way through the glass shot) */
-    const XFILM = { stub: 0, open: 24.8, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 300 };
+       hawker centre across the window's shot at first light (33.5 to 45 s), Mala in her gap; endD 47: Jun already 20 m down
+       the row as the door opens and he steps out (at 300 Jun was at the door the moment it swung out: worked through his
+       clock), 30 m and more off through the glass shot and gone before it; Mr Koh coming along the far pavement across the
+       road in the bus stop's look back; Ravi waiting behind its eye) */
+    const XFILM = { stub: 0, open: 24.8, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 47 };
     function xtraFilm(name, t) { if (WORLD.extrasAt) WORLD.extrasAt((XFILM[name] || 0) + t); }
     const FP = FILMPLACE;
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 60, fd: 50, cut: true }, o);
