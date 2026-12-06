@@ -9961,7 +9961,8 @@ What the baseline contains, by release:
   caught, and the build closed before it went live: the first cast was Amma, Ton, the woman at Grandmaster Pho's bench and a
   master in red (people the player knows, never passers-by: recast to the Wai Kru's crowd; nobody sits, as only those
   people were made with a seated take); Sims Avenue's cars all one way, two on the wrong side for a left-hand road; a taxi's
-  yellow-green come out olive. Learned: a body cast as a passer-by is first asked who the player knows it as.
+  yellow-green come out olive. LIVE: deploy `6b159931696b0208753c6360`. Learned: a body cast as a passer-by is first asked
+  who the player knows it as.
 
 ## The sheet, version by version
 
