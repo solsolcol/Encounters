@@ -438,12 +438,12 @@
     /* (R49: the people outside, each from its lighter body, its takes read from its near file: b_world.js THE PEOPLE OUTSIDE) */
     p5koh: "Mr Koh's body (episode 4 chapter 5, the devotee in the red polo): only its takes are read, for a man walking the far pavement and one on the station's platform (R49: people outside, no new model)",
     p5kohm: "Mr Koh's lighter body (episode 4 chapter 5), drawn for those two, far from the café and from each other",
-    p4ravi: "Ravi's body (episode 4 chapter 4, Amma's son in the navy polo): only its takes are read, for a man walking along the café's side and down the five-foot way past its glass and one on the platform (R49)",
-    p4ravim: "Ravi's lighter body (episode 4 chapter 4), drawn for those two",
+    p4ravi: "Ravi's body (episode 4 chapter 4, Amma's son in the navy polo): only its takes are read, for a man waiting at the bus stop (seen only from across the road), one on the platform and one at a stall at first light (R49)",
+    p4ravim: "Ravi's lighter body (episode 4 chapter 4), drawn for those three",
     p4mala: "Mala's body (episode 4 chapter 4, Amma's daughter in the yellow kurta): only its takes are read, for a woman walking the far pavement, one on the platform and one at a stall at first light (R49)",
     p4malam: "Mala's lighter body (episode 4 chapter 4), drawn for those three",
-    p5jun: "Jun's body (episode 4 chapter 5, the second follower in the white tee): only its takes are read, for a young man waiting at the bus stop, one on the platform and one at a stall at first light (R49)",
-    p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those three"
+    p5jun: "Jun's body (episode 4 chapter 5, the second follower in the white tee): only its takes are read, for a young man walking along the café's side and down the five-foot way past its glass, and one on the platform (R49)",
+    p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those two"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
@@ -4362,9 +4362,9 @@
        its feet on the ground under it; a stander stands in its Idle_3. Where each is, is a PURE FUNCTION OF A CLOCK
        (extrasAt): the play's own (c_play.js mrtTick: the trains' clock), or a film's, laid by the film's own frame, so a
        seek, a skip and a slow phone land on one picture (v6.4). Nobody is drawn until both of its files have landed (v21.16).
-       WHERE: two walking the far pavement under the row opposite's ledges, one each way (Mr Koh, Mala); one (Ravi) coming along the café's side
+       WHERE: two walking the far pavement under the row opposite's ledges, one each way (Mr Koh, Mala); one (Jun) coming along the café's side
        from beyond the bus stop, over the side street's mouth and down the five-foot way past the café's glass, and on past
-       the row's end; one (Jun) waiting at the bus stop; four on the station's platform behind its screen doors; and at first light
+       the row's end; one (Ravi) waiting at the bus stop; four on the station's platform behind its screen doors; and at first light
        (ending A, the hawker centre's tubes on) two at its stalls. The same body twice is never near itself: a platform's
        figure is 17 m up and 45 m off */
     const XT = { list: [], clipOf: {}, t: null };
@@ -4377,22 +4377,23 @@
       way: [[64, 1.6], [33.2, 1.6], [31.6, 4.6], [23.2, 5.3], [21.2, 4.1], [-37.8, 4.1], [-39.6, 5.3], [-66, 5.3]]
     };
     const XROLES = [
-      /* (the near roles go to Jun, the one body made in shoes (the others were made barefoot for their homes): the bus stop, which
-         ending D sees from two metres; the barefoot ones walk where no foot is read, across the road, or past the glass at night) */
+      /* (the nearest role goes to Jun, the one body made in shoes (the others were made barefoot for their homes): the five-foot
+         way, which the opening sees from a few metres and the play through the glass, photographed; the barefoot ones stand or
+         walk where no foot is read: the bus stop, seen only from across the road, and the far pavement) */
       { who: 'koh', kind: 'walk', path: [[-66, 15.25], [66, 15.25]], phase: 12, gap: 34, parent: streetG },
       { who: 'mala', kind: 'walk', path: [[66, 14.85], [-66, 14.85]], phase: 71, gap: 26, parent: streetG },
-      { who: 'ravi', kind: 'walk', path: XWAYS.way, phase: 18, gap: 38, parent: streetG },
+      { who: 'jun', kind: 'walk', path: XWAYS.way, phase: 18, gap: 38, parent: streetG },
       /* (in front of the shelter's bench under its roof, looking up the road for her bus: at z 3.7 the shelter's back panel hid all
          of her but her feet, photographed) */
-      { who: 'jun', kind: 'stand', x: 39.4, y: GY_KERB, z: 4.95, ry: -1.2, phase: 2.0, parent: streetG },
+      { who: 'ravi', kind: 'stand', x: 39.4, y: GY_KERB, z: 4.95, ry: -1.2, phase: 2.0, parent: streetG },
       { who: 'koh', kind: 'stand', x: -9.0, y: XPT, z: 42.55, ry: Math.PI, phase: 0.7, parent: mrtG },
       { who: 'jun', kind: 'stand', x: -2.4, y: XPT, z: 42.7, ry: Math.PI - 0.3, phase: 3.1, parent: mrtG },
       { who: 'ravi', kind: 'stand', x: 3.6, y: XPT, z: 42.6, ry: Math.PI + 0.2, phase: 5.3, parent: mrtG },
       { who: 'mala', kind: 'stand', x: 9.4, y: XPT, z: 42.8, ry: Math.PI, phase: 1.6, parent: mrtG },
       /* (at first light the two at the stalls are bodies not otherwise in ending A's window: Mr Koh walks past across the road there,
-         Ravi along the five-foot way under it) */
+         Jun along the five-foot way under it) */
       { who: 'mala', kind: 'stand', x: -3.4, y: HAWKER.y, z: 29.35, ry: 0, phase: 4.2, when: 'dawn', parent: hawkerG },
-      { who: 'jun', kind: 'stand', x: -18.4, y: HAWKER.y, z: 29.4, ry: 0.15, phase: 0.4, when: 'dawn', parent: hawkerG }
+      { who: 'ravi', kind: 'stand', x: -18.4, y: HAWKER.y, z: 29.4, ry: 0.15, phase: 0.4, when: 'dawn', parent: hawkerG }
     ];
     /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
     function xtraClips(who) {
@@ -8332,11 +8333,11 @@
        film's places; each now the film the plan's 5, 8 and 10 describe, directed shot by shot: build 3 on). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
     /* (R49: THE PEOPLE OUTSIDE by each film's own clock (b_world.js extrasAt): each film its own start on their clock, so a seek,
        a skip and a slow phone land on one picture, and its walkers are where its shots look) */
-    /* (open 24.8: Ravi, coming along the five-foot way, crosses before the café's door as the opening's first picture comes up
+    /* (open 24.8: Jun, coming along the five-foot way, crosses before the café's door as the opening's first picture comes up
        (in a phone's narrow frame from 4.9 to 6.5 s; at 26.5 he had passed it before the picture was up, measured) and is gone
        left of the door's frame by the door's shot (8.6 s), never through its talk; endA 1: Mr Koh walks past the
        hawker centre across the window's shot at first light (33.5 to 45 s), Mala in her gap; endD 300: nobody near the bus
-       stop's eye but Jun waiting behind it, Ravi far down the five-foot way through the glass shot) */
+       stop's eye but Ravi waiting behind it, Jun far down the five-foot way through the glass shot) */
     const XFILM = { stub: 0, open: 24.8, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 300 };
     function xtraFilm(name, t) { if (WORLD.extrasAt) WORLD.extrasAt((XFILM[name] || 0) + t); }
     const FP = FILMPLACE;

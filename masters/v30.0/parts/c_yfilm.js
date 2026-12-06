@@ -17,11 +17,11 @@
        film's places; each now the film the plan's 5, 8 and 10 describe, directed shot by shot: build 3 on). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
     /* (R49: THE PEOPLE OUTSIDE by each film's own clock (b_world.js extrasAt): each film its own start on their clock, so a seek,
        a skip and a slow phone land on one picture, and its walkers are where its shots look) */
-    /* (open 24.8: Ravi, coming along the five-foot way, crosses before the café's door as the opening's first picture comes up
+    /* (open 24.8: Jun, coming along the five-foot way, crosses before the café's door as the opening's first picture comes up
        (in a phone's narrow frame from 4.9 to 6.5 s; at 26.5 he had passed it before the picture was up, measured) and is gone
        left of the door's frame by the door's shot (8.6 s), never through its talk; endA 1: Mr Koh walks past the
        hawker centre across the window's shot at first light (33.5 to 45 s), Mala in her gap; endD 300: nobody near the bus
-       stop's eye but Jun waiting behind it, Ravi far down the five-foot way through the glass shot) */
+       stop's eye but Ravi waiting behind it, Jun far down the five-foot way through the glass shot) */
     const XFILM = { stub: 0, open: 24.8, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 300 };
     function xtraFilm(name, t) { if (WORLD.extrasAt) WORLD.extrasAt((XFILM[name] || 0) + t); }
     const FP = FILMPLACE;
