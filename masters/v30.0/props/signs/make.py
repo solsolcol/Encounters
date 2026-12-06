@@ -5,9 +5,14 @@ fonts may lack Chinese or Tamil): assets/w52signs.webp, 2048 x 1024. Run from th
 
     python3 -I masters/v30.0/props/signs/make.py
 
-THE LAYOUT (b_world.js SIGNCELL reads the same numbers): the station's board (0, 0)-(2048, 224); the hawker centre's board
-(0, 224)-(2048, 368); thirty boards of 512 x 80 from y 368, four to a row, in this order: the six over the café's row (0..5),
-the twelve of the row opposite (6..17), the twelve stalls (18..29).
+THE LAYOUT (b_world.js SIGNCELL reads the same numbers). R52 (6 Dec 2026, "Match the real aljunied, do your research , get
+photos, and do it properly and accurately"): the station's own boards as its photographs show them (docs/research/
+V30.0-ALJUNIED.md): its ENTRANCE board over Exit A (0, 0)-(1024, 200), teal, the line's green EW9 and "Aljunied" in English
+alone, as the real one; its two PLATFORM boards, teal, "Aljunied" over its Chinese (1024, 0)-(1536, 224) and over its Tamil
+(1536, 0)-(2048, 224), as the real ones alternate; thirty boards of 512 x 80 from y 368, four to a row: the shops of the row
+(0..17: Nos. 86 and 82 of the café's block, then block B's and the corner block's), the coffee shop at the station end (12,
+its own made-up name), the corner's food court (18), the taxi stand's board (19), the pylon's name strip (20); 21..29 unused,
+left blank. (The hawker centre and its stalls are gone: none stands across the road from the real station.)
 THE WORDS: the station is Aljunied, EW9 on the East West Line (an elevated station of an island platform under its segmented
 roof, half-height screen doors since 2011; its Chinese name 阿裕尼, its Tamil அல்ஜூனிட்: Wikipedia, landtransportguru,
 LTA's EW9 page, read 6 Dec 2026); no operator's or network's mark (v9.3), the line's code in the line's green as every
@@ -42,38 +47,39 @@ def grain(box, seed, k=10):
         x, y = r.randrange(x0, x1), r.randrange(y0, y1); v = r.randrange(-k, k)
         p = img.getpixel((x, y)); img.putpixel((x, y), tuple(max(0, min(255, c + v)) for c in p))
 
-# ---- the station's board: dark grey, the line's green pill with its code, the name in English, Chinese and Tamil
-x0, y0, x1, y1 = 0, 0, 2048, 224
-d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(28, 34, 42))
-d.rectangle((x0 + 6, y0 + 6, x1 - 7, y1 - 7), outline=(70, 78, 88), width=3)
-pill = (90, 52, 330, 172)
-d.rounded_rectangle(pill, radius=60, fill=(0, 149, 58))
-fp = font(SANS_B, 84); s = 'EW9'; w = text_w(s, fp)
-d.text(((pill[0] + pill[2]) / 2 - w / 2, 66), s, font=fp, fill=(255, 255, 255))
-fe = font(SANS_B, 132); d.text((390, 26), 'Aljunied', font=fe, fill=(244, 246, 248))
-fc = font(CJK, 92); d.text((1060, 52), '阿裕尼', font=fc, fill=(244, 246, 248))
-ft = font(TAMIL, 84); d.text((1440, 46), 'அல்ஜூனிட்', font=ft, fill=(244, 246, 248))
-
-# ---- the hawker centre's board: its block, its name in English and Chinese, white on deep blue
-x0, y0, x1, y1 = 0, 224, 2048, 368
-d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(30, 52, 72))
-fb = font(SANS_B, 64); d.text((60, y0 + 36), 'BLK 42', font=fb, fill=(238, 240, 240))
-fn = font(SANS_B, 66); d.text((310, y0 + 34), 'MARKET & FOOD CENTRE', font=fn, fill=(238, 240, 240))
-zx = 310 + text_w('MARKET & FOOD CENTRE', fn) + 70
-fz = fit('第42座巴刹与熟食中心', CJK, 76, W - 50 - zx); d.text((zx, y0 + 30), '第42座巴刹与熟食中心', font=fz, fill=(238, 240, 240))
-grain((x0, y0, x1, y1), 52601, 6)
+# ---- THE STATION'S BOARDS (its photographs: Land Transport Guru 2016, Commons 2020 to 2024): a deep teal ground, a thin steel
+# rim, the line's green pill with its code in white, the name in a heavy white sans; no operator's mark, no network's mark (v9.3)
+TEAL, PILL, RIM = (16, 92, 104), (0, 156, 60), (150, 160, 166)
+def pill_at(x, y, w, h, size):
+    d.rounded_rectangle((x, y, x + w, y + h), radius=h // 5, fill=PILL)
+    fp = font(SANS_B, size); s = 'EW9'; tw = text_w(s, fp); b = d.textbbox((0, 0), s, font=fp)
+    d.text((x + w / 2 - tw / 2 - b[0], y + h / 2 - (b[1] + b[3]) / 2), s, font=fp, fill=(255, 255, 255))
+# the ENTRANCE board over Exit A: the pill and "Aljunied", English alone, as the real one
+x0, y0, x1, y1 = 0, 0, 1024, 200
+d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=RIM); d.rectangle((x0 + 8, y0 + 8, x1 - 9, y1 - 9), fill=TEAL)
+pill_at(150, 52, 190, 96, 70)
+fe = font(SANS_B, 104); b = d.textbbox((0, 0), 'Aljunied', font=fe); d.text((372 - b[0], 100 - (b[1] + b[3]) / 2), 'Aljunied', font=fe, fill=(246, 246, 244))
+grain((x0, y0, x1, y1), 52600, 5)
+# the two PLATFORM boards: the pill, "Aljunied", and under it the Chinese on one and the Tamil on the other
+for (x0, name2, fpath, size2) in ((1024, '阿裕尼', CJK, 70), (1536, 'அல்ஜூனிட்', TAMIL, 58)):
+    y0, x1, y1 = 0, x0 + 512, 224
+    d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=RIM); d.rectangle((x0 + 7, y0 + 7, x1 - 8, y1 - 8), fill=TEAL)
+    pill_at(x0 + 30, 52, 118, 74, 48)
+    fe = font(SANS_B, 66); b = d.textbbox((0, 0), 'Aljunied', font=fe); d.text((x0 + 172 - b[0], 70 - (b[1] + b[3]) / 2), 'Aljunied', font=fe, fill=(246, 246, 244))
+    f2 = fit(name2, fpath, size2, 320); b = d.textbbox((0, 0), name2, font=f2); d.text((x0 + 172 - b[0], 156 - (b[1] + b[3]) / 2), name2, font=f2, fill=(246, 246, 244))
+    grain((x0, y0, x1, y1), 52601 + x0, 5)
 
 # ---- thirty boards, 512 x 80: (Chinese, English, sub, ground, ink)
 CELL_W, CELL_H, CELL_Y = 512, 80, 368
 BOARDS = [
-  # the six over the café's row (its neighbours, shut for the night)
+  # the shops of the row (R52: the café's block, Nos. 86 and 82 (0, 1); then block B, Nos. 80 to 64 (2..10); the corner block,
+  # Nos. 62 to 58 (11, 13, 14) and its minimart open all night (6); 12 the coffee shop at the station end, Nos. 88 and 90)
   ('源发五金', 'GUAN HUAT HARDWARE', 'TOOLS · PAINT · KEYS', (30, 42, 58), (240, 232, 210)),
   ('新华洗衣', 'SIN HWA LAUNDRY', 'WASH · IRON · ALTERATION', (238, 232, 218), (128, 28, 22)),
   ('联合印刷', 'LIAN HUP PRINTING', 'NAME CARDS · RUBBER STAMPS', (36, 60, 44), (238, 222, 180)),
   ('万利海味', 'BAN LEE TRADING', 'DRIED GOODS · 海味干货', (122, 36, 26), (246, 222, 160)),
   ('裕华裁缝', 'YEW HWA TAILOR', 'SUITS · UNIFORMS', (234, 226, 206), (30, 42, 58)),
   ('金城旅游', 'KIM CHENG TRAVEL', 'TICKETS · TOURS', (52, 46, 44), (232, 214, 172)),
-  # the twelve of the row opposite either side of the hawker centre
   ('二十四小时便利店', 'MINIMART', 'OPEN 24 HOURS', (24, 78, 46), (246, 242, 226)),
   ('仁爱家庭诊所', 'JIN AI FAMILY CLINIC', 'GENERAL PRACTITIONER', (242, 240, 232), (30, 60, 110)),
   ('香香面包店', 'HIONG HIONG BAKERY', 'BREAD · CAKES · BUNS', (110, 40, 28), (246, 228, 184)),
@@ -86,25 +92,28 @@ BOARDS = [
   ('联兴钱币兑换', 'LIAN HING MONEY CHANGER', 'REMITTANCE', (92, 30, 36), (242, 230, 200)),
   ('智慧补习中心', 'WISDOM TUITION CENTRE', 'PRIMARY · SECONDARY', (230, 224, 208), (36, 54, 62)),
   ('顺发五金', 'SOON HUAT HARDWARE', 'TOOLS · PAINT · KEYS', (44, 44, 48), (240, 216, 144)),
-  # the twelve stalls along the back of the hawker centre, each its dish and its unit number
-  ('鸡饭', 'CHICKEN RICE', '#01-12', (232, 226, 208), (122, 30, 24)),
-  ('鱼丸面', 'FISHBALL NOODLE', '#01-13', (242, 210, 74), (30, 42, 58)),
-  ('炒粿条', 'CHAR KWAY TEOW', '#01-14', (216, 228, 234), (20, 50, 74)),
-  ('经济饭', 'ECONOMIC RICE', '#01-15', (240, 230, 220), (58, 36, 24)),
-  ('虾面', 'PRAWN MEE', '#01-16', (232, 226, 208), (122, 30, 24)),
-  ('饮料', 'DRINKS', '#01-17', (242, 210, 74), (30, 42, 58)),
-  ('', 'NASI LEMAK', '#01-18', (216, 228, 234), (20, 50, 74)),
-  ('菜头粿', 'CARROT CAKE', '#01-19', (240, 230, 220), (58, 36, 24)),
-  ('云吞面', 'WANTON MEE', '#01-20', (232, 226, 208), (122, 30, 24)),
-  ('酿豆腐', 'YONG TAU FOO', '#01-21', (242, 210, 74), (30, 42, 58)),
-  ('肉脞面', 'BAK CHOR MEE', '#01-22', (216, 228, 234), (20, 50, 74)),
-  ('', 'ROTI PRATA', '#01-23', (240, 230, 220), (58, 36, 24)),
-]
+  # (R52) the corner's food court at Sims Avenue, the taxi stand's board, the pylon's name strip
+  ('美食阁', 'FOOD COURT', 'OPEN DAILY', (168, 30, 28), (248, 236, 200)),
+  ('德士站', 'TAXI', '', (250, 206, 40), (20, 20, 20)),
+  ('', 'Aljunied', '', (16, 92, 104), (246, 246, 244)),
+] + [None] * 9
 assert len(BOARDS) == 30
-for i, (zh, en, sub, g, ink) in enumerate(BOARDS):
+for i, bd in enumerate(BOARDS):
+    if bd is None: continue
+    zh, en, sub, g, ink = bd
     cx, cy = (i % 4) * CELL_W, CELL_Y + (i // 4) * CELL_H
     d.rectangle((cx, cy, cx + CELL_W - 1, cy + CELL_H - 1), fill=g)
     d.rectangle((cx + 3, cy + 3, cx + CELL_W - 4, cy + CELL_H - 4), outline=tuple(max(0, c - 40) for c in g), width=2)
+    if not sub:
+        # (R52: a board of one word, its English large in its middle: the pylon's strip, the taxi stand's (its Chinese beside it))
+        fen = font(SANS_B, 52); b = d.textbbox((0, 0), en, font=fen); tw = b[2] - b[0]
+        if zh:
+            fzh = font(CJK, 40); bz = d.textbbox((0, 0), zh, font=fzh); wz = bz[2] - bz[0]; x0 = cx + (CELL_W - tw - 30 - wz) / 2
+            d.text((x0 - b[0], cy + CELL_H / 2 - (b[1] + b[3]) / 2), en, font=fen, fill=ink)
+            d.text((x0 + tw + 30 - bz[0], cy + CELL_H / 2 - (bz[1] + bz[3]) / 2), zh, font=fzh, fill=ink)
+        else: d.text((cx + CELL_W / 2 - tw / 2 - b[0], cy + CELL_H / 2 - (b[1] + b[3]) / 2), en, font=fen, fill=ink)
+        grain((cx, cy, cx + CELL_W, cy + CELL_H), 52610 + i, 7)
+        continue
     if zh:
         fzh = fit(zh, CJK, 50, 210); wz = text_w(zh, fzh)
         d.text((cx + 16, cy + 12), zh, font=fzh, fill=ink)

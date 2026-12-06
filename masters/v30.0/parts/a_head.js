@@ -47,8 +47,8 @@
     hemi: [0xffe2c0, 0x4a3c30, 0.66], key: [0xffd2a0, 0.56, -1.2, 2.4, -1.6], fill: [0x8090b0, 0.22],
     stars: 0, moon: 0,
     vmHemi: [0xffe2c0, 0x4a3c30, 0.66], vmKey: [0xffd2a0, 0.48] });
-  /* THE STREET AT NIGHT (the five-foot way, the road, the bus stop: the opening's outside and ending D): sodium orange and
-     white LED, the sky the city's glow */
+  /* THE STREET AT NIGHT (the five-foot way, the road, the bus stop: the opening's outside and ending D): white LED (R52: the
+     real street's lamps), the sky the city's glow */
   const STREET = sky({
     stops: [[0.00, '#4a4660'], [0.12, '#36364e'], [0.35, '#262a40'], [0.70, '#181c30'], [1.00, '#101426']],
     bg: 0x161a2c, fog: [0x1c1e30, 0.0075],
@@ -70,7 +70,8 @@
     hemi: [0xb8c4d8, 0x24242a, 0.42], key: [0xdce6ff, 0.5, 0.2, 3.0, 0.4], fill: [0x505c88, 0.18],
     stars: 0.02, moon: 0,
     vmHemi: [0xb8c4d8, 0x24242a, 0.42], vmKey: [0xdce6ff, 0.42] });
-  /* FIRST LIGHT (ending A: the street starting to get light, the first bus, the hawker centre across the road switching on) */
+  /* FIRST LIGHT (ending A: the street starting to get light, a bus heard on Sims Avenue, the coffee shop at the row's end opening,
+     the first train sliding into Aljunied station; R52) */
   const FIRST = sky({
     stops: [[0.00, '#e8b890'], [0.10, '#c8a8a0'], [0.30, '#8c90ac'], [0.60, '#5a6890'], [1.00, '#3c4a76']],
     bg: 0x6a7090, fog: [0x7a7c94, 0.004],
@@ -156,7 +157,8 @@
 
     /* THE WORLD (masters/v30.0/parts/b_world.js; the plan's 3 and 10): units metres, y up. Two pocket worlds
        past the lens's far plane (160 m) from each other (v8.9): the café and its street at the origin (the glass front on
-       +z, the back lane behind -z, the bus stop down the road), Grandmaster Pho's room in Thailand 300 m along +x. b_world.js
+       +z, the back lane behind -z, the bus stop round the corner on Sims Avenue: R52, the real Lorong 25A by Aljunied
+       station), Grandmaster Pho's room in Thailand 300 m along +x. b_world.js
        sets the spawn, the decision's anchor and the bounds from its places. */
     spawn:     { x: 1.6, y: 1.62, z: -0.2, rot: -1.09 },
     shrine:    { x: 2.3, z: -1.0 },                // the engine's anchor (ghost: null): the one table still down, where the amulet is set

@@ -23,7 +23,7 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(T.up, T.up + 1.1, 1, 0);                                              // (black, his voice, then the picture)
     /* THE STREET AT NIGHT, then the café after closing */
-    sfx(0.2, 'u52hawker', 0.25);                                              // across the road, the last stalls closing up
+    sfx(0.2, 'u52hawker', 0.25);                                              // (R52) down the row, the coffee shop clearing its tables
     sfx(T.zv52o1, 'zv52o1', 1);                                                // "This was my third year under Grandmaster Pho."
     sfx(T.up - 0.8, 'u52m1open', 0.6);                                         // M1: an ordinary night, warm, sparse
     sfx(T.up + 0.6, 'u52bus', 0.4);                                            // a far bus along the road

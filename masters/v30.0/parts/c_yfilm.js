@@ -18,12 +18,12 @@
     /* (R49: THE PEOPLE OUTSIDE by each film's own clock (b_world.js extrasAt): each film its own start on their clock, so a seek,
        a skip and a slow phone land on one picture, and its walkers are where its shots look) */
     /* (open 24.8: Jun, coming along the five-foot way, crosses before the café's door as the opening's first picture comes up
-       (in a phone's narrow frame from 4.9 to 6.5 s; at 26.5 he had passed it before the picture was up, measured) and is gone
-       left of the door's frame by the door's shot (8.6 s), never through its talk; endA 1: Mr Koh walks past the
-       hawker centre across the window's shot at first light (33.5 to 45 s), Mala in her gap; endD 47: Jun already 20 m down
-       the row as the door opens and he steps out (at 300 Jun was at the door the moment it swung out: worked through his
-       clock), 30 m and more off through the glass shot and gone before it; Mr Koh coming along the far pavement across the
-       road in the bus stop's look back; Ravi waiting behind its eye) */
+       (in a phone's narrow frame from 4.9 to 6.5 s; at 26.5 he had passed it before the picture was up, measured; R52: his way
+       now starts 2 m further down block B, so he reaches the door at the same moment) and is gone left of the door's frame by
+       the door's shot (8.6 s), never through its talk; endA 1: at first light two walk to the station's first train (their own
+       dawn roles); endD 47: Jun already down the row at the coffee shop as the door opens and he steps out (at 300 Jun was at
+       the door the moment it swung out: worked through his clock), gone before the glass shot; R52: Mr Koh on Sims Avenue's
+       pavement ahead of the bus stop's look back toward the junction; Ravi waiting behind its eye) */
     const XFILM = { stub: 0, open: 24.8, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 47 };
     function xtraFilm(name, t) { if (WORLD.extrasAt) WORLD.extrasAt((XFILM[name] || 0) + t); }
     const FP = FILMPLACE;
@@ -699,11 +699,13 @@
         /* asleep on the bench */
         { t: T.sleep, name: 'sleep', eye: [0.45, 1.5, -0.6], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
         { t: T.window, name: 'sleep2', eye: [0.5, 1.5, -0.65], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 44, fd: 37 },
-        /* at the window until the street begins to get light */
-        { t: T.window, name: 'window', eye: [WINDOW_SEAT.x, 1.2, WINDOW_SEAT.z], at: [-0.6, 1.7, 20.0], fp: 54, fd: 44, cut: true },
-        /* (build 13, R41: his eyes lift slowly from the street to the station over the hawker centre's roof, where the morning's
-           first train slides in and stops as he sits there: 15 degrees up by the black, the street still at the frame's foot) */
-        { t: T.end, name: 'window2', eye: [WINDOW_SEAT.x + 0.04, 1.2, WINDOW_SEAT.z + 0.18], at: [-0.6, 6.1, 20.0], fp: 50, fd: 41 }
+        /* at the window until the street begins to get light: across Lorong 25A, the parked cars and the field */
+        { t: T.window, name: 'window', eye: [WINDOW_SEAT.x, 1.2, WINDOW_SEAT.z], at: [-3.0, 1.9, 20.0], fp: 54, fd: 44, cut: true },
+        /* (R52: his eyes lift slowly from the street and turn to Aljunied station on his right across the field (the real one's
+           long ribbed roof, 37 m off where he looks), where the morning's first train slides in along its platform and stops as
+           he sits there: 22 degrees right and 15 up by the black, the station's foot and the people walking to it at the frame's
+           foot) */
+        { t: T.end, name: 'window2', eye: [WINDOW_SEAT.x + 0.04, 1.2, WINDOW_SEAT.z + 0.18], at: [-9.0, 6.4, 20.0], fp: 50, fd: 41 }
       ];
       return {
         begin(api, s) { F1.s = s; F1.film = 'endA'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); },
@@ -716,8 +718,8 @@
           /* (build 13: the window table's chair, put up as the café closed, taken down again to sit by the glass at first light:
              changed on the cut to the window, never in view: v24.12) */
           if (WORLD.chairUp) WORLD.chairUp('windowChair', dawn ? 0 : 1);
-          /* (build 13, R41: the morning's trains running again: one slides into the station behind the hawker centre as he sits at
-             the window, its stop 7 s into the shot; the timetable's own train, laid by the film's clock) */
+          /* (build 13, R41; R52: the morning's trains running again: one slides into Aljunied station along its platform on the
+             café's side as he sits at the window, its stop 7 s into the shot; the timetable's own train, laid by the film's clock) */
           { const tt = dawn ? 26 + (t - T.window - 7) : null; if (WORLD.trainFilm) { WORLD.trainFilm(tt); WORLD.trainsAt(tt); } }
           /* the amulet, then the parcel on the table, then the parcel up on the top shelf */
           if (t < T.wrap + 1.3) { WORLD.parcelAt('none'); WORLD.amuletAt('table'); } else WORLD.parcelAt(t < T.shelf ? 'table' : 'top');
@@ -848,7 +850,11 @@
 
     /* D · "Keep it. It's been good for the shop." */
     function endD(T) {
-      const STOP = [BUS.x - 2.7, GY_KERB + 1.62, BUS.z + 0.05];                     // (past the shelter's end, on the pavement, clear of its posts and the kerb's)
+      /* (R52: the real stop, 81011 on Sims Avenue round the corner, 51 m east of the junction with Lorong 25A: he waits on its
+         pavement past the shelter's west end, clear of its posts, looking back along Sims Avenue to the junction, where a bus would
+         come from and where he will run back round the corner) */
+      const tB = simsAlong(BUS.x, BUS.z), STP = simsAt(tB - 3.4, SIMS.half + 1.3), JN = simsAt(-4, 1.5);
+      const STOP = [STP[0], GY_KERB + 1.62, STP[1]];
       const DFLOOR = { x: -1.35, z: -3.45 };
       const keys = [
         /* "Okay. I'll just be more careful.": at the table */
@@ -856,16 +862,16 @@
         /* kept by the till: back on its shelf */
         { t: T.hang, name: 'shelf', eye: [-1.2, 1.45, -3.5], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 36, fd: 30, cut: true },
         { t: T.leave, name: 'shelf2', eye: [-1.25, 1.46, -3.58], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 33, fd: 28 },
-        /* out of the door onto the empty street */
-        { t: T.leave, name: 'out', eye: [2.4, GY_WAY + 1.58, 4.45], at: [14.0, 1.3, 4.65], fp: 60, fd: 50, cut: true },
-        { t: T.stop, name: 'out2', eye: [4.2, GY_WAY + 1.6, 4.45], at: [16.0, 1.3, 4.65], fp: 58, fd: 48 },
-        /* the bus stop, the cold */
-        { t: T.stop, name: 'stop', eye: STOP, at: [10, 1.2, 5.3], fp: 56, fd: 46, cut: true },
-        { t: T.ring, name: 'stop2', eye: [STOP[0] - 0.1, STOP[1] - 0.02, STOP[2]], at: [10, 1.2, 5.3], fp: 50, fd: 42 },
-        { t: T.run, name: 'stop3', eye: [STOP[0] - 0.12, STOP[1] - 0.02, STOP[2]], at: [10, 1.2, 5.3], fp: 49, fd: 41 },
-        /* running back down the street */
-        { t: T.run, name: 'run', eye: [STOP[0] - 2, GY_WAY + 1.6, 4.3], at: [-10, 1.3, 4.3], fp: 60, fd: 50, cut: true, ease: 'lin' },
-        { t: T.glass, name: 'run2', eye: [6.0, GY_WAY + 1.6, 4.3], at: [-10, 1.3, 4.3], fp: 60, fd: 50, ease: 'lin' },
+        /* out of the door onto the empty street: down Lorong 25A's five-foot way toward Sims Avenue */
+        { t: T.leave, name: 'out', eye: [2.4, GY_WAY + 1.58, 4.45], at: [40.0, 1.6, 4.65], fp: 60, fd: 50, cut: true },
+        { t: T.stop, name: 'out2', eye: [4.2, GY_WAY + 1.6, 4.45], at: [42.0, 1.6, 4.65], fp: 58, fd: 48 },
+        /* the bus stop round the corner on Sims Avenue, the cold */
+        { t: T.stop, name: 'stop', eye: STOP, at: [JN[0], 1.4, JN[1]], fp: 56, fd: 46, cut: true },
+        { t: T.ring, name: 'stop2', eye: [STOP[0] + 0.06, STOP[1] - 0.02, STOP[2] + 0.08], at: [JN[0], 1.4, JN[1]], fp: 50, fd: 42 },
+        { t: T.run, name: 'stop3', eye: [STOP[0] + 0.07, STOP[1] - 0.02, STOP[2] + 0.1], at: [JN[0], 1.4, JN[1]], fp: 49, fd: 41 },
+        /* running back round the corner and up Lorong 25A's five-foot way, the station's long lit roof at the street's end */
+        { t: T.run, name: 'run', eye: [32.0, GY_WAY + 1.6, 4.3], at: [-12, 2.4, 4.3], fp: 60, fd: 50, cut: true, ease: 'lin' },
+        { t: T.glass, name: 'run2', eye: [6.0, GY_WAY + 1.6, 4.3], at: [-12, 2.4, 4.3], fp: 60, fd: 50, ease: 'lin' },
         /* through the glass: Darren on the floor by the till */
         { t: T.glass, name: 'glass', eye: [-1.15, GY_WAY + 1.6, 4.3], at: [DFLOOR.x - 0.1, 0.35, DFLOOR.z], fp: 40, fd: 33, cut: true },
         { t: T.inside, name: 'glass2', eye: [-1.17, GY_WAY + 1.58, 4.0], at: [DFLOOR.x - 0.1, 0.3, DFLOOR.z], fp: 36, fd: 30 },

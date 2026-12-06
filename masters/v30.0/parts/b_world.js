@@ -5,10 +5,11 @@
      TWO POCKET WORLDS, each past the lens's far plane (160 m) from the other (v8.9):
        THE CAFÉ at the origin: a small modern café in an old shophouse unit (inside x -2.5..2.5, z -6.5..3.0, its ceiling
                  3.6), its glass front in black steel on +z (z 3.0) onto the five-foot way (z 3.06..5.0) under the upper
-                 floors; the road beyond (z 5.6..12.4); across it a hawker centre, shut for the night, and the row opposite
-                 either side of it; the back lane behind the row (z -8.2..-12.2), reached through the café's store; a bus stop
-                 down the road past the side street (x 38). Its row is a late (Art Deco) shophouse row: flat plastered faces,
-                 ledges over the windows, its shops shut behind grilles and shutters
+                 floors; THE REAL PLACE since R52 (6 Dec 2026): No. 84 Lorong 25A Geylang, the third unit from Aljunied
+                 station's side, its block a 1970s three-storey row (red brick-tile spandrels, louvred vents, cream ledges),
+                 the coffee shop at its end; Lorong 25A beyond (z 5.6..15.2), the open field across it, the station's long
+                 ribbed roof running across the view to the right; the back lane behind the row (z -8.2..-12.2), reached
+                 through the café's store; the bus stop 81011 round the corner on Sims Avenue (docs/research/V30.0-ALJUNIED.md)
        THAILAND 300 m along +x: Grandmaster Pho's small teak room at night, one warm lamp, an altar of white and gold soft
                  behind him (no sacred figure guessed: none is drawn), the garden dark through a window (the plan's 10)
      WHAT b_world.js CHANGES IN THE SKELETON'S DATA (said in WORLD.md, because the places decide it): the spawn, the
@@ -39,7 +40,10 @@
     p4mala: "Mala's body (episode 4 chapter 4, Amma's daughter in the yellow kurta): only its takes are read, for a woman walking the far pavement, one on the platform and one at a stall at first light (R49)",
     p4malam: "Mala's lighter body (episode 4 chapter 4), drawn for those three",
     p5jun: "Jun's body (episode 4 chapter 5, the second follower in the white tee): only its takes are read, for a young man walking along the café's side and down the five-foot way past its glass, and one on the platform (R49)",
-    p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those two"
+    p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those two",
+    /* (R52: the real street's parked cars and the station's bicycle park) */
+    e4sedanfar: "the cars parked along Lorong 25A's far kerb and in the car park (the satellite pictures' cars): episode 4 chapter 1's sedan, its lighter file, each its own paint, never seen in episode 5",
+    w4bicycle: "the bicycles in the station's bicycle park at the Lorong 25A end (its photograph): episode 4 chapter 4's bicycle against a corridor wall, never seen in episode 5"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
@@ -93,13 +97,22 @@
     const TILL = { x: -1.95, y: 1.05, z: -4.6 };
     const SHELF = { x: -2.4, y: 1.22, z: -4.6 };                    // the owner's shelf on the -x wall beside the till (its brackets' foot; its back on the wall at x -2.5)
     const TAP = { x: BACKBAR.sink, y: 1.18, z: -6.33 };
-    /* THE STREET (the café's unit is x -2.6..2.6 of a row of 5.2 m units, x -39..23.4; the side street x 23.4..31) */
+    /* THE STREET (R52, 6 Dec 2026: the real one, Lorong 25A Geylang, measured: docs/research/V30.0-ALJUNIED.md, "R52"). x along
+       the row (+x south, toward Sims Avenue), z out of the café's front (+z across the road, west-north-west). The café is No. 84,
+       the unit x -2.6..2.6 of the station end's block (Nos. 90 to 82, x -18.2..7.8); the driveway to the back lane x 7.8..15.6;
+       block B (Nos. 80 to 64) and the corner block (62 to 56) on to Sims Avenue's kerb near x 101. The road: two lanes z 5.6..12.8,
+       the far side's parking bays 12.8..15.2, its kerb, its footpath to 17.0, the open field beyond */
     const GY_WAY = -0.02, GY_KERB = -0.30, GY_ROAD = -0.45, GY_LANE = -0.10;
-    const STREET = { z0: 3.06, way: 5.0, drain: 5.45, kerb: 5.6, road: [5.6, 12.4], far: 12.55, across: 15.2, x0: -39.0, x1: 23.4,
-                     side: [23.4, 31.0], soffit: 3.5, up1: 7.1, up2: 10.5, top: 11.3, unit: 5.2, y: GY_WAY };
-    const HAWKER = { x0: -21, x1: 21, z0: 16.5, z1: 33.5, y: -0.15, eave: 5.2, ridge: 8.6 };
-    const LANE = { x0: -39.0, x1: 23.4, z0: -12.2, z1: -8.2, y: GY_LANE, lamp: { x: 1.55, y: 2.55, z: -8.32 } };
-    const BUS = { x: 38.0, z: 4.55, y: GY_KERB, seat: 0.42 };
+    const STREET = { z0: 3.06, way: 5.0, drain: 5.45, kerb: 5.6, road: [5.6, 12.8], park: [12.8, 15.2], far: 15.2, path: 17.0,
+                     x0: -18.2, x1: 7.8, side: [7.8, 15.6], b0: 15.6, end: 97.0, sims: 101.3,
+                     soffit: 3.5, up1: 7.1, up2: 10.5, top: 11.3, unit: 5.2, y: GY_WAY };
+    const LANE = { x0: -18.2, x1: 15.6, z0: -12.2, z1: -8.2, y: GY_LANE, lamp: { x: 1.55, y: 2.55, z: -8.32 } };
+    /* SIMS AVENUE (ending D): one way, four lanes going east (toward -z here), its middle line through the junction with Lorong 25A
+       (traffic lights) at `o`, running along `d`, its north side (the row's) along `n`; its carriageway `half` either side of the
+       middle, its pavements `kerbW` wide. THE BUS STOP 81011, "After Aljunied Station", on its north kerb 51 m east of the junction
+       (the map's node, the satellite pictures' shelter): the shelter's middle 8 m off the middle line, its open front to the road */
+    const SIMS = { o: [110.5, 7.9], d: [-0.3634, -0.9317], n: [-0.9317, 0.3634], half: 6.6, kerbW: 3.4 };
+    const BUS = { x: SIMS.o[0] + 51 * SIMS.d[0] + 8.0 * SIMS.n[0], z: SIMS.o[1] + 51 * SIMS.d[1] + 8.0 * SIMS.n[1], y: GY_KERB, seat: 0.42, ry: Math.atan2(-SIMS.n[0], -SIMS.n[1]) };
     const THAIRM = { x0: HX - 1.8, x1: HX + 1.8, z0: -1.8, z1: 1.8, ceil: 2.6 };
     const CUSHION = { x: HX, z: -0.8, top: 0.12 };
     const EYE = 1.62;
@@ -131,19 +144,25 @@
     /* ---------------------------------------------- THE GROUND. Play stands only on the café's floor (y 0: the walk test
        floods it, stage.keepIn holds it). Outside, each surface's own height, for a film's lens and its people: the five-foot
        way a step down, the drain and the kerbs, the road, the back lane, the bus stop's pavement; Thailand's room y 0 */
+    /* (R52) a point inside an outline [[x, z], ...] */
+    function inPoly(P, x, z) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j];
+      if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; }
     function flatGround(x, z) {
       if (x > 150) return 0;
       if (x > CAFE_IN.x0 - 0.01 && x < CAFE_IN.x1 + 0.01 && z > STORE.z0 - 0.01 && z < CAFE_IN.z1 + 0.01) return 0;
-      if (z < STREET.z0 && z > LANE.z0 - 0.5 && z < LANE.z1) return GY_LANE;
-      /* (R50's code review, L8: the side street runs from the main road back past the lane (z -16 to the road's near kerb); read
-         at every z, the far pavement over its width was road, 15 cm under the pavement drawn there: the walkers across the road
-         sank into it for 7.6 m) */
-      if (x > STREET.side[0] && x < STREET.side[1] && z < STREET.road[1]) return GY_ROAD;
-      if (z >= STREET.z0 && z < STREET.way && x < STREET.x1) return GY_WAY;
-      if (z >= STREET.road[0] && z < STREET.road[1]) return GY_ROAD;
-      if (z >= STREET.road[1] && z < HAWKER.z0) return GY_KERB;
-      if (x > STREET.side[1] && z < STREET.road[0]) return GY_KERB;
-      if (z >= HAWKER.z0 && z < HAWKER.z1 && x > HAWKER.x0 && x < HAWKER.x1) return HAWKER.y;
+      /* (R52) Sims Avenue: its carriageway, then its pavements, along its stretch */
+      const so = (x - SIMS.o[0]) * SIMS.n[0] + (z - SIMS.o[1]) * SIMS.n[1], st = (x - SIMS.o[0]) * SIMS.d[0] + (z - SIMS.o[1]) * SIMS.d[1];
+      if (st > -45 && st < 115) { if (Math.abs(so) < SIMS.half) return GY_ROAD; if (Math.abs(so) < SIMS.half + SIMS.kerbW + 0.5 && (so < 0 || st > 6 || st < -6)) return GY_KERB; }
+      if (z < STREET.z0 && z > LANE.z0 - 0.5 && z < LANE.z1 && x > LANE.x0 && x < STREET.side[0]) return GY_LANE;
+      /* the driveway to the back lane, from the road back past the lane */
+      if (x > STREET.side[0] && x < STREET.side[1] && z < STREET.road[0] && z > LANE.z0 - 4) return GY_ROAD;
+      /* the five-foot way (and the coffee shop's forecourt by the row's end), then the kerb strip */
+      if (z >= STREET.z0 && z < STREET.way && x > -27 && x < STREET.end) return GY_WAY;
+      if (x > -27 && x < -18.2 && z > -6 && z < STREET.kerb) return GY_WAY;
+      if (z >= STREET.way && z < STREET.road[0] && x > -18.2 && x < STREET.end) return GY_KERB;
+      /* Lorong 25A, its parking bays, its turning area under the station's side */
+      if (inPoly(TURN, x, z)) return GY_ROAD;
+      if (z >= STREET.road[0] && z < STREET.far && x > -8 && x < 108) return GY_ROAD;
       return GY_KERB;
     }
 
@@ -384,15 +403,58 @@
       for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(i * 32 + 16, j * 32 + 16, 11, 0, Math.PI * 2); x.fill(); } return c; })(), 0.6, 0.6), roughness: 0.9 });
     const mRoofTile = M({ map: wPic((() => { const [c, x] = wCanvas(256, 256), r = rng(52049); x.fillStyle = '#4a2a20'; x.fillRect(0, 0, 256, 256);
       for (let j = 0; j < 16; j++) for (let i = -1; i < 13; i++) { const k = 0.75 + r() * 0.3, ox = (j % 2) * 10.7; x.fillStyle = `rgb(${(130 * k) | 0},${(66 * k) | 0},${(48 * k) | 0})`; x.fillRect(i * 21.3 + ox, j * 16 + 1, 19, 13); } return c; })(), 1.6, 1.2), roughness: 0.85 });
+    /* (R52) THE REAL PLACE'S SURFACES: block A's face (its red brick-tile spandrels, its louvred vents, its cream concrete, its
+       aluminium frames, its flat roof), the coffee shop's inside (white tiles, its floor, its lit ceiling), its red awnings, the
+       minimart's lit shelves, the footpaths' concrete paving, the field's worn paths, the church's white walls, the bollards */
+    function wBrickTile(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed), TW = 64, TH = 16;
+      x.fillStyle = '#b9ad9c'; x.fillRect(0, 0, 256, 256);
+      for (let j = 0; j < 16; j++) for (let i = -1; i <= 4; i++) { const ox = (j % 2) * TW / 2, k = 0.82 + r() * 0.3;
+        x.fillStyle = `rgb(${(150 * k) | 0},${(62 * k) | 0},${(48 * k) | 0})`; x.fillRect(i * TW + ox + 1.5, j * TH + 1.5, TW - 3, TH - 3); }
+      wSpots(x, 256, 256, r, 40, 0.06, 10, 40);
+      return c;
+    }
+    function wLouvre(base, seed) {
+      const [c, x] = wCanvas(64, 128), r = rng(seed), [R, G, Bl] = base;
+      for (let j = 0; j < 128; j++) { const u = (j % 16) / 16, k = u < 0.3 ? 0.35 : 0.85 + 0.15 * Math.sin(u * Math.PI);
+        x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`; x.fillRect(0, j, 64, 1); }
+      wSpots(x, 64, 128, r, 10, 0.05, 4, 16); return c;
+    }
+    const mCreamA = M({ map: wPic(wWeather('#e4d9c2', 52110), 2.4, 3.4), roughness: 0.9 });
+    const mFacesA = M({ map: wPic(wWeather('#d6cbb4', 52111), 2.4, 3.4), roughness: 0.92 });
+    const mTileA = M({ map: wPic(wBrickTile(52112), 1.0, 1.0), roughness: 0.8 });
+    const mLouvreA = M({ map: wPic(wLouvre([226, 218, 198], 52113), 0.6, 0.52), roughness: 0.85 });
+    const mAlu = M({ color: 0xb8bcc0, roughness: 0.4, metalness: 0.6 });
+    const mRoofFlat = M({ map: wPic(wConcrete(52114), 3.0, 3.0), roughness: 0.95 });
+    const mKopiFloor = M({ map: wPic(wTiles(256, 256, 4, 4, [170, 160, 146], '#6a6258', 52115, 0.06, 20), 1.2, 1.2), roughness: 0.5, emissive: 0x1a1a18 });
+    const mKopiTile = M({ map: wPic(wTiles(512, 512, 8, 8, [236, 236, 228], '#a8a49a', 52116, 0.04, 4), 1.2, 1.2), roughness: 0.25, emissive: 0x2a2a28 });
+    const mKopiWall = M({ map: wPic(wPaint('#e8e4d6', 52117, 80, 0.03), 1.4, 1.4), roughness: 0.9, emissive: 0x262420 });
+    const mKopiCeil = M({ map: wPic(wPaint('#ecebe4', 52118, 60, 0.02), 1.6, 1.6), roughness: 0.9, emissive: 0x2c2c2a });
+    const mAwning = M({ map: wPic(wPaint('#8e2a22', 52119, 60, 0.05), 1.2, 1.2), roughness: 0.8, side: THREE.DoubleSide });
+    const mMiniLit = B({ map: wPic((() => { const [c, x] = wCanvas(256, 256), r = rng(52120); x.fillStyle = '#e8eef2'; x.fillRect(0, 0, 256, 256);
+      for (let j = 0; j < 5; j++) { x.fillStyle = '#9aa2aa'; x.fillRect(0, j * 52 + 44, 256, 6);
+        for (let i = 0; i < 22; i++) { const h = 18 + r() * 22; x.fillStyle = `hsl(${(r() * 360) | 0},${(40 + r() * 40) | 0}%,${(40 + r() * 25) | 0}%)`; x.fillRect(i * 11.6 + 1, j * 52 + 44 - h, 9, h); } }
+      return c; })(), 2.4, 2.8), color: 0xc8d0d8 });
+    const mPaveC = M({ map: wPic(wTiles(256, 256, 2, 2, [150, 148, 142], '#6e6c66', 52121, 0.06, 20), 1.0, 1.0), roughness: 0.9 });
+    const mDirt = M({ map: wPic(wPaint('#6a573e', 52122, 120, 0.08), 1.6, 1.6), roughness: 1.0 });
+    const mDirtEdge = M({ map: wPic(wPaint('#4e4a32', 52123, 120, 0.08), 1.6, 1.6), roughness: 1.0 });
+    const mChurch = M({ map: wPic(wWeather('#e8e6e0', 52124), 3.0, 3.0), roughness: 0.9 });
+    const mBollard = M({ map: wPic((() => { const [c, x] = wCanvas(64, 128); x.fillStyle = '#8e9294'; x.fillRect(0, 0, 64, 128);
+      x.fillStyle = '#e07a1c'; x.fillRect(0, 18, 64, 34); x.fillStyle = '#8e9294'; for (let i = -2; i < 6; i++) { x.beginPath(); x.moveTo(i * 16, 52); x.lineTo(i * 16 + 8, 52); x.lineTo(i * 16 + 24, 18); x.lineTo(i * 16 + 16, 18); x.fill(); }
+      return c; })(), 0.48, 0.95), roughness: 0.6 });
+    const mBollardTop = M({ color: 0x8a8e90, roughness: 0.5 });
     /* THE STREET'S SIGNS AS ONE PICTURE (R49, 5 Dec 2026: "What the hell is even kemuning? Use a real station name, make it look
        more singapore. And the street outside dont even look like singapore"): every board that carries Chinese or Tamil, the
-       station's (Aljunied, EW9), the hawker centre's and thirty shops' and stalls', each in English and Chinese as Singapore's
+       station's (Aljunied, EW9: R52, its entrance board and its platform boards as its photographs show them), and the shops',
+       the coffee shop's, the food court's and the taxi stand's, each in English and Chinese as Singapore's
        are, drawn once by masters/v30.0/props/signs/make.py with the fonts of the machine that drew it (a phone's canvas may have
        no Chinese or Tamil font, and would draw boxes): assets/w52signs.webp, 2048 x 1024. SIGNCELL is its layout, make.py's
        numbers; each board a rectangle of it laid on its quad (signQ), turned the right way up (the picture is an image bitmap,
        never flipped: v 0 its top row). Each material stays unseen until the picture has landed (no blank board is drawn) */
     const SIGNTEX = { W: 2048, H: 1024, tx: null, mats: [] };
-    const SIGNCELL = { station: [0, 0, 2048, 224], hawker: [0, 224, 2048, 368],
+    /* (R52: the station's own boards as its photographs show them: its entrance board over Exit A, its two platform boards; the
+       boards 0..17 the row's shops, 12 the coffee shop, 18 the corner's food court, 19 the taxi stand's, 20 the pylon's strip) */
+    const SIGNCELL = { entrance: [0, 0, 1024, 200], platZh: [1024, 0, 1536, 224], platTa: [1536, 0, 2048, 224],
                        board: (i) => [(i % 4) * 512, 368 + ((i / 4) | 0) * 80, (i % 4) * 512 + 512, 368 + ((i / 4) | 0) * 80 + 80] };
     function signMat(lit, k, emissive = 0x080604) {
       const m = lit ? B({ color: 0xffffff }) : M({ color: 0xffffff, roughness: 0.72, emissive });
@@ -414,29 +476,21 @@
     function signZ(mat, Z, x0, x1, y0, y1, f, cell) {
       signQ(mat, f > 0 ? [x0, y0, Z] : [x1, y0, Z], f > 0 ? [x1, y0, Z] : [x0, y0, Z], f > 0 ? [x1, y1, Z] : [x0, y1, Z], f > 0 ? [x0, y1, Z] : [x1, y1, Z], cell);
     }
-    /* (the boards' looks: the shops' at night as the street's paint is painted, half; a lit box left on; the stalls under the
-       hawker centre's dark roof at a third; the station's own board lit) */
-    const mSignRow = signMat(false, 0.5), mSignLit = signMat(true, 0.85), mSignStall = signMat(false, 0.32, 0x000000), mSignHawker = signMat(false, 0.5, 0x06080a), mSignStation = signMat(true, 0.86);
+    /* (the boards' looks: the shops' at night as the street's paint is painted, half; a lit box left on; the station's own boards
+       lit) */
+    const mSignRow = signMat(false, 0.5), mSignLit = signMat(true, 0.85), mSignStation = signMat(true, 0.86);
     /* the café's own board over its door: its name (a plain word, no brand) and a cup, white on black */
     const mCafeSign = (() => { const [c, x] = wCanvas(512, 96), r = rng(52056); x.fillStyle = '#141414'; x.fillRect(0, 0, 512, 96); wSpots(x, 512, 96, r, 20, 0.04);
       x.fillStyle = '#efeae0'; x.font = '600 44px Helvetica, Arial, sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('COFFEE  &  BAKES', 150, 50);
       x.strokeStyle = '#efeae0'; x.lineWidth = 4; x.beginPath(); x.moveTo(70, 34); x.lineTo(74, 70); x.lineTo(108, 70); x.lineTo(112, 34); x.stroke(); x.beginPath(); x.arc(118, 48, 9, -Math.PI / 2, Math.PI / 2); x.stroke();
       x.beginPath(); x.moveTo(62, 76); x.lineTo(120, 76); x.stroke();
       return M({ map: tex(done(THREE, c, false)), roughness: 0.5, emissive: 0x101010 }); })();
-    /* the hawker centre's (a big open-sided shed: its columns, its roof's underside, its stalls shut behind their shutters,
-       its fixed tables and stools; its fluorescent tubes off at night) */
-    const mColumn = M({ map: wPic(wPaint('#d6d0c0', 52060, 80, 0.04), 1.2, 1.2), roughness: 0.9 });
+    /* (R52) the coffee shop's tables and stools, its tubes; the taxi stand's shelter roof (profiled sheet) */
     const mRoofUnder = M({ map: wPic(wShutter([190, 192, 190], 52061), 0.4, 1.6), roughness: 0.7, metalness: 0.2 });
-    const mRoofTop = M({ map: wPic(wShutter([86, 96, 104], 52062), 0.4, 1.6), roughness: 0.6, metalness: 0.3 });
-    const mHawkerFloor = M({ map: wPic(wTiles(256, 256, 4, 4, [128, 120, 110], '#4a4640', 52063, 0.08, 20), 1.2, 1.2), roughness: 0.6 });
-    const mStallWall = M({ map: wPic(wTiles(256, 256, 8, 8, [214, 216, 210], '#9a9c96', 52064, 0.04, 4), 0.8, 0.8), roughness: 0.4 });
     const mTableTop = M({ map: wPic(wPaint('#e8e6de', 52065, 50, 0.04), 0.8, 0.8), roughness: 0.3 });
     const mStoolTop = M({ color: 0xe4e2d8, roughness: 0.35 });
     const mPedestal = M({ color: 0x4a4c4e, roughness: 0.5, metalness: 0.4 });
     const mTubeOn = B({ color: 0xf2f8ff }), mTubeOff = M({ color: 0xbcc0c4, roughness: 0.3, emissive: 0x060606 });
-    /* the far blocks (housing board slabs behind the hawker centre and past the bus stop) */
-    const mHdb = M({ map: wPic(wWeather('#d8d4cc', 52070), 3.0, 3.0), roughness: 0.92 });
-    const mHdbBand = M({ map: wPic(wWeather('#b8846a', 52071), 3.0, 3.0), roughness: 0.92 });
     /* the back lane's */
     const mLaneFloor = M({ map: wPic((() => { const [c, x] = wCanvas(256, 256), r = rng(52080); x.fillStyle = '#6e6c66'; x.fillRect(0, 0, 256, 256); wSpots(x, 256, 256, r, 70, 0.08, 10, 60);
       for (let i = 0; i < 2600; i++) { const v = 70 + r() * 60; x.fillStyle = `rgba(${v},${v},${v - 4},0.3)`; x.fillRect(r() * 256, r() * 256, 1, 1); } return c; })(), 1.8, 1.8), roughness: 0.9 });
@@ -460,12 +514,14 @@
 
     /* AT NIGHT THE OUTSIDE IS PAINTED DARKER than the café (the scene's light is one for the whole chapter, and the café's
        look is the one it is set for: CLAUDE.md, a film set painted at half the brightness wanted): the street and the lane
-       at 0.5, the hawker centre under its unlit roof at 0.32, the far blocks at 0.4 */
+       at 0.5 (R52: the row's real face, the footpaths, the bollards with it), the field and its worn paths at 0.45, the church
+       far off at 0.4; the coffee shop's tables under its own tubes a little under its light */
     for (const m of [mQuarry, ...mFaces, mMould, mSoffit, mAsphalt, mKerb, mPave, mGrass, ...mShutters, mBreeze, mRoofTile, mPipe, mPipeBlack,
-                     mLaneFloor, mRearWall, mAC, mACside, mMeter, mDoorSteel]) m.color.multiplyScalar(0.5);
-    for (const m of [mColumn, mRoofUnder, mRoofTop, mStallWall, mTableTop, mStoolTop, mPedestal]) m.color.multiplyScalar(0.32);
-    mHawkerFloor.color.multiplyScalar(0.2);
-    for (const m of [mHdb, mHdbBand]) m.color.multiplyScalar(0.4);
+                     mLaneFloor, mRearWall, mAC, mACside, mMeter, mDoorSteel, mCreamA, mFacesA, mTileA, mLouvreA, mAlu, mRoofFlat, mAwning, mPaveC,
+                     mBollard, mBollardTop, mRoofUnder]) m.color.multiplyScalar(0.5);
+    for (const m of [mDirt, mDirtEdge]) m.color.multiplyScalar(0.45);
+    mChurch.color.multiplyScalar(0.4);
+    for (const m of [mTableTop, mStoolTop, mPedestal]) m.color.multiplyScalar(0.85);
 
     /* ---------------------------------------------- a wall's piece with its picture laid by the world's own metres on every
        face: `faces` 1 +z, 2 -z, 4 +x, 8 -x, 16 top, 32 bottom */
@@ -568,7 +624,6 @@
        lens can see it: Thailand only from inside its pocket; the back lane only from behind the row) */
     const cafeG = new THREE.Group(); cafeG.name = 'the café'; world.add(cafeG);
     const streetG = new THREE.Group(); streetG.name = 'the street'; world.add(streetG);
-    const hawkerG = new THREE.Group(); hawkerG.name = 'the hawker centre'; world.add(hawkerG);
     const laneG = new THREE.Group(); laneG.name = 'the back lane'; world.add(laneG);
     const thaiG = new THREE.Group(); thaiG.name = 'Thailand'; world.add(thaiG);
     const sideOf = (x) => (x > 150 ? thaiG : cafeG);
@@ -815,164 +870,147 @@
       pb.add(doorLeaf(mDoorSteel, wb, DOOR_BACK.h - 0.01, false));
     }
 
-    /* ================================================================ THE STREET AT NIGHT (the plan's 3 A, 10, 11): the row's
-       front, its five-foot way of red quarry tiles under the upper floors, its piers, the shops either side shut for the
-       night behind roller shutters and folding grilles, their boards; the café's own board; the drain, the kerbs, the two
-       lanes of the road; the far pavement and its lamps; the hawker centre across the road; the row opposite either side
-       of it; the housing blocks behind; the side street at x 23.4..31; the bus stop past it. Generic words only (v9.3) */
-    const UNITS = []; for (let k = -7; k <= 4; k++) UNITS.push({ cx: k * STREET.unit, x0: k * STREET.unit - 2.6, x1: k * STREET.unit + 2.6, cafe: k === 0, k });
+    /* ================================================================ THE STREET AND ALL ROUND IT AT NIGHT (R52, 6 Dec 2026: "Match
+       the real aljunied, do your research , get photos, and do it properly and accurately"). The real place, measured from the
+       map (OpenStreetMap), two satellite pictures, the 2021 street map and forty photographs (docs/research/V30.0-ALJUNIED.md,
+       "R52"; the photographs kept on the working machine only): Lorong 25A Geylang, the café its row's No. 84, the third unit
+       from Aljunied station's side. Its frame: x along the row (+x south, toward Sims Avenue), z out of the café's front.
+         THE ROW (Lorong 25A's east side): the station end's block, Nos. 90 to 82 (x -18.2..7.8), a 1970s row of three storeys
+           under a flat roof (red brick-tile spandrels under bands of windows, louvred vents over them, cream ledges, the
+           air-conditioners, a cream parapet), its end cut on the station's line, Nos. 88 and 90 the coffee shop; the driveway to
+           the back lane (x 7.8..15.6); block B, two-storey shophouses under red clay tiles (Nos. 80 to 64) and the corner block
+           (62 to 56, its corner a food court) down to Sims Avenue
+         LORONG 25A: two lanes and the far side's parking bays (z 5.6..15.2), double yellow lines at its kerbs, the far footpath
+           (z 15.2..17.0); at its north end the turning area under the station's side, hatched in white; the taxi stand
+         ACROSS IT: the open field (grass, its worn dirt paths, its clump of trees), the path along the station's foot, Lorong 25
+           and the car park toward Sims Avenue, the church far off
+         ALJUNIED STATION on its own line (STN, below): from behind the row on the right to straight ahead out of the door
+         SIMS AVENUE (ending D): its stretch past the junction, the bus stop 81011 round the corner
+       Generic words only on every sign (v9.3); the place's real names kept (R49) */
+    const UNITS = [];                        // block A (Nos. 90 to 82): its units' fronts and their backs on the lane
+    for (let k = -3; k <= 1; k++) UNITS.push({ cx: k * STREET.unit, x0: k * STREET.unit - 2.6, x1: k * STREET.unit + 2.6, cafe: k === 0, k, no: 84 - 2 * k });
+    const ROWB = [];                         // block B (Nos. 80 to 64) and the corner block's units on Lorong 25A (62 to 58)
+    for (let i = 0; i < 12; i++) ROWB.push({ x0: STREET.b0 + i * STREET.unit, x1: STREET.b0 + (i + 1) * STREET.unit, cx: STREET.b0 + (i + 0.5) * STREET.unit, i, no: 80 - 2 * i });
+    /* where a point is off Sims Avenue's middle line (+ toward its north side, the row's), and how far along it from the junction */
+    const simsOff = (x, z) => (x - SIMS.o[0]) * SIMS.n[0] + (z - SIMS.o[1]) * SIMS.n[1];
+    const simsAlong = (x, z) => (x - SIMS.o[0]) * SIMS.d[0] + (z - SIMS.o[1]) * SIMS.d[1];
+    const simsAt = (t, off) => [SIMS.o[0] + t * SIMS.d[0] + off * SIMS.n[0], SIMS.o[1] + t * SIMS.d[1] + off * SIMS.n[1]];
+    /* a strip laid on the ground between two points (a painted line, a path), `w` wide, at height y */
+    function strip(mat, a, b, w, y) {
+      const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); if (L < 1e-3) return;
+      const nx = -dz / L * w / 2, nz = dx / L * w / 2;
+      orientQ(mat, [a[0] - nx, y, a[1] - nz], [b[0] - nx, y, b[1] - nz], [b[0] + nx, y, b[1] + nz], [a[0] + nx, y, a[1] + nz], true);
+    }
+    /* a flat piece of ground of any convex outline [[x, z], ...], facing up */
+    function groundPoly(mat, pts, y) { const P = pts.map(([x, z]) => [x, y, z]);
+      const ny = (P[1][2] - P[0][2]) * (P[2][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[2][2] - P[0][2]);
+      planar(mat, ny > 0 ? P : P.slice().reverse()); }
+    /* an upright wall from (x0, z0) to (x1, z1) seen from the side its outward normal `f` points (±1 flips it) */
+    function wallXZ(mat, x0, z0, x1, z1, y0, y1, f = 1) { if (f > 0) wall(mat, x0, z0, x1, z1, y0, y1); else wall(mat, x1, z1, x0, z0, y0, y1); }
+
+    /* ---------------------------------------------- BLOCK A, the station end's row (Nos. 90 to 82), as its photographs show it:
+       the five-foot way under the upper floors on its piers; above, two storeys (3.5..7.1, 7.1..10.5) each a cream ledge at its
+       floor, a band of red brick tiles, a band of aluminium windows (curtains lit or dark behind them), a hood over them and the
+       louvred vents above; cream pilasters at the party walls; the parapet; air-conditioners on brackets; the shops' shutters and
+       boards below; the café's own glass and board (built with the café) */
     {
       const rr = rng(52100), S0 = STREET, FACE = S0.way, XA = S0.x0, XB = S0.x1;
-      /* the five-foot way, its soffit (the upper floor's slab), the step down to the drain, the drain's grating, the kerb */
       floor(mQuarry, XA, CAFE_IN.z1, XB, FACE, GY_WAY);
       ceilQ(mSoffit, XA, S0.z0, XB, FACE, S0.soffit);
       vquadZ(mKerb, FACE, XA, XB, GY_KERB, GY_WAY, 1);
       floor(mGrate, XA, FACE, XB, S0.drain, GY_KERB);
       floor(mKerb, XA, S0.drain, XB, S0.kerb, GY_KERB);
-      vquadZ(mKerb, S0.kerb, XA - 30, XB, GY_ROAD, GY_KERB, 1); vquadZ(mKerb, S0.kerb, S0.side[1], XB + 60, GY_ROAD, GY_KERB, 1);
-      floor(mPave, XA - 30, FACE, XA, S0.kerb, GY_KERB);
-      /* THE ROAD (two lanes; a broken centre line; the double yellow lines along both kerbs: no stopping), across the side
-         street too, and its far kerb */
-      floor(mAsphalt, XA - 30, S0.road[0], XB + 60, S0.road[1], GY_ROAD);
-      for (let x = XA - 30; x < XB + 60; x += 6) boxW(mLineW, x + 1.5, GY_ROAD + 0.002, (S0.road[0] + S0.road[1]) / 2, 3.0, 0.004, 0.12, 16);
-      /* (build 13, R41: along the bus stop's kerb, x 31.6..44.4, the double yellow lines give way to the yellow zigzag a Singapore
-         bus stop has (no stopping but buses), laid as stripes of the same paint) */
-      const ZZ0 = 31.6, ZZ1 = 44.4, LX0 = XA - 30, LX1 = XB + 60;
-      for (const zo of [0.25, 0.4]) { for (const [a, b] of [[LX0, ZZ0], [ZZ1, LX1]]) boxW(mLineY, (a + b) / 2, GY_ROAD + 0.002, S0.road[0] + zo, b - a, 0.004, 0.08, 16);
-        boxW(mLineY, (XA + XB + 30) / 2, GY_ROAD + 0.002, S0.road[1] - zo, XB - XA + 90, 0.004, 0.08, 16); }
-      { const n = 8, zc = S0.road[0] + 0.33, y = GY_ROAD + 0.003;
-        for (let i = 0; i < n; i++) { const x0 = ZZ0 + (ZZ1 - ZZ0) * i / n, x1 = ZZ0 + (ZZ1 - ZZ0) * (i + 1) / n, z0 = zc + (i % 2 ? 0.22 : -0.22), z1 = zc + (i % 2 ? -0.22 : 0.22);
-          const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz), nx = -dz / L * 0.05, nz = dx / L * 0.05;
-          orientQ(mLineY, [x0 - nx, y, z0 - nz], [x1 - nx, y, z1 - nz], [x1 + nx, y, z1 + nz], [x0 + nx, y, z0 + nz], true); } }
-      vquadZ(mKerb, S0.road[1], XA - 30, XB + 60, GY_ROAD, GY_KERB, -1);
-      floor(mPave, XA - 30, S0.road[1], XB + 60, HAWKER.z0, GY_KERB);
-      /* the side street (x 23.4..31): its road from the main road back past the lane, its kerbs */
-      floor(mAsphalt, S0.side[0], -16, S0.side[1], S0.road[0], GY_ROAD);
-      for (const [xx, f] of [[S0.side[0], 1], [S0.side[1], -1]]) vquadX(mKerb, xx, -16, S0.road[0], GY_ROAD, GY_KERB, f);
-      floor(mPave, S0.side[1], 0, S0.side[1] + 40, S0.road[0], GY_KERB);     // (the pavement past the side street: the bus stop's)
-      vquadX(mKerb, S0.side[0], LANE.z0, LANE.z1, GY_ROAD, GY_LANE, 1);              // (the lane's mouth, a step down to the side street)
-      /* THE ROW: a pier at every party wall to the soffit; over the five-foot way the upper floors' faces (z 5.0) with their
-         windows (real: glass, a frame, a curtain or a dark room behind), a concrete ledge over each, a band of breeze blocks
-         under the parapet, the parapet; behind it the roof's clay tiles back to the lane */
       for (const U of UNITS) {
-        const mat = U.cafe ? mFaces[0] : mFaces[(rr() * mFaces.length) | 0];
-        /* the piers */
-        boxW(mat, U.x0, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32);
-        /* the upper face, its three windows a floor */
-        const wins = [-1.55, 0, 1.55].map(o => ({ a0: U.cx + o - 0.55, a1: U.cx + o + 0.55 }));
+        /* the pier at its north party wall (the five-foot way's column) */
+        boxW(mCreamA, U.x0, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32);
         for (const [y0, y1] of [[S0.soffit, S0.up1], [S0.up1, S0.up2]]) {
-          const wy0 = y0 + 0.95, wy1 = y0 + 2.6;
-          wallRun(mat, 'x', FACE + 0.1, 0.2, U.x0, U.x1, y0, y1, wins.map(w => ({ a0: w.a0, a1: w.a1, y0: wy0, y1: wy1 })), { solid: false, sides: 1 });
-          for (const w of wins) {
-            /* (build 13, R41: a third of the flats over the shops lit at ten at night, where a fifth were) */
-            const lit = rr(), back = lit < 0.34 ? mLitCurt[lit < 0.17 ? 0 : 1] : lit < 0.66 ? mDarkCurt : mDarkRoom;
-            vquadZ(mPaneOut, FACE + 0.06, w.a0, w.a1, wy0, wy1, 1);
-            vquadZ(back, FACE - 0.05, w.a0, w.a1, wy0, wy1, 1);
-            boxW(mMould, (w.a0 + w.a1) / 2, (wy0 + wy1) / 2, FACE + 0.085, 0.03, wy1 - wy0, 0.03, 63);       // the casement's mullion
-            boxW(mMould, (w.a0 + w.a1) / 2, wy1 + 0.09, FACE + 0.38, w.a1 - w.a0 + 0.5, 0.08, 0.56, 63);     // the ledge over it (its shade)
-            boxW(mMould, (w.a0 + w.a1) / 2, wy0 - 0.04, FACE + 0.24, w.a1 - w.a0 + 0.1, 0.06, 0.12, 63);     // the sill
-          }
-          boxW(mMould, U.cx, y1 - 0.06, FACE + 0.23, 5.2, 0.12, 0.06, 1 | 16 | 32);                          // the floor's band
+          const a = U.x0 + 0.16, b = U.x1 - 0.16, F = FACE + 0.1;
+          boxW(mCreamA, U.cx, y0 + 0.13, F + 0.2, 5.2, 0.26, 0.5, 63);                                    // the floor's ledge
+          vquadZ(mTileA, F, a, b, y0 + 0.26, y0 + 1.08, 1);                                                // the brick-tile band
+          /* the window band: three aluminium windows, each two sliding panes, a curtain or a dark room behind */
+          const wy0 = y0 + 1.08, wy1 = y0 + 2.42;
+          vquadZ(mAlu, F + 0.005, a, b, wy0, wy0 + 0.06, 1); vquadZ(mAlu, F + 0.005, a, b, wy1 - 0.06, wy1, 1);
+          for (let w = 0; w < 3; w++) { const w0 = a + w * (b - a) / 3, w1 = a + (w + 1) * (b - a) / 3, lit = rr();
+            const back = lit < 0.3 ? mLitCurt[lit < 0.16 ? 0 : 1] : lit < 0.62 ? mDarkCurt : mDarkRoom;
+            vquadZ(back, F - 0.06, w0, w1, wy0 + 0.06, wy1 - 0.06, 1);
+            vquadZ(mPaneOut, F - 0.01, w0, w1, wy0 + 0.06, wy1 - 0.06, 1);
+            boxW(mAlu, w0 + 0.025, (wy0 + wy1) / 2, F, 0.05, wy1 - wy0, 0.05, 63);
+            boxW(mAlu, (w0 + w1) / 2, (wy0 + wy1) / 2, F - 0.02, 0.035, wy1 - wy0 - 0.1, 0.04, 63); }
+          boxW(mAlu, b - 0.025, (wy0 + wy1) / 2, F, 0.05, wy1 - wy0, 0.05, 63);
+          boxW(mCreamA, U.cx, wy1 + 0.05, F + 0.22, 5.2, 0.1, 0.44, 63);                                   // the hood over them
+          vquadZ(mLouvreA, F, a, b, wy1 + 0.1, wy1 + 0.62, 1);                                            // the louvred vents
+          vquadZ(mCreamA, F, a, b, wy1 + 0.62, y1, 1);
+          /* an air-conditioner on its bracket in front of the tiles (one a floor in most units) */
+          if (rr() < 0.8) { const ax = U.cx + (rr() - 0.5) * 3.2, ay = y0 + 0.66;
+            boxW(mACside, ax, ay, F + 0.3, 0.8, 0.55, 0.28, 4 | 8 | 16 | 32); vquadZ(mAC, F + 0.442, ax - 0.4, ax + 0.4, ay - 0.275, ay + 0.275, 1, true);
+            for (const s of [-1, 1]) bar(mPipeBlack, [ax + s * 0.35, ay - 0.3, F], [ax + s * 0.35, ay - 0.3, F + 0.44], 0.014, 5); }
         }
-        /* the breeze-block band and the parapet, its middle stepped up */
-        vquadZ(mBreeze, FACE + 0.2, U.x0 + 0.3, U.x1 - 0.3, S0.up2, S0.up2 + 0.42, 1);
-        boxW(mat, U.cx, S0.up2 + 0.21, FACE + 0.1, 5.2, 0.42, 0.2, 2 | 16);
-        boxW(mat, U.cx, (S0.up2 + 0.42 + S0.top) / 2, FACE + 0.1, 5.2, S0.top - S0.up2 - 0.42, 0.2, 63 & ~32);
-        boxW(mat, U.cx, S0.top + 0.25, FACE + 0.1, 1.8, 0.5, 0.2, 63 & ~32);
-        boxW(mMould, U.cx, S0.top + 0.03, FACE + 0.12, 5.2, 0.06, 0.26, 63);
-        boxW(mat, U.x0, (S0.soffit + S0.top) / 2, FACE + 0.12, 0.3, S0.top - S0.soffit, 0.24, 63 & ~32);   // the pilaster at the party wall
-        /* THE SHOP FRONT under it (the café's is its glass, above): a roller shutter down, or a folding grille drawn across a
-           dark shop's glass; the board over it */
-        if (!U.cafe) {
-          const kind = rr(), a = U.x0 + 0.24, b = U.x1 - 0.24;
-          if (kind < 0.62) vquadZ(mShutters[(rr() * mShutters.length) | 0], S0.z0, a, b, GY_WAY, 2.85, 1);
+        /* the pilaster at the party wall, the parapet and its coping */
+        boxW(mCreamA, U.x0, (S0.soffit + S0.top) / 2, FACE + 0.16, 0.34, S0.top - S0.soffit, 0.24, 63 & ~32);
+        boxW(mCreamA, U.cx, (S0.up2 + S0.top) / 2, FACE + 0.12, 5.2, S0.top - S0.up2, 0.22, 63 & ~32);
+        boxW(mMould, U.cx, S0.top + 0.04, FACE + 0.14, 5.2, 0.08, 0.32, 63);
+        /* the shop front under it: a roller shutter down or a grille drawn across dark glass; its board (the coffee shop's own
+           below; the café's with the café) */
+        if (!U.cafe && U.k > -2) {
+          const a = U.x0 + 0.24, b = U.x1 - 0.24;
+          if (U.k === -1) vquadZ(mShutters[1], S0.z0, a, b, GY_WAY, 2.85, 1);
           else { vquadZ(mDarkShop, S0.z0 - 0.08, a, b, GY_WAY, 2.85, 1); vquadZ(mPaneOut, S0.z0 - 0.04, a, b, 0.1, 2.85, 1); vquadZ(mGrille, S0.z0 + 0.02, a, b, GY_WAY, 2.6, 1); boxW(mSteel, (a + b) / 2, 2.62, S0.z0 + 0.02, b - a, 0.05, 0.06, 63); }
-          boxW(mat, (a + b) / 2, 2.97, S0.z0 + 0.06, b - a, 0.24, 0.12, 1 | 16 | 32);                          // the shutter's box
-          vquadZ(mat, S0.z0, a, b, 3.09, S0.soffit, 1);
-          if (rr() < 0.85) { boxW(mMould, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); signZ(mSignRow, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.68, 4.22, 1, SIGNCELL.board((U.k + 7) % 6)); }
-        } else {
-          /* the café's own board on the soffit's edge over the five-foot way, facing the street */
+          boxW(mCreamA, (a + b) / 2, 2.97, S0.z0 + 0.06, b - a, 0.24, 0.12, 1 | 16 | 32);
+          vquadZ(mCreamA, S0.z0, a, b, 3.09, S0.soffit, 1);
+          boxW(mMould, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); signZ(mSignRow, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.68, 4.22, 1, SIGNCELL.board(U.k === -1 ? 0 : 1));
+        } else if (U.cafe) {
           boxW(mSteel, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); vquadZ(mCafeSign, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.62, 4.28, 1, true);
         }
       }
-      /* the party walls' faces along the five-foot way between piers and shop fronts (inside a pier's depth), and each shop
-         front's side reveal */
-      for (const xx of UNITS.map(U => U.x0).concat([XB])) {
-        boxW(mFaces[1], xx, (GY_WAY + S0.soffit) / 2, S0.z0 + 0.05, 0.48, S0.soffit - GY_WAY, 0.1, 63 & ~32);
-        if (xx === XB) boxW(mFaces[1], xx, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32); }
-      /* the roof: clay tiles from behind the parapet up to the ridge and down to the lane */
-      const ridge = S0.top + 2.4;
-      quad(mRoofTile, [XA, S0.top - 0.2, FACE - 0.2], [XB, S0.top - 0.2, FACE - 0.2], [XB, ridge, -1.6], [XA, ridge, -1.6]);
-      quad(mRoofTile, [XA, ridge, -1.6], [XB, ridge, -1.6], [XB, S0.top - 0.6, LANE.z1 + 0.2], [XA, S0.top - 0.6, LANE.z1 + 0.2]);
-      /* the row's two ends: its gable at the side street (x 23.4, its windows real), and a taller block closing it at -x */
-      wallRun(mFaces[2], 'z', XB + 0.1, 0.2, LANE.z1, FACE, GY_WAY, S0.top, [{ a0: -4, a1: -2.8, y0: 4.4, y1: 6.0 }, { a0: -4, a1: -2.8, y0: 7.9, y1: 9.5 }, { a0: 0.4, a1: 1.6, y0: 4.4, y1: 6.0 }], { solid: false, sides: 1 });
-      for (const [a0, y0] of [[-4, 4.4], [-4, 7.9], [0.4, 4.4]]) { vquadX(mDarkRoom, XB + 0.02, a0, a0 + 1.2, y0, y0 + 1.6, 1); vquadX(mPaneOut, XB + 0.18, a0, a0 + 1.2, y0, y0 + 1.6, 1); }
-      tri(mFaces[2], [XB + 0.2, S0.top - 0.2, FACE - 0.2], [XB + 0.2, S0.top - 0.6, LANE.z1 + 0.2], [XB + 0.2, ridge, -1.6]);
-      boxW(mFaces[3], XA - 15, 9, -3.5, 30, 18, 17, 63 & ~32);
-      for (let i = 0; i < 14; i++) for (let j = 0; j < 4; j++) vquadZ(rr() < 0.2 ? mLitCurt[1] : mDarkRoom, 5.012, XA - 29 + i * 2.05, XA - 28 + i * 2.05, 2 + j * 4, 3.6 + j * 4, 1);
+      /* the party walls' faces along the five-foot way, and the block's south end (at the driveway) */
+      for (const xx of UNITS.map(U => U.x0).concat([XB])) boxW(mCreamA, xx, (GY_WAY + S0.soffit) / 2, S0.z0 + 0.05, 0.48, S0.soffit - GY_WAY, 0.1, 63 & ~32);
+      boxW(mCreamA, XB, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32);
+      wallRun(mFacesA, 'z', XB + 0.1, 0.2, LANE.z1, FACE + 0.2, GY_WAY, S0.top, [{ a0: -4.2, a1: -3.0, y0: 4.6, y1: 6.0 }, { a0: -4.2, a1: -3.0, y0: 8.1, y1: 9.5 }, { a0: 0.2, a1: 1.4, y0: 4.6, y1: 6.0 }], { solid: false, sides: 1 });
+      for (const [a0, y0] of [[-4.2, 4.6], [-4.2, 8.1], [0.2, 4.6]]) { vquadX(mDarkRoom, XB + 0.02, a0, a0 + 1.2, y0, y0 + 1.4, 1); vquadX(mPaneOut, XB + 0.18, a0, a0 + 1.2, y0, y0 + 1.4, 1); }
+      /* the flat roof behind the parapet, back to the lane */
+      floor(mRoofFlat, XA, LANE.z1, XB + 0.2, FACE, S0.top - 0.35);
+      /* THE BLOCK'S NORTH END, cut on the station's line (the real one's end wall runs back from the corner at 45 degrees, its tip a
+         couple of metres from the station's side): a plain wall, its windows small, three storeys */
+      const NE = [XA, FACE + 0.2], NT = [-26.6, LANE.z1 + 0.2];
+      wallXZ(mFacesA, NE[0], NE[1], NT[0], NT[1], GY_WAY, S0.top, -1);
+      { const L = Math.hypot(NT[0] - NE[0], NT[1] - NE[1]), ux = (NT[0] - NE[0]) / L, uz = (NT[1] - NE[1]) / L;
+        for (const [s, y] of [[2.5, 4.6], [5.5, 4.6], [2.5, 8.1], [5.5, 8.1], [8.5, 8.1]]) { const x0 = NE[0] + ux * s, z0 = NE[1] + uz * s, x1 = x0 + ux * 1.1, z1 = z0 + uz * 1.1;
+          wallXZ(mDarkRoom, x0 + uz * 0.02, z0 - ux * 0.02, x1 + uz * 0.02, z1 - ux * 0.02, y, y + 1.3, -1); } }
+      tri(mRoofFlat, [NE[0], S0.top - 0.35, NE[1]], [NE[0], S0.top - 0.35, NT[1]], [NT[0], S0.top - 0.35, NT[1]]);
+      /* the coffee shop's forecourt by the row's end (paved), between its corner and the station's footpath */
+      groundPoly(mPave, [[XA, FACE], [XA, S0.kerb], [-24.6, S0.kerb], [-26.9, -2.0], [NT[0], NT[1]]], GY_WAY + 0.002);
       flush(streetG);
     }
-    /* ---------------------------------------------- THE HAWKER CENTRE ACROSS THE ROAD (shut for the night: its fluorescent
-       tubes off, the look 'hawker' switching them on toward dawn for ending A): a big open-sided shed on round concrete
-       columns, a two-tier roof of profiled metal with a raised clerestory, a low wall and planters round it; along its back
-       the stalls, their roller shutters down and their blank boards; inside, fixed round tables with their stools */
+
+    /* ---------------------------------------------- THE COFFEE SHOP, Nos. 88 and 90 at the station end (the photographs: an
+       "eating house" under red awnings, its tables in the open front): open late, its tubes on (the look `kopi`), its round
+       marble tables and stools, a drinks stall at the back and its board across both units (a made-up name: v9.3) */
+    const KOPI = { x0: -18.2, x1: -7.8, z0: -9.0, z1: STREET.z0, ceil: 3.35 };
     {
-      const Hc = HAWKER, rr = rng(52200), y = Hc.y;
-      floor(mHawkerFloor, Hc.x0, Hc.z0, Hc.x1, Hc.z1, y);
-      vquadZ(mKerb, Hc.z0, Hc.x0, Hc.x1, GY_KERB, y, -1); vquadZ(mKerb, Hc.z1, Hc.x0, Hc.x1, GY_KERB, y, 1);
-      vquadX(mKerb, Hc.x0, Hc.z0, Hc.z1, GY_KERB, y, -1); vquadX(mKerb, Hc.x1, Hc.z0, Hc.z1, GY_KERB, y, 1);
-      floor(mPave, Hc.x0 - 40, Hc.z0, Hc.x0, Hc.z1 + 4, GY_KERB); floor(mPave, Hc.x1, Hc.z0, Hc.x1 + 40, Hc.z1 + 4, GY_KERB);
-      floor(mGrass, Hc.x0 - 40, Hc.z1 + 4, Hc.x1 + 40, 48, GY_KERB);
-      /* the columns, a grid 6 m by 5.5 */
-      const XS = [], ZS = [Hc.z0 + 0.6, Hc.z0 + 6.2, Hc.z0 + 11.4, Hc.z1 - 0.6];
-      for (let x = Hc.x0 + 0.6; x <= Hc.x1 - 0.5; x += 6.8) XS.push(x);
-      for (const x of XS) for (const z of ZS) { lathe(mColumn, [[0.26, 0], [0.26, 0.25], [0.22, 0.3], [0.22, Hc.eave - 0.4], [0.3, Hc.eave - 0.15], [0.3, Hc.eave]], x, y, z, 16); }
-      /* the roof: the lower tier's two slopes from the eaves up to the clerestory, the clerestory's open sides, its own roof;
-         seen from below as profiled sheet on its purlins */
-      const zc = (Hc.z0 + Hc.z1) / 2, ex = 1.6, cl = 3.4, X0 = Hc.x0 - ex, X1 = Hc.x1 + ex;
-      for (const [za, zb] of [[Hc.z0 - ex, zc - cl], [Hc.z1 + ex, zc + cl]]) {
-        const ya = Hc.eave, yb = Hc.ridge - 1.4;
-        orientQ(mRoofUnder, [X0, ya, za], [X1, ya, za], [X1, yb, zb], [X0, yb, zb], false);
-        orientQ(mRoofTop, [X0, ya + 0.12, za], [X1, ya + 0.12, za], [X1, yb + 0.12, zb], [X0, yb + 0.12, zb], true);
-        boxW(mMould, (X0 + X1) / 2, ya - 0.2, za, X1 - X0, 0.4, 0.08, 63);                                         // the fascia
-      }
-      for (const zz of [zc - cl, zc + cl]) { for (let x = X0; x < X1; x += 2.2) boxW(mColumn, x, Hc.ridge - 0.7, zz, 0.12, 1.4, 0.12, 63); }
-      for (const zz of [zc - cl - 0.6, zc + cl + 0.6]) {
-        orientQ(mRoofTop, [X0, Hc.ridge, zz], [X1, Hc.ridge, zz], [X1, Hc.ridge + 0.9, zc], [X0, Hc.ridge + 0.9, zc], true);
-        orientQ(mRoofUnder, [X0, Hc.ridge - 0.02, zz], [X1, Hc.ridge - 0.02, zz], [X1, Hc.ridge + 0.88, zc], [X0, Hc.ridge + 0.88, zc], false); }
-      /* the stalls along the back: a tiled back wall, each stall's front a shutter down and a blank board over it */
-      const sz = Hc.z1 - 3.2;
-      /* (build 13, R41: each stall's board its name and its number, shut for the night, as a real hawker centre's are: dishes,
-         never a brand) */
-      /* (R49: each its dish in Chinese and English and its unit number, the sign sheet's boards 18 to 29) */
-      let si = 0;
-      wallRun(mStallWall, 'x', Hc.z1 - 0.1, 0.2, Hc.x0 + 0.4, Hc.x1 - 0.4, y, 3.4, [], { solid: false, sides: 2 });
-      for (let x = Hc.x0 + 1.2; x < Hc.x1 - 2.6; x += 3.0) {
-        vquadZ(mShutters[(rr() * 3) | 0], sz, x, x + 2.8, y, y + 2.4, -1);
-        boxW(mStallWall, x + 2.9, y + 1.7, sz + (Hc.z1 - sz) / 2, 0.2, 3.4, Hc.z1 - sz, 63 & ~32);
-        boxW(mMould, x + 1.4, y + 2.75, sz - 0.05, 2.8, 0.6, 0.1, 63 & ~2);
-        signZ(mSignStall, sz - 0.102, x + 0.1, x + 2.7, y + 2.545, y + 2.955, -1, SIGNCELL.board(18 + (si++ % 12)));
-      }
-      /* (build 13, R41) ITS NAME, on a board under the fascia toward the road: a block's market and food centre (generic) */
-      { /* (7.2 m: whole in a phone's frame from the café's window, where 11.2 m ran out of it at both sides; R49: its Chinese beside
-           its English, the sign sheet's own board) */
-        boxW(mMould, 0, Hc.eave - 0.69, Hc.z0 - ex + 0.02, 7.4, 0.58, 0.08, 63);
-        signZ(mSignHawker, Hc.z0 - ex - 0.025, -3.6, 3.6, Hc.eave - 0.94, Hc.eave - 0.44, -1, SIGNCELL.hawker); }
-      ceilQ(mRoofUnder, Hc.x0 + 0.4, sz, Hc.x1 - 0.4, Hc.z1 - 0.2, y + 3.4);
-      /* the low wall round its front with planters on it */
-      for (const [a, b] of [[Hc.x0, -2], [2, Hc.x1]]) boxW(mColumn, (a + b) / 2, y + 0.3, Hc.z0 + 0.15, b - a, 0.6, 0.3, 63 & ~32);
-      /* the tubes under the roof (each a lit or unlit batten: the look 'hawker') */
-      const tubesOn = [], tubesOff = [];
-      for (let x = Hc.x0 + 3.2; x < Hc.x1 - 2; x += 6.8) for (const z of [Hc.z0 + 3.4, Hc.z0 + 8.8, Hc.z0 + 13.8]) {
-        boxW(mJoist, x, Hc.eave + 0.4, z, 1.24, 0.05, 0.12, 63);
-        tubesOn.push([x, Hc.eave + 0.36, z]); }
-      flush(hawkerG);
-      /* the tubes themselves, lit and unlit in two meshes the look shows one of */
-      const tube = (mat) => { const g = new THREE.Group(); for (const [x, yy, z] of tubesOn) { _rm.makeRotationZ(Math.PI / 2); _rm.setPosition(x, yy, z); geo(mat, new THREE.CylinderGeometry(0.016, 0.016, 1.2, 8, 1, true), _rm); } flush(g); hawkerG.add(g); return g; };
-      looked.push({ q: tube(mTubeOn), look: 'hawker', on: true }); looked.push({ q: tube(mTubeOff), look: 'hawker', on: false });
-      things.hawkerTubes = tubesOn;
-      /* THE TABLES: fixed round tops on pedestals, four stools each on their own posts (made here: turned) */
-      const tset = new THREE.Group(); hawkerG.add(tset);
+      const K = KOPI, rr = rng(52150);
+      floor(mKopiFloor, K.x0, K.z0, K.x1, K.z1, GY_WAY + 0.004);
+      ceilQ(mKopiCeil, K.x0, K.z0, K.x1, K.z1, K.ceil);
+      vquadZ(mKopiTile, K.z0, K.x0, K.x1, GY_WAY, 1.6, 1); vquadZ(mKopiWall, K.z0, K.x0, K.x1, 1.6, K.ceil, 1);
+      for (const [xx, f] of [[K.x0, 1], [K.x1, -1]]) { vquadX(mKopiTile, xx, K.z0, K.z1, GY_WAY, 1.6, f); vquadX(mKopiWall, xx, K.z0, K.z1, 1.6, K.ceil, f); }
+      /* the drinks stall along the back: its stainless counter, its glass shelves dark, its board */
+      boxW(mSteelBr, (K.x0 + K.x1) / 2 - 1.2, 0.5, K.z0 + 0.55, 4.4, 1.0, 1.1, 63 & ~32);
+      boxW(mKopiTile, (K.x0 + K.x1) / 2 + 2.6, 0.5, K.z0 + 0.55, 2.2, 1.0, 1.1, 63 & ~32);
+      signZ(mSignLit, K.z0 + 0.012, (K.x0 + K.x1) / 2 - 3.2, (K.x0 + K.x1) / 2 + 0.8, 2.25, 2.95, 1, SIGNCELL.board(12));
+      /* the fronts open (the middle pier is the block's own): a fascia from its ceiling up to the five-foot way's soffit */
+      vquadZ(mCreamA, STREET.z0, K.x0, K.x1, K.ceil, STREET.soffit, 1);
+      /* the red awnings over its front (canvas, sloped out over the five-foot way's edge) and its board across both units */
+      quad(mAwning, [K.x0 + 0.3, 2.75, STREET.way + 0.95], [K.x1 - 0.3, 2.75, STREET.way + 0.95], [K.x1 - 0.3, 3.3, STREET.way - 0.05], [K.x0 + 0.3, 3.3, STREET.way - 0.05]);
+      boxW(mAwning, (K.x0 + K.x1) / 2, 2.62, STREET.way + 0.95, K.x1 - K.x0 - 0.6, 0.26, 0.02, 63);
+      boxW(mMould, (K.x0 + K.x1) / 2, 3.95, STREET.way + 0.23, 9.6, 0.86, 0.06, 63 & ~1);
+      signZ(mSignLit, STREET.way + 0.262, (K.x0 + K.x1) / 2 - 4.6, (K.x0 + K.x1) / 2 + 4.6, 3.58, 4.32, 1, SIGNCELL.board(12));
+      /* its tubes on the ceiling (each a lit batten: the look `kopi`) */
+      const tubes = []; for (const x of [K.x0 + 2.2, (K.x0 + K.x1) / 2, K.x1 - 2.2]) for (const z of [K.z0 + 2.5, K.z0 + 6.5, K.z1 - 1.6]) { boxW(mJoist, x, K.ceil - 0.04, z, 1.24, 0.05, 0.12, 63); tubes.push([x, K.ceil - 0.08, z]); }
+      flush(streetG);
+      const tube = (mat) => { const g = new THREE.Group(); for (const [x, yy, z] of tubes) { _rm.makeRotationZ(Math.PI / 2); _rm.setPosition(x, yy, z); geo(mat, new THREE.CylinderGeometry(0.016, 0.016, 1.2, 8, 1, true), _rm); } flush(g); streetG.add(g); return g; };
+      looked.push({ q: tube(mTubeOn), look: 'kopi', on: true }); looked.push({ q: tube(mTubeOff), look: 'kopi', on: false });
+      things.kopiTubes = tubes;
+      /* ITS TABLES: round marble tops on pedestals, four stools each (made here, turned), inside, the five-foot way kept clear */
+      const tset = new THREE.Group(); streetG.add(tset);
       lathe(mTableTop, [[0, 0.74], [0.42, 0.74], [0.44, 0.73], [0.44, 0.71], [0.42, 0.7], [0, 0.7]], 0, 0, 0, 28);
       lathe(mPedestal, [[0.05, 0], [0.05, 0.7], [0.0, 0.7]], 0, 0, 0, 10);
       lathe(mPedestal, [[0.0, 0.0], [0.14, 0.0], [0.14, 0.02], [0.0, 0.02]], 0, 0, 0, 16);
@@ -980,242 +1018,500 @@
         lathe(mStoolTop, [[0, 0.46], [0.15, 0.46], [0.16, 0.45], [0.16, 0.43], [0.15, 0.42], [0, 0.42]], sx, 0, sz2, 20);
         lathe(mPedestal, [[0.03, 0], [0.03, 0.42], [0, 0.42]], sx, 0, sz2, 8); }
       flush(tset); tset.visible = false;
-      const insts = []; for (let x = Hc.x0 + 2.8; x < Hc.x1 - 2; x += 3.4) for (let z = Hc.z0 + 2.2; z < sz - 1.4; z += 2.6) insts.push([x + (rr() - 0.5) * 0.2, z + (rr() - 0.5) * 0.2, rr() * 1.6]);
+      const insts = [[-16.2, -6.0], [-12.9, -6.2], [-9.8, -5.8], [-16.4, -2.4], [-12.8, -2.6], [-9.7, -2.2], [-16.0, 1.1], [-10.0, 1.2]].map(([x, z]) => [x, z, rr() * 1.6]);
       for (const mesh of tset.children) { const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, insts.length);
-        insts.forEach(([x, z, r], i) => { _rq.setFromAxisAngle(_ry, r); _rm.compose(_rv.set(x, y, z), _rq, _rs); im.setMatrixAt(i, _rm); });
-        im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); hawkerG.add(im); owned.push(im); }
+        insts.forEach(([x, z, r], i) => { _rq.setFromAxisAngle(_ry, r); _rm.compose(_rv.set(x, GY_WAY, z), _rq, _rs); im.setMatrixAt(i, _rm); });
+        im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); streetG.add(im); owned.push(im); }
     }
-    /* ---------------------------------------------- THE ROW OPPOSITE either side of the hawker centre (x -60..-24, 24..60:
-       three-storey blocks with real depth, their shops shut, their windows real), the housing blocks behind the hawker
-       centre and past the bus stop (twelve storeys: their corridors' rails, their windows a few lit), the bus stop's side
-       of the road past the side street (its pavement, its grass, its trees) */
+
+    /* ---------------------------------------------- THE DRIVEWAY to the back lane between block A and block B (x 7.8..15.6: the
+       map's service road from Lorong 25A back to the lane), and BLOCK B AND THE CORNER BLOCK: two-storey shophouses under red
+       clay tiles on to Sims Avenue (the satellite pictures' red roofs), their five-foot way, their shutters and boards, a minimart
+       open all night (its glass lit), the corner unit a food court facing both roads */
     {
-      const rr = rng(52300), Z = HAWKER.z0;
-      for (const [xa, xb] of [[-62, -25], [25, 62]]) {
-        for (let x = xa; x < xb - 0.5; x += 5.5) { const mat = mFaces[(rr() * mFaces.length) | 0], w = Math.min(5.5, xb - x);
-          boxW(mat, x + w / 2, 5.4, Z + 7, w, 11.4, 14, 1 | 2 | 4 | 8 | 16);
-          vquadZ(mShutters[(rr() * mShutters.length) | 0], Z - 0.012, x + 0.3, x + w - 0.3, GY_KERB, 2.8, -1);
-          boxW(mMould, x + w / 2, 3.4, Z - 0.3, w, 0.12, 0.6, 63);
-          for (const yy of [4.4, 7.9]) for (const o of [0.25, 0.62]) { const wa = x + w * o - 0.55;
-            vquadZ(rr() < 0.32 ? mLitCurt[0] : mDarkRoom, Z - 0.014, wa, wa + 1.1, yy, yy + 1.6, -1);
-            vquadZ(mPaneOut, Z - 0.06, wa, wa + 1.1, yy, yy + 1.6, -1);
-            boxW(mMould, wa + 0.55, yy + 1.72, Z - 0.25, 1.5, 0.07, 0.5, 63); } } }
-      /* (build 13, R41) THE ROW OPPOSITE'S SHOP BOARDS over their shutters, on the ledge's face: the shops of a Singapore
-         neighbourhood (generic words, no brand: v9.3), one in four lit for the night (its sign box left on) */
-      { /* (R49: each in Chinese and English, the sign sheet's boards 6 to 17 in the old order: the minimart, the pharmacy and the
-           laundromat lit for the night) */
-        const LIT = new Set([0, 5, 7]);
-        let n = 0;
-        for (const [xa, xb] of [[-62, -25], [25, 62]]) for (let x = xa; x < xb - 0.5; x += 5.5) { const w = Math.min(5.5, xb - x);
-          if (w < 3) continue; const i = (n++ * 5 + 3) % 12, h = (w - 1) / 6.4;
-          signZ(LIT.has(i) ? mSignLit : mSignRow, Z - 0.61, x + 0.5, x + w - 0.5, 3.8 - h / 2, 3.8 + h / 2, -1, SIGNCELL.board(6 + i)); } }
-      /* the housing blocks: a slab of twelve storeys, its corridors' parapets in bands, the flats' windows behind */
-      /* (a block's corridor side: each storey a corridor behind its parapet, the flats' windows over the parapet in their
-         frames, a few lit: each window a framed picture of its curtain, set back behind the parapet's line) */
-      /* (R49: a Singapore housing board block as one is seen at night: its ground floor open on its pillars (the void deck), lit;
-         each corridor's ceiling lights left on all night, a row of white strips behind every parapet; its number painted big
-         near its top at both ends of its face and on each end wall. None of these draws a random number: the windows' pattern
-         (rr) is the one it was) */
-      const mVoid = B({ color: 0x0b0d10 }), mCorrLit = B({ color: 0xe8eef4 });
-      const numMat = (txt) => { const [c, x] = wCanvas(256, 256); x.clearRect(0, 0, 256, 256); x.fillStyle = '#2a2c30'; x.font = 'bold 190px Arial, Helvetica, sans-serif';
-        x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 136);
-        const m = M({ map: tex(done(THREE, c, false)), roughness: 0.9, transparent: true, alphaTest: 0.5, depthWrite: true }); m.color.multiplyScalar(0.4); return m; };
-      const slab = (x0, x1, z0, z1, face, f, n, num) => {
-        const H = n * 2.9 + 1.6;
-        /* (R49's code read: the top storey's corridor and windows reached 0.7 m over the roof at H; the block now stands to its
-           roof storey, H + 2.7, a plain wall over the last corridor where its number is painted) */
-        boxW(mHdb, (x0 + x1) / 2, (H + 3.0) / 2 - 0.3, (z0 + z1) / 2, x1 - x0, H + 3.0, z1 - z0, 63 & ~32);
-        for (let k = 1; k <= n; k++) { const yy = k * 2.9 - 0.6;
-          boxW(mHdbBand, (x0 + x1) / 2, yy + 0.5, face + f * 1.4, x1 - x0, 1.0, 0.14, 63);
-          vquadZ(mDarkRoom, face + f * 0.02, x0 + 0.3, x1 - 0.3, yy + 1.0, yy + 2.6, f);
-          /* (build 13, R41: two in five of the flats lit at ten at night, where one in five were) */
-          for (let x = x0 + 1.0; x < x1 - 1.6; x += 2.6) { const q = rr(); vquadZ(q < 0.4 ? mLitWin[q < 0.24 ? 0 : 1] : mDarkWin, face + f * 0.04, x, x + 1.2, yy + 1.15, yy + 2.15, f, true); }
-          for (let x = x0 + 1.9; x < x1 - 1.0; x += 3.9) vquadZ(mCorrLit, face + f * 1.2, x, x + 0.62, yy + 2.47, yy + 2.53, f); }
-        /* the void deck: the ground floor's dark open space behind its pillars, its tubes on */
-        vquadZ(mVoid, face + f * 0.03, x0 + 0.3, x1 - 0.3, -0.3, 2.25, f);
-        for (let x = x0 + 0.9; x < x1 - 0.5; x += 6.2) boxW(mHdb, x, 0.98, face + f * 1.15, 0.5, 2.56, 0.5, 63 & ~32);
-        for (let x = x0 + 3.6; x < x1 - 2.0; x += 6.2) vquadZ(mCorrLit, face + f * 0.6, x, x + 1.1, 2.12, 2.17, f);
-        /* its number, on the roof storey's wall at both ends of its face and on each end wall */
-        const mN = numMat(num), y0 = H + 0.45, y1 = H + 2.6, hw = (y1 - y0) / 2;
-        for (const xc of [x0 + 2.4, x1 - 2.4]) vquadZ(mN, face + f * 0.02, xc - hw, xc + hw, y0, y1, f, true);
-        for (const [xx, g] of [[x0 - 0.02, -1], [x1 + 0.02, 1]]) vquadX(mN, xx, (z0 + z1) / 2 - hw, (z0 + z1) / 2 + hw, y0, y1, g, true);
-      };
-      slab(-40, 40, 66, 78, 66, -1, 10, '44');
-      slab(38, 70, -46, -34, -34, 1, 10, '51');
-      /* past the side street: the grass behind the pavement */
-      floor(mGrass, STREET.side[1], -28, STREET.side[1] + 40, 0, GY_KERB + 0.01);
-      vquadZ(mKerb, 0, STREET.side[1], STREET.side[1] + 40, GY_KERB, GY_KERB + 0.12, 1);
+      const rr = rng(52200), S0 = STREET, FACE = S0.way, B0 = S0.b0, BE = S0.end, TOPB = 7.4, RIDGE = 9.6;
+      /* the driveway: its asphalt from the road back past the lane, its kerbs */
+      floor(mAsphalt, S0.side[0], LANE.z0 - 4, S0.side[1], S0.road[0], GY_ROAD);
+      for (const [xx, f] of [[S0.side[0], 1], [S0.side[1], -1]]) vquadX(mKerb, xx, LANE.z1, S0.road[0], GY_ROAD, GY_KERB, f);
+      /* the five-foot way of block B and the corner block, its soffit, its drain and kerb */
+      floor(mQuarry, B0, S0.z0 - 0.06, BE, FACE, GY_WAY);
+      ceilQ(mSoffit, B0, S0.z0, BE, FACE, S0.soffit);
+      vquadZ(mKerb, FACE, B0, BE, GY_KERB, GY_WAY, 1);
+      floor(mGrate, B0, FACE, BE, S0.drain, GY_KERB);
+      floor(mKerb, B0, S0.drain, BE, S0.kerb, GY_KERB);
+      const MINI = 9;                          // (No. 62: the minimart open all night, its glass lit)
+      for (const U of ROWB) {
+        const mat = mFaces[(rr() * mFaces.length) | 0];
+        boxW(mat, U.x0, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32);
+        /* its one upper floor: two windows (timber frames, glass, a curtain lit or dark), a ledge over each, the parapet */
+        const y0 = S0.soffit, wy0 = y0 + 0.95, wy1 = y0 + 2.5;
+        const wins = [-1.2, 1.2].map(o => ({ a0: U.cx + o - 0.6, a1: U.cx + o + 0.6, y0: wy0, y1: wy1 }));
+        wallRun(mat, 'x', FACE + 0.1, 0.2, U.x0, U.x1, y0, TOPB, wins, { solid: false, sides: 1 });
+        for (const w of wins) { const lit = rr(), back = lit < 0.3 ? mLitCurt[lit < 0.15 ? 0 : 1] : lit < 0.65 ? mDarkCurt : mDarkRoom;
+          vquadZ(mPaneOut, FACE + 0.06, w.a0, w.a1, wy0, wy1, 1); vquadZ(back, FACE - 0.05, w.a0, w.a1, wy0, wy1, 1);
+          boxW(mMould, (w.a0 + w.a1) / 2, (wy0 + wy1) / 2, FACE + 0.085, 0.03, wy1 - wy0, 0.03, 63);
+          boxW(mMould, (w.a0 + w.a1) / 2, wy1 + 0.09, FACE + 0.38, w.a1 - w.a0 + 0.5, 0.08, 0.56, 63);
+          boxW(mMould, (w.a0 + w.a1) / 2, wy0 - 0.04, FACE + 0.24, w.a1 - w.a0 + 0.1, 0.06, 0.12, 63); }
+        boxW(mMould, U.cx, TOPB + 0.03, FACE + 0.12, 5.2, 0.06, 0.26, 63);
+        boxW(mat, U.x0, (S0.soffit + TOPB) / 2, FACE + 0.12, 0.3, TOPB - S0.soffit, 0.24, 63 & ~32);
+        /* its shop front: the minimart's lit glass, else a shutter down or a grille over dark glass; its board */
+        const a = U.x0 + 0.24, b = U.x1 - 0.24;
+        if (U.i === MINI) { vquadZ(mMiniLit, S0.z0 - 0.1, a, b, GY_WAY, 2.85, 1); vquadZ(mPaneOut, S0.z0 - 0.04, a, b, 0.1, 2.85, 1); boxW(mSteel, (a + b) / 2, 1.4, S0.z0 - 0.02, 0.05, 2.8, 0.05, 63); }
+        else if (rr() < 0.66) vquadZ(mShutters[(rr() * mShutters.length) | 0], S0.z0, a, b, GY_WAY, 2.85, 1);
+        else { vquadZ(mDarkShop, S0.z0 - 0.08, a, b, GY_WAY, 2.85, 1); vquadZ(mPaneOut, S0.z0 - 0.04, a, b, 0.1, 2.85, 1); vquadZ(mGrille, S0.z0 + 0.02, a, b, GY_WAY, 2.6, 1); boxW(mSteel, (a + b) / 2, 2.62, S0.z0 + 0.02, b - a, 0.05, 0.06, 63); }
+        boxW(mat, (a + b) / 2, 2.97, S0.z0 + 0.06, b - a, 0.24, 0.12, 1 | 16 | 32);
+        vquadZ(mat, S0.z0, a, b, 3.09, S0.soffit, 1);
+        const board = U.i === MINI ? 6 : [2, 3, 4, 5, 7, 8, 9, 10, 11, -1, 13, 14][U.i];
+        if (board >= 0) { boxW(mMould, U.cx, 3.95, FACE + 0.23, 3.6, 0.72, 0.06, 63 & ~1); signZ(U.i === MINI ? mSignLit : mSignRow, FACE + 0.262, U.cx - 1.72, U.cx + 1.72, 3.68, 4.22, 1, SIGNCELL.board(board)); }
+      }
+      /* block B's north end at the driveway: its side wall up to its gable */
+      wallRun(mFaces[2], 'z', B0 - 0.1, 0.2, LANE.z1, FACE + 0.2, GY_WAY, TOPB, [{ a0: -3.8, a1: -2.6, y0: 4.4, y1: 5.8 }, { a0: 0.4, a1: 1.6, y0: 4.4, y1: 5.8 }], { solid: false, sides: 2 });
+      tri(mFaces[2], [B0 - 0.2, TOPB - 0.2, LANE.z1 + 0.2], [B0 - 0.2, TOPB - 0.2, FACE - 0.2], [B0 - 0.2, RIDGE, -2.4]);
+      /* the clay-tiled roofs, eaves to the ridge and down to the lane */
+      quad(mRoofTile, [B0, TOPB - 0.2, FACE - 0.2], [BE, TOPB - 0.2, FACE - 0.2], [BE, RIDGE, -2.4], [B0, RIDGE, -2.4]);
+      quad(mRoofTile, [B0, RIDGE, -2.4], [BE, RIDGE, -2.4], [BE, TOPB - 0.6, LANE.z1 - 3.0], [B0, TOPB - 0.6, LANE.z1 - 3.0]);
+      /* THE CORNER UNIT at Sims Avenue (the corner block's food court, facing both roads): its shutters down for the night, its
+         board; its side along Sims Avenue's pavement back to the back lane's mouth (its shutters, its upper windows) */
+      { const x0 = ROWB[ROWB.length - 1].x1, a = x0 + 0.24, b = BE - 0.3;
+        boxW(mFaces[0], x0, (GY_WAY + S0.soffit) / 2, FACE - 0.22, 0.46, S0.soffit - GY_WAY, 0.44, 63 & ~32);
+        vquadZ(mShutters[2], S0.z0, a, b, GY_WAY, 2.85, 1);
+        vquadZ(mFaces[0], S0.z0, a, b, 2.85, S0.soffit, 1);
+        wallRun(mFaces[0], 'x', FACE + 0.1, 0.2, x0, BE, S0.soffit, TOPB, [{ a0: x0 + 2.0, a1: x0 + 3.4, y0: 4.45, y1: 6.0 }, { a0: x0 + 7.4, a1: x0 + 8.8, y0: 4.45, y1: 6.0 }, { a0: x0 + 12.8, a1: x0 + 14.2, y0: 4.45, y1: 6.0 }], { solid: false, sides: 1 });
+        for (const o of [2.0, 7.4, 12.8]) { vquadZ(mDarkRoom, FACE - 0.05, x0 + o, x0 + o + 1.4, 4.45, 6.0, 1); vquadZ(mPaneOut, FACE + 0.06, x0 + o, x0 + o + 1.4, 4.45, 6.0, 1); }
+        boxW(mMould, (x0 + BE) / 2, 3.95, FACE + 0.23, BE - x0 - 1.2, 0.72, 0.06, 63 & ~1);
+        signZ(mSignRow, FACE + 0.262, (x0 + BE) / 2 - 3.8, (x0 + BE) / 2 + 3.8, 3.62, 4.28, 1, SIGNCELL.board(18));
+        /* its side along Sims Avenue: the building line (10.2 m off its middle line), 26 m back from the corner */
+        const t0 = simsAlong(BE, FACE + 0.2), c0 = simsAt(t0, SIMS.half + SIMS.kerbW + 0.2), c1 = simsAt(t0 + 26, SIMS.half + SIMS.kerbW + 0.2);
+        wallXZ(mFaces[0], BE, FACE + 0.2, c0[0], c0[1], GY_WAY, TOPB, 1);
+        wallXZ(mFaces[0], c0[0], c0[1], c1[0], c1[1], GY_KERB, TOPB, 1);
+        { const ux = SIMS.d[0], uz = SIMS.d[1], nx = -SIMS.n[0] * 0.03, nz = -SIMS.n[1] * 0.03;
+          for (let s = 1.2; s < 24; s += 4.4) { const p0 = [c0[0] + ux * s + nx, c0[1] + uz * s + nz], p1 = [p0[0] + ux * 3.4, p0[1] + uz * 3.4];
+            wallXZ(mShutters[(rr() * 3) | 0], p0[0], p0[1], p1[0], p1[1], GY_KERB, 2.8, 1);
+            wallXZ(rr() < 0.3 ? mLitCurt[1] : mDarkRoom, p0[0] + ux * 0.8, p0[1] + uz * 0.8, p0[0] + ux * 2.4, p0[1] + uz * 2.4, 4.45, 6.0, 1); } }
+        const r0 = simsAt(t0, SIMS.half + SIMS.kerbW + 14), r1 = simsAt(t0 + 26, SIMS.half + SIMS.kerbW + 14);
+        orientQ(mRoofTile, [c0[0], TOPB - 0.2, c0[1]], [c1[0], TOPB - 0.2, c1[1]], [r1[0], RIDGE, r1[1]], [r0[0], RIDGE, r0[1]], true); }
       flush(streetG);
-      /* trees: two angsanas on the grass by the bus stop, three along the far pavement (the game's own: WORLD_REUSE) */
-      many('w4angsana', [{ x: 33.5, y: GY_KERB, z: -4.5, ry: 1.1, s: 0.9 }, { x: 45.5, y: GY_KERB, z: -6.0, ry: 2.6, s: 1.0 },
-        { x: -32, y: GY_KERB, z: 14.0, ry: 0.4, s: 0.85 }, { x: 31, y: GY_KERB, z: 14.0, ry: 2.0, s: 0.95 }, { x: 56, y: GY_KERB, z: 14.0, ry: 4.0, s: 0.9 },
-        /* (build 13, R41: three more along the far pavement, clear of the view across to the hawker centre and the station) */
-        { x: -19.5, y: GY_KERB, z: 14.1, ry: 5.1, s: 0.8 }, { x: -50, y: GY_KERB, z: 14.0, ry: 1.7, s: 0.9 }, { x: 70, y: GY_KERB, z: 14.0, ry: 3.2, s: 0.85 }], streetG, 0.03,
+    }
+
+    /* ---------------------------------------------- LORONG 25A ITSELF: its two lanes and the far side's parking bays (z 5.6..15.2)
+       from its north end to Sims Avenue; the broken centre line; the double yellow lines along the café's kerb; the white bays
+       along the far kerb, the taxi bay in yellow; the far kerb and its footpath; THE TURNING AREA at the north end under the
+       station's side (its asphalt out to the station's footpath, its big white-hatched box); the driveway's mouth */
+    const TURN = [[-8, STREET.road[0]], [-8, STREET.far], [-11, 19.8], [-15, 21.9], [-18.6, 22.1], [-23.8, 8.4], [-24.6, STREET.road[0]]];
+    const BAYS = { y: GY_ROAD + 0.002, taxi: [13.6, 22.4], lots: [[0.4, 6.0], [6.0, 11.6], [24.2, 29.8], [29.8, 35.4], [35.4, 41.0], [41.0, 46.6], [46.6, 52.2]] };
+    {
+      const S0 = STREET, y = GY_ROAD, X1 = S0.sims;
+      /* (its asphalt to Sims Avenue's north kerb, where Sims Avenue's own begins: never two at one height, v19.3) */
+      const kerbX = (z) => SIMS.o[0] + (SIMS.half - (z - SIMS.o[1]) * SIMS.n[1]) / SIMS.n[0];
+      groundPoly(mAsphalt, [[-8, S0.road[0]], [kerbX(S0.road[0]), S0.road[0]], [kerbX(S0.far), S0.far], [-8, S0.far]], y);
+      groundPoly(mAsphalt, TURN, y);
+      /* the centre line, broken (3 m of paint, 6 m bare) */
+      for (let x = -6; x < X1 - 6; x += 9) boxW(mLineW, x + 1.5, y + 0.002, (S0.road[0] + S0.road[1]) / 2, 3.0, 0.004, 0.12, 16);
+      /* the double yellow lines along the café's side (no stopping), broken at the driveway's mouth */
+      for (const zo of [0.25, 0.4]) for (const [a, b] of [[-17.8, S0.side[0]], [S0.side[1], X1 - 1]]) boxW(mLineY, (a + b) / 2, y + 0.002, S0.road[0] + zo, b - a, 0.004, 0.08, 16);
+      /* the far side's bays: white lots; the taxi bay in yellow, its word painted in it */
+      for (const [a, b] of BAYS.lots) { boxW(mLineW, (a + b) / 2, BAYS.y, S0.park[0] + 0.05, b - a, 0.004, 0.1, 16);
+        for (const xx of [a, b]) boxW(mLineW, xx, BAYS.y, (S0.park[0] + S0.park[1]) / 2, 0.1, 0.004, S0.park[1] - S0.park[0], 16); }
+      { const [a, b] = BAYS.taxi; boxW(mLineY, (a + b) / 2, BAYS.y, S0.park[0] + 0.05, b - a, 0.004, 0.12, 16);
+        for (const xx of [a, b]) boxW(mLineY, xx, BAYS.y, (S0.park[0] + S0.park[1]) / 2, 0.12, 0.004, S0.park[1] - S0.park[0], 16); }
+      /* the double yellow lines along the far kerb where no bay is */
+      for (const zo of [0.25, 0.4]) for (const [a, b] of [[-7.5, 0.4], [11.6, BAYS.taxi[0]], [BAYS.taxi[1], 24.2], [52.2, X1 - 1]]) boxW(mLineY, (a + b) / 2, y + 0.002, S0.far - zo, b - a, 0.004, 0.08, 16);
+      /* THE TURNING AREA's big box hatched in white (the photograph from the road's end; the satellite pictures' white marking) */
+      { const bx0 = -19.0, bx1 = -9.2, bz0 = 12.6, bz1 = 19.2, w = 0.14, yy = y + 0.003;
+        for (const [a, b] of [[[bx0, bz0], [bx1, bz0]], [[bx1, bz0], [bx1, bz1]], [[bx1, bz1], [bx0, bz1]], [[bx0, bz1], [bx0, bz0]]]) strip(mLineW, a, b, w, yy);
+        for (let s = 0.9; s < (bx1 - bx0) + (bz1 - bz0); s += 1.4) {
+          const p = [bx0 + Math.min(s, bx1 - bx0), bz0 + Math.max(0, s - (bx1 - bx0))], q = [bx0 + Math.max(0, s - (bz1 - bz0)), bz0 + Math.min(s, bz1 - bz0)];
+          strip(mLineW, p, q, 0.12, yy); } }
+      /* the far kerb's face and its footpath, from the turning area to Sims Avenue's corner */
+      vquadZ(mKerb, S0.far, -8, kerbX(S0.far), GY_ROAD, GY_KERB, -1);
+      floor(mPaveC, -8, S0.far, X1 - 4, S0.path, GY_KERB);
+      /* the far corner at Sims Avenue, paved up to its pavement */
+      { const a = simsAt(-6, SIMS.half), b = simsAt(-6, SIMS.half + SIMS.kerbW); groundPoly(mPaveC, [[X1 - 4, S0.far], [kerbX(S0.far), S0.far], [a[0], a[1]], [b[0], b[1]], [X1 - 4, S0.path]], GY_KERB + 0.002); }
+      /* the kerb along the café's side (the road up to the kerb strip; at the forecourt, up to its paving) */
+      vquadZ(mKerb, S0.kerb, -18.2, S0.side[0], GY_ROAD, GY_KERB, 1); vquadZ(mKerb, S0.kerb, S0.side[1], STREET.end, GY_ROAD, GY_KERB, 1);
+      quad(mKerb, [-8, GY_ROAD, S0.far], [-8, GY_KERB, S0.far], [-11, GY_KERB, 19.8], [-11, GY_ROAD, 19.8]);
+      quad(mKerb, [-11, GY_ROAD, 19.8], [-11, GY_KERB, 19.8], [-15, GY_KERB, 21.9], [-15, GY_ROAD, 21.9]);
+      quad(mKerb, [-15, GY_ROAD, 21.9], [-15, GY_KERB, 21.9], [-18.6, GY_KERB, 22.1], [-18.6, GY_ROAD, 22.1]);
+      /* the kerb at the forecourt's edge, the turning area's side */
+      vquadZ(mKerb, S0.kerb, -24.6, -18.2, GY_ROAD, GY_WAY, 1);
+      flush(streetG);
+    }
+
+    /* ---------------------------------------------- ACROSS THE ROAD: THE FIELD (the map's grass; both satellite pictures) with its
+       worn dirt paths (the map's informal paths, each where it is), the footpath along the station's foot, Lorong 25 and its
+       footpath at the field's far side, the car park toward Sims Avenue, the clump of trees and the trees along the paths
+       (the game's angsana, declared), and far off the church and Aljunied Road */
+    const FIELD = { y: GY_KERB,
+      paths: [[[47.6, 16.6], [35.8, 27.9], [31.5, 37.9], [29.1, 45.2], [21.4, 58.3], [10.3, 73.1]], [[20.4, 71.7], [26.7, 65.8], [63.6, 42.8]], [[35.8, 27.9], [36.3, 25.4], [38.6, 20.7], [40.6, 16.6]]],
+      walk: [[-18.6, 22.1], [-16.8, 26.6], [1.9, 76.2], [14.8, 110.7], [28.3, 146.4]],      // the footpath along the station's foot
+      l25: [[47.6, 77.2], [81.1, 76.8], [119.0, 77.5], [136.8, 75.1]],                         // Lorong 25 (its middle)
+      park: [[53.0, 17.6], [98.7, 16.7], [116.8, 62.2], [68.4, 62.1]] };
+    {
+      const y = FIELD.y;
+      /* the grass, in pieces that are each convex: from the far footpath to Lorong 25 and on to the church's side */
+      groundPoly(mGrass, [[-18.6, 22.1], [-11, 19.8], [-8, STREET.path], [53.0, STREET.path], [53.0, 17.6], [68.4, 62.1], [47.6, 74.8], [1.9, 76.2]], y - 0.005);
+      groundPoly(mGrass, [[1.9, 76.2], [47.6, 74.8], [140, 74.2], [160, 128], [30, 150]], y - 0.005);
+      groundPoly(mGrass, [[98.7, STREET.path], [STREET.sims - 2, STREET.path], [123, 62], [116.8, 62.2]], y - 0.005);
+      /* the worn dirt paths: soil a metre wide, its edges thinning into the grass */
+      for (const P of FIELD.paths) for (let i = 0; i < P.length - 1; i++) { strip(mDirt, P[i], P[i + 1], 1.15, y + 0.004); strip(mDirtEdge, P[i], P[i + 1], 1.9, y + 0.002); }
+      /* the concrete footpath along the station's foot, and Lorong 25's (its road and its footpath at the field's side) */
+      for (let i = 0; i < FIELD.walk.length - 1; i++) strip(mPaveC, FIELD.walk[i], FIELD.walk[i + 1], 2.0, y + 0.006);
+      /* (Lorong 25 drawn at the field's own height: the field's grass is one piece over it) */
+      for (let i = 0; i < FIELD.l25.length - 1; i++) { strip(mAsphalt, FIELD.l25[i], FIELD.l25[i + 1], 7.0, y + 0.003); strip(mPaveC, [FIELD.l25[i][0], FIELD.l25[i][1] - 4.6], [FIELD.l25[i + 1][0], FIELD.l25[i + 1][1] - 4.6], 1.8, y + 0.006); }
+      /* the car park: its asphalt, its bays (perpendicular, white), its way in from Lorong 25A */
+      groundPoly(mAsphalt, FIELD.park, y - 0.002);
+      strip(mAsphalt, [71.6, STREET.path - 0.2], [76.6, 23.0], 6.0, y - 0.001);
+      for (let k = 0; k < 9; k++) { const t = k / 8, a = [lp(55.5, 70.5, t), lp(22.0, 58.5, t)];
+        strip(mLineW, a, [a[0] + 4.8, a[1] - 0.2], 0.1, y + 0.004); strip(mLineW, [a[0] + 14.0, a[1] - 0.6], [a[0] + 18.8, a[1] - 0.8], 0.1, y + 0.004); }
+      /* THE CHURCH far off on the field's other side (the map's: four storeys, long, white): plain white walls, its windows (a few
+         lit), a pitched roof */
+      { const C0 = [56, 108], C1 = [126, 108], H = 14.5;
+        boxW(mChurch, (C0[0] + C1[0]) / 2, H / 2 + y, 123.5, C1[0] - C0[0], H, 31, 63 & ~32);
+        for (let x = C0[0] + 3; x < C1[0] - 3; x += 4.2) for (const yy of [2.2, 6.0, 9.8]) vquadZ(rng(x * 7 + yy)() < 0.2 ? mLitCurt[1] : mDarkRoom, 107.98, x, x + 1.6, yy + y, yy + 1.8 + y, -1);
+        orientQ(mRoofTile, [C0[0], H + y, 108], [C1[0], H + y, 108], [C1[0], H + 4 + y, 123.5], [C0[0], H + 4 + y, 123.5], true); }
+      /* ALJUNIED ROAD at the field's far edge (its six lanes, seen only as a band of road and its lamps' light at the far plane) */
+      strip(mAsphalt, [-30, 176], [140, 142], 22, y + 0.003);
+      flush(streetG);
+      /* the trees: the clump at the field's south-west side, a few along the station's foot and by Lorong 25 */
+      many('w4angsana', [{ x: 44, y, z: 48, ry: 0.6, s: 0.78 }, { x: 52, y, z: 58, ry: 2.2, s: 0.86 }, { x: 61, y, z: 70, ry: 4.4, s: 0.82 }, { x: 38, y, z: 63, ry: 1.3, s: 0.72 },
+        { x: 50, y, z: 86, ry: 5.0, s: 0.9 }, { x: 64, y, z: 90, ry: 0.2, s: 0.84 }, { x: 33, y, z: 84, ry: 3.1, s: 0.76 },
+        { x: -6.5, y, z: 52, ry: 1.9, s: 0.62 }, { x: 4.5, y, z: 92, ry: 4.0, s: 0.7 }, { x: 13, y, z: 120, ry: 2.6, s: 0.74 },
+        { x: 92, y, z: 70.5, ry: 3.6, s: 0.7 }, { x: 122, y, z: 81, ry: 0.9, s: 0.76 }], streetG, 0.03,
         (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) mt.color.multiplyScalar(0.42); });
     }
-    /* ---------------------------------------------- THE STREET LAMPS (made here: a tall grey pole, its curved arm, an LED
-       head over the road), on the far pavement and by the bus stop; the junction's older lamp, sodium */
-    const LAMPS = [{ x: -30, z: 13.0, f: -1, kind: 'led' }, { x: -4, z: 13.0, f: -1, kind: 'led' }, { x: 22, z: 13.0, f: -1, kind: 'led' }, { x: 48, z: 13.0, f: -1, kind: 'led' },
-      { x: 30.6, z: 5.2, f: 1, kind: 'sodium' }, { x: 41.5, z: 5.25, f: 1, kind: 'led' },
-      /* (build 13, R41: two more on the café's side of the road, on its kerb, their arms out over the road) */
-      { x: -17.0, z: 5.52, f: 1, kind: 'led' }, { x: 11.0, z: 5.52, f: 1, kind: 'led' }];
+
+    /* ---------------------------------------------- THE CARS PARKED along the far kerb and in the car park (the satellite
+       pictures' cars at the kerb; the game's sedan from episode 4 chapter 1, its lighter file, declared): each its own paint,
+       painted for the night as the street is */
+    const PARKED = [{ x: 8.8, z: 14.0, ry: -Math.PI / 2, tint: [0.55, 0.55, 0.55] }, { x: 32.6, z: 14.0, ry: Math.PI / 2, tint: [0.2, 0.2, 0.22] },
+      { x: 43.8, z: 14.05, ry: -Math.PI / 2, tint: [0.42, 0.46, 0.56] }, { x: 63.0, z: 31.5, ry: 2.8, tint: [0.5, 0.5, 0.5] }, { x: 72.5, z: 48.5, ry: 2.8, tint: [0.25, 0.26, 0.3] }];
+    for (const C of PARKED) stand('e4sedanfar', C.x, GY_ROAD + 0.01, C.z, C.ry, { parent: streetG, done: (m) => m.traverse(q => { if (!q.isMesh) return;
+      for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(C.tint[0], C.tint[1], C.tint[2]); }) });
+
+    /* ---------------------------------------------- THE TAXI STAND (the map's, "Aljunied Station", on the far footpath by its
+       bay): its pole and its yellow board (TAXI and its Chinese), a small shelter on two posts */
+    {
+      const tx = (BAYS.taxi[0] + BAYS.taxi[1]) / 2, z = STREET.far + 0.6;
+      bar(mPipe, [tx - 3.4, GY_KERB, z], [tx - 3.4, GY_KERB + 2.9, z], 0.035, 8);
+      boxW(mPipe, tx - 3.4, GY_KERB + 2.55, z, 1.12, 0.32, 0.026, 4 | 8 | 16 | 32);
+      for (const f of [-1, 1]) signZ(mSignRow, z + f * 0.016, tx - 3.4 - 0.54, tx - 3.4 + 0.54, GY_KERB + 2.41, GY_KERB + 2.69, f, SIGNCELL.board(19));
+      for (const xx of [tx - 1.2, tx + 1.2]) bar(mPipe, [xx, GY_KERB, z + 0.9], [xx, GY_KERB + 2.5, z + 0.9], 0.04, 8);
+      boxW(mRoofUnder, tx, GY_KERB + 2.56, z + 0.55, 3.2, 0.06, 1.6, 63);
+      flush(streetG);
+    }
+
+    /* ---------------------------------------------- THE STREET LAMPS (made here: a tall grey pole, its curved arm, an LED head):
+       along the far footpath of Lorong 25A, at the turning area, along Lorong 25, along Sims Avenue's kerbs */
+    const LAMPS = [{ x: 2.0, z: 16.6, f: -1 }, { x: 30.0, z: 16.6, f: -1 }, { x: 58.0, z: 16.6, f: -1 }, { x: 86.0, z: 16.6, f: -1 }, { x: -14.0, z: 21.0, f: -1 },
+      { x: 60.0, z: 72.8, f: 1, along: 'x' }, { x: 100.0, z: 72.6, f: 1, along: 'x' }, { x: 25.0, z: 154.0, f: 1, along: 'x' }, { x: 75.0, z: 145.5, f: 1, along: 'x' }]
+      .concat([-30, 0, 30, 60, 90].map((t, i) => { const [x, z] = simsAt(t, SIMS.half + 0.6); return { x, z, sims: 1 }; }))
+      .concat([-15, 15, 45, 75].map((t) => { const [x, z] = simsAt(t, -SIMS.half - 0.6); return { x, z, sims: -1 }; }))
+      .map(L => Object.assign({ kind: 'led' }, L));
     {
       for (const L of LAMPS) {
         const y0 = GY_KERB, H = 9.0;
+        /* its arm reaches out over the road: across z on Lorong 25A, across Sims Avenue's lanes there */
+        const ax = L.sims ? -L.sims * SIMS.n[0] : 0, az = L.sims ? -L.sims * SIMS.n[1] : L.f;
         lathe(mPipe, [[0.14, 0], [0.14, 0.5], [0.1, 0.6], [0.075, H - 0.3], [0.06, H]], L.x, y0, L.z, 10);
-        const pts = []; for (let i = 0; i <= 6; i++) { const a = i / 6; pts.push([L.x, y0 + H - 0.2 + Math.sin(a * Math.PI / 2) * 0.5, L.z + L.f * a * 1.9]); }
+        const pts = []; for (let i = 0; i <= 6; i++) { const a = i / 6; pts.push([L.x + ax * a * 1.9, y0 + H - 0.2 + Math.sin(a * Math.PI / 2) * 0.5, L.z + az * a * 1.9]); }
         for (let i = 0; i < pts.length - 1; i++) bar(mPipe, pts[i], pts[i + 1], 0.045, 8);
-        const hx = L.x, hz = L.z + L.f * 2.1, hy = y0 + H + 0.25;
-        rbox(L.kind === 'led' ? mPipe : mMeter, hx, hy, hz, 0.34, 0.1, 0.62, 0.03);
-        boxW(L.kind === 'led' ? mTubeOn : mBulbOn, hx, hy - 0.052, hz, 0.24, 0.003, 0.46, 32);
-        L.head = [hx, hy - 0.06, hz];
+        const hx = L.x + ax * 2.1, hz = L.z + az * 2.1, hy = y0 + H + 0.25;
+        rbox(mPipe, hx, hy, hz, 0.34, 0.1, 0.62, 0.03, Math.atan2(ax, az));
+        boxW(mTubeOn, hx, hy - 0.052, hz, 0.3, 0.003, 0.3, 32);
+        L.head = [hx, hy - 0.06, hz]; L.py = L.along ? GY_KERB + 0.01 : GY_ROAD + 0.006;
       }
       flush(streetG);
     }
-    /* (R49) THE ROAD'S NAME, as Singapore names its roads at a corner: Sims Avenue, the road Aljunied station stands over, its
-       shophouses along its south side as the café's row is; white on green (LTA's plate since the early 2000s: Wikipedia, "Road
-       signs in Singapore"), on a grey pole, at the side street's corner on the café's kerb and across the road by the hawker
-       centre's front, each plate read from both sides */
-    { const [c, x] = wCanvas(256, 64); x.fillStyle = '#0e6a45'; x.fillRect(0, 0, 256, 64); x.strokeStyle = '#e6efe9'; x.lineWidth = 3; x.strokeRect(5, 5, 246, 54);
-      x.fillStyle = '#f2f6f2'; x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Sims Ave', 128, 35);
-      const mRoad = M({ map: tex(done(THREE, c, false)), roughness: 0.55 }); mRoad.color.multiplyScalar(0.62);
-      for (const [px, pz] of [[22.75, 5.52], [-12.6, 12.85]]) {
-        bar(mPipe, [px, GY_KERB, pz], [px, GY_KERB + 2.86, pz], 0.03, 8);
-        boxW(mPipe, px, GY_KERB + 2.56, pz, 1.16, 0.32, 0.026, 4 | 8 | 16 | 32);
-        for (const f of [-1, 1]) vquadZ(mRoad, pz + f * 0.016, px - 0.56, px + 0.56, GY_KERB + 2.42, GY_KERB + 2.70, f, true); }
-      flush(streetG); }
-    /* ---------------------------------------------- THE BUS STOP (ending D): THINGS' shelter (w52busstop, its route panel
-       blank: no operator's name, v9.3), open to the road; the stop's pole of the same grey */
-    place('busstop', WK.busstop, BUS.x, BUS.y, BUS.z, 0, { parent: streetG, solid: [4.2, 1.7, 2.8] });
-    /* (build 13, R41) THE STOP'S POLE at the kerb before the shelter, its sign on both faces along the road: the stop's
-       number and the words, no operator's mark (v9.3) */
+    /* (R49, R52) THE ROADS' NAMES, as Singapore names its roads at a corner: white on green (the LTA's plate), on a grey pole, each
+       read from both sides: "Lor 25A Geylang" and "Sims Ave" at the junction's corner by the food court, "Lor 25A Geylang" again at
+       the turning area */
+    {
+      const plate = (txt) => { const [c, x] = wCanvas(320, 64); x.fillStyle = '#0e6a45'; x.fillRect(0, 0, 320, 64); x.strokeStyle = '#e6efe9'; x.lineWidth = 3; x.strokeRect(5, 5, 310, 54);
+        x.fillStyle = '#f2f6f2'; x.font = 'bold 32px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 160, 35);
+        const m = M({ map: tex(done(THREE, c, false)), roughness: 0.55 }); m.color.multiplyScalar(0.62); return m; };
+      const mL25 = plate('Lor 25A Geylang'), mSims = plate('Sims Ave');
+      const corner = simsAt(simsAlong(STREET.end + 1.4, STREET.kerb + 0.3), SIMS.half + 0.8);
+      /* (each blade parallel to the road it names: Lor 25A along x, read from Sims Avenue and the turning area; Sims Ave along
+         Sims Avenue, read from Lorong 25A) */
+      for (const [px, pz, plates] of [[corner[0], corner[1], [[mL25, 'x'], [mSims, 's']]], [-9.0, 5.35, [[mL25, 'x']]]]) {
+        bar(mPipe, [px, GY_KERB, pz], [px, GY_KERB + 3.1, pz], 0.03, 8);
+        plates.forEach(([m, along], i) => { const yy = GY_KERB + 2.86 - i * 0.36;
+          if (along === 'x') { boxW(mPipe, px, yy, pz, 1.46, 0.32, 0.026, 4 | 8 | 16 | 32); for (const f of [-1, 1]) vquadZ(m, pz + f * 0.016, px - 0.7, px + 0.7, yy - 0.14, yy + 0.14, f, true); }
+          else { const dx = SIMS.d[0] * 0.7, dz = SIMS.d[1] * 0.7, nx = SIMS.n[0] * 0.016, nz = SIMS.n[1] * 0.016;
+            for (const f of [-1, 1]) { const a = [px - dx + f * nx, yy - 0.14, pz - dz + f * nz], b = [px + dx + f * nx, yy - 0.14, pz + dz + f * nz];
+              if (f > 0) quadUV(m, b, a, [a[0], yy + 0.14, a[2]], [b[0], yy + 0.14, b[2]]); else quadUV(m, a, b, [b[0], yy + 0.14, b[2]], [a[0], yy + 0.14, a[2]]); } } });
+      }
+      flush(streetG);
+    }
+
+    /* ---------------------------------------------- SIMS AVENUE (ending D): one way, four lanes going east, from west of the
+       junction with Lorong 25A past the bus stop and Lorong 27: its lane lines, the double yellow lines at its kerbs, the bus
+       stop's yellow zigzag; its pavements; the traffic lights at the junction; the buildings along its far (south) side, two to
+       six storeys (the map's); the row facing Lorong 27 at its corner behind the stop and the back lane's mouth between */
+    const simsG = new THREE.Group(); simsG.name = 'Sims Avenue'; world.add(simsG);
+    {
+      const rr = rng(52350), y = GY_ROAD, T0 = -40, T1 = 110, Hh = SIMS.half, KW = SIMS.kerbW;
+      const Q = (t, off, yy) => { const [x, z] = simsAt(t, off); return [x, yy, z]; };
+      const band = (mat, t0, t1, o0, o1, yy) => orientQ(mat, Q(t0, o0, yy), Q(t1, o0, yy), Q(t1, o1, yy), Q(t0, o1, yy), true);
+      band(mAsphalt, T0, T1, -Hh, Hh, y);
+      /* the north pavement (the row's side) and the south one, their kerbs */
+      band(mPaveC, 6, T1, Hh, Hh + KW, GY_KERB); band(mPaveC, T0, T1, -Hh - KW, -Hh, GY_KERB);
+      band(mPaveC, T0, -6, Hh, Hh + KW, GY_KERB);
+      for (const [o, f, t0, t1] of [[Hh, 1, 6, T1], [Hh, 1, T0, -6], [-Hh, -1, T0, T1]]) { const a = Q(t0, o, y), b = Q(t1, o, y);
+        if (f > 0) quad(mKerb, a, b, [b[0], GY_KERB, b[2]], [a[0], GY_KERB, a[2]]); else quad(mKerb, b, a, [a[0], GY_KERB, a[2]], [b[0], GY_KERB, b[2]]); }
+      /* its lanes: three broken white lines between four lanes */
+      for (const o of [-Hh / 2, 0, Hh / 2]) for (let t = T0 + 2; t < T1 - 4; t += 9) strip(mLineW, simsAt(t, o), simsAt(t + 3, o), 0.12, y + 0.002);
+      /* the double yellow lines at both kerbs, broken for the bus stop's zigzag (no stopping there but buses) */
+      const BT = simsAlong(BUS.x, BUS.z);
+      for (const zo of [0.25, 0.4]) { for (const [a, b] of [[T0, -7], [7, BT - 9], [BT + 9, T1]]) strip(mLineY, simsAt(a, Hh - zo), simsAt(b, Hh - zo), 0.08, y + 0.002);
+        strip(mLineY, simsAt(T0, -Hh + zo), simsAt(T1, -Hh + zo), 0.08, y + 0.002); }
+      for (let i = 0; i < 9; i++) { const ta = BT - 9 + i * 2, o0 = Hh - 0.33 + (i % 2 ? 0.22 : -0.22), o1 = Hh - 0.33 + (i % 2 ? -0.22 : 0.22); strip(mLineY, simsAt(ta, o0), simsAt(ta + 2, o1), 0.1, y + 0.003); }
+      /* the stop line and the signalled crossing's two lines at the junction, across the road */
+      for (const t of [-9.0, -6.2, -3.6]) strip(mLineW, simsAt(t, -Hh + 0.2), simsAt(t, Hh - 0.2), t < -8 ? 0.4 : 0.16, y + 0.003);
+      /* THE TRAFFIC LIGHTS at the junction's corners: black poles, their signal heads (red lit, the others dark) */
+      for (const [t, o] of [[-2.5, Hh + 0.7], [4.0, -Hh - 0.7], [-8.0, -Hh - 0.7]]) { const [x, z] = simsAt(t, o);
+        post(mPipeBlack, x, z, 0.07, GY_KERB, GY_KERB + 3.6, 10);
+        rbox(mPipeBlack, x, GY_KERB + 3.1, z, 0.32, 0.92, 0.26, 0.04);
+        glow(x - SIMS.d[0] * 0.15, GY_KERB + 3.4, z - SIMS.d[1] * 0.15, 0.55, 0xff3018, 0.9, 'street', simsG); }
+      /* THE BUILDINGS ALONG ITS SOUTH SIDE (the map's: a church hall, a clinic, a Buddhist centre, offices and flats, two to six
+         storeys): each a block with its arcade, its shutters, its windows a few lit */
+      for (let t = T0; t < T1 - 6; ) { const w = 10 + rr() * 12, h = 3.6 * (1 + ((rr() * 4) | 0)) + 1.2, d = 14, o0 = -Hh - KW - 0.2;
+        const a = Q(t, o0, GY_KERB), b = Q(t + w - 1.2, o0, GY_KERB), mat = mFaces[(rr() * mFaces.length) | 0];
+        const ca = simsAt(t + (w - 1.2) / 2, o0 - d / 2), ry = Math.atan2(SIMS.d[0], SIMS.d[1]) + Math.PI / 2;
+        box(mat, ca[0], GY_KERB + h / 2, ca[1], w - 1.2, h, d, ry);
+        quad(mShutters[(rr() * mShutters.length) | 0], [b[0] + SIMS.n[0] * 0.02, GY_KERB, b[2] + SIMS.n[1] * 0.02], [a[0] + SIMS.n[0] * 0.02, GY_KERB, a[2] + SIMS.n[1] * 0.02], [a[0] + SIMS.n[0] * 0.02, GY_KERB + 2.8, a[2] + SIMS.n[1] * 0.02], [b[0] + SIMS.n[0] * 0.02, GY_KERB + 2.8, b[2] + SIMS.n[1] * 0.02]);
+        for (let fl = 1; fl * 3.6 + 1.2 < h; fl++) for (let s = 1.0; s < w - 2.4; s += 2.6) { const p = simsAt(t + s, o0 + 0.03), q = simsAt(t + s + 1.4, o0 + 0.03), yy = GY_KERB + fl * 3.6 + 0.6;
+          quad(rr() < 0.22 ? mLitCurt[(rr() * 2) | 0] : mDarkRoom, [q[0], yy, q[1]], [p[0], yy, p[1]], [p[0], yy + 1.5, p[1]], [q[0], yy + 1.5, q[1]]); }
+        t += w; }
+      /* THE ROW FACING LORONG 27 at its corner, behind the bus stop (the map's building there, two storeys under clay tiles): its
+         front on Sims Avenue with its arcade, shutters and upper windows; and the BACK LANE'S MOUTH between it and the corner
+         block (the lane between the two rows, as the map has it, opening onto Sims Avenue) */
+      { const t0 = simsAlong(STREET.end, STREET.way) + 26 + 6.5, t1 = t0 + 24, o0 = Hh + KW + 0.2, TOPB = 7.4;
+        const p0 = simsAt(t0, o0), p1 = simsAt(t1, o0);
+        wallXZ(mFaces[3], p0[0], p0[1], p1[0], p1[1], GY_KERB, TOPB, 1);
+        for (let s = 0.8; s < 23; s += 4.4) { const a = simsAt(t0 + s, o0 - 0.03), b = simsAt(t0 + s + 3.4, o0 - 0.03);
+          wallXZ(mShutters[(rr() * 3) | 0], a[0], a[1], b[0], b[1], GY_KERB, 2.8, 1);
+          const c = simsAt(t0 + s + 0.8, o0 - 0.03), d2 = simsAt(t0 + s + 2.4, o0 - 0.03); wallXZ(rr() < 0.3 ? mLitCurt[0] : mDarkRoom, c[0], c[1], d2[0], d2[1], 4.45, 6.0, 1); }
+        const q0 = simsAt(t0, o0 + 14), q1 = simsAt(t1, o0 + 14);
+        quad(mRoofTile, [p0[0], TOPB, p0[1]], [p1[0], TOPB, p1[1]], [q1[0], 9.4, q1[1]], [q0[0], 9.4, q0[1]]);
+        /* its side on the lane's mouth, and the corner block's back across the mouth */
+        const m0 = simsAt(t0, o0 + 16);
+        wallXZ(mRearWall, m0[0], m0[1], p0[0], p0[1], GY_KERB, TOPB, 1);
+        const k0 = simsAt(t0 - 6.5, o0), k1 = simsAt(t0 - 6.5, o0 + 16);
+        wallXZ(mRearWall, k0[0], k0[1], k1[0], k1[1], GY_KERB, TOPB, 1);
+        /* the lane's floor in its mouth, and its far end shut by a gate (the lane goes on behind it) */
+        const g0 = simsAt(t0 - 6.5, o0), g1 = simsAt(t0, o0), g2 = simsAt(t0, o0 + 16), g3 = simsAt(t0 - 6.5, o0 + 16);
+        orientQ(mLaneFloor, [g0[0], GY_LANE - 0.2, g0[1]], [g1[0], GY_LANE - 0.2, g1[1]], [g2[0], GY_LANE - 0.2, g2[1]], [g3[0], GY_LANE - 0.2, g3[1]], true);
+        wallXZ(mGrille, g3[0], g3[1], g2[0], g2[1], GY_LANE - 0.2, 2.4, 1); }
+      flush(simsG);
+      /* trees along its south pavement (the game's angsana) */
+      many('w4angsana', [[-22, -Hh - 2.4], [8, -Hh - 2.4], [38, -Hh - 2.4], [68, -Hh - 2.4], [96, -Hh - 2.4]].map(([t, o], i) => { const [x, z] = simsAt(t, o); return { x, y: GY_KERB, z, ry: i * 1.7, s: 0.66 }; }), simsG, 0.03,
+        (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) mt.color.multiplyScalar(0.42); });
+    }
+    /* ---------------------------------------------- THE BUS STOP 81011, "After Aljunied Station" (ending D), on Sims Avenue's north
+       kerb 51 m east of the junction (the map's node; the satellite pictures' shelter): THINGS' shelter (w52busstop, its route
+       panel blank: no operator's name, v9.3) open to the road; its pole at the kerb with the stop's number and its name; the
+       bollards along the kerb before it, grey with orange chevrons, as the real stops on this road have them */
+    place('busstop', WK.busstop, BUS.x, BUS.y, BUS.z, BUS.ry, { parent: simsG });
     { const [c, x] = wCanvas(128, 160); x.fillStyle = '#f2f2ee'; x.fillRect(0, 0, 128, 160); x.fillStyle = '#1e2a36'; x.fillRect(6, 6, 116, 60);
       x.fillStyle = '#f2f2ee'; x.font = 'bold 26px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('BUS', 64, 24); x.fillText('STOP', 64, 50);
       x.fillStyle = '#1e2a36'; x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.fillText('81011', 64, 108); x.font = 'bold 17px Arial, Helvetica, sans-serif'; x.fillText('Aft Aljunied Stn', 64, 140);
       const mSign = M({ map: tex(done(THREE, c, false)), roughness: 0.6 }); mSign.color.multiplyScalar(0.5);
-      const px = BUS.x - 2.6, pz = STREET.kerb - 0.35;
+      const tB = simsAlong(BUS.x, BUS.z), [px, pz] = simsAt(tB - 2.8, SIMS.half + 0.45);
       bar(mPipe, [px, GY_KERB, pz], [px, GY_KERB + 2.75, pz], 0.035, 8);
-      boxW(mPipe, px, GY_KERB + 2.27, pz, 0.025, 0.66, 0.52, 63);
-      for (const f of [-1, 1]) vquadX(mSign, px + f * 0.014, pz - 0.25, pz + 0.25, GY_KERB + 1.96, GY_KERB + 2.58, f, true);
-      flush(streetG); }
+      const nx = SIMS.n[0], nz = SIMS.n[1], dx = SIMS.d[0], dz = SIMS.d[1];
+      for (const f of [-1, 1]) { const ox = px + f * dx * 0.014, oz = pz + f * dz * 0.014, a = [ox - nx * 0.25, GY_KERB + 1.96, oz - nz * 0.25], b = [ox + nx * 0.25, GY_KERB + 1.96, oz + nz * 0.25];
+        if (f > 0) quadUV(mSign, a, b, [b[0], GY_KERB + 2.58, b[2]], [a[0], GY_KERB + 2.58, a[2]]); else quadUV(mSign, b, a, [a[0], GY_KERB + 2.58, a[2]], [b[0], GY_KERB + 2.58, b[2]]); }
+      /* the bollards before the shelter, grey, banded orange */
+      for (let s = -3.0; s <= 3.0; s += 1.5) { const [bx, bz] = simsAt(tB + s, SIMS.half + 0.35);
+        post(mBollard, bx, bz, 0.075, GY_KERB, GY_KERB + 0.95, 10); lathe(mBollardTop, [[0.075, 0], [0.06, 0.04], [0, 0.05]], bx, GY_KERB + 0.95, bz, 10); }
+      flush(simsG); }
 
-    /* ================================================================ THE MRT BEHIND THE HAWKER CENTRE (build 13, R41: "the
-       outside environment of the cafe, the mrt station and surrounding areas are incomplete and not fully built, it needs to
-       be improved much more"; his option A, R47): an elevated line along the road behind the hawker centre (x -170..170, its
-       middle at z 45.5) on piers every 30 m; its station behind the hawker centre (x -40..50: two side platforms with their
-       half-height screen doors under a long curved roof, lit for the night, its name on a board under the eave toward the
-       road: R49, a real station's, ALJUNIED, EW9 on the East West Line, an elevated station of just this kind (an island platform
-       under a segmented roof, half-height screen doors), in English, Chinese and Tamil with its line's code, no operator's or
-       network's mark, v9.3); its trains (THINGS: w52mrtlead and w52mrtmid, Meshy's,
-       six cars a train, their windows lit) on a timetable that is a pure function of its clock (trainsAt).
-       THE HEIGHT IS THE SIGHT LINE. From the café's glass (the eye 1.6 m up at z 2.5) over the front edge of the hawker
-       centre's clerestory (8.6 m at z 21) the line of sight is 17.1 m up over the near track: the rails stand at 16 m (a
-       station three storeys over the street, its concourse under the platforms), so a train's lit windows (17.9 to 18.8) and
-       the station's lit roof (21.6 to 24) clear the hawker centre's roof, and the viaduct's body stays behind it, as across a
-       real road */
-    const MRT = { z: 45.5, rail: 16.0, x0: -170, x1: 170, s0: -40, s1: 50, xs: 5, tz: [40.25, 50.75] };
+    /* ================================================================ ALJUNIED STATION (R52, as its photographs and the map have
+       it: docs/research/V30.0-ALJUNIED.md). It stands on its own line, across the view out of the café's door: its island
+       platform's middle line from behind the row on the right (its east end) to straight ahead about 120 m off (its west end),
+       a group (stnG) turned onto that line, so along its length is the group's x (a, -76..76) and across it the group's z (c,
+       + its north side, - the café's), its ground the field's. WHAT STANDS IN IT, each as the photographs show it:
+         THE CONCOURSE at the ground, 23 m wide: grey louvred walls between cream piers, a cream band over them; Exit A on its south
+           side near the west end (granite steps up to it, its teal board lit, the pylon with the name, the bank's machine dark);
+           its glass lit where its shops are
+         THE PLATFORM, an island 10.7 m wide at 7.4 m up: granite paving, its yellow line and studs, the half-height screen doors
+           (black frames, a green band along their top) along both edges, the deep blue light troughs over them with their
+           strip lights and the station's boards hung under them ("Aljunied" over its Chinese, or over its Tamil, as the real
+           ones alternate), lit for the night; its tracks either side on their beds; grey-blue panels with a rail along both
+           outer edges; a plant room in the arch at each end
+         THE ROOF: 24 bays between 25 cream ribs; each rib springs from a chunky cream knee over the concourse (5 m up, 12.4 m off
+           the middle), rises and arches over (16.2 m at its crown), bowed 2.5 m toward the east end in plan, so the roof reads
+           as overlapping segments, the "caterpillar"; the shell between the ribs white above, pale grey below, lit from the
+           platform; open at the sides between the panels and the shell's edge
+         THE BICYCLE PARK along its south side at the Lorong 25A end (two-tier racks under a teal roof, a few bicycles: the
+           game's, declared), and the racks along the footpath
+         THE VIADUCTS: each track on its own single-track girder out of each end, the two drawing apart (the map's)
+       The trains run on its two tracks on its own frame (trainsAt): the timetable as it was, each car laid on its track */
+    const STN = { ox: -23.8, oz: 49.7, ry: Math.atan2(-0.9354, 0.3536), end: 74.4, isl: 5.35, track: 7.0, bed: 9.0, edge: 11.7,
+                  wall: 11.5, knee: 12.4, span: 12.2, spring: 6.4, rise: 9.8, bow: 2.5, bays: 24, plat: 7.4, rail: 6.35, conc: 4.6, flare: 0.06 };
+    STN.cos = Math.cos(STN.ry); STN.sin = Math.sin(STN.ry);
+    /* a station point (a along, c across) in the world's x, z; and a world point in the station's a, c */
+    const stnW = (a, c) => [STN.ox + a * STN.cos + c * STN.sin, STN.oz - a * STN.sin + c * STN.cos];
+    const stnL = (x, z) => { const dx = x - STN.ox, dz = z - STN.oz; return [dx * STN.cos - dz * STN.sin, dx * STN.sin + dz * STN.cos]; };
+    /* where a track runs across the station's frame at a (its two tracks drawing apart past each end: the map's viaducts) */
+    const trackC = (k, a) => { const s = k === 0 ? -1 : 1, out = Math.max(0, Math.abs(a) - STN.end - 2); return s * (STN.track + out * STN.flare); };
+    const trackSlope = (k, a) => { const s = k === 0 ? -1 : 1; return Math.abs(a) - STN.end - 2 > 0 ? s * Math.sign(a) * STN.flare : 0; };
     const mrtG = new THREE.Group(); mrtG.name = 'the MRT'; world.add(mrtG);
+    const stnG = new THREE.Group(); stnG.name = 'Aljunied station'; stnG.position.set(STN.ox, GY_KERB, STN.oz); stnG.rotation.y = STN.ry; mrtG.add(stnG);
+    const MRT = { rail: STN.rail, x0: -200, x1: 200, s0: -STN.end, s1: STN.end, xs: 0, tz: [trackC(0, 0), trackC(1, 0)] };
     {
-      /* (an ISLAND platform between the two tracks, the tracks on the outside: photographed from the café's glass, a side
-         platform toward the road hid the train behind it completely (the eye looks up at the station from below, and the
-         near platform's edge, 17 m up at z 38, stood over a train's windows at z 44); on the outside, the near train runs
-         along the station's front edge over a low parapet, its windows in full view above the hawker centre's roof) */
-      const Z = MRT.z, R = MRT.rail, DT = R - 0.22, GB = DT - 2.1, PT = R + 1.05, EV = R + 5.6, CR = R + 8.0, RW = 8.8, HW = 4.0, OW = 7.0;
-      const mVia = M({ map: wPic(wWeather('#cfcbc2', 52500), 3.0, 3.0), roughness: 0.9 });
-      const mViaUnder = M({ map: wPic(wWeather('#a29e96', 52501), 3.0, 3.0), roughness: 0.95 });
-      const mRailM = M({ color: 0x74767a, roughness: 0.35, metalness: 0.55 });
-      const mStRoof = M({ map: wPic(wShutter([172, 176, 180], 52502), 0.4, 1.6), roughness: 0.5, metalness: 0.3 });
-      const mStClad = M({ map: wPic(wPaint('#dfe1e3', 52503, 80, 0.03), 1.2, 1.2), roughness: 0.6 });
-      const mStSteel = M({ color: 0xb4b8bc, roughness: 0.45, metalness: 0.5 });
-      for (const m of [mVia, mViaUnder, mRailM, mStRoof, mStClad, mStSteel]) m.color.multiplyScalar(0.42);
+      const S = STN, E = S.end, rr = rng(52500);
+      /* (painted for the night as the street is: its concrete and its cream at under half; its lit parts unlit pictures) */
+      const mCreamS = M({ map: wPic(wWeather('#e6dcc2', 52501), 2.4, 3.0), roughness: 0.85 });
+      const mRoofTopS = M({ map: wPic(wShutter([236, 236, 232], 52502), 0.4, 1.6), roughness: 0.5, metalness: 0.25 });
+      const mRoofUnderS = B({ map: wPic(wPaint('#d8d6d0', 52503, 60, 0.03), 2.0, 2.0), color: 0x8a8c8e });
+      const mPanelS = M({ map: wPic(wPaint('#9eb2be', 52504, 70, 0.04), 1.2, 1.2), roughness: 0.6 });
+      const mLouvreS = M({ map: wPic(wLouvre([150, 158, 162], 52505), 0.6, 0.8), roughness: 0.7 });
+      const mViaS = M({ map: wPic(wWeather('#c9c4b8', 52506), 3.0, 3.0), roughness: 0.9 });
+      const mViaUnderS = M({ map: wPic(wWeather('#9a968e', 52507), 3.0, 3.0), roughness: 0.95 });
+      const mRailS = M({ color: 0x74767a, roughness: 0.35, metalness: 0.55 });
+      const mPlantS = M({ map: wPic(wPaint('#b4c2c8', 52508, 70, 0.06), 1.2, 1.2), roughness: 0.7 });
+      const mTealS = M({ map: wPic(wShutter([40, 128, 128], 52509), 0.4, 1.4), roughness: 0.5, metalness: 0.25 });
+      const mGraniteS = M({ map: wPic(wTiles(256, 256, 4, 4, [176, 172, 164], '#8a8680', 52510, 0.06, 40), 1.2, 1.2), roughness: 0.6 });
+      for (const m of [mCreamS, mRoofTopS, mPanelS, mLouvreS, mViaS, mViaUnderS, mRailS, mPlantS, mTealS, mGraniteS]) m.color.multiplyScalar(0.45);
       /* lit for the night: painted, unlit (never a light: v9.4) */
-      const mStCeil = B({ map: wPic(wTiles(256, 256, 1, 4, [212, 216, 220], '#8a8e94', 52504, 0.03, 4), 1.2, 1.2), color: 0x868c94 });
-      const mStLamp = B({ color: 0xf4f8ff });
-      const mPlat = B({ map: wPic(wTiles(256, 256, 4, 4, [186, 184, 178], '#7a7872', 52505, 0.05, 8), 0.6, 0.6), color: 0x8e9092 });
-      const mTactile = B({ color: 0x9a8a34 });
-      const mPsd = M({ color: 0xa8c0d8, roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
-      const mConcourse = B({ map: wPic((() => { const [c, x] = wCanvas(128, 64), r = rng(52506); x.fillStyle = '#30343a'; x.fillRect(0, 0, 128, 64);
-        for (let i = 0; i < 4; i++) { const k = 0.7 + r() * 0.3; x.fillStyle = `rgb(${(214 * k) | 0},${(222 * k) | 0},${(230 * k) | 0})`; x.fillRect(i * 32 + 3, 5, 26, 54); }
-        return c; })(), 3.2, 3.6), color: 0x8a9098 });
-      /* (the station's name: R49, a real station's, Aljunied, its board on the sign sheet: mSignStation, signZ below) */
-      /* THE GROUND under it: the grass behind the hawker centre on to the housing blocks, and either side past the row opposite */
-      floor(mGrass, HAWKER.x0 - 40, 48, HAWKER.x1 + 40, 66, GY_KERB);
-      floor(mGrass, MRT.x0 - 5, HAWKER.z0, HAWKER.x0 - 40, 66, GY_KERB);
-      floor(mGrass, HAWKER.x1 + 40, HAWKER.z0, MRT.x1 + 5, 66, GY_KERB);
-      /* THE VIADUCT either side of the station: a box girder under a deck slab (the two tracks 10.5 m apart, as they run through
-         the station), its parapets; a pier every 30 m (a round-cornered column, its crosshead); the rails on their plinths the
-         whole length */
-      const span = (a, b) => {
-        const cx = (a + b) / 2, L = b - a;
-        boxW(mVia, cx, DT - 0.175, Z, L, 0.35, 2 * OW + 0.3, 1 | 2 | 16);
-        boxW(mViaUnder, cx, DT - 0.35, Z, L, 0.0, 2 * OW + 0.3, 32);
-        boxW(mVia, cx, (GB + DT - 0.35) / 2, Z, L, DT - 0.35 - GB, 9.0, 1 | 2);
-        boxW(mViaUnder, cx, GB, Z, L, 0.0, 9.0, 32);
-        for (const s of [-1, 1]) boxW(mVia, cx, DT + 0.5, Z + s * (OW + 0.05), L, 1.0, 0.2, 1 | 2 | 16);
-      };
-      span(MRT.x0, MRT.s0); span(MRT.s1, MRT.x1);
-      const pier = (x) => {
-        rbox(mVia, x, (GY_KERB + GB - 1.4) / 2, Z, 1.8, GB - 1.4 - GY_KERB, 2.6, 0.3);
-        boxW(mVia, x, GB - 0.7, Z, 2.0, 1.4, 10.4, 63 & ~16);
-      };
-      for (let x = MRT.s0 - 14; x > MRT.x0; x -= 30) pier(x);
-      for (let x = MRT.s1 + 14; x < MRT.x1; x += 30) pier(x);
-      for (const tz of MRT.tz) for (const s of [-0.7175, 0.7175]) {
-        boxW(mVia, (MRT.x0 + MRT.x1) / 2, DT + 0.03, tz + s, MRT.x1 - MRT.x0, 0.06, 0.42, 1 | 2 | 16);
-        boxW(mRailM, (MRT.x0 + MRT.x1) / 2, (DT + 0.06 + R) / 2, tz + s, MRT.x1 - MRT.x0, R - DT - 0.06, 0.07, 1 | 2 | 16);
+      const mPlatS = B({ map: wPic(wTiles(256, 256, 4, 4, [186, 184, 178], '#7a7872', 52511, 0.05, 30), 1.0, 1.0), color: 0x8e9092 });
+      const mTactileS = B({ color: 0x9a8a34 });
+      const mPsdS = M({ color: 0xa8c0d8, roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+      const mPsdTopS = B({ color: 0x1e8a4e });
+      const mTroughS = B({ color: 0x173a78 });
+      const mStripS = B({ color: 0xf4f8ff });
+      const mConcLitS = B({ map: wPic((() => { const [c, x] = wCanvas(128, 64), r = rng(52512); x.fillStyle = '#30343a'; x.fillRect(0, 0, 128, 64);
+        for (let i = 0; i < 4; i++) { const k = 0.7 + r() * 0.3; x.fillStyle = `rgb(${(226 * k) | 0},${(230 * k) | 0},${(232 * k) | 0})`; x.fillRect(i * 32 + 3, 5, 26, 54); }
+        return c; })(), 3.2, 3.6), color: 0x9aa0a6 });
+      const mShopLitS = B({ color: 0xd8dee6 });
+      const mDarkS = B({ color: 0x0c0e12 });
+      /* ---- THE CONCOURSE at the ground (c -11.5..11.5, a -E..E, y 0..4.6): its walls (louvres between cream piers, its band) */
+      floor(mGraniteS, -E, -S.wall, E, S.wall, 0.9);
+      for (const sd of [-1, 1]) {
+        const C = sd * S.wall, f = sd;
+        for (let i = 0; i < S.bays; i++) { const a0 = -E + i * (2 * E / S.bays), a1 = a0 + 2 * E / S.bays;
+          /* Exit A's bays (south side near the west end) open and lit; the shops' bays glazed and lit; the rest louvred */
+          const exitA = sd < 0 && i >= 20 && i <= 21, shop = (sd < 0 && i >= 17 && i <= 19) || (sd > 0 && i >= 16 && i <= 20);
+          if (exitA) vquadZ(mConcLitS, C - f * 0.6, a0 + 0.4, a1 - 0.4, 0.9, 3.8, f);
+          else if (shop) vquadZ(mShopLitS, C - f * 0.05, a0 + 0.4, a1 - 0.4, 0.9, 3.2, f);
+          else vquadZ(mLouvreS, C, a0 + 0.4, a1 - 0.4, 0, 3.8, f);
+          boxW(mCreamS, a0, 1.9, C, 0.8, 3.8, 0.7, 63 & ~32); }
+        boxW(mCreamS, 0, 4.2, C, 2 * E + 0.8, 0.8, 0.9, 63);                                   // the cream band over them
       }
-      /* THE STATION: the tracks' beds on either side of its island platform, their low parapets on the outside; under them its
-         concourse (a clad box, its windows lit) on columns; the platform's top (lit), its body, the yellow strip along each
-         edge, its half-height screen doors along both (a post every 2 m, glass between, a rail along their top) */
-      const S0 = MRT.s0, S1 = MRT.s1, SC = (S0 + S1) / 2, SL = S1 - S0;
-      for (const s of [-1, 1]) { boxW(mVia, SC, DT - 0.5, Z + s * (HW + OW) / 2, SL, 1.0, OW - HW, 16);
-        boxW(mVia, SC, DT + 0.5, Z + s * (OW + 0.05), SL, 1.0, 0.2, 1 | 2 | 16);
-        boxW(mVia, SC, DT - 0.5, Z + s * (OW + 0.15), SL, 1.0, 0.0, s > 0 ? 1 : 2); }
-      boxW(mViaUnder, SC, DT - 1.0, Z, SL, 0.0, 2 * OW + 0.3, 32);
-      const CY0 = 7.5, CY1 = DT - 1.0;
-      boxW(mStClad, SC, (CY0 + CY1) / 2, Z, SL - 16, CY1 - CY0, 14, 1 | 2 | 4 | 8 | 32);
-      for (const s of [-1, 1]) vquadZ(mConcourse, Z + s * 7.012, S0 + 9, S1 - 9, CY0 + 2.2, CY0 + 5.8, s);
-      for (let x = S0 + 4; x <= S1 - 4 + 1e-6; x += 12) for (const s of [-1, 1]) rbox(mVia, x, (GY_KERB + CY0) / 2, Z + s * 5.5, 1.0, CY0 - GY_KERB, 1.0, 0.15);
-      boxW(mPlat, SC, PT, Z, SL, 0.0, 2 * HW, 16);
-      boxW(mStClad, SC, PT - 0.6, Z, SL, 1.2, 2 * HW, 1 | 2 | 4 | 8);
-      for (const s of [-1, 1]) {
-        const ze = Z + s * HW;
-        boxW(mTactile, SC, PT + 0.003, ze - s * 0.45, SL, 0.0, 0.3, 16);
-        for (let x = S0 + 1; x <= S1 - 1 + 1e-6; x += 2) boxW(mStSteel, x, PT + 0.78, ze - s * 0.12, 0.08, 1.56, 0.14, 63 & ~32);
-        vquadZ(mPsd, ze - s * 0.12, S0 + 1, S1 - 1, PT, PT + 1.5, s);
-        boxW(mStSteel, SC, PT + 1.56, ze - s * 0.12, SL - 2, 0.08, 0.16, 63);
+      for (const a of [-E, E]) vquadX(mLouvreS, a, -S.wall, S.wall, 0, 4.6, a > 0 ? 1 : -1);
+      /* the structure under the platform's level: the slab and its beams, from the band up to the trackbeds */
+      boxW(mViaUnderS, 0, (S.conc + S.rail - 0.5) / 2, 0, 2 * E, S.rail - 0.5 - S.conc, 2 * S.wall, 1 | 2 | 4 | 8 | 32);
+      /* ---- THE KNEES AND THE RIBS: a chunky bracket at each rib's foot, both sides, and the rib swept over the roof */
+      const ribA = (i) => -E + i * (2 * E / S.bays);
+      const ribPt = (i, th, off = 0) => { const R = S.span + off, H = S.rise + off; return [ribA(i) - S.bow * Math.sin(th), S.spring + H * Math.sin(th), -R * Math.cos(th)]; };
+      const NTH = 18, TH0 = 0, TH1 = Math.PI;
+      for (let i = 0; i <= S.bays; i++) {
+        for (const sd of [-1, 1]) { const c0 = sd * S.wall, c1 = sd * (S.knee + 0.4);
+          /* the knee: a block over the band, its foot tapering back into the wall */
+          boxW(mCreamS, ribA(i), 5.95, (c0 + c1) / 2, 1.1, 1.3, Math.abs(c1 - c0), 63);
+          quad(mCreamS, [ribA(i) - 0.55, 5.3, c1], [ribA(i) + 0.55, 5.3, c1], [ribA(i) + 0.55, 4.6, c0 + sd * 0.3], [ribA(i) - 0.55, 4.6, c0 + sd * 0.3]);
+          quad(mCreamS, [ribA(i) + 0.55, 5.3, c1], [ribA(i) - 0.55, 5.3, c1], [ribA(i) - 0.55, 4.6, c0 + sd * 0.3], [ribA(i) + 0.55, 4.6, c0 + sd * 0.3]); }
+        /* the rib: a cream member 1.1 m wide and 0.8 deep swept along its arch from knee to knee */
+        for (let k = 0; k < NTH; k++) { const t0 = TH0 + (TH1 - TH0) * k / NTH, t1 = TH0 + (TH1 - TH0) * (k + 1) / NTH;
+          const o0 = ribPt(i, t0, 0.4), o1 = ribPt(i, t1, 0.4), n0 = ribPt(i, t0, -0.4), n1 = ribPt(i, t1, -0.4), w = 0.55;
+          quad(mCreamS, [o0[0] - w, o0[1], o0[2]], [o0[0] + w, o0[1], o0[2]], [o1[0] + w, o1[1], o1[2]], [o1[0] - w, o1[1], o1[2]]);          // its outer face
+          quad(mCreamS, [n1[0] - w, n1[1], n1[2]], [n1[0] + w, n1[1], n1[2]], [n0[0] + w, n0[1], n0[2]], [n0[0] - w, n0[1], n0[2]]);          // its inner face
+          quad(mCreamS, [n0[0] - w, n0[1], n0[2]], [o0[0] - w, o0[1], o0[2]], [o1[0] - w, o1[1], o1[2]], [n1[0] - w, n1[1], n1[2]]);          // its east side
+          quad(mCreamS, [o0[0] + w, o0[1], o0[2]], [n0[0] + w, n0[1], n0[2]], [n1[0] + w, n1[1], n1[2]], [o1[0] + w, o1[1], o1[2]]); }        // its west side
       }
-      /* THE ROOF: a long barrel from eave to eave (z +-8.8 of the middle, over both tracks), its top in profiled sheet, its
-         underside lit, its two ends open; its columns in two rows on the platform; its fascias; the lamps hung in lines
-         over the platform and over each track's edge */
-      const yAt = (dz) => EV + (CR - EV) * (1 - (dz / RW) * (dz / RW)), N = 12, X0 = S0 - 2, X1 = S1 + 2;
-      for (let i = 0; i < N; i++) {
-        const za = -RW + 2 * RW * i / N, zb = -RW + 2 * RW * (i + 1) / N, ya = yAt(za), yb = yAt(zb);
-        orientQ(mStRoof, [X0, ya + 0.14, Z + za], [X1, ya + 0.14, Z + za], [X1, yb + 0.14, Z + zb], [X0, yb + 0.14, Z + zb], true);
-        orientQ(mStCeil, [X0, ya, Z + za], [X1, ya, Z + za], [X1, yb, Z + zb], [X0, yb, Z + zb], false);
-        quad(mStClad, [X0, ya, Z + za], [X0, yb, Z + zb], [X0, yb + 0.14, Z + zb], [X0, ya + 0.14, Z + za]);
-        quad(mStClad, [X1, yb, Z + zb], [X1, ya, Z + za], [X1, ya + 0.14, Z + za], [X1, yb + 0.14, Z + zb]);
+      /* ---- THE ROOF'S SHELL between each pair of ribs: from its edge at the sides (12 m up) over the top; white metal above,
+         pale grey below (lit from the platform) */
+      const SH0 = Math.asin((12.0 - S.spring) / S.rise), SH1 = Math.PI - SH0, NS = 12;
+      for (let i = 0; i < S.bays; i++) for (let k = 0; k < NS; k++) {
+        const t0 = SH0 + (SH1 - SH0) * k / NS, t1 = SH0 + (SH1 - SH0) * (k + 1) / NS;
+        const a0 = ribPt(i, t0), a1 = ribPt(i, t1), b0 = ribPt(i + 1, t0), b1 = ribPt(i + 1, t1);
+        orientQ(mRoofTopS, [a0[0] + 0.5, a0[1] + 0.06, a0[2]], [b0[0] - 0.5, b0[1] + 0.06, b0[2]], [b1[0] - 0.5, b1[1] + 0.06, b1[2]], [a1[0] + 0.5, a1[1] + 0.06, a1[2]], true);
+        orientQ(mRoofUnderS, [a0[0] + 0.5, a0[1], a0[2]], [b0[0] - 0.5, b0[1], b0[2]], [b1[0] - 0.5, b1[1], b1[2]], [a1[0] + 0.5, a1[1], a1[2]], false); }
+      /* ---- THE PLATFORM LEVEL: the island's top (lit), its edges' yellow line and studs, the screen doors, the trackbeds and their
+         rails, the outer walkways with their grey-blue panels and rail, the plant rooms at each end */
+      boxW(mPlatS, 0, S.plat, 0, 2 * E - 6, 0.0, 2 * S.isl, 16);
+      boxW(mViaS, 0, S.plat - 0.55, 0, 2 * E - 6, 1.1, 2 * S.isl, 1 | 2 | 4 | 8);
+      for (const sd of [-1, 1]) {
+        const ce = sd * S.isl;
+        boxW(mTactileS, 0, S.plat + 0.003, ce - sd * 0.45, 2 * E - 6, 0.0, 0.3, 16);
+        /* the half-height screen doors: a post every 2 m, the glass between, the green band along their top */
+        for (let a = -E + 4; a <= E - 4 + 1e-6; a += 2) boxW(mSteel, a, S.plat + 0.78, ce - sd * 0.14, 0.08, 1.56, 0.14, 63 & ~32);
+        vquadZ(mPsdS, ce - sd * 0.14, -E + 4, E - 4, S.plat, S.plat + 1.5, sd);
+        boxW(mPsdTopS, 0, S.plat + 1.56, ce - sd * 0.14, 2 * E - 8, 0.09, 0.18, 63);
+        /* the trackbed and its rails, the outer walkway, its panels and rail */
+        boxW(mViaS, 0, S.rail - 0.45, sd * (S.isl + S.bed) / 2, 2 * E, 0.3, S.bed - S.isl, 16);
+        for (const o of [-0.7175, 0.7175]) boxW(mRailS, 0, S.rail - 0.15, sd * S.track + o, 2 * E, 0.3, 0.07, 1 | 2 | 16);
+        boxW(mViaS, 0, S.plat - 0.4, sd * (S.bed + S.edge) / 2, 2 * E, 0.8, S.edge - S.bed, 16 | 32);
+        vquadZ(mPanelS, sd * S.edge, -E, E, S.plat - 0.8, S.plat + 1.2, sd);
+        boxW(mSteelBr, 0, S.plat + 1.25, sd * S.edge, 2 * E, 0.06, 0.08, 63);
+        /* the blue light troughs over the screen doors, their lit strips under them, and the station's boards hung below */
+        boxW(mTroughS, 0, S.plat + 2.85, sd * (S.isl - 0.4), 2 * E - 10, 0.62, 0.86, 1 | 2 | 4 | 8 | 16);
+        boxW(mStripS, 0, S.plat + 2.53, sd * (S.isl - 0.4), 2 * E - 12, 0.0, 0.3, 32);
+        for (let a = -E + 16, n = 0; a < E - 10; a += 24, n++) {
+          const zh = (n + (sd > 0 ? 1 : 0)) % 2 === 0, cell = zh ? SIGNCELL.platZh : SIGNCELL.platTa;
+          boxW(mSteel, a, S.plat + 2.42, sd * (S.isl - 0.2), 1.62, 0.04, 0.05, 63);
+          signZ(mSignStation, sd * (S.isl - 0.165), a - 0.8, a + 0.8, S.plat + 1.66, S.plat + 2.36, sd, cell);
+          signZ(mSignStation, sd * (S.isl - 0.235), a - 0.8, a + 0.8, S.plat + 1.66, S.plat + 2.36, -sd, cell); }
       }
-      for (const s of [-1, 1]) {
-        boxW(mStClad, (X0 + X1) / 2, EV - 0.3, Z + s * (RW + 0.05), X1 - X0, 0.6, 0.1, 63);
-        for (let x = S0 + 2; x <= S1 - 2 + 1e-6; x += 9) bar(mStSteel, [x, PT, Z + s * 2.4], [x, yAt(2.4), Z + s * 2.4], 0.16, 8);
-        for (const dz of [1.3, 3.2, 6.4]) boxW(mStLamp, SC, yAt(dz) - 0.35, Z + s * dz, SL - 4, 0.05, 0.16, 1 | 2 | 32);
-      }
-      /* its name, on a board hung under the eave toward the road (12 m, over the café's own line: whole in ending A's last
-         frame on a phone, where 16 m over the station's middle ran out of it) */
-      boxW(mStClad, 0, EV - 1.15, Z - RW - 0.12, 12.6, 1.6, 0.14, 63);
-      signZ(mSignStation, Z - RW - 0.195, -6, 6, EV - 1.81, EV - 0.5, -1, SIGNCELL.station);
-      /* the lift and stair towers near its two ends, behind the near track (clear of the viaduct and of the row opposite's
-         backs at z 30.5), down to the street, their windows lit */
-      for (const x of [S0 + 3, S1 - 3]) { rbox(mStClad, x, (GY_KERB + PT + 3) / 2, Z - 11, 6, PT + 3.3 - GY_KERB, 7, 0.12);
-        vquadZ(mConcourse, Z - 14.512, x - 2.2, x + 2.2, 1.0, PT + 2.4, -1); }
-      flush(mrtG);
+      /* the plant rooms in the arch at each end, light grey-blue, a rail along their tops */
+      for (const sd of [-1, 1]) { const a = sd * (E - 1.6);
+        boxW(mPlantS, a, S.plat + 2.6, 0, 3.2, 5.2, 2 * S.isl - 1.0, 63 & ~32);
+        boxW(mSteelBr, a, S.plat + 5.75, 0, 3.2, 0.05, 2 * S.isl - 1.0, 1 | 2 | 16); }
+      /* ---- EXIT A on the south side near the west end: granite steps up to the concourse, the canopy over them with its lit
+         board, the pylon with the name, the bank's machine (dark: no bank's name) */
+      { const a0 = -E + 20 * (2 * E / S.bays) + 0.4, a1 = -E + 22 * (2 * E / S.bays) - 0.4, am = (a0 + a1) / 2, C = -S.wall;
+        for (let s = 0; s < 6; s++) boxW(mGraniteS, am, 0.075 + s * 0.15, C - 2.9 + s * 0.48, a1 - a0, 0.15, 0.48, 1 | 16);
+        boxW(mCreamS, am, 4.0, C - 1.4, a1 - a0 + 1.2, 0.3, 2.8, 63);
+        signZ(mSignStation, C - 2.81, am - 2.4, am + 2.4, 3.08, 3.82, -1, SIGNCELL.entrance);
+        boxW(mDarkS, am - 0.02, 3.45, C - 2.79, 4.9, 0.8, 0.02, 63);
+        /* the pylon (its square for the network's mark left plain: v9.3) and its name strip, lit */
+        const pa = a0 - 2.2, pc = C - 3.4;
+        boxW(mPanelS, pa, 2.0, pc, 1.25, 4.0, 0.3, 63 & ~32);
+        boxW(mTroughS, pa, 3.4, pc - 0.16, 0.8, 0.8, 0.02, 63);
+        signZ(mSignStation, pc - 0.162, pa - 0.56, pa + 0.56, 2.05, 2.29, -1, SIGNCELL.board(20));
+        boxW(mDarkS, a1 + 1.4, 1.0, C - 0.4, 1.1, 2.0, 0.6, 63 & ~32); }
+      flush(stnG);
       /* the platform's light on its floor, and on the tracks' beds either side */
-      pool(SC, PT + 0.012, Z, SL - 2, 2 * HW - 0.4, 0xe4ecff, 0.3, { map: rectTex, look: 'mrt', parent: mrtG });
-      for (const s of [-1, 1]) pool(SC, DT + 0.07, Z + s * (HW + OW) / 2, SL - 4, OW - HW, 0xc8d4e8, 0.16, { map: rectTex, look: 'mrt', parent: mrtG });
+      pool(0, S.plat + 0.012, 0, 2 * E - 8, 2 * S.isl - 0.4, 0xe4ecff, 0.3, { map: rectTex, look: 'mrt', parent: stnG });
+      for (const sd of [-1, 1]) pool(0, S.rail - 0.28, sd * (S.isl + S.bed) / 2, 2 * E - 8, S.bed - S.isl, 0xc8d4e8, 0.16, { map: rectTex, look: 'mrt', parent: stnG });
+      /* Exit A's light thrown down its steps and out onto the path */
+      { const am = -E + 21 * (2 * E / S.bays); pool(am, 0.012, -S.wall - 3.0, 9, 5.5, 0xdce6f0, 0.22, { look: 'mrt', parent: stnG }); }
+      /* ---- THE VIADUCTS: each track's single girder out of each end (on its piers every 25 m), drawing apart from the other;
+         a parapet along each side, the rails on top */
+      for (const k of [0, 1]) for (const sd of [-1, 1]) {
+        const segs = 16, A0 = sd * E, A1 = sd * 200;
+        for (let j = 0; j < segs; j++) {
+          const aA = lp(A0, A1, j / segs), aB = lp(A0, A1, (j + 1) / segs), cA = trackC(k, aA), cB = trackC(k, aB), hw = 2.3, yT = S.rail - 0.45, yB = yT - 1.7;
+          const P = (a, c, y) => [a, y, c];
+          orientQ(mViaS, P(aA, cA - hw, yT), P(aB, cB - hw, yT), P(aB, cB + hw, yT), P(aA, cA + hw, yT), true);
+          orientQ(mViaUnderS, P(aA, cA - hw * 0.8, yB), P(aB, cB - hw * 0.8, yB), P(aB, cB + hw * 0.8, yB), P(aA, cA + hw * 0.8, yB), false);
+          for (const s of [-1, 1]) { quad(mViaS, P(aA, cA + s * hw, yT + 0.9), P(aB, cB + s * hw, yT + 0.9), P(aB, cB + s * hw * 0.8, yB), P(aA, cA + s * hw * 0.8, yB));
+            quad(mViaS, P(aB, cB + s * hw, yT + 0.9), P(aA, cA + s * hw, yT + 0.9), P(aA, cA + s * hw * 0.8, yB), P(aB, cB + s * hw * 0.8, yB)); }
+          for (const o of [-0.7175, 0.7175]) bar(mRailS, [aA, S.rail - 0.1, cA + o], [aB, S.rail - 0.1, cB + o], 0.05, 4);
+          if (j % 2 === 1) { const ap = aB, cp = trackC(k, ap); boxW(mViaS, ap, (yB - 0.3) / 2, cp, 1.6, yB + 0.3, 1.8, 63 & ~32); boxW(mViaS, ap, yB - 0.35, cp, 1.8, 0.7, 4.2, 63 & ~16); }
+        }
+      }
+      flush(stnG);
     }
-    /* THE TRAINS: two, one on each track, six cars each (a cab car at each end, four between), laid along their group's x with
-       their front to +x; the one on the far track turned half round (it runs toward -x). Each car its own model (stand():
+    /* THE BICYCLE PARK along the station's south side at the Lorong 25A end (the photograph from the road's end: two-tier racks
+       under a teal roof, bollards banded yellow), and a few bicycles in it (the game's bicycle, declared) */
+    {
+      const S = STN, a0 = -46, a1 = -20, c = -S.wall - 1.6;
+      for (let a = a0; a <= a1; a += 3.25) bar(mPipe, [a, 0, c - 1.1], [a, 2.6, c - 1.1], 0.04, 8);
+      orientQ(M({ map: wPic(wShutter([40, 128, 128], 52520), 0.4, 1.4), roughness: 0.5, metalness: 0.25, color: 0x707070 }), [a0, 2.7, c - 1.4], [a1, 2.7, c - 1.4], [a1, 2.45, c + 1.3], [a0, 2.45, c + 1.3], true);
+      for (let a = a0 + 0.6; a < a1; a += 0.62) { bar(mSteelBr, [a, 0.05, c - 0.6], [a, 0.05, c + 0.9], 0.02, 4); bar(mSteelBr, [a, 1.05, c - 0.4], [a, 1.05, c + 0.9], 0.02, 4); }
+      for (let a = a0; a <= a1; a += 2.6) { post(mBollard, a, c - 1.7, 0.07, 0, 0.9, 10); }
+      flush(stnG);
+      for (const [a, cc, ry] of [[-41.2, c + 0.2, Math.PI / 2], [-37.5, c + 0.25, Math.PI / 2], [-29.9, c + 0.2, -Math.PI / 2]]) stand('w4bicycle', a, 0, cc, ry, { parent: stnG,
+        done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.5); }) });
+    }
+
+    /* THE TRAINS: two, one on each track, six cars each (a cab car at each end, four between), in the station's own frame (R52:
+       its x along the station, a), each car laid every frame where its track runs at its own place along it (the tracks draw
+       apart past each end, trackC), turned along it; the train going +a (west) keeps to the south track, the café's, as trains
+       keep left here; the other turned half round. Each car its own model (stand():
        nothing drawn if its file never lands), its windows lit (a pane of light laid on each of its windows, both sides, at its
        side's own width there, measured once a model), its cab's two lamps (white at the front, red at the back), its paint
        lit a little by the station's light while it is under the roof. THE TIMETABLE (trainsAt, a pure function of its clock):
@@ -1265,12 +1561,12 @@
         for (const mt of [].concat(q.material)) if (mt && mt.map && mt.emissive) { mt.emissiveMap = mt.map; mt.emissive.setScalar(0.06); mt.needsUpdate = true; carMats.push({ mt, Tn, g: m.parent }); } });
     }
     for (const Tn of TRAINS) {
-      const tg = new THREE.Group(); tg.name = 'a train'; tg.position.set(MRT.xs, MRT.rail, MRT.tz[Tn.track]); tg.rotation.y = Tn.d > 0 ? 0 : Math.PI;
-      tg.visible = false; mrtG.add(tg); Tn.g = tg;
+      const tg = new THREE.Group(); tg.name = 'a train'; tg.visible = false; stnG.add(tg); Tn.g = tg; Tn.cars = [];
       let at = CARS.reduce((a, k) => a + CARLEN[k], 0) / 2;
-      CARS.forEach((key, i) => { const L = CARLEN[key], x = at - L / 2; at -= L;
+      CARS.forEach((key, i) => { const L = CARLEN[key], off = at - L / 2; at -= L;
         const end = i === 0 ? 'head' : i === CARS.length - 1 ? 'tail' : null;
-        stand(WK[key], x, 0, 0, key === 'mrtlead' && i === 0 ? Math.PI : 0, { parent: tg, done: (m) => carDress(m, key, end, Tn) }); });
+        const cg = new THREE.Group(); cg.name = 'a car'; tg.add(cg); Tn.cars.push({ g: cg, off });
+        stand(WK[key], 0, 0, 0, key === 'mrtlead' && i === 0 ? Math.PI : 0, { parent: cg, done: (m) => carDress(m, key, end, Tn) }); });
     }
     function trainRun(tau) { const T1 = TT.vmax / TT.acc; return tau <= T1 ? 0.5 * TT.acc * tau * tau : 0.5 * TT.acc * T1 * T1 + TT.vmax * (tau - T1); }
     /* where a train's middle is at time t (null: out of the world) */
@@ -1286,11 +1582,12 @@
     let trainT = null; const _mrtV = new THREE.Vector3();
     function trainsAt(t) {
       trainT = Number.isFinite(t) ? t : null;
-      for (const Tn of TRAINS) { const x = trainT == null ? null : trainX(Tn, trainT);
-        Tn.g.visible = x != null; if (x != null) Tn.g.position.x = x; }
+      for (const Tn of TRAINS) { const mid = trainT == null ? null : trainX(Tn, trainT);
+        Tn.g.visible = mid != null; if (mid == null) continue;
+        for (const C of Tn.cars) { const a = mid + Tn.d * C.off; C.g.position.set(a, STN.rail, trackC(Tn.track, a)); C.g.rotation.y = (Tn.d > 0 ? 0 : Math.PI) - Math.atan(trackSlope(Tn.track, a)); } }
       for (const C of carMats) { if (!C.Tn.g.visible) continue; C.g.getWorldPosition(_mrtV);
         /* (0.06 out on the viaduct to 0.2 under the roof: photographed, 0.32 drew the body as bright as its lit windows) */
-        const inside = Math.min(_mrtV.x - (MRT.s0 - 6), (MRT.s1 + 6) - _mrtV.x), k = 0.06 + 0.14 * Math.max(0, Math.min(1, inside / 6));
+        const ca = stnL(_mrtV.x, _mrtV.z)[0], inside = Math.min(ca - (MRT.s0 - 6), (MRT.s1 + 6) - ca), k = 0.06 + 0.14 * Math.max(0, Math.min(1, inside / 6));
         if (Math.abs(C.mt.emissive.r - k) > 0.002) C.mt.emissive.setScalar(k); }
     }
     /* THE SOUNDS THE TIMETABLE ASKS FOR between two times (a train heard from 13 s before it stops, and as it pulls out),
@@ -1299,7 +1596,7 @@
       const out = []; if (!(t1 > t0)) return out;
       for (const Tn of TRAINS) for (const [off, arrive] of [[-13, true], [TT.dwell - 0.3, false]]) {
         const e0 = Tn.stopAt + off; let e = e0 + Math.ceil((t0 - e0) / TT.period) * TT.period; if (e <= t0) e += TT.period;
-        for (; e <= t1; e += TT.period) out.push({ arrive, d: Tn.d, x: arrive ? MRT.xs - Tn.d * 60 : MRT.xs + Tn.d * 40, z: MRT.tz[Tn.track] });
+        for (; e <= t1; e += TT.period) { const a = arrive ? MRT.xs - Tn.d * 60 : MRT.xs + Tn.d * 40, [x, z] = stnW(a, trackC(Tn.track, a)); out.push({ arrive, d: Tn.d, x, z }); }
       }
       return out;
     }
@@ -1318,38 +1615,46 @@
        its feet on the ground under it; a stander stands in its Idle_3. Where each is, is a PURE FUNCTION OF A CLOCK
        (extrasAt): the play's own (c_play.js mrtTick: the trains' clock), or a film's, laid by the film's own frame, so a
        seek, a skip and a slow phone land on one picture (v6.4). Nobody is drawn until both of its files have landed (v21.16).
-       WHERE: two walking the far pavement under the row opposite's ledges, one each way (Mr Koh, Mala); one (Jun) coming along the café's side
-       from beyond the bus stop, over the side street's mouth and down the five-foot way past the café's glass, and on past
-       the row's end; one (Ravi) waiting at the bus stop; four on the station's platform behind its screen doors; and at first light
-       (ending A, the hawker centre's tubes on) two at its stalls. The same body twice is never near itself: a platform's
-       figure is 17 m up and 45 m off */
+       WHERE (R52, the real street): Mr Koh from Sims Avenue past the bus stop, over Lorong 25A's mouth and up its far footpath to
+       the station; Mala the other way down it; Jun along the five-foot way past the café's glass to the coffee shop and on to
+       the station's footpath; Ravi waiting at the bus stop on Sims Avenue; four on the station's platform behind its screen
+       doors; and at first light two walking to the first train (the station's foot, the field's worn path). The same body
+       twice is never near itself: a platform's figure is 7 m up and 30 m off */
     const XT = { list: [], clipOf: {}, t: null };
     const XBODY = { koh: ['p5koh', 'p5kohm'], ravi: ['p4ravi', 'p4ravim'], mala: ['p4mala', 'p4malam'], jun: ['p5jun', 'p5junm'] };
-    const XPT = 16.0 + 1.05;                                   // (the station's platform top: MRT.rail + 1.05, b_world.js's PT)
+    const XPT = STN.plat;                                      // (the platform's top, in the station's own frame)
     const XWAYS = {
-      /* (the five-foot way walker's way: from the pavement past the bus stop (behind its shelter), over the side street's mouth
-         on the kerb's line clear of the gable's end, up onto the five-foot way, along it 0.9 m off the café's glass, out past
-         the row's end onto the pavement before the tall block) */
-      way: [[64, 1.6], [33.2, 1.6], [31.6, 4.6], [23.2, 5.3], [21.2, 4.1], [-37.8, 4.1], [-39.6, 5.3], [-66, 5.3]]
+      /* (R52) Jun: along the five-foot way from block B past the café's glass to the coffee shop, out over its forecourt and the
+         turning area to the station's footpath, and along it toward Exit A (started 2 m further than the old way, so he reaches the
+         café's door at the same moment of the opening) */
+      way: [[66.1, 4.1], [-14.6, 4.1], [-19.6, 8.2], [-17.6, 24.0], [-6.2, 54.0]],
+      /* Mr Koh: from Sims Avenue's north pavement, past the bus stop, over Lorong 25A's mouth at the junction, up the far footpath
+         to the turning area and along the station's footpath to Exit A */
+      far: [simsAtW(96, 8.3), simsAtW(9, 8.3), [100.6, 16.2], [-7.6, 16.2], [-16.0, 22.8], [-15.6, 26.0], [-2.0, 62.0]],
+      /* Mala: from the station's footpath down the far footpath toward Sims Avenue */
+      back: [[-2.4, 62.4], [-16.1, 25.6], [-12.0, 20.4], [-7.5, 16.0], [97.0, 16.0]],
+      /* at first light: two walking along the station's foot to its first train, one by the field's worn path */
+      dawn1: [[-6.0, 16.1], [-16.0, 22.6], [-15.6, 25.8], [-0.6, 65.0], [2.6, 74.0]],
+      dawn2: [[47.6, 16.6], [35.8, 27.9], [31.5, 37.9], [29.1, 45.2], [21.4, 58.3], [10.3, 73.1], [2.4, 76.0]]
     };
+    function simsAtW(t, off) { return [SIMS.o[0] + t * SIMS.d[0] + off * SIMS.n[0], SIMS.o[1] + t * SIMS.d[1] + off * SIMS.n[1]]; }
     const XROLES = [
       /* (the nearest role goes to Jun, the one body made in shoes (the others were made barefoot for their homes): the five-foot
          way, which the opening sees from a few metres and the play through the glass, photographed; the barefoot ones stand or
-         walk where no foot is read: the bus stop, seen only from across the road, and the far pavement) */
-      { who: 'koh', kind: 'walk', path: [[-66, 15.25], [66, 15.25]], phase: 12, gap: 34, parent: streetG },
-      { who: 'mala', kind: 'walk', path: [[66, 14.85], [-66, 14.85]], phase: 71, gap: 26, parent: streetG },
+         walk where no foot is read: the far footpath across the road, the bus stop on Sims Avenue, the platform) */
+      { who: 'koh', kind: 'walk', path: XWAYS.far, phase: 12, gap: 30, parent: streetG },
+      { who: 'mala', kind: 'walk', path: XWAYS.back, phase: 71, gap: 26, parent: streetG },
       { who: 'jun', kind: 'walk', path: XWAYS.way, phase: 18, gap: 38, parent: streetG },
-      /* (in front of the shelter's bench under its roof, looking up the road for her bus: at z 3.7 the shelter's back panel hid all
-         of her but her feet, photographed) */
-      { who: 'ravi', kind: 'stand', x: 39.4, y: GY_KERB, z: 4.95, ry: -1.2, phase: 2.0, parent: streetG },
-      { who: 'koh', kind: 'stand', x: -9.0, y: XPT, z: 42.55, ry: Math.PI, phase: 0.7, parent: mrtG },
-      { who: 'jun', kind: 'stand', x: -2.4, y: XPT, z: 42.7, ry: Math.PI - 0.3, phase: 3.1, parent: mrtG },
-      { who: 'ravi', kind: 'stand', x: 3.6, y: XPT, z: 42.6, ry: Math.PI + 0.2, phase: 5.3, parent: mrtG },
-      { who: 'mala', kind: 'stand', x: 9.4, y: XPT, z: 42.8, ry: Math.PI, phase: 1.6, parent: mrtG },
-      /* (at first light the two at the stalls are bodies not otherwise in ending A's window: Mr Koh walks past across the road there,
-         Jun along the five-foot way under it) */
-      { who: 'mala', kind: 'stand', x: -3.4, y: HAWKER.y, z: 29.35, ry: 0, phase: 4.2, when: 'dawn', parent: hawkerG },
-      { who: 'ravi', kind: 'stand', x: -18.4, y: HAWKER.y, z: 29.4, ry: 0.15, phase: 0.4, when: 'dawn', parent: hawkerG }
+      /* (Ravi waiting at the bus stop on Sims Avenue, before the shelter under its roof, looking up the road for his bus) */
+      { who: 'ravi', kind: 'stand', x: BUS.x - SIMS.n[0] * 0.9 + SIMS.d[0] * 0.6, y: GY_KERB, z: BUS.z - SIMS.n[1] * 0.9 + SIMS.d[1] * 0.6, ry: Math.atan2(-SIMS.d[0], -SIMS.d[1]), phase: 2.0, parent: simsG },
+      /* (four on the platform, in the station's own frame, waiting back from the screen doors on the café's side) */
+      { who: 'koh', kind: 'stand', x: -9.0, y: XPT, z: -2.7, ry: Math.PI, phase: 0.7, parent: stnG },
+      { who: 'jun', kind: 'stand', x: -2.4, y: XPT, z: -3.1, ry: Math.PI - 0.3, phase: 3.1, parent: stnG },
+      { who: 'ravi', kind: 'stand', x: 3.6, y: XPT, z: -2.6, ry: Math.PI + 0.2, phase: 5.3, parent: stnG },
+      { who: 'mala', kind: 'stand', x: 9.4, y: XPT, z: -3.0, ry: Math.PI, phase: 1.6, parent: stnG },
+      /* (at first light: two walking to the station's first train, the bodies not otherwise in ending A's window) */
+      { who: 'mala', kind: 'walk', path: XWAYS.dawn1, phase: 4.2, gap: 14, when: 'dawn', parent: streetG },
+      { who: 'ravi', kind: 'walk', path: XWAYS.dawn2, phase: 30.4, gap: 20, when: 'dawn', parent: streetG }
     ];
     /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
     function xtraClips(who) {
@@ -1414,7 +1719,7 @@
     /* THE PEOPLE OUTSIDE AT TIME t (null: nobody): each placed and posed from t alone */
     function extrasAt(t) {
       XT.t = Number.isFinite(t) ? t : null;
-      const dawn = lightK('hawker') > 0.5;
+      const dawn = lightK('dawn') > 0.5;
       for (const X of XT.list) {
         if (!X.ready) continue;
         const on = XT.t != null && (X.when === 'dawn' ? dawn : true);
@@ -1607,18 +1912,21 @@
       things.tillGlow = glow(TILL.x, TILL.y + 0.2, TILL.z - 0.05, 0.4, 0x8ab0ff, 0.35, 'till');
       /* the fridge's small blue light by its handle */
       glow(FRIDGE.x0 + 0.12, 1.75, FRIDGE.z1 + 0.02, 0.07, 0x60a0ff, 0.8, 'counter');
-      /* THE STREET THROUGH THE GLASS: the lamps' white and the junction's sodium laid on the floor inside in the panes'
-         shapes, and the café's own warmth thrown out across the five-foot way */
+      /* THE STREET THROUGH THE GLASS: the lamps' white laid on the floor inside in the panes' shapes, and the café's own warmth
+         thrown out across the five-foot way */
       for (const [x0, x1] of [[CAFE_IN.x0 + 0.1, -0.7], [-0.6, DOOR_FRONT.x0 - 0.05], [DOOR_FRONT.x0 + 0.05, DOOR_FRONT.x1 - 0.05]])
         pool((x0 + x1) / 2, 0.003, FZ - 0.75, x1 - x0, 1.4, 0xb8c8e0, 0.07, { map: rectTex, look: 'street' });
-      pool(-1.0, 0.0035, FZ - 1.6, 3.2, 1.6, 0xffa050, 0.035, { look: 'sodium' });
       pool(0, GY_WAY + 0.004, (STREET.z0 + STREET.way) / 2, 5.0, 1.9, 0xffb878, 0.14, { look: 'counter' });
       /* the street lamps: their glows and their pools on the road and the pavements */
-      for (const L of LAMPS) { const [hx, hy, hz] = L.head, col = L.kind === 'led' ? 0xe8f0ff : 0xffa040;
-        glow(hx, hy, hz, 1.4, col, 0.85, L.kind === 'led' ? 'street' : 'sodium', streetG);
-        pool(hx, GY_ROAD + 0.006, hz, 10, 10, L.kind === 'led' ? 0xc8d8f0 : 0xff9030, 0.26, { look: L.kind === 'led' ? 'street' : 'sodium', parent: streetG }); }
-      /* the hawker centre's tubes' light on its floor and its tables (toward dawn: the look 'hawker') */
-      for (const [x, , z] of things.hawkerTubes) pool(x, HAWKER.y + 0.004, z, 4.5, 3.4, 0xe8f2ff, 0.18, { look: 'hawker', parent: hawkerG });
+      for (const L of LAMPS) { const [hx, hy, hz] = L.head, G = L.sims ? simsG : streetG;
+        glow(hx, hy, hz, 1.4, 0xe8f0ff, 0.85, 'street', G);
+        pool(hx, L.py, hz, 10, 10, 0xc8d8f0, 0.26, { look: 'street', parent: G }); }
+      /* (R52) THE COFFEE SHOP's tubes' light on its floor, its white light out over its five-foot way and onto the road; the
+         minimart's glass lit onto its five-foot way */
+      for (const [x, , z] of things.kopiTubes) pool(x, GY_WAY + 0.008, z, 3.0, 2.6, 0xe8f2ff, 0.18, { look: 'kopi', parent: streetG });
+      pool(-13.0, GY_WAY + 0.006, 4.05, 10.4, 1.9, 0xe8f2ff, 0.22, { look: 'kopi', parent: streetG });
+      pool(-13.0, GY_ROAD + 0.007, 8.0, 12.0, 6.0, 0xd8e4f0, 0.12, { look: 'kopi', parent: streetG });
+      pool(ROWB[9].cx, GY_WAY + 0.006, 4.05, 5.0, 1.9, 0xf0f6ff, 0.2, { look: 'street', parent: streetG });
       /* the back lane's ONE lamp over the café's back door: a caged bulkhead, its glow, its pool on the lane and the bin, and
          on the wall round it */
       { const Lm = LANE.lamp;
@@ -1650,11 +1958,12 @@
        what each shows of the painted light. The world follows the sky by itself (the scene's background is a preset's
        `bg`); `worldLook(name)` forces one; `worldLight(what, k)` sets one light from a film or the play (null gives it back) */
     const LOOKS_ON = {
-      CAFE:   { counter: 1, seat: 1, till: 1, street: 1, sodium: 1, hawker: 0, lane: 1, thai: 0 },
-      STREET: { counter: 1, seat: 1, till: 1, street: 1, sodium: 1, hawker: 0, lane: 1, thai: 0 },
-      LANE:   { counter: 1, seat: 1, till: 1, street: 1, sodium: 1, hawker: 0, lane: 1, thai: 0 },
-      THAI:   { counter: 0, seat: 0, till: 0, street: 0, sodium: 0, hawker: 0, lane: 0, thai: 1 },
-      FIRST:  { counter: 1, seat: 0.6, till: 1, street: 0.35, sodium: 0.3, hawker: 1, lane: 0.6, thai: 0 }
+      /* (R52: `kopi` the coffee shop at the row's end, open late and open again at first light; `dawn` the first light's own) */
+      CAFE:   { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0 },
+      STREET: { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0 },
+      LANE:   { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0 },
+      THAI:   { counter: 0, seat: 0, till: 0, street: 0, kopi: 0, dawn: 0, lane: 0, thai: 1 },
+      FIRST:  { counter: 1, seat: 0.6, till: 1, street: 0.35, kopi: 1, dawn: 1, lane: 0.6, thai: 0 }
     };
     let lookNameW = 'CAFE';
     const lookOver = {};
@@ -1707,7 +2016,7 @@
     function worldTick(cam) {
       cam.getWorldPosition(_camW);
       const thai = _camW.x > 150;
-      thaiG.visible = thai; cafeG.visible = streetG.visible = hawkerG.visible = mrtG.visible = !thai;
+      thaiG.visible = thai; cafeG.visible = streetG.visible = simsG.visible = mrtG.visible = !thai;
       laneG.visible = !thai && (_camW.z < CAFE_IN.z0 - 0.05 || _camW.x > STREET.x1 - 0.5);
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
@@ -1886,11 +2195,10 @@
       phone:   { eye: [HX, 0.95, 0.4], at: [HX, 0.92, -0.8] },                       // Thailand: what the phone sees of Grandmaster Pho
       tap:     { eye: [TAP.x, EYE, -5.35], at: [TAP.x, 1.0, TAP.z] },                // behind the counter at the sink
       till:    { eye: [-1.1, EYE, -3.2], at: [-2.4, 1.4, -4.6] },                    // the till and the owner's shelf beside it
-      window:  { eye: [WINDOW_SEAT.x, 1.2, WINDOW_SEAT.z], at: [-0.6, 1.6, 20.0] },  // ending A: at the window, the hawker centre across the road
+      window:  { eye: [WINDOW_SEAT.x, 1.2, WINDOW_SEAT.z], at: [-9.0, 6.4, 20.0] },  // ending A: at the window, the station on the right across the field
       lane:    { eye: [3.6, GY_LANE + 1.6, -11.6], at: [1.0, 1.0, LANE.z1] },       // ending C: the back lane, the back door, the bin under the one lamp
       backdoor:{ eye: [1.55, 1.6, -7.2], at: [0.6, 0.5, -9.0] },                      // ending C: through the store to the back door
-      bus:     { eye: [BUS.x - 0.8, GY_KERB + 1.62, BUS.z + 0.2], at: [8, 1.0, 4.5] }, // ending D: at the bus stop, looking back down the road
-      busOut:  { eye: [43.0, GY_ROAD + 1.5, 9.6], at: [BUS.x, 1.0, BUS.z] },          // ending D: the stop from across the road
+      bus:     { eye: [BUS.x - SIMS.n[0] * 1.2 + SIMS.d[0] * 3.2, GY_KERB + 1.62, BUS.z - SIMS.n[1] * 1.2 + SIMS.d[1] * 3.2], at: [SIMS.o[0] - SIMS.n[0] * 3, 1.2, SIMS.o[1] - SIMS.n[1] * 3] }, // ending D: at the bus stop on Sims Avenue, looking back to the junction
       glass:   { eye: [-1.15, GY_WAY + 1.6, 4.3], at: [-1.9, 0.35, -3.9] }            // ending D: back through the glass, Darren on the floor by the till
     };
     /* where the walk test starts from (the spawn and each phase's own place), what he may walk in (the café, behind the
@@ -1905,8 +2213,8 @@
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,
                     chairUp, cupsAt, flicker, flickTick, cups: () => cupsWhere,
-                    trainsAt, trainCues, trainFilm, trainFilmT: () => trainFilmT, trainT: () => trainT, MRT, extrasAt, extrasT, extrasRead,
-                    place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, HAWKER, LANE, BUS, THAIRM, CUSHION, THAI },
+                    trainsAt, trainCues, trainFilm, trainFilmT: () => trainFilmT, trainT: () => trainT, MRT, STN, stnW, stnL, extrasAt, extrasT, extrasRead,
+                    place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, SIMS, LANE, BUS, KOPI, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 
     /* ====================================================== THE DRAWN SURFACES' HELPERS (chapter 3's own, as episode 4 and
