@@ -9557,5 +9557,17 @@ No shadowBlur anywhere: on a phone it is the slow path.
   still passed, because it was written to declare the reuse, not to judge it. The photographs showed them; recast to the
   Wai Kru's crowd. A take a body lacks is never borrowed from another (R35 to R37): where only the important people have
   the take a part wants (sitting), the part is played another way or the take is bought for a crowd body, and he is told.
-- A LEFT-HAND ROAD IS DRIVEN ON ITS LEFT: going along d, the driver's left is up x d (with y up, his right is d x up). Sims
-  Avenue's cars were laid in lanes counted from one kerb, all the same way: two of three ran on the wrong side.
+- A ROAD'S DIRECTION IS READ FROM THE RESEARCH, NEVER "CORRECTED" BY A RULE OF THUMB. Build 16's first cut ran Sims Avenue's
+  cars all east; I read that as two of them on the wrong side of a left-hand road and made the road two-way, recorded as a
+  fix. The research I had done for R52 says one way, four lanes going east (the map), and the world's own comment above SIMS
+  says it too. It came back to light only when ending D was measured as a move. Before changing what a place does, read what
+  the research and the code's own notes say it does.
+- A WAY'S TWO ENDS ARE WHERE NO LENS LOOKS. A car or a walker is shown on its way and hidden past its end, so each end is a
+  pop unless nothing sees it: build 16's measure of ending D (e5c2films.mjs MODE=seek, read for every car and person shown or
+  hidden on screen) found a walker vanishing at the far end of Lorong 25A, a car stopping short at the junction and one at
+  Sims Avenue's far end, all on screen. Now every way begins and ends past the far plane from every lens that looks that way,
+  or behind a building from all of them; a person's walk on a pavement keeps clear of what stands on it (the bus shelter is
+  1.8 m deep: measured, tools/probes/fitmeasure.mjs <key>).
+- A UNIFORM CATMULL-ROM THROUGH UNEVENLY SPACED POINTS FOLDS: where a short turn (4 m) meets a long straight run (60 m) the
+  curve overshoots and doubles back (176 degrees within a metre at the junction). Long runs are cut into even pieces first
+  (trafDense, 6 m), and the turn per metre is measured along the whole way before it is driven.

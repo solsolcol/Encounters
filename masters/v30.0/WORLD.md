@@ -267,11 +267,14 @@ hawker centre, the row opposite and the two housing slabs of §8 are gone: none 
 
 ## 10 · Build 16 (R53, 6 Dec 2026: "The outside still feels and looks very empty")
 - THE TRAFFIC (b_world.js THE TRAFFIC), a pure function of the people's clock (extrasAt calls trafficAt): Lorong 25A's loop
-  (TRAF_LOOP, Catmull-Rom through its points, a point every 0.5 m) up the northbound lane at z 11.0, round the turning area
-  under the station with a 5.5 s stop by the station's footpath (16.0, 18.6), back down the southbound lane at z 7.4: five
-  cars on one 96 s clock, 19 s apart; Sims Avenue both ways (SIMS_LANES: east along `d` at o +1.65 and +4.95, the north half,
-  the bus stop's; west at -1.65 and -4.95), eight cars, two a lane, a period a lane (34 or 38 s), spaced by phase. Left-hand as Singapore drives: going
-  along `d` the north (+n) is on the driver's left (d x up = -n, measured). The cars: e4sedanfar and e4suvfar (30,000
+  (TRAF_LOOP: its long runs cut into 6 m pieces, trafDense, then Catmull-Rom, a point every 0.5 m) in from Sims Avenue's kerb
+  lane (o +4.95) from t -125, left into the northbound lane at z 11.0, round the turning area under the station with a 5.5 s
+  stop by the station's footpath (16.0, 18.6), back down the southbound lane at z 7.4 and left onto Sims Avenue's kerb lane
+  to t 190: five cars on one 96 s clock (77 s on the way), 19 s apart, 11.5 m/s on Sims Avenue, 8.5 on Lorong 25A, 5.5 at
+  the junction's turns, 4.2 in the turning area (trafLoopV); Sims Avenue ONE WAY EAST as the real one is (SIMS_LANES: o -4.95,
+  -1.65 and +1.65, t -125 to 190), eight cars, a period a lane (36, 33, 40 s), spaced by phase; every way's ends out of
+  sight (t -125 is past the far plane from every lens that looks west; t 190 is behind the row and behind the bus stop's
+  lens). The junction's lights green. The cars: e4sedanfar and e4suvfar (30,000
   triangles each), painted per car, lamps as glow points (white 1.5 m ahead, red 0.85 m behind), the white thrown on the road
   ahead (a 2.8 x 7.5 m pool). The nose at -z (episode 4 chapter 1's own laying).
 - THE TAXIS: two sedans in the stand's bay (x 15.9 and 20.7, z 14.0), blue and white, each with a lit TAXI roof sign.

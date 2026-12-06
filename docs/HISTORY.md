@@ -9954,14 +9954,18 @@ What the baseline contains, by release:
   stands where the lens is once a world spreads past ten metres; a flat outline's facing is read from its whole area.
   BUILD 16 (6 Dec 2026), his R53 ("The outside still feels and looks very empty"), sent while build 15 was being
   photographed. THE BUILD (masters/v30.0/WORLD.md §10): the night's traffic as a pure function of the people's clock (five
-  cars round Lorong 25A's loop with a stop at the station's set-down, eight on Sims Avenue both ways, left-hand), lamps lit and
+  cars round Lorong 25A's loop with a stop at the station's set-down, in from Sims Avenue and out onto it, eight on Sims Avenue
+  one way east as the real road is), lamps lit and
   the white thrown ahead on the road; two taxis waiting in the stand's bay, their roof signs lit; the coffee shop open late
   with its two hands and two customers; a woman waiting for her lift, two at the taxi stand, a fifth on the platform; two
   motorbikes and the bins on the coffee shop's forecourt; a passing car heard at the glass (u52car). Its first photographs
   caught, and the build closed before it went live: the first cast was Amma, Ton, the woman at Grandmaster Pho's bench and a
   master in red (people the player knows, never passers-by: recast to the Wai Kru's crowd; nobody sits, as only those
-  people were made with a seated take); Sims Avenue's cars all one way, two on the wrong side for a left-hand road; a taxi's
-  yellow-green come out olive. LIVE: deploy `6b159931696b0208753c6360`; its phone pictures' follow-up (the driveway's bin
+  people were made with a seated take); a taxi's yellow-green come out olive. MY MISTAKE ON THE WAY: I made Sims Avenue
+  two-way, reading its one-way cars as on the wrong side of a left-hand road; the R52 research says one way east, and ending
+  D's measure as a move brought it back (with a walker and two cars vanishing on screen at their ways' ends, walkers through
+  the bus shelter, and a fold in the cars' way at the junction): put right in a third deploy, `6b15a389ad8a8f6c695f125d`,
+  measured clean on phone and desktop. LIVE: deploy `6b159931696b0208753c6360`; its phone pictures' follow-up (the driveway's bin
   off ending D's line; the far kerb's lot across from the door parked) `6b159e4b11f651ce8efe64b9`. Learned: a body cast as a
   passer-by is first asked who the player knows it as.
 
