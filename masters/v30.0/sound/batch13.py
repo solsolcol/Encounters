@@ -66,6 +66,12 @@ PICKS = {
  # already near); pulling out: b loudest as it starts and fading away to the end, nothing heard (a heard "We'll be right back."
  # REFUSED; c heard "Music")
  'u52mrtin': ('u52mrtin_b', -20, None), 'u52mrtout': ('u52mrtout_b', -20, None),
+ # BUILD 16 (R53, "The outside still feels and looks very empty"): a car passing the café on Lorong 25A, heard through the glass
+ # as each of the night's cars comes up the road or pulls out of the turning area (b_world.js trafficCues; c_play.js mrtTick):
+ # eleven_text_to_sound_v3, 5 s, prompt influence 0.4, two takes (node JxR9vLLC9cq0ZAPXMzIF, 33 credits). Both rise to a peak
+ # and fade to -57/-59 dB at their ends (clean); b PICKED: its peak at 3.0 s, 0.84 of it over 120 Hz (a phone plays it) against
+ # a's 0.74; nothing heard in either (an engine and tyres)
+ 'u52car': ('u52car_b', -19, None),
 }
 def run(*a): subprocess.run(list(a), check=True)
 def chans(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=channels', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.split()[0])

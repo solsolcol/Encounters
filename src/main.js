@@ -18520,6 +18520,7 @@ const STING_SAMPLE = {
   u52moto: ['u52moto', 1],          // copy, 3.32 s, cue ~0.8: the street: a motorbike passing far off
   u52mrtin: ['u52mrtin', 1],        // fx, 14.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52mrtin_b, loudest 50 ms -20 dBFS)
   u52mrtout: ['u52mrtout', 1],      // fx, 14.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52mrtout_b, loudest 50 ms -20 dBFS)
+  u52car: ['u52car', 1],            // fx, 5.04 s, cue ~0.34: build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
   u52mynah: ['u52mynah', 1],        // copy, 4.01 s, cue ~0.8: ending A: first light, mynas
   u52oof: ['u52oof', 1],            // fx, 1.36 s, cue ~0.8: the tug of war: the breath knocked out of him on a surge held through; its hit at 0.57 s
   u52pant: ['u52pant', 1],          // fx, 6.01 s, cue ~0.8: the call's start: spent against the counter, breathing hard (as after a run); its hit at 4.62 s

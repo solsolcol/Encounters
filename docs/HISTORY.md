@@ -9936,6 +9936,23 @@ What the baseline contains, by release:
   street; docs/research/V30.0-ALJUNIED.md, put to him. Learned: a debug reads the code, not only the pictures; a probe that loads one chapter fresh
   cannot see what the chapter before leaves behind: test the advance itself.
 
+  BUILD 15 (6 Dec 2026), his R52 ("Match the real aljunied, do your research , get photos, and do it properly and
+  accurately"). THE RESEARCH (docs/research/V30.0-ALJUNIED.md, "R52"): the map (OpenStreetMap), two satellite pictures, the
+  2021 street map and forty real photographs (Land Transport Guru's, Wikimedia Commons', History By Eisen's; kept on the
+  working machine only). THE BUILD: the café is No. 84 Lorong 25A Geylang, the third unit from the station's side of the
+  real 1970s three-storey row (red brick-tile bands, louvred vents, cream ledges), the coffee shop at the row's end; the open
+  field across the road with its worn paths; the station on its own line across the view, where builds 13 and 14 had a
+  hawker centre and two slab blocks that are not there; Sims Avenue and bus stop 81011 round the corner; the people on the
+  real ways; ending A's window to the first train, ending D's bus stop moved to the real one. Its first photographs beside
+  the real ones found, and the build closed before it went live: the sky's dome cut by the far plane once the lens was 10 m
+  off the origin (a dark disc in every view north: the sky now stands where the lens is); the field never drawn (its first
+  ground outline faced down: every outline now cut by ear-clipping); the station unlike its photographs (rebuilt from them:
+  wide pale ribs drawn smooth, hanging knees, the walkway's grey-blue box and railing, the edge tubes, render and framed
+  louvres, Exit A's canopy and steps, the pylon); the five-foot ways closed at the blocks' ends and two of ending D's shots
+  inside a pier; the first floor's air-conditioners over the shops' boards; nothing past the station (the ground, the
+  school's blocks); Sims Avenue's pavements bare of its trees. LIVE: deploy `6b159116157798fe4e7f0aea`. Learned: the sky
+  stands where the lens is once a world spreads past ten metres; a flat outline's facing is read from its whole area.
+
 ## The sheet, version by version
 
 **v166, PUBLISHED 5 Dec 2026** (`masters/v30.0/masterz-text-v166.xlsx`, sha256 12af1d9a...0f03cadc89; id `1yF23Af_3iUHlBlQCUx7AY6h36t8aeq0qGN-u1U5glF8`): made by `textsync export` from the tree of episode 5 chapter 2's build 13 debug (commit e5ca4f8). Against v165, exactly the rows changed: EPISODE 5 eleven rows added (`e5c2.words.objChairs`, `objCoffee`, `objAmulet`, `objSeeDarren`, `objCoffeeTable`, `hotChair`, `hotCoffee`, `hotAmuletShelf`, `hotCoffeeTable`: the closing-up phase, R43; `objLookHim`: his sight on Darren an order of its own, R38 and R44; `phiMeaning`: the one English sentence laid under the Phi's words, R46); VOICE LINES forty rows added (Master Zavier's and Darren's 38 new lines, R31, R34 to R36, R38, R39, R42; Grandmaster Pho's `ph52t5` and `ph52t6`, R44 to R47), `voice.ph52t1` changed (words, where it plays, length 13.2 s: he spoke the Phi's own language) and `voice.zv52c3` retired; every other tab unchanged. 13,367 cells read back (the six word tabs in one `get_spreadsheet` call, VOICE LINES by `get_values`, both saved by the harness to files), mismatched 0.

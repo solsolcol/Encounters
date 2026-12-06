@@ -909,14 +909,14 @@
     }
     const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
     const WARM52 = {
-      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
-      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
+      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
             'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
-      sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart'],
-      ask: ['u52moto', 'u52bus', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread', 'u52phi6']
+      sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
+      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread', 'u52phi6']
     };
     function warm(p) {
       if (!warmSounds) return;
@@ -1108,6 +1108,8 @@
         for (const c of WORLD.trainCues(t0, mrt52.t)) {
           const v = phase === 'tug' ? 0.3 : 0.45, pan = panTo(c.x, c.z);
           if (c.arrive) sfx52('u52mrtin', v, pan); else sfx52('u52mrtout', v, pan); }
+        /* (R53: each of the night's cars on Lorong 25A heard as it passes the glass, from its side, softer under the tug of war) */
+        if (WORLD.trafficCues) for (const c of WORLD.trafficCues(t0, mrt52.t)) sfx52('u52car', phase === 'tug' ? 0.2 : 0.34, panTo(c.x, c.z));
       } else if (st === 'cine') WORLD.trainsAt(WORLD.trainFilmT());
     }
     function storyTick(wdt) { ambTick(); strainTick(wdt); groanTick(); sightTick(); }

@@ -43,7 +43,26 @@
     p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those two",
     /* (R52: the real street's parked cars and the station's bicycle park) */
     e4sedanfar: "the cars parked along Lorong 25A's far kerb and in the car park (the satellite pictures' cars): episode 4 chapter 1's sedan, its lighter file, each its own paint, never seen in episode 5",
-    w4bicycle: "the bicycles in the station's bicycle park at the Lorong 25A end (its photograph): episode 4 chapter 4's bicycle against a corridor wall, never seen in episode 5"
+    w4bicycle: "the bicycles in the station's bicycle park at the Lorong 25A end (its photograph): episode 4 chapter 4's bicycle against a corridor wall, never seen in episode 5",
+    /* (R53, "The outside still feels and looks very empty": the night's traffic, the coffee shop's people, more passers-by) */
+    e4suvfar: "the dark SUV and the blue one in the night's traffic on Lorong 25A and Sims Avenue: episode 4 chapter 1's night-traffic SUV, its lighter file, its own paint each, never seen in episode 5",
+    p4amma: "Amma's body (episode 4 chapter 4, her sari and shawl, the woman who rose from her wheelchair): only its takes are read, for her sitting at a coffee shop table, talking (her own Sitting_Answering_Questions)",
+    p4ammam: "Amma's lighter body (episode 4 chapter 4), drawn for her at the coffee shop, never near the lens",
+    e4red: "the master in red at the Wai Kru (episode 4 chapter 3, his red suit): only its takes are read, for an uncle sitting across from her at the coffee shop, listening (his own Chair_Sit_Idle_M)",
+    e4redm: "his lighter body (episode 4 chapter 3), drawn at the coffee shop across the road",
+    e4devg: "a devotee at the Wai Kru (episode 4 chapter 3, the young man in the white polo with orange trim): only its takes are read, for the man at the coffee shop's drinks stall",
+    e4devgm: "his lighter body (episode 4 chapter 3), deep in the coffee shop",
+    e4devh: "a devotee at the Wai Kru (episode 4 chapter 3, the old man in glasses, his white shirt): only its takes are read, for a man at the drinks stall's counter",
+    e4devhm: "his lighter body (episode 4 chapter 3), in the coffee shop",
+    e4devc: "a devotee at the Wai Kru (episode 4 chapter 3, the young man with the sling bag): only its takes are read, for a man waiting by the station's footpath for his lift",
+    e4devcm: "his lighter body (episode 4 chapter 3), at the turning area across the road",
+    e4deve: "a devotee at the Wai Kru (episode 4 chapter 3, the auntie with grey curls): only its takes are read, for a woman waiting at the taxi stand",
+    e4devem: "her lighter body (episode 4 chapter 3), at the taxi stand across the road",
+    e4ton: "Ton's body (episode 4 chapter 3, the group's shirt, white trousers): only its takes are read, for a young man walking the far footpath down to Sims Avenue",
+    e4tonm: "Ton's lighter body (episode 4 chapter 3), drawn for that walk, across the road",
+    e4bench: "the woman from Grandmaster Pho's bench (episode 4 chapter 3, white lace, a long white skirt): only its takes are read, for a woman waiting at the taxi stand",
+    e4benchm: "her lighter body (episode 4 chapter 3), drawn at the taxi stand across the road",
+    e4moto: "two motorbikes parked on the coffee shop's forecourt: episode 4 chapter 1's underbone with its front basket, never seen in episode 5"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
@@ -1042,6 +1061,7 @@
         lathe(mPedestal, [[0.03, 0], [0.03, 0.42], [0, 0.42]], sx, 0, sz2, 8); }
       flush(tset); tset.visible = false;
       const insts = [[-16.2, -6.0], [-12.9, -6.2], [-9.8, -5.8], [-16.4, -2.4], [-12.8, -2.6], [-9.7, -2.2], [-16.0, 1.1], [-10.0, 1.2]].map(([x, z]) => [x, z, rr() * 1.6]);
+      things.kopiTables = insts;                             // (R53: where its customers sit: THE PEOPLE OUTSIDE)
       for (const mesh of tset.children) { const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, insts.length);
         insts.forEach(([x, z, r], i) => { _rq.setFromAxisAngle(_ry, r); _rm.compose(_rv.set(x, GY_WAY, z), _rq, _rs); im.setMatrixAt(i, _rm); });
         im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); streetG.add(im); owned.push(im); }
@@ -1209,10 +1229,32 @@
     /* ---------------------------------------------- THE CARS PARKED along the far kerb and in the car park (the satellite
        pictures' cars at the kerb; the game's sedan from episode 4 chapter 1, its lighter file, declared): each its own paint,
        painted for the night as the street is */
-    const PARKED = [{ x: 8.8, z: 14.0, ry: -Math.PI / 2, tint: [0.55, 0.55, 0.55] }, { x: 32.6, z: 14.0, ry: Math.PI / 2, tint: [0.2, 0.2, 0.22] },
-      { x: 43.8, z: 14.05, ry: -Math.PI / 2, tint: [0.42, 0.46, 0.56] }, { x: 63.0, z: 31.5, ry: 2.8, tint: [0.5, 0.5, 0.5] }, { x: 72.5, z: 48.5, ry: 2.8, tint: [0.25, 0.26, 0.3] }];
+    /* (R53: the kerb's cars all face the way its lane runs, north, their noses at -z: the turn PI/2 points the nose up the road) */
+    const PARKED = [{ x: 8.8, z: 14.0, ry: Math.PI / 2, tint: [0.55, 0.55, 0.55] }, { x: 32.6, z: 14.0, ry: Math.PI / 2, tint: [0.2, 0.2, 0.22] },
+      { x: 43.8, z: 14.05, ry: Math.PI / 2, tint: [0.42, 0.46, 0.56] }, { x: 63.0, z: 31.5, ry: 2.8, tint: [0.5, 0.5, 0.5] }, { x: 72.5, z: 48.5, ry: 2.8, tint: [0.25, 0.26, 0.3] }];
     for (const C of PARKED) stand('e4sedanfar', C.x, GY_ROAD + 0.01, C.z, C.ry, { parent: streetG, done: (m) => m.traverse(q => { if (!q.isMesh) return;
       for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(C.tint[0], C.tint[1], C.tint[2]); }) });
+    /* (R53) TWO TAXIS waiting in the stand's bay for fares from the station, nose up the road: the game's sedan in a taxi's blue
+       and in its pale yellow-green (two of the city's liveries' colours, no operator's name or mark: v9.3), each with its roof
+       sign lit, TAXI on both its faces; and on the coffee shop's forecourt two motorbikes parked, and the row's bins out */
+    {
+      const mTaxiSign = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(128, 48); x.fillStyle = '#f2ecd2'; x.fillRect(0, 0, 128, 48);
+        x.fillStyle = '#1c1c1c'; x.font = 'bold 30px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TAXI', 64, 26); return c; })(), false)), color: 0xd8d4c0 });
+      for (const [x, tint] of [[15.9, [0.1, 0.24, 0.62]], [20.7, [0.56, 0.64, 0.3]]]) {
+        const g = stand('e4sedanfar', x, GY_ROAD + 0.01, 14.0, Math.PI / 2, { parent: streetG, done: (m) => m.traverse(q => { if (!q.isMesh) return;
+          for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(tint[0], tint[1], tint[2]); }) });
+        const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
+        boxW(mPipeBlack, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
+        quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);
+        quadUV(mTaxiSign, [0.29, 0.03, -0.115], [-0.29, 0.03, -0.115], [-0.29, 0.21, -0.115], [0.29, 0.21, -0.115]);
+        flush(sg);
+      }
+      stand('e4moto', -23.0, GY_WAY, 3.4, 0.35, { parent: streetG, done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.55); }) });
+      stand('e4moto', -24.3, GY_WAY, 2.2, 0.2, { parent: streetG, done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.5); }) });
+      /* (the forecourt lies west of the block's cut end wall, from (-18.2, 5.2) to (-26.6, -8.0): every piece set clear of it) */
+      for (const [x, z, ry] of [[-21.0, 2.8, Math.PI / 2], [-21.4, 1.9, Math.PI / 2], [9.2, 4.4, -Math.PI / 2]])
+        stand(WK.bin || 'w52bin', x, x < 0 ? GY_WAY : GY_ROAD, z, ry, { parent: streetG, done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.6); }) });
+    }
 
     /* ---------------------------------------------- THE TAXI STAND (the map's, "Aljunied Station", on the far footpath by its
        bay): its pole and its yellow board (TAXI and its Chinese), a small shelter on two posts */
@@ -1785,7 +1827,11 @@
        doors; and at first light two walking to the first train (the station's foot, the field's worn path). The same body
        twice is never near itself: a platform's figure is 7 m up and 30 m off */
     const XT = { list: [], clipOf: {}, t: null };
-    const XBODY = { koh: ['p5koh', 'p5kohm'], ravi: ['p4ravi', 'p4ravim'], mala: ['p4mala', 'p4malam'], jun: ['p5jun', 'p5junm'] };
+    const XBODY = { koh: ['p5koh', 'p5kohm'], ravi: ['p4ravi', 'p4ravim'], mala: ['p4mala', 'p4malam'], jun: ['p5jun', 'p5junm'],
+      /* (R53: episode 4's people only, each with its lighter body: episodes 1 to 3 stay their own, FRESH; a body with no lighter
+         file would be drawn from its own, kept for that) */
+      amma: ['p4amma', 'p4ammam'], ton: ['e4ton', 'e4tonm'], bench: ['e4bench', 'e4benchm'], red: ['e4red', 'e4redm'],
+      devc: ['e4devc', 'e4devcm'], deve: ['e4deve', 'e4devem'], devg: ['e4devg', 'e4devgm'], devh: ['e4devh', 'e4devhm'] };
     const XPT = STN.plat;                                      // (the platform's top, in the station's own frame)
     const XWAYS = {
       /* (R52) Jun: along the five-foot way from block B past the café's glass to the coffee shop, out over its forecourt and the
@@ -1818,11 +1864,27 @@
       { who: 'mala', kind: 'stand', x: 9.4, y: XPT, z: -3.0, ry: Math.PI, phase: 1.6, parent: stnG },
       /* (at first light: two walking to the station's first train, the bodies not otherwise in ending A's window) */
       { who: 'mala', kind: 'walk', path: XWAYS.dawn1, phase: 4.2, gap: 14, when: 'dawn', parent: streetG },
-      { who: 'ravi', kind: 'walk', path: XWAYS.dawn2, phase: 30.4, gap: 20, when: 'dawn', parent: streetG }
+      { who: 'ravi', kind: 'walk', path: XWAYS.dawn2, phase: 30.4, gap: 20, when: 'dawn', parent: streetG },
+      /* (R53: THE COFFEE SHOP'S PEOPLE, open late: a young man in his white polo at its drinks stall, an old man in glasses at
+         the stall's counter waiting for his drink; at its front table by the road an older woman talking and an uncle in red
+         across from her listening, each on a stool in their own seated takes, their places from the tables' own
+         (things.kopiTables), her stool the one on the shop's side, so her face is to the road) */
+      { who: 'devg', kind: 'stand', x: -14.2, y: GY_WAY, z: -7.6, ry: 0, phase: 1.3, parent: streetG },
+      { who: 'devh', kind: 'stand', x: -13.4, y: GY_WAY, z: -6.55, ry: Math.PI + 0.3, phase: 2.6, parent: streetG },
+      { who: 'amma', kind: 'sit', take: 'Sitting_Answering_Questions', table: 7, side: -1, phase: 0.4, parent: streetG },
+      { who: 'red', kind: 'sit', take: 'Chair_Sit_Idle_M', table: 7, side: 1, phase: 2.2, parent: streetG },
+      /* (a young man with a sling bag waiting by the station's footpath for his lift, and an auntie at the taxi stand) */
+      { who: 'devc', kind: 'stand', x: -17.6, y: GY_KERB, z: 23.3, ry: 2.2, phase: 0.2, parent: streetG },
+      { who: 'deve', kind: 'stand', x: (BAYS.taxi[0] + BAYS.taxi[1]) / 2 - 1.3, y: GY_KERB, z: STREET.far + 1.2, ry: Math.PI - 0.2, phase: 3.4, parent: streetG },
+      /* (R53: more on the street: a young man cutting across the field by its worn path to the station, at night (first light
+         has its own walker there); a woman waiting at the taxi stand, facing the road and the way the taxis come) */
+      { who: 'ton', kind: 'walk', path: XWAYS.dawn2, phase: 9, gap: 22, when: 'night', parent: streetG },
+      { who: 'bench', kind: 'stand', x: (BAYS.taxi[0] + BAYS.taxi[1]) / 2 - 2.3, y: GY_KERB, z: STREET.far + 0.9, ry: Math.PI - 0.35, phase: 0.9, parent: streetG }
     ];
     /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
     function xtraClips(who) {
       if (!XT.clipOf[who]) XT.clipOf[who] = parseOnce(XBODY[who][0]).then(({ scene: src, animations }) => {
+        if (!XBODY[who][1]) return animations || [];          // (R53: a body with no lighter file is drawn from this one: its sheets kept)
         src.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
           const tx = m[k]; if (!tx) continue; if (tx.image && typeof tx.image.close === 'function') tx.image.close(); tx.dispose(); m[k] = null; } });
         return animations || []; });
@@ -1836,10 +1898,20 @@
         acc += L; }
       return [P[0][0], P[0][1], 0];
     }
+    /* (R53) a coffee shop table's stool for a sitter: the table's four stools (at 0.62 m, a quarter turn apart, turned with the
+       table), the one furthest toward the shop (side -1) or toward the road (side 1); [x, z, the turn that faces the table] */
+    function kopiSeat(table, side) {
+      const T = (things.kopiTables || [])[table]; if (!T) return [0, 0, 0];
+      let best = null;
+      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4, lx = Math.cos(a) * 0.62, lz = Math.sin(a) * 0.62, c = Math.cos(T[2]), sn = Math.sin(T[2]);
+        const x = T[0] + lx * c + lz * sn, z = T[1] - lx * sn + lz * c;
+        if (!best || side * (z - best[1]) > 0) best = [x, z, Math.atan2(T[0] - x, T[1] - z)]; }
+      return best;
+    }
     function mkExtra(R) {
       const g = new THREE.Group(); g.name = 'outside: ' + R.who + ' (' + R.kind + ')'; g.visible = false; (R.parent || streetG).add(g);
       const X = Object.assign({ g, ready: false, mixer: null, act: null, len: 1, speed: 1.25, L: R.path ? pathLen(R.path) : 0 }, R); XT.list.push(X);
-      const [near, mid] = XBODY[R.who];
+      const [near, mid0] = XBODY[R.who], mid = mid0 || near;
       if (!have(near) || !have(mid)) { waiting.add(have(near) ? mid : near); return X; }
       Promise.all([parseOnce(mid), xtraClips(R.who)]).then(([body, clips]) => {
         if (!alive) return;
@@ -1848,10 +1920,10 @@
           if (q.isSkinnedMesh) { q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; for (const mm of [].concat(q.material)) if (mm && mm.map) sheetOf(mid, mm.map); }
           if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) hips = q; });
         g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
-        const want = R.kind === 'stand' ? 'Idle_3' : 'Walking', c0 = clips.find(c => c.name === want);
+        const want = R.take || (R.kind === 'walk' ? 'Walking' : 'Idle_3'), c0 = clips.find(c => c.name === want);
         if (!c0) { console.warn('e5c2 outside: ' + near + ' has no take ' + want + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
         let clip = c0;
-        if (R.kind !== 'stand') {
+        if (R.kind === 'walk') {
           /* (walked on the spot: the hips' travel over the take taken out of its own copy, their sway and rise kept; the pace is
              that travel over the take's length, in metres through the armature's own frame) */
           clip = c0.clone(); const tr = clip.tracks.find(t => /Hips\.position$/.test(t.name));
@@ -1861,11 +1933,16 @@
             const sp = Math.hypot(dv.x, dv.z) / Math.max(0.1, c0.duration); X.speed = sp > 0.6 && sp < 2.2 ? sp : 1.25; X.paceRead = +sp.toFixed(3); }
         }
         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration;
+        /* (R53: A SEAT: the take's hips at its first frame measured in the group's frame, and the body moved inside the group so
+           they stand over the stool's middle, 0.1 m over its top (the stool's top 0.46); the group at the stool, turned to the
+           table: the take's own hips travel stays its own) */
+        if (R.kind === 'sit' && hips) { a.time = 0; X.mixer.update(0); m.updateMatrixWorld(true); const hp = new THREE.Vector3(); hips.getWorldPosition(hp); g.updateMatrixWorld(true); g.worldToLocal(hp);
+          m.position.x -= hp.x; m.position.z -= hp.z; m.position.y += 0.56 - hp.y; X.seatRead = [+hp.x.toFixed(3), +hp.y.toFixed(3), +hp.z.toFixed(3)]; }
         /* (these Walking takes are the library's, walked on the spot already (no travel in their hips: measured, 0): the pace is
            read from the PLANTED FOOT, as the rule for an on-the-spot take has it (v26.0): sampled through one length of the
            take, the lower foot's speed backward under the body while it stays the lower, its median the walking speed, so
            the feet keep their hold on the ground) */
-        if (R.kind !== 'stand') {
+        if (R.kind === 'walk') {
           const feet = []; m.traverse(q => { if (q.isBone && /^(mixamorig:?)?(Left|Right)Foot$/.test(q.name)) feet.push(q); });
           if (feet.length === 2) { const N = 48, v3 = new THREE.Vector3(), rows = [];
             for (let i = 0; i <= N; i++) { a.time = clip.duration * i / N; X.mixer.update(0); m.updateMatrixWorld(true);
@@ -1883,13 +1960,15 @@
     /* THE PEOPLE OUTSIDE AT TIME t (null: nobody): each placed and posed from t alone */
     function extrasAt(t) {
       XT.t = Number.isFinite(t) ? t : null;
+      trafficAt(XT.t);                                         // (R53: the traffic on the people's own clock)
       const dawn = lightK('dawn') > 0.5;
       for (const X of XT.list) {
         if (!X.ready) continue;
-        const on = XT.t != null && (X.when === 'dawn' ? dawn : true);
+        const on = XT.t != null && (X.when === 'dawn' ? dawn : X.when === 'night' ? !dawn : true);
         if (!on) { X.g.visible = false; continue; }
         const T = XT.t + (X.phase || 0);
         if (X.kind === 'stand') { X.g.position.set(X.x, X.y, X.z); X.g.rotation.y = X.ry; X.act.time = ((T % X.len) + X.len) % X.len; }
+        else if (X.kind === 'sit') { const S = X.seat || (X.seat = kopiSeat(X.table, X.side)); X.g.position.set(S[0], GY_WAY, S[1]); X.g.rotation.y = S[2]; X.act.time = ((T % X.len) + X.len) % X.len; }
         else {
           const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
           if (d > X.L) { X.g.visible = false; continue; }
@@ -1908,6 +1987,110 @@
     /* (a probe's read: who is outside, where, and whether each has landed) */
     function extrasRead() { return XT.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
       at: X.g.visible ? [+X.g.position.x.toFixed(2), +X.g.position.y.toFixed(2), +X.g.position.z.toFixed(2)] : null })); }
+
+    /* ================================================================ THE TRAFFIC (R53, 6 Dec 2026: "The outside still feels and
+       looks very empty"): Lorong 25A at night as the real one is, the station's set-down: cars up its northbound lane from
+       Sims Avenue, slowing into the turning area under the station, stopping a few seconds by the station's footpath, round
+       the turning area and back down the southbound lane; and Sims Avenue's cars going east past the bus stop. The game's own
+       cars (the sedan and the SUV, their lighter files, as episode 4 chapter 1's night traffic: declared), each its own paint,
+       its lamps lit (white ahead, red behind, its white thrown on the road before it); their glass is dark at night, as
+       episode 4's night traffic's was, so no one inside is drawn. Where each is, A PURE FUNCTION OF THE PEOPLE'S CLOCK
+       (extrasAt: play's own, or a film's), so a seek, a skip and a slow phone land on one picture (v6.4); the model's nose at
+       -z (measured: episode 4 chapter 1 laid them so) */
+    const TRAF = { list: [], t: null };
+    /* a way through points, smoothed (Catmull-Rom, a point every half metre), with its lengths along */
+    function trafWay(ctrl) {
+      const P = [];
+      for (let i = 0; i < ctrl.length - 1; i++) {
+        const p0 = ctrl[Math.max(0, i - 1)], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
+        const n = Math.max(1, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 0.5));
+        for (let k = 0; k < n; k++) { const u = k / n, u2 = u * u, u3 = u2 * u;
+          const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3);
+          P.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]); }
+      }
+      P.push(ctrl[ctrl.length - 1]);
+      const S = [0]; for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+      return { P, S, L: S[S.length - 1] };
+    }
+    function trafAt(W, s) {
+      const S = W.S, P = W.P; s = Math.max(0, Math.min(W.L, s));
+      let lo = 0, hi = S.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] <= s) lo = m; else hi = m; }
+      const u = (s - S[lo]) / Math.max(1e-6, S[hi] - S[lo]); return [lp(P[lo][0], P[hi][0], u), lp(P[lo][1], P[hi][1], u)];
+    }
+    /* the way's clock: distance along it against time, from a speed for each place on it (vOf), braking into a stop (at `stop`,
+       for `wait` s) and pulling away from it at 1.6 m/s/s; a table laid once, read by a halving search */
+    function trafClock(W, vOf, stop, wait) {
+      const ts = [0], ss = [0]; let t = 0, s = 0, held = stop == null;
+      while (s < W.L - 1e-6) {
+        let v = vOf(s);
+        if (!held) { const d = stop - s; if (d <= 0.04) { held = true; t += wait; ts.push(t); ss.push(s); continue; } v = Math.min(v, Math.max(0.45, Math.sqrt(2 * 1.6 * d))); }
+        else if (stop != null) v = Math.min(v, Math.max(0.45, Math.sqrt(2 * 1.6 * Math.max(0, s - stop))));
+        s = Math.min(W.L, s + v * 0.05); t += 0.05; ts.push(t); ss.push(s);
+      }
+      return { ts, ss, T: t };
+    }
+    function trafS(C, u) {
+      const ts = C.ts; if (u >= C.T) return null;
+      let lo = 0, hi = ts.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= u) lo = m; else hi = m; }
+      const k = (u - ts[lo]) / Math.max(1e-6, ts[hi] - ts[lo]); return lp(C.ss[lo], C.ss[hi], k);
+    }
+    /* LORONG 25A: up the northbound lane (z 11.0), round the turning area under the station (its stop by the station's
+       footpath), back down the southbound lane (z 7.4) to Sims Avenue */
+    const TRAF_LOOP = trafWay([[99, 11.0], [40, 11.0], [-2, 11.0], [-8.5, 12.2], [-12.8, 16.2], [-16.0, 18.6], [-19.4, 17.0], [-21.2, 12.8],
+                               [-19.6, 8.6], [-15.6, 6.9], [-10.5, 7.1], [-4, 7.4], [40, 7.4], [99, 7.4]]);
+    const TRAF_LOOP_STOP = (() => { let best = 0, bd = 1e9; TRAF_LOOP.P.forEach((p, i) => { const d = Math.hypot(p[0] + 16.0, p[1] - 18.6); if (d < bd) { bd = d; best = TRAF_LOOP.S[i]; } }); return best; })();
+    const TRAF_LOOP_CLOCK = trafClock(TRAF_LOOP, (s) => { const [x] = trafAt(TRAF_LOOP, s); return lp(4.2, 8.5, c01((x + 3) / 14)); }, TRAF_LOOP_STOP, 5.5);
+    /* SIMS AVENUE: east along its lanes from west of the junction to past Lorong 27 */
+    const TRAF_SIMS = [0, 1, 2].map(k => { const o = -SIMS.half + 1.65 + k * 3.3; return trafWay([simsAtW(-48, o), simsAtW(36, o), simsAtW(122, o)]); });
+    const TRAF_SIMS_CLOCK = TRAF_SIMS.map(W => trafClock(W, () => 12.5, null, 0));
+    const TRAF_CARS = [
+      { key: 'e4sedanfar', tint: [0.62, 0.62, 0.64], way: 'loop', period: 96, phase: 0, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], way: 'loop', period: 96, phase: 32, half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.44, 0.07, 0.06], way: 'loop', period: 96, phase: 64, half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.8, 0.8, 0.82], way: 0, period: 37, phase: 5, half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.18, 0.22, 0.32], way: 1, period: 43, phase: 21, half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.3, 0.3, 0.32], way: 2, period: 51, phase: 37, half: 2.2, lamp: 0.72 }
+    ];
+    const mCarHead = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const mCarTail = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const mCarBeam = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xdfe8f4, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending });
+    mats.push(mCarHead, mCarTail, mCarBeam);
+    for (const R of TRAF_CARS) {
+      const g = new THREE.Group(); g.name = 'traffic: ' + R.key; g.visible = false; (R.way === 'loop' ? streetG : simsG).add(g);
+      const lamps = (z, y, mat) => { const gl = new THREE.BufferGeometry(); gl.setAttribute('position', new THREE.Float32BufferAttribute([-0.62, y, z, 0.62, y, z], 3)); owned.push(gl);
+        const p = new THREE.Points(gl, mat); p.frustumCulled = false; g.add(p); };
+      lamps(-R.half + 0.06, R.lamp, mCarHead); lamps(R.half - 0.05, R.lamp + 0.1, mCarTail);
+      const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mCarBeam); owned.push(beam.geometry); beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
+      stand(R.key, 0, 0, 0, 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
+      TRAF.list.push(Object.assign({ g }, R, { W: R.way === 'loop' ? TRAF_LOOP : TRAF_SIMS[R.way], C: R.way === 'loop' ? TRAF_LOOP_CLOCK : TRAF_SIMS_CLOCK[R.way] }));
+    }
+    /* THE TRAFFIC AT TIME t (null: none): each car where its way's clock puts it, its nose along the way, on the road */
+    function trafficAt(t) {
+      TRAF.t = Number.isFinite(t) ? t : null;
+      for (const R of TRAF.list) {
+        if (TRAF.t == null) { R.g.visible = false; continue; }
+        const u = (((TRAF.t + R.phase) % R.period) + R.period) % R.period, s = trafS(R.C, u);
+        if (s == null) { R.g.visible = false; continue; }
+        const [x, z] = trafAt(R.W, s), [xa, za] = trafAt(R.W, s - 1.2), [xb, zb] = trafAt(R.W, s + 1.2);
+        R.g.position.set(x, GY_ROAD, z); R.g.rotation.y = Math.atan2(-(xb - xa), -(zb - za)); R.g.visible = true;
+      }
+    }
+    /* the cars heard passing the café between two times (play's: c_play.js mrtTick): a car on Lorong 25A cued as it comes up the
+       northbound lane 20 m short of the café, or pulls out of the turning area southbound 6 m short of it (the sound's own swell
+       then falls as it passes the glass), from where it is */
+    const TRAF_CUE_S = (() => { const c = [], P = TRAF_LOOP.P;
+      for (let i = 1; i < P.length; i++) { if ((P[i - 1][0] - 20) * (P[i][0] - 20) <= 0 && P[i][0] < P[i - 1][0]) c.push(TRAF_LOOP.S[i]);
+        if ((P[i - 1][0] + 6) * (P[i][0] + 6) <= 0 && P[i][0] > P[i - 1][0]) c.push(TRAF_LOOP.S[i]); }
+      return c; })();
+    function trafficCues(t0, t1) {
+      const out = []; if (!(t1 > t0) || t1 - t0 > 1) return out;
+      for (const R of TRAF.list) { if (R.way !== 'loop') continue;
+        const s0 = trafS(R.C, (((t0 + R.phase) % R.period) + R.period) % R.period), s1 = trafS(R.C, (((t1 + R.phase) % R.period) + R.period) % R.period);
+        if (s0 == null || s1 == null || s1 <= s0) continue;
+        for (const sx of TRAF_CUE_S) if (s0 < sx && sx <= s1) { const [x, z] = trafAt(R.W, sx); out.push({ x, z, key: R.key }); } }
+      return out;
+    }
+    const trafficRead = () => TRAF.list.map(R => ({ key: R.key, way: R.way, shown: R.g.visible, at: R.g.visible ? [+R.g.position.x.toFixed(1), +R.g.position.z.toFixed(1)] : null }));
 
     /* ================================================================ THE BACK LANE (ending C): narrow and concrete, a drain
        along it, the backs of both rows: grimy plaster, back doors of painted steel, barred windows, downpipes and the
@@ -2381,6 +2564,7 @@
     const WORLD = { things, look: worldLook, light: worldLight, clock: wallClockAt, frontDoor, storeDoor, backDoor, tableAt: worldTableAt, amuletAt, parcelAt, glassOn, SET, binLid,
                     chairUp, cupsAt, flicker, flickTick, cups: () => cupsWhere,
                     trainsAt, trainCues, trainFilm, trainFilmT: () => trainFilmT, trainT: () => trainT, MRT, STN, stnW, stnL, extrasAt, extrasT, extrasRead,
+                    trafficCues, trafficRead,
                     place: { CAFE_IN, STORE, COUNTER, BACKBAR, FRIDGE, BENCH, TABLE, HIS_CHAIR, WINDOW_SEAT, CLOCK, TILL, SHELF, TAP, STREET, SIMS, LANE, BUS, KOPI, THAIRM, CUSHION, THAI },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, waiting: [...waiting], hands: !!CLOCKHANDS.minute }) };
 
