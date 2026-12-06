@@ -9931,7 +9931,9 @@ What the baseline contains, by release:
   sheet drawn here: a phone may lack the fonts); Sims Ave's plates; the bus stop Aft Aljunied Stn 81011; the blocks' void
   decks, corridor lights, numbers; people outside from four existing bodies' lighter files (Mr Koh, Jun, Ravi, Mala; Jun's
   the close role, the one body in shoes), on a clock of play's or each film's. LIVE: deploys `6b14b0434c42290a2d9c9440` and
-  `6b14b540ff8593a7ab3454de`. Learned: a debug reads the code, not only the pictures; a probe that loads one chapter fresh
+  `6b14b540ff8593a7ab3454de`, then `6b14b9ac4a703e607bc54a26` (L8: the side street's ground read at every z had sunk the far
+  pavement's walkers 15 cm over its width). His R51 (is it accurate to the real Aljunied?): no, the real name on the old
+  street; docs/research/V30.0-ALJUNIED.md, put to him. Learned: a debug reads the code, not only the pictures; a probe that loads one chapter fresh
   cannot see what the chapter before leaves behind: test the advance itself.
 
 ## The sheet, version by version
