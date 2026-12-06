@@ -158,3 +158,31 @@ only from its pocket, the back lane only from the store, the lane or the side st
 ## 7 · The phone's budget, measured
 
 (section 7 is written from tools/probes/e5c2world.mjs's GL counts: see below)
+
+## 8 · Build 14 (R49, 6 Dec 2026): a real station, a Singapore street, people outside
+
+- THE STATION is Aljunied, EW9 on the East West Line: a real elevated station of just this kind (an island platform under a
+  segmented roof, half-height screen doors since 2011). Its board under the eave toward the road reads EW9 (the line's
+  green), Aljunied, 阿裕尼, அல்ஜூனிட் (Wikipedia, landtransportguru, LTA's EW9 page, read 6 Dec 2026); no operator's or
+  network's mark (v9.3). The road is Sims Avenue (its white-on-green plates at the side street's corner, x 22.75 z 5.52, and
+  across the road by the hawker centre, x -12.6 z 12.85); the bus stop is Aft Aljunied Stn, 81011.
+- THE SIGN SHEET (assets/w52signs.webp, 2048 x 1024, masters/v30.0/props/signs/make.py): every board in Chinese or Tamil drawn
+  here with this machine's fonts (a phone's canvas may have none). Its layout (b_world.js SIGNCELL): the station's board
+  (0,0)-(2048,224); the hawker centre's (0,224)-(2048,368); thirty boards of 512 x 80 from y 368, four a row: the café row's
+  six (0-5), the row opposite's twelve (6-17), the twelve stalls (18-29). Made-up Hokkien names over their trades; no brand
+  (the coffee shop is an eating house: "Kopitiam" is a chain's name), no telephone number.
+- THE HOUSING BLOCKS (slab()): each to a roof storey over its last corridor (H + 2.7), its number painted there at both ends
+  of its face and on its end walls (44 behind the hawker centre, 51 past the bus stop); every corridor's lights on, a white
+  strip every 3.9 m behind the parapet; its ground floor an open void deck on pillars, its tubes on.
+- THE PEOPLE OUTSIDE (b_world.js XROLES, extrasAt): four bodies of episode 4, each drawn from its lighter file (8,300
+  triangles, a 1024 sheet), its Walking and Idle_3 read from its near file by bone name (that body never in the scene, its
+  sheets let go at once), declared in reuseInEpisode. Mr Koh (red polo) walks the far pavement at z 15.25 toward +x; Mala
+  (yellow kurta) at z 14.85 toward -x; Jun (white tee, the one body in shoes) from beyond the bus stop behind its shelter,
+  over the side street's mouth on the kerb's line, up onto the five-foot way at z 4.1 (0.9 m off the café's glass) and on
+  past the row's end; Ravi (navy polo) waits at the bus stop (x 39.4, z 4.95, looking up the road); four stand on the
+  platform behind its screen doors (z 42.6, x -9 to 9.4); at first light (the hawker centre's tubes on) Mala at the drinks
+  stall and Ravi at the chicken rice. Walkers walk on the spot (the library's takes already do), carried along their way at
+  the pace their planted foot gives (1.24 to 1.35 m/s), their feet on flatGround eased over a stride. THEIR CLOCK: the
+  trains' in play (c_play.js mrtTick), each film's own in its frame (c_yfilm.js xtraFilm: the opening's 24.8 puts Jun before
+  the café's door as its first picture comes up; ending A's 1 Mr Koh past the hawker centre in the window's shot; ending D's
+  47 Jun down the row as the door opens).
