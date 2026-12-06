@@ -436,14 +436,14 @@
     w4angsana: "the angsana trees on the grass by the bus stop and along the far pavement (a Singapore road's shade tree): episode 4 chapter 4's estate tree, never seen in episode 5",
     e4banana: "the banana plants in Grandmaster Pho's garden in Thailand, dark through his window: episode 4 chapter 1's (his Thailand)",
     /* (R49: the people outside, each from its lighter body, its takes read from its near file: b_world.js THE PEOPLE OUTSIDE) */
-    p5koh: "Mr Koh's body (episode 4 chapter 5, the devotee in the red polo): only its takes are read, for a man walking the far pavement, one on the station's platform and one at a stall at first light (R49: people outside, no new model)",
-    p5kohm: "Mr Koh's lighter body (episode 4 chapter 5), drawn for those three, far from the café and from each other",
-    p4ravi: "Ravi's body (episode 4 chapter 4, Amma's son in the navy polo): only its takes are read, for a man walking along the café's side and down the five-foot way past its glass, one on the platform and one at a stall at first light (R49)",
-    p4ravim: "Ravi's lighter body (episode 4 chapter 4), drawn for those three",
-    p4mala: "Mala's body (episode 4 chapter 4, Amma's daughter in the yellow kurta): only its takes are read, for a woman walking the far pavement and one on the platform (R49)",
-    p4malam: "Mala's lighter body (episode 4 chapter 4), drawn for those two",
-    p5jun: "Jun's body (episode 4 chapter 5, the second follower in the white tee): only its takes are read, for a young man waiting at the bus stop and one on the platform (R49)",
-    p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those two"
+    p5koh: "Mr Koh's body (episode 4 chapter 5, the devotee in the red polo): only its takes are read, for a man walking the far pavement and one on the station's platform (R49: people outside, no new model)",
+    p5kohm: "Mr Koh's lighter body (episode 4 chapter 5), drawn for those two, far from the café and from each other",
+    p4ravi: "Ravi's body (episode 4 chapter 4, Amma's son in the navy polo): only its takes are read, for a man walking along the café's side and down the five-foot way past its glass and one on the platform (R49)",
+    p4ravim: "Ravi's lighter body (episode 4 chapter 4), drawn for those two",
+    p4mala: "Mala's body (episode 4 chapter 4, Amma's daughter in the yellow kurta): only its takes are read, for a woman walking the far pavement, one on the platform and one at a stall at first light (R49)",
+    p4malam: "Mala's lighter body (episode 4 chapter 4), drawn for those three",
+    p5jun: "Jun's body (episode 4 chapter 5, the second follower in the white tee): only its takes are read, for a young man waiting at the bus stop, one on the platform and one at a stall at first light (R49)",
+    p5junm: "Jun's lighter body (episode 4 chapter 5), drawn for those three"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
@@ -4389,8 +4389,10 @@
       { who: 'jun', kind: 'stand', x: -2.4, y: XPT, z: 42.7, ry: Math.PI - 0.3, phase: 3.1, parent: mrtG },
       { who: 'ravi', kind: 'stand', x: 3.6, y: XPT, z: 42.6, ry: Math.PI + 0.2, phase: 5.3, parent: mrtG },
       { who: 'mala', kind: 'stand', x: 9.4, y: XPT, z: 42.8, ry: Math.PI, phase: 1.6, parent: mrtG },
-      { who: 'koh', kind: 'stand', x: -3.4, y: HAWKER.y, z: 29.35, ry: 0, phase: 4.2, when: 'dawn', parent: hawkerG },
-      { who: 'ravi', kind: 'stand', x: -18.4, y: HAWKER.y, z: 29.4, ry: 0.15, phase: 0.4, when: 'dawn', parent: hawkerG }
+      /* (at first light the two at the stalls are bodies not otherwise in ending A's window: Mr Koh walks past across the road there,
+         Ravi along the five-foot way under it) */
+      { who: 'mala', kind: 'stand', x: -3.4, y: HAWKER.y, z: 29.35, ry: 0, phase: 4.2, when: 'dawn', parent: hawkerG },
+      { who: 'jun', kind: 'stand', x: -18.4, y: HAWKER.y, z: 29.4, ry: 0.15, phase: 0.4, when: 'dawn', parent: hawkerG }
     ];
     /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
     function xtraClips(who) {
@@ -8326,7 +8328,11 @@
        film's places; each now the film the plan's 5, 8 and 10 describe, directed shot by shot: build 3 on). A film here is { begin(api, s), frame(t), end() }; its clock is z_tail.js's or y_endings.js's */
     /* (R49: THE PEOPLE OUTSIDE by each film's own clock (b_world.js extrasAt): each film its own start on their clock, so a seek,
        a skip and a slow phone land on one picture, and its walkers are where its shots look) */
-    const XFILM = { stub: 0, open: 16, turn: 40, call: 80, teach: 140, endA: 200, endB: 240, endC: 260, endD: 300 };
+    /* (open 26.5: Ravi, coming along the five-foot way, passes the café's front as the opening's street shot comes up (4.4 s)
+       and is gone left of the door's frame by the door's shot (8.6 s), never through its talk; endA 1: Mr Koh walks past the
+       hawker centre across the window's shot at first light (33.5 to 45 s), Mala in her gap; endD 300: nobody near the bus
+       stop's eye but Jun waiting behind it, Ravi far down the five-foot way through the glass shot) */
+    const XFILM = { stub: 0, open: 26.5, turn: 40, call: 80, teach: 140, endA: 1, endB: 240, endC: 260, endD: 300 };
     function xtraFilm(name, t) { if (WORLD.extrasAt) WORLD.extrasAt((XFILM[name] || 0) + t); }
     const FP = FILMPLACE;
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 60, fd: 50, cut: true }, o);
