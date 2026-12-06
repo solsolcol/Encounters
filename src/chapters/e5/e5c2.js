@@ -4564,12 +4564,18 @@
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
     }
+    /* (R50's code review, F1: a hook let go only while it is the HEAD of the chain. rebuildStage builds the next chapter with no
+       frame after the last one's dispose, so the next chapter wraps a dead hook; the old test, `!== prevBR`, then set the
+       chain back past the NEW chapter's hook at its first frame: arriving from episode 5 chapter 1, this world stopped
+       following its lens after one frame (dbg-hookchain, measured). Episode 4 chapter 5's test, `=== its own`; and dispose
+       gives it back while it is the head (d_play.js)) */
     const prevBR = scene.onBeforeRender;
-    scene.onBeforeRender = function (r, s, cam, rt) {
-      if (!alive) { if (scene.onBeforeRender !== prevBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
+    const worldBR = function (r, s, cam, rt) {
+      if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
       try { worldTick(cam); } catch (e) { console.warn('e5c2 worldTick', e); }
       return prevBR.call(this, r, s, cam, rt);
     };
+    scene.onBeforeRender = worldBR;
     worldLook('CAFE');
 
     /* ---------------------------------------------- the things the films and the play turn (each a pure setting of its
@@ -9076,6 +9082,8 @@
 
     function dispose() {
       alive = false;
+      /* (R50, F1: the world's hook given back while it is the head) */
+      if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR;
       flRestore(true);                                         // (the hands' root as the engine had it, his arms given back: c_play.js R17)
       const geos = new Set(), ms = new Set();
       world.traverse(o => {

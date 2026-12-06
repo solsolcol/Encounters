@@ -69,7 +69,7 @@ REUSED_SOUNDS = set()
 
 # the chapter a //@@COPY marker copies from, pinned
 COPY_FROM = {
-    'COPY': ('src/chapters/e5/e5c1.js', '869f385e7559d6aebca4592203d25fd83f411e9f'),   # episode 5 chapter 1 as at 4 Dec 2026 (v29.1's tree)
+    'COPY': ('src/chapters/e5/e5c1.js', 'f4b285de092498dbfc2404dcdc905e5294918aa3'),   # episode 5 chapter 1 as at 6 Dec 2026 (v29.1's tree and R50's F1: its world hook's test, lines 4942-4943, outside every range copied here)
 }
 
 # (old, new): each `old` must occur exactly once in the assembled text

@@ -64,6 +64,8 @@
 
     function dispose() {
       alive = false;
+      /* (R50, F1: the world's hook given back while it is the head) */
+      if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR;
       flRestore(true);                                         // (the hands' root as the engine had it, his arms given back: c_play.js R17)
       const geos = new Set(), ms = new Set();
       world.traverse(o => {

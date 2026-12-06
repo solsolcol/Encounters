@@ -1877,8 +1877,8 @@
       if (his && lookNameW === 'DAWN') sunBeamsFace(_camW);
     }
     const prevBR = scene.onBeforeRender;
-    scene.onBeforeRender = function (r, s, cam, rt) {
-      if (!alive) { if (scene.onBeforeRender !== prevBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
+    scene.onBeforeRender = function worldBR(r, s, cam, rt) {
+      if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
       try { worldTick(cam); } catch (e) { console.warn('e5c1 worldTick', e); }
       return prevBR.call(this, r, s, cam, rt);
     };
