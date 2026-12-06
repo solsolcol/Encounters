@@ -1234,7 +1234,10 @@
        painted for the night as the street is */
     /* (R53: the kerb's cars all face the way its lane runs, north, their noses at -z: the turn PI/2 points the nose up the road) */
     const PARKED = [{ x: 8.8, z: 14.0, ry: Math.PI / 2, tint: [0.55, 0.55, 0.55] }, { x: 32.6, z: 14.0, ry: Math.PI / 2, tint: [0.2, 0.2, 0.22] },
-      { x: 43.8, z: 14.05, ry: Math.PI / 2, tint: [0.42, 0.46, 0.56] }, { x: 63.0, z: 31.5, ry: 2.8, tint: [0.5, 0.5, 0.5] }, { x: 72.5, z: 48.5, ry: 2.8, tint: [0.25, 0.26, 0.3] }];
+      { x: 43.8, z: 14.05, ry: Math.PI / 2, tint: [0.42, 0.46, 0.56] }, { x: 63.0, z: 31.5, ry: 2.8, tint: [0.5, 0.5, 0.5] }, { x: 72.5, z: 48.5, ry: 2.8, tint: [0.25, 0.26, 0.3] },
+      /* (R53: the far kerb's lot across from the café's door and one past the taxi stand taken too, as the street is at night:
+         a phone sees through the door only the road straight across) */
+      { x: 3.2, z: 14.0, ry: Math.PI / 2, tint: [0.8, 0.8, 0.82] }, { x: 27.0, z: 14.0, ry: Math.PI / 2, tint: [0.16, 0.2, 0.3] }];
     for (const C of PARKED) stand('e4sedanfar', C.x, GY_ROAD + 0.01, C.z, C.ry, { parent: streetG, done: (m) => m.traverse(q => { if (!q.isMesh) return;
       for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(C.tint[0], C.tint[1], C.tint[2]); }) });
     /* (R53) TWO TAXIS waiting in the stand's bay for fares from the station, nose up the road: the game's sedan in a taxi's blue
@@ -1256,7 +1259,9 @@
       stand('e4moto', -23.0, GY_WAY, 3.4, 0.35, { parent: streetG, done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.55); }) });
       stand('e4moto', -24.3, GY_WAY, 2.2, 0.2, { parent: streetG, done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.5); }) });
       /* (the forecourt lies west of the block's cut end wall, from (-18.2, 5.2) to (-26.6, -8.0): every piece set clear of it) */
-      for (const [x, z, ry] of [[-21.0, 2.8, Math.PI / 2], [-21.4, 1.9, Math.PI / 2], [9.2, 4.4, -Math.PI / 2]])
+      /* (the driveway's bin inside its mouth against block A's end, off the five-foot way's line: at 9.2, 4.4 it stood in the
+         middle of ending D's look down the way, photographed on a phone) */
+      for (const [x, z, ry] of [[-21.0, 2.8, Math.PI / 2], [-21.4, 1.9, Math.PI / 2], [8.45, 1.2, 0.2]])
         stand(WK.bin || 'w52bin', x, x < 0 ? GY_WAY : GY_ROAD, z, ry, { parent: streetG, done: (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.multiplyScalar(0.6); }) });
     }
 
