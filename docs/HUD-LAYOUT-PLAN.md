@@ -172,6 +172,16 @@ checkpoint. FIRST LIVE FAULT ON THE LIST (found by eye in build 26's pictures, n
 about 742 px tall the party tiles (pinned at the middle of the page's height, less 96 px) stand over the objective box
 and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fight, since v28.0.
 
+### 6.1 · The list of faults (every one goes to the layout; none is patched as a pair)
+
+| # | where | what | found by |
+|---|---|---|---|
+| 1 | e4c5's fight, every phone page under about 742 px tall | the party tiles over the objective box and its count | his eye (R88); then hudcheck by itself (fixture, 375 x 553 and 384 x 650) |
+| 2 | every chapter's finished card, phones 390 wide | the red "Sealed" stamp over the last letter of "CASE FILE COMPLETE" | my eye, build 27's card pictures |
+| 3 | the finished card on pages 553 tall (and e3c5 on 672) | the lesson still taller than the card after the words step down: it scrolls, the button under the fold | tools/probes/cardfit.mjs |
+| 4 | LEAD, not yet verified in a real chapter | the presence banner (366 px wide, under the objective) runs under the right column's lower buttons (the torch, the eye, a chapter's own): 16 to 46 px of a button covered | hudcheck on the fixture (which has both a ghost and every button) |
+| 5 | LEAD | something of the stats drawn 7 to 10 px above the page's top at moments (a heartbeat spike or a rising number) | hudcheck (`off #stats`) |
+
 The options as they were put:
 
 - **A · Stage 1 and 2 only**: everything examined, the net built, his phone's self-test live; then only the real faults it

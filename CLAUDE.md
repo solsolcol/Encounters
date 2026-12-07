@@ -493,6 +493,11 @@ the list that fits it, with its version.
   A PICTURE IS SAID THE MOMENT IT IS SEEN, whatever was being looked for ("You dont see this overlap and collision?",
   R88: I saw it in my own check picture and went on reading the subtitle). The plan and its stages:
   docs/HUD-LAYOUT-PLAN.md (its §6: taken as the whole of it, the net first). (v30.0, R81 to R89)
+- A PICK IS ASKED OF HIM AS CHOICES TO TAP, NEVER AS A PAGE TO READ ("Im not gonna read through all of them, give me
+  options to press here", 7 Dec 2026, R90, of thirteen lesson-card drafts sent as a page with "reply with the numbers"):
+  what is his to choose goes to him in the conversation as options he can press (the question tool), each one short: the
+  thing and why in a line; a first question that lets him take the lot in one tap, and a tick list only if he asks to go
+  through them. The page of detail may exist beside it; it is never the way he answers. (v30.0, R90)
 - NO HELPERS: I DO IT ALL ("Your helpers approach have been complete crap so far and they do a worse job than the crap you
   are already doing. Who told you that helpers were the way to do it?", 30 Nov 2026, and his pick of "No helpers, I do
   it all", R31 and R32 of docs/V29.0-E5C1-PLAN.md; then, when episode 5 chapter 2 was set up with five helpers again
@@ -1591,7 +1596,9 @@ the samnak endings' own music dark, the Phra Ngan across the tray, Pong 20 cm fu
 changes broke, found by code and by measure and fixed (builds 5 and 6). Plan, tracker
 and every check: docs/V29.1-OLDER-BATCH.md. **`src/chapters/e4/e4c2.js` and `e4c3.js` are GENERATED** too
 (masters/v25.0/assemble.py, masters/v26.0/assemble.py, from their parts and FROZEN copies of the chapter before,
-`pinned/`): edit the parts.
+`pinned/`): edit the parts. Since 7 Dec 2026 (build 27 of e5c2's run) EVERY generated chapter copies from frozen copies
+in its own `pinned/` (e4c4: masters/v27.0, e4c5: v28.0, e5c1: v29.0, e5c2: v30.0), so any chapter may be edited without
+breaking the one assembled after it; relbuild proves each from its own folder alone (a frozen copy is never shared).
 
 **Grandmaster Pho's model** (`assets/pho.glb`, key `pho`; masters/v24.49/make.sh; made over v24.40 to v24.56, version by
 version in the diary). His look is D: "unlit, except for the robe"; never put lit against it again. Waiting on his
@@ -1637,21 +1644,21 @@ clock after the call, his sight shut as the question opens); build 10 live the s
 the turn's new dread (M2b, made) handed into play with no gap, the teaching's phone rising in); build 20 live the same day
 (deploy `6b16bb29602d3f7210a58bfc`: R66, an engine change for Samsung Internet alone: the whole screen asked on a tap, its
 two toolbars having squeezed the page until the fight's HUD layers met; its root `dark` so its forced dark may leave the
-HUD's colours alone); build 21 live the same day (deploy `6b16e155a9249c96ae9737ac`: R67 to R69, R73, R76, the phone subtitle box smaller, at the very foot, fitted clear of every HUD element and moved on any collision, the desktop untouched; R75, ending D his own challenge to the amulet, five lines said again); build 22 live the same day (deploy `6b16e641265d82ea7dd8f024`: R74, Darren's hands no longer through the table as he starts and stops a line, his rest at the table his talk's own quiet start); build 23 live the same day (deploy `6b16eb0332f817f73f55c825`: the fit's box width floored to its free stretch); build 24 live the same day (deploy `6b16f0ddc8cd3d9b477b2180`: R77, the lesson card his pick, Iṇa, AN 6.45); build 25 live the same day (deploy `6b16f8b171cabf81157006c1`: R80, the phone subtitle higher, level with the fight's main button, clear of its ring of light); build 26 live the same day (deploy `6b16fbf2deff176536012891`: the subtitle's placement tries lower and a tall free stretch before it gives up). WAITING ON HIS WORD: the thirteen older lesson cards drafted (plan §9.2, R78 and R79), none in the game. UNDER WAY AT HIS DIRECTION (R81 to R89): the HUD examined from its source and made one dynamic layout, the net first, the top of the screen its first group (docs/HUD-LAYOUT-PLAN.md, read first; its §6 the first live fault, the party tiles over the objective on short pages, NOT to be patched as a pair). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+HUD's colours alone); build 21 live the same day (deploy `6b16e155a9249c96ae9737ac`: R67 to R69, R73, R76, the phone subtitle box smaller, at the very foot, fitted clear of every HUD element and moved on any collision, the desktop untouched; R75, ending D his own challenge to the amulet, five lines said again); build 22 live the same day (deploy `6b16e641265d82ea7dd8f024`: R74, Darren's hands no longer through the table as he starts and stops a line, his rest at the table his talk's own quiet start); build 23 live the same day (deploy `6b16eb0332f817f73f55c825`: the fit's box width floored to its free stretch); build 24 live the same day (deploy `6b16f0ddc8cd3d9b477b2180`: R77, the lesson card his pick, Iṇa, AN 6.45); build 25 live the same day (deploy `6b16f8b171cabf81157006c1`: R80, the phone subtitle higher, level with the fight's main button, clear of its ring of light); build 26 live the same day (deploy `6b16fbf2deff176536012891`: the subtitle's placement tries lower and a tall free stretch before it gives up). build 27 live the same day (deploy `6b170458ca21ce59c351f330`: R90 and R91, eight older lesson cards his taps: a Pali line under e2c4, e3c3, e3c5, e4c1, e4c3 and e5c1, e4c2 and e4c5 rewritten from Master Z's own lines; e3c4, e2c5, e3c1, e3c2 and e4c4 left as they are; the finished-chapter card's lesson fitted to the card). UNDER WAY AT HIS DIRECTION (R81 to R89): the HUD examined from its source and made one dynamic layout, the net first, the top of the screen its first group (docs/HUD-LAYOUT-PLAN.md, read first; its §6 the first live fault, the party tiles over the objective on short pages, NOT to be patched as a pair). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v169, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v169.xlsx`: v168 with e5c2's builds 21 and
-  24: EPISODE 5's seven rows (the lesson card, the lines under the four answers, the fourth answer) and VOICE LINES' five
-  (ending D's lines); made from the tree of build 25; 13,379 cells read back in one call, 0 mismatched:
-  `tools/sheetgrid.py`, then `tools/sheetcmp.py`).
-  The link to give Chad: https://docs.google.com/spreadsheets/d/18DWipTqNHDqzLz-50a1QOKJoIQef3u0IC9S2uqAPWMk/edit
+- **THE SHEET IS v170, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v170.xlsx`: v169 with eight older lesson
+  cards, his taps (R91): `e2c4.core`, `e3c3.core`, `e3c5.core`, `e4c1.core`, `e4c2.core`, `e4c3.core`, `e4c5.core`,
+  `e5c1.core`; made from the tree of build 27; 13,379 cells read back in one call, 0 mismatched: `tools/sheetgrid.py`,
+  then `tools/sheetcmp.py`).
+  The link to give Chad: https://docs.google.com/spreadsheets/d/13KkF2f312ataanReH-nwHeOYasH149agGBZqHjjmgRM/edit
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
   `get_values` and compare every cell before the link goes to him (docs/EDITING-TEXT.md, "THE CURRENT SHEET"). Every
-  sheet version's diff, v169 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
+  sheet version's diff, v170 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
   goes at its top).
 - `docs/LEARNINGS.md`: every hard-won lesson (CSP traps, audio traps, cutscene staging, test flakiness). When something
   here looks weird it is probably load-bearing: check there first.

@@ -10064,8 +10064,18 @@ What the baseline contains, by release:
   dynamic layout's list, mended by the general logic. Learned: a probe that measures one thing says "clear" under a
   picture with another collision in it; what is seen in a picture is SAID the moment it is seen, whatever was being
   looked for.
+  Build 27 (his R90 and R91; deploy `6b170458ca21ce59c351f330`): "Im not gonna read through all of them, give me options to
+  press here": the thirteen older cards put to him as taps; eight approved and written in (Pali lines under e2c4, e3c3,
+  e3c5, e4c1, e4c3, e5c1; e4c2 and e4c5 rewritten from Master Z's own lines), five left as they are (e3c4 and e2c5 not
+  ticked; e3c1, e3c2, e4c4). The finished-chapter card's lesson now steps down in size until the card holds everything
+  (cardfit's table: most chapters' cards ran under the fold on short pages, and had since they shipped). The assemblers
+  of e4c4, e4c5, e5c1 and e5c2 copy from frozen copies now. Learned: a pick is asked of him as choices to tap, never as
+  a page to read; a chapter file another assembler copies from by line number cannot be edited until that copy is
+  frozen (four more pinned/ folders); relbuild proves each chapter from ITS OWN folder, so a frozen copy is never shared.
 
 ## The sheet, version by version
+
+**v170, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v170.xlsx`, sha256 72841e9d...eaf6e4f6; id `13KkF2f312ataanReH-nwHeOYasH149agGBZqHjjmgRM`): made by `textsync export` from the tree of build 27 (commit 4ef77367). Against v169, exactly the rows changed: eight lesson cards, his taps of 7 Dec (R91): EPISODE 2 `e2c4.core`; EPISODE 3 `e3c3.core`, `e3c5.core`; EPISODE 4 `e4c1.core`, `e4c2.core`, `e4c3.core`, `e4c5.core`; EPISODE 5 `e5c1.core`. Read back in one call (`tools/sheetgrid.py`, then `tools/sheetcmp.py`): 13,379 cells, 0 mismatched.
 
 **v169, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v169.xlsx`, sha256 663bcb75...b8802a05; id `18DWipTqNHDqzLz-50a1QOKJoIQef3u0IC9S2uqAPWMk`): made by `textsync export` from the tree of episode 5 chapter 2's build 25 (commit 45a15b62). Against v168, exactly the rows changed: EPISODE 5 seven rows (`e5c2.core`, the lesson card his pick, Iṇa: R77; `e5c2.A.teach`, `B.teach`, `C.teach` written again around the debt; `e5c2.D.text`, `D.say`, `D.teach`: R75, the fourth answer his own challenge to the amulet); VOICE LINES one row added (`voice.zv52ed0`) and four changed (`voice.dr52ed1`, `voice.ph52ed1`, `voice.zv52ed1`, `voice.zv52D`: ending D's lines said again, R75). Read back in ONE call (get_spreadsheet with grid data, the seven ranges) and turned into sheetcmp's shape by `tools/sheetgrid.py` (new, committed): 13,379 cells, 0 mismatched.
 
