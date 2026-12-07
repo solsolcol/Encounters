@@ -756,6 +756,9 @@ body.cardup #tagCount.on,body.cine #tagCount.on,body.evopen #tagCount.on,body.re
    the 46 px across it always was (an unseen box round it, grown by exactly what the drawing lost). At full size the box
    is the button's own: nothing is added. (fixed: this length is not the scale's to change) */
 .soundBtn::before{content:'';position:absolute;inset:calc((1 - var(--uk,1)) * -23px)/*fixed*/;border-radius:50%}
+/* (and a party tile: its ROW keeps the height a finger had, above and below the tile drawn shorter; main.js gives a
+   press on the row to its tile. Only while the scale is under 1: at full size this rule does not exist) */
+html.hudSmall .tpRow::after{content:'';position:absolute;left:0;right:0;top:calc((1 - var(--uk,1)) * -21px)/*fixed*/;bottom:calc((1 - var(--uk,1)) * -21px)/*fixed*/;pointer-events:auto}
 #tagCount{margin-top:var(--fitDy,0px);left:calc(50% + var(--fitTx,0px))}
 #tagParty{margin-top:var(--fitDy,0px)}
 /* (the refusal's words, placed by their own middle and moved whole: up, and the least step aside) */

@@ -419,6 +419,9 @@ function hudScaleSet() {
   hudScale.k = k; hudScale.set = true;
   const st = document.documentElement.style;
   if (k === 1) st.removeProperty('--hudK'); else st.setProperty('--hudK', String(k));
+  /* (`hudSmall` on <html> while the scale is under 1: the stylesheet's own rules for that case hang on it, so at full
+     size they do not exist at all) */
+  document.documentElement.classList.toggle('hudSmall', k < 1);
   return k;
 }
 try { const q = /[?&]hudk=([0-9.]+)/.exec(location.search); if (q && +q[1] >= 0.5 && +q[1] <= 1.5) hudScale.forced = +q[1]; } catch (e) { /* (no location: a test page) */ }
@@ -3954,17 +3957,38 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
   const r0 = flip(r0in), placed = up ? placedIn.map(flip) : placedIn;
   const st = u.host.style, G = HUD_FIT_GAP * hudScale.k, L0 = Math.max(G, ins.l + G), R0 = W - Math.max(G, ins.r + G);
   const w0 = r0.r - r0.l, minW = Math.min(w0, 150 * hudScale.k), limit = H * 0.7, mid = (r0.l + r0.r) / 2;
-  let top = r0.t, h = r0.b - r0.t, r = r0;
-  for (let pass = 0; pass < 10; pass++) {
-    const bot = top + h;
-    if (bot > limit) break;
-    const cuts = [];
+  /* the free stretch that holds the thing's own middle across the band [top, top + h], and what stands in that band */
+  const spanAt = (top, h) => {
+    const bot = top + h, cuts = [];
     for (const p of placed) if (p.t - G < bot && p.b + G > top) cuts.push([p.l - G, p.r + G, p.b + G]);
     cuts.sort((a, b) => a[0] - b[0]);
     let x = L0, best = null;
     const take = (a, b) => { if (b - a >= minW - 0.5 && mid > a && mid < b) best = [a, b]; };
     for (const c of cuts) { if (c[0] > x) take(x, Math.min(c[0], R0)); x = Math.max(x, c[1]); if (x >= R0) break; }
     if (x < R0) take(x, R0);
+    return { best, cuts };
+  };
+  const under = (cuts, top) => { let next = Infinity; for (const c of cuts) if (c[2] > top + 0.5) next = Math.min(next, c[2]); return next; };
+  let top = r0.t, h = r0.b - r0.t, r = r0;
+  /* (A SHORT DROP BEFORE A SQUEEZE: where the thing stands whole about its own middle a little lower, no more than six
+     tenths of its own height, it goes there and keeps its shape. A banner that touches the foot of one button by a
+     pixel drops nine pixels; it is not made sixty narrower and a line taller for it. Past that, it is fitted into the
+     stretch at its own height, as below) */
+  for (let pass = 0, t = r0.t; pass < 6 && t - r0.t <= 0.6 * h && t + h <= limit; pass++) {
+    const s = spanAt(t, h);
+    if (s.best && mid - w0 / 2 >= s.best[0] - 0.5 && mid + w0 / 2 <= s.best[1] + 0.5) {
+      st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitTx');
+      st.setProperty('--fitDy', ((up ? -1 : 1) * (t - r0.t)).toFixed(1) + 'px');
+      return flip({ l: r0.l, r: r0.r, t, b: t + h });
+    }
+    const next = under(s.cuts, t);
+    if (!(next < Infinity)) break;
+    t = next;
+  }
+  for (let pass = 0; pass < 10; pass++) {
+    const bot = top + h;
+    if (bot > limit) break;
+    const s2 = spanAt(top, h), cuts = s2.cuts, best = s2.best;
     if (best) {
       /* (--fitDy is how far DOWN the page: a thing sent up has it negative. --fitL and --fitR: the stretch, for a layer
          whose box is centred and wraps inside it. --fitX: the stretch's middle, for a thing placed by its own middle.
@@ -3983,8 +4007,7 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
       return flip(r);
     }
     /* (no stretch wide enough at this height: down to just under whichever thing in the way ends first) */
-    let next = Infinity;
-    for (const c of cuts) if (c[2] > top + 0.5) next = Math.min(next, c[2]);
+    const next = under(cuts, top);
     if (!(next < Infinity)) break;
     top = next;
   }
@@ -4005,10 +4028,10 @@ function hudFitRight(u, r0, placed, W, H, ins) {
   };
   for (const c of cuts) { if (c[0] > y) take(y, Math.min(c[0], B0)); y = Math.max(y, c[1]); if (y >= B0) break; }
   if (y < B0) take(y, B0);
-  /* (nowhere holds it whole: the top of the tallest free stretch, and the breach is counted) */
-  const t = best ? best.t : (tall ? tall[0] : r0.t);
-  st.setProperty('--fitDy', (t - r0.t).toFixed(1) + 'px');
-  return { l: r0.l, r: r0.r, t, b: t + h };
+  /* (nowhere holds it whole: it stays where it rests, and the breach is counted by the caller) */
+  if (!best) return r0;
+  st.setProperty('--fitDy', (best.t - r0.t).toFixed(1) + 'px');
+  return { l: r0.l, r: r0.r, t: best.t, b: best.t + h };
 }
 function hudFitFrame() {
   const now = performance.now();
@@ -4066,8 +4089,14 @@ function hudFitRead(now, B) {
     if (u.row.band === 'right') { const big = hudFitBox(u.box, now); if (big) r = { l: Math.min(r.l, r.r - (big.r - big.l)), r: r.r, t: r.t, b: r.b }; }
     if (!own && hudFitMeets(r, placed)) {
       r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
-      gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
-      if (hudFitMeets(r, placed)) breach++;
+      /* (NEVER WORSE THAN TODAY: a give that still meets something, or that leaves the page, is not taken. The thing
+         goes back to where the stylesheet rests it, exactly as before this logic existed, and the breach is counted:
+         the first cut sent the party list to "the tallest free stretch" on a short page turned sideways, 12 to 38 px
+         off the page's foot, where today it only stood over a button) */
+      if (hudFitMeets(r, placed) || r.t < -0.5 || r.b > H + 0.5 || r.l < -0.5 || r.r > W + 0.5) {
+        breach++; hudFitUnset(u.host);
+        const q3 = u.box.getBoundingClientRect(); r = { l: q3.left, r: q3.right, t: q3.top, b: q3.bottom };
+      } else gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
     }
     placed.push(r);
     const q2 = u.box.getBoundingClientRect();
@@ -10874,7 +10903,10 @@ function tagWire() {                           // once (kitInit): the buttons an
   const pa = $('tagParty');
   if (pa) {
     pa.addEventListener('pointerdown', e => {
-      const el = e.target && e.target.closest ? e.target.closest('.tpTile') : null; if (!el) return;
+      /* (v30.0: a press on a tile's ROW is a press on its tile: where the HUD's scale draws a tile shorter, its row
+         keeps the height a finger had, shell.html `html.hudSmall .tpRow::after`) */
+      const row = e.target && e.target.closest ? e.target.closest('.tpRow') : null;
+      const el = e.target && e.target.closest ? (e.target.closest('.tpTile') || (row && row.querySelector('.tpTile'))) : null; if (!el) return;
       e.stopPropagation(); e.preventDefault();
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       const i = tag.bodies.findIndex(B => B.id === el.dataset.id); if (i < 0 || !tag.on) return;

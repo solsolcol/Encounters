@@ -240,7 +240,10 @@
        HUD's scale draws them smaller) */
     for (var s4 = 0; s4 < smalls.length; s4++) {
       var S4 = smalls[s4];
-      var reach = function (dx, dy) { var n = 0; for (var d = 1; d <= 40; d++) { var e = document.elementFromPoint(S4.cx + dx * d, S4.cy + dy * d); if (e && (e === S4.pb || S4.pb.contains(e))) n = d; else break; } return n; };
+      /* (a box that hands its presses to the one button inside it counts as that button's reach: the party list's
+         rows do, main.js) */
+      var mine = function (e) { return !!e && (e === S4.pb || S4.pb.contains(e) || (e.classList && e.classList.contains('tpRow') && e.contains(S4.pb))); };
+      var reach = function (dx, dy) { var n = 0; for (var d = 1; d <= 40; d++) { if (mine(document.elementFromPoint(S4.cx + dx * d, S4.cy + dy * d))) n = d; else break; } return n; };
       var hw = 1 + reach(-1, 0) + reach(1, 0), hh = 1 + reach(0, -1) + reach(0, 1);
       if (hw < 40 || hh < 40) faults.push({ kind: 'small', a: nameOf(S4.pb), px: Math.round(Math.min(hw, hh)), box: [Math.round(S4.pr.left), Math.round(S4.pr.top), Math.round(S4.pr.width), Math.round(S4.pr.height)] });
     }
