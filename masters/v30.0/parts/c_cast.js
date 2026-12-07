@@ -41,7 +41,7 @@
        the floor. LYING on his side on it (Lie_Side): his group on the bench's top, the take turned so his head lies at the
        bench's -z end (BENCH.head) and set down by the lowest of his skin (darrenLie). His full body within 2.2 m and in close
        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
-    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Taken2|Sit_and_Doze_Off)$/;
+    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|TalkRest|Taken|Taken2|Sit_and_Doze_Off)$/;
     const DARREN_REST = 'Chair_Sit_Idle_M';
     /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
        second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there
@@ -75,7 +75,11 @@
            every close shot of him talking: about 55 triangles within 14 cm of his neck turned inside out, tools/probes/
            e5c2films.mjs FOLDS=1; his paint clean there, his seams holding). Smoothing his rig's weights at the throat moved
            the fold to his collar each way it was tried (tools/wzone.mjs, kept for a rig that needs it) */
-        headDamp: { Sitting_Answering_Questions: [0.5] }, hdBones: ['Spine', 'neck', 'Head'],   // (about the talk's own middle; his rig's upper chest, neck and head)
+        headDamp: { Sitting_Answering_Questions: [0.5], TalkRest: [0.5] }, hdBones: ['Spine', 'neck', 'Head'],   // (about the talk's own middle; his rig's upper chest, neck and head)
+        /* (R74, 7 Dec 2026: his rest AT THE TABLE, TalkRest: Meshy's own talk, its legs held where it begins (DTALK_FROM), so the
+           films can blend his talk with its own quiet start: his hands stay on the table's top as the take has them, never
+           carried up through it from his thighs. c_yfilm.js darrenSits) */
+        mix: [['TalkRest', 'Sitting_Answering_Questions', 'Sitting_Answering_Questions', DTALK_FROM]],
         /* (hipOver 0.18, not the monks' 0.11: this body's trousers hang 19 cm under his hip joints, and set 11 cm over the
            seat they went 8 to 10 cm into the cushion; at 0.18 his talking hands rest on the table's top, not 2 cm into it: R20,
            measured) */

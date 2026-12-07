@@ -7741,7 +7741,7 @@
        the floor. LYING on his side on it (Lie_Side): his group on the bench's top, the take turned so his head lies at the
        bench's -z end (BENCH.head) and set down by the lowest of his skin (darrenLie). His full body within 2.2 m and in close
        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
-    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|Taken|Taken2|Sit_and_Doze_Off)$/;
+    const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|TalkRest|Taken|Taken2|Sit_and_Doze_Off)$/;
     const DARREN_REST = 'Chair_Sit_Idle_M';
     /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
        second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there
@@ -7775,7 +7775,11 @@
            every close shot of him talking: about 55 triangles within 14 cm of his neck turned inside out, tools/probes/
            e5c2films.mjs FOLDS=1; his paint clean there, his seams holding). Smoothing his rig's weights at the throat moved
            the fold to his collar each way it was tried (tools/wzone.mjs, kept for a rig that needs it) */
-        headDamp: { Sitting_Answering_Questions: [0.5] }, hdBones: ['Spine', 'neck', 'Head'],   // (about the talk's own middle; his rig's upper chest, neck and head)
+        headDamp: { Sitting_Answering_Questions: [0.5], TalkRest: [0.5] }, hdBones: ['Spine', 'neck', 'Head'],   // (about the talk's own middle; his rig's upper chest, neck and head)
+        /* (R74, 7 Dec 2026: his rest AT THE TABLE, TalkRest: Meshy's own talk, its legs held where it begins (DTALK_FROM), so the
+           films can blend his talk with its own quiet start: his hands stay on the table's top as the take has them, never
+           carried up through it from his thighs. c_yfilm.js darrenSits) */
+        mix: [['TalkRest', 'Sitting_Answering_Questions', 'Sitting_Answering_Questions', DTALK_FROM]],
         /* (hipOver 0.18, not the monks' 0.11: this body's trousers hang 19 cm under his hip joints, and set 11 cm over the
            seat they went 8 to 10 cm into the cushion; at 0.18 his talking hands rest on the table's top, not 2 cm into it: R20,
            measured) */
@@ -10061,15 +10065,23 @@
       return DTALK_FROM + (g == null ? 0 : Math.max(0, t - g));
     }
     /* Darren on the bench: his rest, or talking over his lines (eased in and out of his talk), or asleep sitting up */
+    /* (R74, 7 Dec 2026, Chad: "darren hands clips through the table when calling the other master on the phone". His rest,
+       Meshy's Chair_Sit_Idle_M, holds his hands on his thighs UNDER the table's top; his talk holds them ON it; every blend of
+       the two carried them up through it, 3 to 5 cm (endings A, B and D and his talk before the turn: tools/probes/
+       e5c2films.mjs HANDX=1; neither take alone goes in more than 2 mm, tools/probes/e5c2talk.mjs). At the table his rest is
+       now his talk's own quiet start (TalkRest, c_cast.js: Meshy's talk from DTALK_FROM, there and back over a quarter second,
+       his hands on the table's top as the take has them), so a line begun or ended never moves his hands through it. Asleep,
+       the doze is taken on a cut (each caller's step), never eased in front of the lens: it holds them on his thighs) */
+    const TALK_REST_WIN = [DTALK_FROM, 0.25, 7.0];
     function darrenSits(t, lines = [], asleep = 0) {
       const P = cast.darren; if (!P || !P.ready) return;
       put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false);
-      const rT = winT(REST_WIN, t);
+      const rT = winT(REST_WIN, t), tab = !!P.acts.TalkRest, restN = tab ? 'TalkRest' : DARREN_REST, restT = tab ? winT(TALK_REST_WIN, t) : rT;
       if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', 2.0 + (t % 12), false, DARREN_REST, 1 - asleep, rT); return; }
       let W = 0;
       for (const [t0, secs] of lines) { const w = smo(c01((t - t0 + 0.15) / 0.35)) * (1 - smo(c01((t - t0 - secs) / 0.5))); if (w > W) W = w; }
-      if (W > 0.001) pose(P, 'Sitting_Answering_Questions', talkClock(t, lines), true, DARREN_REST, 1 - W, rT);
-      else pose(P, DARREN_REST, rT, false);
+      if (W > 0.001) pose(P, 'Sitting_Answering_Questions', talkClock(t, lines), true, restN, 1 - W, restT);
+      else pose(P, restN, restT, false);
     }
     /* Darren standing (his Idle) at a place, turned to face a point */
     function darrenStands(t, x, z, tx, tz) {
@@ -10136,7 +10148,7 @@
           { const tt = dawn ? 26 + (t - T.window - 7) : null; if (WORLD.trainFilm) { WORLD.trainFilm(tt); WORLD.trainsAt(tt); } }
           /* the amulet, then the parcel on the table, then the parcel up on the top shelf */
           if (t < T.wrap + 1.3) { WORLD.parcelAt('none'); WORLD.amuletAt('table'); } else WORLD.parcelAt(t < T.shelf ? 'table' : 'top');
-          darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));
+          darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], t >= T.sleep ? 1 : 0);   // (R74: asleep on the cut to him asleep)
           f1Track(t, keys);
           /* his phone: the message typed and sent, Pho's voice note under it */
           /* (R62, 7 Dec 2026: typed over 2.45 s, the keyboard's taps under it (y_endings.js u52ptype): the last letter lands on
@@ -10233,7 +10245,7 @@
           if (WORLD.clock) WORLD.clock(t >= T.sleep ? '1:40' : '11:30');
           WORLD.amuletAt(lane ? 'none' : 'top');
           if (lane) { if (t < T.call) darrenStands(t, DLANE.x, DLANE.z, BIN.x, BIN.z); else darrenStands(t, DLANE.x, DLANE.z, DLANE.x - 0.3, DLANE.z - 2); }
-          else darrenSits(t, [], smo(c01((t - T.sleep + 0.5) / 0.8)));
+          else darrenSits(t, [], t >= T.sleep - 0.1 ? 1 : 0);   // (R74: asleep inside the shelf's shot, before the cut to him)
           /* the pressure: the picture pressed in from the edges, the lens trembling with it */
           const pr = f1Env(t, T.press, T.fetch + 0.8, 0.8, 1.2);
           if (kit && kit.press) kit.press(0.55 * pr, { cine: true });

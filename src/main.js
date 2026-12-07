@@ -3675,17 +3675,27 @@ function capSeen(el) {
   }
   return true;
 }
+/* (a thing that BREATHES (the fight's buttons swell and settle about their middles) is kept clear at the largest it has
+   been in the last CAP_MEM ms, about where it stands now: read at one moment of its breath, the box could be beside it
+   at one moment and over it at the next, and flip between the two. A thing that moves is followed at once: only its size
+   is remembered, never where it was) */
+const CAP_MEM = 3000, capMem = new WeakMap();   // (3 s: longer than any breath the HUD draws, the weapon glow's 2.4 s the longest)
 function capObstacles(W, H) {
-  const out = [];
+  const out = [], now = performance.now();
   for (const el of document.querySelectorAll(CAP_AVOID)) {
     if (!capSeen(el)) continue;
     let r = el.getBoundingClientRect();
     /* (the loading word spans the screen's width with its word in the middle: the word is what is drawn) */
     if (el.id === 'worldLoad') { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
     if (!(r.width >= 1 && r.height >= 1) || r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
+    let hw = r.width / 2, hh = r.height / 2;
+    const m = capMem.get(el), live = m && now - m.t < CAP_MEM;
+    if (!live || hw >= m.hw - 0.5 || hh >= m.hh - 0.5) capMem.set(el, { hw: live ? Math.max(hw, m.hw) : hw, hh: live ? Math.max(hh, m.hh) : hh, t: now });
+    else { hw = Math.max(hw, m.hw); hh = Math.max(hh, m.hh); }
+    const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
     /* (the call, TOGETHER, throws its glow and its ripple 30 px past its own edge: that is kept clear too) */
     const g = CAP_GAP + (el.classList.contains('call') ? 30 : 0);
-    out.push({ l: r.left - g, r: r.right + g, t: r.top - g, b: r.bottom + g, soft: el.id === 'stick' });
+    out.push({ l: cx - hw - g, r: cx + hw + g, t: cy - hh - g, b: cy + hh + g, soft: el.id === 'stick' });
   }
   return out;
 }
