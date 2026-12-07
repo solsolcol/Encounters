@@ -279,7 +279,8 @@
         teach: 'Sensitivity is a gift, and without discipline it becomes a burden. You asked to be rid of it, and were handed the way to hold it.' }
     ],
     /* S1·12's own lesson, the case file's words exactly (no Pali term is added: v11.10) */
-    core: 'If you are carrying a question nobody around you can answer, keep looking — carefully, and with everything I said about vetting a teacher still applying. And remember the order these things go in: sensitivity needs knowledge, knowledge needs discipline, and ability needs responsibility. Skip a step and it is not a gift any more.',
+    /* (v30.0, R91: the Pali line under the card his pick; MN 107 read at its source, docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'If you are carrying a question nobody around you can answer, keep looking — carefully, and with everything I said about vetting a teacher still applying. And remember the order these things go in: sensitivity needs knowledge, knowledge needs discipline, and ability needs responsibility. Skip a step and it is not a gift any more.<br><i>Anupubbasikkhā — the gradual training: step by step, in its order (MN 107).</i>',
 
     /* units metres, y up; x east, z south; the origin the middle of the turf (the tracker's §10). Play begins at the
        turf's south edge, turned north to the offering tables: what a portrait phone must see first. */

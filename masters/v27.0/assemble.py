@@ -20,7 +20,9 @@ its first line does not begin as the marker says, or if any edit does not match 
 import hashlib, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SRC2 = os.path.join(ROOT, 'src/chapters/e4/e4c3.js')
+# (v30.0, 7 Dec 2026, R91) copied from a FROZEN copy (pinned/), its bytes exactly the chapter's at the sha1 below, as v29.1
+# did for chapters 1 and 2: the chapter before may change (its lesson card did) without moving a copied line under this one
+SRC2 = os.path.join(ROOT, 'masters/v27.0/pinned/e4c3.js')
 OUT = os.path.join(ROOT, 'src/chapters/e4/e4c4.js')
 PARTS_DIR = os.path.join(os.path.dirname(__file__), 'parts')
 E4C3_SHA1 = '7a8c4f42ecef78fb03407470ab57576f86b1301c'      # chapter 3 as of v26.18 build 22 (live, deploy 6afc5a02afd87bfe8bd9386b)

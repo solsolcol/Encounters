@@ -58,7 +58,8 @@
         say: 'I ran. Five other men ran with me. Nobody looked back down the range.',
         teach: 'Your own experience and somebody else\'s account are two different things.' }
     ],
-    core: 'Your own experience and somebody else\'s account are two different things. Not everything needs to be challenged or investigated. Carry on with your duties, keep your mind clear, and stay grounded.',
+    /* (v30.0, R91: the Pali line under the card his pick; AN 4.14 read at its source, docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'Your own experience and somebody else\'s account are two different things. Not everything needs to be challenged or investigated. Carry on with your duties, keep your mind clear, and stay grounded.<br><i>Indriya-saṃvara — guarding the senses: seeing a thing without seizing on it (AN 4.14).</i>',
 
     /* units metres, y up. The firing line runs along x at z = 0, lanes 1 to
        8 left to right at 2.6 m spacing; HIS is lane six. Downrange is −z.

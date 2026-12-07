@@ -171,7 +171,8 @@
     ],
     /* S1·11's own lesson, its first half (the choosing; the "be especially careful" half is chapter 2's) — the case
        file's words, trimmed (§2.3 Q7); no Pali tag */
-    core: 'Do not choose a spiritual master simply because somebody calls them a master. Ask the ordinary questions you would ask about anyone you are about to trust: who are they, what is their character, and who can genuinely vouch for them? Spiritual knowledge and good character are not automatically the same thing, and the title alone tells you nothing about the second one.',
+    /* (v30.0, R91: the Pali line under the card his pick; SN 3.11 read at its source, docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'Do not choose a spiritual master simply because somebody calls them a master. Ask the ordinary questions you would ask about anyone you are about to trust: who are they, what is their character, and who can genuinely vouch for them? Spiritual knowledge and good character are not automatically the same thing, and the title alone tells you nothing about the second one.<br><i>Na vissase ittaradassanena — "do not trust at first sight" (SN 3.11).</i>',
 
     /* units metres, y up. WORLD C (x 0): the yard x −16…14, z −13…8, the gate at z 8 on the lane (x 0), the road
        across the paddies at z 21. WORLD R (x +250): the room x −2.5…2.5, z −2…2 (local). WORLD S (x −250) and WORLD T

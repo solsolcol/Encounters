@@ -21048,6 +21048,29 @@ function lose(o) {
   });
 }
 
+/* v30.0 (R91, 7 Dec 2026) · THE LESSON FITS ITS CARD. The finished-chapter card is as tall as 88 % of the page and
+   scrolls past that. Measured over every chapter on seven pages before this: on a page 672 tall or less most lessons
+   stood taller than the card and the button under them was below its foot until the card was scrolled; and a lesson
+   with a Pali line under it (his picks of 7 Dec) stood 14 px taller than a 390 x 844 phone's card. The lesson's words
+   now step down a size at a time until the card holds everything (to 72 % at the least, about 14.5 px on a phone); if
+   even that is not enough the words go back to their full size and the card scrolls, as it always did. A card that
+   already holds everything is not touched (no style is written): tools probe dbgcards2 (its table before and after).
+   Measured again when the page changes size. `__enc.cardFit` lets a probe ask for it. */
+function fitCoreCard() {
+  const c = ui.core, card = c && c.closest('.card'); if (!card) return null;
+  c.style.fontSize = '';
+  if (ui.complete.classList.contains('hide')) return null;
+  if (card.scrollHeight <= card.clientHeight + 1) return 1;
+  const base = parseFloat(getComputedStyle(c).fontSize) || 20;
+  for (const k of [0.94, 0.88, 0.82, 0.77, 0.72]) {
+    c.style.fontSize = (base * k).toFixed(2) + 'px';
+    if (card.scrollHeight <= card.clientHeight + 1) return k;
+  }
+  c.style.fontSize = '';
+  return 0;
+}
+addEventListener('resize', () => { if (ui.complete && !ui.complete.classList.contains('hide')) fitCoreCard(); });
+
 function finish() {
   losePt = null; loseAgain = null;          // v27.0 (seam 66): a finished chapter holds no fight to begin again
   const score = (Math.max(0, Math.min(100, stats.sanity)) * 0.3
@@ -21058,6 +21081,7 @@ function finish() {
   ui.rank.classList.add('glow');           // the grade breathes light
   ui.core.innerHTML = CH.core;
   ui.complete.classList.remove('hide');
+  fitCoreCard();                           // v30.0 (R91): the lesson's words fitted to the card, where they did not fit
   ui.hud.classList.add('hide');
   state = 'complete';
   /* The chapter is sealed. The save moves to the NEXT chapter if there is
@@ -22024,7 +22048,7 @@ async function skelLab(key, o = {}) {
   normalMat.dispose(); rt.dispose();
   return out;
 }
-window.__enc = { yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
+window.__enc = { cardFit: () => fitCoreCard(), yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
                  kit: KIT, kitDebug, interactNow,          // v7.0: the play kit, by state

@@ -76,7 +76,8 @@
     /* v21.8 (Chad: "The core lesson text is way too long, and why is that written from a first person perspective?
        None of the previous core lessons were ever written like that. It should be a real core lesson."): the case
        file's own lesson in the second person, a third of the length, no Pali tag — his pick of the three proposed */
-    core: 'Not every practitioner reads the same experience the same way, and being called a master does not make a reading infallible. Do not simply accept the first explanation you are handed. If you want the truth, seek it, learn it, and find it for yourself.',
+    /* (v30.0, R91: the Pali line under the card his pick; AN 3.65 read at its source, docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'Not every practitioner reads the same experience the same way, and being called a master does not make a reading infallible. Do not simply accept the first explanation you are handed. If you want the truth, seek it, learn it, and find it for yourself.<br><i>Attanāva jāneyyātha — "know it for yourselves": not because the speaker seems able, not because he is your teacher (Kālāma Sutta, AN 3.65).</i>',
 
     /* units metres, y up. WORLD A, THE SHOP: its inner faces x -4.5…4.5,
        z -7 (the altar's wall) … 0 (the glass front onto the mall); the mall

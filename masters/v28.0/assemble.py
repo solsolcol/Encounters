@@ -53,10 +53,12 @@ AUDIO = os.path.join(ROOT, 'assets', 'audio')
 OWN_FX = 'u5'                                        # this chapter's effects, beds and music are named u5... (as chapter 4's are u4...)
 OPTIONAL = ['c_fightrules.js']                       # another hand's part: in when it exists, out when it does not
 
+# (v30.0, 7 Dec 2026, R91) copied from a FROZEN copy (pinned/), its bytes exactly the chapter's at the sha1 below, as v29.1
+# did for chapters 1 and 2: the chapter before may change (its lesson card did) without moving a copied line under this one
 # the chapters a //@@COPY marker copies from, each pinned (checked only when a marker of its kind is used)
 COPY_FROM = {
-    'COPY':  ('src/chapters/e4/e4c4.js', '8c60e5c7b7e1c8518c64ff5bb5f68ce83da93348'),   # chapter 4 as of 21 Nov 2026 evening (R139 to R144, CH4's 6a3ac4d: every copied range the same text as e35bb75's, moved -9 and -63 lines)
-    'COPY3': ('src/chapters/e4/e4c3.js', '7a8c4f42ecef78fb03407470ab57576f86b1301c'),   # chapter 3 as of v26.18 build 22
+    'COPY':  ('masters/v28.0/pinned/e4c4.js', '8c60e5c7b7e1c8518c64ff5bb5f68ce83da93348'),   # chapter 4 as of 21 Nov 2026 evening (R139 to R144, CH4's 6a3ac4d: every copied range the same text as e35bb75's, moved -9 and -63 lines)
+    'COPY3': ('masters/v27.0/pinned/e4c3.js', '7a8c4f42ecef78fb03407470ab57576f86b1301c'),   # chapter 3 as of v26.18 build 22
 }
 
 # (old, new): each `old` must occur exactly once in the assembled text

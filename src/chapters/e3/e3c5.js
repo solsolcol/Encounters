@@ -191,7 +191,8 @@
     /* Chad's purpose first, then S1·10's own lesson; the second person; no Pali tag (§2.3 9); its beliefs said as
        beliefs (§2.7) */
     /* (CP13, the words lens: "Kept well, they are kept" said kept twice, and a child was "it") */
-    core: 'Kumanthong given a home at a temple are not the trapped, blood-fed spirits of frightening stories. They are kept out of compassion: children with nowhere to go, believed to help a kind keeper a little and to be carried toward a better birth by the merit made for them. Never keep one for greed or ask one for anything wrong. Take one in only if you can care for him, and make merit for him, for life — and never invite one to enter or take control of you.',
+    /* (v30.0, R91: the Pali line under the card his pick, the verse ending D already chants; docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'Kumanthong given a home at a temple are not the trapped, blood-fed spirits of frightening stories. They are kept out of compassion: children with nowhere to go, believed to help a kind keeper a little and to be carried toward a better birth by the merit made for them. Never keep one for greed or ask one for anything wrong. Take one in only if you can care for him, and make merit for him, for life — and never invite one to enter or take control of you.<br><i>Mettā — "bhūtā vā sambhavesī vā, sabbe sattā bhavantu sukhitattā": born or still seeking birth, may all beings be happy at heart (Karaṇīya Mettā Sutta, Sn 1.8).</i>',
 
     /* units metres, y up. WORLD R (x 0): the room x −1.6…1.6, z −1.8 (the desk wall) … 1.8 (the door wall), the
        window and the altar on the right wall (x 1.6). WORLD S (x +250): chapter 4's World H by its own numbers under

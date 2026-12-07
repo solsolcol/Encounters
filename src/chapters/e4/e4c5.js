@@ -385,7 +385,9 @@
     ],
     /* THE LESSON CARD (the plan's 4.10, its default 3 until Chad picks: v11.9): S1·14's last sentence, the case file's
        words exactly, and the sentence the episode's own plan closes episode 4 on. No term is added (v11.10). */
-    core: 'Cultivation, control, experience and discernment — that is the real path, and there is no shortcut through any of it.',
+    /* (v30.0, R91, his pick: S1·15's own sentences, the collector's case the chapter's question is about; it was S1·14's
+       last line. docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'Understanding should come before possession: what exactly are you bringing into your home, where did it come from, and do you actually understand what you are keeping? Wisdom and discernment will protect you more than any object will.',
 
     /* THE WORLD (masters/v28.0/parts/b_world.js; docs/V28.0-WORLD.md): units metres, y up, the origin at the middle of
        the lift's doors on the walkway's floor. He begins a step outside the lift, looking down the walkway (a turn of 0

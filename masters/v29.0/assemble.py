@@ -53,9 +53,11 @@ OWN_FX = 'u51'                                       # this chapter's effects, b
 KEY_RE = re.compile(r'^(ph|zv|gr|mk)51[A-Za-z0-9]+$')  # its voice lines: ph51 Grandmaster Pho, zv51 Master Zavier, gr51 Grace, mk51 Marcus
 OPTIONAL = []                                        # (a part another hand may add: in when it exists, out when it does not)
 
+# (v30.0, 7 Dec 2026, R91) copied from a FROZEN copy (pinned/), its bytes exactly the chapter's at the sha1 below, as v29.1
+# did for chapters 1 and 2: the chapter before may change (its lesson card did) without moving a copied line under this one
 # the chapters a //@@COPY marker copies from, each pinned (checked only when a marker of its kind is used)
 COPY_FROM = {
-    'COPY':  ('src/chapters/e4/e4c5.js', 'bdc91e592040c4bf9857cdcf486179af335d26ff'),   # chapter 5 as live at build 118 (27 Nov 2026)
+    'COPY':  ('masters/v29.0/pinned/e4c5.js', 'bdc91e592040c4bf9857cdcf486179af335d26ff'),   # chapter 5 as live at build 118 (27 Nov 2026)
     'COPY4': ('src/chapters/e4/e4c4.js', None),                                          # (pin it when first used)
     'COPY3': ('src/chapters/e4/e4c3.js', None),
 }

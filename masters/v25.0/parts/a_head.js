@@ -206,7 +206,9 @@
         teach: 'Wisdom can be knowing when there is nothing more worth proving. You had enough to decide, and let it rest.' }
     ],
     /* S1·11's own lesson, its second half (chapter 1 took the first) — the case file's words verbatim (Q4) */
-    core: 'Take your time, check their lineage, look for real accounts from real people, and be especially careful with anyone you do not know and cannot verify. This applies whether or not you believe anything can be placed on a person — a practitioner with poor intentions can do you harm in perfectly ordinary ways too.',
+    /* (v30.0, R91, his pick: the card is the decision's own lesson in Master Z's lines (trial 5.5 C, S1·03, trial 5.3 D),
+       with Dhp 5 under it; it was S1·11's second half, the same advice as chapter 1's card. docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'Personal caution requires less certainty than making claims about another person. Karma is not best understood as punishment. Wisdom can be knowing when there is nothing more worth proving.<br><i>Avera — "Hatred is never ended by hatred. By non-hatred it is ended." (Dhp 5)</i>',
 
     /* units metres, y up. ONE WORLD at the origin: the shop x −2.4…2.4, z −3.2…3.0 (its shutter at z 3.0), the mall's
        corridor outside it to z 8.2. Play begins behind his counter, turned to the shop. */

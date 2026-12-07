@@ -67,9 +67,11 @@ KEY_RE = re.compile(r'^(ph|zv|dr|am)52[A-Za-z0-9]+$')  # ph52 Grandmaster Pho, z
 #  chapter's own name keeps chapter 5's pack its own (v7.1), and is the way chapter 1 took for its vision's sounds)
 REUSED_SOUNDS = set()
 
+# (v30.0, 7 Dec 2026, R91) copied from a FROZEN copy (pinned/), its bytes exactly the chapter's at the sha1 below, as v29.1
+# did for chapters 1 and 2: the chapter before may change (its lesson card did) without moving a copied line under this one
 # the chapter a //@@COPY marker copies from, pinned
 COPY_FROM = {
-    'COPY': ('src/chapters/e5/e5c1.js', 'f4b285de092498dbfc2404dcdc905e5294918aa3'),   # episode 5 chapter 1 as at 6 Dec 2026 (v29.1's tree and R50's F1: its world hook's test, lines 4942-4943, outside every range copied here)
+    'COPY': ('masters/v30.0/pinned/e5c1.js', 'f4b285de092498dbfc2404dcdc905e5294918aa3'),   # episode 5 chapter 1 as at 6 Dec 2026 (v29.1's tree and R50's F1: its world hook's test, lines 4942-4943, outside every range copied here)
 }
 
 # (old, new): each `old` must occur exactly once in the assembled text

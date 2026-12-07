@@ -143,7 +143,8 @@
     ],
     /* THE LESSON CARD (the plan's 9.11, its default until Chad picks: v11.9): the case file's own sentences, 1 as the
        card's line and 4 under it, so the card carries the case's ordinary danger too. No Pali term (v11.10). */
-    core: 'Wanting to help is not the same as being prepared to.<br><i>Whoever they are, they need people around them who will listen and help them stay safe.</i>',
+    /* (v30.0, R91, his pick: the Pali line added under the card, both its lines kept. docs/V30.0-E5C2-PLAN.md §9.2) */
+    core: 'Wanting to help is not the same as being prepared to.<br><i>Whoever they are, they need people around them who will listen and help them stay safe.</i><br><i>Kalyāṇamittatā — a good friend on the path, a teacher to turn to: "the whole of the holy life" (SN 45.2).</i>',
 
     /* THE WORLD (masters/v29.0/parts/b_world.js; the plan's 5): units metres, y up. TODO-WORLD: three places of the
        skeleton, each a plain shell, each a pocket world past the lens's far plane (160 m) from the others (v8.9): her
