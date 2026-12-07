@@ -9591,3 +9591,20 @@ built up with many empty space. And not properly lit".
   trees' size, the lamps along the paths and the light on the grass, not the far city.
 - runtests runs two harnesses at once: under tools/bslot.sh it holds ONE slot but opens TWO browsers. With anything else
   running, run it with one harness, or alone.
+
+## Black in Spirit Vision, smoke round a head, and music under talk (v30.0, R55 to R62, 7 Dec 2026)
+- Spirit Vision LAYS each spirit's colour over its negative by that spirit's strength (src/vision.js: the spirit picture's
+  rgb over its alpha, mixed in by its alpha), so a black thing is drawn there as black with its strength in the alpha:
+  added (One, One) into the spirit picture, colour 0, alpha its opacity. Additive light would vanish on the near-white
+  negative; laid black reads on it.
+- Smoke round a head rises toward a lens looking down at it: from above Darren's face, puffs rising in the world's up came
+  straight at the lens and stood as two great blots. Held in the picture's own plane through the skull's middle (the eye's
+  line V, the world's up laid square to it, its cross), a ring of puffs surrounds the head from any eye and never stands
+  between; the forehead's own sit on the forehead. A puff's picture of ragged noise under a soft edge reads as smoke; a
+  soft round blot reads as a blot. Too thin is as wrong as too thick: the second look, a faint smudge from where he
+  stands, was photographed before it went live.
+- The music measure's first rule (the share a phone plays) is not the whole question under continuous speech: the take a
+  phone played most of held half its energy in the voice's own band and was near silent for its first four seconds; under
+  Pho's whole talk the take with 4 % there was the one (the pick and why in sound/make.sh).
+- "Silent" can mean "no music" (R61): every film's cues and fades read against each file's own length find every stretch
+  with none (scratchpad musicgaps: a recording api, nothing played); a play phase's beds are read by phase and beat.

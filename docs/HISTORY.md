@@ -9985,9 +9985,26 @@ What the baseline contains, by release:
   the lift rooms on the housing blocks were drawn white; each material keeps its own colour now (deploy
   `6b162dddfaa86bb13b7ecd23`, from 8615721e). Walk and leak passed on the live build. Learned: the far plane is a wall; a real
   place past it comes in along its line from where the player stands and is made smaller by the same share, never dropped;
-  and a horizon band that moves with the lens hides where the far plane cuts the world.
+  and a horizon band that moves with the lens hides where the far plane cuts the world. Build 18 (7 Dec 2026, his R55 to R62, one build; deploy `6b1648ffcdbe5b9ae23aaf8b`, from 45a74bf1, 761 served
+  files identical): the Phi's language never captioned (R55); a suspense piece (M1b, made) as the opening ends, carried
+  into the closing-up (R56); BLACK SMOKE ROUND DARREN'S HEAD in Spirit Vision (R57), torn puffs drawn into the vision's
+  spirit picture as black (the vision lays each spirit's colour over its negative by its strength), eight on his forehead
+  and twenty round his head held in the picture's own plane, as thick as the dark over him; NO SPIRIT VOICE AFTER PHO IS
+  DONE (R58): the teaching's replayed phrase, the amulet's whisper and the murmur at the question, ending C's voice from
+  the bin and its murmur, ending D's murmur and its whole exchange ("Ruunga") gone, ending D's stretch 15.6 s to 3.6; the
+  phone rising in from under the frame after the lift and settling under his eye (R59); MUSIC UNDER EVERY STRETCH (R60,
+  R61 "Silent meaning no music"): the teaching's own piece (M5b, made: pick a over the measure's first rule's c, which held
+  half its energy in the voice's band under Pho's talk), the call's four seconds without, the opening's and ending D's
+  starts, keep-him-safe before he lays Darren down and the tug's briefing; his phone's keyboard under his message in
+  ending A (R62, made). 5,205 credits of sound. MY MISTAKES ON THE WAY, both caught by photographs before it went live:
+  the smoke first rose in the world's up, so from above his face it rose into the lens as two great blots; then, held
+  round his head, it was too thin to see from where he stands. Learned: smoke round a head is held in the picture's own
+  plane (it surrounds the head from any eye and never stands between); a measure's first rule for music (the share a
+  phone plays) is not the whole question under continuous speech (the voice's band).
 
 ## The sheet, version by version
+
+**v168, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v168.xlsx`, sha256 a6c98561...63cf6043; id `1TXWTaCBzgGOe8k959CB-F8chCTWq2C3BzlrZDprtIgA`): made by `textsync export` from the tree of episode 5 chapter 2's build 18 (commit 45a74bf1). Against v167, exactly the rows changed: EPISODE 5 one row gone (`e5c2.words.phiMeaning`, "He promised. He never came back.": R55, the Phi's language no longer captioned, so the meaning laid under it is gone). 13,373 cells read back, 0 mismatched.
 
 **v167, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v167.xlsx`, sha256 d878beee...a0a43b3; id `1MMa4YJq19_CqVJxIn9Xuq3DoDVflD8idFPR8X1w5IsI`): made by `textsync export` from the tree of episode 5 chapter 2's build 17 (commit c97ffe70). Against v166: UI TEXT 3 rows added (`credits.osm`, `credits.osmWho`, `credits.osmLink`: the map round Aljunied station credited, R54), nothing else changed. v166 checked first: created 19:49:04.8, modified 19:49:06.1, the conversion itself. Read back by `tools/sheetcmp.py`: 13,376 cells, mismatched 0.
 
