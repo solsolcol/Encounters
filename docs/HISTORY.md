@@ -9980,7 +9980,10 @@ What the baseline contains, by release:
   station's foot; each street lamp's light strong under it and wide round it, the car park's and Lorong 25's lamps, park
   lamps along the station's foot, the five-foot way's tubes on most of the row, the station's light on the field, the
   city's faint glow on the grass, the church floodlit with its cross. LIVE: deploy `6b1629a2404ab689fbac380e` (from
-  c97ffe70; 761 served files identical); the sheet v167 (the three credit rows). Learned: the far plane is a wall; a real
+  c97ffe70; 761 served files identical); the sheet v167 (the three credit rows). MY MISTAKE ON THE WAY, found reading the
+  code after it went live: the looks set the city's colours to the look's number itself, so its plain-coloured roofs and
+  the lift rooms on the housing blocks were drawn white; each material keeps its own colour now (deploy
+  `6b162dddfaa86bb13b7ecd23`, from 8615721e). Walk and leak passed on the live build. Learned: the far plane is a wall; a real
   place past it comes in along its line from where the player stands and is made smaller by the same share, never dropped;
   and a horizon band that moves with the lens hides where the far plane cuts the world.
 
