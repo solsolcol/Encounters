@@ -245,7 +245,24 @@ ones).
 **The amount is a taste, and his**: put to him as taps with before and after pictures of his Samsung page; the default
 stands meanwhile.
 
-## 8 · The general placing logic, as designed (stage 4)
+## 8 · The general placing logic, as designed and as built for its first group (stage 4)
+
+**BUILT (7 Dec 2026, main.js `hudFit`, src/hudlayout.json): the top of the screen and the fight's party list, and the
+refusal's words.** Rows, in order: the objective, the fight's count, the banner (each `top`), the party list (`right`),
+the subtitle (`own`: placed by its own fit, and from its row on a placed thing), the refusal's words (`foot`: the top
+band's rule read upside down). What it settled as it was built, each from a picture or from reading its own code:
+- a thing keeps to the free stretch that holds ITS OWN MIDDLE, or goes down; it never jumps sideways across another
+  (the first cut took the widest stretch anywhere, and the count sprang to the screen's left edge);
+- the least change: a thing that fits whole about its own middle only goes down; the stretch is laid on it only where
+  it must be narrower or step aside;
+- the clear space kept round a thing follows the HUD's scale, as the stylesheet's own gaps do (at 0.8, two things the
+  design rests 10 px apart are 8 px apart, and still apart);
+- what was remembered of a thing's size is forgotten when the page changes (a button measured at another scale);
+- a thing found somewhere other than where the last solve left it has been moved by something else, and is solved for
+  again (the objective's height reaches the count's own rule a frame late);
+- WHAT A FINGER CAN PRESS NEVER SHRINKS: a round button drawn smaller by the scale keeps its 46 px pressable area
+  (an unseen box grown by exactly what the drawing lost; nothing added at full size); the check measures what a press
+  really reaches, not the drawn box.
 
 **One registry.** `src/hudlayout.json`: every top-level thing of the page in one table, each with its kind: `fixed`
 (stays where the hand expects: the stats, the round buttons, the foot's buttons, the stick), `fit` (gives way: the
