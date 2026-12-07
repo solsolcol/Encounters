@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as skeletonClone } from 'three/examples/jsm/utils/SkeletonUtils.js';   // v15.2: wrapped by cloneSkinned() below
 import LIGHT_SEEDS from './lightseeds.json';
+import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
    ship at full detail (every triangle of the scan, "ALL amulets must always
@@ -3879,6 +3880,168 @@ function capFitFrame() {
   if (!capFit.on || p !== capFit.place || el.style.maxWidth !== keep || fresh) capFitApply(el, p);
   capFit.place = p; capFit.on = true; capFit.t = now; capFit.sig = el.textContent; capFit.seen++;
   B.classList.add('capFit');
+}
+/* v30.0 · THE HUD'S PLACING LOGIC (docs/HUD-LAYOUT-PLAN.md §8; Chad, 7 Dec 2026, R82: "a powerful collision and clipping
+   logic ... regardless of phones, browsers or dekstop at all possible kinds of resolutions and aspect ratio, landscape or
+   portrait"; R88, of the party tiles over the objective's box on a short page: "You dont see this overlap and
+   collision?"; R89, as I began a rule for that pair: "im not sure your fix is too specific or not, which will cause other
+   issues further down the line"). So there is NO rule for a pair anywhere here. There is one table (src/hudlayout.json)
+   and one rule:
+     EACH THING GIVES WAY TO EVERYTHING PLACED BEFORE IT, BY MEASURE.
+   The `fixed` things (the stats, the round buttons, the foot's buttons) stay where the hand and the eye expect them. Each
+   `fit` thing, in the table's order, is first measured where the stylesheet rests it. Clear of everything already
+   placed, it stays EXACTLY there: no property is set, and the page is as it always was. Not clear, it gives in its own
+   band's way:
+     top    the free stretch across the page at its height THAT HOLDS ITS OWN MIDDLE is found from what is placed; it
+            is centred in that stretch and wraps inside it. Where its middle is taken, or the stretch is too narrow to
+            read, it goes down to just under what blocks it and looks again. It never jumps sideways across another
+            thing (the first cut took the widest stretch anywhere, and the fight's count sprang to the screen's left
+            edge when the objective under it grew: seen in the sweep's picture);
+     right  the free stretch up and down its own column is found; it goes to the place nearest its rest that holds it.
+   A give is a custom property on the thing's own host (--fitDy, --fitL, --fitR, --fitX), read by the host's own rule in
+   shell.html with today's place as the fallback. One pass, in order: a thing depends only on those before it, so nothing
+   can go round in circles. Read every HUD_FIT_EVERY ms from the things' own boxes, solved again only when what is on
+   screen has changed (the page, the scale, which things are shown, their words). A thing that breathes is kept clear at
+   the largest it has been (as the subtitle's fit does). `hudFit.breach` counts things still meeting after their give
+   (the page too small for all of it): the game's own self-check, read by ?diag and by the sweep.
+   The subtitle keeps its own fit above (the same idea, built first for R73); it reads these things where they now are. */
+const HUD_FIT_EVERY = 120, HUD_FIT_GAP = 8, HUD_FIT_MEM = 3000;
+const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(',') };
+if (typeof window !== 'undefined') {
+  /* (a new page: what was remembered of each thing's size belongs to the old one, a button drawn at another scale) */
+  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); });
+  try { document.fonts && document.fonts.addEventListener('loadingdone', () => { hudFit.t = -1e9; hudFit.sig = ''; }); } catch (e) { /* (no font events) */ }
+}
+/* a thing's drawn box, at the largest it has been in the last HUD_FIT_MEM ms about where it stands now */
+function hudFitBox(el, now) {
+  const r = el.getBoundingClientRect();
+  if (!(r.width >= 1 && r.height >= 1)) return null;
+  let hw = r.width / 2, hh = r.height / 2;
+  const m = hudFit.mem.get(el), live = m && now - m.t < HUD_FIT_MEM;
+  if (!live || hw >= m.hw - 0.5 || hh >= m.hh - 0.5) hudFit.mem.set(el, { hw: live ? Math.max(hw, m.hw) : hw, hh: live ? Math.max(hh, m.hh) : hh, t: now });
+  else { hw = Math.max(hw, m.hw); hh = Math.max(hh, m.hh); }
+  const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+  return { l: cx - hw, r: cx + hw, t: cy - hh, b: cy + hh };
+}
+function hudFitMeets(q, placed) {
+  /* (the clear space kept round a thing follows the HUD's scale, as the stylesheet's own gaps do: two things the design
+     rests 10 px apart are 8 px apart at 0.8, and still apart) */
+  const G = HUD_FIT_GAP * hudScale.k - 0.5;
+  for (const p of placed) if (q.l < p.r + G && q.r > p.l - G && q.t < p.b + G && q.b > p.t - G) return p;
+  return null;
+}
+function hudFitUnset(host) { const st = host.style; st.removeProperty('--fitDy'); st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitX'); }
+function hudFitClear() {
+  if (!hudFit.on) return;
+  for (const row of HUD_LAYOUT.fit) { const host = document.querySelector(row.host); if (host) hudFitUnset(host); }
+  hudFit.on = false; hudFit.sig = ''; hudFit.breach = 0; hudFit.gave = {}; hudFit.last = {};
+}
+/* the top band's give: centred in the free stretch that holds its own middle, at its height; down when there is none */
+function hudFitTop(u, r0, placed, W, H, ins) {
+  const st = u.host.style, G = HUD_FIT_GAP * hudScale.k, L0 = Math.max(G, ins.l + G), R0 = W - Math.max(G, ins.r + G);
+  const w0 = r0.r - r0.l, minW = Math.min(w0, 150 * hudScale.k), limit = H * 0.7, mid = (r0.l + r0.r) / 2;
+  let top = r0.t, h = r0.b - r0.t, r = r0;
+  for (let pass = 0; pass < 10; pass++) {
+    const bot = top + h;
+    if (bot > limit) break;
+    const cuts = [];
+    for (const p of placed) if (p.t - G < bot && p.b + G > top) cuts.push([p.l - G, p.r + G, p.b + G]);
+    cuts.sort((a, b) => a[0] - b[0]);
+    let x = L0, best = null;
+    const take = (a, b) => { if (b - a >= minW - 0.5 && mid > a && mid < b) best = [a, b]; };
+    for (const c of cuts) { if (c[0] > x) take(x, Math.min(c[0], R0)); x = Math.max(x, c[1]); if (x >= R0) break; }
+    if (x < R0) take(x, R0);
+    if (best) {
+      st.setProperty('--fitDy', (top - r0.t).toFixed(1) + 'px');
+      st.setProperty('--fitL', best[0].toFixed(1) + 'px'); st.setProperty('--fitR', (W - best[1]).toFixed(1) + 'px');
+      st.setProperty('--fitX', ((best[0] + best[1]) / 2).toFixed(1) + 'px');
+      const q = u.box.getBoundingClientRect();
+      r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
+      /* (wrapped taller inside the stretch: the band it needs is taller, so that band is looked at again) */
+      if (r.b - r.t > h + 0.5) { h = r.b - r.t; continue; }
+      return r;
+    }
+    /* (no stretch wide enough at this height: down to just under whichever thing in the way ends first) */
+    let next = Infinity;
+    for (const c of cuts) if (c[2] > top + 0.5) next = Math.min(next, c[2]);
+    if (!(next < Infinity)) break;
+    top = next;
+  }
+  return r;
+}
+/* the right band's give: up or down its own column, to the place nearest its rest that holds it */
+function hudFitRight(u, r0, placed, W, H, ins) {
+  const st = u.host.style, G = HUD_FIT_GAP * hudScale.k, T0 = Math.max(G, ins.top + G), B0 = H - Math.max(G, ins.b + G), h = r0.b - r0.t;
+  const cuts = [];
+  for (const p of placed) if (p.l - G < r0.r && p.r + G > r0.l) cuts.push([p.t - G, p.b + G]);
+  cuts.sort((a, b) => a[0] - b[0]);
+  let y = T0, best = null, tall = null;
+  const take = (a, b) => {
+    if (b - a > (tall ? tall[1] - tall[0] : 0)) tall = [a, b];
+    if (b - a < h - 0.5) return;
+    const t = Math.min(Math.max(r0.t, a), b - h), d = Math.abs(t - r0.t);
+    if (!best || d < best.d - 0.5) best = { t, d };
+  };
+  for (const c of cuts) { if (c[0] > y) take(y, Math.min(c[0], B0)); y = Math.max(y, c[1]); if (y >= B0) break; }
+  if (y < B0) take(y, B0);
+  /* (nowhere holds it whole: the top of the tallest free stretch, and the breach is counted) */
+  const t = best ? best.t : (tall ? tall[0] : r0.t);
+  st.setProperty('--fitDy', (t - r0.t).toFixed(1) + 'px');
+  return { l: r0.l, r: r0.r, t, b: t + h };
+}
+function hudFitFrame() {
+  const now = performance.now();
+  if (now - hudFit.t < HUD_FIT_EVERY) return;
+  hudFit.t = now;
+  const B = document.body;
+  if (state !== 'play' || B.classList.contains('cine')) { hudFitClear(); return; }
+  const W = window.innerWidth, H = window.innerHeight, fixed = [];
+  let sig = W + 'x' + H + '|' + hudScale.k;
+  for (const el of document.querySelectorAll(hudFit.fixedSel)) {
+    if (!capSeen(el)) continue;
+    const q = hudFitBox(el, now); if (!q || q.r <= 0 || q.b <= 0 || q.l >= W || q.t >= H) continue;
+    fixed.push(q); sig += '|' + Math.round(q.l) + ',' + Math.round(q.t) + ',' + Math.round(q.r) + ',' + Math.round(q.b);
+  }
+  const units = [];
+  for (const row of HUD_LAYOUT.fit) {
+    const host = document.querySelector(row.host), box = host && document.querySelector(row.box);
+    const on = !!box && capSeen(box);
+    units.push({ row, host, box, on });
+    /* (what a thing IS, never where it has been put: its words, its own classes, how many pieces it has) */
+    sig += '|' + row.id + (on ? ':' + box.className + ':' + box.childElementCount + ':' + (box.textContent || '').length + ':' + (box.textContent || '').slice(0, 24) : '-');
+  }
+  /* (and a thing found somewhere other than where the last solve left it has been moved by something else: the
+     objective's height reaching the count's own rule a frame after the objective wrapped, a tile that began to call) */
+  let moved = false;
+  for (const u of units) {
+    const L = hudFit.last[u.row.id];
+    if (!u.on) { if (L) { moved = true; break; } continue; }
+    const q = u.box.getBoundingClientRect();
+    if (!L || Math.abs(q.left - L.l) > 1.5 || Math.abs(q.top - L.t) > 1.5 || Math.abs(q.right - L.r) > 1.5 || Math.abs(q.bottom - L.b) > 1.5) { moved = true; break; }
+  }
+  if (sig === hudFit.sig && !moved) return;
+  hudFit.sig = sig; hudFit.solves++; hudFit.on = true;
+  const ins = capInsets(), placed = fixed.slice(), gave = {}, last = {};
+  let breach = 0;
+  for (const u of units) {
+    if (!u.host) continue;
+    hudFitUnset(u.host);
+    if (!u.on) continue;
+    const q = u.box.getBoundingClientRect();
+    let r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
+    if (!(q.width >= 1 && q.height >= 1)) continue;
+    if (hudFitMeets(r, placed)) {
+      r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins);
+      gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
+      if (hudFitMeets(r, placed)) breach++;
+    }
+    /* (a breathing thing, the calling tile, is kept clear at its largest by those placed after it) */
+    const big = hudFitBox(u.box, now);
+    placed.push(big && u.row.band === 'right' ? { l: Math.min(r.l, r.r - (big.r - big.l)), r: r.r, t: r.t, b: r.b } : r);
+    const q2 = u.box.getBoundingClientRect();
+    last[u.row.id] = { l: q2.left, t: q2.top, r: q2.right, b: q2.bottom };
+  }
+  hudFit.breach = breach; hudFit.gave = gave; hudFit.last = last;
 }
 function objReset() {
   objQ.length = 0; objBeat = null;
@@ -9184,6 +9347,7 @@ function kitFrame(dt, t, dLookX, dLookY) {
   ledgerFrame();                    // v24.0: the ledger, if it is up or going down (S43)
   flashRun();                       // v8.7: the kit's screen flash, if one was asked for
   captionsFrame();                  // v21.30: the captions, if a chapter asked for any
+  hudFitFrame();                    // v30.0: the HUD's placing logic (each thing gives way to those placed before it)
   capFitFrame();                    // v30.0: and on a phone, fitted clear of the HUD (R67, R69, R73)
   paintWaypoint();
   paintHotMarks();
@@ -21805,6 +21969,7 @@ function showDiag() {
   add('Asks for dark', matchMedia('(prefers-color-scheme: dark)').matches ? 'yes' : 'no');
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
   add('HUD scale', `${hudScale.k === 1 ? 'full size' : hudScale.k} (${hudScale.mode} page, ${hudScale.w} x ${hudScale.h}${hudScale.forced !== null ? ', held by ?hudk' : ''})`);
+  add('HUD placing', `${Object.keys(hudFit.gave).length ? 'gave way: ' + Object.keys(hudFit.gave).join(', ') : 'everything at rest'}; still meeting: ${hudFit.breach}`);
   /* (v30.0, R66: what the game does on Samsung Internet alone, and whether the phone let it) */
   add('Samsung Internet', !SAMSUNG ? 'no (the whole-screen ask and the dark root never run)'
     : `yes: whole screen ${document.fullscreenElement || document.webkitFullscreenElement ? 'ON' : 'off'}` +
@@ -22098,6 +22263,9 @@ window.__enc = { cardFit: () => fitCoreCard(),
                  /* v30.0: the HUD's one scale, read; and held at a stated value for a probe's picture (null lets it go) */
                  hudScale: (v) => { if (v !== undefined) { hudScale.forced = (v === null ? null : +v); hudScaleSet(); dispatchEvent(new Event('resize')); } return { k: hudScale.k, mode: hudScale.mode, forced: hudScale.forced, w: hudScale.w, h: hudScale.h }; },
                  hudScaleOf,
+                 /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
+                    many things still meet after giving (0 unless the page is too small for all of it) */
+                 hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave }; },
                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture

@@ -174,7 +174,7 @@
       }
       return null;
     }
-    var faults = [];
+    var faults = [], smalls = [];
     for (var a = 0; a < units.length; a++) for (var b = a + 1; b < units.length; b++) {
       var A = units[a], B = units[b];
       var l = Math.max(A.l, B.l), t = Math.max(A.t, B.t), r = Math.min(A.r, B.r), bt = Math.min(A.b, B.b);
@@ -219,8 +219,10 @@
       for (var k3 = 0; k3 < press.length; k3++) {
         var pb = press[k3]; if (!seen(pb)) continue;
         var pr = pb.getBoundingClientRect(); if (pr.width < 1 || pr.height < 1) continue;
-        if (opts.touch && (pr.width < 40 || pr.height < 40)) faults.push({ kind: 'small', a: nameOf(pb), px: Math.round(Math.min(pr.width, pr.height)), box: [Math.round(pr.left), Math.round(pr.top), Math.round(pr.width), Math.round(pr.height)] });
         var cx = (pr.left + pr.right) / 2, cy = (pr.top + pr.bottom) / 2;
+        /* what a finger can press is what answers a press: measured outward from the middle, a pixel at a time, as far as
+           the page still gives the press to this thing (its drawn box may be smaller than what it answers to) */
+        if (opts.touch && (pr.width < 40 || pr.height < 40) && cx > 0 && cy > 0 && cx < W && cy < H) smalls.push({ pb: pb, cx: cx, cy: cy, pr: pr });
         if (cx > 0 && cy > 0 && cx < W && cy < H) {
           var top = document.elementFromPoint(cx, cy);
           if (top && top !== pb && !pb.contains(top) && !top.contains(pb)) {
@@ -232,6 +234,16 @@
       }
     }
     st.remove();
+    /* WHAT A FINGER CAN PRESS (read with the page's own pointer rules back in force: a press goes where it really would):
+       outward from a small button's middle, a pixel at a time, as far as the page still gives the press to that button.
+       Its drawn box may be smaller than what it answers to (the round buttons keep their full pressable area when the
+       HUD's scale draws them smaller) */
+    for (var s4 = 0; s4 < smalls.length; s4++) {
+      var S4 = smalls[s4];
+      var reach = function (dx, dy) { var n = 0; for (var d = 1; d <= 40; d++) { var e = document.elementFromPoint(S4.cx + dx * d, S4.cy + dy * d); if (e && (e === S4.pb || S4.pb.contains(e))) n = d; else break; } return n; };
+      var hw = 1 + reach(-1, 0) + reach(1, 0), hh = 1 + reach(0, -1) + reach(0, 1);
+      if (hw < 40 || hh < 40) faults.push({ kind: 'small', a: nameOf(S4.pb), px: Math.round(Math.min(hw, hh)), box: [Math.round(S4.pr.left), Math.round(S4.pr.top), Math.round(S4.pr.width), Math.round(S4.pr.height)] });
+    }
     return { win: [W, H], units: units.map(function (u) { return { name: u.name, box: [Math.round(u.l), Math.round(u.t), Math.round(u.r - u.l), Math.round(u.b - u.t)], backdrop: u.backdrop || undefined, world: u.world || undefined, op: +u.op.toFixed(2) }; }), faults: faults };
   };
 })();

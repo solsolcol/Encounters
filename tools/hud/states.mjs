@@ -16,9 +16,11 @@ export const ALLOW = [
 ];
 
 /* things that follow a point in the 3D world (main.js writes their place every frame from a projected point): a meeting
-   with one of them is reported apart, as `world` */
-export const WORLD = ['#tagMarks', '#tagArrow', '#tagMate', '#hotmarks', '#chgMarks', '#waypoint', '#popLayer', '#evTug .tline', '#lifeBar', '#life'];
-
+   with one of them is reported apart, as `world`. Read from the HUD's one registry (src/hudlayout.json) */
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+export const LAYOUT = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../../src/hudlayout.json', import.meta.url)), 'utf8'));
+export const WORLD = LAYOUT.world;
 /* the STATES: each is set by the engine's own verbs on the fixture, and undone. A later state does not lean on an earlier.
    `grid` says which page sizes a state is run on: 'all' (every size) or 'few' (FEW below: the minigames, whose own
    panels are not what the first groups of the layout change; they are read for what stands beside them) */

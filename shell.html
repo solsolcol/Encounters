@@ -745,6 +745,18 @@ body.cardup #tagCount.on,body.cine #tagCount.on,body.evopen #tagCount.on,body.re
    look, i am saying the portraits should"): the tiles as R49 made them, 118 px across (the played one 130) where they were
    150 and 170, their words smaller; the portrait cut out, its head and shoulders laid straight on the tile's own colour
    with no box and nothing dark behind it */
+/* v30.0 · THE PLACING LOGIC'S GIVES (main.js hudFit; docs/HUD-LAYOUT-PLAN.md §8). A thing that must make way is moved by
+   custom properties main.js sets ON THE THING'S OWN HOST, read here with today's place as the fallback: unset (wherever
+   nothing meets it at rest), every value below is exactly what it was. --fitDy: how far down from its rest; --fitL and
+   --fitR: the free stretch a layer is laid inside (its box is centred in it and wraps in it); --fitX: that stretch's
+   middle, for a thing placed by its own middle. No rule here names another thing. */
+#objective,#haunt{top:var(--fitDy,0px);left:var(--fitL,0px);right:var(--fitR,0px)}
+/* WHAT A FINGER CAN PRESS NEVER SHRINKS: where the HUD's scale draws a round button smaller, its pressable area stays
+   the 46 px across it always was (an unseen box round it, grown by exactly what the drawing lost). At full size the box
+   is the button's own: nothing is added. (fixed: this length is not the scale's to change) */
+.soundBtn::before{content:'';position:absolute;inset:calc((1 - var(--uk,1)) * -23px)/*fixed*/;border-radius:50%}
+#tagCount{margin-top:var(--fitDy,0px);left:var(--fitX,50%)}
+#tagParty{margin-top:var(--fitDy,0px)}
 #tagParty{display:none;position:fixed;right:0;z-index:9;flex-direction:column;align-items:flex-end;gap:9px;
   top:calc(50% - 96px);pointer-events:none}
 body.inplay.tagOn.tagParty #tagParty{display:flex}

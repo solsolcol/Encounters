@@ -21,7 +21,7 @@ const CHECK = fileURLToPath(new URL('./hudcheck.js', import.meta.url));
 
 import { ALLOW, WORLD, STATES, SIZES_PHONE, SIZES_DESK, FEW_PHONE, FEW_DESK, HOME, openPlay, run as runIn, steady as steadyIn, enter, leave } from './states.mjs';
 /* SHOTS=1: a picture of every case with a fault that is not a window over the HUD, to be looked at full size */
-const SHOTS = process.env.SHOTS === '1'; if (SHOTS) fs.mkdirSync(`${OUT}/shots-${CTX}`, { recursive: true });
+const SHOTS = process.env.SHOTS === '1' || process.env.SHOTS === 'all', SHOTS_ALL = process.env.SHOTS === 'all'; if (SHOTS) fs.mkdirSync(`${OUT}/shots-${CTX}`, { recursive: true });
 const pick = (env, all) => !env ? all : env.split(',').map(s => s.split('x').map(Number));
 const SIZES = pick(process.env.SIZES, touch ? SIZES_PHONE : SIZES_DESK);
 const FEW = pick(process.env.SIZES, touch ? FEW_PHONE : FEW_DESK);
@@ -49,9 +49,9 @@ await steady();
 console.log(`booted in ${((Date.now() - T0) / 1000).toFixed(0)} s`);
 const run = (js) => runIn(p, js);
 /* settled: two looks in a row, a drawn frame apart, find every thing in the same place (polled, never timed) */
-const look = () => p.evaluate(() => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => {
-  const r = window.__hudCheck({ step: 64, world: ['#tagMarks', '#tagArrow', '#tagMate', '#hotmarks', '#chgMarks', '#waypoint', '#popLayer', '#evTug .tline'] });
-  res(JSON.stringify(r.units.filter(u => !u.world).map(u => u.name + u.box.join(',')))); }))));
+const look = () => p.evaluate((world) => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => {
+  const r = window.__hudCheck({ step: 64, world });
+  res(JSON.stringify(r.units.filter(u => !u.world).map(u => u.name + u.box.join(',')))); }))), WORLD);
 const settle = async () => { let a = await look(); for (let i = 0; i < 12; i++) { await p.waitForTimeout(140); const c = await look(); if (c === a) return true; a = c; } return false; };
 let n = 0, bad = 0, cur = null;
 for (const [st, w, h] of todo) {
@@ -82,7 +82,12 @@ for (const [st, w, h] of todo) {
     const got = await Promise.race([one, new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + CASE_MS + ' ms')), CASE_MS))]);
     const faults = got.r.faults.filter(f => f.kind !== 'meant');
     rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, still: got.still, game: got.gs, units: got.r.units, faults };
-    if (faults.some(f => f.kind !== 'under' && f.kind !== 'world')) { bad++; if (SHOTS) await p.screenshot({ path: `${OUT}/shots-${CTX}/${st}_${w}x${h}.png` }).catch(() => {}); }
+    const isBad = faults.some(f => f.kind !== 'under' && f.kind !== 'world');
+    if (isBad) bad++;
+    if (SHOTS && (isBad || SHOTS_ALL)) await p.screenshot({ path: `${OUT}/shots-${CTX}/${st}_${w}x${h}.png` }).catch(() => {});
+    /* the game's own account of its placing (main.js hudFit), kept beside the check's */
+    rec.fit = await p.evaluate(() => (window.__enc.hudFit ? window.__enc.hudFit() : null)).catch(() => null);
+    rec.k = await p.evaluate(() => (window.__enc.hudScale ? window.__enc.hudScale().k : null)).catch(() => null);
   } catch (e) { rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), faults: [{ kind: 'dnf' }] }; bad++; cur = null; }
   fs.appendFileSync(file, JSON.stringify(rec) + '\n');
   n++;

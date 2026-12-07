@@ -61,6 +61,7 @@ for (const [st, w, h] of todo) {
     const outside = r.differ.filter(d => !d.inRoot);
     const fail = r.k === 1 ? r.differ.length > 0 : outside.length > 0;
     rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, k: r.k, elements: r.n, props: r.props, differ: r.differ.length, outside: outside.length, fail,
+            quirk: (r.quirk || []).length, quirkShow: (r.quirk || []).slice(0, 2),
             show: (r.k === 1 ? r.differ : outside).slice(0, 6) };
     if (fail) bad++;
   } catch (e) { rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), fail: true }; bad++; cur = null; }

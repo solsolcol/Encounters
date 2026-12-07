@@ -32,13 +32,11 @@
 # build.py calls unitize_shell(text).
 import re, sys, collections
 
-# THE PLAY HUD: everything on screen while he plays (the layout's first group, docs/HUD-LAYOUT-PLAN.md §7). A window
-# (a briefing, a card, the bag, a menu) is not in it yet: each joins when its own states are in the sweep.
-HUD_ROOTS = ['#hud', '#objective', '#haunt', '#caption', '#hint', '#interact', '#prompt', '#nofire', '#tagCount',
-             '#tagMarks', '#tagMate', '#tagArrow', '#popLayer', '#waypoint', '#hotmarks', '#chgMarks', '#ledHint',
-             '#worldLoad', '#reticle', '#aimDot', '#wardBreak',
-             '.soundBtn', '#volWrap', '#weaponHud', '#tagHud', '#tagParty', '#tagPartyFx', '#stick', '#lifeBar']
-
+# THE PLAY HUD: everything on screen while he plays (the layout's first group, docs/HUD-LAYOUT-PLAN.md §7), read from the
+# HUD's one registry (src/hudlayout.json), so the list is written once. A window (a briefing, a card, the bag, a menu)
+# is not in it yet: each joins when its own states are in the sweep.
+import json as _json, os as _os
+HUD_ROOTS = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'src', 'hudlayout.json'), encoding='utf-8'))['roots']
 KEYFRAME_PROPS = re.compile(r'^(width|height|top|left|right|bottom|inset.*|margin.*|padding.*|font-size|line-height|gap|row-gap|'
                             r'column-gap|(min|max)-(width|height)|flex-basis|border(-(top|right|bottom|left))?(-width)?|border-radius)$')
 SKIP_PROPS = re.compile(r'^(border-image.*|outline.*|box-shadow|text-shadow|filter|'
@@ -165,8 +163,11 @@ HEAD = '\n/* (tools/hud/unitize.py: lengths follow the one scale; at full size e
 def unitize_shell(text, stats=None):
     a = text.index('<style>') + len('<style>'); b = text.index('</style>', a)
     assert text.count('<style>') == 1, 'unitize: shell.html should hold exactly one <style>'
+    # the page's own source may READ the scale (var(--uk,1): the round buttons' pressable area does), never SET it, and
+    # never hold the rewrite's own two patterns (the undo below would take them for its own)
     for name in ('--u', '--uk', '--hudK'):
-        assert not re.search(re.escape(name) + r'(?![\w-])', text), 'unitize: the page already uses %s itself: pick another name' % name
+        assert not re.search(re.escape(name) + r'\s*:', text), 'unitize: the page sets %s itself: only the build and main.js may' % name
+    assert not re.search(r'calc\([^()]*\* var\(--u\)\)|rem \* var\(--uk\)\)', text), 'unitize: the page already holds a rewritten length'
     css = unit_css(text[a:b], stats)
     out = text[:a] + HEAD + ROOT_RULE + css + text[b:]
     # THE REWRITE TAKEN BACK IS THE PAGE AS WRITTEN, to the byte: nothing else was touched

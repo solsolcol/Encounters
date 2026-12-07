@@ -46,14 +46,22 @@
     st.textContent = plainCss;
     var A = snap(els);                          /* as written */
     st.textContent = nowCss;
-    var differ = [], props = 0;
+    var differ = [], quirk = [], props = 0;
     for (var i = 0; i < els.length; i++) {
       var what = [];
       diff(A[i].main, B[i].main, '', what); diff(A[i].before, B[i].before, '::before ', what); diff(A[i].after, B[i].after, '::after ', what);
       if (A[i].box !== B[i].box) what.push(['(box on the page)', A[i].box, B[i].box]);
       for (var k in B[i].main) props++;
-      if (what.length) { var inRoot = false; try { inRoot = !!(rootSel && els[i].closest(rootSel)); } catch (e) {} differ.push({ path: pathOf(els[i]), inRoot: inRoot, what: what.slice(0, 12), more: Math.max(0, what.length - 12) }); }
+      if (!what.length) continue;
+      /* (THE SAME BOX, AN AUTOMATIC MARGIN REPORTED DIFFERENTLY: for `margin:auto` on a centred flex item the browser
+         answers sometimes with the space it used and sometimes with 0, for the same box in the same place. Where an
+         element's only differences are its margins' reported numbers and its box on the page is the same to the hundredth
+         of a pixel, nothing was drawn differently: counted apart, never hidden) */
+      var onlyMargins = what.every(function (w) { return /^margin-/.test(w[0]); });
+      if (onlyMargins) { quirk.push({ path: pathOf(els[i]), what: what.slice(0, 4) }); continue; }
+      var inRoot = false; try { inRoot = !!(rootSel && els[i].closest(rootSel)); } catch (e) {}
+      differ.push({ path: pathOf(els[i]), inRoot: inRoot, what: what.slice(0, 12), more: Math.max(0, what.length - 12) });
     }
-    return { n: els.length, props: props, differ: differ };
+    return { n: els.length, props: props, differ: differ, quirk: quirk };
   };
 })();
