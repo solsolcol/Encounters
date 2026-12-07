@@ -111,7 +111,7 @@ body.cine #caption{bottom:calc(12vh + 10px)}   /* (in a scene: over the letterbo
 @media (hover:none) and (pointer:coarse){
   #caption{padding:5px 12px 6px;border-radius:10px}
   #caption .capMain{font-size:1.06rem} #caption .capSub{font-size:.86rem;margin-top:2px}
-  body:not(.cine):not(.evopen) #caption{bottom:max(10px,calc(env(safe-area-inset-bottom) + 4px))}
+  body:not(.cine):not(.evopen) #caption{bottom:max(10px,calc(env(safe-area-inset-bottom) + 4px),clamp(24px,9vh,80px))}   /* (R80: a balanced height; the fit's own the same) */
   body.capFit:not(.cine):not(.evopen) #caption{transition:opacity .32s var(--ease),transform .32s var(--ease),bottom .2s var(--ease),left .2s var(--ease)}
   body.capFit.capNow:not(.cine):not(.evopen) #caption{transition:opacity .32s var(--ease),transform .32s var(--ease)}
   body.capsOn:not(.cine):not(.evopen) #hint{bottom:calc(var(--capTop,60px) + 6px)}

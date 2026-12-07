@@ -143,6 +143,17 @@ for (let i = 0; i < VIEWS.length; i++) {
   await lay(LONG); await p.waitForTimeout(1500);
   await p.screenshot({ path: `${OUT}/${tag}-fightlong.png`, timeout: 300000 });
   R = await read(p); note('fightlong', R, check(R));
+  /* (R80) all three of the fight's buttons on screen at once (the lesson shows the second and third only once they are
+     open: shown here by force where the stylesheet stands them), the short line and the long one */
+  await p.evaluate(() => { const st = document.createElement('style'); st.id = 'probeAll';
+    st.textContent = '#tagHud .tagBtn.tag2,#tagHud .tagBtn.tag3{display:grid!important;opacity:1!important;visibility:visible!important}'; document.head.appendChild(st); });
+  await lay(); await p.waitForTimeout(1500);
+  await p.screenshot({ path: `${OUT}/${tag}-fight3.png`, timeout: 300000 });
+  R = await read(p); note('fight3', R, check(R), 'buttons ' + R.buttons.map(q => q.id + JSON.stringify(q.box)).join(' '));
+  await lay(LONG); await p.waitForTimeout(1500);
+  await p.screenshot({ path: `${OUT}/${tag}-fight3long.png`, timeout: 300000 });
+  R = await read(p); note('fight3long', R, check(R));
+  await p.evaluate(() => document.getElementById('probeAll').remove());
   if (!desk) {
     /* 3: the fight with a thumb on the stick: the line must not be lifted for it */
     await lay(); await p.waitForTimeout(1200);

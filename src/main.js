@@ -3718,7 +3718,10 @@ function capSize(el, mw) {
    never lifted for them (kept over the faint ring when there is not) */
 function capSolve(el, W, H) {
   const ins = capInsets(), obs = capObstacles(W, H);
-  const B0 = Math.max(10, ins.b + 4), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
+  /* (R80, 7 Dec 2026: "the subtitles box feels too low and not balanced, maybe move it slightly higher": its resting foot
+     9 % of the screen's height up, between 24 and 80 px (on a phone held upright about the height the fight's main button
+     stands at, so beside it the two sit level), never under the safe area; shell.html's first-frame rule the same) */
+  const B0 = Math.max(10, ins.b + 4, Math.round(Math.min(80, Math.max(24, H * 0.09)))), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
   const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820, 2 * Math.min(cx0 - L0, R0 - cx0)));
   /* (half a pixel of give: two edges that only touch do not meet) */
   const meets = (cx, w, b, h, soft) => {
@@ -3727,7 +3730,9 @@ function capSolve(el, W, H) {
     return null;
   };
   const a = capSize(el, full);
-  const maxH = Math.max(a.h, Math.max(124, H * 0.2));
+  /* (beside things, never more than about six tenths taller than it stands across the whole width: narrower than that, a
+     line of four or five short rows reads worse than the same words lifted clear over them) */
+  const maxH = Math.max(a.h * 1.6, 96);
   /* the widest free stretch at height b for a box h0 tall (the band grows with the box it holds), or null */
   const stretch = (b, h0, soft) => {
     let hb = h0;
