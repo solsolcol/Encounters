@@ -25,6 +25,10 @@ const ALLOW = [
   ['#aimDot', '*', 'the aim dot likewise'],
 ];
 
+/* things that follow a point in the 3D world (main.js writes their place every frame from a projected point): a meeting
+   with one of them is reported apart, as `world` */
+const WORLD = ['#tagMarks', '#tagArrow', '#tagMate', '#hotmarks', '#chgMarks', '#waypoint', '#popLayer'];
+
 /* the STATES: each is set by the engine's own verbs on the fixture, and undone. A later state does not lean on an earlier */
 const OBJ2 = 'FIRE at the Prai with Grandmaster Pho.';
 const OBJ4 = 'BIND a Prai with Zavier, then FIRE and BAG it with Pho. 8 left.';
@@ -78,7 +82,8 @@ console.log(`booted in ${((Date.now() - T0) / 1000).toFixed(0)} s`);
 const run = (js) => p.evaluate((js) => { const E = window.__enc, K = E.kit, S = E.stage; return (new Function('E', 'K', 'S', js))(E, K, S); }, js);
 /* settled: two looks in a row, a drawn frame apart, find every thing in the same place (polled, never timed) */
 const look = () => p.evaluate(() => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => {
-  const r = window.__hudCheck({ step: 64 }); res(JSON.stringify(r.units.map(u => u.name + u.box.join(',')))); }))));
+  const r = window.__hudCheck({ step: 64, world: ['#tagMarks', '#tagArrow', '#tagMate', '#hotmarks', '#chgMarks', '#waypoint', '#popLayer'] });
+  res(JSON.stringify(r.units.filter(u => !u.world).map(u => u.name + u.box.join(',')))); }))));
 const settle = async () => { let a = await look(); for (let i = 0; i < 12; i++) { await p.waitForTimeout(140); const c = await look(); if (c === a) return true; a = c; } return false; };
 let n = 0, bad = 0, cur = null;
 for (const [st, w, h] of todo) {
@@ -94,7 +99,7 @@ for (const [st, w, h] of todo) {
     }
     await p.setViewportSize({ width: w, height: h });
     const still = await settle();
-    const r = await p.evaluate(([allow, touch]) => window.__hudCheck({ allow, touch }), [ALLOW, touch]);
+    const r = await p.evaluate(([allow, touch, world]) => window.__hudCheck({ allow, touch, world }), [ALLOW, touch, WORLD]);
     return { still, r };
   })();
   let rec;
@@ -102,7 +107,7 @@ for (const [st, w, h] of todo) {
     const got = await Promise.race([one, new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + CASE_MS + ' ms')), CASE_MS))]);
     const faults = got.r.faults.filter(f => f.kind !== 'meant');
     rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, still: got.still, units: got.r.units, faults };
-    if (faults.some(f => f.kind !== 'under')) bad++;
+    if (faults.some(f => f.kind !== 'under' && f.kind !== 'world')) bad++;
   } catch (e) { rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), faults: [{ kind: 'dnf' }] }; bad++; cur = null; }
   fs.appendFileSync(file, JSON.stringify(rec) + '\n');
   n++;

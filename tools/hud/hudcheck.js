@@ -50,6 +50,22 @@
     }
     return out;
   }
+  /* what of a box is really drawn: cut by every ancestor that clips (overflow not visible), up to the thing's own root.
+     A shine sweeping across a tile, wider than the tile and clipped by it, is not "off the page" */
+  function clipTo(q, el, root) {
+    var l = q.l, t = q.t, r = q.r, b = q.b;
+    for (var e = el.parentElement; e; e = e.parentElement) {
+      var cs = getComputedStyle(e);
+      if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
+        var c = e.getBoundingClientRect();
+        if (cs.overflowX !== 'visible') { l = Math.max(l, c.left); r = Math.min(r, c.right); }
+        if (cs.overflowY !== 'visible') { t = Math.max(t, c.top); b = Math.min(b, c.bottom); }
+      }
+      if (e === root) break;
+    }
+    if (r - l < 0.5 || b - t < 0.5) return null;
+    return { l: l, t: t, r: r, b: b, el: q.el };
+  }
   function nameOf(el) {
     if (el.id) return '#' + el.id;
     var c = (typeof el.className === 'string' ? el.className : (el.className && el.className.baseVal) || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.');
@@ -69,18 +85,22 @@
     var W = window.innerWidth, H = window.innerHeight, step = opts.step || 2;
     var skip = (opts.skip || ['#scene', 'canvas#scene']).map(function (s) { try { return Array.prototype.slice.call(document.querySelectorAll(s)); } catch (e) { return []; } }).reduce(function (a, b) { return a.concat(b); }, []);
     var units = [];
+    /* things that follow a point in the 3D world (a mark over a target, a word over a place): where they stand is the
+       world's, so a meeting with one is reported apart, as `world` */
+    var worldSel = opts.world || [];
+    function isWorld(el) { for (var i = 0; i < worldSel.length; i++) { try { if (el.closest(worldSel[i])) return true; } catch (e) {} } return false; }
     function unitOf(el, backdrop) {
       var prims = [], all = [el].concat(Array.prototype.slice.call(el.getElementsByTagName('*')));
       for (var i = 0; i < all.length; i++) {
         var e = all[i]; if (!seen(e)) continue;
         var cs = getComputedStyle(e); if (!draws(e, cs)) continue;
         var r = e.getBoundingClientRect(); if (r.width < 0.5 || r.height < 0.5) continue;
-        prims.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, el: e });
+        var pq = clipTo({ l: r.left, t: r.top, r: r.right, b: r.bottom, el: e }, e, el); if (pq) prims.push(pq);
       }
-      var tx = textRects(el);
+      var tx = textRects(el).map(function (q) { return clipTo(q, q.el, el) || (q.el === el ? q : null); }).filter(Boolean);
       var boxes = prims.concat(tx);
       if (!boxes.length) return null;
-      var u = { el: el, name: nameOf(el), l: 1e9, t: 1e9, r: -1e9, b: -1e9, prims: prims, text: tx, backdrop: backdrop, op: opacityOf(el) };
+      var u = { el: el, name: nameOf(el), l: 1e9, t: 1e9, r: -1e9, b: -1e9, prims: prims, text: tx, backdrop: backdrop, op: opacityOf(el), world: isWorld(el) };
       for (var j = 0; j < boxes.length; j++) { u.l = Math.min(u.l, boxes[j].l); u.t = Math.min(u.t, boxes[j].t); u.r = Math.max(u.r, boxes[j].r); u.b = Math.max(u.b, boxes[j].b); }
       if (u.op < 0.06) return null;
       return u;
@@ -135,7 +155,7 @@
       }
       if (!hits) continue;
       var why = allowed(A, B);
-      var kind = why ? 'meant' : (A.backdrop !== B.backdrop ? 'under' : 'meet');
+      var kind = why ? 'meant' : (A.backdrop !== B.backdrop ? 'under' : ((A.world || B.world) ? 'world' : 'meet'));
       faults.push({ kind: kind, a: A.name, b: B.name, px: hits * step * step, box: [Math.round(l), Math.round(t), Math.round(r - l), Math.round(bt - t)], why: why || undefined });
     }
     for (var i2 = 0; i2 < units.length; i2++) {
@@ -152,10 +172,16 @@
         var c2 = getComputedStyle(e2);
         var clipX = c2.overflowX !== 'visible', clipY = c2.overflowY !== 'visible';
         if (!clipX && !clipY) continue;
-        if (!textRects(e2).length) continue;
+        var words = textRects(e2); if (!words.length) continue;
         var scrolls = /auto|scroll/.test(c2.overflowX + c2.overflowY);
-        var dx = e2.scrollWidth - e2.clientWidth, dy = e2.scrollHeight - e2.clientHeight;
-        if (!scrolls && ((clipX && dx > 1) || (clipY && dy > 1))) faults.push({ kind: 'cut', a: U.name, b: nameOf(e2), px: Math.max(dx, dy), box: [e2.clientWidth, e2.clientHeight, e2.scrollWidth, e2.scrollHeight] });
+        var cb = e2.getBoundingClientRect(), worst = 0;
+        for (var w2 = 0; w2 < words.length; w2++) {
+          var q2 = words[w2];
+          if (clipX) worst = Math.max(worst, cb.left - q2.l, q2.r - cb.right);
+          if (clipY) worst = Math.max(worst, cb.top - q2.t, q2.b - cb.bottom);
+        }
+        var dots = c2.textOverflow === 'ellipsis' && e2.scrollWidth > e2.clientWidth + 1;
+        if ((!scrolls && worst > 1.5) || dots) faults.push({ kind: 'cut', a: U.name, b: nameOf(e2), px: Math.round(Math.max(worst, dots ? e2.scrollWidth - e2.clientWidth : 0)), box: [Math.round(cb.left), Math.round(cb.top), Math.round(cb.width), Math.round(cb.height)] });
       }
       /* things to press */
       var press = els.filter(function (q) { return q.tagName === 'BUTTON' || q.getAttribute('role') === 'button' || q.tagName === 'A' || q.tagName === 'INPUT'; });
@@ -175,6 +201,6 @@
       }
     }
     st.remove();
-    return { win: [W, H], units: units.map(function (u) { return { name: u.name, box: [Math.round(u.l), Math.round(u.t), Math.round(u.r - u.l), Math.round(u.b - u.t)], backdrop: u.backdrop || undefined, op: +u.op.toFixed(2) }; }), faults: faults };
+    return { win: [W, H], units: units.map(function (u) { return { name: u.name, box: [Math.round(u.l), Math.round(u.t), Math.round(u.r - u.l), Math.round(u.b - u.t)], backdrop: u.backdrop || undefined, world: u.world || undefined, op: +u.op.toFixed(2) }; }), faults: faults };
   };
 })();
