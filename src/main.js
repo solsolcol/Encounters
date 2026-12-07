@@ -3679,7 +3679,7 @@ function capSeen(el) {
    been in the last CAP_MEM ms, about where it stands now: read at one moment of its breath, the box could be beside it
    at one moment and over it at the next, and flip between the two. A thing that moves is followed at once: only its size
    is remembered, never where it was) */
-const CAP_MEM = 3000, capMem = new WeakMap();   // (3 s: longer than any breath the HUD draws, the weapon glow's 2.4 s the longest)
+const CAP_MEM = 3000, capMem = new WeakMap(), capRip = new WeakMap();   // (3 s: longer than any breath the HUD draws, the weapon glow's 2.4 s the longest)
 function capObstacles(W, H) {
   const out = [], now = performance.now();
   for (const el of document.querySelectorAll(CAP_AVOID)) {
@@ -3693,8 +3693,13 @@ function capObstacles(W, H) {
     if (!live || hw >= m.hw - 0.5 || hh >= m.hh - 0.5) capMem.set(el, { hw: live ? Math.max(hw, m.hw) : hw, hh: live ? Math.max(hh, m.hh) : hh, t: now });
     else { hw = Math.max(hw, m.hw); hh = Math.max(hh, m.hh); }
     const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
-    /* (the call, TOGETHER, throws its glow and its ripple 30 px past its own edge: that is kept clear too) */
-    const g = CAP_GAP + (el.classList.contains('call') ? 30 : 0);
+    /* (the call, TOGETHER, throws its glow and its ripple 30 px past its own edge: that is kept clear too. R80: so does a
+       fight button the moment asks for once it can be pressed (.pulse.ready: its ring of light, tagRipple, runs out to 1.8
+       times the button as it fades; photographed across the box's edge once the box stood level with the button). Kept
+       clear for CAP_MEM after it last did, so a button that asks on and off does not move the box each time) */
+    const rip = el.classList.contains('call') || (el.classList.contains('pulse') && el.classList.contains('ready'));
+    if (rip) capRip.set(el, now);
+    const g = CAP_GAP + (rip || now - (capRip.get(el) || -1e9) < CAP_MEM ? 30 : 0);
     out.push({ l: cx - hw - g, r: cx + hw + g, t: cy - hh - g, b: cy + hh + g, soft: el.id === 'stick' });
   }
   return out;

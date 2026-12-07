@@ -66,7 +66,7 @@ const read = async (p) => { await settle(p); return p.evaluate(() => {
     capFont: cap ? getComputedStyle(cap.querySelector('.capMain')).fontSize : '',
     inline: cap ? [cap.style.bottom, cap.style.left, cap.style.maxWidth].join('|') : '', fit: document.body.classList.contains('capFit'),
     capTop: document.body.style.getPropertyValue('--capTop'),
-    buttons: things.filter(q => /tagBtn/.test(q.id)), things, above };
+    buttons: things.filter(q => /^#tag(A\d|Sw)$/.test(q.id)), things, above };
 }); };
 const meet = (A, B) => A && B && Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x) > 0 && Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y) > 0;
 /* every caption read against every thing drawn (its own list and what stands above it), and kept inside the screen */
@@ -161,6 +161,9 @@ for (let i = 0; i < VIEWS.length; i++) {
     const cdp = await ctx.newCDPSession(p);
     const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 8 }] });
     await touch('touchStart', 64, H - 64); await p.waitForTimeout(450);
+    /* (the fight speaks its own lines, each laying its own subtitle over the probe's and taking it away at its end: the
+       probe's line is laid again until it is the one standing) */
+    for (let n = 0; n < 6; n++) { const q = await read(p); if (q.cap) break; await lay(); await p.waitForTimeout(900); }
     await p.screenshot({ path: `${OUT}/${tag}-fightstick.png`, timeout: 300000 });
     R = await read(p); note('fightstick', R, check(R), stickOver(R) + (Math.abs(foot(R) - foot(f0)) <= 4 ? ', not lifted' : ', LIFTED ' + foot(f0) + ' to ' + foot(R)));
     if (!(Math.abs(foot(R) - foot(f0)) <= 4)) bad++;   // (4 px: the buttons breathe 6 % about their middles)
