@@ -10000,7 +10000,22 @@ What the baseline contains, by release:
   the smoke first rose in the world's up, so from above his face it rose into the lens as two great blots; then, held
   round his head, it was too thin to see from where he stands. Learned: smoke round a head is held in the picture's own
   plane (it surrounds the head from any eye and never stands between); a measure's first rule for music (the share a
-  phone plays) is not the whole question under continuous speech (the voice's band).
+  phone plays) is not the whole question under continuous speech (the voice's band). Build 19 (7 Dec 2026, his R63 to R65,
+  one build; deploy `6b167f716960a716eb3c9ed6`, from db81366d, 761 served files identical): DARREN WALKS IN BY THE LEFT
+  AISLE (R63), round the tables, where he had walked through his friend's chair at the table as the picture faded (the lane
+  between it and t6's chair, 0.38 m, is narrower than a man), the shot inside the door following him (from play's own
+  look he was out of a phone's frame the whole shot); THE MUSIC HANDED TO PLAY WITH NO GAP (R63): the suspense was the
+  film's own cue, faded with its black, silent under the card and eased up again in play at a third of its level; it is
+  now the closing-up's bed from "Come in first..." on, handed over by the film's own track at play's level, on under the
+  card and taken on by play on the same source; the dread (M2b, made, 2,025 credits, pick b) handed over the same way from
+  the turn's last seconds into KEEP HIM SAFE (R64); the teaching's phone rising in from under the frame (R65). Measured by
+  a new probe (tools/probes/e5c2hand.mjs): the suspense 0.55 from 17.4 s of the film through the card into play, the dread
+  0 to 0.38 over the turn's last 1.8 s and held. MY MISTAKE ON THE WAY, caught before it went live: I wrote an engine seam to
+  keep a bed heard under the chapter card, but the card after a film runs in the film's state, where beds are always heard;
+  it did nothing, and was taken out (the engine gained one sound row and nothing else). Learned: a film's music cue dies
+  with the film, so music meant to carry into play is play's own bed, handed over by the film's track at play's level; read
+  the engine's state at that moment before writing a seam for it; a clip list cut to its first rows can drop the very pair
+  it is asked about (the film probe now keeps every pair with a person in it).
 
 ## The sheet, version by version
 

@@ -9608,3 +9608,26 @@ built up with many empty space. And not properly lit".
   Pho's whole talk the take with 4 % there was the one (the pick and why in sound/make.sh).
 - "Silent" can mean "no music" (R61): every film's cues and fades read against each file's own length find every stretch
   with none (scratchpad musicgaps: a recording api, nothing played); a play phase's beds are read by phase and beat.
+
+## Music handed from a film into play, and a check that drops what it is asked about (v30.0, R63 to R65, 7 Dec 2026)
+
+- A FILM'S MUSIC CUE DIES WITH THE FILM: the scene's end cuts its sfx (a fade written to its black only makes the cut
+  quieter), so music meant to carry on into play cannot be the film's cue. It is play's own BED from the moment it begins,
+  handed over by a track of the film (the chapter's `HAND52`: which bed, and how far in, a function of the film's clock so
+  a seek and a skip land on the same level) at exactly the level play's phase will give it; play then takes it on the same
+  source and nothing is heard to change. A bed handed over at a third of the film's level (R56's 0.2 against the film's
+  0.62) is a cut too: match the level where it sounds, measured, not guessed.
+- THE CARD AFTER AN OPENING FILM RUNS IN THE FILM'S STATE: cineEnd() never changes `state`; it stays 'cine' until the
+  card's own `then` sets 'play', and every bed is heard in 'cine'. Only a card with no film before it (a Continue) stands
+  in state 'chapter', where beds are silent. I wrote an engine seam to keep a bed heard under the card and measured that it
+  changed nothing; it was taken out before it went live. Read the engine's state at the moment in question (a probe's
+  getState() every tenth of a second) before writing a seam for it.
+- A CHAPTER'S QUOTED WORDS ARE READ AS SOUND NAMES: a bed's short key 'dread' was another chapter's sound's name, and
+  build.py would have counted the chapter as asking for it (the assembler refuses it by name). Keys in quotes are named so
+  no sound is (`m2d`).
+- A WALK ROUTED ROUND FURNITURE MAY LEAVE THE SHOT THAT WATCHES IT: the left aisle took Darren 0.6 to 0.9 rad off the door
+  shot's look, outside a phone's half-width of 0.33 the whole shot. Every new route is read from each shot's own eye at a
+  phone's shape before it is photographed; the look follows him, never the route bent back into a chair.
+- A CLIP LIST CUT TO ITS FIRST ROWS CAN DROP THE PAIR IT IS ASKED ABOUT: the film probe kept the first 60 crossings ranked
+  by how many triangles cross, and a room's own walls meeting filled them, so a man walked through a chair could fall off
+  the list. Every pair with a person in it is kept now; proved on the old walk, which the same scan must catch.

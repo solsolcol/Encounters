@@ -247,7 +247,11 @@ for (const job of JOBS) {
         await p.evaluate((t) => window.__enc.cine.seek(t), m); await frames(p, 3);
         const c = await p.evaluate(() => { const E = window.__enc, v = E.camera.position.clone(); E.camera.getWorldPosition(v); return [v.x, v.z]; });
         const r = await p.evaluate(ANALYSE, [0.1, R, 0.05, c[0], c[1]]);
-        res.clips.push({ t: m, cam: c, objects: r.objects, people: r.people, pairs: (r.pairs || []).slice(0, 60) });
+        /* (v30.0, build 19, R63: a PERSON'S crossing is never dropped: the list was cut to its first 60 pairs, ranked by hits, and
+           a room's own walls meeting fill those 60, so a man walked through a chair could fall off it unseen. Every pair with a
+           person in it is kept, then the first 60 of the rest) */
+        const isP = (q) => /(^| )person( |$)/.test(q.a.label) || /(^| )person( |$)/.test(q.b.label), allP = (r.pairs || []);
+        res.clips.push({ t: m, cam: c, objects: r.objects, people: r.people, pairs: [...allP.filter(isP), ...allP.filter(q => !isP(q)).slice(0, 60)] });
         log(job, 'clip scan at', m, r.objects, 'objects,', (r.pairs || []).length, 'pairs');
       }
       await rowsTo(t0, end, true);
