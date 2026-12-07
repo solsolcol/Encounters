@@ -118,6 +118,8 @@
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
       films: FILMSAPI,
+      /* (R63, R64: the bed a film hands its music to, and how far in: c_play.js HAND52, set by the films' tracks) */
+      hand: HAND52,
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose

@@ -73,3 +73,14 @@
 #             three at 100 % for a phone; fourteen taps over 2.5 s), its 0.15 s silent head cut. Ending A, from T.msg - 0.05,
 #             the letters on his phone typed over 2.45 s with it (c_yfilm.js).
 #   SPEND (build 18): 5,205 credits.
+#
+# ---- BUILD 19 (7 Dec 2026: his R63, R64; sound/music.json, nodes.json, picks.json, measures-music.json; spend.log)
+#   u52m2dread (R64: "After the cutscene where darren flips his eyes, and goes back into gameplay there should be a dramatic
+#             suspenseful music playing and not the calm ambient music"): M2b, 3 takes eleven_music_v2_5, 45 s, node
+#             rKCcyG5nvOuHFzEmpxQs, 2,025 credits; pick b (24 % for a phone, median -16.1, no holes; a 4 %, c 7 %), cut to
+#             a 36 s loop from 3 s (musicloop: the flattest window, a 2 s crossfade), HARM laid in at encode (its drum and
+#             drone under 150 Hz, which a phone speaker cannot play, given their harmonics: 34 % for a phone after it;
+#             encode.py mbed takes `fc` since this build). Handed over in the turn film's last 1.8 s (z_tail.js) and
+#             KEEP HIM SAFE's bed until he lays Darren down (c_play.js bedsTick `m2d`, 0.38: -24.0 dB, -28.7 where a phone
+#             plays, beside the brooding music's -28.7 at 0.15). His ear may choose.
+#   SPEND (build 19): 2,025 credits.

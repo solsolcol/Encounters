@@ -72,7 +72,13 @@
        friend, his Idle; then going in ahead of him, past the tables and round the end of his counter (his rig's own walk, eased
        out of his Idle over 0.4 s as he turns: R28's checks), the eyes following him in through the door */
     /* (photographed: his hand brushed the middle table's chair as he passed it at x 0.6; his way now keeps 0.3 m and more off it) */
-    const OPWALK = [[1.55, 2.75], [1.0, 0.4], [0.62, -2.2], [0.42, -4.0], [0.3, -5.25], [-1.0, -5.3]];
+    /* (R63, 7 Dec 2026: "when darren says help me close and walks back into the cafe, he clips through a chair": his way to the
+       counter ran straight through his friend's chair at the table (HIS_CHAIR, 0.88, -1.45: the path at x 0.73 there), reached
+       as the picture faded. The lane between that chair and t6's (0.38 m) is narrower than a man; he goes in by the left aisle
+       instead: past t3 (0.38 m off its corner), across in front of t6 (0.34 m off its corner), down between t4, t5 and t6 (0.6
+       to 0.7 m clear each side), round the counter's open end to behind it, as before. Each clearance measured to the things'
+       own boxes, his body 0.25 m round his middle) */
+    const OPWALK = [[1.55, 2.75], [0.95, 1.55], [0.1, 0.9], [-0.75, 0.3], [-0.85, -0.6], [-0.8, -2.9], [0.35, -3.9], [0.3, -5.25], [-1.0, -5.3]];
     function walkAt(path, d) {
       let acc = 0;
       for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
@@ -131,8 +137,12 @@
         /* he turns and goes in */
         { t: T.walk + 1.4, name: 'door3', eye: [1.48, GY_WAY + 1.6, 4.1], at: [1.2, 1.4, 1.4], fp: 48, fd: 38 },
         /* inside the door, his own eyes as play will have them: Darren going on ahead toward his counter */
-        { t: T.in, name: 'in', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
-        { t: T.end, name: 'in2', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1 }
+        /* (R63: his eyes follow Darren as he goes, now by the left aisle round the tables: from the door his friend is 0.6 to 0.9
+           rad left of play's look until he is past t6, out of a phone's frame (half 0.33) the whole shot. The look starts 0.45 to
+           the left and comes back 0.2 as he turns down the aisle toward his counter, holding him within 0.2 of the middle; play
+           begins after the card at its own look) */
+        { t: T.in, name: 'in', eye: [D0.x, EYE, D0.z], yaw: D0.ry + 0.45, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
+        { t: T.end, name: 'in2', eye: [D0.x, EYE, D0.z], yaw: D0.ry + 0.25, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1 }
       ];
       return opKeysMemo;
     }
@@ -589,7 +599,12 @@
         auraOf(0, 0.12 * (1 - smo(c01((t - T.ph52t2) / 3))));
         f1Track(t, TEACH_KEYS());
         if (thai) phone2At(false);
-        else { phone2At(true, 0.02, -0.12, -0.45, false, 0.2);
+        else {
+          /* (R65, 7 Dec 2026: "after pho is done, and player asks 'what was that', the phone just suddenly popped into view
+             abruptly, it should be smoother": the call film ends with it lowered out of the frame, so the teaching's first frame
+             had it up at once; it rises in from under the frame as he asks, eased over 1.1 s from a quarter of a second in) */
+          const rise = smo(c01((t - 0.25) / 1.1));
+          phone2At(true, 0.02, -0.12 - 0.28 * (1 - rise), -0.45, false, 0.2);
           /* (R21: Grandmaster Pho live on the screen, the call a minute and five seconds in as the teaching begins; then ended) */
           if (t >= T.ph52t4 + SECS.ph52t4) phone2Screen('live', { name: 'Grandmaster Pho', sub: 'Call ended', clock: '10:58' });
           else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(65 + t) }); }

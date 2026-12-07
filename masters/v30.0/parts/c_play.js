@@ -841,9 +841,20 @@
        -27.3, the murmur's -20.4, the tug's music -12.2, the confession's -13.0) to sit at -31 to -37 dBFS, the music at about
        -27; every bed is ducked under a voice by the engine */
     /* (a bed's short name is never a sound's name: the assembler reads quoted names: the clock's is episode 1's) */
-    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a', 'sus'];
-    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after', sus: 'u52m1sus' };
-    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5, sus: 2.0 };
+    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a', 'sus', 'm2d'];
+    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after', sus: 'u52m1sus', m2d: 'u52m2dread' };
+    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5, sus: 2.0, m2d: 2.0 };
+    /* (R63, R64, 7 Dec 2026: A FILM'S MUSIC HANDED TO PLAY WITH NO GAP: "there should be a smoother music transition into the
+       gameplay , now the music feels abruptly cut off". A film names the bed play goes on with and how far in it is (`HAND52`,
+       set by the film's own track from its clock: z_tail.js), and under the film and under the chapter's card that bed stands
+       at the level its phase will give it, times k, laid straight on (the film's track is the curve); play then takes it at
+       the same level, on the same source. The card after a film keeps it heard: the engine's state stays 'cine' until play.
+       Let go the moment play's own beds take over. LEVELS, measured (the encoded files' level where they sound): the
+       suspense -21.2 dB at 0.55 is -26.4, as the film had it (0.62, -25.4; R56 set 0.2, -35.2: ten decibels quieter than the
+       film, the cut he heard); the dread -15.6 dB, a third of it where a phone plays (HARM at encode), at 0.38 is -24.0,
+       -28.7 where a phone plays, beside the brooding music's -28.7 at 0.15) */
+    const HAND52 = { bed: '', k: 0 };
+    const HAND_LVL = { sus: 0.55, m2d: 0.38 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -854,14 +865,17 @@
       if (!(wdt > 0)) return;
       const want = {}; for (const k of BED_NAMES) want[k] = 0;
       const B = DATA.ambience.beds;
+      let hand = '';
       if (BED_ON.has(st) && phase) {
+        HAND52.bed = ''; HAND52.k = 0;
         const sight = visOpen();
         /* (build 13: closing up, the café after closing and its fridge, a breath of the Pee's murmur under his sight; R56, 7 Dec
            2026: under it the suspense the opening film ended on (u52m1sus, mean -23.2 dB), as loud as the safe phase's music;
            KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
-        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; want.sus = 0.2; }
-        /* (R61: before he lays him down, the suspense the closing-up had) */
-        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; else want.sus = 0.2; }
+        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; want.sus = HAND_LVL.sus; }
+        /* (R61: before he lays him down, music; R64, 7 Dec 2026: "there should be a dramatic suspenseful music playing and not
+           the calm ambient music": the dread, handed over from the turn's end) */
+        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; else want.m2d = HAND_LVL.m2d; }
         else if (phase === 'tug') {
           const spent = 1 - tugMix.ts;
           /* (R23: the rhythm game plays its own music, u52m3beat; the old tug's bed is silent under it, the café low, the wall
@@ -874,7 +888,11 @@
         /* (after the call: the tired calm, R42, until he starts to admit it; then the confession's music, under the question too) */
         else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; }
       }
-      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
+      /* (R63, R64: under a film's end and the card, the bed the film hands to: HAND52) */
+      else if ((st === 'cine' || st === 'chapter') && HAND52.bed && HAND_LVL[HAND52.bed] != null) {
+        hand = HAND52.bed; want[hand] = HAND_LVL[hand] * Math.max(0, Math.min(1, +HAND52.k || 0));
+      }
+      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (n === hand ? 1 : (1 - Math.exp(-wdt / BED_EASE[n]))); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
     }
     /* THE PLACE'S OWN SMALL SOUNDS (v21.13): one at a time from a seeded stream on the play's clock, each panned to where it
        comes from, held back while a voice speaks, only in the phases they fit, rewound by reset(): the espresso machine
@@ -906,6 +924,7 @@
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     function soundReset() {
       for (const k of BED_NAMES) BEDS.mix[k] = 0;
+      HAND52.bed = ''; HAND52.k = 0;
       for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; }
       amb52.next = -1; amb52.q = 1; amb52.phase = '';
       tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tugMix.live = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;

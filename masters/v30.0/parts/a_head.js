@@ -202,8 +202,11 @@
        (c_play.js bedsTick, build 6): the café after closing, its fridge's hum, the drone and the Pee's murmur while Darren
        is held, the tug of war's music, the wall clock and his breath under it, the confession's music. A film's own are its
        sfx cues (z_tail.js, y_endings.js): under a film every one of these is 0 */
+    /* (R63, 7 Dec 2026: the opening's suspense handed from the film's end to its bed, which plays on under the card that follows
+       a film (the engine's state stays 'cine' until play: no engine change) into play on one source; R64: the dread after
+       the turn, u52m2dread, handed the same way: c_play.js HAND52) */
     ambience: { beds: [['u52bcafe', 0], ['u52fridge', 0], ['u52drone', 0], ['u52pee', 0], ['u52m3tug', 0], ['u52m6conf', 0],
-                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0], ['u52m1sus', 0]] },
+                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0], ['u52m1sus', 0], ['u52m2dread', 0]] },
     voiceLine: null,
 
     words: {

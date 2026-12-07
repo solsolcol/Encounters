@@ -388,5 +388,14 @@
   "take": "u52m5teach_a",
   "where": "M5b The Teaching (R60, R61, 7 Dec 2026): under Pho's whole talk on the video call, going down with its black",
   "why": "a: 47 % where a phone plays, median -13.6 dBFS, holes in its body none, 4 % of its energy in the voice's band; picked over c (65 % for a phone, the measure's first rule) because c holds 49 % of its energy in the voice's band, under Pho talking without a break, and is near silent for its first 4 s (R61: no stretch without music); b 17 % for a phone (74 % under 120 Hz). His ear may choose b or c"
+ },
+ "u52m2dread": {
+  "kind": "mbed",
+  "take": "u52m2dread_b",
+  "secs": 36,
+  "start": 3,
+  "where": "M2b Dread (R64, 7 Dec 2026): dramatic suspense from the end of the turn (his eyes rolled up) into KEEP HIM SAFE, until he lays Darren down (a loop)",
+  "why": "b: 24 % where a phone plays, median -16.1 dBFS, holes in its body none (a 4 %, holes none, c 7 %, holes none); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade); HARM laid in at encode (24 % for a phone: its drum and drone under 150 Hz, which a phone speaker cannot play)",
+  "harm": true
  }
 }

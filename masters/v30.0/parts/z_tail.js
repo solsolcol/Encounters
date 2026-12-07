@@ -38,14 +38,19 @@
        puts him off, the warm M1 goes and the suspense comes in under it, and stays as he follows him in; play's closing-up
        carries it on as its bed: c_play.js bedsTick) */
     sfxFade(T.dr52o4 + 0.6, T.walk + 1.4, 'u52m1open');
-    sfx(T.dr52o4 + 0.8, 'u52m1sus', 0.62);
+    /* (R63, 7 Dec 2026: "there should be a smoother music transition into the gameplay , now the music feels abruptly cut
+       off": the suspense is the closing-up's own BED from here, not the film's cue: brought up under the film over 1.6 s (a
+       track, so a seek and a skip land on the same level), kept under the chapter's card (the engine's state stays 'cine'
+       until play begins, and a bed is heard in it) and taken on by play at the same level on the same source: no fade with the black, no
+       silence under the card. c_play.js HAND52) */
+    tr(T.dr52o4 + 0.8, T.end, (k, t) => { const H = stage.hand; if (!H) return;
+      const u = Math.max(0, Math.min(1, (t - (T.dr52o4 + 0.8)) / 1.6)); H.bed = 'sus'; H.k = u * u * (3 - 2 * u); }, rawK);
     sfxFade(T.in - 0.4, T.in + 0.2, 'u52hawker');
     sfx(T.in - 0.3, 'u52bcafe', 0.55);                                         // inside: the café after closing
     sfx(T.in, 'u52fridge', 0.45);                                              // the fridge's hum
     sfx(T.in + 1.0, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m1open');                                // (the music goes down with the picture: v15.3)
-    sfxFade(T.black, T.end - 0.2, 'u52m1sus');
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -89,6 +94,12 @@
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m2turn');                                // (the music goes down with the picture: v15.3)
+    /* (R64, 7 Dec 2026: "After the cutscene where darren flips his eyes, and goes back into gameplay there should be a dramatic
+       suspenseful music playing and not the calm ambient music": the dread (M2b, u52m2dread), KEEP HIM SAFE's own bed, brought
+       up under the film's last second and its black as M2 goes down with the picture, and taken on by play at the same level:
+       c_play.js HAND52, R63's hand-over) */
+    tr(T.black - 1.0, T.end, (k, t) => { const H = stage.hand; if (!H) return;
+      const u = Math.max(0, Math.min(1, (t - (T.black - 1.0)) / 1.8)); H.bed = 'm2d'; H.k = u * u * (3 - 2 * u); }, rawK);
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
     sfxFade(T.black, T.end - 0.2, 'u52drone');
     sfxFade(T.black, T.end - 0.2, 'u52pee');

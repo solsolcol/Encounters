@@ -42,7 +42,7 @@ for o in json.load(open(os.path.join(R, 'sfx.json'))):
     if kind == 'fx': d['hit'] = hit(k, cut)
     d['why'] = why; P[n] = d
 M = json.load(open(os.path.join(R, 'music.json')))
-LOOPS = {'u52m3tug': (36, 2), 'u52m6conf': (40, 3), 'u52m6after': (36, 3), 'u52m1sus': (36, 3)}
+LOOPS = {'u52m3tug': (36, 2), 'u52m6conf': (40, 3), 'u52m6after': (36, 3), 'u52m1sus': (36, 3), 'u52m2dread': (36, 3)}
 for o in M:
     n = o['name']; takes = [f"{n}_{'abcd'[i]}" for i in range(o['takes']) if f"{n}_{'abcd'[i]}" in ms]
     if not takes: continue

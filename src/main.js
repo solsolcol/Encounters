@@ -18503,6 +18503,7 @@ const STING_SAMPLE = {
   u52koel: ['u52koel', 1],          // copy, 3.01 s, cue ~0.8: ending A: first light, a koel
   u52m1open: ['u52m1open', 1],      // music, 75.01 s, cue ~0.7: M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn
   u52m1sus: ['u52m1sus', 1],        // mbed, 36.37 s, cue ~0.7: M1b Suspense (R56, 7 Dec 2026): where the opening film ends as he follows Darren in, and under the closing-up in play (a loop) (a loop)
+  u52m2dread: ['u52m2dread', 1],    // mbed, 36.82 s, cue ~0.7: M2b Dread (R64, 7 Dec 2026): dramatic suspense from the end of the turn (his eyes rolled up) into KEEP HIM SAFE, until he lays Darren down (a loop) (a loop)
   u52m2turn: ['u52m2turn', 1],      // music, 30.01 s, cue ~0.7: M2 The Turn: the friend stops mid-word, the cup rattles, his eyes roll up (the opening film's last 25 s, into play)
   u52m3beat: ['u52m3beat', 1],      // music, 100.01 s, cue ~0.7: M3b The Tug of War as a rhythm game (R23, R24): its own music from START, every bar on its beat (sound/beat.py: 120.02 beats a minute, the first at 0.479 s), cut off by the tug's end
   u52m3tug: ['u52m3tug', 1],        // mbed, 34.41 s, cue ~0.7: M3 The Tug of War: under the minigame, a loop (the 10:14 to 10:57 clock) (a loop)

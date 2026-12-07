@@ -336,8 +336,11 @@
        (c_play.js bedsTick, build 6): the café after closing, its fridge's hum, the drone and the Pee's murmur while Darren
        is held, the tug of war's music, the wall clock and his breath under it, the confession's music. A film's own are its
        sfx cues (z_tail.js, y_endings.js): under a film every one of these is 0 */
+    /* (R63, 7 Dec 2026: the opening's suspense handed from the film's end to its bed, which plays on under the card that follows
+       a film (the engine's state stays 'cine' until play: no engine change) into play on one source; R64: the dread after
+       the turn, u52m2dread, handed the same way: c_play.js HAND52) */
     ambience: { beds: [['u52bcafe', 0], ['u52fridge', 0], ['u52drone', 0], ['u52pee', 0], ['u52m3tug', 0], ['u52m6conf', 0],
-                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0], ['u52m1sus', 0]] },
+                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0], ['u52m1sus', 0], ['u52m2dread', 0]] },
     voiceLine: null,
 
     words: {
@@ -396,7 +399,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
      them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
-  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m1sus', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
+  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m1sus', 'u52m2dread', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
@@ -8875,9 +8878,20 @@
        -27.3, the murmur's -20.4, the tug's music -12.2, the confession's -13.0) to sit at -31 to -37 dBFS, the music at about
        -27; every bed is ducked under a voice by the engine */
     /* (a bed's short name is never a sound's name: the assembler reads quoted names: the clock's is episode 1's) */
-    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a', 'sus'];
-    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after', sus: 'u52m1sus' };
-    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5, sus: 2.0 };
+    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a', 'sus', 'm2d'];
+    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after', sus: 'u52m1sus', m2d: 'u52m2dread' };
+    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5, sus: 2.0, m2d: 2.0 };
+    /* (R63, R64, 7 Dec 2026: A FILM'S MUSIC HANDED TO PLAY WITH NO GAP: "there should be a smoother music transition into the
+       gameplay , now the music feels abruptly cut off". A film names the bed play goes on with and how far in it is (`HAND52`,
+       set by the film's own track from its clock: z_tail.js), and under the film and under the chapter's card that bed stands
+       at the level its phase will give it, times k, laid straight on (the film's track is the curve); play then takes it at
+       the same level, on the same source. The card after a film keeps it heard: the engine's state stays 'cine' until play.
+       Let go the moment play's own beds take over. LEVELS, measured (the encoded files' level where they sound): the
+       suspense -21.2 dB at 0.55 is -26.4, as the film had it (0.62, -25.4; R56 set 0.2, -35.2: ten decibels quieter than the
+       film, the cut he heard); the dread -15.6 dB, a third of it where a phone plays (HARM at encode), at 0.38 is -24.0,
+       -28.7 where a phone plays, beside the brooding music's -28.7 at 0.15) */
+    const HAND52 = { bed: '', k: 0 };
+    const HAND_LVL = { sus: 0.55, m2d: 0.38 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -8888,14 +8902,17 @@
       if (!(wdt > 0)) return;
       const want = {}; for (const k of BED_NAMES) want[k] = 0;
       const B = DATA.ambience.beds;
+      let hand = '';
       if (BED_ON.has(st) && phase) {
+        HAND52.bed = ''; HAND52.k = 0;
         const sight = visOpen();
         /* (build 13: closing up, the café after closing and its fridge, a breath of the Pee's murmur under his sight; R56, 7 Dec
            2026: under it the suspense the opening film ended on (u52m1sus, mean -23.2 dB), as loud as the safe phase's music;
            KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
-        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; want.sus = 0.2; }
-        /* (R61: before he lays him down, the suspense the closing-up had) */
-        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; else want.sus = 0.2; }
+        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; want.sus = HAND_LVL.sus; }
+        /* (R61: before he lays him down, music; R64, 7 Dec 2026: "there should be a dramatic suspenseful music playing and not
+           the calm ambient music": the dread, handed over from the turn's end) */
+        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; else want.m2d = HAND_LVL.m2d; }
         else if (phase === 'tug') {
           const spent = 1 - tugMix.ts;
           /* (R23: the rhythm game plays its own music, u52m3beat; the old tug's bed is silent under it, the café low, the wall
@@ -8908,7 +8925,11 @@
         /* (after the call: the tired calm, R42, until he starts to admit it; then the confession's music, under the question too) */
         else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; }
       }
-      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
+      /* (R63, R64: under a film's end and the card, the bed the film hands to: HAND52) */
+      else if ((st === 'cine' || st === 'chapter') && HAND52.bed && HAND_LVL[HAND52.bed] != null) {
+        hand = HAND52.bed; want[hand] = HAND_LVL[hand] * Math.max(0, Math.min(1, +HAND52.k || 0));
+      }
+      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (n === hand ? 1 : (1 - Math.exp(-wdt / BED_EASE[n]))); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
     }
     /* THE PLACE'S OWN SMALL SOUNDS (v21.13): one at a time from a seeded stream on the play's clock, each panned to where it
        comes from, held back while a voice speaks, only in the phases they fit, rewound by reset(): the espresso machine
@@ -8940,6 +8961,7 @@
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     function soundReset() {
       for (const k of BED_NAMES) BEDS.mix[k] = 0;
+      HAND52.bed = ''; HAND52.k = 0;
       for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; }
       amb52.next = -1; amb52.q = 1; amb52.phase = '';
       tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tugMix.live = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
@@ -9435,7 +9457,13 @@
        friend, his Idle; then going in ahead of him, past the tables and round the end of his counter (his rig's own walk, eased
        out of his Idle over 0.4 s as he turns: R28's checks), the eyes following him in through the door */
     /* (photographed: his hand brushed the middle table's chair as he passed it at x 0.6; his way now keeps 0.3 m and more off it) */
-    const OPWALK = [[1.55, 2.75], [1.0, 0.4], [0.62, -2.2], [0.42, -4.0], [0.3, -5.25], [-1.0, -5.3]];
+    /* (R63, 7 Dec 2026: "when darren says help me close and walks back into the cafe, he clips through a chair": his way to the
+       counter ran straight through his friend's chair at the table (HIS_CHAIR, 0.88, -1.45: the path at x 0.73 there), reached
+       as the picture faded. The lane between that chair and t6's (0.38 m) is narrower than a man; he goes in by the left aisle
+       instead: past t3 (0.38 m off its corner), across in front of t6 (0.34 m off its corner), down between t4, t5 and t6 (0.6
+       to 0.7 m clear each side), round the counter's open end to behind it, as before. Each clearance measured to the things'
+       own boxes, his body 0.25 m round his middle) */
+    const OPWALK = [[1.55, 2.75], [0.95, 1.55], [0.1, 0.9], [-0.75, 0.3], [-0.85, -0.6], [-0.8, -2.9], [0.35, -3.9], [0.3, -5.25], [-1.0, -5.3]];
     function walkAt(path, d) {
       let acc = 0;
       for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
@@ -9494,8 +9522,12 @@
         /* he turns and goes in */
         { t: T.walk + 1.4, name: 'door3', eye: [1.48, GY_WAY + 1.6, 4.1], at: [1.2, 1.4, 1.4], fp: 48, fd: 38 },
         /* inside the door, his own eyes as play will have them: Darren going on ahead toward his counter */
-        { t: T.in, name: 'in', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
-        { t: T.end, name: 'in2', eye: [D0.x, EYE, D0.z], yaw: D0.ry, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1 }
+        /* (R63: his eyes follow Darren as he goes, now by the left aisle round the tables: from the door his friend is 0.6 to 0.9
+           rad left of play's look until he is past t6, out of a phone's frame (half 0.33) the whole shot. The look starts 0.45 to
+           the left and comes back 0.2 as he turns down the aisle toward his counter, holding him within 0.2 of the middle; play
+           begins after the card at its own look) */
+        { t: T.in, name: 'in', eye: [D0.x, EYE, D0.z], yaw: D0.ry + 0.45, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
+        { t: T.end, name: 'in2', eye: [D0.x, EYE, D0.z], yaw: D0.ry + 0.25, pitch: -0.08, fp: PLAYFOV1, fd: PLAYFOV1 }
       ];
       return opKeysMemo;
     }
@@ -9952,7 +9984,12 @@
         auraOf(0, 0.12 * (1 - smo(c01((t - T.ph52t2) / 3))));
         f1Track(t, TEACH_KEYS());
         if (thai) phone2At(false);
-        else { phone2At(true, 0.02, -0.12, -0.45, false, 0.2);
+        else {
+          /* (R65, 7 Dec 2026: "after pho is done, and player asks 'what was that', the phone just suddenly popped into view
+             abruptly, it should be smoother": the call film ends with it lowered out of the frame, so the teaching's first frame
+             had it up at once; it rises in from under the frame as he asks, eased over 1.1 s from a quarter of a second in) */
+          const rise = smo(c01((t - 0.25) / 1.1));
+          phone2At(true, 0.02, -0.12 - 0.28 * (1 - rise), -0.45, false, 0.2);
           /* (R21: Grandmaster Pho live on the screen, the call a minute and five seconds in as the teaching begins; then ended) */
           if (t >= T.ph52t4 + SECS.ph52t4) phone2Screen('live', { name: 'Grandmaster Pho', sub: 'Call ended', clock: '10:58' });
           else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(65 + t) }); }
@@ -10418,6 +10455,8 @@
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
       films: FILMSAPI,
+      /* (R63, R64: the bed a film hands its music to, and how far in: c_play.js HAND52, set by the films' tracks) */
+      hand: HAND52,
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose
@@ -10627,14 +10666,19 @@
        puts him off, the warm M1 goes and the suspense comes in under it, and stays as he follows him in; play's closing-up
        carries it on as its bed: c_play.js bedsTick) */
     sfxFade(T.dr52o4 + 0.6, T.walk + 1.4, 'u52m1open');
-    sfx(T.dr52o4 + 0.8, 'u52m1sus', 0.62);
+    /* (R63, 7 Dec 2026: "there should be a smoother music transition into the gameplay , now the music feels abruptly cut
+       off": the suspense is the closing-up's own BED from here, not the film's cue: brought up under the film over 1.6 s (a
+       track, so a seek and a skip land on the same level), kept under the chapter's card (the engine's state stays 'cine'
+       until play begins, and a bed is heard in it) and taken on by play at the same level on the same source: no fade with the black, no
+       silence under the card. c_play.js HAND52) */
+    tr(T.dr52o4 + 0.8, T.end, (k, t) => { const H = stage.hand; if (!H) return;
+      const u = Math.max(0, Math.min(1, (t - (T.dr52o4 + 0.8)) / 1.6)); H.bed = 'sus'; H.k = u * u * (3 - 2 * u); }, rawK);
     sfxFade(T.in - 0.4, T.in + 0.2, 'u52hawker');
     sfx(T.in - 0.3, 'u52bcafe', 0.55);                                         // inside: the café after closing
     sfx(T.in, 'u52fridge', 0.45);                                              // the fridge's hum
     sfx(T.in + 1.0, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m1open');                                // (the music goes down with the picture: v15.3)
-    sfxFade(T.black, T.end - 0.2, 'u52m1sus');
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -10678,6 +10722,12 @@
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m2turn');                                // (the music goes down with the picture: v15.3)
+    /* (R64, 7 Dec 2026: "After the cutscene where darren flips his eyes, and goes back into gameplay there should be a dramatic
+       suspenseful music playing and not the calm ambient music": the dread (M2b, u52m2dread), KEEP HIM SAFE's own bed, brought
+       up under the film's last second and its black as M2 goes down with the picture, and taken on by play at the same level:
+       c_play.js HAND52, R63's hand-over) */
+    tr(T.black - 1.0, T.end, (k, t) => { const H = stage.hand; if (!H) return;
+      const u = Math.max(0, Math.min(1, (t - (T.black - 1.0)) / 1.8)); H.bed = 'm2d'; H.k = u * u * (3 - 2 * u); }, rawK);
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
     sfxFade(T.black, T.end - 0.2, 'u52drone');
     sfxFade(T.black, T.end - 0.2, 'u52pee');
