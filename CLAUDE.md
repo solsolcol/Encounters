@@ -1601,7 +1601,7 @@ clock after the call, his sight shut as the question opens); build 10 live the s
 the turn's new dread (M2b, made) handed into play with no gap, the teaching's phone rising in); build 20 live the same day
 (deploy `6b16bb29602d3f7210a58bfc`: R66, an engine change for Samsung Internet alone: the whole screen asked on a tap, its
 two toolbars having squeezed the page until the fight's HUD layers met; its root `dark` so its forced dark may leave the
-HUD's colours alone). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+HUD's colours alone); build 21 live the same day (deploy `6b16e155a9249c96ae9737ac`: R67 to R69, R73, R76, the phone subtitle box smaller, at the very foot, fitted clear of every HUD element and moved on any collision, the desktop untouched; R75, ending D his own challenge to the amulet, five lines said again); build 22 live the same day (deploy `6b16e641265d82ea7dd8f024`: R74, Darren's hands no longer through the table as he starts and stops a line, his rest at the table his talk's own quiet start). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 

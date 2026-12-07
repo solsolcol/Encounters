@@ -10029,6 +10029,21 @@ What the baseline contains, by release:
   still in that probe, which had read its turn as a change). Learned: a phone's PAGE is shorter than its screen by the
   browser's own bars, and Samsung's two bars take most; a HUD laid from the top, the middle and the bottom is photographed
   at the page a real browser leaves (384 x 650 for Samsung, about 704 for Chrome), not only at the screen's 390 x 844.
+  Build 21 (7 Dec 2026, his R67 to R69, R73, R75 and R76; deploy `6b16e155a9249c96ae9737ac`, from f4b2cea1, 761 served
+  files identical): on every touch phone and tablet the subtitle box tighter, its words a sixth smaller, at the very foot
+  of the screen in play, and FITTED (main.js capFitFrame): measured against everything the HUD draws and placed at the
+  foot's middle, else at the foot beside what stands there, else just over it; read again several times a second, so a
+  button that comes up under a standing line moves it (his "responsive to changes when there are potentially overlaps or
+  collisions"); a desktop matches none of it and is unchanged (his R76, proved: no inline place, the same box). Ending D
+  re-made at his word as his own challenge to the amulet (the fourth answer "Leave it to me. I'll challenge it myself,
+  right now."; five lines said again; its teach line the case file's "do not take on what you are not ready for"). Build 22
+  (his R74): Darren's hands no longer go through the table as he starts and stops a line (his rest held them under its
+  top and his talk on it; every blend carried them through, 3 to 5 cm; at the table he now rests in his talk's own quiet
+  start, 2 mm at most, measured in endings A, B, D and the turn); the fit holds a breathing button at its largest recent
+  size. His R70 to R72 on the teachings: a standing rule (real dhamma with its Pali, options to him before a chapter
+  ships) and three options for this chapter put to him (plan §9.1). Learned: a measure that reads a breathing thing at
+  one moment of its breath decides differently from one moment to the next; a blend of two takes is a third motion,
+  measured as such (each take alone was clean).
 
 ## The sheet, version by version
 
