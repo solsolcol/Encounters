@@ -3910,10 +3910,16 @@ function capFitFrame() {
    (the page too small for all of it): the game's own self-check, read by ?diag and by the sweep.
    The subtitle keeps its own fit above (the same idea, built first for R73); it reads these things where they now are. */
 const HUD_FIT_EVERY = 120, HUD_FIT_GAP = 8, HUD_FIT_MEM = 3000;
-const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(',') };
+const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(','),
+  changed: -1e9, reads: 0, ms: 0, worst: 0 };
 if (typeof window !== 'undefined') {
   /* (a new page: what was remembered of each thing's size belongs to the old one, a button drawn at another scale) */
-  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); });
+  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = performance.now(); });
+  /* (WHAT IT COSTS A PHONE: a reading asks the page where a dozen things are. While things are changing it reads every
+     HUD_FIT_EVERY ms; once nothing has changed for two seconds it reads a third as often, and the page's own states
+     (the body's classes: a torch issued, a fight begun, a subtitle up) wake it at once. `reads`, `ms` and `worst` are
+     its own account of the cost, on the device it runs on: ?diag shows them) */
+  try { new MutationObserver(() => { hudFit.t = -1e9; hudFit.changed = performance.now(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* (no observer: it reads at its steady pace) */ }
   try { document.fonts && document.fonts.addEventListener('loadingdone', () => { hudFit.t = -1e9; hudFit.sig = ''; }); } catch (e) { /* (no font events) */ }
 }
 /* a thing's drawn box, at the largest it has been in the last HUD_FIT_MEM ms about where it stands now */
@@ -4006,10 +4012,15 @@ function hudFitRight(u, r0, placed, W, H, ins) {
 }
 function hudFitFrame() {
   const now = performance.now();
-  if (now - hudFit.t < HUD_FIT_EVERY) return;
+  if (now - hudFit.t < (now - hudFit.changed > 2000 ? HUD_FIT_EVERY * 3 : HUD_FIT_EVERY)) return;
   hudFit.t = now;
   const B = document.body;
   if (state !== 'play' || B.classList.contains('cine')) { hudFitClear(); return; }
+  hudFitRead(now, B);
+  const cost = performance.now() - now;
+  hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
+}
+function hudFitRead(now, B) {
   const W = window.innerWidth, H = window.innerHeight, fixed = [];
   let sig = W + 'x' + H + '|' + hudScale.k;
   for (const el of document.querySelectorAll(hudFit.fixedSel)) {
@@ -4035,7 +4046,7 @@ function hudFitFrame() {
     if (!L || Math.abs(q.left - L.l) > 1.5 || Math.abs(q.top - L.t) > 1.5 || Math.abs(q.right - L.r) > 1.5 || Math.abs(q.bottom - L.b) > 1.5) { moved = true; break; }
   }
   if (sig === hudFit.sig && !moved) return;
-  hudFit.sig = sig; hudFit.solves++; hudFit.on = true;
+  hudFit.sig = sig; hudFit.solves++; hudFit.on = true; hudFit.changed = now;
   const ins = capInsets(), placed = fixed.slice(), gave = {}, last = {};
   let breach = 0;
   for (const u of units) {
@@ -21986,7 +21997,7 @@ function showDiag() {
   add('Asks for dark', matchMedia('(prefers-color-scheme: dark)').matches ? 'yes' : 'no');
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
   add('HUD scale', `${hudScale.k === 1 ? 'full size' : hudScale.k} (${hudScale.mode} page, ${hudScale.w} x ${hudScale.h}${hudScale.forced !== null ? ', held by ?hudk' : ''})`);
-  add('HUD placing', `${Object.keys(hudFit.gave).length ? 'gave way: ' + Object.keys(hudFit.gave).join(', ') : 'everything at rest'}; still meeting: ${hudFit.breach}`);
+  add('HUD placing', `${Object.keys(hudFit.gave).length ? 'gave way: ' + Object.keys(hudFit.gave).join(', ') : 'everything at rest'}; still meeting: ${hudFit.breach}; ${hudFit.reads} readings, ${hudFit.reads ? (hudFit.ms / hudFit.reads).toFixed(2) : 0} ms each, the slowest ${hudFit.worst.toFixed(1)} ms; ${hudFit.solves} placings`);
   /* (v30.0, R66: what the game does on Samsung Internet alone, and whether the phone let it) */
   add('Samsung Internet', !SAMSUNG ? 'no (the whole-screen ask and the dark root never run)'
     : `yes: whole screen ${document.fullscreenElement || document.webkitFullscreenElement ? 'ON' : 'off'}` +
@@ -22282,7 +22293,7 @@ window.__enc = { cardFit: () => fitCoreCard(),
                  hudScaleOf,
                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
                     many things still meet after giving (0 unless the page is too small for all of it) */
-                 hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave }; },
+                 hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
