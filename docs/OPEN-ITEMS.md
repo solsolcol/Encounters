@@ -379,6 +379,11 @@ changes elsewhere; it measures itself on every load; never worse than before). W
 like Chrome now, and ?diag again (rows 6 and 7 say which way his phone took; 8 to 10 whether the title's film is dimmed).
 STILL OPEN, his pick when he has seen it: the page's own colours (row 1): the HUD's bars, coloured words, the bag's item
 pictures (page images, row 5): only by drawing them in a canvas; the cost to be put to him first.
+v30.0 build 20 (R66, his screen recording, 7 Dec 2026: the bars still dark in Samsung Internet): on Samsung Internet ALONE
+the root's colour scheme is now `dark` only (every other browser `light dark`; the body `only light`, so nothing drawn
+changes: tools/probes/colorscheme.mjs v3), as a page with its own dark theme declares: v26.18's `light dark` read as LIGHT
+on his phone, which tells pages it prefers light, so the page looked like one with no dark theme. WAITING ON HIS PHONE:
+are the HUD's bars their own colours now (?diag's Samsung row and row 1).
 
 ### C15 · v29.1's checks (R113): three things put to him, one lead listed (3 Dec 2026)
 

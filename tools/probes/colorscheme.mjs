@@ -55,7 +55,9 @@ async function open(ctxName, scheme, rewrite) {
 }
 const frames = (p, n = 2) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 const hideMoving = (p) => p.evaluate(() => { if (document.getElementById('csHide')) return; const s = document.createElement('style'); s.id = 'csHide';
-  s.textContent = '#scene,#titleVid,#ecg,#grade{visibility:hidden!important}'; document.head.appendChild(s); });
+  s.textContent = '#scene,#titleVid,#ecg,#grade,#zavCanvas{visibility:hidden!important}'; document.head.appendChild(s); });
+/* (v30.0, R66: and the bag's turning figure, #zavCanvas: it turns between the two pictures, so the bag read as changed by a
+   declaration that changed nothing there; the difference's box was exactly the figure's) */
 /* (every element the page draws: the root and the body's whole tree. The head's are never drawn, and inherit the root's) */
 const dumpCS = (p) => p.evaluate(() => [document.documentElement, document.body, ...document.body.querySelectorAll('*')].filter(el => el.id !== 'csVariant' && el.id !== 'csHide').map((el, i) => { const c = getComputedStyle(el);
   return (el.id || el.tagName + '#' + i) + '|' + c.colorScheme + '|' + c.color + '|' + c.backgroundColor + '|' + c.borderTopColor + '|' + c.accentColor; }));

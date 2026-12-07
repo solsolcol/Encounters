@@ -10015,7 +10015,20 @@ What the baseline contains, by release:
   it did nothing, and was taken out (the engine gained one sound row and nothing else). Learned: a film's music cue dies
   with the film, so music meant to carry into play is play's own bed, handed over by the film's track at play's level; read
   the engine's state at that moment before writing a seam for it; a clip list cut to its first rows can drop the very pair
-  it is asked about (the film probe now keeps every pair with a person in it).
+  it is asked about (the film probe now keeps every pair with a person in it). Build 20 (7 Dec 2026, his R66, with a
+  screen recording of episode 4 chapter 5's fight on Samsung Internet: "a ton of issues, especially the various labels
+  overlapping each other. Chrome is totally fine, only Samsung browser has these problems ... without affecting any other
+  browsers in any way"; deploy `6b16bb29602d3f7210a58bfc`, from dc428782, 761 served files identical): an ENGINE change for
+  SAMSUNG INTERNET ALONE. Measured on his frames: the words and boxes at their own sizes, but the page about 370 x 620
+  points, Samsung keeping its address bar AND its bottom toolbar over a page that never scrolls; the fight's layers hang
+  from the top, the middle and the bottom and met in one band (drawn in Chrome at 384 x 650 the same; at 384 x 704, Chrome's
+  page on that phone, clear: tools/probes/samsungfit.mjs). The game asks Samsung Internet for the whole screen on a lift of
+  a finger (again after the player leaves it), and its root says `dark` so Samsung's forced dark may leave the HUD's colours
+  alone (his phone tells; docs/OPEN-ITEMS.md C14); every other browser runs none of it (proved both ways), and the dark root
+  draws nothing differently (tools/probes/colorscheme.mjs v3: every screen identical; the bag's turning figure now held
+  still in that probe, which had read its turn as a change). Learned: a phone's PAGE is shorter than its screen by the
+  browser's own bars, and Samsung's two bars take most; a HUD laid from the top, the middle and the bottom is photographed
+  at the page a real browser leaves (384 x 650 for Samsung, about 704 for Chrome), not only at the screen's 390 x 844.
 
 ## The sheet, version by version
 

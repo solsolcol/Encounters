@@ -9631,3 +9631,25 @@ built up with many empty space. And not properly lit".
 - A CLIP LIST CUT TO ITS FIRST ROWS CAN DROP THE PAIR IT IS ASKED ABOUT: the film probe kept the first 60 crossings ranked
   by how many triangles cross, and a room's own walls meeting filled them, so a man walked through a chair could fall off
   the list. Every pair with a person in it is kept now; proved on the old walk, which the same scan must catch.
+
+## A phone's page is shorter than its screen, and Samsung Internet's is much shorter (v30.0, R66, 7 Dec 2026)
+
+- Chad's screen recording from Samsung Internet showed the fight's HUD piled up ("a ton of issues, especially the various
+  labels overlapping each other. Chrome is totally fine"). Measured on his frames before anything was guessed: the stats
+  exactly their designed 64vw and every word its own size (so not the text zoom v26.1 divides out), but the PAGE about 370 x
+  620 points: Samsung Internet keeps its address bar AND its bottom toolbar on screen over a page that never scrolls, where
+  Chrome keeps one bar (about 704 tall on the same phone). Every phone picture here was taken at 390 x 844, a phone's whole
+  screen, a page no browser gives: the layout had only ever been seen with room it never has.
+- The HUD hangs from three places: the objective from the top (166 px under the stats), the tag mode's party list from the
+  middle (96 px over it), the caption from the bottom (240 px over the thumbs). On a short page the three meet in one band.
+  A layout anchored to more than one edge is photographed at the page a real browser leaves (tools/probes/samsungfit.mjs
+  VIEWS='384x650,384x704'), not only at the screen's size.
+- The fix that touches no other browser asks the browser for the whole screen: the Fullscreen API needs a press, so it is
+  asked on a lift of a finger (pointerup, touch only), and asked again on the next lift once the player has left it.
+  Headless Chromium grants it (document.fullscreenElement set) but keeps the emulated viewport, so the probe proves the ask
+  and the grant, and the layout is photographed at the whole screen's size separately.
+- Samsung's forced dark read v26.18's `light dark` as LIGHT (his phone tells pages it prefers light), so the page looked
+  like one with no dark theme of its own; a root of `dark` only is the page saying it is dark whatever is preferred. With
+  the body still `only light`, nothing drawn changes (colorscheme.mjs v3). Whether Samsung honours it, only his phone shows.
+- A pixel-for-pixel proof must hold still everything that moves on its own: the bag's turning figure (#zavCanvas) turned
+  between the two pictures and read as a change the declaration never made; the difference's box was exactly the figure's.
