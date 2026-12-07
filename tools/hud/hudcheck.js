@@ -80,6 +80,33 @@
     for (var i = 0; i < all.length; i++) if (getComputedStyle(all[i]).position === 'fixed') return true;
     return false;
   }
+  /* MOVING PARTS HELD STILL. A breathing button or a sweeping shine is in a different place every time it is looked at,
+     so the same page could pass one run and fail the next. __hudFreeze(phase) holds every CSS animation and transition
+     at a stated moment: one that ends is put at its end (the settled thing), one that loops at `phase` of its loop
+     (0: its start, 0.5: its middle, where a pulse is widest). It answers what it held; __hudThaw(held) lets them run
+     again from where they were. A driver checks at both phases and reports what either finds */
+  window.__hudFreeze = function (phase) {
+    var held = [], as = document.getAnimations ? document.getAnimations() : [];
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      try {
+        var t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+        var was = { a: a, state: a.playState, time: a.currentTime };
+        a.pause();
+        if (t) {
+          var loops = t.iterations === Infinity || t.endTime === Infinity;
+          var dur = typeof t.duration === 'number' ? t.duration : 0;
+          a.currentTime = loops ? (t.delay || 0) + (phase || 0) * dur : (isFinite(t.endTime) ? t.endTime : a.currentTime);
+          was.loops = loops;
+        }
+        held.push(was);
+      } catch (e) {}
+    }
+    return held;
+  };
+  window.__hudThaw = function (held) {
+    for (var i = 0; i < (held || []).length; i++) { var w = held[i]; try { if (w.loops) { w.a.currentTime = w.time; if (w.state === 'running') w.a.play(); } } catch (e) {} }
+  };
   window.__hudCheck = function (opts) {
     opts = opts || {};
     var W = window.innerWidth, H = window.innerHeight, step = opts.step || 2;
@@ -102,6 +129,10 @@
       if (!boxes.length) return null;
       var u = { el: el, name: nameOf(el), l: 1e9, t: 1e9, r: -1e9, b: -1e9, prims: prims, text: tx, backdrop: backdrop, op: opacityOf(el), world: isWorld(el) };
       for (var j = 0; j < boxes.length; j++) { u.l = Math.min(u.l, boxes[j].l); u.t = Math.min(u.t, boxes[j].t); u.r = Math.max(u.r, boxes[j].r); u.b = Math.max(u.b, boxes[j].b); }
+      /* which drawn piece reaches furthest past the page (named in an `off` fault, so the report says what sticks out) */
+      var far = null, farBy = 0.75;
+      for (var j2 = 0; j2 < boxes.length; j2++) { var o2 = Math.max(-boxes[j2].l, -boxes[j2].t, boxes[j2].r - W, boxes[j2].b - H); if (o2 > farBy) { farBy = o2; far = boxes[j2].el; } }
+      u.far = far;
       if (u.op < 0.06) return null;
       return u;
     }
@@ -163,7 +194,7 @@
       if (U.l < -0.75 || U.t < -0.75 || U.r > W + 0.75 || U.b > H + 0.75) {
         var out = Math.round(Math.max(-U.l, -U.t, U.r - W, U.b - H));
         var gone = U.r <= 0 || U.b <= 0 || U.l >= W || U.t >= H;
-        if (!gone) faults.push({ kind: 'off', a: U.name, px: out, box: [Math.round(U.l), Math.round(U.t), Math.round(U.r - U.l), Math.round(U.b - U.t)] });
+        if (!gone) faults.push({ kind: 'off', a: U.name, b: U.far && U.far !== U.el ? nameOf(U.far) : undefined, px: out, box: [Math.round(U.l), Math.round(U.t), Math.round(U.r - U.l), Math.round(U.b - U.t)] });
       }
       /* words that do not fit the box that clips them */
       var els = [U.el].concat(Array.prototype.slice.call(U.el.getElementsByTagName('*')));
