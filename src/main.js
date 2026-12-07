@@ -385,6 +385,42 @@ const textZoom = (() => {
     return +k.toFixed(3);
   } catch (e) { return 1; }
 })();
+/* v30.0 · SAMSUNG INTERNET, AND NO OTHER BROWSER (Chad, 7 Dec 2026, R66 of docs/V30.0-E5C2-PLAN.md, with a screen recording of
+   episode 4 chapter 5's fight: "a ton of issues, especially the various labels overlapping each other. Chrome is totally
+   fine, only Samsung browser has these problems. So find a way to fix it for Samsung browser without affecting any other
+   browsers in any way"). Measured on his recording: every word and box at its own size (no text zoom), but the page only
+   about 370 x 620 points of the screen: Samsung Internet keeps its address bar AND its bottom toolbar over a page that never
+   scrolls, where Chrome keeps one bar, so the fight's three layers (the objective from the top, the party list from the
+   middle, the caption above the thumbs) lay over one another. Drawn in Chrome at 384 x 650 the same; at 384 x 704, Chrome's
+   own page on that phone, clear (tools/probes/samsungfit.mjs). On Samsung Internet alone, then: (1) the game asks for the
+   WHOLE SCREEN on a lift of a finger (the Fullscreen API needs a press, and any lift while the page is not already whole
+   asks again, so leaving it by the back gesture is undone by the next tap): the layout gets the height it was made for;
+   (2) the page's root says it is dark ONLY (`dark`, where every other browser reads `light dark`), as a page with its own
+   dark theme does, so Samsung's forced dark, which recolours the HUD and dims its pictures (docs/OPEN-ITEMS.md C14), may
+   leave it alone: his phone tells. The body keeps `only light`, so nothing the page draws changes by it (the root draws
+   nothing of its own: its background is the page's). Everywhere else SAMSUNG is false and neither runs. ?diag says which */
+const SAMSUNG = /\bSamsungBrowser\//.test(navigator.userAgent || '');
+const samFs = { asked: 0, pending: false, refused: '' };
+function samsungWhole() {
+  const d = document;
+  if (!SAMSUNG || samFs.pending || d.fullscreenElement || d.webkitFullscreenElement) return;
+  const el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!rq) { samFs.refused = 'no Fullscreen API'; return; }
+  samFs.asked++; samFs.pending = true;
+  const done = (e) => { samFs.pending = false; if (e) samFs.refused = String((e && e.message) || e).slice(0, 120); };
+  try {
+    const r = rq.call(el, { navigationUI: 'hide' });
+    if (r && typeof r.then === 'function') r.then(() => done(null), done); else done(null);
+  } catch (e) { done(e); }
+}
+if (SAMSUNG) {
+  try {
+    document.documentElement.style.colorScheme = 'dark';
+    const m = document.querySelector('meta[name="color-scheme"]');
+    if (m) m.setAttribute('content', 'dark');
+  } catch (e) {}
+  addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') samsungWhole(); }, true);
+}
 
 /* ---------------------------------------------------------- procedural tex */
 function cnv(s = 512) {
@@ -21486,6 +21522,12 @@ function showDiag() {
   add('Screen', `${screen.width} x ${screen.height}, pixel ratio ${devicePixelRatio}, window ${innerWidth} x ${innerHeight}`);
   add('Asks for dark', matchMedia('(prefers-color-scheme: dark)').matches ? 'yes' : 'no');
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
+  /* (v30.0, R66: what the game does on Samsung Internet alone, and whether the phone let it) */
+  add('Samsung Internet', !SAMSUNG ? 'no (the whole-screen ask and the dark root never run)'
+    : `yes: whole screen ${document.fullscreenElement || document.webkitFullscreenElement ? 'ON' : 'off'}` +
+      (samFs.asked ? `, asked ${samFs.asked} time(s)` : ', not asked yet (a tap asks)') +
+      (samFs.refused ? `, REFUSED: ${samFs.refused}` : '') +
+      `; root colour scheme ${getComputedStyle(document.documentElement).colorScheme}, body ${getComputedStyle(document.body).colorScheme}`);
   const glFacts = (name, r, asked) => {
     if (!r) { add(name, 'not made'); return; }
     try {

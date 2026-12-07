@@ -14,7 +14,8 @@
    and the HUD's three bars read in each.
 
    VARIANT=v2 (the change: :root light dark, body pinned only light, a no-op dark rule), v1 (no body pin: the check's own
-   proof, which must show a difference where a browser draws its own controls dark).
+   proof, which must show a difference where a browser draws its own controls dark), v3 (v30.0, R66: Samsung Internet's
+   alone, the root dark only and its meta 'dark', the body still pinned).
      CHROMIUM_PATH=... ENC_DIST=<snapshot of dist> OUT=<dir> [VARIANT=v2] [FORCE=1] node tools/probes/colorscheme.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -25,7 +26,10 @@ fs.mkdirSync(OUT, { recursive: true });
 const CSS = {
   v2: ':root{color-scheme:light dark}body{color-scheme:only light}@media (prefers-color-scheme: dark){:root{color-scheme:light dark}}',
   v1: ':root{color-scheme:light dark}',
+  /* (v30.0, R66: what Samsung Internet alone is given, main.js SAMSUNG: the root dark ONLY, the body still pinned) */
+  v3: ':root{color-scheme:dark}body{color-scheme:only light}',
 };
+const META = { v1: 'light dark', v2: 'light dark', v3: 'dark' };
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 const b = await chromium.launch(FORCE ? { ...LAUNCH, args: [...LAUNCH.args, '--blink-settings=forceDarkModeEnabled=true'] } : LAUNCH);
 const CTX = {
@@ -56,8 +60,8 @@ const hideMoving = (p) => p.evaluate(() => { if (document.getElementById('csHide
 const dumpCS = (p) => p.evaluate(() => [document.documentElement, document.body, ...document.body.querySelectorAll('*')].filter(el => el.id !== 'csVariant' && el.id !== 'csHide').map((el, i) => { const c = getComputedStyle(el);
   return (el.id || el.tagName + '#' + i) + '|' + c.colorScheme + '|' + c.color + '|' + c.backgroundColor + '|' + c.borderTopColor + '|' + c.accentColor; }));
 const apply = (p) => p.evaluate((css) => {
-  const m = document.querySelector('meta[name="color-scheme"]'); if (m) { m.dataset.was = m.content; m.content = 'light dark'; }
-  const s = document.createElement('style'); s.id = 'csVariant'; s.textContent = css; document.body.appendChild(s); }, CSS[VARIANT]);   // (the shell's styles are in the body: after them, or the variant loses the cascade)
+  const m = document.querySelector('meta[name="color-scheme"]'); if (m) { m.dataset.was = m.content; m.content = css[1]; }
+  const s = document.createElement('style'); s.id = 'csVariant'; s.textContent = css[0]; document.body.appendChild(s); }, [CSS[VARIANT], META[VARIANT]]);   // (the shell's styles are in the body: after them, or the variant loses the cascade)
 const revert = (p) => p.evaluate(() => { document.getElementById('csVariant')?.remove();
   const m = document.querySelector('meta[name="color-scheme"]'); if (m && m.dataset.was) m.content = m.dataset.was; });
 
