@@ -22048,7 +22048,12 @@ async function skelLab(key, o = {}) {
   normalMat.dispose(); rt.dispose();
   return out;
 }
-window.__enc = { cardFit: () => fitCoreCard(), yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
+window.__enc = { cardFit: () => fitCoreCard(),
+                 /* v30.0 (the HUD's net, docs/HUD-LAYOUT-PLAN.md): a probe's handle to stand the ghost down on the fixture,
+                    so a sweep's states are the same every time and her banner is a state of its own (kit.presence).
+                    Nothing in the game calls it; a chapter's own `ghost` is laid again by applyGhostTerritory */
+                 ghostOff: (v) => { GH.off = !!v; return GH.off; },
+                 yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
                  kit: KIT, kitDebug, interactNow,          // v7.0: the play kit, by state
