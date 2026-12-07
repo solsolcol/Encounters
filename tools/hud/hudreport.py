@@ -20,7 +20,13 @@ def load(paths):
                 try: rows.append(json.loads(l))
                 except Exception: pass
     return rows
-def sig(f): return (f['kind'], f.get('a') or '', f.get('b') or '')
+# (a thing is the same thing whatever passing state its name carries: the objective's box is `div.obox`, `div.obox.flash`
+#  as its words change and `div.obox.done` as it completes; counted under three names, the same meeting read as one fault
+#  gone and another new)
+import re
+PASSING = re.compile(r'\.(flash|tflash|done|scan|in|out|on|ready|ask|here|call|pulse|wide|locked|urge|waiting|picked)(?![\w-])')
+def norm(n): return PASSING.sub('', n or '')
+def sig(f): return (f['kind'], norm(f.get('a')), norm(f.get('b')))
 def table(rows):
     t = collections.defaultdict(lambda: {'cases': set(), 'states': set(), 'px': 0})
     for r in rows:
@@ -72,8 +78,8 @@ if vs:
         if r.get('dnf'): continue
         b = base.get((r['state'], r['w'], r['h']))
         if not b: continue
-        ub = {u['name']: u['box'] for u in b['units'] if not u.get('world')}
-        un = {u['name']: u['box'] for u in r['units'] if not u.get('world')}
+        ub = {norm(u['name']): u['box'] for u in b['units'] if not u.get('world')}
+        un = {norm(u['name']): u['box'] for u in r['units'] if not u.get('world')}
         diff = [(n, ub.get(n), un.get(n)) for n in sorted(set(ub) | set(un)) if ub.get(n) != un.get(n)]
         # (a thing's reach can differ by a pixel between two runs where a number is mid-way through rising: over 1 px counts)
         diff = [d for d in diff if d[1] is None or d[2] is None or max(abs(x - y) for x, y in zip(d[1], d[2])) > 1]

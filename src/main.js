@@ -3686,8 +3686,11 @@ function captionsFrame() {
    (the interact badge, the hint, a refusal, the partner's mark at the edge) reads --capTop, now set from the fitted box. A
    desktop never matches the test: nothing here runs there, and its caption is exactly as it was. */
 const CAP_TOUCH = typeof matchMedia === 'function' ? matchMedia('(hover:none) and (pointer:coarse)') : null;
+/* (v30.0, build 28: and the banner. The placing logic can stand it lower than it used to rest, and the subtitle gives way
+   to everything placed before it: the sweep found the banner over the subtitle on a phone turned sideways with
+   everything up at once. This list is still written by hand: it is the next to be read from the registry) */
 const CAP_AVOID = '#tagHud .tagBtn,#tagParty .tpTile,#tagCount,#weaponHud .wpnBtn,#ammo,.invBtn,.torchBtn,.visionBtn,.cBtn,'
-  + '#menuBtn,#mute,#volWrap,#ledHint,#worldLoad,#stick,#objective .obox,#stats,.capAvoid';
+  + '#menuBtn,#mute,#volWrap,#ledHint,#worldLoad,#stick,#objective .obox,#stats,#haunt .hbadge,.capAvoid';
 const CAP_GAP = 8, CAP_EVERY = 120, CAP_MINW = 150;
 const capFit = { on: false, t: -1e9, sig: '', place: null, ins: null, insT: -1e9, meas: null, size: new Map(), now: false,
   warned: false, seen: 0 };
