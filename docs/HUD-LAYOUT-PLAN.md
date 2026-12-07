@@ -175,19 +175,21 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 
 ### 6.1 · The list of faults (every one goes to the layout; none is patched as a pair)
 
-| # | where | what | found by |
-|---|---|---|---|
-| 1 | e4c5's fight, every phone page under about 742 px tall | the party tiles over the objective box and its count | his eye (R88); then hudcheck by itself (fixture, 375 x 553 and 384 x 650) |
-| 2 | every chapter's finished card, phones 390 wide | the red "Sealed" stamp over the last letter of "CASE FILE COMPLETE" | my eye, build 27's card pictures |
-| 3 | the finished card on pages 553 tall (and e3c5 on 672) | the lesson still taller than the card after the words step down: it scrolls, the button under the fold | tools/probes/cardfit.mjs |
-| 4 | LEAD, not yet verified in a real chapter | the presence banner (366 px wide, under the objective) runs under the right column's lower buttons (the torch, the eye, a chapter's own): 16 to 46 px of a button covered | hudcheck on the fixture (which has both a ghost and every button) |
-| 5 | LEAD | something of the stats drawn 7 to 10 px above the page's top at moments (a heartbeat spike or a rising number) | hudcheck (`off #stats`) |
-| 6 | the fight with its ROUND switch (no party list: only the fixture has it) on a phone | the refusal's words ("Not now.") over the second act button: MY REGRESSION of the subtitle's move to the foot (builds 21 to 26): the words stand "just above the subtitle", which used to stand above the buttons | fixturetest (tagHudPhone, tagHudLowPhone), on build 27 |
-| 7 | a phone on its side (667 to 932 wide, 340 to 430 tall), every chapter | the objective's box over the SANITY row (its number and heartbeat line hidden) | the baseline sweep (75 pages, 15 states), seen in its pictures |
-| 8 | a phone on its side with a weapon out | the fire, reload and ammo over the round buttons (the menu, the bag, the torch, the eye) | the baseline sweep, seen in its pictures |
-| 9 | a phone on its side, 640 to 667 wide, with the torch, the eye and two chapter buttons | the lowest round button partly below the page's foot | the baseline sweep (`off`) |
-| 10 | the party tiles on a page under 500 tall | each tile 36 px tall: under a finger's size | the baseline sweep (`small`) |
-| 11 | several minigames running on a 384 x 650 page | the game's own instrument over its words' panel (the steady ring, the breath ring, the dot); the gate's panel over the objective, the stats and the torch | the baseline sweep (LEADS: each to be seen in its chapter) |
+| # | where | what | found by | state |
+|---|---|---|---|---|
+| 1 | e4c5's fight, every phone page under about 742 px tall | the party tiles over the objective box and its count | his eye (R88); then hudcheck by itself (fixture, 375 x 553 and 384 x 650) | **MENDED, build 28** (146 pages -> 3, all under 500 tall and turned sideways) |
+| 2 | every chapter's finished card, phones 390 wide | the red "Sealed" stamp over the last letter of "CASE FILE COMPLETE" | my eye, build 27's card pictures | open (the windows' group) |
+| 3 | the finished card on pages 553 tall (and e3c5 on 672) | the lesson still taller than the card after the words step down: it scrolls, the button under the fold | tools/probes/cardfit.mjs | open (the windows' group) |
+| 4 | wherever the banner is up beside four or more round buttons (the fixture has every button; e2c1 at its start has three and was clear) | the presence banner runs under the right column's lower buttons (the torch, the eye, a chapter's own): 16 to 46 px of a button covered | hudcheck on the fixture | **MENDED, build 28** (279 findings -> 4, on pages 320 to 340 tall) |
+| 5 | every chapter | the number that floats up from a stat as it changes ("-3") rises 7 to 10 px past the page's top for a moment | hudcheck (`off #stats`); the element found (`#ticks span`) | as designed (it rises and fades); left |
+| 6 | the fight with its ROUND switch (no party list: only the fixture has it) on a phone | the refusal's words ("Not now.") over the second act button: MY REGRESSION of the subtitle's move to the foot (builds 21 to 26): the words stand "just above the subtitle", which used to stand above the buttons | fixturetest (tagHudPhone, tagHudLowPhone), on build 27 | **MENDED, build 28** (the words are a row of the placing logic) |
+| 7 | a phone on its side (667 to 932 wide, 340 to 430 tall), every chapter; and a desktop window up to about 1,024 wide | the objective's box over the SANITY row (its number and heartbeat line hidden) | the baseline sweeps (75 phone pages, 84 desktop windows), seen in their pictures | **MENDED, build 28** (the objective stands beside the stats) |
+| 8 | a phone on its side with a weapon out | the fire, reload and ammo over the round buttons (the menu, the bag, the torch, the eye) | the baseline sweep, seen in its pictures | open (both are things that stay: the foot's group decides which gives) |
+| 9 | a phone on its side, 640 to 667 wide, with the torch, the eye and two chapter buttons | the lowest round button partly below the page's foot | the baseline sweep (`off`) | open (the right column's group) |
+| 10 | the party tiles on a page under 500 tall | each tile 36 px tall: under a finger's size | the baseline sweep (`small`) | open (today's own rule for a short page); where the SCALE draws a tile shorter its row keeps the height a finger had |
+| 11 | several minigames running on a 384 x 650 page | the gate's words panel stands over the WISDOM row, the objective and the torch button; the steady ring crosses its own words | the baseline sweep; both SEEN in its pictures | open (the minigames' group) |
+| 12 | a phone on its side with everything up at once (seven buttons, a long objective with its timer, the banner, a subtitle) | the banner, pushed lower, stands over the subtitle | build 28's own sweep, seen in its picture | open: the subtitle's own list of things to clear is still written by hand (`CAP_AVOID`); it is the next list to come from the registry |
+| 13 | a bright room (e2c1) | the stats' pale words are hard to read against a white ceiling | my eye, build 28's picture | open (not a collision: a look, his) |
 
 The options as they were put:
 

@@ -10072,6 +10072,31 @@ What the baseline contains, by release:
   of e4c4, e4c5, e5c1 and e5c2 copy from frozen copies now. Learned: a pick is asked of him as choices to tap, never as
   a page to read; a chapter file another assembler copies from by line number cannot be edited until that copy is
   frozen (four more pinned/ folders); relbuild proves each chapter from ITS OWN folder, so a frozen copy is never shared.
+  Build 28 (his R81 to R89; deploy `DEPLOY28`): AN ENGINE CHANGE FOR EVERY CHAPTER, the HUD made one dynamic layout,
+  the net first. His words: "on a code level, is it possible to examine this comprehensively with no stone left
+  unturned?"; "the UI endgame is to make all ui elements size and layout and placement completely and fully dynamic and
+  responsive ... with a powerful collision and clipping logic"; "whether doing so will break many things silently until
+  i find out by myself"; "Your automated tests are weak and prone to missing things"; "Look at how fragile your tests
+  and probes are"; "You dont see this overlap and collision?"; "im not sure your fix is too specific or not". THE NET
+  (tools/hud/): a checker that FINDS every drawn thing by structure and reads each against every other (hudcheck), a
+  sweep of 54 game states on 106 phone pages and 12 desktop windows (repeatable, resumable, a hard limit a case), a
+  report against a baseline (gone, new, still there; every box the same, meant or unexplained). THE ONE SCALE: the
+  stylesheet stays written at full size; the build rewrites its 2,349 lengths to follow one number that main.js works
+  out from the page as it really is (1 on any page the layouts were drawn for; the page's share of that on a smaller
+  one, never under 0.8), proved by asking the browser about each of 994 rewritten declarations (samedecl, itself
+  tested by spoiling 43), by laying every element of the page under both stylesheets (samestyle: 281 million computed
+  values; nothing differs at scale 1, only the HUD's roots under it) and by reading everything drawn at 1 and at 0.8
+  (scalecheck). THE PLACING LOGIC: one registry (src/hudlayout.json) and one rule, each thing gives way to everything
+  placed before it, by measure; no rule names a pair. Rows: the objective, the fight's count, the banner, the party
+  list, the subtitle (its own fit), the refusal's words. RESULT on the 18 play states x 106 phone pages: pages with any
+  fault 421 -> 67, on upright phone pages 600 tall or more 215 -> 0, none new, no box moved unexplained. His circled
+  collision (R88) is mended by the general logic, and so is my own regression of the subtitle's move (the refusal's
+  words over the fight's second button, red in fixturetest on build 27). The phone's own check: /hud.html. Learned:
+  a give is taken only if it clears everything and stays on the page, else the thing rests where it did (never worse
+  than today); a thing keeps its own middle or goes down, never sideways across another; what a finger presses keeps
+  its size when its drawing shrinks; a breathing thing is judged at its largest; a memory of sizes dies with the page
+  it was measured on; a tool whose browser is stopped under it must stop, not write "did not finish" two thousand
+  times; a build's snapshots share the disk only when built with ENC_DISTLINK=1 (the disk filled).
 
 ## The sheet, version by version
 

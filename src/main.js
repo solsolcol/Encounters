@@ -4038,7 +4038,11 @@ function hudFitFrame() {
   if (now - hudFit.t < (now - hudFit.changed > 2000 ? HUD_FIT_EVERY * 3 : HUD_FIT_EVERY)) return;
   hudFit.t = now;
   const B = document.body;
-  if (state !== 'play' || B.classList.contains('cine')) { hudFitClear(); return; }
+  /* (and not while a minigame is open: its window and its instruments are not rows of the registry yet, so a thing moved
+     here could be moved onto them. The sweep of this build found exactly that: on a phone turned sideways the objective,
+     stood beside the stats, met the briefing's window. Until the minigames' group joins the registry that screen is laid
+     out exactly as it was before this logic existed) */
+  if (state !== 'play' || B.classList.contains('cine') || B.classList.contains('evopen')) { hudFitClear(); return; }
   hudFitRead(now, B);
   const cost = performance.now() - now;
   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
