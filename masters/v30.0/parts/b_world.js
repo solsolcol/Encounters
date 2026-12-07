@@ -1728,6 +1728,7 @@
        below, leaving out what the chapter builds itself and what would stand in the station, its viaducts, the church, the
        school or Sims Avenue). Its faces are painted pictures in their real metres (a pulled block's windows smaller by its
        share), unlit (the night's own colours: v9.4, no lamp added), under the scene's fog */
+    /* each of the city's materials with its own colour, [material, colour] (the looks multiply it) */
     const cityMats = [];
     const cityRing = new THREE.Group(); cityRing.name = 'the city to the horizon';
     {
@@ -1818,8 +1819,8 @@
           return pic(c, 12, 6); })()
       };
       const mat = {};
-      for (const k of Object.keys(P)) { mat[k] = B({ map: P[k].t }); cityMats.push(mat[k]); }
-      const mRoof = B({ color: 0x1e1f24 }), mTop = B({ color: 0x2a2b30 }); cityMats.push(mRoof, mTop);
+      for (const k of Object.keys(P)) { mat[k] = B({ map: P[k].t }); cityMats.push([mat[k], mat[k].color.clone()]); }
+      const mRoof = B({ color: 0x1e1f24 }), mTop = B({ color: 0x2a2b30 }); cityMats.push([mRoof, mRoof.color.clone()], [mTop, mTop.color.clone()]);
       /* the faces each kind wears: its two long sides (the first toward the café), its ends, its ground floor's band and height */
       const KIND = { hdb: ['hdbC', 'hdbW', 'hdbE', 'void', 3.0], flat: ['flat', 'flat', 'flat', null, 0], shop: ['shop', 'shop', 'shop', 'shopG', 3.6],
                      office: ['office', 'office', 'office', null, 0], ind: ['ind', 'ind', 'ind', null, 0], temple: ['temple', 'temple', 'temple', null, 0],
@@ -1881,7 +1882,7 @@
         for (let xx = 0; xx < W; xx += 6) { const h2 = (0.6 + r() * 1.6) * pxm; x.fillStyle = '#16151c'; rect(xx, base - h2, 6, H - base + h2); }
         const t = tex(done(THREE, c, false)); t.anisotropy = 4; return t; })();
       const mRing = B({ map: ringPic, side: THREE.BackSide, alphaTest: 0.5, fog: false });
-      cityMats.push(mRing);
+      cityMats.push([mRing, mRing.color.clone()]);
       const ring = new THREE.Mesh(new THREE.CylinderGeometry(RING.r, RING.r, RING.h, 160, 1, true), mRing);
       owned.push(ring.geometry); ring.position.y = GY_KERB - RING.below + RING.h / 2; ring.name = 'the city to the horizon';
       cityRing.add(ring); streetG.add(cityRing);
@@ -2525,7 +2526,8 @@
       pool(0, 0.016, -STN.wall - 7.5, 2 * STN.end + 10, 15, 0xd8e2f0, 0.08, { map: rectTex, look: 'street', parent: stnG });
       /* (R54) THE CHURCH LIT: its face toward the field washed by its floodlights, its cross lit on the gable end */
       pool(91, GY_KERB + 7.0, 107.9, 72, 15, 0xffe4c4, 0.08, { look: 'street', parent: streetG, rx: 0, ry: Math.PI });
-      { const cx = 61.9, cy = GY_KERB + 12.0, Z = 107.86;                 // (between its windows' columns, under its roof's edge)
+      /* (the cross between its windows' columns, under its roof's edge) */
+      { const cx = 61.9, cy = GY_KERB + 12.0, Z = 107.86;
         vquadZ(mTubeOn, Z, cx - 0.2, cx + 0.2, cy - 1.9, cy + 1.9, -1, true); vquadZ(mTubeOn, Z - 0.005, cx - 1.0, cx + 1.0, cy + 0.5, cy + 0.9, -1, true);
         glow(cx, cy, Z - 0.3, 6.0, 0xf4f6ff, 0.22, 'street', streetG); flush(streetG); }
       /* (R52) THE COFFEE SHOP's tubes' light on its floor, its white light out over its five-foot way and onto the road; the
@@ -2581,7 +2583,9 @@
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
       for (const L of looked) if (L) { const k = lightK(L.look); L.q.visible = L.on ? k > 0.5 : k <= 0.5; }
       if (things.tillScreen) things.tillScreen.emissiveIntensity = 0.9 * lightK('till');
-      for (const m of cityMats) m.color.setScalar(lightK('city'));      // (R54: the city's painted night, lighter at first light)
+      /* (R54: the city's painted night, lighter at first light: each material's own colour times the look's, so a plain-coloured
+         one (a roof, a lift's room) keeps its colour; a bare setScalar turned them white) */
+      for (const [m, c0] of cityMats) m.color.copy(c0).multiplyScalar(lightK('city'));
       return true;
     }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
@@ -2625,7 +2629,8 @@
       cam.getWorldPosition(_camW);
       const thai = _camW.x > 150;
       thaiG.visible = thai; cafeG.visible = streetG.visible = simsG.visible = mrtG.visible = !thai;
-      cityRing.position.set(_camW.x, 0, _camW.z);                     // (R54: the city to the horizon stands 157 m from the lens, as the sky does)
+      /* (R54: the city to the horizon stands 157 m from the lens, as the sky does) */
+      cityRing.position.set(_camW.x, 0, _camW.z);
       laneG.visible = !thai && (_camW.z < CAFE_IN.z0 - 0.05 || _camW.x > STREET.x1 - 0.5);
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
