@@ -450,6 +450,17 @@ the list that fits it, with its version.
   zinger ("I told him to keep it. It kept him."), a neat closing line stuck on every scene. Wisdom (v26.0) is said
   plainly, the way a teacher talks, never as an epigram. Each line is read aloud as that person before it goes to him;
   one that sounds written is rewritten. (v30.0, R3)
+- EVERY CHAPTER'S TEACHING IS REAL DHAMMA, AND HIS TO PICK ("For the very latest chapter , the teaching should be written
+  better. Actually your teachings have become increasingly bad and getting worse and worse, deviating away from real
+  spiritual wisdom, dhamma and pali, which was the original intent behind all chapters. Do you know that? Are you able to
+  remember that?"; "From the last time I actually controlled and edited your teachings until now, i am not satisfied with
+  any of your teachings at all"; "This has been ongoing for many many chapters", 7 Dec 2026, R70 to R72 of
+  docs/V30.0-E5C2-PLAN.md). The lesson card is never life advice paraphrased from the case file: it is the case file's own
+  lesson in Master Z's words AND the Pali term that names the structure of what the player just did, with its sutta
+  (Content ground truth: THE LESSON LINE). Two or three options go to him BEFORE the chapter ships, each with what its
+  term denotes, its sutta (checked at the source) and why that thing is literally on screen; his pick is used, or his own
+  term. The last teachings he controlled were episode 2's chapters 1 to 3 (v11.9 to v11.11); from e2c4 on, fourteen
+  chapters shipped my lines without one option put to him: that drift is what this rule ends. (v30.0, R70)
 - A DEBUG READS THE CODE, NOT ONLY THE PICTURES ("Why does your debug not have you looking deeply into code? It is just
   looking at pictures? This is your idea of a comprehensive debug?", 5 Dec 2026, R50 of docs/V30.0-E5C2-PLAN.md). A debug
   of a chapter reads every line of its own code and of the engine's code added for it, for what no picture shows (what
