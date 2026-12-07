@@ -20,6 +20,19 @@ VERSION = "29.1"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
+# v30.0 (docs/HUD-LAYOUT-PLAN.md §7): THE STYLESHEET'S LENGTHS FOLLOW ONE SCALE. shell.html stays written in plain px and
+# rem, the design at full size; here every length in its stylesheet is rewritten to follow two custom properties that are
+# 1px and 1 everywhere, and the play HUD's own roots read them from the one scale main.js sets on a squeezed page
+# (--hudK). At full size every computed value is the one written (tools/hud/samestyle.mjs proves it element by element);
+# the rewrite refuses to run if undoing it does not give shell.html back to the byte. ENC_NO_UNITIZE=1 builds the page
+# as written (the "before" that samestyle compares against).
+import sys, os, collections
+sys.path.insert(0, str(d / 'tools' / 'hud'))
+import unitize as _unitize
+if os.environ.get('ENC_NO_UNITIZE') != '1':
+    _ust = collections.Counter()
+    shell = _unitize.unitize_shell(shell, _ust)
+    print('unitize: %d lengths in %d properties follow the one scale (HUD roots: %d)' % (sum(_ust.values()), len(_ust), len(_unitize.HUD_ROOTS)))
 bundle = (d / 'bundle.js').read_text()
 src = (d / 'src' / 'main.js').read_text()
 

@@ -385,6 +385,45 @@ const textZoom = (() => {
     return +k.toFixed(3);
   } catch (e) { return 1; }
 })();
+/* v30.0 · THE HUD'S ONE SCALE (docs/HUD-LAYOUT-PLAN.md §7; Chad, 7 Dec 2026, R82 and R83 of docs/V30.0-E5C2-PLAN.md: "the UI
+   endgame is to make all ui elements size and layout and placement completely and fully dynamic and responsive"; of his
+   Samsung page: "there is absolutely no reason to have the stats hud ui take up such a big space ... and even the
+   objective label font size is really too big, and the subtitle box also should have resized itself ... if we were to
+   resize just based on this samsung example, it would have screwed up other phone sizes ... if it were truly dynamic in
+   a perfect way, this wouldn't have been an issue"). The stylesheet is the design AT FULL SIZE; the build rewrites every
+   length in it to follow one custom property (tools/hud/unitize.py), and this is the one number the play HUD's own roots
+   read it from: --hudK on <html>. It is worked out from THE PAGE AS IT REALLY IS, never from a phone's name:
+     the stylesheet's own screen cases draw three layouts (a short page, a narrow page, any other), and each was drawn
+     for a smallest page (HUD_REF); on a page at least that big the scale is exactly 1, the property is not set at all
+     and every pixel is as it always was; on a smaller page it is the page's share of that size, never under HUD_KMIN:
+     the stats, the objective, the buttons, the prompts and the subtitle are smaller TOGETHER, and every number that
+     mirrors another's size shrinks with it.
+   Which layout a page gets is asked of the stylesheet's own two questions (matchMedia), not written again here. A window
+   (a briefing, a card, the bag) is not scaled yet: each joins the roots when its own states are in the sweep.
+   `hudScale.forced` is a probe's (and ?hudk=): a picture at a stated scale; null in play. ?diag reads it */
+const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_KMIN = 0.8;
+const hudScale = { k: 1, mode: 'wide', forced: null, w: 0, h: 0, set: false };
+function hudScaleOf(W, H, short, narrow) {
+  const mode = short ? 'short' : (narrow ? 'phone' : 'wide'), ref = HUD_REF[mode];
+  const k = Math.min(1, W / ref[0], H / ref[1]);
+  return { mode, k: Math.max(HUD_KMIN, Math.round(k * 100) / 100) };
+}
+function hudScaleSet() {
+  const W = innerWidth, H = innerHeight;
+  let short = H <= 500, narrow = W <= 640;
+  try { short = matchMedia('(max-height:500px)').matches; narrow = matchMedia('(max-width:640px)').matches; } catch (e) { /* (no matchMedia: the page's own numbers) */ }
+  const s = hudScaleOf(W, H, short, narrow), k = hudScale.forced !== null ? hudScale.forced : s.k;
+  hudScale.mode = s.mode; hudScale.w = W; hudScale.h = H;
+  if (hudScale.set && k === hudScale.k) return k;
+  hudScale.k = k; hudScale.set = true;
+  const st = document.documentElement.style;
+  if (k === 1) st.removeProperty('--hudK'); else st.setProperty('--hudK', String(k));
+  return k;
+}
+try { const q = /[?&]hudk=([0-9.]+)/.exec(location.search); if (q && +q[1] >= 0.5 && +q[1] <= 1.5) hudScale.forced = +q[1]; } catch (e) { /* (no location: a test page) */ }
+hudScaleSet();
+/* (the first listener the page registers for a resize: everything that measures the HUD after it reads the new sizes) */
+addEventListener('resize', hudScaleSet);
 /* v30.0 · SAMSUNG INTERNET, AND NO OTHER BROWSER (Chad, 7 Dec 2026, R66 of docs/V30.0-E5C2-PLAN.md, with a screen recording of
    episode 4 chapter 5's fight: "a ton of issues, especially the various labels overlapping each other. Chrome is totally
    fine, only Samsung browser has these problems. So find a way to fix it for Samsung browser without affecting any other
@@ -3727,10 +3766,11 @@ function capSolve(el, W, H) {
   /* (R80, 7 Dec 2026: "the subtitles box feels too low and not balanced, maybe move it slightly higher": its resting foot
      9 % of the screen's height up, between 24 and 80 px (on a phone held upright about the height the fight's main button
      stands at, so beside it the two sit level), never under the safe area; shell.html's first-frame rule the same) */
-  const BMIN = Math.max(10, ins.b + 4);            // (the very foot: where it stood before R80, and the lowest it goes)
-  const B0 = Math.max(BMIN, Math.round(Math.min(80, Math.max(24, H * 0.09)))), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
+  const BMIN = Math.max(10 * hudScale.k, ins.b + 4 * hudScale.k);   // (the very foot: where it stood before R80, and the lowest it goes; v30.0: in the HUD's units, as the stylesheet's)
+  /* (v30.0: the stylesheet's own clamp(24px,9vh,80px), whose px ends follow the HUD's scale since the build's rewrite) */
+  const B0 = Math.max(BMIN, Math.round(Math.min(80 * hudScale.k, Math.max(24 * hudScale.k, H * 0.09)))), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
   const TOP = Math.max(8, ins.top + 8);
-  const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820, 2 * Math.min(cx0 - L0, R0 - cx0)));
+  const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820 * hudScale.k, 2 * Math.min(cx0 - L0, R0 - cx0)));
   /* (half a pixel of give: two edges that only touch do not meet) */
   const meets = (cx, w, b, h, soft) => {
     const l = cx - w / 2, r = cx + w / 2, bot = H - b, top = bot - h;
@@ -3740,7 +3780,7 @@ function capSolve(el, W, H) {
   const a = capSize(el, full);
   /* (beside things, never more than about six tenths taller than it stands across the whole width: narrower than that, a
      line of four or five short rows reads worse than the same words lifted clear over them) */
-  const maxH = Math.max(a.h * 1.6, 96);
+  const maxH = Math.max(a.h * 1.6, 96 * hudScale.k);
   /* the widest free stretch at height b for a box h0 tall (the band grows with the box it holds), or null. `tall`: any
      height the page can hold (the last resort before none: R80, a page 553 tall with the fight's three buttons up and a
      line of 117 letters had no other clear place, and the line stood over the buttons) */
@@ -3764,7 +3804,7 @@ function capSolve(el, W, H) {
         const w = x1 - x0, mid = (x0 + x1) / 2;
         if (!best || w > best.w + 0.5 || (Math.abs(w - best.w) <= 0.5 && Math.abs(mid - cx0) < Math.abs(best.mid - cx0))) best = { w, mid };
       }
-      if (!best || best.w < CAP_MINW) return null;
+      if (!best || best.w < CAP_MINW * hudScale.k) return null;
       const mw = Math.floor(Math.min(best.w, full)), sz = capSize(el, mw);
       if (sz.h > (tall ? H - b - TOP : maxH)) return null;
       if (sz.h <= hb + 0.5) return meets(best.mid, sz.w, b, sz.h, soft) ? null : { b, cx: best.mid, mw, h: sz.h, w: sz.w };
@@ -10722,7 +10762,8 @@ function cbtnPaint() {
     if (sig !== b.sig) {
       b.sig = sig;
       const cl = b.el.classList;
-      b.el.style.top = 'calc(max(14px,env(safe-area-inset-top)) + ' + top + 'px)';
+      /* (v30.0: in the HUD's units, as the stylesheet's own buttons are after the build's rewrite; --u is 1px at full size) */
+      b.el.style.top = 'calc(max(calc(14 * var(--u,1px)),env(safe-area-inset-top)) + calc(' + top + ' * var(--u,1px)))';
       cl.toggle('hide', hidden); cl.toggle('urge', !!o.pulse && !o.locked); cl.toggle('locked', !!o.locked);
       cl.toggle('on', !!o.on); cl.toggle('waiting', wait > 0.0005);
       b.ico.setAttribute('data-l', label.slice(0, 6));
@@ -21763,6 +21804,7 @@ function showDiag() {
   add('Screen', `${screen.width} x ${screen.height}, pixel ratio ${devicePixelRatio}, window ${innerWidth} x ${innerHeight}`);
   add('Asks for dark', matchMedia('(prefers-color-scheme: dark)').matches ? 'yes' : 'no');
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
+  add('HUD scale', `${hudScale.k === 1 ? 'full size' : hudScale.k} (${hudScale.mode} page, ${hudScale.w} x ${hudScale.h}${hudScale.forced !== null ? ', held by ?hudk' : ''})`);
   /* (v30.0, R66: what the game does on Samsung Internet alone, and whether the phone let it) */
   add('Samsung Internet', !SAMSUNG ? 'no (the whole-screen ask and the dark root never run)'
     : `yes: whole screen ${document.fullscreenElement || document.webkitFullscreenElement ? 'ON' : 'off'}` +
@@ -22053,6 +22095,9 @@ window.__enc = { cardFit: () => fitCoreCard(),
                     so a sweep's states are the same every time and her banner is a state of its own (kit.presence).
                     Nothing in the game calls it; a chapter's own `ghost` is laid again by applyGhostTerritory */
                  ghostOff: (v) => { GH.off = !!v; return GH.off; },
+                 /* v30.0: the HUD's one scale, read; and held at a stated value for a probe's picture (null lets it go) */
+                 hudScale: (v) => { if (v !== undefined) { hudScale.forced = (v === null ? null : +v); hudScaleSet(); dispatchEvent(new Event('resize')); } return { k: hudScale.k, mode: hudScale.mode, forced: hudScale.forced, w: hudScale.w, h: hudScale.h }; },
+                 hudScaleOf,
                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture

@@ -6,30 +6,42 @@
 # The page's stylesheet is written in plain px and rem, as it always was: THE DESIGN AT FULL SIZE. At build time every
 # length in it is rewritten to follow two custom properties:
 #     46px     ->  calc(46 * var(--u))        --u is 1px at full size
-#     1.02rem  ->  calc(1.02rem * var(--k))   --k is 1 at full size
-# :root sets --u:1px and --k:1, so EVERYWHERE the page is exactly as written (calc(46 * 1px) is 46px: every computed
-# value the same, proved by tools/hud/sameStyle.mjs). The HUD's own roots (HUD_ROOTS below) take --u and --k from the
-# scale main.js works out from the page as it really is (--hudK; --hudKb for things a finger presses, which never go
-# under 40 px), so on a squeezed page the stats, the objective, the buttons and the subtitle become smaller TOGETHER and
-# every number that leans on another (the objective "166 px" under the stats) shrinks with it. Nobody writes a rule for
-# a phone. A rule added tomorrow in plain px follows the scale without anyone remembering to.
+#     1.02rem  ->  calc(1.02rem * var(--uk))  --uk is 1 at full size
+# :root sets --u:1px and --uk:1, so EVERYWHERE the page is exactly as written (calc(46 * 1px) is 46px: every computed
+# value the same, proved by tools/hud/samestyle.mjs). The HUD's own roots (HUD_ROOTS below) take --u and --uk from the
+# ONE scale main.js works out from the page as it really is (--hudK, set on <html>), so on a squeezed page the stats,
+# the objective, the buttons and the subtitle become smaller TOGETHER and every number that leans on another (the
+# objective "166 px" under the stats, the box "148 px" clear of the buttons) shrinks with it. One scale, not two: a
+# number that mirrors another thing's size stays true only while both follow the same scale. Nobody writes a rule
+# for a phone. A rule added tomorrow in plain px follows the scale without anyone remembering to.
+# (--k was the first name for the number: the focus minigame already owns --k, so it is --uk; the build fails if the
+# page's own source ever uses --u, --uk or --hudK itself.)
 #
-# NOT rewritten: lengths of 1.5px and under (hairlines), borders, outlines, shadows, filters, letter-spacing, gradients
-# and pictures (background, background-image, mask), @keyframes, @font-face, strings and url(...); %, vw, vh, em (they
-# already follow what they should). A declaration carrying the comment /*fixed*/ is left alone.
+# NOT rewritten: lengths of 1.5px and under (hairlines); outlines, shadows, filters, letter-spacing, gradients and
+# pictures (background, background-image, mask): a glow stays as soft as it was; @font-face, strings and url(...); %, vw,
+# vh, em (they already follow what they should). A declaration carrying the comment /*fixed*/ is left alone.
+# A BORDER over 1.5px is rewritten (tools/hud/scalecheck found the party tile's little arrows, drawn with borders 7 to
+# 13 px wide, standing at full size beside tiles that had shrunk). In @keyframes only what LAYS A THING OUT is rewritten
+# (a width, a height, a place, a margin: KEYFRAME_PROPS; the calling tile's width was animated in plain px and would
+# have swelled back to full size while it called); a move (transform) and a glow in an animation stay as written, so
+# no animation the phone's compositor runs is touched.
 #
 #   python3 -I tools/hud/unitize.py shell.html --report          what would change, by property
 #   python3 -I tools/hud/unitize.py shell.html --out FILE        the rewritten page
+#   python3 -I tools/hud/unitize.py shell.html --decls FILE      every changed declaration, for tools/hud/samedecl.mjs
 # build.py calls unitize_shell(text).
 import re, sys, collections
 
+# THE PLAY HUD: everything on screen while he plays (the layout's first group, docs/HUD-LAYOUT-PLAN.md §7). A window
+# (a briefing, a card, the bag, a menu) is not in it yet: each joins when its own states are in the sweep.
 HUD_ROOTS = ['#hud', '#objective', '#haunt', '#caption', '#hint', '#interact', '#prompt', '#nofire', '#tagCount',
              '#tagMarks', '#tagMate', '#tagArrow', '#popLayer', '#waypoint', '#hotmarks', '#chgMarks', '#ledHint',
-             '#worldLoad', '#reticle', '#aimDot', '#wardBreak']
-# things a finger presses: their own scale, floored so none goes under 40 px
-PRESS_ROOTS = ['.soundBtn', '#volWrap', '#weaponHud', '#tagHud', '#tagParty', '#tagPartyFx', '#stick']
+             '#worldLoad', '#reticle', '#aimDot', '#wardBreak',
+             '.soundBtn', '#volWrap', '#weaponHud', '#tagHud', '#tagParty', '#tagPartyFx', '#stick', '#lifeBar']
 
-SKIP_PROPS = re.compile(r'^(border(-(top|right|bottom|left))?(-width)?|border-image.*|outline.*|box-shadow|text-shadow|filter|'
+KEYFRAME_PROPS = re.compile(r'^(width|height|top|left|right|bottom|inset.*|margin.*|padding.*|font-size|line-height|gap|row-gap|'
+                            r'column-gap|(min|max)-(width|height)|flex-basis|border(-(top|right|bottom|left))?(-width)?|border-radius)$')
+SKIP_PROPS = re.compile(r'^(border-image.*|outline.*|box-shadow|text-shadow|filter|'
                         r'backdrop-filter|-webkit-backdrop-filter|letter-spacing|background|background-image|mask.*|-webkit-mask.*|'
                         r'transition.*|animation.*|content|font-family|src|will-change|stroke.*|text-decoration.*|'
                         r'-webkit-text-stroke.*|text-underline-offset)$')
@@ -55,12 +67,16 @@ def unit_value(prop, val, stats=None):
         return 'calc(%s * var(--u))' % n
     def rem(m):
         if stats is not None: stats[prop] += 1
-        return 'calc(%srem * var(--k))' % m.group(1)
+        return 'calc(%srem * var(--uk))' % m.group(1)
     v = PX.sub(px, v); v = REM.sub(rem, v)
     return _restore(v, keep)
 
-def unit_block(body, stats=None):
-    """one rule's declarations"""
+# every declaration the rewrite changed, as (selector, property, value as written, value as rewritten): filled only when
+# a caller sets LOG to a list (samedecl's proof that each computes the same in a real browser)
+LOG = None
+
+def unit_block(body, stats=None, head='', only=None):
+    """one rule's declarations (`only`: a pattern of the properties to touch, for a keyframe's block)"""
     out = []; i = 0; n = len(body); depth = 0; start = 0; q = None
     parts = []
     while i < n:                                   # split on ; outside parentheses, strings and comments
@@ -79,7 +95,9 @@ def unit_block(body, stats=None):
     for d in parts:
         m = re.match(r'^(\s*(?:/\*.*?\*/\s*)*)([-\w]+)(\s*:\s*)(.*)$', d, re.S)
         if not m: out.append(d); continue
-        out.append(m.group(1) + m.group(2) + m.group(3) + unit_value(m.group(2).lower(), m.group(4), stats))
+        nv = m.group(4) if (only is not None and not only.match(m.group(2).lower())) else unit_value(m.group(2).lower(), m.group(4), stats)
+        if LOG is not None and nv != m.group(4): LOG.append((' '.join(head.split()), m.group(2), re.sub(r'/\*.*?\*/', '', m.group(4), flags=re.S).strip(), re.sub(r'/\*.*?\*/', '', nv, flags=re.S).strip()))
+        out.append(m.group(1) + m.group(2) + m.group(3) + nv)
     return ';'.join(out)
 
 def unit_css(css, stats=None):
@@ -119,30 +137,57 @@ def unit_css(css, stats=None):
             if j >= hi or css[j] != '{': out.append(css[i:min(j + 1, hi)]); i = j + 1; continue
             head = css[i:j]; e = block_end(j)
             h = re.sub(r'^(?:\s*/\*.*?\*/)*\s*', '', head, flags=re.S)        # (a comment before an at-rule is not its name)
-            if h.startswith('@keyframes') or h.startswith('@-webkit-keyframes') or h.startswith('@font-face') or h.startswith('@property'):
+            if h.startswith('@keyframes') or h.startswith('@-webkit-keyframes'):
+                out.append(head + '{'); walk_frames(j + 1, e - 1, ' '.join(h.split())); out.append('}')
+            elif h.startswith('@font-face') or h.startswith('@property'):
                 out.append(css[i:e])
             elif h.startswith('@'):                 # @media, @supports: the rules inside
                 out.append(head + '{'); walk(j + 1, e - 1); out.append('}')
             else:
-                out.append(head + '{' + unit_block(css[j + 1:e - 1], stats) + '}')
+                out.append(head + '{' + unit_block(css[j + 1:e - 1], stats, head) + '}')
+            i = e
+    def walk_frames(lo, hi, name):                  # a @keyframes block: each step's layout declarations only
+        i = lo
+        while i < hi:
+            if css.startswith('/*', i): j = skip_comment(i); out.append(css[i:j]); i = j; continue
+            j = css.find('{', i, hi)
+            if j < 0: out.append(css[i:hi]); return
+            e = block_end(j)
+            out.append(css[i:j] + '{' + unit_block(css[j + 1:e - 1], stats, name + ' ' + css[i:j].strip(), KEYFRAME_PROPS) + '}')
             i = e
     walk(0, n)
     return ''.join(out)
 
-ROOT_RULE = (':root{--u:1px;--k:1}\n'
-             + ','.join(HUD_ROOTS) + '{--u:calc(1px * var(--hudK,1));--k:var(--hudK,1)}\n'
-             + ','.join(PRESS_ROOTS) + '{--u:calc(1px * var(--hudKb,1));--k:var(--hudKb,1)}\n')
+ROOT_RULE = (':root{--u:1px;--uk:1}\n'
+             + ','.join(HUD_ROOTS) + '{--u:calc(1px * var(--hudK,1));--uk:var(--hudK,1)}\n')
+HEAD = '\n/* (tools/hud/unitize.py: lengths follow the one scale; at full size every value is as written) */\n'
 
 def unitize_shell(text, stats=None):
     a = text.index('<style>') + len('<style>'); b = text.index('</style>', a)
     assert text.count('<style>') == 1, 'unitize: shell.html should hold exactly one <style>'
+    for name in ('--u', '--uk', '--hudK'):
+        assert not re.search(re.escape(name) + r'(?![\w-])', text), 'unitize: the page already uses %s itself: pick another name' % name
     css = unit_css(text[a:b], stats)
-    return text[:a] + '\n/* (tools/hud/unitize.py: lengths follow the one scale; at full size every value is as written) */\n' + ROOT_RULE + css + text[b:]
+    out = text[:a] + HEAD + ROOT_RULE + css + text[b:]
+    # THE REWRITE TAKEN BACK IS THE PAGE AS WRITTEN, to the byte: nothing else was touched
+    assert undo_shell(out) == text, 'unitize: undoing the rewrite does not give back the page as written'
+    return out
+
+def undo_shell(text):
+    t = text.replace(HEAD + ROOT_RULE, '', 1)
+    t = re.sub(r'calc\((-?(?:\d+\.\d+|\d+|\.\d+)) \* var\(--u\)\)', r'\1px', t)
+    t = re.sub(r'calc\((-?(?:\d+\.\d+|\d+|\.\d+))rem \* var\(--uk\)\)', r'\1rem', t)
+    return t
 
 if __name__ == '__main__':
     src = open(sys.argv[1], encoding='utf-8').read()
     st = collections.Counter()
+    if '--decls' in sys.argv: LOG = []
     out = unitize_shell(src, st)
+    if '--decls' in sys.argv:
+        import json
+        json.dump([{'sel': a, 'prop': b, 'plain': c, 'new': d} for a, b, c, d in LOG], open(sys.argv[sys.argv.index('--decls') + 1], 'w', encoding='utf-8'), ensure_ascii=False)
+        print('declarations changed:', len(LOG), '(distinct property and value:', len(set((b, c) for a, b, c, d in LOG)), ')')
     if '--out' in sys.argv: open(sys.argv[sys.argv.index('--out') + 1], 'w', encoding='utf-8').write(out)
     print('lengths rewritten:', sum(st.values()), 'in', len(st), 'properties')
     for k, v in st.most_common(40): print('  %5d  %s' % (v, k))
