@@ -303,9 +303,10 @@ the baseline shows each fault gone and none new; `hudreport.py` is the list.
 | C · enumerated | `hudsweep.mjs`: 54 game states (every HUD verb, every minigame's briefing and run) x 106 phone pages and 12 desktop windows; repeatable (the ghost stood down, moving parts held at two moments); resumable; a hard limit a case. Windows (cards, the bag, menus): not yet. Every string of the sheet through its element: not yet |
 | D · two methods agree | samedecl (from the rules) and samestyle (measured) agree on the rewrite. For collisions: not yet |
 | E · pixels before and after | computed style and boxes of every element (stronger than pixels for this change); pixel baseline: not yet |
-| F · the net measured | samedecl's planted faults: 43 of 43. The sweep's: not yet |
-| G · on his device | `?hud` page: not yet |
+| F · the net measured | samedecl's planted faults: 43 of 43. The sweep's own planted faults: NOT YET (it found by itself: his circled collision, my refusal regression's kin, the banner under buttons, every landscape fault, and four faults of the new logic before it shipped) |
+| G · on his device | /hud.html live (the rewrite, asked of his own browser); ?diag shows the placing logic's own count of things still meeting and what a reading costs on that device |
 | H · kept as a harness | not yet |
 | I · robust tools | all of tools/hud committed the day written; one line a case as it comes; resumable; hard limits |
-| the one scale (§7) | BUILT and proved on the branch; live when its sweep against the baseline is read |
-| the placing logic (§8) | designed; next |
+| the one scale (§7) | LIVE, build 28 (deploy 6b1733376c1ef922bbb667a0); its amount put to him as taps |
+| the placing logic (§8) | LIVE for its first group, build 28: the objective, the count, the banner, the party list, the refusal's words; the subtitle as its own row. Stands down while a minigame is open. NEXT groups: the foot (the weapon's buttons against the round ones, the prompts, the hint), the right column (the eye's four hand-written cases, a seventh button past the page's foot), the minigames' windows, the windows (cards, the bag, menus); the subtitle's own list from the registry |
+| `?hud` on his phone | LIVE as /hud.html: every rewritten length asked of his own browser; the layout check on the device itself is the game's own count (`still meeting`, on ?diag) |

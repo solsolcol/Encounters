@@ -10072,7 +10072,7 @@ What the baseline contains, by release:
   of e4c4, e4c5, e5c1 and e5c2 copy from frozen copies now. Learned: a pick is asked of him as choices to tap, never as
   a page to read; a chapter file another assembler copies from by line number cannot be edited until that copy is
   frozen (four more pinned/ folders); relbuild proves each chapter from ITS OWN folder, so a frozen copy is never shared.
-  Build 28 (his R81 to R89; deploy `DEPLOY28`): AN ENGINE CHANGE FOR EVERY CHAPTER, the HUD made one dynamic layout,
+  Build 28 (his R81 to R89; deploy `6b1733376c1ef922bbb667a0`): AN ENGINE CHANGE FOR EVERY CHAPTER, the HUD made one dynamic layout,
   the net first. His words: "on a code level, is it possible to examine this comprehensively with no stone left
   unturned?"; "the UI endgame is to make all ui elements size and layout and placement completely and fully dynamic and
   responsive ... with a powerful collision and clipping logic"; "whether doing so will break many things silently until
@@ -10088,8 +10088,9 @@ What the baseline contains, by release:
   values; nothing differs at scale 1, only the HUD's roots under it) and by reading everything drawn at 1 and at 0.8
   (scalecheck). THE PLACING LOGIC: one registry (src/hudlayout.json) and one rule, each thing gives way to everything
   placed before it, by measure; no rule names a pair. Rows: the objective, the fight's count, the banner, the party
-  list, the subtitle (its own fit), the refusal's words. RESULT on the 18 play states x 106 phone pages: pages with any
-  fault 421 -> 67, on upright phone pages 600 tall or more 215 -> 0, none new, no box moved unexplained. His circled
+  list, the subtitle (its own fit), the refusal's words. RESULT, all 54 states: on 106 phone pages (2,232 cases) pages with any
+  fault 574 -> 183, upright phone pages 600 tall or more in play 228 -> 0; on 12 desktop windows (324 cases) 116 -> 64;
+  none new; no box moved unexplained. His circled
   collision (R88) is mended by the general logic, and so is my own regression of the subtitle's move (the refusal's
   words over the fight's second button, red in fixturetest on build 27). The phone's own check: /hud.html. Learned:
   a give is taken only if it clears everything and stays on the page, else the thing rests where it did (never worse
