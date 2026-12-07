@@ -1,0 +1,61 @@
+# hudreport — a sweep's findings read as a LIST OF FAULTS (docs/HUD-LAYOUT-PLAN.md §3; v30.0, 7 Dec 2026).
+#   python3 -I tools/hud/hudreport.py <sweep.jsonl> [<other.jsonl> ...] [--vs <baseline.jsonl>] [--kinds meet,off,cut,covered,small]
+# Each fault is one line: what meets what (or sticks out, or is cut), in which game states, and ON WHICH PAGES: the count
+# and the span of widths and heights it was found at. `under` (a window over the HUD) and `world` (a mark that follows a
+# place in the 3D world) are counted apart. With --vs, the faults are split into: gone since the baseline, new since the
+# baseline (a regression until explained), and still there.
+import sys, json, collections
+args = sys.argv[1:]
+kinds = None; vs = None; files = []
+i = 0
+while i < len(args):
+    if args[i] == '--kinds': kinds = set(args[i + 1].split(',')); i += 2
+    elif args[i] == '--vs': vs = args[i + 1]; i += 2
+    else: files.append(args[i]); i += 1
+def load(paths):
+    rows = []
+    for p in paths:
+        for l in open(p, encoding='utf-8'):
+            if l.strip():
+                try: rows.append(json.loads(l))
+                except Exception: pass
+    return rows
+def sig(f): return (f['kind'], f.get('a') or '', f.get('b') or '')
+def table(rows):
+    t = collections.defaultdict(lambda: {'cases': set(), 'states': set(), 'px': 0})
+    for r in rows:
+        for f in r.get('faults', []):
+            s = sig(f); e = t[s]
+            e['cases'].add((r['state'], r['w'], r['h'])); e['states'].add(r['state']); e['px'] = max(e['px'], f.get('px') or 0)
+    return t
+def span(cases):
+    ws = sorted(set(c[1] for c in cases)); hs = sorted(set(c[2] for c in cases))
+    return 'w %d..%d, h %d..%d' % (ws[0], ws[-1], hs[0], hs[-1])
+rows = load(files); T = table(rows)
+dnf = [r for r in rows if r.get('dnf')]
+print('%d cases read (%d states); did not finish: %d' % (len(rows), len(set(r['state'] for r in rows)), len(dnf)))
+for r in dnf[:10]: print('   DNF', r['state'], '%dx%d' % (r['w'], r['h']), r['dnf'][:80])
+by_kind = collections.Counter(s[0] for s in T)
+print('distinct faults by kind:', dict(by_kind))
+order = ['meet', 'covered', 'off', 'cut', 'small', 'world', 'under', 'dnf']
+def show(keys, title):
+    keys = [k for k in keys if (kinds is None and k[0] not in ('under', 'world')) or (kinds is not None and k[0] in kinds)]
+    if not keys: return
+    print('\n' + title + ' (%d)' % len(keys))
+    for k in sorted(keys, key=lambda k: (order.index(k[0]) if k[0] in order else 9, -len(T2[k]['cases']))):
+        e = T2[k]
+        print('  %-7s %s%s' % (k[0], k[1], (' | ' + k[2]) if k[2] else ''))
+        print('          %d pages (%s), up to %d px; states: %s' % (len(e['cases']), span(e['cases']), e['px'], ', '.join(sorted(e['states']))[:150]))
+T2 = T
+if vs:
+    B = table(load([vs])); T2 = dict(B); T2.update(T)
+    show([k for k in B if k not in T], 'GONE since the baseline')
+    show([k for k in T if k not in B], 'NEW since the baseline')
+    T2 = T; show([k for k in T if k in B], 'STILL THERE')
+    # and, fault by fault, the pages: fewer or more than before
+    worse = [(k, len(T[k]['cases']), len(B[k]['cases'])) for k in T if k in B and len(T[k]['cases'] - B[k]['cases']) > 0 and k[0] not in ('under', 'world')]
+    if worse:
+        print('\nSTILL THERE AND ON PAGES IT WAS NOT ON BEFORE (%d)' % len(worse))
+        for k, n, m in worse: print('  %-7s %s | %s: %d pages now, %d before; new: %s' % (k[0], k[1], k[2], n, m, sorted(T[k]['cases'] - B[k]['cases'])[:5]))
+else:
+    show(list(T), 'FAULTS')

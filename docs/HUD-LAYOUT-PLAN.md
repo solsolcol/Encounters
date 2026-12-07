@@ -1,7 +1,8 @@
 # The HUD and every screen: examined whole, then made dynamic (plan, 7 Dec 2026)
 
-Status: **PLAN ONLY. Nothing in the game has changed for this.** Stage 1 (the examination) changes no pixel; the stages
-after it wait on his pick (§6). Read with docs/V30.0-E5C2-PLAN.md §0 (R81 to R86, his words in full).
+Status (7 Dec 2026, late): **the net's first tools are built and committed (tools/hud/), the ONE SCALE is built and
+proved (§7), the general placing logic is designed (§8).** Where each stands is in §9, kept as the work goes. Read with
+docs/V30.0-E5C2-PLAN.md §0 (R81 to R91, his words in full).
 
 ## 0 · His words
 
@@ -181,6 +182,12 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 | 3 | the finished card on pages 553 tall (and e3c5 on 672) | the lesson still taller than the card after the words step down: it scrolls, the button under the fold | tools/probes/cardfit.mjs |
 | 4 | LEAD, not yet verified in a real chapter | the presence banner (366 px wide, under the objective) runs under the right column's lower buttons (the torch, the eye, a chapter's own): 16 to 46 px of a button covered | hudcheck on the fixture (which has both a ghost and every button) |
 | 5 | LEAD | something of the stats drawn 7 to 10 px above the page's top at moments (a heartbeat spike or a rising number) | hudcheck (`off #stats`) |
+| 6 | the fight with its ROUND switch (no party list: only the fixture has it) on a phone | the refusal's words ("Not now.") over the second act button: MY REGRESSION of the subtitle's move to the foot (builds 21 to 26): the words stand "just above the subtitle", which used to stand above the buttons | fixturetest (tagHudPhone, tagHudLowPhone), on build 27 |
+| 7 | a phone on its side (667 to 932 wide, 340 to 430 tall), every chapter | the objective's box over the SANITY row (its number and heartbeat line hidden) | the baseline sweep (75 pages, 15 states), seen in its pictures |
+| 8 | a phone on its side with a weapon out | the fire, reload and ammo over the round buttons (the menu, the bag, the torch, the eye) | the baseline sweep, seen in its pictures |
+| 9 | a phone on its side, 640 to 667 wide, with the torch, the eye and two chapter buttons | the lowest round button partly below the page's foot | the baseline sweep (`off`) |
+| 10 | the party tiles on a page under 500 tall | each tile 36 px tall: under a finger's size | the baseline sweep (`small`) |
+| 11 | several minigames running on a 384 x 650 page | the game's own instrument over its words' panel (the steady ring, the breath ring, the dot); the gate's panel over the objective, the stats and the torch | the baseline sweep (LEADS: each to be seen in its chapter) |
 
 The options as they were put:
 
@@ -191,3 +198,95 @@ The options as they were put:
 
 Stage 1 is the same under A and B, and is his R81 and R86 ask as it stands: it is begun without waiting (it changes
 nothing in the game); the stages that change the game wait on his word.
+
+## 7 · The one scale, as built (stage 3)
+
+**What it is.** shell.html stays written in plain px and rem: THE DESIGN AT FULL SIZE. At build time
+`tools/hud/unitize.py` rewrites every length in the stylesheet (2,349 of them, in 49 properties) to follow two custom
+properties: `46px` becomes `calc(46 * var(--u))`, `1.02rem` becomes `calc(1.02rem * var(--uk))`. `:root` sets them to
+`1px` and `1`, so everywhere the page is exactly as written. The PLAY HUD's own roots (29 selectors, `HUD_ROOTS`: the
+stats, the objective, the banner, the subtitle, the hint and prompts, every round button, the weapon's and the fight's
+buttons, the party list, the marks) read them from ONE number main.js sets on `<html>`: `--hudK`.
+
+**The number** (main.js `hudScaleSet`), from the page as it really is, never from a phone's name: the stylesheet's own
+screen cases draw three layouts, each drawn for a smallest page: a short page (under 500 tall: 568 x 340), a narrow page
+(under 640 wide: 360 x 780), any other (700 x 560). On a page at least that big `--hudK` is not set at all and every
+pixel is as it always was. On a smaller page it is the page's share of that size (the smaller of width and height),
+never under 0.8. Which layout a page gets is asked of the stylesheet's own two questions (`matchMedia`), not written
+again. His Samsung page with both its bars (384 x 650) gets 0.83; Chrome on the same phone (384 x 704) 0.9; a phone at
+full screen 1.
+
+**Not rewritten:** hairlines (1.5px and under), shadows, glows, filters, letter-spacing, gradients, a move inside an
+animation (so no animation the phone's compositor runs is touched). Rewritten after the checks found them standing at
+full size beside shrunken things: borders over 1.5px (the party tile's arrows are drawn with borders), a WIDTH inside
+an animation (the calling tile's).
+
+**One scale, not two.** The first cut kept a second, gentler scale for things a finger presses. Dropped: a number that
+mirrors another thing's size (the objective "148 px" clear of the buttons) stays true only while both follow the same
+scale. At 0.8 a round button is 37 px on a 45 px pitch.
+
+**Windows** (briefings, cards, the bag, menus, the title) are not scaled: each joins the roots when its own states are in
+the sweep (stage 4). Proved untouched by claim (2) below.
+
+**The proofs** (each a committed tool; each fails its run):
+
+| tool | what it proves | how it is itself proved |
+|---|---|---|
+| `unitize.py` (in the build) | undoing the rewrite gives shell.html back to the byte; the page does not already use `--u`, `--uk`, `--hudK` | the build stops |
+| `samedecl.mjs` | EVERY rewritten declaration (994 distinct, 1,926 in all) computes the same as the one written, asked of the browser itself; none refused. Needs no game state; runs in any browser (it is the `?hud` page's first test on his phone) | `PLANT=1` spoils one in 23 (a wrong number, an unreadable unit): 43 of 43 caught, none reported that was not spoiled |
+| `samestyle.mjs` | the WHOLE page (every element, hidden windows too: about 1,200 elements x 480 properties, their `::before` and `::after`, their boxes) laid under the stylesheet as rewritten and as written, at the same instant: (1) where the scale is 1, nothing differs; (2) where it is under 1, only elements inside the scaled roots differ | (1) and (2) are each other's control: the same reading finds 160 to 206 differing elements at 0.83, all inside the roots |
+| `scalecheck.mjs` | everything DRAWN on the HUD followed the scale (2,911 things over 54 states read at 1 and at 0.8): none stayed the same size | it found the arrows and (by reading) the calling tile before they were fixed |
+| `hudsweep.mjs` + `hudreport.py --vs` | every thing against every other, every state, every page size, new build against today's: what is gone, what is NEW (a regression until explained), what is still there | planted faults: to come (§3 F) |
+
+**What the scale does not mend** (the general logic's work, §8): on a page too short even at 0.8; the banner under the
+right-hand buttons (every page); a phone on its side (the objective over the stats, the weapon's buttons over the round
+ones).
+
+**The amount is a taste, and his**: put to him as taps with before and after pictures of his Samsung page; the default
+stands meanwhile.
+
+## 8 · The general placing logic, as designed (stage 4)
+
+**One registry.** `src/hudlayout.json`: every top-level thing of the page in one table, each with its kind: `fixed`
+(stays where the hand expects: the stats, the round buttons, the foot's buttons, the stick), `fit` (gives way: the
+objective, the count, the banner, the party list, the subtitle, the refusal, the hint, the prompts), `world` (follows a
+place in the 3D picture), `effect`, `film`, `window`. The build reads the scaled roots from it, main.js its `fit` rows,
+the sweep its `world` rows: no list is written twice. The sweep fails on a thing it finds that no row names, so a new
+HUD element cannot go unregistered.
+
+**One rule: each thing gives way to everything placed before it, by measure.** In the table's order, each `fit` thing is
+first measured where today's stylesheet rests it. Clear of everything already placed, it stays exactly there (today's
+pixels: no variable is set). Not clear, it gives in its own declared way:
+- a thing of the TOP BAND (the objective, the count, the banner): the free stretch across the page at its height is
+  found from what is already placed; it is centred in that stretch and wraps inside it; if the stretch is too narrow to
+  read, it goes DOWN to just under what blocks it, and tries again;
+- the PARTY LIST (the right edge, middle): the free stretch up and down its column is found; it moves to the nearest
+  place that holds it;
+- the subtitle keeps its own fit (the same idea, built first for R73: it joins the table as it is).
+A give is a custom property on the thing's own layer (`--fitT`, `--fitL`, `--fitR`), read by its own rule with today's
+expression as the fallback. No rule names another thing. A pair that meets is never mended as a pair.
+
+**Why it cannot go round in circles:** one pass, in order; a thing depends only on those before it.
+
+**When it runs:** when what is on screen changes (the page's size, the scale, which things are shown, their words), read
+every 120 ms from the things' own boxes; a breathing button is kept clear at the largest it has been (as the subtitle's
+fit already does).
+
+**The same proofs:** samestyle's claim (1) holds wherever nothing collides at rest (no variable set); the sweep against
+the baseline shows each fault gone and none new; `hudreport.py` is the list.
+
+## 9 · Where it stands (kept as the work goes)
+
+| piece | state |
+|---|---|
+| A · the list from the source | `tools/hudscan.py` (first cut: the counts of §1); the page's 60 top-level things listed from shell.html; the registry (§8) to come |
+| B · the code read | the top group's 31 rules, the subtitle's fit, the popped words, main.js's 74 own writes of place and size: read. The whole stylesheet rule by rule: not yet |
+| C · enumerated | `hudsweep.mjs`: 54 game states (every HUD verb, every minigame's briefing and run) x 106 phone pages and 12 desktop windows; repeatable (the ghost stood down, moving parts held at two moments); resumable; a hard limit a case. Windows (cards, the bag, menus): not yet. Every string of the sheet through its element: not yet |
+| D · two methods agree | samedecl (from the rules) and samestyle (measured) agree on the rewrite. For collisions: not yet |
+| E · pixels before and after | computed style and boxes of every element (stronger than pixels for this change); pixel baseline: not yet |
+| F · the net measured | samedecl's planted faults: 43 of 43. The sweep's: not yet |
+| G · on his device | `?hud` page: not yet |
+| H · kept as a harness | not yet |
+| I · robust tools | all of tools/hud committed the day written; one line a case as it comes; resumable; hard limits |
+| the one scale (§7) | BUILT and proved on the branch; live when its sweep against the baseline is read |
+| the placing logic (§8) | designed; next |
