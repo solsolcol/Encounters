@@ -18502,11 +18502,13 @@ const STING_SAMPLE = {
   u52heart: ['u52heart', 1],        // copy, 1.01 s, cue ~0.8: the tug of war: his heart (kit.pulse)
   u52koel: ['u52koel', 1],          // copy, 3.01 s, cue ~0.8: ending A: first light, a koel
   u52m1open: ['u52m1open', 1],      // music, 75.01 s, cue ~0.7: M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn
+  u52m1sus: ['u52m1sus', 1],        // mbed, 36.37 s, cue ~0.7: M1b Suspense (R56, 7 Dec 2026): where the opening film ends as he follows Darren in, and under the closing-up in play (a loop) (a loop)
   u52m2turn: ['u52m2turn', 1],      // music, 30.01 s, cue ~0.7: M2 The Turn: the friend stops mid-word, the cup rattles, his eyes roll up (the opening film's last 25 s, into play)
   u52m3beat: ['u52m3beat', 1],      // music, 100.01 s, cue ~0.7: M3b The Tug of War as a rhythm game (R23, R24): its own music from START, every bar on its beat (sound/beat.py: 120.02 beats a minute, the first at 0.479 s), cut off by the tug's end
   u52m3tug: ['u52m3tug', 1],        // mbed, 34.41 s, cue ~0.7: M3 The Tug of War: under the minigame, a loop (the 10:14 to 10:57 clock) (a loop)
   u52m4call: ['u52m4call', 1],      // music, 60.01 s, cue ~0.7: M4 The Call: spent on the floor, the video call to Thailand, Pho watching (about 2 min, under the call before the murmur)
   u52m5lift: ['u52m5lift', 1],      // music, 45.01 s, cue ~0.7: M5 The Lift: Pho's murmur reaches the cafe as gold and the dark lifts off the friend's forehead
+  u52m5teach: ['u52m5teach', 1],    // music, 70.01 s, cue ~0.7: M5b The Teaching (R60, R61, 7 Dec 2026): under Pho's whole talk on the video call, going down with its black
   u52m6after: ['u52m6after', 1],    // mbed, 35.13 s, cue ~0.7: M6a After the call (R42): sitting with Darren after the call, a tired calm before the confession (a play loop under the water and the sit; the confession's M6 takes over at his question) (a loop)
   u52m6conf: ['u52m6conf', 1],      // mbed, 40.13 s, cue ~0.7: M6 The Confession: sitting with him, the water, his confession and the amulet set down (a loop) (a loop)
   u52m7endA: ['u52m7endA', 1],      // music, 50.01 s, cue ~0.7: M7 Ending A: kept safe on the top shelf, Pho's voice note, the window at first light (warm)
@@ -18535,6 +18537,7 @@ const STING_SAMPLE = {
   u52pho2: ['u52pho2', 1],          // fx, 5.05 s, cue ~0.8: build 13 (R30 to R46): Grandmaster Pho whispering the Phi's language, through the phone (from u52pho2_b, loudest 50 ms -15 dBFS)
   u52pho3: ['u52pho3', 1],          // fx, 2.97 s, cue ~0.8: build 13 (R30 to R46): Grandmaster Pho whispering the Phi's language, through the phone (from u52pho3_a, loudest 50 ms -15 dBFS)
   u52phonering: ['u52phonering', 1],// copy, 1.01 s, cue ~0.8: endings B and D: his phone ringing
+  u52ptype: ['u52ptype', 1],        // fx, 2.89 s, cue ~0.8: R62 (7 Dec 2026): ending A, his message to Pho typed on his phone's keyboard; its hit at 0.64 s
   u52rattle: ['u52rattle', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rattle_c, loudest 50 ms -18 dBFS)
   u52rgood1: ['u52rgood1', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_a, loudest 50 ms -18 dBFS)
   u52rgood2: ['u52rgood2', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_b, loudest 50 ms -18 dBFS)

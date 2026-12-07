@@ -221,18 +221,12 @@
   /* THE PHI'S LANGUAGE (R44 to R46, 5 Dec 2026; docs/V30.0-E5C2-STORY2.md): the spirit's own words, heard through Darren's
      mouth all night (u52phi1..6: his voice taken down, an octave under it, a reversed echo before each phrase:
      masters/v30.0/sound/batch13.py) and, on the call, whispered back by Grandmaster Pho through the phone (u52pho1..3). Made-up
-     words (never English or Thai: every take heard by a transcriber, those it wrote English from refused). Wherever it is heard
-     its words stand where captions go, AS HEARD, never translated: he cannot understand them (the case: "I had the
-     connection ... I simply did not have the translator yet"). The teaching gives the meaning of the one it kept saying,
-     under the same words (PHI_MEANS). Each phrase's length, measured (assets/audio-opus) */
-  const PHI_WORDS = {
-    u52phi1: 'Ngarueh tosa… khalim nureh. Ngarueh tosa.', u52phi2: 'Khaem thoruu… tosa, tosa.', u52phi3: 'Ruunga! Khalim, ruunga!',
-    u52phi4: 'Ngoh khruam… motuu ngaa.', u52phi6: 'Tosa… khalim… tosa.',
-    u52pho1: 'Ngarueh. Tosa, iya… Khalim moreh, sawiang thila.', u52pho2: 'Saruem… saruem. Sawiang thila. Ruunga nureh.',
-    u52pho3: 'Ruunga. Ruunga, nureh.' };
-  /* (PHI_MEANS, the one meaning the teaching gives in English, is read from DATA.words.phiMeaning after DATA: a sentence the
-     player reads, so on the sheet with every other (R48's debug, words lens); the made-up words above are the takes' own, as
-     a voice line's are, and change only with the takes) */
+     words (never English or Thai: every take heard by a transcriber, those it wrote English from refused; each phrase's words
+     are written at its cue in the films and in masters/v30.0/sound/batch13.py). HEARD, NEVER CAPTIONED (R55, 7 Dec 2026: "There
+     is no need for captions for the phi language"; until then its words stood where captions go) and never translated: he
+     cannot understand them (the case: "I had the connection ... I simply did not have the translator yet"); the teaching's
+     meaning of the one it kept saying is Grandmaster Pho's own line, ph52t6, heard. Each phrase's length, measured
+     (assets/audio-opus) */
   const PHI_SECS = { u52phi1: 5.06, u52phi2: 3.38, u52phi3: 2.82, u52phi4: 4.42, u52phi5: 8.66, u52phi6: 3.54,
                      u52pho1: 4.97, u52pho2: 5.05, u52pho3: 2.97 };
 
@@ -343,7 +337,7 @@
        is held, the tug of war's music, the wall clock and his breath under it, the confession's music. A film's own are its
        sfx cues (z_tail.js, y_endings.js): under a film every one of these is 0 */
     ambience: { beds: [['u52bcafe', 0], ['u52fridge', 0], ['u52drone', 0], ['u52pee', 0], ['u52m3tug', 0], ['u52m6conf', 0],
-                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0]] },
+                       ['u52clock', 0], ['u52breath', 0, 0, 1], ['u52m6after', 0], ['u52m1sus', 0]] },
     voiceLine: null,
 
     words: {
@@ -393,19 +387,16 @@
       hotTap: 'Fill a glass',
       hotSit: 'Sit down',
       /* (the decision's thing to press, the amulet set on the table between them; mine) */
-      hotAmulet: 'The amulet',
-      phiMeaning: 'He promised. He never came back.'
+      hotAmulet: 'The amulet'
     },
     sayPrefix: 'zv52'
   };
-  /* the meaning the teaching lays under the Phi's words (DATA.words: the sheet's) */
-  const PHI_MEANS = { u52phi1: DATA.words.phiMeaning };
   /* ================================================================ THE CHAPTER'S SOUNDS, CLAIMED (v30.0)
      Every one of the chapter's effects, beds and music cues (masters/v30.0/sound: picks.json, make.sh) named here once,
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
      them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
-  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
+  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m1sus', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
@@ -7893,6 +7884,122 @@
       if (AURA.gold) { AURA.gold.set('uAlpha', gold); AURA.gold.set('uFill', 0.08 * gold); }
     }
 
+    /* ================================================================ R57 (Chad, 7 Dec 2026: "When looking at darren in spirit
+       vision there needs to be some black smoke surrounding darren's head. Player says there is something on his forehead but
+       there is nothibg"): BLACK SMOKE ROUND HIS HEAD, seen only through Spirit Vision. Each puff a sprite (it always faces the
+       lens) on the vision's own layer (ctx.visionLayer), drawn into the vision's spirit picture as the spirits are (added,
+       its colour black and its strength its alpha), which the vision LAYS over its negative by that strength (src/vision.js:
+       "LAID ON, never added"), with the soft halo of that picture's smaller levels round it: a black puff lays black. As
+       thick as the dark over him (AURA.want[0]: faint behind his counter, full once it has him, swelling as it speaks,
+       thinning as Pho's gold lifts it in the call, gone after): eight torn puffs curling off his forehead and sixteen wound
+       round his head as the lens sees it, each drifting a little out as it fades, on their own clock (wall time in play; the call's clock in the
+       call, so a seek lands on the same picture: v6.4). Read from his head's own bones as headSpot reads the forehead
+       (c_play.js): Head, its crown (head_end) and his face (headfront). Never drawn outside the vision: the world's lens
+       draws layer 0 */
+    const SMOKE = { g: null, puffs: [], t: 0, k: 0 };
+    const _smH = new THREE.Vector3(), _smE = new THREE.Vector3(), _smF = new THREE.Vector3(), _smU = new THREE.Vector3(), _smO = new THREE.Vector3(),
+          _smP = new THREE.Vector3(), _smC = new THREE.Vector3(), _smFh = new THREE.Vector3(), _smEye = new THREE.Vector3(),
+          _smV = new THREE.Vector3(), _smR = new THREE.Vector3(), _smQ = new THREE.Vector3(), _smUp = new THREE.Vector3();
+    const SMOKE_LIFE = 4.2, SMOKE_N = 24, SMOKE_FRONT = 8;
+    /* its puffs' pictures: three ragged wisps, value noise in four octaves under a soft round edge, so a puff reads as smoke
+       (torn, uneven, its own holes), never a blot; white, the shape in the alpha (the colour is the material's black) */
+    function smokeTexture(seed) {
+      const N = 128, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), im = x.createImageData(N, N);
+      let q = seed; const rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+      const G = 16, lat = []; for (let i = 0; i < (G + 1) * (G + 1); i++) lat.push(rnd());
+      const at = (gx, gy) => lat[(gy % (G + 1)) * (G + 1) + (gx % (G + 1))];
+      const vn = (u, v, f) => { const X = u * f, Y = v * f, x0 = Math.floor(X), y0 = Math.floor(Y), fx = X - x0, fy = Y - y0;
+        const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+        const a0 = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx, a1 = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+        return a0 + (a1 - a0) * sy; };
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const u = i / N, v = j / N, r = Math.hypot(u - 0.5, v - 0.5) * 2;
+        const n = 0.5 * vn(u, v, 2) + 0.25 * vn(u, v, 4) + 0.15 * vn(u, v, 8) + 0.1 * vn(u, v, 16);
+        const edge = Math.max(0, 1 - r), soft = edge * edge * (3 - 2 * edge);
+        const a = Math.max(0, Math.min(1, (n - 0.3) * 3.0)) * soft;
+        const o = (j * N + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.round(255 * a);
+      }
+      x.putImageData(im, 0, 0);
+      return new THREE.CanvasTexture(cv);
+    }
+    function smokeMake() {
+      if (SMOKE.g || ctx.visionLayer == null) return;
+      const texs = [smokeTexture(52), smokeTexture(777), smokeTexture(4093)];
+      let q = 91; const rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+      SMOKE.g = new THREE.Group(); SMOKE.g.name = 'the smoke round his head (R57)'; SMOKE.g.visible = false;
+      for (let i = 0; i < SMOKE_N; i++) {
+        const m = new THREE.SpriteMaterial({ map: texs[i % 3], color: 0x000000, transparent: true, depthTest: false, depthWrite: false, fog: false });
+        m.toneMapped = false;
+        m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation;
+        m.rotation = rnd() * Math.PI * 2;
+        const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false;
+        SMOKE.g.add(sp);
+        const front = i < SMOKE_FRONT;
+        SMOKE.puffs.push({ sp, m, front, ph: (front ? i / SMOKE_FRONT : (i - SMOKE_FRONT) / (SMOKE_N - SMOKE_FRONT)) + rnd() * 0.06,
+                           a: rnd() * Math.PI * 2, spin: (rnd() < 0.5 ? -1 : 1) * (0.18 + rnd() * 0.22),
+                           dx: (rnd() - 0.5) * 2, dy: (rnd() - 0.5) * 2, rot: m.rotation, turn: (rnd() - 0.5) * 1.2, grow: 0.8 + rnd() * 0.5 });
+      }
+      world.add(SMOKE.g);
+    }
+    /* the smoke at a moment `time` (seconds on its own clock) and a strength `k` (0..1.6): held round his head AS THE LENS SEES
+       IT (the first picture, 7 Dec, drew it as it rose: from above his face the puffs rose into the lens, two great blots), so
+       wherever the eye is it surrounds his head and never stands between: a ring of puffs in the plane square to the eye's line
+       through the skull's middle, just outside his head's edge, turning slowly, each drifting a little outward and up the
+       picture as it fades; and the forehead's own, on it, curling off it */
+    function smokeAt(time, k) {
+      if (!SMOKE.g) return;
+      const P = cast.darren, v = kit && kit.vision ? kit.vision() : null;
+      const on = !!(P && P.ready && P.head && !P.hidden && P.group.visible && k > 0.01 && v && v.r > 0.01);
+      SMOKE.g.visible = on; if (!on) return;
+      P.head.getWorldPosition(_smH);
+      const be = P.bone && (P.bone.head_end || P.bone.Head_end), bf = P.bone && (P.bone.headfront || P.bone.HeadFront);
+      if (be && bf) { be.getWorldPosition(_smE); bf.getWorldPosition(_smF); }
+      else { _smE.copy(_smH); _smE.y += 0.25; _smF.copy(_smH); _smF.z += 0.1; }
+      _smU.copy(_smE).sub(_smH);                                                     // up the head, to its crown
+      _smO.copy(_smF).sub(_smH); _smO.addScaledVector(_smU, -_smO.dot(_smU) / Math.max(1e-6, _smU.lengthSq()));   // out of the face
+      _smC.copy(_smH).addScaledVector(_smU, 0.55).addScaledVector(_smO, 0.35);       // the skull's middle
+      _smFh.copy(_smH).addScaledVector(_smU, 0.687).addScaledVector(_smO, 0.944);    // his forehead (headSpot's measure)
+      const lu = Math.max(0.18, Math.min(0.32, _smU.length())), rHead = lu * 0.52;   // (his head's half-width, about 13 cm)
+      /* the picture's own frame at his head: V along the eye's line, R across it, Q up it (the world's up laid in that plane) */
+      camera.getWorldPosition(_smEye);
+      _smV.copy(_smC).sub(_smEye); const d = _smV.length() || 1; _smV.divideScalar(d);
+      _smUp.set(0, 1, 0).addScaledVector(_smV, -_smV.y);
+      if (_smUp.lengthSq() < 0.02) { camera.updateMatrixWorld(); _smUp.setFromMatrixColumn(camera.matrixWorld, 1).addScaledVector(_smV, -_smV.dot(_smUp)); }
+      _smQ.copy(_smUp).normalize(); _smR.crossVectors(_smQ, _smV).normalize();
+      /* the vision's wave reaching his head reveals it, as it does every spirit (src/vision.js sv_reveal) */
+      const rev = 1 - Math.min(1, Math.max(0, (d - (v.r - 0.35)) / 0.7)), kk = Math.max(0, Math.min(1.5, k));
+      for (const f of SMOKE.puffs) {
+        const u = ((time / SMOKE_LIFE + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 1.4);
+        if (f.front) {
+          /* on his forehead, curling off it: a little out of the face and toward the eye, across it, held on it (the second
+             picture, 7 Dec: drifting 4 cm up the picture as they faded, they stood above his hairline, not on his brow) */
+          _smP.copy(_smFh).addScaledVector(_smO, 0.01 + 0.02 * u).addScaledVector(_smV, -0.03)
+              .addScaledVector(_smR, 0.035 * f.dx + 0.015 * Math.sin(time * f.spin * 3 + f.a)).addScaledVector(_smQ, 0.02 * f.dy + 0.012 * u);
+        } else {
+          /* round his head as the eye sees it, just outside its edge, turning */
+          const a = f.a + f.spin * time + 0.6 * u, r = rHead * (1.0 + 0.1 * f.dx) + 0.025 * u;
+          _smP.copy(_smC).addScaledVector(_smR, Math.cos(a) * r).addScaledVector(_smQ, Math.sin(a) * r + 0.015 * u).addScaledVector(_smV, -0.04);
+        }
+        f.sp.position.copy(_smP);
+        const sz = (f.front ? 0.06 + 0.06 * u : 0.09 + 0.08 * u) * f.grow * (0.9 + 0.15 * Math.min(1, kk));
+        f.sp.scale.set(sz, sz, 1);
+        f.m.rotation = f.rot + f.turn * u;
+        /* (the second picture, 7 Dec: at 0.34 and 0.24 the smoke was a faint smudge in play from where he stands; each puff's
+           picture thicker too, its noise taken from 0.3 not 0.38) */
+        f.m.opacity = Math.min(1, kk * rev * env * (f.front ? 0.62 : 0.46));
+      }
+    }
+    /* in play: on wall time, its strength eased toward the dark over him */
+    function smokeTick(wdt) {
+      if (!SMOKE.g) return;
+      const w = Math.min(0.1, Math.max(0, wdt || 0));
+      SMOKE.t += w; SMOKE.k += (AURA.want[0] - SMOKE.k) * (1 - Math.exp(-w / 0.45));
+      smokeAt(SMOKE.t, SMOKE.k);
+    }
+    function smokeReset() { SMOKE.t = 0; SMOKE.k = 0; if (SMOKE.g) SMOKE.g.visible = false; }
+    smokeMake();
+
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Grandmaster Pho is always in
        his room in Thailand (only the call's shots see it); Darren is at his station of the phase */
@@ -7916,10 +8023,12 @@
     }
     function worldFrame(wdt, st) {
       flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
+      /* (R57: the smoke round his head in play; a film draws its own, or none) */
+      if (st !== 'cine') smokeTick(wdt);
       peopleTick(wdt, st !== 'cine');
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }
-    function worldReset() { worldAt = null; worldPhase('safe', false); }
+    function worldReset() { worldAt = null; worldPhase('safe', false); smokeReset(); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
     function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
@@ -8049,21 +8158,20 @@
        `close`, before him on the bench or the floor after) */
     function sayDarren(name) { if (!LINES[name]) console.warn('e5c2: no line ' + name + ' in the script'); queueLine(name, null, 1, darrenPan()); }
     function darrenPan() { const P = cast.darren; if (!P || !P.group) return 0; return panTo(P.group.position.x, P.group.position.z); }
-    /* THE PHI'S LANGUAGE AS A VOICE (build 13, R44 to R46; its words and lengths a_head.js PHI_WORDS, PHI_SECS): a phrase through
-       Darren's mouth on the line queue (one voice at a time: v5.30), from where he is; its words where captions go AS HEARD,
-       never translated (he cannot understand it: the case's "the signal" with no "translator"), its glow over him swelling
-       with it in Spirit Vision (phi52.k). Muted or not landed, its words and its length still pass (a beat is never lost) */
+    /* THE PHI'S LANGUAGE AS A VOICE (build 13, R44 to R46; its lengths a_head.js PHI_SECS): a phrase through Darren's mouth on
+       the line queue (one voice at a time: v5.30), from where he is; heard, never captioned (R55, 7 Dec 2026: "There is no
+       need for captions for the phi language") and never translated (he cannot understand it: the case's "the signal" with
+       no "translator"), its glow over him swelling with it in Spirit Vision (phi52.k). Muted or not landed, its length still
+       passes (a beat is never lost) */
     const phi52 = { k: 0, until: 0 };
     function phiSay(name, vol = 0.9, gap = 0.35) {
       queueFn(() => {
         const s = PHI_SECS[name] || 3.0;
         if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
         speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
-        phiCaption(name, s);
         phi52.until = wallClock.t + s;
       });
     }
-    function phiCaption(name, s) { if (kit && kit.captions && PHI_WORDS[name]) kit.captions([{ at: 0.1, end: (s || PHI_SECS[name] || 3) + 0.15, text: PHI_WORDS[name], sub: '' }]); }
     /* what follows the lines now queued, once every one of them is done (v21.21); dropped if the phase has been left */
     function andThen(fn) { const run = play.run; queueFn(() => { if (live(run)) fn(); }); }
 
@@ -8459,7 +8567,7 @@
     function tugBegin() {
       lookAt0(LOOK_OF.tug); warm('tug');
       if (kit && kit.vision) kit.vision(false);
-      tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0; tug52.yankAt = 0; tug52.oofAt = 0; tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false;
+      tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0; tug52.yankAt = 0; tug52.oofAt = 0; tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tugMix.live = false;
       worldPhase('tug'); darrenLaid();
       /* (looking down at his forehead from where he stands at Darren's head) */
       { const H = SPOT.head, dx = H.x - yaw.position.x, dz = H.z - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(H.y - EYE, Math.hypot(dx, dz)); }
@@ -8553,7 +8661,7 @@
       if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
       heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
       if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
-        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phiCaption('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phi52.until = wallClock.t + PHI_SECS.u52phi2;
         TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
     }
     /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
@@ -8577,7 +8685,7 @@
        come the whole length of their threads into view before they are held; its chart to 92 s of the music's 100) */
     const TUGR = { bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92 };
     function tugLevel(ts, held, state, info) {
-      tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done';
+      tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done'; tugMix.live = state !== 'done';
       if (tugMix.on) tugLines(((info && info.t) || 0) / TUGR.len, ts);
       /* (a bar lost jolts the line, Darren and the drone; `warnK` is the game's jolt, 1 falling to 0 over half a second) */
       tugMix.warnK = (info && info.warnK) || 0;
@@ -8601,14 +8709,14 @@
       /* (now and then it shouts at him in its own language: "Let go!") */
       if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
         const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan());
-          phiCaption('u52phi3'); phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
+          phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
       if (dayClock.t >= (tug52.oofAt || 0)) { tug52.oofAt = dayClock.t + 1.5; const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.36, 0); }); }
     }
     function tugDone(r) {
       if (kit && kit.pulse) kit.pulse(null);
-      tugMix.on = false; shakeOff(); tugShakeOff();
+      tugMix.on = false; tugMix.live = false; shakeOff(); tugShakeOff();
       /* (his strength spent: the sting; build 13) */
       sfx52('u52stspent', 0.55, 0);
       if (WORLD.clock) WORLD.clock(clockOf(1));
@@ -8742,7 +8850,8 @@
       /* (build 13, R39 and R44: the thread's sting; from the amulet its whisper in its own language, the phrase it kept saying
          quieter now, its words where captions go; his line; Darren's question, and then the decision) */
       sfx52('u52stthread', 0.45, 0);
-      after(0.9, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi6', 0.7, 1, panTo(TABLE.x, TABLE.z)); phiCaption('u52phi6'); });
+      /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done": the amulet's whisper is gone; the sting
+         and his line stay) */
       const done = () => { if (!live(run)) return;
         if (thread.hold) { after(0.5, done); return; }         // (a probe's hold, to photograph the thread: stage.dbg.thread)
         got('e');
@@ -8766,14 +8875,14 @@
        -27.3, the murmur's -20.4, the tug's music -12.2, the confession's -13.0) to sit at -31 to -37 dBFS, the music at about
        -27; every bed is ducked under a voice by the engine */
     /* (a bed's short name is never a sound's name: the assembler reads quoted names: the clock's is episode 1's) */
-    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a'];
-    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after' };
-    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5 };
+    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a', 'sus'];
+    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after', sus: 'u52m1sus' };
+    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5, sus: 2.0 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
     DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BEDS.at[k] = i; });
-    const tugMix = { ts: 1, warnK: 0, on: false };
+    const tugMix = { ts: 1, warnK: 0, on: false, live: false };
     const visOpen = () => { const v = kit && kit.vision ? kit.vision() : null; return !!(v && (v.on || v.held)); };
     function bedsTick(wdt, st) {
       if (!(wdt > 0)) return;
@@ -8781,20 +8890,23 @@
       const B = DATA.ambience.beds;
       if (BED_ON.has(st) && phase) {
         const sight = visOpen();
-        /* (build 13: closing up, the café after closing and its fridge, nothing wrong yet but a breath of the Pee's murmur under his
-           sight; KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
-        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; }
-        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; }
+        /* (build 13: closing up, the café after closing and its fridge, a breath of the Pee's murmur under his sight; R56, 7 Dec
+           2026: under it the suspense the opening film ended on (u52m1sus, mean -23.2 dB), as loud as the safe phase's music;
+           KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
+        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; want.sus = 0.2; }
+        /* (R61: before he lays him down, the suspense the closing-up had) */
+        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; else want.sus = 0.2; }
         else if (phase === 'tug') {
           const spent = 1 - tugMix.ts;
           /* (R23: the rhythm game plays its own music, u52m3beat; the old tug's bed is silent under it, the café low, the wall
-             clock's tick down so it never fights the beat) */
-          want.cafe = 0.22; want.drone = 0.08 + 0.1 * tugMix.warnK; want.pee = 0.08 + 0.14 * tugMix.warnK; want.m3 = 0;
+             clock's tick down so it never fights the beat. R61, 7 Dec 2026: "Silent meaning no music": until its music begins,
+             under its briefing, the brooding music laying him down began goes on, `live` the game's first frame) */
+          want.cafe = 0.22; want.drone = 0.08 + 0.1 * tugMix.warnK; want.pee = 0.08 + 0.14 * tugMix.warnK; want.m3 = tugMix.live ? 0 : 0.15;
           want.wallclk = 0.03; want.brth = tugMix.on ? 0.04 + 0.08 * spent : 0;
           if (B[BEDS.at.brth]) B[BEDS.at.brth][3] = 1 + 0.35 * spent;
         }
         /* (after the call: the tired calm, R42, until he starts to admit it; then the confession's music, under the question too) */
-        else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; if (phase === 'ask' && sight) want.pee = 0.06; }
+        else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
     }
@@ -8830,7 +8942,7 @@
       for (const k of BED_NAMES) BEDS.mix[k] = 0;
       for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; }
       amb52.next = -1; amb52.q = 1; amb52.phase = '';
-      tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
+      tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tugMix.live = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
     }
     const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
     const WARM52 = {
@@ -8841,7 +8953,7 @@
             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
             'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
       sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
-      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread', 'u52phi6']
+      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
     };
     function warm(p) {
       if (!warmSounds) return;
@@ -9744,6 +9856,8 @@
         const dark = (1 - smo(c01((t - T.phoB) / Math.max(1, T.lift + 0.5 - T.phoB)))) * (1 + 0.45 * callPhi(t));
         auraOf(dark, gold);
         if (kit && kit.vision) kit.vision({ r: callVision(t) });
+        /* (R57: the black smoke round his head as thick as the dark, on the call's own clock) */
+        smokeAt(t, dark);
         f1Track(t, CALL_KEYS());
         /* his phone: up before him, the call ringing out; turned to Darren; lowered after "Okay. It's gone." */
         const up = smo(c01((t - T.zv52c2 - 0.9) / 0.7)), down = smo(c01((t - T.ph52c2 - 2.0) / 0.8)), turned = t >= T.turn;
@@ -9751,7 +9865,15 @@
         else if (!turned) { phone2At(true, 0.02, -0.115 - 0.16 * (1 - up), -0.45, false, 0.18);
           phone2Screen('calling', { step: Math.floor(((t * 1.3) % 1) * 8), clock: '10:57' }); }
         else { const reach = smo(c01((t - T.turn) / 1.2));
-          phone2At(true, 0.025 + 0.02 * reach, -0.1 - 0.02 * reach - 0.18 * down, -0.46 - 0.04 * reach, true, 0.25);
+          /* (R59, 7 Dec 2026: "after pho is done and the video call phone is held up to the screen again, it came up in a very
+             abrupt way": at the cut back from his room to Darren's face as it lets go, the phone stood there at once, large
+             before the lens. Now that shot opens on Darren alone and the phone rises in from under the frame as a hand brings
+             it up, eased over 1.2 s from half a second in, well before Pho speaks again) */
+          const rise = t >= T.lift ? smo(c01((t - T.lift - 0.5) / 1.2)) : 1;
+          /* (and in that close shot it settles 5.5 cm lower than before the lift, its top under his eye, not over it: photographed
+             on a phone, 7 Dec, it stood over a third of his face; the step is made at the cut, where it is out of the frame) */
+          const settle = t >= T.lift ? 0.055 : 0;
+          phone2At(true, 0.025 + 0.02 * reach, -0.1 - 0.02 * reach - 0.18 * down - 0.26 * (1 - rise) - settle, -0.46 - 0.04 * reach, true, 0.25);
           phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a video call' }); }
         /* (R21: under the film's opening black, its first frame, the call's own screen drawn once in front of the lens: its
            program and Pho's picture are made where nothing is seen, before the teaching shows them) */
@@ -9977,8 +10099,10 @@
           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));
           f1Track(t, keys);
           /* his phone: the message typed and sent, Pho's voice note under it */
+          /* (R62, 7 Dec 2026: typed over 2.45 s, the keyboard's taps under it (y_endings.js u52ptype): the last letter lands on
+             the last tap, sent at 2.6) */
           if (t >= T.msg - 0.3 && t < T.ph52ea1 + 2.2) {
-            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.2)), sent = t >= T.msg + 2.6, down = smo(c01((t - T.ph52ea1 - 1.2) / 0.9));
+            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.45)), sent = t >= T.msg + 2.6, down = smo(c01((t - T.ph52ea1 - 1.2) / 0.9));
             phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))) - 0.36 * down, -0.42, false, 0.2);
             phone2Screen('message', { name: 'Grandmaster Pho', text: MSG_A.slice(0, Math.max(1, n)), sub: t >= T.ph52ea1 - 0.5 ? '▶  Voice message  0:10' : sent ? '' : '', clock: '11:22' });
           } else phone2At(false);
@@ -10143,7 +10267,7 @@
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
-          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.phoD2 + 1.5);   // (build 13: his eyes his own once Pho's last whisper lets it go)
+          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free);   // (R58: his eyes his own at T.free, with no whisper now)
           /* the cold at the stop */
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
@@ -10317,15 +10441,8 @@
      literal name once it lands (v10.2: every cue a literal call of the film language's sound verb, which the engine's
      warm scan and chaptertest read), none written past the film's last track (v12.3). */
 
-  /* A CAPTION IN A FILM, AS A TRACK (build 13): the Phi's words where captions go between `t0` and `t0 + secs` of the film's
-     clock. A track, never a step: a seek (and a probe's) runs no steps, a track every frame it covers (v6.12), so the caption
-     stands however the film is reached; set once a window (a key per film run), with what is left of its own time */
-  function capTrack(api, t0, secs, text, sub = '') {
-    const { tr, rawK } = api; let key = null;
-    tr(t0, t0 + secs, (k, t) => { const K = api.kit; if (!K || !K.captions) return;
-      const want = t0 + '|' + text + '|' + sub; if (key === want) return; key = want;
-      K.captions([{ at: 0, end: Math.max(0.2, t0 + secs - (Number.isFinite(t) ? t : t0)), text, sub }]); }, rawK);
-  }
+  /* (R55, 7 Dec 2026: the Phi's words are no longer captioned in the films; capTrack, which laid them where captions go, is gone
+     with its last use) */
   /* the message he sends Grandmaster Pho in ending A: WRITTEN on his phone's screen (the plan's 8 A), art in the world, never
      said (drawn on his phone: c_yfilm.js phone2Screen 'message') */
   const MSG_A = 'He’ll go and settle it. With you, when you’re back.';
@@ -10343,10 +10460,11 @@
     /* D: kept by the till; the empty street; the bus stop and the cold; Darren's call; running back; through the glass; Pho's
        murmur through the phone until it lets go; his thought */
     /* (build 13, R44 to R46: back inside, IT speaks through Darren on the floor by the till, and Pho WHISPERS BACK IN ITS
-       LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go) */
+       LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go)
+       (R58, 7 Dec 2026: no spirit's voice after Pho is done: Pho on the phone held to him, quiet, until his eyes are his own
+       at @free; the exchange in its language is the call's alone) */
     D: (() => { const T = tl(0.6, [['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
-                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [0.3], ['@phiD'], [PHI_SECS.u52phi1 + 0.4], ['@phoD'],
-                                   [PHI_SECS.u52pho2 + 0.4], ['@phoD2'], [PHI_SECS.u52pho3 + 0.8], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
+                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END52[k]); F.begin(api, s); return F; }
@@ -10357,6 +10475,9 @@
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52fridge', 0.35);
     sfx(0.6, 'u52m7endA', 0.55);
+    /* (R62, 7 Dec 2026: "if he is typing on the phone there needs to be the mobile keyboard input sound": his phone's keyboard
+       as he types it, its fourteen taps from T.msg to 2.5 s on, the letters on the screen keeping time: c_yfilm.js) */
+    sfx(T.msg - 0.05, 'u52ptype', 0.5);
     sfx(T.msg + 2.6, 'u52vjoin', 0.5);                                         // (the message sent)
     sfx(T.ph52ea1, 'ph52ea1tel', 1);                                           // Pho's voice note: "Okay. Good. Keep it up there. ..."
     sfx(T.dr52ea1, 'dr52ea1', 1);                                              // "Three years I just pretended it wasn't there."
@@ -10408,14 +10529,12 @@
     sfx(0.6, 'u52m7endC', 0.5);
     sfx(T.drop + 0.35, 'u52bin', 0.9);                                         // the lid comes down on it
     sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
-    sfx(T.press, 'u52pee', 0.7);                                               // the murmur, louder; the pressure
-    sfx(T.press + 0.5, 'u52phi2', 0.85);                                       // (build 13, R44: its voice from the bin, in its own language: "Khaem thoruu... tosa, tosa.")
-    capTrack(api, T.press + 0.6, PHI_SECS.u52phi2 + 0.1, PHI_WORDS.u52phi2);
+    /* (R58, 7 Dec 2026: no spirit's voice once Pho is done: the murmur and its voice from the bin are gone; the pressure is
+       the drone and his heart) */
     sfx(T.press + 0.2, 'u52drone', 0.5);
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
     sfx(T.press + 2.4, 'u52heart', 0.6);
-    sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52pee');
     sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52drone');
     sfx(T.call, 'u52vjoin', 0.6);
     sfx(T.ph52ec1, 'ph52ec1tel', 1);                                           // "Don't throw it. Throwing doesn't settle anything, ..."
@@ -10436,28 +10555,25 @@
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52fridge', 0.35);
     sfx(T.dr52ed1, 'dr52ed1', 1);                                              // "Okay. I'll just be more careful."
-    sfx(T.hang + 0.4, 'u52m7endD', 0.5);
+    /* (R61, 7 Dec 2026: its music from 0.6 as the other three endings', under his line at the table, not from the shelf) */
+    sfx(0.6, 'u52m7endD', 0.5);
     sfx(T.leave, 'u52door', 0.7);
     sfxFade(T.leave, T.leave + 0.8, 'u52fridge');
     sfx(T.leave + 0.3, 'u52bstop', 0.45);
     sfx(T.leave + 1.6, 'u52moto', 0.3);
-    sfx(T.cold, 'u52pee', 0.45);                                               // the cold on the back of his neck; the murmur, closer
     sfx(T.cold + 0.2, 'u52breath', 0.5);
     sfx(T.ring, 'u52phonering', 0.85);
     sfx(T.ring + 1.1, 'u52phonering', 0.85);
     sfx(T.dr52ed2, 'dr52ed2tel', 1);                                           // "Bro, I don't feel so good. I think it's..."
-    sfxFade(T.run - 0.2, T.run + 0.6, 'u52pee');
     sfx(T.run, 'u52run', 0.85);
     sfxFade(T.glass - 0.4, T.glass + 0.4, 'u52bstop');
-    sfx(T.glass + 0.2, 'u52pee', 0.55);
     sfx(T.inside, 'u52door', 0.6);
     sfx(T.inside + 0.4, 'u52fridge', 0.3);
     sfx(T.murmur, 'u52vjoin', 0.6);
-    sfx(T.phiD, 'u52phi1', 0.9);                                               // IT, through Darren on the floor: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
-    sfx(T.phoD, 'u52pho2', 0.95);                                              // Pho through the phone: "Saruem... saruem. Sawiang thila. Ruunga nureh."
-    sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
-    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']]) capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
-    sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
+    /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done", above all its "Ruunga": no voice of it
+       through Darren and no whisper of Pho's; Pho on the phone held to him, his eyes his own again at T.free, as in the call) */
+    sfx(T.free, 'u52stback', 0.4);
+    sfx(T.free + 0.1, 'u52breath', 0.7);
     /* (build 13's R48 debug: the night's music, 50 s from 4 s in, ran out under Pho's second line and left his thought and the
        black to the room alone; once it has let go, the tired calm comes in under Pho's lines as the night's music goes) */
     sfx(T.ph52ed1 - 1.0, 'u52m6after', 0.42);
@@ -10498,19 +10614,27 @@
     /* THE STREET AT NIGHT, then the café after closing */
     sfx(0.2, 'u52hawker', 0.25);                                              // (R52) down the row, the coffee shop clearing its tables
     sfx(T.zv52o1, 'zv52o1', 1);                                                // "This was my third year under Grandmaster Pho."
-    sfx(T.up - 0.8, 'u52m1open', 0.6);                                         // M1: an ordinary night, warm, sparse
+    /* (R61, 7 Dec 2026: "Silent meaning no music": M1 from the black's first second, under his first line, not as the
+       picture comes up) */
+    sfx(0.3, 'u52m1open', 0.6);                                                // M1: an ordinary night, warm, sparse
     sfx(T.up + 0.6, 'u52bus', 0.4);                                            // a far bus along the road
     sfx(T.moto, 'u52moto', 0.6);                                               // a motorbike passing
     sfx(T.door + 0.2, 'u52door', 0.4);                                         // the door opened, its small bell
     sfx(T.dr52o1, 'dr52o1', 1);                                                // "Thanks for coming, bro. I know it's late."
     sfx(T.zv52o3, 'zv52o3', 1);                                                // "No problem. What's going on?"
     sfx(T.dr52o4, 'dr52o4', 1);                                                // "Come in first. Help me close up, then we talk."
+    /* (R56, 7 Dec 2026: "Use a more suspense music when ending the intro cutscene and entering the gameplay section": as Darren
+       puts him off, the warm M1 goes and the suspense comes in under it, and stays as he follows him in; play's closing-up
+       carries it on as its bed: c_play.js bedsTick) */
+    sfxFade(T.dr52o4 + 0.6, T.walk + 1.4, 'u52m1open');
+    sfx(T.dr52o4 + 0.8, 'u52m1sus', 0.62);
     sfxFade(T.in - 0.4, T.in + 0.2, 'u52hawker');
     sfx(T.in - 0.3, 'u52bcafe', 0.55);                                         // inside: the café after closing
     sfx(T.in, 'u52fridge', 0.45);                                              // the fridge's hum
     sfx(T.in + 1.0, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m1open');                                // (the music goes down with the picture: v15.3)
+    sfxFade(T.black, T.end - 0.2, 'u52m1sus');
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -10550,7 +10674,6 @@
     sfx(T.turn + 0.2, 'u52grn1', 0.5);                                         // his groan as it takes him
     sfx(T.turn + 1.2, 'u52pee', 0.28);                                         // the murmur, faint, as his head goes back
     sfx(T.phi, 'u52phi1', 0.95);                                               // IT, through him: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
-    capTrack(api, T.phi + 0.1, PHI_SECS.u52phi1 + 0.05, PHI_WORDS.u52phi1);
     sfx(T.zv52o8, 'zv52o8', 1);                                                // "Darren? Darren!"
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
@@ -10600,7 +10723,9 @@
     sfx(T.zv52c4, 'zv52c4', 1);                                                // "Master, sorry to call so late. Something's got hold of my friend. I can't get it out."
     sfx(T.ph52c1, 'ph52c1', 1);                                                // "Turn the phone. Let me see him."
     /* THE CONVERSATION IN ITS LANGUAGE: it through Darren, Pho whispering back through the phone; the gold */
-    sfxFade(T.murmur - 0.4, T.murmur + 2.0, 'u52m4call');
+    /* (R60, R61: the call's music no longer goes as the murmur starts, which left four seconds with none before the lift's
+       came in: it stays under IT's first phrase and goes as Pho answers, while the lift's music rises from its hush) */
+    sfxFade(T.phoA - 0.2, T.phoA + 2.2, 'u52m4call');
     sfx(T.murmur - 0.3, 'u52vison', 0.7);
     sfx(T.murmur + 0.2, 'u52pee', 0.22);
     sfx(T.phiA, 'u52phi1', 0.95);                                              // it: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
@@ -10610,9 +10735,8 @@
     sfx(T.phoB, 'u52pho2', 0.95);                                              // Pho: "Saruem... saruem. Sawiang thila. Ruunga nureh."
     sfx(T.phiC, 'u52phi6', 0.75);                                              // it, quieter: "Tosa... khalim... tosa."
     sfx(T.phoC, 'u52pho3', 0.95);                                              // Pho: "Ruunga. Ruunga, nureh."
-    sfxFade(T.phoB, T.lift + 1.0, 'u52pee');
-    for (const [at, n] of [['phiA', 'u52phi1'], ['phoA', 'u52pho1'], ['phiB', 'u52phi2'], ['phoB', 'u52pho2'], ['phiC', 'u52phi6'], ['phoC', 'u52pho3']])
-      capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
+    /* (R58: the murmur gone by the time he is done, not a breath of it after) */
+    sfxFade(T.phoB, T.lift - 0.2, 'u52pee');
     /* his eyes come back */
     sfx(T.lift, 'u52stback', 0.45);
     sfx(T.lift + 0.1, 'u52breath', 0.8);
@@ -10630,9 +10754,11 @@
   /* (build 13, R44 and R46, docs/V30.0-E5C2-STORY2.md beat 7: Pho's first answer said again (he spoke the Phi's own language);
      why the pulling never worked; what it wants. THE TRANSLATOR SEEN: the phrase it kept saying all night heard once more and
      its words where captions go, as he heard them; as Pho says what it means, the meaning appears under the same words) */
+  /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done": the phrase is no longer heard again here;
+     Pho answers "What does it want?" himself. @trans keeps its name, a short breath after the question) */
   const TC52 = (() => {
     const T = tl(0.4, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['zv52t2', 0.5], ['ph52t5', 0.8], ['zv52t3', 0.6], ['@trans'],
-                       [PHI_SECS.u52phi1 + 0.4], ['ph52t6', 1.2], ['ph52t3', 0.8], ['zv52t4', 0.5], ['ph52t4', 1.0], ['@black']]);
+                       [0.6], ['ph52t6', 1.2], ['ph52t3', 0.8], ['zv52t4', 0.5], ['ph52t4', 1.0], ['@black']]);
     T.end = T.black + 1.0;
     return T;
   })();
@@ -10642,6 +10768,11 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     sfx(0.0, 'u52fridge', 0.4);
     sfx(0.0, 'u52bthai', 0.45);
+    /* (R60, 7 Dec 2026: "There is still many silent parts in this chapter such as when pho is talking over video call"; R61:
+       "Silent meaning no music": the teaching's own music, M5b, under Pho's whole talk, going down with the black) */
+    /* (its level measured: median -13.9 dBFS, 47 % where a phone plays; at 0.26 the part a phone plays sits at -28.9, between
+       the lift's -30.4 and ending A's -24.4, under Pho talking without a break) */
+    sfx(0.2, 'u52m5teach', 0.26);
     sfx(T.zv52t1, 'zv52t1', 1);                                                // "What was that? What did you say to it?"
     sfx(T.ph52t1, 'ph52t1', 1);                                                // "I talked to it in its own language. There is Thep, ... This one is Phi."
     sfx(T.ph52t1 + 6.0, 'u52gecko', 0.4);
@@ -10650,10 +10781,7 @@
     sfx(T.zv52t2, 'zv52t2', 1);                                                // "I kept pulling, and it kept pulling back."
     sfx(T.ph52t5, 'ph52t5', 1);                                                // "It's not fighting you. It wants something. ..."
     sfx(T.zv52t3, 'zv52t3', 1);                                                // "What does it want?"
-    /* THE TRANSLATOR: the phrase once more, its words as he heard them; then, as Pho says it, its meaning under them */
-    sfx(T.trans, 'u52phi1', 0.5);
-    capTrack(api, T.trans + 0.1, PHI_SECS.u52phi1 + 0.2, PHI_WORDS.u52phi1);
-    capTrack(api, T.ph52t6 - 0.1, SECS.ph52t6 + 1.5, PHI_WORDS.u52phi1, PHI_MEANS.u52phi1);
+    /* THE TRANSLATOR: Pho says what it kept saying (R58: its phrase no longer heard again once he is done) */
     sfx(T.ph52t6 - 0.2, 'u52sttrans', 0.45);
     sfx(T.ph52t6, 'ph52t6', 1);                                                // "Same thing it kept saying. He promised. He never came back."
     sfx(T.ph52t3, 'ph52t3', 1);                                                // "Next time, don't keep fighting it by yourself. ..."
@@ -10663,6 +10791,7 @@
     fade(T.black, T.end - 0.15, 0, 1);
     sfxFade(T.black, T.end - 0.15, 'u52fridge');
     sfxFade(T.black, T.end - 0.15, 'u52bthai');
+    sfxFade(T.black, T.end - 0.15, 'u52m5teach');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
   }

@@ -124,21 +124,20 @@
        `close`, before him on the bench or the floor after) */
     function sayDarren(name) { if (!LINES[name]) console.warn('e5c2: no line ' + name + ' in the script'); queueLine(name, null, 1, darrenPan()); }
     function darrenPan() { const P = cast.darren; if (!P || !P.group) return 0; return panTo(P.group.position.x, P.group.position.z); }
-    /* THE PHI'S LANGUAGE AS A VOICE (build 13, R44 to R46; its words and lengths a_head.js PHI_WORDS, PHI_SECS): a phrase through
-       Darren's mouth on the line queue (one voice at a time: v5.30), from where he is; its words where captions go AS HEARD,
-       never translated (he cannot understand it: the case's "the signal" with no "translator"), its glow over him swelling
-       with it in Spirit Vision (phi52.k). Muted or not landed, its words and its length still pass (a beat is never lost) */
+    /* THE PHI'S LANGUAGE AS A VOICE (build 13, R44 to R46; its lengths a_head.js PHI_SECS): a phrase through Darren's mouth on
+       the line queue (one voice at a time: v5.30), from where he is; heard, never captioned (R55, 7 Dec 2026: "There is no
+       need for captions for the phi language") and never translated (he cannot understand it: the case's "the signal" with
+       no "translator"), its glow over him swelling with it in Spirit Vision (phi52.k). Muted or not landed, its length still
+       passes (a beat is never lost) */
     const phi52 = { k: 0, until: 0 };
     function phiSay(name, vol = 0.9, gap = 0.35) {
       queueFn(() => {
         const s = PHI_SECS[name] || 3.0;
         if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
         speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
-        phiCaption(name, s);
         phi52.until = wallClock.t + s;
       });
     }
-    function phiCaption(name, s) { if (kit && kit.captions && PHI_WORDS[name]) kit.captions([{ at: 0.1, end: (s || PHI_SECS[name] || 3) + 0.15, text: PHI_WORDS[name], sub: '' }]); }
     /* what follows the lines now queued, once every one of them is done (v21.21); dropped if the phase has been left */
     function andThen(fn) { const run = play.run; queueFn(() => { if (live(run)) fn(); }); }
 
@@ -534,7 +533,7 @@
     function tugBegin() {
       lookAt0(LOOK_OF.tug); warm('tug');
       if (kit && kit.vision) kit.vision(false);
-      tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0; tug52.yankAt = 0; tug52.oofAt = 0; tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false;
+      tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0; tug52.yankAt = 0; tug52.oofAt = 0; tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tugMix.live = false;
       worldPhase('tug'); darrenLaid();
       /* (looking down at his forehead from where he stands at Darren's head) */
       { const H = SPOT.head, dx = H.x - yaw.position.x, dz = H.z - yaw.position.z; yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(H.y - EYE, Math.hypot(dx, dz)); }
@@ -628,7 +627,7 @@
       if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
       heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
       if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
-        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phiCaption('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phi52.until = wallClock.t + PHI_SECS.u52phi2;
         TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
     }
     /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
@@ -652,7 +651,7 @@
        come the whole length of their threads into view before they are held; its chart to 92 s of the music's 100) */
     const TUGR = { bpm: 120.02, beat0: 0.4791, first: 3.48, len: 92 };
     function tugLevel(ts, held, state, info) {
-      tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done';
+      tugMix.ts = ts; tugMix.on = state !== 'lead' && state !== 'done'; tugMix.live = state !== 'done';
       if (tugMix.on) tugLines(((info && info.t) || 0) / TUGR.len, ts);
       /* (a bar lost jolts the line, Darren and the drone; `warnK` is the game's jolt, 1 falling to 0 over half a second) */
       tugMix.warnK = (info && info.warnK) || 0;
@@ -676,14 +675,14 @@
       /* (now and then it shouts at him in its own language: "Let go!") */
       if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
         const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan());
-          phiCaption('u52phi3'); phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
+          phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
       if (dayClock.t >= (tug52.oofAt || 0)) { tug52.oofAt = dayClock.t + 1.5; const run = play.run; after(0.08, () => { if (live(run)) sfx52('u52oof', 0.36, 0); }); }
     }
     function tugDone(r) {
       if (kit && kit.pulse) kit.pulse(null);
-      tugMix.on = false; shakeOff(); tugShakeOff();
+      tugMix.on = false; tugMix.live = false; shakeOff(); tugShakeOff();
       /* (his strength spent: the sting; build 13) */
       sfx52('u52stspent', 0.55, 0);
       if (WORLD.clock) WORLD.clock(clockOf(1));
@@ -817,7 +816,8 @@
       /* (build 13, R39 and R44: the thread's sting; from the amulet its whisper in its own language, the phrase it kept saying
          quieter now, its words where captions go; his line; Darren's question, and then the decision) */
       sfx52('u52stthread', 0.45, 0);
-      after(0.9, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi6', 0.7, 1, panTo(TABLE.x, TABLE.z)); phiCaption('u52phi6'); });
+      /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done": the amulet's whisper is gone; the sting
+         and his line stay) */
       const done = () => { if (!live(run)) return;
         if (thread.hold) { after(0.5, done); return; }         // (a probe's hold, to photograph the thread: stage.dbg.thread)
         got('e');
@@ -841,14 +841,14 @@
        -27.3, the murmur's -20.4, the tug's music -12.2, the confession's -13.0) to sit at -31 to -37 dBFS, the music at about
        -27; every bed is ducked under a voice by the engine */
     /* (a bed's short name is never a sound's name: the assembler reads quoted names: the clock's is episode 1's) */
-    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a'];
-    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after' };
-    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5 };
+    const BED_NAMES = ['cafe', 'fridge', 'drone', 'pee', 'm3', 'm6', 'wallclk', 'brth', 'm6a', 'sus'];
+    const BED_SND = { cafe: 'u52bcafe', fridge: 'u52fridge', drone: 'u52drone', pee: 'u52pee', m3: 'u52m3tug', m6: 'u52m6conf', wallclk: 'u52clock', brth: 'u52breath', m6a: 'u52m6after', sus: 'u52m1sus' };
+    const BED_EASE = { cafe: 1.2, fridge: 1.5, drone: 1.0, pee: 0.6, m3: 1.5, m6: 2.0, wallclk: 1.0, brth: 0.6, m6a: 2.5, sus: 2.0 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
     DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BEDS.at[k] = i; });
-    const tugMix = { ts: 1, warnK: 0, on: false };
+    const tugMix = { ts: 1, warnK: 0, on: false, live: false };
     const visOpen = () => { const v = kit && kit.vision ? kit.vision() : null; return !!(v && (v.on || v.held)); };
     function bedsTick(wdt, st) {
       if (!(wdt > 0)) return;
@@ -856,20 +856,23 @@
       const B = DATA.ambience.beds;
       if (BED_ON.has(st) && phase) {
         const sight = visOpen();
-        /* (build 13: closing up, the café after closing and its fridge, nothing wrong yet but a breath of the Pee's murmur under his
-           sight; KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
-        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; }
-        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; }
+        /* (build 13: closing up, the café after closing and its fridge, a breath of the Pee's murmur under his sight; R56, 7 Dec
+           2026: under it the suspense the opening film ended on (u52m1sus, mean -23.2 dB), as loud as the safe phase's music;
+           KEEP HIM SAFE, the brooding music from the moment he lays Darren down, R32) */
+        if (phase === 'close') { want.cafe = 0.5; want.fridge = 0.09; want.pee = sight ? 0.05 : 0; want.sus = 0.2; }
+        /* (R61: before he lays him down, the suspense the closing-up had) */
+        else if (phase === 'safe') { want.cafe = 0.5; want.drone = play.found.has('c') ? 0.16 : 0.11; want.pee = sight ? 0.3 : 0.04; if (safe52.music) want.m3 = 0.15; else want.sus = 0.2; }
         else if (phase === 'tug') {
           const spent = 1 - tugMix.ts;
           /* (R23: the rhythm game plays its own music, u52m3beat; the old tug's bed is silent under it, the café low, the wall
-             clock's tick down so it never fights the beat) */
-          want.cafe = 0.22; want.drone = 0.08 + 0.1 * tugMix.warnK; want.pee = 0.08 + 0.14 * tugMix.warnK; want.m3 = 0;
+             clock's tick down so it never fights the beat. R61, 7 Dec 2026: "Silent meaning no music": until its music begins,
+             under its briefing, the brooding music laying him down began goes on, `live` the game's first frame) */
+          want.cafe = 0.22; want.drone = 0.08 + 0.1 * tugMix.warnK; want.pee = 0.08 + 0.14 * tugMix.warnK; want.m3 = tugMix.live ? 0 : 0.15;
           want.wallclk = 0.03; want.brth = tugMix.on ? 0.04 + 0.08 * spent : 0;
           if (B[BEDS.at.brth]) B[BEDS.at.brth][3] = 1 + 0.35 * spent;
         }
         /* (after the call: the tired calm, R42, until he starts to admit it; then the confession's music, under the question too) */
-        else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; if (phase === 'ask' && sight) want.pee = 0.06; }
+        else { want.cafe = 0.5; want.fridge = 0.07; want.wallclk = 0.05; if (phase === 'sit' && !sit52.conf) want.m6a = 0.16; else want.m6 = 0.18; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
     }
@@ -905,7 +908,7 @@
       for (const k of BED_NAMES) BEDS.mix[k] = 0;
       for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; }
       amb52.next = -1; amb52.q = 1; amb52.phase = '';
-      tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
+      tugMix.ts = 1; tugMix.warnK = 0; tugMix.on = false; tugMix.live = false; tug52.held = false; tug52.creakAt = 0; tug52.bpm = 0;
     }
     const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
     const WARM52 = {
@@ -916,7 +919,7 @@
             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
             'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
       sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
-      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread', 'u52phi6']
+      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
     };
     function warm(p) {
       if (!warmSounds) return;

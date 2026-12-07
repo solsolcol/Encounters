@@ -493,6 +493,8 @@
         const dark = (1 - smo(c01((t - T.phoB) / Math.max(1, T.lift + 0.5 - T.phoB)))) * (1 + 0.45 * callPhi(t));
         auraOf(dark, gold);
         if (kit && kit.vision) kit.vision({ r: callVision(t) });
+        /* (R57: the black smoke round his head as thick as the dark, on the call's own clock) */
+        smokeAt(t, dark);
         f1Track(t, CALL_KEYS());
         /* his phone: up before him, the call ringing out; turned to Darren; lowered after "Okay. It's gone." */
         const up = smo(c01((t - T.zv52c2 - 0.9) / 0.7)), down = smo(c01((t - T.ph52c2 - 2.0) / 0.8)), turned = t >= T.turn;
@@ -500,7 +502,15 @@
         else if (!turned) { phone2At(true, 0.02, -0.115 - 0.16 * (1 - up), -0.45, false, 0.18);
           phone2Screen('calling', { step: Math.floor(((t * 1.3) % 1) * 8), clock: '10:57' }); }
         else { const reach = smo(c01((t - T.turn) / 1.2));
-          phone2At(true, 0.025 + 0.02 * reach, -0.1 - 0.02 * reach - 0.18 * down, -0.46 - 0.04 * reach, true, 0.25);
+          /* (R59, 7 Dec 2026: "after pho is done and the video call phone is held up to the screen again, it came up in a very
+             abrupt way": at the cut back from his room to Darren's face as it lets go, the phone stood there at once, large
+             before the lens. Now that shot opens on Darren alone and the phone rises in from under the frame as a hand brings
+             it up, eased over 1.2 s from half a second in, well before Pho speaks again) */
+          const rise = t >= T.lift ? smo(c01((t - T.lift - 0.5) / 1.2)) : 1;
+          /* (and in that close shot it settles 5.5 cm lower than before the lift, its top under his eye, not over it: photographed
+             on a phone, 7 Dec, it stood over a third of his face; the step is made at the cut, where it is out of the frame) */
+          const settle = t >= T.lift ? 0.055 : 0;
+          phone2At(true, 0.025 + 0.02 * reach, -0.1 - 0.02 * reach - 0.18 * down - 0.26 * (1 - rise) - settle, -0.46 - 0.04 * reach, true, 0.25);
           phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a video call' }); }
         /* (R21: under the film's opening black, its first frame, the call's own screen drawn once in front of the lens: its
            program and Pho's picture are made where nothing is seen, before the teaching shows them) */
@@ -726,8 +736,10 @@
           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], smo(c01((t - T.sleep) / 1.2)));
           f1Track(t, keys);
           /* his phone: the message typed and sent, Pho's voice note under it */
+          /* (R62, 7 Dec 2026: typed over 2.45 s, the keyboard's taps under it (y_endings.js u52ptype): the last letter lands on
+             the last tap, sent at 2.6) */
           if (t >= T.msg - 0.3 && t < T.ph52ea1 + 2.2) {
-            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.2)), sent = t >= T.msg + 2.6, down = smo(c01((t - T.ph52ea1 - 1.2) / 0.9));
+            const n = Math.floor(MSG_A.length * c01((t - T.msg) / 2.45)), sent = t >= T.msg + 2.6, down = smo(c01((t - T.ph52ea1 - 1.2) / 0.9));
             phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.msg + 0.3) / 0.6))) - 0.36 * down, -0.42, false, 0.2);
             phone2Screen('message', { name: 'Grandmaster Pho', text: MSG_A.slice(0, Math.max(1, n)), sub: t >= T.ph52ea1 - 0.5 ? '▶  Voice message  0:10' : sent ? '' : '', clock: '11:22' });
           } else phone2At(false);
@@ -892,7 +904,7 @@
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
-          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.phoD2 + 1.5);   // (build 13: his eyes his own once Pho's last whisper lets it go)
+          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free);   // (R58: his eyes his own at T.free, with no whisper now)
           /* the cold at the stop */
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });

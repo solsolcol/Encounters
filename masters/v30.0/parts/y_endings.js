@@ -16,15 +16,8 @@
      literal name once it lands (v10.2: every cue a literal call of the film language's sound verb, which the engine's
      warm scan and chaptertest read), none written past the film's last track (v12.3). */
 
-  /* A CAPTION IN A FILM, AS A TRACK (build 13): the Phi's words where captions go between `t0` and `t0 + secs` of the film's
-     clock. A track, never a step: a seek (and a probe's) runs no steps, a track every frame it covers (v6.12), so the caption
-     stands however the film is reached; set once a window (a key per film run), with what is left of its own time */
-  function capTrack(api, t0, secs, text, sub = '') {
-    const { tr, rawK } = api; let key = null;
-    tr(t0, t0 + secs, (k, t) => { const K = api.kit; if (!K || !K.captions) return;
-      const want = t0 + '|' + text + '|' + sub; if (key === want) return; key = want;
-      K.captions([{ at: 0, end: Math.max(0.2, t0 + secs - (Number.isFinite(t) ? t : t0)), text, sub }]); }, rawK);
-  }
+  /* (R55, 7 Dec 2026: the Phi's words are no longer captioned in the films; capTrack, which laid them where captions go, is gone
+     with its last use) */
   /* the message he sends Grandmaster Pho in ending A: WRITTEN on his phone's screen (the plan's 8 A), art in the world, never
      said (drawn on his phone: c_yfilm.js phone2Screen 'message') */
   const MSG_A = 'He’ll go and settle it. With you, when you’re back.';
@@ -42,10 +35,11 @@
     /* D: kept by the till; the empty street; the bus stop and the cold; Darren's call; running back; through the glass; Pho's
        murmur through the phone until it lets go; his thought */
     /* (build 13, R44 to R46: back inside, IT speaks through Darren on the floor by the till, and Pho WHISPERS BACK IN ITS
-       LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go) */
+       LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go)
+       (R58, 7 Dec 2026: no spirit's voice after Pho is done: Pho on the phone held to him, quiet, until his eyes are his own
+       at @free; the exchange in its language is the call's alone) */
     D: (() => { const T = tl(0.6, [['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
-                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [0.3], ['@phiD'], [PHI_SECS.u52phi1 + 0.4], ['@phoD'],
-                                   [PHI_SECS.u52pho2 + 0.4], ['@phoD2'], [PHI_SECS.u52pho3 + 0.8], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
+                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END52[k]); F.begin(api, s); return F; }
@@ -56,6 +50,9 @@
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52fridge', 0.35);
     sfx(0.6, 'u52m7endA', 0.55);
+    /* (R62, 7 Dec 2026: "if he is typing on the phone there needs to be the mobile keyboard input sound": his phone's keyboard
+       as he types it, its fourteen taps from T.msg to 2.5 s on, the letters on the screen keeping time: c_yfilm.js) */
+    sfx(T.msg - 0.05, 'u52ptype', 0.5);
     sfx(T.msg + 2.6, 'u52vjoin', 0.5);                                         // (the message sent)
     sfx(T.ph52ea1, 'ph52ea1tel', 1);                                           // Pho's voice note: "Okay. Good. Keep it up there. ..."
     sfx(T.dr52ea1, 'dr52ea1', 1);                                              // "Three years I just pretended it wasn't there."
@@ -107,14 +104,12 @@
     sfx(0.6, 'u52m7endC', 0.5);
     sfx(T.drop + 0.35, 'u52bin', 0.9);                                         // the lid comes down on it
     sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
-    sfx(T.press, 'u52pee', 0.7);                                               // the murmur, louder; the pressure
-    sfx(T.press + 0.5, 'u52phi2', 0.85);                                       // (build 13, R44: its voice from the bin, in its own language: "Khaem thoruu... tosa, tosa.")
-    capTrack(api, T.press + 0.6, PHI_SECS.u52phi2 + 0.1, PHI_WORDS.u52phi2);
+    /* (R58, 7 Dec 2026: no spirit's voice once Pho is done: the murmur and its voice from the bin are gone; the pressure is
+       the drone and his heart) */
     sfx(T.press + 0.2, 'u52drone', 0.5);
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
     sfx(T.press + 2.4, 'u52heart', 0.6);
-    sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52pee');
     sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52drone');
     sfx(T.call, 'u52vjoin', 0.6);
     sfx(T.ph52ec1, 'ph52ec1tel', 1);                                           // "Don't throw it. Throwing doesn't settle anything, ..."
@@ -135,28 +130,25 @@
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52fridge', 0.35);
     sfx(T.dr52ed1, 'dr52ed1', 1);                                              // "Okay. I'll just be more careful."
-    sfx(T.hang + 0.4, 'u52m7endD', 0.5);
+    /* (R61, 7 Dec 2026: its music from 0.6 as the other three endings', under his line at the table, not from the shelf) */
+    sfx(0.6, 'u52m7endD', 0.5);
     sfx(T.leave, 'u52door', 0.7);
     sfxFade(T.leave, T.leave + 0.8, 'u52fridge');
     sfx(T.leave + 0.3, 'u52bstop', 0.45);
     sfx(T.leave + 1.6, 'u52moto', 0.3);
-    sfx(T.cold, 'u52pee', 0.45);                                               // the cold on the back of his neck; the murmur, closer
     sfx(T.cold + 0.2, 'u52breath', 0.5);
     sfx(T.ring, 'u52phonering', 0.85);
     sfx(T.ring + 1.1, 'u52phonering', 0.85);
     sfx(T.dr52ed2, 'dr52ed2tel', 1);                                           // "Bro, I don't feel so good. I think it's..."
-    sfxFade(T.run - 0.2, T.run + 0.6, 'u52pee');
     sfx(T.run, 'u52run', 0.85);
     sfxFade(T.glass - 0.4, T.glass + 0.4, 'u52bstop');
-    sfx(T.glass + 0.2, 'u52pee', 0.55);
     sfx(T.inside, 'u52door', 0.6);
     sfx(T.inside + 0.4, 'u52fridge', 0.3);
     sfx(T.murmur, 'u52vjoin', 0.6);
-    sfx(T.phiD, 'u52phi1', 0.9);                                               // IT, through Darren on the floor: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
-    sfx(T.phoD, 'u52pho2', 0.95);                                              // Pho through the phone: "Saruem... saruem. Sawiang thila. Ruunga nureh."
-    sfx(T.phoD2, 'u52pho3', 0.95);                                             // Pho: "Ruunga. Ruunga, nureh."
-    for (const [at, n] of [['phiD', 'u52phi1'], ['phoD', 'u52pho2'], ['phoD2', 'u52pho3']]) capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
-    sfxFade(T.phoD, T.phoD2 + 2.0, 'u52pee');
+    /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done", above all its "Ruunga": no voice of it
+       through Darren and no whisper of Pho's; Pho on the phone held to him, his eyes his own again at T.free, as in the call) */
+    sfx(T.free, 'u52stback', 0.4);
+    sfx(T.free + 0.1, 'u52breath', 0.7);
     /* (build 13's R48 debug: the night's music, 50 s from 4 s in, ran out under Pho's second line and left his thought and the
        black to the room alone; once it has let go, the tired calm comes in under Pho's lines as the night's music goes) */
     sfx(T.ph52ed1 - 1.0, 'u52m6after', 0.42);

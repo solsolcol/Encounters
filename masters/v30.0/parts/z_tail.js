@@ -25,19 +25,27 @@
     /* THE STREET AT NIGHT, then the café after closing */
     sfx(0.2, 'u52hawker', 0.25);                                              // (R52) down the row, the coffee shop clearing its tables
     sfx(T.zv52o1, 'zv52o1', 1);                                                // "This was my third year under Grandmaster Pho."
-    sfx(T.up - 0.8, 'u52m1open', 0.6);                                         // M1: an ordinary night, warm, sparse
+    /* (R61, 7 Dec 2026: "Silent meaning no music": M1 from the black's first second, under his first line, not as the
+       picture comes up) */
+    sfx(0.3, 'u52m1open', 0.6);                                                // M1: an ordinary night, warm, sparse
     sfx(T.up + 0.6, 'u52bus', 0.4);                                            // a far bus along the road
     sfx(T.moto, 'u52moto', 0.6);                                               // a motorbike passing
     sfx(T.door + 0.2, 'u52door', 0.4);                                         // the door opened, its small bell
     sfx(T.dr52o1, 'dr52o1', 1);                                                // "Thanks for coming, bro. I know it's late."
     sfx(T.zv52o3, 'zv52o3', 1);                                                // "No problem. What's going on?"
     sfx(T.dr52o4, 'dr52o4', 1);                                                // "Come in first. Help me close up, then we talk."
+    /* (R56, 7 Dec 2026: "Use a more suspense music when ending the intro cutscene and entering the gameplay section": as Darren
+       puts him off, the warm M1 goes and the suspense comes in under it, and stays as he follows him in; play's closing-up
+       carries it on as its bed: c_play.js bedsTick) */
+    sfxFade(T.dr52o4 + 0.6, T.walk + 1.4, 'u52m1open');
+    sfx(T.dr52o4 + 0.8, 'u52m1sus', 0.62);
     sfxFade(T.in - 0.4, T.in + 0.2, 'u52hawker');
     sfx(T.in - 0.3, 'u52bcafe', 0.55);                                         // inside: the café after closing
     sfx(T.in, 'u52fridge', 0.45);                                              // the fridge's hum
     sfx(T.in + 1.0, 'u52espresso', 0.4);                                       // the espresso machine ticking as it cools
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m1open');                                // (the music goes down with the picture: v15.3)
+    sfxFade(T.black, T.end - 0.2, 'u52m1sus');
     sfxFade(T.black, T.end - 0.2, 'u52bcafe');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -77,7 +85,6 @@
     sfx(T.turn + 0.2, 'u52grn1', 0.5);                                         // his groan as it takes him
     sfx(T.turn + 1.2, 'u52pee', 0.28);                                         // the murmur, faint, as his head goes back
     sfx(T.phi, 'u52phi1', 0.95);                                               // IT, through him: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
-    capTrack(api, T.phi + 0.1, PHI_SECS.u52phi1 + 0.05, PHI_WORDS.u52phi1);
     sfx(T.zv52o8, 'zv52o8', 1);                                                // "Darren? Darren!"
     sfx(T.zv52o2, 'zv52o2', 1);                                                // "While we were still talking, it happened in front of me."
     fade(T.black, T.end - 0.2, 0, 1);
@@ -127,7 +134,9 @@
     sfx(T.zv52c4, 'zv52c4', 1);                                                // "Master, sorry to call so late. Something's got hold of my friend. I can't get it out."
     sfx(T.ph52c1, 'ph52c1', 1);                                                // "Turn the phone. Let me see him."
     /* THE CONVERSATION IN ITS LANGUAGE: it through Darren, Pho whispering back through the phone; the gold */
-    sfxFade(T.murmur - 0.4, T.murmur + 2.0, 'u52m4call');
+    /* (R60, R61: the call's music no longer goes as the murmur starts, which left four seconds with none before the lift's
+       came in: it stays under IT's first phrase and goes as Pho answers, while the lift's music rises from its hush) */
+    sfxFade(T.phoA - 0.2, T.phoA + 2.2, 'u52m4call');
     sfx(T.murmur - 0.3, 'u52vison', 0.7);
     sfx(T.murmur + 0.2, 'u52pee', 0.22);
     sfx(T.phiA, 'u52phi1', 0.95);                                              // it: "Ngarueh tosa... khalim nureh. Ngarueh tosa."
@@ -137,9 +146,8 @@
     sfx(T.phoB, 'u52pho2', 0.95);                                              // Pho: "Saruem... saruem. Sawiang thila. Ruunga nureh."
     sfx(T.phiC, 'u52phi6', 0.75);                                              // it, quieter: "Tosa... khalim... tosa."
     sfx(T.phoC, 'u52pho3', 0.95);                                              // Pho: "Ruunga. Ruunga, nureh."
-    sfxFade(T.phoB, T.lift + 1.0, 'u52pee');
-    for (const [at, n] of [['phiA', 'u52phi1'], ['phoA', 'u52pho1'], ['phiB', 'u52phi2'], ['phoB', 'u52pho2'], ['phiC', 'u52phi6'], ['phoC', 'u52pho3']])
-      capTrack(api, T[at] + 0.1, PHI_SECS[n] + 0.05, PHI_WORDS[n]);
+    /* (R58: the murmur gone by the time he is done, not a breath of it after) */
+    sfxFade(T.phoB, T.lift - 0.2, 'u52pee');
     /* his eyes come back */
     sfx(T.lift, 'u52stback', 0.45);
     sfx(T.lift + 0.1, 'u52breath', 0.8);
@@ -157,9 +165,11 @@
   /* (build 13, R44 and R46, docs/V30.0-E5C2-STORY2.md beat 7: Pho's first answer said again (he spoke the Phi's own language);
      why the pulling never worked; what it wants. THE TRANSLATOR SEEN: the phrase it kept saying all night heard once more and
      its words where captions go, as he heard them; as Pho says what it means, the meaning appears under the same words) */
+  /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done": the phrase is no longer heard again here;
+     Pho answers "What does it want?" himself. @trans keeps its name, a short breath after the question) */
   const TC52 = (() => {
     const T = tl(0.4, [['zv52t1', 0.6], ['ph52t1', 0.9], ['ph52t2', 0.8], ['zv52t2', 0.5], ['ph52t5', 0.8], ['zv52t3', 0.6], ['@trans'],
-                       [PHI_SECS.u52phi1 + 0.4], ['ph52t6', 1.2], ['ph52t3', 0.8], ['zv52t4', 0.5], ['ph52t4', 1.0], ['@black']]);
+                       [0.6], ['ph52t6', 1.2], ['ph52t3', 0.8], ['zv52t4', 0.5], ['ph52t4', 1.0], ['@black']]);
     T.end = T.black + 1.0;
     return T;
   })();
@@ -169,6 +179,11 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     sfx(0.0, 'u52fridge', 0.4);
     sfx(0.0, 'u52bthai', 0.45);
+    /* (R60, 7 Dec 2026: "There is still many silent parts in this chapter such as when pho is talking over video call"; R61:
+       "Silent meaning no music": the teaching's own music, M5b, under Pho's whole talk, going down with the black) */
+    /* (its level measured: median -13.9 dBFS, 47 % where a phone plays; at 0.26 the part a phone plays sits at -28.9, between
+       the lift's -30.4 and ending A's -24.4, under Pho talking without a break) */
+    sfx(0.2, 'u52m5teach', 0.26);
     sfx(T.zv52t1, 'zv52t1', 1);                                                // "What was that? What did you say to it?"
     sfx(T.ph52t1, 'ph52t1', 1);                                                // "I talked to it in its own language. There is Thep, ... This one is Phi."
     sfx(T.ph52t1 + 6.0, 'u52gecko', 0.4);
@@ -177,10 +192,7 @@
     sfx(T.zv52t2, 'zv52t2', 1);                                                // "I kept pulling, and it kept pulling back."
     sfx(T.ph52t5, 'ph52t5', 1);                                                // "It's not fighting you. It wants something. ..."
     sfx(T.zv52t3, 'zv52t3', 1);                                                // "What does it want?"
-    /* THE TRANSLATOR: the phrase once more, its words as he heard them; then, as Pho says it, its meaning under them */
-    sfx(T.trans, 'u52phi1', 0.5);
-    capTrack(api, T.trans + 0.1, PHI_SECS.u52phi1 + 0.2, PHI_WORDS.u52phi1);
-    capTrack(api, T.ph52t6 - 0.1, SECS.ph52t6 + 1.5, PHI_WORDS.u52phi1, PHI_MEANS.u52phi1);
+    /* THE TRANSLATOR: Pho says what it kept saying (R58: its phrase no longer heard again once he is done) */
     sfx(T.ph52t6 - 0.2, 'u52sttrans', 0.45);
     sfx(T.ph52t6, 'ph52t6', 1);                                                // "Same thing it kept saying. He promised. He never came back."
     sfx(T.ph52t3, 'ph52t3', 1);                                                // "Next time, don't keep fighting it by yourself. ..."
@@ -190,6 +202,7 @@
     fade(T.black, T.end - 0.15, 0, 1);
     sfxFade(T.black, T.end - 0.15, 'u52fridge');
     sfxFade(T.black, T.end - 0.15, 'u52bthai');
+    sfxFade(T.black, T.end - 0.15, 'u52m5teach');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
   }

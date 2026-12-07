@@ -190,6 +190,122 @@
       if (AURA.gold) { AURA.gold.set('uAlpha', gold); AURA.gold.set('uFill', 0.08 * gold); }
     }
 
+    /* ================================================================ R57 (Chad, 7 Dec 2026: "When looking at darren in spirit
+       vision there needs to be some black smoke surrounding darren's head. Player says there is something on his forehead but
+       there is nothibg"): BLACK SMOKE ROUND HIS HEAD, seen only through Spirit Vision. Each puff a sprite (it always faces the
+       lens) on the vision's own layer (ctx.visionLayer), drawn into the vision's spirit picture as the spirits are (added,
+       its colour black and its strength its alpha), which the vision LAYS over its negative by that strength (src/vision.js:
+       "LAID ON, never added"), with the soft halo of that picture's smaller levels round it: a black puff lays black. As
+       thick as the dark over him (AURA.want[0]: faint behind his counter, full once it has him, swelling as it speaks,
+       thinning as Pho's gold lifts it in the call, gone after): eight torn puffs curling off his forehead and sixteen wound
+       round his head as the lens sees it, each drifting a little out as it fades, on their own clock (wall time in play; the call's clock in the
+       call, so a seek lands on the same picture: v6.4). Read from his head's own bones as headSpot reads the forehead
+       (c_play.js): Head, its crown (head_end) and his face (headfront). Never drawn outside the vision: the world's lens
+       draws layer 0 */
+    const SMOKE = { g: null, puffs: [], t: 0, k: 0 };
+    const _smH = new THREE.Vector3(), _smE = new THREE.Vector3(), _smF = new THREE.Vector3(), _smU = new THREE.Vector3(), _smO = new THREE.Vector3(),
+          _smP = new THREE.Vector3(), _smC = new THREE.Vector3(), _smFh = new THREE.Vector3(), _smEye = new THREE.Vector3(),
+          _smV = new THREE.Vector3(), _smR = new THREE.Vector3(), _smQ = new THREE.Vector3(), _smUp = new THREE.Vector3();
+    const SMOKE_LIFE = 4.2, SMOKE_N = 24, SMOKE_FRONT = 8;
+    /* its puffs' pictures: three ragged wisps, value noise in four octaves under a soft round edge, so a puff reads as smoke
+       (torn, uneven, its own holes), never a blot; white, the shape in the alpha (the colour is the material's black) */
+    function smokeTexture(seed) {
+      const N = 128, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), im = x.createImageData(N, N);
+      let q = seed; const rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+      const G = 16, lat = []; for (let i = 0; i < (G + 1) * (G + 1); i++) lat.push(rnd());
+      const at = (gx, gy) => lat[(gy % (G + 1)) * (G + 1) + (gx % (G + 1))];
+      const vn = (u, v, f) => { const X = u * f, Y = v * f, x0 = Math.floor(X), y0 = Math.floor(Y), fx = X - x0, fy = Y - y0;
+        const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+        const a0 = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx, a1 = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+        return a0 + (a1 - a0) * sy; };
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const u = i / N, v = j / N, r = Math.hypot(u - 0.5, v - 0.5) * 2;
+        const n = 0.5 * vn(u, v, 2) + 0.25 * vn(u, v, 4) + 0.15 * vn(u, v, 8) + 0.1 * vn(u, v, 16);
+        const edge = Math.max(0, 1 - r), soft = edge * edge * (3 - 2 * edge);
+        const a = Math.max(0, Math.min(1, (n - 0.3) * 3.0)) * soft;
+        const o = (j * N + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.round(255 * a);
+      }
+      x.putImageData(im, 0, 0);
+      return new THREE.CanvasTexture(cv);
+    }
+    function smokeMake() {
+      if (SMOKE.g || ctx.visionLayer == null) return;
+      const texs = [smokeTexture(52), smokeTexture(777), smokeTexture(4093)];
+      let q = 91; const rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+      SMOKE.g = new THREE.Group(); SMOKE.g.name = 'the smoke round his head (R57)'; SMOKE.g.visible = false;
+      for (let i = 0; i < SMOKE_N; i++) {
+        const m = new THREE.SpriteMaterial({ map: texs[i % 3], color: 0x000000, transparent: true, depthTest: false, depthWrite: false, fog: false });
+        m.toneMapped = false;
+        m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation;
+        m.rotation = rnd() * Math.PI * 2;
+        const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false;
+        SMOKE.g.add(sp);
+        const front = i < SMOKE_FRONT;
+        SMOKE.puffs.push({ sp, m, front, ph: (front ? i / SMOKE_FRONT : (i - SMOKE_FRONT) / (SMOKE_N - SMOKE_FRONT)) + rnd() * 0.06,
+                           a: rnd() * Math.PI * 2, spin: (rnd() < 0.5 ? -1 : 1) * (0.18 + rnd() * 0.22),
+                           dx: (rnd() - 0.5) * 2, dy: (rnd() - 0.5) * 2, rot: m.rotation, turn: (rnd() - 0.5) * 1.2, grow: 0.8 + rnd() * 0.5 });
+      }
+      world.add(SMOKE.g);
+    }
+    /* the smoke at a moment `time` (seconds on its own clock) and a strength `k` (0..1.6): held round his head AS THE LENS SEES
+       IT (the first picture, 7 Dec, drew it as it rose: from above his face the puffs rose into the lens, two great blots), so
+       wherever the eye is it surrounds his head and never stands between: a ring of puffs in the plane square to the eye's line
+       through the skull's middle, just outside his head's edge, turning slowly, each drifting a little outward and up the
+       picture as it fades; and the forehead's own, on it, curling off it */
+    function smokeAt(time, k) {
+      if (!SMOKE.g) return;
+      const P = cast.darren, v = kit && kit.vision ? kit.vision() : null;
+      const on = !!(P && P.ready && P.head && !P.hidden && P.group.visible && k > 0.01 && v && v.r > 0.01);
+      SMOKE.g.visible = on; if (!on) return;
+      P.head.getWorldPosition(_smH);
+      const be = P.bone && (P.bone.head_end || P.bone.Head_end), bf = P.bone && (P.bone.headfront || P.bone.HeadFront);
+      if (be && bf) { be.getWorldPosition(_smE); bf.getWorldPosition(_smF); }
+      else { _smE.copy(_smH); _smE.y += 0.25; _smF.copy(_smH); _smF.z += 0.1; }
+      _smU.copy(_smE).sub(_smH);                                                     // up the head, to its crown
+      _smO.copy(_smF).sub(_smH); _smO.addScaledVector(_smU, -_smO.dot(_smU) / Math.max(1e-6, _smU.lengthSq()));   // out of the face
+      _smC.copy(_smH).addScaledVector(_smU, 0.55).addScaledVector(_smO, 0.35);       // the skull's middle
+      _smFh.copy(_smH).addScaledVector(_smU, 0.687).addScaledVector(_smO, 0.944);    // his forehead (headSpot's measure)
+      const lu = Math.max(0.18, Math.min(0.32, _smU.length())), rHead = lu * 0.52;   // (his head's half-width, about 13 cm)
+      /* the picture's own frame at his head: V along the eye's line, R across it, Q up it (the world's up laid in that plane) */
+      camera.getWorldPosition(_smEye);
+      _smV.copy(_smC).sub(_smEye); const d = _smV.length() || 1; _smV.divideScalar(d);
+      _smUp.set(0, 1, 0).addScaledVector(_smV, -_smV.y);
+      if (_smUp.lengthSq() < 0.02) { camera.updateMatrixWorld(); _smUp.setFromMatrixColumn(camera.matrixWorld, 1).addScaledVector(_smV, -_smV.dot(_smUp)); }
+      _smQ.copy(_smUp).normalize(); _smR.crossVectors(_smQ, _smV).normalize();
+      /* the vision's wave reaching his head reveals it, as it does every spirit (src/vision.js sv_reveal) */
+      const rev = 1 - Math.min(1, Math.max(0, (d - (v.r - 0.35)) / 0.7)), kk = Math.max(0, Math.min(1.5, k));
+      for (const f of SMOKE.puffs) {
+        const u = ((time / SMOKE_LIFE + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 1.4);
+        if (f.front) {
+          /* on his forehead, curling off it: a little out of the face and toward the eye, across it, held on it (the second
+             picture, 7 Dec: drifting 4 cm up the picture as they faded, they stood above his hairline, not on his brow) */
+          _smP.copy(_smFh).addScaledVector(_smO, 0.01 + 0.02 * u).addScaledVector(_smV, -0.03)
+              .addScaledVector(_smR, 0.035 * f.dx + 0.015 * Math.sin(time * f.spin * 3 + f.a)).addScaledVector(_smQ, 0.02 * f.dy + 0.012 * u);
+        } else {
+          /* round his head as the eye sees it, just outside its edge, turning */
+          const a = f.a + f.spin * time + 0.6 * u, r = rHead * (1.0 + 0.1 * f.dx) + 0.025 * u;
+          _smP.copy(_smC).addScaledVector(_smR, Math.cos(a) * r).addScaledVector(_smQ, Math.sin(a) * r + 0.015 * u).addScaledVector(_smV, -0.04);
+        }
+        f.sp.position.copy(_smP);
+        const sz = (f.front ? 0.06 + 0.06 * u : 0.09 + 0.08 * u) * f.grow * (0.9 + 0.15 * Math.min(1, kk));
+        f.sp.scale.set(sz, sz, 1);
+        f.m.rotation = f.rot + f.turn * u;
+        /* (the second picture, 7 Dec: at 0.34 and 0.24 the smoke was a faint smudge in play from where he stands; each puff's
+           picture thicker too, its noise taken from 0.3 not 0.38) */
+        f.m.opacity = Math.min(1, kk * rev * env * (f.front ? 0.62 : 0.46));
+      }
+    }
+    /* in play: on wall time, its strength eased toward the dark over him */
+    function smokeTick(wdt) {
+      if (!SMOKE.g) return;
+      const w = Math.min(0.1, Math.max(0, wdt || 0));
+      SMOKE.t += w; SMOKE.k += (AURA.want[0] - SMOKE.k) * (1 - Math.exp(-w / 0.45));
+      smokeAt(SMOKE.t, SMOKE.k);
+    }
+    function smokeReset() { SMOKE.t = 0; SMOKE.k = 0; if (SMOKE.g) SMOKE.g.visible = false; }
+    smokeMake();
+
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Grandmaster Pho is always in
        his room in Thailand (only the call's shots see it); Darren is at his station of the phase */
@@ -213,10 +329,12 @@
     }
     function worldFrame(wdt, st) {
       flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
+      /* (R57: the smoke round his head in play; a film draws its own, or none) */
+      if (st !== 'cine') smokeTick(wdt);
       peopleTick(wdt, st !== 'cine');
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }
-    function worldReset() { worldAt = null; worldPhase('safe', false); }
+    function worldReset() { worldAt = null; worldPhase('safe', false); smokeReset(); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
     function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }

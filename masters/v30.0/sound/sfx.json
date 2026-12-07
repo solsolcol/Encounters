@@ -272,5 +272,14 @@
   "infl": 0.5,
   "where": "the call's start: spent against the counter, breathing hard (as after a run)",
   "prompt": "A man breathing hard and heavily, exhausted after a long struggle, slowly catching his breath, close, no words."
+ },
+ {
+  "name": "u52ptype",
+  "secs": 3,
+  "loop": false,
+  "takes": 3,
+  "infl": 0.5,
+  "where": "R62 (7 Dec 2026): ending A, his message to Pho typed on his phone's keyboard",
+  "prompt": "A man typing a short text message on a smartphone's touchscreen keyboard: about a dozen soft, light, quick keyboard taps, the small crisp tick a phone's on-screen keyboard makes for each letter, an uneven natural typing rhythm with one short pause in the middle, close to the ear, indoors in a quiet empty cafe at night, no voices, no music."
  }
 ]

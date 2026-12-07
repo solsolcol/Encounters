@@ -56,3 +56,20 @@
 #   RMS -16, a 70 Hz high-pass); the phone copies (<key>tel, voices/phone.json) through the 300-3400 Hz band.
 #
 # ---- SPEND (this piece): sound 24,738 credits, voices 10,026: about 34,800 in all.
+#
+# ---- BUILD 18 (7 Dec 2026: his R56, R60, R61, R62; sound/music.json, sfx.json, nodes.json, picks.json; spend.log)
+#   u52m1sus  (R56: "Use a more suspense music when ending the intro cutscene and entering the gameplay section"): M1b, 3 takes
+#             eleven_music_v2_5, 45 s, node Gf2jArtgdGOaFJegSmlB, 2,025 credits; pick a (30 % for a phone, median -24.2,
+#             no holes), cut to a 36 s loop from 3 s (musicloop). Cued at the opening's end (z_tail.js) and the closing-up's
+#             bed in play, and since R61 the keep-him-safe phase's until he lays Darren down (c_play.js bedsTick).
+#   u52m5teach (R60, R61: "There is still many silent parts in this chapter such as when pho is talking over video call";
+#             "Silent meaning no music"): M5b, the teaching's own music under Pho's whole talk, 3 takes eleven_music_v2_5,
+#             70 s, node CwnhMbQyTv8HpJyQywca, 3,150 credits; pick a (47 % for a phone, median -13.6, no holes, 4 % of
+#             its energy in the voice's band) over the measure's first rule's c (65 % for a phone, but 49 % in the voice's
+#             band under Pho talking without a break, and near silent for its first 4 s) and b (17 %: 74 % under 120 Hz).
+#             Cued at 0.26 (its phone part at -28.9 dB, between the lift's -30.4 and ending A's -24.4). His ear may choose.
+#   u52ptype  (R62: "if he is typing on the phone there needs to be the mobile keyboard input sound"): 3 takes
+#             eleven_text_to_sound_v3, 3 s, influence 0.5, node NsDtmBR5UuHQd1TAj84E, 30 credits; pick a (fullest of
+#             three at 100 % for a phone; fourteen taps over 2.5 s), its 0.15 s silent head cut. Ending A, from T.msg - 0.05,
+#             the letters on his phone typed over 2.45 s with it (c_yfilm.js).
+#   SPEND (build 18): 5,205 credits.

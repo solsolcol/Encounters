@@ -366,5 +366,27 @@
   "why": "DECLARED REUSE (the plan's 11): episode 4 chapter 5's u5murmur3, his own wordless trance murmur, byte for byte under this chapter's name (v7.1)",
   "was_kind": "copy",
   "retired": "build 13 (R46): his own murmur under Pho's hum in the call, gone with the hum: nothing cues it; its takes stay in raw/"
+ },
+ "u52m1sus": {
+  "kind": "mbed",
+  "take": "u52m1sus_a",
+  "secs": 36,
+  "start": 3,
+  "where": "M1b Suspense (R56, 7 Dec 2026): where the opening film ends as he follows Darren in, and under the closing-up in play (a loop)",
+  "why": "a: 30 % where a phone plays, median -24.2 dBFS, holes in its body none (b 13 %, holes none, c 10 %, holes none); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade)"
+ },
+ "u52ptype": {
+  "kind": "fx",
+  "take": "u52ptype_a",
+  "where": "R62 (7 Dec 2026): ending A, his message to Pho typed on his phone's keyboard",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.64,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -20.3 dBFS (others, phone/loudest: b 1.00/-20.9, c 0.99/-24.3); its 0.15 s silent head cut"
+ },
+ "u52m5teach": {
+  "kind": "music",
+  "take": "u52m5teach_a",
+  "where": "M5b The Teaching (R60, R61, 7 Dec 2026): under Pho's whole talk on the video call, going down with its black",
+  "why": "a: 47 % where a phone plays, median -13.6 dBFS, holes in its body none, 4 % of its energy in the voice's band; picked over c (65 % for a phone, the measure's first rule) because c holds 49 % of its energy in the voice's band, under Pho talking without a break, and is near silent for its first 4 s (R61: no stretch without music); b 17 % for a phone (74 % under 120 Hz). His ear may choose b or c"
  }
 }

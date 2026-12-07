@@ -608,5 +608,47 @@
   "swing": 15.5,
   "holes": [],
   "words": ""
+ },
+ "u52ptype_a": {
+  "len": 3.0,
+  "asked": 3,
+  "peak": 1.0,
+  "level": -24.1,
+  "loud": -20.3,
+  "silent": 0.53,
+  "first": 0.15,
+  "last": 2.7,
+  "phone": 1.0,
+  "voice": 0.57,
+  "sub120": 0.0,
+  "words": ""
+ },
+ "u52ptype_b": {
+  "len": 3.0,
+  "asked": 3,
+  "peak": 0.5,
+  "level": -24.6,
+  "loud": -20.9,
+  "silent": 0.54,
+  "first": 0.0,
+  "last": 2.75,
+  "phone": 1.0,
+  "voice": 0.65,
+  "sub120": 0.0,
+  "words": ""
+ },
+ "u52ptype_c": {
+  "len": 3.0,
+  "asked": 3,
+  "peak": -5.0,
+  "level": -28.9,
+  "loud": -24.3,
+  "silent": 0.58,
+  "first": 0.05,
+  "last": 2.85,
+  "phone": 0.99,
+  "voice": 0.71,
+  "sub120": 0.01,
+  "words": ""
  }
 }
