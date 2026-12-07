@@ -93,7 +93,12 @@ for (let i = 0; i < VIEWS.length; i++) {
   await p.evaluate(() => document.getElementById('startBtn').click());
   await toPlay(p, 1500000);
   await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 900000, polling: 500 });
-  const lay = (L = LINE) => p.evaluate((L) => window.__enc.kit.captions([{ at: 0, end: 120, text: L.text, sub: L.sub }]), L);
+  /* (7 Dec 2026, R87: the chapter speaks its own lines, each laying its own subtitle over the probe's and taking it away
+     at its end: twice the probe read "no caption" in a fight whose own line stood exactly right. While the probe runs,
+     only the probe lays a subtitle: the kit's verb answers a call only when it carries the probe's word) */
+  await p.evaluate(() => { const k = window.__enc.kit; if (!k.__probeCaps) { k.__probeCaps = k.captions;
+    k.captions = function (list, who) { return who === 'probe' ? k.__probeCaps.call(k, list) : undefined; }; } });
+  const lay = (L = LINE) => p.evaluate((L) => window.__enc.kit.captions(L ? [{ at: 0, end: 600, text: L.text, sub: L.sub }] : null, 'probe'), L);
   const res = { label, W, H, br };
   const note = (k, R, bads, more = '') => { res[k] = R; say(tag, label, k + ':', 'touch', R.touch, 'font', R.capFont, 'box', JSON.stringify(R.cap), 'foot', foot(R), 'fit', R.fit, R.inline, more, bads.length ? 'MEETS ' + bads.join(',') : 'clear'); if (bads.length) bad++; };
   /* 1: ordinary play (the hint's seven seconds let pass, so the foot holds only the subtitle) */
@@ -127,7 +132,7 @@ for (let i = 0; i < VIEWS.length; i++) {
     await touch('touchEnd'); await p.waitForTimeout(450);
   }
   /* 2: the tag-team fight */
-  await p.evaluate(() => window.__enc.kit.captions(null));
+  await lay(null);
   await p.evaluate(() => window.__enc.stage.setPhase('fight'));
   await p.waitForFunction(() => window.__enc.kit.eventActive() && window.__enc.kit.tagState().on, null, { timeout: 300000, polling: 500 });
   await p.evaluate(() => window.__enc.stage.snap().story.fight.lab.open());
@@ -161,9 +166,6 @@ for (let i = 0; i < VIEWS.length; i++) {
     const cdp = await ctx.newCDPSession(p);
     const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 8 }] });
     await touch('touchStart', 64, H - 64); await p.waitForTimeout(450);
-    /* (the fight speaks its own lines, each laying its own subtitle over the probe's and taking it away at its end: the
-       probe's line is laid again until it is the one standing) */
-    for (let n = 0; n < 6; n++) { const q = await read(p); if (q.cap) break; await lay(); await p.waitForTimeout(900); }
     await p.screenshot({ path: `${OUT}/${tag}-fightstick.png`, timeout: 300000 });
     R = await read(p); note('fightstick', R, check(R), stickOver(R) + (Math.abs(foot(R) - foot(f0)) <= 4 ? ', not lifted' : ', LIFTED ' + foot(f0) + ' to ' + foot(R)));
     if (!(Math.abs(foot(R) - foot(f0)) <= 4)) bad++;   // (4 px: the buttons breathe 6 % about their middles)

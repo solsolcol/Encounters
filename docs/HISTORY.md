@@ -10044,8 +10044,22 @@ What the baseline contains, by release:
   ships) and three options for this chapter put to him (plan §9.1). Learned: a measure that reads a breathing thing at
   one moment of its breath decides differently from one moment to the next; a blend of two takes is a third motion,
   measured as such (each take alone was clean).
+  Build 24 (7 Dec 2026, his R77; deploy `6b16f0ddc8cd3d9b477b2180`): the lesson card his pick of three, Iṇa (debt, AN 6.45)
+  under the case file's own "If you receive, you must return", the four lines under the answers written again around it.
+  Build 25 (his R80; deploy `6b16f8b171cabf81157006c1`): the phone subtitle's resting place raised from the very foot to
+  9 % of the page's height (level with the fight's main button beside it), the fit as before; a box beside things held
+  to 1.6 times its full-width height; a fight button's ring of light, which no box measure sees, kept clear by 30 px
+  while it asks. His R78 and R79 (redo the older teachings with Pali only where one truly fits, else wisdom from the
+  case): thirteen cards drafted for his word (plan §9.2), none shipped. His R81 to R87 (every HUD element's placement
+  examined at code level; the endgame a fully dynamic layout; the fear of silent breakage; "Your automated tests are weak
+  and prone to missing things"; "better ways that are 100% reliable ... by reading code too"; probes that hang and die
+  with the session): docs/HUD-LAYOUT-PLAN.md, a plan put to him, nothing built. Learned: a thing's light (a ripple, a
+  glow) is not in its box, and only a picture shows it; a probe that lays a subtitle in a chapter that speaks must be
+  the only one laying it; `a && b && (c) &` puts the WHOLE list in the background (the next line raced its mkdir, twice).
 
 ## The sheet, version by version
+
+**v169, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v169.xlsx`, sha256 663bcb75...b8802a05; id `18DWipTqNHDqzLz-50a1QOKJoIQef3u0IC9S2uqAPWMk`): made by `textsync export` from the tree of episode 5 chapter 2's build 25 (commit 45a15b62). Against v168, exactly the rows changed: EPISODE 5 seven rows (`e5c2.core`, the lesson card his pick, Iṇa: R77; `e5c2.A.teach`, `B.teach`, `C.teach` written again around the debt; `e5c2.D.text`, `D.say`, `D.teach`: R75, the fourth answer his own challenge to the amulet); VOICE LINES one row added (`voice.zv52ed0`) and four changed (`voice.dr52ed1`, `voice.ph52ed1`, `voice.zv52ed1`, `voice.zv52D`: ending D's lines said again, R75). Read back in ONE call (get_spreadsheet with grid data, the seven ranges) and turned into sheetcmp's shape by `tools/sheetgrid.py` (new, committed): 13,379 cells, 0 mismatched.
 
 **v168, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v168.xlsx`, sha256 a6c98561...63cf6043; id `1TXWTaCBzgGOe8k959CB-F8chCTWq2C3BzlrZDprtIgA`): made by `textsync export` from the tree of episode 5 chapter 2's build 18 (commit 45a74bf1). Against v167, exactly the rows changed: EPISODE 5 one row gone (`e5c2.words.phiMeaning`, "He promised. He never came back.": R55, the Phi's language no longer captioned, so the meaning laid under it is gone). 13,373 cells read back, 0 mismatched.
 

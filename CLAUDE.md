@@ -476,6 +476,19 @@ the list that fits it, with its version.
   brand's mark, v9.3, which never covered a place's name); a street is never left empty: people outside are made from
   bodies the game already has (their lighter files, declared with where the player met each), never generated for it.
   Words drawn into the world in Chinese or Tamil are drawn here into a picture, never left to a phone's fonts. (v30.0, R49)
+- THE HUD IS ONE DYNAMIC LAYOUT, NEVER A FIX AIMED AT ONE PHONE ("the UI endgame is to make all ui elements size and
+  layout and placement completely and fully dynamic and responsive to all kinds of scenarios with a powerful collision
+  and clipping logic ... regardless of phones, browsers or dekstop at all possible kinds of resolutions and aspect ratio
+  , landscape or portrait ... even in the most extreme edge case"; of his Samsung page: "if we were to resize just based
+  on this samsung example, it would have screwed up other phone sizes, browsers, and also screw up the desktop layouts
+  too ... it becomes too specific and too much headache to maintain different layouts and fixed for different cases. But
+  if it were truly dynamic in a perfect way, this wouldn't have been an issue", 7 Dec 2026, R82 and R83 of
+  docs/V30.0-E5C2-PLAN.md). A HUD or screen change is never one more hard-coded number or one more screen case: sizes
+  come from one scale worked out from the page as it really is (today's look kept wherever everything fits), places from
+  one logic that measures what is drawn; a thing that must clear another reads where that other really is. His fear is
+  SILENT BREAKAGE ("whether doing so will break many things silently until i find out by myself", R84): nothing of the
+  HUD changes ahead of the net that would catch it. The plan and its stages: docs/HUD-LAYOUT-PLAN.md, his pick of how far
+  to go (its §6) before the game's HUD is rebuilt. (v30.0, R81 to R84)
 - NO HELPERS: I DO IT ALL ("Your helpers approach have been complete crap so far and they do a worse job than the crap you
   are already doing. Who told you that helpers were the way to do it?", 30 Nov 2026, and his pick of "No helpers, I do
   it all", R31 and R32 of docs/V29.0-E5C1-PLAN.md; then, when episode 5 chapter 2 was set up with five helpers again
@@ -490,6 +503,25 @@ the list that fits it, with its version.
 ### How the work is done and checked
 
 - Measure first, before anything moves. (v8.4)
+- A TEST CHECKS WHAT ITS AUTHOR THOUGHT OF: IT IS NOT A NET UNTIL IT IS MADE ONE ("Your automated tests are weak and prone
+  to missing things"; "You need to figure out better ways that are 100% reliable. And also figuring out by reading code
+  too.", 7 Dec 2026, R85 and R86 of docs/V30.0-E5C2-PLAN.md). "My tests passed" is never the proof for a change that can
+  reach many screens or chapters. The ways that do not lean on foresight, used together (docs/HUD-LAYOUT-PLAN.md §3): the
+  LIST of what is checked is taken from the source by a script, never written from memory; the code is READ, every rule
+  for what it assumes of another; states and words are ENUMERATED (every state the stylesheet tests, every string the
+  sheet holds), not sampled; two methods that must AGREE (what the numbers say, what is measured); the exact pixels
+  before and after, so any difference is flagged whether or not anyone looked there; the net itself MEASURED by planted
+  faults (the share it catches is its strength); the rule held by the game itself on the device where it can be; and
+  what no lab here can run (a real Safari, a real Samsung Internet) said plainly and put on his phone by one tap. What
+  "100 %" cannot mean (taste; an engine nobody ran) is said, never implied. (v30.0, R85/R86)
+- A PROBE DOES NOT HANG, AND A RESTART LOSES NOTHING ("Look at how fragile your tests and probes are. And always stuck,
+  reset, or crash through session resets, wasting my time", 7 Dec 2026, R87). A check that can run without booting a
+  chapter does (the HUD lays out without the 3D world); every result is written to disk as it comes and a stopped run
+  goes on from the next case; every case has a hard time limit and is counted "did not finish", never waited on; a tool
+  that will be used again is COMMITTED the day it is written (tools/sheetgrid.py was rewritten twice in scratch folders
+  that died); a probe that lays something in a chapter that also lays it is the only one laying it while it runs
+  (capsizes read "no caption" under the fight's own line standing exactly right); and in a shell `a && b && (c) &` puts
+  the WHOLE list in the background: a command that needs `b` done is not started on the next line. (v30.0, R87)
 - Photograph it: numbers, probes and a plausible bounding box can all say yes while the frame is wrong; a fix is proven to
   change the picture (render it in red if need be) before it is reported. (v13.1)
 - Verify a model by photographing each kind on its own, every clip, front and side, before wiring it in. (v6.17)
@@ -1601,20 +1633,21 @@ clock after the call, his sight shut as the question opens); build 10 live the s
 the turn's new dread (M2b, made) handed into play with no gap, the teaching's phone rising in); build 20 live the same day
 (deploy `6b16bb29602d3f7210a58bfc`: R66, an engine change for Samsung Internet alone: the whole screen asked on a tap, its
 two toolbars having squeezed the page until the fight's HUD layers met; its root `dark` so its forced dark may leave the
-HUD's colours alone); build 21 live the same day (deploy `6b16e155a9249c96ae9737ac`: R67 to R69, R73, R76, the phone subtitle box smaller, at the very foot, fitted clear of every HUD element and moved on any collision, the desktop untouched; R75, ending D his own challenge to the amulet, five lines said again); build 22 live the same day (deploy `6b16e641265d82ea7dd8f024`: R74, Darren's hands no longer through the table as he starts and stops a line, his rest at the table his talk's own quiet start); build 23 live the same day (deploy `6b16eb0332f817f73f55c825`: the fit's box width floored to its free stretch). Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+HUD's colours alone); build 21 live the same day (deploy `6b16e155a9249c96ae9737ac`: R67 to R69, R73, R76, the phone subtitle box smaller, at the very foot, fitted clear of every HUD element and moved on any collision, the desktop untouched; R75, ending D his own challenge to the amulet, five lines said again); build 22 live the same day (deploy `6b16e641265d82ea7dd8f024`: R74, Darren's hands no longer through the table as he starts and stops a line, his rest at the table his talk's own quiet start); build 23 live the same day (deploy `6b16eb0332f817f73f55c825`: the fit's box width floored to its free stretch); build 24 live the same day (deploy `6b16f0ddc8cd3d9b477b2180`: R77, the lesson card his pick, Iṇa, AN 6.45); build 25 live the same day (deploy `6b16f8b171cabf81157006c1`: R80, the phone subtitle higher, level with the fight's main button, clear of its ring of light). WAITING ON HIS WORD: the thirteen older lesson cards drafted (plan §9.2, R78 and R79), none in the game; the HUD's examination and dynamic layout (docs/HUD-LAYOUT-PLAN.md, R81 to R87), a plan only. Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
 first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
 masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v168, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v168.xlsx`: v167 less EPISODE 5's
-  `e5c2.words.phiMeaning` (R55: the Phi's language no longer captioned); made from the tree of build 18; 13,373 cells read
-  back, 0 mismatched).
-  The link to give Chad: https://docs.google.com/spreadsheets/d/1TXWTaCBzgGOe8k959CB-F8chCTWq2C3BzlrZDprtIgA/edit
+- **THE SHEET IS v169, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v169.xlsx`: v168 with e5c2's builds 21 and
+  24: EPISODE 5's seven rows (the lesson card, the lines under the four answers, the fourth answer) and VOICE LINES' five
+  (ending D's lines); made from the tree of build 25; 13,379 cells read back in one call, 0 mismatched:
+  `tools/sheetgrid.py`, then `tools/sheetcmp.py`).
+  The link to give Chad: https://docs.google.com/spreadsheets/d/18DWipTqNHDqzLz-50a1QOKJoIQef3u0IC9S2uqAPWMk/edit
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
   `get_values` and compare every cell before the link goes to him (docs/EDITING-TEXT.md, "THE CURRENT SHEET"). Every
-  sheet version's diff, v167 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
+  sheet version's diff, v169 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
   goes at its top).
 - `docs/LEARNINGS.md`: every hard-won lesson (CSP traps, audio traps, cutscene staging, test flakiness). When something
   here looks weird it is probably load-bearing: check there first.

@@ -11,7 +11,9 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (7 Dec 2026): Master Z's Encounters — GAME TEXT v167 (edit here)**, id `1MMa4YJq19_CqVJxIn9Xuq3DoDVflD8idFPR8X1w5IsI`
+**THE CURRENT SHEET (7 Dec 2026): Master Z's Encounters — GAME TEXT v169 (edit here)**, id `18DWipTqNHDqzLz-50a1QOKJoIQef3u0IC9S2uqAPWMk`
+(<https://docs.google.com/spreadsheets/d/18DWipTqNHDqzLz-50a1QOKJoIQef3u0IC9S2uqAPWMk/edit>; v168 with episode 5 chapter 2's builds 21 and 24: EPISODE 5's seven rows (the lesson card his pick, Iṇa; the lines under the four answers; the fourth answer his own challenge, R75 and R77) and VOICE LINES' five (ending D's lines said again, `voice.zv52ed0` new), made from the tree of build 25 (commit 45a15b62; docs/HISTORY.md, "The sheet, version by version"); 13,379 cells read back in one call (`tools/sheetgrid.py`, then `tools/sheetcmp.py`), mismatched 0). The one before it, v168, id `1TXWTaCBzgGOe8k959CB-F8chCTWq2C3BzlrZDprtIgA`
+(<https://docs.google.com/spreadsheets/d/1TXWTaCBzgGOe8k959CB-F8chCTWq2C3BzlrZDprtIgA/edit>; v167 less EPISODE 5's `e5c2.words.phiMeaning` (R55), made from the tree of build 18; 13,373 cells read back, mismatched 0). The one before it, v167, id `1MMa4YJq19_CqVJxIn9Xuq3DoDVflD8idFPR8X1w5IsI`
 (<https://docs.google.com/spreadsheets/d/1MMa4YJq19_CqVJxIn9Xuq3DoDVflD8idFPR8X1w5IsI/edit>; v166 with UI TEXT's three
 credit rows for the map round Aljunied station (`credits.osm`, `osmWho`, `osmLink`: R54, episode 5 chapter 2's build 17),
 made from the tree of build 17 (commit c97ffe70; docs/HISTORY.md, "The sheet, version by version"); 13,376 cells read
