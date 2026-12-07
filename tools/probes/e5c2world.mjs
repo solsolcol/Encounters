@@ -74,6 +74,11 @@ const ALL = {
   bus:       ['safe', 'STREET', 87.6, GK + 1.62, -35.4, 113.3, 1.2, 6.8, 0],
   busout:    ['safe', 'STREET', 96, GR + 1.6, -40.5, 84.1, 1.4, -36.8, 0],
   glass:     ['safe', 'STREET', -0.4, GW + 1.6, 4.3, -1.9, 0.35, -3.9, 0],
+  /* (R54: the play's own looks out, left and right through the door, and the field from its own edge) */
+  doorleft:  ['safe', 'CAFE', 1.55, 1.62, 2.2,      30, 4.0, 40, 0],                            // (south-west: the field, the church, Sims Avenue)
+  doorright: ['safe', 'CAFE', 1.55, 1.62, 2.2,      -30, 6.0, 40, 0],                           // (north-west: the station, its west end)
+  fieldwide: ['safe', 'STREET', 10, GK + 1.6, 17.2,  40, 6.0, 90, 0],                           // (from the far footpath across the field)
+  skyline:   ['safe', 'CAFE', 0.2, 1.62, 2.0,       2, 14.0, 60, 0],                            // (through the door, looking up a little: the horizon)
   /* Thailand */
   phone:     ['safe', 'THAI', HX, 0.95, 0.4,        HX, 0.92, -0.8, PHONE ? 46 : 40],
   thaiwide:  ['safe', 'THAI', HX + 1.3, 1.5, 1.5,   HX - 0.5, 0.8, -1.6, 0]

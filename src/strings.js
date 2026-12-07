@@ -245,6 +245,10 @@ Object.assign(window.__TEXT__, {
   'credits.sky51':          'The sunset over Grace’s street',
   'credits.sky51Who':       'Table Mountain 2 (Pure Sky) · Greg Zaal, Jarod Guest · Poly Haven, CC0',
   'credits.sky51Link':      'polyhaven.com · table_mountain_2_puresky',
+  // v30.0 · the map round Aljunied station in episode 5 chapter 2 (R54: OpenStreetMap, ODbL; the buildings drawn from it)
+  'credits.osm':            'The streets and buildings round Aljunied station',
+  'credits.osmWho':         'Map data © OpenStreetMap contributors · Open Database Licence (ODbL)',
+  'credits.osmLink':        'openstreetmap.org/copyright',
   'credits.anim':        'Animation, two of the crowd, and the soldiers’ takes',
   'credits.animWho':     'The mother’s takes, two seated characters, and the recruits’ takes · Mixamo',
   'credits.animLink':    'mixamo.com',

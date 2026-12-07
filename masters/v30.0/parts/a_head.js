@@ -41,17 +41,19 @@
   const sky = (o) => Object.assign({ stars: 0, moon: 0, sun: 0, clouds: 0 }, o);
   /* THE CAFÉ AFTER CLOSING (10:12 to about 11 PM): its half-off warm service lights over the counter and the one table, the
      street's sodium and white LED through the glass (painted in the world: b_world.js) */
+  /* (R54: the sky over a city at night, warmed at the horizon by its lights, as a Singapore night's is (0 under foot, 0.5 the
+     horizon, 1 overhead); the haze thinner, so the city round the field is seen to its edge) */
   const CAFE = sky({
-    stops: [[0.00, '#2a3048'], [0.20, '#20263c'], [0.50, '#181d32'], [0.80, '#11152a'], [1.00, '#0c1022']],
-    bg: 0x121626, fog: [0x141828, 0.006],
+    stops: [[0.00, '#262838'], [0.46, '#2e2c40'], [0.50, '#4a3e54'], [0.53, '#3e3850'], [0.58, '#2a2a42'], [0.68, '#1a1e34'], [0.84, '#11152a'], [1.00, '#0c1022']],
+    bg: 0x121626, fog: [0x1a1a2c, 0.0048],
     hemi: [0xffe2c0, 0x4a3c30, 0.66], key: [0xffd2a0, 0.56, -1.2, 2.4, -1.6], fill: [0x8090b0, 0.22],
     stars: 0, moon: 0,
     vmHemi: [0xffe2c0, 0x4a3c30, 0.66], vmKey: [0xffd2a0, 0.48] });
   /* THE STREET AT NIGHT (the five-foot way, the road, the bus stop: the opening's outside and ending D): white LED (R52: the
      real street's lamps), the sky the city's glow */
   const STREET = sky({
-    stops: [[0.00, '#4a4660'], [0.12, '#36364e'], [0.35, '#262a40'], [0.70, '#181c30'], [1.00, '#101426']],
-    bg: 0x161a2c, fog: [0x1c1e30, 0.0075],
+    stops: [[0.00, '#2a2a3c'], [0.46, '#322e42'], [0.50, '#524458'], [0.53, '#463c54'], [0.58, '#302e46'], [0.68, '#1e2238'], [0.84, '#141830'], [1.00, '#101426']],
+    bg: 0x161a2c, fog: [0x201f32, 0.0058],
     hemi: [0xd8b890, 0x2e2a2a, 0.5], key: [0xffb070, 0.42, 0.4, 2.6, 2.0], fill: [0x6a78a8, 0.22],
     stars: 0.03, moon: 0,
     vmHemi: [0xd8b890, 0x2e2a2a, 0.5], vmKey: [0xffb070, 0.4] });

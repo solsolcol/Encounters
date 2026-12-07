@@ -41,17 +41,19 @@
   const sky = (o) => Object.assign({ stars: 0, moon: 0, sun: 0, clouds: 0 }, o);
   /* THE CAFÉ AFTER CLOSING (10:12 to about 11 PM): its half-off warm service lights over the counter and the one table, the
      street's sodium and white LED through the glass (painted in the world: b_world.js) */
+  /* (R54: the sky over a city at night, warmed at the horizon by its lights, as a Singapore night's is (0 under foot, 0.5 the
+     horizon, 1 overhead); the haze thinner, so the city round the field is seen to its edge) */
   const CAFE = sky({
-    stops: [[0.00, '#2a3048'], [0.20, '#20263c'], [0.50, '#181d32'], [0.80, '#11152a'], [1.00, '#0c1022']],
-    bg: 0x121626, fog: [0x141828, 0.006],
+    stops: [[0.00, '#262838'], [0.46, '#2e2c40'], [0.50, '#4a3e54'], [0.53, '#3e3850'], [0.58, '#2a2a42'], [0.68, '#1a1e34'], [0.84, '#11152a'], [1.00, '#0c1022']],
+    bg: 0x121626, fog: [0x1a1a2c, 0.0048],
     hemi: [0xffe2c0, 0x4a3c30, 0.66], key: [0xffd2a0, 0.56, -1.2, 2.4, -1.6], fill: [0x8090b0, 0.22],
     stars: 0, moon: 0,
     vmHemi: [0xffe2c0, 0x4a3c30, 0.66], vmKey: [0xffd2a0, 0.48] });
   /* THE STREET AT NIGHT (the five-foot way, the road, the bus stop: the opening's outside and ending D): white LED (R52: the
      real street's lamps), the sky the city's glow */
   const STREET = sky({
-    stops: [[0.00, '#4a4660'], [0.12, '#36364e'], [0.35, '#262a40'], [0.70, '#181c30'], [1.00, '#101426']],
-    bg: 0x161a2c, fog: [0x1c1e30, 0.0075],
+    stops: [[0.00, '#2a2a3c'], [0.46, '#322e42'], [0.50, '#524458'], [0.53, '#463c54'], [0.58, '#302e46'], [0.68, '#1e2238'], [0.84, '#141830'], [1.00, '#101426']],
+    bg: 0x161a2c, fog: [0x201f32, 0.0058],
     hemi: [0xd8b890, 0x2e2a2a, 0.5], key: [0xffb070, 0.42, 0.4, 2.6, 2.0], fill: [0x6a78a8, 0.22],
     stars: 0.03, moon: 0,
     vmHemi: [0xd8b890, 0x2e2a2a, 0.5], vmKey: [0xffb070, 0.4] });
@@ -4271,11 +4273,19 @@
       strip(mAsphalt, [-30, 176], [140, 142], 22, y + 0.003);
       flush(streetG);
       /* the trees: the clump at the field's south-west side, a few along the station's foot and by Lorong 25 */
-      many('w4angsana', [{ x: 44, y, z: 48, ry: 0.6, s: 0.78 }, { x: 52, y, z: 58, ry: 2.2, s: 0.86 }, { x: 61, y, z: 70, ry: 4.4, s: 0.82 }, { x: 38, y, z: 63, ry: 1.3, s: 0.72 },
-        { x: 50, y, z: 86, ry: 5.0, s: 0.9 }, { x: 64, y, z: 90, ry: 0.2, s: 0.84 }, { x: 33, y, z: 84, ry: 3.1, s: 0.76 },
-        { x: -6.5, y, z: 52, ry: 1.9, s: 0.62 }, { x: 4.5, y, z: 92, ry: 4.0, s: 0.7 }, { x: 13, y, z: 120, ry: 2.6, s: 0.74 },
-        { x: 92, y, z: 70.5, ry: 3.6, s: 0.7 }, { x: 122, y, z: 81, ry: 0.9, s: 0.76 }], streetG, 0.03,
-        (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) mt.color.multiplyScalar(0.42); });
+      /* (R54: the clump as big and as dense as the satellite picture's, its trees grown to a field's angsana (14 to 17 m across)
+         and five more among them, clear of the worn path through it and of the car park; a row along the station's foot between
+         its path lamps; each group drawn only while it is in view) */
+      const night = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) mt.color.multiplyScalar(0.42); };
+      many('w4angsana', [{ x: 44, y, z: 48, ry: 0.6, s: 1.0 }, { x: 52, y, z: 58, ry: 2.2, s: 1.12 }, { x: 61, y, z: 70, ry: 4.4, s: 1.06 }, { x: 38, y, z: 63, ry: 1.3, s: 0.94 },
+        { x: 50, y, z: 86, ry: 5.0, s: 1.16 }, { x: 64, y, z: 90, ry: 0.2, s: 1.1 }, { x: 33, y, z: 84, ry: 3.1, s: 0.98 },
+        { x: 47, y, z: 66, ry: 2.9, s: 1.15 }, { x: 58, y, z: 52, ry: 5.6, s: 1.05 }, { x: 63, y, z: 60, ry: 0.9, s: 1.0 }, { x: 56, y, z: 78, ry: 3.8, s: 1.2 },
+        { x: 42, y, z: 74, ry: 1.7, s: 1.0 }], streetG, 0.03, night);
+      { const W = FIELD.walk, at = (d) => { for (let i = 0; i < W.length - 1; i++) { const a = W[i], b = W[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            if (d <= L) return [a[0] + (b[0] - a[0]) * d / L + (b[1] - a[1]) / L * 3.2, a[1] + (b[1] - a[1]) * d / L - (b[0] - a[0]) / L * 3.2]; d -= L; } return W[W.length - 1]; };
+        many('w4angsana', [27, 57, 87, 117].map((d, i) => { const [x, z] = at(d); return { x, y, z, ry: i * 1.7 + 0.4, s: 0.82 + (i % 2) * 0.1 }; }), streetG, 0.03, night); }
+      many('w4angsana', [{ x: -6.5, y, z: 52, ry: 1.9, s: 0.62 }, { x: 4.5, y, z: 92, ry: 4.0, s: 0.7 }, { x: 13, y, z: 120, ry: 2.6, s: 0.74 },
+        { x: 92, y, z: 70.5, ry: 3.6, s: 0.7 }, { x: 122, y, z: 81, ry: 0.9, s: 0.76 }], streetG, 0.03, night);
     }
 
     /* ---------------------------------------------- THE CARS PARKED along the far kerb and in the car park (the satellite
@@ -4329,7 +4339,11 @@
     /* ---------------------------------------------- THE STREET LAMPS (made here: a tall grey pole, its curved arm, an LED head):
        along the far footpath of Lorong 25A, at the turning area, along Lorong 25, along Sims Avenue's kerbs */
     const LAMPS = [{ x: 2.0, z: 16.6, f: -1 }, { x: 30.0, z: 16.6, f: -1 }, { x: 58.0, z: 16.6, f: -1 }, { x: 86.0, z: 16.6, f: -1 }, { x: -14.0, z: 21.0, f: -1 },
-      { x: 60.0, z: 72.8, f: 1, along: 'x' }, { x: 100.0, z: 72.6, f: 1, along: 'x' }, { x: 25.0, z: 154.0, f: 1, along: 'x' }, { x: 75.0, z: 145.5, f: 1, along: 'x' }]
+      { x: 60.0, z: 72.8, f: 1, along: 'x' }, { x: 100.0, z: 72.6, f: 1, along: 'x' }, { x: 25.0, z: 154.0, f: 1, along: 'x' }, { x: 75.0, z: 145.5, f: 1, along: 'x' },
+      /* (R54: the car park's own, along its rows) */
+      { x: 66.0, z: 27.0, f: 1, along: 'x' }, { x: 94.0, z: 27.5, f: 1, along: 'x' }, { x: 84.0, z: 52.0, f: -1, along: 'x' },
+      /* (R54: Lorong 25's lamps every twenty metres along the field's far side) */
+      { x: 80.0, z: 72.7, f: 1, along: 'x' }, { x: 120.0, z: 72.9, f: 1, along: 'x' }]
       .concat([-30, 0, 30, 60, 90].map((t, i) => { const [x, z] = simsAt(t, SIMS.half + 0.6); return { x, z, sims: 1 }; }))
       .concat([-15, 15, 45, 75].map((t) => { const [x, z] = simsAt(t, -SIMS.half - 0.6); return { x, z, sims: -1 }; }))
       .map(L => Object.assign({ kind: 'led' }, L));
@@ -4752,6 +4766,187 @@
             quad(mSchoolLamp, L0, L1, [L1[0], L1[1] + 0.12, L1[2]], [L0[0], L0[1] + 0.12, L0[2]]); } }
       }
       flush(streetG);
+    }
+
+    /* ---------------------------------------------- (R54) THE CITY ALL ROUND (his R54, 7 Dec 2026: "When i say empty i mean the
+       streets and environments itself, not the people. The environment is still not fully built up with many empty space. And
+       not properly lit"). Every building of the map round the station (OpenStreetMap, ODbL: masters/v30.0/osm/, credited in the
+       credits panel), each a block at its place, its storeys the map's (or its kind's), drawn as the night shows it: a housing
+       block's corridors lit floor by floor and its void deck under its tubes, a share of its windows; a car park's decks lit;
+       flats, shophouses and houses a share of their windows; the factories and offices mostly dark; the temples warm. One past
+       150 m (the engine draws to 160 m from the lens) is PULLED IN along its line from the café and made smaller by the same
+       share, so from the café it stands where it does and looks the size it does (masters/v30.0/osm/city.py, which laid the list
+       below, leaving out what the chapter builds itself and what would stand in the station, its viaducts, the church, the
+       school or Sims Avenue). Its faces are painted pictures in their real metres (a pulled block's windows smaller by its
+       share), unlit (the night's own colours: v9.4, no lamp added), under the scene's fog */
+    const cityMats = [];
+    const cityRing = new THREE.Group(); cityRing.name = 'the city to the horizon';
+    {
+      /*@@CITY (masters/v30.0/osm/city.py --paste lays the next line from the map: never edit it by hand) */
+      const CITY = [[-2.8,-83.4,21.7,15.1,-1.57,12.0,"shop",1.0,7112],[12.7,-83.3,21.7,15.8,-1.571,12.0,"shop",1.0,4400],[-21.4,-82.8,22.6,22.5,-3.127,12.0,"shop",1.0,7182],[11.3,-120.1,54.2,27.8,1.955,33.9,"hdb",0.91,8209],[125.2,-49.3,29.1,22.2,-4.494,11.9,"temple",0.992,9341],[-26.4,-119.4,48.5,32.5,1.98,32.7,"hdb",0.88,7509],[136.1,-22.4,18.0,10.6,-1.385,11.5,"temple",0.955,67],[130.1,-46.1,22.4,10.4,-1.351,10.9,"shop",0.908,397],[116.1,-73.8,17.6,5.8,-2.887,10.8,"shop",0.9,7541],[101.3,-88.4,34.9,9.3,1.932,10.4,"shop",0.866,2661],[130.3,-47.3,25.4,4.5,1.79,10.4,"shop",0.864,5603],[138.4,-18.5,23.6,14.8,0.21,10.1,"shop",0.842,2260],[130.9,-46.8,24.6,4.7,1.782,10.1,"shop",0.84,7316],[131.5,-46.4,24.0,4.2,-1.36,9.8,"shop",0.816,153],[132.2,-46.7,8.9,8.8,1.835,9.3,"temple",0.771,4502],[141.0,11.8,20.8,14.3,-2.965,9.2,"shop",0.766,2762],[109.8,-86.2,21.7,11.7,0.193,9.1,"shop",0.755,4382],[139.1,31.9,9.4,5.4,1.81,8.7,"shop",0.724,5954],[133.7,-46.2,14.9,8.4,0.213,8.4,"shop",0.7,698],[142.5,8.4,16.7,8.6,1.795,8.3,"shop",0.694,9000],[140.4,27.9,13.2,3.5,1.792,5.4,"house",0.695,7681],[-38.1,140.4,15.1,3.8,-1.268,3.3,"ind",0.692,5203],[45.0,138.4,10.5,8.6,1.89,10.7,"ind",0.686,3763],[-41.1,139.8,14.9,3.6,-1.268,3.3,"ind",0.683,297],[140.8,26.7,13.0,3.4,-1.35,5.3,"house",0.681,2614],[-44.1,139.0,14.7,4.0,1.874,3.2,"ind",0.674,7553],[141.3,25.5,12.7,3.3,1.792,5.2,"house",0.667,4855],[141.7,24.3,12.5,3.3,-1.349,5.1,"house",0.654,2232],[143.4,4.7,18.4,9.4,-4.488,7.8,"shop",0.65,418],[-5.3,-140.4,16.1,10.5,-1.564,6.6,"flat",0.648,1578],[136.1,-42.4,13.1,10.6,-1.354,7.8,"shop",0.647,240],[-16.0,-139.7,20.2,8.6,1.584,16.1,"hdb",0.64,2926],[142.2,22.8,11.4,3.2,1.793,5.0,"house",0.642,2885],[142.6,21.4,10.5,3.2,1.792,4.9,"house",0.63,291],[-29.2,143.9,13.7,3.4,-1.268,3.0,"ind",0.627,3529],[-32.1,143.4,13.5,3.2,1.874,3.0,"ind",0.62,4263],[143.0,20.2,9.8,3.1,1.792,4.8,"house",0.619,8760],[144.0,-2.1,9.1,7.5,0.225,7.4,"temple",0.615,9134],[-35.0,142.8,13.4,3.6,1.874,2.9,"ind",0.614,6980],[143.4,18.6,8.4,3.0,1.792,4.7,"house",0.608,5819],[143.7,17.2,7.0,2.3,1.792,4.7,"house",0.599,6560],[-41.4,-123.9,36.4,19.8,-4.343,20.5,"hdb",0.552,6238],[136.7,-41.1,18.2,11.9,-2.925,7.0,"shop",0.586,6456],[144.0,16.0,6.0,2.8,1.793,4.6,"house",0.591,7077],[144.4,14.0,6.3,4.4,-2.511,4.5,"house",0.582,9593],[141.7,32.8,9.0,5.4,0.407,7.0,"shop",0.58,1472],[144.9,-0.3,12.2,7.5,-4.526,6.9,"temple",0.577,5666],[-45.2,139.7,19.1,10.6,-2.842,27.4,"ind",0.572,9375],[19.3,-141.0,7.6,5.6,-0.036,5.7,"flat",0.558,3568],[143.8,24.8,10.6,6.8,-1.134,6.6,"shop",0.552,8707],[145.4,-1.6,16.1,7.5,1.764,6.6,"shop",0.549,4861],[-58.8,136.3,13.9,6.0,-1.305,2.6,"temple",0.543,9333],[144.8,19.8,7.0,3.4,2.029,6.5,"shop",0.538,9814],[18.4,-141.7,6.7,6.5,-1.508,6.4,"shop",0.531,9585],[26.9,-139.4,17.0,7.5,1.619,6.3,"shop",0.526,1907],[117.0,90.5,6.7,5.9,1.845,6.3,"shop",0.522,5858],[131.0,-62.0,13.1,7.2,0.393,6.2,"shop",0.516,6639],[133.9,-55.8,13.1,6.6,0.393,6.2,"shop",0.517,4523],[136.8,-39.3,17.9,13.7,1.966,11.5,"office",0.506,8850],[17.5,-142.3,5.5,4.2,0.011,6.1,"shop",0.512,6458],[32.7,-139.7,13.4,5.8,-1.575,6.1,"shop",0.507,8056],[144.0,14.5,16.0,12.6,-1.172,6.0,"shop",0.499,8109],[113.6,-74.4,31.3,12.4,1.978,10.9,"office",0.476,573],[8.1,-142.3,17.1,8.2,-1.583,6.6,"flat",0.501,5837],[143.3,-21.9,13.3,12.8,0.382,6.0,"shop",0.502,8713],[-66.8,131.2,18.9,6.9,-2.897,16.6,"ind",0.495,3565],[-36.4,-129.7,28.3,16.5,-1.241,17.4,"hdb",0.468,3226],[146.3,-8.3,8.6,6.6,-2.941,6.0,"shop",0.496,9623],[-15.9,-127.8,45.3,5.9,-1.188,5.9,"flat",0.444,5715],[17.5,-142.7,6.1,5.4,1.584,5.9,"shop",0.493,8838],[46.8,142.2,14.3,6.8,2.021,18.2,"ind",0.49,6713],[143.5,29.2,14.2,10.2,0.375,5.8,"shop",0.482,1748],[-113.6,-90.2,7.9,4.3,0.237,2.3,"shop",0.483,5169],[97.9,-98.7,24.5,11.8,1.917,10.4,"office",0.456,7533],[143.2,9.2,19.7,8.8,-1.148,5.5,"shop",0.457,5893],[-44.6,138.3,18.7,16.7,-2.924,13.4,"ind",0.448,2852],[108.7,87.1,31.8,10.9,0.303,9.8,"office",0.429,760],[89.9,-114.1,9.8,7.5,0.315,5.5,"shop",0.455,8742],[134.0,-59.2,10.1,2.0,-2.767,5.4,"shop",0.45,9041],[133.1,-61.0,10.1,2.1,0.375,5.4,"shop",0.45,8135],[139.2,-46.5,10.9,2.2,-2.762,5.4,"shop",0.449,5039],[132.4,-62.7,10.1,1.5,-2.767,5.4,"shop",0.45,8321],[140.0,-44.3,10.9,2.5,-2.762,5.4,"shop",0.449,6731],[138.4,-48.7,10.9,2.5,0.379,5.4,"shop",0.449,8608],[137.5,-51.0,10.9,2.3,0.379,5.4,"shop",0.449,432],[130.8,-65.8,10.1,2.2,0.375,5.4,"shop",0.449,5205],[131.7,-64.1,10.1,1.6,-2.767,5.4,"shop",0.449,6186],[142.2,-37.2,10.8,3.2,0.379,5.4,"shop",0.447,3598],[141.4,-39.8,10.9,2.4,0.379,5.4,"shop",0.448,9601],[140.7,-42.0,10.9,2.2,-2.763,5.4,"shop",0.448,327],[128.9,-69.3,10.1,1.9,-2.767,5.4,"shop",0.447,8075],[129.8,-67.6,10.1,2.0,0.375,5.4,"shop",0.448,7002],[143.1,-34.2,10.8,3.1,-2.762,5.4,"shop",0.446,8268],[127.9,-71.2,10.0,2.4,0.375,5.4,"shop",0.446,314],[143.7,-31.6,10.8,2.3,0.379,5.3,"shop",0.445,5084],[126.8,-73.1,10.0,2.0,-2.767,5.3,"shop",0.445,8889],[125.8,-74.8,10.0,2.0,0.375,5.3,"shop",0.444,7701],[146.2,25.0,8.8,8.7,-1.18,5.3,"shop",0.444,1087],[85.8,-117.4,10.5,7.5,0.201,5.3,"shop",0.444,6970],[21.4,-143.3,9.9,5.5,-1.179,8.5,"shop",0.444,2776],[124.7,-76.6,10.0,2.4,0.375,5.3,"shop",0.443,1786],[123.5,-78.5,9.9,2.2,-2.767,5.3,"shop",0.442,4831],[122.3,-80.2,9.9,2.1,0.375,5.3,"shop",0.441,4372],[121.2,-81.8,9.9,2.0,-2.767,5.3,"shop",0.439,4015],[120.0,-83.6,9.8,2.4,0.375,5.3,"shop",0.438,7242],[26.5,-142.7,9.8,6.8,-1.179,5.2,"shop",0.435,8880],[81.0,-121.1,11.1,7.2,-2.941,5.2,"shop",0.432,7592],[-48.7,142.9,8.4,5.0,-2.915,2.1,"temple",0.431,5821],[145.9,-16.9,10.8,9.6,0.334,5.1,"shop",0.422,5704],[-37.8,144.3,14.8,5.8,-2.915,6.5,"ind",0.42,9417],[138.8,-49.4,9.0,2.2,-1.247,5.1,"shop",0.422,8760],[132.2,-62.2,13.0,3.0,-1.211,5.0,"shop",0.418,9447],[126.5,-74.7,7.2,2.7,0.229,5.0,"shop",0.418,2720],[0.5,-141.5,19.7,6.3,-1.171,4.9,"temple",0.406,2464],[139.0,-49.3,8.9,2.2,1.895,5.0,"shop",0.416,3930],[128.3,-71.8,3.2,3.0,1.797,5.0,"shop",0.416,1483],[125.2,-76.9,7.1,2.8,-2.913,5.0,"shop",0.416,1210],[132.5,-61.9,12.8,2.3,-1.199,4.9,"shop",0.412,1513],[-70.3,131.6,14.6,4.7,0.238,12.3,"ind",0.409,8334],[-33.0,-140.8,11.1,8.7,1.142,17.7,"hdb",0.411,270],[118.7,-86.3,9.7,5.4,0.264,5.0,"shop",0.413,7903],[123.6,-79.4,7.1,3.5,0.229,5.0,"shop",0.413,7163],[148.2,14.8,8.3,4.8,-1.283,4.9,"shop",0.411,3879],[132.8,-61.6,12.6,2.3,1.939,4.9,"shop",0.406,4647],[111.2,-95.7,10.1,7.2,-2.867,9.3,"office",0.408,4607],[-64.2,134.9,14.4,4.2,-2.902,6.3,"ind",0.401,6917],[7.7,-142.5,14.9,9.8,-1.167,4.8,"shop",0.398,4322],[96.9,-107.3,11.2,9.7,-2.9,4.8,"shop",0.398,7549],[106.3,-101.2,8.2,5.2,-1.304,4.8,"shop",0.401,3144],[13.6,-144.4,12.2,4.5,1.975,4.7,"shop",0.392,3633],[123.4,-75.3,15.5,6.4,-1.309,7.3,"flat",0.381,6194],[108.2,-99.6,7.9,5.3,1.838,4.7,"shop",0.39,8497],[109.0,89.4,26.0,15.4,1.904,8.3,"office",0.362,1327],[-62.5,138.5,9.4,5.1,0.232,6.0,"ind",0.385,6859],[101.1,-105.5,11.1,6.9,-2.881,4.5,"shop",0.378,4883],[-43.8,-117.7,49.7,10.5,-1.149,4.2,"flat",0.322,255],[112.2,-91.2,13.0,9.5,1.821,13.6,"hdb",0.365,8905],[-38.6,135.0,32.9,5.6,-2.691,13.7,"hdb",0.342,7096],[104.6,-104.0,7.4,2.6,1.968,4.4,"shop",0.368,1963],[105.6,-103.1,7.6,2.0,-1.148,4.4,"shop",0.364,3585],[-91.1,120.6,9.9,7.5,-1.375,20.9,"hdb",0.359,9142],[106.4,-102.4,7.4,2.5,-1.185,4.3,"shop",0.36,5931],[107.3,-101.6,7.4,2.1,-1.158,4.3,"shop",0.355,4822],[116.0,98.4,7.7,4.6,-2.809,4.1,"shop",0.342,8306],[-103.3,108.0,11.9,6.3,2.155,18.1,"hdb",0.329,6608],[-91.1,120.2,9.5,6.7,0.42,17.9,"hdb",0.325,1762],[-78.0,129.3,8.5,7.8,-1.123,17.7,"hdb",0.321,8259],[-29.0,146.7,16.1,4.4,-2.701,2.6,"office",0.314,1047],[75.5,-127.3,7.6,2.5,1.939,6.2,"flat",0.321,4964],[76.9,-126.5,7.5,1.9,-1.202,6.1,"flat",0.318,51],[114.2,101.3,6.5,2.0,1.917,2.5,"house",0.317,2966],[92.0,-112.6,10.2,9.3,-1.338,11.5,"hdb",0.31,2153],[78.1,-125.9,7.4,1.7,-1.201,6.1,"flat",0.315,7695],[115.4,99.9,6.4,2.0,1.917,2.5,"house",0.315,8917],[-71.4,133.5,9.0,7.6,-1.113,17.1,"hdb",0.311,3634],[116.5,98.6,6.4,2.0,1.917,2.4,"house",0.313,7030],[79.2,-125.3,7.3,1.9,1.94,6.0,"flat",0.313,6961],[-94.4,118.0,9.9,7.5,-2.721,17.0,"hdb",0.307,4961],[117.6,97.3,6.3,2.0,-1.225,2.4,"house",0.311,4803],[80.5,-124.5,7.3,2.4,1.934,5.9,"flat",0.31,1500],[81.8,-123.8,7.1,2.1,1.908,5.9,"flat",0.307,4011],[119.3,95.3,4.0,2.1,-1.226,2.4,"house",0.307,2111],[120.4,94.0,3.9,2.1,1.916,2.4,"house",0.305,5635],[-61.8,136.4,12.5,6.8,2.023,16.1,"hdb",0.291,7882],[117.4,96.6,7.7,4.6,0.353,3.5,"shop",0.29,6868],[118.4,87.1,16.5,7.3,-1.244,6.3,"office",0.278,9523],[-82.0,124.1,14.2,6.7,-0.982,15.4,"hdb",0.278,2249],[114.1,100.9,6.5,4.0,-2.829,5.3,"flat",0.278,1058],[-71.4,132.0,13.5,6.5,-0.999,14.9,"hdb",0.269,2012]];
+      /*@@CITY*/
+      /* a window's light as Singapore's homes are lit late at night: most a cool white tube, some warm, a few a television's blue */
+      const litOf = (r) => { const k = r(); return k < 0.36 ? '#eef3ff' : k < 0.62 ? '#fff0d2' : k < 0.84 ? '#ffd79c' : k < 0.94 ? '#dde4f2' : '#a8b8ff'; };
+      /* a soft round light (a lamp, a lantern) on a facade's picture */
+      const blob = (x, cx, cy, rad, rgb, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, rad); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.35, `rgba(${rgb},${a * 0.4})`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(cx - rad, cy - rad, 2 * rad, 2 * rad); };
+      const pic = (c, tw, th) => { const t = tex(done(THREE, c, true)); t.anisotropy = 4; return { t, tw, th }; };
+      /* each picture a whole number of storeys high and of bays wide, so it repeats with no seam; tw, th its size in metres */
+      const P = {
+        /* A HOUSING BLOCK'S CORRIDOR SIDE (eight floors of 3 m, 48 m): the slab's edge, the corridor's ceiling lit by its lamp at
+           each unit, the units' gates and kitchen windows behind it, the parapet lit from above */
+        hdbC: (() => { const [c, x] = wCanvas(512, 256), r = rng(54101); x.fillStyle = '#3a3c44'; x.fillRect(0, 0, 512, 256);
+          for (let f = 0; f < 8; f++) { const y0 = f * 32;
+            x.fillStyle = '#58595f'; x.fillRect(0, y0, 512, 3);
+            const g = x.createLinearGradient(0, y0 + 3, 0, y0 + 20); g.addColorStop(0, '#8c8e8a'); g.addColorStop(0.3, '#4c4e52'); g.addColorStop(1, '#2a2b30'); x.fillStyle = g; x.fillRect(0, y0 + 3, 512, 17);
+            for (let u = 0; u < 8; u++) { const ux = u * 64; x.fillStyle = '#1a1b20'; x.fillRect(ux + 6, y0 + 7, 11, 13);
+              x.fillStyle = r() < 0.52 ? litOf(r) : '#202329'; x.fillRect(ux + 40, y0 + 8, 18, 7); }
+            for (let u = 0; u < 8; u++) { const lx = u * 64 + 30; blob(x, lx, y0 + 5, 15, '255,255,244', 0.8); x.fillStyle = '#ffffff'; x.fillRect(lx - 3, y0 + 3, 6, 2); }
+            const p = x.createLinearGradient(0, y0 + 20, 0, y0 + 32); p.addColorStop(0, '#8e8a80'); p.addColorStop(1, '#5a5a5e'); x.fillStyle = p; x.fillRect(0, y0 + 20, 512, 12); }
+          return pic(c, 48, 24); })(),
+        /* ITS WINDOWS' SIDE: each unit a bedroom's window with its air-conditioner's ledge, the living room's, the service yard's */
+        hdbW: (() => { const [c, x] = wCanvas(512, 256), r = rng(54102); x.fillStyle = '#44464e'; x.fillRect(0, 0, 512, 256);
+          for (let f = 0; f < 8; f++) { const y0 = f * 32; x.fillStyle = '#50525a'; x.fillRect(0, y0, 512, 3);
+            for (let u = 0; u < 8; u++) { const ux = u * 64, lit = r() < 0.48, col = lit ? litOf(r) : null;
+              for (const [wx, ww] of [[6, 14], [24, 20], [48, 10]]) { const on = lit && (ww > 12 || r() < 0.5);
+                x.fillStyle = on ? col : '#1c2028'; x.fillRect(ux + wx, y0 + 10, ww, 13); if (on) { x.fillStyle = 'rgba(0,0,0,0.2)'; x.fillRect(ux + wx, y0 + 10, ww, 2); } }
+              x.fillStyle = '#5e6066'; x.fillRect(ux + 5, y0 + 24, 16, 2); } }
+          return pic(c, 48, 24); })(),
+        /* its gable end: a plain wall, a column of small windows */
+        hdbE: (() => { const [c, x] = wCanvas(128, 256), r = rng(54103); x.fillStyle = '#3e4048'; x.fillRect(0, 0, 128, 256);
+          for (let f = 0; f < 8; f++) { const y0 = f * 32; x.fillStyle = '#484a52'; x.fillRect(0, y0, 128, 2);
+            for (const wx of [30, 90]) { x.fillStyle = r() < 0.25 ? litOf(r) : '#1c2028'; x.fillRect(wx, y0 + 12, 8, 9); } }
+          return pic(c, 12, 24); })(),
+        /* the void deck: the open ground floor under its tubes, seen through to its far side between its columns */
+        void: (() => { const [c, x] = wCanvas(128, 32); const g = x.createLinearGradient(0, 0, 0, 32); g.addColorStop(0, '#e8ece4'); g.addColorStop(0.14, '#b2b6b0'); g.addColorStop(0.6, '#7a7c78'); g.addColorStop(1, '#5c5c58');
+          x.fillStyle = g; x.fillRect(0, 0, 128, 32); for (const px of [0, 64]) { x.fillStyle = '#3a3a3e'; x.fillRect(px, 0, 8, 32); x.fillStyle = '#58585c'; x.fillRect(px + 8, 0, 2, 32); }
+          x.fillStyle = '#ffffff'; for (const tx of [24, 88]) x.fillRect(tx, 1, 16, 2); return pic(c, 12, 3); })(),
+        /* flats (six floors of 3 m): balconies' sliding doors and bedroom windows */
+        flat: (() => { const [c, x] = wCanvas(256, 192), r = rng(54104); x.fillStyle = '#4a4a50'; x.fillRect(0, 0, 256, 192);
+          for (let f = 0; f < 6; f++) { const y0 = f * 32; x.fillStyle = '#5a5a60'; x.fillRect(0, y0, 256, 3);
+            for (let u = 0; u < 4; u++) { const ux = u * 64, lit = r() < 0.45, col = lit ? litOf(r) : null;
+              x.fillStyle = lit ? col : '#1e222a'; x.fillRect(ux + 8, y0 + 8, 30, 16); x.fillStyle = lit && r() < 0.6 ? col : '#1e222a'; x.fillRect(ux + 46, y0 + 10, 12, 12);
+              x.fillStyle = '#6a6a70'; x.fillRect(ux + 4, y0 + 22, 38, 4); } }
+          return pic(c, 24, 18); })(),
+        /* a shophouse's upper floors (two of 3.6 m, four bays of 4 m), each bay its own paint, two tall windows to each floor */
+        shop: (() => { const [c, x] = wCanvas(192, 86), r = rng(54105);
+          for (let b = 0; b < 4; b++) { x.fillStyle = `hsl(${(r() * 360) | 0},${(16 + r() * 22) | 0}%,${(24 + r() * 10) | 0}%)`; x.fillRect(b * 48, 0, 48, 86);
+            for (let f = 0; f < 2; f++) { const y0 = f * 43; x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(b * 48, y0, 48, 3);
+              for (const wx of [8, 28]) { x.fillStyle = r() < 0.42 ? litOf(r) : '#1e2026'; x.fillRect(b * 48 + wx, y0 + 10, 12, 24); x.fillStyle = 'rgba(0,0,0,0.3)'; x.fillRect(b * 48 + wx + 5, y0 + 10, 2, 24); } } }
+          return pic(c, 16, 7.2); })(),
+        /* its ground floor: the five-foot way's columns, the shops' boards (a colour, no words), most shutters down, a few open */
+        shopG: (() => { const [c, x] = wCanvas(192, 43), r = rng(54106); x.fillStyle = '#2a2a2e'; x.fillRect(0, 0, 192, 43);
+          for (let b = 0; b < 4; b++) { const bx = b * 48, open = r() < 0.32;
+            x.fillStyle = `hsl(${(r() * 360) | 0},${(40 + r() * 40) | 0}%,${open ? 44 : 22}%)`; x.fillRect(bx + 3, 2, 42, 8);
+            if (open) { const g = x.createLinearGradient(0, 10, 0, 43); g.addColorStop(0, '#f4f6f0'); g.addColorStop(1, '#aaaca6'); x.fillStyle = g; x.fillRect(bx + 5, 12, 38, 31); }
+            else { x.fillStyle = '#4a4c50'; x.fillRect(bx + 5, 12, 38, 31); x.fillStyle = 'rgba(0,0,0,0.25)'; for (let k = 14; k < 43; k += 3) x.fillRect(bx + 5, k, 38, 1); }
+            x.fillStyle = '#3a3a3e'; x.fillRect(bx, 10, 4, 33); x.fillStyle = 'rgba(255,250,235,0.95)'; x.fillRect(bx + 20, 10, 8, 2); }
+          return pic(c, 16, 3.6); })(),
+        /* an office (four floors of 3.6 m): its glass mostly dark, a few lights left on */
+        office: (() => { const [c, x] = wCanvas(256, 154), r = rng(54107); x.fillStyle = '#262a32'; x.fillRect(0, 0, 256, 154);
+          for (let f = 0; f < 4; f++) { const y0 = Math.round(f * 38.4); x.fillStyle = '#3c4048'; x.fillRect(0, y0, 256, 5);
+            for (let k = 0; k < 16; k++) { x.fillStyle = r() < 0.12 ? (r() < 0.7 ? '#e6eefc' : '#fff0d0') : (r() < 0.5 ? '#1a1f28' : '#20262f'); x.fillRect(k * 16 + 1, y0 + 6, 14, 30); } }
+          return pic(c, 24, 14.4); })(),
+        /* a factory (four floors of 3.6 m): concrete, a strip of windows to each floor, nearly all dark, its security lamps */
+        ind: (() => { const [c, x] = wCanvas(256, 154), r = rng(54108); x.fillStyle = '#3c3c40'; x.fillRect(0, 0, 256, 154); wSpots(x, 256, 154, r, 20, 0.05, 6, 20);
+          for (let f = 0; f < 4; f++) { const y0 = Math.round(f * 38.4); x.fillStyle = '#48484c'; x.fillRect(0, y0, 256, 4); x.fillStyle = '#1c1e22'; x.fillRect(0, y0 + 14, 256, 10);
+            for (let k = 0; k < 8; k++) if (r() < 0.1) { x.fillStyle = '#eef2f8'; x.fillRect(k * 32 + 4, y0 + 14, 24, 10); } }
+          for (const lx of [64, 192]) blob(x, lx, 128, 13, '255,248,230', 0.9);
+          return pic(c, 24, 14.4); })(),
+        /* a temple: warm walls lit from below, its door open and lit, red lanterns, its eave's lights */
+        temple: (() => { const [c, x] = wCanvas(128, 77); const g = x.createLinearGradient(0, 0, 0, 77); g.addColorStop(0, '#5e3e2c'); g.addColorStop(1, '#8a5a34'); x.fillStyle = g; x.fillRect(0, 0, 128, 77);
+          x.fillStyle = '#ffcf88'; x.fillRect(48, 40, 32, 37); for (const lx of [20, 108]) blob(x, lx, 34, 9, '255,70,36', 1); x.fillStyle = '#ffc070'; x.fillRect(0, 0, 128, 2);
+          return pic(c, 12, 7.2); })(),
+        /* a multi-storey car park (decks of 3 m): each open deck lit by its tubes, a car's flank here and there, its parapet */
+        park: (() => { const [c, x] = wCanvas(256, 128), r = rng(54109); x.fillStyle = '#505256'; x.fillRect(0, 0, 256, 128);
+          for (let f = 0; f < 4; f++) { const y0 = f * 32; const g = x.createLinearGradient(0, y0, 0, y0 + 20); g.addColorStop(0, '#dcdfd8'); g.addColorStop(0.3, '#8c8e8a'); g.addColorStop(1, '#5a5c5a');
+            x.fillStyle = g; x.fillRect(0, y0, 256, 20); x.fillStyle = '#ffffff'; for (let k = 0; k < 8; k++) x.fillRect(k * 32 + 8, y0 + 1, 16, 2);
+            for (let k = 0; k < 6; k++) if (r() < 0.6) { const v = 30 + r() * 60; x.fillStyle = `rgb(${v | 0},${v | 0},${(v + 6) | 0})`; x.fillRect((r() * 230) | 0, y0 + 13, 22, 7); }
+            x.fillStyle = '#6a6c6e'; x.fillRect(0, y0 + 20, 256, 12); x.fillStyle = '#3a3c40'; for (let k = 0; k < 4; k++) x.fillRect(k * 64, y0, 4, 32); }
+          return pic(c, 24, 12); })(),
+        /* a house (two floors of 3 m) */
+        house: (() => { const [c, x] = wCanvas(128, 64), r = rng(54110); x.fillStyle = '#58544e'; x.fillRect(0, 0, 128, 64);
+          for (let f = 0; f < 2; f++) for (const wx of [14, 54, 94]) { x.fillStyle = r() < 0.5 ? litOf(r) : '#1e2026'; x.fillRect(wx, f * 32 + 9, 20, 14); }
+          return pic(c, 12, 6); })()
+      };
+      const mat = {};
+      for (const k of Object.keys(P)) { mat[k] = B({ map: P[k].t }); cityMats.push(mat[k]); }
+      const mRoof = B({ color: 0x1e1f24 }), mTop = B({ color: 0x2a2b30 }); cityMats.push(mRoof, mTop);
+      /* the faces each kind wears: its two long sides (the first toward the café), its ends, its ground floor's band and height */
+      const KIND = { hdb: ['hdbC', 'hdbW', 'hdbE', 'void', 3.0], flat: ['flat', 'flat', 'flat', null, 0], shop: ['shop', 'shop', 'shop', 'shopG', 3.6],
+                     office: ['office', 'office', 'office', null, 0], ind: ['ind', 'ind', 'ind', null, 0], temple: ['temple', 'temple', 'temple', null, 0],
+                     park: ['park', 'park', 'park', null, 0], house: ['house', 'house', 'house', null, 0], school: ['office', 'office', 'office', null, 0] };
+      /* a quad with its picture's coordinates given (a, b, c, d anticlockwise from its front's bottom left) */
+      const quadT = (m, a, b, c2, d2, u0, v0, u1, v1) => { const Bt = batchOf(m), U = [[u0, v0], [u1, v0], [u1, v1], [u0, v0], [u1, v1], [u0, v1]], Q = [a, b, c2, a, c2, d2];
+        for (let i = 0; i < 6; i++) { Bt.p.push(Q[i][0], Q[i][1], Q[i][2]); Bt.n.push(0, 1, 0); Bt.u.push(U[i][0], U[i][1]); } };
+      const y0 = GY_ROAD - 0.12;
+      for (const [cx, cz, w, d, ry, h, kind, s, seed] of CITY) {
+        /* (s: the share it was made smaller by, 1 where it stands where it is; its pictures laid in its real metres) */
+        const K = KIND[kind] || KIND.shop, c = Math.cos(ry), sn = Math.sin(ry), r = rng(seed + 54000);
+        const Pt = (lu, lv, y) => [cx + lu * c + lv * sn, y, cz - lu * sn + lv * c];
+        /* its front (+v) the corridor's side when it faces the café */
+        const front = (sn * (0 - cx) + c * (3 - cz)) > 0;
+        const faces = [[-w / 2, d / 2, w / 2, d / 2, w, front ? K[0] : K[1]], [w / 2, -d / 2, -w / 2, -d / 2, w, front ? K[1] : K[0]],
+                       [w / 2, d / 2, w / 2, -d / 2, d, K[2]], [-w / 2, -d / 2, -w / 2, d / 2, d, K[2]]];
+        const gb = K[3] && h > (K[4] + 1.5) * s ? K[4] * s : 0, top = y0 + h;
+        for (const [au, av, bu, bv, len, key] of faces) {
+          const T = P[key], ou = r() * 8, ov = (((r() * 8) | 0) * 3) / T.th;
+          if (gb) { const G = P[K[3]]; quadT(mat[K[3]], Pt(au, av, y0), Pt(bu, bv, y0), Pt(bu, bv, y0 + gb), Pt(au, av, y0 + gb), ou, 0, ou + len / s / G.tw, 1); }
+          quadT(mat[key], Pt(au, av, y0 + gb), Pt(bu, bv, y0 + gb), Pt(bu, bv, top), Pt(au, av, top), ou, ov, ou + len / s / T.tw, ov + (h - gb) / s / T.th);
+        }
+        orientQ(mRoof, Pt(-w / 2, -d / 2, top), Pt(w / 2, -d / 2, top), Pt(w / 2, d / 2, top), Pt(-w / 2, d / 2, top), true);
+        /* a housing block's roof: its lift's motor room and its water tank */
+        if (kind === 'hdb' && w > 8 * s) { const hh = 3.2 * s; box(mTop, cx, top + hh / 2, cz, Math.min(w * 0.14, 7 * s), hh, d * 0.55, ry); }
+      }
+      flush(streetG);
+
+      /* THE CITY TO THE HORIZON, all round past the map's: a painted band of far housing estates and towers with their corridors'
+         and windows' lights, cut out against the sky; a few slim towers to the south-west (the city's) and the north-east, a red
+         light on each top. Always 157 m from the lens (the world's tick moves it with the lens, as the engine moves the sky), so it
+         stands behind everything drawn and hides where the far plane cuts the ground and the blocks beyond it; under no fog, the
+         distance's haze painted in (the farthest rows the palest). Its picture once round (4096 x 256: 30 m of height, from 3 m
+         under the ground; a column of it a bearing from the café's door, clockwise toward the south) */
+      const RING = { r: 157, h: 30, below: 3 };
+      const ringPic = (() => { const W = 4096, H = 256, [c, x] = wCanvas(W, H), r = rng(54120), pxm = H / RING.h, base = H - (RING.below + 0.8) * pxm;
+        x.clearRect(0, 0, W, H);
+        /* a block drawn whole even where it runs over the picture's end (it wraps round) */
+        const rect = (x0, y0, w, h) => { x.fillRect(x0, y0, w, h); if (x0 + w > W) x.fillRect(x0 - W, y0, w, h); if (x0 < 0) x.fillRect(x0 + W, y0, w, h); };
+        const lights = (x0, top, w, rowH, colW, share, rgb, a, corridor) => {
+          for (let yy = top + 3; yy < base - 2; yy += rowH) {
+            if (corridor) { x.fillStyle = `rgba(${rgb},${a * 0.35})`; rect(x0 + 1, yy, w - 2, 1); }
+            for (let xx = x0 + 2; xx < x0 + w - 2; xx += colW) if (r() < share) { x.fillStyle = `rgba(${rgb},${a})`; rect(xx, yy, corridor ? 1 : 2, corridor ? 1 : 2); } } };
+        /* the far rows (palest), then the nearer estates (darker, their lights brighter) */
+        const bearing = (deg) => deg / 360 * W;
+        for (let xx = 0; xx < W;) { const w = 18 + r() * 56, hgt = (4 + r() * 9) * pxm, top = base - hgt;
+          x.fillStyle = '#322c3c'; rect(xx, top, w, base - top + 2); lights(xx, top, w, 3, 4, 0.32, '255,226,184', 0.5, r() < 0.5); xx += w + (r() < 0.3 ? r() * 24 : 0); }
+        const estates = [[8, 30], [52, 26], [96, 34], [150, 40], [205, 30], [250, 22], [292, 36], [330, 24]];
+        for (const [b0, span] of estates) { let xx = bearing(b0); const x1 = bearing(b0 + span);
+          while (xx < x1) { const slab = r() < 0.55, w = slab ? 50 + r() * 90 : 22 + r() * 26, hgt = (slab ? 7 + r() * 6 : 10 + r() * 7) * pxm, top = base - hgt;
+            x.fillStyle = '#242230'; rect(xx, top, w, base - top + 2);
+            lights(xx, top, w, slab ? 6 : 5, slab ? 4 : 3, slab ? 0.62 : 0.4, '255,246,226', 0.78, slab);
+            xx += w + 6 + r() * 40; } }
+        /* the slim towers: the city's to the south-west, a few to the north-east; a red light on each */
+        for (const [bd, n] of [[44, 7], [226, 4]]) for (let i = 0; i < n; i++) { const xx = bearing(bd + (r() - 0.5) * 16), w = 12 + r() * 16, hgt = (13 + r() * 9) * pxm, top = base - hgt;
+          x.fillStyle = '#1e1e2a'; rect(xx, top, w, base - top + 2); lights(xx, top, w, 4, 3, 0.3, '226,236,255', 0.7, false);
+          x.fillStyle = 'rgba(255,40,30,0.95)'; rect(xx + w / 2 - 1, top - 2, 3, 3); }
+        /* the ground under them all: the nearer roofs and trees, dark */
+        for (let xx = 0; xx < W; xx += 6) { const h2 = (0.6 + r() * 1.6) * pxm; x.fillStyle = '#16151c'; rect(xx, base - h2, 6, H - base + h2); }
+        const t = tex(done(THREE, c, false)); t.anisotropy = 4; return t; })();
+      const mRing = B({ map: ringPic, side: THREE.BackSide, alphaTest: 0.5, fog: false });
+      cityMats.push(mRing);
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(RING.r, RING.r, RING.h, 160, 1, true), mRing);
+      owned.push(ring.geometry); ring.position.y = GY_KERB - RING.below + RING.h / 2; ring.name = 'the city to the horizon';
+      cityRing.add(ring); streetG.add(cityRing);
+      /* THE NIGHT'S LOW CLOUD over the city, lit from under by it (a Singapore night's sky is seldom clear): soft warm-grey patches
+         high round the sky, on the same ring (they go with the lens), above every roof the lens sees; gone at first light */
+      const cloudPic = (() => { const [c, x] = wCanvas(256, 128), r = rng(54140); x.clearRect(0, 0, 256, 128);
+        for (let i = 0; i < 14; i++) { const bx = 256 * (0.15 + r() * 0.7), by = 128 * (0.35 + r() * 0.3), br = 16 + r() * 34;
+          const g = x.createRadialGradient(bx, by, 0, bx, by, br); g.addColorStop(0, 'rgba(255,255,255,0.3)'); g.addColorStop(0.7, 'rgba(255,255,255,0.12)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+          x.fillStyle = g; x.fillRect(0, 0, 256, 128); }
+        return tex(done(THREE, c, false)); })();
+      for (let i = 0; i < 11; i++) { const rr = rng(54150 + i), az = i / 11 * Math.PI * 2 + rr() * 0.4, el = (17 + rr() * 22) * Math.PI / 180, R = 135, w = 70 + rr() * 60;
+        const m = new THREE.SpriteMaterial({ map: cloudPic, color: 0x7e6c76, transparent: true, opacity: 1, depthWrite: false, fog: false }); mats.push(m);
+        const sp = new THREE.Sprite(m); sp.position.set(Math.sin(az) * Math.cos(el) * R, GY_KERB + 1.6 + Math.sin(el) * R, Math.cos(az) * Math.cos(el) * R);
+        sp.scale.set(w, w * (0.3 + rr() * 0.12), 1); cityRing.add(sp); pools.push({ q: sp, m, o0: 1, look: 'clouds' }); }
     }
 
     /* THE BICYCLE PARK along the station's south side at the Lorong 25A end (the photograph from the road's end: two-tier racks
@@ -5347,9 +5542,43 @@
         pool((x0 + x1) / 2, 0.003, FZ - 0.75, x1 - x0, 1.4, 0xb8c8e0, 0.07, { map: rectTex, look: 'street' });
       pool(0, GY_WAY + 0.004, (STREET.z0 + STREET.way) / 2, 5.0, 1.9, 0xffb878, 0.14, { look: 'counter' });
       /* the street lamps: their glows and their pools on the road and the pavements */
+      /* (R54: their white strong under each lamp and falling off far round it, as an LED street lamp lays it; the damp air lit round
+         its head) */
       for (const L of LAMPS) { const [hx, hy, hz] = L.head, G = L.sims ? simsG : streetG;
         glow(hx, hy, hz, 1.4, 0xe8f0ff, 0.85, 'street', G);
-        pool(hx, L.py, hz, 10, 10, 0xc8d8f0, 0.26, { look: 'street', parent: G }); }
+        glow(hx, hy - 0.4, hz, 5.5, 0xc8d6f0, 0.11, 'street', G);
+        pool(hx, L.py, hz, 9, 9, 0xdae6f8, 0.42, { look: 'street', parent: G });
+        pool(hx, L.py + 0.002, hz, 24, 24, 0xc4d2ea, 0.13, { look: 'street', parent: G }); }
+      /* (R54) THE FIVE-FOOT WAY'S OWN TUBES left on along the row at night (the café's, the coffee shop's and the minimart's have
+         their own light), each its light on the way's floor, on the shutters and out onto the kerb */
+      { const rr = rng(54130);
+        for (const x of [-5.2, 5.2].concat(ROWB.filter(U => U.i !== 9).map(U => U.cx))) { if (rr() > 0.74) continue;
+          boxW(mTubeOn, x, STREET.soffit - 0.03, 4.1, 1.2, 0.035, 0.05, 63 & ~16);
+          glow(x, STREET.soffit - 0.08, 4.1, 0.9, 0xeef4ff, 0.45, 'street', streetG);
+          pool(x, GY_WAY + 0.007, 4.03, 4.6, 1.9, 0xe4ecf8, 0.2, { look: 'street', parent: streetG });
+          pool(x, 1.6, STREET.z0 + 0.012, 4.6, 3.0, 0xe4ecf8, 0.06, { look: 'street', parent: streetG, rx: 0 });
+          pool(x, GY_ROAD + 0.008, 6.4, 5.0, 2.4, 0xd8e2f0, 0.05, { look: 'street', parent: streetG }); }
+        flush(streetG); }
+      /* (R54) THE FIELD'S PATH LAMPS: park lamps along the footpath at the station's foot every thirty metres, each its lantern's
+         warm light on the path and the grass */
+      { const W = FIELD.walk, y = FIELD.y; let acc = 12;
+        for (let i = 0; i < W.length - 1; i++) { const a = W[i], b = W[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L;
+          for (; acc < L; acc += 30) { const x = a[0] + (b[0] - a[0]) * acc / L + nx * 1.5, z = a[1] + (b[1] - a[1]) * acc / L + nz * 1.5;
+            lathe(mPipeBlack, [[0.08, 0], [0.08, 0.3], [0.055, 0.4], [0.05, 3.8], [0.06, 3.84]], x, y, z, 8);
+            boxW(mTubeOn, x, y + 4.0, z, 0.26, 0.3, 0.26, 63); rbox(mPipeBlack, x, y + 4.19, z, 0.4, 0.08, 0.4, 0.02);
+            glow(x, y + 4.0, z, 1.1, 0xfff0d8, 0.7, 'street', streetG); glow(x, y + 3.6, z, 4.5, 0xffe6c4, 0.1, 'street', streetG);
+            pool(x, y + 0.012, z, 11, 11, 0xffe4c0, 0.3, { look: 'street', parent: streetG }); }
+          acc -= L; }
+        flush(streetG); }
+      /* (R54) THE CITY'S GLOW on the field: a Singapore night's sky, lit from under by the city, lays a faint light on open grass */
+      pool(62, GY_KERB + 0.008, 84, 170, 140, 0x98a890, 0.05, { look: 'clouds', parent: streetG });
+      /* (R54) THE STATION'S LIGHT spilt onto the field along its south side, and onto its footpath */
+      pool(0, 0.016, -STN.wall - 7.5, 2 * STN.end + 10, 15, 0xd8e2f0, 0.08, { map: rectTex, look: 'street', parent: stnG });
+      /* (R54) THE CHURCH LIT: its face toward the field washed by its floodlights, its cross lit on the gable end */
+      pool(91, GY_KERB + 7.0, 107.9, 72, 15, 0xffe4c4, 0.08, { look: 'street', parent: streetG, rx: 0, ry: Math.PI });
+      { const cx = 61.9, cy = GY_KERB + 12.0, Z = 107.86;                 // (between its windows' columns, under its roof's edge)
+        vquadZ(mTubeOn, Z, cx - 0.2, cx + 0.2, cy - 1.9, cy + 1.9, -1, true); vquadZ(mTubeOn, Z - 0.005, cx - 1.0, cx + 1.0, cy + 0.5, cy + 0.9, -1, true);
+        glow(cx, cy, Z - 0.3, 6.0, 0xf4f6ff, 0.22, 'street', streetG); flush(streetG); }
       /* (R52) THE COFFEE SHOP's tubes' light on its floor, its white light out over its five-foot way and onto the road; the
          minimart's glass lit onto its five-foot way */
       for (const [x, , z] of things.kopiTubes) pool(x, GY_WAY + 0.008, z, 3.0, 2.6, 0xe8f2ff, 0.18, { look: 'kopi', parent: streetG });
@@ -5388,11 +5617,11 @@
        `bg`); `worldLook(name)` forces one; `worldLight(what, k)` sets one light from a film or the play (null gives it back) */
     const LOOKS_ON = {
       /* (R52: `kopi` the coffee shop at the row's end, open late and open again at first light; `dawn` the first light's own) */
-      CAFE:   { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0 },
-      STREET: { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0 },
-      LANE:   { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0 },
-      THAI:   { counter: 0, seat: 0, till: 0, street: 0, kopi: 0, dawn: 0, lane: 0, thai: 1 },
-      FIRST:  { counter: 1, seat: 0.6, till: 1, street: 0.35, kopi: 1, dawn: 1, lane: 0.6, thai: 0 }
+      CAFE:   { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0, city: 1, clouds: 1 },
+      STREET: { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0, city: 1, clouds: 1 },
+      LANE:   { counter: 1, seat: 1, till: 1, street: 1, kopi: 1, dawn: 0, lane: 1, thai: 0, city: 1, clouds: 1 },
+      THAI:   { counter: 0, seat: 0, till: 0, street: 0, kopi: 0, dawn: 0, lane: 0, thai: 1, city: 1, clouds: 0 },
+      FIRST:  { counter: 1, seat: 0.6, till: 1, street: 0.35, kopi: 1, dawn: 1, lane: 0.6, thai: 0, city: 1.35, clouds: 0 }
     };
     let lookNameW = 'CAFE';
     const lookOver = {};
@@ -5403,6 +5632,7 @@
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
       for (const L of looked) if (L) { const k = lightK(L.look); L.q.visible = L.on ? k > 0.5 : k <= 0.5; }
       if (things.tillScreen) things.tillScreen.emissiveIntensity = 0.9 * lightK('till');
+      for (const m of cityMats) m.color.setScalar(lightK('city'));      // (R54: the city's painted night, lighter at first light)
       return true;
     }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
@@ -5446,6 +5676,7 @@
       cam.getWorldPosition(_camW);
       const thai = _camW.x > 150;
       thaiG.visible = thai; cafeG.visible = streetG.visible = simsG.visible = mrtG.visible = !thai;
+      cityRing.position.set(_camW.x, 0, _camW.z);                     // (R54: the city to the horizon stands 157 m from the lens, as the sky does)
       laneG.visible = !thai && (_camW.z < CAFE_IN.z0 - 0.05 || _camW.x > STREET.x1 - 0.5);
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
