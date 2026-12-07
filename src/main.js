@@ -3930,8 +3930,19 @@ if (typeof window !== 'undefined') {
 }
 /* a thing's drawn box, at the largest it has been in the last HUD_FIT_MEM ms about where it stands now */
 function hudFitBox(el, now) {
-  const r = el.getBoundingClientRect();
-  if (!(r.width >= 1 && r.height >= 1)) return null;
+  const r0 = el.getBoundingClientRect();
+  if (!(r0.width >= 1 && r0.height >= 1)) return null;
+  /* (WHAT A THING DRAWS, not only its own box: on a desktop a round button carries its name and key beside it, a child
+     that stands outside the circle. Measured by the circle alone, the banner was "clear" of a button whose label it
+     ran under: the desktop sweep of this build. A child that reaches past the box and is really shown widens it) */
+  let L = r0.left, T = r0.top, R = r0.right, Bt = r0.bottom;
+  for (const k of el.children) {
+    const q = k.getBoundingClientRect();
+    if (q.width < 1 || q.height < 1 || (q.left >= L && q.right <= R && q.top >= T && q.bottom <= Bt)) continue;
+    if (!capSeen(k)) continue;
+    L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); Bt = Math.max(Bt, q.bottom);
+  }
+  const r = { left: L, top: T, right: R, bottom: Bt, width: R - L, height: Bt - T };
   let hw = r.width / 2, hh = r.height / 2;
   const m = hudFit.mem.get(el), live = m && now - m.t < HUD_FIT_MEM;
   if (!live || hw >= m.hw - 0.5 || hh >= m.hh - 0.5) hudFit.mem.set(el, { hw: live ? Math.max(hw, m.hw) : hw, hh: live ? Math.max(hh, m.hh) : hh, t: now });
