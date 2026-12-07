@@ -268,25 +268,28 @@
       { k: 'A', text: 'Keep it safe. When Grandmaster Pho is back, go settle it with him.',
         d: { sanity: 6, awareness: 6, wisdom: 18 }, verdict: 'best',
         say: 'He’ll keep his promise. Pho will go with him.',
-        teach: 'If you receive, you must return. He will pay back what he promised, and he will do it with the one who has already given his word to settle it.' },
+        teach: 'If you receive, you must return. He will pay what he owes, openly, with the one who has already given his word to settle it.' },
       { k: 'B', text: 'Go back to the one who made it and settle it yourself.',
         d: { sanity: 3, awareness: 6, wisdom: 9 }, verdict: 'good',
         say: 'I should have let Pho finish first.',
-        teach: 'If you receive, you must return. Wanting to pay it back was right, but Grandmaster Pho had already given his word to settle it, and you went around him.' },
+        teach: 'If you receive, you must return. Wanting to pay what he owed was right, but Grandmaster Pho had already given his word to settle it, and Darren went around him.' },
       { k: 'C', text: 'Just throw it away.',
         d: { sanity: -6, awareness: 3, wisdom: -9 }, verdict: 'bad',
         say: 'Throwing it out made it worse.',
-        teach: 'Never make wishes from unknown sources or spirits lightly. A promise that is owed does not end when the thing is thrown away, and treating it with disrespect only made it worse.' },
+        teach: 'A debt does not end when the thing is thrown away. Throwing it out was one more way of pretending he owed nothing, and treating it with disrespect only made it worse.' },
       /* (R75, 7 Dec 2026: "option 4 should not be to keep it, but to challenge the amulet directly yourself as the player,
          thats why it caused darren to faint after player leaves the shop": his own challenge to it, there and then) */
       { k: 'D', text: 'Leave it to me. I’ll challenge it myself, right now.',
         d: { sanity: -3, awareness: 0, wisdom: -18 }, verdict: 'worst', critical: true,
         say: 'I fought it alone. Darren paid for it.',
-        teach: 'Know your limits, and do not take on what you are not ready for. He had already lost forty-five minutes to it, and Grandmaster Pho had already given his word to settle it. Challenging it alone only turned it on Darren.' }
+        teach: 'Know your limits, and do not take on what you are not ready for. It was only waiting to be paid, and Grandmaster Pho had already given his word to settle it. Challenging it alone only turned it on Darren.' }
     ],
-    /* THE LESSON CARD (the plan's 9, option 1: Chad's pick, R8, "Gift, not mastery"): the case file's own words, both halves,
-       the player's and the friend's. No Pali term (v11.10) */
-    core: 'A gift is not the same as mastery.<br><i>If you receive, you must return.</i>',
+    /* THE LESSON CARD (R70 to R78, 7 Dec 2026: the teachings had drifted from "real spiritual wisdom, dhamma and pali";
+       three options put to him, plan §9.1, and his pick, R77, "Iṇa (debt)", exactly as shown to him): the case file's own
+       words first, then the Pali naming what the story turns on, a debt received, hidden and pressed for, with its sutta
+       (AN 6.45, the Iṇa Sutta, checked at the source). Was R8's "A gift is not the same as mastery. / If you receive, you
+       must return." The four lines under the answers written again around it */
+    core: 'If you receive, you must return. Darren pretended for three years that he owed nothing, and that is when it came to collect.<br><i>Iṇa: what is owed and hidden presses, then hounds (AN 6.45).</i>',
 
     /* THE WORLD (masters/v30.0/parts/b_world.js; the plan's 3 and 10): units metres, y up. Two pocket worlds
        past the lens's far plane (160 m) from each other (v8.9): the café and its street at the origin (the glass front on
