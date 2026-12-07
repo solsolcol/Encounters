@@ -4058,14 +4058,18 @@ function hudFitRead(now, B) {
     let r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
     /* (shown but nothing of it drawn: remembered as it is, so it is not found "moved" on every reading) */
     if (!(q.width >= 1 && q.height >= 1)) { last[u.row.id] = r; continue; }
+    /* (A THING THAT BREATHES IS JUDGED AT ITS LARGEST: the party list's tiles widen and narrow as they call. Read at one
+       moment of that, the list would meet the objective at its widest and clear it at its narrowest, and step down and
+       back up with every call. So the list is taken at the widest it has been lately (it stands against the right edge
+       and only ever moves whole, so its shape is the same wherever it is put). A thing of the top band is not: it
+       wraps when it gives, and what it measured narrow and tall says nothing of it at rest) */
+    if (u.row.band === 'right') { const big = hudFitBox(u.box, now); if (big) r = { l: Math.min(r.l, r.r - (big.r - big.l)), r: r.r, t: r.t, b: r.b }; }
     if (!own && hudFitMeets(r, placed)) {
       r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
       gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
       if (hudFitMeets(r, placed)) breach++;
     }
-    /* (a breathing thing, the calling tile, is kept clear at its largest by those placed after it) */
-    const big = hudFitBox(u.box, now);
-    placed.push(big && u.row.band === 'right' ? { l: Math.min(r.l, r.r - (big.r - big.l)), r: r.r, t: r.t, b: r.b } : r);
+    placed.push(r);
     const q2 = u.box.getBoundingClientRect();
     last[u.row.id] = { l: q2.left, t: q2.top, r: q2.right, b: q2.bottom };
   }

@@ -1331,6 +1331,24 @@ after Start times out, not fails wrong. On a real machine set `REAL_GPU=1` for m
 SwiftShader runs ~1 fps: trust state polls, never stopwatches. The full suite in batches if the shell has a time cap.
 Debug/screenshot one-offs are gitignored by design: write them freely; they die with the session.
 
+**THE HUD'S OWN NET (tools/hud/, v30.0; docs/HUD-LAYOUT-PLAN.md §7 and §8).** A change to the stylesheet, to the HUD's
+scale or to where a HUD thing stands is proved by these, never by "my tests passed" (each runs on the fixture chapter,
+which boots in seconds; each writes one line a case as it comes, goes on from where it stopped, and has a hard limit a
+case):
+- `samedecl.mjs`: every length the build rewrote computes the same as the one written, asked of the browser (`PLANT=1`
+  spoils some on purpose: it must catch them all). The same test is the phone's own check, `dist/hud.html`.
+- `samestyle.mjs`: every element of the page under the stylesheet as rewritten and as written: nothing differs where
+  the scale is 1; only the scaled roots differ where it is under 1.
+- `scalecheck.mjs`: everything drawn on the HUD followed the scale.
+- `hudsweep.mjs` (states in `states.mjs`) and `hudreport.py --vs <baseline>`: every drawn thing against every other, in
+  every game state on every page size: the faults gone, NEW (a regression until explained) and still there; and every
+  box against the baseline's: the same, meant (the game says why), or UNEXPLAINED. A baseline is a sweep of the build
+  before the change (`cp -al dist <snap>` first).
+The registry of what is on the HUD is ONE file, `src/hudlayout.json` (what stays, what gives way and how, what follows
+the 3D picture, which roots follow the scale): the build, main.js and the checks all read it; a new HUD thing is a row
+there, never a rule about a pair of things. A build's snapshots share the disk through hard links only when built with
+`ENC_DISTLINK=1` (a plain build writes 1.4 GB again: the disk filled on 7 Dec 2026).
+
 ## Live targets
 
 - **Netlify (the real site)**: project `masterz-encounters-game` (id 4133ded1-c901-49ac-8a93-0cfd34128e06) →
