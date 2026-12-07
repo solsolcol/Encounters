@@ -9968,8 +9968,25 @@ What the baseline contains, by release:
   measured clean on phone and desktop. LIVE: deploy `6b159931696b0208753c6360`; its phone pictures' follow-up (the driveway's bin
   off ending D's line; the far kerb's lot across from the door parked) `6b159e4b11f651ce8efe64b9`. Learned: a body cast as a
   passer-by is first asked who the player knows it as.
+  BUILD 17 (7 Dec 2026), his R54 ("When i say empty i mean the streets and environments itself, not the people. The
+  environment is still not fully built up with many empty space. And not properly lit"). THE BUILD (masters/v30.0/WORLD.md
+  §11): THE CITY ALL ROUND from OpenStreetMap (masters/v30.0/osm/: the map saved with its contributors' names taken out,
+  city.py reading it into the game's frame; credited in the credits panel, OpenStreetMap contributors, ODbL): 169 real
+  buildings by kind and storeys, painted for the night (housing blocks' corridors lit floor by floor and their void decks,
+  shophouses, flats, offices, factories, temples, houses), the 160 past 150 m pulled in along their line from the café and
+  made smaller by the same share (the lens draws to 160 m: from the café each stands where it does and looks the size it
+  does); a band of far estates and towers to the horizon 157 m from the lens, moved with it; the night sky warmed at the
+  horizon by the city, its low cloud, the haze thinner; the field's clump of trees grown and five more, four along the
+  station's foot; each street lamp's light strong under it and wide round it, the car park's and Lorong 25's lamps, park
+  lamps along the station's foot, the five-foot way's tubes on most of the row, the station's light on the field, the
+  city's faint glow on the grass, the church floodlit with its cross. LIVE: deploy `6b1629a2404ab689fbac380e` (from
+  c97ffe70; 761 served files identical); the sheet v167 (the three credit rows). Learned: the far plane is a wall; a real
+  place past it comes in along its line from where the player stands and is made smaller by the same share, never dropped;
+  and a horizon band that moves with the lens hides where the far plane cuts the world.
 
 ## The sheet, version by version
+
+**v167, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v167.xlsx`, sha256 d878beee...a0a43b3; id `1MMa4YJq19_CqVJxIn9Xuq3DoDVflD8idFPR8X1w5IsI`): made by `textsync export` from the tree of episode 5 chapter 2's build 17 (commit c97ffe70). Against v166: UI TEXT 3 rows added (`credits.osm`, `credits.osmWho`, `credits.osmLink`: the map round Aljunied station credited, R54), nothing else changed. v166 checked first: created 19:49:04.8, modified 19:49:06.1, the conversion itself. Read back by `tools/sheetcmp.py`: 13,376 cells, mismatched 0.
 
 **v166, PUBLISHED 5 Dec 2026** (`masters/v30.0/masterz-text-v166.xlsx`, sha256 12af1d9a...0f03cadc89; id `1yF23Af_3iUHlBlQCUx7AY6h36t8aeq0qGN-u1U5glF8`): made by `textsync export` from the tree of episode 5 chapter 2's build 13 debug (commit e5ca4f8). Against v165, exactly the rows changed: EPISODE 5 eleven rows added (`e5c2.words.objChairs`, `objCoffee`, `objAmulet`, `objSeeDarren`, `objCoffeeTable`, `hotChair`, `hotCoffee`, `hotAmuletShelf`, `hotCoffeeTable`: the closing-up phase, R43; `objLookHim`: his sight on Darren an order of its own, R38 and R44; `phiMeaning`: the one English sentence laid under the Phi's words, R46); VOICE LINES forty rows added (Master Zavier's and Darren's 38 new lines, R31, R34 to R36, R38, R39, R42; Grandmaster Pho's `ph52t5` and `ph52t6`, R44 to R47), `voice.ph52t1` changed (words, where it plays, length 13.2 s: he spoke the Phi's own language) and `voice.zv52c3` retired; every other tab unchanged. 13,367 cells read back (the six word tabs in one `get_spreadsheet` call, VOICE LINES by `get_values`, both saved by the harness to files), mismatched 0.
 

@@ -9571,3 +9571,23 @@ No shadowBlur anywhere: on a phone it is the slow path.
 - A UNIFORM CATMULL-ROM THROUGH UNEVENLY SPACED POINTS FOLDS: where a short turn (4 m) meets a long straight run (60 m) the
   curve overshoots and doubles back (176 degrees within a metre at the junction). Long runs are cut into even pieces first
   (trafDense, 6 m), and the turn per metre is measured along the whole way before it is driven.
+
+## The world past the far plane (v30.0, R54, 7 Dec 2026)
+
+His words: "When i say empty i mean the streets and environments itself, not the people. The environment is still not fully
+built up with many empty space. And not properly lit".
+- THE FAR PLANE IS A WALL (160 m from the lens, every chapter). A real place past it is not dropped and the engine's limit
+  is not moved: it is PULLED IN along its line from where the player stands (the café) to just inside the wall and made
+  smaller by the same share, so from there it stands where it does and looks the size it does; a farther one a little
+  farther in, so nothing swaps order on a line. Its pictures are laid in its REAL metres (a pulled block's windows smaller by
+  its share). The parallax is right only from that one place: from 100 m off (ending D's bus stop) a pulled block looks up
+  to three times its real size, which reads as a nearer, smaller building. Before pulling, list what may not be stood in
+  (the station, a VIADUCT running nearly straight out along a bearing, a road, the church) and drop what lands there.
+- A BAND THAT GOES WITH THE LENS, just inside the far plane (a cylinder 157 m round it, moved every frame as the engine moves
+  the sky), stands behind everything drawn, so it hides where the far plane cuts the ground and anything beyond it. Painted
+  cut out (alphaTest), under no fog, its haze painted in. It is checked by painting it red: from the café's door the
+  field's trees and the station hide most of it, as they hide the real horizon.
+- The real place first: from the café's door the view is the field, its trees and the station, so "built up" there is the
+  trees' size, the lamps along the paths and the light on the grass, not the far city.
+- runtests runs two harnesses at once: under tools/bslot.sh it holds ONE slot but opens TWO browsers. With anything else
+  running, run it with one harness, or alone.

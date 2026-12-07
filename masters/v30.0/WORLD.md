@@ -288,3 +288,47 @@ hawker centre, the row opposite and the two housing slabs of §8 are gone: none 
   one bin by the driveway (9.2, 4.4).
 - THE SOUND: u52car as each Lorong 25A car passes the glass (trafficCues: 20 m short of the café northbound, 6 m short of it
   pulling out southbound), panned from where it is, 0.34 (0.2 under the tug of war).
+
+## 11 · Build 17 (R54, 7 Dec 2026: "When i say empty i mean the streets and environments itself, not the people. The environment is still not fully built up with many empty space. And not properly lit")
+
+- THE CITY ALL ROUND (b_world.js, after BEYOND THE STATION): the map's buildings round the station (OpenStreetMap, ODbL:
+  masters/v30.0/osm/aljunied.osm, its contributors' names taken out; credited in the credits panel), read by
+  masters/v30.0/osm/city.py into the game's frame and laid between the chapter's @@CITY markers by its `--paste`: each
+  [middle x, z, length, depth, turn, height, kind, share, seed]. 169 blocks: 90 shophouses and small buildings, 18 housing
+  blocks, 17 houses, 15 factories, 13 blocks of flats, 8 offices, 8 temples. A block whose far corner is past 150 m from the
+  café (the lens draws to 160 m) is PULLED IN along its line from the café to 138..152 m (farther ones a little farther, so
+  each stays behind a nearer one on its line), every size times the same share, its far corner never past 155 m: from the
+  café each stands where it does and looks the size it does (160 of the 169). Left out: what the chapter builds (the café's
+  row and the row behind it, the church, the school's blocks, Sims Avenue's south side, the row facing Lorong 27), shelters,
+  tiny ones, and any that would stand in the station, its viaducts (19 m either side, to 205 m along), the church, the
+  school or Sims Avenue (13 m either side). The parallax is right only from the café: from the bus stop a pulled block on
+  the south side looks up to three times its real size, which reads as a nearer, smaller building.
+- Its faces: unlit pictures (MeshBasic, the night's own colours, under the fog) laid in the block's REAL metres (a pulled
+  one's windows smaller by its share), each picture a whole number of storeys and bays so it repeats with no seam, each
+  face's start shifted by its seed: a housing block's corridor side (each floor's slab, its corridor's ceiling lit by a lamp
+  a unit, the gates and kitchen windows behind, the parapet lit from above; toward the café), its windows' side (48 % of
+  its units lit), its gable ends, its void deck under its tubes (its first 3 m), the lift's room on its roof; a shophouse's
+  upper floors (each bay its own paint) over its ground floor (the five-foot way's columns and lamps, its boards in plain
+  colours, a third of its shutters up and lit); flats; an office's glass (12 % lit); a factory (10 %, its security lamps); a
+  temple (warm walls, its door lit, red lanterns); a car park's decks; a house. Each kind one material, one mesh: the 169 blocks
+  are 2,726 triangles in 13 draws (counted from the list).
+- THE CITY TO THE HORIZON: a band 30 m high (3 m under the ground to 27 m up) on a cylinder 157 m round the lens, moved with
+  it every frame by the world's tick (as the engine moves the sky), so it is always behind everything drawn and hides where
+  the far plane cuts the ground and the blocks past it; under no fog, its haze painted: far rows all round (4 to 13 m),
+  eight estates of slabs and point blocks with their corridors' and windows' lights (7 to 17 m), slim towers with a red
+  light to the south-west (the city's) and the north-east. One picture 4096 x 256 once round.
+- THE SKY: CAFE and STREET warmed at the horizon (0.50 to 0.58 of the dome: '#4a3e54' and '#524458' at the horizon); the haze
+  thinner (CAFE 0.0048, STREET 0.0058); the night's low cloud (eleven soft warm-grey patches 17 to 39 degrees up, 135 m out
+  on the same ring, look `clouds`: on at night, off at first light).
+- THE FIELD: the clump's seven trees grown (s 0.94 to 1.16: 13 to 16 m across) and five more among them; four along the
+  station's foot; each group its own InstancedMesh, drawn only in view. The city's faint glow on its grass (look `clouds`).
+- THE LIGHT: each street lamp's pool strong under it (9 m, 0.42) and wide (24 m, 0.13), a haze glow round its head; three car
+  park lamps and two more on Lorong 25 (LAMPS); five park lamps along the station's foot every 30 m (4 m posts, warm
+  lanterns, 11 m pools); the five-foot way's tubes on 74 % of the row's dark units (block A's two, block B's but the
+  minimart's), their light on the way's floor, the shutters and the kerb; the station's light along its south side on the
+  field; the church floodlit (a wash on its face toward the field) and its cross lit between its windows' columns.
+- The looks' new keys: `city` (the city's pictures, 1.35 at first light) and `clouds` (0 at first light and in Thailand).
+- The phone, build 17 (390 x 844 at two pixels a point): through the door 788,000 triangles and 184 draws (the trees: each
+  angsana 27,700); through the glass 423,000; the window seat 521,000 (night) and 507,000 (first light); looking up through
+  the door 802,000; the taxi stand 886,000 and 302.
+
