@@ -3700,10 +3700,12 @@ function capObstacles(W, H) {
   return out;
 }
 function capSize(el, mw) {
-  const key = Math.round(mw) + '|' + el.textContent;
+  /* (floored, never rounded: a box half a pixel wider than the stretch it was measured for touched what bounds it, and
+     was lifted over it for that: tools/probes/capsizes.mjs on a 360-wide phone, 7 Dec 2026) */
+  const wpx = Math.floor(mw), key = wpx + '|' + el.textContent;
   let s = capFit.size.get(key);
   if (!s) {
-    el.style.maxWidth = Math.round(mw) + 'px';
+    el.style.maxWidth = wpx + 'px';
     s = { w: el.offsetWidth, h: el.offsetHeight };
     if (capFit.size.size > 48) capFit.size.clear();
     capFit.size.set(key, s);
@@ -3718,9 +3720,10 @@ function capSolve(el, W, H) {
   const ins = capInsets(), obs = capObstacles(W, H);
   const B0 = Math.max(10, ins.b + 4), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
   const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820, 2 * Math.min(cx0 - L0, R0 - cx0)));
+  /* (half a pixel of give: two edges that only touch do not meet) */
   const meets = (cx, w, b, h, soft) => {
     const l = cx - w / 2, r = cx + w / 2, bot = H - b, top = bot - h;
-    for (const o of obs) if ((soft || !o.soft) && l < o.r && r > o.l && top < o.b && bot > o.t) return o;
+    for (const o of obs) if ((soft || !o.soft) && l < o.r - 0.5 && r > o.l + 0.5 && top < o.b - 0.5 && bot > o.t + 0.5) return o;
     return null;
   };
   const a = capSize(el, full);
@@ -3747,7 +3750,7 @@ function capSolve(el, W, H) {
         if (!best || w > best.w + 0.5 || (Math.abs(w - best.w) <= 0.5 && Math.abs(mid - cx0) < Math.abs(best.mid - cx0))) best = { w, mid };
       }
       if (!best || best.w < CAP_MINW) return null;
-      const mw = Math.min(best.w, full), sz = capSize(el, mw);
+      const mw = Math.floor(Math.min(best.w, full)), sz = capSize(el, mw);
       if (sz.h > maxH) return null;
       if (sz.h <= hb + 0.5) return meets(best.mid, sz.w, b, sz.h, soft) ? null : { b, cx: best.mid, mw, h: sz.h, w: sz.w };
       hb = sz.h;
@@ -3782,7 +3785,7 @@ function capSolve(el, W, H) {
 function capFitApply(el, p) {
   el.style.bottom = p.b.toFixed(1) + 'px';
   el.style.left = p.cx.toFixed(1) + 'px';
-  el.style.maxWidth = Math.round(p.mw) + 'px';
+  el.style.maxWidth = Math.floor(p.mw) + 'px';
   document.body.style.setProperty('--capTop', Math.round(p.b + p.h) + 'px');
 }
 function capFitClear() {
