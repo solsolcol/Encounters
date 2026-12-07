@@ -399,7 +399,7 @@ const textZoom = (() => {
    dark theme does, so Samsung's forced dark, which recolours the HUD and dims its pictures (docs/OPEN-ITEMS.md C14), may
    leave it alone: his phone tells. The body keeps `only light`, so nothing the page draws changes by it (the root draws
    nothing of its own: its background is the page's). Everywhere else SAMSUNG is false and neither runs. ?diag says which */
-const SAMSUNG = /\bSamsungBrowser\//.test(navigator.userAgent || '');
+const SAMSUNG = /\bSamsungBrowser[/]/.test(navigator.userAgent || '');
 const samFs = { asked: 0, pending: false, refused: '' };
 function samsungWhole() {
   const d = document;
@@ -3623,6 +3623,182 @@ function captionsFrame() {
      offsetHeight ignores the rise's transform. No earlier chapter offers a spot under a caption, so none of them moves. */
   document.body.style.setProperty('--capTop', Math.round((parseFloat(getComputedStyle(el).bottom) || 0) + el.offsetHeight) + 'px');
   document.body.classList.add('capsOn');
+  capFit.t = -1e9;                  // (v30.0: a new line is fitted on this frame, R73)
+}
+/* v30.0 · THE CAPTION ON A PHONE, FITTED (Chad, 7 Dec 2026, R67, R69 and R73 of docs/V30.0-E5C2-PLAN.md: "you can move
+   that subtitles box all the way to the very bottom , as long as it does not clip into the skill ability buttons at all";
+   "Make sure the layout logic is perfect and does not break in all scenarios and are responsive to changes when there are
+   potentially overlaps or collisions"). On a touch screen (no hover and a coarse pointer: the test shell.html's own rules
+   use, so what is drawn and what is fitted agree), while a caption stands in play (never in a film, never over a minigame:
+   each was laid round where the caption stood there, and both keep it), the box is MEASURED against everything the HUD
+   draws that it could meet (CAP_AVOID: the fight's buttons and party list and count, a weapon's buttons, the bag, the
+   torch, the eye, a chapter's own button, the menu and sound, the LED hint, the loading word, the stick under the thumb,
+   the objective and the stats; and anything given the class `capAvoid`), every one kept CAP_GAP clear, and stands in the
+   first of these that is clear: (1) at the very foot, in the middle; (2) at the very foot, in the widest free stretch
+   beside what stands there, when that leaves it wide and short enough to read (CAP_MINW, CAP_MAXH); (3) in the middle,
+   lifted just over whatever it would meet. The stick is the one SOFT thing: the box steps aside from it at the foot, but
+   is never lifted for it (it comes and goes with every step, and the box would bounce). Read again every CAP_EVERY ms and
+   on every new line, so a button that comes up under a standing caption moves it at once (a short glide); a placement
+   still clear is kept unless a better one is clear too (no flicker from a button's breathing). What stands above a caption
+   (the interact badge, the hint, a refusal, the partner's mark at the edge) reads --capTop, now set from the fitted box. A
+   desktop never matches the test: nothing here runs there, and its caption is exactly as it was. */
+const CAP_TOUCH = typeof matchMedia === 'function' ? matchMedia('(hover:none) and (pointer:coarse)') : null;
+const CAP_AVOID = '#tagHud .tagBtn,#tagParty .tpTile,#tagCount,#weaponHud .wpnBtn,#ammo,.invBtn,.torchBtn,.visionBtn,.cBtn,'
+  + '#menuBtn,#mute,#volWrap,#ledHint,#worldLoad,#stick,#objective .obox,#stats,.capAvoid';
+const CAP_GAP = 8, CAP_EVERY = 120, CAP_MINW = 150;
+const capFit = { on: false, t: -1e9, sig: '', place: null, ins: null, insT: -1e9, meas: null, size: new Map(), now: false,
+  warned: false, seen: 0 };
+if (typeof window !== 'undefined') {
+  window.addEventListener('resize', () => { capFit.t = -1e9; capFit.insT = -1e9; capFit.size.clear(); capFit.place = null; });
+  try { document.fonts && document.fonts.addEventListener('loadingdone', () => { capFit.size.clear(); capFit.t = -1e9; }); } catch (e) { /* (no font events: sizes kept) */ }
+}
+function capInsets() {
+  const now = performance.now();
+  if (capFit.ins && now - capFit.insT < 1000) return capFit.ins;
+  let m = capFit.meas;
+  if (!m) {
+    m = capFit.meas = document.createElement('div');
+    m.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:'
+      + 'env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(m);
+  }
+  const cs = getComputedStyle(m);
+  capFit.insT = now;
+  return (capFit.ins = { top: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0,
+    b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 });
+}
+function capSeen(el) {
+  if (typeof el.checkVisibility === 'function') return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+    const cs = getComputedStyle(e);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || !(parseFloat(cs.opacity) > 0)) return false;
+  }
+  return true;
+}
+function capObstacles(W, H) {
+  const out = [];
+  for (const el of document.querySelectorAll(CAP_AVOID)) {
+    if (!capSeen(el)) continue;
+    let r = el.getBoundingClientRect();
+    /* (the loading word spans the screen's width with its word in the middle: the word is what is drawn) */
+    if (el.id === 'worldLoad') { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
+    if (!(r.width >= 1 && r.height >= 1) || r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
+    /* (the call, TOGETHER, throws its glow and its ripple 30 px past its own edge: that is kept clear too) */
+    const g = CAP_GAP + (el.classList.contains('call') ? 30 : 0);
+    out.push({ l: r.left - g, r: r.right + g, t: r.top - g, b: r.bottom + g, soft: el.id === 'stick' });
+  }
+  return out;
+}
+function capSize(el, mw) {
+  const key = Math.round(mw) + '|' + el.textContent;
+  let s = capFit.size.get(key);
+  if (!s) {
+    el.style.maxWidth = Math.round(mw) + 'px';
+    s = { w: el.offsetWidth, h: el.offsetHeight };
+    if (capFit.size.size > 48) capFit.size.clear();
+    capFit.size.set(key, s);
+  }
+  return s;
+}
+/* the placement: { b, cx, mw, h, w, kind, aside } in CSS px (b the box's foot above the screen's, cx its middle, mw its
+   widest). First the place clear of every HARD thing, in the order (1) the foot's middle, (2) the foot's widest free
+   stretch, (3) lifted in the middle; then the SOFT ones (the stick): stepped aside at that same height when there is room,
+   never lifted for them (kept over the faint ring when there is not) */
+function capSolve(el, W, H) {
+  const ins = capInsets(), obs = capObstacles(W, H);
+  const B0 = Math.max(10, ins.b + 4), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
+  const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820, 2 * Math.min(cx0 - L0, R0 - cx0)));
+  const meets = (cx, w, b, h, soft) => {
+    const l = cx - w / 2, r = cx + w / 2, bot = H - b, top = bot - h;
+    for (const o of obs) if ((soft || !o.soft) && l < o.r && r > o.l && top < o.b && bot > o.t) return o;
+    return null;
+  };
+  const a = capSize(el, full);
+  const maxH = Math.max(a.h, Math.max(124, H * 0.2));
+  /* the widest free stretch at height b for a box h0 tall (the band grows with the box it holds), or null */
+  const stretch = (b, h0, soft) => {
+    let hb = h0;
+    for (let pass = 0; pass < 3; pass++) {
+      const yb = H - b, yt = yb - hb;
+      let free = [[L0, R0]];
+      for (const o of obs) {
+        if ((!soft && o.soft) || !(o.t < yb && o.b > yt)) continue;
+        const nx = [];
+        for (const [x0, x1] of free) {
+          if (o.r <= x0 || o.l >= x1) { nx.push([x0, x1]); continue; }
+          if (o.l > x0) nx.push([x0, o.l]);
+          if (o.r < x1) nx.push([o.r, x1]);
+        }
+        free = nx;
+      }
+      let best = null;
+      for (const [x0, x1] of free) {
+        const w = x1 - x0, mid = (x0 + x1) / 2;
+        if (!best || w > best.w + 0.5 || (Math.abs(w - best.w) <= 0.5 && Math.abs(mid - cx0) < Math.abs(best.mid - cx0))) best = { w, mid };
+      }
+      if (!best || best.w < CAP_MINW) return null;
+      const mw = Math.min(best.w, full), sz = capSize(el, mw);
+      if (sz.h > maxH) return null;
+      if (sz.h <= hb + 0.5) return meets(best.mid, sz.w, b, sz.h, soft) ? null : { b, cx: best.mid, mw, h: sz.h, w: sz.w };
+      hb = sz.h;
+    }
+    return null;
+  };
+  let base = null;
+  /* (1) the very foot, in the middle */
+  if (!meets(cx0, a.w, B0, a.h, false)) base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 1 };
+  /* (2) the very foot, in the widest free stretch beside what stands there */
+  if (!base) { const q = stretch(B0, a.h, false); if (q) base = Object.assign(q, { kind: 2 }); }
+  /* (3) in the middle, lifted just over what it would meet */
+  if (!base) {
+    let b = B0;
+    for (let i = 0; i < 12; i++) { const o = meets(cx0, a.w, b, a.h, false); if (!o) break; b = Math.max(b + 1, H - o.t); }
+    if (b + a.h <= H - Math.max(8, ins.top + 8) && !meets(cx0, a.w, b, a.h, false)) base = { b, cx: cx0, mw: full, h: a.h, w: a.w, kind: 3 };
+  }
+  if (!base) {
+    if (!capFit.warned) { capFit.warned = true; console.warn('[caption] no clear place on this screen: standing at the foot'); }
+    base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 9 };
+  }
+  /* the stick: aside at the same height when there is room */
+  let pick = base;
+  if (meets(base.cx, base.w, base.b, base.h, true)) { const q = stretch(base.b, base.h, true); if (q) pick = Object.assign(q, { kind: base.kind, aside: true }); }
+  /* (a placement standing is kept while it is clear and nothing earlier in the order is: no flicker from a button's
+     breathing; lifted, it may stand a little higher than it must. A new line or a new screen size starts afresh) */
+  const cur = capFit.place;
+  if (cur && !meets(cur.cx, cur.w, cur.b, cur.h, false) && (pick.aside ? !meets(cur.cx, cur.w, cur.b, cur.h, true) : !cur.aside)
+      && cur.kind === pick.kind && (cur.kind !== 3 || (cur.b >= pick.b - 0.5 && cur.b - pick.b < 24))) return cur;
+  return pick;
+}
+function capFitApply(el, p) {
+  el.style.bottom = p.b.toFixed(1) + 'px';
+  el.style.left = p.cx.toFixed(1) + 'px';
+  el.style.maxWidth = Math.round(p.mw) + 'px';
+  document.body.style.setProperty('--capTop', Math.round(p.b + p.h) + 'px');
+}
+function capFitClear() {
+  const el = capPainted.el || $('caption');
+  if (el) { el.style.bottom = ''; el.style.left = ''; el.style.maxWidth = ''; }
+  capFit.on = false; capFit.place = null; capFit.sig = '';
+  document.body.classList.remove('capFit', 'capNow');
+  /* (--capTop back to what the stylesheet's own place gives, for whatever reads it next) */
+  if (el && capPainted.k >= 0) document.body.style.setProperty('--capTop', Math.round((parseFloat(getComputedStyle(el).bottom) || 0) + el.offsetHeight) + 'px');
+}
+function capFitFrame() {
+  const B = document.body;
+  const live = !!(CAP_TOUCH && CAP_TOUCH.matches) && capPainted.k >= 0 && state === 'play'
+    && !B.classList.contains('cine') && !B.classList.contains('evopen');
+  if (!live) { if (capFit.on) capFitClear(); return; }
+  const now = performance.now();
+  if (capFit.on && now - capFit.t < CAP_EVERY) { if (capFit.now && now - capFit.t > 40) { capFit.now = false; B.classList.remove('capNow'); } return; }
+  const el = capPainted.el || $('caption'); if (!el) return;
+  const W = window.innerWidth, H = window.innerHeight;
+  const fresh = !capFit.on || capFit.sig !== el.textContent;
+  if (fresh) { B.classList.add('capNow'); capFit.now = true; capFit.place = null; }
+  const keep = el.style.maxWidth;
+  const p = capSolve(el, W, H);
+  if (!capFit.on || p !== capFit.place || el.style.maxWidth !== keep || fresh) capFitApply(el, p);
+  capFit.place = p; capFit.on = true; capFit.t = now; capFit.sig = el.textContent; capFit.seen++;
+  B.classList.add('capFit');
 }
 function objReset() {
   objQ.length = 0; objBeat = null;
@@ -8928,6 +9104,7 @@ function kitFrame(dt, t, dLookX, dLookY) {
   ledgerFrame();                    // v24.0: the ledger, if it is up or going down (S43)
   flashRun();                       // v8.7: the kit's screen flash, if one was asked for
   captionsFrame();                  // v21.30: the captions, if a chapter asked for any
+  capFitFrame();                    // v30.0: and on a phone, fitted clear of the HUD (R67, R69, R73)
   paintWaypoint();
   paintHotMarks();
   // the decision clock
@@ -12907,10 +13084,10 @@ const ADULT_TAKES = new Set([
   /* E5C1 ADULT END */
   /* E5C2 ADULT BEGIN: v30.0, episode 5 chapter 2 (masters/v30.0/voices/install.py) */
   'zv52o1', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'zv52t1', 'zv52ea1', 'zv52ea2', 'zv52eb1',
-  'zv52eb2', 'zv52ec1', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'zv52o4', 'zv52o5',
-  'zv52o6', 'zv52o7', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9',
-  'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5', 'zv52t2',
-  'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2', 'zv52s3', 'zv52s4',
+  'zv52eb2', 'zv52ec1', 'zv52ed0', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'zv52o4',
+  'zv52o5', 'zv52o6', 'zv52o7', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8',
+  'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5',
+  'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2', 'zv52s3', 'zv52s4',
   /* E5C2 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -18492,18 +18669,18 @@ const STING_SAMPLE = {
   dr52ea1: ['dr52ea1', 1], dr52ea2: ['dr52ea2', 1], zv52ea1: ['zv52ea1', 1], zv52ea2: ['zv52ea2', 1],
   am52eb1: ['am52eb1', 1], ph52eb1: ['ph52eb1', 1], zv52eb1: ['zv52eb1', 1], dr52eb1: ['dr52eb1', 1],
   am52eb2: ['am52eb2', 1], zv52eb2: ['zv52eb2', 1], ph52ec1: ['ph52ec1', 1], zv52ec1: ['zv52ec1', 1],
-  dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], ph52ed1: ['ph52ed1', 1], ph52ed2: ['ph52ed2', 1],
-  zv52ed1: ['zv52ed1', 1], zv52A: ['zv52A', 1], zv52B: ['zv52B', 1], zv52C: ['zv52C', 1], zv52D: ['zv52D', 1],
-  zv52o3: ['zv52o3', 1], dr52o4: ['dr52o4', 1], zv52o4: ['zv52o4', 1], dr52o5: ['dr52o5', 1], zv52o5: ['zv52o5', 1],
-  dr52o6: ['dr52o6', 1], zv52o6: ['zv52o6', 1], dr52o7: ['dr52o7', 1], zv52o7: ['zv52o7', 1], dr52o8: ['dr52o8', 1],
-  zv52o8: ['zv52o8', 1], zv52k3: ['zv52k3', 1], zv52k4: ['zv52k4', 1], zv52k5: ['zv52k5', 1], zv52k6: ['zv52k6', 1],
-  zv52k7: ['zv52k7', 1], zv52k8: ['zv52k8', 1], zv52k9: ['zv52k9', 1], zv52g1: ['zv52g1', 1], zv52g2: ['zv52g2', 1],
-  zv52g3: ['zv52g3', 1], zv52g4: ['zv52g4', 1], zv52g5: ['zv52g5', 1], zv52g6: ['zv52g6', 1], zv52g7: ['zv52g7', 1],
-  zv52c4: ['zv52c4', 1], dr52c1: ['dr52c1', 1], zv52c5: ['zv52c5', 1], zv52t2: ['zv52t2', 1], zv52t3: ['zv52t3', 1],
-  zv52t4: ['zv52t4', 1], zv52s1: ['zv52s1', 1], dr52s2: ['dr52s2', 1], dr52s3: ['dr52s3', 1], zv52s2: ['zv52s2', 1],
-  zv52s3: ['zv52s3', 1], zv52s4: ['zv52s4', 1], dr52s4: ['dr52s4', 1], ph52c1tel: ['ph52c1tel', 1],
-  ph52c2tel: ['ph52c2tel', 1], ph52t1tel: ['ph52t1tel', 1], ph52t2tel: ['ph52t2tel', 1], ph52t5tel: ['ph52t5tel', 1],
-  ph52t6tel: ['ph52t6tel', 1], ph52t3tel: ['ph52t3tel', 1], ph52t4tel: ['ph52t4tel', 1],
+  zv52ed0: ['zv52ed0', 1], dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], ph52ed1: ['ph52ed1', 1],
+  ph52ed2: ['ph52ed2', 1], zv52ed1: ['zv52ed1', 1], zv52A: ['zv52A', 1], zv52B: ['zv52B', 1], zv52C: ['zv52C', 1],
+  zv52D: ['zv52D', 1], zv52o3: ['zv52o3', 1], dr52o4: ['dr52o4', 1], zv52o4: ['zv52o4', 1], dr52o5: ['dr52o5', 1],
+  zv52o5: ['zv52o5', 1], dr52o6: ['dr52o6', 1], zv52o6: ['zv52o6', 1], dr52o7: ['dr52o7', 1], zv52o7: ['zv52o7', 1],
+  dr52o8: ['dr52o8', 1], zv52o8: ['zv52o8', 1], zv52k3: ['zv52k3', 1], zv52k4: ['zv52k4', 1], zv52k5: ['zv52k5', 1],
+  zv52k6: ['zv52k6', 1], zv52k7: ['zv52k7', 1], zv52k8: ['zv52k8', 1], zv52k9: ['zv52k9', 1], zv52g1: ['zv52g1', 1],
+  zv52g2: ['zv52g2', 1], zv52g3: ['zv52g3', 1], zv52g4: ['zv52g4', 1], zv52g5: ['zv52g5', 1], zv52g6: ['zv52g6', 1],
+  zv52g7: ['zv52g7', 1], zv52c4: ['zv52c4', 1], dr52c1: ['dr52c1', 1], zv52c5: ['zv52c5', 1], zv52t2: ['zv52t2', 1],
+  zv52t3: ['zv52t3', 1], zv52t4: ['zv52t4', 1], zv52s1: ['zv52s1', 1], dr52s2: ['dr52s2', 1], dr52s3: ['dr52s3', 1],
+  zv52s2: ['zv52s2', 1], zv52s3: ['zv52s3', 1], zv52s4: ['zv52s4', 1], dr52s4: ['dr52s4', 1],
+  ph52c1tel: ['ph52c1tel', 1], ph52c2tel: ['ph52c2tel', 1], ph52t1tel: ['ph52t1tel', 1], ph52t2tel: ['ph52t2tel', 1],
+  ph52t5tel: ['ph52t5tel', 1], ph52t6tel: ['ph52t6tel', 1], ph52t3tel: ['ph52t3tel', 1], ph52t4tel: ['ph52t4tel', 1],
   ph52ea1tel: ['ph52ea1tel', 1], ph52eb1tel: ['ph52eb1tel', 1], ph52ec1tel: ['ph52ec1tel', 1],
   ph52ed1tel: ['ph52ed1tel', 1], ph52ed2tel: ['ph52ed2tel', 1], am52eb1tel: ['am52eb1tel', 1],
   am52eb2tel: ['am52eb2tel', 1], dr52ed2tel: ['dr52ed2tel', 1],
@@ -18516,6 +18693,7 @@ const STING_SAMPLE = {
   u52bstop: ['u52bstop', 1],        // bed, 18.13 s, cue ~0.55: BUS STOP bed: ending D, an empty bus stop on a wide road late at night
   u52bthai: ['u52bthai', 1],        // bed, 22.13 s, cue ~0.55: THAILAND bed: Pho's small teak room at night, heard through and around the call
   u52bus: ['u52bus', 1],            // fx, 7.79 s, cue ~0.8: the street through the glass / ending A's first bus at first light: a far bus passing; its hit at 3.3 s
+  u52car: ['u52car', 1],            // fx, 5.04 s, cue ~0.34: build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
   u52chair: ['u52chair', 1],        // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52chair_c, loudest 50 ms -16 dBFS)
   u52clock: ['u52clock', 1],        // copy, 8.13 s, cue ~0.7: the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)
   u52creak: ['u52creak', 1],        // fx, 3.89 s, cue ~0.8: the tug of war: the taut line's creak as he pulls (rising); its hit at 3.32 s
@@ -18559,7 +18737,6 @@ const STING_SAMPLE = {
   u52moto: ['u52moto', 1],          // copy, 3.32 s, cue ~0.8: the street: a motorbike passing far off
   u52mrtin: ['u52mrtin', 1],        // fx, 14.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52mrtin_b, loudest 50 ms -20 dBFS)
   u52mrtout: ['u52mrtout', 1],      // fx, 14.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52mrtout_b, loudest 50 ms -20 dBFS)
-  u52car: ['u52car', 1],            // fx, 5.04 s, cue ~0.34: build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
   u52mynah: ['u52mynah', 1],        // copy, 4.01 s, cue ~0.8: ending A: first light, mynas
   u52oof: ['u52oof', 1],            // fx, 1.36 s, cue ~0.8: the tug of war: the breath knocked out of him on a surge held through; its hit at 0.57 s
   u52pant: ['u52pant', 1],          // fx, 6.01 s, cue ~0.8: the call's start: spent against the counter, breathing hard (as after a run); its hit at 4.62 s
@@ -21811,6 +21988,8 @@ window.__enc = { yaw, pitch, stats, groundAt, collideAt: collide, getState: () =
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
                  kit: KIT, kitDebug, interactNow,          // v7.0: the play kit, by state
+                 /* v30.0 (R73): the phone caption's fitted place as the fit last chose it, and the things it measured against */
+                 capFit: () => ({ on: capFit.on, place: capFit.place, obs: capFit.on ? capObstacles(window.innerWidth, window.innerHeight) : [] }),
                  /* v21.9: where a hotspot's mark is on the screen (CSS px), so a probe can tap it as a thumb would */
                  hotMarkAt: (id) => { const h = hotspotList().find(s => s && s.id === id); if (!h) return null;
                    const q = projectTo(h.pos.x, (h.pos.y ?? 1.0) + (h.markY ?? 0.55), h.pos.z);

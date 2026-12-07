@@ -142,10 +142,12 @@
         d: { sanity: -6, awareness: 3, wisdom: -9 }, verdict: 'bad',
         say: 'Throwing it out made it worse.',
         teach: 'Never make wishes from unknown sources or spirits lightly. A promise that is owed does not end when the thing is thrown away, and treating it with disrespect only made it worse.' },
-      { k: 'D', text: 'Keep it. It’s been good for the shop.',
+      /* (R75, 7 Dec 2026: "option 4 should not be to keep it, but to challenge the amulet directly yourself as the player,
+         thats why it caused darren to faint after player leaves the shop": his own challenge to it, there and then) */
+      { k: 'D', text: 'Leave it to me. I’ll challenge it myself, right now.',
         d: { sanity: -3, awareness: 0, wisdom: -18 }, verdict: 'worst', critical: true,
-        say: 'I told him to keep it. I was wrong.',
-        teach: 'If you receive, you must return. He kept the gift and forgot what he owed for it, and that is how all of this began.' }
+        say: 'I fought it alone. Darren paid for it.',
+        teach: 'Know your limits, and do not take on what you are not ready for. He had already lost forty-five minutes to it, and Grandmaster Pho had already given his word to settle it. Challenging it alone only turned it on Darren.' }
     ],
     /* THE LESSON CARD (the plan's 9, option 1: Chad's pick, R8, "Gift, not mastery"): the case file's own words, both halves,
        the player's and the friend's. No Pali term (v11.10) */

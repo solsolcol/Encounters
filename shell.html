@@ -94,6 +94,28 @@ body.cine #caption{bottom:calc(12vh + 10px)}   /* (in a scene: over the letterbo
   #caption{bottom:max(17vh,calc(env(safe-area-inset-bottom) + 96px));padding:9px 16px 10px;border-radius:12px}
   #caption .capMain{font-size:1.26rem} #caption .capSub{font-size:1.02rem}
 }
+/* v30.0 · THE CAPTION ON A PHONE: SMALLER, AND AT THE VERY FOOT, FITTED CLEAR OF THE HUD (Chad, 7 Dec 2026, R67, R69 and
+   R73 of docs/V30.0-E5C2-PLAN.md: "I think the voice subtitles box at the bottom could be made smaller , also make the font
+   size smaller, all universally across all mobile browsers and phones, but unaffected on desktop"; "you can move that
+   subtitles box all the way to the very bottom , as long as it does not clip into the skill ability buttons at all"; "Make
+   sure the layout logic is perfect and does not break in all scenarios and are responsive to changes when there are
+   potentially overlaps or collisions"). On every touch phone and tablet, in every browser (no hover and a coarse pointer;
+   a desktop's mouse never matches, so a desktop and a narrow desktop window stay exactly as they were), the box is tighter
+   and its words about a sixth smaller, and in play it stands at the very foot of the screen. Where exactly is the
+   engine's: main.js capFitFrame measures it against every button and mark the HUD draws and sets its foot, middle and
+   width inline (at the foot in the middle; else at the foot beside what stands there; else just over it), read again
+   several times a second, gliding when something comes up under it (capFit; capNow on a new line: no glide). These rules
+   are its first frame and its fallback. Unmoved: in a film (over the letterbox's bottom bar, as always) and while a
+   minigame is open (each was laid round where the caption stood). The hint line, also at the foot, steps above a caption
+   standing there */
+@media (hover:none) and (pointer:coarse){
+  #caption{padding:5px 12px 6px;border-radius:10px}
+  #caption .capMain{font-size:1.06rem} #caption .capSub{font-size:.86rem;margin-top:2px}
+  body:not(.cine):not(.evopen) #caption{bottom:max(10px,calc(env(safe-area-inset-bottom) + 4px))}
+  body.capFit:not(.cine):not(.evopen) #caption{transition:opacity .32s var(--ease),transform .32s var(--ease),bottom .2s var(--ease),left .2s var(--ease)}
+  body.capFit.capNow:not(.cine):not(.evopen) #caption{transition:opacity .32s var(--ease),transform .32s var(--ease)}
+  body.capsOn:not(.cine):not(.evopen) #hint{bottom:calc(var(--capTop,60px) + 6px)}
+}
 #hudflash{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;
   background:radial-gradient(ellipse at center,transparent 22%,var(--fc,#63D6C8) 130%)}
 #hudflash.on{animation:hudFlash var(--fs,.55s) ease-out}

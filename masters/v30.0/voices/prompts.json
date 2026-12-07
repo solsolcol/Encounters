@@ -288,13 +288,22 @@
   "text": "I should never have told him to throw it away."
  },
  {
+  "key": "zv52ed0",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[determined] Whatever you are, leave him alone. Go back to wherever you came from.",
+  "text": "Whatever you are, leave him alone. Go back to wherever you came from."
+ },
+ {
   "key": "dr52ed1",
   "speaker": "dr",
   "voice_id": "O3B4h9iVPqH69Lunrme0",
   "model": "eleven_v3",
   "takes": 3,
-  "prompt": "[relieved] Okay. I'll just be more careful.",
-  "text": "Okay. I'll just be more careful."
+  "prompt": "[relieved] Eh... is it gone? Feels lighter already.",
+  "text": "Eh... is it gone? Feels lighter already."
  },
  {
   "key": "dr52ed2",
@@ -311,8 +320,8 @@
   "voice_id": "xYmBpJREC3WfqEFpbPvO",
   "model": "eleven_v3",
   "takes": 3,
-  "prompt": "[stern] You told him to keep it? He hasn't paid what he owes. If he keeps it like that, it will keep coming back.",
-  "text": "You told him to keep it? He hasn't paid what he owes. If he keeps it like that, it will keep coming back."
+  "prompt": "[stern] You fought it? It was only waiting for what he promised. I already told it I will settle. Now it is angry, and it went for him.",
+  "text": "You fought it? It was only waiting for what he promised. I already told it I will settle. Now it is angry, and it went for him."
  },
  {
   "key": "ph52ed2",
@@ -329,8 +338,8 @@
   "voice_id": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
   "takes": 3,
-  "prompt": "[regretful] I told him to keep it because the shop was doing well. That was a mistake.",
-  "text": "I told him to keep it because the shop was doing well. That was a mistake."
+  "prompt": "[regretful] I had the ability, and no understanding. I took on something I was not ready for, and Darren was the one who paid for it.",
+  "text": "I had the ability, and no understanding. I took on something I was not ready for, and Darren was the one who paid for it."
  },
  {
   "key": "zv52A",
@@ -365,8 +374,8 @@
   "voice_id": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
   "takes": 3,
-  "prompt": "[haunted] I told him to keep it. I was wrong.",
-  "text": "I told him to keep it. I was wrong."
+  "prompt": "[haunted] I fought it alone. Darren paid for it.",
+  "text": "I fought it alone. Darren paid for it."
  },
  {
   "key": "zv52o3",

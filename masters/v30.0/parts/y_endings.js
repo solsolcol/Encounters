@@ -8,8 +8,9 @@
           called back; his thought
        C  "Just throw it away."  the back lane's bin, the pressure, the amulet up out of the bin, Pho on the phone, the top
           shelf, Darren shaking until he sleeps
-       D  "Keep it. It's been good for the shop."  hung back by the till; the walk to the bus stop; Darren's call, his
-          voice changing; back through the glass; Pho murmuring it away through the phone
+       D  "Leave it to me. I'll challenge it myself, right now." (R75, 7 Dec 2026)  his challenge to the amulet on the table,
+          the café pressing in and the lamp over the counter catching, then still; Darren not sure it is gone; it hung back
+          by the till; the walk to the bus stop; Darren's call; back through the glass; Pho murmuring it away through the phone
      Then the engine's line under the card (zv52A to zv52D: the plan's 7) and the lesson card (DATA.core: the plan's 9).
      EVERY CLOCK is built by tl() from SECS (v5.15: a measured take moves what follows it). TODAY each line is SHOWN as a
      caption on its provisional length over its place's held picture (no take has landed); FILMS cues each take by its
@@ -38,7 +39,9 @@
        LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go)
        (R58, 7 Dec 2026: no spirit's voice after Pho is done: Pho on the phone held to him, quiet, until his eyes are his own
        at @free; the exchange in its language is the call's alone) */
-    D: (() => { const T = tl(0.6, [['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
+    /* (R75: it opens on his challenge: his words to it, the push (the café pressing in, the lamp catching, the glass
+       trembling), the snap and the stillness; then Darren, not sure it is gone, and the rest as it was) */
+    D: (() => { const T = tl(0.6, [['@chal'], [0.5], ['zv52ed0', 0.4], ['@push'], [3.4], ['@hit'], [1.4], ['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
                                    ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
@@ -129,9 +132,20 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52fridge', 0.35);
-    sfx(T.dr52ed1, 'dr52ed1', 1);                                              // "Okay. I'll just be more careful."
     /* (R61, 7 Dec 2026: its music from 0.6 as the other three endings', under his line at the table, not from the shelf) */
     sfx(0.6, 'u52m7endD', 0.5);
+    /* (R75: HIS CHALLENGE. His words to it; the push: the drone and his heart, the lamp over the counter catching, the cups
+       and the glass trembling; the snap as it seems to let go; Darren not sure) */
+    sfx(T.zv52ed0, 'zv52ed0', 1);                                              // "Whatever you are, leave him alone. Go back to wherever you came from."
+    sfx(T.push, 'u52drone', 0.55);
+    sfx(T.push + 0.3, 'u52heart', 0.6);
+    sfx(T.push + 1.3, 'u52heart', 0.65);
+    sfx(T.push + 2.3, 'u52heart', 0.7);
+    sfx(T.push + 0.9, 'u52flicker', 0.45);
+    sfx(T.push + 1.7, 'u52rattle', 0.5);
+    sfx(T.hit, 'u52stcold', 0.6);
+    sfxFade(T.hit, T.hit + 0.6, 'u52drone');
+    sfx(T.dr52ed1, 'dr52ed1', 1);                                              // "Eh... is it gone? Feels lighter already."
     sfx(T.leave, 'u52door', 0.7);
     sfxFade(T.leave, T.leave + 0.8, 'u52fridge');
     sfx(T.leave + 0.3, 'u52bstop', 0.45);
@@ -153,9 +167,9 @@
        black to the room alone; once it has let go, the tired calm comes in under Pho's lines as the night's music goes) */
     sfx(T.ph52ed1 - 1.0, 'u52m6after', 0.42);
     sfxFade(T.ph52ed1 - 1.0, T.ph52ed1 + 4.0, 'u52m7endD');
-    sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
+    sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You fought it? It was only waiting for what he promised. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
-    sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I told him to keep it because the shop was doing well. That was a mistake."
+    sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I had the ability, and no understanding. I took on something I was not ready for, ..."
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m6after');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');

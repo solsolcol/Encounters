@@ -89,21 +89,21 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 79 of 79 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 80 of 80 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv52o1': 2.97, 'zv52o2': 3.85, 'zv52k1': 3.45, 'zv52k2': 5.61, 'zv52c1': 6.89, 'zv52c2': 4.41, 'zv52t1': 2.65,
-    'zv52ea1': 2.09, 'zv52ea2': 6.89, 'zv52eb1': 1.29, 'zv52eb2': 6.25, 'zv52ec1': 2.41, 'zv52ed1': 5.29,
-    'zv52A': 3.29, 'zv52B': 2.17, 'zv52C': 1.77, 'zv52D': 3.13, 'zv52o3': 1.85, 'zv52o4': 1.85, 'zv52o5': 3.45,
-    'zv52o6': 5.13, 'zv52o7': 1.77, 'zv52o8': 1.93, 'zv52k3': 2.41, 'zv52k4': 2.01, 'zv52k5': 2.73, 'zv52k6': 1.51,
-    'zv52k7': 7.21, 'zv52k8': 2.33, 'zv52k9': 1.9, 'zv52g1': 1.57, 'zv52g2': 1.29, 'zv52g3': 2.65, 'zv52g4': 1.21,
-    'zv52g5': 2.33, 'zv52g6': 1.37, 'zv52g7': 2.87, 'zv52c4': 5.77, 'zv52c5': 1.31, 'zv52t2': 3.21, 'zv52t3': 1.37,
-    'zv52t4': 0.89, 'zv52s1': 1.85, 'zv52s2': 5.37, 'zv52s3': 1.41, 'zv52s4': 3.21,
+    'zv52ea1': 2.09, 'zv52ea2': 6.89, 'zv52eb1': 1.29, 'zv52eb2': 6.25, 'zv52ec1': 2.41, 'zv52ed0': 4.81,
+    'zv52ed1': 8.17, 'zv52A': 3.29, 'zv52B': 2.17, 'zv52C': 1.77, 'zv52D': 3.85, 'zv52o3': 1.85, 'zv52o4': 1.85,
+    'zv52o5': 3.45, 'zv52o6': 5.13, 'zv52o7': 1.77, 'zv52o8': 1.93, 'zv52k3': 2.41, 'zv52k4': 2.01, 'zv52k5': 2.73,
+    'zv52k6': 1.51, 'zv52k7': 7.21, 'zv52k8': 2.33, 'zv52k9': 1.9, 'zv52g1': 1.57, 'zv52g2': 1.29, 'zv52g3': 2.65,
+    'zv52g4': 1.21, 'zv52g5': 2.33, 'zv52g6': 1.37, 'zv52g7': 2.87, 'zv52c4': 5.77, 'zv52c5': 1.31, 'zv52t2': 3.21,
+    'zv52t3': 1.37, 'zv52t4': 0.89, 'zv52s1': 1.85, 'zv52s2': 5.37, 'zv52s3': 1.41, 'zv52s4': 3.21,
     /* Grandmaster Pho */
     'ph52c1': 2.66, 'ph52c2': 8.47, 'ph52t1': 13.2, 'ph52t2': 11.06, 'ph52t5': 6.25, 'ph52t6': 4.91, 'ph52t3': 4.87,
-    'ph52t4': 1.7, 'ph52ea1': 10.2, 'ph52eb1': 8.52, 'ph52ec1': 10.61, 'ph52ed1': 8.41, 'ph52ed2': 4.41,
+    'ph52t4': 1.7, 'ph52ea1': 10.2, 'ph52eb1': 8.52, 'ph52ec1': 10.61, 'ph52ed1': 10.01, 'ph52ed2': 4.41,
     /* Darren */
     'dr52o1': 2.54, 'dr52o2': 2.6, 'dr52o3': 17.81, 'dr52s1': 18.31, 'dr52ea1': 3.05, 'dr52ea2': 1.9,
-    'dr52eb1': 5.24, 'dr52ed1': 2.38, 'dr52ed2': 3.2, 'dr52o4': 3.19, 'dr52o5': 3.19, 'dr52o6': 2.25,
+    'dr52eb1': 5.24, 'dr52ed1': 3.28, 'dr52ed2': 3.2, 'dr52o4': 3.19, 'dr52o5': 3.19, 'dr52o6': 2.25,
     'dr52o7': 1.29, 'dr52o8': 1.56, 'dr52c1': 1.62, 'dr52s2': 3.53, 'dr52s3': 0.65, 'dr52s4': 2.19,
     /* The amulet's maker */
     'am52eb1': 10.01, 'am52eb2': 2.09
@@ -142,15 +142,16 @@
     'zv52eb2': ['zv', 'endB', "I'd asked Pho to step in, and then I tried to go around him. I should have let him finish first."],
     'ph52ec1': ['ph', 'endC', "Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back."],
     'zv52ec1': ['zv', 'endC', "I should never have told him to throw it away."],
-    'dr52ed1': ['dr', 'endD', "Okay. I'll just be more careful."],
+    'zv52ed0': ['zv', 'endD', "Whatever you are, leave him alone. Go back to wherever you came from."],
+    'dr52ed1': ['dr', 'endD', "Eh... is it gone? Feels lighter already."],
     'dr52ed2': ['dr', 'endD', "Bro, I don't feel so good. I think it's..."],
-    'ph52ed1': ['ph', 'endD', "You told him to keep it? He hasn't paid what he owes. If he keeps it like that, it will keep coming back."],
+    'ph52ed1': ['ph', 'endD', "You fought it? It was only waiting for what he promised. I already told it I will settle. Now it is angry, and it went for him."],
     'ph52ed2': ['ph', 'endD', "Stay with him tonight. When I come back, we settle it properly."],
-    'zv52ed1': ['zv', 'endD', "I told him to keep it because the shop was doing well. That was a mistake."],
+    'zv52ed1': ['zv', 'endD', "I had the ability, and no understanding. I took on something I was not ready for, and Darren was the one who paid for it."],
     'zv52A': ['zv', 'card', "He'll keep his promise. Pho will go with him."],
     'zv52B': ['zv', 'card', "I should have let Pho finish first."],
     'zv52C': ['zv', 'card', "Throwing it out made it worse."],
-    'zv52D': ['zv', 'card', "I told him to keep it. I was wrong."],
+    'zv52D': ['zv', 'card', "I fought it alone. Darren paid for it."],
     'zv52o3': ['zv', 'open', "No problem. What's going on?"],
     'dr52o4': ['dr', 'open', "Come in first. Help me close up, then we talk."],
     'zv52o4': ['zv', 'close', "Still better than before, right?"],
@@ -204,7 +205,7 @@
     endA: ['ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2'],
     endB: ['am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2'],
     endC: ['ph52ec1', 'zv52ec1'],
-    endD: ['dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1'],
+    endD: ['zv52ed0', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1'],
     card: ['zv52A', 'zv52B', 'zv52C', 'zv52D']
   };
   /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.
@@ -213,7 +214,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4']);
+  const VOICED = new Set(['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'zv52ed0', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ph: "Grandmaster Pho", dr: "Darren", am: "The amulet's maker" };
   /* LINES END */
@@ -276,10 +277,12 @@
         d: { sanity: -6, awareness: 3, wisdom: -9 }, verdict: 'bad',
         say: 'Throwing it out made it worse.',
         teach: 'Never make wishes from unknown sources or spirits lightly. A promise that is owed does not end when the thing is thrown away, and treating it with disrespect only made it worse.' },
-      { k: 'D', text: 'Keep it. It’s been good for the shop.',
+      /* (R75, 7 Dec 2026: "option 4 should not be to keep it, but to challenge the amulet directly yourself as the player,
+         thats why it caused darren to faint after player leaves the shop": his own challenge to it, there and then) */
+      { k: 'D', text: 'Leave it to me. I’ll challenge it myself, right now.',
         d: { sanity: -3, awareness: 0, wisdom: -18 }, verdict: 'worst', critical: true,
-        say: 'I told him to keep it. I was wrong.',
-        teach: 'If you receive, you must return. He kept the gift and forgot what he owed for it, and that is how all of this began.' }
+        say: 'I fought it alone. Darren paid for it.',
+        teach: 'Know your limits, and do not take on what you are not ready for. He had already lost forty-five minutes to it, and Grandmaster Pho had already given his word to settle it. Challenging it alone only turned it on Darren.' }
     ],
     /* THE LESSON CARD (the plan's 9, option 1: Chad's pick, R8, "Gift, not mastery"): the case file's own words, both halves,
        the player's and the friend's. No Pali term (v11.10) */
@@ -399,7 +402,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
      them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
-  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m1sus', 'u52m2dread', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
+  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m1sus', 'u52m2dread', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'zv52ed0', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
@@ -10260,7 +10263,9 @@
       };
     }
 
-    /* D · "Keep it. It's been good for the shop." */
+    /* D · "Leave it to me. I'll challenge it myself, right now." (R75, 7 Dec 2026: "option 4 should not be to keep it, but to
+       challenge the amulet directly yourself as the player, thats why it caused darren to faint after player leaves the
+       shop": it opens on his challenge to the amulet on the table, and the rest is what that brought on Darren) */
     function endD(T) {
       /* (R52: the real stop, 81011 on Sims Avenue round the corner, 51 m east of the junction with Lorong 25A: he waits on its
          pavement past the shelter's west end, clear of its posts, looking back along Sims Avenue to the junction, where a bus would
@@ -10268,9 +10273,17 @@
       const tB = simsAlong(BUS.x, BUS.z), STP = simsAt(tB - 3.4, SIMS.half + 1.3), JN = simsAt(-4, 1.5);
       const STOP = [STP[0], GY_KERB + 1.62, STP[1]];
       const DFLOOR = { x: -1.35, z: -3.45 };
+      let dLit = false;                                                              // (R75: the counter's lamp is the film's while it catches)
       const keys = [
-        /* "Okay. I'll just be more careful.": at the table */
-        { t: 0, name: 'table', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 36, cut: true },   // (R28's checks: fp 40 and fd 33 before; HOLDHEAD)
+        /* (R75) HIS CHALLENGE: the amulet on the table between them, close, from his chair, as he says it ("Whatever you are,
+           leave him alone."); the push, closer in, the picture pressing in from its edges and the lamp over the counter
+           catching; the snap, and the café still again over it a moment before Darren speaks */
+        { t: 0, name: 'chal', eye: [TABLE.x - 0.32, 1.05, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 36, fd: 30, cut: true },
+        { t: T.push, name: 'chal2', eye: [TABLE.x - 0.31, 1.04, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 33, fd: 27.5 },
+        { t: T.hit, name: 'chal3', eye: [TABLE.x - 0.3, 1.03, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 29, fd: 24 },
+        { t: T.hit + 0.8, name: 'chal4', eye: [TABLE.x - 0.3, 1.03, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 28.5, fd: 23.6 },
+        /* "Eh... is it gone? Feels lighter already.": Darren at the table */
+        { t: T.hit + 0.8, name: 'table', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 36, cut: true },   // (R28's checks: fp 40 and fd 33 before; HOLDHEAD)
         /* kept by the till: back on its shelf */
         { t: T.hang, name: 'shelf', eye: [-1.2, 1.45, -3.5], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 36, fd: 30, cut: true },
         { t: T.leave, name: 'shelf2', eye: [-1.25, 1.46, -3.58], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 33, fd: 28 },
@@ -10294,13 +10307,21 @@
         { t: T.end, name: 'inside3', eye: [DFLOOR.x - 0.16, 0.93, DFLOOR.z + 0.52], at: [DFLOOR.x - 0.52, 0.16, DFLOOR.z - 0.02], fp: 42, fd: 35 }
       ];
       return {
-        begin(api, s) { F1.s = s; F1.film = 'endD'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); },
+        begin(api, s) { F1.s = s; F1.film = 'endD'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); dLit = true; },
         frame(t) {
           xtraFilm('endD', t);
           noHands();
           const out = t >= T.leave && t < T.glass;
           f1Look(out || t >= T.glass && t < T.inside ? 'STREET' : 'CAFE');
           WORLD.amuletAt(t < T.hang ? 'table' : 'shelf');
+          /* (R75) THE PUSH, a function of the film's clock: the picture pressed in from its edges as he pushes (to 0.55 over
+             the push, let go in 0.4 s at the snap), and the lamp over the counter catching for two seconds of it (the play's
+             own flicker, its pools dipped by WORLD.light, given back after) */
+          { const pr = smo(c01((t - T.push) / 3.2)) * (1 - smo(c01((t - T.hit) / 0.4)));
+            if (kit && kit.press) kit.press(0.55 * pr, { cine: true });
+            const ft = t - T.push - 0.9, on = ft >= 0 && ft < 2.0;
+            if (on) { const k = 0.25 + 0.75 * (Math.sin(ft * 37) > 0.2 ? 1 : 0.15) * (0.6 + 0.4 * Math.sin(ft * 11.3)); WORLD.light('counter', Math.max(0.12, Math.min(1, k))); dLit = true; }
+            else if (dLit) { WORLD.light('counter', null); dLit = false; } }
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
@@ -10320,7 +10341,7 @@
           else phone2At(false);
           f1Levels();
         },
-        end() { F1.film = ''; phone2Off(); if (kit && kit.chill) kit.chill(0); if (WORLD.frontDoor) WORLD.frontDoor(0); }
+        end() { F1.film = ''; phone2Off(); if (kit && kit.chill) kit.chill(0); if (kit && kit.press) kit.press(0); WORLD.light('counter', null); dLit = false; if (WORLD.frontDoor) WORLD.frontDoor(0); }
       };
     }
     const END_PICS = { A: endA, B: endB, C: endC, D: endD };
@@ -10472,8 +10493,9 @@
           called back; his thought
        C  "Just throw it away."  the back lane's bin, the pressure, the amulet up out of the bin, Pho on the phone, the top
           shelf, Darren shaking until he sleeps
-       D  "Keep it. It's been good for the shop."  hung back by the till; the walk to the bus stop; Darren's call, his
-          voice changing; back through the glass; Pho murmuring it away through the phone
+       D  "Leave it to me. I'll challenge it myself, right now." (R75, 7 Dec 2026)  his challenge to the amulet on the table,
+          the café pressing in and the lamp over the counter catching, then still; Darren not sure it is gone; it hung back
+          by the till; the walk to the bus stop; Darren's call; back through the glass; Pho murmuring it away through the phone
      Then the engine's line under the card (zv52A to zv52D: the plan's 7) and the lesson card (DATA.core: the plan's 9).
      EVERY CLOCK is built by tl() from SECS (v5.15: a measured take moves what follows it). TODAY each line is SHOWN as a
      caption on its provisional length over its place's held picture (no take has landed); FILMS cues each take by its
@@ -10502,7 +10524,9 @@
        LANGUAGE through the phone, twice, until it lets go: the hum is gone; every phrase's words where captions go)
        (R58, 7 Dec 2026: no spirit's voice after Pho is done: Pho on the phone held to him, quiet, until his eyes are his own
        at @free; the exchange in its language is the call's alone) */
-    D: (() => { const T = tl(0.6, [['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
+    /* (R75: it opens on his challenge: his words to it, the push (the café pressing in, the lamp catching, the glass
+       trembling), the snap and the stillness; then Darren, not sure it is gone, and the rest as it was) */
+    D: (() => { const T = tl(0.6, [['@chal'], [0.5], ['zv52ed0', 0.4], ['@push'], [3.4], ['@hit'], [1.4], ['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
                                    ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
@@ -10593,9 +10617,20 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52fridge', 0.35);
-    sfx(T.dr52ed1, 'dr52ed1', 1);                                              // "Okay. I'll just be more careful."
     /* (R61, 7 Dec 2026: its music from 0.6 as the other three endings', under his line at the table, not from the shelf) */
     sfx(0.6, 'u52m7endD', 0.5);
+    /* (R75: HIS CHALLENGE. His words to it; the push: the drone and his heart, the lamp over the counter catching, the cups
+       and the glass trembling; the snap as it seems to let go; Darren not sure) */
+    sfx(T.zv52ed0, 'zv52ed0', 1);                                              // "Whatever you are, leave him alone. Go back to wherever you came from."
+    sfx(T.push, 'u52drone', 0.55);
+    sfx(T.push + 0.3, 'u52heart', 0.6);
+    sfx(T.push + 1.3, 'u52heart', 0.65);
+    sfx(T.push + 2.3, 'u52heart', 0.7);
+    sfx(T.push + 0.9, 'u52flicker', 0.45);
+    sfx(T.push + 1.7, 'u52rattle', 0.5);
+    sfx(T.hit, 'u52stcold', 0.6);
+    sfxFade(T.hit, T.hit + 0.6, 'u52drone');
+    sfx(T.dr52ed1, 'dr52ed1', 1);                                              // "Eh... is it gone? Feels lighter already."
     sfx(T.leave, 'u52door', 0.7);
     sfxFade(T.leave, T.leave + 0.8, 'u52fridge');
     sfx(T.leave + 0.3, 'u52bstop', 0.45);
@@ -10617,9 +10652,9 @@
        black to the room alone; once it has let go, the tired calm comes in under Pho's lines as the night's music goes) */
     sfx(T.ph52ed1 - 1.0, 'u52m6after', 0.42);
     sfxFade(T.ph52ed1 - 1.0, T.ph52ed1 + 4.0, 'u52m7endD');
-    sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You told him to keep it? He hasn't paid what he owes. ..."
+    sfx(T.ph52ed1, 'ph52ed1tel', 1);                                           // "You fought it? It was only waiting for what he promised. ..."
     sfx(T.ph52ed2, 'ph52ed2tel', 1);                                           // "Stay with him tonight. When I come back, we settle it properly."
-    sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I told him to keep it because the shop was doing well. That was a mistake."
+    sfx(T.zv52ed1, 'zv52ed1', 1);                                              // "I had the ability, and no understanding. I took on something I was not ready for, ..."
     fade(T.black, T.end - 0.2, 0, 1);
     sfxFade(T.black, T.end - 0.2, 'u52m6after');
     sfxFade(T.black, T.end - 0.2, 'u52fridge');

@@ -9,7 +9,7 @@
   u52bstop: ['u52bstop', 1],        // bed, 18.13 s, cue ~0.55: BUS STOP bed: ending D, an empty bus stop on a wide road late at night
   u52bthai: ['u52bthai', 1],        // bed, 22.13 s, cue ~0.55: THAILAND bed: Pho's small teak room at night, heard through and around the call
   u52bus: ['u52bus', 1],            // fx, 7.79 s, cue ~0.8: the street through the glass / ending A's first bus at first light: a far bus passing; its hit at 3.3 s
-  u52car: ['u52car', 1],            // fx, 5.04 s, cue ~0.34: build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
+  u52car: ['u52car', 1],            // fx, 5.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
   u52chair: ['u52chair', 1],        // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52chair_c, loudest 50 ms -16 dBFS)
   u52clock: ['u52clock', 1],        // copy, 8.13 s, cue ~0.7: the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)
   u52creak: ['u52creak', 1],        // fx, 3.89 s, cue ~0.8: the tug of war: the taut line's creak as he pulls (rising); its hit at 3.32 s

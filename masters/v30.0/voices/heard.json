@@ -120,24 +120,24 @@
   "heard": "I should never have told him to throw it away."
  },
  "dr52ed1": {
-  "take": "a",
-  "heard": "Okay, I'll just be more careful."
+  "take": "b",
+  "heard": "Eh, is it gone? Feels lighter already."
  },
  "dr52ed2": {
   "take": "a",
   "heard": "Bruh, I don't feel so good. I think it's-"
  },
  "ph52ed1": {
-  "take": "b",
-  "heard": "You told him to keep it. He hasn't paid what he owes. If he keeps it like that, it will keep coming back."
+  "take": "a",
+  "heard": "You fought it? It was only waiting for what he promised. I already told it I will settle. Now it is angry, and it went for him."
  },
  "ph52ed2": {
   "take": "a",
   "heard": "stay with him tonight. When I come back, we settle it properly.\""
  },
  "zv52ed1": {
-  "take": "a",
-  "heard": "I told him to keep it because the shop was doing well. That was a mistake."
+  "take": "b",
+  "heard": "I had the ability and no understanding. I took on something I was not ready for, and Darren was the one who paid for it."
  },
  "zv52A": {
   "take": "c",
@@ -152,8 +152,8 @@
   "heard": "Throwing it out made it worse."
  },
  "zv52D": {
-  "take": "a",
-  "heard": "I told him to keep it. I was wrong."
+  "take": "c",
+  "heard": "I fought it alone. Darren paid for it."
  },
  "zv52o3": {
   "take": "b",
@@ -318,5 +318,9 @@
  "ph52t1": {
   "take": "b",
   "heard": "I talked to it in its own language. There is a tip for the higher beings. There was lucy, and pea for ghosts, lower spirits. This one is pea."
+ },
+ "zv52ed0": {
+  "take": "a",
+  "heard": "Whatever you are, leave him alone. Go back to wherever you came from."
  }
 }

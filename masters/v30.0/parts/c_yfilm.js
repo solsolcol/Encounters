@@ -875,7 +875,9 @@
       };
     }
 
-    /* D · "Keep it. It's been good for the shop." */
+    /* D · "Leave it to me. I'll challenge it myself, right now." (R75, 7 Dec 2026: "option 4 should not be to keep it, but to
+       challenge the amulet directly yourself as the player, thats why it caused darren to faint after player leaves the
+       shop": it opens on his challenge to the amulet on the table, and the rest is what that brought on Darren) */
     function endD(T) {
       /* (R52: the real stop, 81011 on Sims Avenue round the corner, 51 m east of the junction with Lorong 25A: he waits on its
          pavement past the shelter's west end, clear of its posts, looking back along Sims Avenue to the junction, where a bus would
@@ -883,9 +885,17 @@
       const tB = simsAlong(BUS.x, BUS.z), STP = simsAt(tB - 3.4, SIMS.half + 1.3), JN = simsAt(-4, 1.5);
       const STOP = [STP[0], GY_KERB + 1.62, STP[1]];
       const DFLOOR = { x: -1.35, z: -3.45 };
+      let dLit = false;                                                              // (R75: the counter's lamp is the film's while it catches)
       const keys = [
-        /* "Okay. I'll just be more careful.": at the table */
-        { t: 0, name: 'table', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 36, cut: true },   // (R28's checks: fp 40 and fd 33 before; HOLDHEAD)
+        /* (R75) HIS CHALLENGE: the amulet on the table between them, close, from his chair, as he says it ("Whatever you are,
+           leave him alone."); the push, closer in, the picture pressing in from its edges and the lamp over the counter
+           catching; the snap, and the café still again over it a moment before Darren speaks */
+        { t: 0, name: 'chal', eye: [TABLE.x - 0.32, 1.05, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 36, fd: 30, cut: true },
+        { t: T.push, name: 'chal2', eye: [TABLE.x - 0.31, 1.04, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 33, fd: 27.5 },
+        { t: T.hit, name: 'chal3', eye: [TABLE.x - 0.3, 1.03, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 29, fd: 24 },
+        { t: T.hit + 0.8, name: 'chal4', eye: [TABLE.x - 0.3, 1.03, TABLE.z - 0.05], at: [TABLE.x + 0.06, 0.76, TABLE.z + 0.05], fp: 28.5, fd: 23.6 },
+        /* "Eh... is it gone? Feels lighter already.": Darren at the table */
+        { t: T.hit + 0.8, name: 'table', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 36, cut: true },   // (R28's checks: fp 40 and fd 33 before; HOLDHEAD)
         /* kept by the till: back on its shelf */
         { t: T.hang, name: 'shelf', eye: [-1.2, 1.45, -3.5], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 36, fd: 30, cut: true },
         { t: T.leave, name: 'shelf2', eye: [-1.25, 1.46, -3.58], at: [SHELF.x + 0.02, 1.45, -4.6], fp: 33, fd: 28 },
@@ -909,13 +919,21 @@
         { t: T.end, name: 'inside3', eye: [DFLOOR.x - 0.16, 0.93, DFLOOR.z + 0.52], at: [DFLOOR.x - 0.52, 0.16, DFLOOR.z - 0.02], fp: 42, fd: 35 }
       ];
       return {
-        begin(api, s) { F1.s = s; F1.film = 'endD'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); },
+        begin(api, s) { F1.s = s; F1.film = 'endD'; F1.lit = ''; F1.api = api; noHands(); endBase(); if (WORLD.clock) WORLD.clock('11:20'); dLit = true; },
         frame(t) {
           xtraFilm('endD', t);
           noHands();
           const out = t >= T.leave && t < T.glass;
           f1Look(out || t >= T.glass && t < T.inside ? 'STREET' : 'CAFE');
           WORLD.amuletAt(t < T.hang ? 'table' : 'shelf');
+          /* (R75) THE PUSH, a function of the film's clock: the picture pressed in from its edges as he pushes (to 0.55 over
+             the push, let go in 0.4 s at the snap), and the lamp over the counter catching for two seconds of it (the play's
+             own flicker, its pools dipped by WORLD.light, given back after) */
+          { const pr = smo(c01((t - T.push) / 3.2)) * (1 - smo(c01((t - T.hit) / 0.4)));
+            if (kit && kit.press) kit.press(0.55 * pr, { cine: true });
+            const ft = t - T.push - 0.9, on = ft >= 0 && ft < 2.0;
+            if (on) { const k = 0.25 + 0.75 * (Math.sin(ft * 37) > 0.2 ? 1 : 0.15) * (0.6 + 0.4 * Math.sin(ft * 11.3)); WORLD.light('counter', Math.max(0.12, Math.min(1, k))); dLit = true; }
+            else if (dLit) { WORLD.light('counter', null); dLit = false; } }
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
@@ -935,7 +953,7 @@
           else phone2At(false);
           f1Levels();
         },
-        end() { F1.film = ''; phone2Off(); if (kit && kit.chill) kit.chill(0); if (WORLD.frontDoor) WORLD.frontDoor(0); }
+        end() { F1.film = ''; phone2Off(); if (kit && kit.chill) kit.chill(0); if (kit && kit.press) kit.press(0); WORLD.light('counter', null); dLit = false; if (WORLD.frontDoor) WORLD.frontDoor(0); }
       };
     }
     const END_PICS = { A: endA, B: endB, C: endC, D: endD };

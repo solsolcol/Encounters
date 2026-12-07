@@ -7,11 +7,18 @@
    lowest of his hands where they are over the table. DX moves the table (and his cup with it) that far along x to try a
    place before it is built. So a window of a take, or a place, is chosen by number.
      ENC_DIST=<snapshot> CHROMIUM_PATH=... [TAKES=Sitting_Answering_Questions,Chair_Sit_Idle_M] [STEP=0.1] [DX=0,-0.1,-0.18]
-       [TOP_T=0.03] sh tools/bslot.sh node tools/probes/e5c2talk.mjs */
+       [TOP_T=0.03] sh tools/bslot.sh node tools/probes/e5c2talk.mjs
+   BLEND=1 (v30.0, R74, 7 Dec 2026: "darren hands clips through the table when calling the other master on the phone"): the
+   films ease him from his rest (Chair_Sit_Idle_M, his hands on his thighs, UNDER the table's top) into his talk
+   (Sitting_Answering_Questions from 2.0 s, his hands over it) and back, and a blend of the two carried his hands through the
+   top's edge, 4.8 cm (endings A, B and D; neither take alone goes in more than 2 mm). With BLEND=1 each DX is read over the
+   blend itself as the films pose it: the talk's weight W from 0.05 to 0.95, the talk at 2.0 to 9.0 s, the rest at 0.5, 2.0
+   and 4.0 s: the deepest in the top and where, so the table's place is chosen by number */
 import { chromium } from 'playwright';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const TAKES = (process.env.TAKES || 'Sitting_Answering_Questions,Chair_Sit_Idle_M').split(',');
 const STEP = +(process.env.STEP || 0.1), DX = (process.env.DX || '0').split(',').map(Number), TOP_T = +(process.env.TOP_T || 0.03);
+const BLEND = process.env.BLEND === '1';
 /* THINGS=a,b,..: also each named thing of the world (its drawn box where it stands now), his hands' nearest approach to it
    (negative: inside, by the shallower way out); CUP=x,z;x,z: his cup tried at those places on the table (in the table's own
    frame, where it stands at 0.2,0.08) */
@@ -33,7 +40,7 @@ await p.evaluate(() => window.__enc.stage.setPhase('sit'));
 await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 600000, polling: 300 });
 await p.waitForFunction(() => { const C = window.__enc.stage.dbg.cast; return C && C.darren && C.darren.ready; }, null, { timeout: 600000, polling: 300 });
 await p.evaluate(() => new Promise(r => { let k = 0; const f = () => (++k >= 8 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
-const out = await p.evaluate(([TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS]) => {
+const out = await p.evaluate(([TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS, BLEND]) => {
   const S = window.__enc.stage, P = S.dbg.cast.darren, F = S.dbg.fn, W = S.plan.WORLD.things, TB = S.plan.TABLE;
   const V3 = P.group.position.constructor, v = new V3(), tw = new V3(), cw = new V3();
   const takes = Object.keys(P.acts);
@@ -67,6 +74,12 @@ const out = await p.evaluate(([TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS]) => {
   if (GLASS.length && gl) gl.visible = true;
   for (const [gx, gz] of glasses) { if (gl && g0) gl.position.set(g0.x + gx, g0.y, g0.z + gz);
   for (const [cx, cz] of cups) for (const dx of DX) { tg.position.x = x0 + dx; W.cupDarren.position.set(cx, cup0.y, cz);
+    if (BLEND) { const rows = [];
+      for (const rT of [0.5, 2.0, 4.0]) for (let tt = 2.0; tt <= 9.0 + 1e-6; tt += 0.25) for (let wk = 0.05; wk < 0.951; wk += 0.05) {
+        F.pose(P, 'Sitting_Answering_Questions', tt, true, 'Chair_Sit_Idle_M', 1 - wk, rT); rows.push([+rT.toFixed(2), +tt.toFixed(2), +wk.toFixed(2), ...measure()]); }
+      const worst = rows.reduce((a, r) => (r[4] > a[4] ? r : a), rows[0]);
+      res['BLEND dx ' + dx] = { len: rows.length, rows: [], worst, inTop: rows.filter(r => r[5] > 0).length, deep1: rows.filter(r => r[4] > 0.01).length };
+      continue; }
     for (const name of TAKES) { if (!P.acts[name]) { res[dx + ' ' + name] = 'NO SUCH TAKE'; continue; }
       const len = P.acts[name].getClip().duration, rows = [];
       for (let t = 0; t <= len + 1e-6; t += STEP) { F.pose(P, name, t, false); rows.push([+t.toFixed(2), ...measure()]); }
@@ -75,11 +88,12 @@ const out = await p.evaluate(([TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS]) => {
   W.cupDarren.position.copy(cup0);
   tg.position.x = x0;
   return { takes, res, table: [tw.x, tw.z], top: TB.top, r: TB.r };
-}, [TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS]);
+}, [TAKES, STEP, DX, TOP_T, THINGS, CUP, GLASS, BLEND]);
 console.log('TAKES OF HIS', out.takes.join(', '));
 console.log('table at', JSON.stringify(out.table), 'top', out.top, 'r', out.r, '(each row: t, hands least x, deepest in the top, points in it, hand to cup side, hand points in the cup, hands lowest over the table)');
 for (const [k, R] of Object.entries(out.res)) {
   if (typeof R === 'string') { console.log(k, R); continue; }
+  if (R.worst) { console.log('==', k, 'poses', R.len, '| with points in the top', R.inTop, '| deeper than 1 cm', R.deep1, '| worst [rest t, talk t, W, least x, deepest, points, ...]', JSON.stringify(R.worst)); continue; }
   const bad = R.rows.filter(r => r[2] > 0 && r[2] > 0 || r[5] > 0);
   console.log('==', k, 'len', R.len, 'rows', R.rows.length, '| least x', Math.min(...R.rows.map(r => r[1])), '| in the top at', bad.filter(r => r[3] > 0).length, 'moments, deepest', Math.max(...R.rows.map(r => r[2])),
               '| in the cup at', R.rows.filter(r => r[5] > 0).length, 'moments | nearest the cup', Math.min(...R.rows.map(r => r[4])));
