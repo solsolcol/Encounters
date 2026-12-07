@@ -3897,7 +3897,11 @@ function capFitFrame() {
             read, it goes down to just under what blocks it and looks again. It never jumps sideways across another
             thing (the first cut took the widest stretch anywhere, and the fight's count sprang to the screen's left
             edge when the objective under it grew: seen in the sweep's picture);
-     right  the free stretch up and down its own column is found; it goes to the place nearest its rest that holds it.
+     foot   the same as top, UP: a thing that rests above the foot (the refusal's words) goes up to just over what
+            blocks it;
+     right  the free stretch up and down its own column is found; it goes to the place nearest its rest that holds it;
+     own    placed by its own code (the subtitle's fit, above): never moved here, and from its row on it is one more
+            placed thing the later rows give way to.
    A give is a custom property on the thing's own host (--fitDy, --fitL, --fitR, --fitX), read by the host's own rule in
    shell.html with today's place as the fallback. One pass, in order: a thing depends only on those before it, so nothing
    can go round in circles. Read every HUD_FIT_EVERY ms from the things' own boxes, solved again only when what is on
@@ -3930,14 +3934,18 @@ function hudFitMeets(q, placed) {
   for (const p of placed) if (q.l < p.r + G && q.r > p.l - G && q.t < p.b + G && q.b > p.t - G) return p;
   return null;
 }
-function hudFitUnset(host) { const st = host.style; st.removeProperty('--fitDy'); st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitX'); }
+function hudFitUnset(host) { const st = host.style; st.removeProperty('--fitDy'); st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitX'); st.removeProperty('--fitTx'); }
 function hudFitClear() {
   if (!hudFit.on) return;
-  for (const row of HUD_LAYOUT.fit) { const host = document.querySelector(row.host); if (host) hudFitUnset(host); }
+  for (const row of HUD_LAYOUT.fit) { const host = row.band !== 'own' && document.querySelector(row.host); if (host) hudFitUnset(host); }
   hudFit.on = false; hudFit.sig = ''; hudFit.breach = 0; hudFit.gave = {}; hudFit.last = {};
 }
-/* the top band's give: centred in the free stretch that holds its own middle, at its height; down when there is none */
-function hudFitTop(u, r0, placed, W, H, ins) {
+/* the top band's give: centred in the free stretch that holds its own middle, at its height; down when there is none.
+   `up` (the foot band): the same read upside down, so the thing goes UP to just over what blocks it. Worked in a page
+   turned over (y measured from the foot) so the two are one piece of code */
+function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
+  const flip = (q) => (up ? { l: q.l, r: q.r, t: H - q.b, b: H - q.t } : q);
+  const r0 = flip(r0in), placed = up ? placedIn.map(flip) : placedIn;
   const st = u.host.style, G = HUD_FIT_GAP * hudScale.k, L0 = Math.max(G, ins.l + G), R0 = W - Math.max(G, ins.r + G);
   const w0 = r0.r - r0.l, minW = Math.min(w0, 150 * hudScale.k), limit = H * 0.7, mid = (r0.l + r0.r) / 2;
   let top = r0.t, h = r0.b - r0.t, r = r0;
@@ -3952,14 +3960,18 @@ function hudFitTop(u, r0, placed, W, H, ins) {
     for (const c of cuts) { if (c[0] > x) take(x, Math.min(c[0], R0)); x = Math.max(x, c[1]); if (x >= R0) break; }
     if (x < R0) take(x, R0);
     if (best) {
-      st.setProperty('--fitDy', (top - r0.t).toFixed(1) + 'px');
+      /* (--fitDy is how far DOWN the page: a thing sent up has it negative. --fitL and --fitR: the stretch, for a layer
+         whose box is centred and wraps inside it. --fitX: the stretch's middle, for a thing placed by its own middle.
+         --fitTx: the least sideways step that brings a thing that does not wrap inside the stretch) */
+      st.setProperty('--fitDy', ((up ? -1 : 1) * (top - r0.t)).toFixed(1) + 'px');
       st.setProperty('--fitL', best[0].toFixed(1) + 'px'); st.setProperty('--fitR', (W - best[1]).toFixed(1) + 'px');
       st.setProperty('--fitX', ((best[0] + best[1]) / 2).toFixed(1) + 'px');
+      st.setProperty('--fitTx', (Math.min(Math.max(mid, best[0] + w0 / 2), Math.max(best[0] + w0 / 2, best[1] - w0 / 2)) - mid).toFixed(1) + 'px');
       const q = u.box.getBoundingClientRect();
-      r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
+      r = flip({ l: q.left, r: q.right, t: q.top, b: q.bottom });
       /* (wrapped taller inside the stretch: the band it needs is taller, so that band is looked at again) */
       if (r.b - r.t > h + 0.5) { h = r.b - r.t; continue; }
-      return r;
+      return flip(r);
     }
     /* (no stretch wide enough at this height: down to just under whichever thing in the way ends first) */
     let next = Infinity;
@@ -3967,7 +3979,7 @@ function hudFitTop(u, r0, placed, W, H, ins) {
     if (!(next < Infinity)) break;
     top = next;
   }
-  return r;
+  return flip(r);
 }
 /* the right band's give: up or down its own column, to the place nearest its rest that holds it */
 function hudFitRight(u, r0, placed, W, H, ins) {
@@ -4025,13 +4037,14 @@ function hudFitFrame() {
   let breach = 0;
   for (const u of units) {
     if (!u.host) continue;
-    hudFitUnset(u.host);
+    const own = u.row.band === 'own';
+    if (!own) hudFitUnset(u.host);
     if (!u.on) continue;
     const q = u.box.getBoundingClientRect();
     let r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
     if (!(q.width >= 1 && q.height >= 1)) continue;
-    if (hudFitMeets(r, placed)) {
-      r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins);
+    if (!own && hudFitMeets(r, placed)) {
+      r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
       gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
       if (hudFitMeets(r, placed)) breach++;
     }

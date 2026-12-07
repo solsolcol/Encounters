@@ -29,9 +29,12 @@ shell = (d / 'shell.html').read_text()
 import sys, os, collections
 sys.path.insert(0, str(d / 'tools' / 'hud'))
 import unitize as _unitize
+_udecls = []
 if os.environ.get('ENC_NO_UNITIZE') != '1':
     _ust = collections.Counter()
+    _unitize.LOG = _udecls          # (every declaration changed, kept for the phone's own check: dist/hud.html below)
     shell = _unitize.unitize_shell(shell, _ust)
+    _unitize.LOG = None
     print('unitize: %d lengths in %d properties follow the one scale (HUD roots: %d)' % (sum(_ust.values()), len(_ust), len(_unitize.HUD_ROOTS)))
 bundle = (d / 'bundle.js').read_text()
 src = (d / 'src' / 'main.js').read_text()
@@ -1415,6 +1418,52 @@ print(f'  preload for {BOOT}: logo + {", ".join(preload_keys)}'
                     + ''.join(f'<script defer src="{c}"></script>\n' for c in ch_outs)
                     + f'<script defer src="{js_out}"></script>')
     + '\n</body>\n</html>\n')
+
+# v30.0 (docs/HUD-LAYOUT-PLAN.md §3 G): THE PHONE'S OWN CHECK, dist/hud.html. No lab here can run a real Samsung Internet
+# or a real Safari, so the one question that depends on the browser's own engine is put to the browser itself, on the
+# phone, by one tap: does every length the build rewrote (calc(46 * var(--u)) for 46px) compute to what was written?
+# tools/hud/samedecl.js is the same test the lab runs (samedecl.mjs), inlined with the list of every rewritten
+# declaration; the page says the answer in one plain line, with the page's real size (what the browser's own bars
+# leave of the screen), which is what the HUD's scale is worked out from. Nothing of the game loads; it changes nothing.
+if _udecls:
+    _seen = set(); _rows = []
+    for _sel, _prop, _plain, _new in _udecls:
+        if (_prop, _plain) in _seen: continue
+        _seen.add((_prop, _plain)); _rows.append({'sel': '', 'prop': _prop, 'plain': _plain, 'new': _new})
+    _sd = (d / 'tools' / 'hud' / 'samedecl.js').read_text()
+    (dist / 'hud.html').write_text(
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">\n'
+        '<title>Screen check</title>\n'
+        '<style>:root{--u:1px;--uk:1}html,body{margin:0;background:#07080B;color:#E8E2D4;font:16px/1.5 system-ui,sans-serif}'
+        'main{padding:28px 20px;max-width:560px;margin:0 auto}h1{font-size:20px;margin:0 0 14px}'
+        '#ans{font-size:19px;font-weight:600;margin:18px 0;padding:14px 16px;border-radius:10px;background:#12151c}'
+        '#ans.ok{border:1px solid #58c48c;color:#bff0d6}#ans.bad{border:1px solid #ff6a55;color:#ffd0c8}'
+        'dl{margin:0;font-size:14px;opacity:.86}dt{opacity:.62;margin-top:10px}dd{margin:0;word-break:break-word}'
+        'p{font-size:14px;opacity:.8}a{color:#ffb367}</style>\n</head>\n<body>\n<main>\n'
+        '<h1>Screen check</h1>\n'
+        '<p>This checks that your browser reads the sizes in the game&rsquo;s screen layout exactly as they were designed. '
+        'It takes a moment and changes nothing.</p>\n'
+        '<div id="ans">Checking&hellip;</div>\n'
+        '<dl><dt>Your page here</dt><dd id="pg"></dd><dt>Your screen</dt><dd id="sc"></dd>'
+        '<dt>Text size setting</dt><dd id="tz"></dd><dt>Browser</dt><dd id="ua"></dd><dt>Code</dt><dd id="code"></dd></dl>\n'
+        '<p>If the box above is not green, please send a screenshot of this whole page.</p>\n'
+        '<p><a href="./">Back to the game</a></p>\n</main>\n'
+        '<script>' + _sd + '</script>\n'
+        '<script>var DECLS=' + json.dumps(_rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
+        '(function(){function g(i){return document.getElementById(i)}\n'
+        'var d=document.createElement("div");d.style.cssText="position:absolute;left:0;top:-9999px;visibility:hidden;font-size:100px;line-height:1;margin:0;padding:0;border:0";d.textContent="M";document.body.appendChild(d);var z=d.offsetHeight/100;d.remove();\n'
+        'g("pg").textContent=innerWidth+" x "+innerHeight+" points";\n'
+        'g("sc").textContent=screen.width+" x "+screen.height+" points, "+(window.devicePixelRatio||1)+" pixels to a point";\n'
+        'g("tz").textContent=Math.abs(z-1)<0.02?"normal":"x "+z.toFixed(2);\n'
+        'g("ua").textContent=navigator.userAgent;\n'
+        'var r;try{r=window.__sameDecl(DECLS)}catch(e){r={n:DECLS.length,bad:[{prop:"(the check itself failed)",plain:String(e&&e.message||e)}],err:1}}\n'
+        'var a=g("ans"),n=r.n,b=r.bad.length;\n'
+        'if(!b&&r.u==="1px"&&r.uk==="1"){a.className="ok";a.textContent="All good. Your browser reads all "+n+" sizes exactly as designed."}\n'
+        'else{a.className="bad";a.textContent=b?("Your browser reads "+b+" of "+n+" sizes differently."):"Your browser did not take the layout\u2019s base size."}\n'
+        'g("code").textContent="v' + VERSION + ' n"+n+" b"+b+" u"+r.u+" k"+r.uk+(b?" | "+r.bad.slice(0,6).map(function(x){return x.prop+":"+x.plain+" => "+x.b}).join(" ; "):"");\n'
+        '})();</script>\n</body>\n</html>\n')
+    print(f'  hud.html: the phone\'s own check of {len(_rows)} rewritten declarations')
 
 # fingerprinted files may be cached forever; index.html rides Netlify's
 # default etag revalidation so an update reaches players at once

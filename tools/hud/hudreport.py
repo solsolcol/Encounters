@@ -59,3 +59,29 @@ if vs:
         for k, n, m in worse: print('  %-7s %s | %s: %d pages now, %d before; new: %s' % (k[0], k[1], k[2], n, m, sorted(T[k]['cases'] - B[k]['cases'])[:5]))
 else:
     show(list(T), 'FAULTS')
+
+# WHAT MOVED, against the baseline, thing by thing (the page's exact boxes before and after). A case of the new build
+# says its own scale (k) and what its placing logic moved (fit.gave). So every case falls in one of three:
+#   the same        every thing's box as it was
+#   meant           boxes differ and the game says why (the scale is under 1 there, or a thing gave way)
+#   UNEXPLAINED     boxes differ, the scale is 1 and nothing gave way: a change nobody asked for, until explained
+if vs:
+    base = {(r['state'], r['w'], r['h']): r for r in load([vs]) if not r.get('dnf')}
+    same = meant = 0; odd = []
+    for r in rows:
+        if r.get('dnf'): continue
+        b = base.get((r['state'], r['w'], r['h']))
+        if not b: continue
+        ub = {u['name']: u['box'] for u in b['units'] if not u.get('world')}
+        un = {u['name']: u['box'] for u in r['units'] if not u.get('world')}
+        diff = [(n, ub.get(n), un.get(n)) for n in sorted(set(ub) | set(un)) if ub.get(n) != un.get(n)]
+        # (a thing's reach can differ by a pixel between two runs where a number is mid-way through rising: over 1 px counts)
+        diff = [d for d in diff if d[1] is None or d[2] is None or max(abs(x - y) for x, y in zip(d[1], d[2])) > 1]
+        if not diff: same += 1; continue
+        gave = (r.get('fit') or {}).get('gave') or {}
+        if (r.get('k') or 1) < 1 or gave: meant += 1
+        else: odd.append((r['state'], r['w'], r['h'], diff[:4]))
+    print('\nBOXES AGAINST THE BASELINE: %d cases the same to the pixel; %d differ where the game says why (its scale under 1, or a thing gave way); UNEXPLAINED: %d' % (same, meant, len(odd)))
+    for st, w, h, d in odd[:25]:
+        print('  %s %dx%d' % (st, w, h))
+        for n, x, y in d: print('       %s: %s -> %s' % (n, x, y))
