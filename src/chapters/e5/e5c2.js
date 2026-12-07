@@ -7891,7 +7891,7 @@
        its colour black and its strength its alpha), which the vision LAYS over its negative by that strength (src/vision.js:
        "LAID ON, never added"), with the soft halo of that picture's smaller levels round it: a black puff lays black. As
        thick as the dark over him (AURA.want[0]: faint behind his counter, full once it has him, swelling as it speaks,
-       thinning as Pho's gold lifts it in the call, gone after): eight torn puffs curling off his forehead and sixteen wound
+       thinning as Pho's gold lifts it in the call, gone after): eight torn puffs curling off his forehead and twenty wound
        round his head as the lens sees it, each drifting a little out as it fades, on their own clock (wall time in play; the call's clock in the
        call, so a seek lands on the same picture: v6.4). Read from his head's own bones as headSpot reads the forehead
        (c_play.js): Head, its crown (head_end) and his face (headfront). Never drawn outside the vision: the world's lens
@@ -7900,7 +7900,7 @@
     const _smH = new THREE.Vector3(), _smE = new THREE.Vector3(), _smF = new THREE.Vector3(), _smU = new THREE.Vector3(), _smO = new THREE.Vector3(),
           _smP = new THREE.Vector3(), _smC = new THREE.Vector3(), _smFh = new THREE.Vector3(), _smEye = new THREE.Vector3(),
           _smV = new THREE.Vector3(), _smR = new THREE.Vector3(), _smQ = new THREE.Vector3(), _smUp = new THREE.Vector3();
-    const SMOKE_LIFE = 4.2, SMOKE_N = 24, SMOKE_FRONT = 8;
+    const SMOKE_LIFE = 4.2, SMOKE_N = 28, SMOKE_FRONT = 8;
     /* its puffs' pictures: three ragged wisps, value noise in four octaves under a soft round edge, so a puff reads as smoke
        (torn, uneven, its own holes), never a blot; white, the shape in the alpha (the colour is the material's black) */
     function smokeTexture(seed) {
@@ -7987,7 +7987,7 @@
         f.m.rotation = f.rot + f.turn * u;
         /* (the second picture, 7 Dec: at 0.34 and 0.24 the smoke was a faint smudge in play from where he stands; each puff's
            picture thicker too, its noise taken from 0.3 not 0.38) */
-        f.m.opacity = Math.min(1, kk * rev * env * (f.front ? 0.62 : 0.46));
+        f.m.opacity = Math.min(1, kk * rev * env * (f.front ? 0.62 : 0.52));
       }
     }
     /* in play: on wall time, its strength eased toward the dark over him */
