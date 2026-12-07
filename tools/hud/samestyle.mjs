@@ -64,7 +64,11 @@ for (const [st, w, h] of todo) {
             quirk: (r.quirk || []).length, quirkShow: (r.quirk || []).slice(0, 2),
             show: (r.k === 1 ? r.differ : outside).slice(0, 6) };
     if (fail) bad++;
-  } catch (e) { rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), fail: true }; bad++; cur = null; }
+  } catch (e) {
+    /* (the browser gone is not a case's failure: stop, write nothing for it, go on from here when started again) */
+    if (!b.isConnected() || p.isClosed()) { console.log(`${CTX}: the browser is gone after ${n} case(s): stopped. Start it again to go on from here.`); process.exit(3); }
+    rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), fail: true }; bad++; cur = null;
+  }
   fs.appendFileSync(file, JSON.stringify(rec) + '\n'); n++;
   if (n % 20 === 0) console.log(`${n}/${todo.length} cases, ${bad} failing, ${((Date.now() - T0) / 1000).toFixed(0)} s`);
 }

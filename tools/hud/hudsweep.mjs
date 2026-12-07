@@ -88,7 +88,13 @@ for (const [st, w, h] of todo) {
     /* the game's own account of its placing (main.js hudFit), kept beside the check's */
     rec.fit = await p.evaluate(() => (window.__enc.hudFit ? window.__enc.hudFit() : null)).catch(() => null);
     rec.k = await p.evaluate(() => (window.__enc.hudScale ? window.__enc.hudScale().k : null)).catch(() => null);
-  } catch (e) { rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), faults: [{ kind: 'dnf' }] }; bad++; cur = null; }
+  } catch (e) {
+    /* (THE BROWSER IS GONE, by a crash or a stop: that is not this case's fault and not the next two thousand's. The run
+       stops here with nothing written for this case, and goes on from it when it is started again. The first cut wrote
+       "did not finish" for every case left, 1,468 of them in a second, when its browser was stopped under it) */
+    if (!b.isConnected() || p.isClosed()) { console.log(`${CTX}: the browser is gone after ${n} case(s): stopped. Start it again to go on from here.`); process.exit(3); }
+    rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), faults: [{ kind: 'dnf' }] }; bad++; cur = null;
+  }
   fs.appendFileSync(file, JSON.stringify(rec) + '\n');
   n++;
   if (n % 20 === 0) console.log(`${n}/${todo.length} cases, ${bad} with a fault, ${((Date.now() - T0) / 1000).toFixed(0)} s`);
