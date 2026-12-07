@@ -1,0 +1,180 @@
+/* hudcheck — EVERY thing the page draws read against every other (docs/HUD-LAYOUT-PLAN.md §3; v30.0, 7 Dec 2026, R85/R88:
+   "Your automated tests are weak and prone to missing things"; "You dont see this overlap and collision?": capsizes
+   measured the subtitle against a list I wrote, and said "clear" under a picture with the party tiles over the objective).
+
+   Runs IN THE PAGE (a probe injects it; the game's own ?hud page will run the same file). It is given no list of things:
+   it FINDS them. window.__hudCheck(opts) answers { win, units, faults } where a fault is one of
+     meet     two things' drawn shapes share pixels (sampled by hit-testing, so a round button's empty corner is no meeting)
+     off      a thing drawn (partly) off the page
+     cut      words that do not fit the box that clips them
+     small    something to press under 40 px on a touch screen
+     covered  something to press whose middle is under another thing
+   A THING (unit) is found by structure, never by name: walking down from <body>, a box that covers the whole page, or that
+   holds something pinned to the page (position:fixed) deeper down, is a LAYER and is walked into; the first box that is
+   neither is one thing, and its extent is the union of what it really draws (words, pictures, backgrounds, borders),
+   not its own empty box. A layer that itself paints the page (a window's dark backdrop) puts what is inside it OVER
+   what is outside: those meetings are reported apart, as `under` (a window over the HUD is how a window works).
+
+   opts: { allow: [[selA, selB, why], ...]  pairs meant to meet (each with its reason; kept in the driver, reviewed),
+           skip: [sel, ...]                 things left out (the 3D picture itself),
+           touch: bool                      check sizes of things to press,
+           step: px                         the sampling grid (2) } */
+(function () {
+  'use strict';
+  function alphaOf(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return 0; var p = m[1].split(/[,\/\s]+/).filter(Boolean); return p.length > 3 ? parseFloat(p[3]) : 1; }
+  function seen(el) {
+    if (typeof el.checkVisibility === 'function') return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) { var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || !(parseFloat(cs.opacity) > 0)) return false; }
+    return true;
+  }
+  /* (opacity is multiplied down the tree: a thing at 0.02 is not on screen for anyone) */
+  function opacityOf(el) { var o = 1; for (var e = el; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; }
+  function draws(el, cs) {
+    var t = el.tagName;
+    if (t === 'IMG' || t === 'VIDEO' || t === 'CANVAS' || t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return true;
+    if (el instanceof SVGElement) { if (t === 'svg' || t === 'g' || t === 'defs') return false; return (cs.fill !== 'none' && alphaOf(cs.fill) > 0.04) || (cs.stroke !== 'none' && alphaOf(cs.stroke) > 0.04 && parseFloat(cs.strokeWidth) > 0); }
+    if (alphaOf(cs.backgroundColor) > 0.04) return true;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') return true;
+    var bw = ['Top', 'Right', 'Bottom', 'Left'];
+    for (var i = 0; i < 4; i++) if (parseFloat(cs['border' + bw[i] + 'Width']) > 0 && cs['border' + bw[i] + 'Style'] !== 'none' && alphaOf(cs['border' + bw[i] + 'Color']) > 0.04) return true;
+    return false;
+  }
+  function textRects(el) {
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (!/\S/.test(n.nodeValue)) continue;
+      var pe = n.parentElement; if (!pe || !seen(pe)) continue;
+      var r = document.createRange(); r.selectNodeContents(n);
+      var rs = r.getClientRects();
+      for (var i = 0; i < rs.length; i++) if (rs[i].width > 0.5 && rs[i].height > 0.5) out.push({ l: rs[i].left, t: rs[i].top, r: rs[i].right, b: rs[i].bottom, el: pe });
+    }
+    return out;
+  }
+  function nameOf(el) {
+    if (el.id) return '#' + el.id;
+    var c = (typeof el.className === 'string' ? el.className : (el.className && el.className.baseVal) || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.');
+    var p = el.parentElement, up = '';
+    for (var k = 0; p && k < 4 && !up; k++, p = p.parentElement) if (p.id) up = '#' + p.id + ' ';
+    var sib = '';
+    if (el.parentElement) { var same = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.tagName === el.tagName && x.className === el.className; }); if (same.length > 1) sib = ':nth(' + (same.indexOf(el) + 1) + ')'; }
+    return up + el.tagName.toLowerCase() + (c ? '.' + c : '') + sib;
+  }
+  function hasFixedBelow(el) {
+    var all = el.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) if (getComputedStyle(all[i]).position === 'fixed') return true;
+    return false;
+  }
+  window.__hudCheck = function (opts) {
+    opts = opts || {};
+    var W = window.innerWidth, H = window.innerHeight, step = opts.step || 2;
+    var skip = (opts.skip || ['#scene', 'canvas#scene']).map(function (s) { try { return Array.prototype.slice.call(document.querySelectorAll(s)); } catch (e) { return []; } }).reduce(function (a, b) { return a.concat(b); }, []);
+    var units = [];
+    function unitOf(el, backdrop) {
+      var prims = [], all = [el].concat(Array.prototype.slice.call(el.getElementsByTagName('*')));
+      for (var i = 0; i < all.length; i++) {
+        var e = all[i]; if (!seen(e)) continue;
+        var cs = getComputedStyle(e); if (!draws(e, cs)) continue;
+        var r = e.getBoundingClientRect(); if (r.width < 0.5 || r.height < 0.5) continue;
+        prims.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, el: e });
+      }
+      var tx = textRects(el);
+      var boxes = prims.concat(tx);
+      if (!boxes.length) return null;
+      var u = { el: el, name: nameOf(el), l: 1e9, t: 1e9, r: -1e9, b: -1e9, prims: prims, text: tx, backdrop: backdrop, op: opacityOf(el) };
+      for (var j = 0; j < boxes.length; j++) { u.l = Math.min(u.l, boxes[j].l); u.t = Math.min(u.t, boxes[j].t); u.r = Math.max(u.r, boxes[j].r); u.b = Math.max(u.b, boxes[j].b); }
+      if (u.op < 0.06) return null;
+      return u;
+    }
+    function walk(el, backdrop) {
+      if (el.nodeType !== 1) return;
+      var t = el.tagName; if (t === 'SCRIPT' || t === 'STYLE' || t === 'LINK' || t === 'META' || t === 'TEMPLATE') return;
+      if (skip.indexOf(el) >= 0) return;
+      if (!seen(el)) return;
+      var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      var full = r.width >= W - 2 && r.height >= H - 2 && r.left <= 1 && r.top <= 1;
+      if (full || hasFixedBelow(el)) {
+        /* a layer. One that paints the page itself (a window's backdrop) puts its inside over the rest */
+        var paints = full && (alphaOf(cs.backgroundColor) > 0.12 || (cs.backdropFilter && cs.backdropFilter !== 'none'));
+        var bd = paints ? (backdrop || nameOf(el)) : backdrop;
+        var own = textRects(el).filter(function (q) { return q.el === el; });
+        if (own.length) { var uo = unitOf(el, bd); if (uo) { uo.layerText = true; units.push(uo); return; } }
+        for (var i = 0; i < el.children.length; i++) walk(el.children[i], bd);
+        return;
+      }
+      var u = unitOf(el, backdrop); if (u) units.push(u);
+    }
+    for (var i = 0; i < document.body.children.length; i++) walk(document.body.children[i], null);
+
+    /* hit-testing sees only what takes pointer events: for the length of the check, everything does */
+    var st = document.createElement('style'); st.textContent = '*{pointer-events:auto!important}'; document.head.appendChild(st);
+    function drawnAt(u, x, y, stack) {
+      for (var i = 0; i < u.text.length; i++) { var q = u.text[i]; if (x >= q.l && x < q.r && y >= q.t && y < q.b) return true; }
+      for (var k = 0; k < stack.length; k++) {
+        var e = stack[k]; if (e !== u.el && !u.el.contains(e)) continue;
+        for (var j = 0; j < u.prims.length; j++) if (u.prims[j].el === e) return true;
+      }
+      return false;
+    }
+    var allow = opts.allow || [];
+    function allowed(a, b) {
+      for (var i = 0; i < allow.length; i++) {
+        var A = allow[i][0], B = allow[i][1];
+        try { if ((a.el.matches(A) && b.el.matches(B)) || (a.el.matches(B) && b.el.matches(A))) return allow[i][2] || 'allowed'; } catch (e) {}
+      }
+      return null;
+    }
+    var faults = [];
+    for (var a = 0; a < units.length; a++) for (var b = a + 1; b < units.length; b++) {
+      var A = units[a], B = units[b];
+      var l = Math.max(A.l, B.l), t = Math.max(A.t, B.t), r = Math.min(A.r, B.r), bt = Math.min(A.b, B.b);
+      if (r - l <= 0.75 || bt - t <= 0.75) continue;
+      var hits = 0, n = 0, x0 = Math.max(0, l), y0 = Math.max(0, t), x1 = Math.min(W, r), y1 = Math.min(H, bt);
+      for (var y = y0 + 0.5; y < y1; y += step) for (var x = x0 + 0.5; x < x1; x += step) {
+        n++; var stack = document.elementsFromPoint(x, y);
+        if (drawnAt(A, x, y, stack) && drawnAt(B, x, y, stack)) hits++;
+      }
+      if (!hits) continue;
+      var why = allowed(A, B);
+      var kind = why ? 'meant' : (A.backdrop !== B.backdrop ? 'under' : 'meet');
+      faults.push({ kind: kind, a: A.name, b: B.name, px: hits * step * step, box: [Math.round(l), Math.round(t), Math.round(r - l), Math.round(bt - t)], why: why || undefined });
+    }
+    for (var i2 = 0; i2 < units.length; i2++) {
+      var U = units[i2];
+      if (U.l < -0.75 || U.t < -0.75 || U.r > W + 0.75 || U.b > H + 0.75) {
+        var out = Math.round(Math.max(-U.l, -U.t, U.r - W, U.b - H));
+        var gone = U.r <= 0 || U.b <= 0 || U.l >= W || U.t >= H;
+        if (!gone) faults.push({ kind: 'off', a: U.name, px: out, box: [Math.round(U.l), Math.round(U.t), Math.round(U.r - U.l), Math.round(U.b - U.t)] });
+      }
+      /* words that do not fit the box that clips them */
+      var els = [U.el].concat(Array.prototype.slice.call(U.el.getElementsByTagName('*')));
+      for (var k2 = 0; k2 < els.length; k2++) {
+        var e2 = els[k2]; if (!(e2 instanceof HTMLElement) || !seen(e2)) continue;
+        var c2 = getComputedStyle(e2);
+        var clipX = c2.overflowX !== 'visible', clipY = c2.overflowY !== 'visible';
+        if (!clipX && !clipY) continue;
+        if (!textRects(e2).length) continue;
+        var scrolls = /auto|scroll/.test(c2.overflowX + c2.overflowY);
+        var dx = e2.scrollWidth - e2.clientWidth, dy = e2.scrollHeight - e2.clientHeight;
+        if (!scrolls && ((clipX && dx > 1) || (clipY && dy > 1))) faults.push({ kind: 'cut', a: U.name, b: nameOf(e2), px: Math.max(dx, dy), box: [e2.clientWidth, e2.clientHeight, e2.scrollWidth, e2.scrollHeight] });
+      }
+      /* things to press */
+      var press = els.filter(function (q) { return q.tagName === 'BUTTON' || q.getAttribute('role') === 'button' || q.tagName === 'A' || q.tagName === 'INPUT'; });
+      for (var k3 = 0; k3 < press.length; k3++) {
+        var pb = press[k3]; if (!seen(pb)) continue;
+        var pr = pb.getBoundingClientRect(); if (pr.width < 1 || pr.height < 1) continue;
+        if (opts.touch && (pr.width < 40 || pr.height < 40)) faults.push({ kind: 'small', a: nameOf(pb), px: Math.round(Math.min(pr.width, pr.height)), box: [Math.round(pr.left), Math.round(pr.top), Math.round(pr.width), Math.round(pr.height)] });
+        var cx = (pr.left + pr.right) / 2, cy = (pr.top + pr.bottom) / 2;
+        if (cx > 0 && cy > 0 && cx < W && cy < H) {
+          var top = document.elementFromPoint(cx, cy);
+          if (top && top !== pb && !pb.contains(top) && !top.contains(pb)) {
+            /* (only a thing that DRAWS there covers it: an empty layer over it does not hide it from the eye) */
+            var tcs = getComputedStyle(top);
+            if (draws(top, tcs) || textRects(top).some(function (q) { return cx >= q.l && cx < q.r && cy >= q.t && cy < q.b; })) faults.push({ kind: 'covered', a: nameOf(pb), b: nameOf(top), px: 0, box: [Math.round(pr.left), Math.round(pr.top), Math.round(pr.width), Math.round(pr.height)] });
+          }
+        }
+      }
+    }
+    st.remove();
+    return { win: [W, H], units: units.map(function (u) { return { name: u.name, box: [Math.round(u.l), Math.round(u.t), Math.round(u.r - u.l), Math.round(u.b - u.t)], backdrop: u.backdrop || undefined, op: +u.op.toFixed(2) }; }), faults: faults };
+  };
+})();
