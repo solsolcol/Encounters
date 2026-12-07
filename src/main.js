@@ -3718,15 +3718,18 @@ function capSize(el, mw) {
   return s;
 }
 /* the placement: { b, cx, mw, h, w, kind, aside } in CSS px (b the box's foot above the screen's, cx its middle, mw its
-   widest). First the place clear of every HARD thing, in the order (1) the foot's middle, (2) the foot's widest free
-   stretch, (3) lifted in the middle; then the SOFT ones (the stick): stepped aside at that same height when there is room,
-   never lifted for them (kept over the faint ring when there is not) */
+   widest). First the place clear of every HARD thing, in the order (1) its resting height, the middle, (2) that height's
+   widest free stretch, (4, 5) the same two a little lower, down to the very foot, (3) lifted in the middle, (6) a free
+   stretch however tall the words then stand, (9) none clear; then the SOFT ones (the stick): stepped aside at that same
+   height when there is room, never lifted for them (kept over the faint ring when there is not) */
 function capSolve(el, W, H) {
   const ins = capInsets(), obs = capObstacles(W, H);
   /* (R80, 7 Dec 2026: "the subtitles box feels too low and not balanced, maybe move it slightly higher": its resting foot
      9 % of the screen's height up, between 24 and 80 px (on a phone held upright about the height the fight's main button
      stands at, so beside it the two sit level), never under the safe area; shell.html's first-frame rule the same) */
-  const B0 = Math.max(10, ins.b + 4, Math.round(Math.min(80, Math.max(24, H * 0.09)))), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
+  const BMIN = Math.max(10, ins.b + 4);            // (the very foot: where it stood before R80, and the lowest it goes)
+  const B0 = Math.max(BMIN, Math.round(Math.min(80, Math.max(24, H * 0.09)))), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
+  const TOP = Math.max(8, ins.top + 8);
   const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820, 2 * Math.min(cx0 - L0, R0 - cx0)));
   /* (half a pixel of give: two edges that only touch do not meet) */
   const meets = (cx, w, b, h, soft) => {
@@ -3738,10 +3741,12 @@ function capSolve(el, W, H) {
   /* (beside things, never more than about six tenths taller than it stands across the whole width: narrower than that, a
      line of four or five short rows reads worse than the same words lifted clear over them) */
   const maxH = Math.max(a.h * 1.6, 96);
-  /* the widest free stretch at height b for a box h0 tall (the band grows with the box it holds), or null */
-  const stretch = (b, h0, soft) => {
+  /* the widest free stretch at height b for a box h0 tall (the band grows with the box it holds), or null. `tall`: any
+     height the page can hold (the last resort before none: R80, a page 553 tall with the fight's three buttons up and a
+     line of 117 letters had no other clear place, and the line stood over the buttons) */
+  const stretch = (b, h0, soft, tall) => {
     let hb = h0;
-    for (let pass = 0; pass < 3; pass++) {
+    for (let pass = 0; pass < (tall ? 6 : 3); pass++) {
       const yb = H - b, yt = yb - hb;
       let free = [[L0, R0]];
       for (const o of obs) {
@@ -3761,26 +3766,37 @@ function capSolve(el, W, H) {
       }
       if (!best || best.w < CAP_MINW) return null;
       const mw = Math.floor(Math.min(best.w, full)), sz = capSize(el, mw);
-      if (sz.h > maxH) return null;
+      if (sz.h > (tall ? H - b - TOP : maxH)) return null;
       if (sz.h <= hb + 0.5) return meets(best.mid, sz.w, b, sz.h, soft) ? null : { b, cx: best.mid, mw, h: sz.h, w: sz.w };
       hb = sz.h;
     }
     return null;
   };
   let base = null;
-  /* (1) the very foot, in the middle */
+  /* (1) its resting height, in the middle */
   if (!meets(cx0, a.w, B0, a.h, false)) base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 1 };
-  /* (2) the very foot, in the widest free stretch beside what stands there */
+  /* (2) that height, in the widest free stretch beside what stands there */
   if (!base) { const q = stretch(B0, a.h, false); if (q) base = Object.assign(q, { kind: 2 }); }
+  /* (4, 5) the same two a little lower, 4 px at a time down to the very foot: a subtitle keeps to the foot of the screen
+     before it is lifted into the picture */
+  for (let b = B0 - 4; !base && b > BMIN - 4; b -= 4) {
+    const bb = Math.max(b, BMIN);
+    if (!meets(cx0, a.w, bb, a.h, false)) base = { b: bb, cx: cx0, mw: full, h: a.h, w: a.w, kind: 4 };
+    else { const q = stretch(bb, a.h, false); if (q) base = Object.assign(q, { kind: 5 }); }
+  }
   /* (3) in the middle, lifted just over what it would meet */
   if (!base) {
     let b = B0;
     for (let i = 0; i < 12; i++) { const o = meets(cx0, a.w, b, a.h, false); if (!o) break; b = Math.max(b + 1, H - o.t); }
-    if (b + a.h <= H - Math.max(8, ins.top + 8) && !meets(cx0, a.w, b, a.h, false)) base = { b, cx: cx0, mw: full, h: a.h, w: a.w, kind: 3 };
+    if (b + a.h <= H - TOP && !meets(cx0, a.w, b, a.h, false)) base = { b, cx: cx0, mw: full, h: a.h, w: a.w, kind: 3 };
+  }
+  /* (6) a free stretch, however tall the words then stand in it: at its resting height first, then lower */
+  for (let b = B0; !base && b > BMIN - 4; b -= 4) {
+    const q = stretch(Math.max(b, BMIN), a.h, false, true); if (q) base = Object.assign(q, { kind: 6 });
   }
   if (!base) {
     if (!capFit.warned) { capFit.warned = true; console.warn('[caption] no clear place on this screen: standing at the foot'); }
-    base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 9 };
+    base = { b: BMIN, cx: cx0, mw: full, h: a.h, w: a.w, kind: 9 };
   }
   /* the stick: aside at the same height when there is room */
   let pick = base;
@@ -3789,7 +3805,8 @@ function capSolve(el, W, H) {
      breathing; lifted, it may stand a little higher than it must. A new line or a new screen size starts afresh) */
   const cur = capFit.place;
   if (cur && !meets(cur.cx, cur.w, cur.b, cur.h, false) && (pick.aside ? !meets(cur.cx, cur.w, cur.b, cur.h, true) : !cur.aside)
-      && cur.kind === pick.kind && (cur.kind !== 3 || (cur.b >= pick.b - 0.5 && cur.b - pick.b < 24))) return cur;
+      && cur.kind === pick.kind && (cur.kind !== 3 || (cur.b >= pick.b - 0.5 && cur.b - pick.b < 24))
+      && ((cur.kind !== 4 && cur.kind !== 5 && cur.kind !== 6) || Math.abs(cur.b - pick.b) < 24)) return cur;
   return pick;
 }
 function capFitApply(el, p) {
