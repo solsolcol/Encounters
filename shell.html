@@ -747,15 +747,16 @@ body.cardup #tagCount.on,body.cine #tagCount.on,body.evopen #tagCount.on,body.re
    with no box and nothing dark behind it */
 /* v30.0 · THE PLACING LOGIC'S GIVES (main.js hudFit; docs/HUD-LAYOUT-PLAN.md §8). A thing that must make way is moved by
    custom properties main.js sets ON THE THING'S OWN HOST, read here with today's place as the fallback: unset (wherever
-   nothing meets it at rest), every value below is exactly what it was. --fitDy: how far down from its rest; --fitL and
-   --fitR: the free stretch a layer is laid inside (its box is centred in it and wraps in it); --fitX: that stretch's
-   middle, for a thing placed by its own middle. No rule here names another thing. */
+   nothing meets it at rest), every value below is exactly what it was. --fitDy: how far down from its rest (negative:
+   up); --fitL and --fitR: the free stretch a layer is laid inside (its box is centred in it and wraps in it), set only
+   where it must be narrower or step aside; --fitTx: the least sideways step, for a thing placed by its own middle that
+   does not wrap. No rule here names another thing. */
 #objective,#haunt{top:var(--fitDy,0px);left:var(--fitL,0px);right:var(--fitR,0px)}
 /* WHAT A FINGER CAN PRESS NEVER SHRINKS: where the HUD's scale draws a round button smaller, its pressable area stays
    the 46 px across it always was (an unseen box round it, grown by exactly what the drawing lost). At full size the box
    is the button's own: nothing is added. (fixed: this length is not the scale's to change) */
 .soundBtn::before{content:'';position:absolute;inset:calc((1 - var(--uk,1)) * -23px)/*fixed*/;border-radius:50%}
-#tagCount{margin-top:var(--fitDy,0px);left:var(--fitX,50%)}
+#tagCount{margin-top:var(--fitDy,0px);left:calc(50% + var(--fitTx,0px))}
 #tagParty{margin-top:var(--fitDy,0px)}
 /* (the refusal's words, placed by their own middle and moved whole: up, and the least step aside) */
 #nofire{translate:var(--fitTx,0px) var(--fitDy,0px)}

@@ -3964,7 +3964,10 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
          whose box is centred and wraps inside it. --fitX: the stretch's middle, for a thing placed by its own middle.
          --fitTx: the least sideways step that brings a thing that does not wrap inside the stretch) */
       st.setProperty('--fitDy', ((up ? -1 : 1) * (top - r0.t)).toFixed(1) + 'px');
-      st.setProperty('--fitL', best[0].toFixed(1) + 'px'); st.setProperty('--fitR', (W - best[1]).toFixed(1) + 'px');
+      /* (THE LEAST CHANGE: where the thing fits whole in the stretch about its own middle, it only goes down, and
+         stands across the page as it rested; the stretch is laid on it only where it must be narrower or step aside) */
+      if (mid - w0 / 2 >= best[0] - 0.5 && mid + w0 / 2 <= best[1] + 0.5) { st.removeProperty('--fitL'); st.removeProperty('--fitR'); }
+      else { st.setProperty('--fitL', best[0].toFixed(1) + 'px'); st.setProperty('--fitR', (W - best[1]).toFixed(1) + 'px'); }
       st.setProperty('--fitX', ((best[0] + best[1]) / 2).toFixed(1) + 'px');
       st.setProperty('--fitTx', (Math.min(Math.max(mid, best[0] + w0 / 2), Math.max(best[0] + w0 / 2, best[1] - w0 / 2)) - mid).toFixed(1) + 'px');
       const q = u.box.getBoundingClientRect();
@@ -4042,7 +4045,8 @@ function hudFitFrame() {
     if (!u.on) continue;
     const q = u.box.getBoundingClientRect();
     let r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
-    if (!(q.width >= 1 && q.height >= 1)) continue;
+    /* (shown but nothing of it drawn: remembered as it is, so it is not found "moved" on every reading) */
+    if (!(q.width >= 1 && q.height >= 1)) { last[u.row.id] = r; continue; }
     if (!own && hudFitMeets(r, placed)) {
       r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
       gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
