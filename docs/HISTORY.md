@@ -10056,6 +10056,14 @@ What the baseline contains, by release:
   with the session): docs/HUD-LAYOUT-PLAN.md, a plan put to him, nothing built. Learned: a thing's light (a ripple, a
   glow) is not in its box, and only a picture shows it; a probe that lays a subtitle in a chapter that speaks must be
   the only one laying it; `a && b && (c) &` puts the WHOLE list in the background (the next line raced its mkdir, twice).
+  Build 26 (R80 still; deploy `6b16fbf2deff176536012891`): the eleven-view run found a page (375 x 553, the fight's three
+  buttons up, a 117-letter line) with no clear place for the subtitle, which then stood over two buttons; the placement
+  now tries a little lower and, last, a free stretch however tall the words stand. His R88 ("You dont see this overlap
+  and collision?": the party tiles over the objective box in one of my own check pictures, seen and not said) and R89
+  ("im not sure your fix is too specific or not"): no rule for that pair was written; it is the first fault on the
+  dynamic layout's list, mended by the general logic. Learned: a probe that measures one thing says "clear" under a
+  picture with another collision in it; what is seen in a picture is SAID the moment it is seen, whatever was being
+  looked for.
 
 ## The sheet, version by version
 

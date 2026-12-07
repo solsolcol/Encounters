@@ -23,6 +23,10 @@ after it wait on his pick (§6). Read with docs/V30.0-E5C2-PLAN.md §0 (R81 to R
 - R86: "You need to figure out better ways that are 100% reliable. And also figuring out by reading code too."
 - R87: "Look at how fragile your tests and probes are. And always stuck, reset, or crash through session resets, wasting my
   time".
+- R88 (one of my own check pictures, marked): "You dont see this overlap and collision?" (the Pho and Zavier tiles over the
+  objective box on a 375 x 553 page: seen by me and not said; the probe measured the subtitle alone).
+- R89: "You see again if you had dynamic ui this wouldn't have been an issue, and im not sure your fix is too specific or
+  not, which will cause other issues further down the line" (as I began a rule for that one pair: stopped).
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
@@ -159,6 +163,16 @@ stage 2 an hour or two; stage 3 one to two days; stage 4 three to five days; sta
 and the release order stay as they are throughout.
 
 ## 6 · His pick
+
+**7 Dec 2026, after R88 and R89: taken as B.** He refused a fix aimed at one pair and said again that a dynamic UI is the
+answer (R82, R83, R89); nothing more is asked of him. The order stands: the net first (stage 1 and 2), then the layout
+group by group, THE TOP OF THE SCREEN FIRST (stats, objective, the fight's count, the party tiles), so the collision he
+circled is the first thing the general logic mends. No special case is written for it meanwhile. He can stop it at any
+checkpoint. FIRST LIVE FAULT ON THE LIST (found by eye in build 26's pictures, not by a probe): on every phone page under
+about 742 px tall the party tiles (pinned at the middle of the page's height, less 96 px) stand over the objective box
+and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fight, since v28.0.
+
+The options as they were put:
 
 - **A · Stage 1 and 2 only**: everything examined, the net built, his phone's self-test live; then only the real faults it
   finds are fixed where they are. Lowest risk; the layout stays a layout of fixed numbers.
