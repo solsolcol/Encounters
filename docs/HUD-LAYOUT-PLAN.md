@@ -52,6 +52,10 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R95, his words in full).
   readjusts automatically to all device types, screen sizes, aspect ratios, all resolutions, with the perfect collision
   and overlaps and clipping avoidance logic? With absolutely no issues? With also dynamic font sizes etc?" A question:
   answered by the list, honestly (NOT YET: §10 says what is left and its state as it lands).
+- R99 (8 Dec 2026, as the sideways pictures were being read): "Look at how much space the sanity, awareness, wisdom hud
+  are taking on such a small layout". Measured on build 35: on a phone turned sideways the three rows are 280 x 150 px
+  at full size, 44 % of a 740 x 340 page's height. The stats get a COMPACT form taken by measure, and a short page's
+  scale is worked out as an upright page's is: §10.
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
