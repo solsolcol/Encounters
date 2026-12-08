@@ -189,7 +189,7 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 | 7 | a phone on its side (667 to 932 wide, 340 to 430 tall), every chapter; and a desktop window up to about 1,024 wide | the objective's box over the SANITY row (its number and heartbeat line hidden) | the baseline sweeps (75 phone pages, 84 desktop windows), seen in their pictures | **MENDED, build 28** (the objective stands beside the stats) |
 | 8 | a phone on its side with a weapon out | the fire, reload and ammo over the round buttons (the menu, the bag, the torch, the eye) | the baseline sweep, seen in its pictures | open (both are things that stay: the foot's group decides which gives) |
 | 9 | a phone on its side, 640 to 667 wide, with the torch, the eye and two chapter buttons | the lowest round button partly below the page's foot | the baseline sweep (`off`) | open (the right column's group) |
-| 10 | the party tiles on a page under 500 tall | each tile 36 px tall: under a finger's size | the baseline sweep (`small`) | open (today's own rule for a short page); where the SCALE draws a tile shorter its row keeps the height a finger had |
+| 10 | the party tiles on a page under 500 tall | each tile 36 px tall: under a finger's size | the baseline sweep (`small`) | **MENDED wherever the scale is under 1, build 29** (a row keeps 40 px: §8); at full size on a short page (667 x 375 and wider) the tile is still 36 by that layout's own rule: open |
 | 11 | several minigames running on a 384 x 650 page | the gate's words panel stands over the WISDOM row, the objective and the torch button; the steady ring crosses its own words | the baseline sweep; both SEEN in its pictures | open (the minigames' group) |
 | 12 | a phone on its side with everything up at once (seven buttons, a long objective with its timer, the banner, a subtitle) | the banner, pushed lower, stands over the subtitle | build 28's own sweep, seen in its picture | open: the subtitle's own list of things to clear is still written by hand (`CAP_AVOID`); it is the next list to come from the registry |
 | 13 | a bright room (e2c1) | the stats' pale words are hard to read against a white ceiling | my eye, build 28's picture | open (not a collision: a look, his) |
@@ -221,7 +221,7 @@ screen cases draw three layouts, each drawn for a smallest page: a short page (u
 (under 640 wide: 360 x 780), any other (700 x 560). On a page at least that big `--hudK` is not set at all and every
 pixel is as it always was. On a smaller page THE HUD GIVES UP ROOM FASTER THAN THE PAGE LOSES IT: for each part in a
 hundred the page falls short of that size (the smaller of width and height), the HUD is `HUD_GIVE` (1.5) parts in a
-hundred smaller, never under `HUD_KMIN` (0.7). Which layout a page gets is asked of the stylesheet's own two questions
+hundred smaller, never under `HUD_KMIN` (0.75). Which layout a page gets is asked of the stylesheet's own two questions
 (`matchMedia`), not written again.
 
 **THE AMOUNT IS HIS (R92, 8 Dec 2026).** Build 28 drew the HUD at the page's own share (a give of 1, floor 0.8): his
@@ -232,15 +232,21 @@ still" ("About a quarter smaller on that squeezed page"). Since build 29:
 |---|---|---|
 | 384 x 650 (Samsung Internet, both bars) | 0.83 | **0.75** |
 | 384 x 704 (Chrome, its bar showing) | 0.90 | 0.85 |
-| 375 x 553 (a small phone) | 0.80 | 0.70 (the floor) |
+| 375 x 553 (a small phone) | 0.80 | 0.75 (the floor) |
 | 360 x 740 | 0.95 | 0.92 |
 | 360 x 780 and bigger; a phone at full screen | 1 | 1 |
 | a phone on its side, 568 x 320 | 0.94 | 0.91 |
 | a desktop window of 700 x 560 or more | 1 | 1 |
 
-The words at the floor (measured, 375 x 553): the objective's label 8.1 px, its own words 10.5, the subtitle 11.9, the
-stats' names 11.4, a fight button's word 8.3, a party tile's name 8.8; the tile's small title is 4.8 (6.8 at full size:
-the smallest words of the HUD at any scale).
+**THE FLOOR IS A FINGER'S, NOT A TASTE: 0.75**, which is also exactly his page's scale. Under it something a finger
+presses falls under 40 px (the net's own `small` limit): the weapon's reload button is 54 px at full size, 40.5 at
+0.75, 38.9 at 0.72. The first two cuts of build 29 had floors of 0.7 and 0.72; the sweep of each refused it (`small` on
+three to five buttons on every page under 630 tall). What a finger presses at 0.75: a round button 42 px (the distance
+to its neighbour), the reload button 40.5, fire 61.5, a fight button 45 and 60, a party tile's row 40.
+
+The words at the floor (measured on the game's own page, scratch dbg_hudk): the objective's label 8.6 px, its own words
+11.3, the subtitle 12.7, the stats' names 12.2, a fight button's word 8.9, a party tile's name 9.4; the tile's small
+title is 5.1 (6.8 at full size: the smallest words of the HUD at any scale; fault 16).
 
 **Not rewritten:** hairlines (1.5px and under), shadows, glows, filters, letter-spacing, gradients, a move inside an
 animation (so no animation the phone's compositor runs is touched). Rewritten after the checks found them standing at
@@ -289,6 +295,17 @@ band's rule read upside down). What it settled as it was built, each from a pict
 - WHAT A FINGER CAN PRESS NEVER SHRINKS: a round button drawn smaller by the scale keeps its 46 px pressable area
   (an unseen box grown by exactly what the drawing lost; nothing added at full size); the check measures what a press
   really reaches, not the drawn box.
+  BUILD 29, three corrections of that, each found by the sweep of its own build at the smaller scale:
+  (1) NEVER PAST HALF-WAY TO A NEIGHBOUR: two full areas 56 px apart overlap once the scale is under 0.82, and the
+  button drawn under both its neighbours (the bag) kept only what was left between them (38 px at 0.75). Each area now
+  grows by what the drawing lost or by half the space between two circles, whichever is less: every button keeps the
+  smaller of 46 px and the distance to the next one. (2) MEASURED FROM THE BUTTON'S OWN EDGE: an inset is counted from
+  inside the button's 1 px border, so the area was 2 px smaller than meant (build 28's "46" was 44; measured in
+  quarter pixels, scratch dbg_press). (3) THE PARTY LIST'S ROWS TILE THE LIST (each reaches half the space to the
+  next), and the space between tiles stops shrinking where the rows would come closer than 40 px, in the tall layout
+  and in the short one from each one's own two numbers (`--tpG`). The numbers these rules mirror (56 and 46; 42 and 9;
+  36 and 6) are in docs/HUD-CODEREVIEW.md's list; pressable neighbours found BY MEASURE (a registry row per group) is
+  the right column's group's work.
 
 **One registry.** `src/hudlayout.json`: every top-level thing of the page in one table, each with its kind: `fixed`
 (stays where the hand expects: the stats, the round buttons, the foot's buttons, the stick), `fit` (gives way: the
