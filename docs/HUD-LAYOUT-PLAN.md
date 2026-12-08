@@ -2,7 +2,7 @@
 
 Status (7 Dec 2026, late): **the net's first tools are built and committed (tools/hud/), the ONE SCALE is built and
 proved (§7), the general placing logic is designed (§8).** Where each stands is in §9, kept as the work goes. Read with
-docs/V30.0-E5C2-PLAN.md §0 (R81 to R94, his words in full).
+docs/V30.0-E5C2-PLAN.md §0 (R81 to R95, his words in full).
 
 ## 0 · His words
 
@@ -38,6 +38,10 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R94, his words in full).
   not thought of or remembered? Check them all thoroughly. It's your job to figure out these things that i may have
   missed" · "How about*". THE WINDOWS' GROUP, asked for by him now: every window listed from the source, each one
   opened on every page size, measured and seen (§8c).
+- R95 (8 Dec 2026, his tap, build 31 live; asked with a picture of the Sak Yant window on a 384 x 650 page, the choices
+  "Compact cards (Recommended)" and "Keep it as it is now"): "Compact cards (Recommended)" ("On short pages only: each
+  card shows its name, RARE and its power, so all three are seen at once. The long description opens for the one you
+  tap. Tall phones and desktop keep today's cards. One more build."). §6.1 #22 is his, decided.
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
