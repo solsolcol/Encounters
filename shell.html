@@ -781,6 +781,10 @@ html.hudSmall .tpRow::after{content:'';position:absolute;left:0;right:0;top:calc
 #tagParty{margin-top:var(--fitDy,0px)}
 /* (the refusal's words, placed by their own middle and moved whole: up, and the least step aside) */
 #nofire{translate:var(--fitTx,0px) var(--fitDy,0px)}
+/* (a RUNNING minigame's words, moved whole up or down their own column: clear of the stats, the objective, the buttons
+   and the minigame's own dial. Each kind used to rest its panel by a number written for one layout (a top padding
+   that counted the desktop's objective line: on a phone the gate's panel stood over the stats and the objective)) */
+#event .evpanel{translate:0 var(--fitDy,0px)}
 #tagParty{display:none;position:fixed;right:0;z-index:9;flex-direction:column;align-items:flex-end;gap:9px;
   top:calc(50% - 96px);pointer-events:none}
 body.inplay.tagOn.tagParty #tagParty{display:flex}
@@ -1162,6 +1166,10 @@ body.inplay .cBtn.hide{display:none}
 #evLabel{color:var(--sodium)}
 /* v8.7: the briefing — instructions before a reaction test runs. Roomier
    than the running panel, because this one is meant to be READ. */
+/* (A BRIEFING IS A WINDOW, AND STANDS OVER THE ROUND BUTTONS: the layer rests under them (8 against 9), right for a
+   minigame that runs with the buttons in reach, wrong for its instructions: the torch's button, which a minigame does
+   not hide, was drawn over the window's top corner on every phone. Found by tools/hud/democheck.mjs, R93) */
+#event.brief{z-index:10}
 #event.brief .evpanel{width:min(94vw,480px);gap:16px;padding:22px 24px;
   border-color:rgba(99,214,200,.55);box-shadow:0 0 34px rgba(99,214,200,.18)}
 #event.brief #evLabel{color:#8FE6DB;text-shadow:0 0 12px rgba(99,214,200,.6)}
@@ -1633,7 +1641,11 @@ body.inplay .cBtn.hide{display:none}
 #evDemo .dhe{position:absolute;left:14px;top:20px;width:24px;height:24px;box-sizing:border-box;border-radius:50% 0;transform:rotate(45deg);
   border:2px solid rgba(140,236,255,.75);background:rgba(10,30,40,.6);animation:dhe 4.4s ease-in-out infinite}
 #evDemo .dhe::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(140,236,255,.9)}
-#evDemo .dhw{position:absolute;left:26px;top:32px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-sizing:border-box;
+/* (the wave is drawn at its FULL size and grown up to it: its line is never thicker than written. The first cut grew a
+   10 px ring twenty-two times, line and all: a band 28 px thick, half the window wide, swelling over the window's
+   title and its words. And it stays inside its own picture, a little past the edge: R93's look at every picture) */
+#evDemo.guard{clip-path:inset(-8px)}
+#evDemo .dhw{position:absolute;left:26px;top:32px;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;box-sizing:border-box;
   border:2px solid rgba(140,236,255,.9);box-shadow:0 0 12px rgba(140,236,255,.55);opacity:0;animation:dhw 4.4s ease-out infinite}
 #evDemo .dhp{position:absolute;left:118px;top:24px;width:14px;height:14px;border-radius:50%;background:#FFF3D6;
   box-shadow:0 0 0 3px rgba(255,243,214,.18),0 0 12px rgba(255,243,214,.55)}
@@ -1645,7 +1657,7 @@ body.inplay .cBtn.hide{display:none}
 #evDemo .dhf{position:absolute;left:34px;top:40px;width:20px;height:20px;border-radius:50%;
   background:rgba(255,255,255,.92);box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.5);opacity:0;animation:dhf 4.4s ease-in-out infinite}
 @keyframes dhe{0%,6%{border-color:rgba(140,236,255,.45);box-shadow:none}12%,90%{border-color:rgba(140,236,255,1);box-shadow:0 0 14px rgba(140,236,255,.8)}100%{border-color:rgba(140,236,255,.45);box-shadow:none}}
-@keyframes dhw{0%,10%{transform:scale(1);opacity:0}12%{opacity:.95}38%{transform:scale(22);opacity:0}100%{transform:scale(22);opacity:0}}
+@keyframes dhw{0%,10%{transform:scale(.045);opacity:0}12%{opacity:.95}38%{transform:scale(1);opacity:0}100%{transform:scale(1);opacity:0}}
 @keyframes dhs{0%,26%{transform:translateX(0) scale(1);opacity:0}34%{opacity:.95}64%{transform:translateX(-48px) scale(1);opacity:.95}
   70%{transform:translateX(-50px) scale(1.7);opacity:1;filter:brightness(1.8)}80%,100%{transform:translateX(-50px) scale(2.2);opacity:0}}
 @keyframes dhd{0%,56%{transform:translate(0,0);opacity:0}58%{opacity:1}68%{transform:translate(105px,-12px);opacity:1}71%,100%{transform:translate(105px,-12px);opacity:0}}

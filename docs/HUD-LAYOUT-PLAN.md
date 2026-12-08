@@ -354,6 +354,46 @@ dbg_nofire, 390 x 844): at the instant the words go up they are clear of the sec
 **The same proofs:** samestyle's claim (1) holds wherever nothing collides at rest (no variable set); the sweep against
 the baseline shows each fault gone and none new; `hudreport.py` is the list.
 
+## 8b · The minigames' group: their instructions (windows) and their running words (stage 4, second group)
+
+**R93 first (8 Dec 2026): "Are the mini instructions window and its animations broken? Check thoroughly ... The minigame
+illustration animations in its instructions windows".** Checked on the live build (29) against the build before any HUD
+work (27), by three tools written for it and committed:
+- `tools/hud/democheck.mjs` + `democmp.py`: every looping picture the page can draw (the 22 classes shell.html styles
+  on `#evDemo`, read from the source), opened in a real briefing, every animation frozen at the same seven moments,
+  every element measured (box, opacity, transform, colour) and the window photographed, at 384 x 650 and 390 x 844.
+  Build 27 against build 29: 308 frozen moments, NOTHING of any picture differs, by number or by pixel.
+- by reading the stylesheet: of the 71 animations the pictures use, the build rewrote lengths inside 2 (`dfill`, `dhold`:
+  an animated width); both still animate (seen); 34 move by fixed pixels inside a transform, which the build never
+  touches.
+- each of the 22 seen by me, five moments each, drawn at three device pixels a point: all draw and move as designed.
+- `tools/hud/briefcheck.mjs`: every chapter's own instructions (48 texts in 23 chapters, read from the chapter files) in
+  the window on seven page sizes: 336 windows, build 27 against 29: none differs.
+**So the HUD work broke nothing there. What the check found, all older than the HUD work:**
+1. on a phone turned sideways (740 x 340) EVERY instructions window is taller than the page (344 to 470 px on 340):
+   the title cut off above, START at the very foot, and for the longest words 10 px past it;
+2. on the smallest upright phone (320 x 568) the longest instructions (e4c4's) are cut 14 px at each end;
+3. the torch's round button is drawn OVER the window's top corner on every phone (a minigame hides the other round
+   buttons; the torch's own show rule outweighs that one);
+4. one picture drew badly: `guard` (e4c4, since v27.0): its "wave" was a 10 px ring grown twenty-two times, line and
+   all: a band 28 px thick, half the window wide, swelling over the title and the words.
+What a real Samsung Internet or Safari does with them cannot be run here: asked of him as a screenshot if he saw one.
+
+**As built (build 30).**
+- A BRIEFING IS A WINDOW (`src/hudlayout.json` `windows`): never scaled with the HUD; at full size wherever it fits
+  its page; where it does not, its lengths follow its own number `--winK`, worked out by main.js `evWinFit` from its
+  MEASURED height (no page size named), never under 0.55; its looping picture keeps its full size (`unscaled`). It
+  stands above the round buttons (`#event.brief{z-index:10}`). Result (briefcheck): 336 windows, all fit; 285 exactly
+  as on the live build; the 51 that changed are the ones that did not fit.
+- `guard`'s wave is drawn at its full size and grown up to it (its line never thicker than written), inside its own
+  picture.
+- A RUNNING minigame's words (`#event:not(.brief) .evpanel`) follow the HUD's scale and are a row of the placing
+  logic (band `slide`: up or down their own column to the nearest clear place); the dials are things that stay
+  (`#evSteady`, `#evCraft`, `#evYield`, `#evBreath`, `#evGate`, `#evSurface`). The logic no longer stands down while a
+  minigame runs; under a briefing it HOLDS (nothing solved, nothing put back), so nothing jumps as the window opens.
+  The dials themselves are NOT scaled: their sizes are mirrored by numbers in main.js (a ring's radius, a drag's
+  length), and a dial drawn smaller than the one the code plays would be a broken minigame.
+
 ## 9 · Where it stands (kept as the work goes)
 
 | piece | state |

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { LAUNCH, DIR } from '../../testlib.mjs';
 import { STATES, openPlay, steady, enter, leave } from './states.mjs';
 const touch = (process.env.CTX || 'phone') !== 'desk';
-const ROOTS = JSON.parse(execFileSync('python3', ['-I', '-c', 'import sys,json; sys.path.insert(0, sys.argv[1]); import unitize; print(json.dumps(unitize.HUD_ROOTS))', path.join(DIR, 'tools/hud')]).toString());
+const [ROOTS, UNSCALED] = JSON.parse(execFileSync('python3', ['-I', '-c', 'import sys,json; sys.path.insert(0, sys.argv[1]); import unitize; print(json.dumps([unitize.HUD_ROOTS, unitize.HUD_UNSCALED]))', path.join(DIR, 'tools/hud')]).toString());
 const WANT = (process.env.STATES || Object.keys(STATES).join(',')).split(',').filter(k => STATES[k]);
 const K = +(process.env.K || 0.8);
 const b = await chromium.launch(LAUNCH), errs = [];
@@ -21,7 +21,7 @@ for (const st of WANT) {
   try {
     await enter(p, st); await steady(p);
     await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const r = await p.evaluate(([roots, k]) => window.__scaleCheck(roots, k), [ROOTS, K]);
+    const r = await p.evaluate(([roots, k, un]) => window.__scaleCheck(roots, k, un), [ROOTS, K, UNSCALED]);
     total += r.n;
     for (const m of r.missed) { const k = m.path + ' | ' + m.why; if (!seen.has(k)) seen.set(k, { ...m, states: [] }); seen.get(k).states.push(st); }
     await leave(p, st);

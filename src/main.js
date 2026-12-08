@@ -4113,11 +4113,22 @@ function hudFitFrame() {
 function hudFitNow(now) {
   hudFit.t = now;
   const B = document.body;
-  /* (and not while a minigame is open: its window and its instruments are not rows of the registry yet, so a thing moved
-     here could be moved onto them. The sweep of this build found exactly that: on a phone turned sideways the objective,
-     stood beside the stats, met the briefing's window. Until the minigames' group joins the registry that screen is laid
-     out exactly as it was before this logic existed) */
-  if (state !== 'play' || B.classList.contains('cine') || B.classList.contains('evopen')) { hudFitClear(); return; }
+  if (state !== 'play' || B.classList.contains('cine')) { hudFitClear(); return; }
+  /* (A MINIGAME. While it RUNS its words are a row of the registry and its dial a thing that stays: placed like the
+     rest. Under its BRIEFING, a window over the page, nothing is solved and nothing is put back: every thing is HELD
+     where play had it, so nothing jumps as the window opens and again as it shuts. Build 28 put every thing back to
+     its rest for as long as any minigame was open: the objective, stood beside the stats on a wide page, sprang back
+     over them for the whole minigame) */
+  if (B.classList.contains('evopen')) {
+    const evh = evEl();
+    if (!evh || evh.classList.contains('brief')) {
+      /* (the window's own panel is no row while it is a window: a give left on it by the minigame that ran before
+         would shift the briefing itself) */
+      if (evh) for (const row of HUD_LAYOUT.fit) { const h = document.querySelector(row.host); if (h && evh.contains(h)) hudFitUnset(h); }
+      hudFit.sig = '';
+      return;
+    }
+  }
   hudFitRead(now, B);
   const cost = performance.now() - now;
   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
@@ -4135,8 +4146,13 @@ function hudFitRead(now, B) {
     const host = document.querySelector(row.host), box = host && document.querySelector(row.box);
     const on = !!box && hudFitSeen(box);
     units.push({ row, host, box, on });
-    /* (a row's own class shows and hides it as often as the body's does: watched from the first reading that finds it) */
-    if (hudFit.mo) for (const el of [host, box]) if (el && !hudFit.cls.has(el)) { hudFit.cls.set(el, el.className); hudFit.mo.observe(el, { attributes: true, attributeFilter: ['class'] }); }
+    /* (a row's own class shows and hides it as often as the body's does: watched from the first reading that finds it.
+       And the classes of what holds it: a minigame's panel is shown, hidden and re-laid by its layer's class, never
+       its own) */
+    if (hudFit.mo) for (const el0 of [host, box]) for (let el = el0; el && el !== B && el.nodeType === 1; el = el.parentElement) {
+      if (hudFit.cls.has(el)) break;
+      hudFit.cls.set(el, el.className); hudFit.mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+    }
     /* (what a thing IS, never where it has been put: its words, its own classes, how many pieces it has) */
     sig += '|' + row.id + (on ? ':' + box.className + ':' + box.childElementCount + ':' + (box.textContent || '').length + ':' + (box.textContent || '').slice(0, 24) : '-');
   }
@@ -4169,7 +4185,7 @@ function hudFitRead(now, B) {
        wraps when it gives, and what it measured narrow and tall says nothing of it at rest) */
     if (u.row.band === 'right') { const big = hudFitBox(u.box, now); if (big) r = { l: Math.min(r.l, r.r - (big.r - big.l)), r: r.r, t: r.t, b: r.b }; }
     if (!own && hudFitMeets(r, placed)) {
-      r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
+      r = (u.row.band === 'right' || u.row.band === 'slide') ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
       /* (NEVER WORSE THAN TODAY: a give that still meets something, or that leaves the page, is not taken. The thing
          goes back to where the stylesheet rests it, exactly as before this logic existed, and the breach is counted:
          the first cut sent the party list to "the tallest free stretch" on a short page turned sideways, 12 to 38 px
@@ -6459,8 +6475,38 @@ function evBrief() {
   $('evDot').classList.add('hide');
   $('evSteady')?.classList.add('hide');   // v22.0
   for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
+  evWinFit();
   snd('uiclick', 0.3);
 }
+/* v30.0 · A WINDOW IS NEVER TALLER THAN ITS PAGE (Chad, 8 Dec 2026, R93: "Are the mini instructions window and its
+   animations broken? Check thoroughly"; tools/hud/briefcheck.mjs read every chapter's own instructions in their window
+   on seven page sizes: on a phone turned sideways every one of the 48 was taller than the page, its title cut off
+   above and START at the very foot or past it; on the smallest upright phone the longest was cut 14 px at each end).
+   A briefing's window is at full size wherever it fits. Where it does not, its lengths follow one number of its own,
+   --winK (the build gives a window that hook: src/hudlayout.json `windows`), worked out FROM ITS MEASURED HEIGHT:
+   smaller by what it takes to stand whole on the page, never under WIN_KMIN. Its looping picture keeps its full size
+   (the registry's `unscaled`). Measured again whenever the page changes while it is up; let go when it is not a
+   briefing. No page size, no chapter and no minigame is named here */
+const WIN_KMIN = 0.55, WIN_EDGE = 8;
+function evWinFit() {
+  const host = evEl(), panel = host && host.querySelector('.evpanel');
+  if (!panel) return 1;
+  panel.style.removeProperty('--winK');
+  if (!ev || !ev.briefing || !host.classList.contains('brief')) return 1;
+  const ins = capInsets(), H = window.innerHeight;
+  /* (the room it has: the page less a clear edge at each end, and less whatever its own layer keeps under it: a
+     briefing that stands low rests on its layer's foot padding) */
+  const hs = getComputedStyle(host), room = H - Math.max(WIN_EDGE, ins.top + 4) - Math.max(WIN_EDGE, ins.b + 4, parseFloat(hs.paddingBottom) || 0) - (parseFloat(hs.paddingTop) || 0);
+  let k = 1;
+  for (let i = 0; i < 6; i++) {
+    const h = panel.offsetHeight;
+    if (!(h > room + 0.5) || k <= WIN_KMIN) break;
+    k = Math.max(WIN_KMIN, Math.floor(k * (room / h) * 0.99 * 1000) / 1000);
+    panel.style.setProperty('--winK', String(k));
+  }
+  return k;
+}
+if (typeof window !== 'undefined') window.addEventListener('resize', () => { if (ev && ev.briefing) evWinFit(); });
 function evStart() {
   const e = ev, host = evEl();
   e.started = true;
@@ -6470,7 +6516,7 @@ function evStart() {
 }
 function evBegin() {
   const e = ev, o = e.o, host = evEl();
-  if (e.briefing) { e.briefing = false; e.layout = e.layoutReal; e.t = 0; }
+  if (e.briefing) { e.briefing = false; e.layout = e.layoutReal; e.t = 0; evWinFit(); }   // (the window's own fit is let go: what runs now is not a window)
   /* v17.6b: `onBegin` — the chapter is told the moment the event really
      starts (START pressed on a briefing, or at once without one), so what
      belongs to the play itself — episode 3's katha under the rod — waits for

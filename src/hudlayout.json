@@ -1,92 +1,111 @@
 {
-  "about": "THE HUD'S ONE REGISTRY (docs/HUD-LAYOUT-PLAN.md section 8; v30.0). Every list of HUD things anything needs is read from here, so none is written twice: the build's rewrite (tools/hud/unitize.py) reads `roots`, the placing logic in main.js (hudFit) reads `fixed` and `fit`, the checks (tools/hud) read `world`. roots: the play HUD, whose sizes follow the one scale. fixed: things that stay where the hand and eye expect them; everything else makes way for them. fit: things that give way, IN ORDER (each to everything before it): host is the element that takes the give (custom properties --fitDy, --fitL, --fitR, --fitX, read by its own rule in shell.html), box is what is drawn, band is how it gives (top: kept in the free stretch across the page that holds its own middle, at its height, wrapping inside it; DOWN to just under what blocks it when there is none; foot: the same, UP; right: up or down its own column to the nearest place that holds it; own: placed by its own code (the subtitle's fit), and from there on something the rows after it give way to). world: things that follow a place in the 3D picture.",
-  "roots": [
-    "#hud",
-    "#objective",
-    "#haunt",
-    "#caption",
-    "#hint",
-    "#interact",
-    "#prompt",
-    "#nofire",
-    "#tagCount",
-    "#tagMarks",
-    "#tagMate",
-    "#tagArrow",
-    "#popLayer",
-    "#waypoint",
-    "#hotmarks",
-    "#chgMarks",
-    "#ledHint",
-    "#worldLoad",
-    "#reticle",
-    "#aimDot",
-    "#wardBreak",
-    ".soundBtn",
-    "#volWrap",
-    "#weaponHud",
-    "#tagHud",
-    "#tagParty",
-    "#tagPartyFx",
-    "#stick",
-    "#lifeBar"
-  ],
-  "fixed": [
-    "#stats",
-    ".soundBtn",
-    "#volWrap",
-    "#weaponHud .wpnBtn",
-    "#ammo",
-    "#tagHud .tagBtn",
-    "#ledHint"
-  ],
-  "fit": [
-    {
-      "id": "objective",
-      "host": "#objective",
-      "box": "#objective .obox",
-      "band": "top"
-    },
-    {
-      "id": "count",
-      "host": "#tagCount",
-      "box": "#tagCount",
-      "band": "top"
-    },
-    {
-      "id": "banner",
-      "host": "#haunt",
-      "box": "#haunt .hbadge",
-      "band": "top"
-    },
-    {
-      "id": "party",
-      "host": "#tagParty",
-      "box": "#tagParty",
-      "band": "right"
-    },
-    {
-      "id": "subtitle",
-      "host": "#caption",
-      "box": "#caption",
-      "band": "own"
-    },
-    {
-      "id": "refusal",
-      "host": "#nofire",
-      "box": "#nofire",
-      "band": "foot"
-    }
-  ],
-  "world": [
-    "#tagMarks",
-    "#tagArrow",
-    "#tagMate",
-    "#hotmarks",
-    "#chgMarks",
-    "#waypoint",
-    "#popLayer",
-    "#evTug .tline",
-    "#lifeBar"
-  ]
+ "about": "THE HUD'S ONE REGISTRY (docs/HUD-LAYOUT-PLAN.md section 8; v30.0). Every list of HUD things anything needs is read from here, so none is written twice: the build's rewrite (tools/hud/unitize.py) reads `roots`, the placing logic in main.js (hudFit) reads `fixed` and `fit`, the checks (tools/hud) read `world`. roots: the play HUD, whose sizes follow the one scale. unscaled: a thing that keeps its full size wherever it stands (a looping picture whose moves are written in fixed pixels). windows: a window over the page, which is never scaled with the HUD: it is at full size wherever it fits its page, and drawn smaller by exactly what it takes to fit where it does not (--winK, set by main.js from its measured height). fixed: things that stay where the hand and eye expect them; everything else makes way for them. fit: things that give way, IN ORDER (each to everything before it): host is the element that takes the give (custom properties --fitDy, --fitL, --fitR, --fitX, read by its own rule in shell.html), box is what is drawn, band is how it gives (top: kept in the free stretch across the page that holds its own middle, at its height, wrapping inside it; DOWN to just under what blocks it when there is none; foot: the same, UP; right: up or down its own column to the nearest place that holds it (the party list, judged at its widest); slide: the same slide up or down its own column, for a thing that is not a list (a running minigame's words); own: placed by its own code (the subtitle's fit), and from there on something the rows after it give way to). world: things that follow a place in the 3D picture.",
+ "roots": [
+  "#hud",
+  "#objective",
+  "#haunt",
+  "#caption",
+  "#hint",
+  "#interact",
+  "#prompt",
+  "#nofire",
+  "#tagCount",
+  "#tagMarks",
+  "#tagMate",
+  "#tagArrow",
+  "#popLayer",
+  "#waypoint",
+  "#hotmarks",
+  "#chgMarks",
+  "#ledHint",
+  "#worldLoad",
+  "#reticle",
+  "#aimDot",
+  "#wardBreak",
+  ".soundBtn",
+  "#volWrap",
+  "#weaponHud",
+  "#tagHud",
+  "#tagParty",
+  "#tagPartyFx",
+  "#stick",
+  "#lifeBar",
+  "#event:not(.brief) .evpanel"
+ ],
+ "unscaled": [
+  "#evDemo"
+ ],
+ "windows": [
+  "#event.brief .evpanel"
+ ],
+ "fixed": [
+  "#stats",
+  ".soundBtn",
+  "#volWrap",
+  "#weaponHud .wpnBtn",
+  "#ammo",
+  "#tagHud .tagBtn",
+  "#ledHint",
+  "#evSteady",
+  "#evCraft",
+  "#evYield",
+  "#evBreath",
+  "#evGate",
+  "#evSurface"
+ ],
+ "fit": [
+  {
+   "id": "objective",
+   "host": "#objective",
+   "box": "#objective .obox",
+   "band": "top"
+  },
+  {
+   "id": "count",
+   "host": "#tagCount",
+   "box": "#tagCount",
+   "band": "top"
+  },
+  {
+   "id": "banner",
+   "host": "#haunt",
+   "box": "#haunt .hbadge",
+   "band": "top"
+  },
+  {
+   "id": "party",
+   "host": "#tagParty",
+   "box": "#tagParty",
+   "band": "right"
+  },
+  {
+   "id": "evpanel",
+   "host": "#event .evpanel",
+   "box": "#event .evpanel",
+   "band": "slide"
+  },
+  {
+   "id": "subtitle",
+   "host": "#caption",
+   "box": "#caption",
+   "band": "own"
+  },
+  {
+   "id": "refusal",
+   "host": "#nofire",
+   "box": "#nofire",
+   "band": "foot"
+  }
+ ],
+ "world": [
+  "#tagMarks",
+  "#tagArrow",
+  "#tagMate",
+  "#hotmarks",
+  "#chgMarks",
+  "#waypoint",
+  "#popLayer",
+  "#evTug .tline",
+  "#lifeBar"
+ ]
 }

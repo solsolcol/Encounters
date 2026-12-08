@@ -36,7 +36,14 @@ import re, sys, collections
 # HUD's one registry (src/hudlayout.json), so the list is written once. A window (a briefing, a card, the bag, a menu)
 # is not in it yet: each joins when its own states are in the sweep.
 import json as _json, os as _os
-HUD_ROOTS = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'src', 'hudlayout.json'), encoding='utf-8'))['roots']
+_LAYOUT = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'src', 'hudlayout.json'), encoding='utf-8'))
+HUD_ROOTS = _LAYOUT['roots']
+# (a thing INSIDE a root that keeps its full size: the briefing's looping picture, whose moves are written in fixed pixels
+#  inside its animations, which this rewrite leaves alone; drawn smaller its parts would no longer meet their own moves)
+HUD_UNSCALED = _LAYOUT.get('unscaled', [])
+# (a WINDOW over the page: never scaled with the HUD. Its lengths follow its own number, --winK, which main.js sets from
+#  the window's measured height only where the window is taller than its page; unset, the window is exactly as written)
+HUD_WINDOWS = _LAYOUT.get('windows', [])
 KEYFRAME_PROPS = re.compile(r'^(width|height|top|left|right|bottom|inset.*|margin.*|padding.*|font-size|line-height|gap|row-gap|'
                             r'column-gap|(min|max)-(width|height)|flex-basis|border(-(top|right|bottom|left))?(-width)?|border-radius)$')
 SKIP_PROPS = re.compile(r'^(border-image.*|outline.*|box-shadow|text-shadow|filter|'
@@ -157,6 +164,8 @@ def unit_css(css, stats=None):
     return ''.join(out)
 
 ROOT_RULE = (':root{--u:1px;--uk:1}\n'
+             + ((','.join(HUD_UNSCALED) + '{--u:1px;--uk:1}\n') if HUD_UNSCALED else '')
+             + ((','.join(HUD_WINDOWS) + '{--u:calc(1px * var(--winK,1));--uk:var(--winK,1)}\n') if HUD_WINDOWS else '')
              + ','.join(HUD_ROOTS) + '{--u:calc(1px * var(--hudK,1));--uk:var(--hudK,1)}\n')
 HEAD = '\n/* (tools/hud/unitize.py: lengths follow the one scale; at full size every value is as written) */\n'
 
@@ -165,7 +174,7 @@ def unitize_shell(text, stats=None):
     assert text.count('<style>') == 1, 'unitize: shell.html should hold exactly one <style>'
     # the page's own source may READ the scale (var(--uk,1): the round buttons' pressable area does), never SET it, and
     # never hold the rewrite's own two patterns (the undo below would take them for its own)
-    for name in ('--u', '--uk', '--hudK'):
+    for name in ('--u', '--uk', '--hudK', '--winK'):
         assert not re.search(re.escape(name) + r'\s*:', text), 'unitize: the page sets %s itself: only the build and main.js may' % name
     assert not re.search(r'calc\([^()]*\* var\(--u\)\)|rem \* var\(--uk\)\)', text), 'unitize: the page already holds a rewritten length'
     css = unit_css(text[a:b], stats)

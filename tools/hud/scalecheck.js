@@ -6,7 +6,7 @@
      words whose size stayed the same, and painted boxes whose width AND height both stayed the same.
    A box that is as wide as the page allows (a share of the screen) is not a miss: only its words and its height show.
 
-   window.__scaleCheck(roots, k) -> { k, n, missed: [{ path, why, a, b }] }   (needs window.__enc.hudScale) */
+   window.__scaleCheck(roots, k, unscaled) -> { k, n, missed: [{ path, why, a, b }] }   (needs window.__enc.hudScale) */
 (function () {
   'use strict';
   function pathOf(el) {
@@ -25,9 +25,11 @@
   function read(els) {
     return els.map(function (el) { var cs = getComputedStyle(el), r = el.getBoundingClientRect(); return { fs: parseFloat(cs.fontSize), w: r.width, h: r.height, text: hasOwnText(el), paints: paints(el, cs), shown: r.width > 0.5 && r.height > 0.5 && cs.visibility !== 'hidden' && cs.display !== 'none' }; });
   }
-  window.__scaleCheck = function (roots, k) {
-    var E = window.__enc, sel = roots.join(','), els = [];
+  window.__scaleCheck = function (roots, k, unscaled) {
+    var E = window.__enc, sel = roots.join(','), els = [], skip = (unscaled || []).join(',');
+    /* (a thing the registry declares `unscaled` keeps its full size by design: it and what is inside it are not read) */
     Array.prototype.forEach.call(document.querySelectorAll(sel), function (r) { els.push(r); Array.prototype.push.apply(els, r.getElementsByTagName('*')); });
+    if (skip) els = els.filter(function (e) { return !e.closest(skip); });
     E.hudScale(1); var A = read(els);
     E.hudScale(k); var B = read(els);
     E.hudScale(null);
