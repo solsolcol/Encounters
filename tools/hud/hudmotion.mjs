@@ -78,13 +78,18 @@ const watch = () => p.evaluate((rows) => {
   };
   const read = () => {
     const out = { t: Math.round(performance.now()), page: innerWidth + 'x' + innerHeight, u: {} };
+    /* (a flow row, the round buttons, is read thing by thing: each of its items is a placed thing of its own) */
+    const list = [];
     for (const row of rows) {
-      const host = document.querySelector(row.host), box = host && document.querySelector(row.box);
+      if (row.items) document.querySelectorAll(row.items).forEach((el, i) => list.push([row.id + ':' + (el.id || el.className.split(' ').slice(0, 3).join('.') + i), el, el]));
+      else { const h = document.querySelector(row.host); list.push([row.id, h, h && document.querySelector(row.box)]); }
+    }
+    for (const [id, host, box] of list) {
       if (!host || !shown(box)) continue;
       /* (its box as it is LAID OUT, about where it is drawn: a flash that draws it a few hundredths larger is not a move) */
       const st = host.style, r = box.getBoundingClientRect(), ow = box.offsetWidth || r.width, oh = box.offsetHeight || r.height, pulse = Math.abs(r.width / ow - 1) < 0.1 && Math.abs(r.height / oh - 1) < 0.1;
       const bw = pulse ? ow : r.width, bh = pulse ? oh : r.height, cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
-      out.u[row.id] = { g: ['--fitDy', '--fitL', '--fitR', '--fitTx'].map(k => st.getPropertyValue(k) || '').join('|'), w: (box.textContent || '').replace(/\s+/g, ' ').trim(), c: box.className, b: [cx - bw / 2, cy - bh / 2, bw, bh].map(v => Math.round(v * 10) / 10) };
+      out.u[id] = { g: ['--fitDy', '--fitL', '--fitR', '--fitTx', '--fitDx'].map(k => st.getPropertyValue(k) || '').join('|'), w: (box.textContent || '').replace(/\s+/g, ' ').trim(), c: box.className, b: [cx - bw / 2, cy - bh / 2, bw, bh].map(v => Math.round(v * 10) / 10) };
     }
     return out;
   };

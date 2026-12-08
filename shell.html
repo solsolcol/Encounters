@@ -388,6 +388,15 @@ body.weaponAds .aimBtn{border-color:var(--sodium);background:rgba(255,171,58,.22
 /* v13.0: a chapter with unlimited ammunition draws neither. Three classes,
    so these beat the two-class show rules above them (v11.7's lesson). */
 body.weaponUp.wpnNoAmmo #ammo,body.weaponUp.wpnNoAmmo #reloadBtn{display:none}
+/* v30.0, build 37 · THE WEAPON'S ROW AS A FORM (docs/HUD-LAYOUT-PLAN.md §10 G1). On a page over 640 wide the weapon's
+   buttons stand in a column up the right edge, which is the round buttons' edge: on a phone turned sideways the
+   rounds lay over the menu, reload over the bag and FIRE over the torch and the eye (every sideways page up to
+   852 x 393, in every build). The ROW a narrow phone has always had (rounds, reload, FIRE along the foot: the rule
+   under max-width:640px below) is the weapon's SHORT FORM: main.js takes it where the column would meet a round
+   button at its rest (hudFormsMeet; the registry's `forms`, `meets`), never by a page's size. A desktop window
+   tall enough for both keeps the column */
+#weaponHud.row{flex-direction:row;align-items:center;gap:10px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 44px)}
+#weaponHud.row .fireBtn,#weaponHud.row .aimBtn{width:76px;height:76px}
 /* v27.0: a weapon with no zoom draws no AIM (Chad, 18 Nov); a weapon's own icon stands in the fire button's word (the
    word stays its name for a screen reader: aria-label). The icon's colour is --sp (the water's, set by main.js) */
 body.weaponUp.wpnNoAim #aimBtn{display:none}
@@ -752,6 +761,13 @@ body.cardup #tagCount.on,body.cine #tagCount.on,body.evopen #tagCount.on,body.re
    where it must be narrower or step aside; --fitTx: the least sideways step, for a thing placed by its own middle that
    does not wrap. No rule here names another thing. */
 #objective,#haunt{top:var(--fitDy,0px);left:var(--fitL,0px);right:var(--fitR,0px)}
+/* (v30.0, build 37 · THE FLOW AND THE FOOT. A round button the flow moves (main.js hudFitFlow: down its column, or to
+   the next column where its own has run out of room) is moved by --fitDx and --fitDy on the button itself; unset,
+   wherever every button fits where it rests, each is exactly where it was. The interact badge and the prompt are layers
+   that rest their box at the foot: a give lifts the layer's foot (--fitDy is negative, up) and lays it inside the free
+   stretch. The walk hint's is on its own rule below) */
+.soundBtn{margin-top:var(--fitDy,0px);margin-right:calc(0px - var(--fitDx,0px))}
+#interact,#prompt{bottom:calc(0px - var(--fitDy,0px));left:var(--fitL,0px);right:var(--fitR,0px)}
 /* WHAT A FINGER CAN PRESS NEVER SHRINKS: where the HUD's scale draws a round button smaller, its pressable area stays
    the 46 px across it always was (an unseen box round it, grown by exactly what the drawing lost). At full size the box
    is the button's own: nothing is added. (fixed: this length is not the scale's to change)
@@ -3214,7 +3230,7 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
 #stick.on{opacity:.85}
 #knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;
   border-radius:50%;background:rgba(232,226,212,.16);border:1px solid rgba(232,226,212,.3)}
-#hint{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:4;
+#hint{position:fixed;left:var(--fitL,0px);right:var(--fitR,0px);translate:0 var(--fitDy,0px);bottom:max(14px,env(safe-area-inset-bottom));z-index:4;
   text-align:center;pointer-events:none;padding:0 18px}
 #hint .stencil{font-size:1.02rem;letter-spacing:.06em;text-transform:none;line-height:1.5;
   color:#B4BAC6;text-shadow:0 1px 3px rgba(0,0,0,.85)}

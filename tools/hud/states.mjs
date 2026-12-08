@@ -62,6 +62,15 @@ export const STATES = {
                     off: `K.objective(null, { complete: false }); K.captions(null); S.fightEnd();`, wait: `K.tagState().on` },
   fightCall: { on: `S.fightOpen({ party: true, arrow: { y: 2 } }); K.tagCount(8, 9); K.objective(${J(OBJ4)}, { complete: false }); K.tagAct('zap', { call: true, wide: true, fill: 0.6 }); ${capJs(CAP)}`,
                off: `K.objective(null, { complete: false }); K.captions(null); S.fightEnd();`, wait: `K.tagState().on` },
+  /* (THE WALK HINT, on purpose. It is up for the first seven seconds of a run and for five after a decision is stepped
+     back from: until 8 Dec 2026 it was in whichever states and pages a run happened to reach in those seconds, so
+     two runs of the same build disagreed about it (38 "unexplained" boxes in one comparison, every one the hint),
+     and what it met was found only by luck (§6.1 row 31). Now every state begins with the hint put away (enter,
+     below), and these two show it: alone, and over a foot with everything on it) */
+  hint: { on: `K.objective(${J(OBJ2)}, { complete: false }); document.getElementById('hint').classList.remove('hide');`,
+          off: `K.objective(null, { complete: false }); document.getElementById('hint').classList.add('hide');` },
+  hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); document.getElementById('hint').classList.remove('hide');`,
+              off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); document.getElementById('hint').classList.add('hide');` },
 };
 /* the minigames: each kind's briefing window, and the kind running. The numbers are fixturetest's own, with the clock long */
 const EVS = {
@@ -100,9 +109,12 @@ for (const k of Object.keys(EVS)) {
 }
 export const SIZES_PHONE = [];
 for (const w of [320, 360, 375, 384, 393, 412, 430, 480, 600]) for (const h of [480, 553, 600, 650, 672, 704, 740, 785, 832, 880, 932]) SIZES_PHONE.push([w, h]);
-for (const [w, h] of [[568, 320], [640, 360], [667, 375], [740, 340], [832, 340], [852, 393], [932, 430]]) SIZES_PHONE.push([w, h]);
+/* (pages turned sideways. 8 Dec 2026, R97 to R99: three more, after a sideways page was found never to have been looked
+   at with everything on it: a browser's own bar over a sideways page (780 x 304: Chrome's on a 360 x 780 phone), and
+   two of today's commonest phones on their sides (844 x 390, 915 x 412)) */
+for (const [w, h] of [[568, 320], [640, 360], [667, 375], [740, 340], [780, 304], [832, 340], [844, 390], [852, 393], [915, 412], [932, 430]]) SIZES_PHONE.push([w, h]);
 export const SIZES_DESK = [[800, 600], [1024, 640], [1024, 768], [1280, 720], [1280, 800], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440], [640, 480], [500, 800], [1600, 500]];
-export const FEW_PHONE = [[320, 553], [360, 650], [384, 650], [375, 553], [390, 844], [412, 785], [430, 932], [740, 340], [852, 393]];
+export const FEW_PHONE = [[320, 553], [360, 650], [384, 650], [375, 553], [390, 844], [412, 785], [430, 932], [740, 340], [780, 304], [852, 393]];
 export const FEW_DESK = [[800, 600], [1280, 720], [1920, 1080]];
 
 /* ---- driving the page ---------------------------------------------------------------------------------------------- */
@@ -129,6 +141,8 @@ export const steady = (p) => p.evaluate(() => { const E = window.__enc; if (E.gh
 /* into a state (from none), and out of it with nothing of it left on the page */
 export async function enter(p, st) {
   const S = STATES[st];
+  /* (the walk hint put away first: it is a state of its own, never a leftover of a run's first seconds) */
+  await p.evaluate(() => { const h = document.getElementById('hint'); if (h) h.classList.add('hide'); });
   await run(p, S.on);
   if (S.wait) await until(p, S.wait);
   if (S.then) await run(p, S.then);

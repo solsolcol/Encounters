@@ -3710,8 +3710,18 @@ const CAP_TOUCH = typeof matchMedia === 'function' ? matchMedia('(hover:none) an
 /* (v30.0, build 28: and the banner. The placing logic can stand it lower than it used to rest, and the subtitle gives way
    to everything placed before it: the sweep found the banner over the subtitle on a phone turned sideways with
    everything up at once. This list is still written by hand: it is the next to be read from the registry) */
-const CAP_AVOID = '#tagHud .tagBtn,#tagParty .tpTile,#tagCount,#weaponHud .wpnBtn,#ammo,.invBtn,.torchBtn,.visionBtn,.cBtn,'
-  + '#menuBtn,#mute,#volWrap,#ledHint,#worldLoad,#stick,#objective .obox,#stats,#haunt .hbadge,.capAvoid';
+/* (v30.0, build 37: READ FROM THE REGISTRY, no longer written by hand: everything that stays, and every thing that is
+   placed before the subtitle's own row (the round buttons, the objective, the count, the banner, the party list, a
+   running minigame's words), so a thing registered tomorrow is cleared without anyone remembering this list; and
+   three that are no row: the loading word, the stick under the thumb (soft), and anything given `capAvoid`. The list
+   as it was written: '#tagHud .tagBtn,#tagParty .tpTile,#tagCount,#weaponHud .wpnBtn,#ammo,.invBtn,.torchBtn,
+   .visionBtn,.cBtn,#menuBtn,#mute,#volWrap,#ledHint,#worldLoad,#stick,#objective .obox,#stats,#haunt .hbadge,
+   .capAvoid': the same things, the party list now by its own box where it was by each tile) */
+const CAP_AVOID = (() => {
+  const sel = HUD_LAYOUT.fixed.slice();
+  for (const row of HUD_LAYOUT.fit) { if (row.id === 'subtitle') break; sel.push(row.items || row.box); }
+  return sel.concat(['#worldLoad', '#stick', '.capAvoid']).join(',');
+})();
 const CAP_GAP = 8, CAP_EVERY = 120, CAP_MINW = 150;
 const capFit = { on: false, t: -1e9, sig: '', place: null, ins: null, insT: -1e9, meas: null, size: new Map(), now: false,
   warned: false, seen: 0 };
@@ -3938,7 +3948,7 @@ function capFitFrame() {
    The subtitle keeps its own fit above (the same idea, built first for R73); it reads these things where they now are. */
 const HUD_FIT_EVERY = 120, HUD_FIT_GAP = 8, HUD_FIT_MEM = 3000;
 const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(','),
-  changed: -1e9, reads: 0, ms: 0, worst: 0, mo: null, cls: new WeakMap(), page: '', vars: '', kept: {}, fresh: -1e9, again: false };
+  changed: -1e9, reads: 0, ms: 0, worst: 0, mo: null, cls: new WeakMap(), page: '', vars: '', kept: {}, fresh: -1e9, again: false, flowAt: new WeakMap() };
 if (typeof window !== 'undefined') {
   /* (a new page: what was remembered of each thing's size belongs to the old one, a button drawn at another scale) */
   window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = hudFit.fresh = performance.now(); hudForms.dirty = true; });
@@ -4097,7 +4107,10 @@ function hudFitOver(q, placed) {
 function hudFitUnset(host) { const st = host.style; st.removeProperty('--fitDy'); st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitX'); st.removeProperty('--fitTx'); }
 function hudFitClear() {
   if (!hudFit.on) return;
-  for (const row of HUD_LAYOUT.fit) { const host = row.band !== 'own' && document.querySelector(row.host); if (host) hudFitUnset(host); }
+  for (const row of HUD_LAYOUT.fit) {
+    if (row.items) { for (const el of document.querySelectorAll(row.items)) { el.style.removeProperty('--fitDx'); el.style.removeProperty('--fitDy'); hudFit.flowAt.delete(el); } continue; }
+    const host = row.band !== 'own' && document.querySelector(row.host); if (host) hudFitUnset(host);
+  }
   hudFit.on = false; hudFit.sig = ''; hudFit.page = ''; hudFit.breach = 0; hudFit.gave = {}; hudFit.last = {}; hudFit.kept = {};
 }
 /* the top band's give: centred in the free stretch that holds its own middle, at its height; down when there is none.
@@ -4151,7 +4164,7 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
       else { st.setProperty('--fitL', best[0].toFixed(1) + 'px'); st.setProperty('--fitR', (W - best[1]).toFixed(1) + 'px'); }
       st.setProperty('--fitX', ((best[0] + best[1]) / 2).toFixed(1) + 'px');
       st.setProperty('--fitTx', (Math.min(Math.max(mid, best[0] + w0 / 2), Math.max(best[0] + w0 / 2, best[1] - w0 / 2)) - mid).toFixed(1) + 'px');
-      const q = hudFitRect(u.box);
+      const q = hudFitRectOf(u);
       r = flip({ l: q.left, r: q.right, t: q.top, b: q.bottom });
       /* (wrapped taller inside the stretch: the band it needs is taller, so that band is looked at again) */
       if (r.b - r.t > h + 0.5) { h = r.b - r.t; continue; }
@@ -4239,12 +4252,12 @@ function hudFitRight(u, r0, placed, W, H, ins, slide) {
    stylesheet's rests read it with the full form's own number as the fallback, so with the full form nothing is set
    and every pixel is as it was.
    Read again only when the page changes (its size, the scale, its fonts), from the next reading of the HUD */
-const hudForms = { dirty: true, on: {} };
+const hudForms = { dirty: true, on: {}, sig: {} };
 function hudFormsRead() {
   const H = window.innerHeight, B = document.body;
   let left = false;
   for (const f of (HUD_LAYOUT.forms || [])) {
-    const el = document.querySelector(f.host);
+    const el = f.tall === undefined ? null : document.querySelector(f.host);
     if (!el) continue;
     const had = el.classList.contains(f.cls);
     if (had) el.classList.remove(f.cls);
@@ -4268,6 +4281,118 @@ function hudFormsRead() {
     if (hudFit.cls.has(el)) hudFit.cls.set(el, el.className);
   }
   hudForms.dirty = left;
+}
+/* A FORM TAKEN WHERE THE FULL FORM WOULD MEET SOMETHING (the registry's `forms`, `meets`; docs/HUD-LAYOUT-PLAN.md §10
+   G1). A weapon's buttons stand in a column up the right edge on a page over 640 wide; on a phone turned sideways that
+   column lay over the round buttons (the rounds over the menu, reload over the bag, FIRE over the torch and the eye:
+   every sideways page, every build). The thing takes its second form (the stylesheet's, under the row's class: the
+   weapon's ROW along the foot, which a narrow phone has always had) where its full form, laid and measured in this
+   task, would meet one of the named things WHERE THAT THING RESTS (where it stands now, less whatever give the flow
+   has laid on it: the answer must not depend on what the flow did last time, or the two would chase each other).
+   Asked again only when the page, the scale or which of those things are shown has changed; left as it is while the
+   thing itself is not shown. Nothing of the asking is drawn */
+function hudFormsMeet() {
+  const G = HUD_FIT_GAP * hudScale.k - 0.5;
+  for (const f of (HUD_LAYOUT.forms || [])) {
+    if (!f.meets) continue;
+    const el = document.querySelector(f.host);
+    if (!el || !hudFitSeen(el)) continue;
+    const others = [];
+    let sig = window.innerWidth + 'x' + window.innerHeight + '|' + hudScale.k;
+    for (const o of document.querySelectorAll(f.meets)) { if (el.contains(o) || !hudFitSeen(o)) continue; others.push(o); sig += '|' + (o.id || o.className.split(' ').slice(0, 3).join('.')); }
+    if (hudForms.sig[f.host] === sig) continue;
+    hudForms.sig[f.host] = sig;
+    const had = el.classList.contains(f.cls);
+    if (had) el.classList.remove(f.cls);
+    const q = el.getBoundingClientRect();
+    let want = false;
+    for (const o of others) {
+      const r = hudFitRect(o), g = hudFit.flowAt.get(o) || [0, 0];
+      if (q.left < r.right - g[0] + G && q.right > r.left - g[0] - G && q.top < r.bottom - g[1] + G && q.bottom > r.top - g[1] - G) { want = true; break; }
+    }
+    if (want) el.classList.add(f.cls);
+    hudForms.on[f.host] = want;
+    if (hudFit.cls.has(el)) hudFit.cls.set(el, el.className);
+    if (want !== had) hudFit.sig = '';
+  }
+}
+/* THE FLOW BAND (docs/HUD-LAYOUT-PLAN.md §10 G1): a LIST of things that stand in a column from the first one's rest: the
+   round buttons, down the page's right edge. Until now each button's place was a number of its own in the stylesheet
+   (14 px, and 56 more for each one above it), whatever the page: seven of them need 396 px, so on a phone turned
+   sideways the lowest was partly or wholly under the page's foot, and a weapon's or a fight's buttons at the foot of
+   the same edge lay over the lower ones. So:
+     each button STAYS EXACTLY WHERE IT RESTS while it is whole on the page and clear of everything placed before it
+       (nothing is set: an upright phone and a desktop window are as they always were);
+     from the first that is not, the rest go INTO THE NEXT COLUMN beside it, from the column's top, one under another
+       with the space the design keeps between two buttons; a column is as far from the last as the widest thing in
+       that one and that space (on a desktop a button carries its name and key beside it, and the next column clears
+       those too).
+     A COLUMN ENDS AT THE FIRST THING IN ITS WAY, and only a column that would BEGIN under something begins just
+       under it (a desktop's volume slider stands where the second column's first place is). The first cut let a
+       button go on down its column past whatever was in the way "where there is room under it": on a phone turned
+       sideways the torch slid under the weapon's row and stood at the page's very foot beneath FIRE, and on the
+       smallest the eye did (seen in its first pictures, 740 x 340 and 568 x 320): a button under the thumb's
+       FIRE is a wrong press waiting, and the column was in two pieces.
+   The order down the page is kept: what was lower is never placed before what was higher. A give is --fitDx and
+   --fitDy on the button itself. Returns the boxes it placed (for the rows after it), and how many it moved */
+function hudFitFlow(u, placed, W, H, ins, now) {
+  const k = hudScale.k, G = HUD_FIT_GAP * k, its = [];
+  for (const el of u.items) { el.style.removeProperty('--fitDx'); el.style.removeProperty('--fitDy'); hudFit.flowAt.delete(el); }
+  for (const el of u.items) {
+    const q = hudFitRect(el);
+    if (!(q.width >= 1 && q.height >= 1)) continue;
+    const r = { l: q.left, r: q.right, t: q.top, b: q.bottom }, f0 = hudFitBox(el, now) || r;
+    /* (what it draws about its own box: its label beside it, its largest in a breath; never smaller than the box) */
+    its.push({ el, r, f: { l: Math.min(f0.l, r.l), r: Math.max(f0.r, r.r), t: Math.min(f0.t, r.t), b: Math.max(f0.b, r.b) } });
+  }
+  const out = { boxes: [], moved: 0, bad: 0, cols: 1 };
+  if (!its.length) return out;
+  its.sort((a, b) => (a.r.t - b.r.t) || (b.r.l - a.r.l));
+  const top0 = its[0].r.t, limit = H - Math.max(G, ins.b + G);
+  let gap = 10 * k;
+  for (let i = 1; i < its.length; i++) { const d = its[i].r.t - its[i - 1].r.b; if (d > 0.5) { gap = d; break; } }
+  let shifted = false, dx = 0, colW = 0, cur = top0, inCol = 0;
+  for (const it of its) {
+    const h = it.r.b - it.r.t;
+    const at = (dx1, ty) => { const dy = ty - it.r.t; return { l: it.f.l + dx1, r: it.f.r + dx1, t: it.f.t + dy, b: it.f.b + dy }; };
+    if (!shifted && it.r.b <= limit + 0.5 && !hudFitMeets(it.f, placed)) {
+      out.boxes.push(it.f); cur = it.r.b + gap; colW = Math.max(colW, it.f.r - it.f.l); inCol++;
+      continue;
+    }
+    if (!shifted) { shifted = true; cur = Math.max(cur, it.r.t); }
+    let ty = cur, ok = false;
+    for (let guard = 0; guard < 40; guard++) {
+      const m = ty + h > limit + 0.5 ? null : hudFitMeets(at(dx, ty), placed);
+      if (ty + h > limit + 0.5 || (m && inCol > 0)) {
+        /* (this column has ended, at the page's foot or at the first thing in its way: the next one, from the top; one
+           that would leave the page's left is none) */
+        const ndx = dx - (colW + gap);
+        if (out.cols >= 6 || it.f.l + ndx < Math.max(G, ins.l + G)) break;
+        dx = ndx; colW = 0; ty = top0; inCol = 0; out.cols++;
+        continue;
+      }
+      if (!m) { ok = true; break; }
+      /* (a column that would begin under something begins just under it) */
+      ty = Math.max(ty + 1, m.b + G + (it.r.t - it.f.t));
+    }
+    if (!ok) { out.bad++; out.boxes.push(it.f); continue; }
+    const dy = ty - it.r.t;
+    if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+      it.el.style.setProperty('--fitDx', dx.toFixed(1) + 'px'); it.el.style.setProperty('--fitDy', dy.toFixed(1) + 'px');
+      hudFit.flowAt.set(it.el, [dx, dy]); out.moved++;
+    }
+    out.boxes.push(at(dx, ty)); cur = ty + h + gap; colW = Math.max(colW, it.f.r - it.f.l); inCol++;
+  }
+  return out;
+}
+/* a row's box as it rests: its own (hudFitRect), or, for a row that says `words`, the words in it: the walk hint is a
+   block the whole width of the page with a line of words in its middle, and measured by its block it would meet
+   everything that stands at the foot */
+function hudFitRectOf(u) {
+  if (u.row.words) {
+    try { const rg = document.createRange(); rg.selectNodeContents(u.box); const q = rg.getBoundingClientRect(); if (q.width >= 1 && q.height >= 1) return q; } catch (e) { /* (no ranges: its block) */ }
+  }
+  return hudFitRect(u.box);
 }
 function hudFitFrame() {
   const now = performance.now();
@@ -4301,7 +4426,7 @@ function hudFitNow(now) {
     if (!evh || evh.classList.contains('brief')) {
       /* (the window's own panel is no row while it is a window: a give left on it by the minigame that ran before
          would shift the briefing itself) */
-      if (evh) for (const row of HUD_LAYOUT.fit) { const h = document.querySelector(row.host); if (h && evh.contains(h)) hudFitUnset(h); }
+      if (evh) for (const row of HUD_LAYOUT.fit) { const h = row.host && document.querySelector(row.host); if (h && evh.contains(h)) hudFitUnset(h); }
       /* (BUT A NEW PAGE IS A NEW PAGE: the phone turned, or a browser's bars came or went, under the window. What is
          held was worked out for the page as it was; on the new one the objective, held where nothing had put it, lay
          across the stats for as long as the window stood. So when the page under a briefing is not the page last
@@ -4318,6 +4443,7 @@ function hudFitNow(now) {
 }
 function hudFitRead(now, B, skipIn) {
   const W = window.innerWidth, H = window.innerHeight, fixed = [];
+  hudFormsMeet();
   let sig = W + 'x' + H + '|' + hudScale.k;
   for (const el of document.querySelectorAll(hudFit.fixedSel)) {
     /* (a thing that stays is shown, hidden and changed by a class as often as a thing that gives way: its own, or that
@@ -4333,6 +4459,21 @@ function hudFitRead(now, B, skipIn) {
   }
   const units = [];
   for (const row of HUD_LAYOUT.fit) {
+    if (row.items) {
+      /* (a flow: the list's own things, each watched for its class like a thing that stays; what the list IS for the
+         signature is which of them are shown, never where they have been put) */
+      const items = [];
+      for (const el of document.querySelectorAll(row.items)) {
+        if (hudFit.mo) for (let e0 = el; e0 && e0 !== B && e0.nodeType === 1; e0 = e0.parentElement) {
+          if (hudFit.cls.has(e0)) break;
+          hudFit.cls.set(e0, e0.className); hudFit.mo.observe(e0, { attributes: true, attributeFilter: ['class'] });
+        }
+        if (hudFitSeen(el) && !(skipIn && skipIn.contains(el))) items.push(el);
+      }
+      units.push({ row, items, on: items.length > 0 });
+      sig += '|' + row.id + ':' + items.map((el) => el.id || el.className.split(' ').slice(0, 3).join('.')).join(',');
+      continue;
+    }
     const host = document.querySelector(row.host), box = host && document.querySelector(row.box);
     const on = !!box && hudFitSeen(box) && !(skipIn && skipIn.contains(box));
     units.push({ row, host, box, on });
@@ -4352,7 +4493,16 @@ function hudFitRead(now, B, skipIn) {
   for (const u of units) {
     const L = hudFit.last[u.row.id];
     if (!u.on) { if (L) { moved = true; break; } continue; }
-    const q = hudFitRect(u.box);
+    if (u.items) {
+      if (!L || L.length !== u.items.length) { moved = true; break; }
+      for (let i = 0; i < u.items.length && !moved; i++) {
+        const q = hudFitRect(u.items[i]), l0 = L[i];
+        if (Math.abs(q.left - l0.l) > 1.5 || Math.abs(q.top - l0.t) > 1.5 || Math.abs(q.right - l0.r) > 1.5 || Math.abs(q.bottom - l0.b) > 1.5) moved = true;
+      }
+      if (moved) break;
+      continue;
+    }
+    const q = hudFitRectOf(u);
     if (!L || Math.abs(q.left - L.l) > 1.5 || Math.abs(q.top - L.t) > 1.5 || Math.abs(q.right - L.r) > 1.5 || Math.abs(q.bottom - L.b) > 1.5) { moved = true; break; }
   }
   if (sig === hudFit.sig && !moved) return;
@@ -4360,11 +4510,20 @@ function hudFitRead(now, B, skipIn) {
   const ins = capInsets(), placed = fixed.slice(), gave = {}, last = {}, kept = {}, fresh = now - hudFit.fresh < 250;
   let breach = 0;
   for (const u of units) {
+    if (u.items) {
+      if (!u.on) continue;
+      const fl = hudFitFlow(u, placed, W, H, ins, now);
+      for (const q of fl.boxes) placed.push(q);
+      breach += fl.bad;
+      if (fl.moved) gave[u.row.id] = [fl.moved, fl.cols];
+      last[u.row.id] = u.items.map((el) => { const q = hudFitRect(el); return { l: q.left, t: q.top, r: q.right, b: q.bottom }; });
+      continue;
+    }
     if (!u.host || (skipIn && skipIn.contains(u.host))) continue;
     const own = u.row.band === 'own';
     if (!own) hudFitUnset(u.host);
     if (!u.on) continue;
-    const q = hudFitRect(u.box);
+    const q = hudFitRectOf(u);
     let r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
     /* (shown but nothing of it drawn: remembered as it is, so it is not found "moved" on every reading) */
     if (!(q.width >= 1 && q.height >= 1)) { last[u.row.id] = r; continue; }
@@ -4408,14 +4567,14 @@ function hudFitRead(now, B, skipIn) {
       const better = !off && !!meets && u.row.band === 'slide' && r !== rest && hudFitOver(r, placed) <= over0 * 0.5;
       if (off || (meets && !better)) {
         breach++; hudFitUnset(u.host);
-        const q3 = hudFitRect(u.box); r = { l: q3.left, r: q3.right, t: q3.top, b: q3.bottom };
+        const q3 = hudFitRectOf(u); r = { l: q3.left, r: q3.right, t: q3.top, b: q3.bottom };
       } else {
         if (meets) breach++; gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
         if (slide) kept[u.row.id] = { dy: r.t - rest.t, clear: !meets, ov: hudFitOver(r, placed), own: own0 };
       }
     }
     placed.push(r);
-    const q2 = hudFitRect(u.box);
+    const q2 = hudFitRectOf(u);
     last[u.row.id] = { l: q2.left, t: q2.top, r: q2.right, b: q2.bottom };
   }
   hudFit.breach = breach; hudFit.gave = gave; hudFit.last = last; hudFit.kept = kept;

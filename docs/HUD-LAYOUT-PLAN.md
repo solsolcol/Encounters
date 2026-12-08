@@ -236,6 +236,7 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 | 29 | the title screen on a phone turned sideways, and on a short upright page | START GAME cut off at the page's foot with everything under it out of reach; Credits cut off on 553-tall pages | the windows' sweep, once the title was added to it | **MENDED, build 31** (its card scrolls and is fitted; its logo no taller than two fifths of a sideways page) |
 | 31 | a run's first seconds on the smallest page turned sideways (568 x 320), a chapter with three buttons of its own | the walk hint lies over the third of them until it goes | hudsweep on builds 33 and 34 (their runs read that state first, in a run's first seconds, while the hint is up) | open (old; the foot's group) |
 | 32 | the decision on a page wider than 640 where the objective stands beside the stats (a phone turned sideways) | the sheet's head stops under the objective and lies over the stats' last row (WISDOM half covered on 740 x 340 and 852 x 393; 720 px2 with the short stats, 5,524 before) | hudsweep (`#stats | #decide div.panel`), seen in its picture | open (§10 G3: the sheet stands under everything that stays across the top; not yet, because on an upright phone with no objective it would take 34 to 74 px of the sheet's room: to be measured with every chapter's own decision first) |
+| 33 | a fight's call with a subtitle up in a desktop window of 640 x 480 | the fight's count meets the subtitle (156 px2) | the desktop sweep of build 36 (NEW there: the window is drawn at 0.75 since the short page's reference was turned; before, the subtitle lay over the objective, 19,908 px2) | listed (a desktop's subtitle is not fitted by measure: R67 kept the desktop as it was) |
 | 30 | the decision in a desktop window about 800 wide | the bag's "Inventory" key label lay on Step back | the windows' desktop sweep (`under`) | **MENDED, build 31** (a window keeps clear of the round buttons and their labels) |
 
 The options as they were put:
@@ -636,6 +637,11 @@ full size, and goes live in a batch; R99 goes live alone, first.**
   HUD as build 35's): the nine UPRIGHT pages the same to the pixel in 170 of 171 cases (the one that differs is a
   refusal's passing words caught by the baseline's reading and not by this one); the three sideways pages differ
   where the game says why (57 cases); faults GONE 11, NEW kinds 0, still there 7 (G1, G3, G5 above).
+- AFTER IT WENT LIVE, on the released bytes (rel-b36): THE DESKTOP SWEEP against build 35's, 19 states on 12 windows:
+  189 cases the same to the pixel; 38 differ where the game says why (the two short windows, 640 x 480 and
+  1,600 x 500: another scale or the short form); 1 the refusal's passing words again. Faults GONE 8 (all in the
+  640 x 480 window); NEW 1, there too: the fight's count meets the subtitle by 156 px2 while a call is up (a
+  desktop's subtitle is not fitted by measure: §6.1 row 33).
 - SEEN IN ITS PICTURES AND LEFT FOR ITS GROUP: on 568 x 320 the objective rests under the short stats (the narrow
   page's own rest) where it could stand beside them; the fullest state on that page (objective with its timer, the
   banner, a subtitle, seven buttons) is clear of everything but fills the middle of the picture.

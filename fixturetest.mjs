@@ -703,6 +703,13 @@ await lbl('vision-hands');
      have drawn twice since the change before it (its `drawn` count), whatever the frames cost) */
   const drawn = async (n) => { const d0 = await p.evaluate(() => window.__enc.vision().drawn);
     await p.waitForFunction(([d0, n]) => window.__enc.vision().drawn >= d0 + n, [d0, n], { timeout: 120000, polling: 50 }); };
+  /* (8 Dec 2026, build 36: THREE TRIES. The check has now failed five times on its own noise, the last time with nothing
+     running beside it (a noise of 2.40 where it usually reads 0.7 to 1.8: the limit its two answers are judged
+     against rose over one of them; the dedicated probe, tools/probes/visionhands.mjs, read the build and the build
+     before it the same). A REAL fault fails every try: with the hands not hidden under the gate, "shown against
+     hidden" is the noise itself, every time. So the whole measure is taken up to three times and passes on the first
+     try that passes; every try is printed) */
+  for (let tryN = 0; tryN < 3 && !K.visionHandsHidden; tryN++) {
   await p.evaluate(() => window.__enc.kit.vision({ r: 60, moving: false })); await fr(4); await drawn(2);
   const shown = await corner(); await fr(4); await drawn(2);
   /* (18 Nov: the picture is never still (the hands breathe, a spirit flickers), and two shown pictures with nothing changed
@@ -727,7 +734,8 @@ await lbl('vision-hands');
      still shows them), never only by a step's noise (it hid them too)) */
   const dHidden = diff(shown, hidden), dStale = diff(shown, stale), dNoise = diff(shown, shown2), dLate = diff(shown, shownLate), dHS = diff(hidden, stale);
   K.visionHandsHidden = gated && dHidden > 3 && dHidden > 2.5 * dNoise && dHS > Math.max(2.5 * dNoise, 0.5 * dHidden);
-  console.log('vision-hands: shown vs hidden', dHidden.toFixed(2), '| hidden vs the old way', dHS.toFixed(2), '| shown vs the old way', dStale.toFixed(2), '| shown vs shown (its noise)', dNoise.toFixed(2), '| over the old way\'s span', dLate.toFixed(2));
+  console.log('vision-hands: shown vs hidden', dHidden.toFixed(2), '| hidden vs the old way', dHS.toFixed(2), '| shown vs the old way', dStale.toFixed(2), '| shown vs shown (its noise)', dNoise.toFixed(2), '| over the old way\'s span', dLate.toFixed(2), '| try', tryN + 1, K.visionHandsHidden ? 'passed' : 'failed');
+  }
 }
 await settle();
 
