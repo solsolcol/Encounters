@@ -89,10 +89,11 @@
     let minFont = 1e9, minFontWhat = '', minSent = 1e9, minSentWhat = '';
     for (const el of all) {
       let l = 1e9, t = 1e9, r = -1e9, b = -1e9, str = '';
+      const rs = [];
       for (const n of el.childNodes) {
         if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
         const rg = document.createRange(); rg.selectNodeContents(n);
-        for (const q of rg.getClientRects()) { if (q.width < 0.5 || q.height < 0.5) continue; l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); }
+        for (const q of rg.getClientRects()) { if (q.width < 0.5 || q.height < 0.5) continue; l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); rs.push({ l: q.left, t: q.top, r: q.right, b: q.bottom }); }
         str += n.nodeValue.trim() + ' ';
       }
       if (r > l) {
@@ -101,7 +102,7 @@
         { const c0 = getComputedStyle(el); if ((c0.webkitLineClamp && c0.webkitLineClamp !== 'none') || c0.textOverflow === 'ellipsis') { const q = el.getBoundingClientRect(); l = Math.max(l, q.left); t = Math.max(t, q.top); r = Math.min(r, q.right); b = Math.min(b, q.bottom); } }
         if (!(r > l && b > t)) continue;
         const fs = parseFloat(getComputedStyle(el).fontSize) || 0;
-        texts.push({ el, l, t, r, b, s: str.trim().slice(0, 48), fs });
+        texts.push({ el, l, t, r, b, s: str.trim().slice(0, 48), fs, rs });
         /* (words drawn inside a picture are sized by the picture: left out of the letters' record) */
         if (el.namespaceURI === 'http://www.w3.org/1999/xhtml') {
           if (fs < minFont) { minFont = fs; minFontWhat = str.trim().slice(0, 32); }
@@ -171,7 +172,14 @@
       /* (a line of words is measured by its line's box, which stands taller than its ink by the letters' own headroom:
          a big sign's box reaches a little over the small words above it and touches nothing. An overlap shallower
          than a fifth of the larger letters' size is that headroom) */
-      if (w > 3 && h > Math.max(3, 0.2 * Math.max(a.fs || 0, b.fs || 0))) faults.push({ kind: 'meet', what: a.k + ' "' + a.s + '" x ' + b.k + ' "' + b.s + '"', by: Math.round(w * h), where: path(a.el) + ' | ' + path(b.el), box: R({ l: Math.max(a.vis.l, b.vis.l), t: Math.max(a.vis.t, b.vis.t), r: Math.min(a.vis.r, b.vis.r), b: Math.min(a.vis.b, b.vis.b) }) });
+      /* (and LINE BY LINE where words run over more than one: the box round two lines of a name covers the whole of
+         both, so a badge set after the name's last word, on its second line, lay "inside the name" and was called a
+         meeting (the short form's rarity, R95). Two things meet where a line of one lies on a line, or the box, of
+         the other) */
+      const deep = Math.max(3, 0.2 * Math.max(a.fs || 0, b.fs || 0));
+      const lines = (x) => (x.rs && x.rs.length > 1 ? x.rs : [x]).map((q) => ({ l: Math.max(q.l, x.vis.l), t: Math.max(q.t, x.vis.t), r: Math.min(q.r, x.vis.r), b: Math.min(q.b, x.vis.b) }));
+      const la = lines(a), lb = lines(b);
+      if (w > 3 && h > deep && la.some((p) => lb.some((q) => Math.min(p.r, q.r) - Math.max(p.l, q.l) > 3 && Math.min(p.b, q.b) - Math.max(p.t, q.t) > deep))) faults.push({ kind: 'meet', what: a.k + ' "' + a.s + '" x ' + b.k + ' "' + b.s + '"', by: Math.round(w * h), where: path(a.el) + ' | ' + path(b.el), box: R({ l: Math.max(a.vis.l, b.vis.l), t: Math.max(a.vis.t, b.vis.t), r: Math.min(a.vis.r, b.vis.r), b: Math.min(a.vis.b, b.vis.b) }) });
     }
     /* the window's own panel: the largest thing in it, other than the layer itself, that draws a face (a background or
        a border) */

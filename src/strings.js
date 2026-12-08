@@ -586,6 +586,8 @@ Object.assign(window.__TEXT__, {
   'choose.label':        'Choose one',
   'choose.confirm':      'Confirm',
   'choose.hint':         'Pick one, then confirm',
+  // v30.0 · R95: the short form of the cards (a short phone page): what the box under them says until one is picked
+  'choose.read':         'Pick one to read about it.',
   // v24.0 · S43: the ledger (his stock book) — how to write in it, and how to close it when it is open to read
   'ledger.hint': 'Tap what you will write',
   'ledger.hintKey': 'Click what you will write, or press 1 or 2',

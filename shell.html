@@ -2969,6 +2969,10 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
   border-right:2px solid var(--sodium);border-bottom:2px solid var(--sodium);transform:rotate(45deg);
   animation:winCue 1.2s ease-in-out infinite}
 .winCue.on{display:block}
+/* (over a box that is itself short, the picked card's long words in three lines, the mark is drawn low: at its full
+   44 px it would lie over two of those three lines) */
+.winCue.low{height:24px}
+.winCue.low::after{width:8px;height:8px;margin-top:6px}
 @keyframes winCue{0%,100%{transform:translateY(-3px) rotate(45deg);opacity:.55}50%{transform:translateY(2px) rotate(45deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.winCue::after{animation:none}}
 /* (v30.0, R94: WHAT A FINGER PRESSES IN THE DECISION KEEPS A FINGER'S HEIGHT, however small the sheet is drawn. Both are
@@ -3584,6 +3588,51 @@ body:not(.finePtr) .choNum{display:none}
   .choDesc{font-size:.72rem;line-height:1.34}
   .choHint{font-size:.74rem;line-height:1.3;max-width:30em}
   #choOk{padding:12px 32px;font-size:.94rem}
+}
+/* v30.0 · R95: THE SHORT FORM OF THE CARDS (Chad's tap, 8 Dec 2026, "Compact cards": "On short pages only: each card
+   shows its name, RARE and its power, so all three are seen at once. The long description opens for the one you tap.
+   Tall phones and desktop keep today's cards."). The windows' fit sets .winCompact on the box BY MEASURE, only where
+   the full cards cannot all stand on the page at a readable size and the short ones can (main.js winFitHeld; the
+   registry's `compact`): never by a page's size. Then each card is one row (its drawing, its name, its rarity, its
+   power), and the long words of the one picked are read in ONE box under the cards. That box keeps the height of
+   the longest of them from the moment the window opens (every description lies in its one cell, only the picked one
+   seen), so NOTHING MOVES WHEN A CARD IS TAPPED: a second quick tap can never land on another card, and two taps on
+   a card confirm it. Where the page cannot give the box that whole height it keeps what there is and scrolls inside
+   (.tight: only the words shown count, and the mark says there is more) */
+.choMore{display:none;position:relative;box-sizing:border-box;align-self:stretch;margin:0 4px;padding:8px 12px;text-align:left;
+  flex:0 1000 auto;min-height:76px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,rgba(255,196,96,.08),rgba(255,170,60,.025));
+  border:1px solid rgba(255,207,110,.3);border-radius:5px}
+.choBox.winCompact .choMore{display:grid}
+.choMore > *{grid-area:1/1;margin:0;visibility:hidden}
+.choMore > .on{visibility:visible}
+.choMore.tight > :not(.on){display:none}
+.choMoreHint{align-self:center;justify-self:center;text-align:center;font-size:.82rem;line-height:1.45;font-style:italic;color:#8A91A0}
+/* (the short form is the form for a page with no room to spare, so it is drawn close: a little less air between
+   its parts and round its cards, and a card's rarity set after its name as the next word on the line would be: on
+   the name's line where there is room for it, at the head of the next where there is not. Measured on the
+   smallest page it is asked to stand on, 320 x 553, where three cards and three lines of the long words fit only
+   this way) */
+.choBox.winCompact{gap:6px}
+.choBox.winCompact #choTitle{margin-bottom:2px}
+.choBox.winCompact #choOk{margin:2px 0 0}
+.choBox.winCompact #choList{flex:0 1 auto;padding:2px 4px;gap:6px}
+/* (the picked card is not lifted here: its list has 2 px of air above it, and a card raised 4 px lost the top of its
+   gold edge under the list's own) */
+.choBox.winCompact .choCard.on,.choBox.winCompact .choCard:hover,.choBox.winCompact .choCard:focus-visible{transform:none}
+.choBox.winCompact .choCard{flex-direction:row;align-items:center;text-align:left;padding:7px 36px 7px 10px;gap:12px}
+.choBox.winCompact .choCard .choDesc{display:none}
+.choBox.winCompact .choArt{width:58px;height:58px;flex:0 0 auto}
+.choBox.winCompact .choIcon{width:50px;height:50px}
+.choBox.winCompact .choText{flex:1 1 auto;display:block;min-width:0}
+.choBox.winCompact .choName{display:inline;margin-right:7px}
+.choBox.winCompact .choCard .rar{display:inline-block;vertical-align:middle;margin:0 0 2px}
+.choBox.winCompact .choPower{display:flex;margin-top:3px;justify-content:flex-start;text-align:left}
+@media (max-width:640px){
+  .choBox.winCompact{padding:14px 12px 10px}
+  .choMore{padding:5px 10px;min-height:58px}
+  .choMoreHint{font-size:.74rem;line-height:1.34}
+  .choBox.winCompact .choCard{padding:7px 30px 7px 6px;gap:8px}
 }
 /* v17.6b: THE SEAL — Confirm does not just close: the picked card swells and
    burns gold, its drawing flares white-gold, two rings of light leave it,
@@ -5102,6 +5151,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <span class="choLabel" id="choLabel" data-t="choose.label">Choose one</span>
     <h3 id="choTitle" class="hide"></h3>
     <div id="choList" role="radiogroup" aria-labelledby="choLabel"></div>
+    <div id="choMore" class="choMore" aria-live="polite"></div>
     <p class="choHint" id="choHint" data-t="choose.hint">Pick one, then confirm</p>
     <button id="choOk" type="button" disabled data-t="choose.confirm">Confirm</button>
   </div>

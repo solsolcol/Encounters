@@ -6758,6 +6758,7 @@ function winMoreSet(sc) {
     if (more) {
       const r = sc.getBoundingClientRect(), bw = sc === layer ? 0 : (parseFloat(getComputedStyle(sc).borderBottomWidth) || 0);
       const l = Math.max(0, r.left), foot = Math.min(r.bottom - bw, window.innerHeight);
+      c.classList.toggle('low', r.height < 110);
       c.style.left = l + 'px'; c.style.width = Math.max(0, Math.min(r.right, window.innerWidth) - l) + 'px'; c.style.top = (foot - c.offsetHeight) + 'px';
     }
   }
@@ -6784,7 +6785,7 @@ function winFitOne(row) {
   if (!panel) return 1;
   const layer = panel.closest('.layer'), st = panel.style;
   st.removeProperty('--winK');
-  if (!layer || layer.classList.contains('hide') || (typeof panel.checkVisibility === 'function' && !panel.checkVisibility())) { for (const el of [row.inner && panel.querySelector(row.inner), panel, layer]) { const c = el && winFitS.cues.get(el); if (c) c.classList.remove('on'); } return 1; }
+  if (!layer || layer.classList.contains('hide') || (typeof panel.checkVisibility === 'function' && !panel.checkVisibility())) { for (const el of [...(row.inner ? panel.querySelectorAll(row.inner) : []), panel, layer]) { const c = el && winFitS.cues.get(el); if (c) c.classList.remove('on'); } return 1; }
   const letGo = winHold(layer);
   try { return winFitHeld(row, panel, layer); } finally { letGo(); }
 }
@@ -6806,6 +6807,7 @@ function winFitHeld(row, panel, layer) {
      that was not enough: the whole card gives the rest. Put back to full size there, as R91 had it, the card was then
      drawn smaller with its lesson larger than it need be, and scrolled sooner) */
   if (row.first === 'core') fitCoreCard(true);
+  if (row.compact) { panel.classList.remove('winCompact'); const m0 = panel.querySelector(row.compact); if (m0) { m0.classList.remove('tight'); m0.style.removeProperty('min-height'); } }
   const floor = winReadFloor(panel);
   /* UNDER WHAT STAYS ACROSS THE PAGE'S TOP, AND CLEAR OF WHAT STAYS OVER ITS CORNER. `under`: the window's head stops at
      the foot of these (the objective), never higher than 84 px, where it has stopped since the day it was drawn.
@@ -6860,14 +6862,48 @@ function winFitHeld(row, panel, layer) {
   const inner = () => layer.clientHeight - (parseFloat(ls.paddingTop) || 0) - (parseFloat(ls.paddingBottom) || 0);
   const allowed = () => (grows ? inner() : Math.max(panel.clientHeight, /%$/.test(mh) ? inner() * parseFloat(mh) / 100 : (parseFloat(getComputedStyle(panel).maxHeight) || 0)));
   const need = () => { let n = grows ? panel.offsetHeight : panel.scrollHeight; if (row.inner) for (const q of panel.querySelectorAll(row.inner)) n += Math.max(0, q.scrollHeight - q.clientHeight); return n; };
-  let k = 1;
-  for (let i = 0; i < 7; i++) {
-    const a = allowed(), n = need();
-    if (!(n > a + 0.5) || k <= floor) break;
-    k = Math.max(floor, Math.floor(k * (a / n) * 0.985 * 1000) / 1000);
-    st.setProperty('--winK', String(k));
-    clear(); beside();
+  const fit = (first) => {
+    let f = floor, q = 1;
+    if (!first) { st.removeProperty('--winK'); f = winReadFloor(panel); clear(); beside(); }
+    for (let i = 0; i < 7; i++) {
+      const a = allowed(), n = need();
+      if (!(n > a + 0.5) || q <= f) break;
+      q = Math.max(f, Math.floor(q * (a / n) * 0.985 * 1000) / 1000);
+      st.setProperty('--winK', String(q));
+      clear(); beside();
+    }
+    return q;
+  };
+  let k = fit(true);
+  /* THE SHORT FORM (Chad's tap, 8 Dec 2026, R95, "Compact cards": "On short pages only: each card shows its name, RARE
+     and its power, so all three are seen at once. The long description opens for the one you tap. Tall phones and
+     desktop keep today's cards."). `compact` names the part of the window that takes the place of what its short form
+     leaves out (the box the picked card's long words are read in). A window is given its short form (.winCompact, drawn
+     by the stylesheet) only BY MEASURE: where its full form, drawn as small as its words allow, still holds more than
+     its page shows, AND its short form then shows MORE OF ITS CARDS WHOLE AT ONCE than its full form did (his "so all
+     three are seen at once", held as a count of what is seen whole). Where it would not (a phone turned sideways, too
+     short for a row of anything) the window stays as it was: never worse than before. The part the long words are
+     read in keeps the height of the longest of them, so nothing moves as one card or another is picked; where the
+     page cannot give it that, it keeps the height there is and scrolls inside (.tight), with the mark that says so.
+     Worked out again whenever the window is fitted, from its full form; a list he had scrolled is left where he had
+     it (a pick fits the window again, and must not take the list back to its head under his finger) */
+  const more = row.compact ? panel.querySelector(row.compact) : null;
+  if (more && more.childElementCount && need() > allowed() + 0.5) {
+    const lists = [...(row.inner ? panel.querySelectorAll(row.inner) : [])].filter((q) => q !== more), at = lists.map((q) => q.scrollTop);
+    /* (how many of a list's things are seen WHOLE with the list at its head: each one's foot against the list's own) */
+    const whole = () => { let n = 0; for (const q of lists) { const qb = q.getBoundingClientRect().top + q.clientTop + q.clientHeight - q.scrollTop; for (const c of q.children) { const r = c.getBoundingClientRect(); if (r.height > 0 && r.bottom - q.scrollTop <= qb + 1) n++; } } return n; };
+    for (const q of lists) q.scrollTop = 0;
+    const full = whole();
+    panel.classList.add('winCompact');
+    const kc = fit();
+    if (!(whole() > full)) { panel.classList.remove('winCompact'); k = fit(); }
+    else {
+      k = kc;
+      if (more.scrollHeight - more.clientHeight > 1) { const h = more.offsetHeight; more.classList.add('tight'); more.style.minHeight = h + 'px'; }
+    }
+    lists.forEach((q, i) => { q.scrollTop = at[i]; });
   }
+  if (row.inner) for (const q of panel.querySelectorAll(row.inner)) winMoreSet(q);
   winMoreSet(sc);
   return k;
 }
@@ -16644,6 +16680,16 @@ function kitChoose(ids, opts = {}) {
       + (pw ? `<span class="choPower"><svg aria-hidden="true"><use href="#e-yant"/></svg>${pw}</span>` : '')
       + `<span class="choDesc">${itemDesc(id)}</span></span></button>`;
   }).join('');
+  /* (R95: every card's long words laid once more in the one box under the cards, for the window's short form: all of
+     them in its one cell, so it keeps the height of the longest, and only the picked card's is seen. Until one is
+     picked it says what a pick does. Unseen wherever the full cards fit: main.js winFitHeld) */
+  const more = $('choMore');
+  if (more) {
+    more.textContent = '';
+    const p0 = document.createElement('p'); p0.className = 'choMoreHint on'; p0.textContent = T('choose.read', 'Pick one to read about it.'); more.appendChild(p0);
+    ids.forEach((id, i) => { const p = document.createElement('p'); p.className = 'choDesc'; p.dataset.i = String(i); p.textContent = itemDesc(id); more.appendChild(p); });
+    more.scrollTop = 0;
+  }
   const ok = $('choOk');
   ok.textContent = opts.confirm || T('choose.confirm', 'Confirm');
   ok.disabled = true;
@@ -16666,6 +16712,10 @@ function chooseSel(i) {
     const on = +c.dataset.i === i;
     c.classList.toggle('on', on); c.setAttribute('aria-checked', on ? 'true' : 'false');
   }
+  /* (R95: the short form reads the picked card's long words in the box under the cards; the window is fitted again in
+     this task, so where that box scrolls its mark is right for these words before they are first drawn) */
+  const more = $('choMore');
+  if (more && more.childElementCount) { for (const p of more.children) p.classList.toggle('on', p.dataset.i === String(i)); more.scrollTop = 0; winFitAll(); }
   $('choOk').disabled = false;
 }
 function chooseClose(how) {
@@ -16764,6 +16814,8 @@ function kitPick(options, opts = {}) {
     `<button class="choCard pickCard" type="button" role="radio" aria-checked="false" data-i="${i}" style="--d:${(0.08 + i * 0.05).toFixed(2)}s">`
     + `<span class="pickSw" style="--sw:${esc(o.color || '#888')}"><span class="choNum">${i + 1}</span></span>`
     + `<span class="choText"><span class="choName">${esc(o.label)}</span>${o.sub ? `<span class="choDesc">${esc(o.sub)}</span>` : ''}</span></button>`).join('');
+  /* (R95: a pick's options carry no long words, so its window has no short form: the box for them stays empty) */
+  { const more = $('choMore'); if (more) more.textContent = ''; }
   const ok = $('choOk');
   ok.textContent = opts.confirm || T('choose.confirm', 'Confirm');
   ok.disabled = true;
