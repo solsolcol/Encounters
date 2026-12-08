@@ -396,17 +396,26 @@ const textZoom = (() => {
    read it from: --hudK on <html>. It is worked out from THE PAGE AS IT REALLY IS, never from a phone's name:
      the stylesheet's own screen cases draw three layouts (a short page, a narrow page, any other), and each was drawn
      for a smallest page (HUD_REF); on a page at least that big the scale is exactly 1, the property is not set at all
-     and every pixel is as it always was; on a smaller page it is the page's share of that size, never under HUD_KMIN:
-     the stats, the objective, the buttons, the prompts and the subtitle are smaller TOGETHER, and every number that
-     mirrors another's size shrinks with it.
+     and every pixel is as it always was; on a smaller page the HUD GIVES UP ROOM FASTER THAN THE PAGE LOSES IT: for each
+     part in a hundred the page falls short of that size, the HUD is HUD_GIVE parts in a hundred smaller, never under
+     HUD_KMIN: the stats, the objective, the buttons, the prompts and the subtitle are smaller TOGETHER, and every
+     number that mirrors another's size shrinks with it.
+     THE AMOUNT IS HIS (R92, 8 Dec 2026). Build 28 drew the HUD at the page's own share of the design's size (a give of
+     1, floor 0.8): his Samsung page with both its bars showing, 384 x 650, drew it a sixth smaller (0.83). Shown that
+     beside today's, his tap was "Smaller still" ("About a quarter smaller on that squeezed page. More room for the
+     picture, smaller words."). A give of 1.5 is that: 650 is five sixths of 780, so the HUD is three quarters (0.75);
+     a Chrome page of 704 draws it at 0.85; a page of 780 and more is untouched. The floor is 0.7, a page of 375 x 553:
+     measured there, the smallest words a player must read (the objective's label, 11.5 px at full size) are 8 px,
+     the subtitle 11.9, the objective's own words 10.5; the fight tiles' small title, 6.8 px at full size, is 4.8.
    Which layout a page gets is asked of the stylesheet's own two questions (matchMedia), not written again here. A window
    (a briefing, a card, the bag) is not scaled yet: each joins the roots when its own states are in the sweep.
    `hudScale.forced` is a probe's (and ?hudk=): a picture at a stated scale; null in play. ?diag reads it */
-const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_KMIN = 0.8;
+const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_GIVE = 1.5, HUD_KMIN = 0.7;
 const hudScale = { k: 1, mode: 'wide', forced: null, w: 0, h: 0, set: false };
 function hudScaleOf(W, H, short, narrow) {
   const mode = short ? 'short' : (narrow ? 'phone' : 'wide'), ref = HUD_REF[mode];
-  const k = Math.min(1, W / ref[0], H / ref[1]);
+  /* (the page's share of the size its layout was drawn for, then the give) */
+  const share = Math.min(1, W / ref[0], H / ref[1]), k = 1 - HUD_GIVE * (1 - share);
   return { mode, k: Math.max(HUD_KMIN, Math.round(k * 100) / 100) };
 }
 function hudScaleSet() {
@@ -3917,7 +3926,7 @@ function capFitFrame() {
    The subtitle keeps its own fit above (the same idea, built first for R73); it reads these things where they now are. */
 const HUD_FIT_EVERY = 120, HUD_FIT_GAP = 8, HUD_FIT_MEM = 3000;
 const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(','),
-  changed: -1e9, reads: 0, ms: 0, worst: 0 };
+  changed: -1e9, reads: 0, ms: 0, worst: 0, mo: null, cls: new WeakMap() };
 if (typeof window !== 'undefined') {
   /* (a new page: what was remembered of each thing's size belongs to the old one, a button drawn at another scale) */
   window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = performance.now(); });
@@ -3925,7 +3934,23 @@ if (typeof window !== 'undefined') {
      HUD_FIT_EVERY ms; once nothing has changed for two seconds it reads a third as often, and the page's own states
      (the body's classes: a torch issued, a fight begun, a subtitle up) wake it at once. `reads`, `ms` and `worst` are
      its own account of the cost, on the device it runs on: ?diag shows them) */
-  try { new MutationObserver(() => { hudFit.t = -1e9; hudFit.changed = performance.now(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* (no observer: it reads at its steady pace) */ }
+  /* (PLACED BEFORE IT IS FIRST DRAWN: a thing shown by a class, the body's or its own, is read in the very task that
+     showed it, before the browser draws the frame, not on the next reading. The first cut woke the frame's reading
+     only, and only for the body's classes: the refusal's words, shown by their own class under an animation that
+     begins at nothing, stood two frames where the stylesheet rests them, over a fight button, before they stepped
+     aside: fixturetest's tagHudPhone, which measures in that very task, on build 28. The watcher is told of every
+     write to `class`, changed or not, so each is compared with what the thing last had) */
+  try {
+    hudFit.mo = new MutationObserver((recs) => {
+      let real = false;
+      for (const r of recs) { const c = r.target.className; if (hudFit.cls.get(r.target) !== c) { hudFit.cls.set(r.target, c); real = true; } }
+      if (!real) return;
+      hudFit.t = -1e9; hudFit.changed = performance.now();
+      hudFitNow(performance.now());
+    });
+    hudFit.cls.set(document.body, document.body.className);
+    hudFit.mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) { /* (no observer: it reads at its steady pace) */ }
   try { document.fonts && document.fonts.addEventListener('loadingdone', () => { hudFit.t = -1e9; hudFit.sig = ''; }); } catch (e) { /* (no font events) */ }
 }
 /* a thing's drawn box, at the largest it has been in the last HUD_FIT_MEM ms about where it stands now */
@@ -3949,6 +3974,27 @@ function hudFitBox(el, now) {
   else { hw = Math.max(hw, m.hw); hh = Math.max(hh, m.hh); }
   const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
   return { l: cx - hw, r: cx + hw, t: cy - hh, b: cy + hh };
+}
+/* is the thing shown? As the subtitle's fit asks it (capSeen), and one case more: THE FIRST INSTANT OF A THING ON ITS WAY
+   IN. A thing that fades in is laid out and at nothing in the task that shows it; asked then, it "was not there", and
+   it was placed only once a frame of it had been drawn. So a thing that is laid out and visible, and at nothing only
+   under an animation or a transition of its own that is running and will end, is there. A thing at nothing by its
+   resting style (nothing running on it) is not; nor is one under an animation that never ends */
+function hudFitSeen(el) {
+  if (capSeen(el)) return true;
+  if (typeof el.checkVisibility !== 'function' || typeof el.getAnimations !== 'function') return false;
+  if (!el.checkVisibility({ visibilityProperty: true })) return false;
+  for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+    if (parseFloat(getComputedStyle(e).opacity) > 0) continue;
+    let coming = false;
+    for (const a of e.getAnimations()) {
+      const ef = a.effect;
+      if (a.playState !== 'running' || !ef || ef.pseudoElement) continue;
+      if (ef.getComputedTiming().endTime < Infinity) { coming = true; break; }
+    }
+    if (!coming) return false;
+  }
+  return true;
 }
 function hudFitMeets(q, placed) {
   /* (the clear space kept round a thing follows the HUD's scale, as the stylesheet's own gaps do: two things the design
@@ -4050,6 +4096,9 @@ function hudFitRight(u, r0, placed, W, H, ins) {
 function hudFitFrame() {
   const now = performance.now();
   if (now - hudFit.t < (now - hudFit.changed > 2000 ? HUD_FIT_EVERY * 3 : HUD_FIT_EVERY)) return;
+  hudFitNow(now);
+}
+function hudFitNow(now) {
   hudFit.t = now;
   const B = document.body;
   /* (and not while a minigame is open: its window and its instruments are not rows of the registry yet, so a thing moved
@@ -4065,15 +4114,17 @@ function hudFitRead(now, B) {
   const W = window.innerWidth, H = window.innerHeight, fixed = [];
   let sig = W + 'x' + H + '|' + hudScale.k;
   for (const el of document.querySelectorAll(hudFit.fixedSel)) {
-    if (!capSeen(el)) continue;
+    if (!hudFitSeen(el)) continue;
     const q = hudFitBox(el, now); if (!q || q.r <= 0 || q.b <= 0 || q.l >= W || q.t >= H) continue;
     fixed.push(q); sig += '|' + Math.round(q.l) + ',' + Math.round(q.t) + ',' + Math.round(q.r) + ',' + Math.round(q.b);
   }
   const units = [];
   for (const row of HUD_LAYOUT.fit) {
     const host = document.querySelector(row.host), box = host && document.querySelector(row.box);
-    const on = !!box && capSeen(box);
+    const on = !!box && hudFitSeen(box);
     units.push({ row, host, box, on });
+    /* (a row's own class shows and hides it as often as the body's does: watched from the first reading that finds it) */
+    if (hudFit.mo) for (const el of [host, box]) if (el && !hudFit.cls.has(el)) { hudFit.cls.set(el, el.className); hudFit.mo.observe(el, { attributes: true, attributeFilter: ['class'] }); }
     /* (what a thing IS, never where it has been put: its words, its own classes, how many pieces it has) */
     sig += '|' + row.id + (on ? ':' + box.className + ':' + box.childElementCount + ':' + (box.textContent || '').length + ':' + (box.textContent || '').slice(0, 24) : '-');
   }
