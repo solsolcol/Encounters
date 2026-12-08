@@ -195,7 +195,9 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 | 13 | a bright room (e2c1) | the stats' pale words are hard to read against a white ceiling | my eye, build 28's picture | open (not a collision: a look, his) |
 | 14 | a chapter's own round button with a five-letter word (SMELL: e4c5, and the fixture) | the word's last letter stands on the button's ring, at EVERY scale (the same at full size) | my eye, build 29's pictures at 1, 0.83, 0.75 and 0.7 | open (the right column's group: the word fitted to its circle) |
 | 15 | every chapter | the red number that floats up from a stat as it falls ("-1") crosses the number of the row under it for a moment, at every scale | my eye, build 29's pictures | as designed (it rises and fades, see 5); listed |
-| 16 | the fight's party list on a squeezed page | a tile's small title ("THE FIRST") is 6.8 px at full size, 5.1 at 0.75, 4.8 at the floor: too small to read | measured, build 29 (scratch dbg_hudk) | open: his (a least size for words would hold it at its full size while the tile shrinks) |
+| 16 | the fight's party list on a squeezed page | a tile's small title ("THE FIRST", "GRANDMASTER") is 6.8 px at full size and 5.1 at the floor (0.75): too small to read | measured, build 29 (scratch dbg_hudk) | open: his (a least size for words would hold it at its full size while the tile shrinks) |
+| 17 | a weapon whose fire button glows (e4c5's fight), phones | the button's ring of light runs a few pixels past the page's right edge, at every scale | my eye, the real fight's pictures of builds 28 and 29 side by side | open (the foot's group) |
+| 18 | a fight's own START window (and every briefing) on a phone | the window stands over the stats and the objective (a window is not scaled or placed yet) | my eye, build 29's first picture of the real fight | open (the windows' group; the sweep counts these apart as `under`) |
 
 The options as they were put:
 
@@ -363,6 +365,7 @@ the baseline shows each fault gone and none new; `hudreport.py` is the list.
 | G · on his device | /hud.html live (the rewrite, asked of his own browser); ?diag shows the placing logic's own count of things still meeting and what a reading costs on that device |
 | H · kept as a harness | not yet |
 | I · robust tools | all of tools/hud committed the day written; one line a case as it comes; resumable; hard limits |
-| the one scale (§7) | LIVE, build 28 (deploy 6b1733376c1ef922bbb667a0); its amount put to him as taps |
+| THE NET'S KNOWN BLIND SPOTS | (1) a thing WHOLLY off the page is not reported, only one that sticks out (found build 29: the eye button, 23 px under the foot of a 568 x 320 page in build 28, was in no list until the smaller scale brought 1 px of it back); to mend with the right column's group, when the baseline is taken again. (2) `small` reads what a press reaches in whole pixels from the thing's middle: exact to 1 px. (3) transient states (the first frames of a thing appearing) are read by fixturetest's tagHud checks only, for the fight |
+| the one scale (§7) | LIVE, build 28 (deploy 6b1733376c1ef922bbb667a0); ITS AMOUNT HIS since build 29 (R92, deploy 6b177e3079a73e7fb5fd03bf): a give of 1.5, floor 0.75 |
 | the placing logic (§8) | LIVE for its first group, build 28: the objective, the count, the banner, the party list, the refusal's words; the subtitle as its own row. Stands down while a minigame is open. NEXT groups: the foot (the weapon's buttons against the round ones, the prompts, the hint), the right column (the eye's four hand-written cases, a seventh button past the page's foot), the minigames' windows, the windows (cards, the bag, menus); the subtitle's own list from the registry |
 | `?hud` on his phone | LIVE as /hud.html: every rewritten length asked of his own browser; the layout check on the device itself is the game's own count (`still meeting`, on ?diag) |

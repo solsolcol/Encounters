@@ -10098,6 +10098,31 @@ What the baseline contains, by release:
   its size when its drawing shrinks; a breathing thing is judged at its largest; a memory of sizes dies with the page
   it was measured on; a tool whose browser is stopped under it must stop, not write "did not finish" two thousand
   times; a build's snapshots share the disk only when built with ENC_DISTLINK=1 (the disk filled).
+  Build 29 (his R92, 8 Dec 2026; deploy `6b177e3079a73e7fb5fd03bf`): THE AMOUNT OF THE HUD'S SCALE, HIS. Shown build
+  28 beside the layout before it on his Samsung page with both bars (384 x 650), with four choices to tap, he tapped
+  "Smaller still" ("About a quarter smaller on that squeezed page. More room for the picture, smaller words."). The
+  scale now gives up room one and a half times as fast as the page loses it (`HUD_GIVE` 1.5): 384 x 650 draws the HUD
+  at 0.75 (0.83 before), Chrome's 384 x 704 at 0.85 (0.90), a page of 780 and more untouched. THE FLOOR IS A FINGER'S,
+  0.75: the first cut had 0.7 and the second 0.72, and the sweep of each build refused it (a pressable area under 40
+  px on three to five buttons on every page under 630 tall); under 0.75 the reload button's 54 px is under 40. The
+  same sweeps found three faults in "what a finger presses never shrinks", all mended: two full pressable areas 56 px
+  apart overlap once drawn smaller, and the button drawn under both neighbours kept what was left (38 px at 0.75), so
+  an area now reaches half-way to its neighbour and no further; an inset is counted from inside a button's 1 px
+  border, so every area was 2 px smaller than written (build 28's "46" was 44: measured in quarter pixels); and the
+  party list's rows now tile the list and keep 40 px in both of its layouts (build 28 left 34 and 38 on a 320 x 480
+  page). AND A THING THAT APPEARS IS PLACED BEFORE IT IS FIRST DRAWN: fixturetest on build 28 was still red on the
+  refusal's words over the fight's second button (tagHudPhone, tagHudLowPhone). The words did step aside, two drawn
+  frames late: the placing logic read on the frame's clock, woken by the body's classes only, and a thing shown by its
+  own class under an animation that begins at nothing "was not there" until a frame of it had been drawn. The harness
+  measures in the very task the words go up, and was right. Now a change of the body's classes or of a row's own is
+  read in the same task, and a thing still fading in (under an animation of its own that animates the opacity and
+  ends) counts as there. RESULT, the final build against build 28: phone, 1,908 cases: faulty findings 177 -> 118,
+  EVERY UPRIGHT PHONE PAGE 42 -> 0, no new kind, no box moved unexplained; desktop, 324 cases: unchanged (322 the same
+  to the pixel). All that is left is on a phone turned sideways. Learned: the net is what set the floor, twice (a
+  taste would have shipped 0.7); a number written beside a rule is checked by measure before it is believed (the
+  "46 px" was 44 for a whole build); a check that lists what sticks out of the page does not list what is wholly off
+  it (the eye button under the foot of a 568 x 320 page was in no list until the smaller scale brought a pixel of it
+  back): a blind spot, written down; a harness that measures in the task a thing appears is measuring something real.
 
 ## The sheet, version by version
 
