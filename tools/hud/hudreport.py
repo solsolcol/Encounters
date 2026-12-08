@@ -6,11 +6,14 @@
 # baseline (a regression until explained), and still there.
 import sys, json, collections
 args = sys.argv[1:]
-kinds = None; vs = None; files = []
+kinds = None; vs = None; files = []; ignore = set()
 i = 0
 while i < len(args):
     if args[i] == '--kinds': kinds = set(args[i + 1].split(',')); i += 2
     elif args[i] == '--vs': vs = args[i + 1]; i += 2
+    # (--ignore '#hint,#nofire': things left out of the BOX comparison, for a baseline taken before the probe handled them
+    #  the same way every run: the walk hint, up for a run's first seconds, was in whichever cases a run reached then)
+    elif args[i] == '--ignore': ignore = set(args[i + 1].split(',')); i += 2
     else: files.append(args[i]); i += 1
 def load(paths):
     rows = []
@@ -85,7 +88,7 @@ if vs:
         if not b: continue
         ub = {norm(u['name']): u['box'] for u in b['units'] if not u.get('world')}
         un = {norm(u['name']): u['box'] for u in r['units'] if not u.get('world')}
-        diff = [(n, ub.get(n), un.get(n)) for n in sorted(set(ub) | set(un)) if ub.get(n) != un.get(n)]
+        diff = [(n, ub.get(n), un.get(n)) for n in sorted(set(ub) | set(un)) if ub.get(n) != un.get(n) and n not in ignore]
         # (a thing's reach can differ by a pixel between two runs where a number is mid-way through rising: over 1 px counts)
         diff = [d for d in diff if d[1] is None or d[2] is None or max(abs(x - y) for x, y in zip(d[1], d[2])) > 1]
         if not diff: same += 1; continue

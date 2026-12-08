@@ -4321,8 +4321,12 @@ function hudFormsMeet() {
    (14 px, and 56 more for each one above it), whatever the page: seven of them need 396 px, so on a phone turned
    sideways the lowest was partly or wholly under the page's foot, and a weapon's or a fight's buttons at the foot of
    the same edge lay over the lower ones. So:
-     each button STAYS EXACTLY WHERE IT RESTS while it is whole on the page and clear of everything placed before it
-       (nothing is set: an upright phone and a desktop window are as they always were);
+     each button STAYS EXACTLY WHERE IT RESTS while it is whole on the page and nothing that stays lies over ITS OWN
+       CIRCLE (nothing is set: an upright phone and a desktop window are as they always were). "Lies over", not
+       "stands near": the first cut asked for the design's clear space round the button AND round the name and key a
+       desktop draws beside it, and in a desktop window 500 wide the bag's name, 6 px from the stats where 8 are kept,
+       sent five buttons into a second column in the middle of the picture (the desktop sweep of that cut, before it
+       went anywhere). A button gives way for what would be pressed in its place, never for a near miss;
      from the first that is not, the rest go INTO THE NEXT COLUMN beside it, from the column's top, one under another
        with the space the design keeps between two buttons; a column is as far from the last as the widest thing in
        that one and that space (on a desktop a button carries its name and key beside it, and the next column clears
@@ -4355,7 +4359,7 @@ function hudFitFlow(u, placed, W, H, ins, now) {
   for (const it of its) {
     const h = it.r.b - it.r.t;
     const at = (dx1, ty) => { const dy = ty - it.r.t; return { l: it.f.l + dx1, r: it.f.r + dx1, t: it.f.t + dy, b: it.f.b + dy }; };
-    if (!shifted && it.r.b <= limit + 0.5 && !hudFitMeets(it.f, placed)) {
+    if (!shifted && it.r.b <= H - ins.b + 0.5 && !hudFitMeets(it.r, placed, 0)) {
       out.boxes.push(it.f); cur = it.r.b + gap; colW = Math.max(colW, it.f.r - it.f.l); inCol++;
       continue;
     }
