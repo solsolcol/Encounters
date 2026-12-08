@@ -404,13 +404,17 @@ const textZoom = (() => {
      1, floor 0.8): his Samsung page with both its bars showing, 384 x 650, drew it a sixth smaller (0.83). Shown that
      beside today's, his tap was "Smaller still" ("About a quarter smaller on that squeezed page. More room for the
      picture, smaller words."). A give of 1.5 is that: 650 is five sixths of 780, so the HUD is three quarters (0.75);
-     a Chrome page of 704 draws it at 0.85; a page of 780 and more is untouched. The floor is 0.7, a page of 375 x 553:
-     measured there, the smallest words a player must read (the objective's label, 11.5 px at full size) are 8 px,
-     the subtitle 11.9, the objective's own words 10.5; the fight tiles' small title, 6.8 px at full size, is 4.8.
+     a Chrome page of 704 draws it at 0.85; a page of 780 and more is untouched.
+     THE FLOOR IS A FINGER'S, NOT A TASTE: the round buttons stand in a column 56 px apart at full size, and each
+     keeps its full pressable circle however small it is drawn, but two neighbours cannot both keep more than the
+     distance between them. At 0.72 that distance is 40.3 px, the least a finger needs (the net's own `small` limit,
+     40); the first cut's floor of 0.7 made it 39.2, and the sweep of its own build flagged three buttons on every
+     page under 630 tall. At the floor (a page of 375 x 553) the objective's label is 8.3 px (11.5 at full size), its
+     own words 10.8, the subtitle 12.2; the fight tiles' small title, 6.8 px at full size, is 4.9.
    Which layout a page gets is asked of the stylesheet's own two questions (matchMedia), not written again here. A window
    (a briefing, a card, the bag) is not scaled yet: each joins the roots when its own states are in the sweep.
    `hudScale.forced` is a probe's (and ?hudk=): a picture at a stated scale; null in play. ?diag reads it */
-const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_GIVE = 1.5, HUD_KMIN = 0.7;
+const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_GIVE = 1.5, HUD_KMIN = 0.72;
 const hudScale = { k: 1, mode: 'wide', forced: null, w: 0, h: 0, set: false };
 function hudScaleOf(W, H, short, narrow) {
   const mode = short ? 'short' : (narrow ? 'phone' : 'wide'), ref = HUD_REF[mode];
@@ -3978,8 +3982,18 @@ function hudFitBox(el, now) {
 /* is the thing shown? As the subtitle's fit asks it (capSeen), and one case more: THE FIRST INSTANT OF A THING ON ITS WAY
    IN. A thing that fades in is laid out and at nothing in the task that shows it; asked then, it "was not there", and
    it was placed only once a frame of it had been drawn. So a thing that is laid out and visible, and at nothing only
-   under an animation or a transition of its own that is running and will end, is there. A thing at nothing by its
-   resting style (nothing running on it) is not; nor is one under an animation that never ends */
+   under an animation or a transition of its own that is running, will end, AND IS THE ONE FADING IT (it animates the
+   opacity), is there. A thing at nothing by its resting style is not (nothing running on it, or only something that
+   moves or turns it while it stays unseen); nor is one under an animation that never ends */
+function hudFitFades(a) {
+  try {
+    const ef = a.effect;
+    if (a.playState !== 'running' || !ef || ef.pseudoElement || !(ef.getComputedTiming().endTime < Infinity)) return false;
+    if (typeof a.transitionProperty === 'string') return a.transitionProperty === 'opacity';
+    for (const k of ef.getKeyframes()) if (k.opacity !== undefined && k.opacity !== null) return true;
+  } catch (e) { /* (an engine without these: the thing counts once it has begun to show, as before) */ }
+  return false;
+}
 function hudFitSeen(el) {
   if (capSeen(el)) return true;
   if (typeof el.checkVisibility !== 'function' || typeof el.getAnimations !== 'function') return false;
@@ -3987,11 +4001,7 @@ function hudFitSeen(el) {
   for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
     if (parseFloat(getComputedStyle(e).opacity) > 0) continue;
     let coming = false;
-    for (const a of e.getAnimations()) {
-      const ef = a.effect;
-      if (a.playState !== 'running' || !ef || ef.pseudoElement) continue;
-      if (ef.getComputedTiming().endTime < Infinity) { coming = true; break; }
-    }
+    for (const a of e.getAnimations()) if (hudFitFades(a)) { coming = true; break; }
     if (!coming) return false;
   }
   return true;

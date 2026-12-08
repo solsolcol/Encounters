@@ -185,7 +185,7 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 | 3 | the finished card on pages 553 tall (and e3c5 on 672) | the lesson still taller than the card after the words step down: it scrolls, the button under the fold | tools/probes/cardfit.mjs | open (the windows' group) |
 | 4 | wherever the banner is up beside four or more round buttons (the fixture has every button; e2c1 at its start has three and was clear) | the presence banner runs under the right column's lower buttons (the torch, the eye, a chapter's own): 16 to 46 px of a button covered | hudcheck on the fixture | **MENDED, build 28** (279 findings -> 4, on pages 320 to 340 tall) |
 | 5 | every chapter | the number that floats up from a stat as it changes ("-3") rises 7 to 10 px past the page's top for a moment | hudcheck (`off #stats`); the element found (`#ticks span`) | as designed (it rises and fades); left |
-| 6 | the fight with its ROUND switch (no party list: only the fixture has it) on a phone | the refusal's words ("Not now.") over the second act button: MY REGRESSION of the subtitle's move to the foot (builds 21 to 26): the words stand "just above the subtitle", which used to stand above the buttons | fixturetest (tagHudPhone, tagHudLowPhone), on build 27 | **MENDED, build 28** (the words are a row of the placing logic) |
+| 6 | the fight with its ROUND switch (no party list: only the fixture has it) on a phone | the refusal's words ("Not now.") over the second act button: MY REGRESSION of the subtitle's move to the foot (builds 21 to 26): the words stand "just above the subtitle", which used to stand above the buttons | fixturetest (tagHudPhone, tagHudLowPhone), on build 27 | build 28 made the words a row of the placing logic: they stepped aside, but TWO FRAMES LATE (the harness, measuring in the task they go up, stayed red: it was right). **MENDED, build 29**: a thing shown is placed in the same task (§8) |
 | 7 | a phone on its side (667 to 932 wide, 340 to 430 tall), every chapter; and a desktop window up to about 1,024 wide | the objective's box over the SANITY row (its number and heartbeat line hidden) | the baseline sweeps (75 phone pages, 84 desktop windows), seen in their pictures | **MENDED, build 28** (the objective stands beside the stats) |
 | 8 | a phone on its side with a weapon out | the fire, reload and ammo over the round buttons (the menu, the bag, the torch, the eye) | the baseline sweep, seen in its pictures | open (both are things that stay: the foot's group decides which gives) |
 | 9 | a phone on its side, 640 to 667 wide, with the torch, the eye and two chapter buttons | the lowest round button partly below the page's foot | the baseline sweep (`off`) | open (the right column's group) |
@@ -193,6 +193,9 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 | 11 | several minigames running on a 384 x 650 page | the gate's words panel stands over the WISDOM row, the objective and the torch button; the steady ring crosses its own words | the baseline sweep; both SEEN in its pictures | open (the minigames' group) |
 | 12 | a phone on its side with everything up at once (seven buttons, a long objective with its timer, the banner, a subtitle) | the banner, pushed lower, stands over the subtitle | build 28's own sweep, seen in its picture | open: the subtitle's own list of things to clear is still written by hand (`CAP_AVOID`); it is the next list to come from the registry |
 | 13 | a bright room (e2c1) | the stats' pale words are hard to read against a white ceiling | my eye, build 28's picture | open (not a collision: a look, his) |
+| 14 | a chapter's own round button with a five-letter word (SMELL: e4c5, and the fixture) | the word's last letter stands on the button's ring, at EVERY scale (the same at full size) | my eye, build 29's pictures at 1, 0.83, 0.75 and 0.7 | open (the right column's group: the word fitted to its circle) |
+| 15 | every chapter | the red number that floats up from a stat as it falls ("-1") crosses the number of the row under it for a moment, at every scale | my eye, build 29's pictures | as designed (it rises and fades, see 5); listed |
+| 16 | the fight's party list on a squeezed page | a tile's small title ("THE FIRST") is 6.8 px at full size, 5.1 at 0.75, 4.8 at the floor: too small to read | measured, build 29 (scratch dbg_hudk) | open: his (a least size for words would hold it at its full size while the tile shrinks) |
 
 The options as they were put:
 
@@ -216,10 +219,28 @@ buttons, the party list, the marks) read them from ONE number main.js sets on `<
 **The number** (main.js `hudScaleSet`), from the page as it really is, never from a phone's name: the stylesheet's own
 screen cases draw three layouts, each drawn for a smallest page: a short page (under 500 tall: 568 x 340), a narrow page
 (under 640 wide: 360 x 780), any other (700 x 560). On a page at least that big `--hudK` is not set at all and every
-pixel is as it always was. On a smaller page it is the page's share of that size (the smaller of width and height),
-never under 0.8. Which layout a page gets is asked of the stylesheet's own two questions (`matchMedia`), not written
-again. His Samsung page with both its bars (384 x 650) gets 0.83; Chrome on the same phone (384 x 704) 0.9; a phone at
-full screen 1.
+pixel is as it always was. On a smaller page THE HUD GIVES UP ROOM FASTER THAN THE PAGE LOSES IT: for each part in a
+hundred the page falls short of that size (the smaller of width and height), the HUD is `HUD_GIVE` (1.5) parts in a
+hundred smaller, never under `HUD_KMIN` (0.7). Which layout a page gets is asked of the stylesheet's own two questions
+(`matchMedia`), not written again.
+
+**THE AMOUNT IS HIS (R92, 8 Dec 2026).** Build 28 drew the HUD at the page's own share (a give of 1, floor 0.8): his
+Samsung page with both its bars (384 x 650) at 0.83. Shown that beside the layout before it, his tap was "Smaller
+still" ("About a quarter smaller on that squeezed page"). Since build 29:
+
+| page | build 28 | build 29 |
+|---|---|---|
+| 384 x 650 (Samsung Internet, both bars) | 0.83 | **0.75** |
+| 384 x 704 (Chrome, its bar showing) | 0.90 | 0.85 |
+| 375 x 553 (a small phone) | 0.80 | 0.70 (the floor) |
+| 360 x 740 | 0.95 | 0.92 |
+| 360 x 780 and bigger; a phone at full screen | 1 | 1 |
+| a phone on its side, 568 x 320 | 0.94 | 0.91 |
+| a desktop window of 700 x 560 or more | 1 | 1 |
+
+The words at the floor (measured, 375 x 553): the objective's label 8.1 px, its own words 10.5, the subtitle 11.9, the
+stats' names 11.4, a fight button's word 8.3, a party tile's name 8.8; the tile's small title is 4.8 (6.8 at full size:
+the smallest words of the HUD at any scale).
 
 **Not rewritten:** hairlines (1.5px and under), shadows, glows, filters, letter-spacing, gradients, a move inside an
 animation (so no animation the phone's compositor runs is touched). Rewritten after the checks found them standing at
@@ -247,8 +268,8 @@ the sweep (stage 4). Proved untouched by claim (2) below.
 right-hand buttons (every page); a phone on its side (the objective over the stats, the weapon's buttons over the round
 ones).
 
-**The amount is a taste, and his**: put to him as taps with before and after pictures of his Samsung page; the default
-stands meanwhile.
+**The amount is a taste, and his**: put to him as taps with before and after pictures of his Samsung page (8 Dec 2026);
+his tap, R92: "Smaller still". Built as above (build 29).
 
 ## 8 · The general placing logic, as designed and as built for its first group (stage 4)
 
@@ -293,6 +314,21 @@ expression as the fallback. No rule names another thing. A pair that meets is ne
 **When it runs:** when what is on screen changes (the page's size, the scale, which things are shown, their words), read
 every 120 ms from the things' own boxes; a breathing button is kept clear at the largest it has been (as the subtitle's
 fit already does).
+
+**PLACED BEFORE IT IS FIRST DRAWN (build 29).** Build 28 read on the frame's clock, woken by the body's classes only. A
+thing shown by ITS OWN class, under an entry animation that begins at nothing, was "not there" when asked (its opacity
+0), so it was placed only after a frame of it had been drawn: the refusal's words stood two frames over the fight's
+second button, then jumped aside (fixturetest's tagHudPhone and tagHudLowPhone, which measure in the very task the words
+go up, stayed red on build 28: the harness was right). Two changes, both general:
+- a change of the body's classes, or of a row's own (its host or its box: watched from the first reading that finds
+  them), is READ IN THE SAME TASK, before the browser draws the frame (`hudFit.mo`, `hudFitNow`); the watcher is told
+  of every write to `class`, so each is compared with the class the thing last had and an unchanged one costs nothing;
+- a thing that is laid out and visible, and at nothing only under an animation or transition OF ITS OWN that is running
+  and will end, counts as shown (`hudFitSeen`); a thing at nothing by its resting style does not, nor one under an
+  animation that never ends.
+The thing is measured where its entry animation has it at that instant (the refusal's words: 7 px low and 6 % small), so
+its place settles by a few pixels as the animation ends: inside the animation's own movement. Measured (scratch
+dbg_nofire, 390 x 844): at the instant the words go up they are clear of the second button by 9 px.
 
 **The same proofs:** samestyle's claim (1) holds wherever nothing collides at rest (no variable set); the sweep against
 the baseline shows each fault gone and none new; `hudreport.py` is the list.
