@@ -10201,6 +10201,16 @@ What the baseline contains, by release:
   of `nocue`, in every window from now on); "every animation at its end" is where a window comes to REST only for
   the animations that bring it in; and the check by the thing itself on the live build, after the sweeps were all
   green, is what found it.
+  Build 34 (8 Dec 2026; deploy `6b1848dbab362fbb2321bfd3`): the new check's first reading of every window found one
+  more of mine, in the game since build 31: the episode card on a 384 x 650 page (his) with the mark that says "more
+  below" lit and its fade across CONTINUE, every word and the button in sight. What was out of sight was air (the
+  layer's padding, the card's padding and edge under its last line), and the mark had been asked of the box's whole
+  scroll length. MENDED: that air is taken off first. The check was itself wrong 49 times in that reading (the bag's
+  mark, lit and covered under the item's bigger view) and was narrowed: marks over a box of the window's own; what a
+  box hides read by the things in it. Learned: a check written for one fault, pointed at everything, finds the next
+  one; its own false findings are read as carefully as its true ones (one picture told them apart); and the harness
+  that judges a picture against its own noise is run with nothing beside it (its one check went red twice, beside a
+  sweep and beside a build, and never alone).
 
 ## The sheet, version by version
 
