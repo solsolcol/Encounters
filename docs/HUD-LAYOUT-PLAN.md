@@ -48,6 +48,10 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R95, his words in full).
   small arrows, the Sak Yant list on the two smallest sideways phones, the walk hint over a button on the smallest
   sideways phone): "And for those items and tasks still not done, finish them". Every row of §6.1 still open or
   listed is to be finished, behind the net: §10 is the plan for it.
+- R98 (8 Dec 2026, as R97 was being planned): "Is the ui and all hud elements now all completely responsive, dynamic,
+  readjusts automatically to all device types, screen sizes, aspect ratios, all resolutions, with the perfect collision
+  and overlaps and clipping avoidance logic? With absolutely no issues? With also dynamic font sizes etc?" A question:
+  answered by the list, honestly (NOT YET: §10 says what is left and its state as it lands).
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
