@@ -2,7 +2,7 @@
 
 Status (7 Dec 2026, late): **the net's first tools are built and committed (tools/hud/), the ONE SCALE is built and
 proved (§7), the general placing logic is designed (§8).** Where each stands is in §9, kept as the work goes. Read with
-docs/V30.0-E5C2-PLAN.md §0 (R81 to R92, his words in full).
+docs/V30.0-E5C2-PLAN.md §0 (R81 to R93, his words in full).
 
 ## 0 · His words
 
@@ -31,6 +31,8 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R92, his words in full).
 - R92 (8 Dec 2026, his tap on the amount of the scale, asked with build 28's before-and-after pictures; the choices were
   "Good as it is", "Smaller still", "A little less", "No shrinking"): "Smaller still" ("About a quarter smaller on that
   squeezed page. More room for the picture, smaller words.").
+- R93 (8 Dec 2026, three messages in a row, build 29 live): "Are the mini instructions window and its animations broken?
+  Check thoroughly" · "Minigame i mean" · "The minigame illustration animations in its instructions windows".
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
