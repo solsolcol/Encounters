@@ -2,7 +2,7 @@
 
 Status (7 Dec 2026, late): **the net's first tools are built and committed (tools/hud/), the ONE SCALE is built and
 proved (§7), the general placing logic is designed (§8).** Where each stands is in §9, kept as the work goes. Read with
-docs/V30.0-E5C2-PLAN.md §0 (R81 to R93, his words in full).
+docs/V30.0-E5C2-PLAN.md §0 (R81 to R94, his words in full).
 
 ## 0 · His words
 
@@ -33,6 +33,11 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R93, his words in full).
   squeezed page. More room for the picture, smaller words.").
 - R93 (8 Dec 2026, three messages in a row, build 29 live): "Are the mini instructions window and its animations broken?
   Check thoroughly" · "Minigame i mean" · "The minigame illustration animations in its instructions windows".
+- R94 (8 Dec 2026, two messages, build 30 in work): "Bow about other custom windows that only appear in very specific
+  chapters, such as the monk gallery mode, vhoosing sakyant, choosing amulet, and other such windows? Any that i have
+  not thought of or remembered? Check them all thoroughly. It's your job to figure out these things that i may have
+  missed" · "How about*". THE WINDOWS' GROUP, asked for by him now: every window listed from the source, each one
+  opened on every page size, measured and seen (§8c).
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
