@@ -405,16 +405,18 @@ const textZoom = (() => {
      beside today's, his tap was "Smaller still" ("About a quarter smaller on that squeezed page. More room for the
      picture, smaller words."). A give of 1.5 is that: 650 is five sixths of 780, so the HUD is three quarters (0.75);
      a Chrome page of 704 draws it at 0.85; a page of 780 and more is untouched.
-     THE FLOOR IS A FINGER'S, NOT A TASTE: the round buttons stand in a column 56 px apart at full size, and each
-     keeps its full pressable circle however small it is drawn, but two neighbours cannot both keep more than the
-     distance between them. At 0.72 that distance is 40.3 px, the least a finger needs (the net's own `small` limit,
-     40); the first cut's floor of 0.7 made it 39.2, and the sweep of its own build flagged three buttons on every
-     page under 630 tall. At the floor (a page of 375 x 553) the objective's label is 8.3 px (11.5 at full size), its
-     own words 10.8, the subtitle 12.2; the fight tiles' small title, 6.8 px at full size, is 4.9.
+     THE FLOOR IS A FINGER'S, NOT A TASTE (0.75, which is also exactly his page's scale): under it something a finger
+     presses falls under 40 px, the net's own `small` limit. The weapon's reload button is 54 px at full size: 40.5
+     at 0.75, 38.9 at 0.72. The round buttons stand 56 px apart: each keeps the smaller of its full 46 px and the
+     distance to its neighbour (shell.html, `.soundBtn::before`), 42 px at 0.75. A party tile's row keeps 40 (the
+     space between tiles stops shrinking there). The first cuts' floors of 0.7 and 0.72 were refused by the sweep of
+     their own builds (`small` on three to five buttons on every page under 630 tall). At the floor the objective's
+     label is 8.6 px (11.5 at full size), its own words 11.3, the subtitle 12.7; the fight tiles' small title, 6.8 px
+     at full size, is 5.1.
    Which layout a page gets is asked of the stylesheet's own two questions (matchMedia), not written again here. A window
    (a briefing, a card, the bag) is not scaled yet: each joins the roots when its own states are in the sweep.
    `hudScale.forced` is a probe's (and ?hudk=): a picture at a stated scale; null in play. ?diag reads it */
-const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_GIVE = 1.5, HUD_KMIN = 0.72;
+const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_GIVE = 1.5, HUD_KMIN = 0.75;
 const hudScale = { k: 1, mode: 'wide', forced: null, w: 0, h: 0, set: false };
 function hudScaleOf(W, H, short, narrow) {
   const mode = short ? 'short' : (narrow ? 'phone' : 'wide'), ref = HUD_REF[mode];

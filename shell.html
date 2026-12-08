@@ -754,11 +754,29 @@ body.cardup #tagCount.on,body.cine #tagCount.on,body.evopen #tagCount.on,body.re
 #objective,#haunt{top:var(--fitDy,0px);left:var(--fitL,0px);right:var(--fitR,0px)}
 /* WHAT A FINGER CAN PRESS NEVER SHRINKS: where the HUD's scale draws a round button smaller, its pressable area stays
    the 46 px across it always was (an unseen box round it, grown by exactly what the drawing lost). At full size the box
-   is the button's own: nothing is added. (fixed: this length is not the scale's to change) */
-.soundBtn::before{content:'';position:absolute;inset:calc((1 - var(--uk,1)) * -23px)/*fixed*/;border-radius:50%}
-/* (and a party tile: its ROW keeps the height a finger had, above and below the tile drawn shorter; main.js gives a
-   press on the row to its tile. Only while the scale is under 1: at full size this rule does not exist) */
-html.hudSmall .tpRow::after{content:'';position:absolute;left:0;right:0;top:calc((1 - var(--uk,1)) * -21px)/*fixed*/;bottom:calc((1 - var(--uk,1)) * -21px)/*fixed*/;pointer-events:auto}
+   is the button's own: nothing is added. (fixed: this length is not the scale's to change)
+   AND NEVER PAST HALF-WAY TO ITS NEIGHBOUR (build 29): the buttons stand 56 px apart at full size, 10 px between their
+   circles; drawn smaller they stand closer, and two full 46 px areas overlapped: the one drawn under both its
+   neighbours (the bag) kept what was left between them, 38 px at 0.75, where the net's limit for a finger is 40 (its
+   own sweep, `small #invBtn`). So the unseen box grows by what the drawing lost OR by half the space between two
+   circles (5 px at full size, following the scale), whichever is less: every button keeps the smaller of 46 px and
+   the distance to the next one (42 px at the scale's floor, 0.75).
+   AND IT IS MEASURED FROM THE BUTTON'S OWN EDGE: an inset is counted from inside the button's border, a hairline of
+   1 px that the scale leaves alone, so the unseen box was 2 px smaller than every number above (38.3 px where 40.3
+   was meant: measured in quarter pixels, scratch dbg_press; build 28's "46" was 44). The last 1 px is that border */
+.soundBtn::before{content:'';position:absolute;inset:calc(max(calc((1 - var(--uk,1)) * -23px),calc(var(--uk,1) * -5px)) - 1px)/*fixed*/;border-radius:50%}
+/* (and a party tile: its ROW answers a press on it; main.js gives a press on the row to its tile. Only while the scale
+   is under 1: at full size these rules do not exist.
+   The same half-way law (build 29): a row reaches half the space to the next tile and no further, so the rows tile
+   the list with no space between them that answers to nobody (--tpG is that space, said once and read by both
+   rules), and THE SPACE BETWEEN TILES STOPS SHRINKING WHERE THE ROWS WOULD COME CLOSER THAN A FINGER'S 40 PX: tiles
+   42 px tall and 9 px apart at full size are 51 apart; at 0.75 they would be 38.25, so there the space is 8.5 (40
+   less the tile's 31.5) and each row is 40 tall. A SHORT page's own layout (tiles 36 px, 6 px apart: the rule under
+   `max-height:500px` below) gets the same from its own two numbers: build 28 left its rows at 34 and 38 px on a
+   320 x 480 page (the net's `small`), and the first cut of this law, keeping that layout's 6 px, made them 31) */
+html.hudSmall #tagParty{--tpG:max(calc(9px * var(--uk,1)),calc(40px - 42px * var(--uk,1)))/*fixed*/;gap:var(--tpG)}
+@media (max-height:500px){html.hudSmall #tagParty{--tpG:max(calc(6px * var(--uk,1)),calc(40px - 36px * var(--uk,1)))/*fixed*/}}
+html.hudSmall .tpRow::after{content:'';position:absolute;left:0;right:0;top:calc(var(--tpG,0px) * -0.5)/*fixed*/;bottom:calc(var(--tpG,0px) * -0.5)/*fixed*/;pointer-events:auto}
 #tagCount{margin-top:var(--fitDy,0px);left:calc(50% + var(--fitTx,0px))}
 #tagParty{margin-top:var(--fitDy,0px)}
 /* (the refusal's words, placed by their own middle and moved whole: up, and the least step aside) */
