@@ -6784,6 +6784,18 @@ function winFitOne(row) {
   const panel = document.querySelector(row.panel);
   if (!panel) return 1;
   const layer = panel.closest('.layer'), st = panel.style;
+  /* (`still`: A WINDOW ON ITS WAY OUT IS LEFT AS IT STANDS, and says nothing more about scrolling. The choice of one
+     SEALS before it goes: its layer takes a class, which is a change of class like any other, and the window was
+     fitted again under its own seal with every animation put at its end, as for a window coming in. The seal's rings
+     end three times their size, and unseen: measured there they made the list "hold 56 px more than it showed", and
+     the mark that says "more below" came on across the foot of the very card being sealed, with its dark fade, for
+     as long as the seal played. Seen in the first picture of a real Confirm on the live build 32, the third card
+     picked in its short form; no sweep had pressed Confirm. Hence this, the check for a mark with nothing under
+     it (tools/hud/wincheck.js `falsecue`), and a probe that confirms each card (tools/hud/sealcheck.mjs)) */
+  if (row.still && layer && !layer.classList.contains('hide') && layer.matches(row.still)) {
+    for (const el of [...(row.inner ? panel.querySelectorAll(row.inner) : []), panel, layer]) { const c = el && winFitS.cues.get(el); if (c) c.classList.remove('on'); }
+    return parseFloat(st.getPropertyValue('--winK')) || 1;
+  }
   st.removeProperty('--winK');
   if (!layer || layer.classList.contains('hide') || (typeof panel.checkVisibility === 'function' && !panel.checkVisibility())) { for (const el of [...(row.inner ? panel.querySelectorAll(row.inner) : []), panel, layer]) { const c = el && winFitS.cues.get(el); if (c) c.classList.remove('on'); } return 1; }
   const letGo = winHold(layer);

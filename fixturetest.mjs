@@ -365,6 +365,13 @@ await p.evaluate(() => { const E = window.__enc; window.__sanTrace = []; let ls 
   setInterval(() => { const s = Math.round(E.stats.sanity), st = E.getState();
     if (ls === null || Math.abs(s - ls) >= 3 || st !== lst) { window.__sanTrace.push([Math.round(performance.now() / 1000), s, st, window.__lbl || '']); ls = s; lst = st; } }, 500); });
 const lbl = (l) => p.evaluate(x => { window.__lbl = x; }, l);
+/* (v30.0, 8 Dec 2026, build 32) A SECTION'S START: its name, for the note of where a run was lost, AND HIS SANITY PUT
+   BACK TO FULL. The fixture's ghost drains it on WALL time while she is present, and from the bed to the tug of war
+   1,250 lines of checks ran on a few pins set when the box was faster: on a slower day the run fainted in that stretch
+   ("bed at 425 s", "at 435 s", "at 452 s": the same on build 31's bytes and on build 32's, so not either build's), and
+   every check after it read a run already lost, down to a button that was never shown and a wait that timed out. None
+   of these sections tests the sanity he arrives with: each sets its own where it reads it */
+const mark = async (l) => { await lbl(l); await p.evaluate(() => { const e = window.__enc; if (e.getState() !== 'lost') e.stats.sanity = 100; }); };
 await lbl('own');
 /* (build 10: where a loss comes, named: the section's label and the page's second, read by the tag button's parts; the
    fixture's ghost drains sanity by the clock, and on this box two runs of six fainted somewhere no pin held) */
@@ -1851,6 +1858,7 @@ K.hurtNoFrame = await p.evaluate(async () => {
   if (!(bled && noFrame && framed && gone)) console.log('hurtNoFrame', JSON.stringify({ bled, noFrame, framed, gone, s0, s1: e.stats.sanity }));
   return bled && noFrame && framed && gone;
 });
+await mark('bed.guard');
 /* v14.13 · THE MINIGAME GUARD. Chad, of the LP Tim Khun Paen: "Reduce all
    kinds of damage from minigame events by 50% ... across all minigames
    globally, once equipped ... whether it is sanity, awareness, or wisdom."
@@ -1910,6 +1918,7 @@ K.guardOffAgain = await p.evaluate(() => {
   e.kitAward('awareness', -4, { minigame: true });
   return e.evGuard().guard === 0 && e.stats.awareness === 46 && !e.kit.has('timkp');
 });
+await mark('bed.choose');
 /* v17.6: CHOOSE ONE (kit.choose) and the three Sak Yant. The window opens
    in its own state with one card per item and Confirm asleep; Confirm is
    refused with nothing picked and inside the 0.6 s guard; a pick and a
@@ -1991,6 +2000,7 @@ K.pickAnswers = await p.evaluate(() => {
 }) && await until(() => window.__picked === 'mon' && window.__enc.getState() === 'play'
                        && !document.getElementById('choose').classList.contains('pick'), 30000).then(() => true, () => false);
 
+await mark('bed.ledger');
 /* v24.0 · S43: THE LEDGER — a write opens the book in its own state with two lines on the page; a REAL click on the
    FACT line inks it and answers 'fact', hands back play and keeps the entry; the same id again answers at once; the
    entry rides worldState and comes back through applyState */
@@ -2027,6 +2037,7 @@ K.ledgerSaved = await p.evaluate(() => {
 });
 K.ledgerBookDown = await until(() => window.__enc.ledgerState().drawn === false, 30000).then(() => true, () => false);
 
+await mark('bed.rain');
 /* v24.0 · S45: RAIN mounts and goes; LIGHTNING lifts the lights it already has and gives them back exactly */
 /* (the rain is drawn by the frame: two frames, then look) */
 K.rainMounts = await p.evaluate(async () => { const e = window.__enc; e.kit.rain(1); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const w = e.wxState(); return w.visible && w.k === 1; });
@@ -2043,6 +2054,7 @@ K.lightningLifts = await p.evaluate(() => new Promise(res => {
 }));
 K.rainStops = await p.evaluate(async () => { const e = window.__enc; e.kit.rain(0); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const w = e.wxState(); return !w.visible && w.k === 0; });
 
+await mark('bed.changed');
 /* v24.0 · S44: WHAT CHANGED? — a baseline with no tap, a round where one thing changed (a right tap pays awareness, a
    wrong tap costs sanity, each on the spot), a round where nothing changed and nothing is tapped; apply() runs in the
    dark, onPhase reports each phase */
@@ -2121,6 +2133,7 @@ K.layFirstOn = await p.evaluate(() => { const e = window.__enc, d = e.stage.drum
    engine's plantTrees; it lands with one instanced mesh a kind, every spot planted (one marked `always`) */
 K.kitStand = await until(() => { const k = window.__enc.stage.kitStandInfo && window.__enc.stage.kitStandInfo(); return !!k && k.parts === 2; }, 60000).then(() => true, () => false)
   && await p.evaluate(() => { const k = window.__enc.stage.kitStandInfo(); return k.planted === 3 && k.inst === 3 && k.kinds === 'cone,post'; });
+await mark('bed.gallery');
 /* v21.10: THE TWENTY-NINTH SEAM — kit.gallery. It opens in a state of its own on
    the first page not yet read, refuses a turn inside its guard, counts a page
    READ only after it has stood on screen (wall time), turns by a real click on
@@ -2524,6 +2537,7 @@ if (!K.galleryWheelNotchNoTurn) console.log('gallery notch', JSON.stringify(N));
 await p.waitForTimeout(800);
 await p.evaluate(() => window.__enc.galleryClose('x'));
 await until(() => window.__enc.getState() === 'play' && !window.__enc.kit.galleryOpen(), 30000).catch(() => {});
+await mark('bed.captions');
 /* v21.30: THE THIRTIETH SEAM — kit.captions. Two lines, each in its own window of wall time: the first up at once with
    its words and its meaning under them, then the second; null takes it down. (Windows of seconds, not tenths: on a box
    drawing a frame a second a tenth-of-a-second window is never painted at all) */
@@ -2545,6 +2559,7 @@ K.captionListReplaced = await until(() => document.getElementById('caption').que
 await p.evaluate(() => window.__enc.kit.captions(null));
 K.captionCleared = await until(() => !document.getElementById('caption').classList.contains('on') && window.__enc.kit.captionNow() === null, 15000)
   .then(() => true, () => false);
+await mark('bed.film');
 /* v21.0: THE TWENTY-SIXTH SEAM — kit.film. From play, a declared film runs
    (state cine, the HUD hidden); at its end the state is PLAY again, no card;
    the black it ended on is the kit's, the chapter's onDone ran under it and
@@ -2588,6 +2603,7 @@ if (K.filmSkip) {
 K.filmRefusedUndeclared = await p.evaluate(() => window.__enc.kit.film('nope') === false);
 await until(() => window.__enc.kit.getFade() < 0.02, 30000).catch(() => {});
 await p.evaluate((q) => { const e = window.__enc; e.yaw.position.x = q.x; e.yaw.position.z = q.z; }, posFilm0);
+await mark('bed.focus');
 /* v21.0: FOCUS, GRADED (opt-in) — a thing noticed at once is a high band; a
    tap on nothing is BROKEN and costs the penalty stat THERE AND THEN; a
    briefing with no demo of its own shows the kind's picture, 'spot' */
@@ -2628,6 +2644,7 @@ K.focusSpotDemo = await until(() => { const d = window.__enc.kitDebug(); return 
       && getComputedStyle(dm.querySelector('.dret')).display === 'none';
   }), () => false);
 await p.evaluate(() => window.__enc.kit.abortEvent());
+await mark('bed.steady');
 /* v21.2: A STEADY LIGHT (opt-in, e3c3's STAY PRESENT). Until its target says
    ready() nothing is shown and nothing runs — no life, no charge, however long
    it waits; once ready it comes on with its flash ('pop'), and a tap scores a
@@ -2677,6 +2694,7 @@ const twist = (cx, cy, turns, dir = 1, fast = false) => p.evaluate(([cx, cy, tur
 }), [cx, cy, turns, dir, fast]);
 const C = await p.evaluate(() => ({ x: innerWidth * 0.5, y: innerHeight * 0.5, w: innerWidth, h: innerHeight }));
 await p.evaluate(() => { window.__steps = []; window.__foam = 0; });
+await mark('bed.craft');
 /* S37 · CRAFT: five steps in order — a twist, a slide down, two taps, a hold, a flick — each by a finger */
 r = await runEvent({ kind: 'craft', at: { sx: 0.5, sy: 0.5 }, fast: 720, minR: 40,
                      steps: [{ g: 'twist', turns: 1 }, { g: 'slide', dir: 'down', len: 0.2 }, { g: 'tap', n: 2 }, { g: 'hold', secs: 0.4 }, { g: 'swipe', dir: 'side', dist: 0.2 }],
@@ -2729,6 +2747,7 @@ r = await runEvent({ kind: 'craft', at: { sx: 0.5, sy: 0.5 }, keyRate: 720, step
   await p.keyboard.press('Space');
 });
 K.craftKeys = r.ok === true;
+await mark('bed.yield');
 /* S38 · YIELD: a held finger fills it; let go, it waits; held again, it is full */
 r = await runEvent({ kind: 'yield', fill: 1.2, at: { sx: 0.5, sy: 0.5 } }, async () => {
   K.yieldRing = await p.evaluate(() => !document.getElementById('evYield').classList.contains('hide'));
@@ -2757,6 +2776,7 @@ r = await runEvent({ kind: 'yield', fill: 0.4, auto: true, autoAfter: 9999 }, as
   await untilEv(evGone, null, 30000);
 });
 K.yieldAutoTapLatched = r.ok === true;
+await mark('bed.breath');
 /* S46 · BREATH (v26.0), OPEN AND CLOSE: hold to open, let go to close. Every check drives the real press path and waits
    on the event's own state, never a stopwatch (this box draws a frame a second; a held frame credits a second at most,
    so each band here is far wider than that). */
@@ -2829,6 +2849,7 @@ K.yieldAutoTapLatched = r.ok === true;
   G = await tag();
   K.breathNeverLocks = r.unopened === 1 && r.ok === false && G.idle.join() === '0' && G.reps.length === 1 && G.reps[0].again === false;
 }
+await mark('bed.gate');
 /* S49 · THE GATE (v26.3), OPEN AND CLOSE BY HAND: a drag up opens it, the lights come in as fast as it stands open, a
    drag down shuts it. The breath's bookkeeping under it (S46), so the same proofs, each by REAL pointer events on the
    overlay (one finger, its own id) and the real keyboard, waiting on the event's own state (gk, bk, bState) */

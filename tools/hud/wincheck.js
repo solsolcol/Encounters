@@ -11,6 +11,7 @@
              the fold of a card nobody knows scrolls), nothing where the window is a list (the credits, the chapters)
      under   a button that cannot be pressed where it is drawn: something else is on top of its middle
      meet    two pieces of words, or words and a button, drawn over one another
+     falsecue  the mark that says "more below" laid over a box with nothing more below
      nocue   a box that scrolls with more than a line out of sight and NOTHING TO SAY SO (the game's own mark for it,
              .winCue.on, is looked for at that box's foot): a fault where the window is not a list
      small   a button under 40 px on its short side on a touch page (a finger's size)
@@ -132,6 +133,10 @@
     }
     /* DOES A BOX THAT SCROLLS SAY SO? The game's mark for it is looked for where it is laid: over that box's foot */
     const cues = Array.from(document.querySelectorAll('.winCue.on')).filter(seen).map((c) => c.getBoundingClientRect());
+    /* (every box of this window that CAN scroll, kept with its place: asked below whether a mark laid over its foot
+       has anything under it) */
+    const canScroll = [];
+    for (const el of all) { const cs = getComputedStyle(el); if (cs.overflowY === 'auto' || cs.overflowY === 'scroll') { const q = el.getBoundingClientRect(); canScroll.push({ el, l: q.left, r: q.right, foot: Math.min(q.bottom, H) }); } }
     for (const sc of scrolls) {
       if (sc.hidden || !sc.el) continue;
       const q = sc.el.getBoundingClientRect(), foot = Math.min(q.bottom, H);
@@ -161,6 +166,18 @@
         const hit = document.elementFromPoint(cx, cy);
         if (hit && hit !== x.el && !x.el.contains(hit) && !hit.contains(x.el)) faults.push({ kind: 'under', what: 'button "' + x.s + '"', by: 0, where: path(x.el), over: path(hit), box: R(x) });
       }
+    }
+    /* DOES A MARK THAT SAYS "MORE BELOW" HAVE ANYTHING BELOW IT? (the other half of `nocue`; build 32's seal: the
+       mark came on over the foot of a list that held nothing more, only the end of an unseen ring's swelling.) A mark
+       is true when it lies over the foot of a box that can scroll AND some words or a button in that box END BELOW
+       THAT FOOT, by more than 8 px (a card swollen by its seal pokes 3 px under its list's foot and is not "more";
+       the least line of words is taller than that); a box with neither words nor a button in it (pictures only) is
+       taken at its word */
+    for (const c of cues) {
+      const mine = canScroll.filter((b) => Math.abs(c.bottom - b.foot) < 6 && c.left < b.r - 4 && c.right > b.l + 4);
+      const things = texts.concat(press.filter((x) => !x.out));
+      const real = mine.some((b) => { const inside = things.filter((x) => b.el !== x.el && b.el.contains(x.el)); return !inside.length ? (b.el.scrollHeight - b.el.clientHeight > 20) : inside.some((x) => x.b - b.foot > 8); });
+      if (!real) faults.push({ kind: 'falsecue', what: 'a mark that says there is more, over a box with nothing more', by: Math.round(c.height), where: mine.length ? path(mine[0].el) : '(no box that scrolls under it)', box: R({ l: c.left, t: c.top, r: c.right, b: c.bottom }) });
     }
     /* words over words, words over a button that is not theirs */
     const things = texts.map((x) => Object.assign({ k: 'words' }, x)).concat(press.map((x) => Object.assign({ k: 'button' }, x)));
