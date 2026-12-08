@@ -70,6 +70,21 @@
       v.l = Math.max(v.l, 0); v.t = Math.max(v.t, 0); v.r = Math.min(v.r, W); v.b = Math.min(v.b, H);
       return { cutX, cutY, scrX, scrY, offX: Math.max(0, -q.l, q.r - W), offY: Math.max(0, -q.t, q.b - H), by, vis: v.r - v.l > 0.5 && v.b - v.t > 0.5 ? v : null };
     };
+    /* WHAT A FINGER LANDS ON may be larger than what is drawn: a button's ::before or ::after laid out past its own edges
+       (and not shut to presses) takes the press for it. The box read for `small` is the two together */
+    const hit = (el, q) => {
+      const o2 = { l: q.left, t: q.top, r: q.right, b: q.bottom };
+      if (getComputedStyle(el).position === 'static') return o2;
+      for (const ps of ['::before', '::after']) {
+        const cs = getComputedStyle(el, ps);
+        if (!cs || cs.content === 'none' || cs.content === 'normal' || cs.position !== 'absolute' || cs.pointerEvents === 'none' || cs.display === 'none') continue;
+        const t = parseFloat(cs.top), l = parseFloat(cs.left), r = parseFloat(cs.right), b = parseFloat(cs.bottom);
+        if (![t, l, r, b].every(Number.isFinite)) continue;
+        const bx = el.clientLeft, by = el.clientTop;       // (its insets count from inside the button's border)
+        o2.l = Math.min(o2.l, q.left + bx + l); o2.t = Math.min(o2.t, q.top + by + t); o2.r = Math.max(o2.r, q.right - bx - r); o2.b = Math.max(o2.b, q.bottom - by - b);
+      }
+      return o2;
+    };
     const texts = [], press = [], faults = [], scrolls = [];
     let minFont = 1e9, minFontWhat = '', minSent = 1e9, minSentWhat = '';
     for (const el of all) {
@@ -81,6 +96,10 @@
         str += n.nodeValue.trim() + ' ';
       }
       if (r > l) {
+        /* (words CUT SHORT ON PURPOSE, to a number of lines or with an ellipsis, are read as far as they are shown: an
+           episode's title is held to three lines in its tab, and its unseen fourth "met" the line under it) */
+        { const c0 = getComputedStyle(el); if ((c0.webkitLineClamp && c0.webkitLineClamp !== 'none') || c0.textOverflow === 'ellipsis') { const q = el.getBoundingClientRect(); l = Math.max(l, q.left); t = Math.max(t, q.top); r = Math.min(r, q.right); b = Math.min(b, q.bottom); } }
+        if (!(r > l && b > t)) continue;
         const fs = parseFloat(getComputedStyle(el).fontSize) || 0;
         texts.push({ el, l, t, r, b, s: str.trim().slice(0, 48), fs });
         /* (words drawn inside a picture are sized by the picture: left out of the letters' record) */
@@ -89,7 +108,7 @@
           if (str.trim().split(/\s+/).length >= 4 && fs < minSent) { minSent = fs; minSentWhat = str.trim().slice(0, 32); }
         }
       }
-      if (el.matches(PRESS) && !el.disabled) { const q = el.getBoundingClientRect(); if (q.width >= 1 && q.height >= 1) press.push({ el, l: q.left, t: q.top, r: q.right, b: q.bottom, s: (el.textContent || el.getAttribute('aria-label') || nm(el)).replace(/\s+/g, ' ').trim().slice(0, 32) }); }
+      if (el.matches(PRESS) && !el.disabled) { const q = el.getBoundingClientRect(); if (q.width >= 1 && q.height >= 1) { const hb = hit(el, q); press.push({ el, l: q.left, t: q.top, r: q.right, b: q.bottom, hw: hb.r - hb.l, hh: hb.b - hb.t, s: (el.textContent || el.getAttribute('aria-label') || nm(el)).replace(/\s+/g, ' ').trim().slice(0, 32) }); } }
       const cs = getComputedStyle(el);
       if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && el.scrollHeight - el.clientHeight > 1) scrolls.push({ el, what: path(el), more: el.scrollHeight - el.clientHeight, box: [el.clientWidth, el.clientHeight] });
       else if ((cs.overflowY === 'hidden' || cs.overflowY === 'clip') && el.scrollHeight - el.clientHeight > 2 && el.clientHeight > 0 && !o.quietClip) {
@@ -129,7 +148,7 @@
     for (const x of press) {
       if (x.out) continue;
       judge(x, 'button');
-      if (o.touch && Math.min(x.r - x.l, x.b - x.t) < 39.5) faults.push({ kind: 'small', what: 'button "' + x.s + '"', by: Math.round(Math.min(x.r - x.l, x.b - x.t)), where: path(x.el), box: R(x) });
+      if (o.touch && Math.min(x.hw, x.hh) < 39.5) faults.push({ kind: 'small', what: 'button "' + x.s + '"', by: Math.round(Math.min(x.hw, x.hh)), where: path(x.el), box: R(x) });
       /* can it be pressed where it is drawn? (asked at its middle, where that is on the page and not scrolled away) */
       const cx = (x.l + x.r) / 2, cy = (x.t + x.b) / 2;
       if (!x.gone && !(x.scr > 1) && x.vis && cx >= 0 && cx < W && cy >= 0 && cy < H) {
@@ -156,7 +175,9 @@
       if (el === root) continue;
       const cs = getComputedStyle(el), q = el.getBoundingClientRect();
       const face = (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0;
-      if (face && q.width * q.height > pa && q.width < W * 1.5) { pa = q.width * q.height; panel = el; }
+      /* (never a decoration: the episode card's turning rays are 900 px square with a face of their own, cut by the
+         card that holds them; taken for "the window", they put its top 335 px off a phone turned sideways) */
+      if (face && q.width * q.height > pa && q.width < W * 1.5 && !el.closest('[aria-hidden="true"]')) { pa = q.width * q.height; panel = el; }
     }
     const pq = (panel || root).getBoundingClientRect();
     /* (the window's own panel past the page's top or left: no scrolling goes there, a card stood in the middle of a

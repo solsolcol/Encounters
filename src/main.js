@@ -4236,7 +4236,12 @@ function hudFitAgain() { hudFit.again = false; hudFit.t = -1e9; hudFitNow(perfor
 function hudFitNow(now) {
   hudFit.t = now;
   const B = document.body;
-  if (state !== 'play' || B.classList.contains('cine')) { hudFitClear(); return; }
+  /* (THE DECISION IS PLAY'S OWN HUD WITH A SHEET OVER ITS FOOT: the stats, the objective and the round buttons stay up
+     over it, so they stay PLACED. Until build 31 every state but play put each thing back to its rest: on a phone
+     turned sideways, or a desktop window about 1,024 wide or less, the objective (stood beside the stats in play)
+     sprang back across the SANITY row for as long as the question was up, and stepped aside again a moment after it
+     was answered. Seen in the windows' own pictures of a sideways phone, R94; in the game since build 28) */
+  if ((state !== 'play' && state !== 'decide') || B.classList.contains('cine')) { hudFitClear(); return; }
   /* (A MINIGAME. While it RUNS its words are a row of the registry and its dial a thing that stays: placed like the
      rest. Under its BRIEFING, a window over the page, nothing is solved and nothing is put back: every thing is HELD
      where play had it, so nothing jumps as the window opens and again as it shuts. Build 28 put every thing back to
@@ -6673,6 +6678,205 @@ function evWinFit() {
   return k;
 }
 if (typeof window !== 'undefined') window.addEventListener('resize', () => { if (ev && ev.briefing) evWinFit(); });
+/* v30.0 · EVERY OTHER WINDOW, FITTED THE SAME WAY (docs/HUD-LAYOUT-PLAN.md §8c; Chad, 8 Dec 2026, R94: "other custom
+   windows that only appear in very specific chapters, such as the monk gallery mode, vhoosing sakyant, choosing amulet
+   ... Check them all thoroughly. It's your job to figure out these things that i may have missed"). The check
+   (tools/hud/winsweep.mjs: every window, every page size, every chapter's own words) found windows that hold more than
+   a short page shows, with nothing to say so: the third Sak Yant under the foot of its list, an answer and the outcome
+   card's Continue under the foot of the page, the finished card's lesson and its button with them, the decision's own
+   Step back under a round button (its sheet was kept "84 px" from the top since the day there was one button up there;
+   there are three). None of it was new, and none of it was on a tall phone.
+   ONE RULE, for every window named in src/hudlayout.json `winfit`:
+     A WINDOW IS AT FULL SIZE WHEREVER IT HOLDS EVERYTHING ON ITS PAGE; WHERE IT DOES NOT, IT IS DRAWN SMALLER BY EXACTLY
+     WHAT IT TAKES (its own number, --winK), BUT NEVER SO SMALL THAT ITS WORDS STOP BEING READABLE; AND WHERE THAT IS
+     NOT ENOUGH IT SCROLLS AND SAYS SO (a mark at the foot of what scrolls, until its end has been reached).
+   Worked out from what is MEASURED (how tall its content is, how tall the box it is allowed, how large its own letters
+   are), never from a page size.
+   HOW SMALL IS TOO SMALL (winReadFloor; the first cut had one floor for every window, 0.6, and it was wrong: the three
+   Sak Yant all stood on a 384 x 650 page with their descriptions in letters 8.5 px tall, 7 on a smaller page, and the
+   episode card's labels were 6; seen in the first full-size pictures of it, before it went anywhere). A window is never
+   drawn under WIN_FLOOR (three quarters, the HUD's own floor and for its reason: under it what a finger presses is too
+   small); no SENTENCE in it (four words or more) is drawn under WIN_READ px, no shorter LABEL under WIN_LABEL; and
+   letters the design itself sets smaller than that (the episode card's "CHAPTER 1" over each rank, 8.3 px) are never
+   drawn more than a tenth smaller (WIN_SMALL): held to "not at all", one small label kept its whole card at full
+   size and scrolling where 8 % smaller it stood whole on the page. Read from the letters as the stylesheet sets
+   them, each time the window is fitted.
+   `under` and `clear`: what stays over the page that the window stands under, or clear of (--winTop, --winSide).
+   `inner`: a list inside it that scrolls by itself; what that list hides is part of what the window must hold.
+   Read in the task that shows a window (its layer's class is watched), when the page changes size, when its fonts
+   land, and when its words are laid (the outcome card keeps room for its teaching before a letter of it is typed) */
+const WIN_FLOOR = 0.75, WIN_READ = 11, WIN_LABEL = 9, WIN_SMALL = 0.9;
+const winFitS = { mo: null, seen: new WeakSet(), cues: new WeakMap(), heard: new WeakSet(), watched: new WeakSet(), due: new WeakSet() };
+function winReadFloor(panel) {
+  let k = WIN_FLOOR;
+  const tw = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT), done = new Set();
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    const el = n.parentElement;
+    if (!el || done.has(el) || !n.nodeValue.trim()) continue;
+    done.add(el);
+    if (el.namespaceURI !== 'http://www.w3.org/1999/xhtml') continue;   // (words drawn inside a picture follow the picture's size, not the window's)
+    if (typeof el.checkVisibility === 'function' ? !el.checkVisibility() : !el.getClientRects().length) continue;
+    let own = '';
+    for (const c of el.childNodes) if (c.nodeType === 3) own += c.nodeValue + ' ';
+    const fs = parseFloat(getComputedStyle(el).fontSize) || 0;
+    if (!(fs > 0)) continue;
+    const bar = own.trim().split(/\s+/).length >= 4 ? WIN_READ : WIN_LABEL;
+    k = Math.max(k, fs >= bar ? bar / fs : WIN_SMALL);
+  }
+  return k;
+}
+/* (every animation of a window's own that is running, will end, and moves or sizes something (the card rising 14 px into
+   place, a stamp coming down, a button easing in) is put at its END for the length of the measure and put back in the
+   same task, as hudFitRect does for one thing: a window is fitted for where it comes to rest. The answer is the
+   function that puts them back) */
+function winHold(layer) {
+  const held = [];
+  try {
+    for (const a of layer.getAnimations({ subtree: true })) {
+      const ef = a.effect;
+      if (a.playState !== 'running' || !ef || ef.pseudoElement || typeof a.currentTime !== 'number') continue;
+      const end = ef.getComputedTiming().endTime;
+      if (!(end < Infinity) || !ef.getKeyframes().some((q) => q.transform !== undefined || q.translate !== undefined || q.scale !== undefined || q.rotate !== undefined)) continue;
+      held.push([a, a.currentTime]); a.currentTime = end;
+    }
+  } catch (e) { /* (an engine without these: measured as drawn) */ }
+  return () => { for (const h of held) { try { h[0].currentTime = h[1]; } catch (e) { /* (it went while it was held: nothing to put back) */ } } };
+}
+/* THERE IS MORE BELOW. `sc` is the box that really scrolls (a list inside the window, the window itself, or its whole
+   layer); the mark is laid over that box's foot, on the page, by measure: it belongs to the layer, so it is in no
+   window's own layout, and a press goes through it. Only a box that SCROLLS is ever given one: the first cut hung it on
+   the episode card, which hides what overflows it (its turning rays), and it lay across the card's own button */
+function winMoreSet(sc) {
+  if (!sc) return;
+  const layer = sc.closest('.layer') || sc;
+  /* (more than a line of it out of sight: a button drawn a few pixels low while it waits to come in is not "more") */
+  const more = !layer.classList.contains('hide') && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - 8;
+  let c = winFitS.cues.get(sc);
+  if (more && !c) { c = document.createElement('div'); c.className = 'winCue'; c.setAttribute('aria-hidden', 'true'); layer.appendChild(c); winFitS.cues.set(sc, c); }
+  if (c) {
+    c.classList.toggle('on', more);
+    if (more) {
+      const r = sc.getBoundingClientRect(), bw = sc === layer ? 0 : (parseFloat(getComputedStyle(sc).borderBottomWidth) || 0);
+      const l = Math.max(0, r.left), foot = Math.min(r.bottom - bw, window.innerHeight);
+      c.style.left = l + 'px'; c.style.width = Math.max(0, Math.min(r.right, window.innerWidth) - l) + 'px'; c.style.top = (foot - c.offsetHeight) + 'px';
+    }
+  }
+  if (!winFitS.heard.has(sc)) { winFitS.heard.add(sc); sc.addEventListener('scroll', () => winMoreSet(sc), { passive: true }); }
+}
+/* (what scrolls when a window holds more than its page: the list the registry names inside it, else the window itself
+   where the stylesheet lets it scroll, else its layer where that does) */
+function winScroller(row, panel, layer) {
+  if (row.inner) { const q = panel.querySelector(row.inner); if (q) return q; }
+  for (const el of [panel, layer]) { const oy = getComputedStyle(el).overflowY; if (oy === 'auto' || oy === 'scroll') return el; }
+  return null;
+}
+function winFitOne(row) {
+  const panel = document.querySelector(row.panel);
+  if (!panel) return 1;
+  const layer = panel.closest('.layer'), st = panel.style;
+  st.removeProperty('--winK');
+  if (!layer || layer.classList.contains('hide') || (typeof panel.checkVisibility === 'function' && !panel.checkVisibility())) { for (const el of [row.inner && panel.querySelector(row.inner), panel, layer]) { const c = el && winFitS.cues.get(el); if (c) c.classList.remove('on'); } return 1; }
+  const letGo = winHold(layer);
+  try { return winFitHeld(row, panel, layer); } finally { letGo(); }
+}
+function winFitHeld(row, panel, layer) {
+  const st = panel.style, sc = winScroller(row, panel, layer);
+  /* (`only: "cue"`: a window that is a LIST and is meant to scroll (the bag's grid on a short page, the chapters of an
+     episode): nothing of it is fitted, it is only given the mark that says there is more. What it holds changes while
+     it is open (another episode's chapters, an item moved), so the box that scrolls is watched and read again on the
+     next frame after any change inside it) */
+  if (row.only === 'cue') {
+    if (sc && !winFitS.watched.has(sc)) {
+      winFitS.watched.add(sc);
+      try { new MutationObserver(() => { if (winFitS.due.has(sc)) return; winFitS.due.add(sc); requestAnimationFrame(() => { winFitS.due.delete(sc); winMoreSet(sc); }); }).observe(sc, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) { /* (no observer: read when the window opens and when the page changes size) */ }
+    }
+    winMoreSet(sc);
+    return 1;
+  }
+  /* (the finished card steps its lesson's words down first, as since R91, and KEEPS them at their smallest step where
+     that was not enough: the whole card gives the rest. Put back to full size there, as R91 had it, the card was then
+     drawn smaller with its lesson larger than it need be, and scrolled sooner) */
+  if (row.first === 'core') fitCoreCard(true);
+  const floor = winReadFloor(panel);
+  /* UNDER WHAT STAYS ACROSS THE PAGE'S TOP, AND CLEAR OF WHAT STAYS OVER ITS CORNER. `under`: the window's head stops at
+     the foot of these (the objective), never higher than 84 px, where it has stopped since the day it was drawn.
+     `clear`: the round buttons stand over a corner of the page; the window keeps clear of them either BELOW them (its
+     head stops at their foot) or BESIDE them (it is drawn narrower, by the same on both sides: each of these windows
+     stands in the middle of its page), WHICHEVER LEAVES IT MORE ROOM, by the two areas measured. On an upright phone
+     that is below (beside them it would be a strip 260 px wide); on a phone turned sideways it is beside (below the
+     three it had 155 px of a 340 px page: the first cut, seen in its sweep as a sheet that scrolled on every one) */
+  const clear = () => {
+    if (!row.under && !row.clear) return;
+    st.removeProperty('--winSide');
+    const G = HUD_FIT_GAP * hudScale.k, H = window.innerHeight, pr = panel.getBoundingClientRect();
+    let top = 0, side = 0;
+    if (row.under) for (const b of document.querySelectorAll(row.under)) { if (panel.contains(b) || !capSeen(b)) continue; const r = b.getBoundingClientRect(); if (r.width < 1 || r.right <= pr.left || r.left >= pr.right) continue; top = Math.max(top, r.bottom); }
+    top = Math.max(84, top ? Math.ceil(top + G) : 0);
+    if (row.clear) {
+      let cl = Infinity, cr = -Infinity, cb = -Infinity;
+      for (const b of document.querySelectorAll(row.clear)) { if (panel.contains(b) || !capSeen(b)) continue; const r = b.getBoundingClientRect(); if (r.width < 1) continue; cl = Math.min(cl, r.left); cr = Math.max(cr, r.right); cb = Math.max(cb, r.bottom); }
+      if (cl < Infinity && cb + G > top && cl - G < pr.right && cr + G > pr.left) {
+        const below = Math.ceil(cb + G), over = Math.ceil(pr.right - (cl - G));
+        if (Math.max(0, pr.width - 2 * over) * Math.max(0, H - top) > pr.width * Math.max(0, H - below)) side = 2 * over; else top = below;
+      }
+    }
+    st.setProperty('--winTop', top + 'px');
+    if (side) st.setProperty('--winSide', side + 'px');
+  };
+  clear();
+  /* (BESIDE WHAT STAYS OVER ITS CORNER: the round buttons that stay up over a card stand over its top right corner.
+     A piece of the card that would run under them (a line of words, a row's number, the stamp) is drawn shorter by
+     the width measured, and only that piece: what stands lower keeps the card's whole width. Seen on the outcome
+     card the moment it was drawn smaller: "I only kept asking." ran on under the bag's button) */
+  const beside = () => {
+    if (!row.beside) return;
+    let cl = Infinity, cb = -Infinity;
+    for (const b of document.querySelectorAll('.soundBtn')) { if (!capSeen(b)) continue; const r = b.getBoundingClientRect(); if (r.width < 1) continue; cl = Math.min(cl, r.left); cb = Math.max(cb, r.bottom); }
+    const G = HUD_FIT_GAP * hudScale.k;
+    for (const el of panel.querySelectorAll(row.beside)) {
+      const abs = getComputedStyle(el).position === 'absolute', prop = abs ? 'marginRight' : 'paddingRight';
+      el.style[prop] = '';
+      if (!(cl < Infinity)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 1 || r.top >= cb + G || r.right <= cl - G) continue;
+      el.style[prop] = Math.ceil(r.right - cl + G + (parseFloat(getComputedStyle(el)[prop]) || 0)) + 'px';
+    }
+  };
+  beside();
+  const ls = getComputedStyle(layer), mh = getComputedStyle(panel).maxHeight, grows = mh === 'none';
+  /* (a window with a height it may not outgrow is measured against THAT HEIGHT, as the stylesheet resolves it; one that
+     grows with what it holds, against the room its layer has. Never against the height it happens to have: a card
+     shorter than it may be, holding a button drawn 8 px low while it waits to come in, "held 8 px more than it
+     showed" at every size it was drawn, and the first cut drew the loss card a fifth smaller for nothing) */
+  const inner = () => layer.clientHeight - (parseFloat(ls.paddingTop) || 0) - (parseFloat(ls.paddingBottom) || 0);
+  const allowed = () => (grows ? inner() : Math.max(panel.clientHeight, /%$/.test(mh) ? inner() * parseFloat(mh) / 100 : (parseFloat(getComputedStyle(panel).maxHeight) || 0)));
+  const need = () => { let n = grows ? panel.offsetHeight : panel.scrollHeight; if (row.inner) for (const q of panel.querySelectorAll(row.inner)) n += Math.max(0, q.scrollHeight - q.clientHeight); return n; };
+  let k = 1;
+  for (let i = 0; i < 7; i++) {
+    const a = allowed(), n = need();
+    if (!(n > a + 0.5) || k <= floor) break;
+    k = Math.max(floor, Math.floor(k * (a / n) * 0.985 * 1000) / 1000);
+    st.setProperty('--winK', String(k));
+    clear(); beside();
+  }
+  winMoreSet(sc);
+  return k;
+}
+function winFitAll() { let k = 1; for (const row of (HUD_LAYOUT.winfit || [])) { try { k = Math.min(k, winFitOne(row)); } catch (e) { /* (a window that cannot be measured stays as the stylesheet has it) */ } } return k; }
+if (typeof window !== 'undefined') {
+  window.addEventListener('resize', winFitAll);
+  try { document.fonts && document.fonts.addEventListener('loadingdone', winFitAll); } catch (e) { /* (no font events) */ }
+  /* (a window is fitted in the task that shows it, before it is first drawn: its layer's class is watched, and the
+     body's, whose classes show and hide the round buttons a window stands under) */
+  const winWatch = () => {
+    try {
+      winFitS.mo = new MutationObserver(() => winFitAll());
+      for (const row of (HUD_LAYOUT.winfit || [])) { const p0 = document.querySelector(row.panel), l = p0 && p0.closest('.layer'); if (l && !winFitS.seen.has(l)) { winFitS.seen.add(l); winFitS.mo.observe(l, { attributes: true, attributeFilter: ['class'] }); } }
+      winFitS.mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) { /* (no observer: fitted when the page changes size and when a window's words are laid) */ }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', winWatch); else winWatch();
+}
 function evStart() {
   const e = ev, host = evEl();
   e.started = true;
@@ -21343,6 +21547,17 @@ async function runCardSequence(rows, teachEl, teachHTML, speech, btn) {
   const mySeq = ++cardSeq;
   cardHurry = false;
   btn.classList.add('waiting');
+  /* (v30.0, R94: ROOM KEPT FOR THE TEACHING BEFORE A LETTER OF IT IS TYPED. The card grew a line at a time as the
+     teaching wrote itself, so it could not be fitted to its page when it was shown: on a short page the last lines and
+     Continue came in under the page's foot. The whole teaching is laid for one measure, its height kept in the
+     letters' own size (so it follows the card if the card is drawn smaller), and taken off as the typing ends) */
+  try {
+    teachEl.style.minHeight = ''; teachEl.innerHTML = teachHTML;
+    winFitAll();                           // (fitted with the whole teaching in it, so the room kept is its room at that size)
+    const fs = parseFloat(getComputedStyle(teachEl).fontSize) || 16, hh = teachEl.offsetHeight;
+    teachEl.textContent = '';
+    if (hh > 0) teachEl.style.minHeight = (hh / fs).toFixed(3) + 'em';
+  } catch (e) { /* (no measure: the card grows as it types, as before) */ }
   for (const row of rows) {
     if (mySeq !== cardSeq) return;
     await animateStatRow(row);
@@ -21350,6 +21565,7 @@ async function runCardSequence(rows, teachEl, teachHTML, speech, btn) {
   if (mySeq !== cardSeq) return;
   teachEl.closest('.teachbox').classList.remove('veiled');
   await typeText(teachEl, teachHTML);
+  if (mySeq === cardSeq) { teachEl.style.minHeight = ''; winFitAll(); }
   await speech;                          // James finishes before the button
   if (mySeq !== cardSeq) return;
   btn.classList.remove('waiting');
@@ -21620,7 +21836,7 @@ function lose(o) {
    even that is not enough the words go back to their full size and the card scrolls, as it always did. A card that
    already holds everything is not touched (no style is written): tools probe dbgcards2 (its table before and after).
    Measured again when the page changes size. `__enc.cardFit` lets a probe ask for it. */
-function fitCoreCard() {
+function fitCoreCard(keep) {
   const c = ui.core, card = c && c.closest('.card'); if (!card) return null;
   c.style.fontSize = '';
   if (ui.complete.classList.contains('hide')) return null;
@@ -21630,10 +21846,13 @@ function fitCoreCard() {
     c.style.fontSize = (base * k).toFixed(2) + 'px';
     if (card.scrollHeight <= card.clientHeight + 1) return k;
   }
+  /* (`keep`, the windows' fit asking: the words stay at their smallest step, and the card itself gives the rest) */
+  if (keep) return 0;
   c.style.fontSize = '';
   return 0;
 }
-addEventListener('resize', () => { if (ui.complete && !ui.complete.classList.contains('hide')) fitCoreCard(); });
+/* (on a new page size the finished card is fitted by winFitAll, which steps the lesson's words down first and the whole
+   card only after: two listeners fitting the same card each undid the other's measure) */
 
 function finish() {
   losePt = null; loseAgain = null;          // v27.0 (seam 66): a finished chapter holds no fight to begin again
@@ -22614,7 +22833,7 @@ async function skelLab(key, o = {}) {
   normalMat.dispose(); rt.dispose();
   return out;
 }
-window.__enc = { cardFit: () => fitCoreCard(),
+window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  /* v30.0 (the HUD's net, docs/HUD-LAYOUT-PLAN.md): a probe's handle to stand the ghost down on the fixture,
                     so a sweep's states are the same every time and her banner is a state of its own (kit.presence).
                     Nothing in the game calls it; a chapter's own `ghost` is laid again by applyGhostTerritory */

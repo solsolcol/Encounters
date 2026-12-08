@@ -399,6 +399,93 @@ What a real Samsung Internet or Safari does with them cannot be run here: asked 
   The dials themselves are NOT scaled: their sizes are mirrored by numbers in main.js (a ring's radius, a drag's
   length), and a dial drawn smaller than the one the code plays would be a broken minigame.
 
+## 8c · The windows: every one the game can open, checked and fitted (stage 4, third group)
+
+**R94 (8 Dec 2026): "How about other custom windows that only appear in very specific chapters, such as the monk gallery
+mode, vhoosing sakyant, choosing amulet, and other such windows? Any that i have not thought of or remembered? Check them
+all thoroughly. It's your job to figure out these things that i may have missed".**
+
+**THE LIST, taken from the source by a script, never from memory** (`tools/hud/winlist.py`: the page's top-level
+things parsed from shell.html, the engine's screen states, the play kit's verbs and which chapter calls each). Twenty
+windows: the title screen; the pause menu; the chapters' selector and its "start this chapter?" question; the
+new-game question; the credits; the chapter card; the decision (and the decision with its countdown: e2c4, e2c5,
+e4c3, e5c2); the outcome card; the finished-chapter card; the episode card; the run lost; the fight lost (e4c5's
+"begin again"); the bag and its bigger view of one item; the Item Unlocked splash; a picture looked at (e4c4's old
+photograph); the choice of one (e3c1's three Sak Yant, e4c1's three pieces for the shop); the gallery of old masters
+(e3c3); a minigame's instructions (§8b). Also on the page, with no words or buttons of their own to check: the
+showcase (e4c4's amulet in its burst of light), the ledger (a kit verb no chapter calls), the phone drawn in a film
+(e5c2: a film's picture, not a window), the ?diag box.
+
+**THE NET FOR THEM** (committed the day written):
+- `tools/hud/wincheck.js`: one window read on the page it is open on, with no list of what a window holds: words or a
+  button off the page, cut by a box that hides its overflow, covered, drawn over one another; a button only scrolling
+  reaches; a box that scrolls with nothing to say so; a button under a finger's size (its unseen pressable area
+  counted); its smallest letters, the smallest letters of a SENTENCE, how far it is drawn smaller.
+- `tools/hud/winsweep.mjs`: every window opened on the fixture's page by the engine's own verbs, AS A PLAYER REACHES IT
+  (the selector through the pause menu), with EVERY CHAPTER'S OWN WORDS laid in it (all 22 questions and their 88
+  answers, the 88 outcomes and their teachings, the 22 lessons, the 22 chapter cards, every item, the five masters, the
+  four episodes with ranks laid in), on twelve phone pages (320 x 553 to 430 x 932, three of them turned sideways) and
+  five desktop windows: about 2,500 phone cases. A card is read once it has finished coming in.
+- `tools/hud/winreport.py`: a sweep read window by window, and against a sweep of the build before (gone, NEW, still
+  there); a sentence drawn smaller than before and under 11 px counts as NEW.
+
+**WHAT THE CHECK FOUND ON THE LIVE BUILD (30). None of it new, none of it on a tall phone.**
+1. THE CHOICE OF ONE (the Sak Yant, the shop's piece): on a page 780 tall or less the list holds more than it shows
+   and nothing says so; on his Samsung page (384 x 650) the third Sak Yant is wholly out of sight.
+2. THE DECISION: the sheet rose to "84 px" from the top, the foot of the ONE round button there was when that was
+   written; there are three, and on a short page the bag's button lay on Step back. On short and sideways pages an
+   answer was under the fold of a sheet nobody knows scrolls.
+3. THE OUTCOME CARD: Continue under the fold on short and sideways pages; its words ran under the round buttons.
+4. THE FINISHED CARD: the red Sealed stamp over the last letters of CASE FILE COMPLETE on every phone (§6.1 #2); the
+   lesson taller than the card on short pages, Continue under the fold (#3).
+5. THE EPISODE CARD: its head 15 px above the top of a 384 x 650 page, where no scrolling goes; its fifth chapter's
+   tile cut at the card's edge on every phone 390 wide or less; Continue under the fold.
+6. THE ITEM'S BIGGER VIEW: "Drag to turn it" cut off on short pages; "Close" and its cross on two lines beside a
+   long name.
+7. THE BAG AND THE CHAPTERS' LIST scroll on short pages with nothing to say so (a row cut in half was the only sign).
+8. THE GALLERY: sound, but its photo dots are 12 px across.
+Clean on every page: the pause menu, both questions, the credits, the chapter card, Item Unlocked, the picture, both
+loss cards.
+
+**ONE RULE, as built (build 31; main.js `winFitOne`, the registry's `windows` and `winfit`):**
+- A WINDOW IS AT FULL SIZE WHEREVER IT HOLDS EVERYTHING ON ITS PAGE. Where it does not, it is drawn smaller by exactly
+  what it takes (its own number, `--winK`, from its measured height), BUT NEVER SO SMALL THAT ITS WORDS STOP BEING
+  READABLE: never under three quarters (the HUD's floor, a finger's), no sentence under 11 px, no label under 9, and
+  letters the design itself sets smaller than that never more than a tenth smaller. Where that is not enough IT SCROLLS
+  AND SAYS SO: a mark (a fade and a chevron) at the foot of whatever really scrolls, a list inside it, the window or
+  its layer, laid there by measure, gone once the end has been reached.
+- UNDER WHAT STAYS ACROSS THE TOP, CLEAR OF WHAT STAYS OVER A CORNER (`under`, `clear`): the decision stops under the
+  objective and keeps clear of the round buttons below them or beside them, whichever leaves it more room by the two
+  areas measured (below on an upright phone; beside, drawn narrower, on one turned sideways). `beside`: a card's own
+  pieces that would run under the round buttons are drawn shorter by the width measured.
+- A window is fitted for where it comes to REST (its own animations that end are put at their end for the measure), in
+  the task that shows it, when the page changes, when its fonts land and when its words are laid (the outcome card
+  keeps room for its whole teaching before a letter is typed).
+- `only: "cue"`: a window that is a list (the bag's grid, the chapters) is given the mark and nothing else.
+- Beside the rule: the episode card's five tiles share the card's width; the finished card's stamp stands under its
+  label on a phone; the item view's picture gives up height so its words fit; what a finger presses in the decision
+  keeps 40 px however small the sheet is drawn; the gallery's dots take a press 40 px tall.
+- And one of the HUD's own: THE DECISION IS PLAY'S HUD WITH A SHEET OVER ITS FOOT, so the HUD stays placed under it
+  (until now every state but play put each thing back to its rest: on a wide page the objective sprang back across the
+  SANITY row for as long as a question was up; in the game since build 28).
+
+**MY OWN THREE WRONG TURNS ON THE WAY, each caught before it went anywhere (said, as his rule on what is seen asks):**
+1. One floor for every window (0.6): the three Sak Yant all stood on his page, in letters 8.5 px tall. The check
+   passed it (nothing was cut or covered); seen in the first full-size picture. Hence the readable-size floor, and the
+   check now records the smallest sentence and counts one drawn smaller than before, under 11 px, as a fault.
+2. The mark hung on a box that does not scroll (the episode card hides what overflows it: its turning rays): it lay
+   across the card's own Continue. Hence: only what really scrolls is given one.
+3. "Every button in a fitted window keeps 40 px": a least height written on a column's piece takes away the one a
+   column gives by itself, and the three Sak Yant cards were squeezed over one another. Caught by the sweep that
+   followed (28 cases of words over words). Hence the two buttons are named one by one.
+
+**WHAT IS LEFT, said plainly (also §6.1):** on a page 780 tall or less the third Sak Yant is still below the fold of
+its list: readable, and now marked, but not seen at once. To show all three at once on a short page the cards would
+have to be redrawn (a name, its rarity and its power on each; the description for the one tapped): his to decide. The
+bag on a phone turned sideways has a strip 55 px tall for its slots and items (old; it needs a sideways layout of its
+own). The gallery's arrows, thumbnails and Next are 27 to 36 px on a phone (old). The Close buttons of the selector,
+the credits and the bag are 32 to 34 px tall (old; 80 px wide). A real Samsung Internet or Safari cannot be run here.
+
 ## 9 · Where it stands (kept as the work goes)
 
 | piece | state |

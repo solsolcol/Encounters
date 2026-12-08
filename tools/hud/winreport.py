@@ -15,7 +15,7 @@ import json
 import sys
 
 HARD = ('cut', 'off', 'under', 'meet', 'nocue', 'fold')
-LISTS = {'credits', 'chapters', 'chapterAsk'}       # (windows that are lists, meant to be scrolled)
+LISTS = {'credits', 'gallery'}   # (pages meant to be read down, which fade their own foot: every other window that scrolls must say so)
 
 
 def load(path):

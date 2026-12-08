@@ -33,6 +33,9 @@ const capJs = (c) => `K.captions([{ at: 0, end: 6000, text: ${J(c.text)}, sub: $
 export const STATES = {
   play: { on: `K.objective(null, { complete: false }); K.captions(null);`, off: `` },
   obj: { on: `K.objective(${J(OBJ2)}, { complete: false });`, off: `K.objective(null, { complete: false });` },
+  /* (the decision: play's own HUD with a sheet over its foot. The stats, the objective and the round buttons stay up
+     over it, and must stay placed: until build 31 they were put back to their rest for as long as it was open) */
+  decision: { on: `K.objective(${J(OBJ4)}, { complete: false }); E.decide();`, off: `E.dismissDecision(); K.objective(null, { complete: false });`, wait: `E.getState() === 'decide'` },
   objLong: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {});`, off: `K.objective(null, { complete: false }); K.timer(null);` },
   caps: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${capJs(CAP)}`, off: `K.objective(null, { complete: false }); K.captions(null);` },
   capsLong: { on: `K.objective(${J(OBJ4)}, { complete: false }); ${capJs(CAPL)}`, off: `K.objective(null, { complete: false }); K.captions(null);` },

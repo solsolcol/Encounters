@@ -48,9 +48,15 @@ const CH = `Object.keys(window.__CHAPTERS__).filter(k => k !== 'chtest' && !wind
 const $ = `(id) => document.getElementById(id)`;
 const WINS = {
   menu: { root: '#menu', open: `E.menuOpen();`, close: `E.menuClose();` },
-  chapters: { root: '#chapters', open: `for (const k of ${CH}) E.markReached(k); E.openChapters();`, close: `E.closeChapters();`,
+  /* (the title screen, reached as a player reaches it from a run: the pause menu's own way back. A probe's page keeps no
+     save, so it is the title of a first visit; the page is opened afresh after it) */
+  title: { root: '#title', flow: 'own', open: `E.returnToTitle();`, wait: `E.getState() === 'title'`, close: null },
+  /* (the chapters' selector is reached from the pause menu, as a player reaches it in a run: opened straight from play,
+     which no player can do, it stood over the round buttons the menu hides, and the check rightly said they met its
+     Close button: 227 "new" findings that were the probe's own) */
+  chapters: { root: '#chapters', open: `for (const k of ${CH}) E.markReached(k); E.menuOpen(); E.openChapters();`, close: `E.closeChapters(); E.menuClose();`,
     variants: `Array.from(document.querySelectorAll('#chTabs button')).map((b, i) => ({ v: 'episode' + (i + 1), js: "document.querySelectorAll('#chTabs button')[" + i + "].click();" }))` },
-  chapterAsk: { root: '#chapters', open: `for (const k of ${CH}) E.markReached(k); E.openChapters(); const rows = document.querySelectorAll('#chList button, #chList .chRow'); if (rows[1]) rows[1].click();`, close: `E.closeChapters();` },
+  chapterAsk: { root: '#chapters', open: `for (const k of ${CH}) E.markReached(k); E.menuOpen(); E.openChapters(); const rows = document.querySelectorAll('#chList button, #chList .chRow'); if (rows[1]) rows[1].click();`, close: `E.closeChapters(); E.menuClose();` },
   newConfirm: { root: '#newConfirm', open: `document.getElementById('newConfirm').classList.remove('hide');`, close: `document.getElementById('newConfirm').classList.add('hide');` },
   credits: { root: '#credits', open: `E.showCredits(true);`, close: `E.showCredits(false);` },
   chapterCard: { root: '#chapter', open: `const c = document.getElementById('chapter'); c.dataset.was = c.style.opacity; c.classList.remove('hide'); c.style.opacity = '1';`, close: `const c = document.getElementById('chapter'); c.classList.add('hide'); c.style.opacity = c.dataset.was || '';`,
@@ -96,8 +102,8 @@ const WINS = {
   over: { root: '#over', flow: 'own', close: null,
     variants: `[{ v: 'e4c4', js: "const W = window.__CHAPTERS__.e4c4.words; window.__enc.kit.lose({ say: W.lostSay, teaching: W.lostTeach });" }]`, waitAfter: `!document.getElementById('over').classList.contains('hide')`, card: ['over', 'retryBtn'] },
 };
-/* (windows that are lists, meant to be scrolled: a button down the list is no fault there) */
-const LISTS = new Set(['credits', 'chapters', 'chapterAsk']);
+/* (pages meant to be read down, which fade their own foot: every other window that scrolls must say so) */
+const LISTS = new Set(['credits', 'gallery']);
 const names = Object.keys(WINS), only = process.env.ONLY ? process.env.ONLY.split(',') : names;
 const file = `${OUT}/${CTX}.jsonl`, done = new Set();
 if (fs.existsSync(file)) for (const l of fs.readFileSync(file, 'utf8').split('\n')) { try { const r = JSON.parse(l); done.add(r.win + '|' + r.v + '|' + r.w + 'x' + r.h); } catch (e) { /* (a line cut short by a stopped run) */ } }
