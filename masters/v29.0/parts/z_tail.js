@@ -290,11 +290,11 @@
   }
 
   /* THE MODELS ONLY THESE FILMS USE (declared, v17.4), asked for with the chapter's own: Grandmaster Pho standing (episode 4
-     chapter 5's copy of his body with finger bones) and the taxi's driver */
-  for (const k of ['p5pho', 'p5collector']) if (!DATA.assets.includes(k)) DATA.assets.push(k);
+     chapter 5's copy of his body with finger bones). The taxi's driver (p5collector) was the second until R96 (8 Dec 2026):
+     the taxi is no longer seen in the opening, so he is neither loaded nor declared */
+  for (const k of ['p5pho']) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, {
-    p5pho: "Grandmaster Pho STANDING, episode 4 chapter 5's copy of his body with finger bones on his right hand (R26), his own takes and look D: on the five-foot way, the stair and her landing in the opening (FILMS-2 stands him at the dawn with it)",
-    p5collector: "the taxi's driver in the opening, at the wheel behind the windscreen at dusk for the two seconds the taxi draws in: the collector of episode 4 chapter 5's last case, his seated take's quiet window (v24.22: every moving vehicle has its driver)" });
+    p5pho: "Grandmaster Pho STANDING, episode 4 chapter 5's copy of his body with finger bones on his right hand (R26), his own takes and look D: on the five-foot way, the stair and her landing in the opening (FILMS-2 stands him at the dawn with it)" });
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c1 = Object.assign(DATA, {
     build,

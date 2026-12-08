@@ -10154,8 +10154,12 @@
        seen only through the windscreen as the taxi draws in (the crane, 13 to 15.5 s). The collector of episode 4 chapter
        5's last case, at night behind tinted glass (declared: z_tail.js), his seated take's quiet window, his hands laid on
        the wheel; carried in the taxi's own group, so he goes where it goes */
-    const driver1 = mkPerson('p5collector', 0, 0, 0, { take: 'Sitting_Answering_Questions', hidden: true, centre: true, skins: false,
-      win: { Sitting_Answering_Questions: [0.2, 0.6, 9] }, blobW: 0.01, blobD: 0.01, noBlob: true, parent: things.taxi || world });
+    /* R96 (Chad, 8 Dec 2026: "at the very start of the intro cutscene, there is a car going down the road that clips into
+       everything. I dont think that car is necessary, and can be removed. It can only be seen in desktop."): THE TAXI IS NO
+       LONGER SEEN IN THE OPENING (TAXI_SEEN1, below), so its driver is not made either: no body is loaded for a seat nobody
+       sees (4.2 MB of every player's download for this chapter, and his skin in a phone's memory). Every reader of
+       `driver1` takes "nobody": f1Show, whenReady, the films' handle and its probe */
+    const driver1 = null;
 
     /* ---------------------------------------------------------------- THE FILMS' OWN THINGS (each a real model the
        chapter keys: v25.2), stood hidden and shown by the film that needs it: Marcus's phone in his hand on the five-foot
@@ -10347,7 +10351,8 @@
         f1Beds({ flat: t >= T.inn ? (1 - 0.45 * f1Env(t, T.m3b, T.m3b + 2.4, 0.5, 0.9)) * (1 - smo(c01((t - T.black) / 1.2))) : t >= T.land ? 0.3 : 0,
                  m3: 0.7 * f1Env(t, T.look - 0.2, T.look + 3.2, 0.8, 1.6) + 0.85 * f1Env(t, T.m3b, T.black + 0.6, 0.8, 1.4) });
         /* THE TAXI: draws in from up the street at 13 s (its lamps, its indicator), stands while they get out, and pulls away
-           once his door shuts (gone up the street by 20 s); its driver at the wheel */
+           once his door shuts (gone up the street by 20 s); its driver at the wheel. SINCE R96 NOT SEEN (TAXI_SEEN1): it is
+           heard drawing in and away, as a phone's picture always had it */
         taxiFrame1(t, T);
         /* HER PLACE AS IT STANDS: the street door shut until Marcus opens it; the tube on the stair, flickering twice; her door
            shut until she opens it; her shutters as the play keeps them; the cloth laid by his teacher inside */
@@ -10379,6 +10384,15 @@
     /* THE TAXI'S WAY: from z 22 up the street at 7 m a second, slowing to stand at its stop (z -1.6) by 14.85 s; away up the
        street from 15.9 s, gathering speed. Its group's place a function of the clock */
     const TAXI1 = { x: 4.55, z: -1.6, ry: Math.PI };
+    /* R96 (his words above, at the driver): THE CAR IS TAKEN OUT OF THE OPENING'S PICTURE. What he saw, measured on a desktop
+       (tools/probes/e5c1films.mjs, the live build 34): from 18 to 21 s, at the picture's right edge beside the pillar, the
+       taxi pulling away down the road along x 4.55, through the lamp post at the kerb and the motorbike parked at x 3.95
+       (and, drawing in before that, along the lane the parked car up the street stands in). A phone's picture, a third of
+       the width, never held it. Its way (taxiZ1) is kept: Marcus still turns his face up the street to where it comes
+       from, and its two sounds still tell that they came by taxi (u51taxiin, u51taxiout: z_tail.js). Held unseen, not cut
+       out (v8.6): its lamps, its indicator and its place all follow `shown`. After the film it stands at her kerb for the
+       evening exactly as it always did (taxiPark1) */
+    const TAXI_SEEN1 = false;
     function taxiZ1(t, T) {
       const a0 = T.taxi - 0.6, a1 = T.stop, z0 = 24.0;
       if (t < a0) return z0;
@@ -10388,7 +10402,7 @@
     }
     function taxiFrame1(t, T) {
       const g = things.taxi; if (!g) return;
-      const z = taxiZ1(t, T), shown = t < T.door + 6.0 && z > -40;
+      const z = taxiZ1(t, T), shown = TAXI_SEEN1 && t < T.door + 6.0 && z > -40;
       g.position.set(TAXI1.x, GY - 0.15, z); g.rotation.y = TAXI1.ry; g.visible = shown;
       /* (its lamps, at its front corners by its own box once it has landed) */
       const m = g.userData.model;
@@ -10396,7 +10410,7 @@
         m.traverse(q => { if (q.isMesh && q.geometry) { if (!q.geometry.boundingBox) q.geometry.computeBoundingBox(); bb.union(q.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, q.matrixWorld))); } });
         taxiLamps1.box = bb;
         /* (the driver in the seat on the car's right, as Singapore drives: the car's own +z is its front, its right is -x) */
-        if (driver1.group.parent === g) { driver1.group.position.set(bb.min.x + (bb.max.x - bb.min.x) * 0.28, bb.min.y + 0.12, bb.min.z + (bb.max.z - bb.min.z) * 0.5); driver1.group.rotation.y = 0; } }
+        if (driver1 && driver1.group.parent === g) { driver1.group.position.set(bb.min.x + (bb.max.x - bb.min.x) * 0.28, bb.min.y + 0.12, bb.min.z + (bb.max.z - bb.min.z) * 0.5); driver1.group.rotation.y = 0; } }
       const B = taxiLamps1.box, lit = shown && t < T.door + 6.0 ? 1 : 0;
       for (const [k, sx] of [['L', 0.82], ['R', 0.18]]) { const L = taxiLamps1[k];
         if (B) { const p = new THREE.Vector3(lp(B.min.x, B.max.x, sx), B.min.y + (B.max.y - B.min.y) * 0.38, B.max.z + 0.02).applyMatrix4(g.matrixWorld); L.q.position.copy(p); }
@@ -14903,11 +14917,11 @@
   }
 
   /* THE MODELS ONLY THESE FILMS USE (declared, v17.4), asked for with the chapter's own: Grandmaster Pho standing (episode 4
-     chapter 5's copy of his body with finger bones) and the taxi's driver */
-  for (const k of ['p5pho', 'p5collector']) if (!DATA.assets.includes(k)) DATA.assets.push(k);
+     chapter 5's copy of his body with finger bones). The taxi's driver (p5collector) was the second until R96 (8 Dec 2026):
+     the taxi is no longer seen in the opening, so he is neither loaded nor declared */
+  for (const k of ['p5pho']) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, {
-    p5pho: "Grandmaster Pho STANDING, episode 4 chapter 5's copy of his body with finger bones on his right hand (R26), his own takes and look D: on the five-foot way, the stair and her landing in the opening (FILMS-2 stands him at the dawn with it)",
-    p5collector: "the taxi's driver in the opening, at the wheel behind the windscreen at dusk for the two seconds the taxi draws in: the collector of episode 4 chapter 5's last case, his seated take's quiet window (v24.22: every moving vehicle has its driver)" });
+    p5pho: "Grandmaster Pho STANDING, episode 4 chapter 5's copy of his body with finger bones on his right hand (R26), his own takes and look D: on the five-foot way, the stair and her landing in the opening (FILMS-2 stands him at the dawn with it)" });
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c1 = Object.assign(DATA, {
     build,
