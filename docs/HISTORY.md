@@ -10189,6 +10189,18 @@ What the baseline contains, by release:
   (fixturetest lost its test run at 452 s beside a sweep's tail and the stylesheet check: run again alone). RESULT:
   the Sak Yant's list scrolls in 8 of 48 phone cases (36 before), the shop's in 4 (20); every window on twelve phone
   pages, 2,496 cases: the same three old ones, none new; the full cards as before on a tall phone and on a desktop.
+  Build 33 (8 Dec 2026; deploy `6b183507403a8614243bbfea`): build 32's own fault, found by me an hour after it went
+  live, in the first picture of a real Confirm on the live site: as the last card sealed, the mark that says "more
+  below" lit across its foot with its dark fade, for as long as the seal played (every card, on a page turned
+  sideways). The choice of one seals before it goes; its layer's change of class fitted the window again with every
+  animation at its end, as for a window coming in, and the seal's unseen rings, three times their size there, made
+  the list hold more than it showed. MENDED: a row's `still` names the classes of a window that is leaving; while
+  one stands it is not fitted, its marks off. Learned: a window leaving is a state of its own, and no sweep had
+  pressed Confirm: `tools/hud/sealcheck.mjs` confirms every card on every page and reads the window while it seals
+  (build 32: 9 of 18 lit; build 33: 72 of 72 clean); a mark must have something under it (`falsecue`, the other half
+  of `nocue`, in every window from now on); "every animation at its end" is where a window comes to REST only for
+  the animations that bring it in; and the check by the thing itself on the live build, after the sweeps were all
+  green, is what found it.
 
 ## The sheet, version by version
 

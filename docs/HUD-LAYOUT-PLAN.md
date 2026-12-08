@@ -42,7 +42,8 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R95, his words in full).
   "Compact cards (Recommended)" and "Keep it as it is now"): "Compact cards (Recommended)" ("On short pages only: each
   card shows its name, RARE and its power, so all three are seen at once. The long description opens for the one you
   tap. Tall phones and desktop keep today's cards. One more build."). §6.1 #22 is his, decided. BUILT AND LIVE,
-  build 32 (deploy 6b18225179d62993f04ecdb4): §8c, "THE SHORT FORM".
+  build 32 (deploy 6b18225179d62993f04ecdb4): §8c, "THE SHORT FORM"; its seal mended in build 33 (deploy
+  6b183507403a8614243bbfea).
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
@@ -525,6 +526,16 @@ and 36 px, with 287 and 462 px of cards out of sight. Hence the count of what is
 close. BY THE SWEEP: the Sak Yant's list scrolls in 8 of 48 phone cases (36 on build 31), the shop's in 4 (20);
 on 390 x 844 and up, and on every desktop window from 800 x 600, the full cards as before.
 
+**A WINDOW ON ITS WAY OUT IS LEFT AS IT STANDS (build 33).** The first real Confirm on the live build 32 showed the
+mark that says "more below" lit across the foot of the card being sealed: the choice of one seals before it goes, its
+layer's change of class fitted it again with every animation at its end, and the seal's unseen rings, three times
+their size there, made its list "hold more than it showed". A row's `still` names the classes that mean its window is
+leaving; while one stands the window is not fitted and its marks are off. No sweep had pressed Confirm: a window
+leaving is a state of its own. THE NET FOR IT: `falsecue` in wincheck.js (a mark is true only where words or a button
+end more than 8 px below the foot of the box under it), read in every window from now on; and
+`tools/hud/sealcheck.mjs`, which confirms every card of both choices on every page and reads the window while it
+seals (build 32: 9 of 18 lit; build 33: 72 of 72 clean, each answered with the card picked).
+
 **WHAT IS LEFT, said plainly (also §6.1):** on the two smallest pages turned sideways (568 x 320, 740 x 340) the Sak
 Yant's list still scrolls (marked): too short for a row of anything; with the sideways layouts to come. The
 bag on a phone turned sideways has a strip 55 px tall for its slots and items (old; it needs a sideways layout of its
@@ -547,5 +558,5 @@ the credits and the bag are 32 to 34 px tall (old; 80 px wide). A real Samsung I
 | THE NET'S KNOWN BLIND SPOTS | (1) a thing WHOLLY off the page is not reported by hudcheck, only one that sticks out (found build 29: the eye button, 23 px under the foot of a 568 x 320 page in build 28, was in no list until the smaller scale brought 1 px of it back); to mend with the right column's group, when the baseline is taken again. (2) `small` reads what a press reaches in whole pixels from the thing's middle: exact to 1 px. (3) transient states: read by `hudmotion.mjs` since build 30 (every placed thing on every drawn frame) for every state of the sweep; a window's own coming-in is read once it has finished. (4) A CHECK THAT FINDS NOTHING CUT OR COVERED PASSES A WINDOW DRAWN TOO SMALL TO READ (found build 31, in a picture): wincheck now records the smallest sentence, and winreport counts one drawn smaller than before and under 11 px. (5) wincheck stages a window's words on the fixture's page: a window whose LAYOUT depends on what a chapter's own code does around it (the HUD a chapter leaves up, a model that loads late) is read only as far as the fixture has it; the chapter card is read beside the three buttons the game leaves up. (6) samedecl's planted faults: 43 of 43 on build 31; 42 of 43 on build 30 (a clamp()'s bound no tested size brings into play). (7) a real Samsung Internet or Safari cannot be run here: /hud.html on his phone |
 | the one scale (§7) | LIVE, build 28 (deploy 6b1733376c1ef922bbb667a0); ITS AMOUNT HIS since build 29 (R92, deploy 6b177e3079a73e7fb5fd03bf): a give of 1.5, floor 0.75 |
 | the placing logic (§8) | LIVE for its first group, build 28: the objective, the count, the banner, the party list, the refusal's words; the subtitle as its own row. Build 30: a running minigame's words are rows, a dial a thing that stays; it holds under a briefing. Build 31: it stays at work under a decision. NEXT groups: the foot (the weapon's buttons against the round ones, the prompts, the hint), the right column (the eye's four hand-written cases, a seventh button past the page's foot), both of them on a phone turned sideways; the subtitle's own list from the registry |
-| the windows' fit (§8b, §8c) | LIVE: a minigame's instructions, build 30 (deploy 6b17a4fc2fd77c76cb712785); every other window that holds words, build 31 (deploy 6b17d30bc2b23ceda86e3045). Build 32 (deploy 6b18225179d62993f04ecdb4): the choice of one in its short form where the full cards do not fit (his tap, R95), and a window fitted again when the objective above it changes height. Left, each in §6.1: the bag on a phone turned sideways, the gallery's small controls, `evWinFit` under the same readable-size floor |
+| the windows' fit (§8b, §8c) | LIVE: a minigame's instructions, build 30 (deploy 6b17a4fc2fd77c76cb712785); every other window that holds words, build 31 (deploy 6b17d30bc2b23ceda86e3045). Build 32 (deploy 6b18225179d62993f04ecdb4): the choice of one in its short form where the full cards do not fit (his tap, R95), and a window fitted again when the objective above it changes height. Build 33 (deploy 6b183507403a8614243bbfea): a window that is leaving is left as it stands (build 32's mark over the card being sealed). Left, each in §6.1: the bag on a phone turned sideways, the gallery's small controls, `evWinFit` under the same readable-size floor |
 | `?hud` on his phone | LIVE as /hud.html: every rewritten length asked of his own browser; the layout check on the device itself is the game's own count (`still meeting`, on ?diag) |
