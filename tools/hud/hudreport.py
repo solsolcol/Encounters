@@ -69,7 +69,8 @@ else:
 # WHAT MOVED, against the baseline, thing by thing (the page's exact boxes before and after). A case of the new build
 # says its own scale (k) and what its placing logic moved (fit.gave). So every case falls in one of three:
 #   the same        every thing's box as it was
-#   meant           boxes differ and the game says why (the scale is under 1 there, or a thing gave way)
+#   meant           boxes differ and the game says why (the scale is under 1 there, a thing gave way, or a window was
+#                   fitted to its page: `win` under 1)
 #   UNEXPLAINED     boxes differ, the scale is 1 and nothing gave way: a change nobody asked for, until explained
 if vs:
     base = {(r['state'], r['w'], r['h']): r for r in load([vs]) if not r.get('dnf')}
@@ -85,9 +86,9 @@ if vs:
         diff = [d for d in diff if d[1] is None or d[2] is None or max(abs(x - y) for x, y in zip(d[1], d[2])) > 1]
         if not diff: same += 1; continue
         gave = (r.get('fit') or {}).get('gave') or {}
-        if (r.get('k') or 1) < 1 or gave: meant += 1
+        if (r.get('k') or 1) < 1 or gave or (r.get('win') or 1) < 1: meant += 1
         else: odd.append((r['state'], r['w'], r['h'], diff[:4]))
-    print('\nBOXES AGAINST THE BASELINE: %d cases the same to the pixel; %d differ where the game says why (its scale under 1, or a thing gave way); UNEXPLAINED: %d' % (same, meant, len(odd)))
+    print('\nBOXES AGAINST THE BASELINE: %d cases the same to the pixel; %d differ where the game says why (its scale under 1, a thing gave way, or a window was fitted to its page); UNEXPLAINED: %d' % (same, meant, len(odd)))
     for st, w, h, d in odd[:25]:
         print('  %s %dx%d' % (st, w, h))
         for n, x, y in d: print('       %s: %s -> %s' % (n, x, y))

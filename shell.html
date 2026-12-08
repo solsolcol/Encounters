@@ -1170,6 +1170,9 @@ body.inplay .cBtn.hide{display:none}
    minigame that runs with the buttons in reach, wrong for its instructions: the torch's button, which a minigame does
    not hide, was drawn over the window's top corner on every phone. Found by tools/hud/democheck.mjs, R93) */
 #event.brief{z-index:10}
+/* (and under a window no round button is shown: a minigame hides them by one rule, which the torch's own show rule
+   outweighs; under a briefing it must not, as under every other window (the unlock's, the picture's, the choice's)) */
+body.evbrief .soundBtn{visibility:hidden!important}
 #event.brief .evpanel{width:min(94vw,480px);gap:16px;padding:22px 24px;
   border-color:rgba(99,214,200,.55);box-shadow:0 0 34px rgba(99,214,200,.18)}
 #event.brief #evLabel{color:#8FE6DB;text-shadow:0 0 12px rgba(99,214,200,.6)}
@@ -3173,7 +3176,10 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
      height (`--objH`, measured by the frame), with 12 px of air. */
   body.hasObj #haunt{padding-top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,0px) + 12px)}
   /* v21.1: and STAY PRESENT's panel — on a phone it stood at the desktop's +18 px, over the very bars its misses move */
-  #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low){padding-top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,40px) + 12px)}   /* (v22.0: and STEADY's — over the bars its drift and slip move) */
+  /* (v30.0, build 30: and the GATE's. Added at v26.3 beside the breath, it was never added to this list: on a phone its
+     words rested at the desktop's +18 px, across the stats and the objective, in every build since. No chapter opens
+     a gate today (e4c3 moved to the breath's lotus), so only the fixture showed it: the sweep's ev_gate_run) */
+  #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low),#event.full.gate:not(.low){padding-top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,40px) + 12px)}   /* (v22.0: and STEADY's — over the bars its drift and slip move) */
   /* v24.2 (L5-5): and COME BACK's gauge starts UNDER that panel — at 26vh it stood inside it (x 333–355 of the panel's
      35–355), so its goal line, and the mark the moment it reached it, were behind the panel's words */
   #event.full.surface:not(.low) #evSurface{top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,40px) + 124px);height:min(40vh,calc(100vh - 430px))}

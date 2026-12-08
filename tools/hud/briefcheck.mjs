@@ -2,7 +2,10 @@
    the page, is START whole and on the page, is anything of it cut (docs/HUD-LAYOUT-PLAN.md; v30.0, 8 Dec 2026, Chad's
    R93: "Are the mini instructions window and its animations broken? Check thoroughly").
 
-     ENC_DIST=<build> CHROMIUM_PATH=... OUT=<dir> [CTX=phone|desk] [SIZES=384x650,...] [SHOTS=1] sh tools/bslot.sh node tools/hud/briefcheck.mjs
+     ENC_DIST=<build> CHROMIUM_PATH=... OUT=<dir> [CTX=phone|desk] [SIZES=384x650,...] [SHOTS=1|all] [ONLY=e4c4:guardBrief,...] [DPR=2]
+       sh tools/bslot.sh node tools/hud/briefcheck.mjs
+     (SHOTS=1: a picture of every window that does not fit; SHOTS=all: of every window; ONLY: these chapters' keys alone;
+      DPR: the pictures drawn at that many device pixels a point, for an eye)
 
    THE WORDS ARE TAKEN FROM THE SOURCE, never written here: every string a chapter holds under a key that says it is a
    briefing (`...brief...`, any case), read out of the chapter files themselves. Each is opened in a real briefing
@@ -13,11 +16,13 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { LAUNCH, DIR } from '../../testlib.mjs';
-import { openPlay, steady, HOME } from './states.mjs';
+import { openPlay, steady, HOME, UA } from './states.mjs';
+import { PAGE } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/briefcheck'; fs.mkdirSync(OUT, { recursive: true });
 const touch = (process.env.CTX || 'phone') !== 'desk';
 const SIZES = (process.env.SIZES || (touch ? '384x650,384x704,375x553,320x568,360x640,390x844,740x340' : '1280x720,800x600')).split(',').map(s => s.split('x').map(Number));
-const SHOTS = process.env.SHOTS === '1', CASE_MS = +(process.env.CASE_MS || 45000);
+const SHOTS = process.env.SHOTS === '1' || process.env.SHOTS === 'all', SHOTS_ALL = process.env.SHOTS === 'all', CASE_MS = +(process.env.CASE_MS || 45000);
+const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
 /* every briefing a chapter holds: `<something>brief<something>: '<words>'` in the chapter files */
 const chapDir = path.join(DIR, 'src', 'chapters');
 const files = fs.readdirSync(chapDir, { recursive: true }).map(String).filter(f => f.endsWith('.js')).sort();
@@ -37,11 +42,20 @@ const file = path.join(OUT, (touch ? 'phone' : 'desk') + '.jsonl');
 const done = new Set();
 if (fs.existsSync(file)) for (const l of fs.readFileSync(file, 'utf8').split('\n')) { if (!l.trim()) continue; try { const r = JSON.parse(l); done.add(r.ch + '|' + r.key + '|' + r.n); } catch { } }
 const seen = new Map(); for (const t of TEXTS) { const k = t.ch + '|' + t.key; t.n = (seen.get(k) || 0); seen.set(k, t.n + 1); }
-const todo = TEXTS.filter(t => !done.has(t.ch + '|' + t.key + '|' + t.n));
+const todo = TEXTS.filter(t => !done.has(t.ch + '|' + t.key + '|' + t.n) && (!ONLY || ONLY.has(t.ch + ':' + t.key)));
 console.log(`${TEXTS.length} briefing texts in ${new Set(TEXTS.map(t => t.ch)).size} chapters; ${todo.length} to run, ${done.size} on disk; ${SIZES.length} page sizes each`);
 if (!todo.length) process.exit(0);
 const b = await chromium.launch(LAUNCH), errs = [];
-const p = await openPlay(b, touch, errs);
+let p;
+if (process.env.DPR) {
+  const [hw, hh] = touch ? HOME.phone : HOME.desk;
+  const ctx = await b.newContext(touch ? { viewport: { width: hw, height: hh }, deviceScaleFactor: +process.env.DPR, hasTouch: true, isMobile: true, userAgent: UA } : { viewport: { width: hw, height: hh }, deviceScaleFactor: +process.env.DPR });
+  p = await ctx.newPage(); p.on('pageerror', e => errs.push('PAGEERROR ' + e.message)); p.setDefaultTimeout(120000);
+  await p.goto(PAGE + '?ch=chtest', { waitUntil: 'load', timeout: 300000 });
+  await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
+  await p.evaluate(() => document.getElementById('startBtn').click());
+  await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 300000, polling: 200 });
+} else p = await openPlay(b, touch, errs);
 await steady(p);
 const run = (js, arg) => p.evaluate(([js, arg]) => { const E = window.__enc, K = E.kit; return (new Function('E', 'K', 'arg', js))(E, K, arg); }, [js, arg]);
 const [w0, h0] = touch ? HOME.phone : HOME.desk;
@@ -70,7 +84,7 @@ for (const t of todo) {
         panel.style.animation = keep; return out;
       });
       m.bad = m.offTop > 0.5 || m.offFoot > 0.5 || m.offSide > 0.5 || m.startOff > 0.5 || m.startOut > 0.5 || m.scrolls || m.wordsOut > 0.5 || m.wordsOverStart > 0.5;
-      if (SHOTS && m.bad) { m.shot = `${touch ? 'p' : 'd'}_${t.ch}_${t.key}_${t.n}_${w}x${h}.png`; await p.screenshot({ path: path.join(OUT, m.shot) }); }
+      if (SHOTS && (m.bad || SHOTS_ALL)) { m.shot = `${touch ? 'p' : 'd'}_${t.ch}_${t.key}_${t.n}_${w}x${h}.png`; await p.waitForTimeout(450); await p.screenshot({ path: path.join(OUT, m.shot) }); }
       rec.sizes.push(m);
     }
     return rec;

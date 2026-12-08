@@ -77,6 +77,13 @@ const EVS = {
   tug: `{ kind: 'tug', at: { sx: 0.5, sy: 0.3 }, secs: 900, gap0: 600, gap1: 700, drain: 0 }`,
   rhythm: `{ kind: 'rhythm', at: { sx: 0.5, sy: 0.3 }, chart: [{ lane: 1, t0: 600, t1: 601 }], secs: 900 }`,
   surface: `{ kind: 'surface', secs: 900, start: 0.3, sink: 0, pull: 0, goal: 0.99, hold: 600, lead: 600 }`,
+  /* (AS THE CHAPTERS REALLY OPEN THEM: the kinds above stand their dial in the middle of the page, this file's own
+     choice. A chapter says where its dial stands and how its words rest, and a fault can live only there. These are
+     the chapters' own numbers: e5c1's circle (a twist at 0.56 of the page's height), e4c3's breath (the lotus look,
+     its words at the foot, the lotus at 0.7), e3c4's locket (the steady kind, a ring of 0.16)) */
+  circle: `{ kind: 'craft', at: { sx: 0.5, sy: 0.56 }, steps: [{ g: 'twist', turns: 40, fast: 1e9 }] }`,
+  lotus: `{ kind: 'breath', look: 'lotus', low: true, at: { sx: 0.5, sy: 0.7 }, whereWord: 'Hold anywhere', openWord: 'OPEN', closeWord: 'CLOSE', restWord: '', breaths: [{ enough: 600, edge: 900, told: true }] }`,
+  locket: `{ kind: 'steady', secs: 900, ring: 0.16, amp0: 0, amp1: 0, tug0: 0, tug1: 0, grace: 900, lead: 600 }`,
 };
 for (const k of Object.keys(EVS)) {
   const o = EVS[k].replace(/^\{/, `{ label: 'KEEP THE WATER STILL', brief: 'Keep the light inside the ring. When it drifts, draw it back with one finger.',`);

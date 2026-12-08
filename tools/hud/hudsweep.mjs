@@ -88,6 +88,8 @@ for (const [st, w, h] of todo) {
     /* the game's own account of its placing (main.js hudFit), kept beside the check's */
     rec.fit = await p.evaluate(() => (window.__enc.hudFit ? window.__enc.hudFit() : null)).catch(() => null);
     rec.k = await p.evaluate(() => (window.__enc.hudScale ? window.__enc.hudScale().k : null)).catch(() => null);
+    /* (and a window fitted to its page: the number the game gave it, 1 where it stands at full size) */
+    rec.win = await p.evaluate(() => { const el = document.querySelector('#event.brief .evpanel'); const v = el ? parseFloat(el.style.getPropertyValue('--winK')) : NaN; return v > 0 ? v : 1; }).catch(() => 1);
   } catch (e) {
     /* (THE BROWSER IS GONE, by a crash or a stop: that is not this case's fault and not the next two thousand's. The run
        stops here with nothing written for this case, and goes on from it when it is started again. The first cut wrote

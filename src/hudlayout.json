@@ -1,5 +1,5 @@
 {
- "about": "THE HUD'S ONE REGISTRY (docs/HUD-LAYOUT-PLAN.md section 8; v30.0). Every list of HUD things anything needs is read from here, so none is written twice: the build's rewrite (tools/hud/unitize.py) reads `roots`, the placing logic in main.js (hudFit) reads `fixed` and `fit`, the checks (tools/hud) read `world`. roots: the play HUD, whose sizes follow the one scale. unscaled: a thing that keeps its full size wherever it stands (a looping picture whose moves are written in fixed pixels). windows: a window over the page, which is never scaled with the HUD: it is at full size wherever it fits its page, and drawn smaller by exactly what it takes to fit where it does not (--winK, set by main.js from its measured height). fixed: things that stay where the hand and eye expect them; everything else makes way for them. fit: things that give way, IN ORDER (each to everything before it): host is the element that takes the give (custom properties --fitDy, --fitL, --fitR, --fitX, read by its own rule in shell.html), box is what is drawn, band is how it gives (top: kept in the free stretch across the page that holds its own middle, at its height, wrapping inside it; DOWN to just under what blocks it when there is none; foot: the same, UP; right: up or down its own column to the nearest place that holds it (the party list, judged at its widest); slide: the same slide up or down its own column, for a thing that is not a list (a running minigame's words); own: placed by its own code (the subtitle's fit), and from there on something the rows after it give way to). world: things that follow a place in the 3D picture.",
+ "about": "THE HUD'S ONE REGISTRY (docs/HUD-LAYOUT-PLAN.md section 8; v30.0). Every list of HUD things anything needs is read from here, so none is written twice: the build's rewrite (tools/hud/unitize.py) reads `roots`, the placing logic in main.js (hudFit) reads `fixed` and `fit`, the checks (tools/hud) read `world`. roots: the play HUD, whose sizes follow the one scale. unscaled: a thing that keeps its full size wherever it stands (a looping picture whose moves are written in fixed pixels). windows: a window over the page, which is never scaled with the HUD: it is at full size wherever it fits its page, and drawn smaller by exactly what it takes to fit where it does not (--winK, set by main.js from its measured height). fixed: things that stay where the hand and eye expect them; everything else makes way for them (a minigame's dial is named by the parts of it that STAY, its ring and its gauge, never by the whole of it: its mark and its finger hint move while it runs, and words that made way for those would step about with them). fit: things that give way, IN ORDER (each to everything before it): host is the element that takes the give (custom properties --fitDy, --fitL, --fitR, --fitX, read by its own rule in shell.html), box is what is drawn, band is how it gives (top: kept in the free stretch across the page that holds its own middle, at its height, wrapping inside it; DOWN to just under what blocks it when there is none; foot: the same, UP; right: up or down its own column to the nearest place that holds it (the party list, judged at its widest); slide: the same slide up or down its own column, for a thing that is not a list (a running minigame's words), kept to the half of the page it rests in, and where no place there is clear, put where the least of it lies over anything; own: placed by its own code (the subtitle's fit), and from there on something the rows after it give way to). world: things that follow a place in the 3D picture.",
  "roots": [
   "#hud",
   "#objective",
@@ -46,12 +46,17 @@
   "#ammo",
   "#tagHud .tagBtn",
   "#ledHint",
-  "#evSteady",
-  "#evCraft",
-  "#evYield",
-  "#evBreath",
-  "#evGate",
-  "#evSurface"
+  "#evSteady .sring",
+  "#evCraft .cprog",
+  "#evCraft .cpath",
+  "#evCraft .cline",
+  "#evYield .yring",
+  "#evBreath .bring",
+  "#evBreath .bmark",
+  "#evGate .garch",
+  "#evGate .ggauge",
+  "#evSurface .sgauge",
+  "#evSurface .sgoal"
  ],
  "fit": [
   {

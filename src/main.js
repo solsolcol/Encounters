@@ -3932,10 +3932,10 @@ function capFitFrame() {
    The subtitle keeps its own fit above (the same idea, built first for R73); it reads these things where they now are. */
 const HUD_FIT_EVERY = 120, HUD_FIT_GAP = 8, HUD_FIT_MEM = 3000;
 const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(','),
-  changed: -1e9, reads: 0, ms: 0, worst: 0, mo: null, cls: new WeakMap() };
+  changed: -1e9, reads: 0, ms: 0, worst: 0, mo: null, cls: new WeakMap(), page: '', vars: '', kept: {}, fresh: -1e9, again: false };
 if (typeof window !== 'undefined') {
   /* (a new page: what was remembered of each thing's size belongs to the old one, a button drawn at another scale) */
-  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = performance.now(); });
+  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = hudFit.fresh = performance.now(); });
   /* (WHAT IT COSTS A PHONE: a reading asks the page where a dozen things are. While things are changing it reads every
      HUD_FIT_EVERY ms; once nothing has changed for two seconds it reads a third as often, and the page's own states
      (the body's classes: a torch issued, a fight begun, a subtitle up) wake it at once. `reads`, `ms` and `worst` are
@@ -3949,20 +3949,47 @@ if (typeof window !== 'undefined') {
   try {
     hudFit.mo = new MutationObserver((recs) => {
       let real = false;
-      for (const r of recs) { const c = r.target.className; if (hudFit.cls.get(r.target) !== c) { hudFit.cls.set(r.target, c); real = true; } }
+      for (const r of recs) {
+        /* (AND WHAT THE GAME WRITES ONTO THE PAGE FOR THE STYLESHEET'S RESTS TO READ: the objective's height (--objH),
+           the subtitle's top (--capTop), how many buttons a chapter has (--cbtnN). Each shifts where other things rest.
+           The objective's height is written a frame after its words change, by the watcher of its size; a thing already
+           given a place for the old height then stood wrong until the next reading: as a fight opened, its count was
+           drawn 70 px low on every phone for a fifth of a second, then stepped back. Found by the motion probe; in the
+           game since build 28. So a change of any of the three is read in the same task, as a class is) */
+        if (r.attributeName === 'style') {
+          const bs = document.body.style, v = bs.getPropertyValue('--objH') + '|' + bs.getPropertyValue('--capTop') + '|' + bs.getPropertyValue('--cbtnN');
+          if (v !== hudFit.vars) { hudFit.vars = v; real = true; }
+          continue;
+        }
+        const c = r.target.className;
+        if (hudFit.cls.get(r.target) !== c) { hudFit.cls.set(r.target, c); real = true; if (r.target === document.body) hudFit.fresh = performance.now(); }
+      }
       if (!real) return;
-      hudFit.t = -1e9; hudFit.changed = performance.now();
+      hudFit.t = -1e9; hudFit.changed = performance.now(); hudFit.again = true;
       hudFitNow(performance.now());
     });
     hudFit.cls.set(document.body, document.body.className);
-    hudFit.mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    hudFit.mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
   } catch (e) { /* (no observer: it reads at its steady pace) */ }
   try { document.fonts && document.fonts.addEventListener('loadingdone', () => { hudFit.t = -1e9; hudFit.sig = ''; }); } catch (e) { /* (no font events) */ }
 }
 /* a thing's drawn box, at the largest it has been in the last HUD_FIT_MEM ms about where it stands now */
 function hudFitBox(el, now) {
-  const r0 = el.getBoundingClientRect();
-  if (!(r0.width >= 1 && r0.height >= 1)) return null;
+  let r0 = el.getBoundingClientRect();
+  if (!(r0.width >= 1 && r0.height >= 1)) {
+    /* (A THING WITH NO BOX OF ITS OWN IS WHAT IT HOLDS: a minigame's dial is an empty element whose drawn parts are
+       placed by themselves at the point the chapter gives. Read by its own box it "was not there", and the running
+       minigame's words stayed over it: the sweep of the first build of this group, where the gate's words moved for
+       the stats and not for the gate) */
+    let L = Infinity, T = Infinity, R = -Infinity, Bt = -Infinity;
+    for (const k of el.children) {
+      const q = k.getBoundingClientRect();
+      if (q.width < 1 || q.height < 1 || !capSeen(k)) continue;
+      L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); Bt = Math.max(Bt, q.bottom);
+    }
+    if (!(R - L >= 1 && Bt - T >= 1)) return null;
+    r0 = { left: L, top: T, right: R, bottom: Bt, width: R - L, height: Bt - T };
+  }
   /* (WHAT A THING DRAWS, not only its own box: on a desktop a round button carries its name and key beside it, a child
      that stands outside the circle. Measured by the circle alone, the banner was "clear" of a button whose label it
      ran under: the desktop sweep of this build. A child that reaches past the box and is really shown widens it) */
@@ -4008,18 +4035,64 @@ function hudFitSeen(el) {
   }
   return true;
 }
-function hudFitMeets(q, placed) {
+/* a row's box AS IT RESTS, not as an animation of its own has it at this instant. Two of them moved the measure:
+     - the objective FLASHES as a new order arrives, drawn up to 3.5 % larger for a second (objFlash). Measured as drawn,
+       the box just fitted into the stretch beside the stats "met" them by its swollen edge, the give was refused, and the
+       order stood over the stats for the second its flash ran, then stepped aside; the words of a minigame begun in
+       that second stepped with it. Found by the motion probe (tools/hud/hudmotion.mjs) on a phone turned sideways; in
+       the game since build 28;
+     - a minigame's words RISE 40 px into place over three tenths of a second (rise). Measured at the start of that,
+       they were placed for a rest 40 px lower than the one they come to.
+   So each animation of the thing's own that is running, will end, and moves or sizes it (its keyframes name a
+   transform) is put at its END for the length of the measure and put back where it was, in the same task: nothing of
+   it is drawn. One that never ends (the shake of a panel in danger) is left alone: it has no end to measure at.
+   Where a browser cannot say what is running, a small scale about the thing's own middle is taken out by arithmetic
+   (0.9 to 1.1), and anything else is measured as drawn */
+function hudFitRect(el) {
+  let held = null;
+  if (typeof el.getAnimations === 'function') {
+    try {
+      for (const a of el.getAnimations()) {
+        const ef = a.effect;
+        if (a.playState !== 'running' || !ef || ef.target !== el || ef.pseudoElement || typeof a.currentTime !== 'number') continue;
+        const end = ef.getComputedTiming().endTime;
+        if (!(end < Infinity) || !ef.getKeyframes().some((k) => k.transform !== undefined || k.translate !== undefined || k.scale !== undefined || k.rotate !== undefined)) continue;
+        (held || (held = [])).push([a, a.currentTime]);
+        a.currentTime = end;
+      }
+    } catch (e) { /* (an engine without these: measured as drawn, less a small pulse, below) */ }
+  }
+  let q = el.getBoundingClientRect();
+  if (held) { for (const h of held) { try { h[0].currentTime = h[1]; } catch (e) { /* (it went while it was held: nothing to put back) */ } } return q; }
+  const ow = el.offsetWidth, oh = el.offsetHeight;
+  if (ow > 0 && oh > 0 && q.width > 0 && q.height > 0) {
+    const sx = q.width / ow, sy = q.height / oh;
+    if ((Math.abs(q.width - ow) > 1 || Math.abs(q.height - oh) > 1) && sx > 0.9 && sx < 1.1 && sy > 0.9 && sy < 1.1) {
+      const cx = (q.left + q.right) / 2, cy = (q.top + q.bottom) / 2;
+      q = { left: cx - ow / 2, right: cx + ow / 2, top: cy - oh / 2, bottom: cy + oh / 2, width: ow, height: oh };
+    }
+  }
+  return q;
+}
+function hudFitMeets(q, placed, share) {
   /* (the clear space kept round a thing follows the HUD's scale, as the stylesheet's own gaps do: two things the design
-     rests 10 px apart are 8 px apart at 0.8, and still apart) */
-  const G = HUD_FIT_GAP * hudScale.k - 0.5;
+     rests 10 px apart are 8 px apart at 0.8, and still apart. `share`: asked with more or less of that space, by the
+     rule that keeps a give standing) */
+  const G = HUD_FIT_GAP * hudScale.k * (share === undefined ? 1 : share) - 0.5;
   for (const p of placed) if (q.l < p.r + G && q.r > p.l - G && q.t < p.b + G && q.b > p.t - G) return p;
   return null;
+}
+/* how much of a thing lies over the things already placed (px squared, no clear space counted) */
+function hudFitOver(q, placed) {
+  let a = 0;
+  for (const p of placed) { const w = Math.min(q.r, p.r) - Math.max(q.l, p.l), hh = Math.min(q.b, p.b) - Math.max(q.t, p.t); if (w > 0 && hh > 0) a += w * hh; }
+  return a;
 }
 function hudFitUnset(host) { const st = host.style; st.removeProperty('--fitDy'); st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitX'); st.removeProperty('--fitTx'); }
 function hudFitClear() {
   if (!hudFit.on) return;
   for (const row of HUD_LAYOUT.fit) { const host = row.band !== 'own' && document.querySelector(row.host); if (host) hudFitUnset(host); }
-  hudFit.on = false; hudFit.sig = ''; hudFit.breach = 0; hudFit.gave = {}; hudFit.last = {};
+  hudFit.on = false; hudFit.sig = ''; hudFit.page = ''; hudFit.breach = 0; hudFit.gave = {}; hudFit.last = {}; hudFit.kept = {};
 }
 /* the top band's give: centred in the free stretch that holds its own middle, at its height; down when there is none.
    `up` (the foot band): the same read upside down, so the thing goes UP to just over what blocks it. Worked in a page
@@ -4072,7 +4145,7 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
       else { st.setProperty('--fitL', best[0].toFixed(1) + 'px'); st.setProperty('--fitR', (W - best[1]).toFixed(1) + 'px'); }
       st.setProperty('--fitX', ((best[0] + best[1]) / 2).toFixed(1) + 'px');
       st.setProperty('--fitTx', (Math.min(Math.max(mid, best[0] + w0 / 2), Math.max(best[0] + w0 / 2, best[1] - w0 / 2)) - mid).toFixed(1) + 'px');
-      const q = u.box.getBoundingClientRect();
+      const q = hudFitRect(u.box);
       r = flip({ l: q.left, r: q.right, t: q.top, b: q.bottom });
       /* (wrapped taller inside the stretch: the band it needs is taller, so that band is looked at again) */
       if (r.b - r.t > h + 0.5) { h = r.b - r.t; continue; }
@@ -4085,23 +4158,66 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
   }
   return flip(r);
 }
-/* the right band's give: up or down its own column, to the place nearest its rest that holds it */
-function hudFitRight(u, r0, placed, W, H, ins) {
+/* the right band's give: up or down its own column, to the place nearest its rest that holds it.
+   `slide` (a running minigame's words): the same, between the things it rests between */
+function hudFitRight(u, r0, placed, W, H, ins, slide) {
   const st = u.host.style, G = HUD_FIT_GAP * hudScale.k, T0 = Math.max(G, ins.top + G), B0 = H - Math.max(G, ins.b + G), h = r0.b - r0.t;
+  /* (A THING THAT SLIDES KEEPS ITS PLACE IN THE ORDER DOWN THE PAGE. A running minigame's words rest under the stats
+     and the objective and over the dial he works with a finger: that order is the design, and the eye and the hand
+     both lean on it. So they may slide no higher than the top of the lowest thing that is above them, and no lower
+     than the foot of the highest thing below them (a thing is above or below by its middle against theirs). Two
+     earlier rules were tried and refused by the motion probe (tools/hud/hudmotion.mjs) and the sweep: "anywhere that
+     is clear" sent the surface's words 525 px down a 932 px page, under his hand; "no further than their own height,
+     or a quarter of the page" sent a hands-on step's words 210 px down a phone, to the far side of the very ring his
+     finger circles. Kept between its neighbours, a thing can only close up the spare space the stylesheet's rest
+     leaves, which is what is wanted of it) */
+  let lo = T0, hi = B0;
+  if (slide) {
+    const m0 = (r0.t + r0.b) / 2;
+    for (const p of placed) {
+      if (!(p.l - G < r0.r && p.r + G > r0.l)) continue;
+      if ((p.t + p.b) / 2 <= m0) lo = Math.max(lo, p.t); else hi = Math.min(hi, p.b);
+    }
+  }
   const cuts = [];
   for (const p of placed) if (p.l - G < r0.r && p.r + G > r0.l) cuts.push([p.t - G, p.b + G]);
   cuts.sort((a, b) => a[0] - b[0]);
-  let y = T0, best = null, tall = null;
+  let y = lo, best = null, tall = null;
   const take = (a, b) => {
     if (b - a > (tall ? tall[1] - tall[0] : 0)) tall = [a, b];
     if (b - a < h - 0.5) return;
     const t = Math.min(Math.max(r0.t, a), b - h), d = Math.abs(t - r0.t);
     if (!best || d < best.d - 0.5) best = { t, d };
   };
-  for (const c of cuts) { if (c[0] > y) take(y, Math.min(c[0], B0)); y = Math.max(y, c[1]); if (y >= B0) break; }
-  if (y < B0) take(y, B0);
+  for (const c of cuts) { if (c[0] > y) take(y, Math.min(c[0], hi)); y = Math.max(y, c[1]); if (y >= hi) break; }
+  if (y < hi) take(y, hi);
   /* (nowhere holds it whole: it stays where it rests, and the breach is counted by the caller) */
-  if (!best) return r0;
+  if (!best) {
+    if (!slide) return r0;
+    /* (WHERE NO PLACE BETWEEN ITS NEIGHBOURS IS CLEAR, THE LEAST COVERED ONE. The places tried: where it rests; against
+       each thing in its column, above it and below it, with the clear space and with none; and the middle of each
+       stretch between two things that holds it with nothing over anything. Of those, the one where the least of it
+       lies over anything; of equals, the one that stands furthest from its nearest neighbour, up to the clear space
+       the design keeps; of equals again, the nearest to where it rests. The surface's words, 1 px too tall for the
+       stretch between the objective and the gauge with the clear space kept, stayed 11 px over the gauge's top when
+       they fit between the two with nothing over either. The caller keeps such a give only if it at least halves
+       what was covered) */
+    const bare = cuts.map((c) => [c[0] + G, c[1] - G]), cand = [r0.t];
+    for (const c of bare) cand.push(c[1] + G, c[0] - G - h, c[1], c[0] - h);
+    let a0 = lo;
+    for (const c of bare) { if (c[0] - a0 >= h && c[0] <= hi) cand.push((a0 + c[0] - h) / 2); a0 = Math.max(a0, c[1]); }
+    if (hi - a0 >= h) cand.push((a0 + hi - h) / 2);
+    const gapOf = (t) => { let m = G; for (const c of bare) { const d = t >= c[1] ? t - c[1] : (t + h <= c[0] ? c[0] - t - h : 0); if (d < m) m = d; } return m; };
+    let pick = null;
+    for (const t0 of cand) {
+      const t = Math.min(Math.max(t0, lo), Math.max(lo, hi - h));
+      const ov = hudFitOver({ l: r0.l, r: r0.r, t, b: t + h }, placed), g = gapOf(t), d = Math.abs(t - r0.t);
+      if (!pick || ov < pick.ov - 0.5 || (ov <= pick.ov + 0.5 && (g > pick.g + 0.5 || (g >= pick.g - 0.5 && d < pick.d - 0.5)))) pick = { t, ov, g, d };
+    }
+    if (!pick || pick.d < 0.5) return r0;
+    st.setProperty('--fitDy', (pick.t - r0.t).toFixed(1) + 'px');
+    return { l: r0.l, r: r0.r, t: pick.t, b: pick.t + h };
+  }
   st.setProperty('--fitDy', (best.t - r0.t).toFixed(1) + 'px');
   return { l: r0.l, r: r0.r, t: best.t, b: best.t + h };
 }
@@ -4110,6 +4226,13 @@ function hudFitFrame() {
   if (now - hudFit.t < (now - hudFit.changed > 2000 ? HUD_FIT_EVERY * 3 : HUD_FIT_EVERY)) return;
   hudFitNow(now);
 }
+/* ONCE MORE, AFTER THE FRAME HAS PUT THINGS WHERE THEY GO. A change of state is read in the task that made it; but what
+   that task shows is often stood in its place only by the frame that follows: a minigame's dial is shown as its run
+   begins, and put at its point by its own first frame. Read in the task alone, the words were placed for a dial that
+   was not yet where it would be, and stepped a fifth of a second later, at the next steady reading: the motion probe,
+   on every hands-on minigame. So every change of state is read once more at the END of the next frame (after the
+   minigame's own frame code), before that frame is drawn */
+function hudFitAgain() { hudFit.again = false; hudFit.t = -1e9; hudFitNow(performance.now()); }
 function hudFitNow(now) {
   hudFit.t = now;
   const B = document.body;
@@ -4125,7 +4248,13 @@ function hudFitNow(now) {
       /* (the window's own panel is no row while it is a window: a give left on it by the minigame that ran before
          would shift the briefing itself) */
       if (evh) for (const row of HUD_LAYOUT.fit) { const h = document.querySelector(row.host); if (h && evh.contains(h)) hudFitUnset(h); }
-      hudFit.sig = '';
+      /* (BUT A NEW PAGE IS A NEW PAGE: the phone turned, or a browser's bars came or went, under the window. What is
+         held was worked out for the page as it was; on the new one the objective, held where nothing had put it, lay
+         across the stats for as long as the window stood. So when the page under a briefing is not the page last
+         solved for, the things outside the minigame's layer are solved once for it; the window's own panel is still
+         no row) */
+      if (evh && hudFit.page !== window.innerWidth + 'x' + window.innerHeight + '|' + hudScale.k) hudFitRead(now, B, evh);
+      hudFit.sig = ''; hudFit.fresh = now;
       return;
     }
   }
@@ -4133,10 +4262,17 @@ function hudFitNow(now) {
   const cost = performance.now() - now;
   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
 }
-function hudFitRead(now, B) {
+function hudFitRead(now, B, skipIn) {
   const W = window.innerWidth, H = window.innerHeight, fixed = [];
   let sig = W + 'x' + H + '|' + hudScale.k;
   for (const el of document.querySelectorAll(hudFit.fixedSel)) {
+    /* (a thing that stays is shown, hidden and changed by a class as often as a thing that gives way: its own, or that
+       of what holds it, a dial's ring by its dial's. Watched from the first reading that finds it, so its coming is
+       read in the task that brings it) */
+    if (hudFit.mo) for (let e0 = el; e0 && e0 !== B && e0.nodeType === 1; e0 = e0.parentElement) {
+      if (hudFit.cls.has(e0)) break;
+      hudFit.cls.set(e0, e0.className); hudFit.mo.observe(e0, { attributes: true, attributeFilter: ['class'] });
+    }
     if (!hudFitSeen(el)) continue;
     const q = hudFitBox(el, now); if (!q || q.r <= 0 || q.b <= 0 || q.l >= W || q.t >= H) continue;
     fixed.push(q); sig += '|' + Math.round(q.l) + ',' + Math.round(q.t) + ',' + Math.round(q.r) + ',' + Math.round(q.b);
@@ -4144,7 +4280,7 @@ function hudFitRead(now, B) {
   const units = [];
   for (const row of HUD_LAYOUT.fit) {
     const host = document.querySelector(row.host), box = host && document.querySelector(row.box);
-    const on = !!box && hudFitSeen(box);
+    const on = !!box && hudFitSeen(box) && !(skipIn && skipIn.contains(box));
     units.push({ row, host, box, on });
     /* (a row's own class shows and hides it as often as the body's does: watched from the first reading that finds it.
        And the classes of what holds it: a minigame's panel is shown, hidden and re-laid by its layer's class, never
@@ -4162,19 +4298,19 @@ function hudFitRead(now, B) {
   for (const u of units) {
     const L = hudFit.last[u.row.id];
     if (!u.on) { if (L) { moved = true; break; } continue; }
-    const q = u.box.getBoundingClientRect();
+    const q = hudFitRect(u.box);
     if (!L || Math.abs(q.left - L.l) > 1.5 || Math.abs(q.top - L.t) > 1.5 || Math.abs(q.right - L.r) > 1.5 || Math.abs(q.bottom - L.b) > 1.5) { moved = true; break; }
   }
   if (sig === hudFit.sig && !moved) return;
-  hudFit.sig = sig; hudFit.solves++; hudFit.on = true; hudFit.changed = now;
-  const ins = capInsets(), placed = fixed.slice(), gave = {}, last = {};
+  hudFit.sig = sig; hudFit.page = W + 'x' + H + '|' + hudScale.k; hudFit.solves++; hudFit.on = true; hudFit.changed = now;
+  const ins = capInsets(), placed = fixed.slice(), gave = {}, last = {}, kept = {}, fresh = now - hudFit.fresh < 250;
   let breach = 0;
   for (const u of units) {
-    if (!u.host) continue;
+    if (!u.host || (skipIn && skipIn.contains(u.host))) continue;
     const own = u.row.band === 'own';
     if (!own) hudFitUnset(u.host);
     if (!u.on) continue;
-    const q = u.box.getBoundingClientRect();
+    const q = hudFitRect(u.box);
     let r = { l: q.left, r: q.right, t: q.top, b: q.bottom };
     /* (shown but nothing of it drawn: remembered as it is, so it is not found "moved" on every reading) */
     if (!(q.width >= 1 && q.height >= 1)) { last[u.row.id] = r; continue; }
@@ -4184,22 +4320,51 @@ function hudFitRead(now, B) {
        and only ever moves whole, so its shape is the same wherever it is put). A thing of the top band is not: it
        wraps when it gives, and what it measured narrow and tall says nothing of it at rest) */
     if (u.row.band === 'right') { const big = hudFitBox(u.box, now); if (big) r = { l: Math.min(r.l, r.r - (big.r - big.l)), r: r.r, t: r.t, b: r.b }; }
-    if (!own && hudFitMeets(r, placed)) {
-      r = (u.row.band === 'right' || u.row.band === 'slide') ? hudFitRight(u, r, placed, W, H, ins) : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
+    /* (A GIVE IS KEPT WHILE IT STILL STANDS. A dial that follows a place in the 3D picture sways with his hands, a few
+       pixels a second. Worked out afresh at every reading, the words that had closed up to clear it would step with it
+       eight times a second. So a thing that slides keeps the give it has for as long as that give still does its work:
+       clear by half the clear space where it was clear when taken, or lying over no more than a quarter more where it
+       was only the least covered; and it goes back to its rest only once the rest is clear by twice the clear space.
+       It is worked out afresh when the thing itself changes (its words, its size), when the page does, and in the
+       quarter second after a change of the page's state, so a run always begins from the same place) */
+    const slide = u.row.band === 'slide', own0 = slide ? u.box.className + '|' + (u.box.textContent || '').length + '|' + Math.round(r.r - r.l) + 'x' + Math.round(r.b - r.t) : '';
+    const k0 = slide && !fresh ? hudFit.kept[u.row.id] : null;
+    let held = null;
+    if (k0 && k0.own === own0 && hudFitMeets(r, placed, 2)) {
+      const rk = { l: r.l, r: r.r, t: r.t + k0.dy, b: r.b + k0.dy };
+      if (rk.t >= -0.5 && rk.b <= H + 0.5 && (k0.clear ? !hudFitMeets(rk, placed, 0.5) : hudFitOver(rk, placed) <= k0.ov * 1.25 + 40)) held = rk;
+    }
+    if (held) {
+      u.host.style.setProperty('--fitDy', k0.dy.toFixed(1) + 'px');
+      r = held; kept[u.row.id] = k0; if (!k0.clear) breach++;
+      gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
+    } else if (!own && hudFitMeets(r, placed)) {
+      const rest = r, over0 = hudFitOver(rest, placed);
+      r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins)
+        : u.row.band === 'slide' ? hudFitRight(u, r, placed, W, H, ins, true)
+        : hudFitTop(u, r, placed, W, H, ins, u.row.band === 'foot');
       /* (NEVER WORSE THAN TODAY: a give that still meets something, or that leaves the page, is not taken. The thing
          goes back to where the stylesheet rests it, exactly as before this logic existed, and the breach is counted:
          the first cut sent the party list to "the tallest free stretch" on a short page turned sideways, 12 to 38 px
-         off the page's foot, where today it only stood over a button) */
-      if (hudFitMeets(r, placed) || r.t < -0.5 || r.b > H + 0.5 || r.l < -0.5 || r.r > W + 0.5) {
+         off the page's foot, where today it only stood over a button.
+         ONE CASE MORE, for a thing that slides: a give that still meets something is KEPT where it at least HALVES
+         what the thing lay over (and it is on the page): better is taken where clear cannot be had; it is still
+         counted as a breach, so the game's own count stays honest) */
+      const off = r.t < -0.5 || r.b > H + 0.5 || r.l < -0.5 || r.r > W + 0.5, meets = hudFitMeets(r, placed);
+      const better = !off && !!meets && u.row.band === 'slide' && r !== rest && hudFitOver(r, placed) <= over0 * 0.5;
+      if (off || (meets && !better)) {
         breach++; hudFitUnset(u.host);
-        const q3 = u.box.getBoundingClientRect(); r = { l: q3.left, r: q3.right, t: q3.top, b: q3.bottom };
-      } else gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
+        const q3 = hudFitRect(u.box); r = { l: q3.left, r: q3.right, t: q3.top, b: q3.bottom };
+      } else {
+        if (meets) breach++; gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
+        if (slide) kept[u.row.id] = { dy: r.t - rest.t, clear: !meets, ov: hudFitOver(r, placed), own: own0 };
+      }
     }
     placed.push(r);
-    const q2 = u.box.getBoundingClientRect();
+    const q2 = hudFitRect(u.box);
     last[u.row.id] = { l: q2.left, t: q2.top, r: q2.right, b: q2.bottom };
   }
-  hudFit.breach = breach; hudFit.gave = gave; hudFit.last = last;
+  hudFit.breach = breach; hudFit.gave = gave; hudFit.last = last; hudFit.kept = kept;
 }
 function objReset() {
   objQ.length = 0; objBeat = null;
@@ -6447,6 +6612,7 @@ function evBrief() {
      sight above it (episode 3 chapter 4's Hanuman: the vision is the reason for LET GO, and a centred briefing lay
      across its face on a phone and a desktop alike). Absent, the middle, as every event already shipped. */
   host.className = 'layer full brief' + ((o.low ?? (e.kind === 'tug' || e.kind === 'rhythm')) ? ' low' : '');   // (v30.0: the tug of war's briefing stands low unless the chapter says, so the forehead it is about stays in view)
+  document.body.classList.add('evbrief');   // (a window is up: the stylesheet hides the round buttons under it)
   $('evLabel').textContent = o.label || T('event.ready');
   $('evPrompt').textContent = o.brief;
   $('evNote').textContent = '';
@@ -6517,6 +6683,7 @@ function evStart() {
 function evBegin() {
   const e = ev, o = e.o, host = evEl();
   if (e.briefing) { e.briefing = false; e.layout = e.layoutReal; e.t = 0; evWinFit(); }   // (the window's own fit is let go: what runs now is not a window)
+  document.body.classList.remove('evbrief');
   /* v17.6b: `onBegin` — the chapter is told the moment the event really
      starts (START pressed on a briefing, or at once without one), so what
      belongs to the play itself — episode 3's katha under the rod — waits for
@@ -6643,7 +6810,7 @@ function evBandResult(o) {
 function evResolve(extra) {
   const e = ev; if (!e) return;
   ev = null;
-  document.body.classList.remove('evopen');
+  document.body.classList.remove('evopen', 'evbrief');
   const host = evEl();
   if (host) {
     host.className = 'layer hide';
@@ -9552,6 +9719,7 @@ function kitFrame(dt, t, dLookX, dLookY) {
   }
   // events
   if (ev) evFrame(dt, dLookX, dLookY);
+  if (hudFit.again) hudFitAgain();  // v30.0: and the HUD's places read once more where this frame has just stood something (a dial at its point)
 }
 /* every chapter starts the kit clean; a resume re-seeds phase/conduct/choices
    through applyState afterwards */
