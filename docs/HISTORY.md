@@ -10221,6 +10221,18 @@ What the baseline contains, by release:
   steps on a desktop, a phone's pictures the same as before. Learned: a film is read on BOTH crops for what stands
   at the edges too (v6.8's rule: the desktop's wide picture shows what a phone's cuts away), and a thing that
   leaves a shot is followed until it is out of the WIDE picture, not the narrow one.
+  Build 36 (8 Dec 2026; deploy `6b1879aecda4a1ccb846560e`): R99 ("Look at how much space the sanity, awareness, wisdom
+  hud are taking on such a small layout"), with R97 ("for those items and tasks still not done, finish them") and R98
+  (is it all completely responsive now: answered, not yet) on record. Every HUD state photographed on seven pages
+  turned sideways first: the three stat rows were 280 x 150 px, 44 % of a 740 x 340 page's height. The stats got a
+  SHORT FORM, one line a row, TAKEN BY MEASURE (where the full form would reach past three tenths of the page's
+  height; the registry's `forms`, main.js hudFormsRead); what rested under them by the number "166px" reads where
+  they really end (`--statsRest`); and the short page's scale reference, 568 x 340, a number of mine nothing was ever
+  drawn for, became the narrow page's turned (780 x 360), so a phone is drawn at the same scale whichever way it is
+  held. Upright pages the same to the pixel. Learned: A REFERENCE PAGE IS A CLAIM THAT THE LAYOUT FITS IT, AND MUST
+  BE CHECKED LIKE ONE (568 x 340 was never looked at with everything on it); a report that calls a difference
+  "meant" because of a STATE (the scale is under 1) waves through every change on the very pages his phone has: a
+  reason must be a DIFFERENCE from the baseline.
 
 ## The sheet, version by version
 
