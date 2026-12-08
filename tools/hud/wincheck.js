@@ -121,7 +121,12 @@
        them. Read for what meets them only) */
     if (o.extra) for (const el of document.querySelectorAll(o.extra)) {
       if (root.contains(el) || !seen(el)) continue;
-      const q = el.getBoundingClientRect(); if (q.width < 1 || q.height < 1) continue;
+      const q0 = el.getBoundingClientRect(); if (q0.width < 1 || q0.height < 1) continue;
+      /* (ALL of it: a round button's key label is drawn beside it on a desktop, outside the button's own box; read by
+         the button alone, the bag's "Inventory" label lay on the decision's Step back and the check was blind to it
+         until that button could no longer be pressed where it was drawn) */
+      const q = { left: q0.left, top: q0.top, right: q0.right, bottom: q0.bottom };
+      for (const c of el.querySelectorAll('*')) { if (!seen(c)) continue; const r = c.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue; q.left = Math.min(q.left, r.left); q.top = Math.min(q.top, r.top); q.right = Math.max(q.right, r.right); q.bottom = Math.max(q.bottom, r.bottom); }
       press.push({ el, l: q.left, t: q.top, r: q.right, b: q.bottom, s: nm(el) + ' (stays over the page)', out: true, vis: { l: q.left, t: q.top, r: q.right, b: q.bottom } });
     }
     /* DOES A BOX THAT SCROLLS SAY SO? The game's mark for it is looked for where it is laid: over that box's foot */

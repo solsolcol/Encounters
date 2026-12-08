@@ -6763,6 +6763,15 @@ function winMoreSet(sc) {
   }
   if (!winFitS.heard.has(sc)) { winFitS.heard.add(sc); sc.addEventListener('scroll', () => winMoreSet(sc), { passive: true }); }
 }
+/* (WHAT A THING THAT STAYS OVER THE PAGE REALLY COVERS: its own box and whatever of it is drawn outside that, a round
+   button's key label beside it on a desktop. Measured by the button alone, the decision stood clear of the bag's button
+   and UNDER its "Inventory" label, which lay on Step back in an 800 x 600 window: the desktop sweep's first find) */
+function winOverRect(b) {
+  const r = b.getBoundingClientRect();
+  let l = r.left, t = r.top, rr = r.right, bb = r.bottom;
+  for (const c of b.querySelectorAll('*')) { const q = c.getBoundingClientRect(); if (q.width < 1 || q.height < 1 || !capSeen(c)) continue; l = Math.min(l, q.left); t = Math.min(t, q.top); rr = Math.max(rr, q.right); bb = Math.max(bb, q.bottom); }
+  return { left: l, top: t, right: rr, bottom: bb, width: rr - l, height: bb - t };
+}
 /* (what scrolls when a window holds more than its page: the list the registry names inside it, else the window itself
    where the stylesheet lets it scroll, else its layer where that does) */
 function winScroller(row, panel, layer) {
@@ -6814,7 +6823,7 @@ function winFitHeld(row, panel, layer) {
     top = Math.max(84, top ? Math.ceil(top + G) : 0);
     if (row.clear) {
       let cl = Infinity, cr = -Infinity, cb = -Infinity;
-      for (const b of document.querySelectorAll(row.clear)) { if (panel.contains(b) || !capSeen(b)) continue; const r = b.getBoundingClientRect(); if (r.width < 1) continue; cl = Math.min(cl, r.left); cr = Math.max(cr, r.right); cb = Math.max(cb, r.bottom); }
+      for (const b of document.querySelectorAll(row.clear)) { if (panel.contains(b) || !capSeen(b)) continue; const r = winOverRect(b); if (r.width < 1) continue; cl = Math.min(cl, r.left); cr = Math.max(cr, r.right); cb = Math.max(cb, r.bottom); }
       if (cl < Infinity && cb + G > top && cl - G < pr.right && cr + G > pr.left) {
         const below = Math.ceil(cb + G), over = Math.ceil(pr.right - (cl - G));
         if (Math.max(0, pr.width - 2 * over) * Math.max(0, H - top) > pr.width * Math.max(0, H - below)) side = 2 * over; else top = below;
@@ -6831,7 +6840,7 @@ function winFitHeld(row, panel, layer) {
   const beside = () => {
     if (!row.beside) return;
     let cl = Infinity, cb = -Infinity;
-    for (const b of document.querySelectorAll('.soundBtn')) { if (!capSeen(b)) continue; const r = b.getBoundingClientRect(); if (r.width < 1) continue; cl = Math.min(cl, r.left); cb = Math.max(cb, r.bottom); }
+    for (const b of document.querySelectorAll('.soundBtn')) { if (!capSeen(b)) continue; const r = winOverRect(b); if (r.width < 1) continue; cl = Math.min(cl, r.left); cb = Math.max(cb, r.bottom); }
     const G = HUD_FIT_GAP * hudScale.k;
     for (const el of panel.querySelectorAll(row.beside)) {
       const abs = getComputedStyle(el).position === 'absolute', prop = abs ? 'marginRight' : 'paddingRight';

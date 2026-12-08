@@ -507,6 +507,20 @@ the list that fits it, with its version.
   classes or of a row's own is read in the same task (main.js `hudFitNow`), and a thing still fading in counts as
   there (`hudFitSeen`): on build 28 the refusal's words stood two frames over a fight button before stepping aside,
   and the harness that measures in that very task (fixturetest tagHudPhone) was right to stay red.
+  SINCE BUILDS 30 AND 31 (R93, R94): A WINDOW IS FITTED TO ITS PAGE BY MEASURE (main.js `winFitOne`, a minigame's
+  instructions `evWinFit`; the registry's `windows` and `winfit`): at full size wherever it holds everything; drawn
+  smaller by exactly what it takes (`--winK`), NEVER SO SMALL THAT ITS WORDS STOP BEING READABLE (never under three
+  quarters, no sentence under 11 px, no label under 9); and where that is not enough it scrolls AND SAYS SO (the mark
+  at the foot of what scrolls). A new window is a row of `winfit`, never a rule for one phone. It stands under what
+  stays across the page's top and clear of the round buttons AND THEIR LABELS, below or beside them, whichever leaves
+  it more room. Learned the hard way, each caught before it went live: one floor for every window drew the three Sak
+  Yant in letters 8.5 px tall (a check that finds nothing cut or covered passes a window too small to read: the
+  smallest sentence is now recorded and counted); a least height is never written on "every button of a window" (a
+  column's piece loses the one the column gives it, and the Sak Yant cards were squeezed over one another); the mark
+  is given only to a box that really scrolls. A PROBE OPENS A WINDOW AS A PLAYER REACHES IT (the selector through the
+  pause menu; an item's bigger view only where the bag offers it): two of the sweep's "faults" were its own. And A
+  THING THE LOGIC PLACED DOES NOT MOVE AFTER IT IS FIRST DRAWN with nothing new on the page to move it for
+  (tools/hud/hudmotion.mjs: two such hops had been live since build 28).
 - A PICK IS ASKED OF HIM AS CHOICES TO TAP, NEVER AS A PAGE TO READ ("Im not gonna read through all of them, give me
   options to press here", 7 Dec 2026, R90, of thirteen lesson-card drafts sent as a page with "reply with the numbers"):
   what is his to choose goes to him in the conversation as options he can press (the question tool), each one short: the
@@ -1358,6 +1372,15 @@ case):
   every game state on every page size: the faults gone, NEW (a regression until explained) and still there; and every
   box against the baseline's: the same, meant (the game says why), or UNEXPLAINED. A baseline is a sweep of the build
   before the change (`cp -al dist <snap>` first).
+- `hudmotion.mjs`: every state entered on a page already its size, every placed thing read twice on every drawn frame:
+  a thing that moves after it is first drawn, with nothing new on the page to move it for, fails the run.
+- `democheck.mjs` + `democmp.py` (every minigame's looping picture, frozen at stated moments, a build against a build)
+  and `briefcheck.mjs` (every chapter's own instructions in their window on seven page sizes).
+- THE WINDOWS' NET: `winlist.py` (every window the game can open, listed from the source), `winsweep.mjs` with
+  `wincheck.js` (every window opened as a player reaches it, every chapter's own words laid in it, twelve phone pages
+  and the desktop's: off the page, cut, covered, met, a box that scrolls with nothing to say so, a button under a
+  finger's size, its smallest sentence) and `winreport.py --vs <baseline>` (gone, NEW, still there). Never two
+  desktop-size sweeps at once on this box: they starve each other to a tenth of their speed.
 The registry of what is on the HUD is ONE file, `src/hudlayout.json` (what stays, what gives way and how, what follows
 the 3D picture, which roots follow the scale): the build, main.js and the checks all read it; a new HUD thing is a row
 there, never a rule about a pair of things. A build's snapshots share the disk through hard links only when built with
