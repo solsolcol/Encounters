@@ -2,7 +2,7 @@
 
 Status (7 Dec 2026, late): **the net's first tools are built and committed (tools/hud/), the ONE SCALE is built and
 proved (§7), the general placing logic is designed (§8).** Where each stands is in §9, kept as the work goes. Read with
-docs/V30.0-E5C2-PLAN.md §0 (R81 to R91, his words in full).
+docs/V30.0-E5C2-PLAN.md §0 (R81 to R92, his words in full).
 
 ## 0 · His words
 
@@ -28,6 +28,9 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R91, his words in full).
   objective box on a 375 x 553 page: seen by me and not said; the probe measured the subtitle alone).
 - R89: "You see again if you had dynamic ui this wouldn't have been an issue, and im not sure your fix is too specific or
   not, which will cause other issues further down the line" (as I began a rule for that one pair: stopped).
+- R92 (8 Dec 2026, his tap on the amount of the scale, asked with build 28's before-and-after pictures; the choices were
+  "Good as it is", "Smaller still", "A little less", "No shrinking"): "Smaller still" ("About a quarter smaller on that
+  squeezed page. More room for the picture, smaller words.").
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
