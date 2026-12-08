@@ -994,7 +994,7 @@ body.inplay .cBtn.hide{display:none}
      of the fight's, "Lend the cage first", keeps to one line: centred on the screen they ran under the column, 3 px on a
      360-wide phone with two words, and over half a tile with the longest on any phone; fixturetest's tagPartyHudLowPhone) */
   body.tagOn.tagParty #nofire{left:calc((100vw - 176px) / 2);max-width:calc(100vw - 188px);font-size:.74rem;letter-spacing:.06em;padding:6px 10px}
-  #tagCount{top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,37px) + 8px)}
+  #tagCount{top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,37px) + 8px)}
   /* (the objective box clears the column a chapter's own button stands in, as it does the torch's and the eye's) */
   body.hasCBtn .obox{max-width:calc(100vw - 148px);flex-direction:column;align-items:flex-start;gap:2px}
 }
@@ -2858,6 +2858,23 @@ body.visionOn #stats{background:rgba(8,10,14,.58);border-radius:12px;padding:10p
 .stat.sSan{grid-template-columns:auto auto 1fr auto}
 #ecg{width:100%;height:20px;min-width:36px;align-self:center;display:block;
   filter:drop-shadow(0 0 6px rgba(255,84,66,.55))}
+/* v30.0 · R99: THE STATS' SHORT FORM (Chad, 8 Dec 2026: "Look at how much space the sanity, awareness, wisdom hud are
+   taking on such a small layout"). The three rows were drawn for an upright page: a name and a number over a bar, 134 px
+   of rows that end 150 px down the page. On a phone turned sideways that is 44 % of the page's height (740 x 340), and on
+   the smallest it pushed the objective across the middle of the picture. So the stats have a short form, ONE LINE A
+   ROW: the mark, the name, (beside SANITY its heartbeat, in what room the name leaves), the bar, the number; every bar
+   starts and ends on the same line down the three rows (the bar is a share of the row, the number keeps three
+   figures' width). 76 px of rows in place of 134. TAKEN BY MEASURE, never by a phone's name (main.js hudFormsRead; the
+   registry's `forms`): where the full form would reach further down than three tenths of the page's height. An
+   upright phone and a desktop window never do (17 to 25 %), and stay exactly as they were. What rests under the stats
+   on a narrow page reads where they really end (--statsRest, written by the same code while this form is on) */
+#stats.tight{gap:8px}
+#stats.tight .stat{grid-template-columns:auto auto 1fr 42% auto;gap:0 7px}
+#stats.tight .stat svg.sic{grid-column:1;grid-row:1;width:16px;height:16px}
+#stats.tight .stat .n{grid-column:2;grid-row:1;font-size:.84rem;letter-spacing:.06em}
+#stats.tight #ecg{grid-column:3;grid-row:1;height:16px;min-width:14px}
+#stats.tight .track{grid-column:4;grid-row:1;height:6px;border-radius:3px}
+#stats.tight .stat .v{grid-column:5;grid-row:1;font-size:1.06rem;min-width:3ch;text-align:right}
 /* each point of sanity leaves visibly, next to the number it came out of */
 /* anchored under the bar, not above it: the hud is already at the top of the
    screen and a number that floats up from the value gets clipped away */
@@ -2939,7 +2956,7 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
 
 /* ── she is here ────────────────────────────────────────────────────── */
 #haunt{align-items:flex-start;justify-content:center;
-  padding:clamp(172px,26vh,212px) 12px 0}
+  padding:clamp(calc(var(--statsRest,166px) + 6px),26vh,212px) 12px 0}
 .hbadge{display:flex;gap:13px;align-items:center;max-width:min(94vw,640px);
   background:rgba(30,6,4,.88);border:1px solid rgba(178,58,46,.8);
   padding:13px 20px;backdrop-filter:blur(6px);
@@ -3225,7 +3242,7 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
   /* v7.2: on a phone the objective line sits UNDER the stat rows and the
      button column instead of across both of them (it hid SANITY and ran
      its timer into the volume slider) */
-  #objective{padding-top:calc(max(14px,env(safe-area-inset-top)) + 166px)}
+  #objective{padding-top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px))}
   /* v11.4 fix (Chad: "on phone, the torch icon overlaps the objective"): 166
      cleared a column of THREE buttons; a chapter with a torch has four, and
      the fourth sits at +168. Under it, then — only where a torch exists, so
@@ -3242,15 +3259,15 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
      box — its 212 px top was chosen against no box at all. With an
      objective on screen it stands under the box, whatever the box's
      height (`--objH`, measured by the frame), with 12 px of air. */
-  body.hasObj #haunt{padding-top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,0px) + 12px)}
+  body.hasObj #haunt{padding-top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,0px) + 12px)}
   /* v21.1: and STAY PRESENT's panel — on a phone it stood at the desktop's +18 px, over the very bars its misses move */
   /* (v30.0, build 30: and the GATE's. Added at v26.3 beside the breath, it was never added to this list: on a phone its
      words rested at the desktop's +18 px, across the stats and the objective, in every build since. No chapter opens
      a gate today (e4c3 moved to the breath's lotus), so only the fixture showed it: the sweep's ev_gate_run) */
-  #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low),#event.full.gate:not(.low){padding-top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,40px) + 12px)}   /* (v22.0: and STEADY's — over the bars its drift and slip move) */
+  #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low),#event.full.gate:not(.low){padding-top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,40px) + 12px)}   /* (v22.0: and STEADY's — over the bars its drift and slip move) */
   /* v24.2 (L5-5): and COME BACK's gauge starts UNDER that panel — at 26vh it stood inside it (x 333–355 of the panel's
      35–355), so its goal line, and the mark the moment it reached it, were behind the panel's words */
-  #event.full.surface:not(.low) #evSurface{top:calc(max(14px,env(safe-area-inset-top)) + 166px + var(--objH,40px) + 124px);height:min(40vh,calc(100vh - 430px))}
+  #event.full.surface:not(.low) #evSurface{top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,40px) + 124px);height:min(40vh,calc(100vh - 430px))}
   /* v8.3: the marks are bigger on a phone — the screen is a third the width
      of a desktop's and the same 34 px diamond reads as a speck on it */
   .hmark{width:44px;height:44px;margin:-22px 0 0 -22px}

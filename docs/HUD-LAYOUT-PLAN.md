@@ -235,6 +235,7 @@ and its count (pinned under the stats at 14 + 166 px): episode 4 chapter 5's fig
 | 28 | the decision on a phone turned sideways or a desktop window about 1,024 wide or less | the objective sprang back across the SANITY row for as long as a question was up (every state but play put the HUD back to its rest) | my eye, the windows' pictures of a sideways phone; in the game since build 28 | **MENDED, build 31** (the HUD stays placed under a decision) |
 | 29 | the title screen on a phone turned sideways, and on a short upright page | START GAME cut off at the page's foot with everything under it out of reach; Credits cut off on 553-tall pages | the windows' sweep, once the title was added to it | **MENDED, build 31** (its card scrolls and is fitted; its logo no taller than two fifths of a sideways page) |
 | 31 | a run's first seconds on the smallest page turned sideways (568 x 320), a chapter with three buttons of its own | the walk hint lies over the third of them until it goes | hudsweep on builds 33 and 34 (their runs read that state first, in a run's first seconds, while the hint is up) | open (old; the foot's group) |
+| 32 | the decision on a page wider than 640 where the objective stands beside the stats (a phone turned sideways) | the sheet's head stops under the objective and lies over the stats' last row (WISDOM half covered on 740 x 340 and 852 x 393; 720 px2 with the short stats, 5,524 before) | hudsweep (`#stats | #decide div.panel`), seen in its picture | open (§10 G3: the sheet stands under everything that stays across the top; not yet, because on an upright phone with no objective it would take 34 to 74 px of the sheet's room: to be measured with every chapter's own decision first) |
 | 30 | the decision in a desktop window about 800 wide | the bag's "Inventory" key label lay on Step back | the windows' desktop sweep (`under`) | **MENDED, build 31** (a window keeps clear of the round buttons and their labels) |
 
 The options as they were put:
@@ -582,3 +583,59 @@ the credits and the bag are 32 to 34 px tall (old; 80 px wide). A real Samsung I
 | the placing logic (§8) | LIVE for its first group, build 28: the objective, the count, the banner, the party list, the refusal's words; the subtitle as its own row. Build 30: a running minigame's words are rows, a dial a thing that stays; it holds under a briefing. Build 31: it stays at work under a decision. NEXT groups: the foot (the weapon's buttons against the round ones, the prompts, the hint), the right column (the eye's four hand-written cases, a seventh button past the page's foot), both of them on a phone turned sideways; the subtitle's own list from the registry |
 | the windows' fit (§8b, §8c) | LIVE: a minigame's instructions, build 30 (deploy 6b17a4fc2fd77c76cb712785); every other window that holds words, build 31 (deploy 6b17d30bc2b23ceda86e3045). Build 32 (deploy 6b18225179d62993f04ecdb4): the choice of one in its short form where the full cards do not fit (his tap, R95), and a window fitted again when the objective above it changes height. Build 33 (deploy 6b183507403a8614243bbfea): a window that is leaving is left as it stands (build 32's mark over the card being sealed). Build 34 (deploy 6b1848dbab362fbb2321bfd3): the mark needs something under it (the episode card's, lit over CONTINUE on a 384 x 650 page since build 31). Left, each in §6.1: the bag on a phone turned sideways, the gallery's small controls, `evWinFit` under the same readable-size floor |
 | `?hud` on his phone | LIVE as /hud.html: every rewritten length asked of his own browser; the layout check on the device itself is the game's own count (`still meeting`, on ?diag) |
+
+## 10 · R97 to R99: the rest of it (8 Dec 2026; kept as the work goes)
+
+His words: R97 "And for those items and tasks still not done, finish them"; R98 "Is the ui and all hud elements now
+all completely responsive, dynamic ... With absolutely no issues? With also dynamic font sizes etc?" (answered: not
+yet; this section is what is left); R99 "Look at how much space the sanity, awareness, wisdom hud are taking on such a
+small layout".
+
+**What the pictures of build 35 on seven pages turned sideways showed** (568 x 320 to 932 x 430; every HUD state,
+each picture read full size; tools/hud/hudsweep.mjs SHOTS=all):
+- the three stat rows, 280 x 150 px at full size, are 44 % of a 740 x 340 page's height; on 568 x 320 the objective,
+  with no room beside them, lay across the middle of the picture;
+- a weapon's buttons stand in the desktop's COLUMN on a page over 640 wide: ammo, reload and FIRE lie over the menu,
+  the bag, the torch and the eye; on 568 x 320 (the phone's row) FIRE lies over the eye and the refusal's words over
+  the ammo;
+- the banner at the foot of 568 x 320 runs under two chapter buttons and over the subtitle;
+- the decision's sheet shows no answer at all on 568 x 320 and lies over the WISDOM row on 740 x 340;
+- with seven round buttons the lowest is wholly below the foot of a 740 x 340 page, and the check did not say so (its
+  blind spot: a thing wholly off the page).
+
+**The groups, in order. Each is built behind the net (a sweep of the build before as its baseline), its pictures read
+full size, and goes live in a batch; R99 goes live alone, first.**
+
+| group | what | state |
+|---|---|---|
+| G0 (R99) | THE STATS' SHORT FORM, by measure (the registry's `forms`; main.js hudFormsRead; shell.html `#stats.tight`): one line a row, taken where the full form would reach past three tenths of the page's height. `--statsRest`: what rests under the stats on a narrow page reads where they really end. THE SHORT PAGE'S SCALE: its reference page is the narrow page's, turned (780 x 360), so a phone is drawn at the same scale whichever way it is held | built; proofs below; live as build 36 |
+| G1 | THE RIGHT EDGE ON A SHORT PAGE: a weapon's buttons take their ROW where their column would meet the round buttons (a form taken by `meets`); the round buttons FLOW (a column that wraps to a second column where its own runs out of room: band `flow`), so none is ever off the page or under another thing that stays. §6.1 #8, #9, #17 | to do |
+| G2 | THE FOOT: the banner, the hint, the prompts and the refusal's words give way to what stays at the foot (the weapon's row, a chapter's buttons) by the foot band; the subtitle's own list of things to clear (`CAP_AVOID`) read from the registry. §6.1 #12, #31 | to do |
+| G3 | THE WINDOWS' LEFTOVERS: the decision's sheet over the stats' last row on a wide page (new row 32) and with no answer in sight on the smallest; the bag on a phone turned sideways (#23); the gallery's arrows, thumbnails and Next (#24) and its three old `meet` cases; the Close buttons (#25); the episode card's labels (#26); a minigame's instructions under the windows' readable floor (#27); the Sak Yant's list on the two smallest pages turned sideways | to do |
+| G4 | SMALL THINGS: a chapter button's five-letter word on its ring (#14); the party tile's small title (#16); the lotus dial unscaled (#19); the party list's hop on a call (#20); `#event`'s unscaled top padding (#21); the party tiles 36 px at full size on a short page (#10) | to do |
+| G5 | THE NET: hudcheck's blind spot (a thing wholly off the page); `small` read in whole pixels (it reads 38 for a row of exactly 40); more pages turned sideways in the grid (a browser's bar over a sideways page: 780 x 304); the sweep's own planted faults (§9 F); the sweep kept as a harness (§9 H) | to do |
+
+**G0 as built (build 36).**
+- `forms` in src/hudlayout.json: `{ host: "#stats", cls: "tight", tall: 0.3, rest: "--statsRest", air: 30 }`.
+  hudFormsRead lays the FULL form, measures its foot, and sets the class in the same task (nothing of the asking is
+  drawn); read again only when the page changes (its size, its fonts). An upright phone's rows end 17 to 23 % down its
+  page, a desktop window's 21 to 25 %: neither ever takes the short form. A page under 500 px tall does.
+- The short form: the mark, the name, (beside SANITY its heartbeat, in the room the name leaves), the bar, the number,
+  on one line; the bar is 42 % of the row and the number keeps three figures' width, so every bar starts and ends on
+  the same line down the three rows. 76 px of rows in place of 134.
+- Five rests on a narrow page mirrored the stats' height as "166px" (the objective, the banner under it, the fight's
+  count, a running minigame's words, the surface's gauge), and the banner's rest on a wide page as "172px". Each now
+  reads `var(--statsRest,166px)`: unset with the full form (every pixel as it was), written from the stats' real foot
+  while the short form is on.
+- HUD_REF.short 568 x 340 -> 780 x 360. The give (1.5) and the floor (0.75) are his and are not touched. What it
+  changes: a short page under 780 wide or 360 tall is drawn smaller than before (740 x 340: 1 -> 0.92; 667 x 375:
+  1 -> 0.78; 640 x 360 and 568 x 320: 0.75); a phone of 780 x 360 and up turned sideways is at full size, as before.
+- PROOFS: samedecl 1,015 distinct rewritten declarations, 0 different, phone and desktop. At boot on three sideways
+  pages the stats are drawn in the short form from their first frame (every frame read), and the form follows a turn
+  of the phone both ways (scratch dbgform.mjs). The sweep, 19 states x 12 phone pages against build 34's (the same
+  HUD as build 35's): the nine UPRIGHT pages the same to the pixel in 170 of 171 cases (the one that differs is a
+  refusal's passing words caught by the baseline's reading and not by this one); the three sideways pages differ
+  where the game says why (57 cases); faults GONE 11, NEW kinds 0, still there 7 (G1, G3, G5 above).
+- SEEN IN ITS PICTURES AND LEFT FOR ITS GROUP: on 568 x 320 the objective rests under the short stats (the narrow
+  page's own rest) where it could stand beside them; the fullest state on that page (objective with its timer, the
+  banner, a subtitle, seven buttons) is clear of everything but fills the middle of the picture.

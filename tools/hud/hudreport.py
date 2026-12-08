@@ -69,9 +69,13 @@ else:
 # WHAT MOVED, against the baseline, thing by thing (the page's exact boxes before and after). A case of the new build
 # says its own scale (k) and what its placing logic moved (fit.gave). So every case falls in one of three:
 #   the same        every thing's box as it was
-#   meant           boxes differ and the game says why (the scale is under 1 there, a thing gave way, or a window was
-#                   fitted to its page: `win` under 1)
-#   UNEXPLAINED     boxes differ, the scale is 1 and nothing gave way: a change nobody asked for, until explained
+#   meant           boxes differ and the game itself reports something DIFFERENT FROM THE BASELINE there: another scale,
+#                   another give (what its placing logic moved, and by how much), a short form taken or let go
+#                   (fit.forms), a window fitted by another amount (`win`)
+#   UNEXPLAINED     boxes differ and the game reports the same scale, the same gives, the same forms and the same
+#                   window fit as the baseline: a change nobody asked for, until explained.
+#                   (Until 8 Dec 2026 "the scale is under 1 there" was reason enough, which waved through ANY change
+#                   on a squeezed page: the very pages his phone has. A reason must be a difference, not a state.)
 if vs:
     base = {(r['state'], r['w'], r['h']): r for r in load([vs]) if not r.get('dnf')}
     same = meant = 0; odd = []
@@ -85,10 +89,10 @@ if vs:
         # (a thing's reach can differ by a pixel between two runs where a number is mid-way through rising: over 1 px counts)
         diff = [d for d in diff if d[1] is None or d[2] is None or max(abs(x - y) for x, y in zip(d[1], d[2])) > 1]
         if not diff: same += 1; continue
-        gave = (r.get('fit') or {}).get('gave') or {}
-        if (r.get('k') or 1) < 1 or gave or (r.get('win') or 1) < 1: meant += 1
+        said = lambda x: ((x.get('k') or 1), json.dumps((x.get('fit') or {}).get('gave') or {}, sort_keys=True), sorted((x.get('fit') or {}).get('forms') or []), (x.get('win') or 1))
+        if said(r) != said(b): meant += 1
         else: odd.append((r['state'], r['w'], r['h'], diff[:4]))
-    print('\nBOXES AGAINST THE BASELINE: %d cases the same to the pixel; %d differ where the game says why (its scale under 1, a thing gave way, or a window was fitted to its page); UNEXPLAINED: %d' % (same, meant, len(odd)))
+    print('\nBOXES AGAINST THE BASELINE: %d cases the same to the pixel; %d differ where the game says why (another scale, another give, a short form, or a window fitted by another amount than in the baseline); UNEXPLAINED: %d' % (same, meant, len(odd)))
     for st, w, h, d in odd[:25]:
         print('  %s %dx%d' % (st, w, h))
         for n, x, y in d: print('       %s: %s -> %s' % (n, x, y))

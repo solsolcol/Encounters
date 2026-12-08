@@ -416,7 +416,13 @@ const textZoom = (() => {
    Which layout a page gets is asked of the stylesheet's own two questions (matchMedia), not written again here. A window
    (a briefing, a card, the bag) is not scaled yet: each joins the roots when its own states are in the sweep.
    `hudScale.forced` is a probe's (and ?hudk=): a picture at a stated scale; null in play. ?diag reads it */
-const HUD_REF = { short: [568, 340], phone: [360, 780], wide: [700, 560] }, HUD_GIVE = 1.5, HUD_KMIN = 0.75;
+/* (THE SHORT PAGE'S SIZE IS THE NARROW PAGE'S, TURNED: 780 x 360. Until R99 it was 568 x 340, a number of mine that
+   nothing was ever drawn for: at full size on such a page the three stat rows were 44 % of its height and the objective
+   lay across the middle of the picture (measured, build 35; Chad, R99: "Look at how much space the sanity, awareness,
+   wisdom hud are taking on such a small layout"). So a phone is drawn at the same scale whichever way it is held: one
+   that is at full size upright (360 x 780 and up) is at full size on its side, and one squeezed upright is squeezed
+   by the same share on its side. The give and the floor are his and are not touched) */
+const HUD_REF = { short: [780, 360], phone: [360, 780], wide: [700, 560] }, HUD_GIVE = 1.5, HUD_KMIN = 0.75;
 const hudScale = { k: 1, mode: 'wide', forced: null, w: 0, h: 0, set: false };
 function hudScaleOf(W, H, short, narrow) {
   const mode = short ? 'short' : (narrow ? 'phone' : 'wide'), ref = HUD_REF[mode];
@@ -3935,7 +3941,7 @@ const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem
   changed: -1e9, reads: 0, ms: 0, worst: 0, mo: null, cls: new WeakMap(), page: '', vars: '', kept: {}, fresh: -1e9, again: false };
 if (typeof window !== 'undefined') {
   /* (a new page: what was remembered of each thing's size belongs to the old one, a button drawn at another scale) */
-  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = hudFit.fresh = performance.now(); });
+  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = hudFit.fresh = performance.now(); hudForms.dirty = true; });
   /* (WHAT IT COSTS A PHONE: a reading asks the page where a dozen things are. While things are changing it reads every
      HUD_FIT_EVERY ms; once nothing has changed for two seconds it reads a third as often, and the page's own states
      (the body's classes: a torch issued, a fight begun, a subtitle up) wake it at once. `reads`, `ms` and `worst` are
@@ -3971,7 +3977,7 @@ if (typeof window !== 'undefined') {
     hudFit.cls.set(document.body, document.body.className);
     hudFit.mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
   } catch (e) { /* (no observer: it reads at its steady pace) */ }
-  try { document.fonts && document.fonts.addEventListener('loadingdone', () => { hudFit.t = -1e9; hudFit.sig = ''; }); } catch (e) { /* (no font events) */ }
+  try { document.fonts && document.fonts.addEventListener('loadingdone', () => { hudFit.t = -1e9; hudFit.sig = ''; hudForms.dirty = true; }); } catch (e) { /* (no font events) */ }
 }
 /* a thing's drawn box, at the largest it has been in the last HUD_FIT_MEM ms about where it stands now */
 function hudFitBox(el, now) {
@@ -4221,6 +4227,48 @@ function hudFitRight(u, r0, placed, W, H, ins, slide) {
   st.setProperty('--fitDy', (best.t - r0.t).toFixed(1) + 'px');
   return { l: r0.l, r: r0.r, t: best.t, b: best.t + h };
 }
+/* v30.0 · A HUD THING'S SHORT FORM, TAKEN BY MEASURE (Chad, 8 Dec 2026, R99 of docs/V30.0-E5C2-PLAN.md: "Look at how much
+   space the sanity, awareness, wisdom hud are taking on such a small layout"). A thing that stays may be drawn in a
+   second, shorter form (the registry's `forms`; the stylesheet draws it under the row's class). It is taken where the
+   thing's FULL form would reach further down the page than the row's share of the page's height (`tall`), asked of the
+   page as it really is: the full form is laid, measured and the class decided in one task, so nothing of the asking is
+   drawn. Never by a phone's name: an upright phone's three stat rows end 17 to 23 % down its page and a desktop
+   window's 21 to 25 %, and neither ever takes it; a phone turned sideways (35 to 44 %) does.
+   `rest`: a custom property written on the body while the short form is on: how far under the page's top inset the
+   things that REST UNDER this one begin (its real foot and the design's 30 px of air, following the scale). The
+   stylesheet's rests read it with the full form's own number as the fallback, so with the full form nothing is set
+   and every pixel is as it was.
+   Read again only when the page changes (its size, the scale, its fonts), from the next reading of the HUD */
+const hudForms = { dirty: true, on: {} };
+function hudFormsRead() {
+  const H = window.innerHeight, B = document.body;
+  let left = false;
+  for (const f of (HUD_LAYOUT.forms || [])) {
+    const el = document.querySelector(f.host);
+    if (!el) continue;
+    const had = el.classList.contains(f.cls);
+    if (had) el.classList.remove(f.cls);
+    const q = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    /* (not laid out: the HUD is not up. Left as it was, and asked again at the next reading) */
+    if (!(q.height >= 1)) { if (had) el.classList.add(f.cls); left = true; continue; }
+    /* (the thing's own foot, less a scrim's padding: Spirit Vision lays one round the stats, and a form must not
+       change with the eye's button) */
+    const foot = q.bottom - (parseFloat(cs.paddingBottom) || 0);
+    const want = foot > f.tall * H;
+    if (want) el.classList.add(f.cls);
+    hudForms.on[f.host] = want;
+    if (f.rest) {
+      if (want) {
+        const q2 = el.getBoundingClientRect(), ins = capInsets(), k = hudScale.k;
+        const rest = q2.bottom - (parseFloat(getComputedStyle(el).paddingBottom) || 0) + (f.air || 0) * k - Math.max(14 * k, ins.top);
+        B.style.setProperty(f.rest, Math.max(0, rest).toFixed(1) + 'px');
+      } else B.style.removeProperty(f.rest);
+    }
+    /* (the watcher of the HUD's classes is told the thing's class as it now is: this write is no news to it) */
+    if (hudFit.cls.has(el)) hudFit.cls.set(el, el.className);
+  }
+  hudForms.dirty = left;
+}
 function hudFitFrame() {
   const now = performance.now();
   if (now - hudFit.t < (now - hudFit.changed > 2000 ? HUD_FIT_EVERY * 3 : HUD_FIT_EVERY)) return;
@@ -4236,6 +4284,7 @@ function hudFitAgain() { hudFit.again = false; hudFit.t = -1e9; hudFitNow(perfor
 function hudFitNow(now) {
   hudFit.t = now;
   const B = document.body;
+  if (hudForms.dirty) hudFormsRead();
   /* (THE DECISION IS PLAY'S OWN HUD WITH A SHEET OVER ITS FOOT: the stats, the objective and the round buttons stay up
      over it, so they stay PLACED. Until build 31 every state but play put each thing back to its rest: on a phone
      turned sideways, or a desktop window about 1,024 wide or less, the objective (stood beside the stats in play)
@@ -22940,7 +22989,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  hudScaleOf,
                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
                     many things still meet after giving (0 unless the page is too small for all of it) */
-                 hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
+                 hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, forms: Object.keys(hudForms.on).filter((h) => hudForms.on[h]), reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
