@@ -10123,6 +10123,53 @@ What the baseline contains, by release:
   "46 px" was 44 for a whole build); a check that lists what sticks out of the page does not list what is wholly off
   it (the eye button under the foot of a 568 x 320 page was in no list until the smaller scale brought a pixel of it
   back): a blind spot, written down; a harness that measures in the task a thing appears is measuring something real.
+  Build 30 (his R93, 8 Dec 2026; deploy `6b17a4fc2fd77c76cb712785`): "Are the mini instructions window and its
+  animations broken? Check thoroughly ... The minigame illustration animations in its instructions windows". Three
+  tools written for it (democheck and democmp: the 22 looping pictures frozen at stated moments, a build against a
+  build; briefcheck: every chapter's own instructions, 48 of them, in the window on seven page sizes). THE ANSWER: not
+  broken by the HUD work (build 27 against build 29: 308 frozen moments and 336 windows the same). What it found was
+  old: on a phone turned sideways every instructions window was taller than the page (its title cut off above, START
+  at the foot or past it); on the smallest upright phone the longest were cut at both ends; the torch's round button
+  stood over the window's corner; and the HOLD THE ROOM picture's wave was a band 28 px thick swelling over the title.
+  All four mended: a briefing is a WINDOW, at full size wherever it fits and drawn smaller by exactly what it takes
+  where it does not, above the round buttons. THE MINIGAMES' RUNNING WORDS became rows of the placing logic (they keep
+  their order down the page, and rest where the least of them lies over anything). AND A NEW PROBE, hudmotion (every
+  placed thing read twice on every drawn frame: a thing that moves after it is first drawn, with nothing new on the
+  page to move it for, fails the run), found two faults of build 28's own logic, live since then: the objective stood
+  over the stats for a second each time a new order flashed on a wide page (its flash swells its box, and the swollen
+  box was refused its place: a thing is now measured as it rests), and the fight's count stood 70 px low for a fifth of
+  a second on every phone as a fight opened (a height written a frame late: now read in the same task). RESULT against
+  build 29: the minigame states on nine phone pages, faulty findings 171 -> 54; desktop 87 -> 48; play states: nothing
+  new. Learned: a net of still pictures cannot see a thing that steps after it is drawn; a give that is right is kept
+  while it stands (a dial that sways must not walk its words); a thing is measured where it comes to rest.
+  Build 31 (his R94, 8 Dec 2026; deploy `6b17d30bc2b23ceda86e3045`): "How about other custom windows that only appear in very specific chapters, such as
+  the monk gallery mode, vhoosing sakyant, choosing amulet, and other such windows? Any that i have not thought of or
+  remembered? Check them all thoroughly. It's your job to figure out these things that i may have missed". THE LIST
+  FROM THE SOURCE (winlist.py): twenty windows. THE NET FOR THEM (wincheck, winsweep, winreport): every window opened
+  as a player reaches it, with every chapter's own words laid in it, on twelve phone pages and the desktop's. WHAT IT
+  FOUND ON THE LIVE BUILD: of 2,496 phone cases, 1,345 with something wrong, none of it new: the third Sak Yant out of
+  sight under the fold of its list with nothing to say so; an answer, or Continue, under the fold of the decision, the
+  outcome card, the finished card, the episode card and the loss card; the bag's button on the decision's Step back;
+  the finished card's stamp over its label; the episode card's head above the page's top and its fifth tile cut; the
+  item view's hint cut off; AND THE TITLE SCREEN: on a phone turned sideways START GAME was cut off at the page's foot
+  with nothing under it in reach. ONE RULE, as built: a window is at full size wherever it holds everything on its
+  page; where it does not it is drawn smaller by exactly what it takes, never so small that its words stop being
+  readable (never under three quarters, no sentence under 11 px, no label under 9); and where that is not enough it
+  scrolls and SAYS SO (a mark at the foot of what scrolls). The decision stops under the objective and keeps clear of
+  the round buttons and their labels, below or beside them, whichever leaves it more room. And the HUD stays placed
+  under a decision (the objective no longer springs back across the stats on a wide page: since build 28). Learned,
+  each caught by a picture or by the next sweep before it went live: one floor for every window drew the three Sak
+  Yant in letters 8.5 px tall, and the check passed it (nothing was cut or covered): a window fitted by being made
+  unreadable is a fault the check must count, and now does; the mark belongs only to a box that scrolls (hung on a
+  card that hides its overflow, it lay across the card's own Continue); a least height is never written on "every
+  button of a window" (a column's piece loses the one the column gives it, and the Sak Yant cards were squeezed over
+  one another); a probe opens a window as a player reaches it (two of the sweep's faults were its own: a selector
+  opened straight from play, the bigger view of an item the bag never offers it for); a thing that stays over the page
+  is measured with its label (on a desktop the bag's "Inventory" lay on Step back); two desktop-size sweeps at once
+  starve each other to a tenth of their speed. RESULT, the final build against the live one read by the same check:
+  phone, 2,496 cases: cases with a fault 1,345 -> 3 (the gallery's hint over its own title on a small phone turned
+  sideways: old, listed), NEW 0; desktop, 624 cases: 0. Left for him to decide: on a page 780 tall or less the third
+  Sak Yant is still below the fold of its list (readable and marked, not seen at once).
 
 ## The sheet, version by version
 

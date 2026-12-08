@@ -59,7 +59,11 @@ const WINS = {
   chapterAsk: { root: '#chapters', open: `for (const k of ${CH}) E.markReached(k); E.menuOpen(); E.openChapters(); const rows = document.querySelectorAll('#chList button, #chList .chRow'); if (rows[1]) rows[1].click();`, close: `E.closeChapters(); E.menuClose();` },
   newConfirm: { root: '#newConfirm', open: `document.getElementById('newConfirm').classList.remove('hide');`, close: `document.getElementById('newConfirm').classList.add('hide');` },
   credits: { root: '#credits', open: `E.showCredits(true);`, close: `E.showCredits(false);` },
-  chapterCard: { root: '#chapter', open: `const c = document.getElementById('chapter'); c.dataset.was = c.style.opacity; c.classList.remove('hide'); c.style.opacity = '1';`, close: `const c = document.getElementById('chapter'); c.classList.add('hide'); c.style.opacity = c.dataset.was || '';`,
+  /* (the chapter card is laid over play here, where the game shows it with the torch's and the eye's buttons taken away
+     (body.cardup, which the engine sets from its own state every frame and a probe cannot hold): only the three it
+     leaves up are read beside it. Read with all of them, the eye's key label "met" five long titles in an 800 x 600
+     window, which no player sees) */
+  chapterCard: { root: '#chapter', extra: '#mute, #menuBtn, #invBtn', open: `const c = document.getElementById('chapter'); c.dataset.was = c.style.opacity; c.classList.remove('hide'); c.style.opacity = '1';`, close: `const c = document.getElementById('chapter'); c.classList.add('hide'); c.style.opacity = c.dataset.was || '';`,
     variants: `${CH}.map(k => ({ v: k, js: "const C = window.__CHAPTERS__['" + k + "'], T = (id, h) => { const e = document.getElementById(id); if (e) e.innerHTML = h; }; T('chapLabel', C.cardLabel); T('chapTitle', C.cardTitle);" }))` },
   decide: { root: '#decide', open: `E.decide();`, wait: `E.getState() === 'decide'`, close: `E.dismissDecision();`, gone: `window.__enc.getState() === 'play'`,
     variants: `${CH}.map(k => ({ v: k, js: "const C = window.__CHAPTERS__['" + k + "']; document.getElementById('qtext').innerHTML = C.prompt; const w = document.getElementById('choices'); w.textContent = ''; C.choices.forEach(c => { const b = document.createElement('button'); b.className = 'choice'; b.innerHTML = '<span class=\\"key\\">' + c.k + '</span><span>' + c.text + '</span>'; w.appendChild(b); });" }))` },
@@ -167,7 +171,7 @@ for (const name of only) {
         const one = (async () => {
           await p.setViewportSize({ width: w, height: h });
           await settle();
-          const r = await p.evaluate(([sel, touch]) => window.__winCheck(sel, { touch, extra: '.soundBtn' }), [Wn.root, touch]);
+          const r = await p.evaluate(([sel, touch, extra]) => window.__winCheck(sel, { touch, extra }), [Wn.root, touch, Wn.extra || '.soundBtn']);
           return Object.assign({ win: name, v: va.v, w, h }, r);
         })();
         let row;

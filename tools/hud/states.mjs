@@ -8,6 +8,7 @@ import { PAGE } from '../../testlib.mjs';
 export const ALLOW = [
   ['#reticle', '*', 'the aim point is drawn at the middle of the picture, over whatever is there'],
   ['#aimDot', '*', 'the aim dot likewise'],
+  ['.winCue', '*', 'the mark that says a window scrolls is laid over the foot of what scrolls, on purpose (and a press goes through it)'],
   /* one instrument drawn in several pieces (the page finds each piece as a thing, because the instrument's own box is
      the whole page): its pieces are drawn together on purpose */
   ['#evSeesaw *', '#evSeesaw *', 'the seesaw: its plank lies on its pivot and across its level line'],

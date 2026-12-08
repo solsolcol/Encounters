@@ -6879,9 +6879,21 @@ if (typeof window !== 'undefined') {
      body's, whose classes show and hide the round buttons a window stands under) */
   const winWatch = () => {
     try {
-      winFitS.mo = new MutationObserver(() => winFitAll());
+      /* (and when the OBJECTIVE changes height while a window stands under it: its height is written on the body
+         (--objH) by the watcher of its size. Until this, a decision fitted under a one-line order stood 40 px into a
+         three-line one that replaced it while the question was up: the HUD's own sweep of the decision, set in the
+         same task as a long order. Any other change of the body's style is none of a window's business) */
+      winFitS.mo = new MutationObserver((recs) => {
+        let go = false;
+        for (const r of recs) {
+          if (r.attributeName !== 'style') { go = true; continue; }
+          const v = document.body.style.getPropertyValue('--objH');
+          if (v !== winFitS.objH) { winFitS.objH = v; go = true; }
+        }
+        if (go) winFitAll();
+      });
       for (const row of (HUD_LAYOUT.winfit || [])) { const p0 = document.querySelector(row.panel), l = p0 && p0.closest('.layer'); if (l && !winFitS.seen.has(l)) { winFitS.seen.add(l); winFitS.mo.observe(l, { attributes: true, attributeFilter: ['class'] }); } }
-      winFitS.mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      winFitS.mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
     } catch (e) { /* (no observer: fitted when the page changes size and when a window's words are laid) */ }
     /* (the title screen is up from the page's first moment: no class changes to say so. Fitted as the page is ready,
        and again once everything it loads has landed) */
