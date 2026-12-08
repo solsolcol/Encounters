@@ -44,6 +44,10 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R95, his words in full).
   tap. Tall phones and desktop keep today's cards. One more build."). §6.1 #22 is his, decided. BUILT AND LIVE,
   build 32 (deploy 6b18225179d62993f04ecdb4): §8c, "THE SHORT FORM"; its seal mended in build 33 (deploy
   6b183507403a8614243bbfea).
+- R97 (8 Dec 2026, build 34 live, of my list of what was still not done: the bag on a sideways phone, the gallery's
+  small arrows, the Sak Yant list on the two smallest sideways phones, the walk hint over a button on the smallest
+  sideways phone): "And for those items and tasks still not done, finish them". Every row of §6.1 still open or
+  listed is to be finished, behind the net: §10 is the plan for it.
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
