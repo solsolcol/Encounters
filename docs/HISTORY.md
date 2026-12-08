@@ -10170,8 +10170,29 @@ What the baseline contains, by release:
   phone, 2,496 cases: cases with a fault 1,345 -> 3 (the gallery's hint over its own title on a small phone turned
   sideways: old, listed), NEW 0; desktop, 624 cases: 0. Left for him to decide: on a page 780 tall or less the third
   Sak Yant is still below the fold of its list (readable and marked, not seen at once).
+  Build 32 (his R95, 8 Dec 2026; deploy `6b18225179d62993f04ecdb4`): that one was put to him as choices to tap, with a
+  picture of the Sak Yant window on his 384 x 650 page, and he tapped "Compact cards (Recommended)": "On short pages
+  only: each card shows its name, RARE and its power, so all three are seen at once. The long description opens for
+  the one you tap. Tall phones and desktop keep today's cards. One more build." AS BUILT: a window may have a SHORT
+  FORM, named in the registry (`compact`) and taken only by measure: where its full form, drawn as small as its words
+  allow, still holds more than its page shows, and its short form then shows more of its cards whole at once; never
+  by a page's size. Each card one row (drawing, name, rarity after the name as the next word on its line, power); the
+  picked card's long words in one box under the cards, which holds every description in its one cell so that it has
+  the height of the longest from the first moment: nothing moves when a card is tapped (two quick taps on a card
+  confirm it, and a card that moved under the finger could have confirmed its neighbour). One new line of words,
+  said to him: "Pick one to read about it." (`choose.read`; sheet v171). With it, my own fix from build 31's checks:
+  a window is fitted again when the objective above it changes height. Learned: "does the short form fit whole" was
+  the wrong question (the two smallest upright pages missed it by 2 and 36 px and fell back to cards with hundreds
+  of pixels out of sight): the question is which form shows more of the cards whole, and the answer is a count; a
+  badge set after a name over two lines is not "words over words" (the check now reads such words line by line,
+  proved by planting); a harness that is timing its own run must not share the machine with two other jobs
+  (fixturetest lost its test run at 452 s beside a sweep's tail and the stylesheet check: run again alone). RESULT:
+  the Sak Yant's list scrolls in 8 of 48 phone cases (36 before), the shop's in 4 (20); every window on twelve phone
+  pages, 2,496 cases: the same three old ones, none new; the full cards as before on a tall phone and on a desktop.
 
 ## The sheet, version by version
+
+**v171, PUBLISHED 8 Dec 2026** (`masters/v30.0/masterz-text-v171.xlsx`, sha256 710c3b29...bc689f8e1; id `1PiJJjSCB2kmHb77in30Pe7TFlVLGmYRYAcAR4ysDD3s`): made by `textsync export` from the tree of build 32 (commit a7e5767d). Against v170, exactly the rows changed: UI TEXT one row added, `choose.read` ("Pick one to read about it.": R95, what the box under the short cards says until one is picked). Read back in one call (`tools/sheetgrid.py`), then `tools/sheetcmp.py`: 13,382 cells compared, mismatched 0.
 
 **v170, PUBLISHED 7 Dec 2026** (`masters/v30.0/masterz-text-v170.xlsx`, sha256 72841e9d...eaf6e4f6; id `13KkF2f312ataanReH-nwHeOYasH149agGBZqHjjmgRM`): made by `textsync export` from the tree of build 27 (commit 4ef77367). Against v169, exactly the rows changed: eight lesson cards, his taps of 7 Dec (R91): EPISODE 2 `e2c4.core`; EPISODE 3 `e3c3.core`, `e3c5.core`; EPISODE 4 `e4c1.core`, `e4c2.core`, `e4c3.core`, `e4c5.core`; EPISODE 5 `e5c1.core`. Read back in one call (`tools/sheetgrid.py`, then `tools/sheetcmp.py`): 13,379 cells, 0 mismatched.
 
