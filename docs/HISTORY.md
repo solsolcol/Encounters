@@ -10211,6 +10211,16 @@ What the baseline contains, by release:
   one; its own false findings are read as carefully as its true ones (one picture told them apart); and the harness
   that judges a picture against its own noise is run with nothing beside it (its one check went red twice, beside a
   sweep and beside a build, and never alone).
+  Build 35 (8 Dec 2026; deploy `6b187148a6d26202597b902e`): R96, of episode 5 chapter 1's opening film ("there is a
+  car going down the road that clips into everything. I dont think that car is necessary, and can be removed. It can
+  only be seen in desktop."). Found by measure on a desktop: the taxi that brought them, pulling away at the
+  picture's right edge from 18 to 21 s, through the kerb's lamp post and the parked motorbike; a phone's centre crop
+  never held it, which is how it passed every phone picture. Held unseen for the whole opening (`TAXI_SEEN1`); its
+  way, its two sounds and its place at her kerb after the film kept (only what he asked changed); its driver no
+  longer made or loaded (4.2 MB less for the chapter). Proved on the release bytes: shown in 0 of the opening's 314
+  steps on a desktop, a phone's pictures the same as before. Learned: a film is read on BOTH crops for what stands
+  at the edges too (v6.8's rule: the desktop's wide picture shows what a phone's cuts away), and a thing that
+  leaves a shot is followed until it is out of the WIDE picture, not the narrow one.
 
 ## The sheet, version by version
 
