@@ -6706,7 +6706,7 @@ if (typeof window !== 'undefined') window.addEventListener('resize', () => { if 
    Read in the task that shows a window (its layer's class is watched), when the page changes size, when its fonts
    land, and when its words are laid (the outcome card keeps room for its teaching before a letter of it is typed) */
 const WIN_FLOOR = 0.75, WIN_READ = 11, WIN_LABEL = 9, WIN_SMALL = 0.9;
-const winFitS = { mo: null, seen: new WeakSet(), cues: new WeakMap(), heard: new WeakSet(), watched: new WeakSet(), due: new WeakSet() };
+const winFitS = { mo: null, seen: new WeakSet(), cues: new WeakMap(), heard: new WeakSet(), watched: new WeakSet(), due: new WeakSet(), pan: new WeakMap() };
 function winReadFloor(panel) {
   let k = WIN_FLOOR;
   const tw = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT), done = new Set();
@@ -6746,11 +6746,19 @@ function winHold(layer) {
    layer); the mark is laid over that box's foot, on the page, by measure: it belongs to the layer, so it is in no
    window's own layout, and a press goes through it. Only a box that SCROLLS is ever given one: the first cut hung it on
    the episode card, which hides what overflows it (its turning rays), and it lay across the card's own button */
-function winMoreSet(sc) {
+function winMoreSet(sc, panel) {
   if (!sc) return;
   const layer = sc.closest('.layer') || sc;
+  if (panel) winFitS.pan.set(sc, panel); else panel = winFitS.pan.get(sc);
+  /* (WHAT IS OUT OF SIGHT MUST BE SOMETHING. The foot of a box is air: its own padding, and where it is a layer that
+     scrolls a card, the card's padding and edge under the card's last line. Counted as "more", that air lit the mark
+     at the foot of the episode card on a 384 x 650 page and in a 1280 x 720 window with every word and its button in
+     sight, and laid its fade over the button: in the game since build 31, found by the check for a mark with nothing
+     under it (tools/hud/wincheck.js `falsecue`) the first time it read every window, build 33's own sweep) */
+  let air = parseFloat(getComputedStyle(sc).paddingBottom) || 0;
+  if (panel && panel !== sc && sc.contains(panel)) { const pc = getComputedStyle(panel); air += (parseFloat(pc.paddingBottom) || 0) + (parseFloat(pc.borderBottomWidth) || 0); }
   /* (more than a line of it out of sight: a button drawn a few pixels low while it waits to come in is not "more") */
-  const more = !layer.classList.contains('hide') && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - 8;
+  const more = !layer.classList.contains('hide') && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight - air > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - air - 8;
   let c = winFitS.cues.get(sc);
   if (more && !c) { c = document.createElement('div'); c.className = 'winCue'; c.setAttribute('aria-hidden', 'true'); layer.appendChild(c); winFitS.cues.set(sc, c); }
   if (c) {
@@ -6812,7 +6820,7 @@ function winFitHeld(row, panel, layer) {
       winFitS.watched.add(sc);
       try { new MutationObserver(() => { if (winFitS.due.has(sc)) return; winFitS.due.add(sc); requestAnimationFrame(() => { winFitS.due.delete(sc); winMoreSet(sc); }); }).observe(sc, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) { /* (no observer: read when the window opens and when the page changes size) */ }
     }
-    winMoreSet(sc);
+    winMoreSet(sc, panel);
     return 1;
   }
   /* (the finished card steps its lesson's words down first, as since R91, and KEEPS them at their smallest step where
@@ -6915,8 +6923,8 @@ function winFitHeld(row, panel, layer) {
     }
     lists.forEach((q, i) => { q.scrollTop = at[i]; });
   }
-  if (row.inner) for (const q of panel.querySelectorAll(row.inner)) winMoreSet(q);
-  winMoreSet(sc);
+  if (row.inner) for (const q of panel.querySelectorAll(row.inner)) winMoreSet(q, panel);
+  winMoreSet(sc, panel);
   return k;
 }
 function winFitAll() { let k = 1; for (const row of (HUD_LAYOUT.winfit || [])) { try { k = Math.min(k, winFitOne(row)); } catch (e) { /* (a window that cannot be measured stays as the stylesheet has it) */ } } return k; }

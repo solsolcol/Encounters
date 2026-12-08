@@ -14,7 +14,7 @@ import collections
 import json
 import sys
 
-HARD = ('cut', 'off', 'under', 'meet', 'nocue', 'fold')
+HARD = ('cut', 'off', 'under', 'meet', 'nocue', 'fold', 'falsecue')
 LISTS = {'credits', 'gallery'}   # (pages meant to be read down, which fade their own foot: every other window that scrolls must say so)
 
 
@@ -90,8 +90,10 @@ def main():
                 eg.setdefault(n, (r['v'], '%dx%d' % (r['w'], r['h']), f.get('by')))
         ks = [r.get('winK', 1) for r in read if r.get('winK') is not None]
         sent = [(r.get('minSentence'), r['v'], '%dx%d' % (r['w'], r['h'])) for r in read if r.get('minSentence')]
-        scr = [r for r in read if any(s.get('more', 0) > 20 and not s.get('hidden') for s in r.get('scrolls', []))]
-        said = [r for r in scr if all(s.get('cue') for s in r.get('scrolls', []) if s.get('more', 0) > 20 and not s.get('hidden'))]
+        # (what a box holds out of sight is read by the things in it since build 34: `below`; an older sweep has only `more`)
+        deep = lambda s: s.get('below', s.get('more', 0)) > 20 and not s.get('hidden')
+        scr = [r for r in read if any(deep(s) for s in r.get('scrolls', []))]
+        said = [r for r in scr if all(s.get('cue') for s in r.get('scrolls', []) if deep(s))]
         line = '%-12s %5d cases, %4d with a fault' % (w, len(mine), len(faulty))
         if dnf:
             line += ', %d NOT READ (%s)' % (len(dnf), str(unread(dnf[0]))[:50])

@@ -132,16 +132,31 @@
       press.push({ el, l: q.left, t: q.top, r: q.right, b: q.bottom, s: nm(el) + ' (stays over the page)', out: true, vis: { l: q.left, t: q.top, r: q.right, b: q.bottom } });
     }
     /* DOES A BOX THAT SCROLLS SAY SO? The game's mark for it is looked for where it is laid: over that box's foot */
-    const cues = Array.from(document.querySelectorAll('.winCue.on')).filter(seen).map((c) => c.getBoundingClientRect());
+    /* (THIS window's marks: those of its own layer, and below, only those laid over the foot of a box of ITS OWN that
+       can scroll. The bigger view of an item opens over the bag inside the bag's own layer, and the bag's mark, lit
+       under it and covered by it, was called a mark of the bigger view's: 49 cases of the check's own, seen for what
+       they were in the first picture of one) */
+    const lay0 = root.closest('.layer') || root;
+    const cues = Array.from(document.querySelectorAll('.winCue.on')).filter((c) => lay0.contains(c) && seen(c)).map((c) => c.getBoundingClientRect());
     /* (every box of this window that CAN scroll, kept with its place: asked below whether a mark laid over its foot
        has anything under it) */
     const canScroll = [];
     for (const el of all) { const cs = getComputedStyle(el); if (cs.overflowY === 'auto' || cs.overflowY === 'scroll') { const q = el.getBoundingClientRect(); canScroll.push({ el, l: q.left, r: q.right, foot: Math.min(q.bottom, H) }); } }
+    /* HOW MUCH OF WHAT A BOX HOLDS IS OUT OF SIGHT BELOW ITS FOOT: by the things in it (its words, its buttons, its
+       pictures), the lowest of them against the foot; never by the box's own scroll length, which counts the air at
+       its foot (its padding, a card's padding under its last line) and anything a moving ornament reaches. A box with
+       none of those in it is taken at its scroll length */
+    const pics = all.filter((el) => /^(canvas|img|video)$/i.test(el.tagName)).map((el) => { const q = el.getBoundingClientRect(); return { el, b: q.bottom, w: q.width, h: q.height }; }).filter((x) => x.w >= 12 && x.h >= 12);
+    const belowOf = (el, foot) => {
+      const inside = texts.concat(press.filter((x) => !x.out), pics).filter((x) => x.el !== el && el.contains(x.el));
+      return inside.length ? Math.max.apply(null, inside.map((x) => x.b - foot)) : el.scrollHeight - el.clientHeight - el.scrollTop;
+    };
     for (const sc of scrolls) {
       if (sc.hidden || !sc.el) continue;
       const q = sc.el.getBoundingClientRect(), foot = Math.min(q.bottom, H);
       sc.cue = cues.some((c) => Math.abs(c.bottom - foot) < 6 && c.left < q.right - 4 && c.right > q.left + 4);
-      if (sc.more > 20 && !sc.cue && sc.el.scrollTop + sc.el.clientHeight < sc.el.scrollHeight - 8) faults.push({ kind: 'nocue', what: 'a box that scrolls and does not say so', by: Math.round(sc.more), where: sc.what, box: R({ l: q.left, t: q.top, r: q.right, b: q.bottom }) });
+      sc.below = Math.round(belowOf(sc.el, foot));
+      if (sc.below > 20 && !sc.cue && sc.el.scrollTop + sc.el.clientHeight < sc.el.scrollHeight - 8) faults.push({ kind: 'nocue', what: 'a box that scrolls and does not say so', by: Math.round(sc.more), where: sc.what, box: R({ l: q.left, t: q.top, r: q.right, b: q.bottom }) });
       delete sc.el;
     }
     for (const sc of scrolls) delete sc.el;
@@ -169,15 +184,14 @@
     }
     /* DOES A MARK THAT SAYS "MORE BELOW" HAVE ANYTHING BELOW IT? (the other half of `nocue`; build 32's seal: the
        mark came on over the foot of a list that held nothing more, only the end of an unseen ring's swelling.) A mark
-       is true when it lies over the foot of a box that can scroll AND some words or a button in that box END BELOW
-       THAT FOOT, by more than 8 px (a card swollen by its seal pokes 3 px under its list's foot and is not "more";
-       the least line of words is taller than that); a box with neither words nor a button in it (pictures only) is
-       taken at its word */
+       is true when it lies over the foot of a box that can scroll AND something in that box (words, a button, a
+       picture) ENDS BELOW THAT FOOT, by more than 8 px (a card swollen by its seal pokes 3 px under its list's foot
+       and is not "more"; the least line of words is taller than that) */
     for (const c of cues) {
       const mine = canScroll.filter((b) => Math.abs(c.bottom - b.foot) < 6 && c.left < b.r - 4 && c.right > b.l + 4);
-      const things = texts.concat(press.filter((x) => !x.out));
-      const real = mine.some((b) => { const inside = things.filter((x) => b.el !== x.el && b.el.contains(x.el)); return !inside.length ? (b.el.scrollHeight - b.el.clientHeight > 20) : inside.some((x) => x.b - b.foot > 8); });
-      if (!real) faults.push({ kind: 'falsecue', what: 'a mark that says there is more, over a box with nothing more', by: Math.round(c.height), where: mine.length ? path(mine[0].el) : '(no box that scrolls under it)', box: R({ l: c.left, t: c.top, r: c.right, b: c.bottom }) });
+      if (!mine.length) continue;
+      const real = mine.some((b) => belowOf(b.el, b.foot) > 8);
+      if (!real) faults.push({ kind: 'falsecue', what: 'a mark that says there is more, over a box with nothing more', by: Math.round(c.height), where: path(mine[0].el), box: R({ l: c.left, t: c.top, r: c.right, b: c.bottom }) });
     }
     /* words over words, words over a button that is not theirs */
     const things = texts.map((x) => Object.assign({ k: 'words' }, x)).concat(press.map((x) => Object.assign({ k: 'button' }, x)));
