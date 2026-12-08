@@ -1,0 +1,171 @@
+/* wincheck — ONE WINDOW, READ ON THE PAGE IT IS OPEN ON (docs/HUD-LAYOUT-PLAN.md section 8c; v30.0, 8 Dec 2026, R94: "other
+   custom windows that only appear in very specific chapters ... Check them all thoroughly"). Loaded into the game's page
+   by tools/hud/winsweep.mjs; window.__winCheck(selector) reads the window that selector names and answers with what is
+   wrong with it, found by measure, with no list of what a window holds:
+
+     off     words or a button drawn past the page's edge, with no way to scroll them in
+     cut     words or a button clipped by a box that hides what overflows it (lost: nothing brings them back)
+     scroll  NOT a fault by itself: a box whose content is taller than it and that scrolls (how far), listed so a window
+             that should hold everything at once can be told from one meant to scroll
+     fold    a BUTTON that only scrolling reaches (how far): a fault where it is the window's way on (Continue under
+             the fold of a card nobody knows scrolls), nothing where the window is a list (the credits, the chapters)
+     under   a button that cannot be pressed where it is drawn: something else is on top of its middle
+     meet    two pieces of words, or words and a button, drawn over one another
+     nocue   a box that scrolls with more than a line out of sight and NOTHING TO SAY SO (the game's own mark for it,
+             .winCue.on, is looked for at that box's foot): a fault where the window is not a list
+     small   a button under 40 px on its short side on a touch page (a finger's size)
+     tiny    words under 10 px
+
+   Also answered, for the record: how much smaller the window is drawn (winK, the game's own number for it), its
+   smallest letters (minFont) and the smallest letters of a SENTENCE in it (minSentence: four words or more), so a
+   window fitted by being drawn too small to read is caught by a number, not by somebody looking.
+
+   What it reads: every element of the window that is really shown; of each, the words it holds itself (the boxes of its
+   own text, never its children's) and whether it is something to press. A thing inside a box that scrolls is judged
+   against that box, and is `off` or `cut` only where no scrolling reaches it. */
+(function () {
+  const seen = (el) => {
+    if (typeof el.checkVisibility === 'function') return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || !(parseFloat(cs.opacity) > 0)) return false; }
+    return true;
+  };
+  const nm = (el) => (el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.classList.length ? '.' + Array.from(el.classList).slice(0, 2).join('.') : ''));
+  const R = (q) => [Math.round(q.l), Math.round(q.t), Math.round(q.r - q.l), Math.round(q.b - q.t)];
+  const PRESS = 'button, a[href], input, select, textarea, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])';
+  window.__winCheck = function (sel, o) {
+    o = o || {};
+    const W = window.innerWidth, H = window.innerHeight, root = document.querySelector(sel);
+    if (!root) return { missing: true };
+    if (!seen(root)) return { hidden: true };
+    const path = (el) => { const a = []; for (let e = el; e && e !== root.parentElement && a.length < 3; e = e.parentElement) a.unshift(nm(e)); return a.join(' > '); };
+    const all = [root].concat(Array.from(root.querySelectorAll('*'))).filter(seen);
+    /* WHAT CLIPS A THING, AND WHETHER SCROLLING BRINGS THE REST IN. Walked outward from the thing. A box that scrolls
+       (and really has more than it shows) can bring the thing into itself: from there outward the thing is judged as
+       standing INSIDE that box, so an outer box that hides its overflow (the page itself does) does not count the
+       same pixels again as lost: a first cut did, and called every card that scrolls "cut by the page". A box that
+       hides its overflow loses what is past it for good.
+       `vis`: what can be seen of the thing right now, as nothing is scrolled (null where none of it can) */
+    const reach = (el, q0) => {
+      const q = { l: q0.l, t: q0.t, r: q0.r, b: q0.b }, v = { l: q0.l, t: q0.t, r: q0.r, b: q0.b };
+      let cutX = 0, cutY = 0, scrX = 0, scrY = 0, by = null;
+      for (let a = el.parentElement; a && a.nodeType === 1; a = a.parentElement) {
+        const cs = getComputedStyle(a), ox = cs.overflowX, oy = cs.overflowY;
+        if (ox === 'visible' && oy === 'visible') continue;
+        /* (a thing with no box of its own clips nothing, whatever its overflow says: an inline run of words, or a
+           wrapper laid out as its children alone (display: contents, the gallery's right column on a phone). Read by
+           its client box, which is 0 x 0, the first cut called every word inside one "cut by its whole height") */
+        if (cs.display === 'contents' || cs.display === 'inline' || (a.clientWidth === 0 && a.clientHeight === 0)) continue;
+        const ar = a.getBoundingClientRect(), l = ar.left + a.clientLeft, t = ar.top + a.clientTop, r = l + a.clientWidth, b = t + a.clientHeight;
+        if (ox !== 'visible') {
+          const out = Math.max(0, l - q.l, q.r - r);
+          if (out > 1) { if ((ox === 'auto' || ox === 'scroll') && a.scrollWidth - a.clientWidth > 1) scrX = Math.max(scrX, out); else { cutX = Math.max(cutX, out); by = by || a; } }
+          q.l = Math.min(Math.max(q.l, l), r); q.r = Math.max(Math.min(q.r, r), l); v.l = Math.max(v.l, l); v.r = Math.min(v.r, r);
+        }
+        if (oy !== 'visible') {
+          const out = Math.max(0, t - q.t, q.b - b);
+          if (out > 1) { if ((oy === 'auto' || oy === 'scroll') && a.scrollHeight - a.clientHeight > 1) scrY = Math.max(scrY, out); else { cutY = Math.max(cutY, out); by = by || a; } }
+          q.t = Math.min(Math.max(q.t, t), b); q.b = Math.max(Math.min(q.b, b), t); v.t = Math.max(v.t, t); v.b = Math.min(v.b, b);
+        }
+      }
+      v.l = Math.max(v.l, 0); v.t = Math.max(v.t, 0); v.r = Math.min(v.r, W); v.b = Math.min(v.b, H);
+      return { cutX, cutY, scrX, scrY, offX: Math.max(0, -q.l, q.r - W), offY: Math.max(0, -q.t, q.b - H), by, vis: v.r - v.l > 0.5 && v.b - v.t > 0.5 ? v : null };
+    };
+    const texts = [], press = [], faults = [], scrolls = [];
+    let minFont = 1e9, minFontWhat = '', minSent = 1e9, minSentWhat = '';
+    for (const el of all) {
+      let l = 1e9, t = 1e9, r = -1e9, b = -1e9, str = '';
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        for (const q of rg.getClientRects()) { if (q.width < 0.5 || q.height < 0.5) continue; l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); }
+        str += n.nodeValue.trim() + ' ';
+      }
+      if (r > l) {
+        const fs = parseFloat(getComputedStyle(el).fontSize) || 0;
+        texts.push({ el, l, t, r, b, s: str.trim().slice(0, 48), fs });
+        /* (words drawn inside a picture are sized by the picture: left out of the letters' record) */
+        if (el.namespaceURI === 'http://www.w3.org/1999/xhtml') {
+          if (fs < minFont) { minFont = fs; minFontWhat = str.trim().slice(0, 32); }
+          if (str.trim().split(/\s+/).length >= 4 && fs < minSent) { minSent = fs; minSentWhat = str.trim().slice(0, 32); }
+        }
+      }
+      if (el.matches(PRESS) && !el.disabled) { const q = el.getBoundingClientRect(); if (q.width >= 1 && q.height >= 1) press.push({ el, l: q.left, t: q.top, r: q.right, b: q.bottom, s: (el.textContent || el.getAttribute('aria-label') || nm(el)).replace(/\s+/g, ' ').trim().slice(0, 32) }); }
+      const cs = getComputedStyle(el);
+      if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && el.scrollHeight - el.clientHeight > 1) scrolls.push({ el, what: path(el), more: el.scrollHeight - el.clientHeight, box: [el.clientWidth, el.clientHeight] });
+      else if ((cs.overflowY === 'hidden' || cs.overflowY === 'clip') && el.scrollHeight - el.clientHeight > 2 && el.clientHeight > 0 && !o.quietClip) {
+        /* (a box that hides its overflow and holds more than it shows: only a fault where what is hidden is words or a
+           button, which the per-thing reading below says; noted here with its size for the record) */
+        scrolls.push({ what: path(el), more: el.scrollHeight - el.clientHeight, box: [el.clientWidth, el.clientHeight], hidden: true });
+      }
+    }
+    /* (things that stay over the page beside this window, the round buttons: nothing of the window may be drawn under
+       them. Read for what meets them only) */
+    if (o.extra) for (const el of document.querySelectorAll(o.extra)) {
+      if (root.contains(el) || !seen(el)) continue;
+      const q = el.getBoundingClientRect(); if (q.width < 1 || q.height < 1) continue;
+      press.push({ el, l: q.left, t: q.top, r: q.right, b: q.bottom, s: nm(el) + ' (stays over the page)', out: true, vis: { l: q.left, t: q.top, r: q.right, b: q.bottom } });
+    }
+    /* DOES A BOX THAT SCROLLS SAY SO? The game's mark for it is looked for where it is laid: over that box's foot */
+    const cues = Array.from(document.querySelectorAll('.winCue.on')).filter(seen).map((c) => c.getBoundingClientRect());
+    for (const sc of scrolls) {
+      if (sc.hidden || !sc.el) continue;
+      const q = sc.el.getBoundingClientRect(), foot = Math.min(q.bottom, H);
+      sc.cue = cues.some((c) => Math.abs(c.bottom - foot) < 6 && c.left < q.right - 4 && c.right > q.left + 4);
+      if (sc.more > 20 && !sc.cue && sc.el.scrollTop + sc.el.clientHeight < sc.el.scrollHeight - 8) faults.push({ kind: 'nocue', what: 'a box that scrolls and does not say so', by: Math.round(sc.more), where: sc.what, box: R({ l: q.left, t: q.top, r: q.right, b: q.bottom }) });
+      delete sc.el;
+    }
+    for (const sc of scrolls) delete sc.el;
+    const said = !faults.some((f) => f.kind === 'nocue');
+    const judge = (x, kind) => {
+      const k = reach(x.el, x);
+      if (k.cutX > 1.5 || k.cutY > 1.5) faults.push({ kind: 'cut', what: kind + ' "' + x.s + '"', by: Math.round(Math.max(k.cutX, k.cutY)), where: path(x.el), clip: k.by ? nm(k.by) : '', box: R(x) });
+      else if (k.offX > 1.5 || k.offY > 1.5) faults.push({ kind: 'off', what: kind + ' "' + x.s + '"', by: Math.round(Math.max(k.offX, k.offY)), where: path(x.el), box: R(x) });
+      x.scr = Math.max(k.scrX, k.scrY); x.gone = k.cutX > 1.5 || k.cutY > 1.5 || k.offX > 1.5 || k.offY > 1.5; x.vis = k.vis;
+      /* (a BUTTON that only scrolling reaches: named, so a window whose way on is under its fold can be told from a
+         list that is meant to be scrolled) */
+      if (kind === 'button' && x.scr > 1.5 && !x.gone) faults.push({ kind: 'fold', what: 'button "' + x.s + '"', by: Math.round(x.scr), where: path(x.el), box: R(x), said });
+    };
+    for (const x of texts) { judge(x, 'words'); if (x.fs > 0 && x.fs < 10 && !x.gone) faults.push({ kind: 'tiny', what: 'words "' + x.s + '"', by: Math.round(x.fs * 10) / 10, where: path(x.el), box: R(x) }); }
+    for (const x of press) {
+      if (x.out) continue;
+      judge(x, 'button');
+      if (o.touch && Math.min(x.r - x.l, x.b - x.t) < 39.5) faults.push({ kind: 'small', what: 'button "' + x.s + '"', by: Math.round(Math.min(x.r - x.l, x.b - x.t)), where: path(x.el), box: R(x) });
+      /* can it be pressed where it is drawn? (asked at its middle, where that is on the page and not scrolled away) */
+      const cx = (x.l + x.r) / 2, cy = (x.t + x.b) / 2;
+      if (!x.gone && !(x.scr > 1) && x.vis && cx >= 0 && cx < W && cy >= 0 && cy < H) {
+        const hit = document.elementFromPoint(cx, cy);
+        if (hit && hit !== x.el && !x.el.contains(hit) && !hit.contains(x.el)) faults.push({ kind: 'under', what: 'button "' + x.s + '"', by: 0, where: path(x.el), over: path(hit), box: R(x) });
+      }
+    }
+    /* words over words, words over a button that is not theirs */
+    const things = texts.map((x) => Object.assign({ k: 'words' }, x)).concat(press.map((x) => Object.assign({ k: 'button' }, x)));
+    for (let i = 0; i < things.length; i++) for (let j = i + 1; j < things.length; j++) {
+      const a = things[i], b = things[j];
+      if (!a.vis || !b.vis || a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el) || (a.out && b.out)) continue;
+      /* (by what can be SEEN of each: a card scrolled under the foot of its list does not "meet" the button below the list) */
+      const w = Math.min(a.vis.r, b.vis.r) - Math.max(a.vis.l, b.vis.l), h = Math.min(a.vis.b, b.vis.b) - Math.max(a.vis.t, b.vis.t);
+      /* (a line of words is measured by its line's box, which stands taller than its ink by the letters' own headroom:
+         a big sign's box reaches a little over the small words above it and touches nothing. An overlap shallower
+         than a fifth of the larger letters' size is that headroom) */
+      if (w > 3 && h > Math.max(3, 0.2 * Math.max(a.fs || 0, b.fs || 0))) faults.push({ kind: 'meet', what: a.k + ' "' + a.s + '" x ' + b.k + ' "' + b.s + '"', by: Math.round(w * h), where: path(a.el) + ' | ' + path(b.el), box: R({ l: Math.max(a.vis.l, b.vis.l), t: Math.max(a.vis.t, b.vis.t), r: Math.min(a.vis.r, b.vis.r), b: Math.min(a.vis.b, b.vis.b) }) });
+    }
+    /* the window's own panel: the largest thing in it, other than the layer itself, that draws a face (a background or
+       a border) */
+    let panel = null, pa = 0;
+    for (const el of all) {
+      if (el === root) continue;
+      const cs = getComputedStyle(el), q = el.getBoundingClientRect();
+      const face = (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0;
+      if (face && q.width * q.height > pa && q.width < W * 1.5) { pa = q.width * q.height; panel = el; }
+    }
+    const pq = (panel || root).getBoundingClientRect();
+    /* (the window's own panel past the page's top or left: no scrolling goes there, a card stood in the middle of a
+       page shorter than itself loses its head) */
+    if (panel && (pq.top < -2 || pq.left < -2)) faults.push({ kind: 'off', what: 'the window itself (its top or left edge)', by: Math.round(Math.max(-pq.top, -pq.left)), where: path(panel), box: [Math.round(pq.left), Math.round(pq.top), Math.round(pq.width), Math.round(pq.height)] });
+    let winK = 1;
+    for (const el of [root].concat(Array.from(root.querySelectorAll('*')))) { const v = parseFloat(el.style && el.style.getPropertyValue('--winK')); if (v > 0 && v < winK) winK = v; }
+    return { page: [W, H], panel: [Math.round(pq.left), Math.round(pq.top), Math.round(pq.width), Math.round(pq.height)], panelOff: Math.round(Math.max(0, -pq.left, -pq.top, pq.right - W, pq.bottom - H)),
+      texts: texts.length, press: press.length, winK, minFont: minFont < 1e9 ? Math.round(minFont * 10) / 10 : null, minFontWhat,
+      minSentence: minSent < 1e9 ? Math.round(minSent * 10) / 10 : null, minSentenceWhat: minSentWhat, scrolls, faults: faults.slice(0, 60), nfaults: faults.length };
+  };
+})();

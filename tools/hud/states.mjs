@@ -105,9 +105,9 @@ export const FEW_DESK = [[800, 600], [1280, 720], [1920, 1080]];
 export const UA = 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Mobile Safari/537.36';
 export const HOME = { phone: [390, 844], desk: [1280, 800] };
 /* a page of the fixture chapter in play, the ghost stood down. `touch`: a phone (a touch device), else a desktop */
-export async function openPlay(browser, touch, errs) {
+export async function openPlay(browser, touch, errs, dpr = 1) {
   const [w0, h0] = touch ? HOME.phone : HOME.desk;
-  const ctx = await browser.newContext(touch ? { viewport: { width: w0, height: h0 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, userAgent: UA } : { viewport: { width: w0, height: h0 }, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext(touch ? { viewport: { width: w0, height: h0 }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true, userAgent: UA } : { viewport: { width: w0, height: h0 }, deviceScaleFactor: dpr });
   const p = await ctx.newPage();
   if (errs) p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   p.setDefaultTimeout(120000);
