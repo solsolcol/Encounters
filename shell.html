@@ -2659,11 +2659,20 @@ body.invopen .soundBtn{display:none}
 .titleScrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(ellipse at 50% 42%,rgba(3,4,7,.53) 0%,
     rgba(3,4,7,.71) 45%,rgba(3,4,7,.80) 100%)}
+/* (v30.0, R94: THE TITLE SCREEN HOLDS ITS BUTTONS ON EVERY PAGE. The layer hides what overflows it (for the backdrop,
+   above), and its card had no way to scroll: on a phone turned sideways START GAME was cut off at the page's foot (8 px
+   of it showing on a 740 x 340 page) with Episodes, the controls and Credits below it and no way to reach them; on a
+   short upright page (375 x 553, 320 x 553) Credits and the build's number were cut off. The CARD scrolls now, never
+   taller than its layer, and it is one of the windows main.js fits (src/hudlayout.json `winfit`): drawn smaller where
+   it must be, as far as its words stay readable, then scrolled, with the mark that says so) */
 #title .card{position:relative;z-index:2;
-  max-width:min(600px,100%);text-align:center;margin:auto;padding:0 4px}
+  max-width:min(600px,100%);max-height:100%;overflow-y:auto;text-align:center;margin:auto;padding:0 4px}
 /* the logo sits where the heading was; it carries its own dark haze, so it
-   needs no plate behind it on the title screen's near-black ground */
-#logo{display:block;width:min(100%,600px);height:auto;margin:0 auto 2px}
+   needs no plate behind it on the title screen's near-black ground
+   (v30.0, R94: and on a page far wider than it is tall, a phone turned sideways, it is no taller than two fifths of
+   the page: 92.8vh wide is 40vh tall at its own shape, 1300 by 560. A picture may give up more than words may; on an
+   upright phone and on a desktop the other two limits are the smaller, and nothing changes) */
+#logo{display:block;width:min(100%,600px,92.8vh);width:min(100%,600px,92.8dvh);height:auto;margin:0 auto 2px}
 #title h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
   font-size:clamp(2.2rem,8vw,3.8rem);line-height:1;letter-spacing:-.015em;
   text-wrap:balance;margin-bottom:8px}
@@ -2973,6 +2982,8 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
    seen in its first picture, before it went anywhere) */
 .dclose{min-height:40px/*fixed*/}
 .choice{min-height:40px/*fixed*/;flex-shrink:0}
+/* (and the title screen's three: at its smallest the card drew START GAME 39 px tall and Episodes 36) */
+#startBtn,#newGameBtn,#chaptersBtn{min-height:40px/*fixed*/}
 /* v28.0 (seam 65): the retry card is the lost card's shape over a dimmer veil (the court stays seen behind it) */
 #retryCard{align-items:center;justify-content:center;pointer-events:auto;background:rgba(4,5,8,.72);backdrop-filter:blur(2px);padding:24px}
 #retryCard .card{width:min(560px,100%);max-height:88vh;overflow-y:auto;opacity:1;animation:fadeup .5s var(--ease);text-align:center}

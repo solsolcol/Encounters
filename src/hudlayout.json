@@ -43,7 +43,8 @@
   "#over .card",
   "#retryCard .card",
   "#choose .choBox",
-  "#episode .epCard"
+  "#episode .epCard",
+  "#title .card"
  ],
  "winfit": [
   {
@@ -73,6 +74,9 @@
   },
   {
    "panel": "#episode .epCard"
+  },
+  {
+   "panel": "#title .card"
   },
   {
    "panel": "#inv .invPanel",

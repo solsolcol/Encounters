@@ -6874,8 +6874,12 @@ if (typeof window !== 'undefined') {
       for (const row of (HUD_LAYOUT.winfit || [])) { const p0 = document.querySelector(row.panel), l = p0 && p0.closest('.layer'); if (l && !winFitS.seen.has(l)) { winFitS.seen.add(l); winFitS.mo.observe(l, { attributes: true, attributeFilter: ['class'] }); } }
       winFitS.mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     } catch (e) { /* (no observer: fitted when the page changes size and when a window's words are laid) */ }
+    /* (the title screen is up from the page's first moment: no class changes to say so. Fitted as the page is ready,
+       and again once everything it loads has landed) */
+    winFitAll();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', winWatch); else winWatch();
+  window.addEventListener('load', winFitAll);
 }
 function evStart() {
   const e = ev, host = evEl();

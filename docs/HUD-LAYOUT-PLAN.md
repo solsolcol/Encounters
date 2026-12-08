@@ -429,7 +429,10 @@ showcase (e4c4's amulet in its burst of light), the ledger (a kit verb no chapte
 - `tools/hud/winreport.py`: a sweep read window by window, and against a sweep of the build before (gone, NEW, still
   there); a sentence drawn smaller than before and under 11 px counts as NEW.
 
-**WHAT THE CHECK FOUND ON THE LIVE BUILD (30). None of it new, none of it on a tall phone.**
+**WHAT THE CHECK FOUND ON THE LIVE BUILD (30). None of it new: each is as old as its window.** Of 2,496 phone cases,
+1,345 had something wrong: 170 of 208 on a small phone turned sideways, 100 of 208 on his Samsung page (384 x 650),
+48 of 208 on a tall phone (390 x 844: the finished card's stamp, and the chapters' list scrolling with nothing to
+say so), 9 of 208 on the tallest (430 x 932: the stamp).
 1. THE CHOICE OF ONE (the Sak Yant, the shop's piece): on a page 780 tall or less the list holds more than it shows
    and nothing says so; on his Samsung page (384 x 650) the third Sak Yant is wholly out of sight.
 2. THE DECISION: the sheet rose to "84 px" from the top, the foot of the ONE round button there was when that was
@@ -444,8 +447,13 @@ showcase (e4c4's amulet in its burst of light), the ledger (a kit verb no chapte
    long name.
 7. THE BAG AND THE CHAPTERS' LIST scroll on short pages with nothing to say so (a row cut in half was the only sign).
 8. THE GALLERY: sound, but its photo dots are 12 px across.
-Clean on every page: the pause menu, both questions, the credits, the chapter card, Item Unlocked, the picture, both
-loss cards.
+9. THE TITLE SCREEN: its card could not scroll. On a phone turned sideways START GAME was cut off at the page's foot
+   (8 px of it showing on a 740 x 340 page) with Episodes, the controls and Credits under it and no way to reach
+   them; on a short upright page (375 x 553, 320 x 553) Credits and the build's number were cut off.
+10. THE RUN LOST: its red Lost stamp and its words under the round buttons that stay over its corner; Retry under
+    the fold on short and sideways pages.
+Clean on every page: the pause menu, the new-game question, the credits, the chapter card, Item Unlocked, the
+picture, the fight lost.
 
 **ONE RULE, as built (build 31; main.js `winFitOne`, the registry's `windows` and `winfit`):**
 - A WINDOW IS AT FULL SIZE WHEREVER IT HOLDS EVERYTHING ON ITS PAGE. Where it does not, it is drawn smaller by exactly
@@ -463,8 +471,10 @@ loss cards.
   keeps room for its whole teaching before a letter is typed).
 - `only: "cue"`: a window that is a list (the bag's grid, the chapters) is given the mark and nothing else.
 - Beside the rule: the episode card's five tiles share the card's width; the finished card's stamp stands under its
-  label on a phone; the item view's picture gives up height so its words fit; what a finger presses in the decision
-  keeps 40 px however small the sheet is drawn; the gallery's dots take a press 40 px tall.
+  label on a phone; the item view's picture gives up height so its words fit; the title screen's card scrolls and is
+  fitted like the rest, and its logo is no taller than two fifths of a page far wider than tall; what a finger
+  presses in the decision and on the title keeps 40 px however small it is drawn; the gallery's dots take a press
+  40 px tall.
 - And one of the HUD's own: THE DECISION IS PLAY'S HUD WITH A SHEET OVER ITS FOOT, so the HUD stays placed under it
   (until now every state but play put each thing back to its rest: on a wide page the objective sprang back across the
   SANITY row for as long as a question was up; in the game since build 28).
