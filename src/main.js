@@ -14025,7 +14025,11 @@ function applyText() {
 applyText();
 // the build stamps its own number here — never edited by hand or by the sheet
 const BUILD_VERSION = '__VERSION__';
-{ const v = $('ver'); if (v) v.textContent = 'v' + BUILD_VERSION; }
+/* (v30.0, build 42; Chad, 9 Dec 2026, R111: "And why does the version number not show the build number on the live
+   site?": the build of the chapter in work, written by build.py (BUILD), beside the version under the Credits link
+   and on ?diag: which build a phone has is read off its title screen) */
+const BUILD_NUMBER = '__BUILD__';
+{ const v = $('ver'); if (v) v.textContent = 'v' + BUILD_VERSION + ' · build ' + BUILD_NUMBER; }
 // the two strings that are attributes rather than element text
 (() => {
   const key = $('ikey'); if (key && TEXT['world.interactKey'] !== undefined) key.textContent = T('world.interactKey');
@@ -23604,7 +23608,7 @@ function showDiag() {
   if (document.getElementById('diagBox')) return;
   const rows = [];
   const add = (k, v) => rows.push([k, String(v)]);
-  add('Version', BUILD_VERSION);
+  add('Version', BUILD_VERSION + ', build ' + BUILD_NUMBER);
   add('Browser', navigator.userAgent);
   add('Screen', `${screen.width} x ${screen.height}, pixel ratio ${devicePixelRatio}, window ${innerWidth} x ${innerHeight}`);
   add('Asks for dark', matchMedia('(prefers-color-scheme: dark)').matches ? 'yes' : 'no');

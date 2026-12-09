@@ -17,6 +17,12 @@ base64 bytes (embedded). assetBytes() in main.js is the seam.
 import pathlib, base64, hashlib, json, re, shutil, zipfile
 
 VERSION = "29.1"
+# (v30.0, build 42; Chad, 9 Dec 2026, R111: "And why does the version number not show the build number on the live
+# site?") THE BUILD NUMBER, as the tracker of the chapter in work counts them (docs/V30.0-E5C2-BUILD.md: "Build 42"):
+# shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
+# against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
+# again at 1 with its own version above.
+BUILD = "42"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1270,6 +1276,8 @@ for key in ASSETS:
 assert '__ASSET_MAP_B64__' in bundle, '__ASSET_MAP_B64__ missing from bundle'
 
 bundle = bundle.replace('__VERSION__', VERSION)   # the number shown under Credits
+assert '__BUILD__' in bundle, '__BUILD__ missing from bundle'
+bundle = bundle.replace('__BUILD__', BUILD)        # and the build beside it (R111)
 
 guard = lambda js: js.replace('</script', '<\\/script')   # an inline </script> ends the tag early
 

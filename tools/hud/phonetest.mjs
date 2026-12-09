@@ -127,6 +127,7 @@ for (const name of WANT) {
       if (C.touch) { o.hasTouch = true; o.isMobile = true; }
       const ctx = await b.newContext(o);
       /* (a device with a touch screen has touch events and touch points whatever its browser says of its pointer) */
+      await ctx.addInitScript(() => { try { const was = Element.prototype.requestPointerLock; if (was) Element.prototype.requestPointerLock = function () { window.__lockAsks = (window.__lockAsks || 0) + 1; return was.apply(this, arguments); }; } catch (e) { /* (a page that refuses is read as it is) */ } });
       if (C.fakeTouch) await ctx.addInitScript(() => { try { window.ontouchstart = null; Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 }); } catch (e) { /* (a page that refuses is read as it is) */ } });
       const p = await ctx.newPage(); const errs = [];
       if (C.hints) { const c0 = await ctx.newCDPSession(p); await c0.send('Emulation.setUserAgentOverride', { userAgent: C.ua, userAgentMetadata: C.hints }); }
@@ -148,16 +149,17 @@ for (const name of WANT) {
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
         await p.waitForFunction(() => window.__enc.audio().touchSeen === true, null, { timeout: 15000, polling: 100 }).catch(() => {});
       }
-      /* (IS THE POINTER LOCK ASKED FOR? A real click in the middle of the picture, in plain play: a desktop asks for the
-         lock; anything the game treats as a phone must not, whatever it says of its pointer (the lock on a touch
-         screen swallows the taps meant for the buttons). The asking is counted on the canvas itself, so it does not
-         matter whether this browser would grant it) */
-      let lockAsks = null;
+      /* (IS THE POINTER LOCK EVER ASKED FOR? Counted from before the game's first line (the page's own method, wrapped as
+         the page opens): a desktop asks as play begins and again on a click; anything the game treats as a phone must
+         never ask, whatever it says of its pointer (the lock on a touch screen swallows the taps meant for the
+         buttons). The asking is counted, so it does not matter whether this browser would grant it. A real click in
+         the middle of the picture, in plain play, is made as well. The first cut counted only that click, and a
+         desktop had "none": the lock, refused once as this probe's own scripted Start pressed play, is not asked for
+         again by design) */
       if (name !== 'phone') {
-        await p.evaluate(() => { const c = document.getElementById('scene'); window.__lockAsks = 0; const was = c.requestPointerLock; c.requestPointerLock = function () { window.__lockAsks++; try { return was && was.apply(this, arguments); } catch (e) { return undefined; } }; });
         await p.mouse.click(Math.round(w / 2), Math.round(h * 0.42)).catch(() => {});
         await p.evaluate(() => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res))));
-        lockAsks = await p.evaluate(() => { const n = window.__lockAsks; try { document.exitPointerLock(); } catch (e) {} return n; });
+        await p.evaluate(() => { try { document.exitPointerLock(); } catch (e) {} });
       }
       await enter(p, 'fightParty');
       await run(p, `K.captions([{ at: 0, end: 600000, text: 'I could see. I could hear. I was not the one standing.', sub: 'Master Zavier' }]);`);
@@ -180,7 +182,7 @@ for (const name of WANT) {
           capFont: getComputedStyle(document.querySelector('#caption .capMain') || document.body).fontSize, capFit: document.body.classList.contains('capFit'), obj: bx('#objective .obox') };
       });
       r.before = before;
-      r.lockAsks = lockAsks;
+      r.lockAsks = await p.evaluate(() => window.__lockAsks || 0);
       got[name + ' ' + w + 'x' + h] = r;
       console.log(`${name} ${w}x${h} ${JSON.stringify(r)}`);
       if (errs.length) fail(`${name} ${w}x${h}: the page threw or warned: ${errs.join(' | ')}`);
@@ -213,7 +215,7 @@ const asPhone = (n, w, h, r, ph) => {
 const noMouse = (n, w, h, r) => {
   /* nothing of the mouse's: no key labels or volume slider, and a click on the picture takes no pointer lock */
   if (r.finePtr !== false || r.finePtrOn !== false) fail(`${n} ${w}x${h}: it is given the mouse's key labels and volume slider (finePtr ${r.finePtr}, on the page ${r.finePtrOn})`);
-  if (r.lockAsks) fail(`${n} ${w}x${h}: a click ASKED FOR THE POINTER LOCK on a device treated as a phone (${r.lockAsks} time(s))`);
+  if (r.lockAsks) fail(`${n} ${w}x${h}: THE POINTER LOCK WAS ASKED FOR on a device treated as a phone (${r.lockAsks} time(s))`);
   if (!/thumb/i.test(r.hint || '')) fail(`${n} ${w}x${h}: the walking hint is not the thumbs' ("${r.hint}")`);
 };
 const sizesOf = (n) => (n === 'desk' || CASES[n].desk ? DESK : CASES[n].tab ? TAB : SIZES);
@@ -284,7 +286,7 @@ for (const n of ['lap', 'desk']) if (want(n)) for (const [w, h] of DESK) {
   if (r.touchFirst !== false || r.touchNet !== false || r.compact) fail(`${n} ${w}x${h}: a desktop is drawn as a phone (touchFirst ${r.touchFirst}, net ${r.touchNet}, compact ${r.compact})`);
   /* (and it keeps what a mouse has: the key labels and the slider, the keys' words, and the pointer lock asked for on a click) */
   if (r.finePtr !== true || r.finePtrOn !== true) fail(`${n} ${w}x${h}: a desktop lost the mouse's key labels and volume slider`);
-  if (!r.lockAsks) fail(`${n} ${w}x${h}: a click on the picture no longer asks for the pointer lock`);
+  if (!r.lockAsks) fail(`${n} ${w}x${h}: a desktop never asks for the pointer lock any more`);
   if (/thumb/i.test(r.hint || '')) fail(`${n} ${w}x${h}: a desktop is told to use its thumbs ("${r.hint}")`);
 }
 const nS = Object.keys(SAMSUNGS).filter(want).length;
