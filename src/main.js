@@ -1698,9 +1698,27 @@ document.addEventListener('visibilitychange', () => {
   const at = CANV.freeAt = performance.now();
   setTimeout(() => { if (CANV.freeAt === at && !CANV.lost && document.visibilityState === 'visible') CANV.keep = null; }, 4000);
 });
-canvas.addEventListener('webglcontextlost', () => { CANV.lost = true; }, false);
+canvas.addEventListener('webglcontextlost', () => { CANV.lost = true; ctxGuard(); }, false);
+/* (R122) A GRAPHICS CONTEXT THAT DOES NOT COME BACK. A browser that has lost its graphics process too often may never give
+   the page its context back: the game would stand black for good. Shown, and still without its graphics CTX_GIVEUP ms
+   later, it saves where it is (in play; anywhere else the last save stands) and loads the page again, whose Continue
+   lands where that save is. Asked again each time the page is shown; a context given back in time ends it */
+const CTX_GIVEUP = 12000;
+let ctxGuardT = 0;
+function ctxGuard() {
+  if (ctxGuardT || !OPT.ctxRestore) return;
+  ctxGuardT = setTimeout(function check() {
+    ctxGuardT = 0;
+    let lost = false; try { lost = renderer.getContext().isContextLost(); } catch (e) { lost = false; }
+    if (!lost) return;
+    if (document.visibilityState !== 'visible') { ctxGuardT = setTimeout(check, CTX_GIVEUP); return; }   // (hidden: asked again later)
+    try { autosave(true); } catch (e) { /* (the last save stands) */ }
+    location.reload();
+  }, CTX_GIVEUP);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && CANV.lost) ctxGuard(); });
 canvas.addEventListener('webglcontextrestored', () => {
-  if (!CANV.keep) return;
+  if (!CANV.keep) { CANV.lost = false; return; }
   canvBack();
   /* (again a moment later, and once more: a browser that gives a 2D canvas back after the WebGL context clears it then) */
   setTimeout(() => { canvBack(); }, 500);
@@ -14505,7 +14523,12 @@ function resumeAudio() {
   if (actx && actx.state !== 'running') actx.resume().catch(() => {});
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) return;
+  /* v30.0 (R122, "Its extremely likely for mobile players to keep switching apps in different types of scenarios"): HIDDEN,
+     THE SOUND WAITS WITH THE PICTURE. A browser in the background draws no frame, but it goes on playing a page's sound:
+     a film's music and lines ran on ahead of its stopped picture, a minigame's beat away from its chart, a chapter's rooms
+     heard over the app he switched to. The sound's own clock is stopped as the page hides and started again as it shows
+     (resumeAudio, here and on any press): what was playing goes on from where it was, in step with the picture */
+  if (document.hidden) { if (actx && actx.state === 'running') actx.suspend().catch(() => {}); return; }
   resumeAudio();
   /* v18.5: an event's clock runs on the wall, and a hidden tab draws no frame:
      the first frame back must not charge the gap. Seed the mark again; a
@@ -24203,6 +24226,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                    gl.bindFramebuffer(gl.FRAMEBUFFER, was); gl.deleteFramebuffer(fb);
                    return { textures: n, mb: +(bytes / 1048576).toFixed(1), hash: out };
                  },
+                 actx: () => actx,                                  // (R122: the sound's own clock, read by tools/probes/appswitch.mjs)
                  canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
                  picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
