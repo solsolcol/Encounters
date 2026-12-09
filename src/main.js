@@ -7205,11 +7205,22 @@ function winFitHeld(row, panel, layer) {
       for (const q of lists) { const qb = q.getBoundingClientRect().top + q.clientTop + q.clientHeight - q.scrollTop; for (const c of q.children) { const r = c.getBoundingClientRect(); if (r.height > 0 && r.bottom - q.scrollTop <= qb + 1) n++; } }
       return n;
     };
+    /* (AND IT MAY NOT SQUEEZE ONE OF THEM: on the smallest upright page (320 x 553) the bag's short form showed its
+       four worn slots whole where the full form showed two, and was taken for it, with all ten carried slots pressed
+       into a strip 15 px wide beside them (the windows' sweep, before it went live: "more of them whole" had counted
+       the slots that gained and not the ones that were lost). A short form that draws any counted thing under a
+       finger's size that the full form did not is refused) */
+    const squeezed = () => { if (!row.count) return 0; let n = 0; for (const c of panel.querySelectorAll(row.count)) { const r = c.getBoundingClientRect(); if ((r.width > 0 || r.height > 0) && (r.width < 38 || r.height < 38)) n++; } return n; };
     for (const q of scs) q.scrollTop = 0;
-    const full = whole();
+    const full = whole(), sq0 = squeezed();
     panel.classList.add('winCompact');
     const kc = fit();
-    if (!(whole() > full)) { panel.classList.remove('winCompact'); k = fit(); }
+    /* (AND WHERE BOTH FORMS SHOW AS MANY, THE ONE DRAWN LARGER, for a window whose short form leaves nothing out
+       (`compact: true`): on 844 x 390 a decision of four one-line answers showed all four in its full form drawn
+       at three quarters, a pixel of its foot out of sight; its short form shows the same four at full size and
+       holds everything. "More of them whole" alone kept the small one) */
+    const wC = whole(), better = wC > full || (row.compact === true && wC === full && kc > k + 0.02 && !(need() > allowed() + 0.5));
+    if (!better || squeezed() > sq0) { panel.classList.remove('winCompact'); k = fit(); }
     else {
       k = kc;
       if (more && more.scrollHeight - more.clientHeight > 1) { const h = more.offsetHeight; more.classList.add('tight'); more.style.minHeight = h + 'px'; }
