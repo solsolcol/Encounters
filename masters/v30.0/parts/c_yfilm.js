@@ -816,7 +816,19 @@
     }
 
     /* C · "Just throw it away." */
+    /* (R115) u52lidrat's own bursts (the strongest 20 ms frames' onsets in its file, in seconds from its cue at T.drop + 0.6):
+       each lifts the shut lid a few degrees and lets it drop, as something pushing from inside would */
+    const LIDRAT = [0.06, 0.28, 1.84, 2.26, 2.58];
+    function lidRat(s) { let k = 0; for (const b of LIDRAT) { const u = s - b; if (u >= 0 && u < 0.16) k = Math.max(k, 0.05 * Math.sin(Math.PI * u / 0.16)); } return k; }
+    /* (R115) the lane lamp catching from the cold gust on: in steps of a fourteenth of a second, a hash of the step deciding
+       whether it is dipped (often in the first 2.6 s of the pressure, now and then after it) */
+    const flickH = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    let cLane = 1;                                                                  // (the lane lamp's level the film last set)
+    function laneFlick(t) { if (t < T52C.press - 0.1 || t >= T52C.fetch) return 1; const n = Math.floor((t - T52C.press + 0.1) * 14), w = t < T52C.press + 2.6 ? 0.45 : 0.12;
+      return flickH(n) < w ? Math.round((0.2 + 0.35 * flickH(n + 97)) * 20) / 20 : 1; }
+    let T52C = null;
     function endC(T) {
+      T52C = T;
       const BIN = { x: 0.35, z: LANE.z1 - 0.5 }, DLANE = { x: 1.0, z: LANE.z1 - 1.05 };
       const LANEEYE = [-0.1, GY_LANE + 1.55, LANE.z1 - 2.7];
       const keys = [
@@ -829,7 +841,10 @@
         { t: T.press, name: 'drop2', eye: [BIN.x - 0.5, GY_LANE + 1.98, BIN.z - 0.97], at: [BIN.x, GY_LANE + 1.0, BIN.z], fp: 44, fd: 36 },
         /* the pressure: the lens trembling, closing in on him */
         { t: T.press, name: 'press', eye: [LANEEYE[0] + 0.15, LANEEYE[1], LANEEYE[2] + 0.45], at: [DLANE.x - 0.05, GY_LANE + 1.5, DLANE.z], fp: 42, fd: 35, cut: true },
-        { t: T.fetch, name: 'press2', eye: [LANEEYE[0] + 0.3, LANEEYE[1] - 0.02, LANEEYE[2] + 0.7], at: [DLANE.x - 0.05, GY_LANE + 1.52, DLANE.z], fp: 38, fd: 32 },
+        { t: T.dr52ec2 - 0.4, name: 'press2', eye: [LANEEYE[0] + 0.24, LANEEYE[1] - 0.015, LANEEYE[2] + 0.62], at: [DLANE.x - 0.05, GY_LANE + 1.51, DLANE.z], fp: 39, fd: 33 },
+        /* (R115) Darren close as he is sick, three-quarters before him (his face toward the bin) */
+        { t: T.dr52ec2 - 0.4, name: 'sick', eye: [DLANE.x - 1.05, GY_LANE + 1.55, DLANE.z + 0.11], at: [DLANE.x, GY_LANE + 1.47, DLANE.z], fp: 38, fd: 32, cut: true },
+        { t: T.fetch, name: 'sick2', eye: [DLANE.x - 0.97, GY_LANE + 1.55, DLANE.z + 0.1], at: [DLANE.x, GY_LANE + 1.47, DLANE.z], fp: 36, fd: 30 },
         /* it comes back up out of the bin */
         { t: T.fetch, name: 'bin', eye: [BIN.x + 0.85, GY_LANE + 1.55, BIN.z - 0.35], at: [BIN.x, GY_LANE + 1.15, BIN.z], fp: 42, fd: 35, cut: true },
         { t: T.call, name: 'bin2', eye: [BIN.x + 0.8, GY_LANE + 1.55, BIN.z - 0.32], at: [BIN.x + 0.2, GY_LANE + 1.35, BIN.z - 0.1], fp: 44, fd: 36 },
@@ -838,13 +853,16 @@
         { t: T.shelf, name: 'call2', eye: [DLANE.x - 0.33, GY_LANE + 1.6, DLANE.z - 1.15], at: [DLANE.x, GY_LANE + 1.42, DLANE.z], fp: 47, fd: 39 },
         /* inside: on the top shelf, away from everything */
         { t: T.shelf, name: 'shelf', eye: [-1.35, 1.55, -3.95], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 30, fd: 25, cut: true },
-        { t: T.sleep, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
-        /* Darren on the bench, asleep at last */
+        { t: T.bench, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
+        /* (R115) Darren on the bench, awake and still shaking: across the table from his chair (ending A's own framing of him) */
+        { t: T.bench, name: 'bench', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
+        { t: T.sleep, name: 'bench2', eye: [TABLE_EYE[0] + 0.12, 1.16, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 44, fd: 37 },
+        /* Darren on the bench, asleep at last (cut in the dip to black: a later hour) */
         { t: T.sleep, name: 'sleep', eye: [0.45, 1.5, -0.6], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
         { t: T.end, name: 'sleep2', eye: [0.5, 1.5, -0.66], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 43, fd: 36 }
       ];
       return {
-        begin(api, s) { F1.s = s; F1.film = 'endC'; F1.lit = ''; F1.api = api; noHands(); endBase(); WORLD.amuletAt('none'); if (WORLD.clock) WORLD.clock('11:25'); },
+        begin(api, s) { F1.s = s; F1.film = 'endC'; F1.lit = ''; F1.api = api; noHands(); endBase(); WORLD.amuletAt('none'); if (WORLD.clock) WORLD.clock('11:25'); cLane = 1; WORLD.light('lane', null); },
         frame(t) {
           xtraFilm('endC', t);
           noHands();
@@ -852,8 +870,19 @@
           f1Look(lane ? 'LANE' : 'CAFE');
           if (WORLD.clock) WORLD.clock(t >= T.sleep ? '1:40' : '11:30');
           WORLD.amuletAt(lane ? 'none' : 'top');
+          /* (R115) the back door they came out by, swinging shut behind them on its sound (u52bdoor's shut 2.0 s in) */
+          if (WORLD.backDoor) WORLD.backDoor(0.75 * (1 - smo(c01((t - 0.4) / 1.6))));
+          /* (R115) the lane's one lamp catching as the cold comes (its painted light and pools dipped by WORLD.light, a pure
+             function of the film's clock; set only when it changes, and given back) */
+          { const k = lane ? laneFlick(t) : 1; if (k !== cLane) { WORLD.light('lane', k === 1 ? null : k); cLane = k; } }
           if (lane) { if (t < T.call) darrenStands(t, DLANE.x, DLANE.z, BIN.x, BIN.z); else darrenStands(t, DLANE.x, DLANE.z, DLANE.x - 0.3, DLANE.z - 2); }
-          else darrenSits(t, [], t >= T.sleep - 0.1 ? 1 : 0);   // (R74: asleep inside the shelf's shot, before the cut to him)
+          else {
+            /* (R115) awake on the bench and still shaking, saying so (a tremor of millimetres on his whole body, never a bone
+               bent: the hands' rule), then asleep from the dip to black on */
+            darrenSits(t, [[T.dr52ec3, SECS.dr52ec3]], t >= T.sleep - 0.05 ? 1 : 0);
+            const P = cast.darren;
+            if (P && P.ready && t >= T.bench - 0.3 && t < T.sleep) { P.group.position.x += 0.0028 * Math.sin(t * 43.0); P.group.position.z += 0.0022 * Math.sin(t * 37.0 + 1.3); }
+          }
           /* the pressure: the picture pressed in from the edges, the lens trembling with it */
           const pr = f1Env(t, T.press, T.fetch + 0.8, 0.8, 1.2);
           if (kit && kit.press) kit.press(0.55 * pr, { cine: true });
@@ -864,23 +893,61 @@
              above the frame, the lid comes down on it (u52bin at T.drop + 0.35, as the sound was written), and at the cut to the
              bin again (T.fetch) the lid is open and it rises out through the open top. It went through the shut lid before */
           const lidU = c01((t - T.drop - 0.05) / 0.3);                     // (the lid falling shut: faster as it goes)
-          if (WORLD.binLid) WORLD.binLid(!lane ? 0 : t < T.drop + 0.05 ? 1 : t < T.fetch ? 1 - lidU * lidU : 1);
+          /* (R115) shut, it knocks by itself on u52lidrat's own bursts (LIDRAT); at the fetch it is flipped open again on
+             u52binopen's knock (its sound at T.fetch + 0.1, the knock 0.3 s in) */
+          if (WORLD.binLid) WORLD.binLid(!lane ? 0 : t < T.drop + 0.05 ? 1 : t < T.fetch + 0.1 ? (1 - lidU * lidU) + lidRat(t - T.drop - 0.6) : smo(c01((t - T.fetch - 0.1) / 0.3)));
           const a = things.amulet;
           if (a && lane) {
             /* (R48's debug: after the drop it was taken away, and came back 0.4 s into the fetch's shot in the air over the bin;
                now it lies where it fell, in the bin, and rises out of it from there) */
             if (t >= T.drop - 0.55 && t < T.fetch + 0.3) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.75 - 1.4 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
-            else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 0.3) / 1.6)); a.visible = true; a.position.set(BIN.x + 0.03 + 0.37 * u, GY_LANE + 0.35 + 1.07 * u, BIN.z - 0.02 - 0.18 * u); a.rotation.set(0.5 * (1 - u), 1.2 + 0.4 * u, 0.3 * (1 - u)); }
+            else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 2.0) / 1.4)); a.visible = true; a.position.set(BIN.x + 0.03 + 0.37 * u, GY_LANE + 0.35 + 1.07 * u, BIN.z - 0.02 - 0.18 * u); a.rotation.set(0.5 * (1 - u), 1.2 + 0.4 * u, 0.3 * (1 - u)); }
             else a.visible = false;
           }
-          /* his phone to Pho */
-          if (t >= T.call - 0.2 && t < T.shelf - 0.2) { phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.call + 0.2) / 0.5))) - 0.36 * smo(c01((t - T.shelf + 0.7) / 0.5)), -0.43, false, 0.2);
-            phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:31' }); }
+          /* (R115) on the top board: set down there, its click as it comes to rest (u52case at T.shelf + 1.26, the click 0.34 s in) */
+          if (a && !lane) { const u = smo(c01((t - T.shelf - 0.6) / 1.0)); a.position.y += 0.12 * (1 - u); }
+          /* his phone to Pho: (R115) a VIDEO call as the night's call was, ringing out to Thailand, then Pho live in his room as
+             his own phone sees him (phvDraw), the lane behind it; lowered as he answers */
+          if (t >= T.call - 0.2 && t < T.shelf - 0.2) { phone2At(true, 0.02, -0.115 - 0.22 * (1 - smo(c01((t - T.call + 0.2) / 0.5))) - 0.36 * smo(c01((t - T.shelf + 0.7) / 0.5)), -0.45, false, 0.18);
+            if (t < T.call + 1.4) phone2Screen('calling', { name: 'Grandmaster Pho', initials: 'GP', sub: 'Video calling…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:31' });
+            else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(t - T.call - 1.4) }); }
           else phone2At(false);
+          if (t >= T.call + 1.2 && t < T.shelf) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ec1, SECS.ph52ec1, 'Sitting_Answering_Questions', 0.6]]);
           f1Levels();
         },
-        end() { F1.film = ''; phone2Off(); if (kit && kit.press) kit.press(0); if (WORLD.binLid) WORLD.binLid(0); }
+        end() { F1.film = ''; phone2Off(); if (kit && kit.press) kit.press(0); if (WORLD.binLid) WORLD.binLid(0); if (WORLD.backDoor) WORLD.backDoor(0); WORLD.light('lane', null); cLane = 1; }
       };
+    }
+
+    /* (R116, 9 Dec 2026: "Option d , when player runs back to the shop, it should have a more natural camera shake and bob that looks
+       like running"): HIS HEAD AS A RUNNER'S, in time with the running feet heard. RUN_STEPS are u52run's own footfalls, read off
+       its file (the strongest strikes of its 20 ms envelope, every 0.30 to 0.32 s: a sprint's 3.2 steps a second), in seconds
+       from the sound's start, which is the run shot's (cued at T.run). At each footfall the head drops to its lowest just after it
+       (the knee taking the weight), with a jolt as the foot lands; the push-off lifts it to its highest in the flight between;
+       it sways toward the foot it stands on, a step to the left and a step to the right, rolling with the sway; a small nod at
+       each landing; the hands' small unsteadiness on top. Laid on the shot's own track as offsets in the lens's own frame, eased
+       in over its first quarter second and out before the cut: a smooth function of the film's clock (v6.4), and nothing kept
+       between frames (f1Track writes the lens whole every frame). Then at the glass, out of breath: the chest heaving, slower,
+       dying away */
+    const RUN_STEPS = [0.045, 0.339, 0.659, 0.978, 1.292, 1.581, 1.901, 2.200, 2.509, 2.819, 3.123, 3.432, 3.737, 4.026];
+    const _rbF = new THREE.Vector3(), _rbR = new THREE.Vector3();
+    function runHead(s, dur) {
+      const S = RUN_STEPS; let i = 0; while (i < S.length - 1 && s >= S[i + 1]) i++;
+      const pre = s < S[0], a = pre ? S[0] - 0.31 : S[i], b = pre ? S[0] : (i < S.length - 1 ? S[i + 1] : S[i] + 0.31);
+      const u = c01((s - a) / Math.max(0.05, b - a)), side = ((pre ? i + 1 : i) & 1) ? 1 : -1, since = s - a;
+      const env = smo(c01(s / 0.25)) * (1 - smo(c01((s - dur + 0.12) / 0.12)));
+      const up = -0.030 * Math.cos(2 * Math.PI * (u - 0.12)) - 0.012 * Math.exp(-since / 0.035) * (1 - Math.exp(-since / 0.008));
+      const lat = 0.022 * side * Math.sin(Math.PI * u), fwd = 0.010 * Math.sin(2 * Math.PI * (u - 0.2));
+      const roll = 0.021 * side * Math.sin(Math.PI * u + 0.3), nod = -0.013 * Math.exp(-since / 0.06) + 0.004 * Math.cos(2 * Math.PI * (u - 0.12));
+      const sway = 0.007 * side * Math.sin(Math.PI * u), shake = 0.0022 * Math.sin(s * 45.9) + 0.0016 * Math.sin(s * 69.7 + 1.3);
+      const yw = yaw.rotation.y;
+      _rbF.set(-Math.sin(yw), 0, -Math.cos(yw)); _rbR.set(Math.cos(yw), 0, -Math.sin(yw));
+      yaw.position.addScaledVector(_rbR, lat * env).addScaledVector(_rbF, fwd * env); yaw.position.y += up * env;
+      yaw.rotation.y += (sway + 0.6 * shake) * env; pitch.rotation.x += (nod + shake) * env; camera.rotation.z += roll * env;
+    }
+    function breathHead(s) {
+      const env = smo(c01(s / 0.2)) * Math.exp(-s / 3.0), w = 2 * Math.PI * s / 1.05;
+      yaw.position.y += -0.012 * Math.cos(w) * env; pitch.rotation.x += 0.008 * Math.sin(w) * env;
     }
 
     /* D · "Leave it to me. I'll challenge it myself, right now." (R75, 7 Dec 2026: "option 4 should not be to keep it, but to
@@ -950,14 +1017,25 @@
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
           f1Track(t, keys);
+          /* (R116) the run back: his head as a runner's; at the glass, out of breath */
+          if (t >= T.run && t < T.glass) runHead(t - T.run, T.glass - T.run);
+          else if (t >= T.glass && t < T.inside) breathHead(t - T.glass);
+          /* (R116) Grandmaster Pho in his room, alive on the video call (his own phone's camera draws him there: phvDraw) */
+          if (t >= T.inside) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ed1, SECS.ph52ed1, 'Sitting_Answering_Questions', 0.6], [T.ph52ed2, SECS.ph52ed2, 'Sitting_Answering_Questions', 0.6]]);
           /* his phone: Darren calling at the stop; held to Darren on the floor while Pho murmurs */
           /* (R48's debug: the phone came up from 7 cm inside the frame's foot, and went 0.2 s before the cut to the run, then came
              and went at his side in the middle of a shot: each now rises in from under the frame and goes on the cut or down out
              of it, as a hand brings a phone up and lowers it: v24.12) */
           if (t >= T.ring - 0.2 && t < T.run) { phone2At(true, 0.02, -0.11 - 0.2 * (1 - smo(c01((t - T.ring + 0.2) / 0.5))), -0.43, false, 0.2);
-            phone2Screen(t < T.dr52ed2 - 0.3 ? 'incoming' : 'live', { name: 'Darren', initials: 'D', sub: t < T.dr52ed2 - 0.3 ? 'Incoming call…' : 'On a call', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:41' }); }
-          else if (t >= T.murmur - 0.2 && t < T.zv52ed1) { const up = smo(c01((t - T.murmur + 0.2) / 0.5)) * (1 - smo(c01((t - T.zv52ed1 + 0.6) / 0.6)));
-            phone2At(true, 0.055, -0.13 - 0.2 * (1 - up), -0.47, true, 0.35); phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:46' }); }
+            /* (R117: and once the line drops, the call's end on its screen) */
+            phone2Screen(t < T.dr52ed2 - 0.3 ? 'incoming' : 'live', { name: 'Darren', initials: 'D', sub: t < T.dr52ed2 - 0.3 ? 'Incoming call…' : t < T.drop ? 'On a call' : 'Call ended', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:41' }); }
+          /* (R116, 9 Dec 2026: "when the phone call to pho shows up, the screen is black, it should have something on the screen": it
+             was held out to Darren, its back to the lens. Now a VIDEO call, the phone up before him, its screen to him: ringing out
+             to Thailand, then Pho live in his room as his own phone sees him, Darren on the floor beyond it) */
+          else if (t >= T.inside + 0.3 && t < T.zv52ed1) { const up = smo(c01((t - T.inside - 0.3) / 0.5)) * (1 - smo(c01((t - T.zv52ed1 + 0.6) / 0.6)));
+            phone2At(true, 0.02, -0.115 - 0.22 * (1 - up), -0.45, false, 0.18);
+            if (t < T.murmur) phone2Screen('calling', { name: 'Grandmaster Pho', initials: 'GP', sub: 'Video calling…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:46' });
+            else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(t - T.murmur) }); }
           else phone2At(false);
           f1Levels();
         },

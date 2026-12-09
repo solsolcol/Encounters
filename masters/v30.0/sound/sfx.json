@@ -203,12 +203,12 @@
  },
  {
   "name": "u52case",
-  "secs": 1.2,
+  "secs": 1,
   "loop": false,
   "takes": 2,
   "infl": 0.5,
-  "where": "the confession: the amulet in its clear plastic case set on the table",
-  "prompt": "A small clear plastic amulet case set down on a wooden table, a light hard plastic click."
+  "where": "R115 (9 Dec 2026): ending C, the amulet in its case set on the high shelf in the back room (before: the confession's case on the table, never made)",
+  "prompt": "A small clear plastic amulet case set down on a high wooden shelf, a light hard click. Close, quiet room."
  },
  {
   "name": "u52napkin",
@@ -227,6 +227,69 @@
   "infl": 0.5,
   "where": "ending C: the lid of a large rubbish bin in the back lane, lifted and dropped",
   "prompt": "The heavy plastic lid of a large wheeled rubbish bin lifted and dropped shut in an outdoor lane, a hollow bang."
+ },
+ {
+  "name": "u52bdoor",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "R115 (9 Dec 2026): ending C, the cafe's back door pushed open into the lane and swinging shut behind him",
+  "prompt": "A heavy metal back door of a small shop pushed open into a narrow lane at night, its hinges creaking, then swinging shut behind with a dull metal clang. Close, no voices."
+ },
+ {
+  "name": "u52binopen",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "R115 (9 Dec 2026): ending C, the bin's lid flipped open (Darren)",
+  "prompt": "The heavy plastic lid of a large wheeled rubbish bin flipped open in an outdoor lane, a hollow plastic knock as it falls back against the bin. Close, no voices."
+ },
+ {
+  "name": "u52throw",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "R115 (9 Dec 2026): ending C, the amulet in its case thrown into the bin",
+  "prompt": "A small hard plastic amulet case tossed into a large half-empty plastic wheelie bin: it clatters against the hollow plastic wall and lands on plastic rubbish bags. Close, no voices."
+ },
+ {
+  "name": "u52retch",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "R115 (9 Dec 2026): ending C, Darren retching, sick the moment it is gone",
+  "prompt": "A man retching and gagging from nausea, one dry heave and a weak cough, close, no words."
+ },
+ {
+  "name": "u52rummage",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "R115 (9 Dec 2026): ending C, Darren digging the case back out of the bags",
+  "prompt": "Rummaging quickly through plastic rubbish bags inside a wheelie bin, plastic rustling and crinkling, close, no voices."
+ },
+ {
+  "name": "u52gust",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "R115 (9 Dec 2026): ending C, a cold gust down the lane as he turns sick",
+  "prompt": "A sudden cold gust of wind down a narrow back lane at night, a loose zinc sheet rattling and an empty can rolling on concrete. No voices."
+ },
+ {
+  "name": "u52lidrat",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "infl": 0.5,
+  "where": "R115 (9 Dec 2026): ending C, the bin's closed lid rattling by itself while the amulet is inside",
+  "prompt": "The plastic lid of a closed rubbish bin rattling and knocking by itself in short bursts, as if something inside were pushing it. Close, no voices."
  },
  {
   "name": "u52msg",

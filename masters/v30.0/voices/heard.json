@@ -322,5 +322,37 @@
  "zv52ed0": {
   "take": "a",
   "heard": "Whatever you are, leave him alone. Go back to wherever you came from."
+ },
+ "dr52ec1": {
+  "take": "c",
+  "heard": "Okay, true already. I don't want this thing in my shop anymore."
+ },
+ "dr52ec2": {
+  "take": "b",
+  "heard": "Bro, I feel like vomiting."
+ },
+ "zv52ec2": {
+  "take": "b",
+  "heard": "Darren hey look at me"
+ },
+ "zv52ec3": {
+  "take": "a",
+  "heard": "No, we can't leave it in there."
+ },
+ "zv52ec4": {
+  "take": "a",
+  "heard": "Okay, bringing it in now."
+ },
+ "dr52ec3": {
+  "take": "a",
+  "heard": "My hand still cannot stop shaking."
+ },
+ "zv52ec5": {
+  "take": "c",
+  "heard": "I'm here. Just close your eyes."
+ },
+ "zv52ed2": {
+  "take": "a",
+  "heard": "Darren? DARREN!"
  }
 }

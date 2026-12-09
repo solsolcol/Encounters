@@ -270,6 +270,42 @@
   "text": "I'd asked Pho to step in, and then I tried to go around him. I should have let him finish first."
  },
  {
+  "key": "dr52ec1",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[determined] Okay. Throw already. I don't want this thing in my shop anymore.",
+  "text": "Okay. Throw already. I don't want this thing in my shop anymore."
+ },
+ {
+  "key": "dr52ec2",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[nauseous] Eh... bro... I feel like vomiting.",
+  "text": "Eh... bro... I feel like vomiting."
+ },
+ {
+  "key": "zv52ec2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[alarmed] Darren? Hey. Look at me.",
+  "text": "Darren? Hey. Look at me."
+ },
+ {
+  "key": "zv52ec3",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[determined] No. We can't leave it in there.",
+  "text": "No. We can't leave it in there."
+ },
+ {
   "key": "ph52ec1",
   "speaker": "ph",
   "voice_id": "xYmBpJREC3WfqEFpbPvO",
@@ -277,6 +313,33 @@
   "takes": 3,
   "prompt": "[stern] Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back.",
   "text": "Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back."
+ },
+ {
+  "key": "zv52ec4",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[serious] Okay. Bringing it in now.",
+  "text": "Okay. Bringing it in now."
+ },
+ {
+  "key": "dr52ec3",
+  "speaker": "dr",
+  "voice_id": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[weak] My hands still cannot stop shaking.",
+  "text": "My hands still cannot stop shaking."
+ },
+ {
+  "key": "zv52ec5",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[gentle] I'm here. Just close your eyes.",
+  "text": "I'm here. Just close your eyes."
  },
  {
   "key": "zv52ec1",
@@ -313,6 +376,15 @@
   "takes": 3,
   "prompt": "[frightened] Bro, I don't feel so good. I think it's...",
   "text": "Bro, I don't feel so good. I think it's..."
+ },
+ {
+  "key": "zv52ed2",
+  "speaker": "zv",
+  "voice_id": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "takes": 3,
+  "prompt": "[alarmed] Darren? Darren!",
+  "text": "Darren? Darren!"
  },
  {
   "key": "ph52ed1",

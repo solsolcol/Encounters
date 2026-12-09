@@ -295,12 +295,68 @@
       "secs": 6.25
     },
     {
+      "key": "dr52ec1",
+      "who": "dr",
+      "at": "endC",
+      "where": "ending C (R115, 9 Dec 2026): Darren at the bin in the back lane, the lid up, as he throws it in",
+      "text": "Okay. Throw already. I don't want this thing in my shop anymore.",
+      "secs": 3.79
+    },
+    {
+      "key": "dr52ec2",
+      "who": "dr",
+      "at": "endC",
+      "where": "ending C (R115): Darren, the moment after the lid comes down, sick",
+      "text": "Eh... bro... I feel like vomiting.",
+      "secs": 3.57
+    },
+    {
+      "key": "zv52ec2",
+      "who": "zv",
+      "at": "endC",
+      "where": "ending C (R115): to Darren, alarmed, as he retches",
+      "text": "Darren? Hey. Look at me.",
+      "secs": 2.49
+    },
+    {
+      "key": "zv52ec3",
+      "who": "zv",
+      "at": "endC",
+      "where": "ending C (R115): at the bin, as he gets it back out",
+      "text": "No. We can't leave it in there.",
+      "secs": 2.57
+    },
+    {
       "key": "ph52ec1",
       "who": "ph",
       "at": "endC",
       "where": "ending C: Pho on the phone, the amulet back out of the bin",
       "text": "Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back.",
       "secs": 10.61
+    },
+    {
+      "key": "zv52ec4",
+      "who": "zv",
+      "at": "endC",
+      "where": "ending C (R115): his answer to Grandmaster Pho on the call",
+      "text": "Okay. Bringing it in now.",
+      "secs": 1.77
+    },
+    {
+      "key": "dr52ec3",
+      "who": "dr",
+      "at": "endC",
+      "where": "ending C (R115): Darren on the bench, still shaking",
+      "text": "My hands still cannot stop shaking.",
+      "secs": 2.16
+    },
+    {
+      "key": "zv52ec5",
+      "who": "zv",
+      "at": "endC",
+      "where": "ending C (R115): his answer, beside him",
+      "text": "I'm here. Just close your eyes.",
+      "secs": 2.41
     },
     {
       "key": "zv52ec1",
@@ -335,6 +391,14 @@
       "text": "Bro, I don't feel so good. I think it's...",
       "note": "the change in his voice is SOUND's and FILMS' (the plan's 8 D): the words as written",
       "secs": 3.2
+    },
+    {
+      "key": "zv52ed2",
+      "who": "zv",
+      "at": "endD",
+      "where": "ending D (R117, 9 Dec 2026): into the phone at the bus stop, as Darren's call goes dead",
+      "text": "Darren? Darren!",
+      "secs": 1.85
     },
     {
       "key": "ph52ed1",

@@ -118,6 +118,8 @@ masters/*/src/*.fbx
 
 # v26.0: the four sounds made in code are remade from their seeds (masters/v26.0/sound/synth.py; sound.sh does it when they are absent)
 masters/v26.0/sound/made/
+# v30.0 (R117): a tone made by number is remade by its script (masters/v30.0/sound/hangup.py writes its wav here)
+masters/v30.0/sound/made/
 
 # v28.0: a recipe's temporary folder (the voices' chain writes its levelled wavs here and remakes them): never committed
 masters/*/voices/_tmp/

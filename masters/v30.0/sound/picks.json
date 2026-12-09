@@ -69,8 +69,11 @@
   "why": "a: 78 % where a phone plays, loudest 50 ms -17.1 dBFS (others, phone/loudest: b 0.72/-18.0); its 0.25 s silent head cut"
  },
  "u52case": {
-  "kind": "notmade",
-  "why": "NOT MADE: the amulet case set on the table: u52glass (a set-down on the same table) stands in"
+  "kind": "fx",
+  "take": "u52case_a",
+  "where": "R115 (9 Dec 2026): ending C, the amulet in its case set on the high shelf in the back room (before: the confession's case on the table, never made)",
+  "hit": 0.34,
+  "why": "a: 87 % where a phone plays, loudest 50 ms -16.2 dBFS (others, phone/loudest: b 0.90/-17.7)"
  },
  "u52chairs": {
   "kind": "notmade",
@@ -381,7 +384,8 @@
   "where": "R62 (7 Dec 2026): ending A, his message to Pho typed on his phone's keyboard",
   "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
   "hit": 0.64,
-  "why": "a: 100 % where a phone plays, loudest 50 ms -20.3 dBFS (others, phone/loudest: b 1.00/-20.9, c 0.99/-24.3); its 0.15 s silent head cut"
+  "why": "a: 100 % where a phone plays, loudest 50 ms -20.3 dBFS (others, phone/loudest: b 1.00/-20.9, c 0.99/-24.3); its 0.15 s silent head cut; it ended on its own sound: its last 0.2 s faded",
+  "tail": 0.2
  },
  "u52m5teach": {
   "kind": "music",
@@ -397,5 +401,64 @@
   "where": "M2b Dread (R64, 7 Dec 2026): dramatic suspense from the end of the turn (his eyes rolled up) into KEEP HIM SAFE, until he lays Darren down (a loop)",
   "why": "b: 24 % where a phone plays, median -16.1 dBFS, holes in its body none (a 4 %, holes none, c 7 %, holes none); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade); HARM laid in at encode (24 % for a phone: its drum and drone under 150 Hz, which a phone speaker cannot play)",
   "harm": true
+ },
+ "u52hangup": {
+  "kind": "fx",
+  "take": "u52hangup_a",
+  "level": -16,
+  "where": "R117 (9 Dec 2026): ending D, Darren's call at the bus stop cut off mid-word: the line breaking up, then the dead line's tone at his ear",
+  "why": "MADE, NOT GENERATED (masters/v30.0/sound/hangup.py): a network's tone is a pure tone; 425 Hz, Singapore's, four times 0.25 s on and off after a 60 ms crackle, through the phone's band; levelled as a one-shot at -16 (the phone copies' own level)"
+ },
+ "u52bdoor": {
+  "kind": "fx",
+  "take": "u52bdoor_b",
+  "where": "R115 (9 Dec 2026): ending C, the cafe's back door pushed open into the lane and swinging shut behind him",
+  "hit": 2.0,
+  "why": "b: 88 % where a phone plays, loudest 50 ms -11.2 dBFS (others, phone/loudest: a 0.83/-16.8)"
+ },
+ "u52binopen": {
+  "kind": "fx",
+  "take": "u52binopen_b",
+  "where": "R115 (9 Dec 2026): ending C, the bin's lid flipped open (Darren)",
+  "hit": 0.3,
+  "why": "b: 69 % where a phone plays, loudest 50 ms -8.9 dBFS (others, phone/loudest: a 0.57/-15.7); it ended on its own sound: its last 0.3 s faded",
+  "tail": 0.3
+ },
+ "u52throw": {
+  "kind": "fx",
+  "take": "u52throw_a",
+  "where": "R115 (9 Dec 2026): ending C, the amulet in its case thrown into the bin",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.04,
+  "why": "a: 81 % where a phone plays, loudest 50 ms -12.7 dBFS (others, phone/loudest: b 0.64/-13.3); its 0.25 s silent head cut"
+ },
+ "u52retch": {
+  "kind": "fx",
+  "take": "u52retch_b",
+  "where": "R115 (9 Dec 2026): ending C, Darren retching, sick the moment it is gone",
+  "hit": 1.03,
+  "why": "b: 99 % where a phone plays, loudest 50 ms -14.1 dBFS (others, phone/loudest: a 0.99/-13.0 REFUSED (\"Wha-\"))"
+ },
+ "u52rummage": {
+  "kind": "fx",
+  "take": "u52rummage_b",
+  "where": "R115 (9 Dec 2026): ending C, Darren digging the case back out of the bags",
+  "hit": 1.42,
+  "why": "b: 90 % where a phone plays, loudest 50 ms -16.3 dBFS (others, phone/loudest: a 0.85/-31.4)"
+ },
+ "u52gust": {
+  "kind": "fx",
+  "take": "u52gust_b",
+  "where": "R115 (9 Dec 2026): ending C, a cold gust down the lane as he turns sick",
+  "af": "atrim=start=0.32,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.18,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -15.1 dBFS (others, phone/loudest: a 0.97/-24.6); its 0.35 s silent head cut"
+ },
+ "u52lidrat": {
+  "kind": "fx",
+  "take": "u52lidrat_a",
+  "where": "R115 (9 Dec 2026): ending C, the bin's closed lid rattling by itself while the amulet is inside",
+  "hit": 2.59,
+  "why": "a: 71 % where a phone plays, loudest 50 ms -13.2 dBFS (others, phone/loudest: b 0.73/-13.7)"
  }
 }

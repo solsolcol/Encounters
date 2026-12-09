@@ -3,13 +3,16 @@
 // masters/v30.0/voices/install.py puts them in STING_SAMPLE between E5C2 FX markers (the coordinator runs it).
 // Copies of other chapters' sounds are under this chapter's own names (v7.1): cue the u52 name, never the source's.
   u52bcafe: ['u52bcafe', 1],        // bed, 22.13 s, cue ~0.55: CAFE bed: inside the cafe after closing (the opening, play, the call, the confession, endings A to C inside)
+  u52bdoor: ['u52bdoor', 1],        // fx, 3.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, the cafe's back door pushed open into the lane and swinging shut behind him; its hit at 2.0 s
   u52bin: ['u52bin', 1],            // fx, 3.01 s, cue ~0.8: ending C: the lid of a large rubbish bin in the back lane, lifted and dropped; its hit at 1.64 s
+  u52binopen: ['u52binopen', 1],    // fx, 1.49 s, cue ~0.8: R115 (9 Dec 2026): ending C, the bin's lid flipped open (Darren); its hit at 0.3 s
   u52blane: ['u52blane', 1],        // bed, 18.13 s, cue ~0.55: BACK LANE bed: ending C, the bin in the back lane under one lamp
   u52breath: ['u52breath', 1],      // copy, 3.63 s, cue ~0.7: the tug of war: his breath shortening as his strength runs down (a loop, its rate raised as it runs down)
   u52bstop: ['u52bstop', 1],        // bed, 18.13 s, cue ~0.55: BUS STOP bed: ending D, an empty bus stop on a wide road late at night
   u52bthai: ['u52bthai', 1],        // bed, 22.13 s, cue ~0.55: THAILAND bed: Pho's small teak room at night, heard through and around the call
   u52bus: ['u52bus', 1],            // fx, 7.79 s, cue ~0.8: the street through the glass / ending A's first bus at first light: a far bus passing; its hit at 3.3 s
-  u52car: ['u52car', 1],            // fx, 5.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
+  u52car: ['u52car', 1],            // fx, 5.01 s, cue ~0.34: build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
+  u52case: ['u52case', 1],          // fx, 1.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, the amulet in its case set on the high shelf in the back room (before: the confession's case on the table, never made); its hit at 0.34 s
   u52chair: ['u52chair', 1],        // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52chair_c, loudest 50 ms -16 dBFS)
   u52clock: ['u52clock', 1],        // copy, 8.13 s, cue ~0.7: the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)
   u52creak: ['u52creak', 1],        // fx, 3.89 s, cue ~0.8: the tug of war: the taut line's creak as he pulls (rising); its hit at 3.32 s
@@ -28,9 +31,12 @@
   u52grn2: ['u52grn2', 1],          // fx, 2.41 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_b, loudest 50 ms -16 dBFS)
   u52grn3: ['u52grn3', 1],          // fx, 2.57 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_c, loudest 50 ms -16 dBFS)
   u52grn4: ['u52grn4', 1],          // fx, 2.65 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_d, loudest 50 ms -16 dBFS)
+  u52gust: ['u52gust', 1],          // fx, 2.69 s, cue ~0.8: R115 (9 Dec 2026): ending C, a cold gust down the lane as he turns sick; its hit at 0.18 s
+  u52hangup: ['u52hangup', 1],      // fx, 2.61 s, cue ~0.8: R117 (9 Dec 2026): ending D, Darren's call at the bus stop cut off mid-word: the line breaking up, then the dead line's tone at his ear
   u52hawker: ['u52hawker', 1],      // fx, 9.74 s, cue ~0.8: across the road: a hawker centre's clatter (ending A as it switches on at first light; far, through glass); its hit at 3.72 s
   u52heart: ['u52heart', 1],        // copy, 1.01 s, cue ~0.8: the tug of war: his heart (kit.pulse)
   u52koel: ['u52koel', 1],          // copy, 3.01 s, cue ~0.8: ending A: first light, a koel
+  u52lidrat: ['u52lidrat', 1],      // fx, 3.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, the bin's closed lid rattling by itself while the amulet is inside; its hit at 2.59 s
   u52m1open: ['u52m1open', 1],      // music, 75.01 s, cue ~0.7: M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn
   u52m1sus: ['u52m1sus', 1],        // mbed, 36.37 s, cue ~0.7: M1b Suspense (R56, 7 Dec 2026): where the opening film ends as he follows Darren in, and under the closing-up in play (a loop) (a loop)
   u52m2dread: ['u52m2dread', 1],    // mbed, 36.82 s, cue ~0.7: M2b Dread (R64, 7 Dec 2026): dramatic suspense from the end of the turn (his eyes rolled up) into KEEP HIM SAFE, until he lays Darren down (a loop) (a loop)
@@ -69,6 +75,7 @@
   u52phonering: ['u52phonering', 1],// copy, 1.01 s, cue ~0.8: endings B and D: his phone ringing
   u52ptype: ['u52ptype', 1],        // fx, 2.89 s, cue ~0.8: R62 (7 Dec 2026): ending A, his message to Pho typed on his phone's keyboard; its hit at 0.64 s
   u52rattle: ['u52rattle', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rattle_c, loudest 50 ms -18 dBFS)
+  u52retch: ['u52retch', 1],        // fx, 2.49 s, cue ~0.8: R115 (9 Dec 2026): ending C, Darren retching, sick the moment it is gone; its hit at 1.03 s
   u52rgood1: ['u52rgood1', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_a, loudest 50 ms -18 dBFS)
   u52rgood2: ['u52rgood2', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_b, loudest 50 ms -18 dBFS)
   u52rgood3: ['u52rgood3', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_c, loudest 50 ms -18 dBFS)
@@ -80,6 +87,7 @@
   u52rspawn1: ['u52rspawn1', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_c, loudest 50 ms -24 dBFS)
   u52rspawn2: ['u52rspawn2', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_d, loudest 50 ms -24 dBFS)
   u52rspawn3: ['u52rspawn3', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_a, loudest 50 ms -24 dBFS)
+  u52rummage: ['u52rummage', 1],    // fx, 2.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, Darren digging the case back out of the bags; its hit at 1.42 s
   u52run: ['u52run', 1],            // fx, 5.05 s, cue ~0.8: ending D: running back along the empty street; its hit at 0.99 s
   u52scrape: ['u52scrape', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52scrape_a, loudest 50 ms -18 dBFS)
   u52stback: ['u52stback', 1],      // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stback_b, loudest 50 ms -18 dBFS)
@@ -92,6 +100,7 @@
   u52sttrans: ['u52sttrans', 1],    // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttrans_c, loudest 50 ms -16 dBFS)
   u52sttug: ['u52sttug', 1],        // fx, 3.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttug_c, loudest 50 ms -13 dBFS)
   u52tap: ['u52tap', 1],            // copy, 2.49 s, cue ~0.8: sit with him: water from the tap into a glass
+  u52throw: ['u52throw', 1],        // fx, 1.27 s, cue ~0.8: R115 (9 Dec 2026): ending C, the amulet in its case thrown into the bin; its hit at 0.04 s
   u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
   u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)
@@ -100,4 +109,4 @@
   u52wraith2: ['u52wraith2', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_c, loudest 50 ms -16 dBFS)
   u52wraith3: ['u52wraith3', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_d, loudest 50 ms -16 dBFS)
   u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
-// NOT MADE (in sfx.json, never generated; each why in picks.json): u52case, u52chairs, u52msg, u52napkin, u52sign, u52tslide, u52vend
+// NOT MADE (in sfx.json, never generated; each why in picks.json): u52chairs, u52msg, u52napkin, u52sign, u52tslide, u52vend

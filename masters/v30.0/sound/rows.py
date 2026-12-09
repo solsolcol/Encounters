@@ -20,6 +20,10 @@ B13 = next(ast.literal_eval(n.value) for n in _t.body if isinstance(n, ast.Assig
 for n, (take, lv, how) in B13.items():
     P[n] = {'kind': 'fx', 'where': 'build 13 (R30 to R46): ' + ('the Phi\'s language through Darren' if how == 'phi' and n.startswith('u52phi') else 'its growl through Darren' if how == 'phi' else 'Grandmaster Pho whispering the Phi\'s language, through the phone' if how == 'tel' else 'see masters/v30.0/sound/batch13.py') + f' (from {take}, loudest 50 ms {lv} dBFS)'}
 names = sorted(n for n, o in P.items() if not n.startswith('_') and o['kind'] not in ('notmade', 'retired'))   # (build 13: a retired sound's row and claim go)
+# (build 16, R53: the passing car is cued at 0.34 for the night's traffic, and its row in src/main.js was written so by hand;
+#  build 43 (R117) wrote the rows again from here and would have lost that: kept here, so every later run writes it the same)
+CUE = {'u52car': 0.34}
+if 'u52car' in P: P['u52car']['where'] = 'build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)'
 out = ["// v30.0 · episode 5 chapter 2 (e5c2): its effects, beds and music (masters/v30.0/sound/picks.json, make.sh). Every row's gain is 1,",
        "// as v29.0's: a cue's volume is set where it is cued (the suggested volume and what each is for in the comment).",
        "// masters/v30.0/voices/install.py puts them in STING_SAMPLE between E5C2 FX markers (the coordinator runs it).",
@@ -27,6 +31,7 @@ out = ["// v30.0 · episode 5 chapter 2 (e5c2): its effects, beds and music (mas
 for n in names:
     o = P[n]; k = o['kind']; v = VOL[k]
     if k == 'copy' and n in ('u52clock', 'u52breath'): v = 0.7
+    v = CUE.get(n, v)
     w = o.get('where', '')
     extra = f"; its hit at {o['hit']} s" if o.get('hit') is not None else ''
     if k == 'mbed': extra += ' (a loop)'

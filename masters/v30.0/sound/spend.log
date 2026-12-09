@@ -85,3 +85,11 @@
 2026-12-07T05:12:39Z u52m5teach 3 takes eleven_music_v2_5 70 s instrumental node CwnhMbQyTv8HpJyQywca gens I7up9cCLiMevNXexxrdp q7wnXPGEmWZ0S59nkDcO gEVOdE5VGa8XafGw8fel 3150 credits (R60, R61: the teaching's own music, Pho on the video call)
 2026-12-07T05:12:39Z u52ptype 3 takes eleven_text_to_sound_v3 node NsDtmBR5UuHQd1TAj84E 30 credits (R62: his phone's keyboard as he types his message in ending A)
 2026-12-07T09:16:50Z u52m2dread 3 takes eleven_music_v2_5 45 s instrumental node rKCcyG5nvOuHFzEmpxQs gens CMjrOY9tlPUfZAcORykz esWZC4EyfnUuuguMKBpp vjs0IUFHU8amfL4iOOtN 2025 credits (R64: dramatic suspense after the turn, into keep-him-safe)
+2026-12-09T15:18:15Z u52bdoor 2 takes eleven_text_to_sound_v3 3 s node 5AsmdMyTKEy4xRjcqpm6 20 credits (R115: ending C, the café's back door into the lane)
+2026-12-09T15:18:15Z u52binopen 2 takes eleven_text_to_sound_v3 1.5 s node 9baFKBnLmzfnGEQEldhS 10 credits (R115: ending C, the bin's lid flipped open)
+2026-12-09T15:18:16Z u52throw 2 takes eleven_text_to_sound_v3 1.5 s node tyCqiAuL57zyZSL5g70J 10 credits (R115: ending C, the amulet thrown into the bin)
+2026-12-09T15:18:16Z u52retch 2 takes eleven_text_to_sound_v3 2.5 s node AQzInbKborKCtt4ZGNKP 17 credits (R115: ending C, Darren retching)
+2026-12-09T15:21:05Z u52rummage R115 ending C: rummaging through the bin's bags, 2 s x2, 13.3 credits
+2026-12-09T15:21:05Z u52gust R115 ending C: a cold gust down the back lane, 3 s x2, 20.0 credits
+2026-12-09T15:21:06Z u52case R115 ending C: the amulet case set on the shelf, 1 s x2, 6.7 credits
+2026-12-09T15:21:06Z u52lidrat R115 ending C: the bin lid rattling by itself, 3 s x2, 20.0 credits

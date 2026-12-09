@@ -31,8 +31,17 @@
     B: (() => { const T = tl(0.6, [['@dial'], [2.6], ['am52eb1', 0.9], ['@pho'], [2.2], ['ph52eb1', 0.6], ['zv52eb1', 1.0], ['@back'], [2.4], ['dr52eb1', 0.6],
                                    ['am52eb2', 1.2], ['@after'], [0.6], ['zv52eb2', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* C: the back lane, the bin; the pressure; it comes back up out of the bin; Pho on the phone; the top shelf; asleep */
-    C: (() => { const T = tl(0.6, [['@lane'], [2.8], ['@drop'], [1.4], ['@press'], [3.6], ['@fetch'], [2.6], ['@call'], [1.0], ['ph52ec1', 1.0], ['@shelf'], [2.8],
-                                   ['@sleep'], [2.2], ['zv52ec1', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
+    /* (R115, 9 Dec 2026: "option to throw it away, throwing should have a sound, and when darren feels sick after throwing it, he
+       should have a voiceline or sound too, etc, that whole cutscene is lacking sounds and voices and effects"): out through
+       the back door into the lane; Darren at the bin, his line as he throws it in (dr52ec1); the case clattering in, the lid
+       slammed on it and rattling by itself; the cold gust down the lane and its lamp flickering; Darren retching, sick
+       (dr52ec2), and him to Darren (zv52ec2); the lid flipped open again and the bags dug through (zv52ec3); the VIDEO call to
+       Pho ringing out, Pho live on the phone, and his answer (zv52ec4); in through the back door, the case set on the top
+       shelf with a click; Darren on the bench, still shaking (dr52ec3), and him beside him (zv52ec5); the dip of a late hour;
+       asleep at last, and his thought. No spirit's voice (R58): the lid, the gust, the lamp and Darren's body carry it */
+    C: (() => { const T = tl(0.6, [['@lane'], [1.7], ['dr52ec1', 0.3], ['@drop'], [1.2], ['@press'], [2.4], ['dr52ec2', 0.2], ['zv52ec2', 0.4], ['@fetch'], [0.3],
+                                   ['zv52ec3', 1.0], ['@call'], [1.6], ['ph52ec1', 0.3], ['zv52ec4', 0.5], ['@shelf'], [2.2], ['@bench'], [0.5], ['dr52ec3', 0.4],
+                                   ['zv52ec5', 0.9], ['@sleep'], [1.6], ['zv52ec1', 1.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* D: kept by the till; the empty street; the bus stop and the cold; Darren's call; running back; through the glass; Pho's
        murmur through the phone until it lets go; his thought */
     /* (build 13, R44 to R46: back inside, IT speaks through Darren on the floor by the till, and Pho WHISPERS BACK IN ITS
@@ -41,8 +50,12 @@
        at @free; the exchange in its language is the call's alone) */
     /* (R75: it opens on his challenge: his words to it, the push (the café pressing in, the lamp catching, the glass
        trembling), the snap and the stillness; then Darren, not sure it is gone, and the rest as it was) */
-    D: (() => { const T = tl(0.6, [['@chal'], [0.5], ['zv52ed0', 0.4], ['@push'], [3.4], ['@hit'], [1.4], ['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
-                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
+    /* (R117, 9 Dec 2026: "darren's call should end abruptly with the call busy sound or something for more dramatic effect": his
+       line cut 2.9 s in, in the middle of the word his voice turns on (@drop), and two seconds of the dead line at Zavier's ear
+       before he runs, his "Darren? Darren!" into it (zv52ed2). R116, the same day: "when the phone call to pho shows up, the screen is black": the call to Pho is a VIDEO
+       call, his phone up before him with Pho on its screen, and it rings out first: @inside to @murmur 1.6 s, was 1.0) */
+    D: (() => { const T = tl(0.6, [['@chal'], [0.5], ['zv52ed0', 0.4], ['@push'], [3.4], ['@hit'], [1.4], ['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', -0.3],
+                                   ['@drop'], [0.5], ['zv52ed2', 0.1], ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.6], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END52[k]); F.begin(api, s); return F; }
@@ -104,20 +117,39 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52blane', 0.5);
+    sfx(0.0, 'u52bdoor', 0.5);                                                 // (R115) out through the back door: its hinge, and it swinging shut behind them (2.0 s in)
     sfx(0.6, 'u52m7endC', 0.5);
+    sfx(T.dr52ec1, 'dr52ec1', 1);                                              // "Okay. Throw already. I don't want this thing in my shop anymore."
+    sfx(T.drop - 0.12, 'u52throw', 0.8);                                       // (R115) the case clattering in onto the bags (its strike 0.04 s in, as it lands: c_yfilm.js)
     sfx(T.drop + 0.35, 'u52bin', 0.9);                                         // the lid comes down on it
     sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
+    sfx(T.drop + 0.6, 'u52lidrat', 0.4);                                       // (R115) the shut lid knocking by itself (its bursts drawn on the lid: c_yfilm.js LIDRAT)
     /* (R58, 7 Dec 2026: no spirit's voice once Pho is done: the murmur and its voice from the bin are gone; the pressure is
-       the drone and his heart) */
+       the drone and his heart; since R115 the lid, a cold gust, the lane's lamp and Darren's body too) */
+    sfx(T.press - 0.1, 'u52gust', 0.6);                                        // (R115) a cold gust down the lane as the pressure comes (its peak 0.18 s in)
     sfx(T.press + 0.2, 'u52drone', 0.5);
+    sfx(T.press + 0.25, 'u52retch', 0.9);                                      // (R115) Darren retching (its heave 1.03 s in; done by 2.15 s, before his line)
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
     sfx(T.press + 2.4, 'u52heart', 0.6);
+    sfx(T.dr52ec2, 'dr52ec2', 1);                                              // "Eh... bro... I feel like vomiting."
+    sfx(T.zv52ec2, 'zv52ec2', 1);                                              // "Darren? Hey. Look at me."
     sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52drone');
-    sfx(T.call, 'u52vjoin', 0.6);
+    sfx(T.fetch + 0.1, 'u52binopen', 0.6);                                     // (R115) the lid flipped open again (its knock 0.3 s in, as it is drawn)
+    sfx(T.zv52ec3, 'zv52ec3', 1);                                              // "No. We can't leave it in there."
+    sfx(T.fetch + 1.0, 'u52rummage', 0.6);                                     // (R115) the bags dug through for it (its loudest 1.42 s in)
+    sfx(T.call + 0.1, 'u52vcall', 0.55);                                       // (R115) the video call ringing out to Thailand
+    sfx(T.call + 1.4, 'u52vjoin', 0.6);                                        // connected: Pho live on the phone
     sfx(T.ph52ec1, 'ph52ec1tel', 1);                                           // "Don't throw it. Throwing doesn't settle anything, ..."
+    sfx(T.zv52ec4, 'zv52ec4', 1);                                              // "Okay. Bringing it in now."
+    sfx(T.shelf - 0.9, 'u52bdoor', 0.45);                                      // (R115) in through the back door (swung shut 1.1 s into the shelf's shot)
     sfxFade(T.shelf - 0.4, T.shelf + 0.4, 'u52blane');
     sfx(T.shelf, 'u52fridge', 0.3);
+    sfx(T.shelf + 1.26, 'u52case', 0.7);                                       // (R115) the case set on the top board (its click 0.34 s in: at rest at T.shelf + 1.6)
+    sfx(T.dr52ec3, 'dr52ec3', 1);                                              // "My hands still cannot stop shaking."
+    sfx(T.zv52ec5, 'zv52ec5', 1);                                              // "I'm here. Just close your eyes."
+    fade(T.sleep - 0.45, T.sleep, 0, 1);                                       // (R115) a later hour: a dip to black and back as he sleeps
+    fade(T.sleep, T.sleep + 0.55, 1, 0);
     sfx(T.sleep + 0.4, 'u52clock', 0.4);
     sfx(T.zv52ec1, 'zv52ec1', 1);                                              // "I should never have told him to throw it away."
     fade(T.black, T.end - 0.2, 0, 1);
@@ -154,10 +186,23 @@
     sfx(T.ring, 'u52phonering', 0.85);
     sfx(T.ring + 1.1, 'u52phonering', 0.85);
     sfx(T.dr52ed2, 'dr52ed2tel', 1);                                           // "Bro, I don't feel so good. I think it's..."
+    /* (R117) cut off in the middle of the word, and the line dead at his ear: its crackle, then the dropped call's tone four times
+       (u52hangup, made by number: masters/v30.0/sound/hangup.py); his breath catching under it; the tone cut as he runs */
+    sfxFade(T.drop - 0.05, T.drop, 'dr52ed2tel');
+    sfx(T.drop, 'u52hangup', 0.8);
+    sfx(T.zv52ed2, 'zv52ed2', 1);                                              // (R117) "Darren? Darren!" into the dead line (his breath's catch gone: his voice holds it)
+    sfxFade(T.run - 0.12, T.run + 0.05, 'u52hangup');
     sfx(T.run, 'u52run', 0.85);
+    /* (R116) his feet stop at the glass, and he is out of breath there (the run's sound ran 1.4 s on past the cut before) */
+    sfxFade(T.glass - 0.08, T.glass + 0.05, 'u52run');
+    sfx(T.glass, 'u52pant', 0.55);
+    sfxFade(T.murmur, T.murmur + 1.2, 'u52pant');
     sfxFade(T.glass - 0.4, T.glass + 0.4, 'u52bstop');
     sfx(T.inside, 'u52door', 0.6);
     sfx(T.inside + 0.4, 'u52fridge', 0.3);
+    /* (R116) the video call ringing out to Thailand as the phone comes up, then connecting */
+    sfx(T.inside + 0.45, 'u52vcall', 0.55);
+    sfxFade(T.murmur - 0.12, T.murmur, 'u52vcall');
     sfx(T.murmur, 'u52vjoin', 0.6);
     /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done", above all its "Ruunga": no voice of it
        through Darren and no whisper of Pho's; Pho on the phone held to him, his eyes his own again at T.free, as in the call) */

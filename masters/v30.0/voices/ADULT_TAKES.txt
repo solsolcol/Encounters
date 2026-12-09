@@ -9,8 +9,13 @@ zv52ea1
 zv52ea2
 zv52eb1
 zv52eb2
+zv52ec2
+zv52ec3
+zv52ec4
+zv52ec5
 zv52ec1
 zv52ed0
+zv52ed2
 zv52ed1
 zv52A
 zv52B

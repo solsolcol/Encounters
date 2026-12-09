@@ -82,16 +82,25 @@ NOTMADE = {   # in sfx.json, never generated (credits kept): each a small sound 
  'u52sign': 'the sign flipped to CLOSED: a soft card tap, lost under the bed; the film can cut on it silent',
  'u52chairs': 'chairs going up on the tables: the opening can use the bed alone, or ask for it',
  'u52tslide': 'the table slid away: under the drone, unheard on a phone',
- 'u52case': 'the amulet case set on the table: u52glass (a set-down on the same table) stands in',
  'u52napkin': 'the napkin folded over it: too soft to carry on a phone speaker',
  'u52msg': 'a message sent: the phone UI cue the engine already has, or none',
  'u52vend': 'the call ending: the film cuts the call on its picture',
 }
 for n, w in NOTMADE.items(): P[n] = {'kind': 'notmade', 'why': 'NOT MADE: ' + w}
+# MADE HERE BY NUMBER, not generated (R117: the dead line's tone; masters/v30.0/sound/hangup.py writes the take): kept as it was picked
+for n in ('u52hangup',):
+    if n in old: P[n] = old[n]
 for n, (f, w, y) in COPY.items(): P[n] = {'kind': 'copy', 'from': f, 'where': w, 'why': y + ": a COPY under this chapter's name, byte for byte (v7.1)"}
 for n, t in json.load(open(os.path.join(R, 'tails.json'))).items() if os.path.exists(os.path.join(R, 'tails.json')) else []:
     if n in P: P[n]['tail'] = t; P[n]['why'] += f'; it ended on its own sound: its last {t} s faded'
 # (R23: the rhythm game's music is picked by its beat, sound/beat.py, not here: its pick is kept as it stands)
 if 'u52m3beat' in old: P['u52m3beat'] = old['u52m3beat']
-json.dump(dict(sorted(P.items())), open(os.path.join(R, 'picks.json'), 'w'), indent=1, ensure_ascii=False)
+# HAND DECISIONS KEPT (9 Dec 2026, R115: run again for eight new effects, the rule above would have undone four decisions
+# made after it, among them two sounds retired at R46/R58 brought back): a pick retired by hand (kind 'retired'), one
+# written over the rule ('picked over' in its why) or given its HARM by hand ('HARM laid in') stays as it was decided.
+for n, v in old.items():
+    if not n.startswith('_') and (v.get('kind') == 'retired' or 'picked over' in v.get('why', '') or 'HARM laid in' in v.get('why', '')): P[n] = v
+# written in the order the file already has (new names after, sorted), so a run changes only what it decides
+order = [n for n in old if n in P] + sorted(n for n in P if n not in old)
+open(os.path.join(R, 'picks.json'), 'w').write(json.dumps({n: P[n] for n in order}, indent=1, ensure_ascii=False) + '\n')
 print(len(P), 'picks;', sum(1 for v in P.values() if v.get('harm')), 'harmonised;', sum(1 for v in P.values() if v.get('kind') == 'copy'), 'copies')

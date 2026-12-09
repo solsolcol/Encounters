@@ -791,17 +791,24 @@ K.stakesUrge = await p.evaluate(async () => {
   const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
   const shut0 = E.vision().on === false;
+  /* (v30.0, build 43: the two words under the eye are a real piece of the button since build 41, `.vAsk`, written from the
+     sheet as an ask begins and emptied as it ends; until then they were two attributes the stylesheet read, and this
+     check asked for the attributes: red on builds 41 and 42, the harness's own, mine) */
+  const word = () => { const a = b.querySelector('.vAsk'); return a ? (a.textContent || '').trim() : null; };
   E.kit.visionUrge('open'); await frames(3);
   const open = b.classList.contains('urge') && !b.classList.contains('urgeClose');
+  const wOpen = word();
   E.kit.visionUrge('close'); await frames(3);
   const closeWhileShut = !b.classList.contains('urge') && !b.classList.contains('urgeClose');
   E.kit.vision(true); await until(() => E.vision().on, 20000); await frames(2);
   const closeWhileOpen = b.classList.contains('urgeClose') && !b.classList.contains('urge');
+  const wClose = word();
   E.kit.visionUrge(false); await frames(3);
   const none = !b.classList.contains('urge') && !b.classList.contains('urgeClose') && E.stakes().urge === false;
+  const wNone = word();
   E.kit.vision(false); await until(() => E.vision().r === 0 && E.vision().dir === 0, 90000);
-  const words = !!b.dataset.open && !!b.dataset.close;
-  console.log('stakesUrge', JSON.stringify({ shut0, open, closeWhileShut, closeWhileOpen, none, words }));
+  const words = !!wOpen && !!wClose && wOpen !== wClose && wNone === '';
+  console.log('stakesUrge', JSON.stringify({ shut0, open, closeWhileShut, closeWhileOpen, none, words, wOpen, wClose, wNone }));
   return shut0 && open && closeWhileShut && closeWhileOpen && none && words;
 }).catch(e => { console.log('stakesUrge threw', e.message); return false; });
 /* v27.0 (19 Nov, R95/R96): THE STRAIN OF HIS SIGHT, the fifty-ninth seam: absent, no ring; asked, the ring on the eye
@@ -1104,17 +1111,26 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
   /* the middle is left as it is. The world in the middle moves (the fire's smoke and embers, the ghost walking), so the
      claim is read on PAIRS taken the same few frames apart: pressed then not, against not then not, three times each, by
      their medians (a ghost walking through one pair does not decide it) */
+  /* (v30.0, build 43: AND THE TWO PAIRS ARE REALLY THE SAME TIME APART. Between "pressed" and "not" stand a call, a wait
+     for the pass's texture to go and two frames; between "not" and "not" stood three frames only, so on this box the
+     first pair was the longer one and carried more of the world's own motion: red by a hundredth on build 42's files
+     (10.57 against a limit of 10.56), with nothing beside it. The second pair now waits as long on the wall as the
+     first took, and the ghost is stood down for the three readings, so what moves in the middle is the fire's smoke
+     and embers alone) */
+  const ghost0 = await p.evaluate(() => { const E = window.__enc; if (!E.ghostOff) return null; E.ghostOff(true); return true; });
   const on2 = [], same2 = [];
   for (let i = 0; i < 3; i++) {
     await p.evaluate(() => window.__enc.kit.press(1, { secs: 0 }));
     await p.waitForFunction(() => window.__enc.press().tex === true, null, { timeout: 120000, polling: 20 }); await fr(2);
-    const X = await mid();
+    const X = await mid(), tX = Date.now();
     await p.evaluate(() => window.__enc.kit.press(0, { secs: 0 }));
     await p.waitForFunction(() => window.__enc.press().tex === false, null, { timeout: 120000, polling: 20 }); await fr(2);
-    const Y = await mid(); await fr(3);
+    const Y = await mid(), tY = Date.now(); await fr(3);
+    while (Date.now() - tY < tY - tX) await fr(1);
     const Z = await mid();
     on2.push(diff(X, Y)); same2.push(diff(Y, Z));
   }
+  if (ghost0 !== null) await p.evaluate(() => window.__enc.ghostOff(false));
   const med = (a) => [...a].sort((x, y) => x - y)[1];
   R.middleKept = med(on2) <= Math.max(1.5, 2 * med(same2) + 1);
   console.log('press: the middle, pressed against not', on2.map(v => v.toFixed(2)).join(' '), '| not against not', same2.map(v => v.toFixed(2)).join(' '));

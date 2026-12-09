@@ -89,22 +89,24 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 80 of 80 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 88 of 88 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv52o1': 2.97, 'zv52o2': 3.85, 'zv52k1': 3.45, 'zv52k2': 5.61, 'zv52c1': 6.89, 'zv52c2': 4.41, 'zv52t1': 2.65,
-    'zv52ea1': 2.09, 'zv52ea2': 6.89, 'zv52eb1': 1.29, 'zv52eb2': 6.25, 'zv52ec1': 2.41, 'zv52ed0': 4.81,
-    'zv52ed1': 8.17, 'zv52A': 3.29, 'zv52B': 2.17, 'zv52C': 1.77, 'zv52D': 3.85, 'zv52o3': 1.85, 'zv52o4': 1.85,
-    'zv52o5': 3.45, 'zv52o6': 5.13, 'zv52o7': 1.77, 'zv52o8': 1.93, 'zv52k3': 2.41, 'zv52k4': 2.01, 'zv52k5': 2.73,
-    'zv52k6': 1.51, 'zv52k7': 7.21, 'zv52k8': 2.33, 'zv52k9': 1.9, 'zv52g1': 1.57, 'zv52g2': 1.29, 'zv52g3': 2.65,
-    'zv52g4': 1.21, 'zv52g5': 2.33, 'zv52g6': 1.37, 'zv52g7': 2.87, 'zv52c4': 5.77, 'zv52c5': 1.31, 'zv52t2': 3.21,
-    'zv52t3': 1.37, 'zv52t4': 0.89, 'zv52s1': 1.85, 'zv52s2': 5.37, 'zv52s3': 1.41, 'zv52s4': 3.21,
+    'zv52ea1': 2.09, 'zv52ea2': 6.89, 'zv52eb1': 1.29, 'zv52eb2': 6.25, 'zv52ec2': 2.49, 'zv52ec3': 2.57,
+    'zv52ec4': 1.77, 'zv52ec5': 2.41, 'zv52ec1': 2.41, 'zv52ed0': 4.81, 'zv52ed2': 1.85, 'zv52ed1': 8.17,
+    'zv52A': 3.29, 'zv52B': 2.17, 'zv52C': 1.77, 'zv52D': 3.85, 'zv52o3': 1.85, 'zv52o4': 1.85, 'zv52o5': 3.45,
+    'zv52o6': 5.13, 'zv52o7': 1.77, 'zv52o8': 1.93, 'zv52k3': 2.41, 'zv52k4': 2.01, 'zv52k5': 2.73, 'zv52k6': 1.51,
+    'zv52k7': 7.21, 'zv52k8': 2.33, 'zv52k9': 1.9, 'zv52g1': 1.57, 'zv52g2': 1.29, 'zv52g3': 2.65, 'zv52g4': 1.21,
+    'zv52g5': 2.33, 'zv52g6': 1.37, 'zv52g7': 2.87, 'zv52c4': 5.77, 'zv52c5': 1.31, 'zv52t2': 3.21, 'zv52t3': 1.37,
+    'zv52t4': 0.89, 'zv52s1': 1.85, 'zv52s2': 5.37, 'zv52s3': 1.41, 'zv52s4': 3.21,
     /* Grandmaster Pho */
     'ph52c1': 2.66, 'ph52c2': 8.47, 'ph52t1': 13.2, 'ph52t2': 11.06, 'ph52t5': 6.25, 'ph52t6': 4.91, 'ph52t3': 4.87,
     'ph52t4': 1.7, 'ph52ea1': 10.2, 'ph52eb1': 8.52, 'ph52ec1': 10.61, 'ph52ed1': 10.01, 'ph52ed2': 4.41,
     /* Darren */
     'dr52o1': 2.54, 'dr52o2': 2.6, 'dr52o3': 17.81, 'dr52s1': 18.31, 'dr52ea1': 3.05, 'dr52ea2': 1.9,
-    'dr52eb1': 5.24, 'dr52ed1': 3.28, 'dr52ed2': 3.2, 'dr52o4': 3.19, 'dr52o5': 3.19, 'dr52o6': 2.25,
-    'dr52o7': 1.29, 'dr52o8': 1.56, 'dr52c1': 1.62, 'dr52s2': 3.53, 'dr52s3': 0.65, 'dr52s4': 2.19,
+    'dr52eb1': 5.24, 'dr52ec1': 3.79, 'dr52ec2': 3.57, 'dr52ec3': 2.16, 'dr52ed1': 3.28, 'dr52ed2': 3.2,
+    'dr52o4': 3.19, 'dr52o5': 3.19, 'dr52o6': 2.25, 'dr52o7': 1.29, 'dr52o8': 1.56, 'dr52c1': 1.62, 'dr52s2': 3.53,
+    'dr52s3': 0.65, 'dr52s4': 2.19,
     /* The amulet's maker */
     'am52eb1': 10.01, 'am52eb2': 2.09
   };
@@ -140,11 +142,19 @@
     'dr52eb1': ['dr', 'endB', "Sorry uncle, can I come a bit later? My friend's teacher wants to help first."],
     'am52eb2': ['am', 'endB', "No problem. Come when you're ready."],
     'zv52eb2': ['zv', 'endB', "I'd asked Pho to step in, and then I tried to go around him. I should have let him finish first."],
+    'dr52ec1': ['dr', 'endC', "Okay. Throw already. I don't want this thing in my shop anymore."],
+    'dr52ec2': ['dr', 'endC', "Eh... bro... I feel like vomiting."],
+    'zv52ec2': ['zv', 'endC', "Darren? Hey. Look at me."],
+    'zv52ec3': ['zv', 'endC', "No. We can't leave it in there."],
     'ph52ec1': ['ph', 'endC', "Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back."],
+    'zv52ec4': ['zv', 'endC', "Okay. Bringing it in now."],
+    'dr52ec3': ['dr', 'endC', "My hands still cannot stop shaking."],
+    'zv52ec5': ['zv', 'endC', "I'm here. Just close your eyes."],
     'zv52ec1': ['zv', 'endC', "I should never have told him to throw it away."],
     'zv52ed0': ['zv', 'endD', "Whatever you are, leave him alone. Go back to wherever you came from."],
     'dr52ed1': ['dr', 'endD', "Eh... is it gone? Feels lighter already."],
     'dr52ed2': ['dr', 'endD', "Bro, I don't feel so good. I think it's..."],
+    'zv52ed2': ['zv', 'endD', "Darren? Darren!"],
     'ph52ed1': ['ph', 'endD', "You fought it? It was only waiting for what he promised. I already told it I will settle. Now it is angry, and it went for him."],
     'ph52ed2': ['ph', 'endD', "Stay with him tonight. When I come back, we settle it properly."],
     'zv52ed1': ['zv', 'endD', "I had the ability, and no understanding. I took on something I was not ready for, and Darren was the one who paid for it."],
@@ -204,8 +214,8 @@
     ask: ['zv52s3', 'zv52s4', 'dr52s4'],
     endA: ['ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2'],
     endB: ['am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2'],
-    endC: ['ph52ec1', 'zv52ec1'],
-    endD: ['zv52ed0', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1'],
+    endC: ['dr52ec1', 'dr52ec2', 'zv52ec2', 'zv52ec3', 'ph52ec1', 'zv52ec4', 'dr52ec3', 'zv52ec5', 'zv52ec1'],
+    endD: ['zv52ed0', 'dr52ed1', 'dr52ed2', 'zv52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1'],
     card: ['zv52A', 'zv52B', 'zv52C', 'zv52D']
   };
   /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.
@@ -214,7 +224,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'zv52ed0', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4']);
+  const VOICED = new Set(['zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'dr52ec1', 'dr52ec2', 'zv52ec2', 'zv52ec3', 'ph52ec1', 'zv52ec4', 'dr52ec3', 'zv52ec5', 'zv52ec1', 'zv52ed0', 'dr52ed1', 'dr52ed2', 'zv52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ph: "Grandmaster Pho", dr: "Darren", am: "The amulet's maker" };
   /* LINES END */
@@ -405,7 +415,7 @@
      so build.py gives each to this chapter's own pack: a sound no chapter names falls into the SHARED pack, every
      player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
      them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
-  const U52_SOUNDS = ['u52bcafe', 'u52bin', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52hawker', 'u52heart', 'u52koel', 'u52m1open', 'u52m1sus', 'u52m2dread', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'ph52ec1', 'zv52ec1', 'zv52ed0', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
+  const U52_SOUNDS = ['u52bcafe', 'u52bdoor', 'u52bin', 'u52binopen', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52case', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52gust', 'u52hangup', 'u52hawker', 'u52heart', 'u52koel', 'u52lidrat', 'u52m1open', 'u52m1sus', 'u52m2dread', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52retch', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52rummage', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52throw', 'u52vcall', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'dr52ec1', 'dr52ec2', 'zv52ec2', 'zv52ec3', 'ph52ec1', 'zv52ec4', 'dr52ec3', 'zv52ec5', 'zv52ec1', 'zv52ed0', 'dr52ed1', 'dr52ed2', 'zv52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
@@ -10211,7 +10221,19 @@
     }
 
     /* C · "Just throw it away." */
+    /* (R115) u52lidrat's own bursts (the strongest 20 ms frames' onsets in its file, in seconds from its cue at T.drop + 0.6):
+       each lifts the shut lid a few degrees and lets it drop, as something pushing from inside would */
+    const LIDRAT = [0.06, 0.28, 1.84, 2.26, 2.58];
+    function lidRat(s) { let k = 0; for (const b of LIDRAT) { const u = s - b; if (u >= 0 && u < 0.16) k = Math.max(k, 0.05 * Math.sin(Math.PI * u / 0.16)); } return k; }
+    /* (R115) the lane lamp catching from the cold gust on: in steps of a fourteenth of a second, a hash of the step deciding
+       whether it is dipped (often in the first 2.6 s of the pressure, now and then after it) */
+    const flickH = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    let cLane = 1;                                                                  // (the lane lamp's level the film last set)
+    function laneFlick(t) { if (t < T52C.press - 0.1 || t >= T52C.fetch) return 1; const n = Math.floor((t - T52C.press + 0.1) * 14), w = t < T52C.press + 2.6 ? 0.45 : 0.12;
+      return flickH(n) < w ? Math.round((0.2 + 0.35 * flickH(n + 97)) * 20) / 20 : 1; }
+    let T52C = null;
     function endC(T) {
+      T52C = T;
       const BIN = { x: 0.35, z: LANE.z1 - 0.5 }, DLANE = { x: 1.0, z: LANE.z1 - 1.05 };
       const LANEEYE = [-0.1, GY_LANE + 1.55, LANE.z1 - 2.7];
       const keys = [
@@ -10224,7 +10246,10 @@
         { t: T.press, name: 'drop2', eye: [BIN.x - 0.5, GY_LANE + 1.98, BIN.z - 0.97], at: [BIN.x, GY_LANE + 1.0, BIN.z], fp: 44, fd: 36 },
         /* the pressure: the lens trembling, closing in on him */
         { t: T.press, name: 'press', eye: [LANEEYE[0] + 0.15, LANEEYE[1], LANEEYE[2] + 0.45], at: [DLANE.x - 0.05, GY_LANE + 1.5, DLANE.z], fp: 42, fd: 35, cut: true },
-        { t: T.fetch, name: 'press2', eye: [LANEEYE[0] + 0.3, LANEEYE[1] - 0.02, LANEEYE[2] + 0.7], at: [DLANE.x - 0.05, GY_LANE + 1.52, DLANE.z], fp: 38, fd: 32 },
+        { t: T.dr52ec2 - 0.4, name: 'press2', eye: [LANEEYE[0] + 0.24, LANEEYE[1] - 0.015, LANEEYE[2] + 0.62], at: [DLANE.x - 0.05, GY_LANE + 1.51, DLANE.z], fp: 39, fd: 33 },
+        /* (R115) Darren close as he is sick, three-quarters before him (his face toward the bin) */
+        { t: T.dr52ec2 - 0.4, name: 'sick', eye: [DLANE.x - 1.05, GY_LANE + 1.55, DLANE.z + 0.11], at: [DLANE.x, GY_LANE + 1.47, DLANE.z], fp: 38, fd: 32, cut: true },
+        { t: T.fetch, name: 'sick2', eye: [DLANE.x - 0.97, GY_LANE + 1.55, DLANE.z + 0.1], at: [DLANE.x, GY_LANE + 1.47, DLANE.z], fp: 36, fd: 30 },
         /* it comes back up out of the bin */
         { t: T.fetch, name: 'bin', eye: [BIN.x + 0.85, GY_LANE + 1.55, BIN.z - 0.35], at: [BIN.x, GY_LANE + 1.15, BIN.z], fp: 42, fd: 35, cut: true },
         { t: T.call, name: 'bin2', eye: [BIN.x + 0.8, GY_LANE + 1.55, BIN.z - 0.32], at: [BIN.x + 0.2, GY_LANE + 1.35, BIN.z - 0.1], fp: 44, fd: 36 },
@@ -10233,13 +10258,16 @@
         { t: T.shelf, name: 'call2', eye: [DLANE.x - 0.33, GY_LANE + 1.6, DLANE.z - 1.15], at: [DLANE.x, GY_LANE + 1.42, DLANE.z], fp: 47, fd: 39 },
         /* inside: on the top shelf, away from everything */
         { t: T.shelf, name: 'shelf', eye: [-1.35, 1.55, -3.95], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 30, fd: 25, cut: true },
-        { t: T.sleep, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
-        /* Darren on the bench, asleep at last */
+        { t: T.bench, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
+        /* (R115) Darren on the bench, awake and still shaking: across the table from his chair (ending A's own framing of him) */
+        { t: T.bench, name: 'bench', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
+        { t: T.sleep, name: 'bench2', eye: [TABLE_EYE[0] + 0.12, 1.16, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 44, fd: 37 },
+        /* Darren on the bench, asleep at last (cut in the dip to black: a later hour) */
         { t: T.sleep, name: 'sleep', eye: [0.45, 1.5, -0.6], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
         { t: T.end, name: 'sleep2', eye: [0.5, 1.5, -0.66], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 43, fd: 36 }
       ];
       return {
-        begin(api, s) { F1.s = s; F1.film = 'endC'; F1.lit = ''; F1.api = api; noHands(); endBase(); WORLD.amuletAt('none'); if (WORLD.clock) WORLD.clock('11:25'); },
+        begin(api, s) { F1.s = s; F1.film = 'endC'; F1.lit = ''; F1.api = api; noHands(); endBase(); WORLD.amuletAt('none'); if (WORLD.clock) WORLD.clock('11:25'); cLane = 1; WORLD.light('lane', null); },
         frame(t) {
           xtraFilm('endC', t);
           noHands();
@@ -10247,8 +10275,19 @@
           f1Look(lane ? 'LANE' : 'CAFE');
           if (WORLD.clock) WORLD.clock(t >= T.sleep ? '1:40' : '11:30');
           WORLD.amuletAt(lane ? 'none' : 'top');
+          /* (R115) the back door they came out by, swinging shut behind them on its sound (u52bdoor's shut 2.0 s in) */
+          if (WORLD.backDoor) WORLD.backDoor(0.75 * (1 - smo(c01((t - 0.4) / 1.6))));
+          /* (R115) the lane's one lamp catching as the cold comes (its painted light and pools dipped by WORLD.light, a pure
+             function of the film's clock; set only when it changes, and given back) */
+          { const k = lane ? laneFlick(t) : 1; if (k !== cLane) { WORLD.light('lane', k === 1 ? null : k); cLane = k; } }
           if (lane) { if (t < T.call) darrenStands(t, DLANE.x, DLANE.z, BIN.x, BIN.z); else darrenStands(t, DLANE.x, DLANE.z, DLANE.x - 0.3, DLANE.z - 2); }
-          else darrenSits(t, [], t >= T.sleep - 0.1 ? 1 : 0);   // (R74: asleep inside the shelf's shot, before the cut to him)
+          else {
+            /* (R115) awake on the bench and still shaking, saying so (a tremor of millimetres on his whole body, never a bone
+               bent: the hands' rule), then asleep from the dip to black on */
+            darrenSits(t, [[T.dr52ec3, SECS.dr52ec3]], t >= T.sleep - 0.05 ? 1 : 0);
+            const P = cast.darren;
+            if (P && P.ready && t >= T.bench - 0.3 && t < T.sleep) { P.group.position.x += 0.0028 * Math.sin(t * 43.0); P.group.position.z += 0.0022 * Math.sin(t * 37.0 + 1.3); }
+          }
           /* the pressure: the picture pressed in from the edges, the lens trembling with it */
           const pr = f1Env(t, T.press, T.fetch + 0.8, 0.8, 1.2);
           if (kit && kit.press) kit.press(0.55 * pr, { cine: true });
@@ -10259,23 +10298,61 @@
              above the frame, the lid comes down on it (u52bin at T.drop + 0.35, as the sound was written), and at the cut to the
              bin again (T.fetch) the lid is open and it rises out through the open top. It went through the shut lid before */
           const lidU = c01((t - T.drop - 0.05) / 0.3);                     // (the lid falling shut: faster as it goes)
-          if (WORLD.binLid) WORLD.binLid(!lane ? 0 : t < T.drop + 0.05 ? 1 : t < T.fetch ? 1 - lidU * lidU : 1);
+          /* (R115) shut, it knocks by itself on u52lidrat's own bursts (LIDRAT); at the fetch it is flipped open again on
+             u52binopen's knock (its sound at T.fetch + 0.1, the knock 0.3 s in) */
+          if (WORLD.binLid) WORLD.binLid(!lane ? 0 : t < T.drop + 0.05 ? 1 : t < T.fetch + 0.1 ? (1 - lidU * lidU) + lidRat(t - T.drop - 0.6) : smo(c01((t - T.fetch - 0.1) / 0.3)));
           const a = things.amulet;
           if (a && lane) {
             /* (R48's debug: after the drop it was taken away, and came back 0.4 s into the fetch's shot in the air over the bin;
                now it lies where it fell, in the bin, and rises out of it from there) */
             if (t >= T.drop - 0.55 && t < T.fetch + 0.3) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.75 - 1.4 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
-            else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 0.3) / 1.6)); a.visible = true; a.position.set(BIN.x + 0.03 + 0.37 * u, GY_LANE + 0.35 + 1.07 * u, BIN.z - 0.02 - 0.18 * u); a.rotation.set(0.5 * (1 - u), 1.2 + 0.4 * u, 0.3 * (1 - u)); }
+            else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 2.0) / 1.4)); a.visible = true; a.position.set(BIN.x + 0.03 + 0.37 * u, GY_LANE + 0.35 + 1.07 * u, BIN.z - 0.02 - 0.18 * u); a.rotation.set(0.5 * (1 - u), 1.2 + 0.4 * u, 0.3 * (1 - u)); }
             else a.visible = false;
           }
-          /* his phone to Pho */
-          if (t >= T.call - 0.2 && t < T.shelf - 0.2) { phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.call + 0.2) / 0.5))) - 0.36 * smo(c01((t - T.shelf + 0.7) / 0.5)), -0.43, false, 0.2);
-            phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:31' }); }
+          /* (R115) on the top board: set down there, its click as it comes to rest (u52case at T.shelf + 1.26, the click 0.34 s in) */
+          if (a && !lane) { const u = smo(c01((t - T.shelf - 0.6) / 1.0)); a.position.y += 0.12 * (1 - u); }
+          /* his phone to Pho: (R115) a VIDEO call as the night's call was, ringing out to Thailand, then Pho live in his room as
+             his own phone sees him (phvDraw), the lane behind it; lowered as he answers */
+          if (t >= T.call - 0.2 && t < T.shelf - 0.2) { phone2At(true, 0.02, -0.115 - 0.22 * (1 - smo(c01((t - T.call + 0.2) / 0.5))) - 0.36 * smo(c01((t - T.shelf + 0.7) / 0.5)), -0.45, false, 0.18);
+            if (t < T.call + 1.4) phone2Screen('calling', { name: 'Grandmaster Pho', initials: 'GP', sub: 'Video calling…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:31' });
+            else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(t - T.call - 1.4) }); }
           else phone2At(false);
+          if (t >= T.call + 1.2 && t < T.shelf) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ec1, SECS.ph52ec1, 'Sitting_Answering_Questions', 0.6]]);
           f1Levels();
         },
-        end() { F1.film = ''; phone2Off(); if (kit && kit.press) kit.press(0); if (WORLD.binLid) WORLD.binLid(0); }
+        end() { F1.film = ''; phone2Off(); if (kit && kit.press) kit.press(0); if (WORLD.binLid) WORLD.binLid(0); if (WORLD.backDoor) WORLD.backDoor(0); WORLD.light('lane', null); cLane = 1; }
       };
+    }
+
+    /* (R116, 9 Dec 2026: "Option d , when player runs back to the shop, it should have a more natural camera shake and bob that looks
+       like running"): HIS HEAD AS A RUNNER'S, in time with the running feet heard. RUN_STEPS are u52run's own footfalls, read off
+       its file (the strongest strikes of its 20 ms envelope, every 0.30 to 0.32 s: a sprint's 3.2 steps a second), in seconds
+       from the sound's start, which is the run shot's (cued at T.run). At each footfall the head drops to its lowest just after it
+       (the knee taking the weight), with a jolt as the foot lands; the push-off lifts it to its highest in the flight between;
+       it sways toward the foot it stands on, a step to the left and a step to the right, rolling with the sway; a small nod at
+       each landing; the hands' small unsteadiness on top. Laid on the shot's own track as offsets in the lens's own frame, eased
+       in over its first quarter second and out before the cut: a smooth function of the film's clock (v6.4), and nothing kept
+       between frames (f1Track writes the lens whole every frame). Then at the glass, out of breath: the chest heaving, slower,
+       dying away */
+    const RUN_STEPS = [0.045, 0.339, 0.659, 0.978, 1.292, 1.581, 1.901, 2.200, 2.509, 2.819, 3.123, 3.432, 3.737, 4.026];
+    const _rbF = new THREE.Vector3(), _rbR = new THREE.Vector3();
+    function runHead(s, dur) {
+      const S = RUN_STEPS; let i = 0; while (i < S.length - 1 && s >= S[i + 1]) i++;
+      const pre = s < S[0], a = pre ? S[0] - 0.31 : S[i], b = pre ? S[0] : (i < S.length - 1 ? S[i + 1] : S[i] + 0.31);
+      const u = c01((s - a) / Math.max(0.05, b - a)), side = ((pre ? i + 1 : i) & 1) ? 1 : -1, since = s - a;
+      const env = smo(c01(s / 0.25)) * (1 - smo(c01((s - dur + 0.12) / 0.12)));
+      const up = -0.030 * Math.cos(2 * Math.PI * (u - 0.12)) - 0.012 * Math.exp(-since / 0.035) * (1 - Math.exp(-since / 0.008));
+      const lat = 0.022 * side * Math.sin(Math.PI * u), fwd = 0.010 * Math.sin(2 * Math.PI * (u - 0.2));
+      const roll = 0.021 * side * Math.sin(Math.PI * u + 0.3), nod = -0.013 * Math.exp(-since / 0.06) + 0.004 * Math.cos(2 * Math.PI * (u - 0.12));
+      const sway = 0.007 * side * Math.sin(Math.PI * u), shake = 0.0022 * Math.sin(s * 45.9) + 0.0016 * Math.sin(s * 69.7 + 1.3);
+      const yw = yaw.rotation.y;
+      _rbF.set(-Math.sin(yw), 0, -Math.cos(yw)); _rbR.set(Math.cos(yw), 0, -Math.sin(yw));
+      yaw.position.addScaledVector(_rbR, lat * env).addScaledVector(_rbF, fwd * env); yaw.position.y += up * env;
+      yaw.rotation.y += (sway + 0.6 * shake) * env; pitch.rotation.x += (nod + shake) * env; camera.rotation.z += roll * env;
+    }
+    function breathHead(s) {
+      const env = smo(c01(s / 0.2)) * Math.exp(-s / 3.0), w = 2 * Math.PI * s / 1.05;
+      yaw.position.y += -0.012 * Math.cos(w) * env; pitch.rotation.x += 0.008 * Math.sin(w) * env;
     }
 
     /* D · "Leave it to me. I'll challenge it myself, right now." (R75, 7 Dec 2026: "option 4 should not be to keep it, but to
@@ -10345,14 +10422,25 @@
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
           f1Track(t, keys);
+          /* (R116) the run back: his head as a runner's; at the glass, out of breath */
+          if (t >= T.run && t < T.glass) runHead(t - T.run, T.glass - T.run);
+          else if (t >= T.glass && t < T.inside) breathHead(t - T.glass);
+          /* (R116) Grandmaster Pho in his room, alive on the video call (his own phone's camera draws him there: phvDraw) */
+          if (t >= T.inside) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ed1, SECS.ph52ed1, 'Sitting_Answering_Questions', 0.6], [T.ph52ed2, SECS.ph52ed2, 'Sitting_Answering_Questions', 0.6]]);
           /* his phone: Darren calling at the stop; held to Darren on the floor while Pho murmurs */
           /* (R48's debug: the phone came up from 7 cm inside the frame's foot, and went 0.2 s before the cut to the run, then came
              and went at his side in the middle of a shot: each now rises in from under the frame and goes on the cut or down out
              of it, as a hand brings a phone up and lowers it: v24.12) */
           if (t >= T.ring - 0.2 && t < T.run) { phone2At(true, 0.02, -0.11 - 0.2 * (1 - smo(c01((t - T.ring + 0.2) / 0.5))), -0.43, false, 0.2);
-            phone2Screen(t < T.dr52ed2 - 0.3 ? 'incoming' : 'live', { name: 'Darren', initials: 'D', sub: t < T.dr52ed2 - 0.3 ? 'Incoming call…' : 'On a call', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:41' }); }
-          else if (t >= T.murmur - 0.2 && t < T.zv52ed1) { const up = smo(c01((t - T.murmur + 0.2) / 0.5)) * (1 - smo(c01((t - T.zv52ed1 + 0.6) / 0.6)));
-            phone2At(true, 0.055, -0.13 - 0.2 * (1 - up), -0.47, true, 0.35); phone2Screen('live', { name: 'Grandmaster Pho', sub: 'On a call', clock: '11:46' }); }
+            /* (R117: and once the line drops, the call's end on its screen) */
+            phone2Screen(t < T.dr52ed2 - 0.3 ? 'incoming' : 'live', { name: 'Darren', initials: 'D', sub: t < T.dr52ed2 - 0.3 ? 'Incoming call…' : t < T.drop ? 'On a call' : 'Call ended', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:41' }); }
+          /* (R116, 9 Dec 2026: "when the phone call to pho shows up, the screen is black, it should have something on the screen": it
+             was held out to Darren, its back to the lens. Now a VIDEO call, the phone up before him, its screen to him: ringing out
+             to Thailand, then Pho live in his room as his own phone sees him, Darren on the floor beyond it) */
+          else if (t >= T.inside + 0.3 && t < T.zv52ed1) { const up = smo(c01((t - T.inside - 0.3) / 0.5)) * (1 - smo(c01((t - T.zv52ed1 + 0.6) / 0.6)));
+            phone2At(true, 0.02, -0.115 - 0.22 * (1 - up), -0.45, false, 0.18);
+            if (t < T.murmur) phone2Screen('calling', { name: 'Grandmaster Pho', initials: 'GP', sub: 'Video calling…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:46' });
+            else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(t - T.murmur) }); }
           else phone2At(false);
           f1Levels();
         },
@@ -10531,8 +10619,17 @@
     B: (() => { const T = tl(0.6, [['@dial'], [2.6], ['am52eb1', 0.9], ['@pho'], [2.2], ['ph52eb1', 0.6], ['zv52eb1', 1.0], ['@back'], [2.4], ['dr52eb1', 0.6],
                                    ['am52eb2', 1.2], ['@after'], [0.6], ['zv52eb2', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* C: the back lane, the bin; the pressure; it comes back up out of the bin; Pho on the phone; the top shelf; asleep */
-    C: (() => { const T = tl(0.6, [['@lane'], [2.8], ['@drop'], [1.4], ['@press'], [3.6], ['@fetch'], [2.6], ['@call'], [1.0], ['ph52ec1', 1.0], ['@shelf'], [2.8],
-                                   ['@sleep'], [2.2], ['zv52ec1', 2.2], ['@black']]); T.end = T.black + 1.6; return T; })(),
+    /* (R115, 9 Dec 2026: "option to throw it away, throwing should have a sound, and when darren feels sick after throwing it, he
+       should have a voiceline or sound too, etc, that whole cutscene is lacking sounds and voices and effects"): out through
+       the back door into the lane; Darren at the bin, his line as he throws it in (dr52ec1); the case clattering in, the lid
+       slammed on it and rattling by itself; the cold gust down the lane and its lamp flickering; Darren retching, sick
+       (dr52ec2), and him to Darren (zv52ec2); the lid flipped open again and the bags dug through (zv52ec3); the VIDEO call to
+       Pho ringing out, Pho live on the phone, and his answer (zv52ec4); in through the back door, the case set on the top
+       shelf with a click; Darren on the bench, still shaking (dr52ec3), and him beside him (zv52ec5); the dip of a late hour;
+       asleep at last, and his thought. No spirit's voice (R58): the lid, the gust, the lamp and Darren's body carry it */
+    C: (() => { const T = tl(0.6, [['@lane'], [1.7], ['dr52ec1', 0.3], ['@drop'], [1.2], ['@press'], [2.4], ['dr52ec2', 0.2], ['zv52ec2', 0.4], ['@fetch'], [0.3],
+                                   ['zv52ec3', 1.0], ['@call'], [1.6], ['ph52ec1', 0.3], ['zv52ec4', 0.5], ['@shelf'], [2.2], ['@bench'], [0.5], ['dr52ec3', 0.4],
+                                   ['zv52ec5', 0.9], ['@sleep'], [1.6], ['zv52ec1', 1.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* D: kept by the till; the empty street; the bus stop and the cold; Darren's call; running back; through the glass; Pho's
        murmur through the phone until it lets go; his thought */
     /* (build 13, R44 to R46: back inside, IT speaks through Darren on the floor by the till, and Pho WHISPERS BACK IN ITS
@@ -10541,8 +10638,12 @@
        at @free; the exchange in its language is the call's alone) */
     /* (R75: it opens on his challenge: his words to it, the push (the café pressing in, the lamp catching, the glass
        trembling), the snap and the stillness; then Darren, not sure it is gone, and the rest as it was) */
-    D: (() => { const T = tl(0.6, [['@chal'], [0.5], ['zv52ed0', 0.4], ['@push'], [3.4], ['@hit'], [1.4], ['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', 0.4],
-                                   ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.0], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
+    /* (R117, 9 Dec 2026: "darren's call should end abruptly with the call busy sound or something for more dramatic effect": his
+       line cut 2.9 s in, in the middle of the word his voice turns on (@drop), and two seconds of the dead line at Zavier's ear
+       before he runs, his "Darren? Darren!" into it (zv52ed2). R116, the same day: "when the phone call to pho shows up, the screen is black": the call to Pho is a VIDEO
+       call, his phone up before him with Pho on its screen, and it rings out first: @inside to @murmur 1.6 s, was 1.0) */
+    D: (() => { const T = tl(0.6, [['@chal'], [0.5], ['zv52ed0', 0.4], ['@push'], [3.4], ['@hit'], [1.4], ['dr52ed1', 0.6], ['@hang'], [2.4], ['@leave'], [2.6], ['@stop'], [2.6], ['@cold'], [2.6], ['@ring'], [2.2], ['dr52ed2', -0.3],
+                                   ['@drop'], [0.5], ['zv52ed2', 0.1], ['@run'], [3.6], ['@glass'], [2.8], ['@inside'], [1.6], ['@murmur'], [2.6], ['@free'], [1.0], ['ph52ed1', 0.8], ['ph52ed2', 1.2], ['zv52ed1', 2.2], ['@black']]);
                 T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END52[k]); F.begin(api, s); return F; }
@@ -10604,20 +10705,39 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52blane', 0.5);
+    sfx(0.0, 'u52bdoor', 0.5);                                                 // (R115) out through the back door: its hinge, and it swinging shut behind them (2.0 s in)
     sfx(0.6, 'u52m7endC', 0.5);
+    sfx(T.dr52ec1, 'dr52ec1', 1);                                              // "Okay. Throw already. I don't want this thing in my shop anymore."
+    sfx(T.drop - 0.12, 'u52throw', 0.8);                                       // (R115) the case clattering in onto the bags (its strike 0.04 s in, as it lands: c_yfilm.js)
     sfx(T.drop + 0.35, 'u52bin', 0.9);                                         // the lid comes down on it
     sfx(T.drop + 0.5, 'u52stbin', 0.45);                                       // (a sting as it shuts: build 13)
+    sfx(T.drop + 0.6, 'u52lidrat', 0.4);                                       // (R115) the shut lid knocking by itself (its bursts drawn on the lid: c_yfilm.js LIDRAT)
     /* (R58, 7 Dec 2026: no spirit's voice once Pho is done: the murmur and its voice from the bin are gone; the pressure is
-       the drone and his heart) */
+       the drone and his heart; since R115 the lid, a cold gust, the lane's lamp and Darren's body too) */
+    sfx(T.press - 0.1, 'u52gust', 0.6);                                        // (R115) a cold gust down the lane as the pressure comes (its peak 0.18 s in)
     sfx(T.press + 0.2, 'u52drone', 0.5);
+    sfx(T.press + 0.25, 'u52retch', 0.9);                                      // (R115) Darren retching (its heave 1.03 s in; done by 2.15 s, before his line)
     sfx(T.press + 0.4, 'u52heart', 0.6);
     sfx(T.press + 1.4, 'u52heart', 0.6);
     sfx(T.press + 2.4, 'u52heart', 0.6);
+    sfx(T.dr52ec2, 'dr52ec2', 1);                                              // "Eh... bro... I feel like vomiting."
+    sfx(T.zv52ec2, 'zv52ec2', 1);                                              // "Darren? Hey. Look at me."
     sfxFade(T.fetch + 0.6, T.call + 1.0, 'u52drone');
-    sfx(T.call, 'u52vjoin', 0.6);
+    sfx(T.fetch + 0.1, 'u52binopen', 0.6);                                     // (R115) the lid flipped open again (its knock 0.3 s in, as it is drawn)
+    sfx(T.zv52ec3, 'zv52ec3', 1);                                              // "No. We can't leave it in there."
+    sfx(T.fetch + 1.0, 'u52rummage', 0.6);                                     // (R115) the bags dug through for it (its loudest 1.42 s in)
+    sfx(T.call + 0.1, 'u52vcall', 0.55);                                       // (R115) the video call ringing out to Thailand
+    sfx(T.call + 1.4, 'u52vjoin', 0.6);                                        // connected: Pho live on the phone
     sfx(T.ph52ec1, 'ph52ec1tel', 1);                                           // "Don't throw it. Throwing doesn't settle anything, ..."
+    sfx(T.zv52ec4, 'zv52ec4', 1);                                              // "Okay. Bringing it in now."
+    sfx(T.shelf - 0.9, 'u52bdoor', 0.45);                                      // (R115) in through the back door (swung shut 1.1 s into the shelf's shot)
     sfxFade(T.shelf - 0.4, T.shelf + 0.4, 'u52blane');
     sfx(T.shelf, 'u52fridge', 0.3);
+    sfx(T.shelf + 1.26, 'u52case', 0.7);                                       // (R115) the case set on the top board (its click 0.34 s in: at rest at T.shelf + 1.6)
+    sfx(T.dr52ec3, 'dr52ec3', 1);                                              // "My hands still cannot stop shaking."
+    sfx(T.zv52ec5, 'zv52ec5', 1);                                              // "I'm here. Just close your eyes."
+    fade(T.sleep - 0.45, T.sleep, 0, 1);                                       // (R115) a later hour: a dip to black and back as he sleeps
+    fade(T.sleep, T.sleep + 0.55, 1, 0);
     sfx(T.sleep + 0.4, 'u52clock', 0.4);
     sfx(T.zv52ec1, 'zv52ec1', 1);                                              // "I should never have told him to throw it away."
     fade(T.black, T.end - 0.2, 0, 1);
@@ -10654,10 +10774,23 @@
     sfx(T.ring, 'u52phonering', 0.85);
     sfx(T.ring + 1.1, 'u52phonering', 0.85);
     sfx(T.dr52ed2, 'dr52ed2tel', 1);                                           // "Bro, I don't feel so good. I think it's..."
+    /* (R117) cut off in the middle of the word, and the line dead at his ear: its crackle, then the dropped call's tone four times
+       (u52hangup, made by number: masters/v30.0/sound/hangup.py); his breath catching under it; the tone cut as he runs */
+    sfxFade(T.drop - 0.05, T.drop, 'dr52ed2tel');
+    sfx(T.drop, 'u52hangup', 0.8);
+    sfx(T.zv52ed2, 'zv52ed2', 1);                                              // (R117) "Darren? Darren!" into the dead line (his breath's catch gone: his voice holds it)
+    sfxFade(T.run - 0.12, T.run + 0.05, 'u52hangup');
     sfx(T.run, 'u52run', 0.85);
+    /* (R116) his feet stop at the glass, and he is out of breath there (the run's sound ran 1.4 s on past the cut before) */
+    sfxFade(T.glass - 0.08, T.glass + 0.05, 'u52run');
+    sfx(T.glass, 'u52pant', 0.55);
+    sfxFade(T.murmur, T.murmur + 1.2, 'u52pant');
     sfxFade(T.glass - 0.4, T.glass + 0.4, 'u52bstop');
     sfx(T.inside, 'u52door', 0.6);
     sfx(T.inside + 0.4, 'u52fridge', 0.3);
+    /* (R116) the video call ringing out to Thailand as the phone comes up, then connecting */
+    sfx(T.inside + 0.45, 'u52vcall', 0.55);
+    sfxFade(T.murmur - 0.12, T.murmur, 'u52vcall');
     sfx(T.murmur, 'u52vjoin', 0.6);
     /* (R58, 7 Dec 2026: "There should be no more spirit voices after pho is done", above all its "Ruunga": no voice of it
        through Darren and no whisper of Pho's; Pho on the phone held to him, his eyes his own again at T.free, as in the call) */

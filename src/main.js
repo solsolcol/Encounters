@@ -14892,10 +14892,11 @@ const ADULT_TAKES = new Set([
   /* E5C1 ADULT END */
   /* E5C2 ADULT BEGIN: v30.0, episode 5 chapter 2 (masters/v30.0/voices/install.py) */
   'zv52o1', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'zv52t1', 'zv52ea1', 'zv52ea2', 'zv52eb1',
-  'zv52eb2', 'zv52ec1', 'zv52ed0', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'zv52o4',
-  'zv52o5', 'zv52o6', 'zv52o7', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8',
-  'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5',
-  'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2', 'zv52s3', 'zv52s4',
+  'zv52eb2', 'zv52ec2', 'zv52ec3', 'zv52ec4', 'zv52ec5', 'zv52ec1', 'zv52ed0', 'zv52ed2', 'zv52ed1', 'zv52A',
+  'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'zv52o4', 'zv52o5', 'zv52o6', 'zv52o7', 'zv52o8', 'zv52k3',
+  'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4',
+  'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2',
+  'zv52s3', 'zv52s4',
   /* E5C2 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -15028,10 +15029,11 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   /* E5C1 CAST END */
   /* E5C2 CAST BEGIN: v30.0, episode 5 chapter 2: Grandmaster Pho, Darren, the maker, and the phone copies (masters/v30.0/voices/install.py) */
   'dr52o1', 'dr52o2', 'dr52o3', 'ph52c1', 'ph52c2', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3',
-  'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'am52eb1', 'ph52eb1', 'dr52eb1', 'am52eb2', 'ph52ec1',
-  'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'dr52o4', 'dr52o5', 'dr52o6', 'dr52o7', 'dr52o8', 'dr52c1',
-  'dr52s2', 'dr52s3', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel',
-  'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel',
+  'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'am52eb1', 'ph52eb1', 'dr52eb1', 'am52eb2', 'dr52ec1',
+  'dr52ec2', 'ph52ec1', 'dr52ec3', 'dr52ed1', 'dr52ed2', 'ph52ed1', 'ph52ed2', 'dr52o4', 'dr52o5', 'dr52o6',
+  'dr52o7', 'dr52o8', 'dr52c1', 'dr52s2', 'dr52s3', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel',
+  'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel',
+  'am52eb2tel', 'dr52ed2tel',
   /* E5C2 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
@@ -20492,8 +20494,10 @@ const STING_SAMPLE = {
   ph52t6: ['ph52t6', 1], ph52t3: ['ph52t3', 1], ph52t4: ['ph52t4', 1], dr52s1: ['dr52s1', 1], ph52ea1: ['ph52ea1', 1],
   dr52ea1: ['dr52ea1', 1], dr52ea2: ['dr52ea2', 1], zv52ea1: ['zv52ea1', 1], zv52ea2: ['zv52ea2', 1],
   am52eb1: ['am52eb1', 1], ph52eb1: ['ph52eb1', 1], zv52eb1: ['zv52eb1', 1], dr52eb1: ['dr52eb1', 1],
-  am52eb2: ['am52eb2', 1], zv52eb2: ['zv52eb2', 1], ph52ec1: ['ph52ec1', 1], zv52ec1: ['zv52ec1', 1],
-  zv52ed0: ['zv52ed0', 1], dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], ph52ed1: ['ph52ed1', 1],
+  am52eb2: ['am52eb2', 1], zv52eb2: ['zv52eb2', 1], dr52ec1: ['dr52ec1', 1], dr52ec2: ['dr52ec2', 1],
+  zv52ec2: ['zv52ec2', 1], zv52ec3: ['zv52ec3', 1], ph52ec1: ['ph52ec1', 1], zv52ec4: ['zv52ec4', 1],
+  dr52ec3: ['dr52ec3', 1], zv52ec5: ['zv52ec5', 1], zv52ec1: ['zv52ec1', 1], zv52ed0: ['zv52ed0', 1],
+  dr52ed1: ['dr52ed1', 1], dr52ed2: ['dr52ed2', 1], zv52ed2: ['zv52ed2', 1], ph52ed1: ['ph52ed1', 1],
   ph52ed2: ['ph52ed2', 1], zv52ed1: ['zv52ed1', 1], zv52A: ['zv52A', 1], zv52B: ['zv52B', 1], zv52C: ['zv52C', 1],
   zv52D: ['zv52D', 1], zv52o3: ['zv52o3', 1], dr52o4: ['dr52o4', 1], zv52o4: ['zv52o4', 1], dr52o5: ['dr52o5', 1],
   zv52o5: ['zv52o5', 1], dr52o6: ['dr52o6', 1], zv52o6: ['zv52o6', 1], dr52o7: ['dr52o7', 1], zv52o7: ['zv52o7', 1],
@@ -20511,13 +20515,16 @@ const STING_SAMPLE = {
   /* E5C2 VOICES END */
   /* E5C2 FX BEGIN: v30.0, episode 5 chapter 2's effects, beds and music (masters/v30.0/sound/STING_ROWS.txt; every pick and why in masters/v30.0/sound/picks.json) */
   u52bcafe: ['u52bcafe', 1],        // bed, 22.13 s, cue ~0.55: CAFE bed: inside the cafe after closing (the opening, play, the call, the confession, endings A to C inside)
+  u52bdoor: ['u52bdoor', 1],        // fx, 3.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, the cafe's back door pushed open into the lane and swinging shut behind him; its hit at 2.0 s
   u52bin: ['u52bin', 1],            // fx, 3.01 s, cue ~0.8: ending C: the lid of a large rubbish bin in the back lane, lifted and dropped; its hit at 1.64 s
+  u52binopen: ['u52binopen', 1],    // fx, 1.49 s, cue ~0.8: R115 (9 Dec 2026): ending C, the bin's lid flipped open (Darren); its hit at 0.3 s
   u52blane: ['u52blane', 1],        // bed, 18.13 s, cue ~0.55: BACK LANE bed: ending C, the bin in the back lane under one lamp
   u52breath: ['u52breath', 1],      // copy, 3.63 s, cue ~0.7: the tug of war: his breath shortening as his strength runs down (a loop, its rate raised as it runs down)
   u52bstop: ['u52bstop', 1],        // bed, 18.13 s, cue ~0.55: BUS STOP bed: ending D, an empty bus stop on a wide road late at night
   u52bthai: ['u52bthai', 1],        // bed, 22.13 s, cue ~0.55: THAILAND bed: Pho's small teak room at night, heard through and around the call
   u52bus: ['u52bus', 1],            // fx, 7.79 s, cue ~0.8: the street through the glass / ending A's first bus at first light: a far bus passing; its hit at 3.3 s
-  u52car: ['u52car', 1],            // fx, 5.04 s, cue ~0.34: build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
+  u52car: ['u52car', 1],            // fx, 5.01 s, cue ~0.34: build 16 (R53): see masters/v30.0/sound/batch13.py (from u52car_b, loudest 50 ms -19 dBFS)
+  u52case: ['u52case', 1],          // fx, 1.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, the amulet in its case set on the high shelf in the back room (before: the confession's case on the table, never made); its hit at 0.34 s
   u52chair: ['u52chair', 1],        // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52chair_c, loudest 50 ms -16 dBFS)
   u52clock: ['u52clock', 1],        // copy, 8.13 s, cue ~0.7: the wall clock ticking (10:14 to 10:57 across the tug of war; a loop)
   u52creak: ['u52creak', 1],        // fx, 3.89 s, cue ~0.8: the tug of war: the taut line's creak as he pulls (rising); its hit at 3.32 s
@@ -20536,9 +20543,12 @@ const STING_SAMPLE = {
   u52grn2: ['u52grn2', 1],          // fx, 2.41 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_b, loudest 50 ms -16 dBFS)
   u52grn3: ['u52grn3', 1],          // fx, 2.57 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_c, loudest 50 ms -16 dBFS)
   u52grn4: ['u52grn4', 1],          // fx, 2.65 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52drg1_d, loudest 50 ms -16 dBFS)
+  u52gust: ['u52gust', 1],          // fx, 2.69 s, cue ~0.8: R115 (9 Dec 2026): ending C, a cold gust down the lane as he turns sick; its hit at 0.18 s
+  u52hangup: ['u52hangup', 1],      // fx, 2.61 s, cue ~0.8: R117 (9 Dec 2026): ending D, Darren's call at the bus stop cut off mid-word: the line breaking up, then the dead line's tone at his ear
   u52hawker: ['u52hawker', 1],      // fx, 9.74 s, cue ~0.8: across the road: a hawker centre's clatter (ending A as it switches on at first light; far, through glass); its hit at 3.72 s
   u52heart: ['u52heart', 1],        // copy, 1.01 s, cue ~0.8: the tug of war: his heart (kit.pulse)
   u52koel: ['u52koel', 1],          // copy, 3.01 s, cue ~0.8: ending A: first light, a koel
+  u52lidrat: ['u52lidrat', 1],      // fx, 3.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, the bin's closed lid rattling by itself while the amulet is inside; its hit at 2.59 s
   u52m1open: ['u52m1open', 1],      // music, 75.01 s, cue ~0.7: M1 After Closing: the opening film, an ordinary night in a small cafe (about 80 s), until the turn
   u52m1sus: ['u52m1sus', 1],        // mbed, 36.37 s, cue ~0.7: M1b Suspense (R56, 7 Dec 2026): where the opening film ends as he follows Darren in, and under the closing-up in play (a loop) (a loop)
   u52m2dread: ['u52m2dread', 1],    // mbed, 36.82 s, cue ~0.7: M2b Dread (R64, 7 Dec 2026): dramatic suspense from the end of the turn (his eyes rolled up) into KEEP HIM SAFE, until he lays Darren down (a loop) (a loop)
@@ -20577,6 +20587,7 @@ const STING_SAMPLE = {
   u52phonering: ['u52phonering', 1],// copy, 1.01 s, cue ~0.8: endings B and D: his phone ringing
   u52ptype: ['u52ptype', 1],        // fx, 2.89 s, cue ~0.8: R62 (7 Dec 2026): ending A, his message to Pho typed on his phone's keyboard; its hit at 0.64 s
   u52rattle: ['u52rattle', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rattle_c, loudest 50 ms -18 dBFS)
+  u52retch: ['u52retch', 1],        // fx, 2.49 s, cue ~0.8: R115 (9 Dec 2026): ending C, Darren retching, sick the moment it is gone; its hit at 1.03 s
   u52rgood1: ['u52rgood1', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_a, loudest 50 ms -18 dBFS)
   u52rgood2: ['u52rgood2', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_b, loudest 50 ms -18 dBFS)
   u52rgood3: ['u52rgood3', 1],      // fx, 1.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rgood_c, loudest 50 ms -18 dBFS)
@@ -20588,6 +20599,7 @@ const STING_SAMPLE = {
   u52rspawn1: ['u52rspawn1', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_c, loudest 50 ms -24 dBFS)
   u52rspawn2: ['u52rspawn2', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_d, loudest 50 ms -24 dBFS)
   u52rspawn3: ['u52rspawn3', 1],    // fx, 0.89 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52rspawn_a, loudest 50 ms -24 dBFS)
+  u52rummage: ['u52rummage', 1],    // fx, 2.01 s, cue ~0.8: R115 (9 Dec 2026): ending C, Darren digging the case back out of the bags; its hit at 1.42 s
   u52run: ['u52run', 1],            // fx, 5.05 s, cue ~0.8: ending D: running back along the empty street; its hit at 0.99 s
   u52scrape: ['u52scrape', 1],      // fx, 2.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52scrape_a, loudest 50 ms -18 dBFS)
   u52stback: ['u52stback', 1],      // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52stback_b, loudest 50 ms -18 dBFS)
@@ -20600,6 +20612,7 @@ const STING_SAMPLE = {
   u52sttrans: ['u52sttrans', 1],    // fx, 3.01 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttrans_c, loudest 50 ms -16 dBFS)
   u52sttug: ['u52sttug', 1],        // fx, 3.49 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52sttug_c, loudest 50 ms -13 dBFS)
   u52tap: ['u52tap', 1],            // copy, 2.49 s, cue ~0.8: sit with him: water from the tap into a glass
+  u52throw: ['u52throw', 1],        // fx, 1.27 s, cue ~0.8: R115 (9 Dec 2026): ending C, the amulet in its case thrown into the bin; its hit at 0.04 s
   u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
   u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)

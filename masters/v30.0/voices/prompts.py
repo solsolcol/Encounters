@@ -22,6 +22,9 @@ TAG = {
  'ph52ea1': '[approving]', 'dr52ea1': '[ashamed]', 'dr52ea2': '[embarrassed]', 'zv52ea1': '[kind]', 'zv52ea2': '[reflective]',
  'am52eb1': '[sleepy]', 'ph52eb1': '[concerned]', 'zv52eb1': '[agreeable]', 'dr52eb1': '[embarrassed]', 'am52eb2': '[kindly]', 'zv52eb2': '[regretful]',
  'ph52ec1': '[stern]', 'zv52ec1': '[regretful]',
+ # (R115, R117, 9 Dec 2026: ending C's throw, Darren sick, the bin, the call, the bench; ending D's dead line)
+ 'dr52ec1': '[determined]', 'dr52ec2': '[nauseous]', 'zv52ec2': '[alarmed]', 'zv52ec3': '[determined]', 'zv52ec4': '[serious]',
+ 'dr52ec3': '[weak]', 'zv52ec5': '[gentle]', 'zv52ed2': '[alarmed]',
  'zv52ed0': '[determined]', 'dr52ed1': '[relieved]', 'dr52ed2': '[frightened]', 'ph52ed1': '[stern]', 'ph52ed2': '[firm]', 'zv52ed1': '[regretful]',
  'zv52A': '[relieved]', 'zv52B': '[regretful]', 'zv52C': '[ashamed]', 'zv52D': '[haunted]',
  # (build 13, R31 to R46: the lines between them, 5 Dec 2026)
