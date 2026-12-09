@@ -10247,6 +10247,25 @@ What the baseline contains, by release:
   report to ignore the hint because two runs disagreed about it, and the hint is where the fault was: mend the
   probe so the runs agree, never the comparison); and A ROW OF THE REGISTRY WITH NO STATE THAT SHOWS IT IS NOT IN
   THE NET (the interact badge and the prompt went live as rows no sweep had ever shown).
+  Build 38 (9 Dec 2026; deploy `6b18af0a97a98d77061364ad`): build 37's fault mended, and the windows on a page
+  turned sideways (R97). A row of the registry may say `touch` (it gives way only for what really lies over it):
+  the walk hint, the interact badge and the prompt do, and the hint stands under a weapon's row again on every
+  upright phone. The bag has a wide form (his figure beside the slots); the decision stands two by two with its
+  head beside the question, and under the stats too where it then still shows everything (`underIf`); choosing
+  one is drawn across on a page wider than tall (the cards in a row, the picked card's long words in a box beside
+  them); the gallery has its two columns on every such page; a minigame's instructions come under the windows'
+  readable floor with a wide form; a press within a finger's reach of a small button is that button's (one rule
+  for every window). FIVE CUTS OF MINE WERE REFUSED BEFORE IT WENT LIVE, four by pictures and sweeps of its own
+  builds and the fifth after the release was built: a party tile's title held at full size was cut at three
+  quarters scale (the desktop sweep); the bag took its wide form on the smallest UPRIGHT page and squeezed its
+  slots into a strip (the windows' sweep); so the release was built twice. Learned: "MORE OF THEM WHOLE" MUST NOT
+  COUNT WHAT IT LOSES (a short form that draws anything it counts under a finger's size is refused); WHERE TWO
+  FORMS SHOW AS MANY, THE ONE DRAWN LARGER (for a form that leaves nothing out); A ROW ADDED TO THE NET THE DAY
+  ITS RULE IS WRITTEN (the decision with no objective up read the stats for the first time, and no case of the
+  sweep had one: it has now); and THE CHECK'S OWN STRENGTH, MEASURED FOR THE FIRST TIME (tools/hud/hudplant.mjs:
+  sixteen ways of spoiling the HUD, laid and read in one task): 27 of 32 caught, and one miss was a hole nobody
+  knew: the check trimmed every thing at the page's own edge before asking whether it was off the page, so `off`
+  had only ever fired by a rounding's leftovers. Mended in the check for build 39.
 
 ## The sheet, version by version
 

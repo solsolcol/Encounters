@@ -8,6 +8,7 @@
      off      a thing drawn (partly) off the page
      cut      words that do not fit the box that clips them
      small    something to press under 40 px on a touch screen
+     gone     a thing wholly off the page that nothing says is parked there (opts.parked: [selector, why])
      covered  something to press whose middle is under another thing
    A THING (unit) is found by structure, never by name: walking down from <body>, a box that covers the whole page, or that
    holds something pinned to the page (position:fixed) deeper down, is a LAYER and is walked into; the first box that is
@@ -58,6 +59,12 @@
       var cs = getComputedStyle(e);
       if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
         var c = e.getBoundingClientRect();
+        /* (BUT NOT BY A BOX THAT IS THE PAGE ITSELF, since build 39: the page's root and every layer that covers the page
+           clip at the page's edge, and "cut at the page's edge" is exactly what being off the page means. Trimmed
+           there first, a subtitle pushed 60 px off the left of a 390 x 844 page was reported as standing at 0, and
+           a button pushed 30 px off the right as 1 px off: found by the planted faults (tools/hud/hudplant.mjs), the
+           first time the check's own strength was measured. `off` had only ever fired by a rounding's leftovers) */
+        if (c.left <= 0.5 && c.top <= 0.5 && c.right >= window.innerWidth - 0.5 && c.bottom >= window.innerHeight - 0.5) { if (e === root) break; continue; }
         if (cs.overflowX !== 'visible') { l = Math.max(l, c.left); r = Math.min(r, c.right); }
         if (cs.overflowY !== 'visible') { t = Math.max(t, c.top); b = Math.min(b, c.bottom); }
       }
@@ -191,10 +198,20 @@
     }
     for (var i2 = 0; i2 < units.length; i2++) {
       var U = units[i2];
-      if (U.l < -0.75 || U.t < -0.75 || U.r > W + 0.75 || U.b > H + 0.75) {
+      /* (a thing that follows the 3D picture stands where the world puts it: a mark over something at the picture's edge
+         runs off the page with it, and that is no fault of the layout) */
+      if (!U.world && (U.l < -0.75 || U.t < -0.75 || U.r > W + 0.75 || U.b > H + 0.75)) {
         var out = Math.round(Math.max(-U.l, -U.t, U.r - W, U.b - H));
         var gone = U.r <= 0 || U.b <= 0 || U.l >= W || U.t >= H;
+        /* (A THING WHOLLY OFF THE PAGE IS A FAULT TOO, since build 39: `gone`. It was left out on purpose once (a thing
+           parked off the page is not "sticking out"), and that was the check's blind spot: the eye's button stood
+           23 px under the foot of a 568 x 320 page for a whole build and was in no list, until a smaller scale
+           brought one pixel of it back. What IS parked off the page on purpose is named by the caller (opts.parked),
+           each with its reason, as the pairs that are meant to meet are) */
+        var parkedWhy = null;
+        if (gone) { var pk = opts.parked || []; for (var pi = 0; pi < pk.length; pi++) { try { if (U.el.matches(pk[pi][0])) { parkedWhy = pk[pi][1] || 'parked'; break; } } catch (e) {} } }
         if (!gone) faults.push({ kind: 'off', a: U.name, b: U.far && U.far !== U.el ? nameOf(U.far) : undefined, px: out, box: [Math.round(U.l), Math.round(U.t), Math.round(U.r - U.l), Math.round(U.b - U.t)] });
+        else if (!parkedWhy) faults.push({ kind: 'gone', a: U.name, px: out, box: [Math.round(U.l), Math.round(U.t), Math.round(U.r - U.l), Math.round(U.b - U.t)] });
       }
       /* words that do not fit the box that clips them */
       var els = [U.el].concat(Array.prototype.slice.call(U.el.getElementsByTagName('*')));
@@ -243,9 +260,14 @@
       /* (a box that hands its presses to the one button inside it counts as that button's reach: the party list's
          rows do, main.js) */
       var mine = function (e) { return !!e && (e === S4.pb || S4.pb.contains(e) || (e.classList && e.classList.contains('tpRow') && e.contains(S4.pb))); };
-      var reach = function (dx, dy) { var n = 0; for (var d = 1; d <= 40; d++) { if (mine(document.elementFromPoint(S4.cx + dx * d, S4.cy + dy * d))) n = d; else break; } return n; };
-      var hw = 1 + reach(-1, 0) + reach(1, 0), hh = 1 + reach(0, -1) + reach(0, 1);
-      if (hw < 40 || hh < 40) faults.push({ kind: 'small', a: nameOf(S4.pb), px: Math.round(Math.min(hw, hh)), box: [Math.round(S4.pr.left), Math.round(S4.pr.top), Math.round(S4.pr.width), Math.round(S4.pr.height)] });
+      /* (TO A TENTH OF A PIXEL, since build 39: the walk outward is a pixel at a time, then the last pixel is halved four
+         times. Read in whole pixels from a middle that is seldom on one, a row of exactly 40 px read 38 or 39 and
+         was reported small on four pages for three builds) */
+      var reach = function (dx, dy) { var n = 0; for (var d = 1; d <= 40; d++) { if (mine(document.elementFromPoint(S4.cx + dx * d, S4.cy + dy * d))) n = d; else break; }
+        if (n < 40) { var lo = n, hi = n + 1; for (var bi = 0; bi < 4; bi++) { var mid = (lo + hi) / 2; if (mine(document.elementFromPoint(S4.cx + dx * mid, S4.cy + dy * mid))) lo = mid; else hi = mid; } n = lo; }
+        return n; };
+      var hw = reach(-1, 0) + reach(1, 0), hh = reach(0, -1) + reach(0, 1);
+      if (hw < 39.5 || hh < 39.5) faults.push({ kind: 'small', a: nameOf(S4.pb), px: Math.round(Math.min(hw, hh)), box: [Math.round(S4.pr.left), Math.round(S4.pr.top), Math.round(S4.pr.width), Math.round(S4.pr.height)] });
     }
     return { win: [W, H], units: units.map(function (u) { return { name: u.name, box: [Math.round(u.l), Math.round(u.t), Math.round(u.r - u.l), Math.round(u.b - u.t)], backdrop: u.backdrop || undefined, world: u.world || undefined, op: +u.op.toFixed(2) }; }), faults: faults };
   };

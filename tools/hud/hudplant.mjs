@@ -14,7 +14,7 @@
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import { LAUNCH } from '../../testlib.mjs';
-import { ALLOW, WORLD, STATES, openPlay, steady, enter, leave } from './states.mjs';
+import { ALLOW, WORLD, PARKED, STATES, openPlay, steady, enter, leave } from './states.mjs';
 
 const CHECK = fileURLToPath(new URL('./hudcheck.js', import.meta.url));
 const SIZES = (process.env.SIZES || '390x844,740x340').split(',').map(s => s.split('x').map(Number));
@@ -61,8 +61,8 @@ for (const P of PLANTS) {
     await steady(p);
     await p.setViewportSize({ width: w, height: h });
     await settle();
-    const r = await p.evaluate(([lib, js, allow, world]) => {
-      const read = () => { const held = window.__hudFreeze(0); void document.body.offsetWidth; const q = window.__hudCheck({ allow, touch: true, world }); window.__hudThaw(held); return q.faults.filter(f => f.kind !== 'meant'); };
+    const r = await p.evaluate(([lib, js, allow, world, parked]) => {
+      const read = () => { const held = window.__hudFreeze(0); void document.body.offsetWidth; const q = window.__hudCheck({ allow, touch: true, world, parked }); window.__hudThaw(held); return q.faults.filter(f => f.kind !== 'meant'); };
       const pre = read();
       const undo = (new Function(lib + js))();
       if (!undo) return { laid: false };
@@ -70,7 +70,7 @@ for (const P of PLANTS) {
       const key = (f) => f.kind + '|' + f.a + '|' + (f.b || '');
       const was = new Set(pre.map(key));
       return { laid: true, fresh: post.filter(f => !was.has(key(f))).map(f => ({ kind: f.kind, a: f.a, b: f.b, px: f.px })) };
-    }, [LIB, P.js, ALLOW, WORLD]);
+    }, [LIB, P.js, ALLOW, WORLD, PARKED]);
     if (!r.laid) { notLaid++; console.log(`  ${P.name} ${w}x${h}: NOT LAID (its thing is not on the page here)`); continue; }
     laid++;
     const hit = r.fresh.find(f => f.kind === P.kind && P.has.every(s => (f.a + ' ' + (f.b || '')).includes(s)));

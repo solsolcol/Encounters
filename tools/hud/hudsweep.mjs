@@ -19,7 +19,7 @@ const CTX = process.env.CTX || 'phone', touch = CTX !== 'desk';
 const CASE_MS = +(process.env.CASE_MS || 30000);
 const CHECK = fileURLToPath(new URL('./hudcheck.js', import.meta.url));
 
-import { ALLOW, WORLD, STATES, SIZES_PHONE, SIZES_DESK, FEW_PHONE, FEW_DESK, HOME, openPlay, run as runIn, steady as steadyIn, enter, leave } from './states.mjs';
+import { ALLOW, WORLD, PARKED, STATES, SIZES_PHONE, SIZES_DESK, FEW_PHONE, FEW_DESK, HOME, openPlay, run as runIn, steady as steadyIn, enter, leave } from './states.mjs';
 /* SHOTS=1: a picture of every case with a fault that is not a window over the HUD, to be looked at full size */
 const SHOTS = process.env.SHOTS === '1' || process.env.SHOTS === 'all', SHOTS_ALL = process.env.SHOTS === 'all'; if (SHOTS) fs.mkdirSync(`${OUT}/shots-${CTX}`, { recursive: true });
 const pick = (env, all) => !env ? all : env.split(',').map(s => s.split('x').map(Number));
@@ -70,11 +70,11 @@ for (const [st, w, h] of todo) {
     const still = await settle();
     /* read with every moving part held at the start of its loop, and again at its middle (where a pulse is widest):
        what either finds is reported; the things' places are the first reading's */
-    const r = await p.evaluate(([allow, touch, world]) => new Promise(res => {
-      const once = (ph) => { const held = window.__hudFreeze(ph); void document.body.offsetWidth; const q = window.__hudCheck({ allow, touch, world }); window.__hudThaw(held); return q; };
+    const r = await p.evaluate(([allow, touch, world, parked]) => new Promise(res => {
+      const once = (ph) => { const held = window.__hudFreeze(ph); void document.body.offsetWidth; const q = window.__hudCheck({ allow, touch, world, parked }); window.__hudThaw(held); return q; };
       const a = once(0), b = once(0.5), seen = new Set(a.faults.map(f => f.kind + '|' + f.a + '|' + (f.b || '')));
       for (const f of b.faults) if (!seen.has(f.kind + '|' + f.a + '|' + (f.b || ''))) { f.phase = 0.5; a.faults.push(f); }
-      res(a); }), [ALLOW, touch, WORLD]);
+      res(a); }), [ALLOW, touch, WORLD, PARKED]);
     return { still, r, gs };
   })();
   let rec;
