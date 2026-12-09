@@ -23289,10 +23289,13 @@ function showDiag() {
   add('Screen', `${screen.width} x ${screen.height}, pixel ratio ${devicePixelRatio}, window ${innerWidth} x ${innerHeight}`);
   add('Asks for dark', matchMedia('(prefers-color-scheme: dark)').matches ? 'yes' : 'no');
   /* (v30.0, R102: what this browser answers about its pointer, and what the game makes of it) */
+  /* (the stat rows' form is said as the registry will decide it in play: this screen stands at the title, where the rows
+     have not been formed yet, and build 40's first wording read their class there and said "full" on a phone) */
   { const mq = (q) => { try { return matchMedia(q).matches ? 'yes' : 'no'; } catch (e) { return '?'; } };
+    const sf = (HUD_LAYOUT.forms || []).find((f) => f.host === '#stats');
     add('Phone test', `${touchFirst() ? 'PHONE or tablet' : 'desktop'} (${CAP_TOUCH && CAP_TOUCH.matches ? 'its pointer is a finger' : touchNet.on ? 'by the net: ' + touchNet.switched + ' rule block(s) switched on' + (touchNet.err ? ', ERROR ' + touchNet.err : '') : 'its pointer is not a finger'})` +
       `; says: coarse ${mq('(pointer:coarse)')}, fine ${mq('(pointer:fine)')}, hover ${mq('(hover:hover)')}, any coarse ${mq('(any-pointer:coarse)')}, any fine ${mq('(any-pointer:fine)')}, any hover ${mq('(any-hover:hover)')}` +
-      `; touch points ${navigator.maxTouchPoints}, touch events ${'ontouchstart' in window ? 'yes' : 'no'}, calls itself mobile ${UA_MOBILE ? 'yes' : 'no'}; stat rows ${document.getElementById('stats') && document.getElementById('stats').classList.contains('tight') ? 'compact' : 'full'}`); }
+      `; touch points ${navigator.maxTouchPoints}, touch events ${'ontouchstart' in window ? 'yes' : 'no'}, calls itself mobile ${UA_MOBILE ? 'yes' : 'no'}; stat rows on this page: ${sf && sf.phone > 0 && hudPhone(sf.phone) ? 'compact (a phone: its shorter side is under ' + sf.phone + ' px)' : 'by measure (compact only where the full rows would reach too far down)'}`); }
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
   add('HUD scale', `${hudScale.k === 1 ? 'full size' : hudScale.k} (${hudScale.mode} page, ${hudScale.w} x ${hudScale.h}${hudScale.forced !== null ? ', held by ?hudk' : ''})`);
   add('HUD placing', `${Object.keys(hudFit.gave).length ? 'gave way: ' + Object.keys(hudFit.gave).join(', ') : 'everything at rest'}; still meeting: ${hudFit.breach}; ${hudFit.reads} readings, ${hudFit.reads ? (hudFit.ms / hudFit.reads).toFixed(2) : 0} ms each, the slowest ${hudFit.worst.toFixed(1)} ms; ${hudFit.solves} placings`);

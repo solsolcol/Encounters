@@ -1,6 +1,6 @@
 /* hudtest — THE HUD'S NET AS ONE HARNESS (docs/HUD-LAYOUT-PLAN.md section 9 H; v30.0, build 39; Chad's R85 to R87 and R97).
    The full net is tools/hud's sweeps against a baseline of the build before (CLAUDE.md, Testing): hours of cases, run
-   for a change to the HUD. This is its short form, for every release: four of its checks, each a run of its own tool
+   for a change to the HUD. This is its short form, for every release: five of its checks, each a run of its own tool
    on the build in dist/ (or ENC_DIST), and a non-zero exit if any of them fails.
 
      1 · THE CHECK'S OWN STRENGTH: every planted fault is caught (tools/hud/hudplant.mjs). A check that has gone blind
@@ -9,6 +9,10 @@
      3 · EVERY HUD STATE ON FOUR PAGES (his own, an upright phone, a phone turned sideways, a desktop window): nothing
          off the page, gone, cut, covered, met or under a finger's size (tools/hud/hudsweep.mjs, read here).
      4 · NOTHING THE LOGIC PLACED MOVES AFTER IT IS FIRST DRAWN (tools/hud/hudmotion.mjs, two pages).
+     5 · A PHONE IS A PHONE WHATEVER IT SAYS ABOUT HOVERING (tools/hud/phonetest.mjs; build 40, R102): the answers a
+         Samsung touchscreen gives (a finger that "can hover") and a mobile browser wrong about its pointer are drawn
+         exactly as an honest phone is; a phone with a real mouse and a desktop are left alone. Every other check here
+         runs on Playwright's touch emulation, which answers as an honest phone does: this is the one that does not.
 
    KNOWN: a finding that is understood and left is named here with its reason, never passed over by a kind or a state. */
 import { spawnSync } from 'node:child_process';
@@ -64,6 +68,11 @@ const checks = {};
   const r = run('motion', ['tools/hud/hudmotion.mjs'], { OUT: o, CTX: 'phone', ONLY: 'st', SIZES: '390x844,740x340' });
   checks.nothingMovesAfterItIsDrawn = r.code === 0;
   console.log(`nothing moves after it is drawn (${r.secs} s): ${r.last}`); }
+
+{ const r = run('phone', ['tools/hud/phonetest.mjs'], { OUT: '', SIZES: '384x832' });
+  checks.aPhoneIsAPhoneWhateverItSays = r.code === 0;
+  console.log(`a phone is a phone whatever it says (${r.secs} s): ${r.last}`);
+  if (r.code !== 0) console.log('  ' + r.out.split('\n').filter(l => /FAIL/.test(l)).slice(0, 12).join('\n  ')); }
 
 try { fs.rmSync(OUT, { recursive: true, force: true }); } catch { /* (a scratch folder under the system's temp) */ }
 console.log(JSON.stringify(checks));
