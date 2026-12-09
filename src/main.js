@@ -9339,7 +9339,16 @@ function evBreathFrame(e, o, wdt) {
        kept their full size where everything round them is drawn at three quarters: on a 384 x 650 page the lotus
        met its own words. Nothing of this dial is pressed at a place (the breath is held anywhere on the page), so
        it is drawn smaller about its own middle and nothing else of it changes) */
-    el.style.transform = `translate(${c.x.toFixed(0)}px, ${c.y.toFixed(0)}px) scale(var(--hudK, 1))`;
+    /* (AND IT IS DRAWN WHOLE ON ITS PAGE. The lotus is 244 px across and the chapter stands it seven tenths down the
+       page: on a phone turned sideways, 340 px tall, its gold mark hung 10 px off the page's foot and it stood as
+       tall as two thirds of the page, with its words across it. Where its own radius would leave the page it is
+       drawn smaller about its middle by exactly what that takes (never under four tenths); measured from the dial
+       itself, once a page) */
+    const pg = window.innerWidth + 'x' + window.innerHeight;
+    if (e.bPg !== pg) { e.bPg = pg; const big = el.querySelector(o.look === 'lotus' ? '.bmark' : '.bring'); e.bR = ((big && big.offsetWidth) || 136) / 2; }
+    const fitS = Math.min(c.x - 4, window.innerWidth - c.x - 4, c.y - 4, window.innerHeight - c.y - 4) / e.bR;
+    const sc = fitS < hudScale.k ? Math.max(0.4, fitS).toFixed(3) : 'var(--hudK, 1)';
+    el.style.transform = `translate(${c.x.toFixed(0)}px, ${c.y.toFixed(0)}px) scale(${sc})`;
     el.style.setProperty('--bk', e.bk.toFixed(3)); el.style.setProperty('--be', kE.toFixed(3));
     el.classList.toggle('held', held && e.bState === 'open');
     el.classList.toggle('band', (e.bState === 'open' || e.bState === 'pull') && e.bk >= kE);

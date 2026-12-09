@@ -37,6 +37,7 @@ const todo = []; for (const st of WANT) for (const [w, h] of sizesOf(st)) if (!d
 console.log(`${CTX}: ${todo.length} case(s) to run, ${done.size} already on disk`);
 if (!todo.length) process.exit(0);
 const LIMIT = +(process.env.LIMIT || 0);
+const FRESH = process.env.FRESH === '1';
 
 const b = await chromium.launch(LAUNCH);
 const [w0, h0] = touch ? HOME.phone : HOME.desk;
@@ -59,7 +60,19 @@ for (const [st, w, h] of todo) {
   if (LIMIT && n >= LIMIT) break;
   const t1 = Date.now();
   const one = (async () => {
-    if (cur !== st) {
+    /* (FRESH=1: THE STATE IS ENTERED ON THE PAGE IT IS READ ON, as a player reaches it. By default a state is entered
+       once, on the home page, and the page is then resized through every size: quick, and right for everything laid
+       out by the stylesheet, but a thing that takes its size from the page AS IT OPENS (the steady ring: 15 % of the
+       page's shorter side) is then read at the home page's size on every other page: on a 568 x 320 page a ring 117
+       px across where a player's is 96, and its words with no room left under it. Found reading build 39's sweep
+       against a probe that set the size first) */
+    if (FRESH) {
+      if (cur) await leave(p, cur);
+      await p.setViewportSize({ width: w, height: h });
+      await enter(p, st);
+      cur = st;
+    }
+    else if (cur !== st) {
       if (cur) await leave(p, cur);
       await p.setViewportSize({ width: w0, height: h0 });
       await enter(p, st);
