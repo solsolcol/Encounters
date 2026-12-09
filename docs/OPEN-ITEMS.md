@@ -471,6 +471,17 @@ LISTED, NOT TOUCHED:
    and in two runs of nine its test game still fainted where no pin held: a watch now names the section (9b0a943).
    Mine to finish; it is the harness, not the game.
 
+### C18 · His own look at build 40 on his Samsung phone (9 Dec 2026, R102)
+
+Every Samsung phone had been drawn as a desktop (the tall stat rows, the big subtitle across the middle): the game's
+phone test asked that the device "cannot hover", and a Samsung touchscreen says a finger can. Mended in build 40 (the
+test is the pointer alone, a net under it) and proved here with his phone's own answers given to the page by the
+browser's settings (tools/hud/phonetest.mjs), on the live site too. WHAT NO LAB HERE CAN RUN is the real Samsung
+Internet on his phone. Asked of him in build 40's report: reload the game; the three stat bars should be one line each
+and the subtitle a small box at the foot. If it still looks as in his screenshot: the game's address with `?diag` on
+its end, and a screenshot of that page (its "Phone test" row says what his browser answers and what the game made of
+it). Closed the day he says it is right.
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).

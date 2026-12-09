@@ -10287,6 +10287,33 @@ What the baseline contains, by release:
   THE SWEEP'S OWN METHOD WAS WRONG FOR THINGS SIZED AT OPENING (it opened on a tall page and resized): FRESH=1.
   LEFT, and listed (docs/HUD-LAYOUT-PLAN.md §6.1 rows 35 to 41): two minigames on the very smallest sideways page,
   hairs on a 320 px page, the phone turned during a minigame, the small heartbeat line in the compact bars (his).
+  Build 40 (9 Dec 2026; deploy `6b191a87bcc1b2984c017182`): R102, "Why does it still look like this on Samsung browser",
+  with a screenshot of his Samsung phone in episode 4 chapter 5's fight: the three stat rows tall, the subtitle a
+  large box across the middle. THE CAUSE WAS MINE AND OLD: the game's one test for "a phone" was the media query
+  "(hover:none) and (pointer:coarse)", written at build 21 for the phone's subtitle and reused at build 39 for the
+  compact stat rows. A Samsung touchscreen reports itself to Android as a touchpad as well as a touchscreen, so
+  Chromium on Samsung devices answers "can hover" for a finger (Daniel Aleksandersen, "Samsung devices incorrectly
+  handle CSS @media hover queries", ctrl.blog, 5 Apr 2022, https://www.ctrl.blog/entry/css-media-hover-samsung/ ;
+  Chromium issue 940256, "Some Androids reporting hover: hover"). The test failed on every Samsung phone, in
+  Samsung Internet and in Chrome alike: none was ever given the phone's subtitle or, since the day before, the
+  compact rows. Every lab phone answers as an honest phone does, so no sweep and no picture since build 21 could
+  see it. THE MEND: the test is the pointer alone, "its main pointer is a finger" (main.js PHONE_Q and
+  touchFirst(), the same words on shell.html's one phone block); a net under it for a mobile browser wrong about
+  its pointer as well (a touch screen, a browser that calls itself mobile, no real mouse: the engine sets the
+  phone block's own condition to `all`); ?diag gained a "Phone test" row. REPRODUCED BEFORE IT WAS MENDED: Blink's
+  own settings give a page a coarse pointer that hovers; on build 39's files that page drew his screenshot thing
+  for thing, on build 40 exactly what an honest phone draws. My first reproduction (a Samsung name on a page with
+  a mouse) had key labels and a volume slider his picture has not, and was thrown out. The probe is kept
+  (tools/hud/phonetest.mjs) and is the HUD harness's fifth check. EVERY OTHER BROWSER AS BEFORE: every HUD state on
+  19 phone pages, 456 cases, the same to the pixel as build 39; on twelve desktop windows, 288 cases, 286 the
+  same and 2 read (the refusal's words still up on their own timer when the next page was read). And R101, his
+  tap "Only the dark edge" (the three looks of the phone HUD put to him again after a restart lost the
+  question): A CLOSE DARK EDGE WITH A SOFT FALL-OFF behind the stat names and numbers, the middle of three
+  strengths photographed over the two brightest ceilings; the compact name's box, which hides what overflows it,
+  cut the edge off square at four pixels a point and was given room for it. The heartbeat line and the party
+  tile's title stay as they are, at his word. Its follow-up the same day (deploy `6b1925274a5fa37bd10ec1bf`): ?diag's
+  new row read the stat rows' class at the title, where they are not formed yet, and said "full" on a phone; it
+  says how they will be drawn in play.
 
 ## The sheet, version by version
 
