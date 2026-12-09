@@ -486,7 +486,10 @@ SINCE BUILDS 41 AND 42 (R103 to R111): any Samsung browser or device is a phone 
 exception (his ruling), and the title screen says which build a phone has, under the Credits link ("v29.1 · build 42"):
 so the ask is now: reload, read that line, and look at the fight. `?diag` has a "Samsung" row beside the "Phone test" row.
 
-### C19 · A big tablet's picture quality (9 Dec 2026, R109: "How about tablets?")
+### C19 · A big tablet's picture quality (9 Dec 2026, R109: "How about tablets?") · CLOSED AT HIS WORD, 9 Dec 2026
+
+HIS TAP (R113): "Keep as it is". A tablet 1,100 px and longer keeps the desktop's picture quality. Never asked again.
+What it was:
 
 A touch screen whose page is under 1,100 px on its longer side is drawn at the phone's quality (no cast shadows, the
 phone's counts of stars and rain); a longer one at the desktop's. An 11 inch tablet is therefore drawn as a desktop is,
