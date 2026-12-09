@@ -24,7 +24,9 @@ export const LAYOUT = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../../sr
 export const WORLD = LAYOUT.world;
 /* THINGS PARKED OFF THE PAGE ON PURPOSE, each with its reason (the check reports a thing wholly off the page as `gone`
    since build 39; these are not that). A row here is a claim, reviewed like the pairs that are meant to meet */
-export const PARKED = [];
+export const PARKED = [
+  ['#barTop, #barBot', "the film's two black bars wait just off the page's top and foot in play, and slide in for a film"],
+];
 /* the STATES: each is set by the engine's own verbs on the fixture, and undone. A later state does not lean on an earlier.
    `grid` says which page sizes a state is run on: 'all' (every size) or 'few' (FEW below: the minigames, whose own
    panels are not what the first groups of the layout change; they are read for what stands beside them) */

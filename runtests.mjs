@@ -28,6 +28,7 @@ const ALL = [
   { name: 'cine',     file: 'cinetest.mjs',  quick: true,  group: 'engine', why: 'all four cutscenes, skip, restore' },
   { name: 'restart',  file: 'restarttest.mjs', quick: true, group: 'engine', why: 'both endings start a fresh run in place' },
   { name: 'hosted',   file: 'hostedtest.mjs', quick: true, group: 'release', why: 'the split-file build over real HTTP' },
+  { name: 'hud',      file: 'hudtest.mjs',   quick: false, group: 'release', why: "the HUD's net in short: the check's own strength, the rewrite, every state on four pages, nothing moves" },
   { name: 'text',     file: 'texttest.mjs',  quick: true,  group: 'engine', why: 'every word on screen is editable from the sheet' },
   { name: 'state',    file: 'statetest.mjs', quick: true,  group: 'engine', why: 'a run is JSON: save, seed, round-trip exactly' },
   { name: 'resume',   file: 'resumetest.mjs',quick: true,  group: 'engine', why: 'autosave, Continue lands where you were, New game asks' },

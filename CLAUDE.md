@@ -1404,7 +1404,7 @@ ages is a real swap: `zavLoad()` disposes the standing figure when `zav.key` no 
 
 ## Testing
 
-24 harnesses, listed in `runtests.mjs` with one-line purposes and a group tag (`node runtests.mjs @engine` / `@release` /
+25 harnesses (the twenty-fifth, `hudtest.mjs`, is the HUD's net in short: v30.0, below), listed in `runtests.mjs` with one-line purposes and a group tag (`node runtests.mjs @engine` / `@release` /
 `@chapter`). **The rule that stops the suite growing with the game: adding a chapter must not add a harness, nor must
 adding an episode (v6.0).** Per-chapter correctness is one data-driven file, `chaptertest.mjs` (keys resolve, deltas are
 in scale, the stage is inside its own bounds, every asset key exists in build.py, every choice has a scene), run in plain
@@ -1437,6 +1437,11 @@ case):
 - `hudplant.mjs`: THE CHECK'S OWN STRENGTH: sixteen planted faults on two page sizes (a thing moved onto another,
   pushed off the page, drawn under a finger's size, its words clipped), laid and read in one task of the page so the
   placing logic cannot heal them first; every one must be caught, and a miss names a blind spot of the check.
+- `hudtest.mjs` (repo root; `node runtests.mjs hud`, group release): THE NET KEPT AS A HARNESS: the planted faults all
+  caught, the rewrite the same, every HUD state on four pages clean (his 384 x 650, 390 x 844, 740 x 340, a
+  1,280 x 720 window), nothing moving after it is drawn. A finding understood and left is named in its KNOWN list
+  with its reason, never passed by a kind or a state. About seven minutes; the full sweeps are still what proves a
+  change to the HUD.
 - `democheck.mjs` + `democmp.py` (every minigame's looping picture, frozen at stated moments, a build against a build)
   and `briefcheck.mjs` (every chapter's own instructions in their window on seven page sizes).
 - THE WINDOWS' NET: `winlist.py` (every window the game can open, listed from the source), `winsweep.mjs` with

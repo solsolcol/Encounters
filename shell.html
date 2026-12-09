@@ -2145,6 +2145,13 @@ body.evbrief .soundBtn{visibility:hidden!important}
   animation:rise .3s var(--ease),resistShake .12s linear infinite}   /* v19.2: `rise` kept FIRST in the list — replacing it, the panel replayed its 40 px rise every time the class came off */
 #event.resist.danger #evPrompt{color:#FF6B5C;text-shadow:0 0 14px rgba(255,80,60,.7)}
 #event.resist #evCombo{display:none}   /* v18.5: an empty 28 px gap between the label and the word */
+/* (v30.0, build 39: AND OF EVERY OTHER RUNNING MINIGAME THAT COUNTS NO COMBO AND HAS A DIAL OF ITS OWN ON THE PAGE. Only the
+   heartbeat counts one; in the others that line was 28 px of nothing between the title and the words, and with it
+   the words' panel was too tall for the room between the objective and the dial: on his own page (384 x 650) the
+   words lay over the look-target's dot, the twist's ring and the yield's ring (the minigame states' sweep with the
+   repaired check: 1,748, 984 and 808 px2). A briefing keeps its panel as it was) */
+#event.steady:not(.brief) #evCombo,#event.craft:not(.brief) #evCombo,#event.yield:not(.brief) #evCombo,#event.focus:not(.brief) #evCombo,
+#event.breath:not(.brief) #evCombo,#event.gate:not(.brief) #evCombo,#event.surface:not(.brief) #evCombo{display:none}
 #event.resist #evNote{font-size:.8rem;color:#EDE6D4;opacity:.9;letter-spacing:.05em;text-transform:none}   /* v18.4: where the taps go */
 @keyframes resistShake{0%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}100%{transform:translateX(0)}}
 .evp{display:block;grid-area:1/1;width:100%;height:100%;border-radius:50%;
@@ -3337,14 +3344,10 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
   /* (v30.0, build 30: and the GATE's. Added at v26.3 beside the breath, it was never added to this list: on a phone its
      words rested at the desktop's +18 px, across the stats and the objective, in every build since. No chapter opens
      a gate today (e4c3 moved to the breath's lotus), so only the fixture showed it: the sweep's ev_gate_run) */
-  /* (v30.0, build 39, HUD plan row 21: THE REST FOLLOWS THE ONE SCALE. This layer is not one of the HUD's scaled roots (its
-     dials keep their own sizes), so its rest under the stats was the full-size 166 px on every page: where the HUD
-     is drawn at three quarters the stats end 42 px higher, and a running minigame's words rested that much lower
-     than the design. The scale is written in by hand here, and in the gauge's rule under it) */
-  #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low),#event.full.gate:not(.low){padding-top:calc(max(calc(14px * var(--hudK,1)),env(safe-area-inset-top)) + var(--statsRest,calc(166px * var(--hudK,1))) + var(--objH,40px) + calc(12px * var(--hudK,1)))}   /* (v22.0: and STEADY's — over the bars its drift and slip move) */
+  #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low),#event.full.gate:not(.low){padding-top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,40px) + 12px)}   /* (v22.0: and STEADY's — over the bars its drift and slip move) */
   /* v24.2 (L5-5): and COME BACK's gauge starts UNDER that panel — at 26vh it stood inside it (x 333–355 of the panel's
      35–355), so its goal line, and the mark the moment it reached it, were behind the panel's words */
-  #event.full.surface:not(.low) #evSurface{top:calc(max(calc(14px * var(--hudK,1)),env(safe-area-inset-top)) + var(--statsRest,calc(166px * var(--hudK,1))) + var(--objH,40px) + calc(124px * var(--hudK,1)));height:min(40vh,calc(100vh - 430px))}
+  #event.full.surface:not(.low) #evSurface{top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,40px) + 124px);height:min(40vh,calc(100vh - 430px))}
   /* v8.3: the marks are bigger on a phone — the screen is a third the width
      of a desktop's and the same 34 px diamond reads as a speck on it */
   .hmark{width:44px;height:44px;margin:-22px 0 0 -22px}

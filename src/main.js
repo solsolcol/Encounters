@@ -3722,7 +3722,7 @@ const CAP_AVOID = (() => {
   for (const row of HUD_LAYOUT.fit) { if (row.id === 'subtitle') break; sel.push(row.items || row.box); }
   return sel.concat(['#worldLoad', '#stick', '.capAvoid']).join(',');
 })();
-const CAP_GAP = 8, CAP_EVERY = 120, CAP_MINW = 150;
+const CAP_GAP = 8, CAP_EVERY = 120, CAP_MINW = 150, CAP_TIE = 12;
 const capFit = { on: false, t: -1e9, sig: '', place: null, ins: null, insT: -1e9, meas: null, size: new Map(), now: false,
   warned: false, seen: 0 };
 if (typeof window !== 'undefined') {
@@ -3843,7 +3843,13 @@ function capSolve(el, W, H) {
       let best = null;
       for (const [x0, x1] of free) {
         const w = x1 - x0, mid = (x0 + x1) / 2;
-        if (!best || w > best.w + 0.5 || (Math.abs(w - best.w) <= 0.5 && Math.abs(mid - cx0) < Math.abs(best.mid - cx0))) best = { w, mid };
+        /* (v30.0, build 39: TWO STRETCHES AS GOOD AS EACH OTHER ARE ONE CHOICE, ALWAYS THE SAME. In a fight's call on a page
+           turned sideways the stretch left of the call and the one right of it are 262 and 263 px wide, by a rounding
+           that goes either way: "the widest" put the subtitle on the left in one run and on the right in the next
+           (five sweeps of two builds disagreed about it, 832 x 340 to 852 x 393), and would have put one line left and
+           the next right. Within CAP_TIE px of each other they are equal: then the one clearly nearer the middle, and
+           where neither is, the first from the left) */
+        if (!best || w > best.w + CAP_TIE || (Math.abs(w - best.w) <= CAP_TIE && Math.abs(mid - cx0) < Math.abs(best.mid - cx0) - 4)) best = { w, mid };
       }
       if (!best || best.w < CAP_MINW * hudScale.k) return null;
       const mw = Math.floor(Math.min(best.w, full)), sz = capSize(el, mw);
@@ -4604,11 +4610,16 @@ function hudFitRead(now, B, skipIn) {
          counted as a breach, so the game's own count stays honest) */
       const off = r.t < -0.5 || r.b > H + 0.5 || r.l < -0.5 || r.r > W + 0.5, meets = hudFitMeets(r, placed);
       const better = !off && !!meets && u.row.band === 'slide' && r !== rest && hudFitOver(r, placed) <= over0 * 0.5;
+      /* (v30.0, build 39: "STILL MEETING" MEANS LYING OVER, as the check means it. A thing back at its rest, 6 px from its
+         neighbour where the logic likes 8, was counted: the game said "1 still meeting" on fourteen sideways pages
+         of a fight where the check, hit-testing the page, found nothing meeting anything (tools/hud/hudagree.py, the
+         first time the two were read side by side). The count is what his own phone shows him on ?diag) */
       if (off || (meets && !better)) {
-        breach++; hudFitUnset(u.host);
+        hudFitUnset(u.host);
         const q3 = hudFitRectOf(u); r = { l: q3.left, r: q3.right, t: q3.top, b: q3.bottom };
+        if (hudFitMeets(r, placed, 0)) breach++;
       } else {
-        if (meets) breach++; gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
+        if (meets && hudFitMeets(r, placed, 0)) breach++; gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
         if (slide) kept[u.row.id] = { dy: r.t - rest.t, clear: !meets, ov: hudFitOver(r, placed), own: own0 };
       }
     }
