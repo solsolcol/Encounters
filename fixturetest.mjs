@@ -3018,8 +3018,11 @@ K.tugAbsent = await p.evaluate(() => { const el = document.getElementById('evTug
   });
   G = await tag();
   { const y = G.yanks[0] || {};
+    /* (9 Dec 2026, build 44: the knot taken back by yankBack from where it truly stood, G.max, the furthest the level reached
+       before the pull; the log's `mark` is rounded to three places, and against it the check failed by the rounding alone
+       (0.30245 logged 0.302) whenever the knot stood past a half-thousandth) */
     K.tugHeldThrough = y.result === 'held' && y.torn === 0.2 && G.warns.length >= 1 && G.states.join().includes('warn,yank') && r.heldThrough === 1 && Math.abs(r.kept - 0.8) < 1e-6
-      && G.yankMin <= Math.max(0, y.mark - 0.3) + 1e-6;
+      && Math.abs(G.max - y.mark) < 6e-4 && G.yankMin <= Math.max(0, G.max - 0.3) + 1e-6;
     K.tugPaidThroughEvCut = y.paid === -2 && r.paid === -2 && Math.abs(await p.evaluate(() => window.__enc.stats.awareness) - 48) < 1e-9;
     if (!K.tugHeldThrough || !K.tugPaidThroughEvCut) console.log('tug held', JSON.stringify({ r, G })); }
   await p.evaluate(() => { const e = window.__enc; e.kit.take('timkp'); e.stats.awareness = 50; });
