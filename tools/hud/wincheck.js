@@ -75,14 +75,27 @@
        (and not shut to presses) takes the press for it. The box read for `small` is the two together */
     const hit = (el, q) => {
       const o2 = { l: q.left, t: q.top, r: q.right, b: q.bottom };
-      if (getComputedStyle(el).position === 'static') return o2;
-      for (const ps of ['::before', '::after']) {
+      var isStatic = getComputedStyle(el).position === 'static';
+      for (const ps of (isStatic ? [] : ['::before', '::after'])) {
         const cs = getComputedStyle(el, ps);
         if (!cs || cs.content === 'none' || cs.content === 'normal' || cs.position !== 'absolute' || cs.pointerEvents === 'none' || cs.display === 'none') continue;
         const t = parseFloat(cs.top), l = parseFloat(cs.left), r = parseFloat(cs.right), b = parseFloat(cs.bottom);
         if (![t, l, r, b].every(Number.isFinite)) continue;
         const bx = el.clientLeft, by = el.clientTop;       // (its insets count from inside the button's border)
         o2.l = Math.min(o2.l, q.left + bx + l); o2.t = Math.min(o2.t, q.top + by + t); o2.r = Math.max(o2.r, q.right - bx - r); o2.b = Math.max(o2.b, q.bottom - by - b);
+      }
+      /* (AND WHAT THE GAME ITSELF GIVES IT: since build 38 a press that lands on nothing pressable, within a finger's
+         reach of a small button, is that button's (main.js pressAt). The game is asked, at the four points a finger's
+         half-width from the button's middle: where it answers with this button, the button's reach goes that far) */
+      var PA = window.__enc && window.__enc.pressAt;
+      if (PA) {
+        var cx = (q.left + q.right) / 2, cy = (q.top + q.bottom) / 2, D = 19.9;
+        try {
+          if (PA(cx - D, cy) === el) o2.l = Math.min(o2.l, cx - D - 0.1);
+          if (PA(cx + D, cy) === el) o2.r = Math.max(o2.r, cx + D + 0.1);
+          if (PA(cx, cy - D) === el) o2.t = Math.min(o2.t, cy - D - 0.1);
+          if (PA(cx, cy + D) === el) o2.b = Math.max(o2.b, cy + D + 0.1);
+        } catch (e) { /* (a build before it: the button's own box) */ }
       }
       return o2;
     };

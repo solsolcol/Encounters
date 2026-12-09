@@ -3726,7 +3726,10 @@ const CAP_GAP = 8, CAP_EVERY = 120, CAP_MINW = 150;
 const capFit = { on: false, t: -1e9, sig: '', place: null, ins: null, insT: -1e9, meas: null, size: new Map(), now: false,
   warned: false, seen: 0 };
 if (typeof window !== 'undefined') {
-  window.addEventListener('resize', () => { capFit.t = -1e9; capFit.insT = -1e9; capFit.size.clear(); capFit.place = null; });
+  /* (v30.0, build 37: and what was remembered of each thing's SIZE is the old page's (a button drawn at another scale):
+     kept, the subtitle stood 2 px narrower than it need for three seconds after a phone was turned, and two runs of
+     one sweep disagreed about it) */
+  window.addEventListener('resize', () => { capFit.t = -1e9; capFit.insT = -1e9; capFit.size.clear(); capFit.place = null; capMem = new WeakMap(); });
   try { document.fonts && document.fonts.addEventListener('loadingdone', () => { capFit.size.clear(); capFit.t = -1e9; }); } catch (e) { /* (no font events: sizes kept) */ }
 }
 function capInsets() {
@@ -3756,7 +3759,7 @@ function capSeen(el) {
    been in the last CAP_MEM ms, about where it stands now: read at one moment of its breath, the box could be beside it
    at one moment and over it at the next, and flip between the two. A thing that moves is followed at once: only its size
    is remembered, never where it was) */
-const CAP_MEM = 3000, capMem = new WeakMap(), capRip = new WeakMap();   // (3 s: longer than any breath the HUD draws, the weapon glow's 2.4 s the longest)
+const CAP_MEM = 3000, capRip = new WeakMap(); let capMem = new WeakMap();   // (3 s: longer than any breath the HUD draws, the weapon glow's 2.4 s the longest)
 function capObstacles(W, H) {
   const out = [], now = performance.now();
   for (const el of document.querySelectorAll(CAP_AVOID)) {
@@ -4555,7 +4558,14 @@ function hudFitRead(now, B, skipIn) {
       u.host.style.setProperty('--fitDy', k0.dy.toFixed(1) + 'px');
       r = held; kept[u.row.id] = k0; if (!k0.clear) breach++;
       gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
-    } else if (!own && hudFitMeets(r, placed)) {
+    /* (v30.0, build 38: A ROW THAT SAYS `touch` GIVES WAY ONLY FOR WHAT REALLY LIES OVER IT, never for a near miss. The walk
+       hint, the interact badge and the prompt became rows in build 37, and each then "met" whatever stood inside the
+       8 px of clear space the logic keeps: the design itself rests the hint 1 px under a weapon's row on an upright
+       phone, so with a weapon out the hint was squeezed into a column 150 px wide and four lines tall beside the
+       buttons, on every upright phone, where it had stood in two lines under them and touched nothing. Mine, live in
+       build 37 for the seconds the hint is up; found by comparing the hint's own states, which the comparison that
+       passed build 37 had left out by name. Where it does give, it still looks for a place with the clear space) */
+    } else if (!own && hudFitMeets(r, placed, u.row.touch ? 0 : undefined)) {
       const rest = r, over0 = hudFitOver(rest, placed);
       r = u.row.band === 'right' ? hudFitRight(u, r, placed, W, H, ins)
         : u.row.band === 'slide' ? hudFitRight(u, r, placed, W, H, ins, true)
@@ -6874,19 +6884,46 @@ const WIN_KMIN = 0.55, WIN_EDGE = 8;
 function evWinFit() {
   const host = evEl(), panel = host && host.querySelector('.evpanel');
   if (!panel) return 1;
-  panel.style.removeProperty('--winK');
-  if (!ev || !ev.briefing || !host.classList.contains('brief')) return 1;
+  panel.style.removeProperty('--winK'); panel.style.removeProperty('--winRoom'); panel.classList.remove('winCompact', 'winScroll');
+  if (!ev || !ev.briefing || !host.classList.contains('brief')) { const c = winFitS.cues.get(panel); if (c) c.classList.remove('on'); return 1; }
   const ins = capInsets(), H = window.innerHeight;
   /* (the room it has: the page less a clear edge at each end, and less whatever its own layer keeps under it: a
      briefing that stands low rests on its layer's foot padding) */
   const hs = getComputedStyle(host), room = H - Math.max(WIN_EDGE, ins.top + 4) - Math.max(WIN_EDGE, ins.b + 4, parseFloat(hs.paddingBottom) || 0) - (parseFloat(hs.paddingTop) || 0);
-  let k = 1;
-  for (let i = 0; i < 6; i++) {
-    const h = panel.offsetHeight;
-    if (!(h > room + 0.5) || k <= WIN_KMIN) break;
-    k = Math.max(WIN_KMIN, Math.floor(k * (room / h) * 0.99 * 1000) / 1000);
-    panel.style.setProperty('--winK', String(k));
+  /* (v30.0, build 38, HUD plan row 27: UNDER THE WINDOWS' OWN RULE. Its floor was 0.55, older than the rule every other
+     window is held to, and the two longest instructions (e4c4's) were drawn in letters 10.6 px tall on a phone turned
+     sideways. Now: never smaller than its words stay readable (winReadFloor: no sentence under 11 px, nothing under
+     three quarters). Where that is not enough it takes its WIDE FORM, by measure: the same words in a window as wide
+     as the page allows (it was 480 px wide at most, on a page 740 wide: half the page stood empty beside a window
+     too tall for it), kept only if the window is then shorter. And where that is still not enough it scrolls, and
+     says so with the windows' own mark) */
+  /* (what the window holds, with its own edge: where nothing is out of sight this is exactly the height it is drawn at,
+     the measure this fit has always used) */
+  const need = () => panel.scrollHeight + (panel.offsetHeight - panel.clientHeight);
+  const fitK = () => {
+    panel.style.removeProperty('--winK');
+    const floor = Math.max(WIN_KMIN, winReadFloor(panel));
+    let k = 1;
+    for (let i = 0; i < 6; i++) {
+      const h = need();
+      if (!(h > room + 0.5) || k <= floor) break;
+      k = Math.max(floor, Math.floor(k * (room / h) * 0.99 * 1000) / 1000);
+      panel.style.setProperty('--winK', String(k));
+    }
+    return k;
+  };
+  let k = fitK();
+  if (need() > room + 0.5) {
+    const h0 = need();
+    panel.classList.add('winCompact');
+    const k2 = fitK();
+    if (need() < h0 - 0.5 || k2 > k + 0.001) k = k2;
+    else { panel.classList.remove('winCompact'); k = fitK(); }
   }
+  const over = need() > room + 0.5;
+  panel.classList.toggle('winScroll', over);
+  if (over) panel.style.setProperty('--winRoom', Math.floor(room) + 'px'); else panel.style.removeProperty('--winRoom');
+  winMoreSet(panel, panel);
   return k;
 }
 if (typeof window !== 'undefined') window.addEventListener('resize', () => { if (ev && ev.briefing) evWinFit(); });
@@ -7027,20 +7064,23 @@ function winFitHeld(row, panel, layer) {
      episode): nothing of it is fitted, it is only given the mark that says there is more. What it holds changes while
      it is open (another episode's chapters, an item moved), so the box that scrolls is watched and read again on the
      next frame after any change inside it) */
-  if (row.only === 'cue') {
+  const cueOnly = row.only === 'cue';
+  if (cueOnly) {
     if (sc && !winFitS.watched.has(sc)) {
       winFitS.watched.add(sc);
       try { new MutationObserver(() => { if (winFitS.due.has(sc)) return; winFitS.due.add(sc); requestAnimationFrame(() => { winFitS.due.delete(sc); winMoreSet(sc); }); }).observe(sc, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) { /* (no observer: read when the window opens and when the page changes size) */ }
     }
-    winMoreSet(sc, panel);
-    return 1;
+    /* (v30.0, build 38: a list with a SHORT FORM (the bag on a page turned sideways) goes on to the choice of form
+       below; it is still never drawn smaller) */
+    if (!row.compact) { winMoreSet(sc, panel); return 1; }
   }
   /* (the finished card steps its lesson's words down first, as since R91, and KEEPS them at their smallest step where
      that was not enough: the whole card gives the rest. Put back to full size there, as R91 had it, the card was then
      drawn smaller with its lesson larger than it need be, and scrolled sooner) */
   if (row.first === 'core') fitCoreCard(true);
-  if (row.compact) { panel.classList.remove('winCompact'); const m0 = panel.querySelector(row.compact); if (m0) { m0.classList.remove('tight'); m0.style.removeProperty('min-height'); } }
-  const floor = winReadFloor(panel);
+  const moreSel = typeof row.compact === 'string' ? row.compact : null;
+  if (row.compact) { panel.classList.remove('winCompact'); const m0 = moreSel && panel.querySelector(moreSel); if (m0) { m0.classList.remove('tight'); m0.style.removeProperty('min-height'); } }
+  const floor = cueOnly ? 1 : winReadFloor(panel);
   /* UNDER WHAT STAYS ACROSS THE PAGE'S TOP, AND CLEAR OF WHAT STAYS OVER ITS CORNER. `under`: the window's head stops at
      the foot of these (the objective), never higher than 84 px, where it has stopped since the day it was drawn.
      `clear`: the round buttons stand over a corner of the page; the window keeps clear of them either BELOW them (its
@@ -7048,12 +7088,20 @@ function winFitHeld(row, panel, layer) {
      stands in the middle of its page), WHICHEVER LEAVES IT MORE ROOM, by the two areas measured. On an upright phone
      that is below (beside them it would be a strip 260 px wide); on a phone turned sideways it is beside (below the
      three it had 155 px of a 340 px page: the first cut, seen in its sweep as a sheet that scrolled on every one) */
+  /* (v30.0, build 38, HUD plan row 32 · `underIf`: UNDER THESE TOO, WHERE THE WINDOW THEN STILL SHOWS ALL IT HOLDS. On a page
+     wide enough for the objective to stand BESIDE the stats, the sheet stopped under the objective and lay over the
+     stats' last row (WISDOM half covered on 740 x 340, seen in its picture). The stats stay across the page's top
+     like the objective does, so the sheet stops under them as well: drawn a little smaller for it where it must be,
+     never under what its words allow. Where it would then hold more than it shows, it goes back to the stop it has
+     always had: never worse than before. Where an objective stands under the stats (every upright phone) the
+     objective's foot is the lower and nothing changes) */
+  let clearIf = !!row.underIf;
   const clear = () => {
     if (!row.under && !row.clear) return;
     st.removeProperty('--winSide');
     const G = HUD_FIT_GAP * hudScale.k, H = window.innerHeight, pr = panel.getBoundingClientRect();
     let top = 0, side = 0;
-    if (row.under) for (const b of document.querySelectorAll(row.under)) { if (panel.contains(b) || !capSeen(b)) continue; const r = b.getBoundingClientRect(); if (r.width < 1 || r.right <= pr.left || r.left >= pr.right) continue; top = Math.max(top, r.bottom); }
+    for (const sel of [row.under, clearIf ? row.underIf : null]) if (sel) for (const b of document.querySelectorAll(sel)) { if (panel.contains(b) || !capSeen(b)) continue; const r = b.getBoundingClientRect(); if (r.width < 1 || r.right <= pr.left || r.left >= pr.right) continue; top = Math.max(top, r.bottom - (sel === row.under ? 0 : (parseFloat(getComputedStyle(b).paddingBottom) || 0))); }
     top = Math.max(84, top ? Math.ceil(top + G) : 0);
     if (row.clear) {
       let cl = Infinity, cr = -Infinity, cb = -Infinity;
@@ -7093,9 +7141,15 @@ function winFitHeld(row, panel, layer) {
      showed" at every size it was drawn, and the first cut drew the loss card a fifth smaller for nothing) */
   const inner = () => layer.clientHeight - (parseFloat(ls.paddingTop) || 0) - (parseFloat(ls.paddingBottom) || 0);
   const allowed = () => (grows ? inner() : Math.max(panel.clientHeight, /%$/.test(mh) ? inner() * parseFloat(mh) / 100 : (parseFloat(getComputedStyle(panel).maxHeight) || 0)));
-  const need = () => { let n = grows ? panel.offsetHeight : panel.scrollHeight; if (row.inner) for (const q of panel.querySelectorAll(row.inner)) n += Math.max(0, q.scrollHeight - q.clientHeight); return n; };
+  /* (v30.0, build 38: a box inside the window that SCROLLS BY DESIGN in the form the stylesheet is drawing (it says so:
+     --winOwn) is not room the window lacks: the choice's long words, drawn beside the cards on a page wider than
+     tall, scroll inside a box as tall as the cards whatever they say. Counted, a pick would have drawn the whole
+     window smaller under the finger that made it) */
+  const ownScroll = (q) => getComputedStyle(q).getPropertyValue('--winOwn').trim() === '1';
+  const need = () => { let n = grows ? panel.offsetHeight : panel.scrollHeight; if (row.inner) for (const q of panel.querySelectorAll(row.inner)) { if (ownScroll(q)) continue; n += Math.max(0, q.scrollHeight - q.clientHeight); } return n; };
   const fit = (first) => {
     let f = floor, q = 1;
+    if (cueOnly) return 1;
     if (!first) { st.removeProperty('--winK'); f = winReadFloor(panel); clear(); beside(); }
     for (let i = 0; i < 7; i++) {
       const a = allowed(), n = need();
@@ -7106,6 +7160,7 @@ function winFitHeld(row, panel, layer) {
     }
     return q;
   };
+  const solve = () => {
   let k = fit(true);
   /* THE SHORT FORM (Chad's tap, 8 Dec 2026, R95, "Compact cards": "On short pages only: each card shows its name, RARE
      and its power, so all three are seen at once. The long description opens for the one you tap. Tall phones and
@@ -7119,26 +7174,108 @@ function winFitHeld(row, panel, layer) {
      page cannot give it that, it keeps the height there is and scrolls inside (.tight), with the mark that says so.
      Worked out again whenever the window is fitted, from its full form; a list he had scrolled is left where he had
      it (a pick fits the window again, and must not take the list back to its head under his finger) */
-  const more = row.compact ? panel.querySelector(row.compact) : null;
-  if (more && more.childElementCount && need() > allowed() + 0.5) {
-    const lists = [...(row.inner ? panel.querySelectorAll(row.inner) : [])].filter((q) => q !== more), at = lists.map((q) => q.scrollTop);
+  /* (v30.0, build 38: ANY WINDOW MAY HAVE ONE (R97; docs/HUD-LAYOUT-PLAN.md §10 G3). `compact: true` for a window whose short
+     form leaves nothing out (the decision: its four answers two by two; the bag: its figure beside its slots), and
+     `count` names what is counted: those things, each WHOLE inside everything that clips it and no smaller than a
+     finger (a form that shows fourteen slots 7 px across has shown nothing). Without `count`, a list's own things,
+     each one's foot against the list's, as since build 32) */
+  const more = moreSel ? panel.querySelector(moreSel) : null;
+  if (row.compact && (!moreSel || (more && more.childElementCount)) && need() > allowed() + 0.5) {
+    const lists = [...(row.inner ? panel.querySelectorAll(row.inner) : [])].filter((q) => q !== more);
+    const scs = lists.concat(sc && !lists.includes(sc) ? [sc] : []), at = scs.map((q) => q.scrollTop);
     /* (how many of a list's things are seen WHOLE with the list at its head: each one's foot against the list's own) */
-    const whole = () => { let n = 0; for (const q of lists) { const qb = q.getBoundingClientRect().top + q.clientTop + q.clientHeight - q.scrollTop; for (const c of q.children) { const r = c.getBoundingClientRect(); if (r.height > 0 && r.bottom - q.scrollTop <= qb + 1) n++; } } return n; };
-    for (const q of lists) q.scrollTop = 0;
+    const whole = () => {
+      let n = 0;
+      if (row.count) {
+        const W = window.innerWidth, H = window.innerHeight;
+        for (const c of panel.querySelectorAll(row.count)) {
+          const r = c.getBoundingClientRect();
+          if (r.width < 38 || r.height < 38) continue;
+          let L = 0, T = 0, R = W, B = H;
+          for (let e = c.parentElement; e && e !== layer.parentElement; e = e.parentElement) {
+            const cs = getComputedStyle(e);
+            if (cs.display === 'contents' || (cs.overflowX === 'visible' && cs.overflowY === 'visible')) continue;
+            const q = e.getBoundingClientRect();
+            L = Math.max(L, q.left + e.clientLeft); T = Math.max(T, q.top + e.clientTop); R = Math.min(R, q.left + e.clientLeft + e.clientWidth); B = Math.min(B, q.top + e.clientTop + e.clientHeight);
+          }
+          if (r.left >= L - 1 && r.top >= T - 1 && r.right <= R + 1 && r.bottom <= B + 1) n++;
+        }
+        return n;
+      }
+      for (const q of lists) { const qb = q.getBoundingClientRect().top + q.clientTop + q.clientHeight - q.scrollTop; for (const c of q.children) { const r = c.getBoundingClientRect(); if (r.height > 0 && r.bottom - q.scrollTop <= qb + 1) n++; } }
+      return n;
+    };
+    for (const q of scs) q.scrollTop = 0;
     const full = whole();
     panel.classList.add('winCompact');
     const kc = fit();
     if (!(whole() > full)) { panel.classList.remove('winCompact'); k = fit(); }
     else {
       k = kc;
-      if (more.scrollHeight - more.clientHeight > 1) { const h = more.offsetHeight; more.classList.add('tight'); more.style.minHeight = h + 'px'; }
+      if (more && more.scrollHeight - more.clientHeight > 1) { const h = more.offsetHeight; more.classList.add('tight'); more.style.minHeight = h + 'px'; }
     }
-    lists.forEach((q, i) => { q.scrollTop = at[i]; });
+    scs.forEach((q, i) => { q.scrollTop = at[i]; });
+  }
+  return k;
+  };
+  let k = solve();
+  /* (`underIf` cost the window something it holds: back to the stop it has always had, and solved again from there) */
+  if (clearIf && need() > allowed() + 0.5) {
+    clearIf = false; st.removeProperty('--winK');
+    if (row.compact) { panel.classList.remove('winCompact'); const m0 = moreSel && panel.querySelector(moreSel); if (m0) { m0.classList.remove('tight'); m0.style.removeProperty('min-height'); } }
+    clear(); beside();
+    k = solve();
   }
   if (row.inner) for (const q of panel.querySelectorAll(row.inner)) winMoreSet(q, panel);
   winMoreSet(sc, panel);
   return k;
 }
+/* v30.0, build 38 · A PRESS WITHIN A FINGER'S REACH OF A SMALL BUTTON IS THAT BUTTON'S (docs/HUD-LAYOUT-PLAN.md §10 G3; §6.1
+   rows 24 and 25). In the windows some things a finger presses are drawn smaller than a finger: the Close of the bag,
+   of an item's bigger view, of the chapters' list and of the credits (32 to 34 px tall), the gallery's arrows (30 px
+   wide), its thumbnails (27 to 31) and its Next (36), the title's Credits (24), a line of the credits (18). Each is
+   as its window drew it, and none is redrawn. Instead: a press that lands on NOTHING PRESSABLE, inside a window,
+   within reach of such a thing (a box PRESS_MIN across about its middle, never smaller than the thing), is given to
+   it; where two reach, to the nearer middle, so each has half the space between them and no more. A press ON
+   something pressable is always that thing's own. One rule for every window, by measure: nothing here names a
+   button. The windows' check asks this very function what a press reaches (tools/hud/wincheck.js) */
+const PRESS_MIN = 40, PRESS_SEL = 'button, a[href], [role="button"]';
+function pressReach(x, y, layer) {
+  let best = null, bd = Infinity;
+  for (const el of layer.querySelectorAll(PRESS_SEL)) {
+    if (el.disabled) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1 || (r.width >= PRESS_MIN && r.height >= PRESS_MIN)) continue;
+    const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+    if (Math.abs(x - cx) > Math.max(r.width, PRESS_MIN) / 2 || Math.abs(y - cy) > Math.max(r.height, PRESS_MIN) / 2) continue;
+    if (!capSeen(el)) continue;
+    const d = Math.hypot(x - cx, y - cy);
+    if (d < bd) { bd = d; best = el; }
+  }
+  return best;
+}
+/* what a press at this point is given to: the pressable thing it lands on, or the small one in whose reach it lands */
+function pressAt(x, y) {
+  const t = document.elementFromPoint(x, y);
+  if (!t) return null;
+  const own = t.closest(PRESS_SEL + ', input, select, textarea, label');
+  if (own) return own;
+  const layer = t.closest('.layer');
+  return layer && layer.id !== 'hud' ? pressReach(x, y, layer) : null;
+}
+if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
+  if (e.pressGiven || !(e.clientX || e.clientY)) return;
+  const t = e.target;
+  if (!t || !t.closest || t.closest(PRESS_SEL + ', input, select, textarea, label')) return;
+  const layer = t.closest('.layer');
+  if (!layer || layer.id === 'hud') return;
+  const alt = pressReach(e.clientX, e.clientY, layer);
+  if (!alt) return;
+  e.preventDefault(); e.stopPropagation();
+  const ev2 = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, view: window });
+  ev2.pressGiven = true;
+  alt.dispatchEvent(ev2);
+}, true);
 function winFitAll() { let k = 1; for (const row of (HUD_LAYOUT.winfit || [])) { try { k = Math.min(k, winFitOne(row)); } catch (e) { /* (a window that cannot be measured stays as the stylesheet has it) */ } } return k; }
 if (typeof window !== 'undefined') {
   window.addEventListener('resize', winFitAll);
@@ -11747,6 +11884,16 @@ function kitButton(id, o) {
   for (const k of ['icon', 'label', 'key', 'wait', 'pulse', 'locked', 'hidden', 'on', 'onPress']) if (k in o) b.o[k] = o[k];
   return true;
 }
+/* the width of a chapter button's word as the stylesheet draws it at full size: bold 10 px in the HUD's face, each
+   letter .06 em from the next */
+let cbtnMeas = null;
+function cbtnWordW(word) {
+  try {
+    if (!cbtnMeas) cbtnMeas = document.createElement('canvas').getContext('2d');
+    cbtnMeas.font = '700 10px ' + (getComputedStyle(document.documentElement).getPropertyValue('--ui') || 'Inter, sans-serif');
+    return cbtnMeas.measureText(word).width + 0.6 * word.length;
+  } catch (e) { return word.length * 6.6; }
+}
 function cbtnMake(b) {
   const el = document.createElement('button');
   el.type = 'button'; el.className = 'soundBtn cBtn';
@@ -11787,6 +11934,9 @@ function cbtnPaint() {
       cl.toggle('hide', hidden); cl.toggle('urge', !!o.pulse && !o.locked); cl.toggle('locked', !!o.locked);
       cl.toggle('on', !!o.on); cl.toggle('waiting', wait > 0.0005);
       b.ico.setAttribute('data-l', label.slice(0, 6));
+      /* (v30.0, build 38: the word fitted to its circle. Its width at full size is measured (the same face, weight and
+         letter spacing the stylesheet draws it in) against the 33 px a 46 px button has inside its ring) */
+      { const w6 = label.slice(0, 6), k6 = w6 ? Math.min(1, 33 / Math.max(1, cbtnWordW(w6))) : 1; if (k6 < 0.995) b.ico.style.setProperty('--lblK', k6.toFixed(3)); else b.ico.style.removeProperty('--lblK'); }
       b.lt.textContent = label; b.lk.textContent = kn; b.el.setAttribute('aria-label', label || b.id);
       b.arc.style.strokeDashoffset = (135.09 * wait).toFixed(2);     // full when ready; the wait eats it from the top
     }
@@ -23148,6 +23298,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                     Nothing in the game calls it; a chapter's own `ghost` is laid again by applyGhostTerritory */
                  ghostOff: (v) => { GH.off = !!v; return GH.off; },
                  /* v30.0: the HUD's one scale, read; and held at a stated value for a probe's picture (null lets it go) */
+                 pressAt: (x, y) => pressAt(x, y),
                  hudScale: (v) => { if (v !== undefined) { hudScale.forced = (v === null ? null : +v); hudScaleSet(); dispatchEvent(new Event('resize')); } return { k: hudScale.k, mode: hudScale.mode, forced: hudScale.forced, w: hudScale.w, h: hudScale.h }; },
                  hudScaleOf,
                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how

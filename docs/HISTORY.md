@@ -10233,6 +10233,20 @@ What the baseline contains, by release:
   BE CHECKED LIKE ONE (568 x 340 was never looked at with everything on it); a report that calls a difference
   "meant" because of a STATE (the scale is under 1) waves through every change on the very pages his phone has: a
   reason must be a DIFFERENCE from the baseline.
+  Build 37 (8 Dec 2026; deploy `6b188d608159372dfb8e78a6`): the right edge and the foot of a page turned sideways
+  (R97). The round buttons are a FLOW (each stays where it rests while nothing lies over its own circle; the rest
+  go into a second column from its top); a weapon's buttons take their ROW where their column would meet a round
+  button (a form taken by meeting); the interact badge, the prompt and the walk hint are rows of the foot band; the
+  subtitle's list of what to clear is read from the registry. Two cuts were refused before it went live, each by a
+  picture or a sweep of its own build (a button slid under FIRE; a desktop's button label near the stats sent five
+  buttons into the middle of the picture). And ONE FAULT OF MINE WENT LIVE IN IT: on every upright phone, with a
+  weapon out, the walk hint was squeezed into a narrow column beside the buttons for the seconds it is up. Learned:
+  A THING AT REST GIVES WAY FOR WHAT LIES OVER IT, NOT FOR WHAT STANDS NEAR (the design's own clearances are
+  smaller than any clear space a logic keeps: three times in one build, the button under FIRE, the label by the
+  stats, the hint under the row); A THING LEFT OUT OF A COMPARISON BY NAME IS A THING NOT COMPARED (I told the
+  report to ignore the hint because two runs disagreed about it, and the hint is where the fault was: mend the
+  probe so the runs agree, never the comparison); and A ROW OF THE REGISTRY WITH NO STATE THAT SHOWS IT IS NOT IN
+  THE NET (the interact badge and the prompt went live as rows no sweep had ever shown).
 
 ## The sheet, version by version
 

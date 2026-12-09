@@ -31,6 +31,19 @@ const CAP = { text: 'The fire only chases them. They hide, and they come back.',
 const CAPL = { text: 'I told him to keep it because the shop was doing well, and I never once asked what it was still owed for all of that.', sub: '' };
 const J = JSON.stringify;
 const capJs = (c) => `K.captions([{ at: 0, end: 6000, text: ${J(c.text)}, sub: ${J(c.sub)} }]);`;
+/* standing him `d` metres before the pile, looking at it (the game shows the badge and the prompt only while the pile is
+   in his picture: the fixture's lies on the floor 1.2 m aside of its shrine and 1.55 before it; he looks down at it from
+   his own height), remembering where he stood and how he looked; and putting him back */
+const STAND = (d) => `window.__hudHome = window.__hudHome || { x: E.yaw.position.x, y: E.yaw.position.y, z: E.yaw.position.z, r: E.yaw.rotation.y, p: E.pitch.rotation.x }; { const c = E.chapter; E.yaw.position.set(c.shrine.x + 1.2, 1.62, c.shrine.z + 1.55 + ${d}); E.yaw.rotation.y = 0; E.pitch.rotation.x = -Math.atan(1.62 / ${d}); }`;
+const HOMEJS = `if (window.__hudHome) { const h = window.__hudHome; E.yaw.position.set(h.x, h.y, h.z); E.yaw.rotation.y = h.r; E.pitch.rotation.x = h.p; }`;
+/* THE WALK HINT HELD UP WHILE ITS STATE IS READ. The game puts the hint away on timers of its own (7 s after a run
+   begins, 5 s after a step back from a decision), and one of them, set before the state began, took the hint away in
+   the middle of three cases of one run (8 Dec 2026: the hint "gone" on three sideways pages of one build and there on
+   the other's, by nothing but when each run reached them). While the state is on, the class that hides it is taken
+   off again the moment anything sets it */
+const HINT_ON = `{ const h = document.getElementById('hint'); h.classList.remove('hide'); if (window.__hintHold) window.__hintHold.disconnect(); window.__hintHold = new MutationObserver(() => { if (h.classList.contains('hide')) h.classList.remove('hide'); }); window.__hintHold.observe(h, { attributes: true, attributeFilter: ['class'] }); }`;
+const HINT_OFF = `{ if (window.__hintHold) { window.__hintHold.disconnect(); window.__hintHold = null; } document.getElementById('hint').classList.add('hide'); }`;
+const SHOWN = (id) => `!document.getElementById('${id}').classList.contains('hide')`, HIDDEN = (id) => `document.getElementById('${id}').classList.contains('hide')`;
 export const STATES = {
   play: { on: `K.objective(null, { complete: false }); K.captions(null);`, off: `` },
   obj: { on: `K.objective(${J(OBJ2)}, { complete: false });`, off: `K.objective(null, { complete: false });` },
@@ -67,10 +80,21 @@ export const STATES = {
      two runs of the same build disagreed about it (38 "unexplained" boxes in one comparison, every one the hint),
      and what it met was found only by luck (§6.1 row 31). Now every state begins with the hint put away (enter,
      below), and these two show it: alone, and over a foot with everything on it) */
-  hint: { on: `K.objective(${J(OBJ2)}, { complete: false }); document.getElementById('hint').classList.remove('hide');`,
-          off: `K.objective(null, { complete: false }); document.getElementById('hint').classList.add('hide');` },
-  hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); document.getElementById('hint').classList.remove('hide');`,
-              off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); document.getElementById('hint').classList.add('hide');` },
+  hint: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${HINT_ON}`,
+          off: `K.objective(null, { complete: false }); ${HINT_OFF}` },
+  /* (AND THE TWO OTHER THINGS OF THE FOOT, which no state showed until 8 Dec 2026: the interact badge and the prompt were
+     made rows of the placing logic in build 37 and went live with no state of the sweep ever having shown either.
+     A row of the registry with no state that shows it is not in the net. The game shows and hides both on every
+     frame from where he stands, so each state stands him there, as fixturetest's own walk to the pile does: within
+     reach of the pile for the badge, a few steps short of it for the prompt; and puts him back) */
+  interact: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${STAND(2.2)}`, wait: SHOWN('interact'),
+              off: `K.objective(null, { complete: false }); ${HOMEJS}`, gone: HIDDEN('interact') },
+  interactFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); ${capJs(CAP)} ${STAND(2.2)}`, wait: SHOWN('interact'),
+                  off: `K.objective(null, { complete: false }); K.captions(null); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HOMEJS}`, gone: HIDDEN('interact') },
+  prompt: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.weaponOut(true); ${STAND(5.6)}`, wait: SHOWN('prompt'),
+            off: `K.objective(null, { complete: false }); K.weaponOut(false); ${HOMEJS}`, gone: HIDDEN('prompt') },
+  hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); ${HINT_ON}`,
+              off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HINT_OFF}` },
 };
 /* the minigames: each kind's briefing window, and the kind running. The numbers are fixturetest's own, with the clock long */
 const EVS = {

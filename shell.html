@@ -840,7 +840,7 @@ body.tagParty #tagSw{display:none}
 .tpTile.took .tpFace{animation:tpFacePop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes tpFacePop{0%{transform:scale(.78);filter:brightness(2.6)}100%{transform:scale(1);filter:brightness(1)}}
 .tpText{position:absolute;left:57px;right:5px;top:4px;bottom:5px;display:flex;flex-direction:column;justify-content:center;gap:1px;pointer-events:none;z-index:1}
-.tpTitle{font-size:6.8px;line-height:1;letter-spacing:.07em;font-weight:700;color:rgba(var(--pcr),.95);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.tpTitle{font-size:6.8px/*fixed*/;line-height:1;letter-spacing:.07em;font-weight:700;color:rgba(var(--pcr),.95);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.8)}
 .tpTile.on .tpTitle{color:rgba(255,255,255,.92)}
 .tpName{font-size:12.5px;line-height:1.05;letter-spacing:.05em;font-weight:800;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.85)}
 .tpTile:not(.on) .tpName{color:rgba(244,236,216,.82)}
@@ -894,6 +894,9 @@ body.finePtr .tpTile .wpnKey{left:13px;right:auto;top:auto;bottom:3px;transform:
 @media (max-height:500px){
   #tagParty{top:118px;gap:6px}
   .tpTile{height:36px;width:110px}.tpTile.on{width:120px}
+  /* (v30.0, build 38, HUD plan row 10: and at FULL SIZE on a short page the tile is 36 px, under a finger's 40: its row
+     answers a press on it, half the space to the next tile each way, as it does wherever the scale is under 1) */
+  .tpRow::after{content:'';position:absolute;left:0;right:0;top:-3px;bottom:-3px;pointer-events:auto}
   .tpFace{width:40px}.tpText{left:51px}
   @keyframes tpCall{0%,100%{width:110px;filter:brightness(1)}50%{width:116px;filter:brightness(1.4)}}
   @keyframes tpCallNow{0%,100%{width:112px;filter:brightness(1.2)}50%{width:126px;filter:brightness(1.9)}}
@@ -989,7 +992,10 @@ body.chooseopen .cBtn,body.galleryopen .cBtn,body.pictureopen .cBtn,body.tagOn .
 body.inplay .cBtn.hide{display:none}
 .cBtn .cbIco{display:grid;place-items:center;width:24px;height:24px;pointer-events:none}
 .cBtn .cbIco .cbIcoIn,.cBtn .cbIco img,.cBtn .cbIco canvas{display:block;width:100%;height:100%;object-fit:contain}
-.cBtn .cbIco:empty::before{content:attr(data-l);font:700 10px/1 var(--ui);letter-spacing:.06em;color:var(--bone)}
+/* (v30.0, build 38, HUD plan row 14: THE WORD IS FITTED TO ITS CIRCLE. A five-letter word (SMELL) stood with its last letter
+   on the button's ring at every scale; main.js measures the word and writes --lblK, the share of its size at which it
+   stands inside the ring; unset or 1 for a word that fits) */
+.cBtn .cbIco:empty::before{content:attr(data-l);font:700 10px/1 var(--ui);font-size:calc(10px * var(--lblK,1));letter-spacing:.06em;color:var(--bone)}
 .cBtn .cbRing{position:absolute;inset:-1px;width:46px;height:46px;transform:rotate(-90deg);pointer-events:none}
 .cBtn .cbRing circle{fill:none;stroke-width:3}
 .cBtn .cbTrack{stroke:rgba(0,0,0,.45)}
@@ -1193,6 +1199,16 @@ body.evbrief .soundBtn{visibility:hidden!important}
   border-color:rgba(99,214,200,.55);box-shadow:0 0 34px rgba(99,214,200,.18)}
 #event.brief #evLabel{color:#8FE6DB;text-shadow:0 0 12px rgba(99,214,200,.6)}
 #event.brief #evPrompt{font-size:1.05rem;line-height:1.5;text-align:left;opacity:.95;white-space:pre-line}
+/* (v30.0, build 38, HUD plan row 27: a briefing too tall for its page even at its smallest readable size takes its WIDE FORM
+   by measure (main.js evWinFit): the same window as wide as the page allows, so its words take fewer lines; and where
+   that is still not enough it scrolls inside its page's height, with the windows' own mark) */
+#event.brief .evpanel.winCompact{width:min(94vw,880px)}
+/* (and in that form what is empty takes no room: the panel a briefing shares with the running minigame keeps a line
+   for the combo count under the picture and one for a note under START, 73 px of nothing between them on a page
+   that has 304; seen in its picture, 568 x 320, where the window scrolled for want of 16 px) */
+#event.brief .evpanel.winCompact #evCombo:empty,#event.brief .evpanel.winCompact #evNote:empty{display:none}
+#event.brief .evpanel.winScroll{max-height:var(--winRoom,none);overflow-y:auto;justify-content:flex-start}
+#event.brief .evpanel.winScroll > *{flex-shrink:0}
 /* v22.0: an event that stands LOW (`low: true`) — its briefing at the foot of the screen, under what it is about, and
    the scene barely dimmed (episode 3 chapter 4's Hanuman vision; nothing else declares it) */
 #event.full.brief.low{align-items:flex-end;padding-bottom:max(18px,env(safe-area-inset-bottom));background:rgba(4,5,8,.12)}
@@ -2479,6 +2495,25 @@ body.invopen .soundBtn{display:none}
   margin-bottom:16px;flex:0 0 auto}
 .invGrids{flex:1 1 auto;min-height:0;overflow-y:auto}
 .invInfo,.invHint{flex:0 0 auto}
+/* (v30.0, build 38 · THE BAG ON A PAGE TURNED SIDEWAYS (HUD plan §6.1 row 23; §10 G3). The bag is a column: the worn slots
+   round his figure (300 px), the ten carried slots, then 119 px kept for the picked item's words. On a page 340 px
+   tall that left the slots a strip 55 px high with the top of his head in it (seen in its picture). Its SHORT FORM
+   stands the figure and the worn slots on the LEFT, as tall as the window, and the carried slots, the picked item's
+   words (which scroll in their own box) and the hint on the RIGHT. Taken by the count alone (main.js winFitHeld,
+   `count: ".slot"`): where the bag holds more than its page shows and this form then shows more slots whole, each no
+   smaller than a finger. An upright phone is too narrow for two columns to show more, and never takes it) */
+#inv .invPanel.winCompact{width:min(940px,100%);height:min(94vh,430px);display:grid;
+  grid-template-columns:minmax(252px,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:18px}
+.invPanel.winCompact .invHead{grid-column:1/-1;grid-row:1;margin-bottom:6px}
+.invPanel.winCompact .invGrids{display:contents}
+.invPanel.winCompact .invGrids > .invSub{margin:0 0 4px}
+.invPanel.winCompact .invGrids > .invSub:first-child{grid-column:1;grid-row:2}
+.invPanel.winCompact .invGrids > .invSub:not(:first-child){grid-column:2;grid-row:2}
+.invPanel.winCompact .invGear{grid-column:1;grid-row:3/6;height:100%;max-height:300px;min-height:0;margin-bottom:0;
+  grid-template-columns:auto minmax(88px,1fr) auto}
+.invPanel.winCompact .invBag{grid-column:2;grid-row:3;margin-top:0;align-content:start}
+.invPanel.winCompact .invInfo{grid-column:2;grid-row:4;min-height:0;overflow-y:auto;margin-top:8px;padding-top:8px}
+.invPanel.winCompact .invHint{grid-column:2;grid-row:5;margin-top:6px}
 .invClose{background:none;border:1px solid var(--line);color:#9AA1B0;
   font-family:var(--ui);font-size:.92rem;padding:7px 13px;cursor:pointer;
   border-radius:4px}
@@ -3019,6 +3054,24 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
    seen in its first picture, before it went anywhere) */
 .dclose{min-height:40px/*fixed*/}
 .choice{min-height:40px/*fixed*/;flex-shrink:0}
+/* (v30.0, build 38 · THE DECISION'S SHORT FORM, by measure (HUD plan §10 G3). On a phone turned sideways the sheet has 170
+   to 250 px: four answers one under another never fit it, and on the smallest page not one answer was in sight until
+   the sheet was scrolled (seen in its pictures; 37 of 66 sideways cases scrolled). Its short form stands the answers
+   TWO BY TWO in a sheet as wide as the page allows. Taken only where the sheet, drawn as small as its words allow,
+   still holds more than it shows AND the short form then shows more answers whole at once (main.js winFitHeld;
+   the registry's `compact`, `count`): on an upright phone two narrow columns show fewer, and it is never taken) */
+#decide .panel.winCompact{width:calc(min(1100px,100%) - var(--winSide,0%));
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+#decide .panel.winCompact #choices{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;align-items:stretch}
+/* (and its head gives up its own row: on a page 340 px tall the row that held only the word DECISION and Step back
+   was a fifth of the sheet, and with it the sheet reached over the stats' last row (HUD plan row 32, seen in its
+   picture: WISDOM half covered). The word stands over the question and Step back beside the two of them; the timed
+   decision's clock, when there is one, under them) */
+#decide .panel.winCompact .dhead{display:contents}
+#decide .panel.winCompact .dhead .stencil{grid-column:1;grid-row:1;padding:10px 0 0 24px}
+#decide .panel.winCompact .dhead .dclose{grid-column:2;grid-row:1/3;align-self:center;margin:8px 14px 0 0}
+#decide .panel.winCompact #qtext{grid-column:1;grid-row:2;padding:2px 0 10px 24px}
+#decide .panel.winCompact #dclock{grid-column:1/-1;grid-row:3}
 /* (and the title screen's three: at its smallest the card drew START GAME 39 px tall and Episodes 36) */
 #startBtn,#newGameBtn,#chaptersBtn{min-height:40px/*fixed*/}
 /* v28.0 (seam 65): the retry card is the lost card's shape over a dimmer veil (the court stays seen behind it) */
@@ -3177,7 +3230,11 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
   background:rgba(12,16,22,.7);border:1px solid var(--line);border-radius:4px;opacity:0;transform:translateY(10px);
   transition:opacity .35s var(--ease),transform .45s var(--ease),border-color .3s}
 .epStop.in{opacity:1;transform:none;border-color:rgba(255,179,103,.45)}
-.epStop .n{font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:#7A8290;text-align:center;line-height:1.3;max-width:100%}
+/* (v30.0, build 37, HUD plan row 26: NO LABEL UNDER 9 PX. "Chapter 1" under each stop was 8.3 px by design and 7.6 where the
+   card was drawn smaller; the map's numbers 9 and its flag 8, drawn 8.2 and 7.3 on a narrow card. Each is 9 px or more
+   now and this one no longer shrinks with its card (fixed); set a little closer, so it still fits its fifth of a
+   320 px page on one line) */
+.epStop .n{font-family:var(--mono);font-size:max(9px,.57rem)/*fixed*/;letter-spacing:.08em;text-transform:uppercase;color:#7A8290;text-align:center;line-height:1.3;max-width:100%}
 .epStop .r{width:34px;height:34px;border-radius:50%;background:var(--sodium);color:var(--void);display:grid;place-items:center;
   font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:700;line-height:1}
 .epStop.none .r{background:transparent;border:2px dashed #4A5160;color:#7A8290;font-family:var(--mono);font-size:.7rem}
@@ -3187,7 +3244,7 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
 .epMap .trail{fill:none;stroke:#2A303C;stroke-width:2;stroke-dasharray:4 5}
 .epMap .trailDone{fill:none;stroke:var(--sodium);stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset 1.4s ease-out}
 .epMap .ms{fill:#0C1016;stroke:#3A4150;stroke-width:2}
-.epMap .msT{fill:#6E7584;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;text-anchor:middle;dominant-baseline:central}
+.epMap .msT{fill:#6E7584;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;text-anchor:middle;dominant-baseline:central}
 .epMap .done .ms{fill:var(--sodium);stroke:var(--sodium)}
 .epMap .done .msT{fill:#07080B;font-family:"Cormorant Garamond",Georgia,serif;font-size:12px;font-weight:700}
 .epMap .next .ms{stroke:var(--jade)}
@@ -3197,7 +3254,7 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
 @keyframes epHalo{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
 .epMap .flag{opacity:0;transition:opacity .4s .6s}
 .epMap.in .flag{opacity:1}
-.epMap .flagT{fill:var(--jade);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.14em;text-anchor:middle}
+.epMap .flagT{fill:var(--jade);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.9px;letter-spacing:.1em;text-anchor:middle}
 .epNext{font-family:var(--ui);font-size:.98rem;line-height:1.5;color:#C6CAD3;margin:10px auto 18px;max-width:44ch;text-wrap:pretty}
 #epBtn{font-family:var(--ui);font-size:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   padding:15px 34px;cursor:pointer;color:var(--void);background:var(--sodium);border:1px solid var(--sodium);opacity:0;
@@ -3661,6 +3718,47 @@ body:not(.finePtr) .choNum{display:none}
 .choBox.winCompact .choName{display:inline;margin-right:7px}
 .choBox.winCompact .choCard .rar{display:inline-block;vertical-align:middle;margin:0 0 2px}
 .choBox.winCompact .choPower{display:flex;margin-top:3px;justify-content:flex-start;text-align:left}
+/* (v30.0, build 38: THE SHORT FORM ON A PAGE WIDER THAN TALL (a phone turned sideways). Three rows of cards do not fit a
+   page 320 to 393 px tall, and the full form's three tall cards stood there with their names under the list's own
+   foot (seen in their pictures: one card in sight on 568 x 320, three drawings with no name readable on 740 x 340).
+   On such a page the short form is drawn ACROSS: the cards side by side (the drawing, the name, the rarity, the
+   power, one under another) with the picked card's long words in one box BESIDE them, as tall as the cards and
+   scrolling inside itself; the note under the cards and the button under the box. Nothing moves when a card is
+   tapped: the box has the cards' height whatever it says. The form is still taken by the count alone (main.js
+   winFitHeld: more cards whole at once); this only says how that form is drawn on such a page. The box scrolls by
+   design here (--winOwn): its words are not counted as room the window lacks) */
+@media (min-aspect-ratio:3/2){
+  .choBox.winCompact{width:min(96vw,900px);display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px 8px;align-items:center;justify-items:center}
+  .choBox.winCompact > .choLabel{grid-column:1/-1;grid-row:1}
+  .choBox.winCompact > #choTitle{grid-column:1/-1;grid-row:2}
+  .choBox.winCompact > #choList{grid-column:1;grid-row:3;align-self:stretch;justify-self:stretch;width:auto;padding:1px 4px;
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch}
+  .choBox.winCompact > #choMore{grid-column:2;grid-row:3;align-self:stretch;justify-self:stretch;display:block;
+    min-width:clamp(150px,27vw,250px);min-height:0;margin:2px 4px 2px 0;padding:0;--winOwn:1}
+  .choBox.winCompact > #choMore > *{position:absolute;left:10px;right:10px;top:7px;padding-bottom:7px}
+  .choBox.winCompact > #choMore > :not(.on){display:none}
+  .choBox.winCompact > #choMore > .choMoreHint.on{top:50%;transform:translateY(-50%);padding-bottom:0}
+  .choBox.winCompact > .choHint{grid-column:1;grid-row:4;margin:0;max-width:none}
+  .choBox.winCompact > #choOk{grid-column:2;grid-row:4;justify-self:stretch;margin:0 4px 0 0;padding:11px 14px;
+    font-size:.86rem;letter-spacing:.08em;white-space:nowrap}
+  .choBox.winCompact .choCard{flex-direction:column;align-items:center;text-align:center;padding:6px 7px 7px;gap:4px;min-width:0}
+  .choBox.winCompact .choArt{width:clamp(30px,11vh,48px);height:clamp(30px,11vh,48px)}
+  .choBox.winCompact .choIcon{width:88%;height:88%}
+  .choBox.winCompact .choText{flex:0 0 auto;width:100%}
+  .choBox.winCompact .choName{display:block;margin:0 0 2px}
+  .choBox.winCompact .choPower{justify-content:center;text-align:center}
+  /* (a card here may be 100 px wide: the power's small mark cost its words a line, and its colour already says what
+     it is. And the smallest words of this form are kept a little larger than the narrow page draws them (12.8 px
+     for 11.5): the window may then be drawn smaller as a whole before any of them reaches the least a sentence may
+     be, which is what lets three cards stand whole on a page 320 px tall) */
+  /* (the box's two gold corners stand 3 px further out in this form: the button is at the foot of the right column
+     here, and its lower edge lay on the lower corner's line; seen in its picture, 568 x 320) */
+  .choBox.winCompact::before{left:4px;top:4px}
+  .choBox.winCompact::after{right:4px;bottom:4px}
+  .choBox.winCompact .choPower svg{display:none}
+  .choBox.winCompact > .choHint,.choBox.winCompact > #choMore .choDesc,.choBox.winCompact > #choMore .choMoreHint{font-size:.8rem;line-height:1.4}
+}
 @media (max-width:640px){
   .choBox.winCompact{padding:14px 12px 10px}
   .choMore{padding:5px 10px;min-height:58px}
@@ -4017,7 +4115,11 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
    for and the story under both, full width — the page scrolls as one. (Two full columns left a small portrait
    floating in a tall empty column, and the words a third of the screen wide.) The arrows sit beside the
    portrait; the thumbnails and the button share the foot. */
-@media (max-width:700px){
+/* (v30.0, build 37: ONE COLUMN ONLY ON A PAGE TALLER THAN IT IS WIDE. The column is the upright phone's: the portrait over
+   the page, the words under it. A phone turned sideways under 700 px wide (568 x 320, 640 x 360, 667 x 375) got the
+   column too, on a page 320 px tall: the portrait cut off at the eyes by the foot, and not one word of the story in
+   sight (seen in its picture). Such a page now has the two columns every wider page has: the portrait beside the words) */
+@media (max-width:700px) and (max-aspect-ratio:1/1){
   .galBox{padding:12px 10px 10px;height:100%}
   .galCorner{width:38px;height:38px}
   .galHead{min-height:30px;margin-bottom:6px}
@@ -4086,9 +4188,27 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   .galHint.say{display:block;position:absolute;left:50%;top:6px;transform:translateX(-50%);margin:0;padding:6px 12px;z-index:6;
     white-space:nowrap;border-radius:3px;background:rgba(10,7,4,.9);border:1px solid rgba(255,204,118,.35);color:#e7d4a8;
     pointer-events:none}
+  /* (v30.0, build 38, HUD plan row 24: the hint is said where the window's title stands, and lay over it for the seven
+     seconds it is up: the title makes way for it, and comes back only once the hint has faded out: the hint takes
+     0.6 s to go, and for that long both were on the page, one over the other) */
+  .galLabel{transition:visibility 0s linear .6s}
+  .galBox:has(.galHint.say:not(.gone)) .galLabel{visibility:hidden;transition-delay:0s}
   .galName{font-size:1.3rem}
   .galCorner{width:40px;height:40px}
   .galFoot{padding-left:30px;padding-right:30px}         /* (and the thumbnails and NEXT clear of the bottom corners) */
+}
+/* (v30.0, build 38: THE FOOT'S ROW ON A SHORT PAGE THAT IS ALSO NARROW (568 to 700 wide: a small phone turned sideways).
+   Such a page has the two columns since this build, and its foot was still the wide page's: five thumbnails, the
+   count, and a button with 30 px of padding each side. On the last page that button says CLOSE GALLERY, and it ran
+   52 px past the page's right edge (seen in its picture, 568 x 320; the check's `cut`). The foot is drawn there as
+   the narrow page has always drawn its own: closer thumbnails, the button's words smaller and closer; on one line,
+   the count taking what is left) */
+@media (max-height:480px) and (max-width:700px){
+  .galFoot{gap:10px}
+  .galThumbs{gap:6px}
+  .galProg{min-width:0;gap:5px}
+  #galProgTxt{white-space:nowrap;font-size:.68rem;letter-spacing:.1em}
+  #galGo{padding:11px 10px;font-size:.74rem;letter-spacing:.06em;white-space:nowrap}
 }
 
 @media (prefers-reduced-motion:reduce){
