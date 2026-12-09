@@ -8612,6 +8612,53 @@ function evSeesawBuild(e) {
   e.snextFlip = o.lead ?? 0.8;                             // (R78: the first tip comes as it goes live; every later one once it is held level)
   e.ssBuilt = true;
   if (el) { el.classList.remove('hide', 'tapL', 'tapR', 'flip', 'danger', 'ground', 'level', 'good', 'goodL', 'goodR', 'gp0', 'gp1'); el.style.setProperty('--sa', '0deg'); el.style.setProperty('--su', '0'); }
+  e.ssFit = ''; evSeesawFit(e, el);
+}
+/* v30.0 (HUD plan row 36): THE SEESAW IS DRAWN CLEAR OF WHAT STANDS BESIDE IT. Its plank was 80 % of the page wide (at most
+   460, the HUD's scale) whatever stood at its sides: on the smallest phone turned sideways its level line ran 2 px into the
+   torch button. Its WHOLE reach is held clear of every thing the subtitle keeps clear of (CAP_AVOID: what stays, the round
+   buttons, the objective, the party list...) that is shown outside it and its own minigame's words: the level line, 14 px
+   past each end, and each end's ring, AS IT RESTS LEVEL, with the design's clear space; where the design's width does not
+   fit, it is drawn narrower by exactly what it lacks (never under three fifths of it), never wider. Its swing is not held
+   clear: a first cut kept every place a ring can tip to (as far as the chapter's own maxDeg) clear of the stats and the
+   objective above it, and drew the plank a third narrower on a phone turned sideways (320 of 480 px at 740 x 340) for a
+   tip that lasts an instant; refused by its own sweep. Read as it opens, and again only when the page or what stands
+   beside it has changed (its signature) */
+function evSeesawFit(e, el) {
+  if (!el || el.classList.contains('hide')) return;
+  const lv = el.querySelector('.sslevel'), pk = el.querySelector('.ssplank'), rg = el.querySelector('.ssl');
+  if (!lv || !pk || !rg) return;
+  const host = evEl(), obs = [];
+  for (const o of document.querySelectorAll(CAP_AVOID)) {
+    if (o.id === 'stick' || o.id === 'worldLoad' || el.contains(o) || (host && host.contains(o)) || !capSeen(o)) continue;
+    const q = o.getBoundingClientRect();
+    if (q.width >= 1 && q.height >= 1) obs.push(q);
+  }
+  /* (where it stands is part of what it is fitted to: a seesaw not yet laid out when it opened is fitted again once it is) */
+  const c = el.getBoundingClientRect(), cx = c.left, cy = c.top;
+  const sig = window.innerWidth + 'x' + window.innerHeight + '|' + hudScale.k + '|' + Math.round(cx) + ',' + Math.round(cy) + '|' + obs.map((q) => Math.round(q.left) + ',' + Math.round(q.top) + ',' + Math.round(q.right) + ',' + Math.round(q.bottom)).join(';');
+  if (sig === e.ssFit) return;
+  e.ssFit = sig;
+  el.style.removeProperty('--sw');
+  const h0 = pk.offsetWidth / 2, ql = lv.getBoundingClientRect(), ov = ql.width / 2 - h0;
+  const rr = rg.offsetWidth / 2, din = rg.offsetLeft + rr, G = HUD_FIT_GAP * hudScale.k;
+  const clear = (h) => {
+    const L = { l: cx - h - ov - G, r: cx + h + ov + G, t: ql.top - G, b: ql.bottom + G };
+    for (const q of obs) if (L.l < q.right && L.r > q.left && L.t < q.bottom && L.b > q.top) return false;
+    for (const sx of [-1, 1]) {
+      const x = cx + sx * (h - din);
+      for (const q of obs) {
+        const dx = Math.max(q.left - x, 0, x - q.right), dy = Math.max(q.top - cy, 0, cy - q.bottom);
+        if (dx * dx + dy * dy < (rr + G) * (rr + G)) return false;
+      }
+    }
+    return true;
+  };
+  if (clear(h0)) return;
+  let lo = h0 * 0.6, hi = h0;
+  if (!clear(lo)) { el.style.setProperty('--sw', (2 * lo).toFixed(1) + 'px'); return; }
+  for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (clear(mid)) lo = mid; else hi = mid; }
+  el.style.setProperty('--sw', (2 * lo).toFixed(1) + 'px');
 }
 /* a tap on a side: `side` -1 the left, 1 the right, or 0 to read it from where it landed (`x`; the middle 4 % is neither) */
 function seesawTap(e, x, side) {
@@ -8633,6 +8680,8 @@ function seesawTap(e, x, side) {
 }
 function evSeesawFrame(e, o, wdt, bar) {
   if (!e.ssBuilt) evSeesawBuild(e);
+  /* (HUD plan row 36: fitted again to what stands beside it at most twice a second; nothing changes unless that has) */
+  { const nw = performance.now(); if (!(nw - (e.ssFitT || 0) < 500)) { e.ssFitT = nw; evSeesawFit(e, $('evSeesaw')); } }
   const lead = o.lead ?? 0.8, u = Math.min(1, Math.max(0, e.t / o.secs));
   /* R78: EVERY TAP A STEP. A tap on the HIGH side takes the plank one `tap` step back toward level (laid on over a few
      hundredths of a second, so it is seen to move with each tap), never past level; a tap on the low side, or on a level

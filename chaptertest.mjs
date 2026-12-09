@@ -782,5 +782,21 @@ for (const [k, ch] of Object.entries(chapters)) {
   }
   console.log(`no code swallowed by a comment: ${!errs.some(e => /swallowed by a comment/.test(e))} (${lines} lines with a comment read)`); }
 
+/* v30.0 (docs/HUD-LAYOUT-PLAN.md §6.1 row 48): ONE SET OF ROUND BUTTONS NO CHAPTER HAS, KEPT THAT WAY UNTIL IT IS MENDED. With a
+   torch, two buttons of the chapter's own and the eye, the eye is the sixth round button, and with a weapon out its word
+   (under it while it asks) runs under the weapon's row or column (236 to 304 px2 on four pages of the HUD's sweep). No
+   chapter has that set: the one with a weapon and the eye has no button of its own. A chapter that would have it fails
+   here, so the day one is written the flow is mended first (the word given its own place) instead of the fault going live */
+{ let sets = 0;
+  for (const f of files) {
+    const src = readFileSync(join(chapDir, f), 'utf8');
+    const weapon = /\bweapon:\s*\{/.test(src), vision = /\bvision:\s*\{/.test(src), torch = /\btorch:\s*\{/.test(src);
+    const btns = new Set([...src.matchAll(/kit\.button\(\s*'([^']+)'/g)].map((m) => m[1]));
+    if (f === 'chtest.js') continue;
+    if (weapon && vision) sets++;
+    if (weapon && vision && torch && btns.size >= 2) errs.push(`${f}: a weapon, the eye, a torch and ${btns.size} buttons of its own: the eye's word would run under the weapon's buttons (HUD plan row 48): mend the flow first`);
+  }
+  console.log(`no chapter has the six round buttons and a weapon (row 48): ${!errs.some(e => /row 48/.test(e))} (${sets} with a weapon and the eye)`); }
+
 console.log('errors:', errs.length ? errs : 'none');
 if (errs.length) process.exit(1);
