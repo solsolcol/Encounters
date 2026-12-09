@@ -3904,10 +3904,35 @@ function capFitClear() {
   /* (--capTop back to what the stylesheet's own place gives, for whatever reads it next) */
   if (el && capPainted.k >= 0) document.body.style.setProperty('--capTop', Math.round((parseFloat(getComputedStyle(el).bottom) || 0) + el.offsetHeight) + 'px');
 }
+/* v30.0, build 39 · ON A DESKTOP THE SUBTITLE STAYS WHERE ITS STYLESHEET PUTS IT, WHEREVER THAT IS CLEAR (R67 kept the
+   desktop as it was, and it is: 250 of 252 desktop cases to the pixel). Only where its resting place would lie over
+   something the HUD draws (a weapon's buttons in a window 500 to 1,024 wide, the fight's count, the party list, the
+   stats while a call is up: HUD plan row 33 and the desktop sweep's five old findings) is it fitted, by the very
+   logic a phone's is. Asked of its RESTING place, measured with the fit's own writes taken off and its glide held,
+   and remembered for that line on that page, so being fitted does not change the answer (no flip between the two) */
+function capDeskNeeds(el) {
+  const now = performance.now(), W = window.innerWidth, H = window.innerHeight, B = document.body;
+  const sig = el.textContent + '|' + W + 'x' + H + '|' + (B.classList.contains('tagOn') ? 1 : 0) + (document.querySelector('#tagHud .tagBtn.call:not(.hide)') ? 1 : 0);
+  /* (a new line is asked at once, in the frame it is first drawn: placed before it is seen, never a frame after) */
+  if (capFit.restSig === sig && now - (capFit.deskT || -1e9) < CAP_EVERY) return !!capFit.deskNeed;
+  capFit.deskT = now;
+  if (capFit.restSig !== sig || now - (capFit.restT || -1e9) > 5 * CAP_EVERY) {
+    const st = el.style, kb = st.bottom, kl = st.left, km = st.maxWidth, kt = st.transition;
+    st.transition = 'none'; st.bottom = ''; st.left = ''; st.maxWidth = '';
+    const q = el.getBoundingClientRect();
+    capFit.rest = { l: q.left, t: q.top, r: q.right, b: q.bottom }; capFit.restSig = sig; capFit.restT = now;
+    st.bottom = kb; st.left = kl; st.maxWidth = km; void el.offsetWidth; st.transition = kt;
+  }
+  const r = capFit.rest;
+  let need = false;
+  if (r && r.r - r.l >= 1) for (const o of capObstacles(W, H)) { if (!o.soft && o.l < r.r - 0.5 && o.r > r.l + 0.5 && o.t < r.b - 0.5 && o.b > r.t + 0.5) { need = true; break; } }
+  capFit.deskNeed = need;
+  return need;
+}
 function capFitFrame() {
   const B = document.body;
-  const live = !!(CAP_TOUCH && CAP_TOUCH.matches) && capPainted.k >= 0 && state === 'play'
-    && !B.classList.contains('cine') && !B.classList.contains('evopen');
+  let live = capPainted.k >= 0 && state === 'play' && !B.classList.contains('cine') && !B.classList.contains('evopen');
+  if (live && !(CAP_TOUCH && CAP_TOUCH.matches)) { const el0 = capPainted.el || $('caption'); live = !!el0 && capDeskNeeds(el0); }
   if (!live) { if (capFit.on) capFitClear(); return; }
   const now = performance.now();
   if (capFit.on && now - capFit.t < CAP_EVERY) { if (capFit.now && now - capFit.t > 40) { capFit.now = false; B.classList.remove('capNow'); } return; }
@@ -6904,11 +6929,19 @@ function evWinFit() {
     panel.style.removeProperty('--winK');
     const floor = Math.max(WIN_KMIN, winReadFloor(panel));
     let k = 1;
+    let over = 0;
     for (let i = 0; i < 6; i++) {
       const h = need();
       if (!(h > room + 0.5) || k <= floor) break;
+      over = k;
       k = Math.max(floor, Math.floor(k * (room / h) * 0.99 * 1000) / 1000);
       panel.style.setProperty('--winK', String(k));
+    }
+    /* (v30.0, build 39: the largest scale that holds everything, as every window's fit (winFitHeld)) */
+    if (over && k < over - 0.02 && !(need() > room + 0.5)) {
+      let good = k, bad = over;
+      for (let i = 0; i < 3; i++) { const mid = Math.floor((good + bad) / 2 * 1000) / 1000; panel.style.setProperty('--winK', String(mid)); if (need() > room * 0.99 + 0.5) bad = mid; else good = mid; }
+      k = good; panel.style.setProperty('--winK', String(k));
     }
     return k;
   };
@@ -7006,6 +7039,13 @@ function winMoreSet(sc, panel) {
      under it (tools/hud/wincheck.js `falsecue`) the first time it read every window, build 33's own sweep) */
   let air = parseFloat(getComputedStyle(sc).paddingBottom) || 0;
   if (panel && panel !== sc && sc.contains(panel)) { const pc = getComputedStyle(panel); air += (parseFloat(pc.paddingBottom) || 0) + (parseFloat(pc.borderBottomWidth) || 0); }
+  /* (v30.0, build 39: AND THE LAST THING IN IT ENDS IN AIR OF ITS OWN. A decision's answers end in 18 px of padding that
+     is the answers' box's, not the sheet's: counted as something out of sight, it lit the mark with 3 px of a button
+     under it on a 320 x 553 page, or did not, by one pixel between two runs of one build (the windows' sweep of
+     build 38, e2c4's timed decision). The foot padding and margin of the box's last thing that is laid out are air) */
+  { let last = sc.lastElementChild;
+    while (last && (last === panel || last.offsetHeight < 1 || /absolute|fixed/.test(getComputedStyle(last).position))) last = last.previousElementSibling;
+    if (last) { const lc = getComputedStyle(last); air += (parseFloat(lc.paddingBottom) || 0) + (parseFloat(lc.marginBottom) || 0); } }
   /* (more than a line of it out of sight: a button drawn a few pixels low while it waits to come in is not "more") */
   const more = !layer.classList.contains('hide') && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight - air > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - air - 8;
   let c = winFitS.cues.get(sc);
@@ -7151,12 +7191,28 @@ function winFitHeld(row, panel, layer) {
     let f = floor, q = 1;
     if (cueOnly) return 1;
     if (!first) { st.removeProperty('--winK'); f = winReadFloor(panel); clear(); beside(); }
+    let over = 0;   // (the smallest scale tried at which the window still held more than it showed)
     for (let i = 0; i < 7; i++) {
       const a = allowed(), n = need();
       if (!(n > a + 0.5) || q <= f) break;
+      over = q;
       q = Math.max(f, Math.floor(q * (a / n) * 0.985 * 1000) / 1000);
       st.setProperty('--winK', String(q));
       clear(); beside();
+    }
+    /* (v30.0, build 39: "DRAWN SMALLER BY EXACTLY WHAT IT TAKES" MEANS THE LARGEST SCALE THAT HOLDS EVERYTHING, and the
+       step above is not that: it takes the window's height as going down with its scale, and words that wrap
+       less when drawn smaller make it go down faster, so the step lands low (a decision at 0.79 on a page where
+       0.9 held everything, seen in build 38's numbers). Between the scale that held it and the last that did not,
+       the largest that still holds everything with the step's own 1.5 % to spare is found by halving, three times) */
+    if (over && q < over - 0.02 && !(need() > allowed() + 0.5)) {
+      let good = q, bad = over;
+      for (let i = 0; i < 3; i++) {
+        const mid = Math.floor((good + bad) / 2 * 1000) / 1000;
+        st.setProperty('--winK', String(mid)); clear(); beside();
+        if (need() > allowed() * 0.985 + 0.5) bad = mid; else good = mid;
+      }
+      q = good; st.setProperty('--winK', String(q)); clear(); beside();
     }
     return q;
   };
@@ -9132,7 +9188,11 @@ function evBreathFrame(e, o, wdt) {
   const el = $('evBreath');
   if (el) {
     const c = evAt(e);
-    el.style.transform = `translate(${c.x.toFixed(0)}px, ${c.y.toFixed(0)}px)`;
+    /* (v30.0, build 39, HUD plan row 19: THE DIAL FOLLOWS THE ONE SCALE. The breath's ring (136 px) and its lotus (244)
+       kept their full size where everything round them is drawn at three quarters: on a 384 x 650 page the lotus
+       met its own words. Nothing of this dial is pressed at a place (the breath is held anywhere on the page), so
+       it is drawn smaller about its own middle and nothing else of it changes) */
+    el.style.transform = `translate(${c.x.toFixed(0)}px, ${c.y.toFixed(0)}px) scale(var(--hudK, 1))`;
     el.style.setProperty('--bk', e.bk.toFixed(3)); el.style.setProperty('--be', kE.toFixed(3));
     el.classList.toggle('held', held && e.bState === 'open');
     el.classList.toggle('band', (e.bState === 'open' || e.bState === 'pull') && e.bk >= kE);
