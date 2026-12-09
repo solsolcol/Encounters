@@ -56,6 +56,10 @@ docs/V30.0-E5C2-PLAN.md §0 (R81 to R95, his words in full).
   are taking on such a small layout". Measured on build 35: on a phone turned sideways the three rows are 280 x 150 px
   at full size, 44 % of a 740 x 340 page's height. The stats get a COMPACT form taken by measure, and a short page's
   scale is worked out as an upright page's is: §10.
+- R100 (9 Dec 2026, as build 39's sweeps were being read): "I think for all phones across all mobile browsers across all
+  mobile OS, can all use the compact version of 'sanity, awareness, wisdom' hud layout across both landscape and
+  portrait orientation. Rationale is all phones are space constraint." The stats' short form on every phone, both
+  ways up; a desktop as it is.
 
 ## 1 · What the source says today (counted by a script from shell.html and main.js, 7 Dec 2026, build 25)
 
