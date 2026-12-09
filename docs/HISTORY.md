@@ -10385,6 +10385,13 @@ What the baseline contains, by release:
   tap and a cancelled drag dropped where the finger last was. All mended in the engine for every chapter (main.js
   letGoAll and the hide handler), proved by the same probe; and the title's moving backdrop starts again when the page
   shows.
+  Build 47 (9 Dec 2026; deploy `6b19bae450235a1fc095337f`): R114's last rows of the HUD plan. The seesaw's level line ran
+  2 px into the torch button on the smallest phone turned sideways: its plank is now fitted to what stands beside it as it
+  rests (main.js evSeesawFit), narrower only by what it lacks. The one set of round buttons that would put the eye's word
+  under a weapon's buttons is in no chapter, and chaptertest now fails any chapter that would have it. Two rows are kept
+  at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
+  dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
+  sweep (with the finger's circle counted the words stepped onto the stats).
 
 ## The sheet, version by version
 

@@ -9696,3 +9696,12 @@ built up with many empty space. And not properly lit".
   order the page's showing before its next frame. Holding requestAnimationFrame's callbacks while away and giving them
   back after the visibilitychange is how a browser behaves. And a slow lab's walk eases to a stop over seconds: a
   release is judged against a CONTROL (the same walk let go normally), never against zero.
+
+## A thing that moves for a moment is not a wall (v30.0, build 47, 9 Dec 2026)
+- A dial's finger hint circles 13 px outside the guide ring the layout knew, and touched the words on two sideways pages.
+  Made a thing that stays and judged over its whole circle, it was a wall: on those very pages no place held the words
+  clear of it, and the words stepped onto the stats (880 px2) instead of brushing the circle for an instant. A hint that
+  passes through is weighed against what it would push the words onto; where nothing better exists, its brush is kept.
+- The seesaw fitted across its whole SWING (every place its end rings can tip to) came out a third narrower on sideways
+  phones for a tip that lasts an instant. Fitted AS IT RESTS, it gave up only what the fault was (16 px at 568 x 320).
+  A fit is held to the fault that was found, measured against the baseline case by case before it is built on.
