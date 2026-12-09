@@ -8372,7 +8372,7 @@ function evPress(x, y, pid, ts, ptype) {
 /* v22.0: a steady drag is one finger's; v23.0 CP13: and so are the hands-on gestures — a second finger landing on a
    phone (the hand that holds it) moved a twist's circle and its lifting let go of a held yield */
 const ONE_FINGER = new Set(['steady', 'craft', 'yield', 'surface', 'breath', 'gate', 'tug']);
-function evRelease(pid, ts) {
+function evRelease(pid, ts, cancel) {
   if (ev && ev.started && !ev.briefing && ev.kind === 'rhythm') { if (pid !== undefined && ev.rBuilt) for (let l = 0; l < 3; l++) rhythmUp(ev, l, ts, 'p' + pid); return; }   // v30.0 (R24)
   const e = ev; if (!e || !e.down) return;
   // v22.0: a steady drag is one finger's — a second thumb lifting does not end it
@@ -8381,7 +8381,9 @@ function evRelease(pid, ts) {
   $('evBtn')?.classList.remove('down');
   /* the release carries no coordinates, so the drop lands where the last
      move put it - and evPress seeds those, for a tap that never moved */
-  if (e.kind === 'match') { evMatchDrop(e.lastX, e.lastY); return; }
+  /* (v30.0, R122: a finger the browser or the system TOOK, a pointercancel (an app switch, a call), puts the thing back as
+     a drop on nothing: dropped where the finger last was, it could land on a wrong slot and be charged as a miss) */
+  if (e.kind === 'match') { evMatchDrop(cancel ? -1e5 : e.lastX, cancel ? -1e5 : e.lastY); return; }
   if (e.kind === 'craft') evCraftRelease(e);              // v23.0
   if (e.kind === 'surface') e.sy = undefined;
   if (e.kind === 'gate') e.gy = undefined;
@@ -10252,7 +10254,7 @@ function kitInit() {
     };
     host.addEventListener('pointerdown', e => { if (!pressFrom(e)) return; e.preventDefault(); evPress(e.clientX, e.clientY, e.pointerId, evStamp(e), e.pointerType); });
     host.addEventListener('pointermove', e => { if (ev && ev.down) evMove(e.clientX, e.clientY, e.pointerId, evStamp(e)); });
-    for (const k of ['pointerup', 'pointercancel']) host.addEventListener(k, e => evRelease(e.pointerId, evStamp(e)));   // (v30.0: with the lift's own time, which the rhythm game grades)
+    for (const k of ['pointerup', 'pointercancel']) host.addEventListener(k, e => evRelease(e.pointerId, evStamp(e), e.type === 'pointercancel'));   // (v30.0: with the lift's own time, which the rhythm game grades)
     // a mouse press under pointer lock never reaches the overlay
     addEventListener('pointerdown', e => {
       if (!ev || !ev.started || e.target.closest?.('#event') || e.target.closest?.('.soundBtn') || e.target.closest?.('#volWrap')) return;   // (v24.5, L1-4: nor the volume slider)
@@ -11857,12 +11859,13 @@ function tagTouchStart(t, at) {
   tag.tgtTouch.set(t.identifier, { id: hit, x: t.clientX, y: t.clientY, at });
   return true;
 }
-function tagTouchEnd(t, now) {                 // true: the mode had this finger (a pick, or one down before it went live)
+/* (v30.0, R122: `cancel`, a finger the browser or the system took, presses nothing) */
+function tagTouchEnd(t, now, cancel) {         // true: the mode had this finger (a pick, or one down before it went live)
   if (tag.stale.delete(t.identifier)) return true;
   const g = tag.tgtTouch.get(t.identifier);
   if (!g) return false;
   tag.tgtTouch.delete(t.identifier);
-  if (now - g.at < 380 && Math.hypot(t.clientX - g.x, t.clientY - g.y) < 15) tagPress('target', 't' + t.identifier, 'tap', g.id, true);
+  if (!cancel && now - g.at < 380 && Math.hypot(t.clientX - g.x, t.clientY - g.y) < 15) tagPress('target', 't' + t.identifier, 'tap', g.id, true);
   return true;
 }
 function tagMarkAt(x, y) {                     // the mark nearest the point, exactly where tagPaintMarks last drew it
@@ -14040,8 +14043,10 @@ function onTouchEnd(e) {
     /* v28.0 (seam 60): in the tag mode no finger on the world is a click (the browser's mouse events after it would press
        the main act); and the mode's own fingers (a pick, or one down before it went live) are its alone */
     if (tag.on) e.preventDefault();
-    if ((tag.on || tag.stale.size || tag.tgtTouch.size) && tagTouchEnd(t, now)) continue;
-    if (s && !tag.on && now - s.at < 380
+    if ((tag.on || tag.stale.size || tag.tgtTouch.size) && tagTouchEnd(t, now, e.type === 'touchcancel')) continue;
+    /* (v30.0, R122: a TOUCHCANCEL is a finger the browser or the system took (an app switch, a call, the system's own
+       swipe), never a lift: within 380 ms of its start it tapped the thing under it, a hotspot pressed as he left) */
+    if (s && e.type !== 'touchcancel' && !tag.on && now - s.at < 380
         && Math.hypot(t.clientX - s.x, t.clientY - s.y) < 15
         && state === 'play' && !(performance.now() < (led.swallowUntil || 0))   // v24.0 (CP13): not the tap that closed a ledger page
         /* (v24.5, L4-4: nor any touch that began while the book was open — on a phone drawing a frame a second the closing
@@ -14522,6 +14527,60 @@ if (CH.voiceLine && (HOSTED ? ASSET_MAP[CH.voiceLine] : EMBED[CH.voiceLine])) as
 function resumeAudio() {
   if (actx && actx.state !== 'running') actx.resume().catch(() => {});
 }
+/* v30.0 (R122, "Its extremely likely for mobile players to keep switching apps in different types of scenarios"): WHAT IS
+   HELD IS LET GO WHEN THE PAGE IS LEFT, THE RUN IS SAVED AS IT HIDES, AND WHAT WAITS WITH THE SOUND WAITS EXACTLY AS LONG.
+   (1) A key, a finger or a mouse button down as the window loses its focus or the page hides sends its release to the
+   app he switched to, never to the page: a W held as he left walked him on when he came back, and a finger on the stick,
+   on a minigame or on a drag in the bag could stay held under no finger. Every key still down is released as a key-up
+   through every listener a real one reaches; every finger and button still down as a browser releases one it takes (a
+   pointercancel at what it pressed); the touch stick, the look and a fight's marks as a touchcancel. A release the
+   browser sends as well, before or after, finds nothing held. (2) A phone's browser may close a page in the background
+   to free memory, and the run was saved at most every 8 s: it is saved as the page hides (autosave: only in play, the
+   held saves kept). (3) Build 45 stops the sound's clock while the page is hidden; a film's clock is stepped by the wall
+   (up to half a second a frame), and its first frame back stepped the picture half a second past its waiting sound; the
+   captions over a voice in play (kit.captions) are timed by the wall and ran ahead of their waiting voice by the whole
+   time away. Both are moved on by exactly the time away */
+const heldKeys = new Map(), heldPtrs = new Map();
+addEventListener('keydown', e => { if (e.code) heldKeys.set(e.code, e.key); }, true);
+addEventListener('keyup', e => { heldKeys.delete(e.code); }, true);
+addEventListener('pointerdown', e => { heldPtrs.set(e.pointerId, { target: e.target, type: e.pointerType, primary: e.isPrimary, x: e.clientX, y: e.clientY }); }, true);
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { heldPtrs.delete(e.pointerId); }, true);
+function letGoAll() {
+  for (const [code, key] of [...heldKeys]) {
+    heldKeys.delete(code);
+    try { (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keyup', { code, key, bubbles: true, cancelable: true })); } catch (e) { keys[code] = false; }
+  }
+  for (const [id, q] of [...heldPtrs]) {
+    heldPtrs.delete(id);
+    const at = q.target && q.target.isConnected ? q.target : window;
+    try { at.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: id, pointerType: q.type, isPrimary: q.primary, clientX: q.x, clientY: q.y })); } catch (e) { /* (an old browser without the constructor: its own cancel is all there is) */ }
+  }
+  const ids = new Set(touchStarts.keys());
+  if (stickId !== null) ids.add(stickId);
+  if (lookId !== null) ids.add(lookId);
+  for (const id of tag.stale) ids.add(id);
+  for (const id of tag.tgtTouch.keys()) ids.add(id);
+  if (ids.size) onTouchEnd({ type: 'touchcancel', timeStamp: performance.now(), preventDefault() {},
+                             changedTouches: [...ids].map(identifier => { const s0 = touchStarts.get(identifier); return { identifier, clientX: s0 ? s0.x : 0, clientY: s0 ? s0.y : 0 }; }) });
+  mousePrimaryDown = false;
+}
+addEventListener('blur', letGoAll);
+addEventListener('pagehide', () => { letGoAll(); try { autosave(true); } catch (e) { /* (the last save stands) */ } });
+let pageHiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  const now = performance.now();
+  if (document.hidden) {
+    letGoAll();
+    try { autosave(true); } catch (e) { /* (the last save stands) */ }
+    pageHiddenAt = now;
+    return;
+  }
+  if (cine) cine.last = now;
+  if (kitCaps && pageHiddenAt) kitCaps.t0 += now - pageHiddenAt;
+  /* (and a timer on the screen: its first frame back took up to half a second off it for the time away) */
+  if (kitTimer) kitTimer.last = 0;
+  pageHiddenAt = 0;
+});
 document.addEventListener('visibilitychange', () => {
   /* v30.0 (R122, "Its extremely likely for mobile players to keep switching apps in different types of scenarios"): HIDDEN,
      THE SOUND WAITS WITH THE PICTURE. A browser in the background draws no frame, but it goes on playing a page's sound:
@@ -19051,6 +19110,10 @@ invEl()?.addEventListener('click', e => {
 invEl()?.addEventListener('pointerdown', invPointerDown);
 addEventListener('pointermove', invPointerMove);
 addEventListener('pointerup', invPointerUp);
+/* (v30.0, R122: a finger the browser or the system took, a pointercancel (an app switch, a call), ends a drag in the bag
+   by putting its thing back, as a drop on nothing does; it had no pointerup, so the thing stayed lifted under no finger.
+   A press that had not moved does nothing, and a thing lifted before this press stays lifted) */
+addEventListener('pointercancel', () => { const p = ptr; if (!p) return; ptr = null; if (p.moved && inv.held && !p.hadHeld) invCancel(); });
 invEl()?.addEventListener('dblclick', e => {
   const el = e.target.closest?.('.slot'); if (el) invQuickMove(el.dataset.kind, el.dataset.key);
 });
@@ -22311,6 +22374,9 @@ paintTitle();
   go();
   // some browsers refuse autoplay until a gesture; take the first one
   addEventListener('pointerdown', go, { once: true, passive: true });
+  /* (v30.0, R122: a phone's browser pauses a page's video as the page hides, and one started by the page is not started
+     again by the browser as it shows: the title's loop stood still after an app switch. Back on the title, it goes on) */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !still && state === 'title' && vid.paused) go(); });
 
   titleVideo = { el: vid, play: go };
 })();
