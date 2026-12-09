@@ -362,12 +362,49 @@ function assetBytes(name, lowPriority) {       // -> Promise<ArrayBuffer>
 // HAS_TOUCH only decides whether touch handlers are worth attaching, and the
 // mouse is always live. LOW (reduced quality) needs a small screen too, or a
 // touchscreen laptop gets phone-grade rendering for no reason.
-const HAS_TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+/* (a Samsung model as a browser's name carries it: "SAMSUNG SM-S928B", "SM-A546E", the older "GT-I9300" and carrier forms) */
+const SAM_MODEL_IN_NAME = /\bSAMSUNG\b|\b(?:SM|GT|SCH|SGH|SPH|SHV)-[A-Z0-9]{3,}|\bSC-\d\d[A-Z]\b|\bSCV\d\d\b/i;
+const SAM_MODEL_HINT = /^\s*(?:SAMSUNG|SM-|GT-|SCH-|SGH-|SPH-|SHV-|SC-\d|SCV\d)/i;
+/* v30.0 · build 41 · EVERY SAMSUNG BROWSER IS A PHONE, AND NONE MAY ESCAPE (Chad, 9 Dec 2026, R105 to R107 of
+   docs/V30.0-E5C2-PLAN.md: "To play it safe, as long as it is samsung it should be treated a s a phone. No one is going
+   to play this on a tv, and dex is a useless trash"; "You should be much more aggressive in covering samsung browsers
+   in all possible scenarios that will escape detection"; "No samsung browsers can escape, catch them all"). HIS
+   RULING, and it is the top of every question the game asks about the device it is on: a Samsung browser, or any
+   browser on a Samsung device, is a phone to this game whatever it says of its pointer, its screen or itself, on a
+   phone, a tablet, a DeX desk, a Windows PC or a television alike.
+   KNOWN BY EVERY SIGN THERE IS, any one of which is enough:
+     ua      the word "SamsungBrowser" in the browser's name (every form of it on Samsung's own page,
+             developer.samsung.com/browser/user-agent-string-format.html: phone, tablet, the "desktop site" form, DeX,
+             Windows, television);
+     brand   a client-hint brand with "Samsung" in it ("Samsung Browser", and "Samsung Internet" before its renaming);
+     device  a Samsung model in the name (SAMSUNG, SM-..., GT-..., and the older carrier forms): any browser or in-app
+             browser on a Samsung phone whose name still carries the model;
+     model   the model the client hints give when asked (asked once at boot, answered a moment later: main.js
+             samsungAsk, below the phone test's net).
+   WHAT HANGS ON IT, so that no part of the game can still treat such a device as a desktop: the phone test's net
+   (touchNetWant: the phone's subtitle and the stat rows' phone form), HAS_TOUCH (the touch handlers and the words
+   that say "tap"), and FINE_PTR, which is never true there (no pointer lock, which on a touch screen swallows the taps
+   meant for the buttons; no key labels; no volume slider). A mouse still looks and clicks without the lock. Read by
+   ?diag, and proved by tools/hud/phonetest.mjs with every one of these signs and every wrong answer about the pointer */
+const SAM = (() => {
+  const o = { ua: false, brand: false, device: false, model: false };
+  try {
+    const n = navigator, ua = n.userAgent || '', bs = n.userAgentData && n.userAgentData.brands;
+    o.ua = /SamsungBrowser/i.test(ua);
+    o.brand = !!(bs && typeof bs.some === 'function' && bs.some((b) => /samsung/i.test((b && b.brand) || '')));
+    o.device = SAM_MODEL_IN_NAME.test(ua);
+  } catch (e) { /* (a browser that will not say: the other questions stand) */ }
+  return o;
+})();
+function samsungAny() { return SAM.ua || SAM.brand || SAM.device || SAM.model; }
+function samsungBy() { return [SAM.ua && 'its name', SAM.brand && 'its client-hint brand', SAM.device && 'a Samsung model in its name', SAM.model && 'the model its client hints give'].filter(Boolean).join(', '); }
+const HAS_TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window || samsungAny();
 const IS_PHONE = HAS_TOUCH && Math.max(innerWidth, innerHeight) < 1100;
 // A real mouse or trackpad: hover + a fine pointer. A touchscreen laptop
 // matches (it has a trackpad); a phone or tablet does not. Two things hang
 // off it -- the volume slider, and whether pointer lock is worth asking for.
-const FINE_PTR = matchMedia('(hover: hover) and (pointer: fine)').matches;
+// (build 41, R105: never on a Samsung browser or device, whatever it answers)
+const FINE_PTR = matchMedia('(hover: hover) and (pointer: fine)').matches && !samsungAny();
 const LOW = IS_PHONE;
 /* v26.1 · THE WORDS AT THEIR OWN SIZE ON EVERY BROWSER (Chad, 12 Nov 2026: "i see other phones using other browsers may
    have a very varied difference in experience, especially samsung browser"; his pick: the text size locked). Samsung
@@ -463,7 +500,12 @@ addEventListener('resize', hudScaleSet);
    dark theme does, so Samsung's forced dark, which recolours the HUD and dims its pictures (docs/OPEN-ITEMS.md C14), may
    leave it alone: his phone tells. The body keeps `only light`, so nothing the page draws changes by it (the root draws
    nothing of its own: its background is the page's). Everywhere else SAMSUNG is false and neither runs. ?diag says which */
-const SAMSUNG = /\bSamsungBrowser[/]/.test(navigator.userAgent || '');
+/* (build 41, R104 and R105. R104: Chad sent Samsung's own page on how its browser names itself; it says the word
+   "SamsungBrowser" is also on Samsung's browser for Windows PCs, on a DeX desk and on its televisions, and for an hour
+   these two fixes were kept off Windows and televisions for it. R105, his ruling: "as long as it is samsung it should
+   be treated a s a phone". So: Samsung's own browser wherever it runs, known by its name or by its client-hint brand
+   (SAM, at the top of this file). The whole-screen ask is made only on a finger's or a pen's lift, never a mouse's) */
+const SAMSUNG = SAM.ua || SAM.brand;
 const samFs = { asked: 0, pending: false, refused: '' };
 function samsungWhole() {
   const d = document;
@@ -3717,27 +3759,60 @@ function captionsFrame() {
    THE TEST IS THE POINTER ALONE (PHONE_Q, the same words in shell.html's one phone block): the device's own main
    pointer is a finger. True on those phones and on every phone and tablet that passed before; false for any mouse or
    trackpad, so a desktop, a laptop with a touch screen and a narrow desktop window are exactly as they were.
-   AND A NET UNDER IT (touchNet), for a mobile browser whose answer about its pointer is wrong as well: a touch screen,
-   a browser that calls itself a mobile one, and no real mouse (not "hover with a fine pointer": a phone driving a
-   monitor with a mouse says that, and is believed). There the engine switches the stylesheet's own phone block on
+   AND A NET UNDER IT (touchNet), for a mobile browser whose answer about its pointer is wrong as well: a touch screen
+   and a browser that calls itself a mobile one (until build 41 also "and no real mouse", which let one more wrong
+   answer about the pointer overrule the name: R103, below). There the engine switches the stylesheet's own phone block on
    itself, by setting that block's media condition to `all` (the very same rules in the very same place: nothing is
    written twice), and ?diag says so. touchFirst() is the one answer both the subtitle's fit and the stat rows ask. */
 const PHONE_Q = '(pointer:coarse)';
 const CAP_TOUCH = typeof matchMedia === 'function' ? matchMedia(PHONE_Q) : null;
 const PTR_MOUSE = typeof matchMedia === 'function' ? matchMedia('(hover:hover) and (pointer:fine)') : null;
+/* (build 41, R104, read from Samsung's own page on its browser's name: A BROWSER CALLS ITSELF MOBILE BY ITS CLIENT HINTS
+   (`userAgentData.mobile`: true on phones, foldables and small tablets) OR BY THE WORD "Mobile" IN ITS NAME, and a
+   tablet's name says "Android" without it. NEVER BY ITS BRAND: until this build the word "SamsungBrowser" counted
+   here, and that word is also the name of Samsung's browser on a Windows PC, on a DeX desk and on a television.
+   With the net taking the name at its word (R103, below) a Windows laptop with a touch screen running Samsung's
+   browser would have been drawn as a phone: found reading the page he sent, before the build went anywhere) */
+const UA_HINT = (() => { try { const d = navigator.userAgentData; return d && typeof d.mobile === 'boolean' ? d.mobile : null; } catch (e) { return null; } })();
 const UA_MOBILE = (() => {
-  try {
-    const n = navigator;
-    return !!(n.userAgentData && n.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser|Silk[/]|Opera Mini|IEMobile/i.test(n.userAgent || '');
-  } catch (e) { return false; }
+  try { return UA_HINT === true || /\bMobile\b|Android|iPhone|iPad|iPod|Silk[/]|Opera Mini|IEMobile/i.test(navigator.userAgent || ''); } catch (e) { return false; }
 })();
-const touchNet = { on: false, rules: null, switched: 0, err: '' };
+const touchNet = { on: false, rules: null, switched: 0, err: '', by: '', seen: false };
 function touchFirst() { return !!(CAP_TOUCH && CAP_TOUCH.matches) || touchNet.on; }
+/* v30.0 · build 41 · THE NET TAKES THE BROWSER AT ITS WORD, AND A FINGER AT ITS TOUCH (Chad, 9 Dec 2026, R103 of
+   docs/V30.0-E5C2-PLAN.md: "Why didn't your browser detection use user agent, or some other way more reliable
+   techniques?"). The pointer is asked first because it is the device's own answer and holds where a browser's name
+   does not (an iPad calls itself a Mac; any phone asked for the "desktop site" calls itself a desktop). But a pointer
+   was exactly what every Samsung phone answered wrongly, and build 40's net still let one wrong answer overrule the
+   name: a phone that said "hover with a fine pointer", as a mouse does, was believed, whatever it called itself. So:
+     1. A TOUCH SCREEN IN A BROWSER THAT CALLS ITSELF A MOBILE ONE IS A PHONE OR A TABLET, whatever it says of its
+        pointer (its name, and Chromium's own `userAgentData.mobile`: UA_MOBILE). A desktop has no touch points, or
+        does not call itself mobile: nothing changes there.
+     2. WHERE THE NAME IS HIDDEN (the "desktop site" switch) AND THE POINTER IS WRONG AS WELL, A REAL FINGER SETTLES IT:
+        once a finger has really touched the page (a trusted touch, never a pen or a mouse) on a device with a touch
+        screen and no real mouse, it is a phone or a tablet. A laptop with a touch screen has its trackpad, says so,
+        and stays a desktop however often its screen is touched.
+   Neither is asked while the pointer already says "a finger": on every honest phone and tablet, and on his Samsung
+   phone since build 40, the net never runs. AND BEFORE BOTH, SINCE R105: a Samsung browser or device is a phone with
+   no further question (SAM, at the top of this file). `by` is which answer decided, for ?diag: 'Samsung', 'its name',
+   'its small screen' (R108, in the function), 'a finger' */
 function touchNetWant() {
-  if (!CAP_TOUCH || CAP_TOUCH.matches || !UA_MOBILE) return false;
+  touchNet.by = '';
+  if (!CAP_TOUCH || CAP_TOUCH.matches) return false;
+  /* (R105 to R107, his ruling: a Samsung browser or device is a phone, with or without a touch screen it admits to) */
+  if (samsungAny()) { touchNet.by = 'Samsung'; return true; }
   if (!(navigator.maxTouchPoints > 0 || 'ontouchstart' in window)) return false;
-  return !(PTR_MOUSE && PTR_MOUSE.matches);
+  if (UA_MOBILE) { touchNet.by = 'its name'; return true; }
+  /* (R108, "How about all other phone and mobile browsers?": AND A SMALL TOUCH SCREEN IS A PHONE WHATEVER IT SAYS. The
+     one phone the three answers above could still miss is any maker's phone asked for the "desktop site" (its name a
+     desktop's) that also answers about its pointer as a mouse does. Its SCREEN cannot pretend: under 600 CSS px on its
+     shorter side, where the smallest laptop's is 600 and more. The screen itself, never the window: a desktop's small
+     window is not a phone. A tablet's screen is larger and is left to the finger, below) */
+  if (touchSmallScreen()) { touchNet.by = 'its small screen'; return true; }
+  if (touchNet.seen && !(PTR_MOUSE && PTR_MOUSE.matches)) { touchNet.by = 'a finger'; return true; }
+  return false;
 }
+function touchSmallScreen() { try { const sc = window.screen, m = sc ? Math.min(sc.width, sc.height) : 0; return m > 0 && m < 600; } catch (e) { return false; } }
 function touchNetSync() {
   const want = touchNetWant();
   if (want === touchNet.on) return;
@@ -3760,8 +3835,32 @@ function touchNetSync() {
 }
 touchNetSync();
 /* (a mouse plugged in or taken away while he plays: the answer is asked again, and the stat rows' form with it) */
-function touchChanged() { touchNetSync(); hudForms.dirty = true; }
+function touchChanged() { touchNetSync(); finePtrSync(); try { setHint(); } catch (e) { /* (the hint is not built yet: it asks for itself when it is) */ } hudForms.dirty = true; }
+/* (R106: THE MODEL, ASKED OF THE CLIENT HINTS. A browser's name no longer carries the device's model (it says "Android
+   10; K" on every phone), so Chrome or Edge on a Samsung phone cannot be known as Samsung's by its name; the model is
+   still given to a page that asks. Asked once, answered a moment after boot; where it is a Samsung model the phone
+   test is asked again. An honest phone's pointer has already said "a finger" by then, so this only ever changes a
+   device that had escaped everything else) */
+function samsungAsk() {
+  try {
+    const d = navigator.userAgentData;
+    if (!d || typeof d.getHighEntropyValues !== 'function' || SAM.model) return;
+    d.getHighEntropyValues(['model']).then((v) => {
+      if (v && SAM_MODEL_HINT.test(v.model || '') && !SAM.model) { SAM.model = true; touchChanged(); }
+    }, () => { /* (refused: the other signs stand) */ });
+  } catch (e) { /* (no client hints: the other signs stand) */ }
+}
 for (const q of [CAP_TOUCH, PTR_MOUSE]) { try { if (q && q.addEventListener) q.addEventListener('change', touchChanged); } catch (e) {} }
+/* (the first real finger on the page, heard once: the net's second answer, above. The first touch of a run is on the
+   title screen, so the HUD is never seen changing form for it) */
+{ const onTouch = (e) => {
+    if (touchNet.seen || e.isTrusted === false || (e.pointerType !== undefined && e.pointerType !== 'touch')) return;
+    touchNet.seen = true;
+    try { window.removeEventListener('pointerdown', onTouch, true); window.removeEventListener('touchstart', onTouch, true); } catch (err) { /* (never added) */ }
+    touchChanged();
+  };
+  try { window.addEventListener('pointerdown', onTouch, { capture: true, passive: true }); window.addEventListener('touchstart', onTouch, { capture: true, passive: true }); } catch (e) { /* (no such events: the first answer stands) */ } }
+samsungAsk();
 /* (v30.0, build 28: and the banner. The placing logic can stand it lower than it used to rest, and the subtitle gives way
    to everything placed before it: the sweep found the banner over the subtitle on a phone turned sideways with
    everything up at once. This list is still written by hand: it is the next to be read from the registry) */
@@ -3784,7 +3883,7 @@ if (typeof window !== 'undefined') {
   /* (v30.0, build 37: and what was remembered of each thing's SIZE is the old page's (a button drawn at another scale):
      kept, the subtitle stood 2 px narrower than it need for three seconds after a phone was turned, and two runs of
      one sweep disagreed about it) */
-  window.addEventListener('resize', () => { capFit.t = -1e9; capFit.insT = -1e9; capFit.size.clear(); capFit.place = null; capMem = new WeakMap(); });
+  window.addEventListener('resize', () => { capFit.t = -1e9; capFit.insT = -1e9; capFit.size.clear(); capFit.place = null; capMem = new WeakMap(); capFit.resized = performance.now(); });
   try { document.fonts && document.fonts.addEventListener('loadingdone', () => { capFit.size.clear(); capFit.t = -1e9; }); } catch (e) { /* (no font events: sizes kept) */ }
 }
 function capInsets() {
@@ -3815,6 +3914,10 @@ function capSeen(el) {
    at one moment and over it at the next, and flip between the two. A thing that moves is followed at once: only its size
    is remembered, never where it was) */
 const CAP_MEM = 3000, capRip = new WeakMap(); let capMem = new WeakMap();   // (3 s: longer than any breath the HUD draws, the weapon glow's 2.4 s the longest)
+/* (build 41, HUD plan row 37: and for CAP_SETTLE after the page changes size a remembered size is only the size now, as
+   the placing logic's own memory does (HUD_FIT_SETTLE): the first reading after a turn of the phone could see a button
+   still at its size on the old page, and the subtitle then kept clear of that for three seconds) */
+const CAP_SETTLE = 700;
 function capObstacles(W, H) {
   const out = [], now = performance.now();
   for (const el of document.querySelectorAll(CAP_AVOID)) {
@@ -3824,7 +3927,7 @@ function capObstacles(W, H) {
     if (el.id === 'worldLoad') { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
     if (!(r.width >= 1 && r.height >= 1) || r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
     let hw = r.width / 2, hh = r.height / 2;
-    const m = capMem.get(el), live = m && now - m.t < CAP_MEM;
+    const m = capMem.get(el), live = m && now - m.t < CAP_MEM && now - (capFit.resized || -1e9) > CAP_SETTLE;
     if (!live || hw >= m.hw - 0.5 || hh >= m.hh - 0.5) capMem.set(el, { hw: live ? Math.max(hw, m.hw) : hw, hh: live ? Math.max(hh, m.hh) : hh, t: now });
     else { hw = Math.max(hw, m.hw); hh = Math.max(hh, m.hh); }
     const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
@@ -4043,11 +4146,18 @@ function capFitFrame() {
    (the page too small for all of it): the game's own self-check, read by ?diag and by the sweep.
    The subtitle keeps its own fit above (the same idea, built first for R73); it reads these things where they now are. */
 const HUD_FIT_EVERY = 120, HUD_FIT_GAP = 8, HUD_FIT_MEM = 3000;
-const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(','),
+/* (build 41, HUD plan row 37: THE PHONE TURNED WHILE A MINIGAME RUNS. A thing's size is remembered at its largest for
+   HUD_FIT_MEM, so a dial that breathes is given room for its widest moment. The memory is emptied when the page changes
+   size, but the first reading after that can still see a dial at the size it had on the old page (one sized from the
+   page by code, or easing to its new size), and that size was then kept for three seconds: the words stood where the
+   OLD page's dial would have been and stepped to their place three seconds after the turn. For HUD_FIT_SETTLE after a
+   change of the page's size a remembered size is only the size now; then the breathing's memory begins again) */
+const HUD_FIT_SETTLE = 700;
+const hudFit = { t: -1e9, sig: '', breach: 0, solves: 0, gave: {}, last: {}, shortAt: {}, shortWas: {}, shortKept: {}, mem: new WeakMap(), on: false, fixedSel: HUD_LAYOUT.fixed.join(','),
   changed: -1e9, reads: 0, ms: 0, worst: 0, mo: null, cls: new WeakMap(), page: '', vars: '', kept: {}, fresh: -1e9, again: false, flowAt: new WeakMap() };
 if (typeof window !== 'undefined') {
   /* (a new page: what was remembered of each thing's size belongs to the old one, a button drawn at another scale) */
-  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = hudFit.fresh = performance.now(); hudForms.dirty = true; });
+  window.addEventListener('resize', () => { hudFit.t = -1e9; hudFit.sig = ''; hudFit.mem = new WeakMap(); hudFit.changed = hudFit.fresh = hudFit.resized = performance.now(); hudForms.dirty = true; });
   /* (WHAT IT COSTS A PHONE: a reading asks the page where a dozen things are. While things are changing it reads every
      HUD_FIT_EVERY ms; once nothing has changed for two seconds it reads a third as often, and the page's own states
      (the body's classes: a torch issued, a fight begun, a subtitle up) wake it at once. `reads`, `ms` and `worst` are
@@ -4114,7 +4224,7 @@ function hudFitBox(el, now) {
   }
   const r = { left: L, top: T, right: R, bottom: Bt, width: R - L, height: Bt - T };
   let hw = r.width / 2, hh = r.height / 2;
-  const m = hudFit.mem.get(el), live = m && now - m.t < HUD_FIT_MEM;
+  const m = hudFit.mem.get(el), live = m && now - m.t < HUD_FIT_MEM && now - (hudFit.resized || -1e9) > HUD_FIT_SETTLE;
   if (!live || hw >= m.hw - 0.5 || hh >= m.hh - 0.5) hudFit.mem.set(el, { hw: live ? Math.max(hw, m.hw) : hw, hh: live ? Math.max(hh, m.hh) : hh, t: now });
   else { hw = Math.max(hw, m.hw); hh = Math.max(hh, m.hh); }
   const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
@@ -4157,7 +4267,9 @@ function hudFitSeen(el) {
        they were placed for a rest 40 px lower than the one they come to.
    So each animation of the thing's own that is running, will end, and moves or sizes it (its keyframes name a
    transform) is put at its END for the length of the measure and put back where it was, in the same task: nothing of
-   it is drawn. One that never ends (the shake of a panel in danger) is left alone: it has no end to measure at.
+   it is drawn. One that never ends (the shake of a panel in danger, the eye's button beating as it asks) has no end
+   to measure at: since build 41 it is put BEFORE ITS START for the measure, where it lays nothing on the thing (until
+   then it was left alone and the thing measured as drawn, a different box at every reading).
    Where a browser cannot say what is running, a small scale about the thing's own middle is taken out by arithmetic
    (0.9 to 1.1), and anything else is measured as drawn */
 function hudFitRect(el) {
@@ -4168,9 +4280,14 @@ function hudFitRect(el) {
         const ef = a.effect;
         if (a.playState !== 'running' || !ef || ef.target !== el || ef.pseudoElement || typeof a.currentTime !== 'number') continue;
         const end = ef.getComputedTiming().endTime;
-        if (!(end < Infinity) || !ef.getKeyframes().some((k) => k.transform !== undefined || k.translate !== undefined || k.scale !== undefined || k.rotate !== undefined)) continue;
+        if (!ef.getKeyframes().some((k) => k.transform !== undefined || k.translate !== undefined || k.scale !== undefined || k.rotate !== undefined)) continue;
         (held || (held = [])).push([a, a.currentTime]);
-        a.currentTime = end;
+        /* (v30.0, build 41: ONE THAT NEVER ENDS IS PUT BEFORE ITS START, where it lays nothing on the thing: the eye's
+           button beating as it asks, a panel shaking in danger. Until now such a thing was measured as drawn, a
+           different box at every reading: the eye "had moved" eight times a second for as long as it asked, and the
+           whole HUD was solved again each time (and on a narrow desktop window the objective, placed against the
+           eye's label as that grew through its first beat, stepped down a moment after it was drawn) */
+        a.currentTime = end < Infinity ? end : -1;
       }
     } catch (e) { /* (an engine without these: measured as drawn, less a small pulse, below) */ }
   }
@@ -4186,6 +4303,37 @@ function hudFitRect(el) {
   }
   return q;
 }
+/* v30.0 · build 41 · A THING THAT BEATS FOR EVER, AT THE LARGEST OF ITS BEAT (an animation of its own that never ends and
+   moves or sizes it: the eye's button as it asks, 0.9 to 1.32 of its size, its word under it growing with it). Its
+   box, and what it holds that reaches past it, read at each keyframe of the beat and joined; the animation is put
+   back where it was in the same task, so nothing of the asking is drawn. Null where nothing of the kind is running
+   (every other button, and this one at any other time: nothing is touched) */
+function hudFitBeat(el) {
+  if (typeof el.getAnimations !== 'function') return null;
+  let out = null;
+  try {
+    for (const a of el.getAnimations()) {
+      const ef = a.effect;
+      if (a.playState !== 'running' || !ef || ef.target !== el || ef.pseudoElement || typeof a.currentTime !== 'number') continue;
+      const tm = ef.getComputedTiming(), kf = ef.getKeyframes();
+      if (tm.endTime < Infinity || !(tm.duration > 0)) continue;
+      if (!kf.some((k) => k.transform !== undefined || k.translate !== undefined || k.scale !== undefined || k.rotate !== undefined)) continue;
+      const t0 = a.currentTime;
+      for (const k of kf) {
+        a.currentTime = (tm.delay || 0) + Math.min(0.999, k.computedOffset) * tm.duration;
+        let q = el.getBoundingClientRect(), L = q.left, T = q.top, R = q.right, Bt = q.bottom;
+        for (const c of el.children) {
+          const qc = c.getBoundingClientRect();
+          if (qc.width < 1 || qc.height < 1 || !capSeen(c)) continue;
+          L = Math.min(L, qc.left); T = Math.min(T, qc.top); R = Math.max(R, qc.right); Bt = Math.max(Bt, qc.bottom);
+        }
+        out = out ? { l: Math.min(out.l, L), t: Math.min(out.t, T), r: Math.max(out.r, R), b: Math.max(out.b, Bt) } : { l: L, t: T, r: R, b: Bt };
+      }
+      a.currentTime = t0;
+    }
+  } catch (e) { /* (an engine without these: judged as before, by what it has been lately) */ }
+  return out;
+}
 function hudFitMeets(q, placed, share) {
   /* (the clear space kept round a thing follows the HUD's scale, as the stylesheet's own gaps do: two things the design
      rests 10 px apart are 8 px apart at 0.8, and still apart. `share`: asked with more or less of that space, by the
@@ -4200,6 +4348,32 @@ function hudFitOver(q, placed) {
   for (const p of placed) { const w = Math.min(q.r, p.r) - Math.max(q.l, p.l), hh = Math.min(q.b, p.b) - Math.max(q.t, p.t); if (w > 0 && hh > 0) a += w * hh; }
   return a;
 }
+/* the same, and which of them it lies over most: [its name, the whole area in px squared] */
+function hudFitOverWho(q, placed) {
+  let a = 0, top = 0, who = '';
+  for (const p of placed) {
+    const w = Math.min(q.r, p.r) - Math.max(q.l, p.l), hh = Math.min(q.b, p.b) - Math.max(q.t, p.t);
+    if (w > 0 && hh > 0) { a += w * hh; if (w * hh > top) { top = w * hh; who = p.who || '?'; } }
+  }
+  return a > 0 ? [who, Math.round(a)] : null;
+}
+function hudFitName(el) { return el.id ? '#' + el.id : '.' + String(el.getAttribute('class') || el.tagName).split(' ')[0]; }
+/* v30.0 · build 41 · IS THE THING DRAWN ON A LAYER THAT PAINTS THE PAGE? A minigame played in a window (the sequence, the
+   pairs, the heartbeat) dims everything under it: its panel stands OVER the HUD as every window does, and that is
+   the design, not a thing to mend. One played as bare words over the scene (a dial, a gate, a ring) shares the page
+   with the HUD, and there words over the stats are a fault. Asked as the net asks it (tools/hud/hudcheck.js: a layer
+   that covers the page and paints more than 12 % of it, or blurs it) */
+function hudFitWindow(el) {
+  const W = window.innerWidth, H = window.innerHeight;
+  for (let e = el.parentElement; e && e !== document.body && e.nodeType === 1; e = e.parentElement) {
+    const q = e.getBoundingClientRect();
+    if (!(q.width >= W - 2 && q.height >= H - 2)) continue;
+    const cs = getComputedStyle(e), m = /rgba?\(([^)]+)\)/.exec(cs.backgroundColor || '');
+    const pz = m ? m[1].split(/[,\/\s]+/).filter(Boolean) : null, al = pz ? (pz.length > 3 ? parseFloat(pz[3]) : 1) : 0;
+    if (al > 0.12 || (cs.backdropFilter && cs.backdropFilter !== 'none')) return true;
+  }
+  return false;
+}
 function hudFitUnset(host) { const st = host.style; st.removeProperty('--fitDy'); st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitX'); st.removeProperty('--fitTx'); }
 function hudFitClear() {
   if (!hudFit.on) return;
@@ -4208,6 +4382,7 @@ function hudFitClear() {
     const host = row.band !== 'own' && document.querySelector(row.host); if (host) hudFitUnset(host);
   }
   hudFit.on = false; hudFit.sig = ''; hudFit.page = ''; hudFit.breach = 0; hudFit.gave = {}; hudFit.last = {}; hudFit.kept = {};
+  hudFit.over = {}; hudFit.placed = null;
 }
 /* the top band's give: centred in the free stretch that holds its own middle, at its height; down when there is none.
    `up` (the foot band): the same read upside down, so the thing goes UP to just over what blocks it. Worked in a page
@@ -4216,7 +4391,10 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
   const flip = (q) => (up ? { l: q.l, r: q.r, t: H - q.b, b: H - q.t } : q);
   const r0 = flip(r0in), placed = up ? placedIn.map(flip) : placedIn;
   const st = u.host.style, G = HUD_FIT_GAP * hudScale.k, L0 = Math.max(G, ins.l + G), R0 = W - Math.max(G, ins.r + G);
-  const w0 = r0.r - r0.l, minW = Math.min(w0, 150 * hudScale.k), limit = H * 0.7, mid = (r0.l + r0.r) / 2;
+  /* (how far down the page a thing of the top band may go: seven tenths, or the row's own say (`limit`). The broken
+     amulet's banner is up for three and a half seconds and may stand lower than an order should: on a phone turned
+     sideways, under a two-line objective and her banner, the only clear place is past seven tenths) */
+  const w0 = r0.r - r0.l, minW = Math.min(w0, 150 * hudScale.k), limit = H * (u.row.limit > 0 ? u.row.limit : 0.7), mid = (r0.l + r0.r) / 2;
   /* the free stretch that holds the thing's own middle across the band [top, top + h], and what stands in that band */
   const spanAt = (top, h) => {
     const bot = top + h, cuts = [];
@@ -4262,6 +4440,19 @@ function hudFitTop(u, r0in, placedIn, W, H, ins, up) {
       st.setProperty('--fitTx', (Math.min(Math.max(mid, best[0] + w0 / 2), Math.max(best[0] + w0 / 2, best[1] - w0 / 2)) - mid).toFixed(1) + 'px');
       const q = hudFitRectOf(u);
       r = flip({ l: q.left, r: q.right, t: q.top, b: q.bottom });
+      /* (v30.0, build 41: A THING THAT DOES NOT NARROW IS NOT HELD BY A STRETCH NARROWER THAN ITSELF. The stretch is laid on
+         a thing for it to wrap inside; a thing that only steps aside (the fight's count, the broken amulet's banner)
+         is as wide after as before, and stood with its end over whatever closed the stretch: the give was then
+         refused and it went back to its rest, over the objective. On a 360 px page the banner is 180 wide and the
+         stretch beside a fight's party list 180 or 179 as a tile breathes: placed or not by a pixel. Where the thing
+         is still wider than its stretch, the stretch does not hold it at this height: on down, to under whichever
+         thing in the way ends first, as where there is no stretch at all) */
+      if (r.r - r.l > best[1] - best[0] + 0.75) {
+        const next = under(cuts, top);
+        if (!(next < Infinity)) break;
+        st.removeProperty('--fitL'); st.removeProperty('--fitR'); st.removeProperty('--fitX'); st.removeProperty('--fitTx');
+        top = next; continue;
+      }
       /* (wrapped taller inside the stretch: the band it needs is taller, so that band is looked at again) */
       if (r.b - r.t > h + 0.5) { h = r.b - r.t; continue; }
       return flip(r);
@@ -4532,9 +4723,10 @@ function hudFitFlow(u, placed, W, H, ins, now) {
   for (const el of u.items) {
     const q = hudFitRect(el);
     if (!(q.width >= 1 && q.height >= 1)) continue;
-    const r = { l: q.left, r: q.right, t: q.top, b: q.bottom }, f0 = hudFitBox(el, now) || r;
-    /* (what it draws about its own box: its label beside it, its largest in a breath; never smaller than the box) */
-    its.push({ el, r, f: { l: Math.min(f0.l, r.l), r: Math.max(f0.r, r.r), t: Math.min(f0.t, r.t), b: Math.max(f0.b, r.b) } });
+    const r = { l: q.left, r: q.right, t: q.top, b: q.bottom }, f0 = hudFitBox(el, now) || r, f1 = hudFitBeat(el) || r;
+    /* (what it draws about its own box: its label beside it, its largest in a breath; never smaller than the box.
+       Build 41: and, where it beats for ever, its largest over the whole of a beat, known from the first instant) */
+    its.push({ el, r, f: { l: Math.min(f0.l, f1.l, r.l), r: Math.max(f0.r, f1.r, r.r), t: Math.min(f0.t, f1.t, r.t), b: Math.max(f0.b, f1.b, r.b) } });
   }
   const out = { boxes: [], moved: 0, bad: 0, cols: 1 };
   if (!its.length) return out;
@@ -4645,7 +4837,7 @@ function hudFitNow(now) {
   const cost = performance.now() - now;
   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
 }
-function hudFitRead(now, B, skipIn) {
+function hudFitRead(now, B, skipIn, inShort) {
   const W = window.innerWidth, H = window.innerHeight, fixed = [];
   hudFormsMeet();
   let sig = W + 'x' + H + '|' + hudScale.k;
@@ -4659,6 +4851,7 @@ function hudFitRead(now, B, skipIn) {
     }
     if (!hudFitSeen(el)) continue;
     const q = hudFitBox(el, now); if (!q || q.r <= 0 || q.b <= 0 || q.l >= W || q.t >= H) continue;
+    q.who = hudFitName(el); q.el = el;
     fixed.push(q); sig += '|' + Math.round(q.l) + ',' + Math.round(q.t) + ',' + Math.round(q.r) + ',' + Math.round(q.b);
   }
   const units = [];
@@ -4710,14 +4903,49 @@ function hudFitRead(now, B, skipIn) {
     if (!L || Math.abs(q.left - L.l) > 1.5 || Math.abs(q.top - L.t) > 1.5 || Math.abs(q.right - L.r) > 1.5 || Math.abs(q.bottom - L.b) > 1.5) { moved = true; break; }
   }
   if (sig === hudFit.sig && !moved) return;
+  /* v30.0 · build 41 · A THING THAT SLIDES MAY HAVE A SHORT FORM, TAKEN WHERE NO PLACE HOLDS ITS FULL FORM CLEAR (the registry
+     row's `short`, a class the stylesheet draws; docs/HUD-LAYOUT-PLAN.md section 6.1 rows 35 and 36). A running
+     minigame's words are a title, a sentence, a bar and a note: 240 x 78 px on the smallest phone turned sideways,
+     where no place on the page holds that clear of a 141 px dial, the stats and the objective, and on a page 320 px
+     wide, where they are a pixel or two too tall for the stretch between a round button and the dial. Their short
+     form leaves the title out (he read it on the instructions a moment before). It is asked only by measure: after
+     the solve below has done all it can and the words still lie over something; it is then laid and the page solved
+     again IN THE SAME TASK (the call at this function's end), so the full form that did not fit is never drawn.
+     AND EVERY SOLVE ASKS AGAIN FROM THE FULL FORM: a solve is due only when something on the page has changed, and
+     then the short form is taken off here first, so it lasts exactly as long as it is needed. The first cut kept it
+     "while the page and the minigame last": a phone turned back upright during a twist kept the short words on a
+     page where the full ones fit, because the first solve after the turn ran while the dial was still where the old
+     page had it (the turn probe, before it went anywhere). Both forms are laid and judged within one task, so they
+     cannot be seen taking turns */
+  /* (TWO THINGS KEEP THE FORMS FROM TAKING TURNS where a dial sways with his hands and every sway is a new solve. A thing
+     that was in its short form goes back to its full one only where the full one stands clear by TWICE the clear
+     space, the same margin a give needs before it is let go; and the short form's own give is carried over the
+     asking, so it is kept while it still stands, as any give is) */
+  if (!inShort) {
+    hudFit.shortWas = {}; hudFit.shortKept = {};
+    /* (and only within one run on one page: in the quarter second after the page's state changes (a minigame opening,
+       the phone turned) nothing is carried over, so a run always begins from the full form. The panel is one piece
+       for every minigame: without this the short words of a twist on one page were still "what it was" when the
+       next minigame opened a moment later on another, and stayed short there with 8 px of clear space all round:
+       the sweep of this build's own snapshot, a 430 x 932 page, before it went anywhere) */
+    const carry = now - hudFit.fresh >= 250, pageNow = W + 'x' + H + '|' + hudScale.k;
+    for (const row of HUD_LAYOUT.fit) {
+      if (!row.short || !hudFit.shortAt[row.id]) continue;
+      const bx = document.querySelector(row.box);
+      if (bx && bx.classList.contains(row.short) && carry && hudFit.shortAt[row.id] === pageNow) { hudFit.shortWas[row.id] = true; if (hudFit.kept[row.id]) hudFit.shortKept[row.id] = hudFit.kept[row.id]; }
+      if (bx) { bx.classList.remove(row.short); if (hudFit.cls.has(bx)) hudFit.cls.set(bx, bx.className); }
+      delete hudFit.shortAt[row.id];
+    }
+  }
   hudFit.sig = sig; hudFit.page = W + 'x' + H + '|' + hudScale.k; hudFit.solves++; hudFit.on = true; hudFit.changed = now;
   const ins = capInsets(), placed = fixed.slice(), gave = {}, last = {}, kept = {}, fresh = now - hudFit.fresh < 250;
-  let breach = 0;
+  let breach = 0, shortWant = null;
+  const over = {};
   for (const u of units) {
     if (u.items) {
       if (!u.on) continue;
       const fl = hudFitFlow(u, placed, W, H, ins, now);
-      for (const q of fl.boxes) placed.push(q);
+      for (const q of fl.boxes) { q.who = u.row.id; placed.push(q); }
       breach += fl.bad;
       if (fl.moved) gave[u.row.id] = [fl.moved, fl.cols];
       last[u.row.id] = u.items.map((el) => { const q = hudFitRect(el); return { l: q.left, t: q.top, r: q.right, b: q.bottom }; });
@@ -4745,7 +4973,7 @@ function hudFitRead(now, B, skipIn) {
        It is worked out afresh when the thing itself changes (its words, its size), when the page does, and in the
        quarter second after a change of the page's state, so a run always begins from the same place) */
     const slide = u.row.band === 'slide', own0 = slide ? u.box.className + '|' + (u.box.textContent || '').length + '|' + Math.round(r.r - r.l) + 'x' + Math.round(r.b - r.t) : '';
-    const k0 = slide && !fresh ? hudFit.kept[u.row.id] : null;
+    const k0 = slide && !fresh ? ((inShort && hudFit.shortKept[u.row.id]) || hudFit.kept[u.row.id]) : null;
     let held = null;
     if (k0 && k0.own === own0 && hudFitMeets(r, placed, 2)) {
       const dx0 = k0.dx || 0, rk = { l: r.l + dx0, r: r.r + dx0, t: r.t + k0.dy, b: r.b + k0.dy };
@@ -4790,11 +5018,26 @@ function hudFitRead(now, B, skipIn) {
         if (slide) kept[u.row.id] = { dy: r.t - rest.t, dx: Math.abs(r.l - rest.l) > 0.5 ? r.l - rest.l : 0, clear: !meets, ov: hudFitOver(r, placed), own: own0 };
       }
     }
+    /* (its short form is asked where, after all of that, it still lies over something: see where this solve begins) */
+    if (u.row.short && !inShort && !shortWant && !u.box.classList.contains(u.row.short)
+        && (hudFitOver(r, placed) > 0.5 || (hudFit.shortWas[u.row.id] && hudFitMeets(r, placed, 2))) && !hudFitWindow(u.box)) shortWant = u;
+    /* (the game's own account of what is left lying over what, by the boxes it placed with: read by ?diag and the net) */
+    if (hudFitMeets(r, placed, 0)) { const w0 = hudFitOverWho(r, placed); if (w0) over[u.row.id] = w0; }
+    r.who = u.row.id;
     placed.push(r);
     const q2 = hudFitRectOf(u);
     last[u.row.id] = { l: q2.left, t: q2.top, r: q2.right, b: q2.bottom };
   }
-  hudFit.breach = breach; hudFit.gave = gave; hudFit.last = last; hudFit.kept = kept;
+  hudFit.breach = breach; hudFit.gave = gave; hudFit.last = last; hudFit.kept = kept; hudFit.over = over; hudFit.placed = placed;
+  if (shortWant) {
+    const bx = shortWant.box;
+    bx.classList.add(shortWant.row.short);
+    if (hudFit.cls.has(bx)) hudFit.cls.set(bx, bx.className);
+    hudFit.shortAt[shortWant.row.id] = hudFit.page;
+    hudFitUnset(shortWant.host);
+    hudFit.sig = '';
+    hudFitRead(now, B, skipIn, true);
+  }
 }
 function objReset() {
   objQ.length = 0; objBeat = null;
@@ -8191,6 +8434,16 @@ function evSteadyBuild(e) {
 }
 function evSteadyFrame(e, o, wdt, bar) {
   if (!e.R) evSteadyBuild(e);
+  /* (build 41, HUD plan row 37: the ring is sized from the page, and was sized once, as the minigame opened. A page that
+     changes size while it runs (a browser's bar sliding away, a window dragged) now gives the ring its size for the
+     page as it is, and the mark and any pull under way keep their place in the ring's own measure, so nothing of the
+     game changes but its size) */
+  { const R1 = Math.max(46, Math.min(innerWidth, innerHeight) * (+o.ring || 0.15));
+    if (Math.abs(R1 - e.R) > 0.5) {
+      const s = R1 / e.R;
+      e.mx *= s; e.my *= s; e.tugV[0] *= s; e.tugV[1] *= s; e.R = R1;
+      $('evSteady')?.style.setProperty('--sr', R1.toFixed(0) + 'px');
+    } }
   const u = Math.min(1, Math.max(0, e.t / o.secs)), R = e.R;
   const lead = o.lead ?? 0.7;
   /* sub-steps of at most 1/30 s, so a slow frame drifts as far as a fast one
@@ -9890,8 +10143,10 @@ function kitInit() {
   tagWire();                                                     // v28.0: its buttons and the retry card's, wired once
   $('visionBtn')?.addEventListener('click', e => { e.stopPropagation(); visionToggle(); });
   { const vb = $('visionBtn'); if (vb) { vb.setAttribute('aria-label', T('hud.vision'));
-    /* v27.0: the two words under it while it asks (CSS reads them: the sheet's, never typed into the style) */
-    vb.setAttribute('data-open', T('hud.visionOpen')); vb.setAttribute('data-close', T('hud.visionClose')); } }
+    /* v27.0: the two words under it while it asks: the sheet's, hud.visionOpen and hud.visionClose. (build 41: written
+       into the button's own `.vAsk` as the ask begins, below, where the frame sets the eye's classes; they were two
+       attributes a generated layer read, which nothing that measures the HUD could see) */
+  } }
   $('interact')?.querySelector('.ibadge')?.addEventListener('click', e => { e.stopPropagation(); interactNow(); });
   $('torchBtn')?.addEventListener('click', e => { e.stopPropagation(); torchToggle(); });
   /* v12.0: the fire and reload buttons — a phone's trigger; a mouse's is the click */
@@ -10528,6 +10783,8 @@ function kitFrame(dt, t, dLookX, dLookY) {
   if (vis.decl) { const vb = $('visionBtn');
     if (vb) { vb.classList.toggle('urge', visUrge === 'open' && !vis.on && !vis.held && state === 'play');
               vb.classList.toggle('urgeClose', visUrge === 'close' && vis.on && !vis.held && state === 'play');
+              { const ask = vb.classList.contains('urge') ? 'open' : vb.classList.contains('urgeClose') ? 'close' : '';
+                if (ask !== vis.askShown) { vis.askShown = ask; const a = vb.querySelector('.vAsk'); if (a) a.textContent = ask ? T(ask === 'open' ? 'hud.visionOpen' : 'hud.visionClose') : ''; } }
               /* (18 Nov) held shut by the chapter: the eye dimmed and still; a press says why (visionHeldSay) */
               vb.classList.toggle('held', !!vis.held && !vis.held.lock && state === 'play');
               /* (R131) held OPEN by the chapter (a lock): the eye stays lit as in use; a press shakes it and says why */
@@ -13543,6 +13800,9 @@ function tryLock() {
   // so the canvas swallows taps meant for the HUD buttons. iOS Safari has
   // no pointer lock at all -- which is why this only ever bit Android.
   if (!FINE_PTR) return;
+  /* (build 41, R103 and R106: nor on a device the game treats as a phone though its pointer answers as a mouse's: the
+     lock on a touch screen is exactly the fault the lines above describe) */
+  if (touchFirst()) return;
   if (lockBlocked || locked || state === 'title') return;
   if (tag.on) return;                          // v28.0 (seam 60): the tag mode's mouse is free (a click picks a target, v9.4)
   if (state === 'ledger' || led.open) return;   // v24.0 (CP13): under the open book a click that missed both lines locked the cursor
@@ -13820,7 +14080,11 @@ const actLine = () => (HAS_TOUCH ? chWord('actLineTouch', 'world.actLineTouch')
 function setHint() {
   const el = $('hintTxt');
   if (!el) return;
-  const base = IS_PHONE ? T('world.hintPhone')
+  /* (build 41, R109, "How about tablets?": A TABLET IS HELD IN TWO HANDS LIKE A PHONE. The thumbs' words went only to a
+     touch screen under 1,100 px on its longer side; an 11 inch tablet was told "W A S D to walk · move the mouse to
+     look · touch works too". Now to every device whose own main pointer is a finger (touchFirst()); a laptop with a
+     touch screen, whose pointer is its trackpad, keeps the mouse's words) */
+  const base = IS_PHONE || touchFirst() ? T('world.hintPhone')
     : HAS_TOUCH && !locked ? T('world.hintMouseTouch')
     : locked ? T('world.hintLocked')
     : T('world.hintEdges');
@@ -14120,13 +14384,18 @@ function setMuted(v) {
 }
 
 muteBtn?.addEventListener('click', () => setMuted(!muted));
+/* (build 41: the mouse's extras (the volume slider, the key labels: everything shell.html hangs on body.finePtr) are
+   drawn only where there is a real mouse AND the game does not treat the device as a phone: a phone that answers as a
+   mouse and is known by its name, by a finger or as a Samsung has none of them. Asked again whenever the phone test
+   is: touchChanged) */
+function finePtrSync() { try { document.body.classList.toggle('finePtr', FINE_PTR && !touchFirst()); } catch (e) { /* (no body yet: asked again at the line that used to set it) */ } }
 
 /* the volume slider appears only where the primary pointer hovers — a
    laptop or desktop. On a phone the rocker in the player's hand is faster
    than anything we could draw, so touch devices keep just the mute button.
    (hover+fine matches a touchscreen laptop too, which is correct: it has
    a trackpad.) */
-if (FINE_PTR) document.body.classList.add('finePtr');
+finePtrSync();
 const volEl = $('vol');
 if (volEl) {
   volEl.value = String(Math.round(volume * 100));
@@ -22093,6 +22362,9 @@ function wardPaint() {
   const lbl = w >= 0.5 ? '+' + Math.round(w) : null;
   if (lbl) { if (ui.vSan.dataset.arm !== lbl) ui.vSan.dataset.arm = lbl; }
   else if (ui.vSan.dataset.arm) delete ui.vSan.dataset.arm;
+  /* (build 41: and in the stats' short form the same words in a piece of their own beside the number, shell.html #vArm) */
+  const vArm = ui.vArm || (ui.vArm = $('vArm'));
+  if (vArm && vArm.textContent !== (lbl || '')) vArm.textContent = lbl || '';
 }
 syncBars();
 
@@ -22425,6 +22697,54 @@ function sanityTick(n, cls) {
   if (cls) el.className = cls;            // v14.7: 'w' — the amulet's share, in its yellow
   el.addEventListener('animationend', () => el.remove());
   host.appendChild(el);
+  sanityTickPlace(host, el);
+}
+/* v30.0 · build 41 · THE NUMBER A POINT OF SANITY LEAVES AS IS SEEN WHOLE. It rests beside the number it came out of, 34 px
+   past the stats' right edge and just under the row (shell.html #ticks: the design since episode 1, and where nothing
+   is in its way it stands exactly there still). On a phone turned sideways the objective stands 7 px from the stats,
+   and the number was drawn BEHIND it: of a red "−12" only "−1" showed (seen in a picture taken for another question
+   on build 40; in the game since the objective first stood beside the stats on a wide page). So as it is thrown it is
+   asked against everything the layout has placed, the stats themselves left out (hudFit.placed: the same boxes the
+   placing logic works with, so it is no rule about the objective): where its rest lies over something, it stands
+   under the stats' own box, as far right as it rested; and where that is taken too, it stands to the left of the
+   stats' numbers, over the ends of their bars. Read once, as it is made: nothing of it moves after it is drawn.
+   With the layout off (a film, a window) or nothing in its way, nothing is written and it is where it always was */
+function sanityTickPlace(host, el) {
+  const P = hudFit.on && hudFit.placed, st = $('stats');
+  if (!P || !st) return;
+  /* (WHERE IT IS SEEN, not where it is laid out: its animation pops it a third larger and carries it right and up while
+     it is at its plainest. Read at each keyframe that draws it whole and joined; put back at its start in this task.
+     The first cut placed it by its box at rest, and on a phone turned sideways its right end still lay 6 px over the
+     objective: the new states of the net, before it went anywhere) */
+  let U = null;
+  try {
+    for (const a of (el.getAnimations ? el.getAnimations() : [])) {
+      const ef = a.effect, tm = ef && ef.getComputedTiming();
+      if (!tm || !(tm.duration > 0) || !(tm.endTime < Infinity)) continue;
+      for (const k of ef.getKeyframes()) {
+        if (!(parseFloat(k.opacity) >= 0.99)) continue;
+        a.currentTime = (tm.delay || 0) + k.computedOffset * tm.duration;
+        const q = el.getBoundingClientRect();
+        U = U ? { l: Math.min(U.l, q.left), r: Math.max(U.r, q.right), t: Math.min(U.t, q.top), b: Math.max(U.b, q.bottom) } : { l: q.left, r: q.right, t: q.top, b: q.bottom };
+      }
+      a.currentTime = 0;
+    }
+  } catch (e) { U = null; }
+  if (!U) { const q = el.getBoundingClientRect(); if (!(q.width > 0 && q.height > 0)) return; U = { l: q.left, r: q.right, t: q.top, b: q.bottom }; }
+  const s = st.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, G = HUD_FIT_GAP * hudScale.k;
+  /* (everything the layout has placed but the stats and what is theirs: the amulet's number beside sanity's) */
+  const others = P.filter((p) => !(p.el && st.contains(p.el)));
+  if (!hudFitMeets(U, others, 0.5) && U.r <= W - 1) return;
+  const dy = s.bottom + G * 0.5 - U.t, under = { l: U.l, r: U.r, t: U.t + dy, b: U.b + dy };
+  if (dy > 0 && !hudFitMeets(under, others, 0.5) && under.b <= H - 1 && under.r <= W - 1) { el.style.top = dy.toFixed(1) + 'px'; return; }
+  let push = Math.max(0, U.r - (W - 1));
+  for (const p of others) if (U.t < p.b + G * 0.5 && U.b > p.t - G * 0.5 && U.r > p.l - G * 0.5 && U.l < p.r) push = Math.max(push, U.r - (p.l - G * 0.5));
+  /* (and then clear of the stats' own figures too: over the ends of the bars, never over the numbers it came out of.
+     Left only by what was in its way it stood on top of "93" and "50", red on white: its own picture) */
+  const nv = push > 0.5 && ui.vSan ? ui.vSan.getBoundingClientRect() : null;
+  if (nv && nv.width > 0) push = Math.max(push, U.r - (nv.left - G * 0.5));
+  push = Math.min(push, Math.max(0, U.l - s.left));
+  if (push > 0.5) el.style.right = push.toFixed(1) + 'px';
 }
 function noteDrain(amount) {
   drainAcc += amount;
@@ -23293,13 +23613,14 @@ function showDiag() {
      have not been formed yet, and build 40's first wording read their class there and said "full" on a phone) */
   { const mq = (q) => { try { return matchMedia(q).matches ? 'yes' : 'no'; } catch (e) { return '?'; } };
     const sf = (HUD_LAYOUT.forms || []).find((f) => f.host === '#stats');
-    add('Phone test', `${touchFirst() ? 'PHONE or tablet' : 'desktop'} (${CAP_TOUCH && CAP_TOUCH.matches ? 'its pointer is a finger' : touchNet.on ? 'by the net: ' + touchNet.switched + ' rule block(s) switched on' + (touchNet.err ? ', ERROR ' + touchNet.err : '') : 'its pointer is not a finger'})` +
+    add('Phone test', `${touchFirst() ? 'PHONE or tablet' : 'desktop'} (${CAP_TOUCH && CAP_TOUCH.matches ? 'its pointer is a finger' : touchNet.on ? 'by the net (' + (touchNet.by === 'Samsung' ? 'a Samsung browser or device' : touchNet.by === 'its name' ? 'it calls itself mobile' : touchNet.by === 'its small screen' ? 'a touch screen under 600 px' : 'a finger touched it') + '): ' + touchNet.switched + ' rule block(s) switched on' + (touchNet.err ? ', ERROR ' + touchNet.err : '') : 'its pointer is not a finger'})` +
       `; says: coarse ${mq('(pointer:coarse)')}, fine ${mq('(pointer:fine)')}, hover ${mq('(hover:hover)')}, any coarse ${mq('(any-pointer:coarse)')}, any fine ${mq('(any-pointer:fine)')}, any hover ${mq('(any-hover:hover)')}` +
-      `; touch points ${navigator.maxTouchPoints}, touch events ${'ontouchstart' in window ? 'yes' : 'no'}, calls itself mobile ${UA_MOBILE ? 'yes' : 'no'}; stat rows on this page: ${sf && sf.phone > 0 && hudPhone(sf.phone) ? 'compact (a phone: its shorter side is under ' + sf.phone + ' px)' : 'by measure (compact only where the full rows would reach too far down)'}`); }
+      `; touch points ${navigator.maxTouchPoints}, touch events ${'ontouchstart' in window ? 'yes' : 'no'}, calls itself mobile ${UA_MOBILE ? 'yes' : 'no'} (client hints ${UA_HINT === null ? 'none' : UA_HINT ? 'mobile' : 'not mobile'}; in its name: Mobile ${/\bMobile\b/.test(navigator.userAgent || '') ? 'yes' : 'no'}, Android ${/Android/.test(navigator.userAgent || '') ? 'yes' : 'no'}, SamsungBrowser ${/SamsungBrowser[/]/.test(navigator.userAgent || '') ? 'yes' : 'no'}), a finger has touched it ${touchNet.seen ? 'yes' : 'not yet'}, its screen ${window.screen ? window.screen.width + ' x ' + window.screen.height : '?'}; stat rows on this page: ${sf && sf.phone > 0 && hudPhone(sf.phone) ? 'compact (a phone: its shorter side is under ' + sf.phone + ' px)' : 'by measure (compact only where the full rows would reach too far down)'}`); }
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
   add('HUD scale', `${hudScale.k === 1 ? 'full size' : hudScale.k} (${hudScale.mode} page, ${hudScale.w} x ${hudScale.h}${hudScale.forced !== null ? ', held by ?hudk' : ''})`);
   add('HUD placing', `${Object.keys(hudFit.gave).length ? 'gave way: ' + Object.keys(hudFit.gave).join(', ') : 'everything at rest'}; still meeting: ${hudFit.breach}; ${hudFit.reads} readings, ${hudFit.reads ? (hudFit.ms / hudFit.reads).toFixed(2) : 0} ms each, the slowest ${hudFit.worst.toFixed(1)} ms; ${hudFit.solves} placings`);
   /* (v30.0, R66: what the game does on Samsung Internet alone, and whether the phone let it) */
+  add('Samsung', !samsungAny() ? 'no sign of a Samsung browser or device' : `YES, by ${samsungBy()}: treated as a phone whatever else it says (R105)`);
   add('Samsung Internet', !SAMSUNG ? 'no (the whole-screen ask and the dark root never run)'
     : `yes: whole screen ${document.fullscreenElement || document.webkitFullscreenElement ? 'ON' : 'off'}` +
       (samFs.asked ? `, asked ${samFs.asked} time(s)` : ', not asked yet (a tap asks)') +
@@ -23595,7 +23916,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  hudScaleOf,
                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
                     many things still meet after giving (0 unless the page is too small for all of it) */
-                 hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, forms: Object.keys(hudForms.on).filter((h) => hudForms.on[h]), reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
+                 hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, over: hudFit.over || {}, forms: Object.keys(hudForms.on).filter((h) => hudForms.on[h]).concat(Object.keys(hudFit.shortAt).map((id) => id + ':short')), reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
@@ -23931,7 +24252,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  }),
                  setVolume,
                  audio: () => ({ muted, ctxState: actx ? actx.state : 'none',
-                                 volume: +volume.toFixed(3), finePtr: FINE_PTR, touchFirst: touchFirst(), touchNet: touchNet.on,
+                                 volume: +volume.toFixed(3), finePtr: FINE_PTR && !touchFirst(), touchFirst: touchFirst(), touchNet: touchNet.on, touchBy: touchNet.by, touchSeen: touchNet.seen, uaMobile: UA_MOBILE, samsung: SAMSUNG, samAsked: samFs.asked, samAny: samsungAny(), samBy: samsungBy(), hint: ($('hintTxt') || {}).textContent || '', screen: window.screen ? [window.screen.width, window.screen.height] : null, low: LOW, finePtrOn: document.body.classList.contains('finePtr'), locked: !!document.pointerLockElement,
                                  master: masterGain ? +masterGain.gain.value.toFixed(3) : null,
                                  gain: musicGain ? +musicGain.gain.value.toFixed(3) : null,
                                  decoded: !!musicBuf, playing: !!musicSrc,

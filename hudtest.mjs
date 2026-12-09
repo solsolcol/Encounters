@@ -1,6 +1,6 @@
 /* hudtest — THE HUD'S NET AS ONE HARNESS (docs/HUD-LAYOUT-PLAN.md section 9 H; v30.0, build 39; Chad's R85 to R87 and R97).
    The full net is tools/hud's sweeps against a baseline of the build before (CLAUDE.md, Testing): hours of cases, run
-   for a change to the HUD. This is its short form, for every release: five of its checks, each a run of its own tool
+   for a change to the HUD. This is its short form, for every release: six of its checks, each a run of its own tool
    on the build in dist/ (or ENC_DIST), and a non-zero exit if any of them fails.
 
      1 · THE CHECK'S OWN STRENGTH: every planted fault is caught (tools/hud/hudplant.mjs). A check that has gone blind
@@ -13,6 +13,9 @@
          Samsung touchscreen gives (a finger that "can hover") and a mobile browser wrong about its pointer are drawn
          exactly as an honest phone is; a phone with a real mouse and a desktop are left alone. Every other check here
          runs on Playwright's touch emulation, which answers as an honest phone does: this is the one that does not.
+     6 · THE COMPACT ROWS' THREE BARS ON ONE LINE (tools/hud/barscheck.mjs; build 41): with a worn amulet's number
+         after sanity's, the bars still start and end together: a fault of alignment, which no check of what lies
+         over what can see.
 
    KNOWN: a finding that is understood and left is named here with its reason, never passed over by a kind or a state. */
 import { spawnSync } from 'node:child_process';
@@ -32,7 +35,7 @@ const run = (label, args, extra) => {
 };
 /* (a pair that is understood and left: [kind, a thing's name, the other's or null, why]) */
 const KNOWN = [
-  ['small', '#tagParty button.tpTile', null, "a party tile reads 39 px tall on a phone turned sideways under 780 px wide: its row's pitch is a finger's 40 by construction and a press 3 px past the tile is the tile's, the tile's own box is 1 px short (docs/HUD-LAYOUT-PLAN.md §6.1 row 41)"],
+  ['small', '#tagParty button.tpTile', null, "the top party tile answers 37.4 px on a 568 x 320 page and 38.6 on 780 x 304 (a finger wants 40): the list rests 11.6 px under the menu button, whose own reach takes the 1.65 px the two share; two mends were tried and taken out in build 41 (the placing logic keeping reaches apart: no room on that page; the list drawn over the buttons: the buttons then answered 33 to 37). Open, docs/HUD-LAYOUT-PLAN.md section 6.1 row 41"],
 ];
 const known = (f) => KNOWN.some(([k, a, b]) => f.kind === k && [f.a, f.b || ''].some(n => n.includes(a)) && (!b || [f.a, f.b || ''].some(n => n.includes(b))));
 const checks = {};
@@ -72,6 +75,11 @@ const checks = {};
 { const r = run('phone', ['tools/hud/phonetest.mjs'], { OUT: '', SIZES: '384x832' });
   checks.aPhoneIsAPhoneWhateverItSays = r.code === 0;
   console.log(`a phone is a phone whatever it says (${r.secs} s): ${r.last}`);
+  if (r.code !== 0) console.log('  ' + r.out.split('\n').filter(l => /FAIL/.test(l)).slice(0, 12).join('\n  ')); }
+
+{ const r = run('bars', ['tools/hud/barscheck.mjs'], { OUT: '' });
+  checks.theBarsOnOneLine = r.code === 0;
+  console.log(`the compact bars on one line (${r.secs} s): ${r.last}`);
   if (r.code !== 0) console.log('  ' + r.out.split('\n').filter(l => /FAIL/.test(l)).slice(0, 12).join('\n  ')); }
 
 try { fs.rmSync(OUT, { recursive: true, force: true }); } catch { /* (a scratch folder under the system's temp) */ }

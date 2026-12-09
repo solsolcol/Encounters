@@ -73,7 +73,9 @@ for (const [st, w, h] of todo) {
        page's shorter side) is then read at the home page's size on every other page: on a 568 x 320 page a ring 117
        px across where a player's is 96, and its words with no room left under it. Found reading build 39's sweep
        against a probe that set the size first) */
-    if (FRESH) {
+    if (FRESH || (STATES[st] && STATES[st].fresh)) {
+      /* (a state may say `fresh` itself: a thing placed once, as it is made, for the page it is made on (the number a
+         point of sanity leaves as) is read on no other page) */
       if (cur) await leave(p, cur);
       await p.setViewportSize({ width: w, height: h });
       await enter(p, st);

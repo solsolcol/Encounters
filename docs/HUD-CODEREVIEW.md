@@ -60,9 +60,34 @@ the subtitle in a fight on a desktop.
 | L6 | sizes remembered from before a resize would make a thing look bigger than it is | CONFIRMED in the placing logic's first cut (the objective gave way to buttons remembered at their old size): the memory is dropped when the page changes |
 | L7 | the browser reports an automatic margin differently for the same box | CONFIRMED (three cases in 486): same box to the hundredth of a pixel; counted apart by samestyle, never hidden |
 
+## 3b · The play HUD's rules read one by one (9 Dec 2026, build 41; R97's "finish them", the net's piece B)
+
+Listed by a script, never from memory: every rule of shell.html whose selector names a thing of the play HUD and that
+places or sizes something with a number (`tools/hudscan.py shell.html <out.json>`, then filtered by the registry's
+roots: 216 rules, 705 lines). Each was read for one question: WHAT OTHER THING'S SIZE OR PLACE DOES THIS NUMBER STAND
+FOR, and does anything keep the two together?
+
+| # | lead | verdict |
+|---|---|---|
+| L8 | the two words under the eye while it asks (`.visionBtn.urge::after`, its words read from two attributes) are a layer the stylesheet generates: in no list, so neither the placing logic (which measures what a button holds) nor the net (which reads what is on the page) can see them | CONFIRMED as a blind spot of both. Made a real piece of the button (`.vAsk`, drawn the same; main.js writes the sheet's words). New states `sightAsk`, `sightAskFull`. The state `sight` never showed them: it holds his sight, and a held eye does not ask |
+| L9 | the broken amulet's banner (`#wardBreak`: `top: clamp(92px, 22vh, 190px)`) is drawn at a height written for an empty page, above almost everything (z 11), for 3.4 s whenever a worn amulet's charge runs out, in any chapter from the third on; a HUD root with NO STATE in the sweep | CONFIRMED: see the tracker's AG for what the new states found on the live build. Made a row of the registry (`ward`, top band, after the minigame's words: it gives way to the stats, the objective, the count, her banner, the party list). New states `ward`, `wardFull`, `wardFight` |
+| L10 | the number a point of sanity leaves as (`#ticks`: 34 px past the stats' right end, 2.6 rem, 1.5 s) lies over the stats' own numbers and, where the objective stands beside the stats, over its left edge | CONFIRMED BY ITS PICTURE, and mended (HUD plan row 46): floating over the stats it came out of is meant; drawn BEHIND the objective on a phone turned sideways, where of "−12" only "−1" showed, is a fault. Placed as it is thrown, against what the layout has placed (main.js sanityTickPlace). The check could not see it at all (its freeze puts a finished animation at its end, where the number is gone): two states of the net now hold one at its plainest (tick, tickFull). First looked at in pictures of the compact and the full rows, and listed with the pairs that are meant to meet |
+| L11 | the loading word (`#worldLoad`) is a HUD root with no state | REFUTED as a play thing: it is shown over the black before a film and on the chapter card, never over play's HUD |
+| L12 | `body.tagOn.tagParty #nofire` narrows the refusal's words and steps them left by the party list's width (176 and 188 px, written as numbers) | A REST, kept: the refusal's words are a row, and the placing logic mends whatever the numbers get wrong. A rule for a pair of things all the same: it goes when the foot band learns to step a thing aside |
+| L13 | `body.weaponUp #interact` (phones) rests the badge by the weapon row's place and the fire button's size (44 + 76 + 12 px) | A REST: the badge is a row since build 37; all three numbers follow one scale |
+| L14 | the subtitle over a fight's call (`bottom: calc(39vh + 82px)`) and in a fight (`max-width: calc(100vw - 420px)`, `+ 240px` on a phone) | RESTS: on a phone the subtitle is fitted by measure; on a desktop it is fitted wherever its rest would lie over something (build 39) |
+| L15 | a round button answers a press past its circle, a party tile's row past its tile, and nothing keeps the two reaches apart | CONFIRMED on two page sizes (row 41), and LEFT OPEN: the button has the 1.65 px the two reaches share, so the top tile answers 37.4 and 38.6 px. Two mends were built and taken out by their own measures: the placing logic keeping reaches apart (no room on that page), and the list drawn over the round buttons (the buttons then answered 33 to 37 px on twelve pages) |
+| L16 | the party list on a short page rests at `top: 118px`, which is two round buttons and 2 px | A REST: the list is a row; scaled with the buttons it stands 11.6 px under them at 0.75 |
+| L17 | the volume slider's place is the sound button's size and gap (`+ 56px`) and nothing keeps it off the stats | CONFIRMED (row 40, every desktop sweep at 500 px wide): a short form taken by meeting |
+| L18 | the refusal's words rest 44 px under the page's middle, which is the reticle's half and a gap | SAME SCALE (both are HUD roots): follows |
+| L19 | a worn amulet's number is written INSIDE sanity's number (`#vSan[data-arm]::after`, a generated layer again), and in the compact rows each row is a grid of its own: the wider last column moves that row's bar | CONFIRMED on the live build by measure (17 to 28 px out of line on every phone since build 39; HUD plan row 47): a piece of its own beside the number in the compact rows (`#vArm`, a thing that stays in the registry); a check of its own, since nothing lies over anything (tools/hud/barscheck.mjs) |
+
 ## 4 · What is read, and what is not yet
 
 Read: the top group's 31 rules; the 33 declarations of §1; the subtitle's fit; the popped words; the 74 writes of §2; the
 258 keyframes (by script, for lengths); the placing logic's own code, line by line, after it was written (three changes
-came of it). NOT YET: the stylesheet's other 1,700 rules one by one (the windows, the minigames' panels, the cards, the
-menus, the bag, the gallery); the two chapters that reach into the page themselves (e4c2, e4c4).
+came of it). Since 9 Dec 2026 (§3b): the 216 rules of the play HUD that place or size a thing with a number, one
+by one. NOT YET: the stylesheet's other 1,650 rules one by one (the windows, the minigames' panels and dials, the cards,
+the menus, the bag, the gallery: their behaviour is what the windows' sweeps and the minigame states read, on every
+page; their rules have not been read for what each assumes); the two chapters that reach into the page themselves
+(e4c2, e4c4).

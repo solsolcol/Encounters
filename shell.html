@@ -229,6 +229,12 @@ body.ledgeropen #objective,body.ledgeropen #hotmarks{opacity:0;transition:opacit
 body.finePtr #volWrap{display:flex}
 #volWrap:hover,#volWrap:focus-within{opacity:1;border-color:#3A414E}
 #vol{width:112px;height:18px;accent-color:var(--sodium);cursor:pointer;margin:0}
+/* (v30.0, build 41, docs/HUD-LAYOUT-PLAN.md section 6.1 row 40: in a desktop window about 500 px wide the slider lay over
+   the stats' right end, 22 px of the numbers' column, in every state of every desktop sweep. ITS SHORT FORM, taken by
+   measure where its full form would meet the stats (the registry's `forms`, `meets`; main.js hudFormsMeet): half the
+   travel, in a narrower pill, as near the sound button as ever. A wider window never takes it) */
+#volWrap.tight{padding:0 10px}
+#volWrap.tight #vol{width:56px}
 
 /* the menu button (v5.12) sits directly under the sound button, and the
    inventory button under that — same size, same column. On a laptop each
@@ -293,11 +299,28 @@ body.hasVision.evopen .visionBtn,body.hasVision.unlockopen .visionBtn,body.hasVi
   50%{box-shadow:0 0 0 15px rgba(201,162,255,0),0 0 32px 9px rgba(201,162,255,.72);transform:scale(1.32)}}
 @keyframes visUrgeClose{0%,100%{box-shadow:0 0 0 0 rgba(255,142,94,.7),0 0 12px 2px rgba(255,142,94,.35);transform:scale(.9)}
   50%{box-shadow:0 0 0 15px rgba(255,142,94,0),0 0 32px 9px rgba(255,142,94,.72);transform:scale(1.32)}}
-.visionBtn.urge::after,.visionBtn.urgeClose::after{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);
+/* (v30.0, build 41: WHAT A FINGER PRESSES DOES NOT BEAT WITH THE DRAWING. The eye's press layer (`.soundBtn::before`) is
+   part of the button and beat with it: at the small end of the beat it answered 36 px on a small phone, under a
+   finger's 40, and at the large end it reached 7 px into the torch's and the sound button's own layers, which then
+   answered 37 and 36 (the net's `small`, the first time it was shown the eye asking: the states sightAsk and
+   sightAskFull; in the game since the HUD was first drawn smaller, build 28). So while the eye beats, its press layer
+   is scaled the other way, 1/0.9 down to 1/1.32 on the same clock and the same easing: the two multiply to 1 at both
+   ends of the beat and to no more than 1.04 between, and what he presses stays the size it rests at. Where the
+   beat itself is taken off the button (his sight held shut, a refused tap), the layer's is taken off with it) */
+.visionBtn.urge::before,.visionBtn.urgeClose::before{animation:visUrgeHit 1.15s ease-in-out infinite}
+.visionBtn.held::before,.visionBtn.locked.heldTap::before{animation:none}
+@keyframes visUrgeHit{0%,100%{transform:scale(1.1111)}50%{transform:scale(.7576)}}
+/* (v30.0, build 41: the two words under the eye while it asks are A REAL PIECE OF THE BUTTON, `.vAsk`, no longer a layer the
+   stylesheet generated (`::after`, its words read from two attributes). A generated layer is in no list: the placing
+   logic measures what a button holds, the net reads what is on the page, and neither could see these words, so
+   nothing kept clear of them and nothing would have said so. Drawn exactly as before; main.js writes the words, the
+   sheet's hud.visionOpen and hud.visionClose) */
+.visionBtn .vAsk{display:none;position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);
   padding:4px 7px 3px;border-radius:7px;font:700 10px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;
   white-space:nowrap;background:rgba(8,10,14,.82);pointer-events:none}
-.visionBtn.urge::after{content:attr(data-open);color:#E2CCFF;box-shadow:0 0 12px rgba(201,162,255,.55)}
-.visionBtn.urgeClose::after{content:attr(data-close);color:#FFC3A6;box-shadow:0 0 12px rgba(255,142,94,.55)}
+.visionBtn.urge .vAsk,.visionBtn.urgeClose .vAsk{display:block}
+.visionBtn.urge .vAsk{color:#E2CCFF;box-shadow:0 0 12px rgba(201,162,255,.55)}
+.visionBtn.urgeClose .vAsk{color:#FFC3A6;box-shadow:0 0 12px rgba(255,142,94,.55)}
 /* v28.0 (21 Nov, PLAY's finding, measured by tools/probes/e4c5eyeask.mjs): a chapter's own buttons (body.hasCBtn, --cbtnN
    of them: episode 4 chapter 5's SMELL) stand ABOVE the eye in the column, so the eye's ask hangs below it in free space.
    Under the eye, SMELL's top lay under the ask; beside the eye, the ask lay over the objective's box on a phone (deploy 22).
@@ -804,6 +827,19 @@ html.hudSmall .tpRow::after{content:'';position:absolute;left:0;right:0;top:calc
    and the minigame's own dial. Each kind used to rest its panel by a number written for one layout (a top padding
    that counted the desktop's objective line: on a phone the gate's panel stood over the stats and the objective)) */
 #event .evpanel{translate:var(--fitTx,0px) var(--fitDy,0px)}
+/* (v30.0, build 41: THE BROKEN AMULET'S BANNER IS A ROW. It is up for three and a half seconds whenever a worn amulet's
+   protection runs out, in any chapter from the third on, at a height written for a page with nothing else on it (22 %
+   of the page, 92 to 190 px): under a two-line objective, her banner or a fight's count it was drawn over them, and no
+   state of the net had ever shown it (found reading the stylesheet rule by rule, not by a sweep). It gives way to
+   everything placed before it, down its own column or the least step aside, as the fight's count does) */
+#wardBreak{translate:var(--fitTx,0px) var(--fitDy,0px)}
+/* (v30.0, build 41, docs/HUD-LAYOUT-PLAN.md section 6.1 rows 35 and 36: A RUNNING MINIGAME'S WORDS IN THEIR SHORT FORM.
+   Taken by measure alone (the registry row's `short`; main.js hudFitRead): where the full words, placed as well as
+   the page allows, would still lie over something. The title is left out: he read it on the instructions a moment
+   before, and what he needs while his finger works is the sentence, the bar and where to press. Never on a
+   briefing, which is a window and is fitted as one) */
+#event.full:not(.brief) .evpanel.terse{gap:4px;padding:6px 14px}
+#event.full:not(.brief) .evpanel.terse #evLabel{display:none}
 #tagParty{display:none;position:fixed;right:0;z-index:9;flex-direction:column;align-items:flex-end;gap:9px;
   top:calc(50% - 96px);pointer-events:none}
 body.inplay.tagOn.tagParty #tagParty{display:flex}
@@ -2957,6 +2993,23 @@ body.visionOn #stats{background:rgba(8,10,14,.58);border-radius:12px;padding:10p
 #stats.tight #ecg{grid-column:3;grid-row:1;height:16px;min-width:14px}
 #stats.tight .track{grid-column:4;grid-row:1;height:6px;border-radius:3px}
 #stats.tight .stat .v{grid-column:5;grid-row:1;font-size:1.06rem;min-width:3ch;text-align:right}
+/* (build 41: and the number a point of sanity leaves as keeps its proportion to the number it came out of: 1.9 times it
+   in the full form (2.6rem beside 1.36), so 2rem beside the short form's 1.06. At its full size it stood two and a
+   half times as tall as the row it left) */
+#stats.tight #ticks span{font-size:2rem}
+/* (v30.0, build 41: A WORN AMULET'S PROTECTION, IN THE SHORT FORM, HANGS BESIDE SANITY'S NUMBER AND TAKES NO ROOM IN THE ROW.
+   Written after the number as in the full form ("100 +30") it made that row's last column 17 to 28 px wider than the
+   other two, and its bar began and ended that much to the left of theirs: on every phone since the short form went
+   to all of them (build 39; measured on the live build). A first mend gave all three rows the widest last column: the
+   bars were on one line and a fifth shorter, and on a 360 px page AWARENESS was cut to "AWARENE..." (seen in its own
+   picture before it went anywhere). So here it is a piece of its own, `#vArm`, a real one and in the registry's list
+   of things that stay: the placing logic keeps the objective clear of it on a phone turned sideways, and the net
+   reads it. The full form is untouched: there the number's own `::after` draws it, as always) */
+#vArm{display:none}
+#stats.tight #vSan[data-arm]::after{content:none}
+#stats.tight #vArm:not(:empty){display:block;position:absolute;left:calc(100% + 4px);top:-1px;font-family:var(--mono);font-weight:700;
+  font-size:.64rem;line-height:1;color:#F6CB3E;white-space:nowrap;pointer-events:none;
+  text-shadow:0 0 8px rgba(246,203,62,.6),0 0 2px rgba(4,5,8,.95),0 1px 2px rgba(4,5,8,.85)}
 /* each point of sanity leaves visibly, next to the number it came out of */
 /* anchored under the bar, not above it: the hud is already at the top of the
    screen and a number that floats up from the value gets clipped away */
@@ -4451,6 +4504,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   </svg>
   <svg class="strainRing" viewBox="0 0 46 46" aria-hidden="true"><circle class="srTrack" cx="23" cy="23" r="21.5"/><circle class="srFill" cx="23" cy="23" r="21.5"/></svg>
   <span class="invLabel"><span data-t="hud.vision">Spirit Vision</span><kbd data-t="hud.visionKey">V</kbd></span>
+  <b class="vAsk" aria-hidden="true"></b>
 </button>
 <div id="weaponHud">
   <div id="ammo">30 / 3</div>
@@ -5084,7 +5138,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <div class="stat sSan"><svg class="sic" aria-hidden="true"><use href="#i-san"/></svg>
       <span class="n" data-t="hud.sanity">Sanity</span><canvas id="ecg"></canvas><span class="v" id="vSan">100</span>
       <span class="track"><i id="bSan" style="width:100%"></i><i id="bArm" aria-hidden="true"></i></span>
-      <span id="ticks"></span></div>
+      <b id="vArm" aria-hidden="true"></b><span id="ticks"></span></div>
     <div class="stat sAwa"><svg class="sic" aria-hidden="true"><use href="#i-awa"/></svg>
       <span class="n" data-t="hud.awareness">Awareness</span><span class="v" id="vAwa">50</span>
       <span class="track"><i id="bAwa" style="width:50%"></i></span></div>

@@ -600,6 +600,23 @@ the list that fits it, with its version.
   phone width; rows that must line up share ONE measured width (`even`, `hudFormEven`). AND THE SWEEP READS A STATE
   ON THE PAGE IT WAS OPENED ON where a thing takes its size from the page as it opens (tools/hud/hudsweep.mjs
   FRESH=1): opened on a tall page and then resized, the steady ring was read 117 px across where a player's is 96.
+  SINCE BUILD 41 (R97's leftovers): A ROW THAT SLIDES MAY HAVE A SHORT FORM (the registry row's `short`: a running
+  minigame's words without their title), TAKEN ONLY WHERE THE FULL FORM, PLACED AS WELL AS THE PAGE ALLOWS, STILL LIES
+  OVER SOMETHING, laid and solved again in one task; NEVER FOR A PANEL DRAWN IN A WINDOW (a layer that dims the page
+  stands over the HUD by design: `hudFitWindow`); NOTHING OF IT CARRIED from one minigame or page to the next. Three
+  cuts were refused by their own sweeps before that held. A THING THAT DOES NOT NARROW IS NOT HELD BY A STRETCH
+  NARROWER THAN ITSELF (it goes on down), and a row may say how far (`limit`). A THING THAT BEATS FOR EVER (the eye's
+  button asking) is measured before its beat and judged at the largest of it from the first instant (`hudFitRect`,
+  `hudFitBeat`); what a finger presses does not beat with the drawing. A HUD THING WITH NO STATE IN THE NET IS NOT IN
+  THE NET: the broken amulet's banner lay over the objective on most phones and no sweep had ever raised it; found by
+  READING THE STYLESHEET RULE BY RULE (docs/HUD-CODEREVIEW.md section 3b), which also found a layer the stylesheet
+  generated (`::after` with words: IN NO LIST, so nothing kept clear of it and no check could see it: the eye's word
+  is a real piece now) and a fault of ALIGNMENT, which no check of what lies over what can see (a worn amulet's
+  number pushed sanity's bar out of line: its own check, tools/hud/barscheck.mjs). A THING THROWN FOR A SECOND (the
+  number a point of sanity leaves as) is placed as it is made, against what the layout has placed, by where its
+  animation really shows it. A MEND IS LOOKED AT IN ITS OWN PICTURE BEFORE IT IS BUILT ON: four of this build's first
+  mends were refused that way (the bars a fifth shorter and "AWARENE..." cut; the number on top of the figures; the
+  short words on an iPhone that had no fault; the party list drawn over the menu button).
 - A PICK IS ASKED OF HIM AS CHOICES TO TAP, NEVER AS A PAGE TO READ ("Im not gonna read through all of them, give me
   options to press here", 7 Dec 2026, R90, of thirteen lesson-card drafts sent as a page with "reply with the numbers"):
   what is his to choose goes to him in the conversation as options he can press (the question tool), each one short: the
@@ -634,6 +651,30 @@ the list that fits it, with its version.
   and what his picture lacked was itself the evidence of what his phone answers. (4) What only his device can say (a
   real Samsung Internet, a real Safari) is asked of him in one line, with `?diag`, whose "Phone test" row says what the
   browser answers and what the game made of it. (v30.0, R102)
+- EVERY SAMSUNG BROWSER IS A PHONE, AND NONE MAY ESCAPE ("To play it safe, as long as it is samsung it should be treated
+  a s a phone. No one is going to play this on a tv, and dex is a useless trash"; "You should be much more aggressive in
+  covering samsung browsers in all possible scenarios that will escape detection"; "No samsung browsers can escape, catch
+  them all", 9 Dec 2026, R105 to R107 of docs/V30.0-E5C2-PLAN.md; R103 before them: "Why didn't your browser detection use
+  user agent, or some other way more reliable techniques?", and R104, his link to Samsung's own page on its browser's
+  name). (1) A Samsung browser, or any browser on a Samsung device, is a phone to the game whatever it says of its
+  pointer, its screen or itself, DeX, Windows and television included: main.js `SAM` and `samsungAny()`, known by ANY of
+  four signs (the name's "SamsungBrowser"; a client-hint brand with "Samsung" in it; a Samsung model in the name; the
+  model asked of the client hints), at the top of EVERY question the game asks about its device. (2) A DEVICE IS KNOWN
+  BY MORE THAN ONE SIGN, each covering where another fails: its pointer first (the device's own answer, right where a
+  name is not: an iPad calls itself a Mac, a phone asked for the "desktop site" a desktop); then its name (client
+  hints' `mobile`, "Mobile", "Android": a touch screen in a browser that calls itself mobile is a phone whatever it
+  says of its pointer); then a real finger on a device with no real mouse (`touchNetWant`). (3) EVERY PLACE THE GAME
+  DECIDES "A PHONE OR NOT" IS LISTED FROM THE SOURCE before one more is written, and a new one asks `touchFirst()` or
+  `samsungAny()`, never a media query of its own: R106's audit found the one that could still let a phone escape,
+  FINE_PTR ("it hovers with a fine pointer"), which would have given a phone the pointer lock that swallows its taps;
+  the lock and the mouse's extras (key labels, the volume slider) are never given to a device the game treats as a
+  phone (`tryLock`, `finePtrSync`). (4) WHEN HE SENDS A SOURCE IT IS READ AT ONCE, WHOLE: Samsung's page found two
+  faults of mine before they went anywhere (the word "SamsungBrowser" counted as "mobile", and it is also Samsung's
+  Windows browser's name). WHERE A SOURCE AND HIS RULING DISAGREE (the page says the brand must never mean a phone),
+  HIS RULING STANDS and its cost is said to him once (Samsung's browser on a Windows PC or a DeX desk gets the phone's
+  subtitle and no key labels; a mouse still looks and clicks). Proved by tools/hud/phonetest.mjs: every form of a
+  Samsung with its worst answers, another maker's phone, a phone hiding its name, a touch laptop, a desktop. (v30.0,
+  R103 to R107)
 - NO HELPERS: I DO IT ALL ("Your helpers approach have been complete crap so far and they do a worse job than the crap you
   are already doing. Who told you that helpers were the way to do it?", 30 Nov 2026, and his pick of "No helpers, I do
   it all", R31 and R32 of docs/V29.0-E5C1-PLAN.md; then, when episode 5 chapter 2 was set up with five helpers again

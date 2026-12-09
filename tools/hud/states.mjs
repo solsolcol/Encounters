@@ -58,6 +58,18 @@ const SHOWN = (id) => `!document.getElementById('${id}').classList.contains('hid
    that shows them is put back in the same task anything takes it off, so their own entry is not played again */
 const NOFIRE_ARM = `{ const n = document.getElementById('nofire'); window.__nofireSeen = false; if (window.__nofireHold) window.__nofireHold.disconnect(); window.__nofireHold = new MutationObserver(() => { if (n.classList.contains('on')) window.__nofireSeen = true; else if (window.__nofireSeen) n.classList.add('on'); }); window.__nofireHold.observe(n, { attributes: true, attributeFilter: ['class'] }); }`;
 const NOFIRE_FREE = `{ if (window.__nofireHold) { window.__nofireHold.disconnect(); window.__nofireHold = null; } window.__nofireSeen = false; const n = document.getElementById('nofire'); if (n) n.classList.remove('on'); }`;
+/* (the broken amulet's banner, raised by its own classes as main.js wardBroke raises it, with no timer to take it away) */
+const WARD_ON = `{ const w = document.getElementById('wardBreak'); w.classList.remove('hide', 'out'); void w.offsetWidth; w.classList.add('on'); }`;
+const WARD_OFF = `{ const w = document.getElementById('wardBreak'); w.classList.remove('on', 'out'); w.classList.add('hide'); }`;
+/* (build 41: THE NUMBER A POINT OF SANITY LEAVES AS, thrown down the game's own path (the kit's award) and held as it is
+   at its plainest, three tenths into its second and a half, with no animation left on it: the check puts every
+   animation that ends at its end, where this number is at nothing, so it had never seen one. And A WORN AMULET'S
+   PROTECTION written after sanity's number, "+15", the most the game's amulet holds: set as the game sets it, on the
+   number and on the piece the short form draws it in) */
+const TICK_ON = `{ const h0 = document.getElementById('ticks'); if (h0) h0.innerHTML = ''; E.stats.sanity = 100; E.hudFit(true); K.award('sanity', -12); const t = document.querySelector('#ticks span:last-child'); if (t) { for (const a of t.getAnimations()) { a.pause(); a.currentTime = 450; } const tf = getComputedStyle(t).transform; t.style.animation = 'none'; t.style.transform = tf; t.style.opacity = '1'; } }`;
+const TICK_OFF = `{ const h = document.getElementById('ticks'); if (h) h.innerHTML = ''; E.stats.sanity = 100; K.award('awareness', 1); K.award('awareness', -1); }`;
+const ARM_ON = `{ const v = document.getElementById('vSan'), bA = document.getElementById('bArm'), vA = document.getElementById('vArm'); v.dataset.arm = '+15'; if (vA) vA.textContent = '+15'; if (bA) { bA.classList.add('on'); bA.style.left = '85%'; bA.style.width = '15%'; } window.dispatchEvent(new Event('resize')); }`;
+const ARM_OFF = `{ const v = document.getElementById('vSan'), bA = document.getElementById('bArm'), vA = document.getElementById('vArm'); delete v.dataset.arm; if (vA) vA.textContent = ''; if (bA) bA.classList.remove('on'); window.dispatchEvent(new Event('resize')); }`;
 export const STATES = {
   play: { on: `K.objective(null, { complete: false }); K.captions(null);`, off: `` },
   obj: { on: `K.objective(${J(OBJ2)}, { complete: false });`, off: `K.objective(null, { complete: false });` },
@@ -78,6 +90,27 @@ export const STATES = {
               off: `K.objective(null, { complete: false }); K.captions(null); K.weaponBlock(null); K.weaponOut(false);` },
   sight: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.vision({ r: 3, moving: false }); K.visionStrain(0.9, { warn: 0.85 }); K.visionUrge('close');`,
            off: `K.objective(null, { complete: false }); K.visionStrain(null); K.visionUrge(false); K.vision(null);` },
+  /* (THE EYE ASKING, AND THE BROKEN AMULET'S BANNER: found on 9 Dec 2026 by reading the stylesheet rule by rule, not by a
+     sweep. The eye's two words hung under it as a generated layer no check could read, and the banner is drawn at a
+     height written for an empty page: neither had a state. The eye is asked to open while it is shut and not held;
+     the banner is raised as the game raises it (its classes) and held up, alone and with everything it can meet) */
+  sightAsk: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.visionUrge('open');`, wait: `document.getElementById('visionBtn').classList.contains('urge')`,
+              off: `K.objective(null, { complete: false }); K.visionUrge(false);` },
+  sightAskFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.weaponOut(true); ${capJs(CAP)} K.visionUrge('open');`, wait: `document.getElementById('visionBtn').classList.contains('urge')`,
+                  off: `K.objective(null, { complete: false }); K.captions(null); K.button('hudA', null); K.weaponOut(false); K.visionUrge(false);` },
+  /* (thrown only once the rest of the page stands, as in play: the number is placed as it is made, against what is there) */
+  tick: { on: `K.objective(${J(OBJ2)}, { complete: false });`, wait: `!!document.querySelector('#objective .obox') && document.querySelector('#objective .obox').getBoundingClientRect().height > 4`,
+          then: TICK_ON, wait2: `!!document.querySelector('#ticks span')`, off: `K.objective(null, { complete: false }); ${TICK_OFF}`, fresh: true },
+  tickFull: { on: `K.presence(1); K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {}); ${capJs(CAP)}`,
+              wait: `(document.body.classList.contains('haunted') || !!document.querySelector('#haunt:not(.hide)')) && !!document.querySelector('#objective .obox') && document.querySelector('#objective .obox').getBoundingClientRect().height > 4`,
+              then: TICK_ON, wait2: `!!document.querySelector('#ticks span')`,
+              off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.captions(null); ${TICK_OFF}`, fresh: true },
+  arm: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${ARM_ON}`, off: `K.objective(null, { complete: false }); ${ARM_OFF}` },
+  ward: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${WARD_ON}`, off: `K.objective(null, { complete: false }); ${WARD_OFF}` },
+  wardFull: { on: `K.presence(1); K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {}); ${capJs(CAP)} ${WARD_ON}`,
+              off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.captions(null); ${WARD_OFF}` },
+  wardFight: { on: `S.fightOpen({ party: true, arrow: { y: 2 } }); K.tagCount(8, 9); K.objective(${J(OBJ4)}, { complete: false }); ${WARD_ON}`,
+               off: `K.objective(null, { complete: false }); ${WARD_OFF} S.fightEnd();`, wait: `K.tagState().on` },
   life: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.health({ label: 'Her', k: 0.6, at: () => ({ x: 0, y: 1.5, z: 4 }) }); K.bar(0.5);`, off: `K.objective(null, { complete: false }); K.health(null); K.bar(null);` },
   way: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.waypoint({ x: 0, y: 1, z: 0 });`, off: `K.objective(null, { complete: false }); K.waypoint(null);` },
   /* (each word has a key, so laying it again takes the old one's place; taken off by a word that lasts no time) */
