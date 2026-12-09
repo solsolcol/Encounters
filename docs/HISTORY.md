@@ -10355,8 +10355,26 @@ What the baseline contains, by release:
   Build 42 (9 Dec 2026; deploy `6b195e5e49f5d0df0ec81811`): R111, "And why does the version number not show the
   build number on the live site?": the label under the Credits link reads "v29.1 · build 42" (build.py BUILD,
   bumped with every build that goes live), and ?diag says the same.
+  Build 43 (9 Dec 2026; deploy `6b197984ba55d7de2b305920`): R115, ending C ("Just throw it away.") a whole story in
+  sound: out through the back door, Darren's line at the bin, the case clattering in, the lid slammed and knocking by
+  itself, a cold gust and the lane's lamp catching, Darren retching and saying he feels like vomiting, the lid flipped
+  open and the bags dug through, the video call to Pho ringing out with Pho live on the screen, the case clicked onto
+  the top shelf, Darren still shaking on the bench, asleep at last (eight new lines, eight new sounds); R117, his
+  "Darren? Darren!" into ending D's dead line; R116's runner's head and the call's screen built in the session before.
+  The pick script now keeps decisions made by hand (run again for the new effects, its rule would have brought back two
+  sounds retired at R46 and R58).
+  Build 44 (9 Dec 2026; deploy `6b197d9a8b03795dfc33decf`): R119 to R121, "When restarting the chapter, everything looks
+  off", his three Samsung pictures and his own lead, switching apps: a phone's browser in the background can lose its
+  graphics process, and every picture the game painted on a 2D canvas (walls, floor, sky, lamps' light) came back
+  BLANK with it: 119 of 119 in the lab, even ones asked for willReadFrequently. The engine now copies every such canvas
+  into the page's memory as the page hides (43 MB in e5c2, 50 ms) and lays them back when the graphics return: 1 of 119
+  blank after, the one blank before too. A restart itself was clean (fresh against restarted, all four endings). And
+  ending C's three faults its own pictures found: Darren's head cut off in its close shot, the case floating by the
+  bin through the call, the bench shot too near.
 
 ## The sheet, version by version
+
+**v172, PUBLISHED 9 Dec 2026** (`masters/v30.0/masterz-text-v172.xlsx`, sha256 46d87093...bfb0b790; id `1seLmUe2y5eraB9iMx2_jnv4JbB_x4rBppO1x5CTyDnY`): made by `textsync export` from the tree of build 44 (commit 6871b1ef). Against v171, exactly the rows changed: VOICE LINES eight rows added (R115 and R117: `voice.dr52ec1`, `dr52ec2`, `zv52ec2`, `zv52ec3`, `zv52ec4`, `dr52ec3`, `zv52ec5`, `zv52ed2`); every other tab the same. 13,430 cells read back in one call (`tools/sheetgrid.py`), mismatched 0 (`tools/sheetcmp.py`).
 
 **v171, PUBLISHED 8 Dec 2026** (`masters/v30.0/masterz-text-v171.xlsx`, sha256 710c3b29...bc689f8e1; id `1PiJJjSCB2kmHb77in30Pe7TFlVLGmYRYAcAR4ysDD3s`): made by `textsync export` from the tree of build 32 (commit a7e5767d). Against v170, exactly the rows changed: UI TEXT one row added, `choose.read` ("Pick one to read about it.": R95, what the box under the short cards says until one is picked). Read back in one call (`tools/sheetgrid.py`), then `tools/sheetcmp.py`: 13,382 cells compared, mismatched 0.
 

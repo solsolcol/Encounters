@@ -9653,3 +9653,20 @@ built up with many empty space. And not properly lit".
   the body still `only light`, nothing drawn changes (colorscheme.mjs v3). Whether Samsung honours it, only his phone shows.
 - A pixel-for-pixel proof must hold still everything that moves on its own: the bag's turning figure (#zavCanvas) turned
   between the two pictures and read as a change the declaration never made; the difference's box was exactly the figure's.
+
+## A phone in the background can take every painted canvas away (v30.0, R119 to R121, 9 Dec 2026)
+- "When restarting the chapter, everything looks off" was not the restart: fresh against restarted after all four
+  endings, nothing differed (tools/probes/e5c2restart.mjs). His own lead was right: a phone's browser sent to the
+  background can lose its GRAPHICS PROCESS. The WebGL context comes back empty, and three uploads everything again from
+  what it still holds, but every 2D canvas the game PAINTED a picture into comes back BLANK too: the lab's
+  Browser.crashGpuProcess (DevTools protocol) left 119 of e5c2's 119 painted canvases transparent. The bitmaps a model
+  brought were fine (the engine decodes them again: picsAgain); the walls, floor, sky, lamp pools and glows were not.
+- `willReadFrequently: true` does NOT keep them, here: every context asked for it, and all 119 still came back blank.
+  Measure a fix against the failure itself before believing what an attribute promises.
+- What keeps them: their pixels COPIED INTO THE PAGE'S MEMORY AS THE PAGE HIDES (main.js canvKeep: every 2D canvas
+  remembered weakly from its first getContext, the page's own canvases left to their owners; 43 MB and 50 ms in e5c2)
+  and laid back when the graphics return (canvBack, then twice more as a browser may hand a 2D canvas back late), every
+  texture drawn from one asked to upload again. A copy taken after the loss is too late: a lost GPU canvas reads blank.
+- A plain WEBGL_lose_context (the engine's picsReset) does NOT show this: the 2D canvases keep their pictures through
+  it. Only a lost graphics process does; the probe that proves a fix crashes it (e5c2ctxloss.mjs CRASH=1, HIDE=1 to
+  hide the page first as a phone does, DIAG=1 to count blank canvases before and after).
