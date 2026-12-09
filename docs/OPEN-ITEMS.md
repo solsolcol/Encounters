@@ -482,6 +482,18 @@ and the subtitle a small box at the foot. If it still looks as in his screenshot
 its end, and a screenshot of that page (its "Phone test" row says what his browser answers and what the game made of
 it). Closed the day he says it is right.
 
+SINCE BUILDS 41 AND 42 (R103 to R111): any Samsung browser or device is a phone to the game by any of four signs, with no
+exception (his ruling), and the title screen says which build a phone has, under the Credits link ("v29.1 · build 42"):
+so the ask is now: reload, read that line, and look at the fight. `?diag` has a "Samsung" row beside the "Phone test" row.
+
+### C19 · A big tablet's picture quality (9 Dec 2026, R109: "How about tablets?")
+
+A touch screen whose page is under 1,100 px on its longer side is drawn at the phone's quality (no cast shadows, the
+phone's counts of stars and rain); a longer one at the desktop's. An 11 inch tablet is therefore drawn as a desktop is,
+on a tablet's graphics chip; a 10 inch one as a phone. His to pick, put to him as a tap in build 42's report: keep it,
+or draw every device whose main pointer is a finger at the phone's quality (cooler, steadier; no cast shadows on big
+tablets). Everything else about a tablet is settled in build 41 (touch-first, the thumbs' hint, nothing of the mouse's).
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).

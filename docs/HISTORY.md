@@ -10314,6 +10314,47 @@ What the baseline contains, by release:
   tile's title stay as they are, at his word. Its follow-up the same day (deploy `6b1925274a5fa37bd10ec1bf`): ?diag's
   new row read the stat rows' class at the title, where they are not formed yet, and said "full" on a phone; it
   says how they will be drawn in play.
+  Build 41 (9 Dec 2026; deploy `6b195bfa04882822d6b06885`): TWO THINGS IN ONE BUILD. (1) R97'S LEFTOVERS, and what
+  reading the stylesheet rule by rule found. A running minigame's words take a SHORT FORM (their title left out)
+  where the full words, placed as well as the page allows, still lie over something; never for a minigame played
+  in a window; nothing carried from one minigame or page to the next (three cuts of it refused by their own sweeps
+  first): the words over the stats, the gate, the torch and the locket's ring on the smallest pages are gone. The
+  phone turned during a minigame: the words at their rest within a fifth of a second (the lotus's stood three
+  seconds over its dial). The desktop's volume slider no longer over the stats in a 500 px window. THE BROKEN
+  AMULET'S BANNER, which no sweep had ever raised, lay over the objective on most phones and over her banner: a
+  row now, with two things of the logic for every row (a thing that does not narrow goes on down; a row may say how
+  far). THE EYE'S BUTTON WHILE IT ASKS: its word a real piece of the button, its press area steady while the
+  drawing beats, the HUD no longer solved eight times a second for it. THE RED NUMBER A POINT OF SANITY LEAVES AS
+  was drawn behind the objective on a phone turned sideways: placed as it is thrown, by where its animation shows
+  it. A WORN AMULET'S NUMBER pushed sanity's bar 17 to 28 px out of line with the other two on every phone since
+  build 39: a piece of its own beside the number, and a check of its own (tools/hud/barscheck.mjs), since nothing
+  lies over anything in such a fault. Eight new states in the net; every older case the same to the pixel as build
+  40 (456 phone cases, 264 of 288 desktop, 575 of 588 minigame, the rest read one by one). LEFT OPEN, each with
+  its numbers in docs/HUD-LAYOUT-PLAN.md section 6.1: the party tile's 37.4 px on the smallest sideways page (two
+  mends built and taken out), the eye's word under a weapon's buttons when six round buttons are up (no chapter has
+  that set), the hands-on dial's pulse touching its words on two sideways pages. (2) THE PHONE TEST, AFTER FIVE
+  MESSAGES OF HIS IN AN HOUR. R103, "Why didn't your browser detection use user agent, or some other way more
+  reliable techniques?": the net under the pointer now takes a browser at its word (a touch screen in a browser
+  that calls itself mobile is a phone whatever it says of its pointer) and a finger at its touch. R104, his link
+  to Samsung's own page on its browser's name
+  (https://developer.samsung.com/browser/user-agent-string-format.html): read whole, it found the word
+  "SamsungBrowser" counted as "mobile" in my code, and that word is also the name of Samsung's browser on Windows
+  PCs, DeX desks and televisions. R105 to R107, HIS RULING: "as long as it is samsung it should be treated a s a
+  phone ... No samsung browsers can escape, catch them all". A Samsung browser, or any browser on a Samsung device,
+  is a phone to the game by any of four signs (the name, the client-hint brand, a Samsung model in the name, the
+  model asked of the client hints), at the top of every question the game asks about its device; the audit of
+  those questions found the one that could still let a phone escape (the mouse test, on which the pointer lock,
+  the key labels and the volume slider hang: never given to a device the game treats as a phone). R108 and R109,
+  "How about all other phone and mobile browsers?" and "How about tablets?": a small touch SCREEN is a phone
+  whatever it says (the one phone the rest could miss: any maker's, asked for the desktop site and answering as a
+  mouse); a tablet 1,100 px and longer had been told "W A S D to walk · move the mouse to look", and is given the
+  thumbs' words. tools/hud/phonetest.mjs gives the page 24 kinds of device (twelve of them a Samsung) and passes
+  only if each is drawn as it should be, the Samsungs to the pixel as an honest phone with the pointer lock never
+  asked for. R110, "Is everything deployed?": it was not; it had been held for its harness, against his own rule,
+  and went out the moment he asked.
+  Build 42 (9 Dec 2026; deploy `6b195e5e49f5d0df0ec81811`): R111, "And why does the version number not show the
+  build number on the live site?": the label under the Credits link reads "v29.1 · build 42" (build.py BUILD,
+  bumped with every build that goes live), and ?diag says the same.
 
 ## The sheet, version by version
 
