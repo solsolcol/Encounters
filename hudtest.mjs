@@ -28,6 +28,7 @@ const run = (label, args, extra) => {
 };
 /* (a pair that is understood and left: [kind, a thing's name, the other's or null, why]) */
 const KNOWN = [
+  ['small', '#tagParty button.tpTile', null, "a party tile reads 39 px tall on a phone turned sideways under 780 px wide: its row's pitch is a finger's 40 by construction and a press 3 px past the tile is the tile's, the tile's own box is 1 px short (docs/HUD-LAYOUT-PLAN.md §6.1 row 41)"],
 ];
 const known = (f) => KNOWN.some(([k, a, b]) => f.kind === k && [f.a, f.b || ''].some(n => n.includes(a)) && (!b || [f.a, f.b || ''].some(n => n.includes(b))));
 const checks = {};

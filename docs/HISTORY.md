@@ -10266,6 +10266,27 @@ What the baseline contains, by release:
   sixteen ways of spoiling the HUD, laid and read in one task): 27 of 32 caught, and one miss was a hole nobody
   knew: the check trimmed every thing at the page's own edge before asking whether it was off the page, so `off`
   had only ever fired by a rounding's leftovers. Mended in the check for build 39.
+  Build 39 (9 Dec 2026; deploy `6b18e5020f7b62093b8ef354`): R100, "I think for all phones across all mobile
+  browsers across all mobile OS, can all use the compact version of 'sanity, awareness, wisdom' hud layout across
+  both landscape and portrait orientation. Rationale is all phones are space constraint." THE STAT BARS COMPACT ON
+  EVERY PHONE (the registry's `phone`: no hover, a finger for its pointer, the page's shorter side under 600 px); a
+  tablet and a desktop keep the measure. Its first pictures showed the AWARENESS row pushed out to the right of the
+  other two on every phone width but his own page's (the form was drawn for a box 290 px wide and fits it by 2 px):
+  the three bars now share one width worked out from the fullest row (`even`, hudFormEven). And R97's last group:
+  THE CHECK REPAIRED by what its planted faults showed (32 of 32 caught); the lotus dial on the HUD's one scale and
+  drawn whole on its page; a window drawn at the LARGEST scale that holds everything; on a desktop the subtitle
+  fitted only where it would lie over something; the empty combo line out of minigames that count none. THAT LAST
+  ONE MADE TWO CASES WORSE THAN BUILD 38 (the words 25 px shorter fell on the other side of the order rule's
+  middle test and lay over their dial on a 375 x 553 page), found by comparing the sweep case by case and never
+  shipped: A RUNNING MINIGAME'S WORDS NOW TAKE THE NEAREST CLEAR PLACE WHERE THEIR OWN ORDER HAS NONE, in their
+  column past a neighbour or beside whatever is placed. With the bars compact that cleared every running minigame
+  on every upright phone page 360 px wide or more, and nearly all of a phone turned sideways, where the words had
+  lain over the dial in every one (472,523 px2 over ten pages on build 38; 5,368 on fourteen now, read as a player
+  reaches each). A briefing that stands low stands under the HUD or is an ordinary one; a small phone turned
+  sideways (568 x 320, 640 x 360) rests its objective beside the stats, not under them in the middle of the page.
+  THE SWEEP'S OWN METHOD WAS WRONG FOR THINGS SIZED AT OPENING (it opened on a tall page and resized): FRESH=1.
+  LEFT, and listed (docs/HUD-LAYOUT-PLAN.md §6.1 rows 35 to 41): two minigames on the very smallest sideways page,
+  hairs on a 320 px page, the phone turned during a minigame, the small heartbeat line in the compact bars (his).
 
 ## The sheet, version by version
 
