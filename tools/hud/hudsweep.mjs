@@ -42,7 +42,8 @@ const b = await chromium.launch(LAUNCH);
 const [w0, h0] = touch ? HOME.phone : HOME.desk;
 const errs = [];
 const T0 = Date.now();
-const p = await openPlay(b, touch, errs);
+/* (DPR=2: the pictures drawn at two device pixels a point, for a pass whose pictures are to be looked at full size) */
+const p = await openPlay(b, touch, errs, +(process.env.DPR || 1));
 await p.addScriptTag({ path: CHECK });
 const steady = () => steadyIn(p);
 await steady();

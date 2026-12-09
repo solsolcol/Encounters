@@ -548,7 +548,8 @@ the list that fits it, with its version.
   SINCE BUILD 36 (R99: "Look at how much space the sanity, awareness, wisdom hud are taking on such a small layout"):
   A HUD THING THAT STAYS MAY HAVE A SHORT FORM, a row of the registry's `forms`, drawn by the stylesheet under its
   class and TAKEN ONLY BY MEASURE (main.js `hudFormsRead`: where its full form would reach further down the page
-  than the row's share of the page's height; the stats: one line a row past three tenths), never by a page's name;
+  than the row's share of the page's height; the stats: one line a row past three tenths), never by a page's name
+  (HIS ONE EXCEPTION, R100: the stats' short form on every phone, always);
   the full form is laid, measured and the class decided in one task, before anything is drawn. A NUMBER THAT MIRRORS
   ANOTHER THING'S SIZE IS READ FROM THE THING where the thing can change form (`--statsRest`: the five rests that
   were "166px" under the stats). A REFERENCE PAGE IS A CLAIM THAT THE LAYOUT FITS IT: the short page's was 568 x 340,
@@ -586,6 +587,15 @@ the list that fits it, with its version.
   what is his to choose goes to him in the conversation as options he can press (the question tool), each one short: the
   thing and why in a line; a first question that lets him take the lot in one tap, and a tick list only if he asks to go
   through them. The page of detail may exist beside it; it is never the way he answers. (v30.0, R90)
+- THE THREE STAT BARS ARE COMPACT ON EVERY PHONE ("I think for all phones across all mobile browsers across all mobile OS,
+  can all use the compact version of 'sanity, awareness, wisdom' hud layout across both landscape and portrait
+  orientation. Rationale is all phones are space constraint.", 9 Dec 2026, R100 of docs/V30.0-E5C2-PLAN.md): one line a
+  row (the mark, the name, the bar, the number) on every phone, upright and turned sideways, in every browser, whatever
+  the measure says (the registry's `phone`; main.js `hudPhone`: no hover, a finger for its pointer, the page's shorter
+  side under 600 px). A tablet and a desktop keep the full rows unless the measure gives them the short form (R99). The
+  three bars start and end on one line in a box of any width (`even`, main.js `hudFormEven`: one bar width worked out
+  from the fullest row): the first cut pushed the AWARENESS row out to the right on every phone width but his own
+  page's, seen in its own pictures before it went anywhere. (v30.0, R100)
 - NO HELPERS: I DO IT ALL ("Your helpers approach have been complete crap so far and they do a worse job than the crap you
   are already doing. Who told you that helpers were the way to do it?", 30 Nov 2026, and his pick of "No helpers, I do
   it all", R31 and R32 of docs/V29.0-E5C1-PLAN.md; then, when episode 5 chapter 2 was set up with five helpers again

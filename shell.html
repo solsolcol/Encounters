@@ -800,7 +800,7 @@ html.hudSmall .tpRow::after{content:'';position:absolute;left:0;right:0;top:calc
 /* (a RUNNING minigame's words, moved whole up or down their own column: clear of the stats, the objective, the buttons
    and the minigame's own dial. Each kind used to rest its panel by a number written for one layout (a top padding
    that counted the desktop's objective line: on a phone the gate's panel stood over the stats and the objective)) */
-#event .evpanel{translate:0 var(--fitDy,0px)}
+#event .evpanel{translate:var(--fitTx,0px) var(--fitDy,0px)}
 #tagParty{display:none;position:fixed;right:0;z-index:9;flex-direction:column;align-items:flex-end;gap:9px;
   top:calc(50% - 96px);pointer-events:none}
 body.inplay.tagOn.tagParty #tagParty{display:flex}
@@ -1212,6 +1212,9 @@ body.evbrief .soundBtn{visibility:hidden!important}
 /* v22.0: an event that stands LOW (`low: true`) — its briefing at the foot of the screen, under what it is about, and
    the scene barely dimmed (episode 3 chapter 4's Hanuman vision; nothing else declares it) */
 #event.full.brief.low{align-items:flex-end;padding-bottom:max(18px,env(safe-area-inset-bottom));background:rgba(4,5,8,.12)}
+/* (build 39: on a page too short to hold a low briefing under the stats and the objective, it is an ordinary one while
+   it is up: main.js evWinFit, `lowOver`) */
+#event.full.brief.low.lowOver{align-items:center;padding-bottom:0;background:rgba(4,5,8,.28)}
 /* ...and once it runs, its panel stands there too, a little see-through, so the thing it is about stays in view */
 #event.low:not(.brief){padding-bottom:max(14px,env(safe-area-inset-bottom))}
 #event.low:not(.brief) .evpanel{background:rgba(7,8,11,.62)}
@@ -2922,14 +2925,19 @@ body.visionOn #stats{background:rgba(8,10,14,.58);border-radius:12px;padding:10p
    the smallest it pushed the objective across the middle of the picture. So the stats have a short form, ONE LINE A
    ROW: the mark, the name, (beside SANITY its heartbeat, in what room the name leaves), the bar, the number; every bar
    starts and ends on the same line down the three rows (the bar is a share of the row, the number keeps three
-   figures' width). 76 px of rows in place of 134. TAKEN BY MEASURE, never by a phone's name (main.js hudFormsRead; the
-   registry's `forms`): where the full form would reach further down than three tenths of the page's height. An
-   upright phone and a desktop window never do (17 to 25 %), and stay exactly as they were. What rests under the stats
-   on a narrow page reads where they really end (--statsRest, written by the same code while this form is on) */
+   figures' width). 76 px of rows in place of 134. TAKEN BY MEASURE (main.js hudFormsRead; the registry's `forms`):
+   where the full form would reach further down than three tenths of the page's height; a desktop window never does
+   (21 to 25 %) and stays exactly as it was. AND ON EVERY PHONE, ALWAYS, upright and turned sideways (Chad, 9 Dec 2026,
+   R100: "for all phones across all mobile browsers across all mobile OS ... Rationale is all phones are space
+   constraint"; the registry's `phone`, main.js hudPhone). What rests under the stats on a narrow page reads where
+   they really end (--statsRest, written by the same code while this form is on) */
 #stats.tight{gap:8px}
-#stats.tight .stat{grid-template-columns:auto auto 1fr 42% auto;gap:0 7px}
+/* (R100: the bar's width is ONE number for the three rows, worked out by measure where the box is narrower than the
+   form was drawn for (--statT: main.js hudFormEven, the registry's `even`); 42 % of the box where every row holds it,
+   as before. A name gives way last, cut short with dots, only if a row could not hold even the least bar) */
+#stats.tight .stat{grid-template-columns:auto minmax(0,auto) minmax(0,1fr) var(--statT,42%) auto;gap:0 7px}
 #stats.tight .stat svg.sic{grid-column:1;grid-row:1;width:16px;height:16px}
-#stats.tight .stat .n{grid-column:2;grid-row:1;font-size:.84rem;letter-spacing:.06em}
+#stats.tight .stat .n{grid-column:2;grid-row:1;font-size:.84rem;letter-spacing:.06em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #stats.tight #ecg{grid-column:3;grid-row:1;height:16px;min-width:14px}
 #stats.tight .track{grid-column:4;grid-row:1;height:6px;border-radius:3px}
 #stats.tight .stat .v{grid-column:5;grid-row:1;font-size:1.06rem;min-width:3ch;text-align:right}
@@ -3352,6 +3360,22 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
      of a desktop's and the same 34 px diamond reads as a speck on it */
   .hmark{width:44px;height:44px;margin:-22px 0 0 -22px}
   .hmark .hbang{font-size:1.34rem}
+}
+/* v30.0, build 39 · A NARROW PAGE THAT IS WIDE FOR ITS HEIGHT (a small phone turned sideways: 568 x 320, 640 x 360) IS NOT
+   AN UPRIGHT PHONE. The block above rests the objective UNDER the stats on every page 640 px wide or less, and the
+   fight's count, the presence banner and a minigame's words under the objective: right for an upright phone, whose
+   top row has no room beside the stats. On a small phone turned sideways that put the objective in the middle of a
+   page 320 px tall, across whatever dial stood there (seen in a picture of the gate on a 568 x 320 page; no sweep ran
+   the minigames on that page), and the surface's gauge had no height at all (40vh against 100vh - 430px). There the
+   top row HAS room beside the stats, so these things rest as they do on any wider page (the numbers below are the
+   base rules' own: #objective, #tagCount, #haunt, #event.full.* and #evSurface) and the placing logic lays the
+   objective beside the stats, as it does on a 740 x 340 page */
+@media (max-width:640px) and (min-aspect-ratio:3/2){
+  #objective{padding-top:calc(max(14px,env(safe-area-inset-top)) + 4px)}
+  #tagCount{top:calc(max(14px,env(safe-area-inset-top)) + 4px + var(--objH,38px) + 8px)}
+  body.hasObj #haunt{padding-top:clamp(calc(var(--statsRest,166px) + 6px),26vh,212px)}
+  #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low),#event.full.gate:not(.low){padding-top:calc(max(14px,env(safe-area-inset-top)) + 18px + var(--objH,40px) + 12px)}
+  #event.full.surface:not(.low) #evSurface{top:26vh;height:46vh}
 }
 /* ── v14.7: THE AMULET'S YELLOW — a ward item, worn ──────────────────────
    Laid OVER the right end of the sanity red (wardPaint() sets its left and

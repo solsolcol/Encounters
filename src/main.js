@@ -4274,6 +4274,58 @@ function hudFitRight(u, r0, placed, W, H, ins, slide) {
       const ov = hudFitOver({ l: r0.l, r: r0.r, t, b: t + h }, placed), g = gapOf(t), d = Math.abs(t - r0.t);
       if (!pick || ov < pick.ov - 0.5 || (ov <= pick.ov + 0.5 && (g > pick.g + 0.5 || (g >= pick.g - 0.5 && d < pick.d - 0.5)))) pick = { t, ov, g, d };
     }
+    /* (v30.0, build 39: NOTHING OVER ANYTHING COMES BEFORE THE ORDER. Where even the least covered place between its
+       neighbours leaves more than a hundredth of the thing lying over something, and a place past a neighbour holds it
+       whole with the clear space, it goes there, the nearest such to its rest. The order is what the design prefers;
+       words lying over the ring he is working, or over a button, are a fault. It is what a page 553 px tall did before
+       by accident of its numbers (the words under the twist's ring, clear), and what a phone turned sideways never
+       could: there the words lay over the dial in every running minigame, 65,000 to 124,000 px2 a page, with a clear
+       strip under the dial all along. The two places this was refused before stay refused, by the same test: the
+       surface's words and a hands-on step's on an upright phone both have a place between their neighbours with
+       nothing over anything, and keep it) */
+    if (pick && pick.ov > 0.01 * h * (r0.r - r0.l)) {
+      const L0 = Math.max(G, ins.l + G), R0 = W - Math.max(G, ins.r + G), w = r0.r - r0.l;
+      /* (asked twice: for a place with the clear space round it; and, where there is none, for one that only touches
+         nothing, a pixel clear. On a 740 x 340 page the twist's words are 4 px too wide to stand beside its dial with
+         the clear space on both sides, and stand there whole with 3 px to its ring) */
+      for (const g of [G, 1]) {
+        let y2 = T0, far = null;
+        const take2 = (a, b) => { if (b - a < h - 0.5) return; const t = Math.min(Math.max(r0.t, a), b - h), d = Math.abs(t - r0.t); if (!far || d < far.d - 0.5) far = { t, d }; };
+        const cutsG = [];
+        for (const p of placed) if (p.l - g < r0.r && p.r + g > r0.l) cutsG.push([p.t - g, p.b + g]);
+        cutsG.sort((m, n) => m[0] - n[0]);
+        for (const c of cutsG) { if (c[0] > y2) take2(y2, Math.min(c[0], B0)); y2 = Math.max(y2, c[1]); if (y2 >= B0) break; }
+        if (y2 < B0) take2(y2, B0);
+        /* (AND BESIDE WHAT IS IN ITS WAY, WHERE THAT IS NEARER OR ITS OWN COLUMN HAS NO CLEAR PLACE AT ALL. A phone
+           turned sideways is too short to stack the stats, the objective, the words and a dial: the words lay over
+           the dial in every running minigame there, with the page's left and right standing empty. So the columns
+           beside each thing that is placed are looked at too (the thing's own width against each one's left and
+           right edge, kept on the page), each for the clear stretch nearest its rest; and of every clear place found,
+           in its own column or beside something, it takes the one NEAREST ITS REST. The first cut of this stood it
+           beside "the thing most in its way", which on a 740 x 340 page was the stats' corner and not the dial: read
+           in its own sweep's numbers before it went anywhere. An upright phone has no room beside a dial and never
+           takes a side) */
+        let side = null;
+        if (R0 - L0 >= w - 0.5) {
+          for (const p0 of placed) for (const x0 of [p0.l - g - w, p0.r + g]) {
+            const x = Math.min(Math.max(x0, L0), R0 - w);
+            if (Math.abs(x - r0.l) < 0.5) continue;
+            const cuts2 = [];
+            for (const p of placed) if (p.l - g < x + w - 0.01 && p.r + g > x + 0.01) cuts2.push([p.t - g, p.b + g]);
+            cuts2.sort((m, n) => m[0] - n[0]);
+            let y3 = T0;
+            const take3 = (c, d) => { if (d - c < h - 0.5) return; const t = Math.min(Math.max(r0.t, c), d - h), dd = Math.hypot(x - r0.l, t - r0.t); if (!side || dd < side.dd - 0.5) side = { x, t, dd }; };
+            for (const c of cuts2) { if (c[0] > y3) take3(y3, Math.min(c[0], B0)); y3 = Math.max(y3, c[1]); if (y3 >= B0) break; }
+            if (y3 < B0) take3(y3, B0);
+          }
+        }
+        if (far && (!side || far.d <= side.dd)) { st.setProperty('--fitDy', (far.t - r0.t).toFixed(1) + 'px'); return { l: r0.l, r: r0.r, t: far.t, b: far.t + h }; }
+        if (side) {
+          st.setProperty('--fitTx', (side.x - r0.l).toFixed(1) + 'px'); st.setProperty('--fitDy', (side.t - r0.t).toFixed(1) + 'px');
+          return { l: side.x, r: side.x + w, t: side.t, b: side.t + h };
+        }
+      }
+    }
     if (!pick || pick.d < 0.5) return r0;
     st.setProperty('--fitDy', (pick.t - r0.t).toFixed(1) + 'px');
     return { l: r0.l, r: r0.r, t: pick.t, b: pick.t + h };
@@ -4294,6 +4346,42 @@ function hudFitRight(u, r0, placed, W, H, ins, slide) {
    and every pixel is as it was.
    Read again only when the page changes (its size, the scale, its fonts), from the next reading of the HUD */
 const hudForms = { dirty: true, on: {}, sig: {} };
+/* v30.0 · ON A PHONE, ALWAYS (Chad, 9 Dec 2026, R100 of docs/V30.0-E5C2-PLAN.md: "I think for all phones across all mobile
+   browsers across all mobile OS, can all use the compact version of 'sanity, awareness, wisdom' hud layout across both
+   landscape and portrait orientation. Rationale is all phones are space constraint."). A form's row may say `phone`:
+   on a phone its short form is taken whatever the measure says, upright and turned sideways. A PHONE, asked of the
+   page as it is now, in every browser the same way: a device whose own pointer is a finger and that cannot hover (a
+   phone or a tablet: a laptop with a touch screen has a trackpad and is neither), whose page's shorter side is under
+   the row's number of CSS pixels (600: every phone, held either way; a tablet's page is 600 and more, has the room,
+   and stays with the measure, as a desktop's window does) */
+function hudPhone(short) { return !!(CAP_TOUCH && CAP_TOUCH.matches) && Math.min(window.innerWidth, window.innerHeight) < short; }
+/* v30.0 · A SHORT FORM'S BARS, ONE WIDTH DOWN ITS ROWS, BY MEASURE (R100; the registry's `even`). The stats' short form
+   was drawn for the box his Samsung page gives it (290 px at full size), where its longest row, AWARENESS, fits with
+   2 px to spare. Taken on every phone, it met narrower boxes (a page 390 to 430 wide: 250 to 275 px; a page 320 wide)
+   and each row is a grid of its own: the AWARENESS row, too wide for its box, pushed its bar and its number out to
+   the right of the other two (seen in the first pictures of this change, before it went anywhere). So the bars' one
+   width is worked out here: `share` of the box where every row holds it, else the widest that the fullest row can
+   hold beside its mark, its name, its number and whatever stands between (the heartbeat keeps its least width); never
+   under a fifth of the box (past that a name is cut short with dots, by the stylesheet). Every row then has the same
+   bar width and the same number width, counted from the box's right edge: the bars start and end on one line by
+   construction, whatever the names say and however wide the box. Laid, measured and written in one task with the
+   form's own deciding: nothing of it is drawn */
+function hudFormEven(el, f, on) {
+  const E = f.even, st = el.style;
+  if (!on) { st.removeProperty(E.prop); return; }
+  st.setProperty(E.prop, '0px');
+  const W = parseFloat(getComputedStyle(el).width) || el.clientWidth;
+  let room = Infinity;
+  for (const row of el.querySelectorAll(E.rows)) {
+    const part = row.querySelector(E.part), lead = row.querySelector(E.lead);
+    if (!part || !lead) continue;
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0, mid = E.mid ? row.querySelector(E.mid) : null;
+    const least = mid ? (parseFloat(getComputedStyle(mid).minWidth) || 0) : 0;
+    room = Math.min(room, part.getBoundingClientRect().left - lead.getBoundingClientRect().right - 2 * gap - least);
+  }
+  if (!(room < Infinity) || !(W > 0)) { st.removeProperty(E.prop); return; }
+  st.setProperty(E.prop, Math.max(0.2 * W, Math.min(E.share * W, room)).toFixed(2) + 'px');
+}
 function hudFormsRead() {
   const H = window.innerHeight, B = document.body;
   let left = false;
@@ -4308,9 +4396,10 @@ function hudFormsRead() {
     /* (the thing's own foot, less a scrim's padding: Spirit Vision lays one round the stats, and a form must not
        change with the eye's button) */
     const foot = q.bottom - (parseFloat(cs.paddingBottom) || 0);
-    const want = foot > f.tall * H;
+    const want = (f.phone > 0 && hudPhone(f.phone)) || foot > f.tall * H;
     if (want) el.classList.add(f.cls);
     hudForms.on[f.host] = want;
+    if (f.even) hudFormEven(el, f, want);
     if (f.rest) {
       if (want) {
         const q2 = el.getBoundingClientRect(), ins = capInsets(), k = hudScale.k;
@@ -4451,6 +4540,12 @@ function hudFitFrame() {
    on every hands-on minigame. So every change of state is read once more at the END of the next frame (after the
    minigame's own frame code), before that frame is drawn */
 function hudFitAgain() { hudFit.again = false; hudFit.t = -1e9; hudFitNow(performance.now()); }
+/* what the things across the page's top say now (the rows of the top band that are shown, by their words) */
+function hudFitTopSig() {
+  let s = '';
+  for (const row of HUD_LAYOUT.fit) { if (row.band !== 'top' || !row.box) continue; const bx = document.querySelector(row.box); if (bx && hudFitSeen(bx)) s += row.id + ':' + (bx.textContent || '') + ';'; }
+  return s;
+}
 function hudFitNow(now) {
   hudFit.t = now;
   const B = document.body;
@@ -4477,12 +4572,19 @@ function hudFitNow(now) {
          across the stats for as long as the window stood. So when the page under a briefing is not the page last
          solved for, the things outside the minigame's layer are solved once for it; the window's own panel is still
          no row) */
-      if (evh && hudFit.page !== window.innerWidth + 'x' + window.innerHeight + '|' + hudScale.k) hudFitRead(now, B, evh);
+      /* (v30.0, build 39, HUD plan row 21: AND NEW WORDS ARE NEW WORDS. An objective set in the very task that opens the
+         minigame was never placed by play: held "where play had it", it stood where nothing had put it, across the
+         stats on any page that rests it beside them, until START. So what the top of the page says is remembered at
+         each reading in play (hudFitTopSig), and where it says something else under a briefing the things outside
+         the minigame's layer are solved once for it) */
+      const ts = hudFitTopSig();
+      if (evh && (hudFit.page !== window.innerWidth + 'x' + window.innerHeight + '|' + hudScale.k || ts !== hudFit.heldSig)) { hudFit.heldSig = ts; hudFitRead(now, B, evh); }
       hudFit.sig = ''; hudFit.fresh = now;
       return;
     }
   }
   hudFitRead(now, B);
+  hudFit.heldSig = hudFitTopSig();
   const cost = performance.now() - now;
   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
 }
@@ -4589,11 +4691,12 @@ function hudFitRead(now, B, skipIn) {
     const k0 = slide && !fresh ? hudFit.kept[u.row.id] : null;
     let held = null;
     if (k0 && k0.own === own0 && hudFitMeets(r, placed, 2)) {
-      const rk = { l: r.l, r: r.r, t: r.t + k0.dy, b: r.b + k0.dy };
-      if (rk.t >= -0.5 && rk.b <= H + 0.5 && (k0.clear ? !hudFitMeets(rk, placed, 0.5) : hudFitOver(rk, placed) <= k0.ov * 1.25 + 40)) held = rk;
+      const dx0 = k0.dx || 0, rk = { l: r.l + dx0, r: r.r + dx0, t: r.t + k0.dy, b: r.b + k0.dy };
+      if (rk.t >= -0.5 && rk.b <= H + 0.5 && rk.l >= -0.5 && rk.r <= W + 0.5 && (k0.clear ? !hudFitMeets(rk, placed, 0.5) : hudFitOver(rk, placed) <= k0.ov * 1.25 + 40)) held = rk;
     }
     if (held) {
       u.host.style.setProperty('--fitDy', k0.dy.toFixed(1) + 'px');
+      if (k0.dx) u.host.style.setProperty('--fitTx', k0.dx.toFixed(1) + 'px');
       r = held; kept[u.row.id] = k0; if (!k0.clear) breach++;
       gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
     /* (v30.0, build 38: A ROW THAT SAYS `touch` GIVES WAY ONLY FOR WHAT REALLY LIES OVER IT, never for a near miss. The walk
@@ -4627,7 +4730,7 @@ function hudFitRead(now, B, skipIn) {
         if (hudFitMeets(r, placed, 0)) breach++;
       } else {
         if (meets && hudFitMeets(r, placed, 0)) breach++; gave[u.row.id] = [Math.round(r.l), Math.round(r.t), Math.round(r.r - r.l), Math.round(r.b - r.t)];
-        if (slide) kept[u.row.id] = { dy: r.t - rest.t, clear: !meets, ov: hudFitOver(r, placed), own: own0 };
+        if (slide) kept[u.row.id] = { dy: r.t - rest.t, dx: Math.abs(r.l - rest.l) > 0.5 ? r.l - rest.l : 0, clear: !meets, ov: hudFitOver(r, placed), own: own0 };
       }
     }
     placed.push(r);
@@ -6928,11 +7031,13 @@ function evWinFit() {
   const host = evEl(), panel = host && host.querySelector('.evpanel');
   if (!panel) return 1;
   panel.style.removeProperty('--winK'); panel.style.removeProperty('--winRoom'); panel.classList.remove('winCompact', 'winScroll');
+  host.classList.remove('lowOver');
   if (!ev || !ev.briefing || !host.classList.contains('brief')) { const c = winFitS.cues.get(panel); if (c) c.classList.remove('on'); return 1; }
   const ins = capInsets(), H = window.innerHeight;
   /* (the room it has: the page less a clear edge at each end, and less whatever its own layer keeps under it: a
      briefing that stands low rests on its layer's foot padding) */
-  const hs = getComputedStyle(host), room = H - Math.max(WIN_EDGE, ins.top + 4) - Math.max(WIN_EDGE, ins.b + 4, parseFloat(hs.paddingBottom) || 0) - (parseFloat(hs.paddingTop) || 0);
+  const roomFrom = (top) => { const hs = getComputedStyle(host); return H - Math.max(WIN_EDGE, ins.top + 4, top) - Math.max(WIN_EDGE, ins.b + 4, parseFloat(hs.paddingBottom) || 0) - (parseFloat(hs.paddingTop) || 0); };
+  let room = roomFrom(0);
   /* (v30.0, build 38, HUD plan row 27: UNDER THE WINDOWS' OWN RULE. Its floor was 0.55, older than the rule every other
      window is held to, and the two longest instructions (e4c4's) were drawn in letters 10.6 px tall on a phone turned
      sideways. Now: never smaller than its words stay readable (winReadFloor: no sentence under 11 px, nothing under
@@ -6963,14 +7068,35 @@ function evWinFit() {
     }
     return k;
   };
-  let k = fitK();
-  if (need() > room + 0.5) {
-    const h0 = need();
-    panel.classList.add('winCompact');
-    const k2 = fitK();
-    if (need() < h0 - 0.5 || k2 > k + 0.001) k = k2;
-    else { panel.classList.remove('winCompact'); k = fitK(); }
-  }
+  const solve = () => {
+    let k = fitK();
+    if (need() > room + 0.5) {
+      const h0 = need();
+      panel.classList.add('winCompact');
+      const k2 = fitK();
+      if (need() < h0 - 0.5 || k2 > k + 0.001) k = k2;
+      else { panel.classList.remove('winCompact'); k = fitK(); }
+    }
+    return k;
+  };
+  /* (v30.0, build 39: A BRIEFING THAT STANDS LOW LEAVES THE HUD IN SIGHT OVER IT, so it stands UNDER what stays across
+     the page's top (the registry's `lowUnder`: the stats, the objective), as every window does. It stood over them
+     wherever the page was short: the three low briefings (the lotus, the tug of war, the rhythm game) lay across the
+     objective on the smallest upright page and across the stats and the objective on every phone turned sideways.
+     Where the page cannot hold it whole under them at any size its words allow, it is an ORDINARY briefing for as
+     long as it is up (`lowOver`: in the page's middle, the scene dimmed under it, as every other minigame's
+     instructions are): a window over the HUD, never a thing lying across it) */
+  let k;
+  if (host.classList.contains('low')) {
+    let top = 0;
+    for (const o of document.querySelectorAll(HUD_LAYOUT.lowUnder || '')) { if (!hudFitSeen(o)) continue; const q = hudFitRect(o); if (q.height >= 1) top = Math.max(top, q.bottom - (parseFloat(getComputedStyle(o).paddingBottom) || 0) + HUD_FIT_GAP * hudScale.k); }
+    room = roomFrom(top);
+    k = solve();
+    if (need() > room + 0.5) {
+      panel.style.removeProperty('--winK'); panel.classList.remove('winCompact');
+      host.classList.add('lowOver'); room = roomFrom(0); k = solve();
+    }
+  } else k = solve();
   const over = need() > room + 0.5;
   panel.classList.toggle('winScroll', over);
   if (over) panel.style.setProperty('--winRoom', Math.floor(room) + 'px'); else panel.style.removeProperty('--winRoom');
