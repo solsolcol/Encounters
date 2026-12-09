@@ -99,7 +99,7 @@ body.cine #caption{bottom:calc(12vh + 10px)}   /* (in a scene: over the letterbo
    size smaller, all universally across all mobile browsers and phones, but unaffected on desktop"; "you can move that
    subtitles box all the way to the very bottom , as long as it does not clip into the skill ability buttons at all"; "Make
    sure the layout logic is perfect and does not break in all scenarios and are responsive to changes when there are
-   potentially overlaps or collisions"). On every touch phone and tablet, in every browser (no hover and a coarse pointer;
+   potentially overlaps or collisions"). On every touch phone and tablet, in every browser (its main pointer is a finger;
    a desktop's mouse never matches, so a desktop and a narrow desktop window stay exactly as they were), the box is tighter
    and its words about a sixth smaller, and in play it stands at the very foot of the screen. Where exactly is the
    engine's: main.js capFitFrame measures it against every button and mark the HUD draws and sets its foot, middle and
@@ -107,8 +107,11 @@ body.cine #caption{bottom:calc(12vh + 10px)}   /* (in a scene: over the letterbo
    several times a second, gliding when something comes up under it (capFit; capNow on a new line: no glide). These rules
    are its first frame and its fallback. Unmoved: in a film (over the letterbox's bottom bar, as always) and while a
    minigame is open (each was laid round where the caption stood). The hint line, also at the foot, steps above a caption
-   standing there */
-@media (hover:none) and (pointer:coarse){
+   standing there.
+   (build 40, R102: the test was "(hover:none) and (pointer:coarse)", and every Samsung phone answers "can hover" for a
+   finger, so none of this ever reached one. It is the pointer alone now, the same words as main.js PHONE_Q; where a
+   mobile browser gets its pointer wrong as well, main.js touchNetSync sets this very block's condition to `all`) */
+@media (pointer:coarse){
   #caption{padding:5px 12px 6px;border-radius:10px}
   #caption .capMain{font-size:1.06rem} #caption .capSub{font-size:.86rem;margin-top:2px}
   body:not(.cine):not(.evopen) #caption{bottom:max(10px,calc(env(safe-area-inset-bottom) + 4px),clamp(24px,9vh,80px))}   /* (R80: a balanced height; the fit's own the same) */
@@ -2880,6 +2883,14 @@ body.cine #barTop,body.cine #barBot{transform:translateY(0)}
   text-transform:uppercase;color:#9AA1B0}
 .stat .v{font-family:var(--mono);font-size:1.36rem;font-weight:700;
   font-variant-numeric:tabular-nums;color:var(--bone)}
+/* v30.0 · build 40 · THE STAT WORDS' DARK EDGE (Chad, 9 Dec 2026, R101 of docs/V30.0-E5C2-PLAN.md: his tap "Only the dark
+   edge", of three small looks put to him: a soft dark edge behind SANITY / AWARENESS / WISDOM so they read on bright
+   ceilings). The names are grey and the numbers bone, written for the dark the game began in; over a lit ceiling (the
+   bunk room's, the cafe's) the names all but went. A close dark edge with a soft fall-off, on the names and their
+   numbers: picked from three strengths photographed over the two brightest ceilings, a dark place and a desktop's full
+   rows (the weakest still left AWARENESS faint on the bunk room's ceiling; the strongest drew a dark smudge behind every
+   word). Over the dark it cannot be seen at all, so nothing changes where the words already read. It moves nothing */
+.stat .n,.stat .v{text-shadow:0 0 2px rgba(4,5,8,.95),0 0 6px rgba(4,5,8,.8),0 1px 2px rgba(4,5,8,.85)}
 /* the stat marks — one hue per stat, everywhere a stat is named. In the
    HUD they breathe: the glow swells and settles like a slow inhale, each
    stat on its own rhythm so the column never pulses in lockstep. */
@@ -2938,6 +2949,11 @@ body.visionOn #stats{background:rgba(8,10,14,.58);border-radius:12px;padding:10p
 #stats.tight .stat{grid-template-columns:auto minmax(0,auto) minmax(0,1fr) var(--statT,42%) auto;gap:0 7px}
 #stats.tight .stat svg.sic{grid-column:1;grid-row:1;width:16px;height:16px}
 #stats.tight .stat .n{grid-column:2;grid-row:1;font-size:.84rem;letter-spacing:.06em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* (build 40: room inside the name's own box for its dark edge. The box hides what overflows it, for the dots, and cut
+   the edge off square: a dark rectangle behind each word, seen at four pixels a point before it went anywhere. The
+   padding is the edge's reach and the margin takes it back, so the name stands exactly where it stood; neither follows
+   the scale, as the edge itself does not. main.js hudFormEven reads where the name's WORDS end, not its box) */
+#stats.tight .stat .n{padding:7px 9px/*fixed*/;margin:-7px -9px/*fixed*/}
 #stats.tight #ecg{grid-column:3;grid-row:1;height:16px;min-width:14px}
 #stats.tight .track{grid-column:4;grid-row:1;height:6px;border-radius:3px}
 #stats.tight .stat .v{grid-column:5;grid-row:1;font-size:1.06rem;min-width:3ch;text-align:right}

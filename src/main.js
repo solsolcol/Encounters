@@ -3692,8 +3692,8 @@ function captionsFrame() {
 /* v30.0 · THE CAPTION ON A PHONE, FITTED (Chad, 7 Dec 2026, R67, R69 and R73 of docs/V30.0-E5C2-PLAN.md: "you can move
    that subtitles box all the way to the very bottom , as long as it does not clip into the skill ability buttons at all";
    "Make sure the layout logic is perfect and does not break in all scenarios and are responsive to changes when there are
-   potentially overlaps or collisions"). On a touch screen (no hover and a coarse pointer: the test shell.html's own rules
-   use, so what is drawn and what is fitted agree), while a caption stands in play (never in a film, never over a minigame:
+   potentially overlaps or collisions"). On a touch screen (touchFirst(), below: its main pointer is a finger, the test
+   shell.html's own rules use, so what is drawn and what is fitted agree), while a caption stands in play (never in a film, never over a minigame:
    each was laid round where the caption stood there, and both keep it), the box is MEASURED against everything the HUD
    draws that it could meet (CAP_AVOID: the fight's buttons and party list and count, a weapon's buttons, the bag, the
    torch, the eye, a chapter's own button, the menu and sound, the LED hint, the loading word, the stick under the thumb,
@@ -3706,7 +3706,62 @@ function captionsFrame() {
    still clear is kept unless a better one is clear too (no flicker from a button's breathing). What stands above a caption
    (the interact badge, the hint, a refusal, the partner's mark at the edge) reads --capTop, now set from the fitted box. A
    desktop never matches the test: nothing here runs there, and its caption is exactly as it was. */
-const CAP_TOUCH = typeof matchMedia === 'function' ? matchMedia('(hover:none) and (pointer:coarse)') : null;
+/* v30.0 · build 40 · A PHONE IS TOLD BY ITS POINTER, NEVER BY WHETHER IT SAYS IT CAN HOVER (Chad, 9 Dec 2026, R102 of
+   docs/V30.0-E5C2-PLAN.md, of his Samsung phone still drawing the tall stat rows and the desktop's big subtitle after
+   builds 21 to 39: "Why does it still look like this on Samsung browser"). The test was "(hover:none) and
+   (pointer:coarse)". A Samsung touchscreen tells Android it is a touchpad as well as a touchscreen, so Chromium on every
+   Samsung phone (Samsung Internet, Chrome, Edge) answers "can hover" for a finger: the test failed there, in the
+   stylesheet as in this code, and that phone got none of the phone's subtitle and none of the compact stat rows. His
+   screenshot showed which answers it gives: no key labels and no volume slider (so not "hover with a fine pointer"),
+   and the desktop's subtitle (so not "no hover with a coarse pointer"): a coarse pointer that says it hovers.
+   THE TEST IS THE POINTER ALONE (PHONE_Q, the same words in shell.html's one phone block): the device's own main
+   pointer is a finger. True on those phones and on every phone and tablet that passed before; false for any mouse or
+   trackpad, so a desktop, a laptop with a touch screen and a narrow desktop window are exactly as they were.
+   AND A NET UNDER IT (touchNet), for a mobile browser whose answer about its pointer is wrong as well: a touch screen,
+   a browser that calls itself a mobile one, and no real mouse (not "hover with a fine pointer": a phone driving a
+   monitor with a mouse says that, and is believed). There the engine switches the stylesheet's own phone block on
+   itself, by setting that block's media condition to `all` (the very same rules in the very same place: nothing is
+   written twice), and ?diag says so. touchFirst() is the one answer both the subtitle's fit and the stat rows ask. */
+const PHONE_Q = '(pointer:coarse)';
+const CAP_TOUCH = typeof matchMedia === 'function' ? matchMedia(PHONE_Q) : null;
+const PTR_MOUSE = typeof matchMedia === 'function' ? matchMedia('(hover:hover) and (pointer:fine)') : null;
+const UA_MOBILE = (() => {
+  try {
+    const n = navigator;
+    return !!(n.userAgentData && n.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser|Silk[/]|Opera Mini|IEMobile/i.test(n.userAgent || '');
+  } catch (e) { return false; }
+})();
+const touchNet = { on: false, rules: null, switched: 0, err: '' };
+function touchFirst() { return !!(CAP_TOUCH && CAP_TOUCH.matches) || touchNet.on; }
+function touchNetWant() {
+  if (!CAP_TOUCH || CAP_TOUCH.matches || !UA_MOBILE) return false;
+  if (!(navigator.maxTouchPoints > 0 || 'ontouchstart' in window)) return false;
+  return !(PTR_MOUSE && PTR_MOUSE.matches);
+}
+function touchNetSync() {
+  const want = touchNetWant();
+  if (want === touchNet.on) return;
+  try {
+    if (!touchNet.rules) {                          // (the page's own phone blocks, found once: a font sheet from elsewhere cannot be read, and holds none)
+      touchNet.rules = [];
+      for (const sh of document.styleSheets) {
+        let rs = null;
+        try { rs = sh.cssRules; } catch (e) { rs = null; }
+        if (!rs) continue;
+        for (const r of rs) if (r.type === 4 && r.media && r.media.mediaText.replace(/\s+/g, '') === PHONE_Q) touchNet.rules.push(r);
+      }
+    }
+    let n = 0;
+    for (const r of touchNet.rules) { r.media.mediaText = want ? 'all' : PHONE_Q; if ((r.media.mediaText.replace(/\s+/g, '') === 'all') === want) n++; }
+    touchNet.switched = n;
+  } catch (e) { touchNet.err = String((e && e.message) || e); console.warn('[touch] the phone rules could not be switched:', touchNet.err); }
+  touchNet.on = want;
+  document.documentElement.classList.toggle('touchNet', want);
+}
+touchNetSync();
+/* (a mouse plugged in or taken away while he plays: the answer is asked again, and the stat rows' form with it) */
+function touchChanged() { touchNetSync(); hudForms.dirty = true; }
+for (const q of [CAP_TOUCH, PTR_MOUSE]) { try { if (q && q.addEventListener) q.addEventListener('change', touchChanged); } catch (e) {} }
 /* (v30.0, build 28: and the banner. The placing logic can stand it lower than it used to rest, and the subtitle gives way
    to everything placed before it: the sweep found the banner over the subtitle on a phone turned sideways with
    everything up at once. This list is still written by hand: it is the next to be read from the registry) */
@@ -3945,7 +4000,7 @@ function capDeskNeeds(el) {
 function capFitFrame() {
   const B = document.body;
   let live = capPainted.k >= 0 && state === 'play' && !B.classList.contains('cine') && !B.classList.contains('evopen');
-  if (live && !(CAP_TOUCH && CAP_TOUCH.matches)) { const el0 = capPainted.el || $('caption'); live = !!el0 && capDeskNeeds(el0); }
+  if (live && !touchFirst()) { const el0 = capPainted.el || $('caption'); live = !!el0 && capDeskNeeds(el0); }
   if (!live) { if (capFit.on) capFitClear(); return; }
   const now = performance.now();
   if (capFit.on && now - capFit.t < CAP_EVERY) { if (capFit.now && now - capFit.t > 40) { capFit.now = false; B.classList.remove('capNow'); } return; }
@@ -4350,11 +4405,12 @@ const hudForms = { dirty: true, on: {}, sig: {} };
    browsers across all mobile OS, can all use the compact version of 'sanity, awareness, wisdom' hud layout across both
    landscape and portrait orientation. Rationale is all phones are space constraint."). A form's row may say `phone`:
    on a phone its short form is taken whatever the measure says, upright and turned sideways. A PHONE, asked of the
-   page as it is now, in every browser the same way: a device whose own pointer is a finger and that cannot hover (a
-   phone or a tablet: a laptop with a touch screen has a trackpad and is neither), whose page's shorter side is under
+   page as it is now, in every browser the same way: a device whose own main pointer is a finger (touchFirst(): a
+   phone or a tablet: a laptop with a touch screen has a trackpad and is neither; until build 40 the test also asked
+   that it "cannot hover", which every Samsung phone answers wrongly: R102), whose page's shorter side is under
    the row's number of CSS pixels (600: every phone, held either way; a tablet's page is 600 and more, has the room,
    and stays with the measure, as a desktop's window does) */
-function hudPhone(short) { return !!(CAP_TOUCH && CAP_TOUCH.matches) && Math.min(window.innerWidth, window.innerHeight) < short; }
+function hudPhone(short) { return touchFirst() && Math.min(window.innerWidth, window.innerHeight) < short; }
 /* v30.0 · A SHORT FORM'S BARS, ONE WIDTH DOWN ITS ROWS, BY MEASURE (R100; the registry's `even`). The stats' short form
    was drawn for the box his Samsung page gives it (290 px at full size), where its longest row, AWARENESS, fits with
    2 px to spare. Taken on every phone, it met narrower boxes (a page 390 to 430 wide: 250 to 275 px; a page 320 wide)
@@ -4377,7 +4433,8 @@ function hudFormEven(el, f, on) {
     if (!part || !lead) continue;
     const gap = parseFloat(getComputedStyle(row).columnGap) || 0, mid = E.mid ? row.querySelector(E.mid) : null;
     const least = mid ? (parseFloat(getComputedStyle(mid).minWidth) || 0) : 0;
-    room = Math.min(room, part.getBoundingClientRect().left - lead.getBoundingClientRect().right - 2 * gap - least);
+    /* (build 40: where the lead's WORDS end: its box may hold room for a dark edge round them, padding a margin takes back) */
+    room = Math.min(room, part.getBoundingClientRect().left - (lead.getBoundingClientRect().right - (parseFloat(getComputedStyle(lead).paddingRight) || 0)) - 2 * gap - least);
   }
   if (!(room < Infinity) || !(W > 0)) { st.removeProperty(E.prop); return; }
   st.setProperty(E.prop, Math.max(0.2 * W, Math.min(E.share * W, room)).toFixed(2) + 'px');
@@ -23231,6 +23288,11 @@ function showDiag() {
   add('Browser', navigator.userAgent);
   add('Screen', `${screen.width} x ${screen.height}, pixel ratio ${devicePixelRatio}, window ${innerWidth} x ${innerHeight}`);
   add('Asks for dark', matchMedia('(prefers-color-scheme: dark)').matches ? 'yes' : 'no');
+  /* (v30.0, R102: what this browser answers about its pointer, and what the game makes of it) */
+  { const mq = (q) => { try { return matchMedia(q).matches ? 'yes' : 'no'; } catch (e) { return '?'; } };
+    add('Phone test', `${touchFirst() ? 'PHONE or tablet' : 'desktop'} (${CAP_TOUCH && CAP_TOUCH.matches ? 'its pointer is a finger' : touchNet.on ? 'by the net: ' + touchNet.switched + ' rule block(s) switched on' + (touchNet.err ? ', ERROR ' + touchNet.err : '') : 'its pointer is not a finger'})` +
+      `; says: coarse ${mq('(pointer:coarse)')}, fine ${mq('(pointer:fine)')}, hover ${mq('(hover:hover)')}, any coarse ${mq('(any-pointer:coarse)')}, any fine ${mq('(any-pointer:fine)')}, any hover ${mq('(any-hover:hover)')}` +
+      `; touch points ${navigator.maxTouchPoints}, touch events ${'ontouchstart' in window ? 'yes' : 'no'}, calls itself mobile ${UA_MOBILE ? 'yes' : 'no'}; stat rows ${document.getElementById('stats') && document.getElementById('stats').classList.contains('tight') ? 'compact' : 'full'}`); }
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
   add('HUD scale', `${hudScale.k === 1 ? 'full size' : hudScale.k} (${hudScale.mode} page, ${hudScale.w} x ${hudScale.h}${hudScale.forced !== null ? ', held by ?hudk' : ''})`);
   add('HUD placing', `${Object.keys(hudFit.gave).length ? 'gave way: ' + Object.keys(hudFit.gave).join(', ') : 'everything at rest'}; still meeting: ${hudFit.breach}; ${hudFit.reads} readings, ${hudFit.reads ? (hudFit.ms / hudFit.reads).toFixed(2) : 0} ms each, the slowest ${hudFit.worst.toFixed(1)} ms; ${hudFit.solves} placings`);
@@ -23866,7 +23928,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  }),
                  setVolume,
                  audio: () => ({ muted, ctxState: actx ? actx.state : 'none',
-                                 volume: +volume.toFixed(3), finePtr: FINE_PTR,
+                                 volume: +volume.toFixed(3), finePtr: FINE_PTR, touchFirst: touchFirst(), touchNet: touchNet.on,
                                  master: masterGain ? +masterGain.gain.value.toFixed(3) : null,
                                  gain: musicGain ? +musicGain.gain.value.toFixed(3) : null,
                                  decoded: !!musicBuf, playing: !!musicSrc,
