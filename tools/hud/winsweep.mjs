@@ -57,8 +57,15 @@ const WINS = {
   chapters: { root: '#chapters', open: `for (const k of ${CH}) E.markReached(k); E.menuOpen(); E.openChapters();`, close: `E.closeChapters(); E.menuClose();`,
     variants: `Array.from(document.querySelectorAll('#chTabs button')).map((b, i) => ({ v: 'episode' + (i + 1), js: "document.querySelectorAll('#chTabs button')[" + i + "].click();" }))` },
   chapterAsk: { root: '#chapters', open: `for (const k of ${CH}) E.markReached(k); E.menuOpen(); E.openChapters(); const rows = document.querySelectorAll('#chList button, #chList .chRow'); if (rows[1]) rows[1].click();`, close: `E.closeChapters(); E.menuClose();` },
-  newConfirm: { root: '#newConfirm', open: `document.getElementById('newConfirm').classList.remove('hide');`, close: `document.getElementById('newConfirm').classList.add('hide');` },
-  credits: { root: '#credits', open: `E.showCredits(true);`, close: `E.showCredits(false);` },
+  /* (THE TITLE'S OWN TWO WINDOWS, OPENED FROM THE TITLE, as a player reaches them: the New-game question behind the title's
+     New game button, the credits behind its Credits link. Until 9 Dec 2026 both were opened straight from play, which no
+     player can do, and stood under play's round buttons: the two "old findings" of every desktop sweep at 640 x 480 (the
+     question's words met by the eye button, the credits' close button under the menu button's name) were the probe's
+     own. The title is reached by the pause menu's way back, the window opened there, and the page opened afresh after) */
+  newConfirm: { root: '#newConfirm', flow: 'own', open: `E.returnToTitle();`, wait: `E.getState() === 'title'`, close: null,
+    variants: `[{ v: '-', js: "document.getElementById('newConfirm').classList.remove('hide');" }]` },
+  credits: { root: '#credits', flow: 'own', open: `E.returnToTitle();`, wait: `E.getState() === 'title'`, close: null,
+    variants: `[{ v: '-', js: "document.getElementById('creditsLink').click();" }]` },
   /* (the chapter card is laid over play here, where the game shows it with the torch's and the eye's buttons taken away
      (body.cardup, which the engine sets from its own state every frame and a probe cannot hold): only the three it
      leaves up are read beside it. Read with all of them, the eye's key label "met" five long titles in an 800 x 600

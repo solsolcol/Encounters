@@ -38,6 +38,13 @@ console.log(`${CTX}: ${todo.length} case(s) to run, ${done.size} already on disk
 if (!todo.length) process.exit(0);
 const LIMIT = +(process.env.LIMIT || 0);
 const FRESH = process.env.FRESH === '1';
+/* PIX=1: THE PIXEL BASELINE (docs/HUD-LAYOUT-PLAN.md section 3 E; build 41). Beside each case's boxes, a picture of the HUD
+   ALONE, held still: every CSS animation at the start of its loop, the 3D picture and the two things the game paints
+   afresh on every frame (the heartbeat's trace, the rhythm game's canvas) taken out, the page behind it black. Two
+   builds' pictures of the same case are then the same to the pixel unless something of the HUD was drawn differently:
+   tools/hud/pixcmp.py reads two such folders and says which cases differ, by how many pixels and where. It sees what
+   the boxes cannot: a colour, a shadow, a letter's weight, a thing drawn under another */
+const PIX = process.env.PIX === '1'; if (PIX) fs.mkdirSync(`${OUT}/pix-${CTX}`, { recursive: true });
 
 const b = await chromium.launch(LAUNCH);
 const [w0, h0] = touch ? HOME.phone : HOME.desk;
@@ -99,6 +106,16 @@ for (const [st, w, h] of todo) {
     const isBad = faults.some(f => f.kind !== 'under' && f.kind !== 'world');
     if (isBad) bad++;
     if (SHOTS && (isBad || SHOTS_ALL)) await p.screenshot({ path: `${OUT}/shots-${CTX}/${st}_${w}x${h}.png` }).catch(() => {});
+    if (PIX) {
+      await p.evaluate(() => {
+        window.__pixHeld = window.__hudFreeze(0);
+        let s = document.getElementById('__pixCss'); if (!s) { s = document.createElement('style'); s.id = '__pixCss'; document.head.appendChild(s); }
+        s.textContent = '#scene,#ecg,#evRhythm canvas{visibility:hidden !important} html,body{background:#000 !important}';
+        void document.body.offsetWidth;
+      });
+      await p.screenshot({ path: `${OUT}/pix-${CTX}/${st}_${w}x${h}.png` }).catch(() => {});
+      await p.evaluate(() => { const s = document.getElementById('__pixCss'); if (s) s.textContent = ''; window.__hudThaw(window.__pixHeld); window.__pixHeld = null; });
+    }
     /* the game's own account of its placing (main.js hudFit), kept beside the check's */
     rec.fit = await p.evaluate(() => (window.__enc.hudFit ? window.__enc.hudFit() : null)).catch(() => null);
     rec.k = await p.evaluate(() => (window.__enc.hudScale ? window.__enc.hudScale().k : null)).catch(() => null);

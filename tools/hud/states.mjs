@@ -49,6 +49,15 @@ const HOMEJS = `if (window.__hudHome) { const h = window.__hudHome; E.yaw.positi
 const HINT_ON = `{ const h = document.getElementById('hint'); h.classList.remove('hide'); if (window.__hintHold) window.__hintHold.disconnect(); window.__hintHold = new MutationObserver(() => { if (h.classList.contains('hide')) h.classList.remove('hide'); }); window.__hintHold.observe(h, { attributes: true, attributeFilter: ['class'] }); }`;
 const HINT_OFF = `{ if (window.__hintHold) { window.__hintHold.disconnect(); window.__hintHold = null; } document.getElementById('hint').classList.add('hide'); }`;
 const SHOWN = (id) => `!document.getElementById('${id}').classList.contains('hide')`, HIDDEN = (id) => `document.getElementById('${id}').classList.contains('hide')`;
+/* THE REFUSAL'S WORDS HELD UP WHILE THEIR STATE IS READ (9 Dec 2026, docs/HUD-LAYOUT-PLAN.md section 6.1 row 43). The
+   game takes them away 2.2 s after it raises them. A state that raises them (a refused shot; a hold of his sight,
+   said once on the frame after it begins) showed them on the first page it was read on and, by how fast the machine
+   ran, on the next page or not: two runs of one build disagreed about two cases (build 40's desktop sweep, with a
+   deploy's check running beside it), and on every later page the words, a row of the placing logic, were never read at
+   all. From the moment a state raises them they stay up until the state is left (enter and leave, below): the class
+   that shows them is put back in the same task anything takes it off, so their own entry is not played again */
+const NOFIRE_ARM = `{ const n = document.getElementById('nofire'); window.__nofireSeen = false; if (window.__nofireHold) window.__nofireHold.disconnect(); window.__nofireHold = new MutationObserver(() => { if (n.classList.contains('on')) window.__nofireSeen = true; else if (window.__nofireSeen) n.classList.add('on'); }); window.__nofireHold.observe(n, { attributes: true, attributeFilter: ['class'] }); }`;
+const NOFIRE_FREE = `{ if (window.__nofireHold) { window.__nofireHold.disconnect(); window.__nofireHold = null; } window.__nofireSeen = false; const n = document.getElementById('nofire'); if (n) n.classList.remove('on'); }`;
 export const STATES = {
   play: { on: `K.objective(null, { complete: false }); K.captions(null);`, off: `` },
   obj: { on: `K.objective(${J(OBJ2)}, { complete: false });`, off: `K.objective(null, { complete: false });` },
@@ -172,6 +181,8 @@ export async function enter(p, st) {
   const S = STATES[st];
   /* (the walk hint put away first: it is a state of its own, never a leftover of a run's first seconds) */
   await p.evaluate(() => { const h = document.getElementById('hint'); if (h) h.classList.add('hide'); });
+  /* (and the refusal's words: none left over from the state before, and held from the moment this one raises them) */
+  await run(p, NOFIRE_FREE + NOFIRE_ARM);
   await run(p, S.on);
   if (S.wait) await until(p, S.wait);
   if (S.then) await run(p, S.then);
@@ -179,6 +190,7 @@ export async function enter(p, st) {
 }
 export async function leave(p, st) {
   const S = STATES[st];
+  await run(p, NOFIRE_FREE);
   if (S.off) await run(p, S.off);
   if (S.gone) await p.waitForFunction((js) => (new Function('return (' + js + ')'))(), S.gone, { timeout: 15000, polling: 100 });
 }
