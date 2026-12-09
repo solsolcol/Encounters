@@ -7063,7 +7063,10 @@ function winMoreSet(sc, panel) {
      build 38, e2c4's timed decision). The foot padding and margin of the box's last thing that is laid out are air) */
   { let last = sc.lastElementChild;
     while (last && (last === panel || last.offsetHeight < 1 || /absolute|fixed/.test(getComputedStyle(last).position))) last = last.previousElementSibling;
-    if (last) { const lc = getComputedStyle(last); air += (parseFloat(lc.paddingBottom) || 0) + (parseFloat(lc.marginBottom) || 0); } }
+    /* (the padding only of a BOX THAT HOLDS THINGS: a button's own padding is the button. Counted as air, the first cut
+       took the mark off 26 outcome cards whose Continue stood 25 to 32 px under the fold: the windows' sweep, before
+       it went live. A thing's margin is air whatever the thing is) */
+    if (last) { const lc = getComputedStyle(last), box = last.childElementCount > 0 && !last.matches('button, a[href], [role="button"], input, select, textarea, img, canvas, svg'); air += (box ? (parseFloat(lc.paddingBottom) || 0) : 0) + (parseFloat(lc.marginBottom) || 0); } }
   /* (more than a line of it out of sight: a button drawn a few pixels low while it waits to come in is not "more") */
   const more = !layer.classList.contains('hide') && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight - air > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - air - 8;
   let c = winFitS.cues.get(sc);
