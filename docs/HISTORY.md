@@ -10371,6 +10371,12 @@ What the baseline contains, by release:
   blank after, the one blank before too. A restart itself was clean (fresh against restarted, all four endings). And
   ending C's three faults its own pictures found: Darren's head cut off in its close shot, the case floating by the
   bin through the call, the bench shot too near.
+  Build 45 (9 Dec 2026; deploy `6b199b706609246e39b7b816`): R122, "Is the graphic fix universal for every single chapter? Are there similar problems like
+  this that have not yet been found or discovered?": every chapter put through a real graphics crash with the page
+  hidden first (tools/probes/crashsweep.mjs: all 22 back whole; three more each while loading and mid-film). Found by
+  reading the code, and measured: the SOUND RAN ON while the page was hidden (4 s of its clock in 4 s away, on build 44),
+  ahead of a film's stopped picture; now it waits with the picture. And graphics that never come back now save the run
+  and load the page again after 12 s.
 
 ## The sheet, version by version
 

@@ -9670,3 +9670,10 @@ built up with many empty space. And not properly lit".
 - A plain WEBGL_lose_context (the engine's picsReset) does NOT show this: the 2D canvases keep their pictures through
   it. Only a lost graphics process does; the probe that proves a fix crashes it (e5c2ctxloss.mjs CRASH=1, HIDE=1 to
   hide the page first as a phone does, DIAG=1 to count blank canvases before and after).
+- (R122) THE SOUND IS NOT PAUSED BY THE BROWSER. A page in the background draws no frame, but its Web Audio goes on: the
+  game's films and minigames are timed by drawn frames, so the sound ran ahead of the picture while he was in another app
+  (measured: the AudioContext's clock 4.0 s on in 4 s hidden). The sound's clock is stopped as the page hides
+  (actx.suspend) and started as it shows; the one-voice gate (liveVoices, freed on a source's real end) stays right
+  through it. A probe reads the clock (__enc.actx, or a hook on the AudioContext constructor for an older build).
+- AN APP SWITCH IS READ ON EVERY CHAPTER, NOT ONE (tools/probes/crashsweep.mjs): a fix proved on the chapter that showed
+  the fault is a claim about one chapter; MODE=play, curtain (while it loads) and film (inside its opening film).
