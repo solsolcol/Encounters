@@ -9677,3 +9677,22 @@ built up with many empty space. And not properly lit".
   through it. A probe reads the clock (__enc.actx, or a hook on the AudioContext constructor for an older build).
 - AN APP SWITCH IS READ ON EVERY CHAPTER, NOT ONE (tools/probes/crashsweep.mjs): a fix proved on the chapter that showed
   the fault is a claim about one chapter; MODE=play, curtain (while it loads) and film (inside its opening film).
+- (R122, build 46) WHAT IS HELD AS THE PAGE IS LEFT GETS ITS RELEASE SENT TO THE OTHER APP. A key, a finger or a mouse
+  button down as the window loses focus or the page hides never sends its key-up or pointerup to the page: W stayed in
+  keys[] and walked him on by himself when he came back (1.26 m measured on build 45), the stick likewise wherever the
+  browser sends no cancel of its own. Track every key and pointer down in CAPTURE listeners (a later listener that
+  stops a press cannot hide it from them), and on blur, hidden and pagehide release each AS A REAL RELEASE WOULD (a
+  key-up through every listener, a pointercancel at what it pressed, the canvas's own touches as a touchcancel), so each
+  owner lets go by its own path. A CANCEL IS NOT A LIFT: a touchcancel within the tap window pressed the hotspot under
+  it, and a cancelled drag dropped where the finger last was (a wrong slot charged as a miss).
+- SAVE AS THE PAGE HIDES: the autosave ran at most every 8 s and a phone's browser may close a page in the background;
+  visibilitychange hidden is the last moment a phone reliably gives (pagehide is not), and only play is saved there.
+- WHAT IS PAUSED WITH THE SOUND MUST WAIT EXACTLY AS LONG: build 45 stopped the sound's clock while hidden and left
+  every wall clock tied to a sound running: the captions over a voice (kit.captions, timed by the wall) ran ahead of
+  their paused voice by the whole time away (my own regression), and a film's first frame back stepped half a second
+  (its cap) past its paused sound. When one clock is stopped, list every clock that keeps time with it.
+- A PROBE OF "AWAY" HOLDS THE PAGE'S FRAMES (tools/probes/appswitch.mjs MODE=HELD): a faked visibilitychange leaves the
+  lab drawing, and the DevTools protocol's frozen lifecycle state never fired the page's 'resume', so nothing could
+  order the page's showing before its next frame. Holding requestAnimationFrame's callbacks while away and giving them
+  back after the visibilitychange is how a browser behaves. And a slow lab's walk eases to a stop over seconds: a
+  release is judged against a CONTROL (the same walk let go normally), never against zero.

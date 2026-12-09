@@ -10377,6 +10377,14 @@ What the baseline contains, by release:
   reading the code, and measured: the SOUND RAN ON while the page was hidden (4 s of its clock in 4 s away, on build 44),
   ahead of a film's stopped picture; now it waits with the picture. And graphics that never come back now save the run
   and load the page again after 12 s.
+  Build 46 (9 Dec 2026; deploy `6b19a4cef6303180a77c07c8`): R122's second part. Found by reading the input code and
+  measured on build 45 (tools/probes/appswitch.mjs MODE=HELD): a key or the touch stick held as he left walked him on by
+  himself once he came back (1.26 m and 1.16 m; a normal let-go eases to a stop in 0.11); the save could be up to 8 s old
+  if the phone closed the page in the background (0.88 m); the captions over a voice ran ahead of their paused voice (my
+  own regression of build 45); a film's first frame back ran 0.5 s past its paused sound; a cancelled touch counted as a
+  tap and a cancelled drag dropped where the finger last was. All mended in the engine for every chapter (main.js
+  letGoAll and the hide handler), proved by the same probe; and the title's moving backdrop starts again when the page
+  shows.
 
 ## The sheet, version by version
 
