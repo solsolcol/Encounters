@@ -528,6 +528,30 @@ if (SAMSUNG) {
   addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') samsungWhole(); }, true);
 }
 
+/* v30.0 (R119 to R121, 9 Dec 2026: "When restarting the chapter, everything looks off"; "Is it because i switched tabs on my
+   mobile browsers, minimized it, etc, or switch between apps"): WHAT A PHONE TAKES AWAY IN THE BACKGROUND. A browser sent to
+   the background may lose its graphics process; the page's WebGL context is given back EMPTY, and every 2D canvas the game
+   painted a picture into (a wall's plaster, a lamp's glow, the sky's gradient: each a texture's picture) comes back BLANK as
+   well: measured, a crashed GPU process in the lab left all 119 of e5c2's painted canvases transparent, even ones asked for
+   with willReadFrequently, so the world was uploaded again from blank pictures (dark walls and floors, no lamps' light: his
+   three screenshots, R120). Every 2D canvas is remembered here, weakly, from the moment it is asked for a 2D context; as the
+   page is hidden each one not in the page (the HUD draws its own again) has its pixels copied into the page's own memory
+   (canvKeep), laid back in when the graphics come back, every texture drawn from them uploaded again (canvBack); shown again
+   with nothing lost, the copies are let go. Nothing here runs unless the page is hidden. */
+const CANV = { all: new Set(), seen: new WeakSet(), keep: null, kept: 0, bytes: 0, put: 0, lost: false, freeAt: 0 };
+if (typeof WeakRef === 'function' && typeof HTMLCanvasElement !== 'undefined') {
+  const g0 = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, o) {
+    const x = g0.apply(this, arguments);
+    if (type === '2d' && x && !CANV.seen.has(this)) {
+      CANV.seen.add(this); CANV.all.add(new WeakRef(this));
+      /* (the gone let go every 512 new ones, so a long sitting keeps no list of the dead) */
+      if (CANV.all.size % 512 === 0) for (const r of CANV.all) if (!r.deref()) CANV.all.delete(r);
+    }
+    return x;
+  };
+}
+
 /* ---------------------------------------------------------- procedural tex */
 function cnv(s = 512) {
   const c = document.createElement('canvas');
@@ -1645,6 +1669,43 @@ function picsFree() {
   }
   return n;
 }
+/* (R119 to R121) THE PAINTED CANVASES' COPIES (CANV, at the head of this file): taken as the page is hidden, laid back when
+   the graphics come back, every texture drawn from one uploaded again; let go once shown again with nothing lost */
+function canvKeep() {
+  if (!OPT.ctxRestore || (CANV.keep && CANV.lost)) return;                   // (a loss not yet given back keeps the copies it will need)
+  const keep = new Map(); let bytes = 0;
+  for (const r of CANV.all) {
+    const c = r.deref(); if (!c) { CANV.all.delete(r); continue; }
+    if (c.isConnected || !(c.width > 1 && c.height > 1)) continue;          // (the page's own canvases are drawn again by their owners)
+    try { const x = c.getContext('2d'); if (!x) continue; keep.set(c, x.getImageData(0, 0, c.width, c.height)); bytes += c.width * c.height * 4; }
+    catch { /* (a canvas that will not be read: left as it is) */ }
+  }
+  CANV.keep = keep; CANV.kept = keep.size; CANV.bytes = bytes; CANV.lost = false;
+}
+function canvBack() {
+  const keep = CANV.keep; if (!keep) return 0;
+  let n = 0;
+  for (const [c, d] of keep) { if (c.width !== d.width || c.height !== d.height) continue; try { c.getContext('2d').putImageData(d, 0, 0); n++; } catch {} }
+  const bump = (root) => root.traverse(o => { for (const m of (o.material ? [].concat(o.material) : [])) if (m) {
+    for (const k in m) { const t = m[k]; if (t && t.isTexture && keep.has(t.image)) t.needsUpdate = true; }
+    if (m.uniforms) for (const u in m.uniforms) { const t = m.uniforms[u] && m.uniforms[u].value; if (t && t.isTexture && keep.has(t.image)) t.needsUpdate = true; } } });
+  try { bump(scene); bump(vmScene); } catch {}
+  CANV.put += n; return n;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { try { canvKeep(); } catch {} return; }
+  /* shown again: the copies kept a few seconds in case the loss is told late, then let go unless it came */
+  const at = CANV.freeAt = performance.now();
+  setTimeout(() => { if (CANV.freeAt === at && !CANV.lost && document.visibilityState === 'visible') CANV.keep = null; }, 4000);
+});
+canvas.addEventListener('webglcontextlost', () => { CANV.lost = true; }, false);
+canvas.addEventListener('webglcontextrestored', () => {
+  if (!CANV.keep) return;
+  canvBack();
+  /* (again a moment later, and once more: a browser that gives a 2D canvas back after the WebGL context clears it then) */
+  setTimeout(() => { canvBack(); }, 500);
+  setTimeout(() => { canvBack(); CANV.keep = null; CANV.lost = false; }, 2000);
+}, false);
 canvas.addEventListener('webglcontextrestored', () => {
   if (!PICS.freed.size) return;
   PICS.hold = true; worldWord(true);
@@ -24142,6 +24203,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                    gl.bindFramebuffer(gl.FRAMEBUFFER, was); gl.deleteFramebuffer(fb);
                    return { textures: n, mb: +(bytes / 1048576).toFixed(1), hash: out };
                  },
+                 canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
                  picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
                  decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision

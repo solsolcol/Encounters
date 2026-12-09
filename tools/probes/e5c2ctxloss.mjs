@@ -71,8 +71,8 @@ if (process.env.CANVAS) say('canvases blanked:', await p.evaluate(() => { const 
 /* (HIDE=1: the page hidden first, as a phone's browser is when he switches app, and shown again after: the game's copies of
    its painted canvases are taken as it hides (main.js canvKeep) and laid back when the graphics return (canvBack)) */
 const vis = (st) => p.evaluate((st) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => st });
-  Object.defineProperty(document, 'hidden', { configurable: true, get: () => st === 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); }, st);
-if (process.env.HIDE) { await vis('hidden'); say('hidden:', JSON.stringify(await p.evaluate(() => window.__enc.canvState ? window.__enc.canvState() : null))); }
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => st === 'hidden' }); const t0 = performance.now(); document.dispatchEvent(new Event('visibilitychange')); return +(performance.now() - t0).toFixed(1); }, st);
+if (process.env.HIDE) { say('hiding took (ms, every handler):', await vis('hidden')); say('hidden:', JSON.stringify(await p.evaluate(() => window.__enc.canvState ? window.__enc.canvState() : null))); }
 let lost;
 if (process.env.CRASH) { const bc = await b.newBrowserCDPSession(); await bc.send('Browser.crashGpuProcess').catch((e) => say('crash refused', e.message)); lost = 'gpu process crashed'; }
 else lost = await p.evaluate(() => window.__enc.picsReset());

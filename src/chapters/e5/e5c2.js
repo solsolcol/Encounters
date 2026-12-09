@@ -10248,8 +10248,8 @@
         { t: T.press, name: 'press', eye: [LANEEYE[0] + 0.15, LANEEYE[1], LANEEYE[2] + 0.45], at: [DLANE.x - 0.05, GY_LANE + 1.5, DLANE.z], fp: 42, fd: 35, cut: true },
         { t: T.dr52ec2 - 0.4, name: 'press2', eye: [LANEEYE[0] + 0.24, LANEEYE[1] - 0.015, LANEEYE[2] + 0.62], at: [DLANE.x - 0.05, GY_LANE + 1.51, DLANE.z], fp: 39, fd: 33 },
         /* (R115) Darren close as he is sick, three-quarters before him (his face toward the bin) */
-        { t: T.dr52ec2 - 0.4, name: 'sick', eye: [DLANE.x - 1.05, GY_LANE + 1.55, DLANE.z + 0.11], at: [DLANE.x, GY_LANE + 1.47, DLANE.z], fp: 38, fd: 32, cut: true },
-        { t: T.fetch, name: 'sick2', eye: [DLANE.x - 0.97, GY_LANE + 1.55, DLANE.z + 0.1], at: [DLANE.x, GY_LANE + 1.47, DLANE.z], fp: 36, fd: 30 },
+        { t: T.dr52ec2 - 0.4, name: 'sick', eye: [DLANE.x - 1.25, GY_LANE + 1.62, DLANE.z + 0.13], at: [DLANE.x, GY_LANE + 1.58, DLANE.z], fp: 40, fd: 32, cut: true },
+        { t: T.fetch, name: 'sick2', eye: [DLANE.x - 1.15, GY_LANE + 1.62, DLANE.z + 0.12], at: [DLANE.x, GY_LANE + 1.58, DLANE.z], fp: 38, fd: 31 },
         /* it comes back up out of the bin */
         { t: T.fetch, name: 'bin', eye: [BIN.x + 0.85, GY_LANE + 1.55, BIN.z - 0.35], at: [BIN.x, GY_LANE + 1.15, BIN.z], fp: 42, fd: 35, cut: true },
         { t: T.call, name: 'bin2', eye: [BIN.x + 0.8, GY_LANE + 1.55, BIN.z - 0.32], at: [BIN.x + 0.2, GY_LANE + 1.35, BIN.z - 0.1], fp: 44, fd: 36 },
@@ -10259,9 +10259,10 @@
         /* inside: on the top shelf, away from everything */
         { t: T.shelf, name: 'shelf', eye: [-1.35, 1.55, -3.95], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 30, fd: 25, cut: true },
         { t: T.bench, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
-        /* (R115) Darren on the bench, awake and still shaking: across the table from his chair (ending A's own framing of him) */
-        { t: T.bench, name: 'bench', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
-        { t: T.sleep, name: 'bench2', eye: [TABLE_EYE[0] + 0.12, 1.16, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 44, fd: 37 },
+        /* (R115) Darren on the bench, awake and still shaking: from where the sleep's shot sees him, a little nearer (across the
+           table from his chair was too near: his head cut, his talking hands big on the table) */
+        { t: T.bench, name: 'bench', eye: [0.7, 1.42, -0.82], at: [DARREN_SIT.x - 0.05, 1.0, DARREN_SIT.z], fp: 44, fd: 36, cut: true },
+        { t: T.sleep, name: 'bench2', eye: [0.78, 1.41, -0.86], at: [DARREN_SIT.x - 0.05, 1.0, DARREN_SIT.z], fp: 42, fd: 35 },
         /* Darren on the bench, asleep at last (cut in the dip to black: a later hour) */
         { t: T.sleep, name: 'sleep', eye: [0.45, 1.5, -0.6], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
         { t: T.end, name: 'sleep2', eye: [0.5, 1.5, -0.66], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 43, fd: 36 }
@@ -10284,7 +10285,7 @@
           else {
             /* (R115) awake on the bench and still shaking, saying so (a tremor of millimetres on his whole body, never a bone
                bent: the hands' rule), then asleep from the dip to black on */
-            darrenSits(t, [[T.dr52ec3, SECS.dr52ec3]], t >= T.sleep - 0.05 ? 1 : 0);
+            darrenSits(t, [], t >= T.sleep - 0.05 ? 1 : 0);                    // (his rest as he says it, weak: no talking take's hands)
             const P = cast.darren;
             if (P && P.ready && t >= T.bench - 0.3 && t < T.sleep) { P.group.position.x += 0.0028 * Math.sin(t * 43.0); P.group.position.z += 0.0022 * Math.sin(t * 37.0 + 1.3); }
           }
@@ -10306,7 +10307,7 @@
             /* (R48's debug: after the drop it was taken away, and came back 0.4 s into the fetch's shot in the air over the bin;
                now it lies where it fell, in the bin, and rises out of it from there) */
             if (t >= T.drop - 0.55 && t < T.fetch + 0.3) { const u = c01((t - T.drop + 0.55) / 0.5); a.visible = true; a.position.set(BIN.x + 0.03, GY_LANE + 1.75 - 1.4 * u * u, BIN.z - 0.02); a.rotation.set(0.5 * u, 1.2, 0.3 * u); }
-            else if (t >= T.fetch + 0.3 && t < T.shelf) { const u = smo(c01((t - T.fetch - 2.0) / 1.4)); a.visible = true; a.position.set(BIN.x + 0.03 + 0.37 * u, GY_LANE + 0.35 + 1.07 * u, BIN.z - 0.02 - 0.18 * u); a.rotation.set(0.5 * (1 - u), 1.2 + 0.4 * u, 0.3 * (1 - u)); }
+            else if (t >= T.fetch + 0.3 && t < T.call) { const u = smo(c01((t - T.fetch - 2.0) / 1.4)); a.visible = true; a.position.set(BIN.x + 0.03 + 0.37 * u, GY_LANE + 0.35 + 1.07 * u, BIN.z - 0.02 - 0.18 * u); a.rotation.set(0.5 * (1 - u), 1.2 + 0.4 * u, 0.3 * (1 - u)); }
             else a.visible = false;
           }
           /* (R115) on the top board: set down there, its click as it comes to rest (u52case at T.shelf + 1.26, the click 0.34 s in) */
