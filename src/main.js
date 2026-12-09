@@ -3923,11 +3923,18 @@ function capDeskNeeds(el) {
   if (capFit.restSig === sig && now - (capFit.deskT || -1e9) < CAP_EVERY) return !!capFit.deskNeed;
   capFit.deskT = now;
   if (capFit.restSig !== sig || now - (capFit.restT || -1e9) > 5 * CAP_EVERY) {
-    const st = el.style, kb = st.bottom, kl = st.left, km = st.maxWidth, kt = st.transition;
-    st.transition = 'none'; st.bottom = ''; st.left = ''; st.maxWidth = '';
-    const q = el.getBoundingClientRect();
-    capFit.rest = { l: q.left, t: q.top, r: q.right, b: q.bottom }; capFit.restSig = sig; capFit.restT = now;
-    st.bottom = kb; st.left = kl; st.maxWidth = km; void el.offsetWidth; st.transition = kt;
+    /* (AT REST IT IS ONLY READ. Its styles are touched only while the fit's own writes are on it: taking its glide off
+       for a moment, as the measure under a fit must, also cut short the line's own coming-in, and the interact badge
+       that stands on the subtitle's top then stood 3 px lower in every desktop window, fitted or not: the desktop
+       sweep of this build's first cut, 1,024 x 768 to 1,440 x 900) */
+    if (capFit.on) {
+      const st = el.style, kb = st.bottom, kl = st.left, km = st.maxWidth, kt = st.transition;
+      st.transition = 'none'; st.bottom = ''; st.left = ''; st.maxWidth = '';
+      const q = el.getBoundingClientRect();
+      capFit.rest = { l: q.left, t: q.top, r: q.right, b: q.bottom };
+      st.bottom = kb; st.left = kl; st.maxWidth = km; void el.offsetWidth; st.transition = kt;
+    } else { const q = el.getBoundingClientRect(); capFit.rest = { l: q.left, t: q.top, r: q.right, b: q.bottom }; }
+    capFit.restSig = sig; capFit.restT = now;
   }
   const r = capFit.rest;
   let need = false;
