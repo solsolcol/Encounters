@@ -16,13 +16,13 @@ base64 bytes (embedded). assetBytes() in main.js is the seam.
 """
 import pathlib, base64, hashlib, json, re, shutil, zipfile
 
-VERSION = "29.1"
+VERSION = "31.0"
 # (v30.0, build 42; Chad, 9 Dec 2026, R111: "And why does the version number not show the build number on the live
 # site?") THE BUILD NUMBER, as the tracker of the chapter in work counts them (docs/V30.0-E5C2-BUILD.md: "Build 42"):
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "47"
+BUILD = "1"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1029,6 +1029,15 @@ ASSETS = {
     'w52mrtmid':    ('assets/w52mrtmid.glb', True, False),     # an MRT train's middle car (Meshy his way, R41), 13.99 x 3.90 x 2.13, its gangway's bellows at +x; Meshy's remesh to 12,000 triangles, sheets 1024
     'w52signs':     ('assets/w52signs.webp', True, False),     # the street's signs as one picture (R49): the station's board (Aljunied, EW9, its Chinese and Tamil names), the hawker centre's board, thirty shop and stall boards in English and Chinese; drawn by masters/v30.0/props/signs/make.py, 2048 x 1024
     # <<< e5c2 keys: the rows end <<<
+    # >>> e5c3 keys: written by masters/v31.0/keys.py from its table (edit the table, not these rows) >>>
+    # e5c3 (people): people
+    'p53desmond':   ('assets/p53desmond.glb', True, False),     # Desmond, the devotee: the near body (Meshy's own remesh at 40,000 laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, Chair_Sit_Idle_M; 1.70 m, feet at 0, facing +z; P.ht = null (no code bends his hands); masters/v31.0/people/RECORD.md
+    'p53desmondh':  ('assets/p53desmondh.glb', True, False),     # Desmond's full body (300,000 triangles, every one the generator made), drawn within 2.2 m and in close shots; no takes of its own: bound at run time to p53desmond's bones by name (v26.5)
+    'p53pim':       ('assets/p53pim.glb', True, False),     # Pim, the night receptionist: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open; 1.58 m, feet at 0, facing +z; P.ht = null
+    'p53pimh':      ('assets/p53pimh.glb', True, False),     # Pim's full body (300,000 triangles), drawn within 2.2 m and in close shots; bound at run time to p53pim's bones by name
+    'p53lily':      ('assets/p53lily.glb', True, False),     # Auntie Lily, a devotee in her sixties: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open, Sitting_Answering_Questions, Chair_Sit_Idle_M; 1.53 m, feet at 0, facing +z; P.ht = null
+    'p53lilyh':     ('assets/p53lilyh.glb', True, False),     # Auntie Lily's full body (300,000 triangles), drawn within 2.2 m and in close shots; bound at run time to p53lily's bones by name
+    # <<< e5c3 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
     # in white (two women, two men), Mixamo's Praying and Kneeling Idle applied
@@ -1216,6 +1225,9 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso',
            'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
            # <<< e5c2 keys <<<
+           # >>> e5c3 keys (masters/v31.0/keys.py) >>>
+           'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh',
+           # <<< e5c3 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
 

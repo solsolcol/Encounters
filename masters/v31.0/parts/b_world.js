@@ -1,0 +1,1164 @@
+  /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
+     and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,
+     y up; a Mixamo body at a turn of 0 faces +z; the lens at a yaw of 0 looks -z.
+     A SIMPLE TWO-STAR HOTEL IN A SMALL TOWN IN THAILAND (Chad's tap, R3: "Thailand, a small town"), never named (its sign
+     says only HOTEL and its Thai word, drawn into a picture). FOUR POCKET WORLDS, each drawn only while the lens is in it
+     (worldTick: each place's group shown by where the lens stands), the three where he stands in play 60 m apart along z
+     (so the walk test's flood stays small), room 214, which only films see, 200 m out along x:
+       THE THIRD FLOOR at the origin: a long tiled corridor (x -0.95..0.95, z 3.2 at the lift's end down to -17.0 at the
+                 fire stairs' door), the rooms' doors on both sides (odd on the left, even on the right), the lift at its +z
+                 end (its car behind its doors, z 3.26..4.86), tube lights down its middle; HIS ROOM 304 behind the second
+                 door on the right (the bay z -6.4..-2.4, x 1.07..6.0): two narrow beds, the lamp between them, the desk and
+                 the television, the air conditioner, the window and the town through a gap in its curtains, the far chedi
+       THE FIFTH FLOOR 60 m along -z (z0 -60): the same corridor (real hotels' floors are the same: the plan's 13), its doors
+                 501 to 508, 508 the last on the right beside the fire stairs' door, the housekeeping trolley left outside
+                 506, the water dispenser by the lift; 508 itself the same room as 304, dark
+       THE STREET AND THE LOBBY 60 m along +z: the hotel's narrow face of six storeys, its sign, the spirit house at its
+                 door, the forecourt, the road, the minimart across it, the power lines; the lobby behind its glass (the
+                 counter and Pim's stool, the Buddha's shelf high behind it, the clock, the key board, the television and its
+                 sofas, the ceiling fan), the lift in its back wall
+       ROOM 214 200 m along +x: the same room, its light on (ending A and B)
+     WHAT b_world.js SETS IN THE HEAD'S DATA (the places decide it): the spawn (in 304, looking at the window), the decision's
+     anchor (the lobby's lift, where the question opens as its doors do), the bounds of what he walks (the two floors he
+     walks), and the models of the game the places stand, declared with their reasons (v17.4) */
+  const FL3 = { x: 0, z: 0 }, FL5 = { x: 0, z: -60 }, LOB = { x: 0, z: 60 }, R214 = { x: 200, z: 0 };
+  const COR = { x0: -0.95, x1: 0.95, zl: 3.2, ze: -17.0, h: 2.55, wall: 0.12 };   // a floor's corridor, in its own frame (z from the floor's z0)
+  const BAYS = [[1.6, -2.4], [-2.4, -6.4], [-6.4, -10.4], [-10.4, -14.4]];            // the rooms' bays along the corridor (z top, z bottom)
+  const DOOR_W = 0.9, DOOR_H = 2.1;
+  const doorZ = (i) => BAYS[i][1] + 0.8;                                             // each room's door near its bay's far end (the bathroom by the entry)
+  const CAR = { x0: -0.8, x1: 0.8, z0: COR.zl + COR.wall, z1: COR.zl + COR.wall + 1.6, h: 2.35 };   // the lift's car behind its doors, in the floor's frame
+  const RIN = { x0: COR.x1 + COR.wall, x1: 6.0, h: 2.6 };                            // a room's inside across x (its bay's z inside the walls)
+  const WORLD_AT = {
+    /* his first place in 304: between the beds' feet and the desk, looking at the window (the town and the far chedi) */
+    spawn: { x: 4.0, z: -3.7, ry: -Math.PI / 2 },
+    /* the question opens in the lobby's lift as its doors open (the plan's 7): the engine's anchor */
+    ask: { x: LOB.x, z: LOB.z - 8.6 }
+  };
+  Object.assign(DATA.spawn, { x: FL3.x + WORLD_AT.spawn.x, z: FL3.z + WORLD_AT.spawn.z, rot: WORLD_AT.spawn.ry });
+  Object.assign(DATA.shrine, { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z });
+  Object.assign(DATA.ghostHome, { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z });
+  /* (the two floors he walks and the lobby's lift, where the question opens: the lobby itself and the films' places stand
+     outside them, where nothing walks; its back wall is the bounds' edge, so the decision's anchor is just inside) */
+  Object.assign(DATA.bounds, { minX: COR.x0 - 0.3, maxX: RIN.x1 + 0.3, minZ: FL5.z + COR.ze - 0.3, maxZ: LOB.z - 9.0 + 0.6 });
+  /* the models of the game the places stand (each of episode 4; none of episodes 1 to 3: `reuse` stays empty), and why each
+     is the thing itself */
+  const WORLD_REUSE = {
+    e4moto: "the motorbikes parked along the hotel's forecourt and outside the minimart (a Thai town's street at night): episode 4 chapter 1's underbone with its front basket, its own paint each"
+  };
+  for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
+  Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
+  /* THE HOTEL'S THINGS made at Meshy (M4), by the keys THINGS lands them under (masters/v31.0/props/keys.json; keys.py adds a
+     landed one to `assets`): each stood now at its place with an invisible stand-in for its collision, drawn the moment its
+     file is in the build, so nothing moves when it lands (v4.7). A key not made yet is simply never drawn (v21.16) */
+  const WK = { spirit: 'w53spirit', trolley: 'w53trolley', plant: 'w53plant', bag: 'w53bag', dbag: 'w53dbag', keytag: 'w53key' };
+
+  function build(ctx) {
+    /* ================================================================ THE MACHINERY, COPIED (masters/v31.0/assemble.py
+       pins episode 5 chapter 1's file by its sha1; chapters are copied, not bundled: v6.11). Its build's head: the engine's
+       kit taken from ctx, the TDZ law's declarations, the speed-ups' switches (v26.11), the small helpers */
+//@@COPY 481-623 :: const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, cnv, loadImageTexture,
+
+    const EYE = 1.62;
+    const DEG = Math.PI / 180;
+    const world = new THREE.Group(); world.name = 'e5c3'; scene.add(world);
+    const solids = [];
+    const matProxy = M({ color: 0x8d7a66, roughness: 0.9 });
+    /* a thing he cannot walk through: a box, never drawn (collision is a column from the floor: v5.03) */
+    const solidBox = (w, h, d, x, y, z, ry = 0) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matProxy);
+      m.position.set(x, y, z); m.rotation.y = ry; m.visible = false; world.add(m); solids.push(m); return m;
+    };
+    /* a solid by its two corners on the floor */
+    const solidXZ = (x0, z0, x1, z1, h = 2.2) => solidBox(Math.abs(x1 - x0), h, Math.abs(z1 - z0), (x0 + x1) / 2, h / 2, (z0 + z1) / 2);
+
+    /* ------------------------------------------------- one parse per asset, many of one, a model stood (chapter 3's own,
+       as episode 4 and episode 5's chapters copied them), and the merged pieces of what never moves */
+//@@COPY 678-1055 :: function parseOnce(key) {
+
+    /* ================================================================ THE PEOPLE: chapter 3's machinery, as episode 4 copied
+       it and mended it and episode 5's chapters carry it (one skeleton and several skins a person, the takes at weights, the
+       films' poses by the clock, the feet set down by their own lowest contact, the head's and the shoulders' restraint, the
+       levels by the lens, a Meshy rig's spine read as a Mixamo rig's), and its posture laws for a body sat or stood up
+       straight. Every one of its laws was learned on those chapters' bodies; see its own notes. The one change
+       (assemble.py EDITS): the bodies drawn without mipmaps are this chapter's (p53) and the stand-ins' as their own
+       chapters drew them. */
+//@@COPY 1064-3188 :: /* ================================================================ THE PEOPLE (the plan's §3.3, §6.1; the tracker's §5)
+
+    /* ---------------------------------------------- THE GROUND: every floor he walks is y 0 (the corridors, the rooms, the
+       lift's car); the street's own heights for a film's lens and its people (the forecourt a step up from the road) */
+    const GY_ROAD = -0.15;
+    function flatGround(x, z) {
+      if (z > LOB.z + 5.0 && z < LOB.z + 12.0 && Math.abs(x - LOB.x) < 40) return GY_ROAD;   // the road in front of the hotel
+      return 0;
+    }
+
+    /* ---------------------------------------------- THE PAINTED SURFACES' HELPERS (episode 5 chapter 2's own, copied as they
+       stand: masters/v30.0/parts/b_world.js) */
+    /* ================================================================ THE SURFACES (painted here, each at its real size: a
+       metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
+       warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
+    const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+    const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; return t; };
+    /* soft spots over a ground, wrapping with no seam */
+    function wSpots(x, W, H, r, n, k, lo = 8, hi = 34) {
+      for (let s = 0; s < n; s++) { const cx0 = r() * W, cy0 = r() * H, q = lo + r() * (hi - lo), dark = r() < 0.55;
+        for (const ox of [-W, 0, W]) for (const oy of [-H, 0, H]) { const cx = cx0 + ox, cy = cy0 + oy;
+          if (cx + q < 0 || cx - q > W || cy + q < 0 || cy - q > H) continue;
+          const g = x.createRadialGradient(cx, cy, 0, cx, cy, q); g.addColorStop(0, dark ? `rgba(0,0,0,${k})` : `rgba(255,255,255,${k * 1.2})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+          x.fillStyle = g; x.fillRect(cx - q, cy - q, q * 2, q * 2); } }
+    }
+    /* plaster painted: an even colour with soft spots */
+    function wPaint(hex, seed, spots = 110, k = 0.012) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = hex; x.fillRect(0, 0, 256, 256); wSpots(x, 256, 256, r, spots, k); return c;
+    }
+    /* a weathered face: the paint, and the dark streaks rain leaves running down from every ledge (the picture is one
+       storey tall: its top is the ledge's underside) */
+    function wWeather(hex, seed) {
+      const [c, x] = wCanvas(256, 512), r = rng(seed);
+      x.fillStyle = hex; x.fillRect(0, 0, 256, 512); wSpots(x, 256, 512, r, 160, 0.025, 10, 50);
+      for (let i = 0; i < 26; i++) { const sx = r() * 256, w = 2 + r() * 9, L = 60 + r() * 300, a = 0.04 + r() * 0.08;
+        const g = x.createLinearGradient(0, 0, 0, L); g.addColorStop(0, `rgba(40,36,30,${a})`); g.addColorStop(1, 'rgba(40,36,30,0)');
+        x.fillStyle = g; for (const ox of [-256, 0, 256]) x.fillRect(sx + ox, 0, w, L); }
+      const g2 = x.createLinearGradient(0, 380, 0, 512); g2.addColorStop(0, 'rgba(30,28,24,0)'); g2.addColorStop(1, 'rgba(30,28,24,0.12)'); x.fillStyle = g2; x.fillRect(0, 380, 256, 132);
+      return c;
+    }
+    /* rectangular tiles (`nu` across, `nv` up), each a little varied, their grout, a few specks */
+    function wTiles(W, H, nu, nv, base, grout, seed, vary = 0.08, speck = 0, bond = 0) {
+      const [c, x] = wCanvas(W, H), r = rng(seed), TU = W / nu, TV = H / nv, [R, G, Bl] = base;
+      x.fillStyle = grout; x.fillRect(0, 0, W, H);
+      for (let j = 0; j < nv; j++) for (let i = -1; i < nu; i++) {
+        const k = 1 - vary / 2 + r() * vary, ox = (j % 2) * bond * TU;
+        x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`; x.fillRect(i * TU + ox + 1.5, j * TV + 1.5, TU - 3, TV - 3);
+        if (i === -1 && ox > 0) x.fillRect(i * TU + ox + W + 1.5, j * TV + 1.5, TU - 3, TV - 3);
+        for (let s = 0; s < speck; s++) { x.fillStyle = r() < 0.5 ? 'rgba(40,36,30,0.22)' : 'rgba(255,255,250,0.2)';
+          x.fillRect(i * TU + ox + 2 + r() * (TU - 4), j * TV + 2 + r() * (TV - 4), 1 + r() * 1.6, 1 + r() * 1.6); }
+      }
+      return c;
+    }
+    /* boards along u: timber, each board its own shade, a dark joint between, the grain drawn with each */
+    function wBoards(seed, base, bw = 32, wrapW = 512, joint = '#2a1c12') {
+      const [c, x] = wCanvas(wrapW, 512), r = rng(seed), [R, G, Bl] = base;
+      x.fillStyle = joint; x.fillRect(0, 0, wrapW, 512);
+      for (let j = 0; j * bw < 512; j++) { let px = -r() * 200; const px0 = px;
+        while (px < px0 + wrapW) { const L = Math.min(150 + r() * 260, px0 + wrapW - px), k = 0.86 + r() * 0.2, gr = [];
+          for (let s = 0; s < 5; s++) gr.push([j * bw + 3 + r() * (bw - 6), (r() - 0.5) * 3, 0.08 + r() * 0.1]);
+          for (const off of [0, wrapW, -wrapW]) { const qx = px + off;
+            x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`; x.fillRect(qx + 1, j * bw + 1, L - 2, bw - 2);
+            for (const [yy, dy, a] of gr) { x.strokeStyle = `rgba(40,24,12,${a})`; x.lineWidth = 1; x.beginPath(); x.moveTo(qx + 2, yy); x.lineTo(qx + L - 2, yy + dy); x.stroke(); } }
+          px += L; } }
+      return c;
+    }
+    /* the same boards standing upright (a teak wall's) */
+    function wBoardsUp(seed, base, bw) { const s = wBoards(seed, base, bw), [c, x] = wCanvas(512, 512); x.translate(256, 256); x.rotate(Math.PI / 2); x.drawImage(s, -256, -256); return c; }
+    /* POLISHED CONCRETE: a grey screed, clouded where it was troweled, fine aggregate showing, two hairline cracks, scuffs */
+    function wConcrete(seed) {
+      const [c, x] = wCanvas(512, 512), r = rng(seed);
+      x.fillStyle = '#8c8982'; x.fillRect(0, 0, 512, 512); wSpots(x, 512, 512, r, 90, 0.06, 30, 120); wSpots(x, 512, 512, r, 220, 0.04, 4, 16);
+      for (let i = 0; i < 5000; i++) { const v = 90 + r() * 90; x.fillStyle = `rgba(${v},${v - 2},${v - 6},${0.15 + r() * 0.25})`; x.fillRect(r() * 512, r() * 512, 1 + r(), 1 + r()); }
+      /* two hairline cracks, wandering little from their line; the trowel's faint sweeps */
+      for (let k = 0; k < 2; k++) { let px = r() * 512, py = r() * 512; const a0 = r() * Math.PI; x.strokeStyle = 'rgba(46,44,40,0.28)'; x.lineWidth = 0.7; x.beginPath(); x.moveTo(px, py);
+        for (let i = 0; i < 26; i++) { const a = a0 + (r() - 0.5) * 0.7; px += Math.cos(a) * 7; py += Math.sin(a) * 7; x.lineTo(px, py); } x.stroke(); }
+      for (let i = 0; i < 18; i++) { x.strokeStyle = `rgba(255,255,250,${0.012 + r() * 0.018})`; x.lineWidth = 6 + r() * 10; x.beginPath(); const a = r() * 512, b = r() * 512; x.arc(a, b, 40 + r() * 80, r() * 6, r() * 6 + 0.8); x.stroke(); }
+      return c;
+    }
+    /* OLD BRICK (the café's party wall, its plaster taken back to the brick): 230 x 76 mm bricks in stretcher bond, worn
+       lime mortar, each brick its own red, a few soot-dark and a few pale, the last of an old whitewash in patches */
+    function wBrick(seed) {
+      const [c, x] = wCanvas(512, 512), r = rng(seed), CH = 512 / 14, BW = 512 / 5;
+      /* the mortar: old lime, greyed and recessed (in its own shadow) */
+      x.fillStyle = '#6e665a'; x.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 6000; i++) { const v = 80 + r() * 70; x.fillStyle = `rgba(${v},${v - 6},${v - 14},0.35)`; x.fillRect(r() * 512, r() * 512, 1 + r() * 2, 1); }
+      const PAL = [[132, 64, 44], [118, 58, 42], [144, 82, 58], [104, 52, 40], [126, 74, 54], [96, 48, 38]];
+      for (let j = 0; j < 14; j++) for (let i = -1; i <= 5; i++) {
+        const ox = (j % 2) * BW / 2, kind = r(), k = 0.86 + r() * 0.22;
+        const [R, G, Bl] = kind < 0.06 ? [70, 42, 34] : PAL[(r() * PAL.length) | 0];
+        /* each brick a hand-made one: its edges a little off true, a corner or two knocked */
+        const bx = i * BW + ox + 2 + r() * 1.5, by = j * CH + 2 + r() * 1.2, bw = BW - 4 - r() * 2.5, bh = CH - 4 - r() * 1.6;
+        for (const wx of [0, 512]) { const X0 = bx - wx; if (X0 + bw < 0 || X0 > 512) continue;
+          x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`;
+          x.beginPath(); x.moveTo(X0 + (r() < 0.3 ? 3 : 0), by); x.lineTo(X0 + bw, by + (r() < 0.2 ? 2 : 0)); x.lineTo(X0 + bw - (r() < 0.3 ? 3 : 0), by + bh); x.lineTo(X0, by + bh - (r() < 0.2 ? 2 : 0)); x.closePath(); x.fill();
+          /* its face: fired unevenly (a darker end, a lighter patch), pitted, a little lime left on it */
+          const g = x.createLinearGradient(X0, 0, X0 + bw, 0); const e = r() < 0.5; g.addColorStop(0, `rgba(30,14,8,${e ? 0.22 : 0})`); g.addColorStop(1, `rgba(30,14,8,${e ? 0 : 0.18})`);
+          x.fillStyle = g; x.fillRect(X0, by, bw, bh);
+          for (let s2 = 0; s2 < 26; s2++) { x.fillStyle = `rgba(${r() < 0.6 ? '30,14,8' : '200,160,130'},${0.06 + r() * 0.12})`; x.fillRect(X0 + r() * bw, by + r() * bh, 1 + r() * 2.5, 1 + r() * 1.5); }
+          if (r() < 0.12) { x.fillStyle = `rgba(214,206,190,${0.18 + r() * 0.2})`; x.fillRect(X0 + r() * bw * 0.6, by + r() * bh * 0.5, 6 + r() * 20, 3 + r() * 6); }
+          x.strokeStyle = 'rgba(20,10,6,0.25)'; x.lineWidth = 1; x.strokeRect(X0 + 0.5, by + 0.5, bw - 1, bh - 1); }
+      }
+      return c;
+    }
+    /* RED QUARRY TILES (the five-foot way): 200 mm squares, terracotta, each its own, worn pale along the walking line,
+       dark grout, chips at the corners */
+    function wQuarry(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed), T = 64;
+      x.fillStyle = '#3e2a22'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = 0.8 + r() * 0.3;
+        x.fillStyle = `rgb(${(152 * k) | 0},${(72 * k) | 0},${(50 * k) | 0})`; x.fillRect(i * T + 2, j * T + 2, T - 4, T - 4);
+        for (let s = 0; s < 30; s++) { x.fillStyle = `rgba(${r() < 0.5 ? '40,20,14' : '220,170,140'},${0.05 + r() * 0.12})`; x.fillRect(i * T + 2 + r() * (T - 6), j * T + 2 + r() * (T - 6), 1 + r() * 3, 1 + r() * 3); }
+        if (r() < 0.3) { x.fillStyle = '#4a3026'; x.beginPath(); x.moveTo(i * T + 2, j * T + 2); x.lineTo(i * T + 8 + r() * 6, j * T + 2); x.lineTo(i * T + 2, j * T + 8 + r() * 6); x.fill(); } }
+      wSpots(x, 256, 256, r, 40, 0.06, 20, 60);
+      return c;
+    }
+    /* asphalt, with its patches and its stones */
+    function wAsphalt(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = '#34363a'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4200; i++) { const v = 30 + r() * 50; x.fillStyle = `rgba(${v},${v},${v + 4},${0.25 + r() * 0.3})`; x.fillRect(r() * 256, r() * 256, 1, 1); }
+      wSpots(x, 256, 256, r, 30, 0.05, 20, 70);
+      return c;
+    }
+    /* a roller shutter's slats (painted steel, its paint rubbed back to grey along the slats' edges) */
+    function wShutter(base, seed) {
+      const [c, x] = wCanvas(64, 256), r = rng(seed), [R, G, Bl] = base;
+      for (let j = 0; j < 256; j++) { const u = (j % 16) / 16, k = u < 0.12 ? 0.45 : 0.78 + 0.3 * Math.sin(u * Math.PI);
+        x.fillStyle = `rgb(${Math.min(255, R * k) | 0},${Math.min(255, G * k) | 0},${Math.min(255, Bl * k) | 0})`; x.fillRect(0, j, 64, 1); }
+      for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(${r() < 0.6 ? '120,72,40' : '200,200,196'},${0.1 + r() * 0.2})`; x.fillRect(r() * 64, r() * 256, 1 + r() * 4, 1 + r() * 2); }
+      return c;
+    }
+    /* a folding steel gate's lattice (cut out of its picture: alpha) */
+    function wGrille(seed) {
+      const [c, x] = wCanvas(128, 256); x.clearRect(0, 0, 128, 256);
+      x.strokeStyle = '#3a3c3e'; x.lineCap = 'butt';
+      for (const px of [6, 64, 122]) { x.lineWidth = 7; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, 256); x.stroke(); }
+      x.lineWidth = 4;
+      for (let y = -64; y < 320; y += 64) { x.beginPath(); x.moveTo(6, y); x.lineTo(64, y + 32); x.lineTo(122, y); x.moveTo(6, y + 64); x.lineTo(64, y + 32); x.lineTo(122, y + 64); x.stroke(); }
+      return c;
+    }
+    /* a sign's board: its ground, its words (drawn into the world: art, v14.5; generic, never a real name: v9.3) */
+    function wSignBoard(ground, ink, words, sub, seed, font = 'bold 54px Georgia, serif') {
+      const [c, x] = wCanvas(512, 96), r = rng(seed);
+      x.fillStyle = ground; x.fillRect(0, 0, 512, 96); wSpots(x, 512, 96, r, 30, 0.05, 6, 30);
+      x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = font; x.fillText(words, 256, sub ? 40 : 50);
+      if (sub) { x.font = 'bold 20px Arial, Helvetica, sans-serif'; x.fillText(sub, 256, 78); }
+      x.strokeStyle = 'rgba(0,0,0,0.35)'; x.lineWidth = 3; x.strokeRect(3, 3, 506, 90);
+      return c;
+    }
+    /* a window's curtain, drawn from behind (lit: a room's lamp behind it) */
+    function wCurtain(hex, seed) {
+      const [c, x] = wCanvas(128, 128), r = rng(seed);
+      x.fillStyle = hex; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 128; i += 2) { const k = 0.6 + 0.4 * Math.abs(Math.sin(i / 128 * Math.PI * (5 + r() * 0.2))); x.fillStyle = `rgba(0,0,0,${0.45 * (1 - k)})`; x.fillRect(i, 0, 2, 128); }
+      return c;
+    }
+    /* an air-conditioner's outdoor unit, its face: white casing, the round fan grille, its louvred side */
+    function wACFace(seed) {
+      const [c, x] = wCanvas(256, 192), r = rng(seed);
+      x.fillStyle = '#d8d8d2'; x.fillRect(0, 0, 256, 192); wSpots(x, 256, 192, r, 40, 0.06, 6, 30);
+      x.fillStyle = '#1c1d1e'; x.beginPath(); x.arc(96, 96, 78, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = '#a8a8a2'; x.lineWidth = 2; for (let q = 14; q < 80; q += 9) { x.beginPath(); x.arc(96, 96, q, 0, Math.PI * 2); x.stroke(); }
+      for (let a = 0; a < 8; a++) { x.beginPath(); x.moveTo(96, 96); x.lineTo(96 + 78 * Math.cos(a * Math.PI / 4), 96 + 78 * Math.sin(a * Math.PI / 4)); x.stroke(); }
+      x.fillStyle = '#b8b8b2'; for (let y = 24; y < 170; y += 8) x.fillRect(190, y, 50, 3);
+      const g = x.createLinearGradient(0, 120, 0, 192); g.addColorStop(0, 'rgba(70,60,40,0)'); g.addColorStop(1, 'rgba(70,60,40,0.3)'); x.fillStyle = g; x.fillRect(0, 120, 256, 72);
+      return c;
+    }
+    /* a woven reed mat (Grandmaster Pho's floor): a two-over-two weave, the reeds pale gold, worn */
+    function wReedMat(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      for (let j = 0; j < 32; j++) for (let i = 0; i < 32; i++) { const k = 0.82 + r() * 0.22, along = ((i >> 1) + (j >> 1)) % 2;
+        x.fillStyle = `rgb(${(196 * k) | 0},${(164 * k) | 0},${(104 * k) | 0})`; x.fillRect(i * 8, j * 8, 8, 8);
+        x.fillStyle = 'rgba(60,40,10,0.25)'; if (along) x.fillRect(i * 8, j * 8, 8, 1); else x.fillRect(i * 8, j * 8, 1, 8); }
+      x.strokeStyle = 'rgba(120,30,24,0.8)'; x.lineWidth = 6; x.strokeRect(10, 10, 236, 236);
+      return c;
+    }
+    /* a cushion's cloth: deep red, a gold band near its edge, a fine weave */
+    function wCushion(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = '#6a1e1a'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 256; i += 2) { x.fillStyle = `rgba(0,0,0,${0.06 + r() * 0.05})`; x.fillRect(i, 0, 1, 256); x.fillRect(0, i, 256, 1); }
+      x.strokeStyle = '#b8903a'; x.lineWidth = 10; x.strokeRect(22, 22, 212, 212); x.lineWidth = 2; x.strokeRect(36, 36, 184, 184);
+      return c;
+    }
+    /* a radial pool of light, a soft-edged rectangle, a glow: pictures of light, never a light */
+    const poolTex = (() => { const [c, x] = wCanvas(128, 128);
+      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128); return tex(done(THREE, c, false)); })();
+    const rectTex = (() => { const [c, x] = wCanvas(64, 128); x.clearRect(0, 0, 64, 128);
+      x.filter = 'blur(4px)'; x.fillStyle = '#ffffff'; x.fillRect(8, 8, 48, 112); return tex(done(THREE, c, false)); })();
+    const glowTex = (() => { const [c, x] = wCanvas(64, 64);
+      const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64); return tex(done(THREE, c, false)); })();
+
+    /* ---------------------------------------------- THIS HOTEL'S OWN SURFACES (each painted at its real size, as the helpers
+       above lay a picture by the world's metres). An old provincial two-star: pale tiles worn along the walking line, cream
+       paint with a brown dado, teak-veneer doors with brass number plates, brushed steel at the lift; the rooms peach and
+       tiled, white sheets, a brown curtain */
+    /* brushed steel: fine vertical strokes, a soft sheen across it, a few fingerprints at hand height */
+    function wBrushed(seed, base = 168) {
+      const [c, x] = wCanvas(256, 512), r = rng(seed);
+      x.fillStyle = `rgb(${base},${base + 2},${base + 6})`; x.fillRect(0, 0, 256, 512);
+      for (let i = 0; i < 900; i++) { const v = base - 30 + r() * 60; x.fillStyle = `rgba(${v},${v + 2},${v + 6},${0.12 + r() * 0.2})`; x.fillRect(r() * 256, r() * 512, 1, 20 + r() * 160); }
+      const g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.45, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0.06)');
+      x.fillStyle = g; x.fillRect(0, 0, 256, 512);
+      for (let i = 0; i < 10; i++) { x.fillStyle = `rgba(90,90,90,${0.04 + r() * 0.05})`; x.beginPath(); x.ellipse(r() * 256, 180 + r() * 140, 6 + r() * 8, 9 + r() * 8, r() * 3, 0, Math.PI * 2); x.fill(); }
+      return c;
+    }
+    /* a door's brass number plate: the number engraved, a little worn at its edges */
+    function wPlate(text, seed) {
+      const [c, x] = wCanvas(128, 64), r = rng(seed);
+      const g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#c9a659'); g.addColorStop(0.5, '#a88536'); g.addColorStop(1, '#8a6a28');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 64); wSpots(x, 128, 64, r, 18, 0.06, 3, 12);
+      x.strokeStyle = 'rgba(60,40,10,0.7)'; x.lineWidth = 3; x.strokeRect(4, 4, 120, 56);
+      x.fillStyle = '#3a2a0e'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 40px Georgia, serif'; x.fillText(text, 64, 34);
+      x.fillStyle = 'rgba(255,240,200,0.25)'; x.fillText(text, 63, 33);
+      return c;
+    }
+    /* the fire stairs' sign: a green panel, a white running figure and its door, the words generic */
+    function wExit() {
+      const [c, x] = wCanvas(256, 96);
+      x.fillStyle = '#0f8a3c'; x.fillRect(0, 0, 256, 96);
+      x.fillStyle = '#f2fff4';
+      /* the door, then the running figure (a few strokes: a head, a body leaning, two legs, two arms) */
+      x.fillRect(176, 14, 46, 68); x.fillStyle = '#0f8a3c'; x.fillRect(182, 20, 34, 62); x.fillStyle = '#f2fff4';
+      x.beginPath(); x.arc(118, 24, 9, 0, Math.PI * 2); x.fill();
+      x.lineCap = 'round'; x.strokeStyle = '#f2fff4'; x.lineWidth = 11;
+      const ln = (a, b, c2, d) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); };
+      ln(112, 38, 98, 60); ln(98, 60, 116, 74); ln(116, 74, 112, 88); ln(98, 60, 84, 72); ln(84, 72, 70, 70); ln(110, 44, 126, 54); ln(110, 44, 92, 48);
+      x.font = 'bold 22px Arial, Helvetica, sans-serif'; x.textAlign = 'left'; x.fillText('EXIT', 18, 56);
+      return c;
+    }
+    /* a bed's sheet: white cotton, a faint weave, soft creases */
+    function wSheet(seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = '#ecebe6'; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 256; i += 2) { x.fillStyle = `rgba(0,0,0,${0.012 + r() * 0.012})`; x.fillRect(i, 0, 1, 256); x.fillRect(0, i, 256, 1); }
+      for (let i = 0; i < 16; i++) { x.strokeStyle = `rgba(120,118,110,${0.05 + r() * 0.06})`; x.lineWidth = 2 + r() * 4; x.beginPath(); const a = r() * 256, b = r() * 256; x.moveTo(a, b); x.quadraticCurveTo(a + (r() - 0.5) * 120, b + (r() - 0.5) * 120, a + (r() - 0.5) * 200, b + (r() - 0.5) * 200); x.stroke(); }
+      return c;
+    }
+    /* a television's picture (the Thai drama on the lobby's set at night: a lit room, two people, its colours shifting:
+       only colours and shapes, never a real programme) */
+    function wTVPic(seed) {
+      const [c, x] = wCanvas(256, 144), r = rng(seed);
+      const g = x.createLinearGradient(0, 0, 256, 144); g.addColorStop(0, '#2a4a6a'); g.addColorStop(1, '#6a4a3a'); x.fillStyle = g; x.fillRect(0, 0, 256, 144);
+      x.fillStyle = 'rgba(255,220,170,0.5)'; x.fillRect(150, 20, 60, 50);
+      x.fillStyle = '#1e1a1e'; x.beginPath(); x.ellipse(80, 70, 22, 26, 0, 0, Math.PI * 2); x.fill(); x.fillRect(52, 92, 56, 52);
+      x.fillStyle = '#c8907a'; x.beginPath(); x.ellipse(82, 66, 15, 19, 0, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#2a1e22'; x.beginPath(); x.ellipse(178, 82, 18, 22, 0, 0, Math.PI * 2); x.fill(); x.fillRect(156, 100, 46, 44);
+      x.fillStyle = '#d0a088'; x.beginPath(); x.ellipse(178, 80, 12, 16, 0, 0, Math.PI * 2); x.fill();
+      wSpots(x, 256, 144, r, 20, 0.05, 10, 40);
+      return c;
+    }
+    /* a lit window of the town at night (or a dark one): a frame, its glass warm or the blue of a television, a curtain */
+    function wTownWins(seed, cols = 4, rows = 6) {
+      const [c, x] = wCanvas(256, 384), r = rng(seed), CW = 256 / cols, RH = 384 / rows;
+      x.fillStyle = '#4a4640'; x.fillRect(0, 0, 256, 384); wSpots(x, 256, 384, r, 40, 0.05, 10, 40);
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const lit = r(), wx = i * CW + CW * 0.2, wy = j * RH + RH * 0.25, ww = CW * 0.6, wh = RH * 0.5;
+        x.fillStyle = lit < 0.35 ? (r() < 0.3 ? '#8ab0e0' : '#ffd890') : lit < 0.5 ? '#c8b088' : '#151618';
+        x.fillRect(wx, wy, ww, wh);
+        if (lit < 0.5) { x.fillStyle = 'rgba(80,40,20,0.35)'; x.fillRect(wx, wy, ww * (0.2 + r() * 0.3), wh); }
+        x.fillStyle = '#2a2826'; x.fillRect(wx - 2, wy + wh, ww + 4, 3);
+      }
+      return c;
+    }
+    /* the lift's floor number (red figures on black, as an old car's): ONE picture for every display, drawn again when the
+       number changes (liftNum) */
+    const LIFTNUM = { cv: null, x: null, tx: null, text: '' };
+    { const [c, x] = wCanvas(128, 64); LIFTNUM.cv = c; LIFTNUM.x = x; LIFTNUM.tx = tex(new THREE.CanvasTexture(c)); LIFTNUM.tx.colorSpace = THREE.SRGBColorSpace; }
+    function liftNum(text, dir = 0) {
+      text = String(text); const key = text + '|' + dir; if (key === LIFTNUM.text) return; LIFTNUM.text = key;
+      const x = LIFTNUM.x; x.fillStyle = '#080404'; x.fillRect(0, 0, 128, 64);
+      x.fillStyle = '#ff3a1e'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 46px Arial, Helvetica, sans-serif'; x.fillText(text, 78, 35);
+      if (dir) { x.beginPath(); if (dir > 0) { x.moveTo(22, 44); x.lineTo(42, 44); x.lineTo(32, 20); } else { x.moveTo(22, 22); x.lineTo(42, 22); x.lineTo(32, 46); } x.closePath(); x.fill(); }
+      LIFTNUM.tx.needsUpdate = true;
+    }
+    liftNum('3');
+
+    /* the materials: a night look, each warmed a little by its own emissive as the service lights would */
+    const mCorFloor = M({ map: wPic(wTiles(512, 512, 4, 4, [196, 186, 168], '#8a8070', 53001, 0.07, 6), 2.4, 2.4), roughness: 0.35, emissive: 0x0c0b09 });
+    const mRoomFloor = M({ map: wPic(wTiles(512, 512, 4, 4, [204, 194, 178], '#9a8e7c', 53002, 0.06, 4), 1.6, 1.6), roughness: 0.4, emissive: 0x0c0b09 });
+    const mCorWall = M({ map: wPic(wPaint('#d8cdb4', 53003, 140, 0.016), 2.0, 2.0), roughness: 0.9, emissive: 0x0e0c08 });
+    const mCorDado = M({ map: wPic(wPaint('#6e5440', 53004, 120, 0.02), 1.5, 1.5), roughness: 0.75, emissive: 0x080604 });
+    const mCeil = M({ map: wPic(wTiles(512, 512, 2, 2, [226, 224, 216], '#a8a49a', 53005, 0.03, 2), 1.2, 1.2), roughness: 0.95, emissive: 0x101010 });
+    const mDoorWood = M({ map: wPic(wBoardsUp(53006, [118, 78, 48], 64), 1.0, 1.0), roughness: 0.55, emissive: 0x0a0604 });
+    const mFrame = M({ color: 0x4a3222, roughness: 0.6, emissive: 0x060403 });
+    const mSkirt = M({ color: 0x3e2a1c, roughness: 0.6 });
+    const mBrass = M({ color: 0xc8a050, roughness: 0.35, metalness: 0.8, emissive: 0x241a08 });
+    const mSteel = M({ map: wPic(wBrushed(53007), 0.8, 1.6), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
+    const mSteelDark = M({ color: 0x3a3c40, roughness: 0.45, metalness: 0.6 });
+    const mFireDoor = M({ map: wPic(wPaint('#6f7d74', 53008, 90, 0.02), 1.0, 1.0), roughness: 0.6, metalness: 0.2, emissive: 0x060807 });
+    const mRoomWall = M({ map: wPic(wPaint('#d9bea2', 53009, 140, 0.016), 2.0, 2.0), roughness: 0.9, emissive: 0x0e0a06 });
+    const mBedFrame = M({ map: wPic(wBoards(53010, [110, 72, 44], 28), 1.0, 1.0), roughness: 0.55, emissive: 0x080503 });
+    const mSheet = M({ map: wPic(wSheet(53011), 1.2, 1.2), roughness: 0.92, emissive: 0x161614 });
+    const mBlanket = M({ color: 0x7c2a28, roughness: 0.95, emissive: 0x0a0302 });
+    const mCurtain = M({ map: wPic(wCurtain('#6a4630', 53012), 1.0, 2.0), roughness: 0.95, emissive: 0x080403, side: THREE.DoubleSide });
+    const mSheer = M({ color: 0xe8e2d4, roughness: 0.9, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
+    const mGlass = M({ color: 0x0c1420, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.28, depthWrite: false });
+    const mAlu = M({ color: 0x9a9c98, roughness: 0.4, metalness: 0.6 });
+    const mWhite = M({ color: 0xe8e6e0, roughness: 0.5, emissive: 0x101010 });
+    const mPlastic = M({ color: 0xd6d4cc, roughness: 0.45 });
+    const mBlueBottle = M({ color: 0x5a8ab8, roughness: 0.1, transparent: true, opacity: 0.55, depthWrite: false });
+    const mTVBlack = M({ color: 0x0c0c0e, roughness: 0.3, metalness: 0.2 });
+    const mLampShade = M({ color: 0xf0dcb0, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
+    const mACFace = M({ map: tex(done(THREE, wACFace(53013), false)), roughness: 0.5, emissive: 0x101010 });
+    const mExit = B({ map: tex(done(THREE, wExit(), false)) });
+    const mLiftNum = B({ map: LIFTNUM.tx });
+    const mLobbyFloor = M({ map: wPic(wTiles(512, 512, 2, 2, [168, 160, 150], '#5a554e', 53014, 0.05, 40), 1.2, 1.2), roughness: 0.22, metalness: 0.05, emissive: 0x0c0b0a });
+    const mLobbyWall = M({ map: wPic(wPaint('#e0d6c2', 53015, 140, 0.016), 2.0, 2.0), roughness: 0.9, emissive: 0x100e0a });
+    const mCounterWood = M({ map: wPic(wBoards(53016, [96, 60, 36], 24), 1.2, 1.2), roughness: 0.5, emissive: 0x080503 });
+    const mCounterTop = M({ color: 0x2e2a26, roughness: 0.25, metalness: 0.1 });
+    const mSofa = M({ color: 0x5a4a3a, roughness: 0.95, emissive: 0x060504 });
+    const mTV = B({ map: tex(done(THREE, wTVPic(53017), false)) });
+    const mFacade = M({ map: wPic(wWeather('#c6bda8', 53018), 3.0, 3.0), roughness: 0.9, emissive: 0x0a0908 });
+    const mShopFace = M({ map: wPic(wWeather('#a8a090', 53019), 3.0, 3.0), roughness: 0.9, emissive: 0x080706 });
+    const mShutter = M({ map: wPic(wShutter([150, 150, 146], 53020), 1.0, 1.0), roughness: 0.6, metalness: 0.3 });
+    const mPave = M({ map: wPic(wTiles(256, 256, 4, 4, [128, 124, 116], '#4c4a46', 53021, 0.1, 8), 1.0, 1.0), roughness: 0.85 });
+    const mAsphalt = M({ map: wPic(wAsphalt(53022), 3.0, 3.0), roughness: 0.92 });
+    const mKerb = M({ color: 0x8a8880, roughness: 0.85 });
+    const mPole = M({ color: 0x6e6c66, roughness: 0.8 });
+    const mWire = M({ color: 0x141414, roughness: 0.8 });
+    const mTown = M({ map: tex(done(THREE, wTownWins(53023), true)), roughness: 0.9, emissive: 0x000000 });
+    const mTownLit = B({ map: tex(done(THREE, wTownWins(53024), true)), color: 0x6a6258 });
+    const mChedi = B({ color: 0xf0e0b8 });
+    const mChediGold = B({ color: 0xffd070 });
+    const mNight = B({ color: 0x0a0d16 });
+    const mMart = B({ color: 0xf4f6f0 });
+    const mMartIn = B({ color: 0xd8dcd0 });
+    const mLine = B({ color: 0xd8c890 });
+    /* the street and the town are painted darker than the inside (the scene's light is one for the whole chapter, and the
+       inside's look is the one it is set for: a film set painted at half the brightness wanted, CLAUDE.md) */
+    for (const m of [mFacade, mShopFace, mShutter, mPave, mAsphalt, mKerb, mPole]) m.color.multiplyScalar(0.55);
+
+    /* ---------------------------------------------- THE GEOMETRY'S HELPERS (episode 5 chapter 2's own, copied as they stand) */
+
+    /* ---------------------------------------------- a wall's piece with its picture laid by the world's own metres on every
+       face: `faces` 1 +z, 2 -z, 4 +x, 8 -x, 16 top, 32 bottom */
+    function boxW(mat, cx, cy, cz, w, h, d, faces = 63) {
+      const hw = w / 2, hh = h / 2, hd = d / 2, y0 = cy - hh, y1 = cy + hh;
+      if (faces & 1) quad(mat, [cx - hw, y0, cz + hd], [cx + hw, y0, cz + hd], [cx + hw, y1, cz + hd], [cx - hw, y1, cz + hd], cx - hw, y0);
+      if (faces & 2) quad(mat, [cx + hw, y0, cz - hd], [cx - hw, y0, cz - hd], [cx - hw, y1, cz - hd], [cx + hw, y1, cz - hd], -(cx + hw), y0);
+      if (faces & 4) quad(mat, [cx + hw, y0, cz + hd], [cx + hw, y0, cz - hd], [cx + hw, y1, cz - hd], [cx + hw, y1, cz + hd], -(cz + hd), y0);
+      if (faces & 8) quad(mat, [cx - hw, y0, cz - hd], [cx - hw, y0, cz + hd], [cx - hw, y1, cz + hd], [cx - hw, y1, cz - hd], cz - hd, y0);
+      if (faces & 16) quad(mat, [cx - hw, y1, cz + hd], [cx + hw, y1, cz + hd], [cx + hw, y1, cz - hd], [cx - hw, y1, cz - hd], cx - hw, -(cz + hd));
+      if (faces & 32) quad(mat, [cx - hw, y0, cz - hd], [cx + hw, y0, cz - hd], [cx + hw, y0, cz + hd], [cx - hw, y0, cz + hd], cx - hw, cz - hd);
+    }
+    /* A VERTICAL QUAD in the plane x = X (z0 to z1, y0 to y1) facing +x (f 1) or -x (f -1), or in the plane z = Z facing
+       +z or -z; its picture in metres, or laid once whole (`once`); a CEILING quad facing down */
+    function vquadX(mat, X, z0, z1, y0, y1, f, once = false) {
+      const a = f > 0 ? [X, y0, z1] : [X, y0, z0], b = f > 0 ? [X, y0, z0] : [X, y0, z1], c = f > 0 ? [X, y1, z0] : [X, y1, z1], d = f > 0 ? [X, y1, z1] : [X, y1, z0];
+      if (once) quadUV(mat, a, b, c, d); else quad(mat, a, b, c, d, f > 0 ? -z1 : z0, y0);
+    }
+    function vquadZ(mat, Z, x0, x1, y0, y1, f, once = false) {
+      const a = f > 0 ? [x0, y0, Z] : [x1, y0, Z], b = f > 0 ? [x1, y0, Z] : [x0, y0, Z], c = f > 0 ? [x1, y1, Z] : [x0, y1, Z], d = f > 0 ? [x0, y1, Z] : [x1, y1, Z];
+      if (once) quadUV(mat, a, b, c, d); else quad(mat, a, b, c, d, f > 0 ? x0 : -x1, y0);
+    }
+    const ceilQ = (mat, x0, z0, x1, z1, y) => quad(mat, [x0, y, z1], [x0, y, z0], [x1, y, z0], [x1, y, z1], z0, x0);
+    /* a quad whose picture is laid on it once, whole (a sign, a face): UVs 0..1 */
+    function quadUV(mat, a, b, c, d) {
+      const Bt = batchOf(mat); let nx = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
+      const nl = Math.hypot(nx, ny, nz) || 1, P = [a, b, c, a, c, d], U = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
+      for (let i = 0; i < 6; i++) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(nx / nl, ny / nl, nz / nl); Bt.u.push(U[i][0], U[i][1]); }
+    }
+    /* a quad turned to face up (or down): a roof's top or its underside, whichever way its corners were given */
+    function orientQ(mat, a, b, c, d, up) {
+      const ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]);
+      if ((ny > 0) === up) quad(mat, a, b, c, d); else quad(mat, a, d, c, b);
+    }
+    /* A BOX WITH ITS EDGES ROUNDED (a cabinet, a fridge, a door: R13's bevel, never a sharp block): a rounded rectangle
+       extruded and bevelled by `r`; its pictures in metres; turned ry about y */
+    const _rm = new THREE.Matrix4(), _rq = new THREE.Quaternion(), _rv = new THREE.Vector3(), _rs = new THREE.Vector3(1, 1, 1), _ry = new THREE.Vector3(0, 1, 0);
+    function rbox(mat, cx, cy, cz, w, h, d, r = 0.01, ry = 0) {
+      r = Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4);
+      const sh = new THREE.Shape(), x0 = -w / 2 + r, x1 = w / 2 - r, y0 = -h / 2 + r, y1 = h / 2 - r;
+      sh.moveTo(x0, y0); sh.lineTo(x1, y0); sh.lineTo(x1, y1); sh.lineTo(x0, y1); sh.lineTo(x0, y0);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(1e-4, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 2, curveSegments: 2 });
+      g.translate(0, 0, -(d - 2 * r) / 2);
+      g.computeVertexNormals();
+      _rq.setFromAxisAngle(_ry, ry); _rm.compose(_rv.set(cx, cy, cz), _rq, _rs);
+      geo(mat, g, _rm);
+    }
+    /* A TURNED PIECE (a lamp's shade, a stool, a candlestick, a column): a profile [[radius, y], ...] spun about y, its
+       picture wrapped once round it; `inside` turns its faces in (a shade's inside) */
+    function lathe(mat, prof, x, y, z, n = 24, inside = false, s = 1) {
+      const pts = (inside ? prof.slice().reverse() : prof).map(([rr, yy]) => new THREE.Vector2(Math.max(1e-4, rr * s), yy * s));
+      const g = new THREE.LatheGeometry(pts, n);
+      _rm.makeTranslation(x, y, z); geo(mat, g, _rm);
+    }
+    /* A WALL along x (its middle at z = mid, `d` thick) or along z (at x = mid), from a0 to a1, y0 to y1, with openings
+       [{ a0, a1, y0, y1 }] cut through it, each with its reveals; every piece solid where it stands on the floor he walks
+       (v5.03). o: solid, sides (1 the +z / +x face, 2 the -z / -x face), mat2 (the second side's paint), reveals */
+    function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
+      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false;
+      const cuts = opens.slice().sort((p, q) => p.a0 - q.a0); let at = a0; const hd = d / 2;
+      const piece = (a, b, ya, yb, sol) => { if (b - a < 0.005 || yb - ya < 0.005) return;
+        const c = (a + b) / 2, h = yb - ya, yc = (ya + yb) / 2;
+        if (along === 'x') {
+          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); boxW(mat, c, yc, mid, b - a, h, d, 16 | 32);
+          if (sol && solid) solidBox(b - a, Math.max(1.2, h), d, c, Math.max(0.6, yc), mid); }
+        else {
+          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); boxW(mat, mid, yc, c, d, h, b - a, 16 | 32);
+          if (sol && solid) solidBox(d, Math.max(1.2, h), b - a, mid, Math.max(0.6, yc), c); } };
+      const reveal = (a, ya, yb, f) => { if (!reveals || yb - ya < 0.005) return;
+        if (along === 'x') vquadX(mat, a, mid - hd, mid + hd, ya, yb, f); else vquadZ(mat, a, mid - hd, mid + hd, ya, yb, f); };
+      for (const op of cuts) {
+        piece(at, op.a0, y0, y1, true); piece(op.a0, op.a1, y0, op.y0, op.y0 > 0.3); piece(op.a0, op.a1, op.y1, y1, false);
+        const ya = Math.max(y0, op.y0), yb = Math.min(y1, op.y1); reveal(op.a0, ya, yb, 1); reveal(op.a1, ya, yb, -1);
+        at = op.a1; }
+      piece(at, a1, y0, y1, true);
+    }
+    /* a flat card of painted light lying on a surface or standing in the air (never a light: v9.4); a glow round a bulb */
+    const pools = [];
+    function pool(x, y, z, w, h, color, opacity, o = {}) {
+      const m = new THREE.MeshBasicMaterial({ map: o.map || poolTex, color, transparent: true, opacity, depthWrite: false, blending: o.add === false ? THREE.NormalBlending : THREE.AdditiveBlending, fog: o.fog !== false });
+      if (ONEPASS) m.forceSinglePass = true; mats.push(m);
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); owned.push(q.geometry);
+      q.position.set(x, y, z);
+      q.rotation.order = 'YXZ';
+      if (o.ry != null) q.rotation.y = o.ry;
+      q.rotation.x = o.rx != null ? o.rx : -Math.PI / 2;
+      if (o.rz != null) q.rotation.z = o.rz;
+      q.renderOrder = 2; (o.parent || sideOf(x)).add(q);
+      const rec = { q, m, o0: opacity, look: o.look || null }; pools.push(rec); return rec;
+    }
+    function glow(x, y, z, s, color, opacity, look = null, parent = null) {
+      const m = new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending });
+      mats.push(m); const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.set(s, s, 1); (parent || sideOf(x)).add(sp);
+      const rec = { q: sp, m, o0: opacity, look }; pools.push(rec); return rec;
+    }
+    /* a mesh switched by a look (a lit tube, a lit window): shown and hidden with it */
+    const looked = [];
+
+    /* ---------------------------------------------- the groups, each place's own (the world's tick draws each only while the
+       lens stands in it: worldTick) */
+    const g3 = new THREE.Group(); g3.name = 'the third floor'; world.add(g3);
+    const g5 = new THREE.Group(); g5.name = 'the fifth floor'; world.add(g5);
+    const gL = new THREE.Group(); gL.name = 'the street and the lobby'; world.add(gL);
+    const g2 = new THREE.Group(); g2.name = 'room 214'; world.add(g2);
+    const sideOf = (x) => (x > 100 ? g2 : g3);
+    const groupAt = (x, z) => (x > 100 ? g2 : z > 30 ? gL : z < -30 ? g5 : g3);
+    const things = {};
+    /* a model at a place, its collision a stand-in box from the floor (w along its own x, d along its own z) that stays
+       whether the model has landed or not */
+    function place(name, key, x, y, z, ry, o = {}) {
+      const g = stand(key, x, y, z, ry, Object.assign({ parent: o.parent || groupAt(x, z) }, o));
+      g.name = name; things[name] = g;
+      if (o.solid) { const [w, d, h] = o.solid; things[name + 'Solid'] = solidBox(w, h || 1.2, d, x, (h || 1.2) / 2, z, ry); }
+      return g;
+    }
+
+    /* ================================================================ A DOOR'S LEAF (teak veneer, its brass number at eye
+       height, a lever handle, the peephole), built in its pivot's frame: the hinge at the origin, the leaf running along +z,
+       its corridor face toward -x (`side` 1, a door in the right-hand wall) or +x (-1, the left). Static leaves are merged
+       with their floor; the doors the story opens are their own groups on pivots */
+    const plateMats = new Map();
+    function plateMat(no) { let m = plateMats.get(no); if (!m) { m = M({ map: tex(done(THREE, wPlate(String(no), 53100 + no), false)), roughness: 0.35, metalness: 0.7, emissive: 0x201608 }); plateMats.set(no, m); } return m; }
+    function leafAt(side, no, x, z) {
+      const w = DOOR_W - 0.012, h = DOOR_H - 0.008, t = 0.045, fx = -side * (t / 2 + 0.001);
+      rbox(mDoorWood, x, h / 2, z + w / 2, t, h, w, 0.006);
+      /* (two shallow panels on each face, a darker line round each) */
+      for (const s of [-1, 1]) {
+        boxW(mFrame, x + s * (t / 2 + 0.0015), 1.55, z + w / 2, 0.003, 0.012, w - 0.22, s > 0 ? 4 : 8);
+        boxW(mFrame, x + s * (t / 2 + 0.0015), 0.92, z + w / 2, 0.003, 0.012, w - 0.22, s > 0 ? 4 : 8);
+      }
+      /* the number, the peephole, the lever on the corridor side; the lever inside too */
+      const pz = z + w / 2, px = x + fx - side * 0.002;
+      if (no) { const pm = plateMat(no); if (side > 0) quadUV(pm, [px, 1.53, pz + 0.08], [px, 1.53, pz - 0.08], [px, 1.61, pz - 0.08], [px, 1.61, pz + 0.08]);
+                 else quadUV(pm, [px, 1.53, pz - 0.08], [px, 1.53, pz + 0.08], [px, 1.61, pz + 0.08], [px, 1.61, pz - 0.08]); }
+      lathe(mBrass, [[0.012, 0], [0.012, 0.012], [0.008, 0.014]], px - side * 0.006, 1.42, pz, 10);
+      for (const s of [-1, 1]) { const lx = x + s * (t / 2 + 0.03);
+        bar(mBrass, [x + s * (t / 2), 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.08], 0.009, 8);
+        bar(mBrass, [lx, 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.2], 0.009, 8); }
+    }
+    /* the architrave round an opening on one face of a wall along z (at x `fx`, `f` the way that face looks: 1 +x, -1 -x) */
+    function archZ(fx, f, z0, z1, h) {
+      const t = 0.022, xx = fx + f * t / 2;
+      boxW(mFrame, xx, h / 2, z0 - 0.035, t, h, 0.07, 63); boxW(mFrame, xx, h / 2, z1 + 0.035, t, h, 0.07, 63);
+      boxW(mFrame, xx, h + 0.035, (z0 + z1) / 2, t, 0.07, z1 - z0 + 0.14, 63);
+    }
+    function archX(fz, f, x0, x1, h, mat = mFrame) {
+      const t = 0.022, zz = fz + f * t / 2;
+      boxW(mat, x0 - 0.035, h / 2, zz, 0.07, h, t, 63); boxW(mat, x1 + 0.035, h / 2, zz, 0.07, h, t, 63);
+      boxW(mat, (x0 + x1) / 2, h + 0.035, zz, x1 - x0 + 0.14, 0.07, t, 63);
+    }
+
+    /* ================================================================ A FLOOR (the plan's 3 and 13: real hotels' floors are
+       the same, so one kit for the third and the fifth): its corridor, its doors, its lift, its tubes. `P` the floor's
+       origin; `no(i, side)` each door's number; `opens` the doors the story opens (their own pivots) */
+    const FLOORS = {};
+    function floorKit(F, P, G, opens) {
+      const X = P.x, Z = P.z, H = COR.h, wd = COR.wall, zl = Z + COR.zl, ze = Z + COR.ze;
+      const R = { F, P, G, tubes: [], doors: {}, lift: null };
+      floor(mCorFloor, X + COR.x0, ze, X + COR.x1, zl, 0);
+      ceilQ(mCeil, X + COR.x0, ze, X + COR.x1, zl, H);
+      /* the side walls: a brown dado to 1.0, cream above; each room's door in its opening (odd numbers on the left, even on
+         the right, from the lift down: x01 nearest it); a solid in every opening the story never opens */
+      const ops = BAYS.map((b, i) => ({ a0: Z + doorZ(i) - DOOR_W / 2, a1: Z + doorZ(i) + DOOR_W / 2, y0: 0, y1: DOOR_H }));
+      for (const side of [-1, 1]) {
+        const mid = side < 0 ? X + COR.x0 - wd / 2 : X + COR.x1 + wd / 2, sides = side < 0 ? 1 : 2, face = side < 0 ? X + COR.x0 : X + COR.x1;
+        wallRun(mCorDado, 'z', mid, wd, ze, zl, 0, 1.0, ops, { sides });
+        wallRun(mCorWall, 'z', mid, wd, ze, zl, 1.0, H, ops, { sides, solid: false });
+        /* the dado's rail and the skirting, between the doors */
+        let at = ze;
+        for (const op of ops.concat([{ a0: zl, a1: zl }])) {
+          if (op.a0 - at > 0.05) { boxW(mFrame, face - side * 0.012, 1.0, (at + op.a0) / 2, 0.024, 0.035, op.a0 - at, side < 0 ? 4 | 16 : 8 | 16);
+                                   boxW(mSkirt, face - side * 0.008, 0.05, (at + op.a0) / 2, 0.016, 0.1, op.a0 - at, side < 0 ? 4 | 16 : 8 | 16); }
+          at = op.a1; }
+        BAYS.forEach((b, i) => {
+          const no = F * 100 + 2 * i + (side < 0 ? 1 : 2), zc = Z + doorZ(i), key = String(no);
+          archZ(face, -side, zc - DOOR_W / 2, zc + DOOR_W / 2, DOOR_H);
+          /* the leaf recessed to the room's side of the wall; a door the story opens hangs on its own pivot */
+          const lx = side > 0 ? X + COR.x1 + wd - 0.03 : X + COR.x0 - wd + 0.03;
+          if (opens.includes(no)) {
+            const piv = new THREE.Group(); piv.position.set(lx, 0, zc - DOOR_W / 2 + 0.006); G.add(piv);
+            const sol = solidBox(wd, 2.2, DOOR_W, mid, 1.1, zc);
+            flush(G); leafAt(side, no, 0, 0); flush(piv);              // (what is batched so far is the floor's, never the door's)
+            R.doors[key] = { piv, sol, side, mid, zc, k: 0 };
+          } else { leafAt(side, no, lx, zc - DOOR_W / 2 + 0.006); solidBox(wd, 2.2, DOOR_W, mid, 1.1, zc); }
+        });
+      }
+      /* THE FAR END (z ze): the fire stairs' door (grey-green steel, its push bar), the green sign over it */
+      wallRun(mCorDado, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 0, 1.0, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1 });
+      wallRun(mCorWall, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 1.0, H, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1, solid: false });
+      rbox(mFireDoor, X, DOOR_H / 2, ze - 0.03, 0.89, DOOR_H - 0.01, 0.05, 0.006);
+      bar(mSteel, [X - 0.36, 1.0, ze + 0.02], [X + 0.32, 1.0, ze + 0.02], 0.018, 10);
+      for (const s of [-1, 1]) bar(mSteel, [X + s * 0.34, 1.0, ze + 0.02], [X + s * 0.34, 1.0, ze - 0.005], 0.012, 8);
+      archX(ze, 1, X - 0.45, X + 0.45, DOOR_H, mSteelDark);
+      solidBox(0.9, 2.2, wd, X, 1.1, ze - wd / 2);
+      quadUV(mExit, [X - 0.22, 2.24, ze + 0.012], [X + 0.22, 2.24, ze + 0.012], [X + 0.22, 2.4, ze + 0.012], [X - 0.22, 2.4, ze + 0.012]);
+      rbox(mWhite, X, 2.32, ze + 0.005, 0.47, 0.19, 0.012, 0.004);
+      /* THE LIFT'S END (z zl): its opening in a brushed steel surround, the two doors that part from the middle, the floor's
+         number over them, the call buttons on the right; the car behind */
+      const LO = [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }];
+      /* (its -z face the corridor's paint, its +z face the car's steel: wallRun draws face 1 (+z) in its first material) */
+      wallRun(mSteel, 'x', zl + wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 0, 1.0, LO, { sides: 3, mat2: mCorDado });
+      wallRun(mSteel, 'x', zl + wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 1.0, H, LO, { sides: 3, mat2: mCorWall, solid: false });
+      archX(zl, -1, X - 0.45, X + 0.45, DOOR_H, mSteel);
+      archX(zl + wd, 1, X - 0.45, X + 0.45, DOOR_H, mSteel);
+      quadUV(mLiftNum, [X + 0.16, 2.2, zl - 0.03], [X - 0.16, 2.2, zl - 0.03], [X - 0.16, 2.36, zl - 0.03], [X + 0.16, 2.36, zl - 0.03]);
+      rbox(mSteelDark, X, 2.28, zl - 0.02, 0.38, 0.22, 0.02, 0.004);
+      rbox(mSteel, X + 0.66, 1.12, zl - 0.012, 0.1, 0.22, 0.016, 0.003);
+      const btn = B({ color: 0x504a40 });
+      for (const y of [1.06, 1.18]) lathe(btn, [[0.0, 0], [0.018, 0], [0.018, 0.006], [0.0, 0.008]], X + 0.66, y, zl - 0.02, 14);
+      /* the car: brushed steel all round, a dark stone floor, a handrail at the back, its panel and its own number, its
+         ceiling's light and the little fan's grille */
+      const cz0 = Z + CAR.z0, cz1 = Z + CAR.z1;
+      floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002);
+      ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
+      vquadX(mSteel, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mSteel, cz1, X + CAR.x0, X + CAR.x1, 0, CAR.h, -1);
+      solidXZ(X + CAR.x0 - 0.1, cz0, X + CAR.x0, cz1); solidXZ(X + CAR.x1, cz0, X + CAR.x1 + 0.1, cz1); solidXZ(X + CAR.x0 - 0.1, cz1, X + CAR.x1 + 0.1, cz1 + 0.1);
+      bar(mSteel, [X + CAR.x0 + 0.12, 0.92, cz1 - 0.05], [X + CAR.x1 - 0.12, 0.92, cz1 - 0.05], 0.016, 10);
+      for (const s of [-1, 1]) bar(mSteel, [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.05], [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.002], 0.012, 8);
+      rbox(mSteelDark, X + CAR.x1 - 0.008, 1.15, cz0 + 0.35, 0.012, 0.5, 0.16, 0.004);
+      for (let k = 0; k < 7; k++) lathe(btn, [[0.0, 0], [0.012, 0], [0.012, 0.004], [0.0, 0.006]], X + CAR.x1 - 0.016, 0.96 + k * 0.055, cz0 + 0.35, 12);
+      quadUV(mLiftNum, [X - 0.12, 2.12, zl + wd + 0.01], [X + 0.12, 2.12, zl + wd + 0.01], [X + 0.12, 2.24, zl + wd + 0.01], [X - 0.12, 2.24, zl + wd + 0.01]);
+      const carLight = B({ color: 0xfff6e8 }); boxW(carLight, X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
+      /* the doors: two brushed leaves on their own groups, sliding into the wall's pocket (liftDoors) */
+      flush(G);
+      const doorsG = new THREE.Group(); G.add(doorsG);
+      const lL = new THREE.Group(), lR = new THREE.Group(); doorsG.add(lL, lR);
+      for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mSteel, X + s * 0.225, DOOR_H / 2, zl + wd / 2, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
+      const lsol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl + wd / 2);
+      R.lift = { lL, lR, sol: lsol, k: -1, btn };
+      /* THE WATER DISPENSER by the lift (white, its blue bottle upside down on top) */
+      { const wx = X + COR.x0 + 0.2, wz = zl - 0.3;
+        rbox(mPlastic, wx, 0.5, wz, 0.3, 1.0, 0.3, 0.02); rbox(mSteelDark, wx, 0.72, wz - 0.152, 0.16, 0.12, 0.01, 0.003);
+        lathe(mBlueBottle, [[0.04, 0], [0.13, 0.06], [0.135, 0.3], [0.1, 0.38], [0.0, 0.4]], wx, 1.0, wz, 18);
+        solidBox(0.34, 1.2, 0.34, wx, 0.6, wz); }
+      /* THE TUBES down its middle, each its own light: the tube, its holder, the painted pools it throws on the floor and the
+         walls (tubeK: the rushes put them out one after another toward him) */
+      for (let i = 0; i < 8; i++) {
+        const tz = zl - 1.4 - i * 2.4, mt = B({ color: 0xeef4ff });
+        boxW(mWhite, X, H - 0.025, tz, 0.11, 0.03, 1.26, 1 | 2 | 4 | 8 | 32);
+        const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.2, 10), mt); tube.rotation.x = Math.PI / 2; tube.position.set(X, H - 0.06, tz); G.add(tube); owned.push(tube.geometry);
+        const pf = pool(X, 0.004, tz, 2.2, 2.9, 0xdfe8ff, 0.2, { parent: G, map: rectTex });
+        const pw1 = pool(X + COR.x0 + 0.006, 1.6, tz, 2.6, 1.8, 0xdfe8ff, 0.1, { parent: G, ry: Math.PI / 2, rx: 0, map: rectTex });
+        const pw2 = pool(X + COR.x1 - 0.006, 1.6, tz, 2.6, 1.8, 0xdfe8ff, 0.1, { parent: G, ry: -Math.PI / 2, rx: 0, map: rectTex });
+        const pc = pool(X, H - 0.004, tz, 1.4, 2.4, 0xf4f8ff, 0.16, { parent: G, rx: Math.PI / 2 });
+        R.tubes.push({ mt, pools: [pf, pw1, pw2, pc], z: tz, k: 1 });
+      }
+      flush(G);
+      FLOORS[F] = R;
+      return R;
+    }
+
+    /* the doors the story opens: `k` 0 shut, 1 wide (95 degrees into the room); its solid gone once it is open */
+    function doorOpen(F, no, k) {
+      const R = FLOORS[F], D = R && R.doors[String(no)]; if (!D) return;
+      D.k = k; D.piv.rotation.y = D.side * k * 95 * DEG;
+      D.sol.position.y = k > 0.08 ? -5 : 1.1;
+      if (typeof reblock === 'function') reblock(D.sol, k > 0.08);
+    }
+    /* a lift's doors on a floor (3, 5, or 'L' the lobby): `k` 0 shut, 1 open, each leaf 0.44 m into the wall */
+    function liftDoors(F, k) {
+      const R = FLOORS[F]; if (!R || !R.lift) return;
+      const L = R.lift; k = c01(k); if (Math.abs(k - L.k) < 1e-4) return; L.k = k;
+      for (const g of [L.lL, L.lR]) g.position.x = g.userData.s * 0.44 * k;
+      L.sol.position.y = k > 0.6 ? -5 : 1.1;
+      if (typeof reblock === 'function') reblock(L.sol, k > 0.6);
+    }
+    /* the call button lit (pressed) on a floor */
+    function liftCall(F, on) { const R = FLOORS[F]; if (R && R.lift) R.lift.btn.color.setHex(on ? 0xffc860 : 0x504a40); }
+    /* a tube's light (0 out, 1 on), its pools with it */
+    function tubeK(F, i, k) {
+      const R = FLOORS[F], T = R && R.tubes[i]; if (!T) return;
+      k = Math.max(0, Math.min(1.4, k)); if (Math.abs(k - T.k) < 1e-3) return; T.k = k;
+      const v = 0.12 + 0.88 * Math.min(1, k); T.mt.color.setRGB(0.93 * v, 0.96 * v, 1.0 * v);
+      for (const p of T.pools) { p.m.opacity = p.o0 * k; p.q.visible = k > 0.01; }
+    }
+    function tubesAll(F, k) { const R = FLOORS[F]; if (R) for (let i = 0; i < R.tubes.length; i++) tubeK(F, i, k); }
+
+    /* ================================================================ A ROOM (304 his, 508 Desmond's, 214 the one they change
+       to: the same twin room, as a hotel's rooms are), behind the right-hand door of bay `bi`, in the floor's frame `P`:
+       the bathroom in the corner by the entry; two narrow beds with their heads to the far side wall, the lamp between them;
+       the desk and the television along the near side; the window in the far wall with its curtains (a gap between them),
+       the air conditioner above it. `o.lamp` its lamp lit; `o.look` the name its painted light answers to */
+    const ROOMS = {};
+    function roomKit(name, P, bi, G, o = {}) {
+      const X = P.x, Z = P.z, H = COR.h, x0 = X + RIN.x0, x1 = X + RIN.x1, zt = Z + BAYS[bi][0] - 0.06, zb = Z + BAYS[bi][1] + 0.06;
+      const R = { name, P, bi, x0, x1, zt, zb, curtains: [], look: o.look || name };
+      floor(mRoomFloor, x0, zb, x1, zt, 0);
+      ceilQ(mCeil, x0, zb, x1, zt, H);
+      /* the walls' room faces (the corridor's wall holds its own solid; the rest are solid here): the door's wall with its
+         opening, the far wall with the window's, the two side walls */
+      const dz = Z + doorZ(bi);
+      wallRun(mRoomWall, 'z', X + COR.x1 + COR.wall / 2, COR.wall, zb, zt, 0, H, [{ a0: dz - DOOR_W / 2, a1: dz + DOOR_W / 2, y0: 0, y1: DOOR_H }], { sides: 1, solid: false, reveals: false });
+      archZ(x0, 1, dz - DOOR_W / 2, dz + DOOR_W / 2, DOOR_H);
+      const win = { a0: zb + 0.75, a1: zt - 0.75, y0: 0.85, y1: 2.2 };
+      wallRun(mRoomWall, 'z', x1 + 0.06, 0.12, zb, zt, 0, H, [win], { sides: 2 });
+      wallRun(mRoomWall, 'x', zt + 0.06, 0.12, x0, x1, 0, H, [], { sides: 2 });
+      wallRun(mRoomWall, 'x', zb - 0.06, 0.12, x0, x1, 0, H, [], { sides: 1 });
+      boxW(mSkirt, (x0 + x1) / 2, 0.04, zt - 0.006, x1 - x0, 0.08, 0.012, 2 | 16); boxW(mSkirt, (x0 + x1) / 2, 0.04, zb + 0.006, x1 - x0, 0.08, 0.012, 1 | 16);
+      /* THE WINDOW: an aluminium frame, two panes, the sill; its glass; the curtains (lifted by curtainsAt), their rail */
+      const wz0 = win.a0, wz1 = win.a1, wx = x1 - 0.02;
+      vquadX(mGlass, wx, wz0, wz1, win.y0, win.y1, -1);
+      for (const zz of [wz0 + 0.02, (wz0 + wz1) / 2, wz1 - 0.02]) boxW(mAlu, wx, (win.y0 + win.y1) / 2, zz, 0.05, win.y1 - win.y0, 0.04, 63);
+      for (const yy of [win.y0 + 0.02, win.y1 - 0.02]) boxW(mAlu, wx, yy, (wz0 + wz1) / 2, 0.05, 0.04, wz1 - wz0, 63);
+      boxW(mWhite, x1 - 0.08, win.y0 - 0.02, (wz0 + wz1) / 2, 0.16, 0.04, wz1 - wz0 + 0.2, 63);
+      bar(mAlu, [x1 - 0.12, 2.36, wz0 - 0.35], [x1 - 0.12, 2.36, wz1 + 0.35], 0.012, 8);
+      /* THE AIR CONDITIONER over the window's right-hand end (its face its grille), its rattle the room's own bed */
+      rbox(mWhite, x1 - 0.17, 2.3, zt - 0.55, 0.3, 0.3, 0.8, 0.03);
+      quadUV(mACFace, [x1 - 0.322, 2.17, zt - 0.2], [x1 - 0.322, 2.17, zt - 0.9], [x1 - 0.322, 2.43, zt - 0.9], [x1 - 0.322, 2.43, zt - 0.2]);
+      /* THE BATHROOM in the corner by the entry (its door shut, white, a frame): two walls and their solid */
+      const bx1 = x0 + 1.3, bz0 = zt - 1.6;   // (1.3 by 1.6: the way from the entry past the beds' feet stays a body wide, measured on the solids)
+      wallRun(mRoomWall, 'z', bx1 + 0.05, 0.1, bz0, zt, 0, H, [], { sides: 1 });
+      wallRun(mRoomWall, 'x', bz0 - 0.05, 0.1, x0, bx1 + 0.1, 0, H, [{ a0: x0 + 0.32, a1: x0 + 0.98, y0: 0, y1: 2.05 }], { sides: 2 });
+      rbox(mWhite, x0 + 0.65, 1.025, bz0 - 0.03, 0.66, 2.04, 0.04, 0.006);
+      bar(mSteel, [x0 + 0.92, 1.0, bz0 - 0.06], [x0 + 0.8, 1.0, bz0 - 0.06], 0.009, 8);
+      archX(bz0 - 0.1, -1, x0 + 0.32, x0 + 0.98, 2.05);
+      solidXZ(x0, bz0 - 0.1, bx1 + 0.1, zt);
+      /* THE BEDS: two narrow ones, their heads to the far side wall (zb), a frame, the mattress made up in a white sheet, a
+         red blanket folded at the foot, a pillow; the headboard on the wall */
+      const beds = [[x0 + 1.85, x0 + 2.8], [x0 + 3.5, x0 + 4.45]];
+      R.beds = [];
+      for (const [bx0, bxx] of beds) {
+        const cx = (bx0 + bxx) / 2, L = 1.95, cz = zb + L / 2 + 0.02;
+        rbox(mBedFrame, cx, 0.2, cz, bxx - bx0, 0.28, L, 0.02);
+        rbox(mSheet, cx, 0.42, cz + 0.01, bxx - bx0 - 0.03, 0.18, L - 0.04, 0.05);
+        rbox(mBlanket, cx, 0.515, cz + L / 2 - 0.32, bxx - bx0 - 0.01, 0.035, 0.5, 0.015);
+        rbox(mSheet, cx, 0.56, zb + 0.3, 0.62, 0.11, 0.36, 0.05);
+        rbox(mBedFrame, cx, 0.9, zb + 0.025, bxx - bx0 + 0.06, 0.8, 0.05, 0.015);
+        solidXZ(bx0, zb, bxx, zb + L + 0.04, 0.6);
+        R.beds.push({ cx, cz, top: 0.51, foot: zb + L + 0.02 });
+      }
+      /* the bedside table between them, its lamp (a warm pool on the wall and the floor: its light the room's at night) */
+      { const nx = (beds[0][1] + beds[1][0]) / 2;
+        rbox(mBedFrame, nx, 0.28, zb + 0.24, 0.5, 0.56, 0.42, 0.015); solidXZ(nx - 0.25, zb, nx + 0.25, zb + 0.45, 0.6);
+        lathe(mBrass, [[0.06, 0], [0.06, 0.02], [0.012, 0.03], [0.012, 0.3], [0.0, 0.3]], nx, 0.56, zb + 0.22, 14);
+        lathe(mLampShade, [[0.15, 0], [0.1, 0.2], [0.0, 0.2]], nx, 0.78, zb + 0.22, 20);
+        lathe(mLampShade, [[0.149, 0.002], [0.099, 0.198]], nx, 0.78, zb + 0.22, 20, true);
+        R.lampAt = [nx, 0.9, zb + 0.22];
+        pool(nx, 0.92, zb + 0.004, 1.9, 1.6, 0xffb060, 0.32, { parent: G, rx: 0, look: R.look + 'Lamp' });
+        pool(nx, 0.006, zb + 0.6, 2.6, 2.0, 0xffb060, 0.22, { parent: G, look: R.look + 'Lamp' });
+        glow(nx, 0.88, zb + 0.22, 0.5, 0xffc070, 0.5, R.look + 'Lamp', G); }
+      /* the desk and its television along the near side wall (zt), clear of the bathroom; the chair pushed in */
+      { const dx0 = bx1 + 0.35, dx1 = x1 - 0.55, dzz = zt - 0.27;
+        rbox(mBedFrame, (dx0 + dx1) / 2, 0.735, dzz, dx1 - dx0, 0.04, 0.52, 0.01);
+        for (const xx of [dx0 + 0.02, dx1 - 0.02]) rbox(mBedFrame, xx, 0.36, dzz, 0.04, 0.72, 0.5, 0.008);
+        rbox(mBedFrame, dx1 - 0.35, 0.62, dzz, 0.6, 0.2, 0.48, 0.01);
+        solidXZ(dx0, zt - 0.55, dx1, zt, 0.8);
+        rbox(mTVBlack, (dx0 + dx1) / 2 - 0.2, 1.05, zt - 0.12, 0.74, 0.44, 0.05, 0.01);
+        rbox(mTVBlack, (dx0 + dx1) / 2 - 0.2, 0.78, zt - 0.15, 0.24, 0.05, 0.14, 0.01);
+        R.tvAt = [(dx0 + dx1) / 2 - 0.2, 1.05, zt - 0.15]; }
+      /* the room's ceiling light (painted: its pool on the floor, the ceiling's own glow), lit where `o.light` */
+      pool((x0 + x1) / 2, 0.006, (zb + zt) / 2, 4.0, 3.4, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Light' });
+      pool((x0 + x1) / 2, H - 0.006, (zb + zt) / 2, 1.6, 1.6, 0xfff6e8, 0.3, { parent: G, rx: Math.PI / 2, look: R.look + 'Light' });
+      lathe(mWhite, [[0.0, 0.0], [0.2, 0.0], [0.18, -0.06], [0.0, -0.08]], (x0 + x1) / 2, H, (zb + zt) / 2, 20);
+      flush(G);
+      /* THE CURTAINS (their own groups, so a film can lift them: curtainsAt): two brown panels drawn nearly closed, a
+         hand's width open between them, a white sheer behind; each hangs from the rail and turns about it */
+      const cw = (wz1 - wz0) / 2 + 0.3;
+      for (const s of [-1, 1]) {
+        const g = new THREE.Group(); g.position.set(x1 - 0.13, 2.34, s < 0 ? wz0 - 0.3 : wz1 + 0.3); G.add(g);
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(cw - 0.06, 2.3, 8, 1), mCurtain); owned.push(panel.geometry);
+        const pa = panel.geometry.attributes.position;
+        for (let i = 0; i < pa.count; i++) pa.setZ(i, 0.025 * Math.sin(pa.getX(i) * 22));      // its folds
+        panel.geometry.computeVertexNormals();
+        panel.rotation.y = Math.PI / 2; panel.position.set(0, -1.15, -s * (cw - 0.06) / 2); g.add(panel);
+        R.curtains.push({ g, s });
+      }
+      { const sh = new THREE.Mesh(new THREE.PlaneGeometry(wz1 - wz0 + 0.5, 2.25), mSheer); owned.push(sh.geometry);
+        sh.rotation.y = -Math.PI / 2; sh.position.set(x1 - 0.09, 2.34 - 1.125, (wz0 + wz1) / 2); sh.visible = !!o.sheer; G.add(sh); R.sheer = sh; }
+      ROOMS[name] = R;
+      return R;
+    }
+    /* the curtains lifted: `k` 0 hanging, 1 blown out into the room (each turned about its rail), `t` a little flutter */
+    function curtainsAt(name, k, t = 0) {
+      const R = ROOMS[name]; if (!R) return;
+      for (const C of R.curtains) { C.g.rotation.x = 0; C.g.rotation.z = k * (0.55 + 0.08 * Math.sin(t * 9 + C.s)); C.g.rotation.y = C.s * k * 0.12; }
+    }
+
+    /* ================================================================ THE TOWN THROUGH A ROOM'S WINDOW (floor `fy` metres
+       under the room's floor): low roofs and a few taller blocks with their lit windows, a dark ground, and far off on its
+       hill the floodlit chedi of tomorrow's temple (the plan's 5: "far off, a floodlit chedi") */
+    function townKit(P, fy, G, seed) {
+      const X = P.x, Z = P.z, r = rng(seed);
+      floor(mNight, X + 8, Z - 120, X + 150, Z + 120, fy);
+      for (let i = 0; i < 26; i++) {
+        const bx = X + 12 + r() * 70, bz = Z - 50 + r() * 100, w = 6 + r() * 12, d = 6 + r() * 10, hh = 6 + r() * (r() < 0.2 ? 18 : 8);
+        const top = fy + hh;
+        boxW(r() < 0.6 ? mTownLit : mTown, bx, fy + hh / 2, bz, w, hh, d, 8 | 1 | 2);
+        boxW(mNight, bx, top, bz, w, 0.01, d, 16);
+      }
+      /* the chedi: a white bell on its terraces, a gold spire, floodlit; its hill a dark mound */
+      const cx = X + 118, cz = Z - 14, base = fy + 6;
+      lathe(mNight, [[30, 0], [22, 4], [10, 6], [0, 6.2]], cx, fy, cz, 24);
+      lathe(mChedi, [[7.5, 0], [7.5, 1.5], [6.2, 1.6], [6.2, 3.0], [5.0, 3.1], [5.0, 4.4], [4.6, 4.6], [4.8, 6.5], [4.4, 9.5], [3.4, 12.0], [1.8, 13.6], [1.0, 14.2], [0.0, 14.3]], cx, base, cz, 28);
+      lathe(mChediGold, [[1.0, 0], [0.7, 2.0], [0.45, 5.0], [0.2, 8.0], [0.0, 9.5]], cx, base + 14.2, cz, 16);
+      glow(cx, base + 7, cz, 26, 0xffe0a0, 0.18, null, G);
+      flush(G);
+    }
+
+    /* ================================================================ BUILT: the third floor and his room, the fifth floor and
+       508, room 214, each with the town through its window */
+    floorKit(3, FL3, g3, [304]);
+    roomKit('r304', FL3, 1, g3, { look: 'r304' });
+    townKit(FL3, -9.0, g3, 53201);
+    floorKit(5, FL5, g5, [508]);
+    roomKit('r508', FL5, 3, g5, { look: 'r508' });
+    townKit(FL5, -15.0, g5, 53202);
+    roomKit('r214', R214, 1, g2, { look: 'r214', sheer: true });
+    townKit(R214, -6.0, g2, 53203);
+    /* (room 214 has no corridor of its own: its door's wall from the outside, behind its shut door, for a lens that turns) */
+    vquadX(mCorWall, R214.x + COR.x1, R214.z + BAYS[1][1], R214.z + BAYS[1][0], 0, COR.h, -1); flush(g2);
+    /* THE HOUSEKEEPING TROLLEY left outside 506 (Meshy's: M4), against the right-hand wall; and 508's things: Desmond's bag on
+       the floor by the bed (ending D) */
+    place('hkTrolley', WK.trolley, FL5.x + COR.x1 - 0.32, 0, FL5.z + doorZ(2) + 0.9, Math.PI / 2, { solid: [0.55, 1.2, 1.1], parent: g5 });
+    place('dbag', WK.dbag, FL5.x + RIN.x0 + 1.4, 0, FL5.z + BAYS[3][1] + 2.4, 0.4, { parent: g5 });
+    /* his own bag, open on the bed nearer the window in 304 (the opening film's room) */
+    place('bag', WK.bag, FL3.x + RIN.x0 + 3.78, 0.51, FL3.z + BAYS[1][1] + 1.3, -0.3, { parent: g3 });
+
+    /* ================================================================ THE LOBBY (its own pocket, LOB): x -5..5 of it, z -9..2.5,
+       its ceiling 3.2; polished speckled tiles, cream walls. The counter on the left with Pim's stool behind it, its bell, the
+       ledger, a desk lamp; high on the wall behind it the small Buddha on his shelf with a garland, the clock, the board of
+       keys; the television on the right-hand wall and its two sofas; the ceiling fan; the lift in the back wall; the glass
+       front onto the forecourt */
+    const LB = { x0: LOB.x - 5, x1: LOB.x + 5, z0: LOB.z - 9.0, z1: LOB.z + 2.5, h: 3.2 };
+    const COUNTER = { x0: LOB.x - 4.95, x1: LOB.x - 3.85, z0: LOB.z - 6.4, z1: LOB.z - 1.6, top: 1.08 };
+    {
+      const X = LOB.x, Z = LOB.z, H = LB.h;
+      floor(mLobbyFloor, LB.x0, LB.z0, LB.x1, LB.z1, 0);
+      ceilQ(mCeil, LB.x0, LB.z0, LB.x1, LB.z1, H);
+      wallRun(mLobbyWall, 'z', LB.x0 - 0.1, 0.2, LB.z0, LB.z1, 0, H, [], { sides: 1 });
+      wallRun(mLobbyWall, 'z', LB.x1 + 0.1, 0.2, LB.z0, LB.z1, 0, H, [], { sides: 2 });
+      /* the back wall: the lift's opening in its steel surround (its car behind, as the floors' own) */
+      const LO = [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }];
+      wallRun(mSteel, 'x', LB.z0 - 0.06, 0.12, LB.x0, LB.x1, 0, H, LO, { sides: 3, mat2: mLobbyWall });
+      archX(LB.z0, 1, X - 0.45, X + 0.45, DOOR_H, mSteel);
+      quadUV(mLiftNum, [X - 0.16, 2.2, LB.z0 + 0.03], [X + 0.16, 2.2, LB.z0 + 0.03], [X + 0.16, 2.36, LB.z0 + 0.03], [X - 0.16, 2.36, LB.z0 + 0.03]);
+      rbox(mSteelDark, X, 2.28, LB.z0 + 0.02, 0.38, 0.22, 0.02, 0.004);
+      /* its car, behind the back wall (z0 - 0.12 back 1.6), facing +z: the decision opens in it as its doors open */
+      const cz1 = LB.z0 - 0.12, cz0 = cz1 - 1.6;
+      floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002); ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
+      vquadX(mSteel, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mSteel, cz0, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
+      bar(mSteel, [X + CAR.x0 + 0.12, 0.92, cz0 + 0.05], [X + CAR.x1 - 0.12, 0.92, cz0 + 0.05], 0.016, 10);
+      quadUV(mLiftNum, [X + 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.24, cz1 - 0.01], [X + 0.12, 2.24, cz1 - 0.01]);
+      boxW(B({ color: 0xfff6e8 }), X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
+      /* THE COUNTER: a dark wood front, a black top, a raised ledge toward the lobby; the bell, the ledger, the desk lamp */
+      const C = COUNTER, cx = (C.x0 + C.x1) / 2, cz = (C.z0 + C.z1) / 2;
+      rbox(mCounterWood, cx, C.top / 2, cz, C.x1 - C.x0, C.top, C.z1 - C.z0, 0.02);
+      rbox(mCounterTop, cx + 0.05, C.top + 0.02, cz, C.x1 - C.x0 + 0.12, 0.04, C.z1 - C.z0 + 0.08, 0.01);
+      rbox(mCounterWood, C.x1 - 0.12, C.top + 0.14, cz, 0.24, 0.24, C.z1 - C.z0, 0.015);
+      solidXZ(C.x0, C.z0, C.x1, C.z1, 1.2);
+      lathe(mBrass, [[0.045, 0], [0.04, 0.02], [0.02, 0.05], [0.005, 0.06], [0.0, 0.065]], C.x1 - 0.1, C.top + 0.26, cz - 1.2, 16);
+      rbox(B({ color: 0xd8d0bc }), cx - 0.15, C.top + 0.045, cz + 0.3, 0.3, 0.012, 0.42, 0.003);
+      lathe(mBrass, [[0.07, 0], [0.06, 0.02], [0.012, 0.03], [0.012, 0.32]], cx - 0.2, C.top + 0.04, cz - 1.6, 12);
+      lathe(mLampShade, [[0.13, 0], [0.08, 0.16], [0.0, 0.16]], cx - 0.2, C.top + 0.33, cz - 1.6, 18);
+      pool(cx - 0.1, C.top + 0.05, cz - 1.4, 1.4, 1.4, 0xffb060, 0.3, { parent: gL, look: 'desk' });
+      glow(cx - 0.2, C.top + 0.4, cz - 1.6, 0.5, 0xffc070, 0.5, 'desk', gL);
+      /* Pim's stool behind it */
+      lathe(mSteelDark, [[0.2, 0], [0.04, 0.05], [0.03, 0.62], [0.18, 0.64], [0.18, 0.7], [0.0, 0.7]], C.x0 + 0.45, 0, cz + 0.4, 14);
+      /* HIGH ON THE WALL BEHIND IT: the Buddha's shelf (red cloth, a small lamp under it), the clock, the board of keys */
+      rbox(mCounterWood, LB.x0 + 0.15, 2.3, Z - 4.0, 0.3, 0.04, 0.8, 0.008);
+      rbox(B({ color: 0x8a1a16 }), LB.x0 + 0.16, 2.27, Z - 4.0, 0.31, 0.06, 0.82, 0.004);
+      for (const s of [-1, 1]) rbox(mCounterWood, LB.x0 + 0.08, 2.16, Z - 4.0 + s * 0.3, 0.14, 0.22, 0.03, 0.006);
+      place('buddha', 'e4buddha', LB.x0 + 0.17, 2.32, Z - 4.0, Math.PI / 2, { h: 0.34, parent: gL });
+      place('garland', 'w4garland', LB.x0 + 0.24, 2.33, Z - 4.0, Math.PI / 2, { h: 0.1, parent: gL });
+      pool(LB.x0 + 0.01, 2.55, Z - 4.0, 1.2, 0.9, 0xffc080, 0.35, { parent: gL, ry: Math.PI / 2, rx: 0, look: 'shelf' });
+      glow(LB.x0 + 0.2, 2.45, Z - 4.0, 0.35, 0xffd090, 0.4, 'shelf', gL);
+      flush(gL);
+      { const ck = new THREE.Group(); ck.position.set(LB.x0 + 0.02, 2.5, Z - 2.3); ck.rotation.z = -Math.PI / 2; gL.add(ck);
+        lathe(mWhite, [[0.0, 0], [0.17, 0], [0.17, 0.035], [0.0, 0.035]], 0, 0, 0, 28); flush(ck);
+        const hands = new THREE.Group(); hands.position.set(LB.x0 + 0.06, 2.5, Z - 2.3); gL.add(hands);
+        const mh = B({ color: 0x141414 });
+        const hh = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.08, 0.012), mh), mm = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.13, 0.008), mh);
+        hh.geometry.translate(0, 0.04, 0); mm.geometry.translate(0, 0.065, 0); owned.push(hh.geometry, mm.geometry);
+        const ph = new THREE.Group(), pm = new THREE.Group(); ph.add(hh); pm.add(mm); hands.add(ph, pm);
+        things.clockHands = { ph, pm }; }
+      rbox(mCounterWood, LB.x0 + 0.04, 1.7, Z - 5.3, 0.06, 0.6, 0.9, 0.006);
+      const mTags = [B({ color: 0x2a6ab0 }), B({ color: 0xb03a2a }), B({ color: 0x2a8a4a })];
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const kz = Z - 5.66 + i * 0.24, ky = 1.5 + j * 0.2;
+        bar(mBrass, [LB.x0 + 0.08, ky + 0.06, kz], [LB.x0 + 0.1, ky + 0.06, kz], 0.004, 6);
+        if ((i + j) % 3 !== 1) rbox(mTags[(i + 2 * j) % 3], LB.x0 + 0.11, ky - 0.02, kz, 0.012, 0.1, 0.05, 0.004); }
+      /* THE TELEVISION on the right-hand wall (its picture a drama's colours, its blue light on the wall and the floor) and
+         the two sofas facing it, a low table between; the ceiling fan over them */
+      const TVZ = Z - 4.0;
+      rbox(mTVBlack, LB.x1 - 0.05, 2.05, TVZ, 0.06, 0.62, 1.05, 0.01);
+      quadUV(mTV, [LB.x1 - 0.081, 1.77, TVZ + 0.5], [LB.x1 - 0.081, 1.77, TVZ - 0.5], [LB.x1 - 0.081, 2.33, TVZ - 0.5], [LB.x1 - 0.081, 2.33, TVZ + 0.5]);
+      pool(LB.x1 - 1.6, 0.006, TVZ, 3.2, 2.6, 0x7aa0ff, 0.12, { parent: gL, look: 'tv' });
+      pool(LB.x1 - 0.01, 2.0, TVZ, 2.2, 1.6, 0x7aa0ff, 0.16, { parent: gL, ry: -Math.PI / 2, rx: 0, look: 'tv' });
+      for (const [sx, ry] of [[X + 1.7, 0]]) {
+        rbox(mSofa, sx, 0.22, TVZ, 0.85, 0.24, 2.1, 0.04); rbox(mSofa, sx - 0.33, 0.6, TVZ, 0.2, 0.55, 2.1, 0.06);
+        for (const s of [-1, 1]) rbox(mSofa, sx, 0.45, TVZ + s * 1.0, 0.85, 0.24, 0.16, 0.05);
+        for (const s of [-0.5, 0.5]) rbox(mSofa, sx + 0.04, 0.4, TVZ + s * 0.92, 0.72, 0.12, 0.88, 0.05);
+        solidXZ(sx - 0.45, TVZ - 1.08, sx + 0.43, TVZ + 1.08, 0.8); }
+      rbox(mCounterWood, X + 2.9, 0.42, TVZ, 0.6, 0.04, 1.1, 0.01);
+      for (const s of [-1, 1]) for (const t of [-1, 1]) rbox(mCounterWood, X + 2.9 + s * 0.25, 0.2, TVZ + t * 0.5, 0.04, 0.4, 0.04, 0.005);
+      { const fan = new THREE.Group(); fan.position.set(X + 2.3, H - 0.45, TVZ); gL.add(fan);
+        lathe(mWhite, [[0.0, 0.0], [0.11, 0.0], [0.12, 0.08], [0.02, 0.12], [0.02, 0.45], [0.0, 0.45]], 0, 0, 0, 16); flush(fan);
+        const blades = new THREE.Group(); blades.position.set(X + 2.3, H - 0.45, TVZ); gL.add(blades);
+        for (let i = 0; i < 3; i++) { const bl = new THREE.Group(); bl.rotation.y = i * 2 * Math.PI / 3; blades.add(bl); rbox(mWhite, 0.42, 0.0, 0, 0.62, 0.012, 0.12, 0.004); flush(bl); }
+        things.fan = blades; }
+      /* the downlights' pools on the floor (the lobby's own light at night) */
+      const mDown = B({ color: 0xfff6e8 });
+      for (const [px, pz] of [[X - 2.2, Z - 2.0], [X + 0.5, Z - 1.0], [X - 0.5, Z - 6.0], [X + 2.5, Z - 6.8]]) {
+        pool(px, 0.006, pz, 2.4, 2.4, 0xfff0d8, 0.14, { parent: gL, look: 'lobby' });
+        boxW(mDown, px, H - 0.004, pz, 0.14, 0.008, 0.14, 32); }
+      /* THE GLASS FRONT (z1): aluminium frames, the two glass doors in its middle, the kick plates */
+      vquadZ(mGlass, LB.z1, LB.x0, LB.x1, 0.12, 2.6, -1);
+      for (const xx of [LB.x0 + 0.04, X - 2.6, X - 1.0, X, X + 1.0, X + 2.6, LB.x1 - 0.04]) boxW(mAlu, xx, 1.3, LB.z1, 0.06, 2.6, 0.08, 63);
+      boxW(mAlu, X, 2.62, LB.z1, LB.x1 - LB.x0, 0.06, 0.1, 63); boxW(mAlu, X, 0.06, LB.z1, LB.x1 - LB.x0, 0.12, 0.08, 63);
+      boxW(mLobbyWall, X, 2.9, LB.z1, LB.x1 - LB.x0, 0.6, 0.14, 1 | 2);
+      for (const s of [-1, 1]) bar(mAlu, [X + s * 0.12, 0.85, LB.z1 + 0.05], [X + s * 0.12, 1.45, LB.z1 + 0.05], 0.012, 8);
+      flush(gL);
+    }
+
+    /* ================================================================ THE STREET AT NIGHT (the opening, the dawns): the hotel's
+       narrow face of six storeys (its windows, a few lit, an air conditioner under some; its sign), its canopy and forecourt;
+       the spirit house at its door (Meshy's, made from photographs: M4); the motorbikes, the soi dog asleep; the road; across
+       it the minimart open all night, its light spilling on the pavement, the shophouses either side shuttered; the poles
+       and their sagging lines; the sodium lamps. Generic words only (v9.3) */
+    const ST = { kerb: LOB.z + 5.0, road: [LOB.z + 5.0, LOB.z + 12.0], far: LOB.z + 12.0, mart: LOB.z + 14.5 };
+    {
+      const X = LOB.x, Z = LOB.z;
+      /* the forecourt and the near pavement; the kerb; the road and its middle line; the far pavement */
+      floor(mPave, X - 30, Z + 2.5, X + 30, ST.kerb, 0);
+      boxW(mKerb, X, -0.075, ST.kerb, 60, 0.15, 0.2, 1 | 16);
+      floor(mAsphalt, X - 30, ST.road[0], X + 30, ST.road[1], GY_ROAD);
+      for (let x = -28; x < 28; x += 4) floor(mLine, X + x, Z + 8.45, X + x + 2, Z + 8.55, GY_ROAD + 0.004);
+      floor(mPave, X - 30, ST.far, X + 30, Z + 40, 0);
+      boxW(mKerb, X, -0.075, ST.far, 60, 0.15, 0.2, 2 | 16);
+      /* the hotel's face: six storeys over its glass front, the canopy over the door, the windows of the rooms above */
+      const FH = 3.6 + 5 * 3.0;
+      boxW(mFacade, X, 3.2 + (FH - 3.2) / 2, Z + 2.55, 10.2, FH - 3.2, 0.1, 1);
+      boxW(mFacade, X, FH + 0.4, Z + 2.55, 10.4, 0.8, 0.3, 1 | 16);
+      const rwin = rng(53301);
+      for (let f = 0; f < 5; f++) for (let i = 0; i < 4; i++) {
+        const wx = X - 3.75 + i * 2.5, wy = 3.6 + f * 3.0 + 0.9, lit = rwin() < 0.3;
+        vquadZ(lit ? mTownLit : mGlass, Z + 2.62, wx - 0.6, wx + 0.6, wy, wy + 1.3, 1);
+        boxW(mAlu, wx, wy - 0.03, Z + 2.64, 1.3, 0.06, 0.1, 63); boxW(mAlu, wx, wy + 1.33, Z + 2.64, 1.3, 0.06, 0.1, 63);
+        if (rwin() < 0.6) { rbox(mWhite, wx + 0.75, wy - 0.25, Z + 2.85, 0.6, 0.42, 0.3, 0.02); quadUV(mACFace, [wx + 0.45, wy - 0.46, Z + 3.004], [wx + 1.05, wy - 0.46, Z + 3.004], [wx + 1.05, wy - 0.04, Z + 3.004], [wx + 0.45, wy - 0.04, Z + 3.004]); }
+      }
+      /* the canopy over the door and its downlights */
+      rbox(mFacade, X, 3.25, Z + 3.6, 4.4, 0.14, 2.2, 0.02);
+      const mCanopyDown = B({ color: 0xfff0d0 });
+      for (const s of [-1, 0, 1]) { boxW(mCanopyDown, X + s * 1.4, 3.17, Z + 4.1, 0.12, 0.008, 0.12, 32); pool(X + s * 1.4, 0.006, Z + 4.1, 2.2, 2.2, 0xffe0b0, 0.16, { parent: gL, look: 'street' }); }
+      /* THE SIGN: a lit box up the face's right-hand edge (HOTEL, its letters one under another), and the Thai word under it
+         (drawn here into a picture, never a phone's font: R49's rule; until its picture is made it is the box alone) */
+      const signC = (() => { const [c, x] = wCanvas(128, 640); x.fillStyle = '#f4ecd8'; x.fillRect(0, 0, 128, 640);
+        x.fillStyle = '#9a1e18'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 96px Arial, Helvetica, sans-serif';
+        'HOTEL'.split('').forEach((ch, i) => x.fillText(ch, 64, 70 + i * 120)); x.strokeStyle = '#9a1e18'; x.lineWidth = 8; x.strokeRect(6, 6, 116, 628); return c; })();
+      const mSign = B({ map: tex(done(THREE, signC, false)) });
+      rbox(mSteelDark, X + 4.6, 10.5, Z + 3.1, 0.18, 5.2, 1.05, 0.02);
+      quadUV(mSign, [X + 4.505, 8.0, Z + 3.6], [X + 4.505, 8.0, Z + 2.6], [X + 4.505, 13.0, Z + 2.6], [X + 4.505, 13.0, Z + 3.6]);
+      quadUV(mSign, [X + 4.695, 8.0, Z + 2.6], [X + 4.695, 8.0, Z + 3.6], [X + 4.695, 13.0, Z + 3.6], [X + 4.695, 13.0, Z + 2.6]);
+      glow(X + 4.6, 10.5, Z + 3.1, 7.0, 0xffd8b0, 0.16, 'street', gL);
+      /* the neighbours: two- and three-storey shophouses, their shutters down for the night */
+      for (const [x0, x1, fl] of [[X - 17, X - 5.1, 3], [X + 5.1, X + 17, 2]]) {
+        const hh = 3.4 + (fl - 1) * 3.2;
+        boxW(mShopFace, (x0 + x1) / 2, hh / 2, Z + 2.5, x1 - x0, hh, 0.2, 1);
+        vquadZ(mShutter, Z + 2.62, x0 + 0.3, x1 - 0.3, 0, 2.8, 1);
+        boxW(mShopFace, (x0 + x1) / 2, hh + 0.3, Z + 2.5, x1 - x0, 0.6, 0.3, 1 | 16);
+        for (let f = 1; f < fl; f++) for (let wx = x0 + 1.5; wx < x1 - 1; wx += 3) vquadZ(rwin() < 0.25 ? mTownLit : mTown, Z + 2.62, wx, wx + 1.4, 3.4 + (f - 1) * 3.2 + 0.9, 3.4 + (f - 1) * 3.2 + 2.2, 1);
+      }
+      /* ACROSS THE ROAD: the minimart (its glass front lit white, the shelves behind it, its sign band, its light on the
+         pavement) and the shophouses either side of it, shuttered */
+      { const mx0 = X - 6, mx1 = X + 2, z = ST.mart;
+        vquadZ(mMartIn, z + 0.6, mx0 + 0.2, mx1 - 0.2, 0, 2.7, -1);
+        vquadZ(mGlass, z, mx0, mx1, 0.1, 2.7, -1);
+        for (let xx = mx0; xx <= mx1 + 0.01; xx += 2) boxW(mAlu, xx, 1.4, z, 0.06, 2.8, 0.08, 63);
+        const bandC = (() => { const [c, x] = wCanvas(512, 64); x.fillStyle = '#f4f6f0'; x.fillRect(0, 0, 512, 64); x.fillStyle = '#1f8a3a'; x.fillRect(0, 44, 512, 20);
+          x.fillStyle = '#1f6a3a'; x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MINI MART  24 HR', 256, 24); return c; })();
+        quadUV(B({ map: tex(done(THREE, bandC, false)) }), [mx1, 2.85, z - 0.02], [mx0, 2.85, z - 0.02], [mx0, 3.45, z - 0.02], [mx1, 3.45, z - 0.02]);
+        boxW(mShopFace, (mx0 + mx1) / 2, 4.6, z + 0.1, mx1 - mx0, 3.2, 0.2, 2);
+        pool((mx0 + mx1) / 2, 0.006, z - 1.6, 9, 4.2, 0xf0f6ff, 0.3, { parent: gL, look: 'street' });
+        pool((mx0 + mx1) / 2, GY_ROAD + 0.006, z - 4.6, 10, 4, 0xf0f6ff, 0.12, { parent: gL, look: 'street' });
+        for (const [x0, x1] of [[X - 18, mx0], [mx1, X + 18]]) {
+          boxW(mShopFace, (x0 + x1) / 2, 3.2, z + 0.1, x1 - x0, 6.4, 0.2, 2);
+          vquadZ(mShutter, z - 0.02, x0 + 0.3, x1 - 0.3, 0, 2.8, -1); } }
+      /* THE POLES along the far kerb, the lines sagging between them, a sodium lamp on each */
+      const poles = [-18, -6, 6, 18].map(x => [X + x, ST.far - 0.4]);
+      for (const [px, pz] of poles) { post(mPole, px, pz, 0.14, 0, 9.0, 8, 0.1); bar(mPole, [px, 8.6, pz], [px, 8.6, pz - 1.2], 0.05, 6);
+        lathe(mSteelDark, [[0.0, 0], [0.18, 0.02], [0.2, 0.08], [0.0, 0.1]], px, 8.45, pz - 1.3, 12);
+        pool(px, GY_ROAD + 0.008, pz - 3.0, 9, 9, 0xffa040, 0.22, { parent: gL, look: 'street' });
+        glow(px, 8.4, pz - 1.3, 1.6, 0xffb050, 0.8, 'street', gL); }
+      for (let i = 0; i < poles.length - 1; i++) for (const [dy, dz] of [[8.9, 0], [8.7, 0.25], [8.5, -0.25]]) {
+        const [ax, az] = poles[i], [bx2, bz] = poles[i + 1], N = 8;
+        for (let k = 0; k < N; k++) { const u0 = k / N, u1 = (k + 1) / N, sag = (u) => -0.9 * 4 * u * (1 - u);
+          bar(mWire, [ax + (bx2 - ax) * u0, dy + sag(u0), az + dz], [ax + (bx2 - ax) * u1, dy + sag(u1), az + dz], 0.012, 4); } }
+      /* a line across the road to the hotel's face */
+      for (let k = 0; k < 8; k++) { const u0 = k / 8, u1 = (k + 1) / 8, sag = (u) => -0.7 * 4 * u * (1 - u), a = [X - 6, 8.7, ST.far - 0.4], b = [X - 4.8, 9.5, Z + 2.7];
+        bar(mWire, lp3(a, b, u0).map((v, j) => j === 1 ? v + sag(u0) : v), lp3(a, b, u1).map((v, j) => j === 1 ? v + sag(u1) : v), 0.012, 4); }
+      flush(gL);
+      /* the motorbikes parked along the forecourt and by the minimart (each its own paint), the dog asleep by the door */
+      place('moto1', 'e4moto', X - 4.2, 0, Z + 4.3, -0.35, { parent: gL });
+      place('moto2', 'e4moto', X - 3.3, 0, Z + 4.35, -0.3, { parent: gL });
+      place('moto3', 'e4moto', X - 4.5, 0, ST.mart - 1.4, Math.PI - 0.2, { parent: gL });
+      place('dog', 'e4dog', X + 2.1, 0, Z + 4.4, 2.2, { parent: gL, h: 0.32 });
+      /* THE SPIRIT HOUSE on its post at the forecourt's right-hand corner, facing the street (Meshy's, from photographs: M4) */
+      place('spirit', WK.spirit, X + 3.4, 0, Z + 3.9, 0, { parent: gL });
+      pool(X + 3.4, 0.008, Z + 4.1, 2.0, 2.0, 0xffb060, 0.3, { parent: gL, look: 'spirit' });
+    }
+
+    /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):
+       what each shows of the painted light; `worldLight(what, k)` sets one light from a film or the play (null gives it back).
+       The rooms' lamps and ceiling lights by their own names (r304Lamp, r304Light, r508Light, r214Lamp, r214Light) */
+    const LOOKS_ON = {
+      ROOM:   { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1 },
+      HALL:   { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1 },
+      LOBBY:  { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1 },
+      STREET: { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1 },
+      DAWN:   { r304Lamp: 0, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 0, lobby: 0.5, desk: 0.6, shelf: 1, tv: 0.6, street: 0.25, spirit: 1 }
+    };
+    let lookNameW = 'ROOM';
+    const lookOver = {};
+    function lightK(what) { const L = LOOKS_ON[lookNameW] || {}; return lookOver[what] != null ? lookOver[what] : (L[what] != null ? L[what] : 1); }
+    function worldLook(name) {
+      if (!LOOKS_ON[name]) return false;
+      lookNameW = name;
+      for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
+      return true;
+    }
+    function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
+    const BG_OF = Object.fromEntries(Object.entries(PRESETS).map(([n, P]) => [P.bg, n]));
+
+    /* ================================================================ THE CLOCK over the counter (the plan's 5: 11:40 when the
+       knock comes; after midnight in the lobby) and the ceiling fan's turn (`fanAt`: play turns it on its own clock, a film on
+       its: a pure function of the time given, v6.4) */
+    let clockText = '11:58';
+    function wallClockAt(text) {
+      clockText = text; const mm = /^(\d+):(\d+)$/.exec(String(text)); if (!mm || !things.clockHands) return;
+      const h = +mm[1], m = +mm[2];
+      things.clockHands.pm.rotation.x = 2 * Math.PI * m / 60;
+      things.clockHands.ph.rotation.x = 2 * Math.PI * ((h % 12) + m / 60) / 12;
+    }
+    function fanAt(t) { if (things.fan) things.fan.rotation.y = -t * 5.2; }
+
+    /* ================================================================ THE WORLD'S OWN TICK: run by the renderer before each
+       drawing of the scene, so it sees the lens the frame is drawn from, in play and in a film alike: each place drawn only
+       while the lens stands in it, and the look following the sky */
+    const _camW = new THREE.Vector3();
+    let pocketW = '';
+    function worldTick(cam) {
+      cam.getWorldPosition(_camW);
+      const at = _camW.x > 100 ? '2' : _camW.z > 30 ? 'L' : _camW.z < -30 ? '5' : '3';
+      if (at !== pocketW) { pocketW = at; gL.visible = at === 'L'; g2.visible = at === '2'; g5.visible = at === '5'; g3.visible = at === '3'; }
+      const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
+      if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
+    }
+    /* (R50's code review, F1 of chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it back while it
+       is the head: d_play.js) */
+    const prevBR = scene.onBeforeRender;
+    const worldBR = function (r, s, cam, rt) {
+      if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
+      try { worldTick(cam); } catch (e) { console.warn('e5c3 worldTick', e); }
+      return prevBR.call(this, r, s, cam, rt);
+    };
+    scene.onBeforeRender = worldBR;
+    worldLook('ROOM');
+
+    /* the world as a run begins (and as reset() puts it back): every door shut but the lifts', every tube on, the curtains
+       still, the lift's number at 3 */
+    function worldRest() {
+      doorOpen(3, 304, 0); doorOpen(5, 508, 0);
+      liftDoors(3, 1); liftDoors(5, 1); liftDoors('L', 0);
+      liftCall(3, false); liftCall(5, false);
+      tubesAll(3, 1); tubesAll(5, 1);
+      for (const n of Object.keys(ROOMS)) curtainsAt(n, 0);
+      liftNum('3'); wallClockAt('11:40'); fanAt(0);
+      for (const k of Object.keys(lookOver)) delete lookOver[k];
+      worldLook('ROOM');
+    }
+    /* (the lobby's lift is a floor of FLOORS too, for liftDoors: its leaves made here like the floors' own) */
+    {
+      const X = LOB.x, zl = LB.z0;
+      const doorsG = new THREE.Group(); gL.add(doorsG);
+      const lL = new THREE.Group(), lR = new THREE.Group(); doorsG.add(lL, lR);
+      for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mSteel, X + s * 0.225, DOOR_H / 2, zl - 0.06, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
+      const sol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl - 0.06);
+      FLOORS.L = { F: 'L', P: LOB, G: gL, tubes: [], doors: {}, lift: { lL, lR, sol, k: -1, btn: B({ color: 0x504a40 }) } };
+    }
+    worldRest();
+
+    /* ================================================================ WHERE EACH PHASE PUTS HIM AND THE PEOPLE (the plan's 5:
+       each phase a save, a Continue lands at its start). `at` is where he stands at the phase's start (ry the lens's turn: 0
+       looks -z); a person's station is where that person is while the phase is played (null: not in the place) */
+    const Z5 = FL5.z;
+    const STATION = {
+      /* his room, before the knock: Desmond not here yet */
+      room:    { at: { x: WORLD_AT.spawn.x, z: WORLD_AT.spawn.z, ry: WORLD_AT.spawn.ry }, desmond: null, pim: null, lily: null },
+      /* the door open: he inside it, Desmond in the corridor before it, facing in */
+      knock:   { at: { x: FL3.x + 1.55, z: FL3.z + doorZ(1), ry: Math.PI / 2 }, desmond: { x: FL3.x + 0.05, z: FL3.z + doorZ(1) + 0.15, ry: Math.PI / 2 }, pim: null, lily: null },
+      /* out of the lift on the fifth floor: Desmond a step ahead, going toward 508 */
+      fifth:   { at: { x: FL5.x, z: Z5 + CAR.z0 + 0.7, ry: 0 }, desmond: { x: FL5.x + 0.15, z: Z5 + 1.6, ry: Math.PI }, pim: null, lily: null },
+      /* BACK AWAY: he before 508, looking at its doorway; Desmond at the lift, jabbing its button */
+      retreat: { at: { x: FL5.x + 0.05, z: Z5 + doorZ(3) + 2.0, ry: -0.42 }, desmond: { x: FL5.x + 0.45, z: Z5 + COR.zl - 0.45, ry: Math.PI }, pim: null, lily: null },
+      /* the lobby's lift as its doors open: he and Desmond in it, looking out; Pim at her counter */
+      lift:    { at: { x: LOB.x - 0.2, z: LB.z0 - 0.95, ry: Math.PI }, desmond: { x: LOB.x + 0.42, z: LB.z0 - 1.05, ry: 0 }, pim: { x: COUNTER.x0 + 0.45, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 }, lily: null },
+      /* (the films' own: the lobby at night with Pim at the counter) */
+      lobby:   { pim: { x: COUNTER.x0 + 0.45, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 } }
+    };
+    /* THE FILMS' PLACES (the plan's 10): an eye and the point it looks at */
+    const FILMPLACE = {
+      street:  { eye: [LOB.x + 1.2, GY_ROAD + 1.55, ST.mart - 1.2], at: [LOB.x + 0.6, 5.0, LOB.z + 2.5] },        // across the road at the minimart's door
+      spirit:  { eye: [LOB.x + 3.0, 1.45, LOB.z + 5.6], at: [LOB.x + 3.4, 1.25, LOB.z + 3.9] },                   // the spirit house at its own height
+      glass:   { eye: [LOB.x - 0.7, 1.5, LOB.z + 4.0], at: [LOB.x - 4.0, 1.25, LOB.z - 4.0] },                    // through the glass: Pim at the counter, the television's light
+      liftUp:  { eye: [FL3.x, EYE, FL3.z + CAR.z1 - 0.35], at: [FL3.x, 2.2, FL3.z + COR.zl] },                    // in the car, its number over the doors
+      room:    { eye: [FL3.x + 5.3, EYE, FL3.z - 2.9], at: [FL3.x + 3.2, 0.7, FL3.z - 5.6] },                     // 304: the beds, his bag, the lamp
+      window:  { eye: [FL3.x + 5.0, EYE, FL3.z - 4.4], at: [FL3.x + 30, 3.0, FL3.z - 10] },                       // 304's window: the town and the far chedi
+      door508: { eye: [FL5.x - 0.2, EYE, Z5 + doorZ(3) + 1.8], at: [FL5.x + 0.95, 1.3, Z5 + doorZ(3)] },          // before 508's door
+      hall5:   { eye: [FL5.x, EYE, Z5 + 2.4], at: [FL5.x, 1.4, Z5 + COR.ze] },                                    // down the fifth floor from the lift
+      car5:    { eye: [FL5.x - 0.2, EYE, Z5 + CAR.z1 - 0.45], at: [FL5.x, 1.5, Z5 + COR.zl - 1.0] },              // in the car on the fifth floor, looking out
+      carL:    { eye: [LOB.x - 0.2, EYE, LB.z0 - 1.1], at: [LOB.x - 2.0, 1.35, LOB.z - 4.0] },                    // the lobby's car, its doors opening on Pim
+      counter: { eye: [LOB.x - 2.4, EYE, LOB.z - 3.0], at: [COUNTER.x0 + 0.45, 1.4, LOB.z - 3.6] },               // at the counter
+      sofas:   { eye: [LOB.x - 0.4, 1.35, LOB.z - 1.2], at: [LOB.x + 1.7, 0.75, LOB.z - 4.0] },                    // the lobby at one in the morning
+      corner:  { eye: [LOB.x + 3.6, 1.25, LOB.z - 0.6], at: [LOB.x + 3.2, 0.8, LOB.z - 7.0] },                     // the breakfast corner (D)
+      r214:    { eye: [R214.x + 5.3, EYE, R214.z - 2.9], at: [R214.x + 3.2, 0.7, R214.z - 5.6] },                  // 214, the light on
+      r508:    { eye: [FL5.x + 1.6, EYE, Z5 + doorZ(3)], at: [FL5.x + 5.0, 1.1, Z5 + doorZ(3) + 1.2] }             // inside 508 (D)
+    };
+    /* where the walk test starts from (the spawn and the fifth floor's lift, where the ride up puts him), what he may walk
+       in (stage.keepIn: his room, the third floor's corridor and lift, the fifth floor's), and the grounds a phase changes */
+    const ARRIVALS = [{ what: 'the fifth floor, out of the lift', x: STATION.fifth.at.x, z: STATION.fifth.at.z },
+                      { what: "the lobby's lift (the lift's film carries him down)", x: STATION.lift.at.x, z: STATION.lift.at.z }];
+    /* (the decision's anchor is behind a scene change: reached from the fifth floor's lift, the film the teleport) */
+    const PILE_VIA = { what: "the fifth floor's lift (its film carries him down to the lobby's)", x: STATION.fifth.at.x, z: STATION.fifth.at.z };
+    const KEEP = { what: 'the two floors he walks (304, the corridors, the lifts)', boxes: [
+      { minX: FL3.x + COR.x0, maxX: FL3.x + COR.x1, minZ: FL3.z + COR.ze, maxZ: FL3.z + CAR.z1 },
+      { minX: FL3.x + COR.x1, maxX: FL3.x + RIN.x0, minZ: FL3.z + doorZ(1) - DOOR_W / 2, maxZ: FL3.z + doorZ(1) + DOOR_W / 2 },
+      { minX: FL3.x + RIN.x0, maxX: FL3.x + RIN.x1, minZ: FL3.z + BAYS[1][1] + 0.06, maxZ: FL3.z + BAYS[1][0] - 0.06 },
+      { minX: FL5.x + COR.x0, maxX: FL5.x + COR.x1, minZ: FL5.z + COR.ze, maxZ: FL5.z + CAR.z1 },
+      { minX: LOB.x + CAR.x0, maxX: LOB.x + CAR.x1, minZ: LB.z0 - 0.12 - 1.6, maxZ: LB.z0 + 0.6 } ] };
+    /* (the later grounds: c_play.js fills `enter`, as the play's phases put the world there) */
+    const GROUNDS = [];
+    /* the sky stands where the lens is (each pocket its own) */
+    function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
+    /* (the world's hotspots are the play's: c_play.js hotspots) */
+    function worldHotspots(list) { return list; }
+    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
+                    clock: wallClockAt, fanAt, FLOORS, ROOMS,
+                    place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
+                    state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
+                                    doors: { '304': FLOORS[3].doors['304'].k, '508': FLOORS[5].doors['508'].k },
+                                    lifts: { 3: FLOORS[3].lift.k, 5: FLOORS[5].lift.k, L: FLOORS.L.lift.k } }) };
+
+    /* ====================================================== THE DRAWN SURFACES' HELPERS (chapter 3's own, as episode 4 and
+       episode 5's chapters have them) */
+//@@COPY 5050-5056 :: function rng(seed)

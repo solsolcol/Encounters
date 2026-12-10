@@ -1,0 +1,669 @@
+    /* ================================================================ THE PLAY (masters/v31.0/parts/c_play.js: the plan's 5 and
+       6, its 7)
+       THE PHASES (the plan's 5: each a save): room -> knock -> fifth -> retreat -> lift.
+         room     HIS ROOM, 304, "Settled in": a quiet while (the window, the town and the far chedi, the air conditioner's
+                  rattle, the tokay outside); then BANGING on his door. "Open the door." (a press: it opens as he reaches it)
+         knock    "Brother, please come": Desmond in the corridor; his line and Zavier's; "Go with Desmond to his room." (the
+                  lift marked); Desmond walks ahead to the lift; in the car (a press: "Get in the lift"), the doors close,
+                  the numbers climb 3, 4, 5 while they talk; the doors open on the fifth floor (the car on the fifth floor:
+                  the same car, a world away, its doors shut while it changes: nothing is seen)
+         fifth    "The fifth floor": Desmond walks ahead, slower, stops short of 508, holds out the key (it floats across:
+                  R17), his line; "Open Desmond's door." (a press): THE DOOR's film (`door`, unskippable the first time),
+                  `retreat` booked before it
+         retreat  BACK AWAY (the plan's 6): its instructions and START (the briefing-only kind, its own picture `blow`); then
+                  play: back down the corridor to the lift, the rushes, BLOW (the chapter's button), the shove (the
+                  eighty-fifth seam), the lift's numbers climbing; "Get in the lift." (a press) and THE LIFT's film, `lift`
+                  booked before it
+         lift     the decision (the plan's 7), opened as the lobby's lift doors open; opened again from the lift's panel
+       A Continue lands at the START of its phase, and what was done rides the phase string. The phase string is the save's
+       only receipt (v7.3). */
+    const W = DATA.words;
+    const PHASES = ['room', 'knock', 'fifth', 'retreat', 'lift'];
+    /* THE RECEIPTS a phase can carry on the phase string:
+         room   k the knock heard (a Continue after it: the order to open stands at once)
+         knock  r the ride under way (a Continue lands at the door again: the lines and the walk are the phase)
+         fifth  g the key given (a Continue: the key in hand, the order to open stands) */
+    const RECEIPTS = { room: ['k'], knock: ['r'], fifth: ['g'], retreat: [], lift: [] };
+    const play = { run: 0, busy: false, found: new Set() };
+    let phase = null, booted = false, decOpen = false, lookName = 'ROOM';
+    const live = (run) => alive && run === play.run;
+    const myX = () => yaw.position.x, myZ = () => yaw.position.z;
+    const distTo = (x, z) => Math.hypot(myX() - x, myZ() - z);
+
+    function mark() { return (RECEIPTS[phase] || []).filter(c => play.found.has(c)).join(','); }
+    function readMark(p0) {
+      const [p1, tag = ''] = String(p0 || '').split(':');
+      const p = PHASES.includes(p1) ? p1 : 'room', f = new Set(tag.split(',').filter(Boolean));   // (a chapter-start save, no phase, begins in his room)
+      return { p, found: RECEIPTS[p].filter(c => f.has(c)) };
+    }
+    function saveMark() { if (kit) kit.setPhase(phase + ':' + mark()); }
+    function got(c) { play.found.add(c); saveMark(); }
+    /* A PHASE BOOKED: the phase string says it from now, with nothing done in it yet; the order that was up is done, and the
+       new phase's order waits for whatever hands off to it (v21.21) */
+    function book(p) {
+      phase = p; play.found = new Set();
+      if (kit) { kit.setPhase(p + ':'); kit.objective(null); kit.waypoint(null); if (kit.visionUrge) kit.visionUrge(false); }
+      strain.urge = false;
+    }
+
+    /* ---------------------------------------------------------------- the light of each phase (the chapter's own presets) */
+    const LOOK_OF = { room: 'ROOM', knock: 'HALL', fifth: 'HALL', retreat: 'HALL', lift: 'LOBBY' };
+    function lookAt0(name, secs = 0) { lookName = name; worldLook(name); if (kit && kit.daylight) kit.daylight(PRESETS[name] || HALL, secs); }
+
+    /* ---------------------------------------------------------------- the chapter's clock and its one voice at a time
+       (chapter 3's queue, as episode 4 and episode 5's chapters copy it). The clock runs in play only, on wall time, so a
+       panel stands it still while a voice plays on (v21.21); the line queue and every timer of the play run on it. */
+    const dayClock = { t: 0 };
+    const todo = [];
+    function after(secs, fn) { todo.push({ at: dayClock.t + secs, fn }); todo.sort((a, b) => a.at - b.at); }
+    function runTodo() { while (todo.length && todo[0].at <= dayClock.t) todo.shift().fn(); }
+    function dropTodo() { todo.length = 0; }
+    const heard = new Set();
+    const speak = { until: 0, pending: null, voiceTo: 0 };
+    function speakReset() { speak.until = 0; speak.pending = null; speak.voiceTo = 0; }
+    const lineBusy = () => dayClock.t < speak.until || !!speak.pending || lineQ.length > 0;
+    /* A LINE WHOSE TAKE HAS NOT LANDED IS SHOWN: its words at the foot of the screen for its length, under who says them */
+    function showLine(name) {
+      const L = LINES[name];
+      if (!L || !kit || !kit.captions) return;
+      kit.captions([{ at: 0, end: (SECS[name] || 2.5) + 0.4, text: L[2], sub: WHO[L[0]] || '' }]);
+    }
+    /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at the lens */
+    const SPEAKER = { ds: () => cast.desmond, pm: () => cast.pim, ly: () => cast.lily };
+    function speakerStarts(name) {
+      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+      const P = f(); if (!P || !P.ready || P.hidden) return;
+      if (P.talkTake && !walkerOf(P)) talk(P, SECS[name] || 2.5);
+      gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
+      after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null, { secs: 1.0 }); });
+    }
+    /* A LINE IS A BEAT, HEARD OR NOT (e3c3's law): a muted game speaks it silently on its own length; a line with no take
+       yet (not in VOICED) is shown at once; a voiced line whose bytes have not landed is held a while and then shown, so a
+       beat chained on a line never stops */
+    function sayLine(name, vol = 1, onStart, pan) {
+      if (dayClock.t < speak.until) return false;
+      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (onStart) onStart(); };
+      if (!VOICED.has(name)) { start(true); return true; }
+      if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
+      if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
+      speak.pending = { name, vol, start, pan, give: dayClock.t + 6.0 };
+      speak.until = dayClock.t + 0.2;
+      return true;
+    }
+    function runSpeak() {
+      const q = speak.pending;
+      if (!q || dayClock.t < speak.until) return;
+      if (soundOff && soundOff()) { speak.pending = null; q.start(false); return; }
+      if (dayClock.t > q.give) { speak.pending = null; q.start(true); return; }
+      if (worldSfx(q.name, q.vol, 1, q.pan)) { speak.pending = null; q.start(false); }
+      else speak.until = dayClock.t + 0.2;
+    }
+    const lineQ = [];
+    function queueLine(name, onStart, vol = 1, pan = 0) { lineQ.push({ name, onStart, vol, pan }); }
+    function queueFn(fn) { lineQ.push({ fn }); }
+    function queueGap(gap) { lineQ.push({ gap }); }
+    function runQueue() {
+      if (!lineQ.length || speak.pending || dayClock.t < speak.until) return;
+      const q = lineQ.shift();
+      if (q.fn) { q.fn(); return; }
+      if (q.gap) { speak.until = dayClock.t + q.gap; return; }
+      sayLine(q.name, q.vol, q.onStart, q.pan);
+    }
+    /* a line of the script, by its key; a person's line heard from where they stand */
+    function say(name) { if (!LINES[name]) console.warn('e5c3: no line ' + name + ' in the script'); queueLine(name); }
+    function sayFrom(P, name) { if (!LINES[name]) console.warn('e5c3: no line ' + name + ' in the script'); queueLine(name, null, 1, P && P.group ? panTo(P.group.position.x, P.group.position.z) : 0); }
+    /* what follows the lines now queued, once every one of them is done (v21.21); dropped if the phase has been left */
+    function andThen(fn) { const run = play.run; queueFn(() => { if (live(run)) fn(); }); }
+
+    /* ---------------------------------------------------------------- the orders (one at a time, after the lines that
+       hand off to them: v21.21; COMPLETE only for what he did: v8.7), each marked where it lives (v14.8) */
+    function objectiveFor(opts) {
+      if (!kit || play.busy) return;
+      let o = null, wp = null;
+      if (phase === 'room' && play.found.has('k')) { o = W.objDoor; wp = SPOT.door304; }
+      else if (phase === 'knock') { o = W.objLift; wp = SPOT.lift3; }
+      else if (phase === 'fifth' && play.found.has('g')) { o = W.objOpen508; wp = SPOT.door508; }
+      kit.objective(o, opts);
+      kit.waypoint(wp);
+    }
+
+    /* ---------------------------------------------------------------- a film from play, and what it hands to. A film
+       the engine will not play (not in play, or no such film) costs the film, never the story: its hand-off runs */
+    function film(key, next, o = {}) {
+      const run = play.run, go = () => { if (live(run)) next(); };
+      if (!kit || !kit.film || !kit.film(key, Object.assign({ onDone: go, layFirst: true }, o))) go();
+    }
+
+    /* ================================================================ WHERE HE IS AND WHAT HE PRESSES (each mark at the
+       height it is read at: v7.5; each a press on the thing itself: v14.7) */
+    const SPOT = {
+      door304: { x: FL3.x + COR.x1 + COR.wall + 0.25, y: 1.3, z: FL3.z + doorZ(1) },
+      lift3:   { x: FL3.x, y: 1.4, z: FL3.z + COR.zl - 0.2 },
+      door508: { x: FL5.x + COR.x1 - 0.12, y: 1.3, z: FL5.z + doorZ(3) },
+      lift5:   { x: FL5.x, y: 1.4, z: FL5.z + COR.zl - 0.2 },
+      panel:   { x: LOB.x, y: 1.3, z: LB.z0 - 0.4 }
+    };
+    const _hv = new THREE.Vector3();
+    /* a mark pressed as the thing itself (a tap or a click within a share of the screen of where it is drawn) */
+    const markHit = (posF, frac = 0.09) => function (x, y) {
+      const p = posF(), r = Math.min(innerWidth, innerHeight) * frac;
+      camera.updateMatrixWorld();
+      _hv.set(p.x, p.y, p.z).project(camera);
+      return _hv.z < 1 && Math.hypot(x - (_hv.x * 0.5 + 0.5) * innerWidth, y - (-_hv.y * 0.5 + 0.5) * innerHeight) < r;
+    };
+
+    /* ================================================================ R17 (CLAUDE.md, "A HAND IS SHOWN ONLY WHERE IT CAN BE
+       SHOWN RIGHT"): NO HAND OF HIS IS DRAWN. What he carries floats in the hands' own scene (the lens's frame), found once
+       through the engine's right arm, as episode 5's chapters float theirs (flRoot, flShow, flPutAway); his arms are kept out
+       of the hands' root while the chapter plays (flNoArms) and given back as it is left */
+    const FL = { root: null, hid: new Set(), rootVis: null, held: new Map() };
+    const FLOAT53 = { key: { at: [0.04, -0.12, -0.42], tilt: -0.35 }, phone: { at: [0.03, -0.10, -0.40], tilt: -0.9 } };
+    function flRoot() {
+      if (FL.root) return FL.root;
+      if (!kit || !kit.hold) return null;
+      const a = new THREE.Group(); kit.hold(a, { hand: 'right', bare: true });
+      let q = a; while (q.parent && !q.parent.isScene) q = q.parent;
+      kit.hold(null, { hand: 'right' });
+      if (q !== a && q.parent && q.parent.isScene && q.parent !== scene) FL.root = q;
+      return FL.root;
+    }
+    const hasLight = (c) => { let y = false; c.traverse(q => { if (q.isLight) y = true; }); return y; };
+    function flShow(g, A, k) {
+      const root = flRoot(); if (!root || !g || !A) return;
+      if (g.parent !== root) root.add(g);
+      if (FL.rootVis == null) FL.rootVis = root.visible;
+      root.visible = true; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0);
+      const mine = new Set(FL.held.keys());
+      for (const c of root.children) if (!mine.has(c) && c.visible && !hasLight(c)) { FL.hid.add(c); c.visible = false; }
+      g.visible = k > 0.001;
+      g.position.set(A.at[0], A.at[1] - 0.35 * (1 - smo(c01(k))), A.at[2]);
+      g.rotation.set(A.tilt, 0, 0);
+    }
+    function flPutAway(g) {
+      if (g && g.parent) g.parent.remove(g);
+      if (g) FL.held.delete(g);
+      if (FL.held.size) return;
+      if (FL.root && FL.rootVis != null) FL.root.visible = FL.rootVis; FL.rootVis = null;
+    }
+    function flNoArms(st) {
+      if (st === 'cine') return;
+      const root = FL.root || (st === 'play' ? flRoot() : null); if (!root) return;
+      for (const c of root.children) if (!FL.held.has(c) && c.visible && !hasLight(c)) { FL.hid.add(c); c.visible = false; }
+    }
+    function carry(g, name) { if (!g) return; if (name) FL.held.set(g, { at: FLOAT53[name], k: 0 }); else flPutAway(g); }
+    function flTick(wdt, st) {
+      flNoArms(st);
+      for (const [g, H] of FL.held) { H.k = Math.min(1, H.k + (wdt || 0) / 0.5); if (st === 'cine') g.visible = false; else flShow(g, H.at, H.k); }
+    }
+    function flRestore(leaving) {
+      for (const g of [...FL.held.keys()]) flPutAway(g);
+      if (leaving) { for (const c of FL.hid) c.visible = true; FL.hid.clear(); }
+    }
+    /* 508'S KEY on its big plastic tag (an old hotel's: a red tag with the number in white, a brass ring, the key), made here:
+       a few clean shapes (R13 of episode 5 chapter 1: simple enough to make in code), floated as R17 floats a carried thing */
+    const key53 = (() => {
+      const g = new THREE.Group(); g.name = "508's key on its tag";
+      const [c, x] = wCanvas(128, 256); x.fillStyle = '#a8241c'; x.fillRect(0, 0, 128, 256); wSpots(x, 128, 256, rng(53401), 16, 0.05, 6, 24);
+      x.fillStyle = '#f4ece0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.fillText('508', 64, 140);
+      x.font = 'bold 18px Arial, Helvetica, sans-serif'; x.fillText('HOTEL', 64, 200);
+      const mt = M({ map: tex(done(THREE, c, false)), roughness: 0.35, emissive: 0x100404 });
+      rbox(mt, 0, -0.06, 0, 0.05, 0.1, 0.012, 0.012); flush(g);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.012, 0.0018, 6, 18), mBrass); ring.position.set(0, 0.002, 0); owned.push(ring.geometry); g.add(ring);
+      const kb = new THREE.Group(); kb.position.set(0.0, 0.03, 0); g.add(kb);
+      rbox(mBrass, 0, 0.0, 0, 0.022, 0.016, 0.003, 0.002); rbox(mBrass, 0, 0.028, 0, 0.006, 0.042, 0.0025, 0.001); flush(kb);
+      return g;
+    })();
+
+    /* ================================================================ PEOPLE WALKING IN PLAY (Desmond to the lift, ahead of him
+       on the fifth floor): along a path at the pace of their own walk (its travel over its length, the people's machinery's
+       `P.travel`: v26.0, never a speed made up), turned along the way, their walk on while they move and their rest when they
+       arrive; on wall time (v7.1). `walkTo(P, [[x, z], ...], { done, speed })` */
+    const walkers = [];
+    const walkerOf = (P) => walkers.find(w => w.P === P) || null;
+    function walkPace(P) { const tr = P.travel && P.travel.Walking, a = P.acts && P.acts.Walking;
+      return tr && a ? Math.max(0.6, Math.min(1.6, Math.hypot(tr[0], tr[1]) / Math.max(0.3, a.getClip().duration))) : 1.1; }
+    function walkTo(P, path, o = {}) {
+      if (!P) return;
+      for (let i = walkers.length - 1; i >= 0; i--) if (walkers[i].P === P) walkers.splice(i, 1);
+      const pts = [[P.group.position.x, P.group.position.z], ...path];
+      const seg = []; let L = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); L += d; }
+      walkers.push({ P, pts, seg, L, s: 0, speed: o.speed || 0, done: o.done || null, face: o.face != null ? o.face : null });
+      if (P.acts && P.acts.Walking) take(P, 'Walking', 0.35);
+    }
+    function walkTick(wdt) {
+      for (let i = walkers.length - 1; i >= 0; i--) {
+        const w = walkers[i], P = w.P, v = w.speed || walkPace(P) * (w.slow || 1);
+        w.s = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
+        let s = w.s, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
+        const a = w.pts[k], b = w.pts[k + 1] || a, u = w.seg[k] > 1e-6 ? Math.min(1, s / w.seg[k]) : 1;
+        const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u;
+        const want = Math.atan2(b[0] - a[0], b[1] - a[1]);
+        const ry = P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 6);
+        put(P, x, z, ry, 0);
+        if (w.s >= w.L - 1e-4) {
+          walkers.splice(i, 1);
+          if (w.face != null) P.group.rotation.y = w.face;
+          rest(P, 0.5);
+          if (w.done) w.done();
+        }
+      }
+    }
+
+    /* ================================================================ PLAY 1 · HIS ROOM, "SETTLED IN" (the plan's 5, beat 2): a
+       quiet while, then the banging on his door; "Open the door." */
+    const KNOCK_AT = 12.0;
+    function roomBegin(found) {
+      lookAt0(LOOK_OF.room); warm('room');
+      WORLD.doorOpen(3, 304, 0); WORLD.liftDoors(3, 1); WORLD.liftNum('3');
+      if (found.includes('k')) { after(0.6, () => objectiveFor()); return; }
+      const run = play.run;
+      after(KNOCK_AT, () => { if (live(run) && phase === 'room') knock(); });
+    }
+    /* the banging (hard and fast), the phone buzzing with it, and the order */
+    function knock() {
+      if (play.found.has('k')) return;
+      sfx53('u53bang', 0.9, panTo(SPOT.door304.x, SPOT.door304.z));
+      if (kit && kit.buzz) kit.buzz([60, 80, 60, 80, 60]);
+      got('k');
+      const run = play.run;
+      after(1.6, () => { if (!live(run)) return; sfx53('u53bang', 0.75, panTo(SPOT.door304.x, SPOT.door304.z)); objectiveFor(); });
+    }
+    /* "Open the door.": the door swings in as he reaches it (no hand drawn: R17), Desmond in the corridor */
+    const door53 = { k: 0, want: 0, F: 3, no: 304 };
+    function openDoor304() {
+      if (phase !== 'room' || play.busy) return false;
+      play.busy = true; const run = play.run;
+      if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
+      sfx53('u53latch', 0.7, panTo(SPOT.door304.x, SPOT.door304.z));
+      door53.F = 3; door53.no = 304; door53.want = 1;
+      standAt(cast.desmond, STATION.knock.desmond);
+      after(0.5, () => { if (!live(run)) return;
+        book('knock'); play.busy = true;
+        lookAt0(LOOK_OF.knock, 1.2);
+        knockTalk(); });
+      return true;
+    }
+    function knockTalk() {
+      const P = cast.desmond;
+      sayFrom(P, 'ds53k1');                                     // "Brother! Sorry, sorry, so late. ..."
+      say('zv53k1');                                            // "Okay. Okay, let's go and see."
+      andThen(() => { play.busy = false; objectiveFor();
+        /* he goes ahead to the lift, and waits in it */
+        walkTo(P, [[FL3.x + 0.05, FL3.z + doorZ(1) + 0.9], [FL3.x - 0.1, FL3.z + COR.zl - 0.6], [FL3.x + 0.35, FL3.z + CAR.z0 + 0.9]], { face: Math.PI });
+      });
+    }
+    /* PLAY 2 · KNOCK: in the lift and up (a press at its doors) */
+    function knockBegin(found) {
+      lookAt0(LOOK_OF.knock); warm('knock');
+      WORLD.doorOpen(3, 304, 1); door53.k = 1; door53.want = 1; WORLD.liftDoors(3, 1); WORLD.liftNum('3');
+      standAt(cast.desmond, STATION.knock.desmond);
+      play.busy = true; knockTalk();
+    }
+    function getInLift3() {
+      if (phase !== 'knock' || play.busy) return false;
+      play.busy = true; got('r'); const run = play.run;
+      if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
+      /* into the car beside Desmond, turned to its doors */
+      const P = cast.desmond;
+      if (walkerOf(P)) { walkers.splice(walkers.indexOf(walkerOf(P)), 1); }
+      standAt(P, { x: FL3.x + 0.35, z: FL3.z + CAR.z0 + 0.9, ry: Math.PI });
+      yaw.position.set(FL3.x - 0.25, EYE, FL3.z + CAR.z0 + 0.75); yaw.rotation.y = 0; pitch.rotation.x = 0;
+      if (kit && kit.root) kit.root(true); rooted53 = true;
+      lift53.F = 3; lift53.want = 0;
+      sfx53('u53ding', 0.6, 0);
+      after(1.6, () => { if (!live(run)) return; ride(run); });
+      return true;
+    }
+    /* THE RIDE UP: the numbers climb while they talk; the car on the fifth floor (shut, the same picture inside); its doors
+       open there */
+    function ride(run) {
+      sfx53('u53motor', 0.5, 0);
+      say('zv53u1');                                            // "When did it start?"
+      queueFn(() => { WORLD.liftNum('4', 1); });
+      say('ds53u1');                                            // "The moment I opened the door. ..."
+      queueFn(() => { WORLD.liftNum('5', 1); });
+      say('ds53u2');                                            // "I didn't even take my bag. ..."
+      andThen(() => {
+        /* (the car on the fifth floor: he and Desmond where they stood in it, the doors shut there too) */
+        const dx = myX() - FL3.x, dz = myZ() - FL3.z;
+        WORLD.liftDoors(5, 0); lift53.F = 5; lift53.k = 0; lift53.want = 0;
+        yaw.position.x = FL5.x + dx; yaw.position.z = FL5.z + dz;
+        standAt(cast.desmond, { x: FL5.x + 0.35, z: FL5.z + CAR.z0 + 0.9, ry: Math.PI });
+        WORLD.liftDoors(3, 0); WORLD.liftNum('5');
+        sfx53('u53ding', 0.6, 0);
+        after(0.5, () => { if (!live(run)) return; lift53.want = 1;
+          after(1.0, () => { if (!live(run)) return; unroot(); book('fifth'); fifthTalk(); }); });
+      });
+    }
+
+    /* ================================================================ PLAY 3 · THE FIFTH FLOOR (the plan's 5, beat 4): Desmond
+       walks ahead, slower, stops two metres short of 508, holds out the key; "Open Desmond's door." */
+    function fifthBegin(found) {
+      lookAt0(LOOK_OF.fifth); warm('fifth');
+      WORLD.liftDoors(5, 1); WORLD.liftNum('5'); WORLD.doorOpen(5, 508, 0);
+      if (found.includes('g')) { standAt(cast.desmond, DES_SHORT); carry(key53, 'key'); after(0.6, () => objectiveFor()); return; }
+      standAt(cast.desmond, STATION.fifth.desmond);
+      fifthTalk();
+    }
+    const DES_SHORT = { x: FL5.x - 0.35, z: FL5.z + doorZ(3) + 2.2, ry: Math.PI };
+    function fifthTalk() {
+      play.busy = true; const run = play.run, P = cast.desmond;
+      /* (one tube near 508 flickering: the play's fx) */
+      flick53.on = true;
+      walkTo(P, [[FL5.x + 0.1, FL5.z - 4.0], [DES_SHORT.x, DES_SHORT.z]], { face: 0.25, done: () => {
+        if (!live(run)) return;
+        sayFrom(P, 'ds53f1');                                   // "You open, brother. I don't want to go in already."
+        andThen(() => { carry(key53, 'key'); sfx53('u53keys', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
+      if (walkerOf(P)) walkerOf(P).slow = 0.8;
+    }
+    function openDoor508() {
+      if (phase !== 'fifth' || play.busy || !play.found.has('g')) return false;
+      play.busy = true;
+      if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
+      carry(key53, null);
+      /* THE DOOR's film: booked first (a film from play saves first: v21.1), unskippable the first time (kit.film's noSkip,
+         the chapter sealed once lifts it), its world handed to BACK AWAY */
+      book('retreat'); play.busy = true;
+      const first = !(ctx.sealedBefore && ctx.sealedBefore('e5c3'));
+      film('door', () => { retreatBegin(); }, { noSkip: first });
+      return true;
+    }
+
+    /* ================================================================ PLAY 4 · BACK AWAY (the plan's 6): the case's "Chant.
+       Blow. Retreat." played. It opens with its instructions and START (the briefing-only kind, its own picture `blow`); then
+       he walks freely. About every 3 to 5 s a RUSH leaves the doorway and comes down the corridor at him, shown three ways at
+       once (the tubes going out toward him, the roar and the wind rising, the BLOW button's ring filling and beating as it is
+       close: never a test of eyesight); BLOW while it beats pushes it back; one that reaches him shoves him (the eighty-fifth
+       seam), presses the picture in, quickens his heart, buzzes the phone and costs Sanity (a worn amulet's guard cuts it);
+       stepping toward the room brings the next at once and harder; standing still brings them faster; the lift's numbers
+       climb as he backs away, its doors opening only once he is at them and two more have come (12 s at most). It cannot be
+       lost: low on Sanity, the rushes ease and carry him to the lift. Every clock wall time; every rush seeded */
+    const BK = {
+      gap: [3.0, 5.0], gapStill: 0.7, speed: 7.0, window: 0.6, recharge: 1.0, push: 0.9, cost: 4, costIn: 6, awareness: 4,
+      lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
+    };
+    const back = { on: false, live: false, q: 53, next: 0, rush: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
+                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, floor: 1, tubesK: [] };
+    const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
+    const DOOR508 = () => ({ x: FL5.x + COR.x1, z: FL5.z + doorZ(3) });
+    function retreatBegin() {
+      phase = 'retreat'; play.busy = true;
+      lookAt0(LOOK_OF.retreat); warm('retreat');
+      WORLD.doorOpen(5, 508, 1); WORLD.liftDoors(5, 0); WORLD.liftNum('G');
+      standAt(cast.desmond, STATION.retreat.desmond);
+      force53(true);
+      const A = STATION.retreat.at; yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.02;
+      const run = play.run;
+      const brief = W.evBackBrief + ' ' + (TOUCHY ? W.evBackTouch : W.evBackKey);
+      const go = () => { if (!live(run)) return; backStart(); };
+      if (kit && kit.event) kit.event({ kind: 'guard', label: W.evBackTitle, demo: 'blow', brief }).then(go, go);
+      else go();
+    }
+    function backStart() {
+      Object.assign(back, { on: true, live: true, q: 53, rush: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
+                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0 });
+      back.next = back.t + 1.6;
+      play.busy = false;
+      blowButton(true);
+      if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.lift5); }
+      sayFrom(cast.desmond, 'ds53b1');                           // "Brother! It's coming! ..."
+    }
+    /* BLOW's icon: a breath going out, three strokes of air (drawn here, as episode 4 chapter 5's SMELL) */
+    const blowIcon = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
+      x.strokeStyle = '#f2ece0'; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.lineWidth = 6; x.beginPath(); x.arc(22, 48, 9, 0, Math.PI * 2); x.stroke();
+      x.lineWidth = 5;
+      for (const [y, L] of [[30, 54], [48, 64], [66, 50]]) { x.beginPath(); x.moveTo(38, y); x.bezierCurveTo(38 + L * 0.35, y - 8, 38 + L * 0.65, y + 8, 38 + L, y); x.stroke(); }
+      return c; })();
+    function blowButton(on) {
+      if (!kit || !kit.button) return;
+      if (!on) { kit.button('blow', null); return; }
+      kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, onPress: () => blow() });
+    }
+    /* a rush leaving the doorway: its front's distance from the doorway along the corridor, its speed, whether it is a
+       hard one (he stepped in) */
+    function rushStart(hard) {
+      const D = DOOR508();
+      back.rush = { s: 0, from: D.z, hard: !!hard, k: hard ? 1.35 : 1, warned: false };
+      sfx53('u53rush', hard ? 0.85 : 0.65, panTo(D.x, D.z));
+    }
+    /* how far the rush's front still has to come to reach him (metres along the corridor) */
+    const rushGap = () => back.rush ? Math.max(0, (myZ() - back.rush.from) - back.rush.s) : Infinity;
+    function blow() {
+      if (!back.on || back.recharge > 0) return false;
+      back.recharge = BK.recharge;
+      sfx53('u53blow', 0.8, 0);
+      const R = back.rush;
+      if (R && rushGap() / (BK.speed * R.k) <= BK.window + 0.15) {
+        /* pushed back: the rush goes back toward the door, the tubes come back on, the chant swells */
+        back.rush = null; back.blown++;
+        back.next = back.t + gapNext();
+        sfx53('u53push', 0.7, panTo(DOOR508().x, DOOR508().z));
+        if (back.atLift >= 0) back.rushesAtLift++;
+        if (cast.desmond && back.blown === 2) sayFrom(cast.desmond, 'ds53b2');   // "Brother...!" (once)
+      }
+      return true;
+    }
+    function gapNext() { const g = BK.gap[0] + (BK.gap[1] - BK.gap[0]) * bkRnd(); return back.still > 2.5 ? g * BK.gapStill : g; }
+    function rushLands() {
+      const R = back.rush; back.rush = null; back.landed++;
+      const hard = R && R.hard;
+      if (kit && kit.shove) kit.shove({ x: DOOR508().x, z: DOOR508().z }, { m: hard ? 1.6 : 1.1, secs: 0.6, tilt: 0.08 });
+      if (kit && kit.press) { kit.press(0.55, { secs: 0.12 }); const run = play.run; after(0.7, () => { if (live(run) && kit.press) kit.press(0, { secs: 0.9 }); }); }
+      if (kit && kit.buzz) kit.buzz([90, 40, 120]);
+      sfx53('u53hit', 0.85, 0);
+      const san = kit && kit.stat ? kit.stat('sanity') : 100, cost = hard ? BK.costIn : BK.cost;
+      /* (it cannot be lost: never under 25 from this) */
+      if (kit && kit.award && Number.isFinite(san) && san > 25) kit.award('sanity', -Math.min(cost, san - 25), { minigame: true });
+      if (back.atLift >= 0) back.rushesAtLift++;
+      back.next = back.t + gapNext();
+    }
+    function backTick(wdt) {
+      if (!back.on || getState() !== 'play') return;
+      const w = Math.min(0.1, wdt); back.t += w;
+      back.recharge = Math.max(0, back.recharge - w);
+      /* where he stands: stepping toward the room (past the furthest he has backed from it) brings the next rush at once, and
+         hard; standing still brings them faster */
+      const z = myZ();
+      if (z > back.best) back.best = z;
+      if (z < back.best - 0.6 && !back.rush) { if (!back.stepped && kit && kit.award) {} back.stepped = true; rushStart(true); back.best = z + 0.6; }
+      back.still = Math.abs(z - back.lastZ) < 0.01 ? back.still + w : 0; back.lastZ = z;
+      if (!back.rush && back.t >= back.next) rushStart(false);
+      /* the rush coming: its front moves down the corridor; the ring fills as it comes and beats in the last of its way */
+      const R = back.rush;
+      if (R) { R.s += BK.speed * R.k * w;
+        const left = rushGap() / (BK.speed * R.k);
+        if (left <= 0.0001) rushLands(); }
+      const left = back.rush ? rushGap() / (BK.speed * back.rush.k) : Infinity;
+      if (kit && kit.button) {
+        const fill = back.rush ? c01(1 - left / 2.2) : 0, beat = left <= BK.window;
+        kit.button('blow', { wait: back.recharge > 0 ? back.recharge / BK.recharge : 0, pulse: beat, on: fill > 0.05 });
+      }
+      /* the tubes going out toward him in a wave ahead of the rush, coming back on behind it */
+      const F = FLOORS[5], frontZ = back.rush ? back.rush.from + back.rush.s : -1e9;
+      if (F) for (let i = 0; i < F.tubes.length; i++) { const tz = F.tubes[i].z;
+        const k = back.rush ? (tz < frontZ + 0.5 && tz > frontZ - 6 ? 0.08 + 0.4 * c01((frontZ - 6 - tz) / -6) : tz <= frontZ - 6 ? 0.6 : 1) : 1;
+        WORLD.tubeK(5, i, k); }
+      /* the lift: its numbers climb as he backs away; at its doors, they open once two more rushes have come (12 s at most) */
+      const prog = c01((z - (FL5.z + doorZ(3) + 2.0)) / (BK.lift.at - (FL5.z + doorZ(3) + 2.0)));
+      WORLD.liftNum(prog < 0.25 ? 'G' : prog < 0.45 ? '1' : prog < 0.65 ? '2' : prog < 0.85 ? '3' : '4', 1);
+      if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
+      if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
+        back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1;
+        if (kit) { kit.objective(W.objInLift); kit.waypoint(SPOT.lift5); }
+      }
+      /* (it cannot be lost: low on Sanity the rushes ease) */
+      const san = kit && kit.stat ? kit.stat('sanity') : 100;
+      BK.speed = Number.isFinite(san) && san < 35 ? 5.0 : 7.0;
+    }
+    function backStop() {
+      back.on = false; back.live = false; back.rush = null; blowButton(false);
+      WORLD.tubesAll(5, 1);
+    }
+    function getInLift5() {
+      if (phase !== 'retreat' || !back.liftOpen || play.busy) return false;
+      play.busy = true;
+      if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
+      /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
+      if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
+      backStop();
+      book('lift'); play.busy = true;
+      film('lift', () => { liftBegin(); });
+      return true;
+    }
+    /* the force at 508's doorway: he cannot walk into it while it stands (a solid in the doorway) */
+    const forceSolid = solidBox(0.5, 2.2, DOOR_W, FL5.x + COR.x1 + COR.wall + 0.3, -5, FL5.z + doorZ(3));
+    function force53(on) { forceSolid.position.y = on ? 1.1 : -5; if (typeof reblock === 'function') reblock(forceSolid, !on); }
+
+    /* ================================================================ THE DECISION (the plan's 7): opened as the lobby's lift
+       doors open, from inside the lift. Not timed; the world is held while the panel is open (v11.4); opened again from the
+       lift's panel (d_play.js: the pile is live only while the question stands) */
+    let rooted53 = false;
+    function unroot() { if (rooted53 && kit && kit.root) kit.root(false); rooted53 = false; }
+    function liftBegin() {
+      phase = 'lift'; lookAt0(LOOK_OF.lift); warm('lift');
+      WORLD.liftDoors('L', 1); WORLD.liftNum('G'); WORLD.liftDoors(5, 0);
+      worldPhase('lift');
+      if (kit && kit.root) { kit.root(true); rooted53 = true; }
+      const run = play.run;
+      after(0.8, () => { if (live(run)) openDecision(); });
+    }
+    function openDecision() {
+      decOpen = true;
+      if (kit && kit.vision && visOpen()) kit.vision(false);
+      if (kit && kit.pulse) kit.pulse(null); strain.step = -1;
+      if (getState() === 'play') startDecision();
+    }
+
+    /* ================================================================ THE PLAY'S DRAWN THINGS (each frame, whatever the state)
+       the door swinging, the lift's doors sliding, the tube near 508 flickering */
+    const lift53 = { F: 3, k: 1, want: 1 };
+    const flick53 = { on: false, t: 0 };
+    function doorTick(wdt, st) {
+      if (st === 'cine') return;
+      const w = Math.min(0.1, wdt || 0);
+      if (door53.k !== door53.want) { door53.k += Math.sign(door53.want - door53.k) * Math.min(Math.abs(door53.want - door53.k), w / 0.6); WORLD.doorOpen(door53.F, door53.no, smo(door53.k)); }
+      if (lift53.k !== lift53.want) { lift53.k += Math.sign(lift53.want - lift53.k) * Math.min(Math.abs(lift53.want - lift53.k), w / 1.1); WORLD.liftDoors(lift53.F, smo(lift53.k)); }
+      if (flick53.on && phase === 'fifth' && !back.on) { flick53.t += w; const on = Math.sin(flick53.t * 23) > -0.2 || Math.sin(flick53.t * 3.1) > 0.6; WORLD.tubeK(5, 6, on ? 1 : 0.15); }
+    }
+
+    /* ================================================================ SPIRIT VISION'S STRAIN (episode 4 chapter 4's, as episode
+       5's chapters carry it): his heart climbs while his sight is open and settles while it is shut, the ring on the eye red
+       from 0.85; past full his nerve drains a point a second, never under 20 */
+    const STRAIN = { up: 1 / 40, down: 1 / 3.0, drain: 1.0, floor: 20, warn: 0.85 };
+    const strain = { heat: 0, step: -1, urge: false };
+    const visOpen = () => { const v = kit && kit.vision ? kit.vision() : null; return !!(v && (v.on || v.held)); };
+    function strainTick(wdt) {
+      if (!kit || !kit.vision) return;
+      const open = visOpen();
+      strain.heat = Math.max(0, Math.min(1.2, strain.heat + (open ? STRAIN.up : -STRAIN.down) * wdt));
+      const step = !open ? -1 : strain.heat >= 1 ? 3 : strain.heat >= 0.75 ? 2 : strain.heat >= 0.45 ? 1 : 0;
+      if (step !== strain.step && !back.on) {
+        if (kit.pulse) kit.pulse(step < 0 ? null : { bpm: [100, 116, 134, 156][step], secs: 2, erratic: step === 3 ? 0.35 : 0 });
+        strain.step = step;
+      }
+      if (open && strain.heat >= 1 && getState() === 'play') {
+        const v = kit.stat ? kit.stat('sanity') : null, room = (Number.isFinite(v) ? v : 100) - STRAIN.floor;
+        if (room > 0) kit.award('sanity', -Math.min(room, STRAIN.drain * wdt), { minigame: true });
+      }
+      if (kit.visionStrain) kit.visionStrain(strain.heat > 0.002 ? Math.min(1, strain.heat) : null, { warn: STRAIN.warn });
+      if (kit.visionUrge) { const want = open && strain.heat >= STRAIN.warn ? 'close' : false;
+        if (want !== strain.urge) { strain.urge = want; kit.visionUrge(want); } }
+    }
+    function strainReset() { strain.heat = 0; strain.step = -1; strain.urge = false; if (kit && kit.visionStrain) kit.visionStrain(null); }
+    function onVision(on) {}
+
+    /* ================================================================ THE PLAY'S SOUND (the plan's 11). Every sound is named
+       once in a_sounds.js (U53_SOUNDS); a sound not made yet plays nothing (SND53). The beds eased by place and beat */
+    function sfx53(name, vol, pan = 0) { if (SND53.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
+    function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
+    const BED_NAMES = ['room', 'hall', 'lobby', 'lift', 'walk', 'back', 'roar', 'chnt'];   // (a bed's short name is never a sound's name: the assembler reads quoted names)
+    const BED_SND = { room: 'u53broom', hall: 'u53bhall', lobby: 'u53blobby', lift: 'u53blift', walk: 'u53mwalk', back: 'u53mback', roar: 'u53roar', chnt: 'u53chant' };
+    const BED_EASE = { room: 1.2, hall: 1.2, lobby: 1.2, lift: 0.8, walk: 2.0, back: 1.0, roar: 0.4, chnt: 0.8 };
+    const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
+    const BEDS = { mix: {}, at: {} };
+    for (const k of BED_NAMES) BEDS.mix[k] = 0;
+    DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BEDS.at[k] = i; });
+    function bedsTick(wdt, st) {
+      if (!(wdt > 0)) return;
+      const want = {}; for (const k of BED_NAMES) want[k] = 0;
+      const B0 = DATA.ambience.beds;
+      if (BED_ON.has(st) && phase) {
+        if (phase === 'room') want.room = 0.5;
+        else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.16 : 0.1; }
+        else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.2; }
+        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on ? 0.24 : 0.12; want.chnt = back.on ? 0.5 : 0; const R = back.rush; want.roar = R ? 0.2 + 0.5 * c01(1 - rushGap() / 10) : 0.05; }
+        else if (phase === 'lift') { want.lobby = 0.4; }
+      }
+      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND53.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
+    }
+    function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+    const LINE_WARM = { room: /^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^ds53b[1-4]$/, lift: /^zv53[A-D]$/ };
+    function warm(p) {
+      if (!warmSounds) return;
+      const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+      for (const s of U53_SOUNDS) list.push(s);
+      if (list.length) warmSounds(list.filter(n => VOICED.has(n) || SND53.has(n)));
+    }
+
+    /* ---------------------------------------------------------------- the things he can press (each offered only in its
+       phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
+    const hotspots = [
+      { id: 'door304', pos: SPOT.door304, radius: 1.9, prompt: W.hotDoor, markY: 0, hits: markHit(() => SPOT.door304),
+        enabled: () => phase === 'room' && !play.busy && play.found.has('k'), onInteract() { return openDoor304(); } },
+      { id: 'lift3', pos: SPOT.lift3, radius: 2.0, prompt: W.hotLift, markY: 0, hits: markHit(() => SPOT.lift3), ground: 'the knock (304 open)',
+        enabled: () => phase === 'knock' && !play.busy, onInteract() { return getInLift3(); } },
+      { id: 'door508', pos: SPOT.door508, radius: 2.4, prompt: W.hotOpen508, markY: 0, hits: markHit(() => SPOT.door508),
+        enabled: () => phase === 'fifth' && !play.busy && play.found.has('g'), onInteract() { return openDoor508(); } },
+      { id: 'lift5', pos: SPOT.lift5, radius: 2.2, prompt: W.hotInLift, markY: 0, hits: markHit(() => SPOT.lift5),
+        enabled: () => phase === 'retreat' && back.liftOpen && !play.busy, onInteract() { return getInLift5(); } }
+    ];
+    /* the later ground the walk test enters (v26.18): the knock, 304's door open */
+    GROUNDS.push({ what: 'the knock (304 open)', enter() { setPhase('knock'); }, ready() { return phase === 'knock' && door53.k >= 1; } });
+
+    /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
+       play, after the line queue; the effects' every frame whatever the state) */
+    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); }
+    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); if (st !== 'cine') WORLD.fanAt(wallClock.t); }
+
+    /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
+       later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
+       anything else is the first) */
+    function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'room'); saveMark(); }
+    function playClear() {
+      if (!kit) return;
+      if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
+      if (kit.press) kit.press(0, { secs: 0 });
+      if (kit.visionUrge) kit.visionUrge(false);
+      strainReset(); unroot(); backStop(); force53(false);
+      walkers.length = 0; flick53.on = false;
+      flRestore();
+      if (kit.pose) kit.pose('standing', { secs: 0.05 });
+    }
+    function applyPhase(saved) {
+      const R = readMark(saved);
+      phase = R.p; play.run++; play.busy = false; play.found = new Set(R.found); decOpen = false;
+      lineQ.length = 0; speakReset(); dropTodo();
+      if (kit && kit.captions) kit.captions(null);
+      if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
+      playClear();
+      WORLD.rest(); door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
+      worldPhase(R.p);
+      if (R.p === 'room') roomBegin(R.found);
+      else if (R.p === 'knock') knockBegin(R.found);
+      else if (R.p === 'fifth') fifthBegin(R.found);
+      else if (R.p === 'retreat') { book('retreat'); retreatBegin(); }
+      else { book('lift'); liftBegin(); }
+    }
+    function storyReset() {
+      play.run++; play.busy = false; play.found = new Set(); decOpen = false;
+      soundReset();
+      if (kit && kit.captions) kit.captions(null);
+      playClear();
+      door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
+      Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0 });
+      lookAt0('ROOM');
+    }
+    function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, held: FL.held.size,
+                                    back: { on: back.on, rush: back.rush ? +back.rush.s.toFixed(2) : null, landed: back.landed, blown: back.blown, stepped: back.stepped, liftOpen: back.liftOpen } }; }

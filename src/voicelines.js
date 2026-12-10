@@ -3106,6 +3106,8 @@
     { id: "dr52s4", who: "darren52", ch: "e5c2", where: "the thread: before the question",
       text: "So what do I do now?", secs: 2.19 },
         /* E5C2 LINES END */
+        /* E5C3 LINES BEGIN: episode 5 chapter 3's lines, written by masters/v31.0/script/registry.py from masters/v31.0/script/lines.json (a row only once its take is on disk) */
+        /* E5C3 LINES END */
   ];
 
   // What a chapter key means on the sheet.

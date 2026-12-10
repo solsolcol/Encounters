@@ -147,4 +147,12 @@ masters/v30.0/src/**
 !masters/v30.0/src/jobs.json
 !masters/v30.0/src/*/jobs.json
 masters/v30.0/src/**/*.lock
+# v31.0 (episode 5 chapter 3): its model sources stay on this machine (masters/v31.0/src/people and src/props: Meshy's
+# originals, remeshes, rigs, takes, logs, the reference pictures; backed up to the sources branch by tools/srcbackup.py at
+# the release); only the Meshy ledger is kept in git
+masters/v31.0/src/**
+!masters/v31.0/src/*/
+!masters/v31.0/src/jobs.json
+!masters/v31.0/src/*/jobs.json
+masters/v31.0/src/**/*.lock
 masters/v30.0/ref/
