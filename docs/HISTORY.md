@@ -10392,7 +10392,7 @@ What the baseline contains, by release:
   at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
   dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
   sweep (with the finger's circle counted the words stepped onto the stats).
-- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 10, deploy `6b1acc61a9e7f32bde7863f7`).**
+- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 14, deploy `6b1ae8a5cc7961b87293731d`).**
   EPISODE 5 CHAPTER 3, *The Room That Didn't Want Us There* (S1·18, case six, ten years into his cultivation): a devotee's
   hotel room on a temple trip in a small Thai town pushes him out; a chant comes out of his own mouth; "Chant. Blow.
   Retreat." played down the corridor to the lift (BACK AWAY, the engine's shove seam); the case's answer: tell the hotel,
@@ -10405,6 +10405,22 @@ What the baseline contains, by release:
   MEASURED against skin now (tools/probes/armclip.js, e5c3arms.mjs, armread.py; LEARNINGS), not judged from pictures;
   build 5 the first fixes (ending B's lobby in close singles in the sitting take's own upright stretch, Lily standing
   from the chest up), and the lobby's sofa, low table and television drawn at last (a fan's flush had taken them).
+  Builds 6 to 10: every film measured clean of arms in skin and faces cut (close singles in the rest takes, heads set on
+  their measured places), the lobby car's walls solid, the walk harness passing (an off solid no column). Build 11 (deploy
+  `6b1adbc1b18ca77940e05ea9`): R8 and R9 of episode 5 chapter 2 (ending C's back door shut from its first frame; the amulet
+  set down 4 mm clear of the shelf's box and plates, measured by tools/probes/e5c2shelf.mjs), the shove taken through
+  walls in pieces on a slow frame and held still while the page is hidden, the tube by 508 flickering after a Continue,
+  BACK AWAY's words for a finger on every Samsung, the lesson card's cut-off music (M9) retired. Build 12
+  (`6b1ae062ab2e5afc56df7292`), R10's first part: the lift cars' floor number whole (it had been behind the doorway
+  frame's top bar), the lift doors sliding open over 2.2 s as the light fails (HALLOUT) and the tubes stutter back with
+  their buzz, his door 1.6 s, the opening on a picture from its first second, and BACK AWAY's lift doors, which had never
+  visibly opened. Build 13 (`6b1ae60faf92d1dea233d1ac`), R10 ("the outside environment is horrible and looks so bad and
+  fake"): every building of the street a photograph laid on its own face (masters/v31.0/props/town: gpt-image at max,
+  two takes each, looked at full size, cut at the pavement, the night sky see-through; the hotel, four shophouse rows,
+  the minimart lettered in Thai with the machine's Thai font), the town through the windows a photograph with its chedi,
+  the hotel's blade sign facing out at last (both faces had faced into its box) and its name over the door, a pickup, a
+  sedan, a mango and a palm, the kerb red and white, the street 70 m each way into a night haze, the opening a crane
+  down it. Build 14 (`6b1ae8a5cc7961b87293731d`): the street's ends closed by rows across them.
 
 ## The sheet, version by version
 
