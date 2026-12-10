@@ -21,6 +21,7 @@ for n in "$@"; do
   # (R6, Chad: "the statue should not look like the buddha, it should look more like a nang kwak or something similar":
   #  the seated figure Meshy made in the spirit house's niche laid flat onto its plinth's foot, found by a height map of
   #  the niche; the chapter seats his own Nang Kwak, e4nangkwak, on it)
-  [ $n = spirit ] && node tools/squashbox.mjs assets/w53spirit.glb assets/w53spirit.glb -0.095 0.095 1.436 1.80 -0.092 0.092 1.436
+  #  (its points over 1.70 m are the niche's ceiling's, at 1.76: kept there, or the ceiling is pulled down into a funnel)
+  [ $n = spirit ] && node tools/squashbox.mjs assets/w53spirit.glb assets/w53spirit.glb -0.095 0.095 1.436 1.80 -0.092 0.092 1.436 1.70 1.76
 done
 echo PROPS DONE

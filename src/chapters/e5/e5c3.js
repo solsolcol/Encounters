@@ -4017,8 +4017,11 @@
       /* THE SPIRIT HOUSE on its post at the forecourt's right-hand corner, facing the street (Meshy's, from photographs: M4) */
       place('spirit', WK.spirit, X + 3.4, 0, Z + 3.9, 0, { parent: gL });
       /* (R6) his own Nang Kwak in its niche, on the patch the figure Meshy made there was laid flat into (1.436 m: the
-         props' recipe, tools/squashbox.mjs), 24 cm on her base, facing the street as the house does */
-      place('spiritNK', 'e4nangkwak', X + 3.4, 1.436, Z + 3.9, 0, { parent: gL, h: 0.24 });
+         props' recipe, tools/squashbox.mjs), 27 cm on her base (the niche is 32 cm tall to its ceiling), facing the street
+         as the house does. Her bronze is dark and the niche at night darker: lit as the little bulb inside it would light
+         her, a warm glow laid on at run time (his file and its paint untouched: v12.4), and her metal lifted as e4c1's */
+      place('spiritNK', 'e4nangkwak', X + 3.4, 1.436, Z + 3.9, 0, { parent: gL, h: 0.27, lift: 5,
+        done: (m) => m.traverse(q => { if (q.isMesh && q.material && q.material.emissive) { q.material.emissive.setHex(0x6a4020); q.material.emissiveIntensity = 0.55; } }) });
       pool(X + 3.4, 0.008, Z + 4.1, 2.0, 2.0, 0xffb060, 0.3, { parent: gL, look: 'spirit' });
       /* ITS NIGHT, made here so the model stays one clean solid for Meshy (the research's §3): a string of small warm bulbs
          under its eaves (front and sides, at 1.77 m: the model's eaves measured 1.70 to 1.90, x +-0.43, z -0.42..0.38) and
