@@ -33,7 +33,12 @@ const MEASURE = (LV) => {
   const vis = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   /* the floors: every visible flat thing (a rug, a mat, a carpet: under 6 cm tall, its top under 0.3 m), as boxes */
   const floors = [];
-  scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !vis(o) || !o.geometry) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+  /* (v31.0, R14 of episode 5 chapter 3: a person's own painted contact shadow, a flat card 1.4 cm over the floor that
+     walks with them, was read as the floor under their feet, and every sole over it as 1.4 cm sunk (Desmond's, 2 mm into
+     the tiles, read at 1.6 cm: tools/probes/e5c3feetlive.mjs). Nothing inside a person's own group is a floor) */
+  const own = new Set(); for (const P of ((E.stage.dbg && E.stage.dbg.people) || [])) for (const X of [P].concat(P.members || [])) if (X && X.group) own.add(X.group);
+  const inPerson = (o) => { for (let q = o; q; q = q.parent) if (own.has(q)) return true; return false; };
+  scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !vis(o) || !o.geometry || inPerson(o)) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
     const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); if (bb.max.y - bb.min.y < 0.06 && bb.max.y < 0.3 && bb.max.y > 0.001 && (bb.max.x - bb.min.x) > 0.3) floors.push(bb); });
   const floorAt = (x, z) => { let y = E.groundAt ? E.groundAt(x, z) || 0 : 0; for (const f of floors) if (x >= f.min.x && x <= f.max.x && z >= f.min.z && z <= f.max.z) y = Math.max(y, f.max.y); return y; };
   const out = [], v = new V3();

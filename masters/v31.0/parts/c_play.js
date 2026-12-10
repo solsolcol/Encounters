@@ -207,7 +207,13 @@
       x.fillStyle = '#f4ece0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.fillText('508', 64, 140);
       x.font = 'bold 18px Arial, Helvetica, sans-serif'; x.fillText('HOTEL', 64, 200);
       const mt = M({ map: tex(done(THREE, c, false)), roughness: 0.35, emissive: 0x100404 });
-      rbox(mt, 0, -0.06, 0, 0.05, 0.1, 0.012, 0.012); flush(g);
+      /* (R14, photographed floating before him on a phone: a plain red tag, no number: a rounded box lays its picture in
+         metres, so its 5 by 10 cm faces showed a red corner of the 128 by 256 picture. Its body is the red, and the picture
+         is laid whole on each face, front and back, 0.6 mm proud of it, read the right way round from each side) */
+      rbox(M({ color: 0xa8241c, roughness: 0.35, emissive: 0x100404 }), 0, -0.06, 0, 0.05, 0.1, 0.012, 0.012);
+      quadUV(mt, [-0.02, -0.105, 0.0066], [0.02, -0.105, 0.0066], [0.02, -0.015, 0.0066], [-0.02, -0.015, 0.0066]);
+      quadUV(mt, [0.02, -0.105, -0.0066], [-0.02, -0.105, -0.0066], [-0.02, -0.015, -0.0066], [0.02, -0.015, -0.0066]);
+      flush(g);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.012, 0.0018, 6, 18), mBrass); ring.position.set(0, 0.002, 0); owned.push(ring.geometry); g.add(ring);
       const kb = new THREE.Group(); kb.position.set(0.0, 0.03, 0); g.add(kb);
       rbox(mBrass, 0, 0.0, 0, 0.022, 0.016, 0.003, 0.002); rbox(mBrass, 0, 0.028, 0, 0.006, 0.042, 0.0025, 0.001); flush(kb);
@@ -278,6 +284,14 @@
       play.busy = true; const run = play.run;
       if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
       sfx53('u53latch', 0.7, panTo(SPOT.door304.x, SPOT.door304.z));
+      /* (R14, photographed on a phone: the leaf swings 95 degrees into the room round its hinge, its edge 0.89 m from it, and
+         the press reaches 1.9 m, so a player who walks up to the door and presses it from just inside had the door come
+         through his face. He steps back as he opens it, as anyone does: out along the line from the hinge through where he
+         stands, to 1.12 m from it, over 0.9 s (the engine's shove, its look untouched), clear of the leaf's edge before it
+         gets to him; nothing moves if he already stands clear) */
+      { const hx = FL3.x + COR.x1 + COR.wall - 0.03, hz = FL3.z + doorZ(1) - DOOR_W / 2 + 0.006, dx = myX() - hx, dz = myZ() - hz, d = Math.hypot(dx, dz);
+        const a = Math.atan2(dx, dz) * 180 / Math.PI;
+        if (d < 1.12 && a > -10 && a < 110 && kit && kit.shove) kit.shove({ x: hx, z: hz }, { m: 1.12 - d, secs: 0.9, tilt: 0 }); }
       door53.F = 3; door53.no = 304; door53.want = 1;
       standAt(cast.desmond, STATION.knock.desmond);
       after(0.5, () => { if (!live(run)) return;
@@ -306,15 +320,21 @@
       if (phase !== 'knock' || play.busy) return false;
       play.busy = true; got('r'); const run = play.run;
       if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
-      /* into the car beside Desmond, turned to its doors (R10: the doors close slowly, on their own sound) */
-      const P = cast.desmond;
-      if (walkerOf(P)) { walkers.splice(walkers.indexOf(walkerOf(P)), 1); }
-      standAt(P, { x: FL3.x + 0.35, z: FL3.z + CAR.z0 + 0.9, ry: Math.PI });
-      yaw.position.set(FL3.x - 0.25, EYE, FL3.z + CAR.z0 + 0.75); yaw.rotation.y = 0; pitch.rotation.x = 0;
-      if (kit && kit.root) kit.root(true); rooted53 = true;
-      lift53.F = 3; lift53.want = 0; lift53.secs = 1.6;
-      sfx53('u53ding', 0.6, 0); sfx53('u53lshut', 0.5, 0);
-      after(1.6, () => { if (!live(run)) return; ride(run); });
+      /* into the car beside Desmond, turned to its doors (R10: the doors close slowly, on their own sound). (R14's code read:
+         IN A SHORT DIP TO BLACK, as episode 5 chapter 2 moves him (v24.12: a change in the world made where it cannot be
+         seen): he was put into the car and turned about in one frame in view, from as far as the press reaches, and Desmond
+         with him from wherever his walk had got to, mostly still in the corridor, since he walks slower than a player) */
+      if (kit && kit.fade) kit.fade(1, 0.3);
+      after(0.35, () => { if (!live(run)) return;
+        const P = cast.desmond;
+        if (walkerOf(P)) { walkers.splice(walkers.indexOf(walkerOf(P)), 1); }
+        standAt(P, { x: FL3.x + 0.35, z: FL3.z + CAR.z0 + 0.9, ry: Math.PI });
+        yaw.position.set(FL3.x - 0.25, EYE, FL3.z + CAR.z0 + 0.75); yaw.rotation.y = 0; pitch.rotation.x = 0;
+        if (kit && kit.root) kit.root(true); rooted53 = true;
+        if (kit && kit.fade) kit.fade(0, 0.6);
+        lift53.F = 3; lift53.want = 0; lift53.secs = 1.6;
+        sfx53('u53ding', 0.6, 0); sfx53('u53lshut', 0.5, 0);
+        after(1.6, () => { if (!live(run)) return; ride(run); }); });
       return true;
     }
     /* THE RIDE UP: the numbers climb while they talk; the car on the fifth floor (shut, the same picture inside); its doors
@@ -636,7 +656,9 @@
       /* 508's door: shut, a thin dark seeping out under it along the floor; open, a dark mass filling its doorway */
       for (const f of SV.door) {
         const u = ((t / 3.6 + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 1.3), rot = f.rot + f.turn * u;
-        if (shut) svPut(f, D.x - 0.03 - (0.12 + 0.35 * f.w) * u, 0.03 + 0.05 * f.v, D.z + (f.u - 0.5) * 0.85, (0.14 + 0.2 * u) * (f.vi ? 1.3 : 1), env * (f.vi ? 0.22 : 0.4), rot, v);
+        /* (shut: out from under it and up its face, against the door's white in the vision's negative: laid along the floor
+           alone, black on the floor's dark grey, it was not seen, photographed on a phone; the violet more than the black) */
+        if (shut) svPut(f, D.x - 0.04 - 0.1 * f.w * u, 0.04 + (0.08 + 0.5 * f.v) * u, D.z + (f.u - 0.5) * 0.8, (0.16 + 0.24 * u) * (f.vi ? 1.3 : 1), env * (f.vi ? 0.5 : 0.42) * (1 - 0.5 * f.v * u), rot, v);
         else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * (f.vi ? 1.35 : 1), env * (f.vi ? 0.3 : 0.6), rot, v);
       }
       /* the rush: a wall filling the corridor at its front (thick there, thinning back toward the door), coming at him; pushed

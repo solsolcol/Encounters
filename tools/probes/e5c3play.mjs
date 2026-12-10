@@ -154,7 +154,8 @@ if (PART.includes('fifth')) {
   await sleep(600); await pic('fifth-arrive');
   await wait(() => (window.__enc.stage.info().story.found || []).includes('g'), null, 400).catch(() => log('  no key'));
   await sleep(800); await pic('fifth-key');
-  await walk([[0.0, -66.0], [0.2, -71.2]], 'to 508');
+  /* (inside the press's 2.4 m of the door's spot, x 0.83 at z -73.6: from 0.2, -71.2 he was 2.48 m off and the tap was refused) */
+  await walk([[0.0, -66.0], [0.3, -71.9]], 'to 508');
   await p.evaluate(() => { const E = window.__enc; E.yaw.rotation.y = -0.55; E.pitch.rotation.x = -0.15; }); await frames(4);
   await tapEl('#visionBtn'); await sleep(2400); await pic('fifth-vision-door');
   await tapEl('#visionBtn'); await sleep(1800);

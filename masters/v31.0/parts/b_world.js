@@ -648,13 +648,23 @@
         BAYS.forEach((b, i) => {
           const no = F * 100 + 2 * i + (side < 0 ? 1 : 2), zc = Z + doorZ(i), key = String(no);
           archZ(face, -side, zc - DOOR_W / 2, zc + DOOR_W / 2, DOOR_H);
+          /* (R14, photographed on a phone: the wall's own thickness under every door had no floor, the sky's colour showing in
+             a strip at its foot, 12 cm across under an open door (304's, looked down at from inside it) and 7 in front of a
+             shut one: a threshold of the frame's wood laid across it, 4 mm proud of both floors (v19.3: never a plane with
+             another) and a centimetre onto each) */
+          { const xa = side > 0 ? X + COR.x1 - 0.01 : X + COR.x0 - wd - 0.01, xb = side > 0 ? X + COR.x1 + wd + 0.01 : X + COR.x0 + 0.01;
+            boxW(mFrame, (xa + xb) / 2, 0.002, zc, xb - xa, 0.004, DOOR_W, 16); }
           /* the leaf recessed to the room's side of the wall; a door the story opens hangs on its own pivot */
           const lx = side > 0 ? X + COR.x1 + wd - 0.03 : X + COR.x0 - wd + 0.03;
           if (opens.includes(no)) {
             const piv = new THREE.Group(); piv.position.set(lx, 0, zc - DOOR_W / 2 + 0.006); G.add(piv);
             const sol = solidBox(wd, 2.2, DOOR_W, mid, 1.1, zc);
+            /* (R14, the clip scan's "things he can walk into": the leaf open against the room's wall had no solid, so he
+               walked through it into the corner behind it, the lens inside the door: its own solid once it stands open,
+               along where it stands (95 degrees in from its hinge), taken away while it is not) */
+            const pz = zc - DOOR_W / 2 + 0.006, leafSol = solidBox(DOOR_W - 0.01, 2.2, 0.1, lx + side * 0.442, -5, pz - 0.039);
             flush(G); leafAt(side, no, 0, 0); flush(piv);              // (what is batched so far is the floor's, never the door's)
-            R.doors[key] = { piv, sol, side, mid, zc, k: 0 };
+            R.doors[key] = { piv, sol, leafSol, side, mid, zc, k: 0 };
           } else { leafAt(side, no, lx, zc - DOOR_W / 2 + 0.006); solidBox(wd, 2.2, DOOR_W, mid, 1.1, zc); }
         });
       }
@@ -686,6 +696,9 @@
          ceiling's light and the little fan's grille */
       const cz0 = Z + CAR.z0, cz1 = Z + CAR.z1;
       floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002);
+      /* (R14: and the lift's doorway the same, the wall's thickness between the corridor's tiles and the car's floor: its
+         doors' sill, brushed steel, 4 mm proud) */
+      boxW(mSteel, X, 0.002, zl + wd / 2, 0.92, 0.004, wd + 0.02, 16);
       ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
       vquadX(mSteel, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mSteel, cz1, X + CAR.x0, X + CAR.x1, 0, CAR.h, -1);
       solidXZ(X + CAR.x0 - 0.1, cz0, X + CAR.x0, cz1); solidXZ(X + CAR.x1, cz0, X + CAR.x1 + 0.1, cz1); solidXZ(X + CAR.x0 - 0.1, cz1, X + CAR.x1 + 0.1, cz1 + 0.1);
@@ -734,6 +747,7 @@
       D.k = k; D.piv.rotation.y = D.side * k * 95 * DEG;
       D.sol.position.y = k > 0.08 ? -5 : 1.1;
       if (typeof reblock === 'function') reblock(D.sol, k > 0.08);
+      if (D.leafSol) { D.leafSol.position.y = k > 0.95 ? 1.1 : -5; if (typeof reblock === 'function') reblock(D.leafSol, !(k > 0.95)); }
     }
     /* a lift's doors on a floor (3, 5, or 'L' the lobby): `k` 0 shut, 1 open, each leaf 0.44 m into the wall */
     function liftDoors(F, k) {
@@ -781,10 +795,13 @@
       for (const zz of [wz0 + 0.02, (wz0 + wz1) / 2, wz1 - 0.02]) boxW(mAlu, wx, (win.y0 + win.y1) / 2, zz, 0.05, win.y1 - win.y0, 0.04, 63);
       for (const yy of [win.y0 + 0.02, win.y1 - 0.02]) boxW(mAlu, wx, yy, (wz0 + wz1) / 2, 0.05, 0.04, wz1 - wz0, 63);
       boxW(mWhite, x1 - 0.08, win.y0 - 0.02, (wz0 + wz1) / 2, 0.16, 0.04, wz1 - wz0 + 0.2, 63);
-      bar(mAlu, [x1 - 0.12, 2.36, wz0 - 0.35], [x1 - 0.12, 2.36, wz1 + 0.35], 0.012, 8);
+      /* (R14, the first picture of play: the right-hand curtain's top went up into the air conditioner and the sill came out
+         through both curtains, each hung 13 cm off the wall where the sill stands 16 cm out and the unit 32: the rail, the
+         curtains and the sheer now hang in front of both, the unit 6 cm slimmer (a split unit's own depth)) */
+      bar(mAlu, [x1 - 0.32, 2.36, wz0 - 0.35], [x1 - 0.32, 2.36, wz1 + 0.35], 0.012, 8);
       /* THE AIR CONDITIONER over the window's right-hand end (its face its grille), its rattle the room's own bed */
-      rbox(mWhite, x1 - 0.17, 2.3, zt - 0.55, 0.3, 0.3, 0.8, 0.03);
-      quadUV(mACFace, [x1 - 0.322, 2.17, zt - 0.2], [x1 - 0.322, 2.17, zt - 0.9], [x1 - 0.322, 2.43, zt - 0.9], [x1 - 0.322, 2.43, zt - 0.2]);
+      rbox(mWhite, x1 - 0.13, 2.3, zt - 0.55, 0.24, 0.3, 0.8, 0.03);
+      quadUV(mACFace, [x1 - 0.252, 2.17, zt - 0.2], [x1 - 0.252, 2.17, zt - 0.9], [x1 - 0.252, 2.43, zt - 0.9], [x1 - 0.252, 2.43, zt - 0.2]);
       /* THE BATHROOM in the corner by the entry (its door shut, white, a frame): two walls and their solid */
       const bx1 = x0 + 1.3, bz0 = zt - 1.6;   // (1.3 by 1.6: the way from the entry past the beds' feet stays a body wide, measured on the solids)
       wallRun(mRoomWall, 'z', bx1 + 0.05, 0.1, bz0, zt, 0, H, [], { sides: 1 });
@@ -848,7 +865,7 @@
          the town's lights and the far chedi through it, the plan's 5) */
       const cw = (wz1 - wz0) / 2 + 0.3, pw = o.open ? 0.5 : cw - 0.06;
       for (const s of [-1, 1]) {
-        const g = new THREE.Group(); g.position.set(x1 - 0.13, 2.34, s < 0 ? wz0 - 0.3 : wz1 + 0.3); G.add(g);
+        const g = new THREE.Group(); g.position.set(x1 - 0.32, 2.34, s < 0 ? wz0 - 0.3 : wz1 + 0.3); G.add(g);
         const panel = new THREE.Mesh(new THREE.PlaneGeometry(pw, 2.3, o.open ? 12 : 8, 1), mCurtain); owned.push(panel.geometry);
         const pa = panel.geometry.attributes.position;
         for (let i = 0; i < pa.count; i++) pa.setZ(i, o.open ? 0.04 * Math.sin(pa.getX(i) * 44) : 0.025 * Math.sin(pa.getX(i) * 22));      // its folds
@@ -857,7 +874,7 @@
         R.curtains.push({ g, s });
       }
       { const sh = new THREE.Mesh(new THREE.PlaneGeometry(wz1 - wz0 + 0.5, 2.25), mSheer); owned.push(sh.geometry);
-        sh.rotation.y = -Math.PI / 2; sh.position.set(x1 - 0.09, 2.34 - 1.125, (wz0 + wz1) / 2); sh.visible = !!o.sheer; G.add(sh); R.sheer = sh; }
+        sh.rotation.y = -Math.PI / 2; sh.position.set(x1 - 0.19, 2.34 - 1.125, (wz0 + wz1) / 2); sh.visible = !!o.sheer; G.add(sh); R.sheer = sh; }
       ROOMS[name] = R;
       return R;
     }
@@ -1097,7 +1114,11 @@
        keys; the television on the right-hand wall and its two sofas; the ceiling fan; the lift in the back wall; the glass
        front onto the forecourt */
     const LB = { x0: LOB.x - 5, x1: LOB.x + 5, z0: LOB.z - 9.0, z1: LOB.z + 2.5, h: 3.2 };
-    const COUNTER = { x0: LOB.x - 4.95, x1: LOB.x - 3.85, z0: LOB.z - 6.4, z1: LOB.z - 1.6, top: 1.08 };
+    /* (R14, the clip scan of the lobby: the counter stood against the wall 1.1 m deep with no room behind it, and Pim, at her
+       place 0.45 m off the wall, stood inside it, her waist through its top (698 crossings): a counter's own depth now, 0.6 m,
+       0.95 m off the wall, Pim behind it where she always stood (PIM_AT), so every shot of her keeps its measured framing) */
+    const COUNTER = { x0: LOB.x - 4.05, x1: LOB.x - 3.45, z0: LOB.z - 6.4, z1: LOB.z - 1.6, top: 1.08 };
+    const PIM_AT = LOB.x - 4.5;
     {
       const X = LOB.x, Z = LOB.z, H = LB.h;
       floor(mLobbyFloor, LB.x0, LB.z0, LB.x1, LB.z1, 0);
@@ -1113,6 +1134,8 @@
       /* its car, behind the back wall (z0 - 0.12 back 1.6), facing +z: the decision opens in it as its doors open */
       const cz1 = LB.z0 - 0.12, cz0 = cz1 - 1.6;
       floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002); ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
+      /* (R14: its doors' sill across the back wall's thickness, where he stands looking out as the question opens) */
+      boxW(mSteel, X, 0.002, LB.z0 - 0.06, 0.92, 0.004, 0.14, 16);
       vquadX(mSteel, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mSteel, cz0, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
       /* (its walls solid, as the floors' cars' are: drawn only, the walk test's flood from his arrival in it went out through
          its back into the dark between the hotel's places, 815 square metres, walktest on build 8) */
@@ -1134,7 +1157,7 @@
       pool(cx - 0.1, C.top + 0.05, cz - 1.4, 1.4, 1.4, 0xffb060, 0.3, { parent: gL, look: 'desk' });
       glow(cx - 0.2, C.top + 0.4, cz - 1.6, 0.5, 0xffc070, 0.5, 'desk', gL);
       /* Pim's stool behind it */
-      lathe(mSteelDark, [[0.2, 0], [0.04, 0.05], [0.03, 0.62], [0.18, 0.64], [0.18, 0.7], [0.0, 0.7]], C.x0 + 0.45, 0, cz + 0.4, 14);
+      lathe(mSteelDark, [[0.2, 0], [0.04, 0.05], [0.03, 0.62], [0.18, 0.64], [0.18, 0.7], [0.0, 0.7]], LB.x0 + 0.3, 0, cz + 1.0, 14);
       /* HIGH ON THE WALL BEHIND IT: the Buddha's shelf (red cloth, a small lamp under it), the clock, the board of keys */
       rbox(mCounterWood, LB.x0 + 0.15, 2.3, Z - 4.0, 0.3, 0.04, 0.8, 0.008);
       rbox(B({ color: 0x8a1a16 }), LB.x0 + 0.16, 2.27, Z - 4.0, 0.31, 0.06, 0.82, 0.004);
@@ -1477,9 +1500,9 @@
       /* BACK AWAY: he before 508, looking at its doorway; Desmond at the lift, jabbing its button */
       retreat: { at: { x: FL5.x + 0.05, z: Z5 + doorZ(3) + 2.0, ry: -0.42 }, desmond: { x: FL5.x + 0.45, z: Z5 + COR.zl - 0.45, ry: Math.PI }, pim: null, lily: null },
       /* the lobby's lift as its doors open: he and Desmond in it, looking out; Pim at her counter */
-      lift:    { at: { x: LOB.x - 0.2, z: LB.z0 - 0.95, ry: Math.PI }, desmond: { x: LOB.x + 0.42, z: LB.z0 - 1.05, ry: 0 }, pim: { x: COUNTER.x0 + 0.45, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 }, lily: null },
+      lift:    { at: { x: LOB.x - 0.2, z: LB.z0 - 0.95, ry: Math.PI }, desmond: { x: LOB.x + 0.42, z: LB.z0 - 1.05, ry: 0 }, pim: { x: PIM_AT, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 }, lily: null },
       /* (the films' own: the lobby at night with Pim at the counter) */
-      lobby:   { pim: { x: COUNTER.x0 + 0.45, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 } }
+      lobby:   { pim: { x: PIM_AT, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 } }
     };
     /* THE FILMS' PLACES (the plan's 10): an eye and the point it looks at */
     const FILMPLACE = {
@@ -1493,7 +1516,7 @@
       hall5:   { eye: [FL5.x, EYE, Z5 + 2.4], at: [FL5.x, 1.4, Z5 + COR.ze] },                                    // down the fifth floor from the lift
       car5:    { eye: [FL5.x - 0.2, EYE, Z5 + CAR.z1 - 0.45], at: [FL5.x, 1.5, Z5 + COR.zl - 1.0] },              // in the car on the fifth floor, looking out
       carL:    { eye: [LOB.x - 0.2, EYE, LB.z0 - 1.1], at: [LOB.x - 2.0, 1.35, LOB.z - 4.0] },                    // the lobby's car, its doors opening on Pim
-      counter: { eye: [LOB.x - 2.4, EYE, LOB.z - 3.0], at: [COUNTER.x0 + 0.45, 1.4, LOB.z - 3.6] },               // at the counter
+      counter: { eye: [LOB.x - 2.4, EYE, LOB.z - 3.0], at: [PIM_AT, 1.4, LOB.z - 3.6] },               // at the counter
       sofas:   { eye: [LOB.x - 0.4, 1.35, LOB.z - 1.2], at: [LOB.x + 1.7, 0.75, LOB.z - 4.0] },                    // the lobby at one in the morning
       corner:  { eye: [LOB.x + 3.7, 1.18, LOB.z + 1.12], at: [LOB.x + 3.7, 0.85, LOB.z - 0.2] },                   // the breakfast corner (D): his chair, across the table to Lily's
       r214:    { eye: [R214.x + 5.3, EYE, R214.z - 2.9], at: [R214.x + 3.2, 0.7, R214.z - 5.6] },                  // 214, the light on
