@@ -1898,7 +1898,9 @@ Thailand). In the run since build 2 (10 Dec 2026, deploy `6b1a614de1152e0c210b5d
 fixes, every arm MEASURED against skin: tools/probes/armclip.js); build 6 (deploy `6b1aa41186b5d636888f0f14`: R7 done,
 every film measured clean, the close shots set on measured heads); build 7 (deploy `6b1aae4c0ab3ad9033af0d19`: Desmond
 speaks in his rest take in every close single, his talking take having swayed his face out of a tight frame); build 8
-(deploy `6b1ab3997db86ba2dfe11854`: his head's place in that rest take measured, the singles set on it). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
+(deploy `6b1ab3997db86ba2dfe11854`: his head's place in that rest take measured, the singles set on it); build 9 (deploy
+`6b1ac39e7a230f7c96baec22`: every ending measured whole, no arm going in, no face cut; the lobby lift car's walls solid).
+Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 

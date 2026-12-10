@@ -409,7 +409,7 @@
         keyAt(T.end, 'pim', [ZA[0] + 0.15, ZA[1] - 0.06, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.3), { fp: 50, fd: 44 })
       ];
       return stubFilm('endC', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.lobby, 'LOBBY']], (t) => {
-        if (t < T.up) { talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53C1']); hideF(cast.pim); }
+        if (t < T.up) { talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53C1'], { talk: null }); hideF(cast.pim); }
         else if (t < T.lobby) { hideF(cast.desmond); hideF(cast.pim); }
         else { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53C1']); hideF(cast.desmond); }
         hideF(cast.lily); chatOff();
@@ -448,17 +448,19 @@
            armpits (R7, measured); a phone's narrow frame keeps them out at its sides, a desktop's wide one above its foot,
            so each screen is aimed for itself (atP); her head bone measured at 1.04 to 1.06 m on this chair as she talks,
            its middle about 1.14, swaying 4 cm either side) */
-        keyAt(T.ly53D1 - 0.4, 'lily', CORNER.eye, [LYc.x, 1.17, LYc.z + 0.03], { cut: true, fp: 28, fd: 18, atP: [LYc.x, 1.11, LYc.z + 0.03], hold: [[LYc.x, 1.14, LYc.z + 0.04, 0.13]] }),
+        keyAt(T.ly53D1 - 0.4, 'lily', CORNER.eye, [LYc.x, 1.05, LYc.z + 0.03], { cut: true, fp: 30, fd: 20, atP: [LYc.x, 1.07, LYc.z + 0.03], hold: [[LYc.x, 1.04, LYc.z + 0.03, 0.12]] }),
         keyAt(T.zv53D3, 'window', CORNER.eye, [X + 2.0, 1.5, Z + 3.0], { cut: true, fp: 58, fd: 48 }),
         keyAt(T.end, 'window', [CORNER.eye[0] - 0.05, CORNER.eye[1], CORNER.eye[2]], [X + 1.6, 1.6, Z + 3.4], { fp: 56, fd: 46 })
       ];
       return stubFilm('endD', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.lobby, 'LOBBY'], [T.morning, 'DAWN']], (t) => {
         hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
-        if (t < T.up) talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53D1']);
+        if (t < T.up) talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53D1'], { talk: null });
         else if (t >= T.lobby && t < T.morning) {
           talkF(cast.desmond, DS.x, DS.z, faceTo(DS.x, DS.z, ZA[0], ZA[2]), t, T, ['ds53D2', 'ds53D3'], { talk: null });
           talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []);
-        } else if (t >= T.ly53D1 - 0.4) talkF(cast.lily, LYc.x, LYc.z, 0, t, T, ['ly53D1'], { rest: 'Chair_Sit_Idle_M', talk: 'Sitting_Answering_Questions', win: SITWIN });
+        /* (she speaks in the sitting take's still stretch, as everyone in a close single: Sitting_Answering_Questions turned
+           her head up and away and swayed it out of the tight frame: build 8's measure of heads) */
+        } else if (t >= T.ly53D1 - 0.4) talkF(cast.lily, LYc.x, LYc.z, 0, t, T, ['ly53D1'], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
         /* his phone on the breakfast table, the group's messages coming in */
         if (t >= T.morning) {
           const msgs = MSGS.filter(m => t >= T.morning + m[2]).map(([who, text]) => ({ who, text }));

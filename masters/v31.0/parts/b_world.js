@@ -914,6 +914,9 @@
       const cz1 = LB.z0 - 0.12, cz0 = cz1 - 1.6;
       floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002); ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
       vquadX(mSteel, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mSteel, cz0, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
+      /* (its walls solid, as the floors' cars' are: drawn only, the walk test's flood from his arrival in it went out through
+         its back into the dark between the hotel's places, 815 square metres, walktest on build 8) */
+      solidXZ(X + CAR.x0 - 0.1, cz0, X + CAR.x0, cz1); solidXZ(X + CAR.x1, cz0, X + CAR.x1 + 0.1, cz1); solidXZ(X + CAR.x0 - 0.1, cz0 - 0.1, X + CAR.x1 + 0.1, cz0);
       bar(mSteel, [X + CAR.x0 + 0.12, 0.92, cz0 + 0.05], [X + CAR.x1 - 0.12, 0.92, cz0 + 0.05], 0.016, 10);
       quadUV(mLiftNum, [X + 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.24, cz1 - 0.01], [X + 0.12, 2.24, cz1 - 0.01]);
       boxW(B({ color: 0xfff6e8 }), X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
