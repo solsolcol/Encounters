@@ -14,14 +14,22 @@ What this does to them (nothing invented, only cut, made see-through where the n
                    an old-style coffee shop): drawn here with the machine's Thai font (Loma), never a phone's (R49's rule)
   w53fmart    p4a  the minimart across the road: cut at the pavement and at the pole on its left, the sky see-through, its
                    blank lit band lettered "มินิมาร์ท 24 ชั่วโมง" (mini mart, 24 hours), no brand (v9.3)
-  w53ftown    p5a  the town and the chedi on its hill, from a third-floor window: the view through the rooms' windows
+  w53ftown    p8a  (R12, R13) the town all round the window, a half-circle panorama (3840 x 1280) made with p5a as its
+                   reference: cut to its rows 300 to 1280, its own sky faded out above the town (see-through above its
+                   row 300, whole below its row 500) into the chapter's sky
+  w53fsky     p7b  (R11) the chapter's night sky: p7b's clouds in the town's own light (each height of it given the
+                   colour p8a's sky has at that height above the horizon, so the two skies meet without a seam)
   w53fsign    (drawn) the hotel's lit blade sign: its name "รุ่งเรือง" (Rung Rueang, "prosperous": a common shop and hotel
                    word, no real hotel's mark) over H O T E L
   w53ffascia  (drawn) the same name along the canopy's front over the door: "โรงแรมรุ่งเรือง" and RUNG RUEANG HOTEL
-Every file .webp (quality 90; the cut ones with their alpha), written into assets/.
-    python3 -I masters/v31.0/props/town/make.py
+Every file .webp (quality 90; the cut ones with their alpha), written into assets/. Name keys to make only those:
+    python3 -I masters/v31.0/props/town/make.py [w53ftown w53fsky ...]
 """
+import math
 import os
+import sys
+import zlib
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
@@ -57,7 +65,7 @@ def letter(im, box, text, size, fill, alpha=0.82):
     d.text(((x0 + x1 - tw) / 2 - bb[0], (y0 + y1 - th) / 2 - bb[1]), text, font=f, fill=int(255 * alpha))
     # worn: a fine speckle taken out of the paint
     import random
-    rnd = random.Random(hash(text) & 0xffff); lp = layer.load()
+    rnd = random.Random(zlib.crc32(text.encode('utf-8')) & 0xffff); lp = layer.load()   # (crc32: the same on every run)
     for _ in range(int((x1 - x0) * (y1 - y0) * 0.05)):
         x, y = rnd.randrange(x0, x1), rnd.randrange(y0, y1); lp[x, y] = int(lp[x, y] * 0.35)
     layer = layer.filter(ImageFilter.GaussianBlur(0.6))
@@ -65,8 +73,12 @@ def letter(im, box, text, size, fill, alpha=0.82):
     out = Image.composite(col, base, layer); out.putalpha(base.getchannel('A')); return out
 
 
+ONLY = set(sys.argv[1:])
+
+
 def save(im, key):
-    p = os.path.join(OUT, key + '.webp'); im.save(p, 'WEBP', quality=90, method=6); print(key, im.size, os.path.getsize(p) // 1024, 'KB')
+    if ONLY and key not in ONLY: return
+    p = os.path.join(OUT, key + '.webp'); im.save(p, 'WEBP', quality=90, method=6); print(key, im.size, im.mode, os.path.getsize(p) // 1024, 'KB')
 
 
 # the hotel's face: whole
@@ -84,8 +96,39 @@ save(r2b, 'w53frow2b')
 m = sky_clear(Image.open(os.path.join(SRC, 'p4a.png')).crop((64, 0, 2080, 1527)), 74)
 m = letter(m, (24, 822, 1950, 940), 'มินิมาร์ท  24 ชั่วโมง', 92, (24, 52, 120), alpha=0.95)
 save(m, 'w53fmart')
-# the town from a window
-save(Image.open(os.path.join(SRC, 'p5a.png')).convert('RGB'), 'w53ftown')
+# (R12, R13) THE TOWN ALL ROUND THE WINDOW: p8a, a half-circle panorama (3840 x 1280: 200 degrees round, its town's far
+# edge at its row 680, the eye's height). Laid on a curve round each room's window (b_world.js townKit). Cut to its rows
+# 300 to 1280; its own sky faded out above the town, see-through at row 300 and whole from row 500 (the chedi's spire, the
+# highest thing in it, stands at row 529), so the chapter's sky shows above it
+PANO_H, PANO_TOP, FADE0, FADE1 = 680, 300, 300, 500
+pa = Image.open(os.path.join(SRC, 'p8a.png')).convert('RGB')
+pr = np.asarray(pa).astype(np.float32)
+t = np.clip((np.arange(pr.shape[0], dtype=np.float32) - FADE0) / (FADE1 - FADE0), 0, 1); al = t * t * (3 - 2 * t)
+town = np.dstack([pr, np.repeat((al * 255)[:, None], pr.shape[1], 1)])[PANO_TOP:]
+save(Image.fromarray(np.round(town).astype(np.uint8), 'RGBA'), 'w53ftown')
+# (R11) THE CHAPTER'S SKY: p7b (of two: deep blue-black overhead with faint stars, the clouds' undersides lit by the town,
+# brightest at the horizon; p7a's was a dusk's orange all over), laid on the sky's dome from 6 degrees under the horizon to
+# 72 over it. Its clouds kept, its LIGHT the town's own: p7b's lower sky was half as bright again as p8a's and pinker, so
+# above the town in the windows the two skies met in a seam. Each height of p7b is given the colour p8a's sky has at that
+# height (the middle of each of p8a's rows, which the few palms and poles reaching into it do not move; both smoothed down
+# the picture, so the clouds keep their shapes); under 4.2 degrees p8a's lowest clear row; over its top (31.7 degrees)
+# p7b's own falling off from there
+SPAN = math.radians(200) / 3840                       # p8a: radians a pixel, the same across and down
+el8 = np.degrees(np.arctan((PANO_H - np.arange(0, 601)) * SPAN))
+med = np.array([np.median(pr[r], axis=0) for r in range(0, 601)])
+k = np.ones(41) / 41; med = np.stack([np.convolve(np.pad(med[:, c], 20, mode='edge'), k, 'valid') for c in range(3)], 1)
+sk = np.asarray(Image.open(os.path.join(SRC, 'p7b.png')).convert('RGB')).astype(np.float32)
+el7 = 72 - (np.arange(sk.shape[0]) + 0.5) / sk.shape[0] * 78
+mean7 = sk.mean(1); k7 = np.ones(121) / 121
+mean7 = np.stack([np.convolve(np.pad(mean7[:, c], 60, mode='edge'), k7, 'valid') for c in range(3)], 1)
+def p8_at(e):
+    e = min(max(e, el8[-1]), el8[0])
+    return np.array([np.interp(e, el8[::-1], med[::-1, c]) for c in range(3)])
+ref7 = np.array([np.interp(el8[0], el7[::-1], mean7[::-1, c]) for c in range(3)])
+tgt = np.array([p8_at(e) if e <= el8[0] else p8_at(el8[0]) * mean7[i] / ref7 for i, e in enumerate(el7)])
+sky = np.clip(sk * (tgt / mean7)[:, None, :], 0, 255)
+print('the sky: its top row now', sky[0].mean(0).round(1), '(the cap above the band takes it); at the horizon', sky[int((72 - 2) / 78 * 960)].mean(0).round(1))
+save(Image.fromarray(np.round(sky).astype(np.uint8), 'RGB'), 'w53fsky')
 # the hotel's blade sign, drawn: a cream lit box, a red border, its name over HOTEL
 sg = Image.new('RGB', (256, 1280), (246, 236, 214)); d = ImageDraw.Draw(sg)
 d.rectangle((8, 8, 247, 1271), outline=(160, 28, 22), width=10)

@@ -82,5 +82,11 @@
   "key": "w53bed",
   "file": "assets/w53bed.glb",
   "note": "(R10) the rooms' single bed, Meshy from a checked picture (a worn dark-wood frame and headboard, white sheets, a red runner, one pillow): 2.02 x 0.91, its mattress top 0.435 m, its headboard at -z; 120,000 triangles"
+ },
+ {
+  "group": "the town's pictures (R10: masters/v31.0/props/town/make.py)",
+  "key": "w53fsky",
+  "file": "assets/w53fsky.webp",
+  "note": "(R11) the chapter's night sky: the clouds over the town lit orange from below, faint stars overhead, laid on a dome round the lens"
  }
 ]

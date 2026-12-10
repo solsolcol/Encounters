@@ -40,6 +40,33 @@
    "glb": 72244356
   }
  },
+ "bed": {
+  "credits": 40,
+  "expires_at": 1797185239193,
+  "image": "masters/v31.0/src/props/refs/bed-a1.png",
+  "image_to_3d": "01a26121-320c-750d-b79f-2aec299f170b",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 120000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 42664172
+  }
+ },
  "desmond": {
   "credits": 40,
   "expires_at": 1797143550982,

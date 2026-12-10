@@ -22,7 +22,7 @@ VERSION = "31.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "14"
+BUILD = "15"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1053,6 +1053,7 @@ ASSETS = {
     'w53ftown':     ('assets/w53ftown.webp', True, False),     # the town and the floodlit chedi on its hill from a third-floor window: the view through the rooms' windows (R10)
     'w53fsign':     ('assets/w53fsign.webp', True, False),     # the hotel's lit blade sign: Rung Rueang (a common word, no real hotel's mark) over HOTEL (R10)
     'w53ffascia':   ('assets/w53ffascia.webp', True, False),     # the hotel's name along its canopy over the door: in Thai and RUNG RUEANG HOTEL (R10)
+    'w53fsky':      ('assets/w53fsky.webp', True, False),     # (R11) the chapter's night sky: the clouds over the town lit orange from below, faint stars overhead, laid on a dome round the lens
     # <<< e5c3 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1244,7 +1245,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
            'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
            'w53plant', 'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b',
-           'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia',
+           'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
            # <<< e5c3 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

@@ -18,7 +18,8 @@ Ten pictures (PROMPTS.txt), each LOOKED AT FULL SIZE before it was used:
 | w53frow2a | p3a | accordion gates, a helmet, a broom, a drinks fridge, a tiled roof's edge |
 | w53frow2b | p3b | its three blank boards lettered here in Thai (a grocery, a motorbike repairer, an old-style coffee shop) |
 | w53fmart | p4a | the shelves and fridges through the glass, its band blank and lettered here "มินิมาร์ท 24 ชั่วโมง"; no brand (v9.3) |
-| w53ftown | p5a | the town from a window: rusty roofs, water tanks, palms, a lit shop, sodium lamps, and the floodlit chedi on its hill (p5b kept) |
+| w53ftown | p8a | (R12, R13) the town ALL ROUND the window: a panorama 200 degrees round (3840 x 1280), made with p5a as its reference: the rusty roofs, water tanks, palms, lit windows, sodium lamps down the side streets, the low hills from end to end and the floodlit chedi on its hill; read full size piece by piece, no fault found (no second chedi, no lettering, no bent pole); its sky faded out above the town into the chapter's own (p5a, a single 70-degree frame, had shown its edges and its own sky's edge through the windows; p8b kept) |
+| w53fsky | p7b | (R11) the chapter's night sky: p7b's clouds (p7a's was a dusk's orange all over), each height of it recoloured to the light p8a's sky has at that height, so the two skies meet where the town's fades into the chapter's (p7b's lower sky had been half as bright again and pinker: measured row by row) |
 | w53fsign | drawn | the hotel's blade: its name รุ่งเรือง over H O T E L |
 | w53ffascia | drawn | the name over the door: โรงแรมรุ่งเรือง and RUNG RUEANG HOTEL |
 

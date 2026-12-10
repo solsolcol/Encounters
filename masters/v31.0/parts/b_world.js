@@ -428,7 +428,9 @@
     const mBlanket = M({ color: 0x7c2a28, roughness: 0.95, emissive: 0x0a0302 });
     const mCurtain = M({ map: wPic(wCurtain('#6a4630', 53012), 1.0, 2.0), roughness: 0.95, emissive: 0x080403, side: THREE.DoubleSide });
     const mSheer = M({ color: 0xe8e2d4, roughness: 0.9, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
-    const mGlass = M({ color: 0x0c1420, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.28, depthWrite: false });
+    /* (R13: the window's glass reflected the scene's light as two soft bright blobs floating in the night sky outside; a
+       pane at night shows the town through it with only a faint sheen: its reflections taken down to a sixth) */
+    const mGlass = M({ color: 0x0c1420, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.28, depthWrite: false, envMapIntensity: 0.15 });
     const mAlu = M({ color: 0x9a9c98, roughness: 0.4, metalness: 0.6 });
     const mWhite = M({ color: 0xe8e6e0, roughness: 0.5, emissive: 0x101010 });
     const mPlastic = M({ color: 0xd6d4cc, roughness: 0.45 });
@@ -867,19 +869,25 @@
        through the windows are photographs laid on their own faces (masters/v31.0/props/town), unlit, unseen until landed */
     const FACADE = new Map();
     function facadeMat(key, o = {}) {
-      const m = B({ color: 0xffffff, toneMapped: false, alphaTest: o.cut ? 0.5 : 0 }); m.color.multiplyScalar(o.k == null ? 0.78 : o.k);
+      /* (o.fade: blended by the picture's own alpha, drawn without writing depth: the town whose sky fades into the
+         chapter's; o.fog false: a picture standing for what is far beyond the fog's reach, whose own haze is in it) */
+      const m = B({ color: 0xffffff, toneMapped: false, alphaTest: o.cut ? 0.5 : 0, transparent: !!o.fade, depthWrite: !o.fade, fog: o.fog !== false });
+      m.color.multiplyScalar(o.k == null ? 0.78 : o.k);
       m.visible = false; m.userData.facade = o.k == null ? 0.78 : o.k;
       let F = FACADE.get(key);
-      if (!F) { F = { mats: [], tx: null }; FACADE.set(key, F);
+      if (!F) { F = { mats: [], tx: null, after: [] }; FACADE.set(key, F);
         if (!have(key)) waiting.add(key);
         else { parsePend++;
           loadImageTexture(key, 'image/webp').then(tx => { parsePend--; if (!alive) return;
             if (!tx) { console.warn('e5c3 world: the street\'s picture ' + key + ' did not load: its face stays unseen'); return; }
             tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); F.tx = tx;
-            for (const q of F.mats) { q.map = tx; q.visible = true; q.needsUpdate = true; } }).catch(() => { parsePend = Math.max(0, parsePend - 1); }); } }
+            for (const q of F.mats) { q.map = tx; q.visible = true; q.needsUpdate = true; }
+            for (const fn of F.after) fn(tx); F.after.length = 0; }).catch(() => { parsePend = Math.max(0, parsePend - 1); }); } }
       F.mats.push(m); if (F.tx) { m.map = F.tx; m.visible = true; }
       return m;
     }
+    /* something else seen only once a picture has landed (the sky's cap with its band): told then, or at once if it has */
+    function facadeAfter(key, fn) { const F = FACADE.get(key); if (!F) return; if (F.tx) fn(F.tx); else F.after.push(fn); }
     /* a picture standing in the plane z = Z (x0..x1, y0..y1), facing +z (f 1) or -z (f -1), its top row at y1 (an image
        bitmap: v 0 its top), read the right way round from the side it faces, or mirrored */
     function photoZ(mat, Z, x0, x1, y0, y1, f, mirror = false, parent = gL) {
@@ -892,36 +900,168 @@
       const q = new THREE.Mesh(g, mat); q.name = 'the street: a building\'s face'; parent.add(q); return q;
     }
     /* the same in the plane x = X (z0..z1), facing +x (f 1) or -x (f -1) */
+    /* (R13: a mirrored picture turns its UVs, as photoZ's does, never its corners: turning the corners turned the face
+       away, and the three mirrored rows across the lane from the rooms' windows had been drawn facing away from them,
+       unseen, the town photograph showing through where they stood) */
     function photoX(mat, Xp, z0, z1, y0, y1, f, parent, mirror = false) {
       const g = new THREE.BufferGeometry(); owned.push(g);
-      const L = (f > 0) !== mirror ? z1 : z0, Rr = (f > 0) !== mirror ? z0 : z1;
+      const L = f > 0 ? z1 : z0, Rr = f > 0 ? z0 : z1, uL = mirror ? 1 : 0, uR = mirror ? 0 : 1;
       g.setAttribute('position', new THREE.Float32BufferAttribute([Xp, y0, L, Xp, y0, Rr, Xp, y1, Rr, Xp, y1, L], 3));
-      g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([uL, 1, uR, 1, uR, 0, uL, 0], 2));
       g.setAttribute('normal', new THREE.Float32BufferAttribute([f, 0, 0, f, 0, 0, f, 0, 0, f, 0, 0], 3));
       g.setIndex([0, 1, 2, 0, 2, 3]);
       const q = new THREE.Mesh(g, mat); q.name = 'the town through the window'; parent.add(q); return q;
     }
 
+    /* the pictures' measures (pixels: their aspect sets each building's height for its width) and where each roof is
+       (the share of the picture above the roofline, the sky made see-through there) */
+    /* (R11, Chad: "You also need to improve the sky box"): THE CHAPTER'S SKY is a photograph of the night over the town
+       (w53fsky: the clouds' undersides lit orange by the town, brightest at the horizon, deep blue-black overhead with
+       faint stars), laid on a dome round the lens (worldTick sets it where the lens is, so it is infinitely far): the
+       picture twice round (the second mirrored, so its two joins meet themselves), from 6 degrees under the horizon to 72
+       over it, a cap of its top row's own colour above. Drawn just after the engine's gradient dome and before everything
+       else (no depth: the world stands in front of it). The DAWN look keeps the engine's own morning gradient (worldLook) */
+    const skyG = new THREE.Group(); skyG.name = 'the night sky (R11)'; world.add(skyG);
+    /* (its band is wound so its faces look in at the lens, so it is drawn front-sided: build 15 drew it back-sided, culled
+       from inside, and no picture showed it; the picture since recoloured to the town's own light (make.py), and drawn at
+       the town's own share, TOWN_K, so the two skies meet where the town's fades into it) */
+    const TOWN_K = 0.9;
+    { const mSky = facadeMat('w53fsky', { k: TOWN_K }); mSky.side = THREE.FrontSide; mSky.depthWrite = false; mSky.depthTest = false; mSky.fog = false;
+      const R = 130, NA = 96, NE = 18, e0 = -6 * Math.PI / 180, e1 = 72 * Math.PI / 180, pos = [], uv = [], idx = [];
+      for (let j = 0; j <= NE; j++) { const e = e0 + (e1 - e0) * j / NE;
+        for (let i = 0; i <= NA; i++) { const a = 2 * Math.PI * i / NA;
+          pos.push(R * Math.cos(e) * Math.sin(a), R * Math.sin(e), R * Math.cos(e) * Math.cos(a));
+          uv.push(a <= Math.PI ? a / Math.PI : 2 - a / Math.PI, (e1 - e) / (e1 - e0)); } }
+      for (let j = 0; j < NE; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      const band = new THREE.Mesh(g, mSky); band.name = 'the night sky'; band.renderOrder = -999; band.frustumCulled = false; skyG.add(band);
+      /* the cap: the picture's top row's own colour (7, 10, 18), as the band is drawn (unlit, by the same share) */
+      const cg = new THREE.SphereGeometry(R, 48, 8, 0, Math.PI * 2, 0, Math.PI / 2 - e1 + 0.004); owned.push(cg);
+      const cm = B({ color: new THREE.Color().setRGB(7 / 255, 10 / 255, 18 / 255, THREE.SRGBColorSpace).multiplyScalar(TOWN_K), side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, toneMapped: false });
+      cm.visible = false; facadeAfter('w53fsky', () => { cm.visible = true; });   // (seen with the band, once its picture has landed: a flat colour, never the picture)
+      const cap = new THREE.Mesh(cg, cm); cap.renderOrder = -999; cap.frustumCulled = false; skyG.add(cap); }
+    const PIC = { w53frow3a: [2080, 1588, 0.090], w53frow3b: [2080, 1585, 0.092], w53frow2a: [2048, 1106, 0.028], w53frow2b: [2048, 1108, 0.034], w53fmart: [2016, 1527, 0.046] };
+    const mFacades = {};
+    for (const k of Object.keys(PIC)) mFacades[k] = facadeMat(k, { cut: true, k: 0.66 });
+    const mBack = B({ color: 0x18171a });                             // a building's own dark volume behind its face
+    /* (R13) a row's flat roof seen from the rooms above: an old concrete screed at night, rain-stained and mossy, a crack or
+       two; unlit as the pictures are, at the light the town's glow leaves on it */
+    function wRoofTop(seed) {
+      const [c, x] = wCanvas(512, 512), r = rng(seed);
+      x.fillStyle = '#4a4741'; x.fillRect(0, 0, 512, 512); wSpots(x, 512, 512, r, 120, 0.09, 30, 140); wSpots(x, 512, 512, r, 260, 0.05, 4, 18);
+      for (let i = 0; i < 4000; i++) { const v = 40 + r() * 50; x.fillStyle = `rgba(${v},${v - 2},${v - 5},${0.12 + r() * 0.2})`; x.fillRect(r() * 512, r() * 512, 1 + r(), 1 + r()); }
+      for (let i = 0; i < 14; i++) { const cx0 = r() * 512, cy0 = r() * 512, q = 20 + r() * 60, g = x.createRadialGradient(cx0, cy0, 0, cx0, cy0, q);
+        g.addColorStop(0, `rgba(${r() < 0.5 ? '24,30,20' : '20,18,16'},${0.25 + r() * 0.25})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx0 - q, cy0 - q, q * 2, q * 2); }
+      for (let k = 0; k < 3; k++) { let px = r() * 512, py = r() * 512; const a0 = r() * Math.PI; x.strokeStyle = 'rgba(18,17,15,0.45)'; x.lineWidth = 1.1; x.beginPath(); x.moveTo(px, py);
+        for (let i = 0; i < 30; i++) { const a = a0 + (r() - 0.5) * 0.8; px += Math.cos(a) * 8; py += Math.sin(a) * 8; x.lineTo(px, py); } x.stroke(); }
+      return c;
+    }
+    const mRoofTop = B({ map: wPic(wRoofTop(53041), 4.0, 4.0), toneMapped: false, color: 0xd8c0a8 });
+    /* (R13) the side of a taller row standing over a lower one, seen from the rooms: its bare rendered party wall at night,
+       rain-streaked from its top, at the light the photographs have (unlit, as they are): the pale lit render the street's
+       rows wear had read as a plain box beside the photographs */
+    /* (warmed to the sodium light the photographs carry: drawn grey beside them, the walls had stood out pale, measured as
+       bright as the photographed walls round them but without their warmth) */
+    const mPartyWall = B({ map: wPic(wWeather('#7e776b', 53042), 3.0, 3.0), toneMapped: false, color: 0xd8b898 });
+    /* (R13) a two-storey row's own roof: its photograph ends in a tiled eave, so its roof is pitched, old corrugated iron
+       gone to rust in broad patches and grey zinc where it has not, the sheets' laps across it, rust running down from each;
+       unlit as the photographs are */
+    function wTinRoof(seed) {
+      const [c, x] = wCanvas(512, 512), r = rng(seed);
+      x.fillStyle = '#4b3d33'; x.fillRect(0, 0, 512, 512); wSpots(x, 512, 512, r, 80, 0.09, 30, 120);
+      const blot = (cx0, cy0, q, col) => { for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { const g = x.createRadialGradient(cx0 + ox, cy0 + oy, 0, cx0 + ox, cy0 + oy, q);
+        g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx0 + ox - q, cy0 + oy - q, q * 2, q * 2); } };
+      for (let i = 0; i < 26; i++) { const rust = r() < 0.62; blot(r() * 512, r() * 512, 30 + r() * 90, rust ? `rgba(118,64,38,${0.3 + r() * 0.3})` : `rgba(92,92,88,${0.25 + r() * 0.3})`); }
+      for (let u = 0; u < 512; u += 16) { x.fillStyle = 'rgba(255,240,220,0.05)'; x.fillRect(u, 0, 5, 512); x.fillStyle = 'rgba(0,0,0,0.07)'; x.fillRect(u + 8, 0, 5, 512); }
+      for (let v = 0; v < 512; v += 128) { x.fillStyle = 'rgba(20,14,10,0.32)'; x.fillRect(0, v, 512, 2);
+        for (let i = 0; i < 14; i++) { const sx = r() * 512, w = 3 + r() * 10, L = 20 + r() * 90, g = x.createLinearGradient(0, v + 2, 0, v + 2 + L);
+          g.addColorStop(0, `rgba(96,48,26,${0.18 + r() * 0.2})`); g.addColorStop(1, 'rgba(96,48,26,0)'); x.fillStyle = g; x.fillRect(sx, v + 2, w, L); } }
+      return c;
+    }
+    const mTinRoof = B({ map: wPic(wTinRoof(53043), 4.0, 4.0), toneMapped: false });
+
     /* ================================================================ THE TOWN THROUGH A ROOM'S WINDOW (floor `fy` metres
        under the room's floor): low roofs and a few taller blocks with their lit windows, a dark ground, and far off on its
        hill the floodlit chedi of tomorrow's temple (the plan's 5: "far off, a floodlit chedi") */
-    function townKit(P, fy, G, seed) {
-      /* (R10: the town had been boxes painted with a grid of windows and a turned chedi; now the photograph of a real small
-         Thai town at night from a third-floor window, its floodlit chedi on its hill (w53ftown), 34 m out past the window,
-         96 m wide, its horizon (two fifths down the picture) at a standing eye; the ground under it dark for a lens that
-         looks down) */
-      const X = P.x, Z = P.z, w = 96, h = w * 960 / 2240, yTop = 1.6 + h * 0.42;
-      /* (laid so its chedi, three quarters across the picture, stands where the opening's window shot looks: z - 8) */
-      floor(mNight, X + 8, Z - 90, X + 34, Z + 30, fy);
-      photoX(facadeMat('w53ftown', { k: 0.85 }), X + 34, Z - 78, Z + 18, yTop - h, yTop, -1, G);
+    /* (R13) a tree at night: its own colours taken down to what the lamps and the town's glow would show of it (Chad's palm
+       and the mango had stood pale, a cyan-green crown against the night sky) */
+    function nightTree(m) { m.traverse(q => { if (!q.isMesh || !q.material) return; const qm = q.material; if (qm.color) qm.color.multiplyScalar(0.42);
+      if (qm.emissive) qm.emissive.setScalar(0); if (qm.envMapIntensity != null) qm.envMapIntensity *= 0.3; }); }
+    function townKit(P, fy, G, seed, wz) {
+      /* (R12, R13, 10 Dec 2026: "the view from the hotel room window into the city below"; "The entire view of the city
+         needs to be improved"). THE CITY BELOW is built: the hotel's own wall going down under the window, the pavement and
+         a lane at the foot of it with its lamps and their pools of light, a parked car and motorbikes, a row of shophouses
+         across the lane facing the hotel (the street's own photographs: two-storey ones straight across from the windows,
+         their roofs under the eye so the town shows over them, three-storey ones further along each way), their flat
+         concrete roofs, palms and a mango tree past them; and THE TOWN BEYOND all round the window: a photograph of it 200
+         degrees round (w53ftown, p8a: its roofs, water tanks, palms, lit windows, sodium lamps, the low hills and the
+         floodlit chedi on its hill) on a curve 100 m round the window's middle, its sky fading into the chapter's own above
+         the town. `wz`: the window's middle along z, from the floor's own */
+      const X = P.x, Z = P.z, r = rng(seed), xw = X + RIN.x1 + 0.22, xr = xw + 12.0;
+      /* the hotel's own wall under the window, down to the pavement */
+      vquadX(mFacade, xw, Z - 82, Z + 42, fy, -0.02, 1);
+      /* the pavement under it, the lane (a kerb's step lower), the far pavement */
+      floor(mPave, xw, Z - 82, xw + 2.8, Z + 42, fy);
+      floor(mAsphalt, xw + 2.8, Z - 82, xw + 9.4, Z + 42, fy - 0.15);
+      for (let z = -80; z < 40; z += 4) floor(mLine, xw + 6.05, Z + z, xw + 6.15, Z + z + 2, fy - 0.146);
+      floor(mPave, xw + 9.4, Z - 82, xr, Z + 42, fy);
+      /* the row across the lane, facing the hotel: the street's own pictures, each on its volume, its flat concrete roof on
+         top (seen from the rooms above it); two-storey ones from 20.5 m before the floor's origin to 6.5 m past it, straight
+         across from 304's and 214's windows (and 508's, which looks over them all) */
+      const across = [['w53frow2b', -79.5, -66, true], ['w53frow3a', -66, -50, true], ['w53frow2a', -50, -36.5, true], ['w53frow3b', -36.5, -20.5, false],
+                      ['w53frow2b', -20.5, -7, false], ['w53frow2a', -7, 6.5, false], ['w53frow3a', 6.5, 22.5, false], ['w53frow3b', 22.5, 38.5, true]];
+      for (const [key, a, b, mir] of across) {
+        const [pw, ph, sky] = PIC[key], h = (b - a) * ph / pw, roof = h * (1 - sky);
+        photoX(mFacades[key], xr, Z + a, Z + b, fy, fy + h, -1, G, mir);
+        boxW(mPartyWall, xr + 4.52, fy + roof / 2, Z + (a + b) / 2, 9.0, roof, b - a - 0.02, 1 | 2);
+        boxW(mBack, xr + 4.52, fy + roof / 2, Z + (a + b) / 2, 9.0, roof, b - a - 0.02, 4);
+        /* its roof: a three-storey row's flat concrete (its photograph ends in a parapet), a two-storey row's pitched iron (its
+           photograph ends in a tiled eave), rising 1.6 m from the eave over its face to a ridge halfway back, its gable ends
+           the party wall's render */
+        if (ph / pw > 0.6) floor(mRoofTop, xr + 0.02, Z + a + 0.01, xr + 9.0, Z + b - 0.01, fy + roof);
+        else { const ye = fy + roof, yr = ye + 1.6, za = Z + a + 0.01, zb = Z + b - 0.01, xm = xr + 4.5, xb = xr + 9.0;
+          quad(mTinRoof, [xr, ye, za], [xr, ye, zb], [xm, yr, zb], [xm, yr, za]);
+          quad(mTinRoof, [xb, ye, zb], [xb, ye, za], [xm, yr, za], [xm, yr, zb]);
+          tri(mPartyWall, [xb, ye, za], [xr, ye, za], [xm, yr, za]); tri(mPartyWall, [xr, ye, zb], [xb, ye, zb], [xm, yr, zb]); }
+      }
+      /* the lane's lamps on the far kerb: a pole, its arm, the lamp's glow and its pool of orange light on the road */
+      for (let z = -74; z <= 34; z += 16) {
+        const px = xw + 9.25, pz = Z + z;
+        post(mPole, px, pz, 0.12, fy, fy + 7.2, 8, 0.08); bar(mPole, [px, fy + 6.9, pz], [px - 1.4, fy + 6.9, pz], 0.045, 6);
+        pool(px - 1.6, fy - 0.14, pz, 8, 8, 0xffa040, 0.26, { parent: G });
+        glow(px - 1.5, fy + 6.75, pz, 1.3, 0xffb050, 0.8, null, G);
+      }
       flush(G);
+      /* a car parked on the lane, motorbikes on the far pavement, trees over the row's roofs (the street's own models, the
+         trees at night's own light) */
+      place('below' + seed + 'car', 'e4sedanfar', xw + 4.0, fy - 0.14, Z - 22, Math.PI, { parent: G,
+        done: (m) => m.traverse(q => { if (q.isMesh && q.material && q.material.color && !/glass|light|lamp/i.test(q.material.name || '')) q.material.color.multiplyScalar(0.45); }) });
+      place('below' + seed + 'moto1', 'e4moto', xw + 10.4, fy, Z - 9.5, -Math.PI / 2 + 0.3, { parent: G });
+      place('below' + seed + 'moto2', 'e4moto', xw + 10.4, fy, Z - 8.4, -Math.PI / 2 + 0.25, { parent: G });
+      place('below' + seed + 'mango', 'e4mango', xr + 11.5, fy, Z - 35, 0.4, { parent: G, h: 9.5, done: nightTree });
+      place('below' + seed + 'palm1', 'e4palm1', xr + 10.5, fy, Z - 24, 1.1, { parent: G, h: 13.0, done: nightTree });
+      place('below' + seed + 'palm2', 'e4palm1', xr + 13.0, fy, Z + 12, 2.3, { parent: G, h: 12.0, done: nightTree });
+      /* THE TOWN BEYOND: the picture 200 degrees round a curve 100 m from the window's middle (its pixels as many to a
+         degree down as across, so nothing in it is stretched), turned so the chedi stands 20 degrees left of straight out
+         (where the opening's window shot looks: the picture's column 1407 of 3840), its town's far edge (the picture's row
+         680) at the eye's height; the picture cut to its rows 300 to 1280 (make.py). Drawn before the window's glass and the
+         lane's glows (renderOrder), never writing depth, beyond the fog's reach */
+      { const cx = X + RIN.x1, cz = Z + wz, PR = 100, SPAN = 200 * Math.PI / 180, PHI0 = (-20 - (1407 / 3840 - 0.5) * 200) * Math.PI / 180;
+        const dy = PR * SPAN / 3840, y0 = EYE + (680 - 1280) * dy, y1 = EYE + (680 - 300) * dy, NA = 120, pos = [], uv = [], idx = [];
+        for (let i = 0; i <= NA; i++) { const u = i / NA, ph = PHI0 + (u - 0.5) * SPAN, px = cx + PR * Math.cos(ph), pz = cz + PR * Math.sin(ph);
+          pos.push(px, y0, pz, px, y1, pz); uv.push(u, 1, u, 0); }
+        for (let i = 0; i < NA; i++) { const q = i * 2; idx.push(q, q + 2, q + 3, q, q + 3, q + 1); }
+        const g = new THREE.BufferGeometry(); owned.push(g);
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+        const q = new THREE.Mesh(g, facadeMat('w53ftown', { k: TOWN_K, fade: true, fog: false })); q.name = 'the town beyond the window (R12, R13)'; q.renderOrder = -10; G.add(q); }
     }
 
     /* ================================================================ BUILT: the third floor and his room, the fifth floor and
        508, room 214, each with the town through its window */
     floorKit(3, FL3, g3, [304]);
     roomKit('r304', FL3, 1, g3, { look: 'r304', open: true });
-    townKit(FL3, -9.0, g3, 53201);
+    townKit(FL3, -9.0, g3, 53201, (BAYS[1][0] + BAYS[1][1]) / 2);
     floorKit(5, FL5, g5, [508]);
     roomKit('r508', FL5, 3, g5, { look: 'r508' });
     /* 508'S DARK (the plan's 5: "the door swings in on a dark room"; 8 C: "508's door still open on the dark"): its lights
@@ -932,9 +1072,9 @@
     { const R = ROOMS.r508, dg = new THREE.BoxGeometry(R.x1 - R.x0 - 0.03, 2.57, R.zt - R.zb - 0.03); owned.push(dg);
       const dm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }); mats.push(dm);
       const dk = new THREE.Mesh(dg, dm); dk.position.set((R.x0 + R.x1) / 2, 1.285, (R.zb + R.zt) / 2); dk.name = "508's dark"; g5.add(dk); things.r508Dark = dk; }
-    townKit(FL5, -15.0, g5, 53202);
+    townKit(FL5, -15.0, g5, 53202, (BAYS[3][0] + BAYS[3][1]) / 2);
     roomKit('r214', R214, 1, g2, { look: 'r214', sheer: true });
-    townKit(R214, -6.0, g2, 53203);
+    townKit(R214, -6.0, g2, 53203, (BAYS[1][0] + BAYS[1][1]) / 2);
     /* (room 214 has no corridor of its own: its door's wall from the outside, behind its shut door, for a lens that turns) */
     vquadX(mCorWall, R214.x + COR.x1, R214.z + BAYS[1][1], R214.z + BAYS[1][0], 0, COR.h, -1); flush(g2);
     /* THE HOUSEKEEPING TROLLEY left outside 506 (Meshy's: M4), against the right-hand wall; and 508's things: Desmond's bag on
@@ -1106,12 +1246,6 @@
          see-through so each roofline stands against the game's sky), unlit (it is already the night's light), each on a
          dark volume of its own so a corner seen at a slant is solid; nothing drawn until its picture has landed (no blank
          face: e5c2's signs' rule) and the curtain waits for every one (parsePend) */
-      /* the pictures' measures (pixels: their aspect sets each building's height for its width) and where each roof is
-         (the share of the picture above the roofline, the sky made see-through there) */
-      const PIC = { w53frow3a: [2080, 1588, 0.090], w53frow3b: [2080, 1585, 0.092], w53frow2a: [2048, 1106, 0.028], w53frow2b: [2048, 1108, 0.034], w53fmart: [2016, 1527, 0.046] };
-      const mFacades = {};
-      for (const k of Object.keys(PIC)) mFacades[k] = facadeMat(k, { cut: true, k: 0.66 });
-      const mBack = B({ color: 0x18171a });                             // a building's own dark volume behind its face
       /* a row of shophouses (or the minimart) by its picture, standing at z on the pavement line, facing f, x0..x1 */
       function rowAt(key, Z, x0, x1, f, mirror = false) {
         const [pw, ph, sky] = PIC[key], h = (x1 - x0) * ph / pw, roof = h * (1 - sky);
@@ -1206,8 +1340,8 @@
       place('truck', 'e4truck', X + 7.0, GY_ROAD + 0.01, ST.far - 1.25, -Math.PI / 2, { parent: gL });
       place('sedan', 'e4sedanfar', X - 13.0, GY_ROAD + 0.01, ST.kerb + 1.15, Math.PI / 2, { parent: gL,
         done: (m) => m.traverse(q => { if (q.isMesh && q.material && q.material.color && !/glass|light|lamp/i.test(q.material.name || '')) q.material.color.multiplyScalar(0.5); }) });
-      place('mango', 'e4mango', X - 8.6, 0, ST.far + 1.6, 0.7, { parent: gL, h: 6.2 });
-      place('palm', 'e4palm1', X + 12.5, 0, Z - 3.5, 1.3, { parent: gL, h: 10.5 });
+      place('mango', 'e4mango', X - 8.6, 0, ST.far + 1.6, 0.7, { parent: gL, h: 6.2, done: nightTree });
+      place('palm', 'e4palm1', X + 12.5, 0, Z - 3.5, 1.3, { parent: gL, h: 10.5, done: nightTree });
       /* THE SPIRIT HOUSE on its post at the forecourt's right-hand corner, facing the street (Meshy's, from photographs: M4) */
       place('spirit', WK.spirit, X + 3.4, 0, Z + 3.9, 0, { parent: gL });
       /* (R6) his own Nang Kwak in its niche, on the patch the figure Meshy made there was laid flat into (1.436 m: the
@@ -1255,6 +1389,7 @@
       lookNameW = name;
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
       if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5;
+      skyG.visible = name !== 'DAWN';                                  // (R11) the night's sky, never the morning's
       return true;
     }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
@@ -1279,8 +1414,16 @@
     let pocketW = '';
     function worldTick(cam) {
       cam.getWorldPosition(_camW);
+      skyG.position.copy(_camW);                                       // (R11) the sky's dome where the lens is
       const at = _camW.x > 100 ? '2' : _camW.z > 30 ? 'L' : _camW.z < -30 ? '5' : '3';
-      if (at !== pocketW) { pocketW = at; gL.visible = at === 'L'; g2.visible = at === '2'; g5.visible = at === '5'; g3.visible = at === '3'; }
+      /* (build 15: the engine's warm-up (warmGeometry) shows every hidden thing for one frame and turns each back after it.
+         When the lens had changed place since the last frame drawn (the opening skipped while it was in the street, play
+         beginning in 304), this tick switched the places inside that frame and the warm-up's turning back undid it: 304
+         hidden, the fifth floor and 214 shown, pocketW already '3', so nothing put it right and he stood in nothing. The
+         place the lens stands in is never rightly hidden: when it is, every place is put right again. Chapters 1 and 2 of
+         this episode write theirs every frame and are not caught) */
+      const own = at === '2' ? g2 : at === 'L' ? gL : at === '5' ? g5 : g3;
+      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g2.visible = at === '2'; g5.visible = at === '5'; g3.visible = at === '3'; }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
     }
@@ -1343,7 +1486,7 @@
       glass:   { eye: [LOB.x - 0.7, 1.5, LOB.z + 4.0], at: [LOB.x - 4.0, 1.25, LOB.z - 4.0] },                    // through the glass: Pim at the counter, the television's light
       liftUp:  { eye: [FL3.x, EYE, FL3.z + CAR.z1 - 0.35], at: [FL3.x, 2.2, FL3.z + COR.zl] },                    // in the car, its number over the doors
       room:    { eye: [FL3.x + 5.3, EYE, FL3.z - 2.9], at: [FL3.x + 3.2, 0.7, FL3.z - 5.6] },                     // 304: the beds, his bag, the lamp
-      window:  { eye: [FL3.x + 5.0, EYE, FL3.z - 4.4], at: [FL3.x + 30, 3.0, FL3.z - 10] },                       // 304's window: the town and the far chedi
+      window:  { eye: [FL3.x + 5.0, EYE, FL3.z - 4.4], at: [FL3.x + 30, 3.0, FL3.z - 13.5] },                     // 304's window: the town and the far chedi (20 degrees left of straight out: townKit)
       door508: { eye: [FL5.x - 0.2, EYE, Z5 + doorZ(3) + 1.8], at: [FL5.x + 0.95, 1.3, Z5 + doorZ(3)] },          // before 508's door
       hall5:   { eye: [FL5.x, EYE, Z5 + 2.4], at: [FL5.x, 1.4, Z5 + COR.ze] },                                    // down the fifth floor from the lift
       car5:    { eye: [FL5.x - 0.2, EYE, Z5 + CAR.z1 - 0.45], at: [FL5.x, 1.5, Z5 + COR.zl - 1.0] },              // in the car on the fifth floor, looking out
