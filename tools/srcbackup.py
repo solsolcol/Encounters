@@ -39,7 +39,11 @@
 #   sha256sum -c M.txt
 import hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v30.0']
+GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v30.0', 'v31.0']
+# (v31.0, 10 Dec 2026) episode 5 chapter 3's people and things, all made here (Desmond, Pim and Lily, made-up people from
+# reference pictures made here; Meshy's hotel things, the bed among them; the town's and the sky's pictures, generated),
+# scanned as the first set was: no signed link, no key, no address; the only web addresses in it are the generators'
+# own metadata (Meshy's content label, the picture tool's content-credential certificates).
 # (v30.0, 4 Dec 2026) episode 5 chapter 2's people and things, all made here (Darren's two bodies, his reference pictures:
 # a made-up man; Meshy's café things and their thumbnails), scanned as the first set was (no link, no key, no address). The
 # photographs of real amulets studied for the amulet are in masters/v30.0/ref, not a source folder: never read here.
