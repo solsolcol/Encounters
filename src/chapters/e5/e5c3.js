@@ -6103,6 +6103,10 @@
         headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'] });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       P.ht = null;                                                 // (R45 to R55: no code pass on a hand made here)
+      /* (R7: in PLAY he can be seen from anywhere, so a person speaks there without the talking take's gesture: Desmond's
+         Talk_with_Hands_Open presses an elbow 5 to 6 cm into his side, Pim's and Lily's sink a hand in a thigh, measured on
+         their own skins (tools/probes/e5c3arms.mjs RUN=lab); the films show the gesture only from the chest up) */
+      P.stillTalk = true;
       P.hidden = !st; P.group.visible = false;
       return P;
     }
@@ -6214,7 +6218,7 @@
     function speakerStarts(name) {
       const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
-      if (P.talkTake && !walkerOf(P)) talk(P, SECS[name] || 2.5);
+      if (P.talkTake && !walkerOf(P) && !P.stillTalk) talk(P, SECS[name] || 2.5);
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
       after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null, { secs: 1.0 }); });
     }
@@ -7139,8 +7143,18 @@
        lines (from each line's start, eased in and out) and their rest take between; a change in the world made on a cut
        (v24.12). Where the plan has a hand do a thing (Pim's key, her wai at the spirit house, Lily's bag and bowl), the shot
        is on her face or behind her, never on the hand (R17). */
-    const HEAD = { desmond: 1.6, pim: 1.47, lily: 1.42 };          // (their heads' middles standing, from their heights: 1.70, 1.58, 1.53 m)
-    const headAt = (who, x, z, dy = 0, r = 0.15) => [x, HEAD[who] + dy, z, r];
+    /* (their heads' middles as they stand in their rest take, MEASURED (R7, tools/probes/e5c3ends.mjs: the head bones in the
+       films, a head's middle 9 cm over its bone): Desmond's head bone at 1.41, Pim's 1.34, Lily's 1.25. Taken from their
+       heights (1.60, 1.47, 1.42) every close shot aimed 4 to 10 cm over the face. And where the rest take holds the head
+       off the person's mark, in the person's own frame (x to his left, z ahead): Desmond 8 cm left and 9 cm back, Pim 5.5
+       cm right and 3 cm back, Lily 2 cm back; a shot names the facing (headAt's ry) where it is tight enough to need it) */
+    const HEAD = { desmond: 1.50, pim: 1.43, lily: 1.34 };
+    const HOFF = { desmond: [0.08, -0.09], pim: [-0.055, -0.027], lily: [0, -0.02] };
+    const headAt = (who, x, z, dy = 0, r = 0.15, ry = null) => {
+      let hx = x, hz = z;
+      if (ry != null && HOFF[who]) { const [lx, lz] = HOFF[who], c = Math.cos(ry), sn = Math.sin(ry); hx += lx * c + lz * sn; hz += -lx * sn + lz * c; }
+      return [hx, HEAD[who] + dy, hz, r];
+    };
     /* (faceTo, the turn that faces a +z-facing body at a point, is the copied machinery's) */
     /* a person at (x, z) turned to ry, in their talk take through each of `names` (their lines, read off the film's clock
        T), their rest take otherwise; o.rest a seated rest, o.talk another talk */
@@ -7263,15 +7277,18 @@
       const DS = { x: X - 3.12, z: Z - 4.32 };
       const R = R214, D214 = { x: R.x + 4.22, z: R.z - 4.6 }, E214 = [R.x + 5.35, EYE, R.z - 2.95];
       const DAWN = [X + 2.05, EYE, Z + 4.75], DSd = { x: X + 1.28, z: Z + 4.18 }, PIMd = { x: X + 3.4, z: Z + 4.62 };
+      const PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSry = faceTo(DS.x, DS.z, ZA[0], ZA[2]), D214ry = faceTo(D214.x, D214.z, E214[0], E214[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
       const keys = [
-        keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
-        keyAt(T.pm53A2 + 3.0, 'pim', [ZA[0] - 0.12, ZA[1], ZA[2]], headAt('pim', PIM.x, PIM.z, -0.06), { fp: 46, fd: 40, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
-        keyAt(T.ds53A1, 'desmond', ZA, headAt('desmond', DS.x, DS.z, -0.04), { cut: true, fp: 56, fd: 48, hold: [headAt('desmond', DS.x, DS.z, 0, 0.15)] }),
-        keyAt(T.r214, 'r214', E214, headAt('desmond', D214.x, D214.z, -0.12), { cut: true, fp: 42, fd: 36, hold: [headAt('desmond', D214.x, D214.z, 0, 0.16), [D214.x, 1.25, D214.z, 0.2]] }),
+        keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, PIMry), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, PIMry)] }),
+        keyAt(T.pm53A2 + 3.0, 'pim', [ZA[0] - 0.12, ZA[1], ZA[2]], headAt('pim', PIM.x, PIM.z, -0.02, 0.15, PIMry), { fp: 46, fd: 40, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, PIMry)] }),
+        /* (Desmond talking is seen from the chest up: his talking take presses an elbow 3 to 7 cm into his side at his waist,
+           measured where the picture shows it at the counter, in 214 and at dawn: tools/probes/e5c3arms.mjs; R7) */
+        keyAt(T.ds53A1, 'desmond', ZA, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
+        keyAt(T.r214, 'r214', E214, headAt('desmond', D214.x, D214.z, -0.01, 0.15, D214ry), { cut: true, fp: 24, fd: 20, hold: [headAt('desmond', D214.x, D214.z, 0, 0.14, D214ry)] }),
         keyAt(T.window, 'window', FP.window.eye, FP.window.at, { cut: true, fp: 60, fd: 50 }),
         keyAt(T.dawn - 0.01, 'window', [FP.window.eye[0] + 0.3, FP.window.eye[1], FP.window.eye[2] - 0.05], FP.window.at, { fp: 58, fd: 48 }),
-        keyAt(T.dawn, 'spirit', [X + 2.45, EYE, Z + 5.85], [X + 3.4, 1.6, Z + 4.0], { cut: true, fp: 50, fd: 44, hold: [[X + 3.4, 1.85, Z + 3.9, 0.32], headAt('pim', PIMd.x, PIMd.z, 0, 0.15)] }),
-        keyAt(T.ds53A4, 'desmond', DAWN, headAt('desmond', DSd.x, DSd.z, -0.04), { cut: true, fp: 54, fd: 46, hold: [headAt('desmond', DSd.x, DSd.z, 0, 0.15)] }),
+        keyAt(T.dawn, 'spirit', [X + 2.45, EYE, Z + 5.85], [X + 3.4, 1.6, Z + 4.0], { cut: true, fp: 50, fd: 44, hold: [[X + 3.4, 1.85, Z + 3.9, 0.32], headAt('pim', PIMd.x, PIMd.z, 0, 0.15, Math.PI)] }),
+        keyAt(T.ds53A4, 'desmond', DAWN, headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, DSdry), { cut: true, fp: 46, fd: 42, hold: [headAt('desmond', DSd.x, DSd.z, 0, 0.14, DSdry)] }),
         /* (his Nang Kwak in the niche, from straight in front of the house: from his side of it the house's corner pillar
            stood between) */
         keyAt(T.zv53A6, 'niche', [X + 3.28, 1.6, Z + 5.55], [X + 3.4, 1.56, Z + 3.9], { cut: true, fp: 26, fd: 22 }),
@@ -7319,19 +7336,19 @@
       const DAWN = [X + 2.05, EYE, Z + 4.75], LYd = { x: X + 1.25, z: Z + 4.15 }, DSd = { x: X + 0.55, z: Z + 4.45 };
       const MSG = 'Everyone please wear your amulet tonight. Just to be safe';
       const keys = [
-        keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
         keyAt(T.phone, 'phone', ROOM, ROOMat, { cut: true, fp: 58, fd: 50 }),
         /* (Lily standing is seen from the chest up: on her body every standing take, Idle_3, the talking one and the walk,
            holds a hand 3 to 9 cm inside her hip or thigh: tools/probes/e5c3arms.mjs RUN=lab; R7, R17) */
-        keyAt(T.ly53B2 - 0.7, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.07), { cut: true, fp: 32, fd: 26, hold: [headAt('lily', LY.x, LY.z, 0, 0.15)] }),
+        keyAt(T.ly53B2 - 0.7, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.02), { cut: true, fp: 28, fd: 24, hold: [headAt('lily', LY.x, LY.z, 0, 0.14)] }),
         keyAt(T.lobby, 'sofaLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.21, 'sofaLily', [LYs[0] - 0.15, LYs[1], LYs[2] + 0.04], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
-        keyAt(T.pm53B1 - 0.2, 'pim', SIT, headAt('pim', PIMs.x, PIMs.z, -0.05), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15)] }),
+        keyAt(T.pm53B1 - 0.2, 'pim', SIT, headAt('pim', PIMs.x, PIMs.z, -0.02, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]))] }),
         keyAt(T.zv53B1, 'itiDes', DSs, DSsAt, { cut: true, fp: 30, fd: 24, hold: [DSh] }),
         keyAt(half - 0.01, 'itiDes', [DSs[0] - 0.2, DSs[1], DSs[2] - 0.05], DSsAt, { fp: 28, fd: 22, hold: [DSh] }),
         keyAt(half, 'itiLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(T.dawn - 0.6, 'itiLily', [LYs[0] - 0.22, LYs[1], LYs[2] + 0.05], LYsAt, { fp: 28, fd: 22, hold: [LYh] }),
-        keyAt(T.dawn, 'lily', DAWN, headAt('lily', LYd.x, LYd.z, -0.07), { cut: true, fp: 36, fd: 28, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
+        keyAt(T.dawn, 'lily', DAWN, headAt('lily', LYd.x, LYd.z, -0.02), { cut: true, fp: 36, fd: 28, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
         keyAt(T.zv53B2, 'street', DAWN, [X - 6.0, 1.7, Z + 8.5], { cut: true, fp: 60, fd: 50 }),
         keyAt(T.end, 'street', [DAWN[0] - 0.3, DAWN[1], DAWN[2] + 0.1], [X - 6.0, 1.8, Z + 8.5], { fp: 58, fd: 48 })
       ];
@@ -7343,10 +7360,11 @@
           talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
           talkF(cast.desmond, SOFA.desmond.x, SOFA.desmond.z, Math.PI / 2, t + 2.1, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
           if (t < T.zv53B1) talkF(cast.pim, PIMs.x, PIMs.z, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]), t, T, ['pm53B1']);
-        } else if (t >= T.dawn) {
+        } else if (t >= T.dawn && t < T.zv53B2) {
           talkF(cast.lily, LYd.x, LYd.z, faceTo(LYd.x, LYd.z, DAWN[0], DAWN[2]), t, T, ['ly53B3']);
           talkF(cast.desmond, DSd.x, DSd.z, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]), t, T, []);
-        }
+        }   /* (the street at dawn, his last words over it, is the street alone: from where he stands Desmond stood cut in half at
+               a desktop's right edge, staring into the lens) */
         /* his phone, in his new room: his message typed and sent, the group's answers, the two voice notes playing */
         if (t >= T.phone && t < T.ly53B2 - 0.7) {
           const sent = T.phone + 1.7, msgs = [];
@@ -7371,7 +7389,7 @@
       const eyeBack = [FL5.x - 0.05, EYE - 0.02, D.z + 2.6];
       const ZA = [X - 3.25, EYE, Z - 3.5];
       const keys = [
-        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, -0.04), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15)] }),
+        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
         keyAt(T.up, 'hall5', FP.hall5.eye, FP.hall5.at, { cut: true, fp: 62, fd: 52 }),
         /* (in front of 508's doorway, looking straight into its dark: from up the corridor, aimed at the door's hinge, the
            open leaf filled the frame) */
@@ -7379,7 +7397,7 @@
         keyAt(T.hit - 0.01, 'door508', [FL5.x + 0.35, EYE, D.z], [D.x + 2.4, 1.2, D.z - 0.05], { fp: 54, fd: 46 }),
         keyAt(T.hit + 0.5, 'shoved', eyeBack, [D.x + 0.6, 1.4, D.z], { fp: 70, fd: 60 }),
         keyAt(T.back, 'lift5', [FL5.x, EYE, FL5.z + 2.0], [FL5.x, 1.4, FL5.z - 10], { cut: true, fp: 62, fd: 52 }),
-        keyAt(T.lobby, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.lobby, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
         keyAt(T.zv53C4, 'pim', [ZA[0] + 0.05, ZA[1] - 0.04, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.2), { fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
         keyAt(T.end, 'pim', [ZA[0] + 0.15, ZA[1] - 0.06, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.3), { fp: 50, fd: 44 })
       ];
@@ -7408,18 +7426,22 @@
       const MSGS = [['Desmond', 'Last night brother chased away something from my room!!!', 0.6], ['Mei Ling', 'Wah brother so power', 1.4], ['Jason', 'Brother can come check my house when we back?', 2.1],
                     ['Auntie Rose', "My daughter's room always cold, can see for her?", 2.7], ['Uncle Benny', 'Next trip bring us go see!!', 3.2]];
       const keys = [
-        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, -0.04), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15)] }),
+        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
         keyAt(T.up, 'hall5', FP.hall5.eye, FP.hall5.at, { cut: true, fp: 62, fd: 52 }),
         keyAt(T.room, 'r508', FP.r508.eye, FP.r508.at, { cut: true, fp: 64, fd: 54 }),
         /* (his steps in, blow by blow, onto the room's free floor in front of the beds' feet, toward the window) */
         keyAt(T.still - 0.01, 'r508', [FL5.x + 2.8, EYE, DZ + 1.5], [FL5.x + 5.6, 1.3, DZ + 1.0], { fp: 60, fd: 50 }),
         /* the light on: the aisle between the two beds, Desmond's bag on the floor in it */
         keyAt(T.lit, 'bag', [BAG.x, EYE, DZ + 2.2], [BAG.x + 0.1, 0.45, BAG.z - 0.5], { cut: true, fp: 60, fd: 52, hold: [[BAG.x, 0.15, BAG.z, 0.35]] }),
-        keyAt(T.lobby, 'desmond', ZA, headAt('desmond', DS.x, DS.z, -0.04), { cut: true, fp: 56, fd: 48, hold: [headAt('desmond', DS.x, DS.z, 0, 0.15)] }),
-        keyAt(T.ds53D3 + 2.0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.lobby, 'desmond', ZA, headAt('desmond', DS.x, DS.z, 0.02, 0.15, faceTo(DS.x, DS.z, ZA[0], ZA[2])), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, faceTo(DS.x, DS.z, ZA[0], ZA[2]))] }),
+        keyAt(T.ds53D3 + 2.0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
         keyAt(T.morning, 'phone', CORNER.eye, [TBL.x + 0.12, 0.74, TBL.z + 0.25], { cut: true, fp: 30, fd: 26 }),
         /* (Lily from the chest up: her hands, Meshy's own, lie on the table below the frame) */
-        keyAt(T.ly53D1 - 0.4, 'lily', CORNER.eye, [LYc.x, 1.12, LYc.z], { cut: true, fp: 40, fd: 36, hold: [[LYc.x, 1.16, LYc.z, 0.16]] }),
+        /* (Lily at the table from the face to the shoulders: seated, her arms meet her sides 4 to 6 cm inside them at the
+           armpits (R7, measured); a phone's narrow frame keeps them out at its sides, a desktop's wide one above its foot,
+           so each screen is aimed for itself (atP); her head bone measured at 1.04 to 1.06 m on this chair as she talks,
+           its middle about 1.14, swaying 4 cm either side) */
+        keyAt(T.ly53D1 - 0.4, 'lily', CORNER.eye, [LYc.x, 1.17, LYc.z + 0.03], { cut: true, fp: 28, fd: 18, atP: [LYc.x, 1.11, LYc.z + 0.03], hold: [[LYc.x, 1.14, LYc.z + 0.04, 0.13]] }),
         keyAt(T.zv53D3, 'window', CORNER.eye, [X + 2.0, 1.5, Z + 3.0], { cut: true, fp: 58, fd: 48 }),
         keyAt(T.end, 'window', [CORNER.eye[0] - 0.05, CORNER.eye[1], CORNER.eye[2]], [X + 1.6, 1.6, Z + 3.4], { fp: 56, fd: 46 })
       ];

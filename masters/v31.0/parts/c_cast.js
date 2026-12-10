@@ -39,6 +39,10 @@
         headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'] });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       P.ht = null;                                                 // (R45 to R55: no code pass on a hand made here)
+      /* (R7: in PLAY he can be seen from anywhere, so a person speaks there without the talking take's gesture: Desmond's
+         Talk_with_Hands_Open presses an elbow 5 to 6 cm into his side, Pim's and Lily's sink a hand in a thigh, measured on
+         their own skins (tools/probes/e5c3arms.mjs RUN=lab); the films show the gesture only from the chest up) */
+      P.stillTalk = true;
       P.hidden = !st; P.group.visible = false;
       return P;
     }

@@ -1895,7 +1895,8 @@ his four taps: built as written, the four answers kept, the lesson card *parivaj
 Thailand). In the run since build 2 (10 Dec 2026, deploy `6b1a614de1152e0c210b5dbe`); build 3 (deploy
 `6b1a6d309d09d8bafea7359b`: the hotel's things from Meshy, the spirit house lit); build 4 (deploy
 `6b1a71fe9bbe310925661be1`: R6, his Nang Kwak in the spirit house); build 5 (deploy `6b1a8eca925f31f0cdf03ef4`: R7's first
-fixes, every arm MEASURED against skin: tools/probes/armclip.js). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
+fixes, every arm MEASURED against skin: tools/probes/armclip.js); build 6 (deploy `6b1aa41186b5d636888f0f14`: R7 done,
+every film measured clean, the close shots set on measured heads). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 

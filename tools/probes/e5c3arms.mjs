@@ -65,6 +65,17 @@ if (RUN === 'open') {
     await frames(4);
     if (key === 'lift') break;
   }
+} else if (RUN === 'door' || RUN === 'lift') {
+  /* one film from play on its own (after the door's film the play is in its BACK AWAY, never back in plain play: the lift's
+     film is started from a fresh play) */
+  await p.evaluate(() => document.getElementById('startBtn').click());
+  await toPlay(p, 900000);
+  await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
+  await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 300000, polling: 300 });
+  await sleep(800);
+  const ok = await p.evaluate((k) => !!window.__enc.kit.film(k, {}), RUN);
+  if (!ok) console.log(RUN, 'REFUSED by kit.film');
+  else { await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 300000, polling: 300 }); await sweep(RUN); }
 } else if (RUN === 'lab') {
   /* THE TAKE LAB: every take of every person, at N moments across its length, on each of the person's skins alone (the near
      body, then the full one), every arm read against the rest of that skin; no lens (a take is judged before any shot) */
