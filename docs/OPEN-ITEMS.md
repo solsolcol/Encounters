@@ -505,13 +505,23 @@ his ear decides), the reels in masters/v31.0/sound/previews (loudness-matched, e
    of the ones auditioned (masters/v31.0/voices/picks.json); reels voice_desmond, voice_pim, voice_lily, voice_voicenote.
 2. The music: nine cues, two takes each, the take that plays picked by measure (masters/v31.0/sound/picks.json: how much
    a phone plays, its level, holes in its body); reels u53m1open, u53mwalk, u53mback, u53mlift, u53mendA to u53mendD,
-   u53mcard.
+   u53mcard (RETIRED in build 11: cued at each ending's black, it was stopped with the scene 2.2 s later and the engine's
+   own card bed rose under the card; the cards keep the engine's bed, as in every chapter; its takes kept in masters).
 LISTED, NOT TOUCHED:
 3. (R7's measures) Desmond's soles stand 1.1 to 1.7 cm under the floor as he stands and walks (tools/probes/feetscan.mjs
    at the knock and the fifth floor), where the game sets a body 0.3 cm in by design (groundTakes): which skin the setting
    reads and which the scan reads is the lead.
 4. The people's collars carry a frayed pale edge in their own paint (seen close in the singles): the generator's.
 5. The beds in the rooms are made in code (white boxes with a red runner): read as a cheap hotel's in the dark of 508.
+6. (episode 5 chapter 2, seen during R127's pictures, 10 Dec 2026) A light seam down the front of the café shelf model's
+   wooden box (w52shelf, on its top board; there since build 6: build 10's pictures have it), which in ending C's shelf
+   shot shows under the amulet for half a second as it comes down onto the board in front of it: the model's own paint
+   (a chart's edge), a prep change (prepmeshy CHARTFIX) if he wants it gone.
+7. (the code read, 10 Dec 2026) Six older chapters (e3c5, e4c3, e4c4, e4c5, e5c1, e5c2) choose a minigame brief's words
+   with their own copy of the engine's old touch test (TOUCHY: a coarse pointer or touch events), which a Samsung browser
+   on a Windows PC or DeX with a mouse answers "no": there it reads the key words where R105 to R107 have every Samsung
+   as a phone. e5c3 asks the engine's own answer (its fine-pointer mark) since build 11; the six left as they are (old
+   chapters, his ruling to change only what he asks).
 
 ## D. Not built yet
 
