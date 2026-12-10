@@ -1,0 +1,17 @@
+wrote masters/v31.0/src/people/merged-lily.glb 28596404 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Walking (66 ch, 1.07 s)","Idle_3 (72 ch, 9.97 s)","Stand_and_Chat (72 ch, 5.17 s)","Talk_with_Right_Hand_Open (72 ch, 3.73 s)","Sitting_Answering_Questions (72 ch, 9.67 s)","Chair_Sit_Idle_M (72 ch, 10.67 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  30116 vertices in 19750 positions; 10087 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 30116 points joined into 19750 places; 40000 triangles
+  repaint [   0.0s] the face 7015 triangles, the rest of the head 14889, the hands 2154, the body 15942 (looking [0.0, 0.0, 1.0])
+  repaint [   9.2s] xatlas: 1496 charts, 79% of the square used
+  repaint [  12.7s] packed again: 1496 charts in a 3415x3410 square drawn at 2048 (81% used), a margin of 3.6 pixels at 2048
+  repaint [  12.8s] texels a metre at 2048, before -> now: face 1294 -> 2338, head 1296 -> 1793, hands 1282 -> 998, body 1286 -> 856; 1496 charts, margin 3.6 px
+  repaint [  13.0s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  24.0s] baked
+  repaint [  24.0s] written
+  repaint: 30116 points -> 37790 (7674 copied along the new seams), 40000 triangles; texels a metre at 2048, before -> now: face 1294 -> 2338, head 1296 -> 1793, hands 1282 -> 998, body 1286 -> 856; 1496 charts, margin 3.6 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p53lily.glb: tris 40000 -> 40000, 7 takes, 1985 KB

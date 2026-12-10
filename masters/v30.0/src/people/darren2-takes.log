@@ -51,3 +51,12 @@ darren2 t2m done
   anim darren2 lib IN_PROGRESS 95%
 Terminated
 darren2 lib done
+  motion darren2 dtake2 IN_PROGRESS 1%
+  motion darren2 dtake2 IN_PROGRESS 42%
+  motion darren2 dtake2 SUCCEEDED 100%
+motion done darren2 dtake2 75525788
+body identical to masters/v30.0/src/people/rigged-darren2.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v30.0/src/people/takes-darren2-dtake2.glb 307720 bytes ["retarget_clip (72 ch, 9.97 s)"]
+darren2 dtake2 strip exit 0
+darren2 t2m done

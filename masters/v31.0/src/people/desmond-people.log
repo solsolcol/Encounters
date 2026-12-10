@@ -1,0 +1,17 @@
+wrote masters/v31.0/src/people/merged-desmond.glb 24404840 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Walking (66 ch, 1.07 s)","Idle_3 (72 ch, 9.97 s)","Listening_Gesture (72 ch, 9.33 s)","Stand_and_Chat (72 ch, 5.17 s)","Talk_with_Hands_Open (72 ch, 3.97 s)","Chair_Sit_Idle_M (72 ch, 10.67 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  26246 vertices in 19972 positions; 5414 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 26246 points joined into 19972 places; 40000 triangles
+  repaint [   0.0s] the face 2901 triangles, the rest of the head 3771, the hands 3132, the body 30196 (looking [-0.0, 0.0, 1.0])
+  repaint [   7.1s] xatlas: 391 charts, 64% of the square used
+  repaint [  10.2s] packed again: 391 charts in a 3422x3528 square drawn at 2048 (67% used), a margin of 3.5 pixels at 2048
+  repaint [  10.3s] texels a metre at 2048, before -> now: face 1171 -> 2239, head 1167 -> 1744, hands 1140 -> 946, body 1167 -> 828; 391 charts, margin 3.5 px
+  repaint [  10.5s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  21.3s] baked
+  repaint [  21.3s] written
+  repaint: 26246 points -> 30823 (4577 copied along the new seams), 40000 triangles; texels a metre at 2048, before -> now: face 1171 -> 2239, head 1167 -> 1744, hands 1140 -> 946, body 1167 -> 828; 391 charts, margin 3.5 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p53desmond.glb: tris 40000 -> 40000, 7 takes, 1634 KB

@@ -1,0 +1,25 @@
+started animation desmond lib 01a25eac-c8a4-74c8-a6a7-149e2cd5854c
+  anim desmond lib IN_PROGRESS 1%
+  anim desmond lib IN_PROGRESS 52%
+  anim desmond lib IN_PROGRESS 66%
+  anim desmond lib IN_PROGRESS 83%
+  anim desmond lib IN_PROGRESS 86%
+  anim desmond lib IN_PROGRESS 90%
+  anim desmond lib IN_PROGRESS 94%
+  anim desmond lib IN_PROGRESS 95%
+  anim desmond lib SUCCEEDED 100%
+animation done desmond lib 73438072
+a re-export of masters/v31.0/src/people/rigged-desmond.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v31.0/src/people/takes-desmond-lib.glb 484652 bytes ["Idle_3 (72 ch, 9.97 s)","Listening_Gesture (72 ch, 9.33 s)","Stand_and_Chat (72 ch, 5.17 s)","Talk_with_Hands_Open (72 ch, 3.97 s)","Chair_Sit_Idle_M (72 ch, 10.67 s)"]
+desmond lib strip exit 0
+desmond lib done
+  motion desmond ssit IN_PROGRESS 1%
+  motion desmond ssit IN_PROGRESS 42%
+  motion desmond ssit SUCCEEDED 100%
+motion done desmond ssit 73505304
+body identical to masters/v31.0/src/people/rigged-desmond.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v31.0/src/people/takes-desmond-ssit.glb 249908 bytes ["retarget_clip (72 ch, 7.97 s)"]
+desmond ssit strip exit 0
+desmond t2m done

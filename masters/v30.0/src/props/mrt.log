@@ -1,0 +1,14 @@
+started image-to-3d mrtlead 01a2475a-0245-71ca-82a4-38657e06f3f3
+started image-to-3d mrtmid 01a2475a-08ea-7472-b915-ba760acaca71
+  mrtlead IN_PROGRESS 1%
+  mrtlead IN_PROGRESS 4%
+  mrtlead IN_PROGRESS 45%
+  mrtlead IN_PROGRESS 58%
+  mrtlead IN_PROGRESS 67%
+  mrtlead IN_PROGRESS 80%
+  mrtlead IN_PROGRESS 99%
+  mrtlead SUCCEEDED 100%
+done mrtlead {'glb': 54830132} credits 40
+  mrtmid IN_PROGRESS 99%
+  mrtmid SUCCEEDED 100%
+done mrtmid {'glb': 61633432} credits 40

@@ -1,0 +1,10 @@
+started rig lily 01a25eaa-b312-7309-abd5-22c2ded33711
+  rig lily IN_PROGRESS 0%
+  rig lily IN_PROGRESS 42%
+  rig lily IN_PROGRESS 84%
+  rig lily IN_PROGRESS 90%
+  rig lily SUCCEEDED 100%
+rig done lily {'rigged': 81742080, 'walk': 81722060}
+body identical to masters/v31.0/src/people/rigged-lily.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v31.0/src/people/takes-lily-walking.glb 45528 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]

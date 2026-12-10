@@ -55,6 +55,14 @@
    "prompt": "A man sits on a bench, hands resting on his thighs. He suddenly goes still, then his shoulders begin to tremble and his whole upper body shakes in small fast shivers. His head slowly tips back until his face points up at the ceiling, his arms go limp at his sides, and he stays slumped back like that, half conscious, still shaking.",
    "size": 16943504,
    "task": "01a240f4-1645-739c-b46a-2a5dd3665d7f"
+  },
+  "dtake2": {
+   "credits": 10,
+   "duration": 10.0,
+   "expires_at": 1796750738174,
+   "prompt": "A man sits upright on a low bench. Suddenly he goes rigid and his hands slide off his thighs: both arms drop limp and hang straight down beside the bench, hands away from his legs. His head tips back a little so his face turns up, and his whole upper body trembles in small fast shivers. He stays sitting like that, slumped and shaking, arms hanging at his sides.",
+   "size": 16942160,
+   "task": "01a2473d-2576-7525-84aa-f81900b78499"
   }
  },
  "amulet": {
@@ -276,6 +284,12 @@
     "size": 75525792,
     "task": "01a24123-3c54-7085-9448-0695463baa31"
    },
+   "dtake2": {
+    "credits": 3,
+    "motion": "01a2473d-2576-7525-84aa-f81900b78499",
+    "size": 75525788,
+    "task": "01a2473d-a377-7661-82a0-ca6971704561"
+   },
    "lib": {
     "actions": [
      307,
@@ -365,6 +379,68 @@
   },
   "sizes": {
    "glb": 55474624
+  }
+ },
+ "mrtlead": {
+  "credits": 40,
+  "expires_at": 1796752762185,
+  "image": "masters/v30.0/props/refs/mrtlead.png",
+  "image_to_3d": "01a2475a-0245-71ca-82a4-38657e06f3f3",
+  "remesh": {
+   "12000": "01a24768-2114-76f0-ba3a-c77a0b11d4b2",
+   "30000": "01a24761-3979-708b-9b1d-946f01feeff5"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 54830132
+  }
+ },
+ "mrtmid": {
+  "credits": 40,
+  "expires_at": 1796752787150,
+  "image": "masters/v30.0/props/refs/mrtmid.png",
+  "image_to_3d": "01a2475a-08ea-7472-b915-ba760acaca71",
+  "remesh": {
+   "12000": "01a24769-839c-73d3-bc7f-e52289479505",
+   "30000": "01a24762-c345-711b-a35a-09a3a6802bdb"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 61633432
   }
  },
  "plants": {

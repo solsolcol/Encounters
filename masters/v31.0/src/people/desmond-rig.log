@@ -1,0 +1,10 @@
+started rig desmond 01a25eaa-b37f-73ad-8c86-dde4e78e9b0b
+  rig desmond IN_PROGRESS 0%
+  rig desmond IN_PROGRESS 42%
+  rig desmond IN_PROGRESS 84%
+  rig desmond IN_PROGRESS 90%
+  rig desmond SUCCEEDED 100%
+rig done desmond {'rigged': 73255368, 'walk': 73235460}
+body identical to masters/v31.0/src/people/rigged-desmond.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v31.0/src/people/takes-desmond-walking.glb 45628 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]
