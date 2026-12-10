@@ -10392,7 +10392,7 @@ What the baseline contains, by release:
   at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
   dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
   sweep (with the finger's circle counted the words stepped onto the stats).
-- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 14, deploy `6b1ae8a5cc7961b87293731d`).**
+- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 15, deploy `6b1af934bc455a56c1893c16`).**
   EPISODE 5 CHAPTER 3, *The Room That Didn't Want Us There* (S1·18, case six, ten years into his cultivation): a devotee's
   hotel room on a temple trip in a small Thai town pushes him out; a chant comes out of his own mouth; "Chant. Blow.
   Retreat." played down the corridor to the lift (BACK AWAY, the engine's shove seam); the case's answer: tell the hotel,
@@ -10421,6 +10421,18 @@ What the baseline contains, by release:
   the hotel's blade sign facing out at last (both faces had faced into its box) and its name over the door, a pickup, a
   sedan, a mango and a palm, the kerb red and white, the street 70 m each way into a night haze, the opening a crane
   down it. Build 14 (`6b1ae8a5cc7961b87293731d`): the street's ends closed by rows across them.
+  Build 15 (`6b1af934bc455a56c1893c16`; R11 to R13, "You also need to improve the sky box", "And also the view from the hotel
+  room window into the city below", "The entire view of the city needs to be improved"; and R10's beds, a real model made
+  his way): the chapter's night sky a photograph on a dome round the lens, recoloured height by height to the town's own
+  light (its dome as first built was wound facing away and never drawn); the town ALL ROUND each room's window, a panorama
+  200 degrees round on a curve 100 m out, its sky fading into the chapter's; two-storey rows straight across under pitched
+  rusty iron, three-storey rows each way under flat concrete with warm bare party walls; a mirrored picture turns its UVs,
+  not its corners (three rows across the lane had faced away from the windows); the glass's reflections taken down; the
+  palms and the mango at night's colours. And a bug live since the chapter went into the run: the opening skipped in the
+  street left room 304 invisible (the engine's warm-up turns every hidden thing back after its frame, undoing the world's
+  tick's switch of places made inside it); the tick now puts the places right whenever the lens's own is hidden. A
+  chapter that caches which place it shows is caught by the warm-up; chapters 1 and 2 of the episode write theirs every
+  frame and are not.
 
 ## The sheet, version by version
 
