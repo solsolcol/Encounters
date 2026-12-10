@@ -2759,13 +2759,19 @@
     function amuletAt(where) { const a = things.amulet; if (!a) return;
       a.visible = where !== 'none';
       if (where === 'table') { a.position.set(TABLE.x + 0.06, SET.table + 0.011, TABLE.z + 0.06); a.rotation.set(-Math.PI / 2, 0, 0.5); }
-      else if (where === 'top') { a.position.set(SHELF.x + 0.005, SET.shelfTop, -4.81); a.rotation.set(0, Math.PI / 2, 0); }
+      /* (R127, 10 Dec 2026: "when putting the amulet back on the shelf, it also clips into other objects": at x -2.395 it stood
+         flush against the wooden box's side and came down past the box's lid (tools/probes/e5c2shelf.mjs MAP=top: the box
+         z -4.96..-4.835, its lid out to x -2.347; the plates from z -4.766); here, 7 cm forward and 1 cm toward the plates,
+         4 mm clear of everything at rest and all the way down from 12 cm above) */
+      else if (where === 'top') { a.position.set(SHELF.x + 0.07, SET.shelfTop, -4.80); a.rotation.set(0, Math.PI / 2, 0); }
       else { a.position.set(SHELF.x + 0.005, SET.shelfLow, -4.62); a.rotation.set(0, Math.PI / 2, 0); } }
     /* the napkin with the amulet standing on it: on the table, or up on the top board (the amulet's own place set with it) */
     function parcelAt(where) { const g = things.parcel, a = things.amulet; g.visible = where !== 'none'; if (where === 'none') return;
-      if (where === 'table') { g.position.set(TABLE.x + 0.06, SET.table + 0.001, TABLE.z + 0.04); g.rotation.set(0, 0.5, 0); }
-      else { g.position.set(SHELF.x + 0.01, SET.shelfTop + 0.001, -4.81); g.rotation.set(0, 0.1, 0); }
-      if (a) { a.visible = true; a.position.set(g.position.x, g.position.y + 0.003, g.position.z); a.rotation.set(0, Math.PI / 2, 0); } }
+      if (where === 'table') { g.position.set(TABLE.x + 0.06, SET.table + 0.001, TABLE.z + 0.04); g.rotation.set(0, 0.5, 0); g.scale.set(1, 1, 1); }
+      /* (R127: on the crowded top board the napkin lay under the wooden box's corner: folded again into a strip, 9 by 5 cm,
+         square to the board, in the one clear gap between the box and the plates, the amulet standing on it) */
+      else { g.position.set(SHELF.x + 0.05, SET.shelfTop + 0.001, -4.80); g.rotation.set(0, 0, 0); g.scale.set(0.84, 1, 0.463); }
+      if (a) { a.visible = true; a.position.set(where === 'table' ? g.position.x : SHELF.x + 0.07, g.position.y + 0.003, g.position.z); a.rotation.set(0, Math.PI / 2, 0); } }
     function glassOn(on) { if (things.glassT) things.glassT.visible = !!on; }
     amuletAt('shelf');
 
