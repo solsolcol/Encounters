@@ -43,14 +43,19 @@
   /* the models of the game the places stand (each of episode 4; none of episodes 1 to 3: `reuse` stays empty), and why each
      is the thing itself */
   const WORLD_REUSE = {
-    e4moto: "the motorbikes parked along the hotel's forecourt and outside the minimart (a Thai town's street at night): episode 4 chapter 1's underbone with its front basket, its own paint each"
+    e4moto: "the motorbikes parked along the hotel's forecourt and outside the minimart (a Thai town's street at night): episode 4 chapter 1's underbone with its front basket, its own paint each",
+    /* (R6, Chad: "I think inside the spirit house, the statue should not look like the buddha, it should look more like a
+       nang kwak or something similar") */
+    e4nangkwak: "Chad's own Nang Kwak, seated in the spirit house's niche in place of the figure Meshy made there, which looked like a seated Buddha (a spirit house does not hold one); met before on the first master's altar in episode 4 chapter 1, 12 cm on her base there, 24 cm here"
   };
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
   /* THE HOTEL'S THINGS made at Meshy (M4), by the keys THINGS lands them under (masters/v31.0/props/keys.json; keys.py adds a
      landed one to `assets`): each stood now at its place with an invisible stand-in for its collision, drawn the moment its
      file is in the build, so nothing moves when it lands (v4.7). A key not made yet is simply never drawn (v21.16) */
-  const WK = { spirit: 'w53spirit', trolley: 'w53trolley', plant: 'w53plant', bag: 'w53bag', dbag: 'w53dbag', keytag: 'w53key' };
+  /* (the two bags are one model, his navy duffel; Desmond's is drawn a dark slate by its own tint in place(): one file, never
+     seen together; the key tag is not made: a key not made is never drawn) */
+  const WK = { spirit: 'w53spirit', trolley: 'w53trolley', plant: 'w53plant', bag: 'w53bag', dbag: 'w53bag', keytag: 'w53key' };
 
   function build(ctx) {
     /* ================================================================ THE MACHINERY, COPIED (masters/v31.0/assemble.py
@@ -350,6 +355,19 @@
       }
       return c;
     }
+    /* ONE lit window of the hotel's own face, seen from the street: its room's warm light behind a half-drawn brown curtain,
+       the ceiling's glow at its top (the town's grid of windows, wTownWins, is for buildings far off: on the hotel's own
+       near window it read as a building in miniature, the opening film's first shot on a phone) */
+    function wFaceWin(seed) {
+      const [c, x] = wCanvas(128, 192), r = rng(seed);
+      const g = x.createLinearGradient(0, 0, 0, 192); g.addColorStop(0, '#ffe4ae'); g.addColorStop(1, '#d09a62');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 192);
+      const cw = 40 + Math.round(r() * 30);
+      for (let i = 0; i < cw; i += 6) { x.fillStyle = (i / 6) % 2 ? '#7a3e22' : '#5e2e1a'; x.fillRect(i, 0, 6, 192); }
+      x.fillStyle = 'rgba(255,244,214,0.35)'; x.fillRect(cw, 0, 128 - cw, 16);
+      wSpots(x, 128, 192, r, 12, 0.04, 6, 20);
+      return c;
+    }
     /* the lift's floor number (red figures on black, as an old car's): ONE picture for every display, drawn again when the
        number changes (liftNum) */
     const LIFTNUM = { cv: null, x: null, tx: null, text: '' };
@@ -408,6 +426,7 @@
     const mWire = M({ color: 0x141414, roughness: 0.8 });
     const mTown = M({ map: tex(done(THREE, wTownWins(53023), true)), roughness: 0.9, emissive: 0x000000 });
     const mTownLit = B({ map: tex(done(THREE, wTownWins(53024), true)), color: 0x6a6258 });
+    const mFaceLit = B({ map: tex(done(THREE, wFaceWin(53302), true)), color: 0x8a7a66 });
     const mChedi = B({ color: 0xf0e0b8 });
     const mChediGold = B({ color: 0xffd070 });
     const mNight = B({ color: 0x0a0d16 });
@@ -774,15 +793,17 @@
       lathe(mWhite, [[0.0, 0.0], [0.2, 0.0], [0.18, -0.06], [0.0, -0.08]], (x0 + x1) / 2, H, (zb + zt) / 2, 20);
       flush(G);
       /* THE CURTAINS (their own groups, so a film can lift them: curtainsAt): two brown panels drawn nearly closed, a
-         hand's width open between them, a white sheer behind; each hangs from the rail and turns about it */
-      const cw = (wz1 - wz0) / 2 + 0.3;
+         hand's width open between them, a white sheer behind; each hangs from the rail and turns about it. `o.open`: drawn
+         back to the window's sides, each bunched to half a metre (304, his own room: play begins looking at this window,
+         the town's lights and the far chedi through it, the plan's 5) */
+      const cw = (wz1 - wz0) / 2 + 0.3, pw = o.open ? 0.5 : cw - 0.06;
       for (const s of [-1, 1]) {
         const g = new THREE.Group(); g.position.set(x1 - 0.13, 2.34, s < 0 ? wz0 - 0.3 : wz1 + 0.3); G.add(g);
-        const panel = new THREE.Mesh(new THREE.PlaneGeometry(cw - 0.06, 2.3, 8, 1), mCurtain); owned.push(panel.geometry);
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(pw, 2.3, o.open ? 12 : 8, 1), mCurtain); owned.push(panel.geometry);
         const pa = panel.geometry.attributes.position;
-        for (let i = 0; i < pa.count; i++) pa.setZ(i, 0.025 * Math.sin(pa.getX(i) * 22));      // its folds
+        for (let i = 0; i < pa.count; i++) pa.setZ(i, o.open ? 0.04 * Math.sin(pa.getX(i) * 44) : 0.025 * Math.sin(pa.getX(i) * 22));      // its folds
         panel.geometry.computeVertexNormals();
-        panel.rotation.y = Math.PI / 2; panel.position.set(0, -1.15, -s * (cw - 0.06) / 2); g.add(panel);
+        panel.rotation.y = Math.PI / 2; panel.position.set(0, -1.15, -s * pw / 2); g.add(panel);
         R.curtains.push({ g, s });
       }
       { const sh = new THREE.Mesh(new THREE.PlaneGeometry(wz1 - wz0 + 0.5, 2.25), mSheer); owned.push(sh.geometry);
@@ -820,7 +841,7 @@
     /* ================================================================ BUILT: the third floor and his room, the fifth floor and
        508, room 214, each with the town through its window */
     floorKit(3, FL3, g3, [304]);
-    roomKit('r304', FL3, 1, g3, { look: 'r304' });
+    roomKit('r304', FL3, 1, g3, { look: 'r304', open: true });
     townKit(FL3, -9.0, g3, 53201);
     floorKit(5, FL5, g5, [508]);
     roomKit('r508', FL5, 3, g5, { look: 'r508' });
@@ -831,8 +852,11 @@
     vquadX(mCorWall, R214.x + COR.x1, R214.z + BAYS[1][1], R214.z + BAYS[1][0], 0, COR.h, -1); flush(g2);
     /* THE HOUSEKEEPING TROLLEY left outside 506 (Meshy's: M4), against the right-hand wall; and 508's things: Desmond's bag on
        the floor by the bed (ending D) */
-    place('hkTrolley', WK.trolley, FL5.x + COR.x1 - 0.32, 0, FL5.z + doorZ(2) + 0.9, Math.PI / 2, { solid: [0.55, 1.2, 1.1], parent: g5 });
-    place('dbag', WK.dbag, FL5.x + RIN.x0 + 1.4, 0, FL5.z + BAYS[3][1] + 2.4, 0.4, { parent: g5 });
+    /* (Meshy made its open shelves on its -z side and its length along its x: turned a quarter, the shelves face the corridor
+       and its length runs along it; its column is 1.35 along its own x and 0.45 across, as drawn) */
+    place('hkTrolley', WK.trolley, FL5.x + COR.x1 - 0.32, 0, FL5.z + doorZ(2) + 0.9, Math.PI / 2, { solid: [1.35, 0.45, 1.1], parent: g5 });
+    place('dbag', WK.dbag, FL5.x + RIN.x0 + 1.4, 0, FL5.z + BAYS[3][1] + 2.4, 0.4, { parent: g5,
+      done: (m) => m.traverse(q => { if (q.isMesh && q.material && q.material.color) q.material.color.setRGB(1.15, 1.05, 0.6); }) });
     /* his own bag, open on the bed nearer the window in 304 (the opening film's room) */
     place('bag', WK.bag, FL3.x + RIN.x0 + 3.78, 0.51, FL3.z + BAYS[1][1] + 1.3, -0.3, { parent: g3 });
 
@@ -929,6 +953,10 @@
       boxW(mLobbyWall, X, 2.9, LB.z1, LB.x1 - LB.x0, 0.6, 0.14, 1 | 2);
       for (const s of [-1, 1]) bar(mAlu, [X + s * 0.12, 0.85, LB.z1 + 0.05], [X + s * 0.12, 1.45, LB.z1 + 0.05], 0.012, 8);
       flush(gL);
+      /* the two dracaenas in their glazed pots either side of the glass doors, inside (Meshy's: M4; one model, each turned
+         its own way), a column for each from the floor (v5.03) */
+      place('plantL', WK.plant, X - 1.75, 0, LB.z1 - 0.45, 0.4, { parent: gL, solid: [0.5, 0.5, 1.2] });
+      place('plantR', WK.plant, X + 1.75, 0, LB.z1 - 0.45, -1.9, { parent: gL, solid: [0.5, 0.5, 1.2] });
     }
 
     /* ================================================================ THE STREET AT NIGHT (the opening, the dawns): the hotel's
@@ -953,7 +981,7 @@
       const rwin = rng(53301);
       for (let f = 0; f < 5; f++) for (let i = 0; i < 4; i++) {
         const wx = X - 3.75 + i * 2.5, wy = 3.6 + f * 3.0 + 0.9, lit = rwin() < 0.3;
-        vquadZ(lit ? mTownLit : mGlass, Z + 2.62, wx - 0.6, wx + 0.6, wy, wy + 1.3, 1);
+        vquadZ(lit ? mFaceLit : mGlass, Z + 2.62, wx - 0.6, wx + 0.6, wy, wy + 1.3, 1);
         boxW(mAlu, wx, wy - 0.03, Z + 2.64, 1.3, 0.06, 0.1, 63); boxW(mAlu, wx, wy + 1.33, Z + 2.64, 1.3, 0.06, 0.1, 63);
         if (rwin() < 0.6) { rbox(mWhite, wx + 0.75, wy - 0.25, Z + 2.85, 0.6, 0.42, 0.3, 0.02); quadUV(mACFace, [wx + 0.45, wy - 0.46, Z + 3.004], [wx + 1.05, wy - 0.46, Z + 3.004], [wx + 1.05, wy - 0.04, Z + 3.004], [wx + 0.45, wy - 0.04, Z + 3.004]); }
       }
@@ -1015,7 +1043,26 @@
       place('dog', 'e4dog', X + 2.1, 0, Z + 4.4, 2.2, { parent: gL, h: 0.32 });
       /* THE SPIRIT HOUSE on its post at the forecourt's right-hand corner, facing the street (Meshy's, from photographs: M4) */
       place('spirit', WK.spirit, X + 3.4, 0, Z + 3.9, 0, { parent: gL });
+      /* (R6) his own Nang Kwak in its niche, on the patch the figure Meshy made there was laid flat into (1.436 m: the
+         props' recipe, tools/squashbox.mjs), 24 cm on her base, facing the street as the house does */
+      place('spiritNK', 'e4nangkwak', X + 3.4, 1.436, Z + 3.9, 0, { parent: gL, h: 0.24 });
       pool(X + 3.4, 0.008, Z + 4.1, 2.0, 2.0, 0xffb060, 0.3, { parent: gL, look: 'spirit' });
+      /* ITS NIGHT, made here so the model stays one clean solid for Meshy (the research's §3): a string of small warm bulbs
+         under its eaves (front and sides, at 1.77 m: the model's eaves measured 1.70 to 1.90, x +-0.43, z -0.42..0.38) and
+         along its platform's rail (1.42 m, the rail's top; the platform x +-0.50, z +-0.46), a soft light inside the little
+         house, and three incense sticks in the sand bowl with their glowing tips; every glow switched with the look 'spirit' */
+      { const sx = X + 3.4, sz = Z + 3.9, bulb = 0xffd28a;
+        for (let i = 0; i <= 8; i++) glow(sx - 0.40 + i * 0.1, 1.77, sz + 0.40, 0.07, bulb, 0.9, 'spirit', gL);
+        for (const sd of [-1, 1]) for (let i = 1; i <= 6; i++) glow(sx + sd * 0.45, 1.77, sz + 0.40 - i * 0.12, 0.07, bulb, 0.9, 'spirit', gL);
+        for (let i = 0; i <= 9; i++) glow(sx - 0.45 + i * 0.1, 1.42, sz + 0.48, 0.06, 0xffc070, 0.8, 'spirit', gL);
+        glow(sx, 1.62, sz + 0.1, 0.7, 0xffb060, 0.35, 'spirit', gL);
+        const mStick = B({ color: 0x6a2c1c });
+        /* (in the sand bowl: the model measured by a height map of its platform, the bowl's rim at 1.30 m, its middle 3 cm
+           to the right of the house's and 38 cm forward of it) */
+        for (const [dx, lean] of [[-0.016, -0.03], [0, 0], [0.016, 0.03]]) {
+          bar(mStick, [sx + 0.03 + dx, 1.285, sz + 0.38], [sx + 0.03 + dx + lean, 1.49, sz + 0.37], 0.0025, 4);
+          glow(sx + 0.03 + dx + lean, 1.49, sz + 0.37, 0.035, 0xff5a1e, 1.0, 'spirit', gL); }
+        flush(gL); }
     }
 
     /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):

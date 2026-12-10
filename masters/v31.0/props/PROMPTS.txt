@@ -1,0 +1,32 @@
+v31.0 · e5c3 · the hotel's things: the reference pictures' prompts word for word (ElevenLabs flow 1rLsG3CwLkF4yvPKdslz,
+gpt-image-2.6-sunburst, quality max, 2K, background opaque). RECORD.md says which was picked and why.
+
+=== spirit (node 4Vbd9Pl1HJtboQbslhfv, 2:3, 4 variations; references: the hotel spirit houses of Lat Krabang
+    (flickr 52970857126_4b31f4c7b5) and Udon Thani (33850922478_cb5b4ba13b), docs/research/V31.0-SPIRITHOUSE.md)
+A photorealistic product photograph of ONE Thai spirit house (san phra phum) of the kind that stands at the entrance of a small, modest budget hotel in a Thai provincial town, built like the spirit houses in the two reference photographs: isolated on a plain pure white background, the whole object in frame from its base to the tip of its spire, seen from the front and slightly to one side at chest height, soft even studio light, no cast shadow on the backdrop.
+
+It is one single object standing on its own base:
+- a square stepped concrete base of two low steps, faced with pale terracotta tiles;
+- one single square pillar about 1.2 metres tall, painted cream, with thin gold trim at its top and its foot and a small gilded deity relief on its front face; a faded three-coloured cloth sash (red, yellow and green) tied round the pillar in a bow;
+- on top of the pillar, at chest height, a wide square platform with a low gilded rail around its edge;
+- standing on the platform, a miniature Thai temple-style shrine house in cream concrete with gold trim: four slender square pillars, an open front under a pointed gilded arch, a tiered Thai roof rising to a tall gilded spire, small gilded chofa finials at the corners of the roof;
+- inside the open front, in shadow, a small gilded figurine of a seated deity, simple and small;
+- thick garlands of fresh orange and yellow marigolds with white jasmine strands hanging from the eaves and draped over the rail;
+- on the platform in front of the little house: two small white ceramic elephant figurines, one small white horse figurine, a small bowl of sand for incense, a bottle of red soda with a pink drinking straw, two small glasses of water.
+
+Weathered by years of tropical rain: soft grime in the crevices, slightly chipped paint at the edges, a humble old shrine, not a luxury one. No people, no hands, no text, no lettering, no signs, no lights, no candles, no incense sticks, no background scenery, nothing else in the picture.
+
+=== trolley (node YYYG6J8W5fh4PUURdyGw, 4:3, 2 variations)
+A photorealistic product photograph of ONE hotel housekeeping trolley from a cheap, old provincial hotel in Thailand, isolated on a plain pure white background, the whole object in frame, seen from the front at a three-quarter angle from chest height, soft even studio light, no cast shadow on the backdrop.
+
+A sturdy steel-framed trolley about 1.2 metres long, 0.5 metres deep and 1.1 metres tall, painted dark grey and scuffed with use; three open shelves stacked with neatly folded white towels, white bed sheets and white pillowcases; at one end a grey canvas laundry bag hanging from its own frame, half full; on the top shelf a grey plastic caddy holding two spray bottles of cleaner, a roll of toilet paper and a few small wrapped soaps; four small black rubber castor wheels; a plastic bucket hanging at the other end. Worn and ordinary. No brand names, no logos, no text, no people, no hands, no background scenery, nothing else in the picture.
+
+=== plant (node jFB7ytWXgAlWtySDEEtB, 2:3, 2 variations)
+A photorealistic product photograph of ONE large potted indoor plant of the kind that stands beside the glass doors of a small old hotel lobby in Thailand, isolated on a plain pure white background, the whole object in frame from the foot of the pot to the top leaf, seen from the front at chest height, soft even studio light, no cast shadow on the backdrop.
+
+A lush dracaena (corn plant) about 1.4 metres tall with three bare canes of different heights, each topped by a full rosette of long, arching, glossy green leaves with a paler green stripe down the middle; planted in a large round glazed ceramic pot about 45 centimetres across, deep blue-green glaze with a simple raised band of pattern around it, a few small chips at its rim, dark soil with a few fallen leaves on it. No brand, no text, no people, no hands, no background scenery, nothing else in the picture.
+
+=== bag (node bJy0S64clALVjlnCpC1b, 4:3, 2 variations)
+A photorealistic product photograph of ONE soft-sided travel duffel bag lying on its base, isolated on a plain pure white background, the whole object in frame, seen from slightly above at a three-quarter angle, soft even studio light, no cast shadow on the backdrop.
+
+A medium duffel bag about 55 centimetres long in dark navy nylon, a little worn and creased, black webbing carry handles lying across its top, a black shoulder strap with a plain metal buckle lying looped beside it, a zipped end pocket; its long top zip half open, a folded grey T-shirt and the corner of a small toiletry pouch showing inside. No brand, no logo, no label, no text, no people, no hands, no background scenery, nothing else in the picture.

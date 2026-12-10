@@ -1,4 +1,35 @@
 {
+ "bag": {
+  "credits": 40,
+  "expires_at": 1797150898415,
+  "image": "masters/v31.0/src/props/refs/bag-a2.png",
+  "image_to_3d": "01a25f14-e909-7331-b727-784ad93adc44",
+  "remesh": {
+   "20000": "01a25f1d-ee5f-7039-8c64-0d681794d42f"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 72244356
+  }
+ },
  "desmond": {
   "credits": 40,
   "expires_at": 1797143550982,
@@ -166,6 +197,97 @@
     "size": 52726712,
     "task": "01a25eac-c8b6-70e0-a6cf-e9e675597d83"
    }
+  }
+ },
+ "plant": {
+  "credits": 35,
+  "expires_at": 1797150856191,
+  "image": "masters/v31.0/src/props/refs/plant-a1.png",
+  "image_to_3d": "01a25f14-de15-716d-a5a7-d63a8506be7c",
+  "remesh": {
+   "40000": "01a25f1c-2158-77f7-9461-fbecac9a080c"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 70150608
+  }
+ },
+ "spirit": {
+  "credits": 40,
+  "expires_at": 1797150879643,
+  "image": "masters/v31.0/src/props/refs/spirit-a3.png",
+  "image_to_3d": "01a25f14-c526-765a-a213-190e83152960",
+  "remesh": {
+   "100000": "01a25f18-b7c7-734c-8103-5dff161f5616"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 89713060
+  }
+ },
+ "trolley": {
+  "credits": 40,
+  "expires_at": 1797150929116,
+  "image": "masters/v31.0/src/props/refs/trolley-a2.png",
+  "image_to_3d": "01a25f14-d035-77d5-8548-7f28e424c0f4",
+  "remesh": {
+   "40000": "01a25f1a-c848-7320-8143-29574fcdbda0"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 54287200
   }
  }
 }

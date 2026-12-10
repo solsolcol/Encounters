@@ -1,0 +1,6 @@
+[
+ {"name": "spirit", "image": "masters/v31.0/src/props/refs/spirit-a3.png", "kind": "prop"},
+ {"name": "trolley", "image": "masters/v31.0/src/props/refs/trolley-a2.png", "kind": "prop", "sym": "off"},
+ {"name": "plant", "image": "masters/v31.0/src/props/refs/plant-a1.png", "kind": "prop", "geo": "standard", "sym": "off"},
+ {"name": "bag", "image": "masters/v31.0/src/props/refs/bag-a2.png", "kind": "prop", "sym": "off"}
+]

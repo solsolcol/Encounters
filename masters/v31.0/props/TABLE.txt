@@ -1,0 +1,9 @@
+# v31.0 · the things of episode 5 chapter 3 made at MESHY (his way: a checked picture, then image-to-3D at its highest and
+# its remesh, ONCE each): name, asset key, size in metres, the dimension it is sized on (h height, w width on x, l length
+# on z), the triangle count asked of Meshy's remesh, the sheets' size, the turn in degrees (settled by a photograph).
+# The spirit house is seen close (the opening's push, ending A's last image at dawn): a sacred thing's detail kept there
+# (v14.14); the trolley is passed at arm's length on the fifth floor; the bag lies on his bed in 304 and on 508's floor.
+spirit     w53spirit    2.60  h  100000  2048  0
+trolley    w53trolley   1.05  h  40000   2048  0
+plant      w53plant     1.45  h  40000   2048  0
+bag        w53bag       0.55  w  20000   2048  0

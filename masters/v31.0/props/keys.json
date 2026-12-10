@@ -1,0 +1,6 @@
+[
+ {"group": "things", "key": "w53spirit", "file": "assets/w53spirit.glb", "note": "the hotel's spirit house (san phra phum), Meshy from a picture made on two real hotel spirit houses' photographs (docs/research/V31.0-SPIRITHOUSE.md): 2.60 m tall, its platform at 1.19 m, its front +z; 100,000 triangles (Meshy's remesh), sheets 2048"},
+ {"group": "things", "key": "w53trolley", "file": "assets/w53trolley.glb", "note": "the housekeeping trolley left outside 506, Meshy: 1.32 x 1.05 x 0.41, its open shelves of towels and sheets on its -z side (stood with them toward the corridor); 40,000 triangles"},
+ {"group": "things", "key": "w53plant", "file": "assets/w53plant.glb", "note": "a dracaena of three canes in a blue-green glazed pot, Meshy: 1.45 m tall; the pair either side of the lobby's glass doors; 40,000 triangles"},
+ {"group": "things", "key": "w53bag", "file": "assets/w53bag.glb", "note": "a navy travel duffel, its zip half open on a grey T-shirt, Meshy: 0.55 long; his on his bed in 304 and Desmond's (tinted slate) on 508's floor; 20,000 triangles"}
+]

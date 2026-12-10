@@ -44,3 +44,19 @@ masters/v31.0/people/jobs-c1.json; Meshy read 537 before)
 f5c2da4917889011f0deb9dd0468d9aabcd8c49ebfcddb71a771a97793d1c446  desmond-a1.png
 851cdf2ba06c17e4452abd51c9d43ac0090c6a536c1371a6d11d501b76ec10cd  pim-a1.png
 c27388c3625901d6cfd2f98d118c0cb9ee9fc0369b4899647254bc6a267f4367  lily-a1.png
+
+## 3 · Rigged and given Meshy's own takes (10 Dec 2026; the ledger masters/v31.0/src/jobs.json holds every id)
+
+- Each rigged at Meshy from its own image-to-3D task, NO finger bones (meshy.py FINGERS=0; skeleton `meshyrig`), at its
+  height: Desmond 1.70 m (rig 01a25eaa-b37f-73ad-8c86-dde4e78e9b0b), Pim 1.58 m (01a25eaa-b310-70af-8d44-ba9a6168222f),
+  Auntie Lily 1.53 m (01a25eaa-b312-7309-abd5-22c2ded33711); 5 credits each.
+- Their takes, Meshy's own library actions laid on each one's own rig by Meshy (takes.sh lib; 3 credits a take):
+  Desmond 243, 47, 56, 313, 33 (task 01a25eac-c8a4-74c8-a6a7-149e2cd5854c); Auntie Lily 243, 56, 314, 307, 33
+  (01a25eac-c752-7594-a3f8-a7f90b349df7); Pim 243, 56, 314 (01a25eac-c8b6-70e0-a6cf-e9e675597d83). No finger, thumb,
+  wrist or hand bone bent by code (there are none to bend).
+- The near body each wears in play: Meshy's own remesh of the same task to 40,000 triangles (Desmond
+  01a25eb2-2c0e-7665-be3b-d569e4e9c1ee, Pim 01a25eb3-f61f-7559-884c-5829fa1aa12c, Lily 01a25eb8-b1c2-762a-bc09-0750c79fa0b6)
+  laid on the rig; the full body (300,000 triangles, every one the generator made) drawn within 2.2 m and in close shots,
+  bound at run time to the near body's bones by name (CLAUDE.md v26.5). Keys: masters/v31.0/people/keys.json (p53desmond,
+  p53desmondh, p53pim, p53pimh, p53lily, p53lilyh). Credits: 40 a model, 5 a rig, 9 to 15 for the takes (Meshy read 348
+  after all three).
