@@ -522,6 +522,14 @@ LISTED, NOT TOUCHED:
    on a Windows PC or DeX with a mouse answers "no": there it reads the key words where R105 to R107 have every Samsung
    as a phone. e5c3 asks the engine's own answer (its fine-pointer mark) since build 11; the six left as they are (old
    chapters, his ruling to change only what he asks).
+8. (build 15, 10 Dec 2026: found by the window pictures) THE ENGINE'S WARM-UP AND A CHAPTER'S RENDER HOOK. warmGeometry
+   shows every hidden thing for one frame and then turns each one back by flipping it; a chapter whose scene hook switches
+   its places' visibility inside that frame has its switch inverted. e5c3's hook switched only when the lens changed place,
+   so after the opening was skipped in the street room 304 stood invisible (live from build 2 to 14): fixed in the chapter
+   in build 15 (b_world.js worldTick puts the places right whenever the lens's own is hidden). e5c1 and e5c2 write their
+   places every frame and are not caught. An engine fix would cover any later chapter (restore each thing's own earlier
+   visibility instead of flipping, and hold the scene's hook still during the warm frame): an engine change for every
+   chapter, left for his word.
 
 ## D. Not built yet
 
