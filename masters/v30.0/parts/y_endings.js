@@ -117,7 +117,6 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52blane', 0.5);
-    sfx(0.0, 'u52bdoor', 0.5);                                                 // (R115) out through the back door: its hinge, and it swinging shut behind them (2.0 s in)
     sfx(0.6, 'u52m7endC', 0.5);
     sfx(T.dr52ec1, 'dr52ec1', 1);                                              // "Okay. Throw already. I don't want this thing in my shop anymore."
     sfx(T.drop - 0.12, 'u52throw', 0.8);                                       // (R115) the case clattering in onto the bags (its strike 0.04 s in, as it lands: c_yfilm.js)

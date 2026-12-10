@@ -2569,9 +2569,15 @@ function shoveTick() {
   shove.t = Math.min(shove.secs, shove.t + wdt);
   const u = shove.t / shove.secs, e = 1 - Math.pow(1 - u, 3);
   const want = shove.m * e, step = want - shove.done; shove.done = want;
-  const nx = yaw.position.x + shove.dx * step, nz = yaw.position.z + shove.dz * step;
-  if (!collide(nx, yaw.position.z)) yaw.position.x = nx;
-  if (!collide(yaw.position.x, nz)) yaw.position.z = nz;
+  /* (in pieces of at most 0.1 m, each through the collision: on a slow frame the whole step landed inside the wall and was
+     refused, and a shove toward a wall left him where he stood (fixturetest shoveSeam's wall, alone on a one-frame-a-second
+     box: 6 cm of 3 m). A step of 0.1 m or less is one piece: the frame a fast phone draws is as it was, bit for bit) */
+  const pieces = Math.max(1, Math.ceil(Math.abs(step) / 0.1));
+  for (let i = 0; i < pieces; i++) {
+    const nx = yaw.position.x + shove.dx * step / pieces, nz = yaw.position.z + shove.dz * step / pieces;
+    if (!collide(nx, yaw.position.z)) yaw.position.x = nx;
+    if (!collide(yaw.position.x, nz)) yaw.position.z = nz;
+  }
   const lay = shove.tilt * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (u < 1 ? 1 : 0);
   pitch.rotation.x += lay - shove.laid; shove.laid = lay;
   if (u >= 1) shoveEnd();
@@ -14675,6 +14681,8 @@ document.addEventListener('visibilitychange', () => {
   if (kitCaps && pageHiddenAt) kitCaps.t0 += now - pageHiddenAt;
   /* (and a timer on the screen: its first frame back took up to half a second off it for the time away) */
   if (kitTimer) kitTimer.last = 0;
+  /* (v31.0, seam 85: and a shove: its first frame back pushed him a quarter of a second further for the time away) */
+  if (shove.on) shove.last = 0;
   pageHiddenAt = 0;
 });
 document.addEventListener('visibilitychange', () => {
@@ -20916,7 +20924,6 @@ const STING_SAMPLE = {
   u53lshut: ['u53lshut', 1],        // copy, 2.69 s, cue ~0.8: the lift doors closing
   u53m1open: ['u53m1open', 1],      // music, 60.01 s, cue ~0.7: M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)
   u53mback: ['u53mback', 1],        // mbed, 31.29 s, cue ~0.7: M3 Back Away: BACK AWAY (a pulse; a loop cut from its body) (a loop)
-  u53mcard: ['u53mcard', 1],        // music, 35.01 s, cue ~0.7: M9 the lesson card
   u53mendA: ['u53mendA', 1],        // music, 50.01 s, cue ~0.7: M5 ending A (relief, dawn)
   u53mendB: ['u53mendB', 1],        // music, 50.01 s, cue ~0.7: M6 ending B (tender, tired)
   u53mendC: ['u53mendC', 1],        // music, 50.01 s, cue ~0.7: M7 ending C (cold, shaken)

@@ -10276,8 +10276,9 @@
           f1Look(lane ? 'LANE' : 'CAFE');
           if (WORLD.clock) WORLD.clock(t >= T.sleep ? '1:40' : '11:30');
           WORLD.amuletAt(lane ? 'none' : 'top');
-          /* (R115) the back door they came out by, swinging shut behind them on its sound (u52bdoor's shut 2.0 s in) */
-          if (WORLD.backDoor) WORLD.backDoor(0.75 * (1 - smo(c01((t - 0.4) / 1.6))));
+          /* (R126, 10 Dec 2026: "there is a door that swings out that clips into darren. No need to have that swing": the back
+             door they came out by stands shut from the first frame; its swing (R115) and the sound that went with it are gone) */
+          if (WORLD.backDoor) WORLD.backDoor(0);
           /* (R115) the lane's one lamp catching as the cold comes (its painted light and pools dipped by WORLD.light, a pure
              function of the film's clock; set only when it changes, and given back) */
           { const k = lane ? laneFlick(t) : 1; if (k !== cLane) { WORLD.light('lane', k === 1 ? null : k); cLane = k; } }
@@ -10706,7 +10707,6 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     sfx(0.0, 'u52blane', 0.5);
-    sfx(0.0, 'u52bdoor', 0.5);                                                 // (R115) out through the back door: its hinge, and it swinging shut behind them (2.0 s in)
     sfx(0.6, 'u52m7endC', 0.5);
     sfx(T.dr52ec1, 'dr52ec1', 1);                                              // "Okay. Throw already. I don't want this thing in my shop anymore."
     sfx(T.drop - 0.12, 'u52throw', 0.8);                                       // (R115) the case clattering in onto the bags (its strike 0.04 s in, as it lands: c_yfilm.js)

@@ -28,7 +28,6 @@
   u53lshut: ['u53lshut', 1],        // copy, 2.69 s, cue ~0.8: the lift doors closing
   u53m1open: ['u53m1open', 1],      // music, 60.01 s, cue ~0.7: M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)
   u53mback: ['u53mback', 1],        // mbed, 31.29 s, cue ~0.7: M3 Back Away: BACK AWAY (a pulse; a loop cut from its body) (a loop)
-  u53mcard: ['u53mcard', 1],        // music, 35.01 s, cue ~0.7: M9 the lesson card
   u53mendA: ['u53mendA', 1],        // music, 50.01 s, cue ~0.7: M5 ending A (relief, dawn)
   u53mendB: ['u53mendB', 1],        // music, 50.01 s, cue ~0.7: M6 ending B (tender, tired)
   u53mendC: ['u53mendC', 1],        // music, 50.01 s, cue ~0.7: M7 ending C (cold, shaken)

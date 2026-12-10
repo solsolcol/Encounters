@@ -77,7 +77,6 @@
     sfx(T.walk + 0.6, 'u53horn', 0.5);                                       // the van, waiting
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendA');
     fadeOut(T.black, T.end - 0.1, 'u53bdawn');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
   function scEndB(c, s, api) {
     const { sfx, sfxFade } = api, T = END53.B, fadeOut = sfxFade;
@@ -105,7 +104,6 @@
     sfx(T.zv53B2, 'zv53B2', 1);                                              // "Protection is not about going looking for encounters; ..."
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendB');
     fadeOut(T.black, T.end - 0.1, 'u53bdawn');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
   function scEndC(c, s, api) {
     const { sfx, sfxFade } = api, T = END53.C, fadeOut = sfxFade;
@@ -143,7 +141,6 @@
     sfx(T.zv53C4, 'zv53C4', 1);                                              // "Some presences may be hostile. ..."
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendC');
     fadeOut(T.black, T.end - 0.1, 'u53blobby');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
   function scEndD(c, s, api) {
     const { sfx, sfxFade } = api, T = END53.D, fadeOut = sfxFade;
@@ -189,6 +186,5 @@
     sfx(T.zv53D3, 'zv53D3', 1);                                              // "Cultivation is not about proving how powerful you are."
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendD');
     fadeOut(T.black, T.end - 0.1, 'u53bdawn');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
 

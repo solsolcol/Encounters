@@ -871,8 +871,9 @@
           f1Look(lane ? 'LANE' : 'CAFE');
           if (WORLD.clock) WORLD.clock(t >= T.sleep ? '1:40' : '11:30');
           WORLD.amuletAt(lane ? 'none' : 'top');
-          /* (R115) the back door they came out by, swinging shut behind them on its sound (u52bdoor's shut 2.0 s in) */
-          if (WORLD.backDoor) WORLD.backDoor(0.75 * (1 - smo(c01((t - 0.4) / 1.6))));
+          /* (R126, 10 Dec 2026: "there is a door that swings out that clips into darren. No need to have that swing": the back
+             door they came out by stands shut from the first frame; its swing (R115) and the sound that went with it are gone) */
+          if (WORLD.backDoor) WORLD.backDoor(0);
           /* (R115) the lane's one lamp catching as the cold comes (its painted light and pools dipped by WORLD.light, a pure
              function of the film's clock; set only when it changes, and given back) */
           { const k = lane ? laneFlick(t) : 1; if (k !== cLane) { WORLD.light('lane', k === 1 ? null : k); cLane = k; } }

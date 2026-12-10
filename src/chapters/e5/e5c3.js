@@ -326,7 +326,7 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx53: SND53), so a beat never waits on a sound that is not there */
-  const U53_SOUNDS = ['u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53keys', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mcard', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53step', 'u53tap', 'u53tbell', 'u53tube'];
+  const U53_SOUNDS = ['u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53keys', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53step', 'u53tap', 'u53tbell', 'u53tube'];
   const SND53 = new Set(U53_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
      and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,
@@ -6489,6 +6489,7 @@
     function fifthBegin(found) {
       lookAt0(LOOK_OF.fifth); warm('fifth');
       WORLD.liftDoors(5, 1); WORLD.liftNum('5'); WORLD.doorOpen(5, 508, 0);
+      flick53.on = true;                                        // (the tube by 508 flickers on a Continue at the key too)
       if (found.includes('g')) { standAt(cast.desmond, DES_SHORT); carry(key53, 'key'); after(0.6, () => objectiveFor()); return; }
       standAt(cast.desmond, STATION.fifth.desmond);
       fifthTalk();
@@ -6542,7 +6543,10 @@
       force53(true);
       const A = STATION.retreat.at; yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.02;
       const run = play.run;
-      const brief = W.evBackBrief + ' ' + (TOUCHY ? W.evBackTouch : W.evBackKey);
+      /* (the words for a finger wherever the engine treats the device as a phone or a tablet: its fine-pointer mark is off
+         there, every Samsung browser included, R105 to R107; TOUCHY, e5c1's copy of the engine's old test, kept beside it) */
+      const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
+      const brief = W.evBackBrief + ' ' + (finger ? W.evBackTouch : W.evBackKey);
       const go = () => { if (!live(run)) return; backStart(); };
       if (kit && kit.event) kit.event({ kind: 'guard', label: W.evBackTitle, demo: 'blow', brief }).then(go, go);
       else go();
@@ -7703,7 +7707,6 @@
     sfx(T.walk + 0.6, 'u53horn', 0.5);                                       // the van, waiting
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendA');
     fadeOut(T.black, T.end - 0.1, 'u53bdawn');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
   function scEndB(c, s, api) {
     const { sfx, sfxFade } = api, T = END53.B, fadeOut = sfxFade;
@@ -7731,7 +7734,6 @@
     sfx(T.zv53B2, 'zv53B2', 1);                                              // "Protection is not about going looking for encounters; ..."
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendB');
     fadeOut(T.black, T.end - 0.1, 'u53bdawn');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
   function scEndC(c, s, api) {
     const { sfx, sfxFade } = api, T = END53.C, fadeOut = sfxFade;
@@ -7769,7 +7771,6 @@
     sfx(T.zv53C4, 'zv53C4', 1);                                              // "Some presences may be hostile. ..."
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendC');
     fadeOut(T.black, T.end - 0.1, 'u53blobby');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
   function scEndD(c, s, api) {
     const { sfx, sfxFade } = api, T = END53.D, fadeOut = sfxFade;
@@ -7815,7 +7816,6 @@
     sfx(T.zv53D3, 'zv53D3', 1);                                              // "Cultivation is not about proving how powerful you are."
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendD');
     fadeOut(T.black, T.end - 0.1, 'u53bdawn');
-    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
   }
 
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v31.0/parts/z_tail.js:

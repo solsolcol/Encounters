@@ -341,6 +341,7 @@
     function fifthBegin(found) {
       lookAt0(LOOK_OF.fifth); warm('fifth');
       WORLD.liftDoors(5, 1); WORLD.liftNum('5'); WORLD.doorOpen(5, 508, 0);
+      flick53.on = true;                                        // (the tube by 508 flickers on a Continue at the key too)
       if (found.includes('g')) { standAt(cast.desmond, DES_SHORT); carry(key53, 'key'); after(0.6, () => objectiveFor()); return; }
       standAt(cast.desmond, STATION.fifth.desmond);
       fifthTalk();
@@ -394,7 +395,10 @@
       force53(true);
       const A = STATION.retreat.at; yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.02;
       const run = play.run;
-      const brief = W.evBackBrief + ' ' + (TOUCHY ? W.evBackTouch : W.evBackKey);
+      /* (the words for a finger wherever the engine treats the device as a phone or a tablet: its fine-pointer mark is off
+         there, every Samsung browser included, R105 to R107; TOUCHY, e5c1's copy of the engine's old test, kept beside it) */
+      const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
+      const brief = W.evBackBrief + ' ' + (finger ? W.evBackTouch : W.evBackKey);
       const go = () => { if (!live(run)) return; backStart(); };
       if (kit && kit.event) kit.event({ kind: 'guard', label: W.evBackTitle, demo: 'blow', brief }).then(go, go);
       else go();

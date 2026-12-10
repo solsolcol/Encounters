@@ -166,10 +166,11 @@
   "why": "a: 54 % where a phone plays, median -16.3 dBFS, holes in its body none (b 48 %, holes none)"
  },
  "u53mcard": {
-  "kind": "music",
+  "kind": "retired",
   "take": "u53mcard_a",
   "where": "M9 the lesson card",
-  "why": "a: 93 % where a phone plays, median -16.2 dBFS, holes in its body none (b 95 %, holes [5, 6, 20])"
+  "why": "a: 93 % where a phone plays, median -16.2 dBFS, holes in its body none (b 95 %, holes [5, 6, 20])",
+  "retired": "10 Dec 2026: cued at each ending's black, 0.6 s before its fade, it was stopped with the scene 2.2 s later (cineEnd stops every scene sound but speech) and the engine's own endgood/endbad bed rose under the card: a music fragment cut short, never the card's music. The cards keep the engine's bed, as in every chapter; this take kept here"
  },
  "u53gecko": {
   "kind": "copy",
