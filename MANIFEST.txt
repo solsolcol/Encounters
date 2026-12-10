@@ -2453,3 +2453,10 @@ fc2713fbc2710a87ffb5e106354638491996db173b8c0a5bce98dbe4559758a2  masters/v31.0/
 7d618a1fcaaceea87587744be6788a4a2cdedf2991656bbd36486ec1e642c618  masters/v31.0/src/people/thumb-pim-right.png
 e4e804f98468f3f96b14949f16d9748b9044d4a2dcca0d3b992f0dcd292d5ef4  masters/v31.0/src/props/original-bag.glb
 a48a8e0ab9feeb93b7318eeda02b602a8907ffb8b275927a2245768b5da853f4  masters/v31.0/src/props/original-bed.glb
+f16c5d5561a46e55028a41621c287f8d1430b307eb35646b6887ece544bc3913  masters/v31.0/src/props/original-plant.glb
+9d392fcc3e3f88bcfb55b3febf28dd47ba84b9e433b6a02e7dba79c30422de00  masters/v31.0/src/props/original-spirit.glb
+4a6b909e9f76c606e7e33b0c42371d66b131f2c8dd4dc883880d308e75396eb9  masters/v31.0/src/props/original-trolley.glb
+f1d123dde2833dc77c17c5891c58933206058f6eb6b4d3222d336a4ba38a502f  masters/v31.0/src/props/props.log
+6455a7dc7cd3da765679302b4e44c0cb604000b299c2a9af48e08d15dc5a6ea5  masters/v31.0/src/props/remeshed-bag-20000.glb
+11251ce8821befc9c4915c2e87fb14051c9a2ff6d3393f80eff2d1623a92d9c1  masters/v31.0/src/props/remeshed-plant-40000.glb
+cede710288584e9f4bb0fad56a53fb63b7e01058136e34689e5c377d25cab3ab  masters/v31.0/src/props/remeshed-spirit-100000.glb

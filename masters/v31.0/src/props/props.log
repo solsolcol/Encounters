@@ -1,0 +1,28 @@
+  remesh spirit 100000 IN_PROGRESS 1%
+  remesh spirit 100000 IN_PROGRESS 31%
+  remesh spirit 100000 IN_PROGRESS 60%
+  remesh spirit 100000 IN_PROGRESS 89%
+  remesh spirit 100000 IN_PROGRESS 90%
+  remesh spirit 100000 SUCCEEDED 100%
+remesh done spirit 100000 137197332
+  remesh trolley 40000 IN_PROGRESS 1%
+  remesh trolley 40000 IN_PROGRESS 35%
+  remesh trolley 40000 IN_PROGRESS 60%
+  remesh trolley 40000 IN_PROGRESS 89%
+  remesh trolley 40000 IN_PROGRESS 90%
+  remesh trolley 40000 SUCCEEDED 100%
+remesh done trolley 40000 87160928
+  remesh plant 40000 IN_PROGRESS 1%
+  remesh plant 40000 IN_PROGRESS 35%
+  remesh plant 40000 IN_PROGRESS 60%
+  remesh plant 40000 IN_PROGRESS 89%
+  remesh plant 40000 IN_PROGRESS 90%
+  remesh plant 40000 SUCCEEDED 100%
+remesh done plant 40000 102666524
+  remesh bag 20000 IN_PROGRESS 1%
+  remesh bag 20000 IN_PROGRESS 35%
+  remesh bag 20000 IN_PROGRESS 60%
+  remesh bag 20000 IN_PROGRESS 89%
+  remesh bag 20000 IN_PROGRESS 90%
+  remesh bag 20000 SUCCEEDED 100%
+remesh done bag 20000 105476804
