@@ -9738,3 +9738,9 @@ built up with many empty space. And not properly lit".
 - A CLOSE SHOT THAT MUST KEEP AN ARM OUT IS AIMED FOR EACH SCREEN: a phone's narrow frame keeps the arms' meeting with the
   body out at its sides, a desktop's wide one only above its foot; one aim for both put the junction in one or the other
   (the f1 machinery's atP and holdP give the phone its own).
+- A SOLID PUT AWAY BEFORE THE BLOCKER LIST IS MADE MUST NOT COME BACK AS A COLUMN. e5c3's doors and the force are taken off
+  the floor by moving their solid to y -5; the list of blockers, made once at build, set every box's floor to 0 and its top
+  to at least 1.4, so a solid already at -5 (the fifth floor's lift open from its first frame) became a 1.4 m column where
+  it had stood, and a door told to open again was already "open" and never re-laid it: after a Continue into the fifth
+  floor the open lift held him in its car. A box wholly under the floor is an empty box. A walk harness that passes is
+  read for HOW it passed: the target had been reached round the outside, through a car with no solid walls.
