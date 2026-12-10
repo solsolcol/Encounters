@@ -76,5 +76,11 @@
   "key": "w53ffascia",
   "file": "assets/w53ffascia.webp",
   "note": "the hotel's name along its canopy over the door: in Thai and RUNG RUEANG HOTEL (R10)"
+ },
+ {
+  "group": "things",
+  "key": "w53bed",
+  "file": "assets/w53bed.glb",
+  "note": "(R10) the rooms' single bed, Meshy from a checked picture (a worn dark-wood frame and headboard, white sheets, a red runner, one pillow): 2.02 x 0.91, its mattress top 0.435 m, its headboard at -z; 120,000 triangles"
  }
 ]

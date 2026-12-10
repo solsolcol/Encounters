@@ -7,3 +7,4 @@ spirit     w53spirit    2.60  h  100000  2048  0
 trolley    w53trolley   1.05  h  40000   2048  0
 plant      w53plant     1.45  h  40000   2048  0
 bag        w53bag       0.55  w  20000   2048  0
+bed        w53bed       2.02  l  120000  2048  0      # (R10: the rooms' single bed; its job's own remesh at 120,000, prepared from the job's model)

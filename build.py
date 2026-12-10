@@ -1042,6 +1042,7 @@ ASSETS = {
     'w53trolley':   ('assets/w53trolley.glb', True, False),     # the housekeeping trolley left outside 506, Meshy: 1.32 x 1.05 x 0.41, its open shelves of towels and sheets on its -z side (stood with them toward the corridor); 40,000 triangles
     'w53plant':     ('assets/w53plant.glb', True, False),     # a dracaena of three canes in a blue-green glazed pot, Meshy: 1.45 m tall; the pair either side of the lobby's glass doors; 40,000 triangles
     'w53bag':       ('assets/w53bag.glb', True, False),     # a navy travel duffel, its zip half open on a grey T-shirt, Meshy: 0.55 long; his on his bed in 304 and Desmond's (tinted slate) on 508's floor; 20,000 triangles
+    'w53bed':       ('assets/w53bed.glb', True, False),     # (R10) the rooms' single bed, Meshy from a checked picture (a worn dark-wood frame and headboard, white sheets, a red runner, one pillow): 2.02 x 0.91, its mattress top 0.435 m, its headboard at -z; 120,000 triangles
     # e5c3 (props): the town's pictures (R10: masters/v31.0/props/town/make.py)
     'w53fhotel':    ('assets/w53fhotel.webp', True, False),     # the hotel's five upper floors at night, one picture laid on its face (gpt-image, made his way: R10)
     'w53frow3a':    ('assets/w53frow3a.webp', True, False),     # four three-storey shophouses at night, their roller shutters down (the street's rows: R10)
@@ -1242,8 +1243,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c2 keys <<<
            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
            'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
-           'w53plant', 'w53bag', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart',
-           'w53ftown', 'w53fsign', 'w53ffascia',
+           'w53plant', 'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b',
+           'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia',
            # <<< e5c3 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

@@ -30,3 +30,17 @@ plant at standard geometry with symmetry off as chapter 2's plants and e5c1's pa
 as bare twigs, 18 Nov), the trolley and the bag with symmetry off (neither is the same on both sides).
 - spirit 01a25f14-c526-765a-a213-190e83152960 · trolley 01a25f14-d035-77d5-8548-7f28e424c0f4 ·
   plant 01a25f14-de15-716d-a5a7-d63a8506be7c · bag (its id in masters/v31.0/src/jobs.json)
+
+## 3 · R10 (10 Dec 2026): the rooms' bed
+
+Chad's R10: "The opening cutscene needs to be improved in many ways, not just what i said here". His room's beds had been
+boxes in code (white with a red band): the opening's room shot looks at them. Made his way: a picture on white first
+(ElevenLabs flow CHMp463x4rmcWA7rBok0, node UyjaPDlifHb34GhFu5Lp, gpt-image-2.6-sunburst, max, 2K, 4:3, two takes, 817
+credits each), the first take LOOKED AT full size and kept (a worn dark-wood frame on square legs, a flat headboard, white
+sheets tucked tight, the duvet folded back, a red runner across the foot, one pillow; nothing else in the picture); then
+Meshy's image-to-3D ONCE at its highest (meshy-7.1, ultra geometry, 8K textures, its own remesh to 120,000 triangles:
+props/jobs-r10.json; task 01a26121-320c-750d-b79f-2aec299f170b; 40 credits, the balance 157 to 117). Prepared by
+tools/prepmeshy.mjs to 2.02 m long on z (0.91 wide, its headboard 0.78 m tall at -z), measured by a height map: the
+mattress's top 0.42 to 0.44 m all along, the pillow to 0.70. Laid in every room in place of the code's beds (hidden once
+it lands), its headboard against the beds' wall; his bag set down on the new mattress.
+

@@ -61,7 +61,9 @@
      file is in the build, so nothing moves when it lands (v4.7). A key not made yet is simply never drawn (v21.16) */
   /* (the two bags are one model, his navy duffel; Desmond's is drawn a dark slate by its own tint in place(): one file, never
      seen together; the key tag is not made: a key not made is never drawn) */
-  const WK = { spirit: 'w53spirit', trolley: 'w53trolley', plant: 'w53plant', bag: 'w53bag', dbag: 'w53bag', keytag: 'w53key' };
+  const WK = { spirit: 'w53spirit', trolley: 'w53trolley', plant: 'w53plant', bag: 'w53bag', dbag: 'w53bag', keytag: 'w53key', bed: 'w53bed' };
+  /* (R10) the bed made at Meshy: turned so its headboard is against the beds' far wall (zb), by its photograph */
+  const BED_RY = 0;
 
   function build(ctx) {
     /* ================================================================ THE MACHINERY, COPIED (masters/v31.0/assemble.py
@@ -793,6 +795,9 @@
          red blanket folded at the foot, a pillow; the headboard on the wall */
       const beds = [[x0 + 1.85, x0 + 2.8], [x0 + 3.5, x0 + 4.45]];
       R.beds = [];
+      /* (R10: the beds drawn in code are the STAND-INS of the bed made at Meshy his way (w53bed): in a group of their own,
+         hidden the moment the model has landed in its place (v4.7: a model replaces its stand-in only once landed) */
+      flush(G); const bedsG = new THREE.Group(); bedsG.name = 'the beds drawn in code (stand-ins)'; G.add(bedsG); R.bedsG = bedsG;
       for (const [bx0, bxx] of beds) {
         const cx = (bx0 + bxx) / 2, L = 1.95, cz = zb + L / 2 + 0.02;
         rbox(mBedFrame, cx, 0.2, cz, bxx - bx0, 0.28, L, 0.02);
@@ -801,8 +806,14 @@
         rbox(mSheet, cx, 0.56, zb + 0.3, 0.62, 0.11, 0.36, 0.05);
         rbox(mBedFrame, cx, 0.9, zb + 0.025, bxx - bx0 + 0.06, 0.8, 0.05, 0.015);
         solidXZ(bx0, zb, bxx, zb + L + 0.04, 0.6);
-        R.beds.push({ cx, cz, top: 0.51, foot: zb + L + 0.02 });
+        /* (the mattress's top: the bed made at Meshy's, 0.435 m along its length, measured by a height map; the code's was
+           0.51) */
+        R.beds.push({ cx, cz, top: have(WK.bed) ? 0.435 : 0.51, foot: zb + L + 0.02, w: bxx - bx0, L, zb });
       }
+      flush(bedsG);
+      /* (R10) the real bed in each place, the code's stand-ins hidden the moment it has landed (the solids stay the beds') */
+      if (have(WK.bed)) R.beds.forEach((b, i) => place(name + 'Bed' + i, WK.bed, b.cx, 0, b.zb + 1.01, BED_RY, { parent: G,
+        done: () => { R.bedsG.visible = false; } }));
       /* the bedside table between them, its lamp (a warm pool on the wall and the floor: its light the room's at night) */
       { const nx = (beds[0][1] + beds[1][0]) / 2;
         rbox(mBedFrame, nx, 0.28, zb + 0.24, 0.5, 0.56, 0.42, 0.015); solidXZ(nx - 0.25, zb, nx + 0.25, zb + 0.45, 0.6);
@@ -936,7 +947,7 @@
     place('dbag', WK.dbag, FL5.x + 4.22, 0, FL5.z + BAYS[3][1] + 1.0, Math.PI / 2 + 0.15, { parent: g5,
       done: (m) => m.traverse(q => { if (q.isMesh && q.material && q.material.color) q.material.color.setRGB(1.15, 1.05, 0.6); }) });
     /* his own bag, open on the bed nearer the window in 304 (the opening film's room) */
-    place('bag', WK.bag, FL3.x + RIN.x0 + 3.78, 0.51, FL3.z + BAYS[1][1] + 1.3, -0.3, { parent: g3 });
+    place('bag', WK.bag, FL3.x + RIN.x0 + 3.78, ROOMS.r304.beds[1].top, FL3.z + BAYS[1][1] + 1.3, -0.3, { parent: g3 });
 
     /* ================================================================ THE LOBBY (its own pocket, LOB): x -5..5 of it, z -9..2.5,
        its ceiling 3.2; polished speckled tiles, cream walls. The counter on the left with Pim's stool behind it, its bell, the
