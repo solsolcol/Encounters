@@ -149,7 +149,10 @@
        off the person's mark, in the person's own frame (x to his left, z ahead): Desmond 8 cm left and 9 cm back, Pim 5.5
        cm right and 3 cm back, Lily 2 cm back; a shot names the facing (headAt's ry) where it is tight enough to need it) */
     const HEAD = { desmond: 1.50, pim: 1.43, lily: 1.34 };
-    const HOFF = { desmond: [0.08, -0.09], pim: [-0.055, -0.027], lily: [0, -0.02] };
+    /* (Desmond's is his REST take's, as he stands in every close single: 2 cm to his right and 9 cm back, its sway 4 cm either
+       side; first measured while his talking take was blended in, 8 cm to his left, it put room 214's tight single 10 cm off
+       his face: build 7's measure of heads against the frame) */
+    const HOFF = { desmond: [-0.02, -0.09], pim: [-0.055, -0.027], lily: [0, -0.02] };
     const headAt = (who, x, z, dy = 0, r = 0.15, ry = null) => {
       let hx = x, hz = z;
       if (ry != null && HOFF[who]) { const [lx, lz] = HOFF[who], c = Math.cos(ry), sn = Math.sin(ry); hx += lx * c + lz * sn; hz += -lx * sn + lz * c; }
