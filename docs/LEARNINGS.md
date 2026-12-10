@@ -9730,3 +9730,11 @@ built up with many empty space. And not properly lit".
 - A PIPE HIDES AN EXIT STATUS: `python3 assemble.py | tail -1` printed a line and the build went on from the OLD chapter
   file when the assembler had failed (a function declared twice). set -o pipefail, and read the exit status of every step
   that writes what the next one reads.
+- A HEAD IS AIMED WHERE THE TAKE HOLDS IT, NEVER WHERE A HEIGHT TABLE SAYS: e5c3's close shots were aimed by heads' middles
+  worked out from the people's heights (1.60, 1.47, 1.42 m) and stood 4 to 10 cm over the real faces (the head bones in the
+  films at 1.41, 1.34 and 1.25; a head's middle about 9 cm over its bone), and Desmond's rest take holds his head 12 cm off
+  his mark: a tight single cut his face at the frame's edge. Read the head bones in the film (tools/probes/e5c3ends.mjs logs
+  them) and set the table and each person's offset in his own frame from them (c_yfilm.js HEAD, HOFF, headAt's ry).
+- A CLOSE SHOT THAT MUST KEEP AN ARM OUT IS AIMED FOR EACH SCREEN: a phone's narrow frame keeps the arms' meeting with the
+  body out at its sides, a desktop's wide one only above its foot; one aim for both put the junction in one or the other
+  (the f1 machinery's atP and holdP give the phone its own).
