@@ -9744,3 +9744,38 @@ built up with many empty space. And not properly lit".
   it had stood, and a door told to open again was already "open" and never re-laid it: after a Continue into the fifth
   floor the open lift held him in its car. A box wholly under the floor is an empty box. A walk harness that passes is
   read for HOW it passed: the target had been reached round the outside, through a car with no solid walls.
+
+## A sky that faced away, a picture turned the wrong way, and a room the warm-up hid (v31.0, e5c3, build 15, 10 Dec 2026)
+
+- A DOME BUILT BY HAND IS WOUND FOR THE SIDE IT IS SEEN FROM. e5c3's sky band was laid ring by ring so its faces looked in
+  at the lens, then drawn back-sided as three's own SphereGeometry is: culled from inside, never drawn, and the street's
+  sky stayed the engine's gradient while the build was called done. Work the winding out (or draw it double-sided), and
+  prove a new sky by its picture: the street's sky held clouds only when the side was right.
+- A MIRRORED PICTURE TURNS ITS UVs, NEVER ITS CORNERS. photoX swapped its two edges to mirror a picture and so turned its
+  face away: three of the seven rows across the lane were drawn facing away from the windows, unseen, the town photograph
+  standing where they were. photoZ, written beside it, turned its UVs and was right.
+- THE ENGINE'S WARM-UP TURNS BACK WHAT IT SHOWED BY FLIPPING IT. warmGeometry shows every hidden thing for one frame and
+  then flips each back; a chapter's scene hook that switches its places inside that frame (the lens had moved since the
+  last one: the opening skipped in the street, play starting in 304) has its switch inverted, and a hook that only
+  switches "when the place changes" never puts it right: room 304 stood invisible after a skip, live from build 2 to 14.
+  A hook that hides places writes them whenever the place the lens is in is hidden (e5c1 and e5c2 write theirs every
+  frame and are safe). Found by a picture taken from where play starts, after the film's skip, not after a seek through
+  the film (the probes that seek pass through every pocket and heal it).
+- A PANORAMA'S SKY AND THE WORLD'S SKY MEET BY HEIGHT. The town's picture fades into the chapter's sky above its roofs; two
+  photographs of night skies differ (the chapter's was half as bright again and pinker at the same height), and the fade
+  showed as a band. Each height of the dome was given the colour the panorama's sky has at that height (make.py: the
+  middle of each row, smoothed down the picture), the clouds kept; then the join cannot be found.
+- A PICTURE THAT WRAPS ROUND THE WINDOW HAS NO EDGE TO FIND. One 70-degree photograph behind a window showed its edges and
+  its own sky's edge from half the places in the room; a panorama 200 degrees round (made with that photograph as its
+  reference, its pixels as many to a degree down as across) on a curve round the window's middle covers every angle an
+  eye at the window can turn to.
+- PIL'S getchannel() RETURNS A COPY: an alpha painted on it changes nothing, and the "fade" in make.py had never been
+  made (the picture went out whole, its sky and all). Build the alpha in an array and put the image together from it; read
+  the saved file's mode back (RGBA) before believing it.
+- PYTHON'S hash() OF A STRING IS SALTED PER RUN: a recipe that seeds its speckle with it remakes different bytes every
+  time it is run (two lettered pictures changed on a rerun nobody asked of them). Seed with zlib.crc32.
+- A HARNESS'S FAILURE PUT DOWN TO A SLOW BOX IS A HYPOTHESIS. Three fixture checks (timerFires, conductWaits,
+  conductOnCard) failed from the day the shove's checks went in and were written off as the box: the shove's block called
+  kitReset in the middle of the run, clearing the conduct and the objective the later checks read (the fixture's own
+  v23.0 note says it: reset tests go where nothing after them reads what they clear). Run the failing check alone, then
+  read what ran before it.

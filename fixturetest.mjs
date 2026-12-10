@@ -1240,11 +1240,11 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
   await p.waitForFunction(() => window.__enc.shove().on === false, null, { timeout: 20000, polling: 30 }).catch(() => {});
   const m2 = await p.evaluate(() => ({ z: window.__enc.yaw.position.z, pitch: window.__enc.pitch.rotation.x }));
   R.goesOnAfter = Math.abs(m2.z - 2) < 0.1 && Math.abs(m2.pitch) < 1e-9;
-  const reset = await p.evaluate(async () => { const E = window.__enc; E.pitch.rotation.x = 0; E.kit.shove({ x: 0, z: -1 }, { m: 1, secs: 2 });
-    await new Promise(r => setTimeout(r, 150)); const mid = E.shove().laid; E.kitReset(); return { mid, q: E.shove(), pitch: E.pitch.rotation.x }; });
-  R.resetClears = reset.q.on === false && reset.q.laid === 0 && reset.q.n === 0 && Math.abs(reset.pitch) < 1e-9;
+  /* (kitReset's end of a shove is checked further down, beside the other resets in play (shoveResetClears): here, a
+     kitReset cleared the conduct banked at the switch and the objective, which timerFires, conductWaits and conductOnCard
+     read after it: all three failed from the day this block went in, put down to a slow box until build 15's look) */
   R.refusedOutOfPlay = await p.evaluate(() => { const E = window.__enc; return E.getState() === 'play' ? true : E.kit.shove({ x: 0, z: 0 }) === false; });
-  if (!Object.values(R).every(v => v === true)) console.log('shoveSeam parts:', JSON.stringify({ R, open, wall, m0, m1, m2, reset }));
+  if (!Object.values(R).every(v => v === true)) console.log('shoveSeam parts:', JSON.stringify({ R, open, wall, m0, m1, m2 }));
   K.shoveSeam = Object.values(R).every(v => v === true);
 }
 
@@ -4197,6 +4197,15 @@ await until(() => window.__enc.getState() === 'play', 120000).catch(() => {});
   await p.evaluate(() => { const E = window.__enc; E.kit.setPhase(null); E.stats.sanity = 100; });
   console.log('losePointSeam', JSON.stringify(R));
   K.losePointSeam = Object.entries(R).every(([k, v]) => v === true || (k === 'earlyPressIgnored' && v === null));
+}
+/* v31.0 (seam 85): kitReset ends a shove still pushing, its delta on his look taken off (here, among the resets in play:
+   in the shove's own block it cleared what later checks read) */
+{
+  const r = await p.evaluate(async () => { const E = window.__enc; if (E.getState() !== 'play') return { state: E.getState() };
+    E.pitch.rotation.x = 0; E.kit.shove({ x: 0, z: -1 }, { m: 1, secs: 2 });
+    await new Promise(r => setTimeout(r, 150)); const mid = E.shove().laid; E.kitReset(); return { mid, q: E.shove(), pitch: E.pitch.rotation.x }; });
+  K.shoveResetClears = !!r.q && r.mid > 0 && r.q.on === false && r.q.laid === 0 && r.q.n === 0 && Math.abs(r.pitch) < 1e-9;
+  if (!K.shoveResetClears) console.log('shoveResetClears parts:', JSON.stringify(r));
 }
 
 /* v28.0 (seams 60, 61, 65): kitReset takes an open tag mode down (no boom, no class, the rig left to whoever resets: a
