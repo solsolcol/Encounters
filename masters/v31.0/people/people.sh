@@ -15,9 +15,8 @@
 #   desmond  Walking; Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, Chair_Sit_Idle_M (243, 47, 56, 313, 33)
 #   pim      Walking; Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open (243, 56, 314)
 #   lily     Walking; Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open, Sitting_Answering_Questions, Chair_Sit_Idle_M (243, 56, 314, 307, 33)
-#   and (R7, 10 Dec 2026) Sit_Still for desmond and lily: Meshy's own text-to-motion (ssit, masters/v31.0/people/MOTIONS.txt)
-#   laid on each one's own rig BY MESHY: sitting upright on the sofa, still, the palms flat on the thighs (Chair_Sit_Idle_M
-#   slumps forward from 1.5 s to 8.5 s, elbows on the knees, the hands 6 to 10 cm inside the thighs: tools/probes/armclip.js)
+#   (R7, 10 Dec 2026: Sit_Still, Meshy's own text-to-motion laid on Desmond's and Lily's rigs, was measured and NOT kept:
+#   it reclines about 35 degrees and holds the hands 4 to 11 cm inside the thighs; masters/v31.0/people/MOTIONS.txt)
 # NEARONLY=1: the near body alone (only its takes changed; the full body has no takes of its own)
 cd "$(dirname "$0")/../../.."
 SRC=masters/v31.0/src/people
@@ -25,7 +24,7 @@ prep() { # prep <in> <out> <sheet px> <log>
   env NOTHIN=1 TEX=$3 NOMAP=1 CHARTFIX=1 FINS=1 WSMOOTH=0 XSCALE=1000 REPAINT=1 MENDOUT=${MENDOUT:-12} BPY=${BPY:?BPY is Blender\'s Python with xatlas} \
       FACE=${PFACE:-3} HEADK=${PHEADK:-2} HANDK=1.5 PAD=3 node tools/prepmonk.mjs $1 $2 1 >> $4 2>&1
 }
-more() { case $1 in desmond|lily) echo "$SRC/takes-$1-ssit.glb:Sit_Still";; esac; }
+more() { :; }   # (R7: Sit_Still, ssit, laid and measured, NOT kept: MOTIONS.txt)
 takes() { case $1 in
   desmond) echo "Idle_3,Listening_Gesture,Stand_and_Chat,Talk_with_Hands_Open,Chair_Sit_Idle_M";;
   pim) echo "Idle_3,Stand_and_Chat,Talk_with_Right_Hand_Open";;

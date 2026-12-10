@@ -6089,13 +6089,13 @@
     const at0 = (p, k) => (STATION[p] && STATION[p][k]) || null;
     /* THEIR TAKES, Meshy's own on each one's own rig (masters/v31.0/people/people.sh): standing rest Idle_3, the rig's own
        Walking, a standing chat (Stand_and_Chat), talking (Desmond's Talk_with_Hands_Open; Pim's and Lily's
-       Talk_with_Right_Hand_Open), listening (Desmond's Listening_Gesture), seated (Sit_Still since R7: Meshy's own
-       text-to-motion laid on each one's own rig, upright and still, the palms flat on the thighs; Chair_Sit_Idle_M slumped
-       forward with the hands 6 to 10 cm inside the thighs; Lily's talk while seated Sitting_Answering_Questions) */
+       Talk_with_Right_Hand_Open), listening (Desmond's Listening_Gesture), seated (Chair_Sit_Idle_M, played only in its
+       upright stretch, c_yfilm.js SITWIN, and never shown below the chest: its hands lie in the thighs (R7, R17); Lily's
+       talk while seated Sitting_Answering_Questions) */
     const TAKES = {
-      desmond: { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', chat: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_Still' },
+      desmond: { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', chat: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Chair_Sit_Idle_M' },
       pim:     { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat' },
-      lily:    { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat', sit: 'Sit_Still', sittalk: 'Sitting_Answering_Questions' }
+      lily:    { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat', sit: 'Chair_Sit_Idle_M', sittalk: 'Sitting_Answering_Questions' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -7144,6 +7144,10 @@
     /* (faceTo, the turn that faces a +z-facing body at a point, is the copied machinery's) */
     /* a person at (x, z) turned to ry, in their talk take through each of `names` (their lines, read off the film's clock
        T), their rest take otherwise; o.rest a seated rest, o.talk another talk */
+    /* the seated rest's still stretch (talkF o.win): Chair_Sit_Idle_M from 9.7 s through its end (10.67) to 1.0 s, there and
+       back at a third of the film's rate (tools/probes/takebones.mjs: the head within 2 cm there; between, the body slumps
+       forward over the knees, the head down 22 cm and the hands sunk in the thighs) */
+    const SITWIN = [9.7, 11.0, 0.35];
     function talkF(P, x, z, ry, t, T, names, o = {}) {
       if (!P) return;
       P.hidden = false; put(P, x, z, ry, o.y || 0); if (P.ready) P.group.visible = true;
@@ -7152,8 +7156,13 @@
       let k = 0, tt = 0;
       for (const n of names || []) { const t0 = T[n]; if (t0 == null) continue; const L = SECS[n] || 2.5;
         if (t >= t0 - 0.3 && t < t0 + L + 0.4) { k = Math.min(c01((t - t0 + 0.3) / 0.3), c01((t0 + L + 0.4 - t) / 0.4)); tt = Math.max(0, t - t0); break; } }
-      if (talk && P.acts[talk] && k > 0.001) { const d = P.acts[talk].getClip().duration; pose(P, rest, t, true, talk, smo(k), d > 0 ? tt % d : tt); }
-      else pose(P, rest, t, true);
+      /* o.win = [a, b, k]: the rest played only between a and b of its take (a past its length wraps to its start), there and
+         back at k of the film's rate: a take's own still stretch, never its slump (R7: Chair_Sit_Idle_M sits upright, its
+         hands on its thighs, from 9.7 s through its end to 1.0 s, and slumps forward over its knees between) */
+      let tr = t;
+      if (o.win) { const [a, b, kk] = o.win, L = Math.max(0.05, b - a), u = ((t * (kk || 1)) % (2 * L) + 2 * L) % (2 * L); tr = a + (u < L ? u : 2 * L - u); }
+      if (talk && P.acts[talk] && k > 0.001) { const d = P.acts[talk].getClip().duration; pose(P, rest, tr, true, talk, smo(k), d > 0 ? tt % d : tt); }
+      else pose(P, rest, tr, true);
     }
 
     /* ================================================================ HIS PHONE AND THE GROUP'S CHAT (endings B and D; R17: no
@@ -7300,18 +7309,21 @@
       /* (the two seated are seen one at a time, from the chest up, from where he sits across the low table: Meshy's sitting
          take rests their hands on their thighs a little into them, so no shot of the sofa shows a hand (R17), and a phone's
          narrow frame cannot hold the two side by side from the chest up) */
-      /* (their heads where Meshy's sitting take really holds them, measured by their head bones in this film: Lily's at
-         x + 2.01, 0.93, TVZ - 0.60, Desmond's at x + 1.98, 1.06, TVZ + 0.49; a head's middle a tenth of a metre over its
-         bone. Set on the person's mark they were 13 to 15 cm off, and a close single cut the face at the frame's edge) */
-      const LYs = [X + 3.35, 1.1, TVZ - 0.85], LYsAt = [X + 2.0, 0.99, TVZ - 0.6], LYh = [X + 2.0, 1.02, TVZ - 0.6, 0.15];
-      const DSs = [X + 3.35, 1.17, TVZ + 0.8], DSsAt = [X + 1.98, 1.11, TVZ + 0.49], DSh = [X + 1.98, 1.14, TVZ + 0.49, 0.15];
+      /* (their heads where the sitting take's upright stretch (SITWIN) holds them: Desmond's head bone 4 cm behind his mark at
+         1.05 m, Lily's at 0.95, a head's middle 7 to 8 cm over its bone (tools/probes/takebones.mjs, and the in-page read of
+         the bones at the slump's end: x + 1.98, 1.06 and x + 2.01, 0.93). Set on the slump's moment they were 13 to 15 cm
+         off the upright head, and a close single cut the face at the frame's edge) */
+      const LYs = [X + 3.3, 1.08, TVZ - 0.8], LYsAt = [X + 1.83, 0.98, TVZ - 0.55], LYh = [X + 1.83, 1.02, TVZ - 0.55, 0.15];
+      const DSs = [X + 3.3, 1.16, TVZ + 0.82], DSsAt = [X + 1.82, 1.09, TVZ + 0.55], DSh = [X + 1.82, 1.13, TVZ + 0.55, 0.15];
       const half = T.zv53B1 + 9.45;   // the chant's third phrase ("Anuttaro ...") begins 9.58 s in: the cut a breath before it
       const DAWN = [X + 2.05, EYE, Z + 4.75], LYd = { x: X + 1.25, z: Z + 4.15 }, DSd = { x: X + 0.55, z: Z + 4.45 };
       const MSG = 'Everyone please wear your amulet tonight. Just to be safe';
       const keys = [
         keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
         keyAt(T.phone, 'phone', ROOM, ROOMat, { cut: true, fp: 58, fd: 50 }),
-        keyAt(T.ly53B2 - 0.7, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.05), { cut: true, fp: 54, fd: 46, hold: [headAt('lily', LY.x, LY.z, 0, 0.16)] }),
+        /* (Lily standing is seen from the chest up: on her body every standing take, Idle_3, the talking one and the walk,
+           holds a hand 3 to 9 cm inside her hip or thigh: tools/probes/e5c3arms.mjs RUN=lab; R7, R17) */
+        keyAt(T.ly53B2 - 0.7, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.07), { cut: true, fp: 32, fd: 26, hold: [headAt('lily', LY.x, LY.z, 0, 0.15)] }),
         keyAt(T.lobby, 'sofaLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.21, 'sofaLily', [LYs[0] - 0.15, LYs[1], LYs[2] + 0.04], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.2, 'pim', SIT, headAt('pim', PIMs.x, PIMs.z, -0.05), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15)] }),
@@ -7319,7 +7331,7 @@
         keyAt(half - 0.01, 'itiDes', [DSs[0] - 0.2, DSs[1], DSs[2] - 0.05], DSsAt, { fp: 28, fd: 22, hold: [DSh] }),
         keyAt(half, 'itiLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(T.dawn - 0.6, 'itiLily', [LYs[0] - 0.22, LYs[1], LYs[2] + 0.05], LYsAt, { fp: 28, fd: 22, hold: [LYh] }),
-        keyAt(T.dawn, 'lily', DAWN, headAt('lily', LYd.x, LYd.z, -0.05), { cut: true, fp: 54, fd: 46, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.16)] }),
+        keyAt(T.dawn, 'lily', DAWN, headAt('lily', LYd.x, LYd.z, -0.07), { cut: true, fp: 36, fd: 28, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
         keyAt(T.zv53B2, 'street', DAWN, [X - 6.0, 1.7, Z + 8.5], { cut: true, fp: 60, fd: 50 }),
         keyAt(T.end, 'street', [DAWN[0] - 0.3, DAWN[1], DAWN[2] + 0.1], [X - 6.0, 1.8, Z + 8.5], { fp: 58, fd: 48 })
       ];
@@ -7328,8 +7340,8 @@
         if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
         else if (t < T.lobby && t >= T.ly53B2 - 0.7) talkF(cast.lily, LY.x, LY.z, faceTo(LY.x, LY.z, DOOR[0], DOOR[2]), t, T, ['ly53B2']);
         else if (t >= T.lobby && t < T.dawn) {
-          talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Sit_Still', talk: null });
-          talkF(cast.desmond, SOFA.desmond.x, SOFA.desmond.z, Math.PI / 2, t, T, [], { rest: 'Sit_Still', talk: null });
+          talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
+          talkF(cast.desmond, SOFA.desmond.x, SOFA.desmond.z, Math.PI / 2, t + 2.1, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
           if (t < T.zv53B1) talkF(cast.pim, PIMs.x, PIMs.z, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]), t, T, ['pm53B1']);
         } else if (t >= T.dawn) {
           talkF(cast.lily, LYd.x, LYd.z, faceTo(LYd.x, LYd.z, DAWN[0], DAWN[2]), t, T, ['ly53B3']);
@@ -7417,7 +7429,7 @@
         else if (t >= T.lobby && t < T.morning) {
           talkF(cast.desmond, DS.x, DS.z, faceTo(DS.x, DS.z, ZA[0], ZA[2]), t, T, ['ds53D2', 'ds53D3']);
           talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []);
-        } else if (t >= T.ly53D1 - 0.4) talkF(cast.lily, LYc.x, LYc.z, 0, t, T, ['ly53D1'], { rest: 'Sit_Still', talk: 'Sitting_Answering_Questions' });
+        } else if (t >= T.ly53D1 - 0.4) talkF(cast.lily, LYc.x, LYc.z, 0, t, T, ['ly53D1'], { rest: 'Chair_Sit_Idle_M', talk: 'Sitting_Answering_Questions', win: SITWIN });
         /* his phone on the breakfast table, the group's messages coming in */
         if (t >= T.morning) {
           const msgs = MSGS.filter(m => t >= T.morning + m[2]).map(([who, text]) => ({ who, text }));

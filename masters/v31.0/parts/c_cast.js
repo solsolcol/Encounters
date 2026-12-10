@@ -25,13 +25,13 @@
     const at0 = (p, k) => (STATION[p] && STATION[p][k]) || null;
     /* THEIR TAKES, Meshy's own on each one's own rig (masters/v31.0/people/people.sh): standing rest Idle_3, the rig's own
        Walking, a standing chat (Stand_and_Chat), talking (Desmond's Talk_with_Hands_Open; Pim's and Lily's
-       Talk_with_Right_Hand_Open), listening (Desmond's Listening_Gesture), seated (Sit_Still since R7: Meshy's own
-       text-to-motion laid on each one's own rig, upright and still, the palms flat on the thighs; Chair_Sit_Idle_M slumped
-       forward with the hands 6 to 10 cm inside the thighs; Lily's talk while seated Sitting_Answering_Questions) */
+       Talk_with_Right_Hand_Open), listening (Desmond's Listening_Gesture), seated (Chair_Sit_Idle_M, played only in its
+       upright stretch, c_yfilm.js SITWIN, and never shown below the chest: its hands lie in the thighs (R7, R17); Lily's
+       talk while seated Sitting_Answering_Questions) */
     const TAKES = {
-      desmond: { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', chat: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_Still' },
+      desmond: { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', chat: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Chair_Sit_Idle_M' },
       pim:     { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat' },
-      lily:    { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat', sit: 'Sit_Still', sittalk: 'Sitting_Answering_Questions' }
+      lily:    { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat', sit: 'Chair_Sit_Idle_M', sittalk: 'Sitting_Answering_Questions' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];

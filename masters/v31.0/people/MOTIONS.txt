@@ -8,3 +8,8 @@ ssit   8     sitting still on the lobby sofa (ending B):   A person sits upright
              R7 (10 Dec 2026): Chair_Sit_Idle_M slumps forward from 1.5 to 8.5 s (elbows on the knees, the head down 0.22 m)
              and holds the hands 6 to 10 cm inside the thighs. Task 01a25f85-1203-715b-9094-4643bdc01616 (10 credits), laid
              on Desmond's and Lily's rigs (3 each): takes-desmond-ssit.glb, takes-lily-ssit.glb (7.97 s).
+             VERDICT (measured 10 Dec 2026, tools/probes/e5c3arms.mjs RUN=lab and pictures from in front and beside, full
+             size): NOT KEPT. It reclines about 35 degrees (the head 0.3 m behind the hips, the chin up), and holds the
+             right hand 10.8 cm (Desmond) and 11.7 cm (Lily) inside the right thigh, the left 3.6 cm: no better than the
+             library take it was to replace. The seated shots use Chair_Sit_Idle_M's own upright stretch (9.7 s through its
+             end to 1.0 s) and are framed above the hands (R17). 16 credits spent (10 + 3 + 3).

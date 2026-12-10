@@ -8,7 +8,8 @@
         (three's own skinning, getVertexPosition, then the mesh's world matrix), and its posed normals summed from its
         posed triangles;
      2. its vertices are split by the bone that carries most of each: the LEFT arm's forearm and hand (and fingers), the
-        RIGHT arm's, and everything else;
+        RIGHT arm's, and everything else; and the upper arm's ELBOW HALF (its points past 45 % of the way from the shoulder
+        to the elbow: the half nearer the shoulder meets the chest at the armpit by design) is read with the forearm;
      3. each forearm or hand vertex (every second one) looks for the nearest vertex of the REST of the same body (not its
         own arm, so a hand on the other arm counts) and of every other shown body, within 7.5 cm (a hash of 2.5 cm
         cells, rings out to three): where it lies BEHIND that surface, along that vertex's own normal, by more than TOL,
@@ -25,6 +26,10 @@
   const TOL = window.__armTol || 0.012, YB = window.__armYB || 0.78, CELL = 0.025, RINGS = 3;
   const ARM = { L: /^(mixamorig:?)?Left(ForeArm|Hand)/i, R: /^(mixamorig:?)?Right(ForeArm|Hand)/i };
   const UARM = { L: /^(mixamorig:?)?LeftArm$/i, R: /^(mixamorig:?)?RightArm$/i };
+  /* (the shoulder's own skin, carried by the clavicle bone, runs on into the upper arm's: it is the arm's, never a body
+     the arm can be inside. Left in the body, every bind pose read 8 to 99 points "12 cm inside the body", the arm's own
+     deltoid behind its own surface: the take lab's first run) */
+  const SHLD = { L: /^(mixamorig:?)?LeftShoulder$/i, R: /^(mixamorig:?)?RightShoulder$/i };
   const seen = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   const v = new THREE_V(), w = new THREE_V();
   /* a skinned mesh posed in the world: positions, normals, each vertex's carrying bone's name */
@@ -92,12 +97,18 @@
     const cam = E.camera; cam.updateMatrixWorld(true);
     const out = [];
     for (const A of bodies) for (const side of ['L', 'R']) {
-      const mine = (i) => ARM[side].test(A.B[i]) || UARM[side].test(A.B[i]);
+      const mine = (i) => ARM[side].test(A.B[i]) || UARM[side].test(A.B[i]) || SHLD[side].test(A.B[i]);
       const others = bodies.filter(o => o !== A).map(o => ({ P: o.P, N: o.N, B: o.B, n: o.n, who: o.who }));
       const H = hashOf([{ P: A.P, N: A.N, B: A.B, n: A.n, who: A.who, skip: mine }].concat(others));
       const groups = {};
+      /* the shoulder and the elbow of this arm, where the take holds them: an upper arm's point is read from 45 % of the way */
+      let sh = null, el = null; A.mesh.skeleton.bones.forEach(b => { const n = b.name.replace(/^mixamorig:?/i, '');
+        if (n === (side === 'L' ? 'LeftArm' : 'RightArm')) sh = b; if (n === (side === 'L' ? 'LeftForeArm' : 'RightForeArm')) el = b; });
+      const S0 = sh ? new THREE_V().setFromMatrixPosition(sh.matrixWorld) : null, E0 = el ? new THREE_V().setFromMatrixPosition(el.matrixWorld) : null;
+      const ax = S0 && E0 ? E0.clone().sub(S0) : null, L2 = ax ? ax.lengthSq() : 0;
+      const outer = (i) => { if (!ax || !L2) return false; const s = ((A.P[i * 3] - S0.x) * ax.x + (A.P[i * 3 + 1] - S0.y) * ax.y + (A.P[i * 3 + 2] - S0.z) * ax.z) / L2; return s > 0.45; };
       for (let i = 0; i < A.n; i += 2) {
-        if (!ARM[side].test(A.B[i])) continue;
+        if (!ARM[side].test(A.B[i]) && !(UARM[side].test(A.B[i]) && outer(i))) continue;
         const x = A.P[i * 3], y = A.P[i * 3 + 1], z = A.P[i * 3 + 2], f = nearest(H, x, y, z);
         if (!f) continue;
         const j = f.i, L = f.L, dot = (x - L.P[j * 3]) * L.N[j * 3] + (y - L.P[j * 3 + 1]) * L.N[j * 3 + 1] + (z - L.P[j * 3 + 2]) * L.N[j * 3 + 2];
