@@ -266,7 +266,9 @@
       if (kit && kit.buzz) kit.buzz([60, 80, 60, 80, 60]);
       got('k');
       const run = play.run;
-      after(1.6, () => { if (!live(run)) return; sfx53('u53bang', 0.75, panTo(SPOT.door304.x, SPOT.door304.z)); objectiveFor(); });
+      /* (R14's code read: the door can be pressed the moment the first banging is heard, and the second came 1.6 s after it
+         whatever had happened, over an open door and Desmond already talking: it comes only while the door is still shut) */
+      after(1.6, () => { if (!live(run) || phase !== 'room' || play.busy) return; sfx53('u53bang', 0.75, panTo(SPOT.door304.x, SPOT.door304.z)); objectiveFor(); });
     }
     /* "Open the door.": the door swings in as he reaches it (no hand drawn: R17), Desmond in the corridor */
     /* (R10, "the door abruptly opens instead of a smooth slow open": 304 swung open in 0.6 s; now 1.6 s, eased at both ends) */
@@ -416,6 +418,10 @@
                             atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
       back.next = back.t + 1.6;
       play.busy = false;
+      /* (R14's code read: BACK AWAY's price is paid as each rush lands, and every save in it wrote the Sanity it had left, so
+         a game closed in the middle of it came back to its start with that Sanity gone, and paid again: the run held as it
+         began (the engine's held point, kit.losePoint), every save in it writing that, let go at the lift) */
+      back.held = !!(kit && kit.losePoint && kit.losePoint());
       blowButton(true);
       if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.lift5); }
     }
@@ -436,7 +442,9 @@
     function blowButton(on) {
       if (!kit || !kit.button) return;
       if (!on) { kit.button('blow', null); return; }
-      kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, onPress: () => blow() });
+      /* (R14: pressed the moment the finger comes down on it: a tap made while the other thumb holds the stick makes no click,
+         and BLOW tapped as he backed away did nothing on a phone: tools/probes/e5c3blowtap.mjs) */
+      kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, down: true, onPress: () => blow() });
     }
     /* a rush leaving the doorway: its front's distance from the doorway along the corridor, its speed, whether it is a
        hard one (he stepped in) */
@@ -451,9 +459,11 @@
       if (!back.on || back.recharge > 0) return false;
       back.recharge = BK.recharge;
       sfx53('u53blow', 0.8, 0);
+      svBreath();                                                // (R14: his breath in Spirit Vision)
       const R = back.rush;
       if (R && rushGap() / (BK.speed * R.k) <= BK.window + 0.15) {
         /* pushed back: the rush goes back toward the door, the tubes come back on, the chant swells */
+        SV.recede = { z: R.from + R.s, toZ: R.from, t: 0 };
         back.rush = null; back.blown++;
         back.next = back.t + gapNext();
         sfx53('u53push', 0.7, panTo(DOOR508().x, DOOR508().z));
@@ -464,6 +474,7 @@
     function gapNext() { const g = BK.gap[0] + (BK.gap[1] - BK.gap[0]) * bkRnd(); return back.still > 2.5 ? g * BK.gapStill : g; }
     function rushLands() {
       const R = back.rush; back.rush = null; back.landed++;
+      SV.land = { z: myZ(), t: 0 }; SV.recede = null;              // (R14: in Spirit Vision it passes through him)
       const hard = R && R.hard;
       if (kit && kit.shove) kit.shove({ x: DOOR508().x, z: DOOR508().z }, { m: hard ? 1.6 : 1.1, secs: 0.6, tilt: 0.08 });
       if (kit && kit.press) { kit.press(0.55, { secs: 0.12 }); const run = play.run; after(0.7, () => { if (live(run) && kit.press) kit.press(0, { secs: 0.9 }); }); }
@@ -524,6 +535,7 @@
       BK.speed = Number.isFinite(san) && san < 35 ? 5.0 : 7.0;
     }
     function backStop() {
+      if (back.held && kit && kit.losePoint) kit.losePoint(null); back.held = false;
       back.on = false; back.live = false; back.rush = null; blowButton(false);
       WORLD.tubesAll(5, 1);
     }
@@ -531,16 +543,128 @@
       if (phase !== 'retreat' || !back.liftOpen || play.busy) return false;
       play.busy = true;
       if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
+      /* (R14: the phase booked FIRST, so the save BACK AWAY's held run writes as it is let go (backStop) is the lobby's, with
+         what BACK AWAY cost and paid: let go at 'retreat', a game closed under the lift's film or the question came back to
+         BACK AWAY with its price already paid and its Awareness already banked, and paid and banked them again) */
+      book('lift'); play.busy = true;
       /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
       if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
       backStop();
-      book('lift'); play.busy = true;
       film('lift', () => { liftBegin(); });
       return true;
     }
     /* the force at 508's doorway: he cannot walk into it while it stands (a solid in the doorway) */
     const forceSolid = solidBox(0.5, 2.2, DOOR_W, FL5.x + COR.x1 + COR.wall + 0.3, -5, FL5.z + doorZ(3));
     function force53(on) { forceSolid.position.y = on ? 1.1 : -5; if (typeof reblock === 'function') reblock(forceSolid, !on); }
+
+    /* ================================================================ R14's debug (10 Dec 2026): THE FORCE AND HIS BREATH IN
+       SPIRIT VISION, as the plan designs them and the first builds never drew (its 3: "Through Spirit Vision it is a wall of
+       dark smoke edged in the violet the game gave the Pee in chapter 2"; "In Spirit Vision his breath is a pale white-blue
+       mist pushing the dark back"; its 5, beat 4: the eye "shows nothing yet but a faint darkness under the door"; its 6: "In
+       Spirit Vision the rush is a wall of dark smoke"). Episode 5 chapter 2's smoke (R57), made for this: each puff a sprite
+       on the vision's own layer (ctx.visionLayer), drawn into the vision's spirit picture ADDED, its colour what it lays over
+       the vision's negative and its alpha its strength (black lays black, the Pee's violet violet, his breath its pale
+       white-blue: src/vision.js, "LAID ON, never added"); never drawn outside the vision; revealed by the vision's wave as
+       every spirit is; never in the lens (a puff within a metre of it fades). On wall time in play (storyTick), seeded
+       (v6.15). Before 508's door on the fifth floor: a thin dark seeping out under it; open (BACK AWAY): a dark mass in its
+       doorway; each rush: a wall of it filling the corridor at the rush's front, its trail behind it toward the door, pushed
+       back to the door by a blow, passing through him when it lands; each blow: his breath going out from him */
+    const PEE_VIOLET = 0x6a2fb0, BREATH_BLUE = 0xd6ecff;
+    const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3() };
+    /* (a puff's picture: three ragged wisps, value noise in four octaves under a soft round edge, the shape in the alpha:
+       episode 5 chapter 2's smokeTexture, as it stands) */
+    function svTexture(seed) {
+      const N = 128, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), im = x.createImageData(N, N);
+      let q = seed; const rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+      const G = 16, lat = []; for (let i = 0; i < (G + 1) * (G + 1); i++) lat.push(rnd());
+      const at = (gx, gy) => lat[(gy % (G + 1)) * (G + 1) + (gx % (G + 1))];
+      const vn = (u, v, f) => { const X = u * f, Y = v * f, x0 = Math.floor(X), y0 = Math.floor(Y), fx = X - x0, fy = Y - y0;
+        const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+        const a0 = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx, a1 = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+        return a0 + (a1 - a0) * sy; };
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const u = i / N, v = j / N, r = Math.hypot(u - 0.5, v - 0.5) * 2;
+        const n = 0.5 * vn(u, v, 2) + 0.25 * vn(u, v, 4) + 0.15 * vn(u, v, 8) + 0.1 * vn(u, v, 16);
+        const edge = Math.max(0, 1 - r), soft = edge * edge * (3 - 2 * edge);
+        const a = Math.max(0, Math.min(1, (n - 0.3) * 3.0)) * soft;
+        const o = (j * N + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.round(255 * a);
+      }
+      x.putImageData(im, 0, 0);
+      const t = new THREE.CanvasTexture(cv); madeTex.push(t); return t;
+    }
+    function svMake() {
+      if (SV.g || ctx.visionLayer == null) return;
+      const tx = [svTexture(531), svTexture(5317), svTexture(53171)];
+      let s = 533; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      SV.g = new THREE.Group(); SV.g.name = 'the force and his breath in Spirit Vision (R14)'; SV.g.visible = false; world.add(SV.g);
+      const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: tx[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
+        m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; m.rotation = q() * Math.PI * 2;
+        const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; SV.g.add(sp); return sp; };
+      /* (one puff in four the Pee's violet, a little larger and fainter: the dark's edge) */
+      for (let i = 0; i < 16; i++) { const vi = i % 4 === 3; SV.door.push({ sp: sprite(i, vi ? PEE_VIOLET : 0x000000), vi, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.2, rot: q() * 6.28 }); }
+      for (let i = 0; i < 36; i++) { const vi = i % 4 === 3; SV.wall.push({ sp: sprite(i, vi ? PEE_VIOLET : 0x000000), vi, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.2, rot: q() * 6.28 }); }
+      for (let i = 0; i < 14; i++) SV.breath.push({ sp: sprite(i, BREATH_BLUE), u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
+    }
+    svMake();
+    const _svE = new THREE.Vector3(), _svP = new THREE.Vector3();
+    /* one puff where it is now, as large and as strong as given, times the wave's reveal and its distance from the lens */
+    function svPut(f, x, y, z, size, a, rot, v, nearIn = 1.0) {
+      const d = Math.hypot(x - _svE.x, y - _svE.y, z - _svE.z);
+      const rev = 1 - Math.min(1, Math.max(0, (d - (v.r - 0.35)) / 0.7)), near = Math.min(1, Math.max(0, (d - 0.35) / nearIn));
+      f.sp.position.set(x, y, z); f.sp.scale.set(size, size, 1); f.sp.material.rotation = rot;
+      f.sp.material.opacity = Math.max(0, Math.min(1, a * rev * near)); f.sp.visible = f.sp.material.opacity > 0.004;
+    }
+    /* his breath going out as he blows (blow(): from the lens, along where he looks, level) */
+    function svBreath() {
+      if (!SV.g) return;
+      camera.updateMatrixWorld(); camera.getWorldPosition(SV.bo);
+      SV.bd.set(0, 0, -1).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())); SV.bd.y = 0;
+      if (SV.bd.lengthSq() < 1e-4) SV.bd.set(0, 0, -1); SV.bd.normalize(); SV.breathT = 0;
+    }
+    function svTick(wdt) {
+      if (!SV.g) return;
+      const w = Math.min(0.1, Math.max(0, wdt || 0)); SV.t += w;
+      if (SV.breathT >= 0) { SV.breathT += w; if (SV.breathT > 1.2) SV.breathT = -1; }
+      if (SV.recede) { SV.recede.t += w; if (SV.recede.t > 0.8) SV.recede = null; }
+      if (SV.land) { SV.land.t += w; if (SV.land.t > 0.5) SV.land = null; }
+      const v = kit && kit.vision ? kit.vision() : null;
+      const show = !!(v && v.r > 0.01) && (phase === 'fifth' || phase === 'retreat') && getState() === 'play';
+      SV.g.visible = show; if (!show) return;
+      camera.updateMatrixWorld(); camera.getWorldPosition(_svE);
+      const D = DOOR508(), shut = phase === 'fifth', t = SV.t;
+      /* 508's door: shut, a thin dark seeping out under it along the floor; open, a dark mass filling its doorway */
+      for (const f of SV.door) {
+        const u = ((t / 3.6 + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 1.3), rot = f.rot + f.turn * u;
+        if (shut) svPut(f, D.x - 0.03 - (0.12 + 0.35 * f.w) * u, 0.03 + 0.05 * f.v, D.z + (f.u - 0.5) * 0.85, (0.14 + 0.2 * u) * (f.vi ? 1.3 : 1), env * (f.vi ? 0.22 : 0.4), rot, v);
+        else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * (f.vi ? 1.35 : 1), env * (f.vi ? 0.3 : 0.6), rot, v);
+      }
+      /* the rush: a wall filling the corridor at its front (thick there, thinning back toward the door), coming at him; pushed
+         back by a blow it goes back to the door fading; landing it passes through him and is gone */
+      const R = back.rush, x0 = FL5.x + COR.x0 + 0.12, x1 = FL5.x + COR.x1 - 0.12;
+      let front = null, k = 0;
+      if (R) { front = R.from + R.s; k = Math.min(1, R.s / 1.2) * (R.hard ? 1.2 : 1); }
+      else if (SV.recede) { const r = SV.recede; front = Math.max(r.toZ, r.z - 6.0 * r.t); k = 1 - r.t / 0.8; }
+      else if (SV.land) { front = SV.land.z + 0.4 + 2.0 * SV.land.t; k = 1 - SV.land.t / 0.5; }
+      for (const f of SV.wall) {
+        if (front == null || k <= 0.01) { f.sp.visible = false; continue; }
+        const u = ((t / 1.6 + f.ph) % 1 + 1) % 1, env = 0.55 + 0.45 * Math.sin(Math.PI * u);
+        const back0 = 2.8 * f.w * f.w, z = Math.min(front, front - back0 + 0.15 * Math.sin(t * 2.1 + f.ph * 6.28));
+        const x = x0 + (x1 - x0) * f.u + 0.06 * Math.sin(t * 1.7 + f.ph * 9), y = 0.12 + 2.25 * f.v + 0.1 * u;
+        svPut(f, x, y, z, (0.55 + 0.35 * u) * (f.vi ? 1.3 : 1) * (1 - 0.3 * f.w), env * k * (f.vi ? 0.32 : 0.62) * (1 - 0.45 * f.w), f.rot + f.turn * u, v, 0.9);
+      }
+      /* his breath: out from the lens along his look, spreading, over a second */
+      for (const f of SV.breath) {
+        if (SV.breathT < 0) { f.sp.visible = false; continue; }
+        const u = Math.min(1, SV.breathT / (0.75 + 0.35 * f.w)), e = 1 - Math.pow(1 - u, 2.2), dist = 0.45 + 2.6 * e;
+        _svP.copy(SV.bo).addScaledVector(SV.bd, dist);
+        const sx = -SV.bd.z, sz = SV.bd.x;   // (across his look)
+        const fade = Math.min(1, SV.breathT / 0.12) * Math.pow(1 - u, 1.1);
+        svPut(f, _svP.x + sx * f.u * (0.15 + 0.9 * e), _svP.y - 0.12 + f.v * (0.12 + 0.6 * e), _svP.z + sz * f.u * (0.15 + 0.9 * e),
+              0.18 + 0.75 * e, 0.5 * fade, f.rot + f.turn * u, v, 0.25);
+      }
+    }
+    function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; }
 
     /* ================================================================ THE DECISION (the plan's 7): opened as the lobby's lift
        doors open, from inside the lift. Not timed; the world is held while the panel is open (v11.4); opened again from the
@@ -669,7 +793,7 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); }
+    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); svTick(wdt); }
     /* AMBIENT ONE-SHOTS one at a time from a seeded stream on the chapter clock (v21.13): panned, quieter while anyone
        speaks, only in the phases they fit (the town through his window; a tube's buzz in the corridors); storyReset
        rewinds the stream */
@@ -692,7 +816,7 @@
       if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
-      strainReset(); unroot(); backStop(); force53(false);
+      strainReset(); unroot(); backStop(); force53(false); svReset();
       walkers.length = 0; flick53.on = false; arrive53.on = false; arrive53.lit = true;
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });

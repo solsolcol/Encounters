@@ -3466,6 +3466,16 @@ K.buttonLockSays = await tagCheckSrc('buttonLock', `
   R.said = document.getElementById('nofire').textContent === 'Your nose is full.';
   kit.button('nose', { locked: null });
   return R;`);
+/* (v31.0) `down: true`: pressed as the pointer comes down, and the click after it is that same press, never a second */
+await p.waitForTimeout(1000);
+await tagEval(`kit.button('nose', { down: true }); await frames(2); return true;`);
+await p.click('.cBtn');
+K.buttonDownOnce = await tagUntil(`return window.__nose.length >= 3;`, 20000)
+  && await tagCheckSrc('buttonDown', `
+  const R = {}; await frames(3);
+  R.once = window.__nose.length === 3 && window.__nose[2].by === 'tap';
+  kit.button('nose', { down: false }); await frames(2);
+  return R;`);
 await p.keyboard.press('KeyM');
 K.buttonHiddenUnderMenu = await tagUntil(`return E.getState() === 'menu';`, 20000)
   && await tagCheckSrc('buttonMenu', `await frames(2); return { hidden: getComputedStyle(document.querySelector('.cBtn')).display === 'none' };`);

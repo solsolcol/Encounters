@@ -136,9 +136,10 @@
     core: 'Having an ability does not mean you need to challenge everything you meet. Know when to simply walk away: we changed rooms, and that was the right answer.<br><i>Parivajjana: avoiding, on wise reflection; keeping away from a wild elephant or the edge of a cliff, so the distress that would come never comes (MN 2).</i>',
 
     /* THE WORLD (masters/v31.0/parts/b_world.js; the plan's 3 and 10): units metres, y up. The hotel's places as pocket
-       worlds past the lens's far plane (160 m) from each other (v8.9): the street and the lobby at the origin, the third
-       floor 200 m along +x, the fifth floor 400 m along +x, room 214 200 m along -x. b_world.js sets the spawn, the
-       decision's anchor and the bounds from its places. */
+       worlds, each drawn only while the lens stands in it (b_world.js worldTick): the third floor at the origin, the fifth
+       floor 60 m along -z, the street and the lobby 60 m along +z, room 214 200 m along +x. b_world.js sets the spawn, the
+       decision's anchor and the bounds from its places (the numbers below are overwritten there: R14's code read found this
+       note still describing an early layout) */
     spawn:     { x: 203.2, y: 1.62, z: -4.0, rot: 1.57 },
     shrine:    { x: 0.0, z: -8.6 },               // the engine's anchor (ghost: null): the lift's doors in the lobby, where the question opens
     ghostHome: { x: 0.0, z: -8.6 },

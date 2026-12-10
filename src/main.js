@@ -12594,7 +12594,12 @@ function tagReset() {                          // kitReset: no mode left open (t
    language); `locked` a sentence: it dims and a press says it (never pressed: v21.28); `onPress({ id, by })` is told of a
    press by a tap or a click ('tap') or its key ('key'). Refused outside play, under any window, minigame or film, and in
    the tag mode, whose own buttons are the acts. The verb keeps state; the frame makes and paints the button. kitReset takes
-   every one away. A chapter that never asks has no button, nothing painted and no key read */
+   every one away. A chapter that never asks has no button, nothing painted and no key read.
+   v31.0 (R14's debug of episode 5 chapter 3): `down: true` presses it the moment a finger (or the mouse) comes DOWN on it,
+   as the FIRE button is pressed: a tap made while another finger is on the glass makes no click (measured: BACK AWAY's BLOW
+   tapped while the other thumb held the stick did nothing, tools/probes/e5c3blowtap.mjs), and a button played under a moving
+   stick must take it; the click that follows a press is that press, never a second. Absent, the button is pressed by its
+   click as it always was (its pointerdown is read and left) */
 const cbtn = new Map();
 let cbtnShown = false;
 let cbtnRows = -1;                 // (21 Nov) how many rows the eye stands under (--cbtnN), written only when it changes
@@ -12605,7 +12610,7 @@ function kitButton(id, o) {
   let b = cbtn.get(id);
   if (!b) { b = { id, o: {}, el: null, sig: '', gone: false, presses: 0, icoOf: undefined }; cbtn.set(id, b); }
   b.gone = false;
-  for (const k of ['icon', 'label', 'key', 'wait', 'pulse', 'locked', 'hidden', 'on', 'onPress']) if (k in o) b.o[k] = o[k];
+  for (const k of ['icon', 'label', 'key', 'wait', 'pulse', 'locked', 'hidden', 'on', 'onPress', 'down']) if (k in o) b.o[k] = o[k];
   return true;
 }
 /* the width of a chapter button's word as the stylesheet draws it at full size: bold 10 px in the HUD's face, each
@@ -12631,7 +12636,11 @@ function cbtnMake(b) {
   el.appendChild(svg);
   const lab = document.createElement('span'); lab.className = 'invLabel';
   const lt = document.createElement('span'), lk = document.createElement('kbd'); lab.appendChild(lt); lab.appendChild(lk); el.appendChild(lab);
-  el.addEventListener('click', e => { e.stopPropagation(); cbtnPress(b, 'tap'); });
+  el.addEventListener('click', e => { e.stopPropagation();
+    if (b.o.down && performance.now() - (b.downAt || -1e9) < 900) return;      // (v31.0: the click after a press made as the finger came down)
+    cbtnPress(b, 'tap'); });
+  /* (v31.0) a button that asks to be pressed as the finger comes down: pressed here, its click after it let pass */
+  el.addEventListener('pointerdown', e => { if (!b.o.down) return; e.stopPropagation(); e.preventDefault(); b.downAt = performance.now(); cbtnPress(b, 'tap'); });
   document.body.appendChild(el);
   b.el = el; b.ico = ico; b.arc = svg.lastChild; b.lt = lt; b.lk = lk;
 }
@@ -20924,8 +20933,8 @@ const STING_SAMPLE = {
   u53lshut: ['u53lshut', 1],        // copy, 2.69 s, cue ~0.8: the lift doors closing
   u53m1open: ['u53m1open', 1],      // music, 60.01 s, cue ~0.7: M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)
   u53mback: ['u53mback', 1],        // mbed, 31.29 s, cue ~0.7: M3 Back Away: BACK AWAY (a pulse; a loop cut from its body) (a loop)
-  u53mendA: ['u53mendA', 1],        // music, 50.01 s, cue ~0.7: M5 ending A (relief, dawn)
-  u53mendB: ['u53mendB', 1],        // music, 50.01 s, cue ~0.7: M6 ending B (tender, tired)
+  u53mendA: ['u53mendA', 1],        // music, 59.96 s (R14: a passage of its own heard twice, so it runs under the whole ending), cue ~0.7: M5 ending A (relief, dawn)
+  u53mendB: ['u53mendB', 1],        // music, 63.36 s (R14: a passage of its own heard twice, so it runs under the whole ending), cue ~0.7: M6 ending B (tender, tired)
   u53mendC: ['u53mendC', 1],        // music, 50.01 s, cue ~0.7: M7 ending C (cold, shaken)
   u53mendD: ['u53mendD', 1],        // music, 50.01 s, cue ~0.7: M8 ending D (bright, then sour)
   u53mlift: ['u53mlift', 1],        // music, 20.01 s, cue ~0.7: M4 The Lift: one low note under the decision

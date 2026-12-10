@@ -145,13 +145,29 @@
   "kind": "music",
   "take": "u53mendA_b",
   "where": "M5 ending A (relief, dawn)",
-  "why": "b: 80 % where a phone plays, median -14.1 dBFS, holes in its body none (a 77 %, holes [44])"
+  "why": "b: 80 % where a phone plays, median -14.1 dBFS, holes in its body none (a 77 %, holes [44])",
+  "splice": [
+   [
+    8.3,
+    18.25,
+    2.0
+   ]
+  ],
+  "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending A 57.7 s, its last 7 s and his closing line without music; its passage 8.30 to 18.25 s heard twice (the join chosen where the 2 s either side match best: tools in the debug's notes), so it runs 59.95 s"
  },
  "u53mendB": {
   "kind": "music",
   "take": "u53mendB_a",
   "where": "M6 ending B (tender, tired)",
-  "why": "a: 98 % where a phone plays, median -26.5 dBFS, holes in its body none (b 68 %, holes none)"
+  "why": "a: 98 % where a phone plays, median -26.5 dBFS, holes in its body none (b 68 %, holes none)",
+  "splice": [
+   [
+    10.35,
+    23.7,
+    2.0
+   ]
+  ],
+  "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending B 60.6 s, its last 10 s and his closing line without music; its passage 10.35 to 23.70 s heard twice (the join chosen where the 2 s either side match best), so it runs 63.35 s"
  },
  "u53mendC": {
   "kind": "music",
