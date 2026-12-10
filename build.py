@@ -22,7 +22,7 @@ VERSION = "31.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "12"
+BUILD = "13"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1042,6 +1042,16 @@ ASSETS = {
     'w53trolley':   ('assets/w53trolley.glb', True, False),     # the housekeeping trolley left outside 506, Meshy: 1.32 x 1.05 x 0.41, its open shelves of towels and sheets on its -z side (stood with them toward the corridor); 40,000 triangles
     'w53plant':     ('assets/w53plant.glb', True, False),     # a dracaena of three canes in a blue-green glazed pot, Meshy: 1.45 m tall; the pair either side of the lobby's glass doors; 40,000 triangles
     'w53bag':       ('assets/w53bag.glb', True, False),     # a navy travel duffel, its zip half open on a grey T-shirt, Meshy: 0.55 long; his on his bed in 304 and Desmond's (tinted slate) on 508's floor; 20,000 triangles
+    # e5c3 (props): the town's pictures (R10: masters/v31.0/props/town/make.py)
+    'w53fhotel':    ('assets/w53fhotel.webp', True, False),     # the hotel's five upper floors at night, one picture laid on its face (gpt-image, made his way: R10)
+    'w53frow3a':    ('assets/w53frow3a.webp', True, False),     # four three-storey shophouses at night, their roller shutters down (the street's rows: R10)
+    'w53frow3b':    ('assets/w53frow3b.webp', True, False),     # another three-storey row, its laundry and tank its own (R10)
+    'w53frow2a':    ('assets/w53frow2a.webp', True, False),     # three two-storey shophouses, accordion gates and a shutter (R10)
+    'w53frow2b':    ('assets/w53frow2b.webp', True, False),     # three two-storey shophouses, their old boards lettered in Thai: a grocery, a motorbike repairer, an old coffee shop (R10)
+    'w53fmart':     ('assets/w53fmart.webp', True, False),     # the minimart across the road, open all night, its band lettered in Thai, no brand (R10)
+    'w53ftown':     ('assets/w53ftown.webp', True, False),     # the town and the floodlit chedi on its hill from a third-floor window: the view through the rooms' windows (R10)
+    'w53fsign':     ('assets/w53fsign.webp', True, False),     # the hotel's lit blade sign: Rung Rueang (a common word, no real hotel's mark) over HOTEL (R10)
+    'w53ffascia':   ('assets/w53ffascia.webp', True, False),     # the hotel's name along its canopy over the door: in Thai and RUNG RUEANG HOTEL (R10)
     # <<< e5c3 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1232,7 +1242,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c2 keys <<<
            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
            'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
-           'w53plant', 'w53bag',
+           'w53plant', 'w53bag', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart',
+           'w53ftown', 'w53fsign', 'w53ffascia',
            # <<< e5c3 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

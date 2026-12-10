@@ -49,8 +49,13 @@
     function picOpen(T) {
       const X = LOB.x, Z = LOB.z;
       const keys = [
-        key0(0, 'street', FP.street, { fp: 64, fd: 50 }),
-        keyAt(T.spirit - 0.01, 'street', [FP.street.eye[0] - 0.6, FP.street.eye[1], FP.street.eye[2] - 3.2], FP.street.at, { fp: 60, fd: 48 }),
+        /* (R10: "The opening cutscene needs to be improved in many ways": the street now real (its buildings photographs),
+           the opening shows it: a slow crane from above the road up the street, the rows of shophouses, the hotel's lit sign
+           on its face, the minimart's glow, the pickup at the far kerb; down and along to the hotel's door, its name over it,
+           the spirit house at its corner; his first line over it. A phone's frame holds the hotel's door and sign) */
+        keyAt(0, 'street', [X - 16.0, 5.6, Z + 9.6], [X + 1.0, 7.2, Z + 2.6], { cut: true, fp: 66, fd: 50, atP: [X + 2.0, 6.0, Z + 2.6] }),
+        keyAt(3.0, 'street', [X - 11.0, 4.2, Z + 9.9], [X + 1.2, 5.4, Z + 2.6], { fp: 64, fd: 50, atP: [X + 1.8, 4.8, Z + 2.6] }),
+        keyAt(T.spirit - 0.01, 'street', [X - 3.6, 2.15, Z + 10.4], [X + 0.9, 3.0, Z + 3.0], { fp: 60, fd: 48, atP: [X + 1.6, 2.6, Z + 3.0] }),
         key0(T.spirit, 'spirit', FP.spirit, { fp: 48, fd: 40 }),
         keyAt(T.glass - 0.01, 'spirit', [FP.spirit.eye[0] - 0.2, FP.spirit.eye[1] + 0.05, FP.spirit.eye[2] - 0.5], FP.spirit.at, { fp: 46, fd: 38 }),
         key0(T.glass, 'glass', FP.glass, { fp: 56, fd: 46 }),

@@ -57,7 +57,7 @@
   /* THE STREET AT NIGHT (the opening): sodium lamps, the minimart's white, a warm sky over a small town */
   const STREET = sky({
     stops: [[0.00, '#2a2a3a'], [0.44, '#34303e'], [0.50, '#5a4652'], [0.53, '#4a3e4e'], [0.60, '#302e44'], [0.75, '#1e2238'], [1.00, '#10142a']],
-    bg: 0x161826, fog: [0x221f2c, 0.0062],
+    bg: 0x161826, fog: [0x221f2c, 0.011],                 // (R10: a humid night's haze, the street fading into it far off)
     hemi: [0xe8c49a, 0x2e2a28, 0.5], key: [0xffb468, 0.44, 0.6, 2.6, 2.2], fill: [0x6a78a8, 0.22],
     stars: 0.05, moon: 0,
     vmHemi: [0xe8c49a, 0x2e2a28, 0.5], vmKey: [0xffb468, 0.4] });
@@ -160,7 +160,8 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v31.0/keys.py (edit its table, not this list) >>> */
       'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley', 'w53plant',
-      'w53bag',
+      'w53bag', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown', 'w53fsign',
+      'w53ffascia',
       /* <<< this chapter's own keys <<< */
       /* the models of episode 4 the places stand, declared in `reuseInEpisode` (b_world.js WORLD_REUSE adds its own) */
       'e4dog', 'e4buddha', 'w4garland'

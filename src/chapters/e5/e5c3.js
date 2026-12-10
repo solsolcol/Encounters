@@ -57,7 +57,7 @@
   /* THE STREET AT NIGHT (the opening): sodium lamps, the minimart's white, a warm sky over a small town */
   const STREET = sky({
     stops: [[0.00, '#2a2a3a'], [0.44, '#34303e'], [0.50, '#5a4652'], [0.53, '#4a3e4e'], [0.60, '#302e44'], [0.75, '#1e2238'], [1.00, '#10142a']],
-    bg: 0x161826, fog: [0x221f2c, 0.0062],
+    bg: 0x161826, fog: [0x221f2c, 0.011],                 // (R10: a humid night's haze, the street fading into it far off)
     hemi: [0xe8c49a, 0x2e2a28, 0.5], key: [0xffb468, 0.44, 0.6, 2.6, 2.2], fill: [0x6a78a8, 0.22],
     stars: 0.05, moon: 0,
     vmHemi: [0xe8c49a, 0x2e2a28, 0.5], vmKey: [0xffb468, 0.4] });
@@ -275,7 +275,8 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v31.0/keys.py (edit its table, not this list) >>> */
       'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley', 'w53plant',
-      'w53bag',
+      'w53bag', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown', 'w53fsign',
+      'w53ffascia',
       /* <<< this chapter's own keys <<< */
       /* the models of episode 4 the places stand, declared in `reuseInEpisode` (b_world.js WORLD_REUSE adds its own) */
       'e4dog', 'e4buddha', 'w4garland'
@@ -380,6 +381,12 @@
   /* the models of the game the places stand (each of episode 4; none of episodes 1 to 3: `reuse` stays empty), and why each
      is the thing itself */
   const WORLD_REUSE = {
+    /* (R10: the street made real: a parked pickup and a sedan at the kerbs, a mango tree on the far pavement, a palm over
+       the roofs, each a real model the game has, never one built in code: v24.20) */
+    e4truck: "a white double-cab pickup parked at the far kerb by the minimart (every small Thai town's car): episode 4 chapter 1's yard pickup, red dust to its sills, the same model",
+    e4sedanfar: "a sedan parked at the near kerb past the hotel's neighbours: episode 4 chapter 1's taxi street sedan, its far level, in a dark paint of its own here",
+    e4mango: "a mango tree on the far pavement between the minimart and the next row: episode 4 chapter 1's mango",
+    e4palm1: "a coconut palm behind the two-storey row, its crown over the roofs: Chad's palm of episode 4 chapter 1",
     e4moto: "the motorbikes parked along the hotel's forecourt and outside the minimart (a Thai town's street at night): episode 4 chapter 1's underbone with its front basket, its own paint each",
     /* (R6, Chad: "I think inside the spirit house, the statue should not look like the buddha, it should look more like a
        nang kwak or something similar") */
@@ -3423,6 +3430,9 @@
     const mPave = M({ map: wPic(wTiles(256, 256, 4, 4, [128, 124, 116], '#4c4a46', 53021, 0.1, 8), 1.0, 1.0), roughness: 0.85 });
     const mAsphalt = M({ map: wPic(wAsphalt(53022), 3.0, 3.0), roughness: 0.92 });
     const mKerb = M({ color: 0x8a8880, roughness: 0.85 });
+    /* (R10) the hotel's kerb painted red and white, a metre each, worn (Thai kerbs where no one may stop) */
+    const mKerbRW = M({ map: wPic((() => { const [c, x] = wCanvas(256, 64), r = rng(53077); x.fillStyle = '#9e2a20'; x.fillRect(0, 0, 128, 64);
+      x.fillStyle = '#d8d2c4'; x.fillRect(128, 0, 128, 64); wSpots(x, 256, 64, r, 60, 0.18); return c; })(), 2.0, 0.3), roughness: 0.8 });
     const mPole = M({ color: 0x6e6c66, roughness: 0.8 });
     const mWire = M({ color: 0x141414, roughness: 0.8 });
     const mTown = M({ map: tex(done(THREE, wTownWins(53023), true)), roughness: 0.9, emissive: 0x000000 });
@@ -3436,7 +3446,7 @@
     const mLine = B({ color: 0xd8c890 });
     /* the street and the town are painted darker than the inside (the scene's light is one for the whole chapter, and the
        inside's look is the one it is set for: a film set painted at half the brightness wanted, CLAUDE.md) */
-    for (const m of [mFacade, mShopFace, mShutter, mPave, mAsphalt, mKerb, mPole]) m.color.multiplyScalar(0.55);
+    for (const m of [mFacade, mShopFace, mShutter, mPave, mAsphalt, mKerb, mKerbRW, mPole]) m.color.multiplyScalar(0.55);
 
     /* ---------------------------------------------- THE GEOMETRY'S HELPERS (episode 5 chapter 2's own, copied as they stand) */
 
@@ -3823,24 +3833,57 @@
       for (const C of R.curtains) { C.g.rotation.x = 0; C.g.rotation.z = k * (0.55 + 0.08 * Math.sin(t * 9 + C.s)); C.g.rotation.y = C.s * k * 0.12; }
     }
 
+    /* ================================================================ THE PICTURES (R10): the street's buildings and the town
+       through the windows are photographs laid on their own faces (masters/v31.0/props/town), unlit, unseen until landed */
+    const FACADE = new Map();
+    function facadeMat(key, o = {}) {
+      const m = B({ color: 0xffffff, toneMapped: false, alphaTest: o.cut ? 0.5 : 0 }); m.color.multiplyScalar(o.k == null ? 0.78 : o.k);
+      m.visible = false; m.userData.facade = o.k == null ? 0.78 : o.k;
+      let F = FACADE.get(key);
+      if (!F) { F = { mats: [], tx: null }; FACADE.set(key, F);
+        if (!have(key)) waiting.add(key);
+        else { parsePend++;
+          loadImageTexture(key, 'image/webp').then(tx => { parsePend--; if (!alive) return;
+            if (!tx) { console.warn('e5c3 world: the street\'s picture ' + key + ' did not load: its face stays unseen'); return; }
+            tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); F.tx = tx;
+            for (const q of F.mats) { q.map = tx; q.visible = true; q.needsUpdate = true; } }).catch(() => { parsePend = Math.max(0, parsePend - 1); }); } }
+      F.mats.push(m); if (F.tx) { m.map = F.tx; m.visible = true; }
+      return m;
+    }
+    /* a picture standing in the plane z = Z (x0..x1, y0..y1), facing +z (f 1) or -z (f -1), its top row at y1 (an image
+       bitmap: v 0 its top), read the right way round from the side it faces, or mirrored */
+    function photoZ(mat, Z, x0, x1, y0, y1, f, mirror = false, parent = gL) {
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      const L = f > 0 ? x0 : x1, Rr = f > 0 ? x1 : x0, uL = mirror ? 1 : 0, uR = mirror ? 0 : 1;
+      g.setAttribute('position', new THREE.Float32BufferAttribute([L, y0, Z, Rr, y0, Z, Rr, y1, Z, L, y1, Z], 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([uL, 1, uR, 1, uR, 0, uL, 0], 2));
+      g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, f, 0, 0, f, 0, 0, f, 0, 0, f], 3));
+      g.setIndex([0, 1, 2, 0, 2, 3]);
+      const q = new THREE.Mesh(g, mat); q.name = 'the street: a building\'s face'; parent.add(q); return q;
+    }
+    /* the same in the plane x = X (z0..z1), facing +x (f 1) or -x (f -1) */
+    function photoX(mat, Xp, z0, z1, y0, y1, f, parent) {
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      const L = f > 0 ? z1 : z0, Rr = f > 0 ? z0 : z1;
+      g.setAttribute('position', new THREE.Float32BufferAttribute([Xp, y0, L, Xp, y0, Rr, Xp, y1, Rr, Xp, y1, L], 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2));
+      g.setAttribute('normal', new THREE.Float32BufferAttribute([f, 0, 0, f, 0, 0, f, 0, 0, f, 0, 0], 3));
+      g.setIndex([0, 1, 2, 0, 2, 3]);
+      const q = new THREE.Mesh(g, mat); q.name = 'the town through the window'; parent.add(q); return q;
+    }
+
     /* ================================================================ THE TOWN THROUGH A ROOM'S WINDOW (floor `fy` metres
        under the room's floor): low roofs and a few taller blocks with their lit windows, a dark ground, and far off on its
        hill the floodlit chedi of tomorrow's temple (the plan's 5: "far off, a floodlit chedi") */
     function townKit(P, fy, G, seed) {
-      const X = P.x, Z = P.z, r = rng(seed);
-      floor(mNight, X + 8, Z - 120, X + 150, Z + 120, fy);
-      for (let i = 0; i < 26; i++) {
-        const bx = X + 12 + r() * 70, bz = Z - 50 + r() * 100, w = 6 + r() * 12, d = 6 + r() * 10, hh = 6 + r() * (r() < 0.2 ? 18 : 8);
-        const top = fy + hh;
-        boxW(r() < 0.6 ? mTownLit : mTown, bx, fy + hh / 2, bz, w, hh, d, 8 | 1 | 2);
-        boxW(mNight, bx, top, bz, w, 0.01, d, 16);
-      }
-      /* the chedi: a white bell on its terraces, a gold spire, floodlit; its hill a dark mound */
-      const cx = X + 118, cz = Z - 14, base = fy + 6;
-      lathe(mNight, [[30, 0], [22, 4], [10, 6], [0, 6.2]], cx, fy, cz, 24);
-      lathe(mChedi, [[7.5, 0], [7.5, 1.5], [6.2, 1.6], [6.2, 3.0], [5.0, 3.1], [5.0, 4.4], [4.6, 4.6], [4.8, 6.5], [4.4, 9.5], [3.4, 12.0], [1.8, 13.6], [1.0, 14.2], [0.0, 14.3]], cx, base, cz, 28);
-      lathe(mChediGold, [[1.0, 0], [0.7, 2.0], [0.45, 5.0], [0.2, 8.0], [0.0, 9.5]], cx, base + 14.2, cz, 16);
-      glow(cx, base + 7, cz, 26, 0xffe0a0, 0.18, null, G);
+      /* (R10: the town had been boxes painted with a grid of windows and a turned chedi; now the photograph of a real small
+         Thai town at night from a third-floor window, its floodlit chedi on its hill (w53ftown), 34 m out past the window,
+         96 m wide, its horizon (two fifths down the picture) at a standing eye; the ground under it dark for a lens that
+         looks down) */
+      const X = P.x, Z = P.z, w = 96, h = w * 960 / 2240, yTop = 1.6 + h * 0.42;
+      /* (laid so its chedi, three quarters across the picture, stands where the opening's window shot looks: z - 8) */
+      floor(mNight, X + 8, Z - 90, X + 34, Z + 30, fy);
+      photoX(facadeMat('w53ftown', { k: 0.85 }), X + 34, Z - 78, Z + 18, yTop - h, yTop, -1, G);
       flush(G);
     }
 
@@ -4021,62 +4064,88 @@
     {
       const X = LOB.x, Z = LOB.z;
       /* the forecourt and the near pavement; the kerb; the road and its middle line; the far pavement */
-      floor(mPave, X - 30, Z + 2.5, X + 30, ST.kerb, 0);
-      boxW(mKerb, X, -0.075, ST.kerb, 60, 0.15, 0.2, 1 | 16);
-      floor(mAsphalt, X - 30, ST.road[0], X + 30, ST.road[1], GY_ROAD);
-      for (let x = -28; x < 28; x += 4) floor(mLine, X + x, Z + 8.45, X + x + 2, Z + 8.55, GY_ROAD + 0.004);
-      floor(mPave, X - 30, ST.far, X + 30, Z + 40, 0);
-      boxW(mKerb, X, -0.075, ST.far, 60, 0.15, 0.2, 2 | 16);
-      /* the hotel's face: six storeys over its glass front, the canopy over the door, the windows of the rooms above */
+      floor(mPave, X - 70, Z + 2.5, X + 70, ST.kerb, 0);
+      boxW(mKerbRW, X, -0.075, ST.kerb, 140, 0.15, 0.2, 1 | 16);
+      floor(mAsphalt, X - 70, ST.road[0], X + 70, ST.road[1], GY_ROAD);
+      for (let x = -68; x < 68; x += 4) floor(mLine, X + x, Z + 8.45, X + x + 2, Z + 8.55, GY_ROAD + 0.004);
+      floor(mPave, X - 70, ST.far, X + 70, Z + 40, 0);
+      boxW(mKerb, X, -0.075, ST.far, 140, 0.15, 0.2, 2 | 16);
+      /* (R10, 10 Dec 2026: "the outside environment is horrible and looks so bad and fake. Make it actually look like a real
+         environment please"): THE STREET'S BUILDINGS ARE PHOTOGRAPHS, laid on their own faces: each a picture made his way
+         (masters/v31.0/props/town: gpt-image at its best, looked at full size, cut at the pavement, its night sky made
+         see-through so each roofline stands against the game's sky), unlit (it is already the night's light), each on a
+         dark volume of its own so a corner seen at a slant is solid; nothing drawn until its picture has landed (no blank
+         face: e5c2's signs' rule) and the curtain waits for every one (parsePend) */
+      /* the pictures' measures (pixels: their aspect sets each building's height for its width) and where each roof is
+         (the share of the picture above the roofline, the sky made see-through there) */
+      const PIC = { w53frow3a: [2080, 1588, 0.090], w53frow3b: [2080, 1585, 0.092], w53frow2a: [2048, 1106, 0.028], w53frow2b: [2048, 1108, 0.034], w53fmart: [2016, 1527, 0.046] };
+      const mFacades = {};
+      for (const k of Object.keys(PIC)) mFacades[k] = facadeMat(k, { cut: true, k: 0.66 });
+      const mBack = B({ color: 0x18171a });                             // a building's own dark volume behind its face
+      /* a row of shophouses (or the minimart) by its picture, standing at z on the pavement line, facing f, x0..x1 */
+      function rowAt(key, Z, x0, x1, f, mirror = false) {
+        const [pw, ph, sky] = PIC[key], h = (x1 - x0) * ph / pw, roof = h * (1 - sky);
+        photoZ(mFacades[key], Z, x0, x1, 0, h, f, mirror);
+        /* its volume: 9 m deep behind its face, as tall as its roof, its sides and its top dark (a roof at night) */
+        /* (its sides the weathered render a taller row shows over a lower one: black, they had read as holes in the sky) */
+        boxW(mFacade, (x0 + x1) / 2, roof / 2, Z - f * 4.52, x1 - x0 - 0.02, roof, 9.0, 4 | 8);
+        boxW(mBack, (x0 + x1) / 2, roof / 2, Z - f * 4.52, x1 - x0 - 0.02, roof, 9.0, 16 | (f > 0 ? 2 : 1));
+        return h;
+      }
+      /* THE HOTEL'S FACE: its five upper floors one picture (w53fhotel), from the top of its glass front to its parapet; its
+         volume behind, 14.5 m deep, its sides the weathered paint (seen above its lower neighbours), its parapet */
       const FH = 3.6 + 5 * 3.0;
       boxW(mFacade, X, 3.2 + (FH - 3.2) / 2, Z + 2.55, 10.2, FH - 3.2, 0.1, 1);
       boxW(mFacade, X, FH + 0.4, Z + 2.55, 10.4, 0.8, 0.3, 1 | 16);
-      const rwin = rng(53301);
-      for (let f = 0; f < 5; f++) for (let i = 0; i < 4; i++) {
-        const wx = X - 3.75 + i * 2.5, wy = 3.6 + f * 3.0 + 0.9, lit = rwin() < 0.3;
-        vquadZ(lit ? mFaceLit : mGlass, Z + 2.62, wx - 0.6, wx + 0.6, wy, wy + 1.3, 1);
-        boxW(mAlu, wx, wy - 0.03, Z + 2.64, 1.3, 0.06, 0.1, 63); boxW(mAlu, wx, wy + 1.33, Z + 2.64, 1.3, 0.06, 0.1, 63);
-        if (rwin() < 0.6) { rbox(mWhite, wx + 0.75, wy - 0.25, Z + 2.85, 0.6, 0.42, 0.3, 0.02); quadUV(mACFace, [wx + 0.45, wy - 0.46, Z + 3.004], [wx + 1.05, wy - 0.46, Z + 3.004], [wx + 1.05, wy - 0.04, Z + 3.004], [wx + 0.45, wy - 0.04, Z + 3.004]); }
-      }
+      boxW(mFacade, X, FH / 2, Z + 2.5 - 7.25, 10.2, FH, 14.5, 4 | 8 | 16);
+      photoZ(facadeMat('w53fhotel', { k: 0.7 }), Z + 2.612, X - 5.1, X + 5.1, 3.4, FH, 1);
       /* the canopy over the door and its downlights */
       rbox(mFacade, X, 3.25, Z + 3.6, 4.4, 0.14, 2.2, 0.02);
       const mCanopyDown = B({ color: 0xfff0d0 });
       for (const s of [-1, 0, 1]) { boxW(mCanopyDown, X + s * 1.4, 3.17, Z + 4.1, 0.12, 0.008, 0.12, 32); pool(X + s * 1.4, 0.006, Z + 4.1, 2.2, 2.2, 0xffe0b0, 0.16, { parent: gL, look: 'street' }); }
-      /* THE SIGN: a lit box up the face's right-hand edge (HOTEL, its letters one under another), and the Thai word under it
-         (drawn here into a picture, never a phone's font: R49's rule; until its picture is made it is the box alone) */
-      const signC = (() => { const [c, x] = wCanvas(128, 640); x.fillStyle = '#f4ecd8'; x.fillRect(0, 0, 128, 640);
-        x.fillStyle = '#9a1e18'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 96px Arial, Helvetica, sans-serif';
-        'HOTEL'.split('').forEach((ch, i) => x.fillText(ch, 64, 70 + i * 120)); x.strokeStyle = '#9a1e18'; x.lineWidth = 8; x.strokeRect(6, 6, 116, 628); return c; })();
-      const mSign = B({ map: tex(done(THREE, signC, false)) });
+      /* THE SIGN: a lit blade up the face's right-hand edge, its own picture both ways round (w53fsign: its name in Thai,
+         drawn with the machine's Thai font, over H O T E L; R49's rule, never a phone's font) */
+      const mSign = facadeMat('w53fsign', { k: 0.95 });
       rbox(mSteelDark, X + 4.6, 10.5, Z + 3.1, 0.18, 5.2, 1.05, 0.02);
-      quadUV(mSign, [X + 4.505, 8.0, Z + 3.6], [X + 4.505, 8.0, Z + 2.6], [X + 4.505, 13.0, Z + 2.6], [X + 4.505, 13.0, Z + 3.6]);
-      quadUV(mSign, [X + 4.695, 8.0, Z + 2.6], [X + 4.695, 8.0, Z + 3.6], [X + 4.695, 13.0, Z + 3.6], [X + 4.695, 13.0, Z + 2.6]);
-      glow(X + 4.6, 10.5, Z + 3.1, 7.0, 0xffd8b0, 0.16, 'street', gL);
-      /* the neighbours: two- and three-storey shophouses, their shutters down for the night */
-      for (const [x0, x1, fl] of [[X - 17, X - 5.1, 3], [X + 5.1, X + 17, 2]]) {
-        const hh = 3.4 + (fl - 1) * 3.2;
-        boxW(mShopFace, (x0 + x1) / 2, hh / 2, Z + 2.5, x1 - x0, hh, 0.2, 1);
-        vquadZ(mShutter, Z + 2.62, x0 + 0.3, x1 - 0.3, 0, 2.8, 1);
-        boxW(mShopFace, (x0 + x1) / 2, hh + 0.3, Z + 2.5, x1 - x0, 0.6, 0.3, 1 | 16);
-        for (let f = 1; f < fl; f++) for (let wx = x0 + 1.5; wx < x1 - 1; wx += 3) vquadZ(rwin() < 0.25 ? mTownLit : mTown, Z + 2.62, wx, wx + 1.4, 3.4 + (f - 1) * 3.2 + 0.9, 3.4 + (f - 1) * 3.2 + 2.2, 1);
-      }
-      /* ACROSS THE ROAD: the minimart (its glass front lit white, the shelves behind it, its sign band, its light on the
-         pavement) and the shophouses either side of it, shuttered */
-      { const mx0 = X - 6, mx1 = X + 2, z = ST.mart;
-        vquadZ(mMartIn, z + 0.6, mx0 + 0.2, mx1 - 0.2, 0, 2.7, -1);
-        vquadZ(mGlass, z, mx0, mx1, 0.1, 2.7, -1);
-        for (let xx = mx0; xx <= mx1 + 0.01; xx += 2) boxW(mAlu, xx, 1.4, z, 0.06, 2.8, 0.08, 63);
-        const bandC = (() => { const [c, x] = wCanvas(512, 64); x.fillStyle = '#f4f6f0'; x.fillRect(0, 0, 512, 64); x.fillStyle = '#1f8a3a'; x.fillRect(0, 44, 512, 20);
-          x.fillStyle = '#1f6a3a'; x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MINI MART  24 HR', 256, 24); return c; })();
-        quadUV(B({ map: tex(done(THREE, bandC, false)) }), [mx1, 2.85, z - 0.02], [mx0, 2.85, z - 0.02], [mx0, 3.45, z - 0.02], [mx1, 3.45, z - 0.02]);
-        boxW(mShopFace, (mx0 + mx1) / 2, 4.6, z + 0.1, mx1 - mx0, 3.2, 0.2, 2);
+      { const sq = (a, b, c, d) => { const g = new THREE.BufferGeometry(); owned.push(g);
+          g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2));
+          g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals(); const q = new THREE.Mesh(g, mSign); q.name = 'the hotel\'s sign'; gL.add(q); };
+        /* (each face wound to face out, read the right way round from its own side: both had faced into the box, so the sign
+           had only ever shown its dark steel, build 10's pictures too) */
+        sq([X + 4.505, 8.0, Z + 2.6], [X + 4.505, 8.0, Z + 3.6], [X + 4.505, 13.0, Z + 3.6], [X + 4.505, 13.0, Z + 2.6]);
+        sq([X + 4.695, 8.0, Z + 3.6], [X + 4.695, 8.0, Z + 2.6], [X + 4.695, 13.0, Z + 2.6], [X + 4.695, 13.0, Z + 3.6]); }
+      /* its light on the wall either side of it (a soft glow the size of the sign: a 7 m disc had hung in the sky beside it) */
+      glow(X + 4.4, 10.5, Z + 3.1, 2.6, 0xffd8b0, 0.12, 'street', gL); glow(X + 4.8, 10.5, Z + 3.1, 2.6, 0xffd8b0, 0.12, 'street', gL);
+      /* THE NAME OVER THE DOOR along the canopy's front: a lit band, in Thai and in English (w53ffascia) */
+      rbox(mSteelDark, X, 3.24, Z + 4.71, 4.44, 0.5, 0.06, 0.01);
+      photoZ(facadeMat('w53ffascia', { k: 0.92 }), Z + 4.742, X - 2.2, X + 2.2, 3.0, 3.48, 1);
+      /* THE NEIGHBOURS, the hotel's side of the road: three-storey shophouses to its left, two-storey to its right, and on
+         beyond each, the street going on out of every shot */
+      rowAt('w53frow3a', Z + 2.5, X - 21.1, X - 5.1, 1);
+      rowAt('w53frow2a', Z + 2.5, X - 34.6, X - 21.1, 1, true);
+      rowAt('w53frow2a', Z + 2.5, X + 5.1, X + 18.6, 1);
+      rowAt('w53frow3b', Z + 2.5, X + 18.6, X + 34.6, 1);
+      /* (and on, out past where any shot looks: a row is never seen to end) */
+      rowAt('w53frow3b', Z + 2.5, X - 50.6, X - 34.6, 1, true);
+      rowAt('w53frow2b', Z + 2.5, X - 64.1, X - 50.6, 1);
+      rowAt('w53frow3a', Z + 2.5, X + 34.6, X + 50.6, 1, true);
+      rowAt('w53frow2a', Z + 2.5, X + 50.6, X + 64.1, 1, true);
+      /* ACROSS THE ROAD: the minimart open all night (its picture: the lit shelves through its glass, its band lettered in
+         Thai) and the shophouses either side of it, their old boards lettered */
+      { const z = ST.mart, mx0 = X - 6.5, mx1 = X + 3.0;
+        rowAt('w53fmart', z, mx0, mx1, -1);
         pool((mx0 + mx1) / 2, 0.006, z - 1.6, 9, 4.2, 0xf0f6ff, 0.3, { parent: gL, look: 'street' });
         pool((mx0 + mx1) / 2, GY_ROAD + 0.006, z - 4.6, 10, 4, 0xf0f6ff, 0.12, { parent: gL, look: 'street' });
-        for (const [x0, x1] of [[X - 18, mx0], [mx1, X + 18]]) {
-          boxW(mShopFace, (x0 + x1) / 2, 3.2, z + 0.1, x1 - x0, 6.4, 0.2, 2);
-          vquadZ(mShutter, z - 0.02, x0 + 0.3, x1 - 0.3, 0, 2.8, -1); } }
+        rowAt('w53frow2b', z, X - 20.0, mx0, -1);
+        rowAt('w53frow3a', z, X - 36.0, X - 20.0, -1, true);
+        rowAt('w53frow3b', z, mx1, X + 19.0, -1, true);
+        rowAt('w53frow2a', z, X + 19.0, X + 32.5, -1);
+        rowAt('w53frow2a', z, X - 49.5, X - 36.0, -1, true);
+        rowAt('w53frow3b', z, X - 65.5, X - 49.5, -1);
+        rowAt('w53frow2b', z, X + 32.5, X + 46.0, -1);
+        rowAt('w53frow3a', z, X + 46.0, X + 62.0, -1); }
       /* THE POLES along the far kerb, the lines sagging between them, a sodium lamp on each */
-      const poles = [-18, -6, 6, 18].map(x => [X + x, ST.far - 0.4]);
+      const poles = [-54, -42, -30, -18, -6, 6, 18, 30, 42, 54].map(x => [X + x, ST.far - 0.4]);
       for (const [px, pz] of poles) { post(mPole, px, pz, 0.14, 0, 9.0, 8, 0.1); bar(mPole, [px, 8.6, pz], [px, 8.6, pz - 1.2], 0.05, 6);
         lathe(mSteelDark, [[0.0, 0], [0.18, 0.02], [0.2, 0.08], [0.0, 0.1]], px, 8.45, pz - 1.3, 12);
         pool(px, GY_ROAD + 0.008, pz - 3.0, 9, 9, 0xffa040, 0.22, { parent: gL, look: 'street' });
@@ -4094,6 +4163,13 @@
       place('moto2', 'e4moto', X - 3.3, 0, Z + 4.35, -0.3, { parent: gL });
       place('moto3', 'e4moto', X - 4.5, 0, ST.mart - 1.4, Math.PI - 0.2, { parent: gL });
       place('dog', 'e4dog', X + 2.1, 0, Z + 4.4, 2.2, { parent: gL, h: 0.32 });
+      /* (R10) the parked pickup at the far kerb, a sedan at the near kerb along from the hotel (a dark paint of its own), a
+         mango on the far pavement, a palm's crown over the two-storey row's roofs */
+      place('truck', 'e4truck', X + 7.0, GY_ROAD + 0.01, ST.far - 1.25, -Math.PI / 2, { parent: gL });
+      place('sedan', 'e4sedanfar', X - 13.0, GY_ROAD + 0.01, ST.kerb + 1.15, Math.PI / 2, { parent: gL,
+        done: (m) => m.traverse(q => { if (q.isMesh && q.material && q.material.color && !/glass|light|lamp/i.test(q.material.name || '')) q.material.color.multiplyScalar(0.5); }) });
+      place('mango', 'e4mango', X - 8.6, 0, ST.far + 1.6, 0.7, { parent: gL, h: 6.2 });
+      place('palm', 'e4palm1', X + 12.5, 0, Z - 3.5, 1.3, { parent: gL, h: 10.5 });
       /* THE SPIRIT HOUSE on its post at the forecourt's right-hand corner, facing the street (Meshy's, from photographs: M4) */
       place('spirit', WK.spirit, X + 3.4, 0, Z + 3.9, 0, { parent: gL });
       /* (R6) his own Nang Kwak in its niche, on the patch the figure Meshy made there was laid flat into (1.436 m: the
@@ -4108,9 +4184,11 @@
          along its platform's rail (1.42 m, the rail's top; the platform x +-0.50, z +-0.46), a soft light inside the little
          house, and three incense sticks in the sand bowl with their glowing tips; every glow switched with the look 'spirit' */
       { const sx = X + 3.4, sz = Z + 3.9, bulb = 0xffd28a;
-        for (let i = 0; i <= 8; i++) glow(sx - 0.40 + i * 0.1, 1.77, sz + 0.40, 0.07, bulb, 0.9, 'spirit', gL);
-        for (const sd of [-1, 1]) for (let i = 1; i <= 6; i++) glow(sx + sd * 0.45, 1.77, sz + 0.40 - i * 0.12, 0.07, bulb, 0.9, 'spirit', gL);
-        for (let i = 0; i <= 9; i++) glow(sx - 0.45 + i * 0.1, 1.42, sz + 0.48, 0.06, 0xffc070, 0.8, 'spirit', gL);
+        /* (R10: each bulb a small point on the eaves' edge, never past it: the side strings had stood 2 cm outside the eaves
+           and read as lights floating beside the house) */
+        for (let i = 0; i <= 8; i++) glow(sx - 0.38 + i * 0.095, 1.77, sz + 0.39, 0.045, bulb, 0.8, 'spirit', gL);
+        for (const sd of [-1, 1]) for (let i = 1; i <= 5; i++) glow(sx + sd * 0.40, 1.77, sz + 0.39 - i * 0.13, 0.045, bulb, 0.8, 'spirit', gL);
+        for (let i = 0; i <= 9; i++) glow(sx - 0.44 + i * 0.098, 1.42, sz + 0.46, 0.04, 0xffc070, 0.75, 'spirit', gL);
         glow(sx, 1.62, sz + 0.1, 0.7, 0xffb060, 0.35, 'spirit', gL);
         const mStick = B({ color: 0x6a2c1c });
         /* (in the sand bowl: the model measured by a height map of its platform, the bowl's rim at 1.30 m, its middle 3 cm
@@ -7095,8 +7173,13 @@
     function picOpen(T) {
       const X = LOB.x, Z = LOB.z;
       const keys = [
-        key0(0, 'street', FP.street, { fp: 64, fd: 50 }),
-        keyAt(T.spirit - 0.01, 'street', [FP.street.eye[0] - 0.6, FP.street.eye[1], FP.street.eye[2] - 3.2], FP.street.at, { fp: 60, fd: 48 }),
+        /* (R10: "The opening cutscene needs to be improved in many ways": the street now real (its buildings photographs),
+           the opening shows it: a slow crane from above the road up the street, the rows of shophouses, the hotel's lit sign
+           on its face, the minimart's glow, the pickup at the far kerb; down and along to the hotel's door, its name over it,
+           the spirit house at its corner; his first line over it. A phone's frame holds the hotel's door and sign) */
+        keyAt(0, 'street', [X - 16.0, 5.6, Z + 9.6], [X + 1.0, 7.2, Z + 2.6], { cut: true, fp: 66, fd: 50, atP: [X + 2.0, 6.0, Z + 2.6] }),
+        keyAt(3.0, 'street', [X - 11.0, 4.2, Z + 9.9], [X + 1.2, 5.4, Z + 2.6], { fp: 64, fd: 50, atP: [X + 1.8, 4.8, Z + 2.6] }),
+        keyAt(T.spirit - 0.01, 'street', [X - 3.6, 2.15, Z + 10.4], [X + 0.9, 3.0, Z + 3.0], { fp: 60, fd: 48, atP: [X + 1.6, 2.6, Z + 3.0] }),
         key0(T.spirit, 'spirit', FP.spirit, { fp: 48, fd: 40 }),
         keyAt(T.glass - 0.01, 'spirit', [FP.spirit.eye[0] - 0.2, FP.spirit.eye[1] + 0.05, FP.spirit.eye[2] - 0.5], FP.spirit.at, { fp: 46, fd: 38 }),
         key0(T.glass, 'glass', FP.glass, { fp: 56, fd: 46 }),
