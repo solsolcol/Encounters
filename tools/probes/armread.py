@@ -33,6 +33,18 @@ for r in rows:
             s = { 'film': r['film'], 'screen': r['screen'], 't0': r['t'], 't1': r['t'], 'who': x['who'], 'arm': x['arm'], 'into': x['into'],
                   'depth': x['depth'], 'seen': x['seen'], 'shots': [r['shot']], 'ndc': [x['ndc']] if x['ndc'] else [] }
             open_[k] = s; stretches.append(s)
+# (and every head the picture shows part of and cuts: a face at the frame's edge)
+cuts = []; openc = {}
+for r in rows:
+    for h in r.get('heads') or []:
+        if not h[4]: continue
+        k = (r['film'], r['screen'], h[0]); c = openc.get(k)
+        if c and r['t'] - c['t1'] <= 0.6:
+            c['t1'] = r['t']; c['xy'].append((h[1], h[2]))
+            if r['shot'] not in c['shots']: c['shots'].append(r['shot'])
+        else:
+            c = { 'film': r['film'], 'screen': r['screen'], 'who': h[0], 't0': r['t'], 't1': r['t'], 'xy': [(h[1], h[2])], 'shots': [r['shot']] }
+            openc[k] = c; cuts.append(c)
 n_rows = len(rows)
 print(f'{n_rows} rows read from {len(files)} file(s); {len(stretches)} stretches with an arm inside skin in the picture '
       f'(at least {MINSEEN} sampled vertices seen, deeper than {MINDEPTH * 100:.1f} cm)')
@@ -41,4 +53,8 @@ for s in sorted(stretches, key=lambda s: (s['film'], s['screen'], s['t0'])):
     ny = sum(p[1] for p in s['ndc']) / len(s['ndc']) if s['ndc'] else 0
     print(f"{s['film']:6} {s['screen']:5} {s['t0']:6.2f}-{s['t1']:6.2f}  {s['who'][:22]:22} arm {s['arm']} into {s['into']:22} "
           f"deepest {s['depth'] * 100:4.1f} cm, seen {s['seen']:4}, at ({nx:+.2f},{ny:+.2f})  shots {','.join(map(str, s['shots']))[:60]}")
-sys.exit(1 if stretches else 0)
+print(f'{len(cuts)} stretches with a head cut by the frame\'s edge')
+for c in sorted(cuts, key=lambda c: (c['film'], c['screen'], c['t0'])):
+    xs = [p[0] for p in c['xy']]; ys = [p[1] for p in c['xy']]
+    print(f"{c['film']:6} {c['screen']:5} {c['t0']:6.2f}-{c['t1']:6.2f}  {c['who']:10} head cut, its middle at x {min(xs):+.2f}..{max(xs):+.2f}, y {min(ys):+.2f}..{max(ys):+.2f}  shots {','.join(map(str, c['shots']))[:60]}")
+sys.exit(1 if stretches or cuts else 0)

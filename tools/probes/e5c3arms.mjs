@@ -36,8 +36,22 @@ async function sweep(film) {
     for (let t = 0; t < dur - 0.05; t += STEP) {
       await p.evaluate((t) => window.__enc.cine.seek(t), t);
       await frames(3);
-      const r = await p.evaluate(() => { const S = window.__enc.stage, F = S.films.state(); return { shot: F.shot, f: window.__armclip() }; });
-      const row = { film, screen: scr, t: +t.toFixed(2), shot: r.shot, f: r.f };
+      const r = await p.evaluate(() => { const S = window.__enc.stage, F = S.films.state(), E = window.__enc, cam = E.camera, heads = [];
+        /* (each shown head against the frame: its middle 9 cm over its bone, 11 cm round; CUT where part of it is in the picture
+           and part out, the film's bars at 0.78: a close single that loses a face as its take sways) */
+        const V = cam.position.constructor; cam.updateMatrixWorld(true);
+        for (const [n, P] of Object.entries((S.dbg && S.dbg.cast) || {})) {
+          if (!P || !P.group || !P.group.visible || P.hidden) continue;
+          let hb = null; P.group.traverse(o => { if (!hb && o.isBone && /head$/i.test(o.name)) hb = o; }); if (!hb) continue;
+          hb.updateWorldMatrix(true, false); const w = new V().setFromMatrixPosition(hb.matrixWorld); w.y += 0.09;
+          const d = w.distanceTo(new V().setFromMatrixPosition(cam.matrixWorld)), q = w.clone().project(cam);
+          if (!(q.z > -1 && q.z < 1)) continue;
+          const ry = 0.11 / (d * Math.tan(cam.fov * Math.PI / 360)), rx = ry / cam.aspect;
+          const inX = Math.abs(q.x) - rx < 1, inY = Math.abs(q.y) - ry < 0.78, allX = Math.abs(q.x) + rx <= 1, allY = Math.abs(q.y) + ry <= 0.78;
+          if (inX && inY) heads.push([n, +q.x.toFixed(2), +q.y.toFixed(2), +(rx * 2).toFixed(2), allX && allY ? 0 : 1]);
+        }
+        return { shot: F.shot, f: window.__armclip(), heads }; });
+      const row = { film, screen: scr, t: +t.toFixed(2), shot: r.shot, f: r.f, heads: r.heads };
       rows.write(JSON.stringify(row) + '\n');
       if (r.f.some(x => x.seen >= 3)) bad++;
     }
