@@ -42,6 +42,10 @@ await p.evaluate(() => { const B = window.__enc.stage.dbg.back, E = window.__enc
 await tapEye();
 await p.waitForFunction(() => { const v = window.__enc.kit.vision(); return v && v.r > 20; }, null, { timeout: 120000, polling: 200 });
 await sleep(1200); await pic('doorway-dark');
+/* 3a · a rush held half way to him (its clock stood still, back.on off a moment: the vision draws it from back.rush), photographed */
+await p.evaluate(() => { const E = window.__enc, B = E.stage.dbg.back; B.on = false; B.rush = { s: 3.0, from: -73.6, hard: false, k: 1, warned: false }; });
+await frames(6); await sleep(600); await pic('rush-held');
+await p.evaluate(() => { const B = window.__enc.stage.dbg.back; B.rush = null; B.on = true; });
 /* 3 · a rush: begun now (he 6 m back from the door), photographed as its front has come 2 m, and again 0.6 s from him */
 await p.evaluate(() => { const B = window.__enc.stage.dbg.back; B.next = B.t; });
 await p.waitForFunction(() => { const B = window.__enc.stage.dbg.back; return B.rush && B.rush.s > 2.0; }, null, { timeout: 120000, polling: 30 });

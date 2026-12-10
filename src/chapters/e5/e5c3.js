@@ -3781,6 +3781,9 @@
          through both curtains, each hung 13 cm off the wall where the sill stands 16 cm out and the unit 32: the rail, the
          curtains and the sheer now hang in front of both, the unit 6 cm slimmer (a split unit's own depth)) */
       bar(mAlu, [x1 - 0.32, 2.36, wz0 - 0.35], [x1 - 0.32, 2.36, wz1 + 0.35], 0.012, 8);
+      /* (and he stops in front of them, as at a real window: hung out there, the clip scan's "things he can walk into" had the
+         right-hand curtain, reached between the bed and the desk) */
+      solidXZ(x1 - 0.4, wz0 - 0.62, x1, wz1 + 0.62, 1.2);
       /* THE AIR CONDITIONER over the window's right-hand end (its face its grille), its rattle the room's own bed */
       rbox(mWhite, x1 - 0.13, 2.3, zt - 0.55, 0.24, 0.3, 0.8, 0.03);
       quadUV(mACFace, [x1 - 0.252, 2.17, zt - 0.2], [x1 - 0.252, 2.17, zt - 0.9], [x1 - 0.252, 2.43, zt - 0.9], [x1 - 0.252, 2.43, zt - 0.2]);
@@ -7016,7 +7019,8 @@
        (v6.15). Before 508's door on the fifth floor: a thin dark seeping out under it; open (BACK AWAY): a dark mass in its
        doorway; each rush: a wall of it filling the corridor at the rush's front, its trail behind it toward the door, pushed
        back to the door by a blow, passing through him when it lands; each blow: his breath going out from him */
-    const PEE_VIOLET = 0x6a2fb0, BREATH_BLUE = 0xd6ecff;
+    /* (his breath a clear light blue: the vision draws the corridor near white, and the paler blue first tried vanished on it) */
+    const PEE_VIOLET = 0x6a2fb0, BREATH_BLUE = 0x7fc4ff;
     const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3() };
     /* (a puff's picture: three ragged wisps, value noise in four octaves under a soft round edge, the shape in the alpha:
        episode 5 chapter 2's smokeTexture, as it stands) */
@@ -7054,6 +7058,21 @@
       for (let i = 0; i < 14; i++) SV.breath.push({ sp: sprite(i, BREATH_BLUE), u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
     }
     svMake();
+    /* THE FORCE'S OWN SHAPE in the vision, edged in the Pee's violet: the vision's own spirits (ctx.spirit: a glowing silhouette
+       drawn only through the vision, its edge the brightest, revealed by the wave, seen faintly through walls): under 508's
+       door a low flat shape, in its open doorway a tall one, and each rush's wall one filling the corridor at its front. (R14,
+       measured in the page: the vision draws its spirits' layer ONLY while some spirit is registered (src/vision.js
+       spiritOn), and this chapter had none: the puffs above were placed and shown, and no picture had them. Episode 5 chapter
+       2 had Darren's dark glow registered, so its smoke was drawn) */
+    const SVF = { door: null, wall: null, fxDoor: null, fxWall: null };
+    if (ctx.spirit && SV.g) {
+      const geo = new THREE.SphereGeometry(1, 28, 18); owned.push(geo);
+      const mk = () => { const m = new THREE.Mesh(geo); m.visible = false; SV.g.add(m); return m; };
+      SVF.door = mk(); SVF.wall = mk();
+      SVF.fxDoor = ctx.spirit(SVF.door, { color: PEE_VIOLET, fill: 0.05, rim: 1.5, power: 2.2, flicker: 0.3, xray: 0.4 });
+      SVF.fxWall = ctx.spirit(SVF.wall, { color: PEE_VIOLET, fill: 0.06, rim: 1.6, power: 2.0, flicker: 0.35, xray: 0.4 });
+      if (!SVF.fxDoor || !SVF.fxWall) { SVF.door.visible = SVF.wall.visible = false; SVF.door = SVF.wall = null; }
+    }
     const _svE = new THREE.Vector3(), _svP = new THREE.Vector3();
     /* one puff where it is now, as large and as strong as given, times the wave's reveal and its distance from the lens */
     function svPut(f, x, y, z, size, a, rot, v, nearIn = 1.0) {
@@ -7086,8 +7105,12 @@
         /* (shut: out from under it and up its face, against the door's white in the vision's negative: laid along the floor
            alone, black on the floor's dark grey, it was not seen, photographed on a phone; the violet more than the black) */
         if (shut) svPut(f, D.x - 0.04 - 0.1 * f.w * u, 0.04 + (0.08 + 0.5 * f.v) * u, D.z + (f.u - 0.5) * 0.8, (0.16 + 0.24 * u) * (f.vi ? 1.3 : 1), env * (f.vi ? 0.5 : 0.42) * (1 - 0.5 * f.v * u), rot, v);
-        else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * (f.vi ? 1.35 : 1), env * (f.vi ? 0.3 : 0.6), rot, v);
+        else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * (f.vi ? 1.35 : 1), env * (f.vi ? 0.18 : 0.75), rot, v);
       }
+      if (SVF.door) { const br = 0.8 + 0.2 * Math.sin(t * 1.7);
+        if (shut) { SVF.door.position.set(D.x - 0.03, 0.1, D.z); SVF.door.scale.set(0.12, 0.16 * br, 0.5); SVF.fxDoor.set('uAlpha', 0.5); }
+        else { SVF.door.position.set(D.x + 0.4, 1.05, D.z); SVF.door.scale.set(0.38, 1.1 * (0.95 + 0.05 * br), 0.47); SVF.fxDoor.set('uAlpha', 0.9 * br); }
+        SVF.door.visible = true; }
       /* the rush: a wall filling the corridor at its front (thick there, thinning back toward the door), coming at him; pushed
          back by a blow it goes back to the door fading; landing it passes through him and is gone */
       const R = back.rush, x0 = FL5.x + COR.x0 + 0.12, x1 = FL5.x + COR.x1 - 0.12;
@@ -7095,12 +7118,15 @@
       if (R) { front = R.from + R.s; k = Math.min(1, R.s / 1.2) * (R.hard ? 1.2 : 1); }
       else if (SV.recede) { const r = SV.recede; front = Math.max(r.toZ, r.z - 6.0 * r.t); k = 1 - r.t / 0.8; }
       else if (SV.land) { front = SV.land.z + 0.4 + 2.0 * SV.land.t; k = 1 - SV.land.t / 0.5; }
+      if (SVF.wall) { const on = front != null && k > 0.01; SVF.wall.visible = on;
+        if (on) { SVF.wall.position.set(FL5.x, 1.2, front - 0.55); SVF.wall.scale.set(0.98, 1.28, 0.75 + 0.15 * Math.sin(t * 3.1)); SVF.fxWall.set('uAlpha', Math.min(1, k)); } }
       for (const f of SV.wall) {
         if (front == null || k <= 0.01) { f.sp.visible = false; continue; }
         const u = ((t / 1.6 + f.ph) % 1 + 1) % 1, env = 0.55 + 0.45 * Math.sin(Math.PI * u);
         const back0 = 2.8 * f.w * f.w, z = Math.min(front, front - back0 + 0.15 * Math.sin(t * 2.1 + f.ph * 6.28));
         const x = x0 + (x1 - x0) * f.u + 0.06 * Math.sin(t * 1.7 + f.ph * 9), y = 0.12 + 2.25 * f.v + 0.1 * u;
-        svPut(f, x, y, z, (0.55 + 0.35 * u) * (f.vi ? 1.3 : 1) * (1 - 0.3 * f.w), env * k * (f.vi ? 0.32 : 0.62) * (1 - 0.45 * f.w), f.rot + f.turn * u, v, 0.9);
+        /* (dark smoke edged in violet, the plan's words: photographed, the violet puffs at a third outshone the black ones) */
+        svPut(f, x, y, z, (0.55 + 0.35 * u) * (f.vi ? 1.3 : 1) * (1 - 0.3 * f.w), env * k * (f.vi ? 0.18 : 0.8) * (1 - 0.45 * f.w), f.rot + f.turn * u, v, 0.9);
       }
       /* his breath: out from the lens along his look, spreading, over a second */
       for (const f of SV.breath) {
@@ -7109,8 +7135,8 @@
         _svP.copy(SV.bo).addScaledVector(SV.bd, dist);
         const sx = -SV.bd.z, sz = SV.bd.x;   // (across his look)
         const fade = Math.min(1, SV.breathT / 0.12) * Math.pow(1 - u, 1.1);
-        svPut(f, _svP.x + sx * f.u * (0.15 + 0.9 * e), _svP.y - 0.12 + f.v * (0.12 + 0.6 * e), _svP.z + sz * f.u * (0.15 + 0.9 * e),
-              0.18 + 0.75 * e, 0.5 * fade, f.rot + f.turn * u, v, 0.25);
+        svPut(f, _svP.x + sx * f.u * (0.15 + 0.9 * e), _svP.y - 0.22 + f.v * (0.12 + 0.6 * e), _svP.z + sz * f.u * (0.15 + 0.9 * e),
+              0.18 + 0.75 * e, 0.65 * fade, f.rot + f.turn * u, v, 0.25);
       }
     }
     function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; }

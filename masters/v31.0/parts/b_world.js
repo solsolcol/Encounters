@@ -799,6 +799,9 @@
          through both curtains, each hung 13 cm off the wall where the sill stands 16 cm out and the unit 32: the rail, the
          curtains and the sheer now hang in front of both, the unit 6 cm slimmer (a split unit's own depth)) */
       bar(mAlu, [x1 - 0.32, 2.36, wz0 - 0.35], [x1 - 0.32, 2.36, wz1 + 0.35], 0.012, 8);
+      /* (and he stops in front of them, as at a real window: hung out there, the clip scan's "things he can walk into" had the
+         right-hand curtain, reached between the bed and the desk) */
+      solidXZ(x1 - 0.4, wz0 - 0.62, x1, wz1 + 0.62, 1.2);
       /* THE AIR CONDITIONER over the window's right-hand end (its face its grille), its rattle the room's own bed */
       rbox(mWhite, x1 - 0.13, 2.3, zt - 0.55, 0.24, 0.3, 0.8, 0.03);
       quadUV(mACFace, [x1 - 0.252, 2.17, zt - 0.2], [x1 - 0.252, 2.17, zt - 0.9], [x1 - 0.252, 2.43, zt - 0.9], [x1 - 0.252, 2.43, zt - 0.2]);
