@@ -775,6 +775,16 @@ the list that fits it, with its version.
 - A take's head motion is measured before casting (tools/probes/headturn.mjs: the face's turn against the body, over the
   window it plays in): the kneel's look round swept 54 and 61 degrees either side, and Grandmaster Pho's talk 56 to his
   right, before Chad saw them ("too extreme", "moves too much"). (v26.3)
+- EVERY ARM AND HAND IS MEASURED AGAINST SKIN BEFORE A PERSON GOES LIVE ("Look at all the arms and hands clipping issue.
+  After so many versions you still get this wrong , dont you ever learn anything at all", 10 Dec 2026, R7 of
+  docs/V31.0-E5C3-PLAN.md): jointscan reads joints and limbclip reads capsules against solids and OTHER bodies; neither
+  ever read a hand sunk in its OWN thigh or an elbow in its own side, which is what a library take does first on a body
+  it was not made on. tools/probes/armclip.js reads the posed skin (every forearm and hand point, and the upper arm's
+  elbow half, against the rest of the same body and every other shown body) and counts only where the arm goes IN and
+  the picture's own camera can see it (a depth pass); e5c3arms.mjs runs it over every film on a phone's frame and a
+  desktop's and over every take of every person (RUN=lab); armread.py lists the stretches. A take that sinks a hand is
+  framed away from it (R17) or replaced by another of Meshy's; a measure that reads zero is first proved on a pose known
+  to clip. (v31.0, R7)
 - Things passing through one another are MEASURED, not spotted ("The environment has many things that clip into each
   other that can be seen in your screenshots, im amazed you were not able to pick up on that"): tools/probes/clipscan.mjs
   over every phase and every 9 s of every film; each pair it finds is a lead, photographed full size and read as a joint
@@ -1882,8 +1892,12 @@ masters/v30.0/parts/*.js: edit the parts, never the chapter file.
 temple trip pushes him out, a chant comes out of his own mouth, "Chant. Blow. Retreat." down the corridor to the lift; the
 case's answer: tell the hotel, change rooms) is BEING BUILT from 10 Dec 2026 (R3 of its plan: the plan approved whole by
 his four taps: built as written, the four answers kept, the lesson card *parivajjana* (MN 2), the hotel in a small town in
-Thailand). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js`
-is GENERATED** by masters/v31.0/assemble.py from masters/v31.0/parts/*.js: edit the parts, never the chapter file.
+Thailand). In the run since build 2 (10 Dec 2026, deploy `6b1a614de1152e0c210b5dbe`); build 3 (deploy
+`6b1a6d309d09d8bafea7359b`: the hotel's things from Meshy, the spirit house lit); build 4 (deploy
+`6b1a71fe9bbe310925661be1`: R6, his Nang Kwak in the spirit house); build 5 (deploy `6b1a8eca925f31f0cdf03ef4`: R7's first
+fixes, every arm MEASURED against skin: tools/probes/armclip.js). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
+first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
+masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 

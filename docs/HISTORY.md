@@ -10392,6 +10392,19 @@ What the baseline contains, by release:
   at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
   dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
   sweep (with the finger's circle counted the words stepped onto the stats).
+- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 5, deploy `6b1a8eca925f31f0cdf03ef4`).**
+  EPISODE 5 CHAPTER 3, *The Room That Didn't Want Us There* (S1·18, case six, ten years into his cultivation): a devotee's
+  hotel room on a temple trip in a small Thai town pushes him out; a chant comes out of his own mouth; "Chant. Blow.
+  Retreat." played down the corridor to the lift (BACK AWAY, the engine's shove seam); the case's answer: tell the hotel,
+  change rooms. Plan docs/V31.0-E5C3-PLAN.md (§0 his words: R1 the plan asked for, R2 "dont stop halfway to ask me things",
+  R3 his four taps: built as written, the four answers kept, lesson card *parivajjana* (MN 2), Thailand; R6 the spirit
+  house's figure a Nang Kwak, not a Buddha; R7 the arms and hands), tracker docs/V31.0-E5C3-BUILD.md (its log: every
+  build). Desmond, Pim and Auntie Lily made his way at Meshy (picture, model, rig, Meshy's own takes); the spirit house
+  from studied photographs (docs/research/V31.0-SPIRITHOUSE.md), the trolley, plant and bag at Meshy; 56 lines voiced.
+  R7 ("Look at all the arms and hands clipping issue. After so many versions you still get this wrong"): the arms are
+  MEASURED against skin now (tools/probes/armclip.js, e5c3arms.mjs, armread.py; LEARNINGS), not judged from pictures;
+  build 5 the first fixes (ending B's lobby in close singles in the sitting take's own upright stretch, Lily standing
+  from the chest up), and the lobby's sofa, low table and television drawn at last (a fan's flush had taken them).
 
 ## The sheet, version by version
 

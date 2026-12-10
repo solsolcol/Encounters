@@ -14,8 +14,13 @@
         own arm, so a hand on the other arm counts) and of every other shown body, within 7.5 cm (a hash of 2.5 cm
         cells, rings out to three): where it lies BEHIND that surface, along that vertex's own normal, by more than TOL,
         it is INSIDE, by that depth;
-     4. each inside vertex is carried through the picture's own lens (the camera as drawn): it counts as SEEN where it
-        stands inside the picture (in front of the lens, |x| under 1, |y| under the film's bars at YB).
+     4. where the arm goes IN is what a picture can show (a point inside skin is behind that skin by definition): the
+        arm's points just outside, on a triangle of its own skin that has a point inside, are the JUNCTION; each is carried
+        through the picture's own lens and counts as SEEN where it stands inside the picture (in front of the lens, |x|
+        under 1, |y| under the film's bars at YB) AND nothing drawn stands before it: a depth pass of the whole scene from
+        the picture's own camera at a third of its size (MeshDepthMaterial over everything, glows and see-through things
+        left out), read back, the point kept where its depth is within 1.5 % of the nearest drawn there. Without the
+        chapter's THREE (stage.dbg.THREE) the depth test is skipped and every junction point in the frame counts.
    `window.__armclip()` answers [{ who, arm: 'L'|'R', into: '<who>:<part>', n, seen, depth, ndc: [x, y] }] for the
    picture, an arm's findings grouped by what it goes into (the part named by the bone carrying that nearest skin), with
    the count inside, the count of those inside the picture, the deepest (m) and the middle of the seen ones on screen.
@@ -87,8 +92,31 @@
     return bL ? { L: bL, i: bi, d: Math.sqrt(bd) } : null;
   }
   /* o.only: measure that one person of the cast alone (a take lab: tools/probes/e5c3arms.mjs RUN=lab) */
+  /* the depth of what is drawn at each pixel, from the picture's own camera (null where the chapter gives no THREE) */
+  const DP = {};
+  function depthPass(T) {
+    const R = E.renderer, sc = E.scene, cam = E.camera;
+    const w = Math.max(64, Math.round(R.domElement.width / 3)), h = Math.max(64, Math.round(R.domElement.height / 3));
+    if (!DP.rt || DP.w !== w || DP.h !== h) {
+      if (DP.rt) DP.rt.dispose();
+      DP.rt = new T.WebGLRenderTarget(w, h, { type: T.FloatType, depthBuffer: true }); DP.w = w; DP.h = h; DP.buf = new Float32Array(w * h * 4);
+      DP.mat = DP.mat || new T.MeshDepthMaterial({ depthPacking: T.BasicDepthPacking });
+    }
+    const off = [];
+    sc.traverse(o => { if (!o.visible) return; const m = o.material, ms = Array.isArray(m) ? m : (m ? [m] : []);
+      if (o.isSprite || o.isPoints || o.isLine || ms.some(q => q && (q.transparent || q.depthWrite === false || q.opacity < 0.99))) { off.push(o); o.visible = false; } });
+    const prevT = R.getRenderTarget(), prevO = sc.overrideMaterial, prevAC = R.autoClear, prevC = R.getClearColor(new T.Color()), prevA = R.getClearAlpha();
+    /* (cleared to 0: nothing drawn reads as the farthest; the engine's own clear colour would read as a near wall) */
+    R.setClearColor(0x000000, 0);
+    sc.overrideMaterial = DP.mat; R.setRenderTarget(DP.rt); R.autoClear = true; R.clear(); R.render(sc, cam);
+    R.readRenderTargetPixels(DP.rt, 0, 0, w, h, DP.buf);
+    R.setRenderTarget(prevT); sc.overrideMaterial = prevO; R.autoClear = prevAC; R.setClearColor(prevC, prevA);
+    for (const o of off) o.visible = true;
+    return DP;
+  }
   window.__armclip = (o = {}) => {
     const S = E.stage, cast = (S && S.dbg && S.dbg.cast) || {}, bodies = [];
+    const T = S && S.dbg && S.dbg.THREE, D = (T && !o.only && !o.noDepth) ? depthPass(T) : null;
     for (const [who, Pp] of Object.entries(cast)) {
       if (o.only && who !== o.only) continue;
       if (!Pp || !Pp.group || !seen(Pp.group)) continue;
@@ -100,23 +128,39 @@
       const mine = (i) => ARM[side].test(A.B[i]) || UARM[side].test(A.B[i]) || SHLD[side].test(A.B[i]);
       const others = bodies.filter(o => o !== A).map(o => ({ P: o.P, N: o.N, B: o.B, n: o.n, who: o.who }));
       const H = hashOf([{ P: A.P, N: A.N, B: A.B, n: A.n, who: A.who, skip: mine }].concat(others));
-      const groups = {};
+      const groups = {}, inside = new Map();
       /* the shoulder and the elbow of this arm, where the take holds them: an upper arm's point is read from 45 % of the way */
       let sh = null, el = null; A.mesh.skeleton.bones.forEach(b => { const n = b.name.replace(/^mixamorig:?/i, '');
         if (n === (side === 'L' ? 'LeftArm' : 'RightArm')) sh = b; if (n === (side === 'L' ? 'LeftForeArm' : 'RightForeArm')) el = b; });
       const S0 = sh ? new THREE_V().setFromMatrixPosition(sh.matrixWorld) : null, E0 = el ? new THREE_V().setFromMatrixPosition(el.matrixWorld) : null;
       const ax = S0 && E0 ? E0.clone().sub(S0) : null, L2 = ax ? ax.lengthSq() : 0;
       const outer = (i) => { if (!ax || !L2) return false; const s = ((A.P[i * 3] - S0.x) * ax.x + (A.P[i * 3 + 1] - S0.y) * ax.y + (A.P[i * 3 + 2] - S0.z) * ax.z) / L2; return s > 0.45; };
-      for (let i = 0; i < A.n; i += 2) {
+      const tested = new Uint8Array(A.n);
+      for (let i = 0; i < A.n; i++) {
         if (!ARM[side].test(A.B[i]) && !(UARM[side].test(A.B[i]) && outer(i))) continue;
+        tested[i] = 1;
         const x = A.P[i * 3], y = A.P[i * 3 + 1], z = A.P[i * 3 + 2], f = nearest(H, x, y, z);
         if (!f) continue;
         const j = f.i, L = f.L, dot = (x - L.P[j * 3]) * L.N[j * 3] + (y - L.P[j * 3 + 1]) * L.N[j * 3 + 1] + (z - L.P[j * 3 + 2]) * L.N[j * 3 + 2];
         if (dot >= -TOL) continue;
-        const into = (L.who === A.who ? 'self' : L.who) + ':' + part(L.B[j]), g = groups[into] || (groups[into] = { n: 0, seen: 0, depth: 0, sx: 0, sy: 0 });
-        g.n++; g.depth = Math.max(g.depth, -dot);
-        w.set(x, y, z).project(cam);
-        if (w.z > -1 && w.z < 1 && Math.abs(w.x) <= 1 && Math.abs(w.y) <= YB) { g.seen++; g.sx += w.x; g.sy += w.y; }
+        const into = (L.who === A.who ? 'self' : L.who) + ':' + part(L.B[j]), g = groups[into] || (groups[into] = { n: 0, seen: 0, depth: 0, sx: 0, sy: 0, edge: new Set() });
+        g.n++; g.depth = Math.max(g.depth, -dot); inside.set(i, g);
+      }
+      /* the junction: the arm's own points outside skin on a triangle of its skin that has a point inside */
+      const ix = A.mesh.geometry.index ? A.mesh.geometry.index.array : null;
+      if (inside.size && ix) for (let t = 0; t < ix.length; t += 3) {
+        const a = ix[t], b = ix[t + 1], c = ix[t + 2], ga = inside.get(a), gb = inside.get(b), gc = inside.get(c), g = ga || gb || gc;
+        if (!g) continue;
+        for (const v of [a, b, c]) if (tested[v] && !inside.has(v)) g.edge.add(v);
+      }
+      for (const g of Object.values(groups)) for (const v of g.edge) {
+        w.set(A.P[v * 3], A.P[v * 3 + 1], A.P[v * 3 + 2]).project(cam);
+        if (!(w.z > -1 && w.z < 1 && Math.abs(w.x) <= 1 && Math.abs(w.y) <= YB)) continue;
+        if (D) { const px = Math.min(D.w - 1, Math.max(0, Math.floor((w.x + 1) / 2 * D.w))), py = Math.min(D.h - 1, Math.max(0, Math.floor((w.y + 1) / 2 * D.h)));
+          let near = 1; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const qx = px + dx, qy = py + dy; if (qx < 0 || qy < 0 || qx >= D.w || qy >= D.h) continue;
+            near = Math.min(near, 1 - D.buf[(qy * D.w + qx) * 4]); }
+          const fz = (w.z + 1) / 2; if (fz > near + 0.015 * (1 - near) + 1e-5) continue; }
+        g.seen++; g.sx += w.x; g.sy += w.y;
       }
       for (const [into, g] of Object.entries(groups))
         out.push({ who: A.who + (A.mesh.name ? '/' + A.mesh.name : ''), arm: side, into, n: g.n, seen: g.seen, depth: +g.depth.toFixed(3),

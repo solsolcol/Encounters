@@ -107,7 +107,7 @@
       onVision,
       plan: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, STATION, SPOT, FILMPLACE, WORLD },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, walkTo, blow }, back, BK,
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, walkTo, blow }, back, BK, THREE,
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
