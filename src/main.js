@@ -2531,6 +2531,51 @@ function tremTick() {
   handsRoot.rotation.z += trem.or; handsRoot.rotation.x += 0.6 * trem.or;
   return true;
 }
+/* v31.0 · THE SHOVE — THE EIGHTY-FIFTH SEAM. Episode 5 chapter 3 (S1·18: "I felt an unseen force gushing towards me. It
+   did not welcome me. It was chasing me away."). `kit.shove(from, { m, secs, tilt })` pushes HIM: his place eased back
+   `m` metres (default 1.2) along the line from the point `from` ({ x, z }) through where he stands, over `secs` of WALL
+   time (default 0.55; an ease-out, so it lands hard and settles), every step taken through the same collision as his own
+   walk (a wall stops it on that axis and it slides along the other, as a step of his does); and his look tipped back a
+   little (`tilt` radians, default 0.07, up and back down over the shove), laid on the look as a DELTA and taken off again
+   (v11.1: the look stays his; a turn he makes meanwhile is kept). It moves him only in play and outside the tag mode: under
+   a menu or a window its clock stands still (wall time counted only while he plays), and a film's start ends it with its
+   delta taken off. A shove asked while one runs is begun again from where he stands. Refused (false) outside play.
+   `kit.shove(null)` ends one at once; kitReset clears it. NEVER CALLED, NOTHING HERE RUNS: `shove.on` false leaves his
+   walk exactly as it was, bit for bit (shoveTick returns at its first line). Nothing before e5c3 calls it. */
+const shove = { on: false, dx: 0, dz: 0, m: 0, secs: 0.55, t: 0, done: 0, tilt: 0, laid: 0, last: 0, n: 0 };
+function kitShove(from, opts = {}) {
+  if (from === null) { shoveEnd(); return true; }
+  if (!from || !Number.isFinite(+from.x) || !Number.isFinite(+from.z)) return false;
+  if (state !== 'play' || tag.on) return false;
+  let dx = yaw.position.x - +from.x, dz = yaw.position.z - +from.z;
+  const d = Math.hypot(dx, dz);
+  if (d < 1e-4) { dx = Math.sin(yaw.rotation.y); dz = Math.cos(yaw.rotation.y); }   // (on the point itself: straight back from where he faces)
+  else { dx /= d; dz /= d; }
+  shoveEnd();
+  shove.on = true; shove.dx = dx; shove.dz = dz;
+  shove.m = Math.max(0, Math.min(6, opts.m === undefined ? 1.2 : +opts.m || 0));
+  shove.secs = Math.max(0.05, Math.min(4, opts.secs === undefined ? 0.55 : +opts.secs || 0.55));
+  shove.tilt = Math.max(0, Math.min(0.3, opts.tilt === undefined ? 0.07 : +opts.tilt || 0));
+  shove.t = 0; shove.done = 0; shove.laid = 0; shove.last = 0; shove.n++;
+  return true;
+}
+/* the delta on his look taken off, and the shove over */
+function shoveEnd() { if (shove.laid) pitch.rotation.x -= shove.laid; shove.laid = 0; shove.on = false; shove.last = 0; }
+/* one frame of a shove, inside his walk (play only, the tag mode off) */
+function shoveTick() {
+  if (!shove.on) return;
+  const now = performance.now(), wdt = shove.last ? Math.min(0.25, (now - shove.last) / 1000) : 0;
+  shove.last = now;
+  shove.t = Math.min(shove.secs, shove.t + wdt);
+  const u = shove.t / shove.secs, e = 1 - Math.pow(1 - u, 3);
+  const want = shove.m * e, step = want - shove.done; shove.done = want;
+  const nx = yaw.position.x + shove.dx * step, nz = yaw.position.z + shove.dz * step;
+  if (!collide(nx, yaw.position.z)) yaw.position.x = nx;
+  if (!collide(yaw.position.x, nz)) yaw.position.z = nz;
+  const lay = shove.tilt * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (u < 1 ? 1 : 0);
+  pitch.rotation.x += lay - shove.laid; shove.laid = lay;
+  if (u >= 1) shoveEnd();
+}
 /* v22.0 · THE COLD — THE THIRTY-THIRD, THIRTY-FOURTH AND THIRTY-FIFTH SEAMS. Episode 3 chapter 4's Yin locket
    (S1·09: "an intense cold"). Chad, of the frost the first build drew on the lens: "Why the frost effect has
    snowflakes? It makes no sense ... Why dont you also add motion blur effects, dimming effects ... Or heart beat
@@ -11107,6 +11152,7 @@ function kitReset() {
   kitPhase = null;
   conductAcc.s = 0; conductAcc.a = 0; conductAcc.notes.length = 0;
   kitObjective = null; kitTimer = null; kitWaypoint = null;
+  shoveEnd(); shove.n = 0;          // v31.0 (seam 85): nor a shove still pushing him, its delta on his look taken off
   kitBarK = null;                   // v27.0: and no bar of progress left from the run before
   visUrge = false;                  // v27.0: nor the eye button still asking
   visStrain = null; visStrainWarn = 0.85;   // v27.0 (seam 59): nor the strain of his sight still drawn
@@ -12757,6 +12803,7 @@ const KIT = {
   buzz: kitBuzz,                   // v28.0: the phone buzzed by a chapter, in play or a film (the seventy-second seam)
   smear: kitSmear,                 // v22.0: the picture lagging behind his eyes (the thirty-fifth)
   press: kitPress,                 // v29.0: the picture pressed in from every edge (the eighty-first seam)
+  shove: kitShove,                 // v31.0: a force pushing HIM back, along the walls, his look tipped and given back (the eighty-fifth seam)
   pressState: () => ({ k: +press.k.toFixed(3), to: press.to, cine: press.cine }),
   getPulse: () => (kitPulse ? { bpm: kitPulse.bpm, to: kitPulse.to, erratic: kitPulse.erratic } : null),
   hurt: kitHurtSet,                // v11.1: the red frame held, and a bleed per second, until cleared
@@ -23462,6 +23509,8 @@ function tick(now = 0) {
 
   // move
   let strafeInput = 0, playerSpeed = 0;
+  /* v31.0 (seam 85): a shove's clock counts only while he plays (a menu or a window stands it still), and a film ends it */
+  if (shove.on && (state !== 'play' || tag.on)) { if (state === 'cine') shoveEnd(); else shove.last = 0; }
   /* v28.0 (seam 60): THE TAG MODE walks the played body and derives the rig from it (its frame runs whatever the state, so
      its clock stops and its presses are cut the moment play is left); while it is on, the player's own walk never runs */
   const tagPace = tag.on ? tagFrame() : 0;
@@ -23485,6 +23534,7 @@ function tick(now = 0) {
     const nx = yaw.position.x + vel.x * dt, nz = yaw.position.z + vel.z * dt;
     if (!collide(nx, yaw.position.z)) yaw.position.x = nx;
     if (!collide(yaw.position.x, nz)) yaw.position.z = nz;
+    if (shove.on) shoveTick();                                       // v31.0 (seam 85): a force pushing him, if a chapter asked
 
     // head bob
     const sp = playerSpeed = Math.hypot(vel.x, vel.z);
@@ -24186,6 +24236,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                             smear: { k: +smear.k.toFixed(3), ok: smear.ok, err: smear.err, drawn: smear.drawn, copied: smear.copied, tex: !!smear.tex } };
                  },
                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
+                 shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),
                                  ok: press.ok, err: press.err, drawn: press.drawn, copied: press.copied, calls: press.calls,
                                  tex: !!press.tex, built: !!press.mesh, tint: press.tint ? press.tint.slice() : null, beatK: press.beatK, flare: press.flare }),

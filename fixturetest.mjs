@@ -1180,6 +1180,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
     return ok;
   };
   K.bowlDemo = await demo('bowl', ['.dbo', '.dbor', '.dbol', '.dbof'], '.dqr');
+  K.blowDemo = await demo('blow', ['.dyc', '.dyd', '.dyl', '.dym', '.dyv', '.dyb', '.dyf'], '.dus');   // v31.0: BACK AWAY's own picture (episode 5 chapter 3)
   K.circleDemo = await demo('circle', ['.dcib', '.dcit', '.dcis', '.dcif'], '.dtc');
   K.seesawDemo = await demo('seesaw', ['.dssp', '.dssk', '.dssf'], '.dbo');   // v29.0: the seesaw's own picture
   K.tugDemo = await demo('tug', ['.dus', '.dud', '.dur', '.duk', '.duf', '.dug'], '.dssp');   // v30.0: the tug of war's own picture
@@ -1196,6 +1197,57 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
   await p.evaluate(() => window.__enc.kit.abortEvent());
   await settle();
 }
+/* v31.0 (seam 85): THE SHOVE (episode 5 chapter 3's force pushing him back). Never asked, nothing moves; asked, he goes back
+   the way it says by the metres it says, his look tipped and given back to the exact radian; into a wall it stops at the
+   wall; under the menu its clock stands still and it goes on when play does; kitReset and a film end it. Run in play */
+{
+  const sv = () => p.evaluate(() => window.__enc.shove());
+  const R = {};
+  R.inPlay = await p.evaluate(() => window.__enc.getState() === 'play');
+  R.absent = await p.evaluate(() => { const q = window.__enc.shove(); return q.on === false && q.n === 0; });
+  const open = await p.evaluate(async () => {
+    const E = window.__enc, k = E.kit, wait = (ms) => new Promise(r => setTimeout(r, ms));
+    const frames = (n) => new Promise(r => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    E.yaw.position.set(0, 1.62, 2); E.yaw.rotation.y = 0; E.pitch.rotation.x = 0; await frames(2);
+    const asked = k.shove({ x: 0, z: 1 }, { m: 1.5, secs: 0.4 });
+    await frames(2); const mid = { z: E.yaw.position.z, pitch: E.pitch.rotation.x };
+    await wait(900); await frames(3);
+    return { asked, mid, z: E.yaw.position.z, x: E.yaw.position.x, pitch: E.pitch.rotation.x };
+  });
+  R.asked = open.asked === true;
+  R.moved = Math.abs(open.z - 3.5) < 0.08 && Math.abs(open.x) < 0.02;
+  R.tilted = open.mid.pitch > 0.001;
+  R.lookGivenBack = Math.abs(open.pitch) < 1e-9;
+  R.over = (await sv()).on === false;
+  const wall = await p.evaluate(async () => {
+    const E = window.__enc, wait = (ms) => new Promise(r => setTimeout(r, ms));
+    const frames = (n) => new Promise(r => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    E.yaw.position.set(2, 1.62, 10.2); await frames(2);
+    E.kit.shove({ x: 2, z: 9.2 }, { m: 3, secs: 0.3 }); await wait(800); await frames(3);
+    return { z: E.yaw.position.z, blocked: E.collideAt(2, 11.4) };
+  });
+  R.wall = wall.blocked === true && wall.z > 10.3 && wall.z < 11.4;
+  await p.evaluate(async () => { const E = window.__enc; E.yaw.position.set(-2, 1.62, 0); E.yaw.rotation.y = 0; E.pitch.rotation.x = 0;
+    E.kit.shove({ x: -2, z: -1 }, { m: 2, secs: 1.2 }); });
+  await p.keyboard.press('KeyM');
+  await p.waitForFunction(() => window.__enc.getState() === 'menu', null, { timeout: 20000, polling: 30 }).catch(() => {});
+  const m0 = await p.evaluate(() => ({ z: window.__enc.yaw.position.z, t: window.__enc.shove().t }));
+  await p.waitForTimeout(700);
+  const m1 = await p.evaluate(() => ({ z: window.__enc.yaw.position.z, t: window.__enc.shove().t, on: window.__enc.shove().on }));
+  R.stillUnderMenu = m1.on === true && Math.abs(m1.z - m0.z) < 1e-9 && Math.abs(m1.t - m0.t) < 1e-9;
+  await p.keyboard.press('KeyM');
+  await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 20000, polling: 30 }).catch(() => {});
+  await p.waitForFunction(() => window.__enc.shove().on === false, null, { timeout: 20000, polling: 30 }).catch(() => {});
+  const m2 = await p.evaluate(() => ({ z: window.__enc.yaw.position.z, pitch: window.__enc.pitch.rotation.x }));
+  R.goesOnAfter = Math.abs(m2.z - 2) < 0.1 && Math.abs(m2.pitch) < 1e-9;
+  const reset = await p.evaluate(async () => { const E = window.__enc; E.pitch.rotation.x = 0; E.kit.shove({ x: 0, z: -1 }, { m: 1, secs: 2 });
+    await new Promise(r => setTimeout(r, 150)); const mid = E.shove().laid; E.kitReset(); return { mid, q: E.shove(), pitch: E.pitch.rotation.x }; });
+  R.resetClears = reset.q.on === false && reset.q.laid === 0 && reset.q.n === 0 && Math.abs(reset.pitch) < 1e-9;
+  R.refusedOutOfPlay = await p.evaluate(() => { const E = window.__enc; return E.getState() === 'play' ? true : E.kit.shove({ x: 0, z: 0 }) === false; });
+  if (!Object.values(R).every(v => v === true)) console.log('shoveSeam parts:', JSON.stringify({ R, open, wall, m0, m1, m2, reset }));
+  K.shoveSeam = Object.values(R).every(v => v === true);
+}
+
 await settle();
 
 /* v21.0: A THING IN HIS HAND (the twenty-seventh seam) — kit.hold puts an
