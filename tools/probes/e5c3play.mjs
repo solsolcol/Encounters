@@ -55,7 +55,21 @@ async function tapMark(id) {
     await frames(6); q = await p.evaluate((id) => window.__enc.hotMarkAt(id), id); log('  turned to', id); }
   if (!q || q.z >= 1 || q.x < 0 || q.y < 0 || q.x > W0 || q.y > H0) { log('  mark not on screen:', id, JSON.stringify(q)); return false; }
   if (!PHONE && await locked()) { await p.keyboard.press('KeyE'); log('  pressed', id, 'with E (mouse locked)'); await frames(3); return true; }
-  await press(q.x, q.y); log('  pressed', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3); return true;
+  /* (the badge at the foot of the screen, where it offers this spot: it does not move when a rush's shove moves the mark,
+     and a player under the rushes presses it: R14's run at the lift tapped the mark four times as the shoves moved it) */
+  const bd = await p.evaluate((id) => { const E = window.__enc, h = E.stage.hotspots.find(s => s.id === id), e = document.getElementById('interact'), g = e && e.querySelector('.ibadge');
+    if (!e || !g || e.classList.contains('hide') || !h || !(e.textContent || '').includes(h.prompt)) return null; const r = g.getBoundingClientRect(); return r.width ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; }, id);
+  if (bd && id === 'lift5') { await press(bd.x, bd.y); log('  pressed', id, 'by its badge', bd.x.toFixed(0), bd.y.toFixed(0)); await frames(3); return true; }
+  await press(q.x, q.y); log('  pressed', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3);
+  /* (as a player taps again: a rush's shove can move the mark between its reading and the tap, R14's run at the lift) */
+  for (let k = 0; k < 3; k++) {
+    await sleep(1500);
+    const still = await p.evaluate((id) => { const h = window.__enc.stage.hotspots.find(s => s.id === id); return !!(h && h.enabled() && window.__enc.getState() === 'play'); }, id);
+    if (!still) break;
+    const q2 = await p.evaluate((id) => window.__enc.hotMarkAt(id), id);
+    if (!q2 || q2.z >= 1) break;
+    await press(q2.x, q2.y); log('  pressed again', id, q2.x.toFixed(0), q2.y.toFixed(0)); await frames(3); }
+  return true;
 }
 /* HE WALKS (as e5c2play walks): a step of 12 cm every 0.1 s along the way given, facing where he goes; the walk test walks
    the ground itself (walktest.mjs), this only brings him where a press can be made */

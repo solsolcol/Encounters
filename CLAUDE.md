@@ -1917,7 +1917,8 @@ build 17 (deploy `6b1b21ad56e5726a15571112`: R14, the comprehensive debug, docs/
 the finger comes down (the engine's kit.button `down`: a tap made with the other thumb on the stick makes no click); Spirit
 Vision's force drawn at last (a violet-edged spirit shape with black smoke, his breath light blue); BACK AWAY's save held
 as it began; endings A and B under music to their end; the door, the lift, the thresholds, the key tag, the open door's
-solid, the curtains, Pim behind her counter).
+solid, the curtains, Pim behind her counter); build 18 (deploy `6b1b31996d1af9f1ff16efb9`: no new rush once BACK AWAY's
+lift stands open, so "Get in the lift" is not pressed under a shove).
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.

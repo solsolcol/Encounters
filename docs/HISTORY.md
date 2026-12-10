@@ -10392,7 +10392,7 @@ What the baseline contains, by release:
   at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
   dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
   sweep (with the finger's circle counted the words stepped onto the stats).
-- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 17, deploy `6b1b21ad56e5726a15571112`).**
+- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 18, deploy `6b1b31996d1af9f1ff16efb9`).**
   EPISODE 5 CHAPTER 3, *The Room That Didn't Want Us There* (S1·18, case six, ten years into his cultivation): a devotee's
   hotel room on a temple trip in a small Thai town pushes him out; a chant comes out of his own mouth; "Chant. Blow.
   Retreat." played down the corridor to the lift (BACK AWAY, the engine's shove seam); the case's answer: tell the hotel,
@@ -10454,6 +10454,11 @@ What the baseline contains, by release:
   front of both, a solid before them); Pim standing inside the reception counter (a counter's own depth off the wall,
   her place kept). Listed for him: the other round buttons' tap under the stick (every chapter's), spirit materials
   kept between two chapters with the vision.
+  Build 18 (`6b1b31996d1af9f1ff16efb9`): found by build 17's real-input play-through on the live build: once BACK AWAY's
+  lift stands open, no new rush is sent (one stepping back toward the room still brings one): rushes landing as he turned
+  to the open lift moved its mark under his finger, and taps on "Get in the lift" missed. The checks on build 17 live:
+  the phone and desktop play-throughs, endings B to D, BLOW under the stick, the held save, walktest, leaktest, the
+  feet and clip scans, and fixturetest alone (all green).
 
 ## The sheet, version by version
 

@@ -519,7 +519,10 @@
       if (z > back.best) back.best = z;
       if (z < back.best - 0.6 && !back.rush) { if (!back.stepped && kit && kit.award) {} back.stepped = true; rushStart(true); back.best = z + 0.6; }
       back.still = Math.abs(z - back.lastZ) < 0.01 ? back.still + w : 0; back.lastZ = z;
-      if (!back.rush && back.t >= back.next) rushStart(false);
+      /* (R14, the real-input play-through: once the lift stands open no new rush is sent (one stepping back toward the room
+         still brings one): a rush landing as he turned to the open lift moved its mark under his finger, and four taps in a
+         row missed; the force has driven them out, and it lets them go as the doors close) */
+      if (!back.rush && back.t >= back.next && !back.liftOpen) rushStart(false);
       /* the rush coming: its front moves down the corridor; the ring fills as it comes and beats in the last of its way */
       const R = back.rush;
       if (R) { R.s += BK.speed * R.k * w;
