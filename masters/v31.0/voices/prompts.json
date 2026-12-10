@@ -1,0 +1,394 @@
+{
+ "zv53o1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] By then I had been cultivating for ten years.",
+  "say": "By then I had been cultivating for ten years."
+ },
+ "zv53o2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel.",
+  "say": "We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel."
+ },
+ "zv53o3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Everyone got their rooms and settled in.",
+  "say": "Everyone got their rooms and settled in."
+ },
+ "ds53k1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[frightened] Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.",
+  "say": "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room."
+ },
+ "zv53k1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[concerned] Okay. Okay, let's go and see.",
+  "say": "Okay. Okay, let's go and see."
+ },
+ "zv53u1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[concerned] When did it start?",
+  "say": "When did it start?"
+ },
+ "ds53u1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[nervous] The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold.",
+  "say": "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold."
+ },
+ "ds53u2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[nervous] I didn't even take my bag. I just came to find you.",
+  "say": "I didn't even take my bag. I just came to find you."
+ },
+ "ds53f1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[scared] You open, brother. I don't want to go in already.",
+  "say": "You open, brother. I don't want to go in already."
+ },
+ "zv53d1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] It did not welcome me. It was chasing me away.",
+  "say": "It did not welcome me. It was chasing me away."
+ },
+ "zv53d2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] I was not choosing the words; they simply came out.",
+  "say": "I was not choosing the words; they simply came out."
+ },
+ "ds53d1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[terrified] Brother...!",
+  "say": "Brother...!"
+ },
+ "ds53b1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[panicked] Brother, it's coming! It's on two!",
+  "say": "Brother, it's coming! It's on two!"
+ },
+ "ds53b2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[panicked] Three... four...",
+  "say": "Three... four..."
+ },
+ "ds53b3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[panicked] Come, come! It's here!",
+  "say": "Come, come! It's here!"
+ },
+ "ds53b4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[terrified] Namo tassa bhagavato arahato sammasambuddhassa.",
+  "say": "Namo tassa bhagavato arahato sammasambuddhassa."
+ },
+ "zv53l1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[exhausted] The moment the doors closed, the pressure was gone.",
+  "say": "The moment the doors closed, the pressure was gone."
+ },
+ "ds53l1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[shaken] Brother... what was that?",
+  "say": "Brother... what was that?"
+ },
+ "zv53l2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[exhausted] I don't know. But whatever it is, it doesn't want us there.",
+  "say": "I don't know. But whatever it is, it doesn't want us there."
+ },
+ "zv53A1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[polite] Sorry, miss. Room five oh eight. Can we change his room?",
+  "say": "Sorry, miss. Room five oh eight. Can we change his room?"
+ },
+ "pm53A1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[calm] Two one four. Second floor.",
+  "say": "Two one four. Second floor."
+ },
+ "pm53A2": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[kind] Five oh eight I close tonight. Your bag, tomorrow morning I ask the boy bring down for you.",
+  "say": "Five oh eight I close tonight. Your bag, tomorrow morning I ask the boy bring down for you."
+ },
+ "ds53A1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[worried] Brother, you're not going back up there, right?",
+  "say": "Brother, you're not going back up there, right?"
+ },
+ "zv53A2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] No. No need.",
+  "say": "No. No need."
+ },
+ "ds53A2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[relieved] Thank you, brother. Really.",
+  "say": "Thank you, brother. Really."
+ },
+ "zv53A3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[warm] Go and sleep. Van is at six thirty.",
+  "say": "Go and sleep. Van is at six thirty."
+ },
+ "ds53A3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[amused] No toothbrush also can.",
+  "say": "No toothbrush also can."
+ },
+ "zv53A4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it.",
+  "say": "There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it."
+ },
+ "ds53A4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[curious] Brother. Last night. The chanting. That was you?",
+  "say": "Brother. Last night. The chanting. That was you?"
+ },
+ "zv53A5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[thoughtful] Not really.",
+  "say": "Not really."
+ },
+ "ds53A5": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[curious] Then who?",
+  "say": "Then who?"
+ },
+ "zv53A6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[gentle] Some things stay between me and my teacher.",
+  "say": "Some things stay between me and my teacher."
+ },
+ "ly53B1": {
+  "who": "ly",
+  "voice": "49thvZzg7OrL0LETLF6L",
+  "model": "eleven_v3",
+  "prompt": "[worried] Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
+  "say": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already."
+ },
+ "vn53B1": {
+  "who": "vn",
+  "voice": "0d0btqUpg5UTLMysAubm",
+  "model": "eleven_v3",
+  "prompt": "[worried] My amulet I leave in Singapore leh. How?",
+  "say": "My amulet I leave in Singapore leh. How?"
+ },
+ "ly53B2": {
+  "who": "ly",
+  "voice": "49thvZzg7OrL0LETLF6L",
+  "model": "eleven_v3",
+  "prompt": "[scared] Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
+  "say": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone."
+ },
+ "pm53B1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[kind] I make Milo for the aunties.",
+  "say": "I make Milo for the aunties."
+ },
+ "zv53B1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Iti pi so bhagava araham samma-sambuddho, vijja-carana-sampanno sugato lokavidu, anuttaro purisa-damma-sarathi sattha deva-manussanam buddho bhagava ti.",
+  "say": "Iti pi so bhagava araham samma-sambuddho, vijja-carana-sampanno sugato lokavidu, anuttaro purisa-damma-sarathi sattha deva-manussanam buddho bhagava ti."
+ },
+ "ly53B3": {
+  "who": "ly",
+  "voice": "49thvZzg7OrL0LETLF6L",
+  "model": "eleven_v3",
+  "prompt": "[tired] Next time you tell us earlier, okay? Then everybody bring.",
+  "say": "Next time you tell us earlier, okay? Then everybody bring."
+ },
+ "zv53B2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] Protection is not about going looking for encounters; it is about being ready for one you never intended to have.",
+  "say": "Protection is not about going looking for encounters; it is about being ready for one you never intended to have."
+ },
+ "ds53C1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[worried] Brother, you're going back?",
+  "say": "Brother, you're going back?"
+ },
+ "zv53C1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[determined] Wait for me here.",
+  "say": "Wait for me here."
+ },
+ "zv53C2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[gentle] Whoever is in here. We didn't come to disturb you. If you need something, tell me.",
+  "say": "Whoever is in here. We didn't come to disturb you. If you need something, tell me."
+ },
+ "pm53C1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[concerned] Your room also want to change?",
+  "say": "Your room also want to change?"
+ },
+ "zv53C3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] No. I'm okay.",
+  "say": "No. I'm okay."
+ },
+ "zv53C4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] Some presences may be hostile. You cannot assume every presence can be reasoned with.",
+  "say": "Some presences may be hostile. You cannot assume every presence can be reasoned with."
+ },
+ "ds53D1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[pleading] Brother, please, don't...",
+  "say": "Brother, please, don't..."
+ },
+ "zv53D1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[confident] Wait here. I'll be quick.",
+  "say": "Wait here. I'll be quick."
+ },
+ "ds53D2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[hesitant] So... it's gone already?",
+  "say": "So... it's gone already?"
+ },
+ "zv53D2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] It's quiet.",
+  "say": "It's quiet."
+ },
+ "ds53D3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v3",
+  "prompt": "[sheepish] Brother... can I still change room?",
+  "say": "Brother... can I still change room?"
+ },
+ "ly53D1": {
+  "who": "ly",
+  "voice": "49thvZzg7OrL0LETLF6L",
+  "model": "eleven_v3",
+  "prompt": "[hopeful] Brother, after the trip can you come my office? Got one room, nobody dare to go in.",
+  "say": "Brother, after the trip can you come my office? Got one room, nobody dare to go in."
+ },
+ "zv53D3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] Cultivation is not about proving how powerful you are.",
+  "say": "Cultivation is not about proving how powerful you are."
+ },
+ "zv53A": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] We changed rooms. That was the right answer.",
+  "say": "We changed rooms. That was the right answer."
+ },
+ "zv53B": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I should have told them before we left.",
+  "say": "I should have told them before we left."
+ },
+ "zv53C": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] It was never going to listen.",
+  "say": "It was never going to listen."
+ },
+ "zv53D": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I went back up to see if I could.",
+  "say": "I went back up to see if I could."
+ }
+}

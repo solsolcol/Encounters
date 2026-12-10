@@ -130,7 +130,9 @@ def read_script():
         if 'draft' in r: die('lines.json: %s carries a draft mark: this chapter has none' % k)
         if r.get('chant'):
             C = r.get('captions')
-            if not (isinstance(C, list) and C and all(isinstance(c, list) and len(c) == 2 and all(isinstance(x, str) and x.strip() for x in c) for c in C)):
+            # (each [the Pali as chanted, its meaning], and a third value where voices/chantcaps.py has timed it on its breaths)
+            if not (isinstance(C, list) and C and all(isinstance(c, list) and len(c) in (2, 3) and all(isinstance(x, str) and x.strip() for x in c[:2])
+                                                       and (len(c) == 2 or isinstance(c[2], (int, float))) for c in C)):
                 die('lines.json: the chant %s has no captions ([the Pali as chanted, its meaning], each a caption: v21.31)' % k)
             if not str(r.get('source', '')).strip(): die('lines.json: the chant %s does not say where its words are from' % k)
         elif 'captions' in r: die('lines.json: %s has captions but is not a chant' % k)
@@ -185,8 +187,10 @@ def lines_block(pace, speakers, rows):
     ch = [r for r in rows if r.get('chant')]
     for i, r in enumerate(ch):
         out.append('    %s: [' % q(r['key']))
-        for j, (p, m) in enumerate(r['captions']):
-            out.append('      [%s, %s]%s' % (json.dumps(p, ensure_ascii=False), json.dumps(m, ensure_ascii=False), '' if j == len(r['captions']) - 1 else ','))
+        for j, c in enumerate(r['captions']):
+            # (v31.0: a third value, where present, is the second in the take where that line of the chant begins, measured on its
+            #  breaths by voices/chantcaps.py; without it the lines share the take by their length)
+            out.append('      [%s, %s%s]%s' % (json.dumps(c[0], ensure_ascii=False), json.dumps(c[1], ensure_ascii=False), (', %g' % c[2]) if len(c) > 2 else '', '' if j == len(r['captions']) - 1 else ','))
         out.append('    ]%s' % ('' if i == len(ch) - 1 else ','))
     out.append('  };')
     out.append('  /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,')

@@ -1,7 +1,7 @@
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v31.0/parts/z_tail.js:
      the plan's 5 and 10): the opening, the door and the lift; their pictures are the stage's (c_yfilm.js, reached as
      api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a measured take moves everything after it
-     (v5.15). Until a take lands each line is SHOWN as a caption (y_endings.js capAt); once voiced, its literal cue (v10.2) */
+     (v5.15). Every line a literal cue the warm scan can read (v10.2), none past its film's last track (v12.3) */
 
   /* THE OPENING · "Two Stars" (the plan's 5, beat 1): his voice over black; the street at night, the hotel, the spirit
      house; through the glass, the lobby; the lift; his room; the window and the far chedi; play in his room */
@@ -12,11 +12,32 @@
     return T;
   })();
   function intro(c, s, api) {
-    const { tr, step, fade, rawK, stage } = api, T = OP53, F = stage.films.films.open(T);
+    const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = OP53, F = stage.films.films.open(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(T.street, T.street + 1.2, 1, 0);                                   // (black, his voice, then the picture)
-    for (const n of ['zv53o1', 'zv53o2', 'zv53o3']) capAt(api, T[n], n);
+    /* M1 from the black's first second, under his first line (v21.13: music under every film; e5c2's R61) */
+    sfx(0.3, 'u53m1open', 0.5);                                              // M1 Two Stars: an ordinary night far from home
+    sfx(T.zv53o1, 'zv53o1', 1);                                              // "By then I had been cultivating for ten years."
+    /* THE STREET AT NIGHT: the town's own sounds, then the lobby through the glass, the lift, his room */
+    sfx(T.street - 0.6, 'u53bstreet', 0.4);                                  // the town at night: gecko, insects, a far karaoke
+    sfx(T.street + 1.2, 'u53moto', 0.45);                                    // a motorbike passing
+    sfx(T.spirit + 0.4, 'u53gecko', 0.45);                                   // the gecko by the spirit house
+    sfx(T.spirit + 2.6, 'u53dog', 0.3);                                      // a dog far off
+    sfx(T.glass - 0.3, 'u53blobby', 0.35);                                   // the lobby through the glass
+    sfxFade(T.glass, T.glass + 1.6, 'u53bstreet');
+    sfx(T.lift - 0.3, 'u53ding', 0.45);                                      // the lift arrives
+    sfx(T.lift + 0.1, 'u53lopen', 0.45);
+    sfx(T.lift + 0.9, 'u53blift', 0.35);                                     // the car going up
+    sfxFade(T.lift, T.lift + 1.2, 'u53blobby');
+    sfx(T.room - 0.5, 'u53latch', 0.45);                                     // his room's door
+    sfxFade(T.room - 0.4, T.room + 0.6, 'u53blift');
+    sfx(T.room, 'u53broom', 0.45);                                           // the window unit's rattle
+    sfx(T.window + 0.8, 'u53gecko', 0.35);                                   // the gecko outside his window
+    sfxFade(T.black, T.end - 0.1, 'u53broom');
+    sfxFade(T.black - 1.0, T.end - 0.1, 'u53m1open');                         // (the music fades with the picture: v14.1)
+    sfx(T.zv53o2, 'zv53o2', 1);                                              // "We had organised a temple trip with devotees. ..."
+    sfx(T.zv53o3, 'zv53o3', 1);                                              // "Everyone got their rooms and settled in."
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
@@ -32,10 +53,23 @@
     return T;
   })();
   function filmDoor(c, s, api) {
-    const { tr, step, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
+    const { tr, step, sfx, sfxFade, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    for (const n of ['zv53d1', 'zv53d2', 'ds53d1']) capAt(api, T[n], n);
+    sfx(0.1, 'u53keys', 0.5);                                                // the key on its tag
+    sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lock, the door swinging in
+    sfx(T.force - 0.15, 'u53rush', 0.85);                                    // THE FORCE: it comes out of the room at him
+    sfx(T.force, 'u53roar', 0.7);
+    sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)
+    sfx(T.force + 0.4, 'u53heart', 0.6);
+    sfx(T.zv53d1, 'zv53d1', 1);                                              // "It did not welcome me. It was chasing me away."
+    sfx(T.chant, 'u53chant', 0.8);                                           // the chant through him (wordless; not captioned: the plan's 11)
+    sfx(T.blow, 'u53blow', 0.9);                                             // he blows
+    sfx(T.blow + 0.2, 'u53push', 0.75);                                      // and it is pushed back
+    sfxFade(T.gather, T.end, 'u53roar');                                     // (play's own beds take over: c_play.js bedsTick)
+    sfxFade(T.gather, T.end, 'u53chant');
+    sfx(T.zv53d2, 'zv53d2', 1);                                              // "I was not choosing the words; they simply came out."
+    sfx(T.ds53d1, 'ds53d1', 1);                                              // "Brother...!"
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -47,10 +81,23 @@
     return T;
   })();
   function filmLift(c, s, api) {
-    const { tr, step, rawK, stage } = api, T = LF53, F = stage.films.films.lift(T);
+    const { tr, step, sfx, sfxFade, rawK, stage } = api, T = LF53, F = stage.films.films.lift(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    for (const n of ['zv53l1', 'ds53l1', 'zv53l2']) capAt(api, T[n], n);
+    sfx(0.0, 'u53lshut', 0.65);                                              // the doors close: the roar cut dead
+    sfx(0.3, 'u53breath', 0.6);                                              // his breath
+    sfx(0.6, 'u53blift', 0.35);                                              // the car going down
+    sfx(T.zv53l1, 'zv53l1', 1);                                              // "The moment the doors closed, the pressure was gone."
+    sfx(T.ds53l1, 'ds53l1', 1);                                              // "Brother... what was that?"
+    sfx(T.zv53l2, 'zv53l2', 1);                                              // "I don't know. But whatever it is, it doesn't want us there."
+    sfx(T.down + 0.2, 'u53click', 0.4);                                      // the numbers counting down
+    sfx(T.down + 1.0, 'u53click', 0.4);
+    sfx(T.down + 1.8, 'u53click', 0.4);
+    sfx(T.down + 2.6, 'u53click', 0.4);
+    sfx(T.lobby - 0.3, 'u53ding', 0.5);                                      // the lobby
+    sfx(T.lobby, 'u53lopen', 0.5);
+    sfxFade(T.lobby, T.lobby + 1.0, 'u53blift');
+    sfx(T.stop - 0.4, 'u53mlift', 0.5);                                      // M4: one low note under the decision (it plays on under it)
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

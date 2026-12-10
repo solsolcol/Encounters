@@ -1,0 +1,130 @@
+[
+ {
+  "name": "u53bstreet",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "STREET bed: the small Thai town at night (the opening's street, ending A's and D's street beats)"
+ },
+ {
+  "name": "u53broom",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "ROOM bed: his room (play 1, ending A's room 214)"
+ },
+ {
+  "name": "u53bhall",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "CORRIDOR bed: the third and fifth floors (play 2 to 4)"
+ },
+ {
+  "name": "u53blobby",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "LOBBY bed: the lobby after midnight (the opening's glass, the endings' lobby)"
+ },
+ {
+  "name": "u53blift",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "LIFT bed: the car moving (the ride up, the lift film)"
+ },
+ {
+  "name": "u53bdawn",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "DAWN bed: the town at dawn (endings A, B, D)"
+ },
+ {
+  "name": "u53roar",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C)"
+ },
+ {
+  "name": "u53chant",
+  "secs": 12,
+  "loop": true,
+  "takes": 4,
+  "family": "loop",
+  "where": "THE CHANT THROUGH HIM: his wordless chant (the door film, BACK AWAY): refused where a transcriber writes words"
+ },
+ {
+  "name": "u53bang",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "Desmond banging on his door (play 1)"
+ },
+ {
+  "name": "u53rush",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a rush leaving the doorway (BACK AWAY)"
+ },
+ {
+  "name": "u53blow",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "BLOW: his breath out (BACK AWAY)"
+ },
+ {
+  "name": "u53push",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a rush pushed back (BACK AWAY)"
+ },
+ {
+  "name": "u53hit",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a rush that lands (BACK AWAY)"
+ },
+ {
+  "name": "u53btn",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "Desmond pressing the call button again and again (BACK AWAY)"
+ },
+ {
+  "name": "u53bell",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the front desk bell (ending A)"
+ },
+ {
+  "name": "u53horn",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the van's horn at dawn (endings A, D)"
+ }
+]

@@ -15136,7 +15136,12 @@ const ADULT_TAKES = new Set([
   'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4',
   'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'zv52s2',
   'zv52s3', 'zv52s4',
-  /* E5C2 ADULT END */]);
+  /* E5C2 ADULT END */
+  /* E5C3 ADULT BEGIN: v31.0, episode 5 chapter 3 (masters/v31.0/voices/install.py) */
+  'zv53o1', 'zv53o2', 'zv53o3', 'zv53k1', 'zv53u1', 'zv53d1', 'zv53d2', 'zv53l1', 'zv53l2', 'zv53A1',
+  'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B1', 'zv53B2', 'zv53C1', 'zv53C2', 'zv53C3',
+  'zv53C4', 'zv53D1', 'zv53D2', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D',
+  /* E5C3 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
 const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
@@ -15273,7 +15278,12 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'dr52o7', 'dr52o8', 'dr52c1', 'dr52s2', 'dr52s3', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel',
   'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel',
   'am52eb2tel', 'dr52ed2tel',
-  /* E5C2 CAST END */]);
+  /* E5C2 CAST END */
+  /* E5C3 CAST BEGIN: v31.0, episode 5 chapter 3: Desmond, Pim, Auntie Lily, the voice note (masters/v31.0/voices/install.py) */
+  'ds53k1', 'ds53u1', 'ds53u2', 'ds53f1', 'ds53d1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'ds53l1',
+  'pm53A1', 'pm53A2', 'ds53A1', 'ds53A2', 'ds53A3', 'ds53A4', 'ds53A5', 'ly53B1', 'vn53B1', 'ly53B2',
+  'pm53B1', 'ly53B3', 'ds53C1', 'pm53C1', 'ds53D1', 'ds53D2', 'ds53D3', 'ly53D1',
+  /* E5C3 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
    reactions "almost whispering to himself" and they were re-voiced as
@@ -20865,6 +20875,66 @@ const STING_SAMPLE = {
   u52wraith3: ['u52wraith3', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_d, loudest 50 ms -16 dBFS)
   u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
   /* E5C2 FX END */
+  /* E5C3 VOICES BEGIN: v31.0, episode 5 chapter 3's voices (masters/v31.0/voices/install.py) */
+  zv53o1: ['zv53o1', 1], zv53o2: ['zv53o2', 1], zv53o3: ['zv53o3', 1], ds53k1: ['ds53k1', 1], zv53k1: ['zv53k1', 1],
+  zv53u1: ['zv53u1', 1], ds53u1: ['ds53u1', 1], ds53u2: ['ds53u2', 1], ds53f1: ['ds53f1', 1], zv53d1: ['zv53d1', 1],
+  zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1], ds53b1: ['ds53b1', 1], ds53b2: ['ds53b2', 1], ds53b3: ['ds53b3', 1],
+  ds53b4: ['ds53b4', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1], zv53l2: ['zv53l2', 1], zv53A1: ['zv53A1', 1],
+  pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1], zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1],
+  zv53A3: ['zv53A3', 1], ds53A3: ['ds53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1], zv53A5: ['zv53A5', 1],
+  ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1], ly53B2: ['ly53B2', 1],
+  pm53B1: ['pm53B1', 1], zv53B1: ['zv53B1', 1], ly53B3: ['ly53B3', 1], zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1],
+  zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1],
+  ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], ds53D2: ['ds53D2', 1], zv53D2: ['zv53D2', 1], ds53D3: ['ds53D3', 1],
+  ly53D1: ['ly53D1', 1], zv53D3: ['zv53D3', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1], zv53C: ['zv53C', 1],
+  zv53D: ['zv53D', 1],
+  /* E5C3 VOICES END */
+  /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
+  u53bang: ['u53bang', 1],          // fx, 4.01 s, cue ~0.8: Desmond banging on his door (play 1); its hit at 1.48 s
+  u53bdawn: ['u53bdawn', 1],        // bed, 18.13 s, cue ~0.55: DAWN bed: the town at dawn (endings A, B, D) (a loop)
+  u53bell: ['u53bell', 1],          // fx, 1.49 s, cue ~0.8: the front desk bell (ending A); its hit at 0.01 s
+  u53bhall: ['u53bhall', 1],        // bed, 22.13 s, cue ~0.55: CORRIDOR bed: the third and fifth floors (play 2 to 4) (a loop)
+  u53blift: ['u53blift', 1],        // bed, 10.13 s, cue ~0.55: LIFT bed: the car moving (the ride up, the lift film) (a loop)
+  u53blobby: ['u53blobby', 1],      // bed, 22.13 s, cue ~0.55: LOBBY bed: the lobby after midnight (the opening's glass, the endings' lobby) (a loop)
+  u53blow: ['u53blow', 1],          // fx, 1.89 s, cue ~0.8: BLOW: his breath out (BACK AWAY); its hit at 0.1 s
+  u53breath: ['u53breath', 1],      // copy, 3.63 s, cue ~0.8: his breath after a rush lands, and in the lift
+  u53broom: ['u53broom', 1],        // bed, 18.13 s, cue ~0.55: ROOM bed: his room (play 1, ending A's room 214) (a loop)
+  u53bstreet: ['u53bstreet', 1],    // bed, 22.13 s, cue ~0.55: STREET bed: the small Thai town at night (the opening's street, ending A's and D's street beats) (a loop)
+  u53btn: ['u53btn', 1],            // fx, 3.01 s, cue ~0.8: Desmond pressing the call button again and again (BACK AWAY); its hit at 1.95 s
+  u53chant: ['u53chant', 1],        // loop, 11.63 s, cue ~0.7: THE CHANT THROUGH HIM: his wordless chant (the door film, BACK AWAY): refused where a transcriber writes words (a loop)
+  u53click: ['u53click', 1],        // copy, 0.49 s, cue ~0.8: the lift's floor number clicking over
+  u53ding: ['u53ding', 1],          // copy, 3.01 s, cue ~0.8: the lift's ding
+  u53dog: ['u53dog', 1],            // copy, 3.01 s, cue ~0.8: a dog far off (the street at night)
+  u53flick: ['u53flick', 1],        // copy, 1.25 s, cue ~0.8: a light switch
+  u53gecko: ['u53gecko', 1],        // copy, 2.01 s, cue ~0.8: a tokay gecko calling (the street, his room's window)
+  u53heart: ['u53heart', 1],        // copy, 1.01 s, cue ~0.8: his heart in the force (the door, BACK AWAY)
+  u53hit: ['u53hit', 1],            // fx, 1.49 s, cue ~0.8: a rush that lands (BACK AWAY); its hit at 0.05 s
+  u53horn: ['u53horn', 1],          // fx, 2.01 s, cue ~0.8: the van's horn at dawn (endings A, D); its hit at 0.43 s
+  u53keys: ['u53keys', 1],          // copy, 1.09 s, cue ~0.8: the key on its plastic tag
+  u53latch: ['u53latch', 1],        // copy, 2.01 s, cue ~0.8: a room door's lock and swing
+  u53lopen: ['u53lopen', 1],        // copy, 2.49 s, cue ~0.8: the lift doors opening
+  u53lshut: ['u53lshut', 1],        // copy, 2.69 s, cue ~0.8: the lift doors closing
+  u53m1open: ['u53m1open', 1],      // music, 60.01 s, cue ~0.7: M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)
+  u53mback: ['u53mback', 1],        // mbed, 31.29 s, cue ~0.7: M3 Back Away: BACK AWAY (a pulse; a loop cut from its body) (a loop)
+  u53mcard: ['u53mcard', 1],        // music, 35.01 s, cue ~0.7: M9 the lesson card
+  u53mendA: ['u53mendA', 1],        // music, 50.01 s, cue ~0.7: M5 ending A (relief, dawn)
+  u53mendB: ['u53mendB', 1],        // music, 50.01 s, cue ~0.7: M6 ending B (tender, tired)
+  u53mendC: ['u53mendC', 1],        // music, 50.01 s, cue ~0.7: M7 ending C (cold, shaken)
+  u53mendD: ['u53mendD', 1],        // music, 50.01 s, cue ~0.7: M8 ending D (bright, then sour)
+  u53mlift: ['u53mlift', 1],        // music, 20.01 s, cue ~0.7: M4 The Lift: one low note under the decision
+  u53moto: ['u53moto', 1],          // copy, 3.32 s, cue ~0.8: a motorbike passing (the opening's street)
+  u53motor: ['u53motor', 1],        // copy, 5.01 s, cue ~0.8: the lift's motor starting
+  u53mwalk: ['u53mwalk', 1],        // mbed, 37.19 s, cue ~0.7: M2 The Walk Up: play 2 and 3, the corridors (slow dread; a loop cut from its body) (a loop)
+  u53mynah: ['u53mynah', 1],        // copy, 4.01 s, cue ~0.8: mynahs at dawn (endings A, B, D)
+  u53ping: ['u53ping', 1],          // copy, 0.49 s, cue ~0.8: a message arriving (ending B, D)
+  u53push: ['u53push', 1],          // fx, 2.49 s, cue ~0.8: a rush pushed back (BACK AWAY); its hit at 0.89 s
+  u53roar: ['u53roar', 1],          // loop, 11.63 s, cue ~0.7: THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C) (a loop)
+  u53rush: ['u53rush', 1],          // fx, 2.89 s, cue ~0.8: a rush leaving the doorway (BACK AWAY); its hit at 1.09 s
+  u53step: ['u53step', 1],          // copy, 4.05 s, cue ~0.8: a step on tile
+  u53tap: ['u53tap', 1],            // copy, 2.49 s, cue ~0.8: his thumbs on the phone (ending B's message)
+  u53tbell: ['u53tbell', 1],        // copy, 5.01 s, cue ~0.8: a temple bell far off (dawn)
+  u53tube: ['u53tube', 1],          // copy, 2.01 s, cue ~0.8: a fluorescent tube's buzz and flicker
+  /* E5C3 FX END */
 };
 /* Which kinds the synth below can actually fake. Everything else in
    STING_SAMPLE is sample-only: if its buffer is not decoded yet it stays

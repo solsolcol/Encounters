@@ -383,7 +383,7 @@
       lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
     };
     const back = { on: false, live: false, q: 53, next: 0, rush: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
-                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, floor: 1, tubesK: [] };
+                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, floor: 1, tubesK: [], num: 'G', said: new Set() };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
     const DOOR508 = () => ({ x: FL5.x + COR.x1, z: FL5.z + doorZ(3) });
     function retreatBegin() {
@@ -401,12 +401,18 @@
     }
     function backStart() {
       Object.assign(back, { on: true, live: true, q: 53, rush: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
-                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0 });
+                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
       back.next = back.t + 1.6;
       play.busy = false;
       blowButton(true);
       if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.lift5); }
-      sayFrom(cast.desmond, 'ds53b1');                           // "Brother! It's coming! ..."
+    }
+    /* DESMOND AT THE LIFT calls the numbers as they climb, once each (the plan's 6): on two, on three, as it opens; and the
+       homage once, frightened, after the first rush that reaches them (captioned, the Pali over its meaning: chantCaps) */
+    function backSay(name) {
+      if (back.said.has(name)) return; back.said.add(name);
+      const P = cast.desmond, pan = P && P.group ? panTo(P.group.position.x, P.group.position.z) : 0;
+      if (name === 'ds53b4') queueLine(name, () => chantCaps(kit, 'ds53b4'), 1, pan); else sayFrom(P, name);
     }
     /* BLOW's icon: a breath going out, three strokes of air (drawn here, as episode 4 chapter 5's SMELL) */
     const blowIcon = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
@@ -440,7 +446,6 @@
         back.next = back.t + gapNext();
         sfx53('u53push', 0.7, panTo(DOOR508().x, DOOR508().z));
         if (back.atLift >= 0) back.rushesAtLift++;
-        if (cast.desmond && back.blown === 2) sayFrom(cast.desmond, 'ds53b2');   // "Brother...!" (once)
       }
       return true;
     }
@@ -452,11 +457,14 @@
       if (kit && kit.press) { kit.press(0.55, { secs: 0.12 }); const run = play.run; after(0.7, () => { if (live(run) && kit.press) kit.press(0, { secs: 0.9 }); }); }
       if (kit && kit.buzz) kit.buzz([90, 40, 120]);
       sfx53('u53hit', 0.85, 0);
+      sfx53('u53heart', 0.55, 0);
+      { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
       const san = kit && kit.stat ? kit.stat('sanity') : 100, cost = hard ? BK.costIn : BK.cost;
       /* (it cannot be lost: never under 25 from this) */
       if (kit && kit.award && Number.isFinite(san) && san > 25) kit.award('sanity', -Math.min(cost, san - 25), { minigame: true });
       if (back.atLift >= 0) back.rushesAtLift++;
       back.next = back.t + gapNext();
+      if (back.landed === 1) backSay('ds53b4');                // "Namo tassa bhagavato ..." (once)
     }
     function backTick(wdt) {
       if (!back.on || getState() !== 'play') return;
@@ -486,12 +494,19 @@
         WORLD.tubeK(5, i, k); }
       /* the lift: its numbers climb as he backs away; at its doors, they open once two more rushes have come (12 s at most) */
       const prog = c01((z - (FL5.z + doorZ(3) + 2.0)) / (BK.lift.at - (FL5.z + doorZ(3) + 2.0)));
-      WORLD.liftNum(prog < 0.25 ? 'G' : prog < 0.45 ? '1' : prog < 0.65 ? '2' : prog < 0.85 ? '3' : '4', 1);
+      const num = prog < 0.25 ? 'G' : prog < 0.45 ? '1' : prog < 0.65 ? '2' : prog < 0.85 ? '3' : '4';
+      if (!back.liftOpen) WORLD.liftNum(num, 1);
+      if (num !== back.num) { back.num = num;
+        if (num === '2') backSay('ds53b1');                        // "Brother, it's coming! It's on two!"
+        else if (num === '3') backSay('ds53b2'); }                 // "Three... four..."
       if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
         back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1;
+        backSay('ds53b3');                                         // "Come, come! It's here!"
         if (kit) { kit.objective(W.objInLift); kit.waypoint(SPOT.lift5); }
       }
+      /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
+      if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
       /* (it cannot be lost: low on Sanity the rushes ease) */
       const san = kit && kit.stat ? kit.stat('sanity') : 100;
       BK.speed = Number.isFinite(san) && san < 35 ? 5.0 : 7.0;
@@ -625,7 +640,18 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); }
-    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); if (st !== 'cine') WORLD.fanAt(wallClock.t); }
+    /* AMBIENT ONE-SHOTS one at a time from a seeded stream on the chapter clock (v21.13): panned, quieter while anyone
+       speaks, only in the phases they fit (the town through his window; a tube's buzz in the corridors); storyReset
+       rewinds the stream */
+    const AMB = { q: 531, next: 4, room: [['u53gecko', 0.4], ['u53moto', 0.28], ['u53dog', 0.22]], knock: [['u53tube', 0.28]], fifth: [['u53tube', 0.32]] };
+    const ambRnd = () => ((AMB.q = (AMB.q * 9301 + 49297) % 233280) / 233280);
+    function ambTick(st) {
+      if (st !== 'play' || !phase || !AMB[phase] || dayClock.t < AMB.next) return;
+      const L = AMB[phase], s = L[Math.floor(ambRnd() * L.length) % L.length];
+      sfx53(s[0], s[1] * (lineBusy() ? 0.5 : 1), phase === 'room' ? 0.55 : (ambRnd() * 2 - 1) * 0.6);
+      AMB.next = dayClock.t + 7 + ambRnd() * 8;
+    }
+    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); if (st !== 'cine') WORLD.fanAt(wallClock.t); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
@@ -662,7 +688,8 @@
       if (kit && kit.captions) kit.captions(null);
       playClear();
       door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
-      Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0 });
+      Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0, btn: 0 });
+      AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');
     }
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, held: FL.held.size,

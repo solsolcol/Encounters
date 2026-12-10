@@ -1,0 +1,56 @@
+[
+ {
+  "name": "u53m1open",
+  "secs": 60,
+  "takes": 2,
+  "where": "M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)"
+ },
+ {
+  "name": "u53mwalk",
+  "secs": 45,
+  "takes": 2,
+  "where": "M2 The Walk Up: play 2 and 3, the corridors (slow dread; a loop cut from its body)"
+ },
+ {
+  "name": "u53mback",
+  "secs": 40,
+  "takes": 2,
+  "where": "M3 Back Away: BACK AWAY (a pulse; a loop cut from its body)"
+ },
+ {
+  "name": "u53mlift",
+  "secs": 20,
+  "takes": 2,
+  "where": "M4 The Lift: one low note under the decision"
+ },
+ {
+  "name": "u53mendA",
+  "secs": 50,
+  "takes": 2,
+  "where": "M5 ending A (relief, dawn)"
+ },
+ {
+  "name": "u53mendB",
+  "secs": 50,
+  "takes": 2,
+  "where": "M6 ending B (tender, tired)"
+ },
+ {
+  "name": "u53mendC",
+  "secs": 50,
+  "takes": 2,
+  "where": "M7 ending C (cold, shaken)"
+ },
+ {
+  "name": "u53mendD",
+  "secs": 50,
+  "takes": 2,
+  "where": "M8 ending D (bright, then sour)"
+ },
+ {
+  "name": "u53mcard",
+  "secs": 35,
+  "takes": 2,
+  "where": "M9 the lesson card"
+ }
+]

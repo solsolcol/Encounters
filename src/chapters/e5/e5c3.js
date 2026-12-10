@@ -77,22 +77,22 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 0 of 56 MEASURED from their takes; the other 56 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 56 of 56 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv53o1': 3.91, 'zv53o2': 9.57, 'zv53o3': 3.04, 'zv53k1': 2.61, 'zv53u1': 1.74, 'zv53d1': 4.35, 'zv53d2': 4.35,
-    'zv53l1': 3.91, 'zv53l2': 5.22, 'zv53A1': 4.78, 'zv53A2': 1.3, 'zv53A3': 3.48, 'zv53A4': 10, 'zv53A5': 0.87,
-    'zv53A6': 3.48, 'zv53B1': 6.96, 'zv53B2': 8.7, 'zv53C1': 1.74, 'zv53C2': 6.96, 'zv53C3': 1.3, 'zv53C4': 6.09,
-    'zv53D1': 2.17, 'zv53D2': 0.87, 'zv53D3': 3.91, 'zv53A': 3.48, 'zv53B': 3.48, 'zv53C': 2.61, 'zv53D': 3.91,
+    'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53k1': 2.41, 'zv53u1': 1.59, 'zv53d1': 3.29, 'zv53d2': 3.13,
+    'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89, 'zv53A4': 7.61, 'zv53A5': 0.65,
+    'zv53A6': 3.19, 'zv53B1': 17.13, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65, 'zv53C3': 1.53, 'zv53C4': 5.77,
+    'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D3': 3.61, 'zv53A': 3.29, 'zv53B': 2.01, 'zv53C': 1.85, 'zv53D': 2.09,
     /* Desmond */
-    'ds53k1': 6.09, 'ds53u1': 16.96, 'ds53u2': 5.22, 'ds53f1': 4.35, 'ds53d1': 0.43, 'ds53b1': 2.61, 'ds53b2': 0.87,
-    'ds53b3': 1.74, 'ds53b4': 2.17, 'ds53l1': 1.74, 'ds53A1': 3.48, 'ds53A2': 1.74, 'ds53A3': 1.74, 'ds53A4': 3.48,
-    'ds53A5': 0.87, 'ds53C1': 1.74, 'ds53D1': 1.3, 'ds53D2': 1.74, 'ds53D3': 2.61,
+    'ds53k1': 5.88, 'ds53u1': 14.81, 'ds53u2': 3.42, 'ds53f1': 2.49, 'ds53d1': 0.8, 'ds53b1': 2.38, 'ds53b2': 2.16,
+    'ds53b3': 1.64, 'ds53b4': 5.69, 'ds53l1': 1.89, 'ds53A1': 2.41, 'ds53A2': 2.15, 'ds53A3': 1.85, 'ds53A4': 3.7,
+    'ds53A5': 0.75, 'ds53C1': 1.44, 'ds53D1': 1.96, 'ds53D2': 2.17, 'ds53D3': 2.57,
     /* Pim */
-    'pm53A1': 2.17, 'pm53A2': 7.83, 'pm53B1': 2.61, 'pm53C1': 2.61,
+    'pm53A1': 3.21, 'pm53A2': 8.65, 'pm53B1': 2.09, 'pm53C1': 2.01,
     /* Auntie Lily */
-    'ly53B1': 6.96, 'ly53B2': 5.65, 'ly53B3': 4.35, 'ly53D1': 7.39,
+    'ly53B1': 5.29, 'ly53B2': 5.13, 'ly53B3': 4.65, 'ly53D1': 5.93,
     /* A devotee (a voice note) */
-    'vn53B1': 3.48
+    'vn53B1': 3.29
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -172,17 +172,17 @@
      Timed on the take's breaths from the line's own start once it is voiced (kit.captions, the thirtieth seam) */
   const CHANTS = {
     'ds53b4': [
-      ["Namo tassa bhagavato arahato sammā-sambuddhassa.", "Homage to the Blessed One, the Worthy One, the Rightly Self-awakened One."]
+      ["Namo tassa bhagavato arahato sammā-sambuddhassa.", "Homage to the Blessed One, the Worthy One, the Rightly Self-awakened One.", 0.06]
     ],
     'zv53B1': [
-      ["Iti pi so bhagavā arahaṃ sammā-sambuddho,", "He is a Blessed One, a Worthy One, a Rightly Self-awakened One,"],
-      ["Vijjā-caraṇa-sampanno sugato lokavidū,", "consummate in knowledge & conduct, one who has gone the good way, knower of the cosmos,"],
-      ["Anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ’ti.", "unexcelled trainer of those who can be taught, teacher of human & divine beings; awakened; blessed."]
+      ["Iti pi so bhagavā arahaṃ sammā-sambuddho,", "He is a Blessed One, a Worthy One, a Rightly Self-awakened One,", 0.12],
+      ["Vijjā-caraṇa-sampanno sugato lokavidū,", "consummate in knowledge & conduct, one who has gone the good way, knower of the cosmos,", 4.88],
+      ["Anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ’ti.", "unexcelled trainer of those who can be taught, teacher of human & divine beings; awakened; blessed.", 9.58]
     ]
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set([]);
+  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'ds53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ds: "Desmond", pm: "Pim", ly: "Auntie Lily", vn: "A devotee" };
   /* LINES END */
@@ -325,7 +325,7 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx53: SND53), so a beat never waits on a sound that is not there */
-  const U53_SOUNDS = [];
+  const U53_SOUNDS = ['u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53keys', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mcard', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53step', 'u53tap', 'u53tbell', 'u53tube'];
   const SND53 = new Set(U53_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
      and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,
@@ -6407,7 +6407,7 @@
       lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
     };
     const back = { on: false, live: false, q: 53, next: 0, rush: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
-                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, floor: 1, tubesK: [] };
+                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, floor: 1, tubesK: [], num: 'G', said: new Set() };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
     const DOOR508 = () => ({ x: FL5.x + COR.x1, z: FL5.z + doorZ(3) });
     function retreatBegin() {
@@ -6425,12 +6425,18 @@
     }
     function backStart() {
       Object.assign(back, { on: true, live: true, q: 53, rush: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
-                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0 });
+                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
       back.next = back.t + 1.6;
       play.busy = false;
       blowButton(true);
       if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.lift5); }
-      sayFrom(cast.desmond, 'ds53b1');                           // "Brother! It's coming! ..."
+    }
+    /* DESMOND AT THE LIFT calls the numbers as they climb, once each (the plan's 6): on two, on three, as it opens; and the
+       homage once, frightened, after the first rush that reaches them (captioned, the Pali over its meaning: chantCaps) */
+    function backSay(name) {
+      if (back.said.has(name)) return; back.said.add(name);
+      const P = cast.desmond, pan = P && P.group ? panTo(P.group.position.x, P.group.position.z) : 0;
+      if (name === 'ds53b4') queueLine(name, () => chantCaps(kit, 'ds53b4'), 1, pan); else sayFrom(P, name);
     }
     /* BLOW's icon: a breath going out, three strokes of air (drawn here, as episode 4 chapter 5's SMELL) */
     const blowIcon = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
@@ -6464,7 +6470,6 @@
         back.next = back.t + gapNext();
         sfx53('u53push', 0.7, panTo(DOOR508().x, DOOR508().z));
         if (back.atLift >= 0) back.rushesAtLift++;
-        if (cast.desmond && back.blown === 2) sayFrom(cast.desmond, 'ds53b2');   // "Brother...!" (once)
       }
       return true;
     }
@@ -6476,11 +6481,14 @@
       if (kit && kit.press) { kit.press(0.55, { secs: 0.12 }); const run = play.run; after(0.7, () => { if (live(run) && kit.press) kit.press(0, { secs: 0.9 }); }); }
       if (kit && kit.buzz) kit.buzz([90, 40, 120]);
       sfx53('u53hit', 0.85, 0);
+      sfx53('u53heart', 0.55, 0);
+      { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
       const san = kit && kit.stat ? kit.stat('sanity') : 100, cost = hard ? BK.costIn : BK.cost;
       /* (it cannot be lost: never under 25 from this) */
       if (kit && kit.award && Number.isFinite(san) && san > 25) kit.award('sanity', -Math.min(cost, san - 25), { minigame: true });
       if (back.atLift >= 0) back.rushesAtLift++;
       back.next = back.t + gapNext();
+      if (back.landed === 1) backSay('ds53b4');                // "Namo tassa bhagavato ..." (once)
     }
     function backTick(wdt) {
       if (!back.on || getState() !== 'play') return;
@@ -6510,12 +6518,19 @@
         WORLD.tubeK(5, i, k); }
       /* the lift: its numbers climb as he backs away; at its doors, they open once two more rushes have come (12 s at most) */
       const prog = c01((z - (FL5.z + doorZ(3) + 2.0)) / (BK.lift.at - (FL5.z + doorZ(3) + 2.0)));
-      WORLD.liftNum(prog < 0.25 ? 'G' : prog < 0.45 ? '1' : prog < 0.65 ? '2' : prog < 0.85 ? '3' : '4', 1);
+      const num = prog < 0.25 ? 'G' : prog < 0.45 ? '1' : prog < 0.65 ? '2' : prog < 0.85 ? '3' : '4';
+      if (!back.liftOpen) WORLD.liftNum(num, 1);
+      if (num !== back.num) { back.num = num;
+        if (num === '2') backSay('ds53b1');                        // "Brother, it's coming! It's on two!"
+        else if (num === '3') backSay('ds53b2'); }                 // "Three... four..."
       if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
         back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1;
+        backSay('ds53b3');                                         // "Come, come! It's here!"
         if (kit) { kit.objective(W.objInLift); kit.waypoint(SPOT.lift5); }
       }
+      /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
+      if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
       /* (it cannot be lost: low on Sanity the rushes ease) */
       const san = kit && kit.stat ? kit.stat('sanity') : 100;
       BK.speed = Number.isFinite(san) && san < 35 ? 5.0 : 7.0;
@@ -6649,7 +6664,18 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); }
-    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); if (st !== 'cine') WORLD.fanAt(wallClock.t); }
+    /* AMBIENT ONE-SHOTS one at a time from a seeded stream on the chapter clock (v21.13): panned, quieter while anyone
+       speaks, only in the phases they fit (the town through his window; a tube's buzz in the corridors); storyReset
+       rewinds the stream */
+    const AMB = { q: 531, next: 4, room: [['u53gecko', 0.4], ['u53moto', 0.28], ['u53dog', 0.22]], knock: [['u53tube', 0.28]], fifth: [['u53tube', 0.32]] };
+    const ambRnd = () => ((AMB.q = (AMB.q * 9301 + 49297) % 233280) / 233280);
+    function ambTick(st) {
+      if (st !== 'play' || !phase || !AMB[phase] || dayClock.t < AMB.next) return;
+      const L = AMB[phase], s = L[Math.floor(ambRnd() * L.length) % L.length];
+      sfx53(s[0], s[1] * (lineBusy() ? 0.5 : 1), phase === 'room' ? 0.55 : (ambRnd() * 2 - 1) * 0.6);
+      AMB.next = dayClock.t + 7 + ambRnd() * 8;
+    }
+    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); if (st !== 'cine') WORLD.fanAt(wallClock.t); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
@@ -6686,7 +6712,8 @@
       if (kit && kit.captions) kit.captions(null);
       playClear();
       door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
-      Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0 });
+      Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0, btn: 0 });
+      AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');
     }
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, held: FL.held.size,
@@ -7185,12 +7212,16 @@
        D  "Go back up and clear it. I pushed it back once already."  up again; into 508; the light on, an ordinary room; the
           lobby; the breakfast corner and the group's messages
      Then the engine's line under the card (zv53A to zv53D: the plan's 7) and the lesson card (DATA.core: the plan's 9).
-     EVERY CLOCK is built by tl() from SECS (v5.15). Until a take lands, each line is SHOWN as a caption on its provisional
-     length (capAt); once voiced, its literal cue takes the caption's place (v10.2), none past the film's last track (v12.3). */
-  /* a line shown where captions go, on its own length (a step: a seek, a skip and a slow phone land on the same words) */
-  function capAt(api, t, name) {
-    const L = LINES[name]; if (!L) { console.warn('e5c3: no line ' + name); return; }
-    api.step(t, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: (SECS[name] || 2.5) + 0.3, text: L[2], sub: WHO[L[0]] || '' }]); });
+     EVERY CLOCK is built by tl() from SECS (v5.15); every line a literal cue the warm scan can read (v10.2), none past the
+     film's last track (v12.3). */
+  /* A CHANT'S WORDS where captions go, the Pali as said over its meaning (v21.31), from the line's own start, each line of
+     it at the second its breath begins in the take (CHANTS' third value, voices/chantcaps.py), else sharing the take by
+     length; on wall time from the call, as the voice runs (the thirtieth seam) */
+  function chantCaps(kit, name) {
+    const C = CHANTS[name]; if (!C || !kit || !kit.captions) return;
+    const L = SECS[name] || 2.5, n = C.reduce((a, c) => a + c[0].length, 0) || 1; let acc = 0;
+    const at = C.map(c => { const a = Number.isFinite(c[2]) ? c[2] : L * acc / n; acc += c[0].length; return a; });
+    kit.captions(C.map((c, i) => ({ at: at[i], end: i + 1 < C.length ? at[i + 1] : L + 0.4, text: c[0], sub: c[1] })));
   }
   const END53 = {
     A: (() => { const T = tl(0.6, [['zv53A1', 0.4], ['pm53A1', 0.4], ['pm53A2', 0.5], ['ds53A1', 0.3], ['zv53A2', 0.6], ['@r214'], [1.2], ['ds53A2', 0.4],
@@ -7203,30 +7234,154 @@
     D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [2.0], ['@room'], [4.0], ['@still'], [1.2], ['@lit'], [2.4], ['@lobby'], [0.6],
                                    ['ds53D2', 0.3], ['zv53D2', 0.6], ['ds53D3', 0.8], ['@morning'], [3.0], ['ly53D1', 0.8], ['zv53D3', 1.0], ['@black']]); T.end = T.black + 1.6; return T; })()
   };
-  const END_LINES = {
-    A: ['zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'ds53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6'],
-    B: ['ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2'],
-    C: ['ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4'],
-    D: ['ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3']
-  };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END53[k]); F.begin(api, s); return F; }
-  function endScene(k) {
-    return function (c, s, api) {
-      const { tr, step, fade, rawK } = api, T = END53[k]; let F = null;
+  /* every ending's run (its world, its picture's clock, its fades, the chant's words in B): the four scenes below call it,
+     each with its own lines and sounds as LITERAL cues in its own source, which is what the engine reads to warm a scene's
+     sounds before the decision (v10.2) */
+  function endRun(k, c, s, api) {
+      const { tr, step, sfx, sfxFade, fade, rawK } = api, T = END53[k]; let F = null;
       step(0, () => { F = endBegin(k, api, s); });
       tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
       fade(0, 0.6, 1, 0);
-      for (const n of END_LINES[k]) capAt(api, T[n], n);
+      if (k === 'B') step(T.zv53B1, () => chantCaps(api.kit, 'zv53B1'));
       fade(T.black, T.end - 0.2, 0, 1);
       step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });
       c.keepFade = true; c.endFade = 1;
-    };
   }
-  const scEndA = endScene('A'), scEndB = endScene('B'), scEndC = endScene('C'), scEndD = endScene('D');
+  function scEndA(c, s, api) {
+    const { sfx, sfxFade } = api, T = END53.A, fadeOut = sfxFade;
+    endRun('A', c, s, api);
+    sfx(0.1, 'u53blobby', 0.35);                                             // the lobby after midnight
+    sfx(0.3, 'u53mendA', 0.4);                                               // M5: relief, by dawn
+    sfx(T.zv53A1 - 0.7, 'u53bell', 0.5);                                     // the desk bell
+    sfx(T.zv53A1, 'zv53A1', 1);                                              // "Sorry, miss. Room five oh eight. Can we change his room?"
+    sfx(T.pm53A1, 'pm53A1', 1);                                              // "Two one four. Second floor."
+    sfx(T.pm53A2, 'pm53A2', 1);                                              // "Five oh eight I close tonight. ..."
+    sfx(T.ds53A1 - 0.4, 'u53keys', 0.5);                                     // the new key on the counter
+    sfx(T.ds53A1, 'ds53A1', 1);                                              // "Brother, you're not going back up there, right?"
+    sfx(T.zv53A2, 'zv53A2', 1);                                              // "No. No need."
+    sfx(T.r214 - 0.2, 'u53latch', 0.45);                                     // room 214's door
+    fadeOut(T.r214, T.r214 + 1.2, 'u53blobby');
+    sfx(T.r214 + 0.3, 'u53broom', 0.35);
+    sfx(T.ds53A2, 'ds53A2', 1);                                              // "Thank you, brother. Really."
+    sfx(T.zv53A3, 'zv53A3', 1);                                              // "Go and sleep. Van is at six thirty."
+    sfx(T.ds53A3, 'ds53A3', 1);                                              // "No toothbrush also can."
+    sfx(T.window + 0.5, 'u53gecko', 0.35);                                   // the gecko outside his window
+    sfx(T.zv53A4, 'zv53A4', 1);                                              // "There was no reason to challenge whatever was in there. ..."
+    fadeOut(T.dawn - 0.6, T.dawn + 0.8, 'u53broom');
+    sfx(T.dawn - 0.4, 'u53bdawn', 0.4);                                      // dawn: mynahs, a broom, the van idling
+    sfx(T.dawn + 0.6, 'u53mynah', 0.4);
+    sfx(T.dawn + 2.0, 'u53tbell', 0.35);                                     // a temple bell far off
+    sfx(T.ds53A4, 'ds53A4', 1);                                              // "Brother. Last night. The chanting. That was you?"
+    sfx(T.zv53A5, 'zv53A5', 1);                                              // "Not really."
+    sfx(T.ds53A5, 'ds53A5', 1);                                              // "Then who?"
+    sfx(T.zv53A6, 'zv53A6', 1);                                              // "Some things stay between me and my teacher."
+    sfx(T.walk + 0.6, 'u53horn', 0.5);                                       // the van, waiting
+    fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendA');
+    fadeOut(T.black, T.end - 0.1, 'u53bdawn');
+    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
+  }
+  function scEndB(c, s, api) {
+    const { sfx, sfxFade } = api, T = END53.B, fadeOut = sfxFade;
+    endRun('B', c, s, api);
+    sfx(0.1, 'u53blobby', 0.35);                                             // the lobby: his room changed
+    sfx(0.3, 'u53mendB', 0.4);                                               // M6: tender, tired
+    sfx(T.change + 0.6, 'u53keys', 0.5);
+    fadeOut(T.phone - 0.5, T.phone + 0.8, 'u53blobby');
+    sfx(T.phone - 0.3, 'u53broom', 0.3);                                     // his new room
+    sfx(T.phone + 0.2, 'u53tap', 0.5);                                       // his message to the group
+    sfx(T.ly53B1 - 0.6, 'u53ping', 0.45);                                    // the replies come in
+    sfx(T.ly53B1, 'ly53B1', 1);                                              // "Brother ah, what happened? ..."
+    sfx(T.vn53B1 - 0.5, 'u53ping', 0.45);
+    sfx(T.vn53B1, 'vn53B1', 1);                                              // "My amulet I leave in Singapore leh. How?"
+    sfx(T.ly53B2 - 0.7, 'u53latch', 0.45);                                   // Auntie Lily at his door
+    sfx(T.ly53B2, 'ly53B2', 1);                                              // "Brother, sorry. Can I sit with you downstairs? ..."
+    fadeOut(T.lobby - 0.5, T.lobby + 0.8, 'u53broom');
+    sfx(T.lobby - 0.3, 'u53blobby', 0.3);                                    // the lobby at one in the morning
+    sfx(T.pm53B1, 'pm53B1', 1);                                              // "I make Milo for the aunties."
+    sfx(T.zv53B1, 'zv53B1', 1);                                              // the Itipiso, led softly (captioned: chantCaps)
+    fadeOut(T.dawn - 0.6, T.dawn + 1.0, 'u53blobby');
+    sfx(T.dawn - 0.4, 'u53bdawn', 0.4);                                      // dawn
+    sfx(T.dawn + 0.8, 'u53mynah', 0.4);
+    sfx(T.ly53B3, 'ly53B3', 1);                                              // "Next time you tell us earlier, okay? Then everybody bring."
+    sfx(T.zv53B2, 'zv53B2', 1);                                              // "Protection is not about going looking for encounters; ..."
+    fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendB');
+    fadeOut(T.black, T.end - 0.1, 'u53bdawn');
+    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
+  }
+  function scEndC(c, s, api) {
+    const { sfx, sfxFade } = api, T = END53.C, fadeOut = sfxFade;
+    endRun('C', c, s, api);
+    sfx(0.1, 'u53blobby', 0.3);                                              // the lobby
+    sfx(0.3, 'u53mendC', 0.4);                                               // M7: cold, shaken
+    sfx(T.ds53C1, 'ds53C1', 1);                                              // "Brother, you're going back?"
+    sfx(T.zv53C1, 'zv53C1', 1);                                              // "Wait for me here."
+    sfx(T.up - 0.2, 'u53lshut', 0.5);                                        // up again
+    fadeOut(T.up, T.up + 1.0, 'u53blobby');
+    sfx(T.up + 0.4, 'u53blift', 0.35);
+    sfx(T.door - 0.4, 'u53ding', 0.45);                                      // the fifth floor
+    sfx(T.door - 0.1, 'u53lopen', 0.45);
+    fadeOut(T.door, T.door + 0.8, 'u53blift');
+    sfx(T.door + 0.2, 'u53bhall', 0.35);
+    sfx(T.door + 0.6, 'u53latch', 0.5);                                      // 508 opened again
+    sfx(T.zv53C2, 'zv53C2', 1);                                              // "Whoever is in here. We didn't come to disturb you. ..."
+    sfx(T.hit - 0.2, 'u53rush', 0.85);                                       // it comes harder
+    sfx(T.hit, 'u53roar', 0.7);
+    sfx(T.hit + 0.15, 'u53hit', 0.85);
+    sfx(T.hit + 0.5, 'u53heart', 0.6);
+    sfx(T.back - 0.3, 'u53lshut', 0.6);                                      // back into the lift
+    fadeOut(T.back - 0.2, T.back + 0.3, 'u53roar');
+    fadeOut(T.back - 0.2, T.back + 0.6, 'u53bhall');
+    sfx(T.back + 0.3, 'u53breath', 0.6);
+    sfx(T.lobby - 0.3, 'u53ding', 0.45);                                     // the lobby
+    sfx(T.lobby, 'u53lopen', 0.45);
+    sfx(T.lobby + 0.3, 'u53blobby', 0.3);
+    sfx(T.pm53C1, 'pm53C1', 1);                                              // "Your room also want to change?"
+    sfx(T.zv53C3, 'zv53C3', 1);                                              // "No. I'm okay."
+    sfx(T.zv53C4, 'zv53C4', 1);                                              // "Some presences may be hostile. ..."
+    fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendC');
+    fadeOut(T.black, T.end - 0.1, 'u53blobby');
+    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
+  }
+  function scEndD(c, s, api) {
+    const { sfx, sfxFade } = api, T = END53.D, fadeOut = sfxFade;
+    endRun('D', c, s, api);
+    sfx(0.1, 'u53blobby', 0.3);                                              // the lobby
+    sfx(0.3, 'u53mendD', 0.4);                                               // M8: bright, then sour
+    sfx(T.ds53D1, 'ds53D1', 1);                                              // "Brother, please, don't..."
+    sfx(T.zv53D1, 'zv53D1', 1);                                              // "Wait here. I'll be quick."
+    sfx(T.up - 0.2, 'u53lshut', 0.5);                                        // up again
+    fadeOut(T.up, T.up + 1.0, 'u53blobby');
+    sfx(T.up + 0.4, 'u53blift', 0.35);
+    sfx(T.room - 0.4, 'u53ding', 0.45);
+    sfx(T.room - 0.1, 'u53lopen', 0.45);
+    fadeOut(T.room, T.room + 0.8, 'u53blift');
+    sfx(T.room + 0.2, 'u53bhall', 0.35);
+    sfx(T.room + 0.8, 'u53latch', 0.5);                                      // into 508
+    sfx(T.room + 1.4, 'u53broom', 0.3);                                      // an ordinary room: its unit rattling
+    sfx(T.lit - 0.1, 'u53flick', 0.5);                                       // the light on
+    fadeOut(T.lobby - 0.8, T.lobby, 'u53broom');
+    fadeOut(T.lobby - 0.8, T.lobby, 'u53bhall');
+    sfx(T.lobby - 0.3, 'u53ding', 0.45);                                     // the lobby
+    sfx(T.lobby, 'u53lopen', 0.45);
+    sfx(T.lobby + 0.3, 'u53blobby', 0.3);
+    sfx(T.ds53D2, 'ds53D2', 1);                                              // "So... it's gone already?"
+    sfx(T.zv53D2, 'zv53D2', 1);                                              // "It's quiet."
+    sfx(T.ds53D3, 'ds53D3', 1);                                              // "Brother... can I still change room?"
+    fadeOut(T.morning - 0.6, T.morning + 1.0, 'u53blobby');
+    sfx(T.morning - 0.4, 'u53bdawn', 0.35);                                  // the breakfast corner, morning
+    sfx(T.ly53D1 - 0.6, 'u53ping', 0.45);                                    // the group's messages
+    sfx(T.ly53D1, 'ly53D1', 1);                                              // "Brother, after the trip can you come my office? ..."
+    sfx(T.zv53D3, 'zv53D3', 1);                                              // "Cultivation is not about proving how powerful you are."
+    fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendD');
+    fadeOut(T.black, T.end - 0.1, 'u53bdawn');
+    sfx(T.black - 0.6, 'u53mcard', 0.45);                                    // M9 under the cards that follow
+  }
+
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v31.0/parts/z_tail.js:
      the plan's 5 and 10): the opening, the door and the lift; their pictures are the stage's (c_yfilm.js, reached as
      api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a measured take moves everything after it
-     (v5.15). Until a take lands each line is SHOWN as a caption (y_endings.js capAt); once voiced, its literal cue (v10.2) */
+     (v5.15). Every line a literal cue the warm scan can read (v10.2), none past its film's last track (v12.3) */
 
   /* THE OPENING · "Two Stars" (the plan's 5, beat 1): his voice over black; the street at night, the hotel, the spirit
      house; through the glass, the lobby; the lift; his room; the window and the far chedi; play in his room */
@@ -7237,11 +7392,32 @@
     return T;
   })();
   function intro(c, s, api) {
-    const { tr, step, fade, rawK, stage } = api, T = OP53, F = stage.films.films.open(T);
+    const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = OP53, F = stage.films.films.open(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(T.street, T.street + 1.2, 1, 0);                                   // (black, his voice, then the picture)
-    for (const n of ['zv53o1', 'zv53o2', 'zv53o3']) capAt(api, T[n], n);
+    /* M1 from the black's first second, under his first line (v21.13: music under every film; e5c2's R61) */
+    sfx(0.3, 'u53m1open', 0.5);                                              // M1 Two Stars: an ordinary night far from home
+    sfx(T.zv53o1, 'zv53o1', 1);                                              // "By then I had been cultivating for ten years."
+    /* THE STREET AT NIGHT: the town's own sounds, then the lobby through the glass, the lift, his room */
+    sfx(T.street - 0.6, 'u53bstreet', 0.4);                                  // the town at night: gecko, insects, a far karaoke
+    sfx(T.street + 1.2, 'u53moto', 0.45);                                    // a motorbike passing
+    sfx(T.spirit + 0.4, 'u53gecko', 0.45);                                   // the gecko by the spirit house
+    sfx(T.spirit + 2.6, 'u53dog', 0.3);                                      // a dog far off
+    sfx(T.glass - 0.3, 'u53blobby', 0.35);                                   // the lobby through the glass
+    sfxFade(T.glass, T.glass + 1.6, 'u53bstreet');
+    sfx(T.lift - 0.3, 'u53ding', 0.45);                                      // the lift arrives
+    sfx(T.lift + 0.1, 'u53lopen', 0.45);
+    sfx(T.lift + 0.9, 'u53blift', 0.35);                                     // the car going up
+    sfxFade(T.lift, T.lift + 1.2, 'u53blobby');
+    sfx(T.room - 0.5, 'u53latch', 0.45);                                     // his room's door
+    sfxFade(T.room - 0.4, T.room + 0.6, 'u53blift');
+    sfx(T.room, 'u53broom', 0.45);                                           // the window unit's rattle
+    sfx(T.window + 0.8, 'u53gecko', 0.35);                                   // the gecko outside his window
+    sfxFade(T.black, T.end - 0.1, 'u53broom');
+    sfxFade(T.black - 1.0, T.end - 0.1, 'u53m1open');                         // (the music fades with the picture: v14.1)
+    sfx(T.zv53o2, 'zv53o2', 1);                                              // "We had organised a temple trip with devotees. ..."
+    sfx(T.zv53o3, 'zv53o3', 1);                                              // "Everyone got their rooms and settled in."
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
@@ -7257,10 +7433,23 @@
     return T;
   })();
   function filmDoor(c, s, api) {
-    const { tr, step, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
+    const { tr, step, sfx, sfxFade, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    for (const n of ['zv53d1', 'zv53d2', 'ds53d1']) capAt(api, T[n], n);
+    sfx(0.1, 'u53keys', 0.5);                                                // the key on its tag
+    sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lock, the door swinging in
+    sfx(T.force - 0.15, 'u53rush', 0.85);                                    // THE FORCE: it comes out of the room at him
+    sfx(T.force, 'u53roar', 0.7);
+    sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)
+    sfx(T.force + 0.4, 'u53heart', 0.6);
+    sfx(T.zv53d1, 'zv53d1', 1);                                              // "It did not welcome me. It was chasing me away."
+    sfx(T.chant, 'u53chant', 0.8);                                           // the chant through him (wordless; not captioned: the plan's 11)
+    sfx(T.blow, 'u53blow', 0.9);                                             // he blows
+    sfx(T.blow + 0.2, 'u53push', 0.75);                                      // and it is pushed back
+    sfxFade(T.gather, T.end, 'u53roar');                                     // (play's own beds take over: c_play.js bedsTick)
+    sfxFade(T.gather, T.end, 'u53chant');
+    sfx(T.zv53d2, 'zv53d2', 1);                                              // "I was not choosing the words; they simply came out."
+    sfx(T.ds53d1, 'ds53d1', 1);                                              // "Brother...!"
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -7272,10 +7461,23 @@
     return T;
   })();
   function filmLift(c, s, api) {
-    const { tr, step, rawK, stage } = api, T = LF53, F = stage.films.films.lift(T);
+    const { tr, step, sfx, sfxFade, rawK, stage } = api, T = LF53, F = stage.films.films.lift(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    for (const n of ['zv53l1', 'ds53l1', 'zv53l2']) capAt(api, T[n], n);
+    sfx(0.0, 'u53lshut', 0.65);                                              // the doors close: the roar cut dead
+    sfx(0.3, 'u53breath', 0.6);                                              // his breath
+    sfx(0.6, 'u53blift', 0.35);                                              // the car going down
+    sfx(T.zv53l1, 'zv53l1', 1);                                              // "The moment the doors closed, the pressure was gone."
+    sfx(T.ds53l1, 'ds53l1', 1);                                              // "Brother... what was that?"
+    sfx(T.zv53l2, 'zv53l2', 1);                                              // "I don't know. But whatever it is, it doesn't want us there."
+    sfx(T.down + 0.2, 'u53click', 0.4);                                      // the numbers counting down
+    sfx(T.down + 1.0, 'u53click', 0.4);
+    sfx(T.down + 1.8, 'u53click', 0.4);
+    sfx(T.down + 2.6, 'u53click', 0.4);
+    sfx(T.lobby - 0.3, 'u53ding', 0.5);                                      // the lobby
+    sfx(T.lobby, 'u53lopen', 0.5);
+    sfxFade(T.lobby, T.lobby + 1.0, 'u53blift');
+    sfx(T.stop - 0.4, 'u53mlift', 0.5);                                      // M4: one low note under the decision (it plays on under it)
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

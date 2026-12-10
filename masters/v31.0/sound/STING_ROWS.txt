@@ -1,0 +1,48 @@
+// v31.0 · episode 5 chapter 3 (e5c3): its effects, beds and music (masters/v31.0/sound/picks.json, make.sh). Every row's gain is 1:
+// a cue's volume is set where it is cued (the suggested volume and what each is for in the comment).
+// masters/v31.0/voices/install.py puts them in STING_SAMPLE between E5C3 FX markers.
+// Copies of other chapters' sounds are under this chapter's own names (v7.1): cue the u53 name, never the source's.
+  u53bang: ['u53bang', 1],          // fx, 4.01 s, cue ~0.8: Desmond banging on his door (play 1); its hit at 1.48 s
+  u53bdawn: ['u53bdawn', 1],        // bed, 18.13 s, cue ~0.55: DAWN bed: the town at dawn (endings A, B, D) (a loop)
+  u53bell: ['u53bell', 1],          // fx, 1.49 s, cue ~0.8: the front desk bell (ending A); its hit at 0.01 s
+  u53bhall: ['u53bhall', 1],        // bed, 22.13 s, cue ~0.55: CORRIDOR bed: the third and fifth floors (play 2 to 4) (a loop)
+  u53blift: ['u53blift', 1],        // bed, 10.13 s, cue ~0.55: LIFT bed: the car moving (the ride up, the lift film) (a loop)
+  u53blobby: ['u53blobby', 1],      // bed, 22.13 s, cue ~0.55: LOBBY bed: the lobby after midnight (the opening's glass, the endings' lobby) (a loop)
+  u53blow: ['u53blow', 1],          // fx, 1.89 s, cue ~0.8: BLOW: his breath out (BACK AWAY); its hit at 0.1 s
+  u53breath: ['u53breath', 1],      // copy, 3.63 s, cue ~0.8: his breath after a rush lands, and in the lift
+  u53broom: ['u53broom', 1],        // bed, 18.13 s, cue ~0.55: ROOM bed: his room (play 1, ending A's room 214) (a loop)
+  u53bstreet: ['u53bstreet', 1],    // bed, 22.13 s, cue ~0.55: STREET bed: the small Thai town at night (the opening's street, ending A's and D's street beats) (a loop)
+  u53btn: ['u53btn', 1],            // fx, 3.01 s, cue ~0.8: Desmond pressing the call button again and again (BACK AWAY); its hit at 1.95 s
+  u53chant: ['u53chant', 1],        // loop, 11.63 s, cue ~0.7: THE CHANT THROUGH HIM: his wordless chant (the door film, BACK AWAY): refused where a transcriber writes words (a loop)
+  u53click: ['u53click', 1],        // copy, 0.49 s, cue ~0.8: the lift's floor number clicking over
+  u53ding: ['u53ding', 1],          // copy, 3.01 s, cue ~0.8: the lift's ding
+  u53dog: ['u53dog', 1],            // copy, 3.01 s, cue ~0.8: a dog far off (the street at night)
+  u53flick: ['u53flick', 1],        // copy, 1.25 s, cue ~0.8: a light switch
+  u53gecko: ['u53gecko', 1],        // copy, 2.01 s, cue ~0.8: a tokay gecko calling (the street, his room's window)
+  u53heart: ['u53heart', 1],        // copy, 1.01 s, cue ~0.8: his heart in the force (the door, BACK AWAY)
+  u53hit: ['u53hit', 1],            // fx, 1.49 s, cue ~0.8: a rush that lands (BACK AWAY); its hit at 0.05 s
+  u53horn: ['u53horn', 1],          // fx, 2.01 s, cue ~0.8: the van's horn at dawn (endings A, D); its hit at 0.43 s
+  u53keys: ['u53keys', 1],          // copy, 1.09 s, cue ~0.8: the key on its plastic tag
+  u53latch: ['u53latch', 1],        // copy, 2.01 s, cue ~0.8: a room door's lock and swing
+  u53lopen: ['u53lopen', 1],        // copy, 2.49 s, cue ~0.8: the lift doors opening
+  u53lshut: ['u53lshut', 1],        // copy, 2.69 s, cue ~0.8: the lift doors closing
+  u53m1open: ['u53m1open', 1],      // music, 60.01 s, cue ~0.7: M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)
+  u53mback: ['u53mback', 1],        // mbed, 31.29 s, cue ~0.7: M3 Back Away: BACK AWAY (a pulse; a loop cut from its body) (a loop)
+  u53mcard: ['u53mcard', 1],        // music, 35.01 s, cue ~0.7: M9 the lesson card
+  u53mendA: ['u53mendA', 1],        // music, 50.01 s, cue ~0.7: M5 ending A (relief, dawn)
+  u53mendB: ['u53mendB', 1],        // music, 50.01 s, cue ~0.7: M6 ending B (tender, tired)
+  u53mendC: ['u53mendC', 1],        // music, 50.01 s, cue ~0.7: M7 ending C (cold, shaken)
+  u53mendD: ['u53mendD', 1],        // music, 50.01 s, cue ~0.7: M8 ending D (bright, then sour)
+  u53mlift: ['u53mlift', 1],        // music, 20.01 s, cue ~0.7: M4 The Lift: one low note under the decision
+  u53moto: ['u53moto', 1],          // copy, 3.32 s, cue ~0.8: a motorbike passing (the opening's street)
+  u53motor: ['u53motor', 1],        // copy, 5.01 s, cue ~0.8: the lift's motor starting
+  u53mwalk: ['u53mwalk', 1],        // mbed, 37.19 s, cue ~0.7: M2 The Walk Up: play 2 and 3, the corridors (slow dread; a loop cut from its body) (a loop)
+  u53mynah: ['u53mynah', 1],        // copy, 4.01 s, cue ~0.8: mynahs at dawn (endings A, B, D)
+  u53ping: ['u53ping', 1],          // copy, 0.49 s, cue ~0.8: a message arriving (ending B, D)
+  u53push: ['u53push', 1],          // fx, 2.49 s, cue ~0.8: a rush pushed back (BACK AWAY); its hit at 0.89 s
+  u53roar: ['u53roar', 1],          // loop, 11.63 s, cue ~0.7: THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C) (a loop)
+  u53rush: ['u53rush', 1],          // fx, 2.89 s, cue ~0.8: a rush leaving the doorway (BACK AWAY); its hit at 1.09 s
+  u53step: ['u53step', 1],          // copy, 4.05 s, cue ~0.8: a step on tile
+  u53tap: ['u53tap', 1],            // copy, 2.49 s, cue ~0.8: his thumbs on the phone (ending B's message)
+  u53tbell: ['u53tbell', 1],        // copy, 5.01 s, cue ~0.8: a temple bell far off (dawn)
+  u53tube: ['u53tube', 1],          // copy, 2.01 s, cue ~0.8: a fluorescent tube's buzz and flicker

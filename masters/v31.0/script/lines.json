@@ -1,459 +1,519 @@
 {
- "_about": "Episode 5 chapter 3 (S1·18): every line the chapter speaks, ONE copy (masters/v31.0/assemble.py writes the tables). The plan's §5 and §8, approved whole by his R3 (10 Dec 2026). A line carries its measured `secs` once voiced; until then its length is its words / pace. `thought` marks his voice over a picture (no lips move).",
- "pace": 2.3,
- "speakers": {
-  "zv": {
-   "name": "Master Zavier (the player)",
-   "registry": "jamesAdult",
-   "voice": "Brian, his voice since episode 3"
+  "_about": "Episode 5 chapter 3 (S1·18): every line the chapter speaks, ONE copy (masters/v31.0/assemble.py writes the tables). The plan's §5 and §8, approved whole by his R3 (10 Dec 2026). A line carries its measured `secs` once voiced; until then its length is its words / pace. `thought` marks his voice over a picture (no lips move).",
+  "pace": 2.3,
+  "speakers": {
+    "zv": {
+      "name": "Master Zavier (the player)",
+      "registry": "jamesAdult",
+      "voice": "Brian, his voice since episode 3"
+    },
+    "ds": {
+      "name": "Desmond",
+      "registry": "desmond53",
+      "voice": "David (XxnXw151E3nb1V85MRlS), a middle-aged Singaporean man: cast 10 Dec 2026 in place of Adam Faris, whose read measured muffled (0.13 % of the voice over 4 kHz, the voice Chad turned down for Darren, R28 of e5c2), until Chad's ear (Brandon the other clear one)"
+    },
+    "pm": {
+      "name": "Pim",
+      "registry": "pim53",
+      "voice": "Anna (brM9iIbwDREZaWL8luun), a woman speaking English with a Thai lilt, until Chad's ear"
+    },
+    "ly": {
+      "name": "Auntie Lily",
+      "registry": "lily53",
+      "voice": "Ann (49thvZzg7OrL0LETLF6L), a Malaysian auntie: cast 10 Dec 2026 in place of Emma, whose read measured muffled (95 % of the voice under 909 Hz), until Chad's ear (Lilian the other clear one)"
+    },
+    "vn": {
+      "name": "A devotee (a voice note)",
+      "registry": "notes53",
+      "voice": "Ericio (0d0btqUpg5UTLMysAubm), a man of about fifty on a voice note, until Chad's ear"
+    }
   },
-  "ds": {
-   "name": "Desmond",
-   "registry": "desmond53",
-   "voice": "TO BE CAST (a Singaporean man of about forty-five, three auditioned)"
-  },
-  "pm": {
-   "name": "Pim",
-   "registry": "pim53",
-   "voice": "TO BE CAST (a Thai woman of about fifty speaking English, three auditioned)"
-  },
-  "ly": {
-   "name": "Auntie Lily",
-   "registry": "lily53",
-   "voice": "TO BE CAST (a Singaporean auntie of about sixty-five, three auditioned)"
-  },
-  "vn": {
-   "name": "A devotee (a voice note)",
-   "registry": "notes53",
-   "voice": "TO BE CAST (a Singaporean man of about fifty)"
-  }
- },
- "lines": [
-  {
-   "key": "zv53o1",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening, over black: his voice",
-   "text": "By then I had been cultivating for ten years.",
-   "thought": true
-  },
-  {
-   "key": "zv53o2",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening, the street and the hotel at night (the case file's own)",
-   "text": "We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel.",
-   "thought": true
-  },
-  {
-   "key": "zv53o3",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening, his room, his phone on the bed (the case file's own)",
-   "text": "Everyone got their rooms and settled in.",
-   "thought": true
-  },
-  {
-   "key": "ds53k1",
-   "who": "ds",
-   "at": "knock",
-   "where": "his door opened: Desmond in the corridor, out of breath",
-   "text": "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room."
-  },
-  {
-   "key": "zv53k1",
-   "who": "zv",
-   "at": "knock",
-   "where": "his answer at the door",
-   "text": "Okay. Okay, let's go and see."
-  },
-  {
-   "key": "zv53u1",
-   "who": "zv",
-   "at": "up",
-   "where": "in the lift going up",
-   "text": "When did it start?"
-  },
-  {
-   "key": "ds53u1",
-   "who": "ds",
-   "at": "up",
-   "where": "in the lift going up",
-   "text": "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold."
-  },
-  {
-   "key": "ds53u2",
-   "who": "ds",
-   "at": "up",
-   "where": "in the lift, the doors opening on the fifth floor",
-   "text": "I didn't even take my bag. I just came to find you."
-  },
-  {
-   "key": "ds53f1",
-   "who": "ds",
-   "at": "fifth",
-   "where": "two metres short of 508, holding out the key",
-   "text": "You open, brother. I don't want to go in already."
-  },
-  {
-   "key": "zv53d1",
-   "who": "zv",
-   "at": "door",
-   "where": "the door film, as the force hits him (the case file's own)",
-   "text": "It did not welcome me. It was chasing me away.",
-   "thought": true
-  },
-  {
-   "key": "zv53d2",
-   "who": "zv",
-   "at": "door",
-   "where": "the door film, in the breath after the first blow (the case file's own)",
-   "text": "I was not choosing the words; they simply came out.",
-   "thought": true
-  },
-  {
-   "key": "ds53d1",
-   "who": "ds",
-   "at": "door",
-   "where": "the door film, behind him",
-   "text": "Brother...!"
-  },
-  {
-   "key": "ds53b1",
-   "who": "ds",
-   "at": "back",
-   "where": "BACK AWAY: at the lift, the numbers climbing",
-   "text": "Brother, it's coming! It's on two!"
-  },
-  {
-   "key": "ds53b2",
-   "who": "ds",
-   "at": "back",
-   "where": "BACK AWAY: at the lift",
-   "text": "Three... four..."
-  },
-  {
-   "key": "ds53b3",
-   "who": "ds",
-   "at": "back",
-   "where": "BACK AWAY: the lift arrives",
-   "text": "Come, come! It's here!"
-  },
-  {
-   "key": "ds53b4",
-   "who": "ds",
-   "at": "back",
-   "where": "BACK AWAY: once, frightened, at the lift (captioned)",
-   "text": "Namo tassa bhagavato arahato sammā-sambuddhassa.",
-   "chant": true,
-   "captions": [
-    [
-     "Namo tassa bhagavato arahato sammā-sambuddhassa.",
-     "Homage to the Blessed One, the Worthy One, the Rightly Self-awakened One."
-    ]
-   ],
-   "source": "the homage, as the game already captions it (episode 3 chapter 1: Thanissaro Bhikkhu, A Chanting Guide)"
-  },
-  {
-   "key": "zv53l1",
-   "who": "zv",
-   "at": "lift",
-   "where": "the lift: the doors closed (the case file's own)",
-   "text": "The moment the doors closed, the pressure was gone.",
-   "thought": true
-  },
-  {
-   "key": "ds53l1",
-   "who": "ds",
-   "at": "lift",
-   "where": "the lift going down, shaking",
-   "text": "Brother... what was that?"
-  },
-  {
-   "key": "zv53l2",
-   "who": "zv",
-   "at": "lift",
-   "where": "the lift going down",
-   "text": "I don't know. But whatever it is, it doesn't want us there."
-  },
-  {
-   "key": "zv53A1",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: at the counter (also B's room change)",
-   "text": "Sorry, miss. Room five oh eight. Can we change his room?"
-  },
-  {
-   "key": "pm53A1",
-   "who": "pm",
-   "at": "endA",
-   "where": "A: Pim, a key off the board (also B's)",
-   "text": "Two one four. Second floor."
-  },
-  {
-   "key": "pm53A2",
-   "who": "pm",
-   "at": "endA",
-   "where": "A: Pim",
-   "text": "Five oh eight I close tonight. Your bag, tomorrow morning I ask the boy bring down for you."
-  },
-  {
-   "key": "ds53A1",
-   "who": "ds",
-   "at": "endA",
-   "where": "A: Desmond, quietly",
-   "text": "Brother, you're not going back up there, right?"
-  },
-  {
-   "key": "zv53A2",
-   "who": "zv",
-   "at": "endA",
-   "where": "A",
-   "text": "No. No need."
-  },
-  {
-   "key": "ds53A2",
-   "who": "ds",
-   "at": "endA",
-   "where": "A: room 214, on the bed",
-   "text": "Thank you, brother. Really."
-  },
-  {
-   "key": "zv53A3",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: room 214",
-   "text": "Go and sleep. Van is at six thirty."
-  },
-  {
-   "key": "ds53A3",
-   "who": "ds",
-   "at": "endA",
-   "where": "A: room 214, a small laugh",
-   "text": "No toothbrush also can."
-  },
-  {
-   "key": "zv53A4",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: his room, the window (the case file's own)",
-   "text": "There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it.",
-   "thought": true
-  },
-  {
-   "key": "ds53A4",
-   "who": "ds",
-   "at": "endA",
-   "where": "A: dawn, by the spirit house",
-   "text": "Brother. Last night. The chanting. That was you?"
-  },
-  {
-   "key": "zv53A5",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: dawn",
-   "text": "Not really."
-  },
-  {
-   "key": "ds53A5",
-   "who": "ds",
-   "at": "endA",
-   "where": "A: dawn",
-   "text": "Then who?"
-  },
-  {
-   "key": "zv53A6",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: dawn, the last line",
-   "text": "Some things stay between me and my teacher."
-  },
-  {
-   "key": "ly53B1",
-   "who": "ly",
-   "at": "endB",
-   "where": "B: a voice note from Auntie Lily on his phone",
-   "text": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already."
-  },
-  {
-   "key": "vn53B1",
-   "who": "vn",
-   "at": "endB",
-   "where": "B: a voice note from a man of the group",
-   "text": "My amulet I leave in Singapore leh. How?"
-  },
-  {
-   "key": "ly53B2",
-   "who": "ly",
-   "at": "endB",
-   "where": "B: Auntie Lily at his door, in her night clothes",
-   "text": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone."
-  },
-  {
-   "key": "pm53B1",
-   "who": "pm",
-   "at": "endB",
-   "where": "B: the lobby at one in the morning, Pim with a tray",
-   "text": "I make Milo for the aunties."
-  },
-  {
-   "key": "zv53B1",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: the lobby, the Itipiso led softly, the group joining (captioned)",
-   "text": "Iti pi so bhagavā arahaṃ sammā-sambuddho, vijjā-caraṇa-sampanno sugato lokavidū, anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ti.",
-   "chant": true,
-   "captions": [
-    [
-     "Iti pi so bhagavā arahaṃ sammā-sambuddho,",
-     "He is a Blessed One, a Worthy One, a Rightly Self-awakened One,"
-    ],
-    [
-     "Vijjā-caraṇa-sampanno sugato lokavidū,",
-     "consummate in knowledge & conduct, one who has gone the good way, knower of the cosmos,"
-    ],
-    [
-     "Anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ’ti.",
-     "unexcelled trainer of those who can be taught, teacher of human & divine beings; awakened; blessed."
-    ]
-   ],
-   "source": "the Itipiso, as the game already captions it (episode 3 chapter 1: Thanissaro Bhikkhu, A Chanting Guide)"
-  },
-  {
-   "key": "ly53B3",
-   "who": "ly",
-   "at": "endB",
-   "where": "B: dawn, picking up her bag",
-   "text": "Next time you tell us earlier, okay? Then everybody bring."
-  },
-  {
-   "key": "zv53B2",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: dawn, his voice (the case file's own)",
-   "text": "Protection is not about going looking for encounters; it is about being ready for one you never intended to have.",
-   "thought": true
-  },
-  {
-   "key": "ds53C1",
-   "who": "ds",
-   "at": "endC",
-   "where": "C: in the lift, the doors open on the lobby",
-   "text": "Brother, you're going back?"
-  },
-  {
-   "key": "zv53C1",
-   "who": "zv",
-   "at": "endC",
-   "where": "C",
-   "text": "Wait for me here."
-  },
-  {
-   "key": "zv53C2",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: in 508's doorway, gently, cut off in the middle by the chant",
-   "text": "Whoever is in here. We didn't come to disturb you. If you need something, tell me."
-  },
-  {
-   "key": "pm53C1",
-   "who": "pm",
-   "at": "endC",
-   "where": "C: the lobby, Pim looking at his face",
-   "text": "Your room also want to change?"
-  },
-  {
-   "key": "zv53C3",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: the lobby",
-   "text": "No. I'm okay."
-  },
-  {
-   "key": "zv53C4",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: his voice (the case file's own, shortened)",
-   "text": "Some presences may be hostile. You cannot assume every presence can be reasoned with.",
-   "thought": true
-  },
-  {
-   "key": "ds53D1",
-   "who": "ds",
-   "at": "endD",
-   "where": "D: in the lift, the doors open on the lobby",
-   "text": "Brother, please, don't..."
-  },
-  {
-   "key": "zv53D1",
-   "who": "zv",
-   "at": "endD",
-   "where": "D",
-   "text": "Wait here. I'll be quick."
-  },
-  {
-   "key": "ds53D2",
-   "who": "ds",
-   "at": "endD",
-   "where": "D: the lobby, Zavier back with his bag",
-   "text": "So... it's gone already?"
-  },
-  {
-   "key": "zv53D2",
-   "who": "zv",
-   "at": "endD",
-   "where": "D",
-   "text": "It's quiet."
-  },
-  {
-   "key": "ds53D3",
-   "who": "ds",
-   "at": "endD",
-   "where": "D: after a moment",
-   "text": "Brother... can I still change room?"
-  },
-  {
-   "key": "ly53D1",
-   "who": "ly",
-   "at": "endD",
-   "where": "D: the breakfast corner, Lily sitting down with her bowl",
-   "text": "Brother, after the trip can you come my office? Got one room, nobody dare to go in."
-  },
-  {
-   "key": "zv53D3",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: his voice, the last line (the case file's own)",
-   "text": "Cultivation is not about proving how powerful you are.",
-   "thought": true
-  },
-  {
-   "key": "zv53A",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, A",
-   "text": "We changed rooms. That was the right answer."
-  },
-  {
-   "key": "zv53B",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, B",
-   "text": "I should have told them before we left."
-  },
-  {
-   "key": "zv53C",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, C",
-   "text": "It was never going to listen."
-  },
-  {
-   "key": "zv53D",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, D",
-   "text": "I went back up to see if I could."
-  }
- ]
+  "lines": [
+    {
+      "key": "zv53o1",
+      "who": "zv",
+      "at": "open",
+      "where": "the opening, over black: his voice",
+      "text": "By then I had been cultivating for ten years.",
+      "thought": true,
+      "secs": 3.37
+    },
+    {
+      "key": "zv53o2",
+      "who": "zv",
+      "at": "open",
+      "where": "the opening, the street and the hotel at night (the case file's own)",
+      "text": "We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel.",
+      "thought": true,
+      "secs": 7.37
+    },
+    {
+      "key": "zv53o3",
+      "who": "zv",
+      "at": "open",
+      "where": "the opening, his room, his phone on the bed (the case file's own)",
+      "text": "Everyone got their rooms and settled in.",
+      "thought": true,
+      "secs": 2.41
+    },
+    {
+      "key": "ds53k1",
+      "who": "ds",
+      "at": "knock",
+      "where": "his door opened: Desmond in the corridor, out of breath",
+      "text": "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.",
+      "secs": 5.88
+    },
+    {
+      "key": "zv53k1",
+      "who": "zv",
+      "at": "knock",
+      "where": "his answer at the door",
+      "text": "Okay. Okay, let's go and see.",
+      "secs": 2.41
+    },
+    {
+      "key": "zv53u1",
+      "who": "zv",
+      "at": "up",
+      "where": "in the lift going up",
+      "text": "When did it start?",
+      "secs": 1.59
+    },
+    {
+      "key": "ds53u1",
+      "who": "ds",
+      "at": "up",
+      "where": "in the lift going up",
+      "text": "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold.",
+      "secs": 14.81
+    },
+    {
+      "key": "ds53u2",
+      "who": "ds",
+      "at": "up",
+      "where": "in the lift, the doors opening on the fifth floor",
+      "text": "I didn't even take my bag. I just came to find you.",
+      "secs": 3.42
+    },
+    {
+      "key": "ds53f1",
+      "who": "ds",
+      "at": "fifth",
+      "where": "two metres short of 508, holding out the key",
+      "text": "You open, brother. I don't want to go in already.",
+      "secs": 2.49
+    },
+    {
+      "key": "zv53d1",
+      "who": "zv",
+      "at": "door",
+      "where": "the door film, as the force hits him (the case file's own)",
+      "text": "It did not welcome me. It was chasing me away.",
+      "thought": true,
+      "secs": 3.29
+    },
+    {
+      "key": "zv53d2",
+      "who": "zv",
+      "at": "door",
+      "where": "the door film, in the breath after the first blow (the case file's own)",
+      "text": "I was not choosing the words; they simply came out.",
+      "thought": true,
+      "secs": 3.13
+    },
+    {
+      "key": "ds53d1",
+      "who": "ds",
+      "at": "door",
+      "where": "the door film, behind him",
+      "text": "Brother...!",
+      "secs": 0.8
+    },
+    {
+      "key": "ds53b1",
+      "who": "ds",
+      "at": "back",
+      "where": "BACK AWAY: at the lift, the numbers climbing",
+      "text": "Brother, it's coming! It's on two!",
+      "secs": 2.38
+    },
+    {
+      "key": "ds53b2",
+      "who": "ds",
+      "at": "back",
+      "where": "BACK AWAY: at the lift",
+      "text": "Three... four...",
+      "secs": 2.16
+    },
+    {
+      "key": "ds53b3",
+      "who": "ds",
+      "at": "back",
+      "where": "BACK AWAY: the lift arrives",
+      "text": "Come, come! It's here!",
+      "secs": 1.64
+    },
+    {
+      "key": "ds53b4",
+      "who": "ds",
+      "at": "back",
+      "where": "BACK AWAY: once, frightened, at the lift (captioned)",
+      "text": "Namo tassa bhagavato arahato sammā-sambuddhassa.",
+      "chant": true,
+      "captions": [
+        [
+          "Namo tassa bhagavato arahato sammā-sambuddhassa.",
+          "Homage to the Blessed One, the Worthy One, the Rightly Self-awakened One.",
+          0.06
+        ]
+      ],
+      "source": "the homage, as the game already captions it (episode 3 chapter 1: Thanissaro Bhikkhu, A Chanting Guide)",
+      "secs": 5.69
+    },
+    {
+      "key": "zv53l1",
+      "who": "zv",
+      "at": "lift",
+      "where": "the lift: the doors closed (the case file's own)",
+      "text": "The moment the doors closed, the pressure was gone.",
+      "thought": true,
+      "secs": 3.61
+    },
+    {
+      "key": "ds53l1",
+      "who": "ds",
+      "at": "lift",
+      "where": "the lift going down, shaking",
+      "text": "Brother... what was that?",
+      "secs": 1.89
+    },
+    {
+      "key": "zv53l2",
+      "who": "zv",
+      "at": "lift",
+      "where": "the lift going down",
+      "text": "I don't know. But whatever it is, it doesn't want us there.",
+      "secs": 4.97
+    },
+    {
+      "key": "zv53A1",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: at the counter (also B's room change)",
+      "text": "Sorry, miss. Room five oh eight. Can we change his room?",
+      "secs": 3.69
+    },
+    {
+      "key": "pm53A1",
+      "who": "pm",
+      "at": "endA",
+      "where": "A: Pim, a key off the board (also B's)",
+      "text": "Two one four. Second floor.",
+      "secs": 3.21
+    },
+    {
+      "key": "pm53A2",
+      "who": "pm",
+      "at": "endA",
+      "where": "A: Pim",
+      "text": "Five oh eight I close tonight. Your bag, tomorrow morning I ask the boy bring down for you.",
+      "secs": 8.65
+    },
+    {
+      "key": "ds53A1",
+      "who": "ds",
+      "at": "endA",
+      "where": "A: Desmond, quietly",
+      "text": "Brother, you're not going back up there, right?",
+      "secs": 2.41
+    },
+    {
+      "key": "zv53A2",
+      "who": "zv",
+      "at": "endA",
+      "where": "A",
+      "text": "No. No need.",
+      "secs": 1.53
+    },
+    {
+      "key": "ds53A2",
+      "who": "ds",
+      "at": "endA",
+      "where": "A: room 214, on the bed",
+      "text": "Thank you, brother. Really.",
+      "secs": 2.15
+    },
+    {
+      "key": "zv53A3",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: room 214",
+      "text": "Go and sleep. Van is at six thirty.",
+      "secs": 2.89
+    },
+    {
+      "key": "ds53A3",
+      "who": "ds",
+      "at": "endA",
+      "where": "A: room 214, a small laugh",
+      "text": "No toothbrush also can.",
+      "secs": 1.85
+    },
+    {
+      "key": "zv53A4",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: his room, the window (the case file's own)",
+      "text": "There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it.",
+      "thought": true,
+      "secs": 7.61
+    },
+    {
+      "key": "ds53A4",
+      "who": "ds",
+      "at": "endA",
+      "where": "A: dawn, by the spirit house",
+      "text": "Brother. Last night. The chanting. That was you?",
+      "secs": 3.7
+    },
+    {
+      "key": "zv53A5",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: dawn",
+      "text": "Not really.",
+      "secs": 0.65
+    },
+    {
+      "key": "ds53A5",
+      "who": "ds",
+      "at": "endA",
+      "where": "A: dawn",
+      "text": "Then who?",
+      "secs": 0.75
+    },
+    {
+      "key": "zv53A6",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: dawn, the last line",
+      "text": "Some things stay between me and my teacher.",
+      "secs": 3.19
+    },
+    {
+      "key": "ly53B1",
+      "who": "ly",
+      "at": "endB",
+      "where": "B: a voice note from Auntie Lily on his phone",
+      "text": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
+      "secs": 5.29
+    },
+    {
+      "key": "vn53B1",
+      "who": "vn",
+      "at": "endB",
+      "where": "B: a voice note from a man of the group",
+      "text": "My amulet I leave in Singapore leh. How?",
+      "secs": 3.29
+    },
+    {
+      "key": "ly53B2",
+      "who": "ly",
+      "at": "endB",
+      "where": "B: Auntie Lily at his door, in her night clothes",
+      "text": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
+      "secs": 5.13
+    },
+    {
+      "key": "pm53B1",
+      "who": "pm",
+      "at": "endB",
+      "where": "B: the lobby at one in the morning, Pim with a tray",
+      "text": "I make Milo for the aunties.",
+      "secs": 2.09
+    },
+    {
+      "key": "zv53B1",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: the lobby, the Itipiso led softly, the group joining (captioned)",
+      "text": "Iti pi so bhagavā arahaṃ sammā-sambuddho, vijjā-caraṇa-sampanno sugato lokavidū, anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ti.",
+      "chant": true,
+      "captions": [
+        [
+          "Iti pi so bhagavā arahaṃ sammā-sambuddho,",
+          "He is a Blessed One, a Worthy One, a Rightly Self-awakened One,",
+          0.12
+        ],
+        [
+          "Vijjā-caraṇa-sampanno sugato lokavidū,",
+          "consummate in knowledge & conduct, one who has gone the good way, knower of the cosmos,",
+          4.88
+        ],
+        [
+          "Anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ’ti.",
+          "unexcelled trainer of those who can be taught, teacher of human & divine beings; awakened; blessed.",
+          9.58
+        ]
+      ],
+      "source": "the Itipiso, as the game already captions it (episode 3 chapter 1: Thanissaro Bhikkhu, A Chanting Guide)",
+      "secs": 17.13
+    },
+    {
+      "key": "ly53B3",
+      "who": "ly",
+      "at": "endB",
+      "where": "B: dawn, picking up her bag",
+      "text": "Next time you tell us earlier, okay? Then everybody bring.",
+      "secs": 4.65
+    },
+    {
+      "key": "zv53B2",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: dawn, his voice (the case file's own)",
+      "text": "Protection is not about going looking for encounters; it is about being ready for one you never intended to have.",
+      "thought": true,
+      "secs": 7.29
+    },
+    {
+      "key": "ds53C1",
+      "who": "ds",
+      "at": "endC",
+      "where": "C: in the lift, the doors open on the lobby",
+      "text": "Brother, you're going back?",
+      "secs": 1.44
+    },
+    {
+      "key": "zv53C1",
+      "who": "zv",
+      "at": "endC",
+      "where": "C",
+      "text": "Wait for me here.",
+      "secs": 1.29
+    },
+    {
+      "key": "zv53C2",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: in 508's doorway, gently, cut off in the middle by the chant",
+      "text": "Whoever is in here. We didn't come to disturb you. If you need something, tell me.",
+      "secs": 6.65
+    },
+    {
+      "key": "pm53C1",
+      "who": "pm",
+      "at": "endC",
+      "where": "C: the lobby, Pim looking at his face",
+      "text": "Your room also want to change?",
+      "secs": 2.01
+    },
+    {
+      "key": "zv53C3",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: the lobby",
+      "text": "No. I'm okay.",
+      "secs": 1.53
+    },
+    {
+      "key": "zv53C4",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his voice (the case file's own, shortened)",
+      "text": "Some presences may be hostile. You cannot assume every presence can be reasoned with.",
+      "thought": true,
+      "secs": 5.77
+    },
+    {
+      "key": "ds53D1",
+      "who": "ds",
+      "at": "endD",
+      "where": "D: in the lift, the doors open on the lobby",
+      "text": "Brother, please, don't...",
+      "secs": 1.96
+    },
+    {
+      "key": "zv53D1",
+      "who": "zv",
+      "at": "endD",
+      "where": "D",
+      "text": "Wait here. I'll be quick.",
+      "secs": 1.37
+    },
+    {
+      "key": "ds53D2",
+      "who": "ds",
+      "at": "endD",
+      "where": "D: the lobby, Zavier back with his bag",
+      "text": "So... it's gone already?",
+      "secs": 2.17
+    },
+    {
+      "key": "zv53D2",
+      "who": "zv",
+      "at": "endD",
+      "where": "D",
+      "text": "It's quiet.",
+      "secs": 1.11
+    },
+    {
+      "key": "ds53D3",
+      "who": "ds",
+      "at": "endD",
+      "where": "D: after a moment",
+      "text": "Brother... can I still change room?",
+      "secs": 2.57
+    },
+    {
+      "key": "ly53D1",
+      "who": "ly",
+      "at": "endD",
+      "where": "D: the breakfast corner, Lily sitting down with her bowl",
+      "text": "Brother, after the trip can you come my office? Got one room, nobody dare to go in.",
+      "secs": 5.93
+    },
+    {
+      "key": "zv53D3",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his voice, the last line (the case file's own)",
+      "text": "Cultivation is not about proving how powerful you are.",
+      "thought": true,
+      "secs": 3.61
+    },
+    {
+      "key": "zv53A",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, A",
+      "text": "We changed rooms. That was the right answer.",
+      "secs": 3.29
+    },
+    {
+      "key": "zv53B",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, B",
+      "text": "I should have told them before we left.",
+      "secs": 2.01
+    },
+    {
+      "key": "zv53C",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, C",
+      "text": "It was never going to listen.",
+      "secs": 1.85
+    },
+    {
+      "key": "zv53D",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, D",
+      "text": "I went back up to see if I could.",
+      "secs": 2.09
+    }
+  ]
 }
