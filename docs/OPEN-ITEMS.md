@@ -497,6 +497,22 @@ on a tablet's graphics chip; a 10 inch one as a phone. His to pick, put to him a
 or draw every device whose main pointer is a finger at the phone's quality (cooler, steadier; no cast shadows on big
 tablets). Everything else about a tablet is settled in build 41 (touch-first, the thumbs' hint, nothing of the mouse's).
 
+### C20 · Episode 5 chapter 3 (S1·18), what stands on a default until his word (10 Dec 2026, build 8)
+
+The chapter is built and live (docs/V31.0-E5C3-BUILD.md, its log). On a measured default until he hears it (v10.6, v5.18:
+his ear decides), the reels in masters/v31.0/sound/previews (loudness-matched, every take in letter order):
+1. The voices: Desmond (David), Pim (Anna), Auntie Lily (Ann), the group's voice note (Ericio), each the measured pick
+   of the ones auditioned (masters/v31.0/voices/picks.json); reels voice_desmond, voice_pim, voice_lily, voice_voicenote.
+2. The music: nine cues, two takes each, the take that plays picked by measure (masters/v31.0/sound/picks.json: how much
+   a phone plays, its level, holes in its body); reels u53m1open, u53mwalk, u53mback, u53mlift, u53mendA to u53mendD,
+   u53mcard.
+LISTED, NOT TOUCHED:
+3. (R7's measures) Desmond's soles stand 1.1 to 1.7 cm under the floor as he stands and walks (tools/probes/feetscan.mjs
+   at the knock and the fifth floor), where the game sets a body 0.3 cm in by design (groundTakes): which skin the setting
+   reads and which the scan reads is the lead.
+4. The people's collars carry a frayed pale edge in their own paint (seen close in the singles): the generator's.
+5. The beds in the rooms are made in code (white boxes with a red runner): read as a cheap hotel's in the dark of 508.
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).
