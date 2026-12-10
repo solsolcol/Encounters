@@ -1907,15 +1907,15 @@ masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v172, PUBLISHED 9 Dec 2026** (`masters/v30.0/masterz-text-v172.xlsx`: v171 with VOICE LINES' eight
-  new rows (R115, R117: ending C's lines, ending D's "Darren? Darren!"); made from the tree of build 44; 13,430 cells
+- **THE SHEET IS v173, PUBLISHED 10 Dec 2026** (`masters/v31.0/masterz-text-v173.xlsx`: v172 with episode 5 chapter 3's
+  40 EPISODE 5 rows and 56 VOICE LINES rows, nothing else changed; made from the tree of e5c3's build 9; 13,885 cells
   read back in one call, 0 mismatched: `tools/sheetgrid.py`, then `tools/sheetcmp.py`, its tab list passed whole:
   `tr '\n' '\0' < args.txt | xargs -0 python3 -I tools/sheetcmp.py <workbook>`, a tab's name has a space).
-  The link to give Chad: https://docs.google.com/spreadsheets/d/1seLmUe2y5eraB9iMx2_jnv4JbB_x4rBppO1x5CTyDnY/edit
+  The link to give Chad: https://docs.google.com/spreadsheets/d/1EOjDRMTJrVqH9hxUzKLeOTRlUXfcuv3461twZ5iaOAI/edit
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
   `get_values` and compare every cell before the link goes to him (docs/EDITING-TEXT.md, "THE CURRENT SHEET"). Every
-  sheet version's diff, v171 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
+  sheet version's diff, v173 back to v75: docs/HISTORY.md, "The sheet, version by version" (newest first; a new version
   goes at its top).
 - `docs/LEARNINGS.md`: every hard-won lesson (CSP traps, audio traps, cutscene staging, test flakiness). When something
   here looks weird it is probably load-bearing: check there first.
