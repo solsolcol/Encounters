@@ -1,0 +1,10 @@
+v31.0 · motions that Meshy's library does not have, asked of Meshy's own text-to-motion (prime, 10 credits a clip,
+skeleton-free, kept three days; laid on each one's own rig BY MESHY for 3 credits: R35 to R37, the whole flow Meshy's). Each
+prompt under 400 characters, sent by hand. A clip is judged on each body, measured (tools/probes/armclip.js: no arm inside
+skin; the head's travel) and photographed full size before it is cast.
+
+name   secs  what for                                       prompt
+ssit   8     sitting still on the lobby sofa (ending B):   A person sits upright on a low sofa, back straight and not leaning back or forward, knees bent at a right angle, feet flat on the floor. The forearms rest along the tops of the thighs and both palms lie flat face down on the thighs just behind the knees, fingers straight and together. The person breathes slowly and keeps the hands and head still, looking ahead.
+             R7 (10 Dec 2026): Chair_Sit_Idle_M slumps forward from 1.5 to 8.5 s (elbows on the knees, the head down 0.22 m)
+             and holds the hands 6 to 10 cm inside the thighs. Task 01a25f85-1203-715b-9094-4643bdc01616 (10 credits), laid
+             on Desmond's and Lily's rigs (3 each): takes-desmond-ssit.glb, takes-lily-ssit.glb (7.97 s).

@@ -37,7 +37,7 @@
           f1Levels();
         },
         /* (what a film pressed or lifted is given back as it ends: the pressure, the curtains) */
-        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.curtainsAt(n, 0); }
+        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.curtainsAt(n, 0); chatOff(); }
       };
     }
 
@@ -137,58 +137,304 @@
     }
 
     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 8; their clocks
-       are y_endings.js's): each a run of held places, the people where the story has them */
+       are y_endings.js's), DIRECTED (v21.30: "a scene with words and no direction is not finished"): every shot his eyes,
+       going on the word to whoever speaks and staying with the one he answers; each named point HELD on this screen (a
+       phone's narrow frame and a desk's wide one alike: f1Track's hold); the people in their talk take through their own
+       lines (from each line's start, eased in and out) and their rest take between; a change in the world made on a cut
+       (v24.12). Where the plan has a hand do a thing (Pim's key, her wai at the spirit house, Lily's bag and bowl), the shot
+       is on her face or behind her, never on the hand (R17). */
+    const HEAD = { desmond: 1.6, pim: 1.47, lily: 1.42 };          // (their heads' middles standing, from their heights: 1.70, 1.58, 1.53 m)
+    const headAt = (who, x, z, dy = 0, r = 0.15) => [x, HEAD[who] + dy, z, r];
+    /* (faceTo, the turn that faces a +z-facing body at a point, is the copied machinery's) */
+    /* a person at (x, z) turned to ry, in their talk take through each of `names` (their lines, read off the film's clock
+       T), their rest take otherwise; o.rest a seated rest, o.talk another talk */
+    function talkF(P, x, z, ry, t, T, names, o = {}) {
+      if (!P) return;
+      P.hidden = false; put(P, x, z, ry, o.y || 0); if (P.ready) P.group.visible = true;
+      if (!P.ready || !P.acts) return;
+      const rest = (o.rest && P.acts[o.rest]) ? o.rest : ((P.rest && P.rest.take) || 'Idle_3'), talk = o.talk === null ? null : (o.talk || P.talkTake);
+      let k = 0, tt = 0;
+      for (const n of names || []) { const t0 = T[n]; if (t0 == null) continue; const L = SECS[n] || 2.5;
+        if (t >= t0 - 0.3 && t < t0 + L + 0.4) { k = Math.min(c01((t - t0 + 0.3) / 0.3), c01((t0 + L + 0.4 - t) / 0.4)); tt = Math.max(0, t - t0); break; } }
+      if (talk && P.acts[talk] && k > 0.001) { const d = P.acts[talk].getClip().duration; pose(P, rest, t, true, talk, smo(k), d > 0 ? tt % d : tt); }
+      else pose(P, rest, t, true);
+    }
+
+    /* ================================================================ HIS PHONE AND THE GROUP'S CHAT (endings B and D; R17: no
+       hand of his drawn: it floats where a hand would hold it, or lies on the breakfast table). Made in code (R13: a thing
+       simple enough): a black glass slab with rounded corners and a satin edge, its screen a canvas drawn again only when
+       what it shows changes. The words on it are the chat's own, drawn into a picture (v14.5); no emoji (a canvas draws one
+       in the device's own font, and a box where there is none) */
+    const C3PH = { g: null, cv: null, x: null, tx: null, key: '' };
+    function chatPhone() {
+      if (C3PH.g) return C3PH;
+      const g = new THREE.Group(); g.name = 'his phone (the endings)';
+      const W = 0.0715, H = 0.152, R = 0.0095, sh = new THREE.Shape();
+      sh.moveTo(-W / 2 + R, -H / 2); sh.lineTo(W / 2 - R, -H / 2); sh.quadraticCurveTo(W / 2, -H / 2, W / 2, -H / 2 + R); sh.lineTo(W / 2, H / 2 - R);
+      sh.quadraticCurveTo(W / 2, H / 2, W / 2 - R, H / 2); sh.lineTo(-W / 2 + R, H / 2); sh.quadraticCurveTo(-W / 2, H / 2, -W / 2, H / 2 - R);
+      sh.lineTo(-W / 2, -H / 2 + R); sh.quadraticCurveTo(-W / 2, -H / 2, -W / 2 + R, -H / 2);
+      const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.0058, bevelEnabled: true, bevelThickness: 0.0011, bevelSize: 0.0011, bevelSegments: 3, curveSegments: 8 });
+      bg.translate(0, 0, -0.0029); owned.push(bg);
+      g.add(new THREE.Mesh(bg, M({ color: 0x15171b, metalness: 0.55, roughness: 0.32 })));
+      C3PH.cv = document.createElement('canvas'); C3PH.cv.width = 288; C3PH.cv.height = 612; C3PH.x = C3PH.cv.getContext('2d');
+      C3PH.tx = new THREE.CanvasTexture(C3PH.cv); C3PH.tx.colorSpace = THREE.SRGBColorSpace; madeTex.push(C3PH.tx);
+      const sm = new THREE.MeshBasicMaterial({ map: C3PH.tx, toneMapped: false }); mats.push(sm);
+      const sg = new THREE.PlaneGeometry(W - 0.004, H - 0.004); owned.push(sg);
+      const scr = new THREE.Mesh(sg, sm); scr.position.z = 0.0043; g.add(scr);
+      g.visible = false; world.add(g); C3PH.g = g;
+      return C3PH;
+    }
+    function c3Round(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.lineTo(a + w - r, b); x.quadraticCurveTo(a + w, b, a + w, b + r); x.lineTo(a + w, b + h - r);
+      x.quadraticCurveTo(a + w, b + h, a + w - r, b + h); x.lineTo(a + r, b + h); x.quadraticCurveTo(a, b + h, a, b + h - r); x.lineTo(a, b + r); x.quadraticCurveTo(a, b, a + r, b); x.closePath(); }
+    function c3Wrap(x, text, maxW) { const out = []; let cur = ''; for (const wd of String(text).split(' ')) { const tt = cur ? cur + ' ' + wd : wd; if (x.measureText(tt).width > maxW && cur) { out.push(cur); cur = wd; } else cur = tt; } if (cur) out.push(cur); return out; }
+    const C3WHO = { 'Auntie Lily': '#e7a3c0', 'Uncle Benny': '#9fd0f0', 'Mei Ling': '#f0c674', 'Jason': '#b5e0a0', 'Auntie Rose': '#f0a070', 'Desmond': '#c0b0f0' };
+    /* the group's chat: `msgs` the messages shown, oldest first ({ who, text } from the group; { mine, text } his; { who,
+       voice: secs, play: 0..1 } a voice note, `play` how far it has played); `typing` the words in his box as he types them */
+    function chatDraw(msgs, o = {}) {
+      const P = chatPhone(), key = JSON.stringify([msgs, o.typing || '', o.clock || '']);
+      if (key === P.key) return; P.key = key;
+      const x = P.x, w = 288, h = 612;
+      x.fillStyle = '#0c1117'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#151d27'; x.fillRect(0, 0, w, 86);
+      x.textAlign = 'center'; x.fillStyle = '#8a98ab'; x.font = '500 15px sans-serif'; x.fillText(o.clock || '00:08', w / 2, 20);
+      x.fillStyle = '#e8eef6'; x.font = '600 20px sans-serif'; x.fillText('Temple Trip Group', w / 2, 52);
+      x.fillStyle = '#8a98ab'; x.font = '14px sans-serif'; x.fillText('18 members', w / 2, 72);
+      /* his box at the foot, and the words he is typing in it */
+      x.fillStyle = '#151d27'; x.fillRect(0, h - 64, w, 64);
+      x.fillStyle = '#222c38'; c3Round(x, 12, h - 52, w - 70, 40, 20); x.fill();
+      x.textAlign = 'left'; x.font = '16px sans-serif'; x.fillStyle = o.typing ? '#e8eef6' : '#6c7a8c';
+      const ty = o.typing ? c3Wrap(x, o.typing, w - 100) : ['Message'];
+      x.fillText(ty[ty.length - 1] + (o.typing ? '|' : ''), 26, h - 26);
+      x.fillStyle = '#2f8f5e'; x.beginPath(); x.arc(w - 30, h - 32, 18, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#e8eef6'; x.beginPath(); x.moveTo(w - 37, h - 40); x.lineTo(w - 21, h - 32); x.lineTo(w - 37, h - 24); x.closePath(); x.fill();
+      /* the messages, the newest at the foot, as many as fit */
+      const items = [];
+      for (const m of msgs) {
+        x.font = '16px sans-serif';
+        if (m.voice) { items.push({ m, hgt: 64 + (m.mine ? 0 : 18) }); continue; }
+        const lines = c3Wrap(x, m.text, 178); items.push({ m, lines, hgt: 22 + lines.length * 20 + (m.mine ? 0 : 18) });
+      }
+      let y = h - 74;
+      for (let i = items.length - 1; i >= 0 && y > 96; i--) {
+        const { m, lines, hgt } = items[i]; y -= hgt + 8;
+        const bw = m.voice ? 200 : Math.min(206, 28 + Math.max(...lines.map(l => (x.font = '16px sans-serif', x.measureText(l).width)))), bx = m.mine ? w - 12 - bw : 12;
+        x.fillStyle = m.mine ? '#1f6b47' : '#222c38'; c3Round(x, bx, y, bw, hgt, 12); x.fill();
+        let ty2 = y + 20;
+        if (!m.mine) { x.fillStyle = C3WHO[m.who] || '#c0c8d4'; x.font = '600 14px sans-serif'; x.textAlign = 'left'; x.fillText(m.who, bx + 12, ty2); ty2 += 18; }
+        if (m.voice) {
+          const cx = bx + 26, cy = ty2 + 10, pl = m.play || 0;
+          x.fillStyle = '#e8eef6'; x.beginPath();
+          if (pl > 0 && pl < 1) { x.fillRect(cx - 7, cy - 8, 5, 16); x.fillRect(cx + 2, cy - 8, 5, 16); }
+          else { x.moveTo(cx - 6, cy - 9); x.lineTo(cx + 9, cy); x.lineTo(cx - 6, cy + 9); x.closePath(); x.fill(); }
+          for (let b = 0; b < 22; b++) { const bh = 4 + 12 * Math.abs(Math.sin(b * 1.7 + (m.who || '').length)); x.fillStyle = b / 22 < pl ? '#8fd4ae' : '#6c7a8c'; x.fillRect(bx + 48 + b * 6, cy - bh / 2, 3, bh); }
+          x.fillStyle = '#8a98ab'; x.font = '12px sans-serif'; x.fillText('0:0' + Math.round(m.voice), bx + 48, cy + 22);
+        } else {
+          x.fillStyle = '#e8eef6'; x.font = '16px sans-serif'; x.textAlign = 'left';
+          lines.forEach((l, j) => x.fillText(l, bx + 12, ty2 + j * 20 + 2));
+        }
+        if (m.mine) { x.fillStyle = '#5fb8f0'; x.font = '12px sans-serif'; x.textAlign = 'right'; x.fillText('read', bx + bw - 10, y + hgt - 6); }
+      }
+      P.tx.needsUpdate = true;
+    }
+    const _c3v = new THREE.Vector3(), _c3q = new THREE.Quaternion(), _c3e = new THREE.Euler(), _c3r = new THREE.Quaternion();
+    /* where it is: floating in the lens's frame (x right, y up, -z ahead, tipped back by `tilt`), or lying on a table */
+    function chatAtLens(on, dx = 0, dy = -0.02, dz = -0.3, tilt = 0.12) {
+      const g = chatPhone().g; g.visible = !!on; if (!on) return;
+      camera.updateMatrixWorld(true); camera.getWorldPosition(_c3v); camera.getWorldQuaternion(_c3q);
+      g.position.set(dx, dy, dz).applyQuaternion(_c3q).add(_c3v);
+      g.quaternion.copy(_c3q).multiply(_c3r.setFromEuler(_c3e.set(tilt, 0, 0)));
+    }
+    /* (lying screen up, its top away from him: turned a quarter back about its own x, then by ry about the upright) */
+    function chatOnTable(x, y, z, ry) { const g = chatPhone().g; g.visible = true; g.position.set(x, y + 0.0045, z); g.rotation.set(-Math.PI / 2, ry, 0, 'YXZ'); }
+    function chatOff() { if (C3PH.g) C3PH.g.visible = false; }
+    /* (the typed words, a letter at a time between t0 and t1: the keyboard's taps are y_endings.js's u53tap) */
+    const typedAt = (text, t, t0, t1) => text.slice(0, Math.round(text.length * c01((t - t0) / Math.max(0.1, t1 - t0))));
+
+    /* ---------------------------------------------------------------- A · the front desk: the counter, room 214, his window,
+       the spirit house at dawn */
     function endA(T) {
+      const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim;
+      const ZA = [X - 3.25, EYE, Z - 3.5];                                  // he at the counter, Pim across it, Desmond at his right
+      const DS = { x: X - 3.12, z: Z - 4.32 };
+      const R = R214, D214 = { x: R.x + 4.22, z: R.z - 4.6 }, E214 = [R.x + 5.35, EYE, R.z - 2.95];
+      const DAWN = [X + 2.05, EYE, Z + 4.75], DSd = { x: X + 1.28, z: Z + 4.18 }, PIMd = { x: X + 3.4, z: Z + 4.62 };
       const keys = [
-        key0(0, 'counter', FP.counter), key0(T.r214, 'r214', FP.r214), key0(T.window, 'window', FP.window, { fp: 60, fd: 50 }),
-        key0(T.dawn, 'spirit', FP.spirit, { fp: 50, fd: 42 }), keyAt(T.walk, 'street', FP.street.eye, [LOB.x + 2.0, 1.4, LOB.z + 4.0], { fp: 60, fd: 50 })
+        keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.pm53A2 + 3.0, 'pim', [ZA[0] - 0.12, ZA[1], ZA[2]], headAt('pim', PIM.x, PIM.z, -0.06), { fp: 46, fd: 40, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.ds53A1, 'desmond', ZA, headAt('desmond', DS.x, DS.z, -0.04), { cut: true, fp: 56, fd: 48, hold: [headAt('desmond', DS.x, DS.z, 0, 0.15)] }),
+        keyAt(T.r214, 'r214', E214, headAt('desmond', D214.x, D214.z, -0.12), { cut: true, fp: 42, fd: 36, hold: [headAt('desmond', D214.x, D214.z, 0, 0.16), [D214.x, 1.25, D214.z, 0.2]] }),
+        keyAt(T.window, 'window', FP.window.eye, FP.window.at, { cut: true, fp: 60, fd: 50 }),
+        keyAt(T.dawn - 0.01, 'window', [FP.window.eye[0] + 0.3, FP.window.eye[1], FP.window.eye[2] - 0.05], FP.window.at, { fp: 58, fd: 48 }),
+        keyAt(T.dawn, 'spirit', [X + 2.45, EYE, Z + 5.85], [X + 3.4, 1.6, Z + 4.0], { cut: true, fp: 50, fd: 44, hold: [[X + 3.4, 1.85, Z + 3.9, 0.32], headAt('pim', PIMd.x, PIMd.z, 0, 0.15)] }),
+        keyAt(T.ds53A4, 'desmond', DAWN, headAt('desmond', DSd.x, DSd.z, -0.04), { cut: true, fp: 54, fd: 46, hold: [headAt('desmond', DSd.x, DSd.z, 0, 0.15)] }),
+        /* (his Nang Kwak in the niche, from straight in front of the house: from his side of it the house's corner pillar
+           stood between) */
+        keyAt(T.zv53A6, 'niche', [X + 3.28, 1.6, Z + 5.55], [X + 3.4, 1.56, Z + 3.9], { cut: true, fp: 26, fd: 22 }),
+        keyAt(T.end, 'niche', [X + 3.32, 1.59, Z + 5.25], [X + 3.4, 1.56, Z + 3.9], { fp: 22, fd: 19 })
       ];
       return stubFilm('endA', keys, [[0, 'LOBBY'], [T.r214, 'ROOM'], [T.window, 'ROOM'], [T.dawn, 'DAWN']], (t) => {
-        if (t < T.r214) { standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t); standF(cast.desmond, LOB.x - 2.9, LOB.z - 3.4, -Math.PI / 2, t); }
-        else if (t < T.window) { hideF(cast.pim); standF(cast.desmond, R214.x + 3.0, R214.z - 4.0, Math.PI, t); }
-        else if (t < T.dawn) { hideF(cast.pim); hideF(cast.desmond); }
-        else { standF(cast.pim, LOB.x + 3.4, LOB.z + 4.5, Math.PI, t); standF(cast.desmond, LOB.x + 1.6, LOB.z + 5.6, Math.PI / 2, t); }
-        hideF(cast.lily); WORLD.fanAt(t);
+        if (t < T.r214) {
+          talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53A1', 'pm53A2']);
+          /* (Desmond at the counter beside him, turned to it; to him on the cut that goes to him) */
+          talkF(cast.desmond, DS.x, DS.z, t < T.ds53A1 ? -Math.PI / 2 : faceTo(DS.x, DS.z, ZA[0], ZA[2]), t, T, ['ds53A1']);
+        } else if (t < T.window) {
+          hideF(cast.pim); talkF(cast.desmond, D214.x, D214.z, faceTo(D214.x, D214.z, E214[0], E214[2]), t, T, ['ds53A2', 'ds53A3']);
+        } else if (t < T.dawn) { hideF(cast.pim); hideF(cast.desmond); }
+        else {
+          /* dawn: Pim at the spirit house, her back to him (her hands before her, unseen: R17) until he turns to Desmond; gone
+             in again by the time he looks back at it */
+          if (t < T.ds53A4) talkF(cast.pim, PIMd.x, PIMd.z, Math.PI, t, T, []); else hideF(cast.pim);
+          talkF(cast.desmond, DSd.x, DSd.z, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]), t, T, ['ds53A4', 'ds53A5']);
+        }
+        hideF(cast.lily); chatOff(); WORLD.fanAt(t); WORLD.clock(t < T.window ? '00:06' : '06:20');
       });
     }
+
+    /* ---------------------------------------------------------------- B · the group: the counter, his phone, Lily at his
+       door, the lobby at one in the morning, the Itipiso, dawn */
     function endB(T) {
-      const keys = [ key0(0, 'counter', FP.counter), key0(T.phone, 'room', FP.room), key0(T.lobby, 'sofas', FP.sofas), key0(T.dawn, 'street', FP.street) ];
-      return stubFilm('endB', keys, [[0, 'LOBBY'], [T.phone, 'ROOM'], [T.lobby, 'LOBBY'], [T.dawn, 'DAWN']], (t) => {
-        if (t < T.phone) { standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t); standF(cast.desmond, LOB.x - 2.9, LOB.z - 3.4, -Math.PI / 2, t); hideF(cast.lily); }
-        else if (t < T.lobby) { hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily); }
-        else if (t < T.dawn) { standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t); standF(cast.lily, LOB.x + 1.1, LOB.z - 4.4, Math.PI / 2, t); standF(cast.desmond, LOB.x + 1.1, LOB.z - 3.2, Math.PI / 2, t); }
-        else { hideF(cast.pim); standF(cast.lily, LOB.x + 0.8, LOB.z + 4.2, Math.PI, t); standF(cast.desmond, LOB.x + 1.6, LOB.z + 4.0, Math.PI, t); }
-        WORLD.fanAt(t);
+      const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, TVZ = Z - 4.0;
+      const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.12, z: Z - 4.32 };
+      const ROOM = [FL3.x + 3.3, EYE, FL3.z - 3.2], ROOMat = [FL3.x + 3.6, 0.6, FL3.z - 4.6];
+      const DOOR = [FL3.x + 1.55, EYE, FL3.z + doorZ(1)], LY = { x: FL3.x + 0.12, z: FL3.z + doorZ(1) + 0.1 };
+      /* (the two on the sofa seen along it from its end, so both stand in a phone's narrow frame: from in front of it they
+         stood a metre and more apart across his sight, a sliver at each edge; Pim beside him for her line) */
+      const SOFA = { lily: { x: X + 1.86, z: TVZ - 0.55 }, desmond: { x: X + 1.86, z: TVZ + 0.55 } }, PIMs = { x: X + 3.45, z: TVZ + 1.6 };
+      const SIT = [X + 2.85, 1.2, TVZ + 2.3];
+      /* (the two seated are seen one at a time, from the chest up, from where he sits across the low table: Meshy's sitting
+         take rests their hands on their thighs a little into them, so no shot of the sofa shows a hand (R17), and a phone's
+         narrow frame cannot hold the two side by side from the chest up) */
+      /* (their heads where Meshy's sitting take really holds them, measured by their head bones in this film: Lily's at
+         x + 2.01, 0.93, TVZ - 0.60, Desmond's at x + 1.98, 1.06, TVZ + 0.49; a head's middle a tenth of a metre over its
+         bone. Set on the person's mark they were 13 to 15 cm off, and a close single cut the face at the frame's edge) */
+      const LYs = [X + 3.35, 1.1, TVZ - 0.85], LYsAt = [X + 2.0, 0.99, TVZ - 0.6], LYh = [X + 2.0, 1.02, TVZ - 0.6, 0.15];
+      const DSs = [X + 3.35, 1.17, TVZ + 0.8], DSsAt = [X + 1.98, 1.11, TVZ + 0.49], DSh = [X + 1.98, 1.14, TVZ + 0.49, 0.15];
+      const half = T.zv53B1 + 9.45;   // the chant's third phrase ("Anuttaro ...") begins 9.58 s in: the cut a breath before it
+      const DAWN = [X + 2.05, EYE, Z + 4.75], LYd = { x: X + 1.25, z: Z + 4.15 }, DSd = { x: X + 0.55, z: Z + 4.45 };
+      const MSG = 'Everyone please wear your amulet tonight. Just to be safe';
+      const keys = [
+        keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.phone, 'phone', ROOM, ROOMat, { cut: true, fp: 58, fd: 50 }),
+        keyAt(T.ly53B2 - 0.7, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.05), { cut: true, fp: 54, fd: 46, hold: [headAt('lily', LY.x, LY.z, 0, 0.16)] }),
+        keyAt(T.lobby, 'sofaLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
+        keyAt(T.pm53B1 - 0.21, 'sofaLily', [LYs[0] - 0.15, LYs[1], LYs[2] + 0.04], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
+        keyAt(T.pm53B1 - 0.2, 'pim', SIT, headAt('pim', PIMs.x, PIMs.z, -0.05), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15)] }),
+        keyAt(T.zv53B1, 'itiDes', DSs, DSsAt, { cut: true, fp: 30, fd: 24, hold: [DSh] }),
+        keyAt(half - 0.01, 'itiDes', [DSs[0] - 0.2, DSs[1], DSs[2] - 0.05], DSsAt, { fp: 28, fd: 22, hold: [DSh] }),
+        keyAt(half, 'itiLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
+        keyAt(T.dawn - 0.6, 'itiLily', [LYs[0] - 0.22, LYs[1], LYs[2] + 0.05], LYsAt, { fp: 28, fd: 22, hold: [LYh] }),
+        keyAt(T.dawn, 'lily', DAWN, headAt('lily', LYd.x, LYd.z, -0.05), { cut: true, fp: 54, fd: 46, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.16)] }),
+        keyAt(T.zv53B2, 'street', DAWN, [X - 6.0, 1.7, Z + 8.5], { cut: true, fp: 60, fd: 50 }),
+        keyAt(T.end, 'street', [DAWN[0] - 0.3, DAWN[1], DAWN[2] + 0.1], [X - 6.0, 1.8, Z + 8.5], { fp: 58, fd: 48 })
+      ];
+      return stubFilm('endB', keys, [[0, 'LOBBY'], [T.phone, 'ROOM'], [T.ly53B2 - 0.7, 'HALL'], [T.lobby, 'LOBBY'], [T.dawn, 'DAWN']], (t) => {
+        hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
+        if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
+        else if (t < T.lobby && t >= T.ly53B2 - 0.7) talkF(cast.lily, LY.x, LY.z, faceTo(LY.x, LY.z, DOOR[0], DOOR[2]), t, T, ['ly53B2']);
+        else if (t >= T.lobby && t < T.dawn) {
+          talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Sit_Still', talk: null });
+          talkF(cast.desmond, SOFA.desmond.x, SOFA.desmond.z, Math.PI / 2, t, T, [], { rest: 'Sit_Still', talk: null });
+          if (t < T.zv53B1) talkF(cast.pim, PIMs.x, PIMs.z, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]), t, T, ['pm53B1']);
+        } else if (t >= T.dawn) {
+          talkF(cast.lily, LYd.x, LYd.z, faceTo(LYd.x, LYd.z, DAWN[0], DAWN[2]), t, T, ['ly53B3']);
+          talkF(cast.desmond, DSd.x, DSd.z, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]), t, T, []);
+        }
+        /* his phone, in his new room: his message typed and sent, the group's answers, the two voice notes playing */
+        if (t >= T.phone && t < T.ly53B2 - 0.7) {
+          const sent = T.phone + 1.7, msgs = [];
+          if (t >= sent) msgs.push({ mine: true, text: MSG });
+          [['Mei Ling', 'Huh why brother?', 2.2], ['Jason', 'Something happen ah??', 2.6], ['Auntie Rose', 'Which floor???', 3.0], ['Uncle Benny', 'Brother I never bring', 3.3]]
+            .forEach(([who, text, d]) => { if (t >= T.phone + d) msgs.push({ who, text }); });
+          if (t >= T.ly53B1 - 0.6) msgs.push({ who: 'Auntie Lily', voice: SECS.ly53B1 || 5, play: c01((t - T.ly53B1) / (SECS.ly53B1 || 5)) });
+          if (t >= T.vn53B1 - 0.5) msgs.push({ who: 'Uncle Benny', voice: SECS.vn53B1 || 3, play: c01((t - T.vn53B1) / (SECS.vn53B1 || 3)) });
+          chatDraw(msgs, { typing: t < sent ? typedAt(MSG, t, T.phone + 0.3, sent - 0.1) : '', clock: '00:41' });
+          chatAtLens(true, 0, -0.012, -0.29, 0.14);
+        } else chatOff();
+        WORLD.doorOpen(3, 304, t >= T.ly53B2 - 0.7 && t < T.lobby ? 1 : 0);
+        WORLD.fanAt(t); WORLD.clock(t < T.dawn ? '01:05' : '06:20');
       });
     }
+
+    /* ---------------------------------------------------------------- C · back up to talk to it: the lift, the fifth floor,
+       508's doorway, the force, the fall back into the lift, the lobby */
     function endC(T) {
-      const keys = [ key0(0, 'carL', FP.carL), key0(T.up, 'hall5', FP.hall5), key0(T.door, 'door508', FP.door508), keyAt(T.back, 'shoved', [FL5.x, EYE, FL5.z + 2.0], [FL5.x, 1.4, FL5.z - 10], { cut: true }), key0(T.lobby, 'counter', FP.counter) ];
+      const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
+      const CARe = [CAR.x, EYE, CAR.z], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };
+      const eyeBack = [FL5.x - 0.05, EYE - 0.02, D.z + 2.6];
+      const ZA = [X - 3.25, EYE, Z - 3.5];
+      const keys = [
+        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, -0.04), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15)] }),
+        keyAt(T.up, 'hall5', FP.hall5.eye, FP.hall5.at, { cut: true, fp: 62, fd: 52 }),
+        /* (in front of 508's doorway, looking straight into its dark: from up the corridor, aimed at the door's hinge, the
+           open leaf filled the frame) */
+        keyAt(T.door, 'door508', [FL5.x - 0.1, EYE, D.z], [D.x + 2.4, 1.25, D.z - 0.05], { cut: true, fp: 58, fd: 50 }),
+        keyAt(T.hit - 0.01, 'door508', [FL5.x + 0.35, EYE, D.z], [D.x + 2.4, 1.2, D.z - 0.05], { fp: 54, fd: 46 }),
+        keyAt(T.hit + 0.5, 'shoved', eyeBack, [D.x + 0.6, 1.4, D.z], { fp: 70, fd: 60 }),
+        keyAt(T.back, 'lift5', [FL5.x, EYE, FL5.z + 2.0], [FL5.x, 1.4, FL5.z - 10], { cut: true, fp: 62, fd: 52 }),
+        keyAt(T.lobby, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.zv53C4, 'pim', [ZA[0] + 0.05, ZA[1] - 0.04, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.2), { fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.end, 'pim', [ZA[0] + 0.15, ZA[1] - 0.06, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.3), { fp: 50, fd: 44 })
+      ];
       return stubFilm('endC', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.lobby, 'LOBBY']], (t) => {
-        if (t < T.up) { standF(cast.desmond, STATION.lift.desmond.x, STATION.lift.desmond.z, STATION.lift.desmond.ry, t); standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t); }
+        if (t < T.up) { talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53C1']); hideF(cast.pim); }
         else if (t < T.lobby) { hideF(cast.desmond); hideF(cast.pim); }
-        else { standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t); hideF(cast.desmond); }
-        hideF(cast.lily);
+        else { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53C1']); hideF(cast.desmond); }
+        hideF(cast.lily); chatOff();
+        WORLD.liftDoors('L', t < T.up - 0.5 ? 1 : t < T.lobby ? 0 : 1);
         WORLD.doorOpen(5, 508, t >= T.up ? 1 : 0);
-        WORLD.curtainsAt('r508', t >= T.door ? 0.3 + 0.5 * c01((t - T.hit) / 0.4) : 0, t);
+        WORLD.curtainsAt('r508', t >= T.door ? (t >= T.hit ? 0.3 + 0.5 * c01((t - T.hit) / 0.4) : 0.15 * (0.5 + 0.5 * Math.sin(t * 2))) : 0, t);
         const F = WORLD.FLOORS[5]; if (F) for (let i = 0; i < F.tubes.length; i++) WORLD.tubeK(5, i, t >= T.hit && t < T.lobby ? (Math.sin(t * 30 + i) > 0.3 ? 1 : 0.1) : 1);
-        if (kit && kit.press) kit.press(t >= T.hit && t < T.lobby ? 0.6 : 0, { cine: true });
-        WORLD.fanAt(t);
+        if (kit && kit.press) kit.press(t >= T.hit && t < T.lobby ? 0.6 * (1 - 0.5 * c01((t - T.back) / 1.5)) : 0, { cine: true });
+        WORLD.fanAt(t); WORLD.clock('00:12');
       });
     }
+
+    /* ---------------------------------------------------------------- D · back up to clear it: the lift, 508 cleared, the
+       light on, the lobby, the breakfast corner next morning */
     function endD(T) {
-      const keys = [ key0(0, 'carL', FP.carL), key0(T.up, 'hall5', FP.hall5), key0(T.room, 'r508', FP.r508), key0(T.lit, 'r508', FP.r508), key0(T.lobby, 'counter', FP.counter), key0(T.morning, 'corner', FP.corner) ];
+      const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
+      const CARe = [CAR.x, EYE, CAR.z], DZ = FL5.z + doorZ(3);
+      const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.12, z: Z - 4.32 };
+      const BAG = { x: FL5.x + 4.22, z: FL5.z + BAYS[3][1] + 1.0 };     // (b_world.js's dbag: in the aisle between the beds)
+      const TBL = { x: X + 3.7, z: Z + 0.4 }, CORNER = FP.corner, LYc = { x: TBL.x, z: TBL.z - 0.66 };
+      const MSGS = [['Desmond', 'Last night brother chased away something from my room!!!', 0.6], ['Mei Ling', 'Wah brother so power', 1.4], ['Jason', 'Brother can come check my house when we back?', 2.1],
+                    ['Auntie Rose', "My daughter's room always cold, can see for her?", 2.7], ['Uncle Benny', 'Next trip bring us go see!!', 3.2]];
+      const keys = [
+        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, -0.04), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15)] }),
+        keyAt(T.up, 'hall5', FP.hall5.eye, FP.hall5.at, { cut: true, fp: 62, fd: 52 }),
+        keyAt(T.room, 'r508', FP.r508.eye, FP.r508.at, { cut: true, fp: 64, fd: 54 }),
+        /* (his steps in, blow by blow, onto the room's free floor in front of the beds' feet, toward the window) */
+        keyAt(T.still - 0.01, 'r508', [FL5.x + 2.8, EYE, DZ + 1.5], [FL5.x + 5.6, 1.3, DZ + 1.0], { fp: 60, fd: 50 }),
+        /* the light on: the aisle between the two beds, Desmond's bag on the floor in it */
+        keyAt(T.lit, 'bag', [BAG.x, EYE, DZ + 2.2], [BAG.x + 0.1, 0.45, BAG.z - 0.5], { cut: true, fp: 60, fd: 52, hold: [[BAG.x, 0.15, BAG.z, 0.35]] }),
+        keyAt(T.lobby, 'desmond', ZA, headAt('desmond', DS.x, DS.z, -0.04), { cut: true, fp: 56, fd: 48, hold: [headAt('desmond', DS.x, DS.z, 0, 0.15)] }),
+        keyAt(T.ds53D3 + 2.0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.06), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
+        keyAt(T.morning, 'phone', CORNER.eye, [TBL.x + 0.12, 0.74, TBL.z + 0.25], { cut: true, fp: 30, fd: 26 }),
+        /* (Lily from the chest up: her hands, Meshy's own, lie on the table below the frame) */
+        keyAt(T.ly53D1 - 0.4, 'lily', CORNER.eye, [LYc.x, 1.12, LYc.z], { cut: true, fp: 40, fd: 36, hold: [[LYc.x, 1.16, LYc.z, 0.16]] }),
+        keyAt(T.zv53D3, 'window', CORNER.eye, [X + 2.0, 1.5, Z + 3.0], { cut: true, fp: 58, fd: 48 }),
+        keyAt(T.end, 'window', [CORNER.eye[0] - 0.05, CORNER.eye[1], CORNER.eye[2]], [X + 1.6, 1.6, Z + 3.4], { fp: 56, fd: 46 })
+      ];
       return stubFilm('endD', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.lobby, 'LOBBY'], [T.morning, 'DAWN']], (t) => {
-        if (t < T.up || (t >= T.lobby && t < T.morning)) { standF(cast.desmond, STATION.lift.desmond.x, STATION.lift.desmond.z, STATION.lift.desmond.ry, t); standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t); }
-        else if (t < T.lobby) { hideF(cast.desmond); hideF(cast.pim); }
-        else { hideF(cast.pim); standF(cast.desmond, LOB.x + 3.9, LOB.z - 4.6, Math.PI, t); }
-        if (t >= T.morning) standF(cast.lily, LOB.x + 2.6, LOB.z - 5.4, 0.4, t); else hideF(cast.lily);
-        WORLD.doorOpen(5, 508, t >= T.up ? 1 : 0);
+        hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
+        if (t < T.up) talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53D1']);
+        else if (t >= T.lobby && t < T.morning) {
+          talkF(cast.desmond, DS.x, DS.z, faceTo(DS.x, DS.z, ZA[0], ZA[2]), t, T, ['ds53D2', 'ds53D3']);
+          talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []);
+        } else if (t >= T.ly53D1 - 0.4) talkF(cast.lily, LYc.x, LYc.z, 0, t, T, ['ly53D1'], { rest: 'Sit_Still', talk: 'Sitting_Answering_Questions' });
+        /* his phone on the breakfast table, the group's messages coming in */
+        if (t >= T.morning) {
+          const msgs = MSGS.filter(m => t >= T.morning + m[2]).map(([who, text]) => ({ who, text }));
+          chatDraw(msgs, { clock: '07:12' }); chatOnTable(TBL.x + 0.12, 0.74, TBL.z + 0.25, 0.1);
+        } else chatOff();
+        WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? 1 : 0);
         WORLD.curtainsAt('r508', t >= T.room && t < T.still ? 0.8 * (0.5 + 0.5 * Math.sin(t * 3)) : 0, t);
         WORLD.light('r508Light', t >= T.lit && t < T.lobby ? 1 : null);
         if (kit && kit.press) kit.press(t >= T.room && t < T.still ? 0.55 : 0, { cine: true });
-        WORLD.fanAt(t);
+        WORLD.fanAt(t); WORLD.clock(t < T.morning ? '00:15' : '07:12');
       });
     }
+
     const END_PICS = { A: endA, B: endB, C: endC, D: endD };
     function picEnd(k, T) { return END_PICS[k](T); }
 

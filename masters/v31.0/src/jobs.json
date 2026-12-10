@@ -1,4 +1,14 @@
 {
+ "_motions": {
+  "ssit": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797158105080,
+   "prompt": "A person sits upright on a low sofa, back straight and not leaning back or forward, knees bent at a right angle, feet flat on the floor. The forearms rest along the tops of the thighs and both palms lie flat face down on the thighs just behind the knees, fingers straight and together. The person breathes slowly and keeps the hands and head still, looking ahead.",
+   "size": 17202620,
+   "task": "01a25f85-1203-715b-9094-4643bdc01616"
+  }
+ },
  "bag": {
   "credits": 40,
   "expires_at": 1797150898415,
@@ -84,6 +94,12 @@
     "credits": 15,
     "size": 73438072,
     "task": "01a25eac-c8a4-74c8-a6a7-149e2cd5854c"
+   },
+   "ssit": {
+    "credits": 3,
+    "motion": "01a25f85-1203-715b-9094-4643bdc01616",
+    "size": 73505304,
+    "task": "01a25f85-b761-71b5-9fa2-0fd7b61d6989"
    }
   }
  },
@@ -141,6 +157,12 @@
     "credits": 15,
     "size": 81597300,
     "task": "01a25eac-c752-7594-a3f8-a7f90b349df7"
+   },
+   "ssit": {
+    "credits": 3,
+    "motion": "01a25f85-1203-715b-9094-4643bdc01616",
+    "size": 81992040,
+    "task": "01a25f86-3da9-751d-b4f4-fd2118b54e63"
    }
   }
  },

@@ -127,6 +127,10 @@
     sfx(T.hit, 'u53roar', 0.7);
     sfx(T.hit + 0.15, 'u53hit', 0.85);
     sfx(T.hit + 0.5, 'u53heart', 0.6);
+    sfx(T.hit + 0.7, 'u53chant', 0.5);                                       // his words cut off: the chant through him again
+    sfx(T.hit + 1.5, 'u53blow', 0.85);                                       // he blows, backs away, blows
+    sfx(T.hit + 2.3, 'u53blow', 0.85);
+    fadeOut(T.back - 0.3, T.back + 0.2, 'u53chant');
     sfx(T.back - 0.3, 'u53lshut', 0.6);                                      // back into the lift
     fadeOut(T.back - 0.2, T.back + 0.3, 'u53roar');
     fadeOut(T.back - 0.2, T.back + 0.6, 'u53bhall');
@@ -155,8 +159,20 @@
     sfx(T.room - 0.1, 'u53lopen', 0.45);
     fadeOut(T.room, T.room + 0.8, 'u53blift');
     sfx(T.room + 0.2, 'u53bhall', 0.35);
-    sfx(T.room + 0.8, 'u53latch', 0.5);                                      // into 508
-    sfx(T.room + 1.4, 'u53broom', 0.3);                                      // an ordinary room: its unit rattling
+    sfx(T.room + 0.2, 'u53latch', 0.5);                                      // into 508
+    /* (the plan's 8 D: it comes, the chant comes, he blows and steps forward, blows and steps forward, until the curtains
+        fall still: every beat heard, none of it a play) */
+    sfx(T.room + 0.4, 'u53rush', 0.8);                                       // it comes
+    sfx(T.room + 0.5, 'u53roar', 0.6);
+    sfx(T.room + 0.9, 'u53chant', 0.5);                                      // the chant through him again
+    sfx(T.room + 1.7, 'u53blow', 0.85);                                      // blow, a step
+    sfx(T.room + 2.0, 'u53push', 0.6);
+    sfx(T.room + 2.6, 'u53blow', 0.85);                                      // blow, a step
+    sfx(T.room + 3.5, 'u53blow', 0.9);                                       // and again, toward the window
+    fadeOut(T.still - 0.8, T.still + 0.2, 'u53roar');
+    fadeOut(T.still - 0.6, T.still + 0.2, 'u53chant');
+    sfx(T.still, 'u53breath', 0.6);                                          // still; his breath
+    sfx(T.still + 0.4, 'u53broom', 0.3);                                     // an ordinary room: its unit rattling
     sfx(T.lit - 0.1, 'u53flick', 0.5);                                       // the light on
     fadeOut(T.lobby - 0.8, T.lobby, 'u53broom');
     fadeOut(T.lobby - 0.8, T.lobby, 'u53bhall');

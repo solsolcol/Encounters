@@ -9705,3 +9705,28 @@ built up with many empty space. And not properly lit".
 - The seesaw fitted across its whole SWING (every place its end rings can tip to) came out a third narrower on sideways
   phones for a tip that lasts an instant. Fitted AS IT RESTS, it gave up only what the fault was (16 px at 568 x 320).
   A fit is held to the fault that was found, measured against the baseline case by case before it is built on.
+
+## Arms that go into skin, a sofa drawn in the fan, and a pipe that hid a failure (v31.0, e5c3, R7, 10 Dec 2026)
+- (R7: "Look at all the arms and hands clipping issue. After so many versions you still get this wrong , dont you ever
+  learn anything at all") A TAKE IS NOT CAST UNTIL ITS ARMS ARE MEASURED AGAINST ITS OWN SKIN. jointscan reads joints,
+  limbclip reads capsules against solids and against OTHER bodies; neither ever read a hand going into ITS OWN thigh or a
+  forearm into its own belly, which is the first thing a library take does on a body it was not made on. Episode 5
+  chapter 3's endings were staged with Meshy's Chair_Sit_Idle_M (it slumps forward from 1.5 s to 8.5 s, elbows on the
+  knees, the hands 6 to 10 cm inside the thighs) and the talking takes, from pictures. tools/probes/armclip.js reads the
+  posed SKIN: every forearm and hand point against the nearest point of the rest of the same body and of every other
+  shown body, behind its surface by more than 1.2 cm, carried through the picture's own lens; tools/probes/e5c3arms.mjs
+  runs it over every film at a quarter of a second on a phone's frame and a desktop's, RUN=lab over every take of every
+  person on each of its skins alone; tools/probes/armread.py joins the moments into stretches (exit 1 if any).
+  A MEASURE THAT FINDS NOTHING IS PROVED ON A POSE KNOWN TO CLIP FIRST: its first runs read zero everywhere, and only a
+  seated pose read by hand (dbgarm) showed it working before an hour of runs was believed.
+- A SITTING TAKE'S HEAD TRAVELS: Chair_Sit_Idle_M's head went 17 cm forward and 16 cm down between two moments of one
+  ending, and a close single set on where the head was at one of them cut the face at the frame's edge at the other. A
+  close shot of a seated person is set on the take's measured head over the whole stretch it plays
+  (tools/probes/takebones.mjs reads a take's head, hips, hands and knees from the file, no browser).
+- A GROUP'S flush() TAKES EVERYTHING QUEUED. The lobby's ceiling fan was made into its own group with flush(fan), and that
+  flush laid the sofa, the low table and the television (queued just before it) into the fan's group, three metres up:
+  from build 1 to build 4 two people sat on nothing in ending B. Before a new group's flush, flush what is queued into
+  the group it belongs to.
+- A PIPE HIDES AN EXIT STATUS: `python3 assemble.py | tail -1` printed a line and the build went on from the OLD chapter
+  file when the assembler had failed (a function declared twice). set -o pipefail, and read the exit status of every step
+  that writes what the next one reads.

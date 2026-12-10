@@ -273,6 +273,26 @@
       x.strokeStyle = '#b8903a'; x.lineWidth = 10; x.strokeRect(22, 22, 212, 212); x.lineWidth = 2; x.strokeRect(36, 36, 184, 184);
       return c;
     }
+    /* the lobby sofa's faux leather (an old provincial hotel's dark brown PU): a fine pebbled grain, each pebble lit from
+       above and shaded under, soft creases where people have sat for years, paler worn patches; wraps with no seam, laid at
+       half a metre a picture */
+    function wLeather(hex, seed) {
+      const [c, x] = wCanvas(256, 256), r = rng(seed);
+      x.fillStyle = hex; x.fillRect(0, 0, 256, 256);
+      wSpots(x, 256, 256, r, 70, 0.035, 12, 46);
+      for (let i = 0; i < 2600; i++) { const px = r() * 256, py = r() * 256, q = 0.9 + r() * 1.8;
+        for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) { const cx = px + ox, cy = py + oy;
+          if (cx < -4 || cx > 260 || cy < -4 || cy > 260) continue;
+          x.fillStyle = 'rgba(0,0,0,0.16)'; x.beginPath(); x.ellipse(cx, cy + 0.7, q, q * 0.8, 0, 0, Math.PI * 2); x.fill();
+          x.fillStyle = 'rgba(255,236,210,0.07)'; x.beginPath(); x.ellipse(cx, cy - 0.6, q * 0.7, q * 0.5, 0, 0, Math.PI * 2); x.fill(); } }
+      for (let i = 0; i < 16; i++) { const x0 = 24 + r() * 208, y0 = 24 + r() * 208, a = r() * Math.PI, L = 18 + r() * 46;
+        const x1 = x0 + Math.cos(a) * L, y1 = y0 + Math.sin(a) * L, mx = (x0 + x1) / 2 + (r() - 0.5) * 16, my = (y0 + y1) / 2 + (r() - 0.5) * 16;
+        x.lineCap = 'round'; x.lineWidth = 1.2 + r() * 1.4; x.strokeStyle = `rgba(0,0,0,${0.10 + r() * 0.08})`;
+        x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(mx, my, x1, y1); x.stroke();
+        x.lineWidth = 0.8; x.strokeStyle = 'rgba(255,230,200,0.06)';
+        x.beginPath(); x.moveTo(x0, y0 - 1.2); x.quadraticCurveTo(mx, my - 1.2, x1, y1 - 1.2); x.stroke(); }
+      return c;
+    }
     /* a radial pool of light, a soft-edged rectangle, a glow: pictures of light, never a light */
     const poolTex = (() => { const [c, x] = wCanvas(128, 128);
       const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -414,7 +434,8 @@
     const mLobbyWall = M({ map: wPic(wPaint('#e0d6c2', 53015, 140, 0.016), 2.0, 2.0), roughness: 0.9, emissive: 0x100e0a });
     const mCounterWood = M({ map: wPic(wBoards(53016, [96, 60, 36], 24), 1.2, 1.2), roughness: 0.5, emissive: 0x080503 });
     const mCounterTop = M({ color: 0x2e2a26, roughness: 0.25, metalness: 0.1 });
-    const mSofa = M({ color: 0x5a4a3a, roughness: 0.95, emissive: 0x060504 });
+    const mSofa = M({ map: wPic(wLeather('#4c3527', 53031), 0.5, 0.5), roughness: 0.55, metalness: 0.05, emissive: 0x060403 });
+    const mSofaFoot = M({ color: 0x1e1812, roughness: 0.6 });
     const mTV = B({ map: tex(done(THREE, wTVPic(53017), false)) });
     const mFacade = M({ map: wPic(wWeather('#c6bda8', 53018), 3.0, 3.0), roughness: 0.9, emissive: 0x0a0908 });
     const mShopFace = M({ map: wPic(wWeather('#a8a090', 53019), 3.0, 3.0), roughness: 0.9, emissive: 0x080706 });
@@ -845,6 +866,14 @@
     townKit(FL3, -9.0, g3, 53201);
     floorKit(5, FL5, g5, [508]);
     roomKit('r508', FL5, 3, g5, { look: 'r508' });
+    /* 508'S DARK (the plan's 5: "the door swings in on a dark room"; 8 C: "508's door still open on the dark"): its lights
+       off at midnight, the room is dark, though the world's light is one for every place. A dark volume filling the room,
+       drawn on both its faces: from the corridor its near face dims everything inside (its doorway near black, the curtains
+       lifting faintly in it), and from inside, where ending D walks in, its far faces dim the whole room; taken away the
+       moment its light comes on (WORLD.light('r508Light', 1): ending D's click) */
+    { const R = ROOMS.r508, dg = new THREE.BoxGeometry(R.x1 - R.x0 - 0.03, 2.57, R.zt - R.zb - 0.03); owned.push(dg);
+      const dm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }); mats.push(dm);
+      const dk = new THREE.Mesh(dg, dm); dk.position.set((R.x0 + R.x1) / 2, 1.285, (R.zb + R.zt) / 2); dk.name = "508's dark"; g5.add(dk); things.r508Dark = dk; }
     townKit(FL5, -15.0, g5, 53202);
     roomKit('r214', R214, 1, g2, { look: 'r214', sheer: true });
     townKit(R214, -6.0, g2, 53203);
@@ -855,7 +884,9 @@
     /* (Meshy made its open shelves on its -z side and its length along its x: turned a quarter, the shelves face the corridor
        and its length runs along it; its column is 1.35 along its own x and 0.45 across, as drawn) */
     place('hkTrolley', WK.trolley, FL5.x + COR.x1 - 0.32, 0, FL5.z + doorZ(2) + 0.9, Math.PI / 2, { solid: [1.35, 0.45, 1.1], parent: g5 });
-    place('dbag', WK.dbag, FL5.x + RIN.x0 + 1.4, 0, FL5.z + BAYS[3][1] + 2.4, 0.4, { parent: g5,
+    /* (in the aisle between the two beds, its length along it: by the bathroom's wall, where it first stood, it went into
+       the wall, seen in ending D's picture with the light on) */
+    place('dbag', WK.dbag, FL5.x + 4.22, 0, FL5.z + BAYS[3][1] + 1.0, Math.PI / 2 + 0.15, { parent: g5,
       done: (m) => m.traverse(q => { if (q.isMesh && q.material && q.material.color) q.material.color.setRGB(1.15, 1.05, 0.6); }) });
     /* his own bag, open on the bed nearer the window in 304 (the opening film's room) */
     place('bag', WK.bag, FL3.x + RIN.x0 + 3.78, 0.51, FL3.z + BAYS[1][1] + 1.3, -0.3, { parent: g3 });
@@ -929,13 +960,23 @@
       quadUV(mTV, [LB.x1 - 0.081, 1.77, TVZ + 0.5], [LB.x1 - 0.081, 1.77, TVZ - 0.5], [LB.x1 - 0.081, 2.33, TVZ - 0.5], [LB.x1 - 0.081, 2.33, TVZ + 0.5]);
       pool(LB.x1 - 1.6, 0.006, TVZ, 3.2, 2.6, 0x7aa0ff, 0.12, { parent: gL, look: 'tv' });
       pool(LB.x1 - 0.01, 2.0, TVZ, 2.2, 1.6, 0x7aa0ff, 0.16, { parent: gL, ry: -Math.PI / 2, rx: 0, look: 'tv' });
+      /* the sofa: a long three-seat of dark brown faux leather on four short feet, its frame, two seat cushions and two back
+         cushions each its own rounded piece with a gap between, the arms rounded over (its seat at the height the two who
+         sit on it were placed for: 0.46 m) */
       for (const [sx, ry] of [[X + 1.7, 0]]) {
-        rbox(mSofa, sx, 0.22, TVZ, 0.85, 0.24, 2.1, 0.04); rbox(mSofa, sx - 0.33, 0.6, TVZ, 0.2, 0.55, 2.1, 0.06);
-        for (const s of [-1, 1]) rbox(mSofa, sx, 0.45, TVZ + s * 1.0, 0.85, 0.24, 0.16, 0.05);
-        for (const s of [-0.5, 0.5]) rbox(mSofa, sx + 0.04, 0.4, TVZ + s * 0.92, 0.72, 0.12, 0.88, 0.05);
+        for (const a of [-1, 1]) for (const b of [-1, 1]) rbox(mSofaFoot, sx + a * 0.36, 0.04, TVZ + b * 0.98, 0.06, 0.08, 0.06, 0.01);
+        rbox(mSofa, sx, 0.21, TVZ, 0.85, 0.26, 2.1, 0.05);
+        rbox(mSofa, sx - 0.35, 0.58, TVZ, 0.15, 0.6, 2.1, 0.06);
+        for (const s of [-1, 1]) rbox(mSofa, sx, 0.47, TVZ + s * 1.0, 0.85, 0.3, 0.17, 0.075);
+        for (const s of [-0.5, 0.5]) rbox(mSofa, sx + 0.05, 0.395, TVZ + s * 0.92, 0.73, 0.13, 0.885, 0.06);
+        for (const s of [-0.5, 0.5]) rbox(mSofa, sx - 0.245, 0.64, TVZ + s * 0.92, 0.1, 0.42, 0.885, 0.05);
         solidXZ(sx - 0.45, TVZ - 1.08, sx + 0.43, TVZ + 1.08, 0.8); }
       rbox(mCounterWood, X + 2.9, 0.42, TVZ, 0.6, 0.04, 1.1, 0.01);
       for (const s of [-1, 1]) for (const t of [-1, 1]) rbox(mCounterWood, X + 2.9 + s * 0.25, 0.2, TVZ + t * 0.5, 0.04, 0.4, 0.04, 0.005);
+      /* (what is queued so far, the television, the sofas and the low table, is laid into the lobby BEFORE the fan's group is
+         made: the fan's own flush took everything queued, and from build 1 to build 4 drew the sofa, the table and the
+         television inside the fan's group, three metres up and far off, seen as two people seated on nothing in ending B) */
+      flush(gL);
       { const fan = new THREE.Group(); fan.position.set(X + 2.3, H - 0.45, TVZ); gL.add(fan);
         lathe(mWhite, [[0.0, 0.0], [0.11, 0.0], [0.12, 0.08], [0.02, 0.12], [0.02, 0.45], [0.0, 0.45]], 0, 0, 0, 16); flush(fan);
         const blades = new THREE.Group(); blades.position.set(X + 2.3, H - 0.45, TVZ); gL.add(blades);
@@ -952,6 +993,29 @@
       boxW(mAlu, X, 2.62, LB.z1, LB.x1 - LB.x0, 0.06, 0.1, 63); boxW(mAlu, X, 0.06, LB.z1, LB.x1 - LB.x0, 0.12, 0.08, 63);
       boxW(mLobbyWall, X, 2.9, LB.z1, LB.x1 - LB.x0, 0.6, 0.14, 1 | 2);
       for (const s of [-1, 1]) bar(mAlu, [X + s * 0.12, 0.85, LB.z1 + 0.05], [X + s * 0.12, 1.45, LB.z1 + 0.05], 0.012, 8);
+      flush(gL);
+      /* THE BREAKFAST CORNER (ending D's morning, the plan's 8 D: "rice soup in a steel pot, toast, a jar of Milo"): in the
+         lobby's right-hand front corner, clear of the sofas and the right-hand dracaena: a small square table of the
+         counter's wood on a steel pedestal, a chair either side (his toward the glass, Auntie Lily's toward the lift), and
+         along the right-hand wall a low counter with the steel pot of rice soup, a stack of white bowls, a plate of toast
+         and a plain green tin of chocolate malt (no maker's name: v9.3) */
+      { const tx = X + 3.7, tz = Z + 0.4, mSeat = M({ color: 0x3a2a20, roughness: 0.7, emissive: 0x060403 });
+        rbox(mCounterWood, tx, 0.725, tz, 0.78, 0.03, 0.78, 0.01);
+        lathe(mSteelDark, [[0.24, 0], [0.24, 0.015], [0.04, 0.03], [0.035, 0.71], [0.08, 0.71], [0.0, 0.715]], tx, 0, tz, 16);
+        for (const [cz, side] of [[tz + 0.62, 1], [tz - 0.62, -1]]) {
+          rbox(mSeat, tx, 0.45, cz, 0.42, 0.04, 0.42, 0.01);
+          rbox(mSeat, tx, 0.72, cz + side * 0.19, 0.42, 0.5, 0.03, 0.01);
+          for (const a of [-1, 1]) for (const b of [-1, 1]) bar(mSteelDark, [tx + a * 0.18, 0, cz + b * 0.18], [tx + a * 0.18, 0.44, cz + b * 0.18], 0.012, 6);
+        }
+        const kx = LB.x1 - 0.22, kz0 = Z - 1.3, kz1 = Z + 0.7;
+        rbox(mCounterWood, kx, 0.45, (kz0 + kz1) / 2, 0.42, 0.9, kz1 - kz0, 0.015);
+        lathe(mSteel, [[0.13, 0], [0.14, 0.02], [0.14, 0.2], [0.13, 0.22], [0.0, 0.225]], kx, 0.9, Z - 0.75, 20);
+        lathe(mSteelDark, [[0.02, 0], [0.02, 0.03], [0.0, 0.035]], kx, 1.125, Z - 0.75, 8);
+        for (let i = 0; i < 4; i++) lathe(mWhite, [[0.045, 0], [0.07, 0.05], [0.07, 0.052], [0.0, 0.052]], kx, 0.9 + i * 0.028, Z - 0.3, 14);
+        lathe(mWhite, [[0.11, 0], [0.12, 0.012], [0.0, 0.014]], kx, 0.9, Z + 0.05, 16);
+        for (let i = 0; i < 3; i++) rbox(M({ color: 0xc89058, roughness: 0.8, emissive: 0x0a0604 }), kx + (i - 1) * 0.03, 0.925 + i * 0.012, Z + 0.05, 0.09, 0.012, 0.1, 0.004, 0.3 * i);
+        lathe(M({ color: 0x2f6a3a, roughness: 0.45, metalness: 0.3, emissive: 0x050a06 }), [[0.055, 0], [0.055, 0.15], [0.05, 0.155], [0.0, 0.16]], kx, 0.9, Z + 0.4, 16);
+      }
       flush(gL);
       /* the two dracaenas in their glazed pots either side of the glass doors, inside (Meshy's: M4; one model, each turned
          its own way), a column for each from the floor (v5.03) */
@@ -1085,6 +1149,7 @@
       if (!LOOKS_ON[name]) return false;
       lookNameW = name;
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
+      if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5;
       return true;
     }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
@@ -1180,7 +1245,7 @@
       carL:    { eye: [LOB.x - 0.2, EYE, LB.z0 - 1.1], at: [LOB.x - 2.0, 1.35, LOB.z - 4.0] },                    // the lobby's car, its doors opening on Pim
       counter: { eye: [LOB.x - 2.4, EYE, LOB.z - 3.0], at: [COUNTER.x0 + 0.45, 1.4, LOB.z - 3.6] },               // at the counter
       sofas:   { eye: [LOB.x - 0.4, 1.35, LOB.z - 1.2], at: [LOB.x + 1.7, 0.75, LOB.z - 4.0] },                    // the lobby at one in the morning
-      corner:  { eye: [LOB.x + 3.6, 1.25, LOB.z - 0.6], at: [LOB.x + 3.2, 0.8, LOB.z - 7.0] },                     // the breakfast corner (D)
+      corner:  { eye: [LOB.x + 3.7, 1.18, LOB.z + 1.12], at: [LOB.x + 3.7, 0.85, LOB.z - 0.2] },                   // the breakfast corner (D): his chair, across the table to Lily's
       r214:    { eye: [R214.x + 5.3, EYE, R214.z - 2.9], at: [R214.x + 3.2, 0.7, R214.z - 5.6] },                  // 214, the light on
       r508:    { eye: [FL5.x + 1.6, EYE, Z5 + doorZ(3)], at: [FL5.x + 5.0, 1.1, Z5 + doorZ(3) + 1.2] }             // inside 508 (D)
     };
