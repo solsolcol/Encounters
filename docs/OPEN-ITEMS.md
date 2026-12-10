@@ -530,6 +530,10 @@ LISTED, NOT TOUCHED:
    places every frame and are not caught. An engine fix would cover any later chapter (restore each thing's own earlier
    visibility instead of flipping, and hold the scene's hook still during the warm frame): an engine change for every
    chapter, left for his word.
+9. (build 16's proof, 10 Dec 2026) A thin pale fringe where the skin meets the collar on Desmond (his tee's neckline) and Pim
+   (her uniform's collar), seen in their closest shots on a low phone: their paint's chart edge at the cloth's line (the
+   kind episode 4's Pho had, cured by pointing those triangles at skin inside a chart, EDGEBLEED). Their paint made again
+   with that cure is a re-preparation of two bodies the films are built round: left for a round of its own.
 
 ## D. Not built yet
 

@@ -10392,7 +10392,7 @@ What the baseline contains, by release:
   at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
   dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
   sweep (with the finger's circle counted the words stepped onto the stats).
-- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 15, deploy `6b1af934bc455a56c1893c16`).**
+- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 16, deploy `6b1b067c2b141f3e93f89251`).**
   EPISODE 5 CHAPTER 3, *The Room That Didn't Want Us There* (S1·18, case six, ten years into his cultivation): a devotee's
   hotel room on a temple trip in a small Thai town pushes him out; a chant comes out of his own mouth; "Chant. Blow.
   Retreat." played down the corridor to the lift (BACK AWAY, the engine's shove seam); the case's answer: tell the hotel,
@@ -10433,6 +10433,10 @@ What the baseline contains, by release:
   tick's switch of places made inside it); the tick now puts the places right whenever the lens's own is hidden. A
   chapter that caches which place it shows is caught by the warm-up; chapters 1 and 2 of the episode write theirs every
   frame and are not.
+  Build 16 (`6b1b067c2b141f3e93f89251`): the proof on build 15 (the release build byte for byte the live one; Continue at
+  every phase, the replay, the advance from chapter 2's last frame; every film measured as a move on both shapes, no
+  bounce; leaktest; fixturetest green alone once its own fault was found, a kitReset of the shove's checks clearing what
+  later checks read), and its one finding in the game: the new beds 2.5 cm off the wall (their headboards had stood in it).
 
 ## The sheet, version by version
 

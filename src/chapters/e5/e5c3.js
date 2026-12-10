@@ -3794,8 +3794,10 @@
         R.beds.push({ cx, cz, top: have(WK.bed) ? 0.435 : 0.51, foot: zb + L + 0.02, w: bxx - bx0, L, zb });
       }
       flush(bedsG);
-      /* (R10) the real bed in each place, the code's stand-ins hidden the moment it has landed (the solids stay the beds') */
-      if (have(WK.bed)) R.beds.forEach((b, i) => place(name + 'Bed' + i, WK.bed, b.cx, 0, b.zb + 1.01, BED_RY, { parent: G,
+      /* (R10) the real bed in each place, the code's stand-ins hidden the moment it has landed (the solids stay the beds')
+         (2.5 cm off the wall: at 1 cm its headboard's back stood in the wall's face and through the skirting, the clip scan's
+         two pairs for each bed, build 15) */
+      if (have(WK.bed)) R.beds.forEach((b, i) => place(name + 'Bed' + i, WK.bed, b.cx, 0, b.zb + 1.035, BED_RY, { parent: G,
         done: () => { R.bedsG.visible = false; } }));
       /* the bedside table between them, its lamp (a warm pool on the wall and the floor: its light the room's at night) */
       { const nx = (beds[0][1] + beds[1][0]) / 2;
