@@ -1901,7 +1901,13 @@ speaks in his rest take in every close single, his talking take having swayed hi
 (deploy `6b1ab3997db86ba2dfe11854`: his head's place in that rest take measured, the singles set on it); build 9 (deploy
 `6b1ac39e7a230f7c96baec22`: every ending measured whole, no arm going in, no face cut; the lobby lift car's walls solid);
 build 10 (deploy `6b1acc61a9e7f32bde7863f7`: the walk harness passes, a solid off the floor no column; every Continue
-lands right). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
+lands right); build 11 (deploy `6b1adbc1b18ca77940e05ea9`: R8 and R9, episode 5 chapter 2's ending C without the back
+door's swing and its amulet set down clear on the shelf; the shove through walls in pieces; the lesson card's cut-off
+music retired); build 12 (deploy `6b1ae062ab2e5afc56df7292`: R10's first part, the lift's number whole, the lift doors
+sliding open slowly as the light fails and the tubes stutter back with their buzz, the opening on a picture from its
+first second, BACK AWAY's lift doors opening at last); build 13 (deploy `6b1ae60faf92d1dea233d1ac`: R10's outside, every
+building of the street a photograph on its own face, the town through the windows a photograph with its chedi, the
+hotel's sign and name in Thai, the opening a crane down the street). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 
