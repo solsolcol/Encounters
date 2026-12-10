@@ -1,0 +1,10 @@
+started rig pim 01a25eaa-b310-70af-8d44-ba9a6168222f
+  rig pim IN_PROGRESS 0%
+  rig pim IN_PROGRESS 47%
+  rig pim IN_PROGRESS 84%
+  rig pim IN_PROGRESS 90%
+  rig pim SUCCEEDED 100%
+rig done pim {'rigged': 52789892, 'walk': 52769868}
+body identical to masters/v31.0/src/people/rigged-pim.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v31.0/src/people/takes-pim-walking.glb 45516 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]
