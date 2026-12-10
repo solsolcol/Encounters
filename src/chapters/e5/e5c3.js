@@ -3862,9 +3862,9 @@
       const q = new THREE.Mesh(g, mat); q.name = 'the street: a building\'s face'; parent.add(q); return q;
     }
     /* the same in the plane x = X (z0..z1), facing +x (f 1) or -x (f -1) */
-    function photoX(mat, Xp, z0, z1, y0, y1, f, parent) {
+    function photoX(mat, Xp, z0, z1, y0, y1, f, parent, mirror = false) {
       const g = new THREE.BufferGeometry(); owned.push(g);
-      const L = f > 0 ? z1 : z0, Rr = f > 0 ? z0 : z1;
+      const L = (f > 0) !== mirror ? z1 : z0, Rr = (f > 0) !== mirror ? z0 : z1;
       g.setAttribute('position', new THREE.Float32BufferAttribute([Xp, y0, L, Xp, y0, Rr, Xp, y1, Rr, Xp, y1, L], 3));
       g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2));
       g.setAttribute('normal', new THREE.Float32BufferAttribute([f, 0, 0, f, 0, 0, f, 0, 0, f, 0, 0], 3));
@@ -4143,7 +4143,15 @@
         rowAt('w53frow2a', z, X - 49.5, X - 36.0, -1, true);
         rowAt('w53frow3b', z, X - 65.5, X - 49.5, -1);
         rowAt('w53frow2b', z, X + 32.5, X + 46.0, -1);
-        rowAt('w53frow3a', z, X + 46.0, X + 62.0, -1); }
+        rowAt('w53frow3a', z, X + 46.0, X + 62.0, -1);
+        /* (the street's two ends closed as a real one is at a junction: a row standing across each end, its face to the
+           street, so no shot down it, at dawn's thinner haze least of all, sees the street stop in open sky: ending B's
+           last shot did on build 13) */
+        for (const [key, xe, f] of [['w53frow2a', X - 66.0, 1], ['w53frow3b', X + 66.0, -1]]) {
+          const [pw, ph, sky] = PIC[key], z0 = Z - 2.0, z1 = Z + 19.0, h = (z1 - z0) * ph / pw, roof = h * (1 - sky);
+          photoX(mFacades[key], xe, z0, z1, 0, h, f, gL);
+          boxW(mFacade, xe - f * 4.52, roof / 2, (z0 + z1) / 2, 9.0, roof, z1 - z0 - 0.02, 1 | 2);
+          boxW(mBack, xe - f * 4.52, roof / 2, (z0 + z1) / 2, 9.0, roof, z1 - z0 - 0.02, 16 | (f > 0 ? 8 : 4)); } }
       /* THE POLES along the far kerb, the lines sagging between them, a sodium lamp on each */
       const poles = [-54, -42, -30, -18, -6, 6, 18, 30, 42, 54].map(x => [X + x, ST.far - 0.4]);
       for (const [px, pz] of poles) { post(mPole, px, pz, 0.14, 0, 9.0, 8, 0.1); bar(mPole, [px, 8.6, pz], [px, 8.6, pz - 1.2], 0.05, 6);

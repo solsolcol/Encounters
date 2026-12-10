@@ -1907,7 +1907,8 @@ music retired); build 12 (deploy `6b1ae062ab2e5afc56df7292`: R10's first part, t
 sliding open slowly as the light fails and the tubes stutter back with their buzz, the opening on a picture from its
 first second, BACK AWAY's lift doors opening at last); build 13 (deploy `6b1ae60faf92d1dea233d1ac`: R10's outside, every
 building of the street a photograph on its own face, the town through the windows a photograph with its chedi, the
-hotel's sign and name in Thai, the opening a crane down the street). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
+hotel's sign and name in Thai, the opening a crane down the street); build 14 (deploy `6b1ae8a5cc7961b87293731d`: the street's two ends
+closed by rows standing across them, no shot sees it stop in open sky). Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 
