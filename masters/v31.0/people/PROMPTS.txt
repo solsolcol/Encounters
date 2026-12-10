@@ -1,0 +1,33 @@
+PROMPTS · the three people's reference pictures (v31.0, episode 5 chapter 3; 10 Dec 2026). Made up: no real person's
+face or name went to the picture service. Flow UIMZpJ1klio3fptOV4xx, gpt-image-2.6-sunburst, quality max, 2K, 2:3,
+background opaque, 4 variations each. Each prompt is chapter 2's Darren prompt (masters/v30.0/people/PROMPTS.txt, round
+a) with only the "Subject" paragraph and the person's pronouns changed; the A-pose paragraph is word for word his.
+
+DESMOND (node XPGH6mByJTMyxSmuTrDH), the Subject paragraph:
+Subject: one made-up man, Singaporean Chinese, mid forties, a devotee on a temple trip, dressed for bed in a cheap hotel.
+Ordinary build, a little soft around the middle, average height. Short black hair going grey at the sides, neatly cut.
+Thin rectangular dark-framed glasses. Clean-shaven. A kind, worried face, eyebrows slightly raised, mouth closed, looking
+straight into the lens. Wearing a plain faded navy-blue crew-neck cotton T-shirt with short sleeves, no print, no logo,
+the hem untucked and straight; plain grey cotton shorts to just above the knee; simple flat white hotel slippers. No
+watch, no jewellery, no necklace, no bag, nothing in his hands, nothing in his pockets.
+
+PIM (node lIpe8C4eQlDUCbZ9SJp5), the Subject paragraph:
+Subject: one made-up woman, Thai, late forties, the night receptionist of a small provincial hotel. Slim, average height.
+Black hair tied back neatly in a low bun, a few loose strands at the temples. A calm, kind face with light everyday
+makeup, mouth closed, looking straight into the lens. Wearing a plain hotel uniform: a pale sky-blue short-sleeved blouse
+with a soft round collar, no print, with a small plain white rectangular name badge pinned on the left chest that is
+completely blank, no letters on it; a plain dark navy straight skirt to just below the knee; plain black low-heeled
+closed shoes. No watch, no jewellery, no necklace, no bag, nothing in her hands, nothing in her pockets.
+(and in its Constraints: "no writing on the badge")
+
+AUNTIE LILY (node trEr5UVmyUFksPDNKIwh), the Subject paragraph:
+Subject: one made-up woman, Singaporean Chinese, mid sixties, a devotee on a temple trip. Short and a little plump. Short
+permed hair, black with plenty of grey. A round, warm, slightly anxious face, mouth closed, looking straight into the
+lens. Wearing a plain loose lavender round-neck cotton T-shirt with short sleeves, no print, no logo; long loose dark grey
+cotton trousers to the ankle; simple flat dark blue rubber slippers. No watch, no jewellery, no necklace, no bag, nothing
+in her hands, nothing in her pockets.
+
+The rest of each prompt, word for word (his A pose; "a real adult man's size" / "woman's size" by the person):
+the "Use:" paragraph, the framing paragraph ("The whole body is in frame from the top of the hair to the soles of the
+[slippers|shoes], centred, seen exactly from the front at chest height ..."), the A-pose paragraph and the Constraints of
+masters/v30.0/people/PROMPTS.txt round a, without its "no apron".
