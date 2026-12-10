@@ -1912,7 +1912,12 @@ closed by rows standing across them, no shot sees it stop in open sky); build 15
 R13, the night sky a photograph recoloured to the town's light, the town all round each room's window as a 200-degree
 panorama, the rows across the lane with their roofs; R10's beds a real model; and a live bug fixed, room 304 invisible
 after the opening was skipped in the street); build 16 (deploy `6b1b067c2b141f3e93f89251`: the beds off the wall, after
-the proof of build 15: the release build, every Continue, the advance from chapter 2, every film measured, the harnesses).
+the proof of build 15: the release build, every Continue, the advance from chapter 2, every film measured, the harnesses);
+build 17 (deploy `6b1b21ad56e5726a15571112`: R14, the comprehensive debug, docs/V31.0-E5C3-CODEREVIEW.md: BLOW pressed as
+the finger comes down (the engine's kit.button `down`: a tap made with the other thumb on the stick makes no click); Spirit
+Vision's force drawn at last (a violet-edged spirit shape with black smoke, his breath light blue); BACK AWAY's save held
+as it began; endings A and B under music to their end; the door, the lift, the thresholds, the key tag, the open door's
+solid, the curtains, Pim behind her counter).
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.

@@ -15,7 +15,12 @@ await toPlay(p, 1500000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 900000, polling: 300 });
 await p.evaluate(() => window.__enc.stage.setPhase('retreat'));
 await p.waitForFunction(() => window.__enc.kit.eventActive(), null, { timeout: 300000, polling: 300 });
-{ const r = await p.evaluate(() => { const e = document.getElementById('evBtn').getBoundingClientRect(); return { x: e.x + e.width / 2, y: e.y + e.height / 2 }; }); await p.touchscreen.tap(r.x, r.y); }
+/* (START taken only once its window has settled: pressed at once it was not a press, and the run waited five minutes) */
+for (let k = 0; k < 20; k++) {
+  await p.evaluate(() => new Promise(r => setTimeout(r, 1500)));
+  const r = await p.evaluate(() => { const e = document.getElementById('evBtn'); if (!e) return null; const b = e.getBoundingClientRect(); return b.width ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; });
+  if (r) await p.touchscreen.tap(r.x, r.y);
+  if (await p.evaluate(() => window.__enc.stage.dbg.back.on && window.__enc.getState() === 'play')) break; }
 await p.waitForFunction(() => window.__enc.stage.dbg.back.on && window.__enc.getState() === 'play', null, { timeout: 300000, polling: 200 });
 const read = (tag) => p.evaluate((tag) => { const E = window.__enc, d = E.checkpointData(); return { tag, live: Math.round(E.stats.sanity), saved: d.stats && Math.round(d.stats.sanity), phase: d.phase, liveAw: Math.round(E.stats.awareness), savedAw: d.stats && Math.round(d.stats.awareness) }; }, tag);
 const out = [await read('start')];

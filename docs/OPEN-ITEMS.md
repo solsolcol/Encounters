@@ -508,9 +508,10 @@ his ear decides), the reels in masters/v31.0/sound/previews (loudness-matched, e
    u53mcard (RETIRED in build 11: cued at each ending's black, it was stopped with the scene 2.2 s later and the engine's
    own card bed rose under the card; the cards keep the engine's bed, as in every chapter; its takes kept in masters).
 LISTED, NOT TOUCHED:
-3. (R7's measures) Desmond's soles stand 1.1 to 1.7 cm under the floor as he stands and walks (tools/probes/feetscan.mjs
-   at the knock and the fifth floor), where the game sets a body 0.3 cm in by design (groundTakes): which skin the setting
-   reads and which the scan reads is the lead.
+3. ~~(R7's measures) Desmond's soles stand 1.1 to 1.7 cm under the floor~~ CLOSED in R14's debug (build 17): his soles
+   stand 2 to 3 mm in, as designed (every take on both bodies, and live: tools/probes/e5c3feet.mjs, e5c3feetlive.mjs); the
+   scan read his own painted contact shadow, 1.4 cm up and walking with him, as the floor. The scan mended (nothing in a
+   person's own group is a floor): 0 feet under on build 17.
 4. The people's collars carry a frayed pale edge in their own paint (seen close in the singles): the generator's.
 5. The beds in the rooms are made in code (white boxes with a red runner): read as a cheap hotel's in the dark of 508.
 6. (episode 5 chapter 2, seen during R127's pictures, 10 Dec 2026) A light seam down the front of the café shelf model's
@@ -534,6 +535,15 @@ LISTED, NOT TOUCHED:
    (her uniform's collar), seen in their closest shots on a low phone: their paint's chart edge at the cloth's line (the
    kind episode 4's Pho had, cured by pointing those triangles at skin inside a chart, EDGEBLEED). Their paint made again
    with that cure is a re-preparation of two bodies the films are built round: left for a round of its own.
+10. (R14's debug, build 17: L7 of docs/V31.0-E5C3-CODEREVIEW.md) THE ROUND BUTTONS TAKE NO TAP WHILE THE OTHER THUMB HOLDS
+   THE STICK. A browser makes no click of a tap made while another finger is on the glass, and the eye, the torch, the bag
+   and the menu are pressed by their click (measured for the eye: tools/probes/e5c3blowtap.mjs). BACK AWAY's BLOW, played
+   under the stick, is pressed as the finger comes down since build 17 (kit.button's `down`, opt-in); the others would
+   need the same in the engine for every chapter: an engine change, left for his word.
+11. (R14's debug, L26) A chapter's spirit materials (Spirit Vision's glows) stay in the vision's own set when the next
+   chapter also has Spirit Vision (the vision is not set up again between two that have it): nothing of them is drawn
+   (their bodies left with their chapter), and a chapter with none would still have its spirits' layer drawn. Harmless;
+   noted.
 
 ## D. Not built yet
 

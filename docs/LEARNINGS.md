@@ -9779,3 +9779,32 @@ built up with many empty space. And not properly lit".
   kitReset in the middle of the run, clearing the conduct and the objective the later checks read (the fixture's own
   v23.0 note says it: reset tests go where nothing after them reads what they clear). Run the failing check alone, then
   read what ran before it.
+
+## R14's debug of episode 5 chapter 3 (10 Dec 2026, build 17)
+
+- THE VISION DRAWS ITS SPIRITS' LAYER ONLY WHILE A SPIRIT IS REGISTERED (src/vision.js: `spiritOn` needs a material from
+  ctx.spirit or ctx.spiritAura). Sprites put on the vision's layer by hand (episode 5 chapter 2's smoke) are drawn only
+  because something else registered a spirit; a chapter with none draws nothing of them, though in the page every sprite
+  is placed, shown and on the layer. Read in the page and in the picture both: the page said yes, the picture said no.
+  And a spirit registered by one chapter stays registered into the next that has the vision, so the same sprites "work"
+  arriving from chapter 2 and not on a fresh load: test a fresh load.
+- A TAP MADE WHILE ANOTHER FINGER IS ON THE GLASS MAKES NO CLICK (measured: Chromium's touch path, real CDP touches). A
+  button played under the stick (BACK AWAY's BLOW) must be pressed on pointerdown (the FIRE button always was); a button
+  pressed by its click works alone and fails exactly when the player is moving. Probe a two-thumb mechanic with two
+  fingers (tools/probes/e5c3blowtap.mjs).
+- A MEASURE'S FLOOR CAN BE A PERSON'S OWN SHADOW. feetscan took every flat thing under 6 cm as a floor, and a person's
+  painted contact shadow (1.4 cm up, walking with them) is one: their soles read 1.5 cm under. Measure the thing two ways
+  (every take alone; the person live) before calling a body sunk; nothing inside a person's own group is a floor.
+- A FILM'S MUSIC IS LENGTH-CHECKED AGAINST THE FILM. Four endings were scored with 50 s pieces; two of them run 58 and 61
+  s, and their closing lines had no music. The static scan (voicescan.mjs) shows the bare stretch at the end; read every
+  film's music's file length beside the film's own length. Lengthen a piece from its own body (encode.py's splice, at
+  the pair of places whose 2 s either side match best), never by asking for new music.
+- WHAT HANGS IN FRONT OF A WALL IS PLACED BY WHAT STANDS PROUD OF IT. The curtains hung 13 cm off the wall where the sill
+  stood 16 cm out and the air conditioner 32: the first picture of play showed the sill through the curtain and the
+  curtain into the unit. And a thing moved into the walkable room (the curtains) is a thing he can now walk into: the
+  clip scan's "things he can walk into" says so the same day.
+- A DOOR THAT OPENS INTO A ROOM SWEEPS A QUARTER CIRCLE OF FLOOR, and a press that reaches farther than the leaf lets the
+  player stand in its way: he steps back as he opens it (the engine's shove, no tilt). And an open leaf with no solid is a
+  leaf he walks through.
+- A PROBE'S STAND IS INSIDE THE PRESS'S REACH, MEASURED: a tap from 2.48 m at a 2.4 m reach is refused, and the press mark
+  is drawn (dim) out to 9 m, so the picture shows a mark and the tap does nothing. The probe was wrong, not the game.

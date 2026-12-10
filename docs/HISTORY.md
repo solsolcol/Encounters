@@ -10392,7 +10392,7 @@ What the baseline contains, by release:
   at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
   dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
   sweep (with the finger's circle counted the words stepped onto the stats).
-- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 16, deploy `6b1b067c2b141f3e93f89251`).**
+- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 17, deploy `6b1b21ad56e5726a15571112`).**
   EPISODE 5 CHAPTER 3, *The Room That Didn't Want Us There* (S1·18, case six, ten years into his cultivation): a devotee's
   hotel room on a temple trip in a small Thai town pushes him out; a chant comes out of his own mouth; "Chant. Blow.
   Retreat." played down the corridor to the lift (BACK AWAY, the engine's shove seam); the case's answer: tell the hotel,
@@ -10437,6 +10437,23 @@ What the baseline contains, by release:
   every phase, the replay, the advance from chapter 2's last frame; every film measured as a move on both shapes, no
   bounce; leaktest; fixturetest green alone once its own fault was found, a kitReset of the shove's checks clearing what
   later checks read), and its one finding in the game: the new beds 2.5 cm off the wall (their headboards had stood in it).
+  Build 17 (`6b1b21ad56e5726a15571112`): R14, "Do a comprehensive bug fixing and debugging of this latest chapter": every
+  line of the chapter's own code and of the engine's for it read, a real-input play-through on a phone with pictures at
+  every beat, the clip, feet and arm scans at every phase, the static sound scan; the record docs/V31.0-E5C3-CODEREVIEW.md
+  (26 leads, each with its verdict). Fixed: BLOW did nothing tapped while the other thumb held the stick (a browser makes
+  no click of a tap with another finger down: the engine's chapter button now takes `down: true`, pressed as the finger
+  comes down, fixturetest buttonDownOnce); SPIRIT VISION SHOWED NOTHING OF THE FORCE (the plan's dark smoke edged in the
+  Pee's violet and his pale breath were never built, and the vision draws its spirits' layer only while a spirit is
+  registered: the force now a violet-edged spirit shape under 508's door, in its doorway and round each rush, with black
+  smoke in it and his breath light blue as he blows); BACK AWAY's price paid again after a Continue in it (its save held as
+  it began, the engine's held point, let go as the lobby's phase is booked); endings A and B outran their 50 s music by 7
+  and 10 s (each piece's own passage heard twice, the joins measured); the second banging after an open door; the lift
+  entered in view in one frame (a dip to black); 304's door swung through a player pressing it from inside (he steps
+  back); no floor under any door or lift doorway (thresholds and sills); the key's tag without its number; 304's open
+  door walked through (its own solid); the curtains through the sill and the air conditioner in every room (hung in
+  front of both, a solid before them); Pim standing inside the reception counter (a counter's own depth off the wall,
+  her place kept). Listed for him: the other round buttons' tap under the stick (every chapter's), spirit materials
+  kept between two chapters with the vision.
 
 ## The sheet, version by version
 
