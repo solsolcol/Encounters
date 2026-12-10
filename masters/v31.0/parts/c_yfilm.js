@@ -117,10 +117,13 @@
        counter looking up */
     function picLift(T) {
       const keys = [
-        key0(0, 'car5', FP.car5, { fp: 66, fd: 56 }),
-        keyAt(T.down - 0.01, 'car5', [FP.car5.eye[0] + 0.1, FP.car5.eye[1], FP.car5.eye[2] + 0.05], [FP.car5.at[0] + 0.3, 1.6, FP.car5.at[2]], { fp: 64, fd: 54 }),
-        keyAt(T.down, 'carDown', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.45, 1.5, FL5.z + CAR.z0 + 0.6], { cut: true, fp: 60, fd: 50 }),
-        keyAt(T.lobby - 0.01, 'carDown', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.45, 1.5, FL5.z + CAR.z0 + 0.6], { fp: 60, fd: 50 }),
+        /* (the doors closing on the corridor, Desmond beside him kept out of it: aimed toward him, a desktop's wide frame cut his
+           head in half at its edge; then the ride down on his face, aimed at his head where his rest take holds it (0.06 m
+           off his mark, 1.51 high): aimed at his mark, a phone's frame cut it at the edge: build 9's measure of heads) */
+        key0(0, 'car5', { eye: FP.car5.eye, at: [FP.car5.at[0] - 0.35, FP.car5.at[1], FP.car5.at[2]] }, { fp: 66, fd: 56 }),
+        keyAt(T.down - 0.01, 'car5', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2] + 0.05], [FP.car5.at[0] - 0.3, 1.6, FP.car5.at[2]], { fp: 64, fd: 54 }),
+        keyAt(T.down, 'carDown', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { cut: true, fp: 66, fd: 52, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
+        keyAt(T.lobby - 0.01, 'carDown', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { fp: 64, fd: 50, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
         key0(T.lobby, 'carL', FP.carL, { fp: 66, fd: 56 }),
         keyAt(T.end, 'carL', [STATION.lift.at.x, EYE, STATION.lift.at.z], [LOB.x - 1.2, 1.35, LOB.z - 4.0], { fp: 72, fd: 72 })
       ];

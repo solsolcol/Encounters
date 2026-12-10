@@ -629,13 +629,17 @@
         enabled: () => phase === 'room' && !play.busy && play.found.has('k'), onInteract() { return openDoor304(); } },
       { id: 'lift3', pos: SPOT.lift3, radius: 2.0, prompt: W.hotLift, markY: 0, hits: markHit(() => SPOT.lift3), ground: 'the knock (304 open)',
         enabled: () => phase === 'knock' && !play.busy, onInteract() { return getInLift3(); } },
-      { id: 'door508', pos: SPOT.door508, radius: 2.4, prompt: W.hotOpen508, markY: 0, hits: markHit(() => SPOT.door508),
+      { id: 'door508', pos: SPOT.door508, radius: 2.4, prompt: W.hotOpen508, markY: 0, hits: markHit(() => SPOT.door508), ground: 'the fifth floor (its lift open)',
         enabled: () => phase === 'fifth' && !play.busy && play.found.has('g'), onInteract() { return openDoor508(); } },
-      { id: 'lift5', pos: SPOT.lift5, radius: 2.2, prompt: W.hotInLift, markY: 0, hits: markHit(() => SPOT.lift5),
+      { id: 'lift5', pos: SPOT.lift5, radius: 2.2, prompt: W.hotInLift, markY: 0, hits: markHit(() => SPOT.lift5), ground: 'the fifth floor (its lift open)',
         enabled: () => phase === 'retreat' && back.liftOpen && !play.busy, onInteract() { return getInLift5(); } }
     ];
     /* the later ground the walk test enters (v26.18): the knock, 304's door open */
     GROUNDS.push({ what: 'the knock (304 open)', enter() { setPhase('knock'); }, ready() { return phase === 'knock' && door53.k >= 1; } });
+    /* (and the fifth floor as the ride leaves it, its lift's doors open: in the first frame they are shut, and the walk test's
+       flood from the car could not reach 508's door, which build 8's sealed lobby car showed: until then the flood had come
+       round through the dark outside) */
+    GROUNDS.push({ what: 'the fifth floor (its lift open)', enter() { setPhase('fifth'); }, ready() { return phase === 'fifth'; } });
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */

@@ -36,11 +36,16 @@ if (REV) await p.evaluate(() => {
 await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 900000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
-await p.evaluate(() => window.__enc.stage.applyPhase('lift'));
+/* (FILM=door|lift: one of play's own films started as play starts it, kit.film, and sought instead of an ending) */
+const FILM = process.env.FILM || '';
+if (FILM) { await sleep(800); await p.evaluate((k) => window.__enc.kit.film(k, {}), FILM); }
+else await p.evaluate(() => window.__enc.stage.applyPhase('lift'));
+if (!FILM) {
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 300000, polling: 300 });
 await sleep(1200);
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
 if (DESK) await p.mouse.click(bt.x, bt.y); else await p.touchscreen.tap(bt.x, bt.y);
+}
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 120000, polling: 300 });
 await p.waitForFunction(() => window.__enc.cine.t() > 0.2, null, { timeout: 300000, polling: 300 });
 const dur = await p.evaluate(() => window.__enc.cine.dur());
@@ -56,7 +61,7 @@ for (const t of AT) {
       let hb = null; P.group.traverse(o => { if (!hb && o.isBone && /head$/i.test(o.name)) hb = o; });
       if (hb) { hb.updateWorldMatrix(true, false); const e = hb.matrixWorld.elements; out.people[n].push('head', +e[12].toFixed(3), +e[13].toFixed(3), +e[14].toFixed(3)); } }
     return out; });
-  const name = `end${K}-${String(t).replace('.', '_')}-${tag}`;
+  const name = `${FILM || 'end' + K}-${String(t).replace('.', '_')}-${tag}`;
   await p.screenshot({ path: `${OUT}/${name}.png` });
   if (ARMS) info.arms = await p.evaluate(() => window.__armclip().map(x => [x.who, x.arm, x.into, x.n, x.seen, x.depth]));
   console.log(name, JSON.stringify(info));

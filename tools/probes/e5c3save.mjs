@@ -29,7 +29,10 @@ const landed = async () => {
 };
 const read = () => p.evaluate(() => { const E = window.__enc, S = E.stage, i = S.info(), D = S.dbg.cast.desmond;
   return { state: E.getState(), phase: i.story.phase, found: (i.story.found || []).join(','), saved: E.kit.getPhase(), at: [E.yaw.position.x, E.yaw.position.z].map(v => +v.toFixed(2)),
-           ev: !!E.kit.eventActive(), obj: ((document.querySelector('#objective .obox') || {}).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70),
+           /* (the order as the player sees it: the box's words only while it is shown; hidden, it keeps its last words) */
+           ev: !!E.kit.eventActive(), obj: (() => { const L = document.getElementById('objective'), B = document.querySelector('#objective .obox');
+             if (!L || !B || L.classList.contains('hide') || getComputedStyle(L).display === 'none' || +getComputedStyle(L).opacity < 0.05) return '';
+             return (B.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70); })(),
            held: i.story.held, look: i.story.look, busy: i.story.busy, desmond: D ? (D.hidden ? '-' : D.cur) : null, dpos: D && !D.hidden ? [D.group.position.x, D.group.position.z].map(v => +v.toFixed(2)) : null,
            back: i.story.back }; });
 let saveN = 0;

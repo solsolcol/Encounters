@@ -52,7 +52,12 @@
     var BX53 = null;   // (each solid's box in the list the engine reads: var, so b_world.js's doors may ask before this part has run)
     function blockers() {
       const out = []; BX53 = new Map();
-      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); BX53.set(s, bb); }
+      /* (a solid taken off the floor before this list is made, put below it at -5 (a door already open, the force not yet
+         there), is no column: read as one it stood 1.4 m tall where it had been, and the fifth floor's lift, open from its
+         first frame, held him in its car after a Continue: build 9's walk harness, the fifth floor's ground) */
+      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s);
+        if (bb.max.y < 0) bb.makeEmpty(); else { bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
+        out.push(bb); BX53.set(s, bb); }
       return out;
     }
     /* A SOLID TAKEN OFF THE FLOOR OR PUT BACK after the build (a door opened, a lift's doors, the force in 508's doorway): its box in the engine's
@@ -60,7 +65,7 @@
        in an empty box, and the engine passes empty ones by) */
     function reblock(s, gone) { const bb = BX53 && BX53.get(s); if (!bb) return;
       if (gone) { bb.makeEmpty(); return; }
-      s.updateWorldMatrix(true, false); bb.setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
+      s.updateWorldMatrix(true, false); bb.setFromObject(s); if (bb.max.y < 0) { bb.makeEmpty(); return; } bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
 
     function dispose() {
       alive = false;

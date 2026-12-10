@@ -6777,13 +6777,17 @@
         enabled: () => phase === 'room' && !play.busy && play.found.has('k'), onInteract() { return openDoor304(); } },
       { id: 'lift3', pos: SPOT.lift3, radius: 2.0, prompt: W.hotLift, markY: 0, hits: markHit(() => SPOT.lift3), ground: 'the knock (304 open)',
         enabled: () => phase === 'knock' && !play.busy, onInteract() { return getInLift3(); } },
-      { id: 'door508', pos: SPOT.door508, radius: 2.4, prompt: W.hotOpen508, markY: 0, hits: markHit(() => SPOT.door508),
+      { id: 'door508', pos: SPOT.door508, radius: 2.4, prompt: W.hotOpen508, markY: 0, hits: markHit(() => SPOT.door508), ground: 'the fifth floor (its lift open)',
         enabled: () => phase === 'fifth' && !play.busy && play.found.has('g'), onInteract() { return openDoor508(); } },
-      { id: 'lift5', pos: SPOT.lift5, radius: 2.2, prompt: W.hotInLift, markY: 0, hits: markHit(() => SPOT.lift5),
+      { id: 'lift5', pos: SPOT.lift5, radius: 2.2, prompt: W.hotInLift, markY: 0, hits: markHit(() => SPOT.lift5), ground: 'the fifth floor (its lift open)',
         enabled: () => phase === 'retreat' && back.liftOpen && !play.busy, onInteract() { return getInLift5(); } }
     ];
     /* the later ground the walk test enters (v26.18): the knock, 304's door open */
     GROUNDS.push({ what: 'the knock (304 open)', enter() { setPhase('knock'); }, ready() { return phase === 'knock' && door53.k >= 1; } });
+    /* (and the fifth floor as the ride leaves it, its lift's doors open: in the first frame they are shut, and the walk test's
+       flood from the car could not reach 508's door, which build 8's sealed lobby car showed: until then the flood had come
+       round through the dark outside) */
+    GROUNDS.push({ what: 'the fifth floor (its lift open)', enter() { setPhase('fifth'); }, ready() { return phase === 'fifth'; } });
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
@@ -7120,10 +7124,13 @@
        counter looking up */
     function picLift(T) {
       const keys = [
-        key0(0, 'car5', FP.car5, { fp: 66, fd: 56 }),
-        keyAt(T.down - 0.01, 'car5', [FP.car5.eye[0] + 0.1, FP.car5.eye[1], FP.car5.eye[2] + 0.05], [FP.car5.at[0] + 0.3, 1.6, FP.car5.at[2]], { fp: 64, fd: 54 }),
-        keyAt(T.down, 'carDown', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.45, 1.5, FL5.z + CAR.z0 + 0.6], { cut: true, fp: 60, fd: 50 }),
-        keyAt(T.lobby - 0.01, 'carDown', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.45, 1.5, FL5.z + CAR.z0 + 0.6], { fp: 60, fd: 50 }),
+        /* (the doors closing on the corridor, Desmond beside him kept out of it: aimed toward him, a desktop's wide frame cut his
+           head in half at its edge; then the ride down on his face, aimed at his head where his rest take holds it (0.06 m
+           off his mark, 1.51 high): aimed at his mark, a phone's frame cut it at the edge: build 9's measure of heads) */
+        key0(0, 'car5', { eye: FP.car5.eye, at: [FP.car5.at[0] - 0.35, FP.car5.at[1], FP.car5.at[2]] }, { fp: 66, fd: 56 }),
+        keyAt(T.down - 0.01, 'car5', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2] + 0.05], [FP.car5.at[0] - 0.3, 1.6, FP.car5.at[2]], { fp: 64, fd: 54 }),
+        keyAt(T.down, 'carDown', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { cut: true, fp: 66, fd: 52, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
+        keyAt(T.lobby - 0.01, 'carDown', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { fp: 64, fd: 50, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
         key0(T.lobby, 'carL', FP.carL, { fp: 66, fd: 56 }),
         keyAt(T.end, 'carL', [STATION.lift.at.x, EYE, STATION.lift.at.z], [LOB.x - 1.2, 1.35, LOB.z - 4.0], { fp: 72, fd: 72 })
       ];
@@ -7542,7 +7549,12 @@
     var BX53 = null;   // (each solid's box in the list the engine reads: var, so b_world.js's doors may ask before this part has run)
     function blockers() {
       const out = []; BX53 = new Map();
-      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); BX53.set(s, bb); }
+      /* (a solid taken off the floor before this list is made, put below it at -5 (a door already open, the force not yet
+         there), is no column: read as one it stood 1.4 m tall where it had been, and the fifth floor's lift, open from its
+         first frame, held him in its car after a Continue: build 9's walk harness, the fifth floor's ground) */
+      for (const s of solids) { s.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(s);
+        if (bb.max.y < 0) bb.makeEmpty(); else { bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
+        out.push(bb); BX53.set(s, bb); }
       return out;
     }
     /* A SOLID TAKEN OFF THE FLOOR OR PUT BACK after the build (a door opened, a lift's doors, the force in 508's doorway): its box in the engine's
@@ -7550,7 +7562,7 @@
        in an empty box, and the engine passes empty ones by) */
     function reblock(s, gone) { const bb = BX53 && BX53.get(s); if (!bb) return;
       if (gone) { bb.makeEmpty(); return; }
-      s.updateWorldMatrix(true, false); bb.setFromObject(s); bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
+      s.updateWorldMatrix(true, false); bb.setFromObject(s); if (bb.max.y < 0) { bb.makeEmpty(); return; } bb.expandByScalar(0.14); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); }
 
     function dispose() {
       alive = false;
