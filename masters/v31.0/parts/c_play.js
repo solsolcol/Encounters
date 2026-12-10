@@ -269,7 +269,8 @@
       after(1.6, () => { if (!live(run)) return; sfx53('u53bang', 0.75, panTo(SPOT.door304.x, SPOT.door304.z)); objectiveFor(); });
     }
     /* "Open the door.": the door swings in as he reaches it (no hand drawn: R17), Desmond in the corridor */
-    const door53 = { k: 0, want: 0, F: 3, no: 304 };
+    /* (R10, "the door abruptly opens instead of a smooth slow open": 304 swung open in 0.6 s; now 1.6 s, eased at both ends) */
+    const door53 = { k: 0, want: 0, F: 3, no: 304, secs: 1.6 };
     function openDoor304() {
       if (phase !== 'room' || play.busy) return false;
       play.busy = true; const run = play.run;
@@ -303,14 +304,14 @@
       if (phase !== 'knock' || play.busy) return false;
       play.busy = true; got('r'); const run = play.run;
       if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
-      /* into the car beside Desmond, turned to its doors */
+      /* into the car beside Desmond, turned to its doors (R10: the doors close slowly, on their own sound) */
       const P = cast.desmond;
       if (walkerOf(P)) { walkers.splice(walkers.indexOf(walkerOf(P)), 1); }
       standAt(P, { x: FL3.x + 0.35, z: FL3.z + CAR.z0 + 0.9, ry: Math.PI });
       yaw.position.set(FL3.x - 0.25, EYE, FL3.z + CAR.z0 + 0.75); yaw.rotation.y = 0; pitch.rotation.x = 0;
       if (kit && kit.root) kit.root(true); rooted53 = true;
-      lift53.F = 3; lift53.want = 0;
-      sfx53('u53ding', 0.6, 0);
+      lift53.F = 3; lift53.want = 0; lift53.secs = 1.6;
+      sfx53('u53ding', 0.6, 0); sfx53('u53lshut', 0.5, 0);
       after(1.6, () => { if (!live(run)) return; ride(run); });
       return true;
     }
@@ -331,8 +332,12 @@
         standAt(cast.desmond, { x: FL5.x + 0.35, z: FL5.z + CAR.z0 + 0.9, ry: Math.PI });
         WORLD.liftDoors(3, 0); WORLD.liftNum('5');
         sfx53('u53ding', 0.6, 0);
-        after(0.5, () => { if (!live(run)) return; lift53.want = 1;
-          after(1.0, () => { if (!live(run)) return; unroot(); book('fifth'); fifthTalk(); }); });
+        /* (R10: the doors slide open over 2.2 s on the fifth floor, and as they part its tubes flicker and buzz, the
+           flicker running away from the car down the corridor (arrive53, doorTick); he walks once they are open) */
+        after(0.5, () => { if (!live(run)) return; lift53.want = 1; lift53.secs = 2.2; arrive53.on = true; arrive53.t = 0;
+          sfx53('u53lopen', 0.55, 0); sfx53('u53tube', 0.6, 0);
+          after(0.75, () => { if (live(run)) sfx53('u53tube', 0.45, -0.25); });
+          after(2.0, () => { if (!live(run)) return; unroot(); book('fifth'); fifthTalk(); }); });
       });
     }
 
@@ -390,7 +395,10 @@
     function retreatBegin() {
       phase = 'retreat'; play.busy = true;
       lookAt0(LOOK_OF.retreat); warm('retreat');
-      WORLD.doorOpen(5, 508, 1); WORLD.liftDoors(5, 0); WORLD.liftNum('G');
+      /* (the lift's doors drawn shut AND known shut: lift53 still held them open from the ride up, so when the car came
+         back for him its doors were asked to open and, already "open", never moved: BACK AWAY's lift stood shut while
+         it said "Come, come! It's here!"; found reading the code for R10, 10 Dec 2026) */
+      WORLD.doorOpen(5, 508, 1); WORLD.liftDoors(5, 0); lift53.F = 5; lift53.k = 0; lift53.want = 0; WORLD.liftNum('G');
       standAt(cast.desmond, STATION.retreat.desmond);
       force53(true);
       const A = STATION.retreat.at; yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.02;
@@ -505,7 +513,7 @@
         else if (num === '3') backSay('ds53b2'); }                 // "Three... four..."
       if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
-        back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1;
+        back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
         backSay('ds53b3');                                         // "Come, come! It's here!"
         if (kit) { kit.objective(W.objInLift); kit.waypoint(SPOT.lift5); }
       }
@@ -556,13 +564,27 @@
 
     /* ================================================================ THE PLAY'S DRAWN THINGS (each frame, whatever the state)
        the door swinging, the lift's doors sliding, the tube near 508 flickering */
-    const lift53 = { F: 3, k: 1, want: 1 };
+    const lift53 = { F: 3, k: 1, want: 1, secs: 1.1 };
+    /* (R10) the fifth floor's tubes as the lift's doors open there: each flickers in turn, near to far, then holds */
+    const arrive53 = { on: false, t: 0, lit: true };
     const flick53 = { on: false, t: 0 };
     function doorTick(wdt, st) {
       if (st === 'cine') return;
       const w = Math.min(0.1, wdt || 0);
-      if (door53.k !== door53.want) { door53.k += Math.sign(door53.want - door53.k) * Math.min(Math.abs(door53.want - door53.k), w / 0.6); WORLD.doorOpen(door53.F, door53.no, smo(door53.k)); }
-      if (lift53.k !== lift53.want) { lift53.k += Math.sign(lift53.want - lift53.k) * Math.min(Math.abs(lift53.want - lift53.k), w / 1.1); WORLD.liftDoors(lift53.F, smo(lift53.k)); }
+      if (door53.k !== door53.want) { door53.k += Math.sign(door53.want - door53.k) * Math.min(Math.abs(door53.want - door53.k), w / door53.secs); WORLD.doorOpen(door53.F, door53.no, smo(door53.k)); }
+      if (lift53.k !== lift53.want) { lift53.k += Math.sign(lift53.want - lift53.k) * Math.min(Math.abs(lift53.want - lift53.k), w / lift53.secs); WORLD.liftDoors(lift53.F, smo(lift53.k)); }
+      if (arrive53.on) {
+        /* the doors part; the power sags (every tube out, the light at a quarter: HALLOUT); then the tubes stutter back one
+           by one from the car down the corridor, the light flickering with them, and hold */
+        arrive53.t += w; const F = WORLD.FLOORS[5]; let on = 0, n = 0;
+        if (F && F.tubes) { n = F.tubes.length; const order = F.tubes.map((q, i) => [q.z, i]).sort((a, b) => b[0] - a[0]);
+          order.forEach(([, i], r) => { const a = arrive53.t, u = a - 0.45 - 0.12 * r;
+            const k = a < 0.15 ? 1 : u < 0 ? 0.07 : u < 0.7 ? (Math.sin(u * 53 + r * 1.7) > 0.25 ? 1 : 0.07) : 1;
+            WORLD.tubeK(5, i, k); if (k > 0.5) on++; }); }
+        const lit = n ? on * 2 >= n : true;
+        if (lit !== arrive53.lit) { arrive53.lit = lit; if (kit && kit.daylight) kit.daylight(lit ? HALL : HALLOUT, 0); }
+        if (arrive53.t > 1.2 + 0.12 * n) { arrive53.on = false; WORLD.tubesAll(5, 1); if (!arrive53.lit && kit && kit.daylight) kit.daylight(HALL, 0); arrive53.lit = true; }
+      }
       if (flick53.on && phase === 'fifth' && !back.on) { flick53.t += w; const on = Math.sin(flick53.t * 23) > -0.2 || Math.sin(flick53.t * 3.1) > 0.6; WORLD.tubeK(5, 6, on ? 1 : 0.15); }
     }
 
@@ -671,7 +693,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       strainReset(); unroot(); backStop(); force53(false);
-      walkers.length = 0; flick53.on = false;
+      walkers.length = 0; flick53.on = false; arrive53.on = false; arrive53.lit = true;
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -682,7 +704,7 @@
       if (kit && kit.captions) kit.captions(null);
       if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
       playClear();
-      WORLD.rest(); door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
+      WORLD.rest(); door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
       worldPhase(R.p);
       if (R.p === 'room') roomBegin(R.found);
       else if (R.p === 'knock') knockBegin(R.found);
@@ -695,7 +717,7 @@
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();
-      door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
+      door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
       Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0, btn: 0 });
       AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');

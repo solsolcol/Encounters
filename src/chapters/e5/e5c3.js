@@ -68,7 +68,14 @@
     hemi: [0xdcd8e2, 0x5c4e46, 0.72], key: [0xffcc9e, 0.52, 1.2, 1.4, 3.0], fill: [0x8494c2, 0.24],
     sun: 0.2,
     vmHemi: [0xdcd8e2, 0x5c4e46, 0.72], vmKey: [0xffcc9e, 0.46] });
-  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN };
+  /* (R10) THE CORRIDOR WITH ITS TUBES OUT: the same light at a quarter, for the moments the tubes fail as the lift's doors
+     open (the opening's third floor, play's fifth): a film or the play flickers between this and HALL as the tubes do */
+  const HALLOUT = sky({
+    stops: [[0.00, '#0e1018'], [0.50, '#12141c'], [1.00, '#080a12']],
+    bg: 0x08090d, fog: [0x0a0b0e, 0.011],
+    hemi: [0xc8d4e8, 0x1c1c1e, 0.16], key: [0xd8e0f0, 0.1, 0.2, 3.0, 0.1], fill: [0x6a7884, 0.06],
+    vmHemi: [0xc8d4e8, 0x1c1c1e, 0.16], vmKey: [0xd8e0f0, 0.1] });
+  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN, HALLOUT };
 
   /* LINES BEGIN: written by masters/v31.0/assemble.py from masters/v31.0/script/lines.json (edit that file and
      assemble again: never this block). EVERY LINE THE CHAPTER SPEAKS: its length, its speaker, its place, its words. */
@@ -3636,7 +3643,8 @@
       wallRun(mSteel, 'x', zl + wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 1.0, H, LO, { sides: 3, mat2: mCorWall, solid: false });
       archX(zl, -1, X - 0.45, X + 0.45, DOOR_H, mSteel);
       archX(zl + wd, 1, X - 0.45, X + 0.45, DOOR_H, mSteel);
-      quadUV(mLiftNum, [X + 0.16, 2.2, zl - 0.03], [X - 0.16, 2.2, zl - 0.03], [X - 0.16, 2.36, zl - 0.03], [X + 0.16, 2.36, zl - 0.03]);
+      /* (R10: the number 3 mm off its dark bezel's face: it lay in the bezel's own plane) */
+      quadUV(mLiftNum, [X + 0.16, 2.2, zl - 0.033], [X - 0.16, 2.2, zl - 0.033], [X - 0.16, 2.36, zl - 0.033], [X + 0.16, 2.36, zl - 0.033]);
       rbox(mSteelDark, X, 2.28, zl - 0.02, 0.38, 0.22, 0.02, 0.004);
       rbox(mSteel, X + 0.66, 1.12, zl - 0.012, 0.1, 0.22, 0.016, 0.003);
       const btn = B({ color: 0x504a40 });
@@ -3652,7 +3660,11 @@
       for (const s of [-1, 1]) bar(mSteel, [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.05], [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.002], 0.012, 8);
       rbox(mSteelDark, X + CAR.x1 - 0.008, 1.15, cz0 + 0.35, 0.012, 0.5, 0.16, 0.004);
       for (let k = 0; k < 7; k++) lathe(btn, [[0.0, 0], [0.012, 0], [0.012, 0.004], [0.0, 0.006]], X + CAR.x1 - 0.016, 0.96 + k * 0.055, cz0 + 0.35, 12);
-      quadUV(mLiftNum, [X - 0.12, 2.12, zl + wd + 0.01], [X + 0.12, 2.12, zl + wd + 0.01], [X + 0.12, 2.24, zl + wd + 0.01], [X - 0.12, 2.24, zl + wd + 0.01]);
+      /* (R10, "in the lift, the floor number display is clipped": at 2.12 to 2.24 m, 1 cm off the wall, its lower half lay
+         behind the doorway frame's top bar (archX: 2.10 to 2.17 m, standing 2.2 cm off the wall); raised clear of it on a
+         dark bezel of its own, 4 cm under the car's ceiling) */
+      rbox(mSteelDark, X, 2.25, zl + wd + 0.01, 0.30, 0.15, 0.02, 0.004);
+      quadUV(mLiftNum, [X - 0.12, 2.19, zl + wd + 0.023], [X + 0.12, 2.19, zl + wd + 0.023], [X + 0.12, 2.31, zl + wd + 0.023], [X - 0.12, 2.31, zl + wd + 0.023]);
       const carLight = B({ color: 0xfff6e8 }); boxW(carLight, X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
       /* the doors: two brushed leaves on their own groups, sliding into the wall's pocket (liftDoors) */
       flush(G);
@@ -3881,7 +3893,7 @@
       const LO = [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }];
       wallRun(mSteel, 'x', LB.z0 - 0.06, 0.12, LB.x0, LB.x1, 0, H, LO, { sides: 3, mat2: mLobbyWall });
       archX(LB.z0, 1, X - 0.45, X + 0.45, DOOR_H, mSteel);
-      quadUV(mLiftNum, [X - 0.16, 2.2, LB.z0 + 0.03], [X + 0.16, 2.2, LB.z0 + 0.03], [X + 0.16, 2.36, LB.z0 + 0.03], [X - 0.16, 2.36, LB.z0 + 0.03]);
+      quadUV(mLiftNum, [X - 0.16, 2.2, LB.z0 + 0.033], [X + 0.16, 2.2, LB.z0 + 0.033], [X + 0.16, 2.36, LB.z0 + 0.033], [X - 0.16, 2.36, LB.z0 + 0.033]);
       rbox(mSteelDark, X, 2.28, LB.z0 + 0.02, 0.38, 0.22, 0.02, 0.004);
       /* its car, behind the back wall (z0 - 0.12 back 1.6), facing +z: the decision opens in it as its doors open */
       const cz1 = LB.z0 - 0.12, cz0 = cz1 - 1.6;
@@ -3891,7 +3903,8 @@
          its back into the dark between the hotel's places, 815 square metres, walktest on build 8) */
       solidXZ(X + CAR.x0 - 0.1, cz0, X + CAR.x0, cz1); solidXZ(X + CAR.x1, cz0, X + CAR.x1 + 0.1, cz1); solidXZ(X + CAR.x0 - 0.1, cz0 - 0.1, X + CAR.x1 + 0.1, cz0);
       bar(mSteel, [X + CAR.x0 + 0.12, 0.92, cz0 + 0.05], [X + CAR.x1 - 0.12, 0.92, cz0 + 0.05], 0.016, 10);
-      quadUV(mLiftNum, [X + 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.24, cz1 - 0.01], [X + 0.12, 2.24, cz1 - 0.01]);
+      rbox(mSteelDark, X, 2.25, cz1 - 0.01, 0.30, 0.15, 0.02, 0.004);
+      quadUV(mLiftNum, [X + 0.12, 2.19, cz1 - 0.023], [X - 0.12, 2.19, cz1 - 0.023], [X - 0.12, 2.31, cz1 - 0.023], [X + 0.12, 2.31, cz1 - 0.023]);
       boxW(B({ color: 0xfff6e8 }), X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
       /* THE COUNTER: a dark wood front, a black top, a raised ledge toward the lobby; the bell, the ledger, the desk lamp */
       const C = COUNTER, cx = (C.x0 + C.x1) / 2, cz = (C.z0 + C.z1) / 2;
@@ -6417,7 +6430,8 @@
       after(1.6, () => { if (!live(run)) return; sfx53('u53bang', 0.75, panTo(SPOT.door304.x, SPOT.door304.z)); objectiveFor(); });
     }
     /* "Open the door.": the door swings in as he reaches it (no hand drawn: R17), Desmond in the corridor */
-    const door53 = { k: 0, want: 0, F: 3, no: 304 };
+    /* (R10, "the door abruptly opens instead of a smooth slow open": 304 swung open in 0.6 s; now 1.6 s, eased at both ends) */
+    const door53 = { k: 0, want: 0, F: 3, no: 304, secs: 1.6 };
     function openDoor304() {
       if (phase !== 'room' || play.busy) return false;
       play.busy = true; const run = play.run;
@@ -6451,14 +6465,14 @@
       if (phase !== 'knock' || play.busy) return false;
       play.busy = true; got('r'); const run = play.run;
       if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
-      /* into the car beside Desmond, turned to its doors */
+      /* into the car beside Desmond, turned to its doors (R10: the doors close slowly, on their own sound) */
       const P = cast.desmond;
       if (walkerOf(P)) { walkers.splice(walkers.indexOf(walkerOf(P)), 1); }
       standAt(P, { x: FL3.x + 0.35, z: FL3.z + CAR.z0 + 0.9, ry: Math.PI });
       yaw.position.set(FL3.x - 0.25, EYE, FL3.z + CAR.z0 + 0.75); yaw.rotation.y = 0; pitch.rotation.x = 0;
       if (kit && kit.root) kit.root(true); rooted53 = true;
-      lift53.F = 3; lift53.want = 0;
-      sfx53('u53ding', 0.6, 0);
+      lift53.F = 3; lift53.want = 0; lift53.secs = 1.6;
+      sfx53('u53ding', 0.6, 0); sfx53('u53lshut', 0.5, 0);
       after(1.6, () => { if (!live(run)) return; ride(run); });
       return true;
     }
@@ -6479,8 +6493,12 @@
         standAt(cast.desmond, { x: FL5.x + 0.35, z: FL5.z + CAR.z0 + 0.9, ry: Math.PI });
         WORLD.liftDoors(3, 0); WORLD.liftNum('5');
         sfx53('u53ding', 0.6, 0);
-        after(0.5, () => { if (!live(run)) return; lift53.want = 1;
-          after(1.0, () => { if (!live(run)) return; unroot(); book('fifth'); fifthTalk(); }); });
+        /* (R10: the doors slide open over 2.2 s on the fifth floor, and as they part its tubes flicker and buzz, the
+           flicker running away from the car down the corridor (arrive53, doorTick); he walks once they are open) */
+        after(0.5, () => { if (!live(run)) return; lift53.want = 1; lift53.secs = 2.2; arrive53.on = true; arrive53.t = 0;
+          sfx53('u53lopen', 0.55, 0); sfx53('u53tube', 0.6, 0);
+          after(0.75, () => { if (live(run)) sfx53('u53tube', 0.45, -0.25); });
+          after(2.0, () => { if (!live(run)) return; unroot(); book('fifth'); fifthTalk(); }); });
       });
     }
 
@@ -6538,7 +6556,10 @@
     function retreatBegin() {
       phase = 'retreat'; play.busy = true;
       lookAt0(LOOK_OF.retreat); warm('retreat');
-      WORLD.doorOpen(5, 508, 1); WORLD.liftDoors(5, 0); WORLD.liftNum('G');
+      /* (the lift's doors drawn shut AND known shut: lift53 still held them open from the ride up, so when the car came
+         back for him its doors were asked to open and, already "open", never moved: BACK AWAY's lift stood shut while
+         it said "Come, come! It's here!"; found reading the code for R10, 10 Dec 2026) */
+      WORLD.doorOpen(5, 508, 1); WORLD.liftDoors(5, 0); lift53.F = 5; lift53.k = 0; lift53.want = 0; WORLD.liftNum('G');
       standAt(cast.desmond, STATION.retreat.desmond);
       force53(true);
       const A = STATION.retreat.at; yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.02;
@@ -6653,7 +6674,7 @@
         else if (num === '3') backSay('ds53b2'); }                 // "Three... four..."
       if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
-        back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1;
+        back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
         backSay('ds53b3');                                         // "Come, come! It's here!"
         if (kit) { kit.objective(W.objInLift); kit.waypoint(SPOT.lift5); }
       }
@@ -6704,13 +6725,27 @@
 
     /* ================================================================ THE PLAY'S DRAWN THINGS (each frame, whatever the state)
        the door swinging, the lift's doors sliding, the tube near 508 flickering */
-    const lift53 = { F: 3, k: 1, want: 1 };
+    const lift53 = { F: 3, k: 1, want: 1, secs: 1.1 };
+    /* (R10) the fifth floor's tubes as the lift's doors open there: each flickers in turn, near to far, then holds */
+    const arrive53 = { on: false, t: 0, lit: true };
     const flick53 = { on: false, t: 0 };
     function doorTick(wdt, st) {
       if (st === 'cine') return;
       const w = Math.min(0.1, wdt || 0);
-      if (door53.k !== door53.want) { door53.k += Math.sign(door53.want - door53.k) * Math.min(Math.abs(door53.want - door53.k), w / 0.6); WORLD.doorOpen(door53.F, door53.no, smo(door53.k)); }
-      if (lift53.k !== lift53.want) { lift53.k += Math.sign(lift53.want - lift53.k) * Math.min(Math.abs(lift53.want - lift53.k), w / 1.1); WORLD.liftDoors(lift53.F, smo(lift53.k)); }
+      if (door53.k !== door53.want) { door53.k += Math.sign(door53.want - door53.k) * Math.min(Math.abs(door53.want - door53.k), w / door53.secs); WORLD.doorOpen(door53.F, door53.no, smo(door53.k)); }
+      if (lift53.k !== lift53.want) { lift53.k += Math.sign(lift53.want - lift53.k) * Math.min(Math.abs(lift53.want - lift53.k), w / lift53.secs); WORLD.liftDoors(lift53.F, smo(lift53.k)); }
+      if (arrive53.on) {
+        /* the doors part; the power sags (every tube out, the light at a quarter: HALLOUT); then the tubes stutter back one
+           by one from the car down the corridor, the light flickering with them, and hold */
+        arrive53.t += w; const F = WORLD.FLOORS[5]; let on = 0, n = 0;
+        if (F && F.tubes) { n = F.tubes.length; const order = F.tubes.map((q, i) => [q.z, i]).sort((a, b) => b[0] - a[0]);
+          order.forEach(([, i], r) => { const a = arrive53.t, u = a - 0.45 - 0.12 * r;
+            const k = a < 0.15 ? 1 : u < 0 ? 0.07 : u < 0.7 ? (Math.sin(u * 53 + r * 1.7) > 0.25 ? 1 : 0.07) : 1;
+            WORLD.tubeK(5, i, k); if (k > 0.5) on++; }); }
+        const lit = n ? on * 2 >= n : true;
+        if (lit !== arrive53.lit) { arrive53.lit = lit; if (kit && kit.daylight) kit.daylight(lit ? HALL : HALLOUT, 0); }
+        if (arrive53.t > 1.2 + 0.12 * n) { arrive53.on = false; WORLD.tubesAll(5, 1); if (!arrive53.lit && kit && kit.daylight) kit.daylight(HALL, 0); arrive53.lit = true; }
+      }
       if (flick53.on && phase === 'fifth' && !back.on) { flick53.t += w; const on = Math.sin(flick53.t * 23) > -0.2 || Math.sin(flick53.t * 3.1) > 0.6; WORLD.tubeK(5, 6, on ? 1 : 0.15); }
     }
 
@@ -6819,7 +6854,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       strainReset(); unroot(); backStop(); force53(false);
-      walkers.length = 0; flick53.on = false;
+      walkers.length = 0; flick53.on = false; arrive53.on = false; arrive53.lit = true;
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -6830,7 +6865,7 @@
       if (kit && kit.captions) kit.captions(null);
       if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
       playClear();
-      WORLD.rest(); door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
+      WORLD.rest(); door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
       worldPhase(R.p);
       if (R.p === 'room') roomBegin(R.found);
       else if (R.p === 'knock') knockBegin(R.found);
@@ -6843,7 +6878,7 @@
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();
-      door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1;
+      door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
       Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0, btn: 0 });
       AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');
@@ -7067,6 +7102,10 @@
         key0(T.glass, 'glass', FP.glass, { fp: 56, fd: 46 }),
         keyAt(T.lift - 0.01, 'glass', [FP.glass.eye[0], FP.glass.eye[1], FP.glass.eye[2] - 1.2], FP.glass.at, { fp: 54, fd: 44 }),
         key0(T.lift, 'liftUp', FP.liftUp, { fp: 70, fd: 60 }),
+        /* (R10) held on the number as it climbs; then, as the doors slide open, a slow push and the eye lowered down the
+           corridor its lights are stuttering on in */
+        keyAt(T.lift + 2.9, 'liftUp', FP.liftUp.eye, FP.liftUp.at, { fp: 70, fd: 60 }),
+        keyAt(T.room - 0.01, 'liftUp', [FL3.x, EYE, FL3.z + CAR.z1 - 0.65], [FL3.x, 1.62, FL3.z + COR.zl - 6.0], { fp: 64, fd: 54 }),
         key0(T.room, 'room', FP.room, { fp: 70, fd: 58 }),
         keyAt(T.window - 0.01, 'room', [FP.room.eye[0] - 0.4, FP.room.eye[1], FP.room.eye[2] - 0.3], FP.room.at, { fp: 68, fd: 56 }),
         key0(T.window, 'window', FP.window, { fp: 60, fd: 50 }),
@@ -7076,10 +7115,24 @@
         /* the people: Pim at her counter (the lobby); nobody else yet */
         if (t < T.lift) standF(cast.pim, STATION.lobby.pim.x, STATION.lobby.pim.z, STATION.lobby.pim.ry, t); else hideF(cast.pim);
         hideF(cast.desmond); hideF(cast.lily);
-        /* the lift's numbers counting up to 3 as the car climbs; his room's door shut; the fan turning */
-        const u = c01((t - T.lift) / Math.max(0.5, T.room - T.lift));
-        WORLD.liftNum(t < T.lift ? '1' : u < 0.33 ? '1' : u < 0.66 ? '2' : '3', t < T.room ? 1 : 0);
-        WORLD.liftDoors(3, t < T.room - 0.3 ? 0 : 1); WORLD.doorOpen(3, 304, 0);
+        /* the lift's numbers counting up to 3 as the car climbs (on u53click's clicks), its arrow gone at the ding; his room's
+           door shut; the fan turning */
+        WORLD.liftNum(t < T.lift + 0.9 ? '1' : t < T.lift + 1.8 ? '2' : '3', t < T.lift + 2.8 ? 1 : 0);
+        /* (R10, "the door abruptly opens instead of a smooth slow open": the doors had jumped open in one frame 0.3 s before
+           the cut; now they slide apart over 2.2 s from the ding's echo, eased at both ends) */
+        WORLD.liftDoors(3, t < T.lift + 3.0 ? 0 : t < T.room ? smo(c01((t - T.lift - 3.0) / 2.2)) : 1); WORLD.doorOpen(3, 304, 0);
+        /* (R10, "dramatic effects when the lift door opens, like flickering lights with sounds": the third floor's corridor
+           dark as the doors part, its tubes stuttering on one by one from the far end toward the car on u53tube's buzz,
+           steady by the cut; play finds them all on) */
+        { const F = WORLD.FLOORS[3];
+          if (F && F.tubes) { const order = F.tubes.map((q, i) => [q.z, i]).sort((a, b) => a[0] - b[0]); let on = 0;
+            order.forEach(([, i], r) => {
+              const t0 = T.lift + 3.35 + 0.17 * r, u2 = t - t0;
+              const k = t < T.lift || t >= T.room ? 1 : u2 < 0 ? 0.08 : u2 < 0.75 ? (Math.sin(u2 * 47 + r) > 0.15 ? 1 : 0.1) * (u2 < 0.5 ? 0.85 : 1) : 1;
+              WORLD.tubeK(3, i, k); if (k > 0.5) on++; });
+            /* (and the light itself failing with them: the car and the corridor down to a quarter while most tubes are out,
+               flickering back with them; the look by name, so a seek lands on the same picture) */
+            if (t >= T.lift + 3.0 && t < T.room) f1Look(on * 2 >= F.tubes.length ? 'HALL' : 'HALLOUT'); } }
         WORLD.fanAt(t); WORLD.clock('11:32');
       });
     }
@@ -7826,8 +7879,11 @@
   /* THE OPENING · "Two Stars" (the plan's 5, beat 1): his voice over black; the street at night, the hotel, the spirit
      house; through the glass, the lobby; the lift; his room; the window and the far chedi; play in his room */
   const OP53 = (() => {
-    const T = tl(0.9, [['zv53o1', 0.6], ['@street'], [3.2], ['@spirit'], [0.6], ['zv53o2', 0.8], ['@glass'], [3.6], ['@lift'], [3.4],
-                       ['@room'], [1.6], ['zv53o3', 0.8], ['@window'], [3.4], ['@black']]);
+    /* (R10, 10 Dec 2026: the street from the first frame, its black lifting in 1.2 s under his first line: v7.7, no long
+       black, where it had been 4.9 s of it; the lift's shot 6 s, the number climbing, then its doors opening slowly on the
+       third floor's corridor as its lights stutter on) */
+    const T = tl(0, [['@street'], [0.9], ['zv53o1', 0.6], [2.2], ['@spirit'], [0.6], ['zv53o2', 0.8], ['@glass'], [3.6], ['@lift'], [6.0],
+                     ['@room'], [1.6], ['zv53o3', 0.8], ['@window'], [3.4], ['@black']]);
     T.end = T.black + 1.3;
     return T;
   })();
@@ -7835,23 +7891,27 @@
     const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = OP53, F = stage.films.films.open(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    fade(T.street, T.street + 1.2, 1, 0);                                   // (black, his voice, then the picture)
+    fade(T.street, T.street + 1.2, 1, 0);                                   // (R10: the street lifting out of black under his first line)
     /* M1 from the black's first second, under his first line (v21.13: music under every film; e5c2's R61) */
     sfx(0.3, 'u53m1open', 0.5);                                              // M1 Two Stars: an ordinary night far from home
     sfx(T.zv53o1, 'zv53o1', 1);                                              // "By then I had been cultivating for ten years."
     /* THE STREET AT NIGHT: the town's own sounds, then the lobby through the glass, the lift, his room */
-    sfx(T.street - 0.6, 'u53bstreet', 0.4);                                  // the town at night: gecko, insects, a far karaoke
+    sfx(T.street, 'u53bstreet', 0.4);                                        // the town at night: gecko, insects, a far karaoke
     sfx(T.street + 1.2, 'u53moto', 0.45);                                    // a motorbike passing
     sfx(T.spirit + 0.4, 'u53gecko', 0.45);                                   // the gecko by the spirit house
     sfx(T.spirit + 2.6, 'u53dog', 0.3);                                      // a dog far off
     sfx(T.glass - 0.3, 'u53blobby', 0.35);                                   // the lobby through the glass
     sfxFade(T.glass, T.glass + 1.6, 'u53bstreet');
-    sfx(T.lift - 0.3, 'u53ding', 0.45);                                      // the lift arrives
-    sfx(T.lift + 0.1, 'u53lopen', 0.45);
-    sfx(T.lift + 0.9, 'u53blift', 0.35);                                     // the car going up
+    sfx(T.lift - 0.1, 'u53blift', 0.35);                                     // the car going up, the numbers climbing
     sfxFade(T.lift, T.lift + 1.2, 'u53blobby');
+    sfx(T.lift + 0.9, 'u53click', 0.4);                                      // the number clicking over to 2
+    sfx(T.lift + 1.8, 'u53click', 0.4);                                      // and to 3
+    sfx(T.lift + 2.8, 'u53ding', 0.5);                                       // the third floor
+    sfx(T.lift + 3.0, 'u53lopen', 0.5);                                      // (R10) the doors sliding open, slowly
+    sfx(T.lift + 3.35, 'u53tube', 0.5);                                      // (R10) the corridor's tubes stuttering on, far to near
+    sfx(T.lift + 4.15, 'u53tube', 0.42);
     sfx(T.room - 0.5, 'u53latch', 0.45);                                     // his room's door
-    sfxFade(T.room - 0.4, T.room + 0.6, 'u53blift');
+    sfxFade(T.lift + 2.6, T.lift + 3.4, 'u53blift');
     sfx(T.room, 'u53broom', 0.45);                                           // the window unit's rattle
     sfx(T.window + 0.8, 'u53gecko', 0.35);                                   // the gecko outside his window
     sfxFade(T.black, T.end - 0.1, 'u53broom');

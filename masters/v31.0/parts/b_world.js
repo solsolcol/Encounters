@@ -663,7 +663,8 @@
       wallRun(mSteel, 'x', zl + wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 1.0, H, LO, { sides: 3, mat2: mCorWall, solid: false });
       archX(zl, -1, X - 0.45, X + 0.45, DOOR_H, mSteel);
       archX(zl + wd, 1, X - 0.45, X + 0.45, DOOR_H, mSteel);
-      quadUV(mLiftNum, [X + 0.16, 2.2, zl - 0.03], [X - 0.16, 2.2, zl - 0.03], [X - 0.16, 2.36, zl - 0.03], [X + 0.16, 2.36, zl - 0.03]);
+      /* (R10: the number 3 mm off its dark bezel's face: it lay in the bezel's own plane) */
+      quadUV(mLiftNum, [X + 0.16, 2.2, zl - 0.033], [X - 0.16, 2.2, zl - 0.033], [X - 0.16, 2.36, zl - 0.033], [X + 0.16, 2.36, zl - 0.033]);
       rbox(mSteelDark, X, 2.28, zl - 0.02, 0.38, 0.22, 0.02, 0.004);
       rbox(mSteel, X + 0.66, 1.12, zl - 0.012, 0.1, 0.22, 0.016, 0.003);
       const btn = B({ color: 0x504a40 });
@@ -679,7 +680,11 @@
       for (const s of [-1, 1]) bar(mSteel, [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.05], [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.002], 0.012, 8);
       rbox(mSteelDark, X + CAR.x1 - 0.008, 1.15, cz0 + 0.35, 0.012, 0.5, 0.16, 0.004);
       for (let k = 0; k < 7; k++) lathe(btn, [[0.0, 0], [0.012, 0], [0.012, 0.004], [0.0, 0.006]], X + CAR.x1 - 0.016, 0.96 + k * 0.055, cz0 + 0.35, 12);
-      quadUV(mLiftNum, [X - 0.12, 2.12, zl + wd + 0.01], [X + 0.12, 2.12, zl + wd + 0.01], [X + 0.12, 2.24, zl + wd + 0.01], [X - 0.12, 2.24, zl + wd + 0.01]);
+      /* (R10, "in the lift, the floor number display is clipped": at 2.12 to 2.24 m, 1 cm off the wall, its lower half lay
+         behind the doorway frame's top bar (archX: 2.10 to 2.17 m, standing 2.2 cm off the wall); raised clear of it on a
+         dark bezel of its own, 4 cm under the car's ceiling) */
+      rbox(mSteelDark, X, 2.25, zl + wd + 0.01, 0.30, 0.15, 0.02, 0.004);
+      quadUV(mLiftNum, [X - 0.12, 2.19, zl + wd + 0.023], [X + 0.12, 2.19, zl + wd + 0.023], [X + 0.12, 2.31, zl + wd + 0.023], [X - 0.12, 2.31, zl + wd + 0.023]);
       const carLight = B({ color: 0xfff6e8 }); boxW(carLight, X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
       /* the doors: two brushed leaves on their own groups, sliding into the wall's pocket (liftDoors) */
       flush(G);
@@ -908,7 +913,7 @@
       const LO = [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }];
       wallRun(mSteel, 'x', LB.z0 - 0.06, 0.12, LB.x0, LB.x1, 0, H, LO, { sides: 3, mat2: mLobbyWall });
       archX(LB.z0, 1, X - 0.45, X + 0.45, DOOR_H, mSteel);
-      quadUV(mLiftNum, [X - 0.16, 2.2, LB.z0 + 0.03], [X + 0.16, 2.2, LB.z0 + 0.03], [X + 0.16, 2.36, LB.z0 + 0.03], [X - 0.16, 2.36, LB.z0 + 0.03]);
+      quadUV(mLiftNum, [X - 0.16, 2.2, LB.z0 + 0.033], [X + 0.16, 2.2, LB.z0 + 0.033], [X + 0.16, 2.36, LB.z0 + 0.033], [X - 0.16, 2.36, LB.z0 + 0.033]);
       rbox(mSteelDark, X, 2.28, LB.z0 + 0.02, 0.38, 0.22, 0.02, 0.004);
       /* its car, behind the back wall (z0 - 0.12 back 1.6), facing +z: the decision opens in it as its doors open */
       const cz1 = LB.z0 - 0.12, cz0 = cz1 - 1.6;
@@ -918,7 +923,8 @@
          its back into the dark between the hotel's places, 815 square metres, walktest on build 8) */
       solidXZ(X + CAR.x0 - 0.1, cz0, X + CAR.x0, cz1); solidXZ(X + CAR.x1, cz0, X + CAR.x1 + 0.1, cz1); solidXZ(X + CAR.x0 - 0.1, cz0 - 0.1, X + CAR.x1 + 0.1, cz0);
       bar(mSteel, [X + CAR.x0 + 0.12, 0.92, cz0 + 0.05], [X + CAR.x1 - 0.12, 0.92, cz0 + 0.05], 0.016, 10);
-      quadUV(mLiftNum, [X + 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.12, cz1 - 0.01], [X - 0.12, 2.24, cz1 - 0.01], [X + 0.12, 2.24, cz1 - 0.01]);
+      rbox(mSteelDark, X, 2.25, cz1 - 0.01, 0.30, 0.15, 0.02, 0.004);
+      quadUV(mLiftNum, [X + 0.12, 2.19, cz1 - 0.023], [X - 0.12, 2.19, cz1 - 0.023], [X - 0.12, 2.31, cz1 - 0.023], [X + 0.12, 2.31, cz1 - 0.023]);
       boxW(B({ color: 0xfff6e8 }), X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
       /* THE COUNTER: a dark wood front, a black top, a raised ledge toward the lobby; the bell, the ledger, the desk lamp */
       const C = COUNTER, cx = (C.x0 + C.x1) / 2, cz = (C.z0 + C.z1) / 2;

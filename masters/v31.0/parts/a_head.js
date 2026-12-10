@@ -68,7 +68,14 @@
     hemi: [0xdcd8e2, 0x5c4e46, 0.72], key: [0xffcc9e, 0.52, 1.2, 1.4, 3.0], fill: [0x8494c2, 0.24],
     sun: 0.2,
     vmHemi: [0xdcd8e2, 0x5c4e46, 0.72], vmKey: [0xffcc9e, 0.46] });
-  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN };
+  /* (R10) THE CORRIDOR WITH ITS TUBES OUT: the same light at a quarter, for the moments the tubes fail as the lift's doors
+     open (the opening's third floor, play's fifth): a film or the play flickers between this and HALL as the tubes do */
+  const HALLOUT = sky({
+    stops: [[0.00, '#0e1018'], [0.50, '#12141c'], [1.00, '#080a12']],
+    bg: 0x08090d, fog: [0x0a0b0e, 0.011],
+    hemi: [0xc8d4e8, 0x1c1c1e, 0.16], key: [0xd8e0f0, 0.1, 0.2, 3.0, 0.1], fill: [0x6a7884, 0.06],
+    vmHemi: [0xc8d4e8, 0x1c1c1e, 0.16], vmKey: [0xd8e0f0, 0.1] });
+  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN, HALLOUT };
 
 //@@LINES
 

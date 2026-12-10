@@ -56,6 +56,10 @@
         key0(T.glass, 'glass', FP.glass, { fp: 56, fd: 46 }),
         keyAt(T.lift - 0.01, 'glass', [FP.glass.eye[0], FP.glass.eye[1], FP.glass.eye[2] - 1.2], FP.glass.at, { fp: 54, fd: 44 }),
         key0(T.lift, 'liftUp', FP.liftUp, { fp: 70, fd: 60 }),
+        /* (R10) held on the number as it climbs; then, as the doors slide open, a slow push and the eye lowered down the
+           corridor its lights are stuttering on in */
+        keyAt(T.lift + 2.9, 'liftUp', FP.liftUp.eye, FP.liftUp.at, { fp: 70, fd: 60 }),
+        keyAt(T.room - 0.01, 'liftUp', [FL3.x, EYE, FL3.z + CAR.z1 - 0.65], [FL3.x, 1.62, FL3.z + COR.zl - 6.0], { fp: 64, fd: 54 }),
         key0(T.room, 'room', FP.room, { fp: 70, fd: 58 }),
         keyAt(T.window - 0.01, 'room', [FP.room.eye[0] - 0.4, FP.room.eye[1], FP.room.eye[2] - 0.3], FP.room.at, { fp: 68, fd: 56 }),
         key0(T.window, 'window', FP.window, { fp: 60, fd: 50 }),
@@ -65,10 +69,24 @@
         /* the people: Pim at her counter (the lobby); nobody else yet */
         if (t < T.lift) standF(cast.pim, STATION.lobby.pim.x, STATION.lobby.pim.z, STATION.lobby.pim.ry, t); else hideF(cast.pim);
         hideF(cast.desmond); hideF(cast.lily);
-        /* the lift's numbers counting up to 3 as the car climbs; his room's door shut; the fan turning */
-        const u = c01((t - T.lift) / Math.max(0.5, T.room - T.lift));
-        WORLD.liftNum(t < T.lift ? '1' : u < 0.33 ? '1' : u < 0.66 ? '2' : '3', t < T.room ? 1 : 0);
-        WORLD.liftDoors(3, t < T.room - 0.3 ? 0 : 1); WORLD.doorOpen(3, 304, 0);
+        /* the lift's numbers counting up to 3 as the car climbs (on u53click's clicks), its arrow gone at the ding; his room's
+           door shut; the fan turning */
+        WORLD.liftNum(t < T.lift + 0.9 ? '1' : t < T.lift + 1.8 ? '2' : '3', t < T.lift + 2.8 ? 1 : 0);
+        /* (R10, "the door abruptly opens instead of a smooth slow open": the doors had jumped open in one frame 0.3 s before
+           the cut; now they slide apart over 2.2 s from the ding's echo, eased at both ends) */
+        WORLD.liftDoors(3, t < T.lift + 3.0 ? 0 : t < T.room ? smo(c01((t - T.lift - 3.0) / 2.2)) : 1); WORLD.doorOpen(3, 304, 0);
+        /* (R10, "dramatic effects when the lift door opens, like flickering lights with sounds": the third floor's corridor
+           dark as the doors part, its tubes stuttering on one by one from the far end toward the car on u53tube's buzz,
+           steady by the cut; play finds them all on) */
+        { const F = WORLD.FLOORS[3];
+          if (F && F.tubes) { const order = F.tubes.map((q, i) => [q.z, i]).sort((a, b) => a[0] - b[0]); let on = 0;
+            order.forEach(([, i], r) => {
+              const t0 = T.lift + 3.35 + 0.17 * r, u2 = t - t0;
+              const k = t < T.lift || t >= T.room ? 1 : u2 < 0 ? 0.08 : u2 < 0.75 ? (Math.sin(u2 * 47 + r) > 0.15 ? 1 : 0.1) * (u2 < 0.5 ? 0.85 : 1) : 1;
+              WORLD.tubeK(3, i, k); if (k > 0.5) on++; });
+            /* (and the light itself failing with them: the car and the corridor down to a quarter while most tubes are out,
+               flickering back with them; the look by name, so a seek lands on the same picture) */
+            if (t >= T.lift + 3.0 && t < T.room) f1Look(on * 2 >= F.tubes.length ? 'HALL' : 'HALLOUT'); } }
         WORLD.fanAt(t); WORLD.clock('11:32');
       });
     }

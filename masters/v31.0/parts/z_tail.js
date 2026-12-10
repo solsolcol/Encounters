@@ -6,8 +6,11 @@
   /* THE OPENING · "Two Stars" (the plan's 5, beat 1): his voice over black; the street at night, the hotel, the spirit
      house; through the glass, the lobby; the lift; his room; the window and the far chedi; play in his room */
   const OP53 = (() => {
-    const T = tl(0.9, [['zv53o1', 0.6], ['@street'], [3.2], ['@spirit'], [0.6], ['zv53o2', 0.8], ['@glass'], [3.6], ['@lift'], [3.4],
-                       ['@room'], [1.6], ['zv53o3', 0.8], ['@window'], [3.4], ['@black']]);
+    /* (R10, 10 Dec 2026: the street from the first frame, its black lifting in 1.2 s under his first line: v7.7, no long
+       black, where it had been 4.9 s of it; the lift's shot 6 s, the number climbing, then its doors opening slowly on the
+       third floor's corridor as its lights stutter on) */
+    const T = tl(0, [['@street'], [0.9], ['zv53o1', 0.6], [2.2], ['@spirit'], [0.6], ['zv53o2', 0.8], ['@glass'], [3.6], ['@lift'], [6.0],
+                     ['@room'], [1.6], ['zv53o3', 0.8], ['@window'], [3.4], ['@black']]);
     T.end = T.black + 1.3;
     return T;
   })();
@@ -15,23 +18,27 @@
     const { tr, step, sfx, sfxFade, fade, rawK, stage } = api, T = OP53, F = stage.films.films.open(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    fade(T.street, T.street + 1.2, 1, 0);                                   // (black, his voice, then the picture)
+    fade(T.street, T.street + 1.2, 1, 0);                                   // (R10: the street lifting out of black under his first line)
     /* M1 from the black's first second, under his first line (v21.13: music under every film; e5c2's R61) */
     sfx(0.3, 'u53m1open', 0.5);                                              // M1 Two Stars: an ordinary night far from home
     sfx(T.zv53o1, 'zv53o1', 1);                                              // "By then I had been cultivating for ten years."
     /* THE STREET AT NIGHT: the town's own sounds, then the lobby through the glass, the lift, his room */
-    sfx(T.street - 0.6, 'u53bstreet', 0.4);                                  // the town at night: gecko, insects, a far karaoke
+    sfx(T.street, 'u53bstreet', 0.4);                                        // the town at night: gecko, insects, a far karaoke
     sfx(T.street + 1.2, 'u53moto', 0.45);                                    // a motorbike passing
     sfx(T.spirit + 0.4, 'u53gecko', 0.45);                                   // the gecko by the spirit house
     sfx(T.spirit + 2.6, 'u53dog', 0.3);                                      // a dog far off
     sfx(T.glass - 0.3, 'u53blobby', 0.35);                                   // the lobby through the glass
     sfxFade(T.glass, T.glass + 1.6, 'u53bstreet');
-    sfx(T.lift - 0.3, 'u53ding', 0.45);                                      // the lift arrives
-    sfx(T.lift + 0.1, 'u53lopen', 0.45);
-    sfx(T.lift + 0.9, 'u53blift', 0.35);                                     // the car going up
+    sfx(T.lift - 0.1, 'u53blift', 0.35);                                     // the car going up, the numbers climbing
     sfxFade(T.lift, T.lift + 1.2, 'u53blobby');
+    sfx(T.lift + 0.9, 'u53click', 0.4);                                      // the number clicking over to 2
+    sfx(T.lift + 1.8, 'u53click', 0.4);                                      // and to 3
+    sfx(T.lift + 2.8, 'u53ding', 0.5);                                       // the third floor
+    sfx(T.lift + 3.0, 'u53lopen', 0.5);                                      // (R10) the doors sliding open, slowly
+    sfx(T.lift + 3.35, 'u53tube', 0.5);                                      // (R10) the corridor's tubes stuttering on, far to near
+    sfx(T.lift + 4.15, 'u53tube', 0.42);
     sfx(T.room - 0.5, 'u53latch', 0.45);                                     // his room's door
-    sfxFade(T.room - 0.4, T.room + 0.6, 'u53blift');
+    sfxFade(T.lift + 2.6, T.lift + 3.4, 'u53blift');
     sfx(T.room, 'u53broom', 0.45);                                           // the window unit's rattle
     sfx(T.window + 0.8, 'u53gecko', 0.35);                                   // the gecko outside his window
     sfxFade(T.black, T.end - 0.1, 'u53broom');
