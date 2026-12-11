@@ -6847,7 +6847,11 @@ function paintConduct(cd) {
 /* v18.5: what the engine's own minigame charges pass — a minigame's price,
    already cut */
 const EV_PRICE = { minigame: true, cut: false };
-/* a stat moved by play, with the same tick the drain uses */
+/* a stat moved by play, with the same tick the drain uses. v31.0 (R22's play, seen in its own phone pictures): a loss under
+   half a point was thrown as "−0" (Math.round of it), and a drain asked a sliver a frame (Spirit Vision's strain past full,
+   episode 4 chapter 4 on) threw a "−0" every frame; slivers are now gathered and thrown as whole points as the drain's own
+   tick is, and every loss of half a point or more is thrown exactly as before */
+let kitTickAcc = 0;
 function kitAward(stat, delta, opts) {
   if (!(stat in stats) || !Number.isFinite(delta) || !delta) return;
   /* v18.5: `cut: false` — the engine's own minigame charges (a graded press,
@@ -6860,7 +6864,10 @@ function kitAward(stat, delta, opts) {
   const before = stats[stat];
   stats[stat] = Math.max(0, Math.min(100, stats[stat] + delta));
   const moved = stats[stat] - before;
-  if (stat === 'sanity' && moved < 0) sanityTick(Math.round(-moved));
+  if (stat === 'sanity' && moved < 0) {
+    if (moved <= -0.5) sanityTick(Math.round(-moved));
+    else { kitTickAcc += -moved; if (kitTickAcc >= 1) { const n = Math.floor(kitTickAcc); kitTickAcc -= n; sanityTick(n); } }
+  }
   syncBars();
   if (stats.sanity <= 0 && state === 'play') lose();
 }
@@ -10322,7 +10329,15 @@ function kitInit() {
   if (visDeclOf(CH) && !vis.decl) visionSetup(visDeclOf(CH));   // v27.0
   if (CH.tag && !tag.decl) tagSetup(CH.tag);                    // v28.0 (seam 60): the tag mode, declared
   tagWire();                                                     // v28.0: its buttons and the retry card's, wired once
-  $('visionBtn')?.addEventListener('click', e => { e.stopPropagation(); visionToggle(); });
+  /* v31.0 (R22 of episode 5 chapter 3, his "Look, blow, back away": the eye opened and shut as he backs away, the other thumb
+     on the stick. Measured on build 21 by real touches (tools/probes/e5c3play.mjs): a tap on the eye made while another
+     finger is on the glass makes no click, and the eye never opened: 12 approaches, 119 taps, none of them an eye. So a
+     FINGER (or a pen) presses the eye as it comes DOWN, as FIRE and a chapter button's `down` are pressed; the click after
+     it is that same press, never a second; a mouse's press is its click, as it always was. The torch and the bag are as
+     they were: put to Chad) */
+  { const vb = $('visionBtn'); let vbDown = -1e9;
+    vb?.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.stopPropagation(); e.preventDefault(); vbDown = performance.now(); visionToggle(); });
+    vb?.addEventListener('click', e => { e.stopPropagation(); if (performance.now() - vbDown < 900) return; visionToggle(); }); }
   { const vb = $('visionBtn'); if (vb) { vb.setAttribute('aria-label', T('hud.vision'));
     /* v27.0: the two words under it while it asks: the sheet's, hud.visionOpen and hud.visionClose. (build 41: written
        into the button's own `.vAsk` as the ask begins, below, where the frame sets the eye's classes; they were two
@@ -11153,6 +11168,7 @@ function hushTick() {
 function hushOff() { hush.k = hush.from = hush.to = 0; hush.secs = 0; hush.floor = 1; hushApply(); }
 function kitReset() {
   if (ev) evResolve({ ok: false, aborted: true });
+  kitTickAcc = 0;                   // v31.0: the slivers of a loss gathered toward a thrown point
   galCurs.clear();                  // v21.27: a gallery's reading is kept for the run, not past it — a chapter replayed
                                     // is read again (its own `seen` resets with it), never pressed through at 1.2 s a page
   kitPhase = null;

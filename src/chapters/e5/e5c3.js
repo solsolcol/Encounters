@@ -7061,7 +7061,8 @@
        once he is at them and two more approaches have come (12 s at most). It cannot be lost: low on Sanity it comes
        slower and is thrown from further. Every clock wall time; every spot seeded */
     const BK = {
-      steps: [9.0, 7.0, 5.2, 3.6, 2.2], show: 1.3, hide: 0.75, reach: 4.0, cone: 0.62, gap: [2.6, 4.0], first: 1.8, gapStill: 0.7,
+      steps: [9.0, 7.0, 5.2, 3.6, 2.2], frac: [1.0, 0.8, 0.6, 0.42, 0.26], nearest: 1.0,
+      show: 1.3, hide: 0.75, reach: 4.0, cone: 0.79, gap: [2.6, 4.0], first: 1.8, gapStill: 0.7,
       recharge: 0.8, cost: 4, costIn: 6, awareness: 4, strainUp: 1 / 9,
       lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
     };
@@ -7132,10 +7133,14 @@
       back.app = { i: hard ? 2 : 0, t: 0, hard: !!hard, x: 0, z: 0, d: 0 };
       appPlace();
     }
-    /* where it shows this time: d metres in front of him toward the room (never past the doorway), at a spot across the
-       corridor picked at random; its cold rush heard from there, the louder the closer */
+    /* where it shows this time: d metres in front of him toward the room, at a spot across the corridor picked at random;
+       its cold rush heard from there, the louder the closer. (Build 21's first play, measured: BACK AWAY begins 2.2 m from
+       508's door, so the first three spots all fell on the doorway, already in reach: each step is also a share of the way
+       between him and the doorway (BK.frac), so it comes closer each time however near the door he stands, never nearer
+       than a metre) */
     function appPlace() {
-      const A = back.app, D = DOOR508(), d = BK.steps[A.i];
+      const A = back.app, D = DOOR508(), way = Math.max(0, myZ() - (D.z + 0.3));
+      const d = Math.max(BK.nearest, Math.min(BK.steps[A.i], way * BK.frac[A.i]));
       const x0 = FL5.x + COR.x0 + 0.35, x1 = FL5.x + COR.x1 - 0.35;
       A.d = d; A.t = 0; A.x = x0 + (x1 - x0) * bkRnd(); A.z = Math.max(D.z + 0.3, myZ() - d);
       sfx53('u53appear', 0.45 + 0.45 * (1 - d / BK.steps[0]), panTo(A.x, A.z));
@@ -7145,7 +7150,8 @@
     /* does he see it: his sight open (on, or held), its wave out as far as it */
     function appSeen() { const v = kit && kit.vision ? kit.vision() : null; if (!v || !(v.on || v.held)) return false;
       return !back.app || v.r >= appDist() - 0.5; }
-    /* does he face it: the angle between where he looks (level) and where it is */
+    /* does he face it: the angle between where he looks (level) and where it is (within 45 degrees: build 21's play, 2 of 4
+       blows missed at 35 as he stood turned to the door in the side wall) */
     function appFaced() {
       if (!back.app) return false;
       const fx = -Math.sin(yaw.rotation.y), fz = -Math.cos(yaw.rotation.y), dx = back.app.x - myX(), dz = back.app.z - myZ(), L = Math.hypot(dx, dz) || 1;
@@ -7852,8 +7858,9 @@
     function cardF(t, R, side) {
       const C = CARD53, g = card508;
       if (t < C.in0 || t > C.gone) { g.visible = false; return; }
-      /* (its tag's middle 6 cm under its ring: held with its back 4 mm off the glass, its face to the corridor) */
-      const hx = R.x - side * (0.0066 + 0.004), hy = R.y + 0.06, hz = R.z;
+      /* (its tag's middle 6 cm under its ring: held with its back 4 mm off the glass, its face to the corridor, low enough on
+         the glass that the lock's lamp over it shows: build 20's pictures, its ring over the lamp as it went green) */
+      const hx = R.x - side * (0.0066 + 0.004), hy = R.y + 0.03, hz = R.z;
       const sx = hx - side * 0.34, sy = hy - 0.40, sz = hz + 0.26;            // (below the frame, toward the lens: as he carried it)
       const ex = hx - side * 0.30, ey = hy - 0.48, ez = hz + 0.32;            // (away, down out of the frame)
       let k, x, y, z, rx, rz;

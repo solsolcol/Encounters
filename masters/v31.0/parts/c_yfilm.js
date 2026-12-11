@@ -113,8 +113,9 @@
     function cardF(t, R, side) {
       const C = CARD53, g = card508;
       if (t < C.in0 || t > C.gone) { g.visible = false; return; }
-      /* (its tag's middle 6 cm under its ring: held with its back 4 mm off the glass, its face to the corridor) */
-      const hx = R.x - side * (0.0066 + 0.004), hy = R.y + 0.06, hz = R.z;
+      /* (its tag's middle 6 cm under its ring: held with its back 4 mm off the glass, its face to the corridor, low enough on
+         the glass that the lock's lamp over it shows: build 20's pictures, its ring over the lamp as it went green) */
+      const hx = R.x - side * (0.0066 + 0.004), hy = R.y + 0.03, hz = R.z;
       const sx = hx - side * 0.34, sy = hy - 0.40, sz = hz + 0.26;            // (below the frame, toward the lens: as he carried it)
       const ex = hx - side * 0.30, ey = hy - 0.48, ez = hz + 0.32;            // (away, down out of the frame)
       let k, x, y, z, rx, rz;

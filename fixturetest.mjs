@@ -683,6 +683,31 @@ K.visionSeam = await p.evaluate(async () => {
 }).catch(() => false);
 if (!K.visionSeam) console.log('visionSeam parts:', JSON.stringify(await p.evaluate(() => window.__visionSeam || null)));
 await settle();
+/* v31.0 (R22 of episode 5 chapter 3): THE EYE PRESSED AS A FINGER COMES DOWN. A tap made while another finger holds the stick
+   makes no click, so a finger's (or a pen's) pointerdown on the eye presses it, and the click that follows is that same
+   press, never a second; a mouse's pointerdown is left, its click presses as it always did. Read by the switch count */
+K.visionDownOnce = await p.evaluate(async () => {
+  const E = window.__enc, R = {}, vb = document.getElementById('visionBtn');
+  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+  const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+  if (E.vision().on) { vb.click(); await poll(() => E.vision().r === 0 && E.vision().dir === 0, 90000); }
+  await new Promise(r => setTimeout(r, 950));
+  const w0 = E.vision().switches;
+  vb.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', pointerId: 21, isPrimary: false, bubbles: true, cancelable: true }));
+  R.touchOpens = E.vision().on === true && E.vision().switches === w0 + 1;
+  vb.click();                                                   // (the click a lone finger's tap sends after it)
+  R.clickAfterIsSame = E.vision().on === true && E.vision().switches === w0 + 1;
+  await new Promise(r => setTimeout(r, 950));
+  vb.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'mouse', pointerId: 1, isPrimary: true, bubbles: true, cancelable: true }));
+  R.mouseDownLeft = E.vision().on === true && E.vision().switches === w0 + 1;
+  vb.click();
+  R.mouseClickPresses = E.vision().on === false && E.vision().switches === w0 + 2;
+  R.home = await poll(() => E.vision().r === 0 && E.vision().dir === 0, 90000);
+  window.__visionDown = R;
+  return Object.values(R).every(v => v === true);
+}).catch(() => false);
+if (!K.visionDownOnce) console.log('visionDownOnce parts:', JSON.stringify(await p.evaluate(() => window.__visionDown || null)));
+await settle();
 
 /* v27.0: HIS HANDS UNDER THE VISION ARE THE HANDS DRAWN THIS FRAME. A film may hold the vision open while it hides his hands
    (episode 4 chapter 4's trance): the hands' target is cleared and nothing is drawn into it, and a multisample target that
