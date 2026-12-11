@@ -9887,3 +9887,23 @@ always still end up with these bloody obvious issues". All four were there to be
   signature, before any build. `grep -n "^function kitX\|  x: kitX" src/main.js` first, every time.
 - **Look before it goes live, even under deploy-first.** All three faults were in the pictures taken before the deploy;
   none would have been seen by a test. Looking is part of making (v26.0).
+
+## Names given twice, looked for across the whole game (v31.0, e5c3, R25, 11 Dec 2026)
+
+- **The near miss of R24 would have stopped the build**: two `function kitEdge` in one scope is refused by
+  tools/probes/dupfuncs.mjs (v24.22). What would NOT have been stopped is the other half of it, a second `edge:` key in
+  the engine's KIT: a key twice in one object literal is only an esbuild WARNING (the build prints four such every
+  time, all harmless, so a fifth would have read as more of the same).
+- **tools/namescan.mjs** now refuses, in every build: a key twice in one list, a function beside a `var` of its name, an
+  element id twice in the page, an @keyframes twice IN THE SAME BLOCK (a copy inside `@media` is CSS's way to vary an
+  animation: six such, all meant, were its first false findings), a key twice in a registry or in build.py's tables,
+  two chapters under one key, and a chapter asking the engine for a word it does not have. That last one matters most:
+  every chapter guards its calls (`kit.x && kit.x()`), so a misspelt or removed verb does NOTHING and says nothing.
+- **A name is resolved before it is judged.** `ctx` in a chapter is also its own drawing canvas's context, and `kit` once a
+  3D group: the first reading listed 149 false findings. Each name is followed to its declaration (a parameter, or a
+  var/let/const in the enclosing function), and a film's short name for the kit (`const K = api.kit`) is followed too.
+- **Two methods that must agree.** The scan's first version missed a key esbuild had flagged (`renderer`: a getter
+  beside a plain key; it kept getters apart from plain keys). Read the tool's findings against another tool's before
+  trusting either.
+- **A clean result from a new check means nothing until it has caught a planted fault.** `--prove` lays eleven kinds in
+  a throwaway copy (hard links, each planted file written apart so the real one is never touched) and must catch all.

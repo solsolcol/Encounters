@@ -1267,7 +1267,14 @@ the list that fits it, with its version.
   (v9.2)
 - Keep and extend the build's static checks over every chapter (syntax, use before declaration, undefined names, duplicate
   functions), because chapters are copied, not bundled; a lifted function must not read names it no longer sees; an inner
-  name must not shadow an outer one. (v6.11)
+  name must not shadow an outer one. (v6.11) SINCE R25 OF e5c3 (11 Dec 2026, Chad: "what if you had accidentally broken other
+  things before that you never discovered? This is very dangerous. Did you at least try to find if there are other such
+  instances"): ONE NAME GIVEN TWICE, WHERE THE LATER SILENTLY REPLACES THE EARLIER, AND A NAME ASKED OF THE ENGINE THAT IT
+  DOES NOT HAVE, stop the build too: tools/namescan.mjs (a key twice in one list, a function beside a var, an element id,
+  an animation in the same block, a registry key, build.py's tables, two chapters under one key, a kit or context word no
+  engine gives, followed through its short names); each finding read is kept in its ALLOWED list with its reason;
+  `--prove` plants every kind in a throwaway copy and must catch all. Before naming a new engine verb, the name is
+  searched (R24's kit.edge already existed). (v31.0, R25)
 - Never append a comment onto a line of code in a targeted edit; it can swallow the code. (v19.5)
 - Chapter and sheet text goes into the page as text (createElement), never as markup. (v13.2)
 - A refusal must not be able to succeed: a lock is only ever said, never pressed. (v21.28)
