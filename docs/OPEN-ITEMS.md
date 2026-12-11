@@ -544,6 +544,11 @@ LISTED, NOT TOUCHED:
    chapter also has Spirit Vision (the vision is not set up again between two that have it): nothing of them is drawn
    (their bodies left with their chapter), and a chapter with none would still have its spirits' layer drawn. Harmless;
    noted.
+12. (build 19, R15) PIM'S VOICE across her 4 lines reads 0.40 to itself (tools/voiceid.py; Desmond's eleven_v3 lines read
+   0.33 before they were said again, Auntie Lily's 0.61, Master Zavier's 0.6 to 0.76): she may drift between lines as
+   Desmond did. Not changed unasked; said again on eleven_v4 like his (about 70 credits) on his word.
+13. (build 19) THE SHEET'S VOICE LINES carry Desmond's old lengths (his 19 lines were said again with the same words; the
+   sheet's words are right, its measured seconds stale by up to 1.9 s). The next sheet version carries them.
 
 ## D. Not built yet
 

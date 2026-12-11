@@ -10392,7 +10392,7 @@ What the baseline contains, by release:
   at the page's limit and written down: the fight's top party tile (37.4 px tall on a 320 px tall page) and the hands-on
   dial's finger passing under its words on two sideways pages; a mend of the second was built and taken out by its own
   sweep (with the finger's circle counted the words stepped onto the stats).
-- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 18, deploy `6b1b31996d1af9f1ff16efb9`).**
+- **v31.0 (10 Dec 2026; LIVE from build 2, deploy `6b1a614de1152e0c210b5dbe`, to build 19, deploy `6b1b966cb866ac9a699ec69f`).**
   EPISODE 5 CHAPTER 3, *The Room That Didn't Want Us There* (S1·18, case six, ten years into his cultivation): a devotee's
   hotel room on a temple trip in a small Thai town pushes him out; a chant comes out of his own mouth; "Chant. Blow.
   Retreat." played down the corridor to the lift (BACK AWAY, the engine's shove seam); the case's answer: tell the hotel,
@@ -10459,6 +10459,28 @@ What the baseline contains, by release:
   to the open lift moved its mark under his finger, and taps on "Get in the lift" missed. The checks on build 17 live:
   the phone and desktop play-throughs, endings B to D, BLOW under the stick, the held save, walktest, leaktest, the
   feet and clip scans, and fixturetest alone (all green).
+  Build 19 (`6b1b966cb866ac9a699ec69f`, 11 Dec 2026): his R15 to R19, from his phone on build 18. Desmond "walks way too
+  slowly": his Walking is Meshy's own, on the spot, so a pace read from its hips' travel read nothing and fell to its
+  floor (0.6 m a second, 0.48 on the fifth floor, slowed again there): now read from his planted foot (the people's
+  machinery's `pace`, 1.22; measured on his walk to the lift, 1.17). "The player can clip through him": nobody in the
+  chapter had a solid; a column of his size now follows him in play, never shut over the player, and his walk waits for
+  the player rather than walking into him (tools/probes/e5c3desmond.mjs). "Why does his voice suddenly change to some
+  weird uk voice": his 19 lines were eleven_v3 takes of a Singaporean voice, which v3 re-rolls take by take; a speaker
+  embedding run here (tools/voiceid.py, WeSpeaker's ResNet34) put his lines at 0.33 to one another and 0.20 to his own
+  voice sample, where Master Zavier's match one another at 0.6 to 0.76; three lines tried first on v3 at its steadiest
+  and on v4 (v3 stayed at 0.19 to his sample, v4 came to 0.49); all 19 said again on eleven_v4 at stability 0.8 and
+  similarity 0.9 (0.42 and 0.43), picked, chained, measured and installed by the chapter's own pipeline, the films
+  re-timed by their own clocks (no voice over another; endings A and B under their music to the end). The town through
+  every window (R16: "misty effect ... it does not look like a flat card ... more 3d perspective"): four sheets of night
+  haze at 30, 50, 75 and 96 m, each placed by the angle it is seen at from the window (thick between the roofs across
+  the lane and the hills' feet, soft at both edges, warmer the nearer, each drifting at its own pace) and two of broken
+  cloud at 118 and 132 m lit from under by the town; at dawn the clouds go and the haze turns morning grey. Two first
+  cuts refused by their own pictures: a haze laid on the town's streets showed only its thin top (every street lies
+  under the ridge across the lane from the third floor), and the next one's feet stood over the hills as straight bars.
+  The banging on his door at 8 s, not 12 (R17). The corridors' rail and skirting crossed every doorway (R18, his
+  picture): laid "between the doors" by walking the openings in the bays' order, from the lift down, while the walk went
+  up from the far end; sorted now. R19, "your comprehensive debugging always still end up with these bloody obvious
+  issues": the misses, why each was missed and what now catches it, in docs/V31.0-E5C3-CODEREVIEW.md's last section.
 
 ## The sheet, version by version
 

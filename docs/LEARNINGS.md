@@ -9808,3 +9808,35 @@ built up with many empty space. And not properly lit".
   leaf he walks through.
 - A PROBE'S STAND IS INSIDE THE PRESS'S REACH, MEASURED: a tap from 2.48 m at a 2.4 m reach is refused, and the press mark
   is drawn (dim) out to 9 m, so the picture shows a mark and the tap does nothing. The probe was wrong, not the game.
+
+## What a comprehensive debug missed (v31.0, e5c3, build 19, 11 Dec 2026: R15, R18, R19)
+
+Chad, on build 18, the day after the debug: Desmond "walks way too slowly", "the player can clip through him", "his voice
+suddenly change to some weird uk voice", a bar across 304's doorway; and "Its hilarious your comprehensive debugging
+always still end up with these bloody obvious issues". All four were there to be found; none was looked for.
+
+- **A loop's name is not what it does.** floorKit laid the corridor's rail "between the doors" walking the openings in
+  the bays' order (from the lift down) while its own cursor went up from the far end: every doorway got the rail and
+  the skirting across it, most of the corridor twice. wallRun two hundred lines above sorts its openings; this walk did
+  not. A rail across an empty opening passes through nothing, so no clip scan reads it: only a picture of the doorway
+  from where a player stands does (tools/probes/e5c3doorway.mjs).
+- **A clamp can hide a measure that read nothing.** walkPace read a walk's pace from its hips' travel; Meshy's own
+  Walking travels nowhere (0.002 mm over its 1.067 s), so the pace was always the clamp's floor, 0.6 m a second, and
+  every still looked like a walk. An on-the-spot take is paced from the foot that is down (the people's machinery's
+  `pace`, which this chapter never asked for). A floor or a default that a measure falls back to is a place to log.
+- **A person is a thing the player walks into.** No check ever asked whether the player could walk through a person:
+  the clip scan reads the world's things against each other. A person who stands where the player walks gets a solid
+  (moved with him every frame of play, never shut over the player, and his walk waits for the player rather than walk
+  into him), and a probe walks the player into him with real keys (tools/probes/e5c3desmond.mjs).
+- **A transcript reads words, never a voice.** eleven_v3 re-rolls a voice's character take by take; the picks were made
+  by clean ends and pace, so 19 takes of one Singaporean voice came out as several people. tools/voiceid.py (a speaker
+  embedding, WeSpeaker's ResNet34, run by onnxruntime here; its model's download is in its first lines) measures it:
+  two halves of one take 0.74, Master Zavier's lines 0.6 to 0.76 to one another, Desmond's v3 lines 0.33 (0.06 at worst)
+  and 0.20 to the voice's own sample. Tried on three lines before all nineteen: v3 at its steadiest setting (Robust)
+  stayed at 0.19 to the sample; eleven_v4 at stability 0.8, similarity 0.9 came to 0.49. A short line, a shout or a
+  chant reads low whatever the voice: judge those apart.
+- **A sheet that lies on the ground is under the ridge.** The first haze for the town lay on its streets, and from the
+  third floor every street lies under the ridge of the roofs across the lane: only the haze's thin top showed. Placed by
+  the ANGLE it is seen at from the window (thick between that ridge and the hills' feet), it showed; its feet then stood
+  as straight bars over the hills until the sheet's picture faded at both edges. Both cuts were refused by their own
+  pictures, laid beside the live build's at full size, before anything went live.

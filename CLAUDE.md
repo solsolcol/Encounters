@@ -702,6 +702,17 @@ the list that fits it, with its version.
   faults (the share it catches is its strength); the rule held by the game itself on the device where it can be; and
   what no lab here can run (a real Safari, a real Samsung Internet) said plainly and put on his phone by one tap. What
   "100 %" cannot mean (taste; an engine nobody ran) is said, never implied. (v30.0, R85/R86)
+- A DEBUG ASKS WHAT NO PICTURE OF A STILL SHOWS AND NO SCAN OF THINGS AGAINST THINGS READS ("Its hilarious your
+  comprehensive debugging always still end up with these bloody obvious issues", 11 Dec 2026, R19 of
+  docs/V31.0-E5C3-PLAN.md, after a debug that missed a bar across every doorway, a man walking at a fifth of a player's
+  pace, a player walking through him and his voice changing line to line). Every chapter's debug also: WALKS THE PLAYER
+  INTO EVERY PERSON in play and stands in every walk's way (a person is solid and waits: e5c3desmond.mjs); MEASURES EVERY
+  WALK'S PACE on the ground (a clamp that hides a measure reading nothing is a fault: an on-the-spot take is paced from its
+  planted foot); PHOTOGRAPHS EVERY DOORWAY AND OPENING from where a player stands (a rail across an opening passes through
+  nothing, so no clip scan sees it: e5c3doorway.mjs); and MEASURES EVERY SPEAKER AS ONE PERSON across his lines
+  (tools/voiceid.py: eleven_v3 re-rolls a voice's character take by take; a cast voice whose lines read under about 0.4
+  to one another, or far from the voice's own sample, is said again, eleven_v4 at stability 0.8 and similarity 0.9 held
+  e5c3's Desmond). (v31.0, R19)
 - A PROBE DOES NOT HANG, AND A RESTART LOSES NOTHING ("Look at how fragile your tests and probes are. And always stuck,
   reset, or crash through session resets, wasting my time", 7 Dec 2026, R87). A check that can run without booting a
   chapter does (the HUD lays out without the 3D world); every result is written to disk as it comes and a stopped run
@@ -1918,7 +1929,11 @@ the finger comes down (the engine's kit.button `down`: a tap made with the other
 Vision's force drawn at last (a violet-edged spirit shape with black smoke, his breath light blue); BACK AWAY's save held
 as it began; endings A and B under music to their end; the door, the lift, the thresholds, the key tag, the open door's
 solid, the curtains, Pim behind her counter); build 18 (deploy `6b1b31996d1af9f1ff16efb9`: no new rush once BACK AWAY's
-lift stands open, so "Get in the lift" is not pressed under a shove).
+lift stands open, so "Get in the lift" is not pressed under a shove); build 19 (deploy `6b1b966cb866ac9a699ec69f`: R15 to
+R19, Desmond at his take's own walking pace and solid in play, his walk waiting for the player; his 19 lines said again on
+eleven_v4 so he is one voice, measured by tools/voiceid.py; four layers of night haze and two of drifting cloud in the
+town through every window; the banging at 8 s; the corridors' rail no longer across every doorway; what the R14 debug
+missed and why, in its code-review record's last section).
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
