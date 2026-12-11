@@ -49,8 +49,9 @@ const base0 = await p.evaluate(() => window.__enc.loadCheckpoint());
 say('base save', JSON.stringify(base0).slice(0, 200));
 const base = base0 || { ch: 'e5c3' };
 const CASES = [
-  /* his room: before the knock no order (the knock is 12 s in), after it "Open the door." */
-  ['room:', (r) => r.phase === 'room' && r.found === '' && r.state === 'play' && r.obj === '' && r.desmond === '-'],
+  /* his room: before the knock no order (the knock is 8 s in since R17: on a slow box the read can come after it, and
+     then the order is "Open the door."), Desmond not there */
+  ['room:', (r) => r.phase === 'room' && r.state === 'play' && r.desmond === '-' && ((r.found === '' && r.obj === '') || (r.found === 'k' && /Open the door/.test(r.obj)))],
   ['room:k', (r) => r.phase === 'room' && r.found === 'k' && /Open the door/.test(r.obj)],
   /* the knock: Desmond at the door, his line and Zavier's, then the order to go with him (a ride under way lands at the door) */
   ['knock:', (r) => r.phase === 'knock' && /Go with Desmond/.test(r.obj) && r.desmond !== '-'],

@@ -28,8 +28,8 @@
   u53lshut: ['u53lshut', 1],        // copy, 2.69 s, cue ~0.8: the lift doors closing
   u53m1open: ['u53m1open', 1],      // music, 60.01 s, cue ~0.7: M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)
   u53mback: ['u53mback', 1],        // mbed, 31.29 s, cue ~0.7: M3 Back Away: BACK AWAY (a pulse; a loop cut from its body) (a loop)
-  u53mendA: ['u53mendA', 1],        // music, 50.01 s, cue ~0.7: M5 ending A (relief, dawn)
-  u53mendB: ['u53mendB', 1],        // music, 50.01 s, cue ~0.7: M6 ending B (tender, tired)
+  u53mendA: ['u53mendA', 1],        // music, 59.96 s (R14: a passage of its own heard twice, so it runs under the whole ending), cue ~0.7: M5 ending A (relief, dawn)
+  u53mendB: ['u53mendB', 1],        // music, 63.36 s (R14: a passage of its own heard twice, so it runs under the whole ending), cue ~0.7: M6 ending B (tender, tired)
   u53mendC: ['u53mendC', 1],        // music, 50.01 s, cue ~0.7: M7 ending C (cold, shaken)
   u53mendD: ['u53mendD', 1],        // music, 50.01 s, cue ~0.7: M8 ending D (bright, then sour)
   u53mlift: ['u53mlift', 1],        // music, 20.01 s, cue ~0.7: M4 The Lift: one low note under the decision

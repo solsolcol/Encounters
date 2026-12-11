@@ -639,9 +639,13 @@
         const mid = side < 0 ? X + COR.x0 - wd / 2 : X + COR.x1 + wd / 2, sides = side < 0 ? 1 : 2, face = side < 0 ? X + COR.x0 : X + COR.x1;
         wallRun(mCorDado, 'z', mid, wd, ze, zl, 0, 1.0, ops, { sides });
         wallRun(mCorWall, 'z', mid, wd, ze, zl, 1.0, H, ops, { sides, solid: false });
-        /* the dado's rail and the skirting, between the doors */
+        /* the dado's rail and the skirting, between the doors. (R18, his phone picture: a dark bar straight across 304's open
+           doorway at waist height. The doors' openings were walked in the order of the bays, from the lift DOWN the corridor,
+           while this walk goes UP it from the far end: the first door's gap ran the rail from the far end to the door nearest
+           the lift, and the end ran it back again, so the rail and the skirting crossed EVERY door, twice over most of the
+           corridor, in the same place. wallRun sorts its openings; this walk now does too) */
         let at = ze;
-        for (const op of ops.concat([{ a0: zl, a1: zl }])) {
+        for (const op of ops.slice().sort((p, q) => p.a0 - q.a0).concat([{ a0: zl, a1: zl }])) {
           if (op.a0 - at > 0.05) { boxW(mFrame, face - side * 0.012, 1.0, (at + op.a0) / 2, 0.024, 0.035, op.a0 - at, side < 0 ? 4 | 16 : 8 | 16);
                                    boxW(mSkirt, face - side * 0.008, 0.05, (at + op.a0) / 2, 0.016, 0.1, op.a0 - at, side < 0 ? 4 | 16 : 8 | 16); }
           at = op.a1; }
@@ -1008,6 +1012,72 @@
        hill the floodlit chedi of tomorrow's temple (the plan's 5: "far off, a floodlit chedi") */
     /* (R13) a tree at night: its own colours taken down to what the lamps and the town's glow would show of it (Chad's palm
        and the mango had stood pale, a cyan-green crown against the night sky) */
+    /* (R16, 11 Dec 2026: "for the city view outside the window, can you add some misty effect or cloud in the sky and misty
+       effect between the buildings so it does not look like a flat card at the back? It looks too flat, find ways to make it
+       more 3d perspective"). THE NIGHT'S HAZE AND ITS CLOUDS, made here: a sheet of low haze, soft drifts thickest at its
+       foot and gone at its top, its two ends meeting so it wraps round; and a sheet of broken cloud, its banks lit from
+       under by the town (their feet the brighter). White, each coloured by its material; one drawing of each, shared by
+       every layer and every window (a clone shares its picture: one upload) */
+    let hazeC = null, cloudC = null;
+    function wHaze() {
+      if (hazeC) return hazeC;
+      const W = 1024, H = 256, [c, x] = wCanvas(W, H), r = rng(53161);
+      /* (its drifts gathered a quarter to two fifths of the way up: the sheet's own foot and top both soft, so neither edge is
+         ever a line; build 19's first cut drew its feet as straight bars over the hills) */
+      for (let i = 0; i < 420; i++) {
+        const v = Math.min(0.95, Math.max(0.05, 0.32 + (r() + r() + r() - 1.5) * 0.28)), cy = H * (1 - v), cx = r() * W, rx = 50 + r() * 170, ry = 8 + r() * 30, a = 0.08 + r() * 0.14;
+        for (const ox of [-W, 0, W]) { x.save(); x.translate(cx + ox, cy); x.scale(1, ry / rx);
+          const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+          x.fillStyle = g; x.fillRect(-rx, -rx, rx * 2, rx * 2); x.restore(); }
+      }
+      x.globalCompositeOperation = 'destination-in';
+      const gg = x.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, 'rgba(0,0,0,0)'); gg.addColorStop(0.35, 'rgba(0,0,0,0.45)'); gg.addColorStop(0.62, 'rgba(0,0,0,1)'); gg.addColorStop(0.78, 'rgba(0,0,0,1)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+      return (hazeC = c);
+    }
+    function wCloud() {
+      if (cloudC) return cloudC;
+      const W = 2048, H = 512, [c, x] = wCanvas(W, H), r = rng(53162);
+      /* banks along a few rows, each a run of soft lumps, their feet flatter and brighter than their tops */
+      for (let b = 0; b < 22; b++) {
+        const by = H * (0.22 + 0.62 * r()), bx = r() * W, len = 160 + r() * 520, n = 14 + Math.floor(r() * 26), th = 18 + r() * 46;
+        for (let i = 0; i < n; i++) {
+          const cx = bx + (r() - 0.5) * len, cy = by - Math.pow(r(), 1.4) * th, rx = 30 + r() * 90, ry = rx * (0.35 + r() * 0.3), a = 0.10 + r() * 0.16;
+          for (const ox of [-W, 0, W]) { x.save(); x.translate(cx + ox, cy); x.scale(1, ry / rx);
+            const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(0.6, `rgba(255,255,255,${(a * 0.45).toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+            x.fillStyle = g; x.fillRect(-rx, -rx, rx * 2, rx * 2); x.restore(); }
+        }
+      }
+      /* gone toward its top and its foot (the sheet's edges never seen as edges) */
+      x.globalCompositeOperation = 'destination-in';
+      const gg = x.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, 'rgba(0,0,0,0)'); gg.addColorStop(0.2, 'rgba(0,0,0,0.9)'); gg.addColorStop(0.8, 'rgba(0,0,0,1)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+      return (cloudC = c);
+    }
+    /* a sheet on a curve `R` round the point (cx, cz), over `span` radians about `phi`, from y0 to y1, its picture `rep`
+       times round; drawn in its own order, never writing depth, beyond the fog (its own haze is its colour); `drift` the
+       picture's slow slide along it, metres a second at its own distance (mistAt) */
+    const HAZE = [];
+    function hazeSheet(G, name, canvas, cx, cz, R, phi, span, y0, y1, rep, color, opacity, order, drift) {
+      const NA = 96, pos = [], uv = [], idx = [];
+      for (let i = 0; i <= NA; i++) { const u = i / NA, ph = phi + (u - 0.5) * span, px = cx + R * Math.cos(ph), pz = cz + R * Math.sin(ph);
+        pos.push(px, y0, pz, px, y1, pz); uv.push(u * rep, 0, u * rep, 1); }
+      for (let i = 0; i < NA; i++) { const q = i * 2; idx.push(q, q + 2, q + 3, q, q + 3, q + 1); }
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      const t = tex(done(THREE, canvas, true)); t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
+      const m = new THREE.MeshBasicMaterial({ map: t, color, transparent: true, opacity, depthWrite: false, fog: false, side: THREE.DoubleSide, toneMapped: false });
+      m.forceSinglePass = true; mats.push(m);
+      const q = new THREE.Mesh(g, m); q.name = name; q.renderOrder = order; G.add(q);
+      HAZE.push({ t, k: drift / (R * span / rep), q, m, c0: m.color.clone(), o0: opacity, cloud: canvas === cloudC });
+      return q;
+    }
+    /* (at DAWN the night's clouds go with the night's sky, and the haze is the morning's: paler and cooler, thinner) */
+    const HAZE_DAWN = new THREE.Color(0.72, 0.74, 0.78);
+    function hazeLook(name) { const dawn = name === 'DAWN';
+      for (const h of HAZE) { if (h.cloud) { h.q.visible = !dawn; continue; } h.m.color.copy(dawn ? HAZE_DAWN : h.c0); h.m.opacity = h.o0 * (dawn ? 0.6 : 1); } }
+    /* the haze and the clouds slide, slowly, on the clock they are given (play's wall clock; a film's own) */
+    function mistAt(sec) { for (const h of HAZE) h.t.offset.x = (sec * h.k) % 1; }
     function nightTree(m) { m.traverse(q => { if (!q.isMesh || !q.material) return; const qm = q.material; if (qm.color) qm.color.multiplyScalar(0.42);
       if (qm.emissive) qm.emissive.setScalar(0); if (qm.envMapIntensity != null) qm.envMapIntensity *= 0.3; }); }
     function townKit(P, fy, G, seed, wz) {
@@ -1076,7 +1146,29 @@
         for (let i = 0; i < NA; i++) { const q = i * 2; idx.push(q, q + 2, q + 3, q, q + 3, q + 1); }
         const g = new THREE.BufferGeometry(); owned.push(g);
         g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-        const q = new THREE.Mesh(g, facadeMat('w53ftown', { k: TOWN_K, fade: true, fog: false })); q.name = 'the town beyond the window (R12, R13)'; q.renderOrder = -10; G.add(q); }
+        const q = new THREE.Mesh(g, facadeMat('w53ftown', { k: TOWN_K, fade: true, fog: false })); q.name = 'the town beyond the window (R12, R13)'; q.renderOrder = -10; G.add(q);
+        /* (R16) THE NIGHT'S HAZE BETWEEN THE ROOFS, in four sheets at their own distances (28, 46, 70 and 96 m: past the row
+           across the lane, among the town's roofs, at its far edge, and over the hills just in front of the picture), each
+           over the same 200 degrees as the picture, its foot at the street's level there and its top above the roofs it
+           lies among, thicker and paler the further it lies, so the town steps back into it a row at a time; each slides on
+           its own (the nearer the quicker), so the eye moving at the window sees the rows part. Then THE CLOUDS, two broken
+           sheets of them (118 and 132 m) above the town's edge, lit from under by its light, drifting across. Drawn after
+           the picture and before the window's glass and the lane's glows; the near row across the lane stands in front of
+           them all (it writes depth; they never do) */
+        /* (each sheet placed by the angle it is SEEN at from the window, its thick part between the ridge of the roofs across
+           the lane (5.4 degrees under the eye from 304) and the hills' feet (at the eye's height), its soft foot under that
+           ridge: seen from the third floor every street of the town lies under it, so a sheet laid on the streets showed
+           only its thin top, and the first cut of build 19 a haze nobody could see; the second's feet stood over the ridge
+           as straight bars and its haze hid the town's lights. The nearer sheets the warmer, the town's lamps under them) */
+        const at = (R, deg) => EYE + R * Math.tan(deg * Math.PI / 180);
+        const HZ = [[30, -9, 3, 0.34, 3, 0.20, [0.72, 0.53, 0.40]], [50, -8, 4, 0.36, 3, 0.14, [0.68, 0.53, 0.43]],
+                    [75, -7, 5, 0.38, 4, 0.10, [0.63, 0.52, 0.46]], [96, -6, 6, 0.34, 5, 0.07, [0.58, 0.51, 0.48]]];
+        HZ.forEach(([R, a0, a1, op, rep, drift, col], i) => hazeSheet(G, 'the night haze ' + R + ' m out (R16)', wHaze(), cx, cz, R, PHI0, SPAN, at(R, a0), at(R, a1), rep,
+          new THREE.Color(col[0], col[1], col[2]), op, -9 + i * 0.01 - (R / 1000), drift * (i % 2 ? -1 : 1)));
+        /* (the clouds stand beyond the picture's curve, so they are drawn BEFORE it: its town and hills stand in front of
+           them, and they show only where its sky has faded into the chapter's) */
+        hazeSheet(G, 'the clouds, far (R16)', wCloud(), cx, cz, 132, PHI0, SPAN, EYE + 6, EYE + 74, 2, new THREE.Color(0.58, 0.42, 0.34), 0.62, -11.5, 0.22);
+        hazeSheet(G, 'the clouds, near (R16)', wCloud(), cx, cz, 118, PHI0 + 0.4, SPAN, EYE + 10, EYE + 58, 2, new THREE.Color(0.64, 0.46, 0.36), 0.5, -11.4, -0.3); }
     }
 
     /* ================================================================ BUILT: the third floor and his room, the fifth floor and
@@ -1418,6 +1510,7 @@
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
       if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5;
       skyG.visible = name !== 'DAWN';                                  // (R11) the night's sky, never the morning's
+      hazeLook(name);                                                  // (R16) the haze and clouds with it
       return true;
     }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
@@ -1544,7 +1637,7 @@
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
-                    clock: wallClockAt, fanAt, FLOORS, ROOMS,
+                    clock: wallClockAt, fanAt, mistAt, FLOORS, ROOMS,
                     place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
                                     doors: { '304': FLOORS[3].doors['304'].k, '508': FLOORS[5].doors['508'].k },

@@ -91,9 +91,9 @@
     'zv53A6': 3.19, 'zv53B1': 17.13, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65, 'zv53C3': 1.53, 'zv53C4': 5.77,
     'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D3': 3.61, 'zv53A': 3.29, 'zv53B': 2.01, 'zv53C': 1.85, 'zv53D': 2.09,
     /* Desmond */
-    'ds53k1': 5.88, 'ds53u1': 14.81, 'ds53u2': 3.42, 'ds53f1': 2.49, 'ds53d1': 0.8, 'ds53b1': 2.38, 'ds53b2': 2.16,
-    'ds53b3': 1.64, 'ds53b4': 5.69, 'ds53l1': 1.89, 'ds53A1': 2.41, 'ds53A2': 2.15, 'ds53A3': 1.85, 'ds53A4': 3.7,
-    'ds53A5': 0.75, 'ds53C1': 1.44, 'ds53D1': 1.96, 'ds53D2': 2.17, 'ds53D3': 2.57,
+    'ds53k1': 5.69, 'ds53u1': 13.36, 'ds53u2': 3.92, 'ds53f1': 3.41, 'ds53d1': 1.13, 'ds53b1': 2.41, 'ds53b2': 1.82,
+    'ds53b3': 1.98, 'ds53b4': 3.8, 'ds53l1': 2.23, 'ds53A1': 2.74, 'ds53A2': 2.32, 'ds53A3': 2.16, 'ds53A4': 3.98,
+    'ds53A5': 1.3, 'ds53C1': 2.04, 'ds53D1': 2.36, 'ds53D2': 2.8, 'ds53D3': 2.99,
     /* Pim */
     'pm53A1': 3.21, 'pm53A2': 8.65, 'pm53B1': 2.09, 'pm53C1': 2.01,
     /* Auntie Lily */
@@ -179,7 +179,7 @@
      Timed on the take's breaths from the line's own start once it is voiced (kit.captions, the thirtieth seam) */
   const CHANTS = {
     'ds53b4': [
-      ["Namo tassa bhagavato arahato sammā-sambuddhassa.", "Homage to the Blessed One, the Worthy One, the Rightly Self-awakened One.", 0.06]
+      ["Namo tassa bhagavato arahato sammā-sambuddhassa.", "Homage to the Blessed One, the Worthy One, the Rightly Self-awakened One.", 0.1]
     ],
     'zv53B1': [
       ["Iti pi so bhagavā arahaṃ sammā-sambuddho,", "He is a Blessed One, a Worthy One, a Rightly Self-awakened One,", 0.12],
@@ -3621,9 +3621,13 @@
         const mid = side < 0 ? X + COR.x0 - wd / 2 : X + COR.x1 + wd / 2, sides = side < 0 ? 1 : 2, face = side < 0 ? X + COR.x0 : X + COR.x1;
         wallRun(mCorDado, 'z', mid, wd, ze, zl, 0, 1.0, ops, { sides });
         wallRun(mCorWall, 'z', mid, wd, ze, zl, 1.0, H, ops, { sides, solid: false });
-        /* the dado's rail and the skirting, between the doors */
+        /* the dado's rail and the skirting, between the doors. (R18, his phone picture: a dark bar straight across 304's open
+           doorway at waist height. The doors' openings were walked in the order of the bays, from the lift DOWN the corridor,
+           while this walk goes UP it from the far end: the first door's gap ran the rail from the far end to the door nearest
+           the lift, and the end ran it back again, so the rail and the skirting crossed EVERY door, twice over most of the
+           corridor, in the same place. wallRun sorts its openings; this walk now does too) */
         let at = ze;
-        for (const op of ops.concat([{ a0: zl, a1: zl }])) {
+        for (const op of ops.slice().sort((p, q) => p.a0 - q.a0).concat([{ a0: zl, a1: zl }])) {
           if (op.a0 - at > 0.05) { boxW(mFrame, face - side * 0.012, 1.0, (at + op.a0) / 2, 0.024, 0.035, op.a0 - at, side < 0 ? 4 | 16 : 8 | 16);
                                    boxW(mSkirt, face - side * 0.008, 0.05, (at + op.a0) / 2, 0.016, 0.1, op.a0 - at, side < 0 ? 4 | 16 : 8 | 16); }
           at = op.a1; }
@@ -3990,6 +3994,72 @@
        hill the floodlit chedi of tomorrow's temple (the plan's 5: "far off, a floodlit chedi") */
     /* (R13) a tree at night: its own colours taken down to what the lamps and the town's glow would show of it (Chad's palm
        and the mango had stood pale, a cyan-green crown against the night sky) */
+    /* (R16, 11 Dec 2026: "for the city view outside the window, can you add some misty effect or cloud in the sky and misty
+       effect between the buildings so it does not look like a flat card at the back? It looks too flat, find ways to make it
+       more 3d perspective"). THE NIGHT'S HAZE AND ITS CLOUDS, made here: a sheet of low haze, soft drifts thickest at its
+       foot and gone at its top, its two ends meeting so it wraps round; and a sheet of broken cloud, its banks lit from
+       under by the town (their feet the brighter). White, each coloured by its material; one drawing of each, shared by
+       every layer and every window (a clone shares its picture: one upload) */
+    let hazeC = null, cloudC = null;
+    function wHaze() {
+      if (hazeC) return hazeC;
+      const W = 1024, H = 256, [c, x] = wCanvas(W, H), r = rng(53161);
+      /* (its drifts gathered a quarter to two fifths of the way up: the sheet's own foot and top both soft, so neither edge is
+         ever a line; build 19's first cut drew its feet as straight bars over the hills) */
+      for (let i = 0; i < 420; i++) {
+        const v = Math.min(0.95, Math.max(0.05, 0.32 + (r() + r() + r() - 1.5) * 0.28)), cy = H * (1 - v), cx = r() * W, rx = 50 + r() * 170, ry = 8 + r() * 30, a = 0.08 + r() * 0.14;
+        for (const ox of [-W, 0, W]) { x.save(); x.translate(cx + ox, cy); x.scale(1, ry / rx);
+          const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+          x.fillStyle = g; x.fillRect(-rx, -rx, rx * 2, rx * 2); x.restore(); }
+      }
+      x.globalCompositeOperation = 'destination-in';
+      const gg = x.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, 'rgba(0,0,0,0)'); gg.addColorStop(0.35, 'rgba(0,0,0,0.45)'); gg.addColorStop(0.62, 'rgba(0,0,0,1)'); gg.addColorStop(0.78, 'rgba(0,0,0,1)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+      return (hazeC = c);
+    }
+    function wCloud() {
+      if (cloudC) return cloudC;
+      const W = 2048, H = 512, [c, x] = wCanvas(W, H), r = rng(53162);
+      /* banks along a few rows, each a run of soft lumps, their feet flatter and brighter than their tops */
+      for (let b = 0; b < 22; b++) {
+        const by = H * (0.22 + 0.62 * r()), bx = r() * W, len = 160 + r() * 520, n = 14 + Math.floor(r() * 26), th = 18 + r() * 46;
+        for (let i = 0; i < n; i++) {
+          const cx = bx + (r() - 0.5) * len, cy = by - Math.pow(r(), 1.4) * th, rx = 30 + r() * 90, ry = rx * (0.35 + r() * 0.3), a = 0.10 + r() * 0.16;
+          for (const ox of [-W, 0, W]) { x.save(); x.translate(cx + ox, cy); x.scale(1, ry / rx);
+            const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(0.6, `rgba(255,255,255,${(a * 0.45).toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+            x.fillStyle = g; x.fillRect(-rx, -rx, rx * 2, rx * 2); x.restore(); }
+        }
+      }
+      /* gone toward its top and its foot (the sheet's edges never seen as edges) */
+      x.globalCompositeOperation = 'destination-in';
+      const gg = x.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, 'rgba(0,0,0,0)'); gg.addColorStop(0.2, 'rgba(0,0,0,0.9)'); gg.addColorStop(0.8, 'rgba(0,0,0,1)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+      return (cloudC = c);
+    }
+    /* a sheet on a curve `R` round the point (cx, cz), over `span` radians about `phi`, from y0 to y1, its picture `rep`
+       times round; drawn in its own order, never writing depth, beyond the fog (its own haze is its colour); `drift` the
+       picture's slow slide along it, metres a second at its own distance (mistAt) */
+    const HAZE = [];
+    function hazeSheet(G, name, canvas, cx, cz, R, phi, span, y0, y1, rep, color, opacity, order, drift) {
+      const NA = 96, pos = [], uv = [], idx = [];
+      for (let i = 0; i <= NA; i++) { const u = i / NA, ph = phi + (u - 0.5) * span, px = cx + R * Math.cos(ph), pz = cz + R * Math.sin(ph);
+        pos.push(px, y0, pz, px, y1, pz); uv.push(u * rep, 0, u * rep, 1); }
+      for (let i = 0; i < NA; i++) { const q = i * 2; idx.push(q, q + 2, q + 3, q, q + 3, q + 1); }
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      const t = tex(done(THREE, canvas, true)); t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
+      const m = new THREE.MeshBasicMaterial({ map: t, color, transparent: true, opacity, depthWrite: false, fog: false, side: THREE.DoubleSide, toneMapped: false });
+      m.forceSinglePass = true; mats.push(m);
+      const q = new THREE.Mesh(g, m); q.name = name; q.renderOrder = order; G.add(q);
+      HAZE.push({ t, k: drift / (R * span / rep), q, m, c0: m.color.clone(), o0: opacity, cloud: canvas === cloudC });
+      return q;
+    }
+    /* (at DAWN the night's clouds go with the night's sky, and the haze is the morning's: paler and cooler, thinner) */
+    const HAZE_DAWN = new THREE.Color(0.72, 0.74, 0.78);
+    function hazeLook(name) { const dawn = name === 'DAWN';
+      for (const h of HAZE) { if (h.cloud) { h.q.visible = !dawn; continue; } h.m.color.copy(dawn ? HAZE_DAWN : h.c0); h.m.opacity = h.o0 * (dawn ? 0.6 : 1); } }
+    /* the haze and the clouds slide, slowly, on the clock they are given (play's wall clock; a film's own) */
+    function mistAt(sec) { for (const h of HAZE) h.t.offset.x = (sec * h.k) % 1; }
     function nightTree(m) { m.traverse(q => { if (!q.isMesh || !q.material) return; const qm = q.material; if (qm.color) qm.color.multiplyScalar(0.42);
       if (qm.emissive) qm.emissive.setScalar(0); if (qm.envMapIntensity != null) qm.envMapIntensity *= 0.3; }); }
     function townKit(P, fy, G, seed, wz) {
@@ -4058,7 +4128,29 @@
         for (let i = 0; i < NA; i++) { const q = i * 2; idx.push(q, q + 2, q + 3, q, q + 3, q + 1); }
         const g = new THREE.BufferGeometry(); owned.push(g);
         g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-        const q = new THREE.Mesh(g, facadeMat('w53ftown', { k: TOWN_K, fade: true, fog: false })); q.name = 'the town beyond the window (R12, R13)'; q.renderOrder = -10; G.add(q); }
+        const q = new THREE.Mesh(g, facadeMat('w53ftown', { k: TOWN_K, fade: true, fog: false })); q.name = 'the town beyond the window (R12, R13)'; q.renderOrder = -10; G.add(q);
+        /* (R16) THE NIGHT'S HAZE BETWEEN THE ROOFS, in four sheets at their own distances (28, 46, 70 and 96 m: past the row
+           across the lane, among the town's roofs, at its far edge, and over the hills just in front of the picture), each
+           over the same 200 degrees as the picture, its foot at the street's level there and its top above the roofs it
+           lies among, thicker and paler the further it lies, so the town steps back into it a row at a time; each slides on
+           its own (the nearer the quicker), so the eye moving at the window sees the rows part. Then THE CLOUDS, two broken
+           sheets of them (118 and 132 m) above the town's edge, lit from under by its light, drifting across. Drawn after
+           the picture and before the window's glass and the lane's glows; the near row across the lane stands in front of
+           them all (it writes depth; they never do) */
+        /* (each sheet placed by the angle it is SEEN at from the window, its thick part between the ridge of the roofs across
+           the lane (5.4 degrees under the eye from 304) and the hills' feet (at the eye's height), its soft foot under that
+           ridge: seen from the third floor every street of the town lies under it, so a sheet laid on the streets showed
+           only its thin top, and the first cut of build 19 a haze nobody could see; the second's feet stood over the ridge
+           as straight bars and its haze hid the town's lights. The nearer sheets the warmer, the town's lamps under them) */
+        const at = (R, deg) => EYE + R * Math.tan(deg * Math.PI / 180);
+        const HZ = [[30, -9, 3, 0.34, 3, 0.20, [0.72, 0.53, 0.40]], [50, -8, 4, 0.36, 3, 0.14, [0.68, 0.53, 0.43]],
+                    [75, -7, 5, 0.38, 4, 0.10, [0.63, 0.52, 0.46]], [96, -6, 6, 0.34, 5, 0.07, [0.58, 0.51, 0.48]]];
+        HZ.forEach(([R, a0, a1, op, rep, drift, col], i) => hazeSheet(G, 'the night haze ' + R + ' m out (R16)', wHaze(), cx, cz, R, PHI0, SPAN, at(R, a0), at(R, a1), rep,
+          new THREE.Color(col[0], col[1], col[2]), op, -9 + i * 0.01 - (R / 1000), drift * (i % 2 ? -1 : 1)));
+        /* (the clouds stand beyond the picture's curve, so they are drawn BEFORE it: its town and hills stand in front of
+           them, and they show only where its sky has faded into the chapter's) */
+        hazeSheet(G, 'the clouds, far (R16)', wCloud(), cx, cz, 132, PHI0, SPAN, EYE + 6, EYE + 74, 2, new THREE.Color(0.58, 0.42, 0.34), 0.62, -11.5, 0.22);
+        hazeSheet(G, 'the clouds, near (R16)', wCloud(), cx, cz, 118, PHI0 + 0.4, SPAN, EYE + 10, EYE + 58, 2, new THREE.Color(0.64, 0.46, 0.36), 0.5, -11.4, -0.3); }
     }
 
     /* ================================================================ BUILT: the third floor and his room, the fifth floor and
@@ -4400,6 +4492,7 @@
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
       if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5;
       skyG.visible = name !== 'DAWN';                                  // (R11) the night's sky, never the morning's
+      hazeLook(name);                                                  // (R16) the haze and clouds with it
       return true;
     }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
@@ -4526,7 +4619,7 @@
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
-                    clock: wallClockAt, fanAt, FLOORS, ROOMS,
+                    clock: wallClockAt, fanAt, mistAt, FLOORS, ROOMS,
                     place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
                                     doors: { '304': FLOORS[3].doors['304'].k, '508': FLOORS[5].doors['508'].k },
@@ -6384,8 +6477,13 @@
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
+      /* (R15: "The guy in glasses walks way too slowly". Their Walking is Meshy's own, ON THE SPOT: its hips travel nowhere
+         (measured: 0.002 mm over its 1.067 s), so the play's pace, read from that travel, fell to its floor of 0.6 m a second,
+         and to 0.48 on the fifth floor, where it was slowed again: a fifth of his own pace and under half a walk's. `pace`
+         asks the people's machinery to read the pace from the foot that is down, as it does for the library's walks: under
+         a body that stays where it is, a planted foot goes back at the pace the body would go forward) */
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, skins: { 0: key + 'h' }, blobW: 0.7, blobD: 0.5,
-        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'] });
+        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       P.ht = null;                                                 // (R45 to R55: no code pass on a hand made here)
       /* (R7: in PLAY he can be seen from anywhere, so a person speaks there without the talking take's gesture: Desmond's
@@ -6437,7 +6535,7 @@
                   lift marked); Desmond walks ahead to the lift; in the car (a press: "Get in the lift"), the doors close,
                   the numbers climb 3, 4, 5 while they talk; the doors open on the fifth floor (the car on the fifth floor:
                   the same car, a world away, its doors shut while it changes: nothing is seen)
-         fifth    "The fifth floor": Desmond walks ahead, slower, stops short of 508, holds out the key (it floats across:
+         fifth    "The fifth floor": Desmond walks ahead, stops short of 508, holds out the key (it floats across:
                   R17), his line; "Open Desmond's door." (a press): THE DOOR's film (`door`, unskippable the first time),
                   `retreat` booked before it
          retreat  BACK AWAY (the plan's 6): its instructions and START (the briefing-only kind, its own picture `blow`); then
@@ -6656,8 +6754,12 @@
        arrive; on wall time (v7.1). `walkTo(P, [[x, z], ...], { done, speed })` */
     const walkers = [];
     const walkerOf = (P) => walkers.find(w => w.P === P) || null;
-    function walkPace(P) { const tr = P.travel && P.travel.Walking, a = P.acts && P.acts.Walking;
-      return tr && a ? Math.max(0.6, Math.min(1.6, Math.hypot(tr[0], tr[1]) / Math.max(0.3, a.getClip().duration))) : 1.1; }
+    /* (R15: the pace the take walks at, read from its planted foot (c_cast.js `pace`); its hips' own travel only where the
+       take really travels; 1.1 m a second if neither can be read) */
+    function walkPace(P) { const pc = P.pace && P.pace.Walking, tr = P.travel && P.travel.Walking, a = P.acts && P.acts.Walking;
+      if (pc > 0.3) return Math.max(0.6, Math.min(1.8, pc));
+      const tv = tr && a ? Math.hypot(tr[0], tr[1]) / Math.max(0.3, a.getClip().duration) : 0;
+      return tv > 0.3 ? Math.max(0.6, Math.min(1.6, tv)) : 1.1; }
     function walkTo(P, path, o = {}) {
       if (!P) return;
       for (let i = walkers.length - 1; i >= 0; i--) if (walkers[i].P === P) walkers.splice(i, 1);
@@ -6669,10 +6771,19 @@
     function walkTick(wdt) {
       for (let i = walkers.length - 1; i >= 0; i--) {
         const w = walkers[i], P = w.P, v = w.speed || walkPace(P) * (w.slow || 1);
-        w.s = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
-        let s = w.s, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
+        const s1 = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
+        let s = s1, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
         const a = w.pts[k], b = w.pts[k + 1] || a, u = w.seg[k] > 1e-6 ? Math.min(1, s / w.seg[k]) : 1;
         const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u;
+        /* (R15: a walk that would bring his solid onto the player waits for him to step aside: at rest after a quarter of a
+           second, walking on when the way is clear. Only a step TOWARD the player waits: one away from him never does) */
+        if (P === cast.desmond && walksInto(P, x, z)) {
+          w.held = (w.held || 0) + wdt;
+          if (w.held > 0.25 && !w.resting) { rest(P, 0.3); w.resting = true; }
+          continue;
+        }
+        if (w.resting) { take(P, 'Walking', 0.3); w.resting = false; }
+        w.held = 0; w.s = s1;
         const want = Math.atan2(b[0] - a[0], b[1] - a[1]);
         const ry = P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 6);
         put(P, x, z, ry, 0);
@@ -6685,9 +6796,38 @@
       }
     }
 
+    /* ================================================================ DESMOND'S SOLID IN PLAY (R15: "the player can clip through
+       him with no collision detection": nobody in the chapter had a solid, and he stands and walks in the corridors the
+       player walks in). A column of his size (0.44 m square; the engine keeps 0.14 m round every solid) that follows him
+       every frame of play while he is in the place: taken away while he is hidden, and never shut over the player (a
+       solid moved onto him would hold him inside it: the engine refuses every step that stays in one), so where the
+       two stand together after a film or a Continue it waits until he has stepped out; his walk waits for the player
+       rather than walk into him (walkTick). A film never asks it: it is moved only in play (storyTick) */
+    const DES_HALF = 0.22, DES_REACH = DES_HALF + 0.14 + 0.06;
+    const desSolid = solidBox(DES_HALF * 2, 2.2, DES_HALF * 2, 0, -5, 0);
+    const desSol = { on: false, x: 0, z: 0 };
+    function walksInto(P, x, z) {
+      const px = myX(), pz = myZ();
+      if (Math.abs(px - x) >= DES_REACH || Math.abs(pz - z) >= DES_REACH) return false;
+      return Math.hypot(px - x, pz - z) < Math.hypot(px - P.group.position.x, pz - P.group.position.z);
+    }
+    function desOff() { if (!desSol.on) return; desSolid.position.y = -5; if (typeof reblock === 'function') reblock(desSolid, true); desSol.on = false; }
+    function desTick() {
+      const P = cast.desmond;
+      if (!P || !P.ready || P.hidden || !P.group.visible || !phase || phase === 'room') { desOff(); return; }
+      const x = P.group.position.x, z = P.group.position.z, r = DES_HALF + 0.14 + 0.02;
+      if (Math.abs(myX() - x) < r && Math.abs(myZ() - z) < r) { desOff(); return; }
+      if (desSol.on && Math.abs(desSol.x - x) < 0.004 && Math.abs(desSol.z - z) < 0.004) return;
+      desSolid.position.set(x, 1.1, z);
+      if (typeof reblock === 'function') reblock(desSolid, false);
+      desSol.on = true; desSol.x = x; desSol.z = z;
+    }
+
     /* ================================================================ PLAY 1 · HIS ROOM, "SETTLED IN" (the plan's 5, beat 2): a
        quiet while, then the banging on his door; "Open the door." */
-    const KNOCK_AT = 12.0;
+    /* (R17, "The door loud banging at the start of the chapter can start slightly earlier": 12 s of play in his room before
+       it, now 8: the room's quiet kept long enough to be heard, the black of the opening long lifted by then) */
+    const KNOCK_AT = 8.0;
     function roomBegin(found) {
       lookAt0(LOOK_OF.room); warm('room');
       WORLD.doorOpen(3, 304, 0); WORLD.liftDoors(3, 1); WORLD.liftNum('3');
@@ -6794,7 +6934,7 @@
     }
 
     /* ================================================================ PLAY 3 · THE FIFTH FLOOR (the plan's 5, beat 4): Desmond
-       walks ahead, slower, stops two metres short of 508, holds out the key; "Open Desmond's door." */
+       walks ahead, stops two metres short of 508, holds out the key; "Open Desmond's door." */
     function fifthBegin(found) {
       lookAt0(LOOK_OF.fifth); warm('fifth');
       WORLD.liftDoors(5, 1); WORLD.liftNum('5'); WORLD.doorOpen(5, 508, 0);
@@ -6812,7 +6952,6 @@
         if (!live(run)) return;
         sayFrom(P, 'ds53f1');                                   // "You open, brother. I don't want to go in already."
         andThen(() => { carry(key53, 'key'); sfx53('u53keys', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
-      if (walkerOf(P)) walkerOf(P).slow = 0.8;
     }
     function openDoor508() {
       if (phase !== 'fifth' || play.busy || !play.found.has('g')) return false;
@@ -7271,7 +7410,7 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); svTick(wdt); }
+    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); desTick(); svTick(wdt); }
     /* AMBIENT ONE-SHOTS one at a time from a seeded stream on the chapter clock (v21.13): panned, quieter while anyone
        speaks, only in the phases they fit (the town through his window; a tube's buzz in the corridors); storyReset
        rewinds the stream */
@@ -7283,7 +7422,7 @@
       sfx53(s[0], s[1] * (lineBusy() ? 0.5 : 1), phase === 'room' ? 0.55 : (ambRnd() * 2 - 1) * 0.6);
       AMB.next = dayClock.t + 7 + ambRnd() * 8;
     }
-    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); if (st !== 'cine') WORLD.fanAt(wallClock.t); }
+    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); if (st !== 'cine') WORLD.fanAt(wallClock.t); WORLD.mistAt(wallClock.t); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
@@ -7294,7 +7433,7 @@
       if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
-      strainReset(); unroot(); backStop(); force53(false); svReset();
+      strainReset(); unroot(); backStop(); force53(false); svReset(); desOff();
       walkers.length = 0; flick53.on = false; arrive53.on = false; arrive53.lit = true;
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });

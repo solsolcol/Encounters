@@ -23,9 +23,14 @@
  "ds53k1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[frightened] Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.",
-  "say": "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room."
+  "say": "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53k1": {
   "who": "zv",
@@ -44,23 +49,38 @@
  "ds53u1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[nervous] The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold.",
-  "say": "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold."
+  "say": "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "ds53u2": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[nervous] I didn't even take my bag. I just came to find you.",
-  "say": "I didn't even take my bag. I just came to find you."
+  "say": "I didn't even take my bag. I just came to find you.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "ds53f1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[scared] You open, brother. I don't want to go in already.",
-  "say": "You open, brother. I don't want to go in already."
+  "say": "You open, brother. I don't want to go in already.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53d1": {
   "who": "zv",
@@ -79,37 +99,62 @@
  "ds53d1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[terrified] Brother...!",
-  "say": "Brother...!"
+  "say": "Brother...!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "ds53b1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[panicked] Brother, it's coming! It's on two!",
-  "say": "Brother, it's coming! It's on two!"
+  "say": "Brother, it's coming! It's on two!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "ds53b2": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[panicked] Three... four...",
-  "say": "Three... four..."
+  "say": "Three... four...",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "ds53b3": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[panicked] Come, come! It's here!",
-  "say": "Come, come! It's here!"
+  "say": "Come, come! It's here!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "ds53b4": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[terrified] Namo tassa bhagavato arahato sammasambuddhassa.",
-  "say": "Namo tassa bhagavato arahato sammasambuddhassa."
+  "say": "Namo tassa bhagavato arahato sammasambuddhassa.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53l1": {
   "who": "zv",
@@ -121,9 +166,14 @@
  "ds53l1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[shaken] Brother... what was that?",
-  "say": "Brother... what was that?"
+  "say": "Brother... what was that?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53l2": {
   "who": "zv",
@@ -156,9 +206,14 @@
  "ds53A1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[worried] Brother, you're not going back up there, right?",
-  "say": "Brother, you're not going back up there, right?"
+  "say": "Brother, you're not going back up there, right?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53A2": {
   "who": "zv",
@@ -170,9 +225,14 @@
  "ds53A2": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[relieved] Thank you, brother. Really.",
-  "say": "Thank you, brother. Really."
+  "say": "Thank you, brother. Really.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53A3": {
   "who": "zv",
@@ -184,9 +244,14 @@
  "ds53A3": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[amused] No toothbrush also can.",
-  "say": "No toothbrush also can."
+  "say": "No toothbrush also can.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53A4": {
   "who": "zv",
@@ -198,9 +263,14 @@
  "ds53A4": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[curious] Brother. Last night. The chanting. That was you?",
-  "say": "Brother. Last night. The chanting. That was you?"
+  "say": "Brother. Last night. The chanting. That was you?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53A5": {
   "who": "zv",
@@ -212,9 +282,14 @@
  "ds53A5": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[curious] Then who?",
-  "say": "Then who?"
+  "say": "Then who?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53A6": {
   "who": "zv",
@@ -275,9 +350,14 @@
  "ds53C1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[worried] Brother, you're going back?",
-  "say": "Brother, you're going back?"
+  "say": "Brother, you're going back?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53C1": {
   "who": "zv",
@@ -317,9 +397,14 @@
  "ds53D1": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[pleading] Brother, please, don't...",
-  "say": "Brother, please, don't..."
+  "say": "Brother, please, don't...",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53D1": {
   "who": "zv",
@@ -331,9 +416,14 @@
  "ds53D2": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[hesitant] So... it's gone already?",
-  "say": "So... it's gone already?"
+  "say": "So... it's gone already?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "zv53D2": {
   "who": "zv",
@@ -345,9 +435,14 @@
  "ds53D3": {
   "who": "ds",
   "voice": "XxnXw151E3nb1V85MRlS",
-  "model": "eleven_v3",
+  "model": "eleven_v4",
   "prompt": "[sheepish] Brother... can I still change room?",
-  "say": "Brother... can I still change room?"
+  "say": "Brother... can I still change room?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
  },
  "ly53D1": {
   "who": "ly",

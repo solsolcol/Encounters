@@ -7,7 +7,7 @@
                   lift marked); Desmond walks ahead to the lift; in the car (a press: "Get in the lift"), the doors close,
                   the numbers climb 3, 4, 5 while they talk; the doors open on the fifth floor (the car on the fifth floor:
                   the same car, a world away, its doors shut while it changes: nothing is seen)
-         fifth    "The fifth floor": Desmond walks ahead, slower, stops short of 508, holds out the key (it floats across:
+         fifth    "The fifth floor": Desmond walks ahead, stops short of 508, holds out the key (it floats across:
                   R17), his line; "Open Desmond's door." (a press): THE DOOR's film (`door`, unskippable the first time),
                   `retreat` booked before it
          retreat  BACK AWAY (the plan's 6): its instructions and START (the briefing-only kind, its own picture `blow`); then
@@ -226,8 +226,12 @@
        arrive; on wall time (v7.1). `walkTo(P, [[x, z], ...], { done, speed })` */
     const walkers = [];
     const walkerOf = (P) => walkers.find(w => w.P === P) || null;
-    function walkPace(P) { const tr = P.travel && P.travel.Walking, a = P.acts && P.acts.Walking;
-      return tr && a ? Math.max(0.6, Math.min(1.6, Math.hypot(tr[0], tr[1]) / Math.max(0.3, a.getClip().duration))) : 1.1; }
+    /* (R15: the pace the take walks at, read from its planted foot (c_cast.js `pace`); its hips' own travel only where the
+       take really travels; 1.1 m a second if neither can be read) */
+    function walkPace(P) { const pc = P.pace && P.pace.Walking, tr = P.travel && P.travel.Walking, a = P.acts && P.acts.Walking;
+      if (pc > 0.3) return Math.max(0.6, Math.min(1.8, pc));
+      const tv = tr && a ? Math.hypot(tr[0], tr[1]) / Math.max(0.3, a.getClip().duration) : 0;
+      return tv > 0.3 ? Math.max(0.6, Math.min(1.6, tv)) : 1.1; }
     function walkTo(P, path, o = {}) {
       if (!P) return;
       for (let i = walkers.length - 1; i >= 0; i--) if (walkers[i].P === P) walkers.splice(i, 1);
@@ -239,10 +243,19 @@
     function walkTick(wdt) {
       for (let i = walkers.length - 1; i >= 0; i--) {
         const w = walkers[i], P = w.P, v = w.speed || walkPace(P) * (w.slow || 1);
-        w.s = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
-        let s = w.s, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
+        const s1 = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
+        let s = s1, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
         const a = w.pts[k], b = w.pts[k + 1] || a, u = w.seg[k] > 1e-6 ? Math.min(1, s / w.seg[k]) : 1;
         const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u;
+        /* (R15: a walk that would bring his solid onto the player waits for him to step aside: at rest after a quarter of a
+           second, walking on when the way is clear. Only a step TOWARD the player waits: one away from him never does) */
+        if (P === cast.desmond && walksInto(P, x, z)) {
+          w.held = (w.held || 0) + wdt;
+          if (w.held > 0.25 && !w.resting) { rest(P, 0.3); w.resting = true; }
+          continue;
+        }
+        if (w.resting) { take(P, 'Walking', 0.3); w.resting = false; }
+        w.held = 0; w.s = s1;
         const want = Math.atan2(b[0] - a[0], b[1] - a[1]);
         const ry = P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 6);
         put(P, x, z, ry, 0);
@@ -255,9 +268,38 @@
       }
     }
 
+    /* ================================================================ DESMOND'S SOLID IN PLAY (R15: "the player can clip through
+       him with no collision detection": nobody in the chapter had a solid, and he stands and walks in the corridors the
+       player walks in). A column of his size (0.44 m square; the engine keeps 0.14 m round every solid) that follows him
+       every frame of play while he is in the place: taken away while he is hidden, and never shut over the player (a
+       solid moved onto him would hold him inside it: the engine refuses every step that stays in one), so where the
+       two stand together after a film or a Continue it waits until he has stepped out; his walk waits for the player
+       rather than walk into him (walkTick). A film never asks it: it is moved only in play (storyTick) */
+    const DES_HALF = 0.22, DES_REACH = DES_HALF + 0.14 + 0.06;
+    const desSolid = solidBox(DES_HALF * 2, 2.2, DES_HALF * 2, 0, -5, 0);
+    const desSol = { on: false, x: 0, z: 0 };
+    function walksInto(P, x, z) {
+      const px = myX(), pz = myZ();
+      if (Math.abs(px - x) >= DES_REACH || Math.abs(pz - z) >= DES_REACH) return false;
+      return Math.hypot(px - x, pz - z) < Math.hypot(px - P.group.position.x, pz - P.group.position.z);
+    }
+    function desOff() { if (!desSol.on) return; desSolid.position.y = -5; if (typeof reblock === 'function') reblock(desSolid, true); desSol.on = false; }
+    function desTick() {
+      const P = cast.desmond;
+      if (!P || !P.ready || P.hidden || !P.group.visible || !phase || phase === 'room') { desOff(); return; }
+      const x = P.group.position.x, z = P.group.position.z, r = DES_HALF + 0.14 + 0.02;
+      if (Math.abs(myX() - x) < r && Math.abs(myZ() - z) < r) { desOff(); return; }
+      if (desSol.on && Math.abs(desSol.x - x) < 0.004 && Math.abs(desSol.z - z) < 0.004) return;
+      desSolid.position.set(x, 1.1, z);
+      if (typeof reblock === 'function') reblock(desSolid, false);
+      desSol.on = true; desSol.x = x; desSol.z = z;
+    }
+
     /* ================================================================ PLAY 1 · HIS ROOM, "SETTLED IN" (the plan's 5, beat 2): a
        quiet while, then the banging on his door; "Open the door." */
-    const KNOCK_AT = 12.0;
+    /* (R17, "The door loud banging at the start of the chapter can start slightly earlier": 12 s of play in his room before
+       it, now 8: the room's quiet kept long enough to be heard, the black of the opening long lifted by then) */
+    const KNOCK_AT = 8.0;
     function roomBegin(found) {
       lookAt0(LOOK_OF.room); warm('room');
       WORLD.doorOpen(3, 304, 0); WORLD.liftDoors(3, 1); WORLD.liftNum('3');
@@ -364,7 +406,7 @@
     }
 
     /* ================================================================ PLAY 3 · THE FIFTH FLOOR (the plan's 5, beat 4): Desmond
-       walks ahead, slower, stops two metres short of 508, holds out the key; "Open Desmond's door." */
+       walks ahead, stops two metres short of 508, holds out the key; "Open Desmond's door." */
     function fifthBegin(found) {
       lookAt0(LOOK_OF.fifth); warm('fifth');
       WORLD.liftDoors(5, 1); WORLD.liftNum('5'); WORLD.doorOpen(5, 508, 0);
@@ -382,7 +424,6 @@
         if (!live(run)) return;
         sayFrom(P, 'ds53f1');                                   // "You open, brother. I don't want to go in already."
         andThen(() => { carry(key53, 'key'); sfx53('u53keys', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
-      if (walkerOf(P)) walkerOf(P).slow = 0.8;
     }
     function openDoor508() {
       if (phase !== 'fifth' || play.busy || !play.found.has('g')) return false;
@@ -841,7 +882,7 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); svTick(wdt); }
+    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); desTick(); svTick(wdt); }
     /* AMBIENT ONE-SHOTS one at a time from a seeded stream on the chapter clock (v21.13): panned, quieter while anyone
        speaks, only in the phases they fit (the town through his window; a tube's buzz in the corridors); storyReset
        rewinds the stream */
@@ -853,7 +894,7 @@
       sfx53(s[0], s[1] * (lineBusy() ? 0.5 : 1), phase === 'room' ? 0.55 : (ambRnd() * 2 - 1) * 0.6);
       AMB.next = dayClock.t + 7 + ambRnd() * 8;
     }
-    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); if (st !== 'cine') WORLD.fanAt(wallClock.t); }
+    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); if (st !== 'cine') WORLD.fanAt(wallClock.t); WORLD.mistAt(wallClock.t); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
@@ -864,7 +905,7 @@
       if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
-      strainReset(); unroot(); backStop(); force53(false); svReset();
+      strainReset(); unroot(); backStop(); force53(false); svReset(); desOff();
       walkers.length = 0; flick53.on = false; arrive53.on = false; arrive53.lit = true;
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
