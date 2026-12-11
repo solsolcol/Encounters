@@ -315,7 +315,7 @@
       "at": "endB",
       "where": "B: a voice note from Auntie Lily on his phone",
       "text": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
-      "secs": 5.29
+      "secs": 6.11
     },
     {
       "key": "vn53B1",
@@ -331,7 +331,7 @@
       "at": "endB",
       "where": "B: Auntie Lily at his door, in her night clothes",
       "text": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
-      "secs": 5.13
+      "secs": 5.54
     },
     {
       "key": "pm53B1",
@@ -342,31 +342,20 @@
       "secs": 2.09
     },
     {
-      "key": "zv53B1",
-      "who": "zv",
+      "key": "ly53B4",
+      "who": "ly",
       "at": "endB",
-      "where": "B: the lobby, the Itipiso led softly, the group joining (captioned)",
-      "text": "Iti pi so bhagavā arahaṃ sammā-sambuddho, vijjā-caraṇa-sampanno sugato lokavidū, anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ti.",
-      "chant": true,
-      "captions": [
-        [
-          "Iti pi so bhagavā arahaṃ sammā-sambuddho,",
-          "He is a Blessed One, a Worthy One, a Rightly Self-awakened One,",
-          0.12
-        ],
-        [
-          "Vijjā-caraṇa-sampanno sugato lokavidū,",
-          "consummate in knowledge & conduct, one who has gone the good way, knower of the cosmos,",
-          4.88
-        ],
-        [
-          "Anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ’ti.",
-          "unexcelled trainer of those who can be taught, teacher of human & divine beings; awakened; blessed.",
-          9.58
-        ]
-      ],
-      "source": "the Itipiso, as the game already captions it (episode 3 chapter 1: Thanissaro Bhikkhu, A Chanting Guide)",
-      "secs": 17.13
+      "where": "B: the lobby sofa, after his whisper and the gold breath (R29)",
+      "text": "Thank you, brother.",
+      "secs": 1.51
+    },
+    {
+      "key": "ds53B1",
+      "who": "ds",
+      "at": "endB",
+      "where": "B: the lobby sofa, after Lily (R29)",
+      "text": "Thanks ah, brother. Feel better already.",
+      "secs": 2.89
     },
     {
       "key": "ly53B3",
@@ -374,7 +363,7 @@
       "at": "endB",
       "where": "B: dawn, picking up her bag",
       "text": "Next time you tell us earlier, okay? Then everybody bring.",
-      "secs": 4.65
+      "secs": 4.36
     },
     {
       "key": "zv53B2",
@@ -451,36 +440,44 @@
       "secs": 1.37
     },
     {
-      "key": "ds53D2",
-      "who": "ds",
-      "at": "endD",
-      "where": "D: the lobby, Zavier back with his bag",
-      "text": "So... it's gone already?",
-      "secs": 2.8
-    },
-    {
       "key": "zv53D2",
       "who": "zv",
       "at": "endD",
-      "where": "D",
+      "where": "D: in 508, the light on, the room quiet: his pride before it strikes (R36)",
       "text": "It's quiet.",
       "secs": 1.11
     },
     {
-      "key": "ds53D3",
+      "key": "ds53D4",
       "who": "ds",
       "at": "endD",
-      "where": "D: after a moment",
-      "text": "Brother... can I still change room?",
-      "secs": 2.99
+      "where": "D: the lobby, after he comes down shaking (R36)",
+      "text": "Brother? What happened up there? You’re shaking.",
+      "secs": 3.21
     },
     {
-      "key": "ly53D1",
-      "who": "ly",
+      "key": "zv53D4",
+      "who": "zv",
       "at": "endD",
-      "where": "D: the breakfast corner, Lily sitting down with her bowl",
-      "text": "Brother, after the trip can you come my office? Got one room, nobody dare to go in.",
-      "secs": 5.93
+      "where": "D: the lobby (R36)",
+      "text": "It threw me out. Straight into the wall.",
+      "secs": 2.73
+    },
+    {
+      "key": "pm53D1",
+      "who": "pm",
+      "at": "endD",
+      "where": "D: the lobby, Pim (R36)",
+      "text": "Five oh eight I lock already. Your friend, I give two one four.",
+      "secs": 5.29
+    },
+    {
+      "key": "ds53D5",
+      "who": "ds",
+      "at": "endD",
+      "where": "D: the next morning, by the van (R36)",
+      "text": "Brother, you sure you can go today? You look very pale.",
+      "secs": 4.06
     },
     {
       "key": "zv53D3",

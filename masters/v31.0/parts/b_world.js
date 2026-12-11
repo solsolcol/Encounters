@@ -534,15 +534,17 @@
        [{ a0, a1, y0, y1 }] cut through it, each with its reveals; every piece solid where it stands on the floor he walks
        (v5.03). o: solid, sides (1 the +z / +x face, 2 the -z / -x face), mat2 (the second side's paint), reveals */
     function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
-      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false;
+      /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
+         same box) drew the underside over every door a second time, in the corridor's own plane) */
+      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false, caps = o.caps !== false;
       const cuts = opens.slice().sort((p, q) => p.a0 - q.a0); let at = a0; const hd = d / 2;
       const piece = (a, b, ya, yb, sol) => { if (b - a < 0.005 || yb - ya < 0.005) return;
         const c = (a + b) / 2, h = yb - ya, yc = (ya + yb) / 2;
         if (along === 'x') {
-          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); boxW(mat, c, yc, mid, b - a, h, d, 16 | 32);
+          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); if (caps) boxW(mat, c, yc, mid, b - a, h, d, 16 | 32);
           if (sol && solid) solidBox(b - a, Math.max(1.2, h), d, c, Math.max(0.6, yc), mid); }
         else {
-          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); boxW(mat, mid, yc, c, d, h, b - a, 16 | 32);
+          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); if (caps) boxW(mat, mid, yc, c, d, h, b - a, 16 | 32);
           if (sol && solid) solidBox(d, Math.max(1.2, h), b - a, mid, Math.max(0.6, yc), c); } };
       const reveal = (a, ya, yb, f) => { if (!reveals || yb - ya < 0.005) return;
         if (along === 'x') vquadX(mat, a, mid - hd, mid + hd, ya, yb, f); else vquadZ(mat, a, mid - hd, mid + hd, ya, yb, f); };
@@ -811,7 +813,7 @@
       /* the walls' room faces (the corridor's wall holds its own solid; the rest are solid here): the door's wall with its
          opening, the far wall with the window's, the two side walls */
       const dz = Z + doorZ(bi);
-      wallRun(mRoomWall, 'z', X + COR.x1 + COR.wall / 2, COR.wall, zb, zt, 0, H, [{ a0: dz - DOOR_W / 2, a1: dz + DOOR_W / 2, y0: 0, y1: DOOR_H }], { sides: 1, solid: false, reveals: false });
+      wallRun(mRoomWall, 'z', X + COR.x1 + COR.wall / 2, COR.wall, zb, zt, 0, H, [{ a0: dz - DOOR_W / 2, a1: dz + DOOR_W / 2, y0: 0, y1: DOOR_H }], { sides: 1, solid: false, reveals: false, caps: false });
       archZ(x0, 1, dz - DOOR_W / 2, dz + DOOR_W / 2, DOOR_H);
       const win = { a0: zb + 0.75, a1: zt - 0.75, y0: 0.85, y1: 2.2 };
       wallRun(mRoomWall, 'z', x1 + 0.06, 0.12, zb, zt, 0, H, [win], { sides: 2 });
@@ -1254,9 +1256,11 @@
        drawn on both its faces: from the corridor its near face dims everything inside (its doorway near black, the curtains
        lifting faintly in it), and from inside, where ending D walks in, its far faces dim the whole room; taken away the
        moment its light comes on (WORLD.light('r508Light', 1): ending D's click) */
-    { const R = ROOMS.r508, dg = new THREE.BoxGeometry(R.x1 - R.x0 - 0.03, 2.57, R.zt - R.zb - 0.03); owned.push(dg);
+    /* (R35/R37, the coplanar scan: its floor face lay ON 508's floor (its box from 0 to 2.57 m), a black see-through face in the
+       floor's own plane: the flicker under the beds he saw in ending C. Its foot is 4 mm up now, under every rug and frame) */
+    { const R = ROOMS.r508, dg = new THREE.BoxGeometry(R.x1 - R.x0 - 0.03, 2.566, R.zt - R.zb - 0.03); owned.push(dg);
       const dm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }); mats.push(dm);
-      const dk = new THREE.Mesh(dg, dm); dk.position.set((R.x0 + R.x1) / 2, 1.285, (R.zb + R.zt) / 2); dk.name = "508's dark"; g5.add(dk); things.r508Dark = dk; }
+      const dk = new THREE.Mesh(dg, dm); dk.position.set((R.x0 + R.x1) / 2, 1.287, (R.zb + R.zt) / 2); dk.name = "508's dark"; g5.add(dk); things.r508Dark = dk; }
     townKit(FL5, -15.0, g5, 53202, (BAYS[3][0] + BAYS[3][1]) / 2);
     roomKit('r214', R214, 1, g2, { look: 'r214', sheer: true });
     townKit(R214, -6.0, g2, 53203, (BAYS[1][0] + BAYS[1][1]) / 2);
@@ -1426,11 +1430,13 @@
       const X = LOB.x, Z = LOB.z;
       /* the forecourt and the near pavement; the kerb; the road and its middle line; the far pavement */
       floor(mPave, X - 70, Z + 2.5, X + 70, ST.kerb, 0);
-      boxW(mKerbRW, X, -0.075, ST.kerb, 140, 0.15, 0.2, 1 | 16);
+      /* (R37: the kerbs' tops 2 mm over the pavements they lie along: at 0 the last 10 cm of each pavement and the kerb's top
+         shared the ground's plane, a flicker along the whole street the scan read in ending D's morning) */
+      boxW(mKerbRW, X, -0.073, ST.kerb, 140, 0.15, 0.2, 1 | 16);
       floor(mAsphalt, X - 70, ST.road[0], X + 70, ST.road[1], GY_ROAD);
       for (let x = -68; x < 68; x += 4) floor(mLine, X + x, Z + 8.45, X + x + 2, Z + 8.55, GY_ROAD + 0.004);
       floor(mPave, X - 70, ST.far, X + 70, Z + 40, 0);
-      boxW(mKerb, X, -0.075, ST.far, 140, 0.15, 0.2, 2 | 16);
+      boxW(mKerb, X, -0.073, ST.far, 140, 0.15, 0.2, 2 | 16);
       /* (R10, 10 Dec 2026: "the outside environment is horrible and looks so bad and fake. Make it actually look like a real
          environment please"): THE STREET'S BUILDINGS ARE PHOTOGRAPHS, laid on their own faces: each a picture made his way
          (masters/v31.0/props/town: gpt-image at its best, looked at full size, cut at the pavement, its night sky made

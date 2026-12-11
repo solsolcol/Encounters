@@ -84,21 +84,21 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 57 of 57 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 59 of 59 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53r1': 5.55, 'zv53k1': 2.41, 'zv53u1': 1.59, 'zv53d1': 3.29,
     'zv53d2': 3.13, 'zv53e1': 4.49, 'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89,
-    'zv53A4': 7.61, 'zv53A5': 0.65, 'zv53A6': 3.19, 'zv53B1': 17.13, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65,
-    'zv53C3': 1.53, 'zv53C4': 5.77, 'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D3': 3.61, 'zv53A': 3.29, 'zv53B': 2.01,
+    'zv53A4': 7.61, 'zv53A5': 0.65, 'zv53A6': 3.19, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65, 'zv53C3': 1.53,
+    'zv53C4': 5.77, 'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D4': 2.73, 'zv53D3': 3.61, 'zv53A': 3.29, 'zv53B': 2.01,
     'zv53C': 1.85, 'zv53D': 2.09,
     /* Desmond */
     'ds53k1': 5.69, 'ds53u1': 13.36, 'ds53u2': 3.92, 'ds53f1': 3.41, 'ds53d1': 1.13, 'ds53b1': 2.41, 'ds53b2': 1.82,
     'ds53b3': 1.98, 'ds53b4': 3.8, 'ds53l1': 2.23, 'ds53A1': 2.74, 'ds53A2': 2.32, 'ds53A4': 3.98, 'ds53A5': 1.3,
-    'ds53C1': 2.04, 'ds53D1': 2.36, 'ds53D2': 2.8, 'ds53D3': 2.99,
+    'ds53B1': 2.89, 'ds53C1': 2.04, 'ds53D1': 2.36, 'ds53D4': 3.21, 'ds53D5': 4.06,
     /* Pim */
-    'pm53A1': 3.21, 'pm53A2': 8.65, 'pm53B1': 2.09, 'pm53C1': 2.01,
+    'pm53A1': 3.21, 'pm53A2': 8.65, 'pm53B1': 2.09, 'pm53C1': 2.01, 'pm53D1': 5.29,
     /* Auntie Lily */
-    'ly53B1': 5.29, 'ly53B2': 5.13, 'ly53B3': 4.65, 'ly53D1': 5.93,
+    'ly53B1': 6.11, 'ly53B2': 5.54, 'ly53B4': 1.51, 'ly53B3': 4.36,
     /* A devotee (a voice note) */
     'vn53B1': 3.29
   };
@@ -141,7 +141,8 @@
     'vn53B1': ['vn', 'endB', "My amulet I leave in Singapore leh. How?"],
     'ly53B2': ['ly', 'endB', "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone."],
     'pm53B1': ['pm', 'endB', "I make Milo for the aunties."],
-    'zv53B1': ['zv', 'endB', "Iti pi so bhagavā arahaṃ sammā-sambuddho, vijjā-caraṇa-sampanno sugato lokavidū, anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ti."],
+    'ly53B4': ['ly', 'endB', "Thank you, brother."],
+    'ds53B1': ['ds', 'endB', "Thanks ah, brother. Feel better already."],
     'ly53B3': ['ly', 'endB', "Next time you tell us earlier, okay? Then everybody bring."],
     'zv53B2': ['zv', 'endB', "Protection is not about going looking for encounters; it is about being ready for one you never intended to have."],
     'ds53C1': ['ds', 'endC', "Brother, you're going back?"],
@@ -152,10 +153,11 @@
     'zv53C4': ['zv', 'endC', "Some presences may be hostile. You cannot assume every presence can be reasoned with."],
     'ds53D1': ['ds', 'endD', "Brother, please, don't..."],
     'zv53D1': ['zv', 'endD', "Wait here. I'll be quick."],
-    'ds53D2': ['ds', 'endD', "So... it's gone already?"],
     'zv53D2': ['zv', 'endD', "It's quiet."],
-    'ds53D3': ['ds', 'endD', "Brother... can I still change room?"],
-    'ly53D1': ['ly', 'endD', "Brother, after the trip can you come my office? Got one room, nobody dare to go in."],
+    'ds53D4': ['ds', 'endD', "Brother? What happened up there? You’re shaking."],
+    'zv53D4': ['zv', 'endD', "It threw me out. Straight into the wall."],
+    'pm53D1': ['pm', 'endD', "Five oh eight I lock already. Your friend, I give two one four."],
+    'ds53D5': ['ds', 'endD', "Brother, you sure you can go today? You look very pale."],
     'zv53D3': ['zv', 'endD', "Cultivation is not about proving how powerful you are."],
     'zv53A': ['zv', 'card', "We changed rooms. That was the right answer."],
     'zv53B': ['zv', 'card', "I should have told them before we left."],
@@ -173,9 +175,9 @@
     back: ['zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4'],
     lift: ['zv53l1', 'ds53l1', 'zv53l2'],
     endA: ['zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6'],
-    endB: ['ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2'],
+    endB: ['ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'zv53B2'],
     endC: ['ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4'],
-    endD: ['ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3'],
+    endD: ['ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3'],
     card: ['zv53A', 'zv53B', 'zv53C', 'zv53D']
   };
   /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.
@@ -183,16 +185,11 @@
   const CHANTS = {
     'ds53b4': [
       ["Namo tassa bhagavato arahato sammā-sambuddhassa.", "Homage to the Blessed One, the Worthy One, the Rightly Self-awakened One.", 0.1]
-    ],
-    'zv53B1': [
-      ["Iti pi so bhagavā arahaṃ sammā-sambuddho,", "He is a Blessed One, a Worthy One, a Rightly Self-awakened One,", 0.12],
-      ["Vijjā-caraṇa-sampanno sugato lokavidū,", "consummate in knowledge & conduct, one who has gone the good way, knower of the cosmos,", 4.88],
-      ["Anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ’ti.", "unexcelled trainer of those who can be taught, teacher of human & divine beings; awakened; blessed.", 9.58]
     ]
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
+  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ds: "Desmond", pm: "Pim", ly: "Auntie Lily", vn: "A devotee" };
   /* LINES END */
@@ -238,15 +235,20 @@
       { k: 'B', text: 'Get him another room. Then tell everyone to wear their amulets tonight.',
         d: { sanity: 3, awareness: 6, wisdom: 9 }, verdict: 'good',
         say: 'I should have told them before we left.',
-        teach: 'Protection is not about going looking for encounters; it is about being ready for one you never intended to have. Asking for it at midnight only frightened everyone.' },
+        /* (R30, Chad: "the option2 outcome learning make no sense at all": its second sentence, "Asking for it at midnight only
+           frightened everyone.", named no "it". Now it says what happened in the scene: his message came after the danger
+           had passed, frightened the group, and one of them had left his amulet at home (Uncle Benny's voice note)) */
+        teach: 'Protection is not about going looking for encounters; it is about being ready for one you never intended to have. His message came at midnight, after the danger had passed. It frightened the group, and one of them had left his amulet at home. The time to tell them was before the trip.' },
       { k: 'C', text: 'Go back up and talk to it. Maybe it wants something.',
         d: { sanity: -6, awareness: 3, wisdom: -9 }, verdict: 'bad',
         say: 'It was never going to listen.',
         teach: 'You cannot assume every presence can be reasoned with. This one only wanted them out, and going back to talk to it only brought it down on him again.' },
+      /* (R36: ending D made again as the bad ending it is: it threw him out of its room into the corridor's wall. Its cost to
+         Sanity is the fall's (-12, was -3); its lesson says what the scene now shows) */
       { k: 'D', text: 'Go back up and clear it. I pushed it back once already.',
-        d: { sanity: -3, awareness: 0, wisdom: -18 }, verdict: 'worst', critical: true,
+        d: { sanity: -12, awareness: 0, wisdom: -18 }, verdict: 'worst', critical: true,
         say: 'I went back up to see if I could.',
-        teach: 'Cultivation is not about proving how powerful you are. He went back because he could, it changed nothing for Desmond, and by morning the group wanted wonders.' }
+        teach: 'Cultivation is not about proving how powerful you are. He went back into its room to clear it, it threw him out into the wall, and Desmond still had to change rooms.' }
     ],
     /* THE LESSON CARD (the plan's 9, Chad's R3: "Parivajjana, MN 2"): the case file's own words first, then the Pali naming
        what every player did (backed away from it to the lift) and what the best answer is (leave it and change the room),
@@ -3536,15 +3538,17 @@
        [{ a0, a1, y0, y1 }] cut through it, each with its reveals; every piece solid where it stands on the floor he walks
        (v5.03). o: solid, sides (1 the +z / +x face, 2 the -z / -x face), mat2 (the second side's paint), reveals */
     function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
-      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false;
+      /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
+         same box) drew the underside over every door a second time, in the corridor's own plane) */
+      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false, caps = o.caps !== false;
       const cuts = opens.slice().sort((p, q) => p.a0 - q.a0); let at = a0; const hd = d / 2;
       const piece = (a, b, ya, yb, sol) => { if (b - a < 0.005 || yb - ya < 0.005) return;
         const c = (a + b) / 2, h = yb - ya, yc = (ya + yb) / 2;
         if (along === 'x') {
-          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); boxW(mat, c, yc, mid, b - a, h, d, 16 | 32);
+          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); if (caps) boxW(mat, c, yc, mid, b - a, h, d, 16 | 32);
           if (sol && solid) solidBox(b - a, Math.max(1.2, h), d, c, Math.max(0.6, yc), mid); }
         else {
-          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); boxW(mat, mid, yc, c, d, h, b - a, 16 | 32);
+          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); if (caps) boxW(mat, mid, yc, c, d, h, b - a, 16 | 32);
           if (sol && solid) solidBox(d, Math.max(1.2, h), b - a, mid, Math.max(0.6, yc), c); } };
       const reveal = (a, ya, yb, f) => { if (!reveals || yb - ya < 0.005) return;
         if (along === 'x') vquadX(mat, a, mid - hd, mid + hd, ya, yb, f); else vquadZ(mat, a, mid - hd, mid + hd, ya, yb, f); };
@@ -3813,7 +3817,7 @@
       /* the walls' room faces (the corridor's wall holds its own solid; the rest are solid here): the door's wall with its
          opening, the far wall with the window's, the two side walls */
       const dz = Z + doorZ(bi);
-      wallRun(mRoomWall, 'z', X + COR.x1 + COR.wall / 2, COR.wall, zb, zt, 0, H, [{ a0: dz - DOOR_W / 2, a1: dz + DOOR_W / 2, y0: 0, y1: DOOR_H }], { sides: 1, solid: false, reveals: false });
+      wallRun(mRoomWall, 'z', X + COR.x1 + COR.wall / 2, COR.wall, zb, zt, 0, H, [{ a0: dz - DOOR_W / 2, a1: dz + DOOR_W / 2, y0: 0, y1: DOOR_H }], { sides: 1, solid: false, reveals: false, caps: false });
       archZ(x0, 1, dz - DOOR_W / 2, dz + DOOR_W / 2, DOOR_H);
       const win = { a0: zb + 0.75, a1: zt - 0.75, y0: 0.85, y1: 2.2 };
       wallRun(mRoomWall, 'z', x1 + 0.06, 0.12, zb, zt, 0, H, [win], { sides: 2 });
@@ -4256,9 +4260,11 @@
        drawn on both its faces: from the corridor its near face dims everything inside (its doorway near black, the curtains
        lifting faintly in it), and from inside, where ending D walks in, its far faces dim the whole room; taken away the
        moment its light comes on (WORLD.light('r508Light', 1): ending D's click) */
-    { const R = ROOMS.r508, dg = new THREE.BoxGeometry(R.x1 - R.x0 - 0.03, 2.57, R.zt - R.zb - 0.03); owned.push(dg);
+    /* (R35/R37, the coplanar scan: its floor face lay ON 508's floor (its box from 0 to 2.57 m), a black see-through face in the
+       floor's own plane: the flicker under the beds he saw in ending C. Its foot is 4 mm up now, under every rug and frame) */
+    { const R = ROOMS.r508, dg = new THREE.BoxGeometry(R.x1 - R.x0 - 0.03, 2.566, R.zt - R.zb - 0.03); owned.push(dg);
       const dm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }); mats.push(dm);
-      const dk = new THREE.Mesh(dg, dm); dk.position.set((R.x0 + R.x1) / 2, 1.285, (R.zb + R.zt) / 2); dk.name = "508's dark"; g5.add(dk); things.r508Dark = dk; }
+      const dk = new THREE.Mesh(dg, dm); dk.position.set((R.x0 + R.x1) / 2, 1.287, (R.zb + R.zt) / 2); dk.name = "508's dark"; g5.add(dk); things.r508Dark = dk; }
     townKit(FL5, -15.0, g5, 53202, (BAYS[3][0] + BAYS[3][1]) / 2);
     roomKit('r214', R214, 1, g2, { look: 'r214', sheer: true });
     townKit(R214, -6.0, g2, 53203, (BAYS[1][0] + BAYS[1][1]) / 2);
@@ -4428,11 +4434,13 @@
       const X = LOB.x, Z = LOB.z;
       /* the forecourt and the near pavement; the kerb; the road and its middle line; the far pavement */
       floor(mPave, X - 70, Z + 2.5, X + 70, ST.kerb, 0);
-      boxW(mKerbRW, X, -0.075, ST.kerb, 140, 0.15, 0.2, 1 | 16);
+      /* (R37: the kerbs' tops 2 mm over the pavements they lie along: at 0 the last 10 cm of each pavement and the kerb's top
+         shared the ground's plane, a flicker along the whole street the scan read in ending D's morning) */
+      boxW(mKerbRW, X, -0.073, ST.kerb, 140, 0.15, 0.2, 1 | 16);
       floor(mAsphalt, X - 70, ST.road[0], X + 70, ST.road[1], GY_ROAD);
       for (let x = -68; x < 68; x += 4) floor(mLine, X + x, Z + 8.45, X + x + 2, Z + 8.55, GY_ROAD + 0.004);
       floor(mPave, X - 70, ST.far, X + 70, Z + 40, 0);
-      boxW(mKerb, X, -0.075, ST.far, 140, 0.15, 0.2, 2 | 16);
+      boxW(mKerb, X, -0.073, ST.far, 140, 0.15, 0.2, 2 | 16);
       /* (R10, 10 Dec 2026: "the outside environment is horrible and looks so bad and fake. Make it actually look like a real
          environment please"): THE STREET'S BUILDINGS ARE PHOTOGRAPHS, laid on their own faces: each a picture made his way
          (masters/v31.0/props/town: gpt-image at its best, looked at full size, cut at the pavement, its night sky made
@@ -8454,7 +8462,12 @@
          off the upright head, and a close single cut the face at the frame's edge) */
       const LYs = [X + 3.3, 1.08, TVZ - 0.8], LYsAt = [X + 1.83, 0.98, TVZ - 0.55], LYh = [X + 1.83, 1.02, TVZ - 0.55, 0.15];
       const DSs = [X + 3.3, 1.16, TVZ + 0.82], DSsAt = [X + 1.82, 1.09, TVZ + 0.55], DSh = [X + 1.82, 1.13, TVZ + 0.55, 0.15];
-      const half = T.zv53B1 + 9.45;   // the chant's third phrase ("Anuttaro ...") begins 9.58 s in: the cut a breath before it
+      /* (R29: his whisper begins on Lily and goes to Desmond half-way; his gold breath over each in turn, in each one's close
+         single, Desmond's first (the whisper ends on him), then Lily's, who thanks him; then Desmond's thanks. A wide shot
+         of the two on the sofa (build 26's first cut) showed their hands sunk in their thighs, the sitting take's (R7, R17):
+         every shot of them here is from the chest up) */
+      const half = T.whisper + 1.7, BLOW2 = T.blow + 0.7;
+      const goldDS = [[DSs[0] - 0.3, DSs[1] - 0.08, DSs[2] - 0.04], DSsAt], goldLY = [[LYs[0] - 0.3, LYs[1] - 0.08, LYs[2] + 0.03], LYsAt];
       /* (Desmond a step further from Lily at dawn: at 0.7 m his arm stood at a desktop's edge of her single, resting 1.8 cm
          into his side: the measure on build 6) */
       const DAWN = [X + 2.05, EYE, Z + 4.75], LYd = { x: X + 1.25, z: Z + 4.15 }, DSd = { x: X + 0.25, z: Z + 4.5 };
@@ -8469,10 +8482,14 @@
         keyAt(T.lobby, 'sofaLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.21, 'sofaLily', [LYs[0] - 0.15, LYs[1], LYs[2] + 0.04], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.2, 'pim', SIT, headAt('pim', PIMs.x, PIMs.z, -0.02, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]))] }),
-        keyAt(T.zv53B1, 'itiDes', DSs, DSsAt, { cut: true, fp: 30, fd: 24, hold: [DSh] }),
-        keyAt(half - 0.01, 'itiDes', [DSs[0] - 0.2, DSs[1], DSs[2] - 0.05], DSsAt, { fp: 28, fd: 22, hold: [DSh] }),
-        keyAt(half, 'itiLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
-        keyAt(T.dawn - 0.6, 'itiLily', [LYs[0] - 0.22, LYs[1], LYs[2] + 0.05], LYsAt, { fp: 28, fd: 22, hold: [LYh] }),
+        keyAt(T.whisper, 'itiLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
+        keyAt(half - 0.01, 'itiLily', [LYs[0] - 0.12, LYs[1], LYs[2] + 0.03], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
+        keyAt(half, 'itiDes', DSs, DSsAt, { cut: true, fp: 30, fd: 24, hold: [DSh] }),
+        keyAt(BLOW2 - 0.01, 'itiDes', [DSs[0] - 0.14, DSs[1], DSs[2] - 0.03], DSsAt, { fp: 29, fd: 23, hold: [DSh] }),
+        keyAt(BLOW2, 'itiLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
+        keyAt(T.ds53B1 - 0.31, 'itiLily', [LYs[0] - 0.12, LYs[1], LYs[2] + 0.03], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
+        keyAt(T.ds53B1 - 0.3, 'itiDes', DSs, DSsAt, { cut: true, fp: 30, fd: 24, hold: [DSh] }),
+        keyAt(T.dawn - 0.6, 'itiDes', [DSs[0] - 0.15, DSs[1], DSs[2] - 0.04], DSsAt, { fp: 28, fd: 22, hold: [DSh] }),
         keyAt(T.dawn, 'lily', DAWN, headAt('lily', LYd.x, LYd.z, -0.02), { cut: true, fp: 36, fd: 28, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
         keyAt(T.zv53B2, 'street', DAWN, [X - 6.0, 1.7, Z + 8.5], { cut: true, fp: 60, fd: 50 }),
         keyAt(T.end, 'street', [DAWN[0] - 0.3, DAWN[1], DAWN[2] + 0.1], [X - 6.0, 1.8, Z + 8.5], { fp: 58, fd: 48 })
@@ -8484,7 +8501,7 @@
         else if (t >= T.lobby && t < T.dawn) {
           talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
           talkF(cast.desmond, SOFA.desmond.x, SOFA.desmond.z, Math.PI / 2, t + 2.1, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
-          if (t < T.zv53B1) talkF(cast.pim, PIMs.x, PIMs.z, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]), t, T, ['pm53B1']);
+          if (t < T.whisper) talkF(cast.pim, PIMs.x, PIMs.z, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]), t, T, ['pm53B1']);
         } else if (t >= T.dawn && t < T.zv53B2) {
           talkF(cast.lily, LYd.x, LYd.z, faceTo(LYd.x, LYd.z, DAWN[0], DAWN[2]), t, T, ['ly53B3']);
           talkF(cast.desmond, DSd.x, DSd.z, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]), t, T, []);
@@ -8503,6 +8520,8 @@
           chatDraw(msgs, { typing: t < sent ? typedAt(MSG, t, T.phone + 0.3, sent - 0.1) : '', clock: '00:41' });
           chatAtLens(true, 0, -0.012, -0.29, 0.14);
         } else chatOff();
+        /* (R29) his gold breath over Desmond, then over Lily (the door film's own, goldFilm), each in that one's single */
+        if (t < BLOW2) goldFilm(t, T, goldDS[0], goldDS[1]); else goldFilm(t, { blow: BLOW2 }, goldLY[0], goldLY[1]);
         WORLD.doorOpen(3, 304, t >= T.ly53B2 - 0.7 && t < T.lobby ? 1 : 0);
         WORLD.fanAt(t); WORLD.clock(t < T.dawn ? '01:05' : '06:20');
       });
@@ -8528,30 +8547,74 @@
         keyAt(T.zv53C4, 'pim', [ZA[0] + 0.05, ZA[1] - 0.04, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.2), { fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
         keyAt(T.end, 'pim', [ZA[0] + 0.15, ZA[1] - 0.06, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.3), { fp: 50, fd: 44 })
       ];
+      /* (R35, Chad: "this entire cutscene needs to be improved further, it is pretty bad. Improve it but not lengthen it": the
+         same clock. As he speaks into the dark the room answers: its lamp flickering, the curtains stirring at him; then his
+         sight is forced open on it coming out of the room at him (the door film's way), it hits him (the red edge, a hard
+         shake), he blows it back twice as he backs off, and 508's door slams shut in his face by itself) */
+      const STR = [FL5.x + 0.35, EYE, D.z], post = (t) => {
+        const [r1, p1] = shakeOf(t - (T.hit + 0.15), 0.08, 1.0), [r2, p2] = shakeOf(t - (T.back - 0.25), 0.025, 0.45);
+        if (r1 || p1 || r2 || p2) { camera.rotation.z += r1 + r2; pitch.rotation.x += p1 + p2; } };
+      const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false;
+                            if (kit && kit.vision) { const q = kit.vision(); if (q && q.held) kit.vision(null); } };
       return stubFilm('endC', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.lobby, 'LOBBY']], (t) => {
+        svStrike(t, T.hit - 0.3, T.hit + 0.15, T.hit + 0.75, [D.x + 2.4, 1.3, D.z - 0.05], STR);
+        EDGE.film = true; edgeK(edgeOf(t - (T.hit + 0.17), 0.9));
+        /* the room answering him: its bedside lamp flickering in the dark while he speaks */
+        WORLD.light('r508Lamp', t >= T.zv53C2 + 1.2 && t < T.hit ? (Math.sin(t * 23) > 0.55 ? 1 : null) : null);
         if (t < T.up) { talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53C1'], { talk: null }); hideF(cast.pim); }
         else if (t < T.lobby) { hideF(cast.desmond); hideF(cast.pim); }
         else { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53C1']); hideF(cast.desmond); }
         hideF(cast.lily); chatOff();
         WORLD.liftDoors('L', t < T.up - 0.5 ? 1 : t < T.lobby ? 0 : 1);
-        WORLD.doorOpen(5, 508, t >= T.up ? 1 : 0);
-        WORLD.curtainsAt('r508', t >= T.door ? (t >= T.hit ? 0.3 + 0.5 * c01((t - T.hit) / 0.4) : 0.15 * (0.5 + 0.5 * Math.sin(t * 2))) : 0, t);
+        /* (R35) 508's door open from the ride up until it slams shut by itself as he backs away (0.12 s) */
+        WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? (t < T.back - 0.25 ? 1 : 1 - c01((t - (T.back - 0.25)) / 0.12)) : t >= T.lobby ? 0 : 0);
+        WORLD.curtainsAt('r508', t >= T.door ? (t >= T.hit ? 0.3 + 0.5 * c01((t - T.hit) / 0.4) : 0.15 * (0.5 + 0.5 * Math.sin(t * 2)) + 0.25 * c01((t - T.zv53C2 - 1.5) / 1.5)) : 0, t);
         const F = WORLD.FLOORS[5]; if (F) for (let i = 0; i < F.tubes.length; i++) WORLD.tubeK(5, i, t >= T.hit && t < T.lobby ? (Math.sin(t * 30 + i) > 0.3 ? 1 : 0.1) : 1);
         if (kit && kit.press) kit.press(t >= T.hit && t < T.lobby ? 0.6 * (1 - 0.5 * c01((t - T.back) / 1.5)) : 0, { cine: true });
         WORLD.fanAt(t); WORLD.clock('00:12');
-      });
+      }, post, onEnd);
     }
 
-    /* ---------------------------------------------------------------- D · back up to clear it: the lift, 508 cleared, the
-       light on, the lobby, the breakfast corner next morning */
+    /* ---------------------------------------------------------------- D · back up to clear it (R36: made again as the bad
+       ending it is): the lift; into 508, blowing it back step by step until the curtains fall still; the light on, an ordinary
+       room, "It's quiet."; and as he stands there it strikes from the window: the light dies, his sight is forced open on it
+       coming at him, it throws him out through the doorway into the corridor's far wall; on the floor, his ears ringing,
+       508's door slams shut by itself and the tubes go out; the lobby, shaking, Desmond's room changed all the same; a pale
+       morning at the van, the hotel over the street */
+    /* (the force striking him in a film, seen in his sight forced open, the door film's way (svDoorFilm): his sight opens
+       at t0, the thing comes from `from` at his eye (`eye`), reaches him at tHit and goes on through him for a quarter of a
+       second; his sight shuts again by tEnd. Every part a function of the film's clock) */
+    function svStrike(t, t0, tHit, tEnd, from, eye) {
+      let r = 0;
+      if (t >= t0 && t < tEnd) { const a = c01((t - t0) / 0.3), b = 1 - c01((t - (tEnd - 0.25)) / 0.25); r = VISF * Math.min(1 - (1 - a) * (1 - a), b); }
+      if (kit && kit.vision) { if (r > 0) kit.vision({ r, moving: true }); else { const q = kit.vision(); if (q && q.held) kit.vision(null); } }
+      if (!SV.g) return false;
+      const on = r > 0.01;
+      SV.g.visible = on;
+      if (!on) return false;
+      camera.updateMatrixWorld(); camera.getWorldPosition(_svE);
+      const v = { r }, P0 = { x: from[0], z: from[2] }, P2 = { x: eye[0], z: eye[2] };
+      const dx = P2.x - P0.x, dz = P2.z - P0.z, L = Math.hypot(dx, dz) || 1, P3 = { x: P2.x + dx / L * 1.4, z: P2.z + dz / L * 1.4 };
+      let at = null, k = 0, sw = 1;
+      if (t >= t0 && t < tHit) { const u = c01((t - t0) / Math.max(0.05, tHit - t0)), e = u * u; at = { x: P0.x + dx * e, z: P0.z + dz * e }; k = 0.6 + 0.4 * u; sw = 1 + 0.9 * e; }
+      else if (t >= tHit && t < tHit + 0.28) { const u = c01((t - tHit) / 0.28); at = { x: P2.x + (P3.x - P2.x) * u, z: P2.z + (P3.z - P2.z) * u }; k = 1 - u; sw = 1.9; }
+      entityAt(at, k, t, v, sw);
+      for (const f of SV.breath) f.sp.visible = false;
+      return true;
+    }
     function endD(T) {
       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
       const CARe = [CAR.x, EYE, CAR.z], DZ = FL5.z + doorZ(3);
       const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.12, z: Z - 4.32 };
       const BAG = { x: FL5.x + 4.22, z: FL5.z + BAYS[3][1] + 1.0 };     // (b_world.js's dbag: in the aisle between the beds)
-      const TBL = { x: X + 3.7, z: Z + 0.4 }, CORNER = FP.corner, LYc = { x: TBL.x, z: TBL.z - 0.66 };
-      const MSGS = [['Desmond', 'Last night brother chased away something from my room!!!', 0.6], ['Mei Ling', 'Wah brother so power', 1.4], ['Jason', 'Brother can come check my house when we back?', 2.1],
-                    ['Auntie Rose', "My daughter's room always cold, can see for her?", 2.7], ['Uncle Benny', 'Next trip bring us go see!!', 3.2]];
+      /* where he stands in 508 as it strikes, the window it comes from, and where it throws him: through the doorway to the
+         corridor's far wall (two legs: a straight line from where he stood would go through the wall beside the door) */
+      /* (build 26's first picture of "It's quiet." stood 2.6 m from the drawn curtains and was all curtain: now from nearer the
+         door, toward the window over the second bed's foot, the room and the curtains both in it) */
+      const STAND = [FL5.x + 2.3, EYE, DZ + 1.4], WIN = [FL5.x + 5.5, 1.15, DZ - 0.6], FROM = [FL5.x + 5.4, 1.4, DZ + 0.2];
+      const MIDW = [FL5.x + 1.6, 1.5, DZ + 0.05], WALL = [FL5.x + COR.x0 + 0.3, 1.2, DZ + 0.05], FLOORE = [FL5.x + COR.x0 + 0.32, 0.5, DZ + 0.1];
+      const DAWN = [X + 2.05, EYE, Z + 4.75], DSd = { x: X + 1.28, z: Z + 4.18 };
+      const DSry = faceTo(DS.x, DS.z, ZA[0], ZA[2]), PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
       const keys = [
         keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
         keyAt(T.up, 'hall5', FP.hall5.eye, FP.hall5.at, { cut: true, fp: 62, fd: 52 }),
@@ -8560,38 +8623,48 @@
         keyAt(T.still - 0.01, 'r508', [FL5.x + 2.8, EYE, DZ + 1.5], [FL5.x + 5.6, 1.3, DZ + 1.0], { fp: 60, fd: 50 }),
         /* the light on: the aisle between the two beds, Desmond's bag on the floor in it */
         keyAt(T.lit, 'bag', [BAG.x, EYE, DZ + 2.2], [BAG.x + 0.1, 0.45, BAG.z - 0.5], { cut: true, fp: 60, fd: 52, hold: [[BAG.x, 0.15, BAG.z, 0.35]] }),
-        keyAt(T.lobby, 'desmond', ZA, headAt('desmond', DS.x, DS.z, 0.02, 0.15, faceTo(DS.x, DS.z, ZA[0], ZA[2])), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, faceTo(DS.x, DS.z, ZA[0], ZA[2]))] }),
-        keyAt(T.ds53D3 + 2.0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
-        keyAt(T.morning, 'phone', CORNER.eye, [TBL.x + 0.12, 0.74, TBL.z + 0.25], { cut: true, fp: 30, fd: 26 }),
-        /* (Lily from the chest up: her hands, Meshy's own, lie on the table below the frame) */
-        /* (Lily at the table from the face to the shoulders: seated, her arms meet her sides 4 to 6 cm inside them at the
-           armpits (R7, measured); a phone's narrow frame keeps them out at its sides, a desktop's wide one above its foot,
-           so each screen is aimed for itself (atP); her head bone measured at 1.04 to 1.06 m on this chair as she talks,
-           its middle about 1.14, swaying 4 cm either side) */
-        keyAt(T.ly53D1 - 0.4, 'lily', CORNER.eye, [LYc.x, 1.05, LYc.z + 0.03], { cut: true, fp: 30, fd: 20, atP: [LYc.x, 1.07, LYc.z + 0.03], hold: [[LYc.x, 1.04, LYc.z + 0.03, 0.12]] }),
-        keyAt(T.zv53D3, 'window', CORNER.eye, [X + 2.0, 1.5, Z + 3.0], { cut: true, fp: 58, fd: 48 }),
-        keyAt(T.end, 'window', [CORNER.eye[0] - 0.05, CORNER.eye[1], CORNER.eye[2]], [X + 1.6, 1.6, Z + 3.4], { fp: 56, fd: 46 })
+        /* "It's quiet.": he turns to the window, satisfied, and stands there a moment too long */
+        keyAt(T.zv53D2 - 0.25, 'r508', STAND, WIN, { cut: true, fp: 66, fd: 54 }),
+        keyAt(T.thrown, 'r508', [STAND[0] + 0.15, STAND[1], STAND[2] - 0.05], WIN, { fp: 62, fd: 52 }),
+        /* THROWN: back through the doorway, still facing the room, into the corridor's far wall, and down it to the floor */
+        keyAt(T.thrown + 0.22, 'thrown', MIDW, [WIN[0], 1.6, WIN[2] - 0.2], { fp: 66, fd: 56 }),
+        keyAt(T.thrown + 0.45, 'thrown', WALL, [FL5.x + 4.5, 1.7, DZ + 0.3], { fp: 66, fd: 56 }),
+        keyAt(T.thrown + 1.1, 'floor', FLOORE, [FL5.x + 3.0, 1.6, DZ + 0.2], { fp: 64, fd: 54 }),
+        keyAt(T.lobby - 0.01, 'floor', [FLOORE[0] + 0.01, FLOORE[1] - 0.02, FLOORE[2]], [FL5.x + 2.0, 1.75, DZ + 0.2], { fp: 62, fd: 52 }),
+        keyAt(T.lobby, 'desmond', ZA, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
+        keyAt(T.pm53D1 - 0.25, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, PIMry), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, PIMry)] }),
+        keyAt(T.morning, 'desmond', DAWN, headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, DSdry), { cut: true, fp: 46, fd: 42, hold: [headAt('desmond', DSd.x, DSd.z, 0, 0.14, DSdry)] }),
+        /* his last words over the hotel itself from across the street, looking up at its floors */
+        keyAt(T.zv53D3 - 0.2, 'street', [X - 1.0, 1.55, Z + 10.5], [X + 0.8, 7.2, Z + 2.5], { cut: true, fp: 60, fd: 50 }),
+        keyAt(T.end, 'street', [X - 0.8, 1.6, Z + 9.9], [X + 0.8, 7.9, Z + 2.5], { fp: 58, fd: 48 })
       ];
+      /* (the lens: a hard shake as it hits him, a smaller one as the door slams; lying on his side on the floor till the lobby) */
+      const post = (t) => {
+        const [r1, p1] = shakeOf(t - T.thrown, 0.09, 1.1), [r2, p2] = shakeOf(t - (T.slam + 0.3), 0.03, 0.5);
+        const roll = t >= T.thrown + 0.45 && t < T.lobby ? -0.32 * smo(c01((t - (T.thrown + 0.45)) / 0.6)) : 0;
+        if (r1 || p1 || r2 || p2 || roll) { camera.rotation.z += r1 + r2 + roll; pitch.rotation.x += p1 + p2; }
+      };
+      const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false;
+                            if (kit && kit.vision) { const q = kit.vision(); if (q && q.held) kit.vision(null); } };
       return stubFilm('endD', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.lobby, 'LOBBY'], [T.morning, 'DAWN']], (t) => {
-        hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
+        hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily); chatOff();
         if (t < T.up) talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53D1'], { talk: null });
         else if (t >= T.lobby && t < T.morning) {
-          talkF(cast.desmond, DS.x, DS.z, faceTo(DS.x, DS.z, ZA[0], ZA[2]), t, T, ['ds53D2', 'ds53D3'], { talk: null });
-          talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []);
-        /* (she speaks in the sitting take's still stretch, as everyone in a close single: Sitting_Answering_Questions turned
-           her head up and away and swayed it out of the tight frame: build 8's measure of heads) */
-        } else if (t >= T.ly53D1 - 0.4) talkF(cast.lily, LYc.x, LYc.z, 0, t, T, ['ly53D1'], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
-        /* his phone on the breakfast table, the group's messages coming in */
-        if (t >= T.morning) {
-          const msgs = MSGS.filter(m => t >= T.morning + m[2]).map(([who, text]) => ({ who, text }));
-          chatDraw(msgs, { clock: '07:12' }); chatOnTable(TBL.x + 0.12, 0.74, TBL.z + 0.25, 0.1);
-        } else chatOff();
-        WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? 1 : 0);
-        WORLD.curtainsAt('r508', t >= T.room && t < T.still ? 0.8 * (0.5 + 0.5 * Math.sin(t * 3)) : 0, t);
-        WORLD.light('r508Light', t >= T.lit && t < T.lobby ? 1 : null);
-        if (kit && kit.press) kit.press(t >= T.room && t < T.still ? 0.55 : 0, { cine: true });
-        WORLD.fanAt(t); WORLD.clock(t < T.morning ? '00:15' : '07:12');
-      });
+          talkF(cast.desmond, DS.x, DS.z, DSry, t, T, ['ds53D4'], { talk: null });
+          talkF(cast.pim, PIM.x, PIM.z, PIMry, t, T, ['pm53D1']);
+        } else if (t >= T.morning && t < T.zv53D3 - 0.2) talkF(cast.desmond, DSd.x, DSd.z, DSdry, t, T, ['ds53D5'], { talk: null });
+        /* 508's door: open from the ride up until it slams shut by itself (0.12 s), shut again by the lobby */
+        WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? (t < T.slam + 0.3 ? 1 : 1 - c01((t - (T.slam + 0.3)) / 0.12)) : 0);
+        /* the curtains: blown about as he blows his way in; still; then blown in at him as it comes from the window */
+        WORLD.curtainsAt('r508', t >= T.room && t < T.still ? 0.8 * (0.5 + 0.5 * Math.sin(t * 3)) : t >= T.strike && t < T.lobby ? c01((t - T.strike) / 0.4) * (0.9 + 0.1 * Math.sin(t * 7)) : 0, t);
+        WORLD.light('r508Light', t >= T.lit && t < T.strike ? 1 : null);
+        /* the corridor's tubes flicker and go out after the slam (each its own beat), on again for the lobby */
+        const F = WORLD.FLOORS[5]; if (F) for (let i = 0; i < F.tubes.length; i++) WORLD.tubeK(5, i, t >= T.slam + 0.5 && t < T.lobby ? (t < T.slam + 1.3 + 0.2 * i ? (Math.sin(t * 34 + i * 2.1) > 0.2 ? 1 : 0.08) : 0.05) : 1);
+        svStrike(t, T.strike + 0.02, T.thrown, T.thrown + 0.6, FROM, STAND);
+        EDGE.film = true; edgeK(edgeOf(t - (T.thrown + 0.02), 0.95));
+        if (kit && kit.press) kit.press(t >= T.room && t < T.still ? 0.55 : t >= T.strike && t < T.lobby ? 0.7 * (1 - 0.6 * c01((t - T.slam) / 2.0)) : 0, { cine: true });
+        WORLD.fanAt(t); WORLD.clock(t < T.morning ? '00:15' : '06:25');
+      }, post, onEnd);
     }
 
     const END_PICS = { A: endA, B: endB, C: endC, D: endD };
@@ -8761,12 +8834,21 @@
     A: (() => { const T = tl(0.6, [['zv53A1', 0.4], ['pm53A1', 0.4], ['pm53A2', 0.5], ['ds53A1', 0.3], ['zv53A2', 0.6], ['@r214'], [1.2], ['ds53A2', 0.4],
                                    ['zv53A3', 0.8], ['@window'], [1.0], ['zv53A4', 0.8], ['@dawn'], [2.4], ['ds53A4', 0.4], ['zv53A5', 0.3],
                                    ['ds53A5', 0.4], ['zv53A6', 0.6], ['@walk'], [2.4], ['@black']]); T.end = T.black + 1.6; return T; })(),
+    /* (R29, Chad, 11 Dec 2026: "there is no need to have the itipiso chant here, just make the player do the whisper thing and
+       blow the golden effect on those devotees, and they say thank you before continuing with the rest of the cutscene.
+       Retime it properly with these changes": the Itipiso's 17 s go; his whisper over the two on the sofa (3.4 s), his gold
+       breath over them (1.3 s), Lily's thanks and Desmond's, then dawn as before) */
     B: (() => { const T = tl(0.6, [['@change'], [2.4], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
-                                   ['zv53B1', 1.0], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
+                                   ['@whisper'], [3.4], ['@blow'], [2.0], ['ly53B4', 0.35], ['ds53B1', 0.9], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [2.2], ['@door'], [1.0], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
-    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [2.0], ['@room'], [4.0], ['@still'], [1.2], ['@lit'], [2.4], ['@lobby'], [0.6],
-                                   ['ds53D2', 0.3], ['zv53D2', 0.6], ['ds53D3', 0.8], ['@morning'], [3.0], ['ly53D1', 0.8], ['zv53D3', 1.0], ['@black']]); T.end = T.black + 1.6; return T; })()
+    /* (R36, Chad, 11 Dec 2026: "Option 4 cutscene is also horribly done. And i don't understand the point of it. Why end with the
+       auntie asking to bless her office? It makes no sense when it should be a bad ending instead." Made again as the bad
+       ending it is: he goes into its room to clear it, it seems to give way, he says so, and it strikes him from behind and
+       throws him out into the corridor's wall; the lobby, shaking, Desmond's room changed all the same; a pale morning) */
+    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [2.0], ['@room'], [3.2], ['@still'], [1.0], ['@lit'], [1.2], ['zv53D2', 0.9],
+                                   ['@strike'], [0.55], ['@thrown'], [1.6], ['@slam'], [2.6], ['@lobby'], [0.6], ['ds53D4', 0.3], ['zv53D4', 0.6], ['pm53D1', 0.9],
+                                   ['@morning'], [1.6], ['ds53D5', 0.8], ['zv53D3', 1.0], ['@black']]); T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END53[k]); F.begin(api, s); return F; }
   /* every ending's run (its world, its picture's clock, its fades, the chant's words in B): the four scenes below call it,
@@ -8777,7 +8859,6 @@
       step(0, () => { F = endBegin(k, api, s); });
       tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
       fade(0, 0.6, 1, 0);
-      if (k === 'B') step(T.zv53B1, () => chantCaps(api.kit, 'zv53B1'));
       fade(T.black, T.end - 0.2, 0, 1);
       step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });
       c.keepFade = true; c.endFade = 1;
@@ -8831,7 +8912,15 @@
     fadeOut(T.lobby - 0.5, T.lobby + 0.8, 'u53broom');
     sfx(T.lobby - 0.3, 'u53blobby', 0.3);                                    // the lobby at one in the morning
     sfx(T.pm53B1, 'pm53B1', 1);                                              // "I make Milo for the aunties."
-    sfx(T.zv53B1, 'zv53B1', 1);                                              // the Itipiso, led softly (captioned: chantCaps)
+    /* (R29) his whisper (the chant through him, as in the door film: soft, never captioned) over the two on the sofa, his gold
+       breath over them and a warm bell as it settles; their thanks */
+    sfx(T.whisper, 'u53chant', 0.42);
+    sfxFade(T.blow - 0.2, T.blow + 0.5, 'u53chant');
+    sfx(T.blow, 'u53blow', 0.8);                                             // over Desmond
+    sfx(T.blow + 0.7, 'u53blow', 0.72);                                      // over Lily
+    sfx(T.blow + 1.4, 'u53amulet', 0.5);
+    sfx(T.ly53B4, 'ly53B4', 1);                                              // "Thank you, brother."
+    sfx(T.ds53B1, 'ds53B1', 1);                                              // "Thanks ah, brother. Feel better already."
     fadeOut(T.dawn - 0.6, T.dawn + 1.0, 'u53blobby');
     sfx(T.dawn - 0.4, 'u53bdawn', 0.4);                                      // dawn
     sfx(T.dawn + 0.8, 'u53mynah', 0.4);
@@ -8856,6 +8945,12 @@
     sfx(T.door + 0.2, 'u53bhall', 0.35);
     sfx(T.door + 0.6, 'u53latch', 0.5);                                      // 508 opened again
     sfx(T.zv53C2, 'zv53C2', 1);                                              // "Whoever is in here. We didn't come to disturb you. ..."
+    /* (R35) the room answers him: its wail, low, from inside, and its lamp's flicker; then his sight forced open on it */
+    sfx(T.zv53C2 + 1.4, 'u53wail', 0.35);
+    sfx(T.zv53C2 + 1.6, 'u53tube', 0.3);
+    sfx(T.hit - 0.3, 'u53vison', 0.7);
+    sfx(T.hit - 0.25, 'u53wail', 0.9);
+    sfx(T.hit + 0.75, 'u53visoff', 0.5);
     sfx(T.hit - 0.2, 'u53rush', 0.85);                                       // it comes harder
     sfx(T.hit, 'u53roar', 0.7);
     sfx(T.hit + 0.15, 'u53hit', 0.85);
@@ -8863,6 +8958,7 @@
     sfx(T.hit + 0.7, 'u53chant', 0.5);                                       // his words cut off: the chant through him again
     sfx(T.hit + 1.5, 'u53blow', 0.85);                                       // he blows, backs away, blows
     sfx(T.hit + 2.3, 'u53blow', 0.85);
+    sfx(T.back - 0.25, 'u53slam', 0.95);                                     // (R35) 508's door slams shut on him by itself
     fadeOut(T.back - 0.3, T.back + 0.2, 'u53chant');
     sfx(T.back - 0.3, 'u53lshut', 0.6);                                      // back into the lift
     fadeOut(T.back - 0.2, T.back + 0.3, 'u53roar');
@@ -8881,7 +8977,7 @@
     const { sfx, sfxFade } = api, T = END53.D, fadeOut = sfxFade;
     endRun('D', c, s, api);
     sfx(0.1, 'u53blobby', 0.3);                                              // the lobby
-    sfx(0.3, 'u53mendD', 0.4);                                               // M8: bright, then sour
+    sfx(0.3, 'u53mendD', 0.45);                                              // M8 (R36): resolve, a false calm, the blow, a hollow morning
     sfx(T.ds53D1, 'ds53D1', 1);                                              // "Brother, please, don't..."
     sfx(T.zv53D1, 'zv53D1', 1);                                              // "Wait here. I'll be quick."
     sfx(T.up - 0.2, 'u53lshut', 0.5);                                        // up again
@@ -8892,32 +8988,48 @@
     fadeOut(T.room, T.room + 0.8, 'u53blift');
     sfx(T.room + 0.2, 'u53bhall', 0.35);
     sfx(T.room + 0.2, 'u53latch', 0.5);                                      // into 508
-    /* (the plan's 8 D: it comes, the chant comes, he blows and steps forward, blows and steps forward, until the curtains
-        fall still: every beat heard, none of it a play) */
+    /* (R36: into its room to clear it: it presses, the chant through him, he blows and steps in, blows and steps in, and the
+       curtains fall still) */
     sfx(T.room + 0.4, 'u53rush', 0.8);                                       // it comes
     sfx(T.room + 0.5, 'u53roar', 0.6);
-    sfx(T.room + 0.9, 'u53chant', 0.5);                                      // the chant through him again
-    sfx(T.room + 1.7, 'u53blow', 0.85);                                      // blow, a step
-    sfx(T.room + 2.0, 'u53push', 0.6);
-    sfx(T.room + 2.6, 'u53blow', 0.85);                                      // blow, a step
-    sfx(T.room + 3.5, 'u53blow', 0.9);                                       // and again, toward the window
+    sfx(T.room + 0.8, 'u53chant', 0.5);                                      // the chant through him again
+    sfx(T.room + 1.5, 'u53blow', 0.85);                                      // blow, a step
+    sfx(T.room + 1.8, 'u53push', 0.6);
+    sfx(T.room + 2.5, 'u53blow', 0.85);                                      // and again
     fadeOut(T.still - 0.8, T.still + 0.2, 'u53roar');
     fadeOut(T.still - 0.6, T.still + 0.2, 'u53chant');
     sfx(T.still, 'u53breath', 0.6);                                          // still; his breath
     sfx(T.still + 0.4, 'u53broom', 0.3);                                     // an ordinary room: its unit rattling
     sfx(T.lit - 0.1, 'u53flick', 0.5);                                       // the light on
-    fadeOut(T.lobby - 0.8, T.lobby, 'u53broom');
+    sfx(T.zv53D2, 'zv53D2', 1);                                              // "It's quiet." (his pride)
+    /* (R36, Chad: "it should be a bad ending instead": he has turned his back on it, and it strikes: the light dies, his
+       sight is forced open on it coming at him from the window, it throws him out of the room into the corridor's wall;
+       on the floor, his ears ringing, 508's door slams shut by itself) */
+    sfx(T.strike - 0.1, 'u53flick', 0.55);                                   // the light dies
+    fadeOut(T.strike - 0.2, T.strike + 0.4, 'u53broom');
+    sfx(T.strike, 'u53vison', 0.75);                                         // his sight forced open on it
+    sfx(T.strike + 0.05, 'u53wail', 0.95);                                   // its wail, close
+    sfx(T.strike + 0.1, 'u53rush', 0.9);
+    sfx(T.strike + 0.15, 'u53roar', 0.75);
+    sfx(T.thrown, 'u53hit', 0.95);                                           // it hits him
+    sfx(T.thrown + 0.42, 'u53thud', 1);                                      // into the corridor's far wall, and down it
+    sfx(T.thrown + 0.6, 'u53visoff', 0.55);
+    sfx(T.thrown + 0.5, 'u53ring', 0.8);                                     // his ears ringing
+    fadeOut(T.thrown + 0.6, T.slam + 1.2, 'u53roar');
+    sfx(T.slam + 0.3, 'u53slam', 0.95);                                      // 508 slams shut by itself
+    sfx(T.slam + 0.6, 'u53tube', 0.45);                                      // the corridor's tubes flickering out
+    sfx(T.slam + 1.1, 'u53breath', 0.55);
     fadeOut(T.lobby - 0.8, T.lobby, 'u53bhall');
-    sfx(T.lobby - 0.3, 'u53ding', 0.45);                                     // the lobby
+    sfx(T.lobby - 0.3, 'u53ding', 0.45);                                     // the lobby, later
     sfx(T.lobby, 'u53lopen', 0.45);
     sfx(T.lobby + 0.3, 'u53blobby', 0.3);
-    sfx(T.ds53D2, 'ds53D2', 1);                                              // "So... it's gone already?"
-    sfx(T.zv53D2, 'zv53D2', 1);                                              // "It's quiet."
-    sfx(T.ds53D3, 'ds53D3', 1);                                              // "Brother... can I still change room?"
+    sfx(T.ds53D4, 'ds53D4', 1);                                              // "Brother? What happened up there? You're shaking."
+    sfx(T.zv53D4, 'zv53D4', 1);                                              // "It threw me out. Straight into the wall."
+    sfx(T.pm53D1, 'pm53D1', 1);                                              // "Five oh eight I lock already. Your friend, I give two one four."
     fadeOut(T.morning - 0.6, T.morning + 1.0, 'u53blobby');
-    sfx(T.morning - 0.4, 'u53bdawn', 0.35);                                  // the breakfast corner, morning
-    sfx(T.ly53D1 - 0.6, 'u53ping', 0.45);                                    // the group's messages
-    sfx(T.ly53D1, 'ly53D1', 1);                                              // "Brother, after the trip can you come my office? ..."
+    sfx(T.morning - 0.4, 'u53bdawn', 0.4);                                   // the street at dawn, the van waiting
+    sfx(T.morning + 0.6, 'u53mynah', 0.35);
+    sfx(T.ds53D5, 'ds53D5', 1);                                              // "Brother, you sure you can go today? You look very pale."
     sfx(T.zv53D3, 'zv53D3', 1);                                              // "Cultivation is not about proving how powerful you are."
     fadeOut(T.black - 0.8, T.end - 0.1, 'u53mendD');
     fadeOut(T.black, T.end - 0.1, 'u53bdawn');

@@ -120,15 +120,20 @@
       { k: 'B', text: 'Get him another room. Then tell everyone to wear their amulets tonight.',
         d: { sanity: 3, awareness: 6, wisdom: 9 }, verdict: 'good',
         say: 'I should have told them before we left.',
-        teach: 'Protection is not about going looking for encounters; it is about being ready for one you never intended to have. Asking for it at midnight only frightened everyone.' },
+        /* (R30, Chad: "the option2 outcome learning make no sense at all": its second sentence, "Asking for it at midnight only
+           frightened everyone.", named no "it". Now it says what happened in the scene: his message came after the danger
+           had passed, frightened the group, and one of them had left his amulet at home (Uncle Benny's voice note)) */
+        teach: 'Protection is not about going looking for encounters; it is about being ready for one you never intended to have. His message came at midnight, after the danger had passed. It frightened the group, and one of them had left his amulet at home. The time to tell them was before the trip.' },
       { k: 'C', text: 'Go back up and talk to it. Maybe it wants something.',
         d: { sanity: -6, awareness: 3, wisdom: -9 }, verdict: 'bad',
         say: 'It was never going to listen.',
         teach: 'You cannot assume every presence can be reasoned with. This one only wanted them out, and going back to talk to it only brought it down on him again.' },
+      /* (R36: ending D made again as the bad ending it is: it threw him out of its room into the corridor's wall. Its cost to
+         Sanity is the fall's (-12, was -3); its lesson says what the scene now shows) */
       { k: 'D', text: 'Go back up and clear it. I pushed it back once already.',
-        d: { sanity: -3, awareness: 0, wisdom: -18 }, verdict: 'worst', critical: true,
+        d: { sanity: -12, awareness: 0, wisdom: -18 }, verdict: 'worst', critical: true,
         say: 'I went back up to see if I could.',
-        teach: 'Cultivation is not about proving how powerful you are. He went back because he could, it changed nothing for Desmond, and by morning the group wanted wonders.' }
+        teach: 'Cultivation is not about proving how powerful you are. He went back into its room to clear it, it threw him out into the wall, and Desmond still had to change rooms.' }
     ],
     /* THE LESSON CARD (the plan's 9, Chad's R3: "Parivajjana, MN 2"): the case file's own words first, then the Pali naming
        what every player did (backed away from it to the lift) and what the best answer is (leave it and change the room),

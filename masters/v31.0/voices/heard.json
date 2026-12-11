@@ -128,7 +128,7 @@
   "heard": "Some things stay between me and my teacher."
  },
  "ly53B1": {
-  "take": "b",
+  "take": "a",
   "heard": "Brother, what happened? Got something in the hotel, is it? Now I cannot sleep already."
  },
  "vn53B1": {
@@ -230,5 +230,29 @@
  "zv53e1": {
   "take": "b",
   "heard": "For the first time, I'm not able to make out fully what it is."
+ },
+ "ly53B4": {
+  "take": "b",
+  "heard": "Thank you, brother."
+ },
+ "ds53B1": {
+  "take": "a",
+  "heard": "Thanks, brother. Feel better already?"
+ },
+ "ds53D4": {
+  "take": "a",
+  "heard": "Brother? What happened up there? You're shaking!"
+ },
+ "zv53D4": {
+  "take": "a",
+  "heard": "It threw me out, straight into the wall."
+ },
+ "pm53D1": {
+  "take": "a",
+  "heard": "508 I lock already. Your friend, I give 214."
+ },
+ "ds53D5": {
+  "take": "b",
+  "heard": "Brother, you sure you can go today? You look very pale."
  }
 }

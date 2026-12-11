@@ -15186,8 +15186,8 @@ const ADULT_TAKES = new Set([
   /* E5C2 ADULT END */
   /* E5C3 ADULT BEGIN: v31.0, episode 5 chapter 3 (masters/v31.0/voices/install.py) */
   'zv53o1', 'zv53o2', 'zv53o3', 'zv53r1', 'zv53k1', 'zv53u1', 'zv53d1', 'zv53d2', 'zv53e1', 'zv53l1',
-  'zv53l2', 'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B1', 'zv53B2', 'zv53C1',
-  'zv53C2', 'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D',
+  'zv53l2', 'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B2', 'zv53C1', 'zv53C2',
+  'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D4', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D',
   /* E5C3 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -15329,7 +15329,7 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   /* E5C3 CAST BEGIN: v31.0, episode 5 chapter 3: Desmond, Pim, Auntie Lily, the voice note (masters/v31.0/voices/install.py) */
   'ds53k1', 'ds53u1', 'ds53u2', 'ds53f1', 'ds53d1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'ds53l1',
   'pm53A1', 'pm53A2', 'ds53A1', 'ds53A2', 'ds53A4', 'ds53A5', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1',
-  'ly53B3', 'ds53C1', 'pm53C1', 'ds53D1', 'ds53D2', 'ds53D3', 'ly53D1',
+  'ly53B4', 'ds53B1', 'ly53B3', 'ds53C1', 'pm53C1', 'ds53D1', 'ds53D4', 'pm53D1', 'ds53D5',
   /* E5C3 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
@@ -20930,11 +20930,11 @@ const STING_SAMPLE = {
   zv53l2: ['zv53l2', 1], zv53A1: ['zv53A1', 1], pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1],
   zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1], zv53A3: ['zv53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1],
   zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1],
-  ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], zv53B1: ['zv53B1', 1], ly53B3: ['ly53B3', 1], zv53B2: ['zv53B2', 1],
-  ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1],
-  zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], ds53D2: ['ds53D2', 1], zv53D2: ['zv53D2', 1],
-  ds53D3: ['ds53D3', 1], ly53D1: ['ly53D1', 1], zv53D3: ['zv53D3', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1],
-  zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
+  ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], ly53B4: ['ly53B4', 1], ds53B1: ['ds53B1', 1], ly53B3: ['ly53B3', 1],
+  zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1],
+  zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], zv53D2: ['zv53D2', 1],
+  ds53D4: ['ds53D4', 1], zv53D4: ['zv53D4', 1], pm53D1: ['pm53D1', 1], ds53D5: ['ds53D5', 1], zv53D3: ['zv53D3', 1],
+  zv53A: ['zv53A', 1], zv53B: ['zv53B', 1], zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
   /* E5C3 VOICES END */
   /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
   u53amulet: ['u53amulet', 1],      // fx, 2.57 s, cue ~0.8: his LP Phiboon amulet put on: BLOW appears (R34); its hit at 0.06 s
@@ -20970,7 +20970,7 @@ const STING_SAMPLE = {
   u53mendA: ['u53mendA', 1],        // music, 59.96 s (R14: a passage of its own heard twice, so it runs under the whole ending), cue ~0.7: M5 ending A (relief, dawn)
   u53mendB: ['u53mendB', 1],        // music, 63.36 s (R14: a passage of its own heard twice, so it runs under the whole ending), cue ~0.7: M6 ending B (tender, tired)
   u53mendC: ['u53mendC', 1],        // music, 50.01 s, cue ~0.7: M7 ending C (cold, shaken)
-  u53mendD: ['u53mendD', 1],        // music, 50.01 s, cue ~0.7: M8 ending D (R36: the bad ending: resolve, a false calm, the blow, a hollow cold morning)
+  u53mendD: ['u53mendD', 1],        // music, 48.01 s, cue ~0.7: M8 ending D (R36: the bad ending: resolve, a false calm, the blow, a hollow cold morning)
   u53mlift: ['u53mlift', 1],        // music, 20.01 s, cue ~0.7: M4 The Lift: one low note under the decision
   u53moto: ['u53moto', 1],          // copy, 3.32 s, cue ~0.8: a motorbike passing (the opening's street)
   u53motor: ['u53motor', 1],        // copy, 5.01 s, cue ~0.8: the lift's motor starting
