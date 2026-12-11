@@ -142,12 +142,13 @@
   "#evGate .garch",
   "#evGate .ggauge",
   "#evSurface .sgauge",
-  "#evSurface .sgoal"
+  "#evSurface .sgoal",
+  ".cBtn.cMid"
  ],
  "fit": [
   {
    "id": "buttons",
-   "items": ".soundBtn",
+   "items": ".soundBtn:not(.cMid)",
    "band": "flow"
   },
   {

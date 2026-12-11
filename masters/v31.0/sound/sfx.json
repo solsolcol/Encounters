@@ -57,11 +57,12 @@
  },
  {
   "name": "u53chant",
-  "secs": 12,
+  "secs": 21,
   "loop": true,
-  "takes": 4,
+  "takes": 2,
   "family": "loop",
-  "where": "THE CHANT THROUGH HIM: his wordless chant (the door film, BACK AWAY): refused where a transcriber writes words"
+  "where": "THE CHANT THROUGH HIM (R24: \"a soft whispering murmur that cannot make out the words in a thep language\"): his own voice whispering the Thep language (the door film, BACK AWAY); the old wordless chant's four takes in raw/old",
+  "prompt": "TTS eleven_v4, Brian Nguyen (bP8FJDHmWVEgXJDitdQd), stability 0.6, similarity 0.9: [whispering] Saruem... saruem, sawiang thila. Ruunga nureh... ngarueh tosa, khalim moreh. Iya... saruem, sawiang thila, ruunga, ruunga nureh. Tosa iya... khalim moreh, sawiang... thila. Saruem... saruem, ngarueh tosa... ruunga nureh. (the Thep language of episode 5 chapter 2's whispers)"
  },
  {
   "name": "u53bang",
@@ -153,5 +154,23 @@
   "family": "fx",
   "where": "BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away)",
   "prompt": "A dark spirit appearing suddenly in a quiet hotel corridor at night: a short cold breathy rush of air swelling in, a low hollow pressure thump, and a faint airy hiss trailing off. About one second. Close, eerie, no words, no voice, no music."
+ },
+ {
+  "name": "u53wail",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY",
+  "prompt": "A female spirit's long, mournful, ghostly wail in a dark hotel corridor at night: a breathy, wordless, unearthly woman's voice rising and falling, cold and hollow, with a faint airy echo. No words, no music."
+ },
+ {
+  "name": "u53shriek",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the entity blown back (R24: \"It should react with a sound everytime it gets blown back\"), its pitch varied a little each time",
+  "prompt": "A female ghost recoiling as she is driven back: a short, sharp, anguished wordless wail that breaks into a hiss and fades, eerie and close, in a quiet hotel corridor. No words, no music."
  }
 ]

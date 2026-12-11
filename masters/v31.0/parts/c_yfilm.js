@@ -25,7 +25,10 @@
     /* his hands are never drawn in a film (every shot is his eyes, and no hand of his is shown: R17): the hands' own scene
        hidden on every frame of a film (the engine shows it again after one) */
     function noHands() { const A = F1.api; if (A && A.handsRoot) A.handsRoot.visible = false; }
-    function stubFilm(name, keys, looks, onFrame) {
+    /* (R24: `post`, laid on the lens AFTER the track has written it (the door's shake, a function of the clock like everything
+       else: the track writes the lens whole each frame, so nothing is left behind); `onEnd`, what the film gives back as it
+       ends) */
+    function stubFilm(name, keys, looks, onFrame, post, onEnd) {
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); },
         frame(t) {
@@ -34,11 +37,12 @@
           f1Look(lk);
           if (onFrame) onFrame(t);
           f1Track(t, keys);
+          if (post) post(t);
           f1Levels();
         },
         /* (what a film pressed or lifted is given back as it ends: the pressure, the curtains) */
         end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.curtainsAt(n, 0); chatOff();
-                card508.visible = false; }
+                card508.visible = false; if (onEnd) onEnd(); }
       };
     }
 
@@ -124,6 +128,51 @@
       else { k = smo(c01((t - C.off) / (C.gone - C.off))); x = hx + (ex - hx) * k; y = hy + (ey - hy) * k; z = hz + (ez - hz) * k; rx = 0.5 * k; rz = 0.06 + 0.2 * k; }
       g.position.set(x, y, z); g.rotation.set(rx, -side * Math.PI / 2, rz, 'YXZ'); g.visible = true;
     }
+    /* (R24) THE DOOR'S FILM IN SPIRIT VISION, Chad's words: "When player opens the door, the push back effect needs to be more
+       dramatic, spirit vision automatically opens for a split second showing the black and red smoke entity rushing out
+       towards the player and pushing him back, before the spirit vision closes, and goes into the gameplay mode. When player
+       gets pushed back, it should have sanity damage, screen shake, red vignette effect". His sight held open on the film's
+       clock (kit.vision({ r }): out from his eyes in 0.3 s, held, closing over its last 0.25: T.visOn to T.visOff, z_tail.js),
+       its own opening and closing heard there; the dark in the doorway; the thing itself coming out of the room, through the
+       doorway and at the lens, black and red and widening, reaching him at T.hit and on through him for a quarter of a
+       second as he is shoved back. Every part a function of the film's clock: the wave's reach handed to the puffs as the
+       clock gives it, never read back from the engine */
+    const VISF = 9;   // (metres: as far down the corridor as his sight goes in this moment)
+    function visFilmR(t, T) {
+      if (!(t >= T.visOn && t < T.visOff)) return 0;
+      const a = c01((t - T.visOn) / 0.3), b = 1 - c01((t - (T.visOff - 0.25)) / 0.25);
+      return VISF * Math.min(1 - (1 - a) * (1 - a), b);
+    }
+    function svDoorFilm(t, T, D, eye) {
+      const r = visFilmR(t, T);
+      if (kit && kit.vision) { if (r > 0) kit.vision({ r, moving: true }); else { const q = kit.vision(); if (q && q.held) kit.vision(null); } }
+      if (!SV.g) return false;
+      const on = r > 0.01;
+      SV.g.visible = on;
+      if (!on) return false;
+      camera.updateMatrixWorld(); camera.getWorldPosition(_svE);
+      const v = { r };
+      doorPuffs(D, false, t, v, 1);
+      const P0 = { x: D.x + 1.1, z: D.z - 0.15 }, P1 = { x: D.x - 0.1, z: D.z + 0.05 }, P2 = { x: eye[0] + 0.05, z: eye[2] + 0.1 }, P3 = { x: eye[0], z: eye[2] + 1.4 };
+      const t0 = T.visOn + 0.05, t1 = T.force + 0.12, t2 = T.hit, t3 = T.hit + 0.28;
+      let at = null, k = 0, sw = 1;
+      if (t >= t0 && t < t1) { const u = smo(c01((t - t0) / (t1 - t0))); at = { x: P0.x + (P1.x - P0.x) * u, z: P0.z + (P1.z - P0.z) * u }; k = 0.6 + 0.4 * u; }
+      else if (t >= t1 && t < t2) { const u = c01((t - t1) / (t2 - t1)), e = u * u; at = { x: P1.x + (P2.x - P1.x) * e, z: P1.z + (P2.z - P1.z) * e }; k = 1; sw = 1 + 0.9 * e; }
+      else if (t >= t2 && t < t3) { const u = c01((t - t2) / (t3 - t2)); at = { x: P2.x + (P3.x - P2.x) * u, z: P2.z + (P3.z - P2.z) * u }; k = 1 - u; sw = 1.9; }
+      entityAt(at, k, t, v, sw);
+      for (const f of SV.breath) f.sp.visible = false;
+      return true;
+    }
+    /* (R24) his breath at the film's blow, gold, his sight shut by then: from the blow's own key toward the doorway */
+    function goldFilm(t, T, from, to) {
+      if (!SV.gw) return;
+      const B = t - T.blow;
+      if (!(B >= 0 && B < 1.25)) { SV.gw.visible = false; return; }
+      SV.bo.set(from[0], from[1], from[2]); SV.bd.set(to[0] - from[0], 0, to[2] - from[2]);
+      if (SV.bd.lengthSq() < 1e-4) SV.bd.set(0, 0, -1); SV.bd.normalize();
+      camera.updateMatrixWorld(); camera.getWorldPosition(_svE);
+      SV.gw.visible = true; breathLay(SV.gold, goldPut, B, 0.42);
+    }
     function picDoor(T) {
       const D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) }, A = STATION.retreat.at;
       const eye0 = [FL5.x - 0.15, EYE, D.z + 1.1], at0 = [D.x + 0.2, 1.25, D.z];
@@ -137,14 +186,26 @@
         keyAt(T.open - 0.5, 'door508', eye0, atR, { fp: 58, fd: 50, hold: [[RD.x, RD.y, RD.z, 0.16]] }),
         keyAt(T.open + 0.4, 'door508', eye0, at0, { fp: 62, fd: 52 }),
         keyAt(T.open + 1.4, 'door508', eye0, [D.x + 1.0, 1.2, D.z - 0.1], { fp: 62, fd: 52 }),
+        /* (R24: the lens held as it comes out of the doorway at him, following it out; shoved back hard at the moment it hits) */
         keyAt(T.force, 'door508', [eye0[0], eye0[1], eye0[2] + 0.15], [D.x + 1.2, 1.25, D.z - 0.3], { fp: 64, fd: 54 }),
-        keyAt(T.force + 0.6, 'shoved', eyeBack, [D.x + 0.6, 1.4, D.z], { fp: 70, fd: 60 }),
+        keyAt(T.hit, 'door508', [eye0[0], eye0[1], eye0[2] + 0.2], [D.x + 0.5, 1.35, D.z - 0.1], { fp: 66, fd: 56 }),
+        keyAt(T.hit + 0.45, 'shoved', eyeBack, [D.x + 0.6, 1.4, D.z], { fp: 72, fd: 62 }),
         keyAt(T.chant, 'chanting', [eyeBack[0], eyeBack[1], eyeBack[2] - 0.3], [D.x + 0.5, 1.3, D.z], { fp: 58, fd: 48 }),
         keyAt(T.blow, 'blow', [eyeBack[0], eyeBack[1], eyeBack[2] - 0.6], [D.x + 0.6, 1.25, D.z], { fp: 56, fd: 46 }),
         keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 3, 1.3, A.z - Math.cos(A.ry) * 3], { fp: 72, fd: 72 })
       ];
+      const blowEye = [eyeBack[0], eyeBack[1], eyeBack[2] - 0.6], blowAt = [D.x + 0.6, 1.25, D.z];
+      /* (R24: the shake as it hits him, on the lens after its track: a roll and a tip, dying over 0.9 s) */
+      const post = (t) => { const [r, p] = shakeOf(t - T.hit, 0.075, 0.9); if (r || p) { camera.rotation.z += r; pitch.rotation.x += p; } };
+      const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false;
+                            if (kit && kit.vision) { const q = kit.vision(); if (q && q.held) kit.vision(null); } };
       return stubFilm('door', keys, [[0, 'HALL']], (t) => {
         standF(cast.desmond, FL5.x - 0.5, D.z + 3.4, Math.PI - 0.2, t); hideF(cast.pim); hideF(cast.lily);
+        /* (R24) his sight forced open on it as it comes out at him; the red edge as it hits; his breath gold at the blow */
+        const visNow = svDoorFilm(t, T, D, [eye0[0], eye0[1], eye0[2] + 0.2]);
+        EDGE.film = true; edgeK(edgeOf(t - T.hit, 0.95), visNow);
+        goldFilm(t, T, blowEye, blowAt);
+        if (t >= T.zv53e1) back.firstSaid = true;                  // (his line on first seeing it: said here, not again in play)
         cardF(t, RD, sideR); WORLD.doorLed(5, 508, t >= CARD53.beep && t < T.open + 2.6);
         WORLD.doorOpen(5, 508, smo(c01((t - T.open) / 1.4)));
         /* the curtains lifting, then blown out with the force; still again after the blow, lifting once more at the end */
@@ -158,9 +219,10 @@
           if (t >= T.gather) k = Math.min(k, 0.4 + 0.6 * (1 - c01((t - T.gather) / 1.2)) * (tz < D.z + 3 ? 0.3 : 1));
           WORLD.tubeK(5, i, k); }
         /* the pressure in from the picture's edges (the eighty-first seam, asked by the film), easing after the blow */
-        if (kit && kit.press) kit.press(c01((t - T.force) / 0.4) * (1 - 0.7 * c01((t - T.blow) / 0.6)) * (t < T.end - 0.4 ? 0.7 : 0.3), { cine: true });
+        /* (R24: pressed in the moment it hits him) */
+        if (kit && kit.press) kit.press(c01((t - (T.hit - 0.05)) / 0.25) * (1 - 0.7 * c01((t - T.blow) / 0.6)) * (t < T.end - 0.4 ? 0.7 : 0.3), { cine: true });
         WORLD.liftDoors(5, 0); WORLD.liftNum('G');
-      });
+      }, post, onEnd);
     }
 
     /* ================================================================ THE LIFT (the plan's 5, beat 7; its clock LF53 is

@@ -145,7 +145,7 @@ for n, o in PICKS.items():
     if n.startswith('_') or o.get('kind') == 'notmade': continue   # (v30.0: the voices' record and the sounds not made)
     if o.get('retired') and not only: continue                    # (a retired sound is not made again unless named)
     k = o['kind']; src = (os.path.join(R, 'raw', o['take'] + '.mp3') if os.path.exists(os.path.join(R, 'raw', o['take'] + '.mp3')) else os.path.join(os.environ.get('RAW', ''), o['take'] + '.mp3')) if o.get('take') else None
-    af = o.get('af'); fc = HARM if o.get('harm') else None
+    af = o.get('af'); fc = HARM if o.get('harm') else o.get('fc')   # (R24: an effect or loop may name its own graph, its `fc`)
     if o.get('tail'):   # (v29.0) a take that ends on its own sound: its last `tail` s faded out (an end on signal is refused, v25.5)
         tf = f"areverse,afade=t=in:d={o['tail']},areverse,apad=pad_dur=0.04"; af = f'{af},{tf}' if af else tf
         if fc: fc = fc + ',' + tf

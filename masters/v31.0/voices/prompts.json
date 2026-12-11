@@ -493,5 +493,13 @@
   "prompt": "[tired] Finally back in my room, time to take a shower and turn in early tonight..",
   "say": "Finally back in my room, time to take a shower and turn in early tonight..",
   "why": "R20 (11 Dec 2026): his own words, the first letter capitalised; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53e1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] For the first time, I'm not able to make out fully what it is.",
+  "say": "For the first time, I'm not able to make out fully what it is.",
+  "why": "R24 (11 Dec 2026): his words, \"something like 'for the first time, i'm not able to make out fully what it is'\", used as he wrote them (the first letter and the I'm capitalised); eleven_v3 as all his lines"
  }
 }

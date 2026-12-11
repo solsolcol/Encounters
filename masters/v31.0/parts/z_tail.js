@@ -56,9 +56,12 @@
   const DR53 = (() => {
     /* (R20: the key a card: the door opens at 2.55 s, after the card is held to the reader (c_yfilm.js CARD53: the tap at
        0.9, the beep and the lamp at 1.05, the bolt at 2.07) and the lever's turn) */
-    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.2], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
+    /* (R24: his sight forced open for a moment as it comes out at him, T.visOn to T.visOff; it hits him at T.hit; his first
+       line on seeing it, "For the first time, I'm not able to make out fully what it is.", once the shove has settled) */
+    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.7], ['zv53e1', 0.5], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
                        ['@gather'], [1.8], ['@stop']]);
     T.end = T.stop + 0.2;
+    T.visOn = T.force - 0.18; T.hit = T.force + 0.42; T.visOff = T.force + 0.95;
     return T;
   })();
   function filmDoor(c, s, api) {
@@ -67,14 +70,25 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     sfx(0.85, 'u53card', 0.6);                                               // (R20) the card on the reader: tap, beep, the lock's motor, the bolt
     sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lever, the door swinging in
+    sfx(T.visOn, 'u53vison', 0.75);                                         // (R24) his sight forced open as it comes
     sfx(T.force - 0.15, 'u53rush', 0.85);                                    // THE FORCE: it comes out of the room at him
+    sfx(T.visOn + 0.05, 'u53wail', 0.9);                                    // (R24) its own voice: a woman's wail, rushing at him
     sfx(T.force, 'u53roar', 0.7);
+    sfx(T.hit, 'u53hit', 0.95);                                              // (R24) it hits him: the shove
+    sfx(T.visOff - 0.25, 'u53visoff', 0.6);                                  // (R24) and his sight closes again
+    /* (R24) what the hit costs: Sanity (never under 25 from it, as in play), and the phone buzzed */
+    step(T.hit, () => { const K = api.kit; if (!K) return;
+      const san = K.stat ? K.stat('sanity') : NaN;
+      if (K.award && Number.isFinite(san) && san > 25) K.award('sanity', -Math.min(6, san - 25));
+      if (K.buzz) K.buzz([90, 40, 140]); });
     sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)
     sfx(T.force + 0.4, 'u53heart', 0.6);
+    sfx(T.zv53e1, 'zv53e1', 1);                                              // (R24) "For the first time, I'm not able to make out fully what it is."
     sfx(T.zv53d1, 'zv53d1', 1);                                              // "It did not welcome me. It was chasing me away."
-    sfx(T.chant, 'u53chant', 0.8);                                           // the chant through him (wordless; not captioned: the plan's 11)
+    sfx(T.chant, 'u53chant', 0.6);                                           // the chant through him (R24: a soft whispered murmur; wordless, never captioned)
     sfx(T.blow, 'u53blow', 0.9);                                             // he blows
     sfx(T.blow + 0.2, 'u53push', 0.75);                                      // and it is pushed back
+    sfx(T.blow + 0.15, 'u53shriek', 0.8);                                    // (R24) its cry as it is thrown back
     sfxFade(T.gather, T.end, 'u53roar');                                     // (play's own beds take over: c_play.js bedsTick)
     sfxFade(T.gather, T.end, 'u53chant');
     sfx(T.zv53d2, 'zv53d2', 1);                                              // "I was not choosing the words; they simply came out."

@@ -1044,6 +1044,29 @@ body.inplay .cBtn.hide{display:none}
 .cBtn.on{border-color:#FFFFFF;box-shadow:0 0 16px rgba(255,255,255,.45)}
 .cBtn.urge{animation:visUrgeOpen 1.15s ease-in-out infinite}
 .cBtn.nope{animation:visHeldTap .38s ease-out}
+/* v31.0 · THE EIGHTY-SIXTH SEAM: A CHAPTER BUTTON IN THE MIDDLE (kit.button(id, { mid: true })). Chad, R24 of episode 5
+   chapter 3 (11 Dec 2026): "the blowing should not be a button on the right, it should be in the middle of the screen,
+   slightly more bottom aligned. Make the blowing effect more golden." The fight's call's place (the seventieth seam: the
+   middle, a little below its centre), for a chapter's own button: larger, gold, its word under its icon; out of the round
+   buttons' column (the registry's flow row passes it by, `fixed` keeps it where it stands, the eye does not come down for
+   it). Its ring, its wait and its ask (`urge`, beating gold) as a chapter button's. Absent, no button is touched (cbtnPaint
+   sets the class only for a button that asks) */
+.cBtn.cMid{left:50%;right:auto;top:64%;bottom:auto;width:84px;height:84px;margin:-42px 0 0 -42px;z-index:11;
+  border:2px solid #FFE3A0;background:radial-gradient(circle at 50% 40%,rgba(255,232,170,.30),rgba(206,150,48,.26) 46%,rgba(36,24,8,.62));
+  box-shadow:0 0 18px 4px rgba(255,200,90,.42),0 2px 10px rgba(0,0,0,.5)}
+.cBtn.cMid .cbIco{width:40px;height:40px;filter:drop-shadow(0 0 5px rgba(255,224,150,.95))}
+.cBtn.cMid .cbRing{inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px)}
+.cBtn.cMid .cbTrack{stroke:rgba(40,26,6,.5)}
+.cBtn.cMid .cbArc{stroke:#FFE7A6;filter:drop-shadow(0 0 4px rgba(255,220,140,.9))}
+.cBtn.cMid .invLabel{display:flex;right:auto;left:50%;top:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;
+  border-color:rgba(255,222,150,.55);color:#FFF0CC;font-size:.78rem;letter-spacing:.12em}
+body:not(.finePtr) .cBtn.cMid .invLabel kbd{display:none}
+.cBtn.cMid.urge{border-color:#FFF2C8;animation:cMidUrge 1s ease-in-out infinite}
+@keyframes cMidUrge{0%,100%{transform:scale(1);box-shadow:0 0 18px 4px rgba(255,204,96,.5),0 2px 10px rgba(0,0,0,.5)}
+  50%{transform:scale(1.09);box-shadow:0 0 40px 16px rgba(255,214,110,.9),0 2px 10px rgba(0,0,0,.5)}}
+.cBtn.cMid.on:not(.urge){border-color:#FFE9B4;box-shadow:0 0 24px 8px rgba(255,210,110,.6),0 2px 10px rgba(0,0,0,.5)}
+.cBtn.cMid.nope{animation:visHeldTap .38s ease-out}
+@media (max-height:500px){.cBtn.cMid{top:60%;width:70px;height:70px;margin:-35px 0 0 -35px}.cBtn.cMid .cbIco{width:32px;height:32px}}
 @media (max-width:640px){
   .tagMain{width:80px;height:80px;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 56px)}
   .tag3{width:60px;height:60px;right:calc(max(16px,env(safe-area-inset-right)) + 94px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 66px)}
@@ -1812,28 +1835,30 @@ body.evbrief .soundBtn{visibility:hidden!important}
    the eye's button (shut, then open and glowing) and BLOW's (a faint ring). A fingertip taps the eye open; a dark violet
    shape pops up in the corridor, gone, again nearer, gone, again close by the figure; the fingertip taps BLOW, a pale
    white-blue breath goes out and the shape is thrown back to the door; the eye is tapped shut and the figure backs toward
-   the lift; once more, and the figure reaches the lift */
+   the lift; once more, and the figure reaches the lift. R24 (Chad, 11 Dec 2026: BLOW "in the middle of the screen, slightly
+   more bottom aligned"; the thing "some sort of red and black smoke entity"; the blow "more golden"): BLOW's ring in the
+   middle under the corridor, gold; the shape black and red; the breath gold */
 #evDemo.blow .dyc,#evDemo.blow .dyd,#evDemo.blow .dyl,#evDemo.blow .dyv,#evDemo.blow .dym,#evDemo.blow .dyb,#evDemo.blow .dyf,#evDemo.blow .dye,#evDemo.blow .dyw{display:block}
 #evDemo .dyc{position:absolute;left:8px;top:20px;width:204px;height:24px;border-radius:3px;background:rgba(34,30,44,.85);
   box-shadow:inset 0 0 0 1px rgba(160,150,190,.35)}
 #evDemo .dyd{position:absolute;left:8px;top:22px;width:5px;height:20px;border-radius:1px;background:rgba(10,6,16,.95);
-  box-shadow:0 0 6px rgba(120,60,170,.7)}
+  box-shadow:0 0 6px rgba(170,24,20,.75)}
 #evDemo .dyl{position:absolute;left:200px;top:22px;width:10px;height:20px;border-radius:1px;
   background:linear-gradient(90deg,rgba(200,200,210,.85) 0 45%,rgba(30,30,40,.9) 45% 55%,rgba(200,200,210,.85) 55%)}
 #evDemo .dyv{position:absolute;left:12px;top:20px;width:26px;height:24px;border-radius:40%;
-  background:radial-gradient(ellipse at 50% 50%,rgba(20,6,30,.95) 0 35%,rgba(110,50,160,.6) 62%,transparent 76%);
+  background:radial-gradient(ellipse at 50% 50%,rgba(14,2,2,.96) 0 32%,rgba(165,18,14,.7) 60%,transparent 76%);
   opacity:0;animation:dyV 6.4s linear infinite}
 #evDemo .dym{position:absolute;left:96px;top:27px;width:10px;height:10px;border-radius:50%;background:#EDE8F4;
   box-shadow:0 0 6px rgba(255,255,255,.5);animation:dyM 6.4s ease-in-out infinite}
 #evDemo .dym::after{content:"";position:absolute;left:-5px;top:4px;width:5px;height:2px;background:#EDE8F4;border-radius:1px}
 #evDemo .dyb{position:absolute;left:70px;top:23px;width:26px;height:18px;border-radius:50%;
-  background:radial-gradient(ellipse at 100% 50%,rgba(225,240,255,.95) 0 25%,rgba(170,205,255,.55) 55%,transparent 75%);
+  background:radial-gradient(ellipse at 100% 50%,rgba(255,236,170,.97) 0 25%,rgba(255,190,70,.6) 55%,transparent 75%);
   opacity:0;animation:dyB 6.4s ease-out infinite}
 #evDemo .dye{position:absolute;left:175px;top:48px;width:22px;height:12px;border-radius:50%;
   background:radial-gradient(circle at 50% 50%,rgba(20,8,30,.95) 0 22%,rgba(170,120,230,.92) 24% 42%,rgba(235,228,245,.92) 44%);
   transform:scaleY(.15);opacity:.55;animation:dyE 6.4s ease-in-out infinite}
-#evDemo .dyw{position:absolute;left:150px;top:46px;width:16px;height:16px;border-radius:50%;box-sizing:border-box;
-  border:1.5px solid rgba(240,236,224,.42)}
+#evDemo .dyw{position:absolute;left:102px;top:46px;width:16px;height:16px;border-radius:50%;box-sizing:border-box;
+  border:1.5px solid rgba(255,214,120,.7);box-shadow:0 0 6px rgba(255,200,90,.35)}
 #evDemo .dyf{position:absolute;left:150px;top:46px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.92);
   box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px rgba(255,255,255,.5);opacity:0;animation:dyF 6.4s ease-in-out infinite}
 @keyframes dyV{0%,11%{transform:translateX(8px);opacity:0}12%,18%{transform:translateX(8px);opacity:.95}19%{transform:translateX(8px);opacity:0}
@@ -1850,14 +1875,14 @@ body.evbrief .soundBtn{visibility:hidden!important}
   97%,100%{transform:scaleY(.15);opacity:.55;box-shadow:none}}
 @keyframes dyF{0%,4%{opacity:0;transform:translateX(28px) scale(1)}5%{opacity:.95;transform:translateX(28px) scale(1)}7%{transform:translateX(28px) scale(.8)}
   9%{opacity:.95;transform:translateX(28px) scale(1)}10%{opacity:0;transform:translateX(28px) scale(1)}
-  36%{opacity:0;transform:translateX(0) scale(1)}38%{opacity:.95;transform:translateX(0) scale(1)}40%{transform:translateX(0) scale(.8)}
-  42%{opacity:.95;transform:translateX(0) scale(1)}43%{opacity:0;transform:translateX(0) scale(1)}
+  36%{opacity:0;transform:translateX(-48px) scale(1)}38%{opacity:.95;transform:translateX(-48px) scale(1)}40%{transform:translateX(-48px) scale(.8)}
+  42%{opacity:.95;transform:translateX(-48px) scale(1)}43%{opacity:0;transform:translateX(-48px) scale(1)}
   48%{opacity:0;transform:translateX(28px) scale(1)}49%{opacity:.95;transform:translateX(28px) scale(1)}51%{transform:translateX(28px) scale(.8)}
   53%{opacity:.95;transform:translateX(28px) scale(1)}54%{opacity:0;transform:translateX(28px) scale(1)}
   65%{opacity:0;transform:translateX(28px) scale(1)}66%{opacity:.95;transform:translateX(28px) scale(1)}68%{transform:translateX(28px) scale(.8)}
   70%{opacity:.95;transform:translateX(28px) scale(1)}71%{opacity:0;transform:translateX(28px) scale(1)}
-  83%{opacity:0;transform:translateX(0) scale(1)}84%{opacity:.95;transform:translateX(0) scale(1)}86%{transform:translateX(0) scale(.8)}
-  88%{opacity:.95;transform:translateX(0) scale(1)}89%,100%{opacity:0;transform:translateX(0) scale(1)}}
+  83%{opacity:0;transform:translateX(-48px) scale(1)}84%{opacity:.95;transform:translateX(-48px) scale(1)}86%{transform:translateX(-48px) scale(.8)}
+  88%{opacity:.95;transform:translateX(-48px) scale(1)}89%,100%{opacity:0;transform:translateX(-48px) scale(1)}}
 /* v30.0 · tug — THE TUG OF WAR (the eighty-third seam): a rope of light between a fingertip (right) and a glowing knot
    (left, out of a dark source); the fingertip presses and holds and the knot is drawn toward it, the rope taut; the rope
    darkens and trembles (the warning), the fingertip lifts, a gold ring bursts at it (let go in time), and the knot is yanked

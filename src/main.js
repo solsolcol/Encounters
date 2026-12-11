@@ -12626,7 +12626,7 @@ function kitButton(id, o) {
   let b = cbtn.get(id);
   if (!b) { b = { id, o: {}, el: null, sig: '', gone: false, presses: 0, icoOf: undefined }; cbtn.set(id, b); }
   b.gone = false;
-  for (const k of ['icon', 'label', 'key', 'wait', 'pulse', 'locked', 'hidden', 'on', 'onPress', 'down']) if (k in o) b.o[k] = o[k];
+  for (const k of ['icon', 'label', 'key', 'wait', 'pulse', 'locked', 'hidden', 'on', 'onPress', 'down', 'mid']) if (k in o) b.o[k] = o[k];
   return true;
 }
 /* the width of a chapter button's word as the stylesheet draws it at full size: bold 10 px in the HUD's face, each
@@ -12665,33 +12665,40 @@ function cbtnPaint() {
   /* (21 Nov, measured: e4c5eyeask) the chapter's buttons stand ABOVE the eye, where the eye stood: the eye comes down a row
      for each (shell.html, body.hasCBtn and --cbtnN), so its ask hangs below it in free space and never over a button */
   const base = 168 + (document.body.classList.contains('hasTorch') ? 56 : 0);
-  const nb = [...cbtn.values()].filter(b => !b.gone).length;
+  /* (v31.0, the eighty-sixth seam: a button asked `mid` stands in the middle of the screen, a little low, out of this
+     column: it is neither counted among the rows the eye comes down for nor given a place in it) */
+  const nb = [...cbtn.values()].filter(b => !b.gone && !b.o.mid).length;
   if (nb !== cbtnRows) { cbtnRows = nb; document.body.style.setProperty('--cbtnN', String(nb)); }
   let i = 0;
   for (const b of [...cbtn.values()]) {
     if (b.gone) { if (b.el) b.el.remove(); cbtn.delete(b.id); continue; }
     if (!b.el) cbtnMake(b);
     const o = b.o, hidden = !!o.hidden, wait = Math.max(0, Math.min(1, +o.wait || 0));
-    const label = o.label == null ? '' : String(o.label), kn = tagKeyName(o.key), top = base + 56 * i;
+    const label = o.label == null ? '' : String(o.label), kn = tagKeyName(o.key), mid = !!o.mid, top = mid ? -1 : base + 56 * i;
     if (b.icoOf !== o.icon) { b.icoOf = o.icon; b.ico.textContent = ''; if (o.icon) b.ico.appendChild(evIconNode(o.icon, 'cbIcoIn')); }
     const sig = top + '|' + label + '|' + kn + '|' + (hidden ? 1 : 0) + (o.pulse ? 1 : 0) + (o.locked ? 1 : 0) + (o.on ? 1 : 0) + '|' + wait.toFixed(3);
     if (sig !== b.sig) {
       b.sig = sig;
       const cl = b.el.classList;
       /* (v30.0: in the HUD's units, as the stylesheet's own buttons are after the build's rewrite; --u is 1px at full size) */
-      b.el.style.top = 'calc(max(calc(14 * var(--u,1px)),env(safe-area-inset-top)) + calc(' + top + ' * var(--u,1px)))';
+      if (mid) { b.el.style.removeProperty('top'); cl.add('cMid'); }
+      else { cl.remove('cMid'); b.el.style.top = 'calc(max(calc(14 * var(--u,1px)),env(safe-area-inset-top)) + calc(' + top + ' * var(--u,1px)))'; }
       cl.toggle('hide', hidden); cl.toggle('urge', !!o.pulse && !o.locked); cl.toggle('locked', !!o.locked);
       cl.toggle('on', !!o.on); cl.toggle('waiting', wait > 0.0005);
       b.ico.setAttribute('data-l', label.slice(0, 6));
       /* (v30.0, build 38: the word fitted to its circle. Its width at full size is measured (the same face, weight and
          letter spacing the stylesheet draws it in) against the 33 px a 46 px button has inside its ring) */
-      { const w6 = label.slice(0, 6), k6 = w6 ? Math.min(1, 33 / Math.max(1, cbtnWordW(w6))) : 1; if (k6 < 0.995) b.ico.style.setProperty('--lblK', k6.toFixed(3)); else b.ico.style.removeProperty('--lblK'); }
+      { const w6 = label.slice(0, 6), k6 = w6 ? Math.min(1, (mid ? 60 : 33) / Math.max(1, cbtnWordW(w6))) : 1; if (k6 < 0.995) b.ico.style.setProperty('--lblK', k6.toFixed(3)); else b.ico.style.removeProperty('--lblK'); }
       b.lt.textContent = label; b.lk.textContent = kn; b.el.setAttribute('aria-label', label || b.id);
       b.arc.style.strokeDashoffset = (135.09 * wait).toFixed(2);     // full when ready; the wait eats it from the top
     }
-    if (!hidden) i++;
+    if (!hidden && !mid) i++;
   }
-  if (!cbtnShown && cbtn.size) { cbtnShown = true; document.body.classList.add('hasCBtn'); }
+  /* (v31.0: where a button stands in the middle, the column's mark, which moves the eye down and narrows the objective,
+     only while a button stands in the column; a chapter with none in the middle is as it always was) */
+  if (![...cbtn.values()].some(b => b.o.mid)) { if (!cbtnShown && cbtn.size) { cbtnShown = true; document.body.classList.add('hasCBtn'); } }
+  else { const inCol = [...cbtn.values()].some(b => !b.gone && !b.o.mid);
+    if (inCol !== cbtnShown) { cbtnShown = inCol; document.body.classList.toggle('hasCBtn', inCol); } }
 }
 function cbtnNope(b) { if (b.el) { b.el.classList.remove('nope'); void b.el.offsetWidth; b.el.classList.add('nope'); } }
 function cbtnPress(b, by) {
@@ -15171,9 +15178,9 @@ const ADULT_TAKES = new Set([
   'zv52s3', 'zv52s4',
   /* E5C2 ADULT END */
   /* E5C3 ADULT BEGIN: v31.0, episode 5 chapter 3 (masters/v31.0/voices/install.py) */
-  'zv53o1', 'zv53o2', 'zv53o3', 'zv53r1', 'zv53k1', 'zv53u1', 'zv53d1', 'zv53d2', 'zv53l1', 'zv53l2',
-  'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B1', 'zv53B2', 'zv53C1', 'zv53C2',
-  'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D',
+  'zv53o1', 'zv53o2', 'zv53o3', 'zv53r1', 'zv53k1', 'zv53u1', 'zv53d1', 'zv53d2', 'zv53e1', 'zv53l1',
+  'zv53l2', 'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B1', 'zv53B2', 'zv53C1',
+  'zv53C2', 'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D',
   /* E5C3 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -20911,16 +20918,16 @@ const STING_SAMPLE = {
   /* E5C3 VOICES BEGIN: v31.0, episode 5 chapter 3's voices (masters/v31.0/voices/install.py) */
   zv53o1: ['zv53o1', 1], zv53o2: ['zv53o2', 1], zv53o3: ['zv53o3', 1], ds53k1: ['ds53k1', 1], zv53r1: ['zv53r1', 1],
   zv53k1: ['zv53k1', 1], zv53u1: ['zv53u1', 1], ds53u1: ['ds53u1', 1], ds53u2: ['ds53u2', 1], ds53f1: ['ds53f1', 1],
-  zv53d1: ['zv53d1', 1], zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1], ds53b1: ['ds53b1', 1], ds53b2: ['ds53b2', 1],
-  ds53b3: ['ds53b3', 1], ds53b4: ['ds53b4', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1], zv53l2: ['zv53l2', 1],
-  zv53A1: ['zv53A1', 1], pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1], zv53A2: ['zv53A2', 1],
-  ds53A2: ['ds53A2', 1], zv53A3: ['zv53A3', 1], ds53A3: ['ds53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1],
-  zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1],
-  ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], zv53B1: ['zv53B1', 1], ly53B3: ['ly53B3', 1], zv53B2: ['zv53B2', 1],
-  ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1],
-  zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], ds53D2: ['ds53D2', 1], zv53D2: ['zv53D2', 1],
-  ds53D3: ['ds53D3', 1], ly53D1: ['ly53D1', 1], zv53D3: ['zv53D3', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1],
-  zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
+  zv53d1: ['zv53d1', 1], zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1], zv53e1: ['zv53e1', 1], ds53b1: ['ds53b1', 1],
+  ds53b2: ['ds53b2', 1], ds53b3: ['ds53b3', 1], ds53b4: ['ds53b4', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1],
+  zv53l2: ['zv53l2', 1], zv53A1: ['zv53A1', 1], pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1],
+  zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1], zv53A3: ['zv53A3', 1], ds53A3: ['ds53A3', 1], zv53A4: ['zv53A4', 1],
+  ds53A4: ['ds53A4', 1], zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1],
+  vn53B1: ['vn53B1', 1], ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], zv53B1: ['zv53B1', 1], ly53B3: ['ly53B3', 1],
+  zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1],
+  zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], ds53D2: ['ds53D2', 1],
+  zv53D2: ['zv53D2', 1], ds53D3: ['ds53D3', 1], ly53D1: ['ly53D1', 1], zv53D3: ['zv53D3', 1], zv53A: ['zv53A', 1],
+  zv53B: ['zv53B', 1], zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
   /* E5C3 VOICES END */
   /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
   u53appear: ['u53appear', 1],      // fx, 2.01 s, cue ~0.8: BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away); its hit at 0.23 s
@@ -20937,7 +20944,7 @@ const STING_SAMPLE = {
   u53btn: ['u53btn', 1],            // fx, 3.01 s, cue ~0.8: Desmond pressing the call button again and again (BACK AWAY); its hit at 1.95 s
   u53card: ['u53card', 1],          // fx, 2.49 s, cue ~0.8: a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card); its hit at 1.22 s
   u53cardput: ['u53cardput', 1],    // fx, 1.39 s, cue ~0.8: a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards); its hit at 0.59 s
-  u53chant: ['u53chant', 1],        // loop, 11.63 s, cue ~0.7: THE CHANT THROUGH HIM: his wordless chant (the door film, BACK AWAY): refused where a transcriber writes words (a loop)
+  u53chant: ['u53chant', 1],        // loop, 20.40 s, cue ~0.7: THE CHANT THROUGH HIM (R24: "a soft whispering murmur that cannot make out the words in a thep language"): his own voice whispering the Thep language (the door film, BACK AWAY) (a loop)
   u53click: ['u53click', 1],        // copy, 0.49 s, cue ~0.8: the lift's floor number clicking over
   u53ding: ['u53ding', 1],          // copy, 3.01 s, cue ~0.8: the lift's ding
   u53dog: ['u53dog', 1],            // copy, 3.01 s, cue ~0.8: a dog far off (the street at night)
@@ -20964,10 +20971,14 @@ const STING_SAMPLE = {
   u53push: ['u53push', 1],          // fx, 2.49 s, cue ~0.8: a rush pushed back (BACK AWAY); its hit at 0.89 s
   u53roar: ['u53roar', 1],          // loop, 11.63 s, cue ~0.7: THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C) (a loop)
   u53rush: ['u53rush', 1],          // fx, 2.89 s, cue ~0.8: a rush leaving the doorway (BACK AWAY); its hit at 1.09 s
+  u53shriek: ['u53shriek', 1],      // fx, 2.01 s, cue ~0.8: the entity blown back (R24: "It should react with a sound everytime it gets blown back"), its pitch varied a little each time; its hit at 0.59 s
   u53step: ['u53step', 1],          // copy, 4.05 s, cue ~0.8: a step on tile
   u53tap: ['u53tap', 1],            // copy, 2.49 s, cue ~0.8: his thumbs on the phone (ending B's message)
   u53tbell: ['u53tbell', 1],        // copy, 5.01 s, cue ~0.8: a temple bell far off (dawn)
   u53tube: ['u53tube', 1],          // copy, 2.01 s, cue ~0.8: a fluorescent tube's buzz and flicker
+  u53visoff: ['u53visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u53vison: ['u53vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play; the door's film forcing it open: R24)
+  u53wail: ['u53wail', 1],          // fx, 4.01 s, cue ~0.8: the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY; its hit at 1.27 s
   /* E5C3 FX END */
 };
 /* Which kinds the synth below can actually fake. Everything else in

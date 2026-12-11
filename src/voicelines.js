@@ -3144,6 +3144,8 @@
       text: "I was not choosing the words; they simply came out.", secs: 3.13 },
     { id: "ds53d1", who: "desmond53", ch: "e5c3", where: "the door film, behind him",
       text: "Brother...!", secs: 1.13 },
+    { id: "zv53e1", who: "jamesAdult", ch: "e5c3", where: "BACK AWAY: the first time he sees the thing through Spirit Vision (R24, his words)",
+      text: "For the first time, I'm not able to make out fully what it is.", secs: 4.49 },
     { id: "ds53b1", who: "desmond53", ch: "e5c3", where: "BACK AWAY: at the lift, the numbers climbing",
       text: "Brother, it's coming! It's on two!", secs: 2.41 },
     { id: "ds53b2", who: "desmond53", ch: "e5c3", where: "BACK AWAY: at the lift",

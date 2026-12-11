@@ -3501,6 +3501,21 @@ K.buttonDownOnce = await tagUntil(`return window.__nose.length >= 3;`, 20000)
   R.once = window.__nose.length === 3 && window.__nose[2].by === 'tap';
   kit.button('nose', { down: false }); await frames(2);
   return R;`);
+/* (v31.0, the eighty-sixth seam) `mid: true`: the button stands in the screen's middle, a little low, out of the round
+   buttons' column (no column mark, the eye not moved down for it), pressed as ever; `mid: false` puts it back in the column */
+await p.waitForTimeout(1000);
+await tagEval(`kit.button('nose', { mid: true }); await frames(3); return true;`);
+K.buttonMid = await tagCheckSrc('buttonMid', `
+  const R = {}; await frames(2);
+  const b = document.querySelector('.cBtn'), q = b.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  R.cls = b.classList.contains('cMid');
+  R.centred = Math.abs((q.left + q.right) / 2 - W / 2) < 3;
+  R.low = (q.top + q.bottom) / 2 > H * 0.5 && (q.top + q.bottom) / 2 < H * 0.75;
+  R.outOfColumn = !document.body.classList.contains('hasCBtn') && getComputedStyle(document.body).getPropertyValue('--cbtnN').trim() === '0';
+  R.noTop = !b.style.top;
+  kit.button('nose', { mid: false }); await frames(3);
+  R.back = !b.classList.contains('cMid') && document.body.classList.contains('hasCBtn') && !!b.style.top;
+  return R;`);
 await p.keyboard.press('KeyM');
 K.buttonHiddenUnderMenu = await tagUntil(`return E.getState() === 'menu';`, 20000)
   && await tagCheckSrc('buttonMenu', `await frames(2); return { hidden: getComputedStyle(document.querySelector('.cBtn')).display === 'none' };`);

@@ -2323,5 +2323,45 @@
    }
   },
   "pali": false
+ },
+ "zv53e1": {
+  "who": "zv",
+  "text": "[uneasy] For the first time, I'm not able to make out fully what it is.",
+  "pick": "b",
+  "why": "the easier pace",
+  "med": 4.09,
+  "takes": {
+   "a": {
+    "len": 3.92,
+    "first": 0.0,
+    "last": 3.8,
+    "e_first": 0.04,
+    "e_last": 3.9,
+    "tail_db": -17.2,
+    "tail_rel": -3.0,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.63,
+    "heard": "For the first time, I'm not able to make out fully what it is."
+   },
+   "b": {
+    "len": 4.48,
+    "first": 0.0,
+    "last": 4.32,
+    "e_first": 0.14,
+    "e_last": 4.46,
+    "tail_db": -13.0,
+    "tail_rel": 2.4,
+    "hole": 0.9,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.24,
+    "heard": "For the first time, I'm not able to make out fully what it is."
+   }
+  },
+  "pali": false
  }
 }

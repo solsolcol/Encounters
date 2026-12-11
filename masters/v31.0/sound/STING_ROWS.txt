@@ -16,7 +16,7 @@
   u53btn: ['u53btn', 1],            // fx, 3.01 s, cue ~0.8: Desmond pressing the call button again and again (BACK AWAY); its hit at 1.95 s
   u53card: ['u53card', 1],          // fx, 2.49 s, cue ~0.8: a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card); its hit at 1.22 s
   u53cardput: ['u53cardput', 1],    // fx, 1.39 s, cue ~0.8: a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards); its hit at 0.59 s
-  u53chant: ['u53chant', 1],        // loop, 11.63 s, cue ~0.7: THE CHANT THROUGH HIM: his wordless chant (the door film, BACK AWAY): refused where a transcriber writes words (a loop)
+  u53chant: ['u53chant', 1],        // loop, 20.40 s, cue ~0.7: THE CHANT THROUGH HIM (R24: "a soft whispering murmur that cannot make out the words in a thep language"): his own voice whispering the Thep language (the door film, BACK AWAY) (a loop)
   u53click: ['u53click', 1],        // copy, 0.49 s, cue ~0.8: the lift's floor number clicking over
   u53ding: ['u53ding', 1],          // copy, 3.01 s, cue ~0.8: the lift's ding
   u53dog: ['u53dog', 1],            // copy, 3.01 s, cue ~0.8: a dog far off (the street at night)
@@ -43,7 +43,11 @@
   u53push: ['u53push', 1],          // fx, 2.49 s, cue ~0.8: a rush pushed back (BACK AWAY); its hit at 0.89 s
   u53roar: ['u53roar', 1],          // loop, 11.63 s, cue ~0.7: THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C) (a loop)
   u53rush: ['u53rush', 1],          // fx, 2.89 s, cue ~0.8: a rush leaving the doorway (BACK AWAY); its hit at 1.09 s
+  u53shriek: ['u53shriek', 1],      // fx, 2.01 s, cue ~0.8: the entity blown back (R24: "It should react with a sound everytime it gets blown back"), its pitch varied a little each time; its hit at 0.59 s
   u53step: ['u53step', 1],          // copy, 4.05 s, cue ~0.8: a step on tile
   u53tap: ['u53tap', 1],            // copy, 2.49 s, cue ~0.8: his thumbs on the phone (ending B's message)
   u53tbell: ['u53tbell', 1],        // copy, 5.01 s, cue ~0.8: a temple bell far off (dawn)
   u53tube: ['u53tube', 1],          // copy, 2.01 s, cue ~0.8: a fluorescent tube's buzz and flicker
+  u53visoff: ['u53visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u53vison: ['u53vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play; the door's film forcing it open: R24)
+  u53wail: ['u53wail', 1],          // fx, 4.01 s, cue ~0.8: the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY; its hit at 1.27 s

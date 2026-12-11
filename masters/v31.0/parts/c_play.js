@@ -482,8 +482,13 @@
       lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
     };
     const back = { on: false, live: false, q: 53, next: 0, app: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
-                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set() };
+                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(),
+                   firstSaid: false };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
+    /* (R24: the thing's own voice, a woman's wail, and its cry when it is thrown back, each a little higher or lower than the
+       last: a stream of their own, so the spots' stream above stays as it was, bit for bit: v6.15) */
+    const fxQ = { q: 5303 };
+    const fxRnd = () => ((fxQ.q = (fxQ.q * 9301 + 49297) % 233280) / 233280);
     const DOOR508 = () => ({ x: FL5.x + COR.x1, z: FL5.z + doorZ(3) });
     function retreatBegin() {
       phase = 'retreat'; play.busy = true;
@@ -507,7 +512,7 @@
     function backStart() {
       Object.assign(back, { on: true, live: true, q: 53, app: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
                             atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
-      back.next = back.t + BK.first;
+      back.next = back.t + BK.first; fxQ.q = 5303;
       play.busy = false;
       /* (R14's code read: BACK AWAY's price is paid as each approach lands, and every save in it wrote the Sanity it had
          left, so a game closed in the middle of it came back to its start with that Sanity gone, and paid again: the run
@@ -525,7 +530,7 @@
     }
     /* BLOW's icon: a breath going out, three strokes of air (drawn here, as episode 4 chapter 5's SMELL) */
     const blowIcon = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
-      x.strokeStyle = '#f2ece0'; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.strokeStyle = '#fff0c4'; x.lineCap = 'round'; x.lineJoin = 'round';   // (R24: gold-white, on the middle button's gold)
       x.lineWidth = 6; x.beginPath(); x.arc(22, 48, 9, 0, Math.PI * 2); x.stroke();
       x.lineWidth = 5;
       for (const [y, L] of [[30, 54], [48, 64], [66, 50]]) { x.beginPath(); x.moveTo(38, y); x.bezierCurveTo(38 + L * 0.35, y - 8, 38 + L * 0.65, y + 8, 38 + L, y); x.stroke(); }
@@ -535,7 +540,9 @@
       if (!on) { kit.button('blow', null); return; }
       /* (R14: pressed the moment the finger comes down on it: a tap made while the other thumb holds the stick makes no click,
          and BLOW tapped as he backed away did nothing on a phone: tools/probes/e5c3blowtap.mjs) */
-      kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, down: true, onPress: () => blow() });
+      /* (R24: "the blowing should not be a button on the right, it should be in the middle of the screen, slightly more bottom
+         aligned": the engine's eighty-sixth seam, `mid`) */
+      kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, down: true, mid: true, onPress: () => blow() });
     }
     /* (low on Sanity it eases: it shows longer, is gone longer, and can be thrown from further) */
     const bkEasy = () => { const s = kit && kit.stat ? kit.stat('sanity') : 100; return Number.isFinite(s) && s < 35; };
@@ -547,6 +554,10 @@
     function appStart(hard) {
       back.app = { i: hard ? 2 : 0, t: 0, hard: !!hard, x: 0, z: 0, d: 0 };
       appPlace();
+      /* (R24: "The entity should also have its own wailing sound or voice, like a female entity": its wail as it comes, from
+         where it shows, the louder the nearer) */
+      const A = back.app;
+      sfx53('u53wail', 0.35 + 0.3 * (1 - A.d / BK.steps[0]), panTo(A.x, A.z), 0.94 + 0.12 * fxRnd());
     }
     /* where it shows this time: d metres in front of him toward the room, at a spot across the corridor picked at random;
        its cold rush heard from there, the louder the closer. (Build 21's first play, measured: BACK AWAY begins 2.2 m from
@@ -589,6 +600,8 @@
       back.app = null; back.blown++;
       back.next = back.t + gapNext();
       sfx53('u53push', 0.7, panTo(A.x, A.z));
+      /* (R24: "It should react with a sound everytime it gets blown back": its cry, from where it was thrown) */
+      sfx53('u53shriek', 0.8, panTo(A.x, A.z), 0.9 + 0.2 * fxRnd());
       if (back.atLift >= 0) back.rushesAtLift++;
       return true;
     }
@@ -601,6 +614,10 @@
       if (kit && kit.shove) kit.shove(from, { m: hard ? 1.6 : 1.1, secs: 0.6, tilt: 0.08 });
       if (kit && kit.press) { kit.press(0.55, { secs: 0.12 }); const run = play.run; after(0.7, () => { if (live(run) && kit.press) kit.press(0, { secs: 0.9 }); }); }
       if (kit && kit.buzz) kit.buzz([90, 40, 120]);
+      /* (R24: "When player gets pushed back, it should have sanity damage, screen shake, red vignette effect"; and its wail as it
+         goes through him) */
+      edgeHit(0.9); shakeHit(0.055, 0.75);
+      sfx53('u53wail', 0.7, 0, 1.04 + 0.08 * fxRnd());
       sfx53('u53hit', 0.85, 0);
       sfx53('u53heart', 0.55, 0);
       { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
@@ -630,6 +647,10 @@
       if (back.app) { const A = back.app; A.t += w;
         if (A.t >= appShow() + appHide()) { if (A.i >= BK.steps.length - 1) rushLands(); else { A.i++; appPlace(); } } }
       const A = back.app, shown = !!A && A.t < appShow(), near = appNear();
+      /* (R24: "When the player sees the entity for the first time he should say something like 'for the first time, i'm not able
+         to make out fully what it is'": the door's film says it, as his sight is forced open on it (c_yfilm.js marks it said);
+         where that film was not seen here (a Continue into BACK AWAY), the first time his sight shows it to him) */
+      if (!back.firstSaid && A && shown && appSeen()) { back.firstSaid = true; say('zv53e1'); }
       if (kit && kit.button) {
         const fill = A ? (A.i + 1) / BK.steps.length : 0;
         kit.button('blow', { wait: back.recharge > 0 ? back.recharge / BK.recharge : 0, pulse: near, on: fill > 0.05 });
@@ -662,6 +683,8 @@
       if (back.held && kit && kit.losePoint) kit.losePoint(null); back.held = false;
       back.on = false; back.live = false; back.app = null; blowButton(false);
       WORLD.tubesAll(5, 1);
+      /* (R24: his gold breath and the red edge never carried into the lift's film) */
+      SV.breathT = -1; if (SV.gw) SV.gw.visible = false; EDGE.t = -1; edgeK(0);
     }
     function getInLift5() {
       if (phase !== 'retreat' || !back.liftOpen || play.busy) return false;
@@ -694,8 +717,13 @@
        doorway; each rush: a wall of it filling the corridor at the rush's front, its trail behind it toward the door, pushed
        back to the door by a blow, passing through him when it lands; each blow: his breath going out from him */
     /* (his breath a clear light blue: the vision draws the corridor near white, and the paler blue first tried vanished on it) */
-    const PEE_VIOLET = 0x6a2fb0, BREATH_BLUE = 0x7fc4ff;
-    const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3() };
+    /* (R24, Chad, 11 Dec 2026: "Make the entity some sort of red and black smoke entity. Its current shape is weird."; "Make the
+       blowing effect more golden.": its smoke black and a dark blood red with embers of a brighter red, where it was dark and
+       violet; his breath gold, where it was a light blue. His own word, over the rule of v25.5 that a gold glow is Grandmaster
+       Pho's alone: this is his breath, asked gold by him) */
+    const ENT_BLACK = 0x000000, ENT_RED = 0x8e0c0c, ENT_EMBER = 0xe0301c, BREATH_GOLD = 0xffc24a;
+    const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3(),
+                 gw: null, gold: [] };
     /* (a puff's picture: three ragged wisps, value noise in four octaves under a soft round edge, the shape in the alpha:
        episode 5 chapter 2's smokeTexture, as it stands) */
     function svTexture(seed) {
@@ -723,15 +751,35 @@
       let s = 533; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
       SV.g = new THREE.Group(); SV.g.name = 'the force and his breath in Spirit Vision (R14)'; SV.g.visible = false; world.add(SV.g);
       const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: tx[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
-        m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        /* (R24: each puff's colour laid TRUE, premultiplied by its own strength: unpremultiplied, a faint puff of colour laid its
+           colour at full (the vision divides what is laid by its strength), and the violet's faint edges came out white) */
+        m.toneMapped = false; m.premultipliedAlpha = true; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
         m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; m.rotation = q() * Math.PI * 2;
         const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; SV.g.add(sp); return sp; };
-      /* (one puff in four the Pee's violet, a little larger and fainter: the dark's edge) */
-      for (let i = 0; i < 16; i++) { const vi = i % 4 === 3; SV.door.push({ sp: sprite(i, vi ? PEE_VIOLET : 0x000000), vi, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.2, rot: q() * 6.28 }); }
-      for (let i = 0; i < 36; i++) { const vi = i % 4 === 3; SV.wall.push({ sp: sprite(i, vi ? PEE_VIOLET : 0x000000), vi, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.2, rot: q() * 6.28 }); }
-      for (let i = 0; i < 14; i++) SV.breath.push({ sp: sprite(i, BREATH_BLUE), u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
+      /* (R24: black and a dark blood red, one puff in five an ember of a brighter red: `c` 0 black, 1 red, 2 ember) */
+      const kindOf = (i) => (i % 5 === 4 ? 2 : i % 2 ? 1 : 0), colOf = [ENT_BLACK, ENT_RED, ENT_EMBER];
+      for (let i = 0; i < 16; i++) { const c = kindOf(i); SV.door.push({ sp: sprite(i, colOf[c]), c, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.2, rot: q() * 6.28 }); }
+      for (let i = 0; i < 56; i++) { const c = kindOf(i); SV.wall.push({ sp: sprite(i, colOf[c]), c, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.8, rot: q() * 6.28, sw: q() }); }
+      for (let i = 0; i < 14; i++) SV.breath.push({ sp: sprite(i, BREATH_GOLD), u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
     }
     svMake();
+    /* (R24) HIS BREATH OUT OF SPIRIT VISION: puffs of the same gold in the world's own picture, its light ADDED (never through
+       the vision's negative, which would turn it dark: with his sight open the vision's own gold puffs above are drawn
+       instead); seen whenever he blows with his sight shut, in play and in the door's film */
+    function goldMake() {
+      if (SV.gw) return;
+      const tx = [svTexture(5331), svTexture(53311)];
+      let s = 5333; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      SV.gw = new THREE.Group(); SV.gw.name = 'his breath, gold, out of Spirit Vision (R24)'; SV.gw.visible = false; world.add(SV.gw);
+      for (let i = 0; i < 16; i++) {
+        const m = new THREE.SpriteMaterial({ map: tx[i % 2], color: BREATH_GOLD, transparent: true, depthTest: false, depthWrite: false, fog: false,
+                                             blending: THREE.AdditiveBlending });
+        m.toneMapped = false; m.rotation = q() * Math.PI * 2;
+        const sp = new THREE.Sprite(m); sp.frustumCulled = false; sp.visible = false; SV.gw.add(sp);
+        SV.gold.push({ sp, u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
+      }
+    }
+    goldMake();
     /* THE FORCE'S OWN SHAPE in the vision, edged in the Pee's violet: the vision's own spirits (ctx.spirit: a glowing silhouette
        drawn only through the vision, its edge the brightest, revealed by the wave, seen faintly through walls): under 508's
        door a low flat shape, in its open doorway a tall one, and each rush's wall one filling the corridor at its front. (R14,
@@ -743,8 +791,10 @@
       const geo = new THREE.SphereGeometry(1, 28, 18); owned.push(geo);
       const mk = () => { const m = new THREE.Mesh(geo); m.visible = false; SV.g.add(m); return m; };
       SVF.door = mk(); SVF.wall = mk();
-      SVF.fxDoor = ctx.spirit(SVF.door, { color: PEE_VIOLET, fill: 0.05, rim: 1.5, power: 2.2, flicker: 0.3, xray: 0.4 });
-      SVF.fxWall = ctx.spirit(SVF.wall, { color: PEE_VIOLET, fill: 0.06, rim: 1.6, power: 2.0, flicker: 0.35, xray: 0.4 });
+      /* (R24: "Its current shape is weird": its own shape no longer a bright-edged egg but a soft red glow deep in its smoke,
+         the edge low and the body fuller, small; the smoke is its shape now) */
+      SVF.fxDoor = ctx.spirit(SVF.door, { color: ENT_RED, fill: 0.16, rim: 0.7, power: 1.6, flicker: 0.4, xray: 0.4 });
+      SVF.fxWall = ctx.spirit(SVF.wall, { color: ENT_RED, fill: 0.2, rim: 0.65, power: 1.5, flicker: 0.45, xray: 0.4 });
       if (!SVF.fxDoor || !SVF.fxWall) { SVF.door.visible = SVF.wall.visible = false; SVF.door = SVF.wall = null; }
     }
     const _svE = new THREE.Vector3(), _svP = new THREE.Vector3();
@@ -762,6 +812,63 @@
       SV.bd.set(0, 0, -1).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())); SV.bd.y = 0;
       if (SV.bd.lengthSq() < 1e-4) SV.bd.set(0, 0, -1); SV.bd.normalize(); SV.breathT = 0;
     }
+    /* (R24) ONE BREATH, laid at its time T (seconds since he blew; under 0, none): its puffs out from SV.bo along SV.bd (level,
+       unit), spreading over two and a half metres in about a second; `put` lays each (the vision's puffs through svPut, the
+       world's gold through goldPut); a0 its strength */
+    function breathLay(list, put, T, a0) {
+      const sx = -SV.bd.z, sz = SV.bd.x;   // (across his look)
+      for (const f of list) {
+        if (!(T >= 0)) { f.sp.visible = false; continue; }
+        const u = Math.min(1, T / (0.75 + 0.35 * f.w)), e = 1 - Math.pow(1 - u, 2.2), dist = 0.45 + 2.6 * e;
+        _svP.copy(SV.bo).addScaledVector(SV.bd, dist);
+        const fade = Math.min(1, T / 0.12) * Math.pow(1 - u, 1.1);
+        put(f, _svP.x + sx * f.u * (0.15 + 0.9 * e), _svP.y - 0.22 + f.v * (0.12 + 0.6 * e), _svP.z + sz * f.u * (0.15 + 0.9 * e),
+            0.18 + 0.75 * e, a0 * fade, f.rot + f.turn * u);
+      }
+    }
+    /* a gold puff in the world's picture: as large and as strong as given, fading within a few centimetres of the lens */
+    function goldPut(f, x, y, z, size, a, rot) {
+      const d = Math.hypot(x - _svE.x, y - _svE.y, z - _svE.z), near = Math.min(1, Math.max(0, (d - 0.3) / 0.35));
+      f.sp.position.set(x, y, z); f.sp.scale.set(size, size, 1); f.sp.material.rotation = rot;
+      f.sp.material.opacity = Math.max(0, Math.min(1, a * near)); f.sp.visible = f.sp.material.opacity > 0.004;
+    }
+    /* 508's door in the vision: shut, a thin dark seeping out under it and up its face; open, a dark mass in its doorway; k its
+       strength (the door's film raises and lowers it) */
+    const DSZ = [1, 1.3, 0.6], DAS = [0.42, 0.5, 0.5], DAO = [0.75, 0.6, 0.55];
+    function doorPuffs(D, shut, t, v, k = 1) {
+      for (const f of SV.door) {
+        if (k <= 0.01) { f.sp.visible = false; continue; }
+        const u = ((t / 3.6 + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 1.3), rot = f.rot + f.turn * u;
+        /* (shut: out from under it and up its face, against the door's white in the vision's negative: laid along the floor
+           alone, black on the floor's dark grey, it was not seen, photographed on a phone; its red more than its black) */
+        if (shut) svPut(f, D.x - 0.04 - 0.1 * f.w * u, 0.04 + (0.08 + 0.5 * f.v) * u, D.z + (f.u - 0.5) * 0.8, (0.16 + 0.24 * u) * DSZ[f.c], k * env * DAS[f.c] * (1 - 0.5 * f.v * u), rot, v);
+        else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * DSZ[f.c], k * env * DAO[f.c], rot, v);
+      }
+      if (SVF.door) { const br = 0.8 + 0.2 * Math.sin(t * 1.7);
+        if (shut) { SVF.door.position.set(D.x - 0.03, 0.1, D.z); SVF.door.scale.set(0.12, 0.16 * br, 0.5); SVF.fxDoor.set('uAlpha', 0.5 * k); }
+        else { SVF.door.position.set(D.x + 0.4, 1.05, D.z); SVF.door.scale.set(0.26, 0.8 * (0.95 + 0.05 * br), 0.36); SVF.fxDoor.set('uAlpha', 0.8 * br * k); }
+        SVF.door.visible = k > 0.01; }
+    }
+    /* THE THING ITSELF (R22; R24: "some sort of red and black smoke entity. Its current shape is weird."): a column of churning
+       smoke a little taller than a man, narrow at its foot and its head and widest at its middle, black and a dark blood red
+       with embers in it, every puff rising and turning about its middle; deep in it a small soft red glow (the vision's own
+       spirit: R14, the vision draws its layer only while one is registered). `at` where it stands ({ x, z }), k its strength
+       (0..1), s how wide (1 a man's; the door's film widens it as it rushes the lens) */
+    const ESZ = [1, 1.2, 0.55], EAW = [0.8, 0.62, 0.66];
+    function entityAt(at, k, t, v, s = 1) {
+      const on = !!at && k > 0.01;
+      if (SVF.wall) { SVF.wall.visible = on;
+        if (on) { const br = 0.85 + 0.15 * Math.sin(t * 4.3);
+          SVF.wall.position.set(at.x, 1.12, at.z); SVF.wall.scale.set(0.2 * s * br, 0.56, 0.18 * s); SVF.fxWall.set('uAlpha', Math.min(1, k) * 0.85); } }
+      for (const f of SV.wall) {
+        if (!on) { f.sp.visible = false; continue; }
+        const u = ((t / (1.4 + 0.6 * f.sw) + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 0.7);
+        const h = f.v, prof = 0.14 + 0.3 * Math.sin(Math.PI * Math.min(1, 0.06 + h));
+        const ang = f.u * 6.2832 + t * (0.9 + 0.8 * f.sw) * (f.turn > 0 ? 1 : -1), rad = prof * (0.45 + 0.55 * f.w) * s;
+        svPut(f, at.x + Math.cos(ang) * rad, 0.12 + 1.9 * h + 0.32 * u, at.z + Math.sin(ang) * rad * 0.8,
+              (0.34 + 0.32 * u) * ESZ[f.c] * (0.75 + 0.25 * s), env * k * EAW[f.c], f.rot + f.turn * u * 2, v, 0.9);
+      }
+    }
     function svTick(wdt) {
       if (!SV.g) return;
       const w = Math.min(0.1, Math.max(0, wdt || 0)); SV.t += w;
@@ -769,22 +876,15 @@
       if (SV.recede) { SV.recede.t += w; if (SV.recede.t > 0.8) SV.recede = null; }
       if (SV.land) { SV.land.t += w; if (SV.land.t > 0.5) SV.land = null; }
       const v = kit && kit.vision ? kit.vision() : null;
-      const show = !!(v && v.r > 0.01) && (phase === 'fifth' || phase === 'retreat') && getState() === 'play';
-      SV.g.visible = show; if (!show) return;
       camera.updateMatrixWorld(); camera.getWorldPosition(_svE);
+      /* (R24) his breath, gold, in the world's picture while his sight is shut (open, the vision's own gold puffs below) */
+      const visNow = !!(v && v.r > 0.01);
+      if (SV.gw) { const on = SV.breathT >= 0 && !visNow; SV.gw.visible = on; if (on) breathLay(SV.gold, goldPut, SV.breathT, 0.42); }
+      const show = visNow && (phase === 'fifth' || phase === 'retreat') && getState() === 'play';
+      SV.g.visible = show; if (!show) return;
       const D = DOOR508(), shut = phase === 'fifth', t = SV.t;
       /* 508's door: shut, a thin dark seeping out under it along the floor; open, a dark mass filling its doorway */
-      for (const f of SV.door) {
-        const u = ((t / 3.6 + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 1.3), rot = f.rot + f.turn * u;
-        /* (shut: out from under it and up its face, against the door's white in the vision's negative: laid along the floor
-           alone, black on the floor's dark grey, it was not seen, photographed on a phone; the violet more than the black) */
-        if (shut) svPut(f, D.x - 0.04 - 0.1 * f.w * u, 0.04 + (0.08 + 0.5 * f.v) * u, D.z + (f.u - 0.5) * 0.8, (0.16 + 0.24 * u) * (f.vi ? 1.3 : 1), env * (f.vi ? 0.5 : 0.42) * (1 - 0.5 * f.v * u), rot, v);
-        else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * (f.vi ? 1.35 : 1), env * (f.vi ? 0.18 : 0.75), rot, v);
-      }
-      if (SVF.door) { const br = 0.8 + 0.2 * Math.sin(t * 1.7);
-        if (shut) { SVF.door.position.set(D.x - 0.03, 0.1, D.z); SVF.door.scale.set(0.12, 0.16 * br, 0.5); SVF.fxDoor.set('uAlpha', 0.5); }
-        else { SVF.door.position.set(D.x + 0.4, 1.05, D.z); SVF.door.scale.set(0.38, 1.1 * (0.95 + 0.05 * br), 0.47); SVF.fxDoor.set('uAlpha', 0.9 * br); }
-        SVF.door.visible = true; }
+      doorPuffs(D, shut, t, v);
       /* THE THING ITSELF (R22): where it shows, a tall dark shape edged in violet with its smoke round it, coming up in a
          flicker as it shows and going as it goes; thrown back by a blow, it goes back to the door fading; reaching him, it
          passes through him and is gone */
@@ -794,27 +894,61 @@
         k = T < 0.18 ? (T / 0.18) * (Math.sin(T * 95) > -0.3 ? 1 : 0.35) : T < sh ? 1 : T < sh + 0.22 ? 1 - (T - sh) / 0.22 : 0; }
       else if (SV.recede) { const r = SV.recede, u = Math.min(1, r.t / 0.8); at = { x: r.x, z: r.z + (r.toZ - r.z) * (1 - (1 - u) * (1 - u)) }; k = 1 - u; }
       else if (SV.land) { at = { x: SV.land.x, z: SV.land.z + 0.4 + 2.0 * SV.land.t }; k = 1 - SV.land.t / 0.5; }
-      if (SVF.wall) { const on = !!at && k > 0.01; SVF.wall.visible = on;
-        if (on) { SVF.wall.position.set(at.x, 1.0, at.z); SVF.wall.scale.set(0.34 * (0.85 + 0.15 * k), 0.98 * (0.7 + 0.3 * k), 0.3 + 0.03 * Math.sin(t * 3.1)); SVF.fxWall.set('uAlpha', Math.min(1, k)); } }
-      for (const f of SV.wall) {
-        if (!at || k <= 0.01) { f.sp.visible = false; continue; }
-        const u = ((t / 1.6 + f.ph) % 1 + 1) % 1, env = 0.55 + 0.45 * Math.sin(Math.PI * u);
-        const x = at.x + (f.u - 0.5) * 0.95 + 0.06 * Math.sin(t * 1.7 + f.ph * 9), y = 0.15 + 1.95 * f.v + 0.12 * u, z = at.z + (f.w - 0.5) * 0.7;
-        /* (dark smoke edged in violet, the plan's words: photographed, the violet puffs at a third outshone the black ones) */
-        svPut(f, x, y, z, (0.42 + 0.3 * u) * (f.vi ? 1.3 : 1), env * k * (f.vi ? 0.2 : 0.72), f.rot + f.turn * u, v, 0.9);
-      }
-      /* his breath: out from the lens along his look, spreading, over a second */
-      for (const f of SV.breath) {
-        if (SV.breathT < 0) { f.sp.visible = false; continue; }
-        const u = Math.min(1, SV.breathT / (0.75 + 0.35 * f.w)), e = 1 - Math.pow(1 - u, 2.2), dist = 0.45 + 2.6 * e;
-        _svP.copy(SV.bo).addScaledVector(SV.bd, dist);
-        const sx = -SV.bd.z, sz = SV.bd.x;   // (across his look)
-        const fade = Math.min(1, SV.breathT / 0.12) * Math.pow(1 - u, 1.1);
-        svPut(f, _svP.x + sx * f.u * (0.15 + 0.9 * e), _svP.y - 0.22 + f.v * (0.12 + 0.6 * e), _svP.z + sz * f.u * (0.15 + 0.9 * e),
-              0.18 + 0.75 * e, 0.65 * fade, f.rot + f.turn * u, v, 0.25);
-      }
+      entityAt(at, k, t, v, 1);
+      /* his breath: out from the lens along his look, spreading, over a second (R24: gold) */
+      breathLay(SV.breath, (f, x, y, z, size, a, rot) => svPut(f, x, y, z, size, a, rot, v, 0.25), SV.breathT, 0.65);
     }
-    function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; }
+    function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false; }
+
+    /* ================================================================ R24: THE PUSH FELT ("When player gets pushed back, it should
+       have sanity damage, screen shake, red vignette effect"). THE RED EDGE: red closing in from the picture's edges, the last
+       thing drawn in the 3D picture (a quad laid straight onto the screen, whatever the lens: no light, v9.4), on the vision's
+       own layer while his sight is open (there its colour is laid over the vision's negative, which would turn it grey) and on
+       the world's otherwise; k its strength, in play on wall time (edgeHit), in the door's film a function of its clock
+       (c_yfilm.js: EDGE.film while it lays it). THE SHAKE: his look rolled and tipped by a dying tremor, laid on as deltas and
+       taken off again (v11.1: his look stays his), in play only (a film shakes its own lens after its track: c_yfilm.js) */
+    const EDGE = (() => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { uK: { value: 0 }, uC: { value: new THREE.Color(0x9a0a08) } },
+        vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+        fragmentShader: 'uniform float uK; uniform vec3 uC; varying vec2 vUv; void main() { vec2 p = (vUv - 0.5) * 2.0; float r = length(p * vec2(1.0, 1.08)); float e = smoothstep(0.32, 1.32, r); float a = clamp(e * (0.55 + 0.45 * e) * uK, 0.0, 0.9); gl_FragColor = vec4(uC * a, a); }',
+        transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false });
+      mat.blending = THREE.CustomBlending; mat.blendEquation = THREE.AddEquation;
+      mat.blendSrc = THREE.OneFactor; mat.blendDst = THREE.OneMinusSrcAlphaFactor; mat.blendSrcAlpha = THREE.OneFactor; mat.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+      m.name = 'the red edge (R24)'; m.frustumCulled = false; m.renderOrder = 10000; m.visible = false; world.add(m);
+      return { m, mat, t: -1, peak: 0, film: false };
+    })();
+    /* (`vis`: whether his sight is open, where the caller knows it: the door's film, from its own clock; else read) */
+    function edgeK(k, vis) {
+      const on = k > 0.003; EDGE.mat.uniforms.uK.value = on ? k : 0; EDGE.m.visible = on;
+      if (on && ctx.visionLayer != null) {
+        if (vis === undefined) { const v = kit && kit.vision ? kit.vision() : null; vis = !!(v && v.r > 0.01); }
+        EDGE.m.layers.set(vis ? ctx.visionLayer : 0); }
+    }
+    function edgeHit(peak) { EDGE.t = 0; EDGE.peak = peak; }
+    /* its shape in time: up in 0.08 s, down over the next 0.92 */
+    const edgeOf = (t, peak) => t < 0 ? 0 : t < 0.08 ? peak * t / 0.08 : t < 1.0 ? peak * Math.pow(1 - (t - 0.08) / 0.92, 1.6) : 0;
+    function edgeTick(wdt, st) {
+      if (st === 'cine') { if (!EDGE.film && (EDGE.t >= 0 || EDGE.m.visible)) { EDGE.t = -1; edgeK(0); } return; }   // (a film lays its own, or none)
+      if (EDGE.t < 0) { if (EDGE.m.visible) edgeK(0); return; }
+      if (st === 'play') EDGE.t += Math.min(0.1, wdt);
+      edgeK(edgeOf(EDGE.t, EDGE.peak)); if (EDGE.t >= 1.0) EDGE.t = -1;
+    }
+    const SHK = { t: -1, amp: 0, secs: 0.7, r: 0, p: 0 };
+    function shakeHit(amp, secs) { shakeOff(); SHK.t = 0; SHK.amp = amp; SHK.secs = secs; }
+    /* the tremor at time t: a roll and a smaller tip, dying over `secs` (the door's film lays the same on its lens) */
+    function shakeOf(t, amp, secs) { if (!(t >= 0) || t >= secs) return [0, 0]; const d = Math.pow(1 - t / secs, 1.5);
+      return [amp * d * Math.sin(t * 38 + 0.4), 0.45 * amp * d * Math.sin(t * 29 + 1.9)]; }
+    function shakeTick(wdt, st) {
+      if (st === 'cine') { SHK.r = SHK.p = 0; SHK.t = -1; return; }   // (a film writes the lens whole: what was laid is gone with it)
+      if (SHK.t < 0) return;
+      if (st === 'play') SHK.t += Math.min(0.1, wdt);
+      const [r, p] = shakeOf(SHK.t, SHK.amp, SHK.secs);
+      camera.rotation.z += r - SHK.r; pitch.rotation.x += p - SHK.p; SHK.r = r; SHK.p = p;
+      if (SHK.t >= SHK.secs) SHK.t = -1;
+    }
+    function shakeOff() { if (SHK.t >= 0) { camera.rotation.z -= SHK.r; pitch.rotation.x -= SHK.p; } SHK.r = SHK.p = 0; SHK.t = -1; }
 
     /* ================================================================ THE DECISION (the plan's 7): opened as the lobby's lift
        doors open, from inside the lift. Not timed; the world is held while the panel is open (v11.4); opened again from the
@@ -891,7 +1025,7 @@
 
     /* ================================================================ THE PLAY'S SOUND (the plan's 11). Every sound is named
        once in a_sounds.js (U53_SOUNDS); a sound not made yet plays nothing (SND53). The beds eased by place and beat */
-    function sfx53(name, vol, pan = 0) { if (SND53.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
+    function sfx53(name, vol, pan = 0, rate = 1) { if (SND53.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     const BED_NAMES = ['room', 'hall', 'lobby', 'lift', 'walk', 'back', 'roar', 'chnt'];   // (a bed's short name is never a sound's name: the assembler reads quoted names)
     const BED_SND = { room: 'u53broom', hall: 'u53bhall', lobby: 'u53blobby', lift: 'u53blift', walk: 'u53mwalk', back: 'u53mback', roar: 'u53roar', chnt: 'u53chant' };
@@ -908,14 +1042,14 @@
         if (phase === 'room') want.room = 0.5;
         else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.16 : 0.1; }
         else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.2; }
-        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on ? 0.24 : 0.12; want.chnt = back.on ? 0.5 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
+        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on ? 0.24 : 0.12; want.chnt = back.on ? 0.36 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
         else if (phase === 'lift') { want.lobby = 0.4; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND53.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^ds53b[1-4]$/, lift: /^zv53[A-D]$/ };
+    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1)$/, lift: /^zv53[A-D]$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
@@ -956,7 +1090,7 @@
       sfx53(s[0], s[1] * (lineBusy() ? 0.5 : 1), phase === 'room' ? 0.55 : (ambRnd() * 2 - 1) * 0.6);
       AMB.next = dayClock.t + 7 + ambRnd() * 8;
     }
-    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); if (st !== 'cine') WORLD.fanAt(wallClock.t); WORLD.mistAt(wallClock.t); }
+    function fxTick(wdt, st) { flTick(wdt, st); doorTick(wdt, st); bedsTick(wdt, st); ambTick(st); edgeTick(wdt, st); shakeTick(wdt, st); if (st !== 'cine') WORLD.fanAt(wallClock.t); WORLD.mistAt(wallClock.t); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
@@ -967,7 +1101,7 @@
       if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
-      strainReset(); unroot(); backStop(); force53(false); svReset(); desOff();
+      strainReset(); unroot(); backStop(); force53(false); svReset(); desOff(); shakeOff();
       walkers.length = 0; flick53.on = false; arrive53.on = false; arrive53.lit = true;
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
@@ -993,7 +1127,8 @@
       if (kit && kit.captions) kit.captions(null);
       playClear();
       door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
-      Object.assign(back, { on: false, live: false, q: 53, app: null, stepped: false, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, btn: 0 });
+      Object.assign(back, { on: false, live: false, q: 53, app: null, stepped: false, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, btn: 0,
+                            firstSaid: false });
       AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');
     }

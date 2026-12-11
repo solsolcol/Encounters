@@ -226,5 +226,9 @@
  "zv53r1": {
   "take": "a",
   "heard": "Finally back in my room. Time to take a shower and turn in early tonight."
+ },
+ "zv53e1": {
+  "take": "b",
+  "heard": "For the first time, I'm not able to make out fully what it is."
  }
 }
