@@ -24,7 +24,10 @@ prep() { # prep <in> <out> <sheet px> <log>
   env NOTHIN=1 TEX=$3 NOMAP=1 CHARTFIX=1 FINS=1 WSMOOTH=0 XSCALE=1000 REPAINT=1 MENDOUT=${MENDOUT:-12} BPY=${BPY:?BPY is Blender\'s Python with xatlas} \
       FACE=${PFACE:-3} HEADK=${PHEADK:-2} HANDK=1.5 PAD=3 node tools/prepmonk.mjs $1 $2 1 >> $4 2>&1
 }
-more() { :; }   # (R7: Sit_Still, ssit, laid and measured, NOT kept: MOTIONS.txt)
+# (R20, 11 Dec 2026: "the guy with glasses need to run faster not walk, he seems too chill": Meshy's two library runs on
+#  Desmond's own rig, Run_02 and Run_03 (its ids 14 and 15: takes.sh desmond lib run 14,15), both kept, the one he runs in
+#  chosen by measure in c_play.js RUN53)
+more() { case $1 in desmond) echo "$SRC/takes-desmond-run.glb:Run_02,Run_03";; esac; }   # (R7: Sit_Still, ssit, laid and measured, NOT kept: MOTIONS.txt)
 takes() { case $1 in
   desmond) echo "Idle_3,Listening_Gesture,Stand_and_Chat,Talk_with_Hands_Open,Chair_Sit_Idle_M";;
   pim) echo "Idle_3,Stand_and_Chat,Talk_with_Right_Hand_Open";;

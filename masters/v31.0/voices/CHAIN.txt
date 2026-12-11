@@ -54,3 +54,4 @@ zv53A     zv take b  the tighter read               voice 0.12-3.26 s of 3.28, 2
 zv53B     zv take b  not rushed                     voice 0.08-1.98 s of 2.00, 4.21 words a second  (a 1.70 s)  -> 2.01 s  [him]
 zv53C     zv take a  the easier pace                voice 0.00-1.76 s of 1.84, 3.41 words a second  (b 1.66 s)  -> 1.85 s  [him]
 zv53D     zv take b  not rushed                     voice 0.08-2.06 s of 2.08, 4.55 words a second  (a 1.76 s)  -> 2.09 s  [him]
+zv53r1    zv take a  the easier pace                voice 0.10-5.24 s of 6.48, 2.92 words a second  (b 4.32 s); its silent tail cut at the voice's end + 0.3 s  -> 5.55 s  [him]

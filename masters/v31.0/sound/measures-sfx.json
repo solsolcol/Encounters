@@ -574,5 +574,69 @@
   "voice": 0.98,
   "sub120": 0.01,
   "words": ""
+ },
+ "u53card_a": {
+  "len": 4.0,
+  "asked": 4,
+  "peak": 1.3,
+  "level": -26.1,
+  "loud": -15.5,
+  "silent": 0.11,
+  "first": 0.1,
+  "last": 3.25,
+  "phone": 1.0,
+  "voice": 0.59,
+  "sub120": 0.0,
+  "median": -31.5,
+  "swing": 9.3,
+  "holes": [],
+  "words": ""
+ },
+ "u53card_b": {
+  "len": 4.0,
+  "asked": 4,
+  "peak": 1.5,
+  "level": -23.6,
+  "loud": -14.7,
+  "silent": 0.1,
+  "first": 0.05,
+  "last": 3.25,
+  "phone": 0.99,
+  "voice": 0.32,
+  "sub120": 0.0,
+  "median": -34.1,
+  "swing": 22.9,
+  "holes": [
+   1
+  ],
+  "words": ""
+ },
+ "u53cardput_a": {
+  "len": 2.0,
+  "asked": 2,
+  "peak": -7.9,
+  "level": -31.6,
+  "loud": -22.6,
+  "silent": 0.56,
+  "first": 0.3,
+  "last": 1.8,
+  "phone": 1.0,
+  "voice": 0.77,
+  "sub120": 0.0,
+  "words": ""
+ },
+ "u53cardput_b": {
+  "len": 2.0,
+  "asked": 2,
+  "peak": 1.6,
+  "level": -24.5,
+  "loud": -18.6,
+  "silent": 0.33,
+  "first": 0.65,
+  "last": 1.3,
+  "phone": 1.0,
+  "voice": 0.16,
+  "sub120": 0.0,
+  "words": ""
  }
 }

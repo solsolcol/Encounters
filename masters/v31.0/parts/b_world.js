@@ -421,6 +421,10 @@
     const mBrass = M({ color: 0xc8a050, roughness: 0.35, metalness: 0.8, emissive: 0x241a08 });
     const mSteel = M({ map: wPic(wBrushed(53007), 0.8, 1.6), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
     const mSteelDark = M({ color: 0x3a3c40, roughness: 0.45, metalness: 0.6 });
+    /* (R20: the room key a card) a card lock's reader glass, and its small lamp as it waits (dim red: no light added, v9.4) */
+    const mReader = M({ color: 0x08090b, roughness: 0.12, metalness: 0.3, emissive: 0x020203 });
+    const LED53 = { idle: [0x1a0504, 0x3a0806], go: [0x0c3a18, 0x3cff78] };
+    const mLedIdle = M({ color: LED53.idle[0], roughness: 0.3, emissive: LED53.idle[1] });
     const mFireDoor = M({ map: wPic(wPaint('#6f7d74', 53008, 90, 0.02), 1.0, 1.0), roughness: 0.6, metalness: 0.2, emissive: 0x060807 });
     const mRoomWall = M({ map: wPic(wPaint('#d9bea2', 53009, 140, 0.016), 2.0, 2.0), roughness: 0.9, emissive: 0x0e0a06 });
     const mBedFrame = M({ map: wPic(wBoards(53010, [110, 72, 44], 28), 1.0, 1.0), roughness: 0.55, emissive: 0x080503 });
@@ -594,7 +598,13 @@
        with their floor; the doors the story opens are their own groups on pivots */
     const plateMats = new Map();
     function plateMat(no) { let m = plateMats.get(no); if (!m) { m = M({ map: tex(done(THREE, wPlate(String(no), 53100 + no), false)), roughness: 0.35, metalness: 0.7, emissive: 0x201608 }); plateMats.set(no, m); } return m; }
-    function leafAt(side, no, x, z) {
+    /* (R20) THE CARD LOCK on a room door's corridor face, as a real hotel's is: a brushed plate round the lever's root, the
+       reader's dark glass above the lever, the reader's small lamp over the glass (dim until a card is read: a door the story
+       opens has a lamp of its own, `led`, turned green by WORLD.doorLed). Its measures, shared with WORLD.doorReader so a
+       film holds a card to the glass drawn here: along the leaf `back` from its latch edge; the plate `ph` tall about `py`,
+       `pw` wide, `pt` thick; the glass `gh` by `gw` about `gy`; the lamp at `ly` */
+    const LOCK53 = { back: 0.08, py: 1.04, ph: 0.30, pw: 0.066, pt: 0.009, gy: 1.115, gh: 0.085, gw: 0.05, ly: 1.18, leafT: 0.045 };
+    function leafAt(side, no, x, z, led) {
       const w = DOOR_W - 0.012, h = DOOR_H - 0.008, t = 0.045, fx = -side * (t / 2 + 0.001);
       rbox(mDoorWood, x, h / 2, z + w / 2, t, h, w, 0.006);
       /* (two shallow panels on each face, a darker line round each) */
@@ -610,6 +620,10 @@
       for (const s of [-1, 1]) { const lx = x + s * (t / 2 + 0.03);
         bar(mBrass, [x + s * (t / 2), 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.08], 0.009, 8);
         bar(mBrass, [lx, 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.2], 0.009, 8); }
+      { const L = LOCK53, fz = x - side * (t / 2), cz = z + w - L.back;
+        rbox(mSteel, fz - side * L.pt / 2, L.py, cz, L.pt, L.ph, L.pw, 0.003);
+        rbox(mReader, fz - side * (L.pt + 0.0006), L.gy, cz, 0.0012, L.gh, L.gw, 0.0005);
+        rbox(led || mLedIdle, fz - side * (L.pt + 0.0008), L.ly, cz, 0.0016, 0.008, 0.008, 0.0007); }
     }
     /* the architrave round an opening on one face of a wall along z (at x `fx`, `f` the way that face looks: 1 +x, -1 -x) */
     function archZ(fx, f, z0, z1, h) {
@@ -667,8 +681,11 @@
                walked through it into the corner behind it, the lens inside the door: its own solid once it stands open,
                along where it stands (95 degrees in from its hinge), taken away while it is not) */
             const pz = zc - DOOR_W / 2 + 0.006, leafSol = solidBox(DOOR_W - 0.01, 2.2, 0.1, lx + side * 0.442, -5, pz - 0.039);
-            flush(G); leafAt(side, no, 0, 0); flush(piv);              // (what is batched so far is the floor's, never the door's)
-            R.doors[key] = { piv, sol, leafSol, side, mid, zc, k: 0 };
+            const led = M({ color: LED53.idle[0], roughness: 0.3, emissive: LED53.idle[1] });   // (R20: its own lamp)
+            flush(G); leafAt(side, no, 0, 0, led); flush(piv);         // (what is batched so far is the floor's, never the door's)
+            /* (R20) the reader's glass, where a card is held to it, with the door shut: leafAt's own numbers */
+            const reader = new THREE.Vector3(lx - side * (LOCK53.leafT / 2 + LOCK53.pt + 0.0012), LOCK53.gy, pz + (DOOR_W - 0.012) - LOCK53.back);
+            R.doors[key] = { piv, sol, leafSol, side, mid, zc, k: 0, led, ledOn: false, reader };
           } else { leafAt(side, no, lx, zc - DOOR_W / 2 + 0.006); solidBox(wd, 2.2, DOOR_W, mid, 1.1, zc); }
         });
       }
@@ -746,6 +763,12 @@
     }
 
     /* the doors the story opens: `k` 0 shut, 1 wide (95 degrees into the room); its solid gone once it is open */
+    /* (R20) a door's card lamp: green as a card is read (`on`), else dim red; and where its reader's glass is (door shut) */
+    function doorLed(F, no, on) {
+      const R = FLOORS[F], D = R && R.doors[String(no)]; if (!D || !D.led || D.ledOn === !!on) return;
+      D.ledOn = !!on; const c = on ? LED53.go : LED53.idle; D.led.color.setHex(c[0]); D.led.emissive.setHex(c[1]);
+    }
+    function doorReader(F, no) { const R = FLOORS[F], D = R && R.doors[String(no)]; return D ? D.reader.clone() : null; }
     function doorOpen(F, no, k) {
       const R = FLOORS[F], D = R && R.doors[String(no)]; if (!D) return;
       D.k = k; D.piv.rotation.y = D.side * k * 95 * DEG;
@@ -1058,6 +1081,24 @@
        times round; drawn in its own order, never writing depth, beyond the fog (its own haze is its colour); `drift` the
        picture's slow slide along it, metres a second at its own distance (mistAt) */
     const HAZE = [];
+    /* (R20, his words: "The misty smoke in the horizon of the city, make it move and slight swirl around so it looks more
+       dynamic. Clouds can also move too.") EACH SHEET'S PICTURE READ TWICE THROUGH A SLOW WARP: two readings of it, each
+       through its own wave of the picture's place that turns on the clock (its curl along the sheet and its rise and fall
+       up it), the second sliding against the first, the two blended by a weight that wanders along the sheet and in
+       time: the mist curls, thickens and thins as it slides, never one picture sliding whole. Three's own map chunk
+       otherwise (no video decode here). The clock a sheet is given is mistAt's */
+    const SWIRL53 = [
+      '#ifdef USE_MAP',
+      '  vec2 s0 = vMapUv;',
+      '  vec2 w1 = vec2(0.030 * sin(s0.y * 7.0 + s0.x * 11.0 + uT * 0.31), 0.085 * sin(s0.x * 13.0 - uT * 0.23 + s0.y * 3.0));',
+      '  vec2 w2 = vec2(0.026 * cos(s0.y * 9.0 - s0.x * 7.0 - uT * 0.27), 0.070 * cos(s0.x * 10.0 + uT * 0.19 - s0.y * 2.0));',
+      '  vec4 ta = texture2D(map, s0 + uAmp * w1);',
+      '  vec4 tb = texture2D(map, s0 + vec2(0.413 - uDir * uT * 0.004, 0.0) + uAmp * w2);',
+      '  float mx = 0.5 + 0.38 * sin(uT * 0.11 + s0.x * 4.0);',
+      '  vec4 sampledDiffuseColor = mix(ta, tb, mx);',
+      '  sampledDiffuseColor.a = max(sampledDiffuseColor.a, 0.72 * max(ta.a, tb.a));',
+      '  diffuseColor *= sampledDiffuseColor;',
+      '#endif'].join('\n');
     function hazeSheet(G, name, canvas, cx, cz, R, phi, span, y0, y1, rep, color, opacity, order, drift) {
       const NA = 96, pos = [], uv = [], idx = [];
       for (let i = 0; i <= NA; i++) { const u = i / NA, ph = phi + (u - 0.5) * span, px = cx + R * Math.cos(ph), pz = cz + R * Math.sin(ph);
@@ -1068,16 +1109,21 @@
       const t = tex(done(THREE, canvas, true)); t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
       const m = new THREE.MeshBasicMaterial({ map: t, color, transparent: true, opacity, depthWrite: false, fog: false, side: THREE.DoubleSide, toneMapped: false });
       m.forceSinglePass = true; mats.push(m);
+      const U = { uT: { value: 0 }, uDir: { value: drift < 0 ? -1 : 1 }, uAmp: { value: canvas === cloudC ? 0.7 : 1.0 } };
+      m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U);
+        sh.fragmentShader = 'uniform float uT;\nuniform float uDir;\nuniform float uAmp;\n' + sh.fragmentShader.replace('#include <map_fragment>', SWIRL53); };
+      m.customProgramCacheKey = () => 'e5c3 haze swirl';
       const q = new THREE.Mesh(g, m); q.name = name; q.renderOrder = order; G.add(q);
-      HAZE.push({ t, k: drift / (R * span / rep), q, m, c0: m.color.clone(), o0: opacity, cloud: canvas === cloudC });
+      HAZE.push({ t, k: drift / (R * span / rep), q, m, U, c0: m.color.clone(), o0: opacity, cloud: canvas === cloudC });
       return q;
     }
     /* (at DAWN the night's clouds go with the night's sky, and the haze is the morning's: paler and cooler, thinner) */
     const HAZE_DAWN = new THREE.Color(0.72, 0.74, 0.78);
     function hazeLook(name) { const dawn = name === 'DAWN';
       for (const h of HAZE) { if (h.cloud) { h.q.visible = !dawn; continue; } h.m.color.copy(dawn ? HAZE_DAWN : h.c0); h.m.opacity = h.o0 * (dawn ? 0.6 : 1); } }
-    /* the haze and the clouds slide, slowly, on the clock they are given (play's wall clock; a film's own) */
-    function mistAt(sec) { for (const h of HAZE) h.t.offset.x = (sec * h.k) % 1; }
+    /* the haze and the clouds slide on the clock they are given (play's wall clock; a film's own), and curl (SWIRL53) on it:
+       a smooth function of the clock, so a seek lands on the same mist (v6.4) */
+    function mistAt(sec) { const u = sec % 10000; for (const h of HAZE) { h.t.offset.x = (sec * h.k) % 1; h.U.uT.value = u; } }
     function nightTree(m) { m.traverse(q => { if (!q.isMesh || !q.material) return; const qm = q.material; if (qm.color) qm.color.multiplyScalar(0.42);
       if (qm.emissive) qm.emissive.setScalar(0); if (qm.envMapIntensity != null) qm.envMapIntensity *= 0.3; }); }
     function townKit(P, fy, G, seed, wz) {
@@ -1161,14 +1207,18 @@
            only its thin top, and the first cut of build 19 a haze nobody could see; the second's feet stood over the ridge
            as straight bars and its haze hid the town's lights. The nearer sheets the warmer, the town's lamps under them) */
         const at = (R, deg) => EYE + R * Math.tan(deg * Math.PI / 180);
-        const HZ = [[30, -9, 3, 0.34, 3, 0.20, [0.72, 0.53, 0.40]], [50, -8, 4, 0.36, 3, 0.14, [0.68, 0.53, 0.43]],
-                    [75, -7, 5, 0.38, 4, 0.10, [0.63, 0.52, 0.46]], [96, -6, 6, 0.34, 5, 0.07, [0.58, 0.51, 0.48]]];
+        /* (R20: the drift about two and a half times what R16 gave it, the nearer the quicker still: half a metre a second
+           30 m out, a degree a second from the window) */
+        const HZ = [[30, -9, 3, 0.34, 3, 0.50, [0.72, 0.53, 0.40]], [50, -8, 4, 0.36, 3, 0.36, [0.68, 0.53, 0.43]],
+                    [75, -7, 5, 0.38, 4, 0.26, [0.63, 0.52, 0.46]], [96, -6, 6, 0.34, 5, 0.18, [0.58, 0.51, 0.48]]];
         HZ.forEach(([R, a0, a1, op, rep, drift, col], i) => hazeSheet(G, 'the night haze ' + R + ' m out (R16)', wHaze(), cx, cz, R, PHI0, SPAN, at(R, a0), at(R, a1), rep,
           new THREE.Color(col[0], col[1], col[2]), op, -9 + i * 0.01 - (R / 1000), drift * (i % 2 ? -1 : 1)));
         /* (the clouds stand beyond the picture's curve, so they are drawn BEFORE it: its town and hills stand in front of
            them, and they show only where its sky has faded into the chapter's) */
-        hazeSheet(G, 'the clouds, far (R16)', wCloud(), cx, cz, 132, PHI0, SPAN, EYE + 6, EYE + 74, 2, new THREE.Color(0.58, 0.42, 0.34), 0.62, -11.5, 0.22);
-        hazeSheet(G, 'the clouds, near (R16)', wCloud(), cx, cz, 118, PHI0 + 0.4, SPAN, EYE + 10, EYE + 58, 2, new THREE.Color(0.64, 0.46, 0.36), 0.5, -11.4, -0.3); }
+        /* (R20: "Clouds can also move too": R16's 0.22 m/s 132 m out was a tenth of a degree a second, which no eye sees;
+           now about seven times that, the near sheet the other way and quicker) */
+        hazeSheet(G, 'the clouds, far (R16)', wCloud(), cx, cz, 132, PHI0, SPAN, EYE + 6, EYE + 74, 2, new THREE.Color(0.58, 0.42, 0.34), 0.62, -11.5, 1.5);
+        hazeSheet(G, 'the clouds, near (R16)', wCloud(), cx, cz, 118, PHI0 + 0.4, SPAN, EYE + 10, EYE + 58, 2, new THREE.Color(0.64, 0.46, 0.36), 0.5, -11.4, -2.1); }
     }
 
     /* ================================================================ BUILT: the third floor and his room, the fifth floor and
@@ -1562,7 +1612,7 @@
     /* the world as a run begins (and as reset() puts it back): every door shut but the lifts', every tube on, the curtains
        still, the lift's number at 3 */
     function worldRest() {
-      doorOpen(3, 304, 0); doorOpen(5, 508, 0);
+      doorOpen(3, 304, 0); doorOpen(5, 508, 0); doorLed(3, 304, false); doorLed(5, 508, false);
       liftDoors(3, 1); liftDoors(5, 1); liftDoors('L', 0);
       liftCall(3, false); liftCall(5, false);
       tubesAll(3, 1); tubesAll(5, 1);
@@ -1636,7 +1686,7 @@
     function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
+    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
                     clock: wallClockAt, fanAt, mistAt, FLOORS, ROOMS,
                     place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],

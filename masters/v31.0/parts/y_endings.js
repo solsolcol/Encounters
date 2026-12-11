@@ -55,7 +55,7 @@
     sfx(T.zv53A1, 'zv53A1', 1);                                              // "Sorry, miss. Room five oh eight. Can we change his room?"
     sfx(T.pm53A1, 'pm53A1', 1);                                              // "Two one four. Second floor."
     sfx(T.pm53A2, 'pm53A2', 1);                                              // "Five oh eight I close tonight. ..."
-    sfx(T.ds53A1 - 0.4, 'u53keys', 0.5);                                     // the new key on the counter
+    sfx(T.ds53A1 - 0.4, 'u53cardput', 0.5);                                  // the new key card on the counter (R20)
     sfx(T.ds53A1, 'ds53A1', 1);                                              // "Brother, you're not going back up there, right?"
     sfx(T.zv53A2, 'zv53A2', 1);                                              // "No. No need."
     sfx(T.r214 - 0.2, 'u53latch', 0.45);                                     // room 214's door
@@ -83,7 +83,7 @@
     endRun('B', c, s, api);
     sfx(0.1, 'u53blobby', 0.35);                                             // the lobby: his room changed
     sfx(0.3, 'u53mendB', 0.4);                                               // M6: tender, tired
-    sfx(T.change + 0.6, 'u53keys', 0.5);
+    sfx(T.change + 0.6, 'u53cardput', 0.5);                                 // the new room's key card (R20)
     fadeOut(T.phone - 0.5, T.phone + 0.8, 'u53blobby');
     sfx(T.phone - 0.3, 'u53broom', 0.3);                                     // his new room
     sfx(T.phone + 0.2, 'u53tap', 0.5);                                       // his message to the group

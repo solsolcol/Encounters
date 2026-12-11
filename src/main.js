@@ -15155,9 +15155,9 @@ const ADULT_TAKES = new Set([
   'zv52s3', 'zv52s4',
   /* E5C2 ADULT END */
   /* E5C3 ADULT BEGIN: v31.0, episode 5 chapter 3 (masters/v31.0/voices/install.py) */
-  'zv53o1', 'zv53o2', 'zv53o3', 'zv53k1', 'zv53u1', 'zv53d1', 'zv53d2', 'zv53l1', 'zv53l2', 'zv53A1',
-  'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B1', 'zv53B2', 'zv53C1', 'zv53C2', 'zv53C3',
-  'zv53C4', 'zv53D1', 'zv53D2', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D',
+  'zv53o1', 'zv53o2', 'zv53o3', 'zv53r1', 'zv53k1', 'zv53u1', 'zv53d1', 'zv53d2', 'zv53l1', 'zv53l2',
+  'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B1', 'zv53B2', 'zv53C1', 'zv53C2',
+  'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D',
   /* E5C3 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -20893,18 +20893,18 @@ const STING_SAMPLE = {
   u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
   /* E5C2 FX END */
   /* E5C3 VOICES BEGIN: v31.0, episode 5 chapter 3's voices (masters/v31.0/voices/install.py) */
-  zv53o1: ['zv53o1', 1], zv53o2: ['zv53o2', 1], zv53o3: ['zv53o3', 1], ds53k1: ['ds53k1', 1], zv53k1: ['zv53k1', 1],
-  zv53u1: ['zv53u1', 1], ds53u1: ['ds53u1', 1], ds53u2: ['ds53u2', 1], ds53f1: ['ds53f1', 1], zv53d1: ['zv53d1', 1],
-  zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1], ds53b1: ['ds53b1', 1], ds53b2: ['ds53b2', 1], ds53b3: ['ds53b3', 1],
-  ds53b4: ['ds53b4', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1], zv53l2: ['zv53l2', 1], zv53A1: ['zv53A1', 1],
-  pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1], zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1],
-  zv53A3: ['zv53A3', 1], ds53A3: ['ds53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1], zv53A5: ['zv53A5', 1],
-  ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1], ly53B2: ['ly53B2', 1],
-  pm53B1: ['pm53B1', 1], zv53B1: ['zv53B1', 1], ly53B3: ['ly53B3', 1], zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1],
-  zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1],
-  ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], ds53D2: ['ds53D2', 1], zv53D2: ['zv53D2', 1], ds53D3: ['ds53D3', 1],
-  ly53D1: ['ly53D1', 1], zv53D3: ['zv53D3', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1], zv53C: ['zv53C', 1],
-  zv53D: ['zv53D', 1],
+  zv53o1: ['zv53o1', 1], zv53o2: ['zv53o2', 1], zv53o3: ['zv53o3', 1], ds53k1: ['ds53k1', 1], zv53r1: ['zv53r1', 1],
+  zv53k1: ['zv53k1', 1], zv53u1: ['zv53u1', 1], ds53u1: ['ds53u1', 1], ds53u2: ['ds53u2', 1], ds53f1: ['ds53f1', 1],
+  zv53d1: ['zv53d1', 1], zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1], ds53b1: ['ds53b1', 1], ds53b2: ['ds53b2', 1],
+  ds53b3: ['ds53b3', 1], ds53b4: ['ds53b4', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1], zv53l2: ['zv53l2', 1],
+  zv53A1: ['zv53A1', 1], pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1], zv53A2: ['zv53A2', 1],
+  ds53A2: ['ds53A2', 1], zv53A3: ['zv53A3', 1], ds53A3: ['ds53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1],
+  zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1],
+  ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], zv53B1: ['zv53B1', 1], ly53B3: ['ly53B3', 1], zv53B2: ['zv53B2', 1],
+  ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1],
+  zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], ds53D2: ['ds53D2', 1], zv53D2: ['zv53D2', 1],
+  ds53D3: ['ds53D3', 1], ly53D1: ['ly53D1', 1], zv53D3: ['zv53D3', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1],
+  zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
   /* E5C3 VOICES END */
   /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
   u53bang: ['u53bang', 1],          // fx, 4.01 s, cue ~0.8: Desmond banging on his door (play 1); its hit at 1.48 s
@@ -20918,6 +20918,8 @@ const STING_SAMPLE = {
   u53broom: ['u53broom', 1],        // bed, 18.13 s, cue ~0.55: ROOM bed: his room (play 1, ending A's room 214) (a loop)
   u53bstreet: ['u53bstreet', 1],    // bed, 22.13 s, cue ~0.55: STREET bed: the small Thai town at night (the opening's street, ending A's and D's street beats) (a loop)
   u53btn: ['u53btn', 1],            // fx, 3.01 s, cue ~0.8: Desmond pressing the call button again and again (BACK AWAY); its hit at 1.95 s
+  u53card: ['u53card', 1],          // fx, 2.49 s, cue ~0.8: a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card); its hit at 1.22 s
+  u53cardput: ['u53cardput', 1],    // fx, 1.39 s, cue ~0.8: a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards); its hit at 0.59 s
   u53chant: ['u53chant', 1],        // loop, 11.63 s, cue ~0.7: THE CHANT THROUGH HIM: his wordless chant (the door film, BACK AWAY): refused where a transcriber writes words (a loop)
   u53click: ['u53click', 1],        // copy, 0.49 s, cue ~0.8: the lift's floor number clicking over
   u53ding: ['u53ding', 1],          // copy, 3.01 s, cue ~0.8: the lift's ding
@@ -20927,7 +20929,6 @@ const STING_SAMPLE = {
   u53heart: ['u53heart', 1],        // copy, 1.01 s, cue ~0.8: his heart in the force (the door, BACK AWAY)
   u53hit: ['u53hit', 1],            // fx, 1.49 s, cue ~0.8: a rush that lands (BACK AWAY); its hit at 0.05 s
   u53horn: ['u53horn', 1],          // fx, 2.01 s, cue ~0.8: the van's horn at dawn (endings A, D); its hit at 0.43 s
-  u53keys: ['u53keys', 1],          // copy, 1.09 s, cue ~0.8: the key on its plastic tag
   u53latch: ['u53latch', 1],        // copy, 2.01 s, cue ~0.8: a room door's lock and swing
   u53lopen: ['u53lopen', 1],        // copy, 2.49 s, cue ~0.8: the lift doors opening
   u53lshut: ['u53lshut', 1],        // copy, 2.69 s, cue ~0.8: the lift doors closing

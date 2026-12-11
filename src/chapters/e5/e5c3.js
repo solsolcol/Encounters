@@ -84,12 +84,13 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 56 of 56 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 57 of 57 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53k1': 2.41, 'zv53u1': 1.59, 'zv53d1': 3.29, 'zv53d2': 3.13,
-    'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89, 'zv53A4': 7.61, 'zv53A5': 0.65,
-    'zv53A6': 3.19, 'zv53B1': 17.13, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65, 'zv53C3': 1.53, 'zv53C4': 5.77,
-    'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D3': 3.61, 'zv53A': 3.29, 'zv53B': 2.01, 'zv53C': 1.85, 'zv53D': 2.09,
+    'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53r1': 5.55, 'zv53k1': 2.41, 'zv53u1': 1.59, 'zv53d1': 3.29,
+    'zv53d2': 3.13, 'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89, 'zv53A4': 7.61,
+    'zv53A5': 0.65, 'zv53A6': 3.19, 'zv53B1': 17.13, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65, 'zv53C3': 1.53,
+    'zv53C4': 5.77, 'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D3': 3.61, 'zv53A': 3.29, 'zv53B': 2.01, 'zv53C': 1.85,
+    'zv53D': 2.09,
     /* Desmond */
     'ds53k1': 5.69, 'ds53u1': 13.36, 'ds53u2': 3.92, 'ds53f1': 3.41, 'ds53d1': 1.13, 'ds53b1': 2.41, 'ds53b2': 1.82,
     'ds53b3': 1.98, 'ds53b4': 3.8, 'ds53l1': 2.23, 'ds53A1': 2.74, 'ds53A2': 2.32, 'ds53A3': 2.16, 'ds53A4': 3.98,
@@ -107,6 +108,7 @@
     'zv53o2': ['zv', 'open', "We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel."],
     'zv53o3': ['zv', 'open', "Everyone got their rooms and settled in."],
     'ds53k1': ['ds', 'knock', "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room."],
+    'zv53r1': ['zv', 'room', "Finally back in my room, time to take a shower and turn in early tonight.."],
     'zv53k1': ['zv', 'knock', "Okay. Okay, let's go and see."],
     'zv53u1': ['zv', 'up', "When did it start?"],
     'ds53u1': ['ds', 'up', "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold."],
@@ -163,6 +165,7 @@
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
     open: ['zv53o1', 'zv53o2', 'zv53o3'],
+    room: ['zv53r1'],
     knock: ['ds53k1', 'zv53k1'],
     up: ['zv53u1', 'ds53u1', 'ds53u2'],
     fifth: ['ds53f1'],
@@ -189,7 +192,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'ds53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
+  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'ds53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ds: "Desmond", pm: "Pim", ly: "Auntie Lily", vn: "A devotee" };
   /* LINES END */
@@ -335,7 +338,7 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx53: SND53), so a beat never waits on a sound that is not there */
-  const U53_SOUNDS = ['u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53keys', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53step', 'u53tap', 'u53tbell', 'u53tube'];
+  const U53_SOUNDS = ['u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53step', 'u53tap', 'u53tbell', 'u53tube'];
   const SND53 = new Set(U53_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
      and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,
@@ -3403,6 +3406,10 @@
     const mBrass = M({ color: 0xc8a050, roughness: 0.35, metalness: 0.8, emissive: 0x241a08 });
     const mSteel = M({ map: wPic(wBrushed(53007), 0.8, 1.6), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
     const mSteelDark = M({ color: 0x3a3c40, roughness: 0.45, metalness: 0.6 });
+    /* (R20: the room key a card) a card lock's reader glass, and its small lamp as it waits (dim red: no light added, v9.4) */
+    const mReader = M({ color: 0x08090b, roughness: 0.12, metalness: 0.3, emissive: 0x020203 });
+    const LED53 = { idle: [0x1a0504, 0x3a0806], go: [0x0c3a18, 0x3cff78] };
+    const mLedIdle = M({ color: LED53.idle[0], roughness: 0.3, emissive: LED53.idle[1] });
     const mFireDoor = M({ map: wPic(wPaint('#6f7d74', 53008, 90, 0.02), 1.0, 1.0), roughness: 0.6, metalness: 0.2, emissive: 0x060807 });
     const mRoomWall = M({ map: wPic(wPaint('#d9bea2', 53009, 140, 0.016), 2.0, 2.0), roughness: 0.9, emissive: 0x0e0a06 });
     const mBedFrame = M({ map: wPic(wBoards(53010, [110, 72, 44], 28), 1.0, 1.0), roughness: 0.55, emissive: 0x080503 });
@@ -3576,7 +3583,13 @@
        with their floor; the doors the story opens are their own groups on pivots */
     const plateMats = new Map();
     function plateMat(no) { let m = plateMats.get(no); if (!m) { m = M({ map: tex(done(THREE, wPlate(String(no), 53100 + no), false)), roughness: 0.35, metalness: 0.7, emissive: 0x201608 }); plateMats.set(no, m); } return m; }
-    function leafAt(side, no, x, z) {
+    /* (R20) THE CARD LOCK on a room door's corridor face, as a real hotel's is: a brushed plate round the lever's root, the
+       reader's dark glass above the lever, the reader's small lamp over the glass (dim until a card is read: a door the story
+       opens has a lamp of its own, `led`, turned green by WORLD.doorLed). Its measures, shared with WORLD.doorReader so a
+       film holds a card to the glass drawn here: along the leaf `back` from its latch edge; the plate `ph` tall about `py`,
+       `pw` wide, `pt` thick; the glass `gh` by `gw` about `gy`; the lamp at `ly` */
+    const LOCK53 = { back: 0.08, py: 1.04, ph: 0.30, pw: 0.066, pt: 0.009, gy: 1.115, gh: 0.085, gw: 0.05, ly: 1.18, leafT: 0.045 };
+    function leafAt(side, no, x, z, led) {
       const w = DOOR_W - 0.012, h = DOOR_H - 0.008, t = 0.045, fx = -side * (t / 2 + 0.001);
       rbox(mDoorWood, x, h / 2, z + w / 2, t, h, w, 0.006);
       /* (two shallow panels on each face, a darker line round each) */
@@ -3592,6 +3605,10 @@
       for (const s of [-1, 1]) { const lx = x + s * (t / 2 + 0.03);
         bar(mBrass, [x + s * (t / 2), 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.08], 0.009, 8);
         bar(mBrass, [lx, 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.2], 0.009, 8); }
+      { const L = LOCK53, fz = x - side * (t / 2), cz = z + w - L.back;
+        rbox(mSteel, fz - side * L.pt / 2, L.py, cz, L.pt, L.ph, L.pw, 0.003);
+        rbox(mReader, fz - side * (L.pt + 0.0006), L.gy, cz, 0.0012, L.gh, L.gw, 0.0005);
+        rbox(led || mLedIdle, fz - side * (L.pt + 0.0008), L.ly, cz, 0.0016, 0.008, 0.008, 0.0007); }
     }
     /* the architrave round an opening on one face of a wall along z (at x `fx`, `f` the way that face looks: 1 +x, -1 -x) */
     function archZ(fx, f, z0, z1, h) {
@@ -3649,8 +3666,11 @@
                walked through it into the corner behind it, the lens inside the door: its own solid once it stands open,
                along where it stands (95 degrees in from its hinge), taken away while it is not) */
             const pz = zc - DOOR_W / 2 + 0.006, leafSol = solidBox(DOOR_W - 0.01, 2.2, 0.1, lx + side * 0.442, -5, pz - 0.039);
-            flush(G); leafAt(side, no, 0, 0); flush(piv);              // (what is batched so far is the floor's, never the door's)
-            R.doors[key] = { piv, sol, leafSol, side, mid, zc, k: 0 };
+            const led = M({ color: LED53.idle[0], roughness: 0.3, emissive: LED53.idle[1] });   // (R20: its own lamp)
+            flush(G); leafAt(side, no, 0, 0, led); flush(piv);         // (what is batched so far is the floor's, never the door's)
+            /* (R20) the reader's glass, where a card is held to it, with the door shut: leafAt's own numbers */
+            const reader = new THREE.Vector3(lx - side * (LOCK53.leafT / 2 + LOCK53.pt + 0.0012), LOCK53.gy, pz + (DOOR_W - 0.012) - LOCK53.back);
+            R.doors[key] = { piv, sol, leafSol, side, mid, zc, k: 0, led, ledOn: false, reader };
           } else { leafAt(side, no, lx, zc - DOOR_W / 2 + 0.006); solidBox(wd, 2.2, DOOR_W, mid, 1.1, zc); }
         });
       }
@@ -3728,6 +3748,12 @@
     }
 
     /* the doors the story opens: `k` 0 shut, 1 wide (95 degrees into the room); its solid gone once it is open */
+    /* (R20) a door's card lamp: green as a card is read (`on`), else dim red; and where its reader's glass is (door shut) */
+    function doorLed(F, no, on) {
+      const R = FLOORS[F], D = R && R.doors[String(no)]; if (!D || !D.led || D.ledOn === !!on) return;
+      D.ledOn = !!on; const c = on ? LED53.go : LED53.idle; D.led.color.setHex(c[0]); D.led.emissive.setHex(c[1]);
+    }
+    function doorReader(F, no) { const R = FLOORS[F], D = R && R.doors[String(no)]; return D ? D.reader.clone() : null; }
     function doorOpen(F, no, k) {
       const R = FLOORS[F], D = R && R.doors[String(no)]; if (!D) return;
       D.k = k; D.piv.rotation.y = D.side * k * 95 * DEG;
@@ -4040,6 +4066,24 @@
        times round; drawn in its own order, never writing depth, beyond the fog (its own haze is its colour); `drift` the
        picture's slow slide along it, metres a second at its own distance (mistAt) */
     const HAZE = [];
+    /* (R20, his words: "The misty smoke in the horizon of the city, make it move and slight swirl around so it looks more
+       dynamic. Clouds can also move too.") EACH SHEET'S PICTURE READ TWICE THROUGH A SLOW WARP: two readings of it, each
+       through its own wave of the picture's place that turns on the clock (its curl along the sheet and its rise and fall
+       up it), the second sliding against the first, the two blended by a weight that wanders along the sheet and in
+       time: the mist curls, thickens and thins as it slides, never one picture sliding whole. Three's own map chunk
+       otherwise (no video decode here). The clock a sheet is given is mistAt's */
+    const SWIRL53 = [
+      '#ifdef USE_MAP',
+      '  vec2 s0 = vMapUv;',
+      '  vec2 w1 = vec2(0.030 * sin(s0.y * 7.0 + s0.x * 11.0 + uT * 0.31), 0.085 * sin(s0.x * 13.0 - uT * 0.23 + s0.y * 3.0));',
+      '  vec2 w2 = vec2(0.026 * cos(s0.y * 9.0 - s0.x * 7.0 - uT * 0.27), 0.070 * cos(s0.x * 10.0 + uT * 0.19 - s0.y * 2.0));',
+      '  vec4 ta = texture2D(map, s0 + uAmp * w1);',
+      '  vec4 tb = texture2D(map, s0 + vec2(0.413 - uDir * uT * 0.004, 0.0) + uAmp * w2);',
+      '  float mx = 0.5 + 0.38 * sin(uT * 0.11 + s0.x * 4.0);',
+      '  vec4 sampledDiffuseColor = mix(ta, tb, mx);',
+      '  sampledDiffuseColor.a = max(sampledDiffuseColor.a, 0.72 * max(ta.a, tb.a));',
+      '  diffuseColor *= sampledDiffuseColor;',
+      '#endif'].join('\n');
     function hazeSheet(G, name, canvas, cx, cz, R, phi, span, y0, y1, rep, color, opacity, order, drift) {
       const NA = 96, pos = [], uv = [], idx = [];
       for (let i = 0; i <= NA; i++) { const u = i / NA, ph = phi + (u - 0.5) * span, px = cx + R * Math.cos(ph), pz = cz + R * Math.sin(ph);
@@ -4050,16 +4094,21 @@
       const t = tex(done(THREE, canvas, true)); t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
       const m = new THREE.MeshBasicMaterial({ map: t, color, transparent: true, opacity, depthWrite: false, fog: false, side: THREE.DoubleSide, toneMapped: false });
       m.forceSinglePass = true; mats.push(m);
+      const U = { uT: { value: 0 }, uDir: { value: drift < 0 ? -1 : 1 }, uAmp: { value: canvas === cloudC ? 0.7 : 1.0 } };
+      m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U);
+        sh.fragmentShader = 'uniform float uT;\nuniform float uDir;\nuniform float uAmp;\n' + sh.fragmentShader.replace('#include <map_fragment>', SWIRL53); };
+      m.customProgramCacheKey = () => 'e5c3 haze swirl';
       const q = new THREE.Mesh(g, m); q.name = name; q.renderOrder = order; G.add(q);
-      HAZE.push({ t, k: drift / (R * span / rep), q, m, c0: m.color.clone(), o0: opacity, cloud: canvas === cloudC });
+      HAZE.push({ t, k: drift / (R * span / rep), q, m, U, c0: m.color.clone(), o0: opacity, cloud: canvas === cloudC });
       return q;
     }
     /* (at DAWN the night's clouds go with the night's sky, and the haze is the morning's: paler and cooler, thinner) */
     const HAZE_DAWN = new THREE.Color(0.72, 0.74, 0.78);
     function hazeLook(name) { const dawn = name === 'DAWN';
       for (const h of HAZE) { if (h.cloud) { h.q.visible = !dawn; continue; } h.m.color.copy(dawn ? HAZE_DAWN : h.c0); h.m.opacity = h.o0 * (dawn ? 0.6 : 1); } }
-    /* the haze and the clouds slide, slowly, on the clock they are given (play's wall clock; a film's own) */
-    function mistAt(sec) { for (const h of HAZE) h.t.offset.x = (sec * h.k) % 1; }
+    /* the haze and the clouds slide on the clock they are given (play's wall clock; a film's own), and curl (SWIRL53) on it:
+       a smooth function of the clock, so a seek lands on the same mist (v6.4) */
+    function mistAt(sec) { const u = sec % 10000; for (const h of HAZE) { h.t.offset.x = (sec * h.k) % 1; h.U.uT.value = u; } }
     function nightTree(m) { m.traverse(q => { if (!q.isMesh || !q.material) return; const qm = q.material; if (qm.color) qm.color.multiplyScalar(0.42);
       if (qm.emissive) qm.emissive.setScalar(0); if (qm.envMapIntensity != null) qm.envMapIntensity *= 0.3; }); }
     function townKit(P, fy, G, seed, wz) {
@@ -4143,14 +4192,18 @@
            only its thin top, and the first cut of build 19 a haze nobody could see; the second's feet stood over the ridge
            as straight bars and its haze hid the town's lights. The nearer sheets the warmer, the town's lamps under them) */
         const at = (R, deg) => EYE + R * Math.tan(deg * Math.PI / 180);
-        const HZ = [[30, -9, 3, 0.34, 3, 0.20, [0.72, 0.53, 0.40]], [50, -8, 4, 0.36, 3, 0.14, [0.68, 0.53, 0.43]],
-                    [75, -7, 5, 0.38, 4, 0.10, [0.63, 0.52, 0.46]], [96, -6, 6, 0.34, 5, 0.07, [0.58, 0.51, 0.48]]];
+        /* (R20: the drift about two and a half times what R16 gave it, the nearer the quicker still: half a metre a second
+           30 m out, a degree a second from the window) */
+        const HZ = [[30, -9, 3, 0.34, 3, 0.50, [0.72, 0.53, 0.40]], [50, -8, 4, 0.36, 3, 0.36, [0.68, 0.53, 0.43]],
+                    [75, -7, 5, 0.38, 4, 0.26, [0.63, 0.52, 0.46]], [96, -6, 6, 0.34, 5, 0.18, [0.58, 0.51, 0.48]]];
         HZ.forEach(([R, a0, a1, op, rep, drift, col], i) => hazeSheet(G, 'the night haze ' + R + ' m out (R16)', wHaze(), cx, cz, R, PHI0, SPAN, at(R, a0), at(R, a1), rep,
           new THREE.Color(col[0], col[1], col[2]), op, -9 + i * 0.01 - (R / 1000), drift * (i % 2 ? -1 : 1)));
         /* (the clouds stand beyond the picture's curve, so they are drawn BEFORE it: its town and hills stand in front of
            them, and they show only where its sky has faded into the chapter's) */
-        hazeSheet(G, 'the clouds, far (R16)', wCloud(), cx, cz, 132, PHI0, SPAN, EYE + 6, EYE + 74, 2, new THREE.Color(0.58, 0.42, 0.34), 0.62, -11.5, 0.22);
-        hazeSheet(G, 'the clouds, near (R16)', wCloud(), cx, cz, 118, PHI0 + 0.4, SPAN, EYE + 10, EYE + 58, 2, new THREE.Color(0.64, 0.46, 0.36), 0.5, -11.4, -0.3); }
+        /* (R20: "Clouds can also move too": R16's 0.22 m/s 132 m out was a tenth of a degree a second, which no eye sees;
+           now about seven times that, the near sheet the other way and quicker) */
+        hazeSheet(G, 'the clouds, far (R16)', wCloud(), cx, cz, 132, PHI0, SPAN, EYE + 6, EYE + 74, 2, new THREE.Color(0.58, 0.42, 0.34), 0.62, -11.5, 1.5);
+        hazeSheet(G, 'the clouds, near (R16)', wCloud(), cx, cz, 118, PHI0 + 0.4, SPAN, EYE + 10, EYE + 58, 2, new THREE.Color(0.64, 0.46, 0.36), 0.5, -11.4, -2.1); }
     }
 
     /* ================================================================ BUILT: the third floor and his room, the fifth floor and
@@ -4544,7 +4597,7 @@
     /* the world as a run begins (and as reset() puts it back): every door shut but the lifts', every tube on, the curtains
        still, the lift's number at 3 */
     function worldRest() {
-      doorOpen(3, 304, 0); doorOpen(5, 508, 0);
+      doorOpen(3, 304, 0); doorOpen(5, 508, 0); doorLed(3, 304, false); doorLed(5, 508, false);
       liftDoors(3, 1); liftDoors(5, 1); liftDoors('L', 0);
       liftCall(3, false); liftCall(5, false);
       tubesAll(3, 1); tubesAll(5, 1);
@@ -4618,7 +4671,7 @@
     function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
+    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
                     clock: wallClockAt, fanAt, mistAt, FLOORS, ROOMS,
                     place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
@@ -6727,10 +6780,13 @@
       for (const g of [...FL.held.keys()]) flPutAway(g);
       if (leaving) { for (const c of FL.hid) c.visible = true; FL.hid.clear(); }
     }
-    /* 508'S KEY on its big plastic tag (an old hotel's: a red tag with the number in white, a brass ring, the key), made here:
-       a few clean shapes (R13 of episode 5 chapter 1: simple enough to make in code), floated as R17 floats a carried thing */
+    /* 508'S KEY CARD, its big plastic tag (a red tag with the number in white, a brass ring), made here: a few clean shapes
+       (R13 of episode 5 chapter 1: simple enough to make in code), floated as R17 floats a carried thing. (R20, his words:
+       "The room keys, can remove the actual key and treat it as a tappable card. Just remove the key part and keep the rest
+       of the model." The brass key that hung from the ring is gone; the tag is the card, tapped on 508's reader in the door's
+       film: c_yfilm.js picDoor) */
     const key53 = (() => {
-      const g = new THREE.Group(); g.name = "508's key on its tag";
+      const g = new THREE.Group(); g.name = "508's key card on its tag";
       const [c, x] = wCanvas(128, 256); x.fillStyle = '#a8241c'; x.fillRect(0, 0, 128, 256); wSpots(x, 128, 256, rng(53401), 16, 0.05, 6, 24);
       x.fillStyle = '#f4ece0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.fillText('508', 64, 140);
       x.font = 'bold 18px Arial, Helvetica, sans-serif'; x.fillText('HOTEL', 64, 200);
@@ -6743,8 +6799,6 @@
       quadUV(mt, [0.02, -0.105, -0.0066], [-0.02, -0.105, -0.0066], [-0.02, -0.015, -0.0066], [0.02, -0.015, -0.0066]);
       flush(g);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.012, 0.0018, 6, 18), mBrass); ring.position.set(0, 0.002, 0); owned.push(ring.geometry); g.add(ring);
-      const kb = new THREE.Group(); kb.position.set(0.0, 0.03, 0); g.add(kb);
-      rbox(mBrass, 0, 0.0, 0, 0.022, 0.016, 0.003, 0.002); rbox(mBrass, 0, 0.028, 0, 0.006, 0.042, 0.0025, 0.001); flush(kb);
       return g;
     })();
 
@@ -6756,21 +6810,26 @@
     const walkerOf = (P) => walkers.find(w => w.P === P) || null;
     /* (R15: the pace the take walks at, read from its planted foot (c_cast.js `pace`); its hips' own travel only where the
        take really travels; 1.1 m a second if neither can be read) */
-    function walkPace(P) { const pc = P.pace && P.pace.Walking, tr = P.travel && P.travel.Walking, a = P.acts && P.acts.Walking;
-      if (pc > 0.3) return Math.max(0.6, Math.min(1.8, pc));
+    /* (R20, "the guy with glasses need to run faster not walk, he seems too chill": a run is paced the same way, from its own
+       planted foot, inside a run's range: RUN53 is the take he runs in, the one measured best on his body) */
+    const RUN53 = 'Run_02';
+    function walkPace(P, tk = 'Walking') { const pc = P.pace && P.pace[tk], tr = P.travel && P.travel[tk], a = P.acts && P.acts[tk];
+      const run = /^Run/.test(tk), lo = run ? 1.8 : 0.6, hi = run ? 4.2 : 1.8;
+      if (pc > 0.3) return Math.max(lo, Math.min(hi, pc));
       const tv = tr && a ? Math.hypot(tr[0], tr[1]) / Math.max(0.3, a.getClip().duration) : 0;
-      return tv > 0.3 ? Math.max(0.6, Math.min(1.6, tv)) : 1.1; }
+      return tv > 0.3 ? Math.max(lo, Math.min(run ? hi : 1.6, tv)) : (run ? 2.8 : 1.1); }
     function walkTo(P, path, o = {}) {
       if (!P) return;
       for (let i = walkers.length - 1; i >= 0; i--) if (walkers[i].P === P) walkers.splice(i, 1);
       const pts = [[P.group.position.x, P.group.position.z], ...path];
       const seg = []; let L = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); L += d; }
-      walkers.push({ P, pts, seg, L, s: 0, speed: o.speed || 0, done: o.done || null, face: o.face != null ? o.face : null });
-      if (P.acts && P.acts.Walking) take(P, 'Walking', 0.35);
+      const tk = o.take && P.acts && P.acts[o.take] ? o.take : 'Walking';
+      walkers.push({ P, pts, seg, L, s: 0, speed: o.speed || 0, done: o.done || null, face: o.face != null ? o.face : null, take: tk });
+      if (P.acts && P.acts[tk]) take(P, tk, 0.35);
     }
     function walkTick(wdt) {
       for (let i = walkers.length - 1; i >= 0; i--) {
-        const w = walkers[i], P = w.P, v = w.speed || walkPace(P) * (w.slow || 1);
+        const w = walkers[i], P = w.P, v = w.speed || walkPace(P, w.take) * (w.slow || 1);
         const s1 = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
         let s = s1, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
         const a = w.pts[k], b = w.pts[k + 1] || a, u = w.seg[k] > 1e-6 ? Math.min(1, s / w.seg[k]) : 1;
@@ -6782,7 +6841,7 @@
           if (w.held > 0.25 && !w.resting) { rest(P, 0.3); w.resting = true; }
           continue;
         }
-        if (w.resting) { take(P, 'Walking', 0.3); w.resting = false; }
+        if (w.resting) { take(P, w.take, 0.3); w.resting = false; }
         w.held = 0; w.s = s1;
         const want = Math.atan2(b[0] - a[0], b[1] - a[1]);
         const ry = P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 6);
@@ -6833,7 +6892,13 @@
       WORLD.doorOpen(3, 304, 0); WORLD.liftDoors(3, 1); WORLD.liftNum('3');
       if (found.includes('k')) { after(0.6, () => objectiveFor()); return; }
       const run = play.run;
-      after(KNOCK_AT, () => { if (live(run) && phase === 'room') knock(); });
+      /* (R20, his words: "When player is in the room, can have a voiceline like 'finally back in my room, time to take a
+         shower and turn in early tonight.. '": said as he wrote it, a moment into play; the banging after it, never over it:
+         at KNOCK_AT if the line is done, else 0.6 s after it ends) */
+      after(1.2, () => { if (live(run) && phase === 'room' && !play.found.has('k')) say('zv53r1'); });
+      after(KNOCK_AT, () => { if (!live(run) || phase !== 'room') return;
+        if (lineQ.length || speak.pending || dayClock.t < speak.until) { queueGap(0.6); andThen(() => { if (phase === 'room') knock(); }); }
+        else knock(); });
     }
     /* the banging (hard and fast), the phone buzzing with it, and the order */
     function knock() {
@@ -6876,7 +6941,7 @@
       say('zv53k1');                                            // "Okay. Okay, let's go and see."
       andThen(() => { play.busy = false; objectiveFor();
         /* he goes ahead to the lift, and waits in it */
-        walkTo(P, [[FL3.x + 0.05, FL3.z + doorZ(1) + 0.9], [FL3.x - 0.1, FL3.z + COR.zl - 0.6], [FL3.x + 0.35, FL3.z + CAR.z0 + 0.9]], { face: Math.PI });
+        walkTo(P, [[FL3.x + 0.05, FL3.z + doorZ(1) + 0.9], [FL3.x - 0.1, FL3.z + COR.zl - 0.6], [FL3.x + 0.35, FL3.z + CAR.z0 + 0.9]], { face: Math.PI, take: RUN53 });
       });
     }
     /* PLAY 2 · KNOCK: in the lift and up (a press at its doors) */
@@ -6948,10 +7013,10 @@
       play.busy = true; const run = play.run, P = cast.desmond;
       /* (one tube near 508 flickering: the play's fx) */
       flick53.on = true;
-      walkTo(P, [[FL5.x + 0.1, FL5.z - 4.0], [DES_SHORT.x, DES_SHORT.z]], { face: 0.25, done: () => {
+      walkTo(P, [[FL5.x + 0.1, FL5.z - 4.0], [DES_SHORT.x, DES_SHORT.z]], { face: 0.25, take: RUN53, done: () => {
         if (!live(run)) return;
         sayFrom(P, 'ds53f1');                                   // "You open, brother. I don't want to go in already."
-        andThen(() => { carry(key53, 'key'); sfx53('u53keys', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
+        andThen(() => { carry(key53, 'key'); sfx53('u53cardput', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
     }
     function openDoor508() {
       if (phase !== 'fifth' || play.busy || !play.found.has('g')) return false;
@@ -7381,7 +7446,7 @@
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^ds53b[1-4]$/, lift: /^zv53[A-D]$/ };
+    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^ds53b[1-4]$/, lift: /^zv53[A-D]$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
@@ -7663,7 +7728,8 @@
           f1Levels();
         },
         /* (what a film pressed or lifted is given back as it ends: the pressure, the curtains) */
-        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.curtainsAt(n, 0); chatOff(); }
+        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.curtainsAt(n, 0); chatOff();
+                card508.visible = false; }
       };
     }
 
@@ -7728,13 +7794,39 @@
        and pressed in from its edges; his line; the chant through him (its sound: wordless, never captioned); the first blow
        (a sharp breath out, the tubes flickering back); his line; Desmond behind him; the darkness gathering again in the
        doorway; play takes it facing the door */
+    /* (R20: "The room keys, can remove the actual key and treat it as a tappable card.") THE KEY CARD in the door's film: a copy
+       of the one he carries (c_play.js key53) floats up to 508's reader (WORLD.doorReader: the glass where b_world.js draws it),
+       is held to it while the lock reads it (the beep, its lamp green: WORLD.doorLed), and drops away out of the frame; no
+       hand (R17). Its clock, the film's: CARD53 in seconds (the sound u53card cued at `cue`: its tap 0.05 s in, its beep at
+       0.20, its bolt at 1.22) */
+    const card508 = (() => { const g = key53.clone(); g.name = "508's key card (the door's film)"; g.visible = false; world.add(g); return g; })();
+    const CARD53 = { in0: 0.1, at: 0.85, cue: 0.85, beep: 1.05, off: 1.3, gone: 1.9 };
+    function cardF(t, R, side) {
+      const C = CARD53, g = card508;
+      if (t < C.in0 || t > C.gone) { g.visible = false; return; }
+      /* (its tag's middle 6 cm under its ring: held with its back 4 mm off the glass, its face to the corridor) */
+      const hx = R.x - side * (0.0066 + 0.004), hy = R.y + 0.06, hz = R.z;
+      const sx = hx - side * 0.34, sy = hy - 0.40, sz = hz + 0.26;            // (below the frame, toward the lens: as he carried it)
+      const ex = hx - side * 0.30, ey = hy - 0.48, ez = hz + 0.32;            // (away, down out of the frame)
+      let k, x, y, z, rx, rz;
+      if (t < C.at) { k = smo(c01((t - C.in0) / (C.at - C.in0))); x = sx + (hx - sx) * k; y = sy + (hy - sy) * k; z = sz + (hz - sz) * k; rx = 0.55 * (1 - k); rz = 0.28 * (1 - k) + 0.06 * k; }
+      else if (t < C.off) { x = hx; y = hy; z = hz; rx = 0; rz = 0.06; }
+      else { k = smo(c01((t - C.off) / (C.gone - C.off))); x = hx + (ex - hx) * k; y = hy + (ey - hy) * k; z = hz + (ez - hz) * k; rx = 0.5 * k; rz = 0.06 + 0.2 * k; }
+      g.position.set(x, y, z); g.rotation.set(rx, -side * Math.PI / 2, rz, 'YXZ'); g.visible = true;
+    }
     function picDoor(T) {
       const D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) }, A = STATION.retreat.at;
       const eye0 = [FL5.x - 0.15, EYE, D.z + 1.1], at0 = [D.x + 0.2, 1.25, D.z];
       const eyeBack = [FL5.x - 0.05, EYE - 0.02, D.z + 2.6];
+      const RD = WORLD.doorReader(5, 508), sideR = WORLD.FLOORS[5].doors['508'].side;
+      const atR = [RD.x, RD.y - 0.02, RD.z];
       const keys = [
-        keyAt(0, 'door508', eye0, at0, { cut: true, fp: 62, fd: 52 }),
-        keyAt(T.open, 'door508', eye0, [D.x + 1.0, 1.2, D.z - 0.1], { fp: 62, fd: 52 }),
+        /* (R20) the card to the reader: the lens on the lock, the reader and the card held whole on this screen; easing onto
+           the door as the bolt goes and it opens */
+        keyAt(0, 'door508', eye0, atR, { cut: true, fp: 58, fd: 50, hold: [[RD.x, RD.y, RD.z, 0.16]] }),
+        keyAt(T.open - 0.5, 'door508', eye0, atR, { fp: 58, fd: 50, hold: [[RD.x, RD.y, RD.z, 0.16]] }),
+        keyAt(T.open + 0.4, 'door508', eye0, at0, { fp: 62, fd: 52 }),
+        keyAt(T.open + 1.4, 'door508', eye0, [D.x + 1.0, 1.2, D.z - 0.1], { fp: 62, fd: 52 }),
         keyAt(T.force, 'door508', [eye0[0], eye0[1], eye0[2] + 0.15], [D.x + 1.2, 1.25, D.z - 0.3], { fp: 64, fd: 54 }),
         keyAt(T.force + 0.6, 'shoved', eyeBack, [D.x + 0.6, 1.4, D.z], { fp: 70, fd: 60 }),
         keyAt(T.chant, 'chanting', [eyeBack[0], eyeBack[1], eyeBack[2] - 0.3], [D.x + 0.5, 1.3, D.z], { fp: 58, fd: 48 }),
@@ -7743,6 +7835,7 @@
       ];
       return stubFilm('door', keys, [[0, 'HALL']], (t) => {
         standF(cast.desmond, FL5.x - 0.5, D.z + 3.4, Math.PI - 0.2, t); hideF(cast.pim); hideF(cast.lily);
+        cardF(t, RD, sideR); WORLD.doorLed(5, 508, t >= CARD53.beep && t < T.open + 2.6);
         WORLD.doorOpen(5, 508, smo(c01((t - T.open) / 1.4)));
         /* the curtains lifting, then blown out with the force; still again after the blow, lifting once more at the end */
         const cur = c01((t - T.open - 0.6) / 2.0) * 0.4 + c01((t - T.force) / 0.6) * 0.6 - c01((t - T.blow) / 0.8) * 0.6 + c01((t - T.gather) / 1.5) * 0.4;
@@ -8323,7 +8416,7 @@
     sfx(T.zv53A1, 'zv53A1', 1);                                              // "Sorry, miss. Room five oh eight. Can we change his room?"
     sfx(T.pm53A1, 'pm53A1', 1);                                              // "Two one four. Second floor."
     sfx(T.pm53A2, 'pm53A2', 1);                                              // "Five oh eight I close tonight. ..."
-    sfx(T.ds53A1 - 0.4, 'u53keys', 0.5);                                     // the new key on the counter
+    sfx(T.ds53A1 - 0.4, 'u53cardput', 0.5);                                  // the new key card on the counter (R20)
     sfx(T.ds53A1, 'ds53A1', 1);                                              // "Brother, you're not going back up there, right?"
     sfx(T.zv53A2, 'zv53A2', 1);                                              // "No. No need."
     sfx(T.r214 - 0.2, 'u53latch', 0.45);                                     // room 214's door
@@ -8351,7 +8444,7 @@
     endRun('B', c, s, api);
     sfx(0.1, 'u53blobby', 0.35);                                             // the lobby: his room changed
     sfx(0.3, 'u53mendB', 0.4);                                               // M6: tender, tired
-    sfx(T.change + 0.6, 'u53keys', 0.5);
+    sfx(T.change + 0.6, 'u53cardput', 0.5);                                 // the new room's key card (R20)
     fadeOut(T.phone - 0.5, T.phone + 0.8, 'u53blobby');
     sfx(T.phone - 0.3, 'u53broom', 0.3);                                     // his new room
     sfx(T.phone + 0.2, 'u53tap', 0.5);                                       // his message to the group
@@ -8512,7 +8605,9 @@
      key, the door, the force, his line, the chant through him, the first blow, his line, Desmond; play takes it facing the
      door (BACK AWAY) */
   const DR53 = (() => {
-    const T = tl(0.3, [['@open'], [1.8], ['@force'], [1.2], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
+    /* (R20: the key a card: the door opens at 2.55 s, after the card is held to the reader (c_yfilm.js CARD53: the tap at
+       0.9, the beep and the lamp at 1.05, the bolt at 2.07) and the lever's turn) */
+    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.2], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
                        ['@gather'], [1.8], ['@stop']]);
     T.end = T.stop + 0.2;
     return T;
@@ -8521,8 +8616,8 @@
     const { tr, step, sfx, sfxFade, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    sfx(0.1, 'u53keys', 0.5);                                                // the key on its tag
-    sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lock, the door swinging in
+    sfx(0.85, 'u53card', 0.6);                                               // (R20) the card on the reader: tap, beep, the lock's motor, the bolt
+    sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lever, the door swinging in
     sfx(T.force - 0.15, 'u53rush', 0.85);                                    // THE FORCE: it comes out of the room at him
     sfx(T.force, 'u53roar', 0.7);
     sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)

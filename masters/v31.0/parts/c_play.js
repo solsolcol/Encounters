@@ -199,10 +199,13 @@
       for (const g of [...FL.held.keys()]) flPutAway(g);
       if (leaving) { for (const c of FL.hid) c.visible = true; FL.hid.clear(); }
     }
-    /* 508'S KEY on its big plastic tag (an old hotel's: a red tag with the number in white, a brass ring, the key), made here:
-       a few clean shapes (R13 of episode 5 chapter 1: simple enough to make in code), floated as R17 floats a carried thing */
+    /* 508'S KEY CARD, its big plastic tag (a red tag with the number in white, a brass ring), made here: a few clean shapes
+       (R13 of episode 5 chapter 1: simple enough to make in code), floated as R17 floats a carried thing. (R20, his words:
+       "The room keys, can remove the actual key and treat it as a tappable card. Just remove the key part and keep the rest
+       of the model." The brass key that hung from the ring is gone; the tag is the card, tapped on 508's reader in the door's
+       film: c_yfilm.js picDoor) */
     const key53 = (() => {
-      const g = new THREE.Group(); g.name = "508's key on its tag";
+      const g = new THREE.Group(); g.name = "508's key card on its tag";
       const [c, x] = wCanvas(128, 256); x.fillStyle = '#a8241c'; x.fillRect(0, 0, 128, 256); wSpots(x, 128, 256, rng(53401), 16, 0.05, 6, 24);
       x.fillStyle = '#f4ece0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.fillText('508', 64, 140);
       x.font = 'bold 18px Arial, Helvetica, sans-serif'; x.fillText('HOTEL', 64, 200);
@@ -215,8 +218,6 @@
       quadUV(mt, [0.02, -0.105, -0.0066], [-0.02, -0.105, -0.0066], [-0.02, -0.015, -0.0066], [0.02, -0.015, -0.0066]);
       flush(g);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.012, 0.0018, 6, 18), mBrass); ring.position.set(0, 0.002, 0); owned.push(ring.geometry); g.add(ring);
-      const kb = new THREE.Group(); kb.position.set(0.0, 0.03, 0); g.add(kb);
-      rbox(mBrass, 0, 0.0, 0, 0.022, 0.016, 0.003, 0.002); rbox(mBrass, 0, 0.028, 0, 0.006, 0.042, 0.0025, 0.001); flush(kb);
       return g;
     })();
 
@@ -228,21 +229,26 @@
     const walkerOf = (P) => walkers.find(w => w.P === P) || null;
     /* (R15: the pace the take walks at, read from its planted foot (c_cast.js `pace`); its hips' own travel only where the
        take really travels; 1.1 m a second if neither can be read) */
-    function walkPace(P) { const pc = P.pace && P.pace.Walking, tr = P.travel && P.travel.Walking, a = P.acts && P.acts.Walking;
-      if (pc > 0.3) return Math.max(0.6, Math.min(1.8, pc));
+    /* (R20, "the guy with glasses need to run faster not walk, he seems too chill": a run is paced the same way, from its own
+       planted foot, inside a run's range: RUN53 is the take he runs in, the one measured best on his body) */
+    const RUN53 = 'Run_02';
+    function walkPace(P, tk = 'Walking') { const pc = P.pace && P.pace[tk], tr = P.travel && P.travel[tk], a = P.acts && P.acts[tk];
+      const run = /^Run/.test(tk), lo = run ? 1.8 : 0.6, hi = run ? 4.2 : 1.8;
+      if (pc > 0.3) return Math.max(lo, Math.min(hi, pc));
       const tv = tr && a ? Math.hypot(tr[0], tr[1]) / Math.max(0.3, a.getClip().duration) : 0;
-      return tv > 0.3 ? Math.max(0.6, Math.min(1.6, tv)) : 1.1; }
+      return tv > 0.3 ? Math.max(lo, Math.min(run ? hi : 1.6, tv)) : (run ? 2.8 : 1.1); }
     function walkTo(P, path, o = {}) {
       if (!P) return;
       for (let i = walkers.length - 1; i >= 0; i--) if (walkers[i].P === P) walkers.splice(i, 1);
       const pts = [[P.group.position.x, P.group.position.z], ...path];
       const seg = []; let L = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); L += d; }
-      walkers.push({ P, pts, seg, L, s: 0, speed: o.speed || 0, done: o.done || null, face: o.face != null ? o.face : null });
-      if (P.acts && P.acts.Walking) take(P, 'Walking', 0.35);
+      const tk = o.take && P.acts && P.acts[o.take] ? o.take : 'Walking';
+      walkers.push({ P, pts, seg, L, s: 0, speed: o.speed || 0, done: o.done || null, face: o.face != null ? o.face : null, take: tk });
+      if (P.acts && P.acts[tk]) take(P, tk, 0.35);
     }
     function walkTick(wdt) {
       for (let i = walkers.length - 1; i >= 0; i--) {
-        const w = walkers[i], P = w.P, v = w.speed || walkPace(P) * (w.slow || 1);
+        const w = walkers[i], P = w.P, v = w.speed || walkPace(P, w.take) * (w.slow || 1);
         const s1 = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
         let s = s1, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
         const a = w.pts[k], b = w.pts[k + 1] || a, u = w.seg[k] > 1e-6 ? Math.min(1, s / w.seg[k]) : 1;
@@ -254,7 +260,7 @@
           if (w.held > 0.25 && !w.resting) { rest(P, 0.3); w.resting = true; }
           continue;
         }
-        if (w.resting) { take(P, 'Walking', 0.3); w.resting = false; }
+        if (w.resting) { take(P, w.take, 0.3); w.resting = false; }
         w.held = 0; w.s = s1;
         const want = Math.atan2(b[0] - a[0], b[1] - a[1]);
         const ry = P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 6);
@@ -305,7 +311,13 @@
       WORLD.doorOpen(3, 304, 0); WORLD.liftDoors(3, 1); WORLD.liftNum('3');
       if (found.includes('k')) { after(0.6, () => objectiveFor()); return; }
       const run = play.run;
-      after(KNOCK_AT, () => { if (live(run) && phase === 'room') knock(); });
+      /* (R20, his words: "When player is in the room, can have a voiceline like 'finally back in my room, time to take a
+         shower and turn in early tonight.. '": said as he wrote it, a moment into play; the banging after it, never over it:
+         at KNOCK_AT if the line is done, else 0.6 s after it ends) */
+      after(1.2, () => { if (live(run) && phase === 'room' && !play.found.has('k')) say('zv53r1'); });
+      after(KNOCK_AT, () => { if (!live(run) || phase !== 'room') return;
+        if (lineQ.length || speak.pending || dayClock.t < speak.until) { queueGap(0.6); andThen(() => { if (phase === 'room') knock(); }); }
+        else knock(); });
     }
     /* the banging (hard and fast), the phone buzzing with it, and the order */
     function knock() {
@@ -348,7 +360,7 @@
       say('zv53k1');                                            // "Okay. Okay, let's go and see."
       andThen(() => { play.busy = false; objectiveFor();
         /* he goes ahead to the lift, and waits in it */
-        walkTo(P, [[FL3.x + 0.05, FL3.z + doorZ(1) + 0.9], [FL3.x - 0.1, FL3.z + COR.zl - 0.6], [FL3.x + 0.35, FL3.z + CAR.z0 + 0.9]], { face: Math.PI });
+        walkTo(P, [[FL3.x + 0.05, FL3.z + doorZ(1) + 0.9], [FL3.x - 0.1, FL3.z + COR.zl - 0.6], [FL3.x + 0.35, FL3.z + CAR.z0 + 0.9]], { face: Math.PI, take: RUN53 });
       });
     }
     /* PLAY 2 · KNOCK: in the lift and up (a press at its doors) */
@@ -420,10 +432,10 @@
       play.busy = true; const run = play.run, P = cast.desmond;
       /* (one tube near 508 flickering: the play's fx) */
       flick53.on = true;
-      walkTo(P, [[FL5.x + 0.1, FL5.z - 4.0], [DES_SHORT.x, DES_SHORT.z]], { face: 0.25, done: () => {
+      walkTo(P, [[FL5.x + 0.1, FL5.z - 4.0], [DES_SHORT.x, DES_SHORT.z]], { face: 0.25, take: RUN53, done: () => {
         if (!live(run)) return;
         sayFrom(P, 'ds53f1');                                   // "You open, brother. I don't want to go in already."
-        andThen(() => { carry(key53, 'key'); sfx53('u53keys', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
+        andThen(() => { carry(key53, 'key'); sfx53('u53cardput', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
     }
     function openDoor508() {
       if (phase !== 'fifth' || play.busy || !play.found.has('g')) return false;
@@ -853,7 +865,7 @@
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^ds53b[1-4]$/, lift: /^zv53[A-D]$/ };
+    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^ds53b[1-4]$/, lift: /^zv53[A-D]$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));

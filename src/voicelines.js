@@ -3126,6 +3126,8 @@
       text: "Everyone got their rooms and settled in.", secs: 2.41 },
     { id: "ds53k1", who: "desmond53", ch: "e5c3", where: "his door opened: Desmond in the corridor, out of breath",
       text: "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.", secs: 5.69 },
+    { id: "zv53r1", who: "jamesAdult", ch: "e5c3", where: "his room as play begins, before the banging on his door (R20, his words)",
+      text: "Finally back in my room, time to take a shower and turn in early tonight..", secs: 5.55 },
     { id: "zv53k1", who: "jamesAdult", ch: "e5c3", where: "his answer at the door",
       text: "Okay. Okay, let's go and see.", secs: 2.41 },
     { id: "zv53u1", who: "jamesAdult", ch: "e5c3", where: "in the lift going up",

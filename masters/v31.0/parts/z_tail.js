@@ -54,7 +54,9 @@
      key, the door, the force, his line, the chant through him, the first blow, his line, Desmond; play takes it facing the
      door (BACK AWAY) */
   const DR53 = (() => {
-    const T = tl(0.3, [['@open'], [1.8], ['@force'], [1.2], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
+    /* (R20: the key a card: the door opens at 2.55 s, after the card is held to the reader (c_yfilm.js CARD53: the tap at
+       0.9, the beep and the lamp at 1.05, the bolt at 2.07) and the lever's turn) */
+    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.2], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
                        ['@gather'], [1.8], ['@stop']]);
     T.end = T.stop + 0.2;
     return T;
@@ -63,8 +65,8 @@
     const { tr, step, sfx, sfxFade, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    sfx(0.1, 'u53keys', 0.5);                                                // the key on its tag
-    sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lock, the door swinging in
+    sfx(0.85, 'u53card', 0.6);                                               // (R20) the card on the reader: tap, beep, the lock's motor, the bolt
+    sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lever, the door swinging in
     sfx(T.force - 0.15, 'u53rush', 0.85);                                    // THE FORCE: it comes out of the room at him
     sfx(T.force, 'u53roar', 0.7);
     sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)

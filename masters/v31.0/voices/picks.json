@@ -2283,5 +2283,45 @@
    }
   },
   "pali": false
+ },
+ "zv53r1": {
+  "who": "zv",
+  "text": "[tired] Finally back in my room, time to take a shower and turn in early tonight..",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 4.73,
+  "takes": {
+   "a": {
+    "len": 6.48,
+    "first": 0.0,
+    "last": 5.0,
+    "e_first": 0.1,
+    "e_last": 5.24,
+    "tail_db": -46.0,
+    "tail_rel": -34.3,
+    "hole": 0.7,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.92,
+    "heard": "Finally back in my room, time to take a shower and turn in early tonight.."
+   },
+   "b": {
+    "len": 4.48,
+    "first": 0.0,
+    "last": 4.46,
+    "e_first": 0.14,
+    "e_last": 4.46,
+    "tail_db": -34.0,
+    "tail_rel": -24.7,
+    "hole": 0.52,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.47,
+    "heard": "Finally back in my room, time to take a shower and turn in early tonight.."
+   }
+  },
+  "pali": false
  }
 }

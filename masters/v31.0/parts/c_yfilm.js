@@ -37,7 +37,8 @@
           f1Levels();
         },
         /* (what a film pressed or lifted is given back as it ends: the pressure, the curtains) */
-        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.curtainsAt(n, 0); chatOff(); }
+        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.curtainsAt(n, 0); chatOff();
+                card508.visible = false; }
       };
     }
 
@@ -102,13 +103,39 @@
        and pressed in from its edges; his line; the chant through him (its sound: wordless, never captioned); the first blow
        (a sharp breath out, the tubes flickering back); his line; Desmond behind him; the darkness gathering again in the
        doorway; play takes it facing the door */
+    /* (R20: "The room keys, can remove the actual key and treat it as a tappable card.") THE KEY CARD in the door's film: a copy
+       of the one he carries (c_play.js key53) floats up to 508's reader (WORLD.doorReader: the glass where b_world.js draws it),
+       is held to it while the lock reads it (the beep, its lamp green: WORLD.doorLed), and drops away out of the frame; no
+       hand (R17). Its clock, the film's: CARD53 in seconds (the sound u53card cued at `cue`: its tap 0.05 s in, its beep at
+       0.20, its bolt at 1.22) */
+    const card508 = (() => { const g = key53.clone(); g.name = "508's key card (the door's film)"; g.visible = false; world.add(g); return g; })();
+    const CARD53 = { in0: 0.1, at: 0.85, cue: 0.85, beep: 1.05, off: 1.3, gone: 1.9 };
+    function cardF(t, R, side) {
+      const C = CARD53, g = card508;
+      if (t < C.in0 || t > C.gone) { g.visible = false; return; }
+      /* (its tag's middle 6 cm under its ring: held with its back 4 mm off the glass, its face to the corridor) */
+      const hx = R.x - side * (0.0066 + 0.004), hy = R.y + 0.06, hz = R.z;
+      const sx = hx - side * 0.34, sy = hy - 0.40, sz = hz + 0.26;            // (below the frame, toward the lens: as he carried it)
+      const ex = hx - side * 0.30, ey = hy - 0.48, ez = hz + 0.32;            // (away, down out of the frame)
+      let k, x, y, z, rx, rz;
+      if (t < C.at) { k = smo(c01((t - C.in0) / (C.at - C.in0))); x = sx + (hx - sx) * k; y = sy + (hy - sy) * k; z = sz + (hz - sz) * k; rx = 0.55 * (1 - k); rz = 0.28 * (1 - k) + 0.06 * k; }
+      else if (t < C.off) { x = hx; y = hy; z = hz; rx = 0; rz = 0.06; }
+      else { k = smo(c01((t - C.off) / (C.gone - C.off))); x = hx + (ex - hx) * k; y = hy + (ey - hy) * k; z = hz + (ez - hz) * k; rx = 0.5 * k; rz = 0.06 + 0.2 * k; }
+      g.position.set(x, y, z); g.rotation.set(rx, -side * Math.PI / 2, rz, 'YXZ'); g.visible = true;
+    }
     function picDoor(T) {
       const D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) }, A = STATION.retreat.at;
       const eye0 = [FL5.x - 0.15, EYE, D.z + 1.1], at0 = [D.x + 0.2, 1.25, D.z];
       const eyeBack = [FL5.x - 0.05, EYE - 0.02, D.z + 2.6];
+      const RD = WORLD.doorReader(5, 508), sideR = WORLD.FLOORS[5].doors['508'].side;
+      const atR = [RD.x, RD.y - 0.02, RD.z];
       const keys = [
-        keyAt(0, 'door508', eye0, at0, { cut: true, fp: 62, fd: 52 }),
-        keyAt(T.open, 'door508', eye0, [D.x + 1.0, 1.2, D.z - 0.1], { fp: 62, fd: 52 }),
+        /* (R20) the card to the reader: the lens on the lock, the reader and the card held whole on this screen; easing onto
+           the door as the bolt goes and it opens */
+        keyAt(0, 'door508', eye0, atR, { cut: true, fp: 58, fd: 50, hold: [[RD.x, RD.y, RD.z, 0.16]] }),
+        keyAt(T.open - 0.5, 'door508', eye0, atR, { fp: 58, fd: 50, hold: [[RD.x, RD.y, RD.z, 0.16]] }),
+        keyAt(T.open + 0.4, 'door508', eye0, at0, { fp: 62, fd: 52 }),
+        keyAt(T.open + 1.4, 'door508', eye0, [D.x + 1.0, 1.2, D.z - 0.1], { fp: 62, fd: 52 }),
         keyAt(T.force, 'door508', [eye0[0], eye0[1], eye0[2] + 0.15], [D.x + 1.2, 1.25, D.z - 0.3], { fp: 64, fd: 54 }),
         keyAt(T.force + 0.6, 'shoved', eyeBack, [D.x + 0.6, 1.4, D.z], { fp: 70, fd: 60 }),
         keyAt(T.chant, 'chanting', [eyeBack[0], eyeBack[1], eyeBack[2] - 0.3], [D.x + 0.5, 1.3, D.z], { fp: 58, fd: 48 }),
@@ -117,6 +144,7 @@
       ];
       return stubFilm('door', keys, [[0, 'HALL']], (t) => {
         standF(cast.desmond, FL5.x - 0.5, D.z + 3.4, Math.PI - 0.2, t); hideF(cast.pim); hideF(cast.lily);
+        cardF(t, RD, sideR); WORLD.doorLed(5, 508, t >= CARD53.beep && t < T.open + 2.6);
         WORLD.doorOpen(5, 508, smo(c01((t - T.open) / 1.4)));
         /* the curtains lifting, then blown out with the force; still again after the blow, lifting once more at the end */
         const cur = c01((t - T.open - 0.6) / 2.0) * 0.4 + c01((t - T.force) / 0.6) * 0.6 - c01((t - T.blow) / 0.8) * 0.6 + c01((t - T.gather) / 1.5) * 0.4;

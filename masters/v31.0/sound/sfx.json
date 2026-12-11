@@ -126,5 +126,23 @@
   "takes": 2,
   "family": "fx",
   "where": "the van's horn at dawn (endings A, D)"
+ },
+ {
+  "name": "u53card",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card)",
+  "prompt": "A hotel room door's key card reader: a plastic key card tapped once against the reader, one short clean electronic beep, then the electronic lock's small motor whirs and the bolt clicks open. Close, dry, quiet corridor, no music, no voice."
+ },
+ {
+  "name": "u53cardput",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards)",
+  "prompt": "A plastic hotel key card on a small plastic tag set down on a wooden reception counter: one soft plastic tap and a tiny metal ring clink. Close, dry, quiet room, no music, no voice."
  }
 ]

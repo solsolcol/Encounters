@@ -111,6 +111,22 @@
   "hit": 0.43,
   "why": "a: 97 % where a phone plays, loudest 50 ms -8.9 dBFS (others, phone/loudest: b 0.99/-13.1)"
  },
+ "u53card": {
+  "kind": "fx",
+  "take": "u53card_b",
+  "where": "a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card)",
+  "hit": 1.22,
+  "why": "b: 99 % where a phone plays, loudest 50 ms -14.7 dBFS (others, phone/loudest: a 1.00/-15.5); its quiet wait between the beep and the motor (0.42 to 1.95 s, under -40 dBFS) taken out, so tap, beep, motor and bolt come as a real lock's do, the bolt 1.2 s after the tap (a: 2.8 s, b: 2.7 s as generated)",
+  "af": "aselect='not(between(t,0.42,1.95))',asetpts=N/SR/TB"
+ },
+ "u53cardput": {
+  "kind": "fx",
+  "take": "u53cardput_b",
+  "where": "a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards)",
+  "af": "atrim=start=0.62,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.59,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -18.6 dBFS (others, phone/loudest: a 1.00/-22.6); its 0.65 s silent head cut"
+ },
  "u53m1open": {
   "kind": "music",
   "take": "u53m1open_b",
@@ -243,10 +259,12 @@
   "why": "a copy of u5liftshut (v7.1)"
  },
  "u53keys": {
-  "kind": "copy",
+  "kind": "retired",
   "from": "u51keys",
   "where": "the key on its plastic tag",
-  "why": "a copy of u51keys (v7.1)"
+  "why": "a copy of u51keys (v7.1)",
+  "retired": "11 Dec 2026 (R20: \"The room keys, can remove the actual key and treat it as a tappable card\"): keys on a ring no longer heard; the door's card is u53card, a card handed over or set down u53cardput. Its files gone from assets (v24.3: a sound nothing plays leaves the game); its source is chapter 4's, kept there",
+  "kind_was": "copy"
  },
  "u53latch": {
   "kind": "copy",

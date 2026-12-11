@@ -485,5 +485,13 @@
   "model": "eleven_v3",
   "prompt": "[regretful] I went back up to see if I could.",
   "say": "I went back up to see if I could."
+ },
+ "zv53r1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] Finally back in my room, time to take a shower and turn in early tonight..",
+  "say": "Finally back in my room, time to take a shower and turn in early tonight..",
+  "why": "R20 (11 Dec 2026): his own words, the first letter capitalised; eleven_v3 as all his lines, so he stays one voice"
  }
 }
