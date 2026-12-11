@@ -300,10 +300,23 @@
  },
  "ly53B1": {
   "who": "ly",
-  "voice": "49thvZzg7OrL0LETLF6L",
-  "model": "eleven_v3",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
   "prompt": "[worried] Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
-  "say": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already."
+  "say": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
+  "why": "R29: said again in an auntie’s voice (Lee, measured the lowest and warmest of six: median pitch 225 Hz to Ann’s 267), eleven_v4 at 0.8/0.9",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "was": {
+   "voice": "49thvZzg7OrL0LETLF6L",
+   "model": "eleven_v3",
+   "sessions": [
+    "qiUC265vkpjDOnXxNlew",
+    "pADQse1CgqX3O17Haxb1"
+   ]
+  }
  },
  "vn53B1": {
   "who": "vn",
@@ -314,10 +327,23 @@
  },
  "ly53B2": {
   "who": "ly",
-  "voice": "49thvZzg7OrL0LETLF6L",
-  "model": "eleven_v3",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
   "prompt": "[scared] Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
-  "say": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone."
+  "say": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
+  "why": "R29, as ly53B1",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "was": {
+   "voice": "49thvZzg7OrL0LETLF6L",
+   "model": "eleven_v3",
+   "sessions": [
+    "v3HhnWyHALptAQORDLGW",
+    "7WZPNyt81DaMnkULO1yY"
+   ]
+  }
  },
  "pm53B1": {
   "who": "pm",
@@ -335,10 +361,23 @@
  },
  "ly53B3": {
   "who": "ly",
-  "voice": "49thvZzg7OrL0LETLF6L",
-  "model": "eleven_v3",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
   "prompt": "[tired] Next time you tell us earlier, okay? Then everybody bring.",
-  "say": "Next time you tell us earlier, okay? Then everybody bring."
+  "say": "Next time you tell us earlier, okay? Then everybody bring.",
+  "why": "R29, as ly53B1",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "was": {
+   "voice": "49thvZzg7OrL0LETLF6L",
+   "model": "eleven_v3",
+   "sessions": [
+    "D4skGmd2rc3TNuVEJDoI",
+    "dtGMto4aFMDmPPBw3h3R"
+   ]
+  }
  },
  "zv53B2": {
   "who": "zv",
@@ -501,5 +540,69 @@
   "prompt": "[uneasy] For the first time, I'm not able to make out fully what it is.",
   "say": "For the first time, I'm not able to make out fully what it is.",
   "why": "R24 (11 Dec 2026): his words, \"something like 'for the first time, i'm not able to make out fully what it is'\", used as he wrote them (the first letter and the I'm capitalised); eleven_v3 as all his lines"
+ },
+ "ly53B4": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[grateful] Thank you, brother.",
+  "say": "Thank you, brother.",
+  "why": "R29: her thanks after his whisper and the gold breath",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds53B1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Thanks ah, brother. Feel better already.",
+  "say": "Thanks ah, brother. Feel better already.",
+  "why": "R29: his thanks after the whisper and the gold breath",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds53D4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Brother? What happened up there? You’re shaking.",
+  "say": "Brother? What happened up there? You’re shaking.",
+  "why": "R36: ending D made again as a bad ending: the lobby after he is thrown down",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds53D5": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[worried] Brother, you sure you can go today? You look very pale.",
+  "say": "Brother, you sure you can go today? You look very pale.",
+  "why": "R36: the morning",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv53D4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] It threw me out. Straight into the wall.",
+  "say": "It threw me out. Straight into the wall.",
+  "why": "R36: the lobby"
+ },
+ "pm53D1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[gentle] Five oh eight I lock already. Your friend, I give two one four.",
+  "say": "Five oh eight I lock already. Your friend, I give two one four.",
+  "why": "R36: the lobby"
  }
 }

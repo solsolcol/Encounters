@@ -68,6 +68,10 @@
     const { tr, step, sfx, sfxFade, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
+    /* (R26: the film's own music (M11): its first 4.2 s taken off at encode (picks.json), so its swell lands as the force
+       comes out (T.force), faded out under the gathering as play's beds take over) */
+    sfx(0.55, 'u53mdoor', 0.7);
+    sfxFade(T.gather, T.end, 'u53mdoor');
     sfx(0.85, 'u53card', 0.6);                                               // (R20) the card on the reader: tap, beep, the lock's motor, the bolt
     sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lever, the door swinging in
     sfx(T.visOn, 'u53vison', 0.75);                                         // (R24) his sight forced open as it comes
@@ -83,6 +87,8 @@
       if (K.buzz) K.buzz([90, 40, 140]); });
     sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)
     sfx(T.force + 0.4, 'u53heart', 0.6);
+    /* (R26: a sting as he first sees it, under his line) */
+    sfx(T.zv53e1 - 0.35, 'u53ssee', 0.7);
     sfx(T.zv53e1, 'zv53e1', 1);                                              // (R24) "For the first time, I'm not able to make out fully what it is."
     sfx(T.zv53d1, 'zv53d1', 1);                                              // "It did not welcome me. It was chasing me away."
     sfx(T.chant, 'u53chant', 0.6);                                           // the chant through him (R24: a soft whispered murmur; wordless, never captioned)

@@ -246,17 +246,30 @@
       walkers.push({ P, pts, seg, L, s: 0, speed: o.speed || 0, done: o.done || null, face: o.face != null ? o.face : null, take: tk });
       if (P.acts && P.acts[tk]) take(P, tk, 0.35);
     }
+    /* (R26, Chad, 11 Dec 2026: "now desmond's running speed makes him dart out instantly at super high speed, make his running
+       speed consistent instead of being so fast at the start". Build 24 moved him at the run's full 4 m a second from the
+       first frame, while his run was still fading in from standing: a dart. Now every walk and run picks up from standing
+       (WALK_ACC, RUN_ACC m/s/s) to one steady pace and eases down into its last metre, and the take plays at the speed he
+       is really moving (its timeScale the share of its own pace, never under a third), so the feet keep to the ground the
+       whole way. A run's steady pace is RUN_V (3.3 m a second: a man running in a corridor), not the take's 4.0) */
+    const WALK_ACC = 2.2, RUN_ACC = 3.2, RUN_V = 3.3, WALK_DEC = 1.8, RUN_DEC = 3.0;
     function walkTick(wdt) {
       for (let i = walkers.length - 1; i >= 0; i--) {
-        const w = walkers[i], P = w.P, v = w.speed || walkPace(P, w.take) * (w.slow || 1);
-        const s1 = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
+        const w = walkers[i], P = w.P, run = /^Run/.test(w.take), pace = walkPace(P, w.take);
+        const vTop = w.speed || (run ? Math.min(RUN_V, pace) : pace) * (w.slow || 1);
+        const left = w.L - w.s, dt = Math.min(0.1, wdt);
+        const vEnd = Math.sqrt(2 * (run ? RUN_DEC : WALK_DEC) * Math.max(0, left)) + 0.25;
+        w.v = Math.min(vTop, vEnd, (w.v || 0) + (run ? RUN_ACC : WALK_ACC) * dt);
+        const v = w.v, act = P.acts && P.acts[w.take];
+        if (act && pace > 0.3) act.timeScale = Math.max(0.34, Math.min(1.15, v / pace));
+        const s1 = Math.min(w.L, w.s + v * dt);
         let s = s1, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
         const a = w.pts[k], b = w.pts[k + 1] || a, u = w.seg[k] > 1e-6 ? Math.min(1, s / w.seg[k]) : 1;
         const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u;
         /* (R15: a walk that would bring his solid onto the player waits for him to step aside: at rest after a quarter of a
            second, walking on when the way is clear. Only a step TOWARD the player waits: one away from him never does) */
         if (P === cast.desmond && walksInto(P, x, z)) {
-          w.held = (w.held || 0) + wdt;
+          w.held = (w.held || 0) + wdt; w.v = 0;
           if (w.held > 0.25 && !w.resting) { rest(P, 0.3); w.resting = true; }
           continue;
         }
@@ -267,6 +280,7 @@
         put(P, x, z, ry, 0);
         if (w.s >= w.L - 1e-4) {
           walkers.splice(i, 1);
+          if (act) act.timeScale = 1;
           if (w.face != null) P.group.rotation.y = w.face;
           rest(P, 0.5);
           if (w.done) w.done();
@@ -314,7 +328,9 @@
       /* (R20, his words: "When player is in the room, can have a voiceline like 'finally back in my room, time to take a
          shower and turn in early tonight.. '": said as he wrote it, a moment into play; the banging after it, never over it:
          at KNOCK_AT if the line is done, else 0.6 s after it ends) */
-      after(1.2, () => { if (live(run) && phase === 'room' && !play.found.has('k')) say('zv53r1'); });
+      after(1.2, () => { if (live(run) && phase === 'room' && !play.found.has('k')) { say('zv53r1');
+        /* (R34: he begins BACK AWAY with his LP Phiboon amulet in his bag: it comes off here, as he gets ready to shower) */
+        andThen(() => { if (phase === 'room') amuletOff(true); }); } });
       after(KNOCK_AT, () => { if (!live(run) || phase !== 'room') return;
         if (lineQ.length || speak.pending || dayClock.t < speak.until) { queueGap(0.6); andThen(() => { if (phase === 'room') knock(); }); }
         else knock(); });
@@ -323,6 +339,8 @@
     function knock() {
       if (play.found.has('k')) return;
       sfx53('u53bang', 0.9, panTo(SPOT.door304.x, SPOT.door304.z));
+      /* (R26: its sting, the room's music gone under it) */
+      sfx53('u53sknock', 0.75, 0);
       if (kit && kit.buzz) kit.buzz([60, 80, 60, 80, 60]);
       got('k');
       const run = play.run;
@@ -475,21 +493,55 @@
        and to be closed when it is tired (strainTick). The lift's numbers climb as he backs away, its doors opening only
        once he is at them and two more approaches have come (12 s at most). It cannot be lost: low on Sanity it comes
        slower and is thrown from further. Every clock wall time; every spot seeded */
+    /* (R34, Chad, 11 Dec 2026: "make the minigame much harder with higher sanity damage, and if the player is knocked by the
+       entity 4 times, he faints and the chapter fails". Build 24's numbers beside each: it shows 1.0 s (1.3) and is gone
+       0.5 s (0.75), so it reaches him 7.5 s after it first shows (10.25); it comes again 1.8 to 2.8 s after it is thrown or
+       lands (2.6 to 4.0); BLOW throws it from 3.6 m (4.0), within 40 degrees (45), and needs 1.1 s to come back (0.8); a hit
+       costs 10 Sanity (4), 14 when he had stepped toward the room (6); Spirit Vision tires him in 7 s (9); the lift opens
+       once three more have come at its doors (two), 16 s at most (12); and nothing eases off when his Sanity is low (it
+       did: R22's "it cannot be lost"). KNOCKS is the faint: the fourth hit ends it (`knocked`)) */
     const BK = {
       steps: [9.0, 7.0, 5.2, 3.6, 2.2], frac: [1.0, 0.8, 0.6, 0.42, 0.26], nearest: 1.0,
-      show: 1.3, hide: 0.75, reach: 4.0, cone: 0.79, gap: [2.6, 4.0], first: 1.8, gapStill: 0.7,
-      recharge: 0.8, cost: 4, costIn: 6, awareness: 4, strainUp: 1 / 9,
-      lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
+      show: 1.0, hide: 0.5, reach: 3.6, cone: 0.70, gap: [1.8, 2.8], first: 1.8, gapStill: 0.7,
+      recharge: 1.1, cost: 10, costIn: 14, floor: 5, awareness: 4, strainUp: 1 / 7, knocks: 4,
+      lift: { at: FL5.z + COR.zl - 1.6, rushes: 3, maxWait: 16 }
     };
     const back = { on: false, live: false, q: 53, next: 0, app: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
                    atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(),
-                   firstSaid: false };
+                   firstSaid: false, worn: false, down: false };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
     /* (R24: the thing's own voice, a woman's wail, and its cry when it is thrown back, each a little higher or lower than the
        last: a stream of their own, so the spots' stream above stays as it was, bit for bit: v6.15) */
     const fxQ = { q: 5303 };
     const fxRnd = () => ((fxQ.q = (fxQ.q * 9301 + 49297) % 233280) / 233280);
     const DOOR508 = () => ({ x: FL5.x + COR.x1, z: FL5.z + doorZ(3) });
+    /* HIS LP PHIBOON AMULET (R34, Chad, 11 Dec 2026: "the moment the minigame starts, the first objective should ask the
+       player to equip his lp phiboon amulet, then only after the lp phiboon amulet is equipped, the blow ability appears on
+       the screen"). The engine's item `amulet` (episode 1 chapter 3's gift, the bag carrying it since). He took it off in
+       his room to shower (amuletOff, said over the picture); a player who never had one (a chapter opened from the
+       selector) is given his there, in the bag. BACK AWAY reads it off the bag every frame (v11.6): worn, BLOW is on the
+       screen; not worn, BLOW is gone, the bag pulses and the order asks for it. It is never lost: a bag with no room left
+       keeps it on (BLOW from the start) */
+    const AMULET = 'amulet';
+    const amuletOn = () => !!(kit && kit.equipped && kit.equipped(AMULET));
+    function amuletOff(tell) {
+      if (!kit || !kit.has || !kit.equipped || !kit.take || !kit.give) return false;
+      if (amuletOn()) {
+        if (!kit.take(AMULET)) return false;
+        if (!kit.give(AMULET)) { kit.equip(AMULET); return false; }       // (no room in the bag: it stays on)
+      } else if (!kit.has(AMULET)) { if (!kit.give(AMULET)) return false; }
+      else return true;                                                  // (already in his bag)
+      if (kit.urge) kit.urge(null);                                      // (nothing to do with it yet: the bag does not pulse)
+      if (tell && kit.pop) kit.pop(W.amuletOff, { screen: { sx: 0.5, sy: 0.62 }, tone: 'white', secs: 3.4, key: 'amulet53' });
+      return true;
+    }
+    /* what the order says while BACK AWAY runs: the amulet first; then the lift, with the hits so far once there is one */
+    function backObjective() {
+      if (!kit) return;
+      if (!back.worn) { kit.objective(W.objWear); kit.waypoint(null); return; }
+      kit.objective(back.liftOpen ? W.objInLift : back.landed > 0 ? W.objBackHits.replace('{n}', String(back.landed)).replace('{of}', String(BK.knocks)) : W.objBack);
+      kit.waypoint(SPOT.lift5);
+    }
     function retreatBegin() {
       phase = 'retreat'; play.busy = true;
       lookAt0(LOOK_OF.retreat); warm('retreat');
@@ -504,7 +556,8 @@
       /* (the words for a finger wherever the engine treats the device as a phone or a tablet: its fine-pointer mark is off
          there, every Samsung browser included, R105 to R107; TOUCHY, e5c1's copy of the engine's old test, kept beside it) */
       const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      const brief = W.evBackBrief + ' ' + (finger ? W.evBackTouch : W.evBackKey);
+      /* (R32: its first line over the numbered steps) */
+      const brief = W.evBackBrief + '\n' + (finger ? W.evBackTouch : W.evBackKey);
       const go = () => { if (!live(run)) return; backStart(); };
       if (kit && kit.event) kit.event({ kind: 'guard', label: W.evBackTitle, demo: 'blow', brief }).then(go, go);
       else go();
@@ -517,9 +570,14 @@
       /* (R14's code read: BACK AWAY's price is paid as each approach lands, and every save in it wrote the Sanity it had
          left, so a game closed in the middle of it came back to its start with that Sanity gone, and paid again: the run
          held as it began (the engine's held point, kit.losePoint), every save in it writing that, let go at the lift) */
+      /* (R34: BACK AWAY always begins with the amulet in his bag (a Continue or a Retry whose run had it on included), taken
+         off BEFORE the run is held, so Retry begins with the order to wear it again; BLOW only once it is on) */
+      amuletOff(false);
+      back.worn = amuletOn(); back.down = false; back.loseWait = false;
       back.held = !!(kit && kit.losePoint && kit.losePoint());
-      blowButton(true);
-      if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.lift5); }
+      blowButton(back.worn);
+      if (kit && kit.urge) kit.urge(back.worn ? null : AMULET);
+      backObjective();
     }
     /* DESMOND AT THE LIFT calls the numbers as they climb, once each (the plan's 6): on two, on three, as it opens; and the
        homage once, frightened, after the first time it reaches them (captioned, the Pali over its meaning: chantCaps) */
@@ -544,11 +602,11 @@
          aligned": the engine's eighty-sixth seam, `mid`) */
       kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, down: true, mid: true, onPress: () => blow() });
     }
-    /* (low on Sanity it eases: it shows longer, is gone longer, and can be thrown from further) */
-    const bkEasy = () => { const s = kit && kit.stat ? kit.stat('sanity') : 100; return Number.isFinite(s) && s < 35; };
-    const appShow = () => bkEasy() ? BK.show * 1.25 : BK.show;
-    const appHide = () => (bkEasy() ? BK.hide * 1.3 : BK.hide) * (back.still > 2.5 ? BK.gapStill : 1);
-    const appReach = () => bkEasy() ? BK.reach + 0.6 : BK.reach;
+    /* (R34: "much harder": nothing eases off when his Sanity is low any more (build 24 showed it longer, hid it longer and
+       let it be thrown from further under 35): standing still still brings it sooner) */
+    const appShow = () => BK.show;
+    const appHide = () => BK.hide * (back.still > 2.5 ? BK.gapStill : 1);
+    const appReach = () => BK.reach;
     /* AN APPROACH: which of BK.steps it is at, the time in it, where it shows; `hard` (he stepped toward the room) begins
        nearer */
     function appStart(hard) {
@@ -586,7 +644,7 @@
     /* a blow that fails says why, a word over the picture (kit.pop), never more often than once in 0.9 s */
     function blowWhy(text) { if (kit && kit.pop && back.t >= back.hint) { kit.pop(text, { screen: { sx: 0.5, sy: 0.6 }, tone: 'white', secs: 1.6, key: 'blow53' }); back.hint = back.t + 0.9; } }
     function blow() {
-      if (!back.on || back.recharge > 0) return false;
+      if (!back.on || back.down || back.recharge > 0 || !back.worn) return false;
       back.recharge = BK.recharge;
       sfx53('u53blow', 0.8, 0);
       svBreath();                                                // (R14: his breath in Spirit Vision)
@@ -622,14 +680,43 @@
       sfx53('u53heart', 0.55, 0);
       { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
       const san = kit && kit.stat ? kit.stat('sanity') : 100, cost = hard ? BK.costIn : BK.cost;
-      /* (it cannot be lost: never under 25 from this) */
-      if (kit && kit.award && Number.isFinite(san) && san > 25) kit.award('sanity', -Math.min(cost, san - 25), { minigame: true });
+      /* (R34: a hit costs 10, 14 when he had stepped toward the room; it never takes him under BK.floor itself: the fourth hit
+         is the faint, whatever is left) */
+      if (kit && kit.award && Number.isFinite(san) && san > BK.floor) kit.award('sanity', -Math.min(cost, san - BK.floor), { minigame: true });
+      if (back.landed >= BK.knocks) { knockedOut(); return; }
       if (back.atLift >= 0) back.rushesAtLift++;
       back.next = back.t + gapNext();
       if (back.landed === 1) backSay('ds53b4');                // "Namo tassa bhagavato ..." (once)
+      if (kit && kit.pop) kit.pop(W.hitCount.replace('{n}', String(back.landed)).replace('{of}', String(BK.knocks)), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', big: true, secs: 1.8, key: 'hit53' });
+      backObjective();
+    }
+    /* THE FOURTH HIT: he faints (R34: "if the player is knocked by the entity 4 times, he faints and the chapter fails"). The
+       engine's own faint (its film, its card: the fifty-third seam, kit.lose) with the chapter's two lines, and (the
+       sixty-sixth seam's `resume`) Retry begins BACK AWAY again where it was held, the amulet back in his bag; Restart
+       chapter under it. The run stays held: the save is BACK AWAY's start. Refused (a window up), asked again each frame */
+    const LOSS53 = () => ({ say: W.lostSay, teaching: W.lostTeach, resume: true });
+    function knockedOut() {
+      back.down = true; back.app = null; SV.recede = null;
+      blowButton(false); if (kit && kit.urge) kit.urge(null);
+      WORLD.tubesAll(5, 1);
+      SV.breathT = -1; if (SV.gw) SV.gw.visible = false;
+      if (kit) { kit.objective(null); kit.waypoint(null); if (kit.visionUrge) kit.visionUrge(false); }
+      lineQ.length = 0;
+      if (!kit || !kit.lose || !kit.lose(LOSS53())) back.loseWait = true;
     }
     function backTick(wdt) {
       if (!back.on || getState() !== 'play') return;
+      if (back.down) { if (back.loseWait && kit && kit.lose && kit.lose(LOSS53())) back.loseWait = false; return; }
+      /* (R34: the amulet read off the bag every frame: put on, BLOW appears (with its word and a bell); taken off again, BLOW
+         goes and the order asks for it) */
+      const worn = amuletOn();
+      if (worn !== back.worn) {
+        back.worn = worn; blowButton(worn);
+        if (kit && kit.urge) kit.urge(worn ? null : AMULET);
+        if (worn) { sfx53('u53amulet', 0.7, 0);
+          if (kit && kit.pop) kit.pop(W.blowReady, { screen: { sx: 0.5, sy: 0.6 }, tone: 'gold', secs: 2.4, key: 'blow53' }); }
+        backObjective();
+      }
       const w = Math.min(0.1, wdt); back.t += w;
       back.recharge = Math.max(0, back.recharge - w);
       /* where he stands: stepping toward the room (past the furthest he has backed from it) brings the next approach at once
@@ -650,8 +737,8 @@
       /* (R24: "When the player sees the entity for the first time he should say something like 'for the first time, i'm not able
          to make out fully what it is'": the door's film says it, as his sight is forced open on it (c_yfilm.js marks it said);
          where that film was not seen here (a Continue into BACK AWAY), the first time his sight shows it to him) */
-      if (!back.firstSaid && A && shown && appSeen()) { back.firstSaid = true; say('zv53e1'); }
-      if (kit && kit.button) {
+      if (!back.firstSaid && A && shown && appSeen()) { back.firstSaid = true; sfx53('u53ssee', 0.8, panTo(A.x, A.z)); say('zv53e1'); }
+      if (kit && kit.button && back.worn) {
         const fill = A ? (A.i + 1) / BK.steps.length : 0;
         kit.button('blow', { wait: back.recharge > 0 ? back.recharge / BK.recharge : 0, pulse: near, on: fill > 0.05 });
       }
@@ -674,7 +761,7 @@
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
         back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
         backSay('ds53b3');                                         // "Come, come! It's here!"
-        if (kit) { kit.objective(W.objInLift); kit.waypoint(SPOT.lift5); }
+        backObjective();
       }
       /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
       if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
@@ -1017,9 +1104,10 @@
        once in a_sounds.js (U53_SOUNDS); a sound not made yet plays nothing (SND53). The beds eased by place and beat */
     function sfx53(name, vol, pan = 0, rate = 1) { if (SND53.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
-    const BED_NAMES = ['room', 'hall', 'lobby', 'lift', 'walk', 'back', 'roar', 'chnt'];   // (a bed's short name is never a sound's name: the assembler reads quoted names)
-    const BED_SND = { room: 'u53broom', hall: 'u53bhall', lobby: 'u53blobby', lift: 'u53blift', walk: 'u53mwalk', back: 'u53mback', roar: 'u53roar', chnt: 'u53chant' };
-    const BED_EASE = { room: 1.2, hall: 1.2, lobby: 1.2, lift: 0.8, walk: 2.0, back: 1.0, roar: 0.4, chnt: 0.8 };
+    /* (a bed's short name is never a sound's name: the assembler reads quoted names) */
+    const BED_NAMES = ['room', 'hall', 'lobby', 'lift', 'walk', 'back', 'roar', 'chnt', 'mroom'];
+    const BED_SND = { room: 'u53broom', hall: 'u53bhall', lobby: 'u53blobby', lift: 'u53blift', walk: 'u53mwalk', back: 'u53mback', roar: 'u53roar', chnt: 'u53chant', mroom: 'u53mroom' };
+    const BED_EASE = { room: 1.2, hall: 1.2, lobby: 1.2, lift: 0.8, walk: 2.0, back: 1.0, roar: 0.4, chnt: 0.8, mroom: 2.5 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -1029,10 +1117,15 @@
       const want = {}; for (const k of BED_NAMES) want[k] = 0;
       const B0 = DATA.ambience.beds;
       if (BED_ON.has(st) && phase) {
-        if (phase === 'room') want.room = 0.5;
-        else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.16 : 0.1; }
-        else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.2; }
-        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on ? 0.24 : 0.12; want.chnt = back.on ? 0.36 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
+        /* (R26, Chad, 11 Dec 2026: "this entire chapter has no background music or theme music, it is rather flat. There should
+           be more music, stings, effects, etc". Build 24 played music only in the corridors, at 0.1 to 0.24 of its level
+           (about 40 dB under the voices: measured, unheard) and none in his room. Now his room has its own (M10, gone the
+           moment the banging starts: its sting), the corridors' music is up where it is heard under the beds (about 27 dB
+           under full scale, 10 dB under a voice), and BACK AWAY's pulse is up with it) */
+        if (phase === 'room') { want.room = 0.5; want.mroom = play.found.has('k') ? 0 : 0.5; }
+        else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.46 : 0.38; }
+        else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.46; }
+        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on && !back.down ? 0.5 : 0.3; want.chnt = back.on && !back.down ? 0.36 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
         else if (phase === 'lift') { want.lobby = 0.4; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND53.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
@@ -1118,7 +1211,7 @@
       playClear();
       door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
       Object.assign(back, { on: false, live: false, q: 53, app: null, stepped: false, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, btn: 0,
-                            firstSaid: false });
+                            firstSaid: false, worn: false, down: false, loseWait: false });
       AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');
     }

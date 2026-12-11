@@ -751,7 +751,9 @@
         const tz = zl - 1.4 - i * 2.4, mt = B({ color: 0xeef4ff });
         boxW(mWhite, X, H - 0.025, tz, 0.11, 0.03, 1.26, 1 | 2 | 4 | 8 | 32);
         const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.2, 10), mt); tube.rotation.x = Math.PI / 2; tube.position.set(X, H - 0.06, tz); G.add(tube); owned.push(tube.geometry);
-        const pf = pool(X, 0.004, tz, 2.2, 2.9, 0xdfe8ff, 0.2, { parent: G, map: rectTex });
+        /* (R37: at 4 mm it lay in the plane of every door's sill (their tops at 4 mm) and the lift's: the coplanar scan's
+           FIGHTS, 14 sills and the lift's; at 6 mm, as the rooms' patches) */
+        const pf = pool(X, 0.006, tz, 2.2, 2.9, 0xdfe8ff, 0.2, { parent: G, map: rectTex });
         const pw1 = pool(X + COR.x0 + 0.006, 1.6, tz, 2.6, 1.8, 0xdfe8ff, 0.1, { parent: G, ry: Math.PI / 2, rx: 0, map: rectTex });
         const pw2 = pool(X + COR.x1 - 0.006, 1.6, tz, 2.6, 1.8, 0xdfe8ff, 0.1, { parent: G, ry: -Math.PI / 2, rx: 0, map: rectTex });
         const pc = pool(X, H - 0.004, tz, 1.4, 2.4, 0xf4f8ff, 0.16, { parent: G, rx: Math.PI / 2 });
@@ -887,7 +889,8 @@
       /* the room's ceiling light (painted: its pool on the floor, the ceiling's own glow), lit where `o.light` */
       pool((x0 + x1) / 2, 0.006, (zb + zt) / 2, 4.0, 3.4, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Light' });
       pool((x0 + x1) / 2, H - 0.006, (zb + zt) / 2, 1.6, 1.6, 0xfff6e8, 0.3, { parent: G, rx: Math.PI / 2, look: R.look + 'Light' });
-      lathe(mWhite, [[0.0, 0.0], [0.2, 0.0], [0.18, -0.06], [0.0, -0.08]], (x0 + x1) / 2, H, (zb + zt) / 2, 20);
+      /* (R37: its top 1 mm under the ceiling: at the ceiling's own height its disc was in the ceiling's plane, the scan's pair) */
+      lathe(mWhite, [[0.0, -0.001], [0.2, -0.001], [0.18, -0.06], [0.0, -0.08]], (x0 + x1) / 2, H, (zb + zt) / 2, 20);
       flush(G);
       /* THE CURTAINS (their own groups, so a film can lift them: curtainsAt): two brown panels drawn nearly closed, a
          hand's width open between them, a white sheer behind; each hangs from the rail and turns about it. `o.open`: drawn
@@ -908,10 +911,13 @@
       ROOMS[name] = R;
       return R;
     }
-    /* the curtains lifted: `k` 0 hanging, 1 blown out into the room (each turned about its rail), `t` a little flutter */
+    /* the curtains lifted: `k` 0 hanging, 1 blown out into the room (each turned about its rail), `t` a little flutter.
+       (R37, Chad, 11 Dec 2026: "the curtains clip into the windows". The window is the room's +x wall (x1) and a curtain
+       hangs down its rail; turned by +k about z its foot went toward +x, INTO the window, 0.6 m past the glass at k 1
+       (the door film, ending C, ending D). Turned the other way, it blows out into the room, away from the glass) */
     function curtainsAt(name, k, t = 0) {
       const R = ROOMS[name]; if (!R) return;
-      for (const C of R.curtains) { C.g.rotation.x = 0; C.g.rotation.z = k * (0.55 + 0.08 * Math.sin(t * 9 + C.s)); C.g.rotation.y = C.s * k * 0.12; }
+      for (const C of R.curtains) { C.g.rotation.x = 0; C.g.rotation.z = -k * (0.55 + 0.08 * Math.sin(t * 9 + C.s)); C.g.rotation.y = C.s * k * 0.12; }
     }
 
     /* ================================================================ THE PICTURES (R10): the street's buildings and the town

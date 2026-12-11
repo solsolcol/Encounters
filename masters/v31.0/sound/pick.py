@@ -44,7 +44,7 @@ for o in json.load(open(os.path.join(R, 'sfx.json'))):
     if m['phone'] < 0.35 and kind != 'bed': d['harm'] = True; why += '; HARMONISED (a phone plays under 35 % of it)'
     if kind == 'fx': d['hit'] = hit(k, cut)
     d['why'] = why; P[n] = d
-LOOPS = {'u53mwalk': (36, 3), 'u53mback': (32, 3)}
+LOOPS = {'u53mwalk': (36, 3), 'u53mback': (32, 3), 'u53mroom': (36, 3)}   # (R26: his room's music, M10, a loop like the corridors')
 for o in json.load(open(os.path.join(R, 'music.json'))):
     n = o['name']; takes = [f"{n}_{'abcd'[i]}" for i in range(o['takes']) if f"{n}_{'abcd'[i]}" in ms]
     if not takes: continue
@@ -74,7 +74,7 @@ COPIES = {  # (v7.1) byte for byte under this chapter's names: what the game alr
     'u53latch': ('u51door', 'a room door\'s lock and swing'),
     'u53tube': ('u51tube', 'a fluorescent tube\'s buzz and flicker'),
     'u53flick': ('u51flick', 'a light switch'),
-    'u53tap': ('u51tap', 'his thumbs on the phone (ending B\'s message)'),
+    # (R31: 'u53tap', the copy of u51tap, retired: his phone's own keyboard is generated for it, sfx.json)
     'u53ping': ('k5ping', 'a message arriving (ending B, D)'),
     'u53dog': ('k5dog', 'a dog far off (the street at night)'),
     'u53tbell': ('k5templebell', 'a temple bell far off (dawn)'),
@@ -84,5 +84,15 @@ COPIES = {  # (v7.1) byte for byte under this chapter's names: what the game alr
 for n, (src, w) in COPIES.items():
     ok = os.path.exists(os.path.join(ROOT, 'assets', 'audio', src + '.mp3')) and os.path.exists(os.path.join(ROOT, 'assets', 'audio-opus', src + '.ogg'))
     P[n] = dict(kind='copy', **{'from': src}, where=w, why=f'a copy of {src} (v7.1)' + ('' if ok else ' (SOURCE MISSING)'))
-json.dump(P, open(os.path.join(R, 'picks.json'), 'w'), indent=1)
+# (R26, 11 Dec 2026: a fresh run of this script wrote over every hand-made row: the chant's whisper (R24, its own graph),
+#  the spliced endings' music, the card's cut wait, two retired sounds and Spirit Vision's two copies, all found by a diff
+#  against the last picks before anything was encoded. A row the hand made or kept is KEPT: one marked retired, one with a
+#  cut, splice, fade-in, graph or limit of its own, or a copy this script does not name. Everything else is picked again)
+HAND = ('retired', 'splice', 'why_splice', 'fc', 'af', 'cut', 'fadein', 'lim', 'hand')
+pp = os.path.join(R, 'picks.json')
+if os.path.exists(pp):
+    for n, d in json.load(open(pp)).items():
+        if d.get('kind') == 'retired' or any(f in d for f in HAND) or (d.get('kind') == 'copy' and n not in COPIES and n not in P):
+            P[n] = d
+json.dump(P, open(pp, 'w'), indent=1)
 for n, d in P.items(): print(f"{n:12s} {d['kind']:6s} {d.get('take', d.get('from', ''))}  {d['why'][:150]}")

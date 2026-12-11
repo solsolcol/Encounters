@@ -409,10 +409,12 @@
         keyAt(T.dawn - 0.01, 'window', [FP.window.eye[0] + 0.3, FP.window.eye[1], FP.window.eye[2] - 0.05], FP.window.at, { fp: 58, fd: 48 }),
         keyAt(T.dawn, 'spirit', [X + 2.45, EYE, Z + 5.85], [X + 3.4, 1.6, Z + 4.0], { cut: true, fp: 50, fd: 44, hold: [[X + 3.4, 1.85, Z + 3.9, 0.32], headAt('pim', PIMd.x, PIMd.z, 0, 0.15, Math.PI)] }),
         keyAt(T.ds53A4, 'desmond', DAWN, headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, DSdry), { cut: true, fp: 46, fd: 42, hold: [headAt('desmond', DSd.x, DSd.z, 0, 0.14, DSdry)] }),
-        /* (his Nang Kwak in the niche, from straight in front of the house: from his side of it the house's corner pillar
-           stood between) */
-        keyAt(T.zv53A6, 'niche', [X + 3.28, 1.6, Z + 5.55], [X + 3.4, 1.56, Z + 3.9], { cut: true, fp: 26, fd: 22 }),
-        keyAt(T.end, 'niche', [X + 3.32, 1.59, Z + 5.25], [X + 3.4, 1.56, Z + 3.9], { fp: 22, fd: 19 })
+        /* (R27, Chad, 11 Dec 2026: "Why did option1 cutscene end with the nangkwak? Make it look at the city or street instead."
+           Build 24 cut to his Nang Kwak in the spirit house for his last line and held it to the black. Now the street at
+           dawn: from the road's edge, the spirit house behind the lens's right, down the street the other way from ending
+           B's last shot, the lens rising slowly over the street's roofs as the van's horn calls) */
+        keyAt(T.zv53A6, 'street', [X + 1.2, 1.62, Z + 6.4], [X + 30.0, 2.9, Z + 7.6], { cut: true, fp: 58, fd: 50 }),
+        keyAt(T.end, 'street', [X + 1.0, 3.3, Z + 6.6], [X + 32.0, 5.4, Z + 8.0], { fp: 56, fd: 48 })
       ];
       return stubFilm('endA', keys, [[0, 'LOBBY'], [T.r214, 'ROOM'], [T.window, 'ROOM'], [T.dawn, 'DAWN']], (t) => {
         if (t < T.r214) {
@@ -422,7 +424,8 @@
         } else if (t < T.window) {
           /* (he speaks in his rest take in every close single: his talking take sways his head 0.4 m, out of a tight frame (room
              214 on build 6: half his face past the edge as he talked), and presses an elbow into his side (R7)) */
-          hideF(cast.pim); talkF(cast.desmond, D214.x, D214.z, faceTo(D214.x, D214.z, E214[0], E214[2]), t, T, ['ds53A2', 'ds53A3'], { talk: null });
+          /* (R26: his "No toothbrush also can." taken out at Chad's word) */
+          hideF(cast.pim); talkF(cast.desmond, D214.x, D214.z, faceTo(D214.x, D214.z, E214[0], E214[2]), t, T, ['ds53A2'], { talk: null });
         } else if (t < T.dawn) { hideF(cast.pim); hideF(cast.desmond); }
         else {
           /* dawn: Pim at the spirit house, her back to him (her hands before her, unseen: R17) until he turns to Desmond; gone
@@ -458,7 +461,8 @@
       /* (Desmond a step further from Lily at dawn: at 0.7 m his arm stood at a desktop's edge of her single, resting 1.8 cm
          into his side: the measure on build 6) */
       const DAWN = [X + 2.05, EYE, Z + 4.75], LYd = { x: X + 1.25, z: Z + 4.15 }, DSd = { x: X + 0.25, z: Z + 4.5 };
-      const MSG = 'Everyone please wear your amulet tonight. Just to be safe';
+      /* (R31, Chad: "he should mention 'wear your LP Phiboon amulet tonight' in the message": his words, as he typed them) */
+      const MSG = 'Everyone please wear your LP Phiboon amulet tonight. Just to be safe';
       const keys = [
         keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
         keyAt(T.phone, 'phone', ROOM, ROOMat, { cut: true, fp: 58, fd: 50 }),
@@ -491,9 +495,11 @@
                a desktop's right edge, staring into the lens) */
         /* his phone, in his new room: his message typed and sent, the group's answers, the two voice notes playing */
         if (t >= T.phone && t < T.ly53B2 - 0.7) {
-          const sent = T.phone + 1.7, msgs = [];
+          /* (R31: his longer message typed over 2.15 s, as long as the phone's keyboard is heard (u53tap, 2.2 s): build 24
+             typed 46 letters in 1.3 s under a 2.5 s sound; the group's answers each 0.8 s later, after it is sent) */
+          const sent = T.phone + 2.55, msgs = [];
           if (t >= sent) msgs.push({ mine: true, text: MSG });
-          [['Mei Ling', 'Huh why brother?', 2.2], ['Jason', 'Something happen ah??', 2.6], ['Auntie Rose', 'Which floor???', 3.0], ['Uncle Benny', 'Brother I never bring', 3.3]]
+          [['Mei Ling', 'Huh why brother?', 3.0], ['Jason', 'Something happen ah??', 3.4], ['Auntie Rose', 'Which floor???', 3.8], ['Uncle Benny', 'Brother I never bring', 4.1]]
             .forEach(([who, text, d]) => { if (t >= T.phone + d) msgs.push({ who, text }); });
           if (t >= T.ly53B1 - 0.6) msgs.push({ who: 'Auntie Lily', voice: SECS.ly53B1 || 5, play: c01((t - T.ly53B1) / (SECS.ly53B1 || 5)) });
           if (t >= T.vn53B1 - 0.5) msgs.push({ who: 'Uncle Benny', voice: SECS.vn53B1 || 3, play: c01((t - T.vn53B1) / (SECS.vn53B1 || 3)) });

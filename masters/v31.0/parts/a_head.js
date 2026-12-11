@@ -175,14 +175,16 @@
       e4buddha: "the small seated Buddha on the shelf high behind the reception counter: episode 4 chapter 1's altar Buddha (Chad's, \"Yoga - Buddha\" by T.Koeniger, CC-BY, credited), seen small and far",
       w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland" },
     placeholders: {},
-    items: [],
+    /* (R34: his LP Phiboon, given in his room where he has none: the curtain warms its model) */
+    items: ['amulet'],
 
     musicVol: 0,
     /* THE BEDS (the plan's 11) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
        (c_play.js bedsTick): his room, the corridor's tubes and drip, the lobby, the lift's motor; the walk up's dread; BACK
        AWAY's pulse, the force's roar and the chant through him. A film's own are its sfx cues (z_tail.js, y_endings.js) */
+    /* (R26: his room's own music, u53mroom, a bed like the corridors' (M10)) */
     ambience: { beds: [['u53broom', 0], ['u53bhall', 0], ['u53blobby', 0], ['u53blift', 0], ['u53mwalk', 0], ['u53mback', 0],
-                       ['u53roar', 0], ['u53chant', 0]] },
+                       ['u53roar', 0], ['u53chant', 0], ['u53mroom', 0]] },
     voiceLine: null,
 
     words: {
@@ -203,14 +205,25 @@
       hotOpen508: 'Open the door',
       // BACK AWAY (the plan's 6; made again at his word, R21 and R22: look, blow, back away): its window's words, START first
       // (v8.7); the input named for the device (v18.5); a blow that fails says why (blowBlind, blowFar, blowFace)
+      /* (R32, Chad: "the instructions are so badly written. Can't you write it in very concise, direct, easy to read
+         manner?"; R33: "it should say spirit vision not eye, why did it imvent new words?"; R34: the amulet first, then BLOW,
+         and four hits a faint. Short steps, one action each, the buttons by the names on them: Inventory, Spirit Vision,
+         BLOW. The window keeps line breaks: #event.brief #evPrompt is pre-line) */
       evBackTitle: 'BACK AWAY',
-      evBackBrief: 'Something is coming out of that room after you. Back away to the lift, and don’t let it reach you.',
-      evBackTouch: 'Tap the eye to see it. It keeps showing up, closer each time. When it’s close, face it and tap BLOW to throw it back, then pull the stick down to back away. The eye tires you, so close it when you can.',
-      evBackKey: 'Press V to see it. It keeps showing up, closer each time. When it’s close, face it and press Space to throw it back, then press S or the down arrow to back away. The eye tires you, so close it when you can.',
+      evBackBrief: 'It’s coming after you. Get to the lift.',
+      evBackTouch: '1. Tap Inventory. Put on your LP Phiboon amulet.\n2. Tap Spirit Vision to see it.\n3. When it’s close, face it and tap BLOW.\n4. Pull the stick back to back away.\nIf it hits you 4 times, you faint.',
+      evBackKey: '1. Press I. Put on your LP Phiboon amulet.\n2. Press V to open Spirit Vision and see it.\n3. When it’s close, face it and press Space to BLOW.\n4. Press S to back away.\nIf it hits you 4 times, you faint.',
       blowBlind: 'You can’t see it. Open your Spirit Vision.',
       blowFar: 'Not yet. Let it come closer.',
       blowFace: 'Turn and face it.',
       objBack: 'Back away to the lift.',
+      objWear: 'Open Inventory and put on your LP Phiboon amulet.',
+      objBackHits: 'Back away to the lift. Hits: {n} of {of}.',
+      hitCount: 'HIT {n} OF {of}',
+      blowReady: 'Now you can BLOW.',
+      amuletOff: 'You took off your LP Phiboon amulet to shower.',
+      lostSay: 'It hit you four times, and you fainted in the corridor.',
+      lostTeach: 'Know when to respond, know how to protect yourself, and know when to simply walk away.',
       objInLift: 'Get in the lift.',
       blowLabel: 'BLOW',
       hotInLift: 'Get in the lift',

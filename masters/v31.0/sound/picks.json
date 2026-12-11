@@ -1,358 +1,424 @@
 {
-  "u53bstreet": {
-    "kind": "bed",
-    "take": "u53bstreet_a",
-    "where": "STREET bed: the small Thai town at night (the opening's street, ending A's and D's street beats)",
-    "why": "a: 71 % where a phone plays, loudest 50 ms -28.9 dBFS, swing 15.5 dB (others, phone/loudest: b 0.61/-21.4)"
-  },
-  "u53broom": {
-    "kind": "bed",
-    "take": "u53broom_a",
-    "where": "ROOM bed: his room (play 1, ending A's room 214)",
-    "why": "a: 45 % where a phone plays, loudest 50 ms -33.8 dBFS, swing 1.6 dB (others, phone/loudest: b 0.42/-30.6)"
-  },
-  "u53bhall": {
-    "kind": "bed",
-    "take": "u53bhall_b",
-    "where": "CORRIDOR bed: the third and fifth floors (play 2 to 4)",
-    "why": "b: 93 % where a phone plays, loudest 50 ms -36.5 dBFS, swing 1.0 dB (others, phone/loudest: a 0.84/-36.6)"
-  },
-  "u53blobby": {
-    "kind": "bed",
-    "take": "u53blobby_a",
-    "where": "LOBBY bed: the lobby after midnight (the opening's glass, the endings' lobby)",
-    "why": "a: 86 % where a phone plays, loudest 50 ms -31.7 dBFS, swing 2.1 dB (others, phone/loudest: b 0.73/-32.0)"
-  },
-  "u53blift": {
-    "kind": "bed",
-    "take": "u53blift_a",
-    "where": "LIFT bed: the car moving (the ride up, the lift film)",
-    "why": "a: 20 % where a phone plays, loudest 50 ms -23.0 dBFS, swing 3.2 dB (others, phone/loudest: b 0.18/-17.8)"
-  },
-  "u53bdawn": {
-    "kind": "bed",
-    "take": "u53bdawn_a",
-    "where": "DAWN bed: the town at dawn (endings A, B, D)",
-    "why": "a: 40 % where a phone plays, loudest 50 ms -33.8 dBFS, swing 5.4 dB (others, phone/loudest: b 0.37/-25.9)"
-  },
-  "u53roar": {
-    "kind": "loop",
-    "take": "u53roar_a",
-    "where": "THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C)",
-    "level": -16,
-    "why": "a: 90 % where a phone plays, loudest 50 ms -19.3 dBFS (others, phone/loudest: b 0.81/-26.1)"
-  },
-  "u53chant": {
-    "kind": "loop",
-    "take": "u53chant_a",
-    "where": "THE CHANT THROUGH HIM (R24: \"a soft whispering murmur that cannot make out the words in a thep language\"): his own voice whispering the Thep language (the door film, BACK AWAY)",
-    "level": -24,
-    "fc": "[0:a]lowpass=f=3800:poles=2,volume=-1dB[a];amovie=/home/user/Encounters/masters/v31.0/sound/raw/u53chant_b.mp3,adelay=450|450,lowpass=f=3200:poles=2,volume=-5dB[b];[a][b]amix=inputs=2:duration=first:normalize=0,aecho=0.6:0.5:70|130:0.22|0.14,highpass=f=110:poles=2",
-    "why": "a and b: both takes of his whisper, by the transcriber the made-up Thep words and never English (a: \"Saruem, Saruem saoyang tila. Runganure, narve tosa kalimore...\"; b: \"Saruem, Saruem sauvyangtila, runganure, naruhetosa kalimore...\"), as episode 5 chapter 2's whispers were passed; laid together, b 0.45 s behind and 5 dB under, their tops softened (a 3.8 kHz, b 3.2 kHz), a small room round them: one voice murmuring, no word made out; levelled 4 dB under the old chant (-24), its bed set lower in play (R24: soft)"
-  },
-  "u53bang": {
-    "kind": "fx",
-    "take": "u53bang_a",
-    "where": "Desmond banging on his door (play 1)",
-    "af": "atrim=start=0.42,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
-    "harm": true,
-    "hit": 1.48,
-    "why": "a: 15 % where a phone plays, loudest 50 ms -14.8 dBFS (others, phone/loudest: b 0.19/-17.6); its 0.45 s silent head cut; HARMONISED (a phone plays under 35 % of it)"
-  },
-  "u53rush": {
-    "kind": "fx",
-    "take": "u53rush_b",
-    "where": "a rush leaving the doorway (BACK AWAY)",
-    "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
-    "hit": 1.09,
-    "why": "b: 54 % where a phone plays, loudest 50 ms -26.9 dBFS (others, phone/loudest: a 0.43/-20.5); its 0.15 s silent head cut"
-  },
-  "u53blow": {
-    "kind": "fx",
-    "take": "u53blow_a",
-    "where": "BLOW: his breath out (BACK AWAY)",
-    "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
-    "hit": 0.1,
-    "why": "a: 99 % where a phone plays, loudest 50 ms -30.8 dBFS (others, phone/loudest: b 0.99/-32.5); its 0.15 s silent head cut"
-  },
-  "u53push": {
-    "kind": "fx",
-    "take": "u53push_a",
-    "where": "a rush pushed back (BACK AWAY)",
-    "hit": 0.89,
-    "why": "a: 79 % where a phone plays, loudest 50 ms -30.7 dBFS (others, phone/loudest: b 0.62/-34.8)"
-  },
-  "u53hit": {
-    "kind": "fx",
-    "take": "u53hit_a",
-    "where": "a rush that lands (BACK AWAY)",
-    "harm": true,
-    "hit": 0.05,
-    "why": "a: 1 % where a phone plays, loudest 50 ms -3.2 dBFS (others, phone/loudest: b 0.03/-4.0); HARMONISED (a phone plays under 35 % of it)"
-  },
-  "u53btn": {
-    "kind": "fx",
-    "take": "u53btn_a",
-    "where": "Desmond pressing the call button again and again (BACK AWAY)",
-    "harm": true,
-    "hit": 1.95,
-    "why": "a: 23 % where a phone plays, loudest 50 ms -18.2 dBFS (others, phone/loudest: b 0.11/-18.2); HARMONISED (a phone plays under 35 % of it)"
-  },
-  "u53bell": {
-    "kind": "fx",
-    "take": "u53bell_b",
-    "where": "the front desk bell (ending A)",
-    "hit": 0.01,
-    "why": "b: 100 % where a phone plays, loudest 50 ms -26.5 dBFS (others, phone/loudest: a 1.00/-27.5)"
-  },
-  "u53horn": {
-    "kind": "fx",
-    "take": "u53horn_a",
-    "where": "the van's horn at dawn (endings A, D)",
-    "hit": 0.43,
-    "why": "a: 97 % where a phone plays, loudest 50 ms -8.9 dBFS (others, phone/loudest: b 0.99/-13.1)"
-  },
-  "u53card": {
-    "kind": "fx",
-    "take": "u53card_b",
-    "where": "a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card)",
-    "hit": 1.22,
-    "why": "b: 99 % where a phone plays, loudest 50 ms -14.7 dBFS (others, phone/loudest: a 1.00/-15.5); its quiet wait between the beep and the motor (0.42 to 1.95 s, under -40 dBFS) taken out, so tap, beep, motor and bolt come as a real lock's do, the bolt 1.2 s after the tap (a: 2.8 s, b: 2.7 s as generated)",
-    "af": "aselect='not(between(t,0.42,1.95))',asetpts=N/SR/TB"
-  },
-  "u53cardput": {
-    "kind": "fx",
-    "take": "u53cardput_b",
-    "where": "a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards)",
-    "af": "atrim=start=0.62,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
-    "hit": 0.59,
-    "why": "b: 100 % where a phone plays, loudest 50 ms -18.6 dBFS (others, phone/loudest: a 1.00/-22.6); its 0.65 s silent head cut"
-  },
-  "u53appear": {
-    "kind": "fx",
-    "take": "u53appear_b",
-    "where": "BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away)",
-    "harm": true,
-    "hit": 0.23,
-    "why": "b: 11 % where a phone plays, loudest 50 ms -17.8 dBFS (others, phone/loudest: a 0.08/-18.1); HARMONISED (a phone plays under 35 % of it)"
-  },
-  "u53wail": {
-    "kind": "fx",
-    "take": "u53wail_a",
-    "where": "the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY",
-    "hit": 1.27,
-    "why": "a: 100 % where a phone plays, loudest 50 ms -7.1 dBFS (others, phone/loudest: b 1.00/-12.3)"
-  },
-  "u53shriek": {
-    "kind": "fx",
-    "take": "u53shriek_a",
-    "where": "the entity blown back (R24: \"It should react with a sound everytime it gets blown back\"), its pitch varied a little each time",
-    "hit": 0.59,
-    "why": "a: 100 % where a phone plays, loudest 50 ms -26.2 dBFS (others, phone/loudest: b 1.00/-28.9)"
-  },
-  "u53m1open": {
-    "kind": "music",
-    "take": "u53m1open_b",
-    "where": "M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)",
-    "why": "b: 93 % where a phone plays, median -31.9 dBFS, holes in its body [30] (a 94 %, holes [7, 8, 16, 25, 26, 40, 41])"
-  },
-  "u53mwalk": {
-    "kind": "mbed",
-    "take": "u53mwalk_a",
-    "secs": 36,
-    "start": 3,
-    "where": "M2 The Walk Up: play 2 and 3, the corridors (slow dread; a loop cut from its body)",
-    "why": "a: 22 % where a phone plays, median -20.6 dBFS, holes in its body none (b 19 %, holes [2]); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade); HARMONISED (a phone plays under 35 % of it)",
-    "harm": true
-  },
-  "u53mback": {
-    "kind": "mbed",
-    "take": "u53mback_a",
-    "secs": 32,
-    "start": 3,
-    "where": "M3 Back Away: BACK AWAY (a pulse; a loop cut from its body)",
-    "why": "a: 24 % where a phone plays, median -17.1 dBFS, holes in its body none (b 9 %, holes none); a loop of 32 s cut from its body (musicloop: the flattest window, a 2 s crossfade); HARMONISED (a phone plays under 35 % of it)",
-    "harm": true
-  },
-  "u53mlift": {
-    "kind": "music",
-    "take": "u53mlift_b",
-    "where": "M4 The Lift: one low note under the decision",
-    "why": "b: 59 % where a phone plays, median -25.3 dBFS, holes in its body none (a 33 %, holes none)"
-  },
-  "u53mendA": {
-    "kind": "music",
-    "take": "u53mendA_b",
-    "where": "M5 ending A (relief, dawn)",
-    "why": "b: 80 % where a phone plays, median -14.1 dBFS, holes in its body none (a 77 %, holes [44])",
-    "splice": [
-      [
-        8.3,
-        18.25,
-        2.0
-      ]
-    ],
-    "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending A 57.7 s, its last 7 s and his closing line without music; its passage 8.30 to 18.25 s heard twice (the join chosen where the 2 s either side match best: tools in the debug's notes), so it runs 59.95 s"
-  },
-  "u53mendB": {
-    "kind": "music",
-    "take": "u53mendB_a",
-    "where": "M6 ending B (tender, tired)",
-    "why": "a: 98 % where a phone plays, median -26.5 dBFS, holes in its body none (b 68 %, holes none)",
-    "splice": [
-      [
-        10.35,
-        23.7,
-        2.0
-      ]
-    ],
-    "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending B 60.6 s, its last 10 s and his closing line without music; its passage 10.35 to 23.70 s heard twice (the join chosen where the 2 s either side match best), so it runs 63.35 s"
-  },
-  "u53mendC": {
-    "kind": "music",
-    "take": "u53mendC_a",
-    "where": "M7 ending C (cold, shaken)",
-    "why": "a: 57 % where a phone plays, median -25.3 dBFS, holes in its body none (b 8 %, holes none)"
-  },
-  "u53mendD": {
-    "kind": "music",
-    "take": "u53mendD_a",
-    "where": "M8 ending D (bright, then sour)",
-    "why": "a: 54 % where a phone plays, median -16.3 dBFS, holes in its body none (b 48 %, holes none)"
-  },
-  "u53mcard": {
-    "kind": "retired",
-    "take": "u53mcard_a",
-    "where": "M9 the lesson card",
-    "why": "a: 93 % where a phone plays, median -16.2 dBFS, holes in its body none (b 95 %, holes [5, 6, 20])",
-    "retired": "10 Dec 2026: cued at each ending's black, 0.6 s before its fade, it was stopped with the scene 2.2 s later (cineEnd stops every scene sound but speech) and the engine's own endgood/endbad bed rose under the card: a music fragment cut short, never the card's music. The cards keep the engine's bed, as in every chapter; this take kept here"
-  },
-  "u53gecko": {
-    "kind": "copy",
-    "from": "u51gecko",
-    "where": "a tokay gecko calling (the street, his room's window)",
-    "why": "a copy of u51gecko (v7.1)"
-  },
-  "u53moto": {
-    "kind": "copy",
-    "from": "u51moto",
-    "where": "a motorbike passing (the opening's street)",
-    "why": "a copy of u51moto (v7.1)"
-  },
-  "u53heart": {
-    "kind": "copy",
-    "from": "u51heart",
-    "where": "his heart in the force (the door, BACK AWAY)",
-    "why": "a copy of u51heart (v7.1)"
-  },
-  "u53breath": {
-    "kind": "copy",
-    "from": "u51breath",
-    "where": "his breath after a rush lands, and in the lift",
-    "why": "a copy of u51breath (v7.1)"
-  },
-  "u53mynah": {
-    "kind": "copy",
-    "from": "u51mynah",
-    "where": "mynahs at dawn (endings A, B, D)",
-    "why": "a copy of u51mynah (v7.1)"
-  },
-  "u53ding": {
-    "kind": "copy",
-    "from": "k5liftding",
-    "where": "the lift's ding",
-    "why": "a copy of k5liftding (v7.1)"
-  },
-  "u53motor": {
-    "kind": "copy",
-    "from": "k5liftmotor",
-    "where": "the lift's motor starting",
-    "why": "a copy of k5liftmotor (v7.1)"
-  },
-  "u53lopen": {
-    "kind": "copy",
-    "from": "u5liftopen",
-    "where": "the lift doors opening",
-    "why": "a copy of u5liftopen (v7.1)"
-  },
-  "u53lshut": {
-    "kind": "copy",
-    "from": "u5liftshut",
-    "where": "the lift doors closing",
-    "why": "a copy of u5liftshut (v7.1)"
-  },
-  "u53keys": {
-    "kind": "retired",
-    "from": "u51keys",
-    "where": "the key on its plastic tag",
-    "why": "a copy of u51keys (v7.1)",
-    "retired": "11 Dec 2026 (R20: \"The room keys, can remove the actual key and treat it as a tappable card\"): keys on a ring no longer heard; the door's card is u53card, a card handed over or set down u53cardput. Its files gone from assets (v24.3: a sound nothing plays leaves the game); its source is chapter 4's, kept there",
-    "kind_was": "copy"
-  },
-  "u53latch": {
-    "kind": "copy",
-    "from": "u51door",
-    "where": "a room door's lock and swing",
-    "why": "a copy of u51door (v7.1)"
-  },
-  "u53tube": {
-    "kind": "copy",
-    "from": "u51tube",
-    "where": "a fluorescent tube's buzz and flicker",
-    "why": "a copy of u51tube (v7.1)"
-  },
-  "u53flick": {
-    "kind": "copy",
-    "from": "u51flick",
-    "where": "a light switch",
-    "why": "a copy of u51flick (v7.1)"
-  },
-  "u53tap": {
-    "kind": "copy",
-    "from": "u51tap",
-    "where": "his thumbs on the phone (ending B's message)",
-    "why": "a copy of u51tap (v7.1)"
-  },
-  "u53ping": {
-    "kind": "copy",
-    "from": "k5ping",
-    "where": "a message arriving (ending B, D)",
-    "why": "a copy of k5ping (v7.1)"
-  },
-  "u53dog": {
-    "kind": "copy",
-    "from": "k5dog",
-    "where": "a dog far off (the street at night)",
-    "why": "a copy of k5dog (v7.1)"
-  },
-  "u53tbell": {
-    "kind": "copy",
-    "from": "k5templebell",
-    "where": "a temple bell far off (dawn)",
-    "why": "a copy of k5templebell (v7.1)"
-  },
-  "u53step": {
-    "kind": "copy",
-    "from": "u51tilestep",
-    "where": "a step on tile",
-    "why": "a copy of u51tilestep (v7.1)"
-  },
-  "u53click": {
-    "kind": "copy",
-    "from": "x2click",
-    "where": "the lift's floor number clicking over",
-    "why": "a copy of x2click (v7.1)"
-  },
-  "u53vison": {
-    "kind": "copy",
-    "from": "u4vison",
-    "where": "Spirit Vision opened (play; the door's film forcing it open: R24)",
-    "why": "chapter 4's own: a COPY under this chapter's name, byte for byte (v7.1); found missing at R24: the eye had opened in silence here since build 1"
-  },
-  "u53visoff": {
-    "kind": "copy",
-    "from": "u4visoff",
-    "where": "Spirit Vision closed",
-    "why": "chapter 4's own: a COPY under this chapter's name, byte for byte (v7.1); found missing at R24"
-  }
+ "u53bstreet": {
+  "kind": "bed",
+  "take": "u53bstreet_a",
+  "where": "STREET bed: the small Thai town at night (the opening's street, ending A's and D's street beats)",
+  "why": "a: 71 % where a phone plays, loudest 50 ms -28.9 dBFS, swing 15.5 dB (others, phone/loudest: b 0.61/-21.4)"
+ },
+ "u53broom": {
+  "kind": "bed",
+  "take": "u53broom_a",
+  "where": "ROOM bed: his room (play 1, ending A's room 214)",
+  "why": "a: 45 % where a phone plays, loudest 50 ms -33.8 dBFS, swing 1.6 dB (others, phone/loudest: b 0.42/-30.6)"
+ },
+ "u53bhall": {
+  "kind": "bed",
+  "take": "u53bhall_b",
+  "where": "CORRIDOR bed: the third and fifth floors (play 2 to 4)",
+  "why": "b: 93 % where a phone plays, loudest 50 ms -36.5 dBFS, swing 1.0 dB (others, phone/loudest: a 0.84/-36.6)"
+ },
+ "u53blobby": {
+  "kind": "bed",
+  "take": "u53blobby_a",
+  "where": "LOBBY bed: the lobby after midnight (the opening's glass, the endings' lobby)",
+  "why": "a: 86 % where a phone plays, loudest 50 ms -31.7 dBFS, swing 2.1 dB (others, phone/loudest: b 0.73/-32.0)"
+ },
+ "u53blift": {
+  "kind": "bed",
+  "take": "u53blift_a",
+  "where": "LIFT bed: the car moving (the ride up, the lift film)",
+  "why": "a: 20 % where a phone plays, loudest 50 ms -23.0 dBFS, swing 3.2 dB (others, phone/loudest: b 0.18/-17.8)"
+ },
+ "u53bdawn": {
+  "kind": "bed",
+  "take": "u53bdawn_a",
+  "where": "DAWN bed: the town at dawn (endings A, B, D)",
+  "why": "a: 40 % where a phone plays, loudest 50 ms -33.8 dBFS, swing 5.4 dB (others, phone/loudest: b 0.37/-25.9)"
+ },
+ "u53roar": {
+  "kind": "loop",
+  "take": "u53roar_a",
+  "where": "THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C)",
+  "level": -16,
+  "why": "a: 90 % where a phone plays, loudest 50 ms -19.3 dBFS (others, phone/loudest: b 0.81/-26.1)"
+ },
+ "u53chant": {
+  "kind": "loop",
+  "take": "u53chant_a",
+  "where": "THE CHANT THROUGH HIM (R24: \"a soft whispering murmur that cannot make out the words in a thep language\"): his own voice whispering the Thep language (the door film, BACK AWAY)",
+  "level": -24,
+  "fc": "[0:a]lowpass=f=3800:poles=2,volume=-1dB[a];amovie=/home/user/Encounters/masters/v31.0/sound/raw/u53chant_b.mp3,adelay=450|450,lowpass=f=3200:poles=2,volume=-5dB[b];[a][b]amix=inputs=2:duration=first:normalize=0,aecho=0.6:0.5:70|130:0.22|0.14,highpass=f=110:poles=2",
+  "why": "a and b: both takes of his whisper, by the transcriber the made-up Thep words and never English (a: \"Saruem, Saruem saoyang tila. Runganure, narve tosa kalimore...\"; b: \"Saruem, Saruem sauvyangtila, runganure, naruhetosa kalimore...\"), as episode 5 chapter 2's whispers were passed; laid together, b 0.45 s behind and 5 dB under, their tops softened (a 3.8 kHz, b 3.2 kHz), a small room round them: one voice murmuring, no word made out; levelled 4 dB under the old chant (-24), its bed set lower in play (R24: soft)"
+ },
+ "u53bang": {
+  "kind": "fx",
+  "take": "u53bang_a",
+  "where": "Desmond banging on his door (play 1)",
+  "af": "atrim=start=0.42,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "harm": true,
+  "hit": 1.48,
+  "why": "a: 15 % where a phone plays, loudest 50 ms -14.8 dBFS (others, phone/loudest: b 0.19/-17.6); its 0.45 s silent head cut; HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u53rush": {
+  "kind": "fx",
+  "take": "u53rush_b",
+  "where": "a rush leaving the doorway (BACK AWAY)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 1.09,
+  "why": "b: 54 % where a phone plays, loudest 50 ms -26.9 dBFS (others, phone/loudest: a 0.43/-20.5); its 0.15 s silent head cut"
+ },
+ "u53blow": {
+  "kind": "fx",
+  "take": "u53blow_a",
+  "where": "BLOW: his breath out (BACK AWAY)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.1,
+  "why": "a: 99 % where a phone plays, loudest 50 ms -30.8 dBFS (others, phone/loudest: b 0.99/-32.5); its 0.15 s silent head cut"
+ },
+ "u53push": {
+  "kind": "fx",
+  "take": "u53push_a",
+  "where": "a rush pushed back (BACK AWAY)",
+  "hit": 0.89,
+  "why": "a: 79 % where a phone plays, loudest 50 ms -30.7 dBFS (others, phone/loudest: b 0.62/-34.8)"
+ },
+ "u53hit": {
+  "kind": "fx",
+  "take": "u53hit_a",
+  "where": "a rush that lands (BACK AWAY)",
+  "harm": true,
+  "hit": 0.05,
+  "why": "a: 1 % where a phone plays, loudest 50 ms -3.2 dBFS (others, phone/loudest: b 0.03/-4.0); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u53btn": {
+  "kind": "fx",
+  "take": "u53btn_a",
+  "where": "Desmond pressing the call button again and again (BACK AWAY)",
+  "harm": true,
+  "hit": 1.95,
+  "why": "a: 23 % where a phone plays, loudest 50 ms -18.2 dBFS (others, phone/loudest: b 0.11/-18.2); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u53bell": {
+  "kind": "fx",
+  "take": "u53bell_b",
+  "where": "the front desk bell (ending A)",
+  "hit": 0.01,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -26.5 dBFS (others, phone/loudest: a 1.00/-27.5)"
+ },
+ "u53horn": {
+  "kind": "fx",
+  "take": "u53horn_a",
+  "where": "the van's horn at dawn (endings A, D)",
+  "hit": 0.43,
+  "why": "a: 97 % where a phone plays, loudest 50 ms -8.9 dBFS (others, phone/loudest: b 0.99/-13.1)"
+ },
+ "u53card": {
+  "kind": "fx",
+  "take": "u53card_b",
+  "where": "a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card)",
+  "hit": 1.22,
+  "why": "b: 99 % where a phone plays, loudest 50 ms -14.7 dBFS (others, phone/loudest: a 1.00/-15.5); its quiet wait between the beep and the motor (0.42 to 1.95 s, under -40 dBFS) taken out, so tap, beep, motor and bolt come as a real lock's do, the bolt 1.2 s after the tap (a: 2.8 s, b: 2.7 s as generated)",
+  "af": "aselect='not(between(t,0.42,1.95))',asetpts=N/SR/TB"
+ },
+ "u53cardput": {
+  "kind": "fx",
+  "take": "u53cardput_b",
+  "where": "a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards)",
+  "af": "atrim=start=0.62,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "hit": 0.59,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -18.6 dBFS (others, phone/loudest: a 1.00/-22.6); its 0.65 s silent head cut"
+ },
+ "u53appear": {
+  "kind": "fx",
+  "take": "u53appear_b",
+  "where": "BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away)",
+  "harm": true,
+  "hit": 0.23,
+  "why": "b: 11 % where a phone plays, loudest 50 ms -17.8 dBFS (others, phone/loudest: a 0.08/-18.1); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u53wail": {
+  "kind": "fx",
+  "take": "u53wail_a",
+  "where": "the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY",
+  "hit": 1.27,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -7.1 dBFS (others, phone/loudest: b 1.00/-12.3)"
+ },
+ "u53shriek": {
+  "kind": "fx",
+  "take": "u53shriek_a",
+  "where": "the entity blown back (R24: \"It should react with a sound everytime it gets blown back\"), its pitch varied a little each time",
+  "hit": 0.59,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -26.2 dBFS (others, phone/loudest: b 1.00/-28.9)"
+ },
+ "u53amulet": {
+  "kind": "fx",
+  "take": "u53amulet_a",
+  "where": "his LP Phiboon amulet put on: BLOW appears (R34)",
+  "hit": 0.06,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -3.1 dBFS (others, phone/loudest: b 1.00/-14.8)"
+ },
+ "u53sknock": {
+  "kind": "fx",
+  "take": "u53sknock_b",
+  "where": "a sting as the banging on his door starts (R26)",
+  "hit": 0.08,
+  "why": "b: 51 % where a phone plays, loudest 50 ms -14.6 dBFS (others, phone/loudest: a 0.28/-7.3)"
+ },
+ "u53ssee": {
+  "kind": "fx",
+  "take": "u53ssee_a",
+  "where": "a sting the first time he sees the thing (R26)",
+  "hit": 0.11,
+  "why": "a: 85 % where a phone plays, loudest 50 ms -11.7 dBFS (others, phone/loudest: b 0.66/-11.7 REFUSED (\"DIE\"))"
+ },
+ "u53slam": {
+  "kind": "fx",
+  "take": "u53slam_a",
+  "where": "508 slams shut by itself (ending D, R36)",
+  "harm": true,
+  "hit": 0.23,
+  "why": "a: 28 % where a phone plays, loudest 50 ms -10.7 dBFS (others, phone/loudest: b 0.26/-12.8); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u53thud": {
+  "kind": "fx",
+  "take": "u53thud_b",
+  "where": "thrown against the corridor wall (ending D, R36)",
+  "hit": 0.27,
+  "why": "b: 59 % where a phone plays, loudest 50 ms -19.5 dBFS (others, phone/loudest: a 0.41/-19.4)"
+ },
+ "u53ring": {
+  "kind": "fx",
+  "take": "u53ring_b",
+  "where": "his ears ringing after the blow (ending D, R36)",
+  "hit": 3.56,
+  "why": "b: 46 % where a phone plays, loudest 50 ms -13.7 dBFS (others, phone/loudest: a 0.02/-11.0)"
+ },
+ "u53tap": {
+  "kind": "fx",
+  "take": "u53tap_a",
+  "where": "his thumbs typing on his phone (ending B\u2019s message): R31, a phone\u2019s own keyboard, made in place of the copy of u51tap",
+  "hit": 1.69,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -21.4 dBFS (others, phone/loudest: b 1.00/-22.9, c 1.00/-22.2, d 1.00/-24.6)"
+ },
+ "u53m1open": {
+  "kind": "music",
+  "take": "u53m1open_b",
+  "where": "M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)",
+  "why": "b: 93 % where a phone plays, median -31.9 dBFS, holes in its body [30] (a 94 %, holes [7, 8, 16, 25, 26, 40, 41])"
+ },
+ "u53mwalk": {
+  "kind": "mbed",
+  "take": "u53mwalk_a",
+  "secs": 36,
+  "start": 3,
+  "where": "M2 The Walk Up: play 2 and 3, the corridors (slow dread; a loop cut from its body)",
+  "why": "a: 22 % where a phone plays, median -20.6 dBFS, holes in its body none (b 19 %, holes [2]); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade); HARMONISED (a phone plays under 35 % of it)",
+  "harm": true
+ },
+ "u53mback": {
+  "kind": "mbed",
+  "take": "u53mback_a",
+  "secs": 32,
+  "start": 3,
+  "where": "M3 Back Away: BACK AWAY (a pulse; a loop cut from its body)",
+  "why": "a: 24 % where a phone plays, median -17.1 dBFS, holes in its body none (b 9 %, holes none); a loop of 32 s cut from its body (musicloop: the flattest window, a 2 s crossfade); HARMONISED (a phone plays under 35 % of it)",
+  "harm": true
+ },
+ "u53mlift": {
+  "kind": "music",
+  "take": "u53mlift_b",
+  "where": "M4 The Lift: one low note under the decision",
+  "why": "b: 59 % where a phone plays, median -25.3 dBFS, holes in its body none (a 33 %, holes none)"
+ },
+ "u53mendA": {
+  "kind": "music",
+  "take": "u53mendA_b",
+  "where": "M5 ending A (relief, dawn)",
+  "why": "b: 80 % where a phone plays, median -14.1 dBFS, holes in its body none (a 77 %, holes [44])",
+  "splice": [
+   [
+    8.3,
+    18.25,
+    2.0
+   ]
+  ],
+  "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending A 57.7 s, its last 7 s and his closing line without music; its passage 8.30 to 18.25 s heard twice (the join chosen where the 2 s either side match best: tools in the debug's notes), so it runs 59.95 s"
+ },
+ "u53mendB": {
+  "kind": "music",
+  "take": "u53mendB_a",
+  "where": "M6 ending B (tender, tired)",
+  "why": "a: 98 % where a phone plays, median -26.5 dBFS, holes in its body none (b 68 %, holes none)",
+  "splice": [
+   [
+    10.35,
+    23.7,
+    2.0
+   ]
+  ],
+  "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending B 60.6 s, its last 10 s and his closing line without music; its passage 10.35 to 23.70 s heard twice (the join chosen where the 2 s either side match best), so it runs 63.35 s"
+ },
+ "u53mendC": {
+  "kind": "music",
+  "take": "u53mendC_a",
+  "where": "M7 ending C (cold, shaken)",
+  "why": "a: 57 % where a phone plays, median -25.3 dBFS, holes in its body none (b 8 %, holes none)"
+ },
+ "u53mendD": {
+  "kind": "music",
+  "take": "u53mendD_b",
+  "where": "M8 ending D (R36: the bad ending: resolve, a false calm, the blow, a hollow cold morning)",
+  "why": "b: 25 % where a phone plays, median -16.5 dBFS, holes in its body none (a 16 %, holes [34, 35, 36, 40])"
+ },
+ "u53mcard": {
+  "kind": "retired",
+  "take": "u53mcard_a",
+  "where": "M9 the lesson card",
+  "why": "a: 93 % where a phone plays, median -16.2 dBFS, holes in its body none (b 95 %, holes [5, 6, 20])",
+  "retired": "10 Dec 2026: cued at each ending's black, 0.6 s before its fade, it was stopped with the scene 2.2 s later (cineEnd stops every scene sound but speech) and the engine's own endgood/endbad bed rose under the card: a music fragment cut short, never the card's music. The cards keep the engine's bed, as in every chapter; this take kept here"
+ },
+ "u53mroom": {
+  "kind": "mbed",
+  "take": "u53mroom_a",
+  "secs": 36,
+  "start": 3,
+  "where": "M10 His room: play 1 before the knock (quiet, lonely, uneasy; a loop cut from its body) (R26)",
+  "why": "a: 89 % where a phone plays, median -20.3 dBFS, holes in its body none (b 56 %, holes [2]); a loop of 36 s cut from its body (musicloop: the flattest window, a 2 s crossfade)"
+ },
+ "u53mdoor": {
+  "kind": "music",
+  "take": "u53mdoor_a",
+  "where": "M11 The door: 508 opened, the force rushes out (the door film) (R26)",
+  "why": "a: 19 % where a phone plays, median -23.7 dBFS, holes in its body none (b 16 %, holes [2])",
+  "cut": [
+   [
+    0.0,
+    4.2
+   ]
+  ],
+  "fadein": 1.2,
+  "why_cut": "R26 (11 Dec 2026): its swell begins at 7.9 s (-20 dB to -9 by 9.4 s, measured a tenth of a second at a time); its first 4.2 s (the slow drone) taken off and the rest faded in over 1.2 s, so cued at the door film\u2019s 0.55 s the swell lands as the force comes out (T.force, 4.35 s)"
+ },
+ "u53gecko": {
+  "kind": "copy",
+  "from": "u51gecko",
+  "where": "a tokay gecko calling (the street, his room's window)",
+  "why": "a copy of u51gecko (v7.1)"
+ },
+ "u53moto": {
+  "kind": "copy",
+  "from": "u51moto",
+  "where": "a motorbike passing (the opening's street)",
+  "why": "a copy of u51moto (v7.1)"
+ },
+ "u53heart": {
+  "kind": "copy",
+  "from": "u51heart",
+  "where": "his heart in the force (the door, BACK AWAY)",
+  "why": "a copy of u51heart (v7.1)"
+ },
+ "u53breath": {
+  "kind": "copy",
+  "from": "u51breath",
+  "where": "his breath after a rush lands, and in the lift",
+  "why": "a copy of u51breath (v7.1)"
+ },
+ "u53mynah": {
+  "kind": "copy",
+  "from": "u51mynah",
+  "where": "mynahs at dawn (endings A, B, D)",
+  "why": "a copy of u51mynah (v7.1)"
+ },
+ "u53ding": {
+  "kind": "copy",
+  "from": "k5liftding",
+  "where": "the lift's ding",
+  "why": "a copy of k5liftding (v7.1)"
+ },
+ "u53motor": {
+  "kind": "copy",
+  "from": "k5liftmotor",
+  "where": "the lift's motor starting",
+  "why": "a copy of k5liftmotor (v7.1)"
+ },
+ "u53lopen": {
+  "kind": "copy",
+  "from": "u5liftopen",
+  "where": "the lift doors opening",
+  "why": "a copy of u5liftopen (v7.1)"
+ },
+ "u53lshut": {
+  "kind": "copy",
+  "from": "u5liftshut",
+  "where": "the lift doors closing",
+  "why": "a copy of u5liftshut (v7.1)"
+ },
+ "u53keys": {
+  "kind": "retired",
+  "from": "u51keys",
+  "where": "the key on its plastic tag",
+  "why": "a copy of u51keys (v7.1)",
+  "retired": "11 Dec 2026 (R20: \"The room keys, can remove the actual key and treat it as a tappable card\"): keys on a ring no longer heard; the door's card is u53card, a card handed over or set down u53cardput. Its files gone from assets (v24.3: a sound nothing plays leaves the game); its source is chapter 4's, kept there",
+  "kind_was": "copy"
+ },
+ "u53latch": {
+  "kind": "copy",
+  "from": "u51door",
+  "where": "a room door's lock and swing",
+  "why": "a copy of u51door (v7.1)"
+ },
+ "u53tube": {
+  "kind": "copy",
+  "from": "u51tube",
+  "where": "a fluorescent tube's buzz and flicker",
+  "why": "a copy of u51tube (v7.1)"
+ },
+ "u53flick": {
+  "kind": "copy",
+  "from": "u51flick",
+  "where": "a light switch",
+  "why": "a copy of u51flick (v7.1)"
+ },
+ "u53ping": {
+  "kind": "copy",
+  "from": "k5ping",
+  "where": "a message arriving (ending B, D)",
+  "why": "a copy of k5ping (v7.1)"
+ },
+ "u53dog": {
+  "kind": "copy",
+  "from": "k5dog",
+  "where": "a dog far off (the street at night)",
+  "why": "a copy of k5dog (v7.1)"
+ },
+ "u53tbell": {
+  "kind": "copy",
+  "from": "k5templebell",
+  "where": "a temple bell far off (dawn)",
+  "why": "a copy of k5templebell (v7.1)"
+ },
+ "u53step": {
+  "kind": "copy",
+  "from": "u51tilestep",
+  "where": "a step on tile",
+  "why": "a copy of u51tilestep (v7.1)"
+ },
+ "u53click": {
+  "kind": "copy",
+  "from": "x2click",
+  "where": "the lift's floor number clicking over",
+  "why": "a copy of x2click (v7.1)"
+ },
+ "u53vison": {
+  "kind": "copy",
+  "from": "u4vison",
+  "where": "Spirit Vision opened (play; the door's film forcing it open: R24)",
+  "why": "chapter 4's own: a COPY under this chapter's name, byte for byte (v7.1); found missing at R24: the eye had opened in silence here since build 1"
+ },
+ "u53visoff": {
+  "kind": "copy",
+  "from": "u4visoff",
+  "where": "Spirit Vision closed",
+  "why": "chapter 4's own: a COPY under this chapter's name, byte for byte (v7.1); found missing at R24"
+ }
 }

@@ -3174,8 +3174,6 @@
       text: "Thank you, brother. Really.", secs: 2.32 },
     { id: "zv53A3", who: "jamesAdult", ch: "e5c3", where: "A: room 214",
       text: "Go and sleep. Van is at six thirty.", secs: 2.89 },
-    { id: "ds53A3", who: "desmond53", ch: "e5c3", where: "A: room 214, a small laugh",
-      text: "No toothbrush also can.", secs: 2.16 },
     { id: "zv53A4", who: "jamesAdult", ch: "e5c3", where: "A: his room, the window (the case file's own)",
       text: "There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it.", secs: 7.61 },
     { id: "ds53A4", who: "desmond53", ch: "e5c3", where: "A: dawn, by the spirit house",

@@ -84,7 +84,7 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 58 of 58 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 57 of 57 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53r1': 5.55, 'zv53k1': 2.41, 'zv53u1': 1.59, 'zv53d1': 3.29,
     'zv53d2': 3.13, 'zv53e1': 4.49, 'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89,
@@ -93,8 +93,8 @@
     'zv53C': 1.85, 'zv53D': 2.09,
     /* Desmond */
     'ds53k1': 5.69, 'ds53u1': 13.36, 'ds53u2': 3.92, 'ds53f1': 3.41, 'ds53d1': 1.13, 'ds53b1': 2.41, 'ds53b2': 1.82,
-    'ds53b3': 1.98, 'ds53b4': 3.8, 'ds53l1': 2.23, 'ds53A1': 2.74, 'ds53A2': 2.32, 'ds53A3': 2.16, 'ds53A4': 3.98,
-    'ds53A5': 1.3, 'ds53C1': 2.04, 'ds53D1': 2.36, 'ds53D2': 2.8, 'ds53D3': 2.99,
+    'ds53b3': 1.98, 'ds53b4': 3.8, 'ds53l1': 2.23, 'ds53A1': 2.74, 'ds53A2': 2.32, 'ds53A4': 3.98, 'ds53A5': 1.3,
+    'ds53C1': 2.04, 'ds53D1': 2.36, 'ds53D2': 2.8, 'ds53D3': 2.99,
     /* Pim */
     'pm53A1': 3.21, 'pm53A2': 8.65, 'pm53B1': 2.09, 'pm53C1': 2.01,
     /* Auntie Lily */
@@ -132,7 +132,6 @@
     'zv53A2': ['zv', 'endA', "No. No need."],
     'ds53A2': ['ds', 'endA', "Thank you, brother. Really."],
     'zv53A3': ['zv', 'endA', "Go and sleep. Van is at six thirty."],
-    'ds53A3': ['ds', 'endA', "No toothbrush also can."],
     'zv53A4': ['zv', 'endA', "There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it."],
     'ds53A4': ['ds', 'endA', "Brother. Last night. The chanting. That was you?"],
     'zv53A5': ['zv', 'endA', "Not really."],
@@ -173,7 +172,7 @@
     door: ['zv53d1', 'zv53d2', 'ds53d1'],
     back: ['zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4'],
     lift: ['zv53l1', 'ds53l1', 'zv53l2'],
-    endA: ['zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'ds53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6'],
+    endA: ['zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6'],
     endB: ['ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2'],
     endC: ['ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4'],
     endD: ['ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3'],
@@ -193,7 +192,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'ds53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
+  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'zv53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'ds53D2', 'zv53D2', 'ds53D3', 'ly53D1', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ds: "Desmond", pm: "Pim", ly: "Auntie Lily", vn: "A devotee" };
   /* LINES END */
@@ -294,14 +293,16 @@
       e4buddha: "the small seated Buddha on the shelf high behind the reception counter: episode 4 chapter 1's altar Buddha (Chad's, \"Yoga - Buddha\" by T.Koeniger, CC-BY, credited), seen small and far",
       w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland" },
     placeholders: {},
-    items: [],
+    /* (R34: his LP Phiboon, given in his room where he has none: the curtain warms its model) */
+    items: ['amulet'],
 
     musicVol: 0,
     /* THE BEDS (the plan's 11) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
        (c_play.js bedsTick): his room, the corridor's tubes and drip, the lobby, the lift's motor; the walk up's dread; BACK
        AWAY's pulse, the force's roar and the chant through him. A film's own are its sfx cues (z_tail.js, y_endings.js) */
+    /* (R26: his room's own music, u53mroom, a bed like the corridors' (M10)) */
     ambience: { beds: [['u53broom', 0], ['u53bhall', 0], ['u53blobby', 0], ['u53blift', 0], ['u53mwalk', 0], ['u53mback', 0],
-                       ['u53roar', 0], ['u53chant', 0]] },
+                       ['u53roar', 0], ['u53chant', 0], ['u53mroom', 0]] },
     voiceLine: null,
 
     words: {
@@ -322,14 +323,25 @@
       hotOpen508: 'Open the door',
       // BACK AWAY (the plan's 6; made again at his word, R21 and R22: look, blow, back away): its window's words, START first
       // (v8.7); the input named for the device (v18.5); a blow that fails says why (blowBlind, blowFar, blowFace)
+      /* (R32, Chad: "the instructions are so badly written. Can't you write it in very concise, direct, easy to read
+         manner?"; R33: "it should say spirit vision not eye, why did it imvent new words?"; R34: the amulet first, then BLOW,
+         and four hits a faint. Short steps, one action each, the buttons by the names on them: Inventory, Spirit Vision,
+         BLOW. The window keeps line breaks: #event.brief #evPrompt is pre-line) */
       evBackTitle: 'BACK AWAY',
-      evBackBrief: 'Something is coming out of that room after you. Back away to the lift, and don’t let it reach you.',
-      evBackTouch: 'Tap the eye to see it. It keeps showing up, closer each time. When it’s close, face it and tap BLOW to throw it back, then pull the stick down to back away. The eye tires you, so close it when you can.',
-      evBackKey: 'Press V to see it. It keeps showing up, closer each time. When it’s close, face it and press Space to throw it back, then press S or the down arrow to back away. The eye tires you, so close it when you can.',
+      evBackBrief: 'It’s coming after you. Get to the lift.',
+      evBackTouch: '1. Tap Inventory. Put on your LP Phiboon amulet.\n2. Tap Spirit Vision to see it.\n3. When it’s close, face it and tap BLOW.\n4. Pull the stick back to back away.\nIf it hits you 4 times, you faint.',
+      evBackKey: '1. Press I. Put on your LP Phiboon amulet.\n2. Press V to open Spirit Vision and see it.\n3. When it’s close, face it and press Space to BLOW.\n4. Press S to back away.\nIf it hits you 4 times, you faint.',
       blowBlind: 'You can’t see it. Open your Spirit Vision.',
       blowFar: 'Not yet. Let it come closer.',
       blowFace: 'Turn and face it.',
       objBack: 'Back away to the lift.',
+      objWear: 'Open Inventory and put on your LP Phiboon amulet.',
+      objBackHits: 'Back away to the lift. Hits: {n} of {of}.',
+      hitCount: 'HIT {n} OF {of}',
+      blowReady: 'Now you can BLOW.',
+      amuletOff: 'You took off your LP Phiboon amulet to shower.',
+      lostSay: 'It hit you four times, and you fainted in the corridor.',
+      lostTeach: 'Know when to respond, know how to protect yourself, and know when to simply walk away.',
       objInLift: 'Get in the lift.',
       blowLabel: 'BLOW',
       hotInLift: 'Get in the lift',
@@ -343,7 +355,7 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx53: SND53), so a beat never waits on a sound that is not there */
-  const U53_SOUNDS = ['u53appear', 'u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53shriek', 'u53step', 'u53tap', 'u53tbell', 'u53tube', 'u53visoff', 'u53vison', 'u53wail'];
+  const U53_SOUNDS = ['u53amulet', 'u53appear', 'u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mdoor', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mroom', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53ring', 'u53roar', 'u53rush', 'u53shriek', 'u53sknock', 'u53slam', 'u53ssee', 'u53step', 'u53tap', 'u53tbell', 'u53thud', 'u53tube', 'u53visoff', 'u53vison', 'u53wail'];
   const SND53 = new Set(U53_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
      and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,
@@ -3741,7 +3753,9 @@
         const tz = zl - 1.4 - i * 2.4, mt = B({ color: 0xeef4ff });
         boxW(mWhite, X, H - 0.025, tz, 0.11, 0.03, 1.26, 1 | 2 | 4 | 8 | 32);
         const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.2, 10), mt); tube.rotation.x = Math.PI / 2; tube.position.set(X, H - 0.06, tz); G.add(tube); owned.push(tube.geometry);
-        const pf = pool(X, 0.004, tz, 2.2, 2.9, 0xdfe8ff, 0.2, { parent: G, map: rectTex });
+        /* (R37: at 4 mm it lay in the plane of every door's sill (their tops at 4 mm) and the lift's: the coplanar scan's
+           FIGHTS, 14 sills and the lift's; at 6 mm, as the rooms' patches) */
+        const pf = pool(X, 0.006, tz, 2.2, 2.9, 0xdfe8ff, 0.2, { parent: G, map: rectTex });
         const pw1 = pool(X + COR.x0 + 0.006, 1.6, tz, 2.6, 1.8, 0xdfe8ff, 0.1, { parent: G, ry: Math.PI / 2, rx: 0, map: rectTex });
         const pw2 = pool(X + COR.x1 - 0.006, 1.6, tz, 2.6, 1.8, 0xdfe8ff, 0.1, { parent: G, ry: -Math.PI / 2, rx: 0, map: rectTex });
         const pc = pool(X, H - 0.004, tz, 1.4, 2.4, 0xf4f8ff, 0.16, { parent: G, rx: Math.PI / 2 });
@@ -3877,7 +3891,8 @@
       /* the room's ceiling light (painted: its pool on the floor, the ceiling's own glow), lit where `o.light` */
       pool((x0 + x1) / 2, 0.006, (zb + zt) / 2, 4.0, 3.4, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Light' });
       pool((x0 + x1) / 2, H - 0.006, (zb + zt) / 2, 1.6, 1.6, 0xfff6e8, 0.3, { parent: G, rx: Math.PI / 2, look: R.look + 'Light' });
-      lathe(mWhite, [[0.0, 0.0], [0.2, 0.0], [0.18, -0.06], [0.0, -0.08]], (x0 + x1) / 2, H, (zb + zt) / 2, 20);
+      /* (R37: its top 1 mm under the ceiling: at the ceiling's own height its disc was in the ceiling's plane, the scan's pair) */
+      lathe(mWhite, [[0.0, -0.001], [0.2, -0.001], [0.18, -0.06], [0.0, -0.08]], (x0 + x1) / 2, H, (zb + zt) / 2, 20);
       flush(G);
       /* THE CURTAINS (their own groups, so a film can lift them: curtainsAt): two brown panels drawn nearly closed, a
          hand's width open between them, a white sheer behind; each hangs from the rail and turns about it. `o.open`: drawn
@@ -3898,10 +3913,13 @@
       ROOMS[name] = R;
       return R;
     }
-    /* the curtains lifted: `k` 0 hanging, 1 blown out into the room (each turned about its rail), `t` a little flutter */
+    /* the curtains lifted: `k` 0 hanging, 1 blown out into the room (each turned about its rail), `t` a little flutter.
+       (R37, Chad, 11 Dec 2026: "the curtains clip into the windows". The window is the room's +x wall (x1) and a curtain
+       hangs down its rail; turned by +k about z its foot went toward +x, INTO the window, 0.6 m past the glass at k 1
+       (the door film, ending C, ending D). Turned the other way, it blows out into the room, away from the glass) */
     function curtainsAt(name, k, t = 0) {
       const R = ROOMS[name]; if (!R) return;
-      for (const C of R.curtains) { C.g.rotation.x = 0; C.g.rotation.z = k * (0.55 + 0.08 * Math.sin(t * 9 + C.s)); C.g.rotation.y = C.s * k * 0.12; }
+      for (const C of R.curtains) { C.g.rotation.x = 0; C.g.rotation.z = -k * (0.55 + 0.08 * Math.sin(t * 9 + C.s)); C.g.rotation.y = C.s * k * 0.12; }
     }
 
     /* ================================================================ THE PICTURES (R10): the street's buildings and the town
@@ -6847,17 +6865,30 @@
       walkers.push({ P, pts, seg, L, s: 0, speed: o.speed || 0, done: o.done || null, face: o.face != null ? o.face : null, take: tk });
       if (P.acts && P.acts[tk]) take(P, tk, 0.35);
     }
+    /* (R26, Chad, 11 Dec 2026: "now desmond's running speed makes him dart out instantly at super high speed, make his running
+       speed consistent instead of being so fast at the start". Build 24 moved him at the run's full 4 m a second from the
+       first frame, while his run was still fading in from standing: a dart. Now every walk and run picks up from standing
+       (WALK_ACC, RUN_ACC m/s/s) to one steady pace and eases down into its last metre, and the take plays at the speed he
+       is really moving (its timeScale the share of its own pace, never under a third), so the feet keep to the ground the
+       whole way. A run's steady pace is RUN_V (3.3 m a second: a man running in a corridor), not the take's 4.0) */
+    const WALK_ACC = 2.2, RUN_ACC = 3.2, RUN_V = 3.3, WALK_DEC = 1.8, RUN_DEC = 3.0;
     function walkTick(wdt) {
       for (let i = walkers.length - 1; i >= 0; i--) {
-        const w = walkers[i], P = w.P, v = w.speed || walkPace(P, w.take) * (w.slow || 1);
-        const s1 = Math.min(w.L, w.s + v * Math.min(0.1, wdt));
+        const w = walkers[i], P = w.P, run = /^Run/.test(w.take), pace = walkPace(P, w.take);
+        const vTop = w.speed || (run ? Math.min(RUN_V, pace) : pace) * (w.slow || 1);
+        const left = w.L - w.s, dt = Math.min(0.1, wdt);
+        const vEnd = Math.sqrt(2 * (run ? RUN_DEC : WALK_DEC) * Math.max(0, left)) + 0.25;
+        w.v = Math.min(vTop, vEnd, (w.v || 0) + (run ? RUN_ACC : WALK_ACC) * dt);
+        const v = w.v, act = P.acts && P.acts[w.take];
+        if (act && pace > 0.3) act.timeScale = Math.max(0.34, Math.min(1.15, v / pace));
+        const s1 = Math.min(w.L, w.s + v * dt);
         let s = s1, k = 0; while (k < w.seg.length - 1 && s > w.seg[k]) { s -= w.seg[k]; k++; }
         const a = w.pts[k], b = w.pts[k + 1] || a, u = w.seg[k] > 1e-6 ? Math.min(1, s / w.seg[k]) : 1;
         const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u;
         /* (R15: a walk that would bring his solid onto the player waits for him to step aside: at rest after a quarter of a
            second, walking on when the way is clear. Only a step TOWARD the player waits: one away from him never does) */
         if (P === cast.desmond && walksInto(P, x, z)) {
-          w.held = (w.held || 0) + wdt;
+          w.held = (w.held || 0) + wdt; w.v = 0;
           if (w.held > 0.25 && !w.resting) { rest(P, 0.3); w.resting = true; }
           continue;
         }
@@ -6868,6 +6899,7 @@
         put(P, x, z, ry, 0);
         if (w.s >= w.L - 1e-4) {
           walkers.splice(i, 1);
+          if (act) act.timeScale = 1;
           if (w.face != null) P.group.rotation.y = w.face;
           rest(P, 0.5);
           if (w.done) w.done();
@@ -6915,7 +6947,9 @@
       /* (R20, his words: "When player is in the room, can have a voiceline like 'finally back in my room, time to take a
          shower and turn in early tonight.. '": said as he wrote it, a moment into play; the banging after it, never over it:
          at KNOCK_AT if the line is done, else 0.6 s after it ends) */
-      after(1.2, () => { if (live(run) && phase === 'room' && !play.found.has('k')) say('zv53r1'); });
+      after(1.2, () => { if (live(run) && phase === 'room' && !play.found.has('k')) { say('zv53r1');
+        /* (R34: he begins BACK AWAY with his LP Phiboon amulet in his bag: it comes off here, as he gets ready to shower) */
+        andThen(() => { if (phase === 'room') amuletOff(true); }); } });
       after(KNOCK_AT, () => { if (!live(run) || phase !== 'room') return;
         if (lineQ.length || speak.pending || dayClock.t < speak.until) { queueGap(0.6); andThen(() => { if (phase === 'room') knock(); }); }
         else knock(); });
@@ -6924,6 +6958,8 @@
     function knock() {
       if (play.found.has('k')) return;
       sfx53('u53bang', 0.9, panTo(SPOT.door304.x, SPOT.door304.z));
+      /* (R26: its sting, the room's music gone under it) */
+      sfx53('u53sknock', 0.75, 0);
       if (kit && kit.buzz) kit.buzz([60, 80, 60, 80, 60]);
       got('k');
       const run = play.run;
@@ -7076,21 +7112,55 @@
        and to be closed when it is tired (strainTick). The lift's numbers climb as he backs away, its doors opening only
        once he is at them and two more approaches have come (12 s at most). It cannot be lost: low on Sanity it comes
        slower and is thrown from further. Every clock wall time; every spot seeded */
+    /* (R34, Chad, 11 Dec 2026: "make the minigame much harder with higher sanity damage, and if the player is knocked by the
+       entity 4 times, he faints and the chapter fails". Build 24's numbers beside each: it shows 1.0 s (1.3) and is gone
+       0.5 s (0.75), so it reaches him 7.5 s after it first shows (10.25); it comes again 1.8 to 2.8 s after it is thrown or
+       lands (2.6 to 4.0); BLOW throws it from 3.6 m (4.0), within 40 degrees (45), and needs 1.1 s to come back (0.8); a hit
+       costs 10 Sanity (4), 14 when he had stepped toward the room (6); Spirit Vision tires him in 7 s (9); the lift opens
+       once three more have come at its doors (two), 16 s at most (12); and nothing eases off when his Sanity is low (it
+       did: R22's "it cannot be lost"). KNOCKS is the faint: the fourth hit ends it (`knocked`)) */
     const BK = {
       steps: [9.0, 7.0, 5.2, 3.6, 2.2], frac: [1.0, 0.8, 0.6, 0.42, 0.26], nearest: 1.0,
-      show: 1.3, hide: 0.75, reach: 4.0, cone: 0.79, gap: [2.6, 4.0], first: 1.8, gapStill: 0.7,
-      recharge: 0.8, cost: 4, costIn: 6, awareness: 4, strainUp: 1 / 9,
-      lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
+      show: 1.0, hide: 0.5, reach: 3.6, cone: 0.70, gap: [1.8, 2.8], first: 1.8, gapStill: 0.7,
+      recharge: 1.1, cost: 10, costIn: 14, floor: 5, awareness: 4, strainUp: 1 / 7, knocks: 4,
+      lift: { at: FL5.z + COR.zl - 1.6, rushes: 3, maxWait: 16 }
     };
     const back = { on: false, live: false, q: 53, next: 0, app: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
                    atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(),
-                   firstSaid: false };
+                   firstSaid: false, worn: false, down: false };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
     /* (R24: the thing's own voice, a woman's wail, and its cry when it is thrown back, each a little higher or lower than the
        last: a stream of their own, so the spots' stream above stays as it was, bit for bit: v6.15) */
     const fxQ = { q: 5303 };
     const fxRnd = () => ((fxQ.q = (fxQ.q * 9301 + 49297) % 233280) / 233280);
     const DOOR508 = () => ({ x: FL5.x + COR.x1, z: FL5.z + doorZ(3) });
+    /* HIS LP PHIBOON AMULET (R34, Chad, 11 Dec 2026: "the moment the minigame starts, the first objective should ask the
+       player to equip his lp phiboon amulet, then only after the lp phiboon amulet is equipped, the blow ability appears on
+       the screen"). The engine's item `amulet` (episode 1 chapter 3's gift, the bag carrying it since). He took it off in
+       his room to shower (amuletOff, said over the picture); a player who never had one (a chapter opened from the
+       selector) is given his there, in the bag. BACK AWAY reads it off the bag every frame (v11.6): worn, BLOW is on the
+       screen; not worn, BLOW is gone, the bag pulses and the order asks for it. It is never lost: a bag with no room left
+       keeps it on (BLOW from the start) */
+    const AMULET = 'amulet';
+    const amuletOn = () => !!(kit && kit.equipped && kit.equipped(AMULET));
+    function amuletOff(tell) {
+      if (!kit || !kit.has || !kit.equipped || !kit.take || !kit.give) return false;
+      if (amuletOn()) {
+        if (!kit.take(AMULET)) return false;
+        if (!kit.give(AMULET)) { kit.equip(AMULET); return false; }       // (no room in the bag: it stays on)
+      } else if (!kit.has(AMULET)) { if (!kit.give(AMULET)) return false; }
+      else return true;                                                  // (already in his bag)
+      if (kit.urge) kit.urge(null);                                      // (nothing to do with it yet: the bag does not pulse)
+      if (tell && kit.pop) kit.pop(W.amuletOff, { screen: { sx: 0.5, sy: 0.62 }, tone: 'white', secs: 3.4, key: 'amulet53' });
+      return true;
+    }
+    /* what the order says while BACK AWAY runs: the amulet first; then the lift, with the hits so far once there is one */
+    function backObjective() {
+      if (!kit) return;
+      if (!back.worn) { kit.objective(W.objWear); kit.waypoint(null); return; }
+      kit.objective(back.liftOpen ? W.objInLift : back.landed > 0 ? W.objBackHits.replace('{n}', String(back.landed)).replace('{of}', String(BK.knocks)) : W.objBack);
+      kit.waypoint(SPOT.lift5);
+    }
     function retreatBegin() {
       phase = 'retreat'; play.busy = true;
       lookAt0(LOOK_OF.retreat); warm('retreat');
@@ -7105,7 +7175,8 @@
       /* (the words for a finger wherever the engine treats the device as a phone or a tablet: its fine-pointer mark is off
          there, every Samsung browser included, R105 to R107; TOUCHY, e5c1's copy of the engine's old test, kept beside it) */
       const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      const brief = W.evBackBrief + ' ' + (finger ? W.evBackTouch : W.evBackKey);
+      /* (R32: its first line over the numbered steps) */
+      const brief = W.evBackBrief + '\n' + (finger ? W.evBackTouch : W.evBackKey);
       const go = () => { if (!live(run)) return; backStart(); };
       if (kit && kit.event) kit.event({ kind: 'guard', label: W.evBackTitle, demo: 'blow', brief }).then(go, go);
       else go();
@@ -7118,9 +7189,14 @@
       /* (R14's code read: BACK AWAY's price is paid as each approach lands, and every save in it wrote the Sanity it had
          left, so a game closed in the middle of it came back to its start with that Sanity gone, and paid again: the run
          held as it began (the engine's held point, kit.losePoint), every save in it writing that, let go at the lift) */
+      /* (R34: BACK AWAY always begins with the amulet in his bag (a Continue or a Retry whose run had it on included), taken
+         off BEFORE the run is held, so Retry begins with the order to wear it again; BLOW only once it is on) */
+      amuletOff(false);
+      back.worn = amuletOn(); back.down = false; back.loseWait = false;
       back.held = !!(kit && kit.losePoint && kit.losePoint());
-      blowButton(true);
-      if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.lift5); }
+      blowButton(back.worn);
+      if (kit && kit.urge) kit.urge(back.worn ? null : AMULET);
+      backObjective();
     }
     /* DESMOND AT THE LIFT calls the numbers as they climb, once each (the plan's 6): on two, on three, as it opens; and the
        homage once, frightened, after the first time it reaches them (captioned, the Pali over its meaning: chantCaps) */
@@ -7145,11 +7221,11 @@
          aligned": the engine's eighty-sixth seam, `mid`) */
       kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, down: true, mid: true, onPress: () => blow() });
     }
-    /* (low on Sanity it eases: it shows longer, is gone longer, and can be thrown from further) */
-    const bkEasy = () => { const s = kit && kit.stat ? kit.stat('sanity') : 100; return Number.isFinite(s) && s < 35; };
-    const appShow = () => bkEasy() ? BK.show * 1.25 : BK.show;
-    const appHide = () => (bkEasy() ? BK.hide * 1.3 : BK.hide) * (back.still > 2.5 ? BK.gapStill : 1);
-    const appReach = () => bkEasy() ? BK.reach + 0.6 : BK.reach;
+    /* (R34: "much harder": nothing eases off when his Sanity is low any more (build 24 showed it longer, hid it longer and
+       let it be thrown from further under 35): standing still still brings it sooner) */
+    const appShow = () => BK.show;
+    const appHide = () => BK.hide * (back.still > 2.5 ? BK.gapStill : 1);
+    const appReach = () => BK.reach;
     /* AN APPROACH: which of BK.steps it is at, the time in it, where it shows; `hard` (he stepped toward the room) begins
        nearer */
     function appStart(hard) {
@@ -7187,7 +7263,7 @@
     /* a blow that fails says why, a word over the picture (kit.pop), never more often than once in 0.9 s */
     function blowWhy(text) { if (kit && kit.pop && back.t >= back.hint) { kit.pop(text, { screen: { sx: 0.5, sy: 0.6 }, tone: 'white', secs: 1.6, key: 'blow53' }); back.hint = back.t + 0.9; } }
     function blow() {
-      if (!back.on || back.recharge > 0) return false;
+      if (!back.on || back.down || back.recharge > 0 || !back.worn) return false;
       back.recharge = BK.recharge;
       sfx53('u53blow', 0.8, 0);
       svBreath();                                                // (R14: his breath in Spirit Vision)
@@ -7223,14 +7299,43 @@
       sfx53('u53heart', 0.55, 0);
       { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
       const san = kit && kit.stat ? kit.stat('sanity') : 100, cost = hard ? BK.costIn : BK.cost;
-      /* (it cannot be lost: never under 25 from this) */
-      if (kit && kit.award && Number.isFinite(san) && san > 25) kit.award('sanity', -Math.min(cost, san - 25), { minigame: true });
+      /* (R34: a hit costs 10, 14 when he had stepped toward the room; it never takes him under BK.floor itself: the fourth hit
+         is the faint, whatever is left) */
+      if (kit && kit.award && Number.isFinite(san) && san > BK.floor) kit.award('sanity', -Math.min(cost, san - BK.floor), { minigame: true });
+      if (back.landed >= BK.knocks) { knockedOut(); return; }
       if (back.atLift >= 0) back.rushesAtLift++;
       back.next = back.t + gapNext();
       if (back.landed === 1) backSay('ds53b4');                // "Namo tassa bhagavato ..." (once)
+      if (kit && kit.pop) kit.pop(W.hitCount.replace('{n}', String(back.landed)).replace('{of}', String(BK.knocks)), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', big: true, secs: 1.8, key: 'hit53' });
+      backObjective();
+    }
+    /* THE FOURTH HIT: he faints (R34: "if the player is knocked by the entity 4 times, he faints and the chapter fails"). The
+       engine's own faint (its film, its card: the fifty-third seam, kit.lose) with the chapter's two lines, and (the
+       sixty-sixth seam's `resume`) Retry begins BACK AWAY again where it was held, the amulet back in his bag; Restart
+       chapter under it. The run stays held: the save is BACK AWAY's start. Refused (a window up), asked again each frame */
+    const LOSS53 = () => ({ say: W.lostSay, teaching: W.lostTeach, resume: true });
+    function knockedOut() {
+      back.down = true; back.app = null; SV.recede = null;
+      blowButton(false); if (kit && kit.urge) kit.urge(null);
+      WORLD.tubesAll(5, 1);
+      SV.breathT = -1; if (SV.gw) SV.gw.visible = false;
+      if (kit) { kit.objective(null); kit.waypoint(null); if (kit.visionUrge) kit.visionUrge(false); }
+      lineQ.length = 0;
+      if (!kit || !kit.lose || !kit.lose(LOSS53())) back.loseWait = true;
     }
     function backTick(wdt) {
       if (!back.on || getState() !== 'play') return;
+      if (back.down) { if (back.loseWait && kit && kit.lose && kit.lose(LOSS53())) back.loseWait = false; return; }
+      /* (R34: the amulet read off the bag every frame: put on, BLOW appears (with its word and a bell); taken off again, BLOW
+         goes and the order asks for it) */
+      const worn = amuletOn();
+      if (worn !== back.worn) {
+        back.worn = worn; blowButton(worn);
+        if (kit && kit.urge) kit.urge(worn ? null : AMULET);
+        if (worn) { sfx53('u53amulet', 0.7, 0);
+          if (kit && kit.pop) kit.pop(W.blowReady, { screen: { sx: 0.5, sy: 0.6 }, tone: 'gold', secs: 2.4, key: 'blow53' }); }
+        backObjective();
+      }
       const w = Math.min(0.1, wdt); back.t += w;
       back.recharge = Math.max(0, back.recharge - w);
       /* where he stands: stepping toward the room (past the furthest he has backed from it) brings the next approach at once
@@ -7251,8 +7356,8 @@
       /* (R24: "When the player sees the entity for the first time he should say something like 'for the first time, i'm not able
          to make out fully what it is'": the door's film says it, as his sight is forced open on it (c_yfilm.js marks it said);
          where that film was not seen here (a Continue into BACK AWAY), the first time his sight shows it to him) */
-      if (!back.firstSaid && A && shown && appSeen()) { back.firstSaid = true; say('zv53e1'); }
-      if (kit && kit.button) {
+      if (!back.firstSaid && A && shown && appSeen()) { back.firstSaid = true; sfx53('u53ssee', 0.8, panTo(A.x, A.z)); say('zv53e1'); }
+      if (kit && kit.button && back.worn) {
         const fill = A ? (A.i + 1) / BK.steps.length : 0;
         kit.button('blow', { wait: back.recharge > 0 ? back.recharge / BK.recharge : 0, pulse: near, on: fill > 0.05 });
       }
@@ -7275,7 +7380,7 @@
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
         back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
         backSay('ds53b3');                                         // "Come, come! It's here!"
-        if (kit) { kit.objective(W.objInLift); kit.waypoint(SPOT.lift5); }
+        backObjective();
       }
       /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
       if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
@@ -7618,9 +7723,10 @@
        once in a_sounds.js (U53_SOUNDS); a sound not made yet plays nothing (SND53). The beds eased by place and beat */
     function sfx53(name, vol, pan = 0, rate = 1) { if (SND53.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
-    const BED_NAMES = ['room', 'hall', 'lobby', 'lift', 'walk', 'back', 'roar', 'chnt'];   // (a bed's short name is never a sound's name: the assembler reads quoted names)
-    const BED_SND = { room: 'u53broom', hall: 'u53bhall', lobby: 'u53blobby', lift: 'u53blift', walk: 'u53mwalk', back: 'u53mback', roar: 'u53roar', chnt: 'u53chant' };
-    const BED_EASE = { room: 1.2, hall: 1.2, lobby: 1.2, lift: 0.8, walk: 2.0, back: 1.0, roar: 0.4, chnt: 0.8 };
+    /* (a bed's short name is never a sound's name: the assembler reads quoted names) */
+    const BED_NAMES = ['room', 'hall', 'lobby', 'lift', 'walk', 'back', 'roar', 'chnt', 'mroom'];
+    const BED_SND = { room: 'u53broom', hall: 'u53bhall', lobby: 'u53blobby', lift: 'u53blift', walk: 'u53mwalk', back: 'u53mback', roar: 'u53roar', chnt: 'u53chant', mroom: 'u53mroom' };
+    const BED_EASE = { room: 1.2, hall: 1.2, lobby: 1.2, lift: 0.8, walk: 2.0, back: 1.0, roar: 0.4, chnt: 0.8, mroom: 2.5 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {} };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -7630,10 +7736,15 @@
       const want = {}; for (const k of BED_NAMES) want[k] = 0;
       const B0 = DATA.ambience.beds;
       if (BED_ON.has(st) && phase) {
-        if (phase === 'room') want.room = 0.5;
-        else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.16 : 0.1; }
-        else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.2; }
-        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on ? 0.24 : 0.12; want.chnt = back.on ? 0.36 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
+        /* (R26, Chad, 11 Dec 2026: "this entire chapter has no background music or theme music, it is rather flat. There should
+           be more music, stings, effects, etc". Build 24 played music only in the corridors, at 0.1 to 0.24 of its level
+           (about 40 dB under the voices: measured, unheard) and none in his room. Now his room has its own (M10, gone the
+           moment the banging starts: its sting), the corridors' music is up where it is heard under the beds (about 27 dB
+           under full scale, 10 dB under a voice), and BACK AWAY's pulse is up with it) */
+        if (phase === 'room') { want.room = 0.5; want.mroom = play.found.has('k') ? 0 : 0.5; }
+        else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.46 : 0.38; }
+        else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.46; }
+        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on && !back.down ? 0.5 : 0.3; want.chnt = back.on && !back.down ? 0.36 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
         else if (phase === 'lift') { want.lobby = 0.4; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND53.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
@@ -7719,7 +7830,7 @@
       playClear();
       door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
       Object.assign(back, { on: false, live: false, q: 53, app: null, stepped: false, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, btn: 0,
-                            firstSaid: false });
+                            firstSaid: false, worn: false, down: false, loseWait: false });
       AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');
     }
@@ -8295,10 +8406,12 @@
         keyAt(T.dawn - 0.01, 'window', [FP.window.eye[0] + 0.3, FP.window.eye[1], FP.window.eye[2] - 0.05], FP.window.at, { fp: 58, fd: 48 }),
         keyAt(T.dawn, 'spirit', [X + 2.45, EYE, Z + 5.85], [X + 3.4, 1.6, Z + 4.0], { cut: true, fp: 50, fd: 44, hold: [[X + 3.4, 1.85, Z + 3.9, 0.32], headAt('pim', PIMd.x, PIMd.z, 0, 0.15, Math.PI)] }),
         keyAt(T.ds53A4, 'desmond', DAWN, headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, DSdry), { cut: true, fp: 46, fd: 42, hold: [headAt('desmond', DSd.x, DSd.z, 0, 0.14, DSdry)] }),
-        /* (his Nang Kwak in the niche, from straight in front of the house: from his side of it the house's corner pillar
-           stood between) */
-        keyAt(T.zv53A6, 'niche', [X + 3.28, 1.6, Z + 5.55], [X + 3.4, 1.56, Z + 3.9], { cut: true, fp: 26, fd: 22 }),
-        keyAt(T.end, 'niche', [X + 3.32, 1.59, Z + 5.25], [X + 3.4, 1.56, Z + 3.9], { fp: 22, fd: 19 })
+        /* (R27, Chad, 11 Dec 2026: "Why did option1 cutscene end with the nangkwak? Make it look at the city or street instead."
+           Build 24 cut to his Nang Kwak in the spirit house for his last line and held it to the black. Now the street at
+           dawn: from the road's edge, the spirit house behind the lens's right, down the street the other way from ending
+           B's last shot, the lens rising slowly over the street's roofs as the van's horn calls) */
+        keyAt(T.zv53A6, 'street', [X + 1.2, 1.62, Z + 6.4], [X + 30.0, 2.9, Z + 7.6], { cut: true, fp: 58, fd: 50 }),
+        keyAt(T.end, 'street', [X + 1.0, 3.3, Z + 6.6], [X + 32.0, 5.4, Z + 8.0], { fp: 56, fd: 48 })
       ];
       return stubFilm('endA', keys, [[0, 'LOBBY'], [T.r214, 'ROOM'], [T.window, 'ROOM'], [T.dawn, 'DAWN']], (t) => {
         if (t < T.r214) {
@@ -8308,7 +8421,8 @@
         } else if (t < T.window) {
           /* (he speaks in his rest take in every close single: his talking take sways his head 0.4 m, out of a tight frame (room
              214 on build 6: half his face past the edge as he talked), and presses an elbow into his side (R7)) */
-          hideF(cast.pim); talkF(cast.desmond, D214.x, D214.z, faceTo(D214.x, D214.z, E214[0], E214[2]), t, T, ['ds53A2', 'ds53A3'], { talk: null });
+          /* (R26: his "No toothbrush also can." taken out at Chad's word) */
+          hideF(cast.pim); talkF(cast.desmond, D214.x, D214.z, faceTo(D214.x, D214.z, E214[0], E214[2]), t, T, ['ds53A2'], { talk: null });
         } else if (t < T.dawn) { hideF(cast.pim); hideF(cast.desmond); }
         else {
           /* dawn: Pim at the spirit house, her back to him (her hands before her, unseen: R17) until he turns to Desmond; gone
@@ -8344,7 +8458,8 @@
       /* (Desmond a step further from Lily at dawn: at 0.7 m his arm stood at a desktop's edge of her single, resting 1.8 cm
          into his side: the measure on build 6) */
       const DAWN = [X + 2.05, EYE, Z + 4.75], LYd = { x: X + 1.25, z: Z + 4.15 }, DSd = { x: X + 0.25, z: Z + 4.5 };
-      const MSG = 'Everyone please wear your amulet tonight. Just to be safe';
+      /* (R31, Chad: "he should mention 'wear your LP Phiboon amulet tonight' in the message": his words, as he typed them) */
+      const MSG = 'Everyone please wear your LP Phiboon amulet tonight. Just to be safe';
       const keys = [
         keyAt(0, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 48, fd: 42, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
         keyAt(T.phone, 'phone', ROOM, ROOMat, { cut: true, fp: 58, fd: 50 }),
@@ -8377,9 +8492,11 @@
                a desktop's right edge, staring into the lens) */
         /* his phone, in his new room: his message typed and sent, the group's answers, the two voice notes playing */
         if (t >= T.phone && t < T.ly53B2 - 0.7) {
-          const sent = T.phone + 1.7, msgs = [];
+          /* (R31: his longer message typed over 2.15 s, as long as the phone's keyboard is heard (u53tap, 2.2 s): build 24
+             typed 46 letters in 1.3 s under a 2.5 s sound; the group's answers each 0.8 s later, after it is sent) */
+          const sent = T.phone + 2.55, msgs = [];
           if (t >= sent) msgs.push({ mine: true, text: MSG });
-          [['Mei Ling', 'Huh why brother?', 2.2], ['Jason', 'Something happen ah??', 2.6], ['Auntie Rose', 'Which floor???', 3.0], ['Uncle Benny', 'Brother I never bring', 3.3]]
+          [['Mei Ling', 'Huh why brother?', 3.0], ['Jason', 'Something happen ah??', 3.4], ['Auntie Rose', 'Which floor???', 3.8], ['Uncle Benny', 'Brother I never bring', 4.1]]
             .forEach(([who, text, d]) => { if (t >= T.phone + d) msgs.push({ who, text }); });
           if (t >= T.ly53B1 - 0.6) msgs.push({ who: 'Auntie Lily', voice: SECS.ly53B1 || 5, play: c01((t - T.ly53B1) / (SECS.ly53B1 || 5)) });
           if (t >= T.vn53B1 - 0.5) msgs.push({ who: 'Uncle Benny', voice: SECS.vn53B1 || 3, play: c01((t - T.vn53B1) / (SECS.vn53B1 || 3)) });
@@ -8642,9 +8759,9 @@
   }
   const END53 = {
     A: (() => { const T = tl(0.6, [['zv53A1', 0.4], ['pm53A1', 0.4], ['pm53A2', 0.5], ['ds53A1', 0.3], ['zv53A2', 0.6], ['@r214'], [1.2], ['ds53A2', 0.4],
-                                   ['zv53A3', 0.3], ['ds53A3', 0.8], ['@window'], [1.0], ['zv53A4', 0.8], ['@dawn'], [2.4], ['ds53A4', 0.4], ['zv53A5', 0.3],
+                                   ['zv53A3', 0.8], ['@window'], [1.0], ['zv53A4', 0.8], ['@dawn'], [2.4], ['ds53A4', 0.4], ['zv53A5', 0.3],
                                    ['ds53A5', 0.4], ['zv53A6', 0.6], ['@walk'], [2.4], ['@black']]); T.end = T.black + 1.6; return T; })(),
-    B: (() => { const T = tl(0.6, [['@change'], [2.4], ['@phone'], [3.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
+    B: (() => { const T = tl(0.6, [['@change'], [2.4], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
                                    ['zv53B1', 1.0], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [2.2], ['@door'], [1.0], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
@@ -8682,7 +8799,6 @@
     sfx(T.r214 + 0.3, 'u53broom', 0.35);
     sfx(T.ds53A2, 'ds53A2', 1);                                              // "Thank you, brother. Really."
     sfx(T.zv53A3, 'zv53A3', 1);                                              // "Go and sleep. Van is at six thirty."
-    sfx(T.ds53A3, 'ds53A3', 1);                                              // "No toothbrush also can."
     sfx(T.window + 0.5, 'u53gecko', 0.35);                                   // the gecko outside his window
     sfx(T.zv53A4, 'zv53A4', 1);                                              // "There was no reason to challenge whatever was in there. ..."
     fadeOut(T.dawn - 0.6, T.dawn + 0.8, 'u53broom');
@@ -8705,7 +8821,7 @@
     sfx(T.change + 0.6, 'u53cardput', 0.5);                                 // the new room's key card (R20)
     fadeOut(T.phone - 0.5, T.phone + 0.8, 'u53blobby');
     sfx(T.phone - 0.3, 'u53broom', 0.3);                                     // his new room
-    sfx(T.phone + 0.2, 'u53tap', 0.5);                                       // his message to the group
+    sfx(T.phone + 0.25, 'u53tap', 0.55);                                     // his message to the group (R31: his phone's own keyboard)
     sfx(T.ly53B1 - 0.6, 'u53ping', 0.45);                                    // the replies come in
     sfx(T.ly53B1, 'ly53B1', 1);                                              // "Brother ah, what happened? ..."
     sfx(T.vn53B1 - 0.5, 'u53ping', 0.45);
@@ -8877,6 +8993,10 @@
     const { tr, step, sfx, sfxFade, rawK, stage } = api, T = DR53, F = stage.films.films.door(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
+    /* (R26: the film's own music (M11): its first 4.2 s taken off at encode (picks.json), so its swell lands as the force
+       comes out (T.force), faded out under the gathering as play's beds take over) */
+    sfx(0.55, 'u53mdoor', 0.7);
+    sfxFade(T.gather, T.end, 'u53mdoor');
     sfx(0.85, 'u53card', 0.6);                                               // (R20) the card on the reader: tap, beep, the lock's motor, the bolt
     sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lever, the door swinging in
     sfx(T.visOn, 'u53vison', 0.75);                                         // (R24) his sight forced open as it comes
@@ -8892,6 +9012,8 @@
       if (K.buzz) K.buzz([90, 40, 140]); });
     sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)
     sfx(T.force + 0.4, 'u53heart', 0.6);
+    /* (R26: a sting as he first sees it, under his line) */
+    sfx(T.zv53e1 - 0.35, 'u53ssee', 0.7);
     sfx(T.zv53e1, 'zv53e1', 1);                                              // (R24) "For the first time, I'm not able to make out fully what it is."
     sfx(T.zv53d1, 'zv53d1', 1);                                              // "It did not welcome me. It was chasing me away."
     sfx(T.chant, 'u53chant', 0.6);                                           // the chant through him (R24: a soft whispered murmur; wordless, never captioned)

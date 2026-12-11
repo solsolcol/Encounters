@@ -20,6 +20,8 @@ for n in names:
     o = P[n]; k = o['kind']; v = VOL[k]; w = o.get('where', '')
     extra = f"; its hit at {o['hit']} s" if o.get('hit') is not None else ''
     if k in ('mbed', 'bed', 'loop'): extra += ' (a loop)'
-    out.append(f"  {n}: ['{n}', 1],".ljust(36) + f"// {k}, {dur(n):.2f} s, cue ~{v}: {w}{extra}")
+    # (R26: a spliced piece says so, as the hand-written rows did since R14)
+    sp = ' (R14: a passage of its own heard twice, so it runs under the whole ending)' if o.get('splice') else ''
+    out.append(f"  {n}: ['{n}', 1],".ljust(36) + f"// {k}, {dur(n):.2f} s{sp}, cue ~{v}: {w}{extra}")
 open(os.path.join(R, 'STING_ROWS.txt'), 'w').write('\n'.join(out) + '\n')
 print(len(names), 'rows'); print('\n'.join(out[-5:]))

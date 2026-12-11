@@ -1057,9 +1057,17 @@ body.inplay .cBtn.hide{display:none}
 .cBtn.cMid .cbIco{width:40px;height:40px;filter:drop-shadow(0 0 5px rgba(255,224,150,.95))}
 .cBtn.cMid .cbRing{inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px)}
 .cBtn.cMid .cbTrack{stroke:rgba(40,26,6,.5)}
-.cBtn.cMid .cbArc{stroke:#FFE7A6;filter:drop-shadow(0 0 4px rgba(255,220,140,.9))}
-.cBtn.cMid .invLabel{display:flex;right:auto;left:50%;top:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;
-  border-color:rgba(255,222,150,.55);color:#FFF0CC;font-size:.78rem;letter-spacing:.12em}
+/* (R28: no filter on the ring's arc: a drop-shadow on that SVG circle painted the ring's whole square box lighter on a phone, the
+   faint square in his picture; with it off, measured on the same page, the square is gone. The button's own gold glow stays) */
+.cBtn.cMid .cbArc{stroke:#FFE7A6}
+/* (R28, Chad, 11 Dec 2026: "Look at the blow button, it is misaligned", his Samsung's picture: on a phone the word stood inside
+   the ring's lower left. Every word style of these buttons (its box, its font, its place: position absolute) is a mouse's
+   only (body.finePtr .invLabel, below), so on a phone the word was bare text in the button's own flow; a desktop's picture,
+   the only one taken, had it right. The middle button's word now carries all of it itself, a phone's and a mouse's alike) */
+.cBtn.cMid .invLabel{display:flex;align-items:center;gap:7px;position:absolute;right:auto;left:50%;top:calc(100% + 8px);
+  transform:translateX(-50%);padding:3px 9px;border-radius:7px;white-space:nowrap;pointer-events:none;
+  background:rgba(7,8,11,.72);border:1px solid rgba(255,222,150,.55);font-family:var(--ui);font-weight:600;
+  color:#FFF0CC;font-size:.78rem;letter-spacing:.12em}
 body:not(.finePtr) .cBtn.cMid .invLabel kbd{display:none}
 .cBtn.cMid.urge{border-color:#FFF2C8;animation:cMidUrge 1s ease-in-out infinite}
 @keyframes cMidUrge{0%,100%{transform:scale(1);box-shadow:0 0 18px 4px rgba(255,204,96,.5),0 2px 10px rgba(0,0,0,.5)}

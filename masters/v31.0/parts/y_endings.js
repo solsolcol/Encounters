@@ -23,9 +23,9 @@
   }
   const END53 = {
     A: (() => { const T = tl(0.6, [['zv53A1', 0.4], ['pm53A1', 0.4], ['pm53A2', 0.5], ['ds53A1', 0.3], ['zv53A2', 0.6], ['@r214'], [1.2], ['ds53A2', 0.4],
-                                   ['zv53A3', 0.3], ['ds53A3', 0.8], ['@window'], [1.0], ['zv53A4', 0.8], ['@dawn'], [2.4], ['ds53A4', 0.4], ['zv53A5', 0.3],
+                                   ['zv53A3', 0.8], ['@window'], [1.0], ['zv53A4', 0.8], ['@dawn'], [2.4], ['ds53A4', 0.4], ['zv53A5', 0.3],
                                    ['ds53A5', 0.4], ['zv53A6', 0.6], ['@walk'], [2.4], ['@black']]); T.end = T.black + 1.6; return T; })(),
-    B: (() => { const T = tl(0.6, [['@change'], [2.4], ['@phone'], [3.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
+    B: (() => { const T = tl(0.6, [['@change'], [2.4], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
                                    ['zv53B1', 1.0], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [2.2], ['@door'], [1.0], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
@@ -63,7 +63,6 @@
     sfx(T.r214 + 0.3, 'u53broom', 0.35);
     sfx(T.ds53A2, 'ds53A2', 1);                                              // "Thank you, brother. Really."
     sfx(T.zv53A3, 'zv53A3', 1);                                              // "Go and sleep. Van is at six thirty."
-    sfx(T.ds53A3, 'ds53A3', 1);                                              // "No toothbrush also can."
     sfx(T.window + 0.5, 'u53gecko', 0.35);                                   // the gecko outside his window
     sfx(T.zv53A4, 'zv53A4', 1);                                              // "There was no reason to challenge whatever was in there. ..."
     fadeOut(T.dawn - 0.6, T.dawn + 0.8, 'u53broom');
@@ -86,7 +85,7 @@
     sfx(T.change + 0.6, 'u53cardput', 0.5);                                 // the new room's key card (R20)
     fadeOut(T.phone - 0.5, T.phone + 0.8, 'u53blobby');
     sfx(T.phone - 0.3, 'u53broom', 0.3);                                     // his new room
-    sfx(T.phone + 0.2, 'u53tap', 0.5);                                       // his message to the group
+    sfx(T.phone + 0.25, 'u53tap', 0.55);                                     // his message to the group (R31: his phone's own keyboard)
     sfx(T.ly53B1 - 0.6, 'u53ping', 0.45);                                    // the replies come in
     sfx(T.ly53B1, 'ly53B1', 1);                                              // "Brother ah, what happened? ..."
     sfx(T.vn53B1 - 0.5, 'u53ping', 0.45);
