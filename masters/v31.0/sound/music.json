@@ -43,14 +43,37 @@
  },
  {
   "name": "u53mendD",
-  "secs": 50,
+  "secs": 48,
   "takes": 2,
-  "where": "M8 ending D (bright, then sour)"
+  "where": "M8 ending D (R36: the bad ending: resolve, a false calm, the blow, a hollow cold morning)",
+  "was": {
+   "where": "M8 ending D (bright, then sour)",
+   "node": "hCAmEJMysm9JeGQ0BwjQ",
+   "sessions": [
+    "ixa0rbYQXZEUFmsBT7J1",
+    "VsvWvxtuo6iDjupp8jaS"
+   ]
+  },
+  "prompt": "A dark cinematic horror score for a bad ending: it begins with a tense, determined low pulse and rising strings as a man walks back to face something, a brief false calm, then a brutal dissonant impact and roaring low brass, then a hollow, cold, mournful aftermath of slow low strings and a lonely piano, ending heavy and unresolved. Instrumental only."
  },
  {
   "name": "u53mcard",
   "secs": 35,
   "takes": 2,
   "where": "M9 the lesson card"
+ },
+ {
+  "name": "u53mroom",
+  "secs": 48,
+  "takes": 2,
+  "where": "M10 His room: play 1 before the knock (quiet, lonely, uneasy; a loop cut from its body) (R26)",
+  "prompt": "Quiet, lonely late-night ambient music for a cheap hotel room far from home: a few slow, sparse felt-piano notes over soft warm pads and a faint low drone, calm but slightly uneasy, as if something is not quite right. Slow, minimal, cinematic. Instrumental only."
+ },
+ {
+  "name": "u53mdoor",
+  "secs": 26,
+  "takes": 2,
+  "where": "M11 The door: 508 opened, the force rushes out (the door film) (R26)",
+  "prompt": "A cinematic horror score cue: a low dark drone and ticking tension as a door is slowly opened, strings rising, then at about six seconds a violent dissonant orchestral impact with a wailing choir-like swell as an unseen force rushes out, then a trembling low aftermath with soft breathy whispers in the strings, slowly settling. Instrumental only."
  }
 ]

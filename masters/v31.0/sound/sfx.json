@@ -172,5 +172,69 @@
   "family": "fx",
   "where": "the entity blown back (R24: \"It should react with a sound everytime it gets blown back\"), its pitch varied a little each time",
   "prompt": "A female ghost recoiling as she is driven back: a short, sharp, anguished wordless wail that breaks into a hiss and fades, eerie and close, in a quiet hotel corridor. No words, no music."
+ },
+ {
+  "name": "u53amulet",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "his LP Phiboon amulet put on: BLOW appears (R34)",
+  "prompt": "One soft, warm temple bell chime with a gentle golden shimmer and a low hum underneath, like a blessed amulet being put on: it blooms and fades calmly. Quiet room, no music, no voice."
+ },
+ {
+  "name": "u53sknock",
+  "secs": 3.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a sting as the banging on his door starts (R26)",
+  "prompt": "A short horror film sting: a deep, muffled low drum hit with a cold rising string scrape after it, sudden dread, for the moment someone bangs on a hotel room door late at night. No voice."
+ },
+ {
+  "name": "u53ssee",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a sting the first time he sees the thing (R26)",
+  "prompt": "A dissonant orchestral horror sting: a sharp high string stab over a deep sub boom, with a breathy rising whoosh, for the instant a man first sees a shapeless dark presence in a hotel corridor. No voice."
+ },
+ {
+  "name": "u53slam",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "508 slams shut by itself (ending D, R36)",
+  "prompt": "A heavy wooden hotel room door slamming shut by itself in an empty tiled corridor at night: a violent bang, the frame and lock rattling, a short deep echo down the hall. No voice."
+ },
+ {
+  "name": "u53thud",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "thrown against the corridor wall (ending D, R36)",
+  "prompt": "A man’s body thrown hard against a plaster corridor wall: one heavy dull thud with a crack in the plaster, then the scrape of his back sliding down the wall to the tiled floor. No voice, no music."
+ },
+ {
+  "name": "u53ring",
+  "secs": 5.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "his ears ringing after the blow (ending D, R36)",
+  "prompt": "The high thin ringing in the ears after a hard blow to the head, slowly fading, with a muffled slow heartbeat underneath and the room sound dulled. No voice, no music."
+ },
+ {
+  "name": "u53tap",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 4,
+  "family": "fx",
+  "flow": "GomYQcGFOQkOiOrgoNR2",
+  "where": "his thumbs typing on his phone (ending B’s message): R31, a phone’s own keyboard, made in place of the copy of u51tap",
+  "prompt": "Close-up of a thumb typing fast on a smartphone’s touchscreen keyboard: a quick run of the phone’s own soft keyboard tick sounds, light high clicks, one per letter, a quiet room at night. No mechanical keyboard, no desk, no music."
  }
 ]
