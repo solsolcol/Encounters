@@ -1205,6 +1205,8 @@
       else { book('lift'); liftBegin(); }
     }
     function storyReset() {
+      /* (R40: a seated arm's lift taken off on a replay) */
+      for (const k in cast) seatLiftOff(cast[k]);
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
       soundReset();
       if (kit && kit.captions) kit.captions(null);

@@ -394,7 +394,13 @@ the list that fits it, with its version.
   must reach): the place or the shot is fitted to the take, or another of Meshy's takes is bought; a hand that would have
   to do what no take does is cut away from (R17). Meshy keeps a task three days: rig from our own copy of the model when
   its task is gone (meshy.py MODEL_FILE). His own delivered models with their Meshy takes are this already. (v29.0,
-  R35/R36/R37)
+  R35/R36/R37) HIS ONE EXCEPTION, EPISODE 5 CHAPTER 3 ONLY (11 Dec 2026, R38 to R40 of docs/V31.0-E5C3-PLAN.md: his picture of the
+  two on the lobby sofa, their hands circled in their thighs; "why dont you have a formula that instantly fix it?"; and his
+  answer to the two options: "Fix it but only in this chapter , I dont want to have to go back and check every chapter
+  myself"): there, a SEATED person's arms are raised by code from the shoulder and the elbow (a two-bone solve, the elbow
+  toward its own place raised by what the forearm needs) until each hand rests ON the leg, 8 mm clear, read once a person
+  on the posed skin (c_yfilm.js seatLift, seatLiftOf, seatLiftOff); the hand, the wrist and the fingers stay exactly as
+  Meshy's take made them. Every other chapter as the rule says.
 - A BODY'S REFERENCE PICTURE STANDS IN HIS A POSE, PASSED BY NUMBERS, AND MESHY MODELS IT AS IT STANDS ("This is what a
   proper a pose should be"; "Why are the wrists bent? Why do u keep passing things that are obviously wrong"; "why are her
   hands so small"; "You should just generate based on your reference image without the a pose setting on meshy", 1 Dec

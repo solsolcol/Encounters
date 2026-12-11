@@ -7832,6 +7832,8 @@
       else { book('lift'); liftBegin(); }
     }
     function storyReset() {
+      /* (R40: a seated arm's lift taken off on a replay) */
+      for (const k in cast) seatLiftOff(cast[k]);
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
       soundReset();
       if (kit && kit.captions) kit.captions(null);
@@ -8022,6 +8024,7 @@
        their line plays) */
     function standF(P, x, z, ry, t, take) {
       if (!P) return;
+      seatLiftOff(P);
       P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
       const T = take || (P.rest && P.rest.take) || 'Idle_3';
       if (P.acts && P.acts[T]) pose(P, T, t, true);
@@ -8289,9 +8292,11 @@
     const SITWIN = [9.7, 11.0, 0.35];
     function talkF(P, x, z, ry, t, T, names, o = {}) {
       if (!P) return;
+      seatLiftOff(P);
       P.hidden = false; put(P, x, z, ry, o.y || 0); if (P.ready) P.group.visible = true;
       if (!P.ready || !P.acts) return;
       const rest = (o.rest && P.acts[o.rest]) ? o.rest : ((P.rest && P.rest.take) || 'Idle_3'), talk = o.talk === null ? null : (o.talk || P.talkTake);
+      if (o.rest && SEAT53.test(o.rest) && P.acts[o.rest]) seatLiftOf(P, o.rest);
       let k = 0, tt = 0;
       for (const n of names || []) { const t0 = T[n]; if (t0 == null) continue; const L = SECS[n] || 2.5;
         if (t >= t0 - 0.3 && t < t0 + L + 0.4) { k = Math.min(c01((t - t0 + 0.3) / 0.3), c01((t0 + L + 0.4 - t) / 0.4)); tt = Math.max(0, t - t0); break; } }
@@ -8302,6 +8307,157 @@
       if (o.win) { const [a, b, kk] = o.win, L = Math.max(0.05, b - a), u = ((t * (kk || 1)) % (2 * L) + 2 * L) % (2 * L); tr = a + (u < L ? u : 2 * L - u); }
       if (talk && P.acts[talk] && k > 0.001) { const d = P.acts[talk].getClip().duration; pose(P, rest, tr, true, talk, smo(k), d > 0 ? tt % d : tt); }
       else pose(P, rest, tr, true);
+      if (o.rest && SEAT53.test(o.rest)) seatLift(P, o.rest);
+    }
+
+    /* A SEAT53 PERSON'S HANDS ON THE LEGS, NOT IN THEM (R38 to R40, Chad, 11 Dec 2026: his picture of the two on the lobby
+       sofa with their hands circled, sunk in their thighs; "By now you should have fixed this arms clipping issue a
+       thousand times already so why dont you have a formula that instantly fix it?"; and his pick: "Fix it but only in
+       this chapter , I dont want to have to go back and check every chapter myself"). Meshy's sitting take was made on a
+       slimmer body: on Desmond and Lily it holds the hands 6 to 10 cm inside the thighs (R7's measure), and every other
+       sitting take tried did the same (MOTIONS.txt). So after the take has posed a seated person, EACH ARM IS RAISED FROM
+       THE SHOULDER AND THE ELBOW, the elbow kept in its own bend's plane (a two-bone solve; v25.3: never the shortest arc
+       that bends an elbow sideways), just enough that no point of the hand or forearm lies inside the legs (5 mm clear).
+       The hand, the wrist and the fingers are exactly as Meshy's take made them: they ride with the forearm. The lift each
+       arm needs is read ONCE a person, on the posed skin, at five moments of the sitting take's still stretch (SITWIN), as
+       the arm measure reads it (tools/probes/armclip.js: a point behind the nearest thigh skin along that skin's normal);
+       laid every frame after the pose and taken off before the next (seatLiftOff), so nothing stacks. This chapter only */
+    const SEAT53 = /Sit/;
+    /* (8 mm clear; read at eight moments of the still stretch: at five, one of Lily's arms still lay 1.4 cm in a thigh at a
+       moment between them, build 27's first measure) */
+    const SLIFT = { gap: 0.008, max: 0.16, near: 0.06, at: [9.7, 9.95, 10.2, 10.45, 10.65, 0.05, 0.2, 0.33] };
+    const _slf = { a: new THREE.Vector3(), e: new THREE.Vector3(), h: new THREE.Vector3(), t: new THREE.Vector3(), n: new THREE.Vector3(),
+                  u: new THREE.Vector3(), v: new THREE.Vector3(), e2: new THREE.Vector3(), d1: new THREE.Vector3(), d2: new THREE.Vector3(),
+                  q: new THREE.Quaternion(), pq: new THREE.Quaternion(), bq: new THREE.Quaternion(), p: new THREE.Vector3() };
+    function slBone(P, nm) { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }
+    /* the lift each arm needs, read once a person on the posed skin (null where the person has no arms or no skin) */
+    function seatLiftOf(P, rest) {
+      if (P.slift !== undefined) return P.slift;
+      P.slift = null;
+      const R = {};
+      for (const sd of ['Left', 'Right']) { const up = slBone(P, sd + 'Arm'), fo = slBone(P, sd + 'ForeArm'), hd = slBone(P, sd + 'Hand');
+        if (!up || !fo || !hd || fo.parent !== up) return null;
+        R[sd] = { up, fo, hd, qUp: new THREE.Quaternion(), qFo: new THREE.Quaternion(), L: 0, Le: 0, on: false }; }
+      const skins = (P.lv && P.lv[1]) || []; const m = skins.find(q => q && q.isSkinnedMesh); if (!m || !m.skeleton) return null;
+      const g = m.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bones = m.skeleton.bones, n = pos.count;
+      /* each vertex by the bone that carries most of it: the arms' (forearm and hand, each side) and the legs' (both thighs) */
+      const ARMV = { Left: [], Right: [] }, HANDV = { Left: [], Right: [] }, UPV = { Left: [], Right: [] }, LEG = [], isLeg = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { let best = -1, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } }
+        const nm = bones[best] ? bones[best].name : '';
+        /* (the thighs, and the knees and shins: build 26's measure found the hands in both) */
+        if (/(Left|Right)(UpLeg|Leg)$/.test(nm)) { LEG.push(i); isLeg[i] = 1; }
+        else if (/LeftForeArm$/.test(nm)) { if (i % 2 === 0) ARMV.Left.push(i); }
+        else if (/RightForeArm$/.test(nm)) { if (i % 2 === 0) ARMV.Right.push(i); }
+        else if (/LeftHand$/.test(nm)) { if (i % 2 === 0) HANDV.Left.push(i); }
+        else if (/RightHand$/.test(nm)) { if (i % 2 === 0) HANDV.Right.push(i); }
+        else if (/LeftArm$/.test(nm)) { if (i % 2 === 0) UPV.Left.push(i); }
+        else if (/RightArm$/.test(nm)) { if (i % 2 === 0) UPV.Right.push(i); } }
+      if (!LEG.length) return null;
+      /* the legs' own triangles, for their posed normals */
+      const ix = g.index ? g.index.array : null, tri = ix ? ix.length / 3 : n / 3, LT = [];
+      for (let t = 0; t < tri; t++) { const a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2; if (isLeg[a] && isLeg[b] && isLeg[c]) LT.push(a, b, c); }
+      const at = new Float32Array(n * 3), nrm = new Float32Array(n * 3), p = _slf.p;
+      const put3 = (i) => { m.getVertexPosition(i, p); p.applyMatrix4(m.matrixWorld); at[i * 3] = p.x; at[i * 3 + 1] = p.y; at[i * 3 + 2] = p.z; };
+      for (const ts of SLIFT.at) {
+        pose(P, rest, ts, true); P.group.updateWorldMatrix(true, true); m.updateWorldMatrix(true, false);
+        for (const i of LEG) put3(i);
+        for (const i of LEG) { nrm[i * 3] = nrm[i * 3 + 1] = nrm[i * 3 + 2] = 0; }
+        for (let k = 0; k < LT.length; k += 3) { const a = LT[k], b = LT[k + 1], c = LT[k + 2];
+          const ux = at[b * 3] - at[a * 3], uy = at[b * 3 + 1] - at[a * 3 + 1], uz = at[b * 3 + 2] - at[a * 3 + 2];
+          const vx = at[c * 3] - at[a * 3], vy = at[c * 3 + 1] - at[a * 3 + 1], vz = at[c * 3 + 2] - at[a * 3 + 2];
+          const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+          for (const j of [a, b, c]) { nrm[j * 3] += nx; nrm[j * 3 + 1] += ny; nrm[j * 3 + 2] += nz; } }
+        for (const i of LEG) { const l = Math.hypot(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]) || 1; nrm[i * 3] /= l; nrm[i * 3 + 1] /= l; nrm[i * 3 + 2] /= l; }
+        /* (the legs' points in cells of SLIFT.near, so each arm point asks only the 27 cells round it) */
+        const C = SLIFT.near, H = new Map(), ck = (x, y, z) => x + ',' + y + ',' + z;
+        for (const j of LEG) { const k = ck(Math.floor(at[j * 3] / C), Math.floor(at[j * 3 + 1] / C), Math.floor(at[j * 3 + 2] / C)); let c = H.get(k); if (!c) H.set(k, c = []); c.push(j); }
+        /* how far a point must rise to leave the legs (0 where it is outside them) */
+        const sink = (i) => { m.getVertexPosition(i, p); p.applyMatrix4(m.matrixWorld);
+          let best = -1, bd = SLIFT.near * SLIFT.near;
+          const cx = Math.floor(p.x / C), cy = Math.floor(p.y / C), cz = Math.floor(p.z / C);
+          for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) for (let oz = -1; oz <= 1; oz++) { const cell = H.get(ck(cx + ox, cy + oy, cz + oz)); if (!cell) continue;
+            for (const j of cell) { const dx = p.x - at[j * 3], dy = p.y - at[j * 3 + 1], dz = p.z - at[j * 3 + 2], d2 = dx * dx + dy * dy + dz * dz; if (d2 < bd) { bd = d2; best = j; } } }
+          if (best < 0) return 0;
+          const depth = -((p.x - at[best * 3]) * nrm[best * 3] + (p.y - at[best * 3 + 1]) * nrm[best * 3 + 1] + (p.z - at[best * 3 + 2]) * nrm[best * 3 + 2]);
+          return depth > 0 ? depth / Math.max(0.5, nrm[best * 3 + 1]) : 0; };
+        for (const sd of ['Left', 'Right']) { const r = R[sd];
+          /* the hand: lifted by its own deepest point, so it rests ON the leg (build 27's first cut lifted it by the forearm's,
+             and the hands hovered over the laps) */
+          let Lh = 0; for (const i of HANDV[sd]) Lh = Math.max(Lh, sink(i));
+          Lh = Lh > 0.002 ? Lh + SLIFT.gap : 0;
+          /* the forearm: each point rises by its share of the hand's lift and the elbow's (its place from the elbow, u); the
+             elbow is raised by what the deepest point still lacks */
+          r.fo.getWorldPosition(_slf.e); r.hd.getWorldPosition(_slf.h); _slf.d1.subVectors(_slf.h, _slf.e); const fl2 = _slf.d1.lengthSq() || 1;
+          let Le = 0; for (const i of ARMV[sd]) { const dz = sink(i); if (!(dz > 0)) continue;
+            const u = Math.max(0, Math.min(1, _slf.d2.subVectors(p, _slf.e).dot(_slf.d1) / fl2));
+            if (u < 0.92) Le = Math.max(Le, (dz + SLIFT.gap - Lh * u) / (1 - u)); }
+          r.L = Math.max(r.L, Math.min(SLIFT.max, Lh)); r.Le = Math.max(r.Le, Math.min(SLIFT.max, Le)); } }
+      P.slift = { R };
+      /* THE LIFT CHECKED ON ITS OWN RESULT (build 27's first measure: with the hand lifted, one of Lily's elbows came to rest
+         1.3 cm in her thigh, the solve having moved it): at every moment again, the lift laid, every point of the hand, the
+         forearm and the elbow's half of the upper arm read against the legs; what still lies in raises the hand (a hand's
+         point) or the elbow (an arm's point, by the share of the elbow's rise it gets), up to four times */
+      for (let round = 0; round < 4; round++) { let more = false;
+        for (const ts of SLIFT.at) {
+          pose(P, rest, ts, true); P.group.updateWorldMatrix(true, true); m.updateWorldMatrix(true, false);
+          for (const i of LEG) put3(i);
+          for (const i of LEG) { nrm[i * 3] = nrm[i * 3 + 1] = nrm[i * 3 + 2] = 0; }
+          for (let k = 0; k < LT.length; k += 3) { const a = LT[k], b = LT[k + 1], c = LT[k + 2];
+            const ux = at[b * 3] - at[a * 3], uy = at[b * 3 + 1] - at[a * 3 + 1], uz = at[b * 3 + 2] - at[a * 3 + 2];
+            const vx = at[c * 3] - at[a * 3], vy = at[c * 3 + 1] - at[a * 3 + 1], vz = at[c * 3 + 2] - at[a * 3 + 2];
+            const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+            for (const j of [a, b, c]) { nrm[j * 3] += nx; nrm[j * 3 + 1] += ny; nrm[j * 3 + 2] += nz; } }
+          for (const i of LEG) { const l = Math.hypot(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]) || 1; nrm[i * 3] /= l; nrm[i * 3 + 1] /= l; nrm[i * 3 + 2] /= l; }
+          const C = SLIFT.near, H = new Map(), ck = (x, y, z) => x + ',' + y + ',' + z;
+          for (const j of LEG) { const k = ck(Math.floor(at[j * 3] / C), Math.floor(at[j * 3 + 1] / C), Math.floor(at[j * 3 + 2] / C)); let c = H.get(k); if (!c) H.set(k, c = []); c.push(j); }
+          const sink2 = (i) => { m.getVertexPosition(i, p); p.applyMatrix4(m.matrixWorld);
+            let best = -1, bd = C * C;
+            const cx = Math.floor(p.x / C), cy = Math.floor(p.y / C), cz = Math.floor(p.z / C);
+            for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) for (let oz = -1; oz <= 1; oz++) { const cell = H.get(ck(cx + ox, cy + oy, cz + oz)); if (!cell) continue;
+              for (const j of cell) { const dx = p.x - at[j * 3], dy = p.y - at[j * 3 + 1], dz = p.z - at[j * 3 + 2], d2 = dx * dx + dy * dy + dz * dz; if (d2 < bd) { bd = d2; best = j; } } }
+            if (best < 0) return 0;
+            const depth = -((p.x - at[best * 3]) * nrm[best * 3] + (p.y - at[best * 3 + 1]) * nrm[best * 3 + 1] + (p.z - at[best * 3 + 2]) * nrm[best * 3 + 2]);
+            return depth > 0 ? depth / Math.max(0.5, nrm[best * 3 + 1]) : 0; };
+          seatLift(P, rest); P.group.updateWorldMatrix(true, true); m.updateWorldMatrix(true, false);
+          for (const sd of ['Left', 'Right']) { const r = R[sd];
+            let dh = 0; for (const i of HANDV[sd]) dh = Math.max(dh, sink2(i));
+            r.up.getWorldPosition(_slf.a); r.fo.getWorldPosition(_slf.e); _slf.d1.subVectors(_slf.e, _slf.a); const ul2 = _slf.d1.lengthSq() || 1;
+            let de = 0;
+            for (const i of ARMV[sd]) { const dz = sink2(i); if (dz > 0.002) de = Math.max(de, dz / 0.7); }
+            for (const i of UPV[sd]) { const dz = sink2(i); if (!(dz > 0.002)) continue; const w = _slf.d2.subVectors(p, _slf.a).dot(_slf.d1) / ul2; if (w > 0.45) de = Math.max(de, dz / Math.max(0.45, Math.min(1, w))); }
+            if (dh > 0.002) { r.L = Math.min(SLIFT.max, r.L + dh + 0.002); more = true; }
+            if (de > 0) { r.Le = Math.min(SLIFT.max, r.Le + de + 0.002); more = true; } }
+          seatLiftOff(P); }
+        if (!more) break; }
+      return P.slift;
+    }
+    /* turn a bone by a rotation given in the world (its parent's frame read from the scene) */
+    function slTurn(b, q) { b.parent.getWorldQuaternion(_slf.pq); b.getWorldQuaternion(_slf.bq); _slf.bq.premultiply(q); b.quaternion.copy(_slf.pq.invert().multiply(_slf.bq)); b.updateWorldMatrix(false, true); }
+    function seatLift(P, rest) {
+      const S = seatLiftOf(P, rest); if (!S) return;
+      for (const sd in S.R) { const r = S.R[sd]; if (!(r.L > 0) && !(r.Le > 0)) continue;
+        r.up.updateWorldMatrix(true, true);
+        r.up.getWorldPosition(_slf.a); r.fo.getWorldPosition(_slf.e); r.hd.getWorldPosition(_slf.h);
+        const A = _slf.e.distanceTo(_slf.a), B = _slf.h.distanceTo(_slf.e);
+        _slf.t.copy(_slf.h); _slf.t.y += r.L;
+        _slf.d1.subVectors(_slf.e, _slf.a);
+        let d = _slf.t.distanceTo(_slf.a); d = Math.min(d, (A + B) * 0.999); d = Math.max(d, Math.abs(A - B) * 1.001);
+        _slf.u.subVectors(_slf.t, _slf.a).normalize();
+        const cA = (A * A + d * d - B * B) / (2 * A * d), sA = Math.sqrt(Math.max(0, 1 - cA * cA));
+        /* (the elbow toward where it stood, raised by its own lift: of the circle the two lengths allow, the point nearest it) */
+        _slf.n.copy(_slf.e); _slf.n.y += r.Le; _slf.v.subVectors(_slf.n, _slf.a); _slf.v.addScaledVector(_slf.u, -_slf.v.dot(_slf.u));
+        if (_slf.v.lengthSq() < 1e-10) continue; _slf.v.normalize();
+        _slf.e2.copy(_slf.a).addScaledVector(_slf.u, A * cA).addScaledVector(_slf.v, A * sA);
+        r.qUp.copy(r.up.quaternion); r.qFo.copy(r.fo.quaternion); r.on = true;
+        _slf.q.setFromUnitVectors(_slf.d1.normalize(), _slf.d2.subVectors(_slf.e2, _slf.a).normalize()); slTurn(r.up, _slf.q);
+        r.fo.getWorldPosition(_slf.e); r.hd.getWorldPosition(_slf.h);
+        _slf.q.setFromUnitVectors(_slf.d1.subVectors(_slf.h, _slf.e).normalize(), _slf.d2.subVectors(_slf.t, _slf.e).normalize()); slTurn(r.fo, _slf.q); }
+    }
+    /* (taken off before the next pose, so a take's own values are what the mixer reads, and nothing stacks) */
+    function seatLiftOff(P) {
+      const S = P && P.slift; if (!S) return;
+      for (const sd in S.R) { const r = S.R[sd]; if (!r.on) continue; r.fo.quaternion.copy(r.qFo); r.up.quaternion.copy(r.qUp); r.on = false; }
+      if (P.group) P.group.updateWorldMatrix(true, true);
     }
 
     /* ================================================================ HIS PHONE AND THE GROUP'S CHAT (endings B and D; R17: no
@@ -8495,6 +8651,9 @@
         keyAt(T.end, 'street', [DAWN[0] - 0.3, DAWN[1], DAWN[2] + 0.1], [X - 6.0, 1.8, Z + 8.5], { fp: 58, fd: 48 })
       ];
       return stubFilm('endB', keys, [[0, 'LOBBY'], [T.phone, 'ROOM'], [T.ly53B2 - 0.7, 'HALL'], [T.lobby, 'LOBBY'], [T.dawn, 'DAWN']], (t) => {
+        /* (R40: the lift the two seated arms need is read in the film's first black, long before the lobby: never a hitch on
+           screen. It poses them while they are hidden; their own frame poses them again after) */
+        if (t < 0.6) for (const P of [cast.desmond, cast.lily]) if (P && P.ready && P.acts && P.acts.Chair_Sit_Idle_M) seatLiftOf(P, 'Chair_Sit_Idle_M');
         hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
         if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
         else if (t < T.lobby && t >= T.ly53B2 - 0.7) talkF(cast.lily, LY.x, LY.z, faceTo(LY.x, LY.z, DOOR[0], DOOR[2]), t, T, ['ly53B2']);
@@ -8651,7 +8810,9 @@
         if (t < T.up) talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53D1'], { talk: null });
         else if (t >= T.lobby && t < T.morning) {
           talkF(cast.desmond, DS.x, DS.z, DSry, t, T, ['ds53D4'], { talk: null });
-          talkF(cast.pim, PIM.x, PIM.z, PIMry, t, T, ['pm53D1']);
+          /* (she speaks in her rest take, as Desmond does in every close single: in her talking take her right elbow pressed
+             1.5 cm into her side at the foot of her single, the arm measure on build 26, at 29.0 s) */
+          talkF(cast.pim, PIM.x, PIM.z, PIMry, t, T, ['pm53D1'], { talk: null });
         } else if (t >= T.morning && t < T.zv53D3 - 0.2) talkF(cast.desmond, DSd.x, DSd.z, DSdry, t, T, ['ds53D5'], { talk: null });
         /* 508's door: open from the ride up until it slams shut by itself (0.12 s), shut again by the lobby */
         WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? (t < T.slam + 0.3 ? 1 : 1 - c01((t - (T.slam + 0.3)) / 0.12)) : 0);
