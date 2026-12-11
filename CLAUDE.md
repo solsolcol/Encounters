@@ -1939,7 +1939,8 @@ the clouds moving; his line in his room before the knock; Desmond runs); build 2
 R21/R22, BACK AWAY made again as his pick "Look, blow, back away": the force shows itself closer each time, seen through
 Spirit Vision, thrown back by BLOW only when seen, faced and close); build 22 (deploy `6b1c0c4873111ba2e1f939f0`: AN
 ENGINE CHANGE, the eye pressed as a finger comes down, as a tap on it while the other thumb holds the stick made no
-click; the spots spaced near the door; the card's lamp seen).
+click; the spots spaced near the door; the card's lamp seen); build 23 (deploy `6b1c181c85ff227838407293`: R23, the mist
+and clouds one soft field of noise with no edges; the engine no longer throws "−0" for a sliver of a sanity drain).
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
