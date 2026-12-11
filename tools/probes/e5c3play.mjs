@@ -97,38 +97,49 @@ async function filmThrough(label, skippable = true) {
   if (r) { await press(r.x, r.y); log('  skipped', label); } else { await p.keyboard.press('Escape'); log('  skipped', label, 'with Esc'); }
   await wait(() => window.__enc.getState() !== 'cine', null, 400).catch(() => log('  film still on:', label));
 }
-/* BACK AWAY by the real stick (a phone: a finger down on the left of the screen and drawn back toward him) or S held (a
-   desktop); BLOW tapped (or Space) whenever the rush is close (its own numbers read in the page: the ring beats in its last
-   0.6 s); the eye opened once during a rush for a picture; until the lift is open, then "Get in the lift" pressed */
+/* BACK AWAY (R22: look, blow, back away) as a player plays it: the stick held drawn back toward him (a phone: a finger down
+   on the left of the screen) or S held (a desktop); the eye opened (its own button, or V) as each approach begins, BLOW
+   tapped (or Space) once the thing is within 3.9 m with the eye open (read from the page: where it shows and where he is),
+   the eye shut again while nothing comes; until the lift is open, then "Get in the lift" pressed. Pictures: the thing seen
+   through the eye, the first throw, the first time it reaches him */
 async function backAway() {
   const SX = Math.round(W0 * 0.2), SY = Math.round(H0 * 0.78);
   if (PHONE) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: SX, y: SY, id: 7 }] });
                await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: SX, y: SY + 60, id: 7 }] }); }
   else await p.keyboard.down('KeyS');
-  let blows = 0, rushes = 0, lastRush = false, eyed = false, picsAt = new Set(); const t0 = Date.now();
+  const eyeTap = async () => { if (PHONE) { const r = await p.evaluate(() => { const e = document.getElementById('visionBtn'); if (!e) return null; const b = e.getBoundingClientRect(); return b.width ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; });
+      if (r) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: SX, y: SY + 60, id: 7 }, { x: r.x, y: r.y, id: 9 }] });
+               await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x: SX, y: SY + 60, id: 7 }] });
+               await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: SX, y: SY + 60, id: 7 }] }); } }
+    else await p.keyboard.press('KeyV'); };
+  let blows = 0, apps = 0, lastApp = false, eyeTaps = 0, picsAt = new Set(); const t0 = Date.now();
   for (let k = 0; k < 20000; k++) {
-    const o = await p.evaluate(() => { const E = window.__enc, S = E.stage, B = S.dbg.back, K = S.dbg.BK, R = B.rush;
-      const gap = R ? Math.max(0, (E.yaw.position.z - R.from) - R.s) : null;
-      return { on: B.on, open: B.liftOpen, rush: !!R, left: R ? gap / (K.speed * R.k) : null, landed: B.landed, blown: B.blown, z: +E.yaw.position.z.toFixed(2), state: E.getState() }; });
+    const o = await p.evaluate(() => { const E = window.__enc, S = E.stage, B = S.dbg.back, A = B.app, v = E.kit && E.kit.vision ? E.kit.vision() : null;
+      const d = A ? Math.hypot(A.x - E.yaw.position.x, A.z - E.yaw.position.z) : null;
+      return { on: B.on, open: B.liftOpen, app: !!A, i: A ? A.i : -1, shown: !!A && A.t < 1.3, d, eye: !!(v && (v.on || v.held)), r: v ? v.r : 0,
+               landed: B.landed, blown: B.blown, misses: B.misses, z: +E.yaw.position.z.toFixed(2), state: E.getState() }; });
     if (!o.on || o.open) break;
-    if (o.rush && !lastRush) { rushes++;
-      if (rushes === 2 && !eyed) { eyed = true; await tapEl('#visionBtn'); await sleep(1600); await pic('back-vision-rush'); await tapEl('#visionBtn'); } }
-    lastRush = o.rush;
-    if (o.rush && o.left != null && o.left <= 0.75) {
+    if (o.state !== 'play') { await sleep(80); continue; }
+    if (o.app && !lastApp) apps++;
+    lastApp = o.app;
+    if (o.app && !o.eye) { await eyeTap(); eyeTaps++; await sleep(200); continue; }
+    if (!o.app && o.eye && o.blown + o.landed > 0) { await eyeTap(); eyeTaps++; await sleep(200); continue; }
+    if (o.app && o.eye && o.shown && o.r > 3 && !picsAt.has('spirit')) { picsAt.add('spirit'); await pic('back-vision-spirit'); }
+    if (o.app && o.eye && o.d != null && o.d <= 3.9 && o.r >= o.d - 0.4) {
       if (PHONE) { const r = await p.evaluate(() => { const e = document.querySelector('button.cBtn'); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
                    if (r) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: SX, y: SY + 60, id: 7 }, { x: r.x, y: r.y, id: 8 }] });
-                            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: SX, y: SY + 60, id: 7 }] }); }
-                   const e2 = await p.evaluate(() => { const e = document.querySelector('button.cBtn'); return !!e; }); if (e2) await p.evaluate(() => document.querySelector('button.cBtn').click()); }
+                            await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x: SX, y: SY + 60, id: 7 }] });
+                            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: SX, y: SY + 60, id: 7 }] }); } }
       else await p.keyboard.press('Space');
-      blows++; }
+      blows++; await sleep(250); }
     if (o.landed === 1 && !picsAt.has('landed')) { picsAt.add('landed'); await pic('back-landed'); }
     if (o.blown === 1 && !picsAt.has('blown')) { picsAt.add('blown'); await pic('back-blown'); }
     if ((Date.now() - t0) / 1000 > 900) { log('  back away: fifteen minutes, given up'); break; }
     await sleep(40);
   }
   if (PHONE) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); else await p.keyboard.up('KeyS');
-  const r = await p.evaluate(() => { const B = window.__enc.stage.dbg.back; return { landed: B.landed, blown: B.blown, open: B.liftOpen, stepped: B.stepped }; });
-  return { blows, rushes, secs: Math.round((Date.now() - t0) / 1000), ...r };
+  const r = await p.evaluate(() => { const B = window.__enc.stage.dbg.back; return { landed: B.landed, blown: B.blown, misses: B.misses, open: B.liftOpen, stepped: B.stepped }; });
+  return { blows, apps, eyeTaps, secs: Math.round((Date.now() - t0) / 1000), ...r };
 }
 
 await p.goto(PAGE + '?ch=e5c3', { waitUntil: 'load', timeout: 300000 });

@@ -201,11 +201,15 @@
       hotLift: 'Get in the lift',
       objOpen508: 'Open Desmond’s door.',
       hotOpen508: 'Open the door',
-      // BACK AWAY (the plan's 6): its window's words, START first (v8.7); the input named for the device (v18.5)
+      // BACK AWAY (the plan's 6; made again at his word, R21 and R22: look, blow, back away): its window's words, START first
+      // (v8.7); the input named for the device (v18.5); a blow that fails says why (blowBlind, blowFar, blowFace)
       evBackTitle: 'BACK AWAY',
-      evBackBrief: 'It’s pushing you out. Back away to the lift, facing it. When it rushes at you, tap BLOW.',
-      evBackTouch: 'Pull the stick down to back away. Tap BLOW when it rushes at you.',
-      evBackKey: 'Press S or the down arrow to back away. Press Space to blow when it rushes at you.',
+      evBackBrief: 'Something is coming out of that room after you. Back away to the lift, and don’t let it reach you.',
+      evBackTouch: 'Tap the eye to see it. It keeps showing up, closer each time. When it’s close, face it and tap BLOW to throw it back, then pull the stick down to back away. The eye tires you, so close it when you can.',
+      evBackKey: 'Press V to see it. It keeps showing up, closer each time. When it’s close, face it and press Space to throw it back, then press S or the down arrow to back away. The eye tires you, so close it when you can.',
+      blowBlind: 'You can’t see it. Open your Spirit Vision.',
+      blowFar: 'Not yet. Let it come closer.',
+      blowFace: 'Turn and face it.',
       objBack: 'Back away to the lift.',
       objInLift: 'Get in the lift.',
       blowLabel: 'BLOW',

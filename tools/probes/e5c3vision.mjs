@@ -1,9 +1,9 @@
 /* v31.0 (E5C3, R14's debug): THE FORCE AND HIS BREATH THROUGH SPIRIT VISION, photographed on a phone (390 x 844 at two pixels a
    point, a touch context) at the moments the plan names (its 3, 5 and 6): before 508's door on the fifth floor, the key given
-   (the dark seeping out from under it); BACK AWAY, START pressed, the eye opened: the door's dark mass in its open doorway; a
-   rush half way down the corridor at him (a wall of black and violet); a blow (his breath going out) and the rush pushed
-   back. The eye is opened by its own button (a real tap); a rush is started by the chapter's own clock (back.next) and the
-   picture taken as its front reaches the distance asked; the blow is the chapter's own (dbg.fn.blow, what BLOW calls).
+   (the dark seeping out from under it); BACK AWAY, START pressed, the eye opened: the door's dark mass in its open doorway;
+   (R22) the thing showing itself in the corridor, held at its middle distance; an approach begun by the chapter's own clock
+   (back.next), photographed as it shows at 5.2 m and again close (2.2 m); a blow (his breath going out) and it thrown
+   back. The eye is opened by its own button (a real tap); the blow is the chapter's own (dbg.fn.blow, what BLOW calls).
      ENC_DIST=<snapshot> CHROMIUM_PATH=... [OUT=dir] node tools/probes/e5c3vision.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const frames = (n = 4) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 let shot = 0;
 const pic = async (name) => { await frames(2); const f = `${OUT}/${String(++shot).padStart(2, '0')}-${name}.png`; await p.screenshot({ path: f, timeout: 240000 });
-  console.log('PIC', name, JSON.stringify(await p.evaluate(() => { const E = window.__enc, B = E.stage.dbg.back; return { phase: E.stage.info().phase, rush: B.rush ? +B.rush.s.toFixed(2) : null, z: +E.yaw.position.z.toFixed(2), vis: (E.kit.vision() || {}).r }; }))); };
+  console.log('PIC', name, JSON.stringify(await p.evaluate(() => { const E = window.__enc, B = E.stage.dbg.back; return { phase: E.stage.info().phase, app: B.app ? { i: B.app.i, t: +B.app.t.toFixed(2) } : null, z: +E.yaw.position.z.toFixed(2), vis: (E.kit.vision() || {}).r }; }))); };
 const tapEye = async () => { const r = await p.evaluate(() => { const e = document.getElementById('visionBtn').getBoundingClientRect(); return { x: e.x + e.width / 2, y: e.y + e.height / 2 }; }); await p.touchscreen.tap(r.x, r.y); };
 await p.goto(PAGE + '?ch=e5c3', { waitUntil: 'load', timeout: 300000 });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
@@ -37,20 +37,22 @@ await p.waitForFunction(() => window.__enc.kit.eventActive(), null, { timeout: 3
 await sleep(1000);
 { const r = await p.evaluate(() => { const e = document.getElementById('evBtn').getBoundingClientRect(); return { x: e.x + e.width / 2, y: e.y + e.height / 2 }; }); await p.touchscreen.tap(r.x, r.y); }
 await p.waitForFunction(() => window.__enc.stage.dbg.back.on && window.__enc.getState() === 'play', null, { timeout: 300000, polling: 200 });
-/* (no rush yet: put the next one far off while the eye opens) */
+/* (nothing coming yet: the next approach put far off while the eye opens) */
 await p.evaluate(() => { const B = window.__enc.stage.dbg.back, E = window.__enc; B.next = B.t + 60; E.yaw.position.z = -67.6; E.yaw.position.x = 0.05; E.yaw.rotation.y = -0.05; E.pitch.rotation.x = -0.03; });
 await tapEye();
 await p.waitForFunction(() => { const v = window.__enc.kit.vision(); return v && v.r > 20; }, null, { timeout: 120000, polling: 200 });
 await sleep(1200); await pic('doorway-dark');
-/* 3a · a rush held half way to him (its clock stood still, back.on off a moment: the vision draws it from back.rush), photographed */
-await p.evaluate(() => { const E = window.__enc, B = E.stage.dbg.back; B.on = false; B.rush = { s: 3.0, from: -73.6, hard: false, k: 1, warned: false }; });
-await frames(6); await sleep(600); await pic('rush-held');
-await p.evaluate(() => { const B = window.__enc.stage.dbg.back; B.rush = null; B.on = true; });
-/* 3 · a rush: begun now (he 6 m back from the door), photographed as its front has come 2 m, and again 0.6 s from him */
+/* 3a · the thing held where it shows, 3.6 m before him a little to his left (its clock stood still, back.on off a moment:
+   the vision draws it from back.app), photographed */
+await p.evaluate(() => { const E = window.__enc, B = E.stage.dbg.back; B.on = false; B.app = { i: 3, t: 0.6, hard: false, x: E.yaw.position.x - 0.35, z: E.yaw.position.z - 3.6, d: 3.6 }; });
+await frames(6); await sleep(600); await pic('spirit-held');
+await p.evaluate(() => { const B = window.__enc.stage.dbg.back; B.app = null; B.on = true; });
+/* 3 · an approach: begun now, photographed as it shows at 5.2 m, and again close (2.2 m) */
 await p.evaluate(() => { const B = window.__enc.stage.dbg.back; B.next = B.t; });
-await p.waitForFunction(() => { const B = window.__enc.stage.dbg.back; return B.rush && B.rush.s > 2.0; }, null, { timeout: 120000, polling: 30 });
-await pic('rush-coming');
-await p.waitForFunction(() => { const E = window.__enc, B = E.stage.dbg.back, R = B.rush; if (!R) return true; const gap = (E.yaw.position.z - R.from) - R.s; return gap / (E.stage.dbg.BK.speed * R.k) <= 0.6; }, null, { timeout: 120000, polling: 20 });
+await p.waitForFunction(() => { const B = window.__enc.stage.dbg.back; return B.app && B.app.i === 2 && B.app.t > 0.3; }, null, { timeout: 120000, polling: 30 });
+await pic('spirit-5m');
+await p.waitForFunction(() => { const B = window.__enc.stage.dbg.back; return !B.app || (B.app.i === 4 && B.app.t > 0.3); }, null, { timeout: 120000, polling: 20 });
+await pic('spirit-close');;
 await p.evaluate(() => window.__enc.stage.dbg.fn.blow());
 await sleep(250); await pic('blow-breath');
 await sleep(300); await pic('blow-pushed');

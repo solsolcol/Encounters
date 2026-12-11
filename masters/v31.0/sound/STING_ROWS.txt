@@ -2,6 +2,7 @@
 // a cue's volume is set where it is cued (the suggested volume and what each is for in the comment).
 // masters/v31.0/voices/install.py puts them in STING_SAMPLE between E5C3 FX markers.
 // Copies of other chapters' sounds are under this chapter's own names (v7.1): cue the u53 name, never the source's.
+  u53appear: ['u53appear', 1],      // fx, 2.01 s, cue ~0.8: BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away); its hit at 0.23 s
   u53bang: ['u53bang', 1],          // fx, 4.01 s, cue ~0.8: Desmond banging on his door (play 1); its hit at 1.48 s
   u53bdawn: ['u53bdawn', 1],        // bed, 18.13 s, cue ~0.55: DAWN bed: the town at dawn (endings A, B, D) (a loop)
   u53bell: ['u53bell', 1],          // fx, 1.49 s, cue ~0.8: the front desk bell (ending A); its hit at 0.01 s

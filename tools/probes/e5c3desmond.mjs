@@ -22,10 +22,12 @@ await toPlay(p, 900000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
 await p.waitForFunction(() => { const P = window.__enc.stage.dbg.cast.desmond; return P && P.ready; }, null, { timeout: 600000, polling: 500 });
 
-/* 1. THE PACE: the take's own, and the floor's */
-const pace = await p.evaluate(() => { const P = window.__enc.stage.dbg.cast.desmond; return { pace: P.pace ? P.pace.Walking : null, dur: P.acts.Walking.getClip().duration }; });
-say('his Walking take: ' + pace.dur.toFixed(3) + ' s; its pace read from the planted foot: ' + (pace.pace == null ? 'none' : pace.pace.toFixed(3) + ' m/s'));
-check('a pace was read from his planted foot (0.9 to 1.8 m/s)', pace.pace != null && pace.pace >= 0.9 && pace.pace <= 1.8, pace.pace == null ? '' : pace.pace.toFixed(2) + ' m/s');
+/* 1. THE PACE: the take's own, and the floor's. (R20, "the guy with glasses need to run faster not walk": his two walks in
+   play are runs, Meshy's Run_02 (c_play.js RUN53); his Walking kept for the films) */
+const RUN = process.env.TAKE || 'Run_02';
+const pace = await p.evaluate((RUN) => { const P = window.__enc.stage.dbg.cast.desmond; return { pace: P.pace ? P.pace[RUN] : null, dur: P.acts[RUN] ? P.acts[RUN].getClip().duration : null, walk: P.pace ? P.pace.Walking : null }; }, RUN);
+say('his ' + RUN + ' take: ' + (pace.dur == null ? 'MISSING' : pace.dur.toFixed(3) + ' s') + '; its pace read from the planted foot: ' + (pace.pace == null ? 'none' : pace.pace.toFixed(3) + ' m/s') + ' (his Walking ' + (pace.walk == null ? 'none' : pace.walk.toFixed(3)) + ')');
+check('a run\'s pace was read from his planted foot (2.0 to 4.5 m/s)', pace.pace != null && pace.pace >= 2.0 && pace.pace <= 4.5, pace.pace == null ? '' : pace.pace.toFixed(2) + ' m/s');
 
 /* 2. HIS WALK TO THE LIFT, the ground covered each second (the knock: his line and Zavier's, then the walk). The player is
    put out of his way, at the far end of the corridor from the lift */
@@ -46,8 +48,8 @@ const seg = track.slice(started);
 let dist = 0; for (let i = 1; i < seg.length; i++) dist += Math.hypot(seg[i].x - seg[i - 1].x, seg[i].z - seg[i - 1].z);
 let moving = 0; for (let i = 1; i < seg.length; i++) if (Math.hypot(seg[i].x - seg[i - 1].x, seg[i].z - seg[i - 1].z) > 0.01) moving += seg[i].w - seg[i - 1].w;
 const v = moving > 0 ? dist / moving : 0;
-say('his walk to the lift: ' + dist.toFixed(2) + ' m in ' + moving.toFixed(2) + ' s of moving: ' + v.toFixed(2) + ' m/s (wall time; the frame steps of a slow box count too)');
-check('he walks at a person\'s pace (1.0 to 1.8 m/s)', v >= 1.0 && v <= 1.8, v.toFixed(2) + ' m/s');
+say('his run to the lift: ' + dist.toFixed(2) + ' m in ' + moving.toFixed(2) + ' s of moving: ' + v.toFixed(2) + ' m/s (wall time; the frame steps of a slow box count too)');
+check('he runs at a person\'s running pace (2.0 to 4.5 m/s)', v >= 2.0 && v <= 4.5, v.toFixed(2) + ' m/s');
 
 /* 3. HIS SOLID where he stands now (in the lift's car or at its doors) */
 const solid = await p.evaluate(() => { const E = window.__enc, P = E.stage.dbg.cast.desmond, x = P.group.position.x, z = P.group.position.z;

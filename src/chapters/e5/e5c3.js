@@ -319,11 +319,15 @@
       hotLift: 'Get in the lift',
       objOpen508: 'Open Desmond’s door.',
       hotOpen508: 'Open the door',
-      // BACK AWAY (the plan's 6): its window's words, START first (v8.7); the input named for the device (v18.5)
+      // BACK AWAY (the plan's 6; made again at his word, R21 and R22: look, blow, back away): its window's words, START first
+      // (v8.7); the input named for the device (v18.5); a blow that fails says why (blowBlind, blowFar, blowFace)
       evBackTitle: 'BACK AWAY',
-      evBackBrief: 'It’s pushing you out. Back away to the lift, facing it. When it rushes at you, tap BLOW.',
-      evBackTouch: 'Pull the stick down to back away. Tap BLOW when it rushes at you.',
-      evBackKey: 'Press S or the down arrow to back away. Press Space to blow when it rushes at you.',
+      evBackBrief: 'Something is coming out of that room after you. Back away to the lift, and don’t let it reach you.',
+      evBackTouch: 'Tap the eye to see it. It keeps showing up, closer each time. When it’s close, face it and tap BLOW to throw it back, then pull the stick down to back away. The eye tires you, so close it when you can.',
+      evBackKey: 'Press V to see it. It keeps showing up, closer each time. When it’s close, face it and press Space to throw it back, then press S or the down arrow to back away. The eye tires you, so close it when you can.',
+      blowBlind: 'You can’t see it. Open your Spirit Vision.',
+      blowFar: 'Not yet. Let it come closer.',
+      blowFace: 'Turn and face it.',
       objBack: 'Back away to the lift.',
       objInLift: 'Get in the lift.',
       blowLabel: 'BLOW',
@@ -338,7 +342,7 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx53: SND53), so a beat never waits on a sound that is not there */
-  const U53_SOUNDS = ['u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53step', 'u53tap', 'u53tbell', 'u53tube'];
+  const U53_SOUNDS = ['u53appear', 'u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53ding', 'u53dog', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53roar', 'u53rush', 'u53step', 'u53tap', 'u53tbell', 'u53tube'];
   const SND53 = new Set(U53_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
      and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,
@@ -7031,21 +7035,38 @@
       return true;
     }
 
-    /* ================================================================ PLAY 4 · BACK AWAY (the plan's 6): the case's "Chant.
-       Blow. Retreat." played. It opens with its instructions and START (the briefing-only kind, its own picture `blow`); then
-       he walks freely. About every 3 to 5 s a RUSH leaves the doorway and comes down the corridor at him, shown three ways at
-       once (the tubes going out toward him, the roar and the wind rising, the BLOW button's ring filling and beating as it is
-       close: never a test of eyesight); BLOW while it beats pushes it back; one that reaches him shoves him (the eighty-fifth
-       seam), presses the picture in, quickens his heart, buzzes the phone and costs Sanity (a worn amulet's guard cuts it);
-       stepping toward the room brings the next at once and harder; standing still brings them faster; the lift's numbers
-       climb as he backs away, its doors opening only once he is at them and two more have come (12 s at most). It cannot be
-       lost: low on Sanity, the rushes ease and carry him to the lift. Every clock wall time; every rush seeded */
+    /* ================================================================ PLAY 4 · BACK AWAY (the plan's 6, made again at his
+       word. R21: "the minigame, im not sure how it is supposed to be played , all i have to do is walk to the lift? Thats not
+       really a game isnt it? What is the mechanism here? Why not first make the player open spirit vision, then player can
+       see the spirit randomly appear at random spots along the hallway, each time closer and closer to the player? See how
+       you can blend the spirit vision mechanic and the random appearance and dissappearance , and your minigame logic of
+       getting pushed back and having to do something"; R22, his pick of three: "Open Spirit Vision to see the spirit: it
+       pops up at random spots down the hallway, closer each time. Face it and tap BLOW when it's near to throw it back,
+       then back toward the lift. Eye shut or too slow: it shoves you back and costs sanity. Holding the eye open tires it,
+       so you look, blow, close, move."). The case's "Chant. Blow. Retreat." played as LOOK, BLOW, BACK AWAY. It opens with
+       its instructions and START (the briefing-only kind, its own picture `blow`). Then THE FORCE COMES AT HIM IN
+       APPROACHES: each time it shows itself at a spot picked at random across the corridor in front of him toward the room,
+       a little closer each time (BK.steps: 9, 7, 5.2, 3.6 and 2.2 m), shown 1.3 s and gone 0.75 s, and then it reaches him.
+       It is SEEN through his Spirit Vision (a tall dark shape edged in violet, its smoke round it), and without it only by
+       what it does to the place: the tube over it flickering, its cold rush heard from where it is (panned), the BLOW
+       button's ring filling as it comes and beating once it is close enough to throw: never a test of eyesight, three ways
+       at once. BLOW throws it back to the door only when he SEES it (the eye open, its wave out to it), FACES it (within 35
+       degrees) and it is CLOSE (4 m); a blow that fails says why in a word over the picture (his breath goes out all the
+       same). Thrown back, it is gone for 2.6 to 4 s: the time to back away. One that reaches him shoves him back, presses
+       the picture in, quickens his heart, buzzes the phone and costs Sanity (a worn amulet's guard cuts it); stepping
+       toward the room brings the next approach at once and nearer, or the one coming a step nearer; standing still brings
+       them sooner. THE EYE TIRES HIM: open in this corridor its strain fills in 9 s (40 elsewhere) and past full drains his
+       nerve, so he looks, blows, closes it and moves; the eye asks to be opened while the thing is coming and it is shut,
+       and to be closed when it is tired (strainTick). The lift's numbers climb as he backs away, its doors opening only
+       once he is at them and two more approaches have come (12 s at most). It cannot be lost: low on Sanity it comes
+       slower and is thrown from further. Every clock wall time; every spot seeded */
     const BK = {
-      gap: [3.0, 5.0], gapStill: 0.7, speed: 7.0, window: 0.6, recharge: 1.0, push: 0.9, cost: 4, costIn: 6, awareness: 4,
+      steps: [9.0, 7.0, 5.2, 3.6, 2.2], show: 1.3, hide: 0.75, reach: 4.0, cone: 0.62, gap: [2.6, 4.0], first: 1.8, gapStill: 0.7,
+      recharge: 0.8, cost: 4, costIn: 6, awareness: 4, strainUp: 1 / 9,
       lift: { at: FL5.z + COR.zl - 1.6, rushes: 2, maxWait: 12 }
     };
-    const back = { on: false, live: false, q: 53, next: 0, rush: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
-                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, floor: 1, tubesK: [], num: 'G', said: new Set() };
+    const back = { on: false, live: false, q: 53, next: 0, app: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
+                   atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set() };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
     const DOOR508 = () => ({ x: FL5.x + COR.x1, z: FL5.z + doorZ(3) });
     function retreatBegin() {
@@ -7068,19 +7089,19 @@
       else go();
     }
     function backStart() {
-      Object.assign(back, { on: true, live: true, q: 53, rush: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
-                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
-      back.next = back.t + 1.6;
+      Object.assign(back, { on: true, live: true, q: 53, app: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
+                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
+      back.next = back.t + BK.first;
       play.busy = false;
-      /* (R14's code read: BACK AWAY's price is paid as each rush lands, and every save in it wrote the Sanity it had left, so
-         a game closed in the middle of it came back to its start with that Sanity gone, and paid again: the run held as it
-         began (the engine's held point, kit.losePoint), every save in it writing that, let go at the lift) */
+      /* (R14's code read: BACK AWAY's price is paid as each approach lands, and every save in it wrote the Sanity it had
+         left, so a game closed in the middle of it came back to its start with that Sanity gone, and paid again: the run
+         held as it began (the engine's held point, kit.losePoint), every save in it writing that, let go at the lift) */
       back.held = !!(kit && kit.losePoint && kit.losePoint());
       blowButton(true);
       if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.lift5); }
     }
     /* DESMOND AT THE LIFT calls the numbers as they climb, once each (the plan's 6): on two, on three, as it opens; and the
-       homage once, frightened, after the first rush that reaches them (captioned, the Pali over its meaning: chantCaps) */
+       homage once, frightened, after the first time it reaches them (captioned, the Pali over its meaning: chantCaps) */
     function backSay(name) {
       if (back.said.has(name)) return; back.said.add(name);
       const P = cast.desmond, pan = P && P.group ? panTo(P.group.position.x, P.group.position.z) : 0;
@@ -7100,37 +7121,63 @@
          and BLOW tapped as he backed away did nothing on a phone: tools/probes/e5c3blowtap.mjs) */
       kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: false, down: true, onPress: () => blow() });
     }
-    /* a rush leaving the doorway: its front's distance from the doorway along the corridor, its speed, whether it is a
-       hard one (he stepped in) */
-    function rushStart(hard) {
-      const D = DOOR508();
-      back.rush = { s: 0, from: D.z, hard: !!hard, k: hard ? 1.35 : 1, warned: false };
-      sfx53('u53rush', hard ? 0.85 : 0.65, panTo(D.x, D.z));
+    /* (low on Sanity it eases: it shows longer, is gone longer, and can be thrown from further) */
+    const bkEasy = () => { const s = kit && kit.stat ? kit.stat('sanity') : 100; return Number.isFinite(s) && s < 35; };
+    const appShow = () => bkEasy() ? BK.show * 1.25 : BK.show;
+    const appHide = () => (bkEasy() ? BK.hide * 1.3 : BK.hide) * (back.still > 2.5 ? BK.gapStill : 1);
+    const appReach = () => bkEasy() ? BK.reach + 0.6 : BK.reach;
+    /* AN APPROACH: which of BK.steps it is at, the time in it, where it shows; `hard` (he stepped toward the room) begins
+       nearer */
+    function appStart(hard) {
+      back.app = { i: hard ? 2 : 0, t: 0, hard: !!hard, x: 0, z: 0, d: 0 };
+      appPlace();
     }
-    /* how far the rush's front still has to come to reach him (metres along the corridor) */
-    const rushGap = () => back.rush ? Math.max(0, (myZ() - back.rush.from) - back.rush.s) : Infinity;
+    /* where it shows this time: d metres in front of him toward the room (never past the doorway), at a spot across the
+       corridor picked at random; its cold rush heard from there, the louder the closer */
+    function appPlace() {
+      const A = back.app, D = DOOR508(), d = BK.steps[A.i];
+      const x0 = FL5.x + COR.x0 + 0.35, x1 = FL5.x + COR.x1 - 0.35;
+      A.d = d; A.t = 0; A.x = x0 + (x1 - x0) * bkRnd(); A.z = Math.max(D.z + 0.3, myZ() - d);
+      sfx53('u53appear', 0.45 + 0.45 * (1 - d / BK.steps[0]), panTo(A.x, A.z));
+    }
+    const appDist = () => back.app ? Math.hypot(back.app.x - myX(), back.app.z - myZ()) : Infinity;
+    const appNear = () => appDist() <= appReach();
+    /* does he see it: his sight open (on, or held), its wave out as far as it */
+    function appSeen() { const v = kit && kit.vision ? kit.vision() : null; if (!v || !(v.on || v.held)) return false;
+      return !back.app || v.r >= appDist() - 0.5; }
+    /* does he face it: the angle between where he looks (level) and where it is */
+    function appFaced() {
+      if (!back.app) return false;
+      const fx = -Math.sin(yaw.rotation.y), fz = -Math.cos(yaw.rotation.y), dx = back.app.x - myX(), dz = back.app.z - myZ(), L = Math.hypot(dx, dz) || 1;
+      return Math.acos(Math.max(-1, Math.min(1, (fx * dx + fz * dz) / L))) <= BK.cone;
+    }
+    /* a blow that fails says why, a word over the picture (kit.pop), never more often than once in 0.9 s */
+    function blowWhy(text) { if (kit && kit.pop && back.t >= back.hint) { kit.pop(text, { screen: { sx: 0.5, sy: 0.6 }, tone: 'white', secs: 1.6, key: 'blow53' }); back.hint = back.t + 0.9; } }
     function blow() {
       if (!back.on || back.recharge > 0) return false;
       back.recharge = BK.recharge;
       sfx53('u53blow', 0.8, 0);
       svBreath();                                                // (R14: his breath in Spirit Vision)
-      const R = back.rush;
-      if (R && rushGap() / (BK.speed * R.k) <= BK.window + 0.15) {
-        /* pushed back: the rush goes back toward the door, the tubes come back on, the chant swells */
-        SV.recede = { z: R.from + R.s, toZ: R.from, t: 0 };
-        back.rush = null; back.blown++;
-        back.next = back.t + gapNext();
-        sfx53('u53push', 0.7, panTo(DOOR508().x, DOOR508().z));
-        if (back.atLift >= 0) back.rushesAtLift++;
-      }
+      const A = back.app;
+      if (!A) return true;                                       // (nothing coming: his breath goes out, nothing more)
+      if (!appSeen()) { back.misses++; blowWhy(W.blowBlind); return true; }
+      if (!appNear()) { blowWhy(W.blowFar); return true; }
+      if (!appFaced()) { back.misses++; blowWhy(W.blowFace); return true; }
+      /* thrown back: it goes back to the door, fading; the tube over it steadies; the chant swells */
+      SV.recede = { x: A.x, z: A.z, toZ: DOOR508().z + 0.4, t: 0 };
+      back.app = null; back.blown++;
+      back.next = back.t + gapNext();
+      sfx53('u53push', 0.7, panTo(A.x, A.z));
+      if (back.atLift >= 0) back.rushesAtLift++;
       return true;
     }
     function gapNext() { const g = BK.gap[0] + (BK.gap[1] - BK.gap[0]) * bkRnd(); return back.still > 2.5 ? g * BK.gapStill : g; }
+    /* IT REACHES HIM: the shove away from it, the pressure, his heart, its price (never under 25) */
     function rushLands() {
-      const R = back.rush; back.rush = null; back.landed++;
-      SV.land = { z: myZ(), t: 0 }; SV.recede = null;              // (R14: in Spirit Vision it passes through him)
-      const hard = R && R.hard;
-      if (kit && kit.shove) kit.shove({ x: DOOR508().x, z: DOOR508().z }, { m: hard ? 1.6 : 1.1, secs: 0.6, tilt: 0.08 });
+      const A = back.app; back.app = null; back.landed++;
+      SV.land = { x: A ? A.x : myX(), z: myZ(), t: 0 }; SV.recede = null;      // (in Spirit Vision it passes through him)
+      const hard = A && A.hard, from = A ? { x: A.x, z: Math.min(A.z, myZ()) - 0.6 } : DOOR508();
+      if (kit && kit.shove) kit.shove(from, { m: hard ? 1.6 : 1.1, secs: 0.6, tilt: 0.08 });
       if (kit && kit.press) { kit.press(0.55, { secs: 0.12 }); const run = play.run; after(0.7, () => { if (live(run) && kit.press) kit.press(0, { secs: 0.9 }); }); }
       if (kit && kit.buzz) kit.buzz([90, 40, 120]);
       sfx53('u53hit', 0.85, 0);
@@ -7147,32 +7194,34 @@
       if (!back.on || getState() !== 'play') return;
       const w = Math.min(0.1, wdt); back.t += w;
       back.recharge = Math.max(0, back.recharge - w);
-      /* where he stands: stepping toward the room (past the furthest he has backed from it) brings the next rush at once, and
-         hard; standing still brings them faster */
+      /* where he stands: stepping toward the room (past the furthest he has backed from it) brings the next approach at once
+         and nearer, or the one coming a step nearer; standing still brings them sooner */
       const z = myZ();
       if (z > back.best) back.best = z;
-      if (z < back.best - 0.6 && !back.rush) { if (!back.stepped && kit && kit.award) {} back.stepped = true; rushStart(true); back.best = z + 0.6; }
+      if (z < back.best - 0.6) { back.stepped = true; back.best = z + 0.6;
+        if (!back.app) { if (!back.liftOpen) appStart(true); }
+        else if (back.app.i < BK.steps.length - 1) { back.app.i++; appPlace(); } }
       back.still = Math.abs(z - back.lastZ) < 0.01 ? back.still + w : 0; back.lastZ = z;
-      /* (R14, the real-input play-through: once the lift stands open no new rush is sent (one stepping back toward the room
-         still brings one): a rush landing as he turned to the open lift moved its mark under his finger, and four taps in a
-         row missed; the force has driven them out, and it lets them go as the doors close) */
-      if (!back.rush && back.t >= back.next && !back.liftOpen) rushStart(false);
-      /* the rush coming: its front moves down the corridor; the ring fills as it comes and beats in the last of its way */
-      const R = back.rush;
-      if (R) { R.s += BK.speed * R.k * w;
-        const left = rushGap() / (BK.speed * R.k);
-        if (left <= 0.0001) rushLands(); }
-      const left = back.rush ? rushGap() / (BK.speed * back.rush.k) : Infinity;
+      /* (R14, the real-input play-through: once the lift stands open no new approach is sent (one stepping back toward the
+         room still brings one): a shove landing as he turned to the open lift moved its mark under his finger) */
+      if (!back.app && back.t >= back.next && !back.liftOpen) appStart(false);
+      /* the approach: shown, gone, a step nearer; after its last step it reaches him */
+      if (back.app) { const A = back.app; A.t += w;
+        if (A.t >= appShow() + appHide()) { if (A.i >= BK.steps.length - 1) rushLands(); else { A.i++; appPlace(); } } }
+      const A = back.app, shown = !!A && A.t < appShow(), near = appNear();
       if (kit && kit.button) {
-        const fill = back.rush ? c01(1 - left / 2.2) : 0, beat = left <= BK.window;
-        kit.button('blow', { wait: back.recharge > 0 ? back.recharge / BK.recharge : 0, pulse: beat, on: fill > 0.05 });
+        const fill = A ? (A.i + 1) / BK.steps.length : 0;
+        kit.button('blow', { wait: back.recharge > 0 ? back.recharge / BK.recharge : 0, pulse: near, on: fill > 0.05 });
       }
-      /* the tubes going out toward him in a wave ahead of the rush, coming back on behind it */
-      const F = FLOORS[5], frontZ = back.rush ? back.rush.from + back.rush.s : -1e9;
+      /* the tube over it flickering while it shows (seen with the eye shut too), dimmed while it is gone from there */
+      const F = FLOORS[5];
       if (F) for (let i = 0; i < F.tubes.length; i++) { const tz = F.tubes[i].z;
-        const k = back.rush ? (tz < frontZ + 0.5 && tz > frontZ - 6 ? 0.08 + 0.4 * c01((frontZ - 6 - tz) / -6) : tz <= frontZ - 6 ? 0.6 : 1) : 1;
+        let k = 1;
+        if (A && shown && Math.abs(tz - A.z) < 2.0) k = Math.sin(back.t * 31 + i * 1.7) > 0.1 ? 0.18 : 1;
+        else if (A && Math.abs(tz - A.z) < 1.2) k = 0.6;
         WORLD.tubeK(5, i, k); }
-      /* the lift: its numbers climb as he backs away; at its doors, they open once two more rushes have come (12 s at most) */
+      /* the lift: its numbers climb as he backs away; at its doors, they open once two more approaches have come (12 s at
+         most) */
       const prog = c01((z - (FL5.z + doorZ(3) + 2.0)) / (BK.lift.at - (FL5.z + doorZ(3) + 2.0)));
       const num = prog < 0.25 ? 'G' : prog < 0.45 ? '1' : prog < 0.65 ? '2' : prog < 0.85 ? '3' : '4';
       if (!back.liftOpen) WORLD.liftNum(num, 1);
@@ -7187,13 +7236,10 @@
       }
       /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
       if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
-      /* (it cannot be lost: low on Sanity the rushes ease) */
-      const san = kit && kit.stat ? kit.stat('sanity') : 100;
-      BK.speed = Number.isFinite(san) && san < 35 ? 5.0 : 7.0;
     }
     function backStop() {
       if (back.held && kit && kit.losePoint) kit.losePoint(null); back.held = false;
-      back.on = false; back.live = false; back.rush = null; blowButton(false);
+      back.on = false; back.live = false; back.app = null; blowButton(false);
       WORLD.tubesAll(5, 1);
     }
     function getInLift5() {
@@ -7318,22 +7364,23 @@
         if (shut) { SVF.door.position.set(D.x - 0.03, 0.1, D.z); SVF.door.scale.set(0.12, 0.16 * br, 0.5); SVF.fxDoor.set('uAlpha', 0.5); }
         else { SVF.door.position.set(D.x + 0.4, 1.05, D.z); SVF.door.scale.set(0.38, 1.1 * (0.95 + 0.05 * br), 0.47); SVF.fxDoor.set('uAlpha', 0.9 * br); }
         SVF.door.visible = true; }
-      /* the rush: a wall filling the corridor at its front (thick there, thinning back toward the door), coming at him; pushed
-         back by a blow it goes back to the door fading; landing it passes through him and is gone */
-      const R = back.rush, x0 = FL5.x + COR.x0 + 0.12, x1 = FL5.x + COR.x1 - 0.12;
-      let front = null, k = 0;
-      if (R) { front = R.from + R.s; k = Math.min(1, R.s / 1.2) * (R.hard ? 1.2 : 1); }
-      else if (SV.recede) { const r = SV.recede; front = Math.max(r.toZ, r.z - 6.0 * r.t); k = 1 - r.t / 0.8; }
-      else if (SV.land) { front = SV.land.z + 0.4 + 2.0 * SV.land.t; k = 1 - SV.land.t / 0.5; }
-      if (SVF.wall) { const on = front != null && k > 0.01; SVF.wall.visible = on;
-        if (on) { SVF.wall.position.set(FL5.x, 1.2, front - 0.55); SVF.wall.scale.set(0.98, 1.28, 0.75 + 0.15 * Math.sin(t * 3.1)); SVF.fxWall.set('uAlpha', Math.min(1, k)); } }
+      /* THE THING ITSELF (R22): where it shows, a tall dark shape edged in violet with its smoke round it, coming up in a
+         flicker as it shows and going as it goes; thrown back by a blow, it goes back to the door fading; reaching him, it
+         passes through him and is gone */
+      const A = back.app;
+      let at = null, k = 0;
+      if (A) { const T = A.t, sh = appShow(); at = A;
+        k = T < 0.18 ? (T / 0.18) * (Math.sin(T * 95) > -0.3 ? 1 : 0.35) : T < sh ? 1 : T < sh + 0.22 ? 1 - (T - sh) / 0.22 : 0; }
+      else if (SV.recede) { const r = SV.recede, u = Math.min(1, r.t / 0.8); at = { x: r.x, z: r.z + (r.toZ - r.z) * (1 - (1 - u) * (1 - u)) }; k = 1 - u; }
+      else if (SV.land) { at = { x: SV.land.x, z: SV.land.z + 0.4 + 2.0 * SV.land.t }; k = 1 - SV.land.t / 0.5; }
+      if (SVF.wall) { const on = !!at && k > 0.01; SVF.wall.visible = on;
+        if (on) { SVF.wall.position.set(at.x, 1.0, at.z); SVF.wall.scale.set(0.34 * (0.85 + 0.15 * k), 0.98 * (0.7 + 0.3 * k), 0.3 + 0.03 * Math.sin(t * 3.1)); SVF.fxWall.set('uAlpha', Math.min(1, k)); } }
       for (const f of SV.wall) {
-        if (front == null || k <= 0.01) { f.sp.visible = false; continue; }
+        if (!at || k <= 0.01) { f.sp.visible = false; continue; }
         const u = ((t / 1.6 + f.ph) % 1 + 1) % 1, env = 0.55 + 0.45 * Math.sin(Math.PI * u);
-        const back0 = 2.8 * f.w * f.w, z = Math.min(front, front - back0 + 0.15 * Math.sin(t * 2.1 + f.ph * 6.28));
-        const x = x0 + (x1 - x0) * f.u + 0.06 * Math.sin(t * 1.7 + f.ph * 9), y = 0.12 + 2.25 * f.v + 0.1 * u;
+        const x = at.x + (f.u - 0.5) * 0.95 + 0.06 * Math.sin(t * 1.7 + f.ph * 9), y = 0.15 + 1.95 * f.v + 0.12 * u, z = at.z + (f.w - 0.5) * 0.7;
         /* (dark smoke edged in violet, the plan's words: photographed, the violet puffs at a third outshone the black ones) */
-        svPut(f, x, y, z, (0.55 + 0.35 * u) * (f.vi ? 1.3 : 1) * (1 - 0.3 * f.w), env * k * (f.vi ? 0.18 : 0.8) * (1 - 0.45 * f.w), f.rot + f.turn * u, v, 0.9);
+        svPut(f, x, y, z, (0.42 + 0.3 * u) * (f.vi ? 1.3 : 1), env * k * (f.vi ? 0.2 : 0.72), f.rot + f.turn * u, v, 0.9);
       }
       /* his breath: out from the lens along his look, spreading, over a second */
       for (const f of SV.breath) {
@@ -7403,7 +7450,7 @@
     function strainTick(wdt) {
       if (!kit || !kit.vision) return;
       const open = visOpen();
-      strain.heat = Math.max(0, Math.min(1.2, strain.heat + (open ? STRAIN.up : -STRAIN.down) * wdt));
+      strain.heat = Math.max(0, Math.min(1.2, strain.heat + (open ? (back.on ? BK.strainUp : STRAIN.up) : -STRAIN.down) * wdt));
       const step = !open ? -1 : strain.heat >= 1 ? 3 : strain.heat >= 0.75 ? 2 : strain.heat >= 0.45 ? 1 : 0;
       if (step !== strain.step && !back.on) {
         if (kit.pulse) kit.pulse(step < 0 ? null : { bpm: [100, 116, 134, 156][step], secs: 2, erratic: step === 3 ? 0.35 : 0 });
@@ -7414,7 +7461,8 @@
         if (room > 0) kit.award('sanity', -Math.min(room, STRAIN.drain * wdt), { minigame: true });
       }
       if (kit.visionStrain) kit.visionStrain(strain.heat > 0.002 ? Math.min(1, strain.heat) : null, { warn: STRAIN.warn });
-      if (kit.visionUrge) { const want = open && strain.heat >= STRAIN.warn ? 'close' : false;
+      /* (R22: the eye asks to be opened while the thing is coming at him in BACK AWAY and it is shut; to be closed when tired) */
+      if (kit.visionUrge) { const want = open ? (strain.heat >= STRAIN.warn ? 'close' : false) : (back.on && back.app && !back.liftOpen ? 'open' : false);
         if (want !== strain.urge) { strain.urge = want; kit.visionUrge(want); } }
     }
     function strainReset() { strain.heat = 0; strain.step = -1; strain.urge = false; if (kit && kit.visionStrain) kit.visionStrain(null); }
@@ -7439,7 +7487,7 @@
         if (phase === 'room') want.room = 0.5;
         else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.16 : 0.1; }
         else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.2; }
-        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on ? 0.24 : 0.12; want.chnt = back.on ? 0.5 : 0; const R = back.rush; want.roar = R ? 0.2 + 0.5 * c01(1 - rushGap() / 10) : 0.05; }
+        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on ? 0.24 : 0.12; want.chnt = back.on ? 0.5 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
         else if (phase === 'lift') { want.lobby = 0.4; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND53.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
@@ -7524,12 +7572,12 @@
       if (kit && kit.captions) kit.captions(null);
       playClear();
       door53.k = 0; door53.want = 0; lift53.F = 3; lift53.k = 1; lift53.want = 1; lift53.secs = 1.1;
-      Object.assign(back, { on: false, live: false, q: 53, rush: null, stepped: false, liftOpen: false, landed: 0, blown: 0, t: 0, btn: 0 });
+      Object.assign(back, { on: false, live: false, q: 53, app: null, stepped: false, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, btn: 0 });
       AMB.q = 531; AMB.next = 4;
       lookAt0('ROOM');
     }
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, held: FL.held.size,
-                                    back: { on: back.on, rush: back.rush ? +back.rush.s.toFixed(2) : null, landed: back.landed, blown: back.blown, stepped: back.stepped, liftOpen: back.liftOpen } }; }
+                                    back: { on: back.on, app: back.app ? { i: back.app.i, d: +appDist().toFixed(2), shown: back.app.t < appShow() } : null, landed: back.landed, blown: back.blown, stepped: back.stepped, liftOpen: back.liftOpen } }; }
     /* ================================================================ THE FILMS' PICTURES (masters/v31.0/parts/c_yfilm.js: the
        plan's 10). Each frame of each film is a PURE FUNCTION of the film's clock (v6.4): people posed at the moment the clock
        asks for, every place, light and effect a function of it, so a seek, a skip and a slow phone land on one picture. THE

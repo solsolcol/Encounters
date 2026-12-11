@@ -20907,6 +20907,7 @@ const STING_SAMPLE = {
   zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
   /* E5C3 VOICES END */
   /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
+  u53appear: ['u53appear', 1],      // fx, 2.01 s, cue ~0.8: BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away); its hit at 0.23 s
   u53bang: ['u53bang', 1],          // fx, 4.01 s, cue ~0.8: Desmond banging on his door (play 1); its hit at 1.48 s
   u53bdawn: ['u53bdawn', 1],        // bed, 18.13 s, cue ~0.55: DAWN bed: the town at dawn (endings A, B, D) (a loop)
   u53bell: ['u53bell', 1],          // fx, 1.49 s, cue ~0.8: the front desk bell (ending A); its hit at 0.01 s

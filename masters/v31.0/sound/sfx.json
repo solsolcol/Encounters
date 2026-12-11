@@ -144,5 +144,14 @@
   "family": "fx",
   "where": "a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards)",
   "prompt": "A plastic hotel key card on a small plastic tag set down on a wooden reception counter: one soft plastic tap and a tiny metal ring clink. Close, dry, quiet room, no music, no voice."
+ },
+ {
+  "name": "u53appear",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away)",
+  "prompt": "A dark spirit appearing suddenly in a quiet hotel corridor at night: a short cold breathy rush of air swelling in, a low hollow pressure thump, and a faint airy hiss trailing off. About one second. Close, eerie, no words, no voice, no music."
  }
 ]
