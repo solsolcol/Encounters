@@ -9862,3 +9862,28 @@ always still end up with these bloody obvious issues". All four were there to be
   more is thrown exactly as before.
 - **fixturetest runs ALONE, and that includes my own quick probes.** Run beside two phone probes it failed its picture
   checks (a check that judges a picture against its own noise) and timed out; run alone it is the proof.
+
+## Smoke that came out as red discs, a red edge that went black, and a verb's name already taken (v31.0, e5c3, build 24, R24, 11 Dec 2026)
+
+- **three's sprite shader never multiplies a colour by its strength.** `SpriteMaterial.premultipliedAlpha = true` does
+  nothing: sprite.glsl.js has no `premultiplied_alpha_fragment`. With additive (One, One) blending into Spirit Vision's
+  spirit target, every puff added its full colour over its whole disc (the canvas's un-premultiplied texels are white
+  wherever alpha is above zero) while its alpha faded to its edge; the vision then divides colour by alpha, so a faint
+  red edge was laid saturated right out to a hard round rim. The first pictures were bright red discs. Mended by an
+  `onBeforeCompile` that appends `gl_FragColor.rgb *= gl_FragColor.a;` after the shader's last include (and a
+  customProgramCacheKey). Black puffs never showed the fault (0 times anything is 0): a colour that was never anything
+  but black passed every earlier picture.
+- **Spirit Vision lays a colour as it is held, not as the screen shows it.** The vision's composite works in the
+  screen's own values, and a puff's colour arrives in linear values: a gold (0xffc24a) read orange through the vision
+  and gold in the world's own picture. The vision's breath asks for a lighter gold (0xffe49a).
+- **An effect meant to lie over everything is not drawn into the 3D picture.** A red edge drawn as a quad last in the
+  3D picture came out grey, then black: Spirit Vision turns the world's picture into its negative and darkens its own
+  edges after everything is laid, and the pressure (seam 81) pushes the picture in from the edges behind a dark border.
+  The engine's DOM layers (#edgeGlow, seam 56) lie over all of it and under a film's bars. Find the existing layer
+  before drawing one.
+- **Before naming a new kit verb, search for the name.** I wrote "the eighty-seventh seam" as `kit.edge` with its own
+  `function kitEdge`: both names already existed (seam 56, episode 4 chapter 4's gold glow), and the later function
+  and object key would have silently replaced them, breaking that chapter. Caught by a fixture line calling the old
+  signature, before any build. `grep -n "^function kitX\|  x: kitX" src/main.js` first, every time.
+- **Look before it goes live, even under deploy-first.** All three faults were in the pictures taken before the deploy;
+  none would have been seen by a test. Looking is part of making (v26.0).
