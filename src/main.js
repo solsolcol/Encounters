@@ -10943,13 +10943,20 @@ function lifeFrame() {
 /* v27.0 · THE FIFTY-SIXTH SEAM: A GLOW AT THE EDGES OF HIS SIGHT (kit.edge). Chad, 18 Nov: "the entire screen seem to have a
    golden vignette to show the new empowered status". A colour held at the screen's edges, breathing (CSS), under the
    HUD, in the page (so the vision's negative never turns it); shown in play; eased on wall time; kitReset takes it off.
-   `color` [r, g, b], `k` 0..1, `secs` the ease. Never asked, nothing is drawn or run */
-const edgeG = { color: '255,200,90', k: 0, to: 0, secs: 0.8, last: 0, el: null, on: false, sig: '' };
+   `color` [r, g, b], `k` 0..1, `secs` the ease. Never asked, nothing is drawn or run.
+   v31.0 (R24, episode 5 chapter 3's push: "When player gets pushed back, it should have sanity damage, screen shake, red
+   vignette effect"): `cine: true` shows it in a film too (the door's film drives it from its own clock, `secs` a hundredth,
+   so a seek and a skip land on one picture); every call says it again, so a call without it is shown in play only, exactly
+   as before (episode 4 chapter 4's never name it); kitReset takes it off. Over the picture and every pass drawn into it
+   (Spirit Vision's negative and its vignette, the pressure), under a film's bars and fade (z 3, theirs 4): a red drawn
+   into the 3D picture came out grey, then black, under them (build 24's first pictures) */
+const edgeG = { color: '255,200,90', k: 0, to: 0, secs: 0.8, last: 0, el: null, on: false, sig: '', cine: false };
 function kitEdge(o) {
   if (!o) { edgeG.to = 0; return true; }
   if (Array.isArray(o.color)) edgeG.color = o.color.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(255, +v || 0)))).join(',');
   edgeG.to = Math.max(0, Math.min(1, o.k == null ? 1 : (+o.k || 0)));
   if (o.secs != null) edgeG.secs = Math.max(0.01, +o.secs);
+  edgeG.cine = !!o.cine;           // v31.0: a film shows it only when asked
   return true;
 }
 function edgeTick() {
@@ -10957,7 +10964,7 @@ function edgeTick() {
   const el = edgeG.el || (edgeG.el = $('edgeGlow')); if (!el) return;
   const now = performance.now(), dt = edgeG.last ? Math.min(0.25, (now - edgeG.last) / 1000) : 0; edgeG.last = now;
   if (edgeG.k !== edgeG.to) edgeG.k = edgeG.to > edgeG.k ? Math.min(edgeG.to, edgeG.k + dt / edgeG.secs) : Math.max(edgeG.to, edgeG.k - dt / edgeG.secs);
-  const show = edgeG.k > 0.002 && state === 'play';
+  const show = edgeG.k > 0.002 && (state === 'play' || (edgeG.cine && state === 'cine'));
   if (show !== edgeG.on) { edgeG.on = show; el.classList.toggle('hide', !show); }
   if (!show) { if (edgeG.k === 0 && edgeG.to === 0) edgeG.last = 0; return; }
   const sig = edgeG.color + ' ' + edgeG.k.toFixed(2);
@@ -11179,7 +11186,7 @@ function kitReset() {
   visUrge = false;                  // v27.0: nor the eye button still asking
   visStrain = null; visStrainWarn = 0.85;   // v27.0 (seam 59): nor the strain of his sight still drawn
   life.on = false; life.k = 1; life.trail = 1; life.at = null;   // v27.0 (seam 54): nor a life's bar
-  edgeG.to = 0; edgeG.k = 0;                                      // v27.0 (seam 56): nor a glow at the edges
+  edgeG.to = 0; edgeG.k = 0; edgeG.cine = false;                  // v27.0 (seam 56): nor a glow at the edges (v31.0: nor one shown in a film)
   weaponInf = false;                                              // v27.0 (R56): nor a bowl that never empties
   sprayCol = null; sprayScale = 1; if (own.pts) { own.pts.material.size = own.size0 || own.pts.material.size; own.glow.material.size = own.pts.material.size * 2.4; if (own.core) { own.core.material.size = own.pts.material.size * 1.15; own.core.visible = false; } }   // v27.0: nor the water's gold
   sprayHudSync();                   // v27.0: nor its button's
@@ -24458,7 +24465,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                     calls it */
                  clockScale: (s) => { const k = Math.max(0.01, Math.min(1, +s || 1)); clock.setTimescale(k); return k; },
                  /* v27.0 (seams 54 and 56, the water's colour, the eye button's asks): what each holds, for the fixture */
-                 stakes: () => ({ life: { on: life.on, k: life.k, label: life.label }, edge: { k: edgeG.k, to: edgeG.to, color: edgeG.color, on: edgeG.on },
+                 stakes: () => ({ life: { on: life.on, k: life.k, label: life.label }, edge: { k: edgeG.k, to: edgeG.to, color: edgeG.color, on: edgeG.on, cine: edgeG.cine },
                                   spray: { col: sprayCol, scale: sprayScale }, urge: visUrge, strain: visStrain, strainWarn: visStrainWarn,
                                   wave: { on: gwave.on, R: +gwave.R.toFixed(2), M: +gwave.M.toFixed(2) }, show: unl.show ? unl.id : null }),
                  visionAuraNearest: (opts = {}, maxD = 12) => {

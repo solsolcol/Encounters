@@ -202,8 +202,8 @@
       return stubFilm('door', keys, [[0, 'HALL']], (t) => {
         standF(cast.desmond, FL5.x - 0.5, D.z + 3.4, Math.PI - 0.2, t); hideF(cast.pim); hideF(cast.lily);
         /* (R24) his sight forced open on it as it comes out at him; the red edge as it hits; his breath gold at the blow */
-        const visNow = svDoorFilm(t, T, D, [eye0[0], eye0[1], eye0[2] + 0.2]);
-        EDGE.film = true; edgeK(edgeOf(t - T.hit, 0.95), visNow);
+        svDoorFilm(t, T, D, [eye0[0], eye0[1], eye0[2] + 0.2]);
+        EDGE.film = true; edgeK(edgeOf(t - (T.hit + 0.04), 0.95));
         goldFilm(t, T, blowEye, blowAt);
         if (t >= T.zv53e1) back.firstSaid = true;                  // (his line on first seeing it: said here, not again in play)
         cardF(t, RD, sideR); WORLD.doorLed(5, 508, t >= CARD53.beep && t < T.open + 2.6);

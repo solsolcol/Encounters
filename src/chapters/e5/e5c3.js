@@ -7322,7 +7322,10 @@
        blowing effect more golden.": its smoke black and a dark blood red with embers of a brighter red, where it was dark and
        violet; his breath gold, where it was a light blue. His own word, over the rule of v25.5 that a gold glow is Grandmaster
        Pho's alone: this is his breath, asked gold by him) */
-    const ENT_BLACK = 0x000000, ENT_RED = 0x8e0c0c, ENT_EMBER = 0xe0301c, BREATH_GOLD = 0xffc24a;
+    const ENT_BLACK = 0x000000, ENT_RED = 0xb01410, ENT_EMBER = 0xff4a1c, BREATH_GOLD = 0xffc24a;
+    /* (the vision lays a puff's colour as it is held, unconverted for the screen, so its gold is asked lighter to show the same
+       gold: build 24's pictures, BREATH_GOLD read orange through the vision) */
+    const BREATH_GOLD_VIS = 0xffe49a;
     const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3(),
                  gw: null, gold: [] };
     /* (a puff's picture: three ragged wisps, value noise in four octaves under a soft round edge, the shape in the alpha:
@@ -7352,16 +7355,20 @@
       let s = 533; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
       SV.g = new THREE.Group(); SV.g.name = 'the force and his breath in Spirit Vision (R14)'; SV.g.visible = false; world.add(SV.g);
       const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: tx[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
-        /* (R24: each puff's colour laid TRUE, premultiplied by its own strength: unpremultiplied, a faint puff of colour laid its
-           colour at full (the vision divides what is laid by its strength), and the violet's faint edges came out white) */
-        m.toneMapped = false; m.premultipliedAlpha = true; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        /* (R24: each puff's colour laid TRUE, multiplied by its own strength: three's sprite shader never does it (its
+           premultipliedAlpha is not read there), so every puff added its colour at full over its whole disc while its strength
+           faded to its edge, and the vision, dividing the colour by the strength, laid it saturated right out to a hard round
+           edge: build 24's first pictures, bright red discs. The step added after the shader's last) */
+        m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n\tgl_FragColor.rgb *= gl_FragColor.a;'); };
+        m.customProgramCacheKey = () => 'e5c3 sprite laid by its strength';
         m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; m.rotation = q() * Math.PI * 2;
         const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; SV.g.add(sp); return sp; };
-      /* (R24: black and a dark blood red, one puff in five an ember of a brighter red: `c` 0 black, 1 red, 2 ember) */
-      const kindOf = (i) => (i % 5 === 4 ? 2 : i % 2 ? 1 : 0), colOf = [ENT_BLACK, ENT_RED, ENT_EMBER];
+      /* (R24: mostly black, three in ten a blood red, one in ten an ember of a brighter red, smaller: `c` 0 black, 1 red, 2 ember) */
+      const kindOf = (i) => (i % 10 === 9 ? 2 : i % 10 >= 6 ? 1 : 0), colOf = [ENT_BLACK, ENT_RED, ENT_EMBER];
       for (let i = 0; i < 16; i++) { const c = kindOf(i); SV.door.push({ sp: sprite(i, colOf[c]), c, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.2, rot: q() * 6.28 }); }
       for (let i = 0; i < 56; i++) { const c = kindOf(i); SV.wall.push({ sp: sprite(i, colOf[c]), c, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.8, rot: q() * 6.28, sw: q() }); }
-      for (let i = 0; i < 14; i++) SV.breath.push({ sp: sprite(i, BREATH_GOLD), u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
+      for (let i = 0; i < 14; i++) SV.breath.push({ sp: sprite(i, BREATH_GOLD_VIS), u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
     }
     svMake();
     /* (R24) HIS BREATH OUT OF SPIRIT VISION: puffs of the same gold in the world's own picture, its light ADDED (never through
@@ -7445,22 +7452,19 @@
         if (shut) svPut(f, D.x - 0.04 - 0.1 * f.w * u, 0.04 + (0.08 + 0.5 * f.v) * u, D.z + (f.u - 0.5) * 0.8, (0.16 + 0.24 * u) * DSZ[f.c], k * env * DAS[f.c] * (1 - 0.5 * f.v * u), rot, v);
         else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * DSZ[f.c], k * env * DAO[f.c], rot, v);
       }
-      if (SVF.door) { const br = 0.8 + 0.2 * Math.sin(t * 1.7);
-        if (shut) { SVF.door.position.set(D.x - 0.03, 0.1, D.z); SVF.door.scale.set(0.12, 0.16 * br, 0.5); SVF.fxDoor.set('uAlpha', 0.5 * k); }
-        else { SVF.door.position.set(D.x + 0.4, 1.05, D.z); SVF.door.scale.set(0.26, 0.8 * (0.95 + 0.05 * br), 0.36); SVF.fxDoor.set('uAlpha', 0.8 * br * k); }
-        SVF.door.visible = k > 0.01; }
+      /* (R24: "Its current shape is weird": the hard-edged egg the vision's own spirit drew in the doorway, photographed, was it;
+         kept registered, so the vision still draws its spirits' layer (R14: it draws it only while one is registered), never
+         drawn) */
+      if (SVF.door) SVF.door.visible = false;
     }
     /* THE THING ITSELF (R22; R24: "some sort of red and black smoke entity. Its current shape is weird."): a column of churning
-       smoke a little taller than a man, narrow at its foot and its head and widest at its middle, black and a dark blood red
-       with embers in it, every puff rising and turning about its middle; deep in it a small soft red glow (the vision's own
-       spirit: R14, the vision draws its layer only while one is registered). `at` where it stands ({ x, z }), k its strength
-       (0..1), s how wide (1 a man's; the door's film widens it as it rushes the lens) */
-    const ESZ = [1, 1.2, 0.55], EAW = [0.8, 0.62, 0.66];
+       smoke a little taller than a man, narrow at its foot and its head and widest at its middle, black with a blood red
+       through it and embers of a brighter red, every puff rising and turning about its middle. `at` where it stands
+       ({ x, z }), k its strength (0..1), s how wide (1 a man's; the door's film widens it as it rushes the lens) */
+    const ESZ = [1, 1.1, 0.45], EAW = [0.78, 0.6, 0.72];
     function entityAt(at, k, t, v, s = 1) {
       const on = !!at && k > 0.01;
-      if (SVF.wall) { SVF.wall.visible = on;
-        if (on) { const br = 0.85 + 0.15 * Math.sin(t * 4.3);
-          SVF.wall.position.set(at.x, 1.12, at.z); SVF.wall.scale.set(0.2 * s * br, 0.56, 0.18 * s); SVF.fxWall.set('uAlpha', Math.min(1, k) * 0.85); } }
+      if (SVF.wall) SVF.wall.visible = false;                    // (its egg never drawn: kept registered only, as the door's above)
       for (const f of SV.wall) {
         if (!on) { f.sp.visible = false; continue; }
         const u = ((t / (1.4 + 0.6 * f.sw) + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 0.7);
@@ -7502,37 +7506,23 @@
     function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false; }
 
     /* ================================================================ R24: THE PUSH FELT ("When player gets pushed back, it should
-       have sanity damage, screen shake, red vignette effect"). THE RED EDGE: red closing in from the picture's edges, the last
-       thing drawn in the 3D picture (a quad laid straight onto the screen, whatever the lens: no light, v9.4), on the vision's
-       own layer while his sight is open (there its colour is laid over the vision's negative, which would turn it grey) and on
-       the world's otherwise; k its strength, in play on wall time (edgeHit), in the door's film a function of its clock
-       (c_yfilm.js: EDGE.film while it lays it). THE SHAKE: his look rolled and tipped by a dying tremor, laid on as deltas and
+       have sanity damage, screen shake, red vignette effect"). THE RED EDGE: red closing in from the screen's edges (kit.edge);
+       k its strength, in play on wall time (edgeHit), in the door's film a function of its clock (c_yfilm.js: EDGE.film while
+       it lays it). THE SHAKE: his look rolled and tipped by a dying tremor, laid on as deltas and
        taken off again (v11.1: his look stays his), in play only (a film shakes its own lens after its track: c_yfilm.js) */
-    const EDGE = (() => {
-      const mat = new THREE.ShaderMaterial({
-        uniforms: { uK: { value: 0 }, uC: { value: new THREE.Color(0x9a0a08) } },
-        vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-        fragmentShader: 'uniform float uK; uniform vec3 uC; varying vec2 vUv; void main() { vec2 p = (vUv - 0.5) * 2.0; float r = length(p * vec2(1.0, 1.08)); float e = smoothstep(0.32, 1.32, r); float a = clamp(e * (0.55 + 0.45 * e) * uK, 0.0, 0.9); gl_FragColor = vec4(uC * a, a); }',
-        transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false });
-      mat.blending = THREE.CustomBlending; mat.blendEquation = THREE.AddEquation;
-      mat.blendSrc = THREE.OneFactor; mat.blendDst = THREE.OneMinusSrcAlphaFactor; mat.blendSrcAlpha = THREE.OneFactor; mat.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
-      m.name = 'the red edge (R24)'; m.frustumCulled = false; m.renderOrder = 10000; m.visible = false; world.add(m);
-      return { m, mat, t: -1, peak: 0, film: false };
-    })();
-    /* (`vis`: whether his sight is open, where the caller knows it: the door's film, from its own clock; else read) */
-    function edgeK(k, vis) {
-      const on = k > 0.003; EDGE.mat.uniforms.uK.value = on ? k : 0; EDGE.m.visible = on;
-      if (on && ctx.visionLayer != null) {
-        if (vis === undefined) { const v = kit && kit.vision ? kit.vision() : null; vis = !!(v && v.r > 0.01); }
-        EDGE.m.layers.set(vis ? ctx.visionLayer : 0); }
-    }
+    /* (the red edge is the engine's glow at the edges of his sight, kit.edge (the fifty-sixth seam, episode 4 chapter 4's gold),
+       in a blood red, shown in a film too where asked (`cine`, v31.0): over the picture and every pass drawn into it. First
+       built as a quad in the 3D picture, photographed: under Spirit Vision's negative and its vignette, and under the
+       pressure's dark edge, it came out grey and then black) */
+    const EDGE = { t: -1, peak: 0, film: false, k: 0 }, EDGE_RED = [160, 10, 6];
+    function edgeK(k) { EDGE.k = k > 0.003 ? k : 0; if (!kit || !kit.edge) return;
+      if (EDGE.k > 0) kit.edge({ color: EDGE_RED, k: EDGE.k, secs: 0.01, cine: true }); else kit.edge(null); }
     function edgeHit(peak) { EDGE.t = 0; EDGE.peak = peak; }
     /* its shape in time: up in 0.08 s, down over the next 0.92 */
     const edgeOf = (t, peak) => t < 0 ? 0 : t < 0.08 ? peak * t / 0.08 : t < 1.0 ? peak * Math.pow(1 - (t - 0.08) / 0.92, 1.6) : 0;
     function edgeTick(wdt, st) {
-      if (st === 'cine') { if (!EDGE.film && (EDGE.t >= 0 || EDGE.m.visible)) { EDGE.t = -1; edgeK(0); } return; }   // (a film lays its own, or none)
-      if (EDGE.t < 0) { if (EDGE.m.visible) edgeK(0); return; }
+      if (st === 'cine') { if (!EDGE.film && (EDGE.t >= 0 || EDGE.k > 0)) { EDGE.t = -1; edgeK(0); } return; }   // (a film lays its own, or none)
+      if (EDGE.t < 0) { if (EDGE.k > 0) edgeK(0); return; }
       if (st === 'play') EDGE.t += Math.min(0.1, wdt);
       edgeK(edgeOf(EDGE.t, EDGE.peak)); if (EDGE.t >= 1.0) EDGE.t = -1;
     }
@@ -8098,8 +8088,8 @@
       return stubFilm('door', keys, [[0, 'HALL']], (t) => {
         standF(cast.desmond, FL5.x - 0.5, D.z + 3.4, Math.PI - 0.2, t); hideF(cast.pim); hideF(cast.lily);
         /* (R24) his sight forced open on it as it comes out at him; the red edge as it hits; his breath gold at the blow */
-        const visNow = svDoorFilm(t, T, D, [eye0[0], eye0[1], eye0[2] + 0.2]);
-        EDGE.film = true; edgeK(edgeOf(t - T.hit, 0.95), visNow);
+        svDoorFilm(t, T, D, [eye0[0], eye0[1], eye0[2] + 0.2]);
+        EDGE.film = true; edgeK(edgeOf(t - (T.hit + 0.04), 0.95));
         goldFilm(t, T, blowEye, blowAt);
         if (t >= T.zv53e1) back.firstSaid = true;                  // (his line on first seeing it: said here, not again in play)
         cardF(t, RD, sideR); WORLD.doorLed(5, 508, t >= CARD53.beep && t < T.open + 2.6);

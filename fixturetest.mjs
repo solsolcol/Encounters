@@ -2216,6 +2216,20 @@ K.fadeColour = await p.evaluate(() => { const e = window.__enc, el = document.ge
   && await p.evaluate(() => { const F = window.__fc, el = document.getElementById('cineFade');
     return F.inline0 === '' && F.white >= 1 && F.whiteWrong === 0 && F.black >= 1 && F.blackWrong === 0
       && el.style.background === '' && getComputedStyle(el).backgroundColor === 'rgb(0, 0, 0)'; });
+/* v31.0 · THE FIFTY-SIXTH SEAM's `cine` (R24, episode 5 chapter 3's push): a glow at the edges held WITHOUT it is never shown
+   in a film, as it never was (the check that the flag discriminates); held WITH it, it is shown through the film; the
+   reset takes the flag off (stakesClearedByReset) */
+for (const [name, cineOn] of [['edgeCineOff', false], ['edgeCineOn', true]]) {
+  K[name] = await p.evaluate((cineOn) => { const e = window.__enc, el = document.getElementById('edgeGlow'); window.__ecDone = null; window.__ec = { cine: 0, shown: 0 };
+    e.kit.edge({ color: [160, 10, 6], k: 0.9, secs: 0.01, cine: cineOn });
+    const ok = e.kit.film('lay', { onDone: () => { window.__ecDone = true; e.kit.fade(0, 0.3); } });
+    const f = () => { if (e.getState() === 'cine') { window.__ec.cine++; if (!el.classList.contains('hide')) window.__ec.shown++; } if (!window.__ecDone) requestAnimationFrame(f); };
+    requestAnimationFrame(f); return ok; }, cineOn)
+    && await until(() => window.__ecDone === true && window.__enc.getState() === 'play', 60000).then(() => true, () => false)
+    && await p.evaluate((cineOn) => { const C = window.__ec, e = window.__enc; e.kit.edge(null); console.log('edgeCine', JSON.stringify({ cineOn, C, cineFlag: e.stakes().edge.cine }));
+      return C.cine >= 3 && (cineOn ? C.shown >= C.cine - 2 : C.shown === 0); }, cineOn);
+  await until(() => document.getElementById('edgeGlow').classList.contains('hide') && window.__enc.stakes().edge.k === 0, 20000).catch(() => {});
+}
 /* v28.0 · THE SEVENTY-THIRD SEAM — a film laid at its first instant (`layFirst`). Asked for with it, the fixture's `lay`
    film's first track (the drum turned to 0.9) stands the moment kit.film returns; asked for without it, the drum stands
    as play left it until the film's first frame is drawn (absent = unchanged: the check that it discriminates); each
@@ -4124,7 +4138,7 @@ K.rainClearedByReset = await p.evaluate(() => { const w = window.__enc.wxState()
 K.lensClearedByReset = await p.evaluate(() => { const l = window.__enc.lens(); return l.took === false && l.fov === 72; });               // v26.0 (S47)
 K.hushClearedByReset = await p.evaluate(() => { const h = window.__enc.hush(); return h.k === 0 && h.wired === false; });                 // v26.0 (S48)
 K.barClearedByReset = await p.evaluate(() => window.__enc.kitBar() === null);                                                       // v27.0 (S52)
-K.stakesClearedByReset = await p.evaluate(() => { const q = window.__enc.stakes(); return q.life.on === false && q.edge.to === 0 && q.edge.k === 0 && q.spray.col === null && q.spray.scale === 1 && q.urge === false && q.wave.on === false && q.show === null; });   // v27.0 (S54, S56, S55, S57)
+K.stakesClearedByReset = await p.evaluate(() => { const q = window.__enc.stakes(); return q.life.on === false && q.edge.to === 0 && q.edge.k === 0 && q.edge.cine === false && q.spray.col === null && q.spray.scale === 1 && q.urge === false && q.wave.on === false && q.show === null; });   // v27.0 (S54, S56, S55, S57)
 K.pressClearedByReset = await p.evaluate(() => { const q = window.__enc.press(); return q.k === 0 && q.to === 0 && q.cine === false && q.tex === false && q.beat === 0
   && q.tint === null && q.beatK === 0.15 && q.flare === 0; });   // (v29.0, R105: and its tint, beat and flare)   // v29.0 (seam 81)
 K.glowClearedByReset = await p.evaluate(() => !document.body.classList.contains('wpnGlow') && window.__enc.weaponGlowOn() === false);   // v27.0 (seam 67)
