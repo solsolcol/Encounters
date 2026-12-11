@@ -10481,6 +10481,30 @@ What the baseline contains, by release:
   picture): laid "between the doors" by walking the openings in the bays' order, from the lift down, while the walk went
   up from the far end; sorted now. R19, "your comprehensive debugging always still end up with these bloody obvious
   issues": the misses, why each was missed and what now catches it, in docs/V31.0-E5C3-CODEREVIEW.md's last section.
+  Builds 20 to 22 (11 Dec 2026): his R20 to R22, from build 19. Build 20 (`6b1c003c395154e6e12ade4e`): "The room keys, can
+  remove the actual key and treat it as a tappable card. Just remove the key part and keep the rest of the model": the
+  brass key off 508's red tag, the tag and its ring kept as the card; every room door given a card lock (a brushed plate
+  round the lever, the reader's dark glass, its lamp), and 508's film opens on the card floating up to the reader, the
+  beep, the lamp green, the lock's motor and bolt, the lever, the door (its door now at 2.55 s); a card's soft tap where
+  keys jingled (endings A and B, Desmond handing his over), the old key sound retired. The mist "move and slight swirl
+  around ... Clouds can also move too": each haze and cloud sheet read twice through a slow warp that turns on the clock
+  and blended, so it curls, thickens and thins as it slides; the haze drifting two and a half times faster, the clouds
+  about seven (measured: a fifth of the window's picture changes every 4 s). His line in his room, as he wrote it, a
+  moment into play ("Finally back in my room, time to take a shower and turn in early tonight..", its F capitalised), the
+  banging held until it is said. Desmond "need to run faster not walk": Meshy's Run_02 on his own rig, paced from its own
+  planted foot (4.0 m/s; 3.5 along the corridor), his solid and his wait for the player kept. Build 21
+  (`6b1c05fe1b9f6235dc5427d9`): BACK AWAY was "not really a game" (R21); of three options put to him he picked "Look, blow,
+  back away" (R22): the force shows itself at random spots down the corridor, closer each time, seen through Spirit
+  Vision (a tall dark shape edged in violet with its smoke) and, without it, heard from where it is and seen in the tube
+  flickering over it; BLOW throws it back only when he sees it, faces it and it is close, and a blow that fails says why;
+  reaching him it shoves him and costs Sanity; the eye tires in 9 s, so he looks, blows, closes it and moves; the
+  briefing's words and its looping picture made again. Build 22 (`6b1c0c4873111ba2e1f939f0`): build 21's phone
+  play-through by real touches opened the eye 0 times in 119 taps: a tap on the eye while the other thumb holds the stick
+  makes no click, so the ENGINE's eye is now pressed as a finger comes down, its click after that the same press
+  (fixturetest visionDownOnce); the spots a share of the way to the doorway (build 21 began 2.2 m from the door and its
+  first spots all fell on the doorway, already in reach), facing within 45 degrees; the card held low enough on the
+  reader for its lamp to show. Found by build 21's phone pictures and mended in source for the next build: the engine
+  threw "−0" for every sliver of a sanity drain (the eye's strain past full, from episode 4 chapter 4 on).
 
 ## The sheet, version by version
 

@@ -4031,40 +4031,53 @@
        under by the town (their feet the brighter). White, each coloured by its material; one drawing of each, shared by
        every layer and every window (a clone shares its picture: one upload) */
     let hazeC = null, cloudC = null;
+    /* (R23, his words: "Why does the mist have such clear edges", his picture ringing the clouds over the town. R16 drew the
+       haze as 420 flat ellipses, each with a falling edge only a few pixels tall, and the clouds as round lumps stacked into
+       banks: stacked edges make outlines, scalloped tops on the clouds, streaks in the haze, and no real mist or cloud has
+       one. Both are now ONE FIELD OF SOFT NOISE (value noise in four octaves, wider than tall, tiling round the sheet, its
+       lattice seeded), its density eased in and out so nowhere is there a line, laid under each sheet's own vertical shape)
+       `per`: lattice cells across and up for each octave, and its weight; `lo`..`hi` the noise read as nothing..full;
+       `top` alpha at full; `shape(v)` the sheet's vertical shape, v 0 at the picture's top; `lit(v)` its brightness */
+    const SHEAR = [0.0, 0.55, -0.45, 0.35];
+    function wNoiseSheet(seed, W, H, per, lo, hi, top, shape, lit) {
+      const [c, x] = wCanvas(W, H), r = rng(seed), im = x.createImageData(W, H), D = im.data;
+      const lat = per.map(([gx, gy]) => { const A = new Float32Array(gx * (gy + 1)); for (let i = 0; i < A.length; i++) A[i] = r(); return A; });
+      const wsum = per.reduce((t, q) => t + q[2], 0), sm = (t) => t * t * (3 - 2 * t);
+      for (let j = 0; j < H; j++) {
+        const v = (j + 0.5) / H, sh = shape(v), L = Math.round(255 * lit(v));
+        for (let i = 0; i < W; i++) {
+          const o = (j * W + i) * 4; D[o] = D[o + 1] = D[o + 2] = L;
+          if (sh <= 0) { D[o + 3] = 0; continue; }
+          const u = (i + 0.5) / W; let n = 0;
+          for (let k = 0; k < per.length; k++) {
+            /* (each octave's lattice sheared at its own slant, so no octave's cells line up with another's or with the picture's
+               sides: value noise on a square lattice shows square patches, the preview of this recipe had them; a shear by the
+               row keeps the sheet tiling round) */
+            const gx = per[k][0], gy = per[k][1], A = lat[k], Y = v * gy, X = u * gx + SHEAR[k % 4] * Y + gx * 8, x0 = Math.floor(X), y0 = Math.floor(Y);
+            const fx = sm(X - x0), fy = sm(Y - y0), xa = x0 % gx, xb = (x0 + 1) % gx, r0 = y0 * gx, r1 = (y0 + 1) * gx;
+            const a = A[r0 + xa] + (A[r0 + xb] - A[r0 + xa]) * fx, b = A[r1 + xa] + (A[r1 + xb] - A[r1 + xa]) * fx;
+            n += per[k][2] * (a + (b - a) * fy);
+          }
+          const d = Math.max(0, Math.min(1, (n / wsum - lo) / (hi - lo)));
+          D[o + 3] = Math.round(255 * top * sm(d) * sh);
+        }
+      }
+      x.putImageData(im, 0, 0);
+      return c;
+    }
+    const sm01 = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
     function wHaze() {
       if (hazeC) return hazeC;
-      const W = 1024, H = 256, [c, x] = wCanvas(W, H), r = rng(53161);
-      /* (its drifts gathered a quarter to two fifths of the way up: the sheet's own foot and top both soft, so neither edge is
-         ever a line; build 19's first cut drew its feet as straight bars over the hills) */
-      for (let i = 0; i < 420; i++) {
-        const v = Math.min(0.95, Math.max(0.05, 0.32 + (r() + r() + r() - 1.5) * 0.28)), cy = H * (1 - v), cx = r() * W, rx = 50 + r() * 170, ry = 8 + r() * 30, a = 0.08 + r() * 0.14;
-        for (const ox of [-W, 0, W]) { x.save(); x.translate(cx + ox, cy); x.scale(1, ry / rx);
-          const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-          x.fillStyle = g; x.fillRect(-rx, -rx, rx * 2, rx * 2); x.restore(); }
-      }
-      x.globalCompositeOperation = 'destination-in';
-      const gg = x.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, 'rgba(0,0,0,0)'); gg.addColorStop(0.35, 'rgba(0,0,0,0.45)'); gg.addColorStop(0.62, 'rgba(0,0,0,1)'); gg.addColorStop(0.78, 'rgba(0,0,0,1)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = gg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
-      return (hazeC = c);
+      /* (the haze thickest from three fifths to four fifths of the way down, gone at its top and its foot, as R16 placed it:
+         each sheet's thick part between the ridge of the roofs across the lane and the hills' feet) */
+      return (hazeC = wNoiseSheet(53161, 1024, 256, [[4, 2, 0.5], [8, 4, 0.27], [16, 8, 0.15], [32, 16, 0.08]], 0.30, 0.78, 0.92,
+        (v) => sm01(v / 0.62) * 0.55 + sm01((v - 0.35) / 0.3) * 0.45 - sm01((v - 0.8) / 0.2), () => 1));
     }
     function wCloud() {
       if (cloudC) return cloudC;
-      const W = 2048, H = 512, [c, x] = wCanvas(W, H), r = rng(53162);
-      /* banks along a few rows, each a run of soft lumps, their feet flatter and brighter than their tops */
-      for (let b = 0; b < 22; b++) {
-        const by = H * (0.22 + 0.62 * r()), bx = r() * W, len = 160 + r() * 520, n = 14 + Math.floor(r() * 26), th = 18 + r() * 46;
-        for (let i = 0; i < n; i++) {
-          const cx = bx + (r() - 0.5) * len, cy = by - Math.pow(r(), 1.4) * th, rx = 30 + r() * 90, ry = rx * (0.35 + r() * 0.3), a = 0.10 + r() * 0.16;
-          for (const ox of [-W, 0, W]) { x.save(); x.translate(cx + ox, cy); x.scale(1, ry / rx);
-            const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); g.addColorStop(0.6, `rgba(255,255,255,${(a * 0.45).toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-            x.fillStyle = g; x.fillRect(-rx, -rx, rx * 2, rx * 2); x.restore(); }
-        }
-      }
-      /* gone toward its top and its foot (the sheet's edges never seen as edges) */
-      x.globalCompositeOperation = 'destination-in';
-      const gg = x.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, 'rgba(0,0,0,0)'); gg.addColorStop(0.2, 'rgba(0,0,0,0.9)'); gg.addColorStop(0.8, 'rgba(0,0,0,1)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = gg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
-      return (cloudC = c);
+      /* (gone toward its top and its foot; a little brighter low, lit from under by the town) */
+      return (cloudC = wNoiseSheet(53162, 1024, 256, [[5, 3, 0.5], [10, 6, 0.27], [20, 12, 0.15], [40, 24, 0.08]], 0.40, 0.74, 0.62,
+        (v) => sm01(v / 0.28) * sm01((1 - v) / 0.25), (v) => 0.72 + 0.28 * v));
     }
     /* a sheet on a curve `R` round the point (cx, cz), over `span` radians about `phi`, from y0 to y1, its picture `rep`
        times round; drawn in its own order, never writing depth, beyond the fog (its own haze is its colour); `drift` the
@@ -4075,7 +4088,9 @@
        through its own wave of the picture's place that turns on the clock (its curl along the sheet and its rise and fall
        up it), the second sliding against the first, the two blended by a weight that wanders along the sheet and in
        time: the mist curls, thickens and thins as it slides, never one picture sliding whole. Three's own map chunk
-       otherwise (no video decode here). The clock a sheet is given is mistAt's */
+       otherwise (no video decode here). The clock a sheet is given is mistAt's. (R23: the two readings are BLENDED, a little
+       thickened; build 20 to 22 took the denser of the two where they met, and a max leaves a crease, an edge, wherever two
+       smooth fields cross) */
     const SWIRL53 = [
       '#ifdef USE_MAP',
       '  vec2 s0 = vMapUv;',
@@ -4085,7 +4100,7 @@
       '  vec4 tb = texture2D(map, s0 + vec2(0.413 - uDir * uT * 0.004, 0.0) + uAmp * w2);',
       '  float mx = 0.5 + 0.38 * sin(uT * 0.11 + s0.x * 4.0);',
       '  vec4 sampledDiffuseColor = mix(ta, tb, mx);',
-      '  sampledDiffuseColor.a = max(sampledDiffuseColor.a, 0.72 * max(ta.a, tb.a));',
+      '  sampledDiffuseColor.a = min(1.0, sampledDiffuseColor.a * 1.18);',
       '  diffuseColor *= sampledDiffuseColor;',
       '#endif'].join('\n');
     function hazeSheet(G, name, canvas, cx, cz, R, phi, span, y0, y1, rep, color, opacity, order, drift) {

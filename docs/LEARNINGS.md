@@ -9840,3 +9840,25 @@ always still end up with these bloody obvious issues". All four were there to be
   the ANGLE it is seen at from the window (thick between that ridge and the hills' feet), it showed; its feet then stood
   as straight bars over the hills until the sheet's picture faded at both edges. Both cuts were refused by their own
   pictures, laid beside the live build's at full size, before anything went live.
+
+## A game played under a held stick, a pick that rewrites the hand's work, and a test run beside another (v31.0, e5c3, builds 20 to 22, 11 Dec 2026: R20 to R22)
+
+- **A minigame whose play needs a HUD button while the stick is held is proved by MULTI-TOUCH, the day it is built.** R22's
+  BACK AWAY asks the eye to be opened while he backs away; the engine's eye answered only its click, and a browser makes
+  no click of a tap made while another finger is on the glass. The desktop check (the keys) and the briefing passed; the
+  phone's real-touch play-through opened the eye 0 times in 119 taps. The fix is the one BLOW had (R14): pressed as the
+  finger comes down, the click after it the same press, a mouse's click as before (fixturetest visionDownOnce). The torch
+  and the bag still answer their clicks only: listed for Chad.
+- **A probe that reads, then touches, is late on a slow box.** The same play-through counted 74 BLOW taps and 1 throw:
+  each read went stale before its tap landed. A focused probe reading the game's own distance and tapping at once threw
+  6 of 6. A low count from a slow driver is a lead about the driver until the mechanism is read tap by tap.
+- **The chapter's sound picker rewrites what the hand put in its table.** pick.py makes picks.json again from the
+  measures: it dropped two music pieces' splices (R14's lengthening), un-retired the lesson card's piece and lost a sound's
+  hand-made cut; rows.py dropped two rows' notes. A new sound is picked with a copy of the table kept and every OTHER
+  entry put back from it, and the diff read before anything is encoded.
+- **A sliver of a loss was thrown as "−0".** The kit's award threw Math.round of every sanity loss as a number off the bar;
+  the eye's strain past full drains a sliver a frame, so a "−0" flew every frame (since episode 4 chapter 4). Seen only in
+  the phone pictures of the new minigame: slivers are now gathered into whole points, and every loss of half a point or
+  more is thrown exactly as before.
+- **fixturetest runs ALONE, and that includes my own quick probes.** Run beside two phone probes it failed its picture
+  checks (a check that judges a picture against its own noise) and timed out; run alone it is the proof.

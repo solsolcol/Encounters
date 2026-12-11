@@ -1933,7 +1933,13 @@ lift stands open, so "Get in the lift" is not pressed under a shove); build 19 (
 R19, Desmond at his take's own walking pace and solid in play, his walk waiting for the player; his 19 lines said again on
 eleven_v4 so he is one voice, measured by tools/voiceid.py; four layers of night haze and two of drifting cloud in the
 town through every window; the banging at 8 s; the corridors' rail no longer across every doorway; what the R14 debug
-missed and why, in its code-review record's last section).
+missed and why, in its code-review record's last section); build 20 (deploy `6b1c003c395154e6e12ade4e`: R20, the room key
+a card, a card lock on every door, tapped in 508's film with its beep and green lamp; the town's mist curling and drifting,
+the clouds moving; his line in his room before the knock; Desmond runs); build 21 (deploy `6b1c05fe1b9f6235dc5427d9`:
+R21/R22, BACK AWAY made again as his pick "Look, blow, back away": the force shows itself closer each time, seen through
+Spirit Vision, thrown back by BLOW only when seen, faced and close); build 22 (deploy `6b1c0c4873111ba2e1f939f0`: AN
+ENGINE CHANGE, the eye pressed as a finger comes down, as a tap on it while the other thumb holds the stick made no
+click; the spots spaced near the door; the card's lamp seen).
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
