@@ -8721,7 +8721,9 @@
       ];
       return stubFilm('endA', keys, [[0, 'LOBBY'], [T.r214, 'ROOM'], [T.window, 'ROOM'], [T.dawn, 'DAWN']], (t) => {
         if (t < T.r214) {
-          talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53A1', 'pm53A2']);
+          /* (in her rest take, as in B and D: in her talking take her right elbow went 3.2 and 3.8 cm into her side at the
+             counter, the arm measure on build 29 at 7.0 and 14.0 s, phone and desktop) */
+          talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53A1', 'pm53A2'], { talk: null });
           /* (Desmond at the counter beside him, turned to it; to him on the cut that goes to him) */
           talkF(cast.desmond, DS.x, DS.z, t < T.ds53A1 ? -Math.PI / 2 : faceTo(DS.x, DS.z, ZA[0], ZA[2]), t, T, ['ds53A1'], { talk: null });
         } else if (t < T.window) {
@@ -8746,7 +8748,7 @@
       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, TVZ = Z - 4.0;
       const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.12, z: Z - 4.32 };
       const ROOM = [FL3.x + 3.3, EYE, FL3.z - 3.2], ROOMat = [FL3.x + 3.6, 0.6, FL3.z - 4.6];
-      const DOOR = [FL3.x + 1.55, EYE, FL3.z + doorZ(1)], LY = { x: FL3.x + 0.12, z: FL3.z + doorZ(1) + 0.1 };
+      const DOOR = [FL3.x + 1.55, EYE, FL3.z + doorZ(1)], LY = { x: FL3.x + 0.12, z: FL3.z + doorZ(1) + 0.1 }, LYCUT = T.ly53B2 - 0.1;
       /* (the two on the sofa seen along it from its end, so both stand in a phone's narrow frame: from in front of it they
          stood a metre and more apart across his sight, a sliver at each edge; Pim beside him for her line) */
       const SOFA = { lily: { x: X + 1.86, z: TVZ - 0.55 }, desmond: { x: X + 1.86, z: TVZ + 0.55 } }, PIMs = { x: X + 3.45, z: TVZ + 1.6 };
@@ -8776,7 +8778,10 @@
         keyAt(T.phone, 'phone', ROOM, ROOMat, { cut: true, fp: 58, fd: 50 }),
         /* (Lily standing is seen from the chest up: on her body every standing take, Idle_3, the talking one and the walk,
            holds a hand 3 to 9 cm inside her hip or thigh: tools/probes/e5c3arms.mjs RUN=lab; R7, R17) */
-        keyAt(T.ly53B2 - 0.7, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.02), { cut: true, fp: 28, fd: 24, hold: [headAt('lily', LY.x, LY.z, 0, 0.14)] }),
+        /* (cut to her as she begins her line, LYCUT: before it, in her rest take, her head stood 6 cm aside and touched the
+           frame's edge, the measure on build 29 at 23.5 s; a wider lens showed her arm sunk in her side at the frame's corner
+           and an aim moved aside took her talking head to the other edge, build 30's measures: the shot as it was, cut later) */
+        keyAt(LYCUT, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.02), { cut: true, fp: 28, fd: 24, hold: [headAt('lily', LY.x, LY.z, 0, 0.14)] }),
         keyAt(T.lobby, 'sofaLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.21, 'sofaLily', [LYs[0] - 0.15, LYs[1], LYs[2] + 0.04], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.2, 'pim', SIT, headAt('pim', PIMs.x, PIMs.z, -0.02, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]))] }),
@@ -8792,24 +8797,26 @@
         keyAt(T.zv53B2, 'street', DAWN, [X - 6.0, 1.7, Z + 8.5], { cut: true, fp: 60, fd: 50 }),
         keyAt(T.end, 'street', [DAWN[0] - 0.3, DAWN[1], DAWN[2] + 0.1], [X - 6.0, 1.8, Z + 8.5], { fp: 58, fd: 48 })
       ];
-      return stubFilm('endB', keys, [[0, 'LOBBY'], [T.phone, 'ROOM'], [T.ly53B2 - 0.7, 'HALL'], [T.lobby, 'LOBBY'], [T.dawn, 'DAWN']], (t) => {
+      return stubFilm('endB', keys, [[0, 'LOBBY'], [T.phone, 'ROOM'], [LYCUT, 'HALL'], [T.lobby, 'LOBBY'], [T.dawn, 'DAWN']], (t) => {
         /* (R40: the lift the two seated arms need is read in the film's first black, long before the lobby: never a hitch on
            screen. It poses them while they are hidden; their own frame poses them again after) */
         if (t < 0.6) for (const P of [cast.desmond, cast.lily]) if (P && P.ready && P.acts && P.acts.Chair_Sit_Idle_M) seatLiftOf(P, 'Chair_Sit_Idle_M');
         hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
-        if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53A1']); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
-        else if (t < T.lobby && t >= T.ly53B2 - 0.7) talkF(cast.lily, LY.x, LY.z, faceTo(LY.x, LY.z, DOOR[0], DOOR[2]), t, T, ['ly53B2']);
+        /* (Pim speaks in her rest take here, as in D: in her talking take her right elbow went 1.9 cm into her side at the
+           counter and 8.5 cm by the sofas, the arm measure on build 29 at 7.0 and 33.0 s, phone and desktop) */
+        if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53A1'], { talk: null }); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
+        else if (t < T.lobby && t >= LYCUT) talkF(cast.lily, LY.x, LY.z, faceTo(LY.x, LY.z, DOOR[0], DOOR[2]), t, T, ['ly53B2']);
         else if (t >= T.lobby && t < T.dawn) {
           talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
           talkF(cast.desmond, SOFA.desmond.x, SOFA.desmond.z, Math.PI / 2, t + 2.1, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
-          if (t < T.whisper) talkF(cast.pim, PIMs.x, PIMs.z, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]), t, T, ['pm53B1']);
+          if (t < T.whisper) talkF(cast.pim, PIMs.x, PIMs.z, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]), t, T, ['pm53B1'], { talk: null });
         } else if (t >= T.dawn && t < T.zv53B2) {
           talkF(cast.lily, LYd.x, LYd.z, faceTo(LYd.x, LYd.z, DAWN[0], DAWN[2]), t, T, ['ly53B3']);
           talkF(cast.desmond, DSd.x, DSd.z, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]), t, T, []);
         }   /* (the street at dawn, his last words over it, is the street alone: from where he stands Desmond stood cut in half at
                a desktop's right edge, staring into the lens) */
         /* his phone, in his new room: his message typed and sent, the group's answers, the two voice notes playing */
-        if (t >= T.phone && t < T.ly53B2 - 0.7) {
+        if (t >= T.phone && t < LYCUT) {
           /* (R31: his longer message typed over 2.15 s, as long as the phone's keyboard is heard (u53tap, 2.2 s): build 24
              typed 46 letters in 1.3 s under a 2.5 s sound; the group's answers each 0.8 s later, after it is sent) */
           const sent = T.phone + 2.55, msgs = [];
@@ -8823,7 +8830,7 @@
         } else chatOff();
         /* (R29) his gold breath over Desmond, then over Lily (the door film's own, goldFilm), each in that one's single */
         if (t < BLOW2) goldFilm(t, T, goldDS[0], goldDS[1]); else goldFilm(t, { blow: BLOW2 }, goldLY[0], goldLY[1]);
-        WORLD.doorOpen(3, 304, t >= T.ly53B2 - 0.7 && t < T.lobby ? 1 : 0);
+        WORLD.doorOpen(3, 304, t >= LYCUT && t < T.lobby ? 1 : 0);
         WORLD.fanAt(t); WORLD.clock(t < T.dawn ? '01:05' : '06:20');
       });
     }
@@ -8878,8 +8885,10 @@
       /* (the fifth floor's car read from its own film place: CAR here is the lobby lift's station, whose z1 is no number:
          build 29's first pictures had no camera at all in these shots) */
       const CZ1 = FP.car5.eye[2] + 0.45, C5 = [FL5.x - 0.05, EYE, CZ1 - 0.5], C5at = [FL5.x + 0.05, 1.45, FL5.z + COR.ze + 2.0];
-      const W1 = [FL5.x + 0.12, EYE, FL5.z + COR.zl - 1.0], W2 = [FL5.x + 0.18, EYE, FL5.z + COR.zl - 3.1];
-      const N0 = [FL5.x + 0.05, EYE, D.z + 4.2], N1 = [FL5.x + 0.3, EYE, D.z + 1.6], IN0 = [D.x - 0.33, EYE, D.z + 0.12];
+      /* (each leg of the walk ends at rest on its cut, so its middle runs faster than its mean: measured on build 29 at 2.4 to
+         2.5 m/s, a jog; shortened to a walk's 2 m/s at most) */
+      const W1 = [FL5.x + 0.12, EYE, FL5.z + COR.zl - 0.95], W2 = [FL5.x + 0.18, EYE, FL5.z + COR.zl - 2.7];
+      const N0 = [FL5.x + 0.05, EYE, D.z + 3.5], N1 = [FL5.x + 0.3, EYE, D.z + 1.55], IN0 = [D.x - 0.33, EYE, D.z + 0.12];
       const IN1 = [D.x + 0.35, EYE, D.z + 0.14], IN2 = [D.x + 0.7, EYE - 0.02, D.z + 0.18];
       const BEDS = [FL5.x + 3.6, 0.75, D.z - 0.3], WINC = [FL5.x + 5.7, 1.45, D.z + 1.1], DESK = [FL5.x + 3.9, 1.0, D.z + 2.85];
       const LAMP = [FL5.x + 4.22, 0.86, D.z - 0.52], FROM = [FL5.x + 5.4, 1.4, D.z + 1.0];
@@ -8994,8 +9003,9 @@
       /* (the fifth floor's car read from its own film place: CAR here is the lobby lift's station, whose z1 is no number:
          build 29's first pictures had no camera at all in these shots) */
       const CZ1 = FP.car5.eye[2] + 0.45, C5 = [FL5.x - 0.05, EYE, CZ1 - 0.5], C5at = [FL5.x + 0.05, 1.45, FL5.z + COR.ze + 2.0];
-      const W1 = [FL5.x + 0.1, EYE, FL5.z + COR.zl - 1.1], W2 = [FL5.x + 0.15, EYE, FL5.z + COR.zl - 3.4];
-      const N0 = [FL5.x + 0.05, EYE, D.z + 4.4], N1 = [FL5.x + 0.32, EYE, D.z + 1.5], IN0 = [D.x - 0.3, EYE, D.z + 0.12];
+      /* (each leg ends at rest on its cut: measured on build 30 at 2.4 m/s in its middle, a jog; shortened to a walk's 2) */
+      const W1 = [FL5.x + 0.1, EYE, FL5.z + COR.zl - 1.0], W2 = [FL5.x + 0.15, EYE, FL5.z + COR.zl - 2.55];
+      const N0 = [FL5.x + 0.05, EYE, D.z + 3.3], N1 = [FL5.x + 0.32, EYE, D.z + 1.5], IN0 = [D.x - 0.3, EYE, D.z + 0.12];
       const S1 = [D.x + 0.45, EYE, D.z + 0.3], S2 = [D.x + 1.15, EYE, D.z + 0.6], S3 = [D.x + 1.5, EYE, D.z + 1.0];
       const WINC = [FL5.x + 5.7, 1.45, D.z + 1.1], BEDS = [FL5.x + 3.6, 0.75, D.z - 0.3];
       /* where it comes from as it strikes, and where it throws him: through the doorway to the corridor's far wall (two
@@ -9260,15 +9270,15 @@
                                    ['@whisper'], [3.4], ['@blow'], [2.0], ['ly53B4', 0.35], ['ds53B1', 0.9], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* (R45, Chad, 12 Dec 2026: "show him walking out of the kift with camera bobbing naturally etc, different panning shots
        around in the room, dramatic camera shots and movements": the fifth floor's doors opening (1.7 s), his walk out and
-       down the corridor (2.3 s, then its last stretch, 2.6 s, slowing at 508's open door), so C is 3.9 s longer than it was
-       and D 5.6 s: the walk the ride up used to cut over) */
-    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [1.7], ['@out'], [2.3], ['@near'], [2.6], ['@door'], [0.5], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
+       down the corridor (2.3 s, then its last stretch, 2.9 s, slowing at 508's open door), so C is 4.2 s longer than it was
+       and D 6.0 s: the walk the ride up used to cut over) */
+    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [1.7], ['@out'], [2.3], ['@near'], [2.9], ['@door'], [0.5], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* (R36, Chad, 11 Dec 2026: "Option 4 cutscene is also horribly done. And i don't understand the point of it. Why end with the
        auntie asking to bless her office? It makes no sense when it should be a bad ending instead." Made again as the bad
        ending it is: he goes into its room to clear it, it seems to give way, he says so, and it strikes him from behind and
        throws him out into the corridor's wall; the lobby, shaking, Desmond's room changed all the same; a pale morning) */
-    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [1.7], ['@out'], [2.1], ['@near'], [2.4], ['@room'], [3.4], ['@still'], [2.0], ['@lit'], [1.4], ['zv53D2', 0.9],
+    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [1.7], ['@out'], [2.1], ['@near'], [2.8], ['@room'], [3.4], ['@still'], [2.0], ['@lit'], [1.4], ['zv53D2', 0.9],
                                    ['@strike'], [0.55], ['@thrown'], [1.6], ['@slam'], [2.6], ['@lobby'], [0.6], ['ds53D4', 0.3], ['zv53D4', 0.6], ['pm53D1', 0.9],
                                    ['@morning'], [1.6], ['ds53D5', 0.8], ['zv53D3', 1.0], ['@black']]); T.end = T.black + 1.6; return T; })()
   };
@@ -9343,7 +9353,7 @@
     sfx(T.ly53B1, 'ly53B1', 1);                                              // "Brother ah, what happened? ..."
     sfx(T.vn53B1 - 0.5, 'u53ping', 0.45);
     sfx(T.vn53B1, 'vn53B1', 1);                                              // "My amulet I leave in Singapore leh. How?"
-    sfx(T.ly53B2 - 0.7, 'u53latch', 0.45);                                   // Auntie Lily at his door
+    sfx(T.ly53B2 - 0.45, 'u53latch', 0.45);                                  // Auntie Lily at his door (his door heard opening as the picture cuts to her)
     sfx(T.ly53B2, 'ly53B2', 1);                                              // "Brother, sorry. Can I sit with you downstairs? ..."
     fadeOut(T.lobby - 0.5, T.lobby + 0.8, 'u53broom');
     sfx(T.lobby - 0.3, 'u53blobby', 0.3);                                    // the lobby at one in the morning

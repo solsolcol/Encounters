@@ -37,15 +37,15 @@
                                    ['@whisper'], [3.4], ['@blow'], [2.0], ['ly53B4', 0.35], ['ds53B1', 0.9], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* (R45, Chad, 12 Dec 2026: "show him walking out of the kift with camera bobbing naturally etc, different panning shots
        around in the room, dramatic camera shots and movements": the fifth floor's doors opening (1.7 s), his walk out and
-       down the corridor (2.3 s, then its last stretch, 2.6 s, slowing at 508's open door), so C is 3.9 s longer than it was
-       and D 5.6 s: the walk the ride up used to cut over) */
-    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [1.7], ['@out'], [2.3], ['@near'], [2.6], ['@door'], [0.5], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
+       down the corridor (2.3 s, then its last stretch, 2.9 s, slowing at 508's open door), so C is 4.2 s longer than it was
+       and D 6.0 s: the walk the ride up used to cut over) */
+    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [1.7], ['@out'], [2.3], ['@near'], [2.9], ['@door'], [0.5], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* (R36, Chad, 11 Dec 2026: "Option 4 cutscene is also horribly done. And i don't understand the point of it. Why end with the
        auntie asking to bless her office? It makes no sense when it should be a bad ending instead." Made again as the bad
        ending it is: he goes into its room to clear it, it seems to give way, he says so, and it strikes him from behind and
        throws him out into the corridor's wall; the lobby, shaking, Desmond's room changed all the same; a pale morning) */
-    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [1.7], ['@out'], [2.1], ['@near'], [2.4], ['@room'], [3.4], ['@still'], [2.0], ['@lit'], [1.4], ['zv53D2', 0.9],
+    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [1.7], ['@out'], [2.1], ['@near'], [2.8], ['@room'], [3.4], ['@still'], [2.0], ['@lit'], [1.4], ['zv53D2', 0.9],
                                    ['@strike'], [0.55], ['@thrown'], [1.6], ['@slam'], [2.6], ['@lobby'], [0.6], ['ds53D4', 0.3], ['zv53D4', 0.6], ['pm53D1', 0.9],
                                    ['@morning'], [1.6], ['ds53D5', 0.8], ['zv53D3', 1.0], ['@black']]); T.end = T.black + 1.6; return T; })()
   };
@@ -120,7 +120,7 @@
     sfx(T.ly53B1, 'ly53B1', 1);                                              // "Brother ah, what happened? ..."
     sfx(T.vn53B1 - 0.5, 'u53ping', 0.45);
     sfx(T.vn53B1, 'vn53B1', 1);                                              // "My amulet I leave in Singapore leh. How?"
-    sfx(T.ly53B2 - 0.7, 'u53latch', 0.45);                                   // Auntie Lily at his door
+    sfx(T.ly53B2 - 0.45, 'u53latch', 0.45);                                  // Auntie Lily at his door (his door heard opening as the picture cuts to her)
     sfx(T.ly53B2, 'ly53B2', 1);                                              // "Brother, sorry. Can I sit with you downstairs? ..."
     fadeOut(T.lobby - 0.5, T.lobby + 0.8, 'u53broom');
     sfx(T.lobby - 0.3, 'u53blobby', 0.3);                                    // the lobby at one in the morning
