@@ -196,7 +196,7 @@
  "u53tap": {
   "kind": "fx",
   "take": "u53tap_a",
-  "where": "his thumbs typing on his phone (ending B\u2019s message): R31, a phone\u2019s own keyboard, made in place of the copy of u51tap",
+  "where": "his thumbs typing on his phone (ending B’s message): R31, a phone’s own keyboard, made in place of the copy of u51tap",
   "hit": 1.69,
   "why": "a: 100 % where a phone plays, loudest 50 ms -21.4 dBFS (others, phone/loudest: b 1.00/-22.9, c 1.00/-22.2, d 1.00/-24.6)"
  },
@@ -268,7 +268,15 @@
   "kind": "music",
   "take": "u53mendD_b",
   "where": "M8 ending D (R36: the bad ending: resolve, a false calm, the blow, a hollow cold morning)",
-  "why": "b: 25 % where a phone plays, median -16.5 dBFS, holes in its body none (a 16 %, holes [34, 35, 36, 40])"
+  "why": "b: 25 % where a phone plays, median -16.5 dBFS, holes in its body none (a 16 %, holes [34, 35, 36, 40])",
+  "splice": [
+   [
+    8.5,
+    15.55,
+    2.0
+   ]
+  ],
+  "why_splice": "R45 (12 Dec 2026): ending D 5.6 s longer for his walk out of the lift and down the corridor (51.3 s), the piece 48 s; its passage 8.50 to 15.55 s (its determined pulse and rising strings, under the walk) heard twice, the join where the 2 s either side match best (their level envelopes and their spectra, measured every 0.05 s over 4 to 30 s), so it runs 55.05 s"
  },
  "u53mcard": {
   "kind": "retired",
@@ -297,7 +305,7 @@
    ]
   ],
   "fadein": 1.2,
-  "why_cut": "R26 (11 Dec 2026): its swell begins at 7.9 s (-20 dB to -9 by 9.4 s, measured a tenth of a second at a time); its first 4.2 s (the slow drone) taken off and the rest faded in over 1.2 s, so cued at the door film\u2019s 0.55 s the swell lands as the force comes out (T.force, 4.35 s)"
+  "why_cut": "R26 (11 Dec 2026): its swell begins at 7.9 s (-20 dB to -9 by 9.4 s, measured a tenth of a second at a time); its first 4.2 s (the slow drone) taken off and the rest faded in over 1.2 s, so cued at the door film’s 0.55 s the swell lands as the force comes out (T.force, 4.35 s)"
  },
  "u53gecko": {
   "kind": "copy",

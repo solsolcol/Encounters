@@ -447,6 +447,9 @@
       g.addColorStop(0.42, 'rgba(255,236,214,0.13)'); g.addColorStop(0.5, 'rgba(255,236,214,0.04)'); g.addColorStop(1, 'rgba(255,236,214,0.0)');
       x.fillStyle = g; x.fillRect(0, 0, 256, 144); return c; })(), false)), roughness: 0.12, metalness: 0.25 });
     const mLampShade = M({ color: 0xf0dcb0, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
+    /* (R46) 508's own shade: it glows only while its lamp is lit (worldLook reads r508Lamp), never in the dark room; its
+       lamp is seen close in ending C's low shot, so it is turned in 48 facets, not 20 */
+    const mLampShade508 = M({ color: 0xf0dcb0, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
     const mACFace = M({ map: tex(done(THREE, wACFace(53013), false)), roughness: 0.5, emissive: 0x101010 });
     const mExit = B({ map: tex(done(THREE, wExit(), false)) });
     const mLiftNum = B({ map: LIFTNUM.tx });
@@ -901,8 +904,9 @@
       { const nx = (beds[0][1] + beds[1][0]) / 2;
         rbox(mBedFrame, nx, 0.28, zb + 0.24, 0.5, 0.56, 0.42, 0.015); solidXZ(nx - 0.25, zb, nx + 0.25, zb + 0.45, 0.6);
         lathe(mBrass, [[0.06, 0], [0.06, 0.02], [0.012, 0.03], [0.012, 0.3], [0.0, 0.3]], nx, 0.56, zb + 0.22, 14);
-        lathe(mLampShade, [[0.15, 0], [0.1, 0.2], [0.0, 0.2]], nx, 0.78, zb + 0.22, 20);
-        lathe(mLampShade, [[0.149, 0.002], [0.099, 0.198]], nx, 0.78, zb + 0.22, 20, true);
+        { const sm = name === 'r508' ? mLampShade508 : mLampShade, sn = name === 'r508' ? 48 : 20;
+          lathe(sm, [[0.15, 0], [0.1, 0.2], [0.0, 0.2]], nx, 0.78, zb + 0.22, sn);
+          lathe(sm, [[0.149, 0.002], [0.099, 0.198]], nx, 0.78, zb + 0.22, sn, true); }
         R.lampAt = [nx, 0.9, zb + 0.22];
         pool(nx, 0.92, zb + 0.004, 1.9, 1.6, 0xffb060, 0.32, { parent: G, rx: 0, look: R.look + 'Lamp' });
         pool(nx, 0.006, zb + 0.6, 2.6, 2.0, 0xffb060, 0.22, { parent: G, look: R.look + 'Lamp' });
@@ -1611,7 +1615,13 @@
       HALL:   { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1 },
       LOBBY:  { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1 },
       STREET: { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1 },
-      DAWN:   { r304Lamp: 0, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 0, lobby: 0.5, desk: 0.6, shelf: 1, tv: 0.6, street: 0.25, spirit: 1 }
+      DAWN:   { r304Lamp: 0, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 0, lobby: 0.5, desk: 0.6, shelf: 1, tv: 0.6, street: 0.25, spirit: 1 },
+      /* (R46: 508 from inside with its lights off, its lamp's flicker, its ceiling tube's: the dark is the light's own, so the
+         dark volume that dims the room seen from the corridor stands aside (r508Box 0): from inside, its faces at the walls
+         darkened the walls and the floor and left every bed and curtain in the full light, the room "all lights turned on") */
+      DARK508:  { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 },
+      LAMP508:  { r304Lamp: 1, r304Light: 0, r508Lamp: 1, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 },
+      FLICK508: { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 1, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 }
     };
     let lookNameW = 'ROOM';
     const lookOver = {};
@@ -1620,7 +1630,8 @@
       if (!LOOKS_ON[name]) return false;
       lookNameW = name;
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
-      if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5;
+      if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5 && lightK('r508Box') > 0.5;
+      mLampShade508.emissiveIntensity = Math.max(0, Math.min(1, lightK('r508Lamp')));
       skyG.visible = name !== 'DAWN';                                  // (R11) the night's sky, never the morning's
       hazeLook(name);                                                  // (R16) the haze and clouds with it
       return true;

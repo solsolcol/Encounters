@@ -35,17 +35,33 @@
        floor.": their registry rows say "also B's"), never cued. Said here, the card put down on hers) */
     B: (() => { const T = tl(0.6, [['@change'], [0.4], ['zv53A1', 0.4], ['pm53A1', 0.6], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
                                    ['@whisper'], [3.4], ['@blow'], [2.0], ['ly53B4', 0.35], ['ds53B1', 0.9], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
-    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [2.2], ['@door'], [1.0], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
+    /* (R45, Chad, 12 Dec 2026: "show him walking out of the kift with camera bobbing naturally etc, different panning shots
+       around in the room, dramatic camera shots and movements": the fifth floor's doors opening (1.7 s), his walk out and
+       down the corridor (2.3 s, then its last stretch, 2.6 s, slowing at 508's open door), so C is 3.9 s longer than it was
+       and D 5.6 s: the walk the ride up used to cut over) */
+    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [1.7], ['@out'], [2.3], ['@near'], [2.6], ['@door'], [0.5], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* (R36, Chad, 11 Dec 2026: "Option 4 cutscene is also horribly done. And i don't understand the point of it. Why end with the
        auntie asking to bless her office? It makes no sense when it should be a bad ending instead." Made again as the bad
        ending it is: he goes into its room to clear it, it seems to give way, he says so, and it strikes him from behind and
        throws him out into the corridor's wall; the lobby, shaking, Desmond's room changed all the same; a pale morning) */
-    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [2.0], ['@room'], [3.2], ['@still'], [1.0], ['@lit'], [1.2], ['zv53D2', 0.9],
+    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [1.7], ['@out'], [2.1], ['@near'], [2.4], ['@room'], [3.4], ['@still'], [2.0], ['@lit'], [1.4], ['zv53D2', 0.9],
                                    ['@strike'], [0.55], ['@thrown'], [1.6], ['@slam'], [2.6], ['@lobby'], [0.6], ['ds53D4', 0.3], ['zv53D4', 0.6], ['pm53D1', 0.9],
                                    ['@morning'], [1.6], ['ds53D5', 0.8], ['zv53D3', 1.0], ['@black']]); T.end = T.black + 1.6; return T; })()
   };
   function endBegin(k, api, s) { const F = api.stage.films.end(k, END53[k]); F.begin(api, s); return F; }
+  /* (R46, Chad, 12 Dec 2026: "Room should be dark and lights flickering with flickering sound") THE ROOM'S FLICKERS, one list
+     for the picture (c_yfilm.js flickOn: lit in these windows a few frames at a time, [a, b, p] lit p of the time) and for the
+     sound (its buzz as each begins): C, the bedside lamp stuttering as the room answers him, from 1.2 s into his line until
+     it comes at him; D, the ceiling tube stuttering on by itself after the room falls still, then holding, dipping, until it
+     dies as it strikes */
+  function flickWins(E, T) {
+    if (E === 'C') { const a = T.zv53C2 + 1.2, z = T.hit - 0.3;
+      return [[0, 0.35], [0.85, 1.15], [1.7, 2.35], [3.05, 3.3], [3.8, 4.55], [5.0, 5.35]].map(([x, y]) => [a + x, Math.min(a + y, z)]).filter(([x, y]) => y > x); }
+    if (E === 'D') { const a = T.lit;
+      return [[a + 0.05, a + 0.6], [a + 0.85, a + 1.05], [a + 1.3, T.strike - 0.12, 0.5]]; }
+    return [];
+  }
   /* every ending's run (its world, its picture's clock, its fades, the chant's words in B): the four scenes below call it,
      each with its own lines and sounds as LITERAL cues in its own source, which is what the engine reads to warm a scene's
      sounds before the decision (v10.2) */
@@ -135,16 +151,19 @@
     sfx(T.zv53C1, 'zv53C1', 1);                                              // "Wait for me here."
     sfx(T.up - 0.2, 'u53lshut', 0.5);                                        // up again
     fadeOut(T.up, T.up + 1.0, 'u53blobby');
-    sfx(T.up + 0.4, 'u53blift', 0.35);
-    sfx(T.door - 0.4, 'u53ding', 0.45);                                      // the fifth floor
-    sfx(T.door - 0.1, 'u53lopen', 0.45);
-    fadeOut(T.door, T.door + 0.8, 'u53blift');
-    sfx(T.door + 0.2, 'u53bhall', 0.35);
-    sfx(T.door + 0.6, 'u53latch', 0.5);                                      // 508 opened again
+    /* (R45) the fifth floor: the car's ding and its doors opening on the corridor; his steps out of the car and down it; a tube
+       by 508 buzzing as it fails; 508's door, left ajar, pushed wide (the ride up is cut over, so the ride's hum is gone) */
+    sfx(T.up + 0.1, 'u53ding', 0.45);                                        // the fifth floor
+    sfx(T.up + 0.3, 'u53lopen', 0.45);
+    sfx(T.up + 0.5, 'u53bhall', 0.35);
+    sfx(T.out, 'u53step', 0.5);                                              // his steps
+    sfx(T.near + 0.3, 'u53tube', 0.3);                                       // a tube by 508 failing
+    sfx(T.door - 0.3, 'u53latch', 0.4);                                      // 508's door pushed wide
     sfx(T.zv53C2, 'zv53C2', 1);                                              // "Whoever is in here. We didn't come to disturb you. ..."
-    /* (R35) the room answers him: its wail, low, from inside, and its lamp's flicker; then his sight forced open on it */
+    /* (R35) the room answers him: its wail, low, from inside, and (R46) its lamp's stutter with its buzz; then his sight forced
+       open on it */
     sfx(T.zv53C2 + 1.4, 'u53wail', 0.35);
-    sfx(T.zv53C2 + 1.6, 'u53tube', 0.3);
+    for (const w of flickWins('C', T)) sfx(w[0], 'u53tube', 0.28);
     sfx(T.hit - 0.3, 'u53vison', 0.7);
     sfx(T.hit - 0.25, 'u53wail', 0.9);
     sfx(T.hit + 0.75, 'u53visoff', 0.5);
@@ -158,7 +177,9 @@
     sfx(T.hit + 2.3, 'u53blow', 0.85);
     sfx(T.back - 0.25, 'u53slam', 0.95);                                     // (R35) 508's door slams shut on him by itself
     fadeOut(T.back - 0.3, T.back + 0.2, 'u53chant');
-    sfx(T.back - 0.3, 'u53lshut', 0.6);                                      // back into the lift
+    sfx(T.back + 0.4, 'u53lshut', 0.6);                                      // back in the car, its doors shutting on the corridor
+    sfx(T.back + 1.3, 'u53blift', 0.3);                                      // and down
+    fadeOut(T.lobby - 0.4, T.lobby + 0.2, 'u53blift');
     fadeOut(T.back - 0.2, T.back + 0.3, 'u53roar');
     fadeOut(T.back - 0.2, T.back + 0.6, 'u53bhall');
     sfx(T.back + 0.3, 'u53breath', 0.6);
@@ -180,12 +201,15 @@
     sfx(T.zv53D1, 'zv53D1', 1);                                              // "Wait here. I'll be quick."
     sfx(T.up - 0.2, 'u53lshut', 0.5);                                        // up again
     fadeOut(T.up, T.up + 1.0, 'u53blobby');
-    sfx(T.up + 0.4, 'u53blift', 0.35);
-    sfx(T.room - 0.4, 'u53ding', 0.45);
-    sfx(T.room - 0.1, 'u53lopen', 0.45);
-    fadeOut(T.room, T.room + 0.8, 'u53blift');
-    sfx(T.room + 0.2, 'u53bhall', 0.35);
-    sfx(T.room + 0.2, 'u53latch', 0.5);                                      // into 508
+    /* (R45) the fifth floor: the car's ding and its doors; his steps out and down the corridor, a tube by 508 failing; 508's
+       door pushed wide; (R46) the switch by its door, clicked, and nothing: the room stays dark */
+    sfx(T.up + 0.1, 'u53ding', 0.45);
+    sfx(T.up + 0.3, 'u53lopen', 0.45);
+    sfx(T.up + 0.5, 'u53bhall', 0.35);
+    sfx(T.out, 'u53step', 0.55);                                             // his steps
+    sfx(T.near + 0.3, 'u53tube', 0.3);                                       // a tube by 508 failing
+    sfx(T.room - 0.3, 'u53latch', 0.45);                                     // into 508
+    sfx(T.room + 0.15, 'u53flick', 0.4);                                     // the switch: nothing
     /* (R36: into its room to clear it: it presses, the chant through him, he blows and steps in, blows and steps in, and the
        curtains fall still) */
     sfx(T.room + 0.4, 'u53rush', 0.8);                                       // it comes
@@ -198,7 +222,7 @@
     fadeOut(T.still - 0.6, T.still + 0.2, 'u53chant');
     sfx(T.still, 'u53breath', 0.6);                                          // still; his breath
     sfx(T.still + 0.4, 'u53broom', 0.3);                                     // an ordinary room: its unit rattling
-    sfx(T.lit - 0.1, 'u53flick', 0.5);                                       // the light on
+    for (const w of flickWins('D', T)) sfx(w[0], 'u53tube', 0.32);           // (R46) its ceiling tube stuttering on by itself, buzzing
     sfx(T.zv53D2, 'zv53D2', 1);                                              // "It's quiet." (his pride)
     /* (R36, Chad: "it should be a bad ending instead": he has turned his back on it, and it strikes: the light dies, his
        sight is forced open on it coming at him from the window, it throws him out of the room into the corridor's wall;

@@ -75,7 +75,27 @@
     bg: 0x08090d, fog: [0x0a0b0e, 0.011],
     hemi: [0xc8d4e8, 0x1c1c1e, 0.16], key: [0xd8e0f0, 0.1, 0.2, 3.0, 0.1], fill: [0x6a7884, 0.06],
     vmHemi: [0xc8d4e8, 0x1c1c1e, 0.16], vmKey: [0xd8e0f0, 0.1] });
-  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN, HALLOUT };
+  /* (R46, Chad, 12 Dec 2026: "when he goes back to the room in option 3 and 4 cutscenes, the room should remain dark and eerie
+     and creepy right? Why does it have all lights turned on? ... Room should be dark and lights flickering with flickering
+     sound") 508 WITH ITS LIGHTS OFF, seen from inside: the world's light at a fifth, cold, only the town's glow through the
+     curtains; and its two flickers, the bedside lamp's warm stutter (C) and the ceiling tube's cold one (D), each a few
+     frames at a time over the dark */
+  const DARK508 = sky({
+    stops: [[0.00, '#1a1e2c'], [0.50, '#20232f'], [1.00, '#0c1020']],
+    bg: 0x090a0f, fog: [0x0b0c10, 0.012],
+    hemi: [0x98a4c4, 0x101012, 0.085], key: [0xb0bcd8, 0.05, 1.6, 2.2, -0.8], fill: [0x4a5468, 0.03],
+    vmHemi: [0x98a4c4, 0x101012, 0.085], vmKey: [0xb0bcd8, 0.05] });
+  const LAMP508 = sky({
+    stops: [[0.00, '#1a1e2c'], [0.50, '#20232f'], [1.00, '#0c1020']],
+    bg: 0x0c0b0d, fog: [0x100d0c, 0.01],
+    hemi: [0xffc890, 0x221a14, 0.24], key: [0xffb470, 0.2, 2.6, 1.2, -1.6], fill: [0x6a6070, 0.05],
+    vmHemi: [0xffc890, 0x221a14, 0.24], vmKey: [0xffb470, 0.18] });
+  const FLICK508 = sky({
+    stops: [[0.00, '#1a1e2c'], [0.50, '#20232f'], [1.00, '#0c1020']],
+    bg: 0x0e1014, fog: [0x111317, 0.008],
+    hemi: [0xd4e2ff, 0x1c1e22, 0.2], key: [0xe0ecff, 0.14, 0.0, 3.0, 0.0], fill: [0x6a7a88, 0.07],
+    vmHemi: [0xd4e2ff, 0x1c1e22, 0.2], vmKey: [0xe0ecff, 0.13] });
+  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN, HALLOUT, DARK508, LAMP508, FLICK508 };
 
 //@@LINES
 
