@@ -604,5 +604,117 @@
   "prompt": "[gentle] Five oh eight I lock already. Your friend, I give two one four.",
   "say": "Five oh eight I lock already. Your friend, I give two one four.",
   "why": "R36: the lobby"
+ },
+ "zv53g1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Ugh!",
+  "say": "Ugh!",
+  "why": "R41 (12 Dec 2026): \"Same for every hit the player gets, but maybe more like an ughh sound\": his grunt as a hit lands (one of three, taken in turn); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Ughh...",
+  "say": "Ughh...",
+  "why": "R41: his grunt as a hit lands (the second of three); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Agh!",
+  "say": "Agh!",
+  "why": "R41: his grunt as a hit lands (the third of three); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Uhhh...",
+  "say": "Uhhh...",
+  "why": "R41: \"When the player faints, as he faints there should maybe be a groaning voice from the player\": his groan at the fourth hit, as he goes down; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Aaah...",
+  "say": "Aaah...",
+  "why": "R44 (12 Dec 2026): \"For option 4 cutscene, when he goes back to the room and gets thrown back, he should have a groaning sound too\": his groan on the floor after the wall; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53h1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] This entity has very strong vengeance in it..",
+  "say": "This entity has very strong vengeance in it..",
+  "why": "R42 (12 Dec 2026): his words, \"Something like 'this entity has very strong vengeance in it.. '\", used as he wrote them (the first letter capitalised, his two dots kept as in zv53r1): after the first hit; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53h2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] So much anger in it. I can feel it.",
+  "say": "So much anger in it. I can feel it.",
+  "why": "R42: after the second hit (mine, in his plain voice; the case file's lesson: \"anger, resentment, confusion or attachment\"); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53h3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] One more like that and I'll pass out.",
+  "say": "One more like that and I'll pass out.",
+  "why": "R42: after the third hit; true, the fourth is the faint; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[determined] Chant. Blow. Retreat.",
+  "say": "Chant. Blow. Retreat.",
+  "why": "R43 (12 Dec 2026): \"player should say some voicelines throughout the minigame as he backs away\": the case file's own three words, the first time BLOW is ready; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] It keeps coming after us.",
+  "say": "It keeps coming after us.",
+  "why": "R43: the case file's \"it kept coming after us\", as it comes again after his first blow; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Don't turn your back on it. Keep backing away.",
+  "say": "Don't turn your back on it. Keep backing away.",
+  "why": "R43: a quarter of the way to the lift (true: BLOW works only facing it); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Don't just stand here. Move.",
+  "say": "Don't just stand here. Move.",
+  "why": "R43: once, when he stands still while it comes; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Almost there. Don't stop.",
+  "say": "Almost there. Don't stop.",
+  "why": "R43: near the lift; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Keep pressing, Desmond!",
+  "say": "Keep pressing, Desmond!",
+  "why": "R43: at the lift, its doors not open yet, Desmond pressing the button; eleven_v3 as all his lines, so he stays one voice"
  }
 }
