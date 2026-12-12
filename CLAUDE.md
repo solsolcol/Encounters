@@ -1958,7 +1958,11 @@ and clouds one soft field of noise with no edges; the engine no longer throws "â
 (deploy `6b1c336743bfeb98119c0a02`: R24, the chant a soft whispered murmur, BLOW in the middle of the screen in gold (the
 engine's 86th seam, kit.button `mid`), the thing a red and black smoke column, his breath gold, his line on first seeing it,
 the door's push with his sight forced open on it, Sanity, a shake and a red edge (seam 56's new `cine`), its wail and its
-cry; Spirit Vision's own open and close sounds, silent in this chapter since build 1).
+cry; Spirit Vision's own open and close sounds, silent in this chapter since build 1). Builds 25 to 30 (11 and 12 Dec 2026, R26 to R50;
+build 30 live, deploy `6b1cf10e93a5da0d0d3062f1`): BACK AWAY with LP Phiboon worn first, harder, a faint at the fourth
+hit; his grunts, groan and lines through it; endings B, C and D made again (C and D: the walk out of the lift with its
+bob, 508 kept dark, its flickers heard); the seated arms lifted onto the legs (this chapter only); the bathroom corner, the
+television's neck, every peephole through its door; each build in the tracker's section 5.
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
