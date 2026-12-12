@@ -116,12 +116,32 @@ def fadein(w, secs):
     sr, x = wavfile.read(w); x = x.astype(np.float32) / (32768.0 if x.dtype == np.int16 else 1.0); k = int(secs * sr)
     f = np.sin(np.linspace(0, np.pi / 2, k, dtype=np.float32)); x[:k] *= f[:, None] if x.ndim > 1 else f
     wavfile.write(w, sr, x); print(f'  faded in over {secs} s', flush=True)
-def mus(n, src, af, fc=None, cuts=None, lim=None, out=None, fin=None):
+def loud(w, G, ceil=-3.0):
+    # (R58, 12 Dec 2026: "The background music is all too soft") A PIECE MADE LOUDER BY ITS AVERAGE UNDER A LIMITER (v23.1:
+    # "Never set a cue's gain over 1: make the file louder by its average under a limiter"): set at its peak of `ceil`,
+    # raised by G dB, its peaks held at `ceil` again by the numpy look-ahead limiter (5 ms ahead, 80 ms release; v10.7,
+    # ffmpeg's does not hold its limit). The normalising after it then leaves it where it is. Printed: what the limiter took
+    # at most, and for how much of the piece it took over 1 dB (a share that grows means the piece is being squashed)
+    from scipy.io import wavfile
+    sr, x = wavfile.read(w); x = x.astype(np.float64) / (32768.0 if x.dtype == np.int16 else 1.0)
+    y = x if x.ndim > 1 else x[:, None]; c = 10 ** (ceil / 20)
+    r0 = 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-12); y = y * (c / max(np.abs(y).max(), 1e-12)) * 10 ** (G / 20)
+    pk = np.abs(y).max(1); win = int(0.005 * sr); need = np.minimum(1.0, c / np.maximum(pk, 1e-9))
+    lim = np.lib.stride_tricks.sliding_window_view(np.concatenate([need, np.ones(win - 1)]), win).min(axis=1)
+    a_r = np.exp(-1 / (0.080 * sr)); gg = np.empty(len(y)); cur = 1.0
+    for i in range(len(y)):
+        v = lim[i]; cur = v if v < cur else v + a_r * (cur - v); gg[i] = cur
+    y = y * gg[:, None]
+    r1 = 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-12)
+    print(f'  louder by {G} dB under the limiter at {ceil} dBFS: it took {-20 * np.log10(gg.min()):.1f} dB at most, over 1 dB for {100 * (gg < 10 ** (-1 / 20)).mean():.1f} % of the piece; peak {20 * np.log10(np.abs(y).max()):.2f} dBFS', flush=True)
+    wavfile.write(w, sr, (y if x.ndim > 1 else y[:, 0]).astype(np.float32))
+def mus(n, src, af, fc=None, cuts=None, lim=None, out=None, fin=None, gain=None):
     w = pre(src, n, af, fc); x = os.path.join(TMP, n + '_x.wav')
     if out: cutout(w, out)
     if fin: fadein(w, fin)
     if cuts: splice(w, cuts)
     if lim: limhead(w, lim[0], lim[1])
+    if gain: loud(w, gain)
     p = peak(w); run('ffmpeg', '-v', 'error', '-y', '-i', w, '-af', f'volume={-3 - p:.2f}dB', '-c:a', 'pcm_f32le', x)
     # the encoders move the peak a little each way (v9.6): one more pass on each from its own measure
     flat(n, x, 2, '128k')
@@ -154,9 +174,9 @@ for n, o in PICKS.items():
         shutil.copyfile(os.path.join(SO, o['from'] + '.ogg'), os.path.join(O, n + '.ogg')); print(f'{n:14s} copy of {o["from"]}')
     elif k == 'fx': fx(n, src, o.get('level', -14), af, fc)
     elif k == 'loop': fx(n, src, o.get('level', -14), af, fc, loop=True)
-    elif k == 'bed': bed(n, src, fc=o.get('fc') or fc)
+    elif k == 'bed': bed(n, src, t=o.get('level', -30), fc=o.get('fc') or fc)   # (R58: a bed may name its own RMS, its `level`)
     # (R181: a piece cut and joined: its `splice`, or a graph of its own, its `fc`)
-    elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'), o.get('fadein'))
+    elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'), o.get('fadein'), o.get('gain'))
     elif k == 'mbed': mbed(n, src, o['secs'], o['start'], af or 'anull', fc)
     elif k in ('stem', 'note'): flat(n, os.path.join(os.environ.get('MADE', ''), o['wav']), 2 if k == 'stem' else 1, '128k' if k == 'stem' else '96k')
 shutil.rmtree(TMP, ignore_errors=True)

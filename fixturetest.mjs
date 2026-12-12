@@ -619,6 +619,19 @@ K.renderSeam = await p.evaluate(() => {
       && f(none, true, 3) === 2 && f(null, true, 3) === 2 && f(none, true, 1.5) === 1.5 && f(fx, false, 3) === 2 && f(none, false, 1) === 1
       && E.renderer.getPixelRatio() === f(fx, false, devicePixelRatio);
 }).catch(() => false);
+/* v31.0 (R58) · A CHAPTER'S OWN MIX (the eighty-seventh seam) — a chapter that declares no `mix` has the game's duck under a
+   voice (0.40) and no limiter laid between the master and the speakers; one that declares `mix: { duck, limit }` has its
+   own duck and the limiter (the compressor at -2 dBFS after MIX_LIM_PRE, 0.877); taken away again, both are as they were.
+   (With no sound yet the master does not exist and nothing can be laid: then only the duck is checked) */
+K.mixSeam = await p.evaluate(() => {
+  const E = window.__enc, fx = window.__CHAPTERS__.chtest;
+  const had = 'mix' in fx, a = E.mix(), d0 = E.duck().floor;
+  fx.mix = { duck: 0.25, limit: true }; const on = E.mixSync(); const m = E.mix(), d1 = E.duck().floor;
+  delete fx.mix; const off = E.mixSync(); const c = E.mix(), d2 = E.duck().floor;
+  const laid = !m.master || (on === true && m.limit === true && m.thr === -2 && m.pre === 0.877);
+  return !had && a.duck === 0.4 && a.limit === false && d0 === 0.4 && laid && m.duck === 0.25 && d1 === 0.25
+      && off === false && c.limit === false && c.duck === 0.4 && d2 === 0.4;
+}).catch(() => false);
 await settle();
 
 /* v27.0: SPIRIT VISION (the fiftieth seam) — a chapter that declares `vision` has the eye on its HUD (body.hasVision) and

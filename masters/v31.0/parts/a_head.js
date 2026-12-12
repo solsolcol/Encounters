@@ -212,6 +212,12 @@
     items: ['amulet'],
 
     musicVol: 0,
+    /* (R58, Chad, 12 Dec 2026: "The background music is all too soft") THE CHAPTER'S OWN MIX (the engine's 87th seam,
+       main.js mixSync): its music raised to about -19 dBFS where a phone plays (with nobody speaking), the background dips
+       11 dB under a line instead of the game's 8, so every line stays 10 dB or more over what is under it, and a limiter
+       holds the sum under full scale (every film of build 33 went over it for a few milliseconds). Measured, film by film,
+       as the game plays it: tools/probes/mixrender.mjs */
+    mix: { duck: 0.28, limit: true },
     /* THE BEDS (the plan's 11) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
        (c_play.js bedsTick): his room, the corridor's tubes and drip, the lobby, the lift's motor; the walk up's dread; BACK
        AWAY's pulse, the force's roar and the chant through him. A film's own are its sfx cues (z_tail.js, y_endings.js) */

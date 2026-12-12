@@ -10533,6 +10533,19 @@ What the baseline contains, by release:
   to R57, given him plainly: the checks measured frames, voices and clipping, not whether a scene was told, frightening
   or scored, and each message was built as it came instead of the whole ending being held to the rules he had already
   set.
+- **v31.0 build 34** (12 Dec 2026, episode 5 chapter 3, R58: "The background music is all too soft"; deploy
+  `6b1dc2407f3337d6aef261ae`, verified 786/786). Measured before anything moved: a new probe, tools/probes/mixrender.mjs,
+  renders each film's mix offline through the game's own chain (Zavier's voice bus with its boost, compressor and
+  limiter; the cast's stage; the background bus and its duck exactly as duckSync ramps it; the limiter where a chapter
+  declares one) and reads it through a phone's band: build 33's music with nobody speaking was -25 to -34 dBFS, every line
+  17 to 24 dB over it (the house rule asks 10 to 15), and every film went over full scale for a few milliseconds. Raising
+  the music alone to about -19 put four lines under 10 dB and the sum to +5.7 dBFS, so the engine took an opt-in seam, the
+  87th: a chapter's own mix (`mix: { duck, limit }`), the duck under a voice and a limiter on the master (a compressor at
+  -2 dBFS after a gain cancelling Chromium's automatic makeup of +1.14 dB, measured). With it: the music about -19 to -21,
+  each line 10.7 dB or more clear, nothing over full scale; the effects the louder music would have buried raised. The
+  probe's own first fault, caught by a breakdown that did not add up: its duck jumped back to 1 at a line that began
+  inside the last one's release, which the engine never does; fixed to follow duckSync's ramps. Standing rule: THERE IS
+  ALWAYS MUSIC, and now AND IT IS HEARD, measured this way.
 
 ## The sheet, version by version
 

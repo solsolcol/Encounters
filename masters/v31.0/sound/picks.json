@@ -46,9 +46,10 @@
   "kind": "loop",
   "take": "u53chant_a",
   "where": "THE CHANT THROUGH HIM (R24: \"a soft whispering murmur that cannot make out the words in a thep language\"): his own voice whispering the Thep language (the door film, BACK AWAY)",
-  "level": -24,
+  "level": -20,
   "fc": "[0:a]lowpass=f=3800:poles=2,volume=-1dB[a];amovie=/home/user/Encounters/masters/v31.0/sound/raw/u53chant_b.mp3,adelay=450|450,lowpass=f=3200:poles=2,volume=-5dB[b];[a][b]amix=inputs=2:duration=first:normalize=0,aecho=0.6:0.5:70|130:0.22|0.14,highpass=f=110:poles=2",
-  "why": "a and b: both takes of his whisper, by the transcriber the made-up Thep words and never English (a: \"Saruem, Saruem saoyang tila. Runganure, narve tosa kalimore...\"; b: \"Saruem, Saruem sauvyangtila, runganure, naruhetosa kalimore...\"), as episode 5 chapter 2's whispers were passed; laid together, b 0.45 s behind and 5 dB under, their tops softened (a 3.8 kHz, b 3.2 kHz), a small room round them: one voice murmuring, no word made out; levelled 4 dB under the old chant (-24), its bed set lower in play (R24: soft)"
+  "why": "a and b: both takes of his whisper, by the transcriber the made-up Thep words and never English (a: \"Saruem, Saruem saoyang tila. Runganure, narve tosa kalimore...\"; b: \"Saruem, Saruem sauvyangtila, runganure, naruhetosa kalimore...\"), as episode 5 chapter 2's whispers were passed; laid together, b 0.45 s behind and 5 dB under, their tops softened (a 3.8 kHz, b 3.2 kHz), a small room round them: one voice murmuring, no word made out; levelled 4 dB under the old chant (-24), its bed set lower in play (R24: soft)",
+  "why_level": "R58: -24 to -20 (its loudest 50 ms): under BACK AWAY's louder music it stays a soft murmur 4 dB under it on a phone, where at -24 it would have been 8 dB under, unheard"
  },
  "u53bang": {
   "kind": "fx",
@@ -218,7 +219,9 @@
   "kind": "bed",
   "take": "u53dread_b",
   "where": "508's dread: the dark room's low drone, held under the endings' scene in it (R53)",
-  "why": "b: 29 % where a phone plays, loudest 50 ms -27.6 dBFS, swing 10.7 dB (others, phone/loudest: a 0.03/-16.9, c 0.18/-24.1, d 0.00/-7.1)"
+  "why": "b: 29 % where a phone plays, loudest 50 ms -27.6 dBFS, swing 10.7 dB (others, phone/loudest: a 0.03/-16.9, c 0.18/-24.1, d 0.00/-7.1)",
+  "level": -25.4,
+  "why_level": "R58: raised with ending C's and D's music (+9.8 dB in all, its cue 0.55 to 1 and its RMS -30 to -25.4 dBFS), so the drone keeps the 8 dB under the music build 33 gave it"
  },
  "u53slide": {
   "kind": "fx",
@@ -239,7 +242,9 @@
   "kind": "music",
   "take": "u53m1open_b",
   "where": "M1 Two Stars: the opening film (an ordinary night far from home, turning uneasy at its end)",
-  "why": "b: 93 % where a phone plays, median -31.9 dBFS, holes in its body [30] (a 94 %, holes [7, 8, 16, 25, 26, 40, 41])"
+  "why": "b: 93 % where a phone plays, median -31.9 dBFS, holes in its body [30] (a 94 %, holes [7, 8, 16, 25, 26, 40, 41])",
+  "gain": 5.1,
+  "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1)"
  },
  "u53mwalk": {
   "kind": "mbed",
@@ -291,7 +296,9 @@
     2.0
    ]
   ],
-  "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending B 60.6 s, its last 10 s and his closing line without music; its passage 10.35 to 23.70 s heard twice (the join chosen where the 2 s either side match best), so it runs 63.35 s"
+  "why_splice": "R14's debug (10 Dec 2026): the piece is 50 s and ending B 60.6 s, its last 10 s and his closing line without music; its passage 10.35 to 23.70 s heard twice (the join chosen where the 2 s either side match best), so it runs 63.35 s",
+  "gain": 2.3,
+  "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1)"
  },
  "u53mendC": {
   "kind": "music",
@@ -305,7 +312,9 @@
     2.0
    ]
   ],
-  "why_splice": "R55 (12 Dec 2026): ending C 59.2 s, one take into the room and his thoughts at the end, the piece 50 s: its 13 to 23 heard twice, 60 s"
+  "why_splice": "R55 (12 Dec 2026): ending C 59.2 s, one take into the room and his thoughts at the end, the piece 50 s: its 13 to 23 heard twice, 60 s",
+  "gain": 2.7,
+  "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1)"
  },
  "u53mendD": {
   "kind": "music",
@@ -329,7 +338,9 @@
     2.0
    ]
   ],
-  "why_splice": "R45 (12 Dec 2026): ending D 5.6 s longer for his walk out of the lift and down the corridor (51.3 s), the piece 48 s; its passage 8.50 to 15.55 s (its determined pulse and rising strings, under the walk) heard twice, the join where the 2 s either side match best (their level envelopes and their spectra, measured every 0.05 s over 4 to 30 s), so it runs 55.05 s R52 and R53 (12 Dec 2026): ending D 82.2 s with its television, his shout, the fall and his thoughts at the end, the piece 55.1 s: two more passages heard twice (its file seconds 16 to 29, then 29 to 43, the second cut in the seconds the first left), each joined by its equal-power crossfade, 82.1 s"
+  "why_splice": "R45 (12 Dec 2026): ending D 5.6 s longer for his walk out of the lift and down the corridor (51.3 s), the piece 48 s; its passage 8.50 to 15.55 s (its determined pulse and rising strings, under the walk) heard twice, the join where the 2 s either side match best (their level envelopes and their spectra, measured every 0.05 s over 4 to 30 s), so it runs 55.05 s R52 and R53 (12 Dec 2026): ending D 82.2 s with its television, his shout, the fall and his thoughts at the end, the piece 55.1 s: two more passages heard twice (its file seconds 16 to 29, then 29 to 43, the second cut in the seconds the first left), each joined by its equal-power crossfade, 82.1 s",
+  "gain": 2.6,
+  "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1)"
  },
  "u53mcard": {
   "kind": "retired",
@@ -366,7 +377,9 @@
     2.0
    ]
   ],
-  "why_splice": "R56 (12 Dec 2026, \"There must always be some music at any point in this chapter\"): the door film 25.4 s and the piece fading out from its 19 s (its take's own seconds), the film's last four seconds with no music: its take's 11.5 to 17.5 heard twice (7.3 to 13.3 once its head is cut: the splice reads the cut piece's seconds), its body on to 25 s"
+  "why_splice": "R56 (12 Dec 2026, \"There must always be some music at any point in this chapter\"): the door film 25.4 s and the piece fading out from its 19 s (its take's own seconds), the film's last four seconds with no music: its take's 11.5 to 17.5 heard twice (7.3 to 13.3 once its head is cut: the splice reads the cut piece's seconds), its body on to 25 s",
+  "gain": 4.0,
+  "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1); the door's swell held to +4 dB: at +6.1 the limiter took over 1 dB for 13 % of the piece (its swell squashed), at +4 for less"
  },
  "u53gecko": {
   "kind": "copy",

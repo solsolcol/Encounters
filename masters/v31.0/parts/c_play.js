@@ -369,7 +369,7 @@
       if (phase !== 'room' || play.busy) return false;
       play.busy = true; const run = play.run;
       if (kit) { kit.objective(null, { complete: true }); kit.waypoint(null); }
-      sfx53('u53latch', 0.7, panTo(SPOT.door304.x, SPOT.door304.z));
+      sfx53('u53latch', 1, panTo(SPOT.door304.x, SPOT.door304.z));
       /* (R14, photographed on a phone: the leaf swings 95 degrees into the room round its hinge, its edge 0.89 m from it, and
          the press reaches 1.9 m, so a player who walks up to the door and presses it from just inside had the door come
          through his face. He steps back as he opens it, as anyone does: out along the line from the hinge through where he
@@ -419,14 +419,14 @@
         if (kit && kit.root) kit.root(true); rooted53 = true;
         if (kit && kit.fade) kit.fade(0, 0.6);
         lift53.F = 3; lift53.want = 0; lift53.secs = 1.6;
-        sfx53('u53ding', 0.6, 0); sfx53('u53lshut', 0.5, 0);
+        sfx53('u53ding', 0.9, 0); sfx53('u53lshut', 0.5, 0);
         after(1.6, () => { if (!live(run)) return; ride(run); }); });
       return true;
     }
     /* THE RIDE UP: the numbers climb while they talk; the car on the fifth floor (shut, the same picture inside); its doors
        open there */
     function ride(run) {
-      sfx53('u53motor', 0.5, 0);
+      sfx53('u53motor', 0.8, 0);
       say('zv53u1');                                            // "When did it start?"
       queueFn(() => { WORLD.liftNum('4', 1); });
       say('ds53u1');                                            // "The moment I opened the door. ..."
@@ -439,7 +439,7 @@
         yaw.position.x = FL5.x + dx; yaw.position.z = FL5.z + dz;
         standAt(cast.desmond, { x: FL5.x + 0.35, z: FL5.z + CAR.z0 + 0.9, ry: Math.PI });
         WORLD.liftDoors(3, 0); WORLD.liftNum('5');
-        sfx53('u53ding', 0.6, 0);
+        sfx53('u53ding', 0.9, 0);
         /* (R10: the doors slide open over 2.2 s on the fifth floor, and as they part its tubes flicker and buzz, the
            flicker running away from the car down the corridor (arrive53, doorTick); he walks once they are open) */
         after(0.5, () => { if (!live(run)) return; lift53.want = 1; lift53.secs = 2.2; arrive53.on = true; arrive53.t = 0;
@@ -675,7 +675,7 @@
       const d = Math.max(BK.nearest, Math.min(BK.steps[A.i], way * BK.frac[A.i]));
       const x0 = FL5.x + COR.x0 + 0.35, x1 = FL5.x + COR.x1 - 0.35;
       A.d = d; A.t = 0; A.x = x0 + (x1 - x0) * bkRnd(); A.z = Math.max(D.z + 0.3, myZ() - d);
-      sfx53('u53appear', 0.45 + 0.45 * (1 - d / BK.steps[0]), panTo(A.x, A.z));
+      sfx53('u53appear', 0.7 + 0.3 * (1 - d / BK.steps[0]), panTo(A.x, A.z));
     }
     const appDist = () => back.app ? Math.hypot(back.app.x - myX(), back.app.z - myZ()) : Infinity;
     const appNear = () => appDist() <= appReach();
@@ -724,8 +724,8 @@
          goes through him) */
       edgeHit(0.9); shakeHit(0.055, 0.75);
       sfx53('u53wail', 0.7, 0, 1.04 + 0.08 * fxRnd());
-      sfx53('u53hit', 0.85, 0);
-      sfx53('u53heart', 0.55, 0);
+      sfx53('u53hit', 1, 0);
+      sfx53('u53heart', 0.8, 0);
       { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
       /* (R41, R42) his grunt as it lands, each hit the next of three; the fourth is the faint's groan (knockedOut); after the
          first three, his line, ahead of anything queued */
@@ -817,7 +817,7 @@
         else if (num === '4') backWant('zv53b5', 6); }             // (R43) "Almost there. Don't stop."
       if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
-        back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
+        back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 1, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
         backSay('ds53b3');                                         // "Come, come! It's here!"
         backObjective();
       }
@@ -826,7 +826,7 @@
       if (back.atLift >= 0 && !back.liftOpen && back.t - back.atLift > 1.5) backWant('zv53b6', 6);
       backWantTick();
       /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
-      if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
+      if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.8, L5 ? panTo(L5.x, L5.z) : 0); }
     }
     function backStop() {
       if (back.held && kit && kit.losePoint) kit.losePoint(null); back.held = false;
@@ -1188,11 +1188,16 @@
            music away and nothing came in under the banging until the corridor; now the walk up's dread comes in as the room's
            music goes. And the lift down and the lobby's question had only the lobby's bed once the lift film's note had died:
            his room's own music under the question, held for as long as he takes) */
-        if (phase === 'room') { want.room = 0.5; want.mroom = play.found.has('k') ? 0 : 0.5; want.walk = play.found.has('k') ? 0.38 : 0; }
-        else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.46 : 0.38; }
-        else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.46; }
-        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on && !back.down ? 0.5 : 0.3; want.chnt = back.on && !back.down ? 0.36 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
-        else if (phase === 'lift') { want.lobby = 0.4; want.mroom = 0.36; }
+        /* (R58, Chad, 12 Dec 2026: "The background music is all too soft". Measured as a phone plays it (two 150 Hz
+           high-passes): his room's music had been at -26 dBFS, the corridors' at -28 to -30 and BACK AWAY's at -23, 13 to
+           18 dB under the voices; now each is at about -20 to -21 with nobody speaking (his room's and the corridors' at 1,
+           BACK AWAY's at 0.75 of files a little louder), and the duck under a line is the chapter's own 11 dB (DATA.mix).
+           The chant through him at 1: a soft murmur 13 dB under BACK AWAY's music, where at 0.36 it was 19 dB under, unheard) */
+        if (phase === 'room') { want.room = 0.5; want.mroom = play.found.has('k') ? 0 : 1; want.walk = play.found.has('k') ? 0.83 : 0; }
+        else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 1 : 0.83; }
+        else if (phase === 'fifth') { want.hall = 0.4; want.walk = 1; }
+        else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on && !back.down ? 0.75 : 0.45; want.chnt = back.on && !back.down ? 1 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
+        else if (phase === 'lift') { want.lobby = 0.4; want.mroom = 1; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND53.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }

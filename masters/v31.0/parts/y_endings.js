@@ -85,7 +85,7 @@
     const { sfx, sfxFade } = api, T = END53.A, fadeOut = sfxFade;
     endRun('A', c, s, api);
     sfx(0.1, 'u53blobby', 0.35);                                             // the lobby after midnight
-    sfx(0.3, 'u53mendA', 0.4);                                               // M5: relief, by dawn
+    sfx(0.3, 'u53mendA', 0.8);                                               // M5: relief, by dawn (R58: the music up where it is heard, about -19 dBFS on a phone with nobody speaking: tools/probes/mixrender.mjs)
     sfx(T.zv53A1 - 0.7, 'u53bell', 0.5);                                     // the desk bell
     sfx(T.zv53A1, 'zv53A1', 1);                                              // "Sorry, miss. Room five oh eight. Can we change his room?"
     sfx(T.pm53A1, 'pm53A1', 1);                                              // "Two one four. Second floor."
@@ -93,7 +93,7 @@
     sfx(T.ds53A1 - 0.4, 'u53cardput', 0.5);                                  // the new key card on the counter (R20)
     sfx(T.ds53A1, 'ds53A1', 1);                                              // "Brother, you're not going back up there, right?"
     sfx(T.zv53A2, 'zv53A2', 1);                                              // "No. No need."
-    sfx(T.r214 - 0.2, 'u53latch', 0.45);                                     // room 214's door
+    sfx(T.r214 - 0.2, 'u53latch', 1);                                        // room 214's door
     fadeOut(T.r214, T.r214 + 1.2, 'u53blobby');
     sfx(T.r214 + 0.3, 'u53broom', 0.35);
     sfx(T.ds53A2, 'ds53A2', 1);                                              // "Thank you, brother. Really."
@@ -116,7 +116,7 @@
     const { sfx, sfxFade } = api, T = END53.B, fadeOut = sfxFade;
     endRun('B', c, s, api);
     sfx(0.1, 'u53blobby', 0.35);                                             // the lobby: his room changed
-    sfx(0.3, 'u53mendB', 0.4);                                               // M6: tender, tired
+    sfx(0.3, 'u53mendB', 1);                                                 // M6: tender, tired (R58: the music up where it is heard, about -19 dBFS on a phone with nobody speaking: tools/probes/mixrender.mjs)
     sfx(T.zv53A1, 'zv53A1', 1);                                              // "Sorry, miss. Room five oh eight. Can we change his room?" (R47)
     sfx(T.pm53A1, 'pm53A1', 1);                                              // "Two one four. Second floor."
     sfx(T.pm53A1 + 1.3, 'u53cardput', 0.5);                                 // the new room's key card (R20), as she says it
@@ -127,14 +127,14 @@
     sfx(T.ly53B1, 'ly53B1', 1);                                              // "Brother ah, what happened? ..."
     sfx(T.vn53B1 - 0.5, 'u53ping', 0.45);
     sfx(T.vn53B1, 'vn53B1', 1);                                              // "My amulet I leave in Singapore leh. How?"
-    sfx(T.ly53B2 - 0.45, 'u53latch', 0.45);                                  // Auntie Lily at his door (his door heard opening as the picture cuts to her)
+    sfx(T.ly53B2 - 0.45, 'u53latch', 0.9);                                   // Auntie Lily at his door (his door heard opening as the picture cuts to her)
     sfx(T.ly53B2, 'ly53B2', 1);                                              // "Brother, sorry. Can I sit with you downstairs? ..."
     fadeOut(T.lobby - 0.5, T.lobby + 0.8, 'u53broom');
     sfx(T.lobby - 0.3, 'u53blobby', 0.3);                                    // the lobby at one in the morning
     sfx(T.pm53B1, 'pm53B1', 1);                                              // "I make Milo for the aunties."
     /* (R29) his whisper (the chant through him, as in the door film: soft, never captioned) over the two on the sofa, his gold
        breath over them and a warm bell as it settles; their thanks */
-    sfx(T.whisper, 'u53chant', 0.42);
+    sfx(T.whisper, 'u53chant', 1);
     sfxFade(T.blow - 0.2, T.blow + 0.5, 'u53chant');
     sfx(T.blow, 'u53blow', 0.8);                                             // over Desmond
     sfx(T.blow + 0.7, 'u53blow', 0.72);                                      // over Lily
@@ -153,7 +153,7 @@
     const { sfx, sfxFade, fade } = api, T = END53.C, fadeOut = sfxFade;
     endRun('C', c, s, api);
     sfx(0.1, 'u53blobby', 0.3);                                              // the lobby
-    sfx(0.3, 'u53mendC', 0.42);                                              // M7: cold, shaken (R55: lengthened from its own body)
+    sfx(0.3, 'u53mendC', 1);                                                 // M7: cold, shaken (R55: lengthened from its own body) (R58: the music up where it is heard, about -19 dBFS on a phone with nobody speaking: tools/probes/mixrender.mjs)
     sfx(T.ds53C1, 'ds53C1', 1);                                              // "Brother, you're going back?"
     sfx(T.zv53C1, 'zv53C1', 1);                                              // "Wait for me here."
     sfx(T.up - 0.2, 'u53lshut', 0.5);                                        // up again
@@ -168,15 +168,15 @@
     sfx(T.near + 1.6, 'u53tube', 0.26);
     sfx(T.door - 0.3, 'u53latch', 0.4);                                      // 508's door pushed wide
     /* (R53) inside: the room's own dread under everything, held */
-    sfx(T.door - 0.2, 'u53dread', 0.55);
-    sfx(T.door + 9.6, 'u53dread', 0.55);
+    sfx(T.door - 0.2, 'u53dread', 1);                                        // (R58: raised with the music, 8 dB under it as build 33 had it)
+    sfx(T.door + 9.6, 'u53dread', 1);
     sfx(T.zv53C2, 'zv53C2', 1);                                              // "Whoever is in here. We didn't come to disturb you. ..."
     /* (R53) the room answers him: the nearer bed creaks as if someone sat down on it; his heart; a woman's whisper; the
        lamp's stutter with its buzz (R46); the whisper turning to its wail */
     sfx(T.creak, 'u53creak', 0.8);
     sfx(T.creak + 0.4, 'u53heart', 0.5);
     sfx(T.creak + 0.7, 'u53whisp', 0.85);
-    for (const w of flickWins('C', T)) sfx(w[0], 'u53tube', 0.28);
+    for (const w of flickWins('C', T)) sfx(w[0], 'u53tube', 0.6);
     sfx(T.wail, 'u53wail', 0.55);
     sfx(T.zv53C5, 'zv53C5', 1);                                              // (R55) "Okay... okay. I'm going."
     /* and it strikes all the same: his sight forced open on it coming from the window */
@@ -215,7 +215,7 @@
     const { sfx, sfxFade, fade } = api, T = END53.D, fadeOut = sfxFade;
     endRun('D', c, s, api);
     sfx(0.1, 'u53blobby', 0.3);                                              // the lobby
-    sfx(0.3, 'u53mendD', 0.45);                                              // M8 (R36): resolve, a false calm, the blow, a hollow morning (R52: lengthened from its own body)
+    sfx(0.3, 'u53mendD', 1);                                                 // M8 (R36): resolve, a false calm, the blow, a hollow morning (R52: lengthened from its own body) (R58: the music up where it is heard, about -19 dBFS on a phone with nobody speaking: tools/probes/mixrender.mjs)
     sfx(T.ds53D1, 'ds53D1', 1);                                              // "Brother, please, don't..."
     sfx(T.zv53D1, 'zv53D1', 1);                                              // "Wait here. I'll be quick."
     sfx(T.up - 0.2, 'u53lshut', 0.5);                                        // up again
@@ -227,7 +227,7 @@
     sfx(T.up + 0.5, 'u53bhall', 0.35);
     sfx(T.out, 'u53step', 0.55);                                             // his steps
     sfx(T.near + 0.3, 'u53tube', 0.3);                                       // a tube by 508 failing
-    sfx(T.room - 0.3, 'u53latch', 0.45);                                     // into 508
+    sfx(T.room - 0.3, 'u53latch', 0.9);                                      // into 508
     sfx(T.room + 0.15, 'u53flick', 0.4);                                     // the switch: nothing
     /* (R36: into its room to clear it: it presses, the chant through him, he blows and steps in, blows and steps in, and the
        curtains fall still) */
@@ -241,8 +241,8 @@
     fadeOut(T.still - 0.6, T.still + 0.2, 'u53chant');
     sfx(T.still, 'u53breath', 0.6);                                          // still; his breath
     /* (R53) the room's own dread from the moment it falls still, under all of it (no ordinary room's rattle now) */
-    sfx(T.still + 0.2, 'u53dread', 0.6);
-    sfx(T.still + 9.8, 'u53dread', 0.6);
+    sfx(T.still + 0.2, 'u53dread', 1);                                       // (R58: raised with the music, 8 dB under it as build 33 had it)
+    sfx(T.still + 9.8, 'u53dread', 1);
     for (const w of flickWins('D', T)) sfx(w[0], 'u53tube', 0.32);           // (R46) its ceiling tube stuttering on by itself, buzzing
     sfx(T.zv53D2, 'zv53D2', 1);                                              // "It's quiet." (his pride)
     /* (R53) its television on by itself: its click and the static's hiss, and the click as it dies; a sting; his heart */
@@ -275,8 +275,8 @@
     sfx(T.slam + 0.6, 'u53tube', 0.45);                                      // the corridor's tubes flickering out
     sfx(T.slam + 1.1, 'u53breath', 0.55);
     fadeOut(T.lobby - 0.8, T.lobby, 'u53bhall');
-    sfx(T.lobby - 0.3, 'u53ding', 0.45);                                     // the lobby, later
-    sfx(T.lobby, 'u53lopen', 0.45);
+    sfx(T.lobby - 0.3, 'u53ding', 0.9);                                      // the lobby, later
+    sfx(T.lobby, 'u53lopen', 0.7);
     sfx(T.lobby + 0.3, 'u53blobby', 0.3);
     sfx(T.ds53D4, 'ds53D4', 1);                                              // "Brother? What happened up there? You're shaking."
     sfx(T.zv53D4, 'zv53D4', 1);                                              // "It threw me out. Straight into the wall."

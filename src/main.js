@@ -14465,6 +14465,7 @@ function masterOut() {
     masterGain = actx.createGain();
     masterGain.gain.value = volume;
     masterGain.connect(actx.destination);
+    mixSync();                     // v31.0: and the chapter's own limiter, if it declares one (the 87th seam)
   }
   return masterGain;
 }
@@ -14513,7 +14514,36 @@ function duckSync() {
   const g = bgGain.gain, now = actx.currentTime, on = liveVoices.size > 0;
   g.cancelScheduledValues(now);
   g.setValueAtTime(g.value, now);
-  g.linearRampToValueAtTime(on ? BG_DUCK : 1, now + (on ? 0.12 : 0.45));
+  g.linearRampToValueAtTime(on ? mixDuck() : 1, now + (on ? 0.12 : 0.45));
+}
+/* v31.0 (R58, the 87th seam) · A CHAPTER'S OWN MIX: `mix: { duck, limit }`, both optional. Chad, of episode 5 chapter 3:
+   "The background music is all too soft". Its music raised to be heard, two things follow, both measured by
+   tools/probes/mixrender.mjs (every film rendered as the game plays it): (1) under a line the music must dip further than
+   the game's 8 dB, or a loud passage of it lands on the words: `duck` is the background bus's gain while anyone speaks
+   (BG_DUCK, 0.40, when absent); (2) the sum must stay under full scale: every film of that chapter already went over it
+   for a few milliseconds at its build 33 (Zavier's bus peaks at -0.1 dBFS, and whatever sounds under him adds to it), and
+   louder music makes it more: `limit: true` lays a limiter between the master and the speakers while the chapter plays,
+   a compressor at -2 dBFS (ratio 20, 1 ms attack, 100 ms release) after a gain of MIX_LIM_PRE that cancels the automatic
+   makeup gain Chromium gives such a compressor (+1.14 dB, measured): under its threshold everything is exactly as loud
+   as before, and a peak of +6 dBFS comes out at -0.3. A chapter that declares neither is bit for bit as before: no node
+   is made and the duck is 0.40 (fixturetest mixSeam); leaving a chapter that declared it takes the limiter out again */
+const MIX_LIM_PRE = 0.877;
+const mixDuck = () => (CH && CH.mix && Number.isFinite(CH.mix.duck)) ? CH.mix.duck : BG_DUCK;
+const mixNodes = { lim: null, pre: null };
+function mixSync() {
+  if (!actx || !masterGain) return;
+  const want = !!(CH && CH.mix && CH.mix.limit);
+  if (want && !mixNodes.lim) {
+    const pre = actx.createGain(); pre.gain.value = MIX_LIM_PRE;
+    const c = actx.createDynamicsCompressor();
+    c.threshold.value = -2; c.knee.value = 0; c.ratio.value = 20; c.attack.value = 0.001; c.release.value = 0.1;
+    masterGain.disconnect(); masterGain.connect(pre); pre.connect(c); c.connect(actx.destination);
+    mixNodes.pre = pre; mixNodes.lim = c;
+  } else if (!want && mixNodes.lim) {
+    try { masterGain.disconnect(); mixNodes.pre.disconnect(); mixNodes.lim.disconnect(); } catch { /* already apart */ }
+    masterGain.connect(actx.destination);
+    mixNodes.pre = mixNodes.lim = null;
+  }
 }
 /* Hold the mix down for as long as this source runs. 'ended' is added as a
    LISTENER, never as .onended — every caller already sets that, and
@@ -21305,6 +21335,7 @@ function setChapter(key) {
   applyRender();                   // and its drawing budget on a phone (v26.1, the forty-ninth seam)
   kitReset();                      // v7.0: and the play kit starts clean for it
   silenceChapterLoops();           // and so is the room tone
+  mixSync();                       // v31.0: and its own mix (the 87th seam): its limiter laid or taken out
   releaseChapterSounds(leaving);   // v14.16: and the chapter left lets its decoded sounds go
   herRelease();                    // v15: and her own, where she cannot be
   packLoad(key);                   // and its own sounds, if they are not here yet
@@ -24692,7 +24723,11 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                     wired wrong sounds exactly like one that is wired right
                     until someone speaks, so the probe reads the NODE. */
                  duck: () => ({ bg: bgGain ? +bgGain.gain.value.toFixed(3) : null,
-                                speaking: liveVoices.size, floor: BG_DUCK }),
+                                speaking: liveVoices.size, floor: mixDuck() }),
+                 /* v31.0 (the 87th seam): the chapter's own mix as the engine holds it, and a way to lay it again */
+                 mix: () => ({ duck: mixDuck(), limit: !!mixNodes.lim, pre: mixNodes.pre ? +mixNodes.pre.gain.value.toFixed(3) : null,
+                               thr: mixNodes.lim ? mixNodes.lim.threshold.value : null, master: !!masterGain }),
+                 mixSync: () => { mixSync(); return !!mixNodes.lim; },
                  /* v5.30: every voice source so far, with start and end —
                     two of his overlapping is the bug, and this is the proof */
                  voices: () => voiceLog.map(r => ({ ...r })),
