@@ -953,6 +953,9 @@ body.finePtr .tpTile .wpnKey{left:13px;right:auto;top:auto;bottom:3px;transform:
 .popW.violet{color:#F4E8FF;text-shadow:0 0 7px rgba(190,130,255,1),0 0 18px rgba(150,80,255,.9),0 2px 0 rgba(26,0,52,.85),0 0 3px rgba(20,0,40,.9)}
 .popW.gold{color:#FFEDB4;text-shadow:0 0 7px rgba(255,206,96,1),0 0 20px rgba(255,170,40,.88),0 2px 0 rgba(64,32,0,.88),0 0 3px rgba(40,20,0,.9)}
 .popW.big{font-size:34px;letter-spacing:.1em}
+/* v31.0 (R51): a word wider than its page is laid as lines (main.js popFit sets `wrap`, its width and how wide it may be,
+   only where its one line does not fit; where it fits nothing changes) */
+.popW.wrap{white-space:normal;text-align:center;text-wrap:balance;line-height:1.18}
 /* v28.0 · THE CUT-IN (kit.cutIn, the seventy-eighth seam): a flash, a white slash across the screen, two slanted bands
    sweeping in from either side (each a picture, its edge lit by a glow), a shine passing over each, the chapter's word
    stamped in gold between them, and all of it swept out the other way. Its length (--ciT), the bands' height (--ciH) and

@@ -11488,7 +11488,9 @@ function kitPop(text, o = {}) {
   const key = typeof o.key === 'string' && o.key ? o.key : null;
   if (key) for (const q of pops.list.slice()) if (q.key === key) popGone(q);
   const el = document.createElement('div');
-  el.className = 'popW ' + (o.tone === 'violet' || o.tone === 'gold' ? o.tone : 'white') + (o.big ? ' big' : '');
+  /* (v31.0, R51: a word over a place in the WORLD is marked `at`: the HUD's checks read it as the world's (src/hudlayout.json
+     `world`); a word at a point of the SCREEN is the HUD's own, checked like any HUD thing) */
+  el.className = 'popW ' + (o.tone === 'violet' || o.tone === 'gold' ? o.tone : 'white') + (o.big ? ' big' : '') + (at ? ' at' : '');
   el.textContent = text.trim();
   el.style.opacity = '0';
   L.appendChild(el);
@@ -11517,6 +11519,56 @@ function popHud() {
   if (ar && ar.classList.contains('on')) { const q = ar.getBoundingClientRect(); if (q.width > 0 && q.height > 0) r.arrow = { left: q.left, right: q.right, top: q.top - 8, bottom: q.bottom }; }
   return r;
 }
+/* v31.0 · A WORD IS WHOLE ON ITS PAGE (R51, Chad, 12 Dec 2026, of e5c3's "You took off your LP Phiboon amulet to shower."
+   on his Samsung phone, its first words off the page's left edge: "Why is the text cropped like that?"; and "I believe the
+   text during the minigame also has this problem"). The seam was made for a word (BOUND, CAUGHT, 4 OF 9) and drew every
+   word on one line: a sentence wider than its page was held by its right end (the clamp in popFrame) and ran off the left.
+   No check saw it: every word of the seam was read as the world's, and a thing of the world may stand off the page. So as a
+   word is made, and again whenever the page under it changes, its one line is measured at its largest (1.2, popping in):
+   where that fits the page with 6 px of air each side, NOTHING is written and it is exactly as it always was; where it
+   does not, it is laid as lines (`wrap`: centred, balanced, a little air between them) no wider than the page allows,
+   its box as wide as its longest line (so it is laid by its words, never by air); a single word still too wide is drawn
+   smaller by exactly what it takes, never under 11 px. Its size is read again after (p.wh) */
+function popFit(p, W) {
+  const key = W + '|' + hudScale.k;
+  if (p.fitW === key) return;
+  p.fitW = key; p.wh = null;
+  const el = p.el, st = el.style;
+  el.classList.remove('wrap'); st.removeProperty('max-width'); st.removeProperty('width'); st.removeProperty('font-size');
+  const room = (W - 12) / 1.2;
+  if (el.offsetWidth <= room) return;
+  const tf = st.transform; st.transform = 'none';
+  el.classList.add('wrap'); st.maxWidth = room.toFixed(1) + 'px';
+  if (el.scrollWidth > room + 0.5) {
+    const fs = parseFloat(getComputedStyle(el).fontSize) || 22;
+    st.fontSize = Math.max(11, fs * room / el.scrollWidth).toFixed(2) + 'px';
+  }
+  let wide = 0;
+  try { const rg = document.createRange(); rg.selectNodeContents(el); for (const q of rg.getClientRects()) wide = Math.max(wide, q.width); } catch (e) { wide = 0; }
+  if (wide > 0 && wide < room) st.width = Math.ceil(wide + 1) + 'px';
+  st.transform = tf;
+}
+/* v31.0 · A WORD AT A POINT OF THE SCREEN KEEPS CLEAR OF WHAT THE LAYOUT PLACED (R51). e5c3's words for BLOW ("Not yet.
+   Let it come closer.") rest at 0.6 of the page's height and BLOW stands at 0.64 of it: on every phone the words were
+   drawn over the top of the button they speak of. So such a word is asked, over the whole of its rise and at its largest,
+   against everything the layout has placed (hudFit.placed: the same boxes the placing logic works with, so it is no rule
+   about BLOW): where it meets one it stands at the nearest height that meets none, on the page and under the top stack,
+   and keeps that height for as long as it still meets nothing (nothing new on the page, nothing moves). Where no height
+   is clear it stays where it rested, never worse than before; with the layout off (a film, a window) it rests as it
+   always did. A word over a place in the WORLD stands where the world puts it, as before */
+function popClearY(p, x, y, hw, hh, H, top) {
+  const P = hudFit.on && hudFit.placed;
+  if (!P || !P.length) { p.cy = 0; return 0; }
+  const ok = (dy) => { const q = { l: x - hw, r: x + hw, t: y + dy - p.rise - hh, b: y + dy + hh };
+    return q.t >= top - 0.5 && q.b <= H - 6 && !hudFitMeets(q, P, 0.5); };
+  if (p.cy !== undefined && ok(p.cy)) return p.cy;
+  if (ok(0)) { p.cy = 0; return 0; }
+  for (let n = 1; n * 4 < H; n++) {
+    if (ok(-n * 4)) { p.cy = -n * 4; return p.cy; }
+    if (ok(n * 4)) { p.cy = n * 4; return p.cy; }
+  }
+  p.cy = 0; return 0;
+}
 function popFrame() {
   if (!pops.list.length) return;
   if (state !== 'play') { popClear(); return; }
@@ -11533,6 +11585,7 @@ function popFrame() {
       if (!(n.z < 1) || Math.abs(n.x) > 1.15 || Math.abs(n.y) > 1.15) { p.el.style.opacity = '0'; continue; }
       x = (n.x * 0.5 + 0.5) * W; y = (-n.y * 0.5 + 0.5) * H; }
     else { x = p.sc.x * W; y = p.sc.y * H; }
+    popFit(p, W);
     if (!p.wh) p.wh = [p.el.offsetWidth, p.el.offsetHeight];
     const hw = p.wh[0] * 0.6, hh = p.wh[1] * 0.6;   // (half its size at the pop's largest, 1.2)
     if (hud.top) y = Math.max(y, hud.top + hh + p.rise);
@@ -11546,6 +11599,7 @@ function popFrame() {
         p.ax = ((left - hw >= 6 && (x - left <= right - x || right + hw > lim)) ? left : right) - x; } }
     if (p.ax) x += p.ax;
     x = Math.min(Math.max(x, hw + 6), W - hw - 6);
+    if (p.sc) y += popClearY(p, x, y, hw, hh, H, hud.top || 6);
     const e = 1 - (1 - u) * (1 - u);
     y -= p.rise * e;
     /* (a word that would lie on one laid before it goes down to just below it, and keeps that (its move only ever grows), so

@@ -231,7 +231,7 @@
   "#hotmarks",
   "#chgMarks",
   "#waypoint",
-  "#popLayer",
+  "#popLayer .popW.at",
   "#evTug .tline",
   "#lifeBar",
   "#evDot"

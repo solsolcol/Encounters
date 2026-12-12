@@ -246,7 +246,6 @@
       objBackHits: 'Back away to the lift. Hits: {n} of {of}.',
       hitCount: 'HIT {n} OF {of}',
       blowReady: 'Now you can BLOW.',
-      amuletOff: 'You took off your LP Phiboon amulet to shower.',
       lostSay: 'It hit you four times, and you fainted in the corridor.',
       lostTeach: 'Know when to respond, know how to protect yourself, and know when to simply walk away.',
       objInLift: 'Get in the lift.',

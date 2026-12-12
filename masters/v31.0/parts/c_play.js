@@ -344,7 +344,7 @@
          at KNOCK_AT if the line is done, else 0.6 s after it ends) */
       after(1.2, () => { if (live(run) && phase === 'room' && !play.found.has('k')) { say('zv53r1');
         /* (R34: he begins BACK AWAY with his LP Phiboon amulet in his bag: it comes off here, as he gets ready to shower) */
-        andThen(() => { if (phase === 'room') amuletOff(true); }); } });
+        andThen(() => { if (phase === 'room') amuletOff(); }); } });
       after(KNOCK_AT, () => { if (!live(run) || phase !== 'room') return;
         if (lineQ.length || speak.pending || dayClock.t < speak.until) { queueGap(0.6); andThen(() => { if (phase === 'room') knock(); }); }
         else knock(); });
@@ -532,13 +532,17 @@
     /* HIS LP PHIBOON AMULET (R34, Chad, 11 Dec 2026: "the moment the minigame starts, the first objective should ask the
        player to equip his lp phiboon amulet, then only after the lp phiboon amulet is equipped, the blow ability appears on
        the screen"). The engine's item `amulet` (episode 1 chapter 3's gift, the bag carrying it since). He took it off in
-       his room to shower (amuletOff, said over the picture); a player who never had one (a chapter opened from the
+       his room to shower (amuletOff; said over the picture until R51, below); a player who never had one (a chapter opened from the
        selector) is given his there, in the bag. BACK AWAY reads it off the bag every frame (v11.6): worn, BLOW is on the
        screen; not worn, BLOW is gone, the bag pulses and the order asks for it. It is never lost: a bag with no room left
        keeps it on (BLOW from the start) */
     const AMULET = 'amulet';
     const amuletOn = () => !!(kit && kit.equipped && kit.equipped(AMULET));
-    function amuletOff(tell) {
+    /* (R51, Chad, 12 Dec 2026, of "You took off your LP Phiboon amulet to shower." drawn across the middle of his phone,
+       its first words off the page: "Why is the text cropped like that? And is this text even necessary?" It was not: he
+       has just said he is going to shower, and BACK AWAY's first order and its first step tell him to put the amulet on.
+       Taken out; the engine's words that were cut off are fitted to the page since (main.js popFit)) */
+    function amuletOff() {
       if (!kit || !kit.has || !kit.equipped || !kit.take || !kit.give) return false;
       if (amuletOn()) {
         if (!kit.take(AMULET)) return false;
@@ -546,7 +550,6 @@
       } else if (!kit.has(AMULET)) { if (!kit.give(AMULET)) return false; }
       else return true;                                                  // (already in his bag)
       if (kit.urge) kit.urge(null);                                      // (nothing to do with it yet: the bag does not pulse)
-      if (tell && kit.pop) kit.pop(W.amuletOff, { screen: { sx: 0.5, sy: 0.62 }, tone: 'white', secs: 3.4, key: 'amulet53' });
       return true;
     }
     /* what the order says while BACK AWAY runs: the amulet first; then the lift, with the hits so far once there is one */
@@ -587,7 +590,7 @@
          held as it began (the engine's held point, kit.losePoint), every save in it writing that, let go at the lift) */
       /* (R34: BACK AWAY always begins with the amulet in his bag (a Continue or a Retry whose run had it on included), taken
          off BEFORE the run is held, so Retry begins with the order to wear it again; BLOW only once it is on) */
-      amuletOff(false);
+      amuletOff();
       back.worn = amuletOn(); back.down = false; back.loseWait = false;
       back.held = !!(kit && kit.losePoint && kit.losePoint());
       blowButton(back.worn);
