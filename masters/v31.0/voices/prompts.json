@@ -423,8 +423,9 @@
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[shaken] No. I'm okay.",
-  "say": "No. I'm okay."
+  "prompt": "[nervous] No. I'm okay.",
+  "say": "No. I'm okay.",
+  "why": "R55: said again, nervous (\"lacks the emotion\"); the old takes kept in raw/retired"
  },
  "zv53C4": {
   "who": "zv",
@@ -640,10 +641,10 @@
  "zv53g5": {
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "prompt": "[pained] Aaah...",
-  "say": "Aaah...",
-  "why": "R44 (12 Dec 2026): \"For option 4 cutscene, when he goes back to the room and gets thrown back, he should have a groaning sound too\": his groan on the floor after the wall; eleven_v3 as all his lines, so he stays one voice"
+  "model": "eleven_v4",
+  "prompt": "[in agony] Aaaghh... nnnghh...",
+  "say": "Aaaghh... nnnghh...",
+  "why": "R52: \"the groan is so unemotional, add some pain into it\": said again, takes a and b on eleven_v4, c and d on eleven_v3 ([in pain] Aaagh... ngh...); the old takes kept in raw/retired"
  },
  "zv53h1": {
   "who": "zv",
@@ -716,5 +717,93 @@
   "prompt": "[urgent] Keep pressing, Desmond!",
   "say": "Keep pressing, Desmond!",
   "why": "R43: at the lift, its doors not open yet, Desmond pressing the button; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53D9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[angry] Where are you!",
+  "say": "Where are you!",
+  "why": "R54, his words: \"player shouting 'where are you! ' before he gets pushed\": said as he wrote it, its first letter a capital"
+ },
+ "zv53D5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] I'm okay. Let's go.",
+  "say": "I'm okay. Let's go.",
+  "why": "R52: Desmond's question no longer hangs; the ending goes on to say what he learnt"
+ },
+ "zv53D6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] There was no reason to challenge whatever was in there.",
+  "say": "There was no reason to challenge whatever was in there.",
+  "why": "R52: \"Say something more? Like how the player learnt a lesson today?\": the case file's own sentence"
+ },
+ "zv53D7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] It is about developing the wisdom and the control to know when an ability should, and should not, be used.",
+  "say": "It is about developing the wisdom and the control to know when an ability should, and should not, be used.",
+  "why": "R52: the case file's own sentence, its dashes said as commas"
+ },
+ "zv53D8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] Last night, I learnt that the hard way.",
+  "say": "Last night, I learnt that the hard way.",
+  "why": "R52: \"how the player learnt a lesson today\""
+ },
+ "zv53C5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[scared] Okay... okay. I'm going.",
+  "say": "Okay... okay. I'm going.",
+  "why": "R55: \"Option c cutscene also lacks the emotion\": he gives way, and it strikes all the same"
+ },
+ "zv53C6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] The way a person died can leave behind anger, resentment, confusion or attachment.",
+  "say": "The way a person died can leave behind anger, resentment, confusion or attachment.",
+  "why": "R55 with R52: the ending says what he understood"
+ },
+ "zv53C7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I should have just walked away.",
+  "say": "I should have just walked away.",
+  "why": "R55: what he learnt"
+ },
+ "zv53g6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in agony] Aaargh!",
+  "say": "Aaargh!",
+  "why": "R52: \"the groan is so unemotional, add some pain into it\": eleven_v4, which plays a tag as a performance"
+ },
+ "zv53g7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Agh!",
+  "say": "Agh!",
+  "why": "R55: \"his groan lacks pain\": eleven_v4"
+ },
+ "zv53g8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Ohh... ugh...",
+  "say": "Ohh... ugh...",
+  "why": "R55: eleven_v4"
  }
 }

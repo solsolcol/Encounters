@@ -693,6 +693,22 @@ the list that fits it, with its version.
   the work, v28.0; the end check's independent reviewer, v24.35; a blind reader's leads, R28/R30; the independent
   reader of a fact, v21.22), that checking is done by me and by the measures, never by a helper. A long job runs in the
   background as a command (a build, a probe, a deploy), never as an agent. (v29.0, R32; v30.0, R14)
+- THERE IS ALWAYS MUSIC ("And i already complained before that this whole freaking chapter has no music, it is too silent ,
+  where is the background music? There must always be some music at any point in this chapter. Seriously how many times must
+  i say this", 12 Dec 2026, R56 of docs/V31.0-E5C3-PLAN.md; R26 before it): every moment of a chapter, play and film alike,
+  has music under it. Each play phase's beds carry a music bed, never a room tone alone (e5c3 had none after the knock and
+  none under the lobby's question once the lift's note had died); every film's music covers it from its first second to its
+  last, lengthened from its own body where the film grows (the encoder's splice, in the cut piece's own seconds); a film's
+  end hands over to play's music as a fade, never a gap. Checked before a build: voicescan's stretches with only beds
+  ("NO CUE") are faults, and every play phase is listed with the music it plays. (v31.0, R56)
+- WHAT HE HAS ASKED ONCE IS DONE EVERYWHERE IT APPLIES, WITHOUT HIS PROMPTING ("Why did i have to keep promoting you? Why werent
+  you able to do it all on your own?", R57, after R52 to R56 came one by one about endings C and D). Before an ending ships
+  it is read as a story by v21.30's test (what he does, how it is answered, what it costs, what he understands, said through
+  to its last line, never stopping on a quoted lesson); a take that carries a feeling (a groan, a cry, a shout) is picked by
+  its measured strain (voiced length, pitch held up and moving, brightness: R52's groan), never by the house rule's tighter
+  read alone; a room the story calls frightening is designed for fear (its light, its sound, something moving, something
+  glimpsed), not only darkened; a fault he names in one ending (a groan, a cut, a silence) is looked for in every other
+  before the build. (v31.0, R57)
 
 ### How the work is done and checked
 

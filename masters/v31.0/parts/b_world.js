@@ -1186,6 +1186,66 @@
     /* the haze and the clouds slide on the clock they are given (play's wall clock; a film's own), and curl (SWIRL53) on it:
        a smooth function of the clock, so a seek lands on the same mist (v6.4) */
     function mistAt(sec) { const u = sec % 10000; for (const h of HAZE) { h.t.offset.x = (sec * h.k) % 1; h.U.uT.value = u; } }
+    /* ================================================================ 508 GONE BACK UP TO (R53, Chad, 12 Dec 2026: "the room looks
+       so lame when you went back up to it. I thought i said to make it feel creepy and scary?"). Two things of its own, both
+       hidden until a film asks (endings C and D), both functions of the film's clock:
+       ITS TELEVISION, ON BY ITSELF: static over its dark glass (four frames of grey noise with the old set's rolling bands,
+       read at 24 a second), 1.5 mm proud of the glass, unlit (it is the light); tv508(k, t) shows it at k (0 hides it).
+       ITS DARK: the thing's smoke lying low over the floor, from the window to the beds, curling (the town's mist's own soft
+       noise and its slow swirl, SWIRL53): a sheet of black a few centimetres up that darkens what the lamp or the static
+       lights, and over it a faint glow of red; mist508(k, t) at k */
+    const R5D = { tv: null, tvTex: [], tvM: null, mist: [] };
+    function r508Dread(G) {
+      const R = ROOMS.r508; if (!R || !R.tvAt) return;
+      for (let f = 0; f < 4; f++) {
+        const [c, x] = wCanvas(128, 72), r = rng(53170 + f), im = x.createImageData(128, 72), D = im.data;
+        for (let j = 0; j < 72; j++) {
+          const band = 0.78 + 0.22 * Math.sin((j / 72) * Math.PI * 2 * 3 + f * 1.7);
+          for (let i = 0; i < 128; i++) { const o = (j * 128 + i) * 4, v = Math.round(255 * Math.min(1, (0.18 + 0.82 * r()) * band));
+            D[o] = v; D[o + 1] = v; D[o + 2] = Math.min(255, v + 12); D[o + 3] = 255; }
+        }
+        x.putImageData(im, 0, 0);
+        const t = tex(done(THREE, c, true)); t.needsUpdate = true; R5D.tvTex.push(t);
+      }
+      const m = new THREE.MeshBasicMaterial({ map: R5D.tvTex[0], color: 0xffffff, toneMapped: false, fog: false });
+      mats.push(m); R5D.tvM = m;
+      const g = new THREE.PlaneGeometry(0.71, 0.41); owned.push(g);
+      const q = new THREE.Mesh(g, m); q.name = "508's television: static"; q.rotation.y = Math.PI;
+      q.position.set(R.tvAt[0], R.tvAt[1], R.tvAt[2] - 0.003); q.visible = false; G.add(q); R5D.tv = q;
+      /* the smoke over the floor: one sheet of soft noise, its edges eased away on every side */
+      const W = 512, H = 512, cv = wNoiseSheet(53175, W, H, [[4, 4, 0.5], [8, 8, 0.27], [16, 16, 0.15], [32, 32, 0.08]], 0.2, 0.62, 1.0,
+        (v) => sm01(v / 0.22) * sm01((1 - v) / 0.22), () => 1);
+      { const x = cv.getContext('2d'), im = x.getImageData(0, 0, W, H), D = im.data;
+        for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const u = (i + 0.5) / W, o = (j * W + i) * 4; D[o + 3] = Math.round(D[o + 3] * sm01(u / 0.22) * sm01((1 - u) / 0.22)); }
+        x.putImageData(im, 0, 0); }
+      const x0 = R.x0 + 1.2, x1 = R.x1 - 0.15, z0 = R.zb + 0.1, z1 = R.zt - 0.6;
+      /* (first cut photographed from above on build 32: a few faint smudges, there and not seen: now dense, its red seen) */
+      for (const [y, col, add, base] of [[0.045, 0x000000, false, 0.88], [0.15, 0x8a1018, true, 0.4]]) {
+        const t = tex(done(THREE, cv, true)); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
+        const mm = new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false,
+                                                 side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
+        mm.forceSinglePass = true; mats.push(mm);
+        const U = { uT: { value: 0 }, uDir: { value: add ? -1 : 1 }, uAmp: { value: 1.0 } };
+        mm.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U);
+          sh.fragmentShader = 'uniform float uT;\nuniform float uDir;\nuniform float uAmp;\n' + sh.fragmentShader.replace('#include <map_fragment>', SWIRL53); };
+        mm.customProgramCacheKey = () => 'e5c3 508 smoke ' + (add ? 'glow' : 'dark');
+        const pg = new THREE.PlaneGeometry(x1 - x0, z1 - z0); owned.push(pg);
+        const pq = new THREE.Mesh(pg, mm); pq.name = "508's dark: the smoke over the floor"; pq.rotation.x = -Math.PI / 2;
+        pq.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); pq.renderOrder = 8; pq.visible = false; G.add(pq);
+        R5D.mist.push({ q: pq, m: mm, U, base });
+      }
+    }
+    function tv508(k, t) {
+      if (!R5D.tv) return;
+      const on = k > 0.001; R5D.tv.visible = on; if (!on) return;
+      const f = Math.floor(((t % 1000) + 1000) * 24) % 4, roll = 0.82 + 0.18 * Math.sin(t * 9.0 + Math.sin(t * 2.3) * 3.0);
+      if (R5D.tvM.map !== R5D.tvTex[f]) R5D.tvM.map = R5D.tvTex[f];
+      R5D.tvM.color.setScalar(Math.max(0.05, Math.min(1, k * roll)));
+    }
+    function mist508(k, t) {
+      for (const L of R5D.mist) { const on = k > 0.001; L.q.visible = on; if (!on) continue;
+        L.m.opacity = L.base * Math.min(1, k) * (0.85 + 0.15 * Math.sin(t * 0.7 + L.base * 9)); L.U.uT.value = (t % 10000) * 1.6; }
+    }
     function nightTree(m) { m.traverse(q => { if (!q.isMesh || !q.material) return; const qm = q.material; if (qm.color) qm.color.multiplyScalar(0.42);
       if (qm.emissive) qm.emissive.setScalar(0); if (qm.envMapIntensity != null) qm.envMapIntensity *= 0.3; }); }
     function townKit(P, fy, G, seed, wz) {
@@ -1290,6 +1350,7 @@
     townKit(FL3, -9.0, g3, 53201, (BAYS[1][0] + BAYS[1][1]) / 2);
     floorKit(5, FL5, g5, [508]);
     roomKit('r508', FL5, 3, g5, { look: 'r508' });
+    r508Dread(g5);
     /* 508'S DARK (the plan's 5: "the door swings in on a dark room"; 8 C: "508's door still open on the dark"): its lights
        off at midnight, the room is dark, though the world's light is one for every place. A dark volume filling the room,
        drawn on both its faces: from the corridor its near face dims everything inside (its doorway near black, the curtains
@@ -1621,7 +1682,9 @@
          darkened the walls and the floor and left every bed and curtain in the full light, the room "all lights turned on") */
       DARK508:  { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 },
       LAMP508:  { r304Lamp: 1, r304Light: 0, r508Lamp: 1, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 },
-      FLICK508: { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 1, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 }
+      FLICK508: { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 1, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 },
+      /* (R53: lit only by its television's static) */
+      TV508:    { r304Lamp: 1, r304Light: 0, r508Lamp: 0, r508Light: 0, r214Lamp: 0, r214Light: 1, lobby: 1, desk: 1, shelf: 1, tv: 1, street: 1, spirit: 1, r508Box: 0 }
     };
     let lookNameW = 'ROOM';
     const lookOver = {};
@@ -1760,7 +1823,7 @@
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
     const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt,
-                    clock: wallClockAt, fanAt, mistAt, FLOORS, ROOMS,
+                    clock: wallClockAt, fanAt, mistAt, tv508, mist508, FLOORS, ROOMS,
                     place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
                                     doors: { '304': FLOORS[3].doors['304'].k, '508': FLOORS[5].doors['508'].k },

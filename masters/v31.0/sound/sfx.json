@@ -236,5 +236,46 @@
   "flow": "GomYQcGFOQkOiOrgoNR2",
   "where": "his thumbs typing on his phone (ending B’s message): R31, a phone’s own keyboard, made in place of the copy of u51tap",
   "prompt": "Close-up of a thumb typing fast on a smartphone’s touchscreen keyboard: a quick run of the phone’s own soft keyboard tick sounds, light high clicks, one per letter, a quiet room at night. No mechanical keyboard, no desk, no music."
+ },
+ {
+  "name": "u53static",
+  "secs": 2.6,
+  "takes": 4,
+  "family": "fx",
+  "where": "508's television switching on by itself to static, and off (endings C and D, R53)",
+  "prompt": "An old hotel room television switching on by itself in a dark, silent room: a sharp click, then a burst of loud hissing white-noise static with a faint electronic whine, then it cuts off abruptly with a click. No music, no voices."
+ },
+ {
+  "name": "u53whisp",
+  "secs": 4.0,
+  "takes": 4,
+  "family": "fx",
+  "where": "a woman's whisper in 508's dark, no words (endings C and D, R53)",
+  "prompt": "A woman's faint, breathy, wordless whispering very close in a dark empty room: unintelligible hushed breaths and soft hisses, slow, eerie and intimate, no words that can be understood, no music."
+ },
+ {
+  "name": "u53dread",
+  "secs": 12,
+  "loop": true,
+  "takes": 4,
+  "family": "bed",
+  "where": "508's dread: the dark room's low drone, held under the endings' scene in it (R53)",
+  "prompt": "A low ominous drone for a horror scene in a dark hotel room at night: a deep sub-bass hum that slowly swells and recedes, a faint dissonant high whine hanging above it, the air thick and still, no melody, no percussion, no voices."
+ },
+ {
+  "name": "u53slide",
+  "secs": 2.2,
+  "takes": 4,
+  "family": "fx",
+  "where": "his body sliding down the corridor's wall and falling onto the tiles (ending D, R52; ending C, R55)",
+  "prompt": "A man's body sliding down a plaster wall after being thrown hard against it: his clothes scraping down the wall, the body slumping, then falling heavily sideways onto a hard tiled floor with a dull thud. No voice, no music."
+ },
+ {
+  "name": "u53creak",
+  "secs": 2.2,
+  "takes": 4,
+  "family": "fx",
+  "where": "a bed in 508 creaking as if someone unseen sat on it (ending C, R53)",
+  "prompt": "An old wooden bed frame creaking slowly in a dark, silent hotel room, as if someone unseen had just sat down on the mattress. No voice, no music."
  }
 ]

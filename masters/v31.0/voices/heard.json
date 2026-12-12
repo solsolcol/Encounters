@@ -308,7 +308,51 @@
   "heard": "Keep pressing Desmond."
  },
  "zv53g5": {
+  "take": "b",
+  "heard": "Ugh!"
+ },
+ "zv53D9": {
   "take": "a",
-  "heard": "Ugh."
+  "heard": "Where are you?"
+ },
+ "zv53D5": {
+  "take": "a",
+  "heard": "I'm okay. Let's go."
+ },
+ "zv53D6": {
+  "take": "c",
+  "heard": "There was no reason to challenge whatever was in there."
+ },
+ "zv53D7": {
+  "take": "b",
+  "heard": "It is about developing the wisdom and the control to know when an ability should and should not be used."
+ },
+ "zv53D8": {
+  "take": "d",
+  "heard": "Last night, I learned that the hard way."
+ },
+ "zv53C5": {
+  "take": "a",
+  "heard": "Okay, okay, I'm going."
+ },
+ "zv53C6": {
+  "take": "b",
+  "heard": "The way a person died can leave behind anger, resentment, confusion, or attachment."
+ },
+ "zv53C7": {
+  "take": "b",
+  "heard": "I should have just walked away."
+ },
+ "zv53g6": {
+  "take": "a",
+  "heard": "Argh!"
+ },
+ "zv53g7": {
+  "take": "a",
+  "heard": "Oh"
+ },
+ "zv53g8": {
+  "take": "a",
+  "heard": "Oh"
  }
 }

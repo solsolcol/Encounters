@@ -514,9 +514,9 @@
       "key": "zv53C3",
       "who": "zv",
       "at": "endC",
-      "where": "C: the lobby",
+      "where": "C: the lobby; said again, nervous (R55)",
       "text": "No. I'm okay.",
-      "secs": 1.53
+      "secs": 1.61
     },
     {
       "key": "zv53C4",
@@ -596,9 +596,9 @@
       "key": "zv53g5",
       "who": "zv",
       "at": "endD",
-      "where": "D: his groan on the floor after the wall (R44)",
-      "text": "Aaah...",
-      "secs": 1.05
+      "where": "D: his groan on the floor after the wall, with pain (R44, R52)",
+      "text": "Aaaghh... nnnghh...",
+      "secs": 2.49
     },
     {
       "key": "zv53A",
@@ -631,6 +631,99 @@
       "where": "under the outcome card, D",
       "text": "I went back up to see if I could.",
       "secs": 2.09
+    },
+    {
+      "key": "zv53D9",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: in 508, the television gone dead again, his shout into the dark before it strikes (R54)",
+      "text": "Where are you!",
+      "secs": 1.21
+    },
+    {
+      "key": "zv53D5",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: the next morning by the van, his answer to Desmond (R52)",
+      "text": "I'm okay. Let's go.",
+      "secs": 2.25
+    },
+    {
+      "key": "zv53D6",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his voice over the hotel (the case file's own) (R52)",
+      "text": "There was no reason to challenge whatever was in there.",
+      "thought": true,
+      "secs": 4.09
+    },
+    {
+      "key": "zv53D7",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his voice over the hotel, after \"Cultivation is not about proving how powerful you are.\" (the case file's own) (R52)",
+      "text": "It is about developing the wisdom and the control to know when an ability should, and should not, be used.",
+      "thought": true,
+      "secs": 6.73
+    },
+    {
+      "key": "zv53D8",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his voice over the hotel, the last line: what he learnt (R52)",
+      "text": "Last night, I learnt that the hard way.",
+      "thought": true,
+      "secs": 3.37
+    },
+    {
+      "key": "zv53C5",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: in 508, the room turning on him, backing off as it comes (R55)",
+      "text": "Okay... okay. I'm going.",
+      "secs": 2.41
+    },
+    {
+      "key": "zv53C6",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his voice in the lobby (the case file's own, shortened) (R55)",
+      "text": "The way a person died can leave behind anger, resentment, confusion or attachment.",
+      "thought": true,
+      "secs": 6.77
+    },
+    {
+      "key": "zv53C7",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his voice in the lobby, the last line (R55)",
+      "text": "I should have just walked away.",
+      "thought": true,
+      "secs": 2.01
+    },
+    {
+      "key": "zv53g6",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his cry as it slams him into the corridor's far wall (R52)",
+      "text": "Aaargh!",
+      "secs": 1.53
+    },
+    {
+      "key": "zv53g7",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his cry as it strikes him in 508 (R55)",
+      "text": "Agh!",
+      "secs": 1.77
+    },
+    {
+      "key": "zv53g8",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his groan on the corridor's floor after it throws him out (R55)",
+      "text": "Ohh... ugh...",
+      "secs": 2.17
     }
   ]
 }

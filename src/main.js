@@ -15243,7 +15243,8 @@ const ADULT_TAKES = new Set([
   'zv53g2', 'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4',
   'zv53b5', 'zv53b6', 'zv53l1', 'zv53l2', 'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6',
   'zv53B2', 'zv53C1', 'zv53C2', 'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D4', 'zv53D3', 'zv53g5',
-  'zv53A', 'zv53B', 'zv53C', 'zv53D',
+  'zv53A', 'zv53B', 'zv53C', 'zv53D', 'zv53D9', 'zv53D5', 'zv53D6', 'zv53D7', 'zv53D8', 'zv53C5',
+  'zv53C6', 'zv53C7', 'zv53g6', 'zv53g7', 'zv53g8',
   /* E5C3 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -20993,7 +20994,9 @@ const STING_SAMPLE = {
   zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1],
   ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], zv53D2: ['zv53D2', 1], ds53D4: ['ds53D4', 1], zv53D4: ['zv53D4', 1],
   pm53D1: ['pm53D1', 1], ds53D5: ['ds53D5', 1], zv53D3: ['zv53D3', 1], zv53g5: ['zv53g5', 1], zv53A: ['zv53A', 1],
-  zv53B: ['zv53B', 1], zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
+  zv53B: ['zv53B', 1], zv53C: ['zv53C', 1], zv53D: ['zv53D', 1], zv53D9: ['zv53D9', 1], zv53D5: ['zv53D5', 1],
+  zv53D6: ['zv53D6', 1], zv53D7: ['zv53D7', 1], zv53D8: ['zv53D8', 1], zv53C5: ['zv53C5', 1], zv53C6: ['zv53C6', 1],
+  zv53C7: ['zv53C7', 1], zv53g6: ['zv53g6', 1], zv53g7: ['zv53g7', 1], zv53g8: ['zv53g8', 1],
   /* E5C3 VOICES END */
   /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
   u53amulet: ['u53amulet', 1],      // fx, 2.57 s, cue ~0.8: his LP Phiboon amulet put on: BLOW appears (R34); its hit at 0.06 s
@@ -21013,8 +21016,10 @@ const STING_SAMPLE = {
   u53cardput: ['u53cardput', 1],    // fx, 1.39 s, cue ~0.8: a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards); its hit at 0.59 s
   u53chant: ['u53chant', 1],        // loop, 20.40 s, cue ~0.7: THE CHANT THROUGH HIM (R24: "a soft whispering murmur that cannot make out the words in a thep language"): his own voice whispering the Thep language (the door film, BACK AWAY) (a loop)
   u53click: ['u53click', 1],        // copy, 0.49 s, cue ~0.8: the lift's floor number clicking over
+  u53creak: ['u53creak', 1],        // fx, 2.04 s, cue ~0.8: a bed in 508 creaking as if someone unseen sat on it (ending C, R53); its hit at 0.74 s
   u53ding: ['u53ding', 1],          // copy, 3.01 s, cue ~0.8: the lift's ding
   u53dog: ['u53dog', 1],            // copy, 3.01 s, cue ~0.8: a dog far off (the street at night)
+  u53dread: ['u53dread', 1],        // bed, 10.13 s, cue ~0.55: 508's dread: the dark room's low drone, held under the endings' scene in it (R53) (a loop)
   u53flick: ['u53flick', 1],        // copy, 1.25 s, cue ~0.8: a light switch
   u53gecko: ['u53gecko', 1],        // copy, 2.01 s, cue ~0.8: a tokay gecko calling (the street, his room's window)
   u53heart: ['u53heart', 1],        // copy, 1.01 s, cue ~0.8: his heart in the force (the door, BACK AWAY)
@@ -21044,7 +21049,9 @@ const STING_SAMPLE = {
   u53shriek: ['u53shriek', 1],      // fx, 2.01 s, cue ~0.8: the entity blown back (R24: "It should react with a sound everytime it gets blown back"), its pitch varied a little each time; its hit at 0.59 s
   u53sknock: ['u53sknock', 1],      // fx, 3.21 s, cue ~0.8: a sting as the banging on his door starts (R26); its hit at 0.08 s
   u53slam: ['u53slam', 1],          // fx, 2.21 s, cue ~0.8: 508 slams shut by itself (ending D, R36); its hit at 0.23 s
+  u53slide: ['u53slide', 1],        // fx, 2.21 s, cue ~0.8: his body sliding down the corridor's wall and falling onto the tiles (ending D, R52; ending C, R55); its hit at 0.72 s
   u53ssee: ['u53ssee', 1],          // fx, 3.01 s, cue ~0.8: a sting the first time he sees the thing (R26); its hit at 0.11 s
+  u53static: ['u53static', 1],      // fx, 2.57 s, cue ~0.8: 508's television switching on by itself to static, and off (endings C and D, R53); its hit at 0.1 s
   u53step: ['u53step', 1],          // copy, 4.05 s, cue ~0.8: a step on tile
   u53tap: ['u53tap', 1],            // fx, 2.21 s, cue ~0.8: his thumbs typing on his phone (ending B’s message): R31, a phone’s own keyboard, made in place of the copy of u51tap; its hit at 1.69 s
   u53tbell: ['u53tbell', 1],        // copy, 5.01 s, cue ~0.8: a temple bell far off (dawn)
@@ -21053,6 +21060,7 @@ const STING_SAMPLE = {
   u53visoff: ['u53visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u53vison: ['u53vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play; the door's film forcing it open: R24)
   u53wail: ['u53wail', 1],          // fx, 4.01 s, cue ~0.8: the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY; its hit at 1.27 s
+  u53whisp: ['u53whisp', 1],        // fx, 4.01 s, cue ~0.8: a woman's whisper in 508's dark, no words (endings C and D, R53); its hit at 0.84 s
   /* E5C3 FX END */
 };
 /* Which kinds the synth below can actually fake. Everything else in

@@ -728,23 +728,36 @@
        curtains, the desk and its dead set, the lamp between the beds), the room never lit: its lamp stutters as it answers
        him, with its buzz, and a low shot of the lamp between the beds; then his sight is forced open on it coming from the
        window, it hits him and throws him back out through the doorway, he blows it back twice, 508's door slams shut by
-       itself; the lift's doors closing on the dark corridor; the lobby */
+       itself; the lift's doors closing on the dark corridor; the lobby.
+       (R53, R55, Chad, 12 Dec 2026: "the room looks so lame when you went back up to it. I thought i said to make it feel creepy
+       and scary?"; "Option c cutscene also lacks the emotion, his groan lacks pain, and camera just keeps cutting so quickly")
+       DIRECTED AGAIN: one take from the car's doors to the blow, no cut; the room's dark breathing (its curtains), the thing's
+       smoke lying over its floor, its cold on his sight; he speaks gently into it, the bed creaks as if someone sat down on
+       it, the lamp stutters, a woman's whisper turns to its wail; he gives way ("Okay... okay. I'm going.") and it strikes
+       all the same: thrown out against the corridor's wall with a cry of pain, down it to the floor with a groan, the door
+       slamming shut on him; the lobby, Pim, his answer; and his thoughts, looking back at the lift, to the end: why it would
+       not listen, and that he should have just walked away */
     function endC(T) {
       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
       const CARe = [CAR.x, EYE, CAR.z], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };
       const ZA = [X - 3.25, EYE, Z - 3.5];
-      /* the fifth floor's car, its doors ahead; the corridor; the threshold; his two steps in; what he looks at in the room */
       /* (the fifth floor's car read from its own film place: CAR here is the lobby lift's station, whose z1 is no number:
          build 29's first pictures had no camera at all in these shots) */
       const CZ1 = FP.car5.eye[2] + 0.45, C5 = [FL5.x - 0.05, EYE, CZ1 - 0.5], C5at = [FL5.x + 0.05, 1.45, FL5.z + COR.ze + 2.0];
-      /* (each leg of the walk ends at rest on its cut, so its middle runs faster than its mean: measured on build 29 at 2.4 to
-         2.5 m/s, a jog; shortened to a walk's 2 m/s at most) */
-      const W1 = [FL5.x + 0.12, EYE, FL5.z + COR.zl - 0.95], W2 = [FL5.x + 0.18, EYE, FL5.z + COR.zl - 2.7];
-      const N0 = [FL5.x + 0.05, EYE, D.z + 3.5], N1 = [FL5.x + 0.3, EYE, D.z + 1.55], IN0 = [D.x - 0.33, EYE, D.z + 0.12];
-      const IN1 = [D.x + 0.35, EYE, D.z + 0.14], IN2 = [D.x + 0.7, EYE - 0.02, D.z + 0.18];
-      const BEDS = [FL5.x + 3.6, 0.75, D.z - 0.3], WINC = [FL5.x + 5.7, 1.45, D.z + 1.1], DESK = [FL5.x + 3.9, 1.0, D.z + 2.85];
-      const LAMP = [FL5.x + 4.22, 0.86, D.z - 0.52], FROM = [FL5.x + 5.4, 1.4, D.z + 1.0];
-      const OUT = [D.x - 0.95, EYE - 0.1, D.z + 0.05], OUT2 = [D.x - 1.0, EYE, D.z + 0.12], DOORAT = [D.x + 1.8, 1.25, D.z];
+      /* (R55, Chad, 12 Dec 2026: "camera just keeps cutting so quickly". ONE TAKE from the car's doors opening on the fifth
+         floor to the blow that throws him out: his walk out and down the corridor, slower than D's (he is not going to fight
+         it); a stop under the tube by 508 that is failing, his eyes going up to it; on to the open door, slowing; the turn in;
+         careful steps in) */
+      const W1 = [FL5.x + 0.12, EYE, FL5.z + COR.zl - 0.9], W2 = [FL5.x + 0.16, EYE, FL5.z + COR.zl - 2.3];
+      const NM = [FL5.x + 0.1, EYE, D.z + 3.4], N1 = [FL5.x + 0.3, EYE, D.z + 1.55], IN0 = [D.x - 0.33, EYE, D.z + 0.12];
+      const IN1 = [D.x + 0.35, EYE, D.z + 0.14], IN2 = [D.x + 0.7, EYE - 0.02, D.z + 0.18], IN3 = [D.x + 0.45, EYE - 0.03, D.z + 0.15];
+      const BEDS = [FL5.x + 3.6, 0.75, D.z - 0.3], BEDN = [FL5.x + 3.4, 0.5, D.z + 0.2], WINC = [FL5.x + 5.7, 1.45, D.z + 1.1], DESK = [FL5.x + 3.9, 1.0, D.z + 2.85];
+      const FROM = [FL5.x + 5.4, 1.4, D.z + 1.0], TUBE = [FL5.x + 0.3, 2.45, D.z + 2.0];
+      /* (struck: thrown back out through the doorway, still facing the room, the lens thrown wide, against the corridor's far
+         wall; down it to sit on the floor, his head hanging, then up at the open door as it slams) */
+      const MIDC = [FL5.x + 1.25, 1.5, D.z + 0.08], WALLC = [FL5.x + COR.x0 + 0.32, 1.25, D.z + 0.06], SITC = [FL5.x + COR.x0 + 0.36, 0.62, D.z + 0.1];
+      /* (his thoughts in the lobby, later: from where the lift let him out, looking back at its shut doors, a slow push) */
+      const LD = { x: CAR.x, z: CAR.z + 0.95 }, LIFTEYE = [LD.x + 0.45, EYE, LD.z + 3.2], LIFTAT = [LD.x, 1.6, LD.z];
       const L = T.zv53C2;
       const keys = [
         keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
@@ -752,65 +765,79 @@
         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
         /* out of the car and down the corridor (his walk's bob is laid on by `post`) */
-        keyAt(T.out + 1.15, 'walk5', W1, [FL5.x + 0.35, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
-        keyAt(T.near - 0.01, 'walk5', W2, [FL5.x + 0.45, 1.42, D.z - 2.5], { fp: 62, fd: 52, flow: true }),
-        /* (cut on the walk) the last of the corridor, slowing, turning into 508's open door */
-        keyAt(T.near, 'near508', N0, [FL5.x + 0.35, 1.4, D.z - 4.0], { cut: true, fp: 62, fd: 52, flow: true }),
-        keyAt(T.near + 1.4, 'near508', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
-        keyAt(T.door, 'door508', IN0, [D.x + 3.6, 1.2, D.z + 0.2], { fp: 60, fd: 50, flow: true }),
-        /* in, a careful step at a time, looking round the dark as he speaks: the beds, the curtains, the desk */
-        keyAt(L + 0.5, 'in508', IN1, BEDS, { fp: 60, fd: 50, flow: true }),
-        keyAt(L + 2.2, 'in508', IN2, WINC, { fp: 58, fd: 48, flow: true }),
-        keyAt(L + 3.5 - 0.01, 'in508', [IN2[0] + 0.04, IN2[1], IN2[2] + 0.02], DESK, { fp: 58, fd: 48, flow: true, stop: true }),
-        /* (a low shot between the beds' feet: the lamp stuttering in the dark, a slow push; he is behind it, at the door) */
-        keyAt(L + 3.5, 'lampLow', [FL5.x + 3.05, 0.34, D.z + 0.62], LAMP, { cut: true, fp: 50, fd: 44, flow: true }),
-        keyAt(L + 5.0 - 0.01, 'lampLow', [FL5.x + 3.35, 0.4, D.z + 0.3], LAMP, { fp: 46, fd: 40, flow: true }),
-        /* back in his eyes: the lamp, then the window, where it comes from */
-        keyAt(L + 5.0, 'in508', IN2, LAMP, { cut: true, fp: 58, fd: 48, flow: true }),
-        keyAt(T.hit - 0.32, 'in508', [IN2[0] + 0.05, IN2[1], IN2[2]], FROM, { fp: 56, fd: 46, flow: true, stop: true }),
-        /* struck: thrown back out through the doorway, still facing the room, into the corridor */
-        keyAt(T.hit + 0.05, 'struck', [IN2[0] + 0.02, IN2[1], IN2[2]], FROM, { fp: 56, fd: 46 }),
-        keyAt(T.hit + 0.5, 'shoved', OUT, DOORAT, { fp: 70, fd: 60, ease: 'out' }),
-        keyAt(T.hit + 1.35, 'shoved', OUT2, DOORAT, { fp: 64, fd: 54 }),
-        keyAt(T.back - 0.3, 'shoved', [OUT2[0] + 0.12, OUT2[1], OUT2[2]], [D.x + 1.4, 1.25, D.z], { fp: 60, fd: 50 }),
-        keyAt(T.back - 0.01, 'shoved', [OUT2[0] + 0.02, OUT2[1] - 0.02, OUT2[2] + 0.06], [D.x + 1.2, 1.25, D.z], { fp: 62, fd: 52 }),
-        /* back in the car, its doors closing on the dark corridor */
-        keyAt(T.back, 'car5', [FL5.x + 0.05, EYE, CZ1 - 0.55], [FL5.x - 0.05, 1.38, D.z], { cut: true, fp: 58, fd: 48 }),
-        keyAt(T.lobby - 0.01, 'car5', [FL5.x + 0.05, EYE - 0.02, CZ1 - 0.45], [FL5.x - 0.05, 1.36, D.z], { fp: 56, fd: 46 }),
+        keyAt(T.out + 1.5, 'walk5', W1, [FL5.x + 0.35, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.near - 0.01, 'walk5', W2, [FL5.x + 0.45, 1.45, D.z - 2.5], { fp: 62, fd: 52, flow: true }),
+        /* (no cut: he stops under the failing tube and looks up at it, then on to the open door) */
+        keyAt(T.near + 0.9, 'walk5', NM, TUBE, { fp: 60, fd: 50, flow: true }),
+        keyAt(T.near + 1.8, 'walk5', [NM[0] + 0.02, NM[1], NM[2] - 0.06], [TUBE[0] + 0.1, 2.2, TUBE[2] - 1.0], { fp: 60, fd: 50, flow: true }),
+        keyAt(T.door - 0.7, 'walk5', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
+        keyAt(T.door, 'in508', IN0, [D.x + 3.6, 1.2, D.z + 0.2], { fp: 60, fd: 50, flow: true }),
+        /* in, a careful step at a time, looking round the dark as he speaks into it: the beds, the curtains breathing, the desk */
+        keyAt(L + 0.6, 'in508', IN1, BEDS, { fp: 60, fd: 50, flow: true }),
+        keyAt(L + 3.0, 'in508', IN2, WINC, { fp: 58, fd: 48, flow: true }),
+        keyAt(L + 5.6, 'in508', [IN2[0] + 0.04, IN2[1], IN2[2] + 0.02], DESK, { fp: 57, fd: 47, flow: true }),
+        /* (R53) the nearer bed creaks as if someone had sat down on it: his eyes go to it, a slow push; nothing is there */
+        keyAt(T.creak + 0.5, 'in508', [IN2[0] + 0.05, IN2[1] - 0.03, IN2[2]], BEDN, { fp: 56, fd: 46, flow: true }),
+        keyAt(T.wail - 0.1, 'in508', [IN2[0] + 0.12, IN2[1] - 0.05, IN2[2] - 0.02], BEDN, { fp: 52, fd: 44, flow: true }),
+        /* its whisper turns to its wail: a step back toward the door ("Okay... okay. I'm going."), his eyes on the window */
+        keyAt(T.zv53C5 + 0.35, 'in508', IN3, FROM, { fp: 58, fd: 48, flow: true }),
+        keyAt(T.hit - 0.02, 'in508', [IN3[0] - 0.08, IN3[1], IN3[2]], FROM, { fp: 58, fd: 48, flow: true, stop: true }),
+        /* struck: out backwards through the doorway, the lens thrown wide, into the corridor's far wall */
+        keyAt(T.hit + 0.22, 'thrownC', MIDC, [D.x + 2.4, 1.35, D.z + 0.45], { fp: 76, fd: 64, ease: 'lin' }),
+        keyAt(T.wall, 'thrownC', WALLC, [D.x + 1.2, 1.1, D.z], { fp: 62, fd: 52, ease: 'out' }),
+        /* down the wall to sit on the floor, his head hanging; then his eyes come up to the open door, and it slams */
+        keyAt(T.sit, 'floorC', SITC, [D.x + 0.5, 0.25, D.z + 0.15], { fp: 62, fd: 52, ease: 'in' }),
+        keyAt(T.slam - 0.15, 'floorC', [SITC[0], SITC[1] + 0.02, SITC[2]], [D.x + 0.9, 1.05, D.z], { fp: 60, fd: 50 }),
+        keyAt(T.lobby - 0.01, 'floorC', [SITC[0] + 0.01, SITC[1] + 0.01, SITC[2]], [D.x + 0.9, 1.0, D.z], { fp: 57, fd: 47 }),
+        /* the lobby, later: Pim at her counter */
         keyAt(T.lobby, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
-        keyAt(T.zv53C4, 'pim', [ZA[0] + 0.05, ZA[1] - 0.04, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.2), { fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.17)] }),
-        keyAt(T.end, 'pim', [ZA[0] + 0.15, ZA[1] - 0.06, ZA[2]], headAt('pim', PIM.x, PIM.z, -0.3), { fp: 50, fd: 44 })
+        /* his thoughts (R55): looking back at the lift he came down in, a slow push toward its shut doors */
+        keyAt(T.after, 'liftL', LIFTEYE, LIFTAT, { cut: true, fp: 56, fd: 48, flow: true }),
+        keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], LIFTAT, { fp: 52, fd: 44, flow: true })
       ];
-      /* (his walk out of the car and down the corridor, his slowing at the door, his careful steps in: their bobs) */
-      const WALK = [[T.out, T.near, 1.0, 2.0], [T.near, T.door + 0.15, 0.85, 1.8], [L + 0.05, L + 2.3, 0.35, 1.3]];
-      const STR = IN2, post = (t) => {
-        const [r1, p1] = shakeOf(t - (T.hit + 0.15), 0.08, 1.0), [r2, p2] = shakeOf(t - (T.back - 0.25), 0.03, 0.5), B = walkBob(t, WALK);
-        camera.rotation.z += r1 + r2 + B.roll; pitch.rotation.x += p1 + p2 + B.pitch; yaw.position.y += B.y; yaw.rotation.y += B.yaw;
+      /* (his walk out of the car and down the corridor, slower; the careful steps in; R55) */
+      const WALK = [[T.out, T.near + 0.85, 0.85, 1.7], [T.near + 1.9, T.door + 0.15, 0.7, 1.6], [L + 0.05, L + 2.8, 0.32, 1.2]];
+      const STR = IN3, post = (t) => {
+        /* (R55: the blow felt: a hard shake as he hits the wall, a smaller one as he slumps to the floor and as the door slams;
+           his head hanging aside on the floor; and after it, his breath shaking the picture a little) */
+        const [r1, p1] = shakeOf(t - T.wall, 0.13, 1.0), [r2, p2] = shakeOf(t - T.sit, 0.04, 0.5), [r3, p3] = shakeOf(t - (T.slam + 0.3), 0.035, 0.5), B = walkBob(t, WALK);
+        const slump = t >= T.wall && t < T.lobby ? -0.16 * smo(c01((t - T.wall) / 1.1)) : 0;
+        const pant = t >= T.sit && t < T.lobby ? 0.006 * Math.sin(t * 5.2) : t >= T.door && t < T.hit ? 0.003 * Math.sin(t * 3.1) : 0;
+        camera.rotation.z += r1 + r2 + r3 + B.roll + slump; pitch.rotation.x += p1 + p2 + p3 + B.pitch + pant; yaw.position.y += B.y; yaw.rotation.y += B.yaw;
       };
-      const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false;
+      const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false; WORLD.mist508(0, 0); WORLD.tv508(0, 0);
+                            if (kit && kit.chill) kit.chill(0, { secs: 0 });
                             if (kit && kit.vision) { const q = kit.vision(); if (q && q.held) kit.vision(null); } };
       /* (R46) the lamp's stutter as the room answers him: lit in these stretches, a few frames at a time */
       const LAMPW = flickWins('C', T);
       return stubFilm('endC', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.near, (t) => (flickOn(t, LAMPW, 5307) ? 'LAMP508' : 'DARK508')], [T.lobby, 'LOBBY']], (t) => {
         svStrike(t, T.hit - 0.3, T.hit + 0.15, T.hit + 0.75, FROM, STR);
-        EDGE.film = true; edgeK(edgeOf(t - (T.hit + 0.17), 0.9));
+        EDGE.film = true; edgeK(Math.max(edgeOf(t - (T.hit + 0.17), 0.9), edgeOf(t - T.wall, 0.75)));
         if (t < T.up) { talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53C1'], { talk: null }); hideF(cast.pim); }
         else if (t < T.lobby) { hideF(cast.desmond); hideF(cast.pim); }
-        else { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53C1']); hideF(cast.desmond); }
+        else { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53C1'], { talk: null }); hideF(cast.desmond); }
         hideF(cast.lily); chatOff();
-        WORLD.liftDoors('L', t < T.up - 0.5 ? 1 : t < T.lobby ? 0 : 1);
-        /* the fifth floor's doors: shut as the car arrives, sliding open; shut again as he rides back down */
-        WORLD.liftDoors(5, t < T.up ? 1 : t < T.back ? smo(c01((t - (T.up + 0.3)) / 1.2)) : t < T.lobby ? 1 - smo(c01((t - (T.back + 0.45)) / 1.1)) : 1);
+        WORLD.liftDoors('L', t < T.up - 0.5 ? 1 : t < T.lobby ? 0 : t < T.after ? 1 : 0);
+        /* the fifth floor's doors: shut as the car arrives, sliding open; left open behind him */
+        WORLD.liftDoors(5, t < T.up ? 1 : t < T.lobby ? smo(c01((t - (T.up + 0.3)) / 1.2)) : 1);
         if (t >= T.up && t < T.lobby) WORLD.liftNum('5', t < T.up + 0.6 ? 1 : 0);
-        /* 508's door left ajar as they fled; he pushes it wide at the threshold; it slams shut by itself as he is thrown out */
-        WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? (t < T.back - 0.25 ? 0.62 + 0.38 * smo(c01((t - (T.door - 0.6)) / 0.8)) : 1 - c01((t - (T.back - 0.25)) / 0.12)) : 0);
-        WORLD.curtainsAt('r508', t >= T.door ? (t >= T.hit ? 0.3 + 0.5 * c01((t - T.hit) / 0.4) : 0.15 * (0.5 + 0.5 * Math.sin(t * 2)) + 0.25 * c01((t - L - 1.5) / 1.5)) : 0, t);
+        /* 508's door left ajar as they fled; he pushes it wide at the threshold; it slams shut by itself after he is thrown out */
+        WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? (t < T.slam + 0.3 ? 0.62 + 0.38 * smo(c01((t - (T.door - 0.6)) / 0.8)) : 1 - c01((t - (T.slam + 0.3)) / 0.12)) : 0);
+        /* (R53) the curtains breathing in and out as if the room did, then drawn in at him as it comes */
+        WORLD.curtainsAt('r508', t >= T.door && t < T.lobby ? (t >= T.hit - 0.4 ? 0.35 + 0.5 * c01((t - (T.hit - 0.4)) / 0.4) : 0.1 + 0.12 * (0.5 + 0.5 * Math.sin(t * 1.4)) + 0.2 * c01((t - T.creak) / 2.0)) : 0, t);
+        /* (R53) the thing's smoke lying over the floor, thickening as the room turns on him */
+        WORLD.mist508(t >= T.near && t < T.lobby ? 0.4 + 0.3 * c01((t - T.creak) / 2.5) + 0.3 * c01((t - T.wail) / 1.0) : 0, t);
         /* the corridor's tubes by 508 failing as he comes (each its own stutter), all of them after the hit */
         const F = WORLD.FLOORS[5];
         if (F) for (let i = 0; i < F.tubes.length; i++) { const near = F.tubes[i].z < D.z + 5.5;
-          WORLD.tubeK(5, i, t >= T.hit && t < T.lobby ? (Math.sin(t * 30 + i) > 0.3 ? 1 : 0.1)
+          WORLD.tubeK(5, i, t >= T.hit && t < T.lobby ? (t < T.slam + 1.4 + 0.25 * i ? (Math.sin(t * 30 + i) > 0.3 ? 1 : 0.1) : 0.05)
                           : t >= T.up && t < T.lobby && near ? (tubeStutter(t, 5311 + i) ? 1 : 0.06) : 1); }
-        if (kit && kit.press) kit.press(t >= T.hit && t < T.lobby ? 0.6 * (1 - 0.5 * c01((t - T.back) / 1.5)) : 0, { cine: true });
+        if (kit && kit.press) kit.press(t >= T.creak && t < T.lobby ? (t < T.hit ? 0.25 * c01((t - T.creak) / 2.0) : 0.6 * (1 - 0.5 * c01((t - T.slam) / 1.5))) : 0, { cine: true });
+        /* (R53) the cold of it: his sight's edges blurred and blue, the room drained, from the threshold till the lobby */
+        if (kit && kit.chill) kit.chill(t >= T.door && t < T.lobby ? 0.5 * c01((t - T.door) / 1.5) : 0, { secs: 0.01, cine: true });
+        /* (R53, R55) the lift he came down in, its number over its shut doors: 1; and as he thinks, it goes up by itself,
+           floor by floor, to 5, where the room is */
+        if (t >= T.lobby) { const u = t - (T.zv53C4 + 1.0), n = u < 0 ? 1 : Math.min(5, 2 + Math.floor(u / 1.6)); WORLD.liftNum(String(n), n > 1 && n < 5 ? 1 : 0); }
         WORLD.fanAt(t); WORLD.clock('00:12');
       }, post, onEnd);
     }
@@ -823,7 +850,15 @@
        the aisle; "It's quiet."; and as he stands there it strikes from the window: the light dies, his sight is forced open
        on it coming at him, it throws him out through the doorway into the corridor's far wall; on the floor, his ears
        ringing, 508's door slams shut by itself and the tubes go out; the lobby, shaking, Desmond's room changed all the
-       same; a pale morning at the van, the hotel over the street */
+       same; a pale morning at the van, the hotel over the street.
+       (R52 to R54, Chad, 12 Dec 2026: "the groan is so unemotional, add some pain into it. And the falling down camera can be
+       more dramatic. And the ending seems cut off"; "the room looks so lame"; "Add some drama like player shouting 'where
+       are you! ' before he gets pushed") DIRECTED AGAIN: no cut on the walk in; after "It's quiet." its television clicks on
+       by itself into static, his head snapping to it, then dark; he shouts into the room, "Where are you!"; a woman's whisper
+       close behind him, he spins to it, nothing; the wail from the window as the light dies, he whips round and it throws
+       him out (his cry of pain) against the corridor's wall with a white flash, down it, over onto his side on the tiles,
+       his groan, his eyes closing and opening, 508's door slamming shut across the corridor on its side; the lobby; the
+       morning, his answer to Desmond; and his thoughts over the hotel to the end: what he learnt */
     /* (the force striking him in a film, seen in his sight forced open, the door film's way (svDoorFilm): his sight opens
        at t0, the thing comes from `from` at his eye (`eye`), reaches him at tHit and goes on through him for a quarter of a
        second; his sight shuts again by tEnd. Every part a function of the film's clock) */
@@ -863,7 +898,15 @@
       /* where it comes from as it strikes, and where it throws him: through the doorway to the corridor's far wall (two
          legs: a straight line from where he stood would go through the wall beside the door) */
       const WIN = [FL5.x + 5.5, 1.15, DZ - 0.6], FROM = [FL5.x + 5.4, 1.4, DZ + 0.2];
-      const MIDW = [FL5.x + 1.6, 1.5, DZ + 0.05], WALL = [FL5.x + COR.x0 + 0.3, 1.2, DZ + 0.05], FLOORE = [FL5.x + COR.x0 + 0.32, 0.5, DZ + 0.1];
+      const MIDW = [FL5.x + 1.6, 1.5, DZ + 0.05], WALL = [FL5.x + COR.x0 + 0.3, 1.2, DZ + 0.05];
+      /* (R52, Chad, 12 Dec 2026: "the falling down camera can be more dramatic": down the wall to sit, slumped; then over onto
+         his side on the tiles, his eye a hand's width off the floor, the corridor on its side, 508's doorway across it) */
+      const SLUMP = [FL5.x + COR.x0 + 0.34, 0.62, DZ + 0.08], FLR = [FL5.x + COR.x0 + 0.38, 0.22, DZ + 0.34];
+      /* (R53, R54: its television, switched on by itself; the middle of the dark room, where he shouts into it; the whisper
+         close behind him, toward the door's corner) */
+      const TVA = (WORLD.ROOMS && WORLD.ROOMS.r508 && WORLD.ROOMS.r508.tvAt) || [FL5.x + 3.9, 1.06, D.z + 2.95];
+      const TV = [TVA[0], TVA[1], TVA[2]], MID = [FL5.x + 5.2, 1.5, D.z + 0.6], BACK = [D.x + 0.25, 1.4, D.z - 0.9];
+      const S4 = [S3[0] - 0.05, EYE, S3[2] + 0.12], S5 = [S3[0] + 0.12, EYE - 0.01, S3[2] - 0.05];
       const DAWN = [X + 2.05, EYE, Z + 4.75], DSd = { x: X + 1.28, z: Z + 4.18 };
       const DSry = faceTo(DS.x, DS.z, ZA[0], ZA[2]), PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
       const keys = [
@@ -871,50 +914,75 @@
         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
         keyAt(T.out + 1.05, 'walk5', W1, [FL5.x + 0.3, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
+        /* (R55's rule kept here too: no cut on the walk; down the corridor and into the turn at 508's door in one take) */
         keyAt(T.near - 0.01, 'walk5', W2, [FL5.x + 0.4, 1.42, D.z - 2.5], { fp: 62, fd: 52, flow: true }),
-        keyAt(T.near, 'near508', N0, [FL5.x + 0.35, 1.4, D.z - 4.0], { cut: true, fp: 62, fd: 52, flow: true }),
-        keyAt(T.near + 1.3, 'near508', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
+        keyAt(T.near + 0.6, 'walk5', N0, [FL5.x + 0.35, 1.4, D.z - 4.0], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.near + 1.9, 'walk5', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
         keyAt(T.room, 'door508', IN0, [D.x + 3.8, 1.25, D.z + 0.5], { fp: 60, fd: 50, flow: true }),
         /* in, blowing it back a breath at a time and stepping after it, toward the window */
         keyAt(T.room + 1.5, 'in508', S1, BEDS, { fp: 60, fd: 50, flow: true }),
         keyAt(T.room + 2.5, 'in508', S2, WINC, { fp: 58, fd: 48, flow: true }),
         keyAt(T.still - 0.01, 'in508', S3, [WINC[0], 1.35, WINC[2]], { fp: 58, fd: 48, flow: true, stop: true }),
-        /* (still: the curtains hanging still in the dark, from low by the beds' feet, a slow push; he is behind it) */
+        /* (still: the curtains hanging still in the dark, the smoke lying over the floor, from low by the beds' feet, a slow push) */
         keyAt(T.still, 'stillLow', [FL5.x + 3.35, 0.5, D.z + 2.0], [FL5.x + 5.7, 1.1, D.z + 1.0], { cut: true, fp: 62, fd: 52, flow: true }),
-        keyAt(T.still + 1.1 - 0.01, 'stillLow', [FL5.x + 3.6, 0.52, D.z + 1.85], [FL5.x + 5.7, 1.1, D.z + 1.0], { fp: 59, fd: 49, flow: true }),
-        /* his eyes again, looking round the dark room; the ceiling light stuttering on by itself: the aisle between the beds,
-           Desmond's bag on the floor in it; "It's quiet.", to the window */
-        keyAt(T.still + 1.1, 'look508', S3, BEDS, { cut: true, fp: 58, fd: 48, flow: true }),
+        keyAt(T.still + 2.0 - 0.01, 'stillLow', [FL5.x + 3.7, 0.52, D.z + 1.8], [FL5.x + 5.7, 1.1, D.z + 1.0], { fp: 58, fd: 48, flow: true }),
+        /* his eyes again, looking round the dark; the ceiling tube stuttering on by itself: the aisle between the beds, Desmond's
+           bag on the floor in it; "It's quiet.", to the window */
+        keyAt(T.still + 2.0, 'look508', S3, BEDS, { cut: true, fp: 58, fd: 48, flow: true }),
         keyAt(T.lit + 0.6, 'look508', [S3[0] + 0.03, S3[1], S3[2]], [BAG.x, 0.45, BAG.z], { fp: 58, fd: 48, flow: true }),
         keyAt(T.zv53D2 - 0.2, 'look508', [S3[0] + 0.06, S3[1], S3[2] - 0.02], WIN, { fp: 60, fd: 50, flow: true }),
-        keyAt(T.thrown, 'look508', [S3[0] + 0.12, S3[1], S3[2] - 0.05], WIN, { fp: 58, fd: 48, flow: true, stop: true }),
-        /* THROWN: back through the doorway, still facing the room, into the corridor's far wall, and down it to the floor */
-        keyAt(T.thrown + 0.22, 'thrown', MIDW, [WIN[0], 1.6, WIN[2] - 0.2], { fp: 66, fd: 56 }),
-        keyAt(T.thrown + 0.45, 'thrown', WALL, [FL5.x + 4.5, 1.7, DZ + 0.3], { fp: 66, fd: 56 }),
-        keyAt(T.thrown + 1.1, 'floor', FLOORE, [FL5.x + 3.0, 1.6, DZ + 0.2], { fp: 64, fd: 54 }),
-        keyAt(T.lobby - 0.01, 'floor', [FLOORE[0] + 0.01, FLOORE[1] - 0.02, FLOORE[2]], [FL5.x + 2.0, 1.75, DZ + 0.2], { fp: 62, fd: 52 }),
+        /* (R53) its television clicks on by itself into static: his head snaps to it; a slow push in on the hissing screen */
+        keyAt(T.tv + 0.02, 'look508', [S3[0] + 0.06, S3[1], S3[2] - 0.02], WIN, { fp: 60, fd: 50, flow: true, stop: true }),
+        keyAt(T.tv + 0.42, 'look508', S4, TV, { fp: 56, fd: 46, flow: true, stop: true }),
+        keyAt(T.tvoff, 'look508', [S4[0] + 0.12, S4[1] - 0.01, S4[2] + 0.18], TV, { fp: 50, fd: 42, flow: true, stop: true }),
+        /* (R54, his words: "Add some drama like player shouting 'where are you! ' before he gets pushed") the dark again: he
+           turns back to the middle of the room and shouts into it */
+        keyAt(T.zv53D9 - 0.1, 'look508', S5, MID, { fp: 58, fd: 48, flow: true }),
+        keyAt(T.zv53D9 + 0.55, 'look508', [S5[0] + 0.08, S5[1] + 0.01, S5[2]], MID, { fp: 56, fd: 46, flow: true }),
+        /* a whisper close behind him: he spins toward it; nothing there */
+        keyAt(T.whisp + 0.15, 'look508', [S5[0] + 0.08, S5[1], S5[2]], MID, { fp: 56, fd: 46, flow: true, stop: true }),
+        keyAt(T.whisp + 0.6, 'look508', [S5[0] + 0.02, S5[1] - 0.02, S5[2] + 0.04], BACK, { fp: 58, fd: 48, flow: true }),
+        keyAt(T.strike - 0.34, 'look508', [S5[0] + 0.0, S5[1] - 0.02, S5[2] + 0.05], BACK, { fp: 58, fd: 48, flow: true, stop: true }),
+        /* the wail from the window behind him: he whips round to it as the light dies and it comes */
+        keyAt(T.strike - 0.02, 'look508', [S5[0] + 0.05, S5[1], S5[2]], FROM, { fp: 60, fd: 50, flow: true }),
+        keyAt(T.thrown, 'look508', [S5[0] + 0.1, S5[1], S5[2] - 0.03], FROM, { fp: 58, fd: 48, flow: true, stop: true }),
+        /* THROWN (R52): back through the doorway, still facing the room, the lens thrown wide, into the corridor's far wall */
+        keyAt(T.thrown + 0.22, 'thrown', MIDW, [WIN[0], 1.6, WIN[2] - 0.2], { fp: 82, fd: 70, ease: 'lin' }),
+        keyAt(T.wall, 'thrown', WALL, [FL5.x + 4.5, 1.7, DZ + 0.3], { fp: 64, fd: 54 }),
+        /* down the wall: his legs go, his head drops, he slides down to sit slumped against it */
+        keyAt(T.wall + 0.55, 'slide', [WALL[0] + 0.02, 0.95, WALL[2] + 0.02], [FL5.x + 3.2, 0.95, DZ + 0.25], { fp: 63, fd: 53, ease: 'in' }),
+        keyAt(T.floor, 'slide', SLUMP, [FL5.x + 2.2, 0.3, DZ + 0.1], { fp: 63, fd: 53, ease: 'in' }),
+        /* and over onto his side on the tiles (the roll in `post`), the corridor on its side, 508's doorway across it */
+        keyAt(T.floor + 0.4, 'floor', FLR, [FL5.x + 2.0, 0.42, DZ], { fp: 64, fd: 54, ease: 'in' }),
+        keyAt(T.lobby - 0.01, 'floor', [FLR[0] + 0.01, FLR[1] - 0.01, FLR[2] - 0.02], [FL5.x + 2.0, 0.5, DZ], { fp: 60, fd: 50 }),
         keyAt(T.lobby, 'desmond', ZA, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
         keyAt(T.pm53D1 - 0.25, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, PIMry), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, PIMry)] }),
         keyAt(T.morning, 'desmond', DAWN, headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, DSdry), { cut: true, fp: 46, fd: 42, hold: [headAt('desmond', DSd.x, DSd.z, 0, 0.14, DSdry)] }),
-        /* his last words over the hotel itself from across the street, looking up at its floors */
-        keyAt(T.zv53D3 - 0.2, 'street', [X - 1.0, 1.55, Z + 10.5], [X + 0.8, 7.2, Z + 2.5], { cut: true, fp: 60, fd: 50 }),
-        keyAt(T.end, 'street', [X - 0.8, 1.6, Z + 9.9], [X + 0.8, 7.9, Z + 2.5], { fp: 58, fd: 48 })
+        /* (R52, Chad: "the ending seems cut off ... Say something more? Like how the player learnt a lesson today?") his
+           thoughts over the hotel from across the street, the lens rising slowly up its floors to the fifth */
+        keyAt(T.street, 'street', [X - 1.0, 1.55, Z + 10.5], [X + 0.8, 6.4, Z + 2.5], { cut: true, fp: 60, fd: 50, flow: true }),
+        keyAt(T.end, 'street', [X - 0.7, 2.3, Z + 9.6], [X + 0.8, 9.0, Z + 2.5], { fp: 56, fd: 46, flow: true })
       ];
-      /* (the lens: his walk's bob down the corridor and into the room; a hard shake as it hits him, a smaller one as the door
-         slams; lying on his side on the floor till the lobby) */
-      const WALK = [[T.out, T.near, 1.05, 2.1], [T.near, T.room + 0.25, 0.95, 2.0], [T.room + 0.25, T.still, 0.45, 1.4]];
+      /* (the lens: his walk's bob down the corridor and into the room; R52: a hard shake as he hits the wall, a jolt as his
+         head meets the floor, a small one as the door slams; his head dropping as he slides, then over on his side; and on the
+         floor his breath shaking the picture) */
+      const WALK = [[T.out, T.near + 1.9, 1.05, 2.1], [T.near + 1.9, T.room + 0.25, 0.95, 2.0], [T.room + 0.25, T.still, 0.45, 1.4]];
       const post = (t) => {
-        const [r1, p1] = shakeOf(t - T.thrown, 0.09, 1.1), [r2, p2] = shakeOf(t - (T.slam + 0.3), 0.03, 0.5), B = walkBob(t, WALK);
-        const roll = t >= T.thrown + 0.45 && t < T.lobby ? -0.32 * smo(c01((t - (T.thrown + 0.45)) / 0.6)) : 0;
-        camera.rotation.z += r1 + r2 + roll + B.roll; pitch.rotation.x += p1 + p2 + B.pitch; yaw.position.y += B.y; yaw.rotation.y += B.yaw;
+        const [r1, p1] = shakeOf(t - T.wall, 0.16, 1.1), [r2, p2] = shakeOf(t - (T.floor + 0.4), 0.07, 0.55), [r3, p3] = shakeOf(t - (T.slam + 0.3), 0.03, 0.5);
+        const [r4, p4] = shakeOf(t - (T.tv + 0.02), 0.02, 0.35), B = walkBob(t, WALK);
+        const fall = t >= T.wall && t < T.lobby ? (t < T.floor ? -0.2 * smo(c01((t - (T.wall + 0.1)) / (T.floor - T.wall - 0.1)))
+                    : -0.2 - 1.05 * c01((t - T.floor) / 0.4) * c01((t - T.floor) / 0.4) + 0.06 * Math.sin(c01((t - (T.floor + 0.4)) / 0.5) * Math.PI) * (t > T.floor + 0.4 ? 1 : 0)) : 0;
+        const pant = t >= T.floor + 0.4 && t < T.lobby ? 0.007 * Math.sin(t * 4.6) : 0;
+        camera.rotation.z += r1 + r2 + r3 + r4 + B.roll + fall; pitch.rotation.x += p1 + p2 + p3 + p4 + B.pitch + pant; yaw.position.y += B.y; yaw.rotation.y += B.yaw;
       };
-      const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false;
+      const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false; WORLD.mist508(0, 0); WORLD.tv508(0, 0);
+                            if (kit && kit.chill) kit.chill(0, { secs: 0 });
                             if (kit && kit.vision) { const q = kit.vision(); if (q && q.held) kit.vision(null); } };
       /* (R46) the room dark from the fifth floor's far end on; its ceiling tube stuttering on by itself after it falls still,
-         holding, dipping, and dying as it strikes */
-      const LITW = flickWins('D', T);
+         till its television comes on; (R53) the static's cold light, a few frames at a time while the screen is lit */
+      const LITW = flickWins('D', T), tvLit = (t) => t >= T.tv && t < T.tvoff && (Math.sin(t * 53.0) + Math.sin(t * 31.0 + 1.3)) > -0.7;
       return stubFilm('endD', keys, [[0, 'LOBBY'], [T.up, 'HALL'], [T.near, 'DARK508'], [T.lit, (t) => (flickOn(t, LITW, 5321) ? 'FLICK508' : 'DARK508')],
-                                     [T.strike, 'DARK508'], [T.lobby, 'LOBBY'], [T.morning, 'DAWN']], (t) => {
+                                     [T.tv, (t) => (tvLit(t) ? 'TV508' : 'DARK508')], [T.tvoff, 'DARK508'], [T.lobby, 'LOBBY'], [T.morning, 'DAWN']], (t) => {
         hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily); chatOff();
         if (t < T.up) talkF(cast.desmond, DSc.x, DSc.z, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]), t, T, ['ds53D1'], { talk: null });
         else if (t >= T.lobby && t < T.morning) {
@@ -922,23 +990,32 @@
           /* (she speaks in her rest take, as Desmond does in every close single: in her talking take her right elbow pressed
              1.5 cm into her side at the foot of her single, the arm measure on build 26, at 29.0 s) */
           talkF(cast.pim, PIM.x, PIM.z, PIMry, t, T, ['pm53D1'], { talk: null });
-        } else if (t >= T.morning && t < T.zv53D3 - 0.2) talkF(cast.desmond, DSd.x, DSd.z, DSdry, t, T, ['ds53D5'], { talk: null });
+        } else if (t >= T.morning && t < T.street) talkF(cast.desmond, DSd.x, DSd.z, DSdry, t, T, ['ds53D5'], { talk: null });
         /* the fifth floor's doors: shut as the car arrives, sliding open */
         WORLD.liftDoors(5, t < T.up || t >= T.lobby ? 1 : smo(c01((t - (T.up + 0.3)) / 1.2)));
         if (t >= T.up && t < T.lobby) WORLD.liftNum('5', t < T.up + 0.6 ? 1 : 0);
         /* 508's door: ajar as they left it, pushed wide as he goes in, slamming shut by itself (0.12 s), shut again by the lobby */
         WORLD.doorOpen(5, 508, t >= T.up && t < T.lobby ? (t < T.slam + 0.3 ? 0.62 + 0.38 * smo(c01((t - (T.room - 0.6)) / 0.8)) : 1 - c01((t - (T.slam + 0.3)) / 0.12)) : 0);
-        /* the curtains: blown about as he blows his way in; still; then blown in at him as it comes from the window */
-        WORLD.curtainsAt('r508', t >= T.room && t < T.still ? 0.8 * (0.5 + 0.5 * Math.sin(t * 3)) : t >= T.strike && t < T.lobby ? c01((t - T.strike) / 0.4) * (0.9 + 0.1 * Math.sin(t * 7)) : 0, t);
+        /* the curtains: blown about as he blows his way in; still; (R53) breathing in and out by themselves after his shout;
+           then blown in at him as it comes from the window */
+        WORLD.curtainsAt('r508', t >= T.room && t < T.still ? 0.8 * (0.5 + 0.5 * Math.sin(t * 3)) : t >= T.strike && t < T.lobby ? c01((t - T.strike) / 0.4) * (0.9 + 0.1 * Math.sin(t * 7))
+                                 : t >= T.zv53D9 && t < T.strike ? 0.14 * (0.5 + 0.5 * Math.sin((t - T.zv53D9) * 1.6)) : 0, t);
+        /* (R53) the thing's smoke lying over the floor: thin as he blows his way in, settling as the room falls still,
+           thickening from his shout to the strike */
+        WORLD.mist508(t >= T.room && t < T.lobby ? (t < T.zv53D9 ? 0.45 + 0.15 * c01((t - T.still) / 3.0) : 0.6 + 0.4 * c01((t - T.zv53D9) / 2.0)) : 0, t);
+        /* (R53) its television: static while it is on, its own flicker */
+        WORLD.tv508(t >= T.tv && t < T.tvoff ? (tvLit(t) ? 1 : 0.4) : 0, t);
         /* the corridor's tubes: those by 508 failing as he comes, every one flickering and going out after the slam (each its
            own beat), on again for the lobby */
         const F = WORLD.FLOORS[5];
         if (F) for (let i = 0; i < F.tubes.length; i++) { const near = F.tubes[i].z < D.z + 5.5;
           WORLD.tubeK(5, i, t >= T.slam + 0.5 && t < T.lobby ? (t < T.slam + 1.3 + 0.2 * i ? (Math.sin(t * 34 + i * 2.1) > 0.2 ? 1 : 0.08) : 0.05)
                           : t >= T.up && t < T.lobby && near ? (tubeStutter(t, 5331 + i) ? 1 : 0.06) : 1); }
-        svStrike(t, T.strike + 0.02, T.thrown, T.thrown + 0.6, FROM, S3);
-        EDGE.film = true; edgeK(edgeOf(t - (T.thrown + 0.02), 0.95));
-        if (kit && kit.press) kit.press(t >= T.room && t < T.still ? 0.55 : t >= T.strike && t < T.lobby ? 0.7 * (1 - 0.6 * c01((t - T.slam) / 2.0)) : 0, { cine: true });
+        svStrike(t, T.strike + 0.02, T.thrown, T.thrown + 0.6, FROM, S5);
+        EDGE.film = true; edgeK(Math.max(edgeOf(t - (T.thrown + 0.02), 0.95), edgeOf(t - T.wall, 0.85)));
+        if (kit && kit.press) kit.press(t >= T.room && t < T.still ? 0.55 : t >= T.tv && t < T.strike ? 0.3 + 0.25 * c01((t - T.zv53D9) / 2.0) : t >= T.strike && t < T.lobby ? 0.75 * (1 - 0.55 * c01((t - T.slam) / 2.0)) : 0, { cine: true });
+        /* (R53) the cold of the room: his sight's edges blurred and blue, the colour drained, from the threshold to the lobby */
+        if (kit && kit.chill) kit.chill(t >= T.room && t < T.lobby ? 0.5 * c01((t - T.room) / 1.5) : 0, { secs: 0.01, cine: true });
         WORLD.fanAt(t); WORLD.clock(t < T.morning ? '00:15' : '06:25');
       }, post, onEnd);
     }

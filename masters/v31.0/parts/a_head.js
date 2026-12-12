@@ -95,7 +95,15 @@
     bg: 0x0e1014, fog: [0x111317, 0.008],
     hemi: [0xd4e2ff, 0x1c1e22, 0.2], key: [0xe0ecff, 0.14, 0.0, 3.0, 0.0], fill: [0x6a7a88, 0.07],
     vmHemi: [0xd4e2ff, 0x1c1e22, 0.2], vmKey: [0xe0ecff, 0.13] });
-  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN, HALLOUT, DARK508, LAMP508, FLICK508 };
+  /* (R53, Chad, 12 Dec 2026: "the room looks so lame when you went back up to it. I thought i said to make it feel creepy and
+     scary?") 508's television switched on by itself in the dark: the static's cold blue-grey light thrown across the room
+     from the desk's wall, a few frames at a time (c_yfilm.js picks it frame by frame while the screen is lit) */
+  const TV508 = sky({
+    stops: [[0.00, '#1a1e2c'], [0.50, '#20232f'], [1.00, '#0c1020']],
+    bg: 0x0b0d13, fog: [0x0c0e12, 0.01],
+    hemi: [0xb8c8ff, 0x0e1016, 0.15], key: [0xc8d6ff, 0.14, 0.0, 1.0, 2.2], fill: [0x5a6a88, 0.05],
+    vmHemi: [0xb8c8ff, 0x0e1016, 0.15], vmKey: [0xc8d6ff, 0.12] });
+  const PRESETS = { ROOM, HALL, LOBBY, STREET, DAWN, HALLOUT, DARK508, LAMP508, FLICK508, TV508 };
 
 //@@LINES
 

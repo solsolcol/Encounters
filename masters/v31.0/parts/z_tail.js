@@ -128,7 +128,9 @@
     sfx(T.lobby - 0.3, 'u53ding', 0.5);                                      // the lobby
     sfx(T.lobby, 'u53lopen', 0.5);
     sfxFade(T.lobby, T.lobby + 1.0, 'u53blift');
-    sfx(T.stop - 0.4, 'u53mlift', 0.5);                                      // M4: one low note under the decision (it plays on under it)
+    /* (R56: from the doors closing, not at the film's end: the ride down had no music; its low note now carries the lift down
+       to the lobby, and play's own (his room's music under the question, c_play.js bedsTick) comes in as the film ends) */
+    sfx(0.3, 'u53mlift', 0.5);                                               // M4: one low note under the ride down and the question
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

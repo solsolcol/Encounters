@@ -1184,11 +1184,15 @@
            (about 40 dB under the voices: measured, unheard) and none in his room. Now his room has its own (M10, gone the
            moment the banging starts: its sting), the corridors' music is up where it is heard under the beds (about 27 dB
            under full scale, 10 dB under a voice), and BACK AWAY's pulse is up with it) */
-        if (phase === 'room') { want.room = 0.5; want.mroom = play.found.has('k') ? 0 : 0.5; }
+        /* (R56, Chad, 12 Dec 2026: "There must always be some music at any point in this chapter": the knock took his room's
+           music away and nothing came in under the banging until the corridor; now the walk up's dread comes in as the room's
+           music goes. And the lift down and the lobby's question had only the lobby's bed once the lift film's note had died:
+           his room's own music under the question, held for as long as he takes) */
+        if (phase === 'room') { want.room = 0.5; want.mroom = play.found.has('k') ? 0 : 0.5; want.walk = play.found.has('k') ? 0.38 : 0; }
         else if (phase === 'knock') { if (rooted53) want.lift = 0.45; else want.hall = 0.45; want.walk = play.found.has('r') ? 0.46 : 0.38; }
         else if (phase === 'fifth') { want.hall = 0.4; want.walk = 0.46; }
         else if (phase === 'retreat') { want.hall = 0.2; want.back = back.on && !back.down ? 0.5 : 0.3; want.chnt = back.on && !back.down ? 0.36 : 0; want.roar = back.app ? 0.2 + 0.5 * c01(1 - appDist() / 10) : 0.05; }
-        else if (phase === 'lift') { want.lobby = 0.4; }
+        else if (phase === 'lift') { want.lobby = 0.4; want.mroom = 0.36; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND53.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }

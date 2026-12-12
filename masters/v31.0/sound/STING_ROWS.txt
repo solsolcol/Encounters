@@ -19,8 +19,10 @@
   u53cardput: ['u53cardput', 1],    // fx, 1.39 s, cue ~0.8: a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards); its hit at 0.59 s
   u53chant: ['u53chant', 1],        // loop, 20.40 s, cue ~0.7: THE CHANT THROUGH HIM (R24: "a soft whispering murmur that cannot make out the words in a thep language"): his own voice whispering the Thep language (the door film, BACK AWAY) (a loop)
   u53click: ['u53click', 1],        // copy, 0.49 s, cue ~0.8: the lift's floor number clicking over
+  u53creak: ['u53creak', 1],        // fx, 2.04 s, cue ~0.8: a bed in 508 creaking as if someone unseen sat on it (ending C, R53); its hit at 0.74 s
   u53ding: ['u53ding', 1],          // copy, 3.01 s, cue ~0.8: the lift's ding
   u53dog: ['u53dog', 1],            // copy, 3.01 s, cue ~0.8: a dog far off (the street at night)
+  u53dread: ['u53dread', 1],        // bed, 10.13 s, cue ~0.55: 508's dread: the dark room's low drone, held under the endings' scene in it (R53) (a loop)
   u53flick: ['u53flick', 1],        // copy, 1.25 s, cue ~0.8: a light switch
   u53gecko: ['u53gecko', 1],        // copy, 2.01 s, cue ~0.8: a tokay gecko calling (the street, his room's window)
   u53heart: ['u53heart', 1],        // copy, 1.01 s, cue ~0.8: his heart in the force (the door, BACK AWAY)
@@ -50,7 +52,9 @@
   u53shriek: ['u53shriek', 1],      // fx, 2.01 s, cue ~0.8: the entity blown back (R24: "It should react with a sound everytime it gets blown back"), its pitch varied a little each time; its hit at 0.59 s
   u53sknock: ['u53sknock', 1],      // fx, 3.21 s, cue ~0.8: a sting as the banging on his door starts (R26); its hit at 0.08 s
   u53slam: ['u53slam', 1],          // fx, 2.21 s, cue ~0.8: 508 slams shut by itself (ending D, R36); its hit at 0.23 s
+  u53slide: ['u53slide', 1],        // fx, 2.21 s, cue ~0.8: his body sliding down the corridor's wall and falling onto the tiles (ending D, R52; ending C, R55); its hit at 0.72 s
   u53ssee: ['u53ssee', 1],          // fx, 3.01 s, cue ~0.8: a sting the first time he sees the thing (R26); its hit at 0.11 s
+  u53static: ['u53static', 1],      // fx, 2.57 s, cue ~0.8: 508's television switching on by itself to static, and off (endings C and D, R53); its hit at 0.1 s
   u53step: ['u53step', 1],          // copy, 4.05 s, cue ~0.8: a step on tile
   u53tap: ['u53tap', 1],            // fx, 2.21 s, cue ~0.8: his thumbs typing on his phone (ending B’s message): R31, a phone’s own keyboard, made in place of the copy of u51tap; its hit at 1.69 s
   u53tbell: ['u53tbell', 1],        // copy, 5.01 s, cue ~0.8: a temple bell far off (dawn)
@@ -59,3 +63,4 @@
   u53visoff: ['u53visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u53vison: ['u53vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play; the door's film forcing it open: R24)
   u53wail: ['u53wail', 1],          // fx, 4.01 s, cue ~0.8: the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY; its hit at 1.27 s
+  u53whisp: ['u53whisp', 1],        // fx, 4.01 s, cue ~0.8: a woman's whisper in 508's dark, no words (endings C and D, R53); its hit at 0.84 s
