@@ -10515,6 +10515,24 @@ What the baseline contains, by release:
   the television's neck; the peepholes. Build 29 (R45, R46): endings C and D directed again, the walk out of the lift with
   its bob, the room kept dark with its flickers heard. Build 30: the walk's pace evened, Pim's elbow and Lily's framing by
   measure. Every build's detail: docs/V31.0-E5C3-BUILD.md section 5.
+- **v31.0 builds 31 to 33** (12 Dec 2026, episode 5 chapter 3, R51 to R57; build 31 deploy `6b1da388a9230a787bb8da5f`,
+  build 32 `6b1da9b3e49528cc6f249d99`, both verified 786/786). R51 ("Why is the text cropped like that? And is this text even
+  necessary?"): the engine's words thrown over the screen (kit.pop, the seventy-seventh seam) never wrapped, so a sentence
+  wider than its page ran off its left edge, and the minigame's words for BLOW lay over BLOW; main.js popFit lays such a
+  word as balanced lines inside the page (nothing written where it fits, so every one-line word is as it was) and
+  popClearY keeps a word at a point of the screen clear of everything the layout placed; screen words became the HUD's own
+  to its checks (src/hudlayout.json `world`); the amulet line was not needed and went. R52 to R57, Chad's run of messages
+  about endings C and D ("the groan is so unemotional"; "the falling down camera can be more dramatic"; "the ending seems
+  cut off"; "the room looks so lame"; "Add some drama like player shouting 'where are you! '"; "camera just keeps cutting so
+  quickly"; "this whole freaking chapter has no music"; "Why did i have to keep promoting you?"): both endings directed
+  again (one take into the room; 508's television on by itself, the thing's smoke over its floor, the curtains breathing,
+  its cold; the shout; the fall down the wall and over onto the tiles; cries and groans with pain on eleven_v4, picked by
+  measured strain; each ending closing on what he understood, in the case file's own sentences); music at every moment of
+  the chapter (after the knock, under the lobby's question, the films' music lengthened from their own bodies). Two new
+  standing rules in CLAUDE.md (THERE IS ALWAYS MUSIC; WHAT HE HAS ASKED ONCE IS DONE EVERYWHERE IT APPLIES). The answer
+  to R57, given him plainly: the checks measured frames, voices and clipping, not whether a scene was told, frightening
+  or scored, and each message was built as it came instead of the whole ending being held to the rules he had already
+  set.
 
 ## The sheet, version by version
 

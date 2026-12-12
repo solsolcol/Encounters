@@ -1978,7 +1978,10 @@ cry; Spirit Vision's own open and close sounds, silent in this chapter since bui
 build 30 live, deploy `6b1cf10e93a5da0d0d3062f1`): BACK AWAY with LP Phiboon worn first, harder, a faint at the fourth
 hit; his grunts, groan and lines through it; endings B, C and D made again (C and D: the walk out of the lift with its
 bob, 508 kept dark, its flickers heard); the seated arms lifted onto the legs (this chapter only); the bathroom corner, the
-television's neck, every peephole through its door; each build in the tracker's section 5.
+television's neck, every peephole through its door; each build in the tracker's section 5. Builds 31 to 33 (12 Dec 2026, R51 to R57): the words thrown over the screen fitted to
+the page (main.js popFit, popClearY: an engine change, every chapter's words over the screen, one-line words untouched);
+endings C and D directed again with a frightening room, the shout, cries of pain, the fall, and closes that say what he
+understood; music at every moment of the chapter (two standing rules above).
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
