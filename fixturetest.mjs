@@ -4280,7 +4280,10 @@ await until(() => window.__enc.getState() === 'play', 120000).catch(() => {});
 {
   const r = await p.evaluate(async () => { const E = window.__enc; if (E.getState() !== 'play') return { state: E.getState() };
     E.pitch.rotation.x = 0; E.kit.shove({ x: 0, z: -1 }, { m: 1, secs: 2 });
-    await new Promise(r => setTimeout(r, 150)); const mid = E.shove().laid; E.kitReset(); return { mid, q: E.shove(), pitch: E.pitch.rotation.x }; });
+    /* (12 Dec 2026, build 34: polled, never a fixed wait (v8.7): a fixed 150 ms held no drawn frame on a box drawing one a
+       second, so the shove had laid nothing yet and the check failed with the engine right) */
+    const t0 = performance.now(); while (!(E.shove().laid > 0) && performance.now() - t0 < 30000) await new Promise(r => requestAnimationFrame(r));
+    const mid = E.shove().laid; E.kitReset(); return { mid, q: E.shove(), pitch: E.pitch.rotation.x }; });
   K.shoveResetClears = !!r.q && r.mid > 0 && r.q.on === false && r.q.laid === 0 && r.q.n === 0 && Math.abs(r.pitch) < 1e-9;
   if (!K.shoveResetClears) console.log('shoveResetClears parts:', JSON.stringify(r));
 }
