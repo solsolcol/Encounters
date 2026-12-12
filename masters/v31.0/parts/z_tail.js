@@ -58,7 +58,8 @@
        0.9, the beep and the lamp at 1.05, the bolt at 2.07) and the lever's turn) */
     /* (R24: his sight forced open for a moment as it comes out at him, T.visOn to T.visOff; it hits him at T.hit; his first
        line on seeing it, "For the first time, I'm not able to make out fully what it is.", once the shove has settled) */
-    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.7], ['zv53e1', 0.5], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
+    /* (R41: his grunt as it hits him, T.hit, before his line: the line 0.25 s later than it was, clear of the grunt) */
+    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.95], ['zv53e1', 0.5], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
                        ['@gather'], [1.8], ['@stop']]);
     T.end = T.stop + 0.2;
     T.visOn = T.force - 0.18; T.hit = T.force + 0.42; T.visOff = T.force + 0.95;
@@ -79,6 +80,7 @@
     sfx(T.visOn + 0.05, 'u53wail', 0.9);                                    // (R24) its own voice: a woman's wail, rushing at him
     sfx(T.force, 'u53roar', 0.7);
     sfx(T.hit, 'u53hit', 0.95);                                              // (R24) it hits him: the shove
+    sfx(T.hit + 0.02, 'zv53g3', 1);                                          // (R41) "Agh!": his grunt as it lands
     sfx(T.visOff - 0.25, 'u53visoff', 0.6);                                  // (R24) and his sight closes again
     /* (R24) what the hit costs: Sanity (never under 25 from it, as in play), and the phone buzzed */
     step(T.hit, () => { const K = api.kit; if (!K) return;

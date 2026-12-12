@@ -7,6 +7,19 @@ zv53u1
 zv53d1
 zv53d2
 zv53e1
+zv53g1
+zv53g2
+zv53g3
+zv53g4
+zv53h1
+zv53h2
+zv53h3
+zv53b1
+zv53b2
+zv53b3
+zv53b4
+zv53b5
+zv53b6
 zv53l1
 zv53l2
 zv53A1
@@ -24,6 +37,7 @@ zv53D1
 zv53D2
 zv53D4
 zv53D3
+zv53g5
 zv53A
 zv53B
 zv53C

@@ -84,12 +84,14 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 59 of 59 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 73 of 73 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53r1': 5.55, 'zv53k1': 2.41, 'zv53u1': 1.59, 'zv53d1': 3.29,
-    'zv53d2': 3.13, 'zv53e1': 4.49, 'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89,
-    'zv53A4': 7.61, 'zv53A5': 0.65, 'zv53A6': 3.19, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65, 'zv53C3': 1.53,
-    'zv53C4': 5.77, 'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D4': 2.73, 'zv53D3': 3.61, 'zv53A': 3.29, 'zv53B': 2.01,
+    'zv53d2': 3.13, 'zv53e1': 4.49, 'zv53g1': 1.58, 'zv53g2': 1.55, 'zv53g3': 1.37, 'zv53g4': 1.85, 'zv53h1': 2.81,
+    'zv53h2': 3.13, 'zv53h3': 2.49, 'zv53b1': 2.49, 'zv53b2': 1.77, 'zv53b3': 3.61, 'zv53b4': 1.93, 'zv53b5': 2.49,
+    'zv53b6': 1.53, 'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89, 'zv53A4': 7.61,
+    'zv53A5': 0.65, 'zv53A6': 3.19, 'zv53B2': 7.29, 'zv53C1': 1.29, 'zv53C2': 6.65, 'zv53C3': 1.53, 'zv53C4': 5.77,
+    'zv53D1': 1.37, 'zv53D2': 1.11, 'zv53D4': 2.73, 'zv53D3': 3.61, 'zv53g5': 1.05, 'zv53A': 3.29, 'zv53B': 2.01,
     'zv53C': 1.85, 'zv53D': 2.09,
     /* Desmond */
     'ds53k1': 5.69, 'ds53u1': 13.36, 'ds53u2': 3.92, 'ds53f1': 3.41, 'ds53d1': 1.13, 'ds53b1': 2.41, 'ds53b2': 1.82,
@@ -122,6 +124,19 @@
     'ds53b2': ['ds', 'back', "Three... four..."],
     'ds53b3': ['ds', 'back', "Come, come! It's here!"],
     'ds53b4': ['ds', 'back', "Namo tassa bhagavato arahato sammā-sambuddhassa."],
+    'zv53g1': ['zv', 'back', "Ugh!"],
+    'zv53g2': ['zv', 'back', "Ughh..."],
+    'zv53g3': ['zv', 'back', "Agh!"],
+    'zv53g4': ['zv', 'back', "Uhhh..."],
+    'zv53h1': ['zv', 'back', "This entity has very strong vengeance in it.."],
+    'zv53h2': ['zv', 'back', "So much anger in it. I can feel it."],
+    'zv53h3': ['zv', 'back', "One more like that and I'll pass out."],
+    'zv53b1': ['zv', 'back', "Chant. Blow. Retreat."],
+    'zv53b2': ['zv', 'back', "It keeps coming after us."],
+    'zv53b3': ['zv', 'back', "Don't turn your back on it. Keep backing away."],
+    'zv53b4': ['zv', 'back', "Don't just stand here. Move."],
+    'zv53b5': ['zv', 'back', "Almost there. Don't stop."],
+    'zv53b6': ['zv', 'back', "Keep pressing, Desmond!"],
     'zv53l1': ['zv', 'lift', "The moment the doors closed, the pressure was gone."],
     'ds53l1': ['ds', 'lift', "Brother... what was that?"],
     'zv53l2': ['zv', 'lift', "I don't know. But whatever it is, it doesn't want us there."],
@@ -159,6 +174,7 @@
     'pm53D1': ['pm', 'endD', "Five oh eight I lock already. Your friend, I give two one four."],
     'ds53D5': ['ds', 'endD', "Brother, you sure you can go today? You look very pale."],
     'zv53D3': ['zv', 'endD', "Cultivation is not about proving how powerful you are."],
+    'zv53g5': ['zv', 'endD', "Aaah..."],
     'zv53A': ['zv', 'card', "We changed rooms. That was the right answer."],
     'zv53B': ['zv', 'card', "I should have told them before we left."],
     'zv53C': ['zv', 'card', "It was never going to listen."],
@@ -172,12 +188,12 @@
     up: ['zv53u1', 'ds53u1', 'ds53u2'],
     fifth: ['ds53f1'],
     door: ['zv53d1', 'zv53d2', 'ds53d1'],
-    back: ['zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4'],
+    back: ['zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53g1', 'zv53g2', 'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5', 'zv53b6'],
     lift: ['zv53l1', 'ds53l1', 'zv53l2'],
     endA: ['zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6'],
     endB: ['ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'zv53B2'],
     endC: ['ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4'],
-    endD: ['ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3'],
+    endD: ['ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3', 'zv53g5'],
     card: ['zv53A', 'zv53B', 'zv53C', 'zv53D']
   };
   /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.
@@ -189,7 +205,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
+  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53g1', 'zv53g2', 'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5', 'zv53b6', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3', 'zv53g5', 'zv53A', 'zv53B', 'zv53C', 'zv53D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ds: "Desmond", pm: "Pim", ly: "Auntie Lily", vn: "A devotee" };
   /* LINES END */
@@ -3444,6 +3460,12 @@
     const mPlastic = M({ color: 0xd6d4cc, roughness: 0.45 });
     const mBlueBottle = M({ color: 0x5a8ab8, roughness: 0.1, transparent: true, opacity: 0.55, depthWrite: false });
     const mTVBlack = M({ color: 0x0c0c0e, roughness: 0.3, metalness: 0.2 });
+    /* (R49) a set that is off: its glass near black, the room's light lying across it in one soft diagonal band */
+    const mTVGlass = M({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(256, 144);
+      x.fillStyle = '#050608'; x.fillRect(0, 0, 256, 144);
+      const g = x.createLinearGradient(0, 0, 256, 144); g.addColorStop(0, 'rgba(255,236,214,0.0)'); g.addColorStop(0.3, 'rgba(255,236,214,0.05)');
+      g.addColorStop(0.42, 'rgba(255,236,214,0.13)'); g.addColorStop(0.5, 'rgba(255,236,214,0.04)'); g.addColorStop(1, 'rgba(255,236,214,0.0)');
+      x.fillStyle = g; x.fillRect(0, 0, 256, 144); return c; })(), false)), roughness: 0.12, metalness: 0.25 });
     const mLampShade = M({ color: 0xf0dcb0, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
     const mACFace = M({ map: tex(done(THREE, wACFace(53013), false)), roughness: 0.5, emissive: 0x101010 });
     const mExit = B({ map: tex(done(THREE, wExit(), false)) });
@@ -3534,6 +3556,14 @@
       const g = new THREE.LatheGeometry(pts, n);
       _rm.makeTranslation(x, y, z); geo(mat, g, _rm);
     }
+    /* (R50) a turned piece laid on its side: its axis along x, its profile's y running toward `ax` (1: +x, -1: -x): a door's
+       peephole stands out of the door's face, never up from it */
+    const _rz = new THREE.Vector3(0, 0, 1);
+    function latheX(mat, prof, x, y, z, ax, n = 24) {
+      const pts = prof.map(([rr, yy]) => new THREE.Vector2(Math.max(1e-4, rr), yy));
+      const g = new THREE.LatheGeometry(pts, n);
+      _rq.setFromAxisAngle(_rz, ax > 0 ? -Math.PI / 2 : Math.PI / 2); _rm.compose(_rv.set(x, y, z), _rq, _rs); geo(mat, g, _rm);
+    }
     /* A WALL along x (its middle at z = mid, `d` thick) or along z (at x = mid), from a0 to a1, y0 to y1, with openings
        [{ a0, a1, y0, y1 }] cut through it, each with its reveals; every piece solid where it stands on the floor he walks
        (v5.03). o: solid, sides (1 the +z / +x face, 2 the -z / -x face), mat2 (the second side's paint), reveals */
@@ -3557,6 +3587,12 @@
         const ya = Math.max(y0, op.y0), yb = Math.min(y1, op.y1); reveal(op.a0, ya, yb, 1); reveal(op.a1, ya, yb, -1);
         at = op.a1; }
       piece(at, a1, y0, y1, true);
+      /* (R48, Chad, 12 Dec 2026: "Look at this gap": a run's two ends were never drawn, as every run ended in another wall; the
+         bathroom's front wall ends in the room, and through its open end a slit 10 cm wide ran floor to ceiling at the
+         corner, into the wall's inside. `ends` draws an end that stands free: 1 the a0 end, 2 the a1 end) */
+      const ends = o.ends || 0;
+      if (along === 'x') { if (ends & 1) vquadX(mat, a0, mid - hd, mid + hd, y0, y1, -1); if (ends & 2) vquadX(mat, a1, mid - hd, mid + hd, y0, y1, 1); }
+      else { if (ends & 1) vquadZ(mat, a0, mid - hd, mid + hd, y0, y1, -1); if (ends & 2) vquadZ(mat, a1, mid - hd, mid + hd, y0, y1, 1); }
     }
     /* a flat card of painted light lying on a surface or standing in the air (never a light: v9.4); a glow round a bulb */
     const pools = [];
@@ -3622,7 +3658,15 @@
       const pz = z + w / 2, px = x + fx - side * 0.002;
       if (no) { const pm = plateMat(no); if (side > 0) quadUV(pm, [px, 1.53, pz + 0.08], [px, 1.53, pz - 0.08], [px, 1.61, pz - 0.08], [px, 1.61, pz + 0.08]);
                  else quadUV(pm, [px, 1.53, pz - 0.08], [px, 1.53, pz + 0.08], [px, 1.61, pz + 0.08], [px, 1.61, pz - 0.08]); }
-      lathe(mBrass, [[0.012, 0], [0.012, 0.012], [0.008, 0.014]], px - side * 0.006, 1.42, pz, 10);
+      /* (R50, Chad, 12 Dec 2026: "Why is the doorhole mounted like that for every room? It does not make sense": it was a brass
+         cylinder standing UP out of the face, its round end to the ceiling, a peg. A real door viewer goes THROUGH the door:
+         on the corridor face a low brass rim round a small dark lens, flush with the face; on the room face its eyepiece, a
+         wider cap a centimetre proud with the lens in it; both on one line through the leaf at the same height) */
+      { const fo = x - side * (t / 2), fi = x + side * (t / 2);
+        latheX(mBrass, [[0.0135, 0], [0.0135, 0.0018], [0.0105, 0.0042], [0.0062, 0.0048]], fo, 1.42, pz, -side, 18);
+        latheX(mReader, [[0.0062, 0.0047], [0.0001, 0.0049]], fo, 1.42, pz, -side, 18);
+        latheX(mBrass, [[0.0165, 0], [0.0165, 0.007], [0.0135, 0.0105], [0.0075, 0.0112]], fi, 1.42, pz, side, 18);
+        latheX(mReader, [[0.0075, 0.0111], [0.0001, 0.0114]], fi, 1.42, pz, side, 18); }
       for (const s of [-1, 1]) { const lx = x + s * (t / 2 + 0.03);
         bar(mBrass, [x + s * (t / 2), 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.08], 0.009, 8);
         bar(mBrass, [lx, 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.2], 0.009, 8); }
@@ -3843,7 +3887,7 @@
       /* THE BATHROOM in the corner by the entry (its door shut, white, a frame): two walls and their solid */
       const bx1 = x0 + 1.3, bz0 = zt - 1.6;   // (1.3 by 1.6: the way from the entry past the beds' feet stays a body wide, measured on the solids)
       wallRun(mRoomWall, 'z', bx1 + 0.05, 0.1, bz0, zt, 0, H, [], { sides: 1 });
-      wallRun(mRoomWall, 'x', bz0 - 0.05, 0.1, x0, bx1 + 0.1, 0, H, [{ a0: x0 + 0.32, a1: x0 + 0.98, y0: 0, y1: 2.05 }], { sides: 2 });
+      wallRun(mRoomWall, 'x', bz0 - 0.05, 0.1, x0, bx1 + 0.1, 0, H, [{ a0: x0 + 0.32, a1: x0 + 0.98, y0: 0, y1: 2.05 }], { sides: 2, ends: 2 });
       rbox(mWhite, x0 + 0.65, 1.025, bz0 - 0.03, 0.66, 2.04, 0.04, 0.006);
       bar(mSteel, [x0 + 0.92, 1.0, bz0 - 0.06], [x0 + 0.8, 1.0, bz0 - 0.06], 0.009, 8);
       archX(bz0 - 0.1, -1, x0 + 0.32, x0 + 0.98, 2.05);
@@ -3889,9 +3933,16 @@
         for (const xx of [dx0 + 0.02, dx1 - 0.02]) rbox(mBedFrame, xx, 0.36, dzz, 0.04, 0.72, 0.5, 0.008);
         rbox(mBedFrame, dx1 - 0.35, 0.62, dzz, 0.6, 0.2, 0.48, 0.01);
         solidXZ(dx0, zt - 0.55, dx1, zt, 0.8);
-        rbox(mTVBlack, (dx0 + dx1) / 2 - 0.2, 1.05, zt - 0.12, 0.74, 0.44, 0.05, 0.01);
-        rbox(mTVBlack, (dx0 + dx1) / 2 - 0.2, 0.78, zt - 0.15, 0.24, 0.05, 0.14, 0.01);
-        R.tvAt = [(dx0 + dx1) / 2 - 0.2, 1.05, zt - 0.15]; }
+        /* (R49, Chad, 12 Dec 2026: "The tv base is not connected to the tv screen": the screen stood 2.5 cm over its base with
+           nothing between them. A flat set as a real one stands: its foot on the desk (0.755), a neck from the foot up into
+           the back of the screen, the screen's thin case, its dark glass a millimetre and a half proud of the case's face with
+           the room's light lying faintly across it) */
+        { const tx = (dx0 + dx1) / 2 - 0.2, top = 0.755, zs = zt - 0.13, zf = zs - 0.02;
+          rbox(mTVBlack, tx, top + 0.009, zt - 0.12, 0.26, 0.018, 0.16, 0.006);
+          rbox(mTVBlack, tx, (top + 0.018 + 0.88) / 2, zt - 0.1, 0.06, 0.88 - top - 0.018, 0.03, 0.006);
+          rbox(mTVBlack, tx, 1.06, zs, 0.74, 0.44, 0.04, 0.008);
+          quadUV(mTVGlass, [tx + 0.355, 0.855, zf - 0.0015], [tx - 0.355, 0.855, zf - 0.0015], [tx - 0.355, 1.265, zf - 0.0015], [tx + 0.355, 1.265, zf - 0.0015]); }
+        R.tvAt = [(dx0 + dx1) / 2 - 0.2, 1.06, zt - 0.15]; }
       /* the room's ceiling light (painted: its pool on the floor, the ceiling's own glow), lit where `o.light` */
       pool((x0 + x1) / 2, 0.006, (zb + zt) / 2, 4.0, 3.4, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Light' });
       pool((x0 + x1) / 2, H - 0.006, (zb + zt) / 2, 1.6, 1.6, 0xfff6e8, 0.3, { parent: G, rx: Math.PI / 2, look: R.look + 'Light' });
@@ -6686,8 +6737,8 @@
     function runTodo() { while (todo.length && todo[0].at <= dayClock.t) todo.shift().fn(); }
     function dropTodo() { todo.length = 0; }
     const heard = new Set();
-    const speak = { until: 0, pending: null, voiceTo: 0 };
-    function speakReset() { speak.until = 0; speak.pending = null; speak.voiceTo = 0; }
+    const speak = { until: 0, pending: null, voiceTo: 0, src: null, name: null };
+    function speakReset() { speak.until = 0; speak.pending = null; speak.voiceTo = 0; speak.src = null; speak.name = null; }
     const lineBusy = () => dayClock.t < speak.until || !!speak.pending || lineQ.length > 0;
     /* A LINE WHOSE TAKE HAS NOT LANDED IS SHOWN: its words at the foot of the screen for its length, under who says them */
     function showLine(name) {
@@ -6712,7 +6763,7 @@
       const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (onStart) onStart(); };
       if (!VOICED.has(name)) { start(true); return true; }
       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
-      if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
+      { const src = worldSfx(name, vol, 1, pan); if (src) { speak.src = src; speak.name = name; start(false); return true; } }
       speak.pending = { name, vol, start, pan, give: dayClock.t + 6.0 };
       speak.until = dayClock.t + 0.2;
       return true;
@@ -6722,8 +6773,22 @@
       if (!q || dayClock.t < speak.until) return;
       if (soundOff && soundOff()) { speak.pending = null; q.start(false); return; }
       if (dayClock.t > q.give) { speak.pending = null; q.start(true); return; }
-      if (worldSfx(q.name, q.vol, 1, q.pan)) { speak.pending = null; q.start(false); }
+      const src = worldSfx(q.name, q.vol, 1, q.pan);
+      if (src) { speak.pending = null; speak.src = src; speak.name = q.name; q.start(false); }
       else speak.until = dayClock.t + 0.2;
+    }
+    /* (R41, Chad, 12 Dec 2026: "Same for every hit the player gets, but maybe more like an ughh sound": a hit landing while he
+       is speaking knocks the words out of him: his line taken down in 60 ms (the engine's own `__g`, "so a caller can ramp it
+       down instead of cutting it dead") and the window it held let go, so his grunt is heard alone; `who` names whose line
+       may be cut (his own, at a hit; anyone's, as he faints)) */
+    function cutLine(who) {
+      const s = speak.src, n = speak.name;
+      if (!s || !n || dayClock.t >= speak.voiceTo || (who && !n.startsWith(who))) return false;
+      try { const g = s.__g && s.__g.gain, ac = s.context, t = ac ? ac.currentTime : 0;
+        if (g && ac) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.06); }
+        s.stop(ac ? t + 0.08 : 0); } catch (e) { }
+      speak.src = null; speak.name = null; speak.voiceTo = dayClock.t; speak.until = dayClock.t;
+      return true;
     }
     const lineQ = [];
     function queueLine(name, onStart, vol = 1, pan = 0) { lineQ.push({ name, onStart, vol, pan }); }
@@ -7135,7 +7200,7 @@
     };
     const back = { on: false, live: false, q: 53, next: 0, app: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
                    atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(),
-                   firstSaid: false, worn: false, down: false };
+                   firstSaid: false, worn: false, down: false, want: null };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
     /* (R24: the thing's own voice, a woman's wail, and its cry when it is thrown back, each a little higher or lower than the
        last: a stream of their own, so the spots' stream above stays as it was, bit for bit: v6.15) */
@@ -7191,7 +7256,8 @@
     }
     function backStart() {
       Object.assign(back, { on: true, live: true, q: 53, app: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
-                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
+                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(), btn: 1.0,
+                            want: null });
       back.next = back.t + BK.first; fxQ.q = 5303;
       play.busy = false;
       /* (R14's code read: BACK AWAY's price is paid as each approach lands, and every save in it wrote the Sanity it had
@@ -7203,6 +7269,7 @@
       back.worn = amuletOn(); back.down = false; back.loseWait = false;
       back.held = !!(kit && kit.losePoint && kit.losePoint());
       blowButton(back.worn);
+      if (back.worn) backWant('zv53b1', 6);                       // (R43: his amulet already on: BLOW ready from the start)
       if (kit && kit.urge) kit.urge(back.worn ? null : AMULET);
       backObjective();
     }
@@ -7212,6 +7279,34 @@
       if (back.said.has(name)) return; back.said.add(name);
       const P = cast.desmond, pan = P && P.group ? panTo(P.group.position.x, P.group.position.z) : 0;
       if (name === 'ds53b4') queueLine(name, () => chantCaps(kit, 'ds53b4'), 1, pan); else sayFrom(P, name);
+    }
+    /* HIS VOICE IN BACK AWAY (R41 to R43, Chad, 12 Dec 2026: "When the player faints, as he faints there should maybe be a
+       groaning voice from the player. Same for every hit the player gets, but maybe more like an ughh sound"; "And after every
+       hit maybe the player should say some voicelines. Something like 'this entity has very strong vengeance in it.. '";
+       "Even if player doesnt get hit, player should say some voicelines throughout the minigame as he backs away").
+       A GRUNT lands on the frame the hit does (v13.0), never queued behind a line: his own line still speaking is cut
+       (cutLine), the grunt played at once, and the line window held for its length so whatever is queued comes after it.
+       AFTER A HIT, his line (zv53h1 to h3) goes to the FRONT of the queue (before Desmond's homage after the first).
+       AS HE BACKS AWAY, a line of his waits (`back.want`, one at a time, the newest) for a moment when nobody is speaking
+       AND it can be heard whole before anything can reach him (landIn: the approach's steps left, or the next one's); held
+       past its `wait` it is dropped. Each is said once a run (back.said) */
+    function grunt(name) {
+      cutLine('zv53');
+      if (VOICED.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, 1, 1, 0);
+      speak.until = Math.max(speak.until, dayClock.t + (SECS[name] || 1.5)); heard.add(name);
+    }
+    function backWant(name, wait) { if (back.said.has(name) || (back.want && back.want.name === name)) return; back.want = { name, until: back.t + wait }; }
+    function landIn() {
+      const step = appShow() + appHide(), n = BK.steps.length;
+      if (back.app) return (n - 1 - back.app.i) * step + Math.max(0, step - back.app.t);
+      if (back.liftOpen) return Infinity;
+      return Math.max(0, back.next - back.t) + n * step;
+    }
+    function backWantTick() {
+      const q = back.want; if (!q) return;
+      if (back.said.has(q.name) || back.t > q.until) { back.said.add(q.name); back.want = null; return; }
+      if (lineBusy() || landIn() < (SECS[q.name] || 2.5) + 0.6) return;
+      back.said.add(q.name); back.want = null; say(q.name);
     }
     /* BLOW's icon: a breath going out, three strokes of air (drawn here, as episode 4 chapter 5's SMELL) */
     const blowIcon = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
@@ -7239,6 +7334,7 @@
     function appStart(hard) {
       back.app = { i: hard ? 2 : 0, t: 0, hard: !!hard, x: 0, z: 0, d: 0 };
       appPlace();
+      if (back.blown >= 1) backWant('zv53b2', 2.5);               // (R43) "It keeps coming after us." (the case file's)
       /* (R24: "The entity should also have its own wailing sound or voice, like a female entity": its wail as it comes, from
          where it shows, the louder the nearer) */
       const A = back.app;
@@ -7306,6 +7402,11 @@
       sfx53('u53hit', 0.85, 0);
       sfx53('u53heart', 0.55, 0);
       { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
+      /* (R41, R42) his grunt as it lands, each hit the next of three; the fourth is the faint's groan (knockedOut); after the
+         first three, his line, ahead of anything queued */
+      back.want = null;
+      if (back.landed < BK.knocks) { grunt(['zv53g1', 'zv53g2', 'zv53g3'][(back.landed - 1) % 3]);
+        lineQ.unshift({ name: 'zv53h' + Math.min(3, back.landed), onStart: null, vol: 1, pan: 0 }); }
       const san = kit && kit.stat ? kit.stat('sanity') : 100, cost = hard ? BK.costIn : BK.cost;
       /* (R34: a hit costs 10, 14 when he had stepped toward the room; it never takes him under BK.floor itself: the fourth hit
          is the faint, whatever is left) */
@@ -7323,6 +7424,9 @@
        chapter under it. The run stays held: the save is BACK AWAY's start. Refused (a window up), asked again each frame */
     const LOSS53 = () => ({ say: W.lostSay, teaching: W.lostTeach, resume: true });
     function knockedOut() {
+      /* (R41: "as he faints there should maybe be a groaning voice from the player": whatever is being said goes down with him
+         (the engine's own law at a faint, v6.6), and his groan begins on the hit's frame, under the faint's film) */
+      back.want = null; cutLine(); grunt('zv53g4');
       back.down = true; back.app = null; SV.recede = null;
       blowButton(false); if (kit && kit.urge) kit.urge(null);
       WORLD.tubesAll(5, 1);
@@ -7340,7 +7444,7 @@
       if (worn !== back.worn) {
         back.worn = worn; blowButton(worn);
         if (kit && kit.urge) kit.urge(worn ? null : AMULET);
-        if (worn) { sfx53('u53amulet', 0.7, 0);
+        if (worn) { sfx53('u53amulet', 0.7, 0); backWant('zv53b1', 6);      // (R43) "Chant. Blow. Retreat." (the case file's)
           if (kit && kit.pop) kit.pop(W.blowReady, { screen: { sx: 0.5, sy: 0.6 }, tone: 'gold', secs: 2.4, key: 'blow53' }); }
         backObjective();
       }
@@ -7383,13 +7487,19 @@
       if (!back.liftOpen) WORLD.liftNum(num, 1);
       if (num !== back.num) { back.num = num;
         if (num === '2') backSay('ds53b1');                        // "Brother, it's coming! It's on two!"
-        else if (num === '3') backSay('ds53b2'); }                 // "Three... four..."
+        else if (num === '3') backSay('ds53b2');                   // "Three... four..."
+        else if (num === '1') backWant('zv53b3', 8);               // (R43) "Don't turn your back on it. Keep backing away."
+        else if (num === '4') backWant('zv53b5', 6); }             // (R43) "Almost there. Don't stop."
       if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
         back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
         backSay('ds53b3');                                         // "Come, come! It's here!"
         backObjective();
       }
+      /* (R43) standing still while it comes; at the lift with its doors shut; and whichever of his lines is waiting */
+      if (back.still > 3.0 && back.app && back.atLift < 0 && !back.liftOpen) backWant('zv53b4', 2);
+      if (back.atLift >= 0 && !back.liftOpen && back.t - back.atLift > 1.5) backWant('zv53b6', 6);
+      backWantTick();
       /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
       if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
     }
@@ -8655,7 +8765,7 @@
            screen. It poses them while they are hidden; their own frame poses them again after) */
         if (t < 0.6) for (const P of [cast.desmond, cast.lily]) if (P && P.ready && P.acts && P.acts.Chair_Sit_Idle_M) seatLiftOf(P, 'Chair_Sit_Idle_M');
         hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
-        if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
+        if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53A1']); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
         else if (t < T.lobby && t >= T.ly53B2 - 0.7) talkF(cast.lily, LY.x, LY.z, faceTo(LY.x, LY.z, DOOR[0], DOOR[2]), t, T, ['ly53B2']);
         else if (t >= T.lobby && t < T.dawn) {
           talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });
@@ -8999,7 +9109,11 @@
        blow the golden effect on those devotees, and they say thank you before continuing with the rest of the cutscene.
        Retime it properly with these changes": the Itipiso's 17 s go; his whisper over the two on the sofa (3.4 s), his gold
        breath over them (1.3 s), Lily's thanks and Desmond's, then dawn as before) */
-    B: (() => { const T = tl(0.6, [['@change'], [2.4], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
+    /* (R47, Chad, 12 Dec 2026: "Option b cutscene, why does it start with the hotel receptionist but no one says anything? There
+       should be a voiceline right?": B opened on Pim at the counter for 2.4 s in silence; the plan gave B the room change's own
+       two lines, A's (zv53A1 "Sorry, miss. Room five oh eight. Can we change his room?", pm53A1 "Two one four. Second
+       floor.": their registry rows say "also B's"), never cued. Said here, the card put down on hers) */
+    B: (() => { const T = tl(0.6, [['@change'], [0.4], ['zv53A1', 0.4], ['pm53A1', 0.6], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
                                    ['@whisper'], [3.4], ['@blow'], [2.0], ['ly53B4', 0.35], ['ds53B1', 0.9], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [2.2], ['@door'], [1.0], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
@@ -9060,7 +9174,9 @@
     endRun('B', c, s, api);
     sfx(0.1, 'u53blobby', 0.35);                                             // the lobby: his room changed
     sfx(0.3, 'u53mendB', 0.4);                                               // M6: tender, tired
-    sfx(T.change + 0.6, 'u53cardput', 0.5);                                 // the new room's key card (R20)
+    sfx(T.zv53A1, 'zv53A1', 1);                                              // "Sorry, miss. Room five oh eight. Can we change his room?" (R47)
+    sfx(T.pm53A1, 'pm53A1', 1);                                              // "Two one four. Second floor."
+    sfx(T.pm53A1 + 1.3, 'u53cardput', 0.5);                                 // the new room's key card (R20), as she says it
     fadeOut(T.phone - 0.5, T.phone + 0.8, 'u53blobby');
     sfx(T.phone - 0.3, 'u53broom', 0.3);                                     // his new room
     sfx(T.phone + 0.25, 'u53tap', 0.55);                                     // his message to the group (R31: his phone's own keyboard)
@@ -9115,8 +9231,9 @@
     sfx(T.hit - 0.2, 'u53rush', 0.85);                                       // it comes harder
     sfx(T.hit, 'u53roar', 0.7);
     sfx(T.hit + 0.15, 'u53hit', 0.85);
+    sfx(T.hit + 0.17, 'zv53g2', 1);                                          // (R41) "Ughh...": his grunt as it lands
     sfx(T.hit + 0.5, 'u53heart', 0.6);
-    sfx(T.hit + 0.7, 'u53chant', 0.5);                                       // his words cut off: the chant through him again
+    sfx(T.hit + 1.3, 'u53chant', 0.5);                                       // his words cut off: the chant through him again (after his grunt: R41)
     sfx(T.hit + 1.5, 'u53blow', 0.85);                                       // he blows, backs away, blows
     sfx(T.hit + 2.3, 'u53blow', 0.85);
     sfx(T.back - 0.25, 'u53slam', 0.95);                                     // (R35) 508's door slams shut on him by itself
@@ -9173,6 +9290,8 @@
     sfx(T.strike + 0.1, 'u53rush', 0.9);
     sfx(T.strike + 0.15, 'u53roar', 0.75);
     sfx(T.thrown, 'u53hit', 0.95);                                           // it hits him
+    sfx(T.thrown + 0.02, 'zv53g1', 1);                                       // (R41) "Ugh!": his grunt as it hits him
+    sfx(T.thrown + 1.65, 'zv53g5', 1);                                       // (R44) "Aaah...": his groan on the floor after the wall
     sfx(T.thrown + 0.42, 'u53thud', 1);                                      // into the corridor's far wall, and down it
     sfx(T.thrown + 0.6, 'u53visoff', 0.55);
     sfx(T.thrown + 0.5, 'u53ring', 0.8);                                     // his ears ringing
@@ -9256,7 +9375,8 @@
        0.9, the beep and the lamp at 1.05, the bolt at 2.07) and the lever's turn) */
     /* (R24: his sight forced open for a moment as it comes out at him, T.visOn to T.visOff; it hits him at T.hit; his first
        line on seeing it, "For the first time, I'm not able to make out fully what it is.", once the shove has settled) */
-    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.7], ['zv53e1', 0.5], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
+    /* (R41: his grunt as it hits him, T.hit, before his line: the line 0.25 s later than it was, clear of the grunt) */
+    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.95], ['zv53e1', 0.5], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
                        ['@gather'], [1.8], ['@stop']]);
     T.end = T.stop + 0.2;
     T.visOn = T.force - 0.18; T.hit = T.force + 0.42; T.visOff = T.force + 0.95;
@@ -9277,6 +9397,7 @@
     sfx(T.visOn + 0.05, 'u53wail', 0.9);                                    // (R24) its own voice: a woman's wail, rushing at him
     sfx(T.force, 'u53roar', 0.7);
     sfx(T.hit, 'u53hit', 0.95);                                              // (R24) it hits him: the shove
+    sfx(T.hit + 0.02, 'zv53g3', 1);                                          // (R41) "Agh!": his grunt as it lands
     sfx(T.visOff - 0.25, 'u53visoff', 0.6);                                  // (R24) and his sight closes again
     /* (R24) what the hit costs: Sanity (never under 25 from it, as in play), and the phone buzzed */
     step(T.hit, () => { const K = api.kit; if (!K) return;

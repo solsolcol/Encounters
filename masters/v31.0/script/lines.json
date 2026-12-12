@@ -188,6 +188,110 @@
       "secs": 3.8
     },
     {
+      "key": "zv53g1",
+      "who": "zv",
+      "at": "back",
+      "where": "every hit he takes (BACK AWAY, the door, endings C and D): his grunt, the first of three taken in turn (R41)",
+      "text": "Ugh!",
+      "secs": 1.58
+    },
+    {
+      "key": "zv53g2",
+      "who": "zv",
+      "at": "back",
+      "where": "every hit he takes: his grunt, the second of three (R41)",
+      "text": "Ughh...",
+      "secs": 1.55
+    },
+    {
+      "key": "zv53g3",
+      "who": "zv",
+      "at": "back",
+      "where": "every hit he takes: his grunt, the third of three (R41)",
+      "text": "Agh!",
+      "secs": 1.37
+    },
+    {
+      "key": "zv53g4",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: the fourth hit, his groan as he faints (R41)",
+      "text": "Uhhh...",
+      "secs": 1.85
+    },
+    {
+      "key": "zv53h1",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: after the first hit (R42, his words)",
+      "text": "This entity has very strong vengeance in it..",
+      "secs": 2.81
+    },
+    {
+      "key": "zv53h2",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: after the second hit (R42)",
+      "text": "So much anger in it. I can feel it.",
+      "secs": 3.13
+    },
+    {
+      "key": "zv53h3",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: after the third hit (R42)",
+      "text": "One more like that and I'll pass out.",
+      "secs": 2.49
+    },
+    {
+      "key": "zv53b1",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: the first time BLOW is ready (R43, the case file's words)",
+      "text": "Chant. Blow. Retreat.",
+      "secs": 2.49
+    },
+    {
+      "key": "zv53b2",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: as it comes again after his first blow (R43)",
+      "text": "It keeps coming after us.",
+      "secs": 1.77
+    },
+    {
+      "key": "zv53b3",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: a quarter of the way to the lift (R43)",
+      "text": "Don't turn your back on it. Keep backing away.",
+      "secs": 3.61
+    },
+    {
+      "key": "zv53b4",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: once, if he stands still while it comes (R43)",
+      "text": "Don't just stand here. Move.",
+      "secs": 1.93
+    },
+    {
+      "key": "zv53b5",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: near the lift (R43)",
+      "text": "Almost there. Don't stop.",
+      "secs": 2.49
+    },
+    {
+      "key": "zv53b6",
+      "who": "zv",
+      "at": "back",
+      "where": "BACK AWAY: at the lift before its doors open (R43)",
+      "text": "Keep pressing, Desmond!",
+      "secs": 1.53
+    },
+    {
       "key": "zv53l1",
       "who": "zv",
       "at": "lift",
@@ -487,6 +591,14 @@
       "text": "Cultivation is not about proving how powerful you are.",
       "thought": true,
       "secs": 3.61
+    },
+    {
+      "key": "zv53g5",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his groan on the floor after the wall (R44)",
+      "text": "Aaah...",
+      "secs": 1.05
     },
     {
       "key": "zv53A",

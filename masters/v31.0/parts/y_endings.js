@@ -29,7 +29,11 @@
        blow the golden effect on those devotees, and they say thank you before continuing with the rest of the cutscene.
        Retime it properly with these changes": the Itipiso's 17 s go; his whisper over the two on the sofa (3.4 s), his gold
        breath over them (1.3 s), Lily's thanks and Desmond's, then dawn as before) */
-    B: (() => { const T = tl(0.6, [['@change'], [2.4], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
+    /* (R47, Chad, 12 Dec 2026: "Option b cutscene, why does it start with the hotel receptionist but no one says anything? There
+       should be a voiceline right?": B opened on Pim at the counter for 2.4 s in silence; the plan gave B the room change's own
+       two lines, A's (zv53A1 "Sorry, miss. Room five oh eight. Can we change his room?", pm53A1 "Two one four. Second
+       floor.": their registry rows say "also B's"), never cued. Said here, the card put down on hers) */
+    B: (() => { const T = tl(0.6, [['@change'], [0.4], ['zv53A1', 0.4], ['pm53A1', 0.6], ['@phone'], [4.4], ['ly53B1', 0.5], ['vn53B1', 0.6], ['ly53B2', 0.6], ['@lobby'], [1.0], ['pm53B1', 0.8],
                                    ['@whisper'], [3.4], ['@blow'], [2.0], ['ly53B4', 0.35], ['ds53B1', 0.9], ['@dawn'], [1.6], ['ly53B3', 0.8], ['zv53B2', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
     C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [2.2], ['@door'], [1.0], ['zv53C2', 0.6], ['@hit'], [2.6], ['@back'], [2.2],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 1.0], ['zv53C4', 0.8], ['@black']]); T.end = T.black + 1.6; return T; })(),
@@ -90,7 +94,9 @@
     endRun('B', c, s, api);
     sfx(0.1, 'u53blobby', 0.35);                                             // the lobby: his room changed
     sfx(0.3, 'u53mendB', 0.4);                                               // M6: tender, tired
-    sfx(T.change + 0.6, 'u53cardput', 0.5);                                 // the new room's key card (R20)
+    sfx(T.zv53A1, 'zv53A1', 1);                                              // "Sorry, miss. Room five oh eight. Can we change his room?" (R47)
+    sfx(T.pm53A1, 'pm53A1', 1);                                              // "Two one four. Second floor."
+    sfx(T.pm53A1 + 1.3, 'u53cardput', 0.5);                                 // the new room's key card (R20), as she says it
     fadeOut(T.phone - 0.5, T.phone + 0.8, 'u53blobby');
     sfx(T.phone - 0.3, 'u53broom', 0.3);                                     // his new room
     sfx(T.phone + 0.25, 'u53tap', 0.55);                                     // his message to the group (R31: his phone's own keyboard)
@@ -145,8 +151,9 @@
     sfx(T.hit - 0.2, 'u53rush', 0.85);                                       // it comes harder
     sfx(T.hit, 'u53roar', 0.7);
     sfx(T.hit + 0.15, 'u53hit', 0.85);
+    sfx(T.hit + 0.17, 'zv53g2', 1);                                          // (R41) "Ughh...": his grunt as it lands
     sfx(T.hit + 0.5, 'u53heart', 0.6);
-    sfx(T.hit + 0.7, 'u53chant', 0.5);                                       // his words cut off: the chant through him again
+    sfx(T.hit + 1.3, 'u53chant', 0.5);                                       // his words cut off: the chant through him again (after his grunt: R41)
     sfx(T.hit + 1.5, 'u53blow', 0.85);                                       // he blows, backs away, blows
     sfx(T.hit + 2.3, 'u53blow', 0.85);
     sfx(T.back - 0.25, 'u53slam', 0.95);                                     // (R35) 508's door slams shut on him by itself
@@ -203,6 +210,8 @@
     sfx(T.strike + 0.1, 'u53rush', 0.9);
     sfx(T.strike + 0.15, 'u53roar', 0.75);
     sfx(T.thrown, 'u53hit', 0.95);                                           // it hits him
+    sfx(T.thrown + 0.02, 'zv53g1', 1);                                       // (R41) "Ugh!": his grunt as it hits him
+    sfx(T.thrown + 1.65, 'zv53g5', 1);                                       // (R44) "Aaah...": his groan on the floor after the wall
     sfx(T.thrown + 0.42, 'u53thud', 1);                                      // into the corridor's far wall, and down it
     sfx(T.thrown + 0.6, 'u53visoff', 0.55);
     sfx(T.thrown + 0.5, 'u53ring', 0.8);                                     // his ears ringing

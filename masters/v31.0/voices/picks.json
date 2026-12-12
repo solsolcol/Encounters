@@ -2603,5 +2603,565 @@
    }
   },
   "pali": false
+ },
+ "zv53g1": {
+  "who": "zv",
+  "text": "[pained] Ugh!",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.56,
+  "takes": {
+   "a": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.18,
+    "e_first": 0.42,
+    "e_last": 1.82,
+    "tail_db": -48.5,
+    "tail_rel": -26.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.71,
+    "heard": "Ugh!"
+   },
+   "b": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.46,
+    "e_first": 0.0,
+    "e_last": 1.72,
+    "tail_db": -71.3,
+    "tail_rel": -51.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.58,
+    "heard": "Ugh!"
+   }
+  },
+  "pali": false
+ },
+ "zv53g2": {
+  "who": "zv",
+  "text": "[pained] Ughh...",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 1.45,
+  "takes": {
+   "a": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 1.82,
+    "e_first": 0.06,
+    "e_last": 1.74,
+    "tail_db": -63.5,
+    "tail_rel": -42.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.6,
+    "heard": "Ughh..."
+   },
+   "b": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 1.84,
+    "e_first": 0.02,
+    "e_last": 1.24,
+    "tail_db": -62.4,
+    "tail_rel": -44.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.82,
+    "heard": "Ughh..."
+   }
+  },
+  "pali": false
+ },
+ "zv53g3": {
+  "who": "zv",
+  "text": "[pained] Agh!",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 1.2599999999999998,
+  "takes": {
+   "a": {
+    "len": 1.36,
+    "first": 0.0,
+    "last": 0.58,
+    "e_first": 0.08,
+    "e_last": 1.34,
+    "tail_db": -36.9,
+    "tail_rel": -24.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.79,
+    "heard": "Agh!"
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.26,
+    "e_first": 0.12,
+    "e_last": 1.38,
+    "tail_db": -57.1,
+    "tail_rel": -42.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.79,
+    "heard": "Agh!"
+   }
+  },
+  "pali": false
+ },
+ "zv53g4": {
+  "who": "zv",
+  "text": "[pained] Uhhh...",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.0,
+  "takes": {
+   "a": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.26,
+    "e_first": 0.0,
+    "e_last": 2.46,
+    "tail_db": -39.9,
+    "tail_rel": -21.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.41,
+    "heard": "Uhhh..."
+   },
+   "b": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.82,
+    "e_first": 0.0,
+    "e_last": 1.54,
+    "tail_db": -55.0,
+    "tail_rel": -35.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.65,
+    "heard": "Uhhh..."
+   }
+  },
+  "pali": false
+ },
+ "zv53g5": {
+  "who": "zv",
+  "text": "[pained] Aaah...",
+  "pick": "a",
+  "why": "the only clean and whole take",
+  "med": 1.02,
+  "takes": {
+   "a": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.98,
+    "e_first": 0.08,
+    "e_last": 1.02,
+    "tail_db": -48.8,
+    "tail_rel": -32.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.06,
+    "heard": "Aaah..."
+   },
+   "b": {
+    "len": 1.12,
+    "first": 0.0,
+    "last": 1.1,
+    "e_first": 0.0,
+    "e_last": 1.1,
+    "tail_db": -52.5,
+    "tail_rel": -31.8,
+    "hole": 0.0,
+    "sim": 0.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.91,
+    "heard": "Ugh..."
+   }
+  },
+  "pali": false
+ },
+ "zv53h1": {
+  "who": "zv",
+  "text": "[shaken] This entity has very strong vengeance in it..",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.67,
+  "takes": {
+   "a": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.78,
+    "e_first": 0.18,
+    "e_last": 2.78,
+    "tail_db": -41.7,
+    "tail_rel": -28.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.08,
+    "heard": "This entity has very strong vengeance in it.."
+   },
+   "b": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.78,
+    "e_first": 0.04,
+    "e_last": 2.78,
+    "tail_db": -35.4,
+    "tail_rel": -20.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.92,
+    "heard": "This entity has very strong vengeance in it.."
+   }
+  },
+  "pali": false
+ },
+ "zv53h2": {
+  "who": "zv",
+  "text": "[shaken] So much anger in it. I can feel it.",
+  "pick": "a",
+  "why": "the only clean and whole take",
+  "med": 3.05,
+  "takes": {
+   "a": {
+    "len": 3.12,
+    "first": 0.0,
+    "last": 2.98,
+    "e_first": 0.02,
+    "e_last": 3.1,
+    "tail_db": -49.5,
+    "tail_rel": -30.9,
+    "hole": 0.54,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.92,
+    "heard": "So much anger in it. I can feel it."
+   },
+   "b": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.98,
+    "e_first": 0.0,
+    "e_last": 3.02,
+    "tail_db": -29.1,
+    "tail_rel": -11.6,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.98,
+    "heard": "So much anger in it. I can feel it."
+   }
+  },
+  "pali": false
+ },
+ "zv53h3": {
+  "who": "zv",
+  "text": "[pained] One more like that and I'll pass out.",
+  "pick": "b",
+  "why": "the easier pace",
+  "med": 2.29,
+  "takes": {
+   "a": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 2.02,
+    "e_first": 0.0,
+    "e_last": 2.22,
+    "tail_db": -41.2,
+    "tail_rel": -26.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.6,
+    "heard": "One more like that and I'll pass out."
+   },
+   "b": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.12,
+    "e_first": 0.1,
+    "e_last": 2.46,
+    "tail_db": -40.2,
+    "tail_rel": -26.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.39,
+    "heard": "One more like that and I'll pass out."
+   }
+  },
+  "pali": false
+ },
+ "zv53b1": {
+  "who": "zv",
+  "text": "[determined] Chant. Blow. Retreat.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.73,
+  "takes": {
+   "a": {
+    "len": 3.2,
+    "first": 0.0,
+    "last": 3.04,
+    "e_first": 0.0,
+    "e_last": 3.18,
+    "tail_db": -28.9,
+    "tail_rel": -14.9,
+    "hole": 1.04,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.94,
+    "heard": "Chant. Blow. Retreat."
+   },
+   "b": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.3,
+    "e_first": 0.18,
+    "e_last": 2.46,
+    "tail_db": -41.3,
+    "tail_rel": -27.2,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.32,
+    "heard": "Chant. Blow. Retreat."
+   }
+  },
+  "pali": false
+ },
+ "zv53b2": {
+  "who": "zv",
+  "text": "[uneasy] It keeps coming after us.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.69,
+  "takes": {
+   "a": {
+    "len": 1.76,
+    "first": 0.0,
+    "last": 1.6,
+    "e_first": 0.1,
+    "e_last": 1.74,
+    "tail_db": -21.1,
+    "tail_rel": -4.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.05,
+    "heard": "It keeps coming after us."
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.58,
+    "e_first": 0.08,
+    "e_last": 1.82,
+    "tail_db": -36.7,
+    "tail_rel": -20.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.87,
+    "heard": "It keeps coming after us."
+   }
+  },
+  "pali": false
+ },
+ "zv53b3": {
+  "who": "zv",
+  "text": "[tense] Don't turn your back on it. Keep backing away.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 3.58,
+  "takes": {
+   "a": {
+    "len": 3.6,
+    "first": 0.0,
+    "last": 3.44,
+    "e_first": 0.08,
+    "e_last": 3.58,
+    "tail_db": -32.8,
+    "tail_rel": -19.9,
+    "hole": 0.72,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.57,
+    "heard": "Don't turn your back on it. Keep backing away."
+   },
+   "b": {
+    "len": 3.68,
+    "first": 0.0,
+    "last": 3.46,
+    "e_first": 0.0,
+    "e_last": 3.66,
+    "tail_db": -35.3,
+    "tail_rel": -19.8,
+    "hole": 0.62,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.46,
+    "heard": "Don't turn your back on it. Keep backing away."
+   }
+  },
+  "pali": false
+ },
+ "zv53b4": {
+  "who": "zv",
+  "text": "[tense] Don't just stand here. Move.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 1.8199999999999998,
+  "takes": {
+   "a": {
+    "len": 2.0,
+    "first": 0.0,
+    "last": 1.52,
+    "e_first": 0.12,
+    "e_last": 1.96,
+    "tail_db": -47.3,
+    "tail_rel": -35.7,
+    "hole": 0.24,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.72,
+    "heard": "Don't just stand here. Move."
+   },
+   "b": {
+    "len": 1.92,
+    "first": 0.0,
+    "last": 1.54,
+    "e_first": 0.1,
+    "e_last": 1.9,
+    "tail_db": -26.9,
+    "tail_rel": -14.1,
+    "hole": 0.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.78,
+    "heard": "Don't just stand here. Move."
+   }
+  },
+  "pali": false
+ },
+ "zv53b5": {
+  "who": "zv",
+  "text": "[tense] Almost there. Don't stop.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.48,
+  "takes": {
+   "a": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.34,
+    "e_first": 0.02,
+    "e_last": 2.62,
+    "tail_db": -54.7,
+    "tail_rel": -36.6,
+    "hole": 0.84,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.54,
+    "heard": "Almost there. Don't stop."
+   },
+   "b": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.1,
+    "e_first": 0.1,
+    "e_last": 2.46,
+    "tail_db": -54.4,
+    "tail_rel": -36.7,
+    "hole": 0.66,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.69,
+    "heard": "Almost there. Don't stop."
+   }
+  },
+  "pali": false
+ },
+ "zv53b6": {
+  "who": "zv",
+  "text": "[urgent] Keep pressing, Desmond!",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 1.39,
+  "takes": {
+   "a": {
+    "len": 1.44,
+    "first": 0.0,
+    "last": 1.16,
+    "e_first": 0.02,
+    "e_last": 1.42,
+    "tail_db": -41.5,
+    "tail_rel": -29.7,
+    "hole": 0.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.14,
+    "heard": "Keep pressing, Desmond!"
+   },
+   "b": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.24,
+    "e_first": 0.12,
+    "e_last": 1.5,
+    "tail_db": -25.5,
+    "tail_rel": -15.1,
+    "hole": 0.22,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.17,
+    "heard": "Keep pressing, Desmond!"
+   }
+  },
+  "pali": false
  }
 }

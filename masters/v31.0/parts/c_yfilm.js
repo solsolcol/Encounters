@@ -648,7 +648,7 @@
            screen. It poses them while they are hidden; their own frame poses them again after) */
         if (t < 0.6) for (const P of [cast.desmond, cast.lily]) if (P && P.ready && P.acts && P.acts.Chair_Sit_Idle_M) seatLiftOf(P, 'Chair_Sit_Idle_M');
         hideF(cast.pim); hideF(cast.desmond); hideF(cast.lily);
-        if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, []); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
+        if (t < T.phone) { talkF(cast.pim, PIM.x, PIM.z, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), t, T, ['pm53A1']); talkF(cast.desmond, DS.x, DS.z, -Math.PI / 2, t, T, []); }
         else if (t < T.lobby && t >= T.ly53B2 - 0.7) talkF(cast.lily, LY.x, LY.z, faceTo(LY.x, LY.z, DOOR[0], DOOR[2]), t, T, ['ly53B2']);
         else if (t >= T.lobby && t < T.dawn) {
           talkF(cast.lily, SOFA.lily.x, SOFA.lily.z, Math.PI / 2, t, T, [], { rest: 'Chair_Sit_Idle_M', talk: null, win: SITWIN });

@@ -59,8 +59,8 @@
     function runTodo() { while (todo.length && todo[0].at <= dayClock.t) todo.shift().fn(); }
     function dropTodo() { todo.length = 0; }
     const heard = new Set();
-    const speak = { until: 0, pending: null, voiceTo: 0 };
-    function speakReset() { speak.until = 0; speak.pending = null; speak.voiceTo = 0; }
+    const speak = { until: 0, pending: null, voiceTo: 0, src: null, name: null };
+    function speakReset() { speak.until = 0; speak.pending = null; speak.voiceTo = 0; speak.src = null; speak.name = null; }
     const lineBusy = () => dayClock.t < speak.until || !!speak.pending || lineQ.length > 0;
     /* A LINE WHOSE TAKE HAS NOT LANDED IS SHOWN: its words at the foot of the screen for its length, under who says them */
     function showLine(name) {
@@ -85,7 +85,7 @@
       const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (onStart) onStart(); };
       if (!VOICED.has(name)) { start(true); return true; }
       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
-      if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
+      { const src = worldSfx(name, vol, 1, pan); if (src) { speak.src = src; speak.name = name; start(false); return true; } }
       speak.pending = { name, vol, start, pan, give: dayClock.t + 6.0 };
       speak.until = dayClock.t + 0.2;
       return true;
@@ -95,8 +95,22 @@
       if (!q || dayClock.t < speak.until) return;
       if (soundOff && soundOff()) { speak.pending = null; q.start(false); return; }
       if (dayClock.t > q.give) { speak.pending = null; q.start(true); return; }
-      if (worldSfx(q.name, q.vol, 1, q.pan)) { speak.pending = null; q.start(false); }
+      const src = worldSfx(q.name, q.vol, 1, q.pan);
+      if (src) { speak.pending = null; speak.src = src; speak.name = q.name; q.start(false); }
       else speak.until = dayClock.t + 0.2;
+    }
+    /* (R41, Chad, 12 Dec 2026: "Same for every hit the player gets, but maybe more like an ughh sound": a hit landing while he
+       is speaking knocks the words out of him: his line taken down in 60 ms (the engine's own `__g`, "so a caller can ramp it
+       down instead of cutting it dead") and the window it held let go, so his grunt is heard alone; `who` names whose line
+       may be cut (his own, at a hit; anyone's, as he faints)) */
+    function cutLine(who) {
+      const s = speak.src, n = speak.name;
+      if (!s || !n || dayClock.t >= speak.voiceTo || (who && !n.startsWith(who))) return false;
+      try { const g = s.__g && s.__g.gain, ac = s.context, t = ac ? ac.currentTime : 0;
+        if (g && ac) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.06); }
+        s.stop(ac ? t + 0.08 : 0); } catch (e) { }
+      speak.src = null; speak.name = null; speak.voiceTo = dayClock.t; speak.until = dayClock.t;
+      return true;
     }
     const lineQ = [];
     function queueLine(name, onStart, vol = 1, pan = 0) { lineQ.push({ name, onStart, vol, pan }); }
@@ -508,7 +522,7 @@
     };
     const back = { on: false, live: false, q: 53, next: 0, app: null, best: 0, stepped: false, still: 0, lastZ: 0, recharge: 0,
                    atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(),
-                   firstSaid: false, worn: false, down: false };
+                   firstSaid: false, worn: false, down: false, want: null };
     const bkRnd = () => ((back.q = (back.q * 9301 + 49297) % 233280) / 233280);
     /* (R24: the thing's own voice, a woman's wail, and its cry when it is thrown back, each a little higher or lower than the
        last: a stream of their own, so the spots' stream above stays as it was, bit for bit: v6.15) */
@@ -564,7 +578,8 @@
     }
     function backStart() {
       Object.assign(back, { on: true, live: true, q: 53, app: null, best: myZ(), stepped: false, still: 0, lastZ: myZ(), recharge: 0,
-                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(), btn: 1.0 });
+                            atLift: -1, rushesAtLift: 0, liftOpen: false, landed: 0, blown: 0, misses: 0, hint: 0, t: 0, num: 'G', said: new Set(), btn: 1.0,
+                            want: null });
       back.next = back.t + BK.first; fxQ.q = 5303;
       play.busy = false;
       /* (R14's code read: BACK AWAY's price is paid as each approach lands, and every save in it wrote the Sanity it had
@@ -576,6 +591,7 @@
       back.worn = amuletOn(); back.down = false; back.loseWait = false;
       back.held = !!(kit && kit.losePoint && kit.losePoint());
       blowButton(back.worn);
+      if (back.worn) backWant('zv53b1', 6);                       // (R43: his amulet already on: BLOW ready from the start)
       if (kit && kit.urge) kit.urge(back.worn ? null : AMULET);
       backObjective();
     }
@@ -585,6 +601,34 @@
       if (back.said.has(name)) return; back.said.add(name);
       const P = cast.desmond, pan = P && P.group ? panTo(P.group.position.x, P.group.position.z) : 0;
       if (name === 'ds53b4') queueLine(name, () => chantCaps(kit, 'ds53b4'), 1, pan); else sayFrom(P, name);
+    }
+    /* HIS VOICE IN BACK AWAY (R41 to R43, Chad, 12 Dec 2026: "When the player faints, as he faints there should maybe be a
+       groaning voice from the player. Same for every hit the player gets, but maybe more like an ughh sound"; "And after every
+       hit maybe the player should say some voicelines. Something like 'this entity has very strong vengeance in it.. '";
+       "Even if player doesnt get hit, player should say some voicelines throughout the minigame as he backs away").
+       A GRUNT lands on the frame the hit does (v13.0), never queued behind a line: his own line still speaking is cut
+       (cutLine), the grunt played at once, and the line window held for its length so whatever is queued comes after it.
+       AFTER A HIT, his line (zv53h1 to h3) goes to the FRONT of the queue (before Desmond's homage after the first).
+       AS HE BACKS AWAY, a line of his waits (`back.want`, one at a time, the newest) for a moment when nobody is speaking
+       AND it can be heard whole before anything can reach him (landIn: the approach's steps left, or the next one's); held
+       past its `wait` it is dropped. Each is said once a run (back.said) */
+    function grunt(name) {
+      cutLine('zv53');
+      if (VOICED.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, 1, 1, 0);
+      speak.until = Math.max(speak.until, dayClock.t + (SECS[name] || 1.5)); heard.add(name);
+    }
+    function backWant(name, wait) { if (back.said.has(name) || (back.want && back.want.name === name)) return; back.want = { name, until: back.t + wait }; }
+    function landIn() {
+      const step = appShow() + appHide(), n = BK.steps.length;
+      if (back.app) return (n - 1 - back.app.i) * step + Math.max(0, step - back.app.t);
+      if (back.liftOpen) return Infinity;
+      return Math.max(0, back.next - back.t) + n * step;
+    }
+    function backWantTick() {
+      const q = back.want; if (!q) return;
+      if (back.said.has(q.name) || back.t > q.until) { back.said.add(q.name); back.want = null; return; }
+      if (lineBusy() || landIn() < (SECS[q.name] || 2.5) + 0.6) return;
+      back.said.add(q.name); back.want = null; say(q.name);
     }
     /* BLOW's icon: a breath going out, three strokes of air (drawn here, as episode 4 chapter 5's SMELL) */
     const blowIcon = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
@@ -612,6 +656,7 @@
     function appStart(hard) {
       back.app = { i: hard ? 2 : 0, t: 0, hard: !!hard, x: 0, z: 0, d: 0 };
       appPlace();
+      if (back.blown >= 1) backWant('zv53b2', 2.5);               // (R43) "It keeps coming after us." (the case file's)
       /* (R24: "The entity should also have its own wailing sound or voice, like a female entity": its wail as it comes, from
          where it shows, the louder the nearer) */
       const A = back.app;
@@ -679,6 +724,11 @@
       sfx53('u53hit', 0.85, 0);
       sfx53('u53heart', 0.55, 0);
       { const run = play.run; after(0.9, () => { if (live(run)) sfx53('u53breath', 0.5, 0); }); }
+      /* (R41, R42) his grunt as it lands, each hit the next of three; the fourth is the faint's groan (knockedOut); after the
+         first three, his line, ahead of anything queued */
+      back.want = null;
+      if (back.landed < BK.knocks) { grunt(['zv53g1', 'zv53g2', 'zv53g3'][(back.landed - 1) % 3]);
+        lineQ.unshift({ name: 'zv53h' + Math.min(3, back.landed), onStart: null, vol: 1, pan: 0 }); }
       const san = kit && kit.stat ? kit.stat('sanity') : 100, cost = hard ? BK.costIn : BK.cost;
       /* (R34: a hit costs 10, 14 when he had stepped toward the room; it never takes him under BK.floor itself: the fourth hit
          is the faint, whatever is left) */
@@ -696,6 +746,9 @@
        chapter under it. The run stays held: the save is BACK AWAY's start. Refused (a window up), asked again each frame */
     const LOSS53 = () => ({ say: W.lostSay, teaching: W.lostTeach, resume: true });
     function knockedOut() {
+      /* (R41: "as he faints there should maybe be a groaning voice from the player": whatever is being said goes down with him
+         (the engine's own law at a faint, v6.6), and his groan begins on the hit's frame, under the faint's film) */
+      back.want = null; cutLine(); grunt('zv53g4');
       back.down = true; back.app = null; SV.recede = null;
       blowButton(false); if (kit && kit.urge) kit.urge(null);
       WORLD.tubesAll(5, 1);
@@ -713,7 +766,7 @@
       if (worn !== back.worn) {
         back.worn = worn; blowButton(worn);
         if (kit && kit.urge) kit.urge(worn ? null : AMULET);
-        if (worn) { sfx53('u53amulet', 0.7, 0);
+        if (worn) { sfx53('u53amulet', 0.7, 0); backWant('zv53b1', 6);      // (R43) "Chant. Blow. Retreat." (the case file's)
           if (kit && kit.pop) kit.pop(W.blowReady, { screen: { sx: 0.5, sy: 0.6 }, tone: 'gold', secs: 2.4, key: 'blow53' }); }
         backObjective();
       }
@@ -756,13 +809,19 @@
       if (!back.liftOpen) WORLD.liftNum(num, 1);
       if (num !== back.num) { back.num = num;
         if (num === '2') backSay('ds53b1');                        // "Brother, it's coming! It's on two!"
-        else if (num === '3') backSay('ds53b2'); }                 // "Three... four..."
+        else if (num === '3') backSay('ds53b2');                   // "Three... four..."
+        else if (num === '1') backWant('zv53b3', 8);               // (R43) "Don't turn your back on it. Keep backing away."
+        else if (num === '4') backWant('zv53b5', 6); }             // (R43) "Almost there. Don't stop."
       if (z >= BK.lift.at - 0.4 && back.atLift < 0) { back.atLift = back.t; back.rushesAtLift = 0; }
       if (back.atLift >= 0 && !back.liftOpen && (back.rushesAtLift >= BK.lift.rushes || back.t - back.atLift >= BK.lift.maxWait)) {
         back.liftOpen = true; WORLD.liftNum('5'); sfx53('u53ding', 0.7, 0); lift53.F = 5; lift53.want = 1; lift53.secs = 1.4;
         backSay('ds53b3');                                         // "Come, come! It's here!"
         backObjective();
       }
+      /* (R43) standing still while it comes; at the lift with its doors shut; and whichever of his lines is waiting */
+      if (back.still > 3.0 && back.app && back.atLift < 0 && !back.liftOpen) backWant('zv53b4', 2);
+      if (back.atLift >= 0 && !back.liftOpen && back.t - back.atLift > 1.5) backWant('zv53b6', 6);
+      backWantTick();
       /* Desmond at the lift pressing its call button again and again (the plan's 6), until it opens */
       if (!back.liftOpen && back.t >= (back.btn || 0)) { back.btn = back.t + 3.2 + bkRnd() * 1.6; const L5 = SPOT.lift5; sfx53('u53btn', 0.45, L5 ? panTo(L5.x, L5.z) : 0); }
     }

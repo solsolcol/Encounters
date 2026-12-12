@@ -440,6 +440,12 @@
     const mPlastic = M({ color: 0xd6d4cc, roughness: 0.45 });
     const mBlueBottle = M({ color: 0x5a8ab8, roughness: 0.1, transparent: true, opacity: 0.55, depthWrite: false });
     const mTVBlack = M({ color: 0x0c0c0e, roughness: 0.3, metalness: 0.2 });
+    /* (R49) a set that is off: its glass near black, the room's light lying across it in one soft diagonal band */
+    const mTVGlass = M({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(256, 144);
+      x.fillStyle = '#050608'; x.fillRect(0, 0, 256, 144);
+      const g = x.createLinearGradient(0, 0, 256, 144); g.addColorStop(0, 'rgba(255,236,214,0.0)'); g.addColorStop(0.3, 'rgba(255,236,214,0.05)');
+      g.addColorStop(0.42, 'rgba(255,236,214,0.13)'); g.addColorStop(0.5, 'rgba(255,236,214,0.04)'); g.addColorStop(1, 'rgba(255,236,214,0.0)');
+      x.fillStyle = g; x.fillRect(0, 0, 256, 144); return c; })(), false)), roughness: 0.12, metalness: 0.25 });
     const mLampShade = M({ color: 0xf0dcb0, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
     const mACFace = M({ map: tex(done(THREE, wACFace(53013), false)), roughness: 0.5, emissive: 0x101010 });
     const mExit = B({ map: tex(done(THREE, wExit(), false)) });
@@ -530,6 +536,14 @@
       const g = new THREE.LatheGeometry(pts, n);
       _rm.makeTranslation(x, y, z); geo(mat, g, _rm);
     }
+    /* (R50) a turned piece laid on its side: its axis along x, its profile's y running toward `ax` (1: +x, -1: -x): a door's
+       peephole stands out of the door's face, never up from it */
+    const _rz = new THREE.Vector3(0, 0, 1);
+    function latheX(mat, prof, x, y, z, ax, n = 24) {
+      const pts = prof.map(([rr, yy]) => new THREE.Vector2(Math.max(1e-4, rr), yy));
+      const g = new THREE.LatheGeometry(pts, n);
+      _rq.setFromAxisAngle(_rz, ax > 0 ? -Math.PI / 2 : Math.PI / 2); _rm.compose(_rv.set(x, y, z), _rq, _rs); geo(mat, g, _rm);
+    }
     /* A WALL along x (its middle at z = mid, `d` thick) or along z (at x = mid), from a0 to a1, y0 to y1, with openings
        [{ a0, a1, y0, y1 }] cut through it, each with its reveals; every piece solid where it stands on the floor he walks
        (v5.03). o: solid, sides (1 the +z / +x face, 2 the -z / -x face), mat2 (the second side's paint), reveals */
@@ -553,6 +567,12 @@
         const ya = Math.max(y0, op.y0), yb = Math.min(y1, op.y1); reveal(op.a0, ya, yb, 1); reveal(op.a1, ya, yb, -1);
         at = op.a1; }
       piece(at, a1, y0, y1, true);
+      /* (R48, Chad, 12 Dec 2026: "Look at this gap": a run's two ends were never drawn, as every run ended in another wall; the
+         bathroom's front wall ends in the room, and through its open end a slit 10 cm wide ran floor to ceiling at the
+         corner, into the wall's inside. `ends` draws an end that stands free: 1 the a0 end, 2 the a1 end) */
+      const ends = o.ends || 0;
+      if (along === 'x') { if (ends & 1) vquadX(mat, a0, mid - hd, mid + hd, y0, y1, -1); if (ends & 2) vquadX(mat, a1, mid - hd, mid + hd, y0, y1, 1); }
+      else { if (ends & 1) vquadZ(mat, a0, mid - hd, mid + hd, y0, y1, -1); if (ends & 2) vquadZ(mat, a1, mid - hd, mid + hd, y0, y1, 1); }
     }
     /* a flat card of painted light lying on a surface or standing in the air (never a light: v9.4); a glow round a bulb */
     const pools = [];
@@ -618,7 +638,15 @@
       const pz = z + w / 2, px = x + fx - side * 0.002;
       if (no) { const pm = plateMat(no); if (side > 0) quadUV(pm, [px, 1.53, pz + 0.08], [px, 1.53, pz - 0.08], [px, 1.61, pz - 0.08], [px, 1.61, pz + 0.08]);
                  else quadUV(pm, [px, 1.53, pz - 0.08], [px, 1.53, pz + 0.08], [px, 1.61, pz + 0.08], [px, 1.61, pz - 0.08]); }
-      lathe(mBrass, [[0.012, 0], [0.012, 0.012], [0.008, 0.014]], px - side * 0.006, 1.42, pz, 10);
+      /* (R50, Chad, 12 Dec 2026: "Why is the doorhole mounted like that for every room? It does not make sense": it was a brass
+         cylinder standing UP out of the face, its round end to the ceiling, a peg. A real door viewer goes THROUGH the door:
+         on the corridor face a low brass rim round a small dark lens, flush with the face; on the room face its eyepiece, a
+         wider cap a centimetre proud with the lens in it; both on one line through the leaf at the same height) */
+      { const fo = x - side * (t / 2), fi = x + side * (t / 2);
+        latheX(mBrass, [[0.0135, 0], [0.0135, 0.0018], [0.0105, 0.0042], [0.0062, 0.0048]], fo, 1.42, pz, -side, 18);
+        latheX(mReader, [[0.0062, 0.0047], [0.0001, 0.0049]], fo, 1.42, pz, -side, 18);
+        latheX(mBrass, [[0.0165, 0], [0.0165, 0.007], [0.0135, 0.0105], [0.0075, 0.0112]], fi, 1.42, pz, side, 18);
+        latheX(mReader, [[0.0075, 0.0111], [0.0001, 0.0114]], fi, 1.42, pz, side, 18); }
       for (const s of [-1, 1]) { const lx = x + s * (t / 2 + 0.03);
         bar(mBrass, [x + s * (t / 2), 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.08], 0.009, 8);
         bar(mBrass, [lx, 1.0, z + w - 0.08], [lx, 1.0, z + w - 0.2], 0.009, 8); }
@@ -839,7 +867,7 @@
       /* THE BATHROOM in the corner by the entry (its door shut, white, a frame): two walls and their solid */
       const bx1 = x0 + 1.3, bz0 = zt - 1.6;   // (1.3 by 1.6: the way from the entry past the beds' feet stays a body wide, measured on the solids)
       wallRun(mRoomWall, 'z', bx1 + 0.05, 0.1, bz0, zt, 0, H, [], { sides: 1 });
-      wallRun(mRoomWall, 'x', bz0 - 0.05, 0.1, x0, bx1 + 0.1, 0, H, [{ a0: x0 + 0.32, a1: x0 + 0.98, y0: 0, y1: 2.05 }], { sides: 2 });
+      wallRun(mRoomWall, 'x', bz0 - 0.05, 0.1, x0, bx1 + 0.1, 0, H, [{ a0: x0 + 0.32, a1: x0 + 0.98, y0: 0, y1: 2.05 }], { sides: 2, ends: 2 });
       rbox(mWhite, x0 + 0.65, 1.025, bz0 - 0.03, 0.66, 2.04, 0.04, 0.006);
       bar(mSteel, [x0 + 0.92, 1.0, bz0 - 0.06], [x0 + 0.8, 1.0, bz0 - 0.06], 0.009, 8);
       archX(bz0 - 0.1, -1, x0 + 0.32, x0 + 0.98, 2.05);
@@ -885,9 +913,16 @@
         for (const xx of [dx0 + 0.02, dx1 - 0.02]) rbox(mBedFrame, xx, 0.36, dzz, 0.04, 0.72, 0.5, 0.008);
         rbox(mBedFrame, dx1 - 0.35, 0.62, dzz, 0.6, 0.2, 0.48, 0.01);
         solidXZ(dx0, zt - 0.55, dx1, zt, 0.8);
-        rbox(mTVBlack, (dx0 + dx1) / 2 - 0.2, 1.05, zt - 0.12, 0.74, 0.44, 0.05, 0.01);
-        rbox(mTVBlack, (dx0 + dx1) / 2 - 0.2, 0.78, zt - 0.15, 0.24, 0.05, 0.14, 0.01);
-        R.tvAt = [(dx0 + dx1) / 2 - 0.2, 1.05, zt - 0.15]; }
+        /* (R49, Chad, 12 Dec 2026: "The tv base is not connected to the tv screen": the screen stood 2.5 cm over its base with
+           nothing between them. A flat set as a real one stands: its foot on the desk (0.755), a neck from the foot up into
+           the back of the screen, the screen's thin case, its dark glass a millimetre and a half proud of the case's face with
+           the room's light lying faintly across it) */
+        { const tx = (dx0 + dx1) / 2 - 0.2, top = 0.755, zs = zt - 0.13, zf = zs - 0.02;
+          rbox(mTVBlack, tx, top + 0.009, zt - 0.12, 0.26, 0.018, 0.16, 0.006);
+          rbox(mTVBlack, tx, (top + 0.018 + 0.88) / 2, zt - 0.1, 0.06, 0.88 - top - 0.018, 0.03, 0.006);
+          rbox(mTVBlack, tx, 1.06, zs, 0.74, 0.44, 0.04, 0.008);
+          quadUV(mTVGlass, [tx + 0.355, 0.855, zf - 0.0015], [tx - 0.355, 0.855, zf - 0.0015], [tx - 0.355, 1.265, zf - 0.0015], [tx + 0.355, 1.265, zf - 0.0015]); }
+        R.tvAt = [(dx0 + dx1) / 2 - 0.2, 1.06, zt - 0.15]; }
       /* the room's ceiling light (painted: its pool on the floor, the ceiling's own glow), lit where `o.light` */
       pool((x0 + x1) / 2, 0.006, (zb + zt) / 2, 4.0, 3.4, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Light' });
       pool((x0 + x1) / 2, H - 0.006, (zb + zt) / 2, 1.6, 1.6, 0xfff6e8, 0.3, { parent: G, rx: Math.PI / 2, look: R.look + 'Light' });

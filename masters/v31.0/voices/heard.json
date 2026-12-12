@@ -254,5 +254,61 @@
  "ds53D5": {
   "take": "b",
   "heard": "Brother, you sure you can go today? You look very pale."
+ },
+ "zv53g1": {
+  "take": "a",
+  "heard": "Ugh."
+ },
+ "zv53g2": {
+  "take": "b",
+  "heard": "Ugh..."
+ },
+ "zv53g3": {
+  "take": "a",
+  "heard": "Ugh."
+ },
+ "zv53g4": {
+  "take": "b",
+  "heard": "Uhh..."
+ },
+ "zv53h1": {
+  "take": "a",
+  "heard": "This entity has very strong vengeance in it."
+ },
+ "zv53h2": {
+  "take": "a",
+  "heard": "So much anger in it. I can feel it."
+ },
+ "zv53h3": {
+  "take": "b",
+  "heard": "One more like that and I'll pass out."
+ },
+ "zv53b1": {
+  "take": "b",
+  "heard": "Chant, blow, retreat."
+ },
+ "zv53b2": {
+  "take": "a",
+  "heard": "It keeps coming after us."
+ },
+ "zv53b3": {
+  "take": "a",
+  "heard": "Don't turn your back on it. Keep backing away."
+ },
+ "zv53b4": {
+  "take": "b",
+  "heard": "Don't just stand here, move."
+ },
+ "zv53b5": {
+  "take": "b",
+  "heard": "Almost there. Don't stop."
+ },
+ "zv53b6": {
+  "take": "b",
+  "heard": "Keep pressing Desmond."
+ },
+ "zv53g5": {
+  "take": "a",
+  "heard": "Ugh."
  }
 }
