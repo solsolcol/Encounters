@@ -10555,6 +10555,23 @@ What the baseline contains, by release:
   under the tube in C, the steps cued the whole way; each ending's music lengthened by a passage heard twice under the walk,
   chosen where the 2 s either side match best, so the later moments stay with the music. R61: the whisper 4 dB louder.
   Lesson: a film's camera is a body walking, and its pace is measured like a person's (R19's rule, now for the eye too).
+- **v31.0 builds 36 to 44** (13 Dec 2026, episode 5 chapter 3, R62 to R76; build 44 live, deploy
+  `6b1f122e604184907b81fdaf`, verified 786/786). R62: his eyes turn to Desmond as the black lifts in the third floor's car.
+  R63 to R76, Desmond's face: the generator had fused THICK glasses into his face, painted in his skin's colour, and printed
+  a flat copy of his reference picture's thin frame onto his skin (rims, lens streaks, pads, arms). His pick (R69): "Paint
+  the frames dark". The frame told by thickness (a ray inward from each triangle, in Blender) and painted a dark charcoal;
+  then (R71 to R76, his two circled pictures from either side: pale streaks and a jagged dark notch inside the near lens)
+  the skin round it made again from the ORIGINAL paint (masters/v31.0/people/facefix: glass.py, paint2.py, view.py): five
+  level views in turn, then three from above for what none of them sees, each painting what it sees best and continuing from
+  what was finished before it; the lens interiors re-made (a robust smooth of their own paint, the streaks rejected, plus
+  real skin detail in tiles from his cheek), the nose under the bridge, a ring round the frame; his eyes and brows never
+  touched; the rim's nose-side faces painted texel by texel along a smooth edge. MY OWN FAULTS ON THE WAY, each seen in my
+  own pictures (most before they went live, two after): an eye protection too wide that kept a mark; blocky patches where two
+  views met; dark tendrils down the nose (build 40); skin painted into his sideburns from above (build 41); a strip of the rim
+  left pale (build 42). R64: the last whole desktop pass had been R14's; the new one found the lobby's plain party wall and
+  the plant behind Lily's head. Lessons: a generated body's printed accessories are on its skin as well as in its shape, so
+  its paint is judged from every side, above included; a view-by-view repaint must finish one stage before the next reads it;
+  and every rule that adds or removes paint is checked in the game's own pictures before it ships, never only in the lab's.
 
 ## The sheet, version by version
 

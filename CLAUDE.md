@@ -1995,7 +1995,9 @@ understood; music at every moment of the chapter (two standing rules above). Bui
 the music heard, measured as the game plays it (tools/probes/mixrender.mjs), the chapter's own duck and limiter (the 87th
 seam, `mix`). Build 35 (13 Dec 2026, R59 to R61, deploy `6b1e2b93281aaba830a85dcf`): endings C and D's
 walk to 508 at a brisk walk (it had flown at 14 m/s since build 33, measured by tools/probes/e5c3pace.mjs), the whisper
-louder.
+louder. Builds 36 to 44 (13 Dec 2026, R62 to R76; build 44 live, deploy `6b1f122e604184907b81fdaf`): his eyes turn to
+Desmond in the lift; Desmond's fused glasses painted dark (his pick) and the skin round them made again from the original
+paint from every side (masters/v31.0/people/facefix, make.sh the recipe), his eyes and brows untouched.
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
