@@ -8,6 +8,12 @@ band = (C[:, 1] > 1.50) & (C[:, 1] < 1.64) & (C[:, 2] > -0.12)
 NOSE = (np.abs(C[:, 0]) < 0.03) & (C[:, 1] < 1.530) & (C[:, 2] > 0.06)
 PAD = (np.abs(C[:, 0]) < 0.0095) & (C[:, 1] < 1.5600) & (C[:, 1] > 1.535) & (C[:, 2] > 0.06)
 keep = (th < THIN) & band & ~NOSE & ~PAD
+# (R70) the frame's thicker parts (its hinges, an arm's top by the hinge: 6 to 12 mm), never the ears (behind the temples)
+EARS = (np.abs(C[:, 0]) > 0.065) & (C[:, 2] < -0.005)
+keep |= (th >= THIN) & (th < 0.012) & band & ~NOSE & ~PAD & ~EARS
+# (R71) the rims' inner faces beside the nose, fused onto it (so neither thin nor flagged): in front of the nose's skin there
+IN = (np.abs(C[:, 0]) >= 0.006) & (np.abs(C[:, 0]) <= 0.016) & (C[:, 1] >= 1.552) & (C[:, 1] <= 1.574) & (C[:, 2] >= 0.093) & ~PAD
+keep |= IN
 # the bridge is fused onto the top of his nose (not thin): it is taken from the depth-flagged frame's one connected piece
 # (dfaceframe.py, no growth: {m}-frameK.npy), only between the lenses
 import os
