@@ -7215,6 +7215,11 @@
         yaw.position.set(FL3.x - 0.25, EYE, FL3.z + CAR.z0 + 0.75); yaw.rotation.y = 0; pitch.rotation.x = 0;
         if (kit && kit.root) kit.root(true); rooted53 = true;
         if (kit && kit.fade) kit.fade(0, 0.6);
+        /* (R62) as the black lifts and the doors close, his eyes come round to Desmond's face (its middle at 1.50 m: c_yfilm.js
+           HEAD), and Desmond turns to him; on the fifth floor (ride) both turn back to the doors */
+        { const dx = P.group.position.x - yaw.position.x, dz = P.group.position.z - yaw.position.z;
+          turnTo53({ wait: 0.25, dur: 1.3, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(1.50 - EYE, Math.hypot(dx, dz)),
+                     P, ry: faceTo(P.group.position.x, P.group.position.z, yaw.position.x, yaw.position.z) }); }
         lift53.F = 3; lift53.want = 0; lift53.secs = 1.6;
         sfx53('u53ding', 0.9, 0); sfx53('u53lshut', 0.5, 0);
         after(1.6, () => { if (!live(run)) return; ride(run); }); });
@@ -7234,7 +7239,9 @@
         const dx = myX() - FL3.x, dz = myZ() - FL3.z;
         WORLD.liftDoors(5, 0); lift53.F = 5; lift53.k = 0; lift53.want = 0;
         yaw.position.x = FL5.x + dx; yaw.position.z = FL5.z + dz;
-        standAt(cast.desmond, { x: FL5.x + 0.35, z: FL5.z + CAR.z0 + 0.9, ry: Math.PI });
+        standAt(cast.desmond, { x: FL5.x + 0.35, z: FL5.z + CAR.z0 + 0.9, ry: cast.desmond.group.rotation.y });
+        /* (R62) back to the doors, he and Desmond, before they part (they open 0.5 s on, over 2.2 s) */
+        turnTo53({ dur: 0.9, yaw: 0, pitch: 0, P: cast.desmond, ry: Math.PI });
         WORLD.liftDoors(3, 0); WORLD.liftNum('5');
         sfx53('u53ding', 0.9, 0);
         /* (R10: the doors slide open over 2.2 s on the fifth floor, and as they part its tubes flicker and buzz, the
@@ -8029,7 +8036,24 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); desTick(); svTick(wdt); }
+    /* (R62, Chad, 13 Dec 2026: "When the player first enters the lift with desmond, the camera should automatically turn to
+       face desmond inside the lift.") A TURN OF HIS EYES IN PLAY, eased on wall time (smoothstep over `dur`, from `t` under 0:
+       a wait first): his look from where it is to Desmond's face, and Desmond's body from the doors to him (v14.5: one who
+       talks to him turns his whole body to him); on the fifth floor both back to the doors as they open. Written absolute
+       while it runs, the look his again the frame it ends */
+    const turn53 = { on: false, t: 0, dur: 1, y0: 0, y1: 0, p0: 0, p1: 0, P: null, r0: 0, r1: 0 };
+    function turnTo53(o) {
+      Object.assign(turn53, { on: true, t: -(o.wait || 0), dur: o.dur || 1.2, y0: yaw.rotation.y, y1: o.yaw, p0: pitch.rotation.x, p1: o.pitch,
+                              P: o.P || null, r0: o.P ? o.P.group.rotation.y : 0, r1: o.P ? o.ry : 0 });
+    }
+    function turnTick(wdt) {
+      if (!turn53.on) return;
+      turn53.t += wdt; const k = smo(c01(turn53.t / turn53.dur));
+      yaw.rotation.y = turn53.y0 + angTo(turn53.y0, turn53.y1) * k; pitch.rotation.x = turn53.p0 + (turn53.p1 - turn53.p0) * k;
+      if (turn53.P && turn53.P.group) turn53.P.group.rotation.y = turn53.r0 + angTo(turn53.r0, turn53.r1) * k;
+      if (turn53.t >= turn53.dur) { turn53.on = false; turn53.P = null; }
+    }
+    function storyTick(wdt) { strainTick(wdt); backTick(wdt); walkTick(wdt); desTick(); svTick(wdt); turnTick(wdt); }
     /* AMBIENT ONE-SHOTS one at a time from a seeded stream on the chapter clock (v21.13): panned, quieter while anyone
        speaks, only in the phases they fit (the town through his window; a tube's buzz in the corridors); storyReset
        rewinds the stream */
@@ -8075,6 +8099,7 @@
     function storyReset() {
       /* (R40: a seated arm's lift taken off on a replay) */
       for (const k in cast) seatLiftOff(cast[k]);
+      turn53.on = false; turn53.P = null;                       // (R62: no turn carried into a replay)
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
       soundReset();
       if (kit && kit.captions) kit.captions(null);
