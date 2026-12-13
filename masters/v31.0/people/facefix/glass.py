@@ -229,7 +229,12 @@ def stage(SV, fac_cols):
             DM |= grow & skinlike & ~PTp & ~LM & ~NM
         TGall = LM | NM | BM | DM
         TG = TGall & ~DONEp
-        if v.startswith('down'): TG &= np.abs(Xw[..., 0]) < 0.045   # (from above only between the hinges: never the temples' hair)
+        if v.startswith('down'):   # (from above: between the hinges as the level views; out at the temples only PALE marks near the
+            # frame (the old printed arm's highlight on the skin), never anything dark, so never his hair: build 41 painted skin into it)
+            hairy = nd.uniform_filter((L < 90).astype(np.float32), size=21) > 0.04   # any hair round it: never
+            near12 = nd.binary_dilation(FP, iterations=12)
+            pale = nd.binary_dilation(((dL > 5) & (dC < -6)) | ((dC < -16) & (dL > -4)), iterations=2) & band & near12 & skinlike & (L > 100) & ~hairy
+            TG &= (np.abs(Xw[..., 0]) < 0.045) | pale
         # low frequency: the lens openings from their own paint (outliers out); the rest from the skin round them
         res = img.copy()
         if (LM & TG).any():

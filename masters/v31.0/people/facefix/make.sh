@@ -36,7 +36,8 @@
 #               frame, found in the front view, 12 px clear of the frame's top so the old printed bar beside it is not kept)
 #   view.py     three more views, from ABOVE (the bridge's top, the frame's top bars, the nose's root behind the bridge, which
 #               no level view sees); glass.py runs the level views first, their leftovers finished, then these, for what
-#               only they see, and only between the hinges (wider, they painted skin into his sideburns: build 41)
+#               only they see, between the hinges (wider, they painted skin into his sideburns: build 41); out at the
+#               temples only PALE marks within 2.4 mm of an arm with no hair round them (the old printed arm's highlight)
 #   paint2.py   the frame dark as paint.py, plus, by the nose, texel by texel: where the front view shows the frame
 #               (smoothed) and within 5 mm behind its front, or beside a nose-side bar (1.6 mm across) within 1.5 mm of its front
 #               and above the bars' bottom corners (lower, it ran down the nose in dark tendrils: build 40): so the rim's
