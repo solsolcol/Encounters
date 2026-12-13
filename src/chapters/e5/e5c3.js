@@ -4124,7 +4124,30 @@
        rows wear had read as a plain box beside the photographs */
     /* (warmed to the sodium light the photographs carry: drawn grey beside them, the walls had stood out pale, measured as
        bright as the photographed walls round them but without their warmth) */
-    const mPartyWall = B({ map: wPic(wWeather('#7e776b', 53042), 3.0, 3.0), toneMapped: false, color: 0xd8b898 });
+    /* (R64, the desktop pass, 13 Dec 2026: seen whole through his window on a desktop, beside the palm, that wall read as a
+       plain beige block: measured, its paint varied by 3 levels in 255 where the photographed rows beside it vary by 24 and
+       the iron roofs by 7. A real party wall over a lower roof at night: the rain's long black streaks from its top, the
+       damp's broad dark patches, the coping's drip shadow along its top, a patch or two where the render has fallen off
+       the brick, specks; the same paint, the same light) */
+    function wPartyWall(seed) {
+      const [c, x] = wCanvas(512, 512), r = rng(seed);
+      x.fillStyle = '#7e776b'; x.fillRect(0, 0, 512, 512); wSpots(x, 512, 512, r, 300, 0.05, 8, 40);
+      const blot = (cx0, cy0, q, col) => { for (const ox of [-512, 0, 512]) { const g = x.createRadialGradient(cx0 + ox, cy0, 0, cx0 + ox, cy0, q);
+        g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx0 + ox - q, cy0 - q, q * 2, q * 2); } };
+      for (let i = 0; i < 16; i++) blot(r() * 512, 110 + r() * 390, 30 + r() * 70, r() < 0.4 ? `rgba(26,30,20,${0.28 + r() * 0.2})` : `rgba(30,26,20,${0.25 + r() * 0.22})`);
+      for (let k = 0; k < 3; k++) { const bx = r() * 440, by = 140 + r() * 300, bw = 26 + r() * 40, bh = 18 + r() * 30;
+        for (const ox of [-512, 0, 512]) { x.fillStyle = 'rgba(92,58,42,0.85)'; x.fillRect(bx + ox, by, bw, bh);
+          x.strokeStyle = 'rgba(60,52,44,0.9)'; x.lineWidth = 1;
+          for (let yy = by + 5; yy < by + bh; yy += 6) { x.beginPath(); x.moveTo(bx + ox, yy); x.lineTo(bx + ox + bw, yy); x.stroke(); }
+          for (let yy = by, j = 0; yy < by + bh; yy += 6, j++) for (let xx = bx + (j % 2) * 7; xx < bx + bw; xx += 14) { x.beginPath(); x.moveTo(xx + ox, yy); x.lineTo(xx + ox, Math.min(yy + 6, by + bh)); x.stroke(); } } }
+      for (let i = 0; i < 80; i++) { const sx = r() * 512, w = 2 + r() * 10, L = 80 + r() * 420, a = 0.12 + r() * 0.24;
+        const g = x.createLinearGradient(0, 0, 0, L); g.addColorStop(0, `rgba(28,25,20,${a})`); g.addColorStop(1, 'rgba(28,25,20,0)');
+        x.fillStyle = g; for (const ox of [-512, 0, 512]) x.fillRect(sx + ox, 0, w, L); }
+      const g1 = x.createLinearGradient(0, 0, 0, 40); g1.addColorStop(0, 'rgba(18,16,13,0.7)'); g1.addColorStop(1, 'rgba(18,16,13,0)'); x.fillStyle = g1; x.fillRect(0, 0, 512, 40);
+      for (let i = 0; i < 5200; i++) { const v = 60 + r() * 70; x.fillStyle = `rgba(${v},${v - 4},${v - 10},${0.10 + r() * 0.18})`; x.fillRect(r() * 512, r() * 512, 1 + r(), 1 + r()); }
+      return c;
+    }
+    const mPartyWall = B({ map: wPic(wPartyWall(53042), 4.0, 3.0), toneMapped: false, color: 0xd8b898 });
     /* (R13) a two-storey row's own roof: its photograph ends in a tiled eave, so its roof is pitched, old corrugated iron
        gone to rust in broad patches and grey zinc where it has not, the sheets' laps across it, rust running down from each;
        unlit as the photographs are */
