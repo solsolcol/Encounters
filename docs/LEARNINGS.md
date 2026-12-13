@@ -5896,6 +5896,15 @@ cut (sharing its vertices and maps) when it is small.
   `ENC_WRAPPED` becomes the next build's file the moment that build runs —
   measured at v24.3, two "v24.2" snapshots of it holding v24.3's bytes. Snapshot
   `wrapped.html` with a real `cp`.
+  SINCE `ENC_DISTLINK=1` (v30.0) THE SOURCE `assets/` IS SHARED TOO: a build so made hard-links
+  every unchanged asset into `dist/`, and every `cp -al dist <snap>` adds one more name, so one
+  inode of `assets/p53desmondh.glb` had 23 names (the source, `dist/` and 21 snapshots). A `cp`
+  ONTO a source asset writes into that inode: it rewrote the file under its OLD hashed name in
+  every snapshot of builds 15 to 35 (v31.0 build 36, R63: Desmond's cleaned body; the "before"
+  picture of build 35 came out already clean, which is how it was found; the live site and git
+  were untouched). REPLACE A SOURCE ASSET BY A RENAME (`cp new assets/.x.new && mv -f assets/.x.new
+  assets/x`), which gives the source a new inode and leaves every other name its bytes; a
+  snapshot already spoiled is mended by `ln -f` from a copy of the old bytes (git has them).
 - **A person who never moves is a still, not a rig** (v21.16, the bus and coach passengers). Chad's rule — no
   block figures, anywhere — put real seated people behind every bus window, up to seven a bus. As rigs that is a
   skeleton, a mixer and a skinned draw each, ticked every frame for a figure that sits still behind glass. Instead
