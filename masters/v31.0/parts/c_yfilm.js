@@ -748,7 +748,13 @@
          floor to the blow that throws him out: his walk out and down the corridor, slower than D's (he is not going to fight
          it); a stop under the tube by 508 that is failing, his eyes going up to it; on to the open door, slowing; the turn in;
          careful steps in) */
-      const W1 = [FL5.x + 0.12, EYE, FL5.z + COR.zl - 0.9], W2 = [FL5.x + 0.16, EYE, FL5.z + COR.zl - 2.3];
+      /* (R59, Chad, 13 Dec 2026: "why did the player suddenly fly at so fast speed when walking in the corridor to the room?
+         Make the speed a normal slightly faster than walking speed". Build 33's one take kept its second walking point 2.3 m
+         from the car, so the 11 m from there to the tube was crossed in under a second: 14.6 m/s at its worst, measured by
+         tools/probes/e5c3pace.mjs. Now the corridor's 17.6 m at a brisk walk, about 1.75 m/s: out of the car, three even
+         legs down the corridor, slowing to a stop under the tube, a look up at it, on to 508's door) */
+      const W1 = [FL5.x + 0.12, EYE, FL5.z + COR.zl - 0.9], W2 = [FL5.x + 0.1, EYE, D.z + 4.95];
+      const WA = [FL5.x + 0.15, EYE, W1[2] + (W2[2] - W1[2]) / 3], WB = [FL5.x + 0.13, EYE, W1[2] + (W2[2] - W1[2]) * 2 / 3];
       const NM = [FL5.x + 0.1, EYE, D.z + 3.4], N1 = [FL5.x + 0.3, EYE, D.z + 1.55], IN0 = [D.x - 0.33, EYE, D.z + 0.12];
       const IN1 = [D.x + 0.35, EYE, D.z + 0.14], IN2 = [D.x + 0.7, EYE - 0.02, D.z + 0.18], IN3 = [D.x + 0.45, EYE - 0.03, D.z + 0.15];
       const BEDS = [FL5.x + 3.6, 0.75, D.z - 0.3], BEDN = [FL5.x + 3.4, 0.5, D.z + 0.2], WINC = [FL5.x + 5.7, 1.45, D.z + 1.1], DESK = [FL5.x + 3.9, 1.0, D.z + 2.85];
@@ -765,12 +771,14 @@
         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
         /* out of the car and down the corridor (his walk's bob is laid on by `post`) */
-        keyAt(T.out + 1.5, 'walk5', W1, [FL5.x + 0.35, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.out + 1.4, 'walk5', W1, [FL5.x + 0.35, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.out + 3.5, 'walk5', WA, [FL5.x + 0.4, 1.43, D.z - 2.2], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.out + 5.6, 'walk5', WB, [FL5.x + 0.42, 1.44, D.z - 2.4], { fp: 62, fd: 52, flow: true }),
         keyAt(T.near - 0.01, 'walk5', W2, [FL5.x + 0.45, 1.45, D.z - 2.5], { fp: 62, fd: 52, flow: true }),
-        /* (no cut: he stops under the failing tube and looks up at it, then on to the open door) */
-        keyAt(T.near + 0.9, 'walk5', NM, TUBE, { fp: 60, fd: 50, flow: true }),
-        keyAt(T.near + 1.8, 'walk5', [NM[0] + 0.02, NM[1], NM[2] - 0.06], [TUBE[0] + 0.1, 2.2, TUBE[2] - 1.0], { fp: 60, fd: 50, flow: true }),
-        keyAt(T.door - 0.7, 'walk5', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
+        /* (no cut: he slows to a stop under the failing tube and looks up at it, then on to the open door) */
+        keyAt(T.near + 1.2, 'walk5', NM, TUBE, { fp: 60, fd: 50, flow: true, stop: true }),
+        keyAt(T.near + 2.1, 'walk5', [NM[0] + 0.02, NM[1], NM[2] - 0.06], [TUBE[0] + 0.1, 2.2, TUBE[2] - 1.0], { fp: 60, fd: 50, flow: true, stop: true }),
+        keyAt(T.door - 0.9, 'walk5', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
         keyAt(T.door, 'in508', IN0, [D.x + 3.6, 1.2, D.z + 0.2], { fp: 60, fd: 50, flow: true }),
         /* in, a careful step at a time, looking round the dark as he speaks into it: the beds, the curtains breathing, the desk */
         keyAt(L + 0.6, 'in508', IN1, BEDS, { fp: 60, fd: 50, flow: true }),
@@ -796,7 +804,7 @@
         keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], LIFTAT, { fp: 52, fd: 44, flow: true })
       ];
       /* (his walk out of the car and down the corridor, slower; the careful steps in; R55) */
-      const WALK = [[T.out, T.near + 0.85, 0.85, 1.7], [T.near + 1.9, T.door + 0.15, 0.7, 1.6], [L + 0.05, L + 2.8, 0.32, 1.2]];
+      const WALK = [[T.out + 0.3, T.near + 1.25, 0.85, 1.9], [T.near + 2.15, T.door + 0.15, 0.7, 1.8], [L + 0.05, L + 2.8, 0.32, 1.2]];   // (R59: the steps' own 1.9 a second)
       const STR = IN3, post = (t) => {
         /* (R55: the blow felt: a hard shake as he hits the wall, a smaller one as he slumps to the floor and as the door slams;
            his head hanging aside on the floor; and after it, his breath shaking the picture a little) */
@@ -890,9 +898,13 @@
       /* (the fifth floor's car read from its own film place: CAR here is the lobby lift's station, whose z1 is no number:
          build 29's first pictures had no camera at all in these shots) */
       const CZ1 = FP.car5.eye[2] + 0.45, C5 = [FL5.x - 0.05, EYE, CZ1 - 0.5], C5at = [FL5.x + 0.05, 1.45, FL5.z + COR.ze + 2.0];
-      /* (each leg ends at rest on its cut: measured on build 30 at 2.4 m/s in its middle, a jog; shortened to a walk's 2) */
-      const W1 = [FL5.x + 0.1, EYE, FL5.z + COR.zl - 1.0], W2 = [FL5.x + 0.15, EYE, FL5.z + COR.zl - 2.55];
+      /* (each leg ends at rest on its cut: measured on build 30 at 2.4 m/s in its middle, a jog; shortened to a walk's 2.
+         R60, Chad, 13 Dec 2026: "Option4 cutscene also got this sudden speed issue when walking in the corridor to the room":
+         build 33's one take crossed the 11 m from its second point to 508 in under a second, 14 m/s at its worst; now the
+         corridor's 17.6 m in three even legs at about 1.85 m/s, a purposeful walk, slowing into the turn at the door) */
+      const W1 = [FL5.x + 0.1, EYE, FL5.z + COR.zl - 1.0];
       const N0 = [FL5.x + 0.05, EYE, D.z + 3.3], N1 = [FL5.x + 0.32, EYE, D.z + 1.5], IN0 = [D.x - 0.3, EYE, D.z + 0.12];
+      const WA = [FL5.x + 0.14, EYE, W1[2] + (N0[2] - W1[2]) / 3], WB = [FL5.x + 0.12, EYE, W1[2] + (N0[2] - W1[2]) * 2 / 3];
       const S1 = [D.x + 0.45, EYE, D.z + 0.3], S2 = [D.x + 1.15, EYE, D.z + 0.6], S3 = [D.x + 1.5, EYE, D.z + 1.0];
       const WINC = [FL5.x + 5.7, 1.45, D.z + 1.1], BEDS = [FL5.x + 3.6, 0.75, D.z - 0.3];
       /* where it comes from as it strikes, and where it throws him: through the doorway to the corridor's far wall (two
@@ -913,11 +925,12 @@
         keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
-        keyAt(T.out + 1.05, 'walk5', W1, [FL5.x + 0.3, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.out + 1.3, 'walk5', W1, [FL5.x + 0.3, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
         /* (R55's rule kept here too: no cut on the walk; down the corridor and into the turn at 508's door in one take) */
-        keyAt(T.near - 0.01, 'walk5', W2, [FL5.x + 0.4, 1.42, D.z - 2.5], { fp: 62, fd: 52, flow: true }),
-        keyAt(T.near + 0.6, 'walk5', N0, [FL5.x + 0.35, 1.4, D.z - 4.0], { fp: 62, fd: 52, flow: true }),
-        keyAt(T.near + 1.9, 'walk5', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
+        keyAt(T.out + 3.55, 'walk5', WA, [FL5.x + 0.35, 1.42, D.z - 2.2], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.out + 5.8, 'walk5', WB, [FL5.x + 0.38, 1.42, D.z - 2.4], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.near, 'walk5', N0, [FL5.x + 0.35, 1.4, D.z - 4.0], { fp: 62, fd: 52, flow: true }),
+        keyAt(T.near + 1.15, 'walk5', N1, [D.x + 1.4, 1.32, D.z - 1.6], { fp: 61, fd: 51, flow: true }),
         keyAt(T.room, 'door508', IN0, [D.x + 3.8, 1.25, D.z + 0.5], { fp: 60, fd: 50, flow: true }),
         /* in, blowing it back a breath at a time and stepping after it, toward the window */
         keyAt(T.room + 1.5, 'in508', S1, BEDS, { fp: 60, fd: 50, flow: true }),
@@ -966,7 +979,7 @@
       /* (the lens: his walk's bob down the corridor and into the room; R52: a hard shake as he hits the wall, a jolt as his
          head meets the floor, a small one as the door slams; his head dropping as he slides, then over on his side; and on the
          floor his breath shaking the picture) */
-      const WALK = [[T.out, T.near + 1.9, 1.05, 2.1], [T.near + 1.9, T.room + 0.25, 0.95, 2.0], [T.room + 0.25, T.still, 0.45, 1.4]];
+      const WALK = [[T.out + 0.3, T.room + 0.25, 1.0, 1.95], [T.room + 0.25, T.still, 0.45, 1.4]];   // (R60: one walk, the steps' own pace)
       const post = (t) => {
         const [r1, p1] = shakeOf(t - T.wall, 0.16, 1.1), [r2, p2] = shakeOf(t - (T.floor + 0.4), 0.07, 0.55), [r3, p3] = shakeOf(t - (T.slam + 0.3), 0.03, 0.5);
         const [r4, p4] = shakeOf(t - (T.tv + 0.02), 0.02, 0.35), B = walkBob(t, WALK);

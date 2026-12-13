@@ -10546,6 +10546,15 @@ What the baseline contains, by release:
   probe's own first fault, caught by a breakdown that did not add up: its duck jumped back to 1 at a line that began
   inside the last one's release, which the engine never does; fixed to follow duckSync's ramps. Standing rule: THERE IS
   ALWAYS MUSIC, and now AND IT IS HEARD, measured this way.
+- **v31.0 build 35** (13 Dec 2026, episode 5 chapter 3, R59 to R61; deploy `6b1e2b93281aaba830a85dcf`, verified 786/786).
+  R59 ("why did the player suddenly fly at so fast speed when walking in the corridor to the room?") and R60 (ending D the
+  same): my own fault of build 33, when endings C and D were made one take: the walk's second point stayed 2.3 m from the
+  lift's car, so the last 11 m to 508 were crossed in under a second (14.6 and 14 m/s at the worst). No check of mine read
+  a camera's pace over the ground; tools/probes/e5c3pace.mjs does now (his eye's place every 0.1 s through a film, every
+  stretch over a brisk walk listed). Re-timed: the corridor's 17.6 m in even legs at about 1.75 and 1.85 m/s, a real stop
+  under the tube in C, the steps cued the whole way; each ending's music lengthened by a passage heard twice under the walk,
+  chosen where the 2 s either side match best, so the later moments stay with the music. R61: the whisper 4 dB louder.
+  Lesson: a film's camera is a body walking, and its pace is measured like a person's (R19's rule, now for the eye too).
 
 ## The sheet, version by version
 

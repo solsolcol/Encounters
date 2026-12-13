@@ -42,7 +42,7 @@
     /* (R53, R55: C directed again, one take from the car to the blow; the room's creak, whisper and wail; "Okay... okay. I'm
        going."; thrown out against the wall, down it to the floor, his groan, the door slammed on him; the lobby; his thoughts
        to the end, R52's rule for an ending: what he understood) */
-    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [1.7], ['@out'], [3.0], ['@near'], [3.6], ['@door'], [0.9], ['zv53C2', 0.8], ['@creak'], [1.8], ['@wail'], [0.9], ['zv53C5', 0.2], ['@hit'], [0.45], ['@wall'], [1.1], ['@sit'], [0.5], ['@groan'], [2.7], ['@slam'], [2.4],
+    C: (() => { const T = tl(0.6, [['ds53C1', 0.3], ['zv53C1', 0.6], ['@up'], [1.7], ['@out'], [7.7], ['@near'], [4.2], ['@door'], [0.9], ['zv53C2', 0.8], ['@creak'], [1.8], ['@wail'], [0.9], ['zv53C5', 0.2], ['@hit'], [0.45], ['@wall'], [1.1], ['@sit'], [0.5], ['@groan'], [2.7], ['@slam'], [2.4],
                                    ['@lobby'], [0.8], ['pm53C1', 0.4], ['zv53C3', 0.7], ['@after'], [0.8], ['zv53C6', 0.7], ['zv53C4', 0.7], ['zv53C7', 1.4], ['@black']]); T.end = T.black + 1.6; return T; })(),
     /* (R36, Chad, 11 Dec 2026: "Option 4 cutscene is also horribly done. And i don't understand the point of it. Why end with the
        auntie asking to bless her office? It makes no sense when it should be a bad ending instead." Made again as the bad
@@ -51,7 +51,7 @@
     /* (R52 to R54: D directed again: after "It's quiet." its television on by itself; his shout, "Where are you!"; the
        whisper behind him; the strike; the fall, down the wall and over onto the tiles; the lobby; the morning, his answer to
        Desmond; his thoughts over the hotel to the end: what he learnt) */
-    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [1.7], ['@out'], [2.1], ['@near'], [2.8], ['@room'], [3.4], ['@still'], [2.0], ['@lit'], [1.4], ['zv53D2', 0.6],
+    D: (() => { const T = tl(0.6, [['ds53D1', 0.3], ['zv53D1', 0.6], ['@up'], [1.7], ['@out'], [8.05], ['@near'], [2.1], ['@room'], [3.4], ['@still'], [2.0], ['@lit'], [1.4], ['zv53D2', 0.6],
                                    ['@tv'], [2.3], ['@tvoff'], [1.0], ['zv53D9', 1.2], ['@whisp'], [1.5], ['@strike'], [0.55], ['@thrown'], [0.45], ['@wall'], [1.25], ['@floor'], [3.4], ['@slam'], [2.6],
                                    ['@lobby'], [0.6], ['ds53D4', 0.3], ['zv53D4', 0.6], ['pm53D1', 0.9],
                                    ['@morning'], [1.6], ['ds53D5', 0.5], ['zv53D5', 0.9], ['@street'], [0.5], ['zv53D6', 0.7], ['zv53D3', 0.7], ['zv53D7', 0.8], ['zv53D8', 1.4], ['@black']]); T.end = T.black + 1.6; return T; })()
@@ -164,6 +164,10 @@
     sfx(T.up + 0.3, 'u53lopen', 0.45);
     sfx(T.up + 0.5, 'u53bhall', 0.35);
     sfx(T.out, 'u53step', 0.45);                                             // his steps
+    sfx(T.out + 4.0, 'u53step', 0.45);                                       // (R59) on down the corridor at a brisk walk
+    sfx(T.out + 8.0, 'u53step', 0.45);
+    sfxFade(T.near + 1.0, T.near + 1.3, 'u53step');                          // he stops under the failing tube
+    sfx(T.near + 2.1, 'u53step', 0.4);                                       // and on to 508's open door
     sfx(T.near + 0.6, 'u53tube', 0.34);                                      // the tube by 508 he stops under, failing
     sfx(T.near + 1.6, 'u53tube', 0.26);
     sfx(T.door - 0.3, 'u53latch', 0.4);                                      // 508's door pushed wide
@@ -226,6 +230,8 @@
     sfx(T.up + 0.3, 'u53lopen', 0.45);
     sfx(T.up + 0.5, 'u53bhall', 0.35);
     sfx(T.out, 'u53step', 0.55);                                             // his steps
+    sfx(T.out + 4.0, 'u53step', 0.55);                                       // (R60) on down the corridor
+    sfx(T.out + 8.0, 'u53step', 0.55);
     sfx(T.near + 0.3, 'u53tube', 0.3);                                       // a tube by 508 failing
     sfx(T.room - 0.3, 'u53latch', 0.9);                                      // into 508
     sfx(T.room + 0.15, 'u53flick', 0.4);                                     // the switch: nothing

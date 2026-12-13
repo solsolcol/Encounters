@@ -46,10 +46,10 @@
   "kind": "loop",
   "take": "u53chant_a",
   "where": "THE CHANT THROUGH HIM (R24: \"a soft whispering murmur that cannot make out the words in a thep language\"): his own voice whispering the Thep language (the door film, BACK AWAY)",
-  "level": -20,
+  "level": -16,
   "fc": "[0:a]lowpass=f=3800:poles=2,volume=-1dB[a];amovie=/home/user/Encounters/masters/v31.0/sound/raw/u53chant_b.mp3,adelay=450|450,lowpass=f=3200:poles=2,volume=-5dB[b];[a][b]amix=inputs=2:duration=first:normalize=0,aecho=0.6:0.5:70|130:0.22|0.14,highpass=f=110:poles=2",
   "why": "a and b: both takes of his whisper, by the transcriber the made-up Thep words and never English (a: \"Saruem, Saruem saoyang tila. Runganure, narve tosa kalimore...\"; b: \"Saruem, Saruem sauvyangtila, runganure, naruhetosa kalimore...\"), as episode 5 chapter 2's whispers were passed; laid together, b 0.45 s behind and 5 dB under, their tops softened (a 3.8 kHz, b 3.2 kHz), a small room round them: one voice murmuring, no word made out; levelled 4 dB under the old chant (-24), its bed set lower in play (R24: soft)",
-  "why_level": "R58: -24 to -20 (its loudest 50 ms): under BACK AWAY's louder music it stays a soft murmur 4 dB under it on a phone, where at -24 it would have been 8 dB under, unheard"
+  "why_level": "R58: -24 to -20 (its loudest 50 ms): under BACK AWAY's louder music it stays a soft murmur 4 dB under it on a phone, where at -24 it would have been 8 dB under, unheard; R61 (13 Dec 2026, Chad: \"When the player does the whisper thing, that voiceline can be slightly louder.\"): -20 to -16"
  },
  "u53bang": {
   "kind": "fx",
@@ -307,12 +307,17 @@
   "why": "a: 57 % where a phone plays, median -25.3 dBFS, holes in its body none (b 8 %, holes none)",
   "splice": [
    [
-    13.0,
-    23.0,
+    3.0,
+    8.2,
+    2.0
+   ],
+   [
+    18.2,
+    28.2,
     2.0
    ]
   ],
-  "why_splice": "R55 (12 Dec 2026): ending C 59.2 s, one take into the room and his thoughts at the end, the piece 50 s: its 13 to 23 heard twice, 60 s",
+  "why_splice": "R55 (12 Dec 2026): ending C 59.2 s, one take into the room and his thoughts at the end, the piece 50 s: its 13 to 23 heard twice, 60 s; R59 (13 Dec 2026): his walk to 508 at a brisk walk makes ending C 5.3 s longer, so its passage 3.0 to 8.2 s (the take's own seconds) is heard twice FIRST, the join where the 2 s either side match best (spectra 0.87, level within 2.9 dB, measured every 0.05 s over 3 to 14 s): its second hearing begins under the walk, so every later moment keeps its place against the music; R55's 13 to 23 then stands at 18.2 to 28.2; 65.2 s",
   "gain": 2.7,
   "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1)"
  },
@@ -323,22 +328,27 @@
   "why": "b: 25 % where a phone plays, median -16.5 dBFS, holes in its body none (a 16 %, holes [34, 35, 36, 40])",
   "splice": [
    [
-    8.5,
-    15.55,
+    5.55,
+    11.05,
     2.0
    ],
    [
-    23.05,
-    36.05,
+    14.0,
+    21.05,
     2.0
    ],
    [
-    49.05,
-    63.05,
+    28.55,
+    41.55,
+    2.0
+   ],
+   [
+    54.55,
+    68.55,
     2.0
    ]
   ],
-  "why_splice": "R45 (12 Dec 2026): ending D 5.6 s longer for his walk out of the lift and down the corridor (51.3 s), the piece 48 s; its passage 8.50 to 15.55 s (its determined pulse and rising strings, under the walk) heard twice, the join where the 2 s either side match best (their level envelopes and their spectra, measured every 0.05 s over 4 to 30 s), so it runs 55.05 s R52 and R53 (12 Dec 2026): ending D 82.2 s with its television, his shout, the fall and his thoughts at the end, the piece 55.1 s: two more passages heard twice (its file seconds 16 to 29, then 29 to 43, the second cut in the seconds the first left), each joined by its equal-power crossfade, 82.1 s",
+  "why_splice": "R45 (12 Dec 2026): ending D 5.6 s longer for his walk out of the lift and down the corridor (51.3 s), the piece 48 s; its passage 8.50 to 15.55 s (its determined pulse and rising strings, under the walk) heard twice, the join where the 2 s either side match best (their level envelopes and their spectra, measured every 0.05 s over 4 to 30 s), so it runs 55.05 s R52 and R53 (12 Dec 2026): ending D 82.2 s with its television, his shout, the fall and his thoughts at the end, the piece 55.1 s: two more passages heard twice (its file seconds 16 to 29, then 29 to 43, the second cut in the seconds the first left), each joined by its equal-power crossfade, 82.1 s; R60 (13 Dec 2026): his walk to 508 at a brisk walk makes ending D 5.25 s longer, so its passage 5.55 to 11.05 s is heard twice FIRST (the best join of 4.6 to 5.6 s: spectra 0.76, level within 3.9 dB), its second hearing under the walk; the three passages after it moved by its 5.5 s; 87.6 s",
   "gain": 2.6,
   "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1)"
  },

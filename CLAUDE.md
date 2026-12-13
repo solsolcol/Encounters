@@ -740,7 +740,10 @@ the list that fits it, with its version.
   nothing, so no clip scan sees it: e5c3doorway.mjs); and MEASURES EVERY SPEAKER AS ONE PERSON across his lines
   (tools/voiceid.py: eleven_v3 re-rolls a voice's character take by take; a cast voice whose lines read under about 0.4
   to one another, or far from the voice's own sample, is said again, eleven_v4 at stability 0.8 and similarity 0.9 held
-  e5c3's Desmond). (v31.0, R19)
+  e5c3's Desmond). (v31.0, R19) The same for HIS OWN EYE IN A FILM ("why did the player suddenly fly at so fast speed when
+  walking in the corridor to the room?", 13 Dec 2026, R59): a walking shot's keys are spread over the ground at a walker's
+  pace, and every film that walks him is measured by its eye's place every 0.1 s (tools/probes/e5c3pace.mjs) before it
+  ships: a walk 1.3 to 1.9 m/s, nothing faster but a cut or a blow. (v31.0, R59)
 - A PROBE DOES NOT HANG, AND A RESTART LOSES NOTHING ("Look at how fragile your tests and probes are. And always stuck,
   reset, or crash through session resets, wasting my time", 7 Dec 2026, R87). A check that can run without booting a
   chapter does (the HUD lays out without the 3D world); every result is written to disk as it comes and a stopped run
@@ -1990,7 +1993,9 @@ the page (main.js popFit, popClearY: an engine change, every chapter's words ove
 endings C and D directed again with a frightening room, the shout, cries of pain, the fall, and closes that say what he
 understood; music at every moment of the chapter (two standing rules above). Build 34 (12 Dec 2026, R58, deploy `6b1dc2407f3337d6aef261ae`):
 the music heard, measured as the game plays it (tools/probes/mixrender.mjs), the chapter's own duck and limiter (the 87th
-seam, `mix`).
+seam, `mix`). Build 35 (13 Dec 2026, R59 to R61, deploy `6b1e2b93281aaba830a85dcf`): endings C and D's
+walk to 508 at a brisk walk (it had flown at 14 m/s since build 33, measured by tools/probes/e5c3pace.mjs), the whisper
+louder.
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
