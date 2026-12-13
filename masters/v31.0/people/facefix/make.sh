@@ -21,6 +21,28 @@
 #               plus its grain), and ONLY the texels of skin triangles that are the near skin there repainted; gutters follow
 #   paint.py    the frame's texels a dark charcoal (36,34,35) shaded by the old paint's own light and shade (16 levels), the
 #               frame's gutters following
+# SINCE R71 TO R76 (13 Dec 2026: "The frame is still imperfect, there are still unpainted spots"; "The skin around the frames
+# still has a lot of problems"; "It gets especially bad from the sides when looking at the skin around the eyes"; his two
+# circled pictures of the near lens from either side), clean2.py and paint.py are replaced by:
+#   frame3.py   frame2.py's selection WITHOUT the nose-side inner faces (painted whole they made jagged dark notches): frameF
+#   glass.py    from the ORIGINAL paint, in five views IN TURN (each paints the texels it sees best of the views still to
+#               come and continues from the skin the views before it finished, so no seam between two views' work): the lens
+#               openings (holes in the frame's silhouette) re-made whole (a robust smooth of their own paint, the generator's
+#               pale lens streaks and dark rim marks rejected, plus real skin detail in tiles from his own cheek); the top of
+#               the nose under the bridge re-made from the skin round it plus that detail; a 1.2 mm ring at the frame re-made
+#               whole and, out to 5 mm, whatever is not skin there (dark marks, grey or pale streaks); polys2.json's darker
+#               regions, never on hair. His EYES are never touched: ellipses round the eye openings measured in the front view
+#               (EYEBOXES, front-view pixels of these frames), tested on every point in 3D; nor his BROWS (dark hair above the
+#               frame, found in the front view, 12 px clear of the frame's top so the old printed bar beside it is not kept)
+#   view.py     three more views, from ABOVE (the bridge's top, the frame's top bars, the nose's root behind the bridge, which
+#               no level view sees); glass.py runs the level views first, their leftovers finished, then these, for what
+#               only they see, and only between the hinges (wider, they painted skin into his sideburns: build 41)
+#   paint2.py   the frame dark as paint.py, plus, by the nose, texel by texel: where the front view shows the frame
+#               (smoothed) and within 5 mm behind its front, or beside a nose-side bar (1.6 mm across) within 1.5 mm of its front
+#               and above the bars' bottom corners (lower, it ran down the nose in dark tendrils: build 40): so the rim's
+#               edge there follows a smooth line; then any speck of skin a view shows wholly inside the dark frame (under 80 px)
+#               is the frame's; and a thin strip of the rim's own surface left between two painted parts of it (up to
+#               2.6 mm across, within 2 mm of the frame's depth round it: a pale line along a bar from his side, build 42)
 #   webp.mjs    encoded as tools/prepmonk.mjs encodes (sharp, webp 92)
 #   patch.py    the new sheet into the GLB in place of the old (nothing else in the file touched); cmp.mjs: every accessor of
 #               the new file identical to the old (shape, skin, takes)
@@ -31,11 +53,12 @@ F=masters/v31.0/people/facefix; W=${W:-/tmp/facefix}; BPYPY=${BPYPY:-/home/user/
 for pair in h:p53desmondh n:p53desmond; do k=${pair%%:*}; m=${pair#*:}
   node $F/exp.mjs assets/$m.glb $W/$m > /dev/null
   if [ $k = h ]; then python3 -I $F/layer2.py $W $m; cp $W/$m-views.json $W/h-views.json; else python3 -I $F/layer2.py $W $m $W/h-views.json; fi
+  if [ $k = h ]; then python3 -I $F/view.py $W $m; cp $W/$m-views2.json $W/h-views2.json; else python3 -I $F/view.py $W $m $W/h-views2.json; fi
   (cd $F && $BPYPY thick.py $W $m)
   python3 -I $F/frame.py $W $m 300 0 0.0 && cp $W/$m-frameC.npy $W/$m-frameK.npy
-  python3 -I $F/frame2.py $W $m 0.006
-  python3 -I $F/clean2.py $W $m $F/polys2.json $W/$m-p0-tex.webp $W/$k
-  python3 -I $F/paint.py $W $m $W/$k-tex-clean.png $W/$k-paint
+  python3 -I $F/frame3.py $W $m 0.006
+  EYEBOXES="585,655,700,703;876,650,1015,703" python3 -I $F/glass.py $W $m $W/$m-p0-tex.webp $W/$k $F/polys2.json
+  FRAMEFILE=frameF python3 -I $F/paint2.py $W $m $W/$k-tex.png $W/$k-paint
   node $F/webp.mjs $W/$k-paint-tex-clean.png $W/$k-new.webp
   python3 -I $F/patch.py assets/$m.glb $W/$k-new.webp $W/$m.glb
   node $F/cmp.mjs assets/$m.glb $W/$m.glb
