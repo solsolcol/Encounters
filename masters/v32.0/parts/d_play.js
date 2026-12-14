@@ -113,7 +113,7 @@
       onVision,
       plan: { RD, RS, XS, WORLD_AT, STATION, SPOT, WORLD, HILLTOP, CROWN, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, blow, settle, lookInBranches }, lead, FOL, IN, G, KW, HV, THREE,
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, blow, settle, lookInBranches }, lead, FOL, IN, G, KW, HV, THREE, road: { trees: ROADTREES, bush: ROADBUSH },
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },

@@ -1059,6 +1059,9 @@ ASSETS = {
     # e5c4 (people): people
     'p54ryan':      ('assets/p54ryan.glb', True, False),     # Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands). UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only (the tracker's CP3.4); masters/v32.0/people/RECORD.md
     'p54jason':     ('assets/p54jason.glb', True, False),     # Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null. UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only
+    # e5c4 (props): the road's trees, their far bodies
+    'w54rainfar':   ('assets/w54rainfar.glb', True, False),     # the road's rain trees past about 45 m: episode 4's rain tree (e4raintree) welded, its sheet's colours laid on its points, simplified to 6,652 triangles (tools/farbody.cjs; masters/v32.0/props/make.sh); unit height as the model is, no picture; never drawn near
+    'w54angfar':    ('assets/w54angfar.glb', True, False),     # the road's angsanas past about 45 m: episode 4 chapter 4's angsana (w4angsana) the same way, 5,621 triangles; 11 m as the model is; never drawn near
     # <<< e5c4 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1253,7 +1256,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
-           'p54ryan', 'p54jason',
+           'p54ryan', 'p54jason', 'w54rainfar', 'w54angfar',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

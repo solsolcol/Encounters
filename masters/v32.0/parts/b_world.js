@@ -87,12 +87,17 @@
   const WORLD_REUSE = {
     e4raintree: "the rain trees along Netheravon Road (its real trees are old rain trees): episode 4 chapter 1's rain tree, the wide low umbrella",
     w4streetlamp: "the road's street lamps, a grey pole and a head on its arm: episode 4 chapter 4's estate lamp, a Singapore street lamp there and here",
-    w52busstop: "the bus stop's shelter at stop 99109: episode 5 chapter 2's Singapore bus shelter, its pole and panel this stop's own"
+    w52busstop: "the bus stop's shelter at stop 99109: episode 5 chapter 2's Singapore bus shelter, its pole and panel this stop's own",
+    w4angsana: "the angsanas between the road's rain trees: episode 4 chapter 4's estate shade tree (and episode 5 chapter 2's Sims Avenue), the roadside tree of this island",
+    w52bin: "the wheeled bin behind the bus stop: episode 5 chapter 2's back-lane bin, a generic 240-litre one with no crest or words",
+    w5shrub: "the bushes gone wild along the bank's drain: episode 4 chapter 5's ixora (its estate's beds), a roadside shrub of this island",
+    e4banana: "the banana clumps on the hospital's bank: episode 4 chapter 1's banana tree (his own model, credited there)",
+    e4palm2far: "the palms at the top of the bank under the forest's edge: episode 4 chapter 1's second palm, its lighter form"
   };
   /* WHAT STANDS IN UNTIL ITS OWN MODEL LANDS (the tracker's M4): THE TREE is episode 4 chapter 1's yard rain tree drawn
      large, a real tree (never one built in code: v24.20), until the old fig made for this chapter is in the build */
   const WORLD_STANDINS = {
-    e4raintreehd: "stands for THE TREE (the old fig, w54tree, the tracker's M4) until its model lands: episode 4 chapter 1's yard rain tree, drawn 17 m tall"
+    e4raintreehd: "stands for THE TREE (the old fig, w54tree, the tracker's M4) until its model lands: episode 4 chapter 1's yard rain tree, drawn 19 m tall; and it is the road's rain trees' own fuller body, drawn where he walks beside them (b_xroad.js)"
   };
   for (const k of Object.keys(WORLD_REUSE).concat(Object.keys(WORLD_STANDINS))) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE, WORLD_STANDINS);
@@ -510,62 +515,19 @@
         quad(mat, [b[0], y0, b[1]], [a[0], y0, a[1]], [a[0], y1, a[1]], [b[0], y1, b[1]], -e, y0); }
     }
 
-    /* ================================================================ THE ROAD (set B) AND ITS TWO ENDS (sets A and C), as
-       STAND-IN SHELLS (the tracker's M1: the place itself is M5's, built beside the photographs; never a block figure, and
-       every tree and lamp a real model of the game's). What is right already and stays: where everything is (RS, XS), the
-       ground he walks, the walls that keep him on it */
+    /* ================================================================ THE ROAD (set B) is BUILT in b_xroad.js (the tracker's
+       CP5.1: `roadBuild()`, called at that part's foot once everything it uses is made). Here: its two ends' numbers, the
+       lamps' list and their dimming, the walls that keep him on it. SETS A, C AND D below are still M1's STAND-IN SHELLS
+       (CP5.2, CP5.3, CP5.5), never a block figure, every tree and lamp a real model of the game's */
     const L0 = -4, L1 = RD.L;
-    {
-      /* the grass under everything, the footway, the kerbs, the road, the far verge */
-      strip(mGrass, L0, L1, XS.left - 26, XS.fence + 10, -0.02, 4);
-      strip(mFoot, L0, L1, -XS.foot, XS.foot, 0.0);
-      strip(mAsphalt, L0, L1, XS.kerb, XS.far, -0.01);
-      band(mKerb, L0, L1, XS.kerb, -0.01, 0.12); strip(mKerb, L0, L1, XS.kerb - 0.14, XS.kerb, 0.12);
-      band(mKerb, L0, L1, XS.far, -0.01, 0.12); strip(mKerb, L0, L1, XS.far, XS.far + 0.14, 0.12);
-      /* the chalets' fence and hedge along the far side (no organisation's name: v9.3) */
-      band(mHedge, L0, L1, XS.fence + 0.3, 0, 2.2); band(mFenceWire, L0, L1, XS.fence, 0, 1.8);
-      /* the hospital's side: a dark hedge line behind the left verge from the village to the bend; then the slope */
-      band(mHedge, L0, RS.hill - 2, XS.left - 0.4, 0, 1.6);
-      flush(gR);
-    }
     /* THE WALLS THAT KEEP HIM ON IT: the left verge's edge, the far verge's edge, the hawker centre's front behind the
        opening, the road's end past the stair */
     edgeRun(0, RD.L, XS.left - 0.2); edgeRun(0, RD.L, XS.fence - 0.2);
     edgeAcross(RS.front, XS.left - 0.2, XS.fence - 0.2); edgeAcross(RS.end, XS.left - 0.2, XS.fence - 0.2);
-
-    /* THE LAMPS (real models: episode 4 chapter 4's street lamp), each on the verge between the footway and the kerb, its
-       arm over the road; its light a painted pool on the ground and a glow at its head, sodium orange (never a light:
-       v9.4, v15.1). `lampK(i, k)` burns one low (the heavy places, the walk back) */
+    /* THE LAMPS: filled by roadBuild; `lampK(i, k)` burns one low (the heavy places, the walk back) */
     const LAMPS = [];
-    {
-      const list = [];
-      RS.lamps.forEach((s, i) => { const [x, z] = roadPos(s, 2.0), R = roadAt(s);
-        list.push({ x, y: 0, z, ry: Math.atan2(-R.tz, R.tx), s: 1 });
-        solidBox(0.24, 2.4, 0.24, x, 1.2, z);
-        const [hx, hz] = roadPos(s, 3.4), [px, pz] = roadPos(s, 1.6);
-        LAMPS.push({ s, i, x: hx, z: hz, k: 1,
-          pool: pool(px, 0.03, pz, 15, 15, 0xff9a3c, 0.42, { look: 'lamps', parent: gR }),
-          head: glow(hx, 7.0, hz, 1.5, 0xffb060, 0.95, 'lamps', gR) }); });
-      many('w4streetlamp', list, gR, 7.5);
-    }
     function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps');
       Lp.pool.m.opacity = Lp.pool.o0 * k * on; Lp.head.m.opacity = Lp.head.o0 * (0.25 + 0.75 * k) * on; }
-
-    /* THE ROAD'S TREES (real models: the rain tree), on the left verge and beyond the far kerb; THE TREE on the left verge
-       at RS.tree, its trunk 2.6 m from the footway's middle, its crown over the road (its stand-in until M4) */
-    {
-      const list = [], q = rng(54010);
-      for (const s of [40, 66, 100, 128, 190]) { const [x, z] = roadPos(s, XS.left + 0.5); list.push({ x, y: 0, z, ry: q() * 6.28, s: 0.9 + q() * 0.3 }); solidBox(0.7, 2.4, 0.7, x, 1.2, z); }
-      for (const s of [14, 34, 62, 94, 126, 150, 178, 204]) { const [x, z] = roadPos(s, XS.fence + 2.2); list.push({ x, y: 0, z, ry: q() * 6.28, s: 0.9 + q() * 0.4 }); }
-      many('e4raintree', list, gR, 9);
-      const [tx, tz] = roadPos(RS.tree, -2.6);
-      things.tree = have(WK.tree) ? place('tree', WK.tree, tx, 0, tz, faceIn(RS.tree), { parent: gR })
-                                  : place('tree', 'e4raintreehd', tx, 0, tz, 0.6, { parent: gR, h: 17 });
-      solidBox(1.6, 2.4, 1.6, tx, 1.2, tz);
-    }
-    /* THE BUS STOP, 99109 "Opp Govt Chalets" (the shelter a real model: episode 5 chapter 2's), on the verge by the kerb,
-       its back to the footway */
-    { const [x, z] = roadPos(RS.bus, 2.0); place('busstop', 'w52busstop', x, 0, z, faceIn(RS.bus) - Math.PI / 2, { parent: gR, solid: [4.3, 0.5, 2.4] }); }
 
     /* SET A, THE VILLAGE'S EDGE (a stand-in): the hawker centre's lit front across the footway's start, its roof edge, the
        paved ground before it. The tubes' light is its own (emissive) and a pool on the paving */
@@ -648,6 +610,7 @@
       if (at !== pocketW || !own.visible) { pocketW = at; gD.visible = at === 'D'; gR.visible = at === 'R'; }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
+      if (at === 'R') roadCull(_camW);                              // the road's far trees left undrawn (b_xroad.js)
     }
     /* (a hook let go only while it is the HEAD of the chain; dispose gives it back while it is the head: d_play.js; R50's
        code review of chapter 2, F1) */

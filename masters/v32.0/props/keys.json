@@ -1,0 +1,14 @@
+[
+ {
+  "group": "the road's trees, their far bodies",
+  "key": "w54rainfar",
+  "file": "w54rainfar.glb",
+  "note": "the road's rain trees past about 45 m: episode 4's rain tree (e4raintree) welded, its sheet's colours laid on its points, simplified to 6,652 triangles (tools/farbody.cjs; masters/v32.0/props/make.sh); unit height as the model is, no picture; never drawn near"
+ },
+ {
+  "group": "the road's trees, their far bodies",
+  "key": "w54angfar",
+  "file": "w54angfar.glb",
+  "note": "the road's angsanas past about 45 m: episode 4 chapter 4's angsana (w4angsana) the same way, 5,621 triangles; 11 m as the model is; never drawn near"
+ }
+]

@@ -172,7 +172,7 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
-      'p54ryan', 'p54jason',
+      'p54ryan', 'p54jason', 'w54rainfar', 'w54angfar',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
       'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'

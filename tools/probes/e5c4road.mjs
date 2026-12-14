@@ -1,0 +1,46 @@
+/* e5c4road.mjs (v32.0, CP5.1) · THE ROAD OF EPISODE 5 CHAPTER 4 PHOTOGRAPHED FROM WHERE A PLAYER STANDS: the chapter booted
+   to play (the walk in's start), the nine held where they stand (HIDE=1 hides them), the HUD hidden, and the eye stood at
+   each of a list of places by the road's own numbers: s (metres along), d (metres right of the footway's middle), the
+   turn from the road's own line toward the hospital (degrees, + to the right) and the tip (degrees, + up). The game's
+   own light: the night road and his torch (TORCH=0 switches it off). A phone's frame (390 x 844 at two pixels a point) or
+   DESK=1 a desktop's 1280 x 800. One picture a place, written as it is taken; every page error counted; the triangles
+   and draw calls of each frame printed (the engine draws twice a frame: the larger of its two counts).
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... [VIEWS="name:s:d:turn:tip,..."] OUT=<dir> sh tools/bslot.sh node tools/probes/e5c4road.mjs */
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+const OUT = process.env.OUT || '/tmp/e5c4road'; fs.mkdirSync(OUT, { recursive: true });
+const DESK = !!process.env.DESK, HIDE = !!process.env.HIDE, TORCH = process.env.TORCH !== '0';
+const DEF = 'start:23:0:0:-4,in40:40:0:14:-3,left60:60:0.6:-78:-8,down50:50:0:0:-58,road100:100:6.3:0:-3,stop:113:0.4:18:-2,stopside:124:-0.9:90:0,name:27:0.4:30:6,lampA:138:0:-6:-2,under:152:0:0:0,lampB:176:0:0:-3,back176:176:0:180:-2,far70:70:10.6:55:0,chalet:52:10.4:88:2,up100:100:0:0:38';
+const VIEWS = (process.env.VIEWS || DEF).split(',').map(v => { const [n, s, d, turn, tip] = v.split(':'); return { n, s: +s, d: +d, turn: +(turn || 0), tip: +(tip || 0) }; });
+const b = await chromium.launch(LAUNCH);
+const ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const p = await ctx.newPage(); const errs = [];
+p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+p.on('console', m => { if (m.type() === 'error' || /e5c4/.test(m.text())) errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); });
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const frames = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+await p.goto(PAGE + '?ch=e5c4', { waitUntil: 'load', timeout: 300000 });
+await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
+await p.evaluate(() => document.getElementById('startBtn').click());
+await toPlay(p, 900000);
+await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
+await sleep(3000);
+await p.addStyleTag({ content: '#hud, #objective, #stats, .soundBtn, #hint, #stick, #reticle, #caption, #sub, .cBtn { visibility: hidden !important; }' });
+await p.evaluate(([hide, torch]) => { const E = window.__enc, D = E.stage.dbg; for (const F of D.FOL) F.held = true;
+  D.IN.taught = true;                                              // (the walk in's instructions are not opened by a probe standing him along the road)
+  if (hide) for (const n in D.cast) { const Q = D.cast[n]; if (Q && Q.group) Q.group.visible = false; }
+  if (!torch && E.kit && E.kit.torchIsOn && E.kit.torchIsOn()) { const bt = document.getElementById('torchBtn'); if (bt) bt.click(); }
+  /* the frame's own count of what it drew, the larger of the engine's two draws a frame */
+  const R = E.renderer; if (R && R.info) { R.info.autoReset = R.info.autoReset; } }, [HIDE, TORCH]);
+for (const v of VIEWS) {
+  const r = await p.evaluate((v) => { const E = window.__enc, P = E.stage.plan, q = P.roadPos(v.s, v.d);
+    E.yaw.position.set(q[0], 1.62, q[1]); E.yaw.rotation.y = P.yawIn(v.s) - v.turn * Math.PI / 180; E.pitch.rotation.x = v.tip * Math.PI / 180;
+    return { x: +q[0].toFixed(1), z: +q[1].toFixed(1) }; }, v);
+  await frames(8); await sleep(900); await frames(3);
+  const info = await p.evaluate(() => { const R = window.__enc.renderer; return R && R.info ? { tris: R.info.render.triangles, calls: R.info.render.calls, geo: R.info.memory.geometries, tex: R.info.memory.textures } : null; });
+  const f = `${OUT}/${v.n}${DESK ? '-desk' : ''}.png`; await p.screenshot({ path: f });
+  console.log('shot', f.split('/').pop(), JSON.stringify(v), JSON.stringify(r), JSON.stringify(info));
+}
+console.log('ERRORS', errs.length); for (const e of errs.slice(0, 20)) console.log(' ', e);
+await b.close(); process.exit(errs.length ? 1 : 0);

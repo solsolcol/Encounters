@@ -148,6 +148,30 @@ building and measuring only. In the chapter since this day in place of their sta
   Jason: Walking 8.1, Long_Breathe_and_Look_Around 7.3 / 3.0, Talk_with_Hands_Open 8.8 / 2.6: within 2 cm of his zero.
   **Listening_Gesture 10.5 / 10.1: both forearms pressed into his shirt. NOT USED** (he listens in his stand); 3 credits
   that bought nothing: a stocky body should not have been given a take whose preview holds the arms against a slim one.
+  THE OTHER SEVEN, the same run (the deepest arm reading of each take, cm; a loose sleeve or a wide blouse reads as
+  "in", so a body's own stand is its zero; these are the bodies the chapter stands on that day, three of them stand-ins
+  until CP3.5's re-rigged devotees land, when they are read again):
+  Lily: stand 4.9 · Walking 11.4 · Idle_3 10.5 · Stand_and_Chat 9.2 · Talk_with_Right_Hand_Open 11.2 ·
+  Sitting_Answering_Questions 8.2 · Chair_Sit_Idle_M 12.2. Desmond: stand 2.6 · Walking 4.4 · Idle_3 2.0 ·
+  Listening_Gesture 6.2 · Stand_and_Chat 6.2 · Talk_with_Hands_Open 5.3 · Chair_Sit_Idle_M 13.1 · Run_02 7.8 · Run_03 7.3.
+  Benny's stand-in: Idle_3 13.8 · Listening 10.4 · Stand_and_Chat 13.2 · Talk 12.5 · Walking 12.4. Rose's: stand 11.4 ·
+  Walking 13.5 · Idle 10.8. Mei Ling's: Idle_3 8.5 · Listening 11.4 · Stand_and_Chat 12.1 · Talk 6.1 · Walking 11.0.
+  Ravi: Idle_3 13.7 · Listening 13.2 · Stand_and_Chat 15.0 · Talk 13.9 · Walking 14.6. Mala: Idle_3 12.5 · Listening
+  11.9 · Stand_and_Chat 14.7 · Talk 13.3 · Walking 14.2.
+  WHAT THIS SAYS AND DOES NOT: the lab counts every arm point inside the body's skin, seen or not; a film's own run
+  (e5c3arms.mjs over each film, M7) counts only what the lens can see, and is the pass. Lily's Walking is 6.5 cm over
+  her stand and both Chair_Sit takes are the hands-in-thighs take the last chapter lifted by code for itself alone:
+  both are looked at through each shot that shows them before M7 passes.
+- HOW FAR THE ARMS HANG FROM THE BODY IN EACH ONE'S STAND (14 Dec 2026, read in play at the road's start, each upper
+  arm's angle from straight down, left / right): Lily Idle_3 16 / 17 · Ryan Idle_4 16 / 14 · **Jason
+  Long_Breathe_and_Look_Around 28 / 21** · Desmond Idle_3 16 / 17 · Benny's stand-in 11 / 12 · Mei Ling's, Ravi, Mala 5 / 6
+  · Rose's 6 / 7. A person standing at ease hangs them within about 8. At 16 the line of nine reads as people holding
+  their arms off their sides, and I took it for the pose their bodies were made in when I first saw it in the road's
+  picture (a guard written on that guess was measured wrong and taken out: v9.0). It is how Meshy's Idle_3 and Idle_4 sit
+  on a broad body. NOT MENDED BY CODE (his rule: no code bends a body's arms outside episode 5 chapter 3's seats). WHEN
+  CREDITS LAND: other stands from Meshy's library are laid on Ryan, Jason, Lily and Desmond (3 credits each) and each is
+  picked by THIS measure (both arms within 10 of straight down, nothing through the body by the arm lab), before any
+  film is directed on them (the tracker's CP3.4).
 - Head turn in each take (`CH=e5c4 tools/probes/headturn.mjs`, the face against the body's own front): Ryan Idle_4 6 left
   to 9 right, tipped 6 to 25 down; Listening_Gesture 12 to 11, 18 down to 3 up; **Stand_and_Chat 32 to 65 to one side
   for the whole take** (it talks to someone beside him: where it is used his body is turned to make it up, or he speaks
