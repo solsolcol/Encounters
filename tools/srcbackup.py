@@ -39,7 +39,10 @@
 #   sha256sum -c M.txt
 import hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v30.0', 'v31.0']
+GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v30.0', 'v31.0', 'v32.0']
+# (v32.0, 14 Dec 2026) episode 5 chapter 4's people, all made here (Ryan and Jason, two made-up men: their reference
+# pictures, Meshy's models, rigs and takes, the face gate's pictures). The photographs of the real road, hospital and
+# tree studied for the place are in masters/v32.0/ref, not a source folder: never read here.
 # (v31.0, 10 Dec 2026) episode 5 chapter 3's people and things, all made here (Desmond, Pim and Lily, made-up people from
 # reference pictures made here; Meshy's hotel things, the bed among them; the town's and the sky's pictures, generated),
 # scanned as the first set was: no signed link, no key, no address; the only web addresses in it are the generators'
