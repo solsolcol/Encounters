@@ -693,6 +693,15 @@ the list that fits it, with its version.
   the work, v28.0; the end check's independent reviewer, v24.35; a blind reader's leads, R28/R30; the independent
   reader of a fact, v21.22), that checking is done by me and by the measures, never by a helper. A long job runs in the
   background as a command (a build, a probe, a deploy), never as an agent. (v29.0, R32; v30.0, R14)
+- e5c4 (14 Dec 2026: S1·19, the tree near Old Changi Hospital) IS PLANNED WITH ITS DIRECTION FIRST AND GOES LIVE ONCE, WHOLE
+  ("Write the full build plan for the next chapter including the overall creative direction and storytelling direction
+  as you recent chapter has been mostly substandard crap"; then his tap "Build it, show me when whole", of four choices,
+  R1 and R2 of docs/V32.0-E5C4-PLAN.md). A chapter's plan says how each scene should feel, look and sound, what each
+  scene is for, and how its game works as rules, BEFORE anything is built (its §4, §5, §9); the chapter is built from its
+  tracker, docs/V32.0-E5C4-BUILD.md, saved by commits at every checkpoint, and deployed for the first time only when
+  every scene is directed, voiced and scored, the game playable to every ending, and every check of its §17 has run
+  (each one a fault he found in e5c3), on a phone and a desktop. His stated exception to "deploy at once" for a NEW
+  chapter's first build; a fix or an ask on a chapter already live still goes out at once. (v32.0, R1/R2)
 - THERE IS ALWAYS MUSIC ("And i already complained before that this whole freaking chapter has no music, it is too silent ,
   where is the background music? There must always be some music at any point in this chapter. Seriously how many times must
   i say this", 12 Dec 2026, R56 of docs/V31.0-E5C3-PLAN.md; R26 before it): every moment of a chapter, play and film alike,
@@ -2003,11 +2012,14 @@ first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERAT
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 **e5c4, The Thing In The Tree** (S1·19, case seven: a night walk with ten devotees to the outside of Old Changi Hospital,
 the chant he now recognises clearing the path, "don't look, just walk" under a great tree, a devotee's fever and the holy
-water the next morning) is PLANNED, NOT BUILT: **docs/V32.0-E5C4-PLAN.md** (written 14 Dec 2026 at his R77 of e5c3's plan,
-his R1 there: the creative direction, the storytelling direction, an account of what made e5c3 poor and what changes, every
-scene and ending line by line, the play with three options for the walk back, the checks that run before its first live
-build). Its picks were put to him as taps the same day; nothing is built before his yes (v21.30). On his yes: the tracker
-docs/V32.0-E5C4-BUILD.md first, the parts in masters/v32.0/parts, and ONE first deploy of the whole chapter (its §18).
+water the next morning) is BEING BUILT from 14 Dec 2026, NOT LIVE UNTIL IT IS WHOLE. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
+of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
+every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
+built as written and shown to him ONCE, whole; the four answers kept; the walk back's game KEEP THEM WALKING; the lesson
+card *amanasikāra* (MN 20); two new men, Jason and Ryan. Until its M10 nothing of e5c4 is deployed: anything else that
+must go live first is built from the last released tree in a worktree (v21.32), never with a half-made chapter in the
+run. **`src/chapters/e5/e5c4.js` will be GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js.
 
 ### Docs every session uses
 
