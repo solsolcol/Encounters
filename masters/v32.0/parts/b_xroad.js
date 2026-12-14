@@ -316,11 +316,11 @@
 
       /* ---- HIS SIDE: the footway's slabs; the kerbside verge; the left verge under the old trees; the bus stop's
          hardstanding (the verge paved for the stop's length) */
-      ribbon(mFootW, L0, L1, -XS.foot, XS.foot, 0);
-      ribbon(mVerge, L0, 114, XS.foot, XS.kerb - 0.15, 0); ribbon(mVerge, 134, L1, XS.foot, XS.kerb - 0.15, 0);
+      ribbon(mFootW, VIL54.fore, L1, -XS.foot, XS.foot, 0);                                      // (from where the forecourt's pavers end: b_zvillage.js)
+      ribbon(mVerge, VIL54.fore, 114, XS.foot, XS.kerb - 0.15, 0); ribbon(mVerge, 134, L1, XS.foot, XS.kerb - 0.15, 0);
       ribbon(mFootW, 114, 134, XS.foot, XS.kerb - 0.15, 0, 0, { u0: 2.4 });
-      ribbon(mVerge, L0, L1, -5.2, -XS.foot, 0);
-      ribbon(mLawn, L0, B0, -34, -5.2, 0, 0, { step: 4 });                                       // behind the village's edge, until CP5.3 builds it
+      ribbon(mVerge, VIL54.fore, L1, -5.2, -XS.foot, 0);
+      ribbon(mLawn, VIL54.fore, B0, -44, -5.2, 0, 0, { step: 2 });                                // the lawn between the forecourt and the bank's start
 
       /* ---- THE OPEN DRAIN at the bank's foot, and its railing: a coping each side, two walls, a wet bed; green pipe rails
          on posts every 2.4 m along its near side, as the drains by this island's footways have them */
@@ -357,8 +357,10 @@
           many('w5shrub', sh, gR, 1.5, keep(0.4)); many('e4banana', ba, gR, 4, keep(0.4)); many('e4palm2far', pa, gR, 6, keep(0.36)); } }
       /* (the two walls of forest stop where the hill's own slope opens to the road, and stand again round the bend past
          it; between them the hill's trees are its own: b_yhill.js) */
-      for (const [a, b] of [[B0 - 6, 186], [234, 258]]) ribbon(wallA, a, b, -12.3, -12.3, 2.2, 12.2, { step: 2, swap: true, flip: true });
-      for (const [a, b] of [[B0 - 10, 186], [234, 258]]) ribbon(wallB, a, b, -19, -19, 2.2, 18.2, { step: 2, swap: true, flip: true });
+      /* (both walls begin where the bank does: begun 6 and 10 m sooner, they stood in the air over the village's forecourt.
+         Two real trees stand before their cut ends there: below) */
+      for (const [a, b] of [[B0, 186], [234, 258]]) ribbon(wallA, a, b, -12.3, -12.3, 2.2, 12.2, { step: 2, swap: true, flip: true });
+      for (const [a, b] of [[B0, 186], [234, 258]]) ribbon(wallB, a, b, -19, -19, 2.2, 18.2, { step: 2, swap: true, flip: true });
       /* (each end of those two walls beside the hill, and their last end round the bend, stands behind a clump that
          rises from nothing at both its sides, as the chalets' far wall's ends do: seen from the stair's foot on a
          desktop's wide frame, the walls' ends stood on the hill's flanks as three dark slabs with straight sides, 14 Dec
@@ -368,15 +370,24 @@
       /* ---- THE CHALETS' SIDE: the far verge; the chain-link on its posts with a top rail; the clipped hedge behind it;
          the lawn; three chalets; a far wall of trees, open to the sea between s 96 and 112 */
       ribbon(mVerge, L0, L1, XS.far + 0.15, 11.75, 0, 0, { u0: 1.1 });
-      ribbon(mMesh, L0, L1, XS.fence, XS.fence, 0.04, 1.84, { step: 3, swap: true });
+      ribbon(mMesh, VIL54.park, L1, XS.fence, XS.fence, 0.04, 1.84, { step: 3, swap: true });
       { let prev = null;
-        for (let s = L0; s <= L1 + 1e-6; s += 3) { const p = at3(s, XS.fence);
+        for (let s = VIL54.park; s <= L1 + 1e-6; s += 3) { const p = at3(s, XS.fence);
           bar(mPost, [p[0], 0, p[2]], [p[0], 1.92, p[2]], 0.03, 6);
           if (prev) bar(mPost, [prev[0], 1.86, prev[2]], [p[0], 1.86, p[2]], 0.02, 6);
           prev = p; } }
-      ribbon(mHedgeW, L0, L1, 11.75, 11.75, 0, 1.9, { swap: true });
-      ribbon(mHedgeW, L0, L1, 11.75, 12.75, 1.9, 1.9);
-      ribbon(mLawn, L0, L1, 12.75, 46, 0, 0, { step: 6 });
+      ribbon(mHedgeW, VIL54.park, L1, 11.75, 11.75, 0, 1.9, { swap: true });
+      ribbon(mHedgeW, VIL54.park, L1, 11.75, 12.75, 1.9, 1.9);
+      ribbon(mLawn, VIL54.park, L1, 12.75, 46, 0, 0, { step: 6 });
+      /* (the chalets' boundary turns the corner where the village's car park ends, CP5.3: the fence and its hedge run back
+         from the road along the car park's end to the far trees) */
+      { const s = VIL54.park; let prev = null;
+        for (let d = XS.fence; d <= 46 + 1e-6; d += 2.9) { const p = at3(s, d); bar(mPost, [p[0], 0, p[2]], [p[0], 1.92, p[2]], 0.03, 6);
+          if (prev) { bar(mPost, [prev[0], 1.86, prev[2]], [p[0], 1.86, p[2]], 0.02, 6); quad(mMesh, [prev[0], 0.04, prev[2]], [p[0], 0.04, p[2]], [p[0], 1.84, p[2]], [prev[0], 1.84, prev[2]], 0, 0); }
+          prev = p; }
+        const a = at3(s + 0.55, 11.75), b = at3(s + 0.55, 46), c = at3(s + 1.55, 46), e = at3(s + 1.55, 11.75);
+        quad(mHedgeW, [a[0], 0, a[2]], [b[0], 0, b[2]], [b[0], 1.9, b[2]], [a[0], 1.9, a[2]]);                       // its face to the car park
+        quad(mHedgeW, [a[0], 1.9, a[2]], [b[0], 1.9, b[2]], [c[0], 1.9, c[2]], [e[0], 1.9, e[2]]); }
       chalet54(MC, 46, 25, 12, 7, { lit: -2.0 }); chalet54(MC, 84, 27, 11, 7); chalet54(MC, 118, 24.5, 12, 7, { lit: 3.4 });
       for (const [a, b] of [[L0 - 8, 90], [114, L1 + 8]]) ribbon(wallC, a, b, 46, 46, 0, 13, { step: 6, swap: true });
       /* each end of that wall stands behind a clump that rises from nothing at both its sides (its picture one clump wide,
@@ -466,7 +477,10 @@
       /* (and two past the hill, on the inside of the bend, where the road goes out of sight: CP5.2) */
       for (const [s, d, k, rHd] of [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'], [133, -3.6, 'r'], [181, -4.6, 'a'], [191, -3.4, 'r', 10], [238, -3.6, 'r', 10], [258, -4.2, 'a']])
         tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 11.5 + q() * 2.5 : 1.25 + q() * 0.25, k === 'r' ? 0.8 : 0.7, k === 'r' ? 'e4raintreehd' : null, rHd || 16);
-      for (const [s, d, k] of [[20, 15, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r']])
+      /* (two at the forecourt's down-road edge, before the forest's two walls begin, CP5.3: each its lighter model only;
+         the opening's eye stands 5 m from them, looking the other way until its last turn) */
+      tree('e4raintree', 15, -9.4, 12.5, 0, null); tree('w4angsana', 16.5, -17.5, 1.35, 0, null);
+      for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r']])
         tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
       /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
          seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands

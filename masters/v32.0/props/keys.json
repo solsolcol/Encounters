@@ -10,5 +10,35 @@
   "key": "w54angfar",
   "file": "w54angfar.glb",
   "note": "the road's angsanas past about 45 m: episode 4 chapter 4's angsana (w4angsana) the same way, 5,621 triangles; 11 m as the model is; never drawn near"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54stalla",
+  "file": "w54stalla.webp",
+  "note": "the hawker centre's stalls, the row's first four: a picture made for it (masters/v32.0/props/PROMPTS.txt), its four boards' words drawn here (props/stallboards.py): NASI LEMAK, fishball noodle, economy rice, desserts; no real stall's name; 2240 x 960"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54stallb",
+  "file": "w54stallb.webp",
+  "note": "the row's other four stalls, the same way: mixed vegetable rice, wanton mee, NASI PADANG, coffee and tea; 2240 x 960"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54hawkname",
+  "file": "w54hawkname.webp",
+  "note": "the centre's own name on the board over its front, English over Chinese (drawn by props/stallboards.py: a real place keeps its real name, no authority's mark); 2208 x 240"
+ },
+ {
+  "group": "the village's edge: the car park's cars",
+  "key": "w54carfar",
+  "file": "w54carfar.glb",
+  "note": "a parked car in the car park's far row, never nearer than 17 m: episode 4 chapter 1's sedan (e4sedanfar, 30,502 triangles) welded, its sheet's colours on its points, 4,194 triangles (tools/farbody.cjs --smooth; props/make.sh)"
+ },
+ {
+  "group": "the village's edge: the car park's cars",
+  "key": "w54suvfar",
+  "file": "w54suvfar.glb",
+  "note": "the same of episode 4 chapter 1's SUV (e4suvfar, 30,363 triangles): 4,186 triangles"
  }
 ]

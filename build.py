@@ -1062,6 +1062,13 @@ ASSETS = {
     # e5c4 (props): the road's trees, their far bodies
     'w54rainfar':   ('assets/w54rainfar.glb', True, False),     # the road's rain trees past about 45 m: episode 4's rain tree (e4raintree) welded, its sheet's colours laid on its points, simplified to 6,652 triangles (tools/farbody.cjs; masters/v32.0/props/make.sh); unit height as the model is, no picture; never drawn near
     'w54angfar':    ('assets/w54angfar.glb', True, False),     # the road's angsanas past about 45 m: episode 4 chapter 4's angsana (w4angsana) the same way, 5,621 triangles; 11 m as the model is; never drawn near
+    # e5c4 (props): the village's edge: its pictures
+    'w54stalla':    ('assets/w54stalla.webp', True, False),     # the hawker centre's stalls, the row's first four: a picture made for it (masters/v32.0/props/PROMPTS.txt), its four boards' words drawn here (props/stallboards.py): NASI LEMAK, fishball noodle, economy rice, desserts; no real stall's name; 2240 x 960
+    'w54stallb':    ('assets/w54stallb.webp', True, False),     # the row's other four stalls, the same way: mixed vegetable rice, wanton mee, NASI PADANG, coffee and tea; 2240 x 960
+    'w54hawkname':  ('assets/w54hawkname.webp', True, False),     # the centre's own name on the board over its front, English over Chinese (drawn by props/stallboards.py: a real place keeps its real name, no authority's mark); 2208 x 240
+    # e5c4 (props): the village's edge: the car park's cars
+    'w54carfar':    ('assets/w54carfar.glb', True, False),     # a parked car in the car park's far row, never nearer than 17 m: episode 4 chapter 1's sedan (e4sedanfar, 30,502 triangles) welded, its sheet's colours on its points, 4,194 triangles (tools/farbody.cjs --smooth; props/make.sh)
+    'w54suvfar':    ('assets/w54suvfar.glb', True, False),     # the same of episode 4 chapter 1's SUV (e4suvfar, 30,363 triangles): 4,186 triangles
     # <<< e5c4 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1256,7 +1263,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
-           'p54ryan', 'p54jason', 'w54rainfar', 'w54angfar',
+           'p54ryan', 'p54jason', 'w54rainfar', 'w54angfar', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54carfar',
+           'w54suvfar',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

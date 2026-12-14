@@ -74,6 +74,9 @@
   /* ACROSS IT (d): the footway 2.4 m wide; a grass verge on each side of it; the kerb; two lanes; the far kerb and verge;
      the chalets' fence and hedge. He may walk from the left verge's edge to the far verge (the road is a quiet one) */
   const XS = { foot: 1.2, left: -3.0, kerb: 2.8, road: 7.0, far: 9.8, fence: 11.2 };
+  /* THE VILLAGE'S EDGE (b_zvillage.js, CP5.3): the forecourt's pavers run from the hall's front to `fore`, where the
+     footway's slabs and the verges begin; across the road the car park runs to `park`, where the chalets' fence begins */
+  const VIL54 = { fore: 12, park: 34 };
   const WORLD_AT = {
     spawn: { s: RS.spawn, d: 0 },
     ask: { s: RS.ryan, d: -0.2 },
@@ -94,7 +97,9 @@
     w52bin: "the wheeled bin behind the bus stop: episode 5 chapter 2's back-lane bin, a generic 240-litre one with no crest or words",
     w5shrub: "the bushes gone wild along the bank's drain: episode 4 chapter 5's ixora (its estate's beds), a roadside shrub of this island",
     e4banana: "the banana clumps on the hospital's bank: episode 4 chapter 1's banana tree (his own model, credited there)",
-    e4palm2far: "the palms at the top of the bank under the forest's edge: episode 4 chapter 1's second palm, its lighter form"
+    e4palm2far: "the palms at the top of the bank under the forest's edge: episode 4 chapter 1's second palm, its lighter form",
+    e4sedanfar: "the taxi waiting at the village's stand (and, made lighter by tools/farbody.cjs as w54carfar, the cars in the car park's far row): episode 4 chapter 1's sedan, its lighter file, as episode 5 chapter 2's taxis were",
+    e4moto: "the two motorbikes parked on the hawker centre's forecourt: episode 4 chapter 1's motorbike (and episode 5 chapter 2's coffee shop's), a small commuter bike with no maker's mark"
   };
   /* WHAT STANDS IN UNTIL ITS OWN MODEL LANDS (the tracker's M4): THE TREE is episode 4 chapter 1's yard rain tree drawn
      large, a real tree (never one built in code: v24.20), until the old fig made for this chapter is in the build */
@@ -364,12 +369,10 @@
     const mHedge = M({ map: wPic(wPaint('#243020', 54004, 220, 0.05), 1.4, 1.4), roughness: 1 });
     const mPave = M({ map: wPic(wTiles(256, 256, 4, 4, [128, 124, 116], '#4c4a46', 54005, 0.1, 8), 1.0, 1.0), roughness: 0.85 });
     const mWallWhite = M({ map: wPic(wWeather('#cfc8b8', 54006), 3.0, 3.0), roughness: 0.9 });
-    const mRoofDark = M({ color: 0x2a2624, roughness: 0.9 });
     const mRust = M({ color: 0x5a3a26, roughness: 0.8, metalness: 0.3 });
     const mStep = M({ map: wPic(wConcrete(54007), 1.2, 1.2), roughness: 0.92 });
     const mFenceWire = M({ color: 0x4a4e4c, roughness: 0.7, metalness: 0.4 });
     const mBoardBlue = M({ color: 0x1c3e8a, roughness: 0.5, emissive: 0x040a18 });
-    const mFront = M({ color: 0xfff4e0, roughness: 0.9, emissive: 0xfff0d8, emissiveIntensity: 0.55 });
     const mNightWin = B({ color: 0x05060a });
     /* the road at night is painted darker than a day's (the scene's light is one for the whole chapter: a film set painted
        at half the brightness wanted, CLAUDE.md) */
@@ -531,17 +534,9 @@
     function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps');
       Lp.pool.m.opacity = Lp.pool.o0 * k * on; Lp.head.m.opacity = Lp.head.o0 * (0.25 + 0.75 * k) * on; }
 
-    /* SET A, THE VILLAGE'S EDGE (a stand-in): the hawker centre's lit front across the footway's start, its roof edge, the
-       paved ground before it. The tubes' light is its own (emissive) and a pool on the paving */
-    {
-      const a = roadPos(RS.front - 1.2, XS.left - 6), b = roadPos(RS.front - 1.2, XS.fence + 2);
-      quad(mFront, [a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], 3.4, b[1]], [a[0], 3.4, a[1]], 0, 0);
-      quad(mRoofDark, [a[0], 3.4, a[1]], [b[0], 3.4, b[1]], [b[0], 4.6, b[1] - 1.6], [a[0], 4.6, a[1] - 1.6], 0, 0);
-      strip(mPave, 0, 16, XS.left, XS.kerb, 0.005);
-      flush(gR);
-      const [px, pz] = roadPos(RS.ring, 0);
-      pool(px, 0.04, pz, 22, 20, 0xfff0d8, 0.4, { look: 'tubes', parent: gR });
-    }
+    /* SET A, THE VILLAGE'S EDGE: built in its own part, b_zvillage.js (CP5.3: the hawker centre's hall, its forecourt, the
+       road on to the village's street, the car park and the taxi stand). M1's stand-in stood here until 14 Dec 2026: a lit
+       quad, a roof's edge, a strip of paving and one pool of light */
     /* SET C, THE HILL'S FOOT: built in its own part, b_yhill.js (CP5.2); its two measures are kept here, where the films
        and the stage's plan read them (the fence is at the TOP: docs/research/V32.0-CHANGI.md 5) */
     const HILLTOP = { rise: 11, run: 24 };
@@ -590,6 +585,7 @@
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       if (at === 'R') roadCull(_camW);                              // the road's far trees left undrawn (b_xroad.js)
       if (at === 'R') hillTick(cam);                                // the board on the hill's fence answers his torch (b_yhill.js)
+      if (at === 'R') villageTick(_camW);                           // the village's fans and its crossing's beacons (b_zvillage.js)
     }
     /* (a hook let go only while it is the HEAD of the chain; dispose gives it back while it is the head: d_play.js; R50's
        code review of chapter 2, F1) */

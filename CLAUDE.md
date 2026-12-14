@@ -702,6 +702,33 @@ the list that fits it, with its version.
   every scene is directed, voiced and scored, the game playable to every ending, and every check of its §17 has run
   (each one a fault he found in e5c3), on a phone and a desktop. His stated exception to "deploy at once" for a NEW
   chapter's first build; a fix or an ask on a chapter already live still goes out at once. (v32.0, R1/R2)
+- A CHAPTER'S GAME IS A KNOWN, LOVED GAME MADE THE CHAPTER'S OWN ("Im asking you to consider all kinds of game genres and how
+  you can adapt it to this chapter. So far we had a counterstrike fps in the army chapter, we had final fantasy, what else
+  can you think of"; "And we also had a guitar hero like game in the darren chapter. See how creative i am at thinking of
+  these fun ideas?"; before them: "unique, fun, and creative with super high production quality and cinematic feel ...
+  an entirely new minigame gameplay that will amaze and impress players", 14 Dec 2026, R8, R9 and R11 of
+  docs/V32.0-E5C4-PLAN.md, after four games invented from nothing were put to him: "These are all crap"). A chapter's
+  main game starts from a GENRE players already love (his three: a first-person shooter for the range, a party battle for
+  the nine Prai, a note-highway rhythm game for the tug of war) and is fitted to the story, never a mechanic invented
+  from nothing; the breadth of genres is considered and the strongest put to him; it is then built as a mode of its own
+  at the standard of episode 4 chapter 5's fight (its lens, HUD, effects, sound, film moments). (v32.0, R8/R9/R11)
+- A CHOICE PUT TO HIM IS ONE QUESTION AT A TIME, AND A LONG ANSWER IS ASKED AS AN ORDINARY MESSAGE ("I typed so much, why
+  did it disappear", 14 Dec 2026, R14: twelve genres were put to him as three questions in one choice; one tick came
+  back and nothing of the long answer he typed into it). Taps are for a pick among a few short options; where he is
+  likely to write (his own idea, a design, a correction), he is asked to write it as a normal message, which is saved
+  the moment it arrives. Never three questions in one choice. (v32.0, R14)
+- A REAL PLACE THE STORY GOES TO LOOKS EXACTLY LIKE THE REAL THING ("When you actually get to the old changi hospital part,
+  it needs to look exactly like the real thing, not only the outside but also the inside, if the gameplay involves being
+  inside the building, it needs to look exactly like it", 14 Dec 2026, R7): v26.0's standard for his own photographs
+  holds for a real place he has no photographs of, with public photographs as the measure (described with their
+  sources, never committed): each view the game has of it is taken again in the game from where the real one was taken
+  and laid beside it, full size, every difference closed or put to him; a part played inside is held to the same. (v32.0, R7)
+- THE OUTDOORS IS A FINISHED PLACE BEFORE IT IS CALLED ONE ("Do you see how incomplete your road and outdoor environment
+  looks like", 14 Dec 2026, R6, of a road I had written down as reading "as a real night road"): an outdoor set is
+  photographed every 20 m in four directions on a phone and a desktop and read against a WRITTEN LIST of what the real
+  kind of place has (its sky, its far lights and depth on every side, its small street things, its plants' quality
+  close up, how its night is lit); what is missing is listed in the tracker and built; nothing is called real from a
+  few chosen views. (v32.0, R6)
 - THERE IS ALWAYS MUSIC ("And i already complained before that this whole freaking chapter has no music, it is too silent ,
   where is the background music? There must always be some music at any point in this chapter. Seriously how many times must
   i say this", 12 Dec 2026, R56 of docs/V31.0-E5C3-PLAN.md; R26 before it): every moment of a chapter, play and film alike,

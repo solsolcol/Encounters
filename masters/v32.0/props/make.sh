@@ -11,3 +11,13 @@ set -e
 # the model itself everywhere nearer, the rain tree's fuller model for the one he stands by.
 node tools/farbody.cjs assets/e4raintree.glb assets/w54rainfar.glb 7000
 node tools/farbody.cjs assets/w4angsana.glb assets/w54angfar.glb 6000
+
+# ---- THE VILLAGE'S EDGE (14 Dec 2026; the tracker's CP5.3)
+# The hawker centre's row of stalls is two pictures of four stalls each (PROMPTS.txt: made with every signboard blank,
+# kept on the working machine under src/place, never committed); stallboards.py draws each board's words here (plain
+# food words in English, Chinese and Malay, no real stall's name) and the centre's own name board.
+python3 -I masters/v32.0/props/stallboards.py
+# The car park's far row: light bodies of the game's sedan and SUV, drawn only from 17 m and more (b_zvillage.js). The
+# full files are 30,000 triangles each: eight parked cars would be 240,000 triangles of a frame for things half lit.
+node tools/farbody.cjs assets/e4sedanfar.glb assets/w54carfar.glb 4200 0.03 --smooth
+node tools/farbody.cjs assets/e4suvfar.glb assets/w54suvfar.glb 4200 0.03 --smooth
