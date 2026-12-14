@@ -111,7 +111,7 @@
        one side. Ahead, the torch pools on the road stop moving, one by one. The chant stops. THE ONLY CUT OF THE SCENE: from
        above, through leaves, straight down at Ryan's upturned face, small, looking into the lens. Three seconds. Back to his
        eyes. Play takes it there, the question open */
-    const TURNAT = (() => { const A = stationAt(STATION.turn.at), [rx, rz] = roadPos(STATION.turn.ryan.s, STATION.turn.ryan.d), [tx, tz] = roadPos(RS.tree, -2.6);
+    const TURNAT = (() => { const A = stationAt(STATION.turn.at), [rx, rz] = roadPos(STATION.turn.ryan.s, STATION.turn.ryan.d), [tx, tz] = roadPos(RS.tree, RS.treeD);
       return { A, ryan: { x: rx, z: rz, ry: Math.atan2(tx - rx, tz - rz) } }; })();
     function turnF(t) {
       lineF(LINE.back.filter(n => n !== 'ryan'), STATION.turn.line.s, STATION.turn.line.dir, t);

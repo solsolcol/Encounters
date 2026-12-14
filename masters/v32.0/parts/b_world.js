@@ -78,7 +78,7 @@
     heavy: [[70, 78], [100, 110], [HE(182), HE(190)]],// the stretches the three heavy places fall in (their spots seeded: c_play.js)
     plane: 90,                                // the plane comes in low
     bus: 124,                                 // bus stop 99109, "Opp Govt Chalets"
-    lampA: 118, ryan: 126.5, tree: 136, limb: [128, 145], lampB: 154,
+    lampA: 118, ryan: 126.5, tree: 136, treeD: -5.0, limb: [128, 145], lampB: 154,
     bend: HE(172),
     hill: HE(198),                            // the hill's foot comes to the footway: THE FENCE's film begins as he reaches it
     stair: HE(206),                           // the long stair's foot
@@ -103,10 +103,8 @@
   /* the models of the game the place stands, and why each is the thing itself (each of episodes 4 and 5: `reuse` stays
      empty). A tree and a lamp are real models (v24.20), never built in code */
   const WORLD_REUSE = {
-    e4raintree: "the rain trees along Netheravon Road (its real trees are old rain trees): episode 4 chapter 1's rain tree, the wide low umbrella",
     w4streetlamp: "the road's street lamps, a grey pole and a head on its arm: episode 4 chapter 4's estate lamp, a Singapore street lamp there and here",
     w52busstop: "the bus stop's shelter at stop 99109: episode 5 chapter 2's Singapore bus shelter, its pole and panel this stop's own",
-    w4angsana: "the angsanas between the road's rain trees: episode 4 chapter 4's estate shade tree (and episode 5 chapter 2's Sims Avenue), the roadside tree of this island",
     w52bin: "the wheeled bin behind the bus stop: episode 5 chapter 2's back-lane bin, a generic 240-litre one with no crest or words",
     w5shrub: "the bushes gone wild along the bank's drain: episode 4 chapter 5's ixora (its estate's beds), a roadside shrub of this island",
     e4banana: "the banana clumps on the hospital's bank: episode 4 chapter 1's banana tree (his own model, credited there)",
@@ -117,15 +115,18 @@
   /* WHAT STANDS IN UNTIL ITS OWN MODEL LANDS (the tracker's M4): THE TREE is episode 4 chapter 1's yard rain tree drawn
      large, a real tree (never one built in code: v24.20), until the old fig made for this chapter is in the build */
   const WORLD_STANDINS = {
-    e4raintreehd: "stands for THE TREE (the old fig, w54tree, the tracker's M4) until its model lands: episode 4 chapter 1's yard rain tree, drawn 19 m tall; and it is the road's rain trees' own fuller body, drawn where he walks beside them (b_xroad.js)"
   };
+  /* (THE TREE's own model is in the build since 14 Dec 2026, w54tree, and the road's trees are this chapter's own since
+     the same day (w54rain, w54ang, each in three bodies: b_xroad.js): episode 4's rain tree, its yard's fuller one and
+     episode 4 chapter 4's angsana are no longer loaded by this chapter. If the fig's file failed to land, the road's own
+     rain tree would stand large at its place: v4.7, a failed download costs a nicer prop, never the chapter) */
   for (const k of Object.keys(WORLD_REUSE).concat(Object.keys(WORLD_STANDINS))) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE, WORLD_STANDINS);
   Object.assign(DATA.placeholders, WORLD_STANDINS);
   /* THE CHAPTER'S OWN THINGS (the tracker's M4 and M5), by the keys they land under (masters/v32.0/props/keys.json; keys.py
      adds a landed one to `assets`): each stood at its place now, drawn the moment its file is in the build, so nothing
      moves when it lands (v4.7). A key not made yet is simply never drawn (v21.16) */
-  const WK = { tree: 'w54tree' };
+  const WK = { tree: 'w54tree', treeFar: 'w54treefar' };
 
   function build(ctx) {
     /* ================================================================ THE MACHINERY, COPIED (masters/v32.0/assemble.py

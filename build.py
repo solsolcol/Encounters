@@ -1064,9 +1064,13 @@ ASSETS = {
     'p54gredlady':  ('assets/p54gredlady.glb', True, False),     # the lady in red (NEW): Meshy's model at 30,000 on its own rig; Walking (her still stands are its frames), Zombie_Scream, Hit_Reaction, BeHit_FlyUp
     'p54gsoldier':  ('assets/p54gsoldier.glb', True, False),     # the headless soldier (NEW): Meshy's model at 30,000 on its own rig, HIS HEAD TAKEN OFF HERE by his skin (tools/behead.mjs); a plain 1940s field uniform, no mark of any army; Walking, Running, Shot_and_Fall_Backward, Hit_Reaction, and two written ones, March and Grab
     'p54gsoldierfar':('assets/p54gsoldierfar.glb', True, False),     # the same soldier from Meshy's remesh at 12,000 (9,498 with the head off), for a file of them at a distance; the same takes
-    # e5c4 (props): the road's trees, their far bodies
-    'w54rainfar':   ('assets/w54rainfar.glb', True, False),     # the road's rain trees past about 45 m: episode 4's rain tree (e4raintree) welded, its sheet's colours laid on its points, simplified to 6,652 triangles (tools/farbody.cjs; masters/v32.0/props/make.sh); unit height as the model is, no picture; never drawn near
-    'w54angfar':    ('assets/w54angfar.glb', True, False),     # the road's angsanas past about 45 m: episode 4 chapter 4's angsana (w4angsana) the same way, 5,621 triangles; 11 m as the model is; never drawn near
+    # e5c4 (props): the road's trees (CP5.1b; his R6): this chapter's own, each in three bodies
+    'w54rainfar':   ('assets/w54rainfar.glb', True, False),     # the road's rain trees past about 45 m (and the hill's and the village's far ones): w54rainhd welded, its sheet's colours laid on its points, simplified to 6,280 triangles (tools/farbody.cjs; masters/v32.0/props/make.sh); unit height as the model is, no picture; never drawn near
+    'w54angfar':    ('assets/w54angfar.glb', True, False),     # the road's angsanas past about 45 m: w54anghd the same way, 5,542 triangles; 11 m as the model is; never drawn near
+    'w54rain':      ('assets/w54rain.glb', True, False),     # the road's RAIN TREE (NEW, 14 Dec 2026): a checked reference picture, then Meshy's image-to-3D and its remesh at 20,000 (masters/v32.0/props/PROMPTS.txt, make.sh): the wide low umbrella of this road's real trees; unit height (the road sizes each), the bole on the origin; drawn from about 16 to 45 m
+    'w54rainhd':    ('assets/w54rainhd.glb', True, False),     # the same rain tree, Meshy's remesh at 60,000: drawn for the one he walks beside (within about 16 m)
+    'w54ang':       ('assets/w54ang.glb', True, False),     # the road's ANGSANA (NEW, 14 Dec 2026), made the same way: a tall rounded dome, its branch tips drooping; Meshy's remesh at 20,000; 11 m as the model is, the bole on the origin
+    'w54anghd':     ('assets/w54anghd.glb', True, False),     # the same angsana, Meshy's remesh at 60,000: drawn for the one he walks beside
     # e5c4 (props): the village's edge: its pictures
     'w54stalla':    ('assets/w54stalla.webp', True, False),     # the hawker centre's stalls, the row's first four: a picture made for it (masters/v32.0/props/PROMPTS.txt), its four boards' words drawn here (props/stallboards.py): NASI LEMAK, fishball noodle, economy rice, desserts; no real stall's name; 2240 x 960
     'w54stallb':    ('assets/w54stallb.webp', True, False),     # the row's other four stalls, the same way: mixed vegetable rice, wanton mee, NASI PADANG, coffee and tea; 2240 x 960
@@ -1078,6 +1082,9 @@ ASSETS = {
     'w54pocong':    ('assets/w54pocong.glb', True, False),     # the pocong (NEW): Meshy's model, its remesh at 24,000, 1.86 m with its tuft; NOT rigged: one bound column, moved whole by the game
     # e5c4 (props): the night's sky
     'w54sky':       ('assets/w54sky.webp', True, False),     # the chapter's night sky (CP5.4): a picture made for it (masters/v32.0/props/PROMPTS.txt: the night over the north-east coast, nothing but sky), toned for the game's night by props/sky.py (the glow at its foot a city's sodium haze); laid twice round a dome, the second time mirrored (b_zzsky.js); 2240 x 960
+    # e5c4 (props): THE TREE (the tracker's M4)
+    'w54tree':      ('assets/w54tree.glb', True, False),     # THE TREE (NEW): a very old fig, made for this chapter (a checked reference picture, then Meshy's image-to-3D and its remesh at 120,000: masters/v32.0/props/PROMPTS.txt, make.sh). Meshy made it from one side view, so it came 19.5 m wide and 5.8 m deep, a fan; mended here at no credits by tools/treecross.mjs: the model whole, and its own crown again turned 97 degrees about the trunk (212,368 triangles); 19 m tall, the bole on the origin, +x its long low limb
+    'w54treefar':   ('assets/w54treefar.glb', True, False),     # THE TREE past 70 m: w54tree welded, its sheet's colours laid on its points, simplified to 13,795 triangles (tools/farbody.cjs; props/make.sh); never drawn near
     # <<< e5c4 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1273,7 +1280,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
            'p54ryan', 'p54jason', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar',
-           'w54angfar', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky',
+           'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname',
+           'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

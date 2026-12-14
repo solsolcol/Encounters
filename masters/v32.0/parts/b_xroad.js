@@ -269,6 +269,10 @@
       /* (the bank, its drain and its plants run from the village to where the hill rises, B0 to B1, and again past it
          round the bend, C0 to C1; the hill between them is CP5.2's: b_yhill.js) */
       const q = rng(54100), B0 = 18, B1 = HE(184), C0 = HE(232), C1 = HE(262), BANKS = [[B0, B1], [C0, C1]];
+      /* (THE TREE's roots lie across the drain's line, 7 m of them: the trench goes into a pipe each side of them, a
+         headwall at each end as at the bank's own ends, its railing stops there, and the verge runs on to the bank's
+         foot between) */
+      const TG0 = RS.tree - 5.6, TG1 = RS.tree + 5.6, DRAINS = [[B0, TG0], [TG1, B1], [C0, C1]];
       const RD0 = XS.kerb + 0.03, RD1 = XS.far - 0.03, MID = (XS.kerb + XS.far) / 2;
       const night = (m, k = 0.6) => { m.color.multiplyScalar(k); return m; };
       /* (painted darker than a day's: the scene's light is one for the whole chapter and the torch adds to it) */
@@ -292,6 +296,10 @@
       const wallC = B({ map: wPic(wTreeWall54(54114, 54), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const wallEndB = B({ map: wPic(wTreeClump54(54117), 12, 21), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
+      /* (a wall's picture is laid once up its height and many times along it: laid to wrap both ways, its top edge took
+         the picture's bottom row, the trunks' dark feet, and stood as a line one pixel thick across the sky above every
+         wall whose ribbon is exactly its picture's height: seen over the chalets' side, 14 Dec 2026) */
+      for (const m of [wallA, wallB, wallC, wallEnd, wallEndB]) { m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; }
       const MC = { wall: night(M({ map: wPic(wWeather('#cfc8b8', 54115), 3.0, 3.0), roughness: 0.9 }), 0.5), roof: night(M({ map: wPic(wTile54(54116), 2.0, 2.0), roughness: 0.85, side: THREE.DoubleSide }), 0.55),
                    dark: M({ color: 0x100e0d, roughness: 1 }), pane: B({ color: 0x06070a }), lamp: B({ color: 0xb8823c }) };
 
@@ -324,7 +332,8 @@
 
       /* ---- THE OPEN DRAIN at the bank's foot, and its railing: a coping each side, two walls, a wet bed; green pipe rails
          on posts every 2.4 m along its near side, as the drains by this island's footways have them */
-      for (const [a, b] of BANKS) {
+      ribbon(mVerge, TG0, TG1, -6.1, -5.2, 0);
+      for (const [a, b] of DRAINS) {
         ribbon(mDrain, a, b, -5.3, -5.2, 0); ribbon(mDrain, a, b, -6.1, -6.0, 0);
         ribbon(mDrain, a, b, -5.3, -5.3, -0.7, 0, { swap: true }); ribbon(mDrain, a, b, -6.0, -6.0, -0.7, 0, { swap: true, flip: true });
         ribbon(mDrainBed, a, b, -6.0, -5.3, -0.7);
@@ -348,7 +357,11 @@
       { const slope = (d) => Math.max(0, 2.4 * (-6.1 - d) / 5.9), toneDown = (k) => (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0; } };
         const STR = []; for (const [a0, b0] of BANKS) { const NB = Math.max(1, Math.round((b0 - a0) / 30)); for (let kb = 0; kb < NB; kb++) STR.push([a0 + (b0 - a0) * kb / NB, a0 + (b0 - a0) * (kb + 1) / NB]); }
         for (const [a, b] of STR) { const sh = [], ba = [], pa = [];
-          const put = (L, d0, d1, s0, s1, sink) => { const s = a + q() * (b - a), d = d0 + q() * (d1 - d0), [x, z] = roadPos(s, d); L.push({ x, y: slope(d) - sink, z, ry: q() * 6.2832, s: s0 + q() * (s1 - s0) }); };
+          /* (nothing of the bank grows through THE TREE's roots: a plant drawn inside their reach stands just past
+             them, the stream's draws as they were, so every other plant keeps its place) */
+          const put = (L, d0, d1, s0, s1, sink) => { let s = a + q() * (b - a); const d = d0 + q() * (d1 - d0);
+            if (Math.abs(s - RS.tree) < 5.4 && d > -10.4) s = RS.tree + (s < RS.tree ? -1 : 1) * (5.4 + Math.abs(s - RS.tree) * 0.5);
+            const [x, z] = roadPos(s, d); L.push({ x, y: slope(d) - sink, z, ry: q() * 6.2832, s: s0 + q() * (s1 - s0) }); };
           for (let i = 0; i < 6; i++) put(sh, -8.8, -6.5, 1.5, 2.7, 0.12);
           for (let i = 0; i < 2; i++) put(ba, -10.8, -8.0, 3.2, 4.8, 0.05);
           for (let i = 0; i < 1; i++) put(pa, -11.9, -9.6, 5.5, 8.0, 0.05);
@@ -463,7 +476,12 @@
          masters/v32.0/props/make.sh), drawn past about 45 m, where the night leaves a crown its shape and little else:
          6,652 and 5,621 triangles for the models' 34,787 and 27,684. Ten trees stand between 45 and 100 m of him on most
          of this road; a far body that has not landed leaves the model drawn all the way (v4.7) */
-      const FAR54 = { e4raintree: 'w54rainfar', w4angsana: 'w54angfar' };
+      /* THE ROAD'S TWO TREES ARE THIS CHAPTER'S OWN since 14 Dec 2026 (his R6: episode 4's two, at 34,787 and 27,684
+         triangles, had leaves like shards against the new sky): a rain tree and an angsana made his way (a checked picture,
+         Meshy, its remesh: masters/v32.0/props/make.sh), each in three bodies: `hd` at 60,000 for the one he walks beside,
+         its own at 20,000 to about 45 m, its far body beyond (the far bodies made again from these). RT names each */
+      const RT = { r: 'w54rain', a: 'w54ang' }, RTHD = { r: 'w54rainhd', a: 'w54anghd' };
+      const FAR54 = { w54rain: 'w54rainfar', w54ang: 'w54angfar' };
       /* (a far body is lit as its model is: the models carry a metal map, so the copied `stand` lifts what the sky gives
          them threefold (bronzeLift), diffuse light and all; a far body without that lift stood a third less green beside
          its own model in the same view, measured 14 Dec 2026, though its colours by surface are the model's to the
@@ -481,30 +499,38 @@
       for (const [s, d, k, rHd] of [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'],
                                     [153, -4.5, 'a'], [170, -3.3, 'r'], [187, -4.6, 'a'], [204, -3.1, 'r'], [221, -4.4, 'a'], [238, -3.5, 'r'], [253, -4.5, 'a'],
                                     [HE(181), -4.6, 'a'], [HE(191), -3.4, 'r', 10], [HE(238), -3.6, 'r', 10], [HE(258), -4.2, 'a']])
-        tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 11.5 + q() * 2.5 : 1.25 + q() * 0.25, k === 'r' ? 0.8 : 0.7, k === 'r' ? 'e4raintreehd' : null, rHd || 16);
+        tree(RT[k], s, d, k === 'r' ? 11.5 + q() * 2.5 : 1.25 + q() * 0.25, k === 'r' ? 0.8 : 0.7, RTHD[k], rHd || 16);
       /* (two at the forecourt's down-road edge, before the forest's two walls begin, CP5.3: each its lighter model only;
          the opening's eye stands 5 m from them, looking the other way until its last turn) */
-      tree('e4raintree', 15, -9.4, 12.5, 0, null); tree('w4angsana', 16.5, -17.5, 1.35, 0, null);
+      tree(RT.r, 15, -9.4, 12.5, 0, null); tree(RT.a, 16.5, -17.5, 1.35, 0, null);
       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
-        tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
+        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
       /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
          seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
          before each now) */
       for (const [s, d, k] of [[HE(186), -14.5, 'r'], [HE(181), -21, 'a'], [HE(231), -14, 'r'], [HE(239), -20.5, 'a']])
-        tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 13 + q() * 3 : 1.4 + q() * 0.3, 0, null, 16, 2.0);
+        tree(RT[k], s, d, k === 'r' ? 13 + q() * 3 : 1.4 + q() * 0.3, 0, null, 16, 2.0);
 
-      /* ---- THE TREE, in the left verge at RS.tree, its trunk 2.6 m from the footway's middle and its crown over the road:
-         the old fig made for this chapter when its model lands (the tracker's M4); until then episode 4 chapter 1's yard
-         rain tree drawn large, a real tree (declared) */
-      { const [tx, tz] = roadPos(RS.tree, -2.6);
-        things.tree = have(WK.tree) ? place('tree', WK.tree, tx, 0, tz, faceIn(RS.tree), { parent: gR })
-                                    : place('tree', 'e4raintreehd', tx, 0, tz, 0.6, { parent: gR, s: 19, done: dim(0.36) });
+      /* ---- THE TREE (w54tree: the old fig made for this chapter, 19 m, masters/v32.0/props/make.sh), at the bank's foot
+         at RS.tree, its trunk RS.treeD left of the footway's middle: a trunk 3.2 m across on roots 7 m wide, the drain
+         piped under them (above). Turned so its ONE LONG LOW LIMB (the model's +x) reaches across the footway and the
+         road, 13 m of it, 6.9 m up, its two hanging roots over the footway's middle, and its front is to the village.
+         Its own body within 70 m (212,368 triangles: the model and its own crown again, crossed, tools/treecross.mjs);
+         its far body beyond (tools/farbody.cjs); nothing past the haze (roadCull). If its file never lands: the road's own
+         rain tree drawn large at its place, a real tree (v4.7) */
+      { const [tx, tz] = roadPos(RS.tree, RS.treeD);
+        if (have(WK.tree)) { const ry = faceIn(RS.tree) + Math.PI;
+          things.tree = place('tree', WK.tree, tx, 0, tz, ry, { parent: gR, done: dim(0.36) });
+          const ff = have(WK.treeFar) ? stand(WK.treeFar, tx, 0, tz, ry, { parent: gR, done: farDim }) : null; if (ff) ff.visible = false;
+          ROADTREES.push({ g: things.tree, hd: null, ff, x: tx, z: tz, on: true, onHd: false, onMid: true, wG: true, wHd: false, wFf: false, rHd: 0, rMid: 70 });
+          solidBox(3.4, 2.4, 3.4, tx, 1.2, tz); }
+        else things.tree = place('tree', RTHD.r, tx, 0, tz, 0.6, { parent: gR, s: 19, done: dim(0.36) });
         /* (the stand-in is 112,118 triangles: its fuller body within 60 m, the road tree's own beyond, nothing past the
            haze: it was drawn whole from the road's other end, 130 m off, until its frame was weighed) */
-        if (!have(WK.tree)) { const mid = stand('e4raintree', tx, 0, tz, 0.6, { parent: gR, s: 19, done: dim(0.36) }); things.tree.visible = false;
+        if (!have(WK.tree)) { const mid = stand(RT.r, tx, 0, tz, 0.6, { parent: gR, s: 19, done: dim(0.36) }); things.tree.visible = false;
           ROADTREES.push({ g: mid, hd: things.tree, ff: null, x: tx, z: tz, on: true, onHd: false, onMid: true, wG: true, wHd: false, wFf: false, rHd: 60, rMid: 45 }); }
-        solidBox(1.6, 2.4, 1.6, tx, 1.2, tz); }
+        if (!have(WK.tree)) solidBox(1.6, 2.4, 1.6, tx, 1.2, tz); }
     }
     /* THE FAR TREES LEFT UNDRAWN: one more than about 100 m from the lens is behind the night's own haze (the road's look
        hides nine tenths of anything by then); it comes back at 92 m, so it never flickers at the line. A rain tree's

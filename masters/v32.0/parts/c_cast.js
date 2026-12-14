@@ -82,7 +82,7 @@
       if (p === 'turn') {
         /* the eight ahead of him toward the village, turned back; Ryan alone at the lamp's edge, his body to the tree */
         lineStand(LINE.back.filter(n => n !== 'ryan'), st.line.s, st.line.dir);
-        const [rx, rz] = roadPos(st.ryan.s, st.ryan.d), [tx, tz] = roadPos(RS.tree, -2.6);
+        const [rx, rz] = roadPos(st.ryan.s, st.ryan.d), [tx, tz] = roadPos(RS.tree, RS.treeD);
         standAt(cast.ryan, { x: rx, z: rz, ry: Math.atan2(tx - rx, tz - rz) });
       } else lineStand(p === 'in' ? LINE.in : LINE.back, st.line.s, st.line.dir);
       if (place && st.at) { const A = stationAt(st.at); yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.05; }

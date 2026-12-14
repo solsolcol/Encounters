@@ -70,8 +70,9 @@ masters/v32.0/src/place/, which git ignores, and in the sources' branch)
    bird, no shadow on the white.
    THE RAIN TREE: node pk7CHjkcFSXz9czE5esX; generations PTFDvsWxVZXllrYEVsse (src/trees/refs/rain-a1.png, sha256
    671139dbb109f564...) and 3kWDzGbohYzm9sJl6w8X (rain-a2.png, 856e445496aeed95...). The first looked at full size:
-   the wide low umbrella, a furrowed trunk forking at about a quarter of its height, ferns in the fork. NOT YET SENT TO
-   MESHY: the fig comes back first, and its leaves decide whether a new rain tree would better the game's own.
+   the wide low umbrella, a furrowed trunk forking at about a quarter of its height, ferns in the fork. SENT TO MESHY
+   14 Dec 2026 (props/jobs-rain.json, task 01a276d0-3ece-7704-81f3-b299f7668cf5), once the fig stood in the game and
+   its leaves read as foliage where episode 4's two trees' were shards: back a tree from every side (make.sh).
    PROMPT (the rain tree):
    Use: a clean reference photograph for building a 3D model of one roadside tree. Plain seamless pure white studio
    background, the whole tree in frame from the base of its trunk to the top of its crown with a margin all round, seen
@@ -84,6 +85,30 @@ masters/v32.0/src/place/, which git ignores, and in the sources' branch)
    like the ribs of an umbrella. The limbs fork again and again into a wide dome of fine twigs carrying dense layers of
    small feathery compound leaves, dark green, forming a full, continuous canopy with a gently domed top and a nearly
    level underside about six metres above the ground.
+   Photorealistic, natural colours, real botanical detail, sharp focus throughout, the whole tree fully visible and not
+   cropped.
+   Do not: no flowers, no seed pods, no swing, no sign, no bench, no fence, no bird, no shadow on the white, no second
+   tree.
+
+== THE ROAD'S ANGSANA (CP5.1b), 14 Dec 2026. Same flow and settings; node 69Mj20AMmoJAUzFCIeb1; generations
+   XLapZiQ4jAMXQIIRPKXR (src/trees/refs/ang-a1.png, sha256 695a39150aaeb779..., THE ONE SENT TO MESHY:
+   props/jobs-ang.json, task 01a276e0-0e08-73f2-8606-87b0bdde10b4) and RhT6cfbBdaJN5y8ZpeZU (ang-a2.png,
+   5a70d201ca0a4fa8...). The first looked at full size: a tall rounded dome whose outer branches droop at their tips,
+   one straight trunk with flaking grey-brown bark and moss down one side, low buttress roots, five limbs from about a
+   third of its height; nothing else in the frame.
+   PROMPT (the angsana):
+   Use: a clean reference photograph for building a 3D model of one roadside tree. Plain seamless pure white studio
+   background, the whole tree in frame from the base of its trunk to the top of its crown with a margin all round, seen
+   level from the side at mid-trunk height, soft even daylight from the front, no cast shadow on the white, no ground
+   plane, no grass, no other plants, no people, no text.
+   The tree: a mature angsana (Pterocarpus indicus) as it stands along old roads in Singapore, about 22 metres tall with
+   a crown about 16 metres wide: a tall, full, rounded dome whose outer branches arch over and droop at their tips, the
+   shape this tree is known for. One straight trunk about ninety centimetres across with grey-brown bark that is finely
+   fissured and flaking in small plates, a little moss on its shaded side, low buttress roots at its base. The trunk
+   rises about six metres clear, then divides into five or six strong ascending limbs. The limbs fork again and again
+   into long slender branches that sweep outward and hang down at their ends, carrying dense masses of small glossy
+   oval leaflets, mid green, forming a full, continuous canopy with a rounded top and a ragged, weeping lower edge about
+   five metres above the ground.
    Photorealistic, natural colours, real botanical detail, sharp focus throughout, the whole tree fully visible and not
    cropped.
    Do not: no flowers, no seed pods, no swing, no sign, no bench, no fence, no bird, no shadow on the white, no second

@@ -347,9 +347,11 @@
       return true;
     }
     /* IS HIS LOOK IN THE BRANCHES: the middle of his view, as a ray, against the tree's crown (a ball over its trunk and
-       the long low limb's own, over the footway): 0 clear, toward 1 as it goes in. The play warns from above 0 and
-       counts from a half (c_play.js: the walk back) */
-    const CROWN = (() => { const [x, z] = roadPos(RS.tree, -2.6), [lx, lz] = roadPos((RS.limb[0] + RS.tree) / 2, 0); return [{ x, y: 10.5, z, r: 7.5 }, { x: lx, y: 6.2, z: lz, r: 4.2 }]; })();
+       the long low limb's own, across the footway and the road): 0 clear, toward 1 as it goes in. The play warns from
+       above 0 and counts from a half (c_play.js: the walk back). The balls are the fig's own, measured on its model
+       (masters/v32.0/props/make.sh): its crown from 7.6 to 19 m, 6.4 m bankward of the trunk to 13 m roadward; its limb
+       6.9 m up, reaching 13 m toward the road */
+    const CROWN = (() => { const [x, z] = roadPos(RS.tree, RS.treeD + 1.5), [lx, lz] = roadPos(RS.tree, RS.treeD + 7.2); return [{ x, y: 13, z, r: 8.6 }, { x: lx, y: 7.4, z: lz, r: 4.6 }]; })();
     const _lk = new THREE.Vector3(), _lo = new THREE.Vector3();
     function lookInBranches() {
       camera.getWorldPosition(_lo); camera.getWorldDirection(_lk);
@@ -498,7 +500,7 @@
       const R = folOf('ryan');
       if (R && R.stopAt == null) R.stopAt = RS.ryan;
       if (R && !G.ryanStopped && R.s <= RS.ryan + 0.12 && R.v < 0.05) { G.ryanStopped = true; R.held = true;
-        const [tx, tz] = roadPos(RS.tree, -2.6); R.face = Math.atan2(tx - R.P.group.position.x, tz - R.P.group.position.z); }
+        const [tx, tz] = roadPos(RS.tree, RS.treeD); R.face = Math.atan2(tx - R.P.group.position.x, tz - R.P.group.position.z); }
       /* the lapses */
       if (G.cur) { G.cur.t += wdt; const P = G.cur.F.P.group.position; G.at.x = P.x; G.at.y = 1.5; G.at.z = P.z;
         if (G.cur.t >= KW.fill) { lapseEnd(); noticed(); if (G.down) return; } }

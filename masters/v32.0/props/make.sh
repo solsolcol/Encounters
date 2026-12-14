@@ -3,15 +3,25 @@
 # Run from the repo's root. Each step can be run again: it writes its file whole.
 set -e
 
-# ---- THE ROAD'S TREES, THEIR FAR BODIES (14 Dec 2026; the tracker's CP5.1 and CP5.6)
-# The road stands eighteen old trees (episode 4's rain tree, 34,787 triangles, and its angsana, 27,684), ten of them
-# inside the lens at once: 305,000 triangles of trees at 45 to 100 m on a night that hides most of each. A generated
-# tree's sheet cannot be simplified (every edge a seam), so tools/farbody.cjs makes each a far body whose paint is on
-# its points: the same shape and place, 6,652 and 5,621 triangles. Drawn only past about 45 m (b_xroad.js roadCull);
-# the model itself everywhere nearer, the rain tree's fuller model for the one he stands by.
-node tools/farbody.cjs assets/e4raintree.glb assets/w54rainfar.glb 7000
-node tools/farbody.cjs assets/w4angsana.glb assets/w54angfar.glb 6000
-
+# ---- THE ROAD'S TREES (14 Dec 2026; the tracker's CP5.1b, his R6, and CP5.6). The road first stood episode 4's rain tree
+# (34,787 triangles) and its angsana (27,684): against the night's new sky their leaves were shards as long as a forearm.
+# Both are THIS CHAPTER'S OWN now, made his way: a reference picture each (PROMPTS.txt; src/trees/refs/rain-a1.png and
+# ang-a1.png on the working machine, never committed), Meshy's image-to-3D at 300,000 as the picture stands
+# (props/jobs-rain.json, task 01a276d0-3ece-7704-81f3-b299f7668cf5; props/jobs-ang.json, task
+# 01a276e0-0e08-73f2-8606-87b0bdde10b4; 35 credits each with its pre-remesh), then Meshy's own remesh twice each (5
+# credits a time): 60,000 for the one he walks beside, 20,000 to about 45 m. Neither needed tools/treecross.mjs: each
+# came back a tree from every side (the rain tree 1.40 wide for 0.82 deep at unit height; the angsana 11.4 x 8.0 m).
+# Past 45 m each is its FAR BODY, made from the 60,000 by tools/farbody.cjs (a generated tree's sheet cannot be
+# simplified, every edge a seam: the far body's paint is on its points). Sizes: the rain tree at UNIT height (the road
+# sizes each one), the angsana at 11 m (as episode 4's was, so the road's numbers stand).
+#   python3 -I masters/v32.0/people/meshy.py model masters/v32.0/props/jobs-rain.json   (and jobs-ang.json)
+#   python3 -I masters/v32.0/people/meshy.py remesh raintree 60000 ; ... remesh raintree 20000 ; the same of angsana
+TRUNK=0.08,0.2 node tools/prepmeshy.mjs masters/v32.0/src/people/remeshed-raintree-60000.glb assets/w54rainhd.glb 1 h 1 0 2048
+TRUNK=0.08,0.2 node tools/prepmeshy.mjs masters/v32.0/src/people/remeshed-raintree-20000.glb assets/w54rain.glb 1 h 1 0 1024
+TRUNK=0.08,0.2 node tools/prepmeshy.mjs masters/v32.0/src/people/remeshed-angsana-60000.glb assets/w54anghd.glb 11 h 1 0 2048
+TRUNK=0.08,0.2 node tools/prepmeshy.mjs masters/v32.0/src/people/remeshed-angsana-20000.glb assets/w54ang.glb 11 h 1 0 1024
+node tools/farbody.cjs assets/w54rainhd.glb assets/w54rainfar.glb 6500
+node tools/farbody.cjs assets/w54anghd.glb assets/w54angfar.glb 5600
 # ---- THE VILLAGE'S EDGE (14 Dec 2026; the tracker's CP5.3)
 # The hawker centre's row of stalls is two pictures of four stalls each (PROMPTS.txt: made with every signboard blank,
 # kept on the working machine under src/place, never committed); stallboards.py draws each board's words here (plain
@@ -25,3 +35,23 @@ node tools/farbody.cjs assets/e4suvfar.glb assets/w54suvfar.glb 4200 0.03 --smoo
 # ---- THE NIGHT'S SKY (14 Dec 2026; the tracker's CP5.4): the picture made for it (PROMPTS.txt; src/sky/sky-a2.png on the
 # working machine) toned for the game's night and written as assets/w54sky.webp; its levels are printed.
 python3 -I masters/v32.0/props/sky.py
+
+# ---- THE TREE (14 Dec 2026; the tracker's M4): the chapter's own old fig. Its reference picture (PROMPTS.txt; src/trees/
+# refs/fig-a1.png on the working machine, never committed) went to Meshy as it stands (props/jobs-tree.json: image-to-3D,
+# 300,000 triangles, no pose, no symmetry; task 01a276aa-c288-779e-a15a-2b4f8686aae1, 35 credits), then Meshy's own remesh
+# at 120,000 (5 credits): src/people/remeshed-tree-120000.glb. MEASURED as it came (normalised): 1.875 wide, 1.827 tall,
+# 0.705 deep: right from its front, A FAN from beside it (a generator given one side view of a tree presses that view
+# flat). Not made a second time (v28.0): mended here at no credits, from its own surfaces, by tools/treecross.mjs: the
+# model whole, and its own crown again (above 0.40 of the height, without the long limb and what grows at its end) turned
+# 97 degrees about the trunk's own axis at 0.94 of its size: 212,353 triangles, 14.2 m deep for 19.5 wide. Then the prep
+# (19 m tall, the bole on the origin, nothing simplified, sheets at 2048), and its far body (13,795 triangles).
+#   python3 -I masters/v32.0/people/meshy.py model masters/v32.0/props/jobs-tree.json
+#   python3 -I masters/v32.0/people/meshy.py remesh tree 120000
+T54=${T54:-/tmp/e54tree}; mkdir -p "$T54"
+# ITS TWO HANGING ROOTS came as hoses 13 cm thick, the colour of a young shoot, down to 1.1 m over the footway's middle
+# (seen walking under them, 14 Dec 2026: two pale tubes, one through his face). On the model's own surfaces (--roots):
+# drawn in to a third of their thickness round each root's own middle line, cut off under 2.4 m as the parks board trims
+# what hangs over a path, their texels multiplied to bark (--roottint; the tool prints their mean and the limb's).
+node tools/treecross.mjs masters/v32.0/src/people/remeshed-tree-120000.glb "$T54/cross.glb" --above=0.40 --limb=0.23,0.52+0.66,0.64 --turn=97 --size=0.94 --roots=0.44,0.535,-0.047,0.03,0.285,0.126,0.33,0.487 --roottint=0.62,0.55,0.75
+TRUNK=0.08,0.2 node tools/prepmeshy.mjs "$T54/cross.glb" assets/w54tree.glb 19 h 1 0 2048
+node tools/farbody.cjs assets/w54tree.glb assets/w54treefar.glb 14000
