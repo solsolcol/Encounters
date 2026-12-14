@@ -14,6 +14,7 @@ usage:
   python3 -I masters/v32.0/people/meshy.py anim   <name> <set> <id,id,...>   # library actions onto <name>'s rig, one file
   python3 -I masters/v32.0/people/meshy.py motion <name> <set> <motion_task_id>   # a text-to-motion clip onto the rig
   python3 -I masters/v32.0/people/meshy.py refetch <name> <set>                   # a take's file again from its task (free)
+  python3 -I masters/v32.0/people/meshy.py rigrun <name>                          # the rig's own running take (free)
   python3 -I masters/v32.0/people/meshy.py collect <name> ...                     # finished models fetched by name (free)
   python3 -I masters/v32.0/people/meshy.py peek <name> ...                        # their four thumbnails only
   python3 -I masters/v32.0/people/meshy.py remesh <name> <triangles>   # a lighter level from the same task
@@ -252,6 +253,19 @@ def cmd_motion(name, setname, motion_task):
     print('motion done', name, setname, size, flush=True)
 
 
+def cmd_rigrun(name):
+    """the rig's own RUNNING take (it comes free with every rig beside the walking one; no new credits): the game's
+    ghosts charge (e5c4's soldiers), so theirs is fetched: take-<name>-running.glb"""
+    tid = ledger()[name]['rig']
+    t = call('GET', '/rigging/' + tid)
+    ba = (t.get('result') or {}).get('basic_animations') or {}
+    url = ba.get('running_glb_url')
+    if not url: raise SystemExit('no running take on this rig: %s' % sorted(ba.keys()))
+    size = fetch(url, os.path.join(SRC, 'take-%s-running.glb' % name))
+    L = ledger()[name]; rs = dict(L.get('rig_sizes') or {}); rs['run'] = size; note(name, rig_sizes=rs)
+    print('rig running fetched', name, size, flush=True)
+
+
 def cmd_refetch(name, setname):
     """a take's file again from its task (no new credits; Meshy keeps a task's files three days)"""
     tid = ledger()[name]['takes'][setname]['task']
@@ -320,6 +334,7 @@ if __name__ == '__main__':
     elif a[0] == 'remesh': cmd_remesh(a[1], a[2])
     elif a[0] == 'remeshstart': cmd_remesh_start(a[1], a[2])
     elif a[0] == 'refetch': cmd_refetch(a[1], a[2])
+    elif a[0] == 'rigrun': cmd_rigrun(a[1])
     elif a[0] == 'collect': cmd_collect(a[1:])
     elif a[0] == 'peek': cmd_collect(a[1:], thumbs_only=True)
     elif a[0] == 't2m': cmd_t2m(a[1], a[2], a[3])

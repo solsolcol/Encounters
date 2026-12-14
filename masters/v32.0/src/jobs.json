@@ -56,6 +56,9 @@
   "expires_at": 1797534952788,
   "image": "masters/v32.0/src/ghosts/refs/pocong-a1.png",
   "image_to_3d": "01a275f9-6d66-76aa-9206-fc06dcf08620",
+  "remesh": {
+   "24000": "01a27603-d15f-74fe-87ff-0033566ce1fb"
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -84,12 +87,21 @@
   "expires_at": 1797534945163,
   "image": "masters/v32.0/src/ghosts/refs/pontianak-a1.png",
   "image_to_3d": "01a275f9-4fdb-77ba-a80a-d50e598b5301",
+  "remesh": {
+   "30000": "01a27603-d15d-73d2-b555-20606f9ec91a"
+  },
   "rig": "01a275ff-a415-76f8-89e0-29daad150c30",
+  "rig_credits": 5,
   "rig_settings": {
    "height_meters": 1.75,
    "include_fingers": false,
    "input_task_id": "01a275f9-4fdb-77ba-a80a-d50e598b5301",
    "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 71546240,
+   "run": 71515976,
+   "walk": 71526596
   },
   "settings": {
    "ai_model": "latest",
@@ -112,6 +124,20 @@
   "sizes": {
    "glb": 64206800,
    "pre": 52009312
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     386,
+     125,
+     97,
+     178,
+     7
+    ],
+    "credits": 15,
+    "size": 71983376,
+    "task": "01a27602-4fd8-72da-a5f5-df5309717776"
+   }
   }
  },
  "redlady": {
@@ -119,12 +145,20 @@
   "expires_at": 1797534947618,
   "image": "masters/v32.0/src/ghosts/refs/redlady-a1p.png",
   "image_to_3d": "01a275f9-5a46-7158-ac8f-98c511d17d5f",
+  "remesh": {
+   "30000": "01a27605-a417-727c-834a-1b0a031ce421"
+  },
   "rig": "01a275ff-a431-7242-939c-14702ce1ba51",
+  "rig_credits": 5,
   "rig_settings": {
    "height_meters": 1.65,
    "include_fingers": false,
    "input_task_id": "01a275f9-5a46-7158-ac8f-98c511d17d5f",
    "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 60353692,
+   "walk": 60333684
   },
   "settings": {
    "ai_model": "latest",
@@ -147,6 +181,19 @@
   "sizes": {
    "glb": 53282416,
    "pre": 38682780
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     0,
+     386,
+     178,
+     7
+    ],
+    "credits": 12,
+    "size": 60529012,
+    "task": "01a27601-637f-76ee-a3ab-122fc76f7671"
+   }
   }
  },
  "ryan": {
@@ -207,12 +254,21 @@
   "expires_at": 1797534945703,
   "image": "masters/v32.0/src/ghosts/refs/soldier-a1h.png",
   "image_to_3d": "01a275f9-6341-7648-b765-1925e7fc0f63",
+  "remesh": {
+   "30000": "01a27606-f869-771c-944f-9795a1a62593"
+  },
   "rig": "01a275ff-a422-7375-b412-847aaf695228",
+  "rig_credits": 5,
   "rig_settings": {
    "height_meters": 1.72,
    "include_fingers": false,
    "input_task_id": "01a275f9-6341-7648-b765-1925e7fc0f63",
    "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 80962016,
+   "run": 80931428,
+   "walk": 80942064
   },
   "settings": {
    "ai_model": "latest",
@@ -235,6 +291,20 @@
   "sizes": {
    "glb": 74281928,
    "pre": 34463052
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     4,
+     240,
+     183,
+     178,
+     89
+    ],
+    "credits": 15,
+    "size": 81060724,
+    "task": "01a27602-4ed8-7238-addb-a5b7fe8fb7be"
+   }
   }
  }
 }
