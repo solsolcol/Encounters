@@ -706,7 +706,11 @@ the list that fits it, with its version.
   tracker, docs/V32.0-E5C4-BUILD.md, saved by commits at every checkpoint, and deployed for the first time only when
   every scene is directed, voiced and scored, the game playable to every ending, and every check of its §17 has run
   (each one a fault he found in e5c3), on a phone and a desktop. His stated exception to "deploy at once" for a NEW
-  chapter's first build; a fix or an ask on a chapter already live still goes out at once. (v32.0, R1/R2)
+  chapter's first build; a fix or an ask on a chapter already live still goes out at once. (v32.0, R1/R2) SINCE HIS R37 (14 Dec
+  2026: "Keep going, dont stop and dont ask me anymore questions, just keep doing it continuously until it is all done,
+  and until the entire chapter is all done."): NO QUESTION IS PUT TO HIM AND NO TURN WAITS ON HIM until e5c4 is whole.
+  Every choice is made on a stated default, written into the tracker as it is made, and told in the chapter's final
+  report; a turn ends only with a wake-up already scheduled, and its message reports, never asks. (v32.0, R37)
 - A CHAPTER'S GAME IS A KNOWN, LOVED GAME MADE THE CHAPTER'S OWN ("Im asking you to consider all kinds of game genres and how
   you can adapt it to this chapter. So far we had a counterstrike fps in the army chapter, we had final fantasy, what else
   can you think of"; "And we also had a guitar hero like game in the darren chapter. See how creative i am at thinking of
