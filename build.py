@@ -1076,6 +1076,8 @@ ASSETS = {
     'w54suvfar':    ('assets/w54suvfar.glb', True, False),     # the same of episode 4 chapter 1's SUV (e4suvfar, 30,363 triangles): 4,186 triangles
     # e5c4 (props): the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh)
     'w54pocong':    ('assets/w54pocong.glb', True, False),     # the pocong (NEW): Meshy's model, its remesh at 24,000, 1.86 m with its tuft; NOT rigged: one bound column, moved whole by the game
+    # e5c4 (props): the night's sky
+    'w54sky':       ('assets/w54sky.webp', True, False),     # the chapter's night sky (CP5.4): a picture made for it (masters/v32.0/props/PROMPTS.txt: the night over the north-east coast, nothing but sky), toned for the game's night by props/sky.py (the glow at its foot a city's sodium haze); laid twice round a dome, the second time mirrored (b_zzsky.js); 2240 x 960
     # <<< e5c4 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1271,7 +1273,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
            'p54ryan', 'p54jason', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar',
-           'w54angfar', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong',
+           'w54angfar', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

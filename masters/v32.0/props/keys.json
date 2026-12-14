@@ -46,5 +46,11 @@
   "key": "w54pocong",
   "file": "w54pocong.glb",
   "note": "the pocong (NEW): Meshy's model, its remesh at 24,000, 1.86 m with its tuft; NOT rigged: one bound column, moved whole by the game"
+ },
+ {
+  "group": "the night's sky",
+  "key": "w54sky",
+  "file": "w54sky.webp",
+  "note": "the chapter's night sky (CP5.4): a picture made for it (masters/v32.0/props/PROMPTS.txt: the night over the north-east coast, nothing but sky), toned for the game's night by props/sky.py (the glow at its foot a city's sodium haze); laid twice round a dome, the second time mirrored (b_zzsky.js); 2240 x 960"
  }
 ]

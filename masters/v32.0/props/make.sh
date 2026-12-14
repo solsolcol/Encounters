@@ -21,3 +21,7 @@ python3 -I masters/v32.0/props/stallboards.py
 # full files are 30,000 triangles each: eight parked cars would be 240,000 triangles of a frame for things half lit.
 node tools/farbody.cjs assets/e4sedanfar.glb assets/w54carfar.glb 4200 0.03 --smooth
 node tools/farbody.cjs assets/e4suvfar.glb assets/w54suvfar.glb 4200 0.03 --smooth
+
+# ---- THE NIGHT'S SKY (14 Dec 2026; the tracker's CP5.4): the picture made for it (PROMPTS.txt; src/sky/sky-a2.png on the
+# working machine) toned for the game's night and written as assets/w54sky.webp; its levels are printed.
+python3 -I masters/v32.0/props/sky.py

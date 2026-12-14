@@ -395,7 +395,7 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
       'p54ryan', 'p54jason', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar',
-      'w54angfar', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong',
+      'w54angfar', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
       'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'
@@ -3723,8 +3723,20 @@
     edgeAcross(RS.front, XS.left - 0.2, XS.fence - 0.2); edgeAcross(RS.end, XS.left - 0.2, XS.fence - 0.2);
     /* THE LAMPS: filled by roadBuild; `lampK(i, k)` burns one low (the heavy places, the walk back) */
     const LAMPS = [];
-    function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps');
-      Lp.pool.m.opacity = Lp.pool.o0 * k * on; Lp.head.m.opacity = Lp.head.o0 * (0.25 + 0.75 * k) * on; }
+    function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps'), dead = Lp.st === 'dead', f = dead ? 0 : (Lp.st === 'flick' ? Lp.fk : 1);
+      Lp.pool.m.opacity = Lp.pool.o0 * k * on * f; Lp.head.m.opacity = dead ? 0 : Lp.head.o0 * (0.25 + 0.75 * k) * on * (0.3 + 0.7 * f);
+      for (const r of Lp.more || []) r.m.opacity = r.o0 * k * on * f; }
+    /* A LAMP'S STATE: 'on', 'dead' (nothing of it lit: its pole stands dark), or 'flick' (it burns, and every few seconds
+       stutters: lampFlick, on the wall's clock; a film's seek shows whichever instant it lands on: it is weather, not story).
+       The road grown stands one dead and one flickering down the long stretch; the way back's game puts others out */
+    function lampSet(i, st) { const Lp = LAMPS[i]; if (!Lp) return; Lp.st = st; Lp.fk = 1; lampK(i, Lp.k); }
+    const lampAt = (s) => LAMPS.findIndex(Lp => Lp.s === s);
+    const lampHash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    function lampFlick(t, i) { const w = 3.7 + (i % 3) * 0.6, n = Math.floor(t / w), u = t - n * w, c = Math.floor(t / 0.07);
+      if (lampHash(n * 7.3 + i * 31) < 0.42 || u > 0.85) return 0.94 + 0.06 * lampHash(c * 1.7 + i);      // burning steadily
+      return lampHash(c * 3.1 + i * 13) > 0.52 ? 0.06 + 0.3 * lampHash(c * 5.3 + i) : 1; }                 // a stutter: out, on, out
+    function lampsTick() { const t = performance.now() / 1000;
+      for (const Lp of LAMPS) if (Lp.st === 'flick') { const f = lampFlick(t, Lp.i); if (Math.abs(f - Lp.fk) > 0.01) { Lp.fk = f; lampK(Lp.i, Lp.k); } } }
 
     /* SET A, THE VILLAGE'S EDGE: built in its own part, b_zvillage.js (CP5.3: the hawker centre's hall, its forecourt, the
        road on to the village's street, the car park and the taxi stand). M1's stand-in stood here until 14 Dec 2026: a lit
@@ -3776,6 +3788,8 @@
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       if (at === 'R') roadCull(_camW);                              // the road's far trees left undrawn (b_xroad.js)
+      if (at === 'R') lampsTick();                                  // the lamp that flickers
+      skyTick(_camW, at);                                           // the night's sky stands where the lens is (b_zzsky.js)
       if (at === 'R') hillTick(cam);                                // the board on the hill's fence answers his torch (b_yhill.js)
       if (at === 'R') villageTick(_camW);                           // the village's fans and its crossing's beacons (b_zvillage.js)
     }
@@ -3825,7 +3839,7 @@
     function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, lampK, LAMPS,
+    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, lampK, lampSet, lampAt, LAMPS,
                     place: { RD, RS, XS, WORLD_AT, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW, waiting: [...waiting], lamps: LAMPS.map(l => +l.k.toFixed(2)) }) };
 
@@ -4277,11 +4291,12 @@
           list.push({ x: ox, y: 0, z: oz, ry: Math.atan2(R.tx, R.tz), s: 1 });
           solidBox(0.24, 2.4, 0.24, x, 1.2, z);
           const [hx, hz] = roadPos(s, 3.4), [px, pz] = roadPos(s, 1.6);
-          LAMPS.push({ s, i, x: hx, z: hz, k: 1,
+          /* (every part of a lamp's light is its own record's, so a lamp can be DEAD, the whole of it, or flicker: the road
+             grown has one of each: b_world.js lampSet) */
+          LAMPS.push({ s, i, x: hx, z: hz, k: 1, st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1,
             pool: pool(px, 0.03, pz, 19, 19, 0xff8426, 0.6, { look: 'lamps', parent: gR }),
-            head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR) });
-          pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR });
-          glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR); });
+            head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR),
+            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR)] }); });
         many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); } }); }
 
       /* ---- THE ROAD'S OLD TREES (real models, never built in code: v24.20): rain trees, the wide umbrellas this road is
@@ -5121,6 +5136,50 @@
       for (const Bc of V.beacons) { const k = ((Math.floor(t / 0.62) + Bc.i) % 2) ? 1 : 0.1; if (Bc.k !== k) { Bc.k = k; Bc.G.m.opacity = Bc.G.o0 * k * lightK('lamps'); } }
     }
     villageBuild();
+    /* ================================================================ THE NIGHT'S SKY (masters/v32.0/parts/b_zzsky.js; the
+       tracker's CP5.4; his R6 of the plan: "Do you see how incomplete your road and outdoor environment looks like": the
+       sky was one flat gradient, no cloud, nothing lit from below). A PHOTOGRAPH OF A NIGHT SKY over this coast (w54sky,
+       made for it and toned for the game's night: masters/v32.0/props/sky.py): broken low cloud, its undersides lit a
+       dirty amber by the city and the airport, blue-black between with a few stars. Laid on a dome round the lens (it
+       stands where the lens is, so it is infinitely far): the picture TWICE round, the second time mirrored, so each
+       join meets itself; from 4 degrees under the horizon to 70 over it, a cap of its top row's own colour above. Drawn
+       just after the engine's gradient dome and before everything else (no depth: the world stands in front of it), as
+       episode 5 chapter 3's was. The next morning's flat keeps the engine's own morning sky.
+       ITS SHARE BY THE LOOK (the head's presets): the village's edge brightest (its own lights lift the haze), the road,
+       then under the tree and at the hill's foot, where the night is thickest. */
+    const SKY54 = { g: new THREE.Group(), mat: null, cap: null, k: 0, want: 0.8, on: true };
+    SKY54.g.name = 'the night sky (CP5.4)'; world.add(SKY54.g);
+    const SKY_K = { VILLAGE: 0.92, ROAD: 0.8, TREE: 0.62, HILL: 0.72, MORNING: 0 };
+    {
+      const m = villagePic('w54sky', 1); m.side = THREE.FrontSide; m.depthWrite = false; m.depthTest = false; m.fog = false; SKY54.mat = m;
+      const R = 130, NA = 96, NE = 18, e0 = -4 * Math.PI / 180, e1 = 70 * Math.PI / 180, pos = [], uv = [], idx = [];
+      for (let j = 0; j <= NE; j++) { const e = e0 + (e1 - e0) * j / NE;
+        for (let i = 0; i <= NA; i++) { const a = 2 * Math.PI * i / NA;
+          pos.push(R * Math.cos(e) * Math.sin(a), R * Math.sin(e), R * Math.cos(e) * Math.cos(a));
+          uv.push(a <= Math.PI ? a / Math.PI : 2 - a / Math.PI, (e1 - e) / (e1 - e0)); } }
+      /* (wound so its faces look in at the lens: drawn front-sided, as chapter 3's was after its first form was culled
+         from inside and never seen) */
+      for (let j = 0; j < NE; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      const band = new THREE.Mesh(g, m); band.name = 'the night sky'; band.renderOrder = -999; band.frustumCulled = false; SKY54.g.add(band);
+      /* the cap: the picture's top row's own colour (sky.py prints it: 9, 11, 20), drawn as the band is (unlit) */
+      const cg = new THREE.SphereGeometry(R, 48, 8, 0, Math.PI * 2, 0, Math.PI / 2 - e1 + 0.004); owned.push(cg);
+      const cm = B({ color: 0xffffff, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, toneMapped: false }); SKY54.cap = cm;
+      const cap = new THREE.Mesh(cg, cm); cap.name = 'the night sky: its cap'; cap.renderOrder = -999; cap.frustumCulled = false; SKY54.g.add(cap);
+    }
+    const _skyC = new THREE.Color();
+    function skyShare(k) { SKY54.k = k; if (SKY54.mat) SKY54.mat.color.setScalar(k);
+      if (SKY54.cap) SKY54.cap.color.copy(_skyC.setRGB(9 / 255, 11 / 255, 20 / 255, THREE.SRGBColorSpace)).multiplyScalar(k); }
+    skyShare(SKY_K.ROAD);
+    /* every drawing: the dome where the lens is; seen only on the road's side of the world (never in his flat the next
+       morning) and only once its picture has landed (a flat cap alone would be a lid); its share eased to the look's */
+    function skyTick(camW, at) {
+      SKY54.g.position.copy(camW);
+      const want = SKY_K[lookNameW] != null ? SKY_K[lookNameW] : 0.8, on = at === 'R' && want > 0 && !!(SKY54.mat && SKY54.mat.map);
+      if (SKY54.g.visible !== on) SKY54.g.visible = on;
+      if (on && Math.abs(want - SKY54.k) > 0.002) skyShare(SKY54.k + Math.max(-0.02, Math.min(0.02, want - SKY54.k)));
+    }
     /* ================================================================ THE CHAPTER'S SHARED CAST (masters/v32.0/parts/c_cast.js;
        the plan's 5.3 and 7). NINE PEOPLE WALK BEHIND HIM, each ONE BODY (nothing is cast twice):
          cast.ryan     RYAN (NEW, the tracker's CP3.2): Auntie Lily's quiet nephew, about 23, on his first outing; the one who

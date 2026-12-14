@@ -437,11 +437,12 @@
           list.push({ x: ox, y: 0, z: oz, ry: Math.atan2(R.tx, R.tz), s: 1 });
           solidBox(0.24, 2.4, 0.24, x, 1.2, z);
           const [hx, hz] = roadPos(s, 3.4), [px, pz] = roadPos(s, 1.6);
-          LAMPS.push({ s, i, x: hx, z: hz, k: 1,
+          /* (every part of a lamp's light is its own record's, so a lamp can be DEAD, the whole of it, or flicker: the road
+             grown has one of each: b_world.js lampSet) */
+          LAMPS.push({ s, i, x: hx, z: hz, k: 1, st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1,
             pool: pool(px, 0.03, pz, 19, 19, 0xff8426, 0.6, { look: 'lamps', parent: gR }),
-            head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR) });
-          pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR });
-          glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR); });
+            head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR),
+            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR)] }); });
         many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); } }); }
 
       /* ---- THE ROAD'S OLD TREES (real models, never built in code: v24.20): rain trees, the wide umbrellas this road is

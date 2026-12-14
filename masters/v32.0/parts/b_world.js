@@ -544,8 +544,20 @@
     edgeAcross(RS.front, XS.left - 0.2, XS.fence - 0.2); edgeAcross(RS.end, XS.left - 0.2, XS.fence - 0.2);
     /* THE LAMPS: filled by roadBuild; `lampK(i, k)` burns one low (the heavy places, the walk back) */
     const LAMPS = [];
-    function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps');
-      Lp.pool.m.opacity = Lp.pool.o0 * k * on; Lp.head.m.opacity = Lp.head.o0 * (0.25 + 0.75 * k) * on; }
+    function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps'), dead = Lp.st === 'dead', f = dead ? 0 : (Lp.st === 'flick' ? Lp.fk : 1);
+      Lp.pool.m.opacity = Lp.pool.o0 * k * on * f; Lp.head.m.opacity = dead ? 0 : Lp.head.o0 * (0.25 + 0.75 * k) * on * (0.3 + 0.7 * f);
+      for (const r of Lp.more || []) r.m.opacity = r.o0 * k * on * f; }
+    /* A LAMP'S STATE: 'on', 'dead' (nothing of it lit: its pole stands dark), or 'flick' (it burns, and every few seconds
+       stutters: lampFlick, on the wall's clock; a film's seek shows whichever instant it lands on: it is weather, not story).
+       The road grown stands one dead and one flickering down the long stretch; the way back's game puts others out */
+    function lampSet(i, st) { const Lp = LAMPS[i]; if (!Lp) return; Lp.st = st; Lp.fk = 1; lampK(i, Lp.k); }
+    const lampAt = (s) => LAMPS.findIndex(Lp => Lp.s === s);
+    const lampHash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    function lampFlick(t, i) { const w = 3.7 + (i % 3) * 0.6, n = Math.floor(t / w), u = t - n * w, c = Math.floor(t / 0.07);
+      if (lampHash(n * 7.3 + i * 31) < 0.42 || u > 0.85) return 0.94 + 0.06 * lampHash(c * 1.7 + i);      // burning steadily
+      return lampHash(c * 3.1 + i * 13) > 0.52 ? 0.06 + 0.3 * lampHash(c * 5.3 + i) : 1; }                 // a stutter: out, on, out
+    function lampsTick() { const t = performance.now() / 1000;
+      for (const Lp of LAMPS) if (Lp.st === 'flick') { const f = lampFlick(t, Lp.i); if (Math.abs(f - Lp.fk) > 0.01) { Lp.fk = f; lampK(Lp.i, Lp.k); } } }
 
     /* SET A, THE VILLAGE'S EDGE: built in its own part, b_zvillage.js (CP5.3: the hawker centre's hall, its forecourt, the
        road on to the village's street, the car park and the taxi stand). M1's stand-in stood here until 14 Dec 2026: a lit
@@ -597,6 +609,8 @@
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       if (at === 'R') roadCull(_camW);                              // the road's far trees left undrawn (b_xroad.js)
+      if (at === 'R') lampsTick();                                  // the lamp that flickers
+      skyTick(_camW, at);                                           // the night's sky stands where the lens is (b_zzsky.js)
       if (at === 'R') hillTick(cam);                                // the board on the hill's fence answers his torch (b_yhill.js)
       if (at === 'R') villageTick(_camW);                           // the village's fans and its crossing's beacons (b_zvillage.js)
     }
@@ -646,7 +660,7 @@
     function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, lampK, LAMPS,
+    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, lampK, lampSet, lampAt, LAMPS,
                     place: { RD, RS, XS, WORLD_AT, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW, waiting: [...waiting], lamps: LAMPS.map(l => +l.k.toFixed(2)) }) };
 

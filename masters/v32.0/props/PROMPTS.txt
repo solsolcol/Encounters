@@ -18,3 +18,73 @@ masters/v32.0/src/place/, which git ignores, and in the sources' branch)
    blank hanging price board, greenish-white fluorescent tube light, a strip of wet mopped terrazzo floor along the
    bottom edge of the picture. No people at all. Absolutely no text, letters, numbers, logos or brand names anywhere
    in the picture. Photorealistic, natural colours, sharp focus across the whole width, evenly lit from left to right.
+
+
+== THE NIGHT'S SKY (the tracker's CP5.4; 14 Dec 2026). ElevenLabs flow hdqBFq9souKdDSLtClWc, node aSofH5ecugJqZ75lJesQ
+   ("S1 the night sky over Changi"), gpt-image-2.6-sunburst, 21:9, 2K, quality max, two pictures (380 credits each):
+   generations h4YxtKMNBtGEjMpsT5W5 (kept on the working machine as src/sky/sky-a1.png) and f04epX7ANJ36KVBjKFRk
+   (src/sky/sky-a2.png, THE ONE USED: fuller cloud with more depth; sha256 begins as `sha256sum` prints it there).
+   Both looked at full size: nothing but sky, cloud lit from below, faint stars, no horizon. Toned by props/sky.py and
+   written as assets/w54sky.webp (its levels printed: top tenth 10 12 21, middle 58 47 48, foot tenth 110 76 55).
+   PROMPT:
+   A wide realistic photograph of the night sky over the north-east coast of Singapore at about ten at night, the camera
+   pointed up and outward from just above tree level, NOTHING BUT SKY in the whole frame: no ground, no horizon line, no
+   trees, no buildings, no people, no aircraft, no moon, no text.
+   A humid tropical night after a hot day. Broken, low cumulus cloud drifting in layers, with large dark gaps of clear sky
+   between the clouds. The undersides of the clouds are lit from below by the distant city and the airport: a soft dirty
+   orange-amber glow that is strongest along the BOTTOM edge of the frame and fades upward into grey-violet, then into
+   deep blue-black at the top of the frame. In the clear gaps a few faint stars show through the haze. The clouds have
+   real depth and soft billowed edges, nearer ones larger and darker against paler ones behind. The bottom tenth of the
+   frame is the brightest, a hazy band of orange-grey skyglow; the top fifth is almost black.
+   Natural colours, realistic long-exposure night photography, soft and calm, slightly hazy, fine grain, no lens flare.
+   The left and right edges of the picture are similar in brightness and cloud so the picture can be repeated side by
+   side.
+
+== THE TREE, the old strangling fig (the tracker's M4; w54tree) AND THE ROAD'S RAIN TREE (CP5.1b), 14 Dec 2026. Same
+   flow; gpt-image-2.6-sunburst, 1:1, 2K, quality max, two pictures each (1,306 credits each).
+   THE FIG: node ZUyxTEicsyA1NcLTQlgI; generations j1A1U14aZKGpEfcGQUKR (src/trees/refs/fig-a1.png, sha256
+   0ebf9067150b7a03..., THE ONE SENT TO MESHY) and bkdhNgnDSC8V5HbIZHSp (fig-a2.png). Checked against what the parks
+   board's photograph of the real kind shows (docs/research/V32.0-CHANGI.md 3): one trunk of fused, braided stems
+   flaring at the ground; a bird's-nest fern low on the trunk and one in the fork; steep limbs; ONE LONG LOW LIMB to
+   one side with a fern on it and two thin roots hanging from it; an open crown of small leaves in sprays; no curtain
+   of roots. All there. Meshy: masters/v32.0/props/jobs-tree.json (standard geometry, no symmetry, as the earlier tree
+   needed: meshy.py's own note), task 01a276aa-c288-779e-a15a-2b4f8686aae1.
+   PROMPT (the fig):
+   Use: a clean reference photograph for building a 3D model of one old tree. Plain seamless pure white studio
+   background, the whole tree in frame from its root flare to the top of its crown with a margin all round, seen level
+   from the side at mid-trunk height, soft even daylight from the front, no cast shadow on the white, no ground plane,
+   no grass, no other plants, no people, no text.
+   The tree: a very old strangling fig (Ficus stricta) as it grows in Singapore, about 24 metres tall and about as wide.
+   ONE massive trunk about two metres across, made of many root-stems that have fused and braided together like thick
+   ropes into a single fluted column, flaring wide at the ground into buttress-like root flanges. Smooth pale grey bark
+   with blotches of pale lichen and darker damp streaks. A bird's-nest fern (a rosette of long green strap leaves) sits
+   in a hollow of the trunk about four metres up, and another sits in the first big fork. At about eight metres the
+   trunk parts into several steep, heavy limbs. ONE LONG LOW LIMB, as thick as a man's body, leaves the trunk at about
+   six metres and reaches far out, almost level, to the RIGHT, about eleven metres long, with a bird's-nest fern
+   sitting on top of it halfway along and two or three thin aerial roots hanging straight down from it like cords. The
+   crown is open and airy: sprays of small dark leathery oval leaves on fine twigs, beginning about ten metres up and
+   clustered toward the ends of the limbs, with white showing between the sprays.
+   Photorealistic, natural colours, real botanical detail, sharp focus throughout, the whole tree fully visible and not
+   cropped.
+   Do not: no hanging curtain of roots like a banyan, no flowers, no fruit, no swing, no sign, no bench, no fence, no
+   bird, no shadow on the white.
+   THE RAIN TREE: node pk7CHjkcFSXz9czE5esX; generations PTFDvsWxVZXllrYEVsse (src/trees/refs/rain-a1.png, sha256
+   671139dbb109f564...) and 3kWDzGbohYzm9sJl6w8X (rain-a2.png, 856e445496aeed95...). The first looked at full size:
+   the wide low umbrella, a furrowed trunk forking at about a quarter of its height, ferns in the fork. NOT YET SENT TO
+   MESHY: the fig comes back first, and its leaves decide whether a new rain tree would better the game's own.
+   PROMPT (the rain tree):
+   Use: a clean reference photograph for building a 3D model of one roadside tree. Plain seamless pure white studio
+   background, the whole tree in frame from the base of its trunk to the top of its crown with a margin all round, seen
+   level from the side at mid-trunk height, soft even daylight from the front, no cast shadow on the white, no ground
+   plane, no grass, no other plants, no people, no text.
+   The tree: a mature rain tree (Samanea saman) as it stands along old roads in Singapore, about 15 metres tall with a
+   crown about 20 metres wide: the wide, low, flat-topped umbrella shape this tree is known for. One stout trunk about
+   one metre across with rough, deeply furrowed dark grey-brown bark, a few bird's-nest ferns and patches of moss
+   sitting on it, forking at about three and a half metres into four or five heavy limbs that rise and spread outward
+   like the ribs of an umbrella. The limbs fork again and again into a wide dome of fine twigs carrying dense layers of
+   small feathery compound leaves, dark green, forming a full, continuous canopy with a gently domed top and a nearly
+   level underside about six metres above the ground.
+   Photorealistic, natural colours, real botanical detail, sharp focus throughout, the whole tree fully visible and not
+   cropped.
+   Do not: no flowers, no seed pods, no swing, no sign, no bench, no fence, no bird, no shadow on the white, no second
+   tree.
