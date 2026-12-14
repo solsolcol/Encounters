@@ -1,0 +1,18 @@
+wrote masters/v32.0/src/people/merged-jason.glb 80360444 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Walking (66 ch, 1.07 s)","Long_Breathe_and_Look_Around (72 ch, 11.27 s)","Talk_with_Hands_Open (72 ch, 3.97 s)","Listening_Gesture (72 ch, 9.33 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (2), Accessor (68)
+  177423 vertices in 150000 positions; 6921 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.1s] 177423 points joined into 150000 places; 300000 triangles
+  repaint [   0.2s] the face 25810 triangles, the rest of the head 44218, the hands 17356, the body 212616 (looking [-0.0, 0.0, 1.0])
+  repaint [ 117.9s] xatlas: 1965 charts, 76% of the square used
+  repaint [ 122.8s] packed again: 1965 charts in a 3436x3438 square drawn at 2048 (79% used), a margin of 3.6 pixels at 2048
+  repaint [ 130.7s] 12 triangles reached across the sheet from a corner xatlas never placed: each given its neighbours' place (12, 0 of them laid back whole in the chart round them, 12 at one point); together 16.3 mm2 of the body, the largest 4.865 mm2 with an edge of 4.17 mm
+  repaint [ 130.7s] texels a metre at 2048, before -> now: face 1200 -> 2315, head 1199 -> 1744, hands 1174 -> 1072, body 1195 -> 849; 1965 charts, margin 3.6 px; 12 unplaced corners mended
+  repaint [ 131.2s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [ 136.8s] baked
+  repaint [ 136.9s] written
+  repaint: 177423 points -> 206008 (28585 copied along the new seams), 300000 triangles; texels a metre at 2048, before -> now: face 1200 -> 2315, head 1199 -> 1744, hands 1174 -> 1072, body 1195 -> 849; 1965 charts, margin 3.6 px; 12 unplaced corners mended
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-p54jason.glb: tris 300000 -> 300000, 5 takes, 4436 KB

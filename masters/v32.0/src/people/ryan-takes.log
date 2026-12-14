@@ -1,0 +1,15 @@
+started animation ryan lib 01a2748e-8fc2-776e-bcfa-dd73006fffad
+  anim ryan lib IN_PROGRESS 1%
+  anim ryan lib IN_PROGRESS 62%
+  anim ryan lib IN_PROGRESS 83%
+  anim ryan lib IN_PROGRESS 87%
+  anim ryan lib IN_PROGRESS 90%
+  anim ryan lib IN_PROGRESS 94%
+  anim ryan lib IN_PROGRESS 95%
+  anim ryan lib SUCCEEDED 100%
+animation done ryan lib 53917228
+a re-export of masters/v32.0/src/people/rigged-ryan.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v32.0/src/people/takes-ryan-lib.glb 460980 bytes ["Idle_4 (72 ch, 13.97 s)","Stand_and_Chat (72 ch, 5.17 s)","Listening_Gesture (72 ch, 9.33 s)","Chair_Sit_Idle_M (72 ch, 10.67 s)"]
+ryan lib strip exit 0
+ryan lib done

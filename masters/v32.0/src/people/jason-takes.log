@@ -1,0 +1,14 @@
+started animation jason lib 01a2748e-8fa6-71eb-9c10-cf372828036a
+  anim jason lib IN_PROGRESS 1%
+  anim jason lib IN_PROGRESS 80%
+  anim jason lib IN_PROGRESS 84%
+  anim jason lib IN_PROGRESS 88%
+  anim jason lib IN_PROGRESS 92%
+  anim jason lib IN_PROGRESS 95%
+  anim jason lib SUCCEEDED 100%
+animation done jason lib 80184540
+a re-export of masters/v32.0/src/people/rigged-jason.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v32.0/src/people/takes-jason-lib.glb 294104 bytes ["Long_Breathe_and_Look_Around (72 ch, 11.27 s)","Talk_with_Hands_Open (72 ch, 3.97 s)","Listening_Gesture (72 ch, 9.33 s)"]
+jason lib strip exit 0
+jason lib done

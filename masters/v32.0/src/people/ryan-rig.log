@@ -1,0 +1,11 @@
+started rig ryan 01a2748b-4c7f-77f4-9270-d745681c73bd
+  rig ryan IN_PROGRESS 0%
+  rig ryan IN_PROGRESS 42%
+  rig ryan IN_PROGRESS 84%
+  rig ryan IN_PROGRESS 90%
+  rig ryan SUCCEEDED 100%
+rig done ryan {'rigged': 53832688, 'walk': 53812968}
+RIG_EXIT 0
+body identical to masters/v32.0/src/people/rigged-ryan.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-ryan-walking.glb 45596 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]

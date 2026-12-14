@@ -23,3 +23,17 @@ prune: Removed types... Primitive (1), Accessor (148)
 wrote masters/v31.0/src/people/takes-desmond-ssit.glb 249908 bytes ["retarget_clip (72 ch, 7.97 s)"]
 desmond ssit strip exit 0
 desmond t2m done
+started animation desmond run 01a26518-115f-7393-b54c-7c1da5581355
+  anim desmond run IN_PROGRESS 1%
+  anim desmond run IN_PROGRESS 80%
+  anim desmond run IN_PROGRESS 84%
+  anim desmond run IN_PROGRESS 88%
+  anim desmond run IN_PROGRESS 91%
+  anim desmond run IN_PROGRESS 95%
+  anim desmond run SUCCEEDED 100%
+animation done desmond run 72997108
+a re-export of masters/v31.0/src/people/rigged-desmond.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v31.0/src/people/takes-desmond-run.glb 51080 bytes ["Run_02 (72 ch, 0.70 s)","Run_03 (72 ch, 0.80 s)"]
+desmond run strip exit 0
+desmond lib done

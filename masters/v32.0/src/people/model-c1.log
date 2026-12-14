@@ -1,0 +1,14 @@
+started image-to-3d ryan 01a27486-4a43-75c4-aeab-03168de5ab73
+started image-to-3d jason 01a27486-5187-739c-b04b-638b3eeab23c
+  ryan IN_PROGRESS 1%
+  ryan IN_PROGRESS 4%
+  ryan IN_PROGRESS 53%
+  ryan IN_PROGRESS 58%
+  ryan IN_PROGRESS 80%
+  ryan IN_PROGRESS 99%
+  ryan SUCCEEDED 100%
+done ryan {'glb': 47388728, 'pre': 27477372} credits 40
+  jason IN_PROGRESS 99%
+  jason SUCCEEDED 100%
+done jason {'glb': 73485936, 'pre': 29949608} credits 40
+MODEL_EXIT 0

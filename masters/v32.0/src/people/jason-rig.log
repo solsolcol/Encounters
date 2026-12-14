@@ -1,0 +1,11 @@
+started rig jason 01a2748b-4c80-773e-af39-040064319a90
+  rig jason IN_PROGRESS 0%
+  rig jason IN_PROGRESS 42%
+  rig jason IN_PROGRESS 84%
+  rig jason IN_PROGRESS 90%
+  rig jason SUCCEEDED 100%
+rig done jason {'rigged': 79953524, 'walk': 79933588}
+RIG_EXIT 0
+body identical to masters/v32.0/src/people/rigged-jason.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-jason-walking.glb 45584 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]
