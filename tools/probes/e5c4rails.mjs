@@ -44,7 +44,9 @@ const cdp = DESK ? null : await ctx.newCDPSession(p);
 const pts = new Map();
 const touch = async (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...pts.values()] });
 const down = async (id, x, y) => { pts.set(id, { x: Math.round(x), y: Math.round(y), id, radiusX: 8, radiusY: 8, force: 1 }); await touch('touchStart'); };
-const up = async (id) => { pts.delete(id); await touch('touchEnd'); };
+/* (the browser's own rule, measured: tools/probes/e5c4presstap.mjs: a touchEnd LISTING a finger lifts THAT finger and leaves the
+   others down; one with no points lifts all. This probe's first cut listed the fingers that stayed, and so lifted the hold) */
+const up = async (id) => { const pt = pts.get(id); pts.delete(id); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: pt ? [pt] : [] }); };
 const tapAt = async (x, y) => { if (DESK) { await p.mouse.click(x, y); return; } await down(1, x, y); await up(1); };
 const holdAt = async () => (await p.evaluate(() => window.__enc.rails().holdAt));
 const holdDown = async () => { if (DESK) { await p.keyboard.down('Space'); return; } const h = await holdAt(); await down(2, h[0], h[1]); };
