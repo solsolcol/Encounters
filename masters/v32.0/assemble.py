@@ -82,6 +82,9 @@ EDITS = [
     # the one under its neck, then neck and Head; a Mixamo rig's Spine2, Neck, Head as before, unchanged for everyone else)
     ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
+    # (the game's ghosts, c_zgame.js) the rig's own Running is a take that travels too: walked on the spot, the group moved,
+    # its pace read as a walk's is (the headless soldier's run at him). Nobody else in this chapter plays a take of that name
+    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;", "const WALKS = /^(walkdance|Run_02|Run_03|Walking|Running)$/;"),
 ]
 
 AT = ['open', 'in', 'fence', 'back', 'turn', 'ask', 'lose', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3)

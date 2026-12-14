@@ -115,7 +115,7 @@
     return DP;
   }
   window.__armclip = (o = {}) => {
-    const S = E.stage, cast = (S && S.dbg && S.dbg.cast) || {}, bodies = [];
+    const S = E.stage, cast = (S && S.dbg && S.dbg[o.cast || 'cast']) || {}, bodies = [];   // (o.cast: another map of people the chapter's dbg gives: e5c4's `ghosts`)
     const T = S && S.dbg && S.dbg.THREE, D = (T && !o.only && !o.noDepth) ? depthPass(T) : null;
     for (const [who, Pp] of Object.entries(cast)) {
       if (o.only && who !== o.only) continue;

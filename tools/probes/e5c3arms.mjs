@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c3arms'; fs.mkdirSync(OUT, { recursive: true });
 const RUN = process.env.RUN || 'open', STEP = +(process.env.STEP || 0.25);
-const CH = process.env.CH || 'e5c3';   // (v32.0: RUN=lab reads any chapter whose stage gives dbg.cast and dbg.fn.pose: CH=e5c4)
+const CH = process.env.CH || 'e5c3', CASTKEY = process.env.CAST || 'cast';   // (CAST=ghosts: the map of people the lab reads, where a chapter's dbg gives another: e5c4's game)
+/* (v32.0: RUN=lab reads any chapter whose stage gives dbg.cast and dbg.fn.pose: CH=e5c4) */
 const ARMJS = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'armclip.js'), 'utf8');
 const rows = fs.createWriteStream(`${OUT}/arms-${RUN}.jsonl`, { flags: 'w' });
 const b = await chromium.launch(LAUNCH);
@@ -99,21 +100,21 @@ if (RUN === 'open') {
   await toPlay(p, 900000);
   await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
   await sleep(1500);
-  const who = await p.evaluate(() => Object.keys(window.__enc.stage.dbg.cast).filter(k => { const P = window.__enc.stage.dbg.cast[k]; return P && P.ready && P.acts; }));
+  const who = await p.evaluate((ck) => Object.keys(window.__enc.stage.dbg[ck]).filter(k => { const P = window.__enc.stage.dbg[ck][k]; return P && P.ready && P.acts; }), CASTKEY);
   for (const w of who) {
-    const plan = await p.evaluate((w) => { const P = window.__enc.stage.dbg.cast[w], M = []; P.group.traverse(o => { if (o.isSkinnedMesh) M.push(o.name || o.uuid.slice(0, 8)); });
-      return { takes: Object.keys(P.acts).map(k => [k, P.acts[k].getClip().duration]), meshes: M }; }, w);
+    const plan = await p.evaluate(([w, ck]) => { const P = window.__enc.stage.dbg[ck][w], M = []; P.group.traverse(o => { if (o.isSkinnedMesh) M.push(o.name || o.uuid.slice(0, 8)); });
+      return { takes: Object.keys(P.acts).map(k => [k, P.acts[k].getClip().duration]), meshes: M }; }, [w, CASTKEY]);
     for (const [tk, dur] of plan.takes) for (let mi = 0; mi < plan.meshes.length; mi++) {
-      const res = await p.evaluate(({ w, tk, dur, mi, N }) => {
-        const S = window.__enc.stage, P = S.dbg.cast[w], fn = S.dbg.fn, M = []; P.group.traverse(o => { if (o.isSkinnedMesh) M.push(o); });
+      const res = await p.evaluate(({ w, tk, dur, mi, N, ck }) => {
+        const S = window.__enc.stage, P = S.dbg[ck][w], fn = S.dbg.fn, M = []; P.group.traverse(o => { if (o.isSkinnedMesh) M.push(o); });
         const vis = M.map(o => o.visible), gv = []; for (let q = P.group; q; q = q.parent) gv.push([q, q.visible]);
         for (const [q] of gv) q.visible = true; M.forEach((o, i) => { o.visible = i === mi; });
         const out = [];
         for (let k = 0; k < N; k++) { const t = dur * k / N; fn.pose(P, tk, t, true); P.group.updateMatrixWorld(true);
-          out.push({ t: +t.toFixed(2), f: window.__armclip({ only: w }) }); }
+          out.push({ t: +t.toFixed(2), f: window.__armclip({ only: w, cast: ck }) }); }
         M.forEach((o, i) => { o.visible = vis[i]; }); for (const [q, v] of gv) q.visible = v;
         return { mesh: (M[mi].name || '') + ' ' + M[mi].geometry.attributes.position.count + ' points', out };
-      }, { w, tk, dur, mi, N });
+      }, { w, tk, dur, mi, N, ck: CASTKEY });
       let worst = null;
       for (const r of res.out) { rows.write(JSON.stringify({ film: 'lab', screen: w + ':' + mi, t: r.t, shot: tk, f: r.f }) + '\n');
         for (const x of r.f) if (!worst || x.depth > worst.depth) worst = Object.assign({ t: r.t }, x); }
