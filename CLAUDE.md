@@ -2001,6 +2001,13 @@ paint from every side (masters/v31.0/people/facefix, make.sh the recipe), his ey
 Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
 first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
+**e5c4, The Thing In The Tree** (S1·19, case seven: a night walk with ten devotees to the outside of Old Changi Hospital,
+the chant he now recognises clearing the path, "don't look, just walk" under a great tree, a devotee's fever and the holy
+water the next morning) is PLANNED, NOT BUILT: **docs/V32.0-E5C4-PLAN.md** (written 14 Dec 2026 at his R77 of e5c3's plan,
+his R1 there: the creative direction, the storytelling direction, an account of what made e5c3 poor and what changes, every
+scene and ending line by line, the play with three options for the walk back, the checks that run before its first live
+build). Its picks were put to him as taps the same day; nothing is built before his yes (v21.30). On his yes: the tracker
+docs/V32.0-E5C4-BUILD.md first, the parts in masters/v32.0/parts, and ONE first deploy of the whole chapter (its §18).
 
 ### Docs every session uses
 
