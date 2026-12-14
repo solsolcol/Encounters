@@ -1219,6 +1219,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
   };
   K.bowlDemo = await demo('bowl', ['.dbo', '.dbor', '.dbol', '.dbof'], '.dqr');
   K.blowDemo = await demo('blow', ['.dyc', '.dyd', '.dyl', '.dym', '.dyv', '.dyb', '.dyf'], '.dus');   // v31.0: BACK AWAY's own picture (episode 5 chapter 3)
+  K.walkonDemo = await demo('walkon', ['.dzt', '.dzk', '.dzg', '.dzm', '.dzb', '.dzl', '.dzf'], '.dyc');   // v32.0: KEEP THEM WALKING's own picture (episode 5 chapter 4)
   K.circleDemo = await demo('circle', ['.dcib', '.dcit', '.dcis', '.dcif'], '.dtc');
   K.seesawDemo = await demo('seesaw', ['.dssp', '.dssk', '.dssf'], '.dbo');   // v29.0: the seesaw's own picture
   K.tugDemo = await demo('tug', ['.dus', '.dud', '.dur', '.duk', '.duf', '.dug'], '.dssp');   // v30.0: the tug of war's own picture

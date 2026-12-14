@@ -3,14 +3,15 @@
    probes drive the real input), the first heavy place's instructions by a real START, BLOW by its key while turned to each
    heavy place; THE FENCE's film; the walk back to lamp B; KEEP THEM WALKING by a real START, each lapse settled by its own
    press (MISS=n leaves the first n to be noticed; MISS=4 loses the run and takes Retry); THE TURN's film (not skippable the
-   first time: waited); the decision's answer clicked; pictures of each place into OUT (a desktop's 1280 x 800, or PHONE=1 a
+   first time: waited); the decision's answer clicked (JUMP=turn goes straight to the question by the chapter's own
+   setPhase, for the other three endings); pictures of each place into OUT (a desktop's 1280 x 800, or PHONE=1 a
    phone's 390 x 844 at two pixels a point); every page error counted.
      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium END=A OUT=<dir> sh tools/bslot.sh node tools/probes/e5c4skel.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c4skel'; fs.mkdirSync(OUT, { recursive: true });
-const K = process.env.END || 'A', PHONE = !!process.env.PHONE, MISS = +(process.env.MISS || 0), UPTO = process.env.UPTO || '';
+const K = process.env.END || 'A', PHONE = !!process.env.PHONE, MISS = +(process.env.MISS || 0), UPTO = process.env.UPTO || '', JUMP = process.env.JUMP || '';
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
 const p = await ctx.newPage(); const errs = [];
@@ -41,6 +42,8 @@ await p.waitForFunction(() => { try { return window.__enc.stage.ready() && windo
 log('play', JSON.stringify(await info()));
 await sleep(2500); await shot('in-start');
 if (UPTO === 'start') await done('stopped at the start');
+if (JUMP === 'turn') await p.evaluate(() => window.__enc.stage.setPhase('turn'));
+if (!JUMP) {
 
 /* THE WALK IN: a few metres at a time; the amulet put on through the kit's own verb (the bag's window is PLAY's probe) */
 await p.waitForFunction(() => window.__enc.stage.dbg.IN.asked, null, { timeout: 600000, polling: 400 });
@@ -90,6 +93,7 @@ while (Date.now() - t1 < 900000) {
 log(lost ? 'LOST' : 'through', JSON.stringify((await info()).game));
 if (lost) { await sleep(4000); await shot('lost'); await done('the run was lost (MISS=' + MISS + ')'); }
 await sleep(3000); await shot('turn-a'); await sleep(5000); await shot('turn-b');
+}
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 600000, polling: 300 });
 await sleep(1500); await shot('decide');
 log('decide:', await p.evaluate(() => document.getElementById('decide').innerText.replace(/\s+/g, ' ').slice(0, 500)));

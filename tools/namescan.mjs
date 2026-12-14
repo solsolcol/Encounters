@@ -7,6 +7,9 @@
      key   one key twice in one object literal (the later wins: a kit verb, a sound's row, an asset, a string)
      id    one element id twice in shell.html (getElementById returns the first; the second is never touched)
      kf    one @keyframes name twice in shell.html (the later wins for every animation naming it)
+     pic   one piece of a how-to-play picture (a class inside #evDemo) SHOWN BY TWO PICTURES: each picture's rules then
+           style the other's piece too, with no error (v32.0: the walk back's picture named two pieces as the timed
+           kind's `wait` picture names its own, and stray dots stood in both)
      py    one key twice in one dict literal in build.py (the later wins: an asset key)
      json  one key twice in one object of a src/*.json registry (JSON.parse keeps the later)
      ch    two chapter files registering one chapter key (the later replaces the whole chapter)
@@ -37,7 +40,12 @@ const ALLOWED = new Map([
   /* (read 11 Dec 2026, R25: episode 5 chapter 1's WORLD_REUSE is a record of which models it reuses and where, read only for
      its keys (each pushed into the chapter's asset list once); the slippers model is placed in both places it names
      (her landing, his neighbour's door), and the first description is lost from the record, nothing from the game) */
-  ['src/chapters/e5/e5c1.js|key|w5slippers', 'a record of reuse: one asset key, placed in both places; only a description lost']
+  ['src/chapters/e5/e5c1.js|key|w5slippers', 'a record of reuse: one asset key, placed in both places; only a description lost'],
+  /* (read 14 Dec 2026, v32.0: two pairs of how-to-play pictures share one piece ON PURPOSE, each written as one rule naming
+     both pictures: the filling bar is the bar picture's and the rapid-tap picture's; the target is the beat picture's and
+     the look picture's) */
+  ['shell.html|pic|dbar', 'the bar picture and the rapid picture share the bar: one rule names both'],
+  ['shell.html|pic|dtgt', 'the beat picture and the look picture share the target: one rule names both']
 ]);
 
 /* (files named on the command line, absolute, are read INSTEAD of the game's: the scan's own proof plants clashes in a
@@ -53,7 +61,7 @@ if (process.argv.includes('--prove')) {
   const plant = (rel, fn) => { const f = path.join(tmp, rel), t = fs.readFileSync(f, 'utf8'); fs.rmSync(f); fs.writeFileSync(f, fn(t)); };
   const one = (t, a, b) => { if (t.split(a).length !== 2) throw new Error('prove: anchor not unique: ' + a); return t.replace(a, b); };
   plant('src/chapters/e5/e5c3.js', t => one(t, 'const BED_NAMES = [', 'const PROVE_K = { a: 1, b: 2, a: 3 };\n    function proveFn() { return 1; }\n    function proveFn() { return 2; }\n    var proveVar = 1;\n    function proveVar() {}\n    if (kit && kit.provEdge) kit.provEdge(); if (ctx.provLayer) {} { const PK = ctx.kit; if (PK.provAlias) {} }\n    const BED_NAMES = ['));
-  plant('shell.html', t => one(t, '<div id="panic"></div>', '<div id="panic"></div><div id="panic"></div>').replace('</style>', '@keyframes proveKf{from{opacity:0}}@keyframes proveKf{from{opacity:1}}</style>'));
+  plant('shell.html', t => one(t, '<div id="panic"></div>', '<div id="panic"></div><div id="panic"></div>').replace('</style>', '@keyframes proveKf{from{opacity:0}}@keyframes proveKf{from{opacity:1}}#evDemo.blow .provePic{display:block}#evDemo.tug .provePic{display:block}</style>'));
   plant('build.py', t => t + '\nPROVE = {"x": 1, "x": 2}\n');
   plant('src/hudlayout.json', t => t.replace(/^\{/, '{"proveKey": 1, "proveKey": 2,'));
   fs.writeFileSync(path.join(tmp, 'src/chapters/e5/zzprove.js'), fs.readFileSync(path.join(ROOT, 'src/chapters/e5/e5c3.js'), 'utf8'));
@@ -63,7 +71,7 @@ if (process.argv.includes('--prove')) {
   fs.rmSync(tmp, { recursive: true, force: true });
   const want = [['key', 'PROVE_K', /key\s+src\/chapters\/e5\/e5c3\.js\s+"a"/], ['fn', 'proveFn', /fn\s+src\/chapters\/e5\/e5c3\.js\s+"proveFn"/],
     ['var', 'proveVar', /var\s+src\/chapters\/e5\/e5c3\.js\s+"proveVar"/], ['verb', 'kit.provEdge', /verb\s+src\/chapters\/e5\/e5c3\.js\s+"kit\.provEdge"/],
-    ['verb', 'ctx.provLayer', /"ctx\.provLayer"/], ['verb', 'PK.provAlias', /"PK\.provAlias \(the kit\)"/], ['id', 'panic', /id\s+shell\.html\s+"panic"/], ['kf', 'proveKf', /kf\s+shell\.html\s+"proveKf"/],
+    ['verb', 'ctx.provLayer', /"ctx\.provLayer"/], ['verb', 'PK.provAlias', /"PK\.provAlias \(the kit\)"/], ['id', 'panic', /id\s+shell\.html\s+"panic"/], ['kf', 'proveKf', /kf\s+shell\.html\s+"proveKf"/], ['pic', 'provePic', /pic\s+shell\.html\s+"provePic"/],
     ['py', 'x', /py\s+build\.py\s+"x"/], ['json', 'proveKey', /json\s+src\/hudlayout\.json\s+"proveKey"/], ['ch', 'e5c3', /ch\s+src\/chapters\/e5\/(e5c3|zzprove)\.js\s+"e5c3"/]];
   let miss = 0;
   for (const [k, what, re] of want) { const ok = re.test(out); if (!ok) miss++; console.log(`${ok ? 'caught' : 'MISSED'}  ${k.padEnd(5)} ${what}`); }
@@ -160,6 +168,19 @@ if (htmlFile) {
     if (m[0] === '{') { depth++; continue; }
     depth--; if (stack.length && stack[stack.length - 1].depth === depth) stack.pop();
   }
+}
+
+/* shell.html: a piece of a how-to-play picture shown by two pictures (`#evDemo.<picture> .<piece>{display:block}`) */
+if (htmlFile) {
+  const file = htmlFile, src = fs.readFileSync(path.resolve(ROOT, file), 'utf8');
+  const lineOf = (i) => src.slice(0, i).split('\n').length;
+  const shown = new Map();
+  for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!m[1].includes('#evDemo.') || !/display\s*:\s*(block|flex|inline-block)/.test(m[2])) continue;
+    for (const one of m[1].split(',')) { const q = /#evDemo\.([A-Za-z0-9_-]+)\s+\.([A-Za-z0-9_-]+)/.exec(one); if (!q) continue;
+      if (!shown.has(q[2])) shown.set(q[2], new Map()); if (!shown.get(q[2]).has(q[1])) shown.get(q[2]).set(q[1], lineOf(m.index)); }
+  }
+  for (const [cls, pics] of shown) if (pics.size > 1) { const L = [...pics.entries()]; add(file, 'pic', cls, L[0][1], L[1][1], false, 'shown by the pictures ' + L.map(x => x[0]).join(' and ')); }
 }
 
 /* build.py: one key twice in one dict literal (python's own parser) */

@@ -680,6 +680,8 @@
         bowl: { kind: 'steady', label: 'THE BOWL', brief: 'Keep the light inside the ring.', demo: 'bowl', secs: 2, lead: 0.2, grace: 5 },
         /* v31.0: BACK AWAY's picture (episode 5 chapter 3), shown through the briefing-only kind as the chapter shows it */
         blow: { kind: 'guard', label: 'BACK AWAY', demo: 'blow', brief: 'It is pushing you out. Back away to the lift, facing it. When it rushes at you, tap BLOW.' },
+        /* v32.0: KEEP THEM WALKING's picture (episode 5 chapter 4), shown through the briefing-only kind as the chapter shows it */
+        walkon: { kind: 'guard', label: 'KEEP THEM WALKING', demo: 'walkon', brief: 'Get all of them past the big tree. If someone stops or points a light at the tree, turn to them and tap them.' },
         circle: { kind: 'craft', label: 'THE CIRCLE', brief: 'Lay the thread all the way round you.', demo: 'circle',
                   at: { sx: 0.5, sy: 0.5 }, steps: [{ g: 'twist', turns: 1 }] },
         /* v29.0: the seesaw kind (the eighty-second seam: episode 5 chapter 1's breaking, R67), its own picture */

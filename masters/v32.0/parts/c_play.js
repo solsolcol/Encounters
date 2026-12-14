@@ -413,9 +413,9 @@
        under the limb; THE TURN's film, `turn` booked before it. The outcome card says how he did (W.keptLine).
        What it tests: restraint and looking after people, which is the lesson. Not aim, not speed: every press is a plain
        press, the count is slow, and nothing is asked of him that he cannot see and hear coming */
-    /* (its looping picture: `walkon`, the tracker's CP2.1 (a line of people under a tree, one stops and lifts a light, a
-       fingertip on them, they walk on); until shell.html draws it, the engine's `look`) */
-    const KEEP_DEMO = 'look';
+    /* (its looping picture, the engine's `walkon`, made for it: shell.html #evDemo.walkon; the fixture's stage.eventDemos;
+       fixturetest walkonDemo) */
+    const KEEP_DEMO = 'walkon';
     const KW = { fill: 4.2, gap: [5, 8], first: 3.5, gapStill: 0.55, still: 6, look: 0.8, lookTorch: 0.4, sv: 25, most: 4, reach: 26 };
     /* who lapses, how, their line and his (the plan's 8, P2): six of them, a stream of their own */
     const LAPSES = [
@@ -586,8 +586,9 @@
         enabled: () => { if (!(phase === 'back' && G.on && !G.down && G.ryanStopped && !G.ryanSaid && !play.busy)) return false; const P = cast.ryan.group.position; RYAN_AT.x = P.x; RYAN_AT.z = P.z; return true; },
         onInteract() { G.ryanSaid = true; say('zv54b10'); return true; } }
     ];
-    /* the later grounds the walk test enters (v26.18): after the fence, and the walk back's game at lamp B */
-    GROUNDS.push({ what: 'after the fence (the stair\'s foot)', enter() { setPhase('fence'); }, ready() { return phase === 'fence'; } });
+    /* the later ground the walk test enters (v26.18): the walk back's game at lamp B, the nine behind him there (the ground
+       after the fence has nothing of its own to press and the same walls: the first frame's flood covers it, and its
+       arrival, the stair's foot, is one of the stage's `arrivals`) */
     GROUNDS.push({ what: 'the walk back (lamp B)', enter() { setPhase('back'); }, ready() { return phase === 'back'; } });
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
