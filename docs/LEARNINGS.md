@@ -9916,3 +9916,42 @@ always still end up with these bloody obvious issues". All four were there to be
   trusting either.
 - **A clean result from a new check means nothing until it has caught a planted fault.** `--prove` lays eleven kinds in
   a throwaway copy (hard links, each planted file written apart so the real one is never touched) and must catch all.
+
+## A frame of 1.3 million triangles, a cull the warm-up scrambled, and a tree that cannot be simplified (v32.0, e5c4, the road, 14 Dec 2026)
+
+- **A flag written inside the warm-up's drawing is toggled to its opposite.** The engine's warm-up (main.js
+  warmGeometry) shows every hidden thing for one drawing and then turns each back with `o.visible = !o.visible`. A
+  chapter's own show-and-hide that runs in the scene's onBeforeRender (as a cull must, to see the lens of that
+  drawing) runs INSIDE it: whatever it writes there is flipped afterwards, and a cull that writes only when its own
+  record changes never looks again. On the road: six far trees drawn that the record held undrawn, two with both
+  bodies at once, the nearest tree with neither. THE RULE: a flag is written only while it still holds what the cull
+  last wrote (so a thing another hand has shown is left alone for that drawing, is warmed, and is put back), and one
+  found off its record for many drawings running is taken back. Episode 5 chapter 3's build 15 met the same warm-up
+  with its two places; this is the general form (b_xroad.js `shown`).
+- **Weigh a frame by what is in it, not by its total.** `renderer.info` said 1.3 million and nothing more. A probe that
+  lists every mesh the lens meets, by name and place, heaviest first, with its sum held against the renderer's own
+  count (tools/probes/e5c4weigh.mjs: the two agreed to 26 triangles in 990,000) named the fault in one run: two rows
+  of exactly a model's and its fuller body's triangles added together, at one place. And a record is read against the
+  thing itself: each tree's state beside its real flags.
+- **Count a prop before scattering it.** A croton bush is 18,778 triangles; three a stretch were 56,000 for the
+  brightest, least needed thing on the road. A lamp is 5,500, a shrub 3,063, a rain tree 34,787 (its fuller body
+  112,118). The numbers come from the file in a second (a scratch `glbbox`), before the first is placed.
+- **A model's origin is not where its pole is.** The street lamp's pole stands 0.72 m off its own origin and its head
+  0.68 m the other side; a turn worked out for "an arm over the road" laid it along the road, and every glow hung in
+  the air a metre from its lamp through two rounds of pictures. Slice the model by height and read where its parts are
+  (v12.1: measure a model's facing and ends, never assume them).
+- **A generated tree cannot be simplified, and its far body needs its paint another way.** One fused surface, its sheet
+  cut into thousands of islands: 34,787 triangles asked down to a fifth came back as 31,898 (v8.0 said so of a flat
+  export). tools/farbody.cjs welds the places, carries the sheet's colour onto the points (every point's colour, kept
+  or not, to the nearest point that stays: a simplifier takes leaves first, and the first far bodies had a third less
+  green than their models), simplifies with no sheet in the way, and writes no normals (a leaf's top and underside
+  share points). A far body is lit as its model is (the copied `stand` lifts a model with a metal map threefold).
+- **A measure of "the same thing in two pictures" must be of the same thing.** Comparing a model with its far body by
+  "every pixel that differs and is not sky" counted the gaps between a model's leaves against the far body's filled
+  crown, and sent me after a tint twice. One tree against the sky, each picture's shape worn in by a few pixels, only
+  the pixels inside BOTH: the two agreed within 8 % in every channel and nothing needed tinting (v9.3: when a fix
+  fails twice the measure is wrong).
+- **A guard written on a guess is taken out when the guess is measured wrong.** The line of nine stood with their arms
+  off their sides and I took it for the pose their bodies were made in. Their stand takes were running at full weight;
+  the arms hang 14 to 17 degrees off straight down in Meshy's Idle_3 and Idle_4 on a broad body (a person at ease:
+  within about 8). The guard came out (v9.0); the angle is now a measure a stand is picked by.
