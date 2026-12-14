@@ -30,12 +30,13 @@
                     pocong's face stands 1.54 up its bundle and 0.11 ahead of its middle; the soldier's Grab is laid from
                     0.9 to 1.35 s of the take (his hands rise and close: both end 1.21 m ahead of his own spot, 42 degrees
                     to his left: he is turned by that, so they close on the lens) */
-                 face: { pocong: [0.42, 0.04], soldier: [0.9, 0.05], pontianak: [0.5, 0.13], redlady: [0.5, 0.12] },
+                 face: { pocong: [0.42, 0.04], soldier: [0.9, 0.05], pontianak: [0.5, 0.13], redlady: [0.5, 0.03] },
                  pocFace: [1.54, 0.11], pocLean: 0.32, grabT: [0.9, 1.35], ladyTell: 0.9, ladyTellT: [0.2, 1.05], ladyStrikeT: [1.05, 1.4], ladyStrike: 0.25,
                  hang: [15, 3.4, 3.1], dive: 1.3, diveTell: 0.8, diveFast: 0.75, diveTellFast: 0.42, reel: 0.9, passes: 3,
                  ladyAt: 13, ladyStep: 5.5, ladyNear: 1.8, ladyPush: 4.2, ladyHp: 3 };
     const RG = { on: false, run: 0, t: 0, s: 0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: 5, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0,
-                 clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, said: 0, wave: 0, q: 977, ghosts: [], fx: [], marks: [], frozen: false, only: null };
+                 clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, said: 0, wave: 0, q: 977, ghosts: [], fx: [], marks: [], frozen: false, only: null,
+                 redT: -9, redK: 0, coldT: -9, coldK: 0 };
     const rgRnd = () => ((RG.q = (RG.q * 9301 + 49297) % 233280) / 233280);
     const rgEase = (u) => u * u * (3 - 2 * u), rg01 = (v) => Math.max(0, Math.min(1, v));
 
@@ -44,7 +45,7 @@
     const POCONGS = [];
     for (let i = 0; i < 4; i++) {
       const g = stand('w54pocong', 0, -40, 0, 0, { done(m) { m.traverse(q => { if (q.isMesh) { q.frustumCulled = false; for (const mm of [].concat(q.material)) { mm.transparent = true; mm.depthWrite = true; } } }); } });
-      g.visible = false; POCONGS.push({ kind: 'pocong', g, on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, fast: false, from: [0, 0, 0], to: [0, 0, 0], hop: 0 });
+      g.visible = false; POCONGS.push({ kind: 'pocong', id: 'p' + i, g, on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, fast: false, from: [0, 0, 0], to: [0, 0, 0], hop: 0 });
     }
     /* THE THREE THAT ARE PEOPLE of the chapter's own machinery (c_cast.js mkPerson; their files: masters/v32.0/people/
        ghosts.sh): each ONE BODY a copy, its take laid at an exact moment by pose() from the game's own clock (P.rate 0: the
@@ -55,9 +56,9 @@
       P.ht = null; P.rate = 0; P.stillTalk = true; P.hidden = true; P.group.visible = false;
       return P;
     }
-    const SOLDIERS = []; for (let i = 0; i < 3; i++) SOLDIERS.push({ kind: 'soldier', P: ghostPerson('p54gsoldier', 'Walking', { 2: 'p54gsoldierfar' }), on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, rank: i, g0: 0, from: [0, 0, 0], to: [0, 0, 0], walked: 0 });
-    const PONTI = { kind: 'pontianak', P: ghostPerson('p54gpontianak', 'Float'), on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, pass: 0, hp: 2, side: 1, from: [0, 0, 0], to: [0, 0, 0] };
-    const LADY = { kind: 'redlady', P: ghostPerson('p54gredlady', 'Walking'), on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, hp: 3, gap: 0, from: [0, 0, 0], to: [0, 0, 0] };
+    const SOLDIERS = []; for (let i = 0; i < 3; i++) SOLDIERS.push({ kind: 'soldier', id: 's' + i, P: ghostPerson('p54gsoldier', 'Walking', { 2: 'p54gsoldierfar' }), on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, rank: i, g0: 0, from: [0, 0, 0], to: [0, 0, 0], walked: 0 });
+    const PONTI = { kind: 'pontianak', id: 'pt', P: ghostPerson('p54gpontianak', 'Float'), on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, pass: 0, hp: 2, side: 1, from: [0, 0, 0], to: [0, 0, 0] };
+    const LADY = { kind: 'redlady', id: 'ld', P: ghostPerson('p54gredlady', 'Walking'), on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, hp: 3, gap: 0, from: [0, 0, 0], to: [0, 0, 0] };
     const _zgA = new THREE.Vector3(), _zgB = new THREE.Vector3();
     /* a copy's own paint, made its own the first time it is faded (a clone shares its materials: v9.1) */
     function ghostPaint(G) { const out = []; G.P.group.traverse(q => { if (!q.isMesh) return;
@@ -83,7 +84,7 @@
       G.s = G.from[0] + (RG.s - hd - lead - G.from[0]) * e; G.d = G.from[1] + (RG.d - G.from[1]) * e; G.y = G.from[2] + ((RW.eye - drop - hy) - G.from[2]) * e; }
     /* where a ghost is drawn; the line of its body a breath can land on (c0 to c1); where its ring stands (at); and its
        FACE (what the lens turns to as it strikes): for a body, read from its own head and hips where it is drawn */
-    const GH_AT = { soldier: [-0.24, -0.08], pontianak: [-0.1, 0.09], redlady: [-0.2, 0.08] };      // [the ring, the face] from the head joint, metres up
+    const GH_AT = { soldier: [-0.24, -0.08], pontianak: [-0.1, 0.09], redlady: [-0.2, -0.05] };      // [the ring, the face] from the head joint, metres up
     function ghostPlace(G) {
       const [x, z] = roadPos(G.s, G.d), ex = yaw.position.x, ez = yaw.position.z, ry = Math.atan2(ex - x, ez - z);
       if (!G.c0) { G.c0 = [0, 0, 0]; G.c1 = [0, 0, 0]; G.at = [0, 0, 0]; G.face = [0, 0, 0]; }
@@ -325,13 +326,21 @@
     }
     const GH_TICK = { pocong: (G, dt) => pocongTick(G, dt), soldier: soldierTick, pontianak: pontiTick, redlady: ladyTick };
     function passThrough(G) {
-      RG.through++; G.st = 'through'; G.t = 0;
-      if (kit && kit.chill) kit.chill(0.55, { secs: 0.08 }); after(0.5, () => { if (kit && kit.chill) kit.chill(0, { secs: 0.7 }); });
+      RG.through++; G.st = 'through'; G.t = 0; RG.coldT = RG.t;
       sfx54('u54cold', 0.8, 0);
     }
+    /* WHAT A HIT AND A PASS DO TO HIS SIGHT, on the game's own clock like everything else (so slow motion slows them, a
+       pause holds them, and a probe that holds the clock can photograph them): the red at the edges of his sight from
+       the instant he is hit, gone in seven tenths of a second; the cold as one goes through him, gone in a second and
+       a fifth. Each is asked of the engine only when its share has changed */
+    function rgFx() {
+      const ur = (RG.t - RG.redT) / 0.7, kr = ur >= 0 && ur < 1 ? +(0.85 * (1 - ur) * (1 - 0.5 * ur)).toFixed(3) : 0;
+      if (kit && kit.edge && kr !== RG.redK) { RG.redK = kr; kit.edge(kr > 0.004 ? { color: [190, 24, 24], k: kr, secs: 0.01 } : null); }
+      const uc = (RG.t - RG.coldT) / 1.2, kc = uc >= 0 && uc < 1 ? +(0.55 * (1 - uc)).toFixed(3) : 0;
+      if (kit && kit.chill && kc !== RG.coldK) { RG.coldK = kc; kit.chill(kc, { secs: 0.01 }); }
+    }
     function scare(G) {
-      RG.hits++; RG.kick = 1; RG.kickT = RG.t; G.st = 'through'; G.t = 0;
-      if (kit && kit.edge) { kit.edge({ color: [190, 24, 24], k: 0.85, secs: 0.04 }); after(0.35, () => { if (kit && kit.edge) kit.edge({ color: [190, 24, 24], k: 0, secs: 0.5 }); }); }
+      RG.hits++; RG.kick = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
       if (kit && kit.award) kit.award('sanity', RW.hitSanity, { minigame: true });
       sfx54('u54scare', 1, 0);
@@ -392,7 +401,7 @@
       if (!RG.on || RG.ended) return;
       /* (a probe's hold: the clock stands, every ghost laid where its state has it, so a moment a fifth of a second
          long can be photographed: the chapter's dbg.rails) */
-      if (RG.frozen) { for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, 0); burstTick(0); rgMarks(); return; }
+      if (RG.frozen) { for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, 0); burstTick(0); rgFx(); rgMarks(); return; }
       RG.t = t;
       /* the walk: always forward (R32, R34). It slows to a careful pace while something's ring is red, and to a crawl
          where the rail is running out with a stage still to come: never a stop */
@@ -404,7 +413,7 @@
       if (RG.held && RG.breath < RW.breath) { RG.refT += dt; if (RG.refT >= RW.refill) { RG.refT -= RW.refill; RG.breath++; sfx54('u54refill', 0.5, 0); } }
       if (RG.wave < ST.length && RG.dist >= ST[RG.wave].at && !rgAlive()) ST[RG.wave++].go();
       for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt);
-      burstTick(dt); rgMarks();
+      burstTick(dt); rgFx(); rgMarks();
       const act = rgAlive();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : act ? W.rgBlow : W.rgKeep, { complete: false });
       if (RG.s <= RW.to && !left) rgEnd();
@@ -431,7 +440,7 @@
     }
     const rgDbg = { freeze(on = true) { RG.frozen = !!on; return RG.frozen; }, only(kind) { RG.only = kind || null; return RG.only; }, lay: rgLay,
                     /* (the held game stepped on by exactly `dt`: a strike a fifth of a second long, a twentieth at a time) */
-                    step(dt) { RG.t += dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); burstTick(dt); rgMarks(); return railsSnap(); },
+                    step(dt) { RG.t += dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); burstTick(dt); rgFx(); rgMarks(); return railsSnap(); },
                     clear() { for (const G of RG.ghosts.slice()) ghostGone(G); for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; B.t0 = -9; } return true; }, look(yawOff, pitch) { RG.yawOff = yawOff || 0; RG.pitchAim = pitch != null ? pitch : RW.upPitch; return true; },
                     eyes(down) { RG.held = !!down; RG.downK = down ? 1 : 0; return RG.downK; }, people: () => ({ SOLDIERS, PONTI, LADY, POCONGS }), RW, RG };
     function railsBegin(place = true) {
@@ -439,7 +448,7 @@
       worldPhase('back'); folSet(LINE.back, RW.from + 2.4, 1); leadSet(RW.from, -1);
       for (const G of RG.ghosts.slice()) ghostGone(G);
       Object.assign(RG, { on: true, run: play.run, t: 0, s: RW.from, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: RW.upPitch,
-                          clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: 0, q: 977, frozen: false });
+                          clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: 0, q: 977, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0 });
       rgSaidAt = -9;
       if (visOpen() && kit && kit.vision) kit.vision(false);
       if (kit && kit.losePoint) kit.losePoint();
@@ -447,8 +456,9 @@
       if (!ok) { console.warn('e5c4: the rails would not open (state ' + getState() + ')'); RG.on = false; }
       play.busy = false;
     }
+    function rgSightBack() { if (kit && kit.edge) kit.edge(null); if (kit && kit.chill) kit.chill(0, { secs: 0.2 }); RG.redK = 0; RG.coldK = 0; RG.redT = -9; RG.coldT = -9; }
     function rgEnd() {
-      RG.ended = true;
+      RG.ended = true; rgSightBack();
       if (kit) { kit.railsMarks(null); kit.rails(null); kit.objective(null); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; }
@@ -460,8 +470,9 @@
       if (kit && kit.railsState && kit.railsState().on) { kit.railsMarks(null); kit.rails(null, { back: true }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
+      if (RG.redK || RG.coldK) rgSightBack();
       RG.on = false; RG.ended = false; RG.held = false; RG.downK = 0;
     }
     const railsSnap = () => ({ on: RG.on, t: +RG.t.toFixed(2), s: +RG.s.toFixed(2), v: +RG.v.toFixed(2), held: RG.held, down: +RG.downK.toFixed(2), breath: RG.breath, clears: RG.clears, hits: RG.hits,
                                through: RG.through, taps: RG.taps, misses: RG.misses, wave: RG.wave, ended: RG.ended,
-                               ghosts: RG.ghosts.map(G => [G.kind, G.st, +ghostGap(G).toFixed(2), +G.d.toFixed(2), +G.y.toFixed(2), +G.fade.toFixed(2), G.at ? G.at.map(v => +v.toFixed(2)) : null, +ghRing(G).toFixed(2), G.P ? !!G.P.ready : true]) });
+                               ghosts: RG.ghosts.map(G => [G.kind, G.st, +ghostGap(G).toFixed(2), +G.d.toFixed(2), +G.y.toFixed(2), +G.fade.toFixed(2), G.at ? G.at.map(v => +v.toFixed(2)) : null, +ghRing(G).toFixed(2), G.P ? !!G.P.ready : true, G.id]) });
