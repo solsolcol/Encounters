@@ -11,6 +11,14 @@
 #   width    the hand's width across its knuckles (index to little-finger knuckle) against its length (wrist to the
 #            middle knuckle) in the picture: a hand seen edge-on, palm to the floor from the front, reads narrow
 # Usage: <venv with mediapipe>/bin/python -I tools/probes/apose.py <models dir> <picture> [<picture> ...] [--crops DIR]
+#        [--jitter N]
+# --jitter N (14 Dec 2026, e5c4's Ryan): A READING AT ITS BAR IS READ MORE THAN ONCE. The hand is found on a crop round
+# the BODY's wrist point, and a hand seen edge-on is 60 px wide: the same pixels read a finger's kink 10 once and 11 the
+# next, because another part of the picture had moved the body's points by a pixel and the crop with them. With N (odd, 3
+# or 5) the hand is read on N x N crops, each moved a few pixels (up to 4 % of the forearm) and on two sizes, and every
+# in-picture number of the hand is given as the MEDIAN of those readings with their lowest and highest (`*_med`,
+# `*_range`). The single reading is printed as before; a pass is judged on the median, and a range that straddles a bar
+# says the picture stands AT the bar, never clear of it.
 # The models (hand_landmarker.task, pose_landmarker_heavy.task) are MediaPipe's own, fetched from
 # storage.googleapis.com/mediapipe-models/ into a scratch folder. A picture that is a real person's photograph stays
 # on the machine (CLAUDE.md, THE REPOSITORY IS PUBLIC): this tool only reads it.
@@ -32,9 +40,11 @@ def sang2(a, b):  # signed angle from a to b in the picture (y down), degrees
 
 def main():
     args = sys.argv[1:]
-    crops = None
+    crops = None; jit = 0
     if '--crops' in args:
         i = args.index('--crops'); crops = args[i + 1]; del args[i:i + 2]; os.makedirs(crops, exist_ok=True)
+    if '--jitter' in args:
+        i = args.index('--jitter'); jit = int(args[i + 1]); del args[i:i + 2]
     mdir, pics = args[0], args[1:]
     BO = mpt.BaseOptions
     pose = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
@@ -128,6 +138,34 @@ def main():
                 kink[nm] = round(ang(L[pp] - L[m], L[t] - L[pp]), 0) if np.linalg.norm(L[pp] - L[m]) > 3 and np.linalg.norm(L[t] - L[pp]) > 3 else None
             r['finger_from_hand_line_2d'] = line
             r['finger_kink_2d'] = kink
+            if jit > 1:
+                # the same hand read on jit x jit moved crops and two sizes: the in-picture numbers as medians with ranges
+                KK = {nm: [] for nm in ('index', 'middle', 'ring', 'little')}; WW = []; WL = []; found = 0; tried = 0
+                offs = np.linspace(-fl * 0.04, fl * 0.04, jit)
+                for sc in (0.95, 1.08):
+                    for ox in offs:
+                        for oy in offs:
+                            tried += 1
+                            hj = max(fl * 0.95, 60) * sc
+                            jx0, jy0 = int(max(0, c[0] + ox - hj)), int(max(0, c[1] + oy - hj))
+                            jx1, jy1 = int(min(W, c[0] + ox + hj)), int(min(H, c[1] + oy + hj))
+                            cj = np.ascontiguousarray(arr[jy0:jy1, jx0:jx1]); jh, jw = cj.shape[:2]; js = max(jh, jw)
+                            sj = np.full((js, js, 3), 255, np.uint8); sj[:jh, :jw] = cj
+                            hj_ = hands.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=sj))
+                            if not hj_.hand_landmarks: continue
+                            found += 1
+                            Lj = np.array([(l.x * js + jx0, l.y * js + jy0) for l in hj_.hand_landmarks[0]])
+                            for nm, (m, pp, t) in (('index', (5, 6, 8)), ('middle', (9, 10, 12)), ('ring', (13, 14, 16)), ('little', (17, 18, 20))):
+                                if np.linalg.norm(Lj[pp] - Lj[m]) > 3 and np.linalg.norm(Lj[t] - Lj[pp]) > 3:
+                                    KK[nm].append(ang(Lj[pp] - Lj[m], Lj[t] - Lj[pp]))
+                            WW.append(sang2(fore2, Lj[9] - Lj[0]) * (1 if outward < 0 else -1))
+                            WL.append(float(np.linalg.norm(Lj[5] - Lj[17]) / (np.linalg.norm(Lj[9] - Lj[0]) or 1)))
+                r['jitter_found'] = [found, tried]
+                r['finger_kink_2d_med'] = {nm: (round(float(np.median(v)), 1) if v else None) for nm, v in KK.items()}
+                r['finger_kink_2d_range'] = {nm: ([round(float(min(v)), 1), round(float(max(v)), 1)] if v else None) for nm, v in KK.items()}
+                if WW:
+                    r['wrist_inplane_med'] = round(float(np.median(WW)), 1); r['wrist_inplane_range'] = [round(float(min(WW)), 1), round(float(max(WW)), 1)]
+                    r['width_over_length_med'] = round(float(np.median(WL)), 2); r['width_over_length_range'] = [round(float(min(WL)), 2), round(float(max(WL)), 2)]
             r['thumb_from_hand_line_2d'] = round(ang(axis, L[4] - L[2]), 0)
             r['hand_px'] = [int(L[:, 0].min()), int(L[:, 1].min()), int(L[:, 0].max()), int(L[:, 1].max())]
             # THE HAND'S SIZE (R53, 1 Dec 2026: "why are her hands so small"): its length from the wrist (the body's

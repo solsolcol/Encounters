@@ -156,3 +156,14 @@ masters/v31.0/src/**
 !masters/v31.0/src/*/jobs.json
 masters/v31.0/src/**/*.lock
 masters/v30.0/ref/
+
+# v32.0 (episode 5 chapter 4): the people's and the things' sources (reference pictures, Meshy's files, takes), large and
+# remade by their recipes; kept on the sources branch at the chapter's release (tools/srcbackup.py); only the Meshy
+# ledger is kept in git. And his own
+# photographs of the road, the fence or the tree, if he sends any: NEVER committed (this repository is public)
+masters/v32.0/src/**
+!masters/v32.0/src/*/
+!masters/v32.0/src/jobs.json
+!masters/v32.0/src/*/jobs.json
+masters/v32.0/src/**/*.lock
+masters/v32.0/ref/

@@ -1,0 +1,40 @@
+v32.0 · masters/v32.0/people/PROMPTS.txt: the reference pictures of episode 5 chapter 4's two new men, as asked.
+
+Made 14 Dec 2026 through the ElevenLabs connector's picture flow (flow hdqBFq9souKdDSLtClWc, "e5c4 people references
+(A pose)"), model gpt-image-2.6-sunburst (GPT Image), quality max, 2K (1360 x 2048), aspect 2:3, background opaque, PNG,
+two takes a man (priced first: 5,419 credits estimated for the four, 677 each charged, about 2,709 in all). No reference
+image was given to it (two made-up men; nobody real). The A-pose paragraph is the one masters/v30.0/people/PROMPTS.txt
+settled (R45 to R55 of docs/V29.0-E5C1-PLAN.md), word for word.
+
+No glasses on either, on purpose (e5c3's Desmond: the generator fused his glasses into his face). Ryan's T-shirt is pale
+sky blue, not the plan's navy: Desmond, who walks in the same line, wears navy, and at night the two would be one shape.
+
+================================================================================================================
+RYAN (node 2kvCcoTJ0tpeoQXHubwC; takes a1 = generation VIbQQkHOvJXUKytS3Ku8, a2 = oEBGp5PAY6hjxn8bKvY0)
+================================================================================================================
+Use: a clean full-body character reference photograph for building a 3D model of a person. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: one made-up man, Singaporean Chinese, about twenty-three, a quiet university student out for dinner with his aunt's temple group. Slim, average height. Short neat black hair with a plain short fringe, his ears and forehead uncovered. Clean-shaven, clear skin. No glasses, nothing on his face. A calm, reserved, slightly shy face, mouth closed, looking straight into the lens. Wearing a plain pale sky-blue crew-neck cotton T-shirt with short sleeves, no print, no logo, the hem untucked and straight; plain dark navy cotton shorts to just above the knee; plain white trainers with short white socks. No glasses, no watch, no jewellery, no necklace, no earphones, no cap, no bag, nothing in his hands, nothing in his pockets.
+
+The whole body is in frame from the top of the hair to the soles of the trainers, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. He stands straight and still, weight even, feet hip-width apart and pointing forward.
+
+The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the elbow, angled about 30 degrees out from the side of the body, with clear white background showing between each arm and the torso. Each wrist is perfectly straight, so each hand continues the exact straight line of its forearm, with no bend up, down or sideways. Each palm faces straight down toward the floor, the backs of the hands facing up. Seen from this camera in front, each hand is therefore almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight along the upper edge of the hand. Neither the palm nor the back of the hand faces the camera. All four fingers are straight and pressed together side by side like a flat blade, not spread, not curled, no gaps between them. Both hands are a real adult man's size, each hand about three quarters as long as his forearm and a little longer than his face from chin to hairline, the two hands the same size.
+
+Photorealistic, natural skin texture, true colours.
+
+Constraints: exactly one person; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no glasses; no logos; no extra objects; no shadow on the white.
+
+================================================================================================================
+JASON (node b6eSSeht6BSvaYvvIar3; takes a1 = generation EE0R2aJ8v5Jbi26ldwDw, a2 = tAD7snjUjK5uTx3temQd)
+================================================================================================================
+Use: a clean full-body character reference photograph for building a 3D model of a person. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: one made-up man, Singaporean Chinese, about thirty-two, cheerful and a little loud, out for dinner with friends. Stocky build, broad shoulders, a slight belly, average height. Short black hair, neat short back and sides with a short textured top, his ears and forehead uncovered. Clean-shaven. No glasses, nothing on his face. A lively, good-humoured face with a slight closed-mouth smile, looking straight into the lens. Wearing a loose short-sleeved button-up shirt with an open flat collar in a bright printed pattern of small tropical leaves in teal and orange on a cream ground, no words, no logo, worn untucked with its hem straight; plain dark grey cotton bermuda shorts to just above the knee; plain brown leather strap sandals, bare feet in them. No glasses, no watch, no jewellery, no necklace, no earphones, no cap, no bag, no phone, nothing in his hands, nothing in his pockets.
+
+The whole body is in frame from the top of the hair to the soles of the sandals, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. He stands straight and still, weight even, feet hip-width apart and pointing forward.
+
+The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the elbow, angled about 30 degrees out from the side of the body, with clear white background showing between each arm and the torso. Each wrist is perfectly straight, so each hand continues the exact straight line of its forearm, with no bend up, down or sideways. Each palm faces straight down toward the floor, the backs of the hands facing up. Seen from this camera in front, each hand is therefore almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight along the upper edge of the hand. Neither the palm nor the back of the hand faces the camera. All four fingers are straight and pressed together side by side like a flat blade, not spread, not curled, no gaps between them. Both hands are a real adult man's size, each hand about three quarters as long as his forearm and a little longer than his face from chin to hairline, the two hands the same size.
+
+Photorealistic, natural skin texture, true colours.
+
+Constraints: exactly one person; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no glasses; no logos; no words on the shirt; no extra objects; no shadow on the white.
