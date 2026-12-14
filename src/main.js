@@ -10343,7 +10343,24 @@ function kitInit() {
        into the button's own `.vAsk` as the ask begins, below, where the frame sets the eye's classes; they were two
        attributes a generated layer read, which nothing that measures the HUD could see) */
   } }
-  $('interact')?.querySelector('.ibadge')?.addEventListener('click', e => { e.stopPropagation(); interactNow(); });
+  /* v32.0 (the eighty-eighth seam; CP2.3 of episode 5 chapter 4, whose KEEP THEM WALKING is played walking: one thumb on
+     the stick, the one who lapsed pressed with the other). A tap on the THING is taken finger by finger (onTouchEnd), so
+     it was always heard under a held stick; a tap on the BADGE is its click, and a browser makes no click of a tap made
+     while another finger is on the glass: measured by real touches (tools/probes/e5c4presstap.mjs: 2 of 2 badge taps
+     under a held stick did nothing, 4 of 4 on the person pressed). A hotspot that declares `badgeDown: true` has its badge
+     pressed as a FINGER (or a pen) comes DOWN on it, as the eye and a chapter button's `down` are (v31.0); the click
+     after it is that same press, never a second; a mouse's press is its click, as it always was. A hotspot that does
+     not declare it is pressed by the badge's click alone, exactly as before: no chapter before this one declares it
+     (fixturetest badgeDownAbsent, badgeDownOn, badgeDownOnce, badgeDownUnderStick) */
+  /* (which click is "the click after it" is told by the press itself, never by a clock: a finger-down press arms the
+     badge, the next click on it is swallowed, and every new pointer coming down disarms it first, so an arm can never
+     outlive its own press. A clock was tried first, 900 ms as the eye's has: on a machine that answered the lift a
+     second late the click came after it and pressed again; fixturetest's badgeDownOnce caught it, 14 Dec 2026) */
+  { const ib = $('interact')?.querySelector('.ibadge'); let ibArmed = false;
+    ib?.addEventListener('pointerdown', e => { ibArmed = false;
+      if (e.pointerType === 'mouse' || state !== 'play' || !(activeSpot && activeSpot.badgeDown)) return;
+      e.stopPropagation(); e.preventDefault(); ibArmed = true; interactNow(); });
+    ib?.addEventListener('click', e => { e.stopPropagation(); if (ibArmed) { ibArmed = false; return; } interactNow(); }); }
   $('torchBtn')?.addEventListener('click', e => { e.stopPropagation(); torchToggle(); });
   /* v12.0: the fire and reload buttons — a phone's trigger; a mouse's is the click */
   const ab = $('aimBtn');

@@ -4339,7 +4339,7 @@ K.tagGoneWithChapter = await p.evaluate(() => {
     if (!ok) console.log('tag phone ' + name + ' parts:', JSON.stringify(r));
     return ok;
   };
-  for (const k of ['tagPhoneOpen', 'tagPhoneStaleFinger', 'tagPhoneStick', 'tagPhoneNoLook', 'tagPhonePickInStickHalf', 'tagPhoneButton', 'tagHudPhone', 'tagHudLowPhone',
+  for (const k of ['badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick', 'tagPhoneOpen', 'tagPhoneStaleFinger', 'tagPhoneStick', 'tagPhoneNoLook', 'tagPhonePickInStickHalf', 'tagPhoneButton', 'tagHudPhone', 'tagHudLowPhone',
                    'tagPartyShown', 'tagCallSeam', 'tagArtSeam', 'tagWideSeam', 'tagPartyFilm', 'tagPartyTap', 'tagPartyHere', 'tagPartyLock', 'tagPartyAsk', 'tagPartyTab', 'tagPartyHudPhone', 'tagPartyHudLowPhone', 'tagPartyHudWide', 'tagArrowClear', 'tagArrowBy',
                    'tagSlowSeam', 'popSeam', 'cutInWide', 'cutInSeam', 'barsSeam']) K[k] = false;
   try {
@@ -4363,6 +4363,41 @@ K.tagGoneWithChapter = await p.evaluate(() => {
     const touch = (type, pts, ts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id, radiusX: 4, radiusY: 4, force: 1 })),
                                                                            ...(ts ? { timestamp: ts } : {}) });
     const tap = async (x, y, id) => { const ts = Date.now() / 1000; await touch('touchStart', [[x, y, id]], ts); await touch('touchEnd', [], ts + 0.09); };
+    /* ---- v32.0 (the eighty-eighth seam): A HOTSPOT'S BADGE PRESSED AS A FINGER COMES DOWN (`badgeDown`). He is stood at the
+       fixture's switch, whose badge is then on the glass. ABSENT: a finger down on the badge presses nothing, and its lift
+       (the click a lone finger's tap makes) presses once, as it always did. DECLARED: the finger's coming down presses
+       at once, and the click after it is that same press. UNDER A HELD STICK (another finger down on the left, not
+       moved, so he stands where he is): the badge's finger still presses, where a click would never come. A lifted
+       finger is a touchEnd that LISTS it (tools/probes/e5c4presstap.mjs: tried on a blank page) */
+    { const home = await pEval(`const y = E.yaw; const h = { x: y.position.x, z: y.position.z, r: y.rotation.y }; y.position.x = -6; y.position.z = -4.7; y.rotation.y = 0; return h;`);
+      const shown = await pUntil(`const el = document.getElementById('interact'); return !!el && !el.classList.contains('hide') && document.getElementById('itxt').textContent === 'Flip the switch';`, 30000);
+      const at = await pEval(`const r = document.querySelector('#interact .ibadge').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];`);
+      const flips = () => pEval(`return st.switchFlips();`), settle = async () => { await pEval(`await frames(3); return true;`); await pp.waitForTimeout(250); };
+      const n0 = await flips();
+      let ts = Date.now() / 1000;
+      await touch('touchStart', [[at[0], at[1], 7]], ts); await settle(); const a1 = await flips();
+      await touch('touchEnd', [], ts + 0.09); await settle(); await pUntil(`return st.switchFlips() >= ${n0 + 1};`, 8000); const a2 = await flips();
+      K.badgeDownAbsent = shown && a1 === n0 && a2 === n0 + 1;
+      if (!K.badgeDownAbsent) console.log('badgeDownAbsent parts:', JSON.stringify({ shown, at, n0, a1, a2 }));
+      await pp.waitForTimeout(1000);
+      await pEval(`return st.switchBadgeDown(true);`);
+      ts = Date.now() / 1000;
+      await touch('touchStart', [[at[0], at[1], 7]], ts); await settle(); const b1 = await flips();
+      K.badgeDownOn = b1 === a2 + 1;
+      await touch('touchEnd', [], ts + 0.09); await settle(); await pp.waitForTimeout(600); const b2 = await flips();
+      K.badgeDownOnce = b2 === a2 + 1;
+      if (!K.badgeDownOn || !K.badgeDownOnce) console.log('badgeDownOn/Once parts:', JSON.stringify({ a2, b1, b2 }));
+      await pp.waitForTimeout(1000);
+      ts = Date.now() / 1000;
+      await touch('touchStart', [[80, 700, 1]], ts); await settle();
+      await touch('touchStart', [[80, 700, 1], [at[0], at[1], 7]], ts + 0.5); await settle(); const c1 = await flips();
+      const held = await pEval(`return document.getElementById('stick').classList.contains('on');`);
+      await touch('touchEnd', [[at[0], at[1], 7]], ts + 0.59); await settle(); await pp.waitForTimeout(600); const c2 = await flips();
+      await touch('touchEnd', [], ts + 1.2); await settle();
+      K.badgeDownUnderStick = held === true && c1 === b2 + 1 && c2 === b2 + 1;
+      if (!K.badgeDownUnderStick) console.log('badgeDownUnderStick parts:', JSON.stringify({ held, b2, c1, c2 }));
+      await pEval(`st.switchBadgeDown(false); const y = E.yaw; y.position.x = arg.x; y.position.z = arg.z; y.rotation.y = arg.r; await frames(3); return true;`, home);
+      await pp.waitForTimeout(400); }
     /* a finger down on the stick's half BEFORE the mode opens */
     await touch('touchStart', [[80, 700, 1]]);
     await touch('touchMove', [[80, 694, 1]]);

@@ -580,9 +580,11 @@
        the person (a tap or a click on them, or E while he faces them: the 28th seam, a look-spot answered by a press) */
     const RYAN_AT = { x: 0, y: 1.5, z: 0 };
     const hotspots = [
-      { id: 'settle', pos: G.at, radius: KW.reach, prompt: W.hotSettle, markY: 0, pressAim: true, aim: 0.3, hits: markHit(() => G.at, 0.12), ground: 'the walk back (lamp B)',
+      /* (`badgeDown`, the engine's 88th seam: the game is played with one thumb on the stick, and a tap on the BADGE made
+         with the other makes no click; a tap on the person was always heard: tools/probes/e5c4presstap.mjs) */
+      { id: 'settle', pos: G.at, radius: KW.reach, prompt: W.hotSettle, markY: 0, pressAim: true, aim: 0.3, badgeDown: true, hits: markHit(() => G.at, 0.12), ground: 'the walk back (lamp B)',
         enabled: () => phase === 'back' && G.on && !G.down && !!G.cur && !play.busy, onInteract() { return settle(); } },
-      { id: 'ryan', pos: RYAN_AT, radius: 12, prompt: W.hotRyan, markY: 0, pressAim: true, aim: 0.3, hits: markHit(() => RYAN_AT, 0.12), ground: 'the walk back (lamp B)',
+      { id: 'ryan', pos: RYAN_AT, radius: 12, prompt: W.hotRyan, markY: 0, pressAim: true, aim: 0.3, badgeDown: true, hits: markHit(() => RYAN_AT, 0.12), ground: 'the walk back (lamp B)',
         enabled: () => { if (!(phase === 'back' && G.on && !G.down && G.ryanStopped && !G.ryanSaid && !play.busy)) return false; const P = cast.ryan.group.position; RYAN_AT.x = P.x; RYAN_AT.z = P.z; return true; },
         onInteract() { G.ryanSaid = true; say('zv54b10'); return true; } }
     ];

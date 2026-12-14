@@ -12,7 +12,9 @@
      HIS FLAT, the next morning, is a pocket world 300 m out along +x that only the endings see.
      WHAT b_world.js SETS IN THE HEAD'S DATA (the place decides it): the spawn (the village's last lamp, looking down the
      road), the decision's anchor (where Ryan stops), the bounds, and the models of the game the place stands, declared */
-  const ROAD_PTS = [[0, 106], [0, 82], [1.5, 52], [7, 22], [11.5, -8], [10, -38], [3, -64], [-10, -85], [-24, -100], [-36, -110]];
+  /* (its last three points, CP5.2: past the stair it bends left behind the hill and its trees, as the real one goes round
+     the hill's west side, so the road is never seen to stop; he is kept to s 226, RS.end) */
+  const ROAD_PTS = [[0, 106], [0, 82], [1.5, 52], [7, 22], [11.5, -8], [10, -38], [3, -64], [-10, -85], [-24, -100], [-36, -110], [-50, -117], [-66, -117], [-80, -108]];
   const RD = (() => {
     const P = ROAD_PTS, pts = [];
     const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
@@ -67,7 +69,7 @@
     bend: 172,
     hill: 198,                                // the hill's foot comes to the footway: THE FENCE's film begins as he reaches it
     stair: 206,                               // the long stair's foot
-    end: RD.L - 2.5
+    end: 226                                  // as far as he walks: the road itself goes on round the bend, out of sight
   };
   /* ACROSS IT (d): the footway 2.4 m wide; a grass verge on each side of it; the kerb; two lanes; the far kerb and verge;
      the chalets' fence and hedge. He may walk from the left verge's edge to the far verge (the road is a quiet one) */
@@ -517,8 +519,8 @@
 
     /* ================================================================ THE ROAD (set B) is BUILT in b_xroad.js (the tracker's
        CP5.1: `roadBuild()`, called at that part's foot once everything it uses is made). Here: its two ends' numbers, the
-       lamps' list and their dimming, the walls that keep him on it. SETS A, C AND D below are still M1's STAND-IN SHELLS
-       (CP5.2, CP5.3, CP5.5), never a block figure, every tree and lamp a real model of the game's */
+       lamps' list and their dimming, the walls that keep him on it. SETS A AND D below are still M1's STAND-IN SHELLS
+       (CP5.3, CP5.5), never a block figure, every tree and lamp a real model of the game's; set C is b_yhill.js */
     const L0 = -4, L1 = RD.L;
     /* THE WALLS THAT KEEP HIM ON IT: the left verge's edge, the far verge's edge, the hawker centre's front behind the
        opening, the road's end past the stair */
@@ -540,33 +542,9 @@
       const [px, pz] = roadPos(RS.ring, 0);
       pool(px, 0.04, pz, 22, 20, 0xfff0d8, 0.4, { look: 'tubes', parent: gR });
     }
-    /* SET C, THE HILL'S FOOT (a stand-in): the grass slope rising to the left of the footway, the long stair with its one
-       rusted rail, the fence across the slope's top with the blue board beside the stair's head, the white block behind
-       it (plan 6.2; the fence is at the TOP: docs/research/V32.0-CHANGI.md 5) */
+    /* SET C, THE HILL'S FOOT: built in its own part, b_yhill.js (CP5.2); its two measures are kept here, where the films
+       and the stage's plan read them (the fence is at the TOP: docs/research/V32.0-CHANGI.md 5) */
     const HILLTOP = { rise: 11, run: 24 };
-    {
-      const s0 = RS.hill - 2, s1 = RD.L, dA = XS.left - 0.4, dB = XS.left - 0.4 - HILLTOP.run;
-      for (let s = s0; s < s1 - 1e-6; s += 3) { const e = Math.min(s1, s + 3), a = roadPos(s, dA), b = roadPos(e, dA), c = roadPos(e, dB), d = roadPos(s, dB);
-        quad(mGrass, [a[0], 0, a[1]], [d[0], HILLTOP.rise, d[1]], [c[0], HILLTOP.rise, c[1]], [b[0], 0, b[1]], s, 0); }
-      /* the stair: forty steps up the slope from its foot at RS.stair */
-      for (let i = 0; i < 40; i++) { const u0 = i / 40, d0 = dA - 0.2 - u0 * (HILLTOP.run - 0.4), y = (i + 1) / 40 * HILLTOP.rise;
-        const a = roadPos(RS.stair - 0.7, d0), b = roadPos(RS.stair + 0.7, d0), c = roadPos(RS.stair + 0.7, d0 - HILLTOP.run / 40), d = roadPos(RS.stair - 0.7, d0 - HILLTOP.run / 40);
-        quad(mStep, [a[0], y, a[1]], [d[0], y, d[1]], [c[0], y, c[1]], [b[0], y, b[1]], 0, i * 0.3);
-        quad(mStep, [a[0], y - HILLTOP.rise / 40, a[1]], [a[0], y, a[1]], [b[0], y, b[1]], [b[0], y - HILLTOP.rise / 40, b[1]], 0, 0); }
-      /* its one rail, the fence across the top, the board, the block and its roof */
-      { const a = roadPos(RS.stair - 0.8, dA - 0.2), b = roadPos(RS.stair - 0.8, dB + 0.2); bar(mRust, [a[0], 0.95, a[1]], [b[0], HILLTOP.rise + 0.95, b[1]], 0.025); }
-      band(mFenceWire, s0, s1, dB + 0.1, HILLTOP.rise, HILLTOP.rise + 2.2);
-      { const a = roadPos(RS.stair + 1.4, dB + 0.14), b = roadPos(RS.stair + 2.6, dB + 0.14);
-        quad(mBoardBlue, [a[0], HILLTOP.rise + 1.0, a[1]], [b[0], HILLTOP.rise + 1.0, b[1]], [b[0], HILLTOP.rise + 1.8, b[1]], [a[0], HILLTOP.rise + 1.8, a[1]], 0, 0); }
-      { const a = roadPos(RS.stair - 16, dB - 8), b = roadPos(RS.stair + 12, dB - 8), y0 = HILLTOP.rise, y1 = HILLTOP.rise + 10.5;
-        quad(mWallWhite, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], 0, 0);
-        for (let f = 0; f < 3; f++) for (let w = 0; w < 9; w++) { const u0 = (w + 0.25) / 9, u1 = (w + 0.75) / 9, wy = y0 + 0.9 + f * 3.4;
-          const p = (u) => [a[0] + (b[0] - a[0]) * u + (roadAt(RS.stair).tz) * -0.02, a[1] + (b[1] - a[1]) * u + (roadAt(RS.stair).tx) * 0.02];
-          const p0 = p(u0), p1 = p(u1); quad(mNightWin, [p0[0], wy, p0[1]], [p1[0], wy, p1[1]], [p1[0], wy + 1.9, p1[1]], [p0[0], wy + 1.9, p0[1]], 0, 0); }
-        const c = roadPos(RS.stair - 17, dB - 6.6), e = roadPos(RS.stair + 13, dB - 6.6);
-        quad(mRoofDark, [c[0], y1 - 0.2, c[1]], [e[0], y1 - 0.2, e[1]], [b[0], y1 + 2.4, b[1]], [a[0], y1 + 2.4, a[1]], 0, 0); }
-      flush(gR);
-    }
     /* SET D, HIS FLAT THE NEXT MORNING (a stand-in shell, the endings only: the tracker's CP5.5 builds episode 5 chapter
        1's flat here, its altar, its balcony, the stool and the water): a floor, three walls, the balcony's opening */
     {
@@ -611,6 +589,7 @@
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       if (at === 'R') roadCull(_camW);                              // the road's far trees left undrawn (b_xroad.js)
+      if (at === 'R') hillTick(cam);                                // the board on the hill's fence answers his torch (b_yhill.js)
     }
     /* (a hook let go only while it is the HEAD of the chain; dispose gives it back while it is the head: d_play.js; R50's
        code review of chapter 2, F1) */

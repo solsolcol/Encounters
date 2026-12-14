@@ -311,6 +311,7 @@
     lamp.position.set(-6, 2.4, -6);
     scene.add(lamp); owned.push(lamp);
     let lampOn = false;
+    let switchFlips = 0;                                  // v32.0: how many times the switch was pressed (fixturetest's read, the 88th seam)
     /* v14.7: a RELIC on a plinth, and the ball a tap on it lands on (never
        drawn; a raycast still finds it). Episode 1 chapter 3's amulet is the
        real one; this is the seam without the staging. */
@@ -336,7 +337,7 @@
     const hotspots = [
       { id: 'switch', pos: { x: -6, y: 1.2, z: -6 }, radius: 2.4, prompt: 'Flip the switch',
         onInteract() {
-          lampOn = !lampOn; lamp.intensity = lampOn ? 18 : 0;
+          lampOn = !lampOn; lamp.intensity = lampOn ? 18 : 0; switchFlips++;
           if (kit) kit.conduct({ a: 3, note: lampOn ? 'You turned the light on.' : 'You turned the light off.' });
           return true;
         } },
@@ -669,6 +670,10 @@
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose,
       hotspots,                                  // v7.0
+      /* v32.0 (the eighty-eighth seam): a hotspot's badge pressed as a finger comes down on it (`badgeDown`): the switch
+         declares it only while fixturetest says so, and says how often it was pressed */
+      switchFlips: () => switchFlips,
+      switchBadgeDown: (on) => { const h = hotspots.find(q => q.id === 'switch'); if (on) h.badgeDown = true; else delete h.badgeDown; return !!h.badgeDown; },
       shootables, onShot, shots,                 // v12.0: rifle mode
       /* v28.0: the fixture's fight (seams 60 to 65), for fixturetest */
       fight: F, fightOpen, fightEnd, fightBrief, fightLose, fightBodies: { a: bodyA, b: bodyB }, fightTargets: fTargets,

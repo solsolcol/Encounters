@@ -26,6 +26,10 @@ await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 900000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
 await sleep(3000);
+/* PHASE=fence: the play put where THE FENCE's film leaves it (he at the stair's foot), so a probe standing him past the
+   hill's foot does not start that film under its own pictures (it did, 14 Dec 2026: nine people and a film's lens) */
+if (process.env.PHASE) { await p.evaluate((ph) => window.__enc.stage.setPhase(ph), process.env.PHASE);
+  await p.waitForFunction((ph) => { try { const i = window.__enc.stage.info(); return i.phase === ph && window.__enc.getState() === 'play'; } catch { return false; } }, process.env.PHASE, { timeout: 300000, polling: 300 }); await sleep(1500); }
 await p.addStyleTag({ content: '#hud, #objective, #stats, .soundBtn, #hint, #stick, #reticle, #caption, #sub, .cBtn { visibility: hidden !important; }' });
 await p.evaluate(([hide, torch]) => { const E = window.__enc, D = E.stage.dbg; for (const F of D.FOL) F.held = true;
   D.IN.taught = true;                                              // (the walk in's instructions are not opened by a probe standing him along the road)

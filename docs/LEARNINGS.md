@@ -9955,3 +9955,24 @@ always still end up with these bloody obvious issues". All four were there to be
   off their sides and I took it for the pose their bodies were made in. Their stand takes were running at full weight;
   the arms hang 14 to 17 degrees off straight down in Meshy's Idle_3 and Idle_4 on a broad body (a person at ease:
   within about 8). The guard came out (v9.0); the angle is now a measure a stand is picked by.
+
+## Two thumbs on the glass: what a probe must send, and which presses a second finger cannot make (v32.0, e5c4, CP2.3, 14 Dec 2026)
+
+- **How ONE finger of two is lifted through CDP** (tried on a blank page with every touch event logged): a `touchEnd`
+  that LISTS a finger lifts that finger and leaves the other down; a `touchEnd` with no points lifts all; a `touchMove`
+  or `touchStart` that leaves a finger out lifts NOTHING (the finger stays down). tools/probes/e5c4presstap.mjs got it
+  wrong both ways in its first two runs, and episode 5 chapter 3's e5c3blowtap.mjs has the second mistake (its
+  presses were finger-down presses, so its answers stood).
+- **A tap is its events' own 80 ms, whatever the machine does.** On this box the page answers one CDP touch a slow frame
+  later; two calls 70 ms apart landed over 380 ms apart and the engine, which times a tap by the events' own times
+  (v24.2), rightly called it a long press: four "failures" that were the probe's. Every touch carries `timestamp`
+  (fixturetest's phone block has said so since v28.0: I found it there after the fact; LEARNINGS first, v5.15).
+- **What a second finger can and cannot press.** A tap on a hotspot's THING is taken finger by finger in onTouchEnd: it
+  always worked under a held stick. Anything pressed by its `click` (the badge, the torch, the bag) is dead to a
+  second finger: a browser makes no click of it. The opt-in answers so far: kit.button's `down`, the eye (v31.0), a
+  hotspot's `badgeDown` (v32.0).
+- **"The click after it" is told by the press, never by a clock.** The badge's first guard was the eye's (a click
+  within 900 ms of the finger-down press is that press). Where the lift was answered a second late, the click came
+  after the 900 ms and pressed again: fixturetest's badgeDownOnce caught it on its first run. Now the finger-down
+  press ARMS the badge, the next click is swallowed, and every new pointer coming down disarms it first. (The eye
+  still has the clock: no phone answers a lift 900 ms late, and it is listed, not changed.)

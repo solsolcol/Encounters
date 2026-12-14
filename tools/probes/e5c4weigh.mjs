@@ -20,6 +20,10 @@ await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 900000);
 await p.waitForFunction(() => { try { const S = window.__enc.stage; return !S.ready || (S.ready() && (!S.info || S.info().applied !== false)); } catch { return false; } }, null, { timeout: 600000, polling: 300 });
 await sleep(3000);
+/* PHASE=fence: the play put where THE FENCE's film leaves it (he at the stair's foot), so a probe standing him past the
+   hill's foot does not start that film under its own pictures (it did, 14 Dec 2026: nine people and a film's lens) */
+if (process.env.PHASE) { await p.evaluate((ph) => window.__enc.stage.setPhase(ph), process.env.PHASE);
+  await p.waitForFunction((ph) => { try { const i = window.__enc.stage.info(); return i.phase === ph && window.__enc.getState() === 'play'; } catch { return false; } }, process.env.PHASE, { timeout: 300000, polling: 300 }); await sleep(1500); }
 await p.evaluate((hide) => { const E = window.__enc, D = E.stage.dbg; if (!D) return; if (D.FOL) for (const F of D.FOL) F.held = true; if (D.IN) D.IN.taught = true;
   if (hide && D.cast) for (const n in D.cast) { const Q = D.cast[n]; if (Q && Q.group) Q.group.visible = false; } }, HIDE);
 for (const v of VIEWS) {

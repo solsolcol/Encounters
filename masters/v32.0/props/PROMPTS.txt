@@ -1,0 +1,20 @@
+v32.0 · THE PICTURES MADE FOR EPISODE 5 CHAPTER 4'S PLACES (each prompt word for word; ElevenLabs flow
+hdqBFq9souKdDSLtClWc; every picture opened at full size before it is used; the files themselves are kept in
+masters/v32.0/src/place/, which git ignores, and in the sources' branch)
+
+1. SET A, THE HAWKER CENTRE'S ROW OF STALLS (the hall's back wall, seen behind the nine in the opening; 14 Dec 2026)
+   node 6I4AfARzf7zDGwmAKShU · gpt-image-2.6-sunburst · 21:9, 2K, quality max, opaque · 2 takes at 380 credits each
+   sessions ApRlTIQoLZG4jbNyEvaT, lOzpI6UxXL11NshKbJl6
+   WHY BLANK BOARDS: every word on a board in the game is drawn here (no real stall's name, v9.3; Chinese drawn into a
+   picture on this machine, never left to a phone's fonts, R49 of episode 5 chapter 2).
+   PROMPT:
+   A straight-on, flat frontal photograph (like an architectural elevation, camera square to the wall, no perspective
+   convergence) of a row of four small cooked-food stalls inside an old Singapore hawker centre at about ten at night,
+   most of them closing for the day. Each stall is a tiled bay about three metres wide: a stainless-steel counter with a
+   glass food display case, shelves of bowls and plates, a gas stove and big pots behind, hanging ladles; one stall has
+   its steel roller shutter half down, one fully down, two still lit and open. Above each stall hangs a long rectangular
+   lit signboard box that is COMPLETELY BLANK: plain glowing white-yellow acrylic with no letters, no logos, no
+   pictures, no numbers. White ceramic wall tiles gone cream with age, a few cracked, worn stainless steel, a small
+   blank hanging price board, greenish-white fluorescent tube light, a strip of wet mopped terrazzo floor along the
+   bottom edge of the picture. No people at all. Absolutely no text, letters, numbers, logos or brand names anywhere
+   in the picture. Photorealistic, natural colours, sharp focus across the whole width, evenly lit from left to right.
