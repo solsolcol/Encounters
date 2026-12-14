@@ -12973,7 +12973,12 @@ function kitRailsSlow(k, opts) {
   if (!secs) rails.slow = to;
   return true;
 }
-function railsStateRead() { return { on: rails.on, live: rails.on && rails.live, t: +rails.t.toFixed(4), held: rails.held, slow: +rails.slow.toFixed(4), taps: rails.taps }; }
+/* (`holdAt`: where the hold stands, [x, y, radius] in CSS pixels, so a chapter can set its own marks round it; null with no hold) */
+function railsStateRead() {
+  let holdAt = null;
+  if (rails.el) { const q = rails.el.getBoundingClientRect(); if (q.width > 0) holdAt = [q.left + q.width / 2, q.top + q.height / 2, q.width / 2]; }
+  return { on: rails.on, live: rails.on && rails.live, t: +rails.t.toFixed(4), held: rails.held, slow: +rails.slow.toFixed(4), taps: rails.taps, holdAt };
+}
 function railsMarksClear() { if (rails.drawn && rails.ctx && rails.cv) rails.ctx.clearRect(0, 0, rails.cv.width, rails.cv.height); rails.drawn = 0; if (rails.cv && !rails.on) { rails.cv.remove(); rails.cv = null; rails.ctx = null; } }
 function railsPaint() {
   if (!rails.on) return;

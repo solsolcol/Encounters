@@ -436,6 +436,7 @@
     }
     /* `place`: a Continue, a Retry or a probe puts him and the line at lamp B; reached by walking, they are where they are */
     function backBegin(place = true) {
+      if (RAILS54) return railsBegin(place);                         // (v32.0: the way back is the rails' game, c_zgame.js; what follows is the old one, dormant)
       phase = 'back'; play.busy = true; lookAt0(place ? 'ROAD' : lookName); warm('back');
       if (place) { worldPhase('back'); folSet(LINE.back, STATION.back.line.s, STATION.back.line.dir); leadSet(STATION.back.at.s, -1); }
       const run = play.run, finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
@@ -609,7 +610,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       if (kit.urge) kit.urge(null);
-      inStop(); gameStop(); folReset();
+      inStop(); gameStop(); railsStop(); folReset();
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -638,4 +639,5 @@
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, lead: { s: +lead.s.toFixed(2), d: +lead.d.toFixed(2), far: +lead.far.toFixed(2), dir: lead.dir },
                                     line: FOL.map(F => [F.name, +F.s.toFixed(1), F.walking ? 1 : 0, F.held ? 1 : 0]),
                                     walkIn: { on: IN.on, chant: +IN.chantK.toFixed(2), taught: IN.taught, worn: IN.worn, cleared: IN.cleared, heavy: IN.hv.map(h => [+h.s.toFixed(1), +h.d.toFixed(1), h.st]), btn: IN.btn },
+                                    rails: railsSnap(),
                                     game: { on: G.on, t: +G.t.toFixed(1), noticed: G.noticed, caught: G.caught, lapses: G.lapses, cur: G.cur ? [G.cur.L.who, G.cur.L.kind, +G.cur.t.toFixed(1)] : null, ryan: G.ryanStopped, ended: G.ended, down: G.down } }; }

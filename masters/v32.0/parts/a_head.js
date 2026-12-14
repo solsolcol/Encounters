@@ -242,6 +242,16 @@
       lostTeach: 'Don’t stare. Don’t point. Don’t deliberately draw its attention.',
       /* (the outcome card's own line on how the walk back went: the plan's 9.2) */
       keptLine: 'Lapses caught: {n} of {of}.',
+      /* THE WAY BACK'S GAME (the plan's 9.3; c_zgame.js): its callouts, the hold's name, what a tap says when it cannot
+         be made, and its line on the outcome card. Plain words (R112 of episode 4 chapter 5; his R23: the golden breath) */
+      rgBlow: 'BLOW. Tap what is coming.',
+      rgKeep: 'KEEP MOVING.',
+      rgChant: 'CHANT. Your breath is coming back.',
+      rgHold: 'EYES DOWN',
+      rgLift: 'Lift your eyes to blow.',
+      rgNoBreath: 'No breath left. Hold EYES DOWN.',
+      rgPerfect: 'PERFECT',
+      rgLine: 'Cleared: {n}. Hit: {h}.',
       /* (the decision's thing to press, Ryan himself, if he steps back from the question: mine) */
       hotPanel: 'Decide'
     },
