@@ -196,3 +196,75 @@ his near body (5 each: until then his near body is his full one, for building on
 unwell stand, Jason's laugh (none is in the library: a text-to-motion clip is 10 credits and 3 to lay on a rig; until
 then Ryan stopped under the tree is his stand held still with his head eased up by the engine's own look, which bends
 the neck and never a hand); ending D's runs for Ryan and Jason (Run_02, 3 each).
+
+## 7 · THE GHOSTS (14 Dec 2026; his R24 to R31 of docs/V32.0-E5C4-PLAN.md; the game's design: its 9.3)
+
+Four of the region's own, his list: the pontianak, the lady in red, the headless soldier, the pocong. What the stories
+say of each, with sources: docs/research/V32.0-GHOSTS.md. Every prompt word for word, the picks and their checksums:
+`PROMPTS-GHOSTS.txt`. The files: `sh masters/v32.0/people/ghosts.sh` (its head says what each holds).
+
+**The reference pictures** (ElevenLabs' image flow, two takes a ghost; on the machine only). Each first take was taken
+(his rule, v28.0: once one is good it is used). Measured with tools/probes/apose.py (jitter 5), read by aposeread.py:
+
+| ghost | the picture sent | what the measure read | what was done |
+|---|---|---|---|
+| soldier | `soldier-a1h.png` | as it came: hands 0.101 and 0.097 of his height (the bar 0.105 to 0.12), all else inside | hands grown 1.10 and 1.20 about their wrists (handfix.py --scale): wrists -1.9 and +1.5, worst finger 3.3 and 7.5, hands 0.106 and 0.111: PASSES every bar |
+| lady in red | `redlady-a1p.png` | as it came: wrists -9.3 and -7.5 (the bar 5), hands small | wrists straightened and hands grown 1.09 and 1.07 (handfix.py); her right hand then read one finger at 10.6 (8.9 to 12.4 over the jitter; the bar 10), so it was replaced by the mirror of her passing left hand (handmirror.py), which reads 10.1 on the right where THE SAME PIXELS read 5.9 on the left: the reader differs by about 4 degrees between sides. Taken as passing on that ground, said here plainly. Her hands, flesh-pink under a chalk-white face, were brought to the face's own pallor (the skin's mean 194.6, 180.5, 184.9) |
+| pontianak | `pontianak-a1.png` | NOT MEASURED: the hand reader finds no hand under long nails, and a silhouette measure written for her read the soldier's PASSED hands as 7.8 and 7.4 degrees, so it failed its own control and was thrown away | sent as it came; her hands are read on the model instead (below) |
+| pocong | `pocong-a1.png` | no A pose applies: a bound column | sent as it came |
+
+**The models** (Meshy image-to-3D, latest model, 300,000 triangles, an 8192 sheet, no pose setting; 40 credits each,
+made ONCE each): ids in `masters/v32.0/src/jobs.json`. Each put through the face gate before a credit more was spent
+(`tools/probes/facegate.mjs`, 92 pictures in `src/ghosts/gate/`, the pocong's face again with HEADY=0.17, the tool's
+new option, because its face sits under its tuft). Read full size, one at a time:
+
+- **The pontianak: passes.** The face is the picture's (chalk skin with veins, bloodshot eyes, the mouth open on
+  teeth). The shape is clean: a true A pose, sleeves free of the body, long nails, separate bare feet, a frayed hem with
+  real tears, the hair's long strands in relief down the gown's front. Small, in the paint: beside each eye, at the
+  hair's edge, a straight vertical strip (a card of hair with a hard edge) and a soft pale smear on the jaw under it;
+  one thin dark strand painted across her left eye's outer corner.
+- **The lady in red: HER FACE HAS A FAULT, the rest passes.** The dress, the collar, the hands and the body are clean,
+  and from three metres she reads exactly as meant. Close up: the "few strands across one cheek" my prompt asked for
+  came back as thick raised strands PAINTED SKIN-WHITE with dark outlines down her right cheek, and on her left cheek a
+  hatched black-and-white patch beside the eye with black streaks running down from it. MY PROMPT'S FAULT (hair
+  across a face is what a generator smears). Not made again (v28.0: never a second model without his yes; another is
+  40 credits and a new picture). To be mended here in the paint, at no credits: the strands made hair.
+- **The soldier: passes.** A plain khaki tunic and trousers, puttees, boots, a leather belt with two pouches; no mark
+  of any army anywhere (looked for on the chest, the collar, the sleeves, the belt's buckle, front and back). His head
+  is taken off, so its paint was not read.
+- **The pocong: passes.** Five ties, the face sunken and grey-green in its oval, clouded eyes, cotton in each
+  nostril, the cloth's weave. Small: the top tuft's frayed edge ends in melted drips; a few smooth beige blobs at the
+  neck's knot.
+
+**The rigs** (Meshy, FINGERS=0: 24 joints, the hand one piece; 5 credits each): pontianak 1.75 m, lady in red 1.65,
+soldier 1.72. The pocong is not rigged. Each rig's free RUNNING take is fetched too (`meshy.py rigrun`, new).
+
+**THE SOLDIER IS HEADLESS** (R31): `tools/behead.mjs --f=0.35` (new) takes his head off after rigging, by his skin: a
+plane 0.35 of the way from his neck joint to his head joint (1.411 m), only points riding the head's side of the
+skeleton touched; on the 30,000 body 6,348 triangles go, 119 crossing ones are laid to the plane, and the ring of 56
+edges is closed by a cap sunk 12 mm, every cap point on ONE near-black texel (his hair's: rgb 4, 6, 5). At 0.2 the
+plane crossed his collar (three rings): 0.35 is the lowest clean cut. Photographed standing, falling and lunging from
+the front, the side and above: the collar stands empty with a dark hole in it.
+
+**The takes** (Meshy's own, on each one's own rig, played as they come; 3 credits each laid):
+
+| ghost | kept | bought and left out, and why |
+|---|---|---|
+| pontianak | Walking, Running (the rig's own); Zombie_Scream (386), Charged_Spell_Cast (125: a crouch, then both arms thrown up), Left_Slash (97), Hit_Reaction (178), BeHit_FlyUp (7); **Float** and **Claw** (written: text-to-motion `gfloat`, `gclaw`, 10 credits each) | none. Float is the find: she flies level, arms out at the lens, legs trailing in the gown |
+| lady in red | Walking (her still stands are its passing frames: upright, arms down); Zombie_Scream (her lunge); Hit_Reaction, BeHit_FlyUp | Idle (0): a wide fighting stance that turns side to side and tents her dress |
+| soldier | Walking, Running; Shot_and_Fall_Backward (183: he stands at attention, his arms fly wide, he falls flat: its first frames are also his stand); Hit_Reaction (178); **March** and **Grab** (written: `gmarch`, `ggrab`) | Attack (4: an overhead two-handed sword chop), Thrust_Slash (240: a sword dance), Combat_Stance (89): sword moves, no use to a man with empty hands |
+
+Photographed at four moments from three sides (tools/clipsheet.mjs; an index of motion, not a judgement of a body).
+STILL TO DO before any of them is called right in the game: every arm against its own skin in every take
+(e5c3arms.mjs RUN=lab), the feet, the head's turn, each photographed in the game at a phone's size from where the
+player stands; Grab turns him about 45 degrees to his right as he lunges (the game turns his root to meet it); March
+travels about 3 m in its 4 s (paced from its hips' travel, one cycle cut: c_cast.js loopOf).
+
+**The lighter bodies** (Meshy's own remesh, 5 credits each; nothing thinned here): pontianak, lady in red and soldier
+at 30,000, the soldier again at 12,000 for a far file, the pocong at 24,000. The game's files:
+`assets/p54gpontianak.glb` 30,000 triangles 1.68 MB · `p54gredlady.glb` 30,000, 1.18 MB · `p54gsoldier.glb` 23,708,
+1.53 MB · `p54gsoldierfar.glb` 9,498, 1.32 MB · `w54pocong.glb` 24,000, 2.88 MB (1.86 m with its tuft).
+
+**What they cost** (the ledger; Meshy's own balance read before and after: 1,000 and 706): four models 160, three
+rigs 15, twelve library takes 42, four written takes 40 and 12 to lay them, five lighter bodies 25: **294 credits**.
+ElevenLabs: eight reference pictures at 677 each.

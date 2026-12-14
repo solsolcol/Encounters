@@ -10,5 +10,29 @@
   "key": "p54jason",
   "file": "p54jason.glb",
   "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null. UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gpontianak",
+  "file": "p54gpontianak.glb",
+  "note": "the pontianak (NEW): Meshy's model, its remesh at 30,000 on its own 24-joint rig, no finger bones; Meshy's own takes: Walking, Running, Zombie_Scream, Charged_Spell_Cast, Left_Slash, Hit_Reaction, BeHit_FlyUp, and two written ones, Float (she flies arms out) and Claw"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gredlady",
+  "file": "p54gredlady.glb",
+  "note": "the lady in red (NEW): Meshy's model at 30,000 on its own rig; Walking (her still stands are its frames), Zombie_Scream, Hit_Reaction, BeHit_FlyUp"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gsoldier",
+  "file": "p54gsoldier.glb",
+  "note": "the headless soldier (NEW): Meshy's model at 30,000 on its own rig, HIS HEAD TAKEN OFF HERE by his skin (tools/behead.mjs); a plain 1940s field uniform, no mark of any army; Walking, Running, Shot_and_Fall_Backward, Hit_Reaction, and two written ones, March and Grab"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gsoldierfar",
+  "file": "p54gsoldierfar.glb",
+  "note": "the same soldier from Meshy's remesh at 12,000 (9,498 with the head off), for a file of them at a distance; the same takes"
  }
 ]

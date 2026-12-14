@@ -40,5 +40,11 @@
   "key": "w54suvfar",
   "file": "w54suvfar.glb",
   "note": "the same of episode 4 chapter 1's SUV (e4suvfar, 30,363 triangles): 4,186 triangles"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh)",
+  "key": "w54pocong",
+  "file": "w54pocong.glb",
+  "note": "the pocong (NEW): Meshy's model, its remesh at 24,000, 1.86 m with its tuft; NOT rigged: one bound column, moved whole by the game"
  }
 ]

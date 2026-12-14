@@ -1,4 +1,38 @@
 {
+ "_motions": {
+  "gclaw": {
+   "credits": 10,
+   "duration": 2.5,
+   "expires_at": 1797535895281,
+   "prompt": "A woman lunges forward and slashes down hard with her right hand like a claw, then slashes across with her left hand, leaning in aggressively, feet staying close together.",
+   "size": 16989116,
+   "task": "01a27609-6b44-72aa-8112-d75eefd772cc"
+  },
+  "gfloat": {
+   "credits": 10,
+   "duration": 4.0,
+   "expires_at": 1797535908864,
+   "prompt": "A woman floats in the air, body leaning forward, legs hanging down still and close together, both arms stretched straight out in front of her reaching forward with open clawed hands, swaying slightly as she glides.",
+   "size": 17068252,
+   "task": "01a27609-6c74-7557-adfd-0e47b321c106"
+  },
+  "ggrab": {
+   "credits": 10,
+   "duration": 3.0,
+   "expires_at": 1797535890375,
+   "prompt": "A man standing upright suddenly lunges one big step forward and thrusts both arms straight out in front of him at shoulder height to seize someone, hands open, holds for a moment, then pulls his arms back.",
+   "size": 17014844,
+   "task": "01a27609-6c76-74f1-a9ff-c5ea015ff88b"
+  },
+  "gmarch": {
+   "credits": 10,
+   "duration": 4.0,
+   "expires_at": 1797535910744,
+   "prompt": "A soldier marches forward in a stiff military parade march. Back straight and upright, chin level, arms swinging straight from the shoulders, knees lifting, even steady steps in a straight line.",
+   "size": 17073484,
+   "task": "01a27609-6c6e-7119-b8cc-f3a1b6893ea8"
+  }
+ },
  "jason": {
   "credits": 40,
   "expires_at": 1797510619589,
@@ -126,6 +160,18 @@
    "pre": 52009312
   },
   "takes": {
+   "gclaw": {
+    "credits": 3,
+    "motion": "01a27609-6b44-72aa-8112-d75eefd772cc",
+    "size": 71636640,
+    "task": "01a2760a-82b5-74f7-91e3-213d09414093"
+   },
+   "gfloat": {
+    "credits": 3,
+    "motion": "01a27609-6c74-7557-adfd-0e47b321c106",
+    "size": 71680168,
+    "task": "01a2760a-8198-70e2-8985-6b2c9306c348"
+   },
    "lib": {
     "actions": [
      386,
@@ -255,6 +301,7 @@
   "image": "masters/v32.0/src/ghosts/refs/soldier-a1h.png",
   "image_to_3d": "01a275f9-6341-7648-b765-1925e7fc0f63",
   "remesh": {
+   "12000": "01a27609-4d1e-76a8-b6af-7660f549b4a3",
    "30000": "01a27606-f869-771c-944f-9795a1a62593"
   },
   "rig": "01a275ff-a422-7375-b412-847aaf695228",
@@ -293,6 +340,18 @@
    "pre": 34463052
   },
   "takes": {
+   "ggrab": {
+    "credits": 3,
+    "motion": "01a27609-6c76-74f1-a9ff-c5ea015ff88b",
+    "size": 81067276,
+    "task": "01a2760a-8197-720e-866b-02592f24c93f"
+   },
+   "gmarch": {
+    "credits": 3,
+    "motion": "01a27609-6c6e-7119-b8cc-f3a1b6893ea8",
+    "size": 81096324,
+    "task": "01a2760a-82ab-702e-82ac-70838f7e8ff6"
+   },
    "lib": {
     "actions": [
      4,
