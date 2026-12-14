@@ -1048,6 +1048,8 @@ body:not(.finePtr) .railsHold kbd{display:none}
 body.cine .railsHold,body.menuopen .railsHold,body.cardup .railsHold,body.evopen .railsHold,body.retryopen .railsHold,body.chooseopen .railsHold,
 body.galleryopen .railsHold,body.pictureopen .railsHold{display:none}
 body.railsOn #hint,body.railsOn .invBtn,body.hasTorch.railsOn .torchBtn,body.hasVision.railsOn .visionBtn{display:none}
+/* two fingers down at once are the mode's own (one holds, one taps): never the browser's pinch or pan */
+body.railsOn,body.railsOn #scene{touch-action:none}
 @media (prefers-reduced-motion:reduce){.railsHold{transition:none}}
 body.chooseopen .cBtn,body.galleryopen .cBtn,body.pictureopen .cBtn,body.tagOn .cBtn{display:none}
 body.inplay .cBtn.hide{display:none}

@@ -150,7 +150,8 @@
        (it guides: R32), and falls to the road at his feet while EYES DOWN is held */
     function rgFocus() { let best = null; for (const G of RG.ghosts) { if (G.st === 'back' || G.st === 'through') continue; const gp = ghostGap(G); if (gp > 0.3 && gp < 16 && (!best || gp < ghostGap(best))) best = G; } return best; }
     function rgPose(t, dt) {
-      const [x, z] = roadPos(RG.s, RG.d), face = faceOut(RG.s), F = rgFocus();
+      /* (faceOut turns a BODY, which faces +z, toward the village; the lens looks down -z, so its turn is that and a half turn: v5.0) */
+      const [x, z] = roadPos(RG.s, RG.d), face = faceOut(RG.s) + Math.PI, F = rgFocus();
       let wantYaw = 0, wantPitch = RW.upPitch;
       if (F) { const p = F.g.position, bearing = Math.atan2(-(p.x - x), -(p.z - z)); let off = bearing - face; while (off > Math.PI) off -= 2 * Math.PI; while (off < -Math.PI) off += 2 * Math.PI;
         wantYaw = Math.max(-RW.lookMax, Math.min(RW.lookMax, off)) * 0.8;

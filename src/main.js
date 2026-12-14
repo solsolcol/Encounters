@@ -12954,14 +12954,26 @@ function railsHoldMake() {
   const w = document.createElement('span'); w.className = 'rhWord'; w.textContent = rails.o.hold.label; el.appendChild(w);
   const k = document.createElement('kbd'); k.textContent = tagKeyName(rails.o.hold.key); el.appendChild(k);
   el.setAttribute('aria-label', rails.o.hold.label || 'hold');
+  /* A FINGER HOLDS BY ITS TOUCH, a mouse or a pen by its pointer. (Measured on the real input path, tools/probes/
+     e5c4rails.mjs: with one finger resting on the hold, a SECOND finger coming down on the picture made the browser
+     cancel the first one's POINTER, as it does when two fingers might begin a pinch, and the hold let go under the
+     player's thumb. A touch is not cancelled so: it ends when that finger lifts, wherever it has slid to.) */
   const down = e => {
     e.stopPropagation(); e.preventDefault();
+    if (e.pointerType === 'touch') return;                       // (a finger is taken by its touch, below)
     if (!railsLive() || !rails.live || rails.holdPid !== null) return;
     rails.holdPid = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that cannot be captured still holds */ }
-    railsHoldSync(e.pointerType === 'mouse' ? 'mouse' : 'touch');
+    railsHoldSync(e.pointerType === 'mouse' ? 'mouse' : 'pen');
   };
   const up = e => { if (rails.holdPid !== e.pointerId) return; rails.holdPid = null; railsHoldSync('up'); };
   el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+  el.addEventListener('touchstart', e => {
+    e.stopPropagation(); e.preventDefault();
+    if (!railsLive() || !rails.live || rails.holdPid !== null) return;
+    rails.holdPid = 't' + e.changedTouches[0].identifier; railsHoldSync('touch');
+  }, { passive: false });
+  const tend = e => { for (const t of e.changedTouches) if (rails.holdPid === 't' + t.identifier) { rails.holdPid = null; railsHoldSync('up'); } };
+  el.addEventListener('touchend', tend); el.addEventListener('touchcancel', tend);
   el.addEventListener('click', e => e.stopPropagation()); el.addEventListener('contextmenu', e => e.preventDefault());
   document.body.appendChild(el); rails.el = el;
 }
