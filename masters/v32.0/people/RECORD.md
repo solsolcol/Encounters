@@ -115,4 +115,25 @@ skin made from the model's own skin, never a flat colour). The smile is Jason's 
 
 - ryan 1.73 m: rig task `01a2748b-4c7f-77f4-9270-d745681c73bd`
 - jason 1.69 m: rig task `01a2748b-4c80-773e-af39-040064319a90`
-(5 credits each; the rig's own Walking comes with it: take-<name>-walking.glb)
+(5 credits each; the rig's own Walking comes with it, stripped to its bones: takes-<name>-walking.glb, 1.07 s)
+
+## 5 · Their takes: Meshy's own library actions laid on each one's own rig BY MESHY (14 Dec 2026; 3 credits a take)
+
+Chosen from Meshy's own preview clips of 40 candidate actions (its library list is kept: animlib.tsv; each clip laid
+out as eight frames and looked at), for what each man does in the story:
+
+- **ryan** `anim ryan lib 244,56,47,33` (task `01a2748e-8fc2-776e-bcfa-dd73006fffad`, 12 credits): Idle_4 (13.97 s, his
+  stand: quiet, a long loop, not the Idle_3 Desmond and Auntie Lily stand in beside him), Stand_and_Chat (5.17 s, his
+  talk: small), Listening_Gesture (9.33 s), Chair_Sit_Idle_M (10.67 s, the stool in every ending's morning).
+- **jason** `anim jason lib 336,313,47` (task `01a2748e-8fa6-71eb-9c10-cf372828036a`, 9 credits):
+  Long_Breathe_and_Look_Around (11.27 s, his stand: he is the one who wants to see something and looks about all
+  night), Talk_with_Hands_Open (3.97 s, his talk: broad), Listening_Gesture (9.33 s).
+
+Each file proved a re-export of its rig file before it was stripped (24 bones at the same rest pose, 300,000 triangles,
+the same bounds). Meshy read 0 credits after these.
+
+STILL TO BUY when credits come (the tracker's §7), none blocking the build: each man's remesh to 40,000 triangles for
+his near body (5 each: until then his near body is his full one, for building only); Ryan's look up and hold and his
+unwell stand, Jason's laugh (none is in the library: a text-to-motion clip is 10 credits and 3 to lay on a rig; until
+then Ryan stopped under the tree is his stand held still with his head eased up by the engine's own look, which bends
+the neck and never a hand); ending D's runs for Ryan and Jason (Run_02, 3 each).
