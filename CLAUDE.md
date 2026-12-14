@@ -118,6 +118,11 @@ the list that fits it, with its version.
   filler nothing later reads, nothing kept that serves no purpose. (v9.5)
 - Spiritual education, never cheap horror or jump scares; greed and desire are never a right reason; his stated purpose
   for a chapter governs its every beat. (v23.0)
+  HIS EXCEPTION, EPISODE 5 CHAPTER 4'S GAME (14 Dec 2026, R24 of docs/V32.0-E5C4-PLAN.md: "They should jump at the player, or
+  try to attack the player, or jumpscare, or running towards the player ... all in cinematic manner like a real time
+  crisis game"): there, ghosts of the region's own stories (the pocong, the lady in red, the headless soldier, the
+  pontianak and more) come at the player, fully animated, and a scare is part of the game; each is warned a moment
+  before it lands. Every other chapter as the rule says.
 - e4c1's black ajahn "is supposed to be evil": no Buddhist chant ("should be chanting something else"), his chants never
   made out; his word for this one character, the stated exception to no practitioner as villain (Architecture, v21.30).
   (v24.25)
