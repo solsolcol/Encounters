@@ -379,7 +379,10 @@
     render: { freePictures: true },
     /* HIS TORCH (the plan's 7 and 9): its light only, no hand of his drawn (R17); on as play begins, his to switch (F or
        its button). The rule of the walk back reads it: a look held in the branches counts in half the time with it on */
-    torch: { on: true, angle: 0.40, intensity: 22, distance: 28, penumbra: 0.65, color: 0xfff1dc },
+    /* (14 Dec 2026, CP3.4: at the engine's own fall-off (1.6) and 22 the torch read 44 on a face 0.65 m off and burnt it
+       and a pale shirt to white, photographed on a phone; at a fall-off of 1 and 6 it reads 9 there, 4 at 1.4 m, and a
+       little MORE than before from 12 m out, where the road needs it) */
+    torch: { on: true, angle: 0.40, intensity: 6, distance: 30, decay: 1.0, penumbra: 0.65, color: 0xfff1dc },
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it). Near the tree it shows a patch it
        cannot make clear and shuts by itself (c_play.js). Its own two sounds are this chapter's copies (u54vison,
        u54visoff: v7.1), made with the chapter's sound (M8); until then it opens and closes silently */
@@ -391,6 +394,7 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
+      'p54ryan', 'p54jason',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
       'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'
@@ -469,11 +473,15 @@
      when the engine and the build's checks read it. The people themselves are made in c_cast.js */
   /* EACH ROLE: its own body's key and takes (Meshy's own on its own rig), and who wears it until that body lands. A rig
      made at Meshy with no finger bones names its spine Spine, neck, Head (`meshy`): the head's damp reads them */
+  /* (CP3.4, measured 14 Dec 2026 by tools/probes/e5c3arms.mjs CH=e5c4 RUN=lab: Jason's Listening_Gesture, bought with his
+     stand and his talk, presses both forearms up to 10 cm into his loose shirt (3 cm more than his arms stand in it at
+     rest), so he listens in his stand; Ryan's four standing takes stay within 2 cm of his rest. His sitting take sinks
+     the hands 11 to 12 cm into the thighs, as it did on every body of the last chapter: the stool is framed above them) */
   const ROLES = {
-    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true,
+    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Chair_Sit_Idle_M', meshy: true,
                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
-    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
+    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
     lily:    { key: 'p53lily', full: 'p53lilyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
@@ -501,7 +509,11 @@
   const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);
   for (const n of Object.keys(ROLES)) { const R = ROLES[n];
     if (R.standin && !DATA.assets.includes(R.key)) { R.use = R.standin; for (const k of castKeys(R.standin)) { CAST_STANDINS[k] = R.standin.why; if (!DATA.assets.includes(k)) DATA.assets.push(k); } }
-    else { R.use = R; for (const k of castKeys(R)) if (!DATA.assets.includes(k) && (CAST_REUSE[k] || /^p53/.test(k))) DATA.assets.push(k); } }
+    else { R.use = R;
+      /* (a body made for this chapter is in the head's list only once its file has landed: masters/v32.0/keys.py. A man
+         whose remesh is not bought yet has ONE file, his full body with his takes, and no separate full skin to switch to) */
+      if (R.full && /^p54/.test(R.full) && !DATA.assets.includes(R.full)) R.full = null;
+      for (const k of castKeys(R)) if (!DATA.assets.includes(k) && (CAST_REUSE[k] || /^p53/.test(k))) DATA.assets.push(k); } }
   Object.assign(DATA.reuseInEpisode, CAST_REUSE, CAST_STANDINS);
   Object.assign(DATA.placeholders, CAST_STANDINS);
   /* ================================================================ THE CHAPTER'S SOUNDS, CLAIMED (v32.0)

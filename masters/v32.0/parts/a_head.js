@@ -157,7 +157,10 @@
     render: { freePictures: true },
     /* HIS TORCH (the plan's 7 and 9): its light only, no hand of his drawn (R17); on as play begins, his to switch (F or
        its button). The rule of the walk back reads it: a look held in the branches counts in half the time with it on */
-    torch: { on: true, angle: 0.40, intensity: 22, distance: 28, penumbra: 0.65, color: 0xfff1dc },
+    /* (14 Dec 2026, CP3.4: at the engine's own fall-off (1.6) and 22 the torch read 44 on a face 0.65 m off and burnt it
+       and a pale shirt to white, photographed on a phone; at a fall-off of 1 and 6 it reads 9 there, 4 at 1.4 m, and a
+       little MORE than before from 12 m out, where the road needs it) */
+    torch: { on: true, angle: 0.40, intensity: 6, distance: 30, decay: 1.0, penumbra: 0.65, color: 0xfff1dc },
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it). Near the tree it shows a patch it
        cannot make clear and shuts by itself (c_play.js). Its own two sounds are this chapter's copies (u54vison,
        u54visoff: v7.1), made with the chapter's sound (M8); until then it opens and closes silently */
@@ -169,6 +172,7 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
+      'p54ryan', 'p54jason',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
       'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'

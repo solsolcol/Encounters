@@ -1,0 +1,14 @@
+[
+ {
+  "group": "people",
+  "key": "p54ryan",
+  "file": "p54ryan.glb",
+  "note": "Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands). UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only (the tracker's CP3.4); masters/v32.0/people/RECORD.md"
+ },
+ {
+  "group": "people",
+  "key": "p54jason",
+  "file": "p54jason.glb",
+  "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null. UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only"
+ }
+]

@@ -1056,6 +1056,9 @@ ASSETS = {
     'w53fsky':      ('assets/w53fsky.webp', True, False),     # (R11) the chapter's night sky: the clouds over the town lit orange from below, faint stars overhead, laid on a dome round the lens
     # <<< e5c3 keys: the rows end <<<
     # >>> e5c4 keys: written by masters/v32.0/keys.py from its table (edit the table, not these rows) >>>
+    # e5c4 (people): people
+    'p54ryan':      ('assets/p54ryan.glb', True, False),     # Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands). UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only (the tracker's CP3.4); masters/v32.0/people/RECORD.md
+    'p54jason':     ('assets/p54jason.glb', True, False),     # Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null. UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only
     # <<< e5c4 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1250,6 +1253,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
+           'p54ryan', 'p54jason',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

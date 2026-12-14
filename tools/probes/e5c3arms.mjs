@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c3arms'; fs.mkdirSync(OUT, { recursive: true });
 const RUN = process.env.RUN || 'open', STEP = +(process.env.STEP || 0.25);
+const CH = process.env.CH || 'e5c3';   // (v32.0: RUN=lab reads any chapter whose stage gives dbg.cast and dbg.fn.pose: CH=e5c4)
 const ARMJS = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'armclip.js'), 'utf8');
 const rows = fs.createWriteStream(`${OUT}/arms-${RUN}.jsonl`, { flags: 'w' });
 const b = await chromium.launch(LAUNCH);
@@ -22,7 +23,7 @@ p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 240)); });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const frames = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
-await p.goto(PAGE + '?ch=e5c3', { waitUntil: 'load', timeout: 300000 });
+await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 300000 });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
 await p.evaluate(ARMJS);
 const SCREENS = [['phone', 390, 844], ['desk', 1280, 800]];

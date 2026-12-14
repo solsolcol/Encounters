@@ -132,6 +132,41 @@ out as eight frames and looked at), for what each man does in the story:
 Each file proved a re-export of its rig file before it was stripped (24 bones at the same rest pose, 300,000 triangles,
 the same bounds). Meshy read 0 credits after these.
 
+## 6 · In the game (14 Dec 2026, CP3.4 begun): `BPY=... sh masters/v32.0/people/people.sh ryan jason`
+
+`assets/p54ryan.glb` (4.1 MB) and `assets/p54jason.glb` (4.5 MB): each man's FULL model on his rig with his takes,
+300,000 triangles, a 2048 sheet laid out again (the face three times its share), because no remesh is bought yet: for
+building and measuring only. In the chapter since this day in place of their stand-ins (parts/a_roles.js).
+
+**Measured:**
+- Arms against the man's own skin in every take, 24 moments each (`CH=e5c4 RUN=lab tools/probes/e5c3arms.mjs`, the lab
+  now reads any chapter). The measure reads an arm standing inside its own SLEEVE as "in", so each man's bind pose is
+  his zero: Ryan 1.8 cm (left) and 1.4 (right); Jason 7.2 (his loose left sleeve) and 2.7.
+  Ryan: Walking 3.2 / 2.6, Idle_4 3.7 / 1.8, Stand_and_Chat 3.1 / 2.8, Listening_Gesture 1.6: within 2 cm of his zero.
+  Chair_Sit_Idle_M 10.9 / 12.0: the hands in the thighs, as this take did on every body of the last chapter (the stool
+  is framed above the hands, or another sitting take is bought).
+  Jason: Walking 8.1, Long_Breathe_and_Look_Around 7.3 / 3.0, Talk_with_Hands_Open 8.8 / 2.6: within 2 cm of his zero.
+  **Listening_Gesture 10.5 / 10.1: both forearms pressed into his shirt. NOT USED** (he listens in his stand); 3 credits
+  that bought nothing: a stocky body should not have been given a take whose preview holds the arms against a slim one.
+- Head turn in each take (`CH=e5c4 tools/probes/headturn.mjs`, the face against the body's own front): Ryan Idle_4 6 left
+  to 9 right, tipped 6 to 25 down; Listening_Gesture 12 to 11, 18 down to 3 up; **Stand_and_Chat 32 to 65 to one side
+  for the whole take** (it talks to someone beside him: where it is used his body is turned to make it up, or he speaks
+  in his stand). Jason Long_Breathe 25 to 30 either way (he looks about, as chosen), 5 to 22 down;
+  Talk_with_Hands_Open 5 to 14, 4 to 19 down. Walking: under 5 either way for both.
+
+**Photographed in the game** (`tools/probes/e5c4people.mjs`, new: a phone's frame at two pixels a point, each take from
+in front, three quarters, beside and behind at 1.4 m, the face at 0.65 m; each picture opened full size):
+- THE TORCH BURNT THEM: at the engine's fall-off it read 44 on a face 0.65 m off, and Ryan's face and pale shirt went
+  white. The chapter's torch is now 6 at a fall-off of 1 (parts/a_head.js): 9 on that face, 4 at 1.4 m, a little more
+  than before from 12 m out. Photographed again: the face keeps its form, the shirt its blue.
+- THIN DOTTED DARK LINES on Ryan's shirt (the neck, the sleeves' joins, down both sides), chased as a fault of the
+  repaint and found NOT to be one: the prepared sheet drawn unlit shows none, with or without its shrunken copies
+  (facegate.mjs MIP=0 and MIP=game); no island-ending edge is open (102,858 read), every pair of seam twins has one
+  normal (46,180) and one skinning; and the generator's own model shows the same lines in its bare shape. They are the
+  T-shirt's stitched seams, modelled. Left as they are.
+- Still to mend in the paint with the gate's list (§3): the dark under Ryan's right eye reads as a bruise under the
+  torch from 0.65 m.
+
 STILL TO BUY when credits come (the tracker's §7), none blocking the build: each man's remesh to 40,000 triangles for
 his near body (5 each: until then his near body is his full one, for building only); Ryan's look up and hold and his
 unwell stand, Jason's laugh (none is in the library: a text-to-motion clip is 10 credits and 3 to lay on a rig; until

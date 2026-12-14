@@ -3,11 +3,15 @@
      when the engine and the build's checks read it. The people themselves are made in c_cast.js */
   /* EACH ROLE: its own body's key and takes (Meshy's own on its own rig), and who wears it until that body lands. A rig
      made at Meshy with no finger bones names its spine Spine, neck, Head (`meshy`): the head's damp reads them */
+  /* (CP3.4, measured 14 Dec 2026 by tools/probes/e5c3arms.mjs CH=e5c4 RUN=lab: Jason's Listening_Gesture, bought with his
+     stand and his talk, presses both forearms up to 10 cm into his loose shirt (3 cm more than his arms stand in it at
+     rest), so he listens in his stand; Ryan's four standing takes stay within 2 cm of his rest. His sitting take sinks
+     the hands 11 to 12 cm into the thighs, as it did on every body of the last chapter: the stool is framed above them) */
   const ROLES = {
-    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true,
+    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Chair_Sit_Idle_M', meshy: true,
                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
-    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
+    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
     lily:    { key: 'p53lily', full: 'p53lilyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
@@ -35,6 +39,10 @@
   const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);
   for (const n of Object.keys(ROLES)) { const R = ROLES[n];
     if (R.standin && !DATA.assets.includes(R.key)) { R.use = R.standin; for (const k of castKeys(R.standin)) { CAST_STANDINS[k] = R.standin.why; if (!DATA.assets.includes(k)) DATA.assets.push(k); } }
-    else { R.use = R; for (const k of castKeys(R)) if (!DATA.assets.includes(k) && (CAST_REUSE[k] || /^p53/.test(k))) DATA.assets.push(k); } }
+    else { R.use = R;
+      /* (a body made for this chapter is in the head's list only once its file has landed: masters/v32.0/keys.py. A man
+         whose remesh is not bought yet has ONE file, his full body with his takes, and no separate full skin to switch to) */
+      if (R.full && /^p54/.test(R.full) && !DATA.assets.includes(R.full)) R.full = null;
+      for (const k of castKeys(R)) if (!DATA.assets.includes(k) && (CAST_REUSE[k] || /^p53/.test(k))) DATA.assets.push(k); } }
   Object.assign(DATA.reuseInEpisode, CAST_REUSE, CAST_STANDINS);
   Object.assign(DATA.placeholders, CAST_STANDINS);

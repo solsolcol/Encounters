@@ -9,8 +9,11 @@
      clay    no sheet at all, grey, lit: the SHAPE alone (a frame fused into a nose, a lumped ear, fingers run together).
    The pictures are then set beside the reference picture's own head and every difference written into the person's
    RECORD.md. Nothing is passed by this tool: it only makes the pictures a face is read from.
-   Usage: node tools/probes/facegate.mjs <outdir> <name>=<path to .glb under the repo> [...]  [YAW=<deg>]
-   YAW turns the model first where a generator's front is not +z (the body pictures show it: check `front` IS a front). */
+   Usage: node tools/probes/facegate.mjs <outdir> <name>=<path to .glb under the repo> [...]  [YAW=<deg>] [MIP=0|game]
+   YAW turns the model first where a generator's front is not +z (the body pictures show it: check `front` IS a front).
+   MIP=0 draws each sheet with no mipmaps; MIP=game as the game draws a repainted sheet (mipmaps, anisotropy 4): the same
+   prepared file photographed both ways shows whether a hairline along a seam is in the paint or made by the shrunken
+   copies of the sheet averaging one island into the next (v32.0, Ryan's shirt and jaw). */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const [out, ...specs] = process.argv.slice(2);
 if (!out || !specs.length) { console.log('usage: node tools/probes/facegate.mjs <outdir> <name>=<glb> ...'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
-const YAW = +(process.env.YAW || 0) * Math.PI / 180;
+const YAW = +(process.env.YAW || 0) * Math.PI / 180, MIP = process.env.MIP || '';
 const PAGE = `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#5a5d62}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
@@ -36,15 +39,18 @@ sc.add(new THREE.HemisphereLight(0xffffff, 0x6a6660, 1.5));
 const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(0.9, 1.6, 2.6); sc.add(key);
 const cam = new THREE.PerspectiveCamera(24, 1, 0.01, 100);
 const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
-window.load = async (file, yaw) => {
+window.load = async (file, yaw, mip) => {
   const g = await new Promise((ok, no) => L.load(file, ok, undefined, no));
   const root = g.scene; root.rotation.y = yaw; sc.add(root); root.updateMatrixWorld(true);
   const bb = new THREE.Box3(), v = new THREE.Vector3(); let tris = 0; const mats = new Map(); const sheets = [];
   root.traverse(m => { if (!m.isMesh) return; m.frustumCulled = false;
     const pa = m.geometry.attributes.position, ix = m.geometry.index; tris += (ix ? ix.count : pa.count) / 3;
     const st = Math.max(1, Math.floor(pa.count / 20000));
-    for (let i = 0; i < pa.count; i += st) { v.fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld); bb.expandByPoint(v); }
+    /* (a rigged file's box is its POSED skin's: a prepared body's own points are in another scale, v3.8) */
+    for (let i = 0; i < pa.count; i += st) { if (m.isSkinnedMesh) m.getVertexPosition(i, v); else v.fromBufferAttribute(pa, i); v.applyMatrix4(m.matrixWorld); bb.expandByPoint(v); }
     const o = m.material, map = o.map || null;
+    if (map && mip === '0') { map.generateMipmaps = false; map.minFilter = THREE.LinearFilter; map.needsUpdate = true; }
+    if (map && mip === 'game') { map.generateMipmaps = true; map.minFilter = THREE.LinearMipmapLinearFilter; map.anisotropy = 4; map.needsUpdate = true; }
     if (map && map.image) sheets.push([map.image.width, map.image.height]);
     mats.set(m, { paint: new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide }),
                   lit: new THREE.MeshStandardMaterial({ map, roughness: 0.86, metalness: 0, side: THREE.DoubleSide }),
@@ -87,7 +93,7 @@ const HEADS = [['front', 0], ['qleft', -38 * D], ['qright', 38 * D], ['left', -8
 const BODY = [['front', 0], ['back', Math.PI], ['left', -90 * D], ['right', 90 * D]];
 for (const sp of specs) {
   const [name, file] = sp.split('=');
-  const info = await page.evaluate(([f, y]) => window.load(f, y), ['/' + file, YAW]);
+  const info = await page.evaluate(([f, y, mp]) => window.load(f, y, mp), ['/' + file, YAW, MIP]);
   console.log(name, JSON.stringify(info));
   const save = (tag, data) => fs.writeFileSync(path.join(out, `${name}-${tag}.png`), Buffer.from(data.split(',')[1], 'base64'));
   for (const pass of ['paint', 'lit', 'clay']) {
