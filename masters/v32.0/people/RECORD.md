@@ -229,6 +229,21 @@ new option, because its face sits under its tuft). Read full size, one at a time
   hatched black-and-white patch beside the eye with black streaks running down from it. MY PROMPT'S FAULT (hair
   across a face is what a generator smears). Not made again (v28.0: never a second model without his yes; another is
   40 credits and a new picture). To be mended here in the paint, at no credits: the strands made hair.
+  **MENDED (14 Dec 2026, about 20:15 UTC; his R37: no more questions, so no second model):**
+  `sh masters/v32.0/people/ladyface/make.sh`. On each side of her face the hair is brought in to one clean line
+  (regions.json, drawn on her head's front view at 0.25 mm a pixel) and everything under each region down to 6 cm
+  behind the nearest surface is repainted as her own hair, near black with fine strands running down; only what was
+  not hair already (61,000 texels of the 2048 sheet); two thin leftovers on her jaw made skin from the skin round
+  them. Her eyes, brows, nose and lips are in no region. Three tries were needed, each refused by its own picture:
+  painted over her own black hair the new hair showed as a greyer window (so only non-hair is repainted); painted only
+  where the front lens SEES, a cheek made hair came out as black blots on bare skin from the side (so a region goes
+  through to the surfaces the lens sees edge-on); a thin hair sliver drawn down her jaw read as a black bar (made
+  skin instead). Read full size from five sides before and after (left, three-quarter left, front, three-quarter
+  right, right): the face is clean from all five, a curtain of hair over each cheek's side, a few thin real strands
+  left on her left cheek. Every accessor of the file is identical to the one before (356 of 356), the sheet 439 KB
+  for 466. STILL THERE, small: two bright chips at her nostrils' wings under a light from the front (the 30,000
+  body's own facets, not paint); a faint grey trace of one strand on her right jaw.
+
 - **The soldier: passes.** A plain khaki tunic and trousers, puttees, boots, a leather belt with two pouches; no mark
   of any army anywhere (looked for on the chest, the collar, the sleeves, the belt's buckle, front and back). His head
   is taken off, so its paint was not read.
