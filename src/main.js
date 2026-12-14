@@ -2544,6 +2544,7 @@ function tremTick() {
    walk exactly as it was, bit for bit (shoveTick returns at its first line). Nothing before e5c3 calls it. */
 const shove = { on: false, dx: 0, dz: 0, m: 0, secs: 0.55, t: 0, done: 0, tilt: 0, laid: 0, last: 0, n: 0 };
 function kitShove(from, opts = {}) {
+  if (rails.on) return false;                                    // v32.0 (seam 89): the rails carry him; nothing shoves him off them
   if (from === null) { shoveEnd(); return true; }
   if (!from || !Number.isFinite(+from.x) || !Number.isFinite(+from.z)) return false;
   if (state !== 'play' || tag.on) return false;
@@ -3494,6 +3495,11 @@ let kitInited = false;
 /* v28.0 · THE TAG MODE's state (the sixtieth seam: kit.tag, below the film from play). Declared here with the kit's own, so
    no frame and no verb can reach it before it exists. `on` is set by kit.tag alone, and kit.tag refuses a chapter that does
    not declare `tag`: every branch the mode adds to the frame, the input and the saves stands behind it */
+/* v32.0 (seam 89): THE RAILS (kit.rails, below). Declared here beside the tag mode's state: `rails.on` is false in every
+   chapter that never opens the mode, and every branch the mode adds stands behind it */
+const rails = { on: false, live: false, o: null, t: 0, last: 0, slow: 1, slowFrom: 1, slowTo: 1, slowT0: 0, slowSecs: 0,
+                held: false, holdPid: null, holdKey: false, el: null, taps: 0, snap: null, marks: null, cv: null, ctx: null,
+                drawn: 0, stale: new Set() };
 const tag = { decl: null, cfg: null, on: false, live: false, bodies: [], played: 0, onAct: null, targets: null, acts: {},
               t: 0, last: 0, lockTo: 0, glideFrom: -1, glideT0: 0, boomK: 1, pitchNow: 0, snap: null, save0: null, wrote: false,
               queue: [], down: new Map(), dead: new Set(), stale: new Set(), tgtTouch: new Map(), drawn: [],
@@ -3566,7 +3572,7 @@ function nearestHotspot() {
 let aimDotOn = false;
 function aimDotFrame(off) {
   let on = false;
-  if (!off && state === 'play' && !ev && !tag.on) {
+  if (!off && state === 'play' && !ev && !tag.on && !rails.on) {
     for (const h of hotspotList()) {
       if (!h || !h.aimDot || !h.pressAim || !h.pos || h.done || (typeof h.enabled === 'function' && !h.enabled())) continue;
       if (Math.hypot(yaw.position.x - h.pos.x, yaw.position.z - h.pos.z) < (h.radius || 2.2) && (h.anyView || hotspotVisible(h))) { on = true; break; }
@@ -3650,7 +3656,7 @@ function setInteractBadge(spot) {
    the nearest hotspot. A hotspot's onInteract may return false to say
    "nothing happened"; `once` retires it after it fires. */
 function interactNow() {
-  if (state !== 'play' || tag.on) return false;   // (v28.0: the tag mode's buttons are its acts)
+  if (state !== 'play' || tag.on || rails.on) return false;   // (v28.0: the tag mode's buttons are its acts; v32.0: nor on the rails)
   if (stage.pile.dist() < stage.pile.radius && stage.pile.inView()) return stage.pile.interact();
   const h = activeSpot;
   if (!h) return false;
@@ -3667,7 +3673,7 @@ function interactNow() {
    badge. Only a hotspot that DECLARES hits can be reached this way, and no
    hotspot before v14.7 declares one, so nothing that shipped can change. */
 function hotspotTap(x, y) {
-  if (state !== 'play' || ev || tag.on) return false;
+  if (state !== 'play' || ev || tag.on || rails.on) return false;
   for (const h of hotspotList()) {
     if (!h || !h.pos || (typeof h.hits !== 'function' && !h.pressAim) || h.done
         || (typeof h.enabled === 'function' && !h.enabled())) continue;
@@ -5299,7 +5305,7 @@ function hotMarkEl(i) {
 function paintHotMarks() {
   if (!$('hotmarks')) return;
   let n = 0;
-  if (state === 'play' && !ev && !tag.on) {           // (v28.0: no hotspot's mark in the tag mode)
+  if (state === 'play' && !ev && !tag.on && !rails.on) {           // (v28.0: no hotspot's mark in the tag mode; v32.0: nor on the rails)
     for (const h of hotspotList()) {
       if (!h || !h.pos || h.done || (typeof h.enabled === 'function' && !h.enabled())) continue;
       /* v24.0: `mark: false` — a spot the player must FIND by looking (episode 4 chapter 1's four signs: noticing them
@@ -5588,7 +5594,7 @@ function torchAvailSync() {
   wardPaint();
 }
 function torchToggle() {
-  if (!torchLight || state !== 'play' || !torchAvail() || tag.on) return;   // (v28.0: F is the switch in the tag mode)
+  if (!torchLight || state !== 'play' || !torchAvail() || tag.on || rails.on) return;   // (v28.0: F is the switch in the tag mode)
   torchSet(!torchOn);
   if (torchDecl.click) snd(torchDecl.click, 0.8); else snd('uiclick', 0.3);   // v11.1: a real switch when the chapter names one
 }
@@ -5685,7 +5691,7 @@ function visionSet(on, instant) {
   return true;
 }
 function visionToggle() {
-  if (!vis.decl || state !== 'play' || tag.on) return;   // (v28.0: the eye is not his to open or shut in the tag mode)
+  if (!vis.decl || state !== 'play' || tag.on || rails.on) return;   // (v28.0: the eye is not his to open or shut in the tag mode)
   /* (18 Nov: while the chapter holds his sight, kit.vision({ r }), a press of the eye is answered with why, never dropped
      without a word: a lock always says why, v8.1. The chapter's words, `words.visionHeld`, or the sheet's) */
   if (vis.held) { visionHeldSay(); return; }
@@ -6230,8 +6236,8 @@ function weaponAvailSync() {
    it is up; a film's `armR.visible = false` takes it out of shot too */
 function weaponPropSync() {
   const want = weaponWant();
-  document.body.classList.toggle('weaponUp', want && state === 'play' && !tag.on);   // (v28.0: never up in the tag mode)
-  if (weaponDecl && weaponDecl.hands === 'own') { weaponOwnSync(want && state === 'play' && !tag.on); return; }   // v27.0
+  document.body.classList.toggle('weaponUp', want && state === 'play' && !tag.on && !rails.on);   // (v28.0: never up in the tag mode)
+  if (weaponDecl && weaponDecl.hands === 'own') { weaponOwnSync(want && state === 'play' && !tag.on && !rails.on); return; }   // v27.0
   if (!weaponProp) { weaponShown = false; return; }
   if (want && !weaponShown) {
     weaponShown = true; weaponBusy = 'draw';
@@ -6410,7 +6416,7 @@ let adsLens = false;
    times as long on a hot phone is the v9.3 clock bug in a third place. */
 let adsK = 0;
 function adsWantK() {
-  return (weaponAds && !!weaponDecl && weaponDecl.zoom > 0 && state === 'play' && weaponWant() && !tag.on) ? 1 : 0;   // (v28.0: the tag mode has the lens)
+  return (weaponAds && !!weaponDecl && weaponDecl.zoom > 0 && state === 'play' && weaponWant() && !tag.on && !rails.on) ? 1 : 0;   // (v28.0: the tag mode has the lens)
 }
 function weaponAdsSync() { document.body.classList.toggle('weaponAds', adsWantK() === 1); }
 function weaponAdsStep(dtWall) {
@@ -6512,7 +6518,7 @@ function weaponBlockSet(msg) {
   }
 }
 function weaponFire() {
-  if (!weaponDecl || state !== 'play' || !weaponWant() || tag.on) return false;   // (v28.0: no first-person shot in the tag mode)
+  if (!weaponDecl || state !== 'play' || !weaponWant() || tag.on || rails.on) return false;   // (v28.0: no first-person shot in the tag mode)
   /* the chapter's own rule, before anything is spent: no round, no take,
      no flash, no raycast — and the reason on the screen */
   if (weaponBlock) { weaponBlockSay(); return false; }
@@ -6576,7 +6582,7 @@ function weaponFire() {
   return true;
 }
 function weaponReload() {
-  if (!weaponDecl || state !== 'play' || !weaponWant() || tag.on) return false;   // (v28.0: nor a reload)
+  if (!weaponDecl || state !== 'play' || !weaponWant() || tag.on || rails.on) return false;   // (v28.0: nor a reload)
   /* v13.0: silently, not with the empty click — there is nothing to reload
      and nothing on screen asking for it */
   if (weaponDecl.unlimited) return false;
@@ -11024,6 +11030,7 @@ function kitFrame(dt, t, dLookX, dLookY) {
   edgeTick();        // v27.0 (seam 56): a glow at the edges of his sight
   tagPaint();        // v28.0 (seam 60): the tag mode's buttons, marks and count (one boolean when it was never opened)
   cbtnPaint();       // v28.0 (seam 61): a button of the chapter's own (nothing when none was asked for)
+  railsPaint();      // v32.0 (seam 89): the rails' rings (nothing when the mode is off)
   /* v11.7 (Chad: "why does the torch icon draw over every ui element?"): the
      round buttons sit at z 9 and the cards at z 5, so the decision, the
      outcome and the sealed card all had the lit torch button on top of
@@ -11134,7 +11141,7 @@ function kitLens(fov, opts = {}) {
   if (klens.to != null) klens.took = true;
 }
 function kitLensStep() {
-  if (!klens.took || state === 'cine' || tag.on) return;   // (v28.0: the tag mode has the lens while it is on; a chapter's own waits)
+  if (!klens.took || state === 'cine' || tag.on || rails.on) return;   // (v28.0: the tag mode has the lens while it is on; a chapter's own waits)
   const target = klens.to == null ? CAM_FOV : klens.to;
   const u = klens.secs > 0 ? Math.min(1, (performance.now() / 1000 - klens.t0) / klens.secs) : 1;
   klens.now = klens.from + (target - klens.from) * (u * u * (3 - 2 * u));
@@ -11224,6 +11231,7 @@ function kitReset() {
   if (visDeclOf(CH)) { if (vis.decl) { vis.held = null; visionSet(false, true); } else visionSetup(visDeclOf(CH)); } else if (vis.decl) visionTeardown();   // v27.0: closed, at once
   tagReset();                            // v28.0 (seam 60): no tag mode left open, its boom exactly zero, its declaration re-read
   cbtnReset();                           // v28.0 (seam 61): no button of the last chapter's own
+  railsOff(null);                        // v32.0 (seam 89): nor its rails
   retryClose();                          // v28.0 (seam 65): nor a retry card
   losePt = null; loseAgain = null;       // v27.0 (seam 66): nor a held point: a fight is held again only when this run reaches it
   kitWeaponGlow(false);                  // v27.0 (seam 67): nor the water's button glowing
@@ -12800,6 +12808,200 @@ function cbtnReset() {
   if (cbtnShown) { cbtnShown = false; document.body.classList.remove('hasCBtn'); }
   if (cbtnRows !== -1) { cbtnRows = -1; document.body.style.removeProperty('--cbtnN'); }
 }
+/* ══ v32.0 · THE EIGHTY-NINTH SEAM: THE RAILS (kit.rails) ════════════════════════════════════════════════════════════
+   Chad, 14 Dec 2026 (R13, R18, R32 to R34 of docs/V32.0-E5C4-PLAN.md): "this on rails shooter"; "The game must be on rails
+   and always moving forward ... the camera guides the entire sequence in a highly cinematic manner"; "zoom in and out,
+   creative framing, etc, screen shake, slow motion ... slight bobbing of the camera". A MODE OF PLAY, as the tag mode is
+   one, in which THE CHAPTER carries his eyes:
+     kit.rails({ pose(t, dt), onFrame(t, dt), onTap(r), hold: { label, key, onChange(down, by) } })
+       pose      asked every frame of play for where his eyes are and how they look: { x, y, z, yaw, pitch, roll, fov }
+                 (the rig's own numbers: yaw as yaw.rotation.y, pitch positive up, fov the lens's vertical angle; a field
+                 left out keeps what it was, roll 0 and the lens the game's own). His own look and walk are dead.
+       onFrame   the chapter's own step, on the MODE'S CLOCK: t seconds since it opened, counted on wall time only while
+                 it is live (still under a menu, a window, a minigame, a film, a faint and a hidden tab), slowed by
+                 kit.railsSlow; dt that frame's share (a tenth of a second at most)
+       onTap     a finger come DOWN on the picture, or a click, told at once as a ray from the lens through that point:
+                 { sx, sy, nx, ny, origin: [x, y, z], dir: [x, y, z], by: 'touch' | 'mouse', held, t }; whichever finger
+                 made it, while another holds (the two-thumb laws: a tap made with another finger on the glass makes no
+                 click, so the down is the press). Never a stick, a look, a lock, a hotspot, the hand, the torch or the eye.
+       hold      a button of the mode's own at the foot of the screen (#railsHold) and its key (Space unless named):
+                 down while a finger rests on it or the key is held, told as it changes; let go for him the moment the
+                 mode is not live. `kit.railsState().held` the read.
+     kit.rails(null)                  leaves, his eyes where the rails last put them, the roll off, the lens the game's own
+     kit.rails(null, { back: true })  leaves with the rig bit for bit as it was when the mode opened
+     kit.railsMarks(list | null)      rings drawn over the picture each frame from the chapter's list (#railsFx, one
+                 canvas): { at: [x, y, z] (a place in the world, followed) or sx, sy (shares of the screen), r (px) or
+                 rm (metres there), color, a, w (px), fill (an alpha) }
+     kit.railsSlow(k, { secs })       the mode's clock at k (0.05 to 1) of the wall's, eased over secs; null back to 1
+     kit.railsState()                 { on, live, t, held, slow, taps }
+   Refused outside play and a film, and while the tag mode is on. Its save is the chapter's own affair (kit.losePoint).
+   kitReset leaves it. A chapter that never asks has no state, no element, no listener's branch taken and no canvas: bit
+   for bit as before (fixturetest railsAbsent). */
+function railsLive() { return rails.on && state === 'play' && !ev && !cine && !fainting && !tag.on && !document.hidden; }
+function kitRails(o, opt) {
+  if (o === null || o === false) return railsOff(opt);
+  if (!kitInited || !o || typeof o !== 'object' || typeof o.pose !== 'function' || tag.on) return false;
+  if (state !== 'play' && state !== 'cine') return false;
+  if (rails.on) railsOff(null);
+  const h = o.hold && typeof o.hold === 'object' ? o.hold : null;
+  rails.o = { pose: o.pose, onFrame: typeof o.onFrame === 'function' ? o.onFrame : null, onTap: typeof o.onTap === 'function' ? o.onTap : null,
+              hold: h ? { label: h.label == null ? '' : String(h.label), key: typeof h.key === 'string' && h.key ? h.key : 'Space',
+                          onChange: typeof h.onChange === 'function' ? h.onChange : null } : null };
+  rails.snap = { pos: yaw.position.clone(), ry: yaw.rotation.y, px: pitch.rotation.x, roll: camera.rotation.z, fov: camera.fov };
+  rails.on = true; rails.live = false; rails.t = 0; rails.last = 0; rails.slow = rails.slowFrom = rails.slowTo = 1; rails.slowSecs = 0;
+  rails.held = false; rails.holdPid = null; rails.holdKey = false; rails.taps = 0; rails.marks = null; rails.stale.clear();
+  document.body.classList.add('railsOn');
+  try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) { /* no lock to give back */ }
+  vel.set(0, 0, 0);
+  if (rails.o.hold) railsHoldMake();
+  return true;
+}
+function railsOff(opt) {
+  if (!rails.on) return false;
+  railsHoldSet(false, 'off');
+  rails.on = false; rails.live = false; rails.holdPid = null; rails.holdKey = false; rails.marks = null;
+  document.body.classList.remove('railsOn', 'railsHeld');
+  if (rails.el) { rails.el.remove(); rails.el = null; }
+  railsMarksClear();
+  const sn = rails.snap; rails.snap = null; rails.o = null;
+  if (sn) {
+    camera.rotation.z = sn.roll;
+    if (camera.fov !== sn.fov) { camera.fov = sn.fov; camera.updateProjectionMatrix(); }
+    if (opt && opt.back) { yaw.position.copy(sn.pos); yaw.rotation.y = sn.ry; pitch.rotation.x = sn.px; }
+  }
+  return true;
+}
+/* a film never inherits the rails' roll or lens (it places the lens by the rig alone); play has them back on its first frame */
+function railsCamZero() {
+  if (!rails.on || !rails.snap) return;
+  camera.rotation.z = 0;
+  if (camera.fov !== rails.snap.fov) { camera.fov = rails.snap.fov; camera.updateProjectionMatrix(); }
+}
+function railsStale() {                        // a finger already down belongs to what came before: never a tap of the mode's
+  for (const id of touchStarts.keys()) rails.stale.add(id);
+  if (stickId !== null) { rails.stale.add(stickId); stickId = null; stickVec.x = stickVec.y = 0; knob.style.transform = 'translate(0,0)'; stick.classList.remove('on'); }
+  if (lookId !== null) { rails.stale.add(lookId); lookId = null; }
+}
+function railsFrame() {
+  if (!railsLive()) {
+    if (rails.live) { rails.live = false; rails.holdPid = null; rails.holdKey = false; railsHoldSet(false, 'cut'); }
+    rails.last = 0; return 0;
+  }
+  const now = performance.now();
+  if (!rails.live) { rails.live = true; rails.last = 0; railsStale(); }
+  const wdt = rails.last ? Math.min(0.1, Math.max(0, (now - rails.last) / 1000)) : 0; rails.last = now;
+  if (rails.slowSecs > 0) {
+    const u = Math.min(1, (now - rails.slowT0) / 1000 / rails.slowSecs);
+    rails.slow = rails.slowFrom + (rails.slowTo - rails.slowFrom) * u; if (u >= 1) rails.slowSecs = 0;
+  } else rails.slow = rails.slowTo;
+  const dt = wdt * rails.slow; rails.t += dt;
+  const o = rails.o;
+  if (o.onFrame) { try { o.onFrame(rails.t, dt, wdt); } catch (err) { console.error('kit.rails: onFrame threw', err); } }
+  if (!rails.on || rails.o !== o) return 0;                       // the chapter left the mode (or opened it again) from its own step
+  let p = null; try { p = o.pose(rails.t, dt, wdt); } catch (err) { console.error('kit.rails: pose threw', err); }
+  if (!p || typeof p !== 'object') return 0;
+  if (Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)) yaw.position.set(p.x, p.y, p.z);
+  if (Number.isFinite(p.yaw)) yaw.rotation.y = p.yaw;
+  if (Number.isFinite(p.pitch)) pitch.rotation.x = Math.max(-1.5, Math.min(1.5, p.pitch));
+  camera.rotation.z = Number.isFinite(p.roll) ? p.roll : 0;
+  const f = Number.isFinite(p.fov) && p.fov >= 8 && p.fov <= 130 ? p.fov : rails.snap.fov;
+  if (camera.fov !== f) { camera.fov = f; camera.updateProjectionMatrix(); }
+  return 0;                                                        // (his own steps and bob are the chapter's: the engine's stay still)
+}
+const _railsO = new THREE.Vector3(), _railsD = new THREE.Vector3(), _railsV = new THREE.Vector3();
+function railsRay(cx, cy) {
+  const q = canvas.getBoundingClientRect(), nx = ((cx - q.left) / Math.max(1, q.width)) * 2 - 1, ny = -(((cy - q.top) / Math.max(1, q.height)) * 2 - 1);
+  camera.updateWorldMatrix(true, false);
+  _railsO.setFromMatrixPosition(camera.matrixWorld);
+  _railsD.set(nx, ny, 0.5).unproject(camera).sub(_railsO).normalize();
+  return { sx: cx, sy: cy, nx, ny, origin: [_railsO.x, _railsO.y, _railsO.z], dir: [_railsD.x, _railsD.y, _railsD.z] };
+}
+function railsTap(cx, cy, by) {
+  if (!railsLive() || !rails.live) return false;
+  rails.taps++;
+  if (!rails.o.onTap) return true;
+  const r = railsRay(cx, cy); r.by = by; r.held = rails.held; r.t = rails.t;
+  try { rails.o.onTap(r); } catch (err) { console.error('kit.rails: onTap threw', err); }
+  return true;
+}
+function railsTouchStart(t) {                  // true: the mode has this finger (a tap as it comes down, or one it lets pass)
+  if (!rails.on) return false;
+  if (!railsLive() || !rails.live) { rails.stale.add(t.identifier); return true; }
+  railsTap(t.clientX, t.clientY, 'touch'); return true;
+}
+function railsTouchEnd(t) { const had = rails.stale.delete(t.identifier); return rails.on || had; }
+function railsMouse(e, isDown) {               // true: no lock, shot or hotspot is made of this press
+  if (!rails.on) return false;
+  if (isDown && e.button === 0) railsTap(e.clientX, e.clientY, 'mouse');
+  return true;
+}
+function railsKey(e, isDown) {
+  if (!rails.on || !rails.o || !rails.o.hold || e.code !== rails.o.hold.key) return false;
+  if (isDown) { if (!e.repeat && railsLive() && rails.live) { rails.holdKey = true; railsHoldSync('key'); } }
+  else if (rails.holdKey) { rails.holdKey = false; railsHoldSync('key'); }
+  return true;
+}
+function railsHoldSync(by) { railsHoldSet(rails.holdKey || rails.holdPid !== null, by); }
+function railsHoldSet(down, by) {
+  if (rails.held === down) return;
+  rails.held = down; document.body.classList.toggle('railsHeld', down);
+  if (rails.el) rails.el.classList.toggle('down', down);
+  const h = rails.o && rails.o.hold;
+  if (h && h.onChange) { try { h.onChange(down, by); } catch (err) { console.error('kit.rails: hold.onChange threw', err); } }
+}
+function railsHoldMake() {
+  const el = document.createElement('button'); el.type = 'button'; el.id = 'railsHold'; el.className = 'railsHold';
+  const w = document.createElement('span'); w.className = 'rhWord'; w.textContent = rails.o.hold.label; el.appendChild(w);
+  const k = document.createElement('kbd'); k.textContent = tagKeyName(rails.o.hold.key); el.appendChild(k);
+  el.setAttribute('aria-label', rails.o.hold.label || 'hold');
+  const down = e => {
+    e.stopPropagation(); e.preventDefault();
+    if (!railsLive() || !rails.live || rails.holdPid !== null) return;
+    rails.holdPid = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that cannot be captured still holds */ }
+    railsHoldSync(e.pointerType === 'mouse' ? 'mouse' : 'touch');
+  };
+  const up = e => { if (rails.holdPid !== e.pointerId) return; rails.holdPid = null; railsHoldSync('up'); };
+  el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+  el.addEventListener('click', e => e.stopPropagation()); el.addEventListener('contextmenu', e => e.preventDefault());
+  document.body.appendChild(el); rails.el = el;
+}
+function kitRailsMarks(list) { if (!rails.on) return false; rails.marks = Array.isArray(list) && list.length ? list : null; return true; }
+function kitRailsSlow(k, opts) {
+  if (!rails.on) return false;
+  const to = k == null ? 1 : Math.max(0.05, Math.min(1, +k || 1)), secs = Math.max(0, +(opts && opts.secs) || 0);
+  rails.slowFrom = rails.slow; rails.slowTo = to; rails.slowSecs = secs; rails.slowT0 = performance.now();
+  if (!secs) rails.slow = to;
+  return true;
+}
+function railsStateRead() { return { on: rails.on, live: rails.on && rails.live, t: +rails.t.toFixed(4), held: rails.held, slow: +rails.slow.toFixed(4), taps: rails.taps }; }
+function railsMarksClear() { if (rails.drawn && rails.ctx && rails.cv) rails.ctx.clearRect(0, 0, rails.cv.width, rails.cv.height); rails.drawn = 0; if (rails.cv && !rails.on) { rails.cv.remove(); rails.cv = null; rails.ctx = null; } }
+function railsPaint() {
+  if (!rails.on) return;
+  if (!rails.live || !rails.marks) { if (rails.drawn) railsMarksClear(); return; }
+  if (!rails.cv) { const c = document.createElement('canvas'); c.id = 'railsFx'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); rails.cv = c; rails.ctx = c.getContext('2d'); }
+  const c = rails.cv, g = rails.ctx, dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  const cw = Math.round(W * dpr), chh = Math.round(H * dpr);
+  if (c.width !== cw || c.height !== chh) { c.width = cw; c.height = chh; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  camera.updateWorldMatrix(true, false); _railsO.setFromMatrixPosition(camera.matrixWorld);
+  const tanH = Math.tan(camera.fov * Math.PI / 360); let n = 0;
+  for (const m of rails.marks) {
+    if (!m) continue;
+    let x, y, r = +m.r || 0;
+    if (m.at && m.at.length === 3) {
+      _railsV.set(m.at[0], m.at[1], m.at[2]); const dist = _railsV.distanceTo(_railsO);
+      _railsV.project(camera); if (!(_railsV.z > -1 && _railsV.z < 1)) continue;
+      x = (_railsV.x * 0.5 + 0.5) * W; y = (-_railsV.y * 0.5 + 0.5) * H;
+      if (Number.isFinite(m.rm) && dist > 0.01) r = m.rm * H / (2 * tanH * dist);
+    } else if (Number.isFinite(m.sx) && Number.isFinite(m.sy)) { x = m.sx * W; y = m.sy * H; } else continue;
+    if (!(r > 0.5)) continue;
+    g.globalAlpha = m.a == null ? 1 : Math.max(0, Math.min(1, +m.a));
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    if (m.fill > 0) { g.save(); g.globalAlpha *= Math.min(1, +m.fill); g.fillStyle = m.color || '#ffffff'; g.fill(); g.restore(); }
+    g.lineWidth = Math.max(0.5, +m.w || 2); g.strokeStyle = m.color || '#ffffff'; g.stroke(); n++;
+  }
+  g.globalAlpha = 1; rails.drawn = n;
+}
 /* ══ v28.0 · THE SIXTY-FIFTH SEAM: A LOSS THAT BEGINS AGAIN (kit.retry) ════════════════════════════════════════════════
    Chad, 21 Nov 2026 (R14): "Fight restarts". kit.lose rewrites the save to the chapter's start (chapter 4's fight used it
    at his word, R18); this begins again WHERE THE CHAPTER SAYS: a card of its own (a screen state of its own, `retry`), its
@@ -13024,6 +13226,7 @@ const KIT = {
   cutIn: kitCutIn,                         // v28.0: the seventy-eighth seam — two picture bands slashing across the screen ({ a, b, word, secs })
   bars: kitBars,                           // v28.0: the seventy-ninth seam — a film's bars drawn in (k 0..1)
   tagHold: kitTagHold,                     // the run held again as it stands now
+  rails: kitRails, railsMarks: kitRailsMarks, railsSlow: kitRailsSlow, railsState: railsStateRead,   // v32.0: the eighty-ninth seam — the rails
   button: kitButton,                       // v28.0: the sixty-first seam — a button of the chapter's own in the right-hand column
   retry: kitRetry,                         // v28.0: the sixty-fifth seam — a loss that begins again where the chapter says
   retryOpen: () => rty.open,
@@ -14062,6 +14265,7 @@ addEventListener('keydown', e => {
   if (evKey(e, true)) { e.stopImmediatePropagation(); return; }
   /* v28.0 (seam 65): the retry card's own key — Enter or Space begins again, once its guard is past */
   if (rty.open) { if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat) { e.preventDefault(); retryPress('again'); } return; }
+  if (railsKey(e, true)) return;           // v32.0 (seam 89): the rails' hold, by its key
   if (tagKey(e, true)) return;             // v28.0 (seam 60): the tag mode's keys (its switch, the played one's acts) before the torch, the eye, the hand and the weapon
   if (cbtnKey(e)) return;                  // v28.0 (seam 61): a button of the chapter's own, by its key
   if (e.code === 'KeyF' && state === 'play') { torchToggle(); return; }   // v7.0
@@ -14079,7 +14283,7 @@ addEventListener('keydown', e => {
 });
 /* (v23.0 CP13: a key let go is let go whoever reads it — a W released while a surface event owned it stayed held in
    keys[] and walked him on after the event) */
-addEventListener('keyup', e => { keys[e.code] = false; evKey(e, false); tagKey(e, false); });   // (v28.0: an act's key let go is its hold let go)
+addEventListener('keyup', e => { keys[e.code] = false; evKey(e, false); tagKey(e, false); railsKey(e, false); });   // (v28.0: an act's key let go is its hold let go)
 
 let lookX = 0, lookY = 0;            // accumulated look delta this frame
 let lastWallLook = 0;                // v12.2: the recoil spring runs on WALL time
@@ -14158,6 +14362,7 @@ canvas.addEventListener('mousedown', e => {
      weapon, so it cannot reach either half. */
   if (ev) return;
   if (tagMouse(e, true)) return;           // v28.0 (seam 60): in the tag mode a click is a pick or the main act, never a lock
+  if (railsMouse(e, true)) return;         // v32.0 (seam 89): on the rails a click is a tap told to the chapter, never a lock
   if (e.button === 2 && state === 'play' && weaponWant()) { e.preventDefault(); weaponAdsToggle(); return; }   // v12.2
   if (e.button !== 0) return;
   if (locked && state === 'play' && weaponWant()) { weaponFire(); return; }   // v12.0: under lock the click is the trigger
@@ -14221,6 +14426,7 @@ function onTouchStart(e) {
   for (const t of e.changedTouches) {
     touchStarts.set(t.identifier, { x: t.clientX, y: t.clientY, at });
     if (tag.on && tagTouchStart(t, at)) continue;   // v28.0 (seam 60): a finger on a target's mark picks it, never a stick
+    if (rails.on && railsTouchStart(t)) continue;   // v32.0 (seam 89): on the rails every finger down is a tap, never a stick or a look
     if (t.clientX < innerWidth * 0.45 && stickId === null) {
       stickId = t.identifier;
       stick.style.left = t.clientX + 'px'; stick.style.top = t.clientY + 'px';
@@ -14255,6 +14461,8 @@ function onTouchEnd(e) {
     /* v28.0 (seam 60): in the tag mode no finger on the world is a click (the browser's mouse events after it would press
        the main act); and the mode's own fingers (a pick, or one down before it went live) are its alone */
     if (tag.on) e.preventDefault();
+    /* v32.0 (seam 89): nor on the rails (its tap was told as the finger came down), and its fingers are its alone */
+    if (rails.on || rails.stale.size) { if (rails.on) e.preventDefault(); if (railsTouchEnd(t)) continue; }
     if ((tag.on || tag.stale.size || tag.tgtTouch.size) && tagTouchEnd(t, now, e.type === 'touchcancel')) continue;
     /* (v30.0, R122: a TOUCHCANCEL is a finger the browser or the system took (an app switch, a call, the system's own
        swipe), never a lift: within 380 ms of its start it tapped the thing under it, a hotspot pressed as he left) */
@@ -21449,6 +21657,7 @@ function camLens(fov) {
 }
 function playCineFn(sceneFn, onDone, startFade = 0) {
   tagCamZero(true);                // v28.0 (seam 60): a film never inherits the tag mode's boom (it places the lens by the rig alone)
+  railsCamZero();                  // v32.0 (seam 89): nor the rails' roll and lens
   const snap = snapWorld();
   const c = {
     t: 0, last: performance.now(), paused: false,
@@ -23759,8 +23968,9 @@ function tick(now = 0) {
   /* v28.0 (seam 60): THE TAG MODE walks the played body and derives the rig from it (its frame runs whatever the state, so
      its clock stops and its presses are cut the moment play is left); while it is on, the player's own walk never runs */
   const tagPace = tag.on ? tagFrame() : 0;
+  const railsPace = rails.on ? railsFrame() : 0;   // v32.0 (seam 89): the chapter carries his eyes; his own walk and look never run
   if (state === 'play') {
-    if (tag.on) playerSpeed = tagPace; else {
+    if (tag.on) playerSpeed = tagPace; else if (rails.on) playerSpeed = railsPace; else {
     let f = 0, s = 0;
     if (keys.KeyW || keys.ArrowUp) f += 1;
     if (keys.KeyS || keys.ArrowDown) f -= 1;
@@ -24557,6 +24767,9 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  kitBar: () => kitBarK,              // v27.0 (seam 52): the objective's bar, for the fixture
                  /* v28.0 (seams 60, 61, 65): the tag mode, a chapter's own button and the retry card, for the fixture and the
                     probes: what each holds, where the lens is in the world, the hands' passes drawn, and what a save writes */
+                 /* v32.0 (seam 89): the rails, for the fixture and the probes */
+                 rails: () => ({ ...railsStateRead(), pos: yaw.position.toArray(), ry: yaw.rotation.y, px: pitch.rotation.x, roll: camera.rotation.z, fov: camera.fov,
+                                 drawn: rails.drawn, hold: !!rails.el, canvas: !!rails.cv, stale: rails.stale.size, locked: !!document.pointerLockElement }),
                  tag: () => {
                    camera.updateWorldMatrix(true, false);
                    const lens = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);

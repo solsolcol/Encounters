@@ -30,7 +30,8 @@
   "#tagPartyFx",
   "#stick",
   "#lifeBar",
-  "#event:not(.brief) .evpanel"
+  "#event:not(.brief) .evpanel",
+  "#railsHold"
  ],
  "unscaled": [
   "#evDemo"
@@ -143,7 +144,8 @@
   "#evGate .ggauge",
   "#evSurface .sgauge",
   "#evSurface .sgoal",
-  ".cBtn.cMid"
+  ".cBtn.cMid",
+  "#railsHold"
  ],
  "fit": [
   {
@@ -234,6 +236,7 @@
   "#popLayer .popW.at",
   "#evTug .tline",
   "#lifeBar",
-  "#evDot"
+  "#evDot",
+  "#railsFx"
  ]
 }

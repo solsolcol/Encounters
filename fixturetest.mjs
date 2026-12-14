@@ -3550,6 +3550,119 @@ K.buttonHiddenUnderMenu = await tagUntil(`return E.getState() === 'menu';`, 2000
 await p.keyboard.press('KeyM');
 await tagUntil(`return E.getState() === 'play';`, 20000);
 
+/* 89 · THE RAILS (v32.0, the eighty-ninth seam: kit.rails). Absent: nothing made, every verb refused. Opened: his eyes are
+   where the chapter says, frame after frame, whatever his keys do; the mode's clock runs; a real click is told as a ray
+   through that point and never locks the pointer; the hold by its key and by a press on its button, a tap under a held
+   hold; rings on the canvas at a screen place and following a place in the world; the clock slowed, and still under the
+   menu with the hold let go; left where the rails put him with the roll and the lens given back, or exactly as he was */
+K.railsAbsent = await tagCheckSrc('railsAbsent', `
+  const s = E.rails();
+  return { off: !s.on && !s.live && s.t === 0 && !s.held, noHold: !document.getElementById('railsHold'), noCanvas: !document.getElementById('railsFx'),
+           noClass: !document.body.classList.contains('railsOn') && !document.body.classList.contains('railsHeld'),
+           marksRefused: kit.railsMarks([{ sx: .5, sy: .5, r: 20 }]) === false, slowRefused: kit.railsSlow(0.5) === false,
+           leaveRefused: kit.rails(null) === false, badRefused: kit.rails({}) === false && kit.rails({ pose: 3 }) === false };`);
+K.railsOn = await tagCheckSrc('railsOn', `
+  const R = {}, b = E.rails(); window.__rlB = b;
+  window.__rl = { taps: [], holds: [], n: 0, t: 0, P: { x: b.pos[0] + 1.25, y: 1.5, z: b.pos[2] - 0.75, yaw: 0.6, pitch: -0.2, roll: 0.05, fov: 50 } };
+  R.opened = kit.rails({ pose: () => __rl.P, onFrame: (t, dt) => { __rl.n++; __rl.t = t; }, onTap: r => __rl.taps.push(r),
+                         hold: { label: 'EYES DOWN', key: 'Space', onChange: (d, by) => __rl.holds.push([d, by]) } }) === true;
+  await frames(5);
+  const s = E.rails(), P = __rl.P;
+  R.live = s.on && s.live;
+  R.pose = near(s.pos[0], P.x) && near(s.pos[1], P.y) && near(s.pos[2], P.z) && near(s.ry, P.yaw) && near(s.px, P.pitch) && near(s.roll, P.roll) && near(s.fov, P.fov);
+  R.clock = __rl.n >= 4 && __rl.t > 0 && near(s.t, __rl.t, 0.25);
+  R.cls = document.body.classList.contains('railsOn');
+  const h = document.getElementById('railsHold');
+  R.hold = !!h && h.textContent.includes('EYES DOWN') && getComputedStyle(h).display !== 'none';
+  return R;`);
+await p.keyboard.down('KeyW'); await p.waitForTimeout(350); await p.keyboard.up('KeyW');
+K.railsWalkDead = await tagCheckSrc('railsWalkDead', `
+  await frames(2); const s = E.rails(), P = __rl.P;
+  return { still: near(s.pos[0], P.x) && near(s.pos[2], P.z) && near(s.ry, P.yaw) && near(s.px, P.pitch) };`);
+{ const vp = p.viewportSize(); await p.mouse.click(Math.round(vp.width / 2), Math.round(vp.height / 2)); }
+K.railsTapRay = await tagCheckSrc('railsTapRay', `
+  await frames(2); const R = {}, P = __rl.P, t = __rl.taps[0];
+  R.told = __rl.taps.length === 1 && !!t && t.by === 'mouse' && t.held === false;
+  if (t) {
+    const f = [-Math.sin(P.yaw) * Math.cos(P.pitch), Math.sin(P.pitch), -Math.cos(P.yaw) * Math.cos(P.pitch)];
+    R.centre = Math.abs(t.nx) < 0.01 && Math.abs(t.ny) < 0.01;
+    R.forward = t.dir[0] * f[0] + t.dir[1] * f[1] + t.dir[2] * f[2] > 0.9995;
+    R.origin = near(t.origin[0], P.x, 1e-3) && near(t.origin[1], P.y, 0.2) && near(t.origin[2], P.z, 1e-3);
+  }
+  R.noLock = E.rails().locked === false && E.rails().taps === 1;
+  return R;`);
+await p.keyboard.down('Space');
+K.railsHoldKey = await tagCheckSrc('railsHoldKey', `
+  await frames(2); const s = E.rails();
+  return { held: s.held === true, cls: document.body.classList.contains('railsHeld') && document.getElementById('railsHold').classList.contains('down'),
+           told: __rl.holds.length === 1 && __rl.holds[0][0] === true && __rl.holds[0][1] === 'key' };`);
+{ const vp = p.viewportSize(); await p.mouse.click(Math.round(vp.width * 0.7), Math.round(vp.height * 0.4)); }
+K.railsTapUnderHold = await tagCheckSrc('railsTapUnderHold', `
+  await frames(2); const t = __rl.taps[1];
+  return { told: __rl.taps.length === 2 && !!t && t.held === true && t.nx > 0.3 && t.ny > 0.1, stillHeld: E.rails().held === true };`);
+await p.keyboard.up('Space');
+K.railsHoldUp = await tagCheckSrc('railsHoldUp', `
+  await frames(2);
+  return { up: E.rails().held === false && !document.body.classList.contains('railsHeld'), told: __rl.holds.length === 2 && __rl.holds[1][0] === false };`);
+{ const q = await p.evaluate(() => { const r = document.getElementById('railsHold').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  await p.mouse.move(q.x, q.y); await p.mouse.down(); }
+K.railsHoldPress = await tagCheckSrc('railsHoldPress', `
+  await frames(2);
+  return { held: E.rails().held === true, told: __rl.holds.length === 3 && __rl.holds[2][0] === true && __rl.holds[2][1] === 'mouse', noTap: __rl.taps.length === 2 };`);
+await p.mouse.up();
+K.railsHoldRelease = await tagCheckSrc('railsHoldRelease', `
+  await frames(2);
+  return { up: E.rails().held === false, told: __rl.holds.length === 4 && __rl.holds[3][0] === false, noTap: __rl.taps.length === 2 };`);
+K.railsMarks = await tagCheckSrc('railsMarks', `
+  const R = {}, P = __rl.P, W = innerWidth, H = innerHeight;
+  const f = [-Math.sin(P.yaw) * Math.cos(P.pitch), Math.sin(P.pitch), -Math.cos(P.yaw) * Math.cos(P.pitch)];
+  R.set = kit.railsMarks([{ sx: 0.25, sy: 0.3, r: 30, color: '#ff0000', w: 6 }, { at: [P.x + f[0] * 6, P.y + f[1] * 6, P.z + f[2] * 6], rm: 0.5, color: '#00ff00', w: 6 }]) === true;
+  await frames(3);
+  const c = document.getElementById('railsFx'); R.canvas = !!c && E.rails().drawn === 2;
+  if (c) {
+    const g = c.getContext('2d'), k = c.width / W, px = (x, y) => g.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data;
+    const a = px(W * 0.25 + 30, H * 0.3), mid = px(W * 0.25, H * 0.3);
+    R.screenRing = a[0] > 200 && a[1] < 60 && a[3] > 200 && mid[3] === 0;
+    /* the world ring: half a metre across at six metres straight ahead, so it is drawn round the screen's middle */
+    const rr = 0.5 * H / (2 * Math.tan(P.fov * Math.PI / 360) * 6), cam = E.rails();
+    const b = px(W / 2 + rr, H / 2 - (cam.pos[1] - P.y) * 0), z = px(W / 2, H / 2);
+    R.worldRing = b[1] > 200 && b[0] < 60 && b[3] > 200 && z[3] === 0; R._rr = +rr.toFixed(1);
+  }
+  kit.railsMarks(null); await frames(3);
+  R.cleared = E.rails().drawn === 0;
+  return R;`);
+K.railsSlow = await tagCheckSrc('railsSlow', `
+  const R = {}; R.set = kit.railsSlow(0.25, { secs: 0 }) === true; await frames(2);
+  const t0 = E.rails().t, w0 = performance.now(); await poll(() => performance.now() - w0 > 600, 5000);
+  const t1 = E.rails().t, w = (performance.now() - w0) / 1000, k = (t1 - t0) / w;
+  R.slowed = E.rails().slow === 0.25 && k > 0.05 && k < 0.45; R._k = +k.toFixed(3);
+  kit.railsSlow(null); await frames(2); R.back = E.rails().slow === 1;
+  return R;`);
+await p.keyboard.down('Space'); await p.waitForTimeout(120);
+await p.keyboard.press('KeyM');
+K.railsUnderMenu = await tagUntil(`return E.getState() === 'menu';`, 20000) && await tagCheckSrc('railsUnderMenu', `
+  await frames(3); const s0 = E.rails(), w0 = performance.now(); await poll(() => performance.now() - w0 > 400, 5000); const s1 = E.rails();
+  return { still: s0.t === s1.t && !s1.live && s1.on, letGo: s1.held === false && !document.body.classList.contains('railsHeld'),
+           hidden: getComputedStyle(document.getElementById('railsHold')).display === 'none' };`);
+await p.keyboard.up('Space');
+await p.keyboard.press('KeyM');
+await tagUntil(`return E.getState() === 'play';`, 20000);
+K.railsLeft = await tagCheckSrc('railsLeft', `
+  const R = {}, P = __rl.P, b = __rlB; await frames(3);
+  R.liveAgain = E.rails().live === true && near(E.rails().pos[0], P.x);
+  R.left = kit.rails(null) === true; await frames(2);
+  const s = E.rails();
+  R.off = !s.on && !s.live && !document.body.classList.contains('railsOn') && !document.getElementById('railsHold') && !document.getElementById('railsFx');
+  R.where = near(s.pos[0], P.x, 0.05) && near(s.pos[2], P.z, 0.05) && near(s.ry, P.yaw, 1e-3);
+  R.lensBack = near(s.roll, b.roll) && near(s.fov, b.fov);
+  /* opened again and left with { back: true }: the rig exactly as it was when THAT opening found it */
+  const c = E.rails(); kit.rails({ pose: () => ({ x: c.pos[0] + 3, y: 2, z: c.pos[2] + 3, yaw: -1, pitch: 0.3, roll: 0.2, fov: 30 }) }); await frames(3);
+  R.again = near(E.rails().pos[0], c.pos[0] + 3) && near(E.rails().fov, 30) && !document.getElementById('railsHold');
+  kit.rails(null, { back: true }); const d = E.rails();
+  R.back = near(d.pos[0], c.pos[0]) && near(d.pos[2], c.pos[2]) && near(d.ry, c.ry) && near(d.px, c.px) && near(d.roll, c.roll) && near(d.fov, c.fov) && !d.on;
+  await frames(2);
+  return R;`);
+
 /* 62 · the 'sour' tint on the cold (not a seam: one more colour of the thirty-third), and nothing drawn at 0 */
 K.chillSour = await tagCheckSrc('sour', `
   const R = {};
