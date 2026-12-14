@@ -9,7 +9,9 @@
      clay    no sheet at all, grey, lit: the SHAPE alone (a frame fused into a nose, a lumped ear, fingers run together).
    The pictures are then set beside the reference picture's own head and every difference written into the person's
    RECORD.md. Nothing is passed by this tool: it only makes the pictures a face is read from.
-   Usage: node tools/probes/facegate.mjs <outdir> <name>=<path to .glb under the repo> [...]  [YAW=<deg>] [MIP=0|game]
+   Usage: node tools/probes/facegate.mjs <outdir> <name>=<path to .glb under the repo> [...]  [YAW=<deg>] [MIP=0|game] [HEADY=<0..1>]
+   HEADY: where the head's middle is, as a share of the height below the model's top (0.075 when absent, a person's;
+   a pocong's face sits under its tuft: 0.17).
    YAW turns the model first where a generator's front is not +z (the body pictures show it: check `front` IS a front).
    MIP=0 draws each sheet with no mipmaps; MIP=game as the game draws a repainted sheet (mipmaps, anisotropy 4): the same
    prepared file photographed both ways shows whether a hairline along a seam is in the paint or made by the shrunken
@@ -58,12 +60,13 @@ window.load = async (file, yaw, mip) => {
   window.G = { root, bb, mats };
   return { tris: Math.round(tris), sheets, min: bb.min.toArray().map(x => +x.toFixed(3)), max: bb.max.toArray().map(x => +x.toFixed(3)), meshes: mats.size };
 };
+const HEADY = +(new URLSearchParams(location.search).get('heady') || 0.075);   // HEADY=<share of the height below the top> where a head sits lower (a pocong's face under its tuft: 0.17)
 window.shot = (pass, what, ang, w, h) => {
   const { root, bb, mats } = window.G; mats.forEach((ms, m) => { m.material = ms[pass]; });
   r.setSize(w, h); cam.aspect = w / h;
   const hgt = bb.max.y - bb.min.y, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
   let ty, dist, fov;
-  if (what === 'head') { ty = bb.max.y - hgt * 0.075; dist = hgt * 0.62; fov = 16; }        // the head and neck, a long lens
+  if (what === 'head') { ty = bb.max.y - hgt * HEADY; dist = hgt * 0.62; fov = 16; }        // the head and neck, a long lens
   else if (what === 'hand') { ty = bb.min.y + hgt * 0.47; dist = hgt * 1.5; fov = 26; }
   else { ty = (bb.min.y + bb.max.y) / 2; dist = hgt * 2.6; fov = 24; }
   cam.fov = fov; cam.updateProjectionMatrix();
@@ -86,7 +89,7 @@ const base = `http://127.0.0.1:${srv.address().port}/`;
 const browser = await chromium.launch(LAUNCH);
 const page = await browser.newPage({ viewport: { width: 1200, height: 1500 } });
 const errs = []; page.on('pageerror', e => { errs.push(e.message); console.log('PAGEERROR', e.message); });
-await page.goto(base);
+await page.goto(base + (process.env.HEADY ? '?heady=' + (+process.env.HEADY) : ''));
 await page.waitForFunction(() => window.ready, null, { timeout: 60000 });
 const D = Math.PI / 180;
 const HEADS = [['front', 0], ['qleft', -38 * D], ['qright', 38 * D], ['left', -88 * D], ['right', 88 * D]];   // qleft: the lens toward HIS right side? named by where the LENS stands (the picture's left is -x)

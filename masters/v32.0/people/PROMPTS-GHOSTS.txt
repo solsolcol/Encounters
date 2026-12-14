@@ -1,0 +1,79 @@
+v32.0 · e5c4 · THE GAME'S GHOSTS: the reference pictures' prompts, word for word (14 Dec 2026)
+================================================================================================
+His R24: "The entities should be different types, like pocong, chinese red lady ghost, headless soldier, pontianak, etc".
+What each is in the stories, with sources: docs/research/V32.0-GHOSTS.md. How each moves in the game: the plan's 9.3.
+
+Made his way (v24.19, v26.0): a reference picture on white FIRST, looked at full size and measured, then Meshy's
+image-to-3D at its best settings with NO pose setting. Picture service: ElevenLabs' image flow hdqBFq9souKdDSLtClWc,
+model gpt-image-2.6-sunburst, aspect 2:3, resolution 2K (1360 x 2048), quality max, background opaque, png; two takes
+a ghost in one run (677 credits a take, 5,416 in all). No photograph of a real person went in: each is prompt only.
+The pictures themselves are on the working machine only (masters/v32.0/src/ghosts/refs/, ignored by git).
+
+G1 · THE PONTIANAK (node amoRO4yDBx6F9dRcU0QA; takes a1 = UrBbf2fleQ6JUS9FluMv, a2 = NmC9JMju1FZaVBQGMfwP)
+------------------------------------------------------------------------------------------------
+Use: a clean full-body character reference photograph for building a 3D model of a horror film character. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: a pontianak, the woman ghost of Malay folklore, as the horror films of Malaysia, Singapore and Indonesia show her: an actress in full creature make-up and costume. A tall, very thin woman. Chalk-white dead skin with a grey cast and faint dark veins. Very long, straight, heavy black hair falling to her waist, parted in the middle and hanging down both sides of her face like curtains, the whole centre of her face clearly visible between them. Deep dark hollows round the eyes; the eyes wide open and bloodshot, staring straight into the lens. The mouth slightly open showing teeth, the lips dark. She wears a plain long white cotton gown with long loose sleeves to the wrists and a skirt to the ankles, old and yellowed, torn and frayed at the hem and cuffs, with long dark rust-brown stains down the front and earth stains near the hem. Long, dark, pointed fingernails. Bare grey feet with dark nails. No jewellery, nothing in her hands.
+
+The whole body is in frame from the top of the hair to the soles of the feet, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. She stands straight and still, weight even, feet hip-width apart and pointing forward, the hem of the gown hanging clear of the floor so both feet show.
+
+The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the elbow, angled about 30 degrees out from the side of the body, with clear white background showing between each arm and the torso. Each wrist is perfectly straight, so each hand continues the exact straight line of its forearm, with no bend up, down or sideways. Each palm faces straight down toward the floor, the backs of the hands facing up. Seen from this camera in front, each hand is therefore almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight along the upper edge of the hand. Neither the palm nor the back of the hand faces the camera. All four fingers are straight and pressed together side by side like a flat blade, not spread, not curled, no gaps between them. Both hands are a real adult woman's size, each hand about three quarters as long as her forearm, the two hands the same size.
+
+Photorealistic film still quality, real skin and cloth texture, true colours.
+
+Constraints: exactly one figure; the hair must not cover the face; the hair hangs in front of the shoulders only as two narrow curtains and does not hide the arms; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no extra objects; no shadow on the white.
+
+G2 · THE LADY IN RED (node WMsqKFQe5FRvW1WNcBFm; takes a1 = bnAPcbwIrgoP7FOAlfz5, a2 = 5eP3Ooc9V7W8Ejy8sh6h)
+------------------------------------------------------------------------------------------------
+Use: a clean full-body character reference photograph for building a 3D model of a horror film character. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: the lady in red of Chinese ghost stories as told in Singapore: a woman who died wearing red and came back, as the region's horror films show her: an actress in full make-up and costume. A slim Chinese woman of about thirty. Chalk-white dead skin with a faint grey-blue cast. Long, straight black hair hanging loose to her elbows behind her shoulders, a few strands across one cheek, her whole face clearly visible. Dark hollows round the eyes; the eyes open wide, the irises pale, staring straight into the lens without expression. The mouth closed, the lips dark red. She wears a plain bright red long cheongsam (qipao) of matte silk: a high mandarin collar closed at the throat, long fitted sleeves to the wrists, the dress close-fitting to the hips and falling straight to the ankles with a short slit at each side, no pattern, no embroidery, no trim of another colour. Plain flat red cloth shoes. No jewellery, nothing in her hands.
+
+The whole body is in frame from the top of the hair to the soles of the shoes, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. She stands straight and still, weight even, feet hip-width apart and pointing forward.
+
+The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the elbow, angled about 30 degrees out from the side of the body, with clear white background showing between each arm and the torso. Each wrist is perfectly straight, so each hand continues the exact straight line of its forearm, with no bend up, down or sideways. Each palm faces straight down toward the floor, the backs of the hands facing up. Seen from this camera in front, each hand is therefore almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight along the upper edge of the hand. Neither the palm nor the back of the hand faces the camera. All four fingers are straight and pressed together side by side like a flat blade, not spread, not curled, no gaps between them. Both hands are a real adult woman's size, each hand about three quarters as long as her forearm, the two hands the same size.
+
+Photorealistic film still quality, real skin and cloth texture, true colours.
+
+Constraints: exactly one figure; the hair must not cover the face or the arms; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no pattern on the dress; no extra objects; no shadow on the white.
+
+G3 · THE SOLDIER (node 7ZOHjkj40lV2jk2ZGw7l; takes a1 = 5VrP64bxbmjyvd7KwY4b, a2 = BRAGIhGtVeVyRtYm5nCj)
+------------------------------------------------------------------------------------------------
+HE IS HEADLESS IN THE GAME (his R24, R31: "I thought i said headless soldier"). The picture has a head ONLY because
+Meshy's rigging needs a whole body to find a skeleton in; the head, with the neck above the collar, is taken off HERE
+after rigging, by what each point is skinned to (v21.16), and the neck is closed. Nothing of the face is ever drawn.
+The uniform carries no army's mark of any kind (v9.3; and no real force is shown as a villain, v21.30).
+
+Use: a clean full-body character reference photograph for building a 3D model of a horror film character. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: the ghost of a foot soldier of the 1940s, as a horror film would dress an actor: a lean man of about twenty-five in a worn, sweat-stained and mud-stained plain khaki cotton field uniform of that time. A buttoned tunic with a simple fold-down collar and two plain patch pockets on the chest, the sleeves full length. A plain brown leather waist belt with two small plain leather pouches at the front. Khaki trousers, wrapped closely from ankle to just below the knee in strips of khaki cloth (puttees). Worn dark brown leather ankle boots. The uniform is completely plain: no badges, no insignia, no rank marks, no flag, no emblem, no lettering, no medals anywhere. His skin is grey and dead with dark smudges of earth. His head is bare, with short cropped black hair, a gaunt expressionless face, eyes closed. No helmet, no cap, no weapon, no pack, nothing in his hands.
+
+The whole body is in frame from the top of the hair to the soles of the boots, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. He stands straight and still, weight even, feet hip-width apart and pointing forward.
+
+The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the elbow, angled about 30 degrees out from the side of the body, with clear white background showing between each arm and the torso. Each wrist is perfectly straight, so each hand continues the exact straight line of its forearm, with no bend up, down or sideways. Each palm faces straight down toward the floor, the backs of the hands facing up. Seen from this camera in front, each hand is therefore almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight along the upper edge of the hand. Neither the palm nor the back of the hand faces the camera. All four fingers are straight and pressed together side by side like a flat blade, not spread, not curled, no gaps between them. Both hands are a real adult man's size, each hand about three quarters as long as his forearm and a little longer than his face from chin to hairline, the two hands the same size.
+
+Photorealistic film still quality, real skin and cloth texture, true colours.
+
+Constraints: exactly one person; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no insignia or markings of any kind; no weapon; no extra objects; no shadow on the white.
+
+G4 · THE POCONG (node 2W1l8jNqZWPjKPI5fWXz; takes a1 = a6D14IkzsO3whymhiixC, a2 = WYOGGIANQpTT5zE2rc58)
+------------------------------------------------------------------------------------------------
+No A pose: a pocong is a bound column and is never rigged; it is moved whole in code (it hops), as the stories have it.
+
+Use: a clean full-body character reference photograph for building a 3D model of a horror film character. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: a pocong, the shrouded ghost of Malay and Indonesian folklore, as the horror films of the region show it: an actor in full creature make-up, standing upright and perfectly still, wrapped completely from head to foot in an old off-white cotton shroud. The cloth is gathered and tied with strips of the same cloth in five places: in a knot above the crown of the head, where a short tuft of cloth stands up; round the neck; round the waist, over the arms; round the knees; and below the feet, where the cloth ends in a short gathered tuft that rests on the floor. The arms are inside the cloth, folded across the chest, their shape just showing under it. The legs are bound together as one column. Only the face shows, through a neat oval opening in the cloth: a dead man's face, grey-green and sunken, the eyes open and clouded milky white with dark hollows round them, the lips drawn back a little from the teeth, a small pad of cotton wool in each nostril. The cloth is aged: yellowed, with patches of damp earth and grey mould, frayed at the knots, falling in long vertical folds.
+
+The whole figure is in frame from the tuft above the head to the tuft below the feet, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. The figure is straight, upright and symmetrical.
+
+Photorealistic film still quality, real skin and cloth texture, true colours.
+
+Constraints: exactly one figure; no arms or hands outside the cloth; the body is one wrapped column with no separate legs; no blood; no extra objects; no text; no shadow on the white.
+
+THE PICKS, AND WHAT WAS DONE TO EACH PICTURE BEFORE MESHY (all on the working machine; sha256 of the file sent)
+------------------------------------------------------------------------------------------------
+pontianak   a1, as it came                                  pontianak-a1.png   4f141414463949ba...
+lady in red a1, mended (handfix.py, handmirror.py)          redlady-a1p.png    7e54933f6f25e051...
+soldier     a1, mended (handfix.py --scale 1.10,1.20)       soldier-a1h.png    cb456dd6b3a26a95...
+pocong      a1, as it came                                  pocong-a1.png      0265d8b381e2fc73...
+What each measure read, and what was not measured: masters/v32.0/people/RECORD.md, "THE GHOSTS".
