@@ -1,10 +1,16 @@
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 6). Read
      before build(): the numbers the chapter's data and every other part take from the place. Units metres, y up; a body at
      a turn of 0 faces +z; the lens at a yaw of 0 looks -z.
-     ONE ROAD: Netheravon Road in Changi, shortened to about 215 m with its things in their real order (plan 6.1): the
-     village's edge, the road past the chalets, bus stop 99109 "Opp Govt Chalets", THE TREE, the bend, the foot of the old
-     hospital's hill. It is laid along a CURVE, the road's own line as the map has it (straight, bearing a little to the
-     right, then round to the left at the hill), so no view is longer than about 90 m.
+     ONE ROAD: Netheravon Road in Changi, its things in their real order (plan 6.1): the village's edge, the road past the
+     chalets (shortened: the real 700 m in about 120), bus stop 99109 "Opp Govt Chalets", THE TREE beside it (where the
+     real road's great trees are), then the stretch to the foot of the old hospital's hill AT ABOUT ITS REAL LENGTH (150 m
+     here; the map has about 115 from the stop to the hospital's north approach), the bend, the hill. It is laid along a
+     CURVE, the road's own line as the map has it (straight, bearing a little to the right, then round to the left at
+     the hill).
+     THE ROAD GROWN (14 Dec 2026; the plan's 9.3.0: the way back's game is three minutes of walking): 84 m were laid in
+     between THE TREE and the bend (ROAD_ADD: four new points on the line; the points past them are the old ones, moved
+     whole, so the bend and the hill keep their shape), and THE TREE came down to the bus stop. What stood at the
+     hospital's end before is still written as it was, through HE(): its old place and the 84 m.
      EVERYTHING ON IT IS PLACED BY TWO NUMBERS: s, its metres along the footway from the village's end, and d, its metres to
      the RIGHT of the footway's middle as he walks IN (the road is on his right: he walks the hospital's side; the slope
      and the old trees are on his left). The play, the films, the people's line and the walls all read the same two
@@ -14,7 +20,11 @@
      road), the decision's anchor (where Ryan stops), the bounds, and the models of the game the place stands, declared */
   /* (its last three points, CP5.2: past the stair it bends left behind the hill and its trees, as the real one goes round
      the hill's west side, so the road is never seen to stop; he is kept to s 226, RS.end) */
-  const ROAD_PTS = [[0, 106], [0, 82], [1.5, 52], [7, 22], [11.5, -8], [10, -38], [3, -64], [-10, -85], [-24, -100], [-36, -110], [-50, -117], [-66, -117], [-80, -108]];
+  /* (measured: masters/v32.0/props/roadlen.mjs lays both lines as this file does and reads each old point's metres along:
+     every point of the old tail stands exactly 84.00 m further along the new line) */
+  const ROAD_ADD = 84, HE = (s) => s + ROAD_ADD;
+  const ROAD_PTS = [[0, 106], [0, 82], [1.5, 52], [7, 22], [11.5, -8], [10, -38], [11, -66], [17, -93], [20, -120],
+                    [15, -147.5], [2, -168.5], [-12, -183.5], [-24, -193.5], [-38, -200.5], [-54, -200.5], [-68, -191.5]];
   const RD = (() => {
     const P = ROAD_PTS, pts = [];
     const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
@@ -54,22 +64,25 @@
   const yawOut = (s) => yawIn(s) + Math.PI;
   const faceIn = (s) => { const R = roadAt(s); return Math.atan2(R.tx, R.tz); };
   const faceOut = (s) => faceIn(s) + Math.PI;
-  /* WHERE THINGS ARE ALONG IT (s). The lamps about thirty metres apart, the tree's stretch the darkest (plan 4.4): lamp A
-     on the village's side of the tree, lamp B on the hospital's side, 36 m between them */
+  /* WHERE THINGS ARE ALONG IT (s). The lamps about thirty-six metres apart, the tree's stretch the darkest (plan 4.4):
+     lamp A on the village's side of the tree, lamp B on the hospital's side, 36 m between them, THE TREE midway. Past
+     lamp B the long stretch to the hill has three more: one dead, one that flickers (and dies on the way back), and the
+     last one burning 26 m short of the stair's foot */
   const RS = {
     front: 1.5,                               // the hawker centre's front, across the footway's start
     ring: 9,                                  // where the nine stand after dinner (the opening)
     spawn: 23,                                // the village's last lamp: play begins here
-    lamps: [24, 56, 88, 118, 140, 176],       // every street lamp; [4] is lamp A, [5] lamp B
+    lamps: [24, 56, 88, 118, 154, 190, 226, 262],   // every street lamp; [3] is lamp A, [4] lamp B, [5] dead, [6] flickers, [7] the last
+    lampDead: 190, lampFlick: 226, lampLast: 262,
     chant: 56,                                // the second lamp: his chant begins
-    heavy: [[70, 78], [100, 110], [182, 190]],// the stretches the three heavy places fall in (their spots seeded: c_play.js)
+    heavy: [[70, 78], [100, 110], [HE(182), HE(190)]],// the stretches the three heavy places fall in (their spots seeded: c_play.js)
     plane: 90,                                // the plane comes in low
     bus: 124,                                 // bus stop 99109, "Opp Govt Chalets"
-    lampA: 140, ryan: 147.5, tree: 157, limb: [149, 166], lampB: 176,
-    bend: 172,
-    hill: 198,                                // the hill's foot comes to the footway: THE FENCE's film begins as he reaches it
-    stair: 206,                               // the long stair's foot
-    end: 226                                  // as far as he walks: the road itself goes on round the bend, out of sight
+    lampA: 118, ryan: 126.5, tree: 136, limb: [128, 145], lampB: 154,
+    bend: HE(172),
+    hill: HE(198),                            // the hill's foot comes to the footway: THE FENCE's film begins as he reaches it
+    stair: HE(206),                           // the long stair's foot
+    end: HE(226)                              // as far as he walks: the road itself goes on round the bend, out of sight
   };
   /* ACROSS IT (d): the footway 2.4 m wide; a grass verge on each side of it; the kerb; two lanes; the far kerb and verge;
      the chalets' fence and hedge. He may walk from the left verge's edge to the far verge (the road is a quiet one) */
@@ -615,15 +628,16 @@
       in:    { at: { s: RS.spawn, d: 0, out: false }, line: { s: RS.spawn - 2.4, dir: -1 } },
       /* AFTER THE FENCE: he at the stair's foot turned back toward the village, the nine loose behind him toward the hill */
       fence: { at: { s: RS.stair - 5, d: 0, out: true }, line: { s: RS.stair - 2.6, dir: 1 } },
-      /* THE WALK BACK'S GAME: he at lamp B, the tree ahead of him, the nine behind */
-      back:  { at: { s: RS.lampB, d: 0, out: true }, line: { s: RS.lampB + 2.4, dir: 1 } },
+      /* THE WAY BACK'S GAME: it begins where THE FENCE's film leaves him, at the stair's foot turned toward the village,
+         the nine behind him (the road grown, 14 Dec 2026: the whole stretch to the tree is the game's) */
+      back:  { at: { s: RS.stair - 5, d: 0, out: true }, line: { s: RS.stair - 2.6, dir: 1 } },
       /* THE TURN: he at lamp A turned back to Ryan; the eight ahead of him toward the village, turned back too */
       turn:  { at: { s: RS.lampA - 0.5, d: 0.2, out: false }, line: { s: RS.lampA - 3.0, dir: -1 }, ryan: { s: RS.ryan, d: -0.2 } }
     };
     const stationAt = (A) => { const [x, z] = roadPos(A.s, A.d); return { x, z, ry: A.out ? yawOut(A.s) : yawIn(A.s) }; };
     /* where the walk test starts from besides the spawn, what he may walk in, and the grounds a phase changes */
     const ARRIVALS = [{ what: "the stair's foot (THE FENCE's film carries him there)", x: stationAt(STATION.fence.at).x, z: stationAt(STATION.fence.at).z },
-                      { what: 'lamp B (the walk back begins again there)', x: stationAt(STATION.back.at).x, z: stationAt(STATION.back.at).z }];
+                      { what: "the stair's foot again (the way back's game begins again there)", x: stationAt(STATION.back.at).x, z: stationAt(STATION.back.at).z }];
     const PILE_VIA = null;
     const KEEP = { what: 'the road from the village to the foot of the hill', minX: DATA.bounds.minX, maxX: DATA.bounds.maxX, minZ: DATA.bounds.minZ, maxZ: DATA.bounds.maxZ };
     /* (the later grounds: c_play.js fills `enter`, as the play's phases put the world there) */

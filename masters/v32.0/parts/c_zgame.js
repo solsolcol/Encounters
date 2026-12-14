@@ -8,7 +8,8 @@
          - A TAP where it should go (a click) sends THE GOLDEN BREATH there: five marks, one a tap;
          - WHAT COMES DOWN THE ROAD are the region's own ghosts (R24). Each wears a ring: white while it is only there,
            amber as it comes for him, RED and closing as it strikes. Clear it first, or drop his eyes at that instant.
-       THIS FILE SO FAR (the tracker's M6b): the rail from lamp B to lamp A, the hold, the breath, the rings, the scare,
+       THIS FILE SO FAR (the tracker's M6b): the rail from the stair's foot down the long stretch to lamp B (the road
+       grown, 14 Dec 2026: 126 m of it; the tree's own stretch comes with M6b.4), the hold, the breath, the rings, the scare,
        and THE FOUR KINDS: the pocong (it hops, leans back, throws itself); the headless soldiers (a file of three
        marching up the footway, each breaking ranks in turn to run at him and seize him); the pontianak (she hangs high
        ahead, then dives at his face: one breath turns her back, a second, or one as she strikes, breaks her up); the
@@ -19,7 +20,7 @@
        Every state here is a function of the mode's own clock (kit.rails' t), so its slow motion slows all of it and a
        menu, a window or a hidden tab stands all of it still. */
     const RAILS54 = !!(ctx.kit && ctx.kit.rails);
-    const RW = { pace: 0.92, from: RS.lampB - 0.5, to: RS.lampA - 1.0, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
+    const RW = { pace: 0.92, from: RS.stair - 5, to: RS.lampB + 6, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
                  breath: 5, refill: 0.3, reach: 18, grace: 0.22, lookMax: 0.62, lookRate: 1.5,
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.85, tellFast: 0.42, strike: 0.2, back: 0.65,
                  hitSanity: -7, throughNerve: 0.12,

@@ -268,7 +268,7 @@
     function roadBuild() {
       /* (the bank, its drain and its plants run from the village to where the hill rises, B0 to B1, and again past it
          round the bend, C0 to C1; the hill between them is CP5.2's: b_yhill.js) */
-      const q = rng(54100), B0 = 18, B1 = 184, C0 = 232, C1 = 262, BANKS = [[B0, B1], [C0, C1]];
+      const q = rng(54100), B0 = 18, B1 = HE(184), C0 = HE(232), C1 = HE(262), BANKS = [[B0, B1], [C0, C1]];
       const RD0 = XS.kerb + 0.03, RD1 = XS.far - 0.03, MID = (XS.kerb + XS.far) / 2;
       const night = (m, k = 0.6) => { m.color.multiplyScalar(k); return m; };
       /* (painted darker than a day's: the scene's light is one for the whole chapter and the torch adds to it) */
@@ -297,8 +297,8 @@
 
       /* ---- THE CARRIAGEWAY and its paint */
       ribbon(mRoad, L0, L1, RD0, RD1, RY54);
-      for (let s = 2; s < 150; s += 6) ribbon(mLineW, s, s + 2, MID - 0.06, MID + 0.06, RY54 + 0.004);                 // the broken middle line: 2 m and 4 m
-      for (const o of [-0.14, 0.04]) ribbon(mLineW, 150, L1, MID + o, MID + o + 0.1, RY54 + 0.004);                    // doubled and unbroken round the bend
+      for (let s = 2; s < HE(150); s += 6) ribbon(mLineW, s, s + 2, MID - 0.06, MID + 0.06, RY54 + 0.004);             // the broken middle line: 2 m and 4 m
+      for (const o of [-0.14, 0.04]) ribbon(mLineW, HE(150), L1, MID + o, MID + o + 0.1, RY54 + 0.004);                // doubled and unbroken round the bend
       for (const [a, b] of [[L0, 112], [136, L1]]) for (const o of [0.28, 0.48]) ribbon(mLineY, a, b, RD0 + o, RD0 + o + 0.1, RY54 + 0.004);   // double yellow, his side
       for (const o of [0.28, 0.48]) ribbon(mLineY, L0, L1, RD1 - o - 0.1, RD1 - o, RY54 + 0.004);                      // and the chalets' side
       /* the bus stop's box on the road: a yellow outline, a bus and a half long */
@@ -359,13 +359,13 @@
          it; between them the hill's trees are its own: b_yhill.js) */
       /* (both walls begin where the bank does: begun 6 and 10 m sooner, they stood in the air over the village's forecourt.
          Two real trees stand before their cut ends there: below) */
-      for (const [a, b] of [[B0, 186], [234, 258]]) ribbon(wallA, a, b, -12.3, -12.3, 2.2, 12.2, { step: 2, swap: true, flip: true });
-      for (const [a, b] of [[B0, 186], [234, 258]]) ribbon(wallB, a, b, -19, -19, 2.2, 18.2, { step: 2, swap: true, flip: true });
+      for (const [a, b] of [[B0, HE(186)], [HE(234), HE(258)]]) ribbon(wallA, a, b, -12.3, -12.3, 2.2, 12.2, { step: 2, swap: true, flip: true });
+      for (const [a, b] of [[B0, HE(186)], [HE(234), HE(258)]]) ribbon(wallB, a, b, -19, -19, 2.2, 18.2, { step: 2, swap: true, flip: true });
       /* (each end of those two walls beside the hill, and their last end round the bend, stands behind a clump that
          rises from nothing at both its sides, as the chalets' far wall's ends do: seen from the stair's foot on a
          desktop's wide frame, the walls' ends stood on the hill's flanks as three dark slabs with straight sides, 14 Dec
          2026. A clump is laid from a multiple of 12, its picture's own width) */
-      for (const a of [180, 228, 252]) { ribbon(wallEnd, a, a + 12, -11.8, -11.8, 1.4, 15.4, { step: 3, swap: true, flip: true }); ribbon(wallEndB, a, a + 12, -18.4, -18.4, 1.4, 22.4, { step: 3, swap: true, flip: true }); }
+      for (const a of [HE(180), HE(228), HE(252)]) { ribbon(wallEnd, a, a + 12, -11.8, -11.8, 1.4, 15.4, { step: 3, swap: true, flip: true }); ribbon(wallEndB, a, a + 12, -18.4, -18.4, 1.4, 22.4, { step: 3, swap: true, flip: true }); }
 
       /* ---- THE CHALETS' SIDE: the far verge; the chain-link on its posts with a top rail; the clipped hedge behind it;
          the lawn; three chalets; a far wall of trees, open to the sea between s 96 and 112 */
@@ -397,7 +397,7 @@
 
       /* ---- WHAT FALLS FROM THE TREES: drifts of leaves on the footway's edges and the verges (2 cm clear of the ground:
          v19.3), thickest under the crowns */
-      for (let i = 0; i < 64; i++) { const s = 20 + q() * 172, d = (q() < 0.5 ? -1 : 1) * (0.7 + q() * 0.9) - (q() < 0.3 ? 1.6 : 0), w = 1.4 + q() * 1.2, a = q() * 6.2832, y = 0.012 + (i % 5) * 0.002;
+      for (let i = 0; i < 94; i++) { const s = 20 + q() * (172 + ROAD_ADD), d = (q() < 0.5 ? -1 : 1) * (0.7 + q() * 0.9) - (q() < 0.3 ? 1.6 : 0), w = 1.4 + q() * 1.2, a = q() * 6.2832, y = 0.012 + (i % 5) * 0.002;
         const c = roadPos(s, d), cx = Math.cos(a) * w / 2, sx = Math.sin(a) * w / 2;
         quadUV(mLitter, [c[0] - cx + sx, y, c[1] - sx - cx], [c[0] - cx - sx, y, c[1] - sx + cx], [c[0] + cx - sx, y, c[1] + sx + cx], [c[0] + cx + sx, y, c[1] + sx - cx]); }
 
@@ -475,17 +475,22 @@
       /* (the last rain tree, past the bend: its fuller body only right under it, 10 m: from where he stands on the walk
          back, looking at the others pass the tree, it is over his shoulder and the heaviest frame of the chapter) */
       /* (and two past the hill, on the inside of the bend, where the road goes out of sight: CP5.2) */
-      for (const [s, d, k, rHd] of [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'], [133, -3.6, 'r'], [181, -4.6, 'a'], [191, -3.4, 'r', 10], [238, -3.6, 'r', 10], [258, -4.2, 'a']])
+      /* (THE ROAD GROWN: THE TREE stands where the seventh of these stood, by the bus stop; the long stretch past lamp B has
+         six more, a rain tree and an angsana by turns about seventeen metres apart, as the stretch before the stop has) */
+      for (const [s, d, k, rHd] of [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'],
+                                    [153, -4.5, 'a'], [170, -3.3, 'r'], [187, -4.6, 'a'], [204, -3.1, 'r'], [221, -4.4, 'a'], [238, -3.5, 'r'], [253, -4.5, 'a'],
+                                    [HE(181), -4.6, 'a'], [HE(191), -3.4, 'r', 10], [HE(238), -3.6, 'r', 10], [HE(258), -4.2, 'a']])
         tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 11.5 + q() * 2.5 : 1.25 + q() * 0.25, k === 'r' ? 0.8 : 0.7, k === 'r' ? 'e4raintreehd' : null, rHd || 16);
       /* (two at the forecourt's down-road edge, before the forest's two walls begin, CP5.3: each its lighter model only;
          the opening's eye stands 5 m from them, looking the other way until its last turn) */
       tree('e4raintree', 15, -9.4, 12.5, 0, null); tree('w4angsana', 16.5, -17.5, 1.35, 0, null);
-      for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r']])
+      for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+                               [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
         tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
       /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
          seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
          before each now) */
-      for (const [s, d, k] of [[186, -14.5, 'r'], [181, -21, 'a'], [231, -14, 'r'], [239, -20.5, 'a']])
+      for (const [s, d, k] of [[HE(186), -14.5, 'r'], [HE(181), -21, 'a'], [HE(231), -14, 'r'], [HE(239), -20.5, 'a']])
         tree(k === 'r' ? 'e4raintree' : 'w4angsana', s, d, k === 'r' ? 13 + q() * 3 : 1.4 + q() * 0.3, 0, null, 16, 2.0);
 
       /* ---- THE TREE, in the left verge at RS.tree, its trunk 2.6 m from the footway's middle and its crown over the road:

@@ -398,7 +398,9 @@
     }
     function fenceTick() {
       if (phase !== 'fence' || play.busy || getState() !== 'play') return;
-      if (lead.far <= RS.lampB + 1.2) { book('back'); backBegin(false); }
+      /* (the way back's game begins at the stair's foot, where the film left him: the plan's 9.3.3, stretch 0; the old
+         game began at lamp B, a walk away) */
+      if (RAILS54 || lead.far <= RS.lampB + 1.2) { book('back'); backBegin(false); }
     }
 
     /* ================================================================ PLAY 3 · THE WALK BACK, "KEEP THEM WALKING" (the plan's

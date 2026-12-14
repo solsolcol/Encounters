@@ -10,7 +10,7 @@
        catch his torch, the fence's mesh glints, THE BOARD ANSWERS A TORCH (it is reflective: `hillTick`), the block is a
        pale mass against a sky lit from below, its windows black.
        THE GROUND: the hill is a mound behind the road's bank. Its slope comes down to the footway only between about
-       s 195 and 218; before and after, its foot stands 14 m back behind the bank and the two walls of forest (b_xroad.js
+       s 195 and 218 of the road before it grew (HE(): b_world.js; 279 and 302 now); before and after, its foot stands 14 m back behind the bank and the two walls of forest (b_xroad.js
        stops them for it), and its top is flat for the blocks. One function gives its height anywhere (`hillAt`), so the
        stair, the fence, the trees and the blocks stand on it.
        Nobody walks here (the walls of the road keep him on it), so nothing of it is solid. */
@@ -122,9 +122,9 @@
 
     function hillBuild() {
       const q = rng(54200), H = HILLTOP.rise, RUN = HILLTOP.run, dA = XS.left - 0.4, ST = RS.stair;
-      const S0 = 166, S1 = 232, OPEN0 = 184, OPEN1 = 232;                     // the mound; where its mesh comes forward of the bank's line
+      const S0 = HE(166), S1 = HE(232), OPEN0 = HE(184), OPEN1 = HE(232);     // the mound; where its mesh comes forward of the bank's line
       const sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-      const wAt = (s) => sm(184, 195, s) * (1 - sm(218, 230, s));             // 1 where the slope comes down to the footway
+      const wAt = (s) => sm(HE(184), HE(195), s) * (1 - sm(HE(218), HE(230), s));   // 1 where the slope comes down to the footway
       const footAt = (s) => dA - 14 * (1 - wAt(s));                           // the slope's foot: at the verge, or 14 m back behind the bank
       const bankAt = (d) => d > -6.1 ? 0 : Math.min(2.4, 2.4 * (-6.1 - d) / 5.9);
       /* (the slope is all but straight from foot to crest, so the stair, which is straight, lies IN it: with a rounder
@@ -202,7 +202,7 @@
       /* ---- THE FENCE along the slope's top, a metre back from its crest: chain-link 2.1 m on posts every 2.7 m, each with
          a head cranked out toward the road for three strands of wire; a GATE of two framed leaves at the stair's head,
          chained; the board beside it */
-      { const crest = (s) => footAt(s) - RUN - 1.0, FS0 = 186, FS1 = 230; let prev = null;
+      { const crest = (s) => footAt(s) - RUN - 1.0, FS0 = HE(186), FS1 = HE(230); let prev = null;
         for (let s = FS0; s <= FS1 + 1e-6; s += 2.7) { const d = crest(s), p = P3h(s, d), gate = Math.abs(s - ST) < 1.36;
           const top = [p[0], p[1] + 2.1, p[2]], R = roadAt(s), hx = -R.tz * 0.34, hz = R.tx * 0.34, head = [top[0] + hx, top[1] + 0.34, top[2] + hz];
           bar(mPostH, [p[0], p[1] - 0.2, p[2]], top, 0.035, 6); bar(mPostH, top, head, 0.03, 6);
