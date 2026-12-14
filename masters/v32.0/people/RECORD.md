@@ -61,6 +61,58 @@ ca833b9bb54bb58d4704cc3094d7cdd12801a5306abe8f18340223dd81ce6a82  ryan-a2.png
 2a93e9924f2dacc653e9044de9c87f1e94b795068f01e6a5d8c1cc7567ad2c9b  jason-a2.png   (SENT TO MESHY)
 ```
 
-## 2 · Meshy image-to-3D
+## 2 · Meshy image-to-3D (14 Dec 2026, CP3.2 and CP3.3), ONCE each
 
-(filled as it lands: jobs-c1.json, the ids, the balance before and after, the face gate's pictures and verdict)
+`python3 -I masters/v32.0/people/meshy.py model masters/v32.0/people/jobs-c1.json`: Meshy's newest model, Ultra
+geometry, PBR paint on an 8192 sheet, its own remesh to 300,000 triangles, the untouched surface kept beside it, NO pose
+setting (R54/R55 of docs/V29.0-E5C1-PLAN.md). Meshy read 111 credits before and 31 after: 40 a model.
+
+- ryan  `01a27486-4a43-75c4-aeab-03168de5ab73` · original-ryan.glb 47,388,728 bytes · preremesh-ryan.glb 27,477,372
+- jason `01a27486-5187-739c-b04b-638b3eeab23c` · original-jason.glb 73,485,936 bytes · preremesh-jason.glb 29,949,608
+
+Each: one mesh, 300,000 triangles, one 8192 x 8192 sheet, 1.90 m tall as it comes (scaled to its height at the rig).
+
+## 3 · THE FACE GATE (new with this chapter: docs/V32.0-E5C4-PLAN.md §7), BEFORE either was rigged
+
+`node tools/probes/facegate.mjs <out> ryan=masters/v32.0/src/people/original-ryan.glb jason=...original-jason.glb`
+(written this day): each model as the generator gave it, its head from the front, both three-quarters and both sides at
+1200 x 1500, its body from four sides at 1000 x 1700, three ways (its own paint unlit; the paint lit as matte; no paint
+at all, the bare shape). 46 pictures, kept in `masters/v32.0/src/people/gate/`. Every one of the head's paint pictures,
+the body's and the two shape pictures named below was opened at full size, one at a time, beside the reference's head
+at three times size.
+
+**RYAN: passes. What is wrong, each small and each in the PAINT only (the shape under it is clean):**
+1. Behind EACH ear, between the ear's back and the hair: a patch about 2 cm by 4 cm of pale grey blurred paint with a
+   saw-toothed edge (the part of the head no picture showed the generator). Seen from the side and from behind.
+2. A black speck at the outer corner of each eye (a clump of lashes painted as a dot), about a millimetre.
+3. A white dot on the chin, left of its middle (reads as a pimple).
+4. A thin pale strip along the top of the shorts just under the shirt's hem, front and back; a tan sliver along the
+   underside of the shorts' hem at the back; a small tan notch in each sleeve's hem.
+5. Inside each nostril, a pale wedge where it should be dark.
+What is right: the face is the reference's (the fringe, the brows, both eyes whole and level, the closed mouth, the
+jaw); no glasses and nothing fused to the face; the ears whole; the hair a cap with strands, the nape's hairline
+painted in strands; the shirt, the shorts, the socks and trainers clean. From the side each hand is a whole hand, five
+fingers a little apart, straight.
+
+**JASON: passes. What is wrong, in the PAINT only unless said:**
+1. At his right temple, where the spiky fringe meets the forehead: frayed pale streaks among the strands and one black
+   squiggle on the forehead like a pen mark. In the SHAPE too, the fringe there is a comb of thick ridges.
+2. Behind EACH ear, the same patch as Ryan's: a pale wedge with a saw-toothed edge.
+3. A white dash along each lower eyelid (the studio light's glint painted in), and a white dot beside his left nostril.
+4. A thin pale line across the inside of his right ear's top, and a pale arc on the neck under his left earlobe.
+5. The collar's print is smeared where it turns under the chin.
+What is right: the face is the reference's (round, the closed-mouth smile, the narrowed eyes, the short back and
+sides); no glasses; the shirt's leaf print crisp and true front, back and sides; the bermudas; the sandals with
+separate toes; each hand whole, five fingers.
+
+**What is done about them (the default, his rule of v28.0 kept: no model is made a second time without his yes):**
+none of these is a reason to make either man again (40 credits each). Each is mended HERE, in the paint, at no
+credits, when the bodies are prepped (CP3.4), each mend photographed from the same five sides before and after and
+judged by the measure of what was changed (the lesson of e5c3's R63 to R76: every side, not only the front; and the
+skin made from the model's own skin, never a flat colour). The smile is Jason's own face and stays.
+
+## 4 · Rigged (14 Dec 2026): Meshy's rig, NO finger bones (FINGERS=0), each at its height
+
+- ryan 1.73 m: rig task `01a2748b-4c7f-77f4-9270-d745681c73bd`
+- jason 1.69 m: rig task `01a2748b-4c80-773e-af39-040064319a90`
+(5 credits each; the rig's own Walking comes with it: take-<name>-walking.glb)

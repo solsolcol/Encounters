@@ -1,7 +1,16 @@
 {
  "jason": {
+  "credits": 40,
+  "expires_at": 1797510619589,
   "image": "masters/v32.0/src/people/refs/jason-a2.png",
   "image_to_3d": "01a27486-5187-739c-b04b-638b3eeab23c",
+  "rig": "01a2748b-4c80-773e-af39-040064319a90",
+  "rig_settings": {
+   "height_meters": 1.69,
+   "include_fingers": false,
+   "input_task_id": "01a27486-5187-739c-b04b-638b3eeab23c",
+   "skeleton_template": "meshyrig"
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -19,11 +28,24 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 73485936,
+   "pre": 29949608
   }
  },
  "ryan": {
+  "credits": 40,
+  "expires_at": 1797510600801,
   "image": "masters/v32.0/src/people/refs/ryan-a1L.png",
   "image_to_3d": "01a27486-4a43-75c4-aeab-03168de5ab73",
+  "rig": "01a2748b-4c7f-77f4-9270-d745681c73bd",
+  "rig_settings": {
+   "height_meters": 1.73,
+   "include_fingers": false,
+   "input_task_id": "01a27486-4a43-75c4-aeab-03168de5ab73",
+   "skeleton_template": "meshyrig"
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -41,6 +63,10 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 47388728,
+   "pre": 27477372
   }
  }
 }
