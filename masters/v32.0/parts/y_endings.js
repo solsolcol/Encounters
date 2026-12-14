@@ -1,0 +1,62 @@
+  /* ================================================================ THE FOUR ENDINGS: THEIR CLOCKS AND CUES (masters/v32.0/
+     parts/y_endings.js: the plan's 11). Their pictures are c_yfilm.js's (stage.films.end). The registration that names scEndA
+     to scEndD stays in z_tail.js. Each a whole story (v21.30), none past the next day; in all four they get out, Ryan is
+     ill by morning, and he is bathed with holy water and sent to a doctor:
+       A  "Don't look. Just walk."                        a word to the boy, and everyone leaves; the walk out; the village;
+          the morning at his door, the bowl, the balcony and the water; "I don't know. I didn't look."; the case's last lines
+       B  "Stop everyone. Chant over him right here."     he brings Ryan back, and looks up to find the other eight under the
+          tree looking up; out fast; Auntie Rose ill too; "I should have got all of you out first."
+       C  "Ask him what he sees."                          every word makes them look harder, him too: six tenths of a second;
+          two who saw nothing can describe it by the village; a longer bath; "I should not have asked."
+       D  "Torches up. Show them it's nothing."            ten beams; "It's not sitting anymore."; they run; four with a fever
+          by morning; "I was the one who told ten people to point their lights at it."
+     Then the engine's line under the card (zv54A to zv54D: the plan's 10) and the lesson card (DATA.core: the plan's 12).
+     EVERY CLOCK is built by tl() from SECS (v5.15): each line in the plan's order, a named moment (@walk, @village, @morning,
+     @altar, @balcony, @later, @black) where the place changes. Until a take lands, each line is SHOWN as a caption on its
+     provisional length (capAt); once voiced, its literal cue takes the caption's place (v10.2), none past the film's last
+     track (v12.3). THE M1 SKELETON: the lines and the places; the music, the sounds and the direction are M7's and M8's */
+  /* a line shown where captions go, on its own length (a step: a seek, a skip and a slow phone land on the same words) */
+  function capAt(api, t, name) {
+    const L = LINES[name]; if (!L) { console.warn('e5c4: no line ' + name); return; }
+    api.step(t, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: (SECS[name] || 2.5) + 0.3, text: L[2], sub: WHO[L[0]] || '' }]); });
+  }
+  const END54 = {
+    A: (() => { const T = tl(0.8, [['zv54A1', 0.5], ['ry54A1', 0.2], ['zv54A2', 0.8], ['ds54A1', 0.8], ['js54A1', 0.3], ['zv54A3', 0.8],
+                                   ['@walk'], [1.0], ['zv54A4', 3.0], ['@village'], [0.8], ['ly54A1', 0.3], ['ry54A2', 0.5], ['zv54A5', 1.2],
+                                   ['@morning'], [1.6], ['zv54A6', 0.8], ['ly54A2', 0.4], ['zv54A7', 0.3], ['ry54A3', 0.3], ['zv54A8', 1.0],
+                                   ['@altar'], [1.4], ['zv54A9', 2.2], ['@balcony'], [3.0], ['ry54A4', 0.5], ['zv54A10', 0.6], ['ry54A5', 0.4], ['zv54A11', 0.7],
+                                   ['ry54A6', 0.5], ['zv54A12', 1.4], ['@later'], [1.2], ['ry54A7', 0.3], ['ly54A3', 1.0], ['zv54A13', 0.9], ['zv54A14', 1.0], ['@black']]);
+                T.end = T.black + 1.8; return T; })(),
+    B: (() => { const T = tl(0.8, [['zv54B1', 0.6], [2.6], ['ry54B1', 0.5], ['zv54B2', 1.0], ['rs54B1', 0.3], ['ml54B1', 0.2], ['js54B1', 0.5], ['zv54B3', 0.6], ['zv54B4', 0.8],
+                                   ['@walk'], [3.6], ['@village'], [0.8], ['rs54B2', 0.4], ['bn54B1', 0.4], ['zv54B5', 1.2],
+                                   ['@morning'], [1.6], ['ly54B1', 0.3], ['rs54B3', 0.4], ['zv54B6', 1.0], ['@altar'], [3.4],
+                                   ['@balcony'], [1.6], ['ly54B2', 0.5], ['zv54B7', 0.8], ['zv54B8', 1.2], ['@later'], [1.4], ['zv54B9', 0.6], ['zv54B10', 1.0], ['@black']]);
+                T.end = T.black + 1.8; return T; })(),
+    C: (() => { const T = tl(0.8, [['zv54C1', 0.5], ['ry54C1', 0.5], ['js54C1', 0.2], ['ly54C1', 0.3], ['zv54C2', 0.5], ['ry54C2', 0.8], ['@up'], [1.6], ['ry54C3', 0.7],
+                                   ['zv54C3', 0.8], ['zv54C4', 0.8], ['@walk'], [3.4], ['@village'], [0.8], ['js54C2', 0.4], ['ml54C1', 0.3], ['rs54C1', 0.7], ['zv54C5', 1.2],
+                                   ['@morning'], [1.6], ['ly54C2', 0.5], ['zv54C6', 1.0], ['@altar'], [3.8], ['@balcony'], [2.4], ['zv54C7', 0.6], ['ry54C4', 1.2],
+                                   ['@later'], [1.2], ['zv54C8', 0.7], ['zv54C9', 1.0], ['@black']]);
+                T.end = T.black + 1.8; return T; })(),
+    D: (() => { const T = tl(0.8, [['zv54D1', 0.4], ['@beams'], [1.6], ['js54D1', 0.3], ['bn54D1', 0.6], ['ry54D1', 0.9], ['ry54D2', 0.5], ['rs54D1', 0.2], ['zv54D2', 0.4],
+                                   ['@walk'], [1.0], ['js54D2', 0.6], ['zv54D3', 1.2], ['@village'], [1.2], ['ly54D1', 0.6], ['zv54D4', 0.5], ['ly54D2', 1.4],
+                                   ['@morning'], [2.4], ['zv54D5', 0.8], ['zv54D6', 1.0], ['@altar'], [3.0], ['@balcony'], [2.0], ['ry54D3', 0.6], ['zv54D7', 1.4],
+                                   ['@later'], [1.0], ['zv54D8', 0.7], ['zv54D9', 1.0], ['@black']]);
+                T.end = T.black + 1.8; return T; })()
+  };
+  const END_LINES = { A: SAID.endA, B: SAID.endB, C: SAID.endC, D: SAID.endD };
+  function endBegin(k, api, s) { const F = api.stage.films.end(k, END54[k]); F.begin(api, s); return F; }
+  function endScene(k) {
+    return function (c, s, api) {
+      const { tr, step, fade, rawK } = api, T = END54[k]; let F = null;
+      step(0, () => { F = endBegin(k, api, s); });
+      tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
+      fade(0, 0.6, 1, 0);
+      for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
+      /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
+      fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
+      fade(T.black, T.end - 0.2, 0, 1);
+      step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });
+      c.keepFade = true; c.endFade = 1;
+    };
+  }
+  const scEndA = endScene('A'), scEndB = endScene('B'), scEndC = endScene('C'), scEndD = endScene('D');

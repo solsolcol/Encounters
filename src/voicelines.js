@@ -3287,6 +3287,8 @@
     { id: "zv53g8", who: "jamesAdult", ch: "e5c3", where: "C: his groan on the corridor's floor after it throws him out (R55)",
       text: "Ohh... ugh...", secs: 2.17 },
         /* E5C3 LINES END */
+        /* E5C4 LINES BEGIN: episode 5 chapter 4's lines, written by masters/v32.0/script/registry.py from masters/v32.0/script/lines.json (a row only once its take is on disk) */
+        /* E5C4 LINES END */
   ];
 
   // What a chapter key means on the sheet.

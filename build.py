@@ -1055,6 +1055,8 @@ ASSETS = {
     'w53ffascia':   ('assets/w53ffascia.webp', True, False),     # the hotel's name along its canopy over the door: in Thai and RUNG RUEANG HOTEL (R10)
     'w53fsky':      ('assets/w53fsky.webp', True, False),     # (R11) the chapter's night sky: the clouds over the town lit orange from below, faint stars overhead, laid on a dome round the lens
     # <<< e5c3 keys: the rows end <<<
+    # >>> e5c4 keys: written by masters/v32.0/keys.py from its table (edit the table, not these rows) >>>
+    # <<< e5c4 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
     # in white (two women, two men), Mixamo's Praying and Kneeling Idle applied
@@ -1247,6 +1249,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w53plant', 'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b',
            'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
            # <<< e5c3 keys <<<
+           # >>> e5c4 keys (masters/v32.0/keys.py) >>>
+           # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
 

@@ -25,7 +25,8 @@ H=$(git rev-parse --short HEAD); echo "relbuild: HEAD $(git log --oneline -1 | c
 # (v29.1) episode 4's chapters 2 and 3 too: their assemblers copy from frozen copies of the chapter before (pinned/)
 # (v30.0) and episode 5's chapter 2: its assembler copies from episode 5 chapter 1's file, pinned by its sha1 (in src/chapters)
 # (v31.0) and episode 5's chapter 3, its assembler copying from its own frozen copy of chapter 1 (pinned/)
-GEN="e4c2:src/chapters/e4/e4c2.js:masters/v25.0 e4c3:src/chapters/e4/e4c3.js:masters/v26.0 e4c4:src/chapters/e4/e4c4.js:masters/v27.0 e4c5:src/chapters/e4/e4c5.js:masters/v28.0 e5c1:src/chapters/e5/e5c1.js:masters/v29.0 e5c2:src/chapters/e5/e5c2.js:masters/v30.0 e5c3:src/chapters/e5/e5c3.js:masters/v31.0"
+# (v32.0) and episode 5's chapter 4, the same way (its own frozen copy of chapter 1, never chapter 3's)
+GEN="e4c2:src/chapters/e4/e4c2.js:masters/v25.0 e4c3:src/chapters/e4/e4c3.js:masters/v26.0 e4c4:src/chapters/e4/e4c4.js:masters/v27.0 e4c5:src/chapters/e4/e4c5.js:masters/v28.0 e5c1:src/chapters/e5/e5c1.js:masters/v29.0 e5c2:src/chapters/e5/e5c2.js:masters/v30.0 e5c3:src/chapters/e5/e5c3.js:masters/v31.0 e5c4:src/chapters/e5/e5c4.js:masters/v32.0"
 PROVED=""
 for g in $GEN; do
   key=${g%%:*}; rest=${g#*:}; ch=${rest%%:*}; asm=${rest#*:}
