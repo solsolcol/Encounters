@@ -170,12 +170,15 @@
         /* (its two ends, behind the forest's walls: closed, so no lens ever looks under it) */
         for (const se of [S0, S1]) for (let i = 4; i < DS.length - 1; i++) { const a = P3h(se, DS[i]), b = P3h(se, DS[i + 1]); quad(mConcDark, [a[0], 0, a[2]], [b[0], 0, b[2]], b, a); quad(mConcDark, [b[0], 0, b[2]], [a[0], 0, a[2]], a, b); } }
 
-      /* ---- THE STAIR: 56 risers of 19.6 cm in four flights, a landing between; its foot on the verge at the footway's
-         edge, its head at the fence's gate. Two chunky side kerbs follow it up, as the photographs have them */
-      const NST = 56, RISE = H / NST, LAND = 1.05, TREAD = (RUN - 0.5 - 3 * LAND) / NST, HALF = 0.62;
-      const stairPts = [];                                                     // [d, y] at each nosing, from the foot
+      /* ---- THE STAIR: 56 risers of 19.6 cm in seven flights of eight, a landing between; its foot on the verge at the
+         footway's edge, its head at the fence's gate. Two chunky side kerbs follow it up, as the photographs have them.
+         (His R7, laid beside the real stair's photograph by day, build 81: its landings come every eight or nine steps, and
+         at each one a squared block of concrete stands up on either side of the stair; the build's four long flights ran
+         up as one ramp of steps between smooth sloped copings) */
+      const NST = 56, PER = 8, NLAND = Math.floor((NST - 1) / PER), RISE = H / NST, LAND = 1.05, TREAD = (RUN - 0.5 - NLAND * LAND) / NST, HALF = 0.62;
+      const stairPts = [], landAt = [];                                        // [d, y] at each nosing, from the foot; each landing's outer edge
       { let d = dA - 0.25, y = 0; stairPts.push([d, y]);
-        for (let i = 0; i < NST; i++) { y += RISE; const run = TREAD + ((i + 1) % 14 === 0 && i < NST - 1 ? LAND : 0);
+        for (let i = 0; i < NST; i++) { y += RISE; const isLand = (i + 1) % PER === 0 && i < NST - 1, run = TREAD + (isLand ? LAND : 0); if (isLand) landAt.push([d, y]);
           const a0 = at3(ST - HALF, d, y - RISE), a1 = at3(ST + HALF, d, y - RISE), b0 = at3(ST - HALF, d, y), b1 = at3(ST + HALF, d, y);
           quad(mConcDark, a0, a1, b1, b0, 0, i * 0.37);                          // the riser, facing down the slope, in its tread's shade
           const c0 = at3(ST - HALF, d - run, y), c1 = at3(ST + HALF, d - run, y);
@@ -186,6 +189,16 @@
           const a = at3(u0, d0, y0 + 0.14), b = at3(u1, d0, y0 + 0.14), c = at3(u1, d1, y1 + 0.14), e = at3(u0, d1, y1 + 0.14);
           if (sd > 0) { quad(mConc, a, b, c, e); quad(mConcDark, b, at3(u1, d0, y0 - 0.5), at3(u1, d1, y1 - 0.5), c); quad(mConcDark, at3(u0, d0, y0 - 0.5), a, e, at3(u0, d1, y1 - 0.5)); }
           else { quad(mConc, b, a, e, c); quad(mConcDark, at3(u1, d0, y0 - 0.5), b, c, at3(u1, d1, y1 - 0.5)); quad(mConcDark, a, at3(u0, d0, y0 - 0.5), at3(u0, d1, y1 - 0.5), e); } }
+        /* the squared blocks at each landing, either side: 22 cm wide, 70 cm along the landing, 42 cm over it, their foot in
+           the grass (drawn both ways round, so no face is lost to its winding) */
+        const quad2 = (m, a, b, c, e) => { quad(m, a, b, c, e); quad(m, e, c, b, a); };
+        for (const [d0, y0] of landAt) for (const sd of [-1, 1]) {
+          const u0 = ST + sd * HALF, u1 = ST + sd * (HALF + 0.22), da = d0 + 0.02, db = d0 - 0.7, yt = y0 + 0.42, yb = y0 - 0.35;
+          quad2(mConc, at3(u0, da, yt), at3(u1, da, yt), at3(u1, db, yt), at3(u0, db, yt));
+          quad2(mConcDark, at3(u0, da, yb), at3(u1, da, yb), at3(u1, da, yt), at3(u0, da, yt));
+          quad2(mConcDark, at3(u0, db, yb), at3(u1, db, yb), at3(u1, db, yt), at3(u0, db, yt));
+          quad2(mConcDark, at3(u1, da, yb), at3(u1, db, yb), at3(u1, db, yt), at3(u1, da, yt));
+          quad2(mConcDark, at3(u0, da, yb), at3(u0, db, yb), at3(u0, db, yt), at3(u0, da, yt)); }
         /* a slab at its foot, across the verge to the footway */
         ribbon(mConc, ST - HALF - 0.16, ST + HALF + 0.16, dA - 0.25, -XS.foot, 0.012, 0.012, { step: 0.8 }); }
 
@@ -223,8 +236,11 @@
           HILL54.at = new THREE.Vector3((A[0] + Bq[0]) / 2, A[1] + 0.41, (A[2] + Bq[2]) / 2); HILL54.board = mBoard; } }
       /* ---- bushes gone wild by the stair's head and along the fence, as the photographs have them to the stair's right
          (real models: the road's own ixora, declared there), dark */
-      { const dB2 = dA - RUN, list = [[ST + 2.6, dB2 + 2.2, 2.2], [ST + 4.2, dB2 + 0.8, 2.7], [ST + 6.4, dB2 + 3.0, 1.9], [ST + 8.5, dB2 + 1.2, 2.4], [ST - 3.8, dB2 + 1.4, 2.0], [ST - 8.2, dB2 + 0.6, 2.5]]
-          .map(([s, d, size]) => { const p = P3h(s, d, -0.15); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
+      /* (beside the real photograph, build 81: six round bushes stood in a row along the crest like a park's, where the real
+         slope has one wild mass of shrubs to the right of the stair's head and none to its left: one mass now, crowded,
+         sunk into the slope so no single round shape shows) */
+      { const dB2 = dA - RUN, list = [[ST + 2.1, dB2 + 1.6, 2.4], [ST + 3.2, dB2 + 0.4, 2.9], [ST + 4.3, dB2 + 2.1, 2.3], [ST + 5.6, dB2 + 0.9, 2.7], [ST + 6.9, dB2 + 2.4, 2.1], [ST + 8.2, dB2 + 1.1, 2.6]]
+          .map(([s, d, size]) => { const p = P3h(s, d, -0.55); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
         many('w5shrub', list, gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
       flush(gR);
 
@@ -276,8 +292,12 @@
            comes within 45 m of the hilltop) */
         quad(wallH, L3(-84, -3, 66), L3(84, -3, 66), L3(84, 23, 66), L3(-84, 23, 66), 0, 0);
         const farDim = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
+        /* (build 80's picture by day from the stair's foot, and the fence film's by night: the crowns over the slope's top a
+           heap of jagged shards against the sky, their far body seen from twenty to forty metres. A tree within 45 m of the
+           stair's foot wears the road's own body; the rest their far one) */
+        const [sx0, sz0] = roadPos(RS.stair, XS.left);
         for (const [u, v, k, size] of [[-21, 30, 'r', 22], [21, 16, 'r', 25], [-38, 4, 'a', 1.9], [27, -1, 'a', 1.7], [-13, 46, 'r', 27], [9, 56, 'r', 23], [-52, 22, 'r', 24], [44, 30, 'a', 2.0]]) {
-          const key = k === 'r' ? 'w54rainfar' : 'w54angfar'; if (!have(key)) continue; const p = L3(u, 0, v);
+          const p = L3(u, 0, v), near = Math.hypot(p[0] - sx0, p[2] - sz0) < 45, key = k === 'r' ? (near ? 'w54rain' : 'w54rainfar') : (near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
           HILL54.far.push(stand(key, p[0], p[1] - 0.3, p[2], q() * 6.2832, { parent: gR, s: size, done: farDim })); } }
       /* ---- WHERE THE ROAD GOES OUT OF SIGHT: an arc of far trees round its last point, 58 m out, from behind the chalets'
          own far wall round to behind the hill's. The road's far wall of trees stops where the road's line does, and from
