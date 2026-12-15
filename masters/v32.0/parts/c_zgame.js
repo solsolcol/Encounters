@@ -1213,13 +1213,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         { const uv = new Float32Array((NS + 1) * 4); for (let k = 0; k <= NS; k++) { uv[k * 4] = 0; uv[k * 4 + 1] = k / NS; uv[k * 4 + 2] = 1; uv[k * 4 + 3] = k / NS; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
         geo.setIndex(idx); owned.push(geo); return geo; };
       const mS = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false });
+      const mF = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, opacity: 0.8 });
       const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
       for (let i = 0; i < BN.strands; i++) {
         const geo = strip(16), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
         const bm = new THREE.SpriteMaterial({ map: rbTex, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(bm);
         const bead = new THREE.Sprite(bm); bead.renderOrder = 8; bead.scale.setScalar(0.34); g.add(bead);
         const an = i * 1.26 + 0.4;
-        RB.strands.push({ i, NS: 16, geo, mesh, bead, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
+        /* (15 Dec 2026, build 59's pictures: a strand alone, however painted, read as a straight black WIRE from the crown to
+           his head. EACH STRAND IS A LOCK OF HAIR: its main strand and five fine hairs beside it, apart near the crown, all
+           gathered at his head, each with a wave of its own) */
+        const fine = []; for (let j = 0; j < 5; j++) { const fg = strip(16), fm = new THREE.Mesh(fg, mF); fm.frustumCulled = false; fm.visible = false; g.add(fm); fine.push({ geo: fg, mesh: fm, j }); }
+        RB.strands.push({ i, NS: 16, geo, mesh, bead, fine, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
       }
       const mR = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       /* (15 Dec 2026, the fight's pictures: its hair on the ground began from nowhere, a dark strip out of dark grass. EACH
@@ -1240,7 +1245,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const NS = S.NS, pos = S.geo.attributes.position.array, tight = S.st === 'tight' || S.st === 'held';
       /* (how much of it is there, from the crown down: growing back, or drawn up out of sight when it is snapped) */
       const has = S.st === 'gone' ? 1 - rg01(S.t / 0.45) : S.st === 'grow' ? rg01(S.t / 1.6) : S.st === 'off' || S.st === 'wait' ? 0 : 1;
-      S.mesh.visible = has > 0.01; if (!S.mesh.visible) return;
+      S.mesh.visible = has > 0.01; if (S.fine) for (const F of S.fine) F.mesh.visible = S.mesh.visible; if (!S.mesh.visible) return;
       const q = [0, 0, 0];
       for (let k = 0; k <= NS; k++) { strandAt(S, (k / NS) * has, q); _sp[k * 3] = q[0]; _sp[k * 3 + 1] = q[1]; _sp[k * 3 + 2] = q[2]; }
       for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
@@ -1248,6 +1253,28 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = (tight ? 0.07 : 0.055) * (1 - 0.5 * (k / NS));     /* (15 Dec 2026: at 0.024 to 0.032 a strand was two pixels of a phone's picture: the fight's main thing, hardly drawn) */ sx *= w / sl; sy *= w / sl; sz *= w / sl;
         pos[k * 6] = _sp[k * 3] - sx; pos[k * 6 + 1] = _sp[k * 3 + 1] - sy; pos[k * 6 + 2] = _sp[k * 3 + 2] - sz; pos[k * 6 + 3] = _sp[k * 3] + sx; pos[k * 6 + 4] = _sp[k * 3 + 1] + sy; pos[k * 6 + 5] = _sp[k * 3 + 2] + sz; }
       S.geo.attributes.position.needsUpdate = true;
+      if (S.fine) for (const F of S.fine) fineLay(S, F, cam);
+    }
+    /* A FINE HAIR OF A LOCK: beside the main strand's centre line (_sp, laid just now), out from it by a share of the lock's
+       spread that is widest at the crown and none at his head, turned round the strand by its own angle, waving on its
+       own; a ribbon a third as wide, turned to the lens as the strand is */
+    const _fq = new Float32Array(96);
+    function fineLay(S, F, cam) {
+      const NS = S.NS, pos = F.geo.attributes.position.array, tight = S.st === 'tight' || S.st === 'held', th = F.j * 1.2566 + S.i * 0.7;
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1), u = k / NS;
+        let dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2]; const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
+        /* (two axes square to the strand: across it level, and the third square to both) */
+        let n1x = -dz, n1z = dx; const n1l = Math.hypot(n1x, n1z) || 1; n1x /= n1l; n1z /= n1l;
+        const n2x = dy * n1z, n2y = dz * n1x - dx * n1z, n2z = -dy * n1x;
+        const spread = (tight ? 0.16 : 0.26) * Math.pow(1 - u, 1.3), wav = 0.035 * Math.sin(u * 8 + F.j * 1.7 + RB.t * (tight ? 2.2 : 1.1)) * Math.sin(Math.PI * u);
+        const ang = th + 0.4 * Math.sin(u * 3 + F.j), ox = Math.cos(ang) * (spread + wav), oy = Math.sin(ang) * (spread + wav);
+        _fq[k * 3] = _sp[k * 3] + n1x * ox + n2x * oy; _fq[k * 3 + 1] = _sp[k * 3 + 1] + n2y * oy; _fq[k * 3 + 2] = _sp[k * 3 + 2] + n1z * ox + n2z * oy; }
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
+        const dx = _fq[b * 3] - _fq[a * 3], dy = _fq[b * 3 + 1] - _fq[a * 3 + 1], dz = _fq[b * 3 + 2] - _fq[a * 3 + 2], cx = cam.x - _fq[k * 3], cy = cam.y - _fq[k * 3 + 1], cz = cam.z - _fq[k * 3 + 2];
+        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = 0.02 * (1 - 0.45 * (k / NS)) / sl;
+        sx *= w; sy *= w; sz *= w;
+        pos[k * 6] = _fq[k * 3] - sx; pos[k * 6 + 1] = _fq[k * 3 + 1] - sy; pos[k * 6 + 2] = _fq[k * 3 + 2] - sz; pos[k * 6 + 3] = _fq[k * 3] + sx; pos[k * 6 + 4] = _fq[k * 3 + 1] + sy; pos[k * 6 + 5] = _fq[k * 3 + 2] + sz; }
+      F.geo.attributes.position.needsUpdate = true;
     }
     /* a runner of its hair on the ground: where the share u of its way is (the road's own x and z), wavering less as it
        nears him */
@@ -1410,7 +1437,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RB.on = false; RG.boss = false; RG.mirror = false; voStop();
       if (RB.g) RB.g.visible = false;
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
-      for (const S of RB.strands) { S.st = 'off'; if (S.bead) S.bead.material.opacity = 0; if (S.mesh) S.mesh.visible = false; }
+      for (const S of RB.strands) { S.st = 'off'; if (S.bead) S.bead.material.opacity = 0; if (S.mesh) S.mesh.visible = false; if (S.fine) for (const F of S.fine) F.mesh.visible = false; }
       if (cast.ryan && cast.ryan.group) cast.ryan.group.position.y = 0;
       if (typeof gaze === 'function' && cast.ryan) gaze(cast.ryan, null, { secs: 0.2 });
       RB.lift = 0;
