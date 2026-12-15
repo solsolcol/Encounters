@@ -113,8 +113,8 @@
     'zv54g82': 1.45, 'zv54g83': 2.89, 'zv54g84': 3.21, 'zv54g85': 3.21, 'zv54g86': 3.37, 'zv54g87': 2.81,
     'zv54g88': 1.85, 'zv54g89': 2.33, 'zv54g90': 1.21, 'zv54g91': 4.41, 'zv54g92': 4.17, 'zv54g93': 5.53,
     'zv54g94': 4.01, 'zv54g95': 5.37, 'zv54g96': 3.69, 'zv54g97': 6.01, 'zv54g98': 5.37, 'zv54g99': 4.81,
-    'zv54g100': 5.37, 'zv54x1': 2.65, 'zv54x2': 3.69, 'zv54x3': 1.13, 'zv54x4': 1.53, 'zv54x5': 1.85,
-    'zv54x6': 1.45, 'zv54x7': 2.49, 'zv54x8': 2.57, 'zv54x9': 1.45, 'zv54x10': 2.97, 'zv54x11': 2.65,
+    'zv54g100': 5.37, 'zv54x1': 2.65, 'zv54x2': 5.43, 'zv54x3': 1.13, 'zv54x4': 1.53, 'zv54x5': 1.85,
+    'zv54x6': 1.45, 'zv54x7': 2.49, 'zv54x8': 2.57, 'zv54x9': 1.45, 'zv54x10': 2.97, 'zv54x11': 3.13,
     'zv54x12': 2.97, 'zv54x13': 1.53, 'zv54x14': 3.05, 'zv54u1': 1.69, 'zv54u2': 1.21, 'zv54u3': 1.13,
     'zv54u4': 2.09, 'zv54u5': 1.45, 'zv54u6': 0.81, 'zv54u7': 2.73, 'zv54u8': 2.25,
     /* Ryan */
@@ -394,7 +394,7 @@
     'zv54g99': ['zv', 'game', "Something in the big tree was looking at us. I kept my eyes down."],
     'zv54g100': ['zv', 'game', "The woman in red never came while I watched her. Only when I looked away."],
     'zv54x1': ['zv', 'tree', "Ryan. He is not hearing us."],
-    'zv54x2': ['zv', 'tree', "Those threads. They go all the way up into the tree."],
+    'zv54x2': ['zv', 'tree', "Those lights. They are coming down from the tree, to him."],
     'zv54x3': ['zv', 'tree', "One gone."],
     'zv54x4': ['zv', 'tree', "Come back, Ryan."],
     'zv54x5': ['zv', 'tree', "Another one. Keep going."],
@@ -403,7 +403,7 @@
     'zv54x8': ['zv', 'tree', "It is looking. Eyes down."],
     'zv54x9': ['zv', 'tree', "Down. Don't look up."],
     'zv54x10': ['zv', 'tree', "It is not angry. It is only looking."],
-    'zv54x11': ['zv', 'tree', "Its hair. It is coming down the tree."],
+    'zv54x11': ['zv', 'tree', "Now it is coming along the ground. Towards us."],
     'zv54x12': ['zv', 'tree', "It is on the ground. It is going for the others."],
     'zv54x13': ['zv', 'tree', "One got past me."],
     'zv54x14': ['zv', 'tree', "The woman in red. Beside him."],
@@ -696,7 +696,7 @@
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
       'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
       'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
-      'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
+      'w54stallb', 'w54hawkname', 'w54poster', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
       'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'
@@ -783,7 +783,7 @@
       walkPrompt: 'DON’T LOOK BACK',
       walkTouch: 'Hold your finger anywhere on the screen to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       walkKey: 'Hold E, Space or the mouse button to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
-      rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow the hair on the ground before it reaches you.',
+      rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow each light on the ground before it reaches you.',
       rbHigh: 'Not up there. Only what is near him.', rbDown: 'IT IS COMING DOWN.', rbTight: 'It is pulling him up.',
       rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',
       /* each stretch's job, in a sentence (the objective while nothing is coming) */
@@ -4616,7 +4616,18 @@
       /* ---- THE BUS STOP, 99109 "Opp Govt Chalets" (its real code and name; no operator's mark: v9.3): the shelter a real
          model (episode 5 chapter 2's), open to the road; its pole and plate at the kerb; a wheeled bin behind it */
       { const s = RS.bus, [x, z] = roadPos(s, 1.95);
-        place('busstop', 'w52busstop', x, 0, z, faceIn(s) - Math.PI / 2, { parent: gR, solid: [4.3, 0.5, 2.4] });
+        /* (R56's pictures, 15 Dec 2026: the shelter's light box was a blank pale panel, lit, a white block (v24.35's own
+           lesson). ITS ADVERT: a poster made for it (no brand, no crest: v9.3), drawn unlit at the brightness of a back-lit
+           box at night, on both of the box's faces) */
+        place('busstop', 'w52busstop', x, 0, z, faceIn(s) - Math.PI / 2, { parent: gR, solid: [4.3, 0.5, 2.4], done: (m) => {
+          /* (the box's two faces are bare quads with no picture coordinates: each is given its own, from its corners, the
+             right way round for whoever stands before that face: its normal says which) */
+          const pm = villagePic('w54poster', 0.78);
+          m.traverse(q => { if (!q.isMesh || !q.material || q.material.name !== 'panel') return;
+            const g0 = q.geometry.clone(), P = g0.attributes.position, N = g0.attributes.normal, uv = new Float32Array(P.count * 2);
+            let y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < P.count; i++) { y0 = Math.min(y0, P.getY(i)); y1 = Math.max(y1, P.getY(i)); z0 = Math.min(z0, P.getZ(i)); z1 = Math.max(z1, P.getZ(i)); }
+            for (let i = 0; i < P.count; i++) { const zu = (P.getZ(i) - z0) / Math.max(1e-6, z1 - z0); uv[i * 2] = N && N.getX(i) > 0 ? 1 - zu : zu; uv[i * 2 + 1] = (y1 - P.getY(i)) / Math.max(1e-6, y1 - y0); }
+            g0.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); owned.push(g0); q.geometry = g0; q.material = pm; }); } });
         const [c, cx] = wCanvas(128, 160); cx.fillStyle = '#f2f2ee'; cx.fillRect(0, 0, 128, 160); cx.fillStyle = '#1e2a36'; cx.fillRect(6, 6, 116, 60);
         cx.fillStyle = '#f2f2ee'; cx.font = 'bold 26px Arial, Helvetica, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('BUS', 64, 24); cx.fillText('STOP', 64, 50);
         cx.fillStyle = '#1e2a36'; cx.font = 'bold 34px Arial, Helvetica, sans-serif'; cx.fillText('99109', 64, 108); cx.font = 'bold 15px Arial, Helvetica, sans-serif'; cx.fillText('Opp Govt Chalets', 64, 140);
@@ -8675,8 +8686,15 @@
       const others = LINE.back.filter(n => n !== 'ryan'), ring = {};
       /* the ring: round the two of them on the village side and both sides (never between them and the tree) */
       const order = ['lily', 'jason', 'rose', 'meiling', 'benny', 'desmond', 'ravi', 'mala'];
+      /* (R55, 15 Dec 2026, his picture: Auntie Rose's place in the ring was behind the bus shelter's perforated back panel and
+         she was seen through it, half there. NOBODY STANDS IN THE SHELTER OR BEHIND IT: its whole footprint, and the space
+         behind its back panel a person can be seen through, is kept clear; a place in it is moved past the shelter's nearer
+         end along the road. The shelter's own place and turn, as b_xroad.js puts it) */
+      const [shX, shZ] = roadPos(RS.bus, 1.95), shR = faceIn(RS.bus) - Math.PI / 2, shC = Math.cos(shR), shS = Math.sin(shR);
+      const clearOfShelter = (x, z) => { const dx = x - shX, dz = z - shZ; let lx = dx * shC - dz * shS; const lz = dx * shS + dz * shC;
+        if (Math.abs(lx) < 2.7 && Math.abs(lz) < 2.0) lx = lx < 0 ? -2.7 : 2.7; return [shX + lx * shC + lz * shS, shZ - lx * shS + lz * shC]; };
       order.forEach((n, i) => { const ang = (-105 + 210 * i / (order.length - 1)) * Math.PI / 180, r = 2.5 + (i % 2) * 0.35, ca = Math.cos(ang), sa = Math.sin(ang);
-        const dx = (v[0] * ca - v[1] * sa) / vl, dz = (v[0] * sa + v[1] * ca) / vl, x = C[0] + dx * r, z = C[1] + dz * r;
+        const dx = (v[0] * ca - v[1] * sa) / vl, dz = (v[0] * sa + v[1] * ca) / vl, [x, z] = clearOfShelter(C[0] + dx * r, C[1] + dz * r);
         ring[n] = { x, z, ry: Math.atan2(C[0] - x, C[1] - z) }; });
       const tipOrder = ['rose', 'meiling', 'jason', 'benny', 'lily', 'desmond', 'ravi', 'mala'];
       return { p0, c, p2, C, others, ring, tipOrder };
@@ -8691,7 +8709,10 @@
       WLK.ft = 0;
       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z], stand = [BST.p2[0], EYE, BST.p2[1]];
       const head = (n) => { const q = BST.ring[n]; return [q.x, 1.55, q.z]; };
-      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.0, -0.1); return [x, 0.2, z]; };
+      /* (15 Dec 2026, build 67's pictures: his eyes 'down' looked past Ryan's chest at the path two metres on, Ryan's face cut
+         at the eyes by the frame's top: a shot of a man's shirt, not of a man looking down. HIS EYES GO TO THE GROUND AT HIS
+         FEET, a pace ahead, toward where Ryan stands: the path, his own shadow's edge, the others' feet) */
+      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.0, -0.1); return [stand[0] + (x - stand[0]) * 0.35, 0, stand[2] + (z - stand[2]) * 0.35]; };
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
         keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
@@ -8745,7 +8766,7 @@
       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
       const jA = spot('jason'), jB = roadPos(jA.s + 3.2, jA.d * 0.5), lily = spot('lily');
       const goEyeC = () => { const k = smo(c01((WLK.ft - T.go) / 4.0)), [x0, z0] = [A.x, A.z], x = lp(x0, side[0], k), z = lp(z0, side[2], k), [bx, by] = wkBob(k * 8.4, Math.sin(Math.PI * k)); return [x + bx, EYE + by, z]; };
-      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [x, 0.2, z]; };
+      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [side[0] + (x - side[0]) * 0.35, 0, side[2] + (z - side[2]) * 0.35]; };   // (his eyes to the ground a pace ahead: picEndB's lowAt)
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
         keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
@@ -10103,142 +10124,94 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                  runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
     const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], ends: [], fr: { bx: 0, bz: -1, rx: 1, rz: 0 }, torch: null };
-    const _sp = new Float32Array(96);
     /* the pale lights' own picture (the breath's is gold, and a tint cannot make gold white) */
     const rbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 1, 32, 32, 31);
       g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(214,228,246,0.8)'); g.addColorStop(0.65, 'rgba(160,190,230,0.22)'); g.addColorStop(1, 'rgba(120,160,220,0)');
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-    /* (15 Dec 2026, his R49: "What are those black lines for?"; and build 67's ending A from a metre away: every lock a thick
-       black rod, three of them through Ryan's neck. HAIR IS DRAWN AS HAIR: each ribbon is a CARD painted with forty-odd fine
-       strands of its own, each a hair's width, wavering, a few catching the lamp; soft across the card's width and repeating
-       along its length, so a lock is many hairs from near and a soft dark fall from far, never a solid bar. Drawn with mipmaps
-       (a far card is the average of its strands, never sampled: v26.1)) */
-    const rbHairCard = (() => { const W = 128, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-      let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-      const strand = (cx, w, col, amp, ph, cyc) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath();
-        for (let y = 0; y <= H; y += 8) { const px = cx + amp * Math.sin(ph + (y / H) * cyc * 2 * Math.PI); if (y) x.lineTo(px, y); else x.moveTo(px, y); } x.stroke(); };
-      for (let i = 0; i < 48; i++) { const g = 6 + Math.floor(rnd() * 9); strand(8 + rnd() * (W - 16), 0.8 + rnd() * 1.9, `rgba(${g},${g},${g + 5},${(0.45 + rnd() * 0.5).toFixed(2)})`, 1.5 + rnd() * 4, rnd() * 6.28, 1 + Math.floor(rnd() * 2)); }
-      for (let i = 0; i < 7; i++) strand(18 + rnd() * (W - 36), 0.9, 'rgba(78,90,114,0.32)', 2 + rnd() * 2, rnd() * 6.28, 1);
-      const id = x.getImageData(0, 0, W, H), d = id.data;
-      for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) { const e = Math.min(1, Math.min(xx, W - 1 - xx) / (W * 0.2)); d[(yy * W + xx) * 4 + 3] = Math.round(d[(yy * W + xx) * 4 + 3] * e); }
+    /* (15 Dec 2026, his R52: "Just get rid of those black lines, its horrible and you will never get it right. Think of
+       alternatives"; his R49 before it: "What are those black lines for?") NO LINE, RIBBON OR STRAND OF ANY KIND IS DRAWN
+       FOR ITS HOLD ON RYAN. What it sends is A PALE LIGHT WRAPPED IN BLACK SMOKE: out of the crown, drifting down to him
+       (the fight's first part), or dropped to the ground and creeping along it toward the nine (its second), the smoke a
+       few soft puffs turning round the light, rolling along the ground behind it; a light that reaches him settles on him,
+       on his shoulders, by his temples, on his crown, cold and pulsing in its smoke, and draws him up. THE SMOKE'S OWN
+       PICTURE: a soft, uneven puff of a dozen soft blobs, no hard edge anywhere, drawn once; its colour the material's */
+    const rbSmoke = (() => { const W = 128, c = document.createElement('canvas'); c.width = c.height = W; const x = c.getContext('2d');
+      let sd = 23; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 14; i++) { const r = 18 + rnd() * 26, cx = 64 + (rnd() - 0.5) * 44, cy = 64 + (rnd() - 0.5) * 44, g = x.createRadialGradient(cx, cy, 1, cx, cy, r);
+        g.addColorStop(0, 'rgba(255,255,255,' + (0.22 + rnd() * 0.18).toFixed(2) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, W); }
+      const id = x.getImageData(0, 0, W, W), d = id.data;
+      for (let yy = 0; yy < W; yy++) for (let xx = 0; xx < W; xx++) { const r = Math.hypot(xx - 63.5, yy - 63.5) / 63.5, e = Math.max(0, 1 - r * r); d[(yy * W + xx) * 4 + 3] = Math.round(d[(yy * W + xx) * 4 + 3] * e); }
       x.putImageData(id, 0, 0);
-      const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
-    /* WHERE THE HAIR HAS HIM (15 Dec 2026, ending B's pictures of build 67: its locks came down past his face to his
-       shoulders, a cage of bars across his face and through his neck. HAIR THAT HAS HIM COMES DOWN ONTO THE TOP OF HIS HEAD
-       AND LIES OVER THE BACK OF IT: each lock falls from the crown to a point a hand's breadth over his crown (where its
-       pale light ends: strandAt's u 1), then round the back of his head, clear of it, down to behind his shoulders
-       (strandWrap); no part of it ever passes before his face, so no camera in front of him sees a bar across it, and a
-       camera behind him sees it lying on him). RB.fr is his head's frame this frame (his back and his side as he stands);
-       RB.ends[i] each lock's point over his crown */
-    const HW = { r: 0.15, ang: 1.95, drop: 0.2, share: 0.25, side: 0.035 };
+      const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    /* WHERE A LIGHT SETTLES ON HIM (strandAt's u 1): his two shoulders, by his two temples, his crown, as his head stands
+       now and he is turned (RB.fr his frame this frame: his back and his side). [side, up from his head's middle, back] */
+    const CLING = [[-0.19, -0.24, 0.02], [0.19, -0.24, 0.02], [-0.13, 0.02, 0.03], [0.13, 0.02, 0.03], [0, 0.17, 0.02]];
     function rbEnds() {
       const P = cast.ryan, ry = P && P.group ? P.group.rotation.y : TURNAT.ryan.ry, H = RB.head, F = RB.fr;
       F.bx = -Math.sin(ry); F.bz = -Math.cos(ry); F.rx = Math.cos(ry); F.rz = -Math.sin(ry);
-      for (let i = 0; i < RB.strands.length; i++) { const side = ((i % 5) - 2) * HW.side, e = RB.ends[i] || (RB.ends[i] = [0, 0, 0]);
-        e[0] = H[0] + F.rx * side + F.bx * 0.02; e[1] = H[1] + HW.r; e[2] = H[2] + F.rz * side + F.bz * 0.02; }
+      for (let i = 0; i < RB.strands.length; i++) { const [sd, up, bk] = CLING[i % CLING.length], e = RB.ends[i] || (RB.ends[i] = [0, 0, 0]);
+        e[0] = H[0] + F.rx * sd + F.bx * bk; e[1] = H[1] + up; e[2] = H[2] + F.rz * sd + F.bz * bk; }
     }
     function bossMake() {
       if (RB.made) return; RB.made = true;
       const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; world.add(g); RB.g = g;
-      const strip = (NS, rep = 1) => { const geo = new THREE.BufferGeometry(), idx = []; for (let k = 0; k < NS; k++) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3));
-        { const uv = new Float32Array((NS + 1) * 4); for (let k = 0; k <= NS; k++) { uv[k * 4] = 0; uv[k * 4 + 1] = rep * k / NS; uv[k * 4 + 2] = 1; uv[k * 4 + 3] = rep * k / NS; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
-        geo.setIndex(idx); owned.push(geo); return geo; };
-      const mS = B({ map: rbHairCard, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false });
-      const mF = B({ map: rbHairCard, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, opacity: 0.8 });
       const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
+      const smokeOf = (o) => { const m = new THREE.SpriteMaterial({ map: rbSmoke, color: 0x070709, transparent: true, depthWrite: false, opacity: 0, fog: true }); mats.push(m);
+        const sp = new THREE.Sprite(m); sp.renderOrder = 7; sp.visible = false; g.add(sp); return sp; };
       for (let i = 0; i < BN.strands; i++) {
-        const geo = strip(24), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
         const bm = new THREE.SpriteMaterial({ map: rbTex, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(bm);
-        const bead = new THREE.Sprite(bm); bead.renderOrder = 8; bead.scale.setScalar(0.34); g.add(bead);
-        const an = i * 1.26 + 0.4;
-        /* (15 Dec 2026, build 59's pictures: a strand alone, however painted, read as a straight black WIRE from the crown to
-           his head. EACH STRAND IS A LOCK OF HAIR: its main strand and five fine hairs beside it, apart near the crown, all
-           gathered at his head, each with a wave of its own) */
-        const fine = []; for (let j = 0; j < 2; j++) { const fg = strip(24), fm = new THREE.Mesh(fg, mF); fm.frustumCulled = false; fm.visible = false; g.add(fm); fine.push({ geo: fg, mesh: fm, j }); }
-        RB.strands.push({ i, NS: 24, geo, mesh, bead, fine, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
+        const bead = new THREE.Sprite(bm); bead.renderOrder = 8; bead.scale.setScalar(0.34); bead.visible = false; g.add(bead);
+        const an = i * 1.26 + 0.4, smoke = []; for (let j = 0; j < 4; j++) smoke.push(smokeOf());
+        RB.strands.push({ i, bead, smoke, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
       }
-      const mR = B({ map: rbHairCard, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-      /* (15 Dec 2026, the fight's pictures: its hair on the ground began from nowhere, a dark strip out of dark grass. EACH
-         RUNNER IS NOW THE END OF A FALL OF HAIR let down out of the crown to the ground where it begins: "down the trunk comes
-         its hair, like water" is the plan's own picture of this part, 9.3.4; the thing itself stays out of the frame's top) */
-      for (let i = 0; i < 6; i++) { const geo = strip(20, 4), mesh = new THREE.Mesh(geo, mR); mesh.frustumCulled = false; mesh.visible = false; g.add(mesh);
-        const fgeo = strip(10, 4), fmesh = new THREE.Mesh(fgeo, mS); fmesh.frustumCulled = false; fmesh.visible = false; g.add(fmesh);
-        RB.runners.push({ i, NS: 20, geo, mesh, fgeo, fmesh, on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
+      /* (its second part: a light dropped out of the crown to the ground, its smoke rolling behind it as it creeps on) */
+      for (let i = 0; i < 6; i++) { const cm = new THREE.SpriteMaterial({ map: rbTex, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(cm);
+        const core = new THREE.Sprite(cm); core.renderOrder = 8; core.visible = false; g.add(core);
+        const puffs = []; for (let j = 0; j < 7; j++) puffs.push(smokeOf());
+        RB.runners.push({ i, core, puffs, on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
       /* his torch, fallen at his feet: a pool of its light on the path and a small glow (painted: never a light, v9.4) */
       const R = TURNAT.ryan;
       RB.torch = [pool(R.x + 0.35, 0.036, R.z + 0.2, 2.6, 2.6, 0xffe6b0, 0.55, { parent: g }), glow(R.x + 0.45, 0.12, R.z + 0.3, 0.5, 0xfff0c8, 0.9, null, g)];
     }
-    /* a point of a strand at the share u of its length from the crown (0) to its point over his crown (1): it hangs and
-       sways unless it is pulled tight (`ph2` a fine lock's own sway) */
+    /* a point of a light's way at the share u of it, from the crown (0) to where it settles on him (1): it hangs and
+       sways as it drifts, straight once it has him (`ph2` a phase of its own) */
     function strandAt(S, u, out, ph2 = 0) { const H = RB.ends[S.i] || RB.head, A = S.a, tight = S.st === 'tight' || S.st === 'held', env = Math.sin(Math.PI * u), ph = RB.t * 0.8 + S.i * 1.9 + u * 3.1 + ph2, sw = tight ? 0.02 : 0.3;
       const p = out || [0, 0, 0]; p[0] = A[0] + (H[0] - A[0]) * u + Math.sin(ph) * sw * env; p[1] = A[1] + (H[1] - A[1]) * u - (tight ? 0 : 0.55 * env); p[2] = A[2] + (H[2] - A[2]) * u + Math.cos(ph * 0.83) * sw * env; return p; }
-    /* ITS LAST PART, ROUND HIS HEAD: from the point over his crown (w 0) over the top and round the back of his head at a
-       hand's breadth from its middle (HW.r, a little closer pulled tight), then down behind his shoulders (w 0.8 to 1);
-       `sh` a fine lock's place beside it, along his side */
-    function strandWrap(S, w, out, sh = 0) { const C = RB.head, F = RB.fr, tight = S.st === 'tight' || S.st === 'held';
-      const side = ((S.i % 5) - 2) * HW.side * (1 + 0.6 * w) + sh, a = HW.ang * Math.min(1, w / 0.8), r = HW.r - (tight ? 0.008 : 0) + 0.02 * w;
-      const cu = Math.cos(a), sb = Math.sin(a), down = HW.drop * rg01((w - 0.8) / 0.2), p = out || [0, 0, 0];
-      p[0] = C[0] + F.bx * (r * sb + 0.02 * cu) + F.rx * side; p[1] = C[1] + r * cu - down; p[2] = C[2] + F.bz * (r * sb + 0.02 * cu) + F.rz * side; return p; }
-    /* a point of the whole lock by U, 0 at the crown, 1 over his crown, 1 + HW.share behind his shoulders; a fine lock
-       (`sh`) beside the main one along his side, widest at the crown and a finger's width from it on his head */
-    function hairPath(S, U, out, sh, ph2) {
-      if (U <= 1) { strandAt(S, U, out, ph2); if (sh) { const o = sh * (1 + 6 * (1 - U)); out[0] += RB.fr.rx * o; out[2] += RB.fr.rz * o; } return out; }
-      return strandWrap(S, Math.min(1, (U - 1) / HW.share), out, sh);
-    }
-    function strandLay(S, cam) {
-      const tight = S.st === 'tight' || S.st === 'held';
-      /* (how much of it is there, from the crown down: growing back, or drawn up out of sight when it is snapped) */
-      const has = S.st === 'gone' ? 1 - rg01(S.t / 0.45) : S.st === 'grow' ? rg01(S.t / 1.6) : S.st === 'off' || S.st === 'wait' ? 0 : 1;
-      S.mesh.visible = has > 0.01; if (S.fine) for (const F of S.fine) F.mesh.visible = S.mesh.visible; if (!S.mesh.visible) return;
-      hairRibbon(S, S.geo, _sp, has, 0, 0, tight ? 0.13 : 0.14, cam);
-      if (S.fine) for (const F of S.fine) hairRibbon(S, F.geo, _fq, has, (F.j ? 1 : -1) * 0.032, 1.7 + F.j * 2.3, 0.085, cam);
-    }
-    /* A LOCK DRAWN: its centre line laid (q), a ribbon of the hair card along it turned to this lens, as wide as w0 at the
-       crown, a little over half that on his head and narrower behind his shoulders (half-widths in metres: the card is soft
-       across a fifth of either side); the card's length laid by the metre along it (a tile every 2.4 m), so its hairs are
-       the same size from the crown to his shoulders and stay put on it as it is drawn up */
-    const _fq = new Float32Array(96);
-    function hairRibbon(S, geo, q, has, sh, ph2, w0, cam) {
-      const NS = S.NS, UT = 1 + HW.share, pos = geo.attributes.position.array, uv = geo.attributes.uv.array, p = [0, 0, 0];
-      for (let k = 0; k <= NS; k++) { hairPath(S, (k / NS) * has * UT, p, sh, ph2); q[k * 3] = p[0]; q[k * 3 + 1] = p[1]; q[k * 3 + 2] = p[2]; }
-      let len = 0;
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1), U = (k / NS) * has * UT;
-        if (k) len += Math.hypot(q[k * 3] - q[k * 3 - 3], q[k * 3 + 1] - q[k * 3 - 2], q[k * 3 + 2] - q[k * 3 - 1]);
-        const dx = q[b * 3] - q[a * 3], dy = q[b * 3 + 1] - q[a * 3 + 1], dz = q[b * 3 + 2] - q[a * 3 + 2], cx = cam.x - q[k * 3], cy = cam.y - q[k * 3 + 1], cz = cam.z - q[k * 3 + 2];
-        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1;
-        const w = w0 * (U <= 1 ? 1 - 0.45 * U : 0.55 - 0.15 * Math.min(1, (U - 1) / HW.share)); sx *= w / sl; sy *= w / sl; sz *= w / sl;
-        pos[k * 6] = q[k * 3] - sx; pos[k * 6 + 1] = q[k * 3 + 1] - sy; pos[k * 6 + 2] = q[k * 3 + 2] - sz; pos[k * 6 + 3] = q[k * 3] + sx; pos[k * 6 + 4] = q[k * 3 + 1] + sy; pos[k * 6 + 5] = q[k * 3 + 2] + sz;
-        uv[k * 4 + 1] = uv[k * 4 + 3] = len / 2.4; }
-      geo.attributes.position.needsUpdate = true; geo.attributes.uv.needsUpdate = true;
+    /* A LIGHT AND ITS SMOKE where its state puts them: coming out of the crown (grow), drifting down its way (slide), on
+       him (tight; held), gone (snapped in the fight: where it was, fading; drawn up off him in a film: rising as it fades).
+       Its smoke: four soft puffs turning round it, thicker once it has him. `film`: laid by a film's clock (hairFilm) */
+    function lightLay(S, film) {
+      const T = RB.t, held = S.st === 'tight' || S.st === 'held';
+      let k = 0;
+      if (S.st === 'grow') { k = rg01(S.t / 1.6); strandAt(S, 0, S.at); }
+      else if (S.st === 'slide') { k = 1; strandAt(S, S.u, S.at); }
+      else if (held) { k = 1; strandAt(S, 1, S.at); }
+      else if (S.st === 'gone') { const u = rg01(S.t / 0.45); k = 1 - u; if (film) { strandAt(S, 1, S.at); S.at[1] += 1.4 * u * u; } }
+      const on = k > 0.01; S.bead.visible = on; for (const sp of S.smoke) sp.visible = on;
+      if (!on) { S.bead.material.opacity = 0; return; }
+      const x = S.at[0], y = S.at[1], z = S.at[2];
+      S.bead.position.set(x, y, z); S.bead.material.opacity = 0.95 * k; S.bead.scale.setScalar(held ? 0.4 + 0.06 * Math.sin(T * 6 + S.i) : 0.34);
+      S.smoke.forEach((sp, j) => { const a = T * (0.6 + 0.15 * j) + j * 1.57 + S.i * 0.9, r = 0.1 + 0.05 * j;
+        sp.position.set(x + Math.cos(a) * r, y + Math.sin(a * 0.8) * r * 0.6, z + Math.sin(a) * r); sp.scale.setScalar((0.42 + 0.1 * j) * (0.6 + 0.4 * k));
+        sp.material.opacity = (held ? 0.62 : 0.5) * k; sp.material.rotation = a * 0.5; });
     }
     /* a runner of its hair on the ground: where the share u of its way is (the road's own x and z), wavering less as it
        nears him */
     function runnerAt(Q, u) { const s = Q.from[0] + (Q.to[0] - Q.from[0]) * u, d = Q.from[1] + (Q.to[1] - Q.from[1]) * u + 0.38 * Math.sin(u * 9 + Q.seed) * (1 - u); return roadPos(s, d); }
-    /* a runner's fall: from the crown (out of the frame's top) to the ground where the runner begins; let down in the third
-       of a second before the runner sets off, drawn back up as the runner burns */
-    const FALL = { top: 12.5, secs: 0.35, n: 10 };
-    function fallLay(Q, cam, burn) {
-      const NS = FALL.n, pos = Q.fgeo.attributes.position.array, has = rg01((RG.t - Q.t0) / FALL.secs) * (1 - burn);
-      Q.fmesh.visible = has > 0.02; if (!Q.fmesh.visible) return;
-      const r0 = runnerAt(Q, 0);
-      for (let k = 0; k <= NS; k++) { const u = (k / NS) * has, env = Math.sin(Math.PI * Math.min(1, u)), ph = RB.t * 0.9 + Q.seed + u * 2.6;
-        _sp[k * 3] = r0[0] + Math.sin(ph) * 0.14 * env; _sp[k * 3 + 1] = FALL.top + (0.035 - FALL.top) * u; _sp[k * 3 + 2] = r0[1] + Math.cos(ph * 0.8) * 0.14 * env; }
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
-        const dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], cx = cam.x - _sp[k * 3], cy = cam.y - _sp[k * 3 + 1], cz = cam.z - _sp[k * 3 + 2];
-        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = 0.07 + 0.06 * (k / NS); sx *= w / sl; sy *= w / sl; sz *= w / sl;
-        pos[k * 6] = _sp[k * 3] - sx; pos[k * 6 + 1] = _sp[k * 3 + 1] - sy; pos[k * 6 + 2] = _sp[k * 3 + 2] - sz; pos[k * 6 + 3] = _sp[k * 3] + sx; pos[k * 6 + 4] = _sp[k * 3 + 1] + sy; pos[k * 6 + 5] = _sp[k * 3 + 2] + sz; }
-      Q.fgeo.attributes.position.needsUpdate = true;
-    }
-    function runnerLay(Q, cam) {
-      const NS = Q.NS, pos = Q.geo.attributes.position.array, burn = Q.burn > 0 ? rg01((RG.t - Q.burn) / 0.4) : 0;
-      Q.mesh.visible = Q.on || (Q.burn > 0 && burn < 1); if (!Q.mesh.visible) { Q.fmesh.visible = false; return; }
-      fallLay(Q, cam, burn);
-      const uu = Q.u * (1 - burn);
-      for (let k = 0; k <= NS; k++) { const p = runnerAt(Q, uu * k / NS); _sp[k * 3] = p[0]; _sp[k * 3 + 1] = 0.035; _sp[k * 3 + 2] = p[1]; }
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1); const dx = _sp[b * 3] - _sp[a * 3], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], l = Math.hypot(dx, dz) || 1, w = (k === NS ? 0.012 : 0.06) + 0.16 * Math.pow(1 - k / NS, 0.7);
-        pos[k * 6] = _sp[k * 3] - dz / l * w; pos[k * 6 + 1] = 0.035; pos[k * 6 + 2] = _sp[k * 3 + 2] + dx / l * w; pos[k * 6 + 3] = _sp[k * 3] + dz / l * w; pos[k * 6 + 4] = 0.035; pos[k * 6 + 5] = _sp[k * 3 + 2] - dx / l * w; }
-      Q.geo.attributes.position.needsUpdate = true;
+    /* A RUNNER DRAWN: first its light dropped out of the crown to where it begins (a third of a second, falling), then the
+       light at its tip creeping on with its smoke rolling along the ground behind it; burnt by his breath, it goes in the
+       next four tenths of a second, its smoke thrown wide */
+    const FALL = { top: 12.5, secs: 0.35 };
+    function runnerLay(Q) {
+      const burn = Q.burn > 0 ? rg01((RG.t - Q.burn) / 0.4) : 0, vis = Q.on || (Q.burn > 0 && burn < 1);
+      Q.core.visible = vis; for (const sp of Q.puffs) sp.visible = vis; if (!vis) { Q.core.material.opacity = 0; return; }
+      const fall = rg01((RG.t - Q.t0) / FALL.secs), k = 1 - burn, T = RB.t;
+      if (fall < 1 && Q.on) { const r0 = runnerAt(Q, 0), f = fall * fall; Q.core.position.set(r0[0], FALL.top + (0.2 - FALL.top) * f, r0[1]); Q.core.material.opacity = 0.95; Q.core.scale.setScalar(0.3);
+        for (const sp of Q.puffs) sp.visible = false; return; }
+      Q.core.position.set(Q.tip[0], 0.2, Q.tip[2]); Q.core.material.opacity = 0.95 * k; Q.core.scale.setScalar(0.32 + 0.04 * Math.sin(T * 9 + Q.i));
+      Q.puffs.forEach((sp, j) => { const u = Math.max(0, Q.u - (j + 1) * 0.035), p = runnerAt(Q, u), a = T * 0.8 + j * 1.3 + Q.seed;
+        sp.position.set(p[0] + Math.cos(a) * 0.06, 0.16 + 0.04 * j, p[1] + Math.sin(a) * 0.06); sp.scale.setScalar((0.38 + 0.09 * j) * (1 + 0.6 * burn));
+        sp.material.opacity = 0.62 * (1 - j / 8) * k * rg01(Q.u / (0.035 * (j + 1))); sp.material.rotation = a * 0.4; });
     }
     function bossBegin() {
       bossMake();
@@ -10252,7 +10225,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
       Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; S.bead.material.opacity = 0; });
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.t0 = -9; Q.mesh.visible = false; Q.fmesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.t0 = -9; runnerLay(Q); }
       RB.g.visible = true;
       { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; rbEnds(); }
       if (typeof gaze === 'function') gaze(cast.ryan, RB.strands[2].a, { reach: 0.9, secs: 1.4 });
@@ -10340,10 +10313,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       voTick();
       /* its strands and their lights, its hair, drawn where they are now */
       camera.getWorldPosition(_zgB);
-      for (const S of RB.strands) { strandLay(S, _zgB); const live1 = S.st === 'slide' || S.st === 'tight';
-        if (live1) { strandAt(S, S.u, S.at); S.bead.position.set(S.at[0], S.at[1], S.at[2]); }
-        S.bead.material.opacity = live1 ? 0.95 : Math.max(0, S.bead.material.opacity - 4 * dt); S.bead.scale.setScalar(live1 && S.st === 'tight' ? 0.42 + 0.06 * Math.sin(RG.t * 22) : 0.34); }
-      for (const Q of RB.runners) runnerLay(Q, _zgB);
+      for (const S of RB.strands) lightLay(S, false);
+      for (const Q of RB.runners) runnerLay(Q);
       burstTick(dt); rgFx(); rgMarks(); chantBtn();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
     }
@@ -10363,17 +10334,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (kit) { kit.railsMarks(null); kit.rails(null, { back: true }); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
-      for (const Q of RB.runners) { Q.on = false; Q.mesh.visible = false; Q.fmesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
       chantBtn(); RG.on = false; RG.boss = false; RG.mirror = false;
       book('turn'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark();
       turnBegin();
     }
     /* put back whole (a restart, a Continue, another phase): nothing of the fight left drawn, Ryan on the ground */
-    /* THE HAIR IN A FILM (15 Dec 2026, the endings after the fight: "Its hair is on Ryan's shoulders and he is still looking
-       up"): the fight's own strands, laid by a film's frame (no play frame runs under a film), on his head as the fight left
-       them; `off` 0 on him to 1 drawn up out of sight (the strands' own 'gone', its 0.45 s spread over the share); `t` the
-       film's clock, its sway. Called after the film's lens is placed (stubFilm's `post`), so every ribbon faces this frame's
-       lens. Its runners and its pale lights are the fight's alone: none in a film */
+    /* ITS HOLD ON HIM IN A FILM (15 Dec 2026, the endings after the fight, his R52: no line of any kind): the fight's own
+       five lights settled on him in their smoke, laid by a film's frame (no play frame runs under a film), on his shoulders,
+       his temples and his crown as the fight left them; `off` 0 on him to 1 lifted off him and gone (each rising as it fades,
+       its 0.45 s spread over the share); `t` the film's clock, the smoke's turning. Called after the film's lens is placed
+       (stubFilm's `post`). Its runners on the ground are the fight's alone: none in a film. (Its name is the one its callers
+       have always used: the films call it where the hair once was) */
     function hairFilm(on, off, t) {
       if (!on) { if (RB.g) RB.g.visible = false; return; }
       bossMake(); RB.g.visible = true; RB.t = t;
@@ -10382,8 +10354,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       else { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
       rbEnds();
       camera.getWorldPosition(_zgB);
-      for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.45 * Math.min(1, Math.max(0, off)); strandLay(S, _zgB); if (S.bead) S.bead.material.opacity = 0; }
-      for (const Q of RB.runners) { Q.on = false; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
+      for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.45 * Math.min(1, Math.max(0, off)); lightLay(S, true); }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
     }
     /* HIS BREATH IN A FILM (the endings: B's breath over Ryan's face): the game's own gold puffs laid by the film's clock
        (`t`, from `t0`) along the line from his mouth to the point it is blown at: a run of puffs going out and the bloom
@@ -10400,8 +10372,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function bossStop() {
       RB.on = false; RG.boss = false; RG.mirror = false; voStop();
       if (RB.g) RB.g.visible = false;
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
-      for (const S of RB.strands) { S.st = 'off'; if (S.bead) S.bead.material.opacity = 0; if (S.mesh) S.mesh.visible = false; if (S.fine) for (const F of S.fine) F.mesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
+      for (const S of RB.strands) { S.st = 'off'; lightLay(S, false); }
       if (cast.ryan && cast.ryan.group) cast.ryan.group.position.y = 0;
       if (typeof gaze === 'function' && cast.ryan) gaze(cast.ryan, null, { secs: 0.2 });
       RB.lift = 0;

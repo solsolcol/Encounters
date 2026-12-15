@@ -2117,7 +2117,8 @@
       "at": "tree",
       "pool": "treeStart",
       "where": "the fight at the tree: as it begins, the first light out of the crown (mine; R52: no threads)",
-      "text": "Those lights. They are coming down from the tree, to him."
+      "text": "Those lights. They are coming down from the tree, to him.",
+      "secs": 5.43
     },
     {
       "key": "zv54x3",
@@ -2197,7 +2198,8 @@
       "at": "tree",
       "pool": "down2",
       "where": "the fight at the tree: its hold is broken and its lights drop to the ground (mine; R52: no hair)",
-      "text": "Now it is coming along the ground. Towards us."
+      "text": "Now it is coming along the ground. Towards us.",
+      "secs": 3.13
     },
     {
       "key": "zv54x12",

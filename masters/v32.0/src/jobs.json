@@ -135,6 +135,8 @@
   }
  },
  "p54benny2": {
+  "credits": 40,
+  "expires_at": 1797618885643,
   "image": "masters/v32.0/src/people/refs/benny-a2.png",
   "image_to_3d": "01a27afa-77e6-76bb-85bd-dc0f6b10a50e",
   "settings": {
@@ -154,6 +156,10 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 69505252,
+   "pre": 33373740
   }
  },
  "p54meiling": {
@@ -171,6 +177,8 @@
   }
  },
  "p54meiling2": {
+  "credits": 40,
+  "expires_at": 1797618879898,
   "image": "masters/v32.0/src/people/refs/meiling-a2.png",
   "image_to_3d": "01a27afa-8c63-72fc-8cb3-d16b7cff8f4e",
   "settings": {
@@ -190,6 +198,10 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68864128,
+   "pre": 27385500
   }
  },
  "p54rose": {
@@ -207,6 +219,8 @@
   }
  },
  "p54rose2": {
+  "credits": 40,
+  "expires_at": 1797618903926,
   "image": "masters/v32.0/src/people/refs/rose-a2.png",
   "image_to_3d": "01a27afa-825c-77f4-8a7a-7672ca6c2b0b",
   "settings": {
@@ -226,6 +240,10 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71168700,
+   "pre": 31903932
   }
  },
  "pocong": {
