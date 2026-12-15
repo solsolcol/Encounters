@@ -37,7 +37,7 @@
           gr.addColorStop(0, 'rgba(220,235,255,0)'); gr.addColorStop(0.5, 'rgba(235,245,255,' + a.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(220,235,255,0)');
           x.fillStyle = gr; const y0 = rnd() * 256, len = 60 + rnd() * 180; x.fillRect(cx - w, y0, 2 * w, len); x.fillRect(cx - w, y0 - 256, 2 * w, len); }
         const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; return t; })();
-      const sM = new THREE.MeshBasicMaterial({ map: sT, color: 0xdfeefa, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }); mats.push(sM);
+      const sM = new THREE.MeshBasicMaterial({ map: sT, color: 0xcfe6ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }); sM.toneMapped = false; mats.push(sM);
       const stream = new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), sM); stream.name = 'the water poured'; stream.visible = false; stream.renderOrder = 6; g.add(stream);
       /* THE SPLASH: droplets off his head and shoulders, each on its own arc by the film's clock */
       const dT = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
@@ -69,6 +69,17 @@
           if (!tx) { console.warn('e5c4 world: the view from his balcony did not load: the morning keeps the plain sky'); return; }
           tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); m.map = tx; m.needsUpdate = true; q.visible = true; })
           .catch(() => { parsePend = Math.max(0, parsePend - 1); }); }
+        /* (build 75's balcony shots: looking down from his balcony past the picture's side and under its foot, the lens saw the
+           sky's bare white below the city, a white curve at the frame's foot round Ryan. Behind the picture, all round and down to
+           the ground under his block: a ring of the morning's haze, the trees' and the town's own colours at its foot rising to the
+           pale of the horizon, so no edge of the picture is ever seen against nothing) */
+        { const hTop = EYE + 6, hBot = GH - 2, hg = own(new THREE.CylinderGeometry(62, 62, hTop - hBot, 64, 8, true)), P = hg.attributes.position, col = new Float32Array(P.count * 3);
+          const lo = new THREE.Color(0x56664f), mid = new THREE.Color(0x8e9a8c), hi = new THREE.Color(0xc8d6e2), c = new THREE.Color();
+          for (let i = 0; i < P.count; i++) { const y = P.getY(i) + (hTop + hBot) / 2, u = Math.min(1, Math.max(0, (y - hBot) / (EYE - hBot)));
+            if (u < 0.85) c.copy(lo).lerp(mid, u / 0.85); else c.copy(mid).lerp(hi, (u - 0.85) / 0.15); if (y > EYE) c.copy(hi); col.set([c.r, c.g, c.b], i * 3); }
+          hg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+          const hm = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false }); mats.push(hm);
+          const hz = new THREE.Mesh(hg, hm); hz.name = 'the morning haze round his view'; hz.position.set(C[0], (hTop + hBot) / 2, C[1]); hz.renderOrder = -3; hz.frustumCulled = false; g.add(hz); }
         return q; })();
       return { stool, dipper, stream, drops, wet, sun, SEAT, view };
     })();
@@ -82,7 +93,7 @@
       /* (Ryan in the doorway behind her: at x -3.3 the wall beside the door hid him, build 72's picture; build 73's from the
          room's far corner: Lily half behind the door frame. All of them IN the opening now, a step outside it: Lily at its
          middle, Ryan behind her shoulder, the others behind them) */
-      door:   { lily: [HX - 3.82, -2.78, 0], ryan: [HX - 3.62, -3.22, -0.1], rose: [HX - 4.02, -3.3, 0.2], meiling: [HX - 3.85, -3.75, 0.1], benny: [HX - 3.5, -3.8, -0.2] },
+      door:   { lily: [HX - 3.95, -2.78, 0], ryan: [HX - 3.58, -2.98, -0.1], rose: [HX - 4.02, -3.3, 0.2], meiling: [HX - 3.85, -3.75, 0.1], benny: [HX - 3.5, -3.8, -0.2] },
       inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.05, -1.4, 0.9], meiling: [HX - 4.1, -0.9, 1.2], benny: [HX - 2.6, -1.6, 0.2] },
       watch:  { lily: [HX + 0.55, 2.05, -0.15], rose: [HX - 0.6, 1.95, 0.2], meiling: [HX + 1.4, 1.9, -0.5], benny: [HX - 1.3, 1.8, 0.4] },
       stool:  [HX - 0.25, 3.42, Math.PI / 2]
@@ -100,15 +111,18 @@
          far corner: the door, his altar cabinet and the room between them, where they will come in) */
       const doorEye = [HX + 0.4, EYE, 1.6], doorAt = [HX - 3.5, 1.3, -0.65];
       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
-      /* (the room seen, then the lens comes in on the doorway: who stands there large enough to see their faces) */
-      keys.push(keyAt(T.morning + 1.6, 'door', doorEye, [HX - 3.78, 1.42, -2.9], { fp: 36, fd: 30 }));
+      /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
+         (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
+      const doorClose = [HX - 2.25, EYE, -0.55];
+      keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.75, 1.42, -2.92], { cut: true, fp: 50, fd: 42 }));
       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
-      const talk = (key, who) => { if (T[key] == null) return; keys.push(keyAt(T[key] - 0.15, 'door', doorEye, headOfN(who, 0.02), { fp: 48, fd: 40 })); };
+      /* (each line at the door eased onto its speaker from the close place, never back across the room) */
+      const talk = (key, who) => { if (T[key] == null || T[key] - 0.15 < T.morning + 1.65) return; keys.push(keyAt(T[key] - 0.15, 'door', doorClose, headOfN(who, 0.02), { fp: 44, fd: 37 })); };
       if (k === 'A') { talk('ly54A2', 'lily'); talk('ry54A3', 'ryan'); }
       if (k === 'B') { talk('ly54B1', 'lily'); talk('rs54B3', 'rose'); }
       if (k === 'C') { talk('ly54C2', 'lily'); }
       if (k === 'D') { talk('zv54D5', 'ryan'); }
-      keys.push(keyAt(T.altar - 0.01, 'door', doorEye, [HX - 3.2, 1.35, -1.6], { fp: 56, fd: 46 }));
+      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, [HX - 3.2, 1.35, -1.6], { fp: 56, fd: 46 }));
       /* the altar: the bowl, the candle, the Buddha; a slow push in */
       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
@@ -125,9 +139,9 @@
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
       /* (build 74's picture: from 0.4 m the vessel filled the frame and his head was a sliver at its corner. A step back, the bowl
          at the top of the frame, his head under it, the water between them) */
-      const pourAt = [S[0] + 0.08, 1.28, S[1] - 0.04];
-      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.75, 1.7, S[1] - 0.7], pourAt, { cut: true, fp: 50, fd: 42 }));
-      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.7, 1.66, S[1] - 0.62], pourAt, { fp: 44, fd: 37 }));
+      const pourAt = [S[0] + 0.04, 1.22, S[1]];
+      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.62, 1.78, S[1] - 0.5], pourAt, { cut: true, fp: 50, fd: 42 }));
+      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.56, 1.74, S[1] - 0.44], pourAt, { fp: 44, fd: 37 }));
       /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
       const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
       for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
@@ -171,12 +185,15 @@
       M0.stool.visible = onBalc; if (onBalc) { M0.stool.position.set(S[0], -0.05, S[1]); M0.stool.rotation.y = S[2]; }
       /* (the dipper only in the shot through his eyes: it comes into it there, tips, pours, and goes with the shot) */
       const u = (t - T.balcony - POUR.at) / POUR.secs, pouring = onBalc && u >= -0.12 && u <= 1.25 && !(k === 'D' && t >= later);
-      M0.dipper.visible = pouring;
+      /* (build 75's picture: the altar's bowl held 0.6 m from the lens read as a large white disc round his head, and no water
+         was seen. The vessel stays above the frame, as hands that pour stay out of it (R17): the water falls into the shot from
+         over his eyes onto Ryan's crown; the bowl was seen full on his altar the shot before) */
+      M0.dipper.visible = false;
       const head = [S[0], 1.17, S[1]], DIP = [S[0] + 0.16, 1.44, S[1] - 0.08];
       if (pouring) { const tip = smo(c01((u + 0.12) / 0.3)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(DIP[0], DIP[1], DIP[2]); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
       const flow = pouring ? c01(u / 0.12) * c01((1.05 - u) / 0.12) : 0;
-      M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.62 * flow;
-      if (M0.stream.visible) { const top = DIP[1] - 0.06, bot = head[1] + 0.06; M0.stream.position.set(S[0] + 0.07, (top + bot) / 2, S[1] - 0.03); M0.stream.scale.set(0.045 + 0.015 * flow, top - bot, 1);
+      M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.85 * flow;
+      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.06; M0.stream.position.set(S[0] + 0.07, (top + bot) / 2, S[1] - 0.03); M0.stream.scale.set(0.045 + 0.015 * flow, top - bot, 1);
         camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
       M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
         d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;
