@@ -732,17 +732,10 @@ the list that fits it, with its version.
   (the lamps' light is laid on the people too: c_cast.js NIGHT54). A game's own HUD (its marks, gauges, counts and
   buttons) is designed and drawn, first alone on a page (masters/v32.0/hud/), never left as placeholder circles and
   bars; a mark frames its target and is sized as a mark, never as the thing it is on. (v32.0, R41)
-- EVERY PIECE IS JUDGED FOR WHAT IT MEANS AND HOW IT LOOKS, NEVER ONLY FOR WHETHER IT IS BROKEN ("Why is it white smoke? Does
-  this make sense to you? And why it looks so ugly"; "You cant be critical of your own work? Or did you not even bother"; "you
-  are never critical of your own work, you dont even know what you passed as ok"; "Why didn't you do that by default? This is
-  not the first time", 15 Dec 2026, R57 to R61 of docs/V32.0-E5C4-PLAN.md, of the thing's hold on Ryan drawn as white glowing
-  balls, which I had seen in my own pictures and only made smaller). Before a piece is built on, two questions are answered in
-  writing in the tracker: WHAT IS IT IN THE STORY, AND DOES ITS LOOK SAY THAT (its colour by what this game has already made
-  colours mean: white is holy light, Lersi Chin's; gold is Grandmaster Pho's and the player's breath; what a spirit sends is
-  its own and dark; its shape; its size beside what is round it); and DOES IT LOOK GOOD, as a player would judge it in a
-  finished game (never a glowing disc, a sprite's round edge, a block, a stand-in's look, a pool of light with nothing to cast
-  it). Every picture is read for both as well as for faults, and a pass says what was looked at. The measures (clips, sizes,
-  pace, faces, overlaps) say a thing is not broken; none of them says it is right. (v32.0, R57 to R61)
+- EVERY PIECE IS JUDGED FOR WHAT IT MEANS AND HOW IT LOOKS, NOT ONLY WHETHER IT IS BROKEN ("Why is it white smoke? Does this
+  make sense to you? And why it looks so ugly", R57 to R61 of docs/V32.0-E5C4-PLAN.md). Before anything is built on, two answers
+  are written in the tracker: what is it in the story, and does its look say that (white is holy light, gold Pho's and the
+  player's breath, a spirit's own is dark); and does it look like a finished game. Every picture is read for both. (v32.0)
 - A CHOICE PUT TO HIM IS ONE QUESTION AT A TIME, AND A LONG ANSWER IS ASKED AS AN ORDINARY MESSAGE ("I typed so much, why
   did it disappear", 14 Dec 2026, R14: twelve genres were put to him as three questions in one choice; one tick came
   back and nothing of the long answer he typed into it). Taps are for a pick among a few short options; where he is
