@@ -61,7 +61,10 @@ for (const name of WANT) {
     for (const g of S.ghosts) { if (first == null && g.gap > 0) first = g.gap; far.push(g.gap); sides.add(g.y > 2.5 ? 'above' : g.d > 1.6 ? 'road' : g.d < -1.6 ? 'bank' : 'path'); }
     const want = (EYES[name] || []).some(([a, c]) => t >= a && t < c);
     if (want !== holding) { await hold(want); holding = want; }
-    if (t >= next) { const f = `${name}-${String(n++).padStart(2, '0')}`; await p.screenshot({ path: `${OUT}/${f}.png` }); say({ shot: f, t: +t.toFixed(2), s: S.s, cam: S.cam, ghosts: S.ghosts.map(g => `${g.kind}:${g.st}:${g.gap}@${g.d}/${g.y}${g.ring > 0 ? ' RING ' + g.ring : ''}`) }); next += STEP; }
+    if (t >= next) { const f = `${name}-${String(n++).padStart(2, '0')}`;
+      /* (the game's clock held for the picture: it is of this instant, not of the one a slow box reaches while it is taken) */
+      await p.evaluate(() => { window.__enc.stage.dbg.rails.freeze(true); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+      await p.screenshot({ path: `${OUT}/${f}.png` }); await p.evaluate(() => window.__enc.stage.dbg.rails.freeze(false)); say({ shot: f, t: +t.toFixed(2), s: S.s, cam: S.cam, ghosts: S.ghosts.map(g => `${g.kind}:${g.st}:${g.gap}@${g.d}/${g.y}${g.ring > 0 ? ' RING ' + g.ring : ''}`) }); next += STEP; }
     if (t >= secs) break;
     await p.waitForTimeout(60);
   }

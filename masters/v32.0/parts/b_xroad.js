@@ -699,8 +699,12 @@
       rec[k] = want;
     };
     function roadCull(cam) {
-      for (const T of ROADTREES) { const dx = T.x - cam.x, dz = T.z - cam.z, d2 = dx * dx + dz * dz;
-        T.on = T.on ? d2 < 100 * 100 : d2 < 92 * 92;
+      /* (A LONG LENS BRINGS A TREE NEARER: its fuller body is chosen by how near it LOOKS, not how near it stands: the way
+         back's zooms, his R40. At 2.3 times, a tree 30 m off was drawn in its far body, its leaves like blades across the
+         top of a phone's frame: seen in the far lamp's own picture, 15 Dec 2026) */
+      const zf = Math.max(1, Math.tan(35 * Math.PI / 180) / Math.tan(camera.fov * Math.PI / 360)), z2 = zf * zf;
+      for (const T of ROADTREES) { const dx = T.x - cam.x, dz = T.z - cam.z, d2r = dx * dx + dz * dz, d2 = d2r / z2;
+        T.on = T.on ? d2r < 100 * 100 : d2r < 92 * 92;
         T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd);
         T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid);
         shown(T.g, T, 'wG', T.on && T.onMid && !T.onHd); if (T.hd) shown(T.hd, T, 'wHd', T.onHd); if (T.ff) shown(T.ff, T, 'wFf', T.on && !T.onMid); }
