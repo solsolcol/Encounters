@@ -120,6 +120,15 @@
    }
   }
  },
+ "p54benny": {
+  "model_file": "masters/v32.0/src/people/static-e4devd.glb"
+ },
+ "p54meiling": {
+  "model_file": "masters/v32.0/src/people/static-e4deva.glb"
+ },
+ "p54rose": {
+  "model_file": "masters/v32.0/src/people/static-e4deve.glb"
+ },
  "pocong": {
   "credits": 40,
   "expires_at": 1797534952788,
