@@ -283,3 +283,31 @@ at 30,000, the soldier again at 12,000 for a far file, the pocong at 24,000. The
 **What they cost** (the ledger; Meshy's own balance read before and after: 1,000 and 706): four models 160, three
 rigs 15, twelve library takes 42, four written takes 40 and 12 to lay them, five lighter bodies 25: **294 credits**.
 ElevenLabs: eight reference pictures at 677 each.
+
+## 8 · THE THREE DEVOTEES MADE NEW (15 Dec 2026, his R56: "Auntie Rose" was a young office woman, the uncle barefoot)
+
+Until this day Uncle Benny, Auntie Rose and Mei Ling stood in other chapters' bodies (§6: Mr Koh, Grace, Jun). His R56
+picture of ending B showed what that cost: the auntie of the story drawn as a woman of thirty in office clothes, the
+uncle walking a night road barefoot. Each is made new HIS way (the reference picture in his A pose, measured by
+apose.py, then Meshy's image-to-3D once): masters/v32.0/people/PROMPTS.txt has the pictures (the a2 of each was sent;
+Rose's right wrist reads 5.2 degrees, inside the gate's noise).
+
+- `python3 -I masters/v32.0/people/meshy.py model masters/v32.0/people/jobs-three.json`: p54benny2
+  `01a27afa-77e6-76bb-85bd-dc0f6b10a50e`, p54rose2 `01a27afa-825c-77f4-8a7a-7672ca6c2b0b`, p54meiling2
+  `01a27afa-8c63-72fc-8cb3-d16b7cff8f4e`: 40 credits each, one mesh of 300,000 triangles and one 8192 sheet each.
+- THE FACE GATE (`node tools/probes/facegate.mjs masters/v32.0/src/people/gate3 benny=... rose=... meiling=...`, 69
+  pictures, each head's painted front, three-quarter and both sides and each body's front opened full size one at a time):
+  **BENNY: passes.** A man in his sixties, grey hair thin on top, round face, warm closed smile, both eyes whole and level;
+  maroon polo, khaki shorts, navy rubber slippers on his feet. WRONG, in the paint: behind EACH ear a pale wedge of skin
+  colour with a hard straight edge smeared into the hair, and the hair at the nape blurred pale under it.
+  **ROSE: passes.** A woman in her sixties, short dark curls, pink blouse with a small white flower print, black trousers,
+  beige slip-on sandals. WRONG: both ears are swallowed by the curls, and what shows of them has torn, see-through pale
+  rims (the left the worse, its top a thin glassy shell; the right a jagged white tip over the lobe); one black curl on the
+  forehead's left ends in a hard hook.
+  **MEI LING: passes.** A woman in her thirties, hair drawn back to a low ponytail, olive T-shirt, light blue jeans, white
+  trainers. WRONG: behind each ear a pale patch with dark streaks (as Benny's); a dark scribble on the neck's right under
+  the hair; a short dark line at the bridge of the nose by the right eye's inner corner; one strand standing off the
+  hair over her right temple; the T-shirt's collar and sleeve hems fringed with pale threads of paint.
+- THE DEFAULT (his R37: nothing asked; his rule of v28.0: no model made a second time without his yes): none of these is
+  a reason to make anyone again. Each is mended in the paint at no credits, when the bodies' paint is laid out again
+  (the same list as Ryan's and Jason's, §3), before the chapter's M9; until then they stand as they came.
