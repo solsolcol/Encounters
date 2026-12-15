@@ -456,120 +456,13 @@
       "secs": 2.81
     },
     {
-      "key": "zv54b1",
-      "who": "zv",
-      "at": "back",
-      "where": "the walk back, the lamp before the tree: the chant comes back (mine)",
-      "text": "On the way back it came again, stronger. It had not moved. It was above the path, in the big tree.",
-      "thought": true
-    },
-    {
-      "key": "ml54b1",
-      "who": "ml",
-      "at": "back",
-      "where": "KEEP THEM WALKING: Mei Ling swings her torch up at the tree",
-      "text": "Wah, this tree damn big."
-    },
-    {
-      "key": "js54b1",
-      "who": "js",
-      "at": "back",
-      "where": "KEEP THEM WALKING: Jason lifts his phone to film it",
-      "text": "Take one photo first."
-    },
-    {
-      "key": "ds54b1",
-      "who": "ds",
-      "at": "back",
-      "where": "KEEP THEM WALKING: Desmond stops",
-      "text": "Eh, what's that sound?"
-    },
-    {
-      "key": "js54b2",
-      "who": "js",
-      "at": "back",
-      "where": "KEEP THEM WALKING: Jason calls out",
-      "text": "Hellooo?"
-    },
-    {
-      "key": "bn54b1",
-      "who": "bn",
-      "at": "back",
-      "where": "KEEP THEM WALKING: Uncle Benny falls behind",
-      "text": "Wait ah, my slipper."
-    },
-    {
-      "key": "rs54b1",
-      "who": "rs",
-      "at": "back",
-      "where": "KEEP THEM WALKING: Auntie Rose stops, on her phone",
-      "text": "Ya, I'm at Changi, with the temple group..."
-    },
-    {
-      "key": "zv54b2",
-      "who": "zv",
-      "at": "back",
-      "where": "KEEP THEM WALKING: he settles a torch pointed up",
-      "text": "Torch down."
-    },
-    {
-      "key": "zv54b3",
-      "who": "zv",
-      "at": "back",
-      "where": "KEEP THEM WALKING: he settles one who has stopped",
-      "text": "Keep walking."
-    },
-    {
-      "key": "zv54b4",
-      "who": "zv",
-      "at": "back",
-      "where": "KEEP THEM WALKING: he settles a phone held up",
-      "text": "Not now. Walk."
-    },
-    {
-      "key": "zv54b5",
-      "who": "zv",
-      "at": "back",
-      "where": "KEEP THEM WALKING: he settles one who calls out",
-      "text": "Don't call out."
-    },
-    {
-      "key": "zv54b6",
-      "who": "zv",
-      "at": "back",
-      "where": "KEEP THEM WALKING: to Uncle Benny",
-      "text": "Uncle Benny, come."
-    },
-    {
-      "key": "zv54b7",
-      "who": "zv",
-      "at": "back",
-      "where": "KEEP THEM WALKING: to Auntie Rose",
-      "text": "Auntie Rose. Later."
-    },
-    {
-      "key": "zv54b8",
-      "who": "zv",
-      "at": "back",
-      "where": "KEEP THEM WALKING, once, midway (mine)",
-      "text": "I kept my eyes on the road.",
-      "thought": true
-    },
-    {
       "key": "zv54b9",
       "who": "zv",
-      "at": "back",
-      "where": "the walk back, past the next lamp: he counts them into the light (mine)",
-      "text": "I counted them into the light. Eight. Ryan was not there.",
-      "thought": true
-    },
-    {
-      "key": "zv54b10",
-      "who": "zv",
-      "at": "back",
-      "where": "the walk back: a press on Ryan, who has stopped (mine)",
-      "text": "He did not hear me.",
-      "thought": true
+      "at": "game",
+      "where": "the way back's game, the road's end, past the last lamp: he counts them into the light (mine); said by name, then THE TURN's film",
+      "thought": true,
+      "pool": "roadEnd",
+      "text": "I counted them into the light. Eight. Ryan was not there."
     },
     {
       "key": "ry54t1",

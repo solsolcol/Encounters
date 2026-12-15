@@ -15,11 +15,10 @@
        ahead, then dives at his face: one breath turns her back, a second, or one as she strikes, breaks her up); the
        lady in red (she stands on the path and is only ever nearer when his eyes come back up: three breaths). The
        stretches as the plan's 9.3.3 writes them, the nine's nerve, CHANT ALOUD, the ranks, the tree, the voices and
-       every sound are built on it next. THE OLD GAME (c_play.js "PLAY 3") stays dormant behind
-       RAILS54 until this one plays through, and is then taken out whole.
+       every sound are built on it. (The first way-back game, c_play.js's "PLAY 3", stayed dormant behind a switch,
+       RAILS54, until this one played through, and was taken out whole on 15 Dec 2026: the tracker's M6b.6.)
        Every state here is a function of the mode's own clock (kit.rails' t), so its slow motion slows all of it and a
        menu, a window or a hidden tab stands all of it still. */
-    const RAILS54 = !!(ctx.kit && ctx.kit.rails);
     const RW = { pace: 0.92, from: RS.stair - 5, to: STATION.turn.at.s, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
                  breath: 5, refill: 0.4, reach: 45, grace: 0.22, far: 0.052, bound: 3.1, boundLen: 2.3,
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.75, tellFast: 0.42, strike: 0.2, back: 0.65,

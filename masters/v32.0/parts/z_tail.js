@@ -43,7 +43,7 @@
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
-  /* F2 · THE TURN (the plan's 8): from play, not skippable the first time (c_play.js gameEnd: kit.film's noSkip): his eyes
+  /* F2 · THE TURN (the plan's 8): from play, not skippable the first time (c_zgame.js, the road's end: kit.film's noSkip): his eyes
      turn back down the path; Ryan at the lamp's edge, his face lifted; his line; the one cut, from above; back to his eyes;
      his thought; the question opens (c_play.js turnBegin) */
   const TN54 = (() => {

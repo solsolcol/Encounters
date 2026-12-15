@@ -2338,5 +2338,12 @@
    "stability": 0.5,
    "similarity": 0.9
   }
+ },
+ "zv54b9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] I counted them into the light. Eight. Ryan was not there.",
+  "say": "I counted them into the light. Eight. Ryan was not there."
  }
 }

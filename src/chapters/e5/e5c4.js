@@ -85,39 +85,38 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 264 of 366 MEASURED from their takes; the other 102 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 264 of 351 MEASURED from their takes; the other 87 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv54o1': 4.57, 'zv54o2': 1.37, 'zv54o3': 3.53, 'zv54o4': 7.77, 'zv54i1': 3.21, 'zv54i2': 1.37, 'zv54i3': 7.05,
     'zv54i4': 2.41, 'zv54i5': 3.85, 'zv54i6': 3.61, 'zv54i7': 3.93, 'zv54i8': 8.09, 'zv54i9': 2.17, 'zv54i10': 1.85,
-    'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54b1': 9.13, 'zv54b2': 0.87, 'zv54b3': 0.87,
-    'zv54b4': 1.3, 'zv54b5': 1.3, 'zv54b6': 1.3, 'zv54b7': 1.3, 'zv54b8': 3.04, 'zv54b9': 4.78, 'zv54b10': 2.17,
-    'zv54t1': 5.45, 'zv54A': 4.35, 'zv54B': 5.65, 'zv54C': 5.22, 'zv54D': 5.22, 'zv54A1': 1.74, 'zv54A2': 2.17,
-    'zv54A3': 0.87, 'zv54A4': 9.13, 'zv54A5': 5.65, 'zv54A6': 5.65, 'zv54A7': 3.04, 'zv54A8': 5.65, 'zv54A9': 7.83,
-    'zv54A10': 0.87, 'zv54A11': 2.61, 'zv54A12': 6.09, 'zv54A13': 10.43, 'zv54A14': 7.39, 'zv54B1': 0.87,
-    'zv54B2': 3.04, 'zv54B3': 6.96, 'zv54B4': 3.48, 'zv54B5': 1.3, 'zv54B6': 6.09, 'zv54B7': 8.26, 'zv54B8': 15.22,
-    'zv54B9': 2.17, 'zv54B10': 3.04, 'zv54C1': 2.17, 'zv54C2': 0.87, 'zv54C3': 3.91, 'zv54C4': 7.83,
-    'zv54C5': 10.87, 'zv54C6': 3.04, 'zv54C7': 14.78, 'zv54C8': 6.09, 'zv54C9': 9.13, 'zv54D1': 5.22,
-    'zv54D2': 2.17, 'zv54D3': 8.26, 'zv54D4': 3.04, 'zv54D5': 2.17, 'zv54D6': 8.26, 'zv54D7': 8.26, 'zv54D8': 9.13,
-    'zv54D9': 5.22, 'zv54g1': 4.25, 'zv54g2': 3.77, 'zv54g3': 4.17, 'zv54g4': 2.25, 'zv54g5': 5.37, 'zv54g6': 5.29,
-    'zv54g7': 3.93, 'zv54g8': 2.89, 'zv54g9': 1.29, 'zv54g10': 1.69, 'zv54g11': 2.33, 'zv54g12': 1.61,
-    'zv54g13': 1.91, 'zv54g14': 2.33, 'zv54g15': 3.13, 'zv54g16': 1.93, 'zv54g17': 0.97, 'zv54g18': 2.09,
-    'zv54g19': 0.97, 'zv54g20': 1.09, 'zv54g21': 1.21, 'zv54g22': 0.73, 'zv54g23': 1.77, 'zv54g24': 1.37,
-    'zv54g25': 1.77, 'zv54g26': 1.05, 'zv54g27': 1.29, 'zv54g28': 1.51, 'zv54g29': 1.53, 'zv54g30': 2.41,
-    'zv54g31': 2.17, 'zv54g32': 2.33, 'zv54g33': 2.73, 'zv54g34': 1.29, 'zv54g35': 1.53, 'zv54g36': 1.93,
-    'zv54g37': 1.77, 'zv54g38': 1.93, 'zv54g39': 2.41, 'zv54g40': 2.09, 'zv54g41': 1.43, 'zv54g42': 2.33,
-    'zv54g43': 1.85, 'zv54g44': 3.29, 'zv54g45': 2.73, 'zv54g46': 1.13, 'zv54g47': 3.37, 'zv54g48': 2.49,
-    'zv54g49': 2.81, 'zv54g50': 2.73, 'zv54g51': 2.41, 'zv54g52': 2.25, 'zv54g53': 1.21, 'zv54g54': 1.29,
-    'zv54g55': 2.09, 'zv54g56': 2.49, 'zv54g57': 2.81, 'zv54g58': 1.85, 'zv54g59': 2.61, 'zv54g60': 3.05,
-    'zv54g61': 2.89, 'zv54g62': 2.89, 'zv54g63': 2.09, 'zv54g64': 3.45, 'zv54g65': 2.81, 'zv54g66': 2.81,
-    'zv54g67': 2.57, 'zv54g68': 2.01, 'zv54g69': 2.17, 'zv54g70': 2.89, 'zv54g71': 1.85, 'zv54g72': 1.61,
-    'zv54g73': 1.84, 'zv54g74': 2.89, 'zv54g75': 1.69, 'zv54g76': 2.89, 'zv54g77': 2.81, 'zv54g78': 2.73,
-    'zv54g79': 3.21, 'zv54g80': 2.41, 'zv54g81': 1.61, 'zv54g82': 1.45, 'zv54g83': 2.89, 'zv54g84': 3.21,
-    'zv54g85': 3.21, 'zv54g86': 3.37, 'zv54g87': 2.81, 'zv54g88': 1.85, 'zv54g89': 2.33, 'zv54g90': 1.21,
-    'zv54g91': 4.41, 'zv54g92': 4.17, 'zv54g93': 5.53, 'zv54g94': 4.01, 'zv54g95': 5.37, 'zv54g96': 3.69,
-    'zv54g97': 6.01, 'zv54g98': 5.37, 'zv54g99': 4.81, 'zv54g100': 5.37, 'zv54x1': 2.65, 'zv54x2': 3.69,
-    'zv54x3': 1.13, 'zv54x4': 1.53, 'zv54x5': 1.85, 'zv54x6': 1.45, 'zv54x7': 2.49, 'zv54x8': 2.57, 'zv54x9': 1.45,
-    'zv54x10': 2.97, 'zv54x11': 2.65, 'zv54x12': 2.97, 'zv54x13': 1.53, 'zv54x14': 3.05, 'zv54u1': 1.69,
-    'zv54u2': 1.21, 'zv54u3': 1.13, 'zv54u4': 2.09, 'zv54u5': 1.45, 'zv54u6': 0.81, 'zv54u7': 2.73, 'zv54u8': 2.25,
+    'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54b9': 4.78, 'zv54t1': 5.45, 'zv54A': 4.35,
+    'zv54B': 5.65, 'zv54C': 5.22, 'zv54D': 5.22, 'zv54A1': 1.74, 'zv54A2': 2.17, 'zv54A3': 0.87, 'zv54A4': 9.13,
+    'zv54A5': 5.65, 'zv54A6': 5.65, 'zv54A7': 3.04, 'zv54A8': 5.65, 'zv54A9': 7.83, 'zv54A10': 0.87,
+    'zv54A11': 2.61, 'zv54A12': 6.09, 'zv54A13': 10.43, 'zv54A14': 7.39, 'zv54B1': 0.87, 'zv54B2': 3.04,
+    'zv54B3': 6.96, 'zv54B4': 3.48, 'zv54B5': 1.3, 'zv54B6': 6.09, 'zv54B7': 8.26, 'zv54B8': 15.22, 'zv54B9': 2.17,
+    'zv54B10': 3.04, 'zv54C1': 2.17, 'zv54C2': 0.87, 'zv54C3': 3.91, 'zv54C4': 7.83, 'zv54C5': 10.87,
+    'zv54C6': 3.04, 'zv54C7': 14.78, 'zv54C8': 6.09, 'zv54C9': 9.13, 'zv54D1': 5.22, 'zv54D2': 2.17, 'zv54D3': 8.26,
+    'zv54D4': 3.04, 'zv54D5': 2.17, 'zv54D6': 8.26, 'zv54D7': 8.26, 'zv54D8': 9.13, 'zv54D9': 5.22, 'zv54g1': 4.25,
+    'zv54g2': 3.77, 'zv54g3': 4.17, 'zv54g4': 2.25, 'zv54g5': 5.37, 'zv54g6': 5.29, 'zv54g7': 3.93, 'zv54g8': 2.89,
+    'zv54g9': 1.29, 'zv54g10': 1.69, 'zv54g11': 2.33, 'zv54g12': 1.61, 'zv54g13': 1.91, 'zv54g14': 2.33,
+    'zv54g15': 3.13, 'zv54g16': 1.93, 'zv54g17': 0.97, 'zv54g18': 2.09, 'zv54g19': 0.97, 'zv54g20': 1.09,
+    'zv54g21': 1.21, 'zv54g22': 0.73, 'zv54g23': 1.77, 'zv54g24': 1.37, 'zv54g25': 1.77, 'zv54g26': 1.05,
+    'zv54g27': 1.29, 'zv54g28': 1.51, 'zv54g29': 1.53, 'zv54g30': 2.41, 'zv54g31': 2.17, 'zv54g32': 2.33,
+    'zv54g33': 2.73, 'zv54g34': 1.29, 'zv54g35': 1.53, 'zv54g36': 1.93, 'zv54g37': 1.77, 'zv54g38': 1.93,
+    'zv54g39': 2.41, 'zv54g40': 2.09, 'zv54g41': 1.43, 'zv54g42': 2.33, 'zv54g43': 1.85, 'zv54g44': 3.29,
+    'zv54g45': 2.73, 'zv54g46': 1.13, 'zv54g47': 3.37, 'zv54g48': 2.49, 'zv54g49': 2.81, 'zv54g50': 2.73,
+    'zv54g51': 2.41, 'zv54g52': 2.25, 'zv54g53': 1.21, 'zv54g54': 1.29, 'zv54g55': 2.09, 'zv54g56': 2.49,
+    'zv54g57': 2.81, 'zv54g58': 1.85, 'zv54g59': 2.61, 'zv54g60': 3.05, 'zv54g61': 2.89, 'zv54g62': 2.89,
+    'zv54g63': 2.09, 'zv54g64': 3.45, 'zv54g65': 2.81, 'zv54g66': 2.81, 'zv54g67': 2.57, 'zv54g68': 2.01,
+    'zv54g69': 2.17, 'zv54g70': 2.89, 'zv54g71': 1.85, 'zv54g72': 1.61, 'zv54g73': 1.84, 'zv54g74': 2.89,
+    'zv54g75': 1.69, 'zv54g76': 2.89, 'zv54g77': 2.81, 'zv54g78': 2.73, 'zv54g79': 3.21, 'zv54g80': 2.41,
+    'zv54g81': 1.61, 'zv54g82': 1.45, 'zv54g83': 2.89, 'zv54g84': 3.21, 'zv54g85': 3.21, 'zv54g86': 3.37,
+    'zv54g87': 2.81, 'zv54g88': 1.85, 'zv54g89': 2.33, 'zv54g90': 1.21, 'zv54g91': 4.41, 'zv54g92': 4.17,
+    'zv54g93': 5.53, 'zv54g94': 4.01, 'zv54g95': 5.37, 'zv54g96': 3.69, 'zv54g97': 6.01, 'zv54g98': 5.37,
+    'zv54g99': 4.81, 'zv54g100': 5.37, 'zv54x1': 2.65, 'zv54x2': 3.69, 'zv54x3': 1.13, 'zv54x4': 1.53,
+    'zv54x5': 1.85, 'zv54x6': 1.45, 'zv54x7': 2.49, 'zv54x8': 2.57, 'zv54x9': 1.45, 'zv54x10': 2.97,
+    'zv54x11': 2.65, 'zv54x12': 2.97, 'zv54x13': 1.53, 'zv54x14': 3.05, 'zv54u1': 1.69, 'zv54u2': 1.21,
+    'zv54u3': 1.13, 'zv54u4': 2.09, 'zv54u5': 1.45, 'zv54u6': 0.81, 'zv54u7': 2.73, 'zv54u8': 2.25,
     /* Ryan */
     'ry54o1': 2.57, 'ry54o2': 1.67, 'ry54i1': 2.5, 'ry54t1': 3.26, 'ry54A1': 0.87, 'ry54A2': 2.17, 'ry54A3': 0.87,
     'ry54A4': 3.04, 'ry54A5': 1.3, 'ry54A6': 3.91, 'ry54A7': 1.3, 'ry54B1': 0.43, 'ry54C1': 3.48, 'ry54C2': 5.65,
@@ -125,33 +124,33 @@
     'ry54x3': 3.45, 'ry54x4': 2.23, 'ry54x5': 2.45, 'ry54x6': 2.08, 'ry54x7': 2.17, 'ry54x8': 3.47,
     /* Jason */
     'js54o1': 3.47, 'js54o2': 3.77, 'js54o3': 3.81, 'js54o4': 2.55, 'js54i1': 2.8, 'js54f1': 2.49, 'js54f2': 1.88,
-    'js54f3': 1.63, 'js54b1': 1.74, 'js54b2': 0.43, 'js54A1': 2.61, 'js54B1': 0.87, 'js54C1': 1.3, 'js54C2': 3.04,
-    'js54D1': 1.3, 'js54D2': 3.04, 'js54g1': 2.93, 'js54g2': 3.75, 'js54g3': 2.43, 'js54g4': 4.1, 'js54g5': 3,
-    'js54g6': 3.49, 'js54g7': 3.4, 'js54g8': 3.06, 'js54x1': 2.67, 'js54x2': 2.61, 'js54c1': 1.35, 'js54c2': 1.74,
+    'js54f3': 1.63, 'js54A1': 2.61, 'js54B1': 0.87, 'js54C1': 1.3, 'js54C2': 3.04, 'js54D1': 1.3, 'js54D2': 3.04,
+    'js54g1': 2.93, 'js54g2': 3.75, 'js54g3': 2.43, 'js54g4': 4.1, 'js54g5': 3, 'js54g6': 3.49, 'js54g7': 3.4,
+    'js54g8': 3.06, 'js54x1': 2.67, 'js54x2': 2.61, 'js54c1': 1.35, 'js54c2': 1.74,
     /* Auntie Lily */
     'ly54o1': 4.84, 'ly54o2': 4.73, 'ly54o3': 7.05, 'ly54o4': 2.37, 'ly54i1': 1.93, 'ly54f1': 0.95, 'ly54A1': 1.3,
     'ly54A2': 6.52, 'ly54A3': 3.91, 'ly54B1': 2.17, 'ly54B2': 5.22, 'ly54C1': 0.87, 'ly54C2': 5.65, 'ly54D1': 3.04,
     'ly54D2': 1.3, 'ly54g1': 2.48, 'ly54g2': 3.07, 'ly54g3': 2.46, 'ly54g4': 3.12, 'ly54g5': 3.27, 'ly54g6': 2.75,
     'ly54g7': 3.33, 'ly54g8': 2.89, 'ly54x1': 2.23, 'ly54x2': 3.9, 'ly54c1': 1.47,
     /* Desmond */
-    'ds54o1': 4.41, 'ds54o2': 2.46, 'ds54i1': 1.36, 'ds54i2': 3.21, 'ds54f1': 2.41, 'ds54b1': 1.74, 'ds54A1': 3.48,
-    'ds54g1': 2.66, 'ds54g2': 3.71, 'ds54g3': 2.68, 'ds54g4': 3.48, 'ds54g5': 2.47, 'ds54g6': 2.68, 'ds54g7': 3.54,
-    'ds54g8': 3.61, 'ds54x1': 3, 'ds54x2': 2.12, 'ds54c1': 2.39,
+    'ds54o1': 4.41, 'ds54o2': 2.46, 'ds54i1': 1.36, 'ds54i2': 3.21, 'ds54f1': 2.41, 'ds54A1': 3.48, 'ds54g1': 2.66,
+    'ds54g2': 3.71, 'ds54g3': 2.68, 'ds54g4': 3.48, 'ds54g5': 2.47, 'ds54g6': 2.68, 'ds54g7': 3.54, 'ds54g8': 3.61,
+    'ds54x1': 3, 'ds54x2': 2.12, 'ds54c1': 2.39,
     /* Uncle Benny */
-    'bn54o1': 4.88, 'bn54i1': 2.27, 'bn54f1': 6.01, 'bn54b1': 1.74, 'bn54B1': 2.61, 'bn54D1': 1.3, 'bn54g1': 3.85,
-    'bn54g2': 4.25, 'bn54g3': 3.93, 'bn54g4': 4.41, 'bn54g5': 3.78, 'bn54g6': 3.85, 'bn54g7': 3.21, 'bn54g8': 2.32,
-    'bn54g9': 3.14, 'bn54g10': 3.13, 'bn54g11': 3.14, 'bn54g12': 2.94, 'bn54x1': 2.47, 'bn54x2': 2.57,
-    'bn54c1': 1.21, 'bn54c2': 0.91,
+    'bn54o1': 4.88, 'bn54i1': 2.27, 'bn54f1': 6.01, 'bn54B1': 2.61, 'bn54D1': 1.3, 'bn54g1': 3.85, 'bn54g2': 4.25,
+    'bn54g3': 3.93, 'bn54g4': 4.41, 'bn54g5': 3.78, 'bn54g6': 3.85, 'bn54g7': 3.21, 'bn54g8': 2.32, 'bn54g9': 3.14,
+    'bn54g10': 3.13, 'bn54g11': 3.14, 'bn54g12': 2.94, 'bn54x1': 2.47, 'bn54x2': 2.57, 'bn54c1': 1.21,
+    'bn54c2': 0.91,
     /* Auntie Rose */
-    'rs54o1': 3.45, 'rs54i1': 0.74, 'rs54i2': 2.81, 'rs54f1': 3.21, 'rs54b1': 3.48, 'rs54B1': 2.61, 'rs54B2': 2.17,
-    'rs54B3': 3.91, 'rs54C1': 1.74, 'rs54D1': 0.43, 'rs54g1': 2.93, 'rs54g2': 2.59, 'rs54g3': 3.59, 'rs54g4': 3.47,
-    'rs54g5': 2.27, 'rs54g6': 3.7, 'rs54g7': 2.6, 'rs54g8': 4.13, 'rs54g9': 2.61, 'rs54g10': 3.07, 'rs54g11': 2.17,
-    'rs54g12': 3.2, 'rs54x1': 2.23, 'rs54x2': 2.4, 'rs54c1': 1.09, 'rs54c2': 1.68,
+    'rs54o1': 3.45, 'rs54i1': 0.74, 'rs54i2': 2.81, 'rs54f1': 3.21, 'rs54B1': 2.61, 'rs54B2': 2.17, 'rs54B3': 3.91,
+    'rs54C1': 1.74, 'rs54D1': 0.43, 'rs54g1': 2.93, 'rs54g2': 2.59, 'rs54g3': 3.59, 'rs54g4': 3.47, 'rs54g5': 2.27,
+    'rs54g6': 3.7, 'rs54g7': 2.6, 'rs54g8': 4.13, 'rs54g9': 2.61, 'rs54g10': 3.07, 'rs54g11': 2.17, 'rs54g12': 3.2,
+    'rs54x1': 2.23, 'rs54x2': 2.4, 'rs54c1': 1.09, 'rs54c2': 1.68,
     /* Mei Ling */
-    'ml54o1': 2.15, 'ml54i1': 2.31, 'ml54f1': 3.06, 'ml54b1': 2.17, 'ml54B1': 1.3, 'ml54C1': 2.61, 'ml54g1': 3.9,
-    'ml54g2': 2.42, 'ml54g3': 2, 'ml54g4': 3.35, 'ml54g5': 2.07, 'ml54g6': 2.4, 'ml54g7': 2.05, 'ml54g8': 3.51,
-    'ml54g9': 2.49, 'ml54g10': 2.9, 'ml54g11': 3.25, 'ml54g12': 2.44, 'ml54x1': 2.27, 'ml54x2': 2.82,
-    'ml54c1': 1.24, 'ml54c2': 2.05
+    'ml54o1': 2.15, 'ml54i1': 2.31, 'ml54f1': 3.06, 'ml54B1': 1.3, 'ml54C1': 2.61, 'ml54g1': 3.9, 'ml54g2': 2.42,
+    'ml54g3': 2, 'ml54g4': 3.35, 'ml54g5': 2.07, 'ml54g6': 2.4, 'ml54g7': 2.05, 'ml54g8': 3.51, 'ml54g9': 2.49,
+    'ml54g10': 2.9, 'ml54g11': 3.25, 'ml54g12': 2.44, 'ml54x1': 2.27, 'ml54x2': 2.82, 'ml54c1': 1.24,
+    'ml54c2': 2.05
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -205,22 +204,7 @@
     'js54f3': ['js', 'fence', "Nothing happen leh."],
     'ds54f1': ['ds', 'fence', "Nothing happen is good. Can go?"],
     'zv54f4': ['zv', 'fence', "We go back the same way. Stay together."],
-    'zv54b1': ['zv', 'back', "On the way back it came again, stronger. It had not moved. It was above the path, in the big tree."],
-    'ml54b1': ['ml', 'back', "Wah, this tree damn big."],
-    'js54b1': ['js', 'back', "Take one photo first."],
-    'ds54b1': ['ds', 'back', "Eh, what's that sound?"],
-    'js54b2': ['js', 'back', "Hellooo?"],
-    'bn54b1': ['bn', 'back', "Wait ah, my slipper."],
-    'rs54b1': ['rs', 'back', "Ya, I'm at Changi, with the temple group..."],
-    'zv54b2': ['zv', 'back', "Torch down."],
-    'zv54b3': ['zv', 'back', "Keep walking."],
-    'zv54b4': ['zv', 'back', "Not now. Walk."],
-    'zv54b5': ['zv', 'back', "Don't call out."],
-    'zv54b6': ['zv', 'back', "Uncle Benny, come."],
-    'zv54b7': ['zv', 'back', "Auntie Rose. Later."],
-    'zv54b8': ['zv', 'back', "I kept my eyes on the road."],
-    'zv54b9': ['zv', 'back', "I counted them into the light. Eight. Ryan was not there."],
-    'zv54b10': ['zv', 'back', "He did not hear me."],
+    'zv54b9': ['zv', 'game', "I counted them into the light. Eight. Ryan was not there."],
     'ry54t1': ['ry', 'turn', "Eh, there is something sitting on the tree."],
     'zv54t1': ['zv', 'turn', "I knew that look. I had it once myself, as a recruit, on a night range."],
     'zv54A': ['zv', 'card', "I told him: don't look, just walk. And we left."],
@@ -527,8 +511,7 @@
     open: ['zv54o1', 'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'zv54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3', 'ly54o3', 'js54o4', 'zv54o3', 'zv54o4', 'ds54o2', 'ly54o4', 'ry54o2'],
     in: ['zv54i1', 'rs54i1', 'ds54i1', 'bn54i1', 'zv54i2', 'zv54i3', 'ry54i1', 'zv54i4', 'ds54i2', 'zv54i5', 'zv54i6', 'js54i1', 'ly54i1', 'ml54i1', 'zv54i7', 'rs54i2', 'zv54i8', 'zv54i9', 'zv54i10'],
     fence: ['js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'zv54f1', 'js54f2', 'ly54f1', 'zv54f2', 'zv54f3', 'js54f3', 'ds54f1', 'zv54f4'],
-    back: ['zv54b1', 'ml54b1', 'js54b1', 'ds54b1', 'js54b2', 'bn54b1', 'rs54b1', 'zv54b2', 'zv54b3', 'zv54b4', 'zv54b5', 'zv54b6', 'zv54b7', 'zv54b8', 'zv54b9', 'zv54b10'],
-    game: ['zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1'],
+    game: ['zv54b9', 'zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1'],
     tree: ['zv54x1', 'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11', 'zv54x12', 'zv54x13', 'zv54x14', 'js54x1', 'js54x2', 'ly54x1', 'ly54x2', 'ds54x1', 'ds54x2', 'bn54x1', 'bn54x2', 'rs54x1', 'rs54x2', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8'],
     turn: ['ry54t1', 'zv54t1'],
     endA: ['zv54A1', 'ry54A1', 'zv54A2', 'ds54A1', 'js54A1', 'zv54A3', 'zv54A4', 'ly54A1', 'ry54A2', 'zv54A5', 'zv54A6', 'ly54A2', 'zv54A7', 'ry54A3', 'zv54A8', 'zv54A9', 'ry54A4', 'zv54A10', 'ry54A5', 'zv54A11', 'ry54A6', 'zv54A12', 'ry54A7', 'ly54A3', 'zv54A13', 'zv54A14'],
@@ -540,6 +523,7 @@
   /* THE GAME'S POOLS (the plan's 9.3.8b; his R35): the lines each state of the way back and of the fight draws from, in
      the script's order (c_zvoice.js draws one, never the same twice inside its pool's length) */
   const POOLS = {
+    roadEnd: ['zv54b9'],
     seePocong: ['zv54g1', 'zv54g2'],
     seeSoldier: ['zv54g3', 'zv54g4'],
     seePonti: ['zv54g5', 'zv54g6'],
@@ -755,8 +739,6 @@
       objWear: 'Open Inventory and put on your LP Phiboon amulet.',
       objLead: 'Lead the group down the road to the old hospital. Stay in front.',
       objBack: 'Lead everyone back to Changi Village.',
-      /* (the walk back's count, in the order's own line: the plan's 9.2) */
-      objNoticed: 'Lead everyone back to Changi Village. It has noticed you {n} of {of} times.',
       // CLEAR THE PATH (the plan's 9.1): its window's words, START first (v8.7); the input named for the device (v18.5)
       evClearTitle: 'CLEAR THE PATH',
       evClearBrief: 'Something heavy is on the road ahead.',
@@ -764,20 +746,6 @@
       evClearKey: '1. Listen to your chant. It gets faster when something heavy is ahead.\n2. Turn until the dust in your torch’s light stops moving.\n3. Press Space to BLOW.',
       blowLabel: 'BLOW',
       blowFace: 'Turn until the dust stops moving.',
-      // KEEP THEM WALKING (the plan's 9.2, his pick): its five steps as written
-      evKeepTitle: 'KEEP THEM WALKING',
-      evKeepBrief: 'Get all nine of them past the big tree.',
-      evKeepTouch: '1. Walk past the tree. Stay in front.\n2. Don’t look up at the tree. Don’t shine your torch at it.\n3. Keep Spirit Vision closed.\n4. If someone stops or points a light at the tree, turn to them and tap them.\n5. If it notices the group 4 times, you start again.',
-      evKeepKey: '1. Walk past the tree. Stay in front.\n2. Don’t look up at the tree. Don’t shine your torch at it.\n3. Keep Spirit Vision closed.\n4. If someone stops or points a light at the tree, turn to them and press E.\n5. If it notices the group 4 times, you start again.',
-      /* (what a press on one of the group offers while they have lapsed: the plan's own six short lines are his voice) */
-      hotSettle: 'Tell them',
-      hotRyan: 'Ryan',
-      noticedPop: 'IT HAS NOTICED YOU',
-      /* (the loss: the plan's 9.2: "Card: 'It noticed you.' Begin again from the lamp before the tree") */
-      lostSay: 'It noticed you.',
-      lostTeach: 'Don’t stare. Don’t point. Don’t deliberately draw its attention.',
-      /* (the outcome card's own line on how the walk back went: the plan's 9.2) */
-      keptLine: 'Lapses caught: {n} of {of}.',
       /* THE WAY BACK'S GAME (the plan's 9.3; c_zgame.js): its callouts, the hold's name, what a tap says when it cannot
          be made, and its line on the outcome card. Plain words (R112 of episode 4 chapter 5; his R23: the golden breath) */
       rgBlow: 'BLOW. Tap what is coming.',
@@ -8111,131 +8079,16 @@
     }
     function fenceTick() {
       if (phase !== 'fence' || play.busy || getState() !== 'play') return;
-      /* (the way back's game begins at the stair's foot, where the film left him: the plan's 9.3.3, stretch 0; the old
-         game began at lamp B, a walk away) */
-      if (RAILS54 || lead.far <= RS.lampB + 1.2) { book('back'); backBegin(false); }
+      /* (the way back's game begins at the stair's foot, where the film left him: the plan's 9.3.3, stretch 0) */
+      book('back'); railsBegin(false);
     }
 
-    /* ================================================================ PLAY 3 · THE WALK BACK, "KEEP THEM WALKING" (the plan's
-       9.2, Chad's pick, R2). He looks after nine people without looking up.
-       ONE AT A TIME, every `gap` seconds from a seeded stream, someone LAPSES: says their line (heard) and does their thing
-       (seen); a count over them fills in `fill` seconds. He turns to them and presses (a tap on the person, E, a click): he
-       says a short line, they stop it and walk. If the count fills first, IT HAS NOTICED: the objective keeps the count.
-       HIS OWN lapses count the same: his look held in the branches for 0.8 s (half that with his torch on); Spirit Vision
-       opened within 25 m of the tree (it shuts at once). Standing still under the tree for more than 6 s brings the lapses
-       faster. AT FOUR he begins again at lamp B, the run as it stood there (kit.losePoint: every save in the game is its
-       start). IT ENDS when he passes lamp A: the eight file past him into the light; Ryan, last in the line, has stopped
-       under the limb; THE TURN's film, `turn` booked before it. The outcome card says how he did (W.keptLine).
-       What it tests: restraint and looking after people, which is the lesson. Not aim, not speed: every press is a plain
-       press, the count is slow, and nothing is asked of him that he cannot see and hear coming */
-    /* (its looping picture, the engine's `walkon`, made for it: shell.html #evDemo.walkon; the fixture's stage.eventDemos;
-       fixturetest walkonDemo) */
-    const KEEP_DEMO = 'walkon';
-    const KW = { fill: 4.2, gap: [5, 8], first: 3.5, gapStill: 0.55, still: 6, look: 0.8, lookTorch: 0.4, sv: 25, most: 4, reach: 26 };
-    /* who lapses, how, their line and his (the plan's 8, P2): six of them, a stream of their own */
-    const LAPSES = [
-      { who: 'meiling', kind: 'torch', line: 'ml54b1', his: 'zv54b2' },
-      { who: 'jason', kind: 'phone', line: 'js54b1', his: 'zv54b4' },
-      { who: 'desmond', kind: 'stop', line: 'ds54b1', his: 'zv54b3' },
-      { who: 'jason', kind: 'call', line: 'js54b2', his: 'zv54b5' },
-      { who: 'benny', kind: 'behind', line: 'bn54b1', his: 'zv54b6' },
-      { who: 'rose', kind: 'stop', line: 'rs54b1', his: 'zv54b7' }
-    ];
-    const G = { on: false, live: false, q: 541, t: 0, next: 0, cur: null, noticed: 0, caught: 0, lapses: 0, used: [], lookT: 0, still: 0, lastS: 0,
-                ended: false, ryanStopped: false, midSaid: false, ryanSaid: false, down: false, loseWait: false, held: false, at: { x: 0, y: 1.5, z: 0 } };
-    const gRnd = () => ((G.q = (G.q * 9301 + 49297) % 233280) / 233280);
-    function backObjective() {
-      if (!kit) return;
-      kit.objective(G.noticed > 0 ? W.objNoticed.replace('{n}', String(G.noticed)).replace('{of}', String(KW.most)) : W.objBack);
-      kit.waypoint(SPOT.village);
-    }
-    /* `place`: a Continue, a Retry or a probe puts him and the line at lamp B; reached by walking, they are where they are */
-    function backBegin(place = true) {
-      if (RAILS54) return railsBegin(place);                         // (v32.0: the way back is the rails' game, c_zgame.js; what follows is the old one, dormant)
-      phase = 'back'; play.busy = true; lookAt0(place ? 'ROAD' : lookName); warm('back');
-      if (place) { worldPhase('back'); folSet(LINE.back, STATION.back.line.s, STATION.back.line.dir); leadSet(STATION.back.at.s, -1); }
-      const run = play.run, finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      const brief = W.evKeepBrief + '\n' + (finger ? W.evKeepTouch : W.evKeepKey);
-      const go = () => { if (!live(run)) return; gameStart(); };
-      say('zv54b1');
-      andThen(() => { if (kit && kit.event) kit.event({ kind: 'guard', label: W.evKeepTitle, demo: KEEP_DEMO, brief }).then(go, go); else go(); });
-    }
-    function gameStart() {
-      Object.assign(G, { on: true, live: true, q: 541, t: 0, next: KW.first, cur: null, noticed: 0, caught: 0, lapses: 0, used: [], lookT: 0, still: 0, lastS: lead.s,
-                         ended: false, ryanStopped: false, midSaid: false, ryanSaid: false, down: false, loseWait: false, pastT: 0 });
-      play.busy = false;
-      G.held = !!(kit && kit.losePoint && kit.losePoint());
-      if (visOpen() && kit && kit.vision) kit.vision(false);
-      backObjective();
-    }
-    /* a lapse begins: the next of the six this run has not had (then round again), one whose person is still walking */
-    function lapseStart() {
-      const pick = LAPSES.filter((L, i) => !G.used.includes(i) && folOf(L.who) && !folOf(L.who).held);
-      if (!pick.length) { G.used = []; return; }
-      const L = pick[Math.floor(gRnd() * pick.length) % pick.length], F = folOf(L.who);
-      G.used.push(LAPSES.indexOf(L)); G.lapses++;
-      G.cur = { L, F, t: 0 };
-      if (L.kind === 'stop' || L.kind === 'behind' || L.kind === 'phone') F.held = true;
-      sayFrom(F.P, L.line);
-    }
-    function lapseEnd() { const C = G.cur; if (!C) return; C.F.held = false; G.cur = null; G.next = G.t + (KW.gap[0] + (KW.gap[1] - KW.gap[0]) * gRnd()) * (G.still > KW.still ? KW.gapStill : 1); }
-    /* he settles it: his line, and they walk */
-    function settle() {
-      const C = G.cur; if (!C || !G.on || G.down) return false;
-      G.caught++; lineQ.length = 0; say(C.L.his); lapseEnd();
-      return true;
-    }
-    function noticed() {
-      G.noticed++;
-      if (kit && kit.pop) kit.pop(W.noticedPop, { screen: { sx: 0.5, sy: 0.3 }, tone: 'violet', secs: 2.2, key: 'noticed54' });
-      if (kit && kit.buzz) kit.buzz([120, 60, 120]);
-      sfx54('u54noticed', 0.9, 0);
-      backObjective();
-      if (G.noticed >= KW.most) lost();
-    }
-    /* THE LOSS (the plan's 9.2: the lamp goes out, every sound stops, the picture closes in; card: "It noticed you."; begin
-       again from lamp B, the run as it stood there). Refused (a window up), asked again each frame */
-    const LOSS54 = () => ({ say: W.lostSay, teaching: W.lostTeach, resume: true });
-    function lost() {
-      G.down = true; if (G.cur) { G.cur.F.held = false; G.cur = null; }
-      lineQ.length = 0; cutLine();
-      if (kit) { kit.objective(null); kit.waypoint(null); }
-      if (!kit || !kit.lose || !kit.lose(LOSS54())) G.loseWait = true;
-    }
-    function gameTick(wdt) {
-      if (!G.on || phase !== 'back' || getState() !== 'play') return;
-      if (G.down) { if (G.loseWait && kit && kit.lose && kit.lose(LOSS54())) G.loseWait = false; return; }
-      G.t += wdt;
-      G.still = Math.abs(lead.s - G.lastS) < 0.02 * Math.max(1, wdt * 60) && underTree(lead.s) ? G.still + wdt : 0; G.lastS = lead.s;
-      /* Ryan, last in the line, stops under the limb and looks up (the plan's 9.2: "It ends ... Ryan, last in line, has stopped") */
-      const R = folOf('ryan');
-      if (R && R.stopAt == null) R.stopAt = RS.ryan;
-      if (R && !G.ryanStopped && R.s <= RS.ryan + 0.12 && R.v < 0.05) { G.ryanStopped = true; R.held = true;
-        const [tx, tz] = roadPos(RS.tree, RS.treeD); R.face = Math.atan2(tx - R.P.group.position.x, tz - R.P.group.position.z); }
-      /* the lapses */
-      if (G.cur) { G.cur.t += wdt; const P = G.cur.F.P.group.position; G.at.x = P.x; G.at.y = 1.5; G.at.z = P.z;
-        if (G.cur.t >= KW.fill) { lapseEnd(); noticed(); if (G.down) return; } }
-      else if (G.t >= G.next && !lineBusy() && lead.s < RS.lampB - 1 && lead.s > RS.lampA + 3) lapseStart();
-      /* his own: his look in the branches, his sight opened near the tree */
-      const up = lookInBranches();
-      if (up > 0.5) { G.lookT += wdt; if (G.lookT >= ((kit && kit.torchIsOn && kit.torchIsOn()) ? KW.lookTorch : KW.look)) { G.lookT = 0; noticed(); if (G.down) return; } }
-      else G.lookT = Math.max(0, G.lookT - wdt * 2);
-      if (visOpen() && distTo(CROWN[0].x, CROWN[0].z) < KW.sv) { if (kit && kit.vision) kit.vision(false); noticed(); if (G.down) return; }
-      if (!G.midSaid && lead.s < RS.tree && !lineBusy() && !G.cur) { G.midSaid = true; say('zv54b8'); }
-      /* past lamp A: he is through */
-      if (lead.far <= RS.lampA - 1.0 && !G.ended) { G.pastT = (G.pastT || 0) + wdt; if (G.ryanStopped || G.pastT > 6) gameEnd(); }
-    }
-    /* the game's end: the count, the eight past him into the light, then THE TURN's film */
-    function gameEnd() {
-      G.ended = true; G.live = false; if (G.cur) lapseEnd();
-      play.busy = true;
-      if (kit) { kit.objective(null); kit.waypoint(null); }
-      if (kit && kit.conduct) kit.conduct(W.keptLine.replace('{n}', String(G.caught)).replace('{of}', String(G.lapses)));
-      const run = play.run;
-      say('zv54b9');
-      andThen(() => { if (!live(run)) return; G.on = false; book('turn'); folOff(); film('turn', () => turnBegin(), { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c4')) }); });
-    }
-    function gameStop() { G.on = false; G.live = false; G.cur = null; G.down = false; G.loseWait = false; }
+    /* ================================================================ PLAY 3 · THE WAY BACK is the rails' game (c_zgame.js:
+       railsBegin at the stair's foot, then THE TURN's film and the tree, bossBegin). The first game written here, KEEP
+       THEM WALKING (the plan's 9.2: nine people looked after without looking up, each lapse settled by a press), was
+       replaced at his word (R8 to R34 of docs/V32.0-E5C4-PLAN.md) and stayed dormant behind a switch until the rails'
+       game played through; it was taken out whole on 15 Dec 2026 (the tracker's M6b.6): its code, its two things to
+       press, its fifteen lines and its words. Git keeps it (the commit before that one). */
 
     /* ================================================================ THE DECISION (the plan's 10): opened as THE TURN's film
        ends, he at lamp A turned back to Ryan. Not timed; the world is held while the panel is open (v11.4); opened again
@@ -8277,7 +8130,7 @@
         const lk = placeLook(lead.s);
         want.vil = lk === 'VILLAGE' ? 0.5 : 0; want.road = lk === 'ROAD' ? 0.5 : lk === 'VILLAGE' ? 0.2 : 0; want.tree = lk === 'TREE' ? 0.5 : 0; want.hill = lk === 'HILL' ? 0.45 : 0;
         if (phase === 'in') { want.min = 1; want.chnt = IN.chantK; }
-        else { want.mbk = 1; want.chnt = phase === 'back' && G.on ? 0.9 : phase === 'fence' ? 0.3 : 0; }
+        else { want.mbk = 1; want.chnt = phase === 'fence' ? 0.3 : 0; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND54.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }
@@ -8291,19 +8144,10 @@
       if (list.length) warmSounds(list.filter(n => VOICED.has(n) || SND54.has(n)));
     }
 
-    /* ---------------------------------------------------------------- the things he can press (each offered only in its
-       phase and never once it is done: derived, so a replay needs nothing put back). The one who has lapsed is pressed as
-       the person (a tap or a click on them, or E while he faces them: the 28th seam, a look-spot answered by a press) */
-    const RYAN_AT = { x: 0, y: 1.5, z: 0 };
-    const hotspots = [
-      /* (`badgeDown`, the engine's 88th seam: the game is played with one thumb on the stick, and a tap on the BADGE made
-         with the other makes no click; a tap on the person was always heard: tools/probes/e5c4presstap.mjs) */
-      { id: 'settle', pos: G.at, radius: KW.reach, prompt: W.hotSettle, markY: 0, pressAim: true, aim: 0.3, badgeDown: true, hits: markHit(() => G.at, 0.12), ground: 'the walk back (lamp B)',
-        enabled: () => phase === 'back' && G.on && !G.down && !!G.cur && !play.busy, onInteract() { return settle(); } },
-      { id: 'ryan', pos: RYAN_AT, radius: 12, prompt: W.hotRyan, markY: 0, pressAim: true, aim: 0.3, badgeDown: true, hits: markHit(() => RYAN_AT, 0.12), ground: 'the walk back (lamp B)',
-        enabled: () => { if (!(phase === 'back' && G.on && !G.down && G.ryanStopped && !G.ryanSaid && !play.busy)) return false; const P = cast.ryan.group.position; RYAN_AT.x = P.x; RYAN_AT.z = P.z; return true; },
-        onInteract() { G.ryanSaid = true; say('zv54b10'); return true; } }
-    ];
+    /* ---------------------------------------------------------------- the things he can press: none of the chapter's own in
+       play (the walk in is played with BLOW, the chapter's button; the way back and the tree with a tap on the picture and
+       the rails' own buttons). The first way-back game's two (the one who had lapsed, and Ryan) went out with it */
+    const hotspots = [];
     /* the later ground the walk test enters (v26.18): the walk back's game at lamp B, the nine behind him there (the ground
        after the fence has nothing of its own to press and the same walls: the first frame's flood covers it, and its
        arrival, the stair's foot, is one of the stage's `arrivals`) */
@@ -8312,7 +8156,7 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
-      folTick(wdt); inTick(wdt); fenceTick(); gameTick(wdt); }
+      folTick(wdt); inTick(wdt); fenceTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
@@ -8325,7 +8169,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       if (kit.urge) kit.urge(null);
-      inStop(); gameStop(); railsStop(); bossStop(); folReset();
+      inStop(); railsStop(); bossStop(); folReset();
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -8339,8 +8183,8 @@
       WORLD.rest();
       if (R.p === 'in') inBegin();
       else if (R.p === 'fence') { book('fence'); fenceBegin(); }
-      else if (R.p === 'back') { book('back'); play.found = new Set(R.found); saveMark(); backBegin(true); }
-      else if (R.p === 'tree' && RAILS54) { book('tree'); play.found = new Set(R.found); saveMark(); bossBegin(); }
+      else if (R.p === 'back') { book('back'); play.found = new Set(R.found); saveMark(); railsBegin(true); }
+      else if (R.p === 'tree') { book('tree'); play.found = new Set(R.found); saveMark(); bossBegin(); }
       else { book('turn'); play.found = new Set(R.found); saveMark(); turnBegin(); }
     }
     function storyReset() {
@@ -8348,15 +8192,14 @@
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();
-      IN.q = 54; G.q = 541;
+      IN.q = 54;
       leadSet(RS.spawn, 1);
       lookAt0('ROAD');
     }
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, lead: { s: +lead.s.toFixed(2), d: +lead.d.toFixed(2), far: +lead.far.toFixed(2), dir: lead.dir },
                                     line: FOL.map(F => [F.name, +F.s.toFixed(1), F.walking ? 1 : 0, F.held ? 1 : 0]),
                                     walkIn: { on: IN.on, chant: +IN.chantK.toFixed(2), taught: IN.taught, worn: IN.worn, cleared: IN.cleared, heavy: IN.hv.map(h => [+h.s.toFixed(1), +h.d.toFixed(1), h.st]), btn: IN.btn },
-                                    rails: railsSnap(),
-                                    game: { on: G.on, t: +G.t.toFixed(1), noticed: G.noticed, caught: G.caught, lapses: G.lapses, cur: G.cur ? [G.cur.L.who, G.cur.L.kind, +G.cur.t.toFixed(1)] : null, ryan: G.ryanStopped, ended: G.ended, down: G.down } }; }
+                                    rails: railsSnap() }; }
     /* ================================================================ THE FILMS' PICTURES (masters/v32.0/parts/c_yfilm.js: the
        plan's 13). Each frame of each film is a PURE FUNCTION of the film's clock (v6.4): people posed at the moment the clock
        asks for, every place, light and effect a function of it, so a seek, a skip and a slow phone land on one picture. THE
@@ -8716,11 +8559,10 @@
        ahead, then dives at his face: one breath turns her back, a second, or one as she strikes, breaks her up); the
        lady in red (she stands on the path and is only ever nearer when his eyes come back up: three breaths). The
        stretches as the plan's 9.3.3 writes them, the nine's nerve, CHANT ALOUD, the ranks, the tree, the voices and
-       every sound are built on it next. THE OLD GAME (c_play.js "PLAY 3") stays dormant behind
-       RAILS54 until this one plays through, and is then taken out whole.
+       every sound are built on it. (The first way-back game, c_play.js's "PLAY 3", stayed dormant behind a switch,
+       RAILS54, until this one played through, and was taken out whole on 15 Dec 2026: the tracker's M6b.6.)
        Every state here is a function of the mode's own clock (kit.rails' t), so its slow motion slows all of it and a
        menu, a window or a hidden tab stands all of it still. */
-    const RAILS54 = !!(ctx.kit && ctx.kit.rails);
     const RW = { pace: 0.92, from: RS.stair - 5, to: STATION.turn.at.s, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
                  breath: 5, refill: 0.4, reach: 45, grace: 0.22, far: 0.052, bound: 3.1, boundLen: 2.3,
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.75, tellFast: 0.42, strike: 0.2, back: 0.65,
@@ -10709,7 +10551,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       onVision,
       plan: { RD, RS, XS, WORLD_AT, STATION, SPOT, WORLD, HILLTOP, CROWN, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, blow, settle, lookInBranches }, lead, FOL, IN, G, KW, HV, THREE, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, blow, lookInBranches }, lead, FOL, IN, HV, THREE, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
@@ -10831,7 +10673,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
-  /* F2 · THE TURN (the plan's 8): from play, not skippable the first time (c_play.js gameEnd: kit.film's noSkip): his eyes
+  /* F2 · THE TURN (the plan's 8): from play, not skippable the first time (c_zgame.js, the road's end: kit.film's noSkip): his eyes
      turn back down the path; Ryan at the lamp's edge, his face lifted; his line; the one cut, from above; back to his eyes;
      his thought; the question opens (c_play.js turnBegin) */
   const TN54 = (() => {

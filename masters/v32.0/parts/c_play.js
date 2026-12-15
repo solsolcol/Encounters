@@ -402,131 +402,16 @@
     }
     function fenceTick() {
       if (phase !== 'fence' || play.busy || getState() !== 'play') return;
-      /* (the way back's game begins at the stair's foot, where the film left him: the plan's 9.3.3, stretch 0; the old
-         game began at lamp B, a walk away) */
-      if (RAILS54 || lead.far <= RS.lampB + 1.2) { book('back'); backBegin(false); }
+      /* (the way back's game begins at the stair's foot, where the film left him: the plan's 9.3.3, stretch 0) */
+      book('back'); railsBegin(false);
     }
 
-    /* ================================================================ PLAY 3 · THE WALK BACK, "KEEP THEM WALKING" (the plan's
-       9.2, Chad's pick, R2). He looks after nine people without looking up.
-       ONE AT A TIME, every `gap` seconds from a seeded stream, someone LAPSES: says their line (heard) and does their thing
-       (seen); a count over them fills in `fill` seconds. He turns to them and presses (a tap on the person, E, a click): he
-       says a short line, they stop it and walk. If the count fills first, IT HAS NOTICED: the objective keeps the count.
-       HIS OWN lapses count the same: his look held in the branches for 0.8 s (half that with his torch on); Spirit Vision
-       opened within 25 m of the tree (it shuts at once). Standing still under the tree for more than 6 s brings the lapses
-       faster. AT FOUR he begins again at lamp B, the run as it stood there (kit.losePoint: every save in the game is its
-       start). IT ENDS when he passes lamp A: the eight file past him into the light; Ryan, last in the line, has stopped
-       under the limb; THE TURN's film, `turn` booked before it. The outcome card says how he did (W.keptLine).
-       What it tests: restraint and looking after people, which is the lesson. Not aim, not speed: every press is a plain
-       press, the count is slow, and nothing is asked of him that he cannot see and hear coming */
-    /* (its looping picture, the engine's `walkon`, made for it: shell.html #evDemo.walkon; the fixture's stage.eventDemos;
-       fixturetest walkonDemo) */
-    const KEEP_DEMO = 'walkon';
-    const KW = { fill: 4.2, gap: [5, 8], first: 3.5, gapStill: 0.55, still: 6, look: 0.8, lookTorch: 0.4, sv: 25, most: 4, reach: 26 };
-    /* who lapses, how, their line and his (the plan's 8, P2): six of them, a stream of their own */
-    const LAPSES = [
-      { who: 'meiling', kind: 'torch', line: 'ml54b1', his: 'zv54b2' },
-      { who: 'jason', kind: 'phone', line: 'js54b1', his: 'zv54b4' },
-      { who: 'desmond', kind: 'stop', line: 'ds54b1', his: 'zv54b3' },
-      { who: 'jason', kind: 'call', line: 'js54b2', his: 'zv54b5' },
-      { who: 'benny', kind: 'behind', line: 'bn54b1', his: 'zv54b6' },
-      { who: 'rose', kind: 'stop', line: 'rs54b1', his: 'zv54b7' }
-    ];
-    const G = { on: false, live: false, q: 541, t: 0, next: 0, cur: null, noticed: 0, caught: 0, lapses: 0, used: [], lookT: 0, still: 0, lastS: 0,
-                ended: false, ryanStopped: false, midSaid: false, ryanSaid: false, down: false, loseWait: false, held: false, at: { x: 0, y: 1.5, z: 0 } };
-    const gRnd = () => ((G.q = (G.q * 9301 + 49297) % 233280) / 233280);
-    function backObjective() {
-      if (!kit) return;
-      kit.objective(G.noticed > 0 ? W.objNoticed.replace('{n}', String(G.noticed)).replace('{of}', String(KW.most)) : W.objBack);
-      kit.waypoint(SPOT.village);
-    }
-    /* `place`: a Continue, a Retry or a probe puts him and the line at lamp B; reached by walking, they are where they are */
-    function backBegin(place = true) {
-      if (RAILS54) return railsBegin(place);                         // (v32.0: the way back is the rails' game, c_zgame.js; what follows is the old one, dormant)
-      phase = 'back'; play.busy = true; lookAt0(place ? 'ROAD' : lookName); warm('back');
-      if (place) { worldPhase('back'); folSet(LINE.back, STATION.back.line.s, STATION.back.line.dir); leadSet(STATION.back.at.s, -1); }
-      const run = play.run, finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      const brief = W.evKeepBrief + '\n' + (finger ? W.evKeepTouch : W.evKeepKey);
-      const go = () => { if (!live(run)) return; gameStart(); };
-      say('zv54b1');
-      andThen(() => { if (kit && kit.event) kit.event({ kind: 'guard', label: W.evKeepTitle, demo: KEEP_DEMO, brief }).then(go, go); else go(); });
-    }
-    function gameStart() {
-      Object.assign(G, { on: true, live: true, q: 541, t: 0, next: KW.first, cur: null, noticed: 0, caught: 0, lapses: 0, used: [], lookT: 0, still: 0, lastS: lead.s,
-                         ended: false, ryanStopped: false, midSaid: false, ryanSaid: false, down: false, loseWait: false, pastT: 0 });
-      play.busy = false;
-      G.held = !!(kit && kit.losePoint && kit.losePoint());
-      if (visOpen() && kit && kit.vision) kit.vision(false);
-      backObjective();
-    }
-    /* a lapse begins: the next of the six this run has not had (then round again), one whose person is still walking */
-    function lapseStart() {
-      const pick = LAPSES.filter((L, i) => !G.used.includes(i) && folOf(L.who) && !folOf(L.who).held);
-      if (!pick.length) { G.used = []; return; }
-      const L = pick[Math.floor(gRnd() * pick.length) % pick.length], F = folOf(L.who);
-      G.used.push(LAPSES.indexOf(L)); G.lapses++;
-      G.cur = { L, F, t: 0 };
-      if (L.kind === 'stop' || L.kind === 'behind' || L.kind === 'phone') F.held = true;
-      sayFrom(F.P, L.line);
-    }
-    function lapseEnd() { const C = G.cur; if (!C) return; C.F.held = false; G.cur = null; G.next = G.t + (KW.gap[0] + (KW.gap[1] - KW.gap[0]) * gRnd()) * (G.still > KW.still ? KW.gapStill : 1); }
-    /* he settles it: his line, and they walk */
-    function settle() {
-      const C = G.cur; if (!C || !G.on || G.down) return false;
-      G.caught++; lineQ.length = 0; say(C.L.his); lapseEnd();
-      return true;
-    }
-    function noticed() {
-      G.noticed++;
-      if (kit && kit.pop) kit.pop(W.noticedPop, { screen: { sx: 0.5, sy: 0.3 }, tone: 'violet', secs: 2.2, key: 'noticed54' });
-      if (kit && kit.buzz) kit.buzz([120, 60, 120]);
-      sfx54('u54noticed', 0.9, 0);
-      backObjective();
-      if (G.noticed >= KW.most) lost();
-    }
-    /* THE LOSS (the plan's 9.2: the lamp goes out, every sound stops, the picture closes in; card: "It noticed you."; begin
-       again from lamp B, the run as it stood there). Refused (a window up), asked again each frame */
-    const LOSS54 = () => ({ say: W.lostSay, teaching: W.lostTeach, resume: true });
-    function lost() {
-      G.down = true; if (G.cur) { G.cur.F.held = false; G.cur = null; }
-      lineQ.length = 0; cutLine();
-      if (kit) { kit.objective(null); kit.waypoint(null); }
-      if (!kit || !kit.lose || !kit.lose(LOSS54())) G.loseWait = true;
-    }
-    function gameTick(wdt) {
-      if (!G.on || phase !== 'back' || getState() !== 'play') return;
-      if (G.down) { if (G.loseWait && kit && kit.lose && kit.lose(LOSS54())) G.loseWait = false; return; }
-      G.t += wdt;
-      G.still = Math.abs(lead.s - G.lastS) < 0.02 * Math.max(1, wdt * 60) && underTree(lead.s) ? G.still + wdt : 0; G.lastS = lead.s;
-      /* Ryan, last in the line, stops under the limb and looks up (the plan's 9.2: "It ends ... Ryan, last in line, has stopped") */
-      const R = folOf('ryan');
-      if (R && R.stopAt == null) R.stopAt = RS.ryan;
-      if (R && !G.ryanStopped && R.s <= RS.ryan + 0.12 && R.v < 0.05) { G.ryanStopped = true; R.held = true;
-        const [tx, tz] = roadPos(RS.tree, RS.treeD); R.face = Math.atan2(tx - R.P.group.position.x, tz - R.P.group.position.z); }
-      /* the lapses */
-      if (G.cur) { G.cur.t += wdt; const P = G.cur.F.P.group.position; G.at.x = P.x; G.at.y = 1.5; G.at.z = P.z;
-        if (G.cur.t >= KW.fill) { lapseEnd(); noticed(); if (G.down) return; } }
-      else if (G.t >= G.next && !lineBusy() && lead.s < RS.lampB - 1 && lead.s > RS.lampA + 3) lapseStart();
-      /* his own: his look in the branches, his sight opened near the tree */
-      const up = lookInBranches();
-      if (up > 0.5) { G.lookT += wdt; if (G.lookT >= ((kit && kit.torchIsOn && kit.torchIsOn()) ? KW.lookTorch : KW.look)) { G.lookT = 0; noticed(); if (G.down) return; } }
-      else G.lookT = Math.max(0, G.lookT - wdt * 2);
-      if (visOpen() && distTo(CROWN[0].x, CROWN[0].z) < KW.sv) { if (kit && kit.vision) kit.vision(false); noticed(); if (G.down) return; }
-      if (!G.midSaid && lead.s < RS.tree && !lineBusy() && !G.cur) { G.midSaid = true; say('zv54b8'); }
-      /* past lamp A: he is through */
-      if (lead.far <= RS.lampA - 1.0 && !G.ended) { G.pastT = (G.pastT || 0) + wdt; if (G.ryanStopped || G.pastT > 6) gameEnd(); }
-    }
-    /* the game's end: the count, the eight past him into the light, then THE TURN's film */
-    function gameEnd() {
-      G.ended = true; G.live = false; if (G.cur) lapseEnd();
-      play.busy = true;
-      if (kit) { kit.objective(null); kit.waypoint(null); }
-      if (kit && kit.conduct) kit.conduct(W.keptLine.replace('{n}', String(G.caught)).replace('{of}', String(G.lapses)));
-      const run = play.run;
-      say('zv54b9');
-      andThen(() => { if (!live(run)) return; G.on = false; book('turn'); folOff(); film('turn', () => turnBegin(), { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c4')) }); });
-    }
-    function gameStop() { G.on = false; G.live = false; G.cur = null; G.down = false; G.loseWait = false; }
+    /* ================================================================ PLAY 3 · THE WAY BACK is the rails' game (c_zgame.js:
+       railsBegin at the stair's foot, then THE TURN's film and the tree, bossBegin). The first game written here, KEEP
+       THEM WALKING (the plan's 9.2: nine people looked after without looking up, each lapse settled by a press), was
+       replaced at his word (R8 to R34 of docs/V32.0-E5C4-PLAN.md) and stayed dormant behind a switch until the rails'
+       game played through; it was taken out whole on 15 Dec 2026 (the tracker's M6b.6): its code, its two things to
+       press, its fifteen lines and its words. Git keeps it (the commit before that one). */
 
     /* ================================================================ THE DECISION (the plan's 10): opened as THE TURN's film
        ends, he at lamp A turned back to Ryan. Not timed; the world is held while the panel is open (v11.4); opened again
@@ -568,7 +453,7 @@
         const lk = placeLook(lead.s);
         want.vil = lk === 'VILLAGE' ? 0.5 : 0; want.road = lk === 'ROAD' ? 0.5 : lk === 'VILLAGE' ? 0.2 : 0; want.tree = lk === 'TREE' ? 0.5 : 0; want.hill = lk === 'HILL' ? 0.45 : 0;
         if (phase === 'in') { want.min = 1; want.chnt = IN.chantK; }
-        else { want.mbk = 1; want.chnt = phase === 'back' && G.on ? 0.9 : phase === 'fence' ? 0.3 : 0; }
+        else { want.mbk = 1; want.chnt = phase === 'fence' ? 0.3 : 0; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND54.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }
@@ -582,19 +467,10 @@
       if (list.length) warmSounds(list.filter(n => VOICED.has(n) || SND54.has(n)));
     }
 
-    /* ---------------------------------------------------------------- the things he can press (each offered only in its
-       phase and never once it is done: derived, so a replay needs nothing put back). The one who has lapsed is pressed as
-       the person (a tap or a click on them, or E while he faces them: the 28th seam, a look-spot answered by a press) */
-    const RYAN_AT = { x: 0, y: 1.5, z: 0 };
-    const hotspots = [
-      /* (`badgeDown`, the engine's 88th seam: the game is played with one thumb on the stick, and a tap on the BADGE made
-         with the other makes no click; a tap on the person was always heard: tools/probes/e5c4presstap.mjs) */
-      { id: 'settle', pos: G.at, radius: KW.reach, prompt: W.hotSettle, markY: 0, pressAim: true, aim: 0.3, badgeDown: true, hits: markHit(() => G.at, 0.12), ground: 'the walk back (lamp B)',
-        enabled: () => phase === 'back' && G.on && !G.down && !!G.cur && !play.busy, onInteract() { return settle(); } },
-      { id: 'ryan', pos: RYAN_AT, radius: 12, prompt: W.hotRyan, markY: 0, pressAim: true, aim: 0.3, badgeDown: true, hits: markHit(() => RYAN_AT, 0.12), ground: 'the walk back (lamp B)',
-        enabled: () => { if (!(phase === 'back' && G.on && !G.down && G.ryanStopped && !G.ryanSaid && !play.busy)) return false; const P = cast.ryan.group.position; RYAN_AT.x = P.x; RYAN_AT.z = P.z; return true; },
-        onInteract() { G.ryanSaid = true; say('zv54b10'); return true; } }
-    ];
+    /* ---------------------------------------------------------------- the things he can press: none of the chapter's own in
+       play (the walk in is played with BLOW, the chapter's button; the way back and the tree with a tap on the picture and
+       the rails' own buttons). The first way-back game's two (the one who had lapsed, and Ryan) went out with it */
+    const hotspots = [];
     /* the later ground the walk test enters (v26.18): the walk back's game at lamp B, the nine behind him there (the ground
        after the fence has nothing of its own to press and the same walls: the first frame's flood covers it, and its
        arrival, the stair's foot, is one of the stage's `arrivals`) */
@@ -603,7 +479,7 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
-      folTick(wdt); inTick(wdt); fenceTick(); gameTick(wdt); }
+      folTick(wdt); inTick(wdt); fenceTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
@@ -616,7 +492,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       if (kit.urge) kit.urge(null);
-      inStop(); gameStop(); railsStop(); bossStop(); folReset();
+      inStop(); railsStop(); bossStop(); folReset();
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -630,8 +506,8 @@
       WORLD.rest();
       if (R.p === 'in') inBegin();
       else if (R.p === 'fence') { book('fence'); fenceBegin(); }
-      else if (R.p === 'back') { book('back'); play.found = new Set(R.found); saveMark(); backBegin(true); }
-      else if (R.p === 'tree' && RAILS54) { book('tree'); play.found = new Set(R.found); saveMark(); bossBegin(); }
+      else if (R.p === 'back') { book('back'); play.found = new Set(R.found); saveMark(); railsBegin(true); }
+      else if (R.p === 'tree') { book('tree'); play.found = new Set(R.found); saveMark(); bossBegin(); }
       else { book('turn'); play.found = new Set(R.found); saveMark(); turnBegin(); }
     }
     function storyReset() {
@@ -639,12 +515,11 @@
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();
-      IN.q = 54; G.q = 541;
+      IN.q = 54;
       leadSet(RS.spawn, 1);
       lookAt0('ROAD');
     }
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, lead: { s: +lead.s.toFixed(2), d: +lead.d.toFixed(2), far: +lead.far.toFixed(2), dir: lead.dir },
                                     line: FOL.map(F => [F.name, +F.s.toFixed(1), F.walking ? 1 : 0, F.held ? 1 : 0]),
                                     walkIn: { on: IN.on, chant: +IN.chantK.toFixed(2), taught: IN.taught, worn: IN.worn, cleared: IN.cleared, heavy: IN.hv.map(h => [+h.s.toFixed(1), +h.d.toFixed(1), h.st]), btn: IN.btn },
-                                    rails: railsSnap(),
-                                    game: { on: G.on, t: +G.t.toFixed(1), noticed: G.noticed, caught: G.caught, lapses: G.lapses, cur: G.cur ? [G.cur.L.who, G.cur.L.kind, +G.cur.t.toFixed(1)] : null, ryan: G.ryanStopped, ended: G.ended, down: G.down } }; }
+                                    rails: railsSnap() }; }

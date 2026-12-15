@@ -38,7 +38,7 @@ POOL = {'seePocong': 'grim', 'seeSoldier': 'grim', 'seePonti': 'wary', 'seeLady'
         'w_trunk': 'alarmed', 'w_parade': 'uneasy', 'w_overhead': 'alarmed', 'w_tail': 'alarmed', 'w_drain': 'alarmed', 'w_ladyLamp': 'uneasy', 'w_across': 'alarmed', 'w_farLamp': 'uneasy',
         'w_flank': 'alarmed', 'w_bundle': 'puzzled', 'w_sentry': 'uneasy', 'w_crosser': 'startled', 'w_perch': 'alarmed', 'w_sea': 'alarmed', 'w_fake': 'startled', 'w_banana': 'uneasy',
         'w_crown': 'alarmed', 'w_limb': 'alarmed',
-        'ugh': 'in pain', 'gasp': 'startled', 'faint': 'in agony', 'cryNine': 'terrified'}
+        'ugh': 'in pain', 'gasp': 'startled', 'faint': 'in agony', 'cryNine': 'terrified', 'roadEnd': 'uneasy'}
 # (a line of a pool that is not said as the pool's others are)
 BY_TEXT = {"Namo tassa... namo tassa... aiyah, what comes next.": 'nervous', "My knee. Of all nights, my knee.": 'pained', "Next time we go for supper only. No more walk.": 'nervous',
            "I am too old for this. Really.": 'weary', "I'm not filming. See? Phone in pocket.": 'nervous', "Why I open my big mouth. Why.": 'regretful', "I told his mother I would look after him.": 'anxious',

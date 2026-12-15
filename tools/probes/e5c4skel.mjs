@@ -1,3 +1,7 @@
+/* STALE SINCE 15 Dec 2026 (the tracker's M6b.6): its way-back section drove the chapter's FIRST game (KEEP THEM WALKING:
+   stage.dbg.G, the 'settle' hotspot), which was taken out when the rails' game replaced it. The walk in and the films it
+   drives are as they were. To be written again for the whole chapter at M9 (in, fence, the rails, the turn, the tree, the
+   question, each ending): until then e5c4bot.mjs plays the way back and e5c4boss.mjs the tree. */
 /* e5c4skel.mjs (v32.0, M1) episode 5 chapter 4 pressed through from the title to one ending's card (END=A..D): the opening
    photographed and skipped; the walk in by setting where he stands a few metres at a time down the road (a shortcut: PLAY's
    probes drive the real input), the first heavy place's instructions by a real START, BLOW by its key while turned to each

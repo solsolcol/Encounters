@@ -220,8 +220,6 @@
       objWear: 'Open Inventory and put on your LP Phiboon amulet.',
       objLead: 'Lead the group down the road to the old hospital. Stay in front.',
       objBack: 'Lead everyone back to Changi Village.',
-      /* (the walk back's count, in the order's own line: the plan's 9.2) */
-      objNoticed: 'Lead everyone back to Changi Village. It has noticed you {n} of {of} times.',
       // CLEAR THE PATH (the plan's 9.1): its window's words, START first (v8.7); the input named for the device (v18.5)
       evClearTitle: 'CLEAR THE PATH',
       evClearBrief: 'Something heavy is on the road ahead.',
@@ -229,20 +227,6 @@
       evClearKey: '1. Listen to your chant. It gets faster when something heavy is ahead.\n2. Turn until the dust in your torch’s light stops moving.\n3. Press Space to BLOW.',
       blowLabel: 'BLOW',
       blowFace: 'Turn until the dust stops moving.',
-      // KEEP THEM WALKING (the plan's 9.2, his pick): its five steps as written
-      evKeepTitle: 'KEEP THEM WALKING',
-      evKeepBrief: 'Get all nine of them past the big tree.',
-      evKeepTouch: '1. Walk past the tree. Stay in front.\n2. Don’t look up at the tree. Don’t shine your torch at it.\n3. Keep Spirit Vision closed.\n4. If someone stops or points a light at the tree, turn to them and tap them.\n5. If it notices the group 4 times, you start again.',
-      evKeepKey: '1. Walk past the tree. Stay in front.\n2. Don’t look up at the tree. Don’t shine your torch at it.\n3. Keep Spirit Vision closed.\n4. If someone stops or points a light at the tree, turn to them and press E.\n5. If it notices the group 4 times, you start again.',
-      /* (what a press on one of the group offers while they have lapsed: the plan's own six short lines are his voice) */
-      hotSettle: 'Tell them',
-      hotRyan: 'Ryan',
-      noticedPop: 'IT HAS NOTICED YOU',
-      /* (the loss: the plan's 9.2: "Card: 'It noticed you.' Begin again from the lamp before the tree") */
-      lostSay: 'It noticed you.',
-      lostTeach: 'Don’t stare. Don’t point. Don’t deliberately draw its attention.',
-      /* (the outcome card's own line on how the walk back went: the plan's 9.2) */
-      keptLine: 'Lapses caught: {n} of {of}.',
       /* THE WAY BACK'S GAME (the plan's 9.3; c_zgame.js): its callouts, the hold's name, what a tap says when it cannot
          be made, and its line on the outcome card. Plain words (R112 of episode 4 chapter 5; his R23: the golden breath) */
       rgBlow: 'BLOW. Tap what is coming.',
