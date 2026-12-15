@@ -61,7 +61,8 @@
   "takes": 2,
   "kind": "music",
   "where": "A's walk out from under the tree: the drone, the heart and a slow rising line, then release as the lamp's light reaches them",
-  "prompt": "A low drone on D and a slow heartbeat drum, with one slow line in the low strings rising step by step, tense and held back for most of its length, then opening into a warm D major chord of release at the very end. Sparse and patient."
+  "prompt": "A low drone on D and a slow heartbeat drum, with one slow line in the low strings rising step by step, tense and held back for most of its length, then opening into a warm D major chord of release at the very end. Sparse and patient.",
+  "refused": "BOTH TAKES FAIL FOR A PHONE (measured 15 Dec 2026: 85 % and 97 % of their energy under 120 Hz; a phone plays 5 % of a and nothing of b): my prompt asked for a low drone and low strings. Asked again as u54mout2 with nothing deep"
  },
  {
   "name": "u54mswell",
@@ -110,5 +111,13 @@
   "kind": "sting",
   "where": "CHANT ALOUD: under the nine's chant",
   "prompt": "A deep men's choir chord swelling up with a low bronze gong and a rising drum roll, D minor, powerful and sacred, then ringing out. One gesture only."
+ },
+ {
+  "name": "u54mout2",
+  "secs": 50,
+  "takes": 2,
+  "kind": "music",
+  "where": "A's walk out from under the tree, asked again in the middle register (u54mout's two takes are all bass)",
+  "prompt": "A tense, patient film underscore in the middle register: violas and violins hold a quiet D minor chord over a soft heartbeat on a frame drum, while one slow line high on the cellos rises step by step; held back for most of its length, then opening into a warm D major chord of release at the very end. Nothing deep: no sub bass, no low drone, no rumble. Sparse and patient."
  }
 ]

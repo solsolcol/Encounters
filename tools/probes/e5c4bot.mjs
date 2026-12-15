@@ -51,6 +51,7 @@ const look = () => p.evaluate(() => {
   return { on: r.on, t: r.t, held: r.held, hold: r.holdAt, breath: g.breath, down: g.down, clears: g.clears, hits: g.hits, through: g.through, misses: g.misses, taps: g.taps, s: g.s, wave: g.wave,
            stg: g.stg, nerve: g.nerve, broken: g.broken, chant: g.chant, look: g.look, failed: g.failed, ranks: g.ranks, perfects: g.perfects, phase: i.phase,
            sanity: E.stats && typeof E.stats === 'object' ? E.stats.sanity : null, state: E.getState(),
+           score: E.stage.dbg.rails.score ? (() => { const q = E.stage.dbg.rails.score(), w = q.want || {}; return { on: q.on.map(n => n.slice(4)).sort().join(' '), want: Object.keys(w).filter(k => w[k] > 0.002).map(k => k.slice(4) + (w[k] < 1 ? ':' + w[k] : '')).join(' ') }; })() : null,
            ghosts: g.ghosts.map(q => ({ kind: q[0], st: q[1], gap: q[2], ring: q[7], in: q[8], id: q[9], xy: scr(q[6]) })) }; });
 const OPEN = { pocong: ['come', 'tell', 'strike', 'lie', 'situp', 'rise', 'lower', 'stand', 'hangUp', 'fall', 'cross', 'vault'], soldier: ['rank', 'march', 'halt', 'charge', 'grab', 'stand', 'mark'], pontianak: ['hang', 'dive', 'perch', 'arc'], redlady: ['stand', 'tell', 'strike'] };
 const onScreen = (xy) => xy && xy[0] > 6 && xy[1] > 6 && xy[0] < 384 && xy[1] < 838;
@@ -89,12 +90,16 @@ for (let n = 0; n < 60000 && S.on; n++) {
   const red = open.filter(q => q.red).sort((a, b) => b.ring - a.ring)[0], amber = open.filter(q => q.amber).sort((a, b) => a.gap - b.gap)[0];
   const ready = (q) => q && S.t - q.since >= REACT;
   let want = null;                                     // 'tap' a ghost, or hold / let go his eyes
+  if (S.score && S.score.want !== R.lastWant) { R.lastWant = S.score.want; R.scoreSaid = (R.scoreSaid || 0) + 1; if (R.scoreSaid <= 60) say({ t: +S.t.toFixed(2), score: S.score.want, sounding: S.score.on }); }
+  if (S.score) { for (const k of S.score.want.split(' ')) if (k) (R.wanted = R.wanted || {})[k.split(':')[0]] = +(((R.wanted || {})[k.split(':')[0]] || 0) + 1); R.looks = (R.looks || 0) + 1; if (!S.score.on && S.score.want) R.silent = (R.silent || 0) + 1; }
+  R.lowNerve = Math.min(R.lowNerve == null ? 1 : R.lowNerve, S.nerve);
   if (S.failed) { say({ t: +S.t.toFixed(2), failed: S.failed, stg: S.stg, broken: S.broken }); break; }
   /* (THE WAY BACK ENDS WHERE THE TREE'S FIGHT BEGINS: that part has its own player, e5c4boss.mjs) */
   if (S.phase === 'tree') { say({ t: +S.t.toFixed(2), reached: 'the tree', nerve: S.nerve, broken: S.broken, sanity: S.sanity }); break; }
   /* EACH STRETCH BY ITSELF (every one must be clearable and none free): what it cost him, said as the next begins */
   if (S.stg !== R.lastStg) { if (R.st0) say({ stretchDone: R.lastStg, seconds: +(S.t - R.st0.t).toFixed(1), cleared: S.clears - R.st0.clears, hit: S.hits - R.st0.hits, through: S.through - R.st0.through, misses: S.misses - R.st0.misses,
-                                              sanity: [R.st0.sanity, S.sanity], nerve: [R.st0.nerve, S.nerve], stopped: S.broken - R.st0.broken, rank: (S.ranks || '').slice(-1) });
+                                              sanity: [R.st0.sanity, S.sanity], nerve: [R.st0.nerve, S.nerve], lowestNerve: +(R.lowNerve == null ? 1 : R.lowNerve).toFixed(2), stopped: S.broken - R.st0.broken, rank: (S.ranks || '').slice(-1) });
+    R.lowNerve = null;
     R.st0 = { t: S.t, clears: S.clears, hits: S.hits, through: S.through, misses: S.misses, sanity: S.sanity, nerve: S.nerve, broken: S.broken };
     R.lastStg = S.stg; say({ t: +S.t.toFixed(2), stretch: S.stg, s: S.s, nerve: S.nerve, broken: S.broken, ranks: S.ranks }); }
   /* CHANT ALOUD, as soon as it is full and something is coming (its key: C) */
@@ -129,6 +134,7 @@ R.t1 = S.t;
 const took = R.answers.map(a => a.took).sort((a, b) => a - b), med = took.length ? took[took.length >> 1] : null;
 await p.screenshot({ path: `${OUT}/end.png` });
 const film = await p.waitForFunction(() => { const E = window.__enc; return E.getState() === 'cine' || E.stage.info().phase === 'turn'; }, null, { timeout: 120000, polling: 100 }).then(() => true, () => false);
+say({ music: { looks: R.looks || 0, wanted: R.wanted || {}, looksWithNothingSounding: R.silent || 0 } });
 say({ run: { react: REACT, only: ONLY || 'all', seconds: +(R.t1 - R.t0).toFixed(1), cleared: S.clears, hit: S.hits, hitBy: R.byKind, through: S.through, misses: S.misses, taps: S.taps, sanity: S.sanity,
              stretch: S.stg, nerve: S.nerve, stopped: S.broken, ranks: S.ranks, perfects: S.perfects, chants: R.chants || 0, failed: S.failed || '',
              farTaps: R.farTaps || 0, eyesDown: { times: R.holds, seconds: +R.heldFor.toFixed(1) }, answers: R.answers.length, medianAnswer: med, slowest: took.length ? took[took.length - 1] : null, film } });
