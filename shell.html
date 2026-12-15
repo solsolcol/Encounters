@@ -1037,12 +1037,18 @@ body.cine .cBtn,body.invopen .cBtn,body.menuopen .cBtn,body.cardup .cBtn,body.ev
 .railsHold{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;z-index:11;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;margin:0;cursor:pointer;touch-action:none;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:var(--ui);color:#F4EBD6;
-  background:radial-gradient(circle at 50% 38%,rgba(46,40,30,.78),rgba(14,12,9,.86));border:2px solid rgba(236,214,160,.62);
-  box-shadow:0 0 0 6px rgba(0,0,0,.22),0 10px 26px rgba(0,0,0,.5);transition:transform .08s ease-out,background .1s linear,box-shadow .1s linear}
+  background:radial-gradient(circle at 50% 30%,rgba(52,44,30,.9),rgba(10,9,7,.93));border:1.5px solid rgba(243,213,140,.8);
+  box-shadow:inset 0 0 0 6px rgba(10,9,7,.5),inset 0 0 0 7px rgba(243,213,140,.3),0 0 0 5px rgba(0,0,0,.24),0 10px 26px rgba(0,0,0,.55);
+  transition:transform .08s ease-out,background .1s linear,box-shadow .1s linear}
+/* (v32.0, R41: the hold made as a thing: dark glass in a doubled gold ring, as the objective's box is edged; and, where
+   the mode asks for it (`hold.icon: 'eye'`), a closed eye over its word) */
 .railsHold .rhWord{font-weight:800;font-size:15px;letter-spacing:.12em;line-height:1.15;text-align:center;max-width:96px;text-transform:uppercase}
+.railsHold .rhEye{display:block;width:40px;height:26px;margin-bottom:1px;overflow:visible;flex:0 0 auto}
+.railsHold.rhIcon{gap:4px}
+.railsHold.rhIcon .rhWord{font-size:14px;letter-spacing:.14em}
 .railsHold kbd{font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.08em;color:rgba(244,235,214,.72);border:1px solid rgba(244,235,214,.4);border-radius:4px;padding:1px 6px}
 .railsHold.down{background:radial-gradient(circle at 50% 42%,rgba(255,226,150,.92),rgba(190,140,52,.9));color:#2A1B06;border-color:#FFE7A6;
-  box-shadow:0 0 0 6px rgba(255,214,120,.24),0 0 34px rgba(255,214,120,.55);transform:scale(.96)}
+  box-shadow:inset 0 0 0 6px rgba(255,236,180,.22),inset 0 0 0 7px rgba(60,38,8,.38),0 0 0 6px rgba(255,214,120,.24),0 0 34px rgba(255,214,120,.55);transform:scale(.96)}
 .railsHold.down kbd{color:rgba(42,27,6,.8);border-color:rgba(42,27,6,.5)}
 body:not(.finePtr) .railsHold kbd{display:none}
 body.cine .railsHold,body.menuopen .railsHold,body.cardup .railsHold,body.evopen .railsHold,body.retryopen .railsHold,body.chooseopen .railsHold,

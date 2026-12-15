@@ -25,7 +25,9 @@ await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
 await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 900000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
-await p.evaluate(() => window.__enc.stage.setPhase('back'));
+/* (the game's instructions window would stand in front of the rails: a probe begins it without, as e5c4beat does; and
+   no encounter of the plan's own fires while a ghost is laid) */
+await p.evaluate(() => { const D = window.__enc.stage.dbg.rails; D.brief(false); D.seed(4242); D.only('none of them'); window.__enc.stage.setPhase('back'); });
 const live = await p.waitForFunction(() => { try { const r = window.__enc.rails(); return r.on && r.live; } catch { return false; } }, null, { timeout: 120000, polling: 100 }).then(() => true, () => false);
 if (!live) { console.log('the rails never opened'); await b.close(); process.exit(1); }
 const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);

@@ -12847,7 +12847,7 @@ function kitRails(o, opt) {
   if (rails.on) railsOff(null);
   const h = o.hold && typeof o.hold === 'object' ? o.hold : null;
   rails.o = { pose: o.pose, onFrame: typeof o.onFrame === 'function' ? o.onFrame : null, onTap: typeof o.onTap === 'function' ? o.onTap : null,
-              hold: h ? { label: h.label == null ? '' : String(h.label), key: typeof h.key === 'string' && h.key ? h.key : 'Space',
+              hold: h ? { label: h.label == null ? '' : String(h.label), key: typeof h.key === 'string' && h.key ? h.key : 'Space', icon: h.icon === 'eye' ? 'eye' : '',
                           onChange: typeof h.onChange === 'function' ? h.onChange : null } : null };
   rails.snap = { pos: yaw.position.clone(), ry: yaw.rotation.y, px: pitch.rotation.x, roll: camera.rotation.z, fov: camera.fov };
   rails.on = true; rails.live = false; rails.t = 0; rails.last = 0; rails.slow = rails.slowFrom = rails.slowTo = 1; rails.slowSecs = 0;
@@ -12953,6 +12953,12 @@ function railsHoldSet(down, by) {
 }
 function railsHoldMake() {
   const el = document.createElement('button'); el.type = 'button'; el.id = 'railsHold'; el.className = 'railsHold';
+  /* (v32.0, R41: `hold.icon: 'eye'` draws a closed eye over the word: a lid and three lashes, in the button's own
+     colour. Made of the page's own elements, never markup or a picture; a hold that names none has none: as before) */
+  if (rails.o.hold.icon === 'eye') { const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
+    sv.setAttribute('viewBox', '0 0 40 26'); sv.setAttribute('class', 'rhEye'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
+    pa.setAttribute('d', 'M3 5 Q20 21 37 5 M9.5 13.5 L6.5 19.5 M20 16.5 V23.5 M30.5 13.5 L33.5 19.5'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor');
+    pa.setAttribute('stroke-width', '2.6'); pa.setAttribute('stroke-linecap', 'round'); sv.appendChild(pa); el.appendChild(sv); el.classList.add('rhIcon'); }
   const w = document.createElement('span'); w.className = 'rhWord'; w.textContent = rails.o.hold.label; el.appendChild(w);
   const k = document.createElement('kbd'); k.textContent = tagKeyName(rails.o.hold.key); el.appendChild(k);
   el.setAttribute('aria-label', rails.o.hold.label || 'hold');
@@ -13013,6 +13019,13 @@ function railsPaint() {
       x = (_railsV.x * 0.5 + 0.5) * W; y = (-_railsV.y * 0.5 + 0.5) * H;
       if (Number.isFinite(m.rm) && dist > 0.01) r = m.rm * H / (2 * tanH * dist);
     } else if (Number.isFinite(m.sx) && Number.isFinite(m.sy)) { x = m.sx * W; y = m.sy * H; } else continue;
+    /* (v32.0, R41 of docs/V32.0-E5C4-PLAN.md: "the hud ui looks so bad, cant you polish it": A MARK MAY PAINT ITSELF. One
+       with `draw(g, x, y, r, W, H)` is handed the seam's own 2D context, in CSS pixels, where it stands (`at`, a place in
+       the world, followed, and skipped while it is behind the lens; or `sx`, `sy`) and the radius its `rm` or `r` gives;
+       the context is saved before and put back after, so nothing of its state reaches the next mark, and a painter that
+       throws costs its own mark, never the frame. A mark without it is drawn as it always was: fixturetest
+       railsMarksDraw) */
+    if (typeof m.draw === 'function') { g.save(); g.globalAlpha = 1; try { m.draw(g, x, y, r, W, H); } catch (e) { if (!m._warned) { m._warned = 1; console.warn('kit.railsMarks: a mark\'s own painter threw: ' + (e && e.message)); } } g.restore(); n++; continue; }
     /* (v32.0, the game's own gauges, each only where a mark asks: `bar: [w, h]` px draws a bar there, its share `k`
        filled in the mark's colour over a dark ground; a ring with `k` is drawn only that share of the way round from
        its top, clockwise. A mark with neither is the ring it always was: fixturetest railsMarks, railsMarksGauge) */

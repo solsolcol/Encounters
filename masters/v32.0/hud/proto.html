@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>e5c4 · the game's HUD, drawn alone</title>
+<!-- masters/v32.0/hud/proto.html: THE WAY BACK'S HUD DRAWN ON A BLANK PAGE (his R41), so each piece is judged by itself
+     before it is in the game. It loads the chapter's own painter (../parts/c_zhud.js, the very text the game runs) and
+     draws every state at a phone's size over a picture of the game given as ?bg=. Opened by masters/v32.0/hud/shoot.mjs. -->
+<style>html,body{margin:0;background:#07080a}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+const q = new URLSearchParams(location.search), W = +(q.get('w') || 390), H = +(q.get('h') || 844), T = +(q.get('t') || 1.3), dpr = +(q.get('dpr') || 2), SET = q.get('set') || 'a';
+const c = document.getElementById('c'); c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+function holdMock(x, y, r, down) {            // the EYES DOWN button as the stylesheet will have it (a mock: the real one is the page's)
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 18; const gr = g.createRadialGradient(x, y - r * 0.25, r * 0.1, x, y, r);
+  if (down) { gr.addColorStop(0, 'rgba(255,230,160,.95)'); gr.addColorStop(1, 'rgba(184,134,48,.92)'); } else { gr.addColorStop(0, 'rgba(44,38,28,.9)'); gr.addColorStop(1, 'rgba(10,9,7,.92)'); }
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.shadowBlur = 0;
+  g.strokeStyle = down ? '#FFE7A6' : 'rgba(243,213,140,.75)'; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, r - 1, 0, 7); g.stroke();
+  g.strokeStyle = down ? 'rgba(60,38,8,.5)' : 'rgba(243,213,140,.28)'; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r - 7, 0, 7); g.stroke();
+  const col = down ? '#2A1B06' : '#F4EBD6'; g.strokeStyle = col; g.lineWidth = 2.4; g.lineCap = 'round';
+  g.beginPath(); g.arc(x, y - 34, 19, Math.PI * 0.18, Math.PI * 0.82); g.stroke();                       // the closed lid
+  for (const a of [0.3, 0.5, 0.7]) { const ax = x + Math.cos(Math.PI * a) * 19, ay = y - 34 + Math.sin(Math.PI * a) * 19; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + Math.cos(Math.PI * a) * 6, ay + Math.sin(Math.PI * a) * 6); g.stroke(); }
+  g.fillStyle = col; g.font = '800 15px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('EYES', x, y + 6); g.fillText('DOWN', x, y + 24);
+  g.restore(); }
+function paint(img) {
+  if (img) g.drawImage(img, 0, 0, W, H); else { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#3a2a1c'); gr.addColorStop(0.45, '#0d0f14'); gr.addColorStop(1, '#17150f'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  const hx = 22 + 62, hy = H - 26 - 62, hr = 62;
+  if (SET === 'a') {
+    H54.nine(g, W / 2, 184, { nerve: 0.82, broken: 0, t: T, w: 236, label: 'THE NINE' });
+    H54.reticle(g, 190, 425, 52, { st: 'there', t: T, age: 9, seed: 0.3 });
+    H54.reticle(g, 92, 560, 44, { st: 'near', t: T, age: 9 });
+    H54.reticle(g, 300, 600, 70, { st: 'red', u: 0.45, t: T, age: 9 });
+    H54.edge(g, W - 20, 380, 0, { red: false, t: T }); H54.edge(g, 20, 470, Math.PI, { red: true, t: T });
+    holdMock(hx, hy, hr, false); H54.breath(g, hx, hy, hr, { n: 3, of: 5, part: 0.6, t: T });
+    H54.chant(g, W / 2, H * 0.925, 17, 0.62, T);
+  } else if (SET === 'b') {
+    H54.look(g, W, H, { st: 'warn', u: 0.7, t: T });
+    H54.nine(g, W / 2, 184, { nerve: 0.22, broken: 2, t: T, w: 236, label: 'THE NINE' });
+    H54.reticle(g, 195, 430, 60, { st: 'red', u: 0.92, t: T, age: 9 });
+    H54.reticle(g, 110, 330, 26, { st: 'there', t: T, age: 0.1 });
+    holdMock(hx, hy, hr, true); H54.breath(g, hx, hy, hr, { n: 5, of: 5, part: 0, t: T });
+    H54.chant(g, W / 2, H * 0.925, 17, 0.96, T);
+  } else {
+    H54.look(g, W, H, { st: 'seen', u: 0.25, t: T });
+    H54.nine(g, W / 2, 184, { nerve: 0.5, broken: 4, t: T, w: 236, label: 'THE NINE' });
+    for (let i = 0; i < 5; i++) H54.reticle(g, 60 + i * 68, 420 + (i % 2) * 90, 14 + i * 9, { st: i % 2 ? 'near' : 'there', t: T + i, age: 9 });
+    holdMock(hx, hy, hr, false); H54.breath(g, hx, hy, hr, { n: 0, of: 5, part: 0.3, t: T });
+  }
+  document.title = 'drawn';
+}
+</script>
+<script>
+fetch('../parts/c_zhud.js').then(r => r.text()).then(src => { (0, eval)(src.replace('const H54 =', 'window.H54 =')); const u = q.get('bg'); if (!u) return paint(null); const im = new Image(); im.onload = () => paint(im); im.onerror = () => paint(null); im.src = u; });
+</script>

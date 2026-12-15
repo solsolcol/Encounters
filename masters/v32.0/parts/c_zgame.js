@@ -52,7 +52,7 @@
                  stg: 0, stDone: false, called: false, nerve: 1, broken: 0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                  failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, ranks: [],
                  /* (R38 to R40) what is to happen on the game's clock; the lens (its subject and its three springs); the draw */
-                 due: [], tOff: 0, frozeAt: null, cam: { sub: null, zoom: 1, until: -9, w: 3.6, roll: 0 }, cy: { x: 0, v: 0 }, cp: { x: 0, v: 0 }, cz: { x: 1, v: 0 }, cr: { x: 0, v: 0 }, camHold: null, idleAt: 0, q2: 4099, tries: 0, seedPin: null, plan: [], kickA: 1, shadow: null,
+                 due: [], tOff: 0, frozeAt: null, cam: { sub: null, zoom: 1, until: -9, w: 3.6, roll: 0 }, cy: { x: 0, v: 0 }, cp: { x: 0, v: 0 }, cz: { x: 1, v: 0 }, cr: { x: 0, v: 0 }, camHold: null, idleAt: 0, q2: 4099, tries: 0, seedPin: null, plan: [], kickA: 1, shadow: null, smK: 0,
                  boss: false, mirror: false, hushed: false };
     const rgRnd = () => ((RG.q = (RG.q * 9301 + 49297) % 233280) / 233280);
     const rgEase = (u) => u * u * (3 - 2 * u), rg01 = (v) => Math.max(0, Math.min(1, v));
@@ -93,17 +93,169 @@
     /* (the sitting's own share of the draw: a new page does not begin with the last page's first attempt) */
     const RG_BOOT = Math.floor(((typeof performance !== 'undefined' && performance.timeOrigin) || 0) / 1000) % 9973 * 31;
     /* every lamp as the road itself has it (a game's encounter may have put one out) */
-    function lampsAsRoad() { LAMPS.forEach((Lp, i) => lampSet(i, Lp.s === RS.lampDead ? 'dead' : Lp.s === RS.lampFlick ? 'flick' : 'on')); }
+    function lampsAsRoad() { LAMPS.forEach((Lp, i) => { Lp.gh54 = false; lampSet(i, Lp.s === RS.lampDead ? 'dead' : Lp.s === RS.lampFlick ? 'flick' : 'on'); }); }
 
     /* ---------------------------------------------------------------- the ghosts' bodies, made once under the curtain (the
        pocong is a thing: a bound column moved whole; nothing of it is rigged: masters/v32.0/people/RECORD.md section 7) */
+    /* ================================================================ THE SPIRIT LOOK (his R41, 15 Dec 2026: "The ghosts dont look
+       ghostly or scary enough"). What he was shown were four clean models stood in the scene and lit as the road is: a
+       cream bundle, a khaki uniform, a white dress. Nothing of a ghost is lit as the world is now:
+         - ITS OWN COLD LIGHT, AND LESS OF THE ROAD'S. A shader on its own paint (below): the lamps' light on it is
+           drained of colour, cooled and held down, so it is a darker thing than the living and the orange never
+           warms it; its paint glows from inside in a cold colour, the same in the dark between the lamps as under
+           one, rising through it as smoke does and never quite steady; a pale light runs along its edges as he
+           sees it;
+         - ITS FEET COME OUT OF NOTHING, in a low mist; a cold glow stands behind it and its light lies on the ground
+           under it (the first cut's black smoke could not be seen against a night: build 47's pictures);
+         - EYES seen from far off: two points of light at its face, never smaller than a point the eye can find;
+         - IT MOVES WRONGLY: the people among them are posed a few times a second, as a film with frames missing (the
+           lens stays smooth); a bundle on its way blinks out and is nearer;
+         - THE WORLD ANSWERS IT: a lamp gutters while one stands near it; his own sight chills as one closes on him.
+       A shader patch, sprites and paint: no light is added (v9.4), all of it made here, under the curtain. */
+    /* EACH KIND'S LOOK (a probe may change any number while the game stands: dbg.rails.spirit, so a look is set from
+       pictures at several strengths, never written blind: v24.29). `world`: how much of the road's own light it keeps;
+       `sat`: how much of its colour; `tint`: what that light is turned to; `glow`: its own cold light, given by its
+       paint's brightness to the power `crush` (so folds and hair stay dark); `rim`: the light along its edges as he
+       sees it; `red`: 1 keeps what is painted red red and lets it burn (`redGlow`); `feet`: the metres over which its
+       feet come out of nothing; `foot`: where that begins from the low end of its body's line; `halo`, `mist`, `pool`:
+       the cold glow behind it, the mist at its feet, its light on the ground (each a strength); `eye`... its eyes */
+    const SPIRIT = {
+      pocong:    { world: 0.46, sat: 0.22, tint: [0.72, 0.86, 1.0], glow: [0.20, 0.27, 0.36], crush: 1.5, rim: [0.40, 0.60, 0.80], rimP: 2.4, red: 0, redGlow: [0, 0, 0], feet: 0.46, foot: -0.2,
+                   halo: 0.20, mist: 0.30, pool: 0.20, eye: 0xd8ffe8, eyeAt: null, eyeS: 0.05 },
+      soldier:   { world: 0.34, sat: 0.28, tint: [0.70, 0.84, 1.0], glow: [0.10, 0.14, 0.19], crush: 1.2, rim: [0.42, 0.60, 0.82], rimP: 2.0, red: 0, redGlow: [0, 0, 0], feet: 0.42, foot: 0,
+                   halo: 0.16, mist: 0.30, pool: 0.14, eye: 0, eyeAt: null, eyeS: 0 },
+      pontianak: { world: 0.46, sat: 0.18, tint: [0.76, 0.88, 1.0], glow: [0.24, 0.30, 0.40], crush: 1.7, rim: [0.55, 0.70, 0.92], rimP: 2.2, red: 0, redGlow: [0, 0, 0], feet: 0.55, foot: 0,
+                   halo: 0.22, mist: 0.0, pool: 0.0, eye: 0xff2a14, eyeAt: [0.105, 0.105, 0.031], eyeS: 0.06 },
+      redlady:   { world: 0.42, sat: 0.3, tint: [0.80, 0.84, 0.96], glow: [0.10, 0.12, 0.16], crush: 1.4, rim: [0.45, 0.50, 0.62], rimP: 2.2, red: 1, redGlow: [0.10, 0.007, 0.006], feet: 0.42, foot: 0,
+                   halo: 0.12, mist: 0.26, pool: 0.12, eye: 0, eyeAt: null, eyeS: 0 } };
+    /* THE SPIRIT'S SHADER, laid on each ghost's own paint (a standard, lit material: the patch other chapters make the
+       same way, v28.0's Prai). After the road's lights have been summed and before the picture is written:
+         what the road's light made of it is drained of colour, cooled and held down (`world`): the lamps' orange never
+           warms it, and it is a darker thing than the living;
+         ITS OWN LIGHT is added: its paint seen by a cold light from inside, the same in the dark between the lamps as
+           under one, never quite steady, moving up it as smoke does (a noise of the place, rising);
+         A LIGHT ALONG ITS EDGES as he sees it (where its surface turns from the lens): the pale line a thing not of
+           this light is drawn with. Given by how bright its paint is there: black hair stays black (the first cut
+           turned the lady's and the pontianak's hair grey: build 48's pictures), and what is painted red is edged in
+           its own red, not in milk;
+         ITS FEET COME OUT OF NOTHING: along its own body's line (from `uSpF` up `uSpA`: so a thing that dives or hangs
+           loses its feet, not its face; one that stands, from the ground under it straight up), broken by the same
+           noise. Its body is drawn AFTER the lamps' painted light on the path (render order 3; their pools are 2):
+           build 48's first pictures had a dark patch on the path in the shape of its faded feet, which had written
+           their depth before the lamp's light was laid; and what has faded to nothing is not drawn at all.
+       One program for every ghost (the numbers are uniforms); built under the curtain with the body it is on. */
+    const spiritT = { value: 0 };
+    const SP_GLSL = `uniform float uSpT, uSpK, uSpWorld, uSpSat, uSpCrush, uSpRimP, uSpRed, uSpFeet;
+uniform vec3 uSpTint, uSpGlow, uSpRim, uSpRedGlow, uSpF, uSpA;
+varying vec3 vSw;
+float spH(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(spH(i), spH(i + vec3(1.0, 0.0, 0.0)), f.x), mix(spH(i + vec3(0.0, 1.0, 0.0)), spH(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+             mix(mix(spH(i + vec3(0.0, 0.0, 1.0)), spH(i + vec3(1.0, 0.0, 1.0)), f.x), mix(spH(i + vec3(0.0, 1.0, 1.0)), spH(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }
+`;
+    const SP_MAIN = `{ vec3 spP = diffuseColor.rgb; float spL = dot(spP, vec3(0.2126, 0.7152, 0.0722));
+    float spRd = uSpRed * smoothstep(0.05, 0.28, spP.r - max(spP.g, spP.b));
+    float spWl = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+    vec3 spW = mix(vec3(spWl), outgoingLight, mix(uSpSat, 1.0, spRd)) * mix(uSpTint, vec3(1.0), spRd) * uSpWorld;
+    float spF = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), uSpRimP);
+    float spNz = spN3(vec3(vSw.x * 2.6, vSw.y * 1.9 - uSpT * 0.5, vSw.z * 2.6));
+    vec3 spOwn = mix(uSpGlow * pow(max(spL, 0.0), uSpCrush), spP * uSpRedGlow, spRd);
+    vec3 spRm = mix(uSpRim * mix(0.12, 1.0, smoothstep(0.015, 0.16, spL)), spP * 0.9, spRd);
+    outgoingLight = spW + (spOwn * (0.8 + 0.4 * spNz) + spRm * spF * (0.5 + spNz)) * uSpK;
+    diffuseColor.a *= smoothstep(0.0, 1.0, (dot(vSw - uSpF, uSpA) + (spNz - 0.5) * uSpFeet * 0.8) / uSpFeet);
+    if (diffuseColor.a < 0.02) discard; }
+`;
+    /* (a kind's numbers as uniforms, one set shared by every material of that kind; a ghost's own: where its feet are,
+       which way its body runs, how bright its own light is this instant) */
+    function spiritKind(kind) { const Q = SPIRIT[kind]; if (!Q.U) Q.U = { uSpWorld: { value: 0 }, uSpSat: { value: 0 }, uSpCrush: { value: 1 }, uSpRimP: { value: 2 }, uSpRed: { value: 0 }, uSpFeet: { value: 0.4 },
+        uSpTint: { value: new THREE.Color() }, uSpGlow: { value: new THREE.Color() }, uSpRim: { value: new THREE.Color() }, uSpRedGlow: { value: new THREE.Color() } };
+      const U = Q.U; U.uSpWorld.value = Q.world; U.uSpSat.value = Q.sat; U.uSpCrush.value = Q.crush; U.uSpRimP.value = Q.rimP; U.uSpRed.value = Q.red; U.uSpFeet.value = Q.feet;
+      U.uSpTint.value.setRGB(Q.tint[0], Q.tint[1], Q.tint[2]); U.uSpGlow.value.setRGB(Q.glow[0], Q.glow[1], Q.glow[2]); U.uSpRim.value.setRGB(Q.rim[0], Q.rim[1], Q.rim[2]); U.uSpRedGlow.value.setRGB(Q.redGlow[0], Q.redGlow[1], Q.redGlow[2]);
+      return U; }
+    const spiritOwn = () => ({ uSpF: { value: new THREE.Vector3(0, -99, 0) }, uSpA: { value: new THREE.Vector3(0, 1, 0) }, uSpK: { value: 1 } });
+    function spiritPaint(kind, list, own) { const KU = spiritKind(kind); for (const m of list) { if (!m || m.userData.spirit54) continue; m.userData.spirit54 = 1;
+      if (!m.isMeshStandardMaterial) { console.warn('e5c4: a ghost\'s paint is not a lit standard material (' + m.type + '): its spirit look is not laid'); continue; }
+      m.roughness = Math.max(m.roughness, 0.9); m.metalness = 0; m.envMapIntensity = 0.3;
+      const prev = m.onBeforeCompile, pk = m.customProgramCacheKey;
+      m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
+        const at = '#include <opaque_fragment>', vt = '#include <project_vertex>';
+        if (sh.fragmentShader.indexOf(at) < 0 || sh.vertexShader.indexOf(vt) < 0) { console.warn('e5c4: the spirit look found no line to write at (three changed?)'); return; }
+        Object.assign(sh.uniforms, KU, own, { uSpT: spiritT });
+        sh.vertexShader = 'varying vec3 vSw;\n' + sh.vertexShader.replace(vt, vt + '\n  vSw = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = SP_GLSL + sh.fragmentShader.replace(at, SP_MAIN + at); };
+      m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':spirit54'; };
+      m.needsUpdate = true; } }
+    /* its cold glow, the mist at its feet and its light on the ground (one soft picture, pale at its middle); the point
+       of light an eye is */
+    const haloTex54 = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 2, 64, 64, 63);
+      g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.25, 'rgba(255,255,255,0.5)'); g.addColorStop(0.55, 'rgba(255,255,255,0.16)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    /* (the mist: uneven, sixty soft dabs wider than tall from a stream of its own) */
+    const mistTex54 = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'); let q = 7331; const rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+      for (let i = 0; i < 60; i++) { const px = 128 + (rnd() - 0.5) * 150 * Math.sqrt(rnd()), py = 70 + (rnd() - 0.5) * 44, r = 14 + rnd() * 30, g = x.createRadialGradient(px, py, 0, px, py, r);
+        g.addColorStop(0, 'rgba(255,255,255,' + (0.05 + rnd() * 0.09).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); }
+      const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const eyeTex54 = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0.5, 32, 32, 31);
+      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.16, 'rgba(255,255,255,0.9)'); g.addColorStop(0.4, 'rgba(255,255,255,0.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const poolG54 = new THREE.PlaneGeometry(1, 1); owned.push(poolG54);
+    const SP_COLD = 0x9fc4ee;
+    function spiritMake(G) { const Q = SPIRIT[G.kind]; G.U = G.U || spiritOwn();
+      const mk = (map, color, blend, ro) => { const m = new THREE.SpriteMaterial({ map, color, blending: blend, depthWrite: false, transparent: true, fog: true, opacity: 0 }); mats.push(m);
+        const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = ro; world.add(sp); return sp; };
+      /* [its cold glow behind it, the mist at its feet]; its light on the ground under it */
+      G.au = [mk(haloTex54, G.kind === 'redlady' ? 0xc8607a : SP_COLD, THREE.AdditiveBlending, 1), mk(mistTex54, 0xb9cfe8, THREE.NormalBlending, 6)];
+      /* (the soldier has no head: where it was, a pale breath rises from his collar, again and again) */
+      if (G.kind === 'soldier') G.au.push(mk(mistTex54, 0xd4e4f6, THREE.NormalBlending, 6));
+      { const pmat = new THREE.MeshBasicMaterial({ map: haloTex54, color: G.kind === 'redlady' ? 0xb8566a : SP_COLD, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); mats.push(pmat);
+        const q = new THREE.Mesh(poolG54, pmat); q.rotation.x = -Math.PI / 2; q.renderOrder = 2; q.visible = false; q.frustumCulled = false; world.add(q); G.gp = q; }
+      G.ey = Q.eye ? [mk(eyeTex54, Q.eye, THREE.AdditiveBlending, 7), mk(eyeTex54, Q.eye, THREE.AdditiveBlending, 7)] : null; if (G.ey) for (const sp of G.ey) sp.material.fog = false; G.pm = G.pm || null; }
+    const _spA = new THREE.Vector3(), _spF = new THREE.Vector3(), _spR = new THREE.Vector3(), _spQ = new THREE.Quaternion();
+    /* laid where the ghost now is (the end of ghostPlace): its glow BEHIND it from his eye, so the body is drawn on it;
+       the mist over its feet; its light on the ground under it; its eyes at its face; where its feet come out of
+       nothing; its own light unsteady */
+    function spiritAt(G) {
+      if (!G.au) return;
+      const Q = SPIRIT[G.kind], shown = G.on && G.st !== 'hid' && (G.P ? G.P.group.visible : G.g.visible), k = shown ? (G.fade == null ? 1 : G.fade) : 0, t = RG.t + (G.ph || 0);
+      const ax = G.c1[0] - G.c0[0], ay = G.c1[1] - G.c0[1], az = G.c1[2] - G.c0[2], al = Math.hypot(ax, ay, az) || 1;
+      const mx = (G.c0[0] + G.c1[0]) / 2, my = (G.c0[1] + G.c1[1]) / 2, mz = (G.c0[2] + G.c1[2]) / 2, hgt = Math.max(1.3, Math.min(2.1, al * (G.P ? 1.05 : 1.15)));
+      const ex = yaw.position.x, ez = yaw.position.z, dx = mx - ex, dz = mz - ez, dl = Math.hypot(dx, dz) || 1, bx = dx / dl, bz = dz / dl;
+      /* (its own numbers in its shader: the low end of its body's line and the line's way; its light breathing and catching) */
+      spiritT.value = RG.t;
+      const stood = !!G.P && !G.air, gyy = stood ? gy54(G.d) + (G.y || 0) : 0;
+      { const U = G.U, f0 = Q.foot;
+        if (stood) { U.uSpA.value.set(0, 1, 0); U.uSpF.value.set(G.c0[0], gyy, G.c0[2]); }
+        else { U.uSpA.value.set(ax / al, ay / al, az / al); U.uSpF.value.set(G.c0[0] + ax / al * f0, G.c0[1] + ay / al * f0, G.c0[2] + az / al * f0); }
+        U.uSpK.value = 0.9 + 0.1 * Math.sin(t * 2.3) + 0.16 * Math.sin(t * 17) * Math.sin(t * 5.3 + 1); }
+      const fx = stood ? mx : G.c0[0] + ax / al * Q.foot, fy = stood ? gyy : G.c0[1] + ay / al * Q.foot, fz = stood ? mz : G.c0[2] + az / al * Q.foot, low = fy - (G.air ? -99 : gy54(G.d)) < 0.6;
+      { const sp = G.au[0], on = k > 0.01 && Q.halo > 0; sp.visible = on;
+        if (on) { const sz = hgt * 1.75 * (1 + 0.05 * Math.sin(t * 1.3)); sp.position.set(mx + bx * 0.5, my + 0.1, mz + bz * 0.5); sp.scale.set(sz * 0.8, sz, 1); sp.material.opacity = Q.halo * k * (0.85 + 0.15 * Math.sin(t * 3.1)); } }
+      { const sp = G.au[1], on = k > 0.01 && Q.mist > 0 && low; sp.visible = on;
+        if (on) { sp.position.set(fx - bx * 0.18, fy + 0.2, fz - bz * 0.18); sp.scale.set(hgt * 1.2 * (1 + 0.08 * Math.sin(t * 0.7)), hgt * 0.5, 1); sp.material.rotation = Math.sin(t * 0.4) * 0.1; sp.material.opacity = Q.mist * k; } }
+      { const q = G.gp, on = k > 0.01 && Q.pool > 0 && low; q.visible = on;
+        if (on) { q.position.set(fx, gy54(G.d) + 0.035, fz); const sz = 2.9 * (1 + 0.06 * Math.sin(t * 2.3)); q.scale.set(sz, sz, 1); q.material.opacity = Q.pool * k * (0.8 + 0.2 * Math.sin(t * 17) * Math.sin(t * 5.3 + 1)); } }
+      if (G.au[2]) { const sp = G.au[2], on = k > 0.01; sp.visible = on;
+        if (on) { const u = ((t * 0.42) % 1 + 1) % 1; sp.position.set(G.c1[0], G.c1[1] + 0.06 + 0.3 * u, G.c1[2]); sp.scale.set(0.34 + 0.3 * u, 0.3 + 0.34 * u, 1); sp.material.rotation = 0.6 * Math.sin(t * 0.3); sp.material.opacity = 0.7 * k * Math.sin(Math.PI * u); } }
+      if (G.ey) { let ok = k > 0.01; const E = Q;
+        if (ok && G.P) { const P = G.P; ok = !!(P.ready && P.head && P.headRest);
+          if (ok) { P.head.getWorldPosition(_spA); P.head.getWorldQuaternion(_spQ); _spF.set(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(_spQ).normalize(); _spR.set(_spF.z, 0, -_spF.x).normalize();
+            const A = E.eyeAt; for (let i = 0; i < 2; i++) { const sg = i ? 1 : -1; G.ey[i].position.set(_spA.x + _spF.x * A[1] + _spR.x * A[2] * sg, _spA.y + A[0] + _spF.y * A[1], _spA.z + _spF.z * A[1] + _spR.z * A[2] * sg); } } }
+        else if (ok) { const A = E.eyeAt || [0.035, 0.045, 0.033]; for (let i = 0; i < 2; i++) { _spA.set((i ? 1 : -1) * A[2], RW.pocFace[0] + A[0], RW.pocFace[1] + A[1]); G.g.localToWorld(_spA); G.ey[i].position.copy(_spA); } }
+        const dist = Math.hypot(mx - ex, mz - ez), sz = Math.max(E.eyeS, dist * 0.0042);
+        for (let i = 0; i < 2; i++) { const sp = G.ey[i]; sp.visible = ok; if (ok) { sp.scale.set(sz, sz, 1); sp.material.opacity = k * (0.8 + 0.2 * Math.sin(t * 11 + i)); } } }
+    }
+    function spiritOff(G) { if (G.au) for (const sp of G.au) sp.visible = false; if (G.gp) G.gp.visible = false; if (G.ey) for (const sp of G.ey) sp.visible = false; }
+    /* a take posed a few times a second (frames missing from a film): `n` poses to a second of the take */
+    const stut = (t, n) => Math.round(t * n) / n;
+
     const POCONGS = [];
     /* (the cord a bundle hangs by in a crown, or is let down on: one thin dark line from its knot up into the leaves) */
     const tieG54 = new THREE.CylinderGeometry(0.011, 0.011, 1, 5), tieM54 = B({ color: 0x17120c }); owned.push(tieG54);
     for (let i = 0; i < 4; i++) {
-      const g = stand('w54pocong', 0, -40, 0, 0, { done(m) { m.traverse(q => { if (q.isMesh) { q.frustumCulled = false; for (const mm of [].concat(q.material)) { mm.transparent = true; mm.depthWrite = true; } } }); } });
+      const pm = [], own = spiritOwn(), g = stand('w54pocong', 0, -40, 0, 0, { done(m) { m.traverse(q => { if (q.isMesh) { q.frustumCulled = false; for (const mm of [].concat(q.material)) { mm.transparent = true; mm.depthWrite = true; spiritPaint('pocong', [mm], own); pm.push(mm); } q.renderOrder = 3; } }); } });
       const tie = new THREE.Mesh(tieG54, tieM54); tie.visible = false; tie.frustumCulled = false; world.add(tie);
-      g.visible = false; POCONGS.push({ kind: 'pocong', id: 'p' + i, g, tie, on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, fast: false, from: [0, 0, 0], to: [0, 0, 0], hop: 0 });
+      g.visible = false; POCONGS.push({ kind: 'pocong', id: 'p' + i, g, tie, U: own, on: false, st: 'off', t: 0, s: 0, d: 0, y: 0, lean: 0, fade: 1, fast: false, from: [0, 0, 0], to: [0, 0, 0], hop: 0 });
+      spiritMake(POCONGS[i]); POCONGS[i].pm = pm;
     }
     /* THE THREE THAT ARE PEOPLE of the chapter's own machinery (c_cast.js mkPerson; their files: masters/v32.0/people/
        ghosts.sh): each ONE BODY a copy, its take laid at an exact moment by pose() from the game's own clock (P.rate 0: the
@@ -120,12 +272,12 @@
     const _zgA = new THREE.Vector3(), _zgB = new THREE.Vector3();
     /* a copy's own paint, made its own the first time it is faded (a clone shares its materials: v9.1) */
     function ghostPaint(G) { const out = []; G.P.group.traverse(q => { if (!q.isMesh) return;
-      if (!q.userData.own54) { q.material = Array.isArray(q.material) ? q.material.map(m => m.clone()) : q.material.clone(); q.userData.own54 = 1; for (const m of [].concat(q.material)) { m.transparent = true; mats.push(m); } }
+      if (!q.userData.own54) { q.material = Array.isArray(q.material) ? q.material.map(m => m.clone()) : q.material.clone(); q.userData.own54 = 1; q.renderOrder = 3; for (const m of [].concat(q.material)) { m.transparent = true; mats.push(m); spiritPaint(G.kind, [m], G.U); } }
       for (const m of [].concat(q.material)) out.push(m); }); return out; }
     /* (its paint made its own as the body lands, under the curtain: never at its first fade, in play) */
-    for (const G of SOLDIERS.concat([PONTI, LADY])) whenReady(G.P, () => { ghostPaint(G); });
+    for (const G of SOLDIERS.concat([PONTI, LADY])) { spiritMake(G); whenReady(G.P, () => { G.pm = ghostPaint(G); }); }
     function ghostFade(G, k) { G.fade = k;
-      if (G.P) { if (G.P.ready) for (const m of ghostPaint(G)) m.opacity = k; return; }
+      if (G.P) { if (G.P.ready) { G.pm = ghostPaint(G); for (const m of G.pm) m.opacity = k; } return; }
       const m = G.g.userData.model; if (!m) return; m.traverse(q => { if (q.isMesh) for (const mm of [].concat(q.material)) mm.opacity = k; }); }
     /* A BODY'S HEAD READ IN THE BODY'S OWN FRAME, as its take has it at this moment (after pose()): how far it leads the
        body's own spot (`lead`), which way that lead points from the body's front (`hdir`, to its left), how high it rides
@@ -161,8 +313,8 @@
           const A = GH_AT[G.kind];
           G.c1[0] = _zgA.x; G.c1[1] = _zgA.y; G.c1[2] = _zgA.z;
           G.c0[0] = _zgB.x + (_zgB.x - _zgA.x) * 0.9; G.c0[1] = _zgB.y + (_zgB.y - _zgA.y) * 0.9; G.c0[2] = _zgB.z + (_zgB.z - _zgA.z) * 0.9;
-          G.at[0] = _zgA.x; G.at[1] = _zgA.y + A[0]; G.at[2] = _zgA.z; G.face[0] = _zgA.x; G.face[1] = _zgA.y + A[1]; G.face[2] = _zgA.z; return; }
-        G.c0[0] = x; G.c0[1] = by + 0.2; G.c0[2] = z; G.c1[0] = x; G.c1[1] = by + 1.45; G.c1[2] = z; G.at[0] = x; G.at[1] = by + 1.1; G.at[2] = z; G.face[0] = x; G.face[1] = by + 1.4; G.face[2] = z; return;
+          G.at[0] = _zgA.x; G.at[1] = _zgA.y + A[0]; G.at[2] = _zgA.z; G.face[0] = _zgA.x; G.face[1] = _zgA.y + A[1]; G.face[2] = _zgA.z; spiritAt(G); return; }
+        G.c0[0] = x; G.c0[1] = by + 0.2; G.c0[2] = z; G.c1[0] = x; G.c1[1] = by + 1.45; G.c1[2] = z; G.at[0] = x; G.at[1] = by + 1.1; G.at[2] = z; G.face[0] = x; G.face[1] = by + 1.4; G.face[2] = z; spiritAt(G); return;
       }
       G.g.position.set(x, by, z); G.g.rotation.set(G.lean, ry, 0, 'YXZ');
       /* (the bundle leans about its foot: its face and its middle go with the lean) */
@@ -172,9 +324,10 @@
       G.at[0] = x + sy * mf; G.at[1] = by + mu; G.at[2] = z + cy * mf; G.face[0] = x + sy * ff; G.face[1] = by + fu; G.face[2] = z + cy * ff;
       if (G.tie) { const up = (G.st === 'hangUp' || G.st === 'lower') && G.tieTop != null && G.g.visible; G.tie.visible = up;
         if (up) { const y0 = G.c1[1] + 0.06, len = Math.max(0.05, G.tieTop - y0); G.tie.position.set(G.c1[0], y0 + len / 2, G.c1[2]); G.tie.scale.set(1, len, 1); } }
+      spiritAt(G);
     }
-    function ghostShow(G, on) { if (G.P) { G.P.hidden = !on; G.P.group.visible = on && G.P.ready; } else { G.g.visible = on; if (!on) { G.g.position.y = -40; if (G.tie) G.tie.visible = false; } } }
-    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, turn: 0, tgt: null, idle: false, air: false, ryFix: null, solo: false, bound: false, then: null, dropS: null, vaultTo: null, v: 0, chargeAt: null, goAt: null, dir: null, ring0: 0, stations: false, stn: 0, ph: RG.ghosts.length * 1.7 + RG.t }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); return G; }
+    function ghostShow(G, on) { if (G.P) { G.P.hidden = !on; G.P.group.visible = on && G.P.ready; } else { G.g.visible = on; if (!on) { G.g.position.y = -40; if (G.tie) G.tie.visible = false; } } if (!on) spiritOff(G); }
+    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, turn: 0, tgt: null, idle: false, air: false, ryFix: null, solo: false, bound: false, then: null, dropS: null, vaultTo: null, v: 0, chargeAt: null, goAt: null, dir: null, ring0: 0, stations: false, stn: 0, born: null, blinkAt: null, blink: 0, ph: RG.ghosts.length * 1.7 + RG.t }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); return G; }
     /* (a pocong's entrances, the plan's 9.3.2: hopping in down the path; in from the side, `dTo` the line it comes onto;
        up out of the drain or down from the tree's limb, `y0` where it starts and `drop` its lowering; `lying`, a bundle
        in the road that sits up as he reaches it: the first fast one) */
@@ -321,7 +474,11 @@
            could lean back at all: read in the false alarm's own numbers, 15 Dec 2026) */
         if (air) { const room = ghostGap(G) - ((G.tellAt || RW.tellAt) - 0.35); if (room > 0) ghStep(G, Math.min((len / RW.hopUp) * k * dt, room)); G.y = (G.bound ? 0.52 : RW.hopY) * Math.sin(Math.PI * a); G.lean = 0.16 * Math.sin(Math.PI * a); }
         else { if (G.y > 0) sfx54('u54pochop', 0.7, 0); G.y = 0; G.lean = 0; }
-        if (ghostGap(G) < (G.tellAt || RW.tellAt) && !air) { G.st = 'tell'; G.t = 0; G.y = 0; sfx54('u54poctell', 0.9, 0); }
+        /* (it is not always there: on its way it is gone for a tenth of a second, and a little nearer when it is back) */
+        if (G.blinkAt == null) G.blinkAt = G.t + 1.1 + ((G.ph * 7.3) % 1) * 1.4;
+        if (!G.blink && G.t >= G.blinkAt) { G.blink = G.t + 1e-6; ghostFade(G, 0); }
+        else if (G.blink && G.t - G.blink > 0.1) { G.blink = 0; G.blinkAt = G.t + 1.3 + ((G.t * 3.7 + G.ph) % 1) * 1.6; ghostFade(G, 1); const room = ghostGap(G) - ((G.tellAt || RW.tellAt) + 0.4); if (room > 0.2) ghStep(G, Math.min(0.75, room)); }
+        if (ghostGap(G) < (G.tellAt || RW.tellAt) && !air) { G.st = 'tell'; G.t = 0; G.y = 0; if (G.blink) { G.blink = 0; ghostFade(G, 1); } sfx54('u54poctell', 0.9, 0); }
       } else if (G.st === 'tell') {
         /* it draws itself back before it throws itself: the red ring closes over exactly this long */
         const T = G.fast ? RW.tellFast : RW.tell, u = rg01(G.t / T); G.lean = -0.3 * rgEase(u); G.y = 0.02 * Math.sin(G.t * 40);
@@ -386,20 +543,20 @@
       if (G.st === 'stand') pose(P, 'Shot_and_Fall_Backward', 0.12);           // at attention where he was put, until his encounter sends him
       else if (G.st === 'mark') {
         /* marking time far down the road, his back turned; near enough, he turns and runs */
-        const pc = (P.pace && P.pace.Walking) || RW.march; G.walked += RW.march * dt; pose(P, 'Walking', G.walked / pc, true);
+        const pc = (P.pace && P.pace.Walking) || RW.march; G.walked += RW.march * dt; pose(P, 'Walking', stut(G.walked / pc, 8), true);
         if (gap < (G.goAt || 12)) soldierGo(G);
       }
       else if (G.st === 'rank') { pose(P, 'Shot_and_Fall_Backward', 0.12); if (G.t > 1.2 + G.rank * 0.15) { G.st = 'march'; G.t = 0; } }
       else if (G.st === 'march') {
         /* in step, straight for what he is after (him, or one of the nine: a file across the road at their side) */
-        const pc = (P.pace && P.pace.Walking) || RW.march, v = G.v || RW.march; ghStep(G, v * dt); G.walked += v * dt; pose(P, 'Walking', G.walked / pc, true);
+        const pc = (P.pace && P.pace.Walking) || RW.march, v = G.v || RW.march; ghStep(G, v * dt); G.walked += v * dt; pose(P, 'Walking', stut(G.walked / pc, 8), true);
         if (!G.solo && soldierBusy()) { G.st = 'halt'; G.t = 0; }
         else if ((G.solo || G === soldierLead()) && gap < (G.chargeAt || RW.chargeAt)) soldierGo(G);
       } else if (G.st === 'halt') {
         pose(P, 'Shot_and_Fall_Backward', 0.12);
         if (!soldierBusy() && G === soldierLead() && G.t > 0.4) soldierGo(G);
       } else if (G.st === 'charge') {
-        const pc = (P.pace && P.pace.Running) || RW.run, v = RW.run * (G.runK || 1); ghStep(G, v * dt); G.walked += v * dt; pose(P, 'Running', G.walked / pc, true);
+        const pc = (P.pace && P.pace.Running) || RW.run, v = RW.run * (G.runK || 1); ghStep(G, v * dt); G.walked += v * dt; pose(P, 'Running', stut(G.walked / pc, 11), true);
         if (gap < RW.grabAt) { G.st = 'grab'; G.t = 0;
           /* (the take has already stepped in by its 0.9 s: his own spot goes back by that step, so the body does not jump) */
           pose(P, 'Grab', RW.grabT[0]); ghMeasure(G); ghStep(G, -(G.hipz || 0)); G.from = [G.s, G.d, 0]; }
@@ -436,17 +593,17 @@
       if (G.st === 'perch') {
         /* hung where her encounter put her (over a lamp's head against the sky; low among the banana leaves): she only
            hangs there, her hair moving; then she comes the whole way */
-        G.s = G.home[0]; G.d = G.home[1] + Math.sin(RG.t * 0.9) * 0.12; G.y = G.home[2] + Math.sin(RG.t * 1.3) * 0.1; pose(P, 'Float', RG.t, true);
+        G.s = G.home[0]; G.d = G.home[1] + Math.sin(RG.t * 0.9) * 0.12; G.y = G.home[2] + Math.sin(RG.t * 1.3) * 0.1; pose(P, 'Float', stut(RG.t, 9), true);
         if (G.t > (G.wait || 2)) pontiDive(G);
       } else if (G.st === 'arc') {
         /* a long sweep round him, in his own frame so she keeps her distance as he walks ([ahead, toward the road, up]) */
         const u = rg01(G.t / G.dur), e = rgEase(u), a = G.path, q = (i) => (1 - e) * (1 - e) * a[0][i] + 2 * (1 - e) * e * a[1][i] + e * e * a[2][i];
-        G.s = RG.s - q(0); G.d = RG.d + q(1); G.y = q(2); pose(P, 'Float', RG.t, true);
+        G.s = RG.s - q(0); G.d = RG.d + q(1); G.y = q(2); pose(P, 'Float', stut(RG.t, 9), true);
         if (u >= 1) pontiDive(G);
       } else if (G.st === 'hang') {
         if (G.over) { G.s = RG.s - 8; G.d = Math.sin(RG.t * 0.9) * 0.3; G.y = 4.6 + Math.sin(RG.t * 1.3) * 0.2; }
         else { G.s = RG.s - RW.hang[0]; G.d = G.side * RW.hang[1] + Math.sin(RG.t * 0.9) * 0.4; G.y = RW.hang[2] + Math.sin(RG.t * 1.3) * 0.25; }
-        pose(P, 'Float', RG.t, true);
+        pose(P, 'Float', stut(RG.t, 9), true);
         if (G.t > (G.pass ? 1.4 : 2.4)) pontiDive(G);
       } else if (G.st === 'dive') {
         const T = G.pass ? RW.diveFast : RW.dive, u = rg01(G.t / T), e = u * u * (0.6 + 0.4 * u);
@@ -529,8 +686,23 @@
     function rgFx() {
       const ur = (RG.t - RG.redT) / 0.7, kr = ur >= 0 && ur < 1 ? +(0.85 * (1 - ur) * (1 - 0.5 * ur)).toFixed(3) : 0;
       if (kit && kit.edge && kr !== RG.redK) { RG.redK = kr; kit.edge(kr > 0.004 ? { color: [190, 24, 24], k: kr, secs: 0.01 } : null); }
-      const uc = (RG.t - RG.coldT) / 1.2, kc = uc >= 0 && uc < 1 ? +(0.55 * (1 - uc)).toFixed(3) : 0;
+      /* (R41: HIS SIGHT CHILLS AS ONE CLOSES ON HIM: how near the nearest thing that is after HIM is; and whether
+         anything is landing this instant) */
+      let near = 99, land = 0;
+      for (const G of RG.ghosts) { if (G.idle || (G.tgt && G.tgt.P) || !GH_OPEN[G.kind].includes(G.st)) continue; const dd = Math.hypot(G.s - RG.s, G.d - RG.d); if (dd < near) near = dd;
+        if (G.st === 'strike' || G.st === 'grab' || G.st === 'fall' || (G.st === 'dive' && ghRing(G) > 0.45)) land = 1; }
+      const nk = rg01((5.5 - near) / 4), uc = (RG.t - RG.coldT) / 1.2, kc = +Math.max(uc >= 0 && uc < 1 ? 0.55 * (1 - uc) : 0, Math.round(0.3 * nk * 25) / 25).toFixed(3);
       if (kit && kit.chill && kc !== RG.coldK) { RG.coldK = kc; kit.chill(kc, { secs: 0.01 }); }
+      /* (R42: "some motion blur effect for the dramatic parts": THE PICTURE STREAKS while the lens whips to something,
+         while a thing lands, and as he is hit, and at no other time: the engine's own after-image (the 35th seam), driven
+         from how fast the lens is turning; asked of it only as its share changes) */
+      { const w = Math.hypot(RG.cy.v, RG.cp.v), ku = (RG.t - RG.kickT) / 0.5, hit = ku >= 0 && ku < 1 ? (1 - ku) * (RG.kickA || 1) : 0;
+        const sm = Math.round(Math.max(rg01((w - 1.4) / 5) * 0.62, land * 0.5, hit * 0.6) * 20) / 20;
+        if (sm !== RG.smK) { RG.smK = sm; if (kit && kit.smear) kit.smear(sm, { secs: 0.06 }); } }
+      /* (R41: A LAMP GUTTERS WHILE ONE STANDS NEAR IT, and burns again when it has gone) */
+      for (let i = 0; i < LAMPS.length; i++) { const Lp = LAMPS[i]; if (Lp.st === 'dead' && !Lp.gh54) continue;
+        let by = false; for (const G of RG.ghosts) if (G.on && G.at && G.st !== 'hid' && Math.hypot(G.at[0] - Lp.x, G.at[2] - Lp.z) < 7.5) { by = true; break; }
+        if (by && Lp.st === 'on') { Lp.gh54 = true; lampSet(i, 'flick'); } else if (!by && Lp.gh54) { Lp.gh54 = false; if (Lp.st === 'flick') lampSet(i, 'on'); } }
     }
     function scare(G) {
       RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
@@ -647,16 +819,17 @@
       const ku = (RG.t - RG.kickT) / 0.5, kick = ku >= 0 && ku < 1 ? (1 - ku) * (1 - ku) * (RG.kickA || 1) : 0;
       const portrait = innerHeight > innerWidth;
       /* (the film's means, R33, each a function of the game's clock: THE LOOK BACK over his shoulder once a stretch is
-         cleared, the nine behind him, a second and a half; THE DIP as a lamp dies, his torch going to his feet and coming
-         back up the road; A SLOW CREEP IN of the lens while a ring is red; a hair's kick for each breath; and a long
+         cleared, the nine behind him, a second and a half; THE DIP as a lamp dies, his torch going toward his feet and coming
+         back up the road (a glance of eleven degrees, a second long: at twenty-six, the first cut's, a phone showed only
+         the path for a second while the row vanished: the parade's own picture, build 47); A SLOW CREEP IN of the lens while a ring is red; a hair's kick for each breath; and a long
          lens shows the hand that holds it: a breath's sway, never a bounce) */
       const gu = (RG.t - RG.glanceT) / RN.glance, gl = gu >= 0 && gu < 1 ? Math.pow(Math.sin(Math.PI * gu), 0.7) : 0;
-      const du = (RG.t - RG.dipT) / 1.3, dip = du >= 0 && du < 1 ? Math.sin(Math.PI * du) : 0;
+      const du = (RG.t - RG.dipT) / 1.0, dip = du >= 0 && du < 1 ? Math.sin(Math.PI * du) : 0;
       const tu = (RG.t - RG.tapT) / 0.12, tk = tu >= 0 && tu < 1 ? 1 - tu : 0;
       const zk = Math.max(0.6, RG.cz.x) * (1 + 0.1 * RG.zoomK), fov = 2 * Math.atan(Math.tan((portrait ? 70 : 60) * Math.PI / 360) / zk) * 180 / Math.PI, hand = 0.0022 * zk * (1 - dk);
       return { x: x + sway * Math.cos(face), y: RW.eye + bob, z: z - sway * Math.sin(face),
                yaw: face + RG.cy.x * (1 - dk) * (1 - gl) + RN.glanceYaw * gl + hand * Math.sin(RG.t * 1.7 + 1.3),
-               pitch: (RG.cp.x * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.45 * dip * (1 - dk) + kick * 0.22 + tk * 0.012 + hand * Math.sin(RG.t * 2.3),
+               pitch: (RG.cp.x * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.2 * dip * (1 - dk) + kick * 0.22 + tk * 0.012 + hand * Math.sin(RG.t * 2.3),
                roll: kick * 0.09 * Math.sin(ku * 26) + RG.cr.x * (1 - dk), fov: fov + 4 * gl };
     }
     /* where the objective's box ends on the page, in px (null while it is not shown) */
@@ -666,36 +839,36 @@
     /* the rings over what is coming, and his breath's five marks round the hold (the seam's canvas) */
     function rgMarks() {
       const L = RG.marks; L.length = 0;
-      const ex = yaw.position.x, ez = yaw.position.z;
+      const ex = yaw.position.x, ez = yaw.position.z, T = RG.t, Ww = innerWidth, Hh = innerHeight, hk = Math.max(0.82, Math.min(1.5, Math.min(Ww, Hh) / 390));
+      RG.hk = hk;
+      /* EVERY MARK IS DRAWN BY THE GAME'S OWN HAND (c_zhud.js; his R41): the seam only says where each stands.
+         THE TREE'S LOOK first, under all the rest: its regard coming down from the top of his sight */
+      if (RG.look) { const K = RG.look, st = K.st, u = st === 'warn' ? rg01((T - K.t0) / K.warn) : st === 'held' ? rg01((T - K.t1) / RN.lookHold) : rg01((T - K.t1) / 0.9);
+        L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => H54.look(g, w, h, { st, u, t: T }) }); }
+      /* THE RING ON EACH GHOST: pale while it only stands or hangs, amber as it comes, red and closing as it strikes.
+         Sized by the ANGLE it takes of his sight, so a ring is the same ring at thirty metres and at arm's length (and
+         a far one is never drawn smaller than a finger can find); it flies in as a thing is first seen */
       for (const G of RG.ghosts) { if (!G.at || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G), u = ghRing(G), at = u >= 1 && G.face ? G.face : G.at;
-        /* (sized by the ANGLE each takes of his sight, so a ring is the same ring at ten metres and at arm's length: the
-           closing one from 0.2 of a radian to 0.045, its dot 0.03; the one that is only there no wider than 0.16) */
         const dist = Math.max(0.3, Math.hypot(at[0] - ex, at[1] - RW.eye, at[2] - ez));
-        if (u > 0) { L.push({ at, rm: dist * (0.2 - 0.155 * u), color: '#ff3a2c', w: 4, a: 0.95 }); if (u < 1) L.push({ at, rm: dist * 0.03, color: '#ff3a2c', w: 2, a: 0.9, fill: 0.5 }); }
-        else { const near = gp < 7 || G.st === 'dive' || G.st === 'arc'; L.push({ at, rm: Math.max(Math.min(0.55, dist * 0.16), dist * 0.045), color: near ? '#ffb347' : '#ffffff', w: near ? 3 : 2, a: near ? 0.9 : 0.6 }); }
-        /* (one that is coming and is NOT in his sight: a mark at the edge of the screen on its side, red if its ring is) */
+        if (G.born == null) G.born = T;
+        const near = gp < 7 || G.st === 'dive' || G.st === 'arc', st = u > 0 ? 'red' : near ? 'near' : 'there', age = T - G.born, seed = G.ph || 0;
+        L.push({ at, rm: u > 0 ? dist * 0.2 : Math.max(Math.min(0.55, dist * 0.16), dist * 0.045), draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st, u, t: T, age, seed, k: hk }) });
+        /* (one that is coming and is NOT in his sight: chevrons at the edge of the screen on its side, red if its ring is) */
         if ((u > 0 || !G.idle) && !ghSeen(G)) { const off = angN(Math.atan2(-(at[0] - ex), -(at[2] - ez)) - yaw.rotation.y), pv = Math.atan2(at[1] - RW.eye, Math.hypot(at[0] - ex, at[2] - ez)) - pitch.rotation.x;
           const vf = camera.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * camera.aspect), kx = Math.max(-1, Math.min(1, off / hf)), ky = Math.abs(off) > 1.6 ? 0 : Math.max(-1, Math.min(1, pv / vf));
-          const sx = 0.5 - kx * 0.455, sy = 0.5 - ky * 0.44, col = u > 0 ? '#ff3a2c' : '#ffb347';
-          L.push({ sx, sy, r: 9, color: col, w: 3, a: 0.95, fill: 0.85 }); L.push({ sx, sy, r: 16, color: col, w: 2, a: 0.5 }); } }
-      /* THE NINE AND THEIR NERVE, under the objective: a bar (red when it is nearly gone) and nine marks, one dark for each
-         who has stopped; THE CHANT'S METER, a ring filling at the foot of the screen until the button stands in the
-         middle; THE TREE'S LOOK: a white ring opening down from the top of his sight to the thin ring where it lands */
-      /* (placed by measure: 12 px under the objective's own box where it really stands, read each frame: on a phone that
-         box is one line or two, and a bar set at a share of the screen stood behind it: seen in the game's first
-         pictures, 15 Dec 2026) */
-      { const Ww = innerWidth, Hh = innerHeight, ob = rgObjBox(), py = (ob ? ob + 14 : Hh * (Hh > Ww ? 0.24 : 0.3)) / Hh, bw = Math.min(190, Ww * 0.46);
-        L.push({ sx: 0.5, sy: py, bar: [bw, 8], k: RG.nerve, color: RG.nerve < 0.3 ? '#ff5a3c' : '#ffe08a', a: 0.95 });
-        for (let i = 0; i < 9; i++) { const on = i < 9 - RG.broken; L.push({ sx: 0.5 + (i - 4) * 15 / Ww, sy: py + 16 / Hh, r: 4, color: on ? '#ffe9b0' : '#8a2a1e', w: 1.5, a: on ? 0.95 : 0.85, fill: on ? 0.9 : 0.12 }); }
-        if (RG.chant > 0.01 && RG.chant < 1) { L.push({ sx: 0.5, sy: 0.925, r: 15, color: '#3a3320', w: 4, a: 0.7 }); L.push({ sx: 0.5, sy: 0.925, r: 15, k: RG.chant, color: '#ffd76a', w: 4, a: 0.95 }); }
-        if (RG.look) { const K = RG.look, u = rg01((RG.t - K.t0) / K.warn), R1 = Hh * 0.6;
-          if (K.st === 'warn') { L.push({ sx: 0.5, sy: -0.08, r: R1, color: '#ffffff', w: 1.5, a: 0.4 }); L.push({ sx: 0.5, sy: -0.08, r: Hh * 0.1 + (R1 - Hh * 0.1) * u, color: '#ffffff', w: 5 + 3 * u, a: 0.55 + 0.4 * u }); }
-          else if (K.st === 'held') L.push({ sx: 0.5, sy: -0.08, r: R1, color: '#ffffff', w: 7, a: 0.9 * (1 - rg01((RG.t - K.t1) / RN.lookHold)) });
-          else L.push({ sx: 0.5, sy: -0.08, r: R1, color: '#ff3a2c', w: 9, a: 0.9 * (1 - rg01((RG.t - K.t1) / 0.9)) }); } }
+          const sx = 0.5 - kx * 0.45, sy = 0.5 - ky * 0.43, ang = Math.atan2((sy - 0.5) * Hh, (sx - 0.5) * Ww), red = u > 0;
+          L.push({ sx, sy, r: 1, draw: (g, x, y) => H54.edge(g, x, y, ang, { red, t: T }) }); } }
+      /* THE NINE AND THEIR NERVE: a plate of dark glass under the objective (placed by measure: 10 px under the
+         objective's own box where it really stands, read each frame: on a phone that box is one line or two); THE CHANT
+         GATHERING at the screen's foot until its button stands in the middle */
+      { const ob = rgObjBox(), top = ob ? ob + 10 : Hh * (Hh > Ww ? 0.22 : 0.28), nerve = RG.nerve, broken = RG.broken, pw = Math.min(236, Ww * 0.6);
+        L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: (g, x, y) => H54.nine(g, x, y, { nerve, broken, t: T, w: pw, label: W.rgNine }) });
+        if (RG.chant > 0.01 && RG.chant < 1) { const k = RG.chant; L.push({ sx: 0.5, sy: 0.915, r: 17, draw: (g, x, y, r) => H54.chant(g, x, y, r, k, T, W.rgChantLbl) }); } }
       if (RG.boss) bossMarks(L);
-      const S = kit.railsState(), H = S && S.holdAt;
-      if (H) for (let i = 0; i < RW.breath; i++) { const a = (-150 + 30 * i) * Math.PI / 180, R = H[2] + 20, on = i < RG.breath;
-        L.push({ sx: (H[0] + R * Math.cos(a)) / innerWidth, sy: (H[1] + R * Math.sin(a)) / innerHeight, r: 7, color: '#ffe08a', w: 2, a: on ? 1 : 0.35, fill: on ? 1 : 0 }); }
+      /* HIS BREATH: five beads of gold over the hold; the next one seen coming back while his eyes are down */
+      const S = kit.railsState(), Hd = S && S.holdAt;
+      if (Hd) { const n = RG.breath, part = RG.held && RG.breath < RW.breath ? RG.refT / RW.refill : 0;
+        L.push({ sx: Hd[0] / Ww, sy: Hd[1] / Hh, r: Hd[2], draw: (g, x, y, r) => H54.breath(g, x, y, r, { n, of: RW.breath, part, t: T }) }); }
       kit.railsMarks(L);
     }
     /* ================================================================ THE ENTRANCES (the plan's 9.3.3b; his R38 to R40): each a
@@ -1022,7 +1195,7 @@
       /* (a Continue lands under the card: asked again on the chapter's clock until play has him) */
       const open = () => { if (!live(run) || !RB.on) return; if (getState() !== 'play') { after(0.1, open); return; }
         if (kit && kit.losePoint) kit.losePoint();
-        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
+        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', icon: 'eye', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
         if (!ok) { console.warn('e5c4: the rails would not open under the tree (state ' + getState() + ')'); RG.on = false; RB.on = false; turnBegin(); return; }
         play.busy = false; rgCall(W.rgBlowCall); };
       after(0.05, open);
@@ -1108,13 +1281,13 @@
     }
     /* the rings under the tree: on each pale light (dim and small while it is too high to blow; amber on the lower half;
        red, and closing, as it reaches him; red and steady while it holds him), and on each runner's tip */
-    function bossMarks(L) { const ex = yaw.position.x, ez = yaw.position.z;
-      if (RB.ph === 1) for (const S of RB.strands) { if (S.st !== 'slide' && S.st !== 'tight') continue; const dist = Math.max(0.3, Math.hypot(S.at[0] - ex, S.at[1] - RW.eye, S.at[2] - ez));
-        if (S.st === 'tight') L.push({ at: S.at, rm: dist * 0.05, color: '#ff3a2c', w: 4, a: 0.95 });
-        else if (S.u < 0.5) L.push({ at: S.at, rm: dist * 0.03, color: '#ffffff', w: 1.5, a: 0.35 });
-        else { const u = rg01((S.u - 0.72) / 0.28); if (u > 0) L.push({ at: S.at, rm: dist * (0.15 - 0.105 * u), color: '#ff3a2c', w: 4, a: 0.95 }); else L.push({ at: S.at, rm: dist * 0.075, color: '#ffb347', w: 3, a: 0.9 }); } }
-      else for (const Q of RB.runners) { if (!Q.on) continue; const dist = Math.max(0.3, Math.hypot(Q.tip[0] - ex, Q.tip[1] - RW.eye, Q.tip[2] - ez)), u = rg01((Q.u - 0.62) / 0.38);
-        if (u > 0) L.push({ at: Q.tip, rm: dist * (0.16 - 0.11 * u), color: '#ff3a2c', w: 4, a: 0.95 }); else L.push({ at: Q.tip, rm: dist * 0.08, color: '#ffb347', w: 3, a: 0.9 }); } }
+    function bossMarks(L) { const ex = yaw.position.x, ez = yaw.position.z, T = RG.t;
+      if (RB.ph === 1) for (const S of RB.strands) { if (S.st !== 'slide' && S.st !== 'tight') continue; const dist = Math.max(0.3, Math.hypot(S.at[0] - ex, S.at[1] - RW.eye, S.at[2] - ez)), seed = S.i * 1.3;
+        if (S.st === 'tight') L.push({ at: S.at, rm: dist * 0.11, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: 'red', u: 0.72, t: T, seed, k: RG.hk || 1 }) });
+        else if (S.u < 0.5) L.push({ at: S.at, rm: dist * 0.03, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: 'there', t: T, seed, a: 0.45, free: true }) });
+        else { const u = rg01((S.u - 0.72) / 0.28); L.push({ at: S.at, rm: u > 0 ? dist * 0.15 : dist * 0.075, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1 }) }); } }
+      else for (const Q of RB.runners) { if (!Q.on) continue; const dist = Math.max(0.3, Math.hypot(Q.tip[0] - ex, Q.tip[1] - RW.eye, Q.tip[2] - ez)), u = rg01((Q.u - 0.62) / 0.38), seed = Q.i;
+        L.push({ at: Q.tip, rm: u > 0 ? dist * 0.16 : dist * 0.08, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1 }) }); } }
     /* THE FIGHT'S END: the picture holds (its strands still on him: the question is asked under them), the rails closed,
        the mark the question's with how many of the nine had stopped */
     function bossEnd() {
@@ -1167,7 +1340,9 @@
                     /* (R38 to R40: one entrance fired alone where he stands; the draw pinned; he and the nine put at a place of the road; the lens and the plan read) */
                     beat(name) { const Bt = BEATS[name]; if (!Bt) return Object.keys(BEATS); Bt.go(); return name; }, seed(n) { RG.seedPin = n == null ? null : +n; return RG.seedPin; },
                     go(s) { RG.s = s; RG.v = 0; folSet(LINE.back, s + 2.4, 1); leadSet(s, -1); for (const F of FOL) { const [x, z] = roadPos(F.s, F.d); put(F.P, x, z, faceOut(F.s), 0); } return s; },
-                    cam: () => [+RG.cy.x.toFixed(3), +RG.cp.x.toFixed(3), +RG.cz.x.toFixed(3)], RB, BN, plan: () => RG.plan.map(w => [w.st, +w.s.toFixed(1), w.name, w.side]),
+                    cam: () => [+RG.cy.x.toFixed(3), +RG.cp.x.toFixed(3), +RG.cz.x.toFixed(3)], RB, BN,
+                    /* (R41: a kind's look changed while the game stands, so each number is set from pictures at several strengths) */
+                    spirit(kind, o) { const Q = SPIRIT[kind]; if (!Q) return Object.keys(SPIRIT); if (o) { Object.assign(Q, o); spiritKind(kind); } const out = {}; for (const k in Q) if (k !== 'U') out[k] = Q[k]; return out; }, plan: () => RG.plan.map(w => [w.st, +w.s.toFixed(1), w.name, w.side]),
                     eyes(down) { RG.held = !!down; RG.downK = down ? 1 : 0; return RG.downK; }, people: () => ({ SOLDIERS, PONTI, LADY, POCONGS }), RW, RG };
     /* THE GAME BEGUN: at the stretch the mark names (a Continue, a Retry: `st2,bk1` is the third stretch with one of the
        nine stopped; none: the stair's foot), the lamps as that stretch finds them, the nine behind him. Before the
@@ -1193,7 +1368,7 @@
       const run = play.run;
       const open = () => { if (!live(run) || !RG.on) return;
         if (kit && kit.losePoint) kit.losePoint();
-        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
+        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', icon: 'eye', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
         if (!ok) { console.warn('e5c4: the rails would not open (state ' + getState() + ')'); RG.on = false; }
         play.busy = false; };
       const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
@@ -1204,7 +1379,7 @@
         else open(); };
       start();
     }
-    function rgSightBack() { if (kit && kit.edge) kit.edge(null); if (kit && kit.chill) kit.chill(0, { secs: 0.2 }); RG.redK = 0; RG.coldK = 0; RG.redT = -9; RG.coldT = -9; }
+    function rgSightBack() { if (kit && kit.edge) kit.edge(null); if (kit && kit.chill) kit.chill(0, { secs: 0.2 }); if (kit && kit.smear) kit.smear(0, { secs: 0.1 }); RG.redK = 0; RG.coldK = 0; RG.smK = 0; RG.redT = -9; RG.coldT = -9; }
     function rgEnd() {
       RG.ended = true; rgSightBack();
       if (kit) { kit.railsMarks(null); kit.rails(null); kit.objective(null); }
@@ -1227,7 +1402,7 @@
       if (kit && kit.railsState && kit.railsState().on) { kit.railsMarks(null); kit.rails(null, { back: true }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
-      if (RG.redK || RG.coldK) rgSightBack();
+      if (RG.redK || RG.coldK || RG.smK) rgSightBack();
       RG.on = false; RG.ended = false; RG.held = false; RG.downK = 0; RG.failed = false; RG.loseWait = false; RG.look = null; RG.fx.length = 0;
       RG.due.length = 0; RG.hushed = false; RG.shadow = null; if (shadowQ) shadowQ.visible = false; RG.cam.sub = null; RG.camHold = null;
       chantBtn();

@@ -3631,6 +3631,26 @@ K.railsMarks = await tagCheckSrc('railsMarks', `
   kit.railsMarks(null); await frames(3);
   R.cleared = E.rails().drawn === 0;
   return R;`);
+/* (v32.0, R41: A MARK MAY PAINT ITSELF. One with `draw` is handed the seam's context where it stands: it fills a square
+   of blue 20 px either side of the screen's middle, and blue is read there; the canvas's own state is put back after it
+   (the plain ring listed after it is drawn in ITS colour, not the painter's); a painter that throws costs only its own
+   mark (the ring is still drawn); and a mark without `draw` is drawn exactly as before (the checks above) */
+K.railsMarksDraw = await tagCheckSrc('railsMarksDraw', `
+  const R = {}, W = innerWidth, H = innerHeight; let got = null, calls = 0;
+  R.set = kit.railsMarks([{ sx: 0.5, sy: 0.5, r: 33, draw(g, x, y, r, w, h) { calls++; got = [x, y, r, w, h]; g.fillStyle = '#0000ff'; g.globalAlpha = 1; g.lineWidth = 31; g.fillRect(x - 20, y - 20, 40, 40); } },
+                         { sx: 0.5, sy: 0.5, r: 5, draw() { throw new Error('a painter that throws'); } },
+                         { sx: 0.5, sy: 0.8, r: 40, color: '#00ff00', w: 6 }]) === true;
+  await frames(3);
+  const c = document.getElementById('railsFx'), k = c.width / W, g2 = c.getContext('2d');
+  const px = (x, y) => Array.from(g2.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data);
+  const mid = px(W / 2, H / 2), ring = px(W / 2 + 40, H * 0.8), inRing = px(W / 2, H * 0.8);
+  R.called = calls >= 1; R.where = !!got && Math.abs(got[0] - W / 2) < 0.6 && Math.abs(got[1] - H / 2) < 0.6 && got[2] === 33 && got[3] === W && got[4] === H;
+  R.painted = mid[2] > 200 && mid[0] < 40 && mid[1] < 40 && mid[3] > 200;
+  R.stateBack = ring[1] > 200 && ring[2] < 60 && ring[3] > 200 && inRing[3] === 0;
+  R.counted = E.rails().drawn === 3;
+  kit.railsMarks(null); await frames(3);
+  R.cleared = E.rails().drawn === 0;
+  return R;`);
 /* (v32.0: the marks' gauges. A bar 200 x 16 px at the screen's middle, three fifths filled in red: red inside its
    filled part, the dark ground past it, nothing beside it; a ring with k 0.25 is drawn from its top to its right and not
    on its left) */
