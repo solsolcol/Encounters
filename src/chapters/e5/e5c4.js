@@ -85,69 +85,69 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 265 of 351 MEASURED from their takes; the other 86 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 351 of 351 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv54o1': 4.57, 'zv54o2': 1.37, 'zv54o3': 3.53, 'zv54o4': 7.77, 'zv54i1': 3.21, 'zv54i2': 1.37, 'zv54i3': 7.05,
     'zv54i4': 2.41, 'zv54i5': 3.85, 'zv54i6': 3.61, 'zv54i7': 3.93, 'zv54i8': 8.09, 'zv54i9': 2.17, 'zv54i10': 1.85,
-    'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54b9': 5.29, 'zv54t1': 5.45, 'zv54A': 4.35,
-    'zv54B': 5.65, 'zv54C': 5.22, 'zv54D': 5.22, 'zv54A1': 1.74, 'zv54A2': 2.17, 'zv54A3': 0.87, 'zv54A4': 9.13,
-    'zv54A5': 5.65, 'zv54A6': 5.65, 'zv54A7': 3.04, 'zv54A8': 5.65, 'zv54A9': 7.83, 'zv54A10': 0.87,
-    'zv54A11': 2.61, 'zv54A12': 6.09, 'zv54A13': 10.43, 'zv54A14': 7.39, 'zv54B1': 2.61, 'zv54B2': 3.04,
-    'zv54B3': 6.96, 'zv54B4': 3.48, 'zv54B5': 1.3, 'zv54B6': 6.09, 'zv54B7': 8.26, 'zv54B8': 15.22, 'zv54B9': 2.17,
-    'zv54B10': 3.48, 'zv54C1': 2.17, 'zv54C2': 0.87, 'zv54C3': 3.91, 'zv54C4': 7.83, 'zv54C5': 10.87,
-    'zv54C6': 3.04, 'zv54C7': 14.78, 'zv54C8': 6.09, 'zv54C9': 9.13, 'zv54D1': 5.22, 'zv54D2': 2.17, 'zv54D3': 8.26,
-    'zv54D4': 3.04, 'zv54D5': 2.17, 'zv54D6': 8.26, 'zv54D7': 8.26, 'zv54D8': 9.13, 'zv54D9': 5.22, 'zv54g1': 4.25,
-    'zv54g2': 3.77, 'zv54g3': 4.17, 'zv54g4': 2.25, 'zv54g5': 5.37, 'zv54g6': 5.29, 'zv54g7': 3.93, 'zv54g8': 2.89,
-    'zv54g9': 1.29, 'zv54g10': 1.69, 'zv54g11': 2.33, 'zv54g12': 1.61, 'zv54g13': 1.91, 'zv54g14': 2.33,
-    'zv54g15': 3.13, 'zv54g16': 1.93, 'zv54g17': 0.97, 'zv54g18': 2.09, 'zv54g19': 0.97, 'zv54g20': 1.09,
-    'zv54g21': 1.21, 'zv54g22': 0.73, 'zv54g23': 1.77, 'zv54g24': 1.37, 'zv54g25': 1.77, 'zv54g26': 1.05,
-    'zv54g27': 1.29, 'zv54g28': 1.51, 'zv54g29': 1.53, 'zv54g30': 2.41, 'zv54g31': 2.17, 'zv54g32': 2.33,
-    'zv54g33': 2.73, 'zv54g34': 1.29, 'zv54g35': 1.53, 'zv54g36': 1.93, 'zv54g37': 1.77, 'zv54g38': 1.93,
-    'zv54g39': 2.41, 'zv54g40': 2.09, 'zv54g41': 1.43, 'zv54g42': 2.33, 'zv54g43': 1.85, 'zv54g44': 3.29,
-    'zv54g45': 2.73, 'zv54g46': 1.13, 'zv54g47': 3.37, 'zv54g48': 2.49, 'zv54g49': 2.81, 'zv54g50': 2.73,
-    'zv54g51': 2.41, 'zv54g52': 2.25, 'zv54g53': 1.21, 'zv54g54': 1.29, 'zv54g55': 2.09, 'zv54g56': 2.49,
-    'zv54g57': 2.81, 'zv54g58': 1.85, 'zv54g59': 2.61, 'zv54g60': 3.05, 'zv54g61': 2.89, 'zv54g62': 2.89,
-    'zv54g63': 2.09, 'zv54g64': 3.45, 'zv54g65': 2.81, 'zv54g66': 2.81, 'zv54g67': 2.57, 'zv54g68': 2.01,
-    'zv54g69': 2.17, 'zv54g70': 2.89, 'zv54g71': 1.85, 'zv54g72': 1.61, 'zv54g73': 1.84, 'zv54g74': 2.89,
-    'zv54g75': 1.69, 'zv54g76': 2.89, 'zv54g77': 2.81, 'zv54g78': 2.73, 'zv54g79': 3.21, 'zv54g80': 2.41,
-    'zv54g81': 1.61, 'zv54g82': 1.45, 'zv54g83': 2.89, 'zv54g84': 3.21, 'zv54g85': 3.21, 'zv54g86': 3.37,
-    'zv54g87': 2.81, 'zv54g88': 1.85, 'zv54g89': 2.33, 'zv54g90': 1.21, 'zv54g91': 4.41, 'zv54g92': 4.17,
-    'zv54g93': 5.53, 'zv54g94': 4.01, 'zv54g95': 5.37, 'zv54g96': 3.69, 'zv54g97': 6.01, 'zv54g98': 5.37,
-    'zv54g99': 4.81, 'zv54g100': 5.37, 'zv54x1': 2.65, 'zv54x2': 3.69, 'zv54x3': 1.13, 'zv54x4': 1.53,
-    'zv54x5': 1.85, 'zv54x6': 1.45, 'zv54x7': 2.49, 'zv54x8': 2.57, 'zv54x9': 1.45, 'zv54x10': 2.97,
-    'zv54x11': 2.65, 'zv54x12': 2.97, 'zv54x13': 1.53, 'zv54x14': 3.05, 'zv54u1': 1.69, 'zv54u2': 1.21,
-    'zv54u3': 1.13, 'zv54u4': 2.09, 'zv54u5': 1.45, 'zv54u6': 0.81, 'zv54u7': 2.73, 'zv54u8': 2.25,
+    'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54b9': 5.29, 'zv54t1': 5.45, 'zv54A': 4.41,
+    'zv54B': 3.77, 'zv54C': 3.77, 'zv54D': 3.53, 'zv54A1': 1.85, 'zv54A2': 2.97, 'zv54A3': 1.37, 'zv54A4': 10.17,
+    'zv54A5': 7.05, 'zv54A6': 4.41, 'zv54A7': 3.21, 'zv54A8': 4.73, 'zv54A9': 5.69, 'zv54A10': 0.87,
+    'zv54A11': 2.33, 'zv54A12': 6.55, 'zv54A13': 9.93, 'zv54A14': 9.37, 'zv54B1': 2.33, 'zv54B2': 2.73,
+    'zv54B3': 5.13, 'zv54B4': 3.93, 'zv54B5': 1.13, 'zv54B6': 7.51, 'zv54B7': 7.29, 'zv54B8': 12.09, 'zv54B9': 2.73,
+    'zv54B10': 2.65, 'zv54C1': 1.77, 'zv54C2': 1.05, 'zv54C3': 5.53, 'zv54C4': 7.37, 'zv54C5': 8.41, 'zv54C6': 3.37,
+    'zv54C7': 16.57, 'zv54C8': 6.09, 'zv54C9': 6.89, 'zv54D1': 5.77, 'zv54D2': 2.97, 'zv54D3': 6.17, 'zv54D4': 2.01,
+    'zv54D5': 2.97, 'zv54D6': 5.29, 'zv54D7': 6.09, 'zv54D8': 11.93, 'zv54D9': 3.21, 'zv54g1': 4.25, 'zv54g2': 3.77,
+    'zv54g3': 4.17, 'zv54g4': 2.25, 'zv54g5': 5.37, 'zv54g6': 5.29, 'zv54g7': 3.93, 'zv54g8': 2.89, 'zv54g9': 1.29,
+    'zv54g10': 1.69, 'zv54g11': 2.33, 'zv54g12': 1.61, 'zv54g13': 1.91, 'zv54g14': 2.33, 'zv54g15': 3.13,
+    'zv54g16': 1.93, 'zv54g17': 0.97, 'zv54g18': 2.09, 'zv54g19': 0.97, 'zv54g20': 1.09, 'zv54g21': 1.21,
+    'zv54g22': 0.73, 'zv54g23': 1.77, 'zv54g24': 1.37, 'zv54g25': 1.77, 'zv54g26': 1.05, 'zv54g27': 1.29,
+    'zv54g28': 1.51, 'zv54g29': 1.53, 'zv54g30': 2.41, 'zv54g31': 2.17, 'zv54g32': 2.33, 'zv54g33': 2.73,
+    'zv54g34': 1.29, 'zv54g35': 1.53, 'zv54g36': 1.93, 'zv54g37': 1.77, 'zv54g38': 1.93, 'zv54g39': 2.41,
+    'zv54g40': 2.09, 'zv54g41': 1.43, 'zv54g42': 2.33, 'zv54g43': 1.85, 'zv54g44': 3.29, 'zv54g45': 2.73,
+    'zv54g46': 1.13, 'zv54g47': 3.37, 'zv54g48': 2.49, 'zv54g49': 2.81, 'zv54g50': 2.73, 'zv54g51': 2.41,
+    'zv54g52': 2.25, 'zv54g53': 1.21, 'zv54g54': 1.29, 'zv54g55': 2.09, 'zv54g56': 2.49, 'zv54g57': 2.81,
+    'zv54g58': 1.85, 'zv54g59': 2.61, 'zv54g60': 3.05, 'zv54g61': 2.89, 'zv54g62': 2.89, 'zv54g63': 2.09,
+    'zv54g64': 3.45, 'zv54g65': 2.81, 'zv54g66': 2.81, 'zv54g67': 2.57, 'zv54g68': 2.01, 'zv54g69': 2.17,
+    'zv54g70': 2.89, 'zv54g71': 1.85, 'zv54g72': 1.61, 'zv54g73': 1.84, 'zv54g74': 2.89, 'zv54g75': 1.69,
+    'zv54g76': 2.89, 'zv54g77': 2.81, 'zv54g78': 2.73, 'zv54g79': 3.21, 'zv54g80': 2.41, 'zv54g81': 1.61,
+    'zv54g82': 1.45, 'zv54g83': 2.89, 'zv54g84': 3.21, 'zv54g85': 3.21, 'zv54g86': 3.37, 'zv54g87': 2.81,
+    'zv54g88': 1.85, 'zv54g89': 2.33, 'zv54g90': 1.21, 'zv54g91': 4.41, 'zv54g92': 4.17, 'zv54g93': 5.53,
+    'zv54g94': 4.01, 'zv54g95': 5.37, 'zv54g96': 3.69, 'zv54g97': 6.01, 'zv54g98': 5.37, 'zv54g99': 4.81,
+    'zv54g100': 5.37, 'zv54x1': 2.65, 'zv54x2': 3.69, 'zv54x3': 1.13, 'zv54x4': 1.53, 'zv54x5': 1.85,
+    'zv54x6': 1.45, 'zv54x7': 2.49, 'zv54x8': 2.57, 'zv54x9': 1.45, 'zv54x10': 2.97, 'zv54x11': 2.65,
+    'zv54x12': 2.97, 'zv54x13': 1.53, 'zv54x14': 3.05, 'zv54u1': 1.69, 'zv54u2': 1.21, 'zv54u3': 1.13,
+    'zv54u4': 2.09, 'zv54u5': 1.45, 'zv54u6': 0.81, 'zv54u7': 2.73, 'zv54u8': 2.25,
     /* Ryan */
-    'ry54o1': 2.57, 'ry54o2': 1.67, 'ry54i1': 2.5, 'ry54t1': 3.26, 'ry54A1': 0.87, 'ry54A2': 2.17, 'ry54A3': 0.87,
-    'ry54A4': 3.04, 'ry54A5': 1.3, 'ry54A6': 3.91, 'ry54A7': 1.3, 'ry54B1': 0.43, 'ry54C1': 3.48, 'ry54C2': 5.65,
-    'ry54C3': 1.74, 'ry54C4': 0.87, 'ry54D1': 3.48, 'ry54D2': 1.74, 'ry54D3': 5.22, 'ry54x1': 3.61, 'ry54x2': 2.01,
+    'ry54o1': 2.57, 'ry54o2': 1.67, 'ry54i1': 2.5, 'ry54t1': 3.26, 'ry54A1': 1.44, 'ry54A2': 2.91, 'ry54A3': 1.65,
+    'ry54A4': 4.17, 'ry54A5': 1.27, 'ry54A6': 2.92, 'ry54A7': 1.56, 'ry54B1': 1.29, 'ry54C1': 4.48, 'ry54C2': 6.41,
+    'ry54C3': 1.61, 'ry54C4': 1.85, 'ry54D1': 3.19, 'ry54D2': 1.99, 'ry54D3': 4.17, 'ry54x1': 3.61, 'ry54x2': 2.01,
     'ry54x3': 3.45, 'ry54x4': 2.23, 'ry54x5': 2.45, 'ry54x6': 2.08, 'ry54x7': 2.17, 'ry54x8': 3.47,
     /* Jason */
     'js54o1': 3.47, 'js54o2': 3.77, 'js54o3': 3.81, 'js54o4': 2.55, 'js54i1': 2.8, 'js54f1': 2.49, 'js54f2': 1.88,
-    'js54f3': 1.63, 'js54A1': 2.61, 'js54B1': 0.87, 'js54C1': 1.3, 'js54C2': 3.04, 'js54D1': 1.3, 'js54D2': 3.04,
+    'js54f3': 1.63, 'js54A1': 2.47, 'js54B1': 1.39, 'js54C1': 1.71, 'js54C2': 3.01, 'js54D1': 1.88, 'js54D2': 2.43,
     'js54g1': 2.93, 'js54g2': 3.75, 'js54g3': 2.43, 'js54g4': 4.1, 'js54g5': 3, 'js54g6': 3.49, 'js54g7': 3.4,
     'js54g8': 3.06, 'js54x1': 2.67, 'js54x2': 2.61, 'js54c1': 1.35, 'js54c2': 1.74,
     /* Auntie Lily */
-    'ly54o1': 4.84, 'ly54o2': 4.73, 'ly54o3': 7.05, 'ly54o4': 2.37, 'ly54i1': 1.93, 'ly54f1': 0.95, 'ly54A1': 1.3,
-    'ly54A2': 6.52, 'ly54A3': 3.91, 'ly54B1': 2.17, 'ly54B2': 5.22, 'ly54C1': 0.87, 'ly54C2': 5.65, 'ly54D1': 3.04,
-    'ly54D2': 1.3, 'ly54g1': 2.48, 'ly54g2': 3.07, 'ly54g3': 2.46, 'ly54g4': 3.12, 'ly54g5': 3.27, 'ly54g6': 2.75,
+    'ly54o1': 4.84, 'ly54o2': 4.73, 'ly54o3': 7.05, 'ly54o4': 2.37, 'ly54i1': 1.93, 'ly54f1': 0.95, 'ly54A1': 1.95,
+    'ly54A2': 7.38, 'ly54A3': 3.64, 'ly54B1': 3.07, 'ly54B2': 4.8, 'ly54C1': 1.51, 'ly54C2': 5.26, 'ly54D1': 3.24,
+    'ly54D2': 1.92, 'ly54g1': 2.48, 'ly54g2': 3.07, 'ly54g3': 2.46, 'ly54g4': 3.12, 'ly54g5': 3.27, 'ly54g6': 2.75,
     'ly54g7': 3.33, 'ly54g8': 2.89, 'ly54x1': 2.23, 'ly54x2': 3.9, 'ly54c1': 1.47,
     /* Desmond */
     'ds54o1': 4.41, 'ds54o2': 2.46, 'ds54i1': 1.36, 'ds54i2': 3.21, 'ds54f1': 2.41, 'ds54A1': 3.48, 'ds54g1': 2.66,
     'ds54g2': 3.71, 'ds54g3': 2.68, 'ds54g4': 3.48, 'ds54g5': 2.47, 'ds54g6': 2.68, 'ds54g7': 3.54, 'ds54g8': 3.61,
     'ds54x1': 3, 'ds54x2': 2.12, 'ds54c1': 2.39,
     /* Uncle Benny */
-    'bn54o1': 4.88, 'bn54i1': 2.27, 'bn54f1': 6.01, 'bn54B1': 2.61, 'bn54D1': 1.3, 'bn54g1': 3.85, 'bn54g2': 4.25,
+    'bn54o1': 4.88, 'bn54i1': 2.27, 'bn54f1': 6.01, 'bn54B1': 2.39, 'bn54D1': 1.8, 'bn54g1': 3.85, 'bn54g2': 4.25,
     'bn54g3': 3.93, 'bn54g4': 4.41, 'bn54g5': 3.78, 'bn54g6': 3.85, 'bn54g7': 3.21, 'bn54g8': 2.32, 'bn54g9': 3.14,
     'bn54g10': 3.13, 'bn54g11': 3.14, 'bn54g12': 2.94, 'bn54x1': 2.47, 'bn54x2': 2.57, 'bn54c1': 1.21,
     'bn54c2': 0.91,
     /* Auntie Rose */
-    'rs54o1': 3.45, 'rs54i1': 0.74, 'rs54i2': 2.81, 'rs54f1': 3.21, 'rs54B1': 2.61, 'rs54B2': 2.17, 'rs54B3': 3.91,
-    'rs54C1': 1.74, 'rs54D1': 0.43, 'rs54g1': 2.93, 'rs54g2': 2.59, 'rs54g3': 3.59, 'rs54g4': 3.47, 'rs54g5': 2.27,
+    'rs54o1': 3.45, 'rs54i1': 0.74, 'rs54i2': 2.81, 'rs54f1': 3.21, 'rs54B1': 2.44, 'rs54B2': 2.37, 'rs54B3': 5.59,
+    'rs54C1': 1.53, 'rs54D1': 1.34, 'rs54g1': 2.93, 'rs54g2': 2.59, 'rs54g3': 3.59, 'rs54g4': 3.47, 'rs54g5': 2.27,
     'rs54g6': 3.7, 'rs54g7': 2.6, 'rs54g8': 4.13, 'rs54g9': 2.61, 'rs54g10': 3.07, 'rs54g11': 2.17, 'rs54g12': 3.2,
     'rs54x1': 2.23, 'rs54x2': 2.4, 'rs54c1': 1.09, 'rs54c2': 1.68,
     /* Mei Ling */
-    'ml54o1': 2.15, 'ml54i1': 2.31, 'ml54f1': 3.06, 'ml54B1': 1.3, 'ml54C1': 2.61, 'ml54g1': 3.9, 'ml54g2': 2.42,
+    'ml54o1': 2.15, 'ml54i1': 2.31, 'ml54f1': 3.06, 'ml54B1': 1.26, 'ml54C1': 2.13, 'ml54g1': 3.9, 'ml54g2': 2.42,
     'ml54g3': 2, 'ml54g4': 3.35, 'ml54g5': 2.07, 'ml54g6': 2.4, 'ml54g7': 2.05, 'ml54g8': 3.51, 'ml54g9': 2.49,
     'ml54g10': 2.9, 'ml54g11': 3.25, 'ml54g12': 2.44, 'ml54x1': 2.27, 'ml54x2': 2.82, 'ml54c1': 1.24,
     'ml54c2': 2.05
@@ -594,7 +594,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv54o1', 'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'zv54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3', 'ly54o3', 'js54o4', 'zv54o3', 'zv54o4', 'ds54o2', 'ly54o4', 'ry54o2', 'zv54i1', 'rs54i1', 'ds54i1', 'bn54i1', 'zv54i2', 'zv54i3', 'ry54i1', 'zv54i4', 'ds54i2', 'zv54i5', 'zv54i6', 'js54i1', 'ly54i1', 'ml54i1', 'zv54i7', 'rs54i2', 'zv54i8', 'zv54i9', 'zv54i10', 'js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'zv54f1', 'js54f2', 'ly54f1', 'zv54f2', 'zv54f3', 'js54f3', 'ds54f1', 'zv54f4', 'zv54b9', 'ry54t1', 'zv54t1', 'zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'zv54x1', 'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11', 'zv54x12', 'zv54x13', 'zv54x14', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'js54x1', 'js54x2', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ly54x1', 'ly54x2', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'ds54x1', 'ds54x2', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'bn54x1', 'bn54x2', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'rs54x1', 'rs54x2', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1']);
+  const VOICED = new Set(['zv54o1', 'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'zv54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3', 'ly54o3', 'js54o4', 'zv54o3', 'zv54o4', 'ds54o2', 'ly54o4', 'ry54o2', 'zv54i1', 'rs54i1', 'ds54i1', 'bn54i1', 'zv54i2', 'zv54i3', 'ry54i1', 'zv54i4', 'ds54i2', 'zv54i5', 'zv54i6', 'js54i1', 'ly54i1', 'ml54i1', 'zv54i7', 'rs54i2', 'zv54i8', 'zv54i9', 'zv54i10', 'js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'zv54f1', 'js54f2', 'ly54f1', 'zv54f2', 'zv54f3', 'js54f3', 'ds54f1', 'zv54f4', 'zv54b9', 'ry54t1', 'zv54t1', 'zv54A', 'zv54B', 'zv54C', 'zv54D', 'zv54A1', 'ry54A1', 'zv54A2', 'ds54A1', 'js54A1', 'zv54A3', 'zv54A4', 'ly54A1', 'ry54A2', 'zv54A5', 'zv54A6', 'ly54A2', 'zv54A7', 'ry54A3', 'zv54A8', 'zv54A9', 'ry54A4', 'zv54A10', 'ry54A5', 'zv54A11', 'ry54A6', 'zv54A12', 'ry54A7', 'ly54A3', 'zv54A13', 'zv54A14', 'zv54B1', 'ry54B1', 'zv54B2', 'rs54B1', 'ml54B1', 'js54B1', 'zv54B3', 'zv54B4', 'rs54B2', 'bn54B1', 'zv54B5', 'ly54B1', 'rs54B3', 'zv54B6', 'ly54B2', 'zv54B7', 'zv54B8', 'zv54B9', 'zv54B10', 'zv54C1', 'ry54C1', 'js54C1', 'ly54C1', 'zv54C2', 'ry54C2', 'ry54C3', 'zv54C3', 'zv54C4', 'js54C2', 'ml54C1', 'rs54C1', 'zv54C5', 'ly54C2', 'zv54C6', 'zv54C7', 'ry54C4', 'zv54C8', 'zv54C9', 'zv54D1', 'js54D1', 'bn54D1', 'ry54D1', 'ry54D2', 'rs54D1', 'zv54D2', 'js54D2', 'zv54D3', 'ly54D1', 'zv54D4', 'ly54D2', 'zv54D5', 'zv54D6', 'ry54D3', 'zv54D7', 'zv54D8', 'zv54D9', 'zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'zv54x1', 'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11', 'zv54x12', 'zv54x13', 'zv54x14', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'js54x1', 'js54x2', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ly54x1', 'ly54x2', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'ds54x1', 'ds54x2', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'bn54x1', 'bn54x2', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'rs54x1', 'rs54x2', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ry: "Ryan", js: "Jason", ly: "Auntie Lily", ds: "Desmond", bn: "Uncle Benny", rs: "Auntie Rose", ml: "Mei Ling" };
   /* LINES END */
@@ -11089,9 +11089,91 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (each voiced line's take on its own start: the literal cues the assembler writes, CUE) */
       { const sfx = api.sfx;
         if (k === 'A') {
+        if (T.zv54A1 != null) sfx(T.zv54A1, 'zv54A1', 1);
+        if (T.ry54A1 != null) sfx(T.ry54A1, 'ry54A1', 1);
+        if (T.zv54A2 != null) sfx(T.zv54A2, 'zv54A2', 1);
+        if (T.ds54A1 != null) sfx(T.ds54A1, 'ds54A1', 1);
+        if (T.js54A1 != null) sfx(T.js54A1, 'js54A1', 1);
+        if (T.zv54A3 != null) sfx(T.zv54A3, 'zv54A3', 1);
+        if (T.zv54A4 != null) sfx(T.zv54A4, 'zv54A4', 1);
+        if (T.ly54A1 != null) sfx(T.ly54A1, 'ly54A1', 1);
+        if (T.ry54A2 != null) sfx(T.ry54A2, 'ry54A2', 1);
+        if (T.zv54A5 != null) sfx(T.zv54A5, 'zv54A5', 1);
+        if (T.zv54A6 != null) sfx(T.zv54A6, 'zv54A6', 1);
+        if (T.ly54A2 != null) sfx(T.ly54A2, 'ly54A2', 1);
+        if (T.zv54A7 != null) sfx(T.zv54A7, 'zv54A7', 1);
+        if (T.ry54A3 != null) sfx(T.ry54A3, 'ry54A3', 1);
+        if (T.zv54A8 != null) sfx(T.zv54A8, 'zv54A8', 1);
+        if (T.zv54A9 != null) sfx(T.zv54A9, 'zv54A9', 1);
+        if (T.ry54A4 != null) sfx(T.ry54A4, 'ry54A4', 1);
+        if (T.zv54A10 != null) sfx(T.zv54A10, 'zv54A10', 1);
+        if (T.ry54A5 != null) sfx(T.ry54A5, 'ry54A5', 1);
+        if (T.zv54A11 != null) sfx(T.zv54A11, 'zv54A11', 1);
+        if (T.ry54A6 != null) sfx(T.ry54A6, 'ry54A6', 1);
+        if (T.zv54A12 != null) sfx(T.zv54A12, 'zv54A12', 1);
+        if (T.ry54A7 != null) sfx(T.ry54A7, 'ry54A7', 1);
+        if (T.ly54A3 != null) sfx(T.ly54A3, 'ly54A3', 1);
+        if (T.zv54A13 != null) sfx(T.zv54A13, 'zv54A13', 1);
+        if (T.zv54A14 != null) sfx(T.zv54A14, 'zv54A14', 1);
         } else if (k === 'B') {
+        if (T.zv54B1 != null) sfx(T.zv54B1, 'zv54B1', 1);
+        if (T.ry54B1 != null) sfx(T.ry54B1, 'ry54B1', 1);
+        if (T.zv54B2 != null) sfx(T.zv54B2, 'zv54B2', 1);
+        if (T.rs54B1 != null) sfx(T.rs54B1, 'rs54B1', 1);
+        if (T.ml54B1 != null) sfx(T.ml54B1, 'ml54B1', 1);
+        if (T.js54B1 != null) sfx(T.js54B1, 'js54B1', 1);
+        if (T.zv54B3 != null) sfx(T.zv54B3, 'zv54B3', 1);
+        if (T.zv54B4 != null) sfx(T.zv54B4, 'zv54B4', 1);
+        if (T.rs54B2 != null) sfx(T.rs54B2, 'rs54B2', 1);
+        if (T.bn54B1 != null) sfx(T.bn54B1, 'bn54B1', 1);
+        if (T.zv54B5 != null) sfx(T.zv54B5, 'zv54B5', 1);
+        if (T.ly54B1 != null) sfx(T.ly54B1, 'ly54B1', 1);
+        if (T.rs54B3 != null) sfx(T.rs54B3, 'rs54B3', 1);
+        if (T.zv54B6 != null) sfx(T.zv54B6, 'zv54B6', 1);
+        if (T.ly54B2 != null) sfx(T.ly54B2, 'ly54B2', 1);
+        if (T.zv54B7 != null) sfx(T.zv54B7, 'zv54B7', 1);
+        if (T.zv54B8 != null) sfx(T.zv54B8, 'zv54B8', 1);
+        if (T.zv54B9 != null) sfx(T.zv54B9, 'zv54B9', 1);
+        if (T.zv54B10 != null) sfx(T.zv54B10, 'zv54B10', 1);
         } else if (k === 'C') {
+        if (T.zv54C1 != null) sfx(T.zv54C1, 'zv54C1', 1);
+        if (T.ry54C1 != null) sfx(T.ry54C1, 'ry54C1', 1);
+        if (T.js54C1 != null) sfx(T.js54C1, 'js54C1', 1);
+        if (T.ly54C1 != null) sfx(T.ly54C1, 'ly54C1', 1);
+        if (T.zv54C2 != null) sfx(T.zv54C2, 'zv54C2', 1);
+        if (T.ry54C2 != null) sfx(T.ry54C2, 'ry54C2', 1);
+        if (T.ry54C3 != null) sfx(T.ry54C3, 'ry54C3', 1);
+        if (T.zv54C3 != null) sfx(T.zv54C3, 'zv54C3', 1);
+        if (T.zv54C4 != null) sfx(T.zv54C4, 'zv54C4', 1);
+        if (T.js54C2 != null) sfx(T.js54C2, 'js54C2', 1);
+        if (T.ml54C1 != null) sfx(T.ml54C1, 'ml54C1', 1);
+        if (T.rs54C1 != null) sfx(T.rs54C1, 'rs54C1', 1);
+        if (T.zv54C5 != null) sfx(T.zv54C5, 'zv54C5', 1);
+        if (T.ly54C2 != null) sfx(T.ly54C2, 'ly54C2', 1);
+        if (T.zv54C6 != null) sfx(T.zv54C6, 'zv54C6', 1);
+        if (T.zv54C7 != null) sfx(T.zv54C7, 'zv54C7', 1);
+        if (T.ry54C4 != null) sfx(T.ry54C4, 'ry54C4', 1);
+        if (T.zv54C8 != null) sfx(T.zv54C8, 'zv54C8', 1);
+        if (T.zv54C9 != null) sfx(T.zv54C9, 'zv54C9', 1);
         } else {
+        if (T.zv54D1 != null) sfx(T.zv54D1, 'zv54D1', 1);
+        if (T.js54D1 != null) sfx(T.js54D1, 'js54D1', 1);
+        if (T.bn54D1 != null) sfx(T.bn54D1, 'bn54D1', 1);
+        if (T.ry54D1 != null) sfx(T.ry54D1, 'ry54D1', 1);
+        if (T.ry54D2 != null) sfx(T.ry54D2, 'ry54D2', 1);
+        if (T.rs54D1 != null) sfx(T.rs54D1, 'rs54D1', 1);
+        if (T.zv54D2 != null) sfx(T.zv54D2, 'zv54D2', 1);
+        if (T.js54D2 != null) sfx(T.js54D2, 'js54D2', 1);
+        if (T.zv54D3 != null) sfx(T.zv54D3, 'zv54D3', 1);
+        if (T.ly54D1 != null) sfx(T.ly54D1, 'ly54D1', 1);
+        if (T.zv54D4 != null) sfx(T.zv54D4, 'zv54D4', 1);
+        if (T.ly54D2 != null) sfx(T.ly54D2, 'ly54D2', 1);
+        if (T.zv54D5 != null) sfx(T.zv54D5, 'zv54D5', 1);
+        if (T.zv54D6 != null) sfx(T.zv54D6, 'zv54D6', 1);
+        if (T.ry54D3 != null) sfx(T.ry54D3, 'ry54D3', 1);
+        if (T.zv54D7 != null) sfx(T.zv54D7, 'zv54D7', 1);
+        if (T.zv54D8 != null) sfx(T.zv54D8, 'zv54D8', 1);
+        if (T.zv54D9 != null) sfx(T.zv54D9, 'zv54D9', 1);
         } }
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);

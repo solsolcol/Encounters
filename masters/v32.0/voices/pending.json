@@ -1,5 +1,14 @@
 {
  "about": "session ids of runs started at the generator and not yet fetched (a restart loses them from the session otherwise); a batch is taken out once fetchp has its takes",
- "batches": {},
+ "batches": {
+  "v4try": [
+   "EcpfG5PWFtVMeE8xF9FH",
+   "sKyz9Qwne3MnkrqOVMqj",
+   "Kd8W0e52fatrvysSKtGt",
+   "D8jz5k1Ll6kzYZe8XTpR",
+   "LGyXcvW8mAs70ONhfBna",
+   "wVWuuKEP2ACoNM4SaKHB"
+  ]
+ },
  "state": ""
 }

@@ -112,6 +112,15 @@ CHOSEN = {  # (v32.0) PICKS MADE BY THE VOICE: his 133 picked lines were measure
     # Where the measured pick read far from his own voice and the line's other take, clean and whole, read much closer,
     # the closer one is taken (eleven_v3 re-rolls a voice's character take by take: e5c3's R15)
     'zv54g17': ('b', 'by the voice: a reads 0.09 to his own long lines, b 0.27 (one word, 0.6 s: neither can read high)'),
+    # (15 Dec 2026, ending D: his three lines said once more on eleven_v4 for a slower read and a clean end; those takes read
+    #  as another man against the centre of his long ending lines, 0.29 to 0.50 where his own eleven_v3 takes read 0.65 to
+    #  0.74: refused for the voice, and his own takes kept)
+    # (15 Dec 2026, the endings heard again with no prompt, both takes: the one that says the script's word is taken)
+    'zv54C6': ('a', 'by the words: b is heard "Bring them in", a "Bring him in"'),
+    'ry54A2': ('b', 'by the words: a is heard "a bit cold on me", b "a bit cold only"'),
+    'zv54D6': ('b', 'by the voice: the eleven_v4 takes (f, g) read 0.50 to his long ending lines, b 0.74; every take of his own ends on its last word (the chain fades it in 0.03 s)'),
+    'zv54D9': ('a', 'by the voice: the eleven_v4 take f reads 0.29 to his long ending lines, a 0.65 (clean, the easiest pace of his own)'),
+    'zv54D4': ('d', 'by the voice: the eleven_v4 take g reads 0.31 to his long ending lines; d is the easiest pace of his own, clean'),
     'zv54g20': ('a', 'by the voice: b reads 0.14 to his own long lines, a 0.53'),
     'zv54x4': ('b', 'by the voice: a reads 0.36 to his own long lines, b 0.55'),
     # PICKS MADE BY THE WORDS (finish.py's unprompted transcriber heard the measured pick say another word; both takes
