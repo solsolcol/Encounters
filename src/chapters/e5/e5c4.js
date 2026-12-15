@@ -85,7 +85,7 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 0 of 154 MEASURED from their takes; the other 154 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 0 of 348 MEASURED from their takes; the other 348 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv54o1': 4.78, 'zv54o2': 0.87, 'zv54o3': 4.35, 'zv54o4': 7.39, 'zv54i1': 3.04, 'zv54i2': 2.17, 'zv54i3': 7.83,
     'zv54i4': 1.74, 'zv54i5': 5.22, 'zv54i6': 6.09, 'zv54i7': 1.74, 'zv54i8': 8.26, 'zv54i9': 1.3, 'zv54i10': 1.74,
@@ -98,28 +98,57 @@
     'zv54B9': 2.17, 'zv54B10': 3.04, 'zv54C1': 2.17, 'zv54C2': 0.87, 'zv54C3': 3.91, 'zv54C4': 7.83,
     'zv54C5': 10.87, 'zv54C6': 3.04, 'zv54C7': 14.78, 'zv54C8': 6.09, 'zv54C9': 9.13, 'zv54D1': 5.22,
     'zv54D2': 2.17, 'zv54D3': 8.26, 'zv54D4': 3.04, 'zv54D5': 2.17, 'zv54D6': 8.26, 'zv54D7': 8.26, 'zv54D8': 9.13,
-    'zv54D9': 5.22,
+    'zv54D9': 5.22, 'zv54g1': 3.04, 'zv54g2': 3.91, 'zv54g3': 4.35, 'zv54g4': 2.17, 'zv54g5': 2.61, 'zv54g6': 4.35,
+    'zv54g7': 5.22, 'zv54g8': 4.35, 'zv54g9': 1.3, 'zv54g10': 1.74, 'zv54g11': 0.87, 'zv54g12': 1.74,
+    'zv54g13': 2.17, 'zv54g14': 0.87, 'zv54g15': 0.87, 'zv54g16': 2.17, 'zv54g17': 0.43, 'zv54g18': 3.04,
+    'zv54g19': 0.87, 'zv54g20': 0.87, 'zv54g21': 1.3, 'zv54g22': 0.87, 'zv54g23': 2.17, 'zv54g24': 1.74,
+    'zv54g25': 2.61, 'zv54g26': 1.3, 'zv54g27': 1.74, 'zv54g28': 1.3, 'zv54g29': 1.74, 'zv54g30': 1.3,
+    'zv54g31': 1.3, 'zv54g32': 2.61, 'zv54g33': 1.74, 'zv54g34': 1.3, 'zv54g35': 1.74, 'zv54g36': 1.74,
+    'zv54g37': 2.17, 'zv54g38': 0.87, 'zv54g39': 1.74, 'zv54g40': 1.74, 'zv54g41': 1.74, 'zv54g42': 1.74,
+    'zv54g43': 2.61, 'zv54g44': 2.61, 'zv54g45': 2.61, 'zv54g46': 1.3, 'zv54g47': 1.74, 'zv54g48': 2.17,
+    'zv54g49': 1.74, 'zv54g50': 2.61, 'zv54g51': 3.91, 'zv54g52': 1.3, 'zv54g53': 1.3, 'zv54g54': 1.3,
+    'zv54g55': 2.17, 'zv54g56': 3.04, 'zv54g57': 3.04, 'zv54g58': 2.61, 'zv54g59': 2.17, 'zv54g60': 3.48,
+    'zv54g61': 2.61, 'zv54g62': 2.17, 'zv54g63': 2.61, 'zv54g64': 2.17, 'zv54g65': 2.61, 'zv54g66': 3.04,
+    'zv54g67': 2.61, 'zv54g68': 1.74, 'zv54g69': 1.74, 'zv54g70': 2.17, 'zv54g71': 1.3, 'zv54g72': 1.74,
+    'zv54g73': 1.74, 'zv54g74': 2.61, 'zv54g75': 1.74, 'zv54g76': 2.17, 'zv54g77': 3.04, 'zv54g78': 1.74,
+    'zv54g79': 3.91, 'zv54g80': 3.04, 'zv54g81': 1.74, 'zv54g82': 2.17, 'zv54g83': 3.91, 'zv54g84': 2.17,
+    'zv54g85': 2.61, 'zv54g86': 2.17, 'zv54g87': 2.17, 'zv54g88': 1.3, 'zv54g89': 1.74, 'zv54g90': 1.3,
+    'zv54g91': 5.22, 'zv54g92': 5.22, 'zv54g93': 4.78, 'zv54g94': 4.78, 'zv54g95': 5.22, 'zv54g96': 3.48,
+    'zv54g97': 7.83, 'zv54g98': 6.96, 'zv54g99': 6.09, 'zv54g100': 6.52, 'zv54x1': 2.61, 'zv54x2': 4.78,
+    'zv54x3': 0.87, 'zv54x4': 1.3, 'zv54x5': 1.74, 'zv54x6': 1.74, 'zv54x7': 3.04, 'zv54x8': 2.17, 'zv54x9': 1.74,
+    'zv54x10': 3.48, 'zv54x11': 3.48, 'zv54x12': 4.78, 'zv54x13': 1.74, 'zv54x14': 2.61,
     /* Ryan */
     'ry54o1': 1.74, 'ry54o2': 0.87, 'ry54i1': 1.74, 'ry54t1': 3.48, 'ry54A1': 0.87, 'ry54A2': 2.17, 'ry54A3': 0.87,
     'ry54A4': 3.04, 'ry54A5': 1.3, 'ry54A6': 3.91, 'ry54A7': 1.3, 'ry54B1': 0.43, 'ry54C1': 3.48, 'ry54C2': 5.65,
-    'ry54C3': 1.74, 'ry54C4': 0.87, 'ry54D1': 3.48, 'ry54D2': 1.74, 'ry54D3': 5.22,
+    'ry54C3': 1.74, 'ry54C4': 0.87, 'ry54D1': 3.48, 'ry54D2': 1.74, 'ry54D3': 5.22, 'ry54x1': 3.04, 'ry54x2': 2.17,
+    'ry54x3': 3.04, 'ry54x4': 2.17, 'ry54x5': 2.17, 'ry54x6': 2.61, 'ry54x7': 1.74, 'ry54x8': 4.35,
     /* Jason */
     'js54o1': 4.35, 'js54o2': 4.78, 'js54o3': 3.91, 'js54o4': 2.17, 'js54i1': 2.17, 'js54f1': 2.61, 'js54f2': 1.3,
     'js54f3': 1.3, 'js54b1': 1.74, 'js54b2': 0.43, 'js54A1': 2.61, 'js54B1': 0.87, 'js54C1': 1.3, 'js54C2': 3.04,
-    'js54D1': 1.3, 'js54D2': 3.04,
+    'js54D1': 1.3, 'js54D2': 3.04, 'js54g1': 3.48, 'js54g2': 3.91, 'js54g3': 2.61, 'js54g4': 3.91, 'js54g5': 3.04,
+    'js54g6': 5.22, 'js54g7': 3.04, 'js54g8': 3.91, 'js54x1': 2.61, 'js54x2': 3.91,
     /* Auntie Lily */
     'ly54o1': 4.78, 'ly54o2': 4.35, 'ly54o3': 6.09, 'ly54o4': 2.61, 'ly54i1': 0.87, 'ly54f1': 0.43, 'ly54A1': 1.3,
     'ly54A2': 6.52, 'ly54A3': 3.91, 'ly54B1': 2.17, 'ly54B2': 5.22, 'ly54C1': 0.87, 'ly54C2': 5.65, 'ly54D1': 3.04,
-    'ly54D2': 1.3,
+    'ly54D2': 1.3, 'ly54g1': 1.74, 'ly54g2': 3.48, 'ly54g3': 3.04, 'ly54g4': 3.04, 'ly54g5': 1.74, 'ly54g6': 3.91,
+    'ly54g7': 2.61, 'ly54g8': 3.04, 'ly54x1': 1.74, 'ly54x2': 5.22,
     /* Desmond */
     'ds54o1': 3.91, 'ds54o2': 2.17, 'ds54i1': 0.87, 'ds54i2': 3.91, 'ds54f1': 2.61, 'ds54b1': 1.74, 'ds54A1': 3.48,
+    'ds54g1': 3.04, 'ds54g2': 3.91, 'ds54g3': 3.04, 'ds54g4': 3.04, 'ds54g5': 2.61, 'ds54g6': 3.48, 'ds54g7': 4.35,
+    'ds54g8': 4.35, 'ds54x1': 3.91, 'ds54x2': 2.61,
     /* Uncle Benny */
-    'bn54o1': 4.78, 'bn54i1': 1.74, 'bn54f1': 7.39, 'bn54b1': 1.74, 'bn54B1': 2.61, 'bn54D1': 1.3,
+    'bn54o1': 4.78, 'bn54i1': 1.74, 'bn54f1': 7.39, 'bn54b1': 1.74, 'bn54B1': 2.61, 'bn54D1': 1.3, 'bn54g1': 4.78,
+    'bn54g2': 5.22, 'bn54g3': 4.78, 'bn54g4': 3.48, 'bn54g5': 3.04, 'bn54g6': 4.35, 'bn54g7': 3.04, 'bn54g8': 2.61,
+    'bn54g9': 3.48, 'bn54g10': 2.17, 'bn54g11': 2.17, 'bn54g12': 2.17, 'bn54x1': 2.61, 'bn54x2': 3.91,
     /* Auntie Rose */
     'rs54o1': 3.48, 'rs54i1': 0.43, 'rs54i2': 1.74, 'rs54f1': 2.17, 'rs54b1': 3.48, 'rs54B1': 2.61, 'rs54B2': 2.17,
-    'rs54B3': 3.91, 'rs54C1': 1.74, 'rs54D1': 0.43,
+    'rs54B3': 3.91, 'rs54C1': 1.74, 'rs54D1': 0.43, 'rs54g1': 3.91, 'rs54g2': 2.61, 'rs54g3': 2.61, 'rs54g4': 2.61,
+    'rs54g5': 1.74, 'rs54g6': 4.78, 'rs54g7': 2.17, 'rs54g8': 3.91, 'rs54g9': 2.17, 'rs54g10': 3.04,
+    'rs54g11': 2.17, 'rs54g12': 2.61, 'rs54x1': 2.17, 'rs54x2': 2.17,
     /* Mei Ling */
-    'ml54o1': 2.61, 'ml54i1': 2.17, 'ml54f1': 2.61, 'ml54b1': 2.17, 'ml54B1': 1.3, 'ml54C1': 2.61
+    'ml54o1': 2.61, 'ml54i1': 2.17, 'ml54f1': 2.61, 'ml54b1': 2.17, 'ml54B1': 1.3, 'ml54C1': 2.61, 'ml54g1': 3.04,
+    'ml54g2': 2.61, 'ml54g3': 3.04, 'ml54g4': 4.35, 'ml54g5': 2.17, 'ml54g6': 2.61, 'ml54g7': 2.61, 'ml54g8': 4.35,
+    'ml54g9': 2.17, 'ml54g10': 3.48, 'ml54g11': 2.17, 'ml54g12': 1.3, 'ml54x1': 2.61, 'ml54x2': 4.35
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -276,7 +305,201 @@
     'ry54D3': ['ry', 'endD', "Brother. Is it my fault? I was the one who said it."],
     'zv54D7': ['zv', 'endD', "No. You only saw it. I was the one who told ten people to point their lights at it."],
     'zv54D8': ['zv', 'endD', "Don't stare. Don't point. Don't challenge it. Don't deliberately draw its attention. Respect what you understand, and respect what you don't."],
-    'zv54D9': ['zv', 'endD', "I had treated it as nothing because I could not see it."]
+    'zv54D9': ['zv', 'endD', "I had treated it as nothing because I could not see it."],
+    'zv54g1': ['zv', 'game', "A pocong. Still tied. Nobody untied it."],
+    'zv54g2': ['zv', 'game', "Still in the burial cloth. Still not at rest."],
+    'zv54g3': ['zv', 'game', "A soldier. No head. That uniform is from the war."],
+    'zv54g4': ['zv', 'game', "No head, and still marching."],
+    'zv54g5': ['zv', 'game', "That smell. Frangipani. She is near."],
+    'zv54g6': ['zv', 'game', "White dress, long hair. The old folks call her pontianak."],
+    'zv54g7': ['zv', 'game', "A woman in red. She only moves when I am not looking."],
+    'zv54g8': ['zv', 'game', "People say a woman who dies in red comes back."],
+    'zv54g9': ['zv', 'game', "Here it comes."],
+    'zv54g10': ['zv', 'game', "It's coming for us."],
+    'zv54g11': ['zv', 'game', "Steady. Now."],
+    'zv54g12': ['zv', 'game', "This one is close."],
+    'zv54g13': ['zv', 'game', "Don't let it reach them."],
+    'zv54g14': ['zv', 'game', "Blow. Now."],
+    'zv54g15': ['zv', 'game', "Careful. Careful."],
+    'zv54g16': ['zv', 'game', "Quick, before it reaches us."],
+    'zv54g17': ['zv', 'game', "Go."],
+    'zv54g18': ['zv', 'game', "Go. You have no business with them."],
+    'zv54g19': ['zv', 'game', "Not tonight."],
+    'zv54g20': ['zv', 'game', "Move aside."],
+    'zv54g21': ['zv', 'game', "Leave them alone."],
+    'zv54g22': ['zv', 'game', "Go back."],
+    'zv54g23': ['zv', 'game', "We are only passing through."],
+    'zv54g24': ['zv', 'game', "Nothing for you here."],
+    'zv54g25': ['zv', 'game', "Back to where you came from."],
+    'zv54g26': ['zv', 'game', "Let us pass."],
+    'zv54g27': ['zv', 'game', "That one felt it."],
+    'zv54g28': ['zv', 'game', "Just in time."],
+    'zv54g29': ['zv', 'game', "At the last second."],
+    'zv54g30': ['zv', 'game', "So close. Good."],
+    'zv54g31': ['zv', 'game', "Good. Keep going."],
+    'zv54g32': ['zv', 'game', "Cold. It went right through me."],
+    'zv54g33': ['zv', 'game', "My chest. So cold."],
+    'zv54g34': ['zv', 'game', "It touched me."],
+    'zv54g35': ['zv', 'game', "I was too slow."],
+    'zv54g36': ['zv', 'game', "That one got through."],
+    'zv54g37': ['zv', 'game', "I can't feel my fingers."],
+    'zv54g38': ['zv', 'game', "Focus. Focus."],
+    'zv54g39': ['zv', 'game', "I'm okay. Keep walking."],
+    'zv54g40': ['zv', 'game', "Don't look. Just walk."],
+    'zv54g41': ['zv', 'game', "Eyes on the road."],
+    'zv54g42': ['zv', 'game', "Only my feet. Good."],
+    'zv54g43': ['zv', 'game', "It can look all it wants."],
+    'zv54g44': ['zv', 'game', "One step. Then the next one."],
+    'zv54g45': ['zv', 'game', "Just the road. Only the road."],
+    'zv54g46': ['zv', 'game', "It will pass."],
+    'zv54g47': ['zv', 'game', "Keep chanting. Keep walking."],
+    'zv54g48': ['zv', 'game', "Whatever you hear, keep walking."],
+    'zv54g49': ['zv', 'game', "Stay close. Nobody stops."],
+    'zv54g50': ['zv', 'game', "Torches down. On the path only."],
+    'zv54g51': ['zv', 'game', "Hold on to the person in front of you."],
+    'zv54g52': ['zv', 'game', "Don't run. Walk."],
+    'zv54g53': ['zv', 'game', "Stay behind me."],
+    'zv54g54': ['zv', 'game', "Nobody looks back."],
+    'zv54g55': ['zv', 'game', "Follow the lamps. Keep moving."],
+    'zv54g56': ['zv', 'game', "If you are scared, chant with me."],
+    'zv54g57': ['zv', 'game', "Don't talk to it. Don't answer it."],
+    'zv54g58': ['zv', 'game', "Keep your eyes on the ground."],
+    'zv54g59': ['zv', 'game', "Good. Like that. Keep going."],
+    'zv54g60': ['zv', 'game', "Mei Ling! Look at me, not at it!"],
+    'zv54g61': ['zv', 'game', "Mei Ling, keep walking. Don't stop."],
+    'zv54g62': ['zv', 'game', "Mei Ling. Mei Ling! Come."],
+    'zv54g63': ['zv', 'game', "Uncle Benny! Don't stand there. Come."],
+    'zv54g64': ['zv', 'game', "Uncle Benny, walk. One step."],
+    'zv54g65': ['zv', 'game', "Uncle! Eyes down. Come to me."],
+    'zv54g66': ['zv', 'game', "Auntie Rose! Don't look at it. Walk."],
+    'zv54g67': ['zv', 'game', "Auntie Rose, hold somebody's hand. Come."],
+    'zv54g68': ['zv', 'game', "Auntie! Stay with us."],
+    'zv54g69': ['zv', 'game', "I have you. Walk."],
+    'zv54g70': ['zv', 'game', "Good. You're with us. Walk."],
+    'zv54g71': ['zv', 'game', "That's it. Slowly."],
+    'zv54g72': ['zv', 'game', "Come. Next to me."],
+    'zv54g73': ['zv', 'game', "Okay. Okay. Keep moving."],
+    'zv54g74': ['zv', 'game', "My hands are shaking. Not now."],
+    'zv54g75': ['zv', 'game', "My head is spinning."],
+    'zv54g76': ['zv', 'game', "I need to breathe. Breathe."],
+    'zv54g77': ['zv', 'game', "I can't take many more of those."],
+    'zv54g78': ['zv', 'game', "Stay awake. Stay awake."],
+    'zv54g79': ['zv', 'game', "They are losing it. I have to steady them."],
+    'zv54g80': ['zv', 'game', "I can hear them crying behind me."],
+    'zv54g81': ['zv', 'game', "They are slowing down."],
+    'zv54g82': ['zv', 'game', "They can't take much more."],
+    'zv54g83': ['zv', 'game', "Somebody is going to stop. I can feel it."],
+    'zv54g84': ['zv', 'game', "No breath left. Eyes down."],
+    'zv54g85': ['zv', 'game', "I need a moment. Eyes down."],
+    'zv54g86': ['zv', 'game', "Nothing left in me. Wait."],
+    'zv54g87': ['zv', 'game', "Everybody. Chant with me. Loud."],
+    'zv54g88': ['zv', 'game', "Now. All together."],
+    'zv54g89': ['zv', 'game', "Nothing there. Keep walking."],
+    'zv54g90': ['zv', 'game', "Only the leaves."],
+    'zv54g91': ['zv', 'game', "On the way in, nothing showed itself. Now they were coming out."],
+    'zv54g92': ['zv', 'game', "I kept chanting. It was the only thing I knew to do."],
+    'zv54g93': ['zv', 'game', "Those were the wrapped ones. People buried, and not at rest."],
+    'zv54g94': ['zv', 'game', "I blew, and each one went. I did not ask where."],
+    'zv54g95': ['zv', 'game', "Soldiers. They died here in the war. They are still on duty."],
+    'zv54g96': ['zv', 'game', "No heads. And still they kept in step."],
+    'zv54g97': ['zv', 'game', "The old folks say she waits by the banana trees. I did not want to find out more."],
+    'zv54g98': ['zv', 'game', "Her cry was loud when she was far. When it went soft, she was beside us."],
+    'zv54g99': ['zv', 'game', "Something in the big tree was looking at us. I kept my eyes down."],
+    'zv54g100': ['zv', 'game', "The woman in red never came while I watched her. Only when I looked away."],
+    'zv54x1': ['zv', 'tree', "Ryan. He is not hearing us."],
+    'zv54x2': ['zv', 'tree', "Those threads. They go all the way up into the tree."],
+    'zv54x3': ['zv', 'tree', "One gone."],
+    'zv54x4': ['zv', 'tree', "Come back, Ryan."],
+    'zv54x5': ['zv', 'tree', "Another one. Keep going."],
+    'zv54x6': ['zv', 'tree', "It has him tighter."],
+    'zv54x7': ['zv', 'tree', "He is going up on his toes."],
+    'zv54x8': ['zv', 'tree', "It is looking. Eyes down."],
+    'zv54x9': ['zv', 'tree', "Down. Don't look up."],
+    'zv54x10': ['zv', 'tree', "It is not angry. It is only looking."],
+    'zv54x11': ['zv', 'tree', "Its hair. It is coming down the tree."],
+    'zv54x12': ['zv', 'tree', "It is on the ground. It is going for the others."],
+    'zv54x13': ['zv', 'tree', "One got past me."],
+    'zv54x14': ['zv', 'tree', "The woman in red. Beside him."],
+    'js54g1': ['js', 'game', "Eh! Behind that tree! Something behind the tree!"],
+    'js54g2': ['js', 'game', "Brother, in front. Got people standing under the lamp."],
+    'js54g3': ['js', 'game', "On top! Something flew over us!"],
+    'js54g4': ['js', 'game', "Okay. Okay. I believe already. Can we go faster?"],
+    'js54g5': ['js', 'game', "I'm not filming. See? Phone in pocket."],
+    'js54g6': ['js', 'game', "I take back what I said just now. I take back everything."],
+    'js54g7': ['js', 'game', "Why I open my big mouth. Why."],
+    'js54g8': ['js', 'game', "I see nothing leh. You all sure or not?"],
+    'js54x1': ['js', 'tree', "Ryan! Eh, Ryan! Come back lah!"],
+    'js54x2': ['js', 'tree', "Brother, what is that on him? What is that?"],
+    'ly54g1': ['ly', 'game', "Brother! Behind us! Behind!"],
+    'ly54g2': ['ly', 'game', "The drain! Something climbing out of the drain!"],
+    'ly54g3': ['ly', 'game', "Who is that woman at the lamp?"],
+    'ly54g4': ['ly', 'game', "Ryan, hold my hand. Don't let go."],
+    'ly54g5': ['ly', 'game', "Namo Amituofo. Namo Amituofo."],
+    'ly54g6': ['ly', 'game', "I told his mother I would look after him."],
+    'ly54g7': ['ly', 'game', "Everybody stay together. Don't anyhow run."],
+    'ly54g8': ['ly', 'game', "Jason, you better not say anything now."],
+    'ly54x1': ['ly', 'tree', "Ryan! Boy, come back!"],
+    'ly54x2': ['ly', 'tree', "Let me go to him. Brother, please. Let me go to him."],
+    'ds54g1': ['ds', 'game', "Brother, across the road. Three of them."],
+    'ds54g2': ['ds', 'game', "Under the lamp in front. Somebody is standing there."],
+    'ds54g3': ['ds', 'game', "Soldiers! At the side, coming to us!"],
+    'ds54g4': ['ds', 'game', "Same feeling as the hotel. Same feeling."],
+    'ds54g5': ['ds', 'game', "Don't look, don't look, don't look."],
+    'ds54g6': ['ds', 'game', "Brother knows what to do. Just follow him."],
+    'ds54g7': ['ds', 'game', "I am holding my amulet so tight my hand hurts."],
+    'ds54g8': ['ds', 'game', "This place is not right. I can feel it already."],
+    'ds54x1': ['ds', 'tree', "He is not moving. Brother, he is not moving."],
+    'ds54x2': ['ds', 'tree', "Nobody go near. Listen to Brother."],
+    'bn54g1': ['bn', 'game', "Eh, what is that on the path? Who throw rubbish here?"],
+    'bn54g2': ['bn', 'game', "In front there. One fellow standing in the middle of the road."],
+    'bn54g3': ['bn', 'game', "Something ran across. Far in front. You all saw or not?"],
+    'bn54g4': ['bn', 'game', "Namo tassa... namo tassa... aiyah, what comes next."],
+    'bn54g5': ['bn', 'game', "My knee. Of all nights, my knee."],
+    'bn54g6': ['bn', 'game', "Next time we go for supper only. No more walk."],
+    'bn54g7': ['bn', 'game', "I am too old for this. Really."],
+    'bn54g8': ['bn', 'game', "Walk off the dinner, good also."],
+    'bn54g9': ['bn', 'game', "I cannot. My legs don't want to move."],
+    'bn54g10': ['bn', 'game', "Wait. Wait. I cannot breathe."],
+    'bn54g11': ['bn', 'game', "Okay. Okay. I can walk."],
+    'bn54g12': ['bn', 'game', "Sorry ah. Sorry. I'm coming."],
+    'bn54x1': ['bn', 'tree', "That boy. Somebody get that boy."],
+    'bn54x2': ['bn', 'tree', "Don't look up, don't look up, don't look up."],
+    'rs54g1': ['rs', 'game', "The lamp post! On top of the lamp post!"],
+    'rs54g2': ['rs', 'game', "From the sea side! Something white!"],
+    'rs54g3': ['rs', 'game', "There! In the bushes! ...Eh. Nothing."],
+    'rs54g4': ['rs', 'game', "So cold. Why so cold suddenly."],
+    'rs54g5': ['rs', 'game', "Benny, walk faster lah."],
+    'rs54g6': ['rs', 'game', "I want to go home. I just want to go home."],
+    'rs54g7': ['rs', 'game', "Don't leave me behind. Please."],
+    'rs54g8': ['rs', 'game', "So dark here. My torch also like no use."],
+    'rs54g9': ['rs', 'game', "I cannot walk. I cannot."],
+    'rs54g10': ['rs', 'game', "My legs are like jelly. I cannot."],
+    'rs54g11': ['rs', 'game', "Thank you ah. Thank you."],
+    'rs54g12': ['rs', 'game', "I'm okay. I'm okay. Walk, walk."],
+    'rs54x1': ['rs', 'tree', "Aiyoh, the boy. The boy!"],
+    'rs54x2': ['rs', 'tree', "Lily, don't go. Don't go!"],
+    'ml54g1': ['ml', 'game', "The banana trees. Somebody is standing inside."],
+    'ml54g2': ['ml', 'game', "Up there! Hanging from the tree!"],
+    'ml54g3': ['ml', 'game', "They are coming down from the branch!"],
+    'ml54g4': ['ml', 'game', "I don't want to see. I don't want to see."],
+    'ml54g5': ['ml', 'game', "Can somebody hold my hand?"],
+    'ml54g6': ['ml', 'game', "My heart is beating so fast."],
+    'ml54g7': ['ml', 'game', "Are we near the village yet?"],
+    'ml54g8': ['ml', 'game', "It is just a road. Just a road at night."],
+    'ml54g9': ['ml', 'game', "I can't. I can't move."],
+    'ml54g10': ['ml', 'game', "It's looking at me. It's looking at me."],
+    'ml54g11': ['ml', 'game', "Okay. I'm here. I'm walking."],
+    'ml54g12': ['ml', 'game', "Sorry. Sorry, Brother."],
+    'ml54x1': ['ml', 'tree', "Ryan! Ryan, can you hear us?"],
+    'ml54x2': ['ml', 'tree', "Why is he looking up? Why is he looking up?"],
+    'ry54x1': ['ry', 'tree', "It is so tall. Even sitting down."],
+    'ry54x2': ['ry', 'tree', "It is looking at me."],
+    'ry54x3': ['ry', 'tree', "Auntie, don't shout. It doesn't like it."],
+    'ry54x4': ['ry', 'tree', "I can't close my eyes."],
+    'ry54x5': ['ry', 'tree', "Its hair is so long."],
+    'ry54x6': ['ry', 'tree', "It wants me to come up."],
+    'ry54x7': ['ry', 'tree', "So quiet up there."],
+    'ry54x8': ['ry', 'tree', "I'm okay. I just want to look a bit more."]
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
@@ -284,12 +507,77 @@
     in: ['zv54i1', 'rs54i1', 'ds54i1', 'bn54i1', 'zv54i2', 'zv54i3', 'ry54i1', 'zv54i4', 'ds54i2', 'zv54i5', 'zv54i6', 'js54i1', 'ly54i1', 'ml54i1', 'zv54i7', 'rs54i2', 'zv54i8', 'zv54i9', 'zv54i10'],
     fence: ['js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'zv54f1', 'js54f2', 'ly54f1', 'zv54f2', 'zv54f3', 'js54f3', 'ds54f1', 'zv54f4'],
     back: ['zv54b1', 'ml54b1', 'js54b1', 'ds54b1', 'js54b2', 'bn54b1', 'rs54b1', 'zv54b2', 'zv54b3', 'zv54b4', 'zv54b5', 'zv54b6', 'zv54b7', 'zv54b8', 'zv54b9', 'zv54b10'],
+    game: ['zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12'],
+    tree: ['zv54x1', 'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11', 'zv54x12', 'zv54x13', 'zv54x14', 'js54x1', 'js54x2', 'ly54x1', 'ly54x2', 'ds54x1', 'ds54x2', 'bn54x1', 'bn54x2', 'rs54x1', 'rs54x2', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8'],
     turn: ['ry54t1', 'zv54t1'],
     endA: ['zv54A1', 'ry54A1', 'zv54A2', 'ds54A1', 'js54A1', 'zv54A3', 'zv54A4', 'ly54A1', 'ry54A2', 'zv54A5', 'zv54A6', 'ly54A2', 'zv54A7', 'ry54A3', 'zv54A8', 'zv54A9', 'ry54A4', 'zv54A10', 'ry54A5', 'zv54A11', 'ry54A6', 'zv54A12', 'ry54A7', 'ly54A3', 'zv54A13', 'zv54A14'],
     endB: ['zv54B1', 'ry54B1', 'zv54B2', 'rs54B1', 'ml54B1', 'js54B1', 'zv54B3', 'zv54B4', 'rs54B2', 'bn54B1', 'zv54B5', 'ly54B1', 'rs54B3', 'zv54B6', 'ly54B2', 'zv54B7', 'zv54B8', 'zv54B9', 'zv54B10'],
     endC: ['zv54C1', 'ry54C1', 'js54C1', 'ly54C1', 'zv54C2', 'ry54C2', 'ry54C3', 'zv54C3', 'zv54C4', 'js54C2', 'ml54C1', 'rs54C1', 'zv54C5', 'ly54C2', 'zv54C6', 'zv54C7', 'ry54C4', 'zv54C8', 'zv54C9'],
     endD: ['zv54D1', 'js54D1', 'bn54D1', 'ry54D1', 'ry54D2', 'rs54D1', 'zv54D2', 'js54D2', 'zv54D3', 'ly54D1', 'zv54D4', 'ly54D2', 'zv54D5', 'zv54D6', 'ry54D3', 'zv54D7', 'zv54D8', 'zv54D9'],
     card: ['zv54A', 'zv54B', 'zv54C', 'zv54D']
+  };
+  /* THE GAME'S POOLS (the plan's 9.3.8b; his R35): the lines each state of the way back and of the fight draws from, in
+     the script's order (c_zvoice.js draws one, never the same twice inside its pool's length) */
+  const POOLS = {
+    seePocong: ['zv54g1', 'zv54g2'],
+    seeSoldier: ['zv54g3', 'zv54g4'],
+    seePonti: ['zv54g5', 'zv54g6'],
+    seeLady: ['zv54g7', 'zv54g8'],
+    tell: ['zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16'],
+    clear: ['zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26'],
+    perfect: ['zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31'],
+    hit: ['zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39'],
+    down: ['zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47'],
+    nine: ['zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59'],
+    stopMl: ['zv54g60', 'zv54g61', 'zv54g62'],
+    stopBn: ['zv54g63', 'zv54g64', 'zv54g65'],
+    stopRs: ['zv54g66', 'zv54g67', 'zv54g68'],
+    back: ['zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73'],
+    lowS: ['zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78'],
+    lowN: ['zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83'],
+    nobreath: ['zv54g84', 'zv54g85', 'zv54g86'],
+    chantUp: ['zv54g87', 'zv54g88'],
+    fake: ['zv54g89', 'zv54g90'],
+    after0: ['zv54g91', 'zv54g92'],
+    after1: ['zv54g93', 'zv54g94'],
+    after2: ['zv54g95', 'zv54g96'],
+    after3: ['zv54g97', 'zv54g98'],
+    after4: ['zv54g99', 'zv54g100'],
+    treeStart: ['zv54x1', 'zv54x2'],
+    snap: ['zv54x3', 'zv54x4', 'zv54x5'],
+    tight: ['zv54x6', 'zv54x7'],
+    look: ['zv54x8', 'zv54x9', 'zv54x10'],
+    down2: ['zv54x11', 'zv54x12'],
+    through: ['zv54x13'],
+    ladyRyan: ['zv54x14'],
+    w_trunk: ['js54g1'],
+    w_parade: ['js54g2'],
+    w_overhead: ['js54g3'],
+    fear: ['js54g4', 'js54g5', 'js54g6', 'js54g7', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7'],
+    early: ['js54g8', 'ly54g8', 'ds54g8', 'bn54g8', 'rs54g8', 'ml54g8'],
+    treeNine: ['js54x1', 'js54x2', 'ly54x1', 'ly54x2', 'ds54x1', 'ds54x2', 'bn54x1', 'bn54x2', 'rs54x1', 'rs54x2', 'ml54x1', 'ml54x2'],
+    w_tail: ['ly54g1'],
+    w_drain: ['ly54g2'],
+    w_ladyLamp: ['ly54g3'],
+    w_across: ['ds54g1'],
+    w_farLamp: ['ds54g2'],
+    w_flank: ['ds54g3'],
+    w_bundle: ['bn54g1'],
+    w_sentry: ['bn54g2'],
+    w_crosser: ['bn54g3'],
+    stoppedBn: ['bn54g9', 'bn54g10'],
+    freedBn: ['bn54g11', 'bn54g12'],
+    w_perch: ['rs54g1'],
+    w_sea: ['rs54g2'],
+    w_fake: ['rs54g3'],
+    stoppedRs: ['rs54g9', 'rs54g10'],
+    freedRs: ['rs54g11', 'rs54g12'],
+    w_banana: ['ml54g1'],
+    w_crown: ['ml54g2'],
+    w_limb: ['ml54g3'],
+    stoppedMl: ['ml54g9', 'ml54g10'],
+    freedMl: ['ml54g11', 'ml54g12'],
+    ryanHeld: ['ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8']
   };
   /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.
      Timed on the take's breaths from the line's own start once it is voiced (kit.captions, the thirtieth seam) */
@@ -9208,8 +9496,20 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const G of RG.ghosts) { if (!G.at || G.idle || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G); if (gp < 0.3 || gp > 26) continue; if (gp < bs) { bs = gp; best = G; } }
       return best; }
     /* under the tree, with nothing landing: Ryan and the strands over him; then the nearest of its hair on the ground */
-    function bossAim() { if (RB.ph === 2) { let best = null, bu = -1; for (const Q of RB.runners) if (Q.on && Q.u > bu) { bu = Q.u; best = Q; } if (best) return best.tip; }
-      return [RB.head[0], RB.head[1] + 1.9, RB.head[2]]; }
+    function bossAim() {
+      /* (15 Dec 2026, the fight's pictures on build 56: the lens followed the hair furthest along down to his own feet,
+         and Ryan, the tree and the lady in red left the picture: the path alone for seconds at a time. ITS SECOND PART
+         IS ONE HELD FRAME: a point on the path two fifths of the way to Ryan, so he and the tree's foot stand in the
+         picture's upper half and the path runs down its lower half to the screen's foot, where the hair must be
+         stopped; it leans a tenth of the way toward the hair that is furthest along, never more) */
+      if (RB.ph === 2) { const [ax, az] = roadPos(RG.s + 5.2, RG.d - 0.5), o = [ax, 0.5, az];
+        let best = null, bu = -1; for (const Q of RB.runners) if (Q.on && Q.u > bu) { bu = Q.u; best = Q; }
+        if (best) { o[0] += (best.tip[0] - o[0]) * 0.12; o[2] += (best.tip[2] - o[2]) * 0.12; }
+        return o; }
+      /* (15 Dec 2026, the fight's first pictures: aimed straight over his head, Ryan stood in the middle and went under the
+         EYES DOWN button whenever the lens tilted to what the tree sent. The lens now aims a fifth of the way from him toward
+         the crown its strands come from: he stands right of the middle, the strands' lower halves in the clear) */
+      const A = RB.strands.length ? RB.strands[2].a : RB.head; return [RB.head[0] + (A[0] - RB.head[0]) * 0.2, RB.head[1] + 1.9, RB.head[2] + (A[2] - RB.head[2]) * 0.2]; }
     /* WHILE NOTHING IS COMING THE LENS LOOKS ABOUT, as a walker at night does (R40): up through the crown he is coming
        under, across the road at the far lights, down at the drain, ahead to the next lamp. A stream of its own (v6.15).
        Never near THE TREE: there his eyes keep to the road (the chapter's own rule: don't look) */
@@ -9232,7 +9532,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          tree, Ryan and what holds him; the nearest thing coming; the road ahead */
       let sub = null, w = 2.6, zoom = 1, roll = 0;
       if (hot) { sub = ghRing(hot) >= 1 && hot.face ? hot.face : hot.at; w = CAMW.whip; zoom = 1 + 0.1 * ghRing(hot); }
-      else if (C.sub && RG.t < C.until && camLive(C.sub)) { sub = C.sub.kind ? C.sub.at : C.sub; w = C.w; zoom = C.zoom; roll = C.roll; }
+      else if (C.sub && RG.t < C.until && camLive(C.sub)) { sub = C.sub.kind ? C.sub.at : C.sub; w = C.w; zoom = C.zoom; roll = C.roll;
+        /* (at the tree he looks only PART-WAY to what it sends: Ryan stays in the picture, and clear of the button) */
+        if (RG.boss && sub) { const b = bossAim(); sub = [sub[0] * 0.55 + b[0] * 0.45, sub[1] * 0.55 + b[1] * 0.45, sub[2] * 0.55 + b[2] * 0.45]; zoom = 1 + (zoom - 1) * 0.5; } }
       else if (RG.boss) { sub = bossAim(); w = 2.4; }
       else { const F = rgFocus(); if (F) sub = F.at; }
       let wantYaw = RG.cy.x - angN(RG.cy.x), wantPitch = RG.boss ? 0.2 : RW.upPitch;
@@ -9552,7 +9854,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        strand) and so needed 20 s for five; a snapped strand grew back after 14, so its hold could NEVER be broken: 14 snaps in
        65 s, seven hits, Sanity 20, still its first part. A fight nobody can win is no fight: a strand now grows back after 24 s.
        One who does nothing still loses Ryan in 13 s (four pulled tight)) */
-    const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.03,
+    const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.055,
                  runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
     const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], torch: null };
@@ -9561,12 +9863,24 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const rbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 1, 32, 32, 31);
       g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(214,228,246,0.8)'); g.addColorStop(0.65, 'rgba(160,190,230,0.22)'); g.addColorStop(1, 'rgba(120,160,220,0)');
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    /* (15 Dec 2026, the fight's pictures) A STRAND'S AND A RUNNER'S OWN PAINT, ACROSS ITS WIDTH: black hair, soft at both
+       edges, with one dim line of sheen off its middle, as a lamp catches hair. (Its first cut had a bright cold edge either
+       side of a dark core: on build 57 every strand read as two WHITE WIRES and its hair on the ground as a ribbon outlined
+       in white; flat black before that, on build 56, read as cable. The pale things on a strand are its lights alone.)
+       Drawn with mipmaps, so a strand a few pixels wide is the average of this (a soft dark line), never a sampled
+       sheen that crawls as it sways (v26.1) */
+    const rbHair = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 4; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 64, 0);
+      g.addColorStop(0, 'rgba(9,9,13,0)'); g.addColorStop(0.15, 'rgba(9,9,13,0.93)'); g.addColorStop(0.27, 'rgba(9,9,13,1)'); g.addColorStop(0.315, 'rgba(92,108,138,1)'); g.addColorStop(0.36, 'rgba(9,9,13,1)');
+      g.addColorStop(0.85, 'rgba(9,9,13,0.93)'); g.addColorStop(1, 'rgba(9,9,13,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 4); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
     function bossMake() {
       if (RB.made) return; RB.made = true;
       const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; world.add(g); RB.g = g;
       const strip = (NS) => { const geo = new THREE.BufferGeometry(), idx = []; for (let k = 0; k < NS; k++) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3)); geo.setIndex(idx); owned.push(geo); return geo; };
-      const mS = B({ color: 0x0c0a09, side: THREE.DoubleSide });
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3));
+        { const uv = new Float32Array((NS + 1) * 4); for (let k = 0; k <= NS; k++) { uv[k * 4] = 0; uv[k * 4 + 1] = k / NS; uv[k * 4 + 2] = 1; uv[k * 4 + 3] = k / NS; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+        geo.setIndex(idx); owned.push(geo); return geo; };
+      const mS = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false });
       const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
       for (let i = 0; i < BN.strands; i++) {
         const geo = strip(16), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
@@ -9575,9 +9889,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         const an = i * 1.26 + 0.4;
         RB.strands.push({ i, NS: 16, geo, mesh, bead, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
       }
-      const mR = B({ color: 0x0a0807, side: THREE.DoubleSide });
+      const mR = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      /* (15 Dec 2026, the fight's pictures: its hair on the ground began from nowhere, a dark strip out of dark grass. EACH
+         RUNNER IS NOW THE END OF A FALL OF HAIR let down out of the crown to the ground where it begins: "down the trunk comes
+         its hair, like water" is the plan's own picture of this part, 9.3.4; the thing itself stays out of the frame's top) */
       for (let i = 0; i < 6; i++) { const geo = strip(20), mesh = new THREE.Mesh(geo, mR); mesh.frustumCulled = false; mesh.visible = false; g.add(mesh);
-        RB.runners.push({ i, NS: 20, geo, mesh, on: false, u: 0, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
+        const fgeo = strip(10), fmesh = new THREE.Mesh(fgeo, mS); fmesh.frustumCulled = false; fmesh.visible = false; g.add(fmesh);
+        RB.runners.push({ i, NS: 20, geo, mesh, fgeo, fmesh, on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
       /* his torch, fallen at his feet: a pool of its light on the path and a small glow (painted: never a light, v9.4) */
       const R = TURNAT.ryan;
       RB.torch = [pool(R.x + 0.35, 0.036, R.z + 0.2, 2.6, 2.6, 0xffe6b0, 0.55, { parent: g }), glow(R.x + 0.45, 0.12, R.z + 0.3, 0.5, 0xfff0c8, 0.9, null, g)];
@@ -9602,12 +9920,28 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* a runner of its hair on the ground: where the share u of its way is (the road's own x and z), wavering less as it
        nears him */
     function runnerAt(Q, u) { const s = Q.from[0] + (Q.to[0] - Q.from[0]) * u, d = Q.from[1] + (Q.to[1] - Q.from[1]) * u + 0.38 * Math.sin(u * 9 + Q.seed) * (1 - u); return roadPos(s, d); }
-    function runnerLay(Q) {
+    /* a runner's fall: from the crown (out of the frame's top) to the ground where the runner begins; let down in the third
+       of a second before the runner sets off, drawn back up as the runner burns */
+    const FALL = { top: 12.5, secs: 0.35, n: 10 };
+    function fallLay(Q, cam, burn) {
+      const NS = FALL.n, pos = Q.fgeo.attributes.position.array, has = rg01((RG.t - Q.t0) / FALL.secs) * (1 - burn);
+      Q.fmesh.visible = has > 0.02; if (!Q.fmesh.visible) return;
+      const r0 = runnerAt(Q, 0);
+      for (let k = 0; k <= NS; k++) { const u = (k / NS) * has, env = Math.sin(Math.PI * Math.min(1, u)), ph = RB.t * 0.9 + Q.seed + u * 2.6;
+        _sp[k * 3] = r0[0] + Math.sin(ph) * 0.14 * env; _sp[k * 3 + 1] = FALL.top + (0.035 - FALL.top) * u; _sp[k * 3 + 2] = r0[1] + Math.cos(ph * 0.8) * 0.14 * env; }
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
+        const dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], cx = cam.x - _sp[k * 3], cy = cam.y - _sp[k * 3 + 1], cz = cam.z - _sp[k * 3 + 2];
+        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = 0.07 + 0.06 * (k / NS); sx *= w / sl; sy *= w / sl; sz *= w / sl;
+        pos[k * 6] = _sp[k * 3] - sx; pos[k * 6 + 1] = _sp[k * 3 + 1] - sy; pos[k * 6 + 2] = _sp[k * 3 + 2] - sz; pos[k * 6 + 3] = _sp[k * 3] + sx; pos[k * 6 + 4] = _sp[k * 3 + 1] + sy; pos[k * 6 + 5] = _sp[k * 3 + 2] + sz; }
+      Q.fgeo.attributes.position.needsUpdate = true;
+    }
+    function runnerLay(Q, cam) {
       const NS = Q.NS, pos = Q.geo.attributes.position.array, burn = Q.burn > 0 ? rg01((RG.t - Q.burn) / 0.4) : 0;
-      Q.mesh.visible = Q.on || (Q.burn > 0 && burn < 1); if (!Q.mesh.visible) return;
+      Q.mesh.visible = Q.on || (Q.burn > 0 && burn < 1); if (!Q.mesh.visible) { Q.fmesh.visible = false; return; }
+      fallLay(Q, cam, burn);
       const uu = Q.u * (1 - burn);
       for (let k = 0; k <= NS; k++) { const p = runnerAt(Q, uu * k / NS); _sp[k * 3] = p[0]; _sp[k * 3 + 1] = 0.035; _sp[k * 3 + 2] = p[1]; }
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1); const dx = _sp[b * 3] - _sp[a * 3], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], l = Math.hypot(dx, dz) || 1, w = 0.03 + 0.17 * Math.pow(1 - k / NS, 0.7);
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1); const dx = _sp[b * 3] - _sp[a * 3], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], l = Math.hypot(dx, dz) || 1, w = (k === NS ? 0.012 : 0.06) + 0.16 * Math.pow(1 - k / NS, 0.7);
         pos[k * 6] = _sp[k * 3] - dz / l * w; pos[k * 6 + 1] = 0.035; pos[k * 6 + 2] = _sp[k * 3 + 2] + dx / l * w; pos[k * 6 + 3] = _sp[k * 3] + dz / l * w; pos[k * 6 + 4] = 0.035; pos[k * 6 + 5] = _sp[k * 3 + 2] - dx / l * w; }
       Q.geo.attributes.position.needsUpdate = true;
     }
@@ -9623,7 +9957,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
       Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; S.bead.material.opacity = 0; });
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.mesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.t0 = -9; Q.mesh.visible = false; Q.fmesh.visible = false; }
       RB.g.visible = true;
       { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
       if (typeof gaze === 'function') gaze(cast.ryan, RB.strands[2].a, { reach: 0.9, secs: 1.4 });
@@ -9690,17 +10024,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         /* its hair along the ground, sooner and sooner, sometimes two at once */
         if (RB.runN < BN.runs && RG.t >= RB.nextRun) { const two = RB.runN % 4 === 3 ? 2 : 1;
           for (let k = 0; k < two; k++) { const Q = RB.runners.find(q => !q.on && !(q.burn > 0 && RG.t - q.burn < 0.5)); if (!Q) break;
-            const side = (RB.runN + k) % 2 ? 1 : -1; Q.on = true; Q.u = 0; Q.burn = -9; Q.seed = RB.runN * 1.9 + k;
+            const side = (RB.runN + k) % 2 ? 1 : -1; Q.on = true; Q.u = 0; Q.t0 = RG.t; Q.burn = -9; Q.seed = RB.runN * 1.9 + k;
             Q.from = [RS.tree - 2.2 - rgRnd() * 1.5, -3.6 + rgRnd() * 3.4]; Q.to = [RG.s - 0.6, RG.d + side * (0.25 + rgRnd() * 0.7)]; Q.len = Math.abs(Q.from[0] - Q.to[0]); RB.runN++; }
           const kk = RB.runN / BN.runs; RB.nextRun = RG.t + BN.runGap[0] + (BN.runGap[1] - BN.runGap[0]) * kk; sfx54('u54hair', 0.8, 0); }
-        for (const Q of RB.runners) { if (!Q.on) continue; Q.u += BN.runSpeed * (1 + 0.25 * (RB.runN / BN.runs)) * dt / Q.len;
+        for (const Q of RB.runners) { if (!Q.on) continue; if (RG.t - Q.t0 >= FALL.secs) Q.u += BN.runSpeed * (1 + 0.25 * (RB.runN / BN.runs)) * dt / Q.len;
           const p = runnerAt(Q, Math.min(1, Q.u)); Q.tip[0] = p[0]; Q.tip[1] = 0.12; Q.tip[2] = p[1];
           if (Q.u >= 1) { Q.on = false; Q.burn = -9; RG.through++; RG.stThrough++; RG.coldT = RG.t; sfx54('u54cold', 0.8, 0); rgNerve(-BN.runNerve); } }
         /* it looks in pairs, the second fast; the lady in red, by Ryan */
         if (RB.pairStep < BN.pair.length && t2 >= BN.pair[RB.pairStep] && !RG.look) { RB.pairStep++; treeLook(false); RB.pairSecond = 0; }
         else if (RB.pairSecond === 0 && !RG.look) { RB.pairSecond = RG.t + 0.35; }
         else if (RB.pairSecond > 0 && RG.t >= RB.pairSecond && !RG.look) { RB.pairSecond = -1; treeLook(true); }
-        if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.6); }
+        if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.0, -1.25); }      // (beside him on the tree's side, a pace nearer: at 0.25 she stood ON him, her mark over his head: build 54's picture)
         if (!RG.failed && (t2 >= BN.p2 || RB.runN >= BN.runs) && !RB.runners.some(q => q.on) && !RG.look && RB.pairSecond < 0) { bossEnd(); return; }
       }
       RG.zoomK += Math.max(-2 * dt, Math.min(1.4 * dt, ((RG.look || RB.tight >= 2) ? 1 : 0) - RG.zoomK));
@@ -9713,7 +10047,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const S of RB.strands) { strandLay(S, _zgB); const live1 = S.st === 'slide' || S.st === 'tight';
         if (live1) { strandAt(S, S.u, S.at); S.bead.position.set(S.at[0], S.at[1], S.at[2]); }
         S.bead.material.opacity = live1 ? 0.95 : Math.max(0, S.bead.material.opacity - 4 * dt); S.bead.scale.setScalar(live1 && S.st === 'tight' ? 0.42 + 0.06 * Math.sin(RG.t * 22) : 0.34); }
-      for (const Q of RB.runners) runnerLay(Q);
+      for (const Q of RB.runners) runnerLay(Q, _zgB);
       burstTick(dt); rgFx(); rgMarks(); chantBtn();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
     }
@@ -9733,7 +10067,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (kit) { kit.railsMarks(null); kit.rails(null, { back: true }); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
-      for (const Q of RB.runners) { Q.on = false; Q.mesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.mesh.visible = false; Q.fmesh.visible = false; }
       chantBtn(); RG.on = false; RG.boss = false; RG.mirror = false;
       book('turn'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark();
       turnBegin();
@@ -9742,7 +10076,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function bossStop() {
       RB.on = false; RG.boss = false; RG.mirror = false;
       if (RB.g) RB.g.visible = false;
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
       for (const S of RB.strands) { S.st = 'off'; if (S.bead) S.bead.material.opacity = 0; if (S.mesh) S.mesh.visible = false; }
       if (cast.ryan && cast.ryan.group) cast.ryan.group.position.y = 0;
       if (typeof gaze === 'function' && cast.ryan) gaze(cast.ryan, null, { secs: 0.2 });

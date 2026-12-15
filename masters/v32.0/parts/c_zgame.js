@@ -820,8 +820,20 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const G of RG.ghosts) { if (!G.at || G.idle || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G); if (gp < 0.3 || gp > 26) continue; if (gp < bs) { bs = gp; best = G; } }
       return best; }
     /* under the tree, with nothing landing: Ryan and the strands over him; then the nearest of its hair on the ground */
-    function bossAim() { if (RB.ph === 2) { let best = null, bu = -1; for (const Q of RB.runners) if (Q.on && Q.u > bu) { bu = Q.u; best = Q; } if (best) return best.tip; }
-      return [RB.head[0], RB.head[1] + 1.9, RB.head[2]]; }
+    function bossAim() {
+      /* (15 Dec 2026, the fight's pictures on build 56: the lens followed the hair furthest along down to his own feet,
+         and Ryan, the tree and the lady in red left the picture: the path alone for seconds at a time. ITS SECOND PART
+         IS ONE HELD FRAME: a point on the path two fifths of the way to Ryan, so he and the tree's foot stand in the
+         picture's upper half and the path runs down its lower half to the screen's foot, where the hair must be
+         stopped; it leans a tenth of the way toward the hair that is furthest along, never more) */
+      if (RB.ph === 2) { const [ax, az] = roadPos(RG.s + 5.2, RG.d - 0.5), o = [ax, 0.5, az];
+        let best = null, bu = -1; for (const Q of RB.runners) if (Q.on && Q.u > bu) { bu = Q.u; best = Q; }
+        if (best) { o[0] += (best.tip[0] - o[0]) * 0.12; o[2] += (best.tip[2] - o[2]) * 0.12; }
+        return o; }
+      /* (15 Dec 2026, the fight's first pictures: aimed straight over his head, Ryan stood in the middle and went under the
+         EYES DOWN button whenever the lens tilted to what the tree sent. The lens now aims a fifth of the way from him toward
+         the crown its strands come from: he stands right of the middle, the strands' lower halves in the clear) */
+      const A = RB.strands.length ? RB.strands[2].a : RB.head; return [RB.head[0] + (A[0] - RB.head[0]) * 0.2, RB.head[1] + 1.9, RB.head[2] + (A[2] - RB.head[2]) * 0.2]; }
     /* WHILE NOTHING IS COMING THE LENS LOOKS ABOUT, as a walker at night does (R40): up through the crown he is coming
        under, across the road at the far lights, down at the drain, ahead to the next lamp. A stream of its own (v6.15).
        Never near THE TREE: there his eyes keep to the road (the chapter's own rule: don't look) */
@@ -844,7 +856,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          tree, Ryan and what holds him; the nearest thing coming; the road ahead */
       let sub = null, w = 2.6, zoom = 1, roll = 0;
       if (hot) { sub = ghRing(hot) >= 1 && hot.face ? hot.face : hot.at; w = CAMW.whip; zoom = 1 + 0.1 * ghRing(hot); }
-      else if (C.sub && RG.t < C.until && camLive(C.sub)) { sub = C.sub.kind ? C.sub.at : C.sub; w = C.w; zoom = C.zoom; roll = C.roll; }
+      else if (C.sub && RG.t < C.until && camLive(C.sub)) { sub = C.sub.kind ? C.sub.at : C.sub; w = C.w; zoom = C.zoom; roll = C.roll;
+        /* (at the tree he looks only PART-WAY to what it sends: Ryan stays in the picture, and clear of the button) */
+        if (RG.boss && sub) { const b = bossAim(); sub = [sub[0] * 0.55 + b[0] * 0.45, sub[1] * 0.55 + b[1] * 0.45, sub[2] * 0.55 + b[2] * 0.45]; zoom = 1 + (zoom - 1) * 0.5; } }
       else if (RG.boss) { sub = bossAim(); w = 2.4; }
       else { const F = rgFocus(); if (F) sub = F.at; }
       let wantYaw = RG.cy.x - angN(RG.cy.x), wantPitch = RG.boss ? 0.2 : RW.upPitch;
@@ -1164,7 +1178,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        strand) and so needed 20 s for five; a snapped strand grew back after 14, so its hold could NEVER be broken: 14 snaps in
        65 s, seven hits, Sanity 20, still its first part. A fight nobody can win is no fight: a strand now grows back after 24 s.
        One who does nothing still loses Ryan in 13 s (four pulled tight)) */
-    const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.03,
+    const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.055,
                  runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
     const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], torch: null };
@@ -1173,12 +1187,24 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const rbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 1, 32, 32, 31);
       g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(214,228,246,0.8)'); g.addColorStop(0.65, 'rgba(160,190,230,0.22)'); g.addColorStop(1, 'rgba(120,160,220,0)');
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    /* (15 Dec 2026, the fight's pictures) A STRAND'S AND A RUNNER'S OWN PAINT, ACROSS ITS WIDTH: black hair, soft at both
+       edges, with one dim line of sheen off its middle, as a lamp catches hair. (Its first cut had a bright cold edge either
+       side of a dark core: on build 57 every strand read as two WHITE WIRES and its hair on the ground as a ribbon outlined
+       in white; flat black before that, on build 56, read as cable. The pale things on a strand are its lights alone.)
+       Drawn with mipmaps, so a strand a few pixels wide is the average of this (a soft dark line), never a sampled
+       sheen that crawls as it sways (v26.1) */
+    const rbHair = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 4; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 64, 0);
+      g.addColorStop(0, 'rgba(9,9,13,0)'); g.addColorStop(0.15, 'rgba(9,9,13,0.93)'); g.addColorStop(0.27, 'rgba(9,9,13,1)'); g.addColorStop(0.315, 'rgba(92,108,138,1)'); g.addColorStop(0.36, 'rgba(9,9,13,1)');
+      g.addColorStop(0.85, 'rgba(9,9,13,0.93)'); g.addColorStop(1, 'rgba(9,9,13,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 4); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
     function bossMake() {
       if (RB.made) return; RB.made = true;
       const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; world.add(g); RB.g = g;
       const strip = (NS) => { const geo = new THREE.BufferGeometry(), idx = []; for (let k = 0; k < NS; k++) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3)); geo.setIndex(idx); owned.push(geo); return geo; };
-      const mS = B({ color: 0x0c0a09, side: THREE.DoubleSide });
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3));
+        { const uv = new Float32Array((NS + 1) * 4); for (let k = 0; k <= NS; k++) { uv[k * 4] = 0; uv[k * 4 + 1] = k / NS; uv[k * 4 + 2] = 1; uv[k * 4 + 3] = k / NS; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+        geo.setIndex(idx); owned.push(geo); return geo; };
+      const mS = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false });
       const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
       for (let i = 0; i < BN.strands; i++) {
         const geo = strip(16), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
@@ -1187,9 +1213,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         const an = i * 1.26 + 0.4;
         RB.strands.push({ i, NS: 16, geo, mesh, bead, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
       }
-      const mR = B({ color: 0x0a0807, side: THREE.DoubleSide });
+      const mR = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      /* (15 Dec 2026, the fight's pictures: its hair on the ground began from nowhere, a dark strip out of dark grass. EACH
+         RUNNER IS NOW THE END OF A FALL OF HAIR let down out of the crown to the ground where it begins: "down the trunk comes
+         its hair, like water" is the plan's own picture of this part, 9.3.4; the thing itself stays out of the frame's top) */
       for (let i = 0; i < 6; i++) { const geo = strip(20), mesh = new THREE.Mesh(geo, mR); mesh.frustumCulled = false; mesh.visible = false; g.add(mesh);
-        RB.runners.push({ i, NS: 20, geo, mesh, on: false, u: 0, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
+        const fgeo = strip(10), fmesh = new THREE.Mesh(fgeo, mS); fmesh.frustumCulled = false; fmesh.visible = false; g.add(fmesh);
+        RB.runners.push({ i, NS: 20, geo, mesh, fgeo, fmesh, on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
       /* his torch, fallen at his feet: a pool of its light on the path and a small glow (painted: never a light, v9.4) */
       const R = TURNAT.ryan;
       RB.torch = [pool(R.x + 0.35, 0.036, R.z + 0.2, 2.6, 2.6, 0xffe6b0, 0.55, { parent: g }), glow(R.x + 0.45, 0.12, R.z + 0.3, 0.5, 0xfff0c8, 0.9, null, g)];
@@ -1214,12 +1244,28 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* a runner of its hair on the ground: where the share u of its way is (the road's own x and z), wavering less as it
        nears him */
     function runnerAt(Q, u) { const s = Q.from[0] + (Q.to[0] - Q.from[0]) * u, d = Q.from[1] + (Q.to[1] - Q.from[1]) * u + 0.38 * Math.sin(u * 9 + Q.seed) * (1 - u); return roadPos(s, d); }
-    function runnerLay(Q) {
+    /* a runner's fall: from the crown (out of the frame's top) to the ground where the runner begins; let down in the third
+       of a second before the runner sets off, drawn back up as the runner burns */
+    const FALL = { top: 12.5, secs: 0.35, n: 10 };
+    function fallLay(Q, cam, burn) {
+      const NS = FALL.n, pos = Q.fgeo.attributes.position.array, has = rg01((RG.t - Q.t0) / FALL.secs) * (1 - burn);
+      Q.fmesh.visible = has > 0.02; if (!Q.fmesh.visible) return;
+      const r0 = runnerAt(Q, 0);
+      for (let k = 0; k <= NS; k++) { const u = (k / NS) * has, env = Math.sin(Math.PI * Math.min(1, u)), ph = RB.t * 0.9 + Q.seed + u * 2.6;
+        _sp[k * 3] = r0[0] + Math.sin(ph) * 0.14 * env; _sp[k * 3 + 1] = FALL.top + (0.035 - FALL.top) * u; _sp[k * 3 + 2] = r0[1] + Math.cos(ph * 0.8) * 0.14 * env; }
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
+        const dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], cx = cam.x - _sp[k * 3], cy = cam.y - _sp[k * 3 + 1], cz = cam.z - _sp[k * 3 + 2];
+        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = 0.07 + 0.06 * (k / NS); sx *= w / sl; sy *= w / sl; sz *= w / sl;
+        pos[k * 6] = _sp[k * 3] - sx; pos[k * 6 + 1] = _sp[k * 3 + 1] - sy; pos[k * 6 + 2] = _sp[k * 3 + 2] - sz; pos[k * 6 + 3] = _sp[k * 3] + sx; pos[k * 6 + 4] = _sp[k * 3 + 1] + sy; pos[k * 6 + 5] = _sp[k * 3 + 2] + sz; }
+      Q.fgeo.attributes.position.needsUpdate = true;
+    }
+    function runnerLay(Q, cam) {
       const NS = Q.NS, pos = Q.geo.attributes.position.array, burn = Q.burn > 0 ? rg01((RG.t - Q.burn) / 0.4) : 0;
-      Q.mesh.visible = Q.on || (Q.burn > 0 && burn < 1); if (!Q.mesh.visible) return;
+      Q.mesh.visible = Q.on || (Q.burn > 0 && burn < 1); if (!Q.mesh.visible) { Q.fmesh.visible = false; return; }
+      fallLay(Q, cam, burn);
       const uu = Q.u * (1 - burn);
       for (let k = 0; k <= NS; k++) { const p = runnerAt(Q, uu * k / NS); _sp[k * 3] = p[0]; _sp[k * 3 + 1] = 0.035; _sp[k * 3 + 2] = p[1]; }
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1); const dx = _sp[b * 3] - _sp[a * 3], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], l = Math.hypot(dx, dz) || 1, w = 0.03 + 0.17 * Math.pow(1 - k / NS, 0.7);
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1); const dx = _sp[b * 3] - _sp[a * 3], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], l = Math.hypot(dx, dz) || 1, w = (k === NS ? 0.012 : 0.06) + 0.16 * Math.pow(1 - k / NS, 0.7);
         pos[k * 6] = _sp[k * 3] - dz / l * w; pos[k * 6 + 1] = 0.035; pos[k * 6 + 2] = _sp[k * 3 + 2] + dx / l * w; pos[k * 6 + 3] = _sp[k * 3] + dz / l * w; pos[k * 6 + 4] = 0.035; pos[k * 6 + 5] = _sp[k * 3 + 2] - dx / l * w; }
       Q.geo.attributes.position.needsUpdate = true;
     }
@@ -1235,7 +1281,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
       Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; S.bead.material.opacity = 0; });
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.mesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.t0 = -9; Q.mesh.visible = false; Q.fmesh.visible = false; }
       RB.g.visible = true;
       { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
       if (typeof gaze === 'function') gaze(cast.ryan, RB.strands[2].a, { reach: 0.9, secs: 1.4 });
@@ -1302,17 +1348,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         /* its hair along the ground, sooner and sooner, sometimes two at once */
         if (RB.runN < BN.runs && RG.t >= RB.nextRun) { const two = RB.runN % 4 === 3 ? 2 : 1;
           for (let k = 0; k < two; k++) { const Q = RB.runners.find(q => !q.on && !(q.burn > 0 && RG.t - q.burn < 0.5)); if (!Q) break;
-            const side = (RB.runN + k) % 2 ? 1 : -1; Q.on = true; Q.u = 0; Q.burn = -9; Q.seed = RB.runN * 1.9 + k;
+            const side = (RB.runN + k) % 2 ? 1 : -1; Q.on = true; Q.u = 0; Q.t0 = RG.t; Q.burn = -9; Q.seed = RB.runN * 1.9 + k;
             Q.from = [RS.tree - 2.2 - rgRnd() * 1.5, -3.6 + rgRnd() * 3.4]; Q.to = [RG.s - 0.6, RG.d + side * (0.25 + rgRnd() * 0.7)]; Q.len = Math.abs(Q.from[0] - Q.to[0]); RB.runN++; }
           const kk = RB.runN / BN.runs; RB.nextRun = RG.t + BN.runGap[0] + (BN.runGap[1] - BN.runGap[0]) * kk; sfx54('u54hair', 0.8, 0); }
-        for (const Q of RB.runners) { if (!Q.on) continue; Q.u += BN.runSpeed * (1 + 0.25 * (RB.runN / BN.runs)) * dt / Q.len;
+        for (const Q of RB.runners) { if (!Q.on) continue; if (RG.t - Q.t0 >= FALL.secs) Q.u += BN.runSpeed * (1 + 0.25 * (RB.runN / BN.runs)) * dt / Q.len;
           const p = runnerAt(Q, Math.min(1, Q.u)); Q.tip[0] = p[0]; Q.tip[1] = 0.12; Q.tip[2] = p[1];
           if (Q.u >= 1) { Q.on = false; Q.burn = -9; RG.through++; RG.stThrough++; RG.coldT = RG.t; sfx54('u54cold', 0.8, 0); rgNerve(-BN.runNerve); } }
         /* it looks in pairs, the second fast; the lady in red, by Ryan */
         if (RB.pairStep < BN.pair.length && t2 >= BN.pair[RB.pairStep] && !RG.look) { RB.pairStep++; treeLook(false); RB.pairSecond = 0; }
         else if (RB.pairSecond === 0 && !RG.look) { RB.pairSecond = RG.t + 0.35; }
         else if (RB.pairSecond > 0 && RG.t >= RB.pairSecond && !RG.look) { RB.pairSecond = -1; treeLook(true); }
-        if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.6); }
+        if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.0, -1.25); }      // (beside him on the tree's side, a pace nearer: at 0.25 she stood ON him, her mark over his head: build 54's picture)
         if (!RG.failed && (t2 >= BN.p2 || RB.runN >= BN.runs) && !RB.runners.some(q => q.on) && !RG.look && RB.pairSecond < 0) { bossEnd(); return; }
       }
       RG.zoomK += Math.max(-2 * dt, Math.min(1.4 * dt, ((RG.look || RB.tight >= 2) ? 1 : 0) - RG.zoomK));
@@ -1325,7 +1371,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const S of RB.strands) { strandLay(S, _zgB); const live1 = S.st === 'slide' || S.st === 'tight';
         if (live1) { strandAt(S, S.u, S.at); S.bead.position.set(S.at[0], S.at[1], S.at[2]); }
         S.bead.material.opacity = live1 ? 0.95 : Math.max(0, S.bead.material.opacity - 4 * dt); S.bead.scale.setScalar(live1 && S.st === 'tight' ? 0.42 + 0.06 * Math.sin(RG.t * 22) : 0.34); }
-      for (const Q of RB.runners) runnerLay(Q);
+      for (const Q of RB.runners) runnerLay(Q, _zgB);
       burstTick(dt); rgFx(); rgMarks(); chantBtn();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
     }
@@ -1345,7 +1391,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (kit) { kit.railsMarks(null); kit.rails(null, { back: true }); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
-      for (const Q of RB.runners) { Q.on = false; Q.mesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.mesh.visible = false; Q.fmesh.visible = false; }
       chantBtn(); RG.on = false; RG.boss = false; RG.mirror = false;
       book('turn'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark();
       turnBegin();
@@ -1354,7 +1400,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function bossStop() {
       RB.on = false; RG.boss = false; RG.mirror = false;
       if (RB.g) RB.g.visible = false;
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; }
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
       for (const S of RB.strands) { S.st = 'off'; if (S.bead) S.bead.material.opacity = 0; if (S.mesh) S.mesh.visible = false; }
       if (cast.ryan && cast.ryan.group) cast.ryan.group.position.y = 0;
       if (typeof gaze === 'function' && cast.ryan) gaze(cast.ryan, null, { secs: 0.2 });

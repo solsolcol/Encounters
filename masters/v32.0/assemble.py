@@ -87,7 +87,8 @@ EDITS = [
     ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;", "const WALKS = /^(walkdance|Run_02|Run_03|Walking|Running)$/;"),
 ]
 
-AT = ['open', 'in', 'fence', 'back', 'turn', 'ask', 'lose', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3)
+AT = ['open', 'in', 'fence', 'back', 'game', 'tree', 'turn', 'ask', 'lose', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3; `game` the way back's game and `tree` the fight under it: the plan's 9.3.8b)
+POOL_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')      # a game line's pool: the state of the game that draws it
 ABBREV = re.compile(r'\bL\.?P\b\.?')                  # chaptertest's own test (v21.8): a title's letters
 SCANS = ['tools/probes/usebefore.mjs', 'tools/probes/undefscan.mjs', 'tools/probes/dupfuncs.mjs']
 
@@ -123,6 +124,9 @@ def read_script():
         if 'secs' in r and not (isinstance(r['secs'], (int, float)) and r['secs'] > 0): die('lines.json: %s has a length that is not one' % k)
         if 'pace' in r and not (isinstance(r['pace'], (int, float)) and r['pace'] > 0): die('lines.json: %s has a pace that is not one' % k)
         if 'draft' in r: die('lines.json: %s carries a draft mark: this chapter has none' % k)
+        if r.get('at') in ('game', 'tree'):
+            if not POOL_RE.match(str(r.get('pool', ''))): die('lines.json: %s is a line of the game with no pool (the state that draws it)' % k)
+        elif 'pool' in r: die('lines.json: %s has a pool but is not a line of the game' % k)
         if r.get('chant'):
             C = r.get('captions')
             # (each [the Pali as chanted, its meaning], and a third value where voices/chantcaps.py has timed it on its breaths)
@@ -175,6 +179,16 @@ def lines_block(pace, speakers, rows):
     for i, a in enumerate(used):
         keys = [q(r['key']) for r in rows if r['at'] == a]
         out.append('    %s: [%s]%s' % (a, ', '.join(keys), '' if i == len(used) - 1 else ','))
+    out.append('  };')
+    out.append('  /* THE GAME\'S POOLS (the plan\'s 9.3.8b; his R35): the lines each state of the way back and of the fight draws from, in')
+    out.append('     the script\'s order (c_zvoice.js draws one, never the same twice inside its pool\'s length) */')
+    out.append('  const POOLS = {')
+    pools = []
+    for r in rows:
+        if 'pool' in r and r['pool'] not in pools: pools.append(r['pool'])
+    for i, pl in enumerate(pools):
+        keys = [q(r['key']) for r in rows if r.get('pool') == pl]
+        out.append('    %s: [%s]%s' % (pl, ', '.join(keys), '' if i == len(pools) - 1 else ','))
     out.append('  };')
     out.append('  /* THE CHANTS\' CAPTIONS (the plan\'s 11.6; v21.31): each chant\'s lines as [the Pali as chanted, its meaning], in order.')
     out.append('     Timed on the take\'s breaths from the line\'s own start once it is voiced (kit.captions, the thirtieth seam) */')

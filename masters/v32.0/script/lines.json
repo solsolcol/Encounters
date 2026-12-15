@@ -1,1164 +1,2726 @@
 {
- "_about": "Episode 5 chapter 4 (S1·19, The Thing In The Tree): every line the chapter speaks, ONE copy (masters/v32.0/assemble.py writes the tables). The plan's sections 8, 10 and 11 (docs/V32.0-E5C4-PLAN.md), approved whole by his taps (R2, R4: 14 Dec 2026). A line carries its measured `secs` once voiced; until then its length is its words / pace. `thought` marks his voice over a picture (no lips move). A line marked (mine) in its `where` is not the case file's; the others of his voice are the case file's own, word for word or shortened.",
- "pace": 2.3,
- "speakers": {
-  "zv": {
-   "name": "Master Zavier (the player)",
-   "registry": "jamesAdult",
-   "voice": "Brian, his voice since episode 3"
-  },
-  "ry": {
-   "name": "Ryan",
-   "registry": "ryan54",
-   "voice": "NEW: to be cast (three candidates, each measured as one person by tools/voiceid.py; his ear picks)"
-  },
-  "js": {
-   "name": "Jason",
-   "registry": "jason54",
-   "voice": "NEW: to be cast (three candidates; his ear picks)"
-  },
-  "ly": {
-   "name": "Auntie Lily",
-   "registry": "lily53",
-   "voice": "the older voice picked in episode 5 chapter 3 (R29 there)"
-  },
-  "ds": {
-   "name": "Desmond",
-   "registry": "desmond53",
-   "voice": "David (XxnXw151E3nb1V85MRlS), as episode 5 chapter 3: eleven_v4 at stability 0.8 and similarity 0.9 held him one person (R19 there)"
-  },
-  "bn": {
-   "name": "Uncle Benny",
-   "registry": "benny54",
-   "voice": "NEW: to be cast (an older Singaporean man)"
-  },
-  "rs": {
-   "name": "Auntie Rose",
-   "registry": "rose54",
-   "voice": "NEW: to be cast (an older Singaporean woman, not Auntie Lily's)"
-  },
-  "ml": {
-   "name": "Mei Ling",
-   "registry": "meiling54",
-   "voice": "NEW: to be cast (a Singaporean woman in her twenties)"
-  }
- },
- "lines": [
-  {
-   "key": "zv54o1",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening, over black and the hawker centre's noise: his voice (the case file's own)",
-   "text": "Another outing with the devotees. Around ten of us that night.",
-   "thought": true
-  },
-  {
-   "key": "bn54o1",
-   "who": "bn",
-   "at": "open",
-   "where": "the opening: the ring on the pavement after dinner",
-   "text": "Wah. Every time queue so long, every time still worth it."
-  },
-  {
-   "key": "rs54o1",
-   "who": "rs",
-   "at": "open",
-   "where": "the opening: to Uncle Benny",
-   "text": "You ate two plates. Of course worth it."
-  },
-  {
-   "key": "ly54o1",
-   "who": "ly",
-   "at": "open",
-   "where": "the opening: to her nephew, half a step outside the ring",
-   "text": "Ryan, enough or not? So quiet, I thought you never eat."
-  },
-  {
-   "key": "ry54o1",
-   "who": "ry",
-   "at": "open",
-   "where": "the opening: his first words",
-   "text": "Enough, Auntie. Very full."
-  },
-  {
-   "key": "ly54o2",
-   "who": "ly",
-   "at": "open",
-   "where": "the opening: she presents him",
-   "text": "Brother, this one my nephew. Ryan. First time follow us."
-  },
-  {
-   "key": "zv54o2",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening: to Ryan",
-   "text": "Welcome, Ryan."
-  },
-  {
-   "key": "js54o1",
-   "who": "js",
-   "at": "open",
-   "where": "the opening: Jason, his phone out",
-   "text": "Eh, not even ten o'clock. So early go home ah?"
-  },
-  {
-   "key": "ml54o1",
-   "who": "ml",
-   "at": "open",
-   "where": "the opening: to Jason",
-   "text": "Then you want to do what?"
-  },
-  {
-   "key": "js54o2",
-   "who": "js",
-   "at": "open",
-   "where": "the opening: the idea",
-   "text": "Old Changi Hospital. Down the road only. Walk there, walk back."
-  },
-  {
-   "key": "ds54o1",
-   "who": "ds",
-   "at": "open",
-   "where": "the opening: Desmond, at once",
-   "text": "No. No, no. After that hotel? I'm not going."
-  },
-  {
-   "key": "js54o3",
-   "who": "js",
-   "at": "open",
-   "where": "the opening: Jason presses",
-   "text": "Outside only lah. Never go in. Just see see."
-  },
-  {
-   "key": "ly54o3",
-   "who": "ly",
-   "at": "open",
-   "where": "the opening: Auntie Lily's caution",
-   "text": "Jason. Night time, don't anyhow go these places. Don't anyhow point, don't anyhow say."
-  },
-  {
-   "key": "js54o4",
-   "who": "js",
-   "at": "open",
-   "where": "the opening: they all look at him",
-   "text": "Auntie, Brother is here what."
-  },
-  {
-   "key": "zv54o3",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening: his thought as they all look at him (mine)",
-   "text": "They were going to go, with me or without me.",
-   "thought": true
-  },
-  {
-   "key": "zv54o4",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening: his rule for the walk",
-   "text": "Okay. Outside only. Public road. Nobody goes past any fence. And all of you walk behind me."
-  },
-  {
-   "key": "ds54o2",
-   "who": "ds",
-   "at": "open",
-   "where": "the opening: Desmond gives in",
-   "text": "...I walk in the middle."
-  },
-  {
-   "key": "ly54o4",
-   "who": "ly",
-   "at": "open",
-   "where": "the opening: lower, as they set off; Ryan is looking at the dark line of trees",
-   "text": "Ryan. What are you looking at?"
-  },
-  {
-   "key": "ry54o2",
-   "who": "ry",
-   "at": "open",
-   "where": "the opening: its last words",
-   "text": "Nothing, Auntie."
-  },
-  {
-   "key": "zv54i1",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, at the village's last lamp",
-   "text": "Before we go. Everybody wearing your amulet?"
-  },
-  {
-   "key": "rs54i1",
-   "who": "rs",
-   "at": "in",
-   "where": "the walk in: a voice from the group",
-   "text": "Got."
-  },
-  {
-   "key": "ds54i1",
-   "who": "ds",
-   "at": "in",
-   "where": "the walk in: a voice from the group",
-   "text": "Got, Brother."
-  },
-  {
-   "key": "bn54i1",
-   "who": "bn",
-   "at": "in",
-   "where": "the walk in: Uncle Benny (he had left his at home on the temple trip)",
-   "text": "This time I bring."
-  },
-  {
-   "key": "zv54i2",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, leaving the lights: his voice (the case file's own)",
-   "text": "I led from the front.",
-   "thought": true
-  },
-  {
-   "key": "zv54i3",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, the second lamp: his chant begins by itself (the case file's own)",
-   "text": "As we walked through the dark, the familiar thing happened again. My mouth began chanting on its own.",
-   "thought": true
-  },
-  {
-   "key": "ry54i1",
-   "who": "ry",
-   "at": "in",
-   "where": "the walk in: Ryan hears the chant",
-   "text": "Brother? You're saying something?"
-  },
-  {
-   "key": "zv54i4",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in: to Ryan",
-   "text": "It's okay. Keep walking."
-  },
-  {
-   "key": "ds54i2",
-   "who": "ds",
-   "at": "in",
-   "where": "the walk in: Desmond, to Ryan",
-   "text": "That one is normal. Last time also like that."
-  },
-  {
-   "key": "zv54i5",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, the first heavy place (the case file's own)",
-   "text": "By then I had experienced it enough to recognise what was happening.",
-   "thought": true
-  },
-  {
-   "key": "zv54i6",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, the first heavy place cleared (the case file's own)",
-   "text": "It felt almost as though I was clearing the path ahead of the group.",
-   "thought": true
-  },
-  {
-   "key": "js54i1",
-   "who": "js",
-   "at": "in",
-   "where": "the walk in, the road between the lamps",
-   "text": "So quiet. Where got ghost."
-  },
-  {
-   "key": "ly54i1",
-   "who": "ly",
-   "at": "in",
-   "where": "the walk in: to Jason",
-   "text": "Jason. Mouth."
-  },
-  {
-   "key": "ml54i1",
-   "who": "ml",
-   "at": "in",
-   "where": "the walk in: a plane comes in low over the sea",
-   "text": "Eh, the plane so low."
-  },
-  {
-   "key": "zv54i7",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, the second heavy place (the case file's own)",
-   "text": "Chant. Blow. Keep moving.",
-   "thought": true
-  },
-  {
-   "key": "rs54i2",
-   "who": "rs",
-   "at": "in",
-   "where": "the walk in: led into a heavy place he has not cleared",
-   "text": "Wah, suddenly so cold."
-  },
-  {
-   "key": "zv54i8",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, under the tree the first time (mine)",
-   "text": "It was heavier along this stretch than anywhere else. Nothing in me said to blow. So I kept walking.",
-   "thought": true
-  },
-  {
-   "key": "zv54i9",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, under the tree: his look rises into the branches (mine; once)",
-   "text": "Don't. Keep walking.",
-   "thought": true
-  },
-  {
-   "key": "zv54i10",
-   "who": "zv",
-   "at": "in",
-   "where": "the walk in, under the tree: Spirit Vision opened there shuts by itself (mine)",
-   "text": "No. Not this one.",
-   "thought": true
-  },
-  {
-   "key": "js54f1",
-   "who": "js",
-   "at": "fence",
-   "where": "the fence: Jason at the stair's foot",
-   "text": "This one ah? Like that only?"
-  },
-  {
-   "key": "rs54f1",
-   "who": "rs",
-   "at": "fence",
-   "where": "the fence: Auntie Rose",
-   "text": "So dark. Cannot see anything."
-  },
-  {
-   "key": "bn54f1",
-   "who": "bn",
-   "at": "fence",
-   "where": "the fence: Uncle Benny remembers",
-   "text": "Last time I came here for X-ray, you know. Army time. That time still a proper hospital."
-  },
-  {
-   "key": "ml54f1",
-   "who": "ml",
-   "at": "fence",
-   "where": "the fence: Mei Ling, her torch on the board at the top of the slope",
-   "text": "'State property.' Cannot go in one."
-  },
-  {
-   "key": "zv54f1",
-   "who": "zv",
-   "at": "fence",
-   "where": "the fence: where they stop",
-   "text": "We stop here. Nobody goes up."
-  },
-  {
-   "key": "js54f2",
-   "who": "js",
-   "at": "fence",
-   "where": "the fence: Jason, his phone up, to the dark",
-   "text": "Hello? Anybody home?"
-  },
-  {
-   "key": "ly54f1",
-   "who": "ly",
-   "at": "fence",
-   "where": "the fence: Auntie Lily",
-   "text": "Jason!"
-  },
-  {
-   "key": "zv54f2",
-   "who": "zv",
-   "at": "fence",
-   "where": "the fence: to Jason",
-   "text": "Don't call out. We came, we saw the outside. Enough."
-  },
-  {
-   "key": "zv54f3",
-   "who": "zv",
-   "at": "fence",
-   "where": "the fence: his voice (the case file's own)",
-   "text": "Nothing dramatic happened. But the atmosphere was heavy.",
-   "thought": true
-  },
-  {
-   "key": "js54f3",
-   "who": "js",
-   "at": "fence",
-   "where": "the fence: Jason, let down",
-   "text": "Nothing happen leh."
-  },
-  {
-   "key": "ds54f1",
-   "who": "ds",
-   "at": "fence",
-   "where": "the fence: Desmond",
-   "text": "Nothing happen is good. Can go?"
-  },
-  {
-   "key": "zv54f4",
-   "who": "zv",
-   "at": "fence",
-   "where": "the fence: its last line",
-   "text": "We go back the same way. Stay together."
-  },
-  {
-   "key": "zv54b1",
-   "who": "zv",
-   "at": "back",
-   "where": "the walk back, the lamp before the tree: the chant comes back (mine)",
-   "text": "On the way back it came again, stronger. It had not moved. It was above the path, in the big tree.",
-   "thought": true
-  },
-  {
-   "key": "ml54b1",
-   "who": "ml",
-   "at": "back",
-   "where": "KEEP THEM WALKING: Mei Ling swings her torch up at the tree",
-   "text": "Wah, this tree damn big."
-  },
-  {
-   "key": "js54b1",
-   "who": "js",
-   "at": "back",
-   "where": "KEEP THEM WALKING: Jason lifts his phone to film it",
-   "text": "Take one photo first."
-  },
-  {
-   "key": "ds54b1",
-   "who": "ds",
-   "at": "back",
-   "where": "KEEP THEM WALKING: Desmond stops",
-   "text": "Eh, what's that sound?"
-  },
-  {
-   "key": "js54b2",
-   "who": "js",
-   "at": "back",
-   "where": "KEEP THEM WALKING: Jason calls out",
-   "text": "Hellooo?"
-  },
-  {
-   "key": "bn54b1",
-   "who": "bn",
-   "at": "back",
-   "where": "KEEP THEM WALKING: Uncle Benny falls behind",
-   "text": "Wait ah, my slipper."
-  },
-  {
-   "key": "rs54b1",
-   "who": "rs",
-   "at": "back",
-   "where": "KEEP THEM WALKING: Auntie Rose stops, on her phone",
-   "text": "Ya, I'm at Changi, with the temple group..."
-  },
-  {
-   "key": "zv54b2",
-   "who": "zv",
-   "at": "back",
-   "where": "KEEP THEM WALKING: he settles a torch pointed up",
-   "text": "Torch down."
-  },
-  {
-   "key": "zv54b3",
-   "who": "zv",
-   "at": "back",
-   "where": "KEEP THEM WALKING: he settles one who has stopped",
-   "text": "Keep walking."
-  },
-  {
-   "key": "zv54b4",
-   "who": "zv",
-   "at": "back",
-   "where": "KEEP THEM WALKING: he settles a phone held up",
-   "text": "Not now. Walk."
-  },
-  {
-   "key": "zv54b5",
-   "who": "zv",
-   "at": "back",
-   "where": "KEEP THEM WALKING: he settles one who calls out",
-   "text": "Don't call out."
-  },
-  {
-   "key": "zv54b6",
-   "who": "zv",
-   "at": "back",
-   "where": "KEEP THEM WALKING: to Uncle Benny",
-   "text": "Uncle Benny, come."
-  },
-  {
-   "key": "zv54b7",
-   "who": "zv",
-   "at": "back",
-   "where": "KEEP THEM WALKING: to Auntie Rose",
-   "text": "Auntie Rose. Later."
-  },
-  {
-   "key": "zv54b8",
-   "who": "zv",
-   "at": "back",
-   "where": "KEEP THEM WALKING, once, midway (mine)",
-   "text": "I kept my eyes on the road.",
-   "thought": true
-  },
-  {
-   "key": "zv54b9",
-   "who": "zv",
-   "at": "back",
-   "where": "the walk back, past the next lamp: he counts them into the light (mine)",
-   "text": "I counted them into the light. Eight. Ryan was not there.",
-   "thought": true
-  },
-  {
-   "key": "zv54b10",
-   "who": "zv",
-   "at": "back",
-   "where": "the walk back: a press on Ryan, who has stopped (mine)",
-   "text": "He did not hear me.",
-   "thought": true
-  },
-  {
-   "key": "ry54t1",
-   "who": "ry",
-   "at": "turn",
-   "where": "the turn: Ryan alone at the lamp's edge, his face lifted (the case file's own; its first letter a capital here, said in the plan)",
-   "text": "Eh, there is something sitting on the tree."
-  },
-  {
-   "key": "zv54t1",
-   "who": "zv",
-   "at": "turn",
-   "where": "the turn: his thought (mine; episode 2 chapter 4's night range)",
-   "text": "I knew that look. I had it once myself, as a recruit, on a night range.",
-   "thought": true
-  },
-  {
-   "key": "zv54A",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, answer A",
-   "text": "I told him: don't look, just walk. And we left.",
-   "thought": true
-  },
-  {
-   "key": "zv54B",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, answer B",
-   "text": "I stopped to help him, under the very thing he was staring at.",
-   "thought": true
-  },
-  {
-   "key": "zv54C",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, answer C",
-   "text": "I asked him what he saw. Then everyone wanted to see it.",
-   "thought": true
-  },
-  {
-   "key": "zv54D",
-   "who": "zv",
-   "at": "card",
-   "where": "under the outcome card, answer D",
-   "text": "I told them it was nothing, and pointed ten torches at it.",
-   "thought": true
-  },
-  {
-   "key": "zv54A1",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: under the tree, his eyes on Ryan's face",
-   "text": "Don't look. Just walk."
-  },
-  {
-   "key": "ry54A1",
-   "who": "ry",
-   "at": "endA",
-   "where": "A: Ryan, cut off",
-   "text": "But it's—"
-  },
-  {
-   "key": "zv54A2",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: to Ryan",
-   "text": "Ryan. Look at me. Walk."
-  },
-  {
-   "key": "ds54A1",
-   "who": "ds",
-   "at": "endA",
-   "where": "A: Desmond comes back along the path, his own eyes on the ground",
-   "text": "Come, come. Don't see. I also don't see."
-  },
-  {
-   "key": "js54A1",
-   "who": "js",
-   "at": "endA",
-   "where": "A: Jason, a whisper as they pass him",
-   "text": "Brother. What was it? You saw?"
-  },
-  {
-   "key": "zv54A3",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: to Jason",
-   "text": "Walk first."
-  },
-  {
-   "key": "zv54A4",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: the walk out (the case file's own)",
-   "text": "We did not approach it. We did not call out to it. We did not investigate. And most importantly, we left.",
-   "thought": true
-  },
-  {
-   "key": "ly54A1",
-   "who": "ly",
-   "at": "endA",
-   "where": "A: the village's lights",
-   "text": "Ryan. You okay?"
-  },
-  {
-   "key": "ry54A2",
-   "who": "ry",
-   "at": "endA",
-   "where": "A: the village's lights",
-   "text": "Okay. A bit cold only."
-  },
-  {
-   "key": "zv54A5",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: he sends them home",
-   "text": "Everybody go home. Drink something hot. Anything not right tonight, you call me."
-  },
-  {
-   "key": "zv54A6",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: his flat, the next morning (the case file's own)",
-   "text": "The next morning that same devotee developed a high fever and contacted me.",
-   "thought": true
-  },
-  {
-   "key": "ly54A2",
-   "who": "ly",
-   "at": "endA",
-   "where": "A: at his door, Ryan grey in the face",
-   "text": "Brother, sorry, so early. Whole night he burning. I gave him medicine, never come down."
-  },
-  {
-   "key": "zv54A7",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: at his door",
-   "text": "Come in. Ryan, you seen a doctor?"
-  },
-  {
-   "key": "ry54A3",
-   "who": "ry",
-   "at": "endA",
-   "where": "A: at his door",
-   "text": "Not yet."
-  },
-  {
-   "key": "zv54A8",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: at his door",
-   "text": "After this you go. Today. Fever never come down, you go back again."
-  },
-  {
-   "key": "zv54A9",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: the altar, the bowl, the chant his choice this time (the case file's own)",
-   "text": "I prepared holy water and bathed him with it, as part of the practice I had been taught.",
-   "thought": true
-  },
-  {
-   "key": "ry54A4",
-   "who": "ry",
-   "at": "endA",
-   "where": "A: the balcony, after the water",
-   "text": "Brother. Last night. I really saw something."
-  },
-  {
-   "key": "zv54A10",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: the balcony",
-   "text": "I know."
-  },
-  {
-   "key": "ry54A5",
-   "who": "ry",
-   "at": "endA",
-   "where": "A: the balcony",
-   "text": "What was it?"
-  },
-  {
-   "key": "zv54A11",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: the balcony",
-   "text": "I don't know. I didn't look."
-  },
-  {
-   "key": "ry54A6",
-   "who": "ry",
-   "at": "endA",
-   "where": "A: the balcony",
-   "text": "Then how you know to tell me don't look?"
-  },
-  {
-   "key": "zv54A12",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: the balcony",
-   "text": "The chanting. It comes when a place is heavy. That's all it tells me."
-  },
-  {
-   "key": "ry54A7",
-   "who": "ry",
-   "at": "endA",
-   "where": "A: at the door, his colour back",
-   "text": "Thank you, Brother."
-  },
-  {
-   "key": "ly54A3",
-   "who": "ly",
-   "at": "endA",
-   "where": "A: at the door",
-   "text": "Thank you, Brother. Come, Ryan. We go see doctor."
-  },
-  {
-   "key": "zv54A13",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: his voice (the case file's own)",
-   "text": "Afterwards he recovered. Whether every physical symptom is spiritual should never be assumed. But the timing of it left a strong impression on me.",
-   "thought": true
-  },
-  {
-   "key": "zv54A14",
-   "who": "zv",
-   "at": "endA",
-   "where": "A: the last line (the case file's own)",
-   "text": "Sensitivity gives you the signal. Cultivation gives you the translator. Wisdom tells you how to use it.",
-   "thought": true
-  },
-  {
-   "key": "zv54B1",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: under the tree",
-   "text": "Everybody stop."
-  },
-  {
-   "key": "ry54B1",
-   "who": "ry",
-   "at": "endB",
-   "where": "B: Ryan blinks, his eyes come down",
-   "text": "...Brother?"
-  },
-  {
-   "key": "zv54B2",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: his thought (mine)",
-   "text": "It worked. He came back to himself.",
-   "thought": true
-  },
-  {
-   "key": "rs54B1",
-   "who": "rs",
-   "at": "endB",
-   "where": "B: the others have come back and stand in a ring under the tree",
-   "text": "What is it? What's up there?"
-  },
-  {
-   "key": "ml54B1",
-   "who": "ml",
-   "at": "endB",
-   "where": "B: a face tips up",
-   "text": "Got something ah?"
-  },
-  {
-   "key": "js54B1",
-   "who": "js",
-   "at": "endB",
-   "where": "B: another",
-   "text": "Where? Where?"
-  },
-  {
-   "key": "zv54B3",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: his thought (mine)",
-   "text": "I was seeing to one of them. The other eight were standing under it, looking up.",
-   "thought": true
-  },
-  {
-   "key": "zv54B4",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: he gets them moving",
-   "text": "Don't look up. Nobody look up. Walk. Now."
-  },
-  {
-   "key": "rs54B2",
-   "who": "rs",
-   "at": "endB",
-   "where": "B: the village's lights",
-   "text": "Tonight I cannot sleep already."
-  },
-  {
-   "key": "bn54B1",
-   "who": "bn",
-   "at": "endB",
-   "where": "B: the village's lights",
-   "text": "Brother, what was that just now?"
-  },
-  {
-   "key": "zv54B5",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: the village's lights",
-   "text": "Go home first."
-  },
-  {
-   "key": "ly54B1",
-   "who": "ly",
-   "at": "endB",
-   "where": "B: at his door, the next morning",
-   "text": "Brother. Whole night he burning."
-  },
-  {
-   "key": "rs54B3",
-   "who": "rs",
-   "at": "endB",
-   "where": "B: Auntie Rose, behind them at the door",
-   "text": "I also. Headache, never sleep. I follow them come."
-  },
-  {
-   "key": "zv54B6",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: at his door",
-   "text": "Come in, both of you. Seen a doctor? No? After this, you go. Both."
-  },
-  {
-   "key": "ly54B2",
-   "who": "ly",
-   "at": "endB",
-   "where": "B: the balcony",
-   "text": "Brother, last night you already chanted for him what. Why still fever?"
-  },
-  {
-   "key": "zv54B7",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: the balcony",
-   "text": "Because I did it there. Under it, with everybody watching. I should have got all of you out first."
-  },
-  {
-   "key": "zv54B8",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: his thought (mine)",
-   "text": "I was not wrong to help him. I was wrong to do it under that tree, with nine people standing round us. Next time we walk away first, and I see to the person after.",
-   "thought": true
-  },
-  {
-   "key": "zv54B9",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: his voice (the case file's own)",
-   "text": "And most importantly, we left.",
-   "thought": true
-  },
-  {
-   "key": "zv54B10",
-   "who": "zv",
-   "at": "endB",
-   "where": "B: the last line (mine)",
-   "text": "That night I did that part late.",
-   "thought": true
-  },
-  {
-   "key": "zv54C1",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: low, to Ryan",
-   "text": "Ryan. What do you see?"
-  },
-  {
-   "key": "ry54C1",
-   "who": "ry",
-   "at": "endC",
-   "where": "C: Ryan, still looking up",
-   "text": "There. On the big branch. Like somebody sitting."
-  },
-  {
-   "key": "js54C1",
-   "who": "js",
-   "at": "endC",
-   "where": "C: the others stop and turn back",
-   "text": "Where? Which branch?"
-  },
-  {
-   "key": "ly54C1",
-   "who": "ly",
-   "at": "endC",
-   "where": "C: Auntie Lily, cut off",
-   "text": "Jason, don't—"
-  },
-  {
-   "key": "zv54C2",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: he asks again",
-   "text": "Sitting how?"
-  },
-  {
-   "key": "ry54C2",
-   "who": "ry",
-   "at": "endC",
-   "where": "C: Ryan tilts his own head, slowly, too far",
-   "text": "Legs hanging down. Long. I don't know what. The head is like this."
-  },
-  {
-   "key": "ry54C3",
-   "who": "ry",
-   "at": "endC",
-   "where": "C: very quietly",
-   "text": "It's looking at me."
-  },
-  {
-   "key": "zv54C3",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: he stops it",
-   "text": "Enough. Stop. Don't say anymore. Eyes down. Everybody walk."
-  },
-  {
-   "key": "zv54C4",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: his thought (mine)",
-   "text": "I had asked him to describe it. With every word, all of them looked harder. So did I.",
-   "thought": true
-  },
-  {
-   "key": "js54C2",
-   "who": "js",
-   "at": "endC",
-   "where": "C: the village's lights",
-   "text": "I didn't see anything. You all saw?"
-  },
-  {
-   "key": "ml54C1",
-   "who": "ml",
-   "at": "endC",
-   "where": "C: the village's lights",
-   "text": "I think I saw the legs."
-  },
-  {
-   "key": "rs54C1",
-   "who": "rs",
-   "at": "endC",
-   "where": "C: the village's lights",
-   "text": "I saw the hair."
-  },
-  {
-   "key": "zv54C5",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: his thought (mine)",
-   "text": "Mei Ling and Auntie Rose had not seen anything. They had only heard Ryan. Now both of them could tell me what it looked like.",
-   "thought": true
-  },
-  {
-   "key": "ly54C2",
-   "who": "ly",
-   "at": "endC",
-   "where": "C: at his door, the next morning; Ryan can hardly stand",
-   "text": "Whole night he keep saying 'it's looking at me'. I very scared, Brother."
-  },
-  {
-   "key": "zv54C6",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: at his door",
-   "text": "Bring him in. Doctor after this. Today."
-  },
-  {
-   "key": "zv54C7",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: the balcony, an afternoon's light",
-   "text": "Ryan. Last night I asked you what you saw. I should not have asked. Next time you see something like that, you don't tell anybody what it looks like. Not even me. You walk."
-  },
-  {
-   "key": "ry54C4",
-   "who": "ry",
-   "at": "endC",
-   "where": "C: the balcony",
-   "text": "Okay, Brother."
-  },
-  {
-   "key": "zv54C8",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: his voice (the case file's own)",
-   "text": "If you encounter something you cannot explain, you do not need to acknowledge it.",
-   "thought": true
-  },
-  {
-   "key": "zv54C9",
-   "who": "zv",
-   "at": "endC",
-   "where": "C: the last line (mine)",
-   "text": "I had always known that about staring and pointing. I had not thought that asking a question was the same thing.",
-   "thought": true
-  },
-  {
-   "key": "zv54D1",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: under the tree, to all of them",
-   "text": "It's a tree. Everybody, torches. Shine up there and see for yourself."
-  },
-  {
-   "key": "js54D1",
-   "who": "js",
-   "at": "endD",
-   "where": "D: ten beams up past the top of the picture",
-   "text": "See lah. Nothing."
-  },
-  {
-   "key": "bn54D1",
-   "who": "bn",
-   "at": "endD",
-   "where": "D: Uncle Benny",
-   "text": "Ya, nothing what."
-  },
-  {
-   "key": "ry54D1",
-   "who": "ry",
-   "at": "endD",
-   "where": "D: Ryan",
-   "text": "Why you all cannot see? It's right there."
-  },
-  {
-   "key": "ry54D2",
-   "who": "ry",
-   "at": "endD",
-   "where": "D: Ryan",
-   "text": "It's not sitting anymore."
-  },
-  {
-   "key": "rs54D1",
-   "who": "rs",
-   "at": "endD",
-   "where": "D: Auntie Rose's scream as a phone hits the road (a cry, no words)",
-   "text": "Aaah!"
-  },
-  {
-   "key": "zv54D2",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: nobody hears him",
-   "text": "Torches down! Don't run! Walk!"
-  },
-  {
-   "key": "js54D2",
-   "who": "js",
-   "at": "endD",
-   "where": "D: Uncle Benny has gone down hard in the dark",
-   "text": "Uncle Benny! Come, come, I got you."
-  },
-  {
-   "key": "zv54D3",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: his thought (mine)",
-   "text": "I told them it was nothing. I did not know that. I only wanted them to stop being afraid.",
-   "thought": true
-  },
-  {
-   "key": "ly54D1",
-   "who": "ly",
-   "at": "endD",
-   "where": "D: the village's lights, quietly",
-   "text": "Brother. Why you ask them to shine?"
-  },
-  {
-   "key": "zv54D4",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: to Auntie Lily",
-   "text": "I wanted them not to be scared."
-  },
-  {
-   "key": "ly54D2",
-   "who": "ly",
-   "at": "endD",
-   "where": "D: Auntie Lily",
-   "text": "Now all scared."
-  },
-  {
-   "key": "zv54D5",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: at his door the next morning, to each as they come",
-   "text": "Seen a doctor? Go today."
-  },
-  {
-   "key": "zv54D6",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: his thought (mine)",
-   "text": "Four of them had a fever by morning. It took the whole day to see to all of them.",
-   "thought": true
-  },
-  {
-   "key": "ry54D3",
-   "who": "ry",
-   "at": "endD",
-   "where": "D: late light on the balcony; Ryan is the last",
-   "text": "Brother. Is it my fault? I was the one who said it."
-  },
-  {
-   "key": "zv54D7",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: to Ryan",
-   "text": "No. You only saw it. I was the one who told ten people to point their lights at it."
-  },
-  {
-   "key": "zv54D8",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: his voice (the case file's own)",
-   "text": "Don't stare. Don't point. Don't challenge it. Don't deliberately draw its attention. Respect what you understand, and respect what you don't.",
-   "thought": true
-  },
-  {
-   "key": "zv54D9",
-   "who": "zv",
-   "at": "endD",
-   "where": "D: the last line (mine)",
-   "text": "I had treated it as nothing because I could not see it.",
-   "thought": true
-  }
- ]
+  "_about": "Episode 5 chapter 4 (S1·19, The Thing In The Tree): every line the chapter speaks, ONE copy (masters/v32.0/assemble.py writes the tables). The plan's sections 8, 10 and 11 (docs/V32.0-E5C4-PLAN.md), approved whole by his taps (R2, R4: 14 Dec 2026). A line carries its measured `secs` once voiced; until then its length is its words / pace. `thought` marks his voice over a picture (no lips move). A line marked (mine) in its `where` is not the case file's; the others of his voice are the case file's own, word for word or shortened.",
+  "pace": 2.3,
+  "speakers": {
+    "zv": {
+      "name": "Master Zavier (the player)",
+      "registry": "jamesAdult",
+      "voice": "Brian, his voice since episode 3"
+    },
+    "ry": {
+      "name": "Ryan",
+      "registry": "ryan54",
+      "voice": "NEW: to be cast (three candidates, each measured as one person by tools/voiceid.py; his ear picks)"
+    },
+    "js": {
+      "name": "Jason",
+      "registry": "jason54",
+      "voice": "NEW: to be cast (three candidates; his ear picks)"
+    },
+    "ly": {
+      "name": "Auntie Lily",
+      "registry": "lily53",
+      "voice": "the older voice picked in episode 5 chapter 3 (R29 there)"
+    },
+    "ds": {
+      "name": "Desmond",
+      "registry": "desmond53",
+      "voice": "David (XxnXw151E3nb1V85MRlS), as episode 5 chapter 3: eleven_v4 at stability 0.8 and similarity 0.9 held him one person (R19 there)"
+    },
+    "bn": {
+      "name": "Uncle Benny",
+      "registry": "benny54",
+      "voice": "NEW: to be cast (an older Singaporean man)"
+    },
+    "rs": {
+      "name": "Auntie Rose",
+      "registry": "rose54",
+      "voice": "NEW: to be cast (an older Singaporean woman, not Auntie Lily's)"
+    },
+    "ml": {
+      "name": "Mei Ling",
+      "registry": "meiling54",
+      "voice": "NEW: to be cast (a Singaporean woman in her twenties)"
+    }
+  },
+  "lines": [
+    {
+      "key": "zv54o1",
+      "who": "zv",
+      "at": "open",
+      "where": "the opening, over black and the hawker centre's noise: his voice (the case file's own)",
+      "text": "Another outing with the devotees. Around ten of us that night.",
+      "thought": true
+    },
+    {
+      "key": "bn54o1",
+      "who": "bn",
+      "at": "open",
+      "where": "the opening: the ring on the pavement after dinner",
+      "text": "Wah. Every time queue so long, every time still worth it."
+    },
+    {
+      "key": "rs54o1",
+      "who": "rs",
+      "at": "open",
+      "where": "the opening: to Uncle Benny",
+      "text": "You ate two plates. Of course worth it."
+    },
+    {
+      "key": "ly54o1",
+      "who": "ly",
+      "at": "open",
+      "where": "the opening: to her nephew, half a step outside the ring",
+      "text": "Ryan, enough or not? So quiet, I thought you never eat."
+    },
+    {
+      "key": "ry54o1",
+      "who": "ry",
+      "at": "open",
+      "where": "the opening: his first words",
+      "text": "Enough, Auntie. Very full."
+    },
+    {
+      "key": "ly54o2",
+      "who": "ly",
+      "at": "open",
+      "where": "the opening: she presents him",
+      "text": "Brother, this one my nephew. Ryan. First time follow us."
+    },
+    {
+      "key": "zv54o2",
+      "who": "zv",
+      "at": "open",
+      "where": "the opening: to Ryan",
+      "text": "Welcome, Ryan."
+    },
+    {
+      "key": "js54o1",
+      "who": "js",
+      "at": "open",
+      "where": "the opening: Jason, his phone out",
+      "text": "Eh, not even ten o'clock. So early go home ah?"
+    },
+    {
+      "key": "ml54o1",
+      "who": "ml",
+      "at": "open",
+      "where": "the opening: to Jason",
+      "text": "Then you want to do what?"
+    },
+    {
+      "key": "js54o2",
+      "who": "js",
+      "at": "open",
+      "where": "the opening: the idea",
+      "text": "Old Changi Hospital. Down the road only. Walk there, walk back."
+    },
+    {
+      "key": "ds54o1",
+      "who": "ds",
+      "at": "open",
+      "where": "the opening: Desmond, at once",
+      "text": "No. No, no. After that hotel? I'm not going."
+    },
+    {
+      "key": "js54o3",
+      "who": "js",
+      "at": "open",
+      "where": "the opening: Jason presses",
+      "text": "Outside only lah. Never go in. Just see see."
+    },
+    {
+      "key": "ly54o3",
+      "who": "ly",
+      "at": "open",
+      "where": "the opening: Auntie Lily's caution",
+      "text": "Jason. Night time, don't anyhow go these places. Don't anyhow point, don't anyhow say."
+    },
+    {
+      "key": "js54o4",
+      "who": "js",
+      "at": "open",
+      "where": "the opening: they all look at him",
+      "text": "Auntie, Brother is here what."
+    },
+    {
+      "key": "zv54o3",
+      "who": "zv",
+      "at": "open",
+      "where": "the opening: his thought as they all look at him (mine)",
+      "text": "They were going to go, with me or without me.",
+      "thought": true
+    },
+    {
+      "key": "zv54o4",
+      "who": "zv",
+      "at": "open",
+      "where": "the opening: his rule for the walk",
+      "text": "Okay. Outside only. Public road. Nobody goes past any fence. And all of you walk behind me."
+    },
+    {
+      "key": "ds54o2",
+      "who": "ds",
+      "at": "open",
+      "where": "the opening: Desmond gives in",
+      "text": "...I walk in the middle."
+    },
+    {
+      "key": "ly54o4",
+      "who": "ly",
+      "at": "open",
+      "where": "the opening: lower, as they set off; Ryan is looking at the dark line of trees",
+      "text": "Ryan. What are you looking at?"
+    },
+    {
+      "key": "ry54o2",
+      "who": "ry",
+      "at": "open",
+      "where": "the opening: its last words",
+      "text": "Nothing, Auntie."
+    },
+    {
+      "key": "zv54i1",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, at the village's last lamp",
+      "text": "Before we go. Everybody wearing your amulet?"
+    },
+    {
+      "key": "rs54i1",
+      "who": "rs",
+      "at": "in",
+      "where": "the walk in: a voice from the group",
+      "text": "Got."
+    },
+    {
+      "key": "ds54i1",
+      "who": "ds",
+      "at": "in",
+      "where": "the walk in: a voice from the group",
+      "text": "Got, Brother."
+    },
+    {
+      "key": "bn54i1",
+      "who": "bn",
+      "at": "in",
+      "where": "the walk in: Uncle Benny (he had left his at home on the temple trip)",
+      "text": "This time I bring."
+    },
+    {
+      "key": "zv54i2",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, leaving the lights: his voice (the case file's own)",
+      "text": "I led from the front.",
+      "thought": true
+    },
+    {
+      "key": "zv54i3",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, the second lamp: his chant begins by itself (the case file's own)",
+      "text": "As we walked through the dark, the familiar thing happened again. My mouth began chanting on its own.",
+      "thought": true
+    },
+    {
+      "key": "ry54i1",
+      "who": "ry",
+      "at": "in",
+      "where": "the walk in: Ryan hears the chant",
+      "text": "Brother? You're saying something?"
+    },
+    {
+      "key": "zv54i4",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in: to Ryan",
+      "text": "It's okay. Keep walking."
+    },
+    {
+      "key": "ds54i2",
+      "who": "ds",
+      "at": "in",
+      "where": "the walk in: Desmond, to Ryan",
+      "text": "That one is normal. Last time also like that."
+    },
+    {
+      "key": "zv54i5",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, the first heavy place (the case file's own)",
+      "text": "By then I had experienced it enough to recognise what was happening.",
+      "thought": true
+    },
+    {
+      "key": "zv54i6",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, the first heavy place cleared (the case file's own)",
+      "text": "It felt almost as though I was clearing the path ahead of the group.",
+      "thought": true
+    },
+    {
+      "key": "js54i1",
+      "who": "js",
+      "at": "in",
+      "where": "the walk in, the road between the lamps",
+      "text": "So quiet. Where got ghost."
+    },
+    {
+      "key": "ly54i1",
+      "who": "ly",
+      "at": "in",
+      "where": "the walk in: to Jason",
+      "text": "Jason. Mouth."
+    },
+    {
+      "key": "ml54i1",
+      "who": "ml",
+      "at": "in",
+      "where": "the walk in: a plane comes in low over the sea",
+      "text": "Eh, the plane so low."
+    },
+    {
+      "key": "zv54i7",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, the second heavy place (the case file's own)",
+      "text": "Chant. Blow. Keep moving.",
+      "thought": true
+    },
+    {
+      "key": "rs54i2",
+      "who": "rs",
+      "at": "in",
+      "where": "the walk in: led into a heavy place he has not cleared",
+      "text": "Wah, suddenly so cold."
+    },
+    {
+      "key": "zv54i8",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, under the tree the first time (mine)",
+      "text": "It was heavier along this stretch than anywhere else. Nothing in me said to blow. So I kept walking.",
+      "thought": true
+    },
+    {
+      "key": "zv54i9",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, under the tree: his look rises into the branches (mine; once)",
+      "text": "Don't. Keep walking.",
+      "thought": true
+    },
+    {
+      "key": "zv54i10",
+      "who": "zv",
+      "at": "in",
+      "where": "the walk in, under the tree: Spirit Vision opened there shuts by itself (mine)",
+      "text": "No. Not this one.",
+      "thought": true
+    },
+    {
+      "key": "js54f1",
+      "who": "js",
+      "at": "fence",
+      "where": "the fence: Jason at the stair's foot",
+      "text": "This one ah? Like that only?"
+    },
+    {
+      "key": "rs54f1",
+      "who": "rs",
+      "at": "fence",
+      "where": "the fence: Auntie Rose",
+      "text": "So dark. Cannot see anything."
+    },
+    {
+      "key": "bn54f1",
+      "who": "bn",
+      "at": "fence",
+      "where": "the fence: Uncle Benny remembers",
+      "text": "Last time I came here for X-ray, you know. Army time. That time still a proper hospital."
+    },
+    {
+      "key": "ml54f1",
+      "who": "ml",
+      "at": "fence",
+      "where": "the fence: Mei Ling, her torch on the board at the top of the slope",
+      "text": "'State property.' Cannot go in one."
+    },
+    {
+      "key": "zv54f1",
+      "who": "zv",
+      "at": "fence",
+      "where": "the fence: where they stop",
+      "text": "We stop here. Nobody goes up."
+    },
+    {
+      "key": "js54f2",
+      "who": "js",
+      "at": "fence",
+      "where": "the fence: Jason, his phone up, to the dark",
+      "text": "Hello? Anybody home?"
+    },
+    {
+      "key": "ly54f1",
+      "who": "ly",
+      "at": "fence",
+      "where": "the fence: Auntie Lily",
+      "text": "Jason!"
+    },
+    {
+      "key": "zv54f2",
+      "who": "zv",
+      "at": "fence",
+      "where": "the fence: to Jason",
+      "text": "Don't call out. We came, we saw the outside. Enough."
+    },
+    {
+      "key": "zv54f3",
+      "who": "zv",
+      "at": "fence",
+      "where": "the fence: his voice (the case file's own)",
+      "text": "Nothing dramatic happened. But the atmosphere was heavy.",
+      "thought": true
+    },
+    {
+      "key": "js54f3",
+      "who": "js",
+      "at": "fence",
+      "where": "the fence: Jason, let down",
+      "text": "Nothing happen leh."
+    },
+    {
+      "key": "ds54f1",
+      "who": "ds",
+      "at": "fence",
+      "where": "the fence: Desmond",
+      "text": "Nothing happen is good. Can go?"
+    },
+    {
+      "key": "zv54f4",
+      "who": "zv",
+      "at": "fence",
+      "where": "the fence: its last line",
+      "text": "We go back the same way. Stay together."
+    },
+    {
+      "key": "zv54b1",
+      "who": "zv",
+      "at": "back",
+      "where": "the walk back, the lamp before the tree: the chant comes back (mine)",
+      "text": "On the way back it came again, stronger. It had not moved. It was above the path, in the big tree.",
+      "thought": true
+    },
+    {
+      "key": "ml54b1",
+      "who": "ml",
+      "at": "back",
+      "where": "KEEP THEM WALKING: Mei Ling swings her torch up at the tree",
+      "text": "Wah, this tree damn big."
+    },
+    {
+      "key": "js54b1",
+      "who": "js",
+      "at": "back",
+      "where": "KEEP THEM WALKING: Jason lifts his phone to film it",
+      "text": "Take one photo first."
+    },
+    {
+      "key": "ds54b1",
+      "who": "ds",
+      "at": "back",
+      "where": "KEEP THEM WALKING: Desmond stops",
+      "text": "Eh, what's that sound?"
+    },
+    {
+      "key": "js54b2",
+      "who": "js",
+      "at": "back",
+      "where": "KEEP THEM WALKING: Jason calls out",
+      "text": "Hellooo?"
+    },
+    {
+      "key": "bn54b1",
+      "who": "bn",
+      "at": "back",
+      "where": "KEEP THEM WALKING: Uncle Benny falls behind",
+      "text": "Wait ah, my slipper."
+    },
+    {
+      "key": "rs54b1",
+      "who": "rs",
+      "at": "back",
+      "where": "KEEP THEM WALKING: Auntie Rose stops, on her phone",
+      "text": "Ya, I'm at Changi, with the temple group..."
+    },
+    {
+      "key": "zv54b2",
+      "who": "zv",
+      "at": "back",
+      "where": "KEEP THEM WALKING: he settles a torch pointed up",
+      "text": "Torch down."
+    },
+    {
+      "key": "zv54b3",
+      "who": "zv",
+      "at": "back",
+      "where": "KEEP THEM WALKING: he settles one who has stopped",
+      "text": "Keep walking."
+    },
+    {
+      "key": "zv54b4",
+      "who": "zv",
+      "at": "back",
+      "where": "KEEP THEM WALKING: he settles a phone held up",
+      "text": "Not now. Walk."
+    },
+    {
+      "key": "zv54b5",
+      "who": "zv",
+      "at": "back",
+      "where": "KEEP THEM WALKING: he settles one who calls out",
+      "text": "Don't call out."
+    },
+    {
+      "key": "zv54b6",
+      "who": "zv",
+      "at": "back",
+      "where": "KEEP THEM WALKING: to Uncle Benny",
+      "text": "Uncle Benny, come."
+    },
+    {
+      "key": "zv54b7",
+      "who": "zv",
+      "at": "back",
+      "where": "KEEP THEM WALKING: to Auntie Rose",
+      "text": "Auntie Rose. Later."
+    },
+    {
+      "key": "zv54b8",
+      "who": "zv",
+      "at": "back",
+      "where": "KEEP THEM WALKING, once, midway (mine)",
+      "text": "I kept my eyes on the road.",
+      "thought": true
+    },
+    {
+      "key": "zv54b9",
+      "who": "zv",
+      "at": "back",
+      "where": "the walk back, past the next lamp: he counts them into the light (mine)",
+      "text": "I counted them into the light. Eight. Ryan was not there.",
+      "thought": true
+    },
+    {
+      "key": "zv54b10",
+      "who": "zv",
+      "at": "back",
+      "where": "the walk back: a press on Ryan, who has stopped (mine)",
+      "text": "He did not hear me.",
+      "thought": true
+    },
+    {
+      "key": "ry54t1",
+      "who": "ry",
+      "at": "turn",
+      "where": "the turn: Ryan alone at the lamp's edge, his face lifted (the case file's own; its first letter a capital here, said in the plan)",
+      "text": "Eh, there is something sitting on the tree."
+    },
+    {
+      "key": "zv54t1",
+      "who": "zv",
+      "at": "turn",
+      "where": "the turn: his thought (mine; episode 2 chapter 4's night range)",
+      "text": "I knew that look. I had it once myself, as a recruit, on a night range.",
+      "thought": true
+    },
+    {
+      "key": "zv54A",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, answer A",
+      "text": "I told him: don't look, just walk. And we left.",
+      "thought": true
+    },
+    {
+      "key": "zv54B",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, answer B",
+      "text": "I stopped to help him, under the very thing he was staring at.",
+      "thought": true
+    },
+    {
+      "key": "zv54C",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, answer C",
+      "text": "I asked him what he saw. Then everyone wanted to see it.",
+      "thought": true
+    },
+    {
+      "key": "zv54D",
+      "who": "zv",
+      "at": "card",
+      "where": "under the outcome card, answer D",
+      "text": "I told them it was nothing, and pointed ten torches at it.",
+      "thought": true
+    },
+    {
+      "key": "zv54A1",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: under the tree, his eyes on Ryan's face",
+      "text": "Don't look. Just walk."
+    },
+    {
+      "key": "ry54A1",
+      "who": "ry",
+      "at": "endA",
+      "where": "A: Ryan, cut off",
+      "text": "But it's—"
+    },
+    {
+      "key": "zv54A2",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: to Ryan",
+      "text": "Ryan. Look at me. Walk."
+    },
+    {
+      "key": "ds54A1",
+      "who": "ds",
+      "at": "endA",
+      "where": "A: Desmond comes back along the path, his own eyes on the ground",
+      "text": "Come, come. Don't see. I also don't see."
+    },
+    {
+      "key": "js54A1",
+      "who": "js",
+      "at": "endA",
+      "where": "A: Jason, a whisper as they pass him",
+      "text": "Brother. What was it? You saw?"
+    },
+    {
+      "key": "zv54A3",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: to Jason",
+      "text": "Walk first."
+    },
+    {
+      "key": "zv54A4",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: the walk out (the case file's own)",
+      "text": "We did not approach it. We did not call out to it. We did not investigate. And most importantly, we left.",
+      "thought": true
+    },
+    {
+      "key": "ly54A1",
+      "who": "ly",
+      "at": "endA",
+      "where": "A: the village's lights",
+      "text": "Ryan. You okay?"
+    },
+    {
+      "key": "ry54A2",
+      "who": "ry",
+      "at": "endA",
+      "where": "A: the village's lights",
+      "text": "Okay. A bit cold only."
+    },
+    {
+      "key": "zv54A5",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: he sends them home",
+      "text": "Everybody go home. Drink something hot. Anything not right tonight, you call me."
+    },
+    {
+      "key": "zv54A6",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: his flat, the next morning (the case file's own)",
+      "text": "The next morning that same devotee developed a high fever and contacted me.",
+      "thought": true
+    },
+    {
+      "key": "ly54A2",
+      "who": "ly",
+      "at": "endA",
+      "where": "A: at his door, Ryan grey in the face",
+      "text": "Brother, sorry, so early. Whole night he burning. I gave him medicine, never come down."
+    },
+    {
+      "key": "zv54A7",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: at his door",
+      "text": "Come in. Ryan, you seen a doctor?"
+    },
+    {
+      "key": "ry54A3",
+      "who": "ry",
+      "at": "endA",
+      "where": "A: at his door",
+      "text": "Not yet."
+    },
+    {
+      "key": "zv54A8",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: at his door",
+      "text": "After this you go. Today. Fever never come down, you go back again."
+    },
+    {
+      "key": "zv54A9",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: the altar, the bowl, the chant his choice this time (the case file's own)",
+      "text": "I prepared holy water and bathed him with it, as part of the practice I had been taught.",
+      "thought": true
+    },
+    {
+      "key": "ry54A4",
+      "who": "ry",
+      "at": "endA",
+      "where": "A: the balcony, after the water",
+      "text": "Brother. Last night. I really saw something."
+    },
+    {
+      "key": "zv54A10",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: the balcony",
+      "text": "I know."
+    },
+    {
+      "key": "ry54A5",
+      "who": "ry",
+      "at": "endA",
+      "where": "A: the balcony",
+      "text": "What was it?"
+    },
+    {
+      "key": "zv54A11",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: the balcony",
+      "text": "I don't know. I didn't look."
+    },
+    {
+      "key": "ry54A6",
+      "who": "ry",
+      "at": "endA",
+      "where": "A: the balcony",
+      "text": "Then how you know to tell me don't look?"
+    },
+    {
+      "key": "zv54A12",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: the balcony",
+      "text": "The chanting. It comes when a place is heavy. That's all it tells me."
+    },
+    {
+      "key": "ry54A7",
+      "who": "ry",
+      "at": "endA",
+      "where": "A: at the door, his colour back",
+      "text": "Thank you, Brother."
+    },
+    {
+      "key": "ly54A3",
+      "who": "ly",
+      "at": "endA",
+      "where": "A: at the door",
+      "text": "Thank you, Brother. Come, Ryan. We go see doctor."
+    },
+    {
+      "key": "zv54A13",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: his voice (the case file's own)",
+      "text": "Afterwards he recovered. Whether every physical symptom is spiritual should never be assumed. But the timing of it left a strong impression on me.",
+      "thought": true
+    },
+    {
+      "key": "zv54A14",
+      "who": "zv",
+      "at": "endA",
+      "where": "A: the last line (the case file's own)",
+      "text": "Sensitivity gives you the signal. Cultivation gives you the translator. Wisdom tells you how to use it.",
+      "thought": true
+    },
+    {
+      "key": "zv54B1",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: under the tree",
+      "text": "Everybody stop."
+    },
+    {
+      "key": "ry54B1",
+      "who": "ry",
+      "at": "endB",
+      "where": "B: Ryan blinks, his eyes come down",
+      "text": "...Brother?"
+    },
+    {
+      "key": "zv54B2",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: his thought (mine)",
+      "text": "It worked. He came back to himself.",
+      "thought": true
+    },
+    {
+      "key": "rs54B1",
+      "who": "rs",
+      "at": "endB",
+      "where": "B: the others have come back and stand in a ring under the tree",
+      "text": "What is it? What's up there?"
+    },
+    {
+      "key": "ml54B1",
+      "who": "ml",
+      "at": "endB",
+      "where": "B: a face tips up",
+      "text": "Got something ah?"
+    },
+    {
+      "key": "js54B1",
+      "who": "js",
+      "at": "endB",
+      "where": "B: another",
+      "text": "Where? Where?"
+    },
+    {
+      "key": "zv54B3",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: his thought (mine)",
+      "text": "I was seeing to one of them. The other eight were standing under it, looking up.",
+      "thought": true
+    },
+    {
+      "key": "zv54B4",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: he gets them moving",
+      "text": "Don't look up. Nobody look up. Walk. Now."
+    },
+    {
+      "key": "rs54B2",
+      "who": "rs",
+      "at": "endB",
+      "where": "B: the village's lights",
+      "text": "Tonight I cannot sleep already."
+    },
+    {
+      "key": "bn54B1",
+      "who": "bn",
+      "at": "endB",
+      "where": "B: the village's lights",
+      "text": "Brother, what was that just now?"
+    },
+    {
+      "key": "zv54B5",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: the village's lights",
+      "text": "Go home first."
+    },
+    {
+      "key": "ly54B1",
+      "who": "ly",
+      "at": "endB",
+      "where": "B: at his door, the next morning",
+      "text": "Brother. Whole night he burning."
+    },
+    {
+      "key": "rs54B3",
+      "who": "rs",
+      "at": "endB",
+      "where": "B: Auntie Rose, behind them at the door",
+      "text": "I also. Headache, never sleep. I follow them come."
+    },
+    {
+      "key": "zv54B6",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: at his door",
+      "text": "Come in, both of you. Seen a doctor? No? After this, you go. Both."
+    },
+    {
+      "key": "ly54B2",
+      "who": "ly",
+      "at": "endB",
+      "where": "B: the balcony",
+      "text": "Brother, last night you already chanted for him what. Why still fever?"
+    },
+    {
+      "key": "zv54B7",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: the balcony",
+      "text": "Because I did it there. Under it, with everybody watching. I should have got all of you out first."
+    },
+    {
+      "key": "zv54B8",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: his thought (mine)",
+      "text": "I was not wrong to help him. I was wrong to do it under that tree, with nine people standing round us. Next time we walk away first, and I see to the person after.",
+      "thought": true
+    },
+    {
+      "key": "zv54B9",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: his voice (the case file's own)",
+      "text": "And most importantly, we left.",
+      "thought": true
+    },
+    {
+      "key": "zv54B10",
+      "who": "zv",
+      "at": "endB",
+      "where": "B: the last line (mine)",
+      "text": "That night I did that part late.",
+      "thought": true
+    },
+    {
+      "key": "zv54C1",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: low, to Ryan",
+      "text": "Ryan. What do you see?"
+    },
+    {
+      "key": "ry54C1",
+      "who": "ry",
+      "at": "endC",
+      "where": "C: Ryan, still looking up",
+      "text": "There. On the big branch. Like somebody sitting."
+    },
+    {
+      "key": "js54C1",
+      "who": "js",
+      "at": "endC",
+      "where": "C: the others stop and turn back",
+      "text": "Where? Which branch?"
+    },
+    {
+      "key": "ly54C1",
+      "who": "ly",
+      "at": "endC",
+      "where": "C: Auntie Lily, cut off",
+      "text": "Jason, don't—"
+    },
+    {
+      "key": "zv54C2",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: he asks again",
+      "text": "Sitting how?"
+    },
+    {
+      "key": "ry54C2",
+      "who": "ry",
+      "at": "endC",
+      "where": "C: Ryan tilts his own head, slowly, too far",
+      "text": "Legs hanging down. Long. I don't know what. The head is like this."
+    },
+    {
+      "key": "ry54C3",
+      "who": "ry",
+      "at": "endC",
+      "where": "C: very quietly",
+      "text": "It's looking at me."
+    },
+    {
+      "key": "zv54C3",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: he stops it",
+      "text": "Enough. Stop. Don't say anymore. Eyes down. Everybody walk."
+    },
+    {
+      "key": "zv54C4",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his thought (mine)",
+      "text": "I had asked him to describe it. With every word, all of them looked harder. So did I.",
+      "thought": true
+    },
+    {
+      "key": "js54C2",
+      "who": "js",
+      "at": "endC",
+      "where": "C: the village's lights",
+      "text": "I didn't see anything. You all saw?"
+    },
+    {
+      "key": "ml54C1",
+      "who": "ml",
+      "at": "endC",
+      "where": "C: the village's lights",
+      "text": "I think I saw the legs."
+    },
+    {
+      "key": "rs54C1",
+      "who": "rs",
+      "at": "endC",
+      "where": "C: the village's lights",
+      "text": "I saw the hair."
+    },
+    {
+      "key": "zv54C5",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his thought (mine)",
+      "text": "Mei Ling and Auntie Rose had not seen anything. They had only heard Ryan. Now both of them could tell me what it looked like.",
+      "thought": true
+    },
+    {
+      "key": "ly54C2",
+      "who": "ly",
+      "at": "endC",
+      "where": "C: at his door, the next morning; Ryan can hardly stand",
+      "text": "Whole night he keep saying 'it's looking at me'. I very scared, Brother."
+    },
+    {
+      "key": "zv54C6",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: at his door",
+      "text": "Bring him in. Doctor after this. Today."
+    },
+    {
+      "key": "zv54C7",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: the balcony, an afternoon's light",
+      "text": "Ryan. Last night I asked you what you saw. I should not have asked. Next time you see something like that, you don't tell anybody what it looks like. Not even me. You walk."
+    },
+    {
+      "key": "ry54C4",
+      "who": "ry",
+      "at": "endC",
+      "where": "C: the balcony",
+      "text": "Okay, Brother."
+    },
+    {
+      "key": "zv54C8",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: his voice (the case file's own)",
+      "text": "If you encounter something you cannot explain, you do not need to acknowledge it.",
+      "thought": true
+    },
+    {
+      "key": "zv54C9",
+      "who": "zv",
+      "at": "endC",
+      "where": "C: the last line (mine)",
+      "text": "I had always known that about staring and pointing. I had not thought that asking a question was the same thing.",
+      "thought": true
+    },
+    {
+      "key": "zv54D1",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: under the tree, to all of them",
+      "text": "It's a tree. Everybody, torches. Shine up there and see for yourself."
+    },
+    {
+      "key": "js54D1",
+      "who": "js",
+      "at": "endD",
+      "where": "D: ten beams up past the top of the picture",
+      "text": "See lah. Nothing."
+    },
+    {
+      "key": "bn54D1",
+      "who": "bn",
+      "at": "endD",
+      "where": "D: Uncle Benny",
+      "text": "Ya, nothing what."
+    },
+    {
+      "key": "ry54D1",
+      "who": "ry",
+      "at": "endD",
+      "where": "D: Ryan",
+      "text": "Why you all cannot see? It's right there."
+    },
+    {
+      "key": "ry54D2",
+      "who": "ry",
+      "at": "endD",
+      "where": "D: Ryan",
+      "text": "It's not sitting anymore."
+    },
+    {
+      "key": "rs54D1",
+      "who": "rs",
+      "at": "endD",
+      "where": "D: Auntie Rose's scream as a phone hits the road (a cry, no words)",
+      "text": "Aaah!"
+    },
+    {
+      "key": "zv54D2",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: nobody hears him",
+      "text": "Torches down! Don't run! Walk!"
+    },
+    {
+      "key": "js54D2",
+      "who": "js",
+      "at": "endD",
+      "where": "D: Uncle Benny has gone down hard in the dark",
+      "text": "Uncle Benny! Come, come, I got you."
+    },
+    {
+      "key": "zv54D3",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his thought (mine)",
+      "text": "I told them it was nothing. I did not know that. I only wanted them to stop being afraid.",
+      "thought": true
+    },
+    {
+      "key": "ly54D1",
+      "who": "ly",
+      "at": "endD",
+      "where": "D: the village's lights, quietly",
+      "text": "Brother. Why you ask them to shine?"
+    },
+    {
+      "key": "zv54D4",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: to Auntie Lily",
+      "text": "I wanted them not to be scared."
+    },
+    {
+      "key": "ly54D2",
+      "who": "ly",
+      "at": "endD",
+      "where": "D: Auntie Lily",
+      "text": "Now all scared."
+    },
+    {
+      "key": "zv54D5",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: at his door the next morning, to each as they come",
+      "text": "Seen a doctor? Go today."
+    },
+    {
+      "key": "zv54D6",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his thought (mine)",
+      "text": "Four of them had a fever by morning. It took the whole day to see to all of them.",
+      "thought": true
+    },
+    {
+      "key": "ry54D3",
+      "who": "ry",
+      "at": "endD",
+      "where": "D: late light on the balcony; Ryan is the last",
+      "text": "Brother. Is it my fault? I was the one who said it."
+    },
+    {
+      "key": "zv54D7",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: to Ryan",
+      "text": "No. You only saw it. I was the one who told ten people to point their lights at it."
+    },
+    {
+      "key": "zv54D8",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: his voice (the case file's own)",
+      "text": "Don't stare. Don't point. Don't challenge it. Don't deliberately draw its attention. Respect what you understand, and respect what you don't.",
+      "thought": true
+    },
+    {
+      "key": "zv54D9",
+      "who": "zv",
+      "at": "endD",
+      "where": "D: the last line (mine)",
+      "text": "I had treated it as nothing because I could not see it.",
+      "thought": true
+    },
+    {
+      "key": "zv54g1",
+      "who": "zv",
+      "at": "game",
+      "pool": "seePocong",
+      "where": "the way back's game: the first time he sees a pocong (said low, to himself) (mine)",
+      "text": "A pocong. Still tied. Nobody untied it."
+    },
+    {
+      "key": "zv54g2",
+      "who": "zv",
+      "at": "game",
+      "pool": "seePocong",
+      "where": "the way back's game: the first time he sees a pocong (said low, to himself) (mine)",
+      "text": "Still in the burial cloth. Still not at rest."
+    },
+    {
+      "key": "zv54g3",
+      "who": "zv",
+      "at": "game",
+      "pool": "seeSoldier",
+      "where": "the way back's game: the first time he sees a headless soldier (mine)",
+      "text": "A soldier. No head. That uniform is from the war."
+    },
+    {
+      "key": "zv54g4",
+      "who": "zv",
+      "at": "game",
+      "pool": "seeSoldier",
+      "where": "the way back's game: the first time he sees a headless soldier (mine)",
+      "text": "No head, and still marching."
+    },
+    {
+      "key": "zv54g5",
+      "who": "zv",
+      "at": "game",
+      "pool": "seePonti",
+      "where": "the way back's game: the first time the pontianak shows herself (mine)",
+      "text": "That smell. Frangipani. She is near."
+    },
+    {
+      "key": "zv54g6",
+      "who": "zv",
+      "at": "game",
+      "pool": "seePonti",
+      "where": "the way back's game: the first time the pontianak shows herself (mine)",
+      "text": "White dress, long hair. The old folks call her pontianak."
+    },
+    {
+      "key": "zv54g7",
+      "who": "zv",
+      "at": "game",
+      "pool": "seeLady",
+      "where": "the way back's game: the first time he sees the lady in red (mine)",
+      "text": "A woman in red. She only moves when I am not looking."
+    },
+    {
+      "key": "zv54g8",
+      "who": "zv",
+      "at": "game",
+      "pool": "seeLady",
+      "where": "the way back's game: the first time he sees the lady in red (mine)",
+      "text": "People say a woman who dies in red comes back."
+    },
+    {
+      "key": "zv54g9",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "Here it comes."
+    },
+    {
+      "key": "zv54g10",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "It's coming for us."
+    },
+    {
+      "key": "zv54g11",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "Steady. Now."
+    },
+    {
+      "key": "zv54g12",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "This one is close."
+    },
+    {
+      "key": "zv54g13",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "Don't let it reach them."
+    },
+    {
+      "key": "zv54g14",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "Blow. Now."
+    },
+    {
+      "key": "zv54g15",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "Careful. Careful."
+    },
+    {
+      "key": "zv54g16",
+      "who": "zv",
+      "at": "game",
+      "pool": "tell",
+      "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
+      "text": "Quick, before it reaches us."
+    },
+    {
+      "key": "zv54g17",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Go."
+    },
+    {
+      "key": "zv54g18",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Go. You have no business with them."
+    },
+    {
+      "key": "zv54g19",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Not tonight."
+    },
+    {
+      "key": "zv54g20",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Move aside."
+    },
+    {
+      "key": "zv54g21",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Leave them alone."
+    },
+    {
+      "key": "zv54g22",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Go back."
+    },
+    {
+      "key": "zv54g23",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "We are only passing through."
+    },
+    {
+      "key": "zv54g24",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Nothing for you here."
+    },
+    {
+      "key": "zv54g25",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Back to where you came from."
+    },
+    {
+      "key": "zv54g26",
+      "who": "zv",
+      "at": "game",
+      "pool": "clear",
+      "where": "the way back's game: his breath has sent one back (mine)",
+      "text": "Let us pass."
+    },
+    {
+      "key": "zv54g27",
+      "who": "zv",
+      "at": "game",
+      "pool": "perfect",
+      "where": "the way back's game: his breath landed at the last instant (mine)",
+      "text": "That one felt it."
+    },
+    {
+      "key": "zv54g28",
+      "who": "zv",
+      "at": "game",
+      "pool": "perfect",
+      "where": "the way back's game: his breath landed at the last instant (mine)",
+      "text": "Just in time."
+    },
+    {
+      "key": "zv54g29",
+      "who": "zv",
+      "at": "game",
+      "pool": "perfect",
+      "where": "the way back's game: his breath landed at the last instant (mine)",
+      "text": "At the last second."
+    },
+    {
+      "key": "zv54g30",
+      "who": "zv",
+      "at": "game",
+      "pool": "perfect",
+      "where": "the way back's game: his breath landed at the last instant (mine)",
+      "text": "So close. Good."
+    },
+    {
+      "key": "zv54g31",
+      "who": "zv",
+      "at": "game",
+      "pool": "perfect",
+      "where": "the way back's game: his breath landed at the last instant (mine)",
+      "text": "Good. Keep going."
+    },
+    {
+      "key": "zv54g32",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "Cold. It went right through me."
+    },
+    {
+      "key": "zv54g33",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "My chest. So cold."
+    },
+    {
+      "key": "zv54g34",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "It touched me."
+    },
+    {
+      "key": "zv54g35",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "I was too slow."
+    },
+    {
+      "key": "zv54g36",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "That one got through."
+    },
+    {
+      "key": "zv54g37",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "I can't feel my fingers."
+    },
+    {
+      "key": "zv54g38",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "Focus. Focus."
+    },
+    {
+      "key": "zv54g39",
+      "who": "zv",
+      "at": "game",
+      "pool": "hit",
+      "where": "the way back's game: one reached him (after his cry) (mine)",
+      "text": "I'm okay. Keep walking."
+    },
+    {
+      "key": "zv54g40",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (the case file's own)",
+      "text": "Don't look. Just walk."
+    },
+    {
+      "key": "zv54g41",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
+      "text": "Eyes on the road."
+    },
+    {
+      "key": "zv54g42",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
+      "text": "Only my feet. Good."
+    },
+    {
+      "key": "zv54g43",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
+      "text": "It can look all it wants."
+    },
+    {
+      "key": "zv54g44",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
+      "text": "One step. Then the next one."
+    },
+    {
+      "key": "zv54g45",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
+      "text": "Just the road. Only the road."
+    },
+    {
+      "key": "zv54g46",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
+      "text": "It will pass."
+    },
+    {
+      "key": "zv54g47",
+      "who": "zv",
+      "at": "game",
+      "pool": "down",
+      "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
+      "text": "Keep chanting. Keep walking."
+    },
+    {
+      "key": "zv54g48",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Whatever you hear, keep walking."
+    },
+    {
+      "key": "zv54g49",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Stay close. Nobody stops."
+    },
+    {
+      "key": "zv54g50",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Torches down. On the path only."
+    },
+    {
+      "key": "zv54g51",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Hold on to the person in front of you."
+    },
+    {
+      "key": "zv54g52",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Don't run. Walk."
+    },
+    {
+      "key": "zv54g53",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Stay behind me."
+    },
+    {
+      "key": "zv54g54",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Nobody looks back."
+    },
+    {
+      "key": "zv54g55",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Follow the lamps. Keep moving."
+    },
+    {
+      "key": "zv54g56",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "If you are scared, chant with me."
+    },
+    {
+      "key": "zv54g57",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Don't talk to it. Don't answer it."
+    },
+    {
+      "key": "zv54g58",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Keep your eyes on the ground."
+    },
+    {
+      "key": "zv54g59",
+      "who": "zv",
+      "at": "game",
+      "pool": "nine",
+      "where": "the way back's game: to the nine behind him, between what comes (mine)",
+      "text": "Good. Like that. Keep going."
+    },
+    {
+      "key": "zv54g60",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopMl",
+      "where": "the way back's game: Mei Ling has stopped walking (mine)",
+      "text": "Mei Ling! Look at me, not at it!"
+    },
+    {
+      "key": "zv54g61",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopMl",
+      "where": "the way back's game: Mei Ling has stopped walking (mine)",
+      "text": "Mei Ling, keep walking. Don't stop."
+    },
+    {
+      "key": "zv54g62",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopMl",
+      "where": "the way back's game: Mei Ling has stopped walking (mine)",
+      "text": "Mei Ling. Mei Ling! Come."
+    },
+    {
+      "key": "zv54g63",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopBn",
+      "where": "the way back's game: Uncle Benny has stopped walking (mine)",
+      "text": "Uncle Benny! Don't stand there. Come."
+    },
+    {
+      "key": "zv54g64",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopBn",
+      "where": "the way back's game: Uncle Benny has stopped walking (mine)",
+      "text": "Uncle Benny, walk. One step."
+    },
+    {
+      "key": "zv54g65",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopBn",
+      "where": "the way back's game: Uncle Benny has stopped walking (mine)",
+      "text": "Uncle! Eyes down. Come to me."
+    },
+    {
+      "key": "zv54g66",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopRs",
+      "where": "the way back's game: Auntie Rose has stopped walking (mine)",
+      "text": "Auntie Rose! Don't look at it. Walk."
+    },
+    {
+      "key": "zv54g67",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopRs",
+      "where": "the way back's game: Auntie Rose has stopped walking (mine)",
+      "text": "Auntie Rose, hold somebody's hand. Come."
+    },
+    {
+      "key": "zv54g68",
+      "who": "zv",
+      "at": "game",
+      "pool": "stopRs",
+      "where": "the way back's game: Auntie Rose has stopped walking (mine)",
+      "text": "Auntie! Stay with us."
+    },
+    {
+      "key": "zv54g69",
+      "who": "zv",
+      "at": "game",
+      "pool": "back",
+      "where": "the way back's game: one who had stopped walks again (mine)",
+      "text": "I have you. Walk."
+    },
+    {
+      "key": "zv54g70",
+      "who": "zv",
+      "at": "game",
+      "pool": "back",
+      "where": "the way back's game: one who had stopped walks again (mine)",
+      "text": "Good. You're with us. Walk."
+    },
+    {
+      "key": "zv54g71",
+      "who": "zv",
+      "at": "game",
+      "pool": "back",
+      "where": "the way back's game: one who had stopped walks again (mine)",
+      "text": "That's it. Slowly."
+    },
+    {
+      "key": "zv54g72",
+      "who": "zv",
+      "at": "game",
+      "pool": "back",
+      "where": "the way back's game: one who had stopped walks again (mine)",
+      "text": "Come. Next to me."
+    },
+    {
+      "key": "zv54g73",
+      "who": "zv",
+      "at": "game",
+      "pool": "back",
+      "where": "the way back's game: one who had stopped walks again (mine)",
+      "text": "Okay. Okay. Keep moving."
+    },
+    {
+      "key": "zv54g74",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowS",
+      "where": "the way back's game: his Sanity is low (mine)",
+      "text": "My hands are shaking. Not now."
+    },
+    {
+      "key": "zv54g75",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowS",
+      "where": "the way back's game: his Sanity is low (mine)",
+      "text": "My head is spinning."
+    },
+    {
+      "key": "zv54g76",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowS",
+      "where": "the way back's game: his Sanity is low (mine)",
+      "text": "I need to breathe. Breathe."
+    },
+    {
+      "key": "zv54g77",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowS",
+      "where": "the way back's game: his Sanity is low (mine)",
+      "text": "I can't take many more of those."
+    },
+    {
+      "key": "zv54g78",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowS",
+      "where": "the way back's game: his Sanity is low (mine)",
+      "text": "Stay awake. Stay awake."
+    },
+    {
+      "key": "zv54g79",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowN",
+      "where": "the way back's game: the nine's nerve is low (mine)",
+      "text": "They are losing it. I have to steady them."
+    },
+    {
+      "key": "zv54g80",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowN",
+      "where": "the way back's game: the nine's nerve is low (mine)",
+      "text": "I can hear them crying behind me."
+    },
+    {
+      "key": "zv54g81",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowN",
+      "where": "the way back's game: the nine's nerve is low (mine)",
+      "text": "They are slowing down."
+    },
+    {
+      "key": "zv54g82",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowN",
+      "where": "the way back's game: the nine's nerve is low (mine)",
+      "text": "They can't take much more."
+    },
+    {
+      "key": "zv54g83",
+      "who": "zv",
+      "at": "game",
+      "pool": "lowN",
+      "where": "the way back's game: the nine's nerve is low (mine)",
+      "text": "Somebody is going to stop. I can feel it."
+    },
+    {
+      "key": "zv54g84",
+      "who": "zv",
+      "at": "game",
+      "pool": "nobreath",
+      "where": "the way back's game: he has no breath left to blow (mine)",
+      "text": "No breath left. Eyes down."
+    },
+    {
+      "key": "zv54g85",
+      "who": "zv",
+      "at": "game",
+      "pool": "nobreath",
+      "where": "the way back's game: he has no breath left to blow (mine)",
+      "text": "I need a moment. Eyes down."
+    },
+    {
+      "key": "zv54g86",
+      "who": "zv",
+      "at": "game",
+      "pool": "nobreath",
+      "where": "the way back's game: he has no breath left to blow (mine)",
+      "text": "Nothing left in me. Wait."
+    },
+    {
+      "key": "zv54g87",
+      "who": "zv",
+      "at": "game",
+      "pool": "chantUp",
+      "where": "the way back's game: CHANT ALOUD: he chants out loud and the nine take it up (mine)",
+      "text": "Everybody. Chant with me. Loud."
+    },
+    {
+      "key": "zv54g88",
+      "who": "zv",
+      "at": "game",
+      "pool": "chantUp",
+      "where": "the way back's game: CHANT ALOUD: he chants out loud and the nine take it up (mine)",
+      "text": "Now. All together."
+    },
+    {
+      "key": "zv54g89",
+      "who": "zv",
+      "at": "game",
+      "pool": "fake",
+      "where": "the way back's game: a noise in the bushes, and nothing in them (mine)",
+      "text": "Nothing there. Keep walking."
+    },
+    {
+      "key": "zv54g90",
+      "who": "zv",
+      "at": "game",
+      "pool": "fake",
+      "where": "the way back's game: a noise in the bushes, and nothing in them (mine)",
+      "text": "Only the leaves."
+    },
+    {
+      "key": "zv54g91",
+      "who": "zv",
+      "at": "game",
+      "pool": "after0",
+      "where": "the way back's game: after the first stretch, at the stair's foot (mine)",
+      "text": "On the way in, nothing showed itself. Now they were coming out.",
+      "thought": true
+    },
+    {
+      "key": "zv54g92",
+      "who": "zv",
+      "at": "game",
+      "pool": "after0",
+      "where": "the way back's game: after the first stretch, at the stair's foot (mine)",
+      "text": "I kept chanting. It was the only thing I knew to do.",
+      "thought": true
+    },
+    {
+      "key": "zv54g93",
+      "who": "zv",
+      "at": "game",
+      "pool": "after1",
+      "where": "the way back's game: after the bend (mine)",
+      "text": "Those were the wrapped ones. People buried, and not at rest.",
+      "thought": true
+    },
+    {
+      "key": "zv54g94",
+      "who": "zv",
+      "at": "game",
+      "pool": "after1",
+      "where": "the way back's game: after the bend (mine)",
+      "text": "I blew, and each one went. I did not ask where.",
+      "thought": true
+    },
+    {
+      "key": "zv54g95",
+      "who": "zv",
+      "at": "game",
+      "pool": "after2",
+      "where": "the way back's game: after the lamp that died (mine)",
+      "text": "Soldiers. They died here in the war. They are still on duty.",
+      "thought": true
+    },
+    {
+      "key": "zv54g96",
+      "who": "zv",
+      "at": "game",
+      "pool": "after2",
+      "where": "the way back's game: after the lamp that died (mine)",
+      "text": "No heads. And still they kept in step.",
+      "thought": true
+    },
+    {
+      "key": "zv54g97",
+      "who": "zv",
+      "at": "game",
+      "pool": "after3",
+      "where": "the way back's game: after the banana clumps (mine)",
+      "text": "The old folks say she waits by the banana trees. I did not want to find out more.",
+      "thought": true
+    },
+    {
+      "key": "zv54g98",
+      "who": "zv",
+      "at": "game",
+      "pool": "after3",
+      "where": "the way back's game: after the banana clumps (mine)",
+      "text": "Her cry was loud when she was far. When it went soft, she was beside us.",
+      "thought": true
+    },
+    {
+      "key": "zv54g99",
+      "who": "zv",
+      "at": "game",
+      "pool": "after4",
+      "where": "the way back's game: after the stretch under the limb (mine)",
+      "text": "Something in the big tree was looking at us. I kept my eyes down.",
+      "thought": true
+    },
+    {
+      "key": "zv54g100",
+      "who": "zv",
+      "at": "game",
+      "pool": "after4",
+      "where": "the way back's game: after the stretch under the limb (mine)",
+      "text": "The woman in red never came while I watched her. Only when I looked away.",
+      "thought": true
+    },
+    {
+      "key": "zv54x1",
+      "who": "zv",
+      "at": "tree",
+      "pool": "treeStart",
+      "where": "the fight at the tree: as it begins (mine)",
+      "text": "Ryan. He is not hearing us."
+    },
+    {
+      "key": "zv54x2",
+      "who": "zv",
+      "at": "tree",
+      "pool": "treeStart",
+      "where": "the fight at the tree: as it begins (mine)",
+      "text": "Those threads. They go all the way up into the tree."
+    },
+    {
+      "key": "zv54x3",
+      "who": "zv",
+      "at": "tree",
+      "pool": "snap",
+      "where": "the fight at the tree: a strand on Ryan has snapped (mine)",
+      "text": "One gone."
+    },
+    {
+      "key": "zv54x4",
+      "who": "zv",
+      "at": "tree",
+      "pool": "snap",
+      "where": "the fight at the tree: a strand on Ryan has snapped (mine)",
+      "text": "Come back, Ryan."
+    },
+    {
+      "key": "zv54x5",
+      "who": "zv",
+      "at": "tree",
+      "pool": "snap",
+      "where": "the fight at the tree: a strand on Ryan has snapped (mine)",
+      "text": "Another one. Keep going."
+    },
+    {
+      "key": "zv54x6",
+      "who": "zv",
+      "at": "tree",
+      "pool": "tight",
+      "where": "the fight at the tree: a strand has pulled tight on Ryan (mine)",
+      "text": "It has him tighter."
+    },
+    {
+      "key": "zv54x7",
+      "who": "zv",
+      "at": "tree",
+      "pool": "tight",
+      "where": "the fight at the tree: a strand has pulled tight on Ryan (mine)",
+      "text": "He is going up on his toes."
+    },
+    {
+      "key": "zv54x8",
+      "who": "zv",
+      "at": "tree",
+      "pool": "look",
+      "where": "the fight at the tree: the tree looks (mine)",
+      "text": "It is looking. Eyes down."
+    },
+    {
+      "key": "zv54x9",
+      "who": "zv",
+      "at": "tree",
+      "pool": "look",
+      "where": "the fight at the tree: the tree looks (mine)",
+      "text": "Down. Don't look up."
+    },
+    {
+      "key": "zv54x10",
+      "who": "zv",
+      "at": "tree",
+      "pool": "look",
+      "where": "the fight at the tree: the tree looks (mine)",
+      "text": "It is not angry. It is only looking."
+    },
+    {
+      "key": "zv54x11",
+      "who": "zv",
+      "at": "tree",
+      "pool": "down2",
+      "where": "the fight at the tree: its hold is broken and its hair comes down (mine)",
+      "text": "Its hair. It is coming down the tree."
+    },
+    {
+      "key": "zv54x12",
+      "who": "zv",
+      "at": "tree",
+      "pool": "down2",
+      "where": "the fight at the tree: its hold is broken and its hair comes down (mine)",
+      "text": "It is on the ground. It is going for the others."
+    },
+    {
+      "key": "zv54x13",
+      "who": "zv",
+      "at": "tree",
+      "pool": "through",
+      "where": "the fight at the tree: its hair on the ground reached the nine (mine)",
+      "text": "One got past me."
+    },
+    {
+      "key": "zv54x14",
+      "who": "zv",
+      "at": "tree",
+      "pool": "ladyRyan",
+      "where": "the fight at the tree: the lady in red stands beside Ryan (mine)",
+      "text": "The woman in red. Beside him."
+    },
+    {
+      "key": "js54g1",
+      "who": "js",
+      "at": "game",
+      "pool": "w_trunk",
+      "where": "the way back's game: a warning, as it comes: one hops out from behind a road tree",
+      "text": "Eh! Behind that tree! Something behind the tree!"
+    },
+    {
+      "key": "js54g2",
+      "who": "js",
+      "at": "game",
+      "pool": "w_parade",
+      "where": "the way back's game: a warning, as it comes: three stand in a row under the lamp",
+      "text": "Brother, in front. Got people standing under the lamp."
+    },
+    {
+      "key": "js54g3",
+      "who": "js",
+      "at": "game",
+      "pool": "w_overhead",
+      "where": "the way back's game: a warning, as it comes: her shadow goes along the road; she is above",
+      "text": "On top! Something flew over us!"
+    },
+    {
+      "key": "js54g4",
+      "who": "js",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Jason, afraid",
+      "text": "Okay. Okay. I believe already. Can we go faster?"
+    },
+    {
+      "key": "js54g5",
+      "who": "js",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Jason, afraid",
+      "text": "I'm not filming. See? Phone in pocket."
+    },
+    {
+      "key": "js54g6",
+      "who": "js",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Jason, afraid",
+      "text": "I take back what I said just now. I take back everything."
+    },
+    {
+      "key": "js54g7",
+      "who": "js",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Jason, afraid",
+      "text": "Why I open my big mouth. Why."
+    },
+    {
+      "key": "js54g8",
+      "who": "js",
+      "at": "game",
+      "pool": "early",
+      "where": "the way back's game: Jason, at its very start, before he believes it",
+      "text": "I see nothing leh. You all sure or not?"
+    },
+    {
+      "key": "js54x1",
+      "who": "js",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Jason, behind him",
+      "text": "Ryan! Eh, Ryan! Come back lah!"
+    },
+    {
+      "key": "js54x2",
+      "who": "js",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Jason, behind him",
+      "text": "Brother, what is that on him? What is that?"
+    },
+    {
+      "key": "ly54g1",
+      "who": "ly",
+      "at": "game",
+      "pool": "w_tail",
+      "where": "the way back's game: a warning, as it comes: one comes up behind the last of them",
+      "text": "Brother! Behind us! Behind!"
+    },
+    {
+      "key": "ly54g2",
+      "who": "ly",
+      "at": "game",
+      "pool": "w_drain",
+      "where": "the way back's game: a warning, as it comes: one comes up out of the drain",
+      "text": "The drain! Something climbing out of the drain!"
+    },
+    {
+      "key": "ly54g3",
+      "who": "ly",
+      "at": "game",
+      "pool": "w_ladyLamp",
+      "where": "the way back's game: a warning, as it comes: the lady in red stands under the lamp, her back to them",
+      "text": "Who is that woman at the lamp?"
+    },
+    {
+      "key": "ly54g4",
+      "who": "ly",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Lily, afraid",
+      "text": "Ryan, hold my hand. Don't let go."
+    },
+    {
+      "key": "ly54g5",
+      "who": "ly",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Lily, afraid",
+      "text": "Namo Amituofo. Namo Amituofo."
+    },
+    {
+      "key": "ly54g6",
+      "who": "ly",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Lily, afraid",
+      "text": "I told his mother I would look after him."
+    },
+    {
+      "key": "ly54g7",
+      "who": "ly",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Lily, afraid",
+      "text": "Everybody stay together. Don't anyhow run."
+    },
+    {
+      "key": "ly54g8",
+      "who": "ly",
+      "at": "game",
+      "pool": "early",
+      "where": "the way back's game: Auntie Lily, at its very start",
+      "text": "Jason, you better not say anything now."
+    },
+    {
+      "key": "ly54x1",
+      "who": "ly",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Auntie Lily, behind him",
+      "text": "Ryan! Boy, come back!"
+    },
+    {
+      "key": "ly54x2",
+      "who": "ly",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Auntie Lily, behind him",
+      "text": "Let me go to him. Brother, please. Let me go to him."
+    },
+    {
+      "key": "ds54g1",
+      "who": "ds",
+      "at": "game",
+      "pool": "w_across",
+      "where": "the way back's game: a warning, as it comes: three stand along the far kerb",
+      "text": "Brother, across the road. Three of them."
+    },
+    {
+      "key": "ds54g2",
+      "who": "ds",
+      "at": "game",
+      "pool": "w_farLamp",
+      "where": "the way back's game: a warning, as it comes: a figure stands under the lamp ahead",
+      "text": "Under the lamp in front. Somebody is standing there."
+    },
+    {
+      "key": "ds54g3",
+      "who": "ds",
+      "at": "game",
+      "pool": "w_flank",
+      "where": "the way back's game: a warning, as it comes: a file of soldiers marches at the nine's side",
+      "text": "Soldiers! At the side, coming to us!"
+    },
+    {
+      "key": "ds54g4",
+      "who": "ds",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Desmond, afraid",
+      "text": "Same feeling as the hotel. Same feeling."
+    },
+    {
+      "key": "ds54g5",
+      "who": "ds",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Desmond, afraid",
+      "text": "Don't look, don't look, don't look."
+    },
+    {
+      "key": "ds54g6",
+      "who": "ds",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Desmond, afraid",
+      "text": "Brother knows what to do. Just follow him."
+    },
+    {
+      "key": "ds54g7",
+      "who": "ds",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Desmond, afraid",
+      "text": "I am holding my amulet so tight my hand hurts."
+    },
+    {
+      "key": "ds54g8",
+      "who": "ds",
+      "at": "game",
+      "pool": "early",
+      "where": "the way back's game: Desmond, at its very start",
+      "text": "This place is not right. I can feel it already."
+    },
+    {
+      "key": "ds54x1",
+      "who": "ds",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Desmond, behind him",
+      "text": "He is not moving. Brother, he is not moving."
+    },
+    {
+      "key": "ds54x2",
+      "who": "ds",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Desmond, behind him",
+      "text": "Nobody go near. Listen to Brother."
+    },
+    {
+      "key": "bn54g1",
+      "who": "bn",
+      "at": "game",
+      "pool": "w_bundle",
+      "where": "the way back's game: a warning, as it comes: a bundle lies across the path",
+      "text": "Eh, what is that on the path? Who throw rubbish here?"
+    },
+    {
+      "key": "bn54g2",
+      "who": "bn",
+      "at": "game",
+      "pool": "w_sentry",
+      "where": "the way back's game: a warning, as it comes: one soldier marks time in the road far ahead, his back turned",
+      "text": "In front there. One fellow standing in the middle of the road."
+    },
+    {
+      "key": "bn54g3",
+      "who": "bn",
+      "at": "game",
+      "pool": "w_crosser",
+      "where": "the way back's game: a warning, as it comes: one bounds across the road far off and into the trees",
+      "text": "Something ran across. Far in front. You all saw or not?"
+    },
+    {
+      "key": "bn54g4",
+      "who": "bn",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Uncle Benny, afraid",
+      "text": "Namo tassa... namo tassa... aiyah, what comes next."
+    },
+    {
+      "key": "bn54g5",
+      "who": "bn",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Uncle Benny, afraid",
+      "text": "My knee. Of all nights, my knee."
+    },
+    {
+      "key": "bn54g6",
+      "who": "bn",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Uncle Benny, afraid",
+      "text": "Next time we go for supper only. No more walk."
+    },
+    {
+      "key": "bn54g7",
+      "who": "bn",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Uncle Benny, afraid",
+      "text": "I am too old for this. Really."
+    },
+    {
+      "key": "bn54g8",
+      "who": "bn",
+      "at": "game",
+      "pool": "early",
+      "where": "the way back's game: Uncle Benny, at its very start",
+      "text": "Walk off the dinner, good also."
+    },
+    {
+      "key": "bn54g9",
+      "who": "bn",
+      "at": "game",
+      "pool": "stoppedBn",
+      "where": "the way back's game: Uncle Benny stops walking",
+      "text": "I cannot. My legs don't want to move."
+    },
+    {
+      "key": "bn54g10",
+      "who": "bn",
+      "at": "game",
+      "pool": "stoppedBn",
+      "where": "the way back's game: Uncle Benny stops walking",
+      "text": "Wait. Wait. I cannot breathe."
+    },
+    {
+      "key": "bn54g11",
+      "who": "bn",
+      "at": "game",
+      "pool": "freedBn",
+      "where": "the way back's game: Uncle Benny walks again",
+      "text": "Okay. Okay. I can walk."
+    },
+    {
+      "key": "bn54g12",
+      "who": "bn",
+      "at": "game",
+      "pool": "freedBn",
+      "where": "the way back's game: Uncle Benny walks again",
+      "text": "Sorry ah. Sorry. I'm coming."
+    },
+    {
+      "key": "bn54x1",
+      "who": "bn",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Uncle Benny, behind him",
+      "text": "That boy. Somebody get that boy."
+    },
+    {
+      "key": "bn54x2",
+      "who": "bn",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Uncle Benny, behind him",
+      "text": "Don't look up, don't look up, don't look up."
+    },
+    {
+      "key": "rs54g1",
+      "who": "rs",
+      "at": "game",
+      "pool": "w_perch",
+      "where": "the way back's game: a warning, as it comes: she hangs over the head of the lamp",
+      "text": "The lamp post! On top of the lamp post!"
+    },
+    {
+      "key": "rs54g2",
+      "who": "rs",
+      "at": "game",
+      "pool": "w_sea",
+      "where": "the way back's game: a warning, as it comes: she rises over the fence across the road",
+      "text": "From the sea side! Something white!"
+    },
+    {
+      "key": "rs54g3",
+      "who": "rs",
+      "at": "game",
+      "pool": "w_fake",
+      "where": "the way back's game: a warning, as it comes: a noise in the bushes, and nothing in them",
+      "text": "There! In the bushes! ...Eh. Nothing."
+    },
+    {
+      "key": "rs54g4",
+      "who": "rs",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Rose, afraid",
+      "text": "So cold. Why so cold suddenly."
+    },
+    {
+      "key": "rs54g5",
+      "who": "rs",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Rose, afraid",
+      "text": "Benny, walk faster lah."
+    },
+    {
+      "key": "rs54g6",
+      "who": "rs",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Rose, afraid",
+      "text": "I want to go home. I just want to go home."
+    },
+    {
+      "key": "rs54g7",
+      "who": "rs",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Auntie Rose, afraid",
+      "text": "Don't leave me behind. Please."
+    },
+    {
+      "key": "rs54g8",
+      "who": "rs",
+      "at": "game",
+      "pool": "early",
+      "where": "the way back's game: Auntie Rose, at its very start",
+      "text": "So dark here. My torch also like no use."
+    },
+    {
+      "key": "rs54g9",
+      "who": "rs",
+      "at": "game",
+      "pool": "stoppedRs",
+      "where": "the way back's game: Auntie Rose stops walking",
+      "text": "I cannot walk. I cannot."
+    },
+    {
+      "key": "rs54g10",
+      "who": "rs",
+      "at": "game",
+      "pool": "stoppedRs",
+      "where": "the way back's game: Auntie Rose stops walking",
+      "text": "My legs are like jelly. I cannot."
+    },
+    {
+      "key": "rs54g11",
+      "who": "rs",
+      "at": "game",
+      "pool": "freedRs",
+      "where": "the way back's game: Auntie Rose walks again",
+      "text": "Thank you ah. Thank you."
+    },
+    {
+      "key": "rs54g12",
+      "who": "rs",
+      "at": "game",
+      "pool": "freedRs",
+      "where": "the way back's game: Auntie Rose walks again",
+      "text": "I'm okay. I'm okay. Walk, walk."
+    },
+    {
+      "key": "rs54x1",
+      "who": "rs",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Auntie Rose, behind him",
+      "text": "Aiyoh, the boy. The boy!"
+    },
+    {
+      "key": "rs54x2",
+      "who": "rs",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Auntie Rose, behind him",
+      "text": "Lily, don't go. Don't go!"
+    },
+    {
+      "key": "ml54g1",
+      "who": "ml",
+      "at": "game",
+      "pool": "w_banana",
+      "where": "the way back's game: a warning, as it comes: she stands low among the banana leaves",
+      "text": "The banana trees. Somebody is standing inside."
+    },
+    {
+      "key": "ml54g2",
+      "who": "ml",
+      "at": "game",
+      "pool": "w_crown",
+      "where": "the way back's game: a warning, as it comes: two hang in a road tree's crown",
+      "text": "Up there! Hanging from the tree!"
+    },
+    {
+      "key": "ml54g3",
+      "who": "ml",
+      "at": "game",
+      "pool": "w_limb",
+      "where": "the way back's game: a warning, as it comes: bundles are let down from the big tree's limb",
+      "text": "They are coming down from the branch!"
+    },
+    {
+      "key": "ml54g4",
+      "who": "ml",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Mei Ling, afraid",
+      "text": "I don't want to see. I don't want to see."
+    },
+    {
+      "key": "ml54g5",
+      "who": "ml",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Mei Ling, afraid",
+      "text": "Can somebody hold my hand?"
+    },
+    {
+      "key": "ml54g6",
+      "who": "ml",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Mei Ling, afraid",
+      "text": "My heart is beating so fast."
+    },
+    {
+      "key": "ml54g7",
+      "who": "ml",
+      "at": "game",
+      "pool": "fear",
+      "where": "the way back's game: Mei Ling, afraid",
+      "text": "Are we near the village yet?"
+    },
+    {
+      "key": "ml54g8",
+      "who": "ml",
+      "at": "game",
+      "pool": "early",
+      "where": "the way back's game: Mei Ling, at its very start",
+      "text": "It is just a road. Just a road at night."
+    },
+    {
+      "key": "ml54g9",
+      "who": "ml",
+      "at": "game",
+      "pool": "stoppedMl",
+      "where": "the way back's game: Mei Ling stops walking",
+      "text": "I can't. I can't move."
+    },
+    {
+      "key": "ml54g10",
+      "who": "ml",
+      "at": "game",
+      "pool": "stoppedMl",
+      "where": "the way back's game: Mei Ling stops walking",
+      "text": "It's looking at me. It's looking at me."
+    },
+    {
+      "key": "ml54g11",
+      "who": "ml",
+      "at": "game",
+      "pool": "freedMl",
+      "where": "the way back's game: Mei Ling walks again",
+      "text": "Okay. I'm here. I'm walking."
+    },
+    {
+      "key": "ml54g12",
+      "who": "ml",
+      "at": "game",
+      "pool": "freedMl",
+      "where": "the way back's game: Mei Ling walks again",
+      "text": "Sorry. Sorry, Brother."
+    },
+    {
+      "key": "ml54x1",
+      "who": "ml",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Mei Ling, behind him",
+      "text": "Ryan! Ryan, can you hear us?"
+    },
+    {
+      "key": "ml54x2",
+      "who": "ml",
+      "at": "tree",
+      "pool": "treeNine",
+      "where": "the fight at the tree: Mei Ling, behind him",
+      "text": "Why is he looking up? Why is he looking up?"
+    },
+    {
+      "key": "ry54x1",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "It is so tall. Even sitting down."
+    },
+    {
+      "key": "ry54x2",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "It is looking at me."
+    },
+    {
+      "key": "ry54x3",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "Auntie, don't shout. It doesn't like it."
+    },
+    {
+      "key": "ry54x4",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "I can't close my eyes."
+    },
+    {
+      "key": "ry54x5",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "Its hair is so long."
+    },
+    {
+      "key": "ry54x6",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "It wants me to come up."
+    },
+    {
+      "key": "ry54x7",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "So quiet up there."
+    },
+    {
+      "key": "ry54x8",
+      "who": "ry",
+      "at": "tree",
+      "pool": "ryanHeld",
+      "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
+      "text": "I'm okay. I just want to look a bit more."
+    }
+  ]
 }
