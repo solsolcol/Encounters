@@ -555,14 +555,17 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx54: SND54), so a beat never waits on a sound that is not there */
-  /* (15 Dec 2026: the game's first batch, masters/v32.0/sound/picks.json: 36 effects and the four places' beds. The music and
-     the voices are not made yet: their names are not here, and their cues play nothing until they are) */
+  /* (15 Dec 2026: the game's first batch, masters/v32.0/sound/picks.json: 36 effects, the four places' beds, the three ghosts' looping figures, and THE GAME'S MUSIC (the score's four layers, the held note, the
+     pontianak's note, the tree's two pieces, the choice, six stings). The films' music and the voices are not made yet: their names are not
+     here, and their cues play nothing until they are) */
   const U54_SOUNDS = [
     'u54blow', 'u54blowb', 'u54breath', 'u54clear', 'u54refill', 'u54eyesdn', 'u54eyesup', 'u54scare', 'u54cold',
     'u54seen', 'u54far', 'u54cleared', 'u54broke', 'u54cry', 'u54chantall', 'u54lampdie', 'u54creak', 'u54rustle',
     'u54splash', 'u54knock', 'u54pochop', 'u54pocland', 'u54poctell', 'u54snap', 'u54march', 'u54whistle', 'u54pcry',
     'u54swoop', 'u54plaugh', 'u54lady', 'u54look', 'u54lookoff', 'u54tight', 'u54down', 'u54hair', 'u54burn',
-    'u54broad', 'u54btree', 'u54bhill', 'u54bvillage',
+    'u54broad', 'u54btree', 'u54bhill', 'u54bvillage', 'u54mfpoc', 'u54mfsol', 'u54mflady', 'u54mlow', 'u54mstr',
+    'u54mdrum', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell',
+    'u54msting', 'u54mlift', 'u54mfall', 'u54mrank', 'u54mchantup',
   ];
   const SND54 = new Set(U54_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 6). Read
@@ -7963,7 +7966,7 @@
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND54.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }
-    function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
     const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^zv54[A-D]$/ };
     function warm(p) {
@@ -7995,7 +7998,7 @@
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
       folTick(wdt); inTick(wdt); fenceTick(); gameTick(wdt); }
-    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); }
+    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
@@ -8405,8 +8408,8 @@
     const RAILS54 = !!(ctx.kit && ctx.kit.rails);
     const RW = { pace: 0.92, from: RS.stair - 5, to: STATION.turn.at.s, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
                  breath: 5, refill: 0.3, reach: 45, grace: 0.22, far: 0.052, bound: 3.1, boundLen: 2.3,
-                 hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.85, tellFast: 0.42, strike: 0.2, back: 0.65,
-                 hitSanity: -7, throughNerve: 0.12,
+                 hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.75, tellFast: 0.42, strike: 0.2, back: 0.65,
+                 hitSanity: -10, throughNerve: 0.12,
                  /* the soldiers: a file's march, the run, where he seizes; the pontianak's dive; the lady's steps */
                  march: 1.05, run: 4.2, chargeAt: 9.5, grabAt: 2.0, grab: 0.36, fall: 1.0,
                  /* WHERE A STRIKE ENDS, by measure (tools/probes/e5c4takeread.mjs: each take's head, hips and hands in
@@ -8415,8 +8418,8 @@
                     0.9 to 1.35 s of the take (his hands rise and close: both end 1.21 m ahead of his own spot, 42 degrees
                     to his left: he is turned by that, so they close on the lens) */
                  face: { pocong: [0.42, 0.04], soldier: [0.9, 0.05], pontianak: [0.5, 0.13], redlady: [0.5, 0.03] },
-                 pocFace: [1.54, 0.11], pocLean: 0.32, grabT: [0.9, 1.35], ladyTell: 0.9, ladyTellT: [0.2, 1.05], ladyStrikeT: [1.05, 1.4], ladyStrike: 0.25,
-                 hang: [15, 3.4, 3.1], dive: 1.3, diveTell: 0.8, diveFast: 0.75, diveTellFast: 0.42, reel: 0.9, passes: 3,
+                 pocFace: [1.54, 0.11], pocLean: 0.32, grabT: [0.9, 1.35], ladyTell: 0.8, ladyTellT: [0.2, 1.05], ladyStrikeT: [1.05, 1.4], ladyStrike: 0.25,
+                 hang: [15, 3.4, 3.1], dive: 1.3, diveTell: 0.7, diveFast: 0.75, diveTellFast: 0.42, reel: 0.9, passes: 3,
                  ladyAt: 13, ladyStep: 5.5, ladyNear: 1.8, ladyPush: 4.2, ladyHp: 3 };
     /* THE GAME'S SECOND SET OF NUMBERS (the plan's 9.3.1, 9.3.3, 9.3.5): the nine's nerve (what runs it down and what
        gives it back; when it is empty one of them stops, and at four the stretch is lost); the tree's look (how long its
@@ -8424,7 +8427,14 @@
        fill it); the look back over his shoulder; and WHERE EACH STRETCH BEGINS on the grown road (s falls as he walks:
        the stair's foot, the bend, the lamp that dies, the banana clumps under the dead lamp, under the limb; the last
        number is the rail's end, seven metres short of the tree) */
-    const RN = { drain: 0.016, through: 0.14, clear: 0.035, perfect: 0.07, hit: 0.06, stretch: 0.25, breakTo: 0.5, maxBroken: 4, faintAt: 4,
+    /* (15 Dec 2026, R25: "The game actually needs to be challenging and with things at stake". THE FIRST HONEST PLAY-THROUGHS
+       (tools/probes/e5c4bot.mjs on build 51, its reaction clock mended): a player answering in 0.35 s reached the tree with ONE
+       hit, ranks S S S S A, Sanity 93 and the nine's nerve never under full; one answering in 0.6 s with one tap in ten wide took
+       five hits, Sanity 72, the nine untouched. Nothing was at stake. So: a hit costs 10 Sanity (it was 7) and more of the nine's
+       nerve; their nerve runs down half as fast again while anything is coming and a clear gives a little less back; a stretch
+       cleared gives 0.15 (it was 0.25); a strike's warning is 0.75 s (0.85), her dive's 0.7 (0.8), the lady's 0.8 (0.9); the fast
+       ones stay at 0.42 (R30). Measured again after: the tracker's M6b.5b) */
+    const RN = { drain: 0.024, through: 0.18, clear: 0.03, perfect: 0.06, hit: 0.10, stretch: 0.15, breakTo: 0.5, maxBroken: 4, faintAt: 4,
                  lookWarn: 1.25, lookWarnFast: 0.62, lookHold: 0.7, lookSanity: -12, lookNerve: 0.2,
                  chantPer: 0.07, chantPerfect: 0.14, glance: 1.5, glanceYaw: 2.5, hurry: 1.65 };
     const RST = [RS.stair - 5, RS.lampLast + 5.5, 236.5, 212, 178, RS.tree + 7];
@@ -9101,7 +9111,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function scare(G) {
       RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
-      sfx54('u54scare', 1, 0);
+      sfx54('u54scare', 1, 0); sfx54('u54msting', 0.9, 0);       // (the scare's own sound and the score's hit, together)
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
       rgNerve(-RN.hit); RG.chant *= 0.5;                      // (a scare takes half of what the chant had gathered)
       rgCost(RW.hitSanity);
@@ -9122,6 +9132,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (RG.broken >= RN.maxBroken) rgFail('nine'); }
     const rgLoss = () => ({ say: RG.failWhy === 'nine' ? W.rgLostNine : RG.failWhy === 'ryan' ? W.rgLostRyan : W.rgLostFaint, teaching: W.rgLostTeach, resume: true });
     function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null;
+      sfx54('u54mfall', 1, 0);                                 // (the loss is not silent either: a low swell and its tail)
       rgSightBack(); chantBtn();
       if (kit) { kit.railsMarks(null); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
       RG.loseWait = !(kit && kit.lose && kit.lose(rgLoss())); }
@@ -9150,7 +9161,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       rgNerve(0.2);
       if (RG.broken > 0) { RG.broken--; if (kit && kit.pop) kit.pop(W.rgBack.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken)]), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 1.8, key: 'nine54' }); }
       if (kit && kit.railsSlow) { kit.railsSlow(0.35, { secs: 0.1 }); RG.slowT = RG.t + 0.42; }
-      rgCall(W.rgChantCall); sfx54('u54chantall', 1, 0); if (kit && kit.buzz) kit.buzz([40, 30, 40, 30, 120]);
+      rgCall(W.rgChantCall); sfx54('u54chantall', 1, 0); sfx54('u54mchantup', 0.9, 0); if (kit && kit.buzz) kit.buzz([40, 30, 40, 30, 120]);
       for (let i = 1; i <= 8; i++) { const [x, z] = roadPos(RG.s - i * 2.4 * (RG.mirror ? -1 : 1), RG.d + (i % 2 ? 0.55 : -0.55)); RG.fx.push({ at: RG.t + i * 0.06, p: [x, 0.85, z] }); }
       if (RG.boss) for (const Q of RB.runners) if (Q.on) { Q.on = false; RG.clears++; } }
     /* A STRETCH BEGUN, AND A STRETCH CLEARED: its rank from what it cost (S, A, B or C), the nerve lifted, the look back
@@ -9162,7 +9173,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const cost = RG.stHits + RG.stBroken + (RG.stThrough >= 2 ? 1 : 0), r = ['S', 'A', 'B', 'C'][Math.min(3, cost)]; RG.ranks.push(r);
       rgNerve(RN.stretch); RG.glanceT = RG.t + 0.5;
       if (kit && kit.pop) kit.pop(W.rgRank.replace('{r}', r), { screen: { sx: 0.5, sy: 0.3 }, tone: 'gold', big: true, secs: 1.6, key: 'call54' });
-      sfx54('u54cleared', 1, 0);
+      sfx54('u54cleared', 0.7, 0); sfx54('u54mswell', 0.9, 0);    // (the gong and the score's swell)
       if (RG.stg + 1 < RST.length - 1) rgCheckpoint(RG.stg + 1); }
 
     /* ---------------------------------------------------------------- what the engine asks every frame: where his eyes
@@ -9618,7 +9629,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (S.u < 0.5) { RG.misses++; RG.streak = 0; rgSay(W.rbHigh, 'high54'); if (!RG.look) treeLook(true); return; }
         const perfect = S.st === 'tight' || S.u > 0.86, u0 = S.u; S.st = 'gone'; S.t = 0; RB.snaps++; RG.clears++; RG.stClears++; RG.streak++;
         rgNerve(perfect ? RN.perfect : RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
-        sfx54('u54snap', 1, 0); if (kit && kit.buzz) kit.buzz([30, 20, 50]);
+        sfx54('u54snap', 1, 0); sfx54('u54mlift', 0.85, 0); if (kit && kit.buzz) kit.buzz([30, 20, 50]);
         for (let k = 1; k <= 6; k++) RG.fx.push({ at: RG.t + k * 0.05, p: strandAt(S, u0 * (1 - k / 7)), size: 1.3 });
         if (RB.lookDue < 0) RB.lookDue = RG.t + BN.lookGap; return; }
       if (h.Q) { const Q = h.Q; Q.on = false; Q.burn = RG.t; RG.clears++; RG.stClears++; RG.streak++; rgNerve(RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
@@ -9733,6 +9744,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     const rgDbg = { freeze(on = true) { RG.frozen = !!on; return RG.frozen; }, only(kind) { RG.only = kind || null; return RG.only; }, lay: rgLay,
                     /* (a probe begins the game with no instructions window; sets a stretch to begin at; fills the chant's meter) */
+                    score: () => scSnap(),
                     brief(on) { RG.noBrief = !on; return !RG.noBrief; }, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
                     /* (the held game stepped on by exactly `dt`: a strike a fifth of a second long, a twentieth at a time) */
                     step(dt) { RG.t += dt; RG.tOff -= dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); rgDue(); rgFxDue(); burstTick(dt); rgFx(); rgMarks(); return railsSnap(); },
@@ -9794,11 +9806,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* the walk is done: his line, THE TURN's film (his eyes go back down the path: Ryan), and then the tree (bossBegin).
          The mark is the tree's from here, with how many of the nine had stopped */
       const run = play.run; play.busy = true;
+      sfx54('u54mrank', 0.8, 0);                              // (the way back done: one firm chord under his line)
       say('zv54b9');
       andThen(() => { if (!live(run)) return; book('tree'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark(); folOff();
         film('turn', () => bossBegin(), { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c4')) }); });
     }
     function railsStop() {
+      scStop();
       if (kit && kit.railsState && kit.railsState().on) { kit.railsMarks(null); kit.rails(null, { back: true }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
@@ -9955,6 +9969,103 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       }
       return { reticle, nine, breath, edge, chant, look, GOLD, AMBER, RED, PALE };
     })();
+    /* ================================================================ THE GAME'S SCORE (v32.0; the plan's 9.3.8 and 9.3.8c)
+       Chad, 14 Dec 2026 (R29): "The music, voicelines, sound effects, climax music, etc all needs to be well thought
+       through and done to an extremely high standard"; (R36): "never any silent moments in the game, there must aleays be
+       intense music, climax moments". And the standing rule: there is always music, and it is heard.
+
+       THE WAY BACK is ONE PIECE IN THREE LAYERS that the play brings in and out (masters/v32.0/sound/stems.py: cut from
+       one take on one window, so they are one length, one tempo, one key, and stay in step for as long as he walks):
+         the LOW and the heart   always
+         the STRINGS             from his first clear; they fall back for a breath when something reaches him
+         the DRUMS               while he is on a run of three clears, or three things are open at once, or two are
+                                 landing (held six seconds, so a layer never flickers)
+         the VOICES              on a run of eight, or from the fourth stretch with three open (a piece of its own with
+                                 no beat, so it cannot fall out of a tempo it does not have)
+       THE SCORE THINS, IT NEVER STOPS: as the tree looks at him, and for two seconds as a lamp dies before the soldiers
+       come, everything but the low and the heart falls away and ONE HELD NOTE is pressed up; the strike lands on the
+       score's return. EACH KIND HAS A FIGURE that sounds while one of it is on the road (wooden knocks and cloth; a field
+       drum far off; one high bowed note bending; the old slow tune hummed), each in no time of its own.
+       UNDER THE TREE the road's piece gives way to the tree's own: heavy and slow in the fight's first part, its full
+       weight in the second; and at the question one held note over his heart.
+       (A default, said in the tracker: the plan had the drums on a run of FIVE and the voices on TEN. With a careful
+       player's run a five was reached twice in three minutes; R36 asks for intensity, so the drums also answer to what
+       is on the road.)
+
+       HOW IT PLAYS (chapter 5 of the last episode's way, e4c5.js fsLoops): each loop is a world sound the part keeps
+       (worldSfx: the engine brings it down at the title and at a restart), made to loop over the engine's insets; the
+       three layers are started IN ONE INSTANT OR NOT AT ALL (any not yet decoded: none starts, and it is tried again on
+       the next frame); each loop's gain is aimed every frame and, a moment later, at nothing, so a frame that stops
+       coming (a hidden tab) leaves no music running. Its wants are DERIVED on the frame from the game's own state:
+       nothing is stored that a replay would have to put back. A sound not made yet plays nothing (SND54) */
+    const SC_STEMS = ['u54mlow', 'u54mstr', 'u54mdrum'];
+    const SC_TAU = { u54mlow: 0.35, u54mstr: 0.3, u54mdrum: 0.25, u54mchoir: 0.8, u54mheld: 0.25, u54mfpon: 0.6, u54mfpoc: 0.6, u54mfsol: 0.7, u54mflady: 0.5,
+                     u54mtree1: 0.7, u54mtree2: 0.7, u54mchoice: 0.9 };
+    const SC = { loops: new Map(), stemsOn: false, drumHold: -9, choirHold: -9, run: -1, last: null };
+    function scLoop(name) { let L = SC.loops.get(name); if (!L) { L = { name, s: null, g: null, want: 0, tau: SC_TAU[name] || 0.5, stem: SC_STEMS.includes(name) }; SC.loops.set(name, L); } return L; }
+    function scHeld(L, s) { s.loop = true; s.loopStart = 0.06; s.loopEnd = Math.max(0.2, s.buffer.duration - 0.06); L.s = s; L.g = s.__g;
+      /* (the engine stops a world sound at the title and at a restart: the part forgets it then, and the layers start together again) */
+      s.addEventListener('ended', () => { if (L.s === s) { L.s = null; L.g = null; if (L.stem) SC.stemsOn = false; } }); }
+    function scStartOne(L) {
+      if (!SND54.has(L.name) || !worldSfx || (soundOff && soundOff())) return false;
+      const s = worldSfx(L.name, 0.0001, 1, 0); if (!s || !s.buffer || !s.__g) { if (s) try { s.stop(); } catch (e) { } return false; }
+      scHeld(L, s); return true;
+    }
+    function scStemsStart() {
+      if (SC.stemsOn || !worldSfx || (soundOff && soundOff()) || !SC_STEMS.every(n => SND54.has(n))) return;
+      if (SC_STEMS.some(n => scLoop(n).s)) return;                      // (one of them still sounding out: wait for it to end)
+      const got = [];
+      for (const n of SC_STEMS) { const s = worldSfx(n, 0.0001, 1, 0); if (!s || !s.buffer || !s.__g) { if (s) try { s.stop(); } catch (e) { } for (const q of got) try { q.stop(); } catch (e) { } return; } got.push(s); }
+      got.forEach((s, i) => scHeld(scLoop(SC_STEMS[i]), s)); SC.stemsOn = true;
+    }
+    /* what should sound now, each 0..1 (a cue's volume is never over 1: v23.1) */
+    function scWants(st) {
+      const w = { u54mlow: 0, u54mstr: 0, u54mdrum: 0, u54mchoir: 0, u54mheld: 0, u54mfpon: 0, u54mfpoc: 0, u54mfsol: 0, u54mflady: 0, u54mtree1: 0, u54mtree2: 0, u54mchoice: 0 };
+      if (RG.on && !RG.ended && !RG.failed && st === 'play') {
+        const T = RG.t; let nP = 0, nS = 0, pon = 0, lady = 0, open = 0, landing = 0;
+        for (const G of RG.ghosts) { if (!G.on || G.idle) continue;
+          if (G.kind === 'pocong') nP++; else if (G.kind === 'soldier') nS++; else if (G.kind === 'pontianak') pon = 1; else if (G.kind === 'redlady') lady = 1;
+          if (GH_OPEN[G.kind].includes(G.st)) { open++; if (ghRing(G) > 0) landing++; } }
+        const thin = !!RG.look || (T - RG.dipT >= 0 && T - RG.dipT < 2.2);
+        w.u54mfpoc = nP ? 0.5 : 0; w.u54mfsol = nS ? 0.4 : 0; w.u54mfpon = pon ? 0.8 : 0; w.u54mflady = lady ? 0.6 : 0;
+        w.u54mheld = thin ? 1 : 0;
+        if (RG.boss) {
+          const p2 = RB.ph === 2;
+          w.u54mtree1 = p2 ? 0 : thin ? 0.4 : 1; w.u54mtree2 = p2 ? (thin ? 0.45 : 1) : 0;
+        } else {
+          if (SC.run !== RG.tries) { SC.run = RG.tries; SC.drumHold = -9; SC.choirHold = -9; }     // (a new attempt: no layer held over from the last)
+          if (RG.streak >= 3 || open >= 3 || landing >= 2) SC.drumHold = T + 6;
+          if (RG.streak >= 8 || (RG.stg >= 3 && open >= 3)) SC.choirHold = T + 8;
+          const hit = T - RG.kickT >= 0 && T - RG.kickT < 1.4 && RG.kickA >= 1;
+          w.u54mlow = 1;
+          w.u54mstr = thin ? 0.12 : (RG.clears > 0 || RG.stg > 0) ? (hit ? 0.35 : 1) : 0;
+          w.u54mdrum = thin ? 0 : T < SC.drumHold ? 1 : 0;
+          w.u54mchoir = thin ? 0 : T < SC.choirHold ? 0.9 : 0;
+        }
+      } else if (phase === 'turn' && (st === 'play' || st === 'decide')) w.u54mchoice = 1;        // (the question at the tree, for as long as he takes)
+      return w;
+    }
+    function scTick(wdt, st) {
+      const w = scWants(st); SC.last = w;
+      if (w.u54mlow > 0.002 || w.u54mstr > 0.002 || w.u54mdrum > 0.002) scStemsStart();
+      let ac = null;
+      for (const n in w) { const L = scLoop(n); L.want = w[n];
+        if (!L.s) { if (L.want > 0.002 && !L.stem) scStartOne(L); if (!L.s) continue; }
+        ac = ac || L.s.context; const now = ac.currentTime, g = L.g.gain;
+        try {
+          if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(now); else { g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); }
+          g.setTargetAtTime(Math.max(0.0001, L.want), now, L.tau);
+          g.setTargetAtTime(0.0001, now + 0.45, 0.15);                 // (renewed every frame: if the frames stop, it goes quiet)
+        } catch (e) { }
+      }
+    }
+    /* put back whole (a restart, a Continue, another phase, the chapter left): nothing of the score left sounding */
+    function scStop() {
+      for (const L of SC.loops.values()) if (L.s) { const s = L.s; try { const t = s.context.currentTime; L.g.gain.cancelScheduledValues(t); L.g.gain.setValueAtTime(L.g.gain.value, t); L.g.gain.linearRampToValueAtTime(0.0001, t + 0.25); s.stop(t + 0.3); } catch (e) { } L.s = null; L.g = null; }
+      SC.stemsOn = false; SC.drumHold = -9; SC.choirHold = -9; SC.run = -1;
+    }
+    /* (a probe's read: what the score wants now, and which loops are really sounding) */
+    const scSnap = () => ({ want: SC.last, on: [...SC.loops.values()].filter(L => L.s).map(L => L.name), stems: SC.stemsOn });
     /* ================================================================ THE FRAME, AND THE STAGE HANDED TO THE ENGINE
        (masters/v32.0/parts/d_play.js; from episode 5 chapter 3's) */
     const wallClock = { t: 0 };

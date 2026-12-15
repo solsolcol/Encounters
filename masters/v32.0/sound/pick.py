@@ -29,7 +29,7 @@ LEVEL = {}   # (a sound's own loudest-50-ms level where -14 dBFS is not its plac
 # (v32.0) A VOICED EFFECT (a laugh, a hum, a cry, a groan, a murmur): the transcriber writing the SOUND ITSELF ("Haha.", "Hmm",
 # "Ah") is the take, not a word nobody wrote (v25.4's refusal is for a word: "Tadegauga" still refuses a take)
 import re
-VOCAL = {'u54plaugh', 'u54lady', 'u54pcry', 'u54cry', 'u54poctell', 'u54chantall'}
+VOCAL = {'u54plaugh', 'u54lady', 'u54pcry', 'u54cry', 'u54poctell', 'u54chantall', 'u54mflady'}
 NOISE = re.compile(r'^(?:(?:h+a+)+h*|h+m+|m+|a+h*|o+h*|u+h+|u+g+h+|e+h+|h+u+h+|h+e+h*|o+o+h*|la+)$')
 def spoken(n, w):
     if not w: return ''
@@ -80,7 +80,10 @@ for o in json.load(open(os.path.join(R, 'sfx.json'))):
     if n in TAIL: d['tail'] = TAIL[n]; why += f"; its last {TAIL[n][0] if isinstance(TAIL[n], list) else TAIL[n]} s faded out (it ended on its own sound)"
     d['why'] = why; P[n] = d
 LOOPS = {}   # (a play cue cut to a loop from its body: name: (seconds, start))
+# (the pieces music.sh makes into finished wavs: their rows are WAVS, below, never a raw take's)
+MADE_MUSIC = {'u54mroad', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell', 'u54msting', 'u54mlift', 'u54mfall', 'u54mrank', 'u54mchantup', 'u54mout'}
 for o in (json.load(open(os.path.join(R, 'music.json'))) if os.path.exists(os.path.join(R, 'music.json')) else []):
+    if o['name'] in MADE_MUSIC: continue                       # (made by music.sh: its rows are WAVS, below)
     n = o['name']; takes = [f"{n}_{'abcd'[i]}" for i in range(o['takes']) if f"{n}_{'abcd'[i]}" in ms]
     if not takes: continue
     def body(k):
@@ -95,6 +98,29 @@ for o in (json.load(open(os.path.join(R, 'music.json'))) if os.path.exists(os.pa
         #  harmonics laid in under it, the take kept whole)
         if ms[k]['phone'] < 0.35: P[n]['harm'] = True; P[n]['why'] += '; HARMONISED (a phone plays under 35 % of it)'
     else: P[n] = dict(kind='music', take=k, where=o['where'], why=why)
+# (v32.0) THE GAME'S MUSIC AS MADE (music.sh, stems.py: each a finished wav in $MADE, levelled by what a phone plays of it;
+# what was measured as each was made is in music-made.json). name: (wav, channels, a loop?, where it plays, why that take)
+WAVS = {
+ 'u54mlow': ('u54mlow.wav', 1, True, "THE WAY BACK'S SCORE, its first layer, always on: the low and the heart", 'u54mroad take c (the steadiest of three: its seconds within 5.7 dB; all three read 112.00 BPM in every window), everything under 180 Hz, made mono, its harmonics laid in so a phone hears it'),
+ 'u54mstr': ('u54mstr.wav', 2, True, "the score's second layer, from his first clear: the strings", 'u54mroad take c, what is HELD over 180 Hz (a median along time)'),
+ 'u54mdrum': ('u54mdrum.wav', 2, True, "the score's third layer, on a run of five clears: the drums", 'u54mroad take c, what is STRUCK over 180 Hz (a median along frequency)'),
+ 'u54mchoir': ('u54mchoir_a.wav', 2, True, "the score's fourth layer, on a run of ten: voices held high (beatless)", "take a: its loop's seconds lie within 2.4 dB (b: 5.1)"),
+ 'u54mheld': ('u54mheld.wav', 2, True, "the score thinned to the low, the heart and ONE HELD NOTE (the soldiers' whistle, the tree's look): never silence", 'take b: 6 dB over a, which came at -47 dBFS'),
+ 'u54mfpon': ('u54mfpon.wav', 2, True, "the pontianak's figure while she is on the road: one high bowed note bending", 'take a: all of it where a phone plays (b came with a bass under it: 56 % under 120 Hz)'),
+ 'u54mtree1': ('u54mtree1.wav', 2, True, "THE TREE'S PIECE, the fight's first part: heavy and slow", 'take a (a phone plays 18 % of it as it came, 7 % of b): eight of its own bars at 56 BPM'),
+ 'u54mtree2': ('u54mtree2.wav', 2, True, "the tree's piece, the fight's second part: the full weight", 'take a (47 % where a phone plays, and no gaps: b stops at 3, 7 and 11 s)'),
+ 'u54mchoice': ('u54mchoice.wav', 2, True, "the choice at the tree: one held note and his heart", 'take a (39 % where a phone plays; b 30 %)'),
+ 'u54mswell': ('u54mswell.wav', 2, False, "a stretch of the road cleared: the score's swell", 'take a (56 % where a phone plays; b came 16 dB quieter)'),
+ 'u54msting': ('u54msting.wav', 2, False, "a ghost reaches him: the scare's musical hit, with the scare's own sound", 'take a (59 % where a phone plays; b 39 %)'),
+ 'u54mlift': ('u54mlift.wav', 2, False, "a strand of the tree's hold snaps: the lift", 'take b (all of it where a phone plays; a 48 %)'),
+ 'u54mfall': ('u54mfall.wav', 2, False, "the way back lost: a low swell and its tail, so even this is not silent", 'take b (31 % where a phone plays; a 25 % and 12 dB quieter)'),
+ 'u54mrank': ('u54mrank.wav', 2, False, "a stretch's rank shown", 'take b (39 % where a phone plays; a 20 %)'),
+ 'u54mchantup': ('u54mchantup.wav', 2, False, "CHANT ALOUD: under the nine's chant", 'take a (50 % where a phone plays; b 8 %)'),
+}
+_made = json.load(open(os.path.join(R, 'music-made.json'))) if os.path.exists(os.path.join(R, 'music-made.json')) else {}
+for n, (w, ch, loop, where, why) in WAVS.items():
+    m = _made.get(w[:-4]) or (_made.get('stems', {}).get('layers', {}).get(n) if n in ('u54mlow', 'u54mstr', 'u54mdrum') else None) or {}
+    P[n] = dict(kind='stem', wav=w, ch=ch, loop=loop, where=where, why=why + (f"; as made a phone plays it at {m['phone_dbfs']} dBFS, peak {m['peak_dbfs']}" if 'phone_dbfs' in m else ''))
 COPIES = {  # (v7.1) byte for byte under this chapter's names: what the game already has that IS the thing (filled as the
             #  films and play ask for them)
 }

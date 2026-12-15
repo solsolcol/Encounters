@@ -5,7 +5,7 @@ rows between E5C4 FX markers.
 import json, os, subprocess
 R = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(R, '..', '..', '..'))
 P = json.load(open(os.path.join(R, 'picks.json')))
-VOL = {'fx': 0.8, 'loop': 0.7, 'bed': 0.55, 'music': 0.7, 'mbed': 0.7, 'copy': 0.8}
+VOL = {'fx': 0.8, 'loop': 0.7, 'bed': 0.55, 'music': 0.7, 'mbed': 0.7, 'copy': 0.8, 'stem': 1}
 def dur(n):
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                  os.path.join(ROOT, 'assets', 'audio-opus', n + '.ogg')], capture_output=True, text=True, check=True).stdout)
@@ -18,7 +18,7 @@ out = ["// v32.0 · episode 5 chapter 4 (e5c4): its effects, beds and music (mas
 for n in names:
     o = P[n]; k = o['kind']; v = VOL[k]; w = o.get('where', '')
     extra = f"; its hit at {o['hit']} s" if o.get('hit') is not None else ''
-    if k in ('mbed', 'bed', 'loop'): extra += ' (a loop)'
+    if k in ('mbed', 'bed', 'loop') or o.get('loop'): extra += ' (a loop)'
     # (R26: a spliced piece says so, as the hand-written rows did since R14)
     sp = ' (R14: a passage of its own heard twice, so it runs under the whole ending)' if o.get('splice') else ''
     out.append(f"  {n}: ['{n}', 1],".ljust(36) + f"// {k}, {dur(n):.2f} s{sp}, cue ~{v}: {w}{extra}")

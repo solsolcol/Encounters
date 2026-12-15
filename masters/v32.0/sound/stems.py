@@ -2,7 +2,10 @@
 """v32.0 · THE WAY BACK'S SCORE IN LAYERS, and a piece's loop cut ON ITS OWN BARS.
 
     python3 -I masters/v32.0/sound/stems.py stems   <take.mp3> <bpm> <outdir> <low> <str> <drum>   -> three wavs and stems.json
-    python3 -I masters/v32.0/sound/stems.py barloop <take.mp3> <bpm> <out.wav>                    -> one wav and <out>.json
+    python3 -I masters/v32.0/sound/stems.py barloop <take.mp3> <bpm> <out.wav> <phone dBFS> [bars,bars]   -> a loop on its bars
+    python3 -I masters/v32.0/sound/stems.py flatloop <take.mp3> <seconds> <out.wav> <phone dBFS>          -> a beatless loop
+    python3 -I masters/v32.0/sound/stems.py oneshot <take.mp3> <out.wav> <phone dBFS of its loudest 0.4 s> -> a sting
+  (each of the three writes <out>.json beside its wav: what was measured)
 
 WHY THIS WAY. The play brings the score's layers in and out (the plan's 9.3.8: the low and the heart always, the strings
 from his first clear, the drums on a run of five), so the layers must be ONE LENGTH, ONE TEMPO, ONE KEY and stay in step
@@ -27,14 +30,21 @@ separation (the connector has none), so the split is made here, by a method that
      first split: nine tenths of this piece's energy lies under 180 Hz (the LOW layer, of which a phone plays 2 %), the
      strings and the drums a twentieth each: with one gain for all three the layer that is always on would be silence on
      a phone, and the two a phone can play 13 dB under it. So each is levelled by what a phone plays of it (two 150 Hz
-     high-passes, as tools/probes/mixrender.mjs listens): the STRINGS at -22.5 dBFS, the DRUMS at -24 (their peaks held at
-     -3 by the look-ahead limiter: v10.7), the LOW made MONO, its rumble under 40 Hz taken off, its own level brought to
+     high-passes, as tools/probes/mixrender.mjs listens): the STRINGS at -23.5 dBFS, the DRUMS at -26.5 (their peaks held at
+     -4.5 by the look-ahead limiter: v10.7; set so the three together play at about -19.5, R58's band), the LOW made MONO, its rumble under 40 Hz taken off, its own level brought to
      -24 dBFS, and ITS LOW END'S HARMONICS laid in over 180 Hz (a soft clip of itself: chapter 4's HARM) until a phone
      plays it at -27. They no longer sum to the piece (they are in step all the same: cut from one piece on one window).
   6. Padded for the engine's insets (../../v24.34/music/padloop.py's rule: the loop's last 60 ms before it, its first
      60 ms after it).
 
-`barloop` is steps 1 and 4 alone, for a piece that is played whole (the tree's two)."""
+`barloop` is steps 1 and 4 for a piece played whole (the tree's two), `flatloop` a loop of a piece with no beat (the
+voices, the held note: ../../v21.2/musicloop.py's flattest window and 2 s crossfade), `oneshot` a sting. EACH IS SET FOR
+A PHONE the same way (for_phone): the piece split at 180 Hz; what is over it brought to the level asked, AS A PHONE PLAYS
+IT; what is under it made mono, its rumble off, set at -24 dBFS (so a headphone still has a low end, and it no longer
+takes the whole headroom), with its own harmonics laid in over 180 Hz at 8 dB under the level asked (so a phone hears
+that there is a drum and a drone at all); peaks held at -2 dBFS by the look-ahead limiter. Measured first, 15 Dec 2026:
+the tree's first piece has 91 % of its energy under 120 Hz, the walk out 85 to 97 %: as they came, a phone would have
+played 7 %, 5 % and nothing of them."""
 import json, os, subprocess, sys
 import numpy as np
 from scipy import ndimage, signal
@@ -146,7 +156,7 @@ def hpss(x):
         held[:, c] = h[: len(x)]; struck[:, c] = p[: len(x)]
     return held, struck
 
-LOW_RMS, LOW_PHONE, STR_PHONE, DRUM_PHONE = -24.0, -27.0, -22.5, -24.0
+LOW_RMS, LOW_PHONE, STR_PHONE, DRUM_PHONE = -24.0, -27.0, -23.5, -26.5
 _PH = signal.butter(2, 150, 'hp', fs=SR, output='sos')
 def phone(y):
     """what a phone plays of it, dBFS RMS: two 150 Hz high-passes, as tools/probes/mixrender.mjs listens"""
@@ -167,15 +177,79 @@ def low_of(x, hz=180):
     h = signal.firwin(4097, hz, fs=SR)
     return np.stack([signal.fftconvolve(x[:, c], h, mode='same') for c in range(2)], 1)
 
+def low_made(lo_stereo, low_rms, low_phone):
+    """the low end for a phone: mono, its rumble under 40 Hz off, at `low_rms`, its harmonics laid in until a phone plays
+    it at `low_phone`. Answers the mono signal and the harmonics' level against its own"""
+    lo = lo_stereo.mean(1); lo = signal.sosfiltfilt(signal.butter(2, 40, 'hp', fs=SR, output='sos'), lo)
+    if rms(lo) < 1e-6: return lo, None
+    lo = lo * (10 ** (low_rms / 20) / rms(lo))
+    ref = np.percentile(np.abs(lo), 99.0) + 1e-12
+    h = np.tanh(2.6 * lo / ref)
+    h = signal.sosfiltfilt(signal.butter(4, 180, 'hp', fs=SR, output='sos'), h); h = signal.sosfiltfilt(signal.butter(4, 2500, 'lp', fs=SR, output='sos'), h)
+    if phone(lo) >= low_phone: return lo, None
+    g_lo, g_hi = 0.0, 8.0
+    for _ in range(40):
+        g = 0.5 * (g_lo + g_hi)
+        if phone(lo + g * h) < low_phone: g_lo = g
+        else: g_hi = g
+    return lo + g * h, round(db(g * rms(h)) - db(rms(lo)), 1)
+
+def for_phone(y, target, ceil=-2.0, low_rms=-24.0, low_under=8.0, window=None):
+    """a whole piece set for a phone (the head of this file). `window`: the stretch whose level is the one asked (a
+    sting's loudest 0.4 s); None, the whole of it"""
+    lo = low_of(y); hi = y - lo; rep = {}
+    low_m, hg = low_made(lo, low_rms, target - low_under); rep['low_harmonics_db'] = hg
+    low2 = np.stack([low_m, low_m], 1)
+    sl = window if window is not None else slice(None)
+    if window is not None and rms(low2[sl]) > 1e-9:                 # (a sting's low end is its hit: weighed where it lands)
+        low2 = low2 * (10 ** ((low_rms + 4.0) / 20) / rms(low2[sl]))
+    g_lo, g_hi = 0.0, 60.0
+    for _ in range(50):
+        g = 0.5 * (g_lo + g_hi)
+        if phone((hi * g + low2)[sl]) < target: g_lo = g
+        else: g_hi = g
+    out = hi * g + low2; rep['high_gain_db'] = round(db(g), 1)
+    out, took = limit(out, ceil)
+    if took > 0.05:
+        out = out * 10 ** (min(3.0, target - phone(out[sl])) / 20); out, took2 = limit(out, ceil); took = max(took, took2)
+    rep.update(limiter_db=round(took, 2), phone_dbfs=round(phone(out[sl]), 1), rms_dbfs=round(db(rms(out[sl])), 1), peak_dbfs=round(db(np.abs(out).max()), 2),
+               came_phone_share=round(float((lambda m: (lambda F, f: F[f >= 150].sum() / (F.sum() + 1e-20))(np.abs(np.fft.rfft(m)) ** 2, np.fft.rfftfreq(len(m), 1 / SR)))(y.mean(1))), 2))
+    return out, rep
+
 def main():
-    mode = sys.argv[1]; src = sys.argv[2]; bpm = float(sys.argv[3])
+    mode = sys.argv[1]; src = sys.argv[2]
     x = dec(src); print('%s: %.2f s' % (os.path.basename(src), len(x) / SR), flush=True)
-    i0, L, k, rep = find_loop(x, bpm)
+    if mode == 'flatloop':
+        secs, out, target = float(sys.argv[3]), sys.argv[4], float(sys.argv[5]); here = os.path.dirname(os.path.abspath(out))
+        ml = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'v21.2', 'musicloop.py')
+        r = subprocess.run(['python3', ml, os.path.abspath(src), str(secs)], cwd=here, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-400:]
+        lw = os.path.join(here, 'w_' + os.path.splitext(os.path.basename(src))[0] + '.wav'); y = dec(lw); os.remove(lw)
+        m = y.mean(1); sec = np.array([db(rms(m[i: i + SR])) for i in range(0, len(m) - SR + 1, SR)])
+        y, rep = for_phone(y, target); rep.update(loop_s=round(len(y) / SR, 3), seconds_spread_db=round(float(sec.max() - sec.min()), 1), musicloop=r.stdout.strip().split('\n')[-1][:200])
+        wav(out, pad(y)); json.dump(rep, open(os.path.splitext(out)[0] + '.json', 'w'), indent=1)
+        print('  %s: loop %.2f s (its seconds within %.1f dB), a phone plays it at %.1f dBFS (as it came %d %% over 150 Hz), RMS %.1f, peak %.2f, limiter %.2f dB, low harmonics %s'
+              % (os.path.basename(out), rep['loop_s'], rep['seconds_spread_db'], rep['phone_dbfs'], 100 * rep['came_phone_share'], rep['rms_dbfs'], rep['peak_dbfs'], rep['limiter_db'], rep['low_harmonics_db'])); return
+    if mode == 'oneshot':
+        out, target = sys.argv[3], float(sys.argv[4]); m = x.mean(1); w = int(0.02 * SR)
+        e = np.array([rms(m[i: i + w]) for i in range(0, len(m) - w, w)]); live = np.where(e > e.max() * 10 ** (-45 / 20))[0]
+        a = max(0, live[0] * w - int(0.01 * SR)); b = min(len(x), (live[-1] + 1) * w + int(0.05 * SR)); y = x[a: b].copy()
+        fi = int(0.005 * SR); y[:fi] *= np.linspace(0, 1, fi)[:, None]
+        fo = min(len(y) // 4, int(0.25 * SR)); y[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 2      # (it ends in quiet, never on its own sound: v25.5)
+        mm = y.mean(1); k4 = int(0.4 * SR); c = np.cumsum(np.concatenate([[0.0], mm ** 2])); i4 = int(np.argmax(c[k4:] - c[:-k4])) if len(mm) > k4 else 0
+        y, rep = for_phone(y, target, window=slice(i4, i4 + k4)); y = np.concatenate([y, np.zeros((int(0.04 * SR), 2))])
+        rep.update(seconds=round(len(y) / SR, 3), cut_head_s=round(a / SR, 3), loudest_at_s=round(i4 / SR, 2))
+        wav(out, y); json.dump(rep, open(os.path.splitext(out)[0] + '.json', 'w'), indent=1)
+        print('  %s: %.2f s (its head cut %.2f s), its loudest 0.4 s at %.2f s: a phone plays that at %.1f dBFS (as it came %d %% over 150 Hz), peak %.2f, limiter %.2f dB'
+              % (os.path.basename(out), rep['seconds'], rep['cut_head_s'], rep['loudest_at_s'], rep['phone_dbfs'], 100 * rep['came_phone_share'], rep['peak_dbfs'], rep['limiter_db'])); return
+    bpm = float(sys.argv[3])
     if mode == 'barloop':
-        out = sys.argv[4]; y = pad(cut(x, i0, L, k)); g = 10 ** (-3 / 20) / max(np.abs(y).max(), 1e-12)
-        wav(out, y * g); rep.update(peak_dbfs=-3.0, gain_db=round(db(g), 2), rms_dbfs=round(db(rms(y * g)), 1))
-        json.dump(rep, open(os.path.splitext(out)[0] + '.json', 'w'), indent=1)
-        print('  %s: loop %.3f s, file %.3f s, RMS %.1f dBFS' % (os.path.basename(out), L / SR, len(y) / SR, rep['rms_dbfs'])); return
+        out, target = sys.argv[4], float(sys.argv[5]); want = tuple(int(v) for v in sys.argv[6].split(',')) if len(sys.argv) > 6 else (12, 8)
+        i0, L, k, rep = find_loop(x, bpm, want=want, K=0.25)
+        y, r2 = for_phone(cut(x, i0, L, k), target); rep.update(r2); rep['loop_s'] = round(L / SR, 4)
+        wav(out, pad(y)); json.dump(rep, open(os.path.splitext(out)[0] + '.json', 'w'), indent=1)
+        print('  %s: loop %.3f s, a phone plays it at %.1f dBFS (as it came %d %% over 150 Hz), RMS %.1f, peak %.2f, limiter %.2f dB, low harmonics %s'
+              % (os.path.basename(out), L / SR, rep['phone_dbfs'], 100 * rep['came_phone_share'], rep['rms_dbfs'], rep['peak_dbfs'], rep['limiter_db'], rep['low_harmonics_db'])); return
+    i0, L, k, rep = find_loop(x, bpm)
     outdir, names = sys.argv[4], sys.argv[5:8]; os.makedirs(outdir, exist_ok=True)
     held, struck = hpss(x)
     low = low_of(x); strings = held - low_of(held); drums = struck - low_of(struck)
@@ -200,7 +274,7 @@ def main():
     low_m = lo + g * h; rep['low_harmonics_gain_db'] = round(db(g * rms(h)) - db(rms(lo)), 1)
     out = {nl: np.stack([low_m, low_m], 1)}
     # THE STRINGS and THE DRUMS: each by what a phone plays of it; the drums' peaks held
-    for n, tgt, ceil in ((ns, STR_PHONE, -6.0), (nd, DRUM_PHONE, -3.0)):
+    for n, tgt, ceil in ((ns, STR_PHONE, -6.0), (nd, DRUM_PHONE, -4.5)):
         y = raw[n] * 10 ** ((tgt - phone(raw[n])) / 20)
         y, took = limit(y, ceil)
         y *= 10 ** ((tgt - phone(y)) / 20) if took > 0.05 else 1.0

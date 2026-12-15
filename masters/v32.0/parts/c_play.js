@@ -572,7 +572,7 @@
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND54.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }
-    function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
     const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^zv54[A-D]$/ };
     function warm(p) {
@@ -604,7 +604,7 @@
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
       folTick(wdt); inTick(wdt); fenceTick(); gameTick(wdt); }
-    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); }
+    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and

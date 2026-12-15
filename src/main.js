@@ -21391,6 +21391,24 @@ const STING_SAMPLE = {
   u54look: ['u54look', 1],          // fx, 2.35 s, cue ~0.8: the tree begins to look at him; its hit at 1.1 s
   u54lookoff: ['u54lookoff', 1],    // fx, 2.05 s, cue ~0.8: the tree looks away; its hit at 0.61 s
   u54march: ['u54march', 1],        // fx, 3.05 s, cue ~0.8: the soldiers' file; its hit at 1.13 s
+  u54mchantup: ['u54mchantup', 1],  // stem, 4.36 s, cue ~1: CHANT ALOUD: under the nine's chant
+  u54mchoice: ['u54mchoice', 1],    // stem, 27.12 s, cue ~1: the choice at the tree: one held note and his heart (a loop)
+  u54mchoir: ['u54mchoir', 1],      // stem, 25.20 s, cue ~1: the score's fourth layer, on a run of ten: voices held high (beatless) (a loop)
+  u54mdrum: ['u54mdrum', 1],        // stem, 51.56 s, cue ~1: the score's third layer, on a run of five clears: the drums (a loop)
+  u54mfall: ['u54mfall', 1],        // stem, 5.88 s, cue ~1: the way back lost: a low swell and its tail, so even this is not silent
+  u54mflady: ['u54mflady', 1],      // loop, 13.63 s, cue ~0.7: the lady in red's figure, while she stands on the road: the old slow tune (a loop)
+  u54mfpoc: ['u54mfpoc', 1],        // loop, 11.63 s, cue ~0.7: the pocong's figure, while one is on the road: wooden knocks and cloth, in no time of their own (a loop)
+  u54mfpon: ['u54mfpon', 1],        // stem, 12.22 s, cue ~1: the pontianak's figure while she is on the road: one high bowed note bending (a loop)
+  u54mfsol: ['u54mfsol', 1],        // loop, 11.63 s, cue ~0.7: the soldiers' figure, while a file is on the road: a field drum far off (a loop)
+  u54mheld: ['u54mheld', 1],        // stem, 14.40 s, cue ~1: the score thinned to the low, the heart and ONE HELD NOTE (the soldiers' whistle, the tree's look): never silence (a loop)
+  u54mlift: ['u54mlift', 1],        // stem, 2.53 s, cue ~1: a strand of the tree's hold snaps: the lift
+  u54mlow: ['u54mlow', 1],          // stem, 51.56 s, cue ~1: THE WAY BACK'S SCORE, its first layer, always on: the low and the heart (a loop)
+  u54mrank: ['u54mrank', 1],        // stem, 2.60 s, cue ~1: a stretch's rank shown
+  u54msting: ['u54msting', 1],      // stem, 2.26 s, cue ~1: a ghost reaches him: the scare's musical hit, with the scare's own sound
+  u54mstr: ['u54mstr', 1],          // stem, 51.56 s, cue ~1: the score's second layer, from his first clear: the strings (a loop)
+  u54mswell: ['u54mswell', 1],      // stem, 4.48 s, cue ~1: a stretch of the road cleared: the score's swell
+  u54mtree1: ['u54mtree1', 1],      // stem, 34.41 s, cue ~1: THE TREE'S PIECE, the fight's first part: heavy and slow (a loop)
+  u54mtree2: ['u54mtree2', 1],      // stem, 33.74 s, cue ~1: the tree's piece, the fight's second part: the full weight (a loop)
   u54pcry: ['u54pcry', 1],          // fx, 1.69 s, cue ~0.8: the pontianak dives; its hit at 0.16 s
   u54plaugh: ['u54plaugh', 1],      // fx, 1.81 s, cue ~0.8: the pontianak near (soft when near, as the stories say); its hit at 0.49 s
   u54pochop: ['u54pochop', 1],      // fx, 0.53 s, cue ~0.8: a pocong's hop; its hit at 0.01 s

@@ -315,5 +315,143 @@
   "take": "u54bvillage_b",
   "where": "the village's edge",
   "why": "b: 86 % where a phone plays, loudest 50 ms -13.8 dBFS, swing 12.2 dB (others, phone/loudest: a 0.94/-17.4)"
+ },
+ "u54mfpoc": {
+  "kind": "loop",
+  "take": "u54mfpoc_a",
+  "where": "the pocong's figure, while one is on the road: wooden knocks and cloth, in no time of their own",
+  "why": "a: 80 % where a phone plays, loudest 50 ms -16.6 dBFS (others, phone/loudest: b 0.70/-10.4)"
+ },
+ "u54mfsol": {
+  "kind": "loop",
+  "take": "u54mfsol_b",
+  "where": "the soldiers' figure, while a file is on the road: a field drum far off",
+  "why": "b: 90 % where a phone plays, loudest 50 ms -31.0 dBFS (others, phone/loudest: a 0.88/-41.1)"
+ },
+ "u54mflady": {
+  "kind": "loop",
+  "take": "u54mflady_b",
+  "where": "the lady in red's figure, while she stands on the road: the old slow tune",
+  "why": "b: 100 % where a phone plays, loudest 50 ms -16.3 dBFS (others, phone/loudest: a 1.00/-18.3 REFUSED (\"No\"))"
+ },
+ "u54mlow": {
+  "kind": "stem",
+  "wav": "u54mlow.wav",
+  "ch": 1,
+  "loop": true,
+  "where": "THE WAY BACK'S SCORE, its first layer, always on: the low and the heart",
+  "why": "u54mroad take c (the steadiest of three: its seconds within 5.7 dB; all three read 112.00 BPM in every window), everything under 180 Hz, made mono, its harmonics laid in so a phone hears it; as made a phone plays it at -27.0 dBFS, peak -7.1"
+ },
+ "u54mstr": {
+  "kind": "stem",
+  "wav": "u54mstr.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the score's second layer, from his first clear: the strings",
+  "why": "u54mroad take c, what is HELD over 180 Hz (a median along time); as made a phone plays it at -23.5 dBFS, peak -6.0"
+ },
+ "u54mdrum": {
+  "kind": "stem",
+  "wav": "u54mdrum.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the score's third layer, on a run of five clears: the drums",
+  "why": "u54mroad take c, what is STRUCK over 180 Hz (a median along frequency); as made a phone plays it at -26.6 dBFS, peak -4.5"
+ },
+ "u54mchoir": {
+  "kind": "stem",
+  "wav": "u54mchoir_a.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the score's fourth layer, on a run of ten: voices held high (beatless)",
+  "why": "take a: its loop's seconds lie within 2.4 dB (b: 5.1); as made a phone plays it at -26.0 dBFS, peak -6.27"
+ },
+ "u54mheld": {
+  "kind": "stem",
+  "wav": "u54mheld.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the score thinned to the low, the heart and ONE HELD NOTE (the soldiers' whistle, the tree's look): never silence",
+  "why": "take b: 6 dB over a, which came at -47 dBFS; as made a phone plays it at -24.0 dBFS, peak -2.01"
+ },
+ "u54mfpon": {
+  "kind": "stem",
+  "wav": "u54mfpon.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the pontianak's figure while she is on the road: one high bowed note bending",
+  "why": "take a: all of it where a phone plays (b came with a bass under it: 56 % under 120 Hz); as made a phone plays it at -27.0 dBFS, peak -2.47"
+ },
+ "u54mtree1": {
+  "kind": "stem",
+  "wav": "u54mtree1.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "THE TREE'S PIECE, the fight's first part: heavy and slow",
+  "why": "take a (a phone plays 18 % of it as it came, 7 % of b): eight of its own bars at 56 BPM; as made a phone plays it at -20.6 dBFS, peak -2.0"
+ },
+ "u54mtree2": {
+  "kind": "stem",
+  "wav": "u54mtree2.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the tree's piece, the fight's second part: the full weight",
+  "why": "take a (47 % where a phone plays, and no gaps: b stops at 3, 7 and 11 s); as made a phone plays it at -20.3 dBFS, peak -2.0"
+ },
+ "u54mchoice": {
+  "kind": "stem",
+  "wav": "u54mchoice.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the choice at the tree: one held note and his heart",
+  "why": "take a (39 % where a phone plays; b 30 %); as made a phone plays it at -22.1 dBFS, peak -2.0"
+ },
+ "u54mswell": {
+  "kind": "stem",
+  "wav": "u54mswell.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "a stretch of the road cleared: the score's swell",
+  "why": "take a (56 % where a phone plays; b came 16 dB quieter); as made a phone plays it at -16.0 dBFS, peak -2.0"
+ },
+ "u54msting": {
+  "kind": "stem",
+  "wav": "u54msting.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "a ghost reaches him: the scare's musical hit, with the scare's own sound",
+  "why": "take a (59 % where a phone plays; b 39 %); as made a phone plays it at -15.1 dBFS, peak -2.0"
+ },
+ "u54mlift": {
+  "kind": "stem",
+  "wav": "u54mlift.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "a strand of the tree's hold snaps: the lift",
+  "why": "take b (all of it where a phone plays; a 48 %); as made a phone plays it at -17.1 dBFS, peak -2.0"
+ },
+ "u54mfall": {
+  "kind": "stem",
+  "wav": "u54mfall.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "the way back lost: a low swell and its tail, so even this is not silent",
+  "why": "take b (31 % where a phone plays; a 25 % and 12 dB quieter); as made a phone plays it at -16.1 dBFS, peak -2.0"
+ },
+ "u54mrank": {
+  "kind": "stem",
+  "wav": "u54mrank.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "a stretch's rank shown",
+  "why": "take b (39 % where a phone plays; a 20 %); as made a phone plays it at -17.4 dBFS, peak -2.0"
+ },
+ "u54mchantup": {
+  "kind": "stem",
+  "wav": "u54mchantup.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "CHANT ALOUD: under the nine's chant",
+  "why": "take a (50 % where a phone plays; b 8 %); as made a phone plays it at -15.4 dBFS, peak -2.0"
  }
 }

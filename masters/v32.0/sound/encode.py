@@ -183,5 +183,6 @@ for n, o in PICKS.items():
     # (R181: a piece cut and joined: its `splice`, or a graph of its own, its `fc`)
     elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'), o.get('fadein'), o.get('gain'))
     elif k == 'mbed': mbed(n, src, o['secs'], o['start'], af or 'anull', fc)
-    elif k in ('stem', 'note'): flat(n, os.path.join(os.environ.get('MADE', ''), o['wav']), 2 if k == 'stem' else 1, '128k' if k == 'stem' else '96k')
+    # (v32.0: a made piece says its own channels, `ch`: the score's low layer is mono)
+    elif k in ('stem', 'note'): flat(n, os.path.join(os.environ.get('MADE', ''), o['wav']), o.get('ch', 2) if k == 'stem' else 1, '128k' if k == 'stem' else '96k')
 shutil.rmtree(TMP, ignore_errors=True)
