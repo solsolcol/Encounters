@@ -35,7 +35,10 @@
            screen across. It hugs what it is on: never smaller than a finger can find, never larger than a mark; `k` the
            page's own scale. `o.free` lets a caller's own size stand: the tree's small lights) */
         const t = o.t || 0, age = o.age == null ? 9 : o.age, inK = 1 - ease(c01(age / 0.28)), kk = o.k || 1,
-              r0 = o.free ? Math.max(9, r) : o.st === 'red' ? Math.max(24 * kk, Math.min(58 * kk, r)) : Math.max(18 * kk, Math.min((o.st === 'near' ? 44 : 36) * kk, r)),
+              /* (`o.small`: a mark on a POINT OF LIGHT, not on a body: the tree's lights on its strands and its hair's tips. Sized as a
+                 body's they stood 150 px across on a phone, two of them over Ryan: the fight's first picture, 15 Dec 2026) */
+              r0 = o.free ? Math.max(9, r) : o.small ? Math.max((o.st === 'red' ? 15 : 12) * kk, Math.min((o.st === 'red' ? 22 : 17) * kk, r))
+                 : o.st === 'red' ? Math.max(24 * kk, Math.min(58 * kk, r)) : Math.max(18 * kk, Math.min((o.st === 'near' ? 44 : 36) * kk, r)),
               R = r0 * (1 + 0.85 * inK), al = (1 - 0.6 * inK) * (o.a == null ? 1 : o.a);
         g.lineCap = 'round';
         if (o.st === 'red') {

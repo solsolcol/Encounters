@@ -21,7 +21,7 @@
        menu, a window or a hidden tab stands all of it still. */
     const RAILS54 = !!(ctx.kit && ctx.kit.rails);
     const RW = { pace: 0.92, from: RS.stair - 5, to: STATION.turn.at.s, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
-                 breath: 5, refill: 0.3, reach: 45, grace: 0.22, far: 0.052, bound: 3.1, boundLen: 2.3,
+                 breath: 5, refill: 0.4, reach: 45, grace: 0.22, far: 0.052, bound: 3.1, boundLen: 2.3,
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.75, tellFast: 0.42, strike: 0.2, back: 0.65,
                  hitSanity: -10, throughNerve: 0.12,
                  /* the soldiers: a file's march, the run, where he seizes; the pontianak's dive; the lady's steps */
@@ -47,8 +47,10 @@
        five hits, Sanity 72, the nine untouched. Nothing was at stake. So: a hit costs 10 Sanity (it was 7) and more of the nine's
        nerve; their nerve runs down half as fast again while anything is coming and a clear gives a little less back; a stretch
        cleared gives 0.15 (it was 0.25); a strike's warning is 0.75 s (0.85), her dive's 0.7 (0.8), the lady's 0.8 (0.9); the fast
-       ones stay at 0.42 (R30). Measured again after: the tracker's M6b.5b) */
-    const RN = { drain: 0.024, through: 0.18, clear: 0.03, perfect: 0.06, hit: 0.10, stretch: 0.15, breakTo: 0.5, maxBroken: 4, faintAt: 4,
+       ones stay at 0.42 (R30). Measured again (build 53): 2 hits and Sanity 78; 4 hits and Sanity 68; the nine's nerve never
+       under 0.79. So the breath itself is dearer: one comes back in 0.4 s of his eyes down (0.3), and what he lets past while
+       they are down costs the nine 0.22 (0.18). The tracker's M6b.5b) */
+    const RN = { drain: 0.024, through: 0.22, clear: 0.03, perfect: 0.06, hit: 0.10, stretch: 0.15, breakTo: 0.5, maxBroken: 4, faintAt: 4,
                  lookWarn: 1.25, lookWarnFast: 0.62, lookHold: 0.7, lookSanity: -12, lookNerve: 0.2,
                  chantPer: 0.07, chantPerfect: 0.14, glance: 1.5, glanceYaw: 2.5, hurry: 1.65 };
     const RST = [RS.stair - 5, RS.lampLast + 5.5, 236.5, 212, 178, RS.tree + 7];
@@ -1139,7 +1141,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
              in red stands by Ryan and is nearer each time his eyes come up.
        Then the picture holds, and the question (c_play.js turnBegin). The same hold, breath, rings, nerve, chant and loss
        as the way back's: this is its last part, and a loss begins it again here (the mark is `tree`) */
-    const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 14, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.03,
+    /* (15 Dec 2026, THE FIGHT'S FIRST PLAY-THROUGH, tools/probes/e5c4boss.mjs on build 53: a player answering in 0.35 s snapped a
+       strand every 4 s (the snap, its look 0.45 s after, 1.25 s of warning, 0.7 s held, his eyes back up, what it sent, the next
+       strand) and so needed 20 s for five; a snapped strand grew back after 14, so its hold could NEVER be broken: 14 snaps in
+       65 s, seven hits, Sanity 20, still its first part. A fight nobody can win is no fight: a strand now grows back after 24 s.
+       One who does nothing still loses Ryan in 13 s (four pulled tight)) */
+    const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.03,
                  runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
     const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], torch: null };
@@ -1308,11 +1315,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        red, and closing, as it reaches him; red and steady while it holds him), and on each runner's tip */
     function bossMarks(L) { const ex = yaw.position.x, ez = yaw.position.z, T = RG.t;
       if (RB.ph === 1) for (const S of RB.strands) { if (S.st !== 'slide' && S.st !== 'tight') continue; const dist = Math.max(0.3, Math.hypot(S.at[0] - ex, S.at[1] - RW.eye, S.at[2] - ez)), seed = S.i * 1.3;
-        if (S.st === 'tight') L.push({ at: S.at, rm: dist * 0.11, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: 'red', u: 0.72, t: T, seed, k: RG.hk || 1 }) });
+        if (S.st === 'tight') L.push({ at: S.at, rm: dist * 0.11, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: 'red', u: 0.72, t: T, seed, k: RG.hk || 1, small: true }) });
         else if (S.u < 0.5) L.push({ at: S.at, rm: dist * 0.03, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: 'there', t: T, seed, a: 0.45, free: true }) });
-        else { const u = rg01((S.u - 0.72) / 0.28); L.push({ at: S.at, rm: u > 0 ? dist * 0.15 : dist * 0.075, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1 }) }); } }
+        else { const u = rg01((S.u - 0.72) / 0.28); L.push({ at: S.at, rm: u > 0 ? dist * 0.15 : dist * 0.075, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1, small: true }) }); } }
       else for (const Q of RB.runners) { if (!Q.on) continue; const dist = Math.max(0.3, Math.hypot(Q.tip[0] - ex, Q.tip[1] - RW.eye, Q.tip[2] - ez)), u = rg01((Q.u - 0.62) / 0.38), seed = Q.i;
-        L.push({ at: Q.tip, rm: u > 0 ? dist * 0.16 : dist * 0.08, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1 }) }); } }
+        L.push({ at: Q.tip, rm: u > 0 ? dist * 0.16 : dist * 0.08, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1, small: true }) }); } }
     /* THE FIGHT'S END: the picture holds (its strands still on him: the question is asked under them), the rails closed,
        the mark the question's with how many of the nine had stopped */
     function bossEnd() {
