@@ -32,12 +32,15 @@ takes() { case $1 in
 #  stand-in rigs of other chapters' bodies had been p54<name>): each one's file is the role's own key, p54<name>, so the
 #  chapter casts them in place of their stand-ins with nothing else changed. Four stands each, to be picked by how far the
 #  arms hang from the body (people/RECORD.md §6: within 10 degrees of straight down, nothing through the body))
+# (15 Dec 2026: Ryan's Sit_and_Doze_Off, Meshy's own on his rig (3 credits), for the morning's stool: his Chair_Sit_Idle_M held
+#  a hand up at his belly, build 73's picture; a feverish man on a stool dozes)
+extra() { case $1 in ryan) [ -f $SRC/takes-ryan-doze.glb ] && echo "$SRC/takes-ryan-doze.glb:Sit_and_Doze_Off";; esac; }
 outname() { case $1 in p54benny2) echo benny;; p54rose2) echo rose;; p54meiling2) echo meiling;; *) echo $1;; esac; }
 for n in ${@:-ryan jason}; do
   log=$SRC/$n-people.log; : > $log; o=$(outname $n)
   if [ -f $SRC/body-$n-40000.glb ]; then near=$SRC/body-$n-40000.glb; full=1; else near=$SRC/rigged-$n.glb; full=; echo "$n: no remesh yet: the near body is the full one (building only)"; fi
   node tools/mergetakes.mjs merge $near $SRC/merged-$n.glb \
-    "$SRC/takes-$n-walking.glb:Walking" "$SRC/takes-$n-lib.glb:$(takes $n)" >> $log 2>&1 || { echo "$n: merge failed (see $log)"; continue; }
+    "$SRC/takes-$n-walking.glb:Walking" "$SRC/takes-$n-lib.glb:$(takes $n)" $(extra $n) >> $log 2>&1 || { echo "$n: merge failed (see $log)"; continue; }
   if PHEADK=${full:+2} prep $SRC/merged-$n.glb $SRC/out-p54$o.glb 2048 $log; then rm $SRC/merged-$n.glb; else echo "$n: prep failed (see $log)"; continue; fi
   if [ -n "$full" ] && [ -z "$NEARONLY" ]; then PHEADK=${HHEADK:-1} prep $SRC/rigged-$n.glb $SRC/out-p54${o}h.glb 2048 $log || { echo "$n: full prep failed (see $log)"; continue; }; fi
   mv $SRC/out-p54$o.glb assets/p54$o.glb && { [ -z "$full" ] || [ -n "$NEARONLY" ] || mv $SRC/out-p54${o}h.glb assets/p54${o}h.glb; }

@@ -260,6 +260,21 @@ def signatures(text, copied):
     if bad: die('copied lines call a helper this chapter defines with other inputs (copy it under a name of its own and point the calls at it, or turn the calls round by EDITS and name it in SIGNED):\n  ' + '\n  '.join(sorted(set(bad))))
 
 
+def assets_used(text):
+    """(15 Dec 2026: the morning's view and the shelter's poster were added to build.py by hand between keys.py's markers, and
+    the next `keys.py --write` wrote them away; the chapter only WAITS for a key the build lacks (have() is false, nothing is
+    said), so two builds went without them and no check saw it.) Every key the chapter names in a call that loads a model or a
+    picture must be a row of build.py's asset table: else a stop, naming them"""
+    bp = open(os.path.join(ROOT, 'build.py'), encoding='utf-8').read()
+    rows = set(re.findall(r"^\s{4}'([a-z0-9_]+)':\s*\('assets/", bp, re.M))
+    used = set()
+    for rx in (r"\bplace\('[^']*',\s*'([a-z][a-z0-9_]*)'", r"\bstand\('([a-z][a-z0-9_]*)'", r"\bloadImageTexture\('([a-z][a-z0-9_]*)'",
+               r"\bvillagePic\('([a-z][a-z0-9_]*)'", r"\bhave\('([a-z][a-z0-9_]*)'\)"):
+        used |= set(re.findall(rx, text))
+    missing = sorted(k for k in used if k not in rows)
+    if missing: die('the chapter loads keys build.py has no row for (put them in keys.py\'s table, people/keys.json or props/keys.json, and run keys.py --write): ' + ', '.join(missing))
+
+
 def assemble(skip):
     pace, speakers, rows = read_script()
     srcs = {}
@@ -308,6 +323,7 @@ def assemble(skip):
         if n != 1: die('an edit matches %d times, not once: %r' % (n, old[:80]))
         text = text.replace(old, new)
     signatures(text, copied)
+    assets_used(text)
 
     # the card lines and the choices' own `say` are one sentence in two places (the sheet edits the chapter's; the voice
     # says the script's): held together here

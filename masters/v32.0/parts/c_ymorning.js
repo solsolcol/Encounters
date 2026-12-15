@@ -24,13 +24,12 @@
           const r0 = 0.112, r1 = 0.15, tilt = Math.atan2(r1 - r0, h);
           leg.position.set(Math.cos(a) * (r0 + r1) / 2, h / 2, Math.sin(a) * (r0 + r1) / 2); leg.rotation.order = 'YXZ'; leg.rotation.y = -a; leg.rotation.z = tilt; stool.add(leg); }
         const ring = new THREE.Mesh(own(new THREE.TorusGeometry(0.135, 0.009, 6, 32)), mPl); ring.rotation.x = Math.PI / 2; ring.position.y = 0.13; stool.add(ring); }
-      /* THE DIPPER: a plastic scoop, its cup and its handle, teal; it floats above his head and tips as it pours */
-      const mDp = M({ color: 0x1f9c93, roughness: 0.38, side: THREE.DoubleSide });
-      const dipper = new THREE.Group(); dipper.name = 'the dipper'; dipper.visible = false; g.add(dipper);
-      { const cup = new THREE.Mesh(own(new THREE.CylinderGeometry(0.075, 0.066, 0.1, 28, 1, true)), mDp); dipper.add(cup);
-        const base = new THREE.Mesh(own(new THREE.CircleGeometry(0.066, 28)), mDp); base.rotation.x = Math.PI / 2; base.position.y = -0.05; dipper.add(base);
-        const lip = new THREE.Mesh(own(new THREE.TorusGeometry(0.075, 0.005, 6, 28)), mDp); lip.rotation.x = Math.PI / 2; lip.position.y = 0.05; dipper.add(lip);
-        const hd = new THREE.Mesh(own(new THREE.BoxGeometry(0.18, 0.022, 0.032)), mDp); hd.position.set(0.15, 0.02, 0); hd.rotation.z = 0.32; dipper.add(hd); }
+      /* THE HOLY WATER'S BOWL (build 74's picture: the plastic dipper made here in code read as a block of teal plastic, and a
+         dipper is the bathroom's, not the altar's): what is poured over him is the holy water, so it is poured from the brass
+         bowl that stood on his altar, the same real model (w4bigbowl), floating in front of his eyes as it is held (R17: no
+         hand), tipping as it pours. The group keeps its old name for the code that moves it */
+      const dipper = new THREE.Group(); dipper.name = 'the holy water bowl, poured'; dipper.visible = false; g.add(dipper);
+      place('mrnPourBowl', 'w4bigbowl', 0, -0.03, 0, 0, { parent: dipper, s: 0.5, lift: 3 });
       /* THE STREAM: a strip of falling water, turned to the lens round its own upright, its picture streaks running down */
       const sT = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d');
         let sd = 31; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -42,9 +41,9 @@
       const stream = new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), sM); stream.name = 'the water poured'; stream.visible = false; stream.renderOrder = 6; g.add(stream);
       /* THE SPLASH: droplets off his head and shoulders, each on its own arc by the film's clock */
       const dT = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
-        gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.4, 'rgba(225,240,255,0.5)'); gr.addColorStop(1, 'rgba(200,225,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
+        gr.addColorStop(0, 'rgba(235,245,255,0.8)'); gr.addColorStop(0.35, 'rgba(215,235,255,0.35)'); gr.addColorStop(1, 'rgba(200,225,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
         const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-      const drops = []; for (let i = 0; i < 18; i++) { const m = new THREE.SpriteMaterial({ map: dT, color: 0xffffff, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m);
+      const drops = []; for (let i = 0; i < 18; i++) { const m = new THREE.SpriteMaterial({ map: dT, color: 0xdcecff, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m);
         const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 6; g.add(sp);
         const a = i * 2.39996, sp0 = 0.55 + 0.45 * ((i * 37) % 11) / 10; drops.push({ sp, dx: Math.cos(a) * sp0, dz: Math.sin(a) * sp0, up: 0.6 + 0.9 * ((i * 53) % 7) / 6, ph: (i * 0.137) % 1 }); }
       /* THE FLOOR WET under him: a dark, glossy patch growing as the water runs off him */
@@ -124,8 +123,11 @@
       keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.36, S[1] - 0.6], [S[0] - 0.25, 0.98, S[1] + 0.75], { cut: true, fp: 58, fd: 48 }));
       /* THE POUR IS HIS OWN, through his eyes: standing over Ryan at his left front and looking down on his head, the dipper
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
-      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.42, 1.64, S[1] - 0.38], rHead, { cut: true, fp: 52, fd: 44 }));
-      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.36, 1.6, S[1] - 0.3], rHead, { fp: 46, fd: 39 }));
+      /* (build 74's picture: from 0.4 m the vessel filled the frame and his head was a sliver at its corner. A step back, the bowl
+         at the top of the frame, his head under it, the water between them) */
+      const pourAt = [S[0] + 0.08, 1.28, S[1] - 0.04];
+      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.75, 1.7, S[1] - 0.7], pourAt, { cut: true, fp: 50, fd: 42 }));
+      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.7, 1.66, S[1] - 0.62], pourAt, { fp: 44, fd: 37 }));
       /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
       const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
       for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
@@ -178,7 +180,7 @@
         camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
       M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
         d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;
-        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.018 + 0.01 * (1 - a)); d.sp.material.opacity = 0.85 * (1 - a) * flow; });
+        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.011 + 0.006 * (1 - a)); d.sp.material.opacity = 0.45 * (1 - a) * flow; });   // (small and clear: build 74's white dots in the air)
       const wetK = !onBalc ? 0 : (k === 'D' && t >= later) ? 0.9 : c01((t - T.balcony - POUR.at) / (POUR.secs + 1.5));
       M0.wet.visible = wetK > 0.01; M0.wet.material.opacity = 0.55 * wetK; if (M0.wet.visible) { M0.wet.position.set(S[0], -0.047, S[1]); M0.wet.scale.setScalar(0.4 + 0.6 * wetK); }
     }

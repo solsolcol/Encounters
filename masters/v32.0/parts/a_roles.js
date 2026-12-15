@@ -8,7 +8,9 @@
      rest), so he listens in his stand; Ryan's four standing takes stay within 2 cm of his rest. His sitting take sinks
      the hands 11 to 12 cm into the thighs, as it did on every body of the last chapter: the stool is framed above them) */
   const ROLES = {
-    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Chair_Sit_Idle_M', meshy: true,
+    /* (Ryan's sit: Meshy's own Sit_and_Doze_Off on his rig, 15 Dec 2026: Chair_Sit_Idle_M held a hand up at his belly on the
+       stool, build 73's picture; a feverish man on a stool dozes) */
+    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
     jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,

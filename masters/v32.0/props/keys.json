@@ -54,6 +54,18 @@
   "note": "the centre's own name on the board over its front, English over Chinese (drawn by props/stallboards.py: a real place keeps its real name, no authority's mark); 2208 x 240"
  },
  {
+  "group": "the village's edge: its pictures",
+  "key": "w54poster",
+  "file": "w54poster.webp",
+  "note": "the bus shelter's advert, both faces: a family at a hawker centre, \"Eat together. Talk more.\" (no brand, no crest: v9.3; a picture made for it, masters/v32.0/props/PROMPTS.txt)"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54view",
+  "file": "w54view.webp",
+  "note": "the view from his balcony the next morning: towers, trees, the expressway and the sea in morning sun (a picture made for it, masters/v32.0/props/PROMPTS.txt), its top fifth faded into the sky"
+ },
+ {
   "group": "the village's edge: the car park's cars",
   "key": "w54carfar",
   "file": "w54carfar.glb",
