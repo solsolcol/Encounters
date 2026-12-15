@@ -70,6 +70,9 @@
   "expires_at": 1797510619589,
   "image": "masters/v32.0/src/people/refs/jason-a2.png",
   "image_to_3d": "01a27486-5187-739c-b04b-638b3eeab23c",
+  "remesh": {
+   "40000": "01a276f6-0b0a-7693-99a9-fadc7520a7a9"
+  },
   "rig": "01a2748b-4c80-773e-af39-040064319a90",
   "rig_credits": 5,
   "rig_settings": {
@@ -311,6 +314,9 @@
   "expires_at": 1797510600801,
   "image": "masters/v32.0/src/people/refs/ryan-a1L.png",
   "image_to_3d": "01a27486-4a43-75c4-aeab-03168de5ab73",
+  "remesh": {
+   "40000": "01a276f4-aadf-74fe-8a2b-b0b93ff9f0b7"
+  },
   "rig": "01a2748b-4c7f-77f4-9270-d745681c73bd",
   "rig_credits": 5,
   "rig_settings": {

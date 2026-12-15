@@ -172,9 +172,9 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
-      'p54ryan', 'p54jason', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar',
-      'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname',
-      'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
+      'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
+      'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
+      'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
       'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'

@@ -12831,7 +12831,9 @@ function cbtnReset() {
      kit.rails(null, { back: true })  leaves with the rig bit for bit as it was when the mode opened
      kit.railsMarks(list | null)      rings drawn over the picture each frame from the chapter's list (#railsFx, one
                  canvas): { at: [x, y, z] (a place in the world, followed) or sx, sy (shares of the screen), r (px) or
-                 rm (metres there), color, a, w (px), fill (an alpha) }
+                 rm (metres there), color, a, w (px), fill (an alpha) }; a mark with `bar: [w, h]` (px) is a bar
+                 there, its share `k` (0..1) filled in its colour, `edge` its outline; a ring with `k` is drawn that
+                 share of the way round, clockwise from its top (the game's gauges)
      kit.railsSlow(k, { secs })       the mode's clock at k (0.05 to 1) of the wall's, eased over secs; null back to 1
      kit.railsState()                 { on, live, t, held, slow, taps }
    Refused outside play and a film, and while the tag mode is on. Its save is the chapter's own affair (kit.losePoint).
@@ -13011,9 +13013,24 @@ function railsPaint() {
       x = (_railsV.x * 0.5 + 0.5) * W; y = (-_railsV.y * 0.5 + 0.5) * H;
       if (Number.isFinite(m.rm) && dist > 0.01) r = m.rm * H / (2 * tanH * dist);
     } else if (Number.isFinite(m.sx) && Number.isFinite(m.sy)) { x = m.sx * W; y = m.sy * H; } else continue;
+    /* (v32.0, the game's own gauges, each only where a mark asks: `bar: [w, h]` px draws a bar there, its share `k`
+       filled in the mark's colour over a dark ground; a ring with `k` is drawn only that share of the way round from
+       its top, clockwise. A mark with neither is the ring it always was: fixturetest railsMarks, railsMarksGauge) */
+    if (Array.isArray(m.bar) && m.bar.length === 2) {
+      const bw = +m.bar[0], bh = +m.bar[1]; if (!(bw > 1 && bh > 1)) continue;
+      const k = Math.max(0, Math.min(1, +m.k || 0)), x0 = x - bw / 2, y0 = y - bh / 2, rr = Math.min(bh / 2, 5);
+      const box = (w) => { g.beginPath(); g.moveTo(x0 + rr, y0); g.lineTo(x0 + w - rr, y0); g.arcTo(x0 + w, y0, x0 + w, y0 + rr, rr); g.lineTo(x0 + w, y0 + bh - rr); g.arcTo(x0 + w, y0 + bh, x0 + w - rr, y0 + bh, rr);
+        g.lineTo(x0 + rr, y0 + bh); g.arcTo(x0, y0 + bh, x0, y0 + bh - rr, rr); g.lineTo(x0, y0 + rr); g.arcTo(x0, y0, x0 + rr, y0, rr); g.closePath(); };
+      g.globalAlpha = m.a == null ? 1 : Math.max(0, Math.min(1, +m.a));
+      box(bw); g.fillStyle = 'rgba(8,8,10,0.6)'; g.fill();
+      if (k > 0.004) { box(Math.max(rr * 2, bw * k)); g.fillStyle = m.color || '#ffffff'; g.fill(); }
+      box(bw); g.lineWidth = Math.max(0.5, +m.w || 1.5); g.strokeStyle = m.edge || 'rgba(255,255,255,0.55)'; g.stroke(); n++; continue;
+    }
     if (!(r > 0.5)) continue;
     g.globalAlpha = m.a == null ? 1 : Math.max(0, Math.min(1, +m.a));
-    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    g.beginPath();
+    if (Number.isFinite(m.k)) { const k = Math.max(0, Math.min(1, +m.k)); if (k <= 0.002) continue; g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); }
+    else g.arc(x, y, r, 0, Math.PI * 2);
     if (m.fill > 0) { g.save(); g.globalAlpha *= Math.min(1, +m.fill); g.fillStyle = m.color || '#ffffff'; g.fill(); g.restore(); }
     g.lineWidth = Math.max(0.5, +m.w || 2); g.strokeStyle = m.color || '#ffffff'; g.stroke(); n++;
   }

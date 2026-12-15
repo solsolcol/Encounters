@@ -3631,6 +3631,26 @@ K.railsMarks = await tagCheckSrc('railsMarks', `
   kit.railsMarks(null); await frames(3);
   R.cleared = E.rails().drawn === 0;
   return R;`);
+/* (v32.0: the marks' gauges. A bar 200 x 16 px at the screen's middle, three fifths filled in red: red inside its
+   filled part, the dark ground past it, nothing beside it; a ring with k 0.25 is drawn from its top to its right and not
+   on its left) */
+K.railsMarksGauge = await tagCheckSrc('railsMarksGauge', `
+  const R = {}, W = innerWidth, H = innerHeight;
+  R.set = kit.railsMarks([{ sx: 0.5, sy: 0.4, bar: [200, 16], k: 0.6, color: '#ff0000' }, { sx: 0.5, sy: 0.7, r: 40, k: 0.25, color: '#00ff00', w: 8 }]) === true;
+  await frames(3);
+  const c = document.getElementById('railsFx'); R.canvas = !!c && E.rails().drawn === 2;
+  if (c) {
+    const g = c.getContext('2d'), k = c.width / W, px = (x, y) => g.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data;
+    const fill = px(W * 0.5 - 60, H * 0.4), ground = px(W * 0.5 + 80, H * 0.4), out = px(W * 0.5 + 130, H * 0.4);
+    R.barFill = fill[0] > 200 && fill[1] < 60 && fill[3] > 200;
+    R.barGround = ground[0] < 60 && ground[3] > 100 && ground[3] < 220;
+    R.barOutside = out[3] === 0;
+    const s2 = Math.SQRT1_2 * 40, on = px(W * 0.5 + s2, H * 0.7 - s2), off = px(W * 0.5 - s2, H * 0.7 - s2);
+    R.arcOn = on[1] > 200 && on[3] > 200; R.arcOff = off[3] === 0;
+  }
+  kit.railsMarks(null); await frames(3);
+  R.cleared = E.rails().drawn === 0;
+  return R;`);
 K.railsSlow = await tagCheckSrc('railsSlow', `
   const R = {}; R.set = kit.railsSlow(0.25, { secs: 0 }) === true; await frames(2);
   const t0 = E.rails().t, w0 = performance.now(); await poll(() => performance.now() - w0 > 600, 5000);

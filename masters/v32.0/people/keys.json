@@ -3,13 +3,25 @@
   "group": "people",
   "key": "p54ryan",
   "file": "p54ryan.glb",
-  "note": "Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands). UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only (the tracker's CP3.4); masters/v32.0/people/RECORD.md"
+  "note": "Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands)"
  },
  {
   "group": "people",
   "key": "p54jason",
   "file": "p54jason.glb",
-  "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): Meshy's own model on its 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null. UNTIL HIS REMESH IS BOUGHT this one file is his FULL body (300,000 triangles): for building only"
+  "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null"
+ },
+ {
+  "group": "people",
+  "key": "p54ryanh",
+  "file": "p54ryanh.glb",
+  "note": "Ryan's FULL body (the generator's own model on his rig, every triangle, 300,000): drawn within 2.2 m and in close shots (v26.5), bound at run time to the near body's bones; no takes of its own"
+ },
+ {
+  "group": "people",
+  "key": "p54jasonh",
+  "file": "p54jasonh.glb",
+  "note": "Jason's FULL body, the same way (300,000)"
  },
  {
   "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",

@@ -291,7 +291,9 @@
       const mHedgeW = night(M({ map: wPic(wLeaves54(54109), 1.6, 1.6), roughness: 1 }), 0.8);
       const mUnder = night(M({ map: wPic(wLeaves54(54110, [15, 22, 13], 0.015), 2.6, 2.6), roughness: 1 }), 0.5);
       const mLitter = night(M({ map: wPic(wLitter54(54111), 1, 1), alphaTest: 0.5, roughness: 1 }), 0.62);
-      const wallA = B({ map: wPic(wTreeWall54(54112), 40, 10.2), alphaTest: 0.5, side: THREE.DoubleSide });
+      /* (the nearest wall a third darker than it was painted: 12 m from the path, his torch does not reach it, and at its
+         full brightness its leaves stood as a pattern of pale dots behind every trunk he looked past: 14 Dec 2026) */
+      const wallA = B({ map: wPic(wTreeWall54(54112), 40, 10.2), alphaTest: 0.5, side: THREE.DoubleSide, color: 0x9aa09a });
       const wallB = B({ map: wPic(wTreeWall54(54113, 60), 52, 16.4), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
       const wallC = B({ map: wPic(wTreeWall54(54114, 54), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
@@ -434,6 +436,143 @@
         for (const f of [-1, 1]) { const ox = R.tx * 0.042 * f, oz = R.tz * 0.042 * f, a = [p[0] + nx * 0.25 * f + ox, 1.96, p[2] + nz * 0.25 * f + oz], b = [p[0] - nx * 0.25 * f + ox, 1.96, p[2] - nz * 0.25 * f + oz];
           quadUV(mStop, a, b, [b[0], 2.58, b[2]], [a[0], 2.58, a[2]]); }
         const [bx, bz] = roadPos(s + 3.3, 1.75); place('bin', 'w52bin', bx, 0, bz, faceIn(s) + Math.PI / 2, { parent: gR, solid: [0.6, 0.75, 1.1] }); }
+
+      /* ---- THE ROAD'S SMALL THINGS (CP5.1b; his R6: "Do you see how incomplete your road and outdoor environment looks
+         like"): what every road of this kind on this island has and this one had none of, each simple enough to be made
+         here (R13 of episode 5 chapter 1: a few clean shapes, painted with wear, never a block of colour): cast-iron
+         manhole covers in the path and the carriageway; gully gratings at both kerbs' feet; a number plate on every lamp
+         post; a 50 sign and a bend warning for the lane he walks beside (they face the traffic, so he sees their faces
+         walking in and their bare backs walking back); chevron boards and a steel guard rail round the outside of the
+         bend at the hill's foot; two pillar hydrants; a utility cabinet on its plinth; and grass gone to tufts along both
+         edges of the path and at the kerb, so no edge is ruled. No maker's or authority's mark on any of it (v9.3). Its
+         own stream, so nothing else that is drawn from a stream moves */
+      { const r2 = rng(54180), pic = (c) => tex(done(THREE, c, false));
+        const disc = (W, fn) => { const [c, x] = wCanvas(W, W); x.clearRect(0, 0, W, W); fn(x, W); return c; };
+        /* a cast-iron cover: its frame, a tread of small squares, two lifting keyholes, rust at the rim */
+        const wCover = (seed) => disc(256, (x, W) => { const r = rng(seed), R = W / 2;
+          x.fillStyle = '#3b3a37'; x.beginPath(); x.arc(R, R, R - 2, 0, 6.2832); x.fill();
+          x.fillStyle = '#2a2927'; x.beginPath(); x.arc(R, R, R - 16, 0, 6.2832); x.fill();
+          x.save(); x.beginPath(); x.arc(R, R, R - 20, 0, 6.2832); x.clip();
+          for (let i = 0; i < W; i += 14) for (let j = 0; j < W; j += 14) { x.fillStyle = `rgba(${70 + r() * 30},${68 + r() * 26},${62 + r() * 22},0.85)`; x.fillRect(i + 2, j + 2, 9, 9); }
+          x.restore();
+          x.strokeStyle = 'rgba(12,12,11,0.9)'; x.lineWidth = 3; x.beginPath(); x.arc(R, R, R - 17, 0, 6.2832); x.stroke();
+          for (const [kx, ky] of [[R - 58, R], [R + 58, R]]) { x.fillStyle = '#0c0c0b'; x.fillRect(kx - 9, ky - 3.5, 18, 7); }
+          for (let i = 0; i < 260; i++) { const a = r() * 6.2832, q = R - 2 - r() * r() * 40; x.fillStyle = `rgba(${110 + r() * 50},${62 + r() * 30},${28 + r() * 18},${0.12 + r() * 0.3})`; x.fillRect(R + Math.cos(a) * q, R + Math.sin(a) * q, 2 + r() * 3, 2 + r() * 3); } });
+        /* a gully grating: seven slots in an iron frame, leaves caught in two of them */
+        const wGrate = () => disc(128, (x, W) => { const r = rng(54182);
+          x.fillStyle = '#34332f'; x.fillRect(0, 0, W, W); x.fillStyle = '#4a4944'; x.fillRect(5, 5, W - 10, W - 10);
+          for (let k = 0; k < 7; k++) { x.fillStyle = '#060606'; x.fillRect(14 + k * 15, 12, 8, W - 24); }
+          for (let i = 0; i < 14; i++) { x.fillStyle = ['rgba(140,104,46,0.8)', 'rgba(96,70,36,0.8)'][i % 2]; x.beginPath(); x.ellipse(20 + r() * 88, 16 + r() * 96, 5 + r() * 4, 2.4, r() * 3, 0, 6.2832); x.fill(); } });
+        /* paint on iron or steel, worn: runs, chips to the primer, rust from the chips down */
+        const wPaint = (hex, seed) => { const [c, x] = wCanvas(128, 128), r = rng(seed); x.fillStyle = hex; x.fillRect(0, 0, 128, 128); wSpots(x, 128, 128, r, 40, 0.07, 6, 30);
+          for (let i = 0; i < 26; i++) { const px = r() * 128, py = r() * 128, q = 1.5 + r() * 4; x.fillStyle = `rgba(${96 + r() * 40},${52 + r() * 24},${30 + r() * 14},${0.5 + r() * 0.4})`; x.beginPath(); x.ellipse(px, py, q, q * (0.5 + r() * 0.6), r() * 3, 0, 6.2832); x.fill();
+            x.fillStyle = 'rgba(86,48,26,0.16)'; x.fillRect(px - 1, py, 2, 8 + r() * 22); }
+          for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(0,0,0,${r() * 0.1})`; x.fillRect(r() * 128, r() * 128, 1, 1 + r() * 3); } return c; };
+        /* a lamp post's number plate */
+        const wPlate = (words) => { const [c, x] = wCanvas(128, 80); x.fillStyle = '#e9e6da'; x.fillRect(0, 0, 128, 80); x.strokeStyle = '#1c1c1c'; x.lineWidth = 3; x.strokeRect(4, 4, 120, 72);
+          x.fillStyle = '#161616'; x.font = 'bold 38px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(words, 64, 42); return c; };
+        /* the signs' faces and their bare backs (each its own shape, cut out) */
+        const wSpeed = () => disc(256, (x, W) => { x.fillStyle = '#c4201c'; x.beginPath(); x.arc(128, 128, 124, 0, 6.2832); x.fill(); x.fillStyle = '#f1efe8'; x.beginPath(); x.arc(128, 128, 96, 0, 6.2832); x.fill();
+          x.fillStyle = '#111'; x.font = 'bold 120px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('50', 128, 136); });
+        const triPath = (x, W, m) => { x.beginPath(); x.moveTo(W / 2, m); x.lineTo(W - m, W - m * 1.2); x.lineTo(m, W - m * 1.2); x.closePath(); };
+        const wBend = () => disc(256, (x, W) => { x.fillStyle = '#c4201c'; triPath(x, W, 6); x.fill(); x.fillStyle = '#f1efe8'; triPath(x, W, 40); x.fill();
+          x.strokeStyle = '#111'; x.lineWidth = 15; x.lineCap = 'butt'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(140, 214); x.lineTo(140, 164); x.lineTo(108, 128); x.stroke();
+          x.fillStyle = '#111'; x.beginPath(); x.moveTo(88, 106); x.lineTo(126, 116); x.lineTo(98, 144); x.closePath(); x.fill(); });
+        const wBack = (round) => disc(128, (x, W) => { x.fillStyle = '#7a7d7c'; if (round) { x.beginPath(); x.arc(64, 64, 62, 0, 6.2832); x.fill(); } else { triPath(x, W, 3); x.fill(); }
+          x.fillStyle = '#5c5f5e'; x.fillRect(60, 20, 8, 96); });
+        const wChev = () => { const [c, x] = wCanvas(384, 128); x.fillStyle = '#e2b616'; x.fillRect(0, 0, 384, 128); x.fillStyle = '#121212';
+          for (let k = 0; k < 4; k++) { const ox = 20 + k * 92; x.beginPath(); x.moveTo(ox + 52, 8); x.lineTo(ox + 82, 8); x.lineTo(ox + 30, 64); x.lineTo(ox + 82, 120); x.lineTo(ox + 52, 120); x.lineTo(ox, 64); x.closePath(); x.fill(); }
+          x.strokeStyle = '#121212'; x.lineWidth = 6; x.strokeRect(3, 3, 378, 122); return c; };
+        /* a steel guard rail's beam, 30 cm of its height: two rounded ribs, zinc gone dull, a bolt every 60 cm */
+        const wBeam = () => { const [c, x] = wCanvas(128, 64), r = rng(54184), g = x.createLinearGradient(0, 0, 0, 64);
+          for (const [o, v] of [[0, 96], [0.14, 168], [0.3, 110], [0.5, 70], [0.7, 110], [0.86, 168], [1, 96]]) g.addColorStop(o, `rgb(${v},${v + 2},${v + 4})`);
+          x.fillStyle = g; x.fillRect(0, 0, 128, 64); wSpots(x, 128, 64, r, 30, 0.08, 4, 22);
+          x.fillStyle = '#3a3c3d'; x.beginPath(); x.arc(64, 32, 4.5, 0, 6.2832); x.fill(); return c; };
+        /* grass gone to tufts: four of them across the picture, each a fan of blades from one foot */
+        const wTuft = (seed) => { const [c, x] = wCanvas(256, 96), r = rng(seed); x.clearRect(0, 0, 256, 96);
+          for (let t = 0; t < 4; t++) { const cx = 32 + t * 64; for (let b = 0; b < 46; b++) { const a = (r() - 0.5) * 1.5, L = 30 + r() * 62, w = 1.6 + r() * 2.2, ex = cx + Math.sin(a) * L * 0.62 + (r() - 0.5) * 8, ey = 96 - Math.cos(a) * L;
+              x.strokeStyle = [`rgb(${58 + r() * 30},${84 + r() * 36},${34 + r() * 16})`, `rgb(${96 + r() * 40},${98 + r() * 30},${48 + r() * 16})`, `rgb(${40 + r() * 16},${62 + r() * 20},${28 + r() * 10})`][Math.floor(r() * 3)];
+              x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx + (r() - 0.5) * 16, 97); x.quadraticCurveTo(cx + Math.sin(a) * L * 0.2, 96 - L * 0.55, ex, ey); x.stroke(); } } return c; };
+
+        /* manhole covers: in the path, and in the carriageway where the wheels go round them */
+        const mCover = night(M({ map: pic(wCover(54181)), alphaTest: 0.5, roughness: 0.62, metalness: 0.45 }), 0.75);
+        for (const [s, d, y, rr] of [[62, 0.2, 0, 0.33], [96, 5.3, RY54, 0.37], [140.5, 4.4, RY54, 0.37], [166, -0.25, 0, 0.33], [215, 6.6, RY54, 0.37], [249, 0.3, 0, 0.33], [274, 4.8, RY54, 0.37]]) {
+          const c = roadPos(s, d), a = r2() * 6.2832, cx = Math.cos(a) * rr, sx = Math.sin(a) * rr, yy = y + 0.006;
+          quadUV(mCover, [c[0] - cx + sx, yy, c[1] - sx - cx], [c[0] - cx - sx, yy, c[1] - sx + cx], [c[0] + cx - sx, yy, c[1] + sx + cx], [c[0] + cx + sx, yy, c[1] + sx - cx]); }
+        /* gully gratings at both kerbs' feet, every 26 m */
+        const mGrate = night(M({ map: pic(wGrate()), roughness: 0.7, metalness: 0.35 }), 0.75);
+        for (let s = 32; s < L1 - 6; s += 26) for (const far of [0, 1]) { const d0 = far ? RD1 - 0.46 : RD0 + 0.02, y = RY54 + 0.005;
+          quadUV(mGrate, at3(s - 0.23, d0, y), at3(s - 0.23, d0 + 0.44, y), at3(s + 0.23, d0 + 0.44, y), at3(s + 0.23, d0, y)); }
+        /* every lamp post's number, on the path's side of its pole */
+        RS.lamps.forEach((s, i) => { const mP = night(M({ map: pic(wPlate('NR ' + String(11 + i * 2))), roughness: 0.6, side: THREE.DoubleSide }), 0.7);
+          quadUV(mP, at3(s + 0.07, 1.9, 1.7), at3(s - 0.07, 1.9, 1.7), at3(s - 0.07, 1.9, 1.79), at3(s + 0.07, 1.9, 1.79)); });
+        /* a plate on its post, facing the village: the traffic of the lane beside the path sees it, and he does walking in */
+        const mAlu = night(M({ color: 0x8a8d8c, roughness: 0.5, metalness: 0.6 }), 0.7);
+        const sign = (s, d, y, w, h, face, back) => { const p = at3(s, d), R = roadAt(s), nx = -R.tx, nz = -R.tz, ex = -R.tz, ez = R.tx;
+          bar(mPost, [p[0], 0, p[2]], [p[0], y + h / 2 + 0.04, p[2]], 0.03, 8); solidBox(0.16, 2.4, 0.16, p[0], 1.2, p[2]);
+          const A = (k, o, yy) => [p[0] + ex * w / 2 * k + nx * o, yy, p[2] + ez * w / 2 * k + nz * o];
+          quadUV(face, A(-1, 0.036, y - h / 2), A(1, 0.036, y - h / 2), A(1, 0.036, y + h / 2), A(-1, 0.036, y + h / 2));
+          quadUV(back, A(1, 0.03, y - h / 2), A(-1, 0.03, y - h / 2), A(-1, 0.03, y + h / 2), A(1, 0.03, y + h / 2)); };
+        const sm = (c, o = {}) => night(M(Object.assign({ map: pic(c), alphaTest: 0.5, roughness: 0.5 }, o)), 0.72);
+        sign(41, 2.25, 2.3, 0.6, 0.6, sm(wSpeed()), sm(wBack(true)));
+        sign(HE(152), 2.25, 2.25, 0.74, 0.74, sm(wBend()), sm(wBack(false)));
+        /* round the outside of the bend at the hill's foot: the guard rail before the chalets' fence, and three chevron
+           boards over it (a board reads the right way from both sides: seen from behind its arrows point the other way,
+           which is the way the bend goes for whoever comes from there) */
+        { const G0 = HE(168), G1 = HE(214), dG = XS.fence - 0.3, mBeam = night(M({ map: wPic(wBeam(), 0.6, 0.3), roughness: 0.45, metalness: 0.6 }), 0.7);
+          band(mBeam, G0, G1, dG, 0.44, 0.74, 2);
+          for (let s = G0; s <= G1 + 1e-6; s += 2) { const p = at3(s, dG + 0.06); bar(mPost, [p[0], 0, p[2]], [p[0], 0.78, p[2]], 0.045, 6); }
+          const mChev = night(M({ map: pic(wChev()), roughness: 0.5, side: THREE.DoubleSide }), 0.72);
+          for (const s of [HE(178), HE(190), HE(202)]) { const p = at3(s, dG - 0.1), R = roadAt(s), ex = -R.tz, ez = R.tx, w = 0.75;
+            for (const k of [-0.5, 0.5]) bar(mPost, [p[0] + ex * k, 0, p[2] + ez * k], [p[0] + ex * k, 1.5, p[2] + ez * k], 0.028, 6);
+            quadUV(mChev, [p[0] - ex * w - R.tx * 0.03, 0.98, p[2] - ez * w - R.tz * 0.03], [p[0] + ex * w - R.tx * 0.03, 0.98, p[2] + ez * w - R.tz * 0.03], [p[0] + ex * w - R.tx * 0.03, 1.48, p[2] + ez * w - R.tz * 0.03], [p[0] - ex * w - R.tx * 0.03, 1.48, p[2] - ez * w - R.tz * 0.03]); } }
+        /* two pillar hydrants on the kerbside verge: a flanged foot, the barrel, a collar, the bonnet and its nut; two
+           capped outlets, one to the road and one along it */
+        { const mHyd = night(M({ map: wPic(wPaint('#c8a11c', 54186), 0.42, 0.42), roughness: 0.6, metalness: 0.15 }), 0.52), mCap = night(M({ map: wPic(wPaint('#9e2a1e', 54187), 0.3, 0.3), roughness: 0.55, metalness: 0.15 }), 0.55);
+          const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _u = new THREE.Vector3(0, 1, 0), _one = new THREE.Vector3(1, 1, 1);
+          const cyl = (mat, a, b, r0, r1, n = 14) => { const A = new THREE.Vector3(a[0], a[1], a[2]), Bv = new THREE.Vector3(b[0], b[1], b[2]), L = A.distanceTo(Bv);
+            _q.setFromUnitVectors(_u, _v.copy(Bv).sub(A).normalize()); _m.compose(A.add(Bv).multiplyScalar(0.5), _q, _one);
+            geo(mat, new THREE.CylinderGeometry(r1, r0, L, n, 1, false), _m, 2 * Math.PI * Math.max(r0, r1), L); };
+          for (const s of [76, HE(148)]) { const p = at3(s, 2.15), R = roadAt(s), up = (y0, y1, r0, r1 = r0, m = mHyd) => cyl(m, [p[0], y0, p[2]], [p[0], y1, p[2]], r0, r1);
+            up(0, 0.035, 0.15); up(0.035, 0.1, 0.108, 0.09); up(0.1, 0.58, 0.086); up(0.58, 0.625, 0.108); up(0.625, 0.7, 0.098, 0.07); up(0.7, 0.74, 0.07, 0.05); up(0.74, 0.79, 0.032, 0.032, mCap);
+            for (const [ux, uz] of [[-R.tz, R.tx], [-R.tx, -R.tz]]) { cyl(mHyd, [p[0] + ux * 0.06, 0.46, p[2] + uz * 0.06], [p[0] + ux * 0.15, 0.46, p[2] + uz * 0.15], 0.052, 0.052, 12);
+              cyl(mCap, [p[0] + ux * 0.15, 0.46, p[2] + uz * 0.15], [p[0] + ux * 0.19, 0.46, p[2] + uz * 0.19], 0.06, 0.06, 8); }
+            solidBox(0.32, 1.0, 0.32, p[0], 0.5, p[2]); } }
+        /* a utility cabinet on its plinth at the path's bank side: two doors with louvres and a hasp, a roof that
+           overhangs, paint worn at its edges (no owner's mark) */
+        { const wDoor = () => { const [c, x] = wCanvas(256, 256), r = rng(54189); x.fillStyle = '#3e5a45'; x.fillRect(0, 0, 256, 256); wSpots(x, 256, 256, r, 60, 0.06, 8, 50);
+            x.strokeStyle = 'rgba(8,14,10,0.85)'; x.lineWidth = 3; x.strokeRect(6, 6, 244, 244); x.beginPath(); x.moveTo(128, 6); x.lineTo(128, 250); x.stroke();
+            for (const ox of [22, 146]) for (let k = 0; k < 7; k++) { x.fillStyle = 'rgba(6,10,8,0.8)'; x.fillRect(ox, 26 + k * 12, 88, 5); x.fillStyle = 'rgba(160,186,166,0.22)'; x.fillRect(ox, 24 + k * 12, 88, 2); }
+            x.fillStyle = '#8f9290'; x.fillRect(118, 132, 20, 30); x.fillStyle = '#1a1c1b'; x.beginPath(); x.arc(128, 150, 4, 0, 6.2832); x.fill();
+            x.fillStyle = '#d8b21c'; x.beginPath(); x.moveTo(190, 150); x.lineTo(216, 196); x.lineTo(164, 196); x.closePath(); x.fill(); x.fillStyle = '#141414'; x.fillRect(188, 166, 4, 16); x.fillRect(188, 186, 4, 4);
+            for (let i = 0; i < 40; i++) { const px = r() < 0.5 ? r() * 14 : 242 + r() * 14, py = r() * 256; x.fillStyle = `rgba(${110 + r() * 40},${66 + r() * 26},${36 + r() * 16},${0.3 + r() * 0.4})`; x.fillRect(px, py, 2 + r() * 4, 2 + r() * 5); } return c; };
+          const s = HE(112), d = -1.95, R = roadAt(s), p = at3(s, d), tx = R.tx, tz = R.tz, ex = -R.tz, ez = R.tx, hw = 0.4, hd = 0.2, y0 = 0.1, y1 = 1.2;
+          const mDoor = night(M({ map: pic(wDoor()), roughness: 0.6, metalness: 0.2 }), 0.7), mSide = night(M({ map: wPic(wPaint('#3e5a45', 54190), 0.5, 0.5), roughness: 0.6, metalness: 0.2 }), 0.7), mPl = night(M({ color: 0x8a877e, roughness: 0.9 }), 0.6);
+          const C = (ks, kd, y) => [p[0] + tx * hw * ks + ex * hd * kd, y, p[2] + tz * hw * ks + ez * hd * kd];
+          quadUV(mDoor, C(1, 1, y0), C(-1, 1, y0), C(-1, 1, y1), C(1, 1, y1));                        // its doors, to the path
+          quad(mSide, C(-1, -1, y0), C(1, -1, y0), C(1, -1, y1), C(-1, -1, y1)); quad(mSide, C(-1, 1, y0), C(-1, -1, y0), C(-1, -1, y1), C(-1, 1, y1)); quad(mSide, C(1, -1, y0), C(1, 1, y0), C(1, 1, y1), C(1, -1, y1));
+          const T = (ks, kd, y) => [p[0] + tx * (hw + 0.03) * ks + ex * (hd + 0.03) * kd, y, p[2] + tz * (hw + 0.03) * ks + ez * (hd + 0.03) * kd];
+          quad(mSide, T(-1, -1, y1 + 0.04), T(-1, 1, y1 + 0.04), T(1, 1, y1 + 0.04), T(1, -1, y1 + 0.04));                                            // the roof, and its four edges
+          quad(mSide, T(1, 1, y1), T(-1, 1, y1), T(-1, 1, y1 + 0.04), T(1, 1, y1 + 0.04)); quad(mSide, T(-1, -1, y1), T(1, -1, y1), T(1, -1, y1 + 0.04), T(-1, -1, y1 + 0.04));
+          quad(mSide, T(-1, 1, y1), T(-1, -1, y1), T(-1, -1, y1 + 0.04), T(-1, 1, y1 + 0.04)); quad(mSide, T(1, -1, y1), T(1, 1, y1), T(1, 1, y1 + 0.04), T(1, -1, y1 + 0.04));
+          const Pq = (ks, kd, y) => [p[0] + tx * (hw + 0.06) * ks + ex * (hd + 0.06) * kd, y, p[2] + tz * (hw + 0.06) * ks + ez * (hd + 0.06) * kd];
+          quad(mPl, Pq(-1, -1, y0), Pq(-1, 1, y0), Pq(1, 1, y0), Pq(1, -1, y0));
+          quad(mPl, Pq(1, 1, 0), Pq(-1, 1, 0), Pq(-1, 1, y0), Pq(1, 1, y0)); quad(mPl, Pq(-1, -1, 0), Pq(1, -1, 0), Pq(1, -1, y0), Pq(-1, -1, y0)); quad(mPl, Pq(-1, 1, 0), Pq(-1, -1, 0), Pq(-1, -1, y0), Pq(-1, 1, y0)); quad(mPl, Pq(1, -1, 0), Pq(1, 1, 0), Pq(1, 1, y0), Pq(1, -1, y0));
+          solidBox(0.5, 1.2, 0.9, p[0], 0.6, p[2], Math.atan2(tx, tz)); }
+        /* grass gone to tufts along both edges of the path and at the kerb: each a card standing a little off upright,
+           lit as the ground is (its normal the ground's), one of the picture's four tufts. EACH CARD IS LAID TWICE, once
+           each way round, on a one-sided material: a two-sided one turns a card's normal over when it is seen from behind,
+           and half of these stood as black splats on the grass (seen in their first pictures, 14 Dec 2026). And a tuft
+           inside a lamp's pool is on a material of its own, lifted and warmed as the pool lifts the ground under it (the
+           pool is paint on the ground: nothing standing in it is lit by it) */
+        { const tm = pic(wTuft(54188)), mTuft = night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5), mTuftLit = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0xd9a25e });
+          const pools = RS.lamps.filter(s => s !== RS.lampDead).map(s => roadPos(s, 1.6));
+          for (const [dE, n] of [[-XS.foot - 0.05, 330], [XS.foot + 0.05, 330], [XS.kerb - 0.22, 240]]) for (let k = 0; k < n; k++) {
+            const s = VIL54.fore + 1.5 + r2() * (L1 - VIL54.fore - 5), d = dE + (r2() - 0.5) * 0.14, w = 0.24 + r2() * 0.3, h = 0.07 + r2() * 0.12, a = r2() * 3.1416, c = roadPos(s, d), cx = Math.cos(a) * w / 2, cz = Math.sin(a) * w / 2, u0 = Math.floor(r2() * 4) / 4, lean = (r2() - 0.5) * 0.06;
+            const P = [[c[0] - cx, 0, c[1] - cz], [c[0] + cx, 0, c[1] + cz], [c[0] + cx + lean, h, c[1] + cz + lean], [c[0] - cx + lean, h, c[1] - cz + lean]], U = [[u0, 0], [u0 + 0.25, 0], [u0 + 0.25, 1], [u0, 1]];
+            const Bt = batchOf(pools.some(q => Math.hypot(q[0] - c[0], q[1] - c[1]) < 6.5) ? mTuftLit : mTuft);
+            for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(0, 1, 0); Bt.u.push(U[i][0], U[i][1]); } } }
+      }
 
       flush(gR);
 
