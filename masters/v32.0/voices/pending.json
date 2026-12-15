@@ -6,7 +6,13 @@
    "DeI9JdOPnweILeurOWpY",
    "gomoakbDXWRAS1p6ATPL",
    "erU7tcSMDZnFZVNYUcRH"
+  ],
+  "resay4": [
+   "1yEA3kNVkeTL1jz8x8rY",
+   "jvkaq9kSbFXB8loM70VM",
+   "6m8o0yjdFFH6Gx7NNgKE",
+   "bbUmwMqIgnITgJqMaTqj"
   ]
  },
- "state": "264 lines picked (picks.json). Five of his lines had both takes ending on a cut word (zv54g18 g57 g60 g76 g79): said again unchanged, three takes each (resay1: 15 ids, pad to 20), then pick.py on those five. Then crystrain --write on ugh gasp faint cryNine, chain, finish, install, registry, assemble, build 59."
+ "state": "264 lines picked, chained, lengths in lines.json. Said again: rs54i1 'Got.' (resay3: both takes heard 'What?') and zv54g14 'Blow. Now.' (resay4: one heard 'below', the other 4 s long). Poll these 8 padded to 20, fetchp, pick.py on the two, then chain.py rs54g5 bn54g6 bn54g1 zv54g14 rs54i1 (picks changed after the chain), finish.py --write, voices/install.py, script/registry.py --write, assemble, build 59."
 }
