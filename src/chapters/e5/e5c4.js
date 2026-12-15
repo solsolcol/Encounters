@@ -8643,8 +8643,94 @@
     }
     function walkADone() { WK.pos = 1; WK.up = 0; WK.pull = 0; WK.hairOff = 1; if (kit && kit.edge) kit.edge(null); }
 
+    /* A PERSON WALKED BY A FILM'S CLOCK from `a` to `b` (world [x, z]) between t0 and t1, eased at both ends, the walk take's
+       time read from the ground covered (P.pace), turned to `ryEnd` over 0.6 s once there; before t0 standing at a facing
+       `ry0` (or the way it will walk) */
+    function walkF(P, a, b, t0, t1, t, ryEnd, ry0) {
+      if (!P) return;
+      const k = smo(c01((t - t0) / Math.max(0.1, t1 - t0))), x = lp(a[0], b[0], k), z = lp(a[1], b[1], k), L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const hd = Math.atan2(b[0] - a[0], b[1] - a[1]), mv = t > t0 && t < t1 ? Math.min(1, 3 * Math.sin(Math.PI * c01((t - t0) / (t1 - t0)))) : 0;
+      let ry = hd;
+      if (t <= t0 && ry0 != null) ry = ry0;
+      else if (t >= t1 && ryEnd != null) ry = hd + angTo(hd, ryEnd) * smo(c01((t - t1) / 0.6));
+      else if (t < t0 + 0.4 && ry0 != null) ry = ry0 + angTo(ry0, hd) * smo(c01((t - t0) / 0.4));
+      const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
+      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      if (P.acts && tk && P.acts[tk] && P.acts[rest] && mv > 0.001) pose(P, tk, (L * k) / pace, true, rest, 1 - mv, t % 4);
+      else if (P.acts && P.acts[rest]) pose(P, rest, t, true);
+    }
+    /* ================================================================ ENDING B (15 Dec 2026, the tracker's CP7.6; the plan's
+       11 B): "Everybody stop. Stay where you are." He goes back fast, round Ryan, and stands between him and the tree, close,
+       his eyes on Ryan's upturned face (the tree behind HIM: nothing of it in the frame). The chant comes back, louder; the lens
+       closes in on the face; he blows, and the gold goes over Ryan's face; the hair is drawn up off him; Ryan's eyes come down
+       to him: "...Brother?" Behind Ryan, all through it, the eight have been coming back along the path, slowly. His eyes go
+       past Ryan: they stand round the two of them, under its edge, watching. One face tips up. Then another. Their questions,
+       one after another, each looked at; the ring with its faces up; then his eyes go to the ground: "Don't look up." */
+    const BST = (() => { const R = TURNAT.ryan, f = [Math.sin(R.ry), Math.cos(R.ry)], p2 = [R.x + f[0] * 0.95, R.z + f[1] * 0.95];
+      const p0 = roadPos(STATION.turn.at.s, STATION.turn.at.d), p1 = roadPos(RS.ryan - 1.0, 0.85), c = [2 * p1[0] - (p0[0] + p2[0]) / 2, 2 * p1[1] - (p0[1] + p2[1]) / 2];
+      const C = [(R.x + p2[0]) / 2, (R.z + p2[1]) / 2], A = roadPos(STATION.turn.at.s, STATION.turn.at.d), v = [A[0] - C[0], A[1] - C[1]], vl = Math.hypot(v[0], v[1]) || 1;
+      const others = LINE.back.filter(n => n !== 'ryan'), ring = {};
+      /* the ring: round the two of them on the village side and both sides (never between them and the tree) */
+      const order = ['lily', 'jason', 'rose', 'meiling', 'benny', 'desmond', 'ravi', 'mala'];
+      order.forEach((n, i) => { const ang = (-105 + 210 * i / (order.length - 1)) * Math.PI / 180, r = 2.5 + (i % 2) * 0.35, ca = Math.cos(ang), sa = Math.sin(ang);
+        const dx = (v[0] * ca - v[1] * sa) / vl, dz = (v[0] * sa + v[1] * ca) / vl, x = C[0] + dx * r, z = C[1] + dz * r;
+        ring[n] = { x, z, ry: Math.atan2(C[0] - x, C[1] - z) }; });
+      const tipOrder = ['rose', 'meiling', 'jason', 'benny', 'lily', 'desmond', 'ravi', 'mala'];
+      return { p0, c, p2, C, others, ring, tipOrder };
+    })();
+    function bGoK(T) { return smo(c01((WK.ft - T.go) / 4.6)); }
+    function bGoEye(T) { const k = bGoK(T), u = 1 - k, x = u * u * BST.p0[0] + 2 * u * k * BST.c[0] + k * k * BST.p2[0], z = u * u * BST.p0[1] + 2 * u * k * BST.c[1] + k * k * BST.p2[1];
+      const [bx, by] = wkBob(k * 9.6, Math.sin(Math.PI * k)); return [x + bx * 0.6, EYE + by, z + bx * 0.8]; }
+    const ryanFace = () => { const P = cast.ryan; if (P && P.ready && P.head && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_fvB); return [_fvB.x, _fvB.y + 0.04, _fvB.z]; } const R = TURNAT.ryan; return [R.x, 1.55, R.z]; };
+    const _fvB = new THREE.Vector3(), _fvC = new THREE.Vector3();
+    const crownPt = () => [CROWN[0].x, CROWN[0].y, CROWN[0].z];
+    function picEndB(T) {
+      WK.ft = 0;
+      const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z], stand = [BST.p2[0], EYE, BST.p2[1]];
+      const head = (n) => { const q = BST.ring[n]; return [q.x, 1.55, q.z]; };
+      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.0, -0.1); return [x, 0.2, z]; };
+      const keys = [
+        keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
+        keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
+        keyAt(T.go + 0.02, 'round him', () => bGoEye(T), ryanFace, { fp: 56, fd: 46 }),
+        keyAt(T.go + 4.6, 'his face', () => bGoEye(T), ryanFace, { fp: 56, fd: 46 }),
+        keyAt(T.chant, 'his face', stand, ryanFace, { fp: 54, fd: 45 }),
+        keyAt(T.blow, 'his face', stand, ryanFace, { fp: 44, fd: 36 }),
+        keyAt(T.ry54B1 + 0.4, 'his face', stand, ryanFace, { fp: 46, fd: 38 }),
+        keyAt(T.ring - 0.01, 'his face', stand, ryanFace, { fp: 50, fd: 42 }),
+        keyAt(T.ring + 0.7, 'past him', stand, head('rose'), { fp: 60, fd: 50 }),
+        keyAt(T.rs54B1 + 0.3, 'rose', stand, head('rose'), { fp: 58, fd: 48 }),
+        keyAt(T.ml54B1 + 0.3, 'meiling', stand, head('meiling'), { fp: 58, fd: 48 }),
+        keyAt(T.js54B1 + 0.3, 'jason', stand, head('jason'), { fp: 58, fd: 48 }),
+        keyAt(T.zv54B3 + 0.4, 'the ring', stand, [BST.C[0] + (BST.p0[0] - BST.C[0]) * 0.18, 1.7, BST.C[1] + (BST.p0[1] - BST.C[1]) * 0.18], { fp: 68, fd: 58 }),
+        keyAt(T.zv54B4, 'eyes down', stand, lowAt, { fp: 66, fd: 56 }),
+        keyAt(T.walk - 0.01, 'eyes down', stand, lowAt, { fp: 66, fd: 56 })
+      ];
+      const rest = picEnd('B', T, true);
+      for (const K of rest.keys) if (K.t >= T.walk) keys.push(K);
+      keys.sort((a, b) => a.t - b.t);
+      return stubFilm('endB', keys, rest.looks, (t) => {
+        WK.ft = t;
+        if (t >= T.walk) { rest.onFrame(t); return; }
+        /* Ryan: faced to the tree, his face up at it until the breath, then his eyes down to the lens */
+        const P = cast.ryan; standF(P, R.x, R.z, R.ry, t);
+        if (P && P.ready) { const e = smo(c01((t - T.blow - 0.35) / 0.9)), cp = crownPt(); camera.getWorldPosition(_fvC);
+          lookNow(P, [lp(cp[0], _fvC.x, e), lp(cp[1], _fvC.y, e), lp(cp[2], _fvC.z, e)], 1, 0.95, 0); }
+        /* the eight: from where they stood by the lamp, back along the path to the ring, slowly; then their faces tip up */
+        BST.others.forEach((n, i) => { const q0 = lineSpot(i, BST.others.length, STATION.turn.line.s, STATION.turn.line.dir), a = roadPos(q0.s, q0.d), q = BST.ring[n];
+          walkF(cast[n], a, [q.x, q.z], T.go + 1.4 + 0.33 * i, T.ring - 0.6 + 0.12 * i, t, q.ry, q0.ry);
+          const j = BST.tipOrder.indexOf(n), tip = T.ring + 0.6 + 0.55 * j;
+          if (cast[n] && cast[n].ready && t > tip) lookNow(cast[n], crownPt(), smo(c01((t - tip) / 0.8)), 0.95, 0); });
+      }, (t) => {
+        hairFilm(t < T.walk, c01((t - T.blow - 0.3) / 0.6), t);
+        /* the breath: from his mouth to Ryan's face */
+        if (t > T.blow - 0.1 && t < T.blow + 1.4) { camera.getWorldPosition(_fvC); const f = ryanFace(); breathFilm(t, T.blow, [_fvC.x + (f[0] - _fvC.x) * 0.12, _fvC.y - 0.12, _fvC.z + (f[2] - _fvC.z) * 0.12], f); }
+        else breathFilm(t, -99, [0, 0, 0], [0, 0, 0]);
+      }, () => { hairFilm(false); breathFilm(0, -99, [0, 0, 0], [0, 0, 0]); });
+    }
     function picEnd(k, T, parts) {
       if (k === 'A' && !parts) return picEndA(T);
+      if (k === 'B' && !parts) return picEndB(T);
       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
       const vEye = P3(RS.spawn + 4, 0.1, EYE), vAt = P3(RS.spawn - 1, 0, 1.4);
       const keys = [keyAt(0, 'ryan', eye, rface, { cut: true, fp: 56, fd: 46 })];
@@ -10138,6 +10224,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.45 * Math.min(1, Math.max(0, off)); strandLay(S, _zgB); if (S.bead) S.bead.material.opacity = 0; }
       for (const Q of RB.runners) { Q.on = false; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
     }
+    /* HIS BREATH IN A FILM (the endings: B's breath over Ryan's face): the game's own gold puffs laid by the film's clock
+       (`t`, from `t0`) along the line from his mouth to the point it is blown at: a run of puffs going out and the bloom
+       where it lands, each grown and faded as the game's are (burstTick's own curves); none of the game's clock */
+    function breathFilm(t, t0, from, to) {
+      for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
+      const u0 = t - t0; if (!(u0 >= 0 && u0 <= 1.3)) return;
+      let n = 0;
+      const lay = (p, size, life, age) => { const B = BURSTS[n++]; if (!B || age < 0 || age > life) return; const u = age / life, k = 0.35 + 0.65 * rgEase(Math.min(1, u * 1.6));
+        B.sp.visible = true; B.sp.position.set(p[0], p[1] + 0.25 * age, p[2]); B.sp.scale.setScalar(size * k); B.sp.material.opacity = (1 - u) * (1 - u); };
+      for (let i = 0; i < 6; i++) { const f = (i + 1) / 7; lay([lp(from[0], to[0], f), lp(from[1], to[1], f), lp(from[2], to[2], f)], 0.35 + 0.09 * i, 0.38, u0 - 0.045 * i); }
+      lay(to, 1.5, 0.75, u0 - 0.27); lay([to[0], to[1] + 0.1, to[2]], 0.9, 0.9, u0 - 0.4);
+    }
     function bossStop() {
       RB.on = false; RG.boss = false; RG.mirror = false; voStop();
       if (RB.g) RB.g.visible = false;
@@ -10810,7 +10908,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                                    ['@altar'], [1.4], ['zv54A9', 2.2], ['@balcony'], [3.0], ['ry54A4', 0.5], ['zv54A10', 0.6], ['ry54A5', 0.4], ['zv54A11', 0.7],
                                    ['ry54A6', 0.5], ['zv54A12', 1.4], ['@later'], [1.2], ['ry54A7', 0.3], ['ly54A3', 1.0], ['zv54A13', 0.9], ['zv54A14', 1.0], ['@black']]);
                 T.end = T.black + 1.8; return T; })(),
-    B: (() => { const T = tl(0.8, [['zv54B1', 0.6], [2.6], ['ry54B1', 0.5], ['zv54B2', 1.0], ['rs54B1', 0.3], ['ml54B1', 0.2], ['js54B1', 0.5], ['zv54B3', 0.6], ['zv54B4', 0.8],
+    /* (B: he goes round Ryan (@go), the chant (@chant), the breath (@blow), the ring of the others round them (@ring):
+       c_yfilm.js picEndB) */
+    B: (() => { const T = tl(0.8, [['zv54B1', 0.4], ['@go'], [4.8], ['@chant'], [2.4], ['@blow'], [1.0], ['ry54B1', 0.5], ['zv54B2', 0.8], ['@ring'], [1.4], ['rs54B1', 0.3], ['ml54B1', 0.2], ['js54B1', 0.5], ['zv54B3', 0.6], ['zv54B4', 0.8],
                                    ['@walk'], [3.6], ['@village'], [0.8], ['rs54B2', 0.4], ['bn54B1', 0.4], ['zv54B5', 1.2],
                                    ['@morning'], [1.6], ['ly54B1', 0.3], ['rs54B3', 0.4], ['zv54B6', 1.0], ['@altar'], [3.4],
                                    ['@balcony'], [1.6], ['ly54B2', 0.5], ['zv54B7', 0.8], ['zv54B8', 1.2], ['@later'], [1.4], ['zv54B9', 0.6], ['zv54B10', 1.0], ['@black']]);
@@ -10836,6 +10936,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       fade(0, 0.6, 1, 0);
       /* (A's walk out is played: the film's clock waits at @hold until it is walked, c_yfilm.js picEndA) */
       if (k === 'A' && T.hold != null) { const WA = api.stage.films.walkA; api.eventWait(T.hold, WA.opts(), (r) => WA.done(r)); }
+      /* (B's sounds: the chant coming back under him, his breath, the hair drawn up off Ryan, the cold as their faces tip up) */
+      if (k === 'B') { api.sfx(T.chant, 'u54mchantup', 0.85); api.sfx(T.blow, 'u54blow', 0.95); api.sfx(T.blow + 0.35, 'u54hair', 0.8); api.sfx(T.ring + 0.7, 'u54cold', 0.55); }
       for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
       /* (each voiced line's take on its own start: the literal cues the assembler writes, CUE) */
       { const sfx = api.sfx;

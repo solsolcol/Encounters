@@ -1452,6 +1452,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.45 * Math.min(1, Math.max(0, off)); strandLay(S, _zgB); if (S.bead) S.bead.material.opacity = 0; }
       for (const Q of RB.runners) { Q.on = false; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
     }
+    /* HIS BREATH IN A FILM (the endings: B's breath over Ryan's face): the game's own gold puffs laid by the film's clock
+       (`t`, from `t0`) along the line from his mouth to the point it is blown at: a run of puffs going out and the bloom
+       where it lands, each grown and faded as the game's are (burstTick's own curves); none of the game's clock */
+    function breathFilm(t, t0, from, to) {
+      for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
+      const u0 = t - t0; if (!(u0 >= 0 && u0 <= 1.3)) return;
+      let n = 0;
+      const lay = (p, size, life, age) => { const B = BURSTS[n++]; if (!B || age < 0 || age > life) return; const u = age / life, k = 0.35 + 0.65 * rgEase(Math.min(1, u * 1.6));
+        B.sp.visible = true; B.sp.position.set(p[0], p[1] + 0.25 * age, p[2]); B.sp.scale.setScalar(size * k); B.sp.material.opacity = (1 - u) * (1 - u); };
+      for (let i = 0; i < 6; i++) { const f = (i + 1) / 7; lay([lp(from[0], to[0], f), lp(from[1], to[1], f), lp(from[2], to[2], f)], 0.35 + 0.09 * i, 0.38, u0 - 0.045 * i); }
+      lay(to, 1.5, 0.75, u0 - 0.27); lay([to[0], to[1] + 0.1, to[2]], 0.9, 0.9, u0 - 0.4);
+    }
     function bossStop() {
       RB.on = false; RG.boss = false; RG.mirror = false; voStop();
       if (RB.g) RB.g.visible = false;
