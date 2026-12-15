@@ -61,6 +61,9 @@
       /* (B's sounds: the chant coming back under him, his breath, the hair drawn up off Ryan, the cold as their faces tip up) */
       /* (C's: a limb creaks as his eyes rise; the heavy fall as he pulls them down; the picture pressed in from its edges, and let
          go as they walk) */
+      /* (D's: its tone as Ryan says it is no longer sitting; the group's cry with her scream; the panic's sting; Uncle Benny
+         going down on the road ahead) */
+      if (k === 'D') { api.sfx(T.ry54D2 + 0.3, 'u54far', 0.8); api.sfx(T.rs54D1 + 0.1, 'u54cry', 0.9); api.sfx(T.rs54D1 + 0.3, 'u54msting', 0.8); api.sfx(T.js54D2 - 0.9, 'u54pocland', 0.7); }
       if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.75); api.sfx(T.up + 1.0, 'u54seen', 0.8); api.sfx(T.ry54C3, 'u54cold', 0.6);
         api.step(T.up + 1.0, () => { const K = api.kit; if (K && K.press) K.press(0.5, { secs: 0.35, cine: true }); });
         api.step(T.walk, () => { const K = api.kit; if (K && K.press) K.press(0, { secs: 1.2 }); }); }

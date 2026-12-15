@@ -415,10 +415,92 @@
         hairFilm(t < T.walk, c01((t - (T.walk - 1.2)) / 1.0), t);
       }, () => { hairFilm(false); });
     }
+    /* ================================================================ ENDING D (15 Dec 2026, the tracker's CP7.8; the plan's
+       11 D): "It's a tree. Everybody, torches." He turns to them; ten cold beams go up from their hands, past the top of the
+       frame, over his head toward the tree; "See lah. Nothing." Back to Ryan, alone under it: "Why you all cannot see? It's
+       right there." ... "It's not sitting anymore." The scream; a phone drops, its beam spinning on the road; they run. He
+       goes after them fast, shouting to walk; ahead, in the dark, Uncle Benny goes down hard and Jason stops for him. The
+       beams are light drawn as light (cones of a cold white, added to the picture), never a lamp: v9.4 */
+    const DBM = { made: false, list: [], phone: null };
+    function beamsMake() {
+      if (DBM.made) return; DBM.made = true;
+      const geo = new THREE.ConeGeometry(0.85, 9, 18, 1, true); geo.translate(0, -4.5, 0); owned.push(geo);
+      const short = new THREE.ConeGeometry(0.45, 3.2, 14, 1, true); short.translate(0, -1.6, 0); owned.push(short);
+      for (let i = 0; i < 10; i++) { const m = B({ color: 0xdfe9ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+        const mesh = new THREE.Mesh(i === 9 ? short : geo, m); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 6; world.add(mesh); DBM.list.push(mesh); }
+    }
+    const _bmUp = new THREE.Vector3(0, -1, 0), _bmD = new THREE.Vector3();
+    function beamAt(mesh, from, to, op) {
+      mesh.visible = op > 0.002; if (!mesh.visible) return;
+      mesh.position.set(from[0], from[1], from[2]); _bmD.set(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize();
+      mesh.quaternion.setFromUnitVectors(_bmUp, _bmD); mesh.material.opacity = op;
+    }
+    function beamsOff() { for (const m of DBM.list) m.visible = false; }
+    function picEndD(T) {
+      WK.ft = 0; beamsMake();
+      const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
+      const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
+      const grp = (() => { const [x, z] = roadPos(STATION.turn.line.s - 1.2, 0.1); return [x, 1.45, z]; })(), grpUp = [grp[0], 2.9, grp[2]];
+      const head = (n) => { const q = spot(n); return [q.x, 1.55, q.z]; };
+      const runS = (t) => { const t0 = T.zv54D2, u = Math.max(0, t - t0), s = STATION.turn.at.s - (u < 2.5 ? 2.6 * u * u / 5 : 3.25 + 1.6 * (u - 2.5)); return Math.max(RS.lampA - 19, s); };
+      const runEye = () => { const s = runS(WK.ft), [x, z] = roadPos(s, 0.15), u = Math.max(0, WK.ft - T.zv54D2), [bx, by] = wkBob((STATION.turn.at.s - s) * 1.15, Math.min(1, u * 2)), h = faceOut(s) + Math.PI / 2;
+        const sh = 0.012 * Math.sin(WK.ft * 23) * c01(1 - u / 6); return [x + Math.sin(h) * (bx * 1.6 + sh), EYE + by * 1.5, z + Math.cos(h) * (bx * 1.6 + sh)]; };
+      const runAt = () => { const s = runS(WK.ft) - 9, [x, z] = roadPos(s, 0.3); return [x, 1.2, z]; };
+      const keys = [
+        keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
+        keyAt(T.zv54D1 + 0.35, 'the group', eye0, grp, { cut: true, fp: 60, fd: 50 }),
+        keyAt(T.beams, 'the group', eye0, grp, { fp: 60, fd: 50 }),
+        keyAt(T.beams + 1.2, 'the beams', eye0, grpUp, { fp: 64, fd: 54 }),
+        keyAt(T.js54D1 + 0.25, 'jason', eye0, head('jason'), { fp: 58, fd: 48 }),
+        keyAt(T.bn54D1 + 0.25, 'benny', eye0, head('benny'), { fp: 58, fd: 48 }),
+        keyAt(T.ry54D1, 'ryan', eye0, rface, { cut: true, fp: 52, fd: 44 }),
+        keyAt(T.ry54D2 + 0.2, 'ryan', eye0, rface, { fp: 46, fd: 38 }),
+        keyAt(T.rs54D1 - 0.02, 'ryan', eye0, rface, { fp: 45, fd: 37 }),
+        keyAt(T.rs54D1, 'rose', eye0, head('rose'), { cut: true, fp: 62, fd: 52 }),
+        keyAt(T.zv54D2 - 0.02, 'rose', eye0, head('rose'), { fp: 64, fd: 54 }),
+        keyAt(T.zv54D2, 'after them', runEye, runAt, { cut: true, fp: 66, fd: 56 }),
+        keyAt(T.village - 0.01, 'after them', runEye, runAt, { fp: 66, fd: 56 })
+      ];
+      const rest = picEnd('D', T, true);
+      for (const K of rest.keys) if (K.t >= T.village) keys.push(K);
+      keys.sort((a, b) => a.t - b.t);
+      const tRun = T.rs54D1 + 0.35, tFall = T.js54D2 - 0.9;
+      return stubFilm('endD', keys, rest.looks, (t) => {
+        WK.ft = t;
+        if (t >= T.village) { rest.onFrame(t); beamsOff(); return; }
+        /* Ryan: his face up at the tree; he runs after the others when they run, faster than they do */
+        { const P = cast.ryan, [ex, ez] = roadPos(RS.lampA - 17, -0.5);
+          if (t < tRun + 0.6) { standF(P, R.x, R.z, R.ry, t); if (P && P.ready) lookNow(P, crownPt(), 1, 0.95, 0); }
+          else walkF(P, [R.x, R.z], [ex, ez], tRun + 0.6, tRun + 0.6 + 7.2, t, faceOut(RS.lampA - 17), R.ry); }
+        /* the eight: where they stood; their faces up with the beams; then they run (Benny goes down ahead, out of the light) */
+        others.forEach((n, i) => { const q = spot(n), P = cast[n];
+          if (t < tRun + 0.15 * i) { standF(P, q.x, q.z, q.ry, t + i * 0.41); if (P && P.ready && t > T.beams + 0.2 * i) lookNow(P, crownPt(), smo(c01((t - T.beams - 0.2 * i) / 0.7)), 0.95, 0); return; }
+          if (n === 'benny' && t > tFall) { hideF(P); return; }
+          const far = n === 'benny' ? roadPos(RS.lampA - 22, 0.5) : n === 'jason' && t > tFall ? null : roadPos(RS.lampA - 30 - (i % 3) * 3, (i % 2 ? 0.7 : -0.6));
+          if (far) walkF(P, [q.x, q.z], far, tRun + 0.15 * i, tRun + 0.15 * i + (n === 'benny' ? 3.6 : 9.5), t, faceOut(RS.lampA - 30), q.ry);
+          else { const [bx, bz] = roadPos(RS.lampA - 22, 0.9); standF(P, bx, bz, faceIn(RS.lampA - 22), t); } });
+      }, (t) => {
+        /* the beams: up from their hands toward the tree, swinging as they look; the dropped phone's beam spinning on the road */
+        if (t < T.beams || t >= T.village) { beamsOff(); }
+        else {
+          const k = smo(c01((t - T.beams) / 0.5)), panic = c01((t - T.rs54D1) / 0.4), cp = crownPt();
+          others.forEach((n, i) => { const q = spot(n), M = DBM.list[i]; if (!M) return;
+            const sw = 0.6 * Math.sin(t * 1.3 + i * 1.7) + panic * 3.5 * Math.sin(t * 7 + i), to = [cp[0] + sw, cp[1] - 2 + Math.cos(t * 0.9 + i) * 0.8, cp[2] + sw * 0.6];
+            const from = [q.x + Math.sin(q.ry) * 0.3, 1.35, q.z + Math.cos(q.ry) * 0.3], off = n === 'rose' ? panic : panic * c01((t - tRun - 0.15 * i) / 0.6);
+            beamAt(M, from, to, 0.075 * k * (1 - off)); });
+          /* (his own, the tenth, from under the lens) */
+          camera.getWorldPosition(_fvC); { const M = DBM.list[8]; if (M) beamAt(M, [_fvC.x + 0.25, _fvC.y - 0.35, _fvC.z], [cp[0], cp[1] - 1.5, cp[2]], 0.05 * k * (1 - panic)); }
+          { const M = DBM.list[9], q = spot('rose'), sp = c01((t - T.rs54D1 - 0.25) / 0.3); if (M) { const w = 9 * Math.exp(-(t - T.rs54D1) * 0.9) * (t - T.rs54D1);
+            beamAt(M, [q.x + 0.4, 0.05, q.z + 0.3], [q.x + 0.4 + Math.cos(w), 0.05, q.z + 0.3 + Math.sin(w)], 0.12 * sp * c01(1 - (t - T.rs54D1 - 4) / 3)); } }
+        }
+        hairFilm(t < T.walk, c01((t - (T.ry54D2 + 0.4)) / 0.8), t);
+      }, () => { hairFilm(false); beamsOff(); });
+    }
     function picEnd(k, T, parts) {
       if (k === 'A' && !parts) return picEndA(T);
       if (k === 'B' && !parts) return picEndB(T);
       if (k === 'C' && !parts) return picEndC(T);
+      if (k === 'D' && !parts) return picEndD(T);
       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
       const vEye = P3(RS.spawn + 4, 0.1, EYE), vAt = P3(RS.spawn - 1, 0, 1.4);
       const keys = [keyAt(0, 'ryan', eye, rface, { cut: true, fp: 56, fd: 46 })];
