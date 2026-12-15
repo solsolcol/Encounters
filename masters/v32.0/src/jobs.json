@@ -139,6 +139,9 @@
   "expires_at": 1797618885643,
   "image": "masters/v32.0/src/people/refs/benny-a2.png",
   "image_to_3d": "01a27afa-77e6-76bb-85bd-dc0f6b10a50e",
+  "remesh": {
+   "40000": "01a27b2b-8868-7573-ad25-39a3cd3b88ba"
+  },
   "rig": "01a27b10-776f-73e3-9e2f-15240f17e841",
   "rig_credits": 5,
   "rig_settings": {
@@ -207,6 +210,9 @@
   "expires_at": 1797618879898,
   "image": "masters/v32.0/src/people/refs/meiling-a2.png",
   "image_to_3d": "01a27afa-8c63-72fc-8cb3-d16b7cff8f4e",
+  "remesh": {
+   "40000": "01a27b2b-8868-7086-b352-6c56fcc38b56"
+  },
   "rig": "01a27b10-7770-7518-a81f-269a8c129088",
   "rig_credits": 5,
   "rig_settings": {
@@ -275,6 +281,9 @@
   "expires_at": 1797618903926,
   "image": "masters/v32.0/src/people/refs/rose-a2.png",
   "image_to_3d": "01a27afa-825c-77f4-8a7a-7672ca6c2b0b",
+  "remesh": {
+   "40000": "01a27b2b-886b-7160-9769-3e17d4818217"
+  },
   "rig": "01a27b10-778d-70a4-8a14-9ee8533baffc",
   "rig_credits": 5,
   "rig_settings": {

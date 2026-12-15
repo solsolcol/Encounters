@@ -87,7 +87,8 @@
         c.setRGB(1 + (d0 + (N.lit[0] - d0) * k - 1) * v, 1 + (d1 + (N.lit[1] - d1) * k - 1) * v, 1 + (d2 + (N.lit[2] - d2) * k - 1) * v);
         /* (his R52: ITS HOLD ON RYAN SHOWN ON RYAN: his colour drained toward a cold blue by `cold54`, 0 to 1, set by the fight and
            the films that hold him (c_zgame.js); nobody else is touched, and 0 changes nothing) */
-        if (P.cold54 > 0.001) { const q = Math.min(1, P.cold54); c.setRGB(c.r * (1 - 0.42 * q), c.g * (1 - 0.28 * q), c.b * (1 + 0.18 * q)); } } }
+        if (P.cold54 > 0.001) { const q = Math.min(1, P.cold54), L = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, w = 0.65 * q, d = 1 - 0.28 * q;   // (R57's lesson, build 70's pictures: made bluer, his pale shirt went bright: drained now, toward a cold grey and darker)
+        c.setRGB((c.r + (L * 0.9 - c.r) * w) * d, (c.g + (L * 0.95 - c.g) * w) * d, (c.b + (L * 1.05 - c.b) * w) * d); } } }
 
     /* ================================================================ THE LINE BEHIND HIM (the plan's 9.1: two by two, at his
        pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and
