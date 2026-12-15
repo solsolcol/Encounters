@@ -1,7 +1,7 @@
 /* e5c4beat.mjs (v32.0, the tracker's M6b.5b; his R38 to R40) · EACH ENTRANCE OF THE WAY BACK FIRED ALONE AND PHOTOGRAPHED.
    The game's plan is switched off (no encounter of its own fires); he and the nine are put at the place each entrance is
    staged for; the entrance is fired by the chapter's own handle (dbg.rails.beat); then a picture every STEP seconds of
-   the GAME'S clock for its length, and the lens read every drawn frame (its turn, tilt and zoom: a move is measured as a
+   the GAME'S OWN clock (dbg.rails.RG.t: it stands while a picture is taken) for its length, and the lens read every drawn frame (its turn, tilt and zoom: a move is measured as a
    move, v25.5). Nobody taps: what is photographed is what comes, from where, how far, and what the lens does for it.
      ENC_DIST=<snapshot> CHROMIUM_PATH=... OUT=<dir> VIEW=phone|desk BEATS=farLamp,trunk STEP=0.5 sh tools/bslot.sh node tools/probes/e5c4beat.mjs
    VIEW=phone: 390 x 844 at two device pixels a point (780 x 1688); VIEW=desk: 1280 x 720 at 1.5.
@@ -43,18 +43,19 @@ const hold = async (on) => { const h = await p.evaluate(() => window.__enc.rails
   if (VIEW === 'desk') { if (on) await p.keyboard.down('Space'); else await p.keyboard.up('Space'); return; }
   const pt = { x: Math.round(h[0]), y: Math.round(h[1]), id: 7, radiusX: 8, radiusY: 8, force: 1 };
   await cdp.send('Input.dispatchTouchEvent', on ? { type: 'touchStart', touchPoints: [pt] } : { type: 'touchEnd', touchPoints: [] }); };
-const snap = () => p.evaluate(() => { const E = window.__enc, g = E.stage.info().story.rails, D = E.stage.dbg.rails; return { t: E.rails().t, s: g.s, cam: D.cam(), down: g.down, hits: g.hits, through: g.through, nerve: g.nerve,
+const snap = () => p.evaluate(() => { const E = window.__enc, g = E.stage.info().story.rails, D = E.stage.dbg.rails; return { t: D.RG.t, s: g.s, cam: D.cam(), down: g.down, hits: g.hits, through: g.through, nerve: g.nerve,
   ghosts: g.ghosts.map(q => ({ kind: q[0], st: q[1], gap: q[2], d: q[3], y: q[4], ring: q[7], id: q[9] })) }; });
 const R = {};
 for (const name of WANT) {
   const [s, k, secs] = AT[name];
   if (k !== stretch) await begin(k);
-  await p.evaluate((s) => { const D = window.__enc.stage.dbg.rails; D.clear(); D.go(s); }, s);
+  /* (his Sanity whole again for each: nobody taps here, and what lands turns the next entrance's pictures red) */
+  await p.evaluate((s) => { const D = window.__enc.stage.dbg.rails; D.clear(); D.go(s); window.__enc.stats.sanity = 100; D.RG.nerve = 1; D.RG.broken = 0; }, s);
   /* (two drawn frames with him there before it is fired; the lens sampled every drawn frame from here) */
   await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   await p.evaluate((name) => { const E = window.__enc, D = E.stage.dbg.rails; window.__lens = []; window.__lensOn = true;
-    const f = () => { if (!window.__lensOn) return; const c = D.cam(); window.__lens.push([+E.rails().t.toFixed(3), c[0], c[1], c[2]]); requestAnimationFrame(f); }; requestAnimationFrame(f);
-    window.__t0 = E.rails().t; D.beat(name); }, name);
+    const f = () => { if (!window.__lensOn) return; if (!D.RG.frozen) { const c = D.cam(); window.__lens.push([+D.RG.t.toFixed(3), c[0], c[1], c[2]]); } requestAnimationFrame(f); }; requestAnimationFrame(f);
+    window.__t0 = D.RG.t; D.beat(name); }, name);
   const t0 = await p.evaluate(() => window.__t0); let next = 0.25, n = 0, first = null, holding = false; const sides = new Set(), far = [];
   for (let guard = 0; guard < 4000; guard++) {
     const S = await snap(), t = S.t - t0;

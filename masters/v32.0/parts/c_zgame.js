@@ -421,13 +421,15 @@
        round from behind over the bank, in over the road, or straight overhead: drawn, never the same twice running) */
     const PONTI_RE = [
       (G) => { G.st = 'hang'; G.over = false; G.side = 1; },
-      (G) => { G.st = 'arc'; G.path = [[-5, -9, 6.5], [9, -8, 4.2], [8, 3.4, 3.2]]; G.dur = 2.0; },
-      (G) => { G.st = 'arc'; G.path = [[2, 12.6, 6.5], [13, 6, 4.5], [7, -3.2, 3.0]]; G.dur = 2.2; },
+      /* (her ways through the air keep to the road's side and under the crowns: the road trees stand on the bank's side
+         and reach over the path from about 5 m up; a limb lay across her in the overhead pass's own picture, 15 Dec 2026) */
+      (G) => { G.st = 'arc'; G.path = [[-5, 9, 6.5], [9, 8, 4.5], [8, 3.0, 3.2]]; G.dur = 2.0; },
+      (G) => { G.st = 'arc'; G.path = [[2, 12.6, 6.5], [13, 6, 4.5], [7, -0.9, 3.0]]; G.dur = 2.2; },
       (G) => { G.st = 'hang'; G.over = true; },
     ];
     function pontiRe(G) { let k = Math.floor(rgRnd() * PONTI_RE.length); if (k === G.reLast) k = (k + 1) % PONTI_RE.length; G.reLast = k;
       G.t = 0; ghostFade(G, 1); PONTI_RE[k](G);
-      if (G.st === 'arc') { G.s = RG.s - G.path[0][0]; G.d = RG.d + G.path[0][1]; G.y = G.path[0][2]; } else { G.s = RG.s - (G.over ? 8 : RW.hang[0]); G.d = G.over ? 0 : G.side * RW.hang[1]; G.y = G.over ? 5.4 : RW.hang[2]; }
+      if (G.st === 'arc') { G.s = RG.s - G.path[0][0]; G.d = RG.d + G.path[0][1]; G.y = G.path[0][2]; } else { G.s = RG.s - (G.over ? 8 : RW.hang[0]); G.d = G.over ? 0 : G.side * RW.hang[1]; G.y = G.over ? 4.6 : RW.hang[2]; }
       ghostPlace(G); camTo(G, { zoom: 1.3, secs: 2.4, how: 'whip' }); }
     function pontiTick(G, dt) {
       G.t += dt; const P = G.P; G.air = true;
@@ -442,7 +444,7 @@
         G.s = RG.s - q(0); G.d = RG.d + q(1); G.y = q(2); pose(P, 'Float', RG.t, true);
         if (u >= 1) pontiDive(G);
       } else if (G.st === 'hang') {
-        if (G.over) { G.s = RG.s - 8; G.d = Math.sin(RG.t * 0.9) * 0.3; G.y = 5.4 + Math.sin(RG.t * 1.3) * 0.2; }
+        if (G.over) { G.s = RG.s - 8; G.d = Math.sin(RG.t * 0.9) * 0.3; G.y = 4.6 + Math.sin(RG.t * 1.3) * 0.2; }
         else { G.s = RG.s - RW.hang[0]; G.d = G.side * RW.hang[1] + Math.sin(RG.t * 0.9) * 0.4; G.y = RW.hang[2] + Math.sin(RG.t * 1.3) * 0.25; }
         pose(P, 'Float', RG.t, true);
         if (G.t > (G.pass ? 1.4 : 2.4)) pontiDive(G);
@@ -701,6 +703,10 @@
        comes from (A ahead, L the road, R the bank, U above, B behind, X either, T the tree): no two in a row from one
        side. `can(s)`: whether the road has what it needs at that place. Each is fired alone by a probe
        (dbg.rails.beat). A `stand`, `hangUp` or `mark` thing can be blown from where it is: the breath reaches. */
+    /* THE NINE LOOK ROUND at what comes for them: their heads only, within a neck's reach, eased on and off (the
+       machinery's gaze, which follows the thing as it moves); the ones named, or the whole line */
+    function nineLook(G, who) { const L = who || FOL.slice(); for (const F of L) if (F.P && F.P.ready) gaze(F.P, G.at, { secs: 0.5, reach: 0.9 });
+      tick54(() => !G.on || !camLive(G), () => { for (const F of L) if (F.P) gaze(F.P, null, { secs: 0.8 }); }, 0.3); }
     const BEATS = {
       /* FAR LAMP: a figure stands under the lamp ahead; the lamp goes dark a moment; it is nearer; dark; nearer; it comes */
       farLamp: { side: 'A', kind: 'pocong', can: (s) => lampAhead(s, 16, 40) != null, go() {
@@ -760,6 +766,7 @@
         const F = FOL.length ? FOL.reduce((a, b) => (b.s > a.s ? b : a)) : null; if (!F) return BEATS.fake.go();
         const G = ghostSpawn(F.s + 6, F.d + 0.25, false, {}); if (!G) return; G.tgt = F; G.bound = true; G.tellAt = 2.2;
         if (kit && kit.pop) kit.pop(W.rgBehind, { screen: { sx: 0.5, sy: 0.4 }, tone: 'white', big: true, secs: 1.4, key: 'nine54' }); sfx54('u54cry', 0.9, 0);
+        nineLook(G, FOL.slice().sort((a, b) => b.s - a.s).slice(0, 4));
         camTo(G, { zoom: 1.3, secs: 4.5, how: 'whip' }); } },
       /* FLANK: a file of three marches across the road at the nine's side: all three before the first reaches them */
       flank: { side: 'B', kind: 'soldier', can: () => FOL.length > 2, go() {
@@ -767,14 +774,17 @@
         const byS = FOL.slice().sort((a, b) => a.s - b.s);                   // from the front of the line to its back
         SOLDIERS.forEach((G, i) => { const F = byS[Math.min(byS.length - 1, 1 + i * 3)]; ghostStart(G, { st: 'march', s: F.s + 0.6, d: 9.3 + i * 1.0, rank: i, walked: 0, tgt: F, v: 1.9, chargeAt: 3.4 }); });
         if (kit && kit.pop) kit.pop(W.rgFlank, { screen: { sx: 0.5, sy: 0.4 }, tone: 'white', big: true, secs: 1.6, key: 'nine54' }); sfx54('u54march', 1, 0);
+        nineLook(SOLDIERS[0]);
         camTo(SOLDIERS[0], { zoom: 1.25, secs: 5.5, how: 'whip' }); } },
       /* THE PARADE: three headless men at attention in a row under the lamp; the lamp dies; one runs at him from the road,
          then one from behind on the verge, then one is standing in front of him: each a little faster */
       parade: { side: 'A', kind: 'soldier', can: (s) => s - RS.lampFlick > 6 && s - RS.lampFlick < 14, go() {
         if (SOLDIERS.some(G => G.on)) return BEATS.crosser.go();
         const ls = RS.lampFlick, li = lampAt(ls);
-        SOLDIERS.forEach((G, i) => ghostStart(G, { st: 'stand', s: ls + 0.7, d: -0.9 + i * 1.45, rank: i, walked: 0, solo: true }));
-        camTo(SOLDIERS[1], { zoom: 1.7, secs: 2.2, how: 'pan' }); sfx54('u54far', 0.9, 0);
+        /* (the row stands clear of the lamp's own post, which is 2.0 m toward the road: at 1.45 m apart its third man stood
+           in front of the post and read as one thing with it: seen in the parade's own picture, 15 Dec 2026) */
+        SOLDIERS.forEach((G, i) => ghostStart(G, { st: 'stand', s: ls + 0.7, d: -1.15 + i * 1.25, rank: i, walked: 0, solo: true }));
+        camTo(SOLDIERS[1], { zoom: 1.6, secs: 2.2, how: 'pan' }); sfx54('u54far', 0.9, 0);
         rgAt(1.7, () => { lampSet(li, 'dead'); sfx54('u54lampdie', 0.9, 0); RG.dipT = RG.t;
           for (const G of SOLDIERS) if (G.on && G.st === 'stand') { G.st = 'hid'; G.t = 0; ghostShow(G, false); }
           const put1 = (G, s, d) => { if (!G.on || G.st !== 'hid') return; G.s = s; G.d = d; G.y = 0; ghostShow(G, true); ghostFade(G, 1); soldierGo(G); camTo(G, { zoom: 1.1, secs: 2.2, how: 'whip' }); };
@@ -795,18 +805,19 @@
       /* THE SEA: she rises over the fence across the road and sweeps round in front of him to the bank's side; then dives */
       sea: { side: 'L', kind: 'pontianak', go() {
         if (PONTI.on) return BEATS.banana.go();
-        ghostStart(PONTI, { st: 'arc', path: [[4, 12.6, 2.2], [17, 9, 8.0], [9, -3.6, 3.2]], dur: 3.4, s: RG.s - 4, d: 12.6, y: 2.2, pass: 0, hp: 2, side: -1, over: false, air: true });
+        ghostStart(PONTI, { st: 'arc', path: [[4, 12.6, 2.2], [17, 9, 8.0], [8.5, -0.9, 3.0]], dur: 3.4, s: RG.s - 4, d: 12.6, y: 2.2, pass: 0, hp: 2, side: -1, over: false, air: true });
         camTo(PONTI, { zoom: 1.8, secs: 3.8, how: 'whip' }); sfx54('u54pcry', 0.6, 0); } },
       /* BANANA: she stands low among the banana leaves on the bank; then rushes over the drain's rail */
       banana: { side: 'R', kind: 'pontianak', can: (s) => Math.abs(s - 7.5 - RS.tree) > 10, go() {
-        if (PONTI.on) return BEATS.across.go(); const s = RG.s - 7.5;
+        if (PONTI.on) return BEATS.across.go(); const s = clearOfTrees(RG.s - 7.5);
         ghostStart(PONTI, { st: 'perch', home: [s, -8.4, 1.5], s, d: -8.4, y: 1.5, wait: 2.1, pass: 1, hp: 2, side: -1, over: false, air: true });
         camTo(PONTI, { zoom: 1.5, secs: 2.6, how: 'pan' }); sfx54('u54rustle', 0.8, 0); } },
-      /* OVERHEAD: her shadow slides forward along the path past his feet; she is above, going ahead; she turns and dives */
+      /* OVERHEAD: her shadow slides forward along the road beside him; she is above, going ahead; she turns and dives */
       overhead: { side: 'U', kind: 'pontianak', go() {
         if (PONTI.on) return BEATS.crosser.go();
-        ghostStart(PONTI, { st: 'arc', path: [[-7, 0.2, 6.5], [1, 0, 5.0], [9, 0.3, 5.6]], dur: 1.8, s: RG.s + 7, d: 0.2, y: 6.5, pass: 1, hp: 2, side: 1, over: false, air: true });
-        RG.shadow = RG.t; camTo(wp54(RG.s - 2.4, 0.2, 0), { zoom: 1, secs: 0.8, how: 'whip' }); rgAt(0.75, () => { if (PONTI.on) camTo(PONTI, { zoom: 1.2, secs: 3, how: 'whip' }); }); sfx54('u54swoop', 1, 0); } },
+        /* (over the ROAD beside him, clear of the crowns that reach over the path: her shadow goes along the tarmac at his left) */
+        ghostStart(PONTI, { st: 'arc', path: [[-7, 5.4, 6.5], [1, 4.9, 5.0], [9, 4.2, 5.4]], dur: 1.8, s: RG.s + 7, d: 5.4, y: 6.5, pass: 1, hp: 2, side: 1, over: false, air: true });
+        RG.shadow = RG.t; camTo(wp54(RG.s - 2.6, 4.9, RY54), { zoom: 1, secs: 0.8, how: 'whip' }); rgAt(0.75, () => { if (PONTI.on) camTo(PONTI, { zoom: 1.2, secs: 3, how: 'whip' }); }); sfx54('u54swoop', 1, 0); } },
       /* THE BUNDLE lying across the path, still: it sits up as he reaches it (the first fast one: as first built) */
       bundle: { side: 'A', kind: 'pocong', go() { const G = ghostSpawn(RG.s - 8.5, 0.05, true, { lying: true }); if (G) camTo(G, { zoom: 1.5, secs: 2.6, how: 'creep' }); } },
       /* THE LADY IN RED under lamp B, her back to him: from here on she is at her stations (ladyMove) */
@@ -862,7 +873,7 @@
       const u = (RG.t - RG.shadow) / 2.2; if (u >= 1 || !PONTI.on) { RG.shadow = null; if (shadowQ) shadowQ.visible = false; return; }
       if (!shadowQ) { const m = new THREE.MeshBasicMaterial({ map: rgTex, color: 0x000000, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m);
         shadowQ = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.7), m); owned.push(shadowQ.geometry); shadowQ.rotation.x = -Math.PI / 2; shadowQ.renderOrder = 3; world.add(shadowQ); }
-      const p = wp54(PONTI.s, PONTI.d, 0.045); shadowQ.position.set(p[0], p[1], p[2]); shadowQ.rotation.z = faceOut(RG.s); shadowQ.material.opacity = 0.7 * Math.sqrt(Math.sin(Math.PI * u)); shadowQ.visible = true;
+      const p = wp54(PONTI.s, PONTI.d, gy54(PONTI.d) + 0.045); shadowQ.position.set(p[0], p[1], p[2]); shadowQ.rotation.z = faceOut(RG.s); shadowQ.material.opacity = 0.7 * Math.sqrt(Math.sin(Math.PI * u)); shadowQ.visible = true;
     }
     function rgFrame(t, dt) {
       if (!RG.on || RG.ended) return;
@@ -1156,7 +1167,7 @@
                     /* (R38 to R40: one entrance fired alone where he stands; the draw pinned; he and the nine put at a place of the road; the lens and the plan read) */
                     beat(name) { const Bt = BEATS[name]; if (!Bt) return Object.keys(BEATS); Bt.go(); return name; }, seed(n) { RG.seedPin = n == null ? null : +n; return RG.seedPin; },
                     go(s) { RG.s = s; RG.v = 0; folSet(LINE.back, s + 2.4, 1); leadSet(s, -1); for (const F of FOL) { const [x, z] = roadPos(F.s, F.d); put(F.P, x, z, faceOut(F.s), 0); } return s; },
-                    cam: () => [+RG.cy.x.toFixed(3), +RG.cp.x.toFixed(3), +RG.cz.x.toFixed(3)], plan: () => RG.plan.map(w => [w.st, +w.s.toFixed(1), w.name, w.side]),
+                    cam: () => [+RG.cy.x.toFixed(3), +RG.cp.x.toFixed(3), +RG.cz.x.toFixed(3)], RB, BN, plan: () => RG.plan.map(w => [w.st, +w.s.toFixed(1), w.name, w.side]),
                     eyes(down) { RG.held = !!down; RG.downK = down ? 1 : 0; return RG.downK; }, people: () => ({ SOLDIERS, PONTI, LADY, POCONGS }), RW, RG };
     /* THE GAME BEGUN: at the stretch the mark names (a Continue, a Retry: `st2,bk1` is the third stretch with one of the
        nine stopped; none: the stair's foot), the lamps as that stretch finds them, the nine behind him. Before the
