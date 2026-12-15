@@ -6055,6 +6055,29 @@
         for (let i = 0; i < 70; i++) { const sx = r() * W, L = 6 + r() * (fh * 0.3); const g = x.createLinearGradient(0, y0 + fh * 0.72, 0, y0 + fh * 0.72 + L); g.addColorStop(0, `rgba(46,42,34,${0.1 + r() * 0.14})`); g.addColorStop(1, 'rgba(46,42,34,0)'); x.fillStyle = g; x.fillRect(sx, y0 + fh * 0.72, 2 + r() * 6, L); } }
       return c;
     }
+    /* ITS TWO END WALLS (13.5 m deep by 13.2 m to the parapet's top: CP5.3, build 85's car park picture, where the end stood
+       as a black slab with nothing on it): the same tired render; the colour band at each floor's parapet carried round the
+       corner; at each floor by the corridor a small window and the corridor's own end, its tube lit; the end flat's two
+       windows a floor further back, two of them awake; a rainwater pipe; at the foot the covered way's dark end */
+    function wBlockEnd54(seed) {
+      const W = 512, H = 512, [c, x] = wCanvas(W, H), r = rng(seed), pu = W / 13.5, pv = H / 13.2, Y = (y) => H - y * pv;
+      x.fillStyle = '#cdc6b4'; x.fillRect(0, 0, W, H); wSpots(x, W, H, r, 140, 0.035, 8, 50);
+      for (let i = 0; i < 40; i++) { const sx = r() * W, L = 30 + r() * 160, y0 = Y(3.6 + Math.floor(r() * 3) * 2.9 + 2.0); const g = x.createLinearGradient(0, y0, 0, y0 + L);
+        g.addColorStop(0, `rgba(46,42,34,${0.08 + r() * 0.14})`); g.addColorStop(1, 'rgba(46,42,34,0)'); x.fillStyle = g; x.fillRect(sx, y0, 2 + r() * 6, L); }
+      for (let f = 0; f < 3; f++) { const yb = 3.6 + f * 2.9;
+        x.fillStyle = '#5d7f84'; x.fillRect(0, Y(yb + 2.0), W, 0.2 * pv);                                   // the band, carried round
+        x.fillStyle = '#0d0e11'; x.fillRect(0, Y(yb + 1.95), 1.9 * pu, 1.6 * pv);                           // the corridor's end, open
+        x.fillStyle = 'rgba(240,248,240,1)'; x.fillRect(0.3 * pu, Y(yb + 1.9), 1.2 * pu, 3);                // its tube
+        { const g = x.createLinearGradient(0, Y(yb + 1.9), 0, Y(yb + 0.3)); g.addColorStop(0, 'rgba(226,236,224,0.45)'); g.addColorStop(1, 'rgba(226,236,224,0)'); x.fillStyle = g; x.fillRect(0, Y(yb + 1.9), 1.9 * pu, 1.6 * pv); }
+        for (const [u, w] of [[3.2, 1.0], [7.4, 1.4], [10.2, 1.4]]) { const awake = (f === 1 && u > 7) || (f === 2 && u === 3.2);
+          x.fillStyle = awake ? 'rgba(255,214,150,0.92)' : '#15171b'; x.fillRect(u * pu, Y(yb + 1.75), w * pu, 1.1 * pv);
+          x.fillStyle = 'rgba(70,72,78,0.6)'; for (let k = 0; k < 5; k++) x.fillRect(u * pu, Y(yb + 1.7) + k * 0.2 * pv, w * pu, 1.5);
+          x.fillStyle = '#c4bdab'; x.fillRect(u * pu - 3, Y(yb + 0.6), w * pu + 6, 4); } }
+      x.fillStyle = '#0b0c0f'; x.fillRect(0, Y(3.5), 2.5 * pu, 3.5 * pv);                                    // the covered way's end
+      x.fillStyle = '#c9c2b0'; x.fillRect(2.5 * pu, Y(3.6), W - 2.5 * pu, 0.25 * pv);
+      { const px = 12.6 * pu; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 6, H); x.fillStyle = 'rgba(40,38,34,0.14)'; x.fillRect(px - 8, 0, 22, H); }
+      return c;
+    }
     /* ITS LIGHTS, on clear glass, laid a hand before the wall: a tube in the corridor's ceiling at most doors (a corridor
        at night is a dotted line of them), the wash each throws down the wall behind it, and a few flats still awake */
     function wBlockLit54(seed) {
@@ -6114,7 +6137,7 @@
       const mBeam = lit({ map: wPic(wWeather('#cfc8b4', 54306), 3.0, 3.0), roughness: 0.9 }, 0.4, 0.5);
       const mUpper = lit({ map: wPic(wUpper54(54307), 4.0, 2.0), roughness: 0.9 }, 0.34, 0.5);
       const mSideWall = night(M({ map: wPic(wUpper54(54308), 4.0, 2.0), roughness: 0.9 }), 0.5);
-      const mFascia = night(M({ color: 0x1f4a36, roughness: 0.7 }), 0.7);
+      const mFascia = night(M({ color: 0x2e6a4a, roughness: 0.6 }), 0.95);
       const mGrating = night(M({ map: wPic(wGrating54(), 1.2, 0.3), roughness: 0.6, metalness: 0.4 }), 0.8);
       const mTop = lit({ map: wPic(wTableTop54(54309), 1.07, 1.07), roughness: 0.4 }, 0.5, 0.55);
       const mSteel = lit({ color: 0x8e9296, roughness: 0.35, metalness: 0.7 }, 0.16, 1);
@@ -6193,7 +6216,8 @@
       for (const [za, ya, zb, yb] of [[H.eaveZ, H.eaveY, ZR, H.ridgeY], [ZR, H.ridgeY, ZB, H.eaveY]]) {
         orientQ(mRoofTop, [XL, ya + 0.07, za], [XR, ya + 0.07, za], [XR, yb + 0.07, zb], [XL, yb + 0.07, zb], true);
         quad(mDeck, [XR, ya, za], [XL, ya, za], [XL, yb, zb], [XR, yb, zb], 0, za); }
-      vquadZ(mFascia, H.eaveZ, XL, XR, H.eaveY - 0.16, H.eaveY + 0.09, -1);                       // the front eave's board
+      vquadZ(mFascia, H.eaveZ, XL, XR, H.eaveY - 0.34, H.eaveY + 0.12, -1);                       // the front eave's board, the hall's green
+      glow((H.x0 + H.x1) / 2, H.eaveY - 0.5, H.eaveZ + 0.3, 6.0, 0xe8f0e4, 0.06, 'tubes', gV);       // (the tubes' light up under it)
       for (const [X, f] of [[XR, 1], [XL, -1]]) {                                                 // the two gable verges' boards, and the gables
         for (const [za, ya, zb, yb] of [[H.eaveZ, H.eaveY, ZR, H.ridgeY], [ZR, H.ridgeY, ZB, H.eaveY]]) {
           const a = [X, ya - 0.16, za], b = [X, yb - 0.16, zb], c = [X, yb + 0.09, zb], d = [X, ya + 0.09, za];
@@ -6220,7 +6244,10 @@
           for (const e of [-0.5, 0.5]) bar(mPostV, [x + e, y + 0.06, z], [x + e, yUnder(z) - 0.02, z], 0.006, 4);
           glow(x, y - 0.03, z, 1.5, 0xe6f2ff, 0.42, 'tubes', gV); }
         for (const bx of bays) pool(bx, 0.03, H.z0 + 3.4, 6.4, 8.4, 0xeaf2ff, 0.2, { look: 'tubes', parent: gV });
-        pool((H.x0 + H.x1) / 2, 0.03, H.z0 - 3.2, 26, 9, 0xf2ecd8, 0.2, { look: 'tubes', parent: gV });      // out over the forecourt
+        pool((H.x0 + H.x1) / 2, 0.03, H.z0 - 3.2, 26, 9, 0xf2ecd8, 0.38, { look: 'tubes', parent: gV });     // out over the forecourt
+        /* (CP5.3, build 85's pictures: the pavers before the hall lit evenly, as if nothing in the hall were on: its tubes throw
+           a bright apron a few metres out from its front, the strongest at its edge) */
+        pool((H.x0 + H.x1) / 2, 0.035, H.z0 - 1.6, 24, 4.2, 0xf4f0e2, 0.32, { look: 'tubes', parent: gV });
         pool(H.x1 + 3.6, RY54 + 0.03, H.z0 + 3.4, 7, 11, 0xf2ecd8, 0.14, { look: 'tubes', parent: gV }); }   // and over the road beside it
       /* ---- THE TABLES: a round fixed table and its four stools, as every centre has them, in two rows of seven; two
          more out on the forecourt */
@@ -6329,7 +6356,10 @@
         for (let x = X0; x <= X1 + 1e-6; x += 3.8) boxW(mBlockPlain, x, G0 / 2, ZF + 0.2, 0.4, G0, 0.4, 2 | 4 | 8);
         quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); quadUV(mBlockLit, [X1, G0, ZF - 0.05], [X0, G0, ZF - 0.05], [X0, TOP, ZF - 0.05], [X1, TOP, ZF - 0.05]);
         vquadZ(mBlockPlain, ZF, X0, X1, TOP, TOP + 0.9, -1);                                                                       // the parapet
-        vquadX(mBlockPlain, X0, ZF, 154, 0, TOP + 0.9, -1); vquadX(mBlockPlain, X1, ZF, 154, 0, TOP + 0.9, 1);
+        /* (its two ends painted, CP5.3: each the picture above, the corridor's end at the street side) */
+        { const mEndB = night(M({ map: wPic(wBlockEnd54(54331), 1, 1), roughness: 0.9, side: THREE.DoubleSide }), 0.42);
+          quadUV(mEndB, [X0, 0, ZF], [X0, 0, 154.6], [X0, TOP + 0.9, 154.6], [X0, TOP + 0.9, ZF]);
+          quadUV(mEndB, [X1, 0, ZF], [X1, 0, 154.6], [X1, TOP + 0.9, 154.6], [X1, TOP + 0.9, ZF]); }
         floor(mRoofTop, X0, ZF, X1, 154, TOP + 0.9);
         /* the open shops' light out on the way and the pavement before them */
         for (let b = 0; b < 20; b++) if (SHOPS54[b][2]) { const x = X1 - (b + 0.5) * 3.8; pool(x, 0.03, 140.6, 5, 6, 0xeef4e2, 0.3, { look: 'tubes', parent: gV }); glow(x, 1.9, ZS - 0.4, 3.4, 0xe8f2dc, 0.2, 'tubes', gV); }
