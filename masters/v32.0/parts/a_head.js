@@ -266,6 +266,7 @@
       rgBlowCall: 'BLOW.', rgKeepCall: 'KEEP MOVING.', rgLookCall: 'EYES DOWN!', rgChantBtn: 'CHANT ALOUD', rgChantCall: 'CHANT!',
       rgSeen: 'It saw you.', rgLookOff: 'It looked away.',
       rgBroke: '{who} cannot go on.', rgBack: '{who} is walking again.',
+      rgSteady: 'They chant with you. You steady.',
       rgRank: 'ROAD CLEARED · {r}',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',

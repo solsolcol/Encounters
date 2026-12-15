@@ -488,6 +488,7 @@
       rgBlowCall: 'BLOW.', rgKeepCall: 'KEEP MOVING.', rgLookCall: 'EYES DOWN!', rgChantBtn: 'CHANT ALOUD', rgChantCall: 'CHANT!',
       rgSeen: 'It saw you.', rgLookOff: 'It looked away.',
       rgBroke: '{who} cannot go on.', rgBack: '{who} is walking again.',
+      rgSteady: 'They chant with you. You steady.',
       rgRank: 'ROAD CLEARED · {r}',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
@@ -8437,7 +8438,11 @@
        under 0.79. So the breath itself is dearer: one comes back in 0.4 s of his eyes down (0.3), and what he lets past while
        they are down costs the nine 0.22 (0.18). The tracker's M6b.5b) */
     const RN = { drain: 0.024, through: 0.22, clear: 0.03, perfect: 0.06, hit: 0.10, stretch: 0.15, breakTo: 0.5, maxBroken: 4, faintAt: 4,
-                 lookWarn: 1.25, lookWarnFast: 0.62, lookHold: 0.7, lookSanity: -12, lookNerve: 0.2,
+                 /* (15 Dec 2026, the tree fight's first play-throughs: the player's hands here answer 0.75 s after a thing shows
+                    (its 0.35 s and this box's own lag: an ordinary person's time); EVERY fast look landed on it, five in a fight,
+                    12 Sanity each, and six of its seven hits were looks. A fast look now warns for 0.85 s (0.62): still half a
+                    second less than a slow one (R30), and it can be met; a look that lands costs 10, as a hit does) */
+                 lookWarn: 1.25, lookWarnFast: 0.85, lookHold: 0.7, lookSanity: -10, lookNerve: 0.2,
                  chantPer: 0.07, chantPerfect: 0.14, glance: 1.5, glanceYaw: 2.5, hurry: 1.65 };
     const RST = [RS.stair - 5, RS.lampLast + 5.5, 236.5, 212, 178, RS.tree + 7];
     const NINE54 = ['Mei Ling', 'Uncle Benny', 'Auntie Rose', 'Jason'];        // who stops, in this order, by the names the player was told
@@ -9170,7 +9175,14 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        over his shoulder at the nine, and THE GAME'S PLACE KEPT: the mark says which stretch is next and how many of the
        nine have stopped, and the run is held as it stands (kit.losePoint), so a loss begins that stretch again */
     function stretchBegin(k) { RG.stg = k; RG.stDone = false; RG.called = false; RG.stClears = 0; RG.stHits = 0; RG.stThrough = 0; RG.stBroken = 0; }
-    function rgCheckpoint(k) { play.found = new Set((k > 0 ? ['st' + k] : []).concat(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : [])); saveMark(); if (kit && kit.losePoint) kit.losePoint(); }
+    /* THE NINE STEADY HIM where the run is held (15 Dec 2026). A loss begins the stretch again AS IT STOOD (the plan's 9.3.1): a slow
+       player reached the fourth stretch with Sanity 40 (build 54), and one who reaches a held place with almost none would begin it
+       again and again with almost none: nothing soft-locks (v7.4). So before the run is held his Sanity is brought up to a floor:
+       45 on the road, 60 at the tree (its fight takes more). Said on the screen in plain words; never a gift over the floor */
+    function rgSteady(min) { const san = kit && kit.stat ? kit.stat('sanity') : 100; if (!Number.isFinite(san) || san >= min) return;
+      if (kit && kit.award) kit.award('sanity', min - san);          // (a gain: nothing of a minigame's price, which a worn amulet would halve)
+      if (kit && kit.pop) kit.pop(W.rgSteady, { screen: { sx: 0.5, sy: 0.42 }, tone: 'gold', secs: 2.0, key: 'nine54' }); }
+    function rgCheckpoint(k) { rgSteady(45); play.found = new Set((k > 0 ? ['st' + k] : []).concat(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : [])); saveMark(); if (kit && kit.losePoint) kit.losePoint(); }
     function stretchDone() { RG.stDone = true;
       const cost = RG.stHits + RG.stBroken + (RG.stThrough >= 2 ? 1 : 0), r = ['S', 'A', 'B', 'C'][Math.min(3, cost)]; RG.ranks.push(r);
       rgNerve(RN.stretch); RG.glanceT = RG.t + 0.5;
@@ -9575,7 +9587,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (let k = 0; k <= NS; k++) { strandAt(S, (k / NS) * has, q); _sp[k * 3] = q[0]; _sp[k * 3 + 1] = q[1]; _sp[k * 3 + 2] = q[2]; }
       for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
         const dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], cx = cam.x - _sp[k * 3], cy = cam.y - _sp[k * 3 + 1], cz = cam.z - _sp[k * 3 + 2];
-        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = (tight ? 0.032 : 0.024) * (1 - 0.45 * (k / NS)); sx *= w / sl; sy *= w / sl; sz *= w / sl;
+        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = (tight ? 0.07 : 0.055) * (1 - 0.5 * (k / NS));     /* (15 Dec 2026: at 0.024 to 0.032 a strand was two pixels of a phone's picture: the fight's main thing, hardly drawn) */ sx *= w / sl; sy *= w / sl; sz *= w / sl;
         pos[k * 6] = _sp[k * 3] - sx; pos[k * 6 + 1] = _sp[k * 3 + 1] - sy; pos[k * 6 + 2] = _sp[k * 3 + 2] - sz; pos[k * 6 + 3] = _sp[k * 3] + sx; pos[k * 6 + 4] = _sp[k * 3 + 1] + sy; pos[k * 6 + 5] = _sp[k * 3 + 2] + sz; }
       S.geo.attributes.position.needsUpdate = true;
     }
@@ -9612,7 +9624,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const run = play.run;
       /* (a Continue lands under the card: asked again on the chapter's clock until play has him) */
       const open = () => { if (!live(run) || !RB.on) return; if (getState() !== 'play') { after(0.1, open); return; }
-        if (kit && kit.losePoint) kit.losePoint();
+        rgSteady(60); if (kit && kit.losePoint) kit.losePoint();
         const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', icon: 'eye', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
         if (!ok) { console.warn('e5c4: the rails would not open under the tree (state ' + getState() + ')'); RG.on = false; RB.on = false; turnBegin(); return; }
         play.busy = false; rgCall(W.rgBlowCall); };
