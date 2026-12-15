@@ -29,6 +29,21 @@ TAG = {
  'zv54i6': 'calm', 'js54i1': 'bored', 'ly54i1': 'stern', 'ml54i1': 'curious', 'zv54i7': 'calm', 'rs54i2': 'uneasy', 'zv54i8': 'uneasy', 'zv54i9': 'tense', 'zv54i10': 'tense',
  'js54f1': 'disappointed', 'rs54f1': 'uneasy', 'bn54f1': 'nostalgic', 'ml54f1': 'curious', 'zv54f1': 'firm', 'js54f2': 'playful', 'ly54f1': 'angry', 'zv54f2': 'stern', 'zv54f3': 'calm', 'js54f3': 'disappointed',
  'ds54f1': 'relieved', 'zv54f4': 'firm', 'ry54t1': 'dazed', 'zv54t1': 'grave',
+ # THE ENDINGS AND THE CARDS (15 Dec 2026, read one by one against the plan's 11; R37 defaults, on the sheet for him to change)
+ 'zv54A': 'calm', 'zv54B': 'regretful', 'zv54C': 'regretful', 'zv54D': 'ashamed',
+ 'zv54A1': 'firm', 'ry54A1': 'dazed', 'zv54A2': 'firm', 'ds54A1': 'nervous', 'js54A1': 'secretive', 'zv54A3': 'firm', 'zv54A4': 'reflective',
+ 'ly54A1': 'worried', 'ry54A2': 'shaken', 'zv54A5': 'reassuring', 'zv54A6': 'reflective', 'ly54A2': 'worried', 'zv54A7': 'concerned', 'ry54A3': 'tired',
+ 'zv54A8': 'firm', 'zv54A9': 'reflective', 'ry54A4': 'hesitant', 'zv54A10': 'gentle', 'ry54A5': 'curious', 'zv54A11': 'calm', 'ry54A6': 'puzzled',
+ 'zv54A12': 'thoughtful', 'ry54A7': 'grateful', 'ly54A3': 'grateful', 'zv54A13': 'reflective', 'zv54A14': 'calm',
+ 'zv54B1': 'commanding', 'ry54B1': 'dazed', 'zv54B2': 'relieved', 'rs54B1': 'uneasy', 'ml54B1': 'curious', 'js54B1': 'eager', 'zv54B3': 'alarmed',
+ 'zv54B4': 'urgent', 'rs54B2': 'shaken', 'bn54B1': 'shaken', 'zv54B5': 'firm', 'ly54B1': 'worried', 'rs54B3': 'tired', 'zv54B6': 'concerned',
+ 'ly54B2': 'puzzled', 'zv54B7': 'regretful', 'zv54B8': 'regretful', 'zv54B9': 'reflective', 'zv54B10': 'regretful',
+ 'zv54C1': 'curious', 'ry54C1': 'entranced', 'js54C1': 'eager', 'ly54C1': 'alarmed', 'zv54C2': 'curious', 'ry54C2': 'entranced', 'ry54C3': 'frightened',
+ 'zv54C3': 'urgent', 'zv54C4': 'regretful', 'js54C2': 'disappointed', 'ml54C1': 'uneasy', 'rs54C1': 'frightened', 'zv54C5': 'troubled',
+ 'ly54C2': 'frightened', 'zv54C6': 'urgent', 'zv54C7': 'gentle', 'ry54C4': 'tired', 'zv54C8': 'reflective', 'zv54C9': 'regretful',
+ 'zv54D1': 'confident', 'js54D1': 'smug', 'bn54D1': 'relieved', 'ry54D1': 'desperate', 'ry54D2': 'terrified', 'rs54D1': 'screaming', 'zv54D2': 'urgent',
+ 'js54D2': 'frantic', 'zv54D3': 'regretful', 'ly54D1': 'sad', 'zv54D4': 'ashamed', 'ly54D2': 'sad', 'zv54D5': 'tired', 'zv54D6': 'weary',
+ 'ry54D3': 'guilty', 'zv54D7': 'remorseful', 'zv54D8': 'reflective', 'zv54D9': 'regretful',
 }
 POOL = {'seePocong': 'grim', 'seeSoldier': 'grim', 'seePonti': 'wary', 'seeLady': 'wary', 'tell': 'tense', 'clear': 'firm', 'perfect': 'relieved', 'hit': 'shaken', 'down': 'calm', 'nine': 'firm',
         'stopMl': 'urgent', 'stopBn': 'urgent', 'stopRs': 'urgent', 'back': 'reassuring', 'lowS': 'strained', 'lowN': 'worried', 'nobreath': 'strained', 'chantUp': 'commanding', 'fake': 'calm',
@@ -53,6 +68,7 @@ BY_TEXT = {"Namo tassa... namo tassa... aiyah, what comes next.": 'nervous', "My
 # know a person by), similarity 0.9. Three takes of each, picked by its measured strain (tools/crystrain.py), never by the
 # tighter read (CLAUDE.md, v31.0 R57).
 CRY = {'ugh', 'gasp', 'faint', 'cryNine'}
+CRY_KEYS = {'rs54D1'}                  # (a cry of the endings, not of a pool: Auntie Rose's scream as the phone hits the road in D)
 BY_TEXT.update({'Aaah!': 'screaming', 'Aiyoh!': 'shocked', 'Wah!': 'shocked', 'Aiyah!': 'shocked', 'Wah lau!': 'shocked'})
 def main(ats):
     S = json.load(open(SCRIPT, encoding='utf-8'))
@@ -63,7 +79,7 @@ def main(ats):
         tag = TAG.get(k) or BY_TEXT.get(r['text']) or POOL.get(r.get('pool', ''))
         if not tag: sys.exit('prompts: %s (%s) has no tag' % (k, r.get('pool', r['at'])))
         voice, model, st = CAST[who]
-        if r.get('pool') in CRY: model, st = 'eleven_v4', (None if who == 'zv' else (0.5, 0.9))
+        if r.get('pool') in CRY or k in CRY_KEYS: model, st = 'eleven_v4', (None if who == 'zv' else (0.5, 0.9))
         row = {'who': who, 'voice': voice, 'model': model, 'prompt': '[%s] %s' % (tag, text), 'say': text}
         if st: row['settings'] = {'stability': st[0], 'similarity': st[1]}
         out[k] = row

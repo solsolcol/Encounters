@@ -2345,5 +2345,767 @@
   "model": "eleven_v3",
   "prompt": "[uneasy] I counted them into the light. Eight. Ryan was not there.",
   "say": "I counted them into the light. Eight. Ryan was not there."
+ },
+ "zv54A": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] I told him: don't look, just walk. And we left.",
+  "say": "I told him: don't look, just walk. And we left."
+ },
+ "zv54B": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I stopped to help him, under the very thing he was staring at.",
+  "say": "I stopped to help him, under the very thing he was staring at."
+ },
+ "zv54C": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I asked him what he saw. Then everyone wanted to see it.",
+  "say": "I asked him what he saw. Then everyone wanted to see it."
+ },
+ "zv54D": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[ashamed] I told them it was nothing, and pointed ten torches at it.",
+  "say": "I told them it was nothing, and pointed ten torches at it."
+ },
+ "zv54A1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Don't look. Just walk.",
+  "say": "Don't look. Just walk."
+ },
+ "ry54A1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] But it's—",
+  "say": "But it's—",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Ryan. Look at me. Walk.",
+  "say": "Ryan. Look at me. Walk."
+ },
+ "ds54A1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[nervous] Come, come. Don't see. I also don't see.",
+  "say": "Come, come. Don't see. I also don't see.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54A1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[secretive] Brother. What was it? You saw?",
+  "say": "Brother. What was it? You saw?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Walk first.",
+  "say": "Walk first."
+ },
+ "zv54A4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] We did not approach it. We did not call out to it. We did not investigate. And most importantly, we left.",
+  "say": "We did not approach it. We did not call out to it. We did not investigate. And most importantly, we left."
+ },
+ "ly54A1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[worried] Ryan. You okay?",
+  "say": "Ryan. You okay?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54A2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[shaken] Okay. A bit cold only.",
+  "say": "Okay. A bit cold only.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] Everybody go home. Drink something hot. Anything not right tonight, you call me.",
+  "say": "Everybody go home. Drink something hot. Anything not right tonight, you call me."
+ },
+ "zv54A6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] The next morning that same devotee developed a high fever and contacted me.",
+  "say": "The next morning that same devotee developed a high fever and contacted me."
+ },
+ "ly54A2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[worried] Brother, sorry, so early. Whole night he burning. I gave him medicine, never come down.",
+  "say": "Brother, sorry, so early. Whole night he burning. I gave him medicine, never come down.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[concerned] Come in. Ryan, you seen a doctor?",
+  "say": "Come in. Ryan, you seen a doctor?"
+ },
+ "ry54A3": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[tired] Not yet.",
+  "say": "Not yet.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] After this you go. Today. Fever never come down, you go back again.",
+  "say": "After this you go. Today. Fever never come down, you go back again."
+ },
+ "zv54A9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] I prepared holy water and bathed him with it, as part of the practice I had been taught.",
+  "say": "I prepared holy water and bathed him with it, as part of the practice I had been taught."
+ },
+ "ry54A4": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[hesitant] Brother. Last night. I really saw something.",
+  "say": "Brother. Last night. I really saw something.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[gentle] I know.",
+  "say": "I know."
+ },
+ "ry54A5": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[curious] What was it?",
+  "say": "What was it?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] I don't know. I didn't look.",
+  "say": "I don't know. I didn't look."
+ },
+ "ry54A6": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[puzzled] Then how you know to tell me don't look?",
+  "say": "Then how you know to tell me don't look?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[thoughtful] The chanting. It comes when a place is heavy. That's all it tells me.",
+  "say": "The chanting. It comes when a place is heavy. That's all it tells me."
+ },
+ "ry54A7": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[grateful] Thank you, Brother.",
+  "say": "Thank you, Brother.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54A3": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[grateful] Thank you, Brother. Come, Ryan. We go see doctor.",
+  "say": "Thank you, Brother. Come, Ryan. We go see doctor.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54A13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] Afterwards he recovered. Whether every physical symptom is spiritual should never be assumed. But the timing of it left a strong impression on me.",
+  "say": "Afterwards he recovered. Whether every physical symptom is spiritual should never be assumed. But the timing of it left a strong impression on me."
+ },
+ "zv54A14": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Sensitivity gives you the signal. Cultivation gives you the translator. Wisdom tells you how to use it.",
+  "say": "Sensitivity gives you the signal. Cultivation gives you the translator. Wisdom tells you how to use it."
+ },
+ "zv54B1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[commanding] Everybody stop. Stay where you are.",
+  "say": "Everybody stop. Stay where you are."
+ },
+ "ry54B1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] ...Brother?",
+  "say": "...Brother?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54B2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[relieved] It worked. He came back to himself.",
+  "say": "It worked. He came back to himself."
+ },
+ "rs54B1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] What is it? What's up there?",
+  "say": "What is it? What's up there?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54B1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[curious] Got something ah?",
+  "say": "Got something ah?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54B1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[eager] Where? Where?",
+  "say": "Where? Where?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54B3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[alarmed] I was seeing to one of them. The other eight were standing under it, looking up.",
+  "say": "I was seeing to one of them. The other eight were standing under it, looking up."
+ },
+ "zv54B4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Don't look up. Nobody look up. Walk. Now.",
+  "say": "Don't look up. Nobody look up. Walk. Now."
+ },
+ "rs54B2": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[shaken] Tonight I cannot sleep already.",
+  "say": "Tonight I cannot sleep already.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54B1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[shaken] Brother, what was that just now?",
+  "say": "Brother, what was that just now?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54B5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Go home first.",
+  "say": "Go home first."
+ },
+ "ly54B1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[worried] Brother. Whole night he burning.",
+  "say": "Brother. Whole night he burning.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54B3": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[tired] I also. Headache, never sleep. I follow them come.",
+  "say": "I also. Headache, never sleep. I follow them come.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54B6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[concerned] Come in, both of you. Seen a doctor? No? After this, you go. Both.",
+  "say": "Come in, both of you. Seen a doctor? No? After this, you go. Both."
+ },
+ "ly54B2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[puzzled] Brother, last night you already chanted for him what. Why still fever?",
+  "say": "Brother, last night you already chanted for him what. Why still fever?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54B7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] Because I did it there. Under it, with everybody watching. I should have got all of you out first.",
+  "say": "Because I did it there. Under it, with everybody watching. I should have got all of you out first."
+ },
+ "zv54B8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I was not wrong to help him. I was wrong to do it under that tree, with nine people standing round us. Next time we walk away first, and I see to the person after.",
+  "say": "I was not wrong to help him. I was wrong to do it under that tree, with nine people standing round us. Next time we walk away first, and I see to the person after."
+ },
+ "zv54B9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] And most importantly, we left.",
+  "say": "And most importantly, we left."
+ },
+ "zv54B10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] That night, we did not leave soon enough.",
+  "say": "That night, we did not leave soon enough."
+ },
+ "zv54C1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[curious] Ryan. What do you see?",
+  "say": "Ryan. What do you see?"
+ },
+ "ry54C1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[entranced] There. On the big branch. Like somebody sitting.",
+  "say": "There. On the big branch. Like somebody sitting.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54C1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[eager] Where? Which branch?",
+  "say": "Where? Which branch?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54C1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Jason, don't—",
+  "say": "Jason, don't—",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54C2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[curious] Sitting how?",
+  "say": "Sitting how?"
+ },
+ "ry54C2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[entranced] Legs hanging down. Long. I don't know what. The head is like this.",
+  "say": "Legs hanging down. Long. I don't know what. The head is like this.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54C3": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[frightened] It's looking at me.",
+  "say": "It's looking at me.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54C3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Enough. Stop. Don't say anymore. Eyes down. Everybody walk.",
+  "say": "Enough. Stop. Don't say anymore. Eyes down. Everybody walk."
+ },
+ "zv54C4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I had asked him to describe it. With every word, all of them looked harder. So did I.",
+  "say": "I had asked him to describe it. With every word, all of them looked harder. So did I."
+ },
+ "js54C2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[disappointed] I didn't see anything. You all saw?",
+  "say": "I didn't see anything. You all saw?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54C1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] I think I saw the legs.",
+  "say": "I think I saw the legs.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54C1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[frightened] I saw the hair.",
+  "say": "I saw the hair.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54C5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[troubled] Mei Ling and Auntie Rose had not seen anything. They had only heard Ryan. Now both of them could tell me what it looked like.",
+  "say": "Mei Ling and Auntie Rose had not seen anything. They had only heard Ryan. Now both of them could tell me what it looked like."
+ },
+ "ly54C2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Whole night he keep saying 'it's looking at me'. I very scared, Brother.",
+  "say": "Whole night he keep saying 'it's looking at me'. I very scared, Brother.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54C6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Bring him in. Doctor after this. Today.",
+  "say": "Bring him in. Doctor after this. Today."
+ },
+ "zv54C7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[gentle] Ryan. Last night I asked you what you saw. I should not have asked. Next time you see something like that, you don't tell anybody what it looks like. Not even me. You walk.",
+  "say": "Ryan. Last night I asked you what you saw. I should not have asked. Next time you see something like that, you don't tell anybody what it looks like. Not even me. You walk."
+ },
+ "ry54C4": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[tired] Okay, Brother.",
+  "say": "Okay, Brother.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54C8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] If you encounter something you cannot explain, you do not need to acknowledge it.",
+  "say": "If you encounter something you cannot explain, you do not need to acknowledge it."
+ },
+ "zv54C9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I had always known that about staring and pointing. I had not thought that asking a question was the same thing.",
+  "say": "I had always known that about staring and pointing. I had not thought that asking a question was the same thing."
+ },
+ "zv54D1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[confident] It's a tree. Everybody, torches. Shine up there and see for yourself.",
+  "say": "It's a tree. Everybody, torches. Shine up there and see for yourself."
+ },
+ "js54D1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[smug] See lah. Nothing.",
+  "say": "See lah. Nothing.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54D1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Ya, nothing what.",
+  "say": "Ya, nothing what.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54D1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[desperate] Why you all cannot see? It's right there.",
+  "say": "Why you all cannot see? It's right there.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54D2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[terrified] It's not sitting anymore.",
+  "say": "It's not sitting anymore.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54D1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[screaming] Aaah!",
+  "say": "Aaah!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "zv54D2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Torches down! Don't run! Walk!",
+  "say": "Torches down! Don't run! Walk!"
+ },
+ "js54D2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Uncle Benny! Come, come, I got you.",
+  "say": "Uncle Benny! Come, come, I got you.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54D3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I told them it was nothing. I did not know that. I only wanted them to stop being afraid.",
+  "say": "I told them it was nothing. I did not know that. I only wanted them to stop being afraid."
+ },
+ "ly54D1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[sad] Brother. Why you ask them to shine?",
+  "say": "Brother. Why you ask them to shine?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54D4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[ashamed] I wanted them not to be scared.",
+  "say": "I wanted them not to be scared."
+ },
+ "ly54D2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[sad] Now all scared.",
+  "say": "Now all scared.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54D5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] Seen a doctor? Go today.",
+  "say": "Seen a doctor? Go today."
+ },
+ "zv54D6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[weary] Four of them had a fever by morning. It took the whole day to see to all of them.",
+  "say": "Four of them had a fever by morning. It took the whole day to see to all of them."
+ },
+ "ry54D3": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[guilty] Brother. Is it my fault? I was the one who said it.",
+  "say": "Brother. Is it my fault? I was the one who said it.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54D7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[remorseful] No. You only saw it. I was the one who told ten people to point their lights at it.",
+  "say": "No. You only saw it. I was the one who told ten people to point their lights at it."
+ },
+ "zv54D8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] Don't stare. Don't point. Don't challenge it. Don't deliberately draw its attention. Respect what you understand, and respect what you don't.",
+  "say": "Don't stare. Don't point. Don't challenge it. Don't deliberately draw its attention. Respect what you understand, and respect what you don't."
+ },
+ "zv54D9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I had treated it as nothing because I could not see it.",
+  "say": "I had treated it as nothing because I could not see it."
  }
 }

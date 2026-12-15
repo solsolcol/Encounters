@@ -35,11 +35,35 @@ def make():
     print('plan written:', [len(p) for p in passes], 'lines a pass')
 
 
+def extend():
+    """THE ENDINGS' LINES (15 Dec 2026): every line of prompts.json no pass yet holds, laid over all 84 nodes in order, a pass
+    at a time; from pass 3 on each entry names its voice, model and settings, so a node may say anyone's line"""
+    D = json.load(open(PLAN)); planned = {q['key'] for p in D['passes'] for q in p}
+    voiced = {r['key'] for r in json.load(open(os.path.join(HERE, '..', 'script', 'lines.json'), encoding='utf-8'))['lines'] if r.get('secs')}
+    new = [k for k in P if k not in planned and k not in voiced]      # (the cries were said in a run of their own: voiced, never planned)
+    if not new: print('nothing new to plan'); return
+    # (each speaker's lines on its own nodes first; the seven's overflow on the seven's spare nodes of the same pass, every entry
+    #  naming its own settings; his never leave his own nodes, which never held settings)
+    left = {w: [k for k in new if P[k]['who'] == w] for w in SHARE}
+    while any(left.values()):
+        rows, spare = [], []
+        for w in SHARE:
+            mine = D['own'][w]; ks, left[w] = left[w][:len(mine)], left[w][len(mine):]
+            rows += [{'node': mine[j], 'key': k} for j, k in enumerate(ks)]
+            if w != 'zv': spare += mine[len(ks):]
+        for w in SHARE:
+            if w == 'zv': continue
+            while left[w] and spare: rows.append({'node': spare.pop(0), 'key': left[w].pop(0)})
+        D['passes'].append(rows)
+    json.dump(D, open(PLAN, 'w'), indent=1)
+    print('plan extended:', [len(p) for p in D['passes']], 'lines a pass;', len(new), 'new')
+
+
 def entries(ps, a, b):
     Q = json.load(open(PLAN))['passes'][ps][a:b]; out = []
     for q in Q:
         v = P[q['key']]; e = {'node_id': q['node']}
-        if ps == 0:
+        if ps == 0 or ps >= 3:
             e['model_id'] = v['model']; e['voice_id'] = v['voice']; e['label'] = 'line ' + v['who']
             if v.get('settings'): e['model_parameters'] = {'voice_settings': v['settings']}
         e['prompt'] = v['prompt']; out.append(e)
@@ -51,6 +75,7 @@ if __name__ == '__main__':
     if not a:
         if os.path.exists(PLAN): print('plan.json is there: kept', [len(p) for p in json.load(open(PLAN))['passes']])
         else: make()
+    elif a[0] == 'extend': extend()
     elif a[0] == 'nodes':
         Q = json.load(open(PLAN))['passes'][int(a[1])][int(a[2]):int(a[3])]; print(json.dumps([q['node'] for q in Q]))
     else: print(json.dumps(entries(int(a[0]), int(a[1]), int(a[2])), ensure_ascii=False))
