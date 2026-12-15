@@ -12,9 +12,9 @@ game's own clock. With the script (masters/v32.0/script/lines.json: who says eac
   - a line said twice inside 30 s (a bag that is too small for how often it is drawn)
   - any two lines whose lengths overlap (one voice at a time: v5.30) by more than 0.3 s; a cry is laid over on purpose
     (pools ugh, gasp, faint) and is counted apart
-A log entry is [the game's clock, key] or, since build 60, [the game's clock, key, the chapter's clock]: the game's
-clock slows in its slow motion while a voice plays on at its own pace, so lengths, gaps and repeats are measured on the
-chapter's clock where the log has it. An entry '-cut' is the line before it taken down at that moment (a look, a cry):
+A log entry is [the game's clock, key] or, since build 60, [the game's clock, key, the chapter's clock]. MEASURED ON THE
+GAME'S CLOCK (since build 61, the voice player is busy on it too: on a box or a phone under ten frames a second the game
+runs slower than the voices, and a fast phone's talk is what is judged); `--wall` measures on the chapter's clock. An entry '-cut' is the line before it taken down at that moment (a look, a cry):
 its length ends there.
 Exit 0 always: it reports, the reader judges (and writes what he changed and why into the tracker)."""
 import json, os, sys, collections
@@ -25,7 +25,7 @@ CRY = {'ugh', 'gasp', 'faint'}
 
 def read(path):
     D = json.load(open(path)); raw = D['log']
-    two = all(len(e) >= 3 for e in raw) and raw
+    two = WALL and all(len(e) >= 3 for e in raw) and raw
     ent = [(float(e[2]) if two else float(e[0]), e[1]) for e in raw]
     if not ent: print(path, ': nothing was said'); return
     cutAt = {}; log = []
@@ -63,4 +63,5 @@ def read(path):
             else: over.append('%s (%.1f s long, from %.1f) under %s at %.1f s' % (k, b - a, a - t0, k2, a2 - t0))
     print('  one voice at a time: %d overlaps of more than 0.3 s%s; a cry laid over a line %d times' % (len(over), (': ' + '; '.join(over[:8])) if over else '', laid))
 
-for p in sys.argv[1:]: read(p)
+WALL = '--wall' in sys.argv
+for p in [a for a in sys.argv[1:] if not a.startswith('--')]: read(p)

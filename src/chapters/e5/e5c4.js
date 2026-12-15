@@ -10354,7 +10354,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        · HE IS NOT A COMMENTATOR: each kind of remark has its own rest (VO_COOL), and when nothing has been said for a few
          seconds somebody says something (his word to the nine; a devotee's fear, more of it as their nerve falls).
        A stream of its own for every draw (v6.15): nothing of the game's stream is spent on a voice. */
-    const VO = { bag: {}, lastOf: {}, cool: {}, wait: [], pri: 0, lastWho: '', lastSaid: -9, gap: 3.5, seen: new Set(), lowS: 0, lowN: false, ryanAt: 0, nineAt: 0, rnd: 4177, on: false, n: 0, log: [], zvAt: -99 };
+    const VO = { bag: {}, lastOf: {}, cool: {}, wait: [], pri: 0, lastWho: '', lastSaid: -9, gap: 3.5, seen: new Set(), lowS: 0, lowN: false, ryanAt: 0, nineAt: 0, rnd: 4177, on: false, n: 0, log: [], zvAt: -99, busyTill: 0 };
     /* (each pool's rest, seconds of the game's clock. Build 59's tree fight, 57 s, read by tools/probes/e5c4said.py: the
        tree looked ten times and the look pool's three lines were said ten times; "One got past me" (a pool of one) three
        times. A look or a strand's pull still has its own sound and its own word on the screen when he says nothing) */
@@ -10364,7 +10364,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const VO_SEE = { pocong: 'seePocong', soldier: 'seeSoldier', pontianak: 'seePonti', redlady: 'seeLady' };
     const voRnd = () => ((VO.rnd = (VO.rnd * 9301 + 49297) % 233280) / 233280);
     function voReset(keepSeen) {
-      VO.bag = {}; VO.lastOf = {}; VO.cool = {}; VO.wait.length = 0; VO.pri = 0; VO.lastWho = ''; VO.lastSaid = -9; VO.gap = 3.5; VO.zvAt = -99; VO.lowS = 0; VO.lowN = false; VO.ryanAt = 0; VO.nineAt = 0; VO.on = true;
+      VO.bag = {}; VO.lastOf = {}; VO.cool = {}; VO.wait.length = 0; VO.pri = 0; VO.lastWho = ''; VO.lastSaid = -9; VO.gap = 3.5; VO.zvAt = -99; VO.busyTill = 0; VO.lowS = 0; VO.lowN = false; VO.ryanAt = 0; VO.nineAt = 0; VO.on = true;
       if (!keepSeen) VO.seen.clear();
     }
     function voStop() { VO.wait.length = 0; VO.on = false; }
@@ -10383,11 +10383,16 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (at < 0) return null;
       const k = b.splice(at, 1)[0]; VO.lastOf[pool] = k; return k;
     }
-    const voBusy = () => dayClock.t < speak.until || !!speak.pending || lineQ.length > 0;
+    /* BUSY ON BOTH CLOCKS: the voice's own (the chapter's, as every line's window) AND the game's. The game's clock is the
+       rails', a tenth of a second a drawn frame at most: on a phone that falls under ten frames a second (and on this
+       box, about one) the game runs slower than the voices do, and a player busy only on the voice's clock crowded three
+       lines into the game's second where a fast phone says one (build 59's tree fight: 39 lines in 57 s of the game,
+       where a phone would have said about thirteen). A line holds the game's clock for its own length too */
+    const voBusy = () => dayClock.t < speak.until || !!speak.pending || lineQ.length > 0 || RG.t < VO.busyTill;
     function voStart(key, pri) {
       const who = LINES[key][0], f = SPEAKER[who], P = f ? f() : null, pan = P && P.group && !P.hidden ? panTo(P.group.position.x, P.group.position.z) : 0;
       if (!sayLine(key, 1, null, pan)) return false;
-      VO.pri = pri; if (who !== 'zv') VO.lastWho = who; else VO.zvAt = dayClock.t; VO.lastSaid = RG.t; VO.gap = 3.0 + voRnd() * 2.4;
+      VO.pri = pri; if (who !== 'zv') VO.lastWho = who; else VO.zvAt = RG.t; VO.lastSaid = RG.t; VO.gap = 3.0 + voRnd() * 2.4; VO.busyTill = RG.t + (SECS[key] || 2.5) + 0.25;
       voLog(key);
       return true;
     }
@@ -10395,7 +10400,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        slow motion while a voice plays on at its own pace: lengths and gaps are measured on the chapter's (dayClock.t) */
     function voLog(key) { VO.n++; VO.log.push([+RG.t.toFixed(2), key, +dayClock.t.toFixed(2)]); if (VO.log.length > 600) VO.log.shift(); }
     /* A REMARK OF HIS (pri 1, a pool all his) WAITS until his last line began a few seconds ago (his share: build 59's tree
-       fight was 37 of his lines in 57 s against one of the nine's and one of Ryan's). Seconds of the chapter's clock */
+       fight was 37 of his lines in 57 s against one of the nine's and one of Ryan's). Seconds of the game's clock */
     const ZV_BUDGET = () => (RG.boss ? 5.5 : 3.0);
     const voHis = (pool) => !!POOLS[pool] && POOLS[pool].every(k => LINES[k] && LINES[k][0] === 'zv');
     /* SAY ONE OF A POOL. `pri` 1 a remark, 2 something he should hear, 3 what must be heard now; `wait` the seconds it
@@ -10404,10 +10409,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (!VO.on || !RG.on || RG.failed || RG.ended || !POOLS[pool]) return false;
       const pri = o.pri || 1, ck = o.cool || pool, cool = VO_COOL[ck];
       if (cool && VO.cool[ck] != null && RG.t - VO.cool[ck] < cool) return false;
-      if (pri < 2 && voHis(pool) && dayClock.t - VO.zvAt < ZV_BUDGET()) return false;
+      if (pri < 2 && voHis(pool) && RG.t - VO.zvAt < ZV_BUDGET()) return false;
       if (voBusy()) {
         /* (a line with no take yet has nothing to ramp down: its window is let go and its words taken off) */
-        if (pri >= 3 && VO.pri < 3 && !lineQ.length && !speak.pending) { if (cutLine(null)) { voLog('-cut'); VO.n--; } else { speak.voiceTo = dayClock.t; speak.until = dayClock.t; } if (kit && kit.captions) kit.captions(null); }
+        if (pri >= 3 && VO.pri < 3 && !lineQ.length && !speak.pending) { VO.busyTill = RG.t; if (cutLine(null)) { voLog('-cut'); VO.n--; } else { speak.voiceTo = dayClock.t; speak.until = dayClock.t; } if (kit && kit.captions) kit.captions(null); }
         else { if (o.wait > 0 && VO.wait.length < 3) VO.wait.push({ pool, o: Object.assign({}, o, { wait: 0 }), pri, till: RG.t + o.wait }); return false; }
       }
       const key = voPick(pool); if (!key) return false;
@@ -10435,10 +10440,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function voGrunt(pool) {
       if (!VO.on || !RG.on || RG.failed || RG.ended || !POOLS[pool]) return false;
       const key = voPick(pool); if (!key) return false;
-      if (cutLine('zv')) { voLog('-cut'); VO.n--; }
+      if (cutLine('zv')) { voLog('-cut'); VO.n--; VO.busyTill = RG.t; }
       if (!VOICED.has(key)) return false;
       if (worldSfx && !(soundOff && soundOff())) worldSfx(key, 1, 1, 0);
-      speak.voiceTo = Math.max(speak.voiceTo, dayClock.t + (SECS[key] || 1.0)); speak.until = Math.max(speak.until, speak.voiceTo + 0.15); heard.add(key);
+      speak.voiceTo = Math.max(speak.voiceTo, dayClock.t + (SECS[key] || 1.0)); speak.until = Math.max(speak.until, speak.voiceTo + 0.15); heard.add(key); VO.busyTill = Math.max(VO.busyTill, RG.t + (SECS[key] || 1.0) + 0.15);
       VO.pri = 3; VO.lastSaid = RG.t; voLog(key);
       return true;
     }
