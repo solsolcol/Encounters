@@ -1206,8 +1206,8 @@
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[worried] Those threads. They go all the way up into the tree.",
-  "say": "Those threads. They go all the way up into the tree."
+  "prompt": "[worried] Those lights. They are coming down from the tree, to him.",
+  "say": "Those lights. They are coming down from the tree, to him."
  },
  "zv54x3": {
   "who": "zv",
@@ -1269,8 +1269,8 @@
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[alarmed] Its hair. It is coming down the tree.",
-  "say": "Its hair. It is coming down the tree."
+  "prompt": "[alarmed] Now it is coming along the ground. Towards us.",
+  "say": "Now it is coming along the ground. Towards us."
  },
  "zv54x12": {
   "who": "zv",

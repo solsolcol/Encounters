@@ -228,7 +228,7 @@
         const tk = T.zv54A2 != null ? smo(c01((t - T.zv54A2 - 0.6) / 1.0)) : 0, ry = R.ry + angTo(R.ry, faceOut(RS.ryan)) * tk;
         standF(P, R.x, R.z, ry, t); return;
       }
-      const e = smo(c01((WLK.pos - 0.02) / 0.16)), sZ = wkS(), s = lp(RS.ryan, sZ - 0.45, e), d = lp(STATION.turn.ryan.d, -0.75, e), [x, z] = roadPos(s, d);
+      const e = smo(c01((WLK.pos - 0.02) / 0.16)), sZ = wkS(), s = lp(RS.ryan, sZ + 0.3, e), d = lp(STATION.turn.ryan.d, -0.95, e), [x, z] = roadPos(s, d);
       const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
       P.hidden = false; put(P, x, z, faceOut(s), 0); if (P.ready) P.group.visible = true;
       if (P.acts && tk && P.acts[tk] && P.acts[rest]) pose(P, tk, WLK.rDist / pace, true, rest, 1 - WLK.rMove, t % 4);
@@ -271,7 +271,7 @@
     /* the hold's event, asked for by y_endings.js at @hold (its words the sheet's: a_head.js W.walk*) */
     function walkAOpts() {
       const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      return { kind: 'yield', label: W.walkLabel, brief: finger ? W.walkTouch : W.walkKey, demo: 'press', fill: WLKP.fill, back: 0.35, auto: false,
+      return { kind: 'yield', label: W.walkLabel, prompt: W.walkPrompt, brief: finger ? W.walkTouch : W.walkKey, demo: 'press', fill: WLKP.fill, back: 0.35, auto: false,
                at: () => { const s = wkS() - 1.6, [x, z] = roadPos(s, lp(WLKP.d0, WLKP.d1, smo(wkU()))); return { x, y: 0.35, z }; },
                onHold: wkHold };
     }
@@ -306,8 +306,15 @@
       const others = LINE.back.filter(n => n !== 'ryan'), ring = {};
       /* the ring: round the two of them on the village side and both sides (never between them and the tree) */
       const order = ['lily', 'jason', 'rose', 'meiling', 'benny', 'desmond', 'ravi', 'mala'];
+      /* (R55, 15 Dec 2026, his picture: Auntie Rose's place in the ring was behind the bus shelter's perforated back panel and
+         she was seen through it, half there. NOBODY STANDS IN THE SHELTER OR BEHIND IT: its whole footprint, and the space
+         behind its back panel a person can be seen through, is kept clear; a place in it is moved past the shelter's nearer
+         end along the road. The shelter's own place and turn, as b_xroad.js puts it) */
+      const [shX, shZ] = roadPos(RS.bus, 1.95), shR = faceIn(RS.bus) - Math.PI / 2, shC = Math.cos(shR), shS = Math.sin(shR);
+      const clearOfShelter = (x, z) => { const dx = x - shX, dz = z - shZ; let lx = dx * shC - dz * shS; const lz = dx * shS + dz * shC;
+        if (Math.abs(lx) < 2.7 && Math.abs(lz) < 2.0) lx = lx < 0 ? -2.7 : 2.7; return [shX + lx * shC + lz * shS, shZ - lx * shS + lz * shC]; };
       order.forEach((n, i) => { const ang = (-105 + 210 * i / (order.length - 1)) * Math.PI / 180, r = 2.5 + (i % 2) * 0.35, ca = Math.cos(ang), sa = Math.sin(ang);
-        const dx = (v[0] * ca - v[1] * sa) / vl, dz = (v[0] * sa + v[1] * ca) / vl, x = C[0] + dx * r, z = C[1] + dz * r;
+        const dx = (v[0] * ca - v[1] * sa) / vl, dz = (v[0] * sa + v[1] * ca) / vl, [x, z] = clearOfShelter(C[0] + dx * r, C[1] + dz * r);
         ring[n] = { x, z, ry: Math.atan2(C[0] - x, C[1] - z) }; });
       const tipOrder = ['rose', 'meiling', 'jason', 'benny', 'lily', 'desmond', 'ravi', 'mala'];
       return { p0, c, p2, C, others, ring, tipOrder };
@@ -322,7 +329,10 @@
       WLK.ft = 0;
       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z], stand = [BST.p2[0], EYE, BST.p2[1]];
       const head = (n) => { const q = BST.ring[n]; return [q.x, 1.55, q.z]; };
-      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.0, -0.1); return [x, 0.2, z]; };
+      /* (15 Dec 2026, build 67's pictures: his eyes 'down' looked past Ryan's chest at the path two metres on, Ryan's face cut
+         at the eyes by the frame's top: a shot of a man's shirt, not of a man looking down. HIS EYES GO TO THE GROUND AT HIS
+         FEET, a pace ahead, toward where Ryan stands: the path, his own shadow's edge, the others' feet) */
+      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.0, -0.1); return [stand[0] + (x - stand[0]) * 0.35, 0, stand[2] + (z - stand[2]) * 0.35]; };
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
         keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
@@ -376,7 +386,7 @@
       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
       const jA = spot('jason'), jB = roadPos(jA.s + 3.2, jA.d * 0.5), lily = spot('lily');
       const goEyeC = () => { const k = smo(c01((WLK.ft - T.go) / 4.0)), [x0, z0] = [A.x, A.z], x = lp(x0, side[0], k), z = lp(z0, side[2], k), [bx, by] = wkBob(k * 8.4, Math.sin(Math.PI * k)); return [x + bx, EYE + by, z]; };
-      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [x, 0.2, z]; };
+      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [side[0] + (x - side[0]) * 0.35, 0, side[2] + (z - side[2]) * 0.35]; };   // (his eyes to the ground a pace ahead: picEndB's lowAt)
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
         keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),

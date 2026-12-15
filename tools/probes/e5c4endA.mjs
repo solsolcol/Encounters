@@ -41,7 +41,7 @@ await p.waitForFunction(() => !!window.__enc, null, { timeout: 900000 });
 await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 900000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
-const CK = await p.evaluate(() => { const T = window.__enc.stage.dbg.clocks.end().A; return { go: T.go, hold: T.hold, zv54A2: T.zv54A2, ds54A1: T.ds54A1, walk: T.walk, end: T.end }; });
+const CK = await p.evaluate(() => { const T = window.__enc.stage.dbg.clocks.end().A; return { go: T.go, hold: T.hold, zv54A2: T.zv54A2, ds54A1: T.ds54A1, walk: T.walk, village: T.village, morning: T.morning, altar: T.altar, balcony: T.balcony, end: T.end }; });
 log('A clock', JSON.stringify(CK));
 await p.evaluate(() => window.__enc.stage.setPhase('turn'));
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 900000, polling: 300 });
@@ -49,9 +49,14 @@ await sleep(1500); await shot('00-question');
 const bt = await p.evaluate(() => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[0] && B[0].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; });
 await tapAt(bt.x, bt.y);
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 120000, polling: 300 });
-await untilT(1.2); await shot('01-under-the-tree');
-await untilT(CK.go + 2.2); await shot('02-walking-to-him');
-await untilT(CK.zv54A2 + 1.8); await shot('03-ryan-turned');
+/* (15 Dec 2026: a film's clock outruns the pictures on this box, so each beat is SOUGHT: held at its moment, four drawn
+   frames, the picture; let go again before the hold, which the film itself opens) */
+const frames = async (n) => { await p.evaluate((n) => { window.__fc = 0; const f = () => { window.__fc++; if (window.__fc < n) requestAnimationFrame(f); }; requestAnimationFrame(f); }, n); await p.waitForFunction((n) => window.__fc >= n, n, { timeout: 300000, polling: 100 }); };
+const beat = async (t, name) => { if (!(t >= 0) || await p.evaluate(() => window.__enc.getState()) !== 'cine') return; await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(4); await sleep(400); await shot(name); };
+await beat(1.2, '01-under-the-tree');
+await beat(CK.go + 2.2, '02-walking-to-him');
+await beat(CK.zv54A2 + 1.8, '03-ryan-turned');
+await p.evaluate(() => window.__enc.cine.resume());
 /* the hold's instructions, and START */
 await p.waitForFunction(() => { const e = document.getElementById('event'); return e && !e.classList.contains('hide'); }, null, { timeout: 300000, polling: 300 });
 await sleep(1200); await shot('04-brief');
@@ -69,8 +74,13 @@ if (NOHOLD) {
 await p.waitForFunction(() => { const e = document.getElementById('event'); return !e || e.classList.contains('hide'); }, null, { timeout: 600000, polling: 300 });
 if (!NOHOLD) await press(false);
 log('the hold is over', JSON.stringify(await st()));
-await untilT(CK.ds54A1 + 1.0); await shot('07-desmond');
-await untilT(CK.walk + 1.5); await shot('08-walk-out');
+await beat(CK.ds54A1 + 1.0, '07-desmond');
+await beat(CK.walk + 1.5, '08-walk-out');
+await beat(CK.village + 1.0, '10-village');
+await beat(CK.morning + 2.0, '11-morning');
+await beat(CK.altar + 1.5, '12-altar');
+await beat(CK.balcony + 2.0, '13-balcony');
+await p.evaluate(() => window.__enc.cine.resume()).catch(() => {});
 await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 900000, polling: 500 }).catch(() => {});
 await sleep(2500); await shot('09-card');
 await done('end');

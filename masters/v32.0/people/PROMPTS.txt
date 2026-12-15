@@ -38,3 +38,33 @@ The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the 
 Photorealistic, natural skin texture, true colours.
 
 Constraints: exactly one person; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no glasses; no logos; no words on the shirt; no extra objects; no shadow on the white.
+
+
+================================================================================================================
+UNCLE BENNY, AUNTIE ROSE AND MEI LING, MADE NEW (15 Dec 2026, his R56: the bodies they were to wear were barefoot temple
+devotees and a young office worker; his three pictures of build 67 showed an uncle barefoot on the night road and an
+"Auntie Rose" who was a woman of twenty-five). Same flow, same model and settings as Ryan and Jason, two takes each
+(677 credits a take), the A-pose paragraph word for word, the constraints the same. Prompts: the flow's nodes below
+(each prompt is the Ryan/Jason template with its own Subject line).
+  BENNY   node khQzN6Ar9WjGP5xBMITf: a1 elFWzYazzq6IRHY9Omhg, a2 npvSlGmRxuakQ542zgnV
+          Subject: about sixty-five, a retired uncle; short and round, a big belly; short grey hair thinning on top;
+          a plain faded maroon polo shirt, khaki shorts, dark blue rubber flip-flops (the plan: "Wait ah, my slipper.")
+  ROSE    node Kj5nLnGVlQXKkEEg44kq: a1 wX4btggDEnknRjG19ECS, a2 jkEVvHW5KoWiFmWJjJ4V
+          Subject: about sixty, a talkative auntie; a little plump; short permed black hair with some grey; a loose
+          soft-pink blouse with a small light floral print, dark grey slacks, beige flat rubber sandals
+  MEI LING node pKR4Msoupkka70xtBvkE: a1 dj4HFurb8Psr7HERJjkA, a2 EwhfMcUHNFfCbFUTOshq
+          Subject: about thirty-four, practical and dry-humoured; slim; black hair in a low short ponytail; a plain
+          olive-green T-shirt, light-blue jeans, white canvas sneakers
+MEASURED (tools/probes/apose.py, the hand landmarker): wrist in the picture's plane, each hand's turn, each finger's
+kink, the hand over the body's height (0.105 to 0.12):
+  benny-a1  R wrist -4.8, L -4.1; L palm to the camera 0.93 (its back to the lens): REFUSED
+  benny-a2  R 0.1, L 2.8; palms edge-on (0.14, 0.32 to the lens); kinks at most 10; hands 0.107, 0.112: USED (sha256 ced5a7f7e0b6d0da...)
+  rose-a1   R wrist -7.2, L -7.3: REFUSED
+  rose-a2   R -5.2, L -0.4; palms edge-on (0.02, 0.44); kinks at most 5; hands 0.107, 0.111: USED (sha256 9588bcdc206fce05...;
+            the right wrist 0.2 of a degree over the 5, inside the measure's own noise: its fingers and palms the best of the six)
+  meiling-a1 L palm to the camera 0.94; kinks to 12; hand 0.104: REFUSED
+  meiling-a2 R 0.2, L -1.2; palms edge-on (-0.06, -0.2); kinks at most 7; hands 0.110, 0.108: USED (sha256 4449a213dcc8822a...)
+Each USED picture opened at full size: an uncle in a maroon polo and khaki shorts in blue flip-flops; an auntie of
+sixty in a pink floral blouse, grey slacks and beige slides; a woman of about thirty-five in an olive T-shirt, jeans and
+white sneakers; every hand edge-on, the fingers straight and together. To Meshy as p54benny2, p54rose2, p54meiling2
+(masters/v32.0/people/jobs-three.json); the re-rigs of the older bodies (p54benny, p54rose, p54meiling) are not used.

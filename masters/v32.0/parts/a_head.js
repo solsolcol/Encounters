@@ -177,7 +177,7 @@
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
       'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
       'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
-      'w54stallb', 'w54hawkname', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
+      'w54stallb', 'w54hawkname', 'w54poster', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
       'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'
@@ -261,9 +261,10 @@
       /* under the tree (the plan's 9.3.4): its hold on Ryan, and its hair along the ground */
       /* ending A's walk out, played (c_yfilm.js picEndA): its title, and its instructions for a finger and for keys */
       walkLabel: 'Keep your eyes down. Walk Ryan away.',
+      walkPrompt: 'DON’T LOOK BACK',
       walkTouch: 'Hold your finger anywhere on the screen to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       walkKey: 'Hold E, Space or the mouse button to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
-      rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow the hair on the ground before it reaches you.',
+      rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow each light on the ground before it reaches you.',
       rbHigh: 'Not up there. Only what is near him.', rbDown: 'IT IS COMING DOWN.', rbTight: 'It is pulling him up.',
       rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',
       /* each stretch's job, in a sentence (the objective while nothing is coming) */

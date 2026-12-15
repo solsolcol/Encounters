@@ -780,6 +780,7 @@
       /* under the tree (the plan's 9.3.4): its hold on Ryan, and its hair along the ground */
       /* ending A's walk out, played (c_yfilm.js picEndA): its title, and its instructions for a finger and for keys */
       walkLabel: 'Keep your eyes down. Walk Ryan away.',
+      walkPrompt: 'DON’T LOOK BACK',
       walkTouch: 'Hold your finger anywhere on the screen to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       walkKey: 'Hold E, Space or the mouse button to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow the hair on the ground before it reaches you.',
@@ -8596,7 +8597,7 @@
         const tk = T.zv54A2 != null ? smo(c01((t - T.zv54A2 - 0.6) / 1.0)) : 0, ry = R.ry + angTo(R.ry, faceOut(RS.ryan)) * tk;
         standF(P, R.x, R.z, ry, t); return;
       }
-      const e = smo(c01((WLK.pos - 0.02) / 0.16)), sZ = wkS(), s = lp(RS.ryan, sZ - 0.45, e), d = lp(STATION.turn.ryan.d, -0.75, e), [x, z] = roadPos(s, d);
+      const e = smo(c01((WLK.pos - 0.02) / 0.16)), sZ = wkS(), s = lp(RS.ryan, sZ + 0.3, e), d = lp(STATION.turn.ryan.d, -0.95, e), [x, z] = roadPos(s, d);
       const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
       P.hidden = false; put(P, x, z, faceOut(s), 0); if (P.ready) P.group.visible = true;
       if (P.acts && tk && P.acts[tk] && P.acts[rest]) pose(P, tk, WLK.rDist / pace, true, rest, 1 - WLK.rMove, t % 4);
@@ -8639,7 +8640,7 @@
     /* the hold's event, asked for by y_endings.js at @hold (its words the sheet's: a_head.js W.walk*) */
     function walkAOpts() {
       const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      return { kind: 'yield', label: W.walkLabel, brief: finger ? W.walkTouch : W.walkKey, demo: 'press', fill: WLKP.fill, back: 0.35, auto: false,
+      return { kind: 'yield', label: W.walkLabel, prompt: W.walkPrompt, brief: finger ? W.walkTouch : W.walkKey, demo: 'press', fill: WLKP.fill, back: 0.35, auto: false,
                at: () => { const s = wkS() - 1.6, [x, z] = roadPos(s, lp(WLKP.d0, WLKP.d1, smo(wkU()))); return { x, y: 0.35, z }; },
                onHold: wkHold };
     }
@@ -10101,96 +10102,115 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.055,
                  runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
     const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
-                 made: false, g: null, head: [0, 0, 0], torch: null };
+                 made: false, g: null, head: [0, 0, 0], ends: [], fr: { bx: 0, bz: -1, rx: 1, rz: 0 }, torch: null };
     const _sp = new Float32Array(96);
     /* the pale lights' own picture (the breath's is gold, and a tint cannot make gold white) */
     const rbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 1, 32, 32, 31);
       g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(214,228,246,0.8)'); g.addColorStop(0.65, 'rgba(160,190,230,0.22)'); g.addColorStop(1, 'rgba(120,160,220,0)');
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-    /* (15 Dec 2026, the fight's pictures) A STRAND'S AND A RUNNER'S OWN PAINT, ACROSS ITS WIDTH: black hair, soft at both
-       edges, with one dim line of sheen off its middle, as a lamp catches hair. (Its first cut had a bright cold edge either
-       side of a dark core: on build 57 every strand read as two WHITE WIRES and its hair on the ground as a ribbon outlined
-       in white; flat black before that, on build 56, read as cable. The pale things on a strand are its lights alone.)
-       Drawn with mipmaps, so a strand a few pixels wide is the average of this (a soft dark line), never a sampled
-       sheen that crawls as it sways (v26.1) */
-    const rbHair = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 4; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 64, 0);
-      g.addColorStop(0, 'rgba(9,9,13,0)'); g.addColorStop(0.15, 'rgba(9,9,13,0.93)'); g.addColorStop(0.27, 'rgba(9,9,13,1)'); g.addColorStop(0.315, 'rgba(92,108,138,1)'); g.addColorStop(0.36, 'rgba(9,9,13,1)');
-      g.addColorStop(0.85, 'rgba(9,9,13,0.93)'); g.addColorStop(1, 'rgba(9,9,13,0)');
-      x.fillStyle = g; x.fillRect(0, 0, 64, 4); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    /* (15 Dec 2026, his R49: "What are those black lines for?"; and build 67's ending A from a metre away: every lock a thick
+       black rod, three of them through Ryan's neck. HAIR IS DRAWN AS HAIR: each ribbon is a CARD painted with forty-odd fine
+       strands of its own, each a hair's width, wavering, a few catching the lamp; soft across the card's width and repeating
+       along its length, so a lock is many hairs from near and a soft dark fall from far, never a solid bar. Drawn with mipmaps
+       (a far card is the average of its strands, never sampled: v26.1)) */
+    const rbHairCard = (() => { const W = 128, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const strand = (cx, w, col, amp, ph, cyc) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath();
+        for (let y = 0; y <= H; y += 8) { const px = cx + amp * Math.sin(ph + (y / H) * cyc * 2 * Math.PI); if (y) x.lineTo(px, y); else x.moveTo(px, y); } x.stroke(); };
+      for (let i = 0; i < 48; i++) { const g = 6 + Math.floor(rnd() * 9); strand(8 + rnd() * (W - 16), 0.8 + rnd() * 1.9, `rgba(${g},${g},${g + 5},${(0.45 + rnd() * 0.5).toFixed(2)})`, 1.5 + rnd() * 4, rnd() * 6.28, 1 + Math.floor(rnd() * 2)); }
+      for (let i = 0; i < 7; i++) strand(18 + rnd() * (W - 36), 0.9, 'rgba(78,90,114,0.32)', 2 + rnd() * 2, rnd() * 6.28, 1);
+      const id = x.getImageData(0, 0, W, H), d = id.data;
+      for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) { const e = Math.min(1, Math.min(xx, W - 1 - xx) / (W * 0.2)); d[(yy * W + xx) * 4 + 3] = Math.round(d[(yy * W + xx) * 4 + 3] * e); }
+      x.putImageData(id, 0, 0);
+      const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
+    /* WHERE THE HAIR HAS HIM (15 Dec 2026, ending B's pictures of build 67: its locks came down past his face to his
+       shoulders, a cage of bars across his face and through his neck. HAIR THAT HAS HIM COMES DOWN ONTO THE TOP OF HIS HEAD
+       AND LIES OVER THE BACK OF IT: each lock falls from the crown to a point a hand's breadth over his crown (where its
+       pale light ends: strandAt's u 1), then round the back of his head, clear of it, down to behind his shoulders
+       (strandWrap); no part of it ever passes before his face, so no camera in front of him sees a bar across it, and a
+       camera behind him sees it lying on him). RB.fr is his head's frame this frame (his back and his side as he stands);
+       RB.ends[i] each lock's point over his crown */
+    const HW = { r: 0.15, ang: 1.95, drop: 0.2, share: 0.25, side: 0.035 };
+    function rbEnds() {
+      const P = cast.ryan, ry = P && P.group ? P.group.rotation.y : TURNAT.ryan.ry, H = RB.head, F = RB.fr;
+      F.bx = -Math.sin(ry); F.bz = -Math.cos(ry); F.rx = Math.cos(ry); F.rz = -Math.sin(ry);
+      for (let i = 0; i < RB.strands.length; i++) { const side = ((i % 5) - 2) * HW.side, e = RB.ends[i] || (RB.ends[i] = [0, 0, 0]);
+        e[0] = H[0] + F.rx * side + F.bx * 0.02; e[1] = H[1] + HW.r; e[2] = H[2] + F.rz * side + F.bz * 0.02; }
+    }
     function bossMake() {
       if (RB.made) return; RB.made = true;
       const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; world.add(g); RB.g = g;
-      const strip = (NS) => { const geo = new THREE.BufferGeometry(), idx = []; for (let k = 0; k < NS; k++) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      const strip = (NS, rep = 1) => { const geo = new THREE.BufferGeometry(), idx = []; for (let k = 0; k < NS; k++) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
         geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3));
-        { const uv = new Float32Array((NS + 1) * 4); for (let k = 0; k <= NS; k++) { uv[k * 4] = 0; uv[k * 4 + 1] = k / NS; uv[k * 4 + 2] = 1; uv[k * 4 + 3] = k / NS; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+        { const uv = new Float32Array((NS + 1) * 4); for (let k = 0; k <= NS; k++) { uv[k * 4] = 0; uv[k * 4 + 1] = rep * k / NS; uv[k * 4 + 2] = 1; uv[k * 4 + 3] = rep * k / NS; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
         geo.setIndex(idx); owned.push(geo); return geo; };
-      const mS = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false });
-      const mF = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, opacity: 0.8 });
+      const mS = B({ map: rbHairCard, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false });
+      const mF = B({ map: rbHairCard, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, opacity: 0.8 });
       const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
       for (let i = 0; i < BN.strands; i++) {
-        const geo = strip(16), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
+        const geo = strip(24), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
         const bm = new THREE.SpriteMaterial({ map: rbTex, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(bm);
         const bead = new THREE.Sprite(bm); bead.renderOrder = 8; bead.scale.setScalar(0.34); g.add(bead);
         const an = i * 1.26 + 0.4;
         /* (15 Dec 2026, build 59's pictures: a strand alone, however painted, read as a straight black WIRE from the crown to
            his head. EACH STRAND IS A LOCK OF HAIR: its main strand and five fine hairs beside it, apart near the crown, all
            gathered at his head, each with a wave of its own) */
-        const fine = []; for (let j = 0; j < 7; j++) { const fg = strip(16), fm = new THREE.Mesh(fg, mF); fm.frustumCulled = false; fm.visible = false; g.add(fm); fine.push({ geo: fg, mesh: fm, j }); }
-        RB.strands.push({ i, NS: 16, geo, mesh, bead, fine, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
+        const fine = []; for (let j = 0; j < 2; j++) { const fg = strip(24), fm = new THREE.Mesh(fg, mF); fm.frustumCulled = false; fm.visible = false; g.add(fm); fine.push({ geo: fg, mesh: fm, j }); }
+        RB.strands.push({ i, NS: 24, geo, mesh, bead, fine, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
       }
-      const mR = B({ map: rbHair, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      const mR = B({ map: rbHairCard, color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       /* (15 Dec 2026, the fight's pictures: its hair on the ground began from nowhere, a dark strip out of dark grass. EACH
          RUNNER IS NOW THE END OF A FALL OF HAIR let down out of the crown to the ground where it begins: "down the trunk comes
          its hair, like water" is the plan's own picture of this part, 9.3.4; the thing itself stays out of the frame's top) */
-      for (let i = 0; i < 6; i++) { const geo = strip(20), mesh = new THREE.Mesh(geo, mR); mesh.frustumCulled = false; mesh.visible = false; g.add(mesh);
-        const fgeo = strip(10), fmesh = new THREE.Mesh(fgeo, mS); fmesh.frustumCulled = false; fmesh.visible = false; g.add(fmesh);
+      for (let i = 0; i < 6; i++) { const geo = strip(20, 4), mesh = new THREE.Mesh(geo, mR); mesh.frustumCulled = false; mesh.visible = false; g.add(mesh);
+        const fgeo = strip(10, 4), fmesh = new THREE.Mesh(fgeo, mS); fmesh.frustumCulled = false; fmesh.visible = false; g.add(fmesh);
         RB.runners.push({ i, NS: 20, geo, mesh, fgeo, fmesh, on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
       /* his torch, fallen at his feet: a pool of its light on the path and a small glow (painted: never a light, v9.4) */
       const R = TURNAT.ryan;
       RB.torch = [pool(R.x + 0.35, 0.036, R.z + 0.2, 2.6, 2.6, 0xffe6b0, 0.55, { parent: g }), glow(R.x + 0.45, 0.12, R.z + 0.3, 0.5, 0xfff0c8, 0.9, null, g)];
     }
-    /* a point of a strand at the share u of its length from the crown (0) to his face (1): it hangs and sways unless it
-       is pulled tight */
-    function strandAt(S, u, out) { const H = RB.head, A = S.a, tight = S.st === 'tight' || S.st === 'held', env = Math.sin(Math.PI * u), ph = RB.t * 0.8 + S.i * 1.9 + u * 3.1, sw = tight ? 0.02 : 0.3;
+    /* a point of a strand at the share u of its length from the crown (0) to its point over his crown (1): it hangs and
+       sways unless it is pulled tight (`ph2` a fine lock's own sway) */
+    function strandAt(S, u, out, ph2 = 0) { const H = RB.ends[S.i] || RB.head, A = S.a, tight = S.st === 'tight' || S.st === 'held', env = Math.sin(Math.PI * u), ph = RB.t * 0.8 + S.i * 1.9 + u * 3.1 + ph2, sw = tight ? 0.02 : 0.3;
       const p = out || [0, 0, 0]; p[0] = A[0] + (H[0] - A[0]) * u + Math.sin(ph) * sw * env; p[1] = A[1] + (H[1] - A[1]) * u - (tight ? 0 : 0.55 * env); p[2] = A[2] + (H[2] - A[2]) * u + Math.cos(ph * 0.83) * sw * env; return p; }
+    /* ITS LAST PART, ROUND HIS HEAD: from the point over his crown (w 0) over the top and round the back of his head at a
+       hand's breadth from its middle (HW.r, a little closer pulled tight), then down behind his shoulders (w 0.8 to 1);
+       `sh` a fine lock's place beside it, along his side */
+    function strandWrap(S, w, out, sh = 0) { const C = RB.head, F = RB.fr, tight = S.st === 'tight' || S.st === 'held';
+      const side = ((S.i % 5) - 2) * HW.side * (1 + 0.6 * w) + sh, a = HW.ang * Math.min(1, w / 0.8), r = HW.r - (tight ? 0.008 : 0) + 0.02 * w;
+      const cu = Math.cos(a), sb = Math.sin(a), down = HW.drop * rg01((w - 0.8) / 0.2), p = out || [0, 0, 0];
+      p[0] = C[0] + F.bx * (r * sb + 0.02 * cu) + F.rx * side; p[1] = C[1] + r * cu - down; p[2] = C[2] + F.bz * (r * sb + 0.02 * cu) + F.rz * side; return p; }
+    /* a point of the whole lock by U, 0 at the crown, 1 over his crown, 1 + HW.share behind his shoulders; a fine lock
+       (`sh`) beside the main one along his side, widest at the crown and a finger's width from it on his head */
+    function hairPath(S, U, out, sh, ph2) {
+      if (U <= 1) { strandAt(S, U, out, ph2); if (sh) { const o = sh * (1 + 6 * (1 - U)); out[0] += RB.fr.rx * o; out[2] += RB.fr.rz * o; } return out; }
+      return strandWrap(S, Math.min(1, (U - 1) / HW.share), out, sh);
+    }
     function strandLay(S, cam) {
-      const NS = S.NS, pos = S.geo.attributes.position.array, tight = S.st === 'tight' || S.st === 'held';
+      const tight = S.st === 'tight' || S.st === 'held';
       /* (how much of it is there, from the crown down: growing back, or drawn up out of sight when it is snapped) */
       const has = S.st === 'gone' ? 1 - rg01(S.t / 0.45) : S.st === 'grow' ? rg01(S.t / 1.6) : S.st === 'off' || S.st === 'wait' ? 0 : 1;
       S.mesh.visible = has > 0.01; if (S.fine) for (const F of S.fine) F.mesh.visible = S.mesh.visible; if (!S.mesh.visible) return;
-      const q = [0, 0, 0];
-      for (let k = 0; k <= NS; k++) { strandAt(S, (k / NS) * has, q); _sp[k * 3] = q[0]; _sp[k * 3 + 1] = q[1]; _sp[k * 3 + 2] = q[2]; }
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
-        const dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], cx = cam.x - _sp[k * 3], cy = cam.y - _sp[k * 3 + 1], cz = cam.z - _sp[k * 3 + 2];
-        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = (tight ? 0.07 : 0.055) * (1 - 0.5 * (k / NS));     /* (15 Dec 2026: at 0.024 to 0.032 a strand was two pixels of a phone's picture: the fight's main thing, hardly drawn) */ sx *= w / sl; sy *= w / sl; sz *= w / sl;
-        pos[k * 6] = _sp[k * 3] - sx; pos[k * 6 + 1] = _sp[k * 3 + 1] - sy; pos[k * 6 + 2] = _sp[k * 3 + 2] - sz; pos[k * 6 + 3] = _sp[k * 3] + sx; pos[k * 6 + 4] = _sp[k * 3 + 1] + sy; pos[k * 6 + 5] = _sp[k * 3 + 2] + sz; }
-      S.geo.attributes.position.needsUpdate = true;
-      if (S.fine) for (const F of S.fine) fineLay(S, F, cam);
+      hairRibbon(S, S.geo, _sp, has, 0, 0, tight ? 0.13 : 0.14, cam);
+      if (S.fine) for (const F of S.fine) hairRibbon(S, F.geo, _fq, has, (F.j ? 1 : -1) * 0.032, 1.7 + F.j * 2.3, 0.085, cam);
     }
-    /* A FINE HAIR OF A LOCK: beside the main strand's centre line (_sp, laid just now), out from it by a share of the lock's
-       spread that is widest at the crown and none at his head, turned round the strand by its own angle, waving on its
-       own; a ribbon a third as wide, turned to the lens as the strand is */
+    /* A LOCK DRAWN: its centre line laid (q), a ribbon of the hair card along it turned to this lens, as wide as w0 at the
+       crown, a little over half that on his head and narrower behind his shoulders (half-widths in metres: the card is soft
+       across a fifth of either side); the card's length laid by the metre along it (a tile every 2.4 m), so its hairs are
+       the same size from the crown to his shoulders and stay put on it as it is drawn up */
     const _fq = new Float32Array(96);
-    function fineLay(S, F, cam) {
-      const NS = S.NS, pos = F.geo.attributes.position.array, tight = S.st === 'tight' || S.st === 'held', th = F.j * 0.8976 + S.i * 0.7;
-      /* (15 Dec 2026, build 61's pictures: five hairs apart at the crown and meeting at one point on his head read as cables
-         tied to him. HAIR FALLS ONTO HIM: gathered at the crown, where its head is, and fanning out over his head and
-         shoulders, each hair to its own reach, the last fifth dropping onto him; a small wave all along, even pulled tight) */
-      const reach = (tight ? 0.17 : 0.24) * (0.72 + 0.56 * (((F.j * 37 + S.i * 11) % 7) / 6));
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1), u = k / NS;
-        let dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2]; const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
-        /* (two axes square to the strand: across it level, and the third square to both) */
-        let n1x = -dz, n1z = dx; const n1l = Math.hypot(n1x, n1z) || 1; n1x /= n1l; n1z /= n1l;
-        const n2x = dy * n1z, n2y = dz * n1x - dx * n1z, n2z = -dy * n1x;
-        const spread = 0.03 * (1 - u) + reach * Math.pow(u, 1.7), wav = (tight ? 0.02 : 0.035) * Math.sin(u * 13 + F.j * 1.7 + RB.t * (tight ? 2.6 : 1.1)) * Math.sin(Math.PI * Math.min(u, 0.5)), drop = 0.2 * rg01((u - 0.8) / 0.2);
-        const ang = th + 0.4 * Math.sin(u * 3 + F.j), ox = Math.cos(ang) * (spread + wav), oy = Math.sin(ang) * (spread + wav);
-        _fq[k * 3] = _sp[k * 3] + n1x * ox + n2x * oy; _fq[k * 3 + 1] = _sp[k * 3 + 1] + n2y * oy - drop; _fq[k * 3 + 2] = _sp[k * 3 + 2] + n1z * ox + n2z * oy; }
-      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
-        const dx = _fq[b * 3] - _fq[a * 3], dy = _fq[b * 3 + 1] - _fq[a * 3 + 1], dz = _fq[b * 3 + 2] - _fq[a * 3 + 2], cx = cam.x - _fq[k * 3], cy = cam.y - _fq[k * 3 + 1], cz = cam.z - _fq[k * 3 + 2];
-        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = 0.017 * (1 - 0.45 * (k / NS)) / sl;
-        sx *= w; sy *= w; sz *= w;
-        pos[k * 6] = _fq[k * 3] - sx; pos[k * 6 + 1] = _fq[k * 3 + 1] - sy; pos[k * 6 + 2] = _fq[k * 3 + 2] - sz; pos[k * 6 + 3] = _fq[k * 3] + sx; pos[k * 6 + 4] = _fq[k * 3 + 1] + sy; pos[k * 6 + 5] = _fq[k * 3 + 2] + sz; }
-      F.geo.attributes.position.needsUpdate = true;
+    function hairRibbon(S, geo, q, has, sh, ph2, w0, cam) {
+      const NS = S.NS, UT = 1 + HW.share, pos = geo.attributes.position.array, uv = geo.attributes.uv.array, p = [0, 0, 0];
+      for (let k = 0; k <= NS; k++) { hairPath(S, (k / NS) * has * UT, p, sh, ph2); q[k * 3] = p[0]; q[k * 3 + 1] = p[1]; q[k * 3 + 2] = p[2]; }
+      let len = 0;
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1), U = (k / NS) * has * UT;
+        if (k) len += Math.hypot(q[k * 3] - q[k * 3 - 3], q[k * 3 + 1] - q[k * 3 - 2], q[k * 3 + 2] - q[k * 3 - 1]);
+        const dx = q[b * 3] - q[a * 3], dy = q[b * 3 + 1] - q[a * 3 + 1], dz = q[b * 3 + 2] - q[a * 3 + 2], cx = cam.x - q[k * 3], cy = cam.y - q[k * 3 + 1], cz = cam.z - q[k * 3 + 2];
+        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1;
+        const w = w0 * (U <= 1 ? 1 - 0.45 * U : 0.55 - 0.15 * Math.min(1, (U - 1) / HW.share)); sx *= w / sl; sy *= w / sl; sz *= w / sl;
+        pos[k * 6] = q[k * 3] - sx; pos[k * 6 + 1] = q[k * 3 + 1] - sy; pos[k * 6 + 2] = q[k * 3 + 2] - sz; pos[k * 6 + 3] = q[k * 3] + sx; pos[k * 6 + 4] = q[k * 3 + 1] + sy; pos[k * 6 + 5] = q[k * 3 + 2] + sz;
+        uv[k * 4 + 1] = uv[k * 4 + 3] = len / 2.4; }
+      geo.attributes.position.needsUpdate = true; geo.attributes.uv.needsUpdate = true;
     }
     /* a runner of its hair on the ground: where the share u of its way is (the road's own x and z), wavering less as it
        nears him */
@@ -10234,7 +10254,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; S.bead.material.opacity = 0; });
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.t0 = -9; Q.mesh.visible = false; Q.fmesh.visible = false; }
       RB.g.visible = true;
-      { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
+      { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; rbEnds(); }
       if (typeof gaze === 'function') gaze(cast.ryan, RB.strands[2].a, { reach: 0.9, secs: 1.4 });
       rgSaidAt = -9; rgCamReset(0.2); RG.due.length = 0; voReset(true); VO.ryanAt = 6; VO.nineAt = 3.2; rgAt(1.4, () => voSay('treeStart', { pri: 2, wait: 2 }));
       if (visOpen() && kit && kit.vision) kit.vision(false);
@@ -10280,7 +10300,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs));
       if (RG.held && RG.breath < RW.breath) { RG.refT += dt; if (RG.refT >= RW.refill) { RG.refT -= RW.refill; RG.breath++; sfx54('u54refill', 0.5, 0); } }
       /* where his face is now (the strands end at it), and how far he has been drawn up */
-      { const P = cast.ryan; if (P && P.ready && P.head) { P.group.position.y = RB.lift; P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_zgA); RB.head[0] = _zgA.x; RB.head[1] = _zgA.y + 0.09; RB.head[2] = _zgA.z; } }
+      { const P = cast.ryan; if (P && P.ready && P.head) { P.group.position.y = RB.lift; P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_zgA); RB.head[0] = _zgA.x; RB.head[1] = _zgA.y + 0.09; RB.head[2] = _zgA.z; } rbEnds(); }
       if (RB.ph === 1) {
         let tight = 0, gone = 0;
         for (const S of RB.strands) { S.t += dt;
@@ -10360,6 +10380,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const P = cast.ryan;
       if (P && P.ready && P.head && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_zgA); RB.head[0] = _zgA.x; RB.head[1] = _zgA.y + 0.09; RB.head[2] = _zgA.z; }
       else { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
+      rbEnds();
       camera.getWorldPosition(_zgB);
       for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.45 * Math.min(1, Math.max(0, off)); strandLay(S, _zgB); if (S.bead) S.bead.material.opacity = 0; }
       for (const Q of RB.runners) { Q.on = false; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }

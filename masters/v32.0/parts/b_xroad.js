@@ -433,7 +433,18 @@
       /* ---- THE BUS STOP, 99109 "Opp Govt Chalets" (its real code and name; no operator's mark: v9.3): the shelter a real
          model (episode 5 chapter 2's), open to the road; its pole and plate at the kerb; a wheeled bin behind it */
       { const s = RS.bus, [x, z] = roadPos(s, 1.95);
-        place('busstop', 'w52busstop', x, 0, z, faceIn(s) - Math.PI / 2, { parent: gR, solid: [4.3, 0.5, 2.4] });
+        /* (R56's pictures, 15 Dec 2026: the shelter's light box was a blank pale panel, lit, a white block (v24.35's own
+           lesson). ITS ADVERT: a poster made for it (no brand, no crest: v9.3), drawn unlit at the brightness of a back-lit
+           box at night, on both of the box's faces) */
+        place('busstop', 'w52busstop', x, 0, z, faceIn(s) - Math.PI / 2, { parent: gR, solid: [4.3, 0.5, 2.4], done: (m) => {
+          /* (the box's two faces are bare quads with no picture coordinates: each is given its own, from its corners, the
+             right way round for whoever stands before that face: its normal says which) */
+          const pm = villagePic('w54poster', 0.78);
+          m.traverse(q => { if (!q.isMesh || !q.material || q.material.name !== 'panel') return;
+            const g0 = q.geometry.clone(), P = g0.attributes.position, N = g0.attributes.normal, uv = new Float32Array(P.count * 2);
+            let y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < P.count; i++) { y0 = Math.min(y0, P.getY(i)); y1 = Math.max(y1, P.getY(i)); z0 = Math.min(z0, P.getZ(i)); z1 = Math.max(z1, P.getZ(i)); }
+            for (let i = 0; i < P.count; i++) { const zu = (P.getZ(i) - z0) / Math.max(1e-6, z1 - z0); uv[i * 2] = N && N.getX(i) > 0 ? 1 - zu : zu; uv[i * 2 + 1] = (y1 - P.getY(i)) / Math.max(1e-6, y1 - y0); }
+            g0.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); owned.push(g0); q.geometry = g0; q.material = pm; }); } });
         const [c, cx] = wCanvas(128, 160); cx.fillStyle = '#f2f2ee'; cx.fillRect(0, 0, 128, 160); cx.fillStyle = '#1e2a36'; cx.fillRect(6, 6, 116, 60);
         cx.fillStyle = '#f2f2ee'; cx.font = 'bold 26px Arial, Helvetica, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('BUS', 64, 24); cx.fillText('STOP', 64, 50);
         cx.fillStyle = '#1e2a36'; cx.font = 'bold 34px Arial, Helvetica, sans-serif'; cx.fillText('99109', 64, 108); cx.font = 'bold 15px Arial, Helvetica, sans-serif'; cx.fillText('Opp Govt Chalets', 64, 140);

@@ -44,7 +44,15 @@ await sleep(1200);
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
 if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 120000, polling: 300 });
-for (const [name, mark, off] of BEATS[K]) { const t = (mark === 0 ? 0 : CK[mark]) + off; if (!(t >= 0)) { log('no mark', mark); continue; } await untilT(t); if (await p.evaluate(() => window.__enc.getState()) !== 'cine') break; await shot(name); }
+/* (15 Dec 2026: on this box a film's clock outruns the pictures: waiting for a beat by its clock took build 67's every
+   picture five seconds late, the next morning's set taken for the walk. EACH BEAT IS NOW SOUGHT: the film held at its
+   moment (every passed track laid, a film here a pure function of its clock, v6.4), four drawn frames, then the picture;
+   the next beat sought from there; let go after the last so the film plays on to its card) */
+const frames = async (n) => { await p.evaluate((n) => { window.__fc = 0; const f = () => { window.__fc++; if (window.__fc < n) requestAnimationFrame(f); }; requestAnimationFrame(f); }, n); await p.waitForFunction((n) => window.__fc >= n, n, { timeout: 300000, polling: 100 }); };
+for (const [name, mark, off] of BEATS[K]) { const t = (mark === 0 ? 0 : CK[mark]) + off; if (!(t >= 0)) { log('no mark', mark); continue; }
+  if (await p.evaluate(() => window.__enc.getState()) !== 'cine') break;
+  await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(4); await sleep(400); await shot(name); }
+await p.evaluate(() => window.__enc.cine.resume()).catch(() => {});
 await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 900000, polling: 500 }).catch(() => {});
 await sleep(2500); await shot('99-card');
 await done('end');
