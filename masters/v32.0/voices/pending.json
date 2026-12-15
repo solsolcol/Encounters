@@ -1,22 +1,5 @@
 {
  "about": "session ids of runs started at the generator and not yet fetched (a restart loses them from the session otherwise); a batch is taken out once fetchp has its takes",
- "batches": {
-  "end5": [
-   "1H7kwMfzdehJh4Whhbx3",
-   "0TYryMOxHPFPwEacckRm",
-   "tUrpPC2rVlmoWmkHtTrr",
-   "vmlHfHWVZyeUCm4Mwzfs",
-   "BFjjXsmmXOtk3fcLrkeE",
-   "S8280stEb2aTETHxPXV5",
-   "HeaqiqcxohzMI5RBHJ3C",
-   "I6jGW7qeXVlfJtkJk323",
-   "up7vF3hjRay7UFAYczCK",
-   "kQpMED8N2lX5rHJrMKf5",
-   "UrfGWzXuJTJNzwMLDJ7O",
-   "gd4b9hBxgLFi8zZVqRQ4",
-   "70hSN4rNDfGY2BZDRN7E",
-   "sKfh9iThDbrBL0zU9C8y"
-  ]
- },
+ "batches": {},
  "state": ""
 }
