@@ -13,9 +13,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, 'raw'); TK = os.path.join(HERE, 'takes.json')
 P = json.load(open(os.path.join(HERE, 'prompts.json'), encoding='utf-8'))
 BY = {}
-for k, v in P.items():
-    assert v['prompt'] not in BY, 'two lines with one prompt: %s and %s' % (BY.get(v['prompt']), k)
-    BY[v['prompt']] = k
+for k, v in P.items(): BY.setdefault(v['prompt'], []).append(k)
+# (15 Dec 2026: Mei Ling's cry and Auntie Rose's scream in ending D are both "[screaming] Aaah!", in two voices. A generation
+#  is matched to its prompt's line; where two lines share a prompt, to the one already holding that generation, else to the
+#  one with the fewest takes: the line still being said)
+def lineOf(g, T):
+    ks = BY.get(g.get('prompt')) or []
+    if len(ks) < 2: return ks[0] if ks else None
+    for k in ks:
+        if g.get('id') in T.get(k, []): return k
+    return min(ks, key=lambda k: len(T.get(k, [])))
 
 
 def secs(path):
@@ -31,7 +38,7 @@ def main(files):
         d = json.load(open(f, encoding='utf-8'))
         link = {L.get('generation_id'): (L.get('download_url') or '') for L in d.get('generation_links', [])}
         for g in sorted(d.get('generations', []), key=lambda g: (int(g.get('created_at_unix_ms') or 0), g.get('id'))):
-            k = BY.get(g.get('prompt'))
+            k = lineOf(g, T)
             if not k: other += 1; continue
             st = g.get('status')
             if st == 'failed': failed += 1; bad.append('%s (%s)' % (k, (g.get('error_message') or g.get('failure_reason') or '')[:60])); continue
