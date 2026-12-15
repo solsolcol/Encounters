@@ -95,5 +95,8 @@ const E2 = await p.evaluate(() => ({ phase: window.__enc.stage.info().phase, sta
 await p.screenshot({ path: `${OUT}/end.png` });
 say({ run: { react: REACT, idle: IDLE, seconds: +(S.t - R.t0).toFixed(1), phase: S.ph, snaps: S.snaps, snapsAt: R.snapsAt, taps: R.taps, cleared: S.clears, hit: S.hits, through: S.through, misses: S.misses, nerve: S.nerve,
              stopped: S.broken, sanity: S.sanity, failed: S.failed || '', eyesDown: { times: R.holds, seconds: +R.heldFor.toFixed(1) }, ended, after: E2 } });
+/* WHAT WAS SAID (R35): the fight's whole voice log, kept beside the run for tools/probes/e5c4said.py */
+{ const vo = await p.evaluate(() => { const v = window.__enc.stage.dbg.rails.voice; return v ? v(true) : null; }).catch(() => null);
+  if (vo) { fs.writeFileSync(`${OUT}/voice.json`, JSON.stringify({ t0: R.t0, t1: S.t, n: vo.n, log: vo.log })); say({ voice: { said: vo.n, logged: vo.log.length } }); } }
 console.log('ERRORS', errs.length, errs.slice(0, 8));
 await b.close(); process.exit(errs.length ? 1 : 0);
