@@ -954,7 +954,9 @@
   const WORLD_AT = {
     spawn: { s: RS.spawn, d: 0 },
     ask: { s: RS.ryan, d: -0.2 },
-    flat: { x: 300, z: 0 }                    // his flat, the next morning (the endings only)
+    flat: { x: 300, z: 0 },                   // his flat, the next morning (the endings only)
+    phone: { x: 300.15, y: 0.698, z: -0.2 }   // his phone on its charger on his dining table's near end: chapter 1's own place
+                                              // (its HX + 0.15), read by his flat's things as they are copied from it
   };
   { const [x, z] = roadPos(WORLD_AT.spawn.s, WORLD_AT.spawn.d); Object.assign(DATA.spawn, { x, z, rot: yawIn(WORLD_AT.spawn.s) }); }
   { const [x, z] = roadPos(WORLD_AT.ask.s, WORLD_AT.ask.d); Object.assign(DATA.shrine, { x, z }); Object.assign(DATA.ghostHome, { x, z }); }
@@ -4308,7 +4310,7 @@
         bottle(mB1, mCap, mL1, SHOWER.x0 + 0.11, SHOWER.z0 + 0.06, 0.19); bottle(mB2, mB1, mL2, SHOWER.x0 + 0.24, SHOWER.z0 + 0.065, 0.16);
         /* the bathroom's light: its ceiling's downlight, its spill on the shower's walls (look 'bath': on with bathLight) */
         disc(mChr, HX + 5.4, 2.395, -1.8, 0.06, 0.01, 24);
-        glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');
+        glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, 'bath', hisG);
         pool(SHOWER.x0 + 0.004, 1.5, (SHOWER.z0 + SHOWER.z1) / 2, 1.0, 1.6, 0xffeedd, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'bath' });
         pool((SHOWER.x0 + SHOWER.x1) / 2, 1.4, SHOWER.z0 + 0.004, 0.85, 1.8, 0xffeedd, 0.14, { rx: 0, parent: hisG, look: 'bath' });
         pool((SHOWER.x0 + SHOWER.x1) / 2, 0.006, (SHOWER.z0 + SHOWER.z1) / 2, 0.8, 0.95, 0xffeedd, 0.18, { parent: hisG, look: 'bath' }); }
@@ -4371,7 +4373,7 @@
         x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(4, 4, 56, 30);
         const mF = B({ map: tex(done(THREE, c, false)) }), q = new THREE.Mesh(new THREE.PlaneGeometry(0.052, 0.104), mF);
         q.position.set(HX - 3.32, 1.05, LIV.z0 - 0.1705); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry);
-        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, hisG, 'corr'); }
+        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, 'corr', hisG); }
       for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
       boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
       /* HIS BLOCK'S FACE round his windows (the neighbours' balconies beside and over and under his, the tower's walls),
@@ -4487,7 +4489,7 @@
           const mE = new THREE.MeshBasicMaterial({ map: tE }); mats.push(mE);
           boxW(mWhite, x, 2.33, Z - 0.03, 0.4, 0.16, 0.06, 2 | 4 | 8 | 16 | 32);
           const qe = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.135), mE); qe.position.set(x, 2.33, Z - 0.0612); qe.rotation.y = Math.PI; hisG.add(qe); owned.push(qe.geometry);
-          glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, hisG, 'corr');
+          glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, 'corr', hisG);
           pool(x, 2.33, Z - 0.004, 1.3, 0.9, 0x40ff90, 0.08, { rx: 0, ry: Math.PI, parent: hisG, look: 'corr' }); }
         /* THE HOSE REEL cabinet on the far wall, near the window end, the reel seen through its glass; an extinguisher by it */
         { const x = HX - 8.62, Z = FW, mRed = M({ color: 0xb2231b, roughness: 0.4, metalness: 0.1 });

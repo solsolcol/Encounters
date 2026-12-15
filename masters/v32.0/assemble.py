@@ -85,6 +85,11 @@ EDITS = [
     # (the game's ghosts, c_zgame.js) the rig's own Running is a take that travels too: walked on the spot, the group moved,
     # its pace read as a walk's is (the headless soldier's run at him). Nobody else in this chapter plays a take of that name
     ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;", "const WALKS = /^(walkdance|Run_02|Run_03|Walking|Running)$/;"),
+    # (his flat the next morning, CP5.5: chapter 1's flat copied whole) chapter 1's glow takes (parent, look), this chapter's
+    # (look, parent): its three glows in his flat turned round, or the bathroom's light would be asked to hold the sprite
+    ("glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');", "glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, 'bath', hisG);"),
+    ("glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, hisG, 'corr'); }", "glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, 'corr', hisG); }"),
+    ("glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, hisG, 'corr');", "glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, 'corr', hisG);"),
 ]
 
 AT = ['open', 'in', 'fence', 'back', 'game', 'tree', 'turn', 'ask', 'lose', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3; `game` the way back's game and `tree` the fight under it: the plan's 9.3.8b)

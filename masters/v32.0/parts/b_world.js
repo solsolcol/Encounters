@@ -93,7 +93,9 @@
   const WORLD_AT = {
     spawn: { s: RS.spawn, d: 0 },
     ask: { s: RS.ryan, d: -0.2 },
-    flat: { x: 300, z: 0 }                    // his flat, the next morning (the endings only)
+    flat: { x: 300, z: 0 },                   // his flat, the next morning (the endings only)
+    phone: { x: 300.15, y: 0.698, z: -0.2 }   // his phone on its charger on his dining table's near end: chapter 1's own place
+                                              // (its HX + 0.15), read by his flat's things as they are copied from it
   };
   { const [x, z] = roadPos(WORLD_AT.spawn.s, WORLD_AT.spawn.d); Object.assign(DATA.spawn, { x, z, rot: yawIn(WORLD_AT.spawn.s) }); }
   { const [x, z] = roadPos(WORLD_AT.ask.s, WORLD_AT.ask.d); Object.assign(DATA.shrine, { x, z }); Object.assign(DATA.ghostHome, { x, z }); }
