@@ -24,6 +24,7 @@
        No lamp is a light (v9.4, v15.1): each is a painted pool and a glow, as M1 had them. */
     const RY54 = -0.125;                                             // the road's surface under the footway's
     const ROADTREES = [];                                            // every tree stood along it: { g, x, z, on } (roadCull)
+    const TUFT54 = {};                                               // each lamp's own grass, by the lamp's place along the road (its glow follows the lamp)
     const ROADBUSH = [];                                             // each stretch of the bank's plants: { x, z, on, ims } (roadCull)
 
     /* ---------------------------------------------- a ribbon along the road: from s0 to s1, from the lateral d0 at height y0 to
@@ -565,12 +566,15 @@
            and half of these stood as black splats on the grass (seen in their first pictures, 14 Dec 2026). And a tuft
            inside a lamp's pool is on a material of its own, lifted and warmed as the pool lifts the ground under it (the
            pool is paint on the ground: nothing standing in it is lit by it) */
-        { const tm = pic(wTuft(54188)), mTuft = night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5), mTuftLit = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0xd9a25e });
-          const pools = RS.lamps.filter(s => s !== RS.lampDead).map(s => roadPos(s, 1.6));
+        /* (a lifted colour was not enough: the scene's own light is a night's, and the tufts in a pool still stood black on
+           it. Each lamp's tufts have a material of their own that GLOWS a little in the lamp's colour, and the lamp's own
+           dimming drives it (b_world.js lampK: `Lp.tuft`), so a lamp that dies or stutters takes its grass with it) */
+        { const tm = pic(wTuft(54188)), mTuft = night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5);
+          const pools = RS.lamps.map(s => { const q = roadPos(s, 1.6), m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x6e5a3c, emissive: 0xb07a34, emissiveMap: tm, emissiveIntensity: 0.55 }); TUFT54[s] = m; return [q[0], q[1], m]; });
           for (const [dE, n] of [[-XS.foot - 0.05, 330], [XS.foot + 0.05, 330], [XS.kerb - 0.22, 240]]) for (let k = 0; k < n; k++) {
             const s = VIL54.fore + 1.5 + r2() * (L1 - VIL54.fore - 5), d = dE + (r2() - 0.5) * 0.14, w = 0.24 + r2() * 0.3, h = 0.07 + r2() * 0.12, a = r2() * 3.1416, c = roadPos(s, d), cx = Math.cos(a) * w / 2, cz = Math.sin(a) * w / 2, u0 = Math.floor(r2() * 4) / 4, lean = (r2() - 0.5) * 0.06;
             const P = [[c[0] - cx, 0, c[1] - cz], [c[0] + cx, 0, c[1] + cz], [c[0] + cx + lean, h, c[1] + cz + lean], [c[0] - cx + lean, h, c[1] - cz + lean]], U = [[u0, 0], [u0 + 0.25, 0], [u0 + 0.25, 1], [u0, 1]];
-            const Bt = batchOf(pools.some(q => Math.hypot(q[0] - c[0], q[1] - c[1]) < 6.5) ? mTuftLit : mTuft);
+            const near = pools.find(q => Math.hypot(q[0] - c[0], q[1] - c[1]) < 8.2), Bt = batchOf(near ? near[2] : mTuft);
             for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(0, 1, 0); Bt.u.push(U[i][0], U[i][1]); } } }
       }
 
@@ -591,7 +595,7 @@
           const [hx, hz] = roadPos(s, 3.4), [px, pz] = roadPos(s, 1.6);
           /* (every part of a lamp's light is its own record's, so a lamp can be DEAD, the whole of it, or flicker: the road
              grown has one of each: b_world.js lampSet) */
-          LAMPS.push({ s, i, x: hx, z: hz, k: 1, st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1,
+          LAMPS.push({ s, i, x: hx, z: hz, k: 1, st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1, tuft: TUFT54[s] || null,
             pool: pool(px, 0.03, pz, 19, 19, 0xff8426, 0.6, { look: 'lamps', parent: gR }),
             head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR),
             more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR)] }); });

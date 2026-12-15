@@ -19,10 +19,10 @@
        where it goes: the dust in the torch's beam, the lamps burning low, the gold breath, the rings over the people,
        the darkening at the top of the picture, the taxi and the plane, every sound */
     const W = DATA.words;
-    const PHASES = ['in', 'fence', 'back', 'turn'];
+    const PHASES = ['in', 'fence', 'back', 'tree', 'turn'];
     /* (the way back's game keeps its place in the mark: the stretch reached, and how many of the nine had stopped by
        then: c_zgame.js rgCheckpoint) */
-    const RECEIPTS = { in: [], fence: [], back: ['st1', 'st2', 'st3', 'st4', 'bk1', 'bk2', 'bk3'], turn: [] };
+    const RECEIPTS = { in: [], fence: [], back: ['st1', 'st2', 'st3', 'st4', 'bk1', 'bk2', 'bk3'], tree: ['bk1', 'bk2', 'bk3'], turn: ['bk1', 'bk2', 'bk3'] };
     const play = { run: 0, busy: false, found: new Set() };
     let phase = null, booted = false, decOpen = false, lookName = 'ROAD';
     const live = (run) => alive && run === play.run;
@@ -46,7 +46,7 @@
     /* ---------------------------------------------------------------- the light by where he is on the road (the chapter's own
        presets: the village's edge, the road, under the tree, the hill's foot), eased as he walks from one into the next */
     function lookAt0(name, secs = 0) { lookName = name; worldLook(name); if (kit && kit.daylight) kit.daylight(PRESETS[name] || ROAD, secs); }
-    const placeLook = (s) => (s < 36 ? 'VILLAGE' : (s > RS.limb[0] - 8 && s < RS.limb[1] + 6) ? 'TREE' : s > RS.bend + 12 ? 'HILL' : 'ROAD');
+    const placeLook = (s) => (phase === 'tree' ? 'TREE' : s < 36 ? 'VILLAGE' : (s > RS.limb[0] - 8 && s < RS.limb[1] + 6) ? 'TREE' : s > RS.bend + 12 ? 'HILL' : 'ROAD');
 
     /* ---------------------------------------------------------------- the chapter's clock and its one voice at a time
        (chapter 3's queue, as episode 4 and episode 5's chapters copy it). The clock runs in play only, on wall time, so a
@@ -574,7 +574,7 @@
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, turn: /^zv54[A-D]$/ };
+    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^zv54[A-D]$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
@@ -616,7 +616,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       if (kit.urge) kit.urge(null);
-      inStop(); gameStop(); railsStop(); folReset();
+      inStop(); gameStop(); railsStop(); bossStop(); folReset();
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
@@ -631,7 +631,8 @@
       if (R.p === 'in') inBegin();
       else if (R.p === 'fence') { book('fence'); fenceBegin(); }
       else if (R.p === 'back') { book('back'); play.found = new Set(R.found); saveMark(); backBegin(true); }
-      else { book('turn'); turnBegin(); }
+      else if (R.p === 'tree' && RAILS54) { book('tree'); play.found = new Set(R.found); saveMark(); bossBegin(); }
+      else { book('turn'); play.found = new Set(R.found); saveMark(); turnBegin(); }
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;

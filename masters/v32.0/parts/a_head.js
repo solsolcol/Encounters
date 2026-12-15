@@ -264,7 +264,10 @@
       rgBroke: '{who} cannot go on.', rgBack: '{who} is walking again.',
       rgRank: 'ROAD CLEARED · {r}',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
-      rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.',
+      rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
+      /* under the tree (the plan's 9.3.4): its hold on Ryan, and its hair along the ground */
+      rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow the hair on the ground before it reaches you.',
+      rbHigh: 'Not up there. Only what is near him.', rbDown: 'IT IS COMING DOWN.', rbTight: 'It is pulling him up.',
       rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',
       /* each stretch's job, in a sentence (the objective while nothing is coming) */
       rgJobs: ['Walk back to the village. Stay in front.', 'Clear the road round the bend.', 'Clear the road past the dead lamp.', 'Keep going. Watch the trees.', 'Get everyone past the big tree.'],

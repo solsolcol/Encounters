@@ -547,7 +547,8 @@
     const LAMPS = [];
     function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps'), dead = Lp.st === 'dead', f = dead ? 0 : (Lp.st === 'flick' ? Lp.fk : 1);
       Lp.pool.m.opacity = Lp.pool.o0 * k * on * f; Lp.head.m.opacity = dead ? 0 : Lp.head.o0 * (0.25 + 0.75 * k) * on * (0.3 + 0.7 * f);
-      for (const r of Lp.more || []) r.m.opacity = r.o0 * k * on * f; }
+      for (const r of Lp.more || []) r.m.opacity = r.o0 * k * on * f;
+      if (Lp.tuft) Lp.tuft.emissiveIntensity = 0.55 * k * on * f; }
     /* A LAMP'S STATE: 'on', 'dead' (nothing of it lit: its pole stands dark), or 'flick' (it burns, and every few seconds
        stutters: lampFlick, on the wall's clock; a film's seek shows whichever instant it lands on: it is weather, not story).
        The road grown stands one dead and one flickering down the long stretch; the way back's game puts others out */

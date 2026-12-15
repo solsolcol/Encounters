@@ -20,7 +20,7 @@
        Every state here is a function of the mode's own clock (kit.rails' t), so its slow motion slows all of it and a
        menu, a window or a hidden tab stands all of it still. */
     const RAILS54 = !!(ctx.kit && ctx.kit.rails);
-    const RW = { pace: 0.92, from: RS.stair - 5, to: RS.tree + 7, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
+    const RW = { pace: 0.92, from: RS.stair - 5, to: STATION.turn.at.s, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
                  breath: 5, refill: 0.3, reach: 18, grace: 0.22, lookMax: 0.62, lookRate: 1.5,
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.85, tellFast: 0.42, strike: 0.2, back: 0.65,
                  hitSanity: -7, throughNerve: 0.12,
@@ -100,7 +100,9 @@
        FACE (what the lens turns to as it strikes): for a body, read from its own head and hips where it is drawn */
     const GH_AT = { soldier: [-0.24, -0.08], pontianak: [-0.1, 0.09], redlady: [-0.2, -0.05] };      // [the ring, the face] from the head joint, metres up
     function ghostPlace(G) {
-      const [x, z] = roadPos(G.s, G.d), ex = yaw.position.x, ez = yaw.position.z, ry = Math.atan2(ex - x, ez - z);
+      /* (UNDER THE TREE he stands turned back, and what comes at him comes from the tree's side: every ghost keeps its own
+         numbers, ahead being the smaller s, and is DRAWN the other side of him: RG.mirror) */
+      const [x, z] = roadPos(RG.mirror ? 2 * RG.s - G.s : G.s, G.d), ex = yaw.position.x, ez = yaw.position.z, ry = Math.atan2(ex - x, ez - z);
       if (!G.c0) { G.c0 = [0, 0, 0]; G.c1 = [0, 0, 0]; G.at = [0, 0, 0]; G.face = [0, 0, 0]; }
       if (G.P) {
         put(G.P, x, z, ry + (G.turn || 0), G.y);
@@ -185,6 +187,11 @@
       RG.breath--; RG.refT = 0;
       let hit = null, hb = null;
       for (const G of RG.ghosts) { if (!GH_OPEN[G.kind].includes(G.st)) continue; const q = rayToGhost(r, G); if (q.miss < 0.42 + RW.grace && (!hb || q.at < hb.at)) { hit = G; hb = q; } }
+      /* (under the tree: a pale light on a strand, or the tip of its hair on the ground, if that is nearer than any ghost) */
+      const bh = RG.boss ? bossRay(r) : null;
+      if (bh && (!hb || bh.at < hb.at)) { const o2 = r.origin, d2 = r.dir;
+        burstAt([o2[0] + d2[0] * 1.1, o2[1] - 0.16 + d2[1] * 1.1, o2[2] + d2[2] * 1.1], 0.5, 0.22, [d2[0] * 6, d2[1] * 6, d2[2] * 6]); burstAt(bh.p, 1.9, 0.5, [0, 0.4, 0]);
+        sfx54('u54breath', 0.9, 0); RG.tapT = RG.t; bossStruck(bh); return; }
       const o = r.origin, d = r.dir, far = hit ? hb.at : 9, p = [o[0] + d[0] * far, o[1] + d[1] * far, o[2] + d[2] * far];
       burstAt([o[0] + d[0] * 1.1, o[1] - 0.16 + d[1] * 1.1, o[2] + d[2] * 1.1], 0.5, 0.22, [d[0] * 6, d[1] * 6, d[2] * 6]);
       burstAt(p, hit ? 2.3 : 1.1, hit ? 0.5 : 0.3, [0, 0.4, 0]);
@@ -404,7 +411,7 @@
       if (kit && kit.pop) kit.pop(W.rgBroke.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken - 1)]), { screen: { sx: 0.5, sy: 0.36 }, tone: 'white', big: true, secs: 1.9, key: 'nine54' });
       sfx54('u54broke', 1, 0); if (kit && kit.buzz) kit.buzz([60, 60, 60]);
       if (RG.broken >= RN.maxBroken) rgFail('nine'); }
-    const rgLoss = () => ({ say: RG.failWhy === 'nine' ? W.rgLostNine : W.rgLostFaint, teaching: W.rgLostTeach, resume: true });
+    const rgLoss = () => ({ say: RG.failWhy === 'nine' ? W.rgLostNine : RG.failWhy === 'ryan' ? W.rgLostRyan : W.rgLostFaint, teaching: W.rgLostTeach, resume: true });
     function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null;
       rgSightBack(); chantBtn();
       if (kit) { kit.railsMarks(null); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
@@ -435,7 +442,8 @@
       if (RG.broken > 0) { RG.broken--; if (kit && kit.pop) kit.pop(W.rgBack.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken)]), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 1.8, key: 'nine54' }); }
       if (kit && kit.railsSlow) { kit.railsSlow(0.35, { secs: 0.1 }); RG.slowT = RG.t + 0.42; }
       rgCall(W.rgChantCall); sfx54('u54chantall', 1, 0); if (kit && kit.buzz) kit.buzz([40, 30, 40, 30, 120]);
-      for (let i = 1; i <= 8; i++) { const [x, z] = roadPos(RG.s - i * 2.4, RG.d + (i % 2 ? 0.55 : -0.55)); RG.fx.push({ at: RG.t + i * 0.06, p: [x, 0.85, z] }); } }
+      for (let i = 1; i <= 8; i++) { const [x, z] = roadPos(RG.s - i * 2.4 * (RG.mirror ? -1 : 1), RG.d + (i % 2 ? 0.55 : -0.55)); RG.fx.push({ at: RG.t + i * 0.06, p: [x, 0.85, z] }); }
+      if (RG.boss) for (const Q of RB.runners) if (Q.on) { Q.on = false; RG.clears++; } }
     /* A STRETCH BEGUN, AND A STRETCH CLEARED: its rank from what it cost (S, A, B or C), the nerve lifted, the look back
        over his shoulder at the nine, and THE GAME'S PLACE KEPT: the mark says which stretch is next and how many of the
        nine have stopped, and the run is held as it stands (kit.losePoint), so a loss begins that stretch again */
@@ -457,8 +465,9 @@
       return best; }
     function rgPose(t, dt) {
       /* (faceOut turns a BODY, which faces +z, toward the village; the lens looks down -z, so its turn is that and a half turn: v5.0) */
-      const [x, z] = roadPos(RG.s, RG.d), face = faceOut(RG.s) + Math.PI, F = rgFocus();
-      let wantYaw = 0, wantPitch = RW.upPitch;
+      const [x, z] = roadPos(RG.s, RG.d), face = faceOut(RG.s) + Math.PI + (RG.mirror ? Math.PI : 0), F = rgFocus();
+      /* (under the tree the lens holds Ryan low in the frame and the strands up to its top: tipped up a little) */
+      let wantYaw = 0, wantPitch = RG.boss ? 0.2 : RW.upPitch;
       let quick = 1;
       if (F) { const hot = ghRing(F) >= 1, p = hot && F.face ? F.face : F.at, bearing = Math.atan2(-(p[0] - x), -(p[2] - z)); let off = bearing - face; while (off > Math.PI) off -= 2 * Math.PI; while (off < -Math.PI) off += 2 * Math.PI;
         wantYaw = Math.max(-RW.lookMax, Math.min(RW.lookMax, off)) * (hot ? 1 : 0.8);
@@ -478,6 +487,10 @@
                pitch: (RG.pitchAim * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.45 * dip * (1 - dk) + kick * 0.22 + tk * 0.012,
                roll: kick * 0.09 * Math.sin(ku * 26), fov: (portrait ? 70 : 60) - 6 * RG.zoomK + 4 * gl };
     }
+    /* where the objective's box ends on the page, in px (null while it is not shown) */
+    let _obEl = null;
+    function rgObjBox() { if (!_obEl) _obEl = document.querySelector('#objective .obox') || document.getElementById('objective'); if (!_obEl) return null;
+      const r = _obEl.getBoundingClientRect(); return r.height > 4 && r.bottom > 0 ? r.bottom : null; }
     /* the rings over what is coming, and his breath's five marks round the hold (the seam's canvas) */
     function rgMarks() {
       const L = RG.marks; L.length = 0;
@@ -491,7 +504,10 @@
       /* THE NINE AND THEIR NERVE, under the objective: a bar (red when it is nearly gone) and nine marks, one dark for each
          who has stopped; THE CHANT'S METER, a ring filling at the foot of the screen until the button stands in the
          middle; THE TREE'S LOOK: a white ring opening down from the top of his sight to the thin ring where it lands */
-      { const Ww = innerWidth, Hh = innerHeight, py = Hh > Ww ? 0.205 : 0.27, bw = Math.min(190, Ww * 0.46);
+      /* (placed by measure: 12 px under the objective's own box where it really stands, read each frame: on a phone that
+         box is one line or two, and a bar set at a share of the screen stood behind it: seen in the game's first
+         pictures, 15 Dec 2026) */
+      { const Ww = innerWidth, Hh = innerHeight, ob = rgObjBox(), py = (ob ? ob + 14 : Hh * (Hh > Ww ? 0.24 : 0.3)) / Hh, bw = Math.min(190, Ww * 0.46);
         L.push({ sx: 0.5, sy: py, bar: [bw, 8], k: RG.nerve, color: RG.nerve < 0.3 ? '#ff5a3c' : '#ffe08a', a: 0.95 });
         for (let i = 0; i < 9; i++) { const on = i < 9 - RG.broken; L.push({ sx: 0.5 + (i - 4) * 15 / Ww, sy: py + 16 / Hh, r: 4, color: on ? '#ffe9b0' : '#8a2a1e', w: 1.5, a: on ? 0.95 : 0.85, fill: on ? 0.9 : 0.12 }); }
         if (RG.chant > 0.01 && RG.chant < 1) { L.push({ sx: 0.5, sy: 0.925, r: 15, color: '#3a3320', w: 4, a: 0.7 }); L.push({ sx: 0.5, sy: 0.925, r: 15, k: RG.chant, color: '#ffd76a', w: 4, a: 0.95 }); }
@@ -499,6 +515,7 @@
           if (K.st === 'warn') { L.push({ sx: 0.5, sy: -0.08, r: R1, color: '#ffffff', w: 1.5, a: 0.4 }); L.push({ sx: 0.5, sy: -0.08, r: Hh * 0.1 + (R1 - Hh * 0.1) * u, color: '#ffffff', w: 5 + 3 * u, a: 0.55 + 0.4 * u }); }
           else if (K.st === 'held') L.push({ sx: 0.5, sy: -0.08, r: R1, color: '#ffffff', w: 7, a: 0.9 * (1 - rg01((RG.t - K.t1) / RN.lookHold)) });
           else L.push({ sx: 0.5, sy: -0.08, r: R1, color: '#ff3a2c', w: 9, a: 0.9 * (1 - rg01((RG.t - K.t1) / 0.9)) }); } }
+      if (RG.boss) bossMarks(L);
       const S = kit.railsState(), H = S && S.holdAt;
       if (H) for (let i = 0; i < RW.breath; i++) { const a = (-150 + 30 * i) * Math.PI / 180, R = H[2] + 20, on = i < RG.breath;
         L.push({ sx: (H[0] + R * Math.cos(a)) / innerWidth, sy: (H[1] + R * Math.sin(a)) / innerHeight, r: 7, color: '#ffe08a', w: 2, a: on ? 1 : 0.35, fill: on ? 1 : 0 }); }
@@ -550,6 +567,7 @@
       if (RG.frozen) { for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, 0); burstTick(0); rgFx(); rgMarks(); return; }
       /* (the loss: asked of the engine until it takes it: a window was up) */
       if (RG.failed) { if (RG.loseWait && kit && kit.lose && kit.lose(rgLoss())) RG.loseWait = false; return; }
+      if (RG.boss) { bossFrame(t, dt); return; }
       RG.t = t;
       if (RG.slowT > 0 && RG.t >= RG.slowT) { RG.slowT = -9; if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0.25 }); }
       /* the walk: always forward (R32, R34). A walker's pace through what is coming, slower while a ring is red; a
@@ -559,6 +577,9 @@
       const tense = !!RG.look || RG.ghosts.some(G => ghRing(G) > 0), left = !!nxt || alive;
       let want = tense ? RW.pace * 0.45 : alive ? RW.pace : (nxt && RG.s - nxt.s > 4) || !nxt ? RN.hurry : RW.pace;
       if (alive && nxt && !nxt.over) want *= Math.max(0.18, Math.min(1, (RG.s - nxt.s + 1.5) / 5));
+      /* (past the last wave he walks UNDER THE TREE to lamp A: a walker's pace, the night's sound closed down round him) */
+      if (!nxt && !alive) want = RW.pace * 1.2;
+      { const under = !nxt && RG.s < RS.tree + 10 && RG.s > RS.tree - 9; if (under !== !!RG.hushed) { RG.hushed = under; if (kit && kit.hush) kit.hush(under ? 0.85 : 0, { secs: 1.4 }); } }
       if (left) want *= Math.max(0.16, Math.min(1, (RG.s - RW.to) / 6));
       RG.v += Math.max(-1.6 * dt, Math.min(1.2 * dt, want - RG.v)); RG.s -= RG.v * dt; RG.dist += RG.v * dt;
       RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs));
@@ -570,15 +591,223 @@
       if (RG.stg > 0) { let n = 0; for (const G of RG.ghosts) if (GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
       for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt);
       lookTick();
-      for (const f of RG.fx.slice()) if (RG.t >= f.at) { burstAt(f.p, 3.3, 0.75, [0, 0.7, 0]); RG.fx.splice(RG.fx.indexOf(f), 1); }
+      rgFxDue();
       if (RG.failed) return;
       burstTick(dt); rgFx(); rgMarks(); chantBtn();
       /* a stretch is cleared when its last wave has come and nothing of it stands */
       if (!RG.stDone && RG.wave > 0 && !rgAlive() && !Wv.slice(RG.wave).some(w => w.st === RG.stg)) { stretchDone(); rgCall(W.rgKeepCall); }
       const act = rgAlive();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : act ? W.rgBlow : W.rgJobs[Math.min(W.rgJobs.length - 1, RG.stDone ? RG.stg + 1 : RG.stg)], { complete: false });
-      if (RG.s <= RW.to && !left && !glancing) rgEnd();
+      if (RG.s <= RW.to + 0.05 && !left && !glancing) rgEnd();
     }
+    function rgFxDue() { for (const f of RG.fx.slice()) if (RG.t >= f.at) { burstAt(f.p, f.size || 3.3, 0.75, [0, 0.7, 0]); RG.fx.splice(RG.fx.indexOf(f), 1); } }
+
+    /* ================================================================ THE TREE, AND RYAN UNDER IT (the plan's 9.3.4; his R26:
+       "the devotee being stuck and enthralled by an entity on the treetop, and the player needs to fight it in a boss like
+       moment"; his tap R28: the fight is FOR RYAN; the thing is never blown at and never beaten). He stands at lamp A
+       turned back. Ryan stands at the lamp's edge with his face lifted to the tree. NOTHING OF THE THING IS DRAWN (the
+       plan's first law): only what it does.
+         1 · ITS HOLD. Five dark strands come down out of the crown, out of the frame's top, to Ryan's face. A PALE LIGHT
+             slides down each; when one reaches him the strand pulls tight and he is drawn up a little. A breath on a
+             light on the LOWER half of its strand snaps the strand (gold runs up it and out of sight). A moment after
+             every snap IT LOOKS (the white ring: eyes down), and while his eyes are down what it sends arrives: pocongs
+             let down from its limbs, the soldiers from behind its trunk. A snapped strand grows back: all five must be
+             down at once. Four pulled tight together: it has him. A breath sent up the upper half of a strand is a look.
+         2 · IT COMES DOWN. Ryan sags; the strands hold. Its hair runs out along the ground from the tree's foot toward
+             the nine: each runner's tip is blown before it reaches him. It looks in pairs, the second fast. The lady
+             in red stands by Ryan and is nearer each time his eyes come up.
+       Then the picture holds, and the question (c_play.js turnBegin). The same hold, breath, rings, nerve, chant and loss
+       as the way back's: this is its last part, and a loss begins it again here (the mark is `tree`) */
+    const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 14, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.03,
+                 runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
+    const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
+                 made: false, g: null, head: [0, 0, 0], torch: null };
+    const _sp = new Float32Array(96);
+    function bossMake() {
+      if (RB.made) return; RB.made = true;
+      const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; gR.add(g); RB.g = g;
+      const strip = (NS) => { const geo = new THREE.BufferGeometry(), idx = []; for (let k = 0; k < NS; k++) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3)); geo.setIndex(idx); owned.push(geo); return geo; };
+      const mS = B({ color: 0x0c0a09, side: THREE.DoubleSide });
+      const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
+      for (let i = 0; i < BN.strands; i++) {
+        const geo = strip(16), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
+        const bm = new THREE.SpriteMaterial({ map: rgTex, color: 0xdfe8f2, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(bm);
+        const bead = new THREE.Sprite(bm); bead.renderOrder = 8; bead.scale.setScalar(0.34); g.add(bead);
+        const an = i * 1.26 + 0.4;
+        RB.strands.push({ i, NS: 16, geo, mesh, bead, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
+      }
+      const mR = B({ color: 0x0a0807, side: THREE.DoubleSide });
+      for (let i = 0; i < 6; i++) { const geo = strip(20), mesh = new THREE.Mesh(geo, mR); mesh.frustumCulled = false; mesh.visible = false; g.add(mesh);
+        RB.runners.push({ i, NS: 20, geo, mesh, on: false, u: 0, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
+      /* his torch, fallen at his feet: a pool of its light on the path and a small glow (painted: never a light, v9.4) */
+      const R = TURNAT.ryan;
+      RB.torch = [pool(R.x + 0.35, 0.036, R.z + 0.2, 2.6, 2.6, 0xffe6b0, 0.55, { parent: g }), glow(R.x + 0.45, 0.12, R.z + 0.3, 0.5, 0xfff0c8, 0.9, null, g)];
+    }
+    /* a point of a strand at the share u of its length from the crown (0) to his face (1): it hangs and sways unless it
+       is pulled tight */
+    function strandAt(S, u, out) { const H = RB.head, A = S.a, tight = S.st === 'tight' || S.st === 'held', env = Math.sin(Math.PI * u), ph = RB.t * 0.8 + S.i * 1.9 + u * 3.1, sw = tight ? 0.02 : 0.3;
+      const p = out || [0, 0, 0]; p[0] = A[0] + (H[0] - A[0]) * u + Math.sin(ph) * sw * env; p[1] = A[1] + (H[1] - A[1]) * u - (tight ? 0 : 0.55 * env); p[2] = A[2] + (H[2] - A[2]) * u + Math.cos(ph * 0.83) * sw * env; return p; }
+    function strandLay(S, cam) {
+      const NS = S.NS, pos = S.geo.attributes.position.array, tight = S.st === 'tight' || S.st === 'held';
+      /* (how much of it is there, from the crown down: growing back, or drawn up out of sight when it is snapped) */
+      const has = S.st === 'gone' ? 1 - rg01(S.t / 0.45) : S.st === 'grow' ? rg01(S.t / 1.6) : S.st === 'off' || S.st === 'wait' ? 0 : 1;
+      S.mesh.visible = has > 0.01; if (!S.mesh.visible) return;
+      const q = [0, 0, 0];
+      for (let k = 0; k <= NS; k++) { strandAt(S, (k / NS) * has, q); _sp[k * 3] = q[0]; _sp[k * 3 + 1] = q[1]; _sp[k * 3 + 2] = q[2]; }
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1);
+        const dx = _sp[b * 3] - _sp[a * 3], dy = _sp[b * 3 + 1] - _sp[a * 3 + 1], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], cx = cam.x - _sp[k * 3], cy = cam.y - _sp[k * 3 + 1], cz = cam.z - _sp[k * 3 + 2];
+        let sx = dy * cz - dz * cy, sy = dz * cx - dx * cz, sz = dx * cy - dy * cx; const sl = Math.hypot(sx, sy, sz) || 1, w = (tight ? 0.032 : 0.024) * (1 - 0.45 * (k / NS)); sx *= w / sl; sy *= w / sl; sz *= w / sl;
+        pos[k * 6] = _sp[k * 3] - sx; pos[k * 6 + 1] = _sp[k * 3 + 1] - sy; pos[k * 6 + 2] = _sp[k * 3 + 2] - sz; pos[k * 6 + 3] = _sp[k * 3] + sx; pos[k * 6 + 4] = _sp[k * 3 + 1] + sy; pos[k * 6 + 5] = _sp[k * 3 + 2] + sz; }
+      S.geo.attributes.position.needsUpdate = true;
+    }
+    /* a runner of its hair on the ground: where the share u of its way is (the road's own x and z), wavering less as it
+       nears him */
+    function runnerAt(Q, u) { const s = Q.from[0] + (Q.to[0] - Q.from[0]) * u, d = Q.from[1] + (Q.to[1] - Q.from[1]) * u + 0.38 * Math.sin(u * 9 + Q.seed) * (1 - u); return roadPos(s, d); }
+    function runnerLay(Q) {
+      const NS = Q.NS, pos = Q.geo.attributes.position.array, burn = Q.burn > 0 ? rg01((RG.t - Q.burn) / 0.4) : 0;
+      Q.mesh.visible = Q.on || (Q.burn > 0 && burn < 1); if (!Q.mesh.visible) return;
+      const uu = Q.u * (1 - burn);
+      for (let k = 0; k <= NS; k++) { const p = runnerAt(Q, uu * k / NS); _sp[k * 3] = p[0]; _sp[k * 3 + 1] = 0.035; _sp[k * 3 + 2] = p[1]; }
+      for (let k = 0; k <= NS; k++) { const a = Math.max(0, k - 1), b = Math.min(NS, k + 1); const dx = _sp[b * 3] - _sp[a * 3], dz = _sp[b * 3 + 2] - _sp[a * 3 + 2], l = Math.hypot(dx, dz) || 1, w = 0.03 + 0.17 * Math.pow(1 - k / NS, 0.7);
+        pos[k * 6] = _sp[k * 3] - dz / l * w; pos[k * 6 + 1] = 0.035; pos[k * 6 + 2] = _sp[k * 3 + 2] + dx / l * w; pos[k * 6 + 3] = _sp[k * 3] + dz / l * w; pos[k * 6 + 4] = 0.035; pos[k * 6 + 5] = _sp[k * 3 + 2] - dx / l * w; }
+      Q.geo.attributes.position.needsUpdate = true;
+    }
+    function bossBegin() {
+      bossMake();
+      phase = 'tree'; play.busy = true; lookAt0('TREE'); warm('tree');
+      worldPhase('turn'); folReset();
+      let b0 = 0; for (const c of play.found) if (/^bk\d$/.test(c)) b0 = Math.max(b0, +c[2]);
+      for (const G of RG.ghosts.slice()) ghostGone(G);
+      RG.fx.length = 0;
+      Object.assign(RG, { on: true, boss: true, mirror: true, run: play.run, t: 0, s: STATION.turn.at.s, d: STATION.turn.at.d, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0.2,
+                          ended: false, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0, stg: 5, stDone: false, nerve: Math.max(0.6, RG.nerve || 1), broken: b0, chantShown: false, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
+                          failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
+      Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
+      RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; S.bead.material.opacity = 0; });
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.mesh.visible = false; }
+      RB.g.visible = true;
+      { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
+      if (typeof gaze === 'function') gaze(cast.ryan, RB.strands[2].a, { reach: 0.9, secs: 1.4 });
+      rgSaidAt = -9;
+      if (visOpen() && kit && kit.vision) kit.vision(false);
+      const run = play.run;
+      after(0.05, () => { if (!live(run) || !RB.on) return;
+        if (kit && kit.losePoint) kit.losePoint();
+        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
+        if (!ok) { console.warn('e5c4: the rails would not open under the tree (state ' + getState() + ')'); RG.on = false; RB.on = false; turnBegin(); return; }
+        play.busy = false; rgCall(W.rgBlowCall); });
+    }
+    /* what it sends while his eyes are down: pocongs let down from its limbs; every third time, the soldiers from behind
+       its trunk (each kept to what is free: never more than he could answer) */
+    function bossSend() { RB.sendN++; const n = RG.ghosts.filter(G => GH_OPEN[G.kind].includes(G.st)).length; if (n >= 2) return;
+      if (RB.sendN % 3 === 0) soldiersSpawn(RG.s - 15, -1); else ghostSpawn(RG.s - 11.5, RB.sendN % 2 ? 0.55 : -0.45, false, { y0: 5.6, drop: true }); }
+    function bossRay(r) { const o = r.origin, d = r.dir; let best = null;
+      const test = (p, rad, what) => { const vx = p[0] - o[0], vy = p[1] - o[1], vz = p[2] - o[2], t = vx * d[0] + vy * d[1] + vz * d[2]; if (t < 0.4 || t > 26) return;
+        const m = Math.hypot(vx - d[0] * t, vy - d[1] * t, vz - d[2] * t); if (m < rad && (!best || t < best.at)) best = Object.assign({ at: t, p: [p[0], p[1], p[2]] }, what); };
+      if (RB.ph === 1) for (const S of RB.strands) if (S.st === 'slide' || S.st === 'tight') test(S.at, 0.45 + RW.grace, { S });
+      if (RB.ph === 2) for (const Q of RB.runners) if (Q.on) test(Q.tip, 0.55 + RW.grace, { Q });
+      return best; }
+    function bossStruck(h) {
+      RG.breath--; RG.refT = 0;
+      if (h.S) { const S = h.S;
+        /* (a breath sent up the upper half of a strand goes nowhere, and counts as a look: the plan's 9.3.4) */
+        if (S.u < 0.5) { RG.misses++; RG.streak = 0; rgSay(W.rbHigh, 'high54'); if (!RG.look) treeLook(true); return; }
+        const perfect = S.st === 'tight' || S.u > 0.86, u0 = S.u; S.st = 'gone'; S.t = 0; RB.snaps++; RG.clears++; RG.stClears++; RG.streak++;
+        rgNerve(perfect ? RN.perfect : RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
+        sfx54('u54snap', 1, 0); if (kit && kit.buzz) kit.buzz([30, 20, 50]);
+        for (let k = 1; k <= 6; k++) RG.fx.push({ at: RG.t + k * 0.05, p: strandAt(S, u0 * (1 - k / 7)), size: 1.3 });
+        if (RB.lookDue < 0) RB.lookDue = RG.t + BN.lookGap; return; }
+      if (h.Q) { const Q = h.Q; Q.on = false; Q.burn = RG.t; RG.clears++; RG.stClears++; RG.streak++; rgNerve(RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
+        sfx54('u54burn', 0.9, 0); if (kit && kit.buzz) kit.buzz([25]);
+        for (let k = 1; k <= 6; k++) { const p = runnerAt(Q, Q.u * (1 - k / 7)); RG.fx.push({ at: RG.t + k * 0.05, p: [p[0], 0.25, p[1]], size: 1.6 }); } } }
+    function bossPhase2() { RB.ph = 2; RB.t2 = RG.t; RB.nextRun = RG.t + 1.4; RB.runN = 0; RB.pairStep = 0; RB.pairSecond = -1; RB.ladyDone = false; RB.lookDue = -1;
+      for (const S of RB.strands) { S.st = 'held'; S.t = 0; S.u = 1; }             // (its hold on him is whole again, and nothing of it can be blown now)
+      rgCall(W.rbDown); sfx54('u54down', 1, 0); if (kit && kit.buzz) kit.buzz([120, 60, 220]); RG.kick = 1; RG.kickT = RG.t; rgNerve(0.15); }
+    function bossFrame(t, dt) {
+      RG.t = t; RB.t = t;
+      if (RG.slowT > 0 && RG.t >= RG.slowT) { RG.slowT = -9; if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0.25 }); }
+      RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs));
+      if (RG.held && RG.breath < RW.breath) { RG.refT += dt; if (RG.refT >= RW.refill) { RG.refT -= RW.refill; RG.breath++; sfx54('u54refill', 0.5, 0); } }
+      /* where his face is now (the strands end at it), and how far he has been drawn up */
+      { const P = cast.ryan; if (P && P.ready && P.head) { P.group.position.y = RB.lift; P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_zgA); RB.head[0] = _zgA.x; RB.head[1] = _zgA.y + 0.09; RB.head[2] = _zgA.z; } }
+      if (RB.ph === 1) {
+        let tight = 0, gone = 0;
+        for (const S of RB.strands) { S.t += dt;
+          if (S.st === 'wait') { if (S.t >= 0) { S.st = 'grow'; S.t = 0; } }
+          else if (S.st === 'grow') { if (S.t >= 1.6) { S.st = 'slide'; S.t = 0; S.u = 0; } }
+          else if (S.st === 'slide') { S.u = S.t / S.dur; if (S.u >= 1) { S.u = 1; S.st = 'tight'; S.t = 0; sfx54('u54tight', 0.9, 0); if (kit && kit.buzz) kit.buzz([40]); rgSay(W.rbTight, 'tight54'); } }
+          else if (S.st === 'tight') tight++;
+          else if (S.st === 'gone') { gone++; if (S.t >= BN.regrow) { S.st = 'grow'; S.t = 0; S.round++; S.dur = Math.max(BN.slideMin, BN.slide - 0.6 * S.round); } } }
+        RB.tight = tight; if (tight) rgNerve(-BN.tightDrain * tight * dt);
+        RB.lift += Math.max(-0.4 * dt, Math.min(0.4 * dt, tight * BN.lift - RB.lift));
+        if (!RG.failed && tight >= BN.tightMax) rgFail('ryan');
+        else if (gone === BN.strands && !RG.look) bossPhase2();
+        else if (RB.lookDue >= 0 && RG.t >= RB.lookDue && !RG.look) { RB.lookDue = -1; RB.lookN++; treeLook(RB.lookN % 3 === 0); bossSend(); }
+      } else {
+        const t2 = RG.t - RB.t2; RB.lift += Math.max(-0.4 * dt, Math.min(0.4 * dt, 0 - RB.lift));
+        /* its hair along the ground, sooner and sooner, sometimes two at once */
+        if (RB.runN < BN.runs && RG.t >= RB.nextRun) { const two = RB.runN % 4 === 3 ? 2 : 1;
+          for (let k = 0; k < two; k++) { const Q = RB.runners.find(q => !q.on && !(q.burn > 0 && RG.t - q.burn < 0.5)); if (!Q) break;
+            const side = (RB.runN + k) % 2 ? 1 : -1; Q.on = true; Q.u = 0; Q.burn = -9; Q.seed = RB.runN * 1.9 + k;
+            Q.from = [RS.tree - 2.2 - rgRnd() * 1.5, -3.6 + rgRnd() * 3.4]; Q.to = [RG.s - 0.6, RG.d + side * (0.25 + rgRnd() * 0.7)]; Q.len = Math.abs(Q.from[0] - Q.to[0]); RB.runN++; }
+          const kk = RB.runN / BN.runs; RB.nextRun = RG.t + BN.runGap[0] + (BN.runGap[1] - BN.runGap[0]) * kk; sfx54('u54hair', 0.8, 0); }
+        for (const Q of RB.runners) { if (!Q.on) continue; Q.u += BN.runSpeed * (1 + 0.25 * (RB.runN / BN.runs)) * dt / Q.len;
+          const p = runnerAt(Q, Math.min(1, Q.u)); Q.tip[0] = p[0]; Q.tip[1] = 0.12; Q.tip[2] = p[1];
+          if (Q.u >= 1) { Q.on = false; Q.burn = -9; RG.through++; RG.stThrough++; RG.coldT = RG.t; sfx54('u54cold', 0.8, 0); rgNerve(-BN.runNerve); } }
+        /* it looks in pairs, the second fast; the lady in red, by Ryan */
+        if (RB.pairStep < BN.pair.length && t2 >= BN.pair[RB.pairStep] && !RG.look) { RB.pairStep++; treeLook(false); RB.pairSecond = 0; }
+        else if (RB.pairSecond === 0 && !RG.look) { RB.pairSecond = RG.t + 0.35; }
+        else if (RB.pairSecond > 0 && RG.t >= RB.pairSecond && !RG.look) { RB.pairSecond = -1; treeLook(true); }
+        if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.6); }
+        if (!RG.failed && (t2 >= BN.p2 || RB.runN >= BN.runs) && !RB.runners.some(q => q.on) && !RG.look && RB.pairSecond < 0) { bossEnd(); return; }
+      }
+      RG.zoomK += Math.max(-2 * dt, Math.min(1.4 * dt, ((RG.look || RB.tight >= 2) ? 1 : 0) - RG.zoomK));
+      { let n = 0; for (const G of RG.ghosts) if (GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
+      for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt);
+      lookTick(); rgFxDue();
+      if (RG.failed) return;
+      /* its strands and their lights, its hair, drawn where they are now */
+      camera.getWorldPosition(_zgB);
+      for (const S of RB.strands) { strandLay(S, _zgB); const live1 = S.st === 'slide' || S.st === 'tight';
+        if (live1) { strandAt(S, S.u, S.at); S.bead.position.set(S.at[0], S.at[1], S.at[2]); }
+        S.bead.material.opacity = live1 ? 0.95 : Math.max(0, S.bead.material.opacity - 4 * dt); S.bead.scale.setScalar(live1 && S.st === 'tight' ? 0.42 + 0.06 * Math.sin(RG.t * 22) : 0.34); }
+      for (const Q of RB.runners) runnerLay(Q);
+      burstTick(dt); rgFx(); rgMarks(); chantBtn();
+      if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
+    }
+    /* the rings under the tree: on each pale light (dim and small while it is too high to blow; amber on the lower half;
+       red, and closing, as it reaches him; red and steady while it holds him), and on each runner's tip */
+    function bossMarks(L) { const ex = yaw.position.x, ez = yaw.position.z;
+      if (RB.ph === 1) for (const S of RB.strands) { if (S.st !== 'slide' && S.st !== 'tight') continue; const dist = Math.max(0.3, Math.hypot(S.at[0] - ex, S.at[1] - RW.eye, S.at[2] - ez));
+        if (S.st === 'tight') L.push({ at: S.at, rm: dist * 0.05, color: '#ff3a2c', w: 4, a: 0.95 });
+        else if (S.u < 0.5) L.push({ at: S.at, rm: dist * 0.03, color: '#ffffff', w: 1.5, a: 0.35 });
+        else { const u = rg01((S.u - 0.72) / 0.28); if (u > 0) L.push({ at: S.at, rm: dist * (0.15 - 0.105 * u), color: '#ff3a2c', w: 4, a: 0.95 }); else L.push({ at: S.at, rm: dist * 0.075, color: '#ffb347', w: 3, a: 0.9 }); } }
+      else for (const Q of RB.runners) { if (!Q.on) continue; const dist = Math.max(0.3, Math.hypot(Q.tip[0] - ex, Q.tip[1] - RW.eye, Q.tip[2] - ez)), u = rg01((Q.u - 0.62) / 0.38);
+        if (u > 0) L.push({ at: Q.tip, rm: dist * (0.16 - 0.11 * u), color: '#ff3a2c', w: 4, a: 0.95 }); else L.push({ at: Q.tip, rm: dist * 0.08, color: '#ffb347', w: 3, a: 0.9 }); } }
+    /* THE FIGHT'S END: the picture holds (its strands still on him: the question is asked under them), the rails closed,
+       the mark the question's with how many of the nine had stopped */
+    function bossEnd() {
+      RB.on = false; RG.ended = true; rgSightBack();
+      if (kit) { kit.railsMarks(null); kit.rails(null, { back: true }); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
+      for (const G of RG.ghosts.slice()) ghostGone(G);
+      for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
+      for (const Q of RB.runners) { Q.on = false; Q.mesh.visible = false; }
+      chantBtn(); RG.on = false; RG.boss = false; RG.mirror = false;
+      book('turn'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark();
+      turnBegin();
+    }
+    /* put back whole (a restart, a Continue, another phase): nothing of the fight left drawn, Ryan on the ground */
+    function bossStop() {
+      RB.on = false; RG.boss = false; RG.mirror = false;
+      if (RB.g) RB.g.visible = false;
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; }
+      for (const S of RB.strands) { S.st = 'off'; if (S.bead) S.bead.material.opacity = 0; if (S.mesh) S.mesh.visible = false; }
+      if (cast.ryan && cast.ryan.group) cast.ryan.group.position.y = 0;
+      if (typeof gaze === 'function' && cast.ryan) gaze(cast.ryan, null, { secs: 0.2 });
+      RB.lift = 0;
+    }
+
     /* A PROBE'S HANDLE (the chapter's dbg.rails): hold the game's clock; stand one kind alone; lay a ghost of a kind in a
        state at a share `u` of that state's length, `gap` metres ahead, so its tell, its strike's last frame and its
        being thrown back can each be photographed full size (the tracker's M6b.2). Nothing in play calls it */
@@ -645,8 +874,13 @@
       /* the way back's own rank: its stretches' ranks, the worst counted twice (one bad stretch is not hidden by four good) */
       { const v = { S: 0, A: 1, B: 2, C: 3 }, a = RG.ranks.map(r => v[r]), all = a.length ? Math.round((a.reduce((x, y) => x + y, 0) + Math.max(...a)) / (a.length + 1)) : 0;
         if (kit && kit.conduct) kit.conduct(W.rgLine.replace('{n}', String(RG.clears)).replace('{h}', String(RG.hits)).replace('{w}', String(9 - RG.broken)).replace('{r}', ['S', 'A', 'B', 'C'][all])); }
-      RG.on = false;
-      gameEnd();
+      RG.on = false; if (RG.hushed) { RG.hushed = false; if (kit && kit.hush) kit.hush(0, { secs: 0.8 }); }
+      /* the walk is done: his line, THE TURN's film (his eyes go back down the path: Ryan), and then the tree (bossBegin).
+         The mark is the tree's from here, with how many of the nine had stopped */
+      const run = play.run; play.busy = true;
+      say('zv54b9');
+      andThen(() => { if (!live(run)) return; book('tree'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark(); folOff();
+        film('turn', () => bossBegin(), { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c4')) }); });
     }
     function railsStop() {
       if (kit && kit.railsState && kit.railsState().on) { kit.railsMarks(null); kit.rails(null, { back: true }); }
