@@ -9587,6 +9587,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* THE RING ON EACH GHOST: pale while it only stands or hangs, amber as it comes, red and closing as it strikes.
          Sized by the ANGLE it takes of his sight, so a ring is the same ring at thirty metres and at arm's length (and
          a far one is never drawn smaller than a finger can find); it flies in as a thing is first seen */
+      /* (where the nine's plate stands, read once a frame: 10 px under the objective's own box. THE CHEVRONS AT THE SCREEN'S EDGE KEEP
+         UNDER IT: at the top of the screen they were drawn over the stat bars, seen in the tree fight's own picture on build 58) */
+      const ob = rgObjBox(), nineTop = ob ? ob + 10 * hk : Hh * (Hh > Ww ? 0.22 : 0.28), edgeMin = (nineTop + 74 * hk) / Hh;
       for (const G of RG.ghosts) { if (!G.at || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G), u = ghRing(G), at = u >= 1 && G.face ? G.face : G.at;
         const dist = Math.max(0.3, Math.hypot(at[0] - ex, at[1] - RW.eye, at[2] - ez));
         if (G.born == null) G.born = T;
@@ -9596,12 +9599,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         /* (one that is coming and is NOT in his sight: chevrons at the edge of the screen on its side, red if its ring is) */
         if ((u > 0 || !G.idle) && !ghSeen(G)) { const off = angN(Math.atan2(-(at[0] - ex), -(at[2] - ez)) - yaw.rotation.y), pv = Math.atan2(at[1] - RW.eye, Math.hypot(at[0] - ex, at[2] - ez)) - pitch.rotation.x;
           const vf = camera.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * camera.aspect), kx = Math.max(-1, Math.min(1, off / hf)), ky = Math.abs(off) > 1.6 ? 0 : Math.max(-1, Math.min(1, pv / vf));
-          const sx = 0.5 - kx * 0.45, sy = 0.5 - ky * 0.43, ang = Math.atan2((sy - 0.5) * Hh, (sx - 0.5) * Ww), red = u > 0;
+          const sx = 0.5 - kx * 0.45, sy = Math.max(Math.min(edgeMin, 0.45), 0.5 - ky * 0.43), ang = Math.atan2((0.5 - ky * 0.43 - 0.5) * Hh, (sx - 0.5) * Ww), red = u > 0;
           L.push({ sx, sy, r: 1, draw: scaled((g) => H54.edge(g, 0, 0, ang, { red, t: T })) }); } }
       /* THE NINE AND THEIR NERVE: a plate of dark glass under the objective (placed by measure: 10 px under the
          objective's own box where it really stands, read each frame: on a phone that box is one line or two); THE CHANT
          GATHERING at the screen's foot until its button stands in the middle */
-      { const ob = rgObjBox(), top = ob ? ob + 10 * hk : Hh * (Hh > Ww ? 0.22 : 0.28), nerve = RG.nerve, broken = RG.broken, pw = Math.min(236, Ww * 0.6 / hk);
+      { const top = nineTop, nerve = RG.nerve, broken = RG.broken, pw = Math.min(236, Ww * 0.6 / hk);
         L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: scaled((g) => H54.nine(g, 0, 0, { nerve, broken, t: T, w: pw, label: W.rgNine })) });
         /* (the chant's gauge is the engine's own button now: chantBtn) */ }
       if (RG.boss) bossMarks(L);
