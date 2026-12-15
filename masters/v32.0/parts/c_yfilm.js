@@ -436,14 +436,23 @@
       if (DBM.made) return; DBM.made = true;
       const geo = new THREE.ConeGeometry(0.85, 9, 18, 1, true); geo.translate(0, -4.5, 0); owned.push(geo);
       const short = new THREE.ConeGeometry(0.45, 3.2, 14, 1, true); short.translate(0, -1.6, 0); owned.push(short);
-      for (let i = 0; i < 10; i++) { const m = B({ color: 0xdfe9ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+      /* (build 76's picture: a cone of one even colour reads as a flat white wedge with hard edges, ten paper strips across the
+         tree. A torch's beam is brightest at the torch and thins along its length, and is faint at its edges, where the eye looks
+         through least of it: its light falls off along the cone (its own v, 1 at the torch) and as its surface turns edge-on to
+         the eye. Added to the picture, as before) */
+      const beamMat = () => { const m = new THREE.ShaderMaterial({ uniforms: { uOp: { value: 0 }, uCol: { value: new THREE.Color(0xdfe9ff) } },
+        vertexShader: 'varying float vV; varying vec3 vN; varying vec3 vE; void main() { vV = uv.y; vec4 mv = modelViewMatrix * vec4(position, 1.0); vE = normalize(-mv.xyz); vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform float uOp; uniform vec3 uCol; varying float vV; varying vec3 vN; varying vec3 vE; void main() { float along = pow(clamp(vV, 0.0, 1.0), 1.5); float edge = pow(abs(dot(normalize(vN), normalize(vE))), 1.6); float a = uOp * along * edge; gl_FragColor = vec4(uCol * a, a); }',
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }); mats.push(m); return m; };
+      for (let i = 0; i < 10; i++) { const m = beamMat();
         const mesh = new THREE.Mesh(i === 9 ? short : geo, m); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 6; world.add(mesh); DBM.list.push(mesh); }
     }
     const _bmUp = new THREE.Vector3(0, -1, 0), _bmD = new THREE.Vector3();
     function beamAt(mesh, from, to, op) {
       mesh.visible = op > 0.002; if (!mesh.visible) return;
       mesh.position.set(from[0], from[1], from[2]); _bmD.set(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize();
-      mesh.quaternion.setFromUnitVectors(_bmUp, _bmD); mesh.material.opacity = op;
+      /* (its light falls off along it and at its edges now: about a third as bright on the whole, so asked three times over) */
+      mesh.quaternion.setFromUnitVectors(_bmUp, _bmD); mesh.material.uniforms.uOp.value = op * 3.2;
     }
     function beamsOff() { for (const m of DBM.list) m.visible = false; }
     function picEndD(T) {

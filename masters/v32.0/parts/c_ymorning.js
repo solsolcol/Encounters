@@ -139,9 +139,12 @@
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
       /* (build 74's picture: from 0.4 m the vessel filled the frame and his head was a sliver at its corner. A step back, the bowl
          at the top of the frame, his head under it, the water between them) */
-      const pourAt = [S[0] + 0.04, 1.22, S[1]];
-      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.62, 1.78, S[1] - 0.5], pourAt, { cut: true, fp: 50, fd: 42 }));
-      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.56, 1.74, S[1] - 0.44], pourAt, { fp: 44, fd: 37 }));
+      /* (build 76's: from the room's side, looking that steeply down past the railing, the frame behind his head was the haze's
+         flat wall where the ground twenty-six floors down should be. From the railing's side, looking down and in toward the
+         room: his crown, the water falling onto it, his balcony's floor behind) */
+      const pourAt = [S[0] - 0.02, 1.12, S[1] - 0.12];
+      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.3, 1.8, S[1] + 0.48], pourAt, { cut: true, fp: 50, fd: 42 }));
+      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.26, 1.76, S[1] + 0.44], pourAt, { fp: 44, fd: 37 }));
       /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
       const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
       for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
