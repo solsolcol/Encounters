@@ -10,17 +10,17 @@
     "ry": {
       "name": "Ryan",
       "registry": "ryan54",
-      "voice": "NEW: to be cast (three candidates, each measured as one person by tools/voiceid.py; his ear picks)"
+      "voice": "Ivan (HDVDearvsECwhyI3Y21m): cast by measure on 15 Dec 2026 (voices/audition.json: one person 0.54, 161 Hz, steady); eleven_v4 at stability 0.8 and similarity 0.9; his ear may change it (R37 default)"
     },
     "js": {
       "name": "Jason",
       "registry": "jason54",
-      "voice": "NEW: to be cast (three candidates; his ear picks)"
+      "voice": "Edison (ZyIwtt7dzBKVYuXxaRw7): cast by measure on 15 Dec 2026 (says the Singlish as written; on eleven_v4 at stability 0.8 and similarity 0.9 one person, 0.52; Brandon read higher on v3 but is the closest to Master Zavier's own voice: refused); his ear may change it (R37 default)"
     },
     "ly": {
       "name": "Auntie Lily",
       "registry": "lily53",
-      "voice": "the older voice picked in episode 5 chapter 3 (R29 there)"
+      "voice": "the older voice picked in episode 5 chapter 3 (R29 there: 7QwDAfHpHjPD14XYTSiq); eleven_v4 at stability 0.8 and similarity 0.9"
     },
     "ds": {
       "name": "Desmond",
@@ -30,17 +30,17 @@
     "bn": {
       "name": "Uncle Benny",
       "registry": "benny54",
-      "voice": "NEW: to be cast (an older Singaporean man)"
+      "voice": "George (JKX4knVxHRiP0doaLdrj): cast by measure on 15 Dec 2026 (one person 0.52, 107 Hz); eleven_v4 at stability 0.8 and similarity 0.9; his ear may change it (R37 default)"
     },
     "rs": {
       "name": "Auntie Rose",
       "registry": "rose54",
-      "voice": "NEW: to be cast (an older Singaporean woman, not Auntie Lily's)"
+      "voice": "Jacqueline (keq9BWrGRYbiHfZFjX0i): cast by measure on 15 Dec 2026 (one person 0.47, 281 Hz; not Auntie Lily's 235); eleven_v4 at stability 0.8 and similarity 0.9; his ear may change it (R37 default)"
     },
     "ml": {
       "name": "Mei Ling",
       "registry": "meiling54",
-      "voice": "NEW: to be cast (a Singaporean woman in her twenties)"
+      "voice": "Lilian (6qpxBH5KUSDb40bij36w): cast by measure on 15 Dec 2026 (one person 0.44, 252 Hz; says the Singlish as written); eleven_v4 at stability 0.8 and similarity 0.9; his ear may change it (R37 default)"
     }
   },
   "lines": [
