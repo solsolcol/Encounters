@@ -2762,9 +2762,9 @@
  "zv54g18": {
   "who": "zv",
   "text": "[firm] Go. You have no business with them.",
-  "pick": "a",
-  "why": "the tighter read",
-  "med": 2.5,
+  "pick": "d",
+  "why": "the only clean and whole take",
+  "med": 2.46,
   "takes": {
    "a": {
     "len": 2.56,
@@ -2794,6 +2794,51 @@
     "tag_said": false,
     "clean_end": false,
     "wps": 2.76,
+    "heard": "Go. You have no business with them."
+   },
+   "c": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 2.14,
+    "e_first": 0.04,
+    "e_last": 2.22,
+    "tail_db": -28.1,
+    "tail_rel": -16.7,
+    "hole": 0.4,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.21,
+    "heard": "Go. You have no business with them."
+   },
+   "d": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 2.06,
+    "e_first": 0.1,
+    "e_last": 2.06,
+    "tail_db": -26.0,
+    "tail_rel": -14.4,
+    "hole": 0.38,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.57,
+    "heard": "Go. You have no business with them."
+   },
+   "e": {
+    "len": 2.88,
+    "first": 0.0,
+    "last": 2.78,
+    "e_first": 0.04,
+    "e_last": 2.86,
+    "tail_db": -23.9,
+    "tail_rel": -10.5,
+    "hole": 0.84,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.48,
     "heard": "Go. You have no business with them."
    }
   },
@@ -4322,9 +4367,9 @@
  "zv54g57": {
   "who": "zv",
   "text": "[firm] Don't talk to it. Don't answer it.",
-  "pick": "b",
+  "pick": "e",
   "why": "the tighter read",
-  "med": 2.71,
+  "med": 2.7199999999999998,
   "takes": {
    "a": {
     "len": 3.04,
@@ -4354,6 +4399,51 @@
     "tag_said": false,
     "clean_end": false,
     "wps": 2.82,
+    "heard": "Don't talk to it. Don't answer it."
+   },
+   "c": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 2.08,
+    "e_first": 0.0,
+    "e_last": 2.14,
+    "tail_db": -25.8,
+    "tail_rel": -10.4,
+    "hole": 0.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.27,
+    "heard": "Don't talk to it. Don't answer it."
+   },
+   "d": {
+    "len": 2.88,
+    "first": 0.0,
+    "last": 2.78,
+    "e_first": 0.1,
+    "e_last": 2.86,
+    "tail_db": -43.7,
+    "tail_rel": -31.0,
+    "hole": 0.86,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.54,
+    "heard": "Don't talk to it. Don't answer it."
+   },
+   "e": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.68,
+    "e_first": 0.04,
+    "e_last": 2.76,
+    "tail_db": -47.2,
+    "tail_rel": -31.3,
+    "hole": 0.56,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.57,
     "heard": "Don't talk to it. Don't answer it."
    }
   },
@@ -4442,9 +4532,9 @@
  "zv54g60": {
   "who": "zv",
   "text": "[urgent] Mei Ling! Look at me, not at it!",
-  "pick": "b",
+  "pick": "c",
   "why": "the easier pace",
-  "med": 2.1999999999999997,
+  "med": 2.2399999999999998,
   "takes": {
    "a": {
     "len": 2.32,
@@ -4474,6 +4564,51 @@
     "tag_said": false,
     "clean_end": false,
     "wps": 3.57,
+    "heard": "Mei Ling! Look at me, not at it!"
+   },
+   "c": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.88,
+    "e_first": 0.06,
+    "e_last": 3.02,
+    "tail_db": -21.3,
+    "tail_rel": -11.0,
+    "hole": 0.48,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.7,
+    "heard": "Mei Ling! Look at me, not at it!"
+   },
+   "d": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 2.06,
+    "e_first": 0.06,
+    "e_last": 2.14,
+    "tail_db": -23.7,
+    "tail_rel": -14.2,
+    "hole": 0.32,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.85,
+    "heard": "Mei Ling! Look at me, not at it!"
+   },
+   "e": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.32,
+    "e_first": 0.04,
+    "e_last": 2.46,
+    "tail_db": -23.1,
+    "tail_rel": -13.7,
+    "hole": 0.46,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.31,
     "heard": "Mei Ling! Look at me, not at it!"
    }
   },
@@ -5082,9 +5217,9 @@
  "zv54g76": {
   "who": "zv",
   "text": "[strained] I need to breathe. Breathe.",
-  "pick": "b",
-  "why": "no odd hole",
-  "med": 3.24,
+  "pick": "e",
+  "why": "the tighter read",
+  "med": 3.28,
   "takes": {
    "a": {
     "len": 3.68,
@@ -5114,6 +5249,51 @@
     "tag_said": false,
     "clean_end": false,
     "wps": 1.74,
+    "heard": "I need to breathe. Breathe."
+   },
+   "c": {
+    "len": 3.6,
+    "first": 0.0,
+    "last": 3.4,
+    "e_first": 0.08,
+    "e_last": 3.58,
+    "tail_db": -43.7,
+    "tail_rel": -26.6,
+    "hole": 1.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.43,
+    "heard": "I need to breathe. Breathe."
+   },
+   "d": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 3.34,
+    "e_first": 0.14,
+    "e_last": 3.42,
+    "tail_db": -34.0,
+    "tail_rel": -15.7,
+    "hole": 1.84,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.52,
+    "heard": "I need to breathe. Breathe."
+   },
+   "e": {
+    "len": 2.88,
+    "first": 0.0,
+    "last": 2.8,
+    "e_first": 0.14,
+    "e_last": 2.86,
+    "tail_db": -30.7,
+    "tail_rel": -15.1,
+    "hole": 1.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.84,
     "heard": "I need to breathe. Breathe."
    }
   },
@@ -5202,9 +5382,9 @@
  "zv54g79": {
   "who": "zv",
   "text": "[worried] They are losing it. I have to steady them.",
-  "pick": "b",
-  "why": "the tighter read",
-  "med": 3.0199999999999996,
+  "pick": "c",
+  "why": "the only clean and whole take",
+  "med": 3.1,
   "takes": {
    "a": {
     "len": 3.28,
@@ -5234,6 +5414,51 @@
     "tag_said": false,
     "clean_end": false,
     "wps": 3.19,
+    "heard": "They are losing it. I have to steady them."
+   },
+   "c": {
+    "len": 3.2,
+    "first": 0.0,
+    "last": 3.12,
+    "e_first": 0.08,
+    "e_last": 3.18,
+    "tail_db": -32.6,
+    "tail_rel": -15.9,
+    "hole": 0.78,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.9,
+    "heard": "They are losing it. I have to steady them."
+   },
+   "d": {
+    "len": 2.88,
+    "first": 0.0,
+    "last": 2.86,
+    "e_first": 0.08,
+    "e_last": 2.86,
+    "tail_db": -21.3,
+    "tail_rel": -4.3,
+    "hole": 0.74,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.24,
+    "heard": "They are losing it. I have to steady them."
+   },
+   "e": {
+    "len": 3.36,
+    "first": 0.0,
+    "last": 3.26,
+    "e_first": 0.08,
+    "e_last": 3.34,
+    "tail_db": -29.1,
+    "tail_rel": -10.8,
+    "hole": 0.9,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.76,
     "heard": "They are losing it. I have to steady them."
    }
   },
@@ -9842,8 +10067,8 @@
  "zv54u1": {
   "who": "zv",
   "text": "[in pain] Ugh!",
-  "pick": "b",
-  "why": "the tighter read",
+  "pick": "a",
+  "why": "by its strain (tools/crystrain.py): 1.07 s of voice at 258 Hz moving 0.0 semitones, 18 % of it over 2 kHz",
   "med": 0.7999999999999999,
   "takes": {
    "a": {
@@ -9859,7 +10084,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.74,
-    "heard": "Ugh! Ugh!"
+    "heard": "Ugh! Ugh!",
+    "strain": {
+     "voiced": 1.07,
+     "f0": 258.1,
+     "move": 0.0,
+     "bright": 18.3,
+     "loud": 7.1,
+     "pitched": 6.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.12,
@@ -9874,7 +10108,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.32,
-    "heard": "Ugh!"
+    "heard": "Ugh!",
+    "strain": {
+     "voiced": 0.64,
+     "f0": 225.4,
+     "move": 0.0,
+     "bright": 11.4,
+     "loud": 4.6,
+     "pitched": 9.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.12,
@@ -9889,7 +10132,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.25,
-    "heard": "Ugh!"
+    "heard": "Ugh!",
+    "strain": {
+     "voiced": 0.69,
+     "f0": 0.0,
+     "move": 0.0,
+     "bright": 14.0,
+     "loud": 5.0,
+     "pitched": 0.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -9898,7 +10150,7 @@
   "who": "zv",
   "text": "[in pain] Agh!",
   "pick": "a",
-  "why": "the only clean and whole take",
+  "why": "by its strain (tools/crystrain.py): 0.66 s of voice at 0 Hz moving 0.0 semitones, 26 % of it over 2 kHz",
   "med": 0.7,
   "takes": {
    "a": {
@@ -9914,7 +10166,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.32,
-    "heard": "Agh!"
+    "heard": "Agh!",
+    "strain": {
+     "voiced": 0.66,
+     "f0": 0.0,
+     "move": 0.0,
+     "bright": 25.9,
+     "loud": 4.4,
+     "pitched": 0.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.12,
@@ -9929,7 +10190,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.43,
-    "heard": "Ugh!"
+    "heard": "Ugh!",
+    "strain": {
+     "voiced": 0.62,
+     "f0": 0.0,
+     "move": 0.0,
+     "bright": 17.5,
+     "loud": 3.6,
+     "pitched": 0.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.12,
@@ -9944,7 +10214,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.56,
-    "heard": "Ugh!"
+    "heard": "Ugh!",
+    "strain": {
+     "voiced": 0.56,
+     "f0": 127.0,
+     "move": 0.0,
+     "bright": 14.5,
+     "loud": 5.6,
+     "pitched": 4.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -9952,8 +10231,8 @@
  "zv54u3": {
   "who": "zv",
   "text": "[in pain] Hnngh!",
-  "pick": "b",
-  "why": "equal by every measure: the first",
+  "pick": "a",
+  "why": "by its strain (tools/crystrain.py): 0.75 s of voice at 254 Hz moving 7.0 semitones, 14 % of it over 2 kHz",
   "med": 0.76,
   "takes": {
    "a": {
@@ -9969,7 +10248,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.16,
-    "heard": "Hnngh!"
+    "heard": "Hnngh!",
+    "strain": {
+     "voiced": 0.75,
+     "f0": 254.0,
+     "move": 7.0,
+     "bright": 14.3,
+     "loud": 5.3,
+     "pitched": 13.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.12,
@@ -9984,7 +10272,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.32,
-    "heard": "Hnngh!"
+    "heard": "Hnngh!",
+    "strain": {
+     "voiced": 0.69,
+     "f0": 173.3,
+     "move": 0.0,
+     "bright": 12.3,
+     "loud": 5.5,
+     "pitched": 6.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.12,
@@ -9999,7 +10296,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.32,
-    "heard": "Hnngh!"
+    "heard": "Hnngh!",
+    "strain": {
+     "voiced": 0.67,
+     "f0": 266.7,
+     "move": 5.8,
+     "bright": 11.5,
+     "loud": 5.0,
+     "pitched": 27.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10008,7 +10314,7 @@
   "who": "zv",
   "text": "[in pain] Aagh... ugh.",
   "pick": "b",
-  "why": "the tighter read",
+  "why": "by its strain (tools/crystrain.py): 1.30 s of voice at 200 Hz moving 0.0 semitones, 26 % of it over 2 kHz",
   "med": 1.7,
   "takes": {
    "a": {
@@ -10024,7 +10330,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.16,
-    "heard": "Aagh... ugh."
+    "heard": "Aagh... ugh.",
+    "strain": {
+     "voiced": 1.29,
+     "f0": 271.2,
+     "move": 0.0,
+     "bright": 19.6,
+     "loud": 6.9,
+     "pitched": 5.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 2.08,
@@ -10039,7 +10354,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.19,
-    "heard": "Aagh... ugh."
+    "heard": "Aagh... ugh.",
+    "strain": {
+     "voiced": 1.3,
+     "f0": 200.0,
+     "move": 0.0,
+     "bright": 26.2,
+     "loud": 7.0,
+     "pitched": 2.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 2.08,
@@ -10054,7 +10378,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.18,
-    "heard": "Aagh... ugh."
+    "heard": "Aagh... ugh.",
+    "strain": {
+     "voiced": 1.17,
+     "f0": 195.1,
+     "move": 4.5,
+     "bright": 22.7,
+     "loud": 9.8,
+     "pitched": 12.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10062,8 +10395,8 @@
  "zv54u5": {
   "who": "zv",
   "text": "[startled] Hah!",
-  "pick": "a",
-  "why": "the tighter read",
+  "pick": "c",
+  "why": "by its strain (tools/crystrain.py): 0.76 s of voice at 314 Hz moving 1.2 semitones, 8 % of it over 2 kHz",
   "med": 0.58,
   "takes": {
    "a": {
@@ -10079,7 +10412,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 2.5,
-    "heard": "Hah!"
+    "heard": "Hah!",
+    "strain": {
+     "voiced": 0.32,
+     "f0": 301.9,
+     "move": 0.0,
+     "bright": 5.9,
+     "loud": 4.5,
+     "pitched": 19.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 0.88,
@@ -10094,7 +10436,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.72,
-    "heard": "Hah!"
+    "heard": "Hah!",
+    "strain": {
+     "voiced": 0.32,
+     "f0": 307.7,
+     "move": 0.0,
+     "bright": 11.4,
+     "loud": 4.5,
+     "pitched": 19.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.44,
@@ -10109,7 +10460,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.89,
-    "heard": "Hah! Hah!"
+    "heard": "Hah! Hah!",
+    "strain": {
+     "voiced": 0.76,
+     "f0": 313.7,
+     "move": 1.2,
+     "bright": 8.4,
+     "loud": 5.8,
+     "pitched": 21.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10117,8 +10477,8 @@
  "zv54u6": {
   "who": "zv",
   "text": "[startled] Ah!",
-  "pick": "a",
-  "why": "equal by every measure: the first",
+  "pick": "c",
+  "why": "by its strain (tools/crystrain.py): 0.35 s of voice at 308 Hz moving 0.7 semitones, 10 % of it over 2 kHz",
   "med": 0.36,
   "takes": {
    "a": {
@@ -10134,7 +10494,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 2.78,
-    "heard": "Ah!"
+    "heard": "Ah!",
+    "strain": {
+     "voiced": 0.3,
+     "f0": 310.7,
+     "move": 0.7,
+     "bright": 6.5,
+     "loud": 3.6,
+     "pitched": 40.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 0.8,
@@ -10149,7 +10518,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 2.38,
-    "heard": "Ah!"
+    "heard": "Ah!",
+    "strain": {
+     "voiced": 0.32,
+     "f0": 320.0,
+     "move": 3.0,
+     "bright": 5.6,
+     "loud": 3.5,
+     "pitched": 44.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 0.8,
@@ -10164,7 +10542,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 2.78,
-    "heard": "Ah!"
+    "heard": "Ah!",
+    "strain": {
+     "voiced": 0.35,
+     "f0": 307.7,
+     "move": 0.7,
+     "bright": 10.2,
+     "loud": 4.6,
+     "pitched": 35.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10172,8 +10559,8 @@
  "zv54u7": {
   "who": "zv",
   "text": "[in agony] Aaaghh... nnnghh...",
-  "pick": "b",
-  "why": "the tighter read",
+  "pick": "c",
+  "why": "by its strain (tools/crystrain.py): 1.93 s of voice at 296 Hz moving 4.9 semitones, 35 % of it over 2 kHz",
   "med": 2.1599999999999997,
   "takes": {
    "a": {
@@ -10189,7 +10576,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.93,
-    "heard": "Aaaghh... nnnghh..."
+    "heard": "Aaaghh... nnnghh...",
+    "strain": {
+     "voiced": 1.73,
+     "f0": 275.9,
+     "move": 16.4,
+     "bright": 33.2,
+     "loud": 6.4,
+     "pitched": 17.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 2.48,
@@ -10204,7 +10600,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.93,
-    "heard": "Aaaghh... nnnghh..."
+    "heard": "Aaaghh... nnnghh...",
+    "strain": {
+     "voiced": 1.68,
+     "f0": 296.3,
+     "move": 3.6,
+     "bright": 34.9,
+     "loud": 5.9,
+     "pitched": 29.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 2.72,
@@ -10219,7 +10624,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.85,
-    "heard": "Aaaghh... nnnghh..."
+    "heard": "Aaaghh... nnnghh...",
+    "strain": {
+     "voiced": 1.93,
+     "f0": 296.3,
+     "move": 4.9,
+     "bright": 35.0,
+     "loud": 4.7,
+     "pitched": 21.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10228,7 +10642,7 @@
   "who": "zv",
   "text": "[in agony] Ohh... ugh...",
   "pick": "a",
-  "why": "equal by every measure: the first",
+  "why": "by its strain (tools/crystrain.py): 1.56 s of voice at 237 Hz moving 3.9 semitones, 12 % of it over 2 kHz",
   "med": 1.92,
   "takes": {
    "a": {
@@ -10244,7 +10658,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.04,
-    "heard": "Ugh... ugh..."
+    "heard": "Ugh... ugh...",
+    "strain": {
+     "voiced": 1.56,
+     "f0": 237.1,
+     "move": 3.9,
+     "bright": 12.5,
+     "loud": 6.4,
+     "pitched": 15.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 2.24,
@@ -10259,7 +10682,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.04,
-    "heard": "Ugh... ugh..."
+    "heard": "Ugh... ugh...",
+    "strain": {
+     "voiced": 1.49,
+     "f0": 231.9,
+     "move": 12.9,
+     "bright": 7.0,
+     "loud": 5.3,
+     "pitched": 18.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 2.32,
@@ -10274,7 +10706,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.0,
-    "heard": "Ugh... ugh..."
+    "heard": "Ugh... ugh...",
+    "strain": {
+     "voiced": 1.54,
+     "f0": 235.3,
+     "move": 3.9,
+     "bright": 10.6,
+     "loud": 6.2,
+     "pitched": 22.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10282,8 +10723,8 @@
  "ml54c1": {
   "who": "ml",
   "text": "[screaming] Aaah!",
-  "pick": "a",
-  "why": "equal by every measure: the first",
+  "pick": "c",
+  "why": "by its strain (tools/crystrain.py): 1.00 s of voice at 842 Hz moving 2.7 semitones, 25 % of it over 2 kHz",
   "med": 1.02,
   "takes": {
    "a": {
@@ -10299,7 +10740,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.98,
-    "heard": "Aaah!"
+    "heard": "Aaah!",
+    "strain": {
+     "voiced": 0.97,
+     "f0": 800.0,
+     "move": 1.7,
+     "bright": 54.4,
+     "loud": 2.3,
+     "pitched": 54.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.36,
@@ -10314,7 +10764,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.98,
-    "heard": "Aaah!"
+    "heard": "Aaah!",
+    "strain": {
+     "voiced": 0.95,
+     "f0": 888.9,
+     "move": 1.9,
+     "bright": 29.3,
+     "loud": 3.7,
+     "pitched": 52.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.36,
@@ -10329,7 +10788,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.94,
-    "heard": "Aaah!"
+    "heard": "Aaah!",
+    "strain": {
+     "voiced": 1.0,
+     "f0": 842.1,
+     "move": 2.7,
+     "bright": 25.4,
+     "loud": 3.8,
+     "pitched": 58.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10337,8 +10805,8 @@
  "ml54c2": {
   "who": "ml",
   "text": "[terrified] No, no, no!",
-  "pick": "c",
-  "why": "the tighter read",
+  "pick": "b",
+  "why": "by its strain (tools/crystrain.py): 1.47 s of voice at 457 Hz moving 8.4 semitones, 15 % of it over 2 kHz",
   "med": 1.7799999999999998,
   "takes": {
    "a": {
@@ -10354,7 +10822,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.67,
-    "heard": "No, no, no!"
+    "heard": "No, no, no!",
+    "strain": {
+     "voiced": 1.55,
+     "f0": 457.1,
+     "move": 8.0,
+     "bright": 12.0,
+     "loud": 6.2,
+     "pitched": 75.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 2.08,
@@ -10369,7 +10846,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.69,
-    "heard": "No, no, no!"
+    "heard": "No, no, no!",
+    "strain": {
+     "voiced": 1.47,
+     "f0": 457.1,
+     "move": 8.4,
+     "bright": 14.9,
+     "loud": 7.5,
+     "pitched": 70.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.92,
@@ -10384,7 +10870,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.76,
-    "heard": "No, no, no!"
+    "heard": "No, no, no!",
+    "strain": {
+     "voiced": 1.43,
+     "f0": 484.8,
+     "move": 6.7,
+     "bright": 19.4,
+     "loud": 6.8,
+     "pitched": 68.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10392,8 +10887,8 @@
  "bn54c1": {
   "who": "bn",
   "text": "[shocked] Aiyoh!",
-  "pick": "a",
-  "why": "the tighter read",
+  "pick": "c",
+  "why": "by its strain (tools/crystrain.py): 0.88 s of voice at 269 Hz moving 2.9 semitones, 1 % of it over 2 kHz",
   "med": 0.9600000000000001,
   "takes": {
    "a": {
@@ -10409,7 +10904,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.09,
-    "heard": "Aiyoh!"
+    "heard": "Aiyoh!",
+    "strain": {
+     "voiced": 0.84,
+     "f0": 266.7,
+     "move": 2.6,
+     "bright": 0.9,
+     "loud": 7.7,
+     "pitched": 40.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.2,
@@ -10424,7 +10928,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.0,
-    "heard": "Aiyoh!"
+    "heard": "Aiyoh!",
+    "strain": {
+     "voiced": 0.83,
+     "f0": 262.3,
+     "move": 2.3,
+     "bright": 1.6,
+     "loud": 6.4,
+     "pitched": 46.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.2,
@@ -10439,7 +10952,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.04,
-    "heard": "Aiyoh!"
+    "heard": "Aiyoh!",
+    "strain": {
+     "voiced": 0.88,
+     "f0": 268.9,
+     "move": 2.9,
+     "bright": 1.0,
+     "loud": 6.0,
+     "pitched": 45.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10447,8 +10969,8 @@
  "bn54c2": {
   "who": "bn",
   "text": "[shocked] Wah!",
-  "pick": "a",
-  "why": "the tighter read",
+  "pick": "c",
+  "why": "by its strain (tools/crystrain.py): 0.64 s of voice at 291 Hz moving 3.0 semitones, 7 % of it over 2 kHz",
   "med": 0.66,
   "takes": {
    "a": {
@@ -10464,7 +10986,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.61,
-    "heard": "Wah!"
+    "heard": "Wah!",
+    "strain": {
+     "voiced": 0.55,
+     "f0": 285.7,
+     "move": 1.5,
+     "bright": 4.7,
+     "loud": 6.7,
+     "pitched": 41.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 0.96,
@@ -10479,7 +11010,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.52,
-    "heard": "Wah!"
+    "heard": "Wah!",
+    "strain": {
+     "voiced": 0.56,
+     "f0": 285.7,
+     "move": 4.5,
+     "bright": 7.9,
+     "loud": 5.4,
+     "pitched": 39.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 0.96,
@@ -10494,7 +11034,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.39,
-    "heard": "Wah!"
+    "heard": "Wah!",
+    "strain": {
+     "voiced": 0.64,
+     "f0": 290.9,
+     "move": 3.0,
+     "bright": 7.0,
+     "loud": 7.8,
+     "pitched": 34.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10502,8 +11051,8 @@
  "rs54c1": {
   "who": "rs",
   "text": "[shocked] Aiyah!",
-  "pick": "c",
-  "why": "the tighter read",
+  "pick": "a",
+  "why": "by its strain (tools/crystrain.py): 0.74 s of voice at 410 Hz moving 2.2 semitones, 7 % of it over 2 kHz",
   "med": 0.8,
   "takes": {
    "a": {
@@ -10519,7 +11068,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.25,
-    "heard": "Aiyah!"
+    "heard": "Aiyah!",
+    "strain": {
+     "voiced": 0.74,
+     "f0": 410.3,
+     "move": 2.2,
+     "bright": 6.6,
+     "loud": 8.2,
+     "pitched": 35.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.12,
@@ -10534,7 +11092,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.25,
-    "heard": "Aiyah!"
+    "heard": "Aiyah!",
+    "strain": {
+     "voiced": 0.73,
+     "f0": 421.1,
+     "move": 0.9,
+     "bright": 3.7,
+     "loud": 9.8,
+     "pitched": 35.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.12,
@@ -10549,7 +11116,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.28,
-    "heard": "Aiyah!"
+    "heard": "Aiyah!",
+    "strain": {
+     "voiced": 0.72,
+     "f0": 432.4,
+     "move": 2.7,
+     "bright": 2.3,
+     "loud": 9.7,
+     "pitched": 37.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10558,7 +11134,7 @@
   "who": "rs",
   "text": "[terrified] Aiyoh, aiyoh!",
   "pick": "b",
-  "why": "the tighter read",
+  "why": "by its strain (tools/crystrain.py): 1.16 s of voice at 485 Hz moving 2.9 semitones, 2 % of it over 2 kHz",
   "med": 1.48,
   "takes": {
    "a": {
@@ -10574,7 +11150,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.35,
-    "heard": "Aiyoh, aiyoh!"
+    "heard": "Aiyoh, aiyoh!",
+    "strain": {
+     "voiced": 1.13,
+     "f0": 450.8,
+     "move": 6.0,
+     "bright": 1.0,
+     "loud": 6.9,
+     "pitched": 61.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.84,
@@ -10589,7 +11174,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.37,
-    "heard": "Aiyoh, aiyoh!"
+    "heard": "Aiyoh, aiyoh!",
+    "strain": {
+     "voiced": 1.16,
+     "f0": 484.8,
+     "move": 2.9,
+     "bright": 1.9,
+     "loud": 6.1,
+     "pitched": 56.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.84,
@@ -10604,7 +11198,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.33,
-    "heard": "Aiyoh, aiyoh!"
+    "heard": "Aiyoh, aiyoh!",
+    "strain": {
+     "voiced": 0.99,
+     "f0": 470.6,
+     "move": 7.2,
+     "bright": 1.5,
+     "loud": 7.4,
+     "pitched": 63.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10612,8 +11215,8 @@
  "js54c1": {
   "who": "js",
   "text": "[shocked] Wah lau!",
-  "pick": "b",
-  "why": "equal by every measure: the first",
+  "pick": "a",
+  "why": "by its strain (tools/crystrain.py): 1.10 s of voice at 222 Hz moving 15.2 semitones, 9 % of it over 2 kHz",
   "med": 1.1199999999999999,
   "takes": {
    "a": {
@@ -10629,7 +11232,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.75,
-    "heard": "Wah lau!"
+    "heard": "Wah lau!",
+    "strain": {
+     "voiced": 1.1,
+     "f0": 222.2,
+     "move": 15.2,
+     "bright": 9.0,
+     "loud": 6.8,
+     "pitched": 56.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.36,
@@ -10644,7 +11256,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.79,
-    "heard": "Wah lau!"
+    "heard": "Wah lau!",
+    "strain": {
+     "voiced": 1.07,
+     "f0": 235.3,
+     "move": 12.1,
+     "bright": 5.6,
+     "loud": 5.9,
+     "pitched": 46.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.36,
@@ -10659,7 +11280,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.79,
-    "heard": "Wah lau!"
+    "heard": "Wah lau!",
+    "strain": {
+     "voiced": 1.08,
+     "f0": 209.9,
+     "move": 13.4,
+     "bright": 6.2,
+     "loud": 7.0,
+     "pitched": 59.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10667,8 +11297,8 @@
  "js54c2": {
   "who": "js",
   "text": "[terrified] Oi, oi, oi!",
-  "pick": "a",
-  "why": "equal by every measure: the first",
+  "pick": "b",
+  "why": "by its strain (tools/crystrain.py): 1.24 s of voice at 323 Hz moving 7.1 semitones, 3 % of it over 2 kHz",
   "med": 1.48,
   "takes": {
    "a": {
@@ -10684,7 +11314,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 2.03,
-    "heard": "Oi, oi, oi!"
+    "heard": "Oi, oi, oi!",
+    "strain": {
+     "voiced": 1.11,
+     "f0": 329.9,
+     "move": 6.0,
+     "bright": 2.5,
+     "loud": 5.8,
+     "pitched": 57.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.84,
@@ -10699,7 +11338,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.97,
-    "heard": "Oi, oi, oi!"
+    "heard": "Oi, oi, oi!",
+    "strain": {
+     "voiced": 1.24,
+     "f0": 323.3,
+     "move": 7.1,
+     "bright": 3.1,
+     "loud": 5.4,
+     "pitched": 62.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.84,
@@ -10714,7 +11362,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 2.03,
-    "heard": "Oi, oi, oi!"
+    "heard": "Oi, oi, oi!",
+    "strain": {
+     "voiced": 1.1,
+     "f0": 313.7,
+     "move": 5.9,
+     "bright": 3.8,
+     "loud": 6.3,
+     "pitched": 49.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10722,8 +11379,8 @@
  "ly54c1": {
   "who": "ly",
   "text": "[terrified] Amituofo!",
-  "pick": "c",
-  "why": "the tighter read",
+  "pick": "b",
+  "why": "by its strain (tools/crystrain.py): 1.07 s of voice at 432 Hz moving 5.0 semitones, 2 % of it over 2 kHz",
   "med": 1.2200000000000002,
   "takes": {
    "a": {
@@ -10739,7 +11396,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.82,
-    "heard": "Amituofo!"
+    "heard": "Amituofo!",
+    "strain": {
+     "voiced": 1.07,
+     "f0": 421.1,
+     "move": 6.6,
+     "bright": 0.7,
+     "loud": 7.3,
+     "pitched": 39.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 1.6,
@@ -10754,7 +11420,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.81,
-    "heard": "Amituofo!"
+    "heard": "Amituofo!",
+    "strain": {
+     "voiced": 1.07,
+     "f0": 432.4,
+     "move": 5.0,
+     "bright": 2.4,
+     "loud": 5.7,
+     "pitched": 43.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 1.6,
@@ -10769,7 +11444,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.86,
-    "heard": "Amituofo!"
+    "heard": "Amituofo!",
+    "strain": {
+     "voiced": 1.02,
+     "f0": 421.1,
+     "move": 3.3,
+     "bright": 0.8,
+     "loud": 6.6,
+     "pitched": 35.0,
+     "refused": ""
+    }
    }
   },
   "pali": false
@@ -10777,8 +11461,8 @@
  "ds54c1": {
   "who": "ds",
   "text": "[terrified] Oh no. Oh no.",
-  "pick": "a",
-  "why": "equal by every measure: the first",
+  "pick": "b",
+  "why": "by its strain (tools/crystrain.py): 1.89 s of voice at 244 Hz moving 11.6 semitones, 7 % of it over 2 kHz",
   "med": 2.12,
   "takes": {
    "a": {
@@ -10794,7 +11478,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.89,
-    "heard": "Oh no. Oh no!"
+    "heard": "Oh no. Oh no!",
+    "strain": {
+     "voiced": 1.82,
+     "f0": 216.2,
+     "move": 11.6,
+     "bright": 9.2,
+     "loud": 6.9,
+     "pitched": 41.0,
+     "refused": ""
+    }
    },
    "b": {
     "len": 2.4,
@@ -10809,7 +11502,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.82,
-    "heard": "Oh no. Oh no!"
+    "heard": "Oh no. Oh no!",
+    "strain": {
+     "voiced": 1.89,
+     "f0": 244.3,
+     "move": 11.6,
+     "bright": 6.9,
+     "loud": 7.2,
+     "pitched": 40.0,
+     "refused": ""
+    }
    },
    "c": {
     "len": 2.4,
@@ -10824,7 +11526,16 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.89,
-    "heard": "Oh no. Oh no!"
+    "heard": "Oh no. Oh no!",
+    "strain": {
+     "voiced": 1.74,
+     "f0": 228.6,
+     "move": 12.4,
+     "bright": 8.4,
+     "loud": 6.8,
+     "pitched": 40.0,
+     "refused": ""
+    }
    }
   },
   "pali": false

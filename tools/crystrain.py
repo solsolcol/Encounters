@@ -19,7 +19,8 @@ named. For every take of those lines, measured here on the voice alone (20 ms fr
 A take is REFUSED (never picked while another stands) if it ends on a cut word (pick.py's clean_end), if its voice is
 under 0.18 s, or over 4.5 s (it has gone on to say something else). Among the others each measure is RANKED across the
 line's takes and the ranks summed (pitch and brightness count twice: they are what "pain" sounds like; a long voice
-once); the highest sum is the pick, the longer voice breaking a tie. --write puts `pick`, `why` and each take's `strain`
+once; a take in which no pitch could be found takes the middle rank of pitch); the highest sum is the pick, the
+longer voice breaking a tie. --write puts `pick`, `why` and each take's `strain`
 into picks.json; without it the table is only printed. Nothing is ever asked of an ear here: a session has none; his
 ear decides, and every take stays in raw/."""
 import json, os, subprocess, sys
@@ -100,8 +101,13 @@ def main(a):
         ok = [t for t in M if not M[t]['refused']] or list(M)
         score = {t: 0.0 for t in ok}
         for key, wt in (('f0', 2), ('bright', 2), ('move', 1), ('loud', 1), ('voiced', 1)):
-            order = sorted(ok, key=lambda t: M[t][key])
+            # (a take in which no pitch was found, a breathy bark, is not a LOW take: its pitch is unknown, and it takes
+            #  the middle rank of pitch and of its travel instead of the lowest)
+            known = [t for t in ok if not (key in ('f0', 'move') and M[t]['f0'] <= 0)]
+            order = sorted(known, key=lambda t: M[t][key])
             for rank, t in enumerate(order): score[t] += wt * rank
+            for t in ok:
+                if t not in known: score[t] += wt * (len(known) - 1) / 2.0 if known else 0.0
         pick = max(ok, key=lambda t: (score[t], M[t]['voiced']))
         m = M[pick]
         why = 'by its strain (tools/crystrain.py): %.2f s of voice at %.0f Hz moving %.1f semitones, %.0f %% of it over 2 kHz' % (m['voiced'], m['f0'], m['move'], m['bright'])

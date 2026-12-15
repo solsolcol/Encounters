@@ -1,23 +1,5 @@
 {
  "about": "session ids of runs started at the generator and not yet fetched (a restart loses them from the session otherwise); a batch is taken out once fetchp has its takes",
- "batches": {
-  "resay1": [
-   "cojQyhjJUpHbc0iNe63d",
-   "6y16bdA0wshkhDQ616eJ",
-   "Iq43rUPbWhN2b4qN7Vwv",
-   "pD2WcfUgrIpAuNzUDikA",
-   "zkgmlXzzFAJYaqk51ghl",
-   "UDynS81Dz3tIUIWevWi7",
-   "TpMRiWgxX0kxHmXlqw6F",
-   "JeJFZvq6S6J6mAlaQcy6",
-   "1OMsddb7hnYERLBqVsfc",
-   "gGo9Oyfru4kqM3Iz1Ny5",
-   "7272mT2v9OfApIDpAIlh",
-   "bBpaUVlF5jaMt1xlMehP",
-   "ILrvnpra6Xi5qIjMScqU",
-   "lai9ShP6qhRdTnaTeiR5",
-   "4kd3g0KoVT0ilZEHwft4"
-  ]
- },
+ "batches": {},
  "state": "264 lines picked (picks.json). Five of his lines had both takes ending on a cut word (zv54g18 g57 g60 g76 g79): said again unchanged, three takes each (resay1: 15 ids, pad to 20), then pick.py on those five. Then crystrain --write on ugh gasp faint cryNine, chain, finish, install, registry, assemble, build 59."
 }
