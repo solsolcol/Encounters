@@ -1,0 +1,62 @@
+{
+ "about": "session ids of runs started at the generator and not yet fetched (a restart loses them from the session otherwise); a batch is taken out once fetchp has its takes",
+ "batches": {
+  "p2A": [
+   "3QFTXEegBBti0xs1jqw6",
+   "V1j9TAhNHnMlHRGiusob",
+   "vjgcuR2MS9m3Yy8FYfAk",
+   "ST4dh5TJ4y3UXs2cLOTJ",
+   "IRDFUX4CSYQqLeH0g1eN",
+   "ST8tNMGbWW0knD4joEnt",
+   "SCxo5t7rPuOj0OZx1kMM",
+   "HKcoZ2q5jGUCfoVrPo7Z",
+   "lpBojBFVtVno9F7Oag3x",
+   "wiY2oqem7sIHhgLNIy6O",
+   "mpNU6IXBdFiC7j9qsqse",
+   "EPuoPo1MRxDaWrrQNyK4",
+   "OeIwp8BdWa0P73zqO5mJ",
+   "O3qqvLEOYfGjb6JkS1Ky",
+   "G0vYz8bLNhqUCsw7CQCB",
+   "24whSC1IVZsCcvtWM7q1",
+   "OkOyHzf9n9qkcA9OB6KI",
+   "y4eniZBs93x4TEAVTzVX",
+   "R5GN2QHfnsu4swfYXLpY",
+   "6HEGu6zrwvas9g20rrGy",
+   "l9V52sRgLkZY648mf0xo",
+   "vMrekWvHYojtknavXGqi",
+   "jdF1y4KbM90LzxGQcNfn",
+   "aMMOjodChGEZtAvbeXZD",
+   "fb8n3wj4tAza5m7EC3op",
+   "a2tLPvfwYOnvVhggYE35",
+   "k0J3MqnBT12g080uXa3D",
+   "J2lkHuKObZEhXWL64RKF",
+   "4QSMQzAfjBhAjLbM6jlm",
+   "81swZgEVPDSMuny0uKFr",
+   "hovDipZurAY5Nos9BRyu",
+   "IswYL7blfYhvaNiU1m7X",
+   "UU7FyeHyBn9yD76SLu1m",
+   "36bQhy8hrSzkYUMw6POv",
+   "O7HeU3KXst1g2EcvfpDU",
+   "GHPoMGp5G7d67esWVk79",
+   "Uc4vnWsNPz2WSGFoNweE",
+   "8I4oF8xqFJFnbiZwnlPe",
+   "pAa2vwVOfS2YfEHLobUo",
+   "jZu75wpBRjEAPZZ2zKsR"
+  ],
+  "p1E": [
+   "AKWvuEN9SVyU69zCfhlT",
+   "1hrSXtynGo2wvakuJQnB",
+   "3tGeeky3gIw2lnHLfbKm",
+   "s1xGSDsyeDdqJDw4L6nJ",
+   "UcUqEM6WNUEz1yC8Uegt",
+   "pSQAarR6LYaNLZU4jbSI",
+   "ZZxLfWAnCYs0fwTHcG13",
+   "F6bHz47AiVErak3Kzlnx"
+  ]
+ },
+ "state": {
+  "pass": 2,
+  "prompts_set": "0-42",
+  "run": "0-20"
+ }
+}
