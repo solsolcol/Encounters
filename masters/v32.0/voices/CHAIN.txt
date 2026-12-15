@@ -262,3 +262,4 @@ js54c1    js take a  by its strain (tools/crystrain.py): 1.10 s of voice at 222 
 js54c2    js take b  by its strain (tools/crystrain.py): 1.24 s of voice at 323 Hz moving 7.1 semitones, 3 % of it over 2 kHz voice 0.06-1.58 s of 1.84, 1.97 words a second  (a 1.48 s, c 1.48 s)  -> 1.74 s  [cast, RMS -16]
 ly54c1    ly take b  by its strain (tools/crystrain.py): 1.07 s of voice at 432 Hz moving 5.0 semitones, 2 % of it over 2 kHz voice 0.08-1.32 s of 1.60, 0.81 words a second  (a 1.22 s, c 1.16 s)  -> 1.47 s  [cast, RMS -16]
 ds54c1    ds take b  by its strain (tools/crystrain.py): 1.89 s of voice at 244 Hz moving 11.6 semitones, 7 % of it over 2 kHz voice 0.04-2.24 s of 2.40, 1.82 words a second  (a 2.12 s, c 2.12 s)  -> 2.39 s  [cast, RMS -16]
+zv54b9    zv take b  the tighter read               voice 0.08-5.26 s of 5.28, 2.12 words a second  (a 5.90 s, c 5.24 s)  -> 5.29 s  [him]

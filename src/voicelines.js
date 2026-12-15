@@ -3400,6 +3400,8 @@
       text: "Nothing happen is good. Can go?", secs: 2.41 },
     { id: "zv54f4", who: "jamesAdult", ch: "e5c4", where: "the fence: its last line",
       text: "We go back the same way. Stay together.", secs: 2.81 },
+    { id: "zv54b9", who: "jamesAdult", ch: "e5c4", where: "the way back's game, the road's end, past the last lamp: he counts them into the light (mine); said by name, then THE TURN's film",
+      text: "I counted them into the light. Eight. Ryan was not there.", secs: 5.29 },
     { id: "ry54t1", who: "ryan54", ch: "e5c4", where: "the turn: Ryan alone at the lamp's edge, his face lifted (the case file's own; its first letter a capital here, said in the plan)",
       text: "Eh, there is something sitting on the tree.", secs: 3.26 },
     { id: "zv54t1", who: "jamesAdult", ch: "e5c4", where: "the turn: his thought (mine; episode 2 chapter 4's night range)",
