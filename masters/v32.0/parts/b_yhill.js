@@ -44,7 +44,8 @@
         x.fillStyle = '#e2ddcf'; x.fillRect(px - 8, py - 9, pw + 16, 10); x.fillRect(px - 6, py + ph - 1, pw + 12, 8);
         x.strokeStyle = 'rgba(120,116,104,0.7)'; x.lineWidth = 2; x.strokeRect(px - 8, py - 9, pw + 16, ph + 17);
         const g = x.createLinearGradient(0, py + ph, 0, py + ph + 80); g.addColorStop(0, 'rgba(48,46,40,0.28)'); g.addColorStop(1, 'rgba(48,46,40,0)'); x.fillStyle = g; x.fillRect(px - 2, py + ph + 7, pw + 4, 80); };
-      win(-6.6, 9.6, 1.2, 1.25, false);
+      /* (the steps' own photograph, build 83 beside it: a row of five small windows right under the eave, across the wall) */
+      for (const u of [-5.55, -3.1, -0.65, 3.7, 5.65]) win(u, 10.3, 0.9, 0.7, false);
       vent(-5.55, 6.55, 4.2, 0.95); vent(0.9, 6.55, 4.2, 0.95);
       for (const u of [-4.42, -2.43, 0.21, 4.17]) win(u, 4.2, 0.88, 1.8, false);
       for (const u of [-5.8, -3.6, 3.4]) win(u, 1.3, 1.0, 1.0, true);
@@ -52,9 +53,9 @@
       /* the name, as the wall has it: two lines of black capitals at the top floor; the plaque left of it, plain (the real
          one carries a badge: no organisation's device is drawn, v9.3) */
       x.fillStyle = '#14130f'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = 'bold 68px Arial, Helvetica, sans-serif';
-      const nx = (-1.35 + 7.5) * pm, yA = H - 9.95 / 11.2 * H, yB = H - 9.05 / 11.2 * H;
+      const nx = (-1.35 + 7.5) * pm, yA = H - 9.7 / 11.2 * H, yB = H - 8.85 / 11.2 * H;
       x.fillText('CHANGI', nx, yA); x.fillText('HOSPITAL', nx, yB);
-      { const cx = (-3.4 + 7.5) * pm, cy = H - 9.5 / 11.2 * H; x.fillStyle = 'rgba(178,186,192,0.6)'; x.beginPath(); x.arc(cx, cy, 40, 0, 6.2832); x.fill();
+      { const cx = (-3.4 + 7.5) * pm, cy = H - 9.27 / 11.2 * H; x.fillStyle = 'rgba(178,186,192,0.6)'; x.beginPath(); x.arc(cx, cy, 40, 0, 6.2832); x.fill();
         x.strokeStyle = 'rgba(120,128,136,0.55)'; x.lineWidth = 3; x.stroke(); }
       /* a rainwater pipe down the right, its stain */
       { const px = (6.6 + 7.5) * pm; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 7, H); x.fillStyle = 'rgba(40,38,34,0.16)'; x.fillRect(px - 10, 0, 28, H); }
@@ -194,16 +195,19 @@
           const c0 = at3(ST - HALF, d - run, y), c1 = at3(ST + HALF, d - run, y);
           quadUV(mTread, b0, b1, c1, c0);                                        // the tread, its nosing at the picture's foot
           d -= run; stairPts.push([d, y]); }
-        /* the side kerbs: a sloped coping 16 cm wide, 14 cm proud of the nosings, its faces down into the grass */
-        for (const sd of [-1, 1]) for (let i = 0; i < stairPts.length - 1; i++) { const [d0, y0] = stairPts[i], [d1, y1] = stairPts[i + 1], u0 = ST + sd * HALF, u1 = ST + sd * (HALF + 0.16);
-          const a = at3(u0, d0, y0 + 0.14), b = at3(u1, d0, y0 + 0.14), c = at3(u1, d1, y1 + 0.14), e = at3(u0, d1, y1 + 0.14);
-          if (sd > 0) { quad(mConc, a, b, c, e); quad(mConcDark, b, at3(u1, d0, y0 - 0.5), at3(u1, d1, y1 - 0.5), c); quad(mConcDark, at3(u0, d0, y0 - 0.5), a, e, at3(u0, d1, y1 - 0.5)); }
-          else { quad(mConc, b, a, e, c); quad(mConcDark, at3(u1, d0, y0 - 0.5), b, c, at3(u1, d1, y1 - 0.5)); quad(mConcDark, a, at3(u0, d0, y0 - 0.5), at3(u0, d1, y1 - 0.5), e); } }
-        /* the squared blocks at each landing, either side: 22 cm wide, 70 cm along the landing, 42 cm over it, their foot in
-           the grass (drawn both ways round, so no face is lost to its winding) */
+        /* the side kerbs: the steps' own ends, dark and mossy, 10 cm wide and 4 cm proud of the nosings, their faces down into
+           the grass (R7, build 83's picture laid beside the real stair's: it has no raised pale kerb up its sides, the grass
+           comes to the steps' ends; a pale coping 14 cm proud read as a wall up either side) */
+        for (const sd of [-1, 1]) for (let i = 0; i < stairPts.length - 1; i++) { const [d0, y0] = stairPts[i], [d1, y1] = stairPts[i + 1], u0 = ST + sd * HALF, u1 = ST + sd * (HALF + 0.10);
+          const a = at3(u0, d0, y0 + 0.04), b = at3(u1, d0, y0 + 0.04), c = at3(u1, d1, y1 + 0.04), e = at3(u0, d1, y1 + 0.04);
+          if (sd > 0) { quad(mConcDark, a, b, c, e); quad(mConcDark, b, at3(u1, d0, y0 - 0.5), at3(u1, d1, y1 - 0.5), c); quad(mConcDark, at3(u0, d0, y0 - 0.5), a, e, at3(u0, d1, y1 - 0.5)); }
+          else { quad(mConcDark, b, a, e, c); quad(mConcDark, at3(u1, d0, y0 - 0.5), b, c, at3(u1, d1, y1 - 0.5)); quad(mConcDark, a, at3(u0, d0, y0 - 0.5), at3(u0, d1, y1 - 0.5), e); } }
+        /* the squared posts at each landing, either side: 30 cm square and 50 cm over the landing, a hand outside the steps,
+           their foot in the grass (drawn both ways round, so no face is lost to its winding). (Build 83's were long blocks
+           22 cm by 70 laid along the landing: the photograph's are small square posts) */
         const quad2 = (m, a, b, c, e) => { quad(m, a, b, c, e); quad(m, e, c, b, a); };
         for (const [d0, y0] of landAt) for (const sd of [-1, 1]) {
-          const u0 = ST + sd * HALF, u1 = ST + sd * (HALF + 0.22), da = d0 + 0.02, db = d0 - 0.7, yt = y0 + 0.42, yb = y0 - 0.35;
+          const u0 = ST + sd * (HALF + 0.06), u1 = ST + sd * (HALF + 0.36), da = d0 - 0.2, db = d0 - 0.5, yt = y0 + 0.5, yb = y0 - 0.35;
           quad2(mConc, at3(u0, da, yt), at3(u1, da, yt), at3(u1, db, yt), at3(u0, db, yt));
           quad2(mConcDark, at3(u0, da, yb), at3(u1, da, yb), at3(u1, da, yt), at3(u0, da, yt));
           quad2(mConcDark, at3(u0, db, yb), at3(u1, db, yb), at3(u1, db, yt), at3(u0, db, yt));
@@ -249,8 +253,15 @@
       /* (beside the real photograph, build 81: six round bushes stood in a row along the crest like a park's, where the real
          slope has one wild mass of shrubs to the right of the stair's head and none to its left: one mass now, crowded,
          sunk into the slope so no single round shape shows) */
-      { const dB2 = dA - RUN, list = [[ST + 2.1, dB2 + 1.6, 2.4], [ST + 3.2, dB2 + 0.4, 2.9], [ST + 4.3, dB2 + 2.1, 2.3], [ST + 5.6, dB2 + 0.9, 2.7], [ST + 6.9, dB2 + 2.4, 2.1], [ST + 8.2, dB2 + 1.1, 2.6]]
-          .map(([s, d, size]) => { const p = P3h(s, d, -0.55); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
+      /* (build 83 by day, beside it again: the mass still stood as four round domes on the crest. The real one is a small tree
+         over the stair's head with low wild growth under and beside it: eleven shrubs of mixed sizes, each sunk to half its
+         height so only broken tops show and they run into one another, and a young angsana among them) */
+      { const dB2 = dA - RUN, list = [[ST + 1.6, dB2 + 1.2, 1.7, -0.75], [ST + 2.4, dB2 + 0.2, 2.6, -1.0], [ST + 3.0, dB2 + 2.3, 2.0, -0.8], [ST + 3.9, dB2 + 1.0, 3.1, -1.2],
+                                         [ST + 4.7, dB2 + 2.8, 1.8, -0.7], [ST + 5.3, dB2 - 0.2, 2.4, -0.95], [ST + 6.1, dB2 + 1.7, 2.9, -1.15], [ST + 6.9, dB2 + 3.1, 1.6, -0.6],
+                                         [ST + 7.6, dB2 + 0.6, 2.2, -0.9], [ST + 8.5, dB2 + 2.2, 2.7, -1.1], [ST + 9.4, dB2 + 1.0, 1.9, -0.8]]
+          .map(([s, d, size, sink]) => { const p = P3h(s, d, sink); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
+        if (have('w54ang')) { const t = P3h(ST + 4.4, dB2 + 2.0, -0.3); HILL54.far.push(stand('w54ang', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.55,
+          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
         many('w5shrub', list, gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
       flush(gR);
 

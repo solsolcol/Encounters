@@ -11,24 +11,25 @@
     /* (Ryan's sit: Meshy's own Sit_and_Doze_Off on his rig, 15 Dec 2026: Chair_Sit_Idle_M held a hand up at his belly on the
        stool, build 73's picture; a feverish man on a stool dozes) */
     /* (15 Dec 2026: THE REST TAKES. Meshy's relaxed stands, Relax_Stand and Relax_Open, held each hand where a slim body's hip
-       is: on these bodies every forearm went into the hip under the shirt, seen from the side (ppl81, ppl82). Each now rests
-       the way such a person stands after dinner, hands clear of a wide body: the two young men with their hands in their
-       pockets, the uncle and Desmond with their hands behind their backs, the three women with their arms folded. Meshy's
-       own text-to-motion, laid on each one's own rig by Meshy; the two relaxed stands stay in the files) */
+       is: on these bodies every forearm went into the hip under the shirt, seen from the side (ppl81, ppl82). Three stances
+       were made by Meshy's text-to-motion and laid on the rigs, and read full size (ppl83): hands behind the back threw the
+       uncle's and Desmond's arms out behind them like wings; arms folded sank the women's forearms into their bellies; hands
+       in the pockets read as a man with his hands in his back pockets, from the front and the side. All seven rest so now;
+       Relax_Stand stays in the files, the other three were taken out of them) */
     ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
     jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
-    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Arms_Folded', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
-    desmond: { key: 'p54desmond', full: 'p53desmondh', rest: 'Behind_Back', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
+    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    desmond: { key: 'p54desmond', full: 'p53desmondh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
     /* (15 Dec 2026, CP3.5, his R56: the three made new, each Meshy's model once with Meshy's own takes on its own rig; their
        stand-ins (Mr Koh, Grace, Jun of other chapters) gone the day they landed. Each stand picked from four by how far the
        arms hang from the body, people/RECORD.md §8) */
-    benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Behind_Back', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
-    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Arms_Folded', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
-    meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Arms_Folded', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
+    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' },
     mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' }
   };

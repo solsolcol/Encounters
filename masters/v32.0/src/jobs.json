@@ -115,6 +115,12 @@
     "size": 73505352,
     "task": "01a27bed-f934-70bb-803e-d57674c9abe6"
    },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 73505360,
+    "task": "01a27bf7-1e50-7408-8c25-d6932c69286e"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -212,6 +218,12 @@
     "size": 81992076,
     "task": "01a27bee-03b5-70aa-83fc-15adfd52da03"
    },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 81992072,
+    "task": "01a27bf7-2912-7164-bfb2-0ebd4755718c"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -300,6 +312,12 @@
     "credits": 15,
     "size": 75797096,
     "task": "01a27b11-f3d2-72b7-a633-e9c1bbc0695a"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 76047476,
+    "task": "01a27bf7-18c2-74d6-b1f9-549f2d86b46d"
    },
    "relax": {
     "credits": 3,
@@ -390,6 +408,12 @@
     "size": 75071968,
     "task": "01a27b11-f3ca-7372-b086-a07bd54544f8"
    },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 75476848,
+    "task": "01a27bf7-2ef3-7142-85a6-696f40f3fde6"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -478,6 +502,12 @@
     "credits": 15,
     "size": 77356524,
     "task": "01a27b11-f3d4-77f2-80fe-492294829bc4"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 77723812,
+    "task": "01a27bf7-2337-71bf-8757-f3b016d404d5"
    },
    "relax": {
     "credits": 3,
