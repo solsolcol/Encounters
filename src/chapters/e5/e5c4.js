@@ -477,7 +477,9 @@
       rgLine: 'Cleared: {n}. Hit: {h}. Still walking behind you: {w} of 9. Rank {r}.',
       /* its instructions (the plan's 9.3.7), START under them; a phone's line and a desktop's */
       rgTitle: 'CHANT. BLOW. KEEP MOVING.',
-      rgBrief: '1. You walk by yourself. Tap a ghost to blow the golden breath at it.\n2. When its ring turns red, it is about to reach you. Clear it, or hold EYES DOWN: nothing can touch you while your eyes are down.\n3. With your eyes down, your chant gives your breath back.\n4. Whatever you let past goes for the nine behind you. Don’t hide too long.',
+      rgBrief: '1. You walk by yourself, and your eyes go to whatever is coming. Tap a ghost, near or far, to blow the golden breath at it.\n2. When its ring turns red, it is about to reach you. Clear it, or hold EYES DOWN: nothing can touch you while your eyes are down.\n3. With your eyes down, your chant gives your breath back.\n4. Some go for the nine behind you. Whatever reaches them, or gets past you, costs them their nerve.',
+      /* (R38 to R40: what one of the nine calls out as something comes for them from behind or from the road) */
+      rgBehind: 'Behind us!', rgFlank: 'They are going for your people!', rgWho: 'Who is that at the back?',
       rgTouch: 'Tap a ghost to blow. Hold EYES DOWN with your other thumb.',
       rgKey: 'Click a ghost to blow. Hold Space for EYES DOWN.',
       /* its callouts, what the tree's look says, and who of the nine has stopped */
@@ -3899,6 +3901,12 @@
        No lamp is a light (v9.4, v15.1): each is a painted pool and a glow, as M1 had them. */
     const RY54 = -0.125;                                             // the road's surface under the footway's
     const ROADTREES = [];                                            // every tree stood along it: { g, x, z, on } (roadCull)
+    /* the road trees along the footway's bank side, in the road's own metres: [s, d, kind] (r a rain tree, a an angsana; a
+       fourth number: how near its fuller body is drawn). ONE TABLE (v16.7): the trees are stood from it below, and the way
+       back's game stages its encounters by it (c_zgame.js treeAhead: a crown to hang from, a trunk to step out behind) */
+    const RTREES54 = [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'],
+                      [153, -4.5, 'a'], [170, -3.3, 'r'], [187, -4.6, 'a'], [204, -3.1, 'r'], [221, -4.4, 'a'], [238, -3.5, 'r'], [253, -4.5, 'a'],
+                      [HE(181), -4.6, 'a'], [HE(191), -3.4, 'r', 10], [HE(238), -3.6, 'r', 10], [HE(258), -4.2, 'a']];
     const TUFT54 = {};                                               // each lamp's own grass, by the lamp's place along the road (its glow follows the lamp)
     const ROADBUSH = [];                                             // each stretch of the bank's plants: { x, z, on, ims } (roadCull)
 
@@ -4514,9 +4522,7 @@
       /* (and two past the hill, on the inside of the bend, where the road goes out of sight: CP5.2) */
       /* (THE ROAD GROWN: THE TREE stands where the seventh of these stood, by the bus stop; the long stretch past lamp B has
          six more, a rain tree and an angsana by turns about seventeen metres apart, as the stretch before the stop has) */
-      for (const [s, d, k, rHd] of [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'],
-                                    [153, -4.5, 'a'], [170, -3.3, 'r'], [187, -4.6, 'a'], [204, -3.1, 'r'], [221, -4.4, 'a'], [238, -3.5, 'r'], [253, -4.5, 'a'],
-                                    [HE(181), -4.6, 'a'], [HE(191), -3.4, 'r', 10], [HE(238), -3.6, 'r', 10], [HE(258), -4.2, 'a']])
+      for (const [s, d, k, rHd] of RTREES54)
         tree(RT[k], s, d, k === 'r' ? 11.5 + q() * 2.5 : 1.25 + q() * 0.25, k === 'r' ? 0.8 : 0.7, RTHD[k], rHd || 16);
       /* (two at the forecourt's down-road edge, before the forest's two walls begin, CP5.3: each its lighter model only;
          the opening's eye stands 5 m from them, looking the other way until its last turn) */
@@ -8341,7 +8347,7 @@
        menu, a window or a hidden tab stands all of it still. */
     const RAILS54 = !!(ctx.kit && ctx.kit.rails);
     const RW = { pace: 0.92, from: RS.stair - 5, to: STATION.turn.at.s, eye: EYE - 0.03, downPitch: -0.95, upPitch: -0.03, downSecs: 0.15, upSecs: 0.2,
-                 breath: 5, refill: 0.3, reach: 18, grace: 0.22, lookMax: 0.62, lookRate: 1.5,
+                 breath: 5, refill: 0.3, reach: 45, grace: 0.22, far: 0.052, bound: 3.1, boundLen: 2.3,
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.85, tellFast: 0.42, strike: 0.2, back: 0.65,
                  hitSanity: -7, throughNerve: 0.12,
                  /* the soldiers: a file's march, the run, where he seizes; the pontianak's dive; the lady's steps */
@@ -8370,9 +8376,50 @@
                  clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, said: 0, wave: 0, q: 977, ghosts: [], fx: [], marks: [], frozen: false, only: null,
                  redT: -9, redK: 0, coldT: -9, coldK: 0,
                  stg: 0, stDone: false, called: false, nerve: 1, broken: 0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
-                 failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, ranks: [] };
+                 failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, ranks: [],
+                 /* (R38 to R40) what is to happen on the game's clock; the lens (its subject and its three springs); the draw */
+                 due: [], cam: { sub: null, zoom: 1, until: -9, w: 3.6, roll: 0 }, cy: { x: 0, v: 0 }, cp: { x: 0, v: 0 }, cz: { x: 1, v: 0 }, cr: { x: 0, v: 0 }, camHold: null, idleAt: 0, q2: 4099, tries: 0, seedPin: null, plan: [], kickA: 1, shadow: null,
+                 boss: false, mirror: false, hushed: false };
     const rgRnd = () => ((RG.q = (RG.q * 9301 + 49297) % 233280) / 233280);
     const rgEase = (u) => u * u * (3 - 2 * u), rg01 = (v) => Math.max(0, Math.min(1, v));
+
+    /* ================================================================ FROM ALL OVER (his R38 to R40, 15 Dec 2026; the plan's
+       9.3.3b). A ghost moves IN THE PLANE of the road's own metres (s along it, d across it), by its own line to WHAT IT
+       IS AFTER: him, or one of the nine behind him (`tgt`, that follower's record). Nothing walks onto the path first. */
+    const gy54 = (d) => (d < -6.1 ? Math.min(2.4, 2.4 * (-6.1 - d) / 5.9) : d > XS.kerb + 0.03 && d < XS.far - 0.03 ? RY54 : 0);    // the ground's own height there
+    const ghTgt = (G) => (G.tgt && G.tgt.P ? [G.tgt.s, G.tgt.d] : [RG.s, RG.d]);
+    function ghStep(G, step) { const T = ghTgt(G), ds = T[0] - G.s, dd = T[1] - G.d, L = Math.hypot(ds, dd); if (L < 1e-4) return; const k = (step > L ? L : step) / L; G.s += ds * k; G.d += dd * k; }
+    /* the spot K metres short of what it is after, on the line it came by (where a strike ends) */
+    function ghShort(G, K) { const T = ghTgt(G), ds = G.from[0] - T[0], dd = G.from[1] - T[1], L = Math.hypot(ds, dd) || 1; return [T[0] + ds / L * K, T[1] + dd / L * K]; }
+    /* which way is away from him, from where it stands (a breath throws it that way); and on past what it went for */
+    function ghAway(G) { const ds = G.s - RG.s, dd = G.d - RG.d, L = Math.hypot(ds, dd); return L < 0.05 ? [-1, 0] : [ds / L, dd / L]; }
+    function ghDirSet(G) { const T = ghTgt(G), f = G.from || [G.s, G.d], ds = T[0] - f[0], dd = T[1] - f[1], L = Math.hypot(ds, dd); G.dir = L < 0.05 ? [1, 0] : [ds / L, dd / L]; }
+    function ghPast(G, step) { const v = G.dir || [1, 0]; G.s += v[0] * step; G.d += v[1] * step; }
+    /* whether a ghost is in his sight now (the lens as it was last drawn) */
+    function ghSeen(G) { if (!G.at) return false; _zgA.set(G.at[0], G.at[1], G.at[2]).project(camera); return _zgA.z < 1 && Math.abs(_zgA.x) < 1.02 && Math.abs(_zgA.y) < 1.05; }
+    /* a thing to happen `secs` on, ON THE GAME'S OWN CLOCK (slow motion, a pause and a loss hold it); a place of the road
+       as a place in the world; the road tree and the lamp a given way ahead of a place (he walks toward the smaller s) */
+    function rgAt(secs, fn, quiet) { RG.due.push({ at: RG.t + secs, fn, quiet: !!quiet }); }
+    function rgDue() { for (let i = 0; i < RG.due.length; i++) if (RG.t >= RG.due[i].at) { const f = RG.due.splice(i--, 1)[0].fn; f(); } }
+    const tick54 = (cond, then, every = 0.2) => { const f = () => { if (cond()) then(); else rgAt(every, f); }; rgAt(every, f); };
+    const wp54 = (s, d, y) => { const [x, z] = roadPos(RG.mirror ? 2 * RG.s - s : s, d); return [x, y, z]; };
+    const treeAhead = (s, lo, hi) => RTREES54.find(T => s - T[0] >= lo && s - T[0] <= hi) || null;
+    const lampAhead = (s, lo, hi) => { const q = RS.lamps.find(l => s - l >= lo && s - l <= hi); return q == null ? null : q; };
+    const clearOfTrees = (s) => { const T = RTREES54.find(q => Math.abs(q[0] - s) < 1.7); return T ? T[0] + (s < T[0] ? -1.8 : 1.8) : s; };
+    /* THE LENS IS TOLD WHAT TO LOOK AT (R40): a ghost (followed) or a place in the world; how far in (a FACTOR of the
+       page's own lens, so a phone and a wide page hold the same thing); for how long; and how it gets there: a WHIP
+       (there in a third of a second), FOLLOW, a PAN (about a second), a CREEP. Its turn, tilt and zoom each ride a
+       critically damped spring on the game's clock, exact for any step (a slow frame cannot overshoot it) */
+    const CAMW = { whip: 15, follow: 8, pan: 3.6, creep: 1.5 };
+    function camTo(sub, o = {}) { const C = RG.cam; C.sub = sub; C.zoom = o.zoom || 1; C.until = RG.t + (o.secs != null ? o.secs : 1.6); C.w = CAMW[o.how || 'pan'] || 3.6; C.roll = o.roll || 0; }
+    const camLive = (q) => !q.kind || (q.on && q.st !== 'back' && q.st !== 'through' && q.st !== 'hid' && q.st !== 'fadeout');
+    function spr54(S, target, w, dt) { const x = S.x - target, e = Math.exp(-w * dt), n = (S.v + w * x) * dt; S.x = target + (x + n) * e; S.v = (S.v - w * n) * e; }
+    const angN = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+    function rgCamReset(p) { RG.cy.x = RG.cy.v = 0; RG.cp.x = p != null ? p : RW.upPitch; RG.cp.v = 0; RG.cz.x = 1; RG.cz.v = 0; RG.cr.x = RG.cr.v = 0; RG.cam.sub = null; RG.cam.until = -9; RG.camHold = null; RG.idleAt = 4; RG.shadow = null; }
+    /* (the sitting's own share of the draw: a new page does not begin with the last page's first attempt) */
+    const RG_BOOT = Math.floor(((typeof performance !== 'undefined' && performance.timeOrigin) || 0) / 1000) % 9973 * 31;
+    /* every lamp as the road itself has it (a game's encounter may have put one out) */
+    function lampsAsRoad() { LAMPS.forEach((Lp, i) => lampSet(i, Lp.s === RS.lampDead ? 'dead' : Lp.s === RS.lampFlick ? 'flick' : 'on')); }
 
     /* ---------------------------------------------------------------- the ghosts' bodies, made once under the curtain (the
        pocong is a thing: a bound column moved whole; nothing of it is rigged: masters/v32.0/people/RECORD.md section 7) */
@@ -8422,33 +8469,38 @@
     function ghostPlace(G) {
       /* (UNDER THE TREE he stands turned back, and what comes at him comes from the tree's side: every ghost keeps its own
          numbers, ahead being the smaller s, and is DRAWN the other side of him: RG.mirror) */
-      const [x, z] = roadPos(RG.mirror ? 2 * RG.s - G.s : G.s, G.d), ex = yaw.position.x, ez = yaw.position.z, ry = Math.atan2(ex - x, ez - z);
+      const [x, z] = roadPos(RG.mirror ? 2 * RG.s - G.s : G.s, G.d), gy = G.air ? 0 : gy54(G.d);
+      /* it faces what it is after (him, or the one of the nine it goes for); `turn` turns it from that (a back turned); a
+         thing crossing his way faces where it is going (`ryFix`) */
+      let fx = yaw.position.x, fz = yaw.position.z;
+      if (G.tgt && G.tgt.P) { const p = G.tgt.P.group.position; fx = p.x; fz = p.z; }
+      const ry = (G.ryFix != null ? G.ryFix : Math.atan2(fx - x, fz - z)) + (G.turn || 0), by = G.y + gy;
       if (!G.c0) { G.c0 = [0, 0, 0]; G.c1 = [0, 0, 0]; G.at = [0, 0, 0]; G.face = [0, 0, 0]; }
       if (G.P) {
-        put(G.P, x, z, ry + (G.turn || 0), G.y);
+        put(G.P, x, z, ry, by);
         if (G.P.ready && G.P.head && G.P.hips) { G.P.group.updateWorldMatrix(true, true); G.P.head.getWorldPosition(_zgA); G.P.hips.getWorldPosition(_zgB);
           const A = GH_AT[G.kind];
           G.c1[0] = _zgA.x; G.c1[1] = _zgA.y; G.c1[2] = _zgA.z;
           G.c0[0] = _zgB.x + (_zgB.x - _zgA.x) * 0.9; G.c0[1] = _zgB.y + (_zgB.y - _zgA.y) * 0.9; G.c0[2] = _zgB.z + (_zgB.z - _zgA.z) * 0.9;
           G.at[0] = _zgA.x; G.at[1] = _zgA.y + A[0]; G.at[2] = _zgA.z; G.face[0] = _zgA.x; G.face[1] = _zgA.y + A[1]; G.face[2] = _zgA.z; return; }
-        G.c0[0] = x; G.c0[1] = G.y + 0.2; G.c0[2] = z; G.c1[0] = x; G.c1[1] = G.y + 1.45; G.c1[2] = z; G.at[0] = x; G.at[1] = G.y + 1.1; G.at[2] = z; G.face[0] = x; G.face[1] = G.y + 1.4; G.face[2] = z; return;
+        G.c0[0] = x; G.c0[1] = by + 0.2; G.c0[2] = z; G.c1[0] = x; G.c1[1] = by + 1.45; G.c1[2] = z; G.at[0] = x; G.at[1] = by + 1.1; G.at[2] = z; G.face[0] = x; G.face[1] = by + 1.4; G.face[2] = z; return;
       }
-      G.g.position.set(x, G.y, z); G.g.rotation.set(G.lean, ry, 0, 'YXZ');
+      G.g.position.set(x, by, z); G.g.rotation.set(G.lean, ry, 0, 'YXZ');
       /* (the bundle leans about its foot: its face and its middle go with the lean) */
-      const fy = RW.pocFace[0], fz = RW.pocFace[1], sl = Math.sin(G.lean), cl = Math.cos(G.lean), sy = Math.sin(ry), cy = Math.cos(ry);
-      const ff = fy * sl + fz * cl, fu = fy * cl - fz * sl, mf = 1.15 * sl, mu = 1.15 * cl;
-      G.c0[0] = x; G.c0[1] = G.y + 0.2; G.c0[2] = z; G.c1[0] = x + sy * 1.72 * sl; G.c1[1] = G.y + 1.72 * cl; G.c1[2] = z + cy * 1.72 * sl;
-      G.at[0] = x + sy * mf; G.at[1] = G.y + mu; G.at[2] = z + cy * mf; G.face[0] = x + sy * ff; G.face[1] = G.y + fu; G.face[2] = z + cy * ff;
+      const fy = RW.pocFace[0], fz2 = RW.pocFace[1], sl = Math.sin(G.lean), cl = Math.cos(G.lean), sy = Math.sin(ry), cy = Math.cos(ry);
+      const ff = fy * sl + fz2 * cl, fu = fy * cl - fz2 * sl, mf = 1.15 * sl, mu = 1.15 * cl;
+      G.c0[0] = x; G.c0[1] = by + 0.2; G.c0[2] = z; G.c1[0] = x + sy * 1.72 * sl; G.c1[1] = by + 1.72 * cl; G.c1[2] = z + cy * 1.72 * sl;
+      G.at[0] = x + sy * mf; G.at[1] = by + mu; G.at[2] = z + cy * mf; G.face[0] = x + sy * ff; G.face[1] = by + fu; G.face[2] = z + cy * ff;
     }
     function ghostShow(G, on) { if (G.P) { G.P.hidden = !on; G.P.group.visible = on && G.P.ready; } else { G.g.visible = on; if (!on) G.g.position.y = -40; } }
-    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, turn: 0 }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); return G; }
+    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, turn: 0, tgt: null, idle: false, air: false, ryFix: null, solo: false, bound: false, then: null, dropS: null, vaultTo: null, v: 0, chargeAt: null, goAt: null, dir: null, ring0: 0, stations: false, stn: 0, ph: RG.ghosts.length * 1.7 + RG.t }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); return G; }
     /* (a pocong's entrances, the plan's 9.3.2: hopping in down the path; in from the side, `dTo` the line it comes onto;
        up out of the drain or down from the tree's limb, `y0` where it starts and `drop` its lowering; `lying`, a bundle
        in the road that sits up as he reaches it: the first fast one) */
     function ghostSpawn(s, d, fast, o = {}) {
       const G = POCONGS.find(p => !p.on); if (!G) return null;
-      const st = o.lying ? 'lie' : o.drop ? 'lower' : o.y0 < 0 ? 'rise' : 'come';
-      return ghostStart(G, Object.assign({ st, s, d, fast: !!fast, hop: 0, dTo: null, y0: 0 }, o, o.lying ? { lean: 1.42, y: 0.16 } : o.y0 ? { y: o.y0 } : null));
+      const st = o.st || (o.lying ? 'lie' : o.drop ? 'lower' : o.y0 < 0 ? 'rise' : 'come');
+      return ghostStart(G, Object.assign({ st, s, d, fast: !!fast, hop: 0, dTo: null, y0: 0, tellAt: 2.4 + rgRnd() * 1.9 }, o, o.lying ? { lean: 1.42, y: 0.16 } : o.y0 ? { y: o.y0 } : null));
     }
     /* a file of three soldiers standing in the footway ahead, one behind another; the pontianak hung high to one side;
        the lady in red standing on the path */
@@ -8456,10 +8508,10 @@
        at her fast pace from the first; the lady may be stood at a place of the road's own: under lamp B) */
     function soldiersSpawn(s, side = 0) { SOLDIERS.forEach((G, i) => { if (!G.on) { const dT = (i % 2 ? 0.22 : -0.22); ghostStart(G, { st: 'rank', s: s - i * 1.25, d: side ? side * (3.4 + i * 0.5) : dT, dTo: dT, rank: i, walked: 0 }); } }); }
     function pontiSpawn(side, over) { if (!PONTI.on) ghostStart(PONTI, { st: 'hang', s: RG.s - (over ? 8 : RW.hang[0]), d: side * RW.hang[1], y: over ? 5.4 : RW.hang[2], pass: over ? 1 : 0, hp: 2, side: side || 1, over: !!over }); }
-    function ladySpawn(sAt) { if (!LADY.on) ghostStart(LADY, { st: 'stand', s: sAt != null ? sAt : RG.s - RW.ladyAt, d: 0.25, hp: RW.ladyHp, walked: 0 }); }
+    function ladySpawn(sAt, d, stations) { if (!LADY.on) ghostStart(LADY, { st: 'stand', s: sAt != null ? sAt : RG.s - RW.ladyAt, d: d != null ? d : 0.25, hp: RW.ladyHp, walked: 0, stations: !!stations, stn: 0, turn: stations ? Math.PI : 0, idle: !!stations, downT: 0, unseenT: 0, moved: false, calledOut: false }); }
     function ghostGone(G) { G.on = false; G.st = 'off'; ghostShow(G, false); const i = RG.ghosts.indexOf(G); if (i >= 0) RG.ghosts.splice(i, 1); }
-    /* how far ahead of him on the road a ghost stands (he walks toward the smaller s) */
-    const ghostGap = (G) => RG.s - G.s;
+    /* how far a ghost is from what it is after (him, or the one of the nine it goes for), in the road's plane */
+    const ghostGap = (G) => { const T = ghTgt(G); return Math.hypot(T[0] - G.s, T[1] - G.d); };
 
     /* ---------------------------------------------------------------- the golden breath, seen: a burst where it lands and a
        quick streak up to it from under his eyes (no hand, no thing in a hand: R17, R23). Two small textures, drawn once */
@@ -8470,7 +8522,7 @@
       const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t;
     })();
     const BURSTS = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 14; i++) {
       const m = new THREE.SpriteMaterial({ map: rgTex, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(m);
       const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 9; world.add(sp); BURSTS.push({ sp, t0: -9, size: 1, life: 0.4, drift: [0, 0, 0] });
     }
@@ -8497,7 +8549,7 @@
       return { miss: best, at };
     }
     /* which states of a ghost a breath can land on, and whether it is striking (a breath then is a PERFECT) */
-    const GH_OPEN = { pocong: ['come', 'tell', 'strike', 'lie', 'situp', 'rise', 'lower'], soldier: ['rank', 'march', 'halt', 'charge', 'grab'], pontianak: ['hang', 'dive'], redlady: ['stand', 'tell', 'strike'] };
+    const GH_OPEN = { pocong: ['come', 'tell', 'strike', 'lie', 'situp', 'rise', 'lower', 'stand', 'hangUp', 'fall', 'cross', 'vault'], soldier: ['rank', 'march', 'halt', 'charge', 'grab', 'stand', 'mark'], pontianak: ['hang', 'dive', 'perch', 'arc'], redlady: ['stand', 'tell', 'strike'] };
     const ghStriking = (G) => G.st === 'tell' || G.st === 'strike' || G.st === 'grab' || (G.st === 'charge') || (G.st === 'dive' && ghRing(G) > 0);
     function breathAt(r) {
       if (!RG.on || RG.ended) return;
@@ -8506,7 +8558,7 @@
       if (RG.breath <= 0) { rgSay(W.rgNoBreath, 'nobr54'); if (kit && kit.buzz) kit.buzz([30]); return; }
       RG.breath--; RG.refT = 0;
       let hit = null, hb = null;
-      for (const G of RG.ghosts) { if (!GH_OPEN[G.kind].includes(G.st)) continue; const q = rayToGhost(r, G); if (q.miss < 0.42 + RW.grace && (!hb || q.at < hb.at)) { hit = G; hb = q; } }
+      for (const G of RG.ghosts) { if (!GH_OPEN[G.kind].includes(G.st)) continue; const q = rayToGhost(r, G); if (q.miss < Math.max(0.42 + RW.grace, q.at * RW.far) && (!hb || q.at < hb.at)) { hit = G; hb = q; } }
       /* (under the tree: a pale light on a strand, or the tip of its hair on the ground, if that is nearer than any ghost) */
       const bh = RG.boss ? bossRay(r) : null;
       if (bh && (!hb || bh.at < hb.at)) { const o2 = r.origin, d2 = r.dir;
@@ -8514,16 +8566,19 @@
         sfx54('u54breath', 0.9, 0); RG.tapT = RG.t; bossStruck(bh); return; }
       const o = r.origin, d = r.dir, far = hit ? hb.at : 9, p = [o[0] + d[0] * far, o[1] + d[1] * far, o[2] + d[2] * far];
       burstAt([o[0] + d[0] * 1.1, o[1] - 0.16 + d[1] * 1.1, o[2] + d[2] * 1.1], 0.5, 0.22, [d[0] * 6, d[1] * 6, d[2] * 6]);
-      burstAt(p, hit ? 2.3 : 1.1, hit ? 0.5 : 0.3, [0, 0.4, 0]);
+      burstAt(p, hit ? Math.max(2.3, far * 0.16) : 1.1, hit ? 0.5 : 0.3, [0, 0.4, 0]);
+      /* (a far one: the breath is SEEN going out to it, a run of gold down its line) */
+      if (far > 7) for (let m = 4; m < far - 1.5; m += 4) RG.fx.push({ at: RG.t + m * 0.004, p: [o[0] + d[0] * m, o[1] - 0.12 + d[1] * m, o[2] + d[2] * m], size: 0.8, life: 0.22 });
       sfx54('u54breath', 0.9, 0); RG.tapT = RG.t;
       if (!hit) { RG.misses++; RG.streak = 0; return; }
       const perfect = ghStriking(hit);
       /* what a breath does to each: the pocong and a soldier go at once; the pontianak is turned back by the first and
          broken by the second (or by one as she strikes); the lady in red is pushed back, and broken by her third */
-      let gone = true;
-      if (hit.kind === 'pontianak' && !perfect && hit.hp > 1) { hit.hp--; gone = false; hit.st = 'reel'; hit.t = 0; hit.from = [hit.s, hit.d, hit.y]; hit.to = [RG.s - RW.hang[0] - 2, -hit.side * RW.hang[1], RW.hang[2] + 0.4]; hit.side = -hit.side; }
-      else if (hit.kind === 'redlady' && hit.hp > 1) { hit.hp--; gone = false; hit.st = 'pushed'; hit.t = 0; hit.from = [hit.s, hit.d, 0]; hit.to = [hit.s - RW.ladyPush, hit.d, 0]; }
-      else { hit.st = 'back'; hit.t = 0; hit.from = [hit.s, hit.d, hit.y]; hit.to = [hit.s - (3.2 + rgRnd()), hit.d + (rgRnd() - 0.5) * 1.6, 0.5]; }
+      /* (thrown AWAY FROM HIM, whichever side it came from) */
+      let gone = true; const aw = ghAway(hit);
+      if (hit.kind === 'pontianak' && !perfect && hit.hp > 1) { hit.hp--; gone = false; hit.st = 'reel'; hit.t = 0; hit.from = [hit.s, hit.d, hit.y]; hit.to = [hit.s + aw[0] * 7, hit.d + aw[1] * 7, hit.y + 4.5]; hit.side = -hit.side; }
+      else if (hit.kind === 'redlady' && hit.hp > 1) { hit.hp--; gone = false; hit.st = 'pushed'; hit.t = 0; hit.from = [hit.s, hit.d, 0]; { const k = hit.stations ? 1.6 : RW.ladyPush; hit.to = [hit.s + aw[0] * k, hit.d + aw[1] * k, 0]; } }
+      else { const k = 3.2 + rgRnd(), j = (rgRnd() - 0.5) * 1.6; hit.st = 'back'; hit.t = 0; hit.idle = false; hit.ryFix = null; hit.from = [hit.s, hit.d, hit.y]; hit.to = [hit.s + aw[0] * k - aw[1] * j, hit.d + aw[1] * k + aw[0] * j, 0.5]; }
       if (gone) { RG.clears++; RG.stClears++; RG.streak++; rgNerve(perfect ? RN.perfect : RN.clear); RG.chant = Math.min(1, RG.chant + (perfect ? RN.chantPerfect : RN.chantPer)); }
       /* (a PERFECT is a held instant: the game's clock at a third for a breath: R33) */
       if (perfect) { RG.perfects++; if (kit && kit.railsSlow) { kit.railsSlow(0.3, { secs: 0.05 }); RG.slowT = RG.t + 0.14; } }
@@ -8537,41 +8592,66 @@
     /* ---------------------------------------------------------------- a pocong's whole life, on the game's clock */
     function pocongTick(G, dt) {
       G.t += dt;
-      if (G.st === 'lie') {
+      if (G.st === 'hid') return;                                // (gone into the trees: nothing of it is drawn until its encounter brings it back)
+      if (G.st === 'fadeout') { ghostFade(G, 1 - rg01(G.t / 0.7)); if (G.t >= 0.7) { ghostGone(G); return; } }
+      else if (G.st === 'stand') {
+        /* standing where it was put (far off under a lamp, along the far kerb): only there, until its encounter sends it */
+        G.y = 0; G.lean = 0.03 * Math.sin(G.t * 1.1 + G.ph);
+      } else if (G.st === 'hangUp') {
+        /* strung up in a crown on its own ties: it turns a little and sways. Its tie lets go as he comes under it
+           (`dropS`); one he has walked on past is gone */
+        G.lean = 0.1 * Math.sin(G.t * 1.2 + G.ph); G.turn = 0.7 * Math.sin(G.t * 0.45 + G.ph);
+        if (G.dropS != null && RG.s <= G.dropS) { G.st = 'fall'; G.t = 0; G.y0 = G.y; G.turn = 0; G.idle = false; sfx54('u54snap', 1, 0); camTo(G, { zoom: 1.1, secs: 1.6, how: 'whip' }); }
+        else if (RG.s < G.s - 5) { G.st = 'fadeout'; G.t = 0; }
+      } else if (G.st === 'fall') {
+        /* its tie let go: straight down onto its feet, in under half a second; near him, it leans back at once */
+        const u = rg01(G.t / 0.45); G.y = G.y0 * (1 - u * u); G.lean = 0.25 * (1 - u);
+        if (u >= 1) { G.y = 0; G.air = false; G.lean = 0; sfx54('u54pocland', 0.9, 0); RG.kickA = 0.3; RG.kickT = RG.t;
+          if (ghostGap(G) < 5) { G.st = 'tell'; G.t = 0; G.fast = true; G.ring0 = 0.5; sfx54('u54poctell', 0.9, 0); } else { G.st = 'come'; G.t = 0; } }
+      } else if (G.st === 'cross') {
+        /* bounding across his way, not at him: from where it was to `to`; then what its encounter says */
+        const L = Math.hypot(G.to[0] - G.from[0], G.to[1] - G.from[1]) || 1, u = rg01(G.t * RW.bound / L), per = 0.62, a = (G.t % per) / per;
+        G.s = G.from[0] + (G.to[0] - G.from[0]) * u; G.d = G.from[1] + (G.to[1] - G.from[1]) * u; G.y = 0.5 * Math.sin(Math.PI * a); G.lean = 0.18 * Math.sin(Math.PI * a);
+        { const p0 = wp54(G.from[0], G.from[1], 0), p1 = wp54(G.to[0], G.to[1], 0); G.ryFix = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]); }
+        if (u >= 1) { G.y = 0; G.lean = 0; G.ryFix = null; const f = G.then; G.then = null; if (f) f(G); else { G.st = 'fadeout'; G.t = 0; } if (G.st === 'hid') return; }
+      } else if (G.st === 'vault') {
+        /* one high hop over the drain's rail, onto the verge */
+        const u = rg01(G.t / 0.7); G.s = G.from[0] + (G.to[0] - G.from[0]) * u; G.d = G.from[1] + (G.to[1] - G.from[1]) * u; G.y = 1.55 * Math.sin(Math.PI * u); G.lean = 0.3 * Math.sin(Math.PI * u);
+        if (u >= 1) { G.y = 0; G.lean = 0; G.st = 'come'; G.t = 0; sfx54('u54pochop', 0.8, 0); }
+      } else if (G.st === 'lie') {
         /* a bundle lying across the path, still; it sits up as he reaches it, and it is a fast one */
         G.lean = 1.42; G.y = 0.16; if (ghostGap(G) < 5.4) { G.st = 'situp'; G.t = 0; sfx54('u54poctell', 0.9, 0); }
       } else if (G.st === 'situp') {
         const u = rg01(G.t / 0.42); G.lean = 1.42 * (1 - rgEase(u)); G.y = 0.16 * (1 - u);
         if (u >= 1) { G.st = 'tell'; G.t = 0; G.y = 0; G.fast = true; }
       } else if (G.st === 'rise') {
-        /* up out of the drain: straight up from under the coping, then onto the path */
+        /* up out of the drain: straight up from under the coping; then over its rail in one hop (`vaultTo`) */
         const u = rg01(G.t / 1.25); G.y = G.y0 * (1 - rgEase(u)); G.lean = 0.1 * Math.sin(G.t * 5) * (1 - u);
-        if (u >= 1) { G.st = 'come'; G.t = 0; G.y = 0; }
+        if (u >= 1) { G.y = 0; G.t = 0; if (G.vaultTo) { G.st = 'vault'; G.from = [G.s, G.d, 0]; G.to = [G.vaultTo[0], G.vaultTo[1], 0]; } else G.st = 'come'; }
       } else if (G.st === 'lower') {
         /* lowered from the tree's limb on its own ties, turning a little as it comes */
         const u = rg01(G.t / 2.3); G.y = G.y0 * (1 - rgEase(u)); G.lean = 0.07 * Math.sin(G.t * 2.2);
-        if (u >= 1) { G.st = 'come'; G.t = 0; G.y = 0; sfx54('u54pochop', 0.7, 0); }
+        if (u >= 1) { G.st = 'come'; G.t = 0; G.y = 0; G.air = false; sfx54('u54pochop', 0.7, 0); }
       } else if (G.st === 'come') {
-        /* (one that came in from the side crosses onto the path as it hops) */
-        if (G.dTo != null) G.d += Math.max(-1.3 * dt, Math.min(1.3 * dt, G.dTo - G.d));
-        /* hop, land, wait, hop: the bundle rises and comes down a stride nearer; it leans into each hop */
-        const per = RW.hopUp + RW.hopDown, k = G.fast ? 1.5 : 1, u = (G.t * k) % per, air = u < RW.hopUp, a = air ? u / RW.hopUp : 0;
-        if (air) { G.s += (RW.hopLen / RW.hopUp) * k * dt; G.y = RW.hopY * Math.sin(Math.PI * a); G.lean = 0.16 * Math.sin(Math.PI * a); }
+        /* hop, land, wait, hop, STRAIGHT FOR WHAT IT IS AFTER (a long bound for one with ground to cover): the bundle
+           rises and comes down a stride nearer; it leans into each hop */
+        const per = RW.hopUp + RW.hopDown, k = (G.fast ? 1.5 : 1) * (G.bound ? 1.25 : 1), len = G.bound ? RW.boundLen : RW.hopLen, u = (G.t * k) % per, air = u < RW.hopUp, a = air ? u / RW.hopUp : 0;
+        if (air) { ghStep(G, (len / RW.hopUp) * k * dt); G.y = (G.bound ? 0.52 : RW.hopY) * Math.sin(Math.PI * a); G.lean = 0.16 * Math.sin(Math.PI * a); }
         else { if (G.y > 0) sfx54('u54pochop', 0.7, 0); G.y = 0; G.lean = 0; }
-        if (ghostGap(G) < RW.tellAt && !air) { G.st = 'tell'; G.t = 0; G.y = 0; sfx54('u54poctell', 0.9, 0); }
+        if (ghostGap(G) < (G.tellAt || RW.tellAt) && !air) { G.st = 'tell'; G.t = 0; G.y = 0; sfx54('u54poctell', 0.9, 0); }
       } else if (G.st === 'tell') {
         /* it draws itself back before it throws itself: the red ring closes over exactly this long */
         const T = G.fast ? RW.tellFast : RW.tell, u = rg01(G.t / T); G.lean = -0.3 * rgEase(u); G.y = 0.02 * Math.sin(G.t * 40);
         if (u >= 1) { G.st = 'strike'; G.t = 0; G.from = [G.s, G.d, 0]; }
       } else if (G.st === 'strike') {
-        /* it throws itself at his face: over in a fifth of a second */
+        /* it throws itself at a face, by the line it came on: over in a fifth of a second */
         /* (its FACE ends in front of his: the bundle leans in about its foot and rises a hand, so the face, 1.54 up it,
            stands 0.42 m before the lens just under his eye line: read at 0.96 of the strike, tools/probes/e5c4ghosts.mjs) */
         const u = rg01(G.t / RW.strike), e = u * u, L = -0.3 + (RW.pocLean + 0.3) * e, fy = RW.pocFace[0], fz = RW.pocFace[1];
-        const ff = fy * Math.sin(L) + fz * Math.cos(L), fu = fy * Math.cos(L) - fz * Math.sin(L);
-        G.s = G.from[0] + (RG.s - RW.face.pocong[0] - ff - G.from[0]) * e; G.d = G.from[1] + (RG.d - G.from[1]) * e;
+        const ff = fy * Math.sin(L) + fz * Math.cos(L), fu = fy * Math.cos(L) - fz * Math.sin(L), T = ghShort(G, RW.face.pocong[0] + ff);
+        G.s = G.from[0] + (T[0] - G.from[0]) * e; G.d = G.from[1] + (T[1] - G.from[1]) * e;
         G.y = (RW.eye - RW.face.pocong[1] - fu) * e + 0.18 * Math.sin(Math.PI * u); G.lean = L;
-        if (u >= 1) { if (RG.downK > 0.6) { passThrough(G); } else { scare(G); } }
+        if (u >= 1) ghostLands(G);
       } else if (G.st === 'back') {
         /* thrown back by the breath: up and away from him, turning over, breaking up in gold */
         const u = rg01(G.t / RW.back), e = 1 - (1 - u) * (1 - u); G.s = G.from[0] + (G.to[0] - G.from[0]) * e; G.d = G.from[1] + (G.to[1] - G.from[1]) * e;
@@ -8579,15 +8659,16 @@
         if (u > 0.35 && !G.popped) { G.popped = true; const p = G.g.position; burstAt([p.x, p.y + 0.9, p.z], 2.6, 0.6, [0, 0.9, 0]); }
         if (u >= 1) { G.popped = false; ghostGone(G); return; }
       } else if (G.st === 'through') {
-        /* it went through him, cold: behind him now, fading; what was not cleared falls on the nine */
-        const u = rg01(G.t / 0.5); G.s += 6 * dt; ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; }
+        /* it went through him, cold: on past him by its own line, fading; what was not cleared falls on the nine */
+        const u = rg01(G.t / 0.5); ghPast(G, 6 * dt); ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; }
       }
       ghostPlace(G);
     }
     /* how far a ghost's red ring has closed, 0 to 1 (0: not red yet) */
     function ghRing(G) {
-      if (G.st === 'tell') return rg01(G.t / (G.kind === 'redlady' ? RW.ladyTell : G.fast ? RW.tellFast : RW.tell));
+      if (G.st === 'tell') { const r0 = G.ring0 || 0; return r0 + (1 - r0) * rg01(G.t / (G.kind === 'redlady' ? RW.ladyTell : G.fast ? RW.tellFast : RW.tell)); }
       if (G.st === 'strike' || G.st === 'grab') return 1;
+      if (G.st === 'fall') return 0.5 * rg01(G.t / 0.45);
       if (G.st === 'charge') return rg01(1 - (ghostGap(G) - RW.grabAt) / Math.max(0.5, G.g0 - RW.grabAt));
       if (G.st === 'dive') { const T = G.pass ? RW.diveFast : RW.dive, tell = G.pass ? RW.diveTellFast : RW.diveTell; return rg01((G.t - (T - tell)) / tell); }
       return 0;
@@ -8604,64 +8685,98 @@
       return false;
     }
     /* a strike that has landed: on him (his eyes up) or through him (down) */
-    function ghostLands(G) { if (RG.downK > 0.6) passThrough(G); else scare(G); }
+    function ghostLands(G) { ghDirSet(G); if (G.tgt && G.tgt.P) { lineHit(G); return; } if (RG.downK > 0.6) passThrough(G); else scare(G); }
+    /* one that got to the nine: what reaches them costs them as one let past him does */
+    function lineHit(G) { RG.through++; RG.stThrough++; G.st = 'through'; G.t = 0; sfx54('u54cry', 1, 0); if (kit && kit.buzz) kit.buzz([60, 40, 60]); if (RG.stg > 0) rgNerve(-RN.through); }
     /* THE HEADLESS SOLDIERS: a file standing in the footway; it marches on him in step; each in turn breaks ranks, runs
        and seizes with both hands. (Walking and Running are the rig's own; Grab a written take; thrown back, he stands
        to attention, his arms fly wide and he falls flat: Shot_and_Fall_Backward) */
     /* (the file's own order: the one at its head is the lowest rank still standing in it; while one of it is running at
        him or has hold of him the rest stand to attention where they are, and the next goes a beat after that one is
        settled, each a little faster than the one before: the third's ring closes in about a second) */
-    function soldierLead() { let L = null; for (const G of SOLDIERS) if (G.on && (G.st === 'rank' || G.st === 'march' || G.st === 'halt') && (!L || G.rank < L.rank)) L = G; return L; }
-    const soldierBusy = () => SOLDIERS.some(G => G.on && (G.st === 'charge' || G.st === 'grab'));
-    function soldierGo(G) { G.st = 'charge'; G.t = 0; G.g0 = ghostGap(G); G.walked = 0; G.runK = 1 + 0.22 * SOLDIERS.filter(o => !o.on || o.st === 'back' || o.st === 'through').length; sfx54('u54whistle', 0.9, 0); }
+    function soldierLead() { let L = null; for (const G of SOLDIERS) if (G.on && !G.solo && (G.st === 'rank' || G.st === 'march' || G.st === 'halt') && (!L || G.rank < L.rank)) L = G; return L; }
+    const soldierBusy = () => SOLDIERS.some(G => G.on && !G.solo && (G.st === 'charge' || G.st === 'grab'));
+    function soldierGo(G) { G.st = 'charge'; G.t = 0; G.turn = 0; G.idle = false; G.g0 = ghostGap(G); G.walked = 0; G.runK = 1 + 0.22 * SOLDIERS.filter(o => !o.on || o.st === 'back' || o.st === 'through').length; sfx54('u54whistle', 0.9, 0); }
     function soldierTick(G, dt) {
       G.t += dt; const P = G.P, gap = ghostGap(G);
-      if (G.dTo != null && (G.st === 'march' || G.st === 'charge')) G.d += Math.max(-1.5 * dt, Math.min(1.5 * dt, G.dTo - G.d));
-      if (G.st === 'rank') { pose(P, 'Shot_and_Fall_Backward', 0.12); if (G.t > 1.2 + G.rank * 0.15) { G.st = 'march'; G.t = 0; } }
+      if (G.st === 'hid') return;                               // (gone in the dark: not drawn until his encounter puts him somewhere)
+      if (G.st === 'stand') pose(P, 'Shot_and_Fall_Backward', 0.12);           // at attention where he was put, until his encounter sends him
+      else if (G.st === 'mark') {
+        /* marking time far down the road, his back turned; near enough, he turns and runs */
+        const pc = (P.pace && P.pace.Walking) || RW.march; G.walked += RW.march * dt; pose(P, 'Walking', G.walked / pc, true);
+        if (gap < (G.goAt || 12)) soldierGo(G);
+      }
+      else if (G.st === 'rank') { pose(P, 'Shot_and_Fall_Backward', 0.12); if (G.t > 1.2 + G.rank * 0.15) { G.st = 'march'; G.t = 0; } }
       else if (G.st === 'march') {
-        const pc = (P.pace && P.pace.Walking) || RW.march; G.s += RW.march * dt; G.walked += RW.march * dt; pose(P, 'Walking', G.walked / pc, true);
-        if (soldierBusy()) { G.st = 'halt'; G.t = 0; }
-        else if (G === soldierLead() && gap < RW.chargeAt) soldierGo(G);
+        /* in step, straight for what he is after (him, or one of the nine: a file across the road at their side) */
+        const pc = (P.pace && P.pace.Walking) || RW.march, v = G.v || RW.march; ghStep(G, v * dt); G.walked += v * dt; pose(P, 'Walking', G.walked / pc, true);
+        if (!G.solo && soldierBusy()) { G.st = 'halt'; G.t = 0; }
+        else if ((G.solo || G === soldierLead()) && gap < (G.chargeAt || RW.chargeAt)) soldierGo(G);
       } else if (G.st === 'halt') {
         pose(P, 'Shot_and_Fall_Backward', 0.12);
         if (!soldierBusy() && G === soldierLead() && G.t > 0.4) soldierGo(G);
       } else if (G.st === 'charge') {
-        const pc = (P.pace && P.pace.Running) || RW.run, v = RW.run * (G.runK || 1); G.s += v * dt; G.walked += v * dt; pose(P, 'Running', G.walked / pc, true);
+        const pc = (P.pace && P.pace.Running) || RW.run, v = RW.run * (G.runK || 1); ghStep(G, v * dt); G.walked += v * dt; pose(P, 'Running', G.walked / pc, true);
         if (gap < RW.grabAt) { G.st = 'grab'; G.t = 0;
           /* (the take has already stepped in by its 0.9 s: his own spot goes back by that step, so the body does not jump) */
-          pose(P, 'Grab', RW.grabT[0]); ghMeasure(G); G.s -= (G.hipz || 0); G.from = [G.s, G.d, 0]; }
+          pose(P, 'Grab', RW.grabT[0]); ghMeasure(G); ghStep(G, -(G.hipz || 0)); G.from = [G.s, G.d, 0]; }
       } else if (G.st === 'grab') {
-        /* his hands rise and close on the lens, the empty collar behind them: turned by the take's own swing to his
-           left, and lifted so the collar ends at his eye line with a hand either side under it */
+        /* his hands rise and close on a face, the empty collar behind them: turned by the take's own swing to his
+           left, and lifted so the collar ends at the eye line with a hand either side under it */
         const u = rg01(G.t / RW.grab), e = u * u * (3 - 2 * u); pose(P, 'Grab', RW.grabT[0] + (RW.grabT[1] - RW.grabT[0]) * u); ghMeasure(G);
         G.turn = -(G.hdir || 0); headTo(G, e, RW.face.soldier[0], RW.face.soldier[1]);
         if (u >= 1) { ghostLands(G); }
       } else if (G.st === 'back') { if (ghostBack(G, dt, 'Shot_and_Fall_Backward', 0.75, 2.75)) return; }
-      else if (G.st === 'through') { const u = rg01(G.t / 0.5); G.s += 6 * dt; ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; } }
+      else if (G.st === 'through') { const u = rg01(G.t / 0.5); ghPast(G, 6 * dt); ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; } }
       ghostPlace(G);
     }
     /* THE PONTIANAK: she hangs high ahead to one side, drifting; then she dives at his face. One breath turns her back
        up into the dark to come again from the other side, faster; a second, or one as she strikes, breaks her up. Three
        passes and she is gone. (Float, a written take, is her flight; BeHit_FlyUp her being turned back) */
+    function pontiDive(G) { G.st = 'dive'; G.t = 0; G.from = [G.s, G.d, G.y]; sfx54('u54pcry', 1, 0); }
+    /* (turned back or past him, she is out of sight; she comes again from somewhere else: high ahead on the road's side,
+       round from behind over the bank, in over the road, or straight overhead: drawn, never the same twice running) */
+    const PONTI_RE = [
+      (G) => { G.st = 'hang'; G.over = false; G.side = 1; },
+      (G) => { G.st = 'arc'; G.path = [[-5, -9, 6.5], [9, -8, 4.2], [8, 3.4, 3.2]]; G.dur = 2.0; },
+      (G) => { G.st = 'arc'; G.path = [[2, 12.6, 6.5], [13, 6, 4.5], [7, -3.2, 3.0]]; G.dur = 2.2; },
+      (G) => { G.st = 'hang'; G.over = true; },
+    ];
+    function pontiRe(G) { let k = Math.floor(rgRnd() * PONTI_RE.length); if (k === G.reLast) k = (k + 1) % PONTI_RE.length; G.reLast = k;
+      G.t = 0; ghostFade(G, 1); PONTI_RE[k](G);
+      if (G.st === 'arc') { G.s = RG.s - G.path[0][0]; G.d = RG.d + G.path[0][1]; G.y = G.path[0][2]; } else { G.s = RG.s - (G.over ? 8 : RW.hang[0]); G.d = G.over ? 0 : G.side * RW.hang[1]; G.y = G.over ? 5.4 : RW.hang[2]; }
+      ghostPlace(G); camTo(G, { zoom: 1.3, secs: 2.4, how: 'whip' }); }
     function pontiTick(G, dt) {
-      G.t += dt; const P = G.P;
-      if (G.st === 'hang') {
+      G.t += dt; const P = G.P; G.air = true;
+      if (G.st === 'perch') {
+        /* hung where her encounter put her (over a lamp's head against the sky; low among the banana leaves): she only
+           hangs there, her hair moving; then she comes the whole way */
+        G.s = G.home[0]; G.d = G.home[1] + Math.sin(RG.t * 0.9) * 0.12; G.y = G.home[2] + Math.sin(RG.t * 1.3) * 0.1; pose(P, 'Float', RG.t, true);
+        if (G.t > (G.wait || 2)) pontiDive(G);
+      } else if (G.st === 'arc') {
+        /* a long sweep round him, in his own frame so she keeps her distance as he walks ([ahead, toward the road, up]) */
+        const u = rg01(G.t / G.dur), e = rgEase(u), a = G.path, q = (i) => (1 - e) * (1 - e) * a[0][i] + 2 * (1 - e) * e * a[1][i] + e * e * a[2][i];
+        G.s = RG.s - q(0); G.d = RG.d + q(1); G.y = q(2); pose(P, 'Float', RG.t, true);
+        if (u >= 1) pontiDive(G);
+      } else if (G.st === 'hang') {
         if (G.over) { G.s = RG.s - 8; G.d = Math.sin(RG.t * 0.9) * 0.3; G.y = 5.4 + Math.sin(RG.t * 1.3) * 0.2; }
         else { G.s = RG.s - RW.hang[0]; G.d = G.side * RW.hang[1] + Math.sin(RG.t * 0.9) * 0.4; G.y = RW.hang[2] + Math.sin(RG.t * 1.3) * 0.25; }
         pose(P, 'Float', RG.t, true);
-        if (G.t > (G.pass ? 1.4 : 2.4)) { G.st = 'dive'; G.t = 0; G.from = [G.s, G.d, G.y]; sfx54('u54pcry', 1, 0); }
+        if (G.t > (G.pass ? 1.4 : 2.4)) pontiDive(G);
       } else if (G.st === 'dive') {
         const T = G.pass ? RW.diveFast : RW.dive, u = rg01(G.t / T), e = u * u * (0.6 + 0.4 * u);
         /* (her HEAD comes to his face: how far it leads her own spot and how high it rides are read from her take) */
         pose(P, 'Float', RG.t, true); ghMeasure(G); headTo(G, e, RW.face.pontianak[0], RW.face.pontianak[1]);
         if (u >= 1) { const down = RG.downK > 0.6; ghostLands(G); G.st = 'round'; G.t = 0; G.from = [G.s, G.d, G.y]; if (down) ghostFade(G, 1); }
       } else if (G.st === 'reel') {
+        /* turned back by a breath: up and away from him, and gone into the dark */
         const u = rg01(G.t / RW.reel), e = rgEase(u); G.s = G.from[0] + (G.to[0] - G.from[0]) * e; G.d = G.from[1] + (G.to[1] - G.from[1]) * e; G.y = G.from[2] + (G.to[2] - G.from[2]) * e; pose(P, 'BeHit_FlyUp', 0.2 + 0.9 * u);
-        if (u >= 1) { G.pass++; G.st = 'hang'; G.t = 0; }
+        ghostFade(G, 1 - rg01((u - 0.55) / 0.45));
+        if (u >= 1) { G.pass++; pontiRe(G); }
       } else if (G.st === 'round') {
-        /* past him: up and behind, out of sight; she comes again from the other side, or she is gone after her third pass */
-        const u = rg01(G.t / 0.6); G.s += 7 * dt; G.y += 3 * dt; ghostFade(G, 1 - u); pose(P, 'Float', RG.t, true);
-        if (u >= 1) { G.pass++; if (G.pass >= RW.passes) { ghostGone(G); return; } G.side = -G.side; G.over = false; G.st = 'hang'; G.t = 0; ghostFade(G, 1); G.s = RG.s - RW.hang[0]; G.d = G.side * RW.hang[1]; G.y = RW.hang[2]; }
+        /* past him: up and on by her own line, out of sight; she comes again from somewhere else, or she is gone after her third pass */
+        const u = rg01(G.t / 0.6); ghPast(G, 7 * dt); G.y += 3 * dt; ghostFade(G, 1 - u); pose(P, 'Float', RG.t, true);
+        if (u >= 1) { G.pass++; if (G.pass >= RW.passes) { ghostGone(G); return; } pontiRe(G); }
       } else if (G.st === 'back') { if (ghostBack(G, dt, 'Hit_Reaction', 0.1, 1.4)) return; }
       ghostPlace(G);
     }
@@ -8669,14 +8784,36 @@
        nearer, and when they come up she is standing still again. Near enough, she opens her arms and comes. A breath
        pushes her back down the path; the third breaks her up. (Her stand is her Walking take's upright passing frame;
        her coming is Zombie_Scream) */
+    /* HER STATIONS (the plan's 9.3.3b; the way back's last stretch): she is NEVER SEEN TO MOVE. Every time his eyes have
+       been down a third of a second, or she has stood unseen for three, she is somewhere else and nearer: across the
+       road abreast of him; behind the last of the nine, among their torches (one of them calls out: the lens turns);
+       on the path ahead, her back to him; at his right hand, where her arms open. A breath sends her back one station;
+       her third breaks her up. Each a place from him as he then stands: [s, d, her turn from facing him] */
+    function ladyAt54(n) {
+      if (n === 1) return [RG.s - 4.5, 9.6, 0];
+      if (n === 2) { const F = FOL.length ? FOL.reduce((a, b) => (b.s > a.s ? b : a)) : null; return F ? [F.s + 1.35, 0.3, 0] : [RG.s + 9, 0.3, 0]; }
+      if (n === 3) return [RG.s - 6.5, 0.3, Math.PI];
+      return [RG.s - 1.7, -1.75, 0];
+    }
+    function ladyMove(G, n) { n = Math.max(1, Math.min(4, n)); const q = ladyAt54(n); G.stn = n; G.s = q[0]; G.d = q[1]; G.turn = q[2]; G.t = 0; G.unseenT = 0; G.walked = n * 0.43; ghostFade(G, 1); ghostPlace(G);
+      if (n === 2 && !G.calledOut) { G.calledOut = true; rgAt(0.5, () => { if (!G.on || G.stn !== 2 || G.st !== 'stand') return;
+        if (kit && kit.pop) kit.pop(W.rgWho, { screen: { sx: 0.5, sy: 0.4 }, tone: 'white', big: true, secs: 1.5, key: 'nine54' }); sfx54('u54cry', 0.8, 0); camTo(G, { zoom: 1.5, secs: 2.2, how: 'whip' }); }); } }
     function ladyTick(G, dt) {
       G.t += dt; const P = G.P, gap = ghostGap(G);
       if (G.st === 'stand') {
-        /* (she walks only while his eyes are down, her own walk driven by the ground she covers; when they come up she is
-           standing exactly as that step left her, a foot off the ground: never the same picture twice) */
-        if (RG.downK > 0.5 && gap > RW.ladyNear) { const st = Math.min(RW.ladyStep * dt, gap - RW.ladyNear); G.s += st; G.walked = (G.walked || 0) + st; }
-        pose(P, 'Walking', 0.03 + (G.walked || 0) / ((P.pace && P.pace.Walking) || 1.17), true);
-        if (ghostGap(G) <= RW.ladyNear + 0.05 && RG.downK < 0.3) { G.st = 'tell'; G.t = 0; sfx54('u54lady', 1, 0); }
+        if (G.stations) {
+          if (RG.downK > 0.5) { G.downT = (G.downT || 0) + dt; if (G.downT >= 0.3 && !G.moved) { G.moved = true; ladyMove(G, G.stn + 1); } } else { G.downT = 0; G.moved = false; }
+          if (G.stn < 4) { if (!ghSeen(G)) { G.unseenT = (G.unseenT || 0) + dt; if (G.unseenT > 3.2 && G.t > 5) ladyMove(G, G.stn + 1); } else G.unseenT = 0; }
+          /* (she stands exactly as a step left her, a foot off the ground: a different step at every station) */
+          pose(P, 'Walking', 0.03 + (G.walked || 0), true);
+          if (G.stn >= 4 && RG.downK < 0.3 && G.t > 0.45) { G.st = 'tell'; G.t = 0; G.idle = false; sfx54('u54lady', 1, 0); }
+        } else {
+          /* (she walks only while his eyes are down, her own walk driven by the ground she covers; when they come up she is
+             standing exactly as that step left her, a foot off the ground: never the same picture twice) */
+          if (RG.downK > 0.5 && gap > RW.ladyNear) { const st = Math.min(RW.ladyStep * dt, gap - RW.ladyNear); ghStep(G, st); G.walked = (G.walked || 0) + st; }
+          pose(P, 'Walking', 0.03 + (G.walked || 0) / ((P.pace && P.pace.Walking) || 1.17), true);
+          if (ghostGap(G) <= RW.ladyNear + 0.05 && RG.downK < 0.3) { G.st = 'tell'; G.t = 0; sfx54('u54lady', 1, 0); }
+        }
       } else if (G.st === 'tell') {
         /* her arms open and she sinks: the red ring closes over exactly this */
         const u = rg01(G.t / RW.ladyTell); pose(P, 'Zombie_Scream', RW.ladyTellT[0] + (RW.ladyTellT[1] - RW.ladyTellT[0]) * u);
@@ -8687,10 +8824,11 @@
         headTo(G, u * u, RW.face.redlady[0], RW.face.redlady[1]);
         if (u >= 1) { ghostLands(G); }
       } else if (G.st === 'pushed') {
-        const u = rg01(G.t / 0.55), e = 1 - (1 - u) * (1 - u); G.s = G.from[0] + (G.to[0] - G.from[0]) * e; pose(P, 'Hit_Reaction', 0.1 + 1.2 * u);
-        if (u >= 1) { G.st = 'stand'; G.t = 0; }
+        const u = rg01(G.t / 0.55), e = 1 - (1 - u) * (1 - u); G.s = G.from[0] + (G.to[0] - G.from[0]) * e; G.d = G.from[1] + (G.to[1] - G.from[1]) * e; pose(P, 'Hit_Reaction', 0.1 + 1.2 * u);
+        if (G.stations) ghostFade(G, 1 - rg01((u - 0.5) / 0.5));
+        if (u >= 1) { G.st = 'stand'; G.t = 0; if (G.stations) { G.idle = true; G.moved = true; ladyMove(G, G.stn - 1); } }
       } else if (G.st === 'back') { if (ghostBack(G, dt, 'BeHit_FlyUp', 0.1, 1.3)) return; }
-      else if (G.st === 'through') { const u = rg01(G.t / 0.5); G.s += 6 * dt; ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; } }
+      else if (G.st === 'through') { const u = rg01(G.t / 0.5); ghPast(G, 6 * dt); ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; } }
       ghostPlace(G);
     }
     const GH_TICK = { pocong: (G, dt) => pocongTick(G, dt), soldier: soldierTick, pontianak: pontiTick, redlady: ladyTick };
@@ -8710,7 +8848,7 @@
       if (kit && kit.chill && kc !== RG.coldK) { RG.coldK = kc; kit.chill(kc, { secs: 0.01 }); }
     }
     function scare(G) {
-      RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
+      RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
       sfx54('u54scare', 1, 0);
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
@@ -8740,7 +8878,7 @@
     /* THE TREE LOOKS (the plan's 9.3.3, stretch 4): a white ring opens from the top of his sight; when it has opened, his
        eyes must be down, and stay down until it has looked away. Seen: Sanity, hard, and the nine's nerve */
     function treeLook(fast) { RG.look = { t0: RG.t, warn: fast ? RN.lookWarnFast : RN.lookWarn, st: 'warn', t1: 0 }; sfx54('u54look', 1, 0); rgCall(W.rgLookCall); }
-    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickT = RG.t; RG.redT = RG.t;
+    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t;
       if (kit && kit.buzz) kit.buzz([200, 60, 200]); sfx54('u54seen', 1, 0);
       if (kit && kit.pop) kit.pop(W.rgSeen, { screen: { sx: 0.5, sy: 0.36 }, tone: 'white', big: true, secs: 1.6, key: 'nine54' });
       rgNerve(-RN.lookNerve); rgCost(RN.lookSanity); }
@@ -8757,7 +8895,7 @@
     function chantAloud() { if (!RG.on || RG.ended || RG.failed || RG.chant < 1) return;
       RG.chant = 0; chantBtn();
       for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
-        G.st = 'back'; G.t = -0.1 * Math.min(6, Math.max(0, ghostGap(G)) / 2.5); G.from = [G.s, G.d, G.y]; G.to = [G.s - (3.4 + rgRnd()), G.d + (rgRnd() - 0.5) * 1.6, 0.5]; RG.clears++; RG.stClears++; }
+        { const aw = ghAway(G), k = 3.4 + rgRnd(); G.st = 'back'; G.idle = false; G.ryFix = null; G.t = -0.1 * Math.min(6, Math.hypot(G.s - RG.s, G.d - RG.d) / 2.5); G.from = [G.s, G.d, G.y]; G.to = [G.s + aw[0] * k, G.d + aw[1] * k + (rgRnd() - 0.5) * 1.6, 0.5]; } RG.clears++; RG.stClears++; }
       rgNerve(0.2);
       if (RG.broken > 0) { RG.broken--; if (kit && kit.pop) kit.pop(W.rgBack.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken)]), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 1.8, key: 'nine54' }); }
       if (kit && kit.railsSlow) { kit.railsSlow(0.35, { secs: 0.1 }); RG.slowT = RG.t + 0.42; }
@@ -8779,33 +8917,62 @@
     /* ---------------------------------------------------------------- what the engine asks every frame: where his eyes
        are and how they look. He walks the footway toward the village; the lens turns a little toward what is coming for him
        (it guides: R32), and falls to the road at his feet while EYES DOWN is held */
-    function rgFocus() { let best = null, bs = -1e9;
-      for (const G of RG.ghosts) { if (!G.at || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G); if (gp < 0.3 || gp > 19) continue;
-        const sc = ghRing(G) * 100 - gp; if (sc > bs) { bs = sc; best = G; } }
+    /* what is about to land (its ring red): the one furthest along; and, with nothing landing, the nearest thing that is
+       coming (one that only stands there does not draw his eyes: the lady in red is never pointed out) */
+    function rgHot() { let best = null, bu = 0; for (const G of RG.ghosts) { if (!G.at || !GH_OPEN[G.kind].includes(G.st)) continue; const u = ghRing(G); if (u > bu) { bu = u; best = G; } } return best; }
+    function rgFocus() { let best = null, bs = 1e9;
+      for (const G of RG.ghosts) { if (!G.at || G.idle || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G); if (gp < 0.3 || gp > 26) continue; if (gp < bs) { bs = gp; best = G; } }
       return best; }
+    /* under the tree, with nothing landing: Ryan and the strands over him; then the nearest of its hair on the ground */
+    function bossAim() { if (RB.ph === 2) { let best = null, bu = -1; for (const Q of RB.runners) if (Q.on && Q.u > bu) { bu = Q.u; best = Q; } if (best) return best.tip; }
+      return [RB.head[0], RB.head[1] + 1.9, RB.head[2]]; }
+    /* WHILE NOTHING IS COMING THE LENS LOOKS ABOUT, as a walker at night does (R40): up through the crown he is coming
+       under, across the road at the far lights, down at the drain, ahead to the next lamp. A stream of its own (v6.15).
+       Never near THE TREE: there his eyes keep to the road (the chapter's own rule: don't look) */
+    const idleRnd = () => ((RG.q2 = (RG.q2 * 9301 + 49297) % 233280) / 233280);
+    function idleLook() {
+      if (RG.boss || RG.t < RG.idleAt || RG.s < RS.limb[1] + 12 || rgLeft()) return;
+      const nxt = rgWaves()[RG.wave]; if (nxt && RG.s - nxt.s < 3.2) return;
+      const r = idleRnd(), T = treeAhead(RG.s, 3, 11), L = lampAhead(RG.s, 8, 30);
+      if (r < 0.3 && T) camTo(wp54(T[0] - 0.5, T[1] + 1.5, 7.2), { zoom: 1.2, secs: 2.0, how: 'creep' });
+      else if (r < 0.52) camTo(wp54(RG.s - 16, 13.5, 3.2), { zoom: 1.5, secs: 2.0, how: 'pan' });
+      else if (r < 0.74) camTo(wp54(RG.s - 7, -6.6, 0.3), { zoom: 1.15, secs: 1.7, how: 'pan' });
+      else if (L != null) camTo(wp54(L, 3.4, 6.6), { zoom: 1.7, secs: 1.8, how: 'pan' });
+      else camTo(wp54(RG.s - 30, 0.4, 1.2), { zoom: 1.8, secs: 1.8, how: 'creep' });
+      RG.idleAt = RG.t + 3.6 + idleRnd() * 3.2;
+    }
     function rgPose(t, dt) {
       /* (faceOut turns a BODY, which faces +z, toward the village; the lens looks down -z, so its turn is that and a half turn: v5.0) */
-      const [x, z] = roadPos(RG.s, RG.d), face = faceOut(RG.s) + Math.PI + (RG.mirror ? Math.PI : 0), F = rgFocus();
-      /* (under the tree the lens holds Ryan low in the frame and the strands up to its top: tipped up a little) */
-      let wantYaw = 0, wantPitch = RG.boss ? 0.2 : RW.upPitch;
-      let quick = 1;
-      if (F) { const hot = ghRing(F) >= 1, p = hot && F.face ? F.face : F.at, bearing = Math.atan2(-(p[0] - x), -(p[2] - z)); let off = bearing - face; while (off > Math.PI) off -= 2 * Math.PI; while (off < -Math.PI) off += 2 * Math.PI;
-        wantYaw = Math.max(-RW.lookMax, Math.min(RW.lookMax, off)) * (hot ? 1 : 0.8);
-        const dist = Math.hypot(p[0] - x, p[2] - z); wantPitch = Math.max(-0.5, Math.min(0.34, Math.atan2((p[1] + (hot ? 0 : 0.1)) - RW.eye, Math.max(0.35, dist))));
-        if (hot) quick = 4; }                                  // (as it strikes, his eyes go to it at once: a fifth of a second is all there is)
-      const st = RW.lookRate * quick * dt; RG.yawOff += Math.max(-st, Math.min(st, wantYaw - RG.yawOff)); RG.pitchAim += Math.max(-st, Math.min(st, wantPitch - RG.pitchAim));
+      const [x, z] = roadPos(RG.s, RG.d), face = faceOut(RG.s) + Math.PI + (RG.mirror ? Math.PI : 0), C = RG.cam, hot = rgHot();
+      /* ONE SUBJECT AT A TIME: what is about to land, at once, wherever it is; the shot an entrance asked for; under the
+         tree, Ryan and what holds him; the nearest thing coming; the road ahead */
+      let sub = null, w = 2.6, zoom = 1, roll = 0;
+      if (hot) { sub = ghRing(hot) >= 1 && hot.face ? hot.face : hot.at; w = CAMW.whip; zoom = 1 + 0.1 * ghRing(hot); }
+      else if (C.sub && RG.t < C.until && camLive(C.sub)) { sub = C.sub.kind ? C.sub.at : C.sub; w = C.w; zoom = C.zoom; roll = C.roll; }
+      else if (RG.boss) { sub = bossAim(); w = 2.4; }
+      else { const F = rgFocus(); if (F) sub = F.at; }
+      let wantYaw = RG.cy.x - angN(RG.cy.x), wantPitch = RG.boss ? 0.2 : RW.upPitch;
+      if (sub) { const off = angN(Math.atan2(-(sub[0] - x), -(sub[2] - z)) - face), dist = Math.hypot(sub[0] - x, sub[2] - z);
+        wantYaw = RG.cy.x + angN(off - RG.cy.x); wantPitch = Math.max(-1.05, Math.min(1.3, Math.atan2(sub[1] - RW.eye, Math.max(0.35, dist)))); }
+      if (RG.camHold) { wantYaw = RG.camHold[0]; wantPitch = RG.camHold[1]; w = 30; zoom = RG.camHold[2] || 1; }      // (a probe's own aim)
+      const sd = Math.min(0.25, Math.max(0, dt || 0));
+      spr54(RG.cy, wantYaw, w, sd); spr54(RG.cp, wantPitch, w, sd); spr54(RG.cz, zoom, Math.max(3, w * 0.7), sd); spr54(RG.cr, roll, 3, sd);
+      RG.cy.x = angN(RG.cy.x);
       const dk = rgEase(RG.downK), bob = Math.sin(RG.dist * (2 * Math.PI / 0.74)) * 0.022 * Math.min(1, RG.v / 0.6), sway = Math.sin(RG.dist * (Math.PI / 0.74)) * 0.012;
-      const ku = (RG.t - RG.kickT) / 0.5, kick = ku >= 0 && ku < 1 ? (1 - ku) * (1 - ku) : 0;
+      const ku = (RG.t - RG.kickT) / 0.5, kick = ku >= 0 && ku < 1 ? (1 - ku) * (1 - ku) * (RG.kickA || 1) : 0;
       const portrait = innerHeight > innerWidth;
       /* (the film's means, R33, each a function of the game's clock: THE LOOK BACK over his shoulder once a stretch is
          cleared, the nine behind him, a second and a half; THE DIP as a lamp dies, his torch going to his feet and coming
-         back up the road; A SLOW CREEP IN of the lens while a ring is red; a hair's kick for each breath) */
+         back up the road; A SLOW CREEP IN of the lens while a ring is red; a hair's kick for each breath; and a long
+         lens shows the hand that holds it: a breath's sway, never a bounce) */
       const gu = (RG.t - RG.glanceT) / RN.glance, gl = gu >= 0 && gu < 1 ? Math.pow(Math.sin(Math.PI * gu), 0.7) : 0;
       const du = (RG.t - RG.dipT) / 1.3, dip = du >= 0 && du < 1 ? Math.sin(Math.PI * du) : 0;
       const tu = (RG.t - RG.tapT) / 0.12, tk = tu >= 0 && tu < 1 ? 1 - tu : 0;
-      return { x: x + sway * Math.cos(face), y: RW.eye + bob, z: z - sway * Math.sin(face), yaw: face + RG.yawOff * (1 - dk) * (1 - gl) + RN.glanceYaw * gl,
-               pitch: (RG.pitchAim * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.45 * dip * (1 - dk) + kick * 0.22 + tk * 0.012,
-               roll: kick * 0.09 * Math.sin(ku * 26), fov: (portrait ? 70 : 60) - 6 * RG.zoomK + 4 * gl };
+      const zk = Math.max(0.6, RG.cz.x) * (1 + 0.1 * RG.zoomK), fov = 2 * Math.atan(Math.tan((portrait ? 70 : 60) * Math.PI / 360) / zk) * 180 / Math.PI, hand = 0.0022 * zk * (1 - dk);
+      return { x: x + sway * Math.cos(face), y: RW.eye + bob, z: z - sway * Math.sin(face),
+               yaw: face + RG.cy.x * (1 - dk) * (1 - gl) + RN.glanceYaw * gl + hand * Math.sin(RG.t * 1.7 + 1.3),
+               pitch: (RG.cp.x * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.45 * dip * (1 - dk) + kick * 0.22 + tk * 0.012 + hand * Math.sin(RG.t * 2.3),
+               roll: kick * 0.09 * Math.sin(ku * 26) + RG.cr.x * (1 - dk), fov: fov + 4 * gl };
     }
     /* where the objective's box ends on the page, in px (null while it is not shown) */
     let _obEl = null;
@@ -8820,7 +8987,12 @@
            closing one from 0.2 of a radian to 0.045, its dot 0.03; the one that is only there no wider than 0.16) */
         const dist = Math.max(0.3, Math.hypot(at[0] - ex, at[1] - RW.eye, at[2] - ez));
         if (u > 0) { L.push({ at, rm: dist * (0.2 - 0.155 * u), color: '#ff3a2c', w: 4, a: 0.95 }); if (u < 1) L.push({ at, rm: dist * 0.03, color: '#ff3a2c', w: 2, a: 0.9, fill: 0.5 }); }
-        else { const near = gp < 7 || G.st === 'dive'; L.push({ at, rm: Math.min(0.55, dist * 0.16), color: near ? '#ffb347' : '#ffffff', w: near ? 3 : 2, a: near ? 0.9 : 0.55 }); } }
+        else { const near = gp < 7 || G.st === 'dive' || G.st === 'arc'; L.push({ at, rm: Math.max(Math.min(0.55, dist * 0.16), dist * 0.045), color: near ? '#ffb347' : '#ffffff', w: near ? 3 : 2, a: near ? 0.9 : 0.6 }); }
+        /* (one that is coming and is NOT in his sight: a mark at the edge of the screen on its side, red if its ring is) */
+        if ((u > 0 || !G.idle) && !ghSeen(G)) { const off = angN(Math.atan2(-(at[0] - ex), -(at[2] - ez)) - yaw.rotation.y), pv = Math.atan2(at[1] - RW.eye, Math.hypot(at[0] - ex, at[2] - ez)) - pitch.rotation.x;
+          const vf = camera.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * camera.aspect), kx = Math.max(-1, Math.min(1, off / hf)), ky = Math.abs(off) > 1.6 ? 0 : Math.max(-1, Math.min(1, pv / vf));
+          const sx = 0.5 - kx * 0.455, sy = 0.5 - ky * 0.44, col = u > 0 ? '#ff3a2c' : '#ffb347';
+          L.push({ sx, sy, r: 9, color: col, w: 3, a: 0.95, fill: 0.85 }); L.push({ sx, sy, r: 16, color: col, w: 2, a: 0.5 }); } }
       /* THE NINE AND THEIR NERVE, under the objective: a bar (red when it is nearly gone) and nine marks, one dark for each
          who has stopped; THE CHANT'S METER, a ring filling at the foot of the screen until the button stands in the
          middle; THE TREE'S LOOK: a white ring opening down from the top of his sight to the thin ring where it lands */
@@ -8841,45 +9013,174 @@
         L.push({ sx: (H[0] + R * Math.cos(a)) / innerWidth, sy: (H[1] + R * Math.sin(a)) / innerHeight, r: 7, color: '#ffe08a', w: 2, a: on ? 1 : 0.35, fill: on ? 1 : 0 }); }
       kit.railsMarks(L);
     }
-    /* THE WAVES OF THE WAY BACK, in the road's own metres (the plan's 9.3.3, laid again on the grown road; s falls as he
-       walks). Each begins as he reaches its `s` with nothing of the wave before it left standing (the walk slows for a
-       wave still to be cleared, and never stops: R34). `st` is its stretch:
-         0 · THE STAIR'S FOOT (285 to 268): the lamp ahead stutters; one pocong, then a second. It cannot be failed.
-         1 · THE BEND (268 to 237): one from behind a trunk, one up out of the drain with one off the road, THE BUNDLE
-             lying across the path that sits up as he reaches it (the first fast one), then two together.
-         2 · THE LAMP THAT DIES (237 to 212): the lamp at 226 goes out as he comes to it, his torch drops and comes back up
-             the road, and three men stand in it: the soldiers' file; a pocong through the middle; a second file in from
-             the road's side.
-         3 · THE BANANA CLUMPS (212 to 178, the dead lamp's dark): the pontianak from the bank; a pocong on the path keeps
-             him honest; she comes again from the other side with a fast pocong; then straight down from overhead.
-         4 · UNDER THE LIMB (178 to 143): a woman in red under lamp B, her back to him, who is only ever nearer when his
-             eyes come back up; a file in from the road; THE TREE LOOKS; pocongs lowered from the tree's limb; it looks
-             again, fast.
-       The tree itself, and Ryan under it, are the game's last part (the plan's 9.3.4): built on this next */
-    const RG_WAVES = [
-      { st: 0, s: 284.3, kind: 'pocong', go() { lampSet(lampAt(RS.lampLast), 'flick'); ghostSpawn(RG.s - 15, 0.2, false); } },
-      { st: 0, s: 276.5, kind: 'pocong', go() { ghostSpawn(RG.s - 12.5, -0.4, false); } },
-      { st: 1, s: 267.5, kind: 'pocong', go() { lampSet(lampAt(RS.lampLast), 'on'); ghostSpawn(RG.s - 12, -2.7, false, { dTo: -0.3 }); } },
-      { st: 1, s: 261.5, kind: 'pocong', go() { ghostSpawn(RG.s - 11, -5.55, false, { dTo: 0.1, y0: -1.0 }); ghostSpawn(RG.s - 15.5, 2.3, false, { dTo: 0.45 }); } },
-      { st: 1, s: 252, kind: 'pocong', go() { ghostSpawn(RG.s - 8, 0.05, true, { lying: true }); } },
-      { st: 1, s: 245, kind: 'pocong', go() { ghostSpawn(RG.s - 12, -0.6, false); ghostSpawn(RG.s - 15, 0.6, true); } },
-      { st: 2, s: 235.5, kind: 'soldier', go() { lampSet(lampAt(RS.lampFlick), 'dead'); sfx54('u54lampdie', 0.9, 0); RG.dipT = RG.t; soldiersSpawn(RG.s - 16.5, 0); } },
-      { st: 2, s: 226.5, kind: 'pocong', go() { ghostSpawn(RG.s - 13, 0.1, false); } },
-      { st: 2, s: 221, kind: 'soldier', go() { soldiersSpawn(RG.s - 15, 1); } },
-      { st: 3, s: 210.5, kind: 'pontianak', go() { pontiSpawn(-1); } },
-      { st: 3, s: 203, kind: 'pocong', go() { ghostSpawn(RG.s - 13, 0.4, false); } },
-      { st: 3, s: 196, kind: 'pontianak', go() { pontiSpawn(1); ghostSpawn(RG.s - 14.5, -0.5, true); } },
-      { st: 3, s: 186, kind: 'pontianak', go() { pontiSpawn(0, true); } },
-      { st: 4, s: 176.5, kind: 'redlady', go() { ladySpawn(RS.lampB + 1.5); } },
-      /* (`over`: these come as he reaches them WHETHER OR NOT she still stands in the path: she is the stretch's standing
-         danger, the one that wants his eyes up while the tree wants them down) */
-      { st: 4, s: 168, kind: 'soldier', over: true, go() { soldiersSpawn(RG.s - 14.5, 1); } },
-      { st: 4, s: 160, kind: 'look', over: true, go() { treeLook(false); } },
-      { st: 4, s: 154.5, kind: 'pocong', over: true, go() { ghostSpawn(RS.tree + 1.4, 0.35, false, { y0: 6.1, drop: true }); ghostSpawn(RS.tree + 0.4, -0.8, false, { y0: 6.1, drop: true }); } },
-      { st: 4, s: 148.5, kind: 'look', over: true, go() { treeLook(true); } },
+    /* ================================================================ THE ENTRANCES (the plan's 9.3.3b; his R38 to R40): each a
+       way something comes, FROM ITS OWN SIDE, AT ITS OWN DISTANCE, with what the lens does for it. `side` is where it
+       comes from (A ahead, L the road, R the bank, U above, B behind, X either, T the tree): no two in a row from one
+       side. `can(s)`: whether the road has what it needs at that place. Each is fired alone by a probe
+       (dbg.rails.beat). A `stand`, `hangUp` or `mark` thing can be blown from where it is: the breath reaches. */
+    const BEATS = {
+      /* FAR LAMP: a figure stands under the lamp ahead; the lamp goes dark a moment; it is nearer; dark; nearer; it comes */
+      farLamp: { side: 'A', kind: 'pocong', can: (s) => lampAhead(s, 16, 40) != null, go() {
+        const ls = lampAhead(RG.s, 16, 40); if (ls == null) return BEATS.crosser.go();
+        const li = lampAt(ls), st0 = LAMPS[li].st === 'dead' ? 'dead' : LAMPS[li].st, G = ghostSpawn(ls + 0.9, 1.1, false, { st: 'stand' }); if (!G) return;
+        camTo(G, { zoom: 2.3, secs: 3.6, how: 'pan' }); sfx54('u54far', 0.8, 0);
+        const jump = (a, last) => { if (!G.on || G.st !== 'stand') return; lampSet(li, 'dead'); sfx54('u54lampdie', 0.6, 0);
+          rgAt(0.34, () => { lampSet(li, st0); if (!G.on || G.st !== 'stand') return; G.s = RG.s - a; G.d = last ? 0.35 : 0.8; ghostPlace(G);
+            if (last) { G.st = 'come'; G.t = 0; G.bound = true; } camTo(G, { zoom: last ? 1.2 : 1.7, secs: 2.2, how: 'whip' }); }); };
+        rgAt(1.8, () => jump(13.5, false)); rgAt(3.5, () => jump(7.5, true)); } },
+      /* TRUNK: one hop out from behind the road tree he is passing; it leans back at once */
+      trunk: { side: 'R', kind: 'pocong', can: (s) => !!treeAhead(s, 1.2, 4.4), go() {
+        const T = treeAhead(RG.s, 1.2, 4.4); if (!T) return BEATS.drain.go();
+        const G = ghostSpawn(T[0] - 1.25, T[1] - 0.1, false, { st: 'cross' }); if (!G) return;
+        G.from = [G.s, G.d, 0]; G.to = [T[0] - 1.5, T[1] + 1.75, 0]; G.then = (g) => { g.st = 'tell'; g.t = 0; sfx54('u54poctell', 0.9, 0); };
+        sfx54('u54knock', 0.9, 0); camTo(G, { zoom: 1.15, secs: 2.2, how: 'whip' }); } },
+      /* DRAIN: up out of the trench, over its rail in one high hop, straight at him from the side */
+      drain: { side: 'R', kind: 'pocong', can: (s) => Math.abs(s - 5.5 - RS.tree) > 9, go() {
+        const s = clearOfTrees(RG.s - 5 - rgRnd() * 1.5); if (Math.abs(s - RS.tree) < 7) return BEATS.fake.go();
+        const G = ghostSpawn(s, -5.65, false, { y0: -1.05 }); if (!G) return;
+        G.vaultTo = [s + 0.5, -3.7]; sfx54('u54splash', 0.9, 0);
+        camTo(wp54(s, -5.5, 0.1), { zoom: 1.3, secs: 1.3, how: 'whip' }); rgAt(1.15, () => { if (G.on) camTo(G, { zoom: 1.1, secs: 2.4, how: 'follow' }); }); } },
+      /* ACROSS: three stand along the far kerb; one bounds across the road; then another, faster; the third is gone */
+      across: { side: 'L', kind: 'pocong', go() {
+        const Gs = [10.5, 15.5, 21].map((a, i) => ghostSpawn(RG.s - a, 9.25 - i * 0.2, false, { st: 'stand' })).filter(Boolean); if (!Gs.length) return;
+        camTo(Gs[Math.min(1, Gs.length - 1)], { zoom: 1.5, secs: 2.6, how: 'pan' }); sfx54('u54far', 0.8, 0);
+        const order = Gs.slice(); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rgRnd() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+        const send = (G, fast) => { if (!G || !G.on || G.st !== 'stand') return; G.st = 'come'; G.t = 0; G.bound = true; G.fast = !!fast; camTo(G, { zoom: 1.2, secs: 2.6, how: 'follow' }); };
+        rgAt(2.0, () => send(order[0], false)); rgAt(5.0, () => send(order[1], true));
+        rgAt(7.5, () => { const G = order[2]; if (G && G.on && G.st === 'stand') { G.st = 'fadeout'; G.t = 0; } }); } },
+      /* CROWN: two hang in the tree's crown on their ties, turning; one's tie lets go as he comes under it and it
+         drops; the other is lowered, or only hangs there until he has passed */
+      crown: { side: 'U', kind: 'pocong', can: (s) => !!treeAhead(s, 4.5, 9.2), go() {
+        const T = treeAhead(RG.s, 4.5, 9.2); if (!T) return BEATS.across.go();
+        const up = (ds, dd, y) => ghostSpawn(T[0] + ds, T[1] + dd, false, { st: 'hangUp', y0: y, air: true }), A = up(0.4, 2.3, 5.5), B2 = up(-1.2, 3.3, 6.2); if (!A) return;
+        camTo(wp54(T[0] - 0.4, T[1] + 2.8, 6.0), { zoom: 1.3, secs: 3.4, how: 'pan' }); sfx54('u54creak', 0.8, 0);
+        const first = B2 && rgRnd() < 0.5 ? B2 : A, other = first === A ? B2 : A;
+        first.dropS = T[0] + 3.0 + rgRnd() * 0.8;
+        if (other) { if (rgRnd() < 0.6) rgAt(2.4 + rgRnd() * 1.6, () => { if (other.on && other.st === 'hangUp') { other.st = 'lower'; other.t = 0; other.y0 = other.y; other.idle = false; } }); else other.idle = true; } } },
+      /* CROSSER: one bounds across the road far off and into the trees; seconds later it comes out of them beside him */
+      crosser: { side: 'A', kind: 'pocong', go() {
+        const G = ghostSpawn(RG.s - 27, 9.4, false, { st: 'cross' }); if (!G) return;
+        G.from = [G.s, G.d, 0]; G.to = [clearOfTrees(RG.s - 23.5), -7.4, 0];
+        G.then = (g) => { g.st = 'hid'; g.t = 0; ghostShow(g, false);
+          rgAt(2.0 + rgRnd() * 2.6, () => { if (!g.on || g.st !== 'hid') return; const s = clearOfTrees(RG.s - 4.2); if (Math.abs(s - RS.tree) < 7) { ghostGone(g); return; }
+            g.s = s; g.d = -7.0; g.y = 0; ghostShow(g, true); ghostFade(g, 1); g.st = 'vault'; g.t = 0; g.from = [g.s, g.d, 0]; g.to = [s + 0.4, -3.6, 0]; g.fast = true;
+            sfx54('u54rustle', 1, 0); camTo(g, { zoom: 1.1, secs: 2.4, how: 'whip' }); }); };
+        sfx54('u54far', 0.8, 0); camTo(G, { zoom: 2.2, secs: 5.6, how: 'follow' }); } },
+      /* FALSE ALARM: a rustle; the lens finds only leaves; it is already coming from his other side, fast */
+      fake: { side: 'X', kind: 'pocong', go() {
+        const flip = rgRnd() < 0.5;                              // (which side the noise is on: the bank's leaves, or the road's far hedge)
+        sfx54('u54rustle', 1, 0); camTo(flip ? wp54(RG.s - 6, 10.6, 1.2) : wp54(RG.s - 5.5, -7.6, 1.5), { zoom: 1.2, secs: 1.2, how: 'whip' });
+        rgAt(1.0, () => { const G = flip ? ghostSpawn(clearOfTrees(RG.s - 3.6), -4.4, true, {}) : ghostSpawn(RG.s - 3.4, 6.8, true, {}); if (!G) return;
+          G.bound = true; sfx54('u54pochop', 1, 0); camTo(G, { zoom: 1.1, secs: 2.4, how: 'whip' }); }); } },
+      /* TAIL: one comes up behind the last of the nine; a devotee calls out; the lens turns right round */
+      tail: { side: 'B', kind: 'pocong', can: () => FOL.length > 0, go() {
+        const F = FOL.length ? FOL.reduce((a, b) => (b.s > a.s ? b : a)) : null; if (!F) return BEATS.fake.go();
+        const G = ghostSpawn(F.s + 6, F.d + 0.25, false, {}); if (!G) return; G.tgt = F; G.fast = true; G.tellAt = 2.2;
+        if (kit && kit.pop) kit.pop(W.rgBehind, { screen: { sx: 0.5, sy: 0.4 }, tone: 'white', big: true, secs: 1.4, key: 'nine54' }); sfx54('u54cry', 0.9, 0);
+        camTo(G, { zoom: 1.3, secs: 4.5, how: 'whip' }); } },
+      /* FLANK: a file of three marches across the road at the nine's side: all three before the first reaches them */
+      flank: { side: 'B', kind: 'soldier', can: () => FOL.length > 2, go() {
+        if (SOLDIERS.some(G => G.on) || FOL.length < 3) return BEATS.tail.go();
+        const byS = FOL.slice().sort((a, b) => a.s - b.s);                   // from the front of the line to its back
+        SOLDIERS.forEach((G, i) => { const F = byS[Math.min(byS.length - 1, 1 + i * 3)]; ghostStart(G, { st: 'march', s: F.s + 0.6, d: 9.3 + i * 1.0, rank: i, walked: 0, tgt: F, v: 1.9, chargeAt: 3.4 }); });
+        if (kit && kit.pop) kit.pop(W.rgFlank, { screen: { sx: 0.5, sy: 0.4 }, tone: 'white', big: true, secs: 1.6, key: 'nine54' }); sfx54('u54march', 1, 0);
+        camTo(SOLDIERS[0], { zoom: 1.25, secs: 5.5, how: 'whip' }); } },
+      /* THE PARADE: three headless men at attention in a row under the lamp; the lamp dies; one runs at him from the road,
+         then one from behind on the verge, then one is standing in front of him: each a little faster */
+      parade: { side: 'A', kind: 'soldier', can: (s) => s - RS.lampFlick > 6 && s - RS.lampFlick < 14, go() {
+        if (SOLDIERS.some(G => G.on)) return BEATS.crosser.go();
+        const ls = RS.lampFlick, li = lampAt(ls);
+        SOLDIERS.forEach((G, i) => ghostStart(G, { st: 'stand', s: ls + 0.7, d: -0.9 + i * 1.45, rank: i, walked: 0, solo: true }));
+        camTo(SOLDIERS[1], { zoom: 1.7, secs: 2.2, how: 'pan' }); sfx54('u54far', 0.9, 0);
+        rgAt(1.7, () => { lampSet(li, 'dead'); sfx54('u54lampdie', 0.9, 0); RG.dipT = RG.t;
+          for (const G of SOLDIERS) if (G.on && G.st === 'stand') { G.st = 'hid'; G.t = 0; ghostShow(G, false); }
+          const put1 = (G, s, d) => { if (!G.on || G.st !== 'hid') return; G.s = s; G.d = d; G.y = 0; ghostShow(G, true); ghostFade(G, 1); soldierGo(G); camTo(G, { zoom: 1.1, secs: 2.2, how: 'whip' }); };
+          const quiet = () => !SOLDIERS.some(o => o.on && (o.st === 'charge' || o.st === 'grab' || o.st === 'back'));
+          rgAt(1.15, () => { put1(SOLDIERS[0], RG.s - 2.4, 7.3);
+            tick54(quiet, () => rgAt(0.4, () => { put1(SOLDIERS[1], clearOfTrees(RG.s + 4.4), -3.8);
+              tick54(quiet, () => rgAt(0.35, () => put1(SOLDIERS[2], RG.s - 4.8, 0.35))); })); }); }); } },
+      /* SENTRY: one marks time on the road's middle line far ahead, his back turned; then he turns and runs at him */
+      sentry: { side: 'A', kind: 'soldier', go() {
+        const G = SOLDIERS.find(g => !g.on); if (!G) return BEATS.crosser.go();
+        ghostStart(G, { st: 'mark', s: RG.s - 24, d: 6.3, rank: 0, walked: 0, solo: true, goAt: 11.5 + rgRnd() * 3, turn: Math.PI, idle: true });
+        camTo(G, { zoom: 2.2, secs: 2.8, how: 'pan' }); sfx54('u54march', 0.7, 0); } },
+      /* PERCH: she hangs over the lamp's head against the sky; then she dives the whole way */
+      perch: { side: 'U', kind: 'pontianak', can: (s) => lampAhead(s, 10, 18) != null, go() {
+        const ls = lampAhead(RG.s, 10, 18); if (ls == null || PONTI.on) return BEATS.sea.go();
+        ghostStart(PONTI, { st: 'perch', home: [ls + 0.1, 3.05, 6.95], s: ls + 0.1, d: 3.05, y: 6.95, wait: 2.3, pass: 0, hp: 2, side: 1, over: false, air: true });
+        camTo(PONTI, { zoom: 2.0, secs: 2.8, how: 'pan' }); sfx54('u54pcry', 0.5, 0); } },
+      /* THE SEA: she rises over the fence across the road and sweeps round in front of him to the bank's side; then dives */
+      sea: { side: 'L', kind: 'pontianak', go() {
+        if (PONTI.on) return BEATS.banana.go();
+        ghostStart(PONTI, { st: 'arc', path: [[4, 12.6, 2.2], [17, 9, 8.0], [9, -3.6, 3.2]], dur: 3.4, s: RG.s - 4, d: 12.6, y: 2.2, pass: 0, hp: 2, side: -1, over: false, air: true });
+        camTo(PONTI, { zoom: 1.8, secs: 3.8, how: 'whip' }); sfx54('u54pcry', 0.6, 0); } },
+      /* BANANA: she stands low among the banana leaves on the bank; then rushes over the drain's rail */
+      banana: { side: 'R', kind: 'pontianak', can: (s) => Math.abs(s - 7.5 - RS.tree) > 10, go() {
+        if (PONTI.on) return BEATS.across.go(); const s = RG.s - 7.5;
+        ghostStart(PONTI, { st: 'perch', home: [s, -8.4, 1.5], s, d: -8.4, y: 1.5, wait: 2.1, pass: 1, hp: 2, side: -1, over: false, air: true });
+        camTo(PONTI, { zoom: 1.5, secs: 2.6, how: 'pan' }); sfx54('u54rustle', 0.8, 0); } },
+      /* OVERHEAD: her shadow slides forward along the path past his feet; she is above, going ahead; she turns and dives */
+      overhead: { side: 'U', kind: 'pontianak', go() {
+        if (PONTI.on) return BEATS.crosser.go();
+        ghostStart(PONTI, { st: 'arc', path: [[-7, 0.2, 6.5], [1, 0, 5.0], [9, 0.3, 5.6]], dur: 1.8, s: RG.s + 7, d: 0.2, y: 6.5, pass: 1, hp: 2, side: 1, over: false, air: true });
+        RG.shadow = RG.t; camTo(wp54(RG.s - 2.4, 0.2, 0), { zoom: 1, secs: 0.8, how: 'whip' }); rgAt(0.75, () => { if (PONTI.on) camTo(PONTI, { zoom: 1.2, secs: 3, how: 'whip' }); }); sfx54('u54swoop', 1, 0); } },
+      /* THE BUNDLE lying across the path, still: it sits up as he reaches it (the first fast one: as first built) */
+      bundle: { side: 'A', kind: 'pocong', go() { const G = ghostSpawn(RG.s - 8.5, 0.05, true, { lying: true }); if (G) camTo(G, { zoom: 1.5, secs: 2.6, how: 'creep' }); } },
+      /* THE LADY IN RED under lamp B, her back to him: from here on she is at her stations (ladyMove) */
+      ladyLamp: { side: 'A', kind: 'redlady', go() { ladySpawn(RS.lampB + 1.4, 1.25, true); camTo(LADY, { zoom: 2.3, secs: 2.6, how: 'pan' }); sfx54('u54far', 0.9, 0); } },
+      /* THE TREE LOOKS (as built); bundles let down from its limb on their ties, far ahead and high */
+      look: { side: 'T', kind: 'look', over: true, go() { treeLook(false); } },
+      lookFast: { side: 'T', kind: 'look', over: true, go() { treeLook(true); } },
+      limb: { side: 'U', kind: 'pocong', over: true, go() {
+        const A = ghostSpawn(RS.tree + 1.4, 0.35, false, { y0: 6.1, drop: true }), B2 = ghostSpawn(RS.tree + 0.4, -0.8, false, { y0: 6.1, drop: true });
+        for (const G of [A, B2]) if (G) { G.air = true; G.bound = true; }
+        camTo(wp54(RS.tree + 0.9, -0.2, 5.4), { zoom: 2.0, secs: 2.8, how: 'pan' }); sfx54('u54creak', 0.9, 0); } },
+    };
+    /* WHERE EACH STRETCH'S ENCOUNTERS BEGIN (the road's own metres; s falls as he walks), what is FIXED there (its
+       signature), and THE POOL the rest are drawn from. A name ending in `!` is always played, at a drawn place that is
+       not the stretch's first. The stretches (as 9.3.3 has them): 0 the stair's foot (it cannot be failed: it teaches the
+       far one and the one from the side); 1 the bend; 2 the lamp that dies; 3 the banana clumps under the dead lamp;
+       4 under the limb (the lady in red for the whole of it; the tree's two looks). */
+    const SLOTS = [
+      [[284.2, 'farLamp'], [277.6, 'trunk']],
+      [[266.4, null], [260, null], [253.6, null], [247, null], [241, null]],
+      [[236.2, 'parade'], [229.5, null], [223.5, null], [217.5, null]],
+      [[210.6, null], [204.2, 'perch'], [197.6, null], [191, null], [184.6, null]],
+      [[176.5, 'ladyLamp'], [170, null], [162, 'look'], [155.5, 'limb'], [151, null], [147.5, 'lookFast']],
     ];
-    const rgWaves = () => (RG.only ? RG_WAVES.filter(q => q.kind === RG.only) : RG_WAVES);
-    const rgAlive = () => !!RG.look || RG.ghosts.some(G => GH_OPEN[G.kind].includes(G.st) || G.st === 'reel' || G.st === 'round' || G.st === 'pushed');
+    const POOL = [[], ['bundle!', 'drain', 'across', 'crown', 'crosser', 'fake', 'tail', 'trunk'], ['flank', 'sentry', 'drain', 'crown', 'tail', 'fake', 'trunk'],
+                  ['sea', 'banana', 'overhead', 'crosser', 'flank', 'tail', 'crown', 'drain'], ['flank', 'drain', 'fake', 'tail']];
+    /* THE DRAW (R39: "This is so predictable"): for each free place, one of the pool that has not played in this stretch,
+       that the road can stage there, and that does not come from the side the last one came from. The stream it draws
+       from moves on with every attempt (railsBegin), so a second try is not the first again; a probe pins it */
+    function planStretch(k) {
+      const out = [], used = new Set(), pool = POOL[k] || [], must = pool.filter(n => n.endsWith('!')).map(n => n.slice(0, -1)), names = pool.map(n => n.replace('!', '')).filter(n => !must.includes(n));
+      const free = SLOTS[k].map((q, i) => (q[1] ? -1 : i)).filter(i => i > 0), mustAt = {};
+      for (const m of must) { if (!free.length) break; mustAt[free.splice(Math.floor(rgRnd() * free.length), 1)[0]] = m; }
+      let prev = null;
+      SLOTS[k].forEach(([s, fixed], i) => { let name = fixed || mustAt[i];
+        if (!name) { let c = names.filter(n => !used.has(n) && BEATS[n].side !== prev && (!BEATS[n].can || BEATS[n].can(s)));
+          if (!c.length) c = names.filter(n => !used.has(n) && (!BEATS[n].can || BEATS[n].can(s)));
+          name = c.length ? c[Math.floor(rgRnd() * c.length)] : 'fake'; }
+        used.add(name); const Bt = BEATS[name]; prev = Bt.side;
+        out.push({ st: k, s: fixed ? s : s + (rgRnd() - 0.5) * 1.6, name, side: Bt.side, kind: Bt.kind, over: !!Bt.over || (k === 4 && name !== 'ladyLamp'), go: () => Bt.go() }); });
+      return out; }
+    function planAll() { RG.plan.length = 0; for (let k = 0; k < SLOTS.length; k++) for (const w of planStretch(k)) RG.plan.push(w); }
+    const rgWaves = () => (RG.only ? RG.plan.filter(q => q.kind === RG.only) : RG.plan);
+    /* BUSY: something is coming now (the next encounter waits for it; the walk slows). LEFT: anything of the stretch still
+       there at all, a thing that only stands or hangs included (the stretch is not cleared, the game not over) */
+    const GH_MID = ['reel', 'round', 'pushed', 'hid', 'fadeout'];
+    const rgBusy = () => !!RG.look || RG.due.some(q => !q.quiet) || RG.ghosts.some(G => !G.idle && (GH_OPEN[G.kind].includes(G.st) || GH_MID.includes(G.st)));
+    const rgLeft = () => !!RG.look || RG.due.some(q => !q.quiet) || RG.ghosts.some(G => GH_OPEN[G.kind].includes(G.st) || GH_MID.includes(G.st));
+    /* her shadow on the path (OVERHEAD): a dark soft patch under her while she passes over, made once */
+    let shadowQ = null;
+    function shadowTick() {
+      if (RG.shadow == null) { if (shadowQ && shadowQ.visible) shadowQ.visible = false; return; }
+      const u = (RG.t - RG.shadow) / 2.2; if (u >= 1 || !PONTI.on) { RG.shadow = null; if (shadowQ) shadowQ.visible = false; return; }
+      if (!shadowQ) { const m = new THREE.MeshBasicMaterial({ map: rgTex, color: 0x000000, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m);
+        shadowQ = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.7), m); owned.push(shadowQ.geometry); shadowQ.rotation.x = -Math.PI / 2; shadowQ.renderOrder = 3; world.add(shadowQ); }
+      const p = wp54(PONTI.s, PONTI.d, 0.045); shadowQ.position.set(p[0], p[1], p[2]); shadowQ.rotation.z = faceOut(RG.s); shadowQ.material.opacity = 0.7 * Math.sqrt(Math.sin(Math.PI * u)); shadowQ.visible = true;
+    }
     function rgFrame(t, dt) {
       if (!RG.on || RG.ended) return;
       /* (a probe's hold: the clock stands, every ghost laid where its state has it, so a moment a fifth of a second
@@ -8893,8 +9194,8 @@
       /* the walk: always forward (R32, R34). A walker's pace through what is coming, slower while a ring is red; a
          hurried one between waves with the road clear; a crawl where a wave is still standing as he comes to the next,
          and where the rail is running out: never a stop */
-      const Wv = rgWaves(), nxt = Wv[RG.wave], alive = rgAlive(), glancing = RG.t >= RG.glanceT && RG.t - RG.glanceT < RN.glance;
-      const tense = !!RG.look || RG.ghosts.some(G => ghRing(G) > 0), left = !!nxt || alive;
+      const Wv = rgWaves(), nxt = Wv[RG.wave], alive = rgBusy(), glancing = RG.t >= RG.glanceT && RG.t - RG.glanceT < RN.glance;
+      const tense = !!RG.look || RG.ghosts.some(G => ghRing(G) > 0), left = !!nxt || rgLeft();
       let want = tense ? RW.pace * 0.45 : alive ? RW.pace : (nxt && RG.s - nxt.s > 4) || !nxt ? RN.hurry : RW.pace;
       if (alive && nxt && !nxt.over) want *= Math.max(0.18, Math.min(1, (RG.s - nxt.s + 1.5) / 5));
       /* (past the last wave he walks UNDER THE TREE to lamp A: a walker's pace, the night's sound closed down round him) */
@@ -8908,19 +9209,23 @@
       /* the next wave, as he reaches it with the road clear */
       if (nxt && RG.s <= nxt.s && (!alive || (nxt.over && !RG.look)) && !glancing) { RG.wave++; if (nxt.st !== RG.stg || RG.stDone) stretchBegin(nxt.st); nxt.go(); if (!RG.called) { RG.called = true; rgCall(W.rgBlowCall); } }
       /* the nine's nerve runs down while anything is coming for him */
-      if (RG.stg > 0) { let n = 0; for (const G of RG.ghosts) if (GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
+      if (RG.stg > 0) { let n = 0; for (const G of RG.ghosts) if (!G.idle && GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
       for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt);
-      lookTick();
+      lookTick(); rgDue();
       rgFxDue();
       if (RG.failed) return;
+      idleLook(); shadowTick();
       burstTick(dt); rgFx(); rgMarks(); chantBtn();
       /* a stretch is cleared when its last wave has come and nothing of it stands */
-      if (!RG.stDone && RG.wave > 0 && !rgAlive() && !Wv.slice(RG.wave).some(w => w.st === RG.stg)) { stretchDone(); rgCall(W.rgKeepCall); }
-      const act = rgAlive();
+      if (!RG.stDone && RG.wave > 0 && !rgLeft() && !Wv.slice(RG.wave).some(w => w.st === RG.stg)) { stretchDone(); rgCall(W.rgKeepCall); }
+      const act = rgBusy();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : act ? W.rgBlow : W.rgJobs[Math.min(W.rgJobs.length - 1, RG.stDone ? RG.stg + 1 : RG.stg)], { complete: false });
+      /* (the rail's end: he does not walk on past it; and she who still stands comes for him now) */
+      if (RG.s <= RW.to + 0.3 && !nxt && LADY.on && LADY.stations && LADY.st === 'stand' && LADY.stn < 4) ladyMove(LADY, 4);
+      if (RG.s <= RW.to) { RG.s = RW.to; RG.v = 0; }
       if (RG.s <= RW.to + 0.05 && !left && !glancing) rgEnd();
     }
-    function rgFxDue() { for (const f of RG.fx.slice()) if (RG.t >= f.at) { burstAt(f.p, f.size || 3.3, 0.75, [0, 0.7, 0]); RG.fx.splice(RG.fx.indexOf(f), 1); } }
+    function rgFxDue() { for (const f of RG.fx.slice()) if (RG.t >= f.at) { burstAt(f.p, f.size || 3.3, f.life || 0.75, f.life ? [0, 0.15, 0] : [0, 0.7, 0]); RG.fx.splice(RG.fx.indexOf(f), 1); } }
 
     /* ================================================================ THE TREE, AND RYAN UNDER IT (the plan's 9.3.4; his R26:
        "the devotee being stuck and enthralled by an entity on the treetop, and the player needs to fight it in a boss like
@@ -8943,16 +9248,20 @@
     const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], torch: null };
     const _sp = new Float32Array(96);
+    /* the pale lights' own picture (the breath's is gold, and a tint cannot make gold white) */
+    const rbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 1, 32, 32, 31);
+      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(214,228,246,0.8)'); g.addColorStop(0.65, 'rgba(160,190,230,0.22)'); g.addColorStop(1, 'rgba(120,160,220,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
     function bossMake() {
       if (RB.made) return; RB.made = true;
-      const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; gR.add(g); RB.g = g;
+      const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; world.add(g); RB.g = g;
       const strip = (NS) => { const geo = new THREE.BufferGeometry(), idx = []; for (let k = 0; k < NS; k++) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
         geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3)); geo.setIndex(idx); owned.push(geo); return geo; };
       const mS = B({ color: 0x0c0a09, side: THREE.DoubleSide });
       const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
       for (let i = 0; i < BN.strands; i++) {
         const geo = strip(16), mesh = new THREE.Mesh(geo, mS); mesh.frustumCulled = false; g.add(mesh);
-        const bm = new THREE.SpriteMaterial({ map: rgTex, color: 0xdfe8f2, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(bm);
+        const bm = new THREE.SpriteMaterial({ map: rbTex, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(bm);
         const bead = new THREE.Sprite(bm); bead.renderOrder = 8; bead.scale.setScalar(0.34); g.add(bead);
         const an = i * 1.26 + 0.4;
         RB.strands.push({ i, NS: 16, geo, mesh, bead, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
@@ -9009,19 +9318,23 @@
       RB.g.visible = true;
       { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
       if (typeof gaze === 'function') gaze(cast.ryan, RB.strands[2].a, { reach: 0.9, secs: 1.4 });
-      rgSaidAt = -9;
+      rgSaidAt = -9; rgCamReset(0.2); RG.due.length = 0;
       if (visOpen() && kit && kit.vision) kit.vision(false);
       const run = play.run;
-      after(0.05, () => { if (!live(run) || !RB.on) return;
+      /* (a Continue lands under the card: asked again on the chapter's clock until play has him) */
+      const open = () => { if (!live(run) || !RB.on) return; if (getState() !== 'play') { after(0.1, open); return; }
         if (kit && kit.losePoint) kit.losePoint();
         const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
         if (!ok) { console.warn('e5c4: the rails would not open under the tree (state ' + getState() + ')'); RG.on = false; RB.on = false; turnBegin(); return; }
-        play.busy = false; rgCall(W.rgBlowCall); });
+        play.busy = false; rgCall(W.rgBlowCall); };
+      after(0.05, open);
     }
     /* what it sends while his eyes are down: pocongs let down from its limbs; every third time, the soldiers from behind
        its trunk (each kept to what is free: never more than he could answer) */
     function bossSend() { RB.sendN++; const n = RG.ghosts.filter(G => GH_OPEN[G.kind].includes(G.st)).length; if (n >= 2) return;
-      if (RB.sendN % 3 === 0) soldiersSpawn(RG.s - 15, -1); else ghostSpawn(RG.s - 11.5, RB.sendN % 2 ? 0.55 : -0.45, false, { y0: 5.6, drop: true }); }
+      if (RB.sendN % 3 === 0) { soldiersSpawn(RG.s - 13, -1); camTo(SOLDIERS[0], { zoom: 1.4, secs: 2.2, how: 'pan' }); }
+      /* (let down under the limb, far behind Ryan and clear of where he stands: each comes by his side, never through him) */
+      else { const G = ghostSpawn(RG.s - 15, RB.sendN % 2 ? 1.1 : -1.9, false, { y0: 5.2, drop: true }); if (G) { G.air = true; G.bound = true; camTo(G, { zoom: 1.5, secs: 2.4, how: 'pan' }); } } }
     function bossRay(r) { const o = r.origin, d = r.dir; let best = null;
       const test = (p, rad, what) => { const vx = p[0] - o[0], vy = p[1] - o[1], vz = p[2] - o[2], t = vx * d[0] + vy * d[1] + vz * d[2]; if (t < 0.4 || t > 26) return;
         const m = Math.hypot(vx - d[0] * t, vy - d[1] * t, vz - d[2] * t); if (m < rad && (!best || t < best.at)) best = Object.assign({ at: t, p: [p[0], p[1], p[2]] }, what); };
@@ -9029,7 +9342,6 @@
       if (RB.ph === 2) for (const Q of RB.runners) if (Q.on) test(Q.tip, 0.55 + RW.grace, { Q });
       return best; }
     function bossStruck(h) {
-      RG.breath--; RG.refT = 0;
       if (h.S) { const S = h.S;
         /* (a breath sent up the upper half of a strand goes nowhere, and counts as a look: the plan's 9.3.4) */
         if (S.u < 0.5) { RG.misses++; RG.streak = 0; rgSay(W.rbHigh, 'high54'); if (!RG.look) treeLook(true); return; }
@@ -9043,7 +9355,7 @@
         for (let k = 1; k <= 6; k++) { const p = runnerAt(Q, Q.u * (1 - k / 7)); RG.fx.push({ at: RG.t + k * 0.05, p: [p[0], 0.25, p[1]], size: 1.6 }); } } }
     function bossPhase2() { RB.ph = 2; RB.t2 = RG.t; RB.nextRun = RG.t + 1.4; RB.runN = 0; RB.pairStep = 0; RB.pairSecond = -1; RB.ladyDone = false; RB.lookDue = -1;
       for (const S of RB.strands) { S.st = 'held'; S.t = 0; S.u = 1; }             // (its hold on him is whole again, and nothing of it can be blown now)
-      rgCall(W.rbDown); sfx54('u54down', 1, 0); if (kit && kit.buzz) kit.buzz([120, 60, 220]); RG.kick = 1; RG.kickT = RG.t; rgNerve(0.15); }
+      rgCall(W.rbDown); sfx54('u54down', 1, 0); if (kit && kit.buzz) kit.buzz([120, 60, 220]); RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; rgNerve(0.15); }
     function bossFrame(t, dt) {
       RG.t = t; RB.t = t;
       if (RG.slowT > 0 && RG.t >= RG.slowT) { RG.slowT = -9; if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0.25 }); }
@@ -9083,9 +9395,9 @@
         if (!RG.failed && (t2 >= BN.p2 || RB.runN >= BN.runs) && !RB.runners.some(q => q.on) && !RG.look && RB.pairSecond < 0) { bossEnd(); return; }
       }
       RG.zoomK += Math.max(-2 * dt, Math.min(1.4 * dt, ((RG.look || RB.tight >= 2) ? 1 : 0) - RG.zoomK));
-      { let n = 0; for (const G of RG.ghosts) if (GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
+      { let n = 0; for (const G of RG.ghosts) if (!G.idle && GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
       for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt);
-      lookTick(); rgFxDue();
+      lookTick(); rgDue(); rgFxDue();
       if (RG.failed) return;
       /* its strands and their lights, its hair, drawn where they are now */
       camera.getWorldPosition(_zgB);
@@ -9131,8 +9443,8 @@
     /* A PROBE'S HANDLE (the chapter's dbg.rails): hold the game's clock; stand one kind alone; lay a ghost of a kind in a
        state at a share `u` of that state's length, `gap` metres ahead, so its tell, its strike's last frame and its
        being thrown back can each be photographed full size (the tracker's M6b.2). Nothing in play calls it */
-    const RG_LEN = { pocong: { come: 1, tell: RW.tell, strike: RW.strike, back: RW.back, lie: 1, situp: 0.42, rise: 1.25, lower: 2.3 }, soldier: { rank: 1, march: 1, halt: 1, charge: 1, grab: RW.grab, back: RW.fall },
-                     pontianak: { hang: 1, dive: RW.dive, reel: RW.reel, back: RW.back }, redlady: { stand: 1, tell: RW.ladyTell, strike: RW.ladyStrike, pushed: 0.55, back: RW.back } };
+    const RG_LEN = { pocong: { come: 1, tell: RW.tell, strike: RW.strike, back: RW.back, lie: 1, situp: 0.42, rise: 1.25, lower: 2.3, stand: 1, hangUp: 1, fall: 0.45, cross: 1, vault: 0.7 }, soldier: { rank: 1, march: 1, halt: 1, charge: 1, grab: RW.grab, back: RW.fall, stand: 1, mark: 1 },
+                     pontianak: { hang: 1, dive: RW.dive, reel: RW.reel, back: RW.back, perch: 1, arc: 1 }, redlady: { stand: 1, tell: RW.ladyTell, strike: RW.ladyStrike, pushed: 0.55, back: RW.back } };
     function rgLay(kind, st, u, o = {}) {
       const gap = o.gap != null ? o.gap : 3, d = o.d || 0;
       let G = null;
@@ -9152,8 +9464,12 @@
                     /* (a probe begins the game with no instructions window; sets a stretch to begin at; fills the chant's meter) */
                     brief(on) { RG.noBrief = !on; return !RG.noBrief; }, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
                     /* (the held game stepped on by exactly `dt`: a strike a fifth of a second long, a twentieth at a time) */
-                    step(dt) { RG.t += dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); burstTick(dt); rgFx(); rgMarks(); return railsSnap(); },
-                    clear() { for (const G of RG.ghosts.slice()) ghostGone(G); for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; B.t0 = -9; } return true; }, look(yawOff, pitch) { RG.yawOff = yawOff || 0; RG.pitchAim = pitch != null ? pitch : RW.upPitch; return true; },
+                    step(dt) { RG.t += dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); rgDue(); rgFxDue(); burstTick(dt); rgFx(); rgMarks(); return railsSnap(); },
+                    clear() { for (const G of RG.ghosts.slice()) ghostGone(G); for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; B.t0 = -9; } return true; }, look(yawOff, pitch, zoom) { RG.camHold = yawOff == null ? null : [yawOff, pitch != null ? pitch : RW.upPitch, zoom || 1]; return true; },
+                    /* (R38 to R40: one entrance fired alone where he stands; the draw pinned; he and the nine put at a place of the road; the lens and the plan read) */
+                    beat(name) { const Bt = BEATS[name]; if (!Bt) return Object.keys(BEATS); Bt.go(); return name; }, seed(n) { RG.seedPin = n == null ? null : +n; return RG.seedPin; },
+                    go(s) { RG.s = s; RG.v = 0; folSet(LINE.back, s + 2.4, 1); leadSet(s, -1); for (const F of FOL) { const [x, z] = roadPos(F.s, F.d); put(F.P, x, z, faceOut(F.s), 0); } return s; },
+                    cam: () => [+RG.cy.x.toFixed(3), +RG.cp.x.toFixed(3), +RG.cz.x.toFixed(3)], plan: () => RG.plan.map(w => [w.st, +w.s.toFixed(1), w.name, w.side]),
                     eyes(down) { RG.held = !!down; RG.downK = down ? 1 : 0; return RG.downK; }, people: () => ({ SOLDIERS, PONTI, LADY, POCONGS }), RW, RG };
     /* THE GAME BEGUN: at the stretch the mark names (a Continue, a Retry: `st2,bk1` is the third stretch with one of the
        nine stopped; none: the stair's foot), the lamps as that stretch finds them, the nine behind him. Before the
@@ -9167,11 +9483,13 @@
       worldPhase('back'); folSet(LINE.back, s0 + 2.4, 1); leadSet(s0, -1);
       for (const G of RG.ghosts.slice()) ghostGone(G);
       RG.fx.length = 0; RG.ranks.length = 0;
+      /* THE DRAW for this attempt (R39): the stream moves on with every attempt and with the sitting; a probe pins it */
+      RG.tries++; RG.q = RG.seedPin != null ? RG.seedPin : (977 + 7919 * RG.tries + RG_BOOT) % 233280; RG.due.length = 0; RG.s = s0; RG.d = 0; planAll();
       Object.assign(RG, { on: true, run: play.run, t: 0, s: s0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: RW.upPitch,
-                          clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: Math.max(0, rgWaves().findIndex(w => w.st >= k0)), q: 977, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0,
+                          clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: Math.max(0, rgWaves().findIndex(w => w.st >= k0)), frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0,
                           stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
-      rgSaidAt = -9;
+      rgSaidAt = -9; rgCamReset(); lampsAsRoad();
       lampSet(lampAt(RS.lampLast), 'on'); lampSet(lampAt(RS.lampFlick), k0 >= 3 ? 'dead' : 'flick');
       if (visOpen() && kit && kit.vision) kit.vision(false);
       const run = play.run;
@@ -9181,8 +9499,12 @@
         if (!ok) { console.warn('e5c4: the rails would not open (state ' + getState() + ')'); RG.on = false; }
         play.busy = false; };
       const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      if (k0 === 0 && !RG.only && kit && kit.event && !RG.noBrief) kit.event({ kind: 'guard', label: W.rgTitle, demo: 'spot', brief: W.rgBrief + '\n' + (finger ? W.rgTouch : W.rgKey) }).then(open, open);
-      else open();
+      /* (a Continue or a Retry lands under the card: nothing opens until play has him: asked again on the chapter's own
+         clock, which runs in play only) */
+      const start = () => { if (!live(run) || !RG.on) return; if (getState() !== 'play') { after(0.1, start); return; }
+        if (k0 === 0 && !RG.only && kit && kit.event && !RG.noBrief) kit.event({ kind: 'guard', label: W.rgTitle, demo: 'spot', brief: W.rgBrief + '\n' + (finger ? W.rgTouch : W.rgKey) }).then(open, open);
+        else open(); };
+      start();
     }
     function rgSightBack() { if (kit && kit.edge) kit.edge(null); if (kit && kit.chill) kit.chill(0, { secs: 0.2 }); RG.redK = 0; RG.coldK = 0; RG.redT = -9; RG.coldT = -9; }
     function rgEnd() {
@@ -9193,7 +9515,8 @@
       chantBtn(); if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0 });
       /* the way back's own rank: its stretches' ranks, the worst counted twice (one bad stretch is not hidden by four good) */
       { const v = { S: 0, A: 1, B: 2, C: 3 }, a = RG.ranks.map(r => v[r]), all = a.length ? Math.round((a.reduce((x, y) => x + y, 0) + Math.max(...a)) / (a.length + 1)) : 0;
-        if (kit && kit.conduct) kit.conduct(W.rgLine.replace('{n}', String(RG.clears)).replace('{h}', String(RG.hits)).replace('{w}', String(9 - RG.broken)).replace('{r}', ['S', 'A', 'B', 'C'][all])); }
+        /* (the card's line: the kit takes it as a note: a bare string is dropped without a word) */
+        if (kit && kit.conduct) kit.conduct({ note: W.rgLine.replace('{n}', String(RG.clears)).replace('{h}', String(RG.hits)).replace('{w}', String(9 - RG.broken)).replace('{r}', ['S', 'A', 'B', 'C'][all]) }); }
       RG.on = false; if (RG.hushed) { RG.hushed = false; if (kit && kit.hush) kit.hush(0, { secs: 0.8 }); }
       /* the walk is done: his line, THE TURN's film (his eyes go back down the path: Ryan), and then the tree (bossBegin).
          The mark is the tree's from here, with how many of the nine had stopped */
@@ -9208,9 +9531,10 @@
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
       if (RG.redK || RG.coldK) rgSightBack();
       RG.on = false; RG.ended = false; RG.held = false; RG.downK = 0; RG.failed = false; RG.loseWait = false; RG.look = null; RG.fx.length = 0;
+      RG.due.length = 0; RG.hushed = false; RG.shadow = null; if (shadowQ) shadowQ.visible = false; RG.cam.sub = null; RG.camHold = null;
       chantBtn();
       /* (the lamps the game put out or set stuttering are as the road has them again: a replay never rebuilds) */
-      lampSet(lampAt(RS.lampLast), 'on'); lampSet(lampAt(RS.lampFlick), 'flick');
+      lampsAsRoad();
     }
     const railsSnap = () => ({ on: RG.on, t: +RG.t.toFixed(2), s: +RG.s.toFixed(2), v: +RG.v.toFixed(2), held: RG.held, down: +RG.downK.toFixed(2), breath: RG.breath, clears: RG.clears, hits: RG.hits,
                                stg: RG.stg, nerve: +RG.nerve.toFixed(3), broken: RG.broken, chant: +RG.chant.toFixed(2), look: RG.look ? RG.look.st : null, failed: RG.failed ? RG.failWhy : '', ranks: RG.ranks.join(''), perfects: RG.perfects,

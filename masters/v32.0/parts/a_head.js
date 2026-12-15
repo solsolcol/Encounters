@@ -255,7 +255,9 @@
       rgLine: 'Cleared: {n}. Hit: {h}. Still walking behind you: {w} of 9. Rank {r}.',
       /* its instructions (the plan's 9.3.7), START under them; a phone's line and a desktop's */
       rgTitle: 'CHANT. BLOW. KEEP MOVING.',
-      rgBrief: '1. You walk by yourself. Tap a ghost to blow the golden breath at it.\n2. When its ring turns red, it is about to reach you. Clear it, or hold EYES DOWN: nothing can touch you while your eyes are down.\n3. With your eyes down, your chant gives your breath back.\n4. Whatever you let past goes for the nine behind you. Don’t hide too long.',
+      rgBrief: '1. You walk by yourself, and your eyes go to whatever is coming. Tap a ghost, near or far, to blow the golden breath at it.\n2. When its ring turns red, it is about to reach you. Clear it, or hold EYES DOWN: nothing can touch you while your eyes are down.\n3. With your eyes down, your chant gives your breath back.\n4. Some go for the nine behind you. Whatever reaches them, or gets past you, costs them their nerve.',
+      /* (R38 to R40: what one of the nine calls out as something comes for them from behind or from the road) */
+      rgBehind: 'Behind us!', rgFlank: 'They are going for your people!', rgWho: 'Who is that at the back?',
       rgTouch: 'Tap a ghost to blow. Hold EYES DOWN with your other thumb.',
       rgKey: 'Click a ghost to blow. Hold Space for EYES DOWN.',
       /* its callouts, what the tree's look says, and who of the nine has stopped */

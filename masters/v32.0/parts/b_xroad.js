@@ -24,6 +24,12 @@
        No lamp is a light (v9.4, v15.1): each is a painted pool and a glow, as M1 had them. */
     const RY54 = -0.125;                                             // the road's surface under the footway's
     const ROADTREES = [];                                            // every tree stood along it: { g, x, z, on } (roadCull)
+    /* the road trees along the footway's bank side, in the road's own metres: [s, d, kind] (r a rain tree, a an angsana; a
+       fourth number: how near its fuller body is drawn). ONE TABLE (v16.7): the trees are stood from it below, and the way
+       back's game stages its encounters by it (c_zgame.js treeAhead: a crown to hang from, a trunk to step out behind) */
+    const RTREES54 = [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'],
+                      [153, -4.5, 'a'], [170, -3.3, 'r'], [187, -4.6, 'a'], [204, -3.1, 'r'], [221, -4.4, 'a'], [238, -3.5, 'r'], [253, -4.5, 'a'],
+                      [HE(181), -4.6, 'a'], [HE(191), -3.4, 'r', 10], [HE(238), -3.6, 'r', 10], [HE(258), -4.2, 'a']];
     const TUFT54 = {};                                               // each lamp's own grass, by the lamp's place along the road (its glow follows the lamp)
     const ROADBUSH = [];                                             // each stretch of the bank's plants: { x, z, on, ims } (roadCull)
 
@@ -639,9 +645,7 @@
       /* (and two past the hill, on the inside of the bend, where the road goes out of sight: CP5.2) */
       /* (THE ROAD GROWN: THE TREE stands where the seventh of these stood, by the bus stop; the long stretch past lamp B has
          six more, a rain tree and an angsana by turns about seventeen metres apart, as the stretch before the stop has) */
-      for (const [s, d, k, rHd] of [[34, -3.4, 'r'], [50, -4.5, 'a'], [68, -3.0, 'r'], [84, -4.6, 'a'], [101, -3.2, 'r'], [116, -4.4, 'a'],
-                                    [153, -4.5, 'a'], [170, -3.3, 'r'], [187, -4.6, 'a'], [204, -3.1, 'r'], [221, -4.4, 'a'], [238, -3.5, 'r'], [253, -4.5, 'a'],
-                                    [HE(181), -4.6, 'a'], [HE(191), -3.4, 'r', 10], [HE(238), -3.6, 'r', 10], [HE(258), -4.2, 'a']])
+      for (const [s, d, k, rHd] of RTREES54)
         tree(RT[k], s, d, k === 'r' ? 11.5 + q() * 2.5 : 1.25 + q() * 0.25, k === 'r' ? 0.8 : 0.7, RTHD[k], rHd || 16);
       /* (two at the forecourt's down-road edge, before the forest's two walls begin, CP5.3: each its lighter model only;
          the opening's eye stands 5 m from them, looking the other way until its last turn) */
