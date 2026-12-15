@@ -18,6 +18,9 @@ $T flatloop $R/u54mfpon_a.mp3 14 "$O/u54mfpon.wav" -27
 # the tree's two, on their own bars at 56 BPM: take a of each (a phone plays 18 % and 47 % of them as they came; b 7 % and 28 %)
 $T barloop $R/u54mtree1_a.mp3 56 "$O/u54mtree1.wav" -20.5 12,8
 $T barloop $R/u54mtree2_a.mp3 56 "$O/u54mtree2.wav" -19 12,8
+# THE WALK IN (the plan's M2 "the road", 15 Dec 2026: the bed u54min was named in the play's beds from the first build and
+# never made, so the walk in had no music): take b (a phone plays 50 % of it, 1 % under 120 Hz; a came 82 % under 120 Hz)
+$T flatloop $R/u54min_b.mp3 40 "$O/u54min.wav" -21.5
 # the choice: take a (39 % where a phone plays; b 30 %)
 $T flatloop $R/u54mchoice_a.mp3 28 "$O/u54mchoice.wav" -21.5
 # the stings (each the take a phone plays more of): the level is its loudest 0.4 s, as a phone plays it

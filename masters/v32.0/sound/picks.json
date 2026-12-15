@@ -509,5 +509,13 @@
   "loop": false,
   "where": "the next morning in every ending: his flat, the altar, the holy water on the balcony",
   "why": "take b: 60 % where a phone plays, its holes only at its end (a 45 %, holes in its middle); made by stems.py piece: a phone plays it at -21.0 dBFS, peak -2.36, 91.36 s"
+ },
+ "u54min": {
+  "kind": "stem",
+  "wav": "u54min.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the walk in (the plan's M2 \"the road\"): two slow notes, D then A, over low strings, patient; the play's bed from the village to the fence (c_play.js bedsTick, want.min)",
+  "why": "take b: a phone plays 50 % of it as it came, 1 % under 120 Hz (a came 82 % under 120 Hz); a loop of 41.80 s (its seconds within 8.3 dB), a phone plays it at -21.5 dBFS, peak -4.91"
  }
 }

@@ -175,5 +175,13 @@
   "kind": "film",
   "where": "ending A's walk out (M6A), asked in the middle register: u54mout's and u54mout2's takes came all bass or near silent (measured: a phone plays 0 to 11 % of three of them, the fourth at -40 dBFS)",
   "node": "rfCj0YuzEtqh31fmAbNt"
+ },
+ {
+  "name": "u54min",
+  "secs": 64,
+  "takes": 2,
+  "kind": "play",
+  "where": "the walk in (the plan's M2 \"the road\"): two slow notes, D then A, over low strings, patient; a loop under play from the village to the fence (the bed u54min)",
+  "node": "CynFXw37qMFnr20d4IxS"
  }
 ]

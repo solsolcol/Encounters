@@ -988,7 +988,7 @@
     w51jasmine: "the jasmine on his altar: episode 5 chapter 1's",
     w51bottle: "the bottle of holy water on his altar: episode 5 chapter 1's (its water: bottleWater, copied with it)",
     w51glass: "the glasses of water on his altar and his bedside: episode 5 chapter 1's",
-    w4bigbowl: "the brass bowl of holy water on his altar the next morning, poured over Ryan: Grandmaster Pho's larger bowl of episode 4 chapter 3, the bowl of water he held for his teacher in episode 5 chapter 1",
+    w4bigbowl: "the brass bowl of holy water on his altar the next morning, poured over Ryan: Grandmaster Pho's larger bowl of episode 4 chapter 4 (masters/v29.0/props/RECORD.md), the bowl of water he held for his teacher in episode 5 chapter 1",
     w51sofa: "his sofa: episode 5 chapter 1's",
     w51dintable: "his dining table: episode 5 chapter 1's",
     w51dinchair: "his dining chairs: episode 5 chapter 1's",
