@@ -122,7 +122,7 @@
     const SPIRIT = {
       pocong:    { world: 0.46, sat: 0.22, tint: [0.72, 0.86, 1.0], glow: [0.20, 0.27, 0.36], crush: 1.5, rim: [0.40, 0.60, 0.80], rimP: 2.4, red: 0, redGlow: [0, 0, 0], feet: 0.46, foot: -0.2,
                    halo: 0.20, mist: 0.30, pool: 0.20, eye: 0xd8ffe8, eyeAt: null, eyeS: 0.05 },
-      soldier:   { world: 0.34, sat: 0.28, tint: [0.70, 0.84, 1.0], glow: [0.10, 0.14, 0.19], crush: 1.2, rim: [0.42, 0.60, 0.82], rimP: 2.0, red: 0, redGlow: [0, 0, 0], feet: 0.42, foot: 0,
+      soldier:   { world: 0.22, sat: 0.28, tint: [0.70, 0.84, 1.0], glow: [0.02, 0.03, 0.04], crush: 1.2, rim: [0.80, 1.10, 1.40], rimP: 2.4, red: 0, redGlow: [0, 0, 0], feet: 0.42, foot: 0,
                    halo: 0.16, mist: 0.30, pool: 0.14, eye: 0, eyeAt: null, eyeS: 0 },
       pontianak: { world: 0.46, sat: 0.18, tint: [0.76, 0.88, 1.0], glow: [0.24, 0.30, 0.40], crush: 1.7, rim: [0.55, 0.70, 0.92], rimP: 2.2, red: 0, redGlow: [0, 0, 0], feet: 0.55, foot: 0,
                    halo: 0.22, mist: 0.0, pool: 0.0, eye: 0xff2a14, eyeAt: [0.105, 0.105, 0.031], eyeS: 0.06 },

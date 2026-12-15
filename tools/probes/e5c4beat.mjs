@@ -54,7 +54,7 @@ for (const name of WANT) {
   /* (two drawn frames with him there before it is fired; the lens sampled every drawn frame from here) */
   await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   await p.evaluate((name) => { const E = window.__enc, D = E.stage.dbg.rails; window.__lens = []; window.__lensOn = true;
-    const f = () => { if (!window.__lensOn) return; if (!D.RG.frozen) { const c = D.cam(); window.__lens.push([+D.RG.t.toFixed(3), c[0], c[1], c[2]]); } requestAnimationFrame(f); }; requestAnimationFrame(f);
+    const f = () => { if (!window.__lensOn) return; if (!D.RG.frozen) { const c = D.cam(); window.__lens.push([+D.RG.t.toFixed(3), c[0], c[1], c[2], +(D.RG.smK || 0)]); } requestAnimationFrame(f); }; requestAnimationFrame(f);
     window.__t0 = D.RG.t; D.beat(name); }, name);
   const t0 = await p.evaluate(() => window.__t0); let next = 0.25, n = 0, first = null, holding = false; const sides = new Set(), far = [];
   for (let guard = 0; guard < 4000; guard++) {
@@ -72,11 +72,15 @@ for (const name of WANT) {
   if (holding) await hold(false);
   const lens = await p.evaluate(() => { window.__lensOn = false; return window.__lens; });
   /* the lens as a move: its greatest turn, tilt and zoom, and its greatest change of direction in one drawn frame */
-  let maxYaw = 0, maxPitch = -9, minPitch = 9, maxZoom = 0, step = 0, stepAt = 0, back = 0;
-  for (let i = 0; i < lens.length; i++) { const [t, y, pt, z] = lens[i]; maxYaw = Math.max(maxYaw, Math.abs(y)); maxPitch = Math.max(maxPitch, pt); minPitch = Math.min(minPitch, pt); maxZoom = Math.max(maxZoom, z);
+  let maxYaw = 0, maxPitch = -9, minPitch = 9, maxZoom = 0, step = 0, stepAt = 0, back = 0, blurMax = 0, blurN = 0, blurStill = 0;
+  for (let i = 0; i < lens.length; i++) { const [t, y, pt, z, sm] = lens[i]; if (sm > 0.02) blurN++; blurMax = Math.max(blurMax, sm || 0);
+    /* (R42: the blur is for the fast moments: what of it is on while the lens is all but still, over a quarter of a second) */
+    if (i > 3 && sm > 0.05) { let mv = 0; for (let j = i - 3; j <= i; j++) { let d = lens[j][1] - lens[j - 1][1]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; mv += Math.hypot(d, lens[j][2] - lens[j - 1][2]); } if (mv < 0.01) blurStill++; }
+    maxYaw = Math.max(maxYaw, Math.abs(y)); maxPitch = Math.max(maxPitch, pt); minPitch = Math.min(minPitch, pt); maxZoom = Math.max(maxZoom, z);
     if (i) { let dy = y - lens[i - 1][1]; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI; const a = Math.hypot(dy, pt - lens[i - 1][2]) * 180 / Math.PI; if (a > step) { step = a; stepAt = t - t0; }
       if (i > 1) { let d0 = lens[i - 1][1] - lens[i - 2][1]; while (d0 > Math.PI) d0 -= 2 * Math.PI; while (d0 < -Math.PI) d0 += 2 * Math.PI; if (dy * d0 < -1e-5 && Math.abs(dy) > 0.004 && Math.abs(d0) > 0.004) back++; } } }
   R[name] = { firstSeenAt: first, nearest: far.length ? Math.min(...far) : null, furthest: far.length ? Math.max(...far) : null, from: [...sides], frames: lens.length,
+              blur: { greatest: +blurMax.toFixed(2), frames: blurN, ofFrames: lens.length, whileStill: blurStill },
               lens: { turn: +(maxYaw * 180 / Math.PI).toFixed(0), up: +(maxPitch * 180 / Math.PI).toFixed(0), down: +(minPitch * 180 / Math.PI).toFixed(0), zoom: +maxZoom.toFixed(2), greatestStep: +step.toFixed(1), at: +stepAt.toFixed(2), reversals: back } };
   say({ beat: name, ...R[name] });
   fs.writeFileSync(`${OUT}/${name}-lens.json`, JSON.stringify(lens));

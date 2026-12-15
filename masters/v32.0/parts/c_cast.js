@@ -45,6 +45,43 @@
     const NINE = ['ryan', 'jason', 'lily', 'desmond', 'benny', 'rose', 'meiling', 'ravi', 'mala'];
     for (const n of NINE) cast[n] = castOne(n);
 
+    /* ================================================================ THE NIGHT ON THE LIVING (seen in the game's own pictures,
+       15 Dec 2026, his R41: beside the cold ghosts the nine looked lit by a flash; a white tee was white in the dark
+       between two lamps). The road's lamps are painted light (v9.4: no light is added), and painted light falls on the
+       ground only: the people were lit by the sky's two lights alone, the same at every step. Now each of the nine
+       carries THE LAMPS' LIGHT ON ITS OWN PAINT: one colour its picture is multiplied by after its lights are summed
+       (a patch on its standard materials, its own copies: a clone shares its paint, v9.1), set before every drawing
+       from where it stands: warm sodium under a lamp, falling off to a cool dark between two, stuttering with a lamp
+       that stutters, nothing from a dead one. In the village (the hawker centre's tubes, the car park's lamps) and in
+       his flat the next morning the colour is exactly 1: nothing there changes by a bit. */
+    const NIGHT54 = { dark: [0.30, 0.33, 0.43], hill: [0.42, 0.44, 0.53], lit: [1.0, 0.86, 0.63], reach: 12.5, pow: 1.3, village: [22, 44] };
+    function nightOwn(P) { if (!P.nt54) P.nt54 = { uNt54: { value: new THREE.Color(1, 1, 1) } };
+      P.group.traverse(q => { if (!q.isMesh || q.userData.nt54) return; q.userData.nt54 = 1;
+        q.material = Array.isArray(q.material) ? q.material.map(m => m.clone()) : q.material.clone();
+        for (const m of [].concat(q.material)) { mats.push(m); if (!m.isMeshStandardMaterial) continue;
+          const prev = m.onBeforeCompile, pk = m.customProgramCacheKey, U = P.nt54;
+          m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); const at = '#include <opaque_fragment>'; if (sh.fragmentShader.indexOf(at) < 0) return;
+            sh.uniforms.uNt54 = U.uNt54; sh.fragmentShader = 'uniform vec3 uNt54;\n' + sh.fragmentShader.replace(at, 'outgoingLight *= uNt54;\n' + at); };
+          m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':nt54'; }; m.needsUpdate = true; } }); }
+    for (const n of NINE) whenReady(cast[n], () => nightOwn(cast[n]));
+    let nightN54 = 0;
+    /* (run by the world's tick before every drawing, in play and in a film alike: b_world.js worldTick) */
+    function nightTick() {
+      const N = NIGHT54, morning = lookNameW === 'MORNING'; nightN54++;
+      for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
+        if ((nightN54 & 63) === 0) nightOwn(P);                     // (a lighter body of his that landed later)
+        const c = P.nt54.uNt54.value, x = P.group.position.x, z = P.group.position.z;
+        if (morning || x > 150 || !P.group.visible) { c.setRGB(1, 1, 1); continue; }
+        let k = 0;
+        for (const Lp of LAMPS) { if (Lp.st === 'dead') continue; const d = Math.hypot(x - Lp.x, z - Lp.z); if (d >= N.reach) continue;
+          const q = Math.pow(1 - d / N.reach, N.pow) * (Lp.st === 'flick' ? Lp.fk : 1) * (Lp.k == null ? 1 : Lp.k); if (q > k) k = q; }
+        const R = roadNear(x, z, P.ns54); P.ns54 = R.s;
+        const v0 = (R.s - N.village[0]) / (N.village[1] - N.village[0]), v1 = v0 < 0 ? 0 : v0 > 1 ? 1 : v0, v = v1 * v1 * (3 - 2 * v1);
+        /* (at the hill's foot no lamp stands and the sky over the hill is lit from below: its dark is a little lighter) */
+        const h0 = (R.s - (RS.bend + 4)) / 16, h1 = h0 < 0 ? 0 : h0 > 1 ? 1 : h0, hf = h1 * h1 * (3 - 2 * h1);
+        const d0 = N.dark[0] + (N.hill[0] - N.dark[0]) * hf, d1 = N.dark[1] + (N.hill[1] - N.dark[1]) * hf, d2 = N.dark[2] + (N.hill[2] - N.dark[2]) * hf;
+        c.setRGB(1 + (d0 + (N.lit[0] - d0) * k - 1) * v, 1 + (d1 + (N.lit[1] - d1) * k - 1) * v, 1 + (d2 + (N.lit[2] - d2) * k - 1) * v); } }
+
     /* ================================================================ THE LINE BEHIND HIM (the plan's 9.1: two by two, at his
        pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and
        Desmond walks in the middle, as he said; on the way BACK Ryan is last, alone, Auntie Lily just ahead of him.

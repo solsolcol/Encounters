@@ -612,6 +612,7 @@
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       if (at === 'R') roadCull(_camW);                              // the road's far trees left undrawn (b_xroad.js)
       if (at === 'R') lampsTick();                                  // the lamp that flickers
+      if (typeof nightTick === 'function') nightTick();             // the lamps' light on the nine (c_cast.js: the night on the living)
       skyTick(_camW, at);                                           // the night's sky stands where the lens is (b_zzsky.js)
       if (at === 'R') hillTick(cam);                                // the board on the hill's fence answers his torch (b_yhill.js)
       if (at === 'R') villageTick(_camW);                           // the village's fans and its crossing's beacons (b_zvillage.js)
