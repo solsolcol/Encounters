@@ -489,6 +489,7 @@
       rgSeen: 'It saw you.', rgLookOff: 'It looked away.',
       rgBroke: '{who} cannot go on.', rgBack: '{who} is walking again.',
       rgSteady: 'They chant with you. You steady.',
+      rgChantNot: 'Not yet. Clear more of them and it fills.',
       rgRank: 'ROAD CLEARED · {r}',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
@@ -9158,9 +9159,16 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* CHANT ALOUD (the plan's 9.3.1: the genre's smart bomb): clean clears fill it; full, a gold button stands in the
        middle; pressed, he chants out loud and the nine take it up: gold rolls down the road, everything on it is
        thrown back, the nine's nerve lifts, and one who had stopped walks again. The game's clock slows for it */
-    function chantBtn() { if (!kit || !kit.button) return; const full = RG.on && !RG.ended && !RG.failed && RG.chant >= 1;
-      if (full === RG.chantShown) return; RG.chantShown = full;
-      if (full) kit.button('chant54', { label: W.rgChantBtn, key: 'KeyC', mid: true, down: true, pulse: true, onPress: () => chantAloud() }); else kit.button('chant54', null); }
+    /* (15 Dec 2026, the tree fight's own picture: full, it stood 90 px across in the MIDDLE of the screen, on the path its hair
+       runs along: "a minigame panel never covers what it asks the player to watch" (v18.0). It is now one of the engine's
+       round buttons in the right column from the moment anything has gathered: its ring fills as the chant gathers (the
+       button's own `wait`), it says why while it is not full (`locked`), and it beats when it is. The gauge once drawn
+       at the screen's foot is gone with it: one thing in one place) */
+    function chantBtn() { if (!kit || !kit.button) return;
+      const k = RG.on && !RG.ended && !RG.failed ? Math.round(rg01(RG.chant) * 20) / 20 : -1;
+      if (k === RG.chantShown) return; RG.chantShown = k;
+      if (k < 0.05) { kit.button('chant54', null); return; }
+      kit.button('chant54', { label: k >= 1 ? W.rgChantBtn : W.rgChantLbl, key: 'KeyC', down: true, wait: 1 - k, pulse: k >= 1, locked: k >= 1 ? null : W.rgChantNot, onPress: () => chantAloud() }); }
     function chantAloud() { if (!RG.on || RG.ended || RG.failed || RG.chant < 1) return;
       RG.chant = 0; chantBtn();
       for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
@@ -9289,7 +9297,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          GATHERING at the screen's foot until its button stands in the middle */
       { const ob = rgObjBox(), top = ob ? ob + 10 * hk : Hh * (Hh > Ww ? 0.22 : 0.28), nerve = RG.nerve, broken = RG.broken, pw = Math.min(236, Ww * 0.6 / hk);
         L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: scaled((g) => H54.nine(g, 0, 0, { nerve, broken, t: T, w: pw, label: W.rgNine })) });
-        if (RG.chant > 0.01 && RG.chant < 1) { const k = RG.chant; L.push({ sx: 0.5, sy: 0.915, r: 17 * hk, draw: scaled((g, r) => H54.chant(g, 0, 0, r, k, T, W.rgChantLbl)) }); } }
+        /* (the chant's gauge is the engine's own button now: chantBtn) */ }
       if (RG.boss) bossMarks(L);
       /* HIS BREATH: five beads of gold over the hold; the next one seen coming back while his eyes are down */
       if (Hd) { const n = RG.breath, part = RG.held && RG.breath < RW.breath ? RG.refT / RW.refill : 0;
