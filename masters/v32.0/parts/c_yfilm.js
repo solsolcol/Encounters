@@ -431,7 +431,7 @@
        right there." ... "It's not sitting anymore." The scream; a phone drops, its beam spinning on the road; they run. He
        goes after them fast, shouting to walk; ahead, in the dark, Uncle Benny goes down hard and Jason stops for him. The
        beams are light drawn as light (cones of a cold white, added to the picture), never a lamp: v9.4 */
-    const DBM = { made: false, list: [], phone: null };
+    const DBM = { made: false, list: [], lens: [], phone: null };
     function beamsMake() {
       if (DBM.made) return; DBM.made = true;
       const geo = new THREE.ConeGeometry(0.85, 9, 18, 1, true); geo.translate(0, -4.5, 0); owned.push(geo);
@@ -446,7 +446,22 @@
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }); mats.push(m); return m; };
       for (let i = 0; i < 10; i++) { const m = beamMat();
         const mesh = new THREE.Mesh(i === 9 ? short : geo, m); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 6; world.add(mesh); DBM.list.push(mesh); }
+      /* each torch's own lens: the bright point at the hand that holds it, where its beam starts (a torch at night is seen as its
+         lens; the hand round it goes unseen in the glare) */
+      for (let i = 0; i < 10; i++) { const m = new THREE.SpriteMaterial({ map: glowTex, color: 0xeef4ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+        m.toneMapped = false; mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 7; world.add(sp); DBM.lens.push(sp); }
     }
+    /* (build 78's picture: each beam began 30 cm in front of the chest at shoulder height, so from his eyes it came out of a man's
+       ear, a light out of his head. A torch is in a hand: each beam starts at that one's right hand as the take holds it, a
+       little past the wrist, where the torch's lens is) */
+    const _hR = new THREE.Vector3();
+    function handROf(P, q) {
+      if (P && P.ready && P.bone && P.group && P.group.visible) {
+        if (!P.handR) for (const n in P.bone) if (/^(mixamorig:?)?RightHand$/.test(n)) P.handR = P.bone[n];
+        if (P.handR) { P.group.updateWorldMatrix(true, true); P.handR.getWorldPosition(_hR); return [_hR.x, _hR.y - 0.07, _hR.z]; } }
+      return [q.x + Math.cos(q.ry) * 0.25, 0.92, q.z - Math.sin(q.ry) * 0.25];
+    }
+    function lensAt(i, at, op) { const L = DBM.lens[i]; if (!L) return; L.visible = op > 0.002; if (!L.visible) return; L.position.set(at[0], at[1], at[2]); L.scale.setScalar(0.16); L.material.opacity = Math.min(1, op * 9); }
     const _bmUp = new THREE.Vector3(0, -1, 0), _bmD = new THREE.Vector3();
     function beamAt(mesh, from, to, op) {
       mesh.visible = op > 0.002; if (!mesh.visible) return;
@@ -455,7 +470,7 @@
          the dark; at its torch and its middle it is a strong cold light now, fading to nothing at its far end and its edges) */
       mesh.quaternion.setFromUnitVectors(_bmUp, _bmD); mesh.material.uniforms.uOp.value = op * 12;
     }
-    function beamsOff() { for (const m of DBM.list) m.visible = false; }
+    function beamsOff() { for (const m of DBM.list) m.visible = false; for (const L of DBM.lens) L.visible = false; }
     function picEndD(T) {
       WLK.ft = 0; beamsMake();
       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
@@ -506,8 +521,8 @@
           const k = smo(c01((t - T.beams) / 0.5)), panic = c01((t - T.rs54D1) / 0.4), cp = crownPt();
           others.forEach((n, i) => { const q = spot(n), M = DBM.list[i]; if (!M) return;
             const sw = 0.6 * Math.sin(t * 1.3 + i * 1.7) + panic * 3.5 * Math.sin(t * 7 + i), to = [cp[0] + sw, cp[1] - 2 + Math.cos(t * 0.9 + i) * 0.8, cp[2] + sw * 0.6];
-            const from = [q.x + Math.sin(q.ry) * 0.3, 1.35, q.z + Math.cos(q.ry) * 0.3], off = n === 'rose' ? panic : panic * c01((t - tRun - 0.15 * i) / 0.6);
-            beamAt(M, from, to, 0.075 * k * (1 - off)); });
+            const from = handROf(cast[n], q), off = n === 'rose' ? panic : panic * c01((t - tRun - 0.15 * i) / 0.6), op = 0.075 * k * (1 - off);
+            beamAt(M, from, to, op); lensAt(i, from, op); });
           /* (his own, the tenth, from under the lens) */
           camera.getWorldPosition(_fvC); { const M = DBM.list[8]; if (M) beamAt(M, [_fvC.x + 0.25, _fvC.y - 0.35, _fvC.z], [cp[0], cp[1] - 1.5, cp[2]], 0.05 * k * (1 - panic)); }
           { const M = DBM.list[9], q = spot('rose'), sp = c01((t - T.rs54D1 - 0.25) / 0.3); if (M) { const w = 9 * Math.exp(-(t - T.rs54D1) * 0.9) * (t - T.rs54D1);

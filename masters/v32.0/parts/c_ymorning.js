@@ -33,16 +33,20 @@
       /* THE STREAM: a strip of falling water, turned to the lens round its own upright, its picture running down. (Build 77's
          picture: a pale even bar beside the railing's post, read as a strip of glass, not water.) Water poured from a bowl's
          lip is a narrow column, clear in its body, darker at its two edges where it bends the light behind it, with bright
-         threads of light running down its middle: so it reads against light and dark alike */
+         threads of light running down its middle: so it reads against light and dark alike. (Build 78's: bright in its middle
+         and dark at both edges, evenly all the way down, it read as a chrome pipe standing on his head. Water is clear: the
+         room shows through it; what is seen of it is a few thin bright lines and thinner darker ones, each wavering down it,
+         and its edges never straight) */
       const sT = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d');
         let sd = 31; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
         const body = x.createLinearGradient(0, 0, 64, 0);
-        for (const [u, col] of [[0, 'rgba(70,95,120,0)'], [0.14, 'rgba(70,95,120,0.42)'], [0.3, 'rgba(205,224,240,0.5)'], [0.5, 'rgba(240,248,255,0.62)'],
-                                [0.7, 'rgba(205,224,240,0.5)'], [0.86, 'rgba(70,95,120,0.42)'], [1, 'rgba(70,95,120,0)']]) body.addColorStop(u, col);
+        for (const [u, col] of [[0, 'rgba(225,238,250,0)'], [0.2, 'rgba(225,238,250,0.1)'], [0.5, 'rgba(235,244,252,0.16)'], [0.8, 'rgba(225,238,250,0.1)'], [1, 'rgba(225,238,250,0)']]) body.addColorStop(u, col);
         x.fillStyle = body; x.fillRect(0, 0, 64, 256);
-        for (let i = 0; i < 20; i++) { const cx = 18 + rnd() * 28, w = 0.6 + rnd() * 1.6, a = 0.45 + rnd() * 0.5; const gr = x.createLinearGradient(cx - w, 0, cx + w, 0);
-          gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,' + a.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-          x.fillStyle = gr; const y0 = rnd() * 256, len = 40 + rnd() * 170; x.fillRect(cx - w, y0, 2 * w, len); x.fillRect(cx - w, y0 - 256, 2 * w, len); }
+        /* a wavering line down the strip (wrapping top to bottom), `w` wide */
+        const line = (cx, amp, per, ph, w, col) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.beginPath();
+          for (let y = -4; y <= 260; y += 4) { const xx = cx + amp * Math.sin((y / 256) * Math.PI * 2 * per + ph); if (y === -4) x.moveTo(xx, y); else x.lineTo(xx, y); } x.stroke(); };
+        for (let i = 0; i < 5; i++) line(14 + rnd() * 36, 2 + rnd() * 5, 1 + Math.floor(rnd() * 3), rnd() * 6.28, 0.8 + rnd() * 1.2, 'rgba(70,92,115,' + (0.18 + rnd() * 0.16).toFixed(2) + ')');
+        for (let i = 0; i < 7; i++) line(12 + rnd() * 40, 2 + rnd() * 6, 1 + Math.floor(rnd() * 3), rnd() * 6.28, 0.7 + rnd() * 1.6, 'rgba(255,255,255,' + (0.5 + rnd() * 0.45).toFixed(2) + ')');
         const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; return t; })();
       const sM = new THREE.MeshBasicMaterial({ map: sT, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }); sM.toneMapped = false; mats.push(sM);
       const stream = new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), sM); stream.name = 'the water poured'; stream.visible = false; stream.renderOrder = 6; g.add(stream);
@@ -120,7 +124,9 @@
       /* (build 77's close shot, from the room's side of the doorway: Ryan, the one with the fever, behind the door frame but for
          a sliver of his shirt, and half the picture bare wall. Square on to the opening now, from inside: Lily at its left,
          Ryan at its right a half step behind her, both whole in it, the others behind them in the corridor) */
-      door:   { lily: [HX - 3.97, -2.86, 0.05], ryan: [HX - 3.62, -3.06, -0.08], rose: [HX - 4.02, -3.45, 0.2], meiling: [HX - 3.78, -3.85, 0.1], benny: [HX - 3.5, -3.95, -0.2] },
+      /* (build 78's D: Mei Ling's smile, her model's own face, between Lily's head and Ryan's the morning after the night that
+         went wrong: the ones behind stand behind the two who matter, Mei Ling behind Ryan, Rose behind Lily, Benny at the frame) */
+      door:   { lily: [HX - 3.97, -2.86, 0.05], ryan: [HX - 3.62, -3.06, -0.08], rose: [HX - 4.05, -3.5, 0.2], meiling: [HX - 3.6, -3.95, 0.1], benny: [HX - 3.4, -3.8, -0.2] },
       inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.05, -1.4, 0.9], meiling: [HX - 4.1, -0.9, 1.2], benny: [HX - 2.6, -1.6, 0.2] },
       watch:  { lily: [HX + 0.55, 2.05, -0.15], rose: [HX - 0.6, 1.95, 0.2], meiling: [HX + 1.4, 1.9, -0.5], benny: [HX - 1.3, 1.8, 0.4] },
       stool:  [HX - 0.25, 3.42, Math.PI / 2]
@@ -202,6 +208,8 @@
     }
     function morningFrame(k, T, t) {
       morningTorch(true);
+      /* (the bowl is taken from his altar out to Ryan: build 78's pour had it still full on the altar behind him) */
+      if (things.mrnBowl) things.mrnBowl.visible = t < T.balcony - 0.05;
       MRN.flame.visible = true; MRN.flame.position.set(MRN.FLAME[0] + 0.0012 * Math.sin(t * 23.0), MRN.FLAME[1], MRN.FLAME[2]);
       MRN.flame.scale.set(0.02, 0.042 * (1 + 0.1 * Math.sin(t * 17.3) + 0.05 * Math.sin(t * 31.7)), 1);
       const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;
@@ -249,8 +257,8 @@
       const DIP = [head[0] + 0.16, head[1] + 0.27, head[2] - 0.08];
       if (pouring) { const tip = smo(c01((u + 0.12) / 0.3)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(DIP[0], DIP[1], DIP[2]); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
       const flow = pouring ? c01(u / 0.12) * c01((1.05 - u) / 0.12) : 0;
-      M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.85 * flow;
-      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.005; M0.stream.position.set(head[0], (top + bot) / 2, head[2]); M0.stream.scale.set((0.024 + 0.01 * flow) * (1 + 0.08 * Math.sin(t * 13.0)), top - bot, 1);
+      M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.9 * flow;
+      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.005; M0.stream.position.set(head[0] + 0.004 * Math.sin(t * 7.0), (top + bot) / 2, head[2]); M0.stream.scale.set((0.017 + 0.006 * flow) * (1 + 0.12 * Math.sin(t * 13.0)), top - bot, 1);
         camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
       M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
         d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;
@@ -270,7 +278,7 @@
     }
     function morningOff() {
       MRN.stool.visible = false; MRN.dipper.visible = false; MRN.stream.visible = false; MRN.wet.visible = false; for (const d of MRN.drops) d.sp.visible = false;
-      for (const r of MRN.runs) r.sp.visible = false; MRN.flame.visible = false; morningTorch(false);
+      for (const r of MRN.runs) r.sp.visible = false; MRN.flame.visible = false; morningTorch(false); if (things.mrnBowl) things.mrnBowl.visible = true;
       if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = 0; if (things.hisDoorSolid) things.hisDoorSolid.position.y = 1.05;
       if (things.balconySlide) things.balconySlide.position.x = 0;
     }

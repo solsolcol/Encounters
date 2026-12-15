@@ -905,6 +905,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const scaled = (fn) => (g, x, y, r, w, h) => { g.save(); g.translate(x, y); g.scale(hk, hk); fn(g, r / hk, w, h); g.restore(); };
       /* EVERY MARK IS DRAWN BY THE GAME'S OWN HAND (c_zhud.js; his R41): the seam only says where each stands.
          THE TREE'S LOOK first, under all the rest: its regard coming down from the top of his sight */
+      /* HIS LIDS while his eyes are down, under everything else of the game's own (c_zhud.js lids) */
+      if (RG.downK > 0.004) { const dk = rgEase(RG.downK); L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => H54.lids(g, w, h, { k: dk, t: T }) }); }
       if (RG.look) { const K = RG.look, st = K.st, u = st === 'warn' ? rg01((T - K.t0) / K.warn) : st === 'held' ? rg01((T - K.t1) / RN.lookHold) : rg01((T - K.t1) / 0.9);
         L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => H54.look(g, w, h, { st, u, t: T }) }); }
       /* THE RING ON EACH GHOST: pale while it only stands or hangs, amber as it comes, red and closing as it strikes.
@@ -1263,7 +1265,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (let i = 0; i < BN.strands; i++) { const an = i * 1.26 + 0.4;
         RB.strands.push({ i, ember: emberOf(), halo: haloOf(), on: haloOf(), puffs: puffsOf(15), a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 }); }
       /* (its second part: smoke dropped out of the crown to the ground, crawling along it under its ember) */
-      for (let i = 0; i < 6; i++) RB.runners.push({ i, ember: emberOf(), halo: haloOf(), puffs: puffsOf(10), on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 });
+      /* (build 74's pictures: on the dark path a runner was a ring with almost nothing in it. Under each, the path lit red by
+         it: a soft red stain on the ground going with its ember, so what crawls at him is seen on the path) */
+      const stainOf = () => { const m = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xc4301c, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+        m.toneMapped = false; mats.push(m); const q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); owned.push(q.geometry);
+        q.rotation.x = -Math.PI / 2; q.renderOrder = 3; q.visible = false; g.add(q); return q; };
+      for (let i = 0; i < 6; i++) RB.runners.push({ i, ember: emberOf(), halo: haloOf(), stain: stainOf(), puffs: puffsOf(10), on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 });
       /* HIS TORCH, FALLEN AT HIS FEET (R57's picture: a pool of white light on the path with nothing to cast it, which read as
          part of the white hold): Chad's own flashlight of episode 2 chapter 3 (the torch the player picked up there: `reuse`)
          lying on the path by his right foot, still on, its lens toward the tree's roots ahead of him; the pool its beam lays on
@@ -1343,7 +1350,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        trail of smoke above it), then the ember at its head creeping on along the ground, its smoke low on the ground behind
        it, curling up a little; burnt by his breath, it swells and lifts and is gone in half a second */
     const FALL = { top: 12.5, secs: 0.35 };
-    function runnerHide(Q) { Q.ember.visible = false; Q.ember.material.opacity = 0; Q.halo.visible = false; Q.halo.material.opacity = 0; for (const p of Q.puffs) { p.sp.visible = false; p.sp.material.opacity = 0; } }
+    function runnerHide(Q) { Q.stain.visible = false; Q.stain.material.opacity = 0; Q.ember.visible = false; Q.ember.material.opacity = 0; Q.halo.visible = false; Q.halo.material.opacity = 0; for (const p of Q.puffs) { p.sp.visible = false; p.sp.material.opacity = 0; } }
     function runnerLay(Q) {
       const burn = Q.burn > 0 ? rg01((RG.t - Q.burn) / 0.5) : 0, vis = Q.on || (Q.burn > 0 && burn < 1);
       if (!vis) { runnerHide(Q); return; }
@@ -1351,9 +1358,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       E.visible = true;
       if (fall < 1 && Q.on) { const r0 = runnerAt(Q, 0), f = fall * fall, y = FALL.top + (0.2 - FALL.top) * f;
         E.position.set(r0[0], y, r0[1]); E.material.opacity = 0.95; E.scale.setScalar(0.16); haloSet(Q.halo, E, 1, 0.7);
+        Q.stain.visible = true; Q.stain.position.set(r0[0], 0.025, r0[1]); Q.stain.scale.setScalar(0.5 + 0.7 * f); Q.stain.material.opacity = 0.5 * f;
         Q.puffs.forEach((p, j) => { if (j > 3) { p.sp.visible = false; return; } puffSet(p, r0[0], y + 0.35 * (j + 1), r0[1], (0.14 + 0.05 * j) * p.sz, 0.5 - 0.1 * j, T); });
         return; }
       const fl = burn < 0.25 ? 1 + 3 * burn : (1 - burn) * 2.33;
+      Q.stain.visible = true; Q.stain.position.set(Q.tip[0], 0.025, Q.tip[2]); Q.stain.scale.setScalar((1.2 + 0.12 * Math.sin(T * 3 + Q.i)) * (1 + 0.8 * burn)); Q.stain.material.opacity = 0.55 * k;
       E.position.set(Q.tip[0], 0.16, Q.tip[2]); E.material.opacity = Math.min(1, 0.9 * fl); E.scale.setScalar((0.15 + 0.02 * Math.sin(T * 9 + Q.i)) * (1 + burn)); haloSet(Q.halo, E, k, 0.75 * (1 + burn));
       Q.puffs.forEach((p, j) => { const u = Q.u - (j + 1) * 0.028; if (u <= 0) { p.sp.visible = false; return; }
         const P = runnerAt(Q, u), f = (j + 1) / Q.puffs.length, cur = T * 1.3 + p.ph * 6.28;

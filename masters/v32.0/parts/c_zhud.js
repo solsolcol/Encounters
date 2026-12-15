@@ -156,5 +156,25 @@
         g.fillStyle = rd; g.fillRect(0, 0, W, H * (seen ? 0.18 : 0.07));
         g.restore();
       }
-      return { reticle, nine, breath, edge, chant, look, GOLD, AMBER, RED, PALE };
+      /* ---- HIS EYES DOWN (build 74's picture: the whole screen one flat pale-gold field, the path his torch lit at his feet
+         and nothing else, read as a filter laid over the game). His lids come down: the top and the foot of his sight close
+         in toward its middle, dark; the path at his feet is seen between them, dimmed; and at the foot, faint and breathing,
+         the gold of his own breath as he chants (gold is his breath here: his R57 rule) */
+      function lids(g, W, H, o) {
+        const k = c01(o.k); if (k <= 0.002) return;
+        g.save();
+        const top = H * 0.34 * k, bot = H * 0.26 * k, soft = H * 0.12;
+        let gr = g.createLinearGradient(0, 0, 0, top + soft);
+        gr.addColorStop(0, 'rgba(4,3,2,' + (0.95 * k).toFixed(3) + ')'); gr.addColorStop(top / (top + soft), 'rgba(4,3,2,' + (0.8 * k).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(4,3,2,0)');
+        g.fillStyle = gr; g.fillRect(0, 0, W, top + soft);
+        gr = g.createLinearGradient(0, H, 0, H - bot - soft);
+        gr.addColorStop(0, 'rgba(4,3,2,' + (0.95 * k).toFixed(3) + ')'); gr.addColorStop(bot / (bot + soft), 'rgba(4,3,2,' + (0.8 * k).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(4,3,2,0)');
+        g.fillStyle = gr; g.fillRect(0, H - bot - soft, W, bot + soft);
+        g.fillStyle = 'rgba(6,4,2,' + (0.38 * k).toFixed(3) + ')'; g.fillRect(0, 0, W, H);
+        const b = 0.5 + 0.5 * Math.sin((o.t || 0) * 2.2), gg = g.createRadialGradient(W / 2, H * 1.04, 0, W / 2, H * 1.04, H * 0.4);
+        gg.addColorStop(0, rgba(GOLD, (0.24 * k * (0.7 + 0.3 * b)).toFixed(3))); gg.addColorStop(1, rgba(GOLD, 0));
+        g.fillStyle = gg; g.fillRect(0, H * 0.6, W, H * 0.4);
+        g.restore();
+      }
+      return { reticle, nine, breath, edge, chant, look, lids, GOLD, AMBER, RED, PALE };
     })();
