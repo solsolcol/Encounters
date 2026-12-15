@@ -1,0 +1,50 @@
+/* e5c4end.mjs (v32.0, 15 Dec 2026: the tracker's M7, CP7.6 to CP7.8) ENDINGS B, C AND D PHOTOGRAPHED AS THEY PLAY. From a
+   fresh ?ch=e5c4 (no save read or written): play; the chapter's own setPhase('turn') to the question (THE TURN's film waited
+   through); the answer (END=B|C|D) clicked as a player clicks it; each beat photographed when the film's clock reaches its
+   mark (the clocks are the chapter's own: stage.dbg.clocks.end()), then the card. A desktop's 1280 x 800, or PHONE=1 a
+   phone's 390 x 844 at two pixels a point. Every page error counted. (Ending A, whose walk is played, is e5c4endA.mjs.)
+     ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium END=B OUT=<dir> [PHONE=1] sh tools/bslot.sh node tools/probes/e5c4end.mjs */
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+const K = process.env.END || 'B', OUT = process.env.OUT || '/tmp/e5c4end' + K; fs.mkdirSync(OUT, { recursive: true });
+const PHONE = !!process.env.PHONE;
+/* each ending's beats: [picture, the clock's mark, seconds after it] */
+const BEATS = {
+  B: [['01-under-the-tree', 0, 1.2], ['02-round-him', 'go', 2.3], ['03-his-face-chant', 'chant', 1.2], ['04-the-breath', 'blow', 0.45], ['05-brother', 'ry54B1', 0.8],
+      ['06-past-him', 'ring', 0.9], ['07-rose', 'rs54B1', 0.6], ['08-the-ring', 'zv54B3', 1.2], ['09-eyes-down', 'zv54B4', 0.8], ['10-walk', 'walk', 1.5], ['11-village', 'village', 1.0],
+      ['12-morning', 'morning', 2.0], ['13-balcony', 'balcony', 2.0]],
+  C: [['01-under-the-tree', 0, 1.2], ['02-up-to-him', 'go', 2.0], ['03-what-he-sees', 'ry54C1', 0.8], ['04-jason', 'js54C1', 0.9], ['05-his-head', 'ry54C2', 2.6],
+      ['06-the-branches', 'up', 0.75], ['07-pulled-down', 'up', 1.6], ['08-looking-at-me', 'ry54C3', 0.6], ['09-eyes-down', 'zv54C3', 0.9], ['10-walk', 'walk', 1.5], ['11-village', 'village', 1.0],
+      ['12-morning', 'morning', 2.0], ['13-balcony', 'balcony', 2.0]],
+  D: [['01-under-the-tree', 0, 1.2], ['02-the-group', 'zv54D1', 0.8], ['03-beams', 'beams', 1.0], ['04-beams-up', 'beams', 1.8], ['05-jason', 'js54D1', 0.5], ['06-ryan', 'ry54D1', 0.6],
+      ['07-not-sitting', 'ry54D2', 0.9], ['08-scream', 'rs54D1', 0.5], ['09-run', 'zv54D2', 1.2], ['10-benny', 'js54D2', 0.6], ['11-village', 'village', 1.0], ['12-morning', 'morning', 2.0]]
+};
+const b = await chromium.launch(LAUNCH);
+const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
+const p = await ctx.newPage(); const errs = [];
+p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+p.on('console', m => { if (m.type() === 'error' || /e5c4/.test(m.text())) errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); });
+const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const shot = async (n) => { await p.screenshot({ path: OUT + '/' + n + '.png' }); log('shot', n, JSON.stringify(await p.evaluate(() => { const E = window.__enc; return { st: E.getState(), t: E.cine && E.cine.active() ? +E.cine.t().toFixed(2) : null }; }).catch(() => ({})))); };
+const done = async (why) => { log(why); console.log('ERRORS', errs.length, JSON.stringify(errs.slice(0, 30))); await b.close(); process.exit(errs.length ? 1 : 0); };
+const untilT = (t) => p.waitForFunction((t) => { const E = window.__enc; return E.getState() !== 'cine' || (E.cine.active() && E.cine.t() >= t); }, t, { timeout: 600000, polling: 200 });
+
+await p.goto(PAGE + '?ch=e5c4', { waitUntil: 'load', timeout: 300000 });
+await p.waitForFunction(() => !!window.__enc, null, { timeout: 900000 });
+await p.evaluate(() => document.getElementById('startBtn').click());
+await toPlay(p, 900000);
+await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
+const CK = await p.evaluate((K) => window.__enc.stage.dbg.clocks.end()[K], K);
+log('clock', K, JSON.stringify(Object.fromEntries(Object.entries(CK).filter(([k]) => !/^(zv|ry|js|ly|ds|bn|rs|ml)54/.test(k)))));
+await p.evaluate(() => window.__enc.stage.setPhase('turn'));
+await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 900000, polling: 300 });
+await sleep(1200);
+const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
+if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
+await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 120000, polling: 300 });
+for (const [name, mark, off] of BEATS[K]) { const t = (mark === 0 ? 0 : CK[mark]) + off; if (!(t >= 0)) { log('no mark', mark); continue; } await untilT(t); if (await p.evaluate(() => window.__enc.getState()) !== 'cine') break; await shot(name); }
+await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 900000, polling: 500 }).catch(() => {});
+await sleep(2500); await shot('99-card');
+await done('end');
