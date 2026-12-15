@@ -2172,5 +2172,171 @@
    "stability": 0.8,
    "similarity": 0.9
   }
+ },
+ "zv54u1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Ugh!",
+  "say": "Ugh!"
+ },
+ "zv54u2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Agh!",
+  "say": "Agh!"
+ },
+ "zv54u3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Hnngh!",
+  "say": "Hnngh!"
+ },
+ "zv54u4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Aagh... ugh.",
+  "say": "Aagh... ugh."
+ },
+ "zv54u5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[startled] Hah!",
+  "say": "Hah!"
+ },
+ "zv54u6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[startled] Ah!",
+  "say": "Ah!"
+ },
+ "zv54u7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in agony] Aaaghh... nnnghh...",
+  "say": "Aaaghh... nnnghh..."
+ },
+ "zv54u8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in agony] Ohh... ugh...",
+  "say": "Ohh... ugh..."
+ },
+ "ml54c1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[screaming] Aaah!",
+  "say": "Aaah!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "ml54c2": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[terrified] No, no, no!",
+  "say": "No, no, no!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "bn54c1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[shocked] Aiyoh!",
+  "say": "Aiyoh!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "bn54c2": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[shocked] Wah!",
+  "say": "Wah!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "rs54c1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[shocked] Aiyah!",
+  "say": "Aiyah!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "rs54c2": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[terrified] Aiyoh, aiyoh!",
+  "say": "Aiyoh, aiyoh!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "js54c1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[shocked] Wah lau!",
+  "say": "Wah lau!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "js54c2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[terrified] Oi, oi, oi!",
+  "say": "Oi, oi, oi!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "ly54c1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[terrified] Amituofo!",
+  "say": "Amituofo!",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
+ },
+ "ds54c1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[terrified] Oh no. Oh no.",
+  "say": "Oh no. Oh no.",
+  "settings": {
+   "stability": 0.5,
+   "similarity": 0.9
+  }
  }
 }

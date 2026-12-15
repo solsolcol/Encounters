@@ -2721,6 +2721,150 @@
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
       "text": "I'm okay. I just want to look a bit more."
+    },
+    {
+      "key": "zv54u1",
+      "who": "zv",
+      "at": "game",
+      "pool": "ugh",
+      "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
+      "text": "Ugh!"
+    },
+    {
+      "key": "zv54u2",
+      "who": "zv",
+      "at": "game",
+      "pool": "ugh",
+      "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
+      "text": "Agh!"
+    },
+    {
+      "key": "zv54u3",
+      "who": "zv",
+      "at": "game",
+      "pool": "ugh",
+      "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
+      "text": "Hnngh!"
+    },
+    {
+      "key": "zv54u4",
+      "who": "zv",
+      "at": "game",
+      "pool": "ugh",
+      "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
+      "text": "Aagh... ugh."
+    },
+    {
+      "key": "zv54u5",
+      "who": "zv",
+      "at": "game",
+      "pool": "gasp",
+      "where": "the way back's game: his gasp as the tree's look lands on him (a sound, no caption) (mine)",
+      "text": "Hah!"
+    },
+    {
+      "key": "zv54u6",
+      "who": "zv",
+      "at": "game",
+      "pool": "gasp",
+      "where": "the way back's game: his gasp as the tree's look lands on him (a sound, no caption) (mine)",
+      "text": "Ah!"
+    },
+    {
+      "key": "zv54u7",
+      "who": "zv",
+      "at": "game",
+      "pool": "faint",
+      "where": "the way back's game: his groan as his Sanity runs out and he goes down (a sound under the engine's own faint; e5c3's R41: \"as he faints there should maybe be a groaning voice\") (mine)",
+      "text": "Aaaghh... nnnghh..."
+    },
+    {
+      "key": "zv54u8",
+      "who": "zv",
+      "at": "game",
+      "pool": "faint",
+      "where": "the way back's game: his groan as his Sanity runs out and he goes down (a sound under the engine's own faint; e5c3's R41: \"as he faints there should maybe be a groaning voice\") (mine)",
+      "text": "Ohh... ugh..."
+    },
+    {
+      "key": "ml54c1",
+      "who": "ml",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Aaah!"
+    },
+    {
+      "key": "ml54c2",
+      "who": "ml",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "No, no, no!"
+    },
+    {
+      "key": "bn54c1",
+      "who": "bn",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Aiyoh!"
+    },
+    {
+      "key": "bn54c2",
+      "who": "bn",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Wah!"
+    },
+    {
+      "key": "rs54c1",
+      "who": "rs",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Aiyah!"
+    },
+    {
+      "key": "rs54c2",
+      "who": "rs",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Aiyoh, aiyoh!"
+    },
+    {
+      "key": "js54c1",
+      "who": "js",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Wah lau!"
+    },
+    {
+      "key": "js54c2",
+      "who": "js",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Oi, oi, oi!"
+    },
+    {
+      "key": "ly54c1",
+      "who": "ly",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Amituofo!"
+    },
+    {
+      "key": "ds54c1",
+      "who": "ds",
+      "at": "game",
+      "pool": "scream",
+      "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
+      "text": "Oh no. Oh no."
     }
   ]
 }
