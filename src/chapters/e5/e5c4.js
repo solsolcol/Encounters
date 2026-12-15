@@ -555,7 +555,15 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx54: SND54), so a beat never waits on a sound that is not there */
-  const U54_SOUNDS = [];
+  /* (15 Dec 2026: the game's first batch, masters/v32.0/sound/picks.json: 36 effects and the four places' beds. The music and
+     the voices are not made yet: their names are not here, and their cues play nothing until they are) */
+  const U54_SOUNDS = [
+    'u54blow', 'u54blowb', 'u54breath', 'u54clear', 'u54refill', 'u54eyesdn', 'u54eyesup', 'u54scare', 'u54cold',
+    'u54seen', 'u54far', 'u54cleared', 'u54broke', 'u54cry', 'u54chantall', 'u54lampdie', 'u54creak', 'u54rustle',
+    'u54splash', 'u54knock', 'u54pochop', 'u54pocland', 'u54poctell', 'u54snap', 'u54march', 'u54whistle', 'u54pcry',
+    'u54swoop', 'u54plaugh', 'u54lady', 'u54look', 'u54lookoff', 'u54tight', 'u54down', 'u54hair', 'u54burn',
+    'u54broad', 'u54btree', 'u54bhill', 'u54bvillage',
+  ];
   const SND54 = new Set(U54_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 6). Read
      before build(): the numbers the chapter's data and every other part take from the place. Units metres, y up; a body at
@@ -3815,6 +3823,7 @@
       if (at === 'R') roadCull(_camW);                              // the road's far trees left undrawn (b_xroad.js)
       if (at === 'R') lampsTick();                                  // the lamp that flickers
       if (typeof nightTick === 'function') nightTick();             // the lamps' light on the nine (c_cast.js: the night on the living)
+      if (typeof spiritKeep === 'function') spiritKeep();           // a ghost's later body given its look as it lands (c_zgame.js)
       skyTick(_camW, at);                                           // the night's sky stands where the lens is (b_zzsky.js)
       if (at === 'R') hillTick(cam);                                // the board on the hill's fence answers his torch (b_yhill.js)
       if (at === 'R') villageTick(_camW);                           // the village's fans and its crossing's beacons (b_zvillage.js)
@@ -8650,6 +8659,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const m of [].concat(q.material)) out.push(m); }); return out; }
     /* (its paint made its own as the body lands, under the curtain: never at its first fade, in play) */
     for (const G of SOLDIERS.concat([PONTI, LADY])) { spiritMake(G); whenReady(G.P, () => { G.pm = ghostPaint(G); }); }
+    /* (a lighter or fuller body of a ghost's that lands after its first: given its look the frame it lands, under the
+       curtain, never at its first appearing in play, where the new paint's program would be built on screen (v14.15):
+       read on build 51, the soldier's far body stood unpainted until he was first sent. Run by the world's tick) */
+    function spiritKeep() { for (const G of SOLDIERS) spiritKeep1(G); spiritKeep1(PONTI); spiritKeep1(LADY); }
+    function spiritKeep1(G) { const P = G.P; if (!P || !P.ready || !P.model) return;
+      const n = P.model.children.length + (P.lv[0] ? 100 : 0) + (P.lv[2] ? 1000 : 0) + (P.lv[3] ? 10000 : 0); if (n === G.lvN) return; G.lvN = n;
+      G.pm = ghostPaint(G); const k = G.fade == null ? 1 : G.fade; for (const m of G.pm) m.opacity = k; }
     function ghostFade(G, k) { G.fade = k;
       if (G.P) { if (G.P.ready) { G.pm = ghostPaint(G); for (const m of G.pm) m.opacity = k; } return; }
       const m = G.g.userData.model; if (!m) return; m.traverse(q => { if (q.isMesh) for (const mm of [].concat(q.material)) mm.opacity = k; }); }
@@ -8777,7 +8793,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       burstAt(p, hit ? Math.max(2.3, far * 0.16) : 1.1, hit ? 0.5 : 0.3, [0, 0.4, 0]);
       /* (a far one: the breath is SEEN going out to it, a run of gold down its line) */
       if (far > 7) for (let m = 4; m < far - 1.5; m += 4) RG.fx.push({ at: RG.t + m * 0.004, p: [o[0] + d[0] * m, o[1] - 0.12 + d[1] * m, o[2] + d[2] * m], size: 0.8, life: 0.22 });
-      sfx54('u54breath', 0.9, 0); RG.tapT = RG.t;
+      /* (his breath on the road: its two takes in turn and never at the same pitch twice running, by a count of its own,
+         so nothing is drawn from the game's stream for a sound: v6.15) */
+      { const n = RG.blowN = (RG.blowN || 0) + 1; sfx54(n % 2 ? 'u54blow' : 'u54blowb', 0.9, 0, BLOW_RATE[n % BLOW_RATE.length]); } RG.tapT = RG.t;
       if (!hit) { RG.misses++; RG.streak = 0; return; }
       const perfect = ghStriking(hit);
       /* what a breath does to each: the pocong and a soldier go at once; the pontianak is turned back by the first and
@@ -8791,9 +8809,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (a PERFECT is a held instant: the game's clock at a third for a breath: R33) */
       if (perfect) { RG.perfects++; if (kit && kit.railsSlow) { kit.railsSlow(0.3, { secs: 0.05 }); RG.slowT = RG.t + 0.14; } }
       if (kit && kit.buzz) kit.buzz(perfect ? [20, 30, 60] : [25]);
-      sfx54(gone ? 'u54pocback' : 'u54reel', 0.85, 0);
+      /* (the breath lands: one thrown back, whole; one only turned or pushed, lighter and higher; heard from its side) */
+      { const hp = hit.at || p, pan = panTo(hp[0], hp[2]); if (gone) sfx54('u54clear', 0.85, pan); else sfx54('u54clear', 0.6, pan, 1.22); }
       if (perfect && kit && kit.pop) kit.pop(W.rgPerfect, { at: [p[0], p[1] + 0.5, p[2]], tone: 'gold', secs: 0.9, key: 'perf54' });
     }
+    const BLOW_RATE = [1, 1.05, 0.96, 1.02, 0.94];
     let rgSaidAt = -9;
     function rgSay(text, key) { if (kit && kit.pop && RG.t - rgSaidAt > 1.6) { rgSaidAt = RG.t; kit.pop(text, { screen: { sx: 0.5, sy: 0.6 }, tone: 'white', secs: 1.5, key }); } }
 
@@ -8951,12 +8971,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* (turned back or past him, she is out of sight; she comes again from somewhere else: high ahead on the road's side,
        round from behind over the bank, in over the road, or straight overhead: drawn, never the same twice running) */
     const PONTI_RE = [
-      (G) => { G.st = 'hang'; G.over = false; G.side = 1; },
+      (G) => { G.st = 'hang'; G.over = false; G.side = 1; sfx54('u54plaugh', 0.5, 0.4); },
       /* (her ways through the air keep to the road's side and under the crowns: the road trees stand on the bank's side
          and reach over the path from about 5 m up; a limb lay across her in the overhead pass's own picture, 15 Dec 2026) */
       (G) => { G.st = 'arc'; G.path = [[-5, 9, 6.5], [9, 8, 4.5], [8, 3.0, 3.2]]; G.dur = 2.0; },
       (G) => { G.st = 'arc'; G.path = [[2, 12.6, 6.5], [13, 6, 4.5], [7, -0.9, 3.0]]; G.dur = 2.2; },
-      (G) => { G.st = 'hang'; G.over = true; },
+      (G) => { G.st = 'hang'; G.over = true; sfx54('u54plaugh', 0.55, 0); },
     ];
     function pontiRe(G) { let k = Math.floor(rgRnd() * PONTI_RE.length); if (k === G.reLast) k = (k + 1) % PONTI_RE.length; G.reLast = k;
       G.t = 0; ghostFade(G, 1); PONTI_RE[k](G);
@@ -9213,8 +9233,15 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* the rings over what is coming, and his breath's five marks round the hold (the seam's canvas) */
     function rgMarks() {
       const L = RG.marks; L.length = 0;
-      const ex = yaw.position.x, ez = yaw.position.z, T = RG.t, Ww = innerWidth, Hh = innerHeight, hk = Math.max(0.82, Math.min(1.5, Math.min(Ww, Hh) / 390));
+      const ex = yaw.position.x, ez = yaw.position.z, T = RG.t, Ww = innerWidth, Hh = innerHeight;
+      /* THE GAME'S OWN HUD FOLLOWS THE ENGINE'S ONE SCALE (v30.0, R81 to R92): the number the engine itself wrote on the
+         page for its HUD (`--hudK` on the root's own style: absent at full size; main.js hudScaleSet), so the plate, the
+         marks and the beads are a squeezed page's size with everything else on it (a 384 x 650 page: three quarters;
+         its first picture had the plate at full size, wider than the objective over it). Never read from the hold
+         button's drawn size: it is drawn a little smaller while it is pressed, and the plate would twitch with it */
+      const S = kit.railsState(), Hd = S && S.holdAt, hk0 = parseFloat(document.documentElement.style.getPropertyValue('--hudK')), hk = hk0 > 0.3 && hk0 < 2 ? hk0 : 1;
       RG.hk = hk;
+      const scaled = (fn) => (g, x, y, r, w, h) => { g.save(); g.translate(x, y); g.scale(hk, hk); fn(g, r / hk, w, h); g.restore(); };
       /* EVERY MARK IS DRAWN BY THE GAME'S OWN HAND (c_zhud.js; his R41): the seam only says where each stands.
          THE TREE'S LOOK first, under all the rest: its regard coming down from the top of his sight */
       if (RG.look) { const K = RG.look, st = K.st, u = st === 'warn' ? rg01((T - K.t0) / K.warn) : st === 'held' ? rg01((T - K.t1) / RN.lookHold) : rg01((T - K.t1) / 0.9);
@@ -9231,18 +9258,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if ((u > 0 || !G.idle) && !ghSeen(G)) { const off = angN(Math.atan2(-(at[0] - ex), -(at[2] - ez)) - yaw.rotation.y), pv = Math.atan2(at[1] - RW.eye, Math.hypot(at[0] - ex, at[2] - ez)) - pitch.rotation.x;
           const vf = camera.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * camera.aspect), kx = Math.max(-1, Math.min(1, off / hf)), ky = Math.abs(off) > 1.6 ? 0 : Math.max(-1, Math.min(1, pv / vf));
           const sx = 0.5 - kx * 0.45, sy = 0.5 - ky * 0.43, ang = Math.atan2((sy - 0.5) * Hh, (sx - 0.5) * Ww), red = u > 0;
-          L.push({ sx, sy, r: 1, draw: (g, x, y) => H54.edge(g, x, y, ang, { red, t: T }) }); } }
+          L.push({ sx, sy, r: 1, draw: scaled((g) => H54.edge(g, 0, 0, ang, { red, t: T })) }); } }
       /* THE NINE AND THEIR NERVE: a plate of dark glass under the objective (placed by measure: 10 px under the
          objective's own box where it really stands, read each frame: on a phone that box is one line or two); THE CHANT
          GATHERING at the screen's foot until its button stands in the middle */
-      { const ob = rgObjBox(), top = ob ? ob + 10 : Hh * (Hh > Ww ? 0.22 : 0.28), nerve = RG.nerve, broken = RG.broken, pw = Math.min(236, Ww * 0.6);
-        L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: (g, x, y) => H54.nine(g, x, y, { nerve, broken, t: T, w: pw, label: W.rgNine }) });
-        if (RG.chant > 0.01 && RG.chant < 1) { const k = RG.chant; L.push({ sx: 0.5, sy: 0.915, r: 17, draw: (g, x, y, r) => H54.chant(g, x, y, r, k, T, W.rgChantLbl) }); } }
+      { const ob = rgObjBox(), top = ob ? ob + 10 * hk : Hh * (Hh > Ww ? 0.22 : 0.28), nerve = RG.nerve, broken = RG.broken, pw = Math.min(236, Ww * 0.6 / hk);
+        L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: scaled((g) => H54.nine(g, 0, 0, { nerve, broken, t: T, w: pw, label: W.rgNine })) });
+        if (RG.chant > 0.01 && RG.chant < 1) { const k = RG.chant; L.push({ sx: 0.5, sy: 0.915, r: 17 * hk, draw: scaled((g, r) => H54.chant(g, 0, 0, r, k, T, W.rgChantLbl)) }); } }
       if (RG.boss) bossMarks(L);
       /* HIS BREATH: five beads of gold over the hold; the next one seen coming back while his eyes are down */
-      const S = kit.railsState(), Hd = S && S.holdAt;
       if (Hd) { const n = RG.breath, part = RG.held && RG.breath < RW.breath ? RG.refT / RW.refill : 0;
-        L.push({ sx: Hd[0] / Ww, sy: Hd[1] / Hh, r: Hd[2], draw: (g, x, y, r) => H54.breath(g, x, y, r, { n, of: RW.breath, part, t: T }) }); }
+        L.push({ sx: Hd[0] / Ww, sy: Hd[1] / Hh, r: Hd[2], draw: scaled((g, r) => H54.breath(g, 0, 0, r, { n, of: RW.breath, part, t: T })) }); }
       kit.railsMarks(L);
     }
     /* ================================================================ THE ENTRANCES (the plan's 9.3.3b; his R38 to R40): each a

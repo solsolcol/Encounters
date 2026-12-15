@@ -69,7 +69,9 @@ for (const name of WANT) {
     if (t >= next) { const f = `${name}-${String(n++).padStart(2, '0')}`;
       /* (the game's clock held for the picture: it is of this instant, not of the one a slow box reaches while it is taken) */
       await p.evaluate(() => { window.__enc.stage.dbg.rails.freeze(true); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
-      await p.screenshot({ path: `${OUT}/${f}.png` }); await p.evaluate(() => window.__enc.stage.dbg.rails.freeze(false)); say({ shot: f, t: +t.toFixed(2), s: S.s, cam: S.cam, ghosts: S.ghosts.map(g => `${g.kind}:${g.st}:${g.gap}@${g.d}/${g.y}${g.ring > 0 ? ' RING ' + g.ring : ''}`) }); next += STEP; }
+      /* (read again now that it is held: on a slow box the game ran on between the first read and the hold, and a diving thing was metres nearer in its picture than in its line) */
+      const S1 = await snap();
+      await p.screenshot({ path: `${OUT}/${f}.png` }); await p.evaluate(() => window.__enc.stage.dbg.rails.freeze(false)); say({ shot: f, t: +(S1.t - t0).toFixed(2), s: S1.s, cam: S1.cam, ghosts: S1.ghosts.map(g => `${g.kind}:${g.st}:${g.gap}@${g.d}/${g.y}${g.ring > 0 ? ' RING ' + g.ring : ''}`) }); next += STEP; }
     if (t >= secs) break;
     await p.waitForTimeout(60);
   }

@@ -49,7 +49,7 @@ const look = () => p.evaluate(() => {
   const scr = (pt) => { if (!pt) return null; const v = [pt[0] - e[0], pt[1] - e[1], pt[2] - e[2]], z = v[0] * f[0] + v[1] * f[1] + v[2] * f[2]; if (z < 0.1) return null;
     return [((v[0] * rt[0] + v[1] * rt[1] + v[2] * rt[2]) / (z * tn * asp) * 0.5 + 0.5) * innerWidth, (-(v[0] * u[0] + v[1] * u[1] + v[2] * u[2]) / (z * tn) * 0.5 + 0.5) * innerHeight]; };
   return { on: r.on, t: r.t, held: r.held, hold: r.holdAt, breath: g.breath, down: g.down, clears: g.clears, hits: g.hits, through: g.through, misses: g.misses, taps: g.taps, s: g.s, wave: g.wave,
-           stg: g.stg, nerve: g.nerve, broken: g.broken, chant: g.chant, look: g.look, failed: g.failed, ranks: g.ranks, perfects: g.perfects,
+           stg: g.stg, nerve: g.nerve, broken: g.broken, chant: g.chant, look: g.look, failed: g.failed, ranks: g.ranks, perfects: g.perfects, phase: i.phase,
            sanity: E.stats && typeof E.stats === 'object' ? E.stats.sanity : null, state: E.getState(),
            ghosts: g.ghosts.map(q => ({ kind: q[0], st: q[1], gap: q[2], ring: q[7], in: q[8], id: q[9], xy: scr(q[6]) })) }; });
 const OPEN = { pocong: ['come', 'tell', 'strike', 'lie', 'situp', 'rise', 'lower', 'stand', 'hangUp', 'fall', 'cross', 'vault'], soldier: ['rank', 'march', 'halt', 'charge', 'grab', 'stand', 'mark'], pontianak: ['hang', 'dive', 'perch', 'arc'], redlady: ['stand', 'tell', 'strike'] };
@@ -86,7 +86,13 @@ for (let n = 0; n < 60000 && S.on; n++) {
   const ready = (q) => q && S.t - q.since >= REACT;
   let want = null;                                     // 'tap' a ghost, or hold / let go his eyes
   if (S.failed) { say({ t: +S.t.toFixed(2), failed: S.failed, stg: S.stg, broken: S.broken }); break; }
-  if (S.stg !== R.lastStg) { R.lastStg = S.stg; say({ t: +S.t.toFixed(2), stretch: S.stg, s: S.s, nerve: S.nerve, broken: S.broken, ranks: S.ranks }); }
+  /* (THE WAY BACK ENDS WHERE THE TREE'S FIGHT BEGINS: that part has its own player, e5c4boss.mjs) */
+  if (S.phase === 'tree') { say({ t: +S.t.toFixed(2), reached: 'the tree', nerve: S.nerve, broken: S.broken, sanity: S.sanity }); break; }
+  /* EACH STRETCH BY ITSELF (every one must be clearable and none free): what it cost him, said as the next begins */
+  if (S.stg !== R.lastStg) { if (R.st0) say({ stretchDone: R.lastStg, seconds: +(S.t - R.st0.t).toFixed(1), cleared: S.clears - R.st0.clears, hit: S.hits - R.st0.hits, through: S.through - R.st0.through, misses: S.misses - R.st0.misses,
+                                              sanity: [R.st0.sanity, S.sanity], nerve: [R.st0.nerve, S.nerve], stopped: S.broken - R.st0.broken, rank: (S.ranks || '').slice(-1) });
+    R.st0 = { t: S.t, clears: S.clears, hits: S.hits, through: S.through, misses: S.misses, sanity: S.sanity, nerve: S.nerve, broken: S.broken };
+    R.lastStg = S.stg; say({ t: +S.t.toFixed(2), stretch: S.stg, s: S.s, nerve: S.nerve, broken: S.broken, ranks: S.ranks }); }
   /* CHANT ALOUD, as soon as it is full and something is coming (its key: C) */
   if (S.chant >= 1 && (open.length >= 3 || (open.length >= 2 && S.nerve < 0.5))) { await p.keyboard.press('KeyC'); R.chants = (R.chants || 0) + 1; say({ t: +S.t.toFixed(2), chant: true, open: open.length }); S = await look(); continue; }
   /* THE TREE LOOKS: its ring is seen a reaction late; then his eyes go down and stay down until it has looked away */

@@ -1,0 +1,319 @@
+{
+ "u54blow": {
+  "kind": "fx",
+  "take": "u54blow_b",
+  "where": "the golden breath sent (a tap); three takes so it never sounds the same twice running",
+  "hit": 0.19,
+  "tail": 0.1,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -31.7 dBFS (others, phone/loudest: a 1.00/-35.9); its last 0.1 s faded out (it ended on its own sound)"
+ },
+ "u54blowb": {
+  "kind": "fx",
+  "take": "u54blowb_a",
+  "where": "the golden breath, its second take",
+  "hit": 0.28,
+  "why": "a: 76 % where a phone plays, loudest 50 ms -28.5 dBFS (others, phone/loudest: b 0.22/-25.3)"
+ },
+ "u54breath": {
+  "kind": "fx",
+  "take": "u54breath_a",
+  "where": "the breath under the tree (a strand or a runner tapped)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.13,
+  "why": "a: 99 % where a phone plays, loudest 50 ms -29.2 dBFS (others, phone/loudest: b 0.96/-30.3); its 0.15 s silent head cut"
+ },
+ "u54clear": {
+  "kind": "fx",
+  "take": "u54clear_b",
+  "where": "the breath lands and one is thrown back",
+  "hit": 0.53,
+  "why": "b: 97 % where a phone plays, loudest 50 ms -26.4 dBFS (others, phone/loudest: a 0.10/-17.9)"
+ },
+ "u54refill": {
+  "kind": "fx",
+  "take": "u54refill_b",
+  "where": "one breath comes back while his eyes are down",
+  "hit": 0.0,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -27.6 dBFS (others, phone/loudest: a 1.00/-28.4)"
+ },
+ "u54eyesdn": {
+  "kind": "fx",
+  "take": "u54eyesdn_b",
+  "where": "his eyes go down",
+  "harm": true,
+  "hit": 0.19,
+  "why": "b: 28 % where a phone plays, loudest 50 ms -39.3 dBFS (others, phone/loudest: a 0.34/-39.4); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u54eyesup": {
+  "kind": "fx",
+  "take": "u54eyesup_b",
+  "where": "his eyes come up",
+  "harm": true,
+  "hit": 0.43,
+  "tail": [
+   0.3,
+   "cub",
+   0.22
+  ],
+  "why": "b: 31 % where a phone plays, loudest 50 ms -36.1 dBFS (others, phone/loudest: a 0.16/-31.2); HARMONISED (a phone plays under 35 % of it); its last 0.3 s faded out (it ended on its own sound)"
+ },
+ "u54scare": {
+  "kind": "fx",
+  "take": "u54scare_b",
+  "where": "a ghost reaches him: the scare",
+  "harm": true,
+  "hit": 0.03,
+  "why": "b: 26 % where a phone plays, loudest 50 ms -8.8 dBFS (others, phone/loudest: a 0.24/-12.6); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u54cold": {
+  "kind": "fx",
+  "take": "u54cold_a",
+  "where": "one passes through him while his eyes are down",
+  "af": "atrim=start=0.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.17,
+  "hit": 0.56,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -22.1 dBFS (others, phone/loudest: b 0.99/-23.4); its 0.20 s silent head cut"
+ },
+ "u54seen": {
+  "kind": "fx",
+  "take": "u54seen_b",
+  "where": "the tree's look lands on him",
+  "harm": true,
+  "hit": 0.05,
+  "why": "b: 14 % where a phone plays, loudest 50 ms -10.5 dBFS (others, phone/loudest: a 0.01/-6.5); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u54far": {
+  "kind": "fx",
+  "take": "u54far_a",
+  "where": "something is seen far off",
+  "af": "atrim=start=0.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.17,
+  "hit": 0.53,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -25.8 dBFS (others, phone/loudest: b 1.00/-28.3); its 0.20 s silent head cut"
+ },
+ "u54cleared": {
+  "kind": "fx",
+  "take": "u54cleared_b",
+  "where": "a stretch of the road is cleared",
+  "hit": 0.04,
+  "why": "b: 95 % where a phone plays, loudest 50 ms -12.9 dBFS (others, phone/loudest: a 0.92/-16.3)"
+ },
+ "u54broke": {
+  "kind": "fx",
+  "take": "u54broke_a",
+  "where": "one of the nine stops walking",
+  "harm": true,
+  "hit": 0.0,
+  "why": "a: 24 % where a phone plays, loudest 50 ms -17.8 dBFS (others, phone/loudest: b 0.17/-20.0); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u54cry": {
+  "kind": "fx",
+  "take": "u54cry_a",
+  "where": "a ghost reaches the nine",
+  "hit": 0.32,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -12.6 dBFS (others, phone/loudest: b 1.00/-13.4)"
+ },
+ "u54chantall": {
+  "kind": "fx",
+  "take": "u54chantall_b",
+  "where": "CHANT ALOUD: the nine chant with him",
+  "hit": 1.34,
+  "tail": 0.35,
+  "why": "b: 99 % where a phone plays, loudest 50 ms -36.1 dBFS (others, phone/loudest: a 0.99/-16.9 REFUSED (\"Tadegauga. Tadegauga.\")); its last 0.35 s faded out (it ended on its own sound)"
+ },
+ "u54lampdie": {
+  "kind": "fx",
+  "take": "u54lampdie_a",
+  "where": "a lamp fails",
+  "hit": 1.18,
+  "tail": 0.15,
+  "why": "a: 91 % where a phone plays, loudest 50 ms -22.0 dBFS (others, phone/loudest: b 0.82/-40.8); its last 0.15 s faded out (it ended on its own sound)"
+ },
+ "u54creak": {
+  "kind": "fx",
+  "take": "u54creak_b",
+  "where": "something is up in a crown",
+  "af": "atrim=start=0.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.17,
+  "hit": 1.33,
+  "tail": 0.3,
+  "why": "b: 99 % where a phone plays, loudest 50 ms -31.7 dBFS (others, phone/loudest: a 0.99/-33.8); its 0.20 s silent head cut; its last 0.3 s faded out (it ended on its own sound)"
+ },
+ "u54rustle": {
+  "kind": "fx",
+  "take": "u54rustle_a",
+  "where": "something moves in the leaves beside the path",
+  "hit": 0.34,
+  "tail": 0.15,
+  "why": "a: 91 % where a phone plays, loudest 50 ms -33.3 dBFS (others, phone/loudest: b 0.85/-34.8); its last 0.15 s faded out (it ended on its own sound)"
+ },
+ "u54splash": {
+  "kind": "fx",
+  "take": "u54splash_b",
+  "where": "one comes up out of the drain",
+  "hit": 0.0,
+  "tail": 0.25,
+  "why": "b: 97 % where a phone plays, loudest 50 ms -18.0 dBFS (others, phone/loudest: a 0.97/-25.4); its last 0.25 s faded out (it ended on its own sound)"
+ },
+ "u54knock": {
+  "kind": "fx",
+  "take": "u54knock_b",
+  "where": "one stands behind a trunk",
+  "fc": "[0:a]atrim=start=0.10:end=0.56,asetpts=PTS-STARTPTS,afade=t=in:d=0.005,afade=t=out:st=0.40:d=0.05,asplit=3[k1][k2][k3];[k2]asetrate=44100*0.96,aresample=44100,adelay=640|640,volume=-1.5dB[b2];[k3]asetrate=44100*1.03,aresample=44100,adelay=1300|1300,volume=-3dB[b3];[k1][b2][b3]amix=inputs=3:normalize=0,apad=pad_dur=0.05",
+  "made": true,
+  "hit": 0.05,
+  "why": "MADE from take b: three knocks were asked and take a holds two (0.52 and 1.18 s), take b one (0.14 s); b's one clean knock (0.10 to 0.56 s) laid three times, 0.64 s apart, the second 4 % lower and 1.5 dB under, the third 3 % higher and 3 dB under, so no two are the same blow (b: 98 % where a phone plays, loudest 50 ms -16.6 dBFS (others, phone/loudest: a 0.99/-17.7))"
+ },
+ "u54pochop": {
+  "kind": "fx",
+  "take": "u54pochop_b",
+  "where": "a pocong's hop",
+  "hit": 0.01,
+  "tail": 0.08,
+  "why": "b: 62 % where a phone plays, loudest 50 ms -18.6 dBFS (others, phone/loudest: a 0.50/-25.1); its last 0.08 s faded out (it ended on its own sound)"
+ },
+ "u54pocland": {
+  "kind": "fx",
+  "take": "u54pocland_a",
+  "where": "a pocong falls from a crown or its cord",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.17,
+  "why": "a: 79 % where a phone plays, loudest 50 ms -17.1 dBFS (others, phone/loudest: b 0.70/-16.2); its 0.15 s silent head cut"
+ },
+ "u54poctell": {
+  "kind": "fx",
+  "take": "u54poctell_a",
+  "where": "a pocong is about to throw itself at him",
+  "hit": 0.91,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -10.3 dBFS (others, phone/loudest: b 1.00/-12.0)"
+ },
+ "u54snap": {
+  "kind": "fx",
+  "take": "u54snap_b",
+  "where": "a cord or one of the tree's strands snaps",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.1,
+  "tail": 0.12,
+  "why": "b: 83 % where a phone plays, loudest 50 ms -22.6 dBFS (others, phone/loudest: a 0.14/-7.1); its 0.15 s silent head cut; its last 0.12 s faded out (it ended on its own sound)"
+ },
+ "u54march": {
+  "kind": "fx",
+  "take": "u54march_a",
+  "where": "the soldiers' file",
+  "hit": 1.13,
+  "tail": 0.35,
+  "why": "a: 96 % where a phone plays, loudest 50 ms -31.2 dBFS (others, phone/loudest: b 0.97/-32.5); its last 0.35 s faded out (it ended on its own sound)"
+ },
+ "u54whistle": {
+  "kind": "fx",
+  "take": "u54whistle_b",
+  "where": "the soldiers' whistle from nowhere",
+  "hit": 0.08,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -19.3 dBFS (others, phone/loudest: a 1.00/-21.8)"
+ },
+ "u54pcry": {
+  "kind": "fx",
+  "take": "u54pcry_b",
+  "where": "the pontianak dives",
+  "hit": 0.16,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -4.7 dBFS (others, phone/loudest: a 1.00/-5.3)"
+ },
+ "u54swoop": {
+  "kind": "fx",
+  "take": "u54swoop_b",
+  "where": "she passes over him",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.21,
+  "why": "b: 47 % where a phone plays, loudest 50 ms -20.0 dBFS (others, phone/loudest: a 0.14/-13.1); its 0.15 s silent head cut"
+ },
+ "u54plaugh": {
+  "kind": "fx",
+  "take": "u54plaugh_a",
+  "where": "the pontianak near (soft when near, as the stories say)",
+  "hit": 0.49,
+  "tail": 0.15,
+  "why": "a: 97 % where a phone plays, loudest 50 ms -27.5 dBFS (others, phone/loudest: b 0.86/-35.1); its last 0.15 s faded out (it ended on its own sound)"
+ },
+ "u54lady": {
+  "kind": "fx",
+  "take": "u54lady_b",
+  "where": "the lady in red: the humming that stops",
+  "hit": 1.02,
+  "why": "b by its tune: three held pitches (about 327, 271, then after a gap 213 Hz), the few notes of a lullaby that stops; a is one glide falling from 271 to 180 Hz, a sigh (b: 100 % where a phone plays, loudest 50 ms -13.8 dBFS (others, phone/loudest: a 1.00/-9.7))"
+ },
+ "u54look": {
+  "kind": "fx",
+  "take": "u54look_b",
+  "where": "the tree begins to look at him",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.22,
+  "hit": 1.1,
+  "why": "b: 40 % where a phone plays, loudest 50 ms -32.5 dBFS (others, phone/loudest: a 0.22/-25.4); its 0.25 s silent head cut"
+ },
+ "u54lookoff": {
+  "kind": "fx",
+  "take": "u54lookoff_a",
+  "where": "the tree looks away",
+  "hit": 0.61,
+  "tail": 0.25,
+  "why": "a: 93 % where a phone plays, loudest 50 ms -43.9 dBFS (others, phone/loudest: b 0.87/-45.7); its last 0.25 s faded out (it ended on its own sound)"
+ },
+ "u54tight": {
+  "kind": "fx",
+  "take": "u54tight_b",
+  "where": "a strand reaches Ryan and pulls tight",
+  "hit": 0.65,
+  "tail": 0.1,
+  "why": "b: 94 % where a phone plays, loudest 50 ms -25.6 dBFS (others, phone/loudest: a 0.81/-36.5); its last 0.1 s faded out (it ended on its own sound)"
+ },
+ "u54down": {
+  "kind": "fx",
+  "take": "u54down_a",
+  "where": "the tree's hold comes down whole again",
+  "hit": 0.11,
+  "why": "a: 37 % where a phone plays, loudest 50 ms -9.7 dBFS (others, phone/loudest: b 0.16/-8.3)"
+ },
+ "u54hair": {
+  "kind": "fx",
+  "take": "u54hair_a",
+  "where": "its hair runs along the ground at him",
+  "hit": 0.25,
+  "tail": 0.2,
+  "why": "a: 99 % where a phone plays, loudest 50 ms -35.3 dBFS (others, phone/loudest: b 0.99/-35.8); its last 0.2 s faded out (it ended on its own sound)"
+ },
+ "u54burn": {
+  "kind": "fx",
+  "take": "u54burn_b",
+  "where": "a runner of its hair burnt by the breath",
+  "hit": 0.1,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -23.2 dBFS (others, phone/loudest: a 1.00/-31.9)"
+ },
+ "u54broad": {
+  "kind": "bed",
+  "take": "u54broad_a",
+  "where": "the road's bed (the walk in, the way back)",
+  "why": "a: 39 % where a phone plays, loudest 50 ms -33.6 dBFS, swing 2.6 dB (others, phone/loudest: b 0.44/-27.8)"
+ },
+ "u54btree": {
+  "kind": "bed",
+  "take": "u54btree_b",
+  "where": "under the tree",
+  "why": "b: 84 % where a phone plays, loudest 50 ms -21.3 dBFS, swing 19.3 dB (others, phone/loudest: a 0.71/-28.6)"
+ },
+ "u54bhill": {
+  "kind": "bed",
+  "take": "u54bhill_b",
+  "where": "the hill's foot, the fence",
+  "why": "b: 78 % where a phone plays, loudest 50 ms -33.6 dBFS, swing 5.5 dB (others, phone/loudest: a 0.83/-28.6)"
+ },
+ "u54bvillage": {
+  "kind": "bed",
+  "take": "u54bvillage_b",
+  "where": "the village's edge",
+  "why": "b: 86 % where a phone plays, loudest 50 ms -13.8 dBFS, swing 12.2 dB (others, phone/loudest: a 0.94/-17.4)"
+ }
+}
