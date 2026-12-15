@@ -20,7 +20,9 @@
        the darkening at the top of the picture, the taxi and the plane, every sound */
     const W = DATA.words;
     const PHASES = ['in', 'fence', 'back', 'turn'];
-    const RECEIPTS = { in: [], fence: [], back: [], turn: [] };
+    /* (the way back's game keeps its place in the mark: the stretch reached, and how many of the nine had stopped by
+       then: c_zgame.js rgCheckpoint) */
+    const RECEIPTS = { in: [], fence: [], back: ['st1', 'st2', 'st3', 'st4', 'bk1', 'bk2', 'bk3'], turn: [] };
     const play = { run: 0, busy: false, found: new Set() };
     let phase = null, booted = false, decOpen = false, lookName = 'ROAD';
     const live = (run) => alive && run === play.run;
@@ -628,7 +630,7 @@
       WORLD.rest();
       if (R.p === 'in') inBegin();
       else if (R.p === 'fence') { book('fence'); fenceBegin(); }
-      else if (R.p === 'back') { book('back'); backBegin(true); }
+      else if (R.p === 'back') { book('back'); play.found = new Set(R.found); saveMark(); backBegin(true); }
       else { book('turn'); turnBegin(); }
     }
     function storyReset() {

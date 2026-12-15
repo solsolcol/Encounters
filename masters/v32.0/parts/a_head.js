@@ -252,7 +252,22 @@
       rgLift: 'Lift your eyes to blow.',
       rgNoBreath: 'No breath left. Hold EYES DOWN.',
       rgPerfect: 'PERFECT',
-      rgLine: 'Cleared: {n}. Hit: {h}.',
+      rgLine: 'Cleared: {n}. Hit: {h}. Still walking behind you: {w} of 9. Rank {r}.',
+      /* its instructions (the plan's 9.3.7), START under them; a phone's line and a desktop's */
+      rgTitle: 'CHANT. BLOW. KEEP MOVING.',
+      rgBrief: '1. You walk by yourself. Tap a ghost to blow the golden breath at it.\n2. When its ring turns red, it is about to reach you. Clear it, or hold EYES DOWN: nothing can touch you while your eyes are down.\n3. With your eyes down, your chant gives your breath back.\n4. Whatever you let past goes for the nine behind you. Don’t hide too long.',
+      rgTouch: 'Tap a ghost to blow. Hold EYES DOWN with your other thumb.',
+      rgKey: 'Click a ghost to blow. Hold Space for EYES DOWN.',
+      /* its callouts, what the tree's look says, and who of the nine has stopped */
+      rgBlowCall: 'BLOW.', rgKeepCall: 'KEEP MOVING.', rgLookCall: 'EYES DOWN!', rgChantBtn: 'CHANT ALOUD', rgChantCall: 'CHANT!',
+      rgSeen: 'It saw you.', rgLookOff: 'It looked away.',
+      rgBroke: '{who} cannot go on.', rgBack: '{who} is walking again.',
+      rgRank: 'ROAD CLEARED · {r}',
+      /* the loss (begun again at the last stretch reached, the run as it stood there) */
+      rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.',
+      rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',
+      /* each stretch's job, in a sentence (the objective while nothing is coming) */
+      rgJobs: ['Walk back to the village. Stay in front.', 'Clear the road round the bend.', 'Clear the road past the dead lamp.', 'Keep going. Watch the trees.', 'Get everyone past the big tree.'],
       /* (the decision's thing to press, Ryan himself, if he steps back from the question: mine) */
       hotPanel: 'Decide'
     },
