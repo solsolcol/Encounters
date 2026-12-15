@@ -2602,8 +2602,8 @@
  "zv54g14": {
   "who": "zv",
   "text": "[tense] Blow. Now.",
-  "pick": "a",
-  "why": "the tighter read",
+  "pick": "b",
+  "why": "by the words: a is heard \"below, now.\", b \"Blow now.\"",
   "med": 2.3899999999999997,
   "takes": {
    "a": {
@@ -8112,8 +8112,8 @@
  "bn54g1": {
   "who": "bn",
   "text": "[puzzled] Eh, what is that on the path? Who throw rubbish here?",
-  "pick": "b",
-  "why": "the tighter read",
+  "pick": "a",
+  "why": "by the words: b is heard \"Who told rubbish here?\", a \"Who'd throw rubbish here?\"",
   "med": 3.62,
   "takes": {
    "a": {
@@ -8312,8 +8312,8 @@
  "bn54g6": {
   "who": "bn",
   "text": "[nervous] Next time we go for supper only. No more walk.",
-  "pick": "a",
-  "why": "the tighter read",
+  "pick": "b",
+  "why": "by the words: a is heard \"No more work.\", b \"No more walk.\"",
   "med": 3.55,
   "takes": {
    "a": {
@@ -8832,8 +8832,8 @@
  "rs54g5": {
   "who": "rs",
   "text": "[impatient] Benny, walk faster lah.",
-  "pick": "b",
-  "why": "the tighter read",
+  "pick": "a",
+  "why": "by the words: b is heard \"Benny, what fast to learn?\", a \"Benny, walk faster now!\"",
   "med": 1.99,
   "takes": {
    "a": {

@@ -50,98 +50,112 @@
       "at": "open",
       "where": "the opening, over black and the hawker centre's noise: his voice (the case file's own)",
       "text": "Another outing with the devotees. Around ten of us that night.",
-      "thought": true
+      "thought": true,
+      "secs": 4.57
     },
     {
       "key": "bn54o1",
       "who": "bn",
       "at": "open",
       "where": "the opening: the ring on the pavement after dinner",
-      "text": "Wah. Every time queue so long, every time still worth it."
+      "text": "Wah. Every time queue so long, every time still worth it.",
+      "secs": 4.88
     },
     {
       "key": "rs54o1",
       "who": "rs",
       "at": "open",
       "where": "the opening: to Uncle Benny",
-      "text": "You ate two plates. Of course worth it."
+      "text": "You ate two plates. Of course worth it.",
+      "secs": 3.45
     },
     {
       "key": "ly54o1",
       "who": "ly",
       "at": "open",
       "where": "the opening: to her nephew, half a step outside the ring",
-      "text": "Ryan, enough or not? So quiet, I thought you never eat."
+      "text": "Ryan, enough or not? So quiet, I thought you never eat.",
+      "secs": 4.84
     },
     {
       "key": "ry54o1",
       "who": "ry",
       "at": "open",
       "where": "the opening: his first words",
-      "text": "Enough, Auntie. Very full."
+      "text": "Enough, Auntie. Very full.",
+      "secs": 2.57
     },
     {
       "key": "ly54o2",
       "who": "ly",
       "at": "open",
       "where": "the opening: she presents him",
-      "text": "Brother, this one my nephew. Ryan. First time follow us."
+      "text": "Brother, this one my nephew. Ryan. First time follow us.",
+      "secs": 4.73
     },
     {
       "key": "zv54o2",
       "who": "zv",
       "at": "open",
       "where": "the opening: to Ryan",
-      "text": "Welcome, Ryan."
+      "text": "Welcome, Ryan.",
+      "secs": 1.37
     },
     {
       "key": "js54o1",
       "who": "js",
       "at": "open",
       "where": "the opening: Jason, his phone out",
-      "text": "Eh, not even ten o'clock. So early go home ah?"
+      "text": "Eh, not even ten o'clock. So early go home ah?",
+      "secs": 3.47
     },
     {
       "key": "ml54o1",
       "who": "ml",
       "at": "open",
       "where": "the opening: to Jason",
-      "text": "Then you want to do what?"
+      "text": "Then you want to do what?",
+      "secs": 2.15
     },
     {
       "key": "js54o2",
       "who": "js",
       "at": "open",
       "where": "the opening: the idea",
-      "text": "Old Changi Hospital. Down the road only. Walk there, walk back."
+      "text": "Old Changi Hospital. Down the road only. Walk there, walk back.",
+      "secs": 3.77
     },
     {
       "key": "ds54o1",
       "who": "ds",
       "at": "open",
       "where": "the opening: Desmond, at once",
-      "text": "No. No, no. After that hotel? I'm not going."
+      "text": "No. No, no. After that hotel? I'm not going.",
+      "secs": 4.41
     },
     {
       "key": "js54o3",
       "who": "js",
       "at": "open",
       "where": "the opening: Jason presses",
-      "text": "Outside only lah. Never go in. Just see see."
+      "text": "Outside only lah. Never go in. Just see see.",
+      "secs": 3.81
     },
     {
       "key": "ly54o3",
       "who": "ly",
       "at": "open",
       "where": "the opening: Auntie Lily's caution",
-      "text": "Jason. Night time, don't anyhow go these places. Don't anyhow point, don't anyhow say."
+      "text": "Jason. Night time, don't anyhow go these places. Don't anyhow point, don't anyhow say.",
+      "secs": 7.05
     },
     {
       "key": "js54o4",
       "who": "js",
       "at": "open",
       "where": "the opening: they all look at him",
-      "text": "Auntie, Brother is here what."
+      "text": "Auntie, Brother is here what.",
+      "secs": 2.55
     },
     {
       "key": "zv54o3",
@@ -149,63 +163,72 @@
       "at": "open",
       "where": "the opening: his thought as they all look at him (mine)",
       "text": "They were going to go, with me or without me.",
-      "thought": true
+      "thought": true,
+      "secs": 3.53
     },
     {
       "key": "zv54o4",
       "who": "zv",
       "at": "open",
       "where": "the opening: his rule for the walk",
-      "text": "Okay. Outside only. Public road. Nobody goes past any fence. And all of you walk behind me."
+      "text": "Okay. Outside only. Public road. Nobody goes past any fence. And all of you walk behind me.",
+      "secs": 7.77
     },
     {
       "key": "ds54o2",
       "who": "ds",
       "at": "open",
       "where": "the opening: Desmond gives in",
-      "text": "...I walk in the middle."
+      "text": "...I walk in the middle.",
+      "secs": 2.46
     },
     {
       "key": "ly54o4",
       "who": "ly",
       "at": "open",
       "where": "the opening: lower, as they set off; Ryan is looking at the dark line of trees",
-      "text": "Ryan. What are you looking at?"
+      "text": "Ryan. What are you looking at?",
+      "secs": 2.37
     },
     {
       "key": "ry54o2",
       "who": "ry",
       "at": "open",
       "where": "the opening: its last words",
-      "text": "Nothing, Auntie."
+      "text": "Nothing, Auntie.",
+      "secs": 1.67
     },
     {
       "key": "zv54i1",
       "who": "zv",
       "at": "in",
       "where": "the walk in, at the village's last lamp",
-      "text": "Before we go. Everybody wearing your amulet?"
+      "text": "Before we go. Everybody wearing your amulet?",
+      "secs": 3.21
     },
     {
       "key": "rs54i1",
       "who": "rs",
       "at": "in",
       "where": "the walk in: a voice from the group",
-      "text": "Got."
+      "text": "Got.",
+      "secs": 0.74
     },
     {
       "key": "ds54i1",
       "who": "ds",
       "at": "in",
       "where": "the walk in: a voice from the group",
-      "text": "Got, Brother."
+      "text": "Got, Brother.",
+      "secs": 1.36
     },
     {
       "key": "bn54i1",
       "who": "bn",
       "at": "in",
       "where": "the walk in: Uncle Benny (he had left his at home on the temple trip)",
-      "text": "This time I bring."
+      "text": "This time I bring.",
+      "secs": 2.27
     },
     {
       "key": "zv54i2",
@@ -213,7 +236,8 @@
       "at": "in",
       "where": "the walk in, leaving the lights: his voice (the case file's own)",
       "text": "I led from the front.",
-      "thought": true
+      "thought": true,
+      "secs": 1.37
     },
     {
       "key": "zv54i3",
@@ -221,28 +245,32 @@
       "at": "in",
       "where": "the walk in, the second lamp: his chant begins by itself (the case file's own)",
       "text": "As we walked through the dark, the familiar thing happened again. My mouth began chanting on its own.",
-      "thought": true
+      "thought": true,
+      "secs": 7.05
     },
     {
       "key": "ry54i1",
       "who": "ry",
       "at": "in",
       "where": "the walk in: Ryan hears the chant",
-      "text": "Brother? You're saying something?"
+      "text": "Brother? You're saying something?",
+      "secs": 2.5
     },
     {
       "key": "zv54i4",
       "who": "zv",
       "at": "in",
       "where": "the walk in: to Ryan",
-      "text": "It's okay. Keep walking."
+      "text": "It's okay. Keep walking.",
+      "secs": 2.41
     },
     {
       "key": "ds54i2",
       "who": "ds",
       "at": "in",
       "where": "the walk in: Desmond, to Ryan",
-      "text": "That one is normal. Last time also like that."
+      "text": "That one is normal. Last time also like that.",
+      "secs": 3.21
     },
     {
       "key": "zv54i5",
@@ -250,7 +278,8 @@
       "at": "in",
       "where": "the walk in, the first heavy place (the case file's own)",
       "text": "By then I had experienced it enough to recognise what was happening.",
-      "thought": true
+      "thought": true,
+      "secs": 3.85
     },
     {
       "key": "zv54i6",
@@ -258,28 +287,32 @@
       "at": "in",
       "where": "the walk in, the first heavy place cleared (the case file's own)",
       "text": "It felt almost as though I was clearing the path ahead of the group.",
-      "thought": true
+      "thought": true,
+      "secs": 3.61
     },
     {
       "key": "js54i1",
       "who": "js",
       "at": "in",
       "where": "the walk in, the road between the lamps",
-      "text": "So quiet. Where got ghost."
+      "text": "So quiet. Where got ghost.",
+      "secs": 2.8
     },
     {
       "key": "ly54i1",
       "who": "ly",
       "at": "in",
       "where": "the walk in: to Jason",
-      "text": "Jason. Mouth."
+      "text": "Jason. Mouth.",
+      "secs": 1.93
     },
     {
       "key": "ml54i1",
       "who": "ml",
       "at": "in",
       "where": "the walk in: a plane comes in low over the sea",
-      "text": "Eh, the plane so low."
+      "text": "Eh, the plane so low.",
+      "secs": 2.31
     },
     {
       "key": "zv54i7",
@@ -287,14 +320,16 @@
       "at": "in",
       "where": "the walk in, the second heavy place (the case file's own)",
       "text": "Chant. Blow. Keep moving.",
-      "thought": true
+      "thought": true,
+      "secs": 3.93
     },
     {
       "key": "rs54i2",
       "who": "rs",
       "at": "in",
       "where": "the walk in: led into a heavy place he has not cleared",
-      "text": "Wah, suddenly so cold."
+      "text": "Wah, suddenly so cold.",
+      "secs": 2.81
     },
     {
       "key": "zv54i8",
@@ -302,7 +337,8 @@
       "at": "in",
       "where": "the walk in, under the tree the first time (mine)",
       "text": "It was heavier along this stretch than anywhere else. Nothing in me said to blow. So I kept walking.",
-      "thought": true
+      "thought": true,
+      "secs": 8.09
     },
     {
       "key": "zv54i9",
@@ -310,7 +346,8 @@
       "at": "in",
       "where": "the walk in, under the tree: his look rises into the branches (mine; once)",
       "text": "Don't. Keep walking.",
-      "thought": true
+      "thought": true,
+      "secs": 2.17
     },
     {
       "key": "zv54i10",
@@ -318,63 +355,72 @@
       "at": "in",
       "where": "the walk in, under the tree: Spirit Vision opened there shuts by itself (mine)",
       "text": "No. Not this one.",
-      "thought": true
+      "thought": true,
+      "secs": 1.85
     },
     {
       "key": "js54f1",
       "who": "js",
       "at": "fence",
       "where": "the fence: Jason at the stair's foot",
-      "text": "This one ah? Like that only?"
+      "text": "This one ah? Like that only?",
+      "secs": 2.49
     },
     {
       "key": "rs54f1",
       "who": "rs",
       "at": "fence",
       "where": "the fence: Auntie Rose",
-      "text": "So dark. Cannot see anything."
+      "text": "So dark. Cannot see anything.",
+      "secs": 3.21
     },
     {
       "key": "bn54f1",
       "who": "bn",
       "at": "fence",
       "where": "the fence: Uncle Benny remembers",
-      "text": "Last time I came here for X-ray, you know. Army time. That time still a proper hospital."
+      "text": "Last time I came here for X-ray, you know. Army time. That time still a proper hospital.",
+      "secs": 6.01
     },
     {
       "key": "ml54f1",
       "who": "ml",
       "at": "fence",
       "where": "the fence: Mei Ling, her torch on the board at the top of the slope",
-      "text": "'State property.' Cannot go in one."
+      "text": "'State property.' Cannot go in one.",
+      "secs": 3.06
     },
     {
       "key": "zv54f1",
       "who": "zv",
       "at": "fence",
       "where": "the fence: where they stop",
-      "text": "We stop here. Nobody goes up."
+      "text": "We stop here. Nobody goes up.",
+      "secs": 2.57
     },
     {
       "key": "js54f2",
       "who": "js",
       "at": "fence",
       "where": "the fence: Jason, his phone up, to the dark",
-      "text": "Hello? Anybody home?"
+      "text": "Hello? Anybody home?",
+      "secs": 1.88
     },
     {
       "key": "ly54f1",
       "who": "ly",
       "at": "fence",
       "where": "the fence: Auntie Lily",
-      "text": "Jason!"
+      "text": "Jason!",
+      "secs": 0.95
     },
     {
       "key": "zv54f2",
       "who": "zv",
       "at": "fence",
       "where": "the fence: to Jason",
-      "text": "Don't call out. We came, we saw the outside. Enough."
+      "text": "Don't call out. We came, we saw the outside. Enough.",
+      "secs": 5.45
     },
     {
       "key": "zv54f3",
@@ -382,28 +428,32 @@
       "at": "fence",
       "where": "the fence: his voice (the case file's own)",
       "text": "Nothing dramatic happened. But the atmosphere was heavy.",
-      "thought": true
+      "thought": true,
+      "secs": 3.93
     },
     {
       "key": "js54f3",
       "who": "js",
       "at": "fence",
       "where": "the fence: Jason, let down",
-      "text": "Nothing happen leh."
+      "text": "Nothing happen leh.",
+      "secs": 1.63
     },
     {
       "key": "ds54f1",
       "who": "ds",
       "at": "fence",
       "where": "the fence: Desmond",
-      "text": "Nothing happen is good. Can go?"
+      "text": "Nothing happen is good. Can go?",
+      "secs": 2.41
     },
     {
       "key": "zv54f4",
       "who": "zv",
       "at": "fence",
       "where": "the fence: its last line",
-      "text": "We go back the same way. Stay together."
+      "text": "We go back the same way. Stay together.",
+      "secs": 2.81
     },
     {
       "key": "zv54b1",
@@ -526,7 +576,8 @@
       "who": "ry",
       "at": "turn",
       "where": "the turn: Ryan alone at the lamp's edge, his face lifted (the case file's own; its first letter a capital here, said in the plan)",
-      "text": "Eh, there is something sitting on the tree."
+      "text": "Eh, there is something sitting on the tree.",
+      "secs": 3.26
     },
     {
       "key": "zv54t1",
@@ -534,7 +585,8 @@
       "at": "turn",
       "where": "the turn: his thought (mine; episode 2 chapter 4's night range)",
       "text": "I knew that look. I had it once myself, as a recruit, on a night range.",
-      "thought": true
+      "thought": true,
+      "secs": 5.45
     },
     {
       "key": "zv54A",
@@ -1166,7 +1218,8 @@
       "at": "game",
       "pool": "seePocong",
       "where": "the way back's game: the first time he sees a pocong (said low, to himself) (mine)",
-      "text": "A pocong. Still tied. Nobody untied it."
+      "text": "A pocong. Still tied. Nobody untied it.",
+      "secs": 4.25
     },
     {
       "key": "zv54g2",
@@ -1174,7 +1227,8 @@
       "at": "game",
       "pool": "seePocong",
       "where": "the way back's game: the first time he sees a pocong (said low, to himself) (mine)",
-      "text": "Still in the burial cloth. Still not at rest."
+      "text": "Still in the burial cloth. Still not at rest.",
+      "secs": 3.77
     },
     {
       "key": "zv54g3",
@@ -1182,7 +1236,8 @@
       "at": "game",
       "pool": "seeSoldier",
       "where": "the way back's game: the first time he sees a headless soldier (mine)",
-      "text": "A soldier. No head. That uniform is from the war."
+      "text": "A soldier. No head. That uniform is from the war.",
+      "secs": 4.17
     },
     {
       "key": "zv54g4",
@@ -1190,7 +1245,8 @@
       "at": "game",
       "pool": "seeSoldier",
       "where": "the way back's game: the first time he sees a headless soldier (mine)",
-      "text": "No head, and still marching."
+      "text": "No head, and still marching.",
+      "secs": 2.25
     },
     {
       "key": "zv54g5",
@@ -1198,7 +1254,8 @@
       "at": "game",
       "pool": "seePonti",
       "where": "the way back's game: the first time the pontianak shows herself (mine)",
-      "text": "That smell. Frangipani. She is near."
+      "text": "That smell. Frangipani. She is near.",
+      "secs": 5.37
     },
     {
       "key": "zv54g6",
@@ -1206,7 +1263,8 @@
       "at": "game",
       "pool": "seePonti",
       "where": "the way back's game: the first time the pontianak shows herself (mine)",
-      "text": "White dress, long hair. The old folks call her pontianak."
+      "text": "White dress, long hair. The old folks call her pontianak.",
+      "secs": 5.29
     },
     {
       "key": "zv54g7",
@@ -1214,7 +1272,8 @@
       "at": "game",
       "pool": "seeLady",
       "where": "the way back's game: the first time he sees the lady in red (mine)",
-      "text": "A woman in red. She only moves when I am not looking."
+      "text": "A woman in red. She only moves when I am not looking.",
+      "secs": 3.93
     },
     {
       "key": "zv54g8",
@@ -1222,7 +1281,8 @@
       "at": "game",
       "pool": "seeLady",
       "where": "the way back's game: the first time he sees the lady in red (mine)",
-      "text": "People say a woman who dies in red comes back."
+      "text": "People say a woman who dies in red comes back.",
+      "secs": 2.89
     },
     {
       "key": "zv54g9",
@@ -1230,7 +1290,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "Here it comes."
+      "text": "Here it comes.",
+      "secs": 1.29
     },
     {
       "key": "zv54g10",
@@ -1238,7 +1299,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "It's coming for us."
+      "text": "It's coming for us.",
+      "secs": 1.69
     },
     {
       "key": "zv54g11",
@@ -1246,7 +1308,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "Steady. Now."
+      "text": "Steady. Now.",
+      "secs": 2.33
     },
     {
       "key": "zv54g12",
@@ -1254,7 +1317,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "This one is close."
+      "text": "This one is close.",
+      "secs": 1.61
     },
     {
       "key": "zv54g13",
@@ -1262,7 +1326,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "Don't let it reach them."
+      "text": "Don't let it reach them.",
+      "secs": 1.91
     },
     {
       "key": "zv54g14",
@@ -1270,7 +1335,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "Blow. Now."
+      "text": "Blow. Now.",
+      "secs": 2.49
     },
     {
       "key": "zv54g15",
@@ -1278,7 +1344,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "Careful. Careful."
+      "text": "Careful. Careful.",
+      "secs": 3.13
     },
     {
       "key": "zv54g16",
@@ -1286,7 +1353,8 @@
       "at": "game",
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
-      "text": "Quick, before it reaches us."
+      "text": "Quick, before it reaches us.",
+      "secs": 1.93
     },
     {
       "key": "zv54g17",
@@ -1294,7 +1362,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Go."
+      "text": "Go.",
+      "secs": 0.97
     },
     {
       "key": "zv54g18",
@@ -1302,7 +1371,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Go. You have no business with them."
+      "text": "Go. You have no business with them.",
+      "secs": 2.09
     },
     {
       "key": "zv54g19",
@@ -1310,7 +1380,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Not tonight."
+      "text": "Not tonight.",
+      "secs": 0.97
     },
     {
       "key": "zv54g20",
@@ -1318,7 +1389,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Move aside."
+      "text": "Move aside.",
+      "secs": 1.09
     },
     {
       "key": "zv54g21",
@@ -1326,7 +1398,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Leave them alone."
+      "text": "Leave them alone.",
+      "secs": 1.21
     },
     {
       "key": "zv54g22",
@@ -1334,7 +1407,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Go back."
+      "text": "Go back.",
+      "secs": 0.73
     },
     {
       "key": "zv54g23",
@@ -1342,7 +1416,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "We are only passing through."
+      "text": "We are only passing through.",
+      "secs": 1.77
     },
     {
       "key": "zv54g24",
@@ -1350,7 +1425,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Nothing for you here."
+      "text": "Nothing for you here.",
+      "secs": 1.37
     },
     {
       "key": "zv54g25",
@@ -1358,7 +1434,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Back to where you came from."
+      "text": "Back to where you came from.",
+      "secs": 1.77
     },
     {
       "key": "zv54g26",
@@ -1366,7 +1443,8 @@
       "at": "game",
       "pool": "clear",
       "where": "the way back's game: his breath has sent one back (mine)",
-      "text": "Let us pass."
+      "text": "Let us pass.",
+      "secs": 1.05
     },
     {
       "key": "zv54g27",
@@ -1374,7 +1452,8 @@
       "at": "game",
       "pool": "perfect",
       "where": "the way back's game: his breath landed at the last instant (mine)",
-      "text": "That one felt it."
+      "text": "That one felt it.",
+      "secs": 1.29
     },
     {
       "key": "zv54g28",
@@ -1382,7 +1461,8 @@
       "at": "game",
       "pool": "perfect",
       "where": "the way back's game: his breath landed at the last instant (mine)",
-      "text": "Just in time."
+      "text": "Just in time.",
+      "secs": 1.51
     },
     {
       "key": "zv54g29",
@@ -1390,7 +1470,8 @@
       "at": "game",
       "pool": "perfect",
       "where": "the way back's game: his breath landed at the last instant (mine)",
-      "text": "At the last second."
+      "text": "At the last second.",
+      "secs": 1.53
     },
     {
       "key": "zv54g30",
@@ -1398,7 +1479,8 @@
       "at": "game",
       "pool": "perfect",
       "where": "the way back's game: his breath landed at the last instant (mine)",
-      "text": "So close. Good."
+      "text": "So close. Good.",
+      "secs": 2.41
     },
     {
       "key": "zv54g31",
@@ -1406,7 +1488,8 @@
       "at": "game",
       "pool": "perfect",
       "where": "the way back's game: his breath landed at the last instant (mine)",
-      "text": "Good. Keep going."
+      "text": "Good. Keep going.",
+      "secs": 2.17
     },
     {
       "key": "zv54g32",
@@ -1414,7 +1497,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "Cold. It went right through me."
+      "text": "Cold. It went right through me.",
+      "secs": 2.33
     },
     {
       "key": "zv54g33",
@@ -1422,7 +1506,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "My chest. So cold."
+      "text": "My chest. So cold.",
+      "secs": 2.73
     },
     {
       "key": "zv54g34",
@@ -1430,7 +1515,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "It touched me."
+      "text": "It touched me.",
+      "secs": 1.29
     },
     {
       "key": "zv54g35",
@@ -1438,7 +1524,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "I was too slow."
+      "text": "I was too slow.",
+      "secs": 1.53
     },
     {
       "key": "zv54g36",
@@ -1446,7 +1533,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "That one got through."
+      "text": "That one got through.",
+      "secs": 1.93
     },
     {
       "key": "zv54g37",
@@ -1454,7 +1542,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "I can't feel my fingers."
+      "text": "I can't feel my fingers.",
+      "secs": 1.77
     },
     {
       "key": "zv54g38",
@@ -1462,7 +1551,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "Focus. Focus."
+      "text": "Focus. Focus.",
+      "secs": 1.93
     },
     {
       "key": "zv54g39",
@@ -1470,7 +1560,8 @@
       "at": "game",
       "pool": "hit",
       "where": "the way back's game: one reached him (after his cry) (mine)",
-      "text": "I'm okay. Keep walking."
+      "text": "I'm okay. Keep walking.",
+      "secs": 2.41
     },
     {
       "key": "zv54g40",
@@ -1478,7 +1569,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (the case file's own)",
-      "text": "Don't look. Just walk."
+      "text": "Don't look. Just walk.",
+      "secs": 2.09
     },
     {
       "key": "zv54g41",
@@ -1486,7 +1578,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
-      "text": "Eyes on the road."
+      "text": "Eyes on the road.",
+      "secs": 1.43
     },
     {
       "key": "zv54g42",
@@ -1494,7 +1587,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
-      "text": "Only my feet. Good."
+      "text": "Only my feet. Good.",
+      "secs": 2.33
     },
     {
       "key": "zv54g43",
@@ -1502,7 +1596,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
-      "text": "It can look all it wants."
+      "text": "It can look all it wants.",
+      "secs": 1.85
     },
     {
       "key": "zv54g44",
@@ -1510,7 +1605,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
-      "text": "One step. Then the next one."
+      "text": "One step. Then the next one.",
+      "secs": 3.29
     },
     {
       "key": "zv54g45",
@@ -1518,7 +1614,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
-      "text": "Just the road. Only the road."
+      "text": "Just the road. Only the road.",
+      "secs": 2.73
     },
     {
       "key": "zv54g46",
@@ -1526,7 +1623,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
-      "text": "It will pass."
+      "text": "It will pass.",
+      "secs": 1.13
     },
     {
       "key": "zv54g47",
@@ -1534,7 +1632,8 @@
       "at": "game",
       "pool": "down",
       "where": "the way back's game: his eyes are down (said low, under the chant) (mine)",
-      "text": "Keep chanting. Keep walking."
+      "text": "Keep chanting. Keep walking.",
+      "secs": 3.37
     },
     {
       "key": "zv54g48",
@@ -1542,7 +1641,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Whatever you hear, keep walking."
+      "text": "Whatever you hear, keep walking.",
+      "secs": 2.49
     },
     {
       "key": "zv54g49",
@@ -1550,7 +1650,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Stay close. Nobody stops."
+      "text": "Stay close. Nobody stops.",
+      "secs": 2.81
     },
     {
       "key": "zv54g50",
@@ -1558,7 +1659,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Torches down. On the path only."
+      "text": "Torches down. On the path only.",
+      "secs": 2.73
     },
     {
       "key": "zv54g51",
@@ -1566,7 +1668,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Hold on to the person in front of you."
+      "text": "Hold on to the person in front of you.",
+      "secs": 2.41
     },
     {
       "key": "zv54g52",
@@ -1574,7 +1677,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Don't run. Walk."
+      "text": "Don't run. Walk.",
+      "secs": 2.25
     },
     {
       "key": "zv54g53",
@@ -1582,7 +1686,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Stay behind me."
+      "text": "Stay behind me.",
+      "secs": 1.21
     },
     {
       "key": "zv54g54",
@@ -1590,7 +1695,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Nobody looks back."
+      "text": "Nobody looks back.",
+      "secs": 1.29
     },
     {
       "key": "zv54g55",
@@ -1598,7 +1704,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Follow the lamps. Keep moving."
+      "text": "Follow the lamps. Keep moving.",
+      "secs": 2.09
     },
     {
       "key": "zv54g56",
@@ -1606,7 +1713,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "If you are scared, chant with me."
+      "text": "If you are scared, chant with me.",
+      "secs": 2.49
     },
     {
       "key": "zv54g57",
@@ -1614,7 +1722,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Don't talk to it. Don't answer it."
+      "text": "Don't talk to it. Don't answer it.",
+      "secs": 2.81
     },
     {
       "key": "zv54g58",
@@ -1622,7 +1731,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Keep your eyes on the ground."
+      "text": "Keep your eyes on the ground.",
+      "secs": 1.85
     },
     {
       "key": "zv54g59",
@@ -1630,7 +1740,8 @@
       "at": "game",
       "pool": "nine",
       "where": "the way back's game: to the nine behind him, between what comes (mine)",
-      "text": "Good. Like that. Keep going."
+      "text": "Good. Like that. Keep going.",
+      "secs": 2.61
     },
     {
       "key": "zv54g60",
@@ -1638,7 +1749,8 @@
       "at": "game",
       "pool": "stopMl",
       "where": "the way back's game: Mei Ling has stopped walking (mine)",
-      "text": "Mei Ling! Look at me, not at it!"
+      "text": "Mei Ling! Look at me, not at it!",
+      "secs": 3.05
     },
     {
       "key": "zv54g61",
@@ -1646,7 +1758,8 @@
       "at": "game",
       "pool": "stopMl",
       "where": "the way back's game: Mei Ling has stopped walking (mine)",
-      "text": "Mei Ling, keep walking. Don't stop."
+      "text": "Mei Ling, keep walking. Don't stop.",
+      "secs": 2.89
     },
     {
       "key": "zv54g62",
@@ -1654,7 +1767,8 @@
       "at": "game",
       "pool": "stopMl",
       "where": "the way back's game: Mei Ling has stopped walking (mine)",
-      "text": "Mei Ling. Mei Ling! Come."
+      "text": "Mei Ling. Mei Ling! Come.",
+      "secs": 2.89
     },
     {
       "key": "zv54g63",
@@ -1662,7 +1776,8 @@
       "at": "game",
       "pool": "stopBn",
       "where": "the way back's game: Uncle Benny has stopped walking (mine)",
-      "text": "Uncle Benny! Don't stand there. Come."
+      "text": "Uncle Benny! Don't stand there. Come.",
+      "secs": 2.09
     },
     {
       "key": "zv54g64",
@@ -1670,7 +1785,8 @@
       "at": "game",
       "pool": "stopBn",
       "where": "the way back's game: Uncle Benny has stopped walking (mine)",
-      "text": "Uncle Benny, walk. One step."
+      "text": "Uncle Benny, walk. One step.",
+      "secs": 3.45
     },
     {
       "key": "zv54g65",
@@ -1678,7 +1794,8 @@
       "at": "game",
       "pool": "stopBn",
       "where": "the way back's game: Uncle Benny has stopped walking (mine)",
-      "text": "Uncle! Eyes down. Come to me."
+      "text": "Uncle! Eyes down. Come to me.",
+      "secs": 2.81
     },
     {
       "key": "zv54g66",
@@ -1686,7 +1803,8 @@
       "at": "game",
       "pool": "stopRs",
       "where": "the way back's game: Auntie Rose has stopped walking (mine)",
-      "text": "Auntie Rose! Don't look at it. Walk."
+      "text": "Auntie Rose! Don't look at it. Walk.",
+      "secs": 2.81
     },
     {
       "key": "zv54g67",
@@ -1694,7 +1812,8 @@
       "at": "game",
       "pool": "stopRs",
       "where": "the way back's game: Auntie Rose has stopped walking (mine)",
-      "text": "Auntie Rose, hold somebody's hand. Come."
+      "text": "Auntie Rose, hold somebody's hand. Come.",
+      "secs": 2.57
     },
     {
       "key": "zv54g68",
@@ -1702,7 +1821,8 @@
       "at": "game",
       "pool": "stopRs",
       "where": "the way back's game: Auntie Rose has stopped walking (mine)",
-      "text": "Auntie! Stay with us."
+      "text": "Auntie! Stay with us.",
+      "secs": 2.01
     },
     {
       "key": "zv54g69",
@@ -1710,7 +1830,8 @@
       "at": "game",
       "pool": "back",
       "where": "the way back's game: one who had stopped walks again (mine)",
-      "text": "I have you. Walk."
+      "text": "I have you. Walk.",
+      "secs": 2.17
     },
     {
       "key": "zv54g70",
@@ -1718,7 +1839,8 @@
       "at": "game",
       "pool": "back",
       "where": "the way back's game: one who had stopped walks again (mine)",
-      "text": "Good. You're with us. Walk."
+      "text": "Good. You're with us. Walk.",
+      "secs": 2.89
     },
     {
       "key": "zv54g71",
@@ -1726,7 +1848,8 @@
       "at": "game",
       "pool": "back",
       "where": "the way back's game: one who had stopped walks again (mine)",
-      "text": "That's it. Slowly."
+      "text": "That's it. Slowly.",
+      "secs": 1.85
     },
     {
       "key": "zv54g72",
@@ -1734,7 +1857,8 @@
       "at": "game",
       "pool": "back",
       "where": "the way back's game: one who had stopped walks again (mine)",
-      "text": "Come. Next to me."
+      "text": "Come. Next to me.",
+      "secs": 1.61
     },
     {
       "key": "zv54g73",
@@ -1742,7 +1866,8 @@
       "at": "game",
       "pool": "back",
       "where": "the way back's game: one who had stopped walks again (mine)",
-      "text": "Okay. Okay. Keep moving."
+      "text": "Okay. Okay. Keep moving.",
+      "secs": 1.84
     },
     {
       "key": "zv54g74",
@@ -1750,7 +1875,8 @@
       "at": "game",
       "pool": "lowS",
       "where": "the way back's game: his Sanity is low (mine)",
-      "text": "My hands are shaking. Not now."
+      "text": "My hands are shaking. Not now.",
+      "secs": 2.89
     },
     {
       "key": "zv54g75",
@@ -1758,7 +1884,8 @@
       "at": "game",
       "pool": "lowS",
       "where": "the way back's game: his Sanity is low (mine)",
-      "text": "My head is spinning."
+      "text": "My head is spinning.",
+      "secs": 1.69
     },
     {
       "key": "zv54g76",
@@ -1766,7 +1893,8 @@
       "at": "game",
       "pool": "lowS",
       "where": "the way back's game: his Sanity is low (mine)",
-      "text": "I need to breathe. Breathe."
+      "text": "I need to breathe. Breathe.",
+      "secs": 2.89
     },
     {
       "key": "zv54g77",
@@ -1774,7 +1902,8 @@
       "at": "game",
       "pool": "lowS",
       "where": "the way back's game: his Sanity is low (mine)",
-      "text": "I can't take many more of those."
+      "text": "I can't take many more of those.",
+      "secs": 2.81
     },
     {
       "key": "zv54g78",
@@ -1782,7 +1911,8 @@
       "at": "game",
       "pool": "lowS",
       "where": "the way back's game: his Sanity is low (mine)",
-      "text": "Stay awake. Stay awake."
+      "text": "Stay awake. Stay awake.",
+      "secs": 2.73
     },
     {
       "key": "zv54g79",
@@ -1790,7 +1920,8 @@
       "at": "game",
       "pool": "lowN",
       "where": "the way back's game: the nine's nerve is low (mine)",
-      "text": "They are losing it. I have to steady them."
+      "text": "They are losing it. I have to steady them.",
+      "secs": 3.21
     },
     {
       "key": "zv54g80",
@@ -1798,7 +1929,8 @@
       "at": "game",
       "pool": "lowN",
       "where": "the way back's game: the nine's nerve is low (mine)",
-      "text": "I can hear them crying behind me."
+      "text": "I can hear them crying behind me.",
+      "secs": 2.41
     },
     {
       "key": "zv54g81",
@@ -1806,7 +1938,8 @@
       "at": "game",
       "pool": "lowN",
       "where": "the way back's game: the nine's nerve is low (mine)",
-      "text": "They are slowing down."
+      "text": "They are slowing down.",
+      "secs": 1.61
     },
     {
       "key": "zv54g82",
@@ -1814,7 +1947,8 @@
       "at": "game",
       "pool": "lowN",
       "where": "the way back's game: the nine's nerve is low (mine)",
-      "text": "They can't take much more."
+      "text": "They can't take much more.",
+      "secs": 1.45
     },
     {
       "key": "zv54g83",
@@ -1822,7 +1956,8 @@
       "at": "game",
       "pool": "lowN",
       "where": "the way back's game: the nine's nerve is low (mine)",
-      "text": "Somebody is going to stop. I can feel it."
+      "text": "Somebody is going to stop. I can feel it.",
+      "secs": 2.89
     },
     {
       "key": "zv54g84",
@@ -1830,7 +1965,8 @@
       "at": "game",
       "pool": "nobreath",
       "where": "the way back's game: he has no breath left to blow (mine)",
-      "text": "No breath left. Eyes down."
+      "text": "No breath left. Eyes down.",
+      "secs": 3.21
     },
     {
       "key": "zv54g85",
@@ -1838,7 +1974,8 @@
       "at": "game",
       "pool": "nobreath",
       "where": "the way back's game: he has no breath left to blow (mine)",
-      "text": "I need a moment. Eyes down."
+      "text": "I need a moment. Eyes down.",
+      "secs": 3.21
     },
     {
       "key": "zv54g86",
@@ -1846,7 +1983,8 @@
       "at": "game",
       "pool": "nobreath",
       "where": "the way back's game: he has no breath left to blow (mine)",
-      "text": "Nothing left in me. Wait."
+      "text": "Nothing left in me. Wait.",
+      "secs": 3.37
     },
     {
       "key": "zv54g87",
@@ -1854,7 +1992,8 @@
       "at": "game",
       "pool": "chantUp",
       "where": "the way back's game: CHANT ALOUD: he chants out loud and the nine take it up (mine)",
-      "text": "Everybody. Chant with me. Loud."
+      "text": "Everybody. Chant with me. Loud.",
+      "secs": 2.81
     },
     {
       "key": "zv54g88",
@@ -1862,7 +2001,8 @@
       "at": "game",
       "pool": "chantUp",
       "where": "the way back's game: CHANT ALOUD: he chants out loud and the nine take it up (mine)",
-      "text": "Now. All together."
+      "text": "Now. All together.",
+      "secs": 1.85
     },
     {
       "key": "zv54g89",
@@ -1870,7 +2010,8 @@
       "at": "game",
       "pool": "fake",
       "where": "the way back's game: a noise in the bushes, and nothing in them (mine)",
-      "text": "Nothing there. Keep walking."
+      "text": "Nothing there. Keep walking.",
+      "secs": 2.33
     },
     {
       "key": "zv54g90",
@@ -1878,7 +2019,8 @@
       "at": "game",
       "pool": "fake",
       "where": "the way back's game: a noise in the bushes, and nothing in them (mine)",
-      "text": "Only the leaves."
+      "text": "Only the leaves.",
+      "secs": 1.21
     },
     {
       "key": "zv54g91",
@@ -1887,7 +2029,8 @@
       "pool": "after0",
       "where": "the way back's game: after the first stretch, at the stair's foot (mine)",
       "text": "On the way in, nothing showed itself. Now they were coming out.",
-      "thought": true
+      "thought": true,
+      "secs": 4.41
     },
     {
       "key": "zv54g92",
@@ -1896,7 +2039,8 @@
       "pool": "after0",
       "where": "the way back's game: after the first stretch, at the stair's foot (mine)",
       "text": "I kept chanting. It was the only thing I knew to do.",
-      "thought": true
+      "thought": true,
+      "secs": 4.17
     },
     {
       "key": "zv54g93",
@@ -1905,7 +2049,8 @@
       "pool": "after1",
       "where": "the way back's game: after the bend (mine)",
       "text": "Those were the wrapped ones. People buried, and not at rest.",
-      "thought": true
+      "thought": true,
+      "secs": 5.53
     },
     {
       "key": "zv54g94",
@@ -1914,7 +2059,8 @@
       "pool": "after1",
       "where": "the way back's game: after the bend (mine)",
       "text": "I blew, and each one went. I did not ask where.",
-      "thought": true
+      "thought": true,
+      "secs": 4.01
     },
     {
       "key": "zv54g95",
@@ -1923,7 +2069,8 @@
       "pool": "after2",
       "where": "the way back's game: after the lamp that died (mine)",
       "text": "Soldiers. They died here in the war. They are still on duty.",
-      "thought": true
+      "thought": true,
+      "secs": 5.37
     },
     {
       "key": "zv54g96",
@@ -1932,7 +2079,8 @@
       "pool": "after2",
       "where": "the way back's game: after the lamp that died (mine)",
       "text": "No heads. And still they kept in step.",
-      "thought": true
+      "thought": true,
+      "secs": 3.69
     },
     {
       "key": "zv54g97",
@@ -1941,7 +2089,8 @@
       "pool": "after3",
       "where": "the way back's game: after the banana clumps (mine)",
       "text": "The old folks say she waits by the banana trees. I did not want to find out more.",
-      "thought": true
+      "thought": true,
+      "secs": 6.01
     },
     {
       "key": "zv54g98",
@@ -1950,7 +2099,8 @@
       "pool": "after3",
       "where": "the way back's game: after the banana clumps (mine)",
       "text": "Her cry was loud when she was far. When it went soft, she was beside us.",
-      "thought": true
+      "thought": true,
+      "secs": 5.37
     },
     {
       "key": "zv54g99",
@@ -1959,7 +2109,8 @@
       "pool": "after4",
       "where": "the way back's game: after the stretch under the limb (mine)",
       "text": "Something in the big tree was looking at us. I kept my eyes down.",
-      "thought": true
+      "thought": true,
+      "secs": 4.81
     },
     {
       "key": "zv54g100",
@@ -1968,7 +2119,8 @@
       "pool": "after4",
       "where": "the way back's game: after the stretch under the limb (mine)",
       "text": "The woman in red never came while I watched her. Only when I looked away.",
-      "thought": true
+      "thought": true,
+      "secs": 5.37
     },
     {
       "key": "zv54x1",
@@ -1976,7 +2128,8 @@
       "at": "tree",
       "pool": "treeStart",
       "where": "the fight at the tree: as it begins (mine)",
-      "text": "Ryan. He is not hearing us."
+      "text": "Ryan. He is not hearing us.",
+      "secs": 2.65
     },
     {
       "key": "zv54x2",
@@ -1984,7 +2137,8 @@
       "at": "tree",
       "pool": "treeStart",
       "where": "the fight at the tree: as it begins (mine)",
-      "text": "Those threads. They go all the way up into the tree."
+      "text": "Those threads. They go all the way up into the tree.",
+      "secs": 3.69
     },
     {
       "key": "zv54x3",
@@ -1992,7 +2146,8 @@
       "at": "tree",
       "pool": "snap",
       "where": "the fight at the tree: a strand on Ryan has snapped (mine)",
-      "text": "One gone."
+      "text": "One gone.",
+      "secs": 1.13
     },
     {
       "key": "zv54x4",
@@ -2000,7 +2155,8 @@
       "at": "tree",
       "pool": "snap",
       "where": "the fight at the tree: a strand on Ryan has snapped (mine)",
-      "text": "Come back, Ryan."
+      "text": "Come back, Ryan.",
+      "secs": 1.53
     },
     {
       "key": "zv54x5",
@@ -2008,7 +2164,8 @@
       "at": "tree",
       "pool": "snap",
       "where": "the fight at the tree: a strand on Ryan has snapped (mine)",
-      "text": "Another one. Keep going."
+      "text": "Another one. Keep going.",
+      "secs": 1.85
     },
     {
       "key": "zv54x6",
@@ -2016,7 +2173,8 @@
       "at": "tree",
       "pool": "tight",
       "where": "the fight at the tree: a strand has pulled tight on Ryan (mine)",
-      "text": "It has him tighter."
+      "text": "It has him tighter.",
+      "secs": 1.45
     },
     {
       "key": "zv54x7",
@@ -2024,7 +2182,8 @@
       "at": "tree",
       "pool": "tight",
       "where": "the fight at the tree: a strand has pulled tight on Ryan (mine)",
-      "text": "He is going up on his toes."
+      "text": "He is going up on his toes.",
+      "secs": 2.49
     },
     {
       "key": "zv54x8",
@@ -2032,7 +2191,8 @@
       "at": "tree",
       "pool": "look",
       "where": "the fight at the tree: the tree looks (mine)",
-      "text": "It is looking. Eyes down."
+      "text": "It is looking. Eyes down.",
+      "secs": 2.57
     },
     {
       "key": "zv54x9",
@@ -2040,7 +2200,8 @@
       "at": "tree",
       "pool": "look",
       "where": "the fight at the tree: the tree looks (mine)",
-      "text": "Down. Don't look up."
+      "text": "Down. Don't look up.",
+      "secs": 1.45
     },
     {
       "key": "zv54x10",
@@ -2048,7 +2209,8 @@
       "at": "tree",
       "pool": "look",
       "where": "the fight at the tree: the tree looks (mine)",
-      "text": "It is not angry. It is only looking."
+      "text": "It is not angry. It is only looking.",
+      "secs": 2.97
     },
     {
       "key": "zv54x11",
@@ -2056,7 +2218,8 @@
       "at": "tree",
       "pool": "down2",
       "where": "the fight at the tree: its hold is broken and its hair comes down (mine)",
-      "text": "Its hair. It is coming down the tree."
+      "text": "Its hair. It is coming down the tree.",
+      "secs": 2.65
     },
     {
       "key": "zv54x12",
@@ -2064,7 +2227,8 @@
       "at": "tree",
       "pool": "down2",
       "where": "the fight at the tree: its hold is broken and its hair comes down (mine)",
-      "text": "It is on the ground. It is going for the others."
+      "text": "It is on the ground. It is going for the others.",
+      "secs": 2.97
     },
     {
       "key": "zv54x13",
@@ -2072,7 +2236,8 @@
       "at": "tree",
       "pool": "through",
       "where": "the fight at the tree: its hair on the ground reached the nine (mine)",
-      "text": "One got past me."
+      "text": "One got past me.",
+      "secs": 1.53
     },
     {
       "key": "zv54x14",
@@ -2080,7 +2245,8 @@
       "at": "tree",
       "pool": "ladyRyan",
       "where": "the fight at the tree: the lady in red stands beside Ryan (mine)",
-      "text": "The woman in red. Beside him."
+      "text": "The woman in red. Beside him.",
+      "secs": 3.05
     },
     {
       "key": "js54g1",
@@ -2088,7 +2254,8 @@
       "at": "game",
       "pool": "w_trunk",
       "where": "the way back's game: a warning, as it comes: one hops out from behind a road tree",
-      "text": "Eh! Behind that tree! Something behind the tree!"
+      "text": "Eh! Behind that tree! Something behind the tree!",
+      "secs": 2.93
     },
     {
       "key": "js54g2",
@@ -2096,7 +2263,8 @@
       "at": "game",
       "pool": "w_parade",
       "where": "the way back's game: a warning, as it comes: three stand in a row under the lamp",
-      "text": "Brother, in front. Got people standing under the lamp."
+      "text": "Brother, in front. Got people standing under the lamp.",
+      "secs": 3.75
     },
     {
       "key": "js54g3",
@@ -2104,7 +2272,8 @@
       "at": "game",
       "pool": "w_overhead",
       "where": "the way back's game: a warning, as it comes: her shadow goes along the road; she is above",
-      "text": "On top! Something flew over us!"
+      "text": "On top! Something flew over us!",
+      "secs": 2.43
     },
     {
       "key": "js54g4",
@@ -2112,7 +2281,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Jason, afraid",
-      "text": "Okay. Okay. I believe already. Can we go faster?"
+      "text": "Okay. Okay. I believe already. Can we go faster?",
+      "secs": 4.1
     },
     {
       "key": "js54g5",
@@ -2120,7 +2290,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Jason, afraid",
-      "text": "I'm not filming. See? Phone in pocket."
+      "text": "I'm not filming. See? Phone in pocket.",
+      "secs": 3.0
     },
     {
       "key": "js54g6",
@@ -2128,7 +2299,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Jason, afraid",
-      "text": "I take back what I said just now. I take back everything."
+      "text": "I take back what I said just now. I take back everything.",
+      "secs": 3.49
     },
     {
       "key": "js54g7",
@@ -2136,7 +2308,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Jason, afraid",
-      "text": "Why I open my big mouth. Why."
+      "text": "Why I open my big mouth. Why.",
+      "secs": 3.4
     },
     {
       "key": "js54g8",
@@ -2144,7 +2317,8 @@
       "at": "game",
       "pool": "early",
       "where": "the way back's game: Jason, at its very start, before he believes it",
-      "text": "I see nothing leh. You all sure or not?"
+      "text": "I see nothing leh. You all sure or not?",
+      "secs": 3.06
     },
     {
       "key": "js54x1",
@@ -2152,7 +2326,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Jason, behind him",
-      "text": "Ryan! Eh, Ryan! Come back lah!"
+      "text": "Ryan! Eh, Ryan! Come back lah!",
+      "secs": 2.67
     },
     {
       "key": "js54x2",
@@ -2160,7 +2335,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Jason, behind him",
-      "text": "Brother, what is that on him? What is that?"
+      "text": "Brother, what is that on him? What is that?",
+      "secs": 2.61
     },
     {
       "key": "ly54g1",
@@ -2168,7 +2344,8 @@
       "at": "game",
       "pool": "w_tail",
       "where": "the way back's game: a warning, as it comes: one comes up behind the last of them",
-      "text": "Brother! Behind us! Behind!"
+      "text": "Brother! Behind us! Behind!",
+      "secs": 2.48
     },
     {
       "key": "ly54g2",
@@ -2176,7 +2353,8 @@
       "at": "game",
       "pool": "w_drain",
       "where": "the way back's game: a warning, as it comes: one comes up out of the drain",
-      "text": "The drain! Something climbing out of the drain!"
+      "text": "The drain! Something climbing out of the drain!",
+      "secs": 3.07
     },
     {
       "key": "ly54g3",
@@ -2184,7 +2362,8 @@
       "at": "game",
       "pool": "w_ladyLamp",
       "where": "the way back's game: a warning, as it comes: the lady in red stands under the lamp, her back to them",
-      "text": "Who is that woman at the lamp?"
+      "text": "Who is that woman at the lamp?",
+      "secs": 2.46
     },
     {
       "key": "ly54g4",
@@ -2192,7 +2371,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Lily, afraid",
-      "text": "Ryan, hold my hand. Don't let go."
+      "text": "Ryan, hold my hand. Don't let go.",
+      "secs": 3.12
     },
     {
       "key": "ly54g5",
@@ -2200,7 +2380,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Lily, afraid",
-      "text": "Namo Amituofo. Namo Amituofo."
+      "text": "Namo Amituofo. Namo Amituofo.",
+      "secs": 3.27
     },
     {
       "key": "ly54g6",
@@ -2208,7 +2389,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Lily, afraid",
-      "text": "I told his mother I would look after him."
+      "text": "I told his mother I would look after him.",
+      "secs": 2.75
     },
     {
       "key": "ly54g7",
@@ -2216,7 +2398,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Lily, afraid",
-      "text": "Everybody stay together. Don't anyhow run."
+      "text": "Everybody stay together. Don't anyhow run.",
+      "secs": 3.33
     },
     {
       "key": "ly54g8",
@@ -2224,7 +2407,8 @@
       "at": "game",
       "pool": "early",
       "where": "the way back's game: Auntie Lily, at its very start",
-      "text": "Jason, you better not say anything now."
+      "text": "Jason, you better not say anything now.",
+      "secs": 2.89
     },
     {
       "key": "ly54x1",
@@ -2232,7 +2416,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Auntie Lily, behind him",
-      "text": "Ryan! Boy, come back!"
+      "text": "Ryan! Boy, come back!",
+      "secs": 2.23
     },
     {
       "key": "ly54x2",
@@ -2240,7 +2425,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Auntie Lily, behind him",
-      "text": "Let me go to him. Brother, please. Let me go to him."
+      "text": "Let me go to him. Brother, please. Let me go to him.",
+      "secs": 3.9
     },
     {
       "key": "ds54g1",
@@ -2248,7 +2434,8 @@
       "at": "game",
       "pool": "w_across",
       "where": "the way back's game: a warning, as it comes: three stand along the far kerb",
-      "text": "Brother, across the road. Three of them."
+      "text": "Brother, across the road. Three of them.",
+      "secs": 2.66
     },
     {
       "key": "ds54g2",
@@ -2256,7 +2443,8 @@
       "at": "game",
       "pool": "w_farLamp",
       "where": "the way back's game: a warning, as it comes: a figure stands under the lamp ahead",
-      "text": "Under the lamp in front. Somebody is standing there."
+      "text": "Under the lamp in front. Somebody is standing there.",
+      "secs": 3.71
     },
     {
       "key": "ds54g3",
@@ -2264,7 +2452,8 @@
       "at": "game",
       "pool": "w_flank",
       "where": "the way back's game: a warning, as it comes: a file of soldiers marches at the nine's side",
-      "text": "Soldiers! At the side, coming to us!"
+      "text": "Soldiers! At the side, coming to us!",
+      "secs": 2.68
     },
     {
       "key": "ds54g4",
@@ -2272,7 +2461,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Desmond, afraid",
-      "text": "Same feeling as the hotel. Same feeling."
+      "text": "Same feeling as the hotel. Same feeling.",
+      "secs": 3.48
     },
     {
       "key": "ds54g5",
@@ -2280,7 +2470,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Desmond, afraid",
-      "text": "Don't look, don't look, don't look."
+      "text": "Don't look, don't look, don't look.",
+      "secs": 2.47
     },
     {
       "key": "ds54g6",
@@ -2288,7 +2479,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Desmond, afraid",
-      "text": "Brother knows what to do. Just follow him."
+      "text": "Brother knows what to do. Just follow him.",
+      "secs": 2.68
     },
     {
       "key": "ds54g7",
@@ -2296,7 +2488,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Desmond, afraid",
-      "text": "I am holding my amulet so tight my hand hurts."
+      "text": "I am holding my amulet so tight my hand hurts.",
+      "secs": 3.54
     },
     {
       "key": "ds54g8",
@@ -2304,7 +2497,8 @@
       "at": "game",
       "pool": "early",
       "where": "the way back's game: Desmond, at its very start",
-      "text": "This place is not right. I can feel it already."
+      "text": "This place is not right. I can feel it already.",
+      "secs": 3.61
     },
     {
       "key": "ds54x1",
@@ -2312,7 +2506,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Desmond, behind him",
-      "text": "He is not moving. Brother, he is not moving."
+      "text": "He is not moving. Brother, he is not moving.",
+      "secs": 3.0
     },
     {
       "key": "ds54x2",
@@ -2320,7 +2515,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Desmond, behind him",
-      "text": "Nobody go near. Listen to Brother."
+      "text": "Nobody go near. Listen to Brother.",
+      "secs": 2.12
     },
     {
       "key": "bn54g1",
@@ -2328,7 +2524,8 @@
       "at": "game",
       "pool": "w_bundle",
       "where": "the way back's game: a warning, as it comes: a bundle lies across the path",
-      "text": "Eh, what is that on the path? Who throw rubbish here?"
+      "text": "Eh, what is that on the path? Who throw rubbish here?",
+      "secs": 3.77
     },
     {
       "key": "bn54g2",
@@ -2336,7 +2533,8 @@
       "at": "game",
       "pool": "w_sentry",
       "where": "the way back's game: a warning, as it comes: one soldier marks time in the road far ahead, his back turned",
-      "text": "In front there. One fellow standing in the middle of the road."
+      "text": "In front there. One fellow standing in the middle of the road.",
+      "secs": 4.25
     },
     {
       "key": "bn54g3",
@@ -2344,7 +2542,8 @@
       "at": "game",
       "pool": "w_crosser",
       "where": "the way back's game: a warning, as it comes: one bounds across the road far off and into the trees",
-      "text": "Something ran across. Far in front. You all saw or not?"
+      "text": "Something ran across. Far in front. You all saw or not?",
+      "secs": 3.93
     },
     {
       "key": "bn54g4",
@@ -2352,7 +2551,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Uncle Benny, afraid",
-      "text": "Namo tassa... namo tassa... aiyah, what comes next."
+      "text": "Namo tassa... namo tassa... aiyah, what comes next.",
+      "secs": 4.41
     },
     {
       "key": "bn54g5",
@@ -2360,7 +2560,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Uncle Benny, afraid",
-      "text": "My knee. Of all nights, my knee."
+      "text": "My knee. Of all nights, my knee.",
+      "secs": 3.78
     },
     {
       "key": "bn54g6",
@@ -2368,7 +2569,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Uncle Benny, afraid",
-      "text": "Next time we go for supper only. No more walk."
+      "text": "Next time we go for supper only. No more walk.",
+      "secs": 3.7
     },
     {
       "key": "bn54g7",
@@ -2376,7 +2578,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Uncle Benny, afraid",
-      "text": "I am too old for this. Really."
+      "text": "I am too old for this. Really.",
+      "secs": 3.21
     },
     {
       "key": "bn54g8",
@@ -2384,7 +2587,8 @@
       "at": "game",
       "pool": "early",
       "where": "the way back's game: Uncle Benny, at its very start",
-      "text": "Walk off the dinner, good also."
+      "text": "Walk off the dinner, good also.",
+      "secs": 2.32
     },
     {
       "key": "bn54g9",
@@ -2392,7 +2596,8 @@
       "at": "game",
       "pool": "stoppedBn",
       "where": "the way back's game: Uncle Benny stops walking",
-      "text": "I cannot. My legs don't want to move."
+      "text": "I cannot. My legs don't want to move.",
+      "secs": 3.14
     },
     {
       "key": "bn54g10",
@@ -2400,7 +2605,8 @@
       "at": "game",
       "pool": "stoppedBn",
       "where": "the way back's game: Uncle Benny stops walking",
-      "text": "Wait. Wait. I cannot breathe."
+      "text": "Wait. Wait. I cannot breathe.",
+      "secs": 3.13
     },
     {
       "key": "bn54g11",
@@ -2408,7 +2614,8 @@
       "at": "game",
       "pool": "freedBn",
       "where": "the way back's game: Uncle Benny walks again",
-      "text": "Okay. Okay. I can walk."
+      "text": "Okay. Okay. I can walk.",
+      "secs": 3.14
     },
     {
       "key": "bn54g12",
@@ -2416,7 +2623,8 @@
       "at": "game",
       "pool": "freedBn",
       "where": "the way back's game: Uncle Benny walks again",
-      "text": "Sorry ah. Sorry. I'm coming."
+      "text": "Sorry ah. Sorry. I'm coming.",
+      "secs": 2.94
     },
     {
       "key": "bn54x1",
@@ -2424,7 +2632,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Uncle Benny, behind him",
-      "text": "That boy. Somebody get that boy."
+      "text": "That boy. Somebody get that boy.",
+      "secs": 2.47
     },
     {
       "key": "bn54x2",
@@ -2432,7 +2641,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Uncle Benny, behind him",
-      "text": "Don't look up, don't look up, don't look up."
+      "text": "Don't look up, don't look up, don't look up.",
+      "secs": 2.57
     },
     {
       "key": "rs54g1",
@@ -2440,7 +2650,8 @@
       "at": "game",
       "pool": "w_perch",
       "where": "the way back's game: a warning, as it comes: she hangs over the head of the lamp",
-      "text": "The lamp post! On top of the lamp post!"
+      "text": "The lamp post! On top of the lamp post!",
+      "secs": 2.93
     },
     {
       "key": "rs54g2",
@@ -2448,7 +2659,8 @@
       "at": "game",
       "pool": "w_sea",
       "where": "the way back's game: a warning, as it comes: she rises over the fence across the road",
-      "text": "From the sea side! Something white!"
+      "text": "From the sea side! Something white!",
+      "secs": 2.59
     },
     {
       "key": "rs54g3",
@@ -2456,7 +2668,8 @@
       "at": "game",
       "pool": "w_fake",
       "where": "the way back's game: a warning, as it comes: a noise in the bushes, and nothing in them",
-      "text": "There! In the bushes! ...Eh. Nothing."
+      "text": "There! In the bushes! ...Eh. Nothing.",
+      "secs": 3.59
     },
     {
       "key": "rs54g4",
@@ -2464,7 +2677,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Rose, afraid",
-      "text": "So cold. Why so cold suddenly."
+      "text": "So cold. Why so cold suddenly.",
+      "secs": 3.47
     },
     {
       "key": "rs54g5",
@@ -2472,7 +2686,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Rose, afraid",
-      "text": "Benny, walk faster lah."
+      "text": "Benny, walk faster lah.",
+      "secs": 2.17
     },
     {
       "key": "rs54g6",
@@ -2480,7 +2695,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Rose, afraid",
-      "text": "I want to go home. I just want to go home."
+      "text": "I want to go home. I just want to go home.",
+      "secs": 3.7
     },
     {
       "key": "rs54g7",
@@ -2488,7 +2704,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Auntie Rose, afraid",
-      "text": "Don't leave me behind. Please."
+      "text": "Don't leave me behind. Please.",
+      "secs": 2.6
     },
     {
       "key": "rs54g8",
@@ -2496,7 +2713,8 @@
       "at": "game",
       "pool": "early",
       "where": "the way back's game: Auntie Rose, at its very start",
-      "text": "So dark here. My torch also like no use."
+      "text": "So dark here. My torch also like no use.",
+      "secs": 4.13
     },
     {
       "key": "rs54g9",
@@ -2504,7 +2722,8 @@
       "at": "game",
       "pool": "stoppedRs",
       "where": "the way back's game: Auntie Rose stops walking",
-      "text": "I cannot walk. I cannot."
+      "text": "I cannot walk. I cannot.",
+      "secs": 2.61
     },
     {
       "key": "rs54g10",
@@ -2512,7 +2731,8 @@
       "at": "game",
       "pool": "stoppedRs",
       "where": "the way back's game: Auntie Rose stops walking",
-      "text": "My legs are like jelly. I cannot."
+      "text": "My legs are like jelly. I cannot.",
+      "secs": 3.07
     },
     {
       "key": "rs54g11",
@@ -2520,7 +2740,8 @@
       "at": "game",
       "pool": "freedRs",
       "where": "the way back's game: Auntie Rose walks again",
-      "text": "Thank you ah. Thank you."
+      "text": "Thank you ah. Thank you.",
+      "secs": 2.17
     },
     {
       "key": "rs54g12",
@@ -2528,7 +2749,8 @@
       "at": "game",
       "pool": "freedRs",
       "where": "the way back's game: Auntie Rose walks again",
-      "text": "I'm okay. I'm okay. Walk, walk."
+      "text": "I'm okay. I'm okay. Walk, walk.",
+      "secs": 3.2
     },
     {
       "key": "rs54x1",
@@ -2536,7 +2758,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Auntie Rose, behind him",
-      "text": "Aiyoh, the boy. The boy!"
+      "text": "Aiyoh, the boy. The boy!",
+      "secs": 2.23
     },
     {
       "key": "rs54x2",
@@ -2544,7 +2767,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Auntie Rose, behind him",
-      "text": "Lily, don't go. Don't go!"
+      "text": "Lily, don't go. Don't go!",
+      "secs": 2.4
     },
     {
       "key": "ml54g1",
@@ -2552,7 +2776,8 @@
       "at": "game",
       "pool": "w_banana",
       "where": "the way back's game: a warning, as it comes: she stands low among the banana leaves",
-      "text": "The banana trees. Somebody is standing inside."
+      "text": "The banana trees. Somebody is standing inside.",
+      "secs": 3.9
     },
     {
       "key": "ml54g2",
@@ -2560,7 +2785,8 @@
       "at": "game",
       "pool": "w_crown",
       "where": "the way back's game: a warning, as it comes: two hang in a road tree's crown",
-      "text": "Up there! Hanging from the tree!"
+      "text": "Up there! Hanging from the tree!",
+      "secs": 2.42
     },
     {
       "key": "ml54g3",
@@ -2568,7 +2794,8 @@
       "at": "game",
       "pool": "w_limb",
       "where": "the way back's game: a warning, as it comes: bundles are let down from the big tree's limb",
-      "text": "They are coming down from the branch!"
+      "text": "They are coming down from the branch!",
+      "secs": 2.0
     },
     {
       "key": "ml54g4",
@@ -2576,7 +2803,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Mei Ling, afraid",
-      "text": "I don't want to see. I don't want to see."
+      "text": "I don't want to see. I don't want to see.",
+      "secs": 3.35
     },
     {
       "key": "ml54g5",
@@ -2584,7 +2812,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Mei Ling, afraid",
-      "text": "Can somebody hold my hand?"
+      "text": "Can somebody hold my hand?",
+      "secs": 2.07
     },
     {
       "key": "ml54g6",
@@ -2592,7 +2821,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Mei Ling, afraid",
-      "text": "My heart is beating so fast."
+      "text": "My heart is beating so fast.",
+      "secs": 2.4
     },
     {
       "key": "ml54g7",
@@ -2600,7 +2830,8 @@
       "at": "game",
       "pool": "fear",
       "where": "the way back's game: Mei Ling, afraid",
-      "text": "Are we near the village yet?"
+      "text": "Are we near the village yet?",
+      "secs": 2.05
     },
     {
       "key": "ml54g8",
@@ -2608,7 +2839,8 @@
       "at": "game",
       "pool": "early",
       "where": "the way back's game: Mei Ling, at its very start",
-      "text": "It is just a road. Just a road at night."
+      "text": "It is just a road. Just a road at night.",
+      "secs": 3.51
     },
     {
       "key": "ml54g9",
@@ -2616,7 +2848,8 @@
       "at": "game",
       "pool": "stoppedMl",
       "where": "the way back's game: Mei Ling stops walking",
-      "text": "I can't. I can't move."
+      "text": "I can't. I can't move.",
+      "secs": 2.49
     },
     {
       "key": "ml54g10",
@@ -2624,7 +2857,8 @@
       "at": "game",
       "pool": "stoppedMl",
       "where": "the way back's game: Mei Ling stops walking",
-      "text": "It's looking at me. It's looking at me."
+      "text": "It's looking at me. It's looking at me.",
+      "secs": 2.9
     },
     {
       "key": "ml54g11",
@@ -2632,7 +2866,8 @@
       "at": "game",
       "pool": "freedMl",
       "where": "the way back's game: Mei Ling walks again",
-      "text": "Okay. I'm here. I'm walking."
+      "text": "Okay. I'm here. I'm walking.",
+      "secs": 3.25
     },
     {
       "key": "ml54g12",
@@ -2640,7 +2875,8 @@
       "at": "game",
       "pool": "freedMl",
       "where": "the way back's game: Mei Ling walks again",
-      "text": "Sorry. Sorry, Brother."
+      "text": "Sorry. Sorry, Brother.",
+      "secs": 2.44
     },
     {
       "key": "ml54x1",
@@ -2648,7 +2884,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Mei Ling, behind him",
-      "text": "Ryan! Ryan, can you hear us?"
+      "text": "Ryan! Ryan, can you hear us?",
+      "secs": 2.27
     },
     {
       "key": "ml54x2",
@@ -2656,7 +2893,8 @@
       "at": "tree",
       "pool": "treeNine",
       "where": "the fight at the tree: Mei Ling, behind him",
-      "text": "Why is he looking up? Why is he looking up?"
+      "text": "Why is he looking up? Why is he looking up?",
+      "secs": 2.82
     },
     {
       "key": "ry54x1",
@@ -2664,7 +2902,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "It is so tall. Even sitting down."
+      "text": "It is so tall. Even sitting down.",
+      "secs": 3.61
     },
     {
       "key": "ry54x2",
@@ -2672,7 +2911,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "It is looking at me."
+      "text": "It is looking at me.",
+      "secs": 2.01
     },
     {
       "key": "ry54x3",
@@ -2680,7 +2920,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "Auntie, don't shout. It doesn't like it."
+      "text": "Auntie, don't shout. It doesn't like it.",
+      "secs": 3.45
     },
     {
       "key": "ry54x4",
@@ -2688,7 +2929,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "I can't close my eyes."
+      "text": "I can't close my eyes.",
+      "secs": 2.23
     },
     {
       "key": "ry54x5",
@@ -2696,7 +2938,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "Its hair is so long."
+      "text": "Its hair is so long.",
+      "secs": 2.45
     },
     {
       "key": "ry54x6",
@@ -2704,7 +2947,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "It wants me to come up."
+      "text": "It wants me to come up.",
+      "secs": 2.08
     },
     {
       "key": "ry54x7",
@@ -2712,7 +2956,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "So quiet up there."
+      "text": "So quiet up there.",
+      "secs": 2.17
     },
     {
       "key": "ry54x8",
@@ -2720,7 +2965,8 @@
       "at": "tree",
       "pool": "ryanHeld",
       "where": "the fight at the tree: Ryan, held under it: far away, calm, wrong",
-      "text": "I'm okay. I just want to look a bit more."
+      "text": "I'm okay. I just want to look a bit more.",
+      "secs": 3.47
     },
     {
       "key": "zv54u1",
@@ -2728,7 +2974,8 @@
       "at": "game",
       "pool": "ugh",
       "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
-      "text": "Ugh!"
+      "text": "Ugh!",
+      "secs": 1.69
     },
     {
       "key": "zv54u2",
@@ -2736,7 +2983,8 @@
       "at": "game",
       "pool": "ugh",
       "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
-      "text": "Agh!"
+      "text": "Agh!",
+      "secs": 1.21
     },
     {
       "key": "zv54u3",
@@ -2744,7 +2992,8 @@
       "at": "game",
       "pool": "ugh",
       "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
-      "text": "Hnngh!"
+      "text": "Hnngh!",
+      "secs": 1.13
     },
     {
       "key": "zv54u4",
@@ -2752,7 +3001,8 @@
       "at": "game",
       "pool": "ugh",
       "where": "the way back's game: his cry on the frame a ghost reaches him (a sound laid over the hit, never queued, no caption) (mine; e5c3's R41: \"an ughh sound\" at every hit)",
-      "text": "Aagh... ugh."
+      "text": "Aagh... ugh.",
+      "secs": 2.09
     },
     {
       "key": "zv54u5",
@@ -2760,7 +3010,8 @@
       "at": "game",
       "pool": "gasp",
       "where": "the way back's game: his gasp as the tree's look lands on him (a sound, no caption) (mine)",
-      "text": "Hah!"
+      "text": "Hah!",
+      "secs": 1.45
     },
     {
       "key": "zv54u6",
@@ -2768,7 +3019,8 @@
       "at": "game",
       "pool": "gasp",
       "where": "the way back's game: his gasp as the tree's look lands on him (a sound, no caption) (mine)",
-      "text": "Ah!"
+      "text": "Ah!",
+      "secs": 0.81
     },
     {
       "key": "zv54u7",
@@ -2776,7 +3028,8 @@
       "at": "game",
       "pool": "faint",
       "where": "the way back's game: his groan as his Sanity runs out and he goes down (a sound under the engine's own faint; e5c3's R41: \"as he faints there should maybe be a groaning voice\") (mine)",
-      "text": "Aaaghh... nnnghh..."
+      "text": "Aaaghh... nnnghh...",
+      "secs": 2.73
     },
     {
       "key": "zv54u8",
@@ -2784,7 +3037,8 @@
       "at": "game",
       "pool": "faint",
       "where": "the way back's game: his groan as his Sanity runs out and he goes down (a sound under the engine's own faint; e5c3's R41: \"as he faints there should maybe be a groaning voice\") (mine)",
-      "text": "Ohh... ugh..."
+      "text": "Ohh... ugh...",
+      "secs": 2.25
     },
     {
       "key": "ml54c1",
@@ -2792,7 +3046,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Aaah!"
+      "text": "Aaah!",
+      "secs": 1.24
     },
     {
       "key": "ml54c2",
@@ -2800,7 +3055,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "No, no, no!"
+      "text": "No, no, no!",
+      "secs": 2.05
     },
     {
       "key": "bn54c1",
@@ -2808,7 +3064,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Aiyoh!"
+      "text": "Aiyoh!",
+      "secs": 1.21
     },
     {
       "key": "bn54c2",
@@ -2816,7 +3073,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Wah!"
+      "text": "Wah!",
+      "secs": 0.91
     },
     {
       "key": "rs54c1",
@@ -2824,7 +3082,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Aiyah!"
+      "text": "Aiyah!",
+      "secs": 1.09
     },
     {
       "key": "rs54c2",
@@ -2832,7 +3091,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Aiyoh, aiyoh!"
+      "text": "Aiyoh, aiyoh!",
+      "secs": 1.68
     },
     {
       "key": "js54c1",
@@ -2840,7 +3100,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Wah lau!"
+      "text": "Wah lau!",
+      "secs": 1.35
     },
     {
       "key": "js54c2",
@@ -2848,7 +3109,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Oi, oi, oi!"
+      "text": "Oi, oi, oi!",
+      "secs": 1.74
     },
     {
       "key": "ly54c1",
@@ -2856,7 +3118,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Amituofo!"
+      "text": "Amituofo!",
+      "secs": 1.47
     },
     {
       "key": "ds54c1",
@@ -2864,7 +3127,8 @@
       "at": "game",
       "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
-      "text": "Oh no. Oh no."
+      "text": "Oh no. Oh no.",
+      "secs": 2.39
     }
   ]
 }

@@ -111,7 +111,13 @@ CHOSEN = {  # (v32.0) PICKS MADE BY THE VOICE: his 133 picked lines were measure
     # the closer one is taken (eleven_v3 re-rolls a voice's character take by take: e5c3's R15)
     'zv54g17': ('b', 'by the voice: a reads 0.09 to his own long lines, b 0.27 (one word, 0.6 s: neither can read high)'),
     'zv54g20': ('a', 'by the voice: b reads 0.14 to his own long lines, a 0.53'),
-    'zv54x4': ('b', 'by the voice: a reads 0.36 to his own long lines, b 0.55')}
+    'zv54x4': ('b', 'by the voice: a reads 0.36 to his own long lines, b 0.55'),
+    # PICKS MADE BY THE WORDS (finish.py's unprompted transcriber heard the measured pick say another word; both takes
+    # then heard again without a prompt, word by word with each word's confidence; the other take, clean, heard right)
+    'zv54g14': ('b', 'by the words: a is heard "below, now.", b "Blow now."'),
+    'rs54g5': ('a', 'by the words: b is heard "Benny, what fast to learn?", a "Benny, walk faster now!"'),
+    'bn54g6': ('b', 'by the words: a is heard "No more work.", b "No more walk."'),
+    'bn54g1': ('a', 'by the words: b is heard "Who told rubbish here?", a "Who\'d throw rubbish here?"')}
 
 def score(t, who, nwords, med=None, pali=False):
     ok = t['clean_end'] and not t['tag_said'] and (pali or t['sim'] >= 0.8) and not t.get('refused')
