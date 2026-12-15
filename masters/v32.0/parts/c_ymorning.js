@@ -93,7 +93,10 @@
        one who speaks to him; then the door again or the light on the balcony. `M` the ending's own beats (from END54) */
     function morningKeys(k, T) {
       const keys = [], ryanF = headOfN('ryan', 0.03), lilyF = headOfN('lily', 0.03);
-      const doorEye = [HX - 1.85, EYE, -0.3], doorAt = [HX - 3.75, 1.45, -3.1];
+      /* (build 70's picture: from beside the door its open leaf filled a third of the frame and a bare wall the rest. From the
+         room's middle by his dining table, over the back of his sofa: the door square in the middle, who stands in it from
+         the knees up, his altar cabinet at the left) */
+      const doorEye = [HX - 1.3, EYE, 0.85], doorAt = [HX - 3.75, 1.4, -2.7];
       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
       const talk = (key, who) => { if (T[key] == null) return; keys.push(keyAt(T[key] - 0.15, 'door', doorEye, headOfN(who, 0.02), { fp: 48, fd: 40 })); };
@@ -108,10 +111,14 @@
       keys.push(keyAt(T.balcony - 0.01, 'altar', [HX - 3.2, 1.32, 0.48], bowl, { fp: 40, fd: 33 }));
       /* the balcony: from inside, through the open sliding door, Ryan on his stool with the city behind him */
       const S = MORNAT.stool, rHead = [S[0], 1.08, S[1]];
-      keys.push(keyAt(T.balcony, 'balcony', [HX + 1.25, EYE, 0.35], [S[0] + 0.1, 0.95, S[1]], { cut: true, fp: 58, fd: 48 }));
-      /* close on the water: from the balcony's end, at his shoulder's height, the water through the light */
-      keys.push(keyAt(T.balcony + 2.4, 'the water', [HX + 1.45, 1.28, 3.0], rHead, { cut: true, fp: 44, fd: 37 }));
-      keys.push(keyAt(T.balcony + 6.4, 'the water', [HX + 1.25, 1.24, 3.12], rHead, { fp: 40, fd: 34 }));
+      /* (build 70's picture: from the room's middle Auntie Lily stood between the lens and him, and the dipper hung in the air
+         over him with nobody near it. From inside by the glass, to his left: him on his stool, the city behind him, the
+         others behind the lens) */
+      keys.push(keyAt(T.balcony, 'balcony', [HX - 2.0, EYE, 2.3], [S[0] + 0.1, 0.95, S[1]], { cut: true, fp: 58, fd: 48 }));
+      /* THE POUR IS HIS OWN, through his eyes: standing behind Ryan's right shoulder and looking down on his head, the dipper
+         in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
+      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.42, 1.64, S[1] - 0.38], rHead, { cut: true, fp: 52, fd: 44 }));
+      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.36, 1.6, S[1] - 0.3], rHead, { fp: 46, fd: 39 }));
       /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
       const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
       for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
@@ -153,13 +160,14 @@
       const later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && (t < later || k === 'D');
       const S = MORNAT.stool, M0 = MRN;
       M0.stool.visible = onBalc; if (onBalc) { M0.stool.position.set(S[0], -0.05, S[1]); M0.stool.rotation.y = S[2]; }
-      const u = (t - T.balcony - POUR.at) / POUR.secs, pouring = onBalc && u >= -0.3 && u <= 1.25 && !(k === 'D' && t >= later);
+      /* (the dipper only in the shot through his eyes: it comes into it there, tips, pours, and goes with the shot) */
+      const u = (t - T.balcony - POUR.at) / POUR.secs, pouring = onBalc && u >= -0.12 && u <= 1.25 && !(k === 'D' && t >= later);
       M0.dipper.visible = pouring;
-      const head = [S[0], 1.17, S[1]];
-      if (pouring) { const tip = smo(c01((u + 0.3) / 0.35)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(S[0] + 0.12, 1.62, S[1] + 0.02); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
+      const head = [S[0], 1.17, S[1]], DIP = [S[0] + 0.16, 1.44, S[1] - 0.08];
+      if (pouring) { const tip = smo(c01((u + 0.12) / 0.3)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(DIP[0], DIP[1], DIP[2]); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
       const flow = pouring ? c01(u / 0.12) * c01((1.05 - u) / 0.12) : 0;
       M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.62 * flow;
-      if (M0.stream.visible) { const top = 1.57, bot = head[1] + 0.06; M0.stream.position.set(S[0] + 0.05, (top + bot) / 2, S[1] + 0.02); M0.stream.scale.set(0.045 + 0.015 * flow, top - bot, 1);
+      if (M0.stream.visible) { const top = DIP[1] - 0.06, bot = head[1] + 0.06; M0.stream.position.set(S[0] + 0.07, (top + bot) / 2, S[1] - 0.03); M0.stream.scale.set(0.045 + 0.015 * flow, top - bot, 1);
         camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
       M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
         d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;

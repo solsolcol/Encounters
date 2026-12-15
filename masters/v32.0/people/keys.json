@@ -24,6 +24,42 @@
   "note": "Jason's FULL body, the same way (300,000)"
  },
  {
+  "group": "people",
+  "key": "p54benny",
+  "file": "p54benny.glb",
+  "note": "Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own"
+ },
+ {
+  "group": "people",
+  "key": "p54rose",
+  "file": "p54rose.glb",
+  "note": "Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way"
+ },
+ {
+  "group": "people",
+  "key": "p54meiling",
+  "file": "p54meiling.glb",
+  "note": "Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way"
+ },
+ {
+  "group": "people",
+  "key": "p54bennyh",
+  "file": "p54bennyh.glb",
+  "note": "Uncle Benny's FULL body (300,000), drawn within 2.2 m and in close shots (v26.5)"
+ },
+ {
+  "group": "people",
+  "key": "p54roseh",
+  "file": "p54roseh.glb",
+  "note": "Auntie Rose's FULL body (300,000), the same way"
+ },
+ {
+  "group": "people",
+  "key": "p54meilingh",
+  "file": "p54meilingh.glb",
+  "note": "Mei Ling's FULL body (300,000), the same way"
+ },
+ {
   "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
   "key": "p54gpontianak",
   "file": "p54gpontianak.glb",
