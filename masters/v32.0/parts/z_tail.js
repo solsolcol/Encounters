@@ -19,6 +19,9 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0.4, 2.2, 1, 0);                                               // (black, the hawker centre's noise, then the picture on his eyes)
     for (const n of SAID.open) capAt(api, T[n], n);
+    { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+//@@CUE open
+    }
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
@@ -40,6 +43,9 @@
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.fence) capAt(api, T[n], n);
+    { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+//@@CUE fence
+    }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -56,6 +62,9 @@
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.turn) capAt(api, T[n], n);
+    { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+//@@CUE turn
+    }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

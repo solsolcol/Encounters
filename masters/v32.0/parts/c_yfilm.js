@@ -311,7 +311,7 @@
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
       films: { open: picOpen, fence: picFence, turn: picTurn },
-      end: picEnd, walkA: { opts: walkAOpts, done: walkADone },
+      end: picEnd, walkA: { opts: walkAOpts, done: walkADone, state: () => Object.assign({}, WK, { T: null }) },
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot

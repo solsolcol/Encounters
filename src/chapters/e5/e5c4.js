@@ -94,7 +94,7 @@
     'zv54A5': 5.65, 'zv54A6': 5.65, 'zv54A7': 3.04, 'zv54A8': 5.65, 'zv54A9': 7.83, 'zv54A10': 0.87,
     'zv54A11': 2.61, 'zv54A12': 6.09, 'zv54A13': 10.43, 'zv54A14': 7.39, 'zv54B1': 2.61, 'zv54B2': 3.04,
     'zv54B3': 6.96, 'zv54B4': 3.48, 'zv54B5': 1.3, 'zv54B6': 6.09, 'zv54B7': 8.26, 'zv54B8': 15.22, 'zv54B9': 2.17,
-    'zv54B10': 3.04, 'zv54C1': 2.17, 'zv54C2': 0.87, 'zv54C3': 3.91, 'zv54C4': 7.83, 'zv54C5': 10.87,
+    'zv54B10': 3.48, 'zv54C1': 2.17, 'zv54C2': 0.87, 'zv54C3': 3.91, 'zv54C4': 7.83, 'zv54C5': 10.87,
     'zv54C6': 3.04, 'zv54C7': 14.78, 'zv54C8': 6.09, 'zv54C9': 9.13, 'zv54D1': 5.22, 'zv54D2': 2.17, 'zv54D3': 8.26,
     'zv54D4': 3.04, 'zv54D5': 2.17, 'zv54D6': 8.26, 'zv54D7': 8.26, 'zv54D8': 9.13, 'zv54D9': 5.22, 'zv54g1': 4.25,
     'zv54g2': 3.77, 'zv54g3': 4.17, 'zv54g4': 2.25, 'zv54g5': 5.37, 'zv54g6': 5.29, 'zv54g7': 3.93, 'zv54g8': 2.89,
@@ -255,7 +255,7 @@
     'zv54B7': ['zv', 'endB', "Because I did it there. Under it, with everybody watching. I should have got all of you out first."],
     'zv54B8': ['zv', 'endB', "I was not wrong to help him. I was wrong to do it under that tree, with nine people standing round us. Next time we walk away first, and I see to the person after."],
     'zv54B9': ['zv', 'endB', "And most importantly, we left."],
-    'zv54B10': ['zv', 'endB', "That night I did that part late."],
+    'zv54B10': ['zv', 'endB', "That night, we did not leave soon enough."],
     'zv54C1': ['zv', 'endC', "Ryan. What do you see?"],
     'ry54C1': ['ry', 'endC', "There. On the big branch. Like somebody sitting."],
     'js54C1': ['js', 'endC', "Where? Which branch?"],
@@ -8679,7 +8679,7 @@
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
       films: { open: picOpen, fence: picFence, turn: picTurn },
-      end: picEnd, walkA: { opts: walkAOpts, done: walkADone },
+      end: picEnd, walkA: { opts: walkAOpts, done: walkADone, state: () => Object.assign({}, WK, { T: null }) },
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot
@@ -10764,7 +10764,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       onVision,
       plan: { RD, RS, XS, WORLD_AT, STATION, SPOT, WORLD, HILLTOP, CROWN, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, blow, lookInBranches }, lead, FOL, IN, HV, THREE, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
+      dbg: { cast, people, clocks: { end: () => END54 }, fn: { rest, take, pose, hold, put, gaze, blow, lookInBranches }, lead, FOL, IN, HV, THREE, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
@@ -10837,6 +10837,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (A's walk out is played: the film's clock waits at @hold until it is walked, c_yfilm.js picEndA) */
       if (k === 'A' && T.hold != null) { const WA = api.stage.films.walkA; api.eventWait(T.hold, WA.opts(), (r) => WA.done(r)); }
       for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
+      /* (each voiced line's take on its own start: the literal cues the assembler writes, CUE) */
+      { const sfx = api.sfx;
+        if (k === 'A') {
+        } else if (k === 'B') {
+        } else if (k === 'C') {
+        } else {
+        } }
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
       fade(T.black, T.end - 0.2, 0, 1);
@@ -10866,6 +10873,27 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0.4, 2.2, 1, 0);                                               // (black, the hawker centre's noise, then the picture on his eyes)
     for (const n of SAID.open) capAt(api, T[n], n);
+    { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+        if (T.zv54o1 != null) sfx(T.zv54o1, 'zv54o1', 1);
+        if (T.bn54o1 != null) sfx(T.bn54o1, 'bn54o1', 1);
+        if (T.rs54o1 != null) sfx(T.rs54o1, 'rs54o1', 1);
+        if (T.ly54o1 != null) sfx(T.ly54o1, 'ly54o1', 1);
+        if (T.ry54o1 != null) sfx(T.ry54o1, 'ry54o1', 1);
+        if (T.ly54o2 != null) sfx(T.ly54o2, 'ly54o2', 1);
+        if (T.zv54o2 != null) sfx(T.zv54o2, 'zv54o2', 1);
+        if (T.js54o1 != null) sfx(T.js54o1, 'js54o1', 1);
+        if (T.ml54o1 != null) sfx(T.ml54o1, 'ml54o1', 1);
+        if (T.js54o2 != null) sfx(T.js54o2, 'js54o2', 1);
+        if (T.ds54o1 != null) sfx(T.ds54o1, 'ds54o1', 1);
+        if (T.js54o3 != null) sfx(T.js54o3, 'js54o3', 1);
+        if (T.ly54o3 != null) sfx(T.ly54o3, 'ly54o3', 1);
+        if (T.js54o4 != null) sfx(T.js54o4, 'js54o4', 1);
+        if (T.zv54o3 != null) sfx(T.zv54o3, 'zv54o3', 1);
+        if (T.zv54o4 != null) sfx(T.zv54o4, 'zv54o4', 1);
+        if (T.ds54o2 != null) sfx(T.ds54o2, 'ds54o2', 1);
+        if (T.ly54o4 != null) sfx(T.ly54o4, 'ly54o4', 1);
+        if (T.ry54o2 != null) sfx(T.ry54o2, 'ry54o2', 1);
+    }
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
@@ -10887,6 +10915,20 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.fence) capAt(api, T[n], n);
+    { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+        if (T.js54f1 != null) sfx(T.js54f1, 'js54f1', 1);
+        if (T.rs54f1 != null) sfx(T.rs54f1, 'rs54f1', 1);
+        if (T.bn54f1 != null) sfx(T.bn54f1, 'bn54f1', 1);
+        if (T.ml54f1 != null) sfx(T.ml54f1, 'ml54f1', 1);
+        if (T.zv54f1 != null) sfx(T.zv54f1, 'zv54f1', 1);
+        if (T.js54f2 != null) sfx(T.js54f2, 'js54f2', 1);
+        if (T.ly54f1 != null) sfx(T.ly54f1, 'ly54f1', 1);
+        if (T.zv54f2 != null) sfx(T.zv54f2, 'zv54f2', 1);
+        if (T.zv54f3 != null) sfx(T.zv54f3, 'zv54f3', 1);
+        if (T.js54f3 != null) sfx(T.js54f3, 'js54f3', 1);
+        if (T.ds54f1 != null) sfx(T.ds54f1, 'ds54f1', 1);
+        if (T.zv54f4 != null) sfx(T.zv54f4, 'zv54f4', 1);
+    }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -10903,6 +10945,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.turn) capAt(api, T[n], n);
+    { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+        if (T.ry54t1 != null) sfx(T.ry54t1, 'ry54t1', 1);
+        if (T.zv54t1 != null) sfx(T.zv54t1, 'zv54t1', 1);
+    }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

@@ -56,6 +56,17 @@
       /* (A's walk out is played: the film's clock waits at @hold until it is walked, c_yfilm.js picEndA) */
       if (k === 'A' && T.hold != null) { const WA = api.stage.films.walkA; api.eventWait(T.hold, WA.opts(), (r) => WA.done(r)); }
       for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
+      /* (each voiced line's take on its own start: the literal cues the assembler writes, CUE) */
+      { const sfx = api.sfx;
+        if (k === 'A') {
+//@@CUE endA
+        } else if (k === 'B') {
+//@@CUE endB
+        } else if (k === 'C') {
+//@@CUE endC
+        } else {
+//@@CUE endD
+        } }
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
       fade(T.black, T.end - 0.2, 0, 1);

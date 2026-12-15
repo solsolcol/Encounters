@@ -232,6 +232,16 @@ def assemble(skip):
         for ln in open(os.path.join(PARTS_DIR, name), encoding='utf-8').read().split('\n'):
             if ln == '//@@LINES':
                 out.extend(lines_block(pace, speakers, rows)); lined += 1; continue
+            mc = re.match(r'^//@@CUE (\w+)$', ln)
+            if mc:
+                # (15 Dec 2026: a film's voiced lines as LITERAL cues in the film's own source, at each line's own start: the engine
+                #  warms what a film cues by reading the film's source, so a cue made in a helper stays silent; v10.2)
+                at = mc.group(1)
+                if at not in AT: die('%s: //@@CUE names no place: %s' % (name, at))
+                for r in rows:
+                    if r['at'] == at and 'secs' in r:
+                        out.append("        if (T.%s != null) sfx(T.%s, '%s', 1);" % (r['key'], r['key'], r['key']))
+                continue
             m = re.match(r'^//@@(COPY) (\d+)-(\d+) :: (.+)$', ln)
             if not m:
                 if ln.startswith('//@@'): die('%s: a marker that is not understood: %s' % (name, ln))
