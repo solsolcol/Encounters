@@ -1,48 +1,6 @@
 {
  "about": "session ids of runs started at the generator and not yet fetched (a restart loses them from the session otherwise); a batch is taken out once fetchp has its takes",
  "batches": {
-  "p2C": [
-   "P7AdQFIuX9rHDYfR5CN0",
-   "N5juCtzjpEkR5KXuO90j",
-   "1KJkc7bhcMgKBkHTB8UH",
-   "rBSo4AJaeH5q86r49KjI",
-   "E6tPYLPWgTmwEgDj32pZ",
-   "WQgT6ZjMDBRswRxX7jk7",
-   "IdbiB5oGtHCdWFkmcYfD",
-   "KxJwDuuu3cQNqb9XI9L3",
-   "CVlApwt3vTBcvcm5HQih",
-   "45wC10HbYI2it7fBrA7z",
-   "L7MVSTnow4lFHymAbeul",
-   "SFLQA9MgVlMgSza52XSw",
-   "DgAXRroz1FXagpyRaLUC",
-   "zSBpOV8GIFUecoqX3aE5",
-   "0MftS2wcRTBhHWte4tWa",
-   "wNKviw4FC0EDoYgq6ER5",
-   "KFJOJMFuxvdNNN2LSGKV",
-   "1tmHryLmJtiudVDCBZeh",
-   "aTv1HPku69PrEW9OW9QY",
-   "1oAH4ZYkY9tSkB1OiyMG",
-   "0NMA4YeIIcf5TsQG6FCr",
-   "eS3g4ezAMWHN2aXlKNGv",
-   "Fgl82jk3lXxF5BPJ2h1s",
-   "3gyJQxDv5dzw6Y12raSc",
-   "ljzSqXZ0DxE4yBjRjxfe",
-   "ZOSoK7hPjRALth9bpFb4",
-   "hNhjfNYBzQUbz8GZRASR",
-   "cp2wh7yGEGSpJyomrqzX",
-   "AxSilXR1t1G2RKCUpNH4",
-   "AX3dx8eX0EpCKDEz4wau",
-   "RTyxIBSHI32PfQ9KF9eU",
-   "8q7V0uCl3HNw28vvUBLQ",
-   "8HGfh2moDw8rKSUC7PsT",
-   "HF9eVUyjjeNrDuwacXFA",
-   "MqBewK8FfUD4W6lRA1cp",
-   "64vzvPY3ta0a9UJ6WId3",
-   "qagizrOicw9WpGewt9Mw",
-   "xrcAujZEjgcmiCVAem3h",
-   "zxfeYmnJgQ262nBc6w2R",
-   "pYiEYq6ifB3KWyqDFWrC"
-  ],
   "p2Bone": [
    "pz8HYgpZGQWYluZi3nwf",
    "CZ8x0ZtMmJwQ4kQyPUdl"
@@ -88,6 +46,16 @@
    "zk0YNrcXQvcTaR7G1yaz",
    "AxIrT2yauF8ou80xPInI",
    "xcWLfgVSBfl7PA8pdjDx"
+  ],
+  "p2E": [
+   "cpVi54kHxfrRUKnar9JX",
+   "3r6H9OUFjm3ZdG3kiZ0V",
+   "MVltrkmVlAPLAuhAWUuJ",
+   "Yqhu0KG7CDaBT4s1RHiG",
+   "Jrh2gyPNzMDjwQ9NjxiJ",
+   "WzmKBJMAJPtwLAST099Z",
+   "FJRATUSdixGlhKzPApfc",
+   "z6SES3d5F0WpUVBS6XBb"
   ]
  },
  "state": "pass 2 of 3: all 84 prompts set; run 0-60 fetched (one take of zv54g47 still to fetch: p2Bone), 60-80 running; then 80-84; then pass 3 (plan.py 2 0 42, 2 42 78)"
