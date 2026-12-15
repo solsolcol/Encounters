@@ -721,6 +721,17 @@ the list that fits it, with its version.
   the nine Prai, a note-highway rhythm game for the tug of war) and is fitted to the story, never a mechanic invented
   from nothing; the breadth of genres is considered and the strongest put to him; it is then built as a mode of its own
   at the standard of episode 4 chapter 5's fight (its lens, HUD, effects, sound, film moments). (v32.0, R8/R9/R11)
+- A SPIRIT IS NEVER A CLEAN, EVENLY LIT MODEL, AND A GAME'S OWN HUD IS DESIGNED ("The ghosts dont look ghostly or scary
+  enough, and the hud ui looks so bad, cant you polish it to look better? This is the best you can do?", 15 Dec 2026, R41
+  of docs/V32.0-E5C4-PLAN.md, of four clean models stood in a night road and of thin plain circles, a flat bar and dots).
+  A ghost drawn in play has a look of its own, laid by a shader on its own paint (less of the place's light and none of
+  its colour, its own cold light, a light along its edges, its feet coming out of nothing, eyes), each number set from
+  pictures at several strengths without a rebuild (tools/probes/e5c4spirit.mjs is the shape) and judged in the game's
+  own pictures near, far and at its face, a phone and a desktop. The living beside it are lit by the place they stand
+  in: painted light falls on the ground only, so a person lit by the sky's lights alone looks lit by a flash at night
+  (the lamps' light is laid on the people too: c_cast.js NIGHT54). A game's own HUD (its marks, gauges, counts and
+  buttons) is designed and drawn, first alone on a page (masters/v32.0/hud/), never left as placeholder circles and
+  bars; a mark frames its target and is sized as a mark, never as the thing it is on. (v32.0, R41)
 - A CHOICE PUT TO HIM IS ONE QUESTION AT A TIME, AND A LONG ANSWER IS ASKED AS AN ORDINARY MESSAGE ("I typed so much, why
   did it disappear", 14 Dec 2026, R14: twelve genres were put to him as three questions in one choice; one tick came
   back and nothing of the long answer he typed into it). Taps are for a pick among a few short options; where he is

@@ -69,7 +69,9 @@
     function nightTick() {
       const N = NIGHT54, morning = lookNameW === 'MORNING'; nightN54++;
       for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
-        if ((nightN54 & 63) === 0) nightOwn(P);                     // (a lighter body of his that landed later)
+        /* (a lighter or a fuller body of his that landed later: laid on it the frame it lands, not some frames after:
+           build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
+        { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); } }
         const c = P.nt54.uNt54.value, x = P.group.position.x, z = P.group.position.z;
         if (morning || x > 150 || !P.group.visible) { c.setRGB(1, 1, 1); continue; }
         let k = 0;
