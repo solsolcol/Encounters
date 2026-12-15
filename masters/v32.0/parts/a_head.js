@@ -259,6 +259,10 @@
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
       /* under the tree (the plan's 9.3.4): its hold on Ryan, and its hair along the ground */
+      /* ending A's walk out, played (c_yfilm.js picEndA): its title, and its instructions for a finger and for keys */
+      walkLabel: 'Keep your eyes down. Walk Ryan away.',
+      walkTouch: 'Hold your finger anywhere on the screen to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
+      walkKey: 'Hold E, Space or the mouse button to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow the hair on the ground before it reaches you.',
       rbHigh: 'Not up there. Only what is near him.', rbDown: 'IT IS COMING DOWN.', rbTight: 'It is pulling him up.',
       rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',

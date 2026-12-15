@@ -21,7 +21,9 @@
     api.step(t, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: (SECS[name] || 2.5) + 0.3, text: L[2], sub: WHO[L[0]] || '' }]); });
   }
   const END54 = {
-    A: (() => { const T = tl(0.8, [['zv54A1', 0.5], ['ry54A1', 0.2], ['zv54A2', 0.8], ['ds54A1', 0.8], ['js54A1', 0.3], ['zv54A3', 0.8],
+    /* (A: he walks back to Ryan (@go, the 4.3 s walk and a breath), says it to his face, and the film WAITS at @hold while
+       the player walks him out: c_yfilm.js picEndA) */
+    A: (() => { const T = tl(0.8, [['zv54A1', 0.5], ['ry54A1', 0.3], ['@go'], [4.5], ['zv54A2', 0.5], ['@hold'], [0.3], ['ds54A1', 0.8], ['js54A1', 0.3], ['zv54A3', 0.8],
                                    ['@walk'], [1.0], ['zv54A4', 3.0], ['@village'], [0.8], ['ly54A1', 0.3], ['ry54A2', 0.5], ['zv54A5', 1.2],
                                    ['@morning'], [1.6], ['zv54A6', 0.8], ['ly54A2', 0.4], ['zv54A7', 0.3], ['ry54A3', 0.3], ['zv54A8', 1.0],
                                    ['@altar'], [1.4], ['zv54A9', 2.2], ['@balcony'], [3.0], ['ry54A4', 0.5], ['zv54A10', 0.6], ['ry54A5', 0.4], ['zv54A11', 0.7],
@@ -51,6 +53,8 @@
       step(0, () => { F = endBegin(k, api, s); });
       tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
       fade(0, 0.6, 1, 0);
+      /* (A's walk out is played: the film's clock waits at @hold until it is walked, c_yfilm.js picEndA) */
+      if (k === 'A' && T.hold != null) { const WA = api.stage.films.walkA; api.eventWait(T.hold, WA.opts(), (r) => WA.done(r)); }
       for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);

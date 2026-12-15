@@ -145,7 +145,138 @@
                      rose: { x: FLAT.x + 1.4, z: FLAT.z + 4.1, ry: Math.PI }, meiling: { x: FLAT.x - 1.5, z: FLAT.z + 4.2, ry: Math.PI }, benny: { x: FLAT.x + 2.2, z: FLAT.z + 3.9, ry: Math.PI },
                      stool: { x: FLAT.x + 0.4, z: FLAT.z - 4.0, ry: 0 } };
     const END_AT_DOOR = { A: ['lily', 'ryan'], B: ['lily', 'ryan', 'rose'], C: ['lily', 'ryan'], D: ['lily', 'ryan', 'meiling', 'rose', 'benny'] };
-    function picEnd(k, T) {
+    /* ================================================================ ENDING A'S WALK OUT, PLAYED (15 Dec 2026, the tracker's M7:
+       9.3.4's last beat). He walks back to Ryan (one take at a brisk walk, his eyes on the back of Ryan's head and the hair on
+       his shoulders), says "Ryan. Look at me. Walk.", and Ryan turns his face from the tree to him. Then THE FILM'S CLOCK WAITS
+       at @hold (the engine's eventWait, a `yield`: held anywhere, it fills) while he walks Ryan out from under the tree with
+       his eyes on the path. Its first share turns him from Ryan to the road and draws the hair up off Ryan's shoulders; Ryan
+       comes to his side and walks with him. THE SHARE WALKED NEVER GOES BACK: let go and the walk stops (its bar drains), his
+       eyes come up and are pulled round over his shoulder toward the tree, a red edge closes in and her laugh comes at his ear,
+       Sanity paid while they are up; held again, his eyes go down and the walk goes on. If he never holds at all, Desmond comes
+       back for them after 28 s and the walk goes on slowly by itself (nothing soft-locks: v7.4). The hold's state is play's
+       (the event's frames); every other frame of the film is its clock's */
+    const WK = {};
+    const WKP = { s0: RS.ryan - 1.0, d0: -0.15, s1: RS.lampA - 0.6, d1: 0.25, turn: 0.08, fill: 10, led: 28, ledV: 0.45, pay: 2.2, payMax: 16, go: 4.3 };
+    function wkReset() { Object.assign(WK, { pos: 0, up: 0, pull: 0, held: false, pressed: false, dist: 0, rDist: 0, rMove: 0, wall: 0, t0: 0, led: 0, paid: 0, owe: 0,
+                                             upSaid: false, laughed: false, hairOff: 0, done: false, ft: 0, T: null }); }
+    wkReset();
+    /* the share of the hold that is walking (its first share is the turn), and where he and Ryan are on the footway */
+    const wkU = () => c01((WK.pos - WKP.turn) / (1 - WKP.turn));
+    const wkS = () => WKP.s0 + (WKP.s1 - WKP.s0) * wkU();
+    function wkBob(dist, k) { const ph = dist / 0.65 * Math.PI; return [Math.sin(ph * 0.5) * 0.012 * k, Math.abs(Math.sin(ph)) * 0.026 * k - 0.013 * k]; }
+    function wkEye() {
+      const u = wkU(), s = wkS(), d = lp(WKP.d0, WKP.d1, smo(u)), [x, z] = roadPos(s, d), [bx, by] = wkBob(WK.dist, WK.rMove);
+      const h = faceOut(s) + Math.PI / 2;
+      return [x + Math.sin(h) * bx, EYE + by, z + Math.cos(h) * bx];
+    }
+    function wkAt() {
+      const E = wkEye(), R = TURNAT.ryan, s = wkS(), [px, pz] = roadPos(s - 2.3, lp(WKP.d0, WKP.d1, smo(wkU())));
+      /* the two looks as horizontal angle and pitch (never a point between them: they face opposite ways) */
+      const fx = R.x - E[0], fy = 1.45 - E[1], fz = R.z - E[2], wx = px - E[0], wy = 0.15 - E[1], wz = pz - E[2];
+      const hF = Math.atan2(fx, fz), pF = Math.atan2(fy, Math.hypot(fx, fz)), hW = Math.atan2(wx, wz), pW = Math.atan2(wy, Math.hypot(wx, wz));
+      const tk = smo(c01(WK.pos / WKP.turn));
+      /* (he turns away from the tree on his own left side, always the same way round) */
+      let dH = angTo(hF, hW); if (dH < 0) dH += 2 * Math.PI; dH -= 2 * Math.PI * (dH > Math.PI * 1.02 ? 1 : 0);
+      let h = hF + dH * tk, p = lp(pF, pW, tk);
+      /* up: his eyes to the road ahead; pulled: round over his shoulder toward the tree, as far as a neck turns */
+      const [tx, tz] = roadPos(RS.tree, RS.treeD), hT = Math.atan2(tx - E[0], tz - E[2]);
+      h += angTo(h, hT) * 0.42 * WK.pull; p = lp(p, 0.05, WK.up);
+      const cp = Math.cos(p);
+      return [E[0] + Math.sin(h) * cp * 3, E[1] + Math.sin(p) * 3, E[2] + Math.cos(h) * cp * 3];
+    }
+    /* the walk back to him before the hold (the film's own clock: a brisk walk, 1.9 m a second, eased at both ends) */
+    function goK() { return WK.T ? smo(c01((WK.ft - WK.T.go) / WKP.go)) : 0; }
+    function goEye() {
+      const A = STATION.turn.at, k = goK(), s = lp(A.s, WKP.s0, k), d = lp(A.d, WKP.d0, k), [x, z] = roadPos(s, d);
+      const run = Math.abs(A.s - s), sp = Math.sin(Math.PI * k), [bx, by] = wkBob(run, sp), h = faceIn(s) + Math.PI / 2;
+      return [x + Math.sin(h) * bx, EYE + by, z + Math.cos(h) * bx];
+    }
+    const goAt = () => { const R = TURNAT.ryan; return [R.x, 1.45, R.z]; };
+    /* THE HOLD'S FRAME (the event calls it every frame it runs: wall time) */
+    function wkHold(k, held) {
+      const now = performance.now() / 1000, dt = WK.wall ? Math.min(0.1, now - WK.wall) : 0; WK.wall = now; if (!WK.t0) WK.t0 = now;
+      if (held && !WK.pressed) { WK.pressed = true; sfx54('u54eyesdn', 0.9); }
+      if (!WK.pressed && now - WK.t0 > WKP.led) WK.led = Math.min(1, WK.led + dt / 1.5);
+      const was = WK.pos, L = WKP.s0 - WKP.s1;
+      WK.pos = Math.max(WK.pos, k);
+      if (WK.led > 0 && !held) WK.pos = Math.min(1, WK.pos + dt * WKP.ledV / L);
+      const moved = WK.pos - was;
+      WK.dist += moved * L; WK.rDist += moved * L * 1.12;
+      WK.rMove += ((moved > 1e-5 ? 1 : 0) - WK.rMove) * Math.min(1, dt / 0.25);
+      WK.held = held;
+      WK.hairOff = smo(c01((WK.pos - 0.02) / 0.22));
+      if (was < 0.03 && WK.pos >= 0.03) sfx54('u54hair', 0.8, 0.2);
+      /* his eyes: down while he holds (or is led); up, and pulled round toward the tree, once he lets go of a hold */
+      const upTo = (held || WK.led > 0 || !WK.pressed) ? 0 : 1;
+      WK.up += (upTo - WK.up) * Math.min(1, dt / 0.3);
+      WK.pull = upTo ? Math.min(1, WK.pull + dt / 2.6) : Math.max(0, WK.pull - dt / 0.6);
+      if (WK.up > 0.5 && !WK.upSaid) { WK.upSaid = true; sfx54('u54eyesup', 0.9); }
+      if (WK.up < 0.2 && WK.upSaid) { WK.upSaid = false; if (held) sfx54('u54eyesdn', 0.8); }
+      if (WK.pull > 0.55 && !WK.laughed) { WK.laughed = true; sfx54('u54plaugh', 0.95, -0.55); }
+      if (WK.pull < 0.08) WK.laughed = false;
+      if (WK.up > 0.5 && WK.paid < WKP.payMax) { WK.owe += WKP.pay * dt; while (WK.owe >= 1 && WK.paid < WKP.payMax) { WK.owe -= 1; WK.paid += 1; if (kit && kit.award) kit.award('sanity', -1, { minigame: true }); } }
+      if (kit && kit.edge) kit.edge({ color: [150, 8, 6], k: Math.min(0.85, 0.5 * WK.up + 0.4 * WK.pull), secs: 0.01, cine: true });
+      /* led all the way: the walk is done without the event's own bar, so the film is let go of here (after this frame) */
+      if (WK.pos >= 1 && !WK.done) { WK.done = true; if (k < 1) Promise.resolve().then(() => { if (kit && kit.abortEvent) kit.abortEvent(); }); }
+    }
+    /* RYAN THROUGH THE ENDING'S FIRST SCENE: facing the tree, turning to him on "Look at me", then at his side on the walk */
+    function wkRyan(t, T) {
+      const P = cast.ryan, R = TURNAT.ryan; if (!P) return;
+      if (t < T.hold || WK.pos <= 0) {
+        const tk = T.zv54A2 != null ? smo(c01((t - T.zv54A2 - 0.6) / 1.0)) : 0, ry = R.ry + angTo(R.ry, faceOut(RS.ryan)) * tk;
+        standF(P, R.x, R.z, ry, t); return;
+      }
+      const e = smo(c01((WK.pos - 0.02) / 0.16)), sZ = wkS(), s = lp(RS.ryan, sZ - 0.45, e), d = lp(STATION.turn.ryan.d, -0.75, e), [x, z] = roadPos(s, d);
+      const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
+      P.hidden = false; put(P, x, z, faceOut(s), 0); if (P.ready) P.group.visible = true;
+      if (P.acts && tk && P.acts[tk] && P.acts[rest]) pose(P, tk, WK.rDist / pace, true, rest, 1 - WK.rMove, t % 4);
+      else standF(P, x, z, faceOut(s), t);
+    }
+    function picEndA(T) {
+      wkReset(); WK.T = T;
+      const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
+      const others = LINE.back.filter(n => n !== 'ryan'), dI = others.indexOf('desmond'), jI = others.indexOf('jason');
+      const spot = (i) => { const q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return [x, 1.55, z]; };
+      const endEye = () => { const [x, z] = roadPos(WKP.s1, WKP.d1); return [x, EYE, z]; };
+      const ahead = () => P3(WKP.s1 - 12, 0.2, 1.3);
+      const keys = [
+        keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
+        keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
+        /* the walk back to him: his eyes on the back of Ryan's head and the hair on his shoulders all the way */
+        keyAt(T.go + 0.02, 'to him', goEye, goAt, { fp: 56, fd: 46 }),
+        keyAt(T.go + WKP.go, 'to him', goEye, goAt, { fp: 60, fd: 50 }),
+        /* the hold (the film waits here): the eye and its aim are the walk's own */
+        keyAt(T.hold, 'walk him out', wkEye, wkAt, { fp: 60, fd: 50 }),
+        keyAt(T.hold + 0.02, 'walk him out', wkEye, wkAt, { fp: 60, fd: 50 }),
+        keyAt(T.ds54A1 + 0.35, 'desmond', endEye, spot(dI), { fp: 60, fd: 50 }),
+        keyAt(T.js54A1 + 0.3, 'jason', endEye, spot(jI), { fp: 58, fd: 48 }),
+        keyAt(T.zv54A3 + 0.2, 'the road', endEye, ahead, { fp: 64, fd: 54 }),
+        keyAt(T.walk - 0.01, 'the road', endEye, ahead, { fp: 64, fd: 54 })
+      ];
+      const rest = picEnd('A', T, true);
+      for (const K of rest.keys) if (K.t >= T.walk) keys.push(K);
+      keys.sort((a, b) => a.t - b.t);
+      return stubFilm('endA', keys, rest.looks, (t) => {
+        WK.ft = t;
+        if (t < T.walk) { lineF(others, STATION.turn.line.s, STATION.turn.line.dir, t); wkRyan(t, T); }
+        else rest.onFrame(t);
+      }, (t) => {
+        /* the hair: on him until the hold's first share draws it up (a skip or a seek past the hold: gone) */
+        hairFilm(t < T.walk, t < T.hold ? 0 : t > T.hold + 0.01 ? 1 : WK.hairOff, t);
+        if (t > T.hold + 0.01 && kit && kit.edge && (WK.up > 0 || WK.pull > 0)) { WK.up = 0; WK.pull = 0; kit.edge(null); }
+      }, () => { hairFilm(false); if (kit && kit.edge) kit.edge(null); });
+    }
+    /* the hold's event, asked for by y_endings.js at @hold (its words the sheet's: a_head.js W.walk*) */
+    function walkAOpts() {
+      const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
+      return { kind: 'yield', label: W.walkLabel, brief: finger ? W.walkTouch : W.walkKey, demo: 'press', fill: WKP.fill, back: 0.35, auto: false,
+               at: () => { const s = wkS() - 1.6, [x, z] = roadPos(s, lp(WKP.d0, WKP.d1, smo(wkU()))); return { x, y: 0.35, z }; },
+               onHold: wkHold };
+    }
+    function walkADone() { WK.pos = 1; WK.up = 0; WK.pull = 0; WK.hairOff = 1; if (kit && kit.edge) kit.edge(null); }
+
+    function picEnd(k, T, parts) {
+      if (k === 'A' && !parts) return picEndA(T);
       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
       const vEye = P3(RS.spawn + 4, 0.1, EYE), vAt = P3(RS.spawn - 1, 0, 1.4);
       const keys = [keyAt(0, 'ryan', eye, rface, { cut: true, fp: 56, fd: 46 })];
@@ -163,20 +294,24 @@
       keys.push(keyAt(T.end, 'last', keys[keys.length - 1].eye, keys[keys.length - 1].at, { fp: keys[keys.length - 1].fp, fd: keys[keys.length - 1].fd }));
       keys.sort((a, b) => a.t - b.t);
       const looks = [[0, 'TREE']]; if (T.walk != null) looks.push([T.walk, 'ROAD']); if (T.village != null) looks.push([T.village, 'VILLAGE']); looks.push([T.morning, 'MORNING']);
-      return stubFilm('end' + k, keys, looks, (t) => {
+      const onFrame = (t) => {
         if (t < (T.walk != null ? T.walk : T.morning)) turnF(t);
         else if (t < (T.village != null ? T.village : T.morning)) { for (const n of NINE) hideF(cast[n]); }
         else if (t < T.morning) lineF(LINE.in, RS.spawn - 0.5, -1, t);
         else { for (const n of NINE) if (!END_AT_DOOR[k].includes(n)) hideF(cast[n]);
           const onBalcony = T.balcony != null && t >= T.balcony && (T.later == null || t < T.later);
           for (const n of END_AT_DOOR[k]) { const q = (n === 'ryan' && onBalcony) ? FLATAT.stool : FLATAT[n]; standF(cast[n], q.x, q.z, q.ry, t); } }
-      });
+      };
+      if (parts) return { keys, looks, onFrame };
+      /* (the hair on Ryan's shoulders until each ending is directed: drawn up in the second before the walk out) */
+      const W0 = T.walk != null ? T.walk : T.morning;
+      return stubFilm('end' + k, keys, looks, onFrame, (t) => hairFilm(t < W0, c01((t - (W0 - 1.2)) / 1.0), t), () => hairFilm(false));
     }
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
       films: { open: picOpen, fence: picFence, turn: picTurn },
-      end: picEnd,
+      end: picEnd, walkA: { opts: walkAOpts, done: walkADone },
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot

@@ -75,7 +75,7 @@
       if (pri < 2 && voHis(pool) && RG.t - VO.zvAt < ZV_BUDGET()) return false;
       if (voBusy()) {
         /* (a line with no take yet has nothing to ramp down: its window is let go and its words taken off) */
-        if (pri >= 3 && VO.pri < 3 && !lineQ.length && !speak.pending) { VO.busyTill = RG.t; if (cutLine(null)) { voLog('-cut'); VO.n--; } else { speak.voiceTo = dayClock.t; speak.until = dayClock.t; } if (kit && kit.captions) kit.captions(null); }
+        if (pri >= 3 && VO.pri < 3 && !lineQ.length && !speak.pending) { VO.busyTill = RG.t; const live = dayClock.t < speak.voiceTo; if (!cutLine(null)) { speak.voiceTo = dayClock.t; speak.until = dayClock.t; } if (live) { voLog('-cut'); VO.n--; } if (kit && kit.captions) kit.captions(null); }
         else { if (o.wait > 0 && VO.wait.length < 3) VO.wait.push({ pool, o: Object.assign({}, o, { wait: 0 }), pri, till: RG.t + o.wait }); return false; }
       }
       const key = voPick(pool); if (!key) return false;
@@ -103,7 +103,9 @@
     function voGrunt(pool) {
       if (!VO.on || !RG.on || RG.failed || RG.ended || !POOLS[pool]) return false;
       const key = voPick(pool); if (!key) return false;
-      if (cutLine('zv')) { voLog('-cut'); VO.n--; VO.busyTill = RG.t; }
+      /* (15 Dec 2026, build 61's runs: a cry laid over one of the nine's lines twice; a hit takes down whoever is speaking, as
+         everyone turns to it, and the cut is logged whether or not a sound was playing, so a muted probe reads it too) */
+      { const live = dayClock.t < speak.voiceTo; if (!cutLine(null) && live) { speak.voiceTo = dayClock.t; speak.until = dayClock.t; } if (live) { voLog('-cut'); VO.n--; VO.busyTill = RG.t; if (kit && kit.captions) kit.captions(null); } }
       if (!VOICED.has(key)) return false;
       if (worldSfx && !(soundOff && soundOff())) worldSfx(key, 1, 1, 0);
       speak.voiceTo = Math.max(speak.voiceTo, dayClock.t + (SECS[key] || 1.0)); speak.until = Math.max(speak.until, speak.voiceTo + 0.15); heard.add(key); VO.busyTill = Math.max(VO.busyTill, RG.t + (SECS[key] || 1.0) + 0.15);
@@ -130,12 +132,18 @@
       const san = kit && kit.stat ? kit.stat('sanity') : 100;
       if (Number.isFinite(san)) { const lv = san < 20 ? 2 : san < 38 ? 1 : 0; if (lv > VO.lowS) { VO.lowS = lv; voSay('lowS', { pri: 2, wait: 3 }); } else if (san > 55) VO.lowS = 0; }
       if (!RG.boss) { if (RG.nerve < 0.3 && !VO.lowN && RG.stg > 0) { VO.lowN = true; voSay('lowN', { pri: 2, wait: 3 }); } else if (RG.nerve > 0.6) VO.lowN = false; }
-      if (voBusy() || RG.t - VO.lastSaid < VO.gap || RG.look) return;
+      if (voBusy() || RG.look) return;
+      /* (15 Dec 2026, build 61's tree fight: 3 of the nine's lines in 56 s against 17 of his: under the tree they call after a
+         second and a half of quiet, not after his own gap of three to five; Ryan's far, calm voice when its time is due) */
+      if (RG.boss && RG.t - VO.lastSaid > 1.5) {
+        if (RG.t >= VO.ryanAt && VO.ryanAt <= VO.nineAt) { VO.ryanAt = RG.t + 8 + voRnd() * 4; if (voSay('ryanHeld', { pri: 1 })) return; }
+        if (RG.t >= VO.nineAt) { VO.nineAt = RG.t + 4 + voRnd() * 2.5; if (voSay('treeNine', { pri: 1 })) return; }
+      }
+      if (RG.t - VO.lastSaid < VO.gap) return;
       if (RG.boss) {
         /* under the tree: Ryan, far away and calm; the nine behind him, calling */
         /* (the nine first, every 4 to 6.5 s: build 59's fight gave them one line in 57 s, his lines filling every gap) */
-        if (RG.t >= VO.nineAt) { VO.nineAt = RG.t + 4 + voRnd() * 2.5; if (voSay('treeNine', { pri: 1 })) return; }
-        if (RG.t >= VO.ryanAt) { VO.ryanAt = RG.t + 8 + voRnd() * 4; voSay('ryanHeld', { pri: 1 }); }
+        /* (their calls are made above, after a short quiet; his own remarks there are his pools' alone) */
         return;
       }
       if (RG.downK > 0.5) { voSay('down', { pri: 1 }); return; }
