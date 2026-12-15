@@ -1285,8 +1285,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        him in a film: rising as it fades). `film`: laid by a film's clock (hairFilm) */
     const _lt = [0, 0, 0];
     function smokeHide(S) { S.ember.visible = false; S.ember.material.opacity = 0; S.halo.visible = false; S.halo.material.opacity = 0; S.on.visible = false; S.on.material.opacity = 0; for (const p of S.puffs) { p.sp.visible = false; p.sp.material.opacity = 0; } }
-    function puffSet(p, x, y, z, size, op, T, front) { const sp = p.sp; if (!(op > 0.01)) { sp.visible = false; return; } sp.visible = true;
-      sp.position.set(x, y, z); sp.scale.setScalar(size); sp.material.opacity = Math.min(0.9, op * (p.kind ? 1.1 : 0.9)); sp.material.rotation = p.rot + p.turn * T; sp.material.depthTest = !front; }
+    function puffSet(p, x, y, z, size, op, T, front, asp = 1) { const sp = p.sp; if (!(op > 0.01)) { sp.visible = false; return; } sp.visible = true;
+      sp.position.set(x, y, z); sp.scale.set(size * asp, size, 1); sp.material.opacity = Math.min(0.9, op * (p.kind ? 1.1 : 0.9)); sp.material.rotation = p.rot + p.turn * T; sp.material.depthTest = !front; }
     /* its ember's glow round it: a wide soft red, laid over */
     function haloSet(H, E, k, size) { H.visible = k > 0.01; if (!H.visible) { H.material.opacity = 0; return; } H.position.copy(E.position); H.scale.setScalar(size); H.material.opacity = Math.min(0.7, 0.55 * k); H.material.depthTest = E.material.depthTest; }
     function smokeLay(S, film) {
@@ -1298,15 +1298,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       else if (S.st === 'gone') { burn = rg01(S.t / 0.6); k = 1 - burn; if (film) { strandAt(S, 1, S.at); S.at[1] += 1.4 * burn * burn; } }
       if (!(k > 0.01)) { smokeHide(S); return; }
       const E = S.ember, A = S.at;
+      /* (build 72's pictures: sized for the fight seen from five to twelve metres, the same wisps in a film's close shot a metre
+         and a half behind him were blobs the size of his head. Everything of it is sized by how far the lens is from it) */
+      const dk = Math.min(1.3, Math.max(0.4, Math.hypot(A[0] - _zgB.x, A[1] - _zgB.y, A[2] - _zgB.z) / 5));
       /* its ember: brighter coming down, a dull glow on him, a flare as his breath burns it */
       const flare = S.st === 'gone' ? (burn < 0.25 ? 1 + 3 * burn : (1 - burn) * 2.33) : 1;
       E.visible = true; E.position.set(A[0], A[1] + (held ? 0.06 : 0), A[2]); E.material.depthTest = held;
       E.material.opacity = Math.min(1, (held ? 0.7 + 0.2 * Math.sin(T * 4.3 + S.i * 1.7) : 1) * (S.st === 'gone' ? 1 : k) * flare);
-      E.scale.setScalar((held ? 0.12 + 0.025 * Math.sin(T * 4.3 + S.i) : 0.24) * (1 + 0.8 * burn));
-      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (held ? 0.8 : 1), (held ? 0.55 : 1.05) * (1 + burn));
-      /* (on him: its red laid on his body where it has him, tested against him, so his shoulder is seen to burn red) */
-      if (held || S.st === 'gone') { const O = S.on; O.visible = true; O.position.set(A[0], A[1], A[2]); O.scale.setScalar(0.38 * (1 + burn)); O.material.depthTest = true; O.material.opacity = Math.min(0.6, (0.42 + 0.1 * Math.sin(T * 4.3 + S.i * 1.7)) * (S.st === 'gone' ? 1 - burn : 1)); }
-      else { S.on.visible = false; S.on.material.opacity = 0; }
+      E.scale.setScalar((held ? 0.09 + 0.02 * Math.sin(T * 4.3 + S.i) : 0.24) * (1 + 0.8 * burn) * dk);
+      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (held ? 0.7 : 1), (held ? 0.36 : 1.05) * (1 + burn) * dk);
+      /* (its red laid ON his body was a blotch on his shirt, build 72's close picture: nothing of it is laid on him now; where it
+         has him is its small burning point and the wisps lifting off above it) */
+      S.on.visible = false; S.on.material.opacity = 0;
       /* where off him its smoke lifts away (his frame: his side and his back, for the place it has him by) */
       const [sd, , bk] = CLING[S.i % CLING.length], F = RB.fr; let ox = F.rx * sd + F.bx * bk, oz = F.rz * sd + F.bz * bk; const ol = Math.hypot(ox, oz) || 1; ox /= ol; oz /= ol;
       S.puffs.forEach((p, j) => {
@@ -1316,17 +1319,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
              and thinner, each curling as it hangs */
           const u = S.u - 0.014 * (j + 1) * (1 + 0.2 * p.ph); if (u <= 0) { p.sp.visible = false; return; }
           strandAt(S, u, _lt); const f = (j + 1) / S.puffs.length, cur = T * 1.1 + p.ph * 6.28;
-          puffSet(p, _lt[0] + Math.sin(cur) * 0.14 * f, _lt[1] + 0.1 * f, _lt[2] + Math.cos(cur * 0.9) * 0.14 * f, (0.36 + 0.6 * f) * p.sz, 0.8 * (1 - 0.7 * f), T, j < 4); return; }
+          puffSet(p, _lt[0] + Math.sin(cur) * 0.14 * f, _lt[1] + 0.1 * f, _lt[2] + Math.cos(cur * 0.9) * 0.14 * f, (0.36 + 0.6 * f) * p.sz * dk, 0.8 * (1 - 0.7 * f), T, j < 4); return; }
         if (S.st === 'gone') {
           /* burnt: all of it swelling and thrown up and out as its ember dies */
           const b = burn, r = 0.05 + 0.5 * b * p.sz;
           puffSet(p, A[0] + ox * r + p.ox * 0.45 * b, A[1] + 0.1 + 0.6 * b + 0.1 * p.ph, A[2] + oz * r + p.oz * 0.45 * b, (0.18 + 0.45 * b) * p.sz, 0.55 * (1 - b) * (1 - b), T); return; }
-        /* on him: each wisp lives a cycle of its own, rising OFF him from where it has him and away into the air over his
-           shoulder, growing and thinning as it goes, so it is seen against what is behind him (build 70: wisps laid ON his back
-           read as a stain on his shirt) */
-        const age = (T * 0.32 + p.ph) % 1, sw = T * 1.4 + p.ph * 6.0;
-        puffSet(p, A[0] + ox * (0.05 + 0.2 * age) + Math.sin(sw) * 0.05 * age, A[1] + 0.1 + 0.6 * age, A[2] + oz * (0.05 + 0.2 * age) + Math.cos(sw) * 0.05 * age,
-                (0.12 + 0.34 * age) * p.sz, 0.7 * Math.pow(Math.sin(Math.PI * Math.min(1, age * 1.15)), 0.7), T);
+        /* on him: thin wisps, eight of its fifteen, each living a cycle of its own: born just ABOVE where it has him, lifting off
+           and away into the air over his shoulder, drawn out tall as smoke rises, so they are seen against what is behind him
+           and never laid on his shirt (build 70: a stain; build 72: red blobs round his head and blotches on his back) */
+        if (j >= 8) { p.sp.visible = false; return; }
+        const age = (T * 0.34 + p.ph) % 1, sw = T * 1.4 + p.ph * 6.0;
+        puffSet(p, A[0] + ox * (0.06 + 0.16 * age) + Math.sin(sw) * 0.04 * age, A[1] + 0.2 + 0.5 * age, A[2] + oz * (0.06 + 0.16 * age) + Math.cos(sw) * 0.04 * age,
+                (0.07 + 0.2 * age) * p.sz * dk, 0.6 * Math.pow(Math.sin(Math.PI * Math.min(1, age * 1.15)), 0.7), T, false, 0.55);
       });
     }
     /* a crawl of its smoke on the ground: where the share u of its way is (the road's own x and z), wavering less as it
@@ -1510,11 +1514,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const u0 = t - t0; if (!(u0 >= 0 && u0 <= 1.3)) return;
       let n = 0;
       const lay = (p, size, life, age) => { const B = BURSTS[n++]; if (!B || age < 0 || age > life) return; const u = age / life, k = 0.35 + 0.65 * rgEase(Math.min(1, u * 1.6));
-        B.sp.visible = true; B.sp.position.set(p[0], p[1] + 0.25 * age, p[2]); B.sp.scale.setScalar(size * k); B.sp.material.opacity = 0.8 * (1 - u) * (1 - u); };
+        B.sp.visible = true; B.sp.position.set(p[0], p[1] + 0.25 * age, p[2]); B.sp.scale.setScalar(size * k); B.sp.material.opacity = 0.6 * (1 - u) * (1 - u); };
       /* (its run of gold out from him, then a mist settling round the face it is blown at, never over all of it: the landing a
          wisp a little wider than a head, two more either side of it) */
-      for (let i = 0; i < 6; i++) { const f = (i + 1) / 7; lay([lp(from[0], to[0], f), lp(from[1], to[1], f), lp(from[2], to[2], f)], 0.2 + 0.05 * i, 0.38, u0 - 0.045 * i); }
-      lay(to, 0.62, 0.75, u0 - 0.27); lay([to[0] + 0.16, to[1] + 0.12, to[2]], 0.42, 0.9, u0 - 0.36); lay([to[0] - 0.16, to[1] + 0.08, to[2]], 0.42, 0.9, u0 - 0.42);
+      /* (build 72's close picture: at a metre from the lens a wisp the size of a head is a wall of colour: a veil now, its wisps a
+         third of a head, its landing a little wider than his face and thin) */
+      for (let i = 0; i < 6; i++) { const f = (i + 1) / 7; lay([lp(from[0], to[0], f), lp(from[1], to[1], f), lp(from[2], to[2], f)], 0.1 + 0.025 * i, 0.38, u0 - 0.045 * i); }
+      lay(to, 0.36, 0.75, u0 - 0.27); lay([to[0] + 0.12, to[1] + 0.1, to[2]], 0.22, 0.9, u0 - 0.36); lay([to[0] - 0.12, to[1] + 0.06, to[2]], 0.22, 0.9, u0 - 0.42);
     }
     function bossStop() {
       RB.on = false; RG.boss = false; RG.mirror = false; voStop();

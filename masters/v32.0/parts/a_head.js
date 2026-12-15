@@ -268,7 +268,7 @@
       walkPrompt: 'DON’T LOOK BACK',
       walkTouch: 'Hold your finger anywhere on the screen to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       walkKey: 'Hold E, Space or the mouse button to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
-      rbJob1: 'Blow away the black smoke before it reaches Ryan.', rbJob2: 'Blow away the black smoke on the ground before it reaches you.',
+      rbJob1: 'Blow away the red smoke before it reaches Ryan.', rbJob2: 'Blow away the red smoke on the ground before it reaches you.',
       rbHigh: 'Not up there. Only what is near him.', rbDown: 'IT IS COMING DOWN.', rbTight: 'It is pulling him up.',
       rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',
       /* each stretch's job, in a sentence (the objective while nothing is coming) */
