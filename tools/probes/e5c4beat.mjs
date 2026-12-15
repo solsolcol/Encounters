@@ -4,7 +4,8 @@
    the GAME'S OWN clock (dbg.rails.RG.t: it stands while a picture is taken) for its length, and the lens read every drawn frame (its turn, tilt and zoom: a move is measured as a
    move, v25.5). Nobody taps: what is photographed is what comes, from where, how far, and what the lens does for it.
      ENC_DIST=<snapshot> CHROMIUM_PATH=... OUT=<dir> VIEW=phone|desk BEATS=farLamp,trunk STEP=0.5 sh tools/bslot.sh node tools/probes/e5c4beat.mjs
-   VIEW=phone: 390 x 844 at two device pixels a point (780 x 1688); VIEW=desk: 1280 x 720 at 1.5.
+   VIEW=phone: 390 x 844 at two device pixels a point (780 x 1688); VIEW=desk: 1280 x 720 at 1.5; VIEW=sam: 384 x 650 at 2;
+   VIEW=wide: 740 x 340 at 2 (a phone turned sideways).
    EYES=<name>:<from>:<to>[,..] holds EYES DOWN between those seconds of an entrance (the lady moves only then).
    Prints one JSON line a picture, and for each entrance: how far off it began, the sides it came from, the lens's
    greatest turn, tilt and zoom, and any step of the lens over 12 degrees in one drawn frame outside a whip.
@@ -21,7 +22,10 @@ const AT = { farLamp: [284.2, 0, 7.5], trunk: [277.6, 0, 4], drain: [262, 1, 6.5
 const WANT = (process.env.BEATS || Object.keys(AT).join(',')).split(',').filter(n => AT[n]);
 const EYES = {}; for (const q of (process.env.EYES || 'ladyLamp:3.5:4.3,ladyLamp:6:6.8,ladyLamp:8.5:9.3,ladyLamp:11:11.8').split(',').filter(Boolean)) { const [n, a, b] = q.split(':'); (EYES[n] = EYES[n] || []).push([+a, +b]); }
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext(VIEW === 'desk' ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+/* (VIEW=sam: the page a Samsung phone's browser leaves with both its bars, 384 x 650; VIEW=wide: a phone turned sideways, 740 x 340: v30.0, R66 and R97) */
+const PAGES = { desk: { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 }, sam: { viewport: { width: 384, height: 650 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+                wide: { viewport: { width: 740, height: 340 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
+const ctx = await b.newContext(PAGES[VIEW] || PAGES.phone);
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => { errs.push('PAGEERROR ' + e.message); console.log('PAGEERROR', e.message); });
 p.on('console', m => { if (m.type() === 'error' || /e5c4|kit\.rails|has no take/.test(m.text())) { errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); console.log('CONSOLE', m.type(), m.text().slice(0, 240)); } });

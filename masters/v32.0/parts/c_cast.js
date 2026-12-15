@@ -77,7 +77,9 @@
         let k = 0;
         for (const Lp of LAMPS) { if (Lp.st === 'dead') continue; const d = Math.hypot(x - Lp.x, z - Lp.z); if (d >= N.reach) continue;
           const q = Math.pow(1 - d / N.reach, N.pow) * (Lp.st === 'flick' ? Lp.fk : 1) * (Lp.k == null ? 1 : Lp.k); if (q > k) k = q; }
-        const R = roadNear(x, z, P.ns54); P.ns54 = R.s;
+        /* (the road's own metres under him, looked for near where he was last frame; one who has been PUT elsewhere,
+           a phase's placing or a film's, reads far off the road there and is looked for along its whole length) */
+        let R = roadNear(x, z, P.ns54); if (Math.abs(R.d) > 16) R = roadNear(x, z); P.ns54 = R.s;
         const v0 = (R.s - N.village[0]) / (N.village[1] - N.village[0]), v1 = v0 < 0 ? 0 : v0 > 1 ? 1 : v0, v = v1 * v1 * (3 - 2 * v1);
         /* (at the hill's foot no lamp stands and the sky over the hill is lit from below: its dark is a little lighter) */
         const h0 = (R.s - (RS.bend + 4)) / 16, h1 = h0 < 0 ? 0 : h0 > 1 ? 1 : h0, hf = h1 * h1 * (3 - 2 * h1);
