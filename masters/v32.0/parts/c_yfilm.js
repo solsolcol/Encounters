@@ -139,11 +139,7 @@
        under the tree (his eyes on Ryan), the walk out, the village's lights, the next morning at his door, the altar, the
        balcony, the door again. In every ending his eyes stay off the tree and the frame's top edge stays under its
        branches. THE M1 SKELETON: one picture-maker for the four; M7 gives each its own (CP7.5 to CP7.8) */
-    const FLATP = WORLD_AT.flat;            // (his flat's pocket: chapter 1's own FLAT, copied into b_world.js, is its rooms' measure)
-    const FLATAT = { eye: [FLATP.x, EYE, FLATP.z - 1.2], door: [FLATP.x, 1.5, FLATP.z + 5], altar: [FLATP.x - 3.6, 1.2, FLATP.z + 1.0], balcony: [FLATP.x + 0.4, 1.0, FLATP.z - 4.6],
-                     lily: { x: FLATP.x - 0.5, z: FLATP.z + 3.6, ry: Math.PI }, ryan: { x: FLATP.x + 0.5, z: FLATP.z + 3.8, ry: Math.PI },
-                     rose: { x: FLATP.x + 1.4, z: FLATP.z + 4.1, ry: Math.PI }, meiling: { x: FLATP.x - 1.5, z: FLATP.z + 4.2, ry: Math.PI }, benny: { x: FLATP.x + 2.2, z: FLATP.z + 3.9, ry: Math.PI },
-                     stool: { x: FLATP.x + 0.4, z: FLATP.z - 4.0, ry: 0 } };
+    /* (the morning's places and shots: c_ymorning.js, from his flat's own measures, CP5.5) */
     const END_AT_DOOR = { A: ['lily', 'ryan'], B: ['lily', 'ryan', 'rose'], C: ['lily', 'ryan'], D: ['lily', 'ryan', 'meiling', 'rose', 'benny'] };
     /* ================================================================ ENDING A'S WALK OUT, PLAYED (15 Dec 2026, the tracker's M7:
        9.3.4's last beat). He walks back to Ryan (one take at a brisk walk, his eyes on the back of Ryan's head and the hair on
@@ -266,7 +262,7 @@
         /* the hair: on him until the hold's first share draws it up (a skip or a seek past the hold: gone) */
         hairFilm(t < T.walk, t < T.hold ? 0 : t > T.hold + 0.01 ? 1 : WLK.hairOff, t);
         if (t > T.hold + 0.01 && kit && kit.edge && (WLK.up > 0 || WLK.pull > 0)) { WLK.up = 0; WLK.pull = 0; kit.edge(null); }
-      }, () => { hairFilm(false); if (kit && kit.edge) kit.edge(null); });
+      }, () => { hairFilm(false); morningOff(); if (kit && kit.edge) kit.edge(null); });
     }
     /* the hold's event, asked for by y_endings.js at @hold (its words the sheet's: a_head.js W.walk*) */
     function walkAOpts() {
@@ -370,7 +366,7 @@
         /* the breath: from his mouth to Ryan's face */
         if (t > T.blow - 0.1 && t < T.blow + 1.4) { camera.getWorldPosition(_fvC); const f = ryanFace(); breathFilm(t, T.blow, [_fvC.x + (f[0] - _fvC.x) * 0.12, _fvC.y - 0.12, _fvC.z + (f[2] - _fvC.z) * 0.12], f); }
         else breathFilm(t, -99, [0, 0, 0], [0, 0, 0]);
-      }, () => { hairFilm(false); breathFilm(0, -99, [0, 0, 0], [0, 0, 0]); });
+      }, () => { hairFilm(false); morningOff(); breathFilm(0, -99, [0, 0, 0], [0, 0, 0]); });
     }
     /* ================================================================ ENDING C (15 Dec 2026, the tracker's CP7.7; the plan's
        11 C): he goes up beside Ryan, close, and asks it low: "Ryan. What do you see?" Ryan answers without taking his face off
@@ -425,7 +421,7 @@
           if (cast[n] && cast[n].ready && t > tipAt[n]) lookNow(cast[n], crownPt(), smo(c01((t - tipAt[n]) / 0.9)), 0.95, 0); });
       }, (t) => {
         hairFilm(t < T.walk, c01((t - (T.walk - 1.2)) / 1.0), t);
-      }, () => { hairFilm(false); });
+      }, () => { hairFilm(false); morningOff(); });
     }
     /* ================================================================ ENDING D (15 Dec 2026, the tracker's CP7.8; the plan's
        11 D): "It's a tree. Everybody, torches." He turns to them; ten cold beams go up from their hands, past the top of the
@@ -506,7 +502,7 @@
             beamAt(M, [q.x + 0.4, 0.05, q.z + 0.3], [q.x + 0.4 + Math.cos(w), 0.05, q.z + 0.3 + Math.sin(w)], 0.12 * sp * c01(1 - (t - T.rs54D1 - 4) / 3)); } }
         }
         hairFilm(t < T.walk, c01((t - (T.ry54D2 + 0.4)) / 0.8), t);
-      }, () => { hairFilm(false); beamsOff(); });
+      }, () => { hairFilm(false); morningOff(); beamsOff(); });
     }
     function picEnd(k, T, parts) {
       if (k === 'A' && !parts) return picEndA(T);
@@ -523,10 +519,7 @@
         keys.push(keyAt(T.village - 0.01, 'walk out', P3(s1, 0.1, EYE), P3(s1 - 12, 0.2, 1.2), { fp: 66, fd: 56 })); }
       if (T.village != null) { keys.push(keyAt(T.village, 'village', vEye, vAt, { cut: true, fp: 64, fd: 54 }));
         keys.push(keyAt(T.morning - 0.01, 'village', vEye, vAt, { fp: 62, fd: 52 })); }
-      keys.push(keyAt(T.morning, 'door', FLATAT.eye, FLATAT.door, { cut: true, fp: 64, fd: 54 }));
-      if (T.altar != null) keys.push(keyAt(T.altar, 'altar', FLATAT.eye, FLATAT.altar, { cut: true, fp: 56, fd: 46 }));
-      if (T.balcony != null) keys.push(keyAt(T.balcony, 'balcony', [FLATP.x - 0.6, EYE, FLATP.z - 2.2], FLATAT.balcony, { cut: true, fp: 60, fd: 50 }));
-      if (T.later != null) keys.push(keyAt(T.later, 'door', FLATAT.eye, FLATAT.door, { cut: true, fp: 64, fd: 54 }));
+      for (const K of morningKeys(k, T)) keys.push(K);
       keys.push(keyAt(T.end, 'last', keys[keys.length - 1].eye, keys[keys.length - 1].at, { fp: keys[keys.length - 1].fp, fd: keys[keys.length - 1].fd }));
       keys.sort((a, b) => a.t - b.t);
       const looks = [[0, 'TREE']]; if (T.walk != null) looks.push([T.walk, 'ROAD']); if (T.village != null) looks.push([T.village, 'VILLAGE']); looks.push([T.morning, 'MORNING']);
@@ -534,14 +527,13 @@
         if (t < (T.walk != null ? T.walk : T.morning)) turnF(t);
         else if (t < (T.village != null ? T.village : T.morning)) { for (const n of NINE) hideF(cast[n]); }
         else if (t < T.morning) lineF(LINE.in, RS.spawn - 0.5, -1, t);
-        else { for (const n of NINE) if (!END_AT_DOOR[k].includes(n)) hideF(cast[n]);
-          const onBalcony = T.balcony != null && t >= T.balcony && (T.later == null || t < T.later);
-          for (const n of END_AT_DOOR[k]) { const q = (n === 'ryan' && onBalcony) ? FLATAT.stool : FLATAT[n]; standF(cast[n], q.x, q.z, q.ry, t); } }
+        else morningFrame(k, T, t);
+        if (t < T.morning) morningOff();
       };
       if (parts) return { keys, looks, onFrame };
       /* (the hair on Ryan's shoulders until each ending is directed: drawn up in the second before the walk out) */
       const W0 = T.walk != null ? T.walk : T.morning;
-      return stubFilm('end' + k, keys, looks, onFrame, (t) => hairFilm(t < W0, c01((t - (W0 - 1.2)) / 1.0), t), () => hairFilm(false));
+      return stubFilm('end' + k, keys, looks, onFrame, (t) => hairFilm(t < W0, c01((t - (W0 - 1.2)) / 1.0), t), () => { hairFilm(false); morningOff(); });
     }
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */

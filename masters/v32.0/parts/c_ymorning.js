@@ -1,0 +1,174 @@
+    /* ================================================================ THE NEXT MORNING IN HIS FLAT (the tracker's CP5.5; the
+       plan's D and the mornings of its 11 A to D; his R53 and R54 of 15 Dec 2026, of the stand-in shell that stood there:
+       "What the hell is this scene why is it so empty", and his two pictures of its bare walls and sky circled). His flat is
+       episode 5 chapter 1's own, copied into b_world.js (HX, LIV, BALC, HIS: its measures and its things). Here: what the
+       morning adds to it, and how each ending's morning is shot.
+         THE MORNING'S THINGS: the brass bowl of water on his altar (Grandmaster Pho's bowl, `w4bigbowl`, as chapter 1
+       sets it, smaller); on his balcony, a low plastic stool and a plastic dipper (each a few clean shapes, made here: R13 of
+       episode 5 chapter 1), the water poured from the dipper over Ryan's head (its stream, its splash, the floor going dark
+       and wet under him); the sun through his glass on his floor (painted light: v9.4).
+         WHAT IS NOT HERE, AND WHY: the plan's towel round Ryan's shoulders (a towel draped on a body is no simple shape, and
+       no model of one fits him: left out, never a block). His hands are never shown pouring (R17: the dipper floats, tilting
+       on its own, as a thing he carries may) */
+    const MRN = (() => {
+      const g = hisG, own = (x) => { owned.push(x); return x; };
+      /* THE STOOL: a Singapore kopitiam stool in blue plastic, a round seat with its rolled rim, four legs splayed out, a ring
+         between them; its seat top at the height Ryan's sitting take sits at (MRN.seat, set from his photographs) */
+      const mPl = M({ color: 0x2e68ad, roughness: 0.42 }), mPl2 = M({ color: 0x285f9e, roughness: 0.5, side: THREE.DoubleSide });
+      const stool = new THREE.Group(); stool.name = 'the stool on his balcony'; stool.visible = false; g.add(stool);
+      const SEAT = 0.43;
+      { const top = new THREE.Mesh(own(new THREE.CylinderGeometry(0.155, 0.152, 0.028, 40)), mPl); top.position.y = SEAT - 0.014; stool.add(top);
+        const rim = new THREE.Mesh(own(new THREE.CylinderGeometry(0.152, 0.146, 0.045, 40, 1, true)), mPl2); rim.position.y = SEAT - 0.05; stool.add(rim);
+        const roll = new THREE.Mesh(own(new THREE.TorusGeometry(0.152, 0.008, 8, 40)), mPl); roll.rotation.x = Math.PI / 2; roll.position.y = SEAT - 0.003; stool.add(roll);
+        for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, h = SEAT - 0.06, leg = new THREE.Mesh(own(new THREE.BoxGeometry(0.036, h, 0.04)), mPl);
+          const r0 = 0.112, r1 = 0.15, tilt = Math.atan2(r1 - r0, h);
+          leg.position.set(Math.cos(a) * (r0 + r1) / 2, h / 2, Math.sin(a) * (r0 + r1) / 2); leg.rotation.order = 'YXZ'; leg.rotation.y = -a; leg.rotation.z = tilt; stool.add(leg); }
+        const ring = new THREE.Mesh(own(new THREE.TorusGeometry(0.135, 0.009, 6, 32)), mPl); ring.rotation.x = Math.PI / 2; ring.position.y = 0.13; stool.add(ring); }
+      /* THE DIPPER: a plastic scoop, its cup and its handle, teal; it floats above his head and tips as it pours */
+      const mDp = M({ color: 0x1f9c93, roughness: 0.38, side: THREE.DoubleSide });
+      const dipper = new THREE.Group(); dipper.name = 'the dipper'; dipper.visible = false; g.add(dipper);
+      { const cup = new THREE.Mesh(own(new THREE.CylinderGeometry(0.075, 0.066, 0.1, 28, 1, true)), mDp); dipper.add(cup);
+        const base = new THREE.Mesh(own(new THREE.CircleGeometry(0.066, 28)), mDp); base.rotation.x = Math.PI / 2; base.position.y = -0.05; dipper.add(base);
+        const lip = new THREE.Mesh(own(new THREE.TorusGeometry(0.075, 0.005, 6, 28)), mDp); lip.rotation.x = Math.PI / 2; lip.position.y = 0.05; dipper.add(lip);
+        const hd = new THREE.Mesh(own(new THREE.BoxGeometry(0.18, 0.022, 0.032)), mDp); hd.position.set(0.15, 0.02, 0); hd.rotation.z = 0.32; dipper.add(hd); }
+      /* THE STREAM: a strip of falling water, turned to the lens round its own upright, its picture streaks running down */
+      const sT = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d');
+        let sd = 31; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < 26; i++) { const cx = 10 + rnd() * 44, w = 2 + rnd() * 6, a = 0.25 + rnd() * 0.5; const gr = x.createLinearGradient(cx - w, 0, cx + w, 0);
+          gr.addColorStop(0, 'rgba(220,235,255,0)'); gr.addColorStop(0.5, 'rgba(235,245,255,' + a.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(220,235,255,0)');
+          x.fillStyle = gr; const y0 = rnd() * 256, len = 60 + rnd() * 180; x.fillRect(cx - w, y0, 2 * w, len); x.fillRect(cx - w, y0 - 256, 2 * w, len); }
+        const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; return t; })();
+      const sM = new THREE.MeshBasicMaterial({ map: sT, color: 0xdfeefa, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }); mats.push(sM);
+      const stream = new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), sM); stream.name = 'the water poured'; stream.visible = false; stream.renderOrder = 6; g.add(stream);
+      /* THE SPLASH: droplets off his head and shoulders, each on its own arc by the film's clock */
+      const dT = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+        gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.4, 'rgba(225,240,255,0.5)'); gr.addColorStop(1, 'rgba(200,225,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
+        const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+      const drops = []; for (let i = 0; i < 18; i++) { const m = new THREE.SpriteMaterial({ map: dT, color: 0xffffff, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m);
+        const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 6; g.add(sp);
+        const a = i * 2.39996, sp0 = 0.55 + 0.45 * ((i * 37) % 11) / 10; drops.push({ sp, dx: Math.cos(a) * sp0, dz: Math.sin(a) * sp0, up: 0.6 + 0.9 * ((i * 53) % 7) / 6, ph: (i * 0.137) % 1 }); }
+      /* THE FLOOR WET under him: a dark, glossy patch growing as the water runs off him */
+      const wM = M({ color: 0x232a31, roughness: 0.12, metalness: 0.05, transparent: true, opacity: 0, depthWrite: false });
+      const wet = new THREE.Mesh(own(new THREE.CircleGeometry(0.62, 40)), wM); wet.rotation.x = -Math.PI / 2; wet.visible = false; wet.renderOrder = 2; g.add(wet);
+      /* THE SUN ON HIS FLOOR: the morning through his glass, warm, slanted, across the living room's tiles (painted) */
+      const sun = []; for (const [x, z, w, h, o] of [[HX - 3.1, 1.55, 1.1, 1.5, 0.16], [HX - 1.8, 1.7, 0.95, 1.3, 0.14], [HX + 1.6, 1.6, 1.0, 1.4, 0.15]]) {
+        const r = pool(x, 0.004, z, w, h, 0xffe6bd, o, { parent: g }); sun.push(r); }
+      /* THE VIEW FROM HIS BALCONY, the next morning (his R53/R54: an empty pale sky where the city should be): a photograph of
+         the kind of view a 26th floor in the east has (other towers, the pool at a tower's foot, rain trees, the expressway,
+         the sea with its ships; a picture made for it, w54view, its top fifth faded into the sky), on a curved wall 60 m out
+         round the living room, 130 degrees of it facing the glass, its horizon at his eye: drawn as it is (no light, no fog),
+         behind everything of the flat. Unseen until its picture lands (v4.7) */
+      const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
+        const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
+        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+          pos.set([x, top, z, x, bot, z], i * 6); uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
+        const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
+        if (!have('w54view')) waiting.add('w54view');
+        else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
+          if (!tx) { console.warn('e5c4 world: the view from his balcony did not load: the morning keeps the plain sky'); return; }
+          tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); m.map = tx; m.needsUpdate = true; q.visible = true; })
+          .catch(() => { parsePend = Math.max(0, parsePend - 1); }); }
+        return q; })();
+      return { stool, dipper, stream, drops, wet, sun, SEAT, view };
+    })();
+    /* the brass bowl of water on his altar, in front of his Buddha (between the candle and the glass: each measured) */
+    place('mrnBowl', 'w4bigbowl', HIS.altar.x + 0.2, HIS.altar.top + 0.003, HIS.altar.z - 0.03, 0, { parent: hisG, s: 0.55, lift: 3 });
+
+    /* WHERE THE MORNING'S PEOPLE STAND (his flat's own measures): at his front door, in the corridor outside it facing in
+       (the door in the living room's -z wall, x HX-4.2..-3.4; the corridor z -4.3..-2.62); come in, a step inside the door;
+       Ryan on the stool on the balcony, past the sliding door (x HX-0.7..0.8), facing along the balcony to +x */
+    const MORNAT = {
+      door:   { lily: [HX - 3.78, -3.05, 0], ryan: [HX - 3.3, -3.5, -0.2], rose: [HX - 4.5, -3.55, 0.3], meiling: [HX - 5.1, -3.35, 0.45], benny: [HX - 2.7, -3.75, -0.4] },
+      inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.05, -1.4, 0.9], meiling: [HX - 4.1, -0.9, 1.2], benny: [HX - 2.6, -1.6, 0.2] },
+      watch:  { lily: [HX + 0.55, 2.05, -0.15], rose: [HX - 0.6, 1.95, 0.2], meiling: [HX + 1.4, 1.9, -0.5], benny: [HX - 1.3, 1.8, 0.4] },
+      stool:  [HX - 0.25, 3.42, Math.PI / 2]
+    };
+    const _mh = new THREE.Vector3();
+    const headOfN = (n, dy = 0) => () => { const P = cast[n]; if (P && P.ready && P.head && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_mh); return [_mh.x, _mh.y + dy, _mh.z]; }
+      const q = MORNAT.door[n] || MORNAT.door.lily; return [q[0], 1.5, q[1]]; };
+    /* THE MORNING'S SHOTS, every ending's (from @morning to its end): the open door and who stands in it, their lines; the
+       altar and its bowl; Ryan on the stool through the open glass, then close on the water; his face and the eye of the
+       one who speaks to him; then the door again or the light on the balcony. `M` the ending's own beats (from END54) */
+    function morningKeys(k, T) {
+      const keys = [], ryanF = headOfN('ryan', 0.03), lilyF = headOfN('lily', 0.03);
+      const doorEye = [HX - 1.85, EYE, -0.3], doorAt = [HX - 3.75, 1.45, -3.1];
+      keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
+      /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
+      const talk = (key, who) => { if (T[key] == null) return; keys.push(keyAt(T[key] - 0.15, 'door', doorEye, headOfN(who, 0.02), { fp: 48, fd: 40 })); };
+      if (k === 'A') { talk('ly54A2', 'lily'); talk('ry54A3', 'ryan'); }
+      if (k === 'B') { talk('ly54B1', 'lily'); talk('rs54B3', 'rose'); }
+      if (k === 'C') { talk('ly54C2', 'lily'); }
+      if (k === 'D') { talk('zv54D5', 'ryan'); }
+      keys.push(keyAt(T.altar - 0.01, 'door', doorEye, [HX - 3.2, 1.35, -1.6], { fp: 56, fd: 46 }));
+      /* the altar: the bowl, the candle, the Buddha; a slow push in */
+      const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
+      keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
+      keys.push(keyAt(T.balcony - 0.01, 'altar', [HX - 3.2, 1.32, 0.48], bowl, { fp: 40, fd: 33 }));
+      /* the balcony: from inside, through the open sliding door, Ryan on his stool with the city behind him */
+      const S = MORNAT.stool, rHead = [S[0], 1.08, S[1]];
+      keys.push(keyAt(T.balcony, 'balcony', [HX + 1.25, EYE, 0.35], [S[0] + 0.1, 0.95, S[1]], { cut: true, fp: 58, fd: 48 }));
+      /* close on the water: from the balcony's end, at his shoulder's height, the water through the light */
+      keys.push(keyAt(T.balcony + 2.4, 'the water', [HX + 1.45, 1.28, 3.0], rHead, { cut: true, fp: 44, fd: 37 }));
+      keys.push(keyAt(T.balcony + 6.4, 'the water', [HX + 1.25, 1.24, 3.12], rHead, { fp: 40, fd: 34 }));
+      /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
+      const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
+      for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
+        keys.push(/^ry54/.test(key) ? keyAt(T[key] - 0.1, 'his face', face, ryanF, { cut: true, fp: 42, fd: 35 }) : keyAt(T[key] - 0.1, 'the brother', brother, ryanF, { cut: true, fp: 52, fd: 44 }));
+      /* later: the door again (they go), then the light on the balcony for his last thoughts; D's later is the late light */
+      if (T.later != null) {
+        if (k === 'D') { keys.push(keyAt(T.later, 'late light', [HX + 1.1, EYE, 0.6], [S[0], 0.7, S[1]], { cut: true, fp: 58, fd: 48 })); }
+        else { keys.push(keyAt(T.later, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
+          keys.push(keyAt(T.later + 5.0, 'the glass', [HX - 1.0, EYE, -0.6], [HX + 0.2, 1.4, 6.0], { cut: true, fp: 62, fd: 52 })); }
+      }
+      return keys;
+    }
+    /* THE MORNING AS THE FILM'S CLOCK HAS IT: who stands where, the door open, the sliding door open, the pour */
+    const POUR = { at: 2.9, secs: 4.2 };
+    function morningFrame(k, T, t) {
+      const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;
+      for (const n of NINE) if (!atDoor.includes(n)) hideF(cast[n]);
+      /* the front door open from the morning's first frame until they have gone (later + 4); the glass slid open on the balcony */
+      const doorOpen = t < (k === 'D' ? later : later + 4.0) ? 1 : 0;
+      if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = -95 * DEG * doorOpen;
+      if (things.hisDoorSolid) things.hisDoorSolid.position.y = doorOpen ? -5 : 1.05;
+      if (things.balconySlide) things.balconySlide.position.x = t >= T.balcony - 0.2 ? -0.72 : 0;
+      /* "Come in" (the line that says it, or two seconds before the altar): the door group walks a step inside */
+      const comeIn = T[{ A: 'zv54A7', B: 'zv54B6', C: 'zv54C6', D: 'zv54D5' }[k]];
+      const tIn = comeIn != null ? comeIn + 1.2 : T.altar - 3;
+      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return;
+        if (n === 'ryan' && onBalc) { const S = MORNAT.stool; standF(P, S[0], S[1], S[2], t, (ROLES.ryan.use && ROLES.ryan.use.sit) || 'Chair_Sit_Idle_M'); if (P.group) P.group.position.y = -0.05; return; }
+        if (onBalc && MORNAT.watch[n]) { const q = MORNAT.watch[n]; standF(P, q[0], q[1], q[2], t + i * 0.3); return; }
+        if (t >= later && k !== 'D') { /* (later: they go out of the door) */ const a = MORNAT.inside[n], b = MORNAT.door[n]; walkF(P, [a[0], a[1]], [b[0], b[1] - 0.6], later + 0.6 + 0.3 * i, later + 3.6 + 0.3 * i, t, Math.PI, a[2]); return; }
+        const a = MORNAT.door[n], b = MORNAT.inside[n];
+        if (t < tIn + 0.3 * i) standF(P, a[0], a[1], a[2], t + i * 0.4);
+        else walkF(P, [a[0], a[1]], [b[0], b[1]], tIn + 0.3 * i, tIn + 2.4 + 0.3 * i, t, b[2], a[2]); });
+      morningPour(k, T, t);
+    }
+    /* THE POUR, by the film's clock: the stool there while Ryan is on the balcony; the dipper over his head tips and pours
+       (POUR.at into the balcony's beat, for POUR.secs), the stream from its lip to his crown, the splash off him, the floor
+       darkening under him; D's late light: the floor already wet, nothing poured */
+    function morningPour(k, T, t) {
+      const later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && (t < later || k === 'D');
+      const S = MORNAT.stool, M0 = MRN;
+      M0.stool.visible = onBalc; if (onBalc) { M0.stool.position.set(S[0], -0.05, S[1]); M0.stool.rotation.y = S[2]; }
+      const u = (t - T.balcony - POUR.at) / POUR.secs, pouring = onBalc && u >= -0.3 && u <= 1.25 && !(k === 'D' && t >= later);
+      M0.dipper.visible = pouring;
+      const head = [S[0], 1.17, S[1]];
+      if (pouring) { const tip = smo(c01((u + 0.3) / 0.35)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(S[0] + 0.12, 1.62, S[1] + 0.02); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
+      const flow = pouring ? c01(u / 0.12) * c01((1.05 - u) / 0.12) : 0;
+      M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.62 * flow;
+      if (M0.stream.visible) { const top = 1.57, bot = head[1] + 0.06; M0.stream.position.set(S[0] + 0.05, (top + bot) / 2, S[1] + 0.02); M0.stream.scale.set(0.045 + 0.015 * flow, top - bot, 1);
+        camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
+      M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
+        d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;
+        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.018 + 0.01 * (1 - a)); d.sp.material.opacity = 0.85 * (1 - a) * flow; });
+      const wetK = !onBalc ? 0 : (k === 'D' && t >= later) ? 0.9 : c01((t - T.balcony - POUR.at) / (POUR.secs + 1.5));
+      M0.wet.visible = wetK > 0.01; M0.wet.material.opacity = 0.55 * wetK; if (M0.wet.visible) { M0.wet.position.set(S[0], -0.047, S[1]); M0.wet.scale.setScalar(0.4 + 0.6 * wetK); }
+    }
+    function morningOff() {
+      MRN.stool.visible = false; MRN.dipper.visible = false; MRN.stream.visible = false; MRN.wet.visible = false; for (const d of MRN.drops) d.sp.visible = false;
+      if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = 0; if (things.hisDoorSolid) things.hisDoorSolid.position.y = 1.05;
+      if (things.balconySlide) things.balconySlide.position.x = 0;
+    }

@@ -113,3 +113,21 @@ masters/v32.0/src/place/, which git ignores, and in the sources' branch)
    cropped.
    Do not: no flowers, no seed pods, no swing, no sign, no bench, no fence, no bird, no shadow on the white, no second
    tree.
+
+
+== THE BUS SHELTER'S ADVERT (15 Dec 2026, his R56's pictures: the shelter's light box was a blank lit panel, a white block,
+   v24.35's own lesson). Flow hdqBFq9souKdDSLtClWc, node GhhHOJteoEDA1UqKwels ("P9 the bus shelter's advert poster (no
+   brand)"), gpt-image-2.6-sunburst, 2:3, 1K, quality high, four takes (132 credits each): hvJzfP22zZMV0oeUVycE (USED,
+   src/place/poster-a.png, sha256 424b46ef78a7ccce...), BfSbs7ckgUWfeDikPN2B, ZLb8J0YVszfAeSIDq6T6, r9JmKPcIBai254sa5lKi.
+   Looked at full size: a family of three laughing over noodles and satay at a hawker centre at night, "Eat together. Talk
+   more." over "Make time for the people at your table.", a plain dark green band, no brand, crest, website or code.
+   Written as assets/w54poster.webp (768 x 1152). PROMPT: as the node holds it (no brand, no crest, two lines of words).
+
+== THE VIEW FROM HIS BALCONY THE NEXT MORNING (15 Dec 2026, his R53/R54: the morning's set was a bare box under an empty
+   pale sky). Flow hdqBFq9souKdDSLtClWc, node 4p1pFuxaKC3OcuyHiYZH ("P13 the morning view from his balcony (wide)"),
+   gpt-image-2.6-sunburst, 21:9, 2K, quality high, two takes (104 credits each): 5EWzI0VaUJ73P8yQOF1A (USED,
+   src/place/view-a.png, sha256 76632b6873346aad...), hiFbEbEjrhZxR6FOizb0. Looked at full size: two condominium towers
+   with a pool at one's foot, rain trees and lawns, an expressway curving through the trees, public housing blocks with
+   their laundry poles, blocks fading into haze, the sea with ships along the horizon at 46 % from the picture's top, a
+   blue sky with a few clouds; no text, logo, sign or flag. Written as assets/w54view.webp (2240 x 960, its top fifth
+   faded to nothing so it meets the engine's own morning sky). PROMPT: as the node holds it.
