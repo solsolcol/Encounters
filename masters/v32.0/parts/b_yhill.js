@@ -26,26 +26,36 @@
         const g = x.createLinearGradient(0, y0, 0, y0 + L); g.addColorStop(0, `rgba(52,50,42,${a})`); g.addColorStop(1, 'rgba(52,50,42,0)'); x.fillStyle = g; x.fillRect(sx, y0, w, L); }
       /* moss low down and at the corners */
       for (let i = 0; i < 160; i++) { const px = r() * W, py = H - r() * r() * 190, q = 6 + r() * 26; x.fillStyle = `rgba(${52 + r() * 20},${70 + r() * 24},${44 + r() * 14},${0.05 + r() * 0.09})`; x.beginPath(); x.ellipse(px, py, q, q * 0.6, 0, 0, 6.2832); x.fill(); }
-      /* the floors' string courses */
-      for (const y of [3.75, 7.45]) { const py = H - y / 11.2 * H; x.fillStyle = 'rgba(70,66,58,0.35)'; x.fillRect(0, py - 3, W, 6); x.fillStyle = 'rgba(255,255,250,0.18)'; x.fillRect(0, py - 6, W, 3); }
+      /* the floors' string courses (R7, 15 Dec 2026: the upper one between the vents and the name, as the photograph from the
+         stair's foot has it) */
+      for (const y of [3.75, 8.25]) { const py = H - y / 11.2 * H; x.fillStyle = 'rgba(70,66,58,0.35)'; x.fillRect(0, py - 3, W, 6); x.fillStyle = 'rgba(255,255,250,0.18)'; x.fillRect(0, py - 6, W, 3); }
       const win = (u, y, w, h, lou) => { const px = (u + 7.5) * pm, py = H - (y + h) / 11.2 * H, pw = w * pm, ph = h / 11.2 * H;
         x.fillStyle = '#0a0b0c'; x.fillRect(px, py, pw, ph);
         if (lou) { x.fillStyle = 'rgba(86,84,78,0.55)'; for (let k = 0; k < Math.floor(ph / 9); k++) x.fillRect(px + 2, py + 3 + k * 9, pw - 4, 3); }
         x.strokeStyle = 'rgba(120,116,104,0.8)'; x.lineWidth = 3; x.strokeRect(px, py, pw, ph);
         const g = x.createLinearGradient(0, py + ph, 0, py + ph + 90); g.addColorStop(0, 'rgba(48,46,40,0.3)'); g.addColorStop(1, 'rgba(48,46,40,0)'); x.fillStyle = g; x.fillRect(px - 2, py + ph, pw + 4, 90); };
-      /* top floor: a row of four small louvres and two tall; middle: three vents and two tall; ground: a door and three small */
-      for (const u of [-5.6, -3.4, 2.6, 4.8]) win(u, 8.6, 1.1, 1.5, true);
-      for (const u of [-0.9, 0.5]) win(u, 8.2, 0.9, 2.1, false);
-      for (const u of [-5.4, -3.2, 3.0]) win(u, 5.0, 1.3, 1.0, true);
-      for (const u of [-0.9, 0.5]) win(u, 4.5, 0.9, 2.1, false);
-      for (const u of [-5.8, -3.6, 3.4]) win(u, 1.5, 1.0, 0.9, true);
+      /* (R7, 15 Dec 2026: laid out again from the photograph taken from the stair's foot, measured across the wall: the name
+         and its plaque at the TOP floor under the eave, a dark window at the top left; two wide vents of white upright bars
+         in a row below the string course; the tall narrow windows in pairs under them; the ground floor's small windows and
+         its door behind the fence and the slope's top) */
+      const vent = (u, y, w, h) => { const px = (u + 7.5) * pm, py = H - (y + h) / 11.2 * H, pw = w * pm, ph = h / 11.2 * H;
+        x.fillStyle = '#0c0d0e'; x.fillRect(px, py, pw, ph);
+        x.fillStyle = '#ddd8ca'; const n = Math.round(w / 0.19); for (let k = 0; k <= n; k++) x.fillRect(px + k * pw / n - 3, py, 6, ph);
+        x.fillStyle = '#e2ddcf'; x.fillRect(px - 8, py - 9, pw + 16, 10); x.fillRect(px - 6, py + ph - 1, pw + 12, 8);
+        x.strokeStyle = 'rgba(120,116,104,0.7)'; x.lineWidth = 2; x.strokeRect(px - 8, py - 9, pw + 16, ph + 17);
+        const g = x.createLinearGradient(0, py + ph, 0, py + ph + 80); g.addColorStop(0, 'rgba(48,46,40,0.28)'); g.addColorStop(1, 'rgba(48,46,40,0)'); x.fillStyle = g; x.fillRect(px - 2, py + ph + 7, pw + 4, 80); };
+      win(-6.6, 9.6, 1.2, 1.25, false);
+      vent(-5.55, 6.55, 4.2, 0.95); vent(0.9, 6.55, 4.2, 0.95);
+      for (const u of [-4.42, -2.43, 0.21, 4.17]) win(u, 4.2, 0.88, 1.8, false);
+      for (const u of [-5.8, -3.6, 3.4]) win(u, 1.3, 1.0, 1.0, true);
       win(-0.6, 0, 1.2, 2.3, false);
-      win(5.2, 4.6, 1.2, 1.9, false);
-      /* the name, as the wall has it: two lines of black capitals; the plaque left of it, plain */
-      x.fillStyle = '#14130f'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = 'bold 44px Arial, Helvetica, sans-serif';
-      const nx = (1.3 + 7.5) * pm, ny = H - 7.0 / 11.2 * H;
-      x.fillText('CHANGI', nx, ny - 26); x.fillText('HOSPITAL', nx, ny + 24);
-      x.fillStyle = 'rgba(150,160,170,0.55)'; x.beginPath(); x.arc(nx - 52, ny, 34, 0, 6.2832); x.fill(); x.strokeStyle = 'rgba(90,100,112,0.6)'; x.lineWidth = 3; x.stroke();
+      /* the name, as the wall has it: two lines of black capitals at the top floor; the plaque left of it, plain (the real
+         one carries a badge: no organisation's device is drawn, v9.3) */
+      x.fillStyle = '#14130f'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = 'bold 68px Arial, Helvetica, sans-serif';
+      const nx = (-1.35 + 7.5) * pm, yA = H - 9.95 / 11.2 * H, yB = H - 9.05 / 11.2 * H;
+      x.fillText('CHANGI', nx, yA); x.fillText('HOSPITAL', nx, yB);
+      { const cx = (-3.4 + 7.5) * pm, cy = H - 9.5 / 11.2 * H; x.fillStyle = 'rgba(178,186,192,0.6)'; x.beginPath(); x.arc(cx, cy, 40, 0, 6.2832); x.fill();
+        x.strokeStyle = 'rgba(120,128,136,0.55)'; x.lineWidth = 3; x.stroke(); }
       /* a rainwater pipe down the right, its stain */
       { const px = (6.6 + 7.5) * pm; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 7, H); x.fillStyle = 'rgba(40,38,34,0.16)'; x.fillRect(px - 10, 0, 28, H); }
       return c;

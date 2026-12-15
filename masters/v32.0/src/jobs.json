@@ -1,5 +1,21 @@
 {
  "_motions": {
+  "behindback": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634617298,
+   "prompt": "A man stands still and relaxed with both hands held loosely together behind his lower back, one hand resting over the other wrist, arms straight down behind him, shoulders relaxed and down, breathing calmly, now and then shifting his weight a little from one foot to the other, looking ahead and listening to friends talk.",
+   "size": 17202380,
+   "task": "01a27beb-d6f2-723b-9edf-45b94213e6b4"
+  },
+  "crossarms": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634621394,
+   "prompt": "A woman stands still and relaxed with her arms loosely folded high across her chest, each hand resting flat on the opposite upper arm, elbows close to the body, shoulders relaxed, breathing calmly, now and then shifting her weight a little from one foot to the other, looking ahead and listening to friends talk.",
+   "size": 17199484,
+   "task": "01a27beb-dece-7452-a5cb-8e8425a7fb1f"
+  },
   "gclaw": {
    "credits": 10,
    "duration": 2.5,
@@ -31,6 +47,14 @@
    "prompt": "A soldier marches forward in a stiff military parade march. Back straight and upright, chin level, arms swinging straight from the shoulders, knees lifting, even steady steps in a straight line.",
    "size": 17073484,
    "task": "01a27609-6c6e-7119-b8cc-f3a1b6893ea8"
+  },
+  "pockets": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634613575,
+   "prompt": "A young man stands still and relaxed with both hands in the front pockets of his shorts, elbows bent a little and out to the sides, shoulders relaxed, breathing calmly, now and then shifting his weight a little from one foot to the other, looking ahead, listening and nodding to friends.",
+   "size": 17203740,
+   "task": "01a27beb-e6a1-75be-8027-828717547ed8"
   },
   "relaxopen": {
    "credits": 10,
@@ -85,6 +109,12 @@
   "note": "episode 5 chapter 3's Desmond: his rig of 10 Dec, tried for a motion",
   "rig": "01a25eaa-b37f-73ad-8c86-dde4e78e9b0b",
   "takes": {
+   "behindback": {
+    "credits": 3,
+    "motion": "01a27beb-d6f2-723b-9edf-45b94213e6b4",
+    "size": 73505352,
+    "task": "01a27bed-f934-70bb-803e-d57674c9abe6"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -152,6 +182,12 @@
     "size": 80184540,
     "task": "01a2748e-8fa6-71eb-9c10-cf372828036a"
    },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 80203512,
+    "task": "01a27bee-1548-7131-b6a7-c4e59e7f027e"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -170,6 +206,12 @@
   "note": "episode 5 chapter 3's Lily: her rig of 10 Dec (masters/v31.0/src/jobs.json), tried for a motion",
   "rig": "01a25eaa-b312-7309-abd5-22c2ded33711",
   "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "01a27beb-dece-7452-a5cb-8e8425a7fb1f",
+    "size": 81992076,
+    "task": "01a27bee-03b5-70aa-83fc-15adfd52da03"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -241,6 +283,12 @@
    "pre": 33373740
   },
   "takes": {
+   "behindback": {
+    "credits": 3,
+    "motion": "01a27beb-d6f2-723b-9edf-45b94213e6b4",
+    "size": 76047484,
+    "task": "01a27bed-f341-7792-8282-1ae9f8986875"
+   },
    "lib": {
     "actions": [
      0,
@@ -324,6 +372,12 @@
    "pre": 27385500
   },
   "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "01a27beb-dece-7452-a5cb-8e8425a7fb1f",
+    "size": 75476840,
+    "task": "01a27bee-09ae-7745-8798-e30cf3d44f76"
+   },
    "lib": {
     "actions": [
      0,
@@ -407,6 +461,12 @@
    "pre": 31903932
   },
   "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "01a27beb-dece-7452-a5cb-8e8425a7fb1f",
+    "size": 77723788,
+    "task": "01a27bed-fdec-7441-ae2e-81374da9df0c"
+   },
    "lib": {
     "actions": [
      0,
@@ -683,6 +743,12 @@
     "credits": 12,
     "size": 53917228,
     "task": "01a2748e-8fc2-776e-bcfa-dd73006fffad"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 54082464,
+    "task": "01a27bee-0f7d-714d-a62d-2ad917b3b652"
    },
    "relax": {
     "credits": 3,
