@@ -40,7 +40,9 @@
       const sT = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d');
         let sd = 31; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
         const body = x.createLinearGradient(0, 0, 64, 0);
-        for (const [u, col] of [[0, 'rgba(225,238,250,0)'], [0.2, 'rgba(225,238,250,0.1)'], [0.5, 'rgba(235,244,252,0.16)'], [0.8, 'rgba(225,238,250,0.1)'], [1, 'rgba(225,238,250,0)']]) body.addColorStop(u, col);
+        /* (build 79's: so clear it was only a hair-thin bright line on the pale wall behind him. Against a pale wall water shows a
+           little darker than the wall, and bright where it catches the light: a faint grey-blue all across, and the lines) */
+        for (const [u, col] of [[0, 'rgba(120,140,160,0)'], [0.16, 'rgba(120,140,160,0.26)'], [0.5, 'rgba(160,180,198,0.3)'], [0.84, 'rgba(120,140,160,0.26)'], [1, 'rgba(120,140,160,0)']]) body.addColorStop(u, col);
         x.fillStyle = body; x.fillRect(0, 0, 64, 256);
         /* a wavering line down the strip (wrapping top to bottom), `w` wide */
         const line = (cx, amp, per, ph, w, col) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.beginPath();
@@ -258,21 +260,21 @@
       if (pouring) { const tip = smo(c01((u + 0.12) / 0.3)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(DIP[0], DIP[1], DIP[2]); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
       const flow = pouring ? c01(u / 0.12) * c01((1.05 - u) / 0.12) : 0;
       M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.9 * flow;
-      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.005; M0.stream.position.set(head[0] + 0.004 * Math.sin(t * 7.0), (top + bot) / 2, head[2]); M0.stream.scale.set((0.017 + 0.006 * flow) * (1 + 0.12 * Math.sin(t * 13.0)), top - bot, 1);
+      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.005; M0.stream.position.set(head[0] + 0.004 * Math.sin(t * 7.0), (top + bot) / 2, head[2]); M0.stream.scale.set((0.024 + 0.008 * flow) * (1 + 0.12 * Math.sin(t * 13.0)), top - bot, 1);
         camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
       M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
         d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;
         /* (small and clear: build 74's white dots in the air) */
-        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.009 + 0.005 * (1 - a)); d.sp.material.opacity = 0.45 * (1 - a) * flow; });
+        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.012 + 0.008 * (1 - a)); d.sp.material.opacity = 0.7 * (1 - a) * flow; });
       /* the water running down him: each drop over his head from the crown (a sphere of 0.125 m under it), down his brow or his
          side as its own line goes, then off him and down */
       const runK = pouring ? c01((u + 0.05) / 0.2) * c01((1.25 - u) / 0.2) : 0;
       M0.runs.forEach((r) => { const a = ((t - T.balcony - POUR.at) / r.per + r.ph) % 1, live = runK > 0.02 && t - T.balcony - POUR.at >= 0;
         r.sp.visible = live; if (!live) return;
-        const R = 0.125, cx = head[0], cy = head[1] - R, cz = head[2], th = Math.min(1.75, a * 2.6), dx = Math.cos(r.phi), dz = Math.sin(r.phi);
+        const R = 0.135, cx = head[0], cy = head[1] - R, cz = head[2], th = Math.min(1.75, a * 2.6), dx = Math.cos(r.phi), dz = Math.sin(r.phi);
         let x = cx + R * Math.sin(th) * dx, y = cy + R * Math.cos(th), z = cz + R * Math.sin(th) * dz;
         if (a * 2.6 > 1.75) { const f = (a * 2.6 - 1.75) / 2.6 * r.per; y -= 4.9 * f * f; x += dx * 0.05 * f; z += dz * 0.05 * f; }
-        r.sp.position.set(x, Math.max(-0.04, y), z); r.sp.scale.setScalar(0.0075 + 0.003 * Math.sin(a * 9.0)); r.sp.material.opacity = 0.85 * runK * (a < 0.9 ? 1 : (1 - a) * 10); });
+        r.sp.position.set(x, Math.max(-0.04, y), z); r.sp.scale.setScalar(0.011 + 0.003 * Math.sin(a * 9.0)); r.sp.material.opacity = 0.85 * runK * (a < 0.9 ? 1 : (1 - a) * 10); });
       const wetK = !onBalc ? 0 : (k === 'D' && t >= later) ? 0.9 : c01((t - T.balcony - POUR.at) / (POUR.secs + 1.5));
       M0.wet.visible = wetK > 0.01; M0.wet.material.opacity = 0.55 * wetK; if (M0.wet.visible) { M0.wet.position.set(S[0], -0.047, S[1]); M0.wet.scale.setScalar(0.4 + 0.6 * wetK); }
     }

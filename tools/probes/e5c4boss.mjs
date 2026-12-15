@@ -70,7 +70,9 @@ for (let n = 0; n < 60000 && S.on && S.boss; n++) {
   const mark = (k) => { if (!seen.has(k)) seen.set(k, S.t); return seen.get(k); }, ready = (k) => S.t - mark(k) >= REACT;
   /* THE TREE LOOKS: eyes down a reaction after its ring is seen, until it has looked away */
   if (S.look === 'warn' || S.look === 'held') {
-    if (!holding && ready('look') && S.hold) { await down(2, S.hold[0], S.hold[1]); holding = true; holdSince = S.t; R.holds++; say({ t: +S.t.toFixed(2), eyes: 'down', for: 'the look' }); }
+    if (!holding && ready('look') && S.hold) { await down(2, S.hold[0], S.hold[1]); holding = true; holdSince = S.t; R.holds++; say({ t: +S.t.toFixed(2), eyes: 'down', for: 'the look' });
+      /* (his lids while his eyes are down: one picture half a second in, the first time) */
+      if (!R.downShot) { R.downShot = true; due.push({ at: S.t + 0.5, name: 'eyes-down' }); } }
     S = await look(); continue; }
   seen.delete('look');
   const red = open.filter(q => q.red).sort((a, b) => b.ring - a.ring)[0], amber = open.filter(q => q.amber).sort((a, b) => a.gap - b.gap)[0];

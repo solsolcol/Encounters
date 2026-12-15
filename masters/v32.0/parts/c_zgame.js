@@ -1362,7 +1362,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         Q.puffs.forEach((p, j) => { if (j > 3) { p.sp.visible = false; return; } puffSet(p, r0[0], y + 0.35 * (j + 1), r0[1], (0.14 + 0.05 * j) * p.sz, 0.5 - 0.1 * j, T); });
         return; }
       const fl = burn < 0.25 ? 1 + 3 * burn : (1 - burn) * 2.33;
-      Q.stain.visible = true; Q.stain.position.set(Q.tip[0], 0.025, Q.tip[2]); Q.stain.scale.setScalar((1.2 + 0.12 * Math.sin(T * 3 + Q.i)) * (1 + 0.8 * burn)); Q.stain.material.opacity = 0.55 * k;
+      Q.stain.visible = true; Q.stain.position.set(Q.tip[0], 0.025, Q.tip[2]); Q.stain.scale.setScalar((1.5 + 0.15 * Math.sin(T * 3 + Q.i)) * (1 + 0.8 * burn)); Q.stain.material.opacity = 0.8 * k;
       E.position.set(Q.tip[0], 0.16, Q.tip[2]); E.material.opacity = Math.min(1, 0.9 * fl); E.scale.setScalar((0.15 + 0.02 * Math.sin(T * 9 + Q.i)) * (1 + burn)); haloSet(Q.halo, E, k, 0.75 * (1 + burn));
       Q.puffs.forEach((p, j) => { const u = Q.u - (j + 1) * 0.028; if (u <= 0) { p.sp.visible = false; return; }
         const P = runnerAt(Q, u), f = (j + 1) / Q.puffs.length, cur = T * 1.3 + p.ph * 6.28;

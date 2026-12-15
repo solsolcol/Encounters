@@ -62,7 +62,27 @@
       return { c, me, at, order };
     })();
     const WHO_KEY = { ry: 'ryan', js: 'jason', ly: 'lily', ds: 'desmond', bn: 'benny', rs: 'rose', ml: 'meiling' };
-    function ringF(t) { for (const n of RING.order) { const q = RING.at[n]; standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
+    /* A SPEAKER'S OWN TAKE ON HIS LINE (v11.4: a character who speaks plays his talking take on the line's own start, finishes
+       the line, then goes back to rest). (Build 79's opening, played in real time: nine people stood through the whole after-
+       dinner talk in the same still idle, each line said by a body that did not move; the speakers' arms held out like
+       mannequins.) Eased in over a third of a second as his line begins, out as it ends, on his role's own talking take;
+       everyone else at rest. `said`: the film's lines (SAID.<film>) */
+    function talkOf(n, T, said, t) {
+      const R = cast[n] && cast[n].takes54; if (!R || !R.talk) return null;
+      let best = null;
+      for (const key of said) { if (T[key] == null || !LINES[key] || WHO_KEY[LINES[key][0]] !== n) continue; const a = T[key], b = a + (SECS[key] || 2.5);
+        if (t >= a - 0.4 && t <= b + 0.5) { const k = smo(c01((t - a + 0.35) / 0.35)) * smo(c01((b + 0.45 - t) / 0.45)); if (!best || k > best.k) best = { k, t2: Math.max(0, t - a + 0.35) }; } }
+      return best && best.k > 0.01 ? { take: R.talk, k: best.k, t2: best.t2 } : null;
+    }
+    function standTalkF(P, x, z, ry, t, T, said, tr) {
+      if (!P) return; const n = P.name54, tk = n ? talkOf(n, T, said, tr != null ? tr : t) : null;
+      if (!tk || !P.acts || !P.acts[tk.take]) { standF(P, x, z, ry, t); return; }
+      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      const rest = (P.rest && P.rest.take) || 'Idle_3'; if (!P.acts[rest]) return;
+      const d2 = P.acts[tk.take].getClip().duration;
+      pose(P, rest, t, true, tk.take, tk.k, tk.t2 % d2);
+    }
+    function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n]; if (T) standTalkF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t); else standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
     function picOpen(T) {
       const eye = [RING.me[0], EYE, RING.me[1]], mid = [RING.c[0], 1.45, RING.c[1]];
       const keys = [keyAt(0, 'ring', eye, mid, { cut: true, fp: 66, fd: 56 })];
@@ -73,7 +93,7 @@
       keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58 }));
       keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
       keys.sort((a, b) => a.t - b.t);
-      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t); });
+      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); });
     }
 
     /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is

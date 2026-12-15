@@ -9087,7 +9087,27 @@
       return { c, me, at, order };
     })();
     const WHO_KEY = { ry: 'ryan', js: 'jason', ly: 'lily', ds: 'desmond', bn: 'benny', rs: 'rose', ml: 'meiling' };
-    function ringF(t) { for (const n of RING.order) { const q = RING.at[n]; standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
+    /* A SPEAKER'S OWN TAKE ON HIS LINE (v11.4: a character who speaks plays his talking take on the line's own start, finishes
+       the line, then goes back to rest). (Build 79's opening, played in real time: nine people stood through the whole after-
+       dinner talk in the same still idle, each line said by a body that did not move; the speakers' arms held out like
+       mannequins.) Eased in over a third of a second as his line begins, out as it ends, on his role's own talking take;
+       everyone else at rest. `said`: the film's lines (SAID.<film>) */
+    function talkOf(n, T, said, t) {
+      const R = cast[n] && cast[n].takes54; if (!R || !R.talk) return null;
+      let best = null;
+      for (const key of said) { if (T[key] == null || !LINES[key] || WHO_KEY[LINES[key][0]] !== n) continue; const a = T[key], b = a + (SECS[key] || 2.5);
+        if (t >= a - 0.4 && t <= b + 0.5) { const k = smo(c01((t - a + 0.35) / 0.35)) * smo(c01((b + 0.45 - t) / 0.45)); if (!best || k > best.k) best = { k, t2: Math.max(0, t - a + 0.35) }; } }
+      return best && best.k > 0.01 ? { take: R.talk, k: best.k, t2: best.t2 } : null;
+    }
+    function standTalkF(P, x, z, ry, t, T, said, tr) {
+      if (!P) return; const n = P.name54, tk = n ? talkOf(n, T, said, tr != null ? tr : t) : null;
+      if (!tk || !P.acts || !P.acts[tk.take]) { standF(P, x, z, ry, t); return; }
+      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      const rest = (P.rest && P.rest.take) || 'Idle_3'; if (!P.acts[rest]) return;
+      const d2 = P.acts[tk.take].getClip().duration;
+      pose(P, rest, t, true, tk.take, tk.k, tk.t2 % d2);
+    }
+    function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n]; if (T) standTalkF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t); else standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
     function picOpen(T) {
       const eye = [RING.me[0], EYE, RING.me[1]], mid = [RING.c[0], 1.45, RING.c[1]];
       const keys = [keyAt(0, 'ring', eye, mid, { cut: true, fp: 66, fd: 56 })];
@@ -9098,7 +9118,7 @@
       keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58 }));
       keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
       keys.sort((a, b) => a.t - b.t);
-      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t); });
+      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); });
     }
 
     /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is
@@ -9638,7 +9658,9 @@
       const sT = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d');
         let sd = 31; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
         const body = x.createLinearGradient(0, 0, 64, 0);
-        for (const [u, col] of [[0, 'rgba(225,238,250,0)'], [0.2, 'rgba(225,238,250,0.1)'], [0.5, 'rgba(235,244,252,0.16)'], [0.8, 'rgba(225,238,250,0.1)'], [1, 'rgba(225,238,250,0)']]) body.addColorStop(u, col);
+        /* (build 79's: so clear it was only a hair-thin bright line on the pale wall behind him. Against a pale wall water shows a
+           little darker than the wall, and bright where it catches the light: a faint grey-blue all across, and the lines) */
+        for (const [u, col] of [[0, 'rgba(120,140,160,0)'], [0.16, 'rgba(120,140,160,0.26)'], [0.5, 'rgba(160,180,198,0.3)'], [0.84, 'rgba(120,140,160,0.26)'], [1, 'rgba(120,140,160,0)']]) body.addColorStop(u, col);
         x.fillStyle = body; x.fillRect(0, 0, 64, 256);
         /* a wavering line down the strip (wrapping top to bottom), `w` wide */
         const line = (cx, amp, per, ph, w, col) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.beginPath();
@@ -9856,21 +9878,21 @@
       if (pouring) { const tip = smo(c01((u + 0.12) / 0.3)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(DIP[0], DIP[1], DIP[2]); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
       const flow = pouring ? c01(u / 0.12) * c01((1.05 - u) / 0.12) : 0;
       M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.9 * flow;
-      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.005; M0.stream.position.set(head[0] + 0.004 * Math.sin(t * 7.0), (top + bot) / 2, head[2]); M0.stream.scale.set((0.017 + 0.006 * flow) * (1 + 0.12 * Math.sin(t * 13.0)), top - bot, 1);
+      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.005; M0.stream.position.set(head[0] + 0.004 * Math.sin(t * 7.0), (top + bot) / 2, head[2]); M0.stream.scale.set((0.024 + 0.008 * flow) * (1 + 0.12 * Math.sin(t * 13.0)), top - bot, 1);
         camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
       M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
         d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;
         /* (small and clear: build 74's white dots in the air) */
-        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.009 + 0.005 * (1 - a)); d.sp.material.opacity = 0.45 * (1 - a) * flow; });
+        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.012 + 0.008 * (1 - a)); d.sp.material.opacity = 0.7 * (1 - a) * flow; });
       /* the water running down him: each drop over his head from the crown (a sphere of 0.125 m under it), down his brow or his
          side as its own line goes, then off him and down */
       const runK = pouring ? c01((u + 0.05) / 0.2) * c01((1.25 - u) / 0.2) : 0;
       M0.runs.forEach((r) => { const a = ((t - T.balcony - POUR.at) / r.per + r.ph) % 1, live = runK > 0.02 && t - T.balcony - POUR.at >= 0;
         r.sp.visible = live; if (!live) return;
-        const R = 0.125, cx = head[0], cy = head[1] - R, cz = head[2], th = Math.min(1.75, a * 2.6), dx = Math.cos(r.phi), dz = Math.sin(r.phi);
+        const R = 0.135, cx = head[0], cy = head[1] - R, cz = head[2], th = Math.min(1.75, a * 2.6), dx = Math.cos(r.phi), dz = Math.sin(r.phi);
         let x = cx + R * Math.sin(th) * dx, y = cy + R * Math.cos(th), z = cz + R * Math.sin(th) * dz;
         if (a * 2.6 > 1.75) { const f = (a * 2.6 - 1.75) / 2.6 * r.per; y -= 4.9 * f * f; x += dx * 0.05 * f; z += dz * 0.05 * f; }
-        r.sp.position.set(x, Math.max(-0.04, y), z); r.sp.scale.setScalar(0.0075 + 0.003 * Math.sin(a * 9.0)); r.sp.material.opacity = 0.85 * runK * (a < 0.9 ? 1 : (1 - a) * 10); });
+        r.sp.position.set(x, Math.max(-0.04, y), z); r.sp.scale.setScalar(0.011 + 0.003 * Math.sin(a * 9.0)); r.sp.material.opacity = 0.85 * runK * (a < 0.9 ? 1 : (1 - a) * 10); });
       const wetK = !onBalc ? 0 : (k === 'D' && t >= later) ? 0.9 : c01((t - T.balcony - POUR.at) / (POUR.secs + 1.5));
       M0.wet.visible = wetK > 0.01; M0.wet.material.opacity = 0.55 * wetK; if (M0.wet.visible) { M0.wet.position.set(S[0], -0.047, S[1]); M0.wet.scale.setScalar(0.4 + 0.6 * wetK); }
     }
@@ -11244,7 +11266,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         Q.puffs.forEach((p, j) => { if (j > 3) { p.sp.visible = false; return; } puffSet(p, r0[0], y + 0.35 * (j + 1), r0[1], (0.14 + 0.05 * j) * p.sz, 0.5 - 0.1 * j, T); });
         return; }
       const fl = burn < 0.25 ? 1 + 3 * burn : (1 - burn) * 2.33;
-      Q.stain.visible = true; Q.stain.position.set(Q.tip[0], 0.025, Q.tip[2]); Q.stain.scale.setScalar((1.2 + 0.12 * Math.sin(T * 3 + Q.i)) * (1 + 0.8 * burn)); Q.stain.material.opacity = 0.55 * k;
+      Q.stain.visible = true; Q.stain.position.set(Q.tip[0], 0.025, Q.tip[2]); Q.stain.scale.setScalar((1.5 + 0.15 * Math.sin(T * 3 + Q.i)) * (1 + 0.8 * burn)); Q.stain.material.opacity = 0.8 * k;
       E.position.set(Q.tip[0], 0.16, Q.tip[2]); E.material.opacity = Math.min(1, 0.9 * fl); E.scale.setScalar((0.15 + 0.02 * Math.sin(T * 9 + Q.i)) * (1 + burn)); haloSet(Q.halo, E, k, 0.75 * (1 + burn));
       Q.puffs.forEach((p, j) => { const u = Q.u - (j + 1) * 0.028; if (u <= 0) { p.sp.visible = false; return; }
         const P = runnerAt(Q, u), f = (j + 1) / Q.puffs.length, cur = T * 1.3 + p.ph * 6.28;
