@@ -256,10 +256,14 @@
       /* (build 83 by day, beside it again: the mass still stood as four round domes on the crest. The real one is a small tree
          over the stair's head with low wild growth under and beside it: eleven shrubs of mixed sizes, each sunk to half its
          height so only broken tops show and they run into one another, and a young angsana among them) */
-      { const dB2 = dA - RUN, list = [[ST + 1.6, dB2 + 1.2, 1.7, -0.75], [ST + 2.4, dB2 + 0.2, 2.6, -1.0], [ST + 3.0, dB2 + 2.3, 2.0, -0.8], [ST + 3.9, dB2 + 1.0, 3.1, -1.2],
-                                         [ST + 4.7, dB2 + 2.8, 1.8, -0.7], [ST + 5.3, dB2 - 0.2, 2.4, -0.95], [ST + 6.1, dB2 + 1.7, 2.9, -1.15], [ST + 6.9, dB2 + 3.1, 1.6, -0.6],
-                                         [ST + 7.6, dB2 + 0.6, 2.2, -0.9], [ST + 8.5, dB2 + 2.2, 2.7, -1.1], [ST + 9.4, dB2 + 1.0, 1.9, -0.8]]
+      /* (build 85 by day: half-sunk, the shrubs still stood as a row of round domes along the crest, the ixora's own shape.
+         Most of the growth is young trees now, as the photograph has it: the angsana and a young rain tree over the stair's
+         head, five low shrubs sunk to their last third round their feet) */
+      { const dB2 = dA - RUN, list = [[ST + 2.0, dB2 + 0.6, 2.2, -1.35], [ST + 3.6, dB2 + 1.9, 2.6, -1.45], [ST + 5.4, dB2 + 0.4, 2.0, -1.3],
+                                         [ST + 7.0, dB2 + 2.4, 2.8, -1.5], [ST + 8.6, dB2 + 1.0, 2.1, -1.35]]
           .map(([s, d, size, sink]) => { const p = P3h(s, d, sink); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
+        if (have('w54rain')) { const t = P3h(ST + 7.8, dB2 + 1.6, -0.3); HILL54.far.push(stand('w54rain', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.4,
+          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
         if (have('w54ang')) { const t = P3h(ST + 4.4, dB2 + 2.0, -0.3); HILL54.far.push(stand('w54ang', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.55,
           done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
         many('w5shrub', list, gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }

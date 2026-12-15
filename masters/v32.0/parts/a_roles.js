@@ -30,8 +30,8 @@
     benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
     rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
-    ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' },
-    mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' }
+    ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
+    mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
   };
   /* what the cast takes from episodes 4 and 5, declared (v17.4), each with where the player has met it (v25.5) */
   const CAST_REUSE = {

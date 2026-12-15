@@ -45,6 +45,76 @@
     const NINE = ['ryan', 'jason', 'lily', 'desmond', 'benny', 'rose', 'meiling', 'ravi', 'mala'];
     for (const n of NINE) cast[n] = castOne(n);
 
+    /* ---------------------------------------------------------------- SLIPPERS FOR THE TWO WHO CAME BAREFOOT (15 Dec 2026: Ravi
+       and Mala wear episode 4 chapter 4's bodies, made barefoot at home; on a night road a bare foot is what his R56 refused
+       on the uncle). A pair of rubber slippers made here for each, fitted to that person's own feet as the near body is bound
+       (every skin of a person is bound to the same bones: addLevel): each sole cut to the foot's own outline in the bind pose,
+       a heel piece riding the foot's bone and a toe piece the toe's, so it bends with the step; one wide band over the instep
+       along the foot's own top, 3 mm off it. A part's points are laid in the skin's bind space and the part is carried by its
+       bone with that bone's inverse bind matrix, as the skin's own points are */
+    const _slv = new THREE.Vector3();
+    function slipperBone(P, nm) { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }
+    function slippersOn(P, colour) {
+      if (P.slip54) return; const sm = P.lv && P.lv[1] && P.lv[1][0]; if (!sm || !sm.skeleton) return;
+      const geo = sm.geometry, pos = geo.attributes.position, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight; if (!pos || !si || !sw) return;
+      const bones = sm.skeleton.bones, inv = sm.skeleton.boneInverses, mat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.88, metalness: 0 });
+      mats.push(mat); P.slip54 = [];
+      for (const S of ['Left', 'Right']) {
+        const foot = slipperBone(P, S + 'Foot'), toe = slipperBone(P, S + 'ToeBase'); if (!foot) continue;
+        const iF = bones.indexOf(foot), iT = toe ? bones.indexOf(toe) : -1; if (iF < 0) continue;
+        const pts = [];
+        for (let k = 0; k < pos.count; k++) { let w = 0; for (let j = 0; j < 4; j++) { const bi = si.getComponent(k, j); if (bi === iF || (iT >= 0 && bi === iT)) w += sw.getComponent(k, j); }
+          if (w < 0.5) continue; _slv.fromBufferAttribute(pos, k).applyMatrix4(sm.bindMatrix); pts.push([_slv.x, _slv.y, _slv.z]); }
+        if (pts.length < 30) continue;
+        let y0 = Infinity; for (const q of pts) y0 = Math.min(y0, q[1]);
+        /* the foot's length axis: from its bone's joint (the ankle) toward the toe's joint, laid flat */
+        const jF = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(inv[iF]).invert());
+        const jT = iT >= 0 ? new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(inv[iT]).invert()) : null;
+        let ax = jT ? [jT.x - jF.x, jT.z - jF.z] : [0, 1]; { const l = Math.hypot(ax[0], ax[1]) || 1; ax = [ax[0] / l, ax[1] / l]; }
+        const lat = [ax[1], -ax[0]], low = pts.filter(q => q[1] < y0 + 0.035);
+        const U = (q) => (q[0] - jF.x) * ax[0] + (q[2] - jF.z) * ax[1], V = (q) => (q[0] - jF.x) * lat[0] + (q[2] - jF.z) * lat[1];
+        let u0 = Infinity, u1 = -Infinity; for (const q of low) { const u = U(q); u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
+        if (!(u1 - u0 > 0.12)) continue;
+        u0 -= 0.008; u1 += 0.012;
+        /* the outline: at 14 steps along the foot, the sole as wide as the foot's own bottom there (and 5 mm more), smoothed */
+        const N = 14, side = [];
+        for (let i = 0; i <= N; i++) { const u = u0 + (u1 - u0) * i / N, band = low.filter(q => Math.abs(U(q) - u) < (u1 - u0) / N);
+          let a = 0, b = 0; for (const q of band) { const v = V(q); a = Math.min(a, v); b = Math.max(b, v); }
+          side.push([a - 0.005, b + 0.005]); }
+        for (let r = 0; r < 2; r++) for (let i = 1; i < N; i++) { side[i][0] = (side[i - 1][0] + side[i][0] * 2 + side[i + 1][0]) / 4; side[i][1] = (side[i - 1][1] + side[i][1] * 2 + side[i + 1][1]) / 4; }
+        /* the tip and the heel rounded: their widths drawn in toward the middle */
+        for (const [i, k] of [[0, 0.55], [1, 0.85], [N, 0.6], [N - 1, 0.88]]) { const m = (side[i][0] + side[i][1]) / 2; side[i] = [m + (side[i][0] - m) * k, m + (side[i][1] - m) * k]; }
+        const W = (u, v, y) => [jF.x + ax[0] * u + lat[0] * v, y, jF.z + ax[1] * u + lat[1] * v];
+        const uT = jT ? U([jT.x, jT.y, jT.z]) : Infinity, yb = y0 - 0.013, yt = y0 + 0.004;
+        /* the sole in two pieces at the toe's joint: each a ring of side walls and a top and a bottom face */
+        const piece = (i0, i1, bone, binv) => {
+          const P3 = [], ring = (y, ins) => { const L = [], R = []; for (let i = i0; i <= i1; i++) { const u = u0 + (u1 - u0) * i / N; L.push(W(u, side[i][0] + ins, y)); R.push(W(u, side[i][1] - ins, y)); } return L.concat(R.reverse()); };
+          const bot = ring(yb, 0), top = ring(yt, 0.003), n = bot.length, tri = (a, c, d) => P3.push(...a, ...c, ...d);
+          for (let k = 0; k < n; k++) { const k2 = (k + 1) % n; tri(bot[k], bot[k2], top[k2]); tri(bot[k], top[k2], top[k]); }
+          const cT = top.reduce((m, q) => [m[0] + q[0] / n, m[1] + q[1] / n, m[2] + q[2] / n], [0, 0, 0]), cB = bot.reduce((m, q) => [m[0] + q[0] / n, m[1] + q[1] / n, m[2] + q[2] / n], [0, 0, 0]);
+          for (let k = 0; k < n; k++) { const k2 = (k + 1) % n; tri(cT, top[k2], top[k]); tri(cB, bot[k], bot[k2]); }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P3, 3)); g.computeVertexNormals();
+          const m = new THREE.Mesh(g, mat); m.matrixAutoUpdate = false; m.matrix.copy(binv); m.frustumCulled = false; bone.add(m); P.slip54.push(m); };
+        let iCut = N; for (let i = 0; i <= N; i++) if (u0 + (u1 - u0) * i / N > uT) { iCut = Math.max(1, i - 1); break; }
+        piece(0, iCut, foot, inv[iF]);
+        if (iCut < N && toe) piece(iCut, N, toe, inv[iT]);
+        /* the band over the instep, 4.5 cm wide, ending just behind the toes' joint (build 86's first band stood at 44 to 60 %
+           of the sole, at the ankle, and took the ankle's own front for the foot's top: a strap up the shin): across it, the
+           foot's own top below 7.5 cm from the sole 3 mm off, at 9 points side to side; its two ends down into the sole's top */
+        { const B = [], ub = Math.min(u0 + (u1 - u0) * 0.74, uT - 0.006), ua = ub - 0.045, mid = pts.filter(q => U(q) > ua && U(q) < ub && q[1] < y0 + 0.075);
+          const fA = (ua - u0) / (u1 - u0), fB = (ub - u0) / (u1 - u0);
+          const iA = Math.max(0, Math.min(N, Math.round(N * fA))), iB = Math.max(0, Math.min(N, Math.round(N * fB))), va = Math.min(side[iA][0], side[iB][0]), vb = Math.max(side[iA][1], side[iB][1]), M = 9, top = [];
+          for (let j = 0; j <= M; j++) { const v = va + (vb - va) * j / M; let h = yt; for (const q of mid) if (Math.abs(V(q) - v) < (vb - va) / M) h = Math.max(h, q[1]);
+            top.push(j === 0 || j === M ? yt : h + 0.003); }
+          for (let j = 0; j < M; j++) { const v0 = va + (vb - va) * j / M, v1 = va + (vb - va) * (j + 1) / M;
+            const a = W(ua, v0, top[j]), c = W(ub, v0, top[j]), d = W(ub, v1, top[j + 1]), e = W(ua, v1, top[j + 1]);
+            B.push(...a, ...c, ...d, ...a, ...d, ...e, ...a, ...d, ...c, ...a, ...e, ...d); }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(B, 3)); g.computeVertexNormals();
+          const m = new THREE.Mesh(g, mat); m.matrixAutoUpdate = false; m.matrix.copy(inv[iF]); m.frustumCulled = false; foot.add(m); P.slip54.push(m); }
+      }
+    }
+    for (const n of NINE) if (ROLES[n].use.slippers) whenReady(cast[n], () => slippersOn(cast[n], ROLES[n].use.slippers));
+
     /* ================================================================ THE NIGHT ON THE LIVING (seen in the game's own pictures,
        15 Dec 2026, his R41: beside the cold ghosts the nine looked lit by a flash; a white tee was white in the dark
        between two lamps). The road's lamps are painted light (v9.4: no light is added), and painted light falls on the
