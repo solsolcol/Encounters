@@ -80,8 +80,10 @@
        (the door in the living room's -z wall, x HX-4.2..-3.4; the corridor z -4.3..-2.62); come in, a step inside the door;
        Ryan on the stool on the balcony, past the sliding door (x HX-0.7..0.8), facing along the balcony to +x */
     const MORNAT = {
-      /* (Ryan in the doorway behind her: at x -3.3 the wall beside the door hid him, build 72's picture) */
-      door:   { lily: [HX - 3.78, -3.05, 0], ryan: [HX - 3.55, -3.45, -0.1], rose: [HX - 4.5, -3.55, 0.3], meiling: [HX - 5.1, -3.35, 0.45], benny: [HX - 2.7, -3.75, -0.4] },
+      /* (Ryan in the doorway behind her: at x -3.3 the wall beside the door hid him, build 72's picture; build 73's from the
+         room's far corner: Lily half behind the door frame. All of them IN the opening now, a step outside it: Lily at its
+         middle, Ryan behind her shoulder, the others behind them) */
+      door:   { lily: [HX - 3.82, -2.78, 0], ryan: [HX - 3.62, -3.22, -0.1], rose: [HX - 4.02, -3.3, 0.2], meiling: [HX - 3.85, -3.75, 0.1], benny: [HX - 3.5, -3.8, -0.2] },
       inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.05, -1.4, 0.9], meiling: [HX - 4.1, -0.9, 1.2], benny: [HX - 2.6, -1.6, 0.2] },
       watch:  { lily: [HX + 0.55, 2.05, -0.15], rose: [HX - 0.6, 1.95, 0.2], meiling: [HX + 1.4, 1.9, -0.5], benny: [HX - 1.3, 1.8, 0.4] },
       stool:  [HX - 0.25, 3.42, Math.PI / 2]
@@ -99,6 +101,8 @@
          far corner: the door, his altar cabinet and the room between them, where they will come in) */
       const doorEye = [HX + 0.4, EYE, 1.6], doorAt = [HX - 3.5, 1.3, -0.65];
       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
+      /* (the room seen, then the lens comes in on the doorway: who stands there large enough to see their faces) */
+      keys.push(keyAt(T.morning + 1.6, 'door', doorEye, [HX - 3.78, 1.42, -2.9], { fp: 36, fd: 30 }));
       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
       const talk = (key, who) => { if (T[key] == null) return; keys.push(keyAt(T[key] - 0.15, 'door', doorEye, headOfN(who, 0.02), { fp: 48, fd: 40 })); };
       if (k === 'A') { talk('ly54A2', 'lily'); talk('ry54A3', 'ryan'); }
@@ -114,10 +118,11 @@
       const S = MORNAT.stool, rHead = [S[0], 1.08, S[1]];
       /* (build 70's picture: from the room's middle Auntie Lily stood between the lens and him and the dipper hung in the air;
          build 72's, from inside by the glass: the glass door's dark frame over a third of the picture, the city out of it, Lily
-         cut in half. On the balcony IN FRONT of him (he sits facing along it): his face, the railing and the city at his side,
-         the open glass and whoever stands inside it at the other) */
-      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.85, 1.38, S[1] - 0.3], [S[0], 1.0, S[1] + 0.05], { cut: true, fp: 56, fd: 47 }));
-      /* THE POUR IS HIS OWN, through his eyes: standing behind Ryan's right shoulder and looking down on his head, the dipper
+         cut in half; build 73's, straight in front of him: the lens turned its back on the city and saw a blank parapet. He sits
+         facing along the balcony (+x), the city off his right (+z): from in front of him on the room's side, looking back at him
+         and out, his face three-quarter and the railing and the city behind him) */
+      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.36, S[1] - 0.6], [S[0] - 0.25, 0.98, S[1] + 0.75], { cut: true, fp: 58, fd: 48 }));
+      /* THE POUR IS HIS OWN, through his eyes: standing over Ryan at his left front and looking down on his head, the dipper
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
       keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.42, 1.64, S[1] - 0.38], rHead, { cut: true, fp: 52, fd: 44 }));
       keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.36, 1.6, S[1] - 0.3], rHead, { fp: 46, fd: 39 }));

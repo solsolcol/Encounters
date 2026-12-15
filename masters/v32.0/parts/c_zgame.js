@@ -1306,7 +1306,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       E.visible = true; E.position.set(A[0], A[1] + (held ? 0.06 : 0), A[2]); E.material.depthTest = held;
       E.material.opacity = Math.min(1, (held ? 0.7 + 0.2 * Math.sin(T * 4.3 + S.i * 1.7) : 1) * (S.st === 'gone' ? 1 : k) * flare);
       E.scale.setScalar((held ? 0.09 + 0.02 * Math.sin(T * 4.3 + S.i) : 0.24) * (1 + 0.8 * burn) * dk);
-      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (held ? 0.7 : 1), (held ? 0.36 : 1.05) * (1 + burn) * dk);
+      /* (its wide glow is for the smoke coming down through the dark; on him, and as it burns off him, a small one: build 73's
+         close picture of the breath, its burning-off glow a red haze over half the frame) */
+      const onHim = held || S.st === 'gone';
+      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (onHim ? 0.7 : 1), (onHim ? 0.36 : 1.05) * (1 + 0.5 * burn) * dk);
       /* (its red laid ON his body was a blotch on his shirt, build 72's close picture: nothing of it is laid on him now; where it
          has him is its small burning point and the wisps lifting off above it) */
       S.on.visible = false; S.on.material.opacity = 0;
@@ -1322,8 +1325,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           puffSet(p, _lt[0] + Math.sin(cur) * 0.14 * f, _lt[1] + 0.1 * f, _lt[2] + Math.cos(cur * 0.9) * 0.14 * f, (0.36 + 0.6 * f) * p.sz * dk, 0.8 * (1 - 0.7 * f), T, j < 4); return; }
         if (S.st === 'gone') {
           /* burnt: all of it swelling and thrown up and out as its ember dies */
-          const b = burn, r = 0.05 + 0.5 * b * p.sz;
-          puffSet(p, A[0] + ox * r + p.ox * 0.45 * b, A[1] + 0.1 + 0.6 * b + 0.1 * p.ph, A[2] + oz * r + p.oz * 0.45 * b, (0.18 + 0.45 * b) * p.sz, 0.55 * (1 - b) * (1 - b), T); return; }
+          const b = burn, r = (0.05 + 0.5 * b * p.sz) * dk;
+          puffSet(p, A[0] + ox * r + p.ox * 0.45 * b * dk, A[1] + (0.1 + 0.6 * b + 0.1 * p.ph) * dk, A[2] + oz * r + p.oz * 0.45 * b * dk, (0.14 + 0.32 * b) * p.sz * dk, 0.5 * (1 - b) * (1 - b), T, false, 0.7); return; }
         /* on him: thin wisps, eight of its fifteen, each living a cycle of its own: born just ABOVE where it has him, lifting off
            and away into the air over his shoulder, drawn out tall as smoke rises, so they are seen against what is behind him
            and never laid on his shirt (build 70: a stain; build 72: red blobs round his head and blotches on his back) */

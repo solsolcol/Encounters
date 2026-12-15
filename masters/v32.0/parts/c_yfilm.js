@@ -339,9 +339,11 @@
         keyAt(T.ry54B1 + 0.4, 'his face', stand, ryanFace, { fp: 46, fd: 38 }),
         keyAt(T.ring - 0.01, 'his face', stand, ryanFace, { fp: 50, fd: 42 }),
         keyAt(T.ring + 0.7, 'past him', stand, head('rose'), { fp: 60, fd: 50 }),
-        keyAt(T.rs54B1 + 0.3, 'rose', stand, head('rose'), { fp: 58, fd: 48 }),
-        keyAt(T.ml54B1 + 0.3, 'meiling', stand, head('meiling'), { fp: 58, fd: 48 }),
-        keyAt(T.js54B1 + 0.3, 'jason', stand, head('jason'), { fp: 58, fd: 48 }),
+        /* (build 72's picture of Rose's line: at 58 degrees Mei Ling, nearer, filled the frame's right half and a bin lid its
+           lower left, and the line was hers to look at. Each speaker held in a lens of her own, the others at its edges) */
+        keyAt(T.rs54B1 + 0.3, 'rose', stand, head('rose'), { fp: 40, fd: 34 }),
+        keyAt(T.ml54B1 + 0.3, 'meiling', stand, head('meiling'), { fp: 40, fd: 34 }),
+        keyAt(T.js54B1 + 0.3, 'jason', stand, head('jason'), { fp: 40, fd: 34 }),
         keyAt(T.zv54B3 + 0.4, 'the ring', stand, [BST.C[0] + (BST.p0[0] - BST.C[0]) * 0.18, 1.7, BST.C[1] + (BST.p0[1] - BST.C[1]) * 0.18], { fp: 68, fd: 58 }),
         keyAt(T.zv54B4, 'eyes down', stand, lowAt, { fp: 66, fd: 56 }),
         keyAt(T.walk - 0.01, 'eyes down', stand, lowAt, { fp: 66, fd: 56 })

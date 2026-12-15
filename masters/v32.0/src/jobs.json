@@ -565,6 +565,14 @@
    "pre": 27477372
   },
   "takes": {
+   "doze": {
+    "actions": [
+     268
+    ],
+    "credits": 3,
+    "size": 54244524,
+    "task": "01a27b55-34d2-73aa-a05f-19c5eec1e03d"
+   },
    "lib": {
     "actions": [
      244,

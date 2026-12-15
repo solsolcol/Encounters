@@ -80,6 +80,7 @@ await beat(CK.village + 1.0, '10-village');
 await beat(CK.morning + 2.0, '11-morning');
 await beat(CK.altar + 1.5, '12-altar');
 await beat(CK.balcony + 2.0, '13-balcony');
+await beat(CK.balcony + 4.2, '14-pour');   // (the pour through his eyes: build 72's balcony had it hidden)
 await p.evaluate(() => window.__enc.cine.resume()).catch(() => {});
 await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 900000, polling: 500 }).catch(() => {});
 await sleep(2500); await shot('09-card');

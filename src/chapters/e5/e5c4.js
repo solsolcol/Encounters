@@ -9361,9 +9361,11 @@
         keyAt(T.ry54B1 + 0.4, 'his face', stand, ryanFace, { fp: 46, fd: 38 }),
         keyAt(T.ring - 0.01, 'his face', stand, ryanFace, { fp: 50, fd: 42 }),
         keyAt(T.ring + 0.7, 'past him', stand, head('rose'), { fp: 60, fd: 50 }),
-        keyAt(T.rs54B1 + 0.3, 'rose', stand, head('rose'), { fp: 58, fd: 48 }),
-        keyAt(T.ml54B1 + 0.3, 'meiling', stand, head('meiling'), { fp: 58, fd: 48 }),
-        keyAt(T.js54B1 + 0.3, 'jason', stand, head('jason'), { fp: 58, fd: 48 }),
+        /* (build 72's picture of Rose's line: at 58 degrees Mei Ling, nearer, filled the frame's right half and a bin lid its
+           lower left, and the line was hers to look at. Each speaker held in a lens of her own, the others at its edges) */
+        keyAt(T.rs54B1 + 0.3, 'rose', stand, head('rose'), { fp: 40, fd: 34 }),
+        keyAt(T.ml54B1 + 0.3, 'meiling', stand, head('meiling'), { fp: 40, fd: 34 }),
+        keyAt(T.js54B1 + 0.3, 'jason', stand, head('jason'), { fp: 40, fd: 34 }),
         keyAt(T.zv54B3 + 0.4, 'the ring', stand, [BST.C[0] + (BST.p0[0] - BST.C[0]) * 0.18, 1.7, BST.C[1] + (BST.p0[1] - BST.C[1]) * 0.18], { fp: 68, fd: 58 }),
         keyAt(T.zv54B4, 'eyes down', stand, lowAt, { fp: 66, fd: 56 }),
         keyAt(T.walk - 0.01, 'eyes down', stand, lowAt, { fp: 66, fd: 56 })
@@ -9648,8 +9650,10 @@
        (the door in the living room's -z wall, x HX-4.2..-3.4; the corridor z -4.3..-2.62); come in, a step inside the door;
        Ryan on the stool on the balcony, past the sliding door (x HX-0.7..0.8), facing along the balcony to +x */
     const MORNAT = {
-      /* (Ryan in the doorway behind her: at x -3.3 the wall beside the door hid him, build 72's picture) */
-      door:   { lily: [HX - 3.78, -3.05, 0], ryan: [HX - 3.55, -3.45, -0.1], rose: [HX - 4.5, -3.55, 0.3], meiling: [HX - 5.1, -3.35, 0.45], benny: [HX - 2.7, -3.75, -0.4] },
+      /* (Ryan in the doorway behind her: at x -3.3 the wall beside the door hid him, build 72's picture; build 73's from the
+         room's far corner: Lily half behind the door frame. All of them IN the opening now, a step outside it: Lily at its
+         middle, Ryan behind her shoulder, the others behind them) */
+      door:   { lily: [HX - 3.82, -2.78, 0], ryan: [HX - 3.62, -3.22, -0.1], rose: [HX - 4.02, -3.3, 0.2], meiling: [HX - 3.85, -3.75, 0.1], benny: [HX - 3.5, -3.8, -0.2] },
       inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.05, -1.4, 0.9], meiling: [HX - 4.1, -0.9, 1.2], benny: [HX - 2.6, -1.6, 0.2] },
       watch:  { lily: [HX + 0.55, 2.05, -0.15], rose: [HX - 0.6, 1.95, 0.2], meiling: [HX + 1.4, 1.9, -0.5], benny: [HX - 1.3, 1.8, 0.4] },
       stool:  [HX - 0.25, 3.42, Math.PI / 2]
@@ -9667,6 +9671,8 @@
          far corner: the door, his altar cabinet and the room between them, where they will come in) */
       const doorEye = [HX + 0.4, EYE, 1.6], doorAt = [HX - 3.5, 1.3, -0.65];
       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
+      /* (the room seen, then the lens comes in on the doorway: who stands there large enough to see their faces) */
+      keys.push(keyAt(T.morning + 1.6, 'door', doorEye, [HX - 3.78, 1.42, -2.9], { fp: 36, fd: 30 }));
       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
       const talk = (key, who) => { if (T[key] == null) return; keys.push(keyAt(T[key] - 0.15, 'door', doorEye, headOfN(who, 0.02), { fp: 48, fd: 40 })); };
       if (k === 'A') { talk('ly54A2', 'lily'); talk('ry54A3', 'ryan'); }
@@ -9682,10 +9688,11 @@
       const S = MORNAT.stool, rHead = [S[0], 1.08, S[1]];
       /* (build 70's picture: from the room's middle Auntie Lily stood between the lens and him and the dipper hung in the air;
          build 72's, from inside by the glass: the glass door's dark frame over a third of the picture, the city out of it, Lily
-         cut in half. On the balcony IN FRONT of him (he sits facing along it): his face, the railing and the city at his side,
-         the open glass and whoever stands inside it at the other) */
-      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.85, 1.38, S[1] - 0.3], [S[0], 1.0, S[1] + 0.05], { cut: true, fp: 56, fd: 47 }));
-      /* THE POUR IS HIS OWN, through his eyes: standing behind Ryan's right shoulder and looking down on his head, the dipper
+         cut in half; build 73's, straight in front of him: the lens turned its back on the city and saw a blank parapet. He sits
+         facing along the balcony (+x), the city off his right (+z): from in front of him on the room's side, looking back at him
+         and out, his face three-quarter and the railing and the city behind him) */
+      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.36, S[1] - 0.6], [S[0] - 0.25, 0.98, S[1] + 0.75], { cut: true, fp: 58, fd: 48 }));
+      /* THE POUR IS HIS OWN, through his eyes: standing over Ryan at his left front and looking down on his head, the dipper
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
       keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.42, 1.64, S[1] - 0.38], rHead, { cut: true, fp: 52, fd: 44 }));
       keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.36, 1.6, S[1] - 0.3], rHead, { fp: 46, fd: 39 }));
@@ -11058,7 +11065,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       E.visible = true; E.position.set(A[0], A[1] + (held ? 0.06 : 0), A[2]); E.material.depthTest = held;
       E.material.opacity = Math.min(1, (held ? 0.7 + 0.2 * Math.sin(T * 4.3 + S.i * 1.7) : 1) * (S.st === 'gone' ? 1 : k) * flare);
       E.scale.setScalar((held ? 0.09 + 0.02 * Math.sin(T * 4.3 + S.i) : 0.24) * (1 + 0.8 * burn) * dk);
-      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (held ? 0.7 : 1), (held ? 0.36 : 1.05) * (1 + burn) * dk);
+      /* (its wide glow is for the smoke coming down through the dark; on him, and as it burns off him, a small one: build 73's
+         close picture of the breath, its burning-off glow a red haze over half the frame) */
+      const onHim = held || S.st === 'gone';
+      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (onHim ? 0.7 : 1), (onHim ? 0.36 : 1.05) * (1 + 0.5 * burn) * dk);
       /* (its red laid ON his body was a blotch on his shirt, build 72's close picture: nothing of it is laid on him now; where it
          has him is its small burning point and the wisps lifting off above it) */
       S.on.visible = false; S.on.material.opacity = 0;
@@ -11074,8 +11084,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           puffSet(p, _lt[0] + Math.sin(cur) * 0.14 * f, _lt[1] + 0.1 * f, _lt[2] + Math.cos(cur * 0.9) * 0.14 * f, (0.36 + 0.6 * f) * p.sz * dk, 0.8 * (1 - 0.7 * f), T, j < 4); return; }
         if (S.st === 'gone') {
           /* burnt: all of it swelling and thrown up and out as its ember dies */
-          const b = burn, r = 0.05 + 0.5 * b * p.sz;
-          puffSet(p, A[0] + ox * r + p.ox * 0.45 * b, A[1] + 0.1 + 0.6 * b + 0.1 * p.ph, A[2] + oz * r + p.oz * 0.45 * b, (0.18 + 0.45 * b) * p.sz, 0.55 * (1 - b) * (1 - b), T); return; }
+          const b = burn, r = (0.05 + 0.5 * b * p.sz) * dk;
+          puffSet(p, A[0] + ox * r + p.ox * 0.45 * b * dk, A[1] + (0.1 + 0.6 * b + 0.1 * p.ph) * dk, A[2] + oz * r + p.oz * 0.45 * b * dk, (0.14 + 0.32 * b) * p.sz * dk, 0.5 * (1 - b) * (1 - b), T, false, 0.7); return; }
         /* on him: thin wisps, eight of its fifteen, each living a cycle of its own: born just ABOVE where it has him, lifting off
            and away into the air over his shoulder, drawn out tall as smoke rises, so they are seen against what is behind him
            and never laid on his shirt (build 70: a stain; build 72: red blobs round his head and blotches on his back) */
