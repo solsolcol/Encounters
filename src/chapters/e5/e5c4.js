@@ -6128,7 +6128,9 @@
       const ZR = H.z0 + 8.25, ZB = 2 * ZR - H.eaveZ, XL = H.x0 - 1.2, XR = H.x1 + 1.2;     // the ridge, the back eave, the roof's two ends
 
       /* ---- materials */
-      const mPavers = night(M({ map: wPic(wPavers54(54301), 1.6, 1.6), roughness: 0.92 }), 0.62);
+      /* (CP5.3, build 88: the forecourt stood evenly bright to its far edge, as if under daylight, and the hall's light on it could
+         not be seen: the pavers a third darker, so the light thrown out of the hall is what lights them near it) */
+      const mPavers = night(M({ map: wPic(wPavers54(54301), 1.6, 1.6), roughness: 0.92 }), 0.44);
       const mHallFloor = lit({ map: wPic(wHallTile54(54302), 1.2, 1.2), roughness: 0.5 }, 0.5, 0.5);
       const mDeck = lit({ map: wPic(wDeck54(54303), 2.4, 2.4), roughness: 0.9, side: THREE.DoubleSide }, 0.42, 0.4);
       const mRoofTop = M({ color: 0x1b2022, roughness: 0.55, metalness: 0.35 });
@@ -6156,10 +6158,14 @@
       const mConcV = night(M({ map: wPic(wConcrete(54318), 1.6, 1.6), roughness: 0.92 }), 0.45);
       const mPostV = M({ color: 0x5a5e5a, roughness: 0.55, metalness: 0.5 });
       const mShelter = night(M({ color: 0x2c5a48, roughness: 0.6, metalness: 0.3 }), 0.8);
-      const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 76, 8.7), roughness: 0.9 }), 0.42);
-      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 76, 8.7), transparent: true, depthWrite: false, toneMapped: false });
-      const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 76, 3.4), roughness: 0.8 }), 0.4);
-      const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 76, 3.4), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
+      /* (CP5.3, build 88's picture across the junction: the block's three floors stood as one blank pale face with a dark stripe.
+         These four pictures are each made for the WHOLE face and laid with quadUV (0 to 1 across it), but were given the
+         face's size in metres as their repeat, which is for a wall whose coordinates are metres: a 76th of each picture was
+         stretched over the whole face. Each now repeats once) */
+      const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
+      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 1, 1), transparent: true, depthWrite: false, toneMapped: false });
+      const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
+      const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
       const mWayDark = M({ color: 0x0c0c0d, roughness: 1 });
       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
@@ -10995,6 +11001,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: scaled((g) => H54.nine(g, 0, 0, { nerve, broken, t: T, w: pw, label: W.rgNine })) });
         /* (the chant's gauge is the engine's own button now: chantBtn) */ }
       if (RG.boss) bossMarks(L);
+      /* (the tracker's 9 row 10, boss70 05: a ring on the tree's crown was drawn across THE NINE's plate at the top. Every mark
+         that stands at a place in the world is cut away where the plate stands, the plate and 6 px round it: what is drawn
+         over the HUD is the HUD's) */
+      { const pw2 = Math.min(236, Ww * 0.6 / hk) * hk / 2 + 6, px0 = Ww / 2 - pw2, px1 = Ww / 2 + pw2, py0 = nineTop - 6, py1 = nineTop + 74 * hk;
+        for (const m of L) if (m.at && m.draw && !m.cut54) { const d0 = m.draw; m.cut54 = true;
+          m.draw = (g, x, y, r, w, h) => { g.save(); g.beginPath(); g.rect(0, 0, Ww * 4, Hh * 4); g.rect(px0, py0, px1 - px0, py1 - py0); g.clip('evenodd'); d0(g, x, y, r, w, h); g.restore(); }; } }
       /* HIS BREATH: five beads of gold over the hold; the next one seen coming back while his eyes are down */
       if (Hd) { const n = RG.breath, part = RG.held && RG.breath < RW.breath ? RG.refT / RW.refill : 0;
         L.push({ sx: Hd[0] / Ww, sy: Hd[1] / Hh, r: Hd[2], draw: scaled((g, r) => H54.breath(g, 0, 0, r, { n, of: RW.breath, part, t: T })) }); }

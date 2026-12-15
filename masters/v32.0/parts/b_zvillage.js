@@ -213,7 +213,9 @@
       const ZR = H.z0 + 8.25, ZB = 2 * ZR - H.eaveZ, XL = H.x0 - 1.2, XR = H.x1 + 1.2;     // the ridge, the back eave, the roof's two ends
 
       /* ---- materials */
-      const mPavers = night(M({ map: wPic(wPavers54(54301), 1.6, 1.6), roughness: 0.92 }), 0.62);
+      /* (CP5.3, build 88: the forecourt stood evenly bright to its far edge, as if under daylight, and the hall's light on it could
+         not be seen: the pavers a third darker, so the light thrown out of the hall is what lights them near it) */
+      const mPavers = night(M({ map: wPic(wPavers54(54301), 1.6, 1.6), roughness: 0.92 }), 0.44);
       const mHallFloor = lit({ map: wPic(wHallTile54(54302), 1.2, 1.2), roughness: 0.5 }, 0.5, 0.5);
       const mDeck = lit({ map: wPic(wDeck54(54303), 2.4, 2.4), roughness: 0.9, side: THREE.DoubleSide }, 0.42, 0.4);
       const mRoofTop = M({ color: 0x1b2022, roughness: 0.55, metalness: 0.35 });
@@ -241,10 +243,14 @@
       const mConcV = night(M({ map: wPic(wConcrete(54318), 1.6, 1.6), roughness: 0.92 }), 0.45);
       const mPostV = M({ color: 0x5a5e5a, roughness: 0.55, metalness: 0.5 });
       const mShelter = night(M({ color: 0x2c5a48, roughness: 0.6, metalness: 0.3 }), 0.8);
-      const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 76, 8.7), roughness: 0.9 }), 0.42);
-      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 76, 8.7), transparent: true, depthWrite: false, toneMapped: false });
-      const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 76, 3.4), roughness: 0.8 }), 0.4);
-      const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 76, 3.4), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
+      /* (CP5.3, build 88's picture across the junction: the block's three floors stood as one blank pale face with a dark stripe.
+         These four pictures are each made for the WHOLE face and laid with quadUV (0 to 1 across it), but were given the
+         face's size in metres as their repeat, which is for a wall whose coordinates are metres: a 76th of each picture was
+         stretched over the whole face. Each now repeats once) */
+      const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
+      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 1, 1), transparent: true, depthWrite: false, toneMapped: false });
+      const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
+      const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
       const mWayDark = M({ color: 0x0c0c0d, roughness: 1 });
       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);

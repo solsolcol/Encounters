@@ -933,6 +933,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: scaled((g) => H54.nine(g, 0, 0, { nerve, broken, t: T, w: pw, label: W.rgNine })) });
         /* (the chant's gauge is the engine's own button now: chantBtn) */ }
       if (RG.boss) bossMarks(L);
+      /* (the tracker's 9 row 10, boss70 05: a ring on the tree's crown was drawn across THE NINE's plate at the top. Every mark
+         that stands at a place in the world is cut away where the plate stands, the plate and 6 px round it: what is drawn
+         over the HUD is the HUD's) */
+      { const pw2 = Math.min(236, Ww * 0.6 / hk) * hk / 2 + 6, px0 = Ww / 2 - pw2, px1 = Ww / 2 + pw2, py0 = nineTop - 6, py1 = nineTop + 74 * hk;
+        for (const m of L) if (m.at && m.draw && !m.cut54) { const d0 = m.draw; m.cut54 = true;
+          m.draw = (g, x, y, r, w, h) => { g.save(); g.beginPath(); g.rect(0, 0, Ww * 4, Hh * 4); g.rect(px0, py0, px1 - px0, py1 - py0); g.clip('evenodd'); d0(g, x, y, r, w, h); g.restore(); }; } }
       /* HIS BREATH: five beads of gold over the hold; the next one seen coming back while his eyes are down */
       if (Hd) { const n = RG.breath, part = RG.held && RG.breath < RW.breath ? RG.refT / RW.refill : 0;
         L.push({ sx: Hd[0] / Ww, sy: Hd[1] / Hh, r: Hd[2], draw: scaled((g, r) => H54.breath(g, 0, 0, r, { n, of: RW.breath, part, t: T })) }); }
