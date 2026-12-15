@@ -9023,7 +9023,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       spiritAt(G);
     }
     function ghostShow(G, on) { if (G.P) { G.P.hidden = !on; G.P.group.visible = on && G.P.ready; } else { G.g.visible = on; if (!on) { G.g.position.y = -40; if (G.tie) G.tie.visible = false; } } if (!on) spiritOff(G); }
-    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, turn: 0, tgt: null, idle: false, air: false, ryFix: null, solo: false, bound: false, then: null, dropS: null, vaultTo: null, v: 0, chargeAt: null, goAt: null, dir: null, ring0: 0, stations: false, stn: 0, born: null, blinkAt: null, blink: 0, ph: RG.ghosts.length * 1.7 + RG.t }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); return G; }
+    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, turn: 0, tgt: null, idle: false, air: false, ryFix: null, solo: false, bound: false, then: null, dropS: null, vaultTo: null, v: 0, chargeAt: null, goAt: null, dir: null, ring0: 0, stations: false, stn: 0, born: null, blinkAt: null, blink: 0, toldV: false, ph: RG.ghosts.length * 1.7 + RG.t }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); voSee(G.kind); return G; }
     /* (a pocong's entrances, the plan's 9.3.2: hopping in down the path; in from the side, `dTo` the line it comes onto;
        up out of the drain or down from the tree's limb, `y0` where it starts and `drop` its lowering; `lying`, a bundle
        in the road that sits up as he reaches it: the first fast one) */
@@ -9085,7 +9085,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (!RG.on || RG.ended) return;
       RG.taps++;
       if (RG.downK > 0.5) { rgSay(W.rgLift, 'lift54'); return; }
-      if (RG.breath <= 0) { rgSay(W.rgNoBreath, 'nobr54'); if (kit && kit.buzz) kit.buzz([30]); return; }
+      if (RG.breath <= 0) { rgSay(W.rgNoBreath, 'nobr54'); voSay('nobreath', { pri: 2 }); if (kit && kit.buzz) kit.buzz([30]); return; }
       RG.breath--; RG.refT = 0;
       let hit = null, hb = null;
       for (const G of RG.ghosts) { if (!GH_OPEN[G.kind].includes(G.st)) continue; const q = rayToGhost(r, G); if (q.miss < Math.max(0.42 + RW.grace, q.at * RW.far) && (!hb || q.at < hb.at)) { hit = G; hb = q; } }
@@ -9114,6 +9114,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (gone) { RG.clears++; RG.stClears++; RG.streak++; rgNerve(perfect ? RN.perfect : RN.clear); RG.chant = Math.min(1, RG.chant + (perfect ? RN.chantPerfect : RN.chantPer)); }
       /* (a PERFECT is a held instant: the game's clock at a third for a breath: R33) */
       if (perfect) { RG.perfects++; if (kit && kit.railsSlow) { kit.railsSlow(0.3, { secs: 0.05 }); RG.slowT = RG.t + 0.14; } }
+      if (gone) voSay(perfect ? 'perfect' : 'clear', { pri: 1, wait: 0.5, cool: 'clear' });
       if (kit && kit.buzz) kit.buzz(perfect ? [20, 30, 60] : [25]);
       /* (the breath lands: one thrown back, whole; one only turned or pushed, lighter and higher; heard from its side) */
       { const hp = hit.at || p, pan = panTo(hp[0], hp[2]); if (gone) sfx54('u54clear', 0.85, pan); else sfx54('u54clear', 0.6, pan, 1.22); }
@@ -9408,6 +9409,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
       sfx54('u54scare', 1, 0); sfx54('u54msting', 0.9, 0);       // (the scare's own sound and the score's hit, together)
+      cutLine('zv'); VO.wait.length = 0; rgAt(0.7, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him: R41 of chapter 3; then what he says of it)
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
       rgNerve(-RN.hit); RG.chant *= 0.5;                      // (a scare takes half of what the chant had gathered)
       rgCost(RW.hitSanity);
@@ -9425,9 +9427,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.broken++; RG.stBroken++; RG.nerve = RN.breakTo;
       if (kit && kit.pop) kit.pop(W.rgBroke.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken - 1)]), { screen: { sx: 0.5, sy: 0.36 }, tone: 'white', big: true, secs: 1.9, key: 'nine54' });
       sfx54('u54broke', 1, 0); if (kit && kit.buzz) kit.buzz([60, 60, 60]);
-      if (RG.broken >= RN.maxBroken) rgFail('nine'); }
+      if (RG.broken >= RN.maxBroken) rgFail('nine'); else voBroke(RG.broken - 1); }
     const rgLoss = () => ({ say: RG.failWhy === 'nine' ? W.rgLostNine : RG.failWhy === 'ryan' ? W.rgLostRyan : W.rgLostFaint, teaching: W.rgLostTeach, resume: true });
-    function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null;
+    function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null; voStop();
       sfx54('u54mfall', 1, 0);                                 // (the loss is not silent either: a low swell and its tail)
       rgSightBack(); chantBtn();
       if (kit) { kit.railsMarks(null); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
@@ -9435,8 +9437,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function rgCall(text) { if (kit && kit.pop) kit.pop(text, { screen: { sx: 0.5, sy: 0.3 }, tone: 'gold', big: true, secs: 1.25, key: 'call54' }); }
     /* THE TREE LOOKS (the plan's 9.3.3, stretch 4): a white ring opens from the top of his sight; when it has opened, his
        eyes must be down, and stay down until it has looked away. Seen: Sanity, hard, and the nine's nerve */
-    function treeLook(fast) { RG.look = { t0: RG.t, warn: fast ? RN.lookWarnFast : RN.lookWarn, st: 'warn', t1: 0 }; sfx54('u54look', 1, 0); rgCall(W.rgLookCall); }
-    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t;
+    function treeLook(fast) { RG.look = { t0: RG.t, warn: fast ? RN.lookWarnFast : RN.lookWarn, st: 'warn', t1: 0 }; sfx54('u54look', 1, 0); rgCall(W.rgLookCall); voSay('look', { pri: 3 }); }
+    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; cutLine('zv'); VO.wait.length = 0;
       if (kit && kit.buzz) kit.buzz([200, 60, 200]); sfx54('u54seen', 1, 0);
       if (kit && kit.pop) kit.pop(W.rgSeen, { screen: { sx: 0.5, sy: 0.36 }, tone: 'white', big: true, secs: 1.6, key: 'nine54' });
       rgNerve(-RN.lookNerve); rgCost(RN.lookSanity); }
@@ -9458,11 +9460,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (k < 0.05) { kit.button('chant54', null); return; }
       kit.button('chant54', { label: k >= 1 ? W.rgChantBtn : W.rgChantLbl, key: 'KeyC', down: true, wait: 1 - k, pulse: k >= 1, locked: k >= 1 ? null : W.rgChantNot, onPress: () => chantAloud() }); }
     function chantAloud() { if (!RG.on || RG.ended || RG.failed || RG.chant < 1) return;
-      RG.chant = 0; chantBtn();
+      RG.chant = 0; chantBtn(); voSay('chantUp', { pri: 3 });
       for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
         { const aw = ghAway(G), k = 3.4 + rgRnd(); G.st = 'back'; G.idle = false; G.ryFix = null; G.t = -0.1 * Math.min(6, Math.hypot(G.s - RG.s, G.d - RG.d) / 2.5); G.from = [G.s, G.d, G.y]; G.to = [G.s + aw[0] * k, G.d + aw[1] * k + (rgRnd() - 0.5) * 1.6, 0.5]; } RG.clears++; RG.stClears++; }
       rgNerve(0.2);
-      if (RG.broken > 0) { RG.broken--; if (kit && kit.pop) kit.pop(W.rgBack.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken)]), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 1.8, key: 'nine54' }); }
+      if (RG.broken > 0) { RG.broken--; voFreed(RG.broken); if (kit && kit.pop) kit.pop(W.rgBack.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken)]), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 1.8, key: 'nine54' }); }
       if (kit && kit.railsSlow) { kit.railsSlow(0.35, { secs: 0.1 }); RG.slowT = RG.t + 0.42; }
       rgCall(W.rgChantCall); sfx54('u54chantall', 1, 0); sfx54('u54mchantup', 0.9, 0); if (kit && kit.buzz) kit.buzz([40, 30, 40, 30, 120]);
       for (let i = 1; i <= 8; i++) { const [x, z] = roadPos(RG.s - i * 2.4 * (RG.mirror ? -1 : 1), RG.d + (i % 2 ? 0.55 : -0.55)); RG.fx.push({ at: RG.t + i * 0.06, p: [x, 0.85, z] }); }
@@ -9484,6 +9486,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       rgNerve(RN.stretch); RG.glanceT = RG.t + 0.5;
       if (kit && kit.pop) kit.pop(W.rgRank.replace('{r}', r), { screen: { sx: 0.5, sy: 0.3 }, tone: 'gold', big: true, secs: 1.6, key: 'call54' });
       sfx54('u54cleared', 0.7, 0); sfx54('u54mswell', 0.9, 0);    // (the gong and the score's swell)
+      { const k = RG.stg; rgAt(1.8, () => voSay('after' + k, { pri: 2, wait: 4 })); }             // (what he saw, and what he thinks it was: said as the road goes quiet)
       if (RG.stg + 1 < RST.length - 1) rgCheckpoint(RG.stg + 1); }
 
     /* ---------------------------------------------------------------- what the engine asks every frame: where his eyes
@@ -9587,6 +9590,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const G of RG.ghosts) { if (!G.at || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G), u = ghRing(G), at = u >= 1 && G.face ? G.face : G.at;
         const dist = Math.max(0.3, Math.hypot(at[0] - ex, at[1] - RW.eye, at[2] - ez));
         if (G.born == null) G.born = T;
+        if (u > 0 && !G.toldV) { G.toldV = true; voSay('tell', { pri: 1 }); }
         const near = gp < 7 || G.st === 'dive' || G.st === 'arc', st = u > 0 ? 'red' : near ? 'near' : 'there', age = T - G.born, seed = G.ph || 0;
         L.push({ at, rm: u > 0 ? dist * 0.2 : Math.max(Math.min(0.55, dist * 0.16), dist * 0.045), draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st, u, t: T, age, seed, k: hk }) });
         /* (one that is coming and is NOT in his sight: chevrons at the edge of the screen on its side, red if its ring is) */
@@ -9813,13 +9817,14 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.zoomK += Math.max(-2 * dt, Math.min(1.4 * dt, (tense ? 1 : 0) - RG.zoomK));
       if (RG.held && RG.breath < RW.breath) { RG.refT += dt; if (RG.refT >= RW.refill) { RG.refT -= RW.refill; RG.breath++; sfx54('u54refill', 0.5, 0); } }
       /* the next wave, as he reaches it with the road clear */
-      if (nxt && RG.s <= nxt.s && (!alive || (nxt.over && !RG.look)) && !glancing) { RG.wave++; if (nxt.st !== RG.stg || RG.stDone) stretchBegin(nxt.st); nxt.go(); if (!RG.called) { RG.called = true; rgCall(W.rgBlowCall); } }
+      if (nxt && RG.s <= nxt.s && (!alive || (nxt.over && !RG.look)) && !glancing) { RG.wave++; if (nxt.st !== RG.stg || RG.stDone) stretchBegin(nxt.st); nxt.go(); voWarn(nxt.name); if (!RG.called) { RG.called = true; rgCall(W.rgBlowCall); } }
       /* the nine's nerve runs down while anything is coming for him */
       if (RG.stg > 0) { let n = 0; for (const G of RG.ghosts) if (!G.idle && GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
       for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt);
       lookTick(); rgDue();
       rgFxDue();
       if (RG.failed) return;
+      voTick();
       idleLook(); shadowTick();
       burstTick(dt); rgFx(); rgMarks(); chantBtn();
       /* a stretch is cleared when its last wave has come and nothing of it stands */
@@ -9961,13 +9966,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RB.g.visible = true;
       { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
       if (typeof gaze === 'function') gaze(cast.ryan, RB.strands[2].a, { reach: 0.9, secs: 1.4 });
-      rgSaidAt = -9; rgCamReset(0.2); RG.due.length = 0;
+      rgSaidAt = -9; rgCamReset(0.2); RG.due.length = 0; voReset(true); VO.ryanAt = 6; VO.nineAt = 3.2; rgAt(1.4, () => voSay('treeStart', { pri: 2, wait: 2 }));
       if (visOpen() && kit && kit.vision) kit.vision(false);
       const run = play.run;
       /* (a Continue lands under the card: asked again on the chapter's clock until play has him) */
       const open = () => { if (!live(run) || !RB.on) return; if (getState() !== 'play') { after(0.1, open); return; }
         rgSteady(60); if (kit && kit.losePoint) kit.losePoint();
-        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', icon: 'eye', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
+        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', icon: 'eye', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); if (down && !RG.look) voSay('down', { pri: 1 }); } } });
         if (!ok) { console.warn('e5c4: the rails would not open under the tree (state ' + getState() + ')'); RG.on = false; RB.on = false; turnBegin(); return; }
         play.busy = false; rgCall(W.rgBlowCall); };
       after(0.05, open);
@@ -9990,7 +9995,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (S.u < 0.5) { RG.misses++; RG.streak = 0; rgSay(W.rbHigh, 'high54'); if (!RG.look) treeLook(true); return; }
         const perfect = S.st === 'tight' || S.u > 0.86, u0 = S.u; S.st = 'gone'; S.t = 0; RB.snaps++; RG.clears++; RG.stClears++; RG.streak++;
         rgNerve(perfect ? RN.perfect : RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
-        sfx54('u54snap', 1, 0); sfx54('u54mlift', 0.85, 0); if (kit && kit.buzz) kit.buzz([30, 20, 50]);
+        sfx54('u54snap', 1, 0); sfx54('u54mlift', 0.85, 0); if (kit && kit.buzz) kit.buzz([30, 20, 50]); voSay('snap', { pri: 1, wait: 0.4 });
         for (let k = 1; k <= 6; k++) RG.fx.push({ at: RG.t + k * 0.05, p: strandAt(S, u0 * (1 - k / 7)), size: 1.3 });
         if (RB.lookDue < 0) RB.lookDue = RG.t + BN.lookGap; return; }
       if (h.Q) { const Q = h.Q; Q.on = false; Q.burn = RG.t; RG.clears++; RG.stClears++; RG.streak++; rgNerve(RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
@@ -9998,7 +10003,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         for (let k = 1; k <= 6; k++) { const p = runnerAt(Q, Q.u * (1 - k / 7)); RG.fx.push({ at: RG.t + k * 0.05, p: [p[0], 0.25, p[1]], size: 1.6 }); } } }
     function bossPhase2() { RB.ph = 2; RB.t2 = RG.t; RB.nextRun = RG.t + 1.4; RB.runN = 0; RB.pairStep = 0; RB.pairSecond = -1; RB.ladyDone = false; RB.lookDue = -1;
       for (const S of RB.strands) { S.st = 'held'; S.t = 0; S.u = 1; }             // (its hold on him is whole again, and nothing of it can be blown now)
-      rgCall(W.rbDown); sfx54('u54down', 1, 0); if (kit && kit.buzz) kit.buzz([120, 60, 220]); RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; rgNerve(0.15); }
+      rgCall(W.rbDown); sfx54('u54down', 1, 0); if (kit && kit.buzz) kit.buzz([120, 60, 220]); RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; rgNerve(0.15); voSay('down2', { pri: 3 }); }
     function bossFrame(t, dt) {
       RG.t = t; RB.t = t;
       if (RG.slowT > 0 && RG.t >= RG.slowT) { RG.slowT = -9; if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0.25 }); }
@@ -10011,7 +10016,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         for (const S of RB.strands) { S.t += dt;
           if (S.st === 'wait') { if (S.t >= 0) { S.st = 'grow'; S.t = 0; } }
           else if (S.st === 'grow') { if (S.t >= 1.6) { S.st = 'slide'; S.t = 0; S.u = 0; } }
-          else if (S.st === 'slide') { S.u = S.t / S.dur; if (S.u >= 1) { S.u = 1; S.st = 'tight'; S.t = 0; sfx54('u54tight', 0.9, 0); if (kit && kit.buzz) kit.buzz([40]); rgSay(W.rbTight, 'tight54'); } }
+          else if (S.st === 'slide') { S.u = S.t / S.dur; if (S.u >= 1) { S.u = 1; S.st = 'tight'; S.t = 0; sfx54('u54tight', 0.9, 0); if (kit && kit.buzz) kit.buzz([40]); rgSay(W.rbTight, 'tight54'); voSay('tight', { pri: 2, wait: 0.5 }); } }
           else if (S.st === 'tight') tight++;
           else if (S.st === 'gone') { gone++; if (S.t >= BN.regrow) { S.st = 'grow'; S.t = 0; S.round++; S.dur = Math.max(BN.slideMin, BN.slide - 0.6 * S.round); } } }
         RB.tight = tight; if (tight) rgNerve(-BN.tightDrain * tight * dt);
@@ -10029,12 +10034,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           const kk = RB.runN / BN.runs; RB.nextRun = RG.t + BN.runGap[0] + (BN.runGap[1] - BN.runGap[0]) * kk; sfx54('u54hair', 0.8, 0); }
         for (const Q of RB.runners) { if (!Q.on) continue; if (RG.t - Q.t0 >= FALL.secs) Q.u += BN.runSpeed * (1 + 0.25 * (RB.runN / BN.runs)) * dt / Q.len;
           const p = runnerAt(Q, Math.min(1, Q.u)); Q.tip[0] = p[0]; Q.tip[1] = 0.12; Q.tip[2] = p[1];
-          if (Q.u >= 1) { Q.on = false; Q.burn = -9; RG.through++; RG.stThrough++; RG.coldT = RG.t; sfx54('u54cold', 0.8, 0); rgNerve(-BN.runNerve); } }
+          if (Q.u >= 1) { Q.on = false; Q.burn = -9; RG.through++; RG.stThrough++; RG.coldT = RG.t; sfx54('u54cold', 0.8, 0); rgNerve(-BN.runNerve); voSay('through', { pri: 1 }); } }
         /* it looks in pairs, the second fast; the lady in red, by Ryan */
         if (RB.pairStep < BN.pair.length && t2 >= BN.pair[RB.pairStep] && !RG.look) { RB.pairStep++; treeLook(false); RB.pairSecond = 0; }
         else if (RB.pairSecond === 0 && !RG.look) { RB.pairSecond = RG.t + 0.35; }
         else if (RB.pairSecond > 0 && RG.t >= RB.pairSecond && !RG.look) { RB.pairSecond = -1; treeLook(true); }
-        if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.0, -1.25); }      // (beside him on the tree's side, a pace nearer: at 0.25 she stood ON him, her mark over his head: build 54's picture)
+        if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.0, -1.25); rgAt(0.8, () => voSay('ladyRyan', { pri: 2, wait: 2.5 })); }      // (beside him on the tree's side, a pace nearer: at 0.25 she stood ON him, her mark over his head: build 54's picture)
         if (!RG.failed && (t2 >= BN.p2 || RB.runN >= BN.runs) && !RB.runners.some(q => q.on) && !RG.look && RB.pairSecond < 0) { bossEnd(); return; }
       }
       RG.zoomK += Math.max(-2 * dt, Math.min(1.4 * dt, ((RG.look || RB.tight >= 2) ? 1 : 0) - RG.zoomK));
@@ -10042,6 +10047,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt);
       lookTick(); rgDue(); rgFxDue();
       if (RG.failed) return;
+      voTick();
       /* its strands and their lights, its hair, drawn where they are now */
       camera.getWorldPosition(_zgB);
       for (const S of RB.strands) { strandLay(S, _zgB); const live1 = S.st === 'slide' || S.st === 'tight';
@@ -10063,7 +10069,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* THE FIGHT'S END: the picture holds (its strands still on him: the question is asked under them), the rails closed,
        the mark the question's with how many of the nine had stopped */
     function bossEnd() {
-      RB.on = false; RG.ended = true; rgSightBack();
+      RB.on = false; RG.ended = true; rgSightBack(); voStop();
       if (kit) { kit.railsMarks(null); kit.rails(null, { back: true }); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
@@ -10074,7 +10080,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     /* put back whole (a restart, a Continue, another phase): nothing of the fight left drawn, Ryan on the ground */
     function bossStop() {
-      RB.on = false; RG.boss = false; RG.mirror = false;
+      RB.on = false; RG.boss = false; RG.mirror = false; voStop();
       if (RB.g) RB.g.visible = false;
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; if (Q.mesh) Q.mesh.visible = false; if (Q.fmesh) Q.fmesh.visible = false; }
       for (const S of RB.strands) { S.st = 'off'; if (S.bead) S.bead.material.opacity = 0; if (S.mesh) S.mesh.visible = false; }
@@ -10105,7 +10111,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     const rgDbg = { freeze(on = true) { RG.frozen = !!on; return RG.frozen; }, only(kind) { RG.only = kind || null; return RG.only; }, lay: rgLay,
                     /* (a probe begins the game with no instructions window; sets a stretch to begin at; fills the chant's meter) */
-                    score: () => scSnap(),
+                    score: () => scSnap(), voice: () => ({ n: VO.n, log: VO.log.slice(-40), waiting: VO.wait.length, on: VO.on }),
                     brief(on) { RG.noBrief = !on; return !RG.noBrief; }, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
                     /* (the held game stepped on by exactly `dt`: a strike a fifth of a second long, a twentieth at a time) */
                     step(dt) { RG.t += dt; RG.tOff -= dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); rgDue(); rgFxDue(); burstTick(dt); rgFx(); rgMarks(); return railsSnap(); },
@@ -10135,13 +10141,14 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                           clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: Math.max(0, rgWaves().findIndex(w => w.st >= k0)), frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0,
                           stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
-      rgSaidAt = -9; rgCamReset(); lampsAsRoad();
+      rgSaidAt = -9; rgCamReset(); lampsAsRoad(); voReset(k0 > 0);
+      if (k0 === 0) { rgAt(2.4, () => voSay('early', { pri: 1, wait: 1.5 })); rgAt(7.5, () => voSay('early', { pri: 1, wait: 1.5 })); }
       lampSet(lampAt(RS.lampLast), 'on'); lampSet(lampAt(RS.lampFlick), k0 >= 3 ? 'dead' : 'flick');
       if (visOpen() && kit && kit.vision) kit.vision(false);
       const run = play.run;
       const open = () => { if (!live(run) || !RG.on) return;
         if (kit && kit.losePoint) kit.losePoint();
-        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', icon: 'eye', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); } } });
+        const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgHold, key: 'Space', icon: 'eye', onChange(down) { RG.held = down; sfx54(down ? 'u54eyesdn' : 'u54eyesup', 0.6, 0); if (down && !RG.look) voSay('down', { pri: 1 }); } } });
         if (!ok) { console.warn('e5c4: the rails would not open (state ' + getState() + ')'); RG.on = false; }
         play.busy = false; };
       const finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
@@ -10154,7 +10161,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     function rgSightBack() { if (kit && kit.edge) kit.edge(null); if (kit && kit.chill) kit.chill(0, { secs: 0.2 }); if (kit && kit.smear) kit.smear(0, { secs: 0.1 }); RG.redK = 0; RG.coldK = 0; RG.smK = 0; RG.redT = -9; RG.coldT = -9; }
     function rgEnd() {
-      RG.ended = true; rgSightBack();
+      RG.ended = true; rgSightBack(); voStop();
       if (kit) { kit.railsMarks(null); kit.rails(null); kit.objective(null); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; }
@@ -10173,7 +10180,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         film('turn', () => bossBegin(), { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c4')) }); });
     }
     function railsStop() {
-      scStop();
+      scStop(); voStop();
       if (kit && kit.railsState && kit.railsState().on) { kit.railsMarks(null); kit.rails(null, { back: true }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
@@ -10430,6 +10437,108 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     /* (a probe's read: what the score wants now, and which loops are really sounding) */
     const scSnap = () => ({ want: SC.last, on: [...SC.loops.values()].filter(L => L.s).map(L => L.name), stems: SC.stemsOn });
+    /* ================================================================ THE GAME'S VOICES (the plan's 9.3.8b; Chad's R35, 15 Dec
+       2026: "There must be a lot of voicelines, player self narrating what he think or saw or experienced himself, shock,
+       all kinds of emotions, reactions, etc, and devotees should also have many voicelines too. To make this whole game
+       feel alive"). THE GAME TALKS THE WHOLE WAY: what he says to himself at each thing he sees, at each one sent back, at
+       each one that reaches him; what he tells the nine; what each of the nine calls out as something comes, and says in
+       their own fear; Ryan under the tree. Every line is a row of the script (masters/v32.0/script/lines.json: `pool` the
+       state that draws it), so its words have one copy and its take is a voice line like any other.
+
+       THE RULES (each one the plan's):
+       · ONE VOICE AT A TIME (v5.30): a line starts only when nobody is speaking.
+       · A WARNING THAT ARRIVES LATE IS A LIE: a line with no `wait` is said now or not at all; one that may wait says how
+         long, and is dropped after that.
+       · WHAT MUST BE HEARD NOW (pri 3: the tree looks, one of the nine stops) cuts a lower line short (the engine's own
+         ramp, 60 ms: cutLine), never another line as urgent.
+       · NEVER THE SAME LINE TWICE inside its pool's length (a shuffled bag, drawn empty before it is filled again), never
+         the same one of the nine twice running, never one who has stopped walking.
+       · HE IS NOT A COMMENTATOR: each kind of remark has its own rest (VO_COOL), and when nothing has been said for a few
+         seconds somebody says something (his word to the nine; a devotee's fear, more of it as their nerve falls).
+       A stream of its own for every draw (v6.15): nothing of the game's stream is spent on a voice. */
+    const VO = { bag: {}, lastOf: {}, cool: {}, wait: [], pri: 0, lastWho: '', lastSaid: -9, gap: 3.5, seen: new Set(), lowS: 0, lowN: false, ryanAt: 0, nineAt: 0, rnd: 4177, on: false, n: 0, log: [] };
+    const VO_COOL = { tell: 5, clear: 3.4, perfect: 3.4, down: 7, nine: 8, fear: 6, nobreath: 8, snap: 4, tight: 5, through: 5, hit: 0, look: 0 };
+    /* (who has stopped, by the script's two letters, in the order the game stops them: NINE54) */
+    const VO_STOP = ['ml', 'bn', 'rs', 'js'], VO_CAP = { ml: 'Ml', bn: 'Bn', rs: 'Rs' };
+    const VO_SEE = { pocong: 'seePocong', soldier: 'seeSoldier', pontianak: 'seePonti', redlady: 'seeLady' };
+    const voRnd = () => ((VO.rnd = (VO.rnd * 9301 + 49297) % 233280) / 233280);
+    function voReset(keepSeen) {
+      VO.bag = {}; VO.lastOf = {}; VO.cool = {}; VO.wait.length = 0; VO.pri = 0; VO.lastWho = ''; VO.lastSaid = -9; VO.gap = 3.5; VO.lowS = 0; VO.lowN = false; VO.ryanAt = 0; VO.nineAt = 0; VO.on = true;
+      if (!keepSeen) VO.seen.clear();
+    }
+    function voStop() { VO.wait.length = 0; VO.on = false; }
+    const voStopped = (who) => { const i = VO_STOP.indexOf(who); return i >= 0 && i < RG.broken; };
+    /* one of a pool: the next of its shuffled bag whose speaker may speak now (his own lines always may) */
+    function voPick(pool) {
+      const P = POOLS[pool]; if (!P || !P.length) return null;
+      let b = VO.bag[pool];
+      if (!b || !b.length) { b = P.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(voRnd() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; }
+        if (b.length > 1 && b[b.length - 1] === VO.lastOf[pool]) { const t = b[0]; b[0] = b[b.length - 1]; b[b.length - 1] = t; }
+        VO.bag[pool] = b; }
+      const ok = (k, strict) => { const w = LINES[k][0]; return w === 'zv' || w === 'ry' || (!voStopped(w) && (!strict || w !== VO.lastWho)); };
+      let at = -1;
+      for (let i = b.length - 1; i >= 0 && at < 0; i--) if (ok(b[i], true)) at = i;
+      for (let i = b.length - 1; i >= 0 && at < 0; i--) if (ok(b[i], false)) at = i;
+      if (at < 0) return null;
+      const k = b.splice(at, 1)[0]; VO.lastOf[pool] = k; return k;
+    }
+    const voBusy = () => dayClock.t < speak.until || !!speak.pending || lineQ.length > 0;
+    function voStart(key, pri) {
+      const who = LINES[key][0], f = SPEAKER[who], P = f ? f() : null, pan = P && P.group && !P.hidden ? panTo(P.group.position.x, P.group.position.z) : 0;
+      if (!sayLine(key, 1, null, pan)) return false;
+      VO.pri = pri; if (who !== 'zv') VO.lastWho = who; VO.lastSaid = RG.t; VO.gap = 3.0 + voRnd() * 2.4;
+      VO.n++; VO.log.push([+RG.t.toFixed(2), key]); if (VO.log.length > 600) VO.log.shift();        // (what was said and when: a probe reads it)
+      return true;
+    }
+    /* SAY ONE OF A POOL. `pri` 1 a remark, 2 something he should hear, 3 what must be heard now; `wait` the seconds it
+       may wait for a gap (none: now or not at all); `cool` the rest it shares (its pool's own unless named) */
+    function voSay(pool, o = {}) {
+      if (!VO.on || !RG.on || RG.failed || RG.ended || !POOLS[pool]) return false;
+      const pri = o.pri || 1, ck = o.cool || pool, cool = VO_COOL[ck];
+      if (cool && VO.cool[ck] != null && RG.t - VO.cool[ck] < cool) return false;
+      if (voBusy()) {
+        /* (a line with no take yet has nothing to ramp down: its window is let go and its words taken off) */
+        if (pri >= 3 && VO.pri < 3 && !lineQ.length && !speak.pending) { if (!cutLine(null)) { speak.voiceTo = dayClock.t; speak.until = dayClock.t; } if (kit && kit.captions) kit.captions(null); }
+        else { if (o.wait > 0 && VO.wait.length < 3) VO.wait.push({ pool, o: Object.assign({}, o, { wait: 0 }), pri, till: RG.t + o.wait }); return false; }
+      }
+      const key = voPick(pool); if (!key) return false;
+      if (!voStart(key, pri)) return false;
+      if (cool) VO.cool[ck] = RG.t;
+      return true;
+    }
+    /* what follows a line (one of the nine stops, then his word to them by name): kept in order, each with its own limit */
+    function voThen(pool, o = {}) { if (!VO.on || !POOLS[pool] || VO.wait.length >= 3) return; VO.wait.push({ pool, o: Object.assign({}, o, { wait: 0 }), pri: o.pri || 2, till: RG.t + (o.wait || 5), after: true }); }
+    /* SOMETHING COMES (an entrance is fired): one of the nine calls it out, if one of them has words for it */
+    function voWarn(name) {
+      if (name === 'fake') { voSay(voRnd() < 0.5 ? 'w_fake' : 'fake', { pri: 2, cool: 'warn' }); return; }
+      if (POOLS['w_' + name]) voSay('w_' + name, { pri: 2, wait: 0.5, cool: 'warn' });
+    }
+    /* THE FIRST TIME HE SEES EACH KIND, a second after it shows: what it is, as he knows it */
+    function voSee(kind) { const pool = VO_SEE[kind]; if (!pool || VO.seen.has(kind) || !VO.on) return; VO.seen.add(kind); rgAt(1.5, () => voSay(pool, { pri: 2, wait: 3.5 })); }
+    /* ONE OF THE NINE STOPS (their own words first, then his, by name), AND WALKS AGAIN */
+    function voBroke(i) { const c = VO_CAP[VO_STOP[i]]; if (!c) return; voSay('stopped' + c, { pri: 3 }); voThen('stop' + c, { pri: 3, wait: 6 }); }
+    function voFreed(i) { const c = VO_CAP[VO_STOP[i]]; if (!c) return; voThen('freed' + c, { pri: 2, wait: 6 }); voThen('back', { pri: 2, wait: 9 }); }
+    /* EVERY FRAME OF THE GAME: what was waiting for a gap; his Sanity and their nerve, said once as each falls; and, when
+       nobody has spoken for a few seconds, somebody does */
+    function voTick() {
+      if (!VO.on || !RG.on || RG.failed || RG.ended) return;
+      while (VO.wait.length && RG.t > VO.wait[0].till) VO.wait.shift();
+      if (VO.wait.length && !voBusy()) { const q = VO.wait.shift(); voSay(q.pool, q.o); return; }
+      const san = kit && kit.stat ? kit.stat('sanity') : 100;
+      if (Number.isFinite(san)) { const lv = san < 20 ? 2 : san < 38 ? 1 : 0; if (lv > VO.lowS) { VO.lowS = lv; voSay('lowS', { pri: 2, wait: 3 }); } else if (san > 55) VO.lowS = 0; }
+      if (!RG.boss) { if (RG.nerve < 0.3 && !VO.lowN && RG.stg > 0) { VO.lowN = true; voSay('lowN', { pri: 2, wait: 3 }); } else if (RG.nerve > 0.6) VO.lowN = false; }
+      if (voBusy() || RG.t - VO.lastSaid < VO.gap || RG.look) return;
+      if (RG.boss) {
+        /* under the tree: Ryan, far away and calm; the nine behind him, calling */
+        if (RG.t >= VO.ryanAt) { VO.ryanAt = RG.t + 8 + voRnd() * 4; if (voSay('ryanHeld', { pri: 1 })) return; }
+        if (RG.t >= VO.nineAt) { VO.nineAt = RG.t + 5.5 + voRnd() * 3; voSay('treeNine', { pri: 1 }); }
+        return;
+      }
+      if (RG.downK > 0.5) { voSay('down', { pri: 1 }); return; }
+      if (RG.ghosts.some(G => ghRing(G) > 0)) return;                          // (while something is landing only what it asks for is said)
+      const fear = RG.stg === 0 ? 0 : Math.max(0.2, Math.min(0.85, 0.2 + (1 - RG.nerve) * 0.9));
+      if (voRnd() < fear) { if (!voSay('fear', { pri: 1 })) voSay('nine', { pri: 1 }); } else if (!voSay('nine', { pri: 1 })) voSay('fear', { pri: 1 });
+    }
     /* ================================================================ THE FRAME, AND THE STAGE HANDED TO THE ENGINE
        (masters/v32.0/parts/d_play.js; from episode 5 chapter 3's) */
     const wallClock = { t: 0 };
