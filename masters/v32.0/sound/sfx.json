@@ -358,5 +358,32 @@
   "family": "bed",
   "where": "the village's edge",
   "prompt": "An open-air hawker centre at night in Singapore heard from its edge: people talking, plates and cutlery, a wok tossing, ceiling fans, no music"
+ },
+ {
+  "name": "u54mfpoc",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "the pocong's figure, while one is on the road: wooden knocks and cloth, in no time of their own",
+  "prompt": "Sparse irregular hollow wooden knocks and bamboo clacks with a slow drag of heavy cloth between them, dry, close, eerie, no music"
+ },
+ {
+  "name": "u54mfsol",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "the soldiers' figure, while a file is on the road: a field drum far off",
+  "prompt": "A distant military snare drum roll, continuous and even, far away, echoing outdoors at night, no accents, no other instruments"
+ },
+ {
+  "name": "u54mflady",
+  "secs": 14,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "the lady in red's figure, while she stands on the road: the old slow tune",
+  "prompt": "A woman humming a slow old lullaby, solo voice, close and dry, slightly off-key, no instruments"
  }
 ]

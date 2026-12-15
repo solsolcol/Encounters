@@ -79,6 +79,10 @@ for (let n = 0; n < 60000 && S.on; n++) {
   if (Date.now() - wall0 > 50 * 60 * 1000) { console.log('the run never ended'); errs.push('never ended'); break; }
   /* what he can tell now: each open ghost's state as its ring shows it (red, amber, only there) */
   const open = S.ghosts.map((q) => ({ ...q, key: keyOf(q), red: q.ring > 0, amber: !(q.ring > 0) && (q.gap < 7 || q.st === 'dive' || q.st === 'arc') })).filter(q => OPEN[q.kind] && OPEN[q.kind].includes(q.st) && q.in);
+  /* (15 Dec 2026: a ghost's id is REUSED, the chapter keeps a pool; a key left from the one before made the next one "seen"
+     seconds ago, and this player answered it with no reaction time at all (its own log: a strike "answered 16 s after it
+     turned red"). What is not on his screen now is forgotten, so the next one to wear the id is seen for the first time) */
+  { const cur = new Set(open.map(q => q.key + (q.red ? ':red' : q.amber ? ':amber' : ':there'))); for (const k of [...seen.keys()]) if (k !== 'look' && !cur.has(k)) seen.delete(k); }
   for (const q of open) { const k = q.key + (q.red ? ':red' : q.amber ? ':amber' : ':there'); if (!seen.has(k)) seen.set(k, S.t); q.since = seen.get(k); }
   if (S.hits > R.lastHits) { const who = S.ghosts.find(q => q.st === 'through' || q.st === 'round'); R.byKind[who ? who.kind : '?'] = (R.byKind[who ? who.kind : '?'] || 0) + (S.hits - R.lastHits); say({ t: +S.t.toFixed(2), hit: who ? who.kind : '?', hits: S.hits, sanity: S.sanity }); R.lastHits = S.hits; }
   if (S.through > R.lastThrough) { say({ t: +S.t.toFixed(2), through: S.through }); R.lastThrough = S.through; }
