@@ -21441,6 +21441,13 @@ const STING_SAMPLE = {
   u54mfpon: ['u54mfpon', 1],        // stem, 12.22 s, cue ~1: the pontianak's figure while she is on the road: one high bowed note bending (a loop)
   u54mfsol: ['u54mfsol', 1],        // loop, 11.63 s, cue ~0.7: the soldiers' figure, while a file is on the road: a field drum far off (a loop)
   u54mheld: ['u54mheld', 1],        // stem, 14.40 s, cue ~1: the score thinned to the low, the heart and ONE HELD NOTE (the soldiers' whistle, the tree's look): never silence (a loop)
+  u54mopen: ['u54mopen', 1],        // stem, 86.23 s, cue ~1: the opening film, under its whole length: the van, the gathering at the hawker centre, the walk in (played once, from its start)
+  u54mfence: ['u54mfence', 1],      // stem, 53.50 s, cue ~1: the walk to the fence and the hill's foot, under the whole film (played once, from its start)
+  u54mendA: ['u54mendA', 1],        // stem, 39.79 s, cue ~1: ending A: from the end of the played walk out to the street light at the village end (played once, from its start)
+  u54mendB: ['u54mendB', 1],        // stem, 48.39 s, cue ~1: ending B: the chant over Ryan under the tree and the walk out, until the morning (played once, from its start)
+  u54mendC: ['u54mendC', 1],        // stem, 54.32 s, cue ~1: ending C: the question at the tree, what it costs, the walk out, until the morning (played once, from its start)
+  u54mendD: ['u54mendD', 1],        // stem, 48.55 s, cue ~1: ending D: the torches up into the tree, the beams, the run out, until the morning (played once, from its start)
+  u54mmorn: ['u54mmorn', 1],        // stem, 91.36 s, cue ~1: the next morning in every ending: his flat, the altar, the holy water on the balcony (played once, from its start)
   u54mlift: ['u54mlift', 1],        // stem, 2.53 s, cue ~1: a strand of the tree's hold snaps: the lift
   u54mlow: ['u54mlow', 1],          // stem, 51.56 s, cue ~1: THE WAY BACK'S SCORE, its first layer, always on: the low and the heart (a loop)
   u54mrank: ['u54mrank', 1],        // stem, 2.60 s, cue ~1: a stretch's rank shown

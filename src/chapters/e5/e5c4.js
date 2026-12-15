@@ -11836,6 +11836,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           w.u54mchoir = thin ? 0 : T < SC.choirHold ? 0.9 : 0;
         }
       } else if (phase === 'turn' && (st === 'play' || st === 'decide')) w.u54mchoice = 1;        // (the question at the tree, for as long as he takes)
+      /* (ending A's walk out, PLAYED inside its film while the film's clock waits: the tree's one held note under it for as long
+         as he takes, read from the walk's own frame (c_yfilm.js wkHold, every frame of it); the film's music goes on after) */
+      if (WLK.wall && !WLK.done && performance.now() / 1000 - WLK.wall < 0.4) w.u54mheld = 1;
       return w;
     }
     function scTick(wdt, st) {
@@ -12302,6 +12305,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (T.zv54D8 != null) sfx(T.zv54D8, 'zv54D8', 1);
         if (T.zv54D9 != null) sfx(T.zv54D9, 'zv54D9', 1);
         } }
+      /* THE MUSIC (15 Dec 2026: voicescan found every ending with stretches under the beds alone; the plan's M6A to M6D, M7).
+         Each night has its own piece from the first frame; it goes down through the second of black and the morning's piece
+         (M7, the motif resolved, water in it) comes up under the birds, until the last black. A: the tree's held note to
+         the walk; while the walk out is PLAYED (the film's clock waits at @hold for as long as he takes) the score holds that
+         note (c_zscore.js scWants); the walk out's piece begins as the film goes on, its warm close at the street light (its
+         first 15 s were cut for that: music.sh). C: the tree's tone that will not let go, carried into the morning */
+      if (k === 'A') { api.sfx(0, 'u54mheld', 0.9); api.sfxFade(T.hold - 0.25, T.hold + 0.9, 'u54mheld');
+        api.sfx(T.hold + 0.05, 'u54mendA', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendA'); }
+      if (k === 'B') { api.sfx(0.2, 'u54mendB', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendB'); }
+      if (k === 'C') { api.sfx(0.2, 'u54mendC', 0.9); api.sfx(53.0, 'u54mheld', 0.7); api.sfxFade(T.morning + 1.0, T.morning + 2.3, 'u54mheld'); }
+      if (k === 'D') { api.sfx(0.2, 'u54mendD', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendD'); }
+      api.sfx(T.morning - 0.6, 'u54mmorn', 0.85); api.sfxFade(T.black, T.end - 0.2, 'u54mmorn');
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
       fade(T.black, T.end - 0.2, 0, 1);
@@ -12352,6 +12367,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (T.ly54o4 != null) sfx(T.ly54o4, 'ly54o4', 1);
         if (T.ry54o2 != null) sfx(T.ry54o2, 'ry54o2', 1);
     }
+    /* THE MUSIC (M1 "makan", 15 Dec 2026: there is always music): warm and small under the after-dinner talk, thinning to one
+       low held note as his eyes turn to the road (the piece's own end); in with the picture, down with it into the black */
+    api.sfx(0.4, 'u54mopen', 0.9);
+    api.sfxFade(T.black, T.end - 0.2, 'u54mopen');
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
@@ -12387,6 +12406,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (T.ds54f1 != null) sfx(T.ds54f1, 'ds54f1', 1);
         if (T.zv54f4 != null) sfx(T.zv54f4, 'zv54f4', 1);
     }
+    /* THE MUSIC (M4 "nothing"): the motif with most of it taken out, under the whole film; it goes down over the last
+       seconds as play takes him at the stair's foot, where the way back's score comes in under its own instructions */
+    api.sfx(0.1, 'u54mfence', 0.9);
+    api.sfxFade(T.end - 1.8, T.end, 'u54mfence');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -12407,6 +12430,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (T.ry54t1 != null) sfx(T.ry54t1, 'ry54t1', 1);
         if (T.zv54t1 != null) sfx(T.zv54t1, 'zv54t1', 1);
     }
+    /* THE MUSIC (the plan's F2: "M3's single tone, held, alone"): the tree's one held note from the first frame; under the
+       end of his thought it gives way to a swell that lands as the fight opens (the fight's own piece comes in there) */
+    api.sfx(0, 'u54mheld', 1);
+    api.sfxFade(T.zv54t1 + 2.6, T.zv54t1 + 3.8, 'u54mheld');
+    api.sfx(T.end - 4.45, 'u54mswell', 0.8);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

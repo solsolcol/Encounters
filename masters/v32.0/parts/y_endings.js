@@ -80,6 +80,18 @@
         } else {
 //@@CUE endD
         } }
+      /* THE MUSIC (15 Dec 2026: voicescan found every ending with stretches under the beds alone; the plan's M6A to M6D, M7).
+         Each night has its own piece from the first frame; it goes down through the second of black and the morning's piece
+         (M7, the motif resolved, water in it) comes up under the birds, until the last black. A: the tree's held note to
+         the walk; while the walk out is PLAYED (the film's clock waits at @hold for as long as he takes) the score holds that
+         note (c_zscore.js scWants); the walk out's piece begins as the film goes on, its warm close at the street light (its
+         first 15 s were cut for that: music.sh). C: the tree's tone that will not let go, carried into the morning */
+      if (k === 'A') { api.sfx(0, 'u54mheld', 0.9); api.sfxFade(T.hold - 0.25, T.hold + 0.9, 'u54mheld');
+        api.sfx(T.hold + 0.05, 'u54mendA', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendA'); }
+      if (k === 'B') { api.sfx(0.2, 'u54mendB', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendB'); }
+      if (k === 'C') { api.sfx(0.2, 'u54mendC', 0.9); api.sfx(53.0, 'u54mheld', 0.7); api.sfxFade(T.morning + 1.0, T.morning + 2.3, 'u54mheld'); }
+      if (k === 'D') { api.sfx(0.2, 'u54mendD', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendD'); }
+      api.sfx(T.morning - 0.6, 'u54mmorn', 0.85); api.sfxFade(T.black, T.end - 0.2, 'u54mmorn');
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
       fade(T.black, T.end - 0.2, 0, 1);

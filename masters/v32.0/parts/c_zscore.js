@@ -72,6 +72,9 @@
           w.u54mchoir = thin ? 0 : T < SC.choirHold ? 0.9 : 0;
         }
       } else if (phase === 'turn' && (st === 'play' || st === 'decide')) w.u54mchoice = 1;        // (the question at the tree, for as long as he takes)
+      /* (ending A's walk out, PLAYED inside its film while the film's clock waits: the tree's one held note under it for as long
+         as he takes, read from the walk's own frame (c_yfilm.js wkHold, every frame of it); the film's music goes on after) */
+      if (WLK.wall && !WLK.done && performance.now() / 1000 - WLK.wall < 0.4) w.u54mheld = 1;
       return w;
     }
     function scTick(wdt, st) {

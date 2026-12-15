@@ -167,5 +167,13 @@
   "kind": "film",
   "where": "THE MORNING in every ending (M7): the motif resolved in warm plucked notes, water in it",
   "node": "Q8iqf7EhziEhSyDht33D"
+ },
+ {
+  "name": "u54mendA",
+  "secs": 56,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending A's walk out (M6A), asked in the middle register: u54mout's and u54mout2's takes came all bass or near silent (measured: a phone plays 0 to 11 % of three of them, the fourth at -40 dBFS)",
+  "node": "rfCj0YuzEtqh31fmAbNt"
  }
 ]

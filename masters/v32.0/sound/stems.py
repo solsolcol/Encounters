@@ -241,6 +241,22 @@ def main():
         wav(out, y); json.dump(rep, open(os.path.splitext(out)[0] + '.json', 'w'), indent=1)
         print('  %s: %.2f s (its head cut %.2f s), its loudest 0.4 s at %.2f s: a phone plays that at %.1f dBFS (as it came %d %% over 150 Hz), peak %.2f, limiter %.2f dB'
               % (os.path.basename(out), rep['seconds'], rep['cut_head_s'], rep['loudest_at_s'], rep['phone_dbfs'], 100 * rep['came_phone_share'], rep['peak_dbfs'], rep['limiter_db'])); return
+    if mode == 'piece':
+        # (v32.0, the films' music: a whole cue under a film, played once from its start: its head's silence cut, its last
+        #  `fade` seconds faded to nothing, the whole of it set for a phone at `target` (its level over its length))
+        out, target = sys.argv[3], float(sys.argv[4]); fade = float(sys.argv[5]) if len(sys.argv) > 5 else 2.0
+        # (a sixth argument: seconds cut from the piece's head first, then faded in over 1.5 s: a piece that must reach a
+        #  moment of its own sooner, ending A's walk out at the street light)
+        head = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
+        if head > 0: x = x[int(head * SR):]
+        m = x.mean(1); w = int(0.02 * SR); e = np.array([rms(m[i: i + w]) for i in range(0, len(m) - w, w)]); live = np.where(e > e.max() * 10 ** (-50 / 20))[0]
+        a = max(0, live[0] * w - int(0.01 * SR)); b = min(len(x), (live[-1] + 1) * w + int(0.05 * SR)); y = x[a: b].copy()
+        fi = int((1.5 if head > 0 else 0.01) * SR); y[:fi] *= np.linspace(0, 1, fi)[:, None]
+        fo = min(len(y) // 3, int(fade * SR)); y[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 2
+        y, rep = for_phone(y, target); rep.update(seconds=round(len(y) / SR, 3), cut_head_s=round(a / SR, 3))
+        wav(out, y); json.dump(rep, open(os.path.splitext(out)[0] + '.json', 'w'), indent=1)
+        print('  %s: %.2f s (its head cut %.2f s), a phone plays it at %.1f dBFS (as it came %d %% over 150 Hz), RMS %.1f, peak %.2f, limiter %.2f dB, low harmonics %s'
+              % (os.path.basename(out), rep['seconds'], rep['cut_head_s'], rep['phone_dbfs'], 100 * rep['came_phone_share'], rep['rms_dbfs'], rep['peak_dbfs'], rep['limiter_db'], rep['low_harmonics_db'])); return
     bpm = float(sys.argv[3])
     if mode == 'barloop':
         out, target = sys.argv[4], float(sys.argv[5]); want = tuple(int(v) for v in sys.argv[6].split(',')) if len(sys.argv) > 6 else (12, 8)

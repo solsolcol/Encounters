@@ -32,6 +32,14 @@
    "size": 17073484,
    "task": "01a27609-6c6e-7119-b8cc-f3a1b6893ea8"
   },
+  "relaxopen": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797632451869,
+   "prompt": "A person stands relaxed and still, chatting after dinner. Both arms hang loosely straight down with a clear gap of about ten centimetres between each arm and the side of the body, hands relaxed and open just outside the thighs, never touching the body or the pockets. Gentle breathing, a small shift of weight, the head turns slightly now and then. Feet planted.",
+   "size": 17198012,
+   "task": "01a27bca-e401-7084-8663-7a0219456798"
+  },
   "relaxstand": {
    "credits": 10,
    "duration": 8.0,
@@ -82,6 +90,12 @@
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
     "size": 73505328,
     "task": "01a27bbc-ab03-76e5-ba9f-602a9568d7fe"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 73505344,
+    "task": "01a27bd0-a1c5-7034-8789-b8af1b95e98f"
    }
   }
  },
@@ -143,6 +157,12 @@
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
     "size": 80203496,
     "task": "01a27bb4-bcec-73e0-85a0-524d10ad58b4"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 80203512,
+    "task": "01a27bce-161c-7523-a0b4-9b7ffacc45a2"
    }
   }
  },
@@ -155,6 +175,12 @@
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
     "size": 81992076,
     "task": "01a27bbc-1b0d-70c6-8c2f-da2375f90827"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 81992068,
+    "task": "01a27bd0-2026-70e7-b26e-aec7152ae3e1"
    }
   }
  },
@@ -232,6 +258,12 @@
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
     "size": 76047480,
     "task": "01a27bb5-4002-7195-9911-003271798863"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 76047488,
+    "task": "01a27bce-99f3-75ed-b51b-220005c93ce9"
    }
   }
  },
@@ -309,6 +341,12 @@
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
     "size": 75476824,
     "task": "01a27bb6-4193-77ae-ae63-a1f3675aaa7e"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 75476844,
+    "task": "01a27bcf-9e0a-7652-88e0-42dd6645f567"
    }
   }
  },
@@ -386,6 +424,12 @@
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
     "size": 77723788,
     "task": "01a27bb5-c0d3-77a6-b281-19d877ac4944"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 77723800,
+    "task": "01a27bcf-1b7b-76cb-9148-684e5e0ed170"
    }
   }
  },
@@ -645,6 +689,12 @@
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
     "size": 54082448,
     "task": "01a27bb4-796e-72d4-b891-bd4586a32452"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 54082452,
+    "task": "01a27bcd-d32d-7547-bdfc-0c8ef9d73c73"
    }
   }
  },

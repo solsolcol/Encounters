@@ -22,6 +22,10 @@
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
 //@@CUE open
     }
+    /* THE MUSIC (M1 "makan", 15 Dec 2026: there is always music): warm and small under the after-dinner talk, thinning to one
+       low held note as his eyes turn to the road (the piece's own end); in with the picture, down with it into the black */
+    api.sfx(0.4, 'u54mopen', 0.9);
+    api.sfxFade(T.black, T.end - 0.2, 'u54mopen');
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
@@ -46,6 +50,10 @@
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
 //@@CUE fence
     }
+    /* THE MUSIC (M4 "nothing"): the motif with most of it taken out, under the whole film; it goes down over the last
+       seconds as play takes him at the stair's foot, where the way back's score comes in under its own instructions */
+    api.sfx(0.1, 'u54mfence', 0.9);
+    api.sfxFade(T.end - 1.8, T.end, 'u54mfence');
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -65,6 +73,11 @@
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
 //@@CUE turn
     }
+    /* THE MUSIC (the plan's F2: "M3's single tone, held, alone"): the tree's one held note from the first frame; under the
+       end of his thought it gives way to a swell that lands as the fight opens (the fight's own piece comes in there) */
+    api.sfx(0, 'u54mheld', 1);
+    api.sfxFade(T.zv54t1 + 2.6, T.zv54t1 + 3.8, 'u54mheld');
+    api.sfx(T.end - 4.45, 'u54mswell', 0.8);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

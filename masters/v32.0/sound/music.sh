@@ -27,6 +27,24 @@ $T oneshot $R/u54mlift_b.mp3 "$O/u54mlift.wav" -17
 $T oneshot $R/u54mfall_b.mp3 "$O/u54mfall.wav" -16
 $T oneshot $R/u54mrank_b.mp3 "$O/u54mrank.wav" -17
 $T oneshot $R/u54mchantup_a.mp3 "$O/u54mchantup.wav" -15
+# THE FILMS' MUSIC (15 Dec 2026: voicescan found every film with stretches under the beds alone, against THERE IS
+# ALWAYS MUSIC): one whole piece under each, played once from its start, its last seconds faded (stems.py piece)
+# the opening: take a (a phone plays 47 % of it as it came; b 36 %)
+$T piece $R/u54mopen_a.mp3 "$O/u54mopen.wav" -20 4
+# the walk to the fence: take b (a came all bass, a phone plays 6 % of it; b 32 %)
+$T piece $R/u54mfence_b.mp3 "$O/u54mfence.wav" -20 4
+# ending A's walk out of the trees: take a (a phone plays 97 % of it; b came 6 dB softer, its holes from 53 s). Its first
+# 15 s cut: it begins as the film goes on after the PLAYED walk (the tree's held note is under that), so its warm last
+# fifteen seconds land at the street light (the village, 24 s on)
+$T piece $R/u54mendA_a.mp3 "$O/u54mendA.wav" -20 4 15
+# ending B's night: take a (41 % where a phone plays; b 23 %)
+$T piece $R/u54mendB_a.mp3 "$O/u54mendB.wav" -20 4
+# ending C's night: take a (14 % where a phone plays as it came, b 10 %: its low end's harmonics laid in by the phone's setting)
+$T piece $R/u54mendC_a.mp3 "$O/u54mendC.wav" -20 4
+# ending D's night: take a (42 % where a phone plays; b 39 %)
+$T piece $R/u54mendD_a.mp3 "$O/u54mendD.wav" -20 4
+# the next morning, in every ending: take b (60 % where a phone plays, its holes only at its end; a 45 %, with holes in its middle)
+$T piece $R/u54mmorn_b.mp3 "$O/u54mmorn.wav" -21 5
 # what each was measured at as it was made, kept beside the recipe (the wavs themselves are remade by this script)
 python3 -I - "$O" <<'PY'
 import json, os, sys

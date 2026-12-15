@@ -453,5 +453,61 @@
   "loop": false,
   "where": "CHANT ALOUD: under the nine's chant",
   "why": "take a (50 % where a phone plays; b 8 %); as made a phone plays it at -15.4 dBFS, peak -2.0"
+ },
+ "u54mopen": {
+  "kind": "stem",
+  "wav": "u54mopen.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "the opening film, under its whole length: the van, the gathering at the hawker centre, the walk in",
+  "why": "take a: a phone plays 47 % of it as it came (b 36 %); made by stems.py piece: a phone plays it at -20.0 dBFS, peak -2.00, 86.23 s"
+ },
+ "u54mfence": {
+  "kind": "stem",
+  "wav": "u54mfence.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "the walk to the fence and the hill's foot, under the whole film",
+  "why": "take b: take a came all bass (a phone plays 6 % of it); b 32 %; made by stems.py piece: a phone plays it at -20.0 dBFS, peak -2.00, 53.50 s"
+ },
+ "u54mendA": {
+  "kind": "stem",
+  "wav": "u54mendA.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending A: from the end of the played walk out (the film's clock waits for it) to the street light at the village end and the black before the morning",
+  "why": "take a: a phone plays 97 % of it as it came, its only holes in its last two seconds; b came 6 dB softer with holes from 53 s; its first 15 s cut (it begins after the played walk, so its warm close lands at the street light); made by stems.py piece: a phone plays it at -20.1 dBFS, peak -2.00, 39.79 s"
+ },
+ "u54mendB": {
+  "kind": "stem",
+  "wav": "u54mendB.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending B: the chant over Ryan under the tree and the walk out, until the morning",
+  "why": "take a: 41 % where a phone plays (b 23 %); made by stems.py piece: a phone plays it at -20.2 dBFS, peak -2.00, 48.39 s"
+ },
+ "u54mendC": {
+  "kind": "stem",
+  "wav": "u54mendC.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending C: the question at the tree, what it costs, the walk out, until the morning",
+  "why": "take a: 14 % where a phone plays as it came (b 10 %); its low end's harmonics laid in by the phone's setting; made by stems.py piece: a phone plays it at -20.0 dBFS, peak -2.00, 54.32 s"
+ },
+ "u54mendD": {
+  "kind": "stem",
+  "wav": "u54mendD.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending D: the torches up into the tree, the beams, the run out, until the morning",
+  "why": "take a: 42 % where a phone plays (b 39 %); made by stems.py piece: a phone plays it at -20.1 dBFS, peak -2.00, 48.55 s"
+ },
+ "u54mmorn": {
+  "kind": "stem",
+  "wav": "u54mmorn.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "the next morning in every ending: his flat, the altar, the holy water on the balcony",
+  "why": "take b: 60 % where a phone plays, its holes only at its end (a 45 %, holes in its middle); made by stems.py piece: a phone plays it at -21.0 dBFS, peak -2.36, 91.36 s"
  }
 }
