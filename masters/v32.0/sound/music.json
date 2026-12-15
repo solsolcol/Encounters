@@ -119,5 +119,53 @@
   "kind": "music",
   "where": "A's walk out from under the tree, asked again in the middle register (u54mout's two takes are all bass)",
   "prompt": "A tense, patient film underscore in the middle register: violas and violins hold a quiet D minor chord over a soft heartbeat on a frame drum, while one slow line high on the cellos rises step by step; held back for most of its length, then opening into a warm D major chord of release at the very end. Nothing deep: no sub bass, no low drone, no rumble. Sparse and patient."
+ },
+ {
+  "name": "u54mopen",
+  "secs": 90,
+  "takes": 2,
+  "kind": "film",
+  "where": "THE OPENING (the plan's M1 \"makan\"): warm and small under the after-dinner talk, thinning to one low held note as his eyes turn to the road",
+  "node": "JaDyodXBMId5YZL5Ct5Z"
+ },
+ {
+  "name": "u54mfence",
+  "secs": 54,
+  "takes": 2,
+  "kind": "film",
+  "where": "THE FENCE's film (M4 \"nothing\"): the motif with most of it taken out, air; still music",
+  "node": "d9kCzeUYW919OTiyob5v"
+ },
+ {
+  "name": "u54mendB",
+  "secs": 50,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending B's night (M6B): the motif hurried and uneven",
+  "node": "uuJcoJgysiudwywB1mcP"
+ },
+ {
+  "name": "u54mendC",
+  "secs": 56,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending C's night (M6C): the tree's tone that will not let go",
+  "node": "mTak1qYPK7ENhjwAUCCv"
+ },
+ {
+  "name": "u54mendD",
+  "secs": 50,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending D's night (M6D): drums and low brass for the run, then exhausted",
+  "node": "Ql7l61fmWmqwWaM2ug9Q"
+ },
+ {
+  "name": "u54mmorn",
+  "secs": 94,
+  "takes": 2,
+  "kind": "film",
+  "where": "THE MORNING in every ending (M7): the motif resolved in warm plucked notes, water in it",
+  "node": "Q8iqf7EhziEhSyDht33D"
  }
 ]
