@@ -84,7 +84,10 @@
         /* (at the hill's foot no lamp stands and the sky over the hill is lit from below: its dark is a little lighter) */
         const h0 = (R.s - (RS.bend + 4)) / 16, h1 = h0 < 0 ? 0 : h0 > 1 ? 1 : h0, hf = h1 * h1 * (3 - 2 * h1);
         const d0 = N.dark[0] + (N.hill[0] - N.dark[0]) * hf, d1 = N.dark[1] + (N.hill[1] - N.dark[1]) * hf, d2 = N.dark[2] + (N.hill[2] - N.dark[2]) * hf;
-        c.setRGB(1 + (d0 + (N.lit[0] - d0) * k - 1) * v, 1 + (d1 + (N.lit[1] - d1) * k - 1) * v, 1 + (d2 + (N.lit[2] - d2) * k - 1) * v); } }
+        c.setRGB(1 + (d0 + (N.lit[0] - d0) * k - 1) * v, 1 + (d1 + (N.lit[1] - d1) * k - 1) * v, 1 + (d2 + (N.lit[2] - d2) * k - 1) * v);
+        /* (his R52: ITS HOLD ON RYAN SHOWN ON RYAN: his colour drained toward a cold blue by `cold54`, 0 to 1, set by the fight and
+           the films that hold him (c_zgame.js); nobody else is touched, and 0 changes nothing) */
+        if (P.cold54 > 0.001) { const q = Math.min(1, P.cold54); c.setRGB(c.r * (1 - 0.42 * q), c.g * (1 - 0.28 * q), c.b * (1 + 0.18 * q)); } } }
 
     /* ================================================================ THE LINE BEHIND HIM (the plan's 9.1: two by two, at his
        pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and

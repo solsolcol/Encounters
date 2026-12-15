@@ -110,7 +110,32 @@
     e4banana: "the banana clumps on the hospital's bank: episode 4 chapter 1's banana tree (his own model, credited there)",
     e4palm2far: "the palms at the top of the bank under the forest's edge: episode 4 chapter 1's second palm, its lighter form",
     e4sedanfar: "the taxi waiting at the village's stand (and, made lighter by tools/farbody.cjs as w54carfar, the cars in the car park's far row): episode 4 chapter 1's sedan, its lighter file, as episode 5 chapter 2's taxis were",
-    e4moto: "the two motorbikes parked on the hawker centre's forecourt: episode 4 chapter 1's motorbike (and episode 5 chapter 2's coffee shop's), a small commuter bike with no maker's mark"
+    e4moto: "the two motorbikes parked on the hawker centre's forecourt: episode 4 chapter 1's motorbike (and episode 5 chapter 2's coffee shop's), a small commuter bike with no maker's mark",
+    w51altarcab2: "his altar cabinet, the next morning (SET D, CP5.5): episode 5 chapter 1's, in his own flat, where the player met it",
+    e4buddha: "the small Buddha image on his altar: Chad's own (props/RECORD.md), on his altar in episode 5 chapter 1, the same altar here",
+    w51frame: "the frame of his teacher's photograph on his altar: episode 5 chapter 1's",
+    w3t_hpicpho: "his teacher's photograph in that frame: Grandmaster Pho on his bench, the picture episode 4 chapter 3 took in the game (as episode 5 chapter 1 hangs it)",
+    w51candle: "the candle on his altar: episode 5 chapter 1's",
+    w51jasmine: "the jasmine on his altar: episode 5 chapter 1's",
+    w51bottle: "the bottle of holy water on his altar: episode 5 chapter 1's (its water: bottleWater, copied with it)",
+    w51glass: "the glasses of water on his altar and his bedside: episode 5 chapter 1's",
+    w51sofa: "his sofa: episode 5 chapter 1's",
+    w51dintable: "his dining table: episode 5 chapter 1's",
+    w51dinchair: "his dining chairs: episode 5 chapter 1's",
+    e4phone: "his phone on its charger on his dining table: episode 4's phone, as episode 5 chapter 1 lays it",
+    w51bed: "his bed (behind his bedroom door): episode 5 chapter 1's",
+    w4stool: "his bedside stool: episode 4 chapter 4's, as episode 5 chapter 1 paints it",
+    w51clock: "the alarm clock on his bedside: episode 5 chapter 1's",
+    w51aircon: "the wall unit over his bed: episode 5 chapter 1's",
+    w51kettle: "the kettle on his kitchen counter: episode 5 chapter 1's",
+    e4bag: "his grey canvas bag inside his front door: episode 4's, as episode 5 chapter 1 sets it",
+    w5frame: "the two prints in his passage: episode 4 chapter 5's frame, as episode 5 chapter 1 fills it",
+    w51bchair: "his balcony's two plastic chairs: episode 5 chapter 1's",
+    w51rack: "his balcony's clothes rack: episode 5 chapter 1's",
+    w51palm: "his balcony's potted palm: episode 5 chapter 1's",
+    w5frontdoor: "his front door and his neighbours': episode 4 chapter 5's door, as episode 5 chapter 1 tints it",
+    w5shoecab: "a neighbour's shoe cabinet in his corridor: episode 4 chapter 5's, as episode 5 chapter 1 tints it",
+    w5slippers: "a neighbour's slippers in his corridor: episode 4 chapter 5's"
   };
   /* WHAT STANDS IN UNTIL ITS OWN MODEL LANDS (the tracker's M4): THE TREE is episode 4 chapter 1's yard rain tree drawn
      large, a real tree (never one built in code: v24.20), until the old fig made for this chapter is in the build */
@@ -567,15 +592,33 @@
     /* SET C, THE HILL'S FOOT: built in its own part, b_yhill.js (CP5.2); its two measures are kept here, where the films
        and the stage's plan read them (the fence is at the TOP: docs/research/V32.0-CHANGI.md 5) */
     const HILLTOP = { rise: 11, run: 24 };
-    /* SET D, HIS FLAT THE NEXT MORNING (a stand-in shell, the endings only: the tracker's CP5.5 builds episode 5 chapter
-       1's flat here, its altar, its balcony, the stool and the water): a floor, three walls, the balcony's opening */
-    {
-      const F = WORLD_AT.flat;
-      floor(mPave, F.x - 4, F.z - 5, F.x + 4, F.z + 5, 0);
-      boxW(mWallWhite, F.x - 4.06, 1.35, F.z, 0.12, 2.7, 10, 4); boxW(mWallWhite, F.x + 4.06, 1.35, F.z, 0.12, 2.7, 10, 8);
-      boxW(mWallWhite, F.x, 1.35, F.z + 5.06, 8, 2.7, 0.12, 2);
-      flush(gD);
-    }
+    /* SET D, HIS FLAT THE NEXT MORNING (the tracker's CP5.5; the plan's D: "His flat from chapter 1 (declared reuse: it is
+       his home), seen for the first time in full morning sun"; his R53 and R54 of 15 Dec 2026, of the stand-in shell that
+       stood here: "What the hell is this scene why is it so empty"). EPISODE 5 CHAPTER 1'S OWN FLAT, copied from this
+       chapter's frozen copy of that chapter (pinned/e5c1.js) by the assembler's //@@COPY, each piece by its own lines: its
+       measures (HX 300, the very pocket this chapter keeps for it), its surfaces, the home itself (the floors, the walls,
+       the glass and the balcony, the kitchen, the bedroom and bathroom behind their doors, his corridor and his neighbours'
+       doors) and his things in it (the altar with his Buddha and his teacher's photograph, the sofa, the dining table, the
+       balcony's chairs, rack and palm). Built into this chapter's own group for it (gD, drawn only while the lens stands
+       there: hisG is its name in the copied code). Not copied: chapter 1's city at night, its reflection, its looks and
+       their switches; the morning's view and light are this chapter's own (below). Where a name of chapter 1's is also
+       this chapter's (DEG), this chapter's is used; its mAlu and mSlab are its own (this chapter's of those names live inside the road's and the
+       hospital's own blocks) */
+//@@COPY 433-433 :: const HX = 300.0;
+//@@COPY 649-662 :: const FLAT = { x0: HX - 4.6
+//@@COPY 3327-3327 :: const mSteelSink
+//@@COPY 3343-3343 :: const mDarkRoom
+//@@COPY 3358-3365 :: /* his place's surfaces */
+//@@COPY 3367-3373 :: const mGlassHis
+//@@COPY 3366-3366 :: const mAlu
+//@@COPY 3374-3374 :: const mSlab
+//@@COPY 674-674 :: const solidXZ
+    const hisG = gD;
+//@@COPY 4264-4265 :: const tint = (hex, k = 1)
+//@@COPY 4713-4762 :: /* R110 (idea 9): HIS BEDROOM DOOR'S LEAF
+//@@COPY 5016-5041 :: /* (R97, 2 Dec 2026: "When grandmaster passes the holy water
+//@@COPY 3729-4053 :: /* ================================================================ HIS HOME (the plan's 5.4)
+//@@COPY 4379-4522 :: /* ---------------------------------------------- HIS HOME's things
 
     /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):
        what each shows of the painted light; `worldLight(what, k)` sets one light from a film or the play (null gives it back) */

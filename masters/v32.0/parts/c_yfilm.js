@@ -139,11 +139,11 @@
        under the tree (his eyes on Ryan), the walk out, the village's lights, the next morning at his door, the altar, the
        balcony, the door again. In every ending his eyes stay off the tree and the frame's top edge stays under its
        branches. THE M1 SKELETON: one picture-maker for the four; M7 gives each its own (CP7.5 to CP7.8) */
-    const FLAT = WORLD_AT.flat;
-    const FLATAT = { eye: [FLAT.x, EYE, FLAT.z - 1.2], door: [FLAT.x, 1.5, FLAT.z + 5], altar: [FLAT.x - 3.6, 1.2, FLAT.z + 1.0], balcony: [FLAT.x + 0.4, 1.0, FLAT.z - 4.6],
-                     lily: { x: FLAT.x - 0.5, z: FLAT.z + 3.6, ry: Math.PI }, ryan: { x: FLAT.x + 0.5, z: FLAT.z + 3.8, ry: Math.PI },
-                     rose: { x: FLAT.x + 1.4, z: FLAT.z + 4.1, ry: Math.PI }, meiling: { x: FLAT.x - 1.5, z: FLAT.z + 4.2, ry: Math.PI }, benny: { x: FLAT.x + 2.2, z: FLAT.z + 3.9, ry: Math.PI },
-                     stool: { x: FLAT.x + 0.4, z: FLAT.z - 4.0, ry: 0 } };
+    const FLATP = WORLD_AT.flat;            // (his flat's pocket: chapter 1's own FLAT, copied into b_world.js, is its rooms' measure)
+    const FLATAT = { eye: [FLATP.x, EYE, FLATP.z - 1.2], door: [FLATP.x, 1.5, FLATP.z + 5], altar: [FLATP.x - 3.6, 1.2, FLATP.z + 1.0], balcony: [FLATP.x + 0.4, 1.0, FLATP.z - 4.6],
+                     lily: { x: FLATP.x - 0.5, z: FLATP.z + 3.6, ry: Math.PI }, ryan: { x: FLATP.x + 0.5, z: FLATP.z + 3.8, ry: Math.PI },
+                     rose: { x: FLATP.x + 1.4, z: FLATP.z + 4.1, ry: Math.PI }, meiling: { x: FLATP.x - 1.5, z: FLATP.z + 4.2, ry: Math.PI }, benny: { x: FLATP.x + 2.2, z: FLATP.z + 3.9, ry: Math.PI },
+                     stool: { x: FLATP.x + 0.4, z: FLATP.z - 4.0, ry: 0 } };
     const END_AT_DOOR = { A: ['lily', 'ryan'], B: ['lily', 'ryan', 'rose'], C: ['lily', 'ryan'], D: ['lily', 'ryan', 'meiling', 'rose', 'benny'] };
     /* ================================================================ ENDING A'S WALK OUT, PLAYED (15 Dec 2026, the tracker's M7:
        9.3.4's last beat). He walks back to Ryan (one take at a brisk walk, his eyes on the back of Ryan's head and the hair on
@@ -525,7 +525,7 @@
         keys.push(keyAt(T.morning - 0.01, 'village', vEye, vAt, { fp: 62, fd: 52 })); }
       keys.push(keyAt(T.morning, 'door', FLATAT.eye, FLATAT.door, { cut: true, fp: 64, fd: 54 }));
       if (T.altar != null) keys.push(keyAt(T.altar, 'altar', FLATAT.eye, FLATAT.altar, { cut: true, fp: 56, fd: 46 }));
-      if (T.balcony != null) keys.push(keyAt(T.balcony, 'balcony', [FLAT.x - 0.6, EYE, FLAT.z - 2.2], FLATAT.balcony, { cut: true, fp: 60, fd: 50 }));
+      if (T.balcony != null) keys.push(keyAt(T.balcony, 'balcony', [FLATP.x - 0.6, EYE, FLATP.z - 2.2], FLATAT.balcony, { cut: true, fp: 60, fd: 50 }));
       if (T.later != null) keys.push(keyAt(T.later, 'door', FLATAT.eye, FLATAT.door, { cut: true, fp: 64, fd: 54 }));
       keys.push(keyAt(T.end, 'last', keys[keys.length - 1].eye, keys[keys.length - 1].at, { fp: keys[keys.length - 1].fp, fd: keys[keys.length - 1].fd }));
       keys.sort((a, b) => a.t - b.t);

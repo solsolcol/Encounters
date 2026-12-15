@@ -971,7 +971,32 @@
     e4banana: "the banana clumps on the hospital's bank: episode 4 chapter 1's banana tree (his own model, credited there)",
     e4palm2far: "the palms at the top of the bank under the forest's edge: episode 4 chapter 1's second palm, its lighter form",
     e4sedanfar: "the taxi waiting at the village's stand (and, made lighter by tools/farbody.cjs as w54carfar, the cars in the car park's far row): episode 4 chapter 1's sedan, its lighter file, as episode 5 chapter 2's taxis were",
-    e4moto: "the two motorbikes parked on the hawker centre's forecourt: episode 4 chapter 1's motorbike (and episode 5 chapter 2's coffee shop's), a small commuter bike with no maker's mark"
+    e4moto: "the two motorbikes parked on the hawker centre's forecourt: episode 4 chapter 1's motorbike (and episode 5 chapter 2's coffee shop's), a small commuter bike with no maker's mark",
+    w51altarcab2: "his altar cabinet, the next morning (SET D, CP5.5): episode 5 chapter 1's, in his own flat, where the player met it",
+    e4buddha: "the small Buddha image on his altar: Chad's own (props/RECORD.md), on his altar in episode 5 chapter 1, the same altar here",
+    w51frame: "the frame of his teacher's photograph on his altar: episode 5 chapter 1's",
+    w3t_hpicpho: "his teacher's photograph in that frame: Grandmaster Pho on his bench, the picture episode 4 chapter 3 took in the game (as episode 5 chapter 1 hangs it)",
+    w51candle: "the candle on his altar: episode 5 chapter 1's",
+    w51jasmine: "the jasmine on his altar: episode 5 chapter 1's",
+    w51bottle: "the bottle of holy water on his altar: episode 5 chapter 1's (its water: bottleWater, copied with it)",
+    w51glass: "the glasses of water on his altar and his bedside: episode 5 chapter 1's",
+    w51sofa: "his sofa: episode 5 chapter 1's",
+    w51dintable: "his dining table: episode 5 chapter 1's",
+    w51dinchair: "his dining chairs: episode 5 chapter 1's",
+    e4phone: "his phone on its charger on his dining table: episode 4's phone, as episode 5 chapter 1 lays it",
+    w51bed: "his bed (behind his bedroom door): episode 5 chapter 1's",
+    w4stool: "his bedside stool: episode 4 chapter 4's, as episode 5 chapter 1 paints it",
+    w51clock: "the alarm clock on his bedside: episode 5 chapter 1's",
+    w51aircon: "the wall unit over his bed: episode 5 chapter 1's",
+    w51kettle: "the kettle on his kitchen counter: episode 5 chapter 1's",
+    e4bag: "his grey canvas bag inside his front door: episode 4's, as episode 5 chapter 1 sets it",
+    w5frame: "the two prints in his passage: episode 4 chapter 5's frame, as episode 5 chapter 1 fills it",
+    w51bchair: "his balcony's two plastic chairs: episode 5 chapter 1's",
+    w51rack: "his balcony's clothes rack: episode 5 chapter 1's",
+    w51palm: "his balcony's potted palm: episode 5 chapter 1's",
+    w5frontdoor: "his front door and his neighbours': episode 4 chapter 5's door, as episode 5 chapter 1 tints it",
+    w5shoecab: "a neighbour's shoe cabinet in his corridor: episode 4 chapter 5's, as episode 5 chapter 1 tints it",
+    w5slippers: "a neighbour's slippers in his corridor: episode 4 chapter 5's"
   };
   /* WHAT STANDS IN UNTIL ITS OWN MODEL LANDS (the tracker's M4): THE TREE is episode 4 chapter 1's yard rain tree drawn
      large, a real tree (never one built in code: v24.20), until the old fig made for this chapter is in the build */
@@ -4071,14 +4096,600 @@
     /* SET C, THE HILL'S FOOT: built in its own part, b_yhill.js (CP5.2); its two measures are kept here, where the films
        and the stage's plan read them (the fence is at the TOP: docs/research/V32.0-CHANGI.md 5) */
     const HILLTOP = { rise: 11, run: 24 };
-    /* SET D, HIS FLAT THE NEXT MORNING (a stand-in shell, the endings only: the tracker's CP5.5 builds episode 5 chapter
-       1's flat here, its altar, its balcony, the stool and the water): a floor, three walls, the balcony's opening */
+    /* SET D, HIS FLAT THE NEXT MORNING (the tracker's CP5.5; the plan's D: "His flat from chapter 1 (declared reuse: it is
+       his home), seen for the first time in full morning sun"; his R53 and R54 of 15 Dec 2026, of the stand-in shell that
+       stood here: "What the hell is this scene why is it so empty"). EPISODE 5 CHAPTER 1'S OWN FLAT, copied from this
+       chapter's frozen copy of that chapter (pinned/e5c1.js) by the assembler's //@@COPY, each piece by its own lines: its
+       measures (HX 300, the very pocket this chapter keeps for it), its surfaces, the home itself (the floors, the walls,
+       the glass and the balcony, the kitchen, the bedroom and bathroom behind their doors, his corridor and his neighbours'
+       doors) and his things in it (the altar with his Buddha and his teacher's photograph, the sofa, the dining table, the
+       balcony's chairs, rack and palm). Built into this chapter's own group for it (gD, drawn only while the lens stands
+       there: hisG is its name in the copied code). Not copied: chapter 1's city at night, its reflection, its looks and
+       their switches; the morning's view and light are this chapter's own (below). Where a name of chapter 1's is also
+       this chapter's (DEG), this chapter's is used; its mAlu and mSlab are its own (this chapter's of those names live inside the road's and the
+       hospital's own blocks) */
+  const HX = 300.0;                                    // his flat's pocket: its living room's middle on x
+    const FLAT = { x0: HX - 4.6, x1: HX + 8.2, z0: -2.5, z1: 2.5, ceil: 2.8, cx: HX, cz: 0 };   // his flat (keepIn)
+    const LIV = { x0: HX - 4.6, x1: HX + 3.0, z0: -2.5, z1: 2.5 };                        // his living and dining room
+    const BEDDOOR_OPEN = 90;                                                                // his bedroom door open in play: square to its wall (R15)
+    const BED = { x0: HX + 4.4, x1: HX + 8.2, z0: -1.0, z1: 2.5 };                        // his bedroom
+    const BATH = { x0: HX + 4.4, x1: HX + 6.4, z0: -2.5, z1: -1.12 };                     // his bathroom
+    /* (R103: his shower, the bathroom's -x end behind its glass: 0.85 m wide, a man's width; its rain head over the middle of it,
+       0.14 m round, on an arm from the side wall) */
+    const SHOWER = { x0: HX + 4.4, x1: HX + 5.25, z0: -2.5, z1: -1.5, head: [HX + 4.84, 2.16, -1.98], r: 0.14 };
+    const PASS = { x0: HX + 3.0, x1: HX + 4.4, z0: 0.2, z1: 1.8 };                        // the passage to his bedroom
+    const CORR = { x0: HX - 9.5, x1: HX + 3.0, z0: -4.3, z1: -2.62 };                     // his corridor
+    /* (R98: its ceiling light bars: where, how long, the batten's section, the ceiling's height, the diffuser and the light) */
+    const CORRBAR = { xs: [HX - 8.3, HX - 5.7, HX - 3.1, HX - 0.5, HX + 2.1], len: 1.2, w: 0.075, h: 0.045, r: 0.014, y: 2.6, glow: 0xf4f8ff, light: 0xe4eeff };
+    const BALC = { x0: HX - 4.6, x1: HX + 3.0, z0: 2.62, z1: 4.1, rail: 1.1 };            // his balcony
+    const GH = -78.0;                                                                      // the ground under his block
+    const mSteelSink = M({ color: 0xaab0b4, roughness: 0.3, metalness: 0.6 });
+    const mDarkRoom = B({ color: 0x1c1e24 });                                        // a room behind a window, in shadow (R108: nothing painted)
+    /* his place's surfaces */
+    const mPorcelain = M({ map: wPic(wTiles(512, 2, [196, 190, 180], '#8a847a', 51020, 0.05, 60), 1.2, 1.2), roughness: 0.38 });
+    const mHisWall = M({ map: wPic(wPaint('#ecebe6', 51021), 1.4, 1.4), roughness: 0.93 });
+    const mHisCeil = M({ color: 0xeeeeea, roughness: 0.96 });
+    const mHisSkirt = M({ color: 0xd8d6d0, roughness: 0.6 });
+    const mVeneer = M({ color: 0x6a4a34, roughness: 0.5 });
+    const mGloss = M({ color: 0xf2f0ea, roughness: 0.25 });                          // his kitchen's fronts
+    const mStoneTop = M({ color: 0x3a3a3c, roughness: 0.28 });
+    const mGlassHis = M({ color: 0x9fb2c8, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide });
+    /* (R98: his corridor's floor tiled, as a Singapore block's corridors are: homogeneous 600 mm tiles, a cooler grey than his
+       flat's own porcelain, fine specks through them; it was carpet) */
+    const mCorrTile = M({ map: wPic(wTiles(512, 2, [178, 176, 168], '#77736b', 51031, 0.04, 90), 1.2, 1.2), roughness: 0.35 });
+    const mCorrWall = M({ map: wPic(wPaint('#d8cdb8', 51023), 1.4, 1.4), roughness: 0.92, emissive: 0x161208 });
+    const mCorrCeil = M({ map: wPic(wPaint('#efeee8', 51042, 60, 0.008), 1.4, 1.4), roughness: 0.95, emissive: 0x242422 });   // (R103: its ceiling white)
+    const mBathTile = M({ map: wPic(wTiles(256, 4, [232, 232, 228], '#b8b8b0', 51024, 0.03), 0.6, 0.6), roughness: 0.25, emissive: 0x3a3a36 });
+    const mAlu = M({ color: 0x9ea2a6, roughness: 0.4, metalness: 0.5 });
+    const mSlab = M({ color: 0x9a9890, roughness: 0.9 });                              // his block's own concrete
+    const solidXZ = (x0, z0, x1, z1, h = 2.2) => solidBox(Math.abs(x1 - x0), h, Math.abs(z1 - z0), (x0 + x1) / 2, h / 2, (z0 + z1) / 2);
+    const hisG = gD;
+    const tint = (hex, k = 1) => (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) { if (!mt || !mt.color) continue;
+      mt.color.multiply(new THREE.Color(hex)).multiplyScalar(k); } });
+    /* R110 (idea 9): HIS BEDROOM DOOR'S LEAF, made in code: a slab of the door's own width, height and thickness with a real
+       bevel round every edge (a rounded rectangle extruded, its edges bevelled 3.5 mm), dark red-brown wood with its grain
+       running up it (painted on a canvas from a seeded stream: the timber leaf's own colour, which the films were lit for),
+       a satin brass lever and rose on each face at the latch side with a keyhole under, and three hinges along the hinge edge.
+       Laid in the door's pivot (its hinge at the pivot, its width along the pivot's -z, its faces square to x) */
+    function codeDoorLeaf(w, h, t) {
+      const G = new THREE.Group(); G.name = 'his bedroom door (made in code, R110)';
+      const [c, x] = wCanvas(256, 1024), R = rng(51110);
+      x.fillStyle = '#682a1f'; x.fillRect(0, 0, 256, 1024);                     // (r110door2: at #4a1b15 it read near black beside the old leaf's maroon)
+      for (let i = 0; i < 150; i++) { const a = 0.05 + R() * 0.12, dark = R() < 0.55;
+        x.strokeStyle = dark ? 'rgba(36,9,6,' + a.toFixed(3) + ')' : 'rgba(156,78,56,' + a.toFixed(3) + ')'; x.lineWidth = 0.6 + R() * 2.2; x.beginPath();
+        let px = R() * 256; x.moveTo(px, 0); for (let y = 32; y <= 1024; y += 32) { px += (R() - 0.5) * 2.4; x.lineTo(px, y); } x.stroke(); }
+      for (let i = 0; i < 7; i++) { const cy = R() * 1024, cx = R() * 256, gr = x.createRadialGradient(cx, cy, 2, cx, cy, 40 + R() * 70);
+        gr.addColorStop(0, 'rgba(112,48,34,0.16)'); gr.addColorStop(1, 'rgba(112,48,34,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 1024); }
+      const woodTex = tex(done(THREE, c, true));
+      const mWood = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.55, metalness: 0 }); mats.push(mWood);
+      const mBrass = new THREE.MeshStandardMaterial({ color: 0xd6bd86, roughness: 0.42, metalness: 0.3 }); mats.push(mBrass);
+      const mHole = new THREE.MeshBasicMaterial({ color: 0x0c0806 }); mats.push(mHole);
+      /* the slab */
+      const r = 0.004, sh = new THREE.Shape();
+      sh.moveTo(-w / 2 + r, 0); sh.lineTo(w / 2 - r, 0); sh.quadraticCurveTo(w / 2, 0, w / 2, r); sh.lineTo(w / 2, h - r); sh.quadraticCurveTo(w / 2, h, w / 2 - r, h);
+      sh.lineTo(-w / 2 + r, h); sh.quadraticCurveTo(-w / 2, h, -w / 2, h - r); sh.lineTo(-w / 2, r); sh.quadraticCurveTo(-w / 2, 0, -w / 2 + r, 0);
+      const bev = 0.0035, sg = new THREE.ExtrudeGeometry(sh, { depth: t - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 3 });
+      sg.translate(0, 0, -(t - 2 * bev) / 2);
+      { const uv = sg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / w + 0.5, uv.getY(i) / h); uv.needsUpdate = true; }
+      owned.push(sg); G.add(new THREE.Mesh(sg, mWood));
+      /* the lever, its rose and its keyhole, on each face, 6.5 cm in from the latch edge (+x), the lever toward the hinge */
+      const rose = new THREE.CylinderGeometry(0.026, 0.026, 0.008, 24); rose.rotateX(Math.PI / 2);
+      const neck = new THREE.CylinderGeometry(0.008, 0.009, 0.05, 12); neck.rotateX(Math.PI / 2);
+      const lever = new THREE.BoxGeometry(0.12, 0.016, 0.016), esc = new THREE.CylinderGeometry(0.016, 0.016, 0.006, 20); esc.rotateX(Math.PI / 2);
+      const hole = new THREE.BoxGeometry(0.005, 0.016, 0.002); owned.push(rose, neck, lever, esc, hole);
+      for (const sd of [1, -1]) {
+        const fz = sd * (t / 2), hx = w / 2 - 0.065;
+        const a = new THREE.Mesh(rose, mBrass); a.position.set(hx, 1.0, fz + sd * 0.004); G.add(a);
+        const n = new THREE.Mesh(neck, mBrass); n.position.set(hx, 1.0, fz + sd * 0.029); G.add(n);
+        const l = new THREE.Mesh(lever, mBrass); l.position.set(hx - 0.055, 1.0, fz + sd * 0.054); G.add(l);
+        const e = new THREE.Mesh(esc, mBrass); e.position.set(hx, 0.9, fz + sd * 0.003); G.add(e);
+        const k = new THREE.Mesh(hole, mHole); k.position.set(hx, 0.9, fz + sd * 0.0065); G.add(k);
+      }
+      /* the three hinges on the hinge edge (-x): a leaf on the edge and its knuckle */
+      const knuckle = new THREE.CylinderGeometry(0.0075, 0.0075, 0.09, 14), plate = new THREE.BoxGeometry(0.0025, 0.09, 0.026); owned.push(knuckle, plate);
+      for (const y of [0.24, 1.0, 1.78]) {
+        const p = new THREE.Mesh(plate, mBrass); p.position.set(-w / 2 - 0.0012, y, t / 2 - 0.016); G.add(p);
+        const kn = new THREE.Mesh(knuckle, mBrass); kn.position.set(-w / 2 - 0.006, y, t / 2 - 0.002); G.add(kn);
+      }
+      G.traverse(q => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = false; } });
+      /* (its width along the pivot's -z from the hinge, its faces square to the pivot's x: turned a quarter about up) */
+      G.rotation.y = Math.PI / 2; G.position.set(0, 0.008, -w / 2 - 0.003);
+      return G;
+    }
+    /* (R97, 2 Dec 2026: "When grandmaster passes the holy water for the player's altar once the blessing was done, that bottle is
+       empty. It should be filled with water."): THE WATER IN THE BOTTLE, wherever the bottle is seen (on the cloth, floating up
+       to him, carried home, on his altar through the night and the endings). Turned from the glass's own outline: its
+       widest reach at each of `bands` heights, less the glass's `wall`, from its thick `foot` up to its shoulder (the first
+       height whose reach falls under `fill` of the body's), flat on top. Its material is the glass's own, copied (the same
+       program: nothing new built on screen), pale water-blue and clearer, drawn before the glass so the glass lies over it */
+    const BOTTLEWATER = { bands: 40, wall: 0.06, foot: 0.1, fill: 0.86, color: 0x9ec3cb, opacity: 0.5 };
+    function bottleWater(m) {
+      let glass = null; m.traverse(q => { if (!glass && q.isMesh && [].concat(q.material).some(mt => mt && /glass/i.test(mt.name || ''))) glass = q; });
+      if (!glass || glass.userData.water || !glass.geometry.attributes.position) return;
+      const P = glass.geometry.attributes.position, B = BOTTLEWATER, n = B.bands;
+      let y0 = Infinity, y1 = -Infinity; for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const dy = (y1 - y0) / n, rad = new Float32Array(n);
+      for (let i = 0; i < P.count; i++) { const k = Math.min(n - 1, Math.floor((P.getY(i) - y0) / dy)); rad[k] = Math.max(rad[k], Math.hypot(P.getX(i), P.getZ(i))); }
+      for (let k = 0; k < n; k++) if (!(rad[k] > 0)) rad[k] = Math.max(rad[k - 1] || 0, rad[k + 1] || 0);   // (a band with no point takes its neighbours')
+      let body = 0; for (let k = 0; k < n; k++) body = Math.max(body, rad[k]);
+      let top = n - 1; for (let k = Math.floor(n * 0.3); k < n; k++) if (rad[k] < B.fill * body) { top = k - 1; break; }
+      const pts = [new THREE.Vector2(0, y0 + B.foot)];
+      for (let k = 0; k <= top; k++) { const y = y0 + (k + 0.5) * dy; if (y > y0 + B.foot) pts.push(new THREE.Vector2(Math.max(0.001, rad[k] - B.wall), y)); }
+      pts.push(new THREE.Vector2(0, y0 + (top + 0.5) * dy));
+      const gm = [].concat(glass.material).find(mt => mt && /glass/i.test(mt.name || ''));
+      const mat = gm.clone(); mat.name = 'holy water'; mat.color.set(B.color); mat.opacity = B.opacity; mat.transparent = true; mat.depthWrite = false;
+      const geo = new THREE.LatheGeometry(pts, 32); mats.push(mat); owned.push(geo);
+      const w = new THREE.Mesh(geo, mat); w.name = 'the holy water in the bottle'; w.renderOrder = (glass.renderOrder || 0) - 1;
+      glass.add(w); glass.userData.water = true;
+    }
+    /* ================================================================ HIS HOME (the plan's 5.4): a high-floor condominium
+       flat at night and at dawn. New on purpose: episode 3 chapter 5's night was his HDB bedroom, and this must not look
+       like it */
     {
-      const F = WORLD_AT.flat;
-      floor(mPave, F.x - 4, F.z - 5, F.x + 4, F.z + 5, 0);
-      boxW(mWallWhite, F.x - 4.06, 1.35, F.z, 0.12, 2.7, 10, 4); boxW(mWallWhite, F.x + 4.06, 1.35, F.z, 0.12, 2.7, 10, 8);
-      boxW(mWallWhite, F.x, 1.35, F.z + 5.06, 8, 2.7, 0.12, 2);
-      flush(gD);
+      const H = FLAT.ceil;
+      /* the floors: large porcelain tiles through the flat, the bathroom's own tiles, the corridor's carpet, the balcony */
+      floor(mPorcelain, LIV.x0, LIV.z0, LIV.x1, LIV.z1, 0);
+      floor(mPorcelain, PASS.x0, PASS.z0, PASS.x1, PASS.z1, 0);
+      floor(mPorcelain, BED.x0, BED.z0, BED.x1, BED.z1, 0);
+      floor(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 0);
+      floor(mCorrTile, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 0);
+      floor(mPorcelain, BALC.x0, BALC.z0, BALC.x1, BALC.z1, -0.05);
+      /* THE DOORWAYS' FLOORS (R84, Chad: "Yes fix the doorways"): each room's floor stopped at its wall, so where a doorway
+         is cut through the wall its thickness had no floor under it, the night's navy showing through
+         (tools/probes/floorgap.mjs found three strips: the front door's 12 cm, the bathroom door's 12 cm, and 6 cm under the
+         balcony's glass the whole width of the room). Each is the room's own tiles carried through the doorway (laid by
+         the world's metres, so the joints run on), edge to edge with the floors beside it, never over them (no shared
+         plane): his tiles to the corridor's carpet, the bathroom's tiles to the bedroom's, and his tiles to the balcony's
+         edge, its 5 cm drop to the balcony faced down to under the balcony's floor. (A dark granite threshold was tried
+         first: at night it read as the same black gap, photographed from the bedroom and the balcony) */
+      floor(mPorcelain, HX - 4.2, CORR.z1, HX - 3.4, LIV.z0, 0);
+      floor(mBathTile, HX + 5.1, BATH.z1, HX + 5.8, BED.z0, 0);
+      boxW(mPorcelain, (BALC.x0 + BALC.x1) / 2, -0.1, (LIV.z1 + BALC.z0) / 2, BALC.x1 - BALC.x0, 0.2, BALC.z0 - LIV.z1, 1 | 16);
+      /* the ceilings */
+      for (const R of [LIV, PASS, BED]) ceilQ(mHisCeil, R.x0, R.z0, R.x1, R.z1, H);
+      ceilQ(mBathTile, BATH.x0, BATH.z0, BATH.x1, BATH.z1, 2.4);
+      ceilQ(mCorrCeil, CORR.x0, CORR.z0, CORR.x1, CORR.z1, 2.6);
+      ceilQ(mSlab, BALC.x0, BALC.z0, BALC.x1, BALC.z1, H);
+      /* THE LIVING ROOM'S WALLS: -x (the altar's), -z with his front door (x -4.2..-3.4) and the kitchen along it, +x with
+         the passage's opening (z 0.2..1.8); the glass on +z is below */
+      wallRun(mHisWall, 'z', LIV.x0 - 0.075, 0.15, LIV.z0 - 0.15, LIV.z1, 0, H, [], { sides: 1 });
+      wallRun(mHisWall, 'x', LIV.z0 - 0.075, 0.15, LIV.x0 - 0.15, LIV.x1 + 0.15, 0, H, [{ a0: HX - 4.2, a1: HX - 3.4, y0: 0, y1: 2.12 }], { sides: 3, mat2: mCorrWall });
+      wallRun(mHisWall, 'z', LIV.x1 + 0.075, 0.15, LIV.z0 - 0.15, LIV.z1, 0, H, [{ a0: PASS.z0, a1: PASS.z1, y0: 0, y1: 2.3 }], { sides: 2 });
+      /* the passage's walls, the bedroom's: -x with its door (z 0.75..1.65), -z to the bathroom (its door x 5.1..5.8,
+         open on the light), +x the bed's wall */
+      wallRun(mHisWall, 'x', PASS.z0 - 0.075, 0.15, PASS.x0, PASS.x1, 0, H, [], { sides: 1 });
+      wallRun(mHisWall, 'x', PASS.z1 + 0.075, 0.15, PASS.x0, PASS.x1, 0, H, [], { sides: 2 });
+      wallRun(mHisWall, 'z', BED.x0 - 0.075, 0.15, BED.z0 - 0.15, BED.z1, 0, H, [{ a0: 0.75, a1: 1.65, y0: 0, y1: 2.12 }], { sides: 3 });
+      wallRun(mHisWall, 'x', BED.z0 - 0.075, 0.15, BED.x0 - 0.15, BED.x1 + 0.15, 0, H, [{ a0: HX + 5.1, a1: HX + 5.8, y0: 0, y1: 2.12 }], { sides: 3, mat2: mBathTile });
+      wallRun(mHisWall, 'z', BED.x1 + 0.075, 0.15, BED.z0 - 0.15, BED.z1, 0, H, [], { sides: 2 });
+      wallRun(mBathTile, 'z', BATH.x0 - 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 1 });
+      wallRun(mBathTile, 'z', BATH.x1 + 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 2 });
+      wallRun(mBathTile, 'x', BATH.z0 - 0.075, 0.15, BATH.x0, BATH.x1, 0, H, [], { sides: 1 });
+      /* THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower scene to actually look like he is taking a shower"): its glass
+         screen (moved from x 5.0, which left a stall 0.6 m wide, to SHOWER.x1), on a chrome channel at its foot and a bar to the
+         wall at its top; a chrome RAIN HEAD on its arm from the side wall, its face of nozzles; the MIXER on the side wall
+         under it; a LINEAR DRAIN along the back wall's foot; a chrome shelf in the back corner with his two bottles. Each made
+         in code (R13: a few clean shapes, their own surfaces) */
+      boxW(mGlassHis, SHOWER.x1, 1.0, (SHOWER.z0 + SHOWER.z1) / 2, 0.01, 2.0, SHOWER.z1 - SHOWER.z0, 4 | 8);              // the shower's glass
+      { const mChr = M({ color: 0xe0e4e6, roughness: 0.16, metalness: 0.35, emissive: 0x1c1e20 }), [hx, hy, hz] = SHOWER.head;
+        const disc = (mat, x, y, z, r, h, n = 32) => geo(mat, new THREE.CylinderGeometry(r, r, h, n, 1, false), _gm.makeTranslation(x, y, z));
+        boxW(mChr, SHOWER.x1, 0.012, (SHOWER.z0 + SHOWER.z1) / 2, 0.03, 0.024, SHOWER.z1 - SHOWER.z0, 63);           // its foot's channel
+        bar(mChr, [SHOWER.x1, 2.0, SHOWER.z1 - 0.02], [SHOWER.x0, 2.0, SHOWER.z1 - 0.02], 0.009, 10);               // its stay to the wall
+        /* the rain head: its arm out of the side wall, the drop to the head, the head's chrome rim and its face of nozzles */
+        geo(mChr, new THREE.CylinderGeometry(0.032, 0.032, 0.012, 24, 1, false), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(SHOWER.x0 + 0.006, 2.24, hz));   // (its wall flange)
+        bar(mChr, [SHOWER.x0, 2.24, hz], [hx, 2.24, hz], 0.011, 12); bar(mChr, [hx, 2.24, hz], [hx, hy + 0.008, hz], 0.009, 10);
+        disc(mChr, hx, hy, hz, SHOWER.r, 0.014, 48);
+        const tN = (() => { const [c, x] = wCanvas(256, 256); x.fillStyle = '#b8bcbe'; x.fillRect(0, 0, 256, 256);
+          x.fillStyle = '#2c3034'; for (let r = 18; r < 118; r += 13) { const n = Math.round(2 * Math.PI * r / 15); for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + r;
+            x.beginPath(); x.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 2.6, 0, Math.PI * 2); x.fill(); } }
+          return tex(done(THREE, c, false)); })();
+        const mFace = M({ map: tN, roughness: 0.3, metalness: 0.3, emissive: 0x151617 });
+        const face = new THREE.Mesh(new THREE.CircleGeometry(SHOWER.r * 0.93, 48), mFace); face.rotation.x = Math.PI / 2; face.position.set(hx, hy - 0.0075, hz); hisG.add(face); owned.push(face.geometry);
+        /* the mixer on the side wall under it: its round plate and its lever */
+        geo(mChr, new THREE.CylinderGeometry(0.072, 0.072, 0.012, 32, 1, false), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(SHOWER.x0 + 0.006, 1.1, hz));
+        disc(mChr, SHOWER.x0 + 0.03, 1.1, hz, 0.02, 0.03, 16); boxW(mChr, SHOWER.x0 + 0.05, 1.1, hz + 0.05, 0.022, 0.02, 0.11, 63);
+        /* the linear drain along the back wall's foot: its stainless frame and its slotted grate */
+        boxW(mChr, (SHOWER.x0 + SHOWER.x1) / 2, 0.002, SHOWER.z0 + 0.07, 0.7, 0.004, 0.07, 16);
+        const tG = (() => { const [c, x] = wCanvas(256, 32); x.fillStyle = '#a8acae'; x.fillRect(0, 0, 256, 32); x.fillStyle = '#1c1e20'; for (let i = 6; i < 250; i += 9) x.fillRect(i, 8, 4, 16); return tex(done(THREE, c, false)); })();
+        const mGr = M({ map: tG, roughness: 0.3, metalness: 0.3 });
+        const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.05), mGr); gr.rotation.x = -Math.PI / 2; gr.position.set((SHOWER.x0 + SHOWER.x1) / 2, 0.0045, SHOWER.z0 + 0.07); hisG.add(gr); owned.push(gr.geometry);
+        /* a chrome shelf in the back corner, and his two bottles on it (a white one, a teal one, each its cap) */
+        { const mFr = M({ color: 0xdfe6ea, roughness: 0.25, transparent: true, opacity: 0.55, depthWrite: false });
+          boxW(mFr, SHOWER.x0 + 0.2, 1.15, SHOWER.z0 + 0.065, 0.32, 0.008, 0.11, 63);
+          bar(mChr, [SHOWER.x0 + 0.04, 1.162, SHOWER.z0 + 0.118], [SHOWER.x0 + 0.36, 1.162, SHOWER.z0 + 0.118], 0.005, 8);
+          for (const x of [SHOWER.x0 + 0.06, SHOWER.x0 + 0.34]) bar(mChr, [x, 1.145, SHOWER.z0 + 0.004], [x, 1.145, SHOWER.z0 + 0.118], 0.005, 8); }
+        const label = (bg, ink, seed) => { const [c, x] = wCanvas(128, 128), r = rng(seed); x.fillStyle = bg; x.fillRect(0, 0, 128, 128);
+          x.fillStyle = ink; x.fillRect(14, 22, 60, 12); for (let i = 0; i < 5; i++) x.fillRect(14, 50 + i * 12, 40 + r() * 50, 4); x.fillRect(14, 112, 100, 2); return tex(done(THREE, c, false)); };
+        const bottle = (mat, cap, lab, x, z, h) => { const pts = []; for (const [r, y] of [[0, 0], [0.028, 0], [0.031, 0.006], [0.031, h * 0.72], [0.026, h * 0.86], [0.012, h * 0.93], [0.012, h], [0, h]]) pts.push(new THREE.Vector2(r, y));
+          geo(mat, new THREE.LatheGeometry(pts, 20), _gm.makeTranslation(x, 1.155, z)); disc(cap, x, 1.155 + h + 0.015, z, 0.016, 0.03, 16);
+          geo(lab, new THREE.CylinderGeometry(0.0314, 0.0314, h * 0.42, 20, 1, true, -1.2, 2.4), _gm.makeTranslation(x, 1.155 + h * 0.36, z)); };
+        const mB1 = M({ color: 0xeeeeea, roughness: 0.45 }), mB2 = M({ color: 0x2f8f8a, roughness: 0.4 }), mCap = M({ color: 0x1c1c1c, roughness: 0.5 });
+        const mL1 = M({ map: label('#f6f4ee', '#3a5a7a', 51094), roughness: 0.4 }), mL2 = M({ map: label('#e8f2ee', '#1e5c58', 51095), roughness: 0.4 });
+        bottle(mB1, mCap, mL1, SHOWER.x0 + 0.11, SHOWER.z0 + 0.06, 0.19); bottle(mB2, mB1, mL2, SHOWER.x0 + 0.24, SHOWER.z0 + 0.065, 0.16);
+        /* the bathroom's light: its ceiling's downlight, its spill on the shower's walls (look 'bath': on with bathLight) */
+        disc(mChr, HX + 5.4, 2.395, -1.8, 0.06, 0.01, 24);
+        glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');
+        pool(SHOWER.x0 + 0.004, 1.5, (SHOWER.z0 + SHOWER.z1) / 2, 1.0, 1.6, 0xffeedd, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'bath' });
+        pool((SHOWER.x0 + SHOWER.x1) / 2, 1.4, SHOWER.z0 + 0.004, 0.85, 1.8, 0xffeedd, 0.14, { rx: 0, parent: hisG, look: 'bath' });
+        pool((SHOWER.x0 + SHOWER.x1) / 2, 0.006, (SHOWER.z0 + SHOWER.z1) / 2, 0.8, 0.95, 0xffeedd, 0.18, { parent: hisG, look: 'bath' }); }
+      /* the skirting */
+      /* (R84: the -z wall's skirting stops at his front door's jambs, x -4.25 and -3.35: it ran on across the doorway, a
+         white board 8 cm high in front of the door's foot, photographed from his living room) */
+      for (const [a, b] of [[LIV.x0, HX - 4.25], [HX - 3.35, LIV.x1]]) boxW(mHisSkirt, (a + b) / 2, 0.04, LIV.z0 + 0.006, b - a, 0.08, 0.012, 1);
+      boxW(mHisSkirt, LIV.x0 + 0.006, 0.04, 0, 0.012, 0.08, LIV.z1 - LIV.z0, 4);
+      /* THE KITCHEN COUNTER along the -z wall (x -0.5..2.9): gloss fronts, a dark stone top, a sink and its tap, a built-in
+         oven with its clock (ending B reads 3:41 on it: `ovenClock`), the drawer the pills are in (ending C), the wall
+         cabinets; a tall cabinet at its end (the fridge built in) */
+      const KX0 = HX - 0.5, KX1 = HX + 2.3, KZ = LIV.z0 + 0.31;
+      boxW(mGloss, (KX0 + KX1) / 2, 0.44, KZ, KX1 - KX0, 0.88, 0.6, 1 | 4 | 8);
+      boxW(mStoneTop, (KX0 + KX1) / 2, 0.9, KZ, KX1 - KX0 + 0.02, 0.04, 0.64, 63);
+      /* the fronts' joints at the doors' own edges: the drawer's front x -0.2..0.4 over its cupboard door, the oven's x 1.45..2.05
+         (30 Nov, PLAY: on the old 0.6 m grid a joint ran down through the middle of the drawer's pull, a cross on the front) */
+      for (const x of [-0.2, 0.4, 1.0, 1.45, 2.05]) boxW(mAlu, HX + x, 0.44, KZ + 0.302, 0.006, 0.82, 0.004, 1);
+      /* the drawer's pull (ending C's drawer, its front x -0.2..0.4, y 0.7..0.86) and the joint under the drawer */
+      boxW(mAlu, HX + 0.1, 0.78, KZ + 0.302, 0.4, 0.012, 0.004, 1);
+      boxW(mAlu, HX + 0.1, 0.7, KZ + 0.302, 0.6, 0.006, 0.004, 1);
+      boxW(mSteelSink, HX + 0.95, 0.925, KZ, 0.55, 0.01, 0.4, 16);
+      bar(mAlu, [HX + 0.95, 0.92, KZ - 0.24], [HX + 0.95, 1.2, KZ - 0.24], 0.012);
+      bar(mAlu, [HX + 0.95, 1.2, KZ - 0.24], [HX + 0.95, 1.2, KZ - 0.06], 0.012);
+      boxW(mStoneTop, HX + 1.75, 0.5, KZ + 0.3, 0.58, 0.58, 0.01, 1);                          // the oven's glass door
+      boxW(mGloss, (KX0 + KX1) / 2, 1.95, LIV.z0 + 0.18, KX1 - KX0, 0.7, 0.34, 1 | 4 | 8 | 32);
+      boxW(mGloss, HX + 2.62, 1.2, KZ, 0.62, 2.4, 0.6, 1 | 4 | 8 | 16);
+      boxW(mAlu, HX + 2.36, 1.2, KZ + 0.302, 0.012, 0.5, 0.004, 1);
+      solidXZ(KX0 - 0.02, LIV.z0, HX + 2.95, LIV.z0 + 0.62, 1.4);
+      /* HIS GLASS on +z: floor-to-ceiling panes in aluminium, the sliding door to the balcony (x -0.7..0.8, its moving
+         panel the -x one: `balconyDoor`), the bedroom's glass the same */
+      for (const [x0, x1] of [[LIV.x0, LIV.x1], [BED.x0, BED.x1]]) {
+        boxW(mAlu, (x0 + x1) / 2, 0.03, LIV.z1, x1 - x0, 0.06, 0.12, 63); boxW(mAlu, (x0 + x1) / 2, H - 0.03, LIV.z1, x1 - x0, 0.06, 0.12, 63);
+        for (let x = x0; x <= x1 + 1e-6; x += (x1 - x0) / Math.round((x1 - x0) / 1.25)) boxW(mAlu, x, H / 2, LIV.z1, 0.06, H, 0.1, 63);
+      }
+      boxW(mHisWall, (LIV.x1 + BED.x0) / 2, H / 2, LIV.z1 - 0.075 + 0.075, BED.x0 - LIV.x1, H, 0.3, 1 | 16);   // the wall between his two glass walls (the passage's end)
+      /* the balcony: its slab's edge, the glass balustrade and its rail, the slab's soffit seen from below by nobody */
+      /* (R83: the slab's edge stood with its top in the balcony's tiled floor, y -0.05, along its last 6 cm at the
+         balustrade's foot, grey and tile fighting there (coplanar.mjs): it lies 3 mm lower now, under the tiles) */
+      boxW(mSlab, (BALC.x0 + BALC.x1) / 2, -0.2 - 0.003, BALC.z1, BALC.x1 - BALC.x0, 0.3, 0.12, 63);
+      boxW(mAlu, (BALC.x0 + BALC.x1) / 2, BALC.rail, BALC.z1 - 0.04, BALC.x1 - BALC.x0, 0.05, 0.06, 63);
+      boxW(mGlassHis, (BALC.x0 + BALC.x1) / 2, BALC.rail / 2, BALC.z1 - 0.04, BALC.x1 - BALC.x0, BALC.rail - 0.05, 0.01, 1 | 2);
+      wallRun(mCorrWall, 'x', LIV.z0 - 0.075, 0.15, CORR.x0, LIV.x0 - 0.15, 0, 2.6, [], { solid: false, sides: 2 });   // the corridor's near wall past his flat
+      for (const x of [BALC.x0, BALC.x1]) boxW(mSlab, x, H / 2, (BALC.z0 + BALC.z1) / 2, 0.25, H + 0.3, BALC.z1 - BALC.z0 + 0.12, 63);
+      solidXZ(LIV.x0, LIV.z1 - 0.06, BED.x1, LIV.z1 + 0.06, 2.6);                            // the glass is solid in play (ending D's door is a film's)
+      /* THE CORRIDOR: the carpet, its walls, the window at its end over the city, his neighbours' doors (models) */
+      wallRun(mCorrWall, 'x', CORR.z0 - 0.075, 0.15, CORR.x0, CORR.x1, 0, 2.6, [], { solid: false, sides: 1 });
+      wallRun(mCorrWall, 'z', CORR.x1 + 0.075, 0.15, CORR.z0, CORR.z1, 0, 2.6, [], { solid: false, sides: 2 });
+      wallRun(mCorrWall, 'z', CORR.x0 - 0.075, 0.15, CORR.z0, CORR.z1, 0, 2.6, [{ a0: CORR.z0 + 0.3, a1: CORR.z1 - 0.3, y0: 0.8, y1: 2.3 }], { solid: false, sides: 1 });
+      quad(mGlassHis, [CORR.x0 - 0.075, 0.8, CORR.z0 + 0.3], [CORR.x0 - 0.075, 0.8, CORR.z1 - 0.3], [CORR.x0 - 0.075, 2.3, CORR.z1 - 0.3], [CORR.x0 - 0.075, 2.3, CORR.z0 + 0.3]);
+      /* (R83: the head's underside lay in the door opening's white soffit, y 2.12, for the 2 cm it reaches into the wall,
+         veneer and plaster fighting there seen from the corridor (coplanar.mjs): it sits 3 mm lower now, its underside
+         over the soffit and 3 mm down into its jambs' tops, so no gap opens over them) */
+      boxW(mVeneer, HX - 3.8, 2.16 - 0.003, LIV.z0 - 0.15, 0.92, 0.08, 0.04, 63);           // his door's head
+      /* the keycard reader beside it (R103: a reader, not a block: a slim dark housing, its black glass face with the
+         contactless mark and a small green lamp) */
+      { const mH = M({ color: 0x24272a, roughness: 0.35, metalness: 0.3 });
+        boxW(mH, HX - 3.32, 1.05, LIV.z0 - 0.16, 0.06, 0.12, 0.02, 63);
+        const [c, x] = wCanvas(64, 128); x.fillStyle = '#0c0e10'; x.fillRect(0, 0, 64, 128);
+        x.strokeStyle = 'rgba(220,230,240,0.85)'; x.lineWidth = 3; for (const r of [8, 15, 22]) { x.beginPath(); x.arc(22, 56, r, -0.75, 0.75); x.stroke(); }
+        x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(4, 4, 56, 30);
+        const mF = B({ map: tex(done(THREE, c, false)) }), q = new THREE.Mesh(new THREE.PlaneGeometry(0.052, 0.104), mF);
+        q.position.set(HX - 3.32, 1.05, LIV.z0 - 0.1705); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry);
+        glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, hisG, 'corr'); }
+      for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
+      boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
+      /* HIS BLOCK'S FACE round his windows (the neighbours' balconies beside and over and under his, the tower's walls),
+         seen from his balcony and along his glass */
+      for (let k = -3; k <= 3; k++) {
+        const y = k * 3.0;
+        for (const [x0, x1] of [[HX - 16, HX - 4.85], [HX + 8.45, HX + 18], [BALC.x0, BALC.x1]]) {
+          if (k === 0 && x0 === BALC.x0) continue;
+          boxW(mSlab, (x0 + x1) / 2, y - 0.2, (BALC.z0 + BALC.z1) / 2, x1 - x0, 0.3, BALC.z1 - BALC.z0, 63);
+          boxW(mAlu, (x0 + x1) / 2, y + BALC.rail, BALC.z1 - 0.04, x1 - x0, 0.05, 0.06, 63);
+          boxW(mGlassHis, (x0 + x1) / 2, y + BALC.rail / 2, BALC.z1 - 0.04, x1 - x0, BALC.rail - 0.05, 0.01, 1);
+          if (k !== 0) boxW(mDarkRoom, (x0 + x1) / 2, y + 1.4, LIV.z1 + 0.02, x1 - x0, 2.8, 0.02, 1);
+        }
+        if (k !== 0) boxW(mDarkRoom, (BED.x0 + BED.x1) / 2, y + 1.4, LIV.z1 + 0.02, BED.x1 - BED.x0, 2.8, 0.02, 1);
+      }
+      /* (R83, 1 Dec 2026: "There is also a flickering texture back in the player's own room scene". These two walls of his
+         block start a metre inside his glass, and each one's room-side face lay in his own wall's face there, z 1.5 to 2.5:
+         at x -4.6 in the living room past the altar, and at x 8.2 at his bed's head behind the bedside stool and its clock,
+         the concrete's grey and the white paint fighting over 2.8 m² each (coplanar.mjs). Each face stands 3 mm back inside
+         his wall now, v19.3's law; its outer face is where it was) */
+      boxW(mSlab, HX - 4.75 - 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63); boxW(mSlab, HX + 8.35 + 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63);
+      /* R103 (Chad, 2 Dec 2026: "For the cutscene back at the player's apartment, improve the look of the corridor, its still
+         too basic and plain"). A Singapore residential corridor at night, as the real kind of place is (v24.22), every piece
+         made in code (R13: a few clean shapes each, never a block of colour: each has its own texture and its proud edges):
+         THE WALLS two-toned as such corridors are, a warm grey dado to 1.05 m under a slim aluminium rail, the cream paint
+         over it, a dark tile skirting at the foot; each FRONT DOOR set in a timber-laminate surround with its unit number on
+         a brushed-steel plate and a coir mat before it; THE STAIR'S FIRE DOOR near the window end, grey enamel, its wired
+         vision panel and push bar, a KEEP CLOSED notice, and the green EXIT sign lit over it; a red HOSE REEL cabinet and
+         an extinguisher on the far wall; the electrical RISER's louvred steel doors across from his own door; a white
+         CEILING with its smoke detectors, sprinkler heads and a camera dome; the WINDOW at the end framed in dark
+         aluminium (a mullion, a transom, a stone sill); and the light bars' long reflections on the polished floor (painted,
+         look 'corr'). Nothing here is walked into: every piece stands on a wall or lies on the floor */
+      {
+        const NW = LIV.z0 - 0.15, FW = CORR.z0;                       // the near wall's corridor face (his flat's), the far wall's
+        const zc = (CORR.z0 + CORR.z1) / 2;
+        const art = (w, h, draw) => { const [c, x] = wCanvas(w, h); draw(x, w, h); return tex(done(THREE, c, false)); };
+        const mDado = M({ map: wPic(wPaint('#b4a894', 51041, 120, 0.014), 1.4, 1.4), roughness: 0.82, emissive: 0x100d08 });
+        const mSkirtT = M({ map: wPic(wTiles(256, 1, [72, 70, 66], '#3a3936', 51043, 0.06, 30), 0.6, 0.1), roughness: 0.35 });
+        const mRail = M({ color: 0xb8bcbf, roughness: 0.35, metalness: 0.55 });
+        /* timber laminate, its grain upright: a warm teak, each strip its own shade, the grain's fine lines drawn along it */
+        const grain = (() => { const [c, x] = wCanvas(256, 512), r = rng(51044);
+          x.fillStyle = '#7a5638'; x.fillRect(0, 0, 256, 512);
+          for (let s = 0; s < 8; s++) { const k = 0.9 + r() * 0.18; x.fillStyle = `rgba(${(122 * k) | 0},${(86 * k) | 0},${(56 * k) | 0},0.55)`; x.fillRect(s * 32, 0, 32, 512);
+            x.fillStyle = 'rgba(40,24,14,0.35)'; x.fillRect(s * 32, 0, 1, 512); }
+          for (let g = 0; g < 260; g++) { const gx = r() * 256, a = 0.05 + r() * 0.12, wv = 1 + r() * 3; x.strokeStyle = `rgba(52,32,18,${a})`; x.lineWidth = 0.6 + r();
+            x.beginPath(); x.moveTo(gx, 0); for (let y = 0; y <= 512; y += 32) x.lineTo(gx + Math.sin(y / 70 + g) * wv, y); x.stroke(); }
+          return c; })();
+        const mLam = M({ map: wPic(grain, 0.64, 1.28), roughness: 0.55 });
+        /* a front door's surround (its two sides and its head, 2 mm proud of the wall) and its unit plate; f +1 a wall facing +z */
+        const surround = (x, Z, f, half, plate, side) => {
+          const zp = Z + f * 0.002, faces = f > 0 ? 1 : 2;
+          for (const s of [-1, 1]) boxW(mLam, x + s * (half + 0.16), 1.17, zp - f * 0.001, 0.32, 2.34, 0.002, faces);
+          boxW(mLam, x, 2.27, zp - f * 0.001, 2 * half, 0.14, 0.002, faces);
+          const tP = art(256, 112, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#d6d6d2'); g.addColorStop(1, '#a9aaa6'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+            for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${0.05 + (i % 3) * 0.03})`; c.fillRect(0, (i * 37) % h, w, 1); }
+            c.strokeStyle = '#7a7b78'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+            c.fillStyle = '#1b1c1e'; c.font = 'bold 64px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(plate, w / 2, h / 2 + 3); });
+          const mP = M({ map: tP, roughness: 0.4, metalness: 0.3 });
+          const px = x + side * (half + 0.16), pz = zp + f * 0.004;
+          const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.07), mP); q.position.set(px, 1.58, pz); q.rotation.y = f > 0 ? 0 : Math.PI; hisG.add(q); owned.push(q.geometry);
+        };
+        /* the two neighbours' doors on the far wall (their models stand 4 cm off it), his own on the near wall (its jambs at
+           -4.25 and -3.35, the reader at -3.32: its surround starts past the reader) */
+        surround(HX - 6.8, FW, 1, 0.56, '#21-06', -1);
+        surround(HX + 1.8, FW, 1, 0.56, '#21-04', 1);
+        { const zp = NW - 0.002; for (const [a, b] of [[HX - 4.62, HX - 4.28], [HX - 3.26, HX - 2.94]]) boxW(mLam, (a + b) / 2, 1.17, zp + 0.001, b - a, 2.34, 0.002, 2);
+          boxW(mLam, HX - 3.8, 2.27, zp + 0.001, 0.94, 0.14, 0.002, 2); }
+        { const tP = art(256, 112, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#d6d6d2'); g.addColorStop(1, '#a9aaa6'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+            for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${0.05 + (i % 3) * 0.03})`; c.fillRect(0, (i * 37) % h, w, 1); }
+            c.strokeStyle = '#7a7b78'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+            c.fillStyle = '#1b1c1e'; c.font = 'bold 64px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('#21-05', w / 2, h / 2 + 3); });
+          const mP = M({ map: tP, roughness: 0.4, metalness: 0.3 });
+          const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.07), mP); q.position.set(HX - 4.45, 1.58, NW - 0.005); q.rotation.y = Math.PI; hisG.add(q); owned.push(q.geometry); }
+        /* THE TWO-TONED WALLS: the dado to 1.05 under its rail, the skirting at the foot; each run broken where a door's
+           surround or a door stands (the fire door, his door, the riser, the neighbours') */
+        const runs = (Z, f, cuts) => { const faces = f > 0 ? 1 : 2; let a = CORR.x0;
+          const piece = (a, b) => { if (b - a < 0.02) return; const cx = (a + b) / 2, w = b - a;
+            boxW(mDado, cx, 0.59, Z + f * 0.0015, w, 0.92, 0.002, faces);
+            boxW(mSkirtT, cx, 0.065, Z + f * 0.006, w, 0.13, 0.01, faces | 16);
+            boxW(mRail, cx, 1.06, Z + f * 0.008, w, 0.024, 0.014, faces | 16 | 32); };
+          for (const [c0, c1] of cuts.slice().sort((p, q) => p[0] - q[0])) { piece(a, c0); a = c1; }
+          piece(a, CORR.x1); };
+        runs(FW, 1, [[HX - 6.8 - 0.88, HX - 6.8 + 0.88], [HX + 1.8 - 0.88, HX + 1.8 + 0.88], [HX - 3.12, HX - 1.88]]);
+        runs(NW, -1, [[HX - 4.62, HX - 2.94], [HX - 9.06, HX - 7.94]]);
+        /* THE CEILING: white, its detectors (a squat white drum), sprinkler heads (a small chrome rose) and a camera dome */
+        const mWhite = M({ color: 0xf2f2ee, roughness: 0.6 });
+        const disc = (mat, x, y, z, r, h, n = 20) => geo(mat, new THREE.CylinderGeometry(r, r * 1.04, h, n, 1, false), _gm.makeTranslation(x, y, z));
+        for (const x of [HX - 7.0, HX - 4.4, HX - 1.8, HX + 0.8]) { disc(mWhite, x, 2.585, zc + 0.25, 0.055, 0.03); disc(mWhite, x, 2.566, zc + 0.25, 0.045, 0.012); }
+        for (const x of [HX - 9.0, HX - 6.4, HX - 3.8, HX - 1.2, HX + 1.4]) { disc(mRail, x, 2.592, zc - 0.3, 0.018, 0.016, 12); disc(mRail, x, 2.578, zc - 0.3, 0.006, 0.014, 8); }
+        { const mDome = M({ color: 0x14171a, roughness: 0.12, metalness: 0.5 });
+          disc(mWhite, HX - 8.2, 2.582, CORR.z0 + 0.32, 0.085, 0.035);
+          geo(mDome, new THREE.SphereGeometry(0.062, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), _gm.makeTranslation(HX - 8.2, 2.565, CORR.z0 + 0.32)); }
+        /* THE STAIR'S FIRE DOOR on the near wall, its frame, its vision panel, its push bar and its notice */
+        { const x = HX - 8.5, Z = NW, mEn = M({ color: 0x868b8e, roughness: 0.42, metalness: 0.15 }), mFr = M({ color: 0x5a5f62, roughness: 0.5 });
+          const mVis = M({ color: 0x16202a, roughness: 0.08, metalness: 0.35 });
+          boxW(mEn, x, 1.04, Z - 0.022, 0.92, 2.08, 0.04, 2 | 4 | 8 | 16);
+          for (const s of [-1, 1]) boxW(mFr, x + s * 0.5, 1.07, Z - 0.026, 0.07, 2.14, 0.05, 2 | 4 | 8);
+          boxW(mFr, x, 2.165, Z - 0.026, 1.07, 0.07, 0.05, 2 | 16 | 32);
+          boxW(mFr, x + 0.24, 1.5, Z - 0.0435, 0.19, 0.66, 0.001, 2);              // (the leaf's face at Z - 0.042; its frame 2 mm out,
+          boxW(mVis, x + 0.24, 1.5, Z - 0.0455, 0.15, 0.62, 0.001, 2);             //  the wired glass 2 mm out again)
+          bar(mRail, [x - 0.36, 1.0, Z - 0.09], [x + 0.36, 1.0, Z - 0.09], 0.017, 10);
+          for (const s of [-1, 1]) bar(mRail, [x + s * 0.36, 1.0, Z - 0.09], [x + s * 0.36, 1.0, Z - 0.042], 0.012, 8);
+          const tN = art(256, 96, (c, w, h) => { c.fillStyle = '#c8211b'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.font = 'bold 30px Arial, Helvetica, sans-serif'; c.fillText('FIRE DOOR', w / 2, 32); c.font = 'bold 24px Arial, Helvetica, sans-serif'; c.fillText('KEEP CLOSED', w / 2, 68); });
+          const mN = M({ map: tN, roughness: 0.5 });
+          const qn = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.083), mN); qn.position.set(x - 0.16, 1.5, Z - 0.044); qn.rotation.y = Math.PI; hisG.add(qn); owned.push(qn.geometry);
+          /* the EXIT sign over it, lit: a white housing, its green face (a running figure and the word), its glow */
+          const tE = art(256, 96, (c, w, h) => { c.fillStyle = '#0f8a3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8fff0'; c.lineWidth = 5; c.strokeRect(5, 5, w - 10, h - 10);
+            c.fillStyle = '#f2fff6'; c.font = 'bold 54px Arial, Helvetica, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('EXIT', 104, h / 2 + 2);
+            c.save(); c.translate(56, h / 2); c.lineCap = 'round'; c.strokeStyle = '#f2fff6'; c.lineWidth = 7;
+            c.beginPath(); c.arc(6, -26, 7, 0, Math.PI * 2); c.fillStyle = '#f2fff6'; c.fill();
+            c.beginPath(); c.moveTo(2, -16); c.lineTo(-4, 6); c.lineTo(10, 26); c.moveTo(-4, 6); c.lineTo(-18, 22); c.moveTo(0, -10); c.lineTo(16, -2); c.moveTo(0, -10); c.lineTo(-16, -6); c.stroke(); c.restore(); });
+          const mE = new THREE.MeshBasicMaterial({ map: tE }); mats.push(mE);
+          boxW(mWhite, x, 2.33, Z - 0.03, 0.4, 0.16, 0.06, 2 | 4 | 8 | 16 | 32);
+          const qe = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.135), mE); qe.position.set(x, 2.33, Z - 0.0612); qe.rotation.y = Math.PI; hisG.add(qe); owned.push(qe.geometry);
+          glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, hisG, 'corr');
+          pool(x, 2.33, Z - 0.004, 1.3, 0.9, 0x40ff90, 0.08, { rx: 0, ry: Math.PI, parent: hisG, look: 'corr' }); }
+        /* THE HOSE REEL cabinet on the far wall, near the window end, the reel seen through its glass; an extinguisher by it */
+        { const x = HX - 8.62, Z = FW, mRed = M({ color: 0xb2231b, roughness: 0.4, metalness: 0.1 });
+          boxW(mRed, x, 1.42, Z + 0.08, 0.74, 0.96, 0.16, 1 | 4 | 8 | 16 | 32);
+          const tR = art(256, 320, (c, w, h) => { c.fillStyle = '#b2231b'; c.fillRect(0, 0, w, h);
+            c.fillStyle = '#ffffff'; c.font = 'bold 34px Arial, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('HOSE REEL', w / 2, 30);
+            c.fillStyle = '#2a0f0c'; c.fillRect(22, 58, w - 44, h - 80);
+            c.save(); c.translate(w / 2, 58 + (h - 80) / 2);
+            for (let r = 92; r > 30; r -= 7) { c.strokeStyle = r % 2 ? '#7a1712' : '#a11f17'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke(); }
+            c.fillStyle = '#c8c8c4'; c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fill(); c.fillStyle = '#6a6a66'; c.beginPath(); c.arc(0, 0, 9, 0, Math.PI * 2); c.fill(); c.restore();
+            const g = c.createLinearGradient(0, 58, w, h); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.45, 'rgba(255,255,255,0.16)'); g.addColorStop(0.55, 'rgba(255,255,255,0.0)');
+            c.fillStyle = g; c.fillRect(22, 58, w - 44, h - 80);
+            c.strokeStyle = '#7d1812'; c.lineWidth = 6; c.strokeRect(19, 55, w - 38, h - 74); });
+          const mRf = M({ map: tR, roughness: 0.35 });
+          const qr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.875), mRf); qr.position.set(x, 1.42, Z + 0.1615); hisG.add(qr); owned.push(qr.geometry);
+          const ex = x + 0.58, ez = Z + 0.13, mBlk = M({ color: 0x1a1a1a, roughness: 0.6 });
+          geo(mRed, new THREE.CylinderGeometry(0.075, 0.075, 0.44, 20, 1, false), _gm.makeTranslation(ex, 0.25, ez));
+          geo(mRed, new THREE.SphereGeometry(0.075, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), _gm.makeTranslation(ex, 0.47, ez));
+          disc(mBlk, ex, 0.565, ez, 0.022, 0.05, 12); boxW(mBlk, ex + 0.02, 0.6, ez, 0.12, 0.018, 0.03);
+          bar(mBlk, [ex - 0.03, 0.56, ez + 0.02], [ex - 0.09, 0.3, ez + 0.07], 0.009, 8);
+          const tL = art(128, 128, (c, w, h) => { c.fillStyle = '#f4f2ea'; c.fillRect(0, 0, w, h); c.fillStyle = '#b2231b'; c.fillRect(0, 0, w, 22);
+            c.fillStyle = '#222'; for (let i = 0; i < 6; i++) c.fillRect(12, 34 + i * 14, 70 + ((i * 29) % 34), 5); });
+          const mL = M({ map: tL, roughness: 0.6 });
+          geo(mL, new THREE.CylinderGeometry(0.0765, 0.0765, 0.16, 20, 1, true, -0.9, 1.8), _gm.makeTranslation(ex, 0.28, ez)); }
+        /* THE RISER: louvred steel doors on the far wall, across from his own */
+        { const x = HX - 2.5, Z = FW, mSt = M({ color: 0x7c8284, roughness: 0.45, metalness: 0.2 }), mFr = M({ color: 0x5a5f62, roughness: 0.5 });
+          const tLv = art(128, 256, (c, w, h) => { c.fillStyle = '#7c8284'; c.fillRect(0, 0, w, h); for (let y = 8; y < h - 8; y += 12) { c.fillStyle = '#4a4f52'; c.fillRect(10, y, w - 20, 5); c.fillStyle = '#9aa0a2'; c.fillRect(10, y + 5, w - 20, 2); } });
+          const mLv = M({ map: tLv, roughness: 0.5, metalness: 0.2 });
+          for (const s of [-1, 1]) { boxW(mSt, x + s * 0.28, 1.04, Z + 0.02, 0.55, 2.06, 0.03, 1 | 4 | 8 | 16);
+            const ql = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.62), mLv); ql.position.set(x + s * 0.28, 0.52, Z + 0.0362); hisG.add(ql); owned.push(ql.geometry);
+            const qu = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.4), mLv); qu.position.set(x + s * 0.28, 1.72, Z + 0.0362); hisG.add(qu); owned.push(qu.geometry); }
+          for (const s of [-1, 1]) boxW(mFr, x + s * 0.585, 1.07, Z + 0.024, 0.05, 2.14, 0.045, 1 | 4 | 8);
+          boxW(mFr, x, 2.165, Z + 0.024, 1.22, 0.06, 0.045, 1 | 16 | 32);
+          bar(mRail, [x - 0.05, 0.98, Z + 0.07], [x - 0.05, 1.18, Z + 0.07], 0.01, 8); bar(mRail, [x + 0.05, 0.98, Z + 0.07], [x + 0.05, 1.18, Z + 0.07], 0.01, 8);
+          /* (v29.1, R117: on a desktop the plate read "LECTRICAL RISE": at 30 px the words were wider than the plate's 256; the
+             size now fitted to nine tenths of it) */
+          const tS = art(256, 64, (c, w, h) => { c.fillStyle = '#f2f2ee'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; let fs = 30; c.font = 'bold ' + fs + 'px Arial, Helvetica, sans-serif';
+            const tw = c.measureText('ELECTRICAL RISER').width; if (tw > w * 0.9) { fs = Math.floor(fs * w * 0.9 / tw); c.font = 'bold ' + fs + 'px Arial, Helvetica, sans-serif'; }
+            c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ELECTRICAL RISER', w / 2, h / 2 + 1); });
+          const mS = M({ map: tS, roughness: 0.5 });
+          const qs = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.075), mS); qs.position.set(x + 0.28, 1.42, Z + 0.0372); hisG.add(qs); owned.push(qs.geometry); }
+        /* COIR MATS at the three doors: a woven brown, a darker border */
+        { const tC = art(256, 160, (c, w, h) => { c.fillStyle = '#7d5f3c'; c.fillRect(0, 0, w, h); const r = rng(51045);
+            for (let i = 0; i < 2600; i++) { const k = r(); c.fillStyle = k < 0.5 ? 'rgba(48,32,16,0.35)' : 'rgba(176,140,92,0.35)'; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1); }
+            c.strokeStyle = '#3f2c18'; c.lineWidth = 16; c.strokeRect(8, 8, w - 16, h - 16); });
+          const mC = M({ map: tC, roughness: 1.0 });
+          for (const [x, z] of [[HX - 6.8, FW + 0.34], [HX + 1.8, FW + 0.34], [HX - 3.8, NW - 0.3]]) {
+            const m = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.012, 0.44), mC); m.position.set(x, 0.006, z); hisG.add(m); owned.push(m.geometry); } }
+        /* THE WINDOW AT THE END: dark aluminium round it, a mullion and a transom, a stone sill */
+        { const X = CORR.x0 - 0.075, mFr = M({ color: 0x3e4246, roughness: 0.42, metalness: 0.45 }), za = CORR.z0 + 0.3, zb = CORR.z1 - 0.3, zm = (za + zb) / 2;
+          boxW(mFr, X, 2.27, zm, 0.08, 0.06, zb - za, 63); boxW(mFr, X, 0.83, zm, 0.08, 0.06, zb - za, 63);
+          for (const z of [za + 0.03, zb - 0.03]) boxW(mFr, X, 1.55, z, 0.08, 1.5, 0.06, 63);
+          boxW(mFr, X, 1.55, zm, 0.07, 1.38, 0.045, 63); boxW(mFr, X, 1.98, zm, 0.07, 0.04, zb - za - 0.12, 63);
+          boxW(mStoneTop, CORR.x0 + 0.06, 0.785, zm, 0.2, 0.03, zb - za + 0.1, 63); }
+        /* the light bars' long reflections in the polished tiles */
+        for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
+      }
+      flush(hisG);
+    }
+    /* ---------------------------------------------- HIS HOME's things (the plan's 5.4, 9.4, 9.8, 9.9) */
+    const HIS = {
+      door:    { x: HX - 3.8, z: LIV.z0, w: 0.8, hingeX: HX - 4.2 },     // his front door (the corridor's side at -z)
+      altar:   { x: HX - 4.29 + 0.015, z: 0.35, ry: Math.PI / 2, top: 1.0 },   // (+0.015: THINGS-3's cabinet, its knobs 3 cm proud, its back off the wall)   // (top: its surface, measured 0.99 to 1.03 along it)    // the altar cabinet on the living room's left wall
+      sofa:    { x: HX - 2.3, z: -0.95, ry: 0, seat: 0.443 },            // his sofa, facing his glass
+      circle:  { x: HX - 2.2, z: 1.0, r: 0.75 },                         // the middle of the room's floor: the thread's circle (9.7)
+      dining:  { x: HX + 0.75, z: -0.25, w: 1.6, d: 0.98, h: 0.69, ry: 0 },   // his dining table
+      chair1:  { x: HX + 0.75, z: 0.55, ry: Math.PI },                  // his chair (the +z side, his back to his glass)
+      chair2:  { x: HX + 0.75, z: -1.05, ry: 0 },                       // the other chair (the kitchen's side: Pho's at dawn)
+      bed:     { x: HX + 7.265, z: 0.8, ry: -Math.PI / 2, w: 1.7, l: 1.87, top: 0.567 },   // his bed, its head on the +x wall
+      bedside: { x: HX + 7.95, z: 2.05 },
+      getUp:   { x: HX + 6.7, z: -0.48 },                                // where he stands up from it (the bed's -z side)
+      bedDoor: { x: BED.x0, z: 1.2, hingeZ: 1.65 },                      // the bedroom door, ajar
+      clock:   { x: HX + 7.9, y: 0.45, z: 2.12, ry: -Math.PI / 2 - 0.5 },   // the alarm clock on his bedside stool, turned to the bed
+      aircon:  { x: BED.x1 - 0.12, y: 2.25, z: 0.8, ry: -Math.PI / 2 },   // the wall unit over his bed's head, on the +x wall
+      kettle:  { x: HX + 2.0, z: LIV.z0 + 0.3 },                       // on the kitchen counter
+      bag:     { x: HX - 3.0, z: LIV.z0 + 0.3, ry: 0.2 },              // his bag on the floor inside his front door
+      balcony: { x: HX + 0.05, z: LIV.z1, w: 1.5 },                      // the sliding door (x -0.7..0.8)
+      frames:  [{ x: PASS.x0 + 0.45, y: 1.45, z: PASS.z1 - 0.035 }, { x: PASS.x0 + 1.05, y: 1.55, z: PASS.z1 - 0.035 }],   // (PLAY, 27 Nov: off the wall by 0.035 from 0.01: clipscan, their backs 420+ crossings into it, and they tap it with each wave)
+      oven:    { x: HX + 1.75, y: 0.86, z: LIV.z0 + 0.62 }
+    };
+    {
+      place('altarcab', 'w51altarcab2', HIS.altar.x, 0, HIS.altar.z, HIS.altar.ry, { solid: [0.9, 0.64, 1.1] });
+      /* on the altar: the Buddha image, his teacher's photograph, a candle, the flowers, and where the bottle goes */
+      place('buddha', 'e4buddha', HIS.altar.x + 0.02, HIS.altar.top, HIS.altar.z, HIS.altar.ry, { lift: 3 });
+      /* (THINGS-3's frame, portrait: his teacher's photograph laid on its own `picture` material, cut to the picture's shape
+         from its middle and never stretched) */
+      place('photo', 'w51frame', HIS.altar.x - 0.05, HIS.altar.top, HIS.altar.z + 0.3, HIS.altar.ry + 0.25, { done: (m) => {
+        let pic = null; m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.name === 'picture') pic = { q, mt }; });
+        /* (no `have()` here: it reads only this chapter's own keys, and the photograph is a reused one, declared in `reuseInEpisode`; a
+           missing file reads as null and the frame keeps its plain picture) */
+        if (!pic) return;
+        /* (v29.1, R117: the desktop's pictures of the film of home showed the frame empty, a flat blue-grey: the model's
+           picture face came with NO texture coordinates, so the photograph was drawn as the one pixel at its corner, the
+           light grey behind him darkened by the room. Coordinates laid across the face here, as glTF lays them: from its
+           top left as he who faces it sees it, the face's own up the model's up laid into its plane) */
+        if (!pic.q.geometry.attributes.uv) {
+          const g = pic.q.geometry, P = g.attributes.position, N = g.attributes.normal, n = new THREE.Vector3(), t = new THREE.Vector3();
+          if (N) for (let i = 0; i < N.count; i++) n.add(t.fromBufferAttribute(N, i));
+          if (n.lengthSq() < 1e-10) n.set(0, 0, 1);
+          n.normalize();
+          const up = new THREE.Vector3(0, 1, 0).addScaledVector(n, -n.y).normalize(), right = new THREE.Vector3().crossVectors(up, n).normalize();
+          const uv = new Float32Array(P.count * 2); let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+          for (let i = 0; i < P.count; i++) { t.fromBufferAttribute(P, i); const u = t.dot(right), v = t.dot(up); uv[2 * i] = u; uv[2 * i + 1] = v;
+            u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+          for (let i = 0; i < P.count; i++) { uv[2 * i] = (uv[2 * i] - u0) / Math.max(1e-6, u1 - u0); uv[2 * i + 1] = 1 - (uv[2 * i + 1] - v0) / Math.max(1e-6, v1 - v0); }
+          g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        }
+        pic.q.geometry.computeBoundingBox(); const bb = pic.q.geometry.boundingBox, d = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z].sort((a, b) => b - a), qa = d[1] / Math.max(1e-4, d[0]);   // (portrait: width over height)
+        loadImageTexture('w3t_hpicpho', 'image/jpeg').then(t => { if (!t || !alive) return; madeTex.push(t);
+          const ia = t.image.width / t.image.height; if (ia > qa) { t.repeat.set(qa / ia, 1); t.offset.set((1 - qa / ia) / 2, 0); } else { t.repeat.set(1, ia / qa); t.offset.set(0, (1 - ia / qa) / 2); }
+          pic.mt.map = t; pic.mt.color.setHex(0xffffff); pic.mt.needsUpdate = true; }).catch(() => {}); } });
+      place('altarCandle', 'w51candle', HIS.altar.x + 0.12, HIS.altar.top, HIS.altar.z - 0.24, 0);
+      place('jasmine', 'w51jasmine', HIS.altar.x - 0.04, HIS.altar.top, HIS.altar.z - 0.34, 0);
+      place('bottle', 'w51bottle', HIS.altar.x + 0.14, HIS.altar.top, HIS.altar.z - 0.08, 0, { done: (m) => bottleWater(m) }); things.bottle.visible = false;   // set down by the film of home (9.4); its water R97
+      place('hisSofa', 'w51sofa', HIS.sofa.x, 0, HIS.sofa.z, HIS.sofa.ry, { solid: [2.1, 0.9, 0.9] });
+      place('dining', 'w51dintable', HIS.dining.x, 0, HIS.dining.z, HIS.dining.ry, { solid: [HIS.dining.w, HIS.dining.d, 0.9] });
+      place('chair1', 'w51dinchair', HIS.chair1.x, 0, HIS.chair1.z, HIS.chair1.ry, { solid: [0.56, 0.6, 0.9] });
+      place('chair2', 'w51dinchair', HIS.chair2.x, 0, HIS.chair2.z, HIS.chair2.ry, { solid: [0.56, 0.6, 0.9] });
+      place('hisPhone', 'e4phone', WORLD_AT.phone.x, WORLD_AT.phone.y, WORLD_AT.phone.z, 0.2);
+      place('bed', 'w51bed', HIS.bed.x, 0, HIS.bed.z, HIS.bed.ry, { solid: [HIS.bed.w, HIS.bed.l, 0.7] });
+      /* his bedside: a stool for a table (a real model: episode 4 chapter 4's), the alarm clock and a glass of water on it */
+      /* (its red plastic painted a plain white at runtime: red is the spell's colour alone in this chapter, the plan's 4.5) */
+      place('bedside', 'w4stool', HIS.bedside.x, 0, HIS.bedside.z, 0.3, { solid: [0.4, 0.4, 0.6],
+        done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) { mt.map = null; mt.color.setHex(0xd6d4cc); mt.roughness = 0.55; mt.needsUpdate = true; } }) });
+      place('bedGlass', 'w51glass', HIS.bedside.x + 0.07, 0.45, HIS.bedside.z - 0.06, 0);           // the glass of water that trembles (8.3)
+      place('altarGlass', 'w51glass', HIS.altar.x + 0.1, HIS.altar.top, HIS.altar.z + 0.12, 0);
+      place('bedClock', 'w51clock', HIS.clock.x, HIS.clock.y, HIS.clock.z, HIS.clock.ry);            // the alarm clock on his bedside (9.4's insert: 11:58, 3:00)
+      place('aircon', 'w51aircon', HIS.aircon.x, HIS.aircon.y, HIS.aircon.z, HIS.aircon.ry);
+      place('kettle', 'w51kettle', HIS.kettle.x, 0.92, HIS.kettle.z, 0.4);
+      place('hisBag', 'e4bag', HIS.bag.x, 0, HIS.bag.z, HIS.bag.ry);                                // his grey canvas bag by the door, the white thread in it (9.7)
+      /* (v29.1, R117: on a desktop at three o'clock the two frames in his passage hung EMPTY, their white card bare: the
+         frame is episode 4 chapter 5's, whose card is the chapter's to fill (e4c5 laid its ink landscapes on it). Two prints
+         of his own, painted here and nobody in them: a sea at first light and hills in mist, each laid on the card where
+         e4c5 laid its own, in the frame's own measure, so it hangs and taps with the frame) */
+      const framePics = [
+        (c, w, h) => { const sky = c.createLinearGradient(0, 0, 0, h * 0.58); sky.addColorStop(0, '#7f9fc4'); sky.addColorStop(0.65, '#e7c9a8'); sky.addColorStop(1, '#f3dcc0');
+          c.fillStyle = sky; c.fillRect(0, 0, w, h * 0.58);
+          c.fillStyle = 'rgba(255,240,215,0.9)'; c.beginPath(); c.arc(w * 0.66, h * 0.55, 18, 0, Math.PI * 2); c.fill();
+          const sea = c.createLinearGradient(0, h * 0.58, 0, h); sea.addColorStop(0, '#9fb3c6'); sea.addColorStop(1, '#4f6a86'); c.fillStyle = sea; c.fillRect(0, h * 0.58, w, h * 0.42);
+          c.fillStyle = 'rgba(255,236,205,0.5)'; for (let k = 0; k < 14; k++) { const ww = 70 - k * 4; c.fillRect(w * 0.66 - ww / 2, h * 0.6 + k * 8, ww, 2); }
+          c.fillStyle = 'rgba(60,70,90,0.35)'; c.fillRect(0, h * 0.575, w, 2); },
+        (c, w, h) => { const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#d9e2e4'); sky.addColorStop(1, '#eef0ea'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
+          const ridge = (base, amp, col, seed) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, h);
+            for (let x = 0; x <= w; x += 8) c.lineTo(x, base - amp * (0.5 + 0.5 * Math.sin(x * 0.012 + seed) * Math.cos(x * 0.005 + seed * 2))); c.lineTo(w, h); c.fill(); };
+          ridge(h * 0.55, 60, 'rgba(120,140,150,0.55)', 1); ridge(h * 0.7, 50, 'rgba(80,100,110,0.7)', 2.3); ridge(h * 0.85, 40, 'rgba(50,66,72,0.85)', 4.1);
+          c.fillStyle = 'rgba(240,242,238,0.35)'; c.fillRect(0, h * 0.62, w, 22); }];
+      HIS.frames.forEach((f, i) => place('frame' + i, 'w5frame', f.x, f.y, f.z, Math.PI, { s: 0.55, done: (m) => {
+        const [pc, px] = wCanvas(512, 320); framePics[i % 2](px, 512, 320);
+        const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.33), M({ map: tex(done(THREE, pc, false)), roughness: 0.6 }));
+        pm.position.set(0, 0.2305, 0.0255); m.add(pm); owned.push(pm.geometry); } }));
+      /* the balcony: two plastic chairs, his clothes rack, a plant */
+      place('bchair1', 'w51bchair', HX - 3.4, -0.05, 3.3, 0.3); place('bchair2', 'w51bchair', HX - 2.6, -0.05, 3.4, -0.2);
+      place('rack', 'w51rack', HX + 1.9, -0.05, 3.35, 0);
+      /* (the palm off the rack: its right wing reaches HX + 2.575 and the balcony ends at HX + 3.0, less than the palm's
+         fronds' 0.49 from its middle; so it stands between the chairs and the sliding door, x HX - 1.6, its fronds clear of
+         the door's frame at HX - 0.7 and of the rail) */
+      place('bplant', 'w51palm', HX - 1.6, -0.05, 3.6, 1.2);
+      /* his doors: the front door (shut in play, `hisDoor`), the bedroom's (ajar at bedtime, open in play), the sliding glass */
+      const dp = new THREE.Group(); dp.position.set(HIS.door.hingeX, 0, LIV.z0 - 0.075); dp.name = 'his front door'; hisG.add(dp); things.hisDoorPivot = dp;
+      stand('w5frontdoor', 0.4, 0, 0, 0, { parent: dp, done: tint(0x5a4a40, 0.55) });
+      things.hisDoorSolid = solidBox(0.8, 2.1, 0.1, HIS.door.x, 1.05, LIV.z0 - 0.075);
+      const bp = new THREE.Group(); bp.position.set(BED.x0 - 0.075, 0, HIS.bedDoor.hingeZ); bp.name = 'his bedroom door'; hisG.add(bp); things.bedDoorPivot = bp;
+      /* R110 (2 Dec 2026, Chad's pick of idea 9, "the bedroom door's ragged edge by its hinge"): his bedroom door was episode 4
+         chapter 4's timber leaf (w4doorleaf), and it stands open square in his films and his play with its hinge edge to the
+         lens; that edge is the generated model's own, torn, its hinges in broken pieces (photographed, run r110door: the home
+         film at 31.5 and 32.5 s, the leaf filling a phone's picture). A door leaf is a few clean shapes, so it is made in code
+         (R13, his word, held to the v25.2 bar): codeDoorLeaf. Her own doors keep the timber leaf: seen from the front only */
+      bp.add(codeDoorLeaf(0.9, 2.04, 0.04));
+      bp.rotation.y = -BEDDOOR_OPEN * DEG;                                         // open into the bedroom, square to its wall
+      /* (R15, 30 Nov, CLIP's lensclip: at -82 degrees the leaf ran out across the walkway at a slant past its blocker, a thin box
+         set square at the hinge, and walking along it his eye came within 2 mm of it, the near plane cutting it open. Opened
+         square, the blocker IS the leaf, and it stands 0.15 m out from each of its faces, so the eye stays that far off it) */
+      solidBox(0.9 + 0.15, 2.0, 0.04 + 0.3, BED.x0 - 0.075 + (0.9 + 0.15) / 2, 1.0, HIS.bedDoor.hingeZ);
+      /* the sliding panel of his balcony door (glass in an aluminium frame): `balconyDoor(k)` slides it open */
+      const sd = new THREE.Group(); sd.name = 'the balcony door'; hisG.add(sd); things.balconySlide = sd;
+      { const fr = 0.05, w = 0.78, h = FLAT.ceil - 0.08, x0 = HX - 0.7;
+        for (const [cx, cy, bw, bh] of [[x0 + w / 2, 0.06, w, fr], [x0 + w / 2, h, w, fr], [x0 + fr / 2, h / 2, fr, h], [x0 + w - fr / 2, h / 2, fr, h]]) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.05), mAlu); m.position.set(cx, cy, LIV.z1 - 0.035); sd.add(m); owned.push(m.geometry); }
+        const gm = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * fr, h - fr), mGlassHis); gm.position.set(x0 + w / 2, h / 2 + 0.03, LIV.z1 - 0.035); sd.add(gm); owned.push(gm.geometry); }
+      /* the corridor: its ceiling light bars, his neighbours' doors (R98, 2 Dec 2026: "The corridor of the player going back
+         to his house can be improved. And those lights mounted on the corridors dont look like singapore. It should ve overhead
+         light bars instead mounted on the ceiling"; the wall lamps gone). A Singapore block's corridor is lit by LIGHT BARS on
+         its ceiling: a long white batten, its opal diffuser a cool white. Made here (a few clean shapes, R13): the batten a
+         rounded section drawn out along the corridor, its diffuser under it, down the corridor's middle; their light painted
+         (below, look 'corr'). By one neighbour's door a shoe cabinet, by the other's a pair of slippers (both episode 4
+         chapter 5's, declared) */
+      { const B = CORRBAR, sh = new THREE.Shape(), w = B.w / 2, h = B.h, r = B.r;
+        sh.moveTo(-w, 0); sh.lineTo(w, 0); sh.lineTo(w, -h + r); sh.quadraticCurveTo(w, -h, w - r, -h); sh.lineTo(-w + r, -h); sh.quadraticCurveTo(-w, -h, -w, -h + r); sh.lineTo(-w, 0);
+        const gB = new THREE.ExtrudeGeometry(sh, { depth: B.len, bevelEnabled: false, curveSegments: 6 }); gB.translate(0, 0, -B.len / 2); gB.rotateY(Math.PI / 2); owned.push(gB);
+        const gD = new THREE.BoxGeometry(B.len - 0.03, 0.004, B.w - 0.016); owned.push(gD);
+        const mB = M({ color: 0xe8e8e4, roughness: 0.55 }), mD = new THREE.MeshBasicMaterial({ color: B.glow }); mats.push(mD);
+        const zc = (CORR.z0 + CORR.z1) / 2;
+        for (const x of B.xs) {
+          const q = new THREE.Mesh(gB, mB); q.position.set(x, B.y, zc); hisG.add(q);
+          const d = new THREE.Mesh(gD, mD); d.position.set(x, B.y - B.h - 0.0015, zc); hisG.add(d);
+        } }
+      /* (its own paint is a red lacquer, rosewooded in episode 4 chapter 5; photographed here, it stood out of his corridor as
+         a red chest: a dark wood, as the neighbours' doors are tinted) */
+      place('corrShoes', 'w5shoecab', HX - 5.95, 0, CORR.z0 + 0.185, 0, { parent: hisG, s: 0.35 / 0.53, solid: [0.62, 0.38, 0.75], done: tint(0x7a6656, 0.7) });
+      place('corrSlippers', 'w5slippers', HX + 1.55, 0, CORR.z0 + 0.42, 12 * Math.PI / 180, { parent: hisG });
+      stand('w5frontdoor', HX - 6.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
+      stand('w5frontdoor', HX + 1.8, 0, CORR.z0 + 0.04, 0, { parent: hisG, done: tint(0x5a4a40, 0.55) });
     }
 
     /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):
@@ -7642,7 +8253,10 @@
         /* (at the hill's foot no lamp stands and the sky over the hill is lit from below: its dark is a little lighter) */
         const h0 = (R.s - (RS.bend + 4)) / 16, h1 = h0 < 0 ? 0 : h0 > 1 ? 1 : h0, hf = h1 * h1 * (3 - 2 * h1);
         const d0 = N.dark[0] + (N.hill[0] - N.dark[0]) * hf, d1 = N.dark[1] + (N.hill[1] - N.dark[1]) * hf, d2 = N.dark[2] + (N.hill[2] - N.dark[2]) * hf;
-        c.setRGB(1 + (d0 + (N.lit[0] - d0) * k - 1) * v, 1 + (d1 + (N.lit[1] - d1) * k - 1) * v, 1 + (d2 + (N.lit[2] - d2) * k - 1) * v); } }
+        c.setRGB(1 + (d0 + (N.lit[0] - d0) * k - 1) * v, 1 + (d1 + (N.lit[1] - d1) * k - 1) * v, 1 + (d2 + (N.lit[2] - d2) * k - 1) * v);
+        /* (his R52: ITS HOLD ON RYAN SHOWN ON RYAN: his colour drained toward a cold blue by `cold54`, 0 to 1, set by the fight and
+           the films that hold him (c_zgame.js); nobody else is touched, and 0 changes nothing) */
+        if (P.cold54 > 0.001) { const q = Math.min(1, P.cold54); c.setRGB(c.r * (1 - 0.42 * q), c.g * (1 - 0.28 * q), c.b * (1 + 0.18 * q)); } } }
 
     /* ================================================================ THE LINE BEHIND HIM (the plan's 9.1: two by two, at his
        pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and
@@ -8519,11 +9133,11 @@
        under the tree (his eyes on Ryan), the walk out, the village's lights, the next morning at his door, the altar, the
        balcony, the door again. In every ending his eyes stay off the tree and the frame's top edge stays under its
        branches. THE M1 SKELETON: one picture-maker for the four; M7 gives each its own (CP7.5 to CP7.8) */
-    const FLAT = WORLD_AT.flat;
-    const FLATAT = { eye: [FLAT.x, EYE, FLAT.z - 1.2], door: [FLAT.x, 1.5, FLAT.z + 5], altar: [FLAT.x - 3.6, 1.2, FLAT.z + 1.0], balcony: [FLAT.x + 0.4, 1.0, FLAT.z - 4.6],
-                     lily: { x: FLAT.x - 0.5, z: FLAT.z + 3.6, ry: Math.PI }, ryan: { x: FLAT.x + 0.5, z: FLAT.z + 3.8, ry: Math.PI },
-                     rose: { x: FLAT.x + 1.4, z: FLAT.z + 4.1, ry: Math.PI }, meiling: { x: FLAT.x - 1.5, z: FLAT.z + 4.2, ry: Math.PI }, benny: { x: FLAT.x + 2.2, z: FLAT.z + 3.9, ry: Math.PI },
-                     stool: { x: FLAT.x + 0.4, z: FLAT.z - 4.0, ry: 0 } };
+    const FLATP = WORLD_AT.flat;            // (his flat's pocket: chapter 1's own FLAT, copied into b_world.js, is its rooms' measure)
+    const FLATAT = { eye: [FLATP.x, EYE, FLATP.z - 1.2], door: [FLATP.x, 1.5, FLATP.z + 5], altar: [FLATP.x - 3.6, 1.2, FLATP.z + 1.0], balcony: [FLATP.x + 0.4, 1.0, FLATP.z - 4.6],
+                     lily: { x: FLATP.x - 0.5, z: FLATP.z + 3.6, ry: Math.PI }, ryan: { x: FLATP.x + 0.5, z: FLATP.z + 3.8, ry: Math.PI },
+                     rose: { x: FLATP.x + 1.4, z: FLATP.z + 4.1, ry: Math.PI }, meiling: { x: FLATP.x - 1.5, z: FLATP.z + 4.2, ry: Math.PI }, benny: { x: FLATP.x + 2.2, z: FLATP.z + 3.9, ry: Math.PI },
+                     stool: { x: FLATP.x + 0.4, z: FLATP.z - 4.0, ry: 0 } };
     const END_AT_DOOR = { A: ['lily', 'ryan'], B: ['lily', 'ryan', 'rose'], C: ['lily', 'ryan'], D: ['lily', 'ryan', 'meiling', 'rose', 'benny'] };
     /* ================================================================ ENDING A'S WALK OUT, PLAYED (15 Dec 2026, the tracker's M7:
        9.3.4's last beat). He walks back to Ryan (one take at a brisk walk, his eyes on the back of Ryan's head and the hair on
@@ -8905,7 +9519,7 @@
         keys.push(keyAt(T.morning - 0.01, 'village', vEye, vAt, { fp: 62, fd: 52 })); }
       keys.push(keyAt(T.morning, 'door', FLATAT.eye, FLATAT.door, { cut: true, fp: 64, fd: 54 }));
       if (T.altar != null) keys.push(keyAt(T.altar, 'altar', FLATAT.eye, FLATAT.altar, { cut: true, fp: 56, fd: 46 }));
-      if (T.balcony != null) keys.push(keyAt(T.balcony, 'balcony', [FLAT.x - 0.6, EYE, FLAT.z - 2.2], FLATAT.balcony, { cut: true, fp: 60, fd: 50 }));
+      if (T.balcony != null) keys.push(keyAt(T.balcony, 'balcony', [FLATP.x - 0.6, EYE, FLATP.z - 2.2], FLATAT.balcony, { cut: true, fp: 60, fd: 50 }));
       if (T.later != null) keys.push(keyAt(T.later, 'door', FLATAT.eye, FLATAT.door, { cut: true, fp: 64, fd: 54 }));
       keys.push(keyAt(T.end, 'last', keys[keys.length - 1].eye, keys[keys.length - 1].at, { fp: keys[keys.length - 1].fp, fd: keys[keys.length - 1].fd }));
       keys.sort((a, b) => a.t - b.t);
@@ -10124,28 +10738,23 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                  runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
     const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], ends: [], fr: { bx: 0, bz: -1, rx: 1, rz: 0 }, torch: null };
-    /* the pale lights' own picture (the breath's is gold, and a tint cannot make gold white) */
-    const rbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 1, 32, 32, 31);
-      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(214,228,246,0.8)'); g.addColorStop(0.65, 'rgba(160,190,230,0.22)'); g.addColorStop(1, 'rgba(120,160,220,0)');
-      x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
     /* (15 Dec 2026, his R52: "Just get rid of those black lines, its horrible and you will never get it right. Think of
        alternatives"; his R49 before it: "What are those black lines for?") NO LINE, RIBBON OR STRAND OF ANY KIND IS DRAWN
-       FOR ITS HOLD ON RYAN. What it sends is A PALE LIGHT WRAPPED IN BLACK SMOKE: out of the crown, drifting down to him
-       (the fight's first part), or dropped to the ground and creeping along it toward the nine (its second), the smoke a
-       few soft puffs turning round the light, rolling along the ground behind it; a light that reaches him settles on him,
-       on his shoulders, by his temples, on his crown, cold and pulsing in its smoke, and draws him up. THE SMOKE'S OWN
-       PICTURE: a soft, uneven puff of a dozen soft blobs, no hard edge anywhere, drawn once; its colour the material's */
-    const rbSmoke = (() => { const W = 128, c = document.createElement('canvas'); c.width = c.height = W; const x = c.getContext('2d');
-      let sd = 23; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-      for (let i = 0; i < 14; i++) { const r = 18 + rnd() * 26, cx = 64 + (rnd() - 0.5) * 44, cy = 64 + (rnd() - 0.5) * 44, g = x.createRadialGradient(cx, cy, 1, cx, cy, r);
-        g.addColorStop(0, 'rgba(255,255,255,' + (0.22 + rnd() * 0.18).toFixed(2) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, W); }
-      const id = x.getImageData(0, 0, W, W), d = id.data;
-      for (let yy = 0; yy < W; yy++) for (let xx = 0; xx < W; xx++) { const r = Math.hypot(xx - 63.5, yy - 63.5) / 63.5, e = Math.max(0, 1 - r * r); d[(yy * W + xx) * 4 + 3] = Math.round(d[(yy * W + xx) * 4 + 3] * e); }
-      x.putImageData(id, 0, 0);
-      const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-    /* WHERE A LIGHT SETTLES ON HIM (strandAt's u 1): his two shoulders, by his two temples, his crown, as his head stands
-       now and he is turned (RB.fr his frame this frame: his back and his side). [side, up from his head's middle, back] */
-    const CLING = [[-0.19, -0.24, 0.02], [0.19, -0.24, 0.02], [-0.13, 0.02, 0.03], [0.13, 0.02, 0.03], [0, 0.17, 0.02]];
+       FOR ITS HOLD ON RYAN. What it sends is A SMALL COLD LIGHT: out of the crown, drifting down to him (the fight's first
+       part), or dropped to the ground and creeping along it toward the nine (its second), a short tail of fading motes
+       behind it as it moves; a light that reaches him settles on him (his shoulders, the back of his neck, his upper back)
+       and pulses there, and HE turns cold: his colour drains toward a cold blue, the more lights on him the colder
+       (nightTick, `cold54`), and he is drawn up onto his toes. (Build 68's first cut drew each light as a big soft glow in
+       four puffs of smoke: on his face from a metre away they were white blobs swallowing his head and grey discs over his
+       chest. A light is a point, never bigger than a hand, its falloff tight.) THE MOTE'S OWN PICTURE: a bright small core,
+       a short cold falloff, nothing past half its square */
+    const rbMote = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.14, 'rgba(236,244,255,0.95)'); g.addColorStop(0.32, 'rgba(170,200,240,0.32)'); g.addColorStop(0.55, 'rgba(120,160,220,0.06)'); g.addColorStop(1, 'rgba(120,160,220,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    /* WHERE A LIGHT SETTLES ON HIM (strandAt's u 1): on his two shoulders, at the back of his neck, on his upper back either
+       side, never over his face, as his head stands now and he is turned (RB.fr his frame this frame: his back and his
+       side). [side, up from his head's middle, back] */
+    const CLING = [[-0.2, -0.24, 0.02], [0.2, -0.24, 0.02], [0, -0.14, 0.11], [-0.13, -0.36, 0.13], [0.13, -0.36, 0.13]];
     function rbEnds() {
       const P = cast.ryan, ry = P && P.group ? P.group.rotation.y : TURNAT.ryan.ry, H = RB.head, F = RB.fr;
       F.bx = -Math.sin(ry); F.bz = -Math.cos(ry); F.rx = Math.cos(ry); F.rz = -Math.sin(ry);
@@ -10156,19 +10765,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (RB.made) return; RB.made = true;
       const g = new THREE.Group(); g.name = "the tree's hold on Ryan (the game's last part)"; g.visible = false; world.add(g); RB.g = g;
       const [tx, tz] = roadPos(RS.tree, RS.treeD + 1.2);
-      const smokeOf = (o) => { const m = new THREE.SpriteMaterial({ map: rbSmoke, color: 0x070709, transparent: true, depthWrite: false, opacity: 0, fog: true }); mats.push(m);
-        const sp = new THREE.Sprite(m); sp.renderOrder = 7; sp.visible = false; g.add(sp); return sp; };
+      const moteOf = (dt = true) => { const m = new THREE.SpriteMaterial({ map: rbMote, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: dt, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(m);
+        const sp = new THREE.Sprite(m); sp.renderOrder = 8; sp.visible = false; g.add(sp); return sp; };
       for (let i = 0; i < BN.strands; i++) {
-        const bm = new THREE.SpriteMaterial({ map: rbTex, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(bm);
-        const bead = new THREE.Sprite(bm); bead.renderOrder = 8; bead.scale.setScalar(0.34); bead.visible = false; g.add(bead);
-        const an = i * 1.26 + 0.4, smoke = []; for (let j = 0; j < 4; j++) smoke.push(smokeOf());
-        RB.strands.push({ i, bead, smoke, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
+        /* (its light: drawn over the dark it comes down through (no depth test while it is coming, so the player can follow
+           it through leaves); its tail of three motes; on him, tested against his body like anything else) */
+        const bead = moteOf(false), tail = [moteOf(false), moteOf(false), moteOf(false)], an = i * 1.26 + 0.4;
+        RB.strands.push({ i, bead, tail, a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 });
       }
-      /* (its second part: a light dropped out of the crown to the ground, its smoke rolling behind it as it creeps on) */
-      for (let i = 0; i < 6; i++) { const cm = new THREE.SpriteMaterial({ map: rbTex, color: 0xffffff, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, opacity: 0 }); mats.push(cm);
-        const core = new THREE.Sprite(cm); core.renderOrder = 8; core.visible = false; g.add(core);
-        const puffs = []; for (let j = 0; j < 7; j++) puffs.push(smokeOf());
-        RB.runners.push({ i, core, puffs, on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
+      /* (its second part: a light dropped out of the crown to the ground, creeping along it, its tail of motes behind it) */
+      for (let i = 0; i < 6; i++) { const core = moteOf(false), tail = [moteOf(true), moteOf(true), moteOf(true), moteOf(true)];
+        RB.runners.push({ i, core, tail, on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 }); }
       /* his torch, fallen at his feet: a pool of its light on the path and a small glow (painted: never a light, v9.4) */
       const R = TURNAT.ryan;
       RB.torch = [pool(R.x + 0.35, 0.036, R.z + 0.2, 2.6, 2.6, 0xffe6b0, 0.55, { parent: g }), glow(R.x + 0.45, 0.12, R.z + 0.3, 0.5, 0xfff0c8, 0.9, null, g)];
@@ -10177,9 +10784,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        sways as it drifts, straight once it has him (`ph2` a phase of its own) */
     function strandAt(S, u, out, ph2 = 0) { const H = RB.ends[S.i] || RB.head, A = S.a, tight = S.st === 'tight' || S.st === 'held', env = Math.sin(Math.PI * u), ph = RB.t * 0.8 + S.i * 1.9 + u * 3.1 + ph2, sw = tight ? 0.02 : 0.3;
       const p = out || [0, 0, 0]; p[0] = A[0] + (H[0] - A[0]) * u + Math.sin(ph) * sw * env; p[1] = A[1] + (H[1] - A[1]) * u - (tight ? 0 : 0.55 * env); p[2] = A[2] + (H[2] - A[2]) * u + Math.cos(ph * 0.83) * sw * env; return p; }
-    /* A LIGHT AND ITS SMOKE where its state puts them: coming out of the crown (grow), drifting down its way (slide), on
-       him (tight; held), gone (snapped in the fight: where it was, fading; drawn up off him in a film: rising as it fades).
-       Its smoke: four soft puffs turning round it, thicker once it has him. `film`: laid by a film's clock (hairFilm) */
+    /* A LIGHT where its state puts it: coming out of the crown (grow), drifting down its way with its tail behind it
+       (slide), settled on him (tight; held: small, pulsing, his body tested against it), gone (snapped in the fight: where
+       it was, fading; lifted off him in a film: rising as it fades). `film`: laid by a film's clock (hairFilm) */
+    const _lt = [0, 0, 0];
     function lightLay(S, film) {
       const T = RB.t, held = S.st === 'tight' || S.st === 'held';
       let k = 0;
@@ -10187,31 +10795,28 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       else if (S.st === 'slide') { k = 1; strandAt(S, S.u, S.at); }
       else if (held) { k = 1; strandAt(S, 1, S.at); }
       else if (S.st === 'gone') { const u = rg01(S.t / 0.45); k = 1 - u; if (film) { strandAt(S, 1, S.at); S.at[1] += 1.4 * u * u; } }
-      const on = k > 0.01; S.bead.visible = on; for (const sp of S.smoke) sp.visible = on;
-      if (!on) { S.bead.material.opacity = 0; return; }
-      const x = S.at[0], y = S.at[1], z = S.at[2];
-      S.bead.position.set(x, y, z); S.bead.material.opacity = 0.95 * k; S.bead.scale.setScalar(held ? 0.4 + 0.06 * Math.sin(T * 6 + S.i) : 0.34);
-      S.smoke.forEach((sp, j) => { const a = T * (0.6 + 0.15 * j) + j * 1.57 + S.i * 0.9, r = 0.1 + 0.05 * j;
-        sp.position.set(x + Math.cos(a) * r, y + Math.sin(a * 0.8) * r * 0.6, z + Math.sin(a) * r); sp.scale.setScalar((0.42 + 0.1 * j) * (0.6 + 0.4 * k));
-        sp.material.opacity = (held ? 0.62 : 0.5) * k; sp.material.rotation = a * 0.5; });
+      const on = k > 0.01; S.bead.visible = on; if (!on) { S.bead.material.opacity = 0; for (const sp of S.tail) sp.visible = false; return; }
+      S.bead.position.set(S.at[0], S.at[1], S.at[2]); S.bead.material.opacity = 0.95 * k; S.bead.material.depthTest = held;
+      S.bead.scale.setScalar(held ? 0.1 + 0.025 * Math.sin(T * 6 + S.i * 1.7) : 0.16);
+      S.tail.forEach((sp, j) => { const live = S.st === 'slide' && S.u > 0.02 * (j + 1); sp.visible = live; if (!live) return;
+        strandAt(S, Math.max(0, S.u - 0.018 * (j + 1)), _lt); sp.position.set(_lt[0], _lt[1], _lt[2]); sp.scale.setScalar(0.12 - 0.03 * j); sp.material.opacity = 0.5 - 0.15 * j; });
     }
     /* a runner of its hair on the ground: where the share u of its way is (the road's own x and z), wavering less as it
        nears him */
     function runnerAt(Q, u) { const s = Q.from[0] + (Q.to[0] - Q.from[0]) * u, d = Q.from[1] + (Q.to[1] - Q.from[1]) * u + 0.38 * Math.sin(u * 9 + Q.seed) * (1 - u); return roadPos(s, d); }
     /* A RUNNER DRAWN: first its light dropped out of the crown to where it begins (a third of a second, falling), then the
-       light at its tip creeping on with its smoke rolling along the ground behind it; burnt by his breath, it goes in the
-       next four tenths of a second, its smoke thrown wide */
+       light at its tip creeping on along the ground, its tail of four motes on the ground behind it; burnt by his breath,
+       it goes in the next four tenths of a second */
     const FALL = { top: 12.5, secs: 0.35 };
     function runnerLay(Q) {
       const burn = Q.burn > 0 ? rg01((RG.t - Q.burn) / 0.4) : 0, vis = Q.on || (Q.burn > 0 && burn < 1);
-      Q.core.visible = vis; for (const sp of Q.puffs) sp.visible = vis; if (!vis) { Q.core.material.opacity = 0; return; }
+      Q.core.visible = vis; if (!vis) { Q.core.material.opacity = 0; for (const sp of Q.tail) sp.visible = false; return; }
       const fall = rg01((RG.t - Q.t0) / FALL.secs), k = 1 - burn, T = RB.t;
-      if (fall < 1 && Q.on) { const r0 = runnerAt(Q, 0), f = fall * fall; Q.core.position.set(r0[0], FALL.top + (0.2 - FALL.top) * f, r0[1]); Q.core.material.opacity = 0.95; Q.core.scale.setScalar(0.3);
-        for (const sp of Q.puffs) sp.visible = false; return; }
-      Q.core.position.set(Q.tip[0], 0.2, Q.tip[2]); Q.core.material.opacity = 0.95 * k; Q.core.scale.setScalar(0.32 + 0.04 * Math.sin(T * 9 + Q.i));
-      Q.puffs.forEach((sp, j) => { const u = Math.max(0, Q.u - (j + 1) * 0.035), p = runnerAt(Q, u), a = T * 0.8 + j * 1.3 + Q.seed;
-        sp.position.set(p[0] + Math.cos(a) * 0.06, 0.16 + 0.04 * j, p[1] + Math.sin(a) * 0.06); sp.scale.setScalar((0.38 + 0.09 * j) * (1 + 0.6 * burn));
-        sp.material.opacity = 0.62 * (1 - j / 8) * k * rg01(Q.u / (0.035 * (j + 1))); sp.material.rotation = a * 0.4; });
+      if (fall < 1 && Q.on) { const r0 = runnerAt(Q, 0), f = fall * fall; Q.core.position.set(r0[0], FALL.top + (0.2 - FALL.top) * f, r0[1]); Q.core.material.opacity = 0.95; Q.core.scale.setScalar(0.2);
+        for (const sp of Q.tail) sp.visible = false; return; }
+      Q.core.position.set(Q.tip[0], 0.2, Q.tip[2]); Q.core.material.opacity = 0.95 * k; Q.core.scale.setScalar((0.2 + 0.03 * Math.sin(T * 9 + Q.i)) * (1 + burn));
+      Q.tail.forEach((sp, j) => { const u = Q.u - (j + 1) * 0.03; sp.visible = u > 0; if (u <= 0) return; const p = runnerAt(Q, u);
+        sp.position.set(p[0], 0.16 - 0.02 * j, p[1]); sp.scale.setScalar(0.15 - 0.025 * j); sp.material.opacity = (0.55 - 0.12 * j) * k; });
     }
     function bossBegin() {
       bossMake();
@@ -10266,6 +10871,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         for (let k = 1; k <= 6; k++) { const p = runnerAt(Q, Q.u * (1 - k / 7)); RG.fx.push({ at: RG.t + k * 0.05, p: [p[0], 0.25, p[1]], size: 1.6 }); } } }
     function bossPhase2() { RB.ph = 2; RB.t2 = RG.t; RB.nextRun = RG.t + 1.4; RB.runN = 0; RB.pairStep = 0; RB.pairSecond = -1; RB.ladyDone = false; RB.lookDue = -1;
       for (const S of RB.strands) { S.st = 'held'; S.t = 0; S.u = 1; }             // (its hold on him is whole again, and nothing of it can be blown now)
+      if (cast.ryan) cast.ryan.cold54 = 0.85;
       rgCall(W.rbDown); sfx54('u54down', 1, 0); if (kit && kit.buzz) kit.buzz([120, 60, 220]); RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; rgNerve(0.15); voSay('down2', { pri: 3 }); }
     function bossFrame(t, dt) {
       RG.t = t; RB.t = t;
@@ -10283,6 +10889,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           else if (S.st === 'tight') tight++;
           else if (S.st === 'gone') { gone++; if (S.t >= BN.regrow) { S.st = 'grow'; S.t = 0; S.round++; S.dur = Math.max(BN.slideMin, BN.slide - 0.6 * S.round); } } }
         RB.tight = tight; if (tight) rgNerve(-BN.tightDrain * tight * dt);
+        if (cast.ryan) cast.ryan.cold54 = Math.min(1, 0.3 + 0.17 * tight);   // (him turning cold: the more of it on him, the colder)
         RB.lift += Math.max(-0.4 * dt, Math.min(0.4 * dt, tight * BN.lift - RB.lift));
         if (!RG.failed && tight >= BN.tightMax) rgFail('ryan');
         else if (gone === BN.strands && !RG.look) bossPhase2();
@@ -10347,7 +10954,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        (stubFilm's `post`). Its runners on the ground are the fight's alone: none in a film. (Its name is the one its callers
        have always used: the films call it where the hair once was) */
     function hairFilm(on, off, t) {
-      if (!on) { if (RB.g) RB.g.visible = false; return; }
+      if (!on) { if (RB.g) RB.g.visible = false; if (cast.ryan) cast.ryan.cold54 = 0; return; }
       bossMake(); RB.g.visible = true; RB.t = t;
       const P = cast.ryan;
       if (P && P.ready && P.head && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_zgA); RB.head[0] = _zgA.x; RB.head[1] = _zgA.y + 0.09; RB.head[2] = _zgA.z; }
@@ -10355,6 +10962,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       rbEnds();
       camera.getWorldPosition(_zgB);
       for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.45 * Math.min(1, Math.max(0, off)); lightLay(S, true); }
+      if (P) P.cold54 = 0.85 * (1 - Math.min(1, Math.max(0, off)));
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
     }
     /* HIS BREATH IN A FILM (the endings: B's breath over Ryan's face): the game's own gold puffs laid by the film's clock
@@ -10375,6 +10983,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
       for (const S of RB.strands) { S.st = 'off'; lightLay(S, false); }
       if (cast.ryan && cast.ryan.group) cast.ryan.group.position.y = 0;
+      if (cast.ryan) cast.ryan.cold54 = 0;
       if (typeof gaze === 'function' && cast.ryan) gaze(cast.ryan, null, { secs: 0.2 });
       RB.lift = 0;
     }
