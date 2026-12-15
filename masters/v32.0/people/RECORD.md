@@ -311,3 +311,14 @@ Rose's right wrist reads 5.2 degrees, inside the gate's noise).
 - THE DEFAULT (his R37: nothing asked; his rule of v28.0: no model made a second time without his yes): none of these is
   a reason to make anyone again. Each is mended in the paint at no credits, when the bodies' paint is laid out again
   (the same list as Ryan's and Jason's, §3), before the chapter's M9; until then they stand as they came.
+
+- RIGGED, TAKEN AND PREPARED (15 Dec 2026): `FINGERS=0 sh masters/v32.0/people/rigall.sh p54benny2:1.66 p54rose2:1.55
+  p54meiling2:1.62` (5 credits each); their takes `sh masters/v32.0/people/takes.sh <name> lib lib 0,243,11,12,<talk>` (Idle,
+  Idle_3, Idle_02, Idle_03 and Talk_with_Hands_Open for Benny, Talk_with_Right_Hand_Open for Rose and Mei Ling: 15 credits
+  each); their lighter bodies `sh masters/v32.0/people/bodies.sh <name> 40000` (5 each); `people.sh p54benny2 p54rose2
+  p54meiling2` writes each to the role's own key: assets/p54benny.glb (40,000) and p54bennyh.glb (300,000), p54rose(h),
+  p54meiling(h). Their stand-ins (Mr Koh, Grace, Jun) are gone from the chapter.
+- THEIR STAND PICKED BY THE ARMS (each take posed at five moments, each upper arm's angle from straight down, in the game,
+  dbg.fn.pose; the same numbers on all three bodies, as Meshy lays one motion on each): Idle 20 to 32 left, 38 to 48 right;
+  **Idle_3 12 to 21 either side (USED)**; Idle_02 23 to 26 and 35 to 37; Idle_03 35 to 121 (a gesture). None is inside the 10
+  of a person at ease: Idle_3 is the nearest, as it was for Lily and Desmond. Still open with the others (the tracker's §9, 11).
