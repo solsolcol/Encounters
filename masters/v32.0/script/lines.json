@@ -2790,7 +2790,7 @@
       "key": "ml54c1",
       "who": "ml",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Aaah!"
     },
@@ -2798,7 +2798,7 @@
       "key": "ml54c2",
       "who": "ml",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "No, no, no!"
     },
@@ -2806,7 +2806,7 @@
       "key": "bn54c1",
       "who": "bn",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Aiyoh!"
     },
@@ -2814,7 +2814,7 @@
       "key": "bn54c2",
       "who": "bn",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Wah!"
     },
@@ -2822,7 +2822,7 @@
       "key": "rs54c1",
       "who": "rs",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Aiyah!"
     },
@@ -2830,7 +2830,7 @@
       "key": "rs54c2",
       "who": "rs",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Aiyoh, aiyoh!"
     },
@@ -2838,7 +2838,7 @@
       "key": "js54c1",
       "who": "js",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Wah lau!"
     },
@@ -2846,7 +2846,7 @@
       "key": "js54c2",
       "who": "js",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Oi, oi, oi!"
     },
@@ -2854,7 +2854,7 @@
       "key": "ly54c1",
       "who": "ly",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Amituofo!"
     },
@@ -2862,7 +2862,7 @@
       "key": "ds54c1",
       "who": "ds",
       "at": "game",
-      "pool": "scream",
+      "pool": "cryNine",
       "where": "the way back's game: a cry from one of the nine as a ghost reaches the line (said only when nobody is speaking) (mine)",
       "text": "Oh no. Oh no."
     }

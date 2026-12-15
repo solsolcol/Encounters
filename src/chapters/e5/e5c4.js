@@ -85,7 +85,7 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 0 of 348 MEASURED from their takes; the other 348 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 0 of 366 MEASURED from their takes; the other 366 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv54o1': 4.78, 'zv54o2': 0.87, 'zv54o3': 4.35, 'zv54o4': 7.39, 'zv54i1': 3.04, 'zv54i2': 2.17, 'zv54i3': 7.83,
     'zv54i4': 1.74, 'zv54i5': 5.22, 'zv54i6': 6.09, 'zv54i7': 1.74, 'zv54i8': 8.26, 'zv54i9': 1.3, 'zv54i10': 1.74,
@@ -116,7 +116,8 @@
     'zv54g91': 5.22, 'zv54g92': 5.22, 'zv54g93': 4.78, 'zv54g94': 4.78, 'zv54g95': 5.22, 'zv54g96': 3.48,
     'zv54g97': 7.83, 'zv54g98': 6.96, 'zv54g99': 6.09, 'zv54g100': 6.52, 'zv54x1': 2.61, 'zv54x2': 4.78,
     'zv54x3': 0.87, 'zv54x4': 1.3, 'zv54x5': 1.74, 'zv54x6': 1.74, 'zv54x7': 3.04, 'zv54x8': 2.17, 'zv54x9': 1.74,
-    'zv54x10': 3.48, 'zv54x11': 3.48, 'zv54x12': 4.78, 'zv54x13': 1.74, 'zv54x14': 2.61,
+    'zv54x10': 3.48, 'zv54x11': 3.48, 'zv54x12': 4.78, 'zv54x13': 1.74, 'zv54x14': 2.61, 'zv54u1': 0.43,
+    'zv54u2': 0.43, 'zv54u3': 0.43, 'zv54u4': 0.87, 'zv54u5': 0.43, 'zv54u6': 0.43, 'zv54u7': 0.87, 'zv54u8': 0.87,
     /* Ryan */
     'ry54o1': 1.74, 'ry54o2': 0.87, 'ry54i1': 1.74, 'ry54t1': 3.48, 'ry54A1': 0.87, 'ry54A2': 2.17, 'ry54A3': 0.87,
     'ry54A4': 3.04, 'ry54A5': 1.3, 'ry54A6': 3.91, 'ry54A7': 1.3, 'ry54B1': 0.43, 'ry54C1': 3.48, 'ry54C2': 5.65,
@@ -126,29 +127,31 @@
     'js54o1': 4.35, 'js54o2': 4.78, 'js54o3': 3.91, 'js54o4': 2.17, 'js54i1': 2.17, 'js54f1': 2.61, 'js54f2': 1.3,
     'js54f3': 1.3, 'js54b1': 1.74, 'js54b2': 0.43, 'js54A1': 2.61, 'js54B1': 0.87, 'js54C1': 1.3, 'js54C2': 3.04,
     'js54D1': 1.3, 'js54D2': 3.04, 'js54g1': 3.48, 'js54g2': 3.91, 'js54g3': 2.61, 'js54g4': 3.91, 'js54g5': 3.04,
-    'js54g6': 5.22, 'js54g7': 3.04, 'js54g8': 3.91, 'js54x1': 2.61, 'js54x2': 3.91,
+    'js54g6': 5.22, 'js54g7': 3.04, 'js54g8': 3.91, 'js54x1': 2.61, 'js54x2': 3.91, 'js54c1': 0.87, 'js54c2': 1.3,
     /* Auntie Lily */
     'ly54o1': 4.78, 'ly54o2': 4.35, 'ly54o3': 6.09, 'ly54o4': 2.61, 'ly54i1': 0.87, 'ly54f1': 0.43, 'ly54A1': 1.3,
     'ly54A2': 6.52, 'ly54A3': 3.91, 'ly54B1': 2.17, 'ly54B2': 5.22, 'ly54C1': 0.87, 'ly54C2': 5.65, 'ly54D1': 3.04,
     'ly54D2': 1.3, 'ly54g1': 1.74, 'ly54g2': 3.48, 'ly54g3': 3.04, 'ly54g4': 3.04, 'ly54g5': 1.74, 'ly54g6': 3.91,
-    'ly54g7': 2.61, 'ly54g8': 3.04, 'ly54x1': 1.74, 'ly54x2': 5.22,
+    'ly54g7': 2.61, 'ly54g8': 3.04, 'ly54x1': 1.74, 'ly54x2': 5.22, 'ly54c1': 0.43,
     /* Desmond */
     'ds54o1': 3.91, 'ds54o2': 2.17, 'ds54i1': 0.87, 'ds54i2': 3.91, 'ds54f1': 2.61, 'ds54b1': 1.74, 'ds54A1': 3.48,
     'ds54g1': 3.04, 'ds54g2': 3.91, 'ds54g3': 3.04, 'ds54g4': 3.04, 'ds54g5': 2.61, 'ds54g6': 3.48, 'ds54g7': 4.35,
-    'ds54g8': 4.35, 'ds54x1': 3.91, 'ds54x2': 2.61,
+    'ds54g8': 4.35, 'ds54x1': 3.91, 'ds54x2': 2.61, 'ds54c1': 1.74,
     /* Uncle Benny */
     'bn54o1': 4.78, 'bn54i1': 1.74, 'bn54f1': 7.39, 'bn54b1': 1.74, 'bn54B1': 2.61, 'bn54D1': 1.3, 'bn54g1': 4.78,
     'bn54g2': 5.22, 'bn54g3': 4.78, 'bn54g4': 3.48, 'bn54g5': 3.04, 'bn54g6': 4.35, 'bn54g7': 3.04, 'bn54g8': 2.61,
     'bn54g9': 3.48, 'bn54g10': 2.17, 'bn54g11': 2.17, 'bn54g12': 2.17, 'bn54x1': 2.61, 'bn54x2': 3.91,
+    'bn54c1': 0.43, 'bn54c2': 0.43,
     /* Auntie Rose */
     'rs54o1': 3.48, 'rs54i1': 0.43, 'rs54i2': 1.74, 'rs54f1': 2.17, 'rs54b1': 3.48, 'rs54B1': 2.61, 'rs54B2': 2.17,
     'rs54B3': 3.91, 'rs54C1': 1.74, 'rs54D1': 0.43, 'rs54g1': 3.91, 'rs54g2': 2.61, 'rs54g3': 2.61, 'rs54g4': 2.61,
     'rs54g5': 1.74, 'rs54g6': 4.78, 'rs54g7': 2.17, 'rs54g8': 3.91, 'rs54g9': 2.17, 'rs54g10': 3.04,
-    'rs54g11': 2.17, 'rs54g12': 2.61, 'rs54x1': 2.17, 'rs54x2': 2.17,
+    'rs54g11': 2.17, 'rs54g12': 2.61, 'rs54x1': 2.17, 'rs54x2': 2.17, 'rs54c1': 0.43, 'rs54c2': 0.87,
     /* Mei Ling */
     'ml54o1': 2.61, 'ml54i1': 2.17, 'ml54f1': 2.61, 'ml54b1': 2.17, 'ml54B1': 1.3, 'ml54C1': 2.61, 'ml54g1': 3.04,
     'ml54g2': 2.61, 'ml54g3': 3.04, 'ml54g4': 4.35, 'ml54g5': 2.17, 'ml54g6': 2.61, 'ml54g7': 2.61, 'ml54g8': 4.35,
-    'ml54g9': 2.17, 'ml54g10': 3.48, 'ml54g11': 2.17, 'ml54g12': 1.3, 'ml54x1': 2.61, 'ml54x2': 4.35
+    'ml54g9': 2.17, 'ml54g10': 3.48, 'ml54g11': 2.17, 'ml54g12': 1.3, 'ml54x1': 2.61, 'ml54x2': 4.35,
+    'ml54c1': 0.43, 'ml54c2': 1.3
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -499,7 +502,25 @@
     'ry54x5': ['ry', 'tree', "Its hair is so long."],
     'ry54x6': ['ry', 'tree', "It wants me to come up."],
     'ry54x7': ['ry', 'tree', "So quiet up there."],
-    'ry54x8': ['ry', 'tree', "I'm okay. I just want to look a bit more."]
+    'ry54x8': ['ry', 'tree', "I'm okay. I just want to look a bit more."],
+    'zv54u1': ['zv', 'game', "Ugh!"],
+    'zv54u2': ['zv', 'game', "Agh!"],
+    'zv54u3': ['zv', 'game', "Hnngh!"],
+    'zv54u4': ['zv', 'game', "Aagh... ugh."],
+    'zv54u5': ['zv', 'game', "Hah!"],
+    'zv54u6': ['zv', 'game', "Ah!"],
+    'zv54u7': ['zv', 'game', "Aaaghh... nnnghh..."],
+    'zv54u8': ['zv', 'game', "Ohh... ugh..."],
+    'ml54c1': ['ml', 'game', "Aaah!"],
+    'ml54c2': ['ml', 'game', "No, no, no!"],
+    'bn54c1': ['bn', 'game', "Aiyoh!"],
+    'bn54c2': ['bn', 'game', "Wah!"],
+    'rs54c1': ['rs', 'game', "Aiyah!"],
+    'rs54c2': ['rs', 'game', "Aiyoh, aiyoh!"],
+    'js54c1': ['js', 'game', "Wah lau!"],
+    'js54c2': ['js', 'game', "Oi, oi, oi!"],
+    'ly54c1': ['ly', 'game', "Amituofo!"],
+    'ds54c1': ['ds', 'game', "Oh no. Oh no."]
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
@@ -507,7 +528,7 @@
     in: ['zv54i1', 'rs54i1', 'ds54i1', 'bn54i1', 'zv54i2', 'zv54i3', 'ry54i1', 'zv54i4', 'ds54i2', 'zv54i5', 'zv54i6', 'js54i1', 'ly54i1', 'ml54i1', 'zv54i7', 'rs54i2', 'zv54i8', 'zv54i9', 'zv54i10'],
     fence: ['js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'zv54f1', 'js54f2', 'ly54f1', 'zv54f2', 'zv54f3', 'js54f3', 'ds54f1', 'zv54f4'],
     back: ['zv54b1', 'ml54b1', 'js54b1', 'ds54b1', 'js54b2', 'bn54b1', 'rs54b1', 'zv54b2', 'zv54b3', 'zv54b4', 'zv54b5', 'zv54b6', 'zv54b7', 'zv54b8', 'zv54b9', 'zv54b10'],
-    game: ['zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12'],
+    game: ['zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1'],
     tree: ['zv54x1', 'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11', 'zv54x12', 'zv54x13', 'zv54x14', 'js54x1', 'js54x2', 'ly54x1', 'ly54x2', 'ds54x1', 'ds54x2', 'bn54x1', 'bn54x2', 'rs54x1', 'rs54x2', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8'],
     turn: ['ry54t1', 'zv54t1'],
     endA: ['zv54A1', 'ry54A1', 'zv54A2', 'ds54A1', 'js54A1', 'zv54A3', 'zv54A4', 'ly54A1', 'ry54A2', 'zv54A5', 'zv54A6', 'ly54A2', 'zv54A7', 'ry54A3', 'zv54A8', 'zv54A9', 'ry54A4', 'zv54A10', 'ry54A5', 'zv54A11', 'ry54A6', 'zv54A12', 'ry54A7', 'ly54A3', 'zv54A13', 'zv54A14'],
@@ -577,7 +598,11 @@
     w_limb: ['ml54g3'],
     stoppedMl: ['ml54g9', 'ml54g10'],
     freedMl: ['ml54g11', 'ml54g12'],
-    ryanHeld: ['ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8']
+    ryanHeld: ['ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8'],
+    ugh: ['zv54u1', 'zv54u2', 'zv54u3', 'zv54u4'],
+    gasp: ['zv54u5', 'zv54u6'],
+    faint: ['zv54u7', 'zv54u8'],
+    cryNine: ['ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1']
   };
   /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.
      Timed on the take's breaths from the line's own start once it is voiced (kit.captions, the thirtieth seam) */
@@ -9228,7 +9253,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* a strike that has landed: on him (his eyes up) or through him (down) */
     function ghostLands(G) { ghDirSet(G); if (G.tgt && G.tgt.P) { lineHit(G); return; } if (RG.downK > 0.6) passThrough(G); else scare(G); }
     /* one that got to the nine: what reaches them costs them as one let past him does */
-    function lineHit(G) { RG.through++; RG.stThrough++; G.st = 'through'; G.t = 0; sfx54('u54cry', 1, 0); if (kit && kit.buzz) kit.buzz([60, 40, 60]); if (RG.stg > 0) rgNerve(-RN.through); }
+    function lineHit(G) { RG.through++; RG.stThrough++; G.st = 'through'; G.t = 0; sfx54('u54cry', 1, 0); if (kit && kit.buzz) kit.buzz([60, 40, 60]); if (RG.stg > 0) rgNerve(-RN.through);
+      voSay('cryNine', { pri: 2 }); }                                        // (one of them cries out, if nobody is speaking: said now or not at all)
     /* THE HEADLESS SOLDIERS: a file standing in the footway; it marches on him in step; each in turn breaks ranks, runs
        and seizes with both hands. (Walking and Running are the rig's own; Grab a written take; thrown back, he stands
        to attention, his arms fly wide and he falls flat: Shot_and_Fall_Backward) */
@@ -9409,7 +9435,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
       sfx54('u54scare', 1, 0); sfx54('u54msting', 0.9, 0);       // (the scare's own sound and the score's hit, together)
-      cutLine('zv'); VO.wait.length = 0; rgAt(0.7, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him: R41 of chapter 3; then what he says of it)
+      cutLine('zv'); VO.wait.length = 0; voGrunt('ugh'); rgAt(1.1, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it)
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
       rgNerve(-RN.hit); RG.chant *= 0.5;                      // (a scare takes half of what the chant had gathered)
       rgCost(RW.hitSanity);
@@ -9429,7 +9455,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       sfx54('u54broke', 1, 0); if (kit && kit.buzz) kit.buzz([60, 60, 60]);
       if (RG.broken >= RN.maxBroken) rgFail('nine'); else voBroke(RG.broken - 1); }
     const rgLoss = () => ({ say: RG.failWhy === 'nine' ? W.rgLostNine : RG.failWhy === 'ryan' ? W.rgLostRyan : W.rgLostFaint, teaching: W.rgLostTeach, resume: true });
-    function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null; voStop();
+    function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null; voStop(); voFaint();
       sfx54('u54mfall', 1, 0);                                 // (the loss is not silent either: a low swell and its tail)
       rgSightBack(); chantBtn();
       if (kit) { kit.railsMarks(null); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
@@ -9438,7 +9464,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* THE TREE LOOKS (the plan's 9.3.3, stretch 4): a white ring opens from the top of his sight; when it has opened, his
        eyes must be down, and stay down until it has looked away. Seen: Sanity, hard, and the nine's nerve */
     function treeLook(fast) { RG.look = { t0: RG.t, warn: fast ? RN.lookWarnFast : RN.lookWarn, st: 'warn', t1: 0 }; sfx54('u54look', 1, 0); rgCall(W.rgLookCall); voSay('look', { pri: 3 }); }
-    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; cutLine('zv'); VO.wait.length = 0;
+    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; cutLine('zv'); VO.wait.length = 0; voGrunt('gasp');
       if (kit && kit.buzz) kit.buzz([200, 60, 200]); sfx54('u54seen', 1, 0);
       if (kit && kit.pop) kit.pop(W.rgSeen, { screen: { sx: 0.5, sy: 0.36 }, tone: 'white', big: true, secs: 1.6, key: 'nine54' });
       rgNerve(-RN.lookNerve); rgCost(RN.lookSanity); }
@@ -10460,7 +10486,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          seconds somebody says something (his word to the nine; a devotee's fear, more of it as their nerve falls).
        A stream of its own for every draw (v6.15): nothing of the game's stream is spent on a voice. */
     const VO = { bag: {}, lastOf: {}, cool: {}, wait: [], pri: 0, lastWho: '', lastSaid: -9, gap: 3.5, seen: new Set(), lowS: 0, lowN: false, ryanAt: 0, nineAt: 0, rnd: 4177, on: false, n: 0, log: [] };
-    const VO_COOL = { tell: 5, clear: 3.4, perfect: 3.4, down: 7, nine: 8, fear: 6, nobreath: 8, snap: 4, tight: 5, through: 5, hit: 0, look: 0 };
+    const VO_COOL = { tell: 5, clear: 3.4, perfect: 3.4, down: 7, nine: 8, fear: 6, nobreath: 8, snap: 4, tight: 5, through: 5, hit: 0, look: 0, cryNine: 4 };
     /* (who has stopped, by the script's two letters, in the order the game stops them: NINE54) */
     const VO_STOP = ['ml', 'bn', 'rs', 'js'], VO_CAP = { ml: 'Ml', bn: 'Bn', rs: 'Rs' };
     const VO_SEE = { pocong: 'seePocong', soldier: 'seeSoldier', pontianak: 'seePonti', redlady: 'seeLady' };
@@ -10521,6 +10547,32 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* ONE OF THE NINE STOPS (their own words first, then his, by name), AND WALKS AGAIN */
     function voBroke(i) { const c = VO_CAP[VO_STOP[i]]; if (!c) return; voSay('stopped' + c, { pri: 3 }); voThen('stop' + c, { pri: 3, wait: 6 }); }
     function voFreed(i) { const c = VO_CAP[VO_STOP[i]]; if (!c) return; voThen('freed' + c, { pri: 2, wait: 6 }); voThen('back', { pri: 2, wait: 9 }); }
+    /* A CRY LANDS ON THE FRAME ITS CAUSE DOES (v13.0; Chad's R41 of episode 5 chapter 3: "Same for every hit the player gets,
+       but maybe more like an ughh sound"): never queued behind a line, never a caption. His own line still speaking is
+       knocked out of him (cutLine: the engine's 60 ms ramp), the cry is played at once as a sound, and the line window is
+       held for its length, so what he says of the hit comes after it. A cry with no take yet is nothing at all (a
+       caption reading "Ugh!" is worse than silence under the hit's own sound). */
+    function voGrunt(pool) {
+      if (!VO.on || !RG.on || RG.failed || RG.ended || !POOLS[pool]) return false;
+      const key = voPick(pool); if (!key) return false;
+      cutLine('zv');
+      if (!VOICED.has(key)) return false;
+      if (worldSfx && !(soundOff && soundOff())) worldSfx(key, 1, 1, 0);
+      speak.voiceTo = Math.max(speak.voiceTo, dayClock.t + (SECS[key] || 1.0)); speak.until = Math.max(speak.until, speak.voiceTo + 0.15); heard.add(key);
+      VO.pri = 3; VO.lastSaid = RG.t; VO.n++; VO.log.push([+RG.t.toFixed(2), key]); if (VO.log.length > 600) VO.log.shift();
+      return true;
+    }
+    /* HE GOES DOWN (the game lost; his R41 there: "When the player faints, as he faints there should maybe be a groaning
+       voice from the player"): whatever is being said goes down with him (the engine's own law at a faint, v6.6) and his
+       groan begins on that frame, under the engine's faint. Called after voStop(), so it asks nothing of the player */
+    function voFaint() {
+      const P = POOLS.faint; if (!P || !P.length) return false;
+      const key = P[Math.floor(voRnd() * P.length) % P.length];
+      cutLine(null);
+      if (!VOICED.has(key) || !worldSfx || (soundOff && soundOff())) return false;
+      worldSfx(key, 1, 1, 0); heard.add(key); VO.log.push([+RG.t.toFixed(2), key]);
+      return true;
+    }
     /* EVERY FRAME OF THE GAME: what was waiting for a gap; his Sanity and their nerve, said once as each falls; and, when
        nobody has spoken for a few seconds, somebody does */
     function voTick() {

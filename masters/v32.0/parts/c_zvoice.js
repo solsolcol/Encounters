@@ -18,7 +18,7 @@
          seconds somebody says something (his word to the nine; a devotee's fear, more of it as their nerve falls).
        A stream of its own for every draw (v6.15): nothing of the game's stream is spent on a voice. */
     const VO = { bag: {}, lastOf: {}, cool: {}, wait: [], pri: 0, lastWho: '', lastSaid: -9, gap: 3.5, seen: new Set(), lowS: 0, lowN: false, ryanAt: 0, nineAt: 0, rnd: 4177, on: false, n: 0, log: [] };
-    const VO_COOL = { tell: 5, clear: 3.4, perfect: 3.4, down: 7, nine: 8, fear: 6, nobreath: 8, snap: 4, tight: 5, through: 5, hit: 0, look: 0 };
+    const VO_COOL = { tell: 5, clear: 3.4, perfect: 3.4, down: 7, nine: 8, fear: 6, nobreath: 8, snap: 4, tight: 5, through: 5, hit: 0, look: 0, cryNine: 4 };
     /* (who has stopped, by the script's two letters, in the order the game stops them: NINE54) */
     const VO_STOP = ['ml', 'bn', 'rs', 'js'], VO_CAP = { ml: 'Ml', bn: 'Bn', rs: 'Rs' };
     const VO_SEE = { pocong: 'seePocong', soldier: 'seeSoldier', pontianak: 'seePonti', redlady: 'seeLady' };
@@ -79,6 +79,32 @@
     /* ONE OF THE NINE STOPS (their own words first, then his, by name), AND WALKS AGAIN */
     function voBroke(i) { const c = VO_CAP[VO_STOP[i]]; if (!c) return; voSay('stopped' + c, { pri: 3 }); voThen('stop' + c, { pri: 3, wait: 6 }); }
     function voFreed(i) { const c = VO_CAP[VO_STOP[i]]; if (!c) return; voThen('freed' + c, { pri: 2, wait: 6 }); voThen('back', { pri: 2, wait: 9 }); }
+    /* A CRY LANDS ON THE FRAME ITS CAUSE DOES (v13.0; Chad's R41 of episode 5 chapter 3: "Same for every hit the player gets,
+       but maybe more like an ughh sound"): never queued behind a line, never a caption. His own line still speaking is
+       knocked out of him (cutLine: the engine's 60 ms ramp), the cry is played at once as a sound, and the line window is
+       held for its length, so what he says of the hit comes after it. A cry with no take yet is nothing at all (a
+       caption reading "Ugh!" is worse than silence under the hit's own sound). */
+    function voGrunt(pool) {
+      if (!VO.on || !RG.on || RG.failed || RG.ended || !POOLS[pool]) return false;
+      const key = voPick(pool); if (!key) return false;
+      cutLine('zv');
+      if (!VOICED.has(key)) return false;
+      if (worldSfx && !(soundOff && soundOff())) worldSfx(key, 1, 1, 0);
+      speak.voiceTo = Math.max(speak.voiceTo, dayClock.t + (SECS[key] || 1.0)); speak.until = Math.max(speak.until, speak.voiceTo + 0.15); heard.add(key);
+      VO.pri = 3; VO.lastSaid = RG.t; VO.n++; VO.log.push([+RG.t.toFixed(2), key]); if (VO.log.length > 600) VO.log.shift();
+      return true;
+    }
+    /* HE GOES DOWN (the game lost; his R41 there: "When the player faints, as he faints there should maybe be a groaning
+       voice from the player"): whatever is being said goes down with him (the engine's own law at a faint, v6.6) and his
+       groan begins on that frame, under the engine's faint. Called after voStop(), so it asks nothing of the player */
+    function voFaint() {
+      const P = POOLS.faint; if (!P || !P.length) return false;
+      const key = P[Math.floor(voRnd() * P.length) % P.length];
+      cutLine(null);
+      if (!VOICED.has(key) || !worldSfx || (soundOff && soundOff())) return false;
+      worldSfx(key, 1, 1, 0); heard.add(key); VO.log.push([+RG.t.toFixed(2), key]);
+      return true;
+    }
     /* EVERY FRAME OF THE GAME: what was waiting for a gap; his Sanity and their nerve, said once as each falls; and, when
        nobody has spoken for a few seconds, somebody does */
     function voTick() {

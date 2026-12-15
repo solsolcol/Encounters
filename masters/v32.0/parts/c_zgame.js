@@ -552,7 +552,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* a strike that has landed: on him (his eyes up) or through him (down) */
     function ghostLands(G) { ghDirSet(G); if (G.tgt && G.tgt.P) { lineHit(G); return; } if (RG.downK > 0.6) passThrough(G); else scare(G); }
     /* one that got to the nine: what reaches them costs them as one let past him does */
-    function lineHit(G) { RG.through++; RG.stThrough++; G.st = 'through'; G.t = 0; sfx54('u54cry', 1, 0); if (kit && kit.buzz) kit.buzz([60, 40, 60]); if (RG.stg > 0) rgNerve(-RN.through); }
+    function lineHit(G) { RG.through++; RG.stThrough++; G.st = 'through'; G.t = 0; sfx54('u54cry', 1, 0); if (kit && kit.buzz) kit.buzz([60, 40, 60]); if (RG.stg > 0) rgNerve(-RN.through);
+      voSay('cryNine', { pri: 2 }); }                                        // (one of them cries out, if nobody is speaking: said now or not at all)
     /* THE HEADLESS SOLDIERS: a file standing in the footway; it marches on him in step; each in turn breaks ranks, runs
        and seizes with both hands. (Walking and Running are the rig's own; Grab a written take; thrown back, he stands
        to attention, his arms fly wide and he falls flat: Shot_and_Fall_Backward) */
@@ -733,7 +734,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
       sfx54('u54scare', 1, 0); sfx54('u54msting', 0.9, 0);       // (the scare's own sound and the score's hit, together)
-      cutLine('zv'); VO.wait.length = 0; rgAt(0.7, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him: R41 of chapter 3; then what he says of it)
+      cutLine('zv'); VO.wait.length = 0; voGrunt('ugh'); rgAt(1.1, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it)
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
       rgNerve(-RN.hit); RG.chant *= 0.5;                      // (a scare takes half of what the chant had gathered)
       rgCost(RW.hitSanity);
@@ -753,7 +754,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       sfx54('u54broke', 1, 0); if (kit && kit.buzz) kit.buzz([60, 60, 60]);
       if (RG.broken >= RN.maxBroken) rgFail('nine'); else voBroke(RG.broken - 1); }
     const rgLoss = () => ({ say: RG.failWhy === 'nine' ? W.rgLostNine : RG.failWhy === 'ryan' ? W.rgLostRyan : W.rgLostFaint, teaching: W.rgLostTeach, resume: true });
-    function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null; voStop();
+    function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null; voStop(); voFaint();
       sfx54('u54mfall', 1, 0);                                 // (the loss is not silent either: a low swell and its tail)
       rgSightBack(); chantBtn();
       if (kit) { kit.railsMarks(null); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
@@ -762,7 +763,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* THE TREE LOOKS (the plan's 9.3.3, stretch 4): a white ring opens from the top of his sight; when it has opened, his
        eyes must be down, and stay down until it has looked away. Seen: Sanity, hard, and the nine's nerve */
     function treeLook(fast) { RG.look = { t0: RG.t, warn: fast ? RN.lookWarnFast : RN.lookWarn, st: 'warn', t1: 0 }; sfx54('u54look', 1, 0); rgCall(W.rgLookCall); voSay('look', { pri: 3 }); }
-    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; cutLine('zv'); VO.wait.length = 0;
+    function lookLands() { const K = RG.look; K.st = 'seen'; K.t1 = RG.t; RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; cutLine('zv'); VO.wait.length = 0; voGrunt('gasp');
       if (kit && kit.buzz) kit.buzz([200, 60, 200]); sfx54('u54seen', 1, 0);
       if (kit && kit.pop) kit.pop(W.rgSeen, { screen: { sx: 0.5, sy: 0.36 }, tone: 'white', big: true, secs: 1.6, key: 'nine54' });
       rgNerve(-RN.lookNerve); rgCost(RN.lookSanity); }

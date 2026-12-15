@@ -38,7 +38,7 @@ POOL = {'seePocong': 'grim', 'seeSoldier': 'grim', 'seePonti': 'wary', 'seeLady'
         'w_trunk': 'alarmed', 'w_parade': 'uneasy', 'w_overhead': 'alarmed', 'w_tail': 'alarmed', 'w_drain': 'alarmed', 'w_ladyLamp': 'uneasy', 'w_across': 'alarmed', 'w_farLamp': 'uneasy',
         'w_flank': 'alarmed', 'w_bundle': 'puzzled', 'w_sentry': 'uneasy', 'w_crosser': 'startled', 'w_perch': 'alarmed', 'w_sea': 'alarmed', 'w_fake': 'startled', 'w_banana': 'uneasy',
         'w_crown': 'alarmed', 'w_limb': 'alarmed',
-        'ugh': 'in pain', 'gasp': 'startled', 'faint': 'in agony', 'scream': 'terrified'}
+        'ugh': 'in pain', 'gasp': 'startled', 'faint': 'in agony', 'cryNine': 'terrified'}
 # (a line of a pool that is not said as the pool's others are)
 BY_TEXT = {"Namo tassa... namo tassa... aiyah, what comes next.": 'nervous', "My knee. Of all nights, my knee.": 'pained', "Next time we go for supper only. No more walk.": 'nervous',
            "I am too old for this. Really.": 'weary', "I'm not filming. See? Phone in pocket.": 'nervous', "Why I open my big mouth. Why.": 'regretful', "I told his mother I would look after him.": 'anxious',
@@ -47,12 +47,12 @@ BY_TEXT = {"Namo tassa... namo tassa... aiyah, what comes next.": 'nervous', "My
            "Good. Like that. Keep going.": 'reassuring', "If you are scared, chant with me.": 'reassuring', "Good. Keep going.": 'relieved', "I'm okay. Keep walking.": 'strained'}
 
 
-# HIS CRIES AND THE NINE'S (the pools ugh, gasp, faint, scream): a cry is a PERFORMANCE, so each is said on eleven_v4, which plays
+# HIS CRIES AND THE NINE'S (the pools ugh, gasp, faint, cryNine): a cry is a PERFORMANCE, so each is said on eleven_v4, which plays
 # a tag as one (e5c3's R52: "the groan is so unemotional, add some pain into it": eleven_v3 read his groan flat); the nine's
 # at stability 0.5 (0.8 holds a speaker to one person across lines and flattens a scream; a cry of one word is no line to
 # know a person by), similarity 0.9. Three takes of each, picked by its measured strain (tools/crystrain.py), never by the
 # tighter read (CLAUDE.md, v31.0 R57).
-CRY = {'ugh', 'gasp', 'faint', 'scream'}
+CRY = {'ugh', 'gasp', 'faint', 'cryNine'}
 BY_TEXT.update({'Aaah!': 'screaming', 'Aiyoh!': 'shocked', 'Wah!': 'shocked', 'Aiyah!': 'shocked', 'Wah lau!': 'shocked'})
 def main(ats):
     S = json.load(open(SCRIPT, encoding='utf-8'))
