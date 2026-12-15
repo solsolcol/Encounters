@@ -105,7 +105,13 @@ REFUSED = {}
 # it least, and why (written into make.sh's voices section too). And PICKS MADE BY THE WORDS: every pick was heard again by
 # an UNPROMPTED transcriber (finish.py; the prompted one writes the script back, R110 of episode 4 chapter 5), and where
 # the measured pick's word was heard as another and another clean take's was heard right, that take is taken
-CHOSEN = {}      # (v32.0: none yet; a pick made by the words goes here with its reason, as v31.0's did)
+CHOSEN = {  # (v32.0) PICKS MADE BY THE VOICE: his 133 picked lines were measured as one person (tools/voiceid.py, each against
+    # the centre of his own 62 lines of 2.5 s of voice or more: those read 0.67 to it on average, his lines under 1.5 s 0.51).
+    # Where the measured pick read far from his own voice and the line's other take, clean and whole, read much closer,
+    # the closer one is taken (eleven_v3 re-rolls a voice's character take by take: e5c3's R15)
+    'zv54g17': ('b', 'by the voice: a reads 0.09 to his own long lines, b 0.27 (one word, 0.6 s: neither can read high)'),
+    'zv54g20': ('a', 'by the voice: b reads 0.14 to his own long lines, a 0.53'),
+    'zv54x4': ('b', 'by the voice: a reads 0.36 to his own long lines, b 0.55')}
 
 def score(t, who, nwords, med=None, pali=False):
     ok = t['clean_end'] and not t['tag_said'] and (pali or t['sim'] >= 0.8) and not t.get('refused')

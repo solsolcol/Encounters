@@ -1439,7 +1439,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     const rgDbg = { freeze(on = true) { RG.frozen = !!on; return RG.frozen; }, only(kind) { RG.only = kind || null; return RG.only; }, lay: rgLay,
                     /* (a probe begins the game with no instructions window; sets a stretch to begin at; fills the chant's meter) */
-                    score: () => scSnap(), voice: () => ({ n: VO.n, log: VO.log.slice(-40), waiting: VO.wait.length, on: VO.on }),
+                    score: () => scSnap(), voice: (all) => ({ n: VO.n, log: all ? VO.log.slice() : VO.log.slice(-40), waiting: VO.wait.length, on: VO.on }),
                     brief(on) { RG.noBrief = !on; return !RG.noBrief; }, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
                     /* (the held game stepped on by exactly `dt`: a strike a fifth of a second long, a twentieth at a time) */
                     step(dt) { RG.t += dt; RG.tOff -= dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); rgDue(); rgFxDue(); burstTick(dt); rgFx(); rgMarks(); return railsSnap(); },

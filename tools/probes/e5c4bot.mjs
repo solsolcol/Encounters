@@ -11,6 +11,7 @@
      ENC_DIST=<snapshot> CHROMIUM_PATH=... OUT=<dir> REACT=0.35 sh tools/bslot.sh node tools/probes/e5c4bot.mjs
        REACT=0.35   the player's reaction, seconds of the game's clock      ONLY=soldier   one kind's stage alone
        SLOPPY=0.1   the share of taps that miss by a hand's width (a thumb is not a mouse)
+   Writes <OUT>/voice.json (everything said, by the game's clock: read by tools/probes/e5c4said.py).
    Prints one JSON line an event and, at the end, the run: seconds, cleared, hit (and by which kind), let through,
    breaths wasted, Sanity, and how long each answer really took. Exit 1 on a page error or a run that never ends. */
 import { chromium } from 'playwright';
@@ -135,6 +136,10 @@ const took = R.answers.map(a => a.took).sort((a, b) => a - b), med = took.length
 await p.screenshot({ path: `${OUT}/end.png` });
 const film = await p.waitForFunction(() => { const E = window.__enc; return E.getState() === 'cine' || E.stage.info().phase === 'turn'; }, null, { timeout: 120000, polling: 100 }).then(() => true, () => false);
 say({ music: { looks: R.looks || 0, wanted: R.wanted || {}, looksWithNothingSounding: R.silent || 0 } });
+/* WHAT WAS SAID (R35): the game's whole voice log, [seconds of the game's clock, the line's key], kept beside the run for
+   tools/probes/e5c4said.py (who spoke, how often, the longest stretch with nobody speaking) */
+{ const vo = await p.evaluate(() => { const v = window.__enc.stage.dbg.rails.voice; return v ? v(true) : null; }).catch(() => null);
+  if (vo) { fs.writeFileSync(`${OUT}/voice.json`, JSON.stringify({ t0: R.t0, t1: R.t1, n: vo.n, log: vo.log })); say({ voice: { said: vo.n, logged: vo.log.length } }); } }
 say({ run: { react: REACT, only: ONLY || 'all', seconds: +(R.t1 - R.t0).toFixed(1), cleared: S.clears, hit: S.hits, hitBy: R.byKind, through: S.through, misses: S.misses, taps: S.taps, sanity: S.sanity,
              stretch: S.stg, nerve: S.nerve, stopped: S.broken, ranks: S.ranks, perfects: S.perfects, chants: R.chants || 0, failed: S.failed || '',
              farTaps: R.farTaps || 0, eyesDown: { times: R.holds, seconds: +R.heldFor.toFixed(1) }, answers: R.answers.length, medianAnswer: med, slowest: took.length ? took[took.length - 1] : null, film } });
