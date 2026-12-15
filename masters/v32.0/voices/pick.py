@@ -99,7 +99,9 @@ def measure(model, path, text):
                 clean_end=clean, wps=round(len(want) / max(0.25, e1 - e0), 2), heard=heard)
 
 # takes REFUSED BY THEIR WORDS (heard and read here): sim counts the script's words heard, so a word said twice passes it
-REFUSED = {}
+REFUSED = {  # (v32.0: each take heard again WITHOUT a prompt, word by word; the line said again unchanged until a take said it)
+    'rs54i1': {'a': 'heard "What?" for "Got."', 'b': 'heard "What?" for "Got."'},
+    'zv54g14': {'a': 'heard "below, now." for "Blow. Now."', 'b': 'four seconds long for two words: "now" trails off 1.4 s after it'}}
 
 # PICKS MADE BY READING THE MEASURES, where every take of a line fails the same test the same way: the take that fails
 # it least, and why (written into make.sh's voices section too). And PICKS MADE BY THE WORDS: every pick was heard again by
@@ -114,7 +116,6 @@ CHOSEN = {  # (v32.0) PICKS MADE BY THE VOICE: his 133 picked lines were measure
     'zv54x4': ('b', 'by the voice: a reads 0.36 to his own long lines, b 0.55'),
     # PICKS MADE BY THE WORDS (finish.py's unprompted transcriber heard the measured pick say another word; both takes
     # then heard again without a prompt, word by word with each word's confidence; the other take, clean, heard right)
-    'zv54g14': ('b', 'by the words: a is heard "below, now.", b "Blow now."'),
     'rs54g5': ('a', 'by the words: b is heard "Benny, what fast to learn?", a "Benny, walk faster now!"'),
     'bn54g6': ('b', 'by the words: a is heard "No more work.", b "No more walk."'),
     'bn54g1': ('a', 'by the words: b is heard "Who told rubbish here?", a "Who\'d throw rubbish here?"')}

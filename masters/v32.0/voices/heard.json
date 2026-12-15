@@ -80,8 +80,8 @@
   "heard": "Before we go, everybody wearing your amulet?"
  },
  "rs54i1": {
-  "take": "b",
-  "heard": "What?"
+  "take": "d",
+  "heard": "Got."
  },
  "ds54i1": {
   "take": "a",
@@ -260,8 +260,8 @@
   "heard": "Don't let it reach them."
  },
  "zv54g14": {
-  "take": "a",
-  "heard": "below, now."
+  "take": "f",
+  "heard": "Blow. Now."
  },
  "zv54g15": {
   "take": "a",
@@ -784,8 +784,8 @@
   "heard": "Nobody go near! Listen to brother!"
  },
  "bn54g1": {
-  "take": "b",
-  "heard": "Eh, what is that on the path? Who told rubbish here?"
+  "take": "a",
+  "heard": "Eh? What is that on the path? Who'd throw rubbish here?"
  },
  "bn54g2": {
   "take": "a",
@@ -804,8 +804,8 @@
   "heard": "My knee! Of all knights, my knee!"
  },
  "bn54g6": {
-  "take": "a",
-  "heard": "Next time, we go for supper only. No more work."
+  "take": "b",
+  "heard": "Next time, we go for supper only. No more walk."
  },
  "bn54g7": {
   "take": "b",
@@ -856,8 +856,8 @@
   "heard": "So cold! Why so cold suddenly?"
  },
  "rs54g5": {
-  "take": "b",
-  "heard": "Benny, what fast to learn?"
+  "take": "a",
+  "heard": "Benny, walk faster now!"
  },
  "rs54g6": {
   "take": "b",

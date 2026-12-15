@@ -802,9 +802,9 @@
  "rs54i1": {
   "who": "rs",
   "text": "[casual] Got.",
-  "pick": "b",
+  "pick": "d",
   "why": "the tighter read",
-  "med": 0.59,
+  "med": 0.6,
   "takes": {
    "a": {
     "len": 1.04,
@@ -819,7 +819,8 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.61,
-    "heard": "Got."
+    "heard": "Got.",
+    "refused": "heard \"What?\" for \"Got.\""
    },
    "b": {
     "len": 0.96,
@@ -834,6 +835,67 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 1.79,
+    "heard": "Got.",
+    "refused": "heard \"What?\" for \"Got.\""
+   },
+   "c": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.5,
+    "e_first": 0.2,
+    "e_last": 0.82,
+    "tail_db": -88.6,
+    "tail_rel": -56.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.61,
+    "heard": "Got."
+   },
+   "d": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.52,
+    "e_first": 0.22,
+    "e_last": 0.78,
+    "tail_db": -87.5,
+    "tail_rel": -56.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.79,
+    "heard": "Got."
+   },
+   "e": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.52,
+    "e_first": 0.2,
+    "e_last": 0.78,
+    "tail_db": -86.6,
+    "tail_rel": -57.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.72,
+    "heard": "Got."
+   },
+   "f": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.52,
+    "e_first": 0.22,
+    "e_last": 0.84,
+    "tail_db": -86.5,
+    "tail_rel": -54.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.61,
     "heard": "Got."
    }
   },
@@ -2602,9 +2664,9 @@
  "zv54g14": {
   "who": "zv",
   "text": "[tense] Blow. Now.",
-  "pick": "b",
-  "why": "by the words: a is heard \"below, now.\", b \"Blow now.\"",
-  "med": 2.3899999999999997,
+  "pick": "f",
+  "why": "the tighter read",
+  "med": 2.3,
   "takes": {
    "a": {
     "len": 2.48,
@@ -2619,7 +2681,8 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.87,
-    "heard": "Blow. Now."
+    "heard": "Blow. Now.",
+    "refused": "heard \"below, now.\" for \"Blow. Now.\""
    },
    "b": {
     "len": 4.0,
@@ -2634,6 +2697,67 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 0.81,
+    "heard": "Blow. Now.",
+    "refused": "four seconds long for two words: \"now\" trails off 1.4 s after it"
+   },
+   "c": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 2.12,
+    "e_first": 0.08,
+    "e_last": 2.38,
+    "tail_db": -38.1,
+    "tail_rel": -23.9,
+    "hole": 1.24,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.87,
+    "heard": "Blow. Now."
+   },
+   "d": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 2.0,
+    "e_first": 0.1,
+    "e_last": 2.22,
+    "tail_db": -31.8,
+    "tail_rel": -19.5,
+    "hole": 0.96,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.94,
+    "heard": "Blow. Now."
+   },
+   "e": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.0,
+    "e_first": 0.08,
+    "e_last": 2.42,
+    "tail_db": -61.2,
+    "tail_rel": -45.6,
+    "hole": 0.98,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.85,
+    "heard": "Blow. Now."
+   },
+   "f": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.86,
+    "e_first": 0.14,
+    "e_last": 2.22,
+    "tail_db": -61.5,
+    "tail_rel": -46.4,
+    "hole": 0.84,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.96,
     "heard": "Blow. Now."
    }
   },

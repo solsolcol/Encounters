@@ -15547,7 +15547,24 @@ const ADULT_TAKES = new Set([
   'zv53B2', 'zv53C1', 'zv53C2', 'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D4', 'zv53D3', 'zv53g5',
   'zv53A', 'zv53B', 'zv53C', 'zv53D', 'zv53D9', 'zv53D5', 'zv53D6', 'zv53D7', 'zv53D8', 'zv53C5',
   'zv53C6', 'zv53C7', 'zv53g6', 'zv53g7', 'zv53g8',
-  /* E5C3 ADULT END */]);
+  /* E5C3 ADULT END */
+  /* E5C4 ADULT BEGIN: v32.0, episode 5 chapter 4 (masters/v32.0/voices/install.py) */
+  'zv54o1', 'zv54o2', 'zv54o3', 'zv54o4', 'zv54i1', 'zv54i2', 'zv54i3', 'zv54i4', 'zv54i5', 'zv54i6',
+  'zv54i7', 'zv54i8', 'zv54i9', 'zv54i10', 'zv54f1', 'zv54f2', 'zv54f3', 'zv54f4', 'zv54t1', 'zv54g1',
+  'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11',
+  'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21',
+  'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31',
+  'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41',
+  'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51',
+  'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61',
+  'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71',
+  'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81',
+  'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91',
+  'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'zv54x1',
+  'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11',
+  'zv54x12', 'zv54x13', 'zv54x14', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7',
+  'zv54u8',
+  /* E5C4 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
 const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
@@ -15689,7 +15706,22 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'ds53k1', 'ds53u1', 'ds53u2', 'ds53f1', 'ds53d1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'ds53l1',
   'pm53A1', 'pm53A2', 'ds53A1', 'ds53A2', 'ds53A4', 'ds53A5', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1',
   'ly53B4', 'ds53B1', 'ly53B3', 'ds53C1', 'pm53C1', 'ds53D1', 'ds53D4', 'pm53D1', 'ds53D5',
-  /* E5C3 CAST END */]);
+  /* E5C3 CAST END */
+  /* E5C4 CAST BEGIN: v32.0, episode 5 chapter 4: Ryan, Jason, Auntie Lily, Desmond, Uncle Benny, Auntie Rose, Mei Ling (masters/v32.0/voices/install.py) */
+  'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3',
+  'ly54o3', 'js54o4', 'ds54o2', 'ly54o4', 'ry54o2', 'rs54i1', 'ds54i1', 'bn54i1', 'ry54i1', 'ds54i2',
+  'js54i1', 'ly54i1', 'ml54i1', 'rs54i2', 'js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'js54f2', 'ly54f1',
+  'js54f3', 'ds54f1', 'ry54t1', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7',
+  'js54g8', 'js54x1', 'js54x2', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7',
+  'ly54g8', 'ly54x1', 'ly54x2', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7',
+  'ds54g8', 'ds54x1', 'ds54x2', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7',
+  'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'bn54x1', 'bn54x2', 'rs54g1', 'rs54g2', 'rs54g3',
+  'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'rs54x1',
+  'rs54x2', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9',
+  'ml54g10', 'ml54g11', 'ml54g12', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5',
+  'ry54x6', 'ry54x7', 'ry54x8', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1',
+  'js54c2', 'ly54c1', 'ds54c1',
+  /* E5C4 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
    reactions "almost whispering to himself" and they were re-voiced as
@@ -21424,6 +21456,67 @@ const STING_SAMPLE = {
   u54tight: ['u54tight', 1],        // fx, 1.05 s, cue ~0.8: a strand reaches Ryan and pulls tight; its hit at 0.65 s
   u54whistle: ['u54whistle', 1],    // fx, 1.21 s, cue ~0.8: the soldiers' whistle from nowhere; its hit at 0.08 s
   /* E5C4 FX END */
+  /* E5C4 VOICES BEGIN: v32.0, episode 5 chapter 4's voices (masters/v32.0/voices/install.py) */
+  zv54o1: ['zv54o1', 1], bn54o1: ['bn54o1', 1], rs54o1: ['rs54o1', 1], ly54o1: ['ly54o1', 1], ry54o1: ['ry54o1', 1],
+  ly54o2: ['ly54o2', 1], zv54o2: ['zv54o2', 1], js54o1: ['js54o1', 1], ml54o1: ['ml54o1', 1], js54o2: ['js54o2', 1],
+  ds54o1: ['ds54o1', 1], js54o3: ['js54o3', 1], ly54o3: ['ly54o3', 1], js54o4: ['js54o4', 1], zv54o3: ['zv54o3', 1],
+  zv54o4: ['zv54o4', 1], ds54o2: ['ds54o2', 1], ly54o4: ['ly54o4', 1], ry54o2: ['ry54o2', 1], zv54i1: ['zv54i1', 1],
+  rs54i1: ['rs54i1', 1], ds54i1: ['ds54i1', 1], bn54i1: ['bn54i1', 1], zv54i2: ['zv54i2', 1], zv54i3: ['zv54i3', 1],
+  ry54i1: ['ry54i1', 1], zv54i4: ['zv54i4', 1], ds54i2: ['ds54i2', 1], zv54i5: ['zv54i5', 1], zv54i6: ['zv54i6', 1],
+  js54i1: ['js54i1', 1], ly54i1: ['ly54i1', 1], ml54i1: ['ml54i1', 1], zv54i7: ['zv54i7', 1], rs54i2: ['rs54i2', 1],
+  zv54i8: ['zv54i8', 1], zv54i9: ['zv54i9', 1], zv54i10: ['zv54i10', 1], js54f1: ['js54f1', 1], rs54f1: ['rs54f1', 1],
+  bn54f1: ['bn54f1', 1], ml54f1: ['ml54f1', 1], zv54f1: ['zv54f1', 1], js54f2: ['js54f2', 1], ly54f1: ['ly54f1', 1],
+  zv54f2: ['zv54f2', 1], zv54f3: ['zv54f3', 1], js54f3: ['js54f3', 1], ds54f1: ['ds54f1', 1], zv54f4: ['zv54f4', 1],
+  ry54t1: ['ry54t1', 1], zv54t1: ['zv54t1', 1], zv54g1: ['zv54g1', 1], zv54g2: ['zv54g2', 1], zv54g3: ['zv54g3', 1],
+  zv54g4: ['zv54g4', 1], zv54g5: ['zv54g5', 1], zv54g6: ['zv54g6', 1], zv54g7: ['zv54g7', 1], zv54g8: ['zv54g8', 1],
+  zv54g9: ['zv54g9', 1], zv54g10: ['zv54g10', 1], zv54g11: ['zv54g11', 1], zv54g12: ['zv54g12', 1],
+  zv54g13: ['zv54g13', 1], zv54g14: ['zv54g14', 1], zv54g15: ['zv54g15', 1], zv54g16: ['zv54g16', 1],
+  zv54g17: ['zv54g17', 1], zv54g18: ['zv54g18', 1], zv54g19: ['zv54g19', 1], zv54g20: ['zv54g20', 1],
+  zv54g21: ['zv54g21', 1], zv54g22: ['zv54g22', 1], zv54g23: ['zv54g23', 1], zv54g24: ['zv54g24', 1],
+  zv54g25: ['zv54g25', 1], zv54g26: ['zv54g26', 1], zv54g27: ['zv54g27', 1], zv54g28: ['zv54g28', 1],
+  zv54g29: ['zv54g29', 1], zv54g30: ['zv54g30', 1], zv54g31: ['zv54g31', 1], zv54g32: ['zv54g32', 1],
+  zv54g33: ['zv54g33', 1], zv54g34: ['zv54g34', 1], zv54g35: ['zv54g35', 1], zv54g36: ['zv54g36', 1],
+  zv54g37: ['zv54g37', 1], zv54g38: ['zv54g38', 1], zv54g39: ['zv54g39', 1], zv54g40: ['zv54g40', 1],
+  zv54g41: ['zv54g41', 1], zv54g42: ['zv54g42', 1], zv54g43: ['zv54g43', 1], zv54g44: ['zv54g44', 1],
+  zv54g45: ['zv54g45', 1], zv54g46: ['zv54g46', 1], zv54g47: ['zv54g47', 1], zv54g48: ['zv54g48', 1],
+  zv54g49: ['zv54g49', 1], zv54g50: ['zv54g50', 1], zv54g51: ['zv54g51', 1], zv54g52: ['zv54g52', 1],
+  zv54g53: ['zv54g53', 1], zv54g54: ['zv54g54', 1], zv54g55: ['zv54g55', 1], zv54g56: ['zv54g56', 1],
+  zv54g57: ['zv54g57', 1], zv54g58: ['zv54g58', 1], zv54g59: ['zv54g59', 1], zv54g60: ['zv54g60', 1],
+  zv54g61: ['zv54g61', 1], zv54g62: ['zv54g62', 1], zv54g63: ['zv54g63', 1], zv54g64: ['zv54g64', 1],
+  zv54g65: ['zv54g65', 1], zv54g66: ['zv54g66', 1], zv54g67: ['zv54g67', 1], zv54g68: ['zv54g68', 1],
+  zv54g69: ['zv54g69', 1], zv54g70: ['zv54g70', 1], zv54g71: ['zv54g71', 1], zv54g72: ['zv54g72', 1],
+  zv54g73: ['zv54g73', 1], zv54g74: ['zv54g74', 1], zv54g75: ['zv54g75', 1], zv54g76: ['zv54g76', 1],
+  zv54g77: ['zv54g77', 1], zv54g78: ['zv54g78', 1], zv54g79: ['zv54g79', 1], zv54g80: ['zv54g80', 1],
+  zv54g81: ['zv54g81', 1], zv54g82: ['zv54g82', 1], zv54g83: ['zv54g83', 1], zv54g84: ['zv54g84', 1],
+  zv54g85: ['zv54g85', 1], zv54g86: ['zv54g86', 1], zv54g87: ['zv54g87', 1], zv54g88: ['zv54g88', 1],
+  zv54g89: ['zv54g89', 1], zv54g90: ['zv54g90', 1], zv54g91: ['zv54g91', 1], zv54g92: ['zv54g92', 1],
+  zv54g93: ['zv54g93', 1], zv54g94: ['zv54g94', 1], zv54g95: ['zv54g95', 1], zv54g96: ['zv54g96', 1],
+  zv54g97: ['zv54g97', 1], zv54g98: ['zv54g98', 1], zv54g99: ['zv54g99', 1], zv54g100: ['zv54g100', 1],
+  zv54x1: ['zv54x1', 1], zv54x2: ['zv54x2', 1], zv54x3: ['zv54x3', 1], zv54x4: ['zv54x4', 1], zv54x5: ['zv54x5', 1],
+  zv54x6: ['zv54x6', 1], zv54x7: ['zv54x7', 1], zv54x8: ['zv54x8', 1], zv54x9: ['zv54x9', 1], zv54x10: ['zv54x10', 1],
+  zv54x11: ['zv54x11', 1], zv54x12: ['zv54x12', 1], zv54x13: ['zv54x13', 1], zv54x14: ['zv54x14', 1],
+  js54g1: ['js54g1', 1], js54g2: ['js54g2', 1], js54g3: ['js54g3', 1], js54g4: ['js54g4', 1], js54g5: ['js54g5', 1],
+  js54g6: ['js54g6', 1], js54g7: ['js54g7', 1], js54g8: ['js54g8', 1], js54x1: ['js54x1', 1], js54x2: ['js54x2', 1],
+  ly54g1: ['ly54g1', 1], ly54g2: ['ly54g2', 1], ly54g3: ['ly54g3', 1], ly54g4: ['ly54g4', 1], ly54g5: ['ly54g5', 1],
+  ly54g6: ['ly54g6', 1], ly54g7: ['ly54g7', 1], ly54g8: ['ly54g8', 1], ly54x1: ['ly54x1', 1], ly54x2: ['ly54x2', 1],
+  ds54g1: ['ds54g1', 1], ds54g2: ['ds54g2', 1], ds54g3: ['ds54g3', 1], ds54g4: ['ds54g4', 1], ds54g5: ['ds54g5', 1],
+  ds54g6: ['ds54g6', 1], ds54g7: ['ds54g7', 1], ds54g8: ['ds54g8', 1], ds54x1: ['ds54x1', 1], ds54x2: ['ds54x2', 1],
+  bn54g1: ['bn54g1', 1], bn54g2: ['bn54g2', 1], bn54g3: ['bn54g3', 1], bn54g4: ['bn54g4', 1], bn54g5: ['bn54g5', 1],
+  bn54g6: ['bn54g6', 1], bn54g7: ['bn54g7', 1], bn54g8: ['bn54g8', 1], bn54g9: ['bn54g9', 1], bn54g10: ['bn54g10', 1],
+  bn54g11: ['bn54g11', 1], bn54g12: ['bn54g12', 1], bn54x1: ['bn54x1', 1], bn54x2: ['bn54x2', 1],
+  rs54g1: ['rs54g1', 1], rs54g2: ['rs54g2', 1], rs54g3: ['rs54g3', 1], rs54g4: ['rs54g4', 1], rs54g5: ['rs54g5', 1],
+  rs54g6: ['rs54g6', 1], rs54g7: ['rs54g7', 1], rs54g8: ['rs54g8', 1], rs54g9: ['rs54g9', 1], rs54g10: ['rs54g10', 1],
+  rs54g11: ['rs54g11', 1], rs54g12: ['rs54g12', 1], rs54x1: ['rs54x1', 1], rs54x2: ['rs54x2', 1],
+  ml54g1: ['ml54g1', 1], ml54g2: ['ml54g2', 1], ml54g3: ['ml54g3', 1], ml54g4: ['ml54g4', 1], ml54g5: ['ml54g5', 1],
+  ml54g6: ['ml54g6', 1], ml54g7: ['ml54g7', 1], ml54g8: ['ml54g8', 1], ml54g9: ['ml54g9', 1], ml54g10: ['ml54g10', 1],
+  ml54g11: ['ml54g11', 1], ml54g12: ['ml54g12', 1], ml54x1: ['ml54x1', 1], ml54x2: ['ml54x2', 1],
+  ry54x1: ['ry54x1', 1], ry54x2: ['ry54x2', 1], ry54x3: ['ry54x3', 1], ry54x4: ['ry54x4', 1], ry54x5: ['ry54x5', 1],
+  ry54x6: ['ry54x6', 1], ry54x7: ['ry54x7', 1], ry54x8: ['ry54x8', 1], zv54u1: ['zv54u1', 1], zv54u2: ['zv54u2', 1],
+  zv54u3: ['zv54u3', 1], zv54u4: ['zv54u4', 1], zv54u5: ['zv54u5', 1], zv54u6: ['zv54u6', 1], zv54u7: ['zv54u7', 1],
+  zv54u8: ['zv54u8', 1], ml54c1: ['ml54c1', 1], ml54c2: ['ml54c2', 1], bn54c1: ['bn54c1', 1], bn54c2: ['bn54c2', 1],
+  rs54c1: ['rs54c1', 1], rs54c2: ['rs54c2', 1], js54c1: ['js54c1', 1], js54c2: ['js54c2', 1], ly54c1: ['ly54c1', 1],
+  ds54c1: ['ds54c1', 1],
+  /* E5C4 VOICES END */
 };
 /* Which kinds the synth below can actually fake. Everything else in
    STING_SAMPLE is sample-only: if its buffer is not decoded yet it stays

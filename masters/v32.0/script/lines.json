@@ -1336,7 +1336,7 @@
       "pool": "tell",
       "where": "the way back's game: a ghost is about to strike (its ring has gone red) (mine)",
       "text": "Blow. Now.",
-      "secs": 2.49
+      "secs": 2.33
     },
     {
       "key": "zv54g15",
@@ -2525,7 +2525,7 @@
       "pool": "w_bundle",
       "where": "the way back's game: a warning, as it comes: a bundle lies across the path",
       "text": "Eh, what is that on the path? Who throw rubbish here?",
-      "secs": 3.77
+      "secs": 3.85
     },
     {
       "key": "bn54g2",
@@ -2570,7 +2570,7 @@
       "pool": "fear",
       "where": "the way back's game: Uncle Benny, afraid",
       "text": "Next time we go for supper only. No more walk.",
-      "secs": 3.7
+      "secs": 3.85
     },
     {
       "key": "bn54g7",
@@ -2687,7 +2687,7 @@
       "pool": "fear",
       "where": "the way back's game: Auntie Rose, afraid",
       "text": "Benny, walk faster lah.",
-      "secs": 2.17
+      "secs": 2.27
     },
     {
       "key": "rs54g6",
