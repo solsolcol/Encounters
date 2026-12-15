@@ -11630,18 +11630,33 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         g.restore();
       }
 
-      /* ---- THE TREE LOOKS: its regard comes down from the top of his sight: a pale wash and rings opening from above
-         (`st` 'warn' with `u` how far open; 'held' while his eyes are down under it; 'seen' when it has him) */
+      /* ---- THE TREE LOOKS: its regard comes down from the crown over him. (Build 74's pictures: white rings and a pale wash,
+         white being holy light here, read as light from heaven coming down; and the outer ring, a thin grey curve across the
+         whole screen at its middle, read as a wire over the path.) A spirit's own is dark (his R57): the top of his sight
+         darkens from its edge down, the further the nearer it is to having him; dark smoke reaches down out of it, swaying,
+         its edges lit red; a slow red pulse at the very top. 'held' (his eyes down under it): the dark drawn back up. 'seen':
+         one red stroke from the top as it has him, fading */
       function look(g, W, H, o) {
-        const u = c01(o.u), st = o.st, cx = W / 2, cy = -H * 0.08, R1 = H * 0.6, seen = st === 'seen', col = seen ? RED : '#F4F7FB';
+        const u = c01(o.u), st = o.st, t = o.t || 0, seen = st === 'seen';
+        const k = st === 'warn' ? 0.3 + 0.7 * ease(u) : st === 'held' ? 0.8 * (1 - u) : (1 - u);
+        if (k <= 0.002) return;
         g.save();
-        const wash = g.createLinearGradient(0, 0, 0, H * 0.62), wa = seen ? 0.34 * (1 - u) : st === 'held' ? 0.2 * (1 - u * 0.6) : 0.05 + 0.2 * u;
-        wash.addColorStop(0, rgba(col, wa)); wash.addColorStop(1, rgba(col, 0)); g.fillStyle = wash; g.fillRect(0, 0, W, H * 0.62);
+        const reach = H * (0.16 + 0.3 * k);
+        const dk = g.createLinearGradient(0, 0, 0, reach);
+        dk.addColorStop(0, 'rgba(7,2,2,' + (0.8 * k).toFixed(3) + ')'); dk.addColorStop(0.5, 'rgba(12,3,3,' + (0.34 * k).toFixed(3) + ')'); dk.addColorStop(1, 'rgba(12,3,3,0)');
+        g.fillStyle = dk; g.fillRect(0, 0, W, reach);
+        /* its smoke reaching down: seven wisps from the top edge, each swaying on its own, longer as it comes */
         g.lineCap = 'round';
-        if (st === 'warn') { const r = H * 0.1 + (R1 - H * 0.1) * u;
-          g.strokeStyle = rgba(col, 0.3); g.lineWidth = 1.2; ring(g, cx, cy, R1, 0, Math.PI);
-          for (let i = 0; i < 3; i++) { const rr = r - i * 16; if (rr < 8) continue; g.globalAlpha = (1 - i * 0.33) * (0.5 + 0.5 * u); lit(g, col, 12); g.strokeStyle = col; g.lineWidth = Math.max(1, 5 + 3 * u - i * 2.2); ring(g, cx, cy, rr, 0, Math.PI); }
-        } else { g.globalAlpha = (seen ? 0.95 : 0.9) * (1 - u); lit(g, col, 16); g.strokeStyle = col; g.lineWidth = seen ? 9 : 7; ring(g, cx, cy, R1, 0, Math.PI); }
+        for (let i = 0; i < 7; i++) {
+          const x0 = W * (0.07 + 0.86 * i / 6) + W * 0.03 * Math.sin(t * 0.7 + i * 2.1);
+          const len = reach * (0.62 + 0.3 * Math.sin(i * 1.7 + 1)) * (0.55 + 0.45 * k) * (1 + 0.08 * Math.sin(t * 1.3 + i)), sw = W * 0.05 * Math.sin(t * 0.9 + i * 1.3);
+          lit(g, rgba(RED, (0.45 * k).toFixed(3)), 16); g.strokeStyle = 'rgba(9,3,3,' + (0.7 * k).toFixed(3) + ')'; g.lineWidth = Math.max(2, W * (i % 2 ? 0.012 : 0.02));
+          g.beginPath(); g.moveTo(x0, -6); g.bezierCurveTo(x0 + sw, len * 0.35, x0 - sw * 0.8, len * 0.7, x0 + sw * 0.4, len); g.stroke(); unlit(g);
+        }
+        /* the red at the very top: a slow pulse as it comes; a stroke of it when it has him */
+        const pulse = seen ? 0.8 * (1 - u) : 0.16 * k * (0.6 + 0.4 * Math.sin(t * 5.0));
+        const rd = g.createLinearGradient(0, 0, 0, H * (seen ? 0.18 : 0.07)); rd.addColorStop(0, rgba(RED, pulse.toFixed(3))); rd.addColorStop(1, rgba(RED, 0));
+        g.fillStyle = rd; g.fillRect(0, 0, W, H * (seen ? 0.18 : 0.07));
         g.restore();
       }
       return { reticle, nine, breath, edge, chant, look, GOLD, AMBER, RED, PALE };
