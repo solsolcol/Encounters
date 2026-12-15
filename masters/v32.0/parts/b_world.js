@@ -610,6 +610,11 @@
 //@@COPY 649-662 :: const FLAT = { x0: HX - 4.6
 //@@COPY 3327-3327 :: const mSteelSink
 //@@COPY 3343-3343 :: const mDarkRoom
+    /* (CP5.5, 15 Dec 2026: his flat's own paint and tiles as chapter 1 drew them, under names of their own: this chapter's
+       wPaint and wTiles take other inputs, and the copied flat called them with chapter 1's, so build 69's world stopped
+       building at the first tile, "base is not iterable", and every ending's picture after it was empty) */
+//@@COPY 3210-3219 :: function wPaint(hex, seed, spots = 110, k = 0.01) {
+//@@COPY 3221-3231 :: function wTiles(W, n, base, grout, seed, vary = 0.08, speck = 0) {
 //@@COPY 3358-3365 :: /* his place's surfaces */
 //@@COPY 3367-3373 :: const mGlassHis
 //@@COPY 3366-3366 :: const mAlu

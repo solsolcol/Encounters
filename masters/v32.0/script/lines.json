@@ -2116,9 +2116,9 @@
       "who": "zv",
       "at": "tree",
       "pool": "treeStart",
-      "where": "the fight at the tree: as it begins, the first light out of the crown (mine; R52: no threads)",
-      "text": "Those lights. They are coming down from the tree, to him.",
-      "secs": 5.43
+      "where": "the fight at the tree: as it begins, the first trail of its black smoke out of the crown (mine; R52: no threads; R57: smoke, never light)",
+      "text": "Black smoke. It is coming down out of the tree, onto him.",
+      "secs": 5.95
     },
     {
       "key": "zv54x3",
@@ -2197,7 +2197,7 @@
       "who": "zv",
       "at": "tree",
       "pool": "down2",
-      "where": "the fight at the tree: its hold is broken and its lights drop to the ground (mine; R52: no hair)",
+      "where": "the fight at the tree: its hold is broken and its smoke drops to the ground (mine; R52: no hair; R57: smoke, never light)",
       "text": "Now it is coming along the ground. Towards us.",
       "secs": 3.13
     },

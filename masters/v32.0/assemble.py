@@ -90,7 +90,28 @@ EDITS = [
     ("glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');", "glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, 'bath', hisG);"),
     ("glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, hisG, 'corr'); }", "glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, 'corr', hisG); }"),
     ("glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, hisG, 'corr');", "glow(x, 2.33, Z - 0.12, 0.75, 0x33ff88, 0.28, 'corr', hisG);"),
+    # (the same flat) chapter 1's own paint and tiles, copied under names of their own (this chapter's take other inputs:
+    # build 69 stopped at "base is not iterable"), and the flat's eight calls pointed at them
+    ("    function wPaint(hex, seed, spots = 110, k = 0.01) {", "    function wPaint51(hex, seed, spots = 110, k = 0.01) {"),
+    ("    function wTiles(W, n, base, grout, seed, vary = 0.08, speck = 0) {", "    function wTiles51(W, n, base, grout, seed, vary = 0.08, speck = 0) {"),
+    ("wPaint('#ecebe6', 51021)", "wPaint51('#ecebe6', 51021)"),
+    ("wPaint('#d8cdb8', 51023)", "wPaint51('#d8cdb8', 51023)"),
+    ("wPaint('#efeee8', 51042, 60, 0.008)", "wPaint51('#efeee8', 51042, 60, 0.008)"),
+    ("wPaint('#b4a894', 51041, 120, 0.014)", "wPaint51('#b4a894', 51041, 120, 0.014)"),
+    ("wTiles(512, 2, [196, 190, 180]", "wTiles51(512, 2, [196, 190, 180]"),
+    ("wTiles(512, 2, [178, 176, 168]", "wTiles51(512, 2, [178, 176, 168]"),
+    ("wTiles(256, 4, [232, 232, 228]", "wTiles51(256, 4, [232, 232, 228]"),
+    ("wTiles(256, 1, [72, 70, 66]", "wTiles51(256, 1, [72, 70, 66]"),
 ]
+
+# (15 Dec 2026, CP5.5) A COPIED LINE CALLS A HELPER BY ITS NAME: where both chapters define that name with OTHER INPUTS, the
+# copy calls this chapter's with chapter 1's arguments and nothing static can see it (build 69: his flat's tiles, "base is not
+# iterable", and the chapter's world never built). Each such name stops the assembly, unless the copy's calls of it were
+# turned round by EDITS (or copied under a name of their own) and it is named here with that reason
+SIGNED = {
+    'glow': "chapter 1's (parent, look) against this chapter's (look, parent): its three calls in his flat turned round by EDITS",
+    'disc': "this chapter's second disc(W, fn) is a canvas helper of its own inside the hold's drawing, never what a copied line calls",
+}
 
 AT = ['open', 'in', 'fence', 'back', 'game', 'tree', 'turn', 'ask', 'lose', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3; `game` the way back's game and `tree` the fight under it: the plan's 9.3.8b)
 POOL_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')      # a game line's pool: the state of the game that draws it
@@ -217,6 +238,28 @@ def lines_block(pace, speakers, rows):
     return out
 
 
+def signatures(text, copied):
+    """every helper a copied line calls (after EDITS) that the source it came from and the assembled chapter both define, with
+    other inputs: SIGNED's reasons, or a stop"""
+    def defs(t):
+        D = {}
+        for m in re.finditer(r'function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)', t): D.setdefault(m.group(1), set()).add(m.group(2).strip())
+        for m in re.finditer(r'(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\(([^)]*)\)\s*=>', t): D.setdefault(m.group(1), set()).add(m.group(2).strip())
+        return D
+    mine = defs(text); bad = []
+    for rel, lines, a, b in copied:
+        seg = '\n'.join(lines[a - 1:b])
+        for old, new in EDITS:
+            if old in seg: seg = seg.replace(old, new)
+        theirs = defs('\n'.join(lines))
+        for n in sorted(set(m.group(1) for m in re.finditer(r'(?<![\w$.])([A-Za-z_$][\w$]*)\s*\(', seg))):
+            # (a name both define with NO list of inputs in common: a small local helper of either, `at` or `key` inside
+            #  some function, shares one with the other's, and a one-letter name is never a chapter's own helper)
+            if len(n) > 1 and n in theirs and n in mine and not (theirs[n] & mine[n]) and n not in SIGNED:
+                bad.append('%s (lines %d-%d of %s): its %s, this chapter\'s %s' % (n, a, b, rel, sorted(theirs[n]), sorted(mine[n])))
+    if bad: die('copied lines call a helper this chapter defines with other inputs (copy it under a name of its own and point the calls at it, or turn the calls round by EDITS and name it in SIGNED):\n  ' + '\n  '.join(sorted(set(bad))))
+
+
 def assemble(skip):
     pace, speakers, rows = read_script()
     srcs = {}
@@ -232,7 +275,7 @@ def assemble(skip):
         return srcs[kind]
 
     parts = sorted(f for f in os.listdir(PARTS_DIR) if f.endswith('.js') and f not in skip)
-    out, lined = [], 0
+    out, lined, copied = [], 0, []
     for name in parts:
         for ln in open(os.path.join(PARTS_DIR, name), encoding='utf-8').read().split('\n'):
             if ln == '//@@LINES':
@@ -256,7 +299,7 @@ def assemble(skip):
             if not (1 <= a <= b <= len(lines)): die('%s: bad range %d-%d' % (name, a, b))
             if not lines[a - 1].lstrip().startswith(head):
                 die('%s: line %d of %s begins %r, not %r' % (name, a, rel, lines[a - 1].lstrip()[:60], head))
-            out.extend(lines[a - 1:b])
+            out.extend(lines[a - 1:b]); copied.append((rel, lines, a, b))
         if out and out[-1] == '': out.pop()            # a part's own last newline
     if lined != 1: die('the //@@LINES marker must stand exactly once in the parts (found %d)' % lined)
     text = '\n'.join(out) + '\n'
@@ -264,6 +307,7 @@ def assemble(skip):
         n = text.count(old)
         if n != 1: die('an edit matches %d times, not once: %r' % (n, old[:80]))
         text = text.replace(old, new)
+    signatures(text, copied)
 
     # the card lines and the choices' own `say` are one sentence in two places (the sheet edits the chapter's; the voice
     # says the script's): held together here

@@ -180,10 +180,13 @@
       'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
-      'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh'
+      'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh',
+      /* Ryan's torch, fallen at his feet under the tree (declared in `reuse`) */
+      'flashlight'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
-    reuse: {},
+    reuse: {
+      flashlight: "Ryan's torch, fallen on the path at his feet under the tree and still on: Chad's own flashlight of episode 2 chapter 3, the torch the player picked up there; a torch, not a place or a person, and the one real model of one the game has (his R57: a pool of light with nothing to cast it)" },
     /* what it takes from episodes 4 and 5, declared all the same (v17.4: any reuse is declared); b_world.js and c_cast.js
        add theirs (WORLD_REUSE, CAST_REUSE) */
     reuseInEpisode: {
@@ -264,7 +267,7 @@
       walkPrompt: 'DON’T LOOK BACK',
       walkTouch: 'Hold your finger anywhere on the screen to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       walkKey: 'Hold E, Space or the mouse button to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
-      rbJob1: 'Blow each pale light before it reaches Ryan.', rbJob2: 'Blow each light on the ground before it reaches you.',
+      rbJob1: 'Blow away the black smoke before it reaches Ryan.', rbJob2: 'Blow away the black smoke on the ground before it reaches you.',
       rbHigh: 'Not up there. Only what is near him.', rbDown: 'IT IS COMING DOWN.', rbTight: 'It is pulling him up.',
       rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',
       /* each stretch's job, in a sentence (the objective while nothing is coming) */

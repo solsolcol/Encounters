@@ -151,7 +151,7 @@ zv54g98   zv take a  the tighter read               voice 0.10-5.34 s of 5.36, 3
 zv54g99   zv take b  the tighter read               voice 0.14-4.78 s of 4.80, 3.02 words a second  (a 6.02 s)  -> 4.81 s  [him]
 zv54g100  zv take a  the easier pace                voice 0.08-5.20 s of 5.36, 2.93 words a second  (b 4.56 s)  -> 5.37 s  [him]
 zv54x1    zv take a  the tighter read               voice 0.02-2.62 s of 2.64, 2.31 words a second  (b 2.84 s)  -> 2.65 s  [him]
-zv54x2    zv take a  the tighter read               voice 0.08-5.12 s of 5.92, 2.18 words a second  (b 5.16 s, c 5.32 s); its silent tail cut at the voice's end + 0.3 s  -> 5.43 s  [him]
+zv54x2    zv take c  the tighter read               voice 0.08-5.64 s of 6.80, 2.16 words a second  (a 5.66 s, b 6.40 s); its silent tail cut at the voice's end + 0.3 s  -> 5.95 s  [him]
 zv54x3    zv take b  the tighter read               voice 0.12-1.10 s of 1.12, 2.04 words a second  (a 1.18 s)  -> 1.13 s  [him]
 zv54x4    zv take b  by the voice: a reads 0.36 to his own long lines, b 0.55 voice 0.10-1.50 s of 1.52, 2.14 words a second  (a 1.32 s)  -> 1.53 s  [him]
 zv54x5    zv take a  the tighter read               voice 0.10-1.76 s of 1.84, 2.41 words a second  (b 2.30 s)  -> 1.85 s  [him]

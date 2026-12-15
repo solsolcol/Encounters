@@ -139,6 +139,18 @@
   "expires_at": 1797618885643,
   "image": "masters/v32.0/src/people/refs/benny-a2.png",
   "image_to_3d": "01a27afa-77e6-76bb-85bd-dc0f6b10a50e",
+  "rig": "01a27b10-776f-73e3-9e2f-15240f17e841",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.66,
+   "include_fingers": false,
+   "input_task_id": "01a27afa-77e6-76bb-85bd-dc0f6b10a50e",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75797604,
+   "walk": 75777728
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -160,6 +172,20 @@
   "sizes": {
    "glb": 69505252,
    "pre": 33373740
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     313
+    ],
+    "credits": 15,
+    "size": 75797096,
+    "task": "01a27b11-f3d2-72b7-a633-e9c1bbc0695a"
+   }
   }
  },
  "p54meiling": {
@@ -181,6 +207,18 @@
   "expires_at": 1797618879898,
   "image": "masters/v32.0/src/people/refs/meiling-a2.png",
   "image_to_3d": "01a27afa-8c63-72fc-8cb3-d16b7cff8f4e",
+  "rig": "01a27b10-7770-7518-a81f-269a8c129088",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "input_task_id": "01a27afa-8c63-72fc-8cb3-d16b7cff8f4e",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75226652,
+   "walk": 75206436
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -202,6 +240,20 @@
   "sizes": {
    "glb": 68864128,
    "pre": 27385500
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     314
+    ],
+    "credits": 15,
+    "size": 75071968,
+    "task": "01a27b11-f3ca-7372-b086-a07bd54544f8"
+   }
   }
  },
  "p54rose": {
@@ -223,6 +275,18 @@
   "expires_at": 1797618903926,
   "image": "masters/v32.0/src/people/refs/rose-a2.png",
   "image_to_3d": "01a27afa-825c-77f4-8a7a-7672ca6c2b0b",
+  "rig": "01a27b10-778d-70a4-8a14-9ee8533baffc",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.55,
+   "include_fingers": false,
+   "input_task_id": "01a27afa-825c-77f4-8a7a-7672ca6c2b0b",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 77473628,
+   "walk": 77453444
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -244,6 +308,20 @@
   "sizes": {
    "glb": 71168700,
    "pre": 31903932
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     314
+    ],
+    "credits": 15,
+    "size": 77356524,
+    "task": "01a27b11-f3d4-77f2-80fe-492294829bc4"
+   }
   }
  },
  "pocong": {
