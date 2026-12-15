@@ -92,7 +92,7 @@
     'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54b9': 5.29, 'zv54t1': 5.45, 'zv54A': 4.35,
     'zv54B': 5.65, 'zv54C': 5.22, 'zv54D': 5.22, 'zv54A1': 1.74, 'zv54A2': 2.17, 'zv54A3': 0.87, 'zv54A4': 9.13,
     'zv54A5': 5.65, 'zv54A6': 5.65, 'zv54A7': 3.04, 'zv54A8': 5.65, 'zv54A9': 7.83, 'zv54A10': 0.87,
-    'zv54A11': 2.61, 'zv54A12': 6.09, 'zv54A13': 10.43, 'zv54A14': 7.39, 'zv54B1': 0.87, 'zv54B2': 3.04,
+    'zv54A11': 2.61, 'zv54A12': 6.09, 'zv54A13': 10.43, 'zv54A14': 7.39, 'zv54B1': 2.61, 'zv54B2': 3.04,
     'zv54B3': 6.96, 'zv54B4': 3.48, 'zv54B5': 1.3, 'zv54B6': 6.09, 'zv54B7': 8.26, 'zv54B8': 15.22, 'zv54B9': 2.17,
     'zv54B10': 3.04, 'zv54C1': 2.17, 'zv54C2': 0.87, 'zv54C3': 3.91, 'zv54C4': 7.83, 'zv54C5': 10.87,
     'zv54C6': 3.04, 'zv54C7': 14.78, 'zv54C8': 6.09, 'zv54C9': 9.13, 'zv54D1': 5.22, 'zv54D2': 2.17, 'zv54D3': 8.26,
@@ -237,7 +237,7 @@
     'ly54A3': ['ly', 'endA', "Thank you, Brother. Come, Ryan. We go see doctor."],
     'zv54A13': ['zv', 'endA', "Afterwards he recovered. Whether every physical symptom is spiritual should never be assumed. But the timing of it left a strong impression on me."],
     'zv54A14': ['zv', 'endA', "Sensitivity gives you the signal. Cultivation gives you the translator. Wisdom tells you how to use it."],
-    'zv54B1': ['zv', 'endB', "Everybody stop."],
+    'zv54B1': ['zv', 'endB', "Everybody stop. Stay where you are."],
     'ry54B1': ['ry', 'endB', "...Brother?"],
     'zv54B2': ['zv', 'endB', "It worked. He came back to himself."],
     'rs54B1': ['rs', 'endB', "What is it? What's up there?"],
@@ -634,7 +634,10 @@
        EACH `teach` begins with the plan's teaching line (the case file's own sentence), then says plainly what he did in
        that ending: the second part is MINE, added because a lesson that names nothing of the scene "make no sense at all"
        (his R30 of the last chapter); said to him with the build. */
-    prompt: 'Ryan has stopped under the tree and he is staring up into it. Everyone heard him. What do you do?',
+    /* (15 Dec 2026: the question comes at the END of the fight at the tree now, his R26/R28 (9.3.4, THE TURNING POINT):
+       its hair on Ryan's shoulders, the nine calling his name behind him. Its words said again for that moment, the four
+       answers kept word for word, his "Keep these four" (R2). Mine, R37's default, told in the final report) */
+    prompt: 'Its hair is on Ryan’s shoulders and he is still looking up. Everyone is calling his name. What do you do?',
     choices: [
       { k: 'A', text: 'Don’t look. Just walk.',
         d: { sanity: 6, awareness: 6, wisdom: 18 }, verdict: 'best',

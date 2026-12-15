@@ -115,7 +115,10 @@
        EACH `teach` begins with the plan's teaching line (the case file's own sentence), then says plainly what he did in
        that ending: the second part is MINE, added because a lesson that names nothing of the scene "make no sense at all"
        (his R30 of the last chapter); said to him with the build. */
-    prompt: 'Ryan has stopped under the tree and he is staring up into it. Everyone heard him. What do you do?',
+    /* (15 Dec 2026: the question comes at the END of the fight at the tree now, his R26/R28 (9.3.4, THE TURNING POINT):
+       its hair on Ryan's shoulders, the nine calling his name behind him. Its words said again for that moment, the four
+       answers kept word for word, his "Keep these four" (R2). Mine, R37's default, told in the final report) */
+    prompt: 'Its hair is on Ryan’s shoulders and he is still looking up. Everyone is calling his name. What do you do?',
     choices: [
       { k: 'A', text: 'Don’t look. Just walk.',
         d: { sanity: 6, awareness: 6, wisdom: 18 }, verdict: 'best',
