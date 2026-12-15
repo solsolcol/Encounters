@@ -1,16 +1,5 @@
 {
  "about": "session ids of runs started at the generator and not yet fetched (a restart loses them from the session otherwise); a batch is taken out once fetchp has its takes",
- "batches": {
-  "p3last": [
-   "xbf11ftsTHiKc54o22UG",
-   "hsnSk3mqbJmE6IFurbnJ",
-   "Ezs9UHoFw0DWKBqVWi4N",
-   "Hvj80bs9U8jc556yKhQl",
-   "R47yinLMY5sRh3A2xu5s",
-   "6DWMXRYNr77jpQCSgFnb",
-   "xx7I3EOhw7U525AxYG52",
-   "sf4ETJpmu800OBuPZpnX"
-  ]
- },
- "state": "all three passes run: 245 of 246 lines have a take. p3last: js54g8's two takes, and the second takes of ry54x6, ml54g12, ds54x1 (were 'pending'). Poll these 8 padded to 20 with finished ids, fetchp, then pick/chain/install."
+ "batches": {},
+ "state": "ALL 246 LINES HAVE TWO TAKES (492 files in raw/). Next: pick.py, chain.py, finish.py, install.py (to be written from masters/v31.0/voices/), registry.py --write, assemble."
 }
