@@ -695,12 +695,15 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
       'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh', 'p54roseh',
-      'p54meilingh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar', 'w54angfar',
-      'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54poster', 'w54view',
-      'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
+      'p54meilingh', 'p54lily', 'p54desmond', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar',
+      'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb',
+      'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
+      'w54treefar',
       /* <<< this chapter's own keys <<< */
-      /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
-      'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh',
+      /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`): their
+         full bodies as they are; their near bodies this chapter's own copies with one take more (p54desmond, p54lily:
+         people/keys.json, written between the markers above) */
+      'p53desmondh', 'p53lilyh',
       /* Ryan's torch, fallen at his feet under the tree (declared in `reuse`) */
       'flashlight'
     ],
@@ -710,9 +713,9 @@
     /* what it takes from episodes 4 and 5, declared all the same (v17.4: any reuse is declared); b_world.js and c_cast.js
        add theirs (WORLD_REUSE, CAST_REUSE) */
     reuseInEpisode: {
-      p53desmond: "Desmond, the devotee of episode 5 chapter 3 (met there only), the same man on this outing: \"After that hotel? I'm not going.\"",
+      p53desmond: "Desmond, the devotee of episode 5 chapter 3 (met there only), the same man on this outing: \"After that hotel? I'm not going.\" (his near body here is p54desmond: that body with a relaxed stand laid on his own rig)",
       p53desmondh: "Desmond's full body, drawn within 2.2 m and in close shots (v26.5)",
-      p53lily: "Auntie Lily of episode 5 chapter 3 (met there only), the same woman; Ryan is her nephew",
+      p53lily: "Auntie Lily of episode 5 chapter 3 (met there only), the same woman; Ryan is her nephew (her near body here is p54lily: that body with a relaxed stand laid on her own rig)",
       p53lilyh: "Auntie Lily's full body, drawn within 2.2 m and in close shots (v26.5)" },
     /* WHAT WEARS A ROLE UNTIL ITS OWN MODEL LANDS (c_cast.js and b_world.js add theirs: a reminder, each one a stand-in
        that goes the day its model is in the build) */
@@ -809,20 +812,20 @@
   const ROLES = {
     /* (Ryan's sit: Meshy's own Sit_and_Doze_Off on his rig, 15 Dec 2026: Chair_Sit_Idle_M held a hand up at his belly on the
        stool, build 73's picture; a feverish man on a stool dozes) */
-    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
+    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Relax_Stand', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
-    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
+    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Relax_Stand', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
-    lily:    { key: 'p53lily', full: 'p53lilyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
-    desmond: { key: 'p53desmond', full: 'p53desmondh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
+    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Relax_Stand', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    desmond: { key: 'p54desmond', full: 'p53desmondh', rest: 'Relax_Stand', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
     /* (15 Dec 2026, CP3.5, his R56: the three made new, each Meshy's model once with Meshy's own takes on its own rig; their
        stand-ins (Mr Koh, Grace, Jun of other chapters) gone the day they landed. Each stand picked from four by how far the
        arms hang from the body, people/RECORD.md §8) */
-    benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
-    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
-    meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Relax_Stand', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
+    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Relax_Stand', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Relax_Stand', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' },
     mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' }
   };
@@ -6230,8 +6233,12 @@
           const [x, z] = VP(s, 30.6), R = roadAt(Math.max(0, s));
           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (q() < 0.3 ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
       { const farDimV = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
+        /* (build 79's opening, at the ring after dinner: the tree over the hall's corner against the sky was a heap of jagged
+           shards, its far body (6,000 triangles, made for 45 m and more) seen from twenty. A tree within 45 m of where the nine
+           stand wears the road's own body (20,000), the rest their far one) */
+        const [rx, rz] = roadPos(RS.ring, 0);
         for (const [x, z, k, size] of [[42.5, 84, 'r', 13], [43, 102, 'a', 1.2], [42, 119, 'r', 12], [-24, 100, 'r', 14], [-27, 113, 'a', 1.3], [-9, 124.6, 'a', 1.0], [-33, 124, 'r', 13], [56, 124, 'a', 1.25]]) {
-          const key = k === 'r' ? 'w54rainfar' : 'w54angfar'; if (!have(key)) continue;
+          const near = Math.hypot(x - rx, z - rz) < 45, key = k === 'r' ? (near ? 'w54rain' : 'w54rainfar') : (near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
           stand(key, x, -0.2, z, q() * 6.2832, { parent: gV, s: size, done: farDimV }); } }
 
       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small

@@ -31,6 +31,14 @@
    "prompt": "A soldier marches forward in a stiff military parade march. Back straight and upright, chin level, arms swinging straight from the shoulders, knees lifting, even steady steps in a straight line.",
    "size": 17073484,
    "task": "01a27609-6c6e-7119-b8cc-f3a1b6893ea8"
+  },
+  "relaxstand": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797630895400,
+   "prompt": "A person stands in a relaxed, natural way, chatting with friends on a pavement after dinner. Weight shifts gently from one leg to the other, arms hang loosely down at the sides close to the body, elbows slightly bent, hands relaxed beside the thighs. Slow breathing, the head turns a little now and then as if listening. Feet stay in place.",
+   "size": 17199900,
+   "task": "01a27bb3-3517-7452-95cd-4d78331c8080"
   }
  },
  "angsana": {
@@ -63,6 +71,18 @@
   "sizes": {
    "glb": 89401716,
    "pre": 190460608
+  }
+ },
+ "desmond53": {
+  "note": "episode 5 chapter 3's Desmond: his rig of 10 Dec, tried for a motion",
+  "rig": "01a25eaa-b37f-73ad-8c86-dde4e78e9b0b",
+  "takes": {
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 73505328,
+    "task": "01a27bbc-ab03-76e5-ba9f-602a9568d7fe"
+   }
   }
  },
  "jason": {
@@ -117,6 +137,24 @@
     "credits": 9,
     "size": 80184540,
     "task": "01a2748e-8fa6-71eb-9c10-cf372828036a"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 80203496,
+    "task": "01a27bb4-bcec-73e0-85a0-524d10ad58b4"
+   }
+  }
+ },
+ "lily53": {
+  "note": "episode 5 chapter 3's Lily: her rig of 10 Dec (masters/v31.0/src/jobs.json), tried for a motion",
+  "rig": "01a25eaa-b312-7309-abd5-22c2ded33711",
+  "takes": {
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 81992076,
+    "task": "01a27bbc-1b0d-70c6-8c2f-da2375f90827"
    }
   }
  },
@@ -188,6 +226,12 @@
     "credits": 15,
     "size": 75797096,
     "task": "01a27b11-f3d2-72b7-a633-e9c1bbc0695a"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 76047480,
+    "task": "01a27bb5-4002-7195-9911-003271798863"
    }
   }
  },
@@ -259,6 +303,12 @@
     "credits": 15,
     "size": 75071968,
     "task": "01a27b11-f3ca-7372-b086-a07bd54544f8"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 75476824,
+    "task": "01a27bb6-4193-77ae-ae63-a1f3675aaa7e"
    }
   }
  },
@@ -330,6 +380,12 @@
     "credits": 15,
     "size": 77356524,
     "task": "01a27b11-f3d4-77f2-80fe-492294829bc4"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 77723788,
+    "task": "01a27bb5-c0d3-77a6-b281-19d877ac4944"
    }
   }
  },
@@ -583,6 +639,12 @@
     "credits": 12,
     "size": 53917228,
     "task": "01a2748e-8fc2-776e-bcfa-dd73006fffad"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 54082448,
+    "task": "01a27bb4-796e-72d4-b891-bd4586a32452"
    }
   }
  },

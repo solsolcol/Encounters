@@ -369,8 +369,12 @@
           const [x, z] = VP(s, 30.6), R = roadAt(Math.max(0, s));
           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (q() < 0.3 ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
       { const farDimV = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
+        /* (build 79's opening, at the ring after dinner: the tree over the hall's corner against the sky was a heap of jagged
+           shards, its far body (6,000 triangles, made for 45 m and more) seen from twenty. A tree within 45 m of where the nine
+           stand wears the road's own body (20,000), the rest their far one) */
+        const [rx, rz] = roadPos(RS.ring, 0);
         for (const [x, z, k, size] of [[42.5, 84, 'r', 13], [43, 102, 'a', 1.2], [42, 119, 'r', 12], [-24, 100, 'r', 14], [-27, 113, 'a', 1.3], [-9, 124.6, 'a', 1.0], [-33, 124, 'r', 13], [56, 124, 'a', 1.25]]) {
-          const key = k === 'r' ? 'w54rainfar' : 'w54angfar'; if (!have(key)) continue;
+          const near = Math.hypot(x - rx, z - rz) < 45, key = k === 'r' ? (near ? 'w54rain' : 'w54rainfar') : (near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
           stand(key, x, -0.2, z, q() * 6.2832, { parent: gV, s: size, done: farDimV }); } }
 
       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small

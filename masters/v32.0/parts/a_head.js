@@ -176,12 +176,15 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
       'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh', 'p54roseh',
-      'p54meilingh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar', 'w54angfar',
-      'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54poster', 'w54view',
-      'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
+      'p54meilingh', 'p54lily', 'p54desmond', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar',
+      'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb',
+      'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
+      'w54treefar',
       /* <<< this chapter's own keys <<< */
-      /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`) */
-      'p53desmond', 'p53desmondh', 'p53lily', 'p53lilyh',
+      /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`): their
+         full bodies as they are; their near bodies this chapter's own copies with one take more (p54desmond, p54lily:
+         people/keys.json, written between the markers above) */
+      'p53desmondh', 'p53lilyh',
       /* Ryan's torch, fallen at his feet under the tree (declared in `reuse`) */
       'flashlight'
     ],
@@ -191,9 +194,9 @@
     /* what it takes from episodes 4 and 5, declared all the same (v17.4: any reuse is declared); b_world.js and c_cast.js
        add theirs (WORLD_REUSE, CAST_REUSE) */
     reuseInEpisode: {
-      p53desmond: "Desmond, the devotee of episode 5 chapter 3 (met there only), the same man on this outing: \"After that hotel? I'm not going.\"",
+      p53desmond: "Desmond, the devotee of episode 5 chapter 3 (met there only), the same man on this outing: \"After that hotel? I'm not going.\" (his near body here is p54desmond: that body with a relaxed stand laid on his own rig)",
       p53desmondh: "Desmond's full body, drawn within 2.2 m and in close shots (v26.5)",
-      p53lily: "Auntie Lily of episode 5 chapter 3 (met there only), the same woman; Ryan is her nephew",
+      p53lily: "Auntie Lily of episode 5 chapter 3 (met there only), the same woman; Ryan is her nephew (her near body here is p54lily: that body with a relaxed stand laid on her own rig)",
       p53lilyh: "Auntie Lily's full body, drawn within 2.2 m and in close shots (v26.5)" },
     /* WHAT WEARS A ROLE UNTIL ITS OWN MODEL LANDS (c_cast.js and b_world.js add theirs: a reminder, each one a stand-in
        that goes the day its model is in the build) */

@@ -1057,16 +1057,18 @@ ASSETS = {
     # <<< e5c3 keys: the rows end <<<
     # >>> e5c4 keys: written by masters/v32.0/keys.py from its table (edit the table, not these rows) >>>
     # e5c4 (people): people
-    'p54ryan':      ('assets/p54ryan.glb', True, False),     # Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands)
-    'p54jason':     ('assets/p54jason.glb', True, False),     # Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null
+    'p54ryan':      ('assets/p54ryan.glb', True, False),     # Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands); Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play
+    'p54jason':     ('assets/p54jason.glb', True, False),     # Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play
     'p54ryanh':     ('assets/p54ryanh.glb', True, False),     # Ryan's FULL body (the generator's own model on his rig, every triangle, 300,000): drawn within 2.2 m and in close shots (v26.5), bound at run time to the near body's bones; no takes of its own
     'p54jasonh':    ('assets/p54jasonh.glb', True, False),     # Jason's FULL body, the same way (300,000)
-    'p54benny':     ('assets/p54benny.glb', True, False),     # Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own
-    'p54rose':      ('assets/p54rose.glb', True, False),     # Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way
-    'p54meiling':   ('assets/p54meiling.glb', True, False),     # Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way
+    'p54benny':     ('assets/p54benny.glb', True, False),     # Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play
+    'p54rose':      ('assets/p54rose.glb', True, False),     # Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play
+    'p54meiling':   ('assets/p54meiling.glb', True, False),     # Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play
     'p54bennyh':    ('assets/p54bennyh.glb', True, False),     # Uncle Benny's FULL body (300,000), drawn within 2.2 m and in close shots (v26.5)
     'p54roseh':     ('assets/p54roseh.glb', True, False),     # Auntie Rose's FULL body (300,000), the same way
     'p54meilingh':  ('assets/p54meilingh.glb', True, False),     # Mei Ling's FULL body (300,000), the same way
+    'p54lily':      ('assets/p54lily.glb', True, False),     # Auntie Lily of episode 5 chapter 3 (p53lily, her NEAR body and takes, unchanged there) with one take more for this chapter: Relax_Stand, a relaxed stand made by Meshy's text-to-motion (relaxstand, 10 credits once) and laid on her own rig by Meshy (3 credits): build 79's opening had her and the nine standing with their arms held out like mannequins. Her full body stays p53lilyh
+    'p54desmond':   ('assets/p54desmond.glb', True, False),     # Desmond of episode 5 chapter 3 (p53desmond, unchanged there) with the same Relax_Stand on his own rig (3 credits); his full body stays p53desmondh
     # e5c4 (people): the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)
     'p54gpontianak':('assets/p54gpontianak.glb', True, False),     # the pontianak (NEW): Meshy's model, its remesh at 30,000 on its own 24-joint rig, no finger bones; Meshy's own takes: Walking, Running, Zombie_Scream, Charged_Spell_Cast, Left_Slash, Hit_Reaction, BeHit_FlyUp, and two written ones, Float (she flies arms out) and Claw
     'p54gredlady':  ('assets/p54gredlady.glb', True, False),     # the lady in red (NEW): Meshy's model at 30,000 on its own rig; Walking (her still stands are its frames), Zombie_Scream, Hit_Reaction, BeHit_FlyUp
@@ -1290,9 +1292,10 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
            'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh',
-           'p54roseh', 'p54meilingh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar',
-           'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname',
-           'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
+           'p54roseh', 'p54meilingh', 'p54lily', 'p54desmond', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
+           'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
+           'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky',
+           'w54tree', 'w54treefar',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

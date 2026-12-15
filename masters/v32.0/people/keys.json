@@ -3,13 +3,13 @@
   "group": "people",
   "key": "p54ryan",
   "file": "p54ryan.glb",
-  "note": "Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands)"
+  "note": "Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands); Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play"
  },
  {
   "group": "people",
   "key": "p54jason",
   "file": "p54jason.glb",
-  "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null"
+  "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play"
  },
  {
   "group": "people",
@@ -27,19 +27,19 @@
   "group": "people",
   "key": "p54benny",
   "file": "p54benny.glb",
-  "note": "Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own"
+  "note": "Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play"
  },
  {
   "group": "people",
   "key": "p54rose",
   "file": "p54rose.glb",
-  "note": "Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way"
+  "note": "Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play"
  },
  {
   "group": "people",
   "key": "p54meiling",
   "file": "p54meiling.glb",
-  "note": "Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way"
+  "note": "Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play"
  },
  {
   "group": "people",
@@ -82,5 +82,17 @@
   "key": "p54gsoldierfar",
   "file": "p54gsoldierfar.glb",
   "note": "the same soldier from Meshy's remesh at 12,000 (9,498 with the head off), for a file of them at a distance; the same takes"
+ },
+ {
+  "group": "people",
+  "key": "p54lily",
+  "file": "p54lily.glb",
+  "note": "Auntie Lily of episode 5 chapter 3 (p53lily, her NEAR body and takes, unchanged there) with one take more for this chapter: Relax_Stand, a relaxed stand made by Meshy's text-to-motion (relaxstand, 10 credits once) and laid on her own rig by Meshy (3 credits): build 79's opening had her and the nine standing with their arms held out like mannequins. Her full body stays p53lilyh"
+ },
+ {
+  "group": "people",
+  "key": "p54desmond",
+  "file": "p54desmond.glb",
+  "note": "Desmond of episode 5 chapter 3 (p53desmond, unchanged there) with the same Relax_Stand on his own rig (3 credits); his full body stays p53desmondh"
  }
 ]
