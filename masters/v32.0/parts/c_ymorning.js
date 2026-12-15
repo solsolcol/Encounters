@@ -29,15 +29,22 @@
          bowl that stood on his altar, the same real model (w4bigbowl), floating in front of his eyes as it is held (R17: no
          hand), tipping as it pours. The group keeps its old name for the code that moves it */
       const dipper = new THREE.Group(); dipper.name = 'the holy water bowl, poured'; dipper.visible = false; g.add(dipper);
-      place('mrnPourBowl', 'w4bigbowl', 0, -0.03, 0, 0, { parent: dipper, s: 0.5, lift: 3 });
-      /* THE STREAM: a strip of falling water, turned to the lens round its own upright, its picture streaks running down */
+      place('mrnPourBowl', 'w4bigbowl', 0, -0.03, 0, 0, { parent: dipper, s: 0.5, lift: 3, done: tint(0xffd9a0, 1.0) });
+      /* THE STREAM: a strip of falling water, turned to the lens round its own upright, its picture running down. (Build 77's
+         picture: a pale even bar beside the railing's post, read as a strip of glass, not water.) Water poured from a bowl's
+         lip is a narrow column, clear in its body, darker at its two edges where it bends the light behind it, with bright
+         threads of light running down its middle: so it reads against light and dark alike */
       const sT = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d');
         let sd = 31; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-        for (let i = 0; i < 26; i++) { const cx = 10 + rnd() * 44, w = 2 + rnd() * 6, a = 0.25 + rnd() * 0.5; const gr = x.createLinearGradient(cx - w, 0, cx + w, 0);
-          gr.addColorStop(0, 'rgba(220,235,255,0)'); gr.addColorStop(0.5, 'rgba(235,245,255,' + a.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(220,235,255,0)');
-          x.fillStyle = gr; const y0 = rnd() * 256, len = 60 + rnd() * 180; x.fillRect(cx - w, y0, 2 * w, len); x.fillRect(cx - w, y0 - 256, 2 * w, len); }
+        const body = x.createLinearGradient(0, 0, 64, 0);
+        for (const [u, col] of [[0, 'rgba(70,95,120,0)'], [0.14, 'rgba(70,95,120,0.42)'], [0.3, 'rgba(205,224,240,0.5)'], [0.5, 'rgba(240,248,255,0.62)'],
+                                [0.7, 'rgba(205,224,240,0.5)'], [0.86, 'rgba(70,95,120,0.42)'], [1, 'rgba(70,95,120,0)']]) body.addColorStop(u, col);
+        x.fillStyle = body; x.fillRect(0, 0, 64, 256);
+        for (let i = 0; i < 20; i++) { const cx = 18 + rnd() * 28, w = 0.6 + rnd() * 1.6, a = 0.45 + rnd() * 0.5; const gr = x.createLinearGradient(cx - w, 0, cx + w, 0);
+          gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,' + a.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+          x.fillStyle = gr; const y0 = rnd() * 256, len = 40 + rnd() * 170; x.fillRect(cx - w, y0, 2 * w, len); x.fillRect(cx - w, y0 - 256, 2 * w, len); }
         const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; return t; })();
-      const sM = new THREE.MeshBasicMaterial({ map: sT, color: 0xcfe6ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }); sM.toneMapped = false; mats.push(sM);
+      const sM = new THREE.MeshBasicMaterial({ map: sT, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }); sM.toneMapped = false; mats.push(sM);
       const stream = new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), sM); stream.name = 'the water poured'; stream.visible = false; stream.renderOrder = 6; g.add(stream);
       /* THE SPLASH: droplets off his head and shoulders, each on its own arc by the film's clock */
       const dT = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
@@ -46,6 +53,11 @@
       const drops = []; for (let i = 0; i < 18; i++) { const m = new THREE.SpriteMaterial({ map: dT, color: 0xdcecff, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m);
         const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 6; g.add(sp);
         const a = i * 2.39996, sp0 = 0.55 + 0.45 * ((i * 37) % 11) / 10; drops.push({ sp, dx: Math.cos(a) * sp0, dz: Math.sin(a) * sp0, up: 0.6 + 0.9 * ((i * 53) % 7) / 6, ph: (i * 0.137) % 1 }); }
+      /* THE WATER RUNNING DOWN HIM: drops sliding from his crown over his head, down his brow and the sides of his head, and
+         falling from them: what a close look at a head being bathed shows */
+      const runs = []; for (let i = 0; i < 10; i++) { const m = new THREE.SpriteMaterial({ map: dT, color: 0xf4faff, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m);
+        const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 7; g.add(sp);
+        runs.push({ sp, phi: -1.2 + 2.4 * i / 9 + 0.13 * Math.sin(i * 7.1), ph: (i * 0.271) % 1, per: 0.9 + 0.35 * ((i * 5) % 4) / 3 }); }
       /* THE FLOOR WET under him: a dark, glossy patch growing as the water runs off him */
       const wM = M({ color: 0x232a31, roughness: 0.12, metalness: 0.05, transparent: true, opacity: 0, depthWrite: false });
       const wet = new THREE.Mesh(own(new THREE.CircleGeometry(0.62, 40)), wM); wet.rotation.x = -Math.PI / 2; wet.visible = false; wet.renderOrder = 2; g.add(wet);
@@ -81,10 +93,22 @@
           const hm = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false }); mats.push(hm);
           const hz = new THREE.Mesh(hg, hm); hz.name = 'the morning haze round his view'; hz.position.set(C[0], (hTop + hBot) / 2, C[1]); hz.renderOrder = -3; hz.frustumCulled = false; g.add(hz); }
         return q; })();
-      return { stool, dipper, stream, drops, wet, sun, SEAT, view };
+      /* THE CANDLE ON HIS ALTAR, LIT: the morning's holy water is made before a lit candle (build 77's altar: its wick black,
+         nothing burning). Its flame where episode 5 chapter 1 measured this candle's (`w51candle`: its top + 0.255) */
+      const flameTex = (() => { const c = document.createElement('canvas'); c.width = 32; c.height = 64; const x = c.getContext('2d');
+        const gr = x.createRadialGradient(16, 44, 1, 16, 40, 22); gr.addColorStop(0, 'rgba(255,252,230,1)'); gr.addColorStop(0.35, 'rgba(255,196,96,0.95)'); gr.addColorStop(1, 'rgba(255,120,30,0)');
+        x.fillStyle = gr; x.beginPath(); x.moveTo(16, 2); x.quadraticCurveTo(30, 40, 16, 62); x.quadraticCurveTo(2, 40, 16, 2); x.fill();
+        const t = tex(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+      const flM = new THREE.SpriteMaterial({ map: flameTex, transparent: true, depthWrite: false }); flM.toneMapped = false; mats.push(flM);
+      const flame = new THREE.Sprite(flM); flame.name = 'the candle on his altar, lit'; flame.visible = false; flame.renderOrder = 6; g.add(flame);
+      const FLAME = [HIS.altar.x + 0.12, HIS.altar.top + 0.255, HIS.altar.z - 0.24];
+      return { stool, dipper, stream, drops, runs, wet, sun, SEAT, view, flame, FLAME };
     })();
     /* the brass bowl of water on his altar, in front of his Buddha (between the candle and the glass: each measured) */
-    place('mrnBowl', 'w4bigbowl', HIS.altar.x + 0.2, HIS.altar.top + 0.003, HIS.altar.z - 0.03, 0, { parent: hisG, s: 0.55, lift: 3 });
+    /* (build 77's altar: no bowl there at all. Its key was never declared by the chapter, so stand() only waited for it: from
+       build 72 the morning had no bowl, and nothing said so; b_world.js's WORLD_REUSE declares it now, and the assembler stops a
+       key loaded and never declared. Warm, as episode 5 chapter 1 tints this silver bowl, its file untouched) */
+    place('mrnBowl', 'w4bigbowl', HIS.altar.x + 0.2, HIS.altar.top + 0.003, HIS.altar.z - 0.03, 0, { parent: hisG, s: 0.55, lift: 3, done: tint(0xffd9a0, 1.0) });
 
     /* WHERE THE MORNING'S PEOPLE STAND (his flat's own measures): at his front door, in the corridor outside it facing in
        (the door in the living room's -z wall, x HX-4.2..-3.4; the corridor z -4.3..-2.62); come in, a step inside the door;
@@ -93,7 +117,10 @@
       /* (Ryan in the doorway behind her: at x -3.3 the wall beside the door hid him, build 72's picture; build 73's from the
          room's far corner: Lily half behind the door frame. All of them IN the opening now, a step outside it: Lily at its
          middle, Ryan behind her shoulder, the others behind them) */
-      door:   { lily: [HX - 3.95, -2.78, 0], ryan: [HX - 3.58, -2.98, -0.1], rose: [HX - 4.02, -3.3, 0.2], meiling: [HX - 3.85, -3.75, 0.1], benny: [HX - 3.5, -3.8, -0.2] },
+      /* (build 77's close shot, from the room's side of the doorway: Ryan, the one with the fever, behind the door frame but for
+         a sliver of his shirt, and half the picture bare wall. Square on to the opening now, from inside: Lily at its left,
+         Ryan at its right a half step behind her, both whole in it, the others behind them in the corridor) */
+      door:   { lily: [HX - 3.97, -2.86, 0.05], ryan: [HX - 3.62, -3.06, -0.08], rose: [HX - 4.02, -3.45, 0.2], meiling: [HX - 3.78, -3.85, 0.1], benny: [HX - 3.5, -3.95, -0.2] },
       inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.05, -1.4, 0.9], meiling: [HX - 4.1, -0.9, 1.2], benny: [HX - 2.6, -1.6, 0.2] },
       watch:  { lily: [HX + 0.55, 2.05, -0.15], rose: [HX - 0.6, 1.95, 0.2], meiling: [HX + 1.4, 1.9, -0.5], benny: [HX - 1.3, 1.8, 0.4] },
       stool:  [HX - 0.25, 3.42, Math.PI / 2]
@@ -113,8 +140,8 @@
       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
       /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
          (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
-      const doorClose = [HX - 2.25, EYE, -0.55];
-      keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.75, 1.42, -2.92], { cut: true, fp: 50, fd: 42 }));
+      const doorClose = [HX - 3.8, EYE, -0.55];
+      keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
       /* (each line at the door eased onto its speaker from the close place, never back across the room) */
       const talk = (key, who) => { if (T[key] == null || T[key] - 0.15 < T.morning + 1.65) return; keys.push(keyAt(T[key] - 0.15, 'door', doorClose, headOfN(who, 0.02), { fp: 44, fd: 37 })); };
@@ -142,9 +169,14 @@
       /* (build 76's: from the room's side, looking that steeply down past the railing, the frame behind his head was the haze's
          flat wall where the ground twenty-six floors down should be. From the railing's side, looking down and in toward the
          room: his crown, the water falling onto it, his balcony's floor behind) */
-      const pourAt = [S[0] - 0.02, 1.12, S[1] - 0.12];
-      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 0.3, 1.8, S[1] + 0.48], pourAt, { cut: true, fp: 50, fd: 42 }));
-      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.26, 1.76, S[1] + 0.44], pourAt, { fp: 44, fd: 37 }));
+      /* (build 77's: from above, his crown, the tiles round it and a pale bar by the post: a floor, a head and a strip of glass,
+         no water read. Not through his eyes now: a close shot at Ryan's own height from his right front, his bowed head and face
+         in it, the room's shade behind him, the water falling into the shot from the bowl above it (out of the frame, as the hands
+         that pour stay out of it: R17), onto his crown and running down him. The lens is never on the balcony's open side, so
+         the water is seen against the shade and not the bright sky) */
+      const pourAt = [S[0] + 0.03, 1.13, S[1] - 0.02];
+      keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 1.0, 1.24, S[1] + 0.52], pourAt, { cut: true, fp: 46, fd: 37 }));
+      keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.8, 1.2, S[1] + 0.44], pourAt, { fp: 40, fd: 32 }));
       /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
       const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
       for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
@@ -159,7 +191,19 @@
     }
     /* THE MORNING AS THE FILM'S CLOCK HAS IT: who stands where, the door open, the sliding door open, the pour */
     const POUR = { at: 2.9, secs: 4.2 };
+    /* THE TORCH IN THE MORNING (build 77's pictures: the night's torch on his eyes still threw a hard round spot of light on
+       the wall behind his altar and beside his door, in full daylight): put away from the morning's first frame, given back
+       when the film ends or a seek goes back before the morning, and only if the morning put it away */
+    let torchAway = false;
+    function morningTorch(away) {
+      if (!kit || !kit.torchOn || !kit.torchIsOn) return;
+      if (away) { if (kit.torchIsOn()) { kit.torchOn(false); torchAway = true; } }
+      else if (torchAway) { torchAway = false; kit.torchOn(true); }
+    }
     function morningFrame(k, T, t) {
+      morningTorch(true);
+      MRN.flame.visible = true; MRN.flame.position.set(MRN.FLAME[0] + 0.0012 * Math.sin(t * 23.0), MRN.FLAME[1], MRN.FLAME[2]);
+      MRN.flame.scale.set(0.02, 0.042 * (1 + 0.1 * Math.sin(t * 17.3) + 0.05 * Math.sin(t * 31.7)), 1);
       const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;
       for (const n of NINE) if (!atDoor.includes(n)) hideF(cast[n]);
       /* the front door open from the morning's first frame until they have gone (later + 4); the glass slid open on the balcony */
@@ -179,6 +223,14 @@
         else walkF(P, [a[0], a[1]], [b[0], b[1]], tIn + 0.3 * i, tIn + 2.4 + 0.3 * i, t, b[2], a[2]); });
       morningPour(k, T, t);
     }
+    /* his crown: where the head bone is and the way its own up points (the doze take bows him), 0.17 m along it */
+    const _crQ = new THREE.Quaternion(), _crU = new THREE.Vector3();
+    function crownOf(S) {
+      const P = cast.ryan;
+      if (P && P.ready && P.head && P.group && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_mh); P.head.getWorldQuaternion(_crQ);
+        _crU.set(0, 1, 0).applyQuaternion(_crQ); if (_crU.y < 0.3) _crU.set(0, 1, 0); return [_mh.x + _crU.x * 0.17, _mh.y + _crU.y * 0.17, _mh.z + _crU.z * 0.17]; }
+      return [S[0], 1.17, S[1]];
+    }
     /* THE POUR, by the film's clock: the stool there while Ryan is on the balcony; the dipper over his head tips and pours
        (POUR.at into the balcony's beat, for POUR.secs), the stream from its lip to his crown, the splash off him, the floor
        darkening under him; D's late light: the floor already wet, nothing poured */
@@ -192,20 +244,33 @@
          was seen. The vessel stays above the frame, as hands that pour stay out of it (R17): the water falls into the shot from
          over his eyes onto Ryan's crown; the bowl was seen full on his altar the shot before) */
       M0.dipper.visible = false;
-      const head = [S[0], 1.17, S[1]], DIP = [S[0] + 0.16, 1.44, S[1] - 0.08];
+      /* (his crown where the take holds his head: the head bone and its own up, 0.17 m along it; else the stool's) */
+      const head = crownOf(S);
+      const DIP = [head[0] + 0.16, head[1] + 0.27, head[2] - 0.08];
       if (pouring) { const tip = smo(c01((u + 0.12) / 0.3)) - smo(c01((u - 1.0) / 0.25)); M0.dipper.position.set(DIP[0], DIP[1], DIP[2]); M0.dipper.rotation.set(0, Math.PI, -0.15 - 1.55 * tip); }
       const flow = pouring ? c01(u / 0.12) * c01((1.05 - u) / 0.12) : 0;
       M0.stream.visible = flow > 0.01; M0.stream.material.opacity = 0.85 * flow;
-      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.06; M0.stream.position.set(S[0] + 0.07, (top + bot) / 2, S[1] - 0.03); M0.stream.scale.set(0.045 + 0.015 * flow, top - bot, 1);
+      if (M0.stream.visible) { const top = 2.05, bot = head[1] + 0.005; M0.stream.position.set(head[0], (top + bot) / 2, head[2]); M0.stream.scale.set((0.024 + 0.01 * flow) * (1 + 0.08 * Math.sin(t * 13.0)), top - bot, 1);
         camera.getWorldPosition(_mh); M0.stream.rotation.set(0, Math.atan2(_mh.x - M0.stream.position.x, _mh.z - M0.stream.position.z), 0); M0.stream.material.map.offset.y = (t * 2.6) % 1; }
       M0.drops.forEach((d) => { const per = 0.62, a = ((t - T.balcony - POUR.at) / per + d.ph) % 1, age = a * per, live = flow > 0.05 && age >= 0;
         d.sp.visible = live; if (!live) return; const x = head[0] + d.dx * age * 0.9, z = head[2] + d.dz * age * 0.9, y = head[1] + 0.02 + d.up * age - 4.9 * age * age;
-        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.011 + 0.006 * (1 - a)); d.sp.material.opacity = 0.45 * (1 - a) * flow; });   // (small and clear: build 74's white dots in the air)
+        /* (small and clear: build 74's white dots in the air) */
+        d.sp.position.set(x, Math.max(-0.04, y), z); d.sp.scale.setScalar(0.009 + 0.005 * (1 - a)); d.sp.material.opacity = 0.45 * (1 - a) * flow; });
+      /* the water running down him: each drop over his head from the crown (a sphere of 0.125 m under it), down his brow or his
+         side as its own line goes, then off him and down */
+      const runK = pouring ? c01((u + 0.05) / 0.2) * c01((1.25 - u) / 0.2) : 0;
+      M0.runs.forEach((r) => { const a = ((t - T.balcony - POUR.at) / r.per + r.ph) % 1, live = runK > 0.02 && t - T.balcony - POUR.at >= 0;
+        r.sp.visible = live; if (!live) return;
+        const R = 0.125, cx = head[0], cy = head[1] - R, cz = head[2], th = Math.min(1.75, a * 2.6), dx = Math.cos(r.phi), dz = Math.sin(r.phi);
+        let x = cx + R * Math.sin(th) * dx, y = cy + R * Math.cos(th), z = cz + R * Math.sin(th) * dz;
+        if (a * 2.6 > 1.75) { const f = (a * 2.6 - 1.75) / 2.6 * r.per; y -= 4.9 * f * f; x += dx * 0.05 * f; z += dz * 0.05 * f; }
+        r.sp.position.set(x, Math.max(-0.04, y), z); r.sp.scale.setScalar(0.0075 + 0.003 * Math.sin(a * 9.0)); r.sp.material.opacity = 0.85 * runK * (a < 0.9 ? 1 : (1 - a) * 10); });
       const wetK = !onBalc ? 0 : (k === 'D' && t >= later) ? 0.9 : c01((t - T.balcony - POUR.at) / (POUR.secs + 1.5));
       M0.wet.visible = wetK > 0.01; M0.wet.material.opacity = 0.55 * wetK; if (M0.wet.visible) { M0.wet.position.set(S[0], -0.047, S[1]); M0.wet.scale.setScalar(0.4 + 0.6 * wetK); }
     }
     function morningOff() {
       MRN.stool.visible = false; MRN.dipper.visible = false; MRN.stream.visible = false; MRN.wet.visible = false; for (const d of MRN.drops) d.sp.visible = false;
+      for (const r of MRN.runs) r.sp.visible = false; MRN.flame.visible = false; morningTorch(false);
       if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = 0; if (things.hisDoorSolid) things.hisDoorSolid.position.y = 1.05;
       if (things.balconySlide) things.balconySlide.position.x = 0;
     }

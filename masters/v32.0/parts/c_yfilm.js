@@ -451,8 +451,9 @@
     function beamAt(mesh, from, to, op) {
       mesh.visible = op > 0.002; if (!mesh.visible) return;
       mesh.position.set(from[0], from[1], from[2]); _bmD.set(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize();
-      /* (its light falls off along it and at its edges now: about a third as bright on the whole, so asked three times over) */
-      mesh.quaternion.setFromUnitVectors(_bmUp, _bmD); mesh.material.uniforms.uOp.value = op * 3.2;
+      /* (its light falls off along it and at its edges now: build 77's picture, asked three times over, showed nothing at all in
+         the dark; at its torch and its middle it is a strong cold light now, fading to nothing at its far end and its edges) */
+      mesh.quaternion.setFromUnitVectors(_bmUp, _bmD); mesh.material.uniforms.uOp.value = op * 12;
     }
     function beamsOff() { for (const m of DBM.list) m.visible = false; }
     function picEndD(T) {

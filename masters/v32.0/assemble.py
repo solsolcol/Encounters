@@ -273,6 +273,19 @@ def assets_used(text):
         used |= set(re.findall(rx, text))
     missing = sorted(k for k in used if k not in rows)
     if missing: die('the chapter loads keys build.py has no row for (put them in keys.py\'s table, people/keys.json or props/keys.json, and run keys.py --write): ' + ', '.join(missing))
+    # (15 Dec 2026: the brass bowl of holy water on his altar, `w4bigbowl`, a row of build.py, was never DECLARED by the
+    # chapter: have() asks the chapter's own list, so stand() only waited for it, and the morning's altar and its pour went
+    # without their bowl from build 72 to 77 with no word. Every key loaded must also be in what the chapter declares: its
+    # `assets` list, or the world's or the roles' reuse tables, which add theirs to it as the chapter is read)
+    m = re.search(r"\n    assets: \[(.*?)\n    \],", text, re.S)
+    declared = set(re.findall(r"'([a-z][a-z0-9_]*)'", m.group(1))) if m else set()
+    for name in ('WORLD_REUSE', 'WORLD_STANDINS'):
+        i = text.find('const %s = {' % name)
+        if i < 0: continue
+        j = text.find('\n  };', i)
+        declared |= set(re.findall(r"^\s+([a-z][a-z0-9_]*):", text[i:j], re.M))
+    undeclared = sorted(k for k in used if k not in declared)
+    if undeclared: die('the chapter loads keys it never declares, so they are never drawn (add each to a_head.js\'s assets, or to WORLD_REUSE with its reason): ' + ', '.join(undeclared))
 
 
 def assemble(skip):
