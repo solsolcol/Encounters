@@ -1,0 +1,2176 @@
+{
+ "zv54o1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Another outing with the devotees. Around ten of us that night.",
+  "say": "Another outing with the devotees. Around ten of us that night."
+ },
+ "bn54o1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[cheerful] Wah. Every time queue so long, every time still worth it.",
+  "say": "Wah. Every time queue so long, every time still worth it.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54o1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[teasing] You ate two plates. Of course worth it.",
+  "say": "You ate two plates. Of course worth it.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54o1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[fond] Ryan, enough or not? So quiet, I thought you never eat.",
+  "say": "Ryan, enough or not? So quiet, I thought you never eat.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54o1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[polite] Enough, Auntie. Very full.",
+  "say": "Enough, Auntie. Very full.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54o2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[proud] Brother, this one my nephew. Ryan. First time follow us.",
+  "say": "Brother, this one my nephew. Ryan. First time follow us.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54o2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[warm] Welcome, Ryan.",
+  "say": "Welcome, Ryan."
+ },
+ "js54o1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[restless] Eh, not even ten o'clock. So early go home ah?",
+  "say": "Eh, not even ten o'clock. So early go home ah?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54o1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[amused] Then you want to do what?",
+  "say": "Then you want to do what?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54o2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[eager] Old Changi Hospital. Down the road only. Walk there, walk back.",
+  "say": "Old Changi Hospital. Down the road only. Walk there, walk back.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54o1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] No. No, no. After that hotel? I'm not going.",
+  "say": "No. No, no. After that hotel? I'm not going.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54o3": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[coaxing] Outside only lah. Never go in. Just see see.",
+  "say": "Outside only lah. Never go in. Just see see.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54o3": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[stern] Jason. Night time, don't anyhow go these places. Don't anyhow point, don't anyhow say.",
+  "say": "Jason. Night time, don't anyhow go these places. Don't anyhow point, don't anyhow say.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54o4": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[cheeky] Auntie, Brother is here what.",
+  "say": "Auntie, Brother is here what.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54o3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[resigned] They were going to go, with me or without me.",
+  "say": "They were going to go, with me or without me."
+ },
+ "zv54o4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Okay. Outside only. Public road. Nobody goes past any fence. And all of you walk behind me.",
+  "say": "Okay. Outside only. Public road. Nobody goes past any fence. And all of you walk behind me."
+ },
+ "ds54o2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[reluctant] ...I walk in the middle.",
+  "say": "...I walk in the middle.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54o4": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[concerned] Ryan. What are you looking at?",
+  "say": "Ryan. What are you looking at?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54o2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[distracted] Nothing, Auntie.",
+  "say": "Nothing, Auntie.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54i1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Before we go. Everybody wearing your amulet?",
+  "say": "Before we go. Everybody wearing your amulet?"
+ },
+ "rs54i1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[casual] Got.",
+  "say": "Got.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54i1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[earnest] Got, Brother.",
+  "say": "Got, Brother.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54i1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[sheepish] This time I bring.",
+  "say": "This time I bring.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54i2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] I led from the front.",
+  "say": "I led from the front."
+ },
+ "zv54i3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] As we walked through the dark, the familiar thing happened again. My mouth began chanting on its own.",
+  "say": "As we walked through the dark, the familiar thing happened again. My mouth began chanting on its own."
+ },
+ "ry54i1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[puzzled] Brother? You're saying something?",
+  "say": "Brother? You're saying something?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54i4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] It's okay. Keep walking.",
+  "say": "It's okay. Keep walking."
+ },
+ "ds54i2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[reassuring] That one is normal. Last time also like that.",
+  "say": "That one is normal. Last time also like that.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54i5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] By then I had experienced it enough to recognise what was happening.",
+  "say": "By then I had experienced it enough to recognise what was happening."
+ },
+ "zv54i6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] It felt almost as though I was clearing the path ahead of the group.",
+  "say": "It felt almost as though I was clearing the path ahead of the group."
+ },
+ "js54i1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[bored] So quiet. Where got ghost.",
+  "say": "So quiet. Where got ghost.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54i1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[stern] Jason. Mouth.",
+  "say": "Jason. Mouth.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54i1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[curious] Eh, the plane so low.",
+  "say": "Eh, the plane so low.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54i7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Chant. Blow. Keep moving.",
+  "say": "Chant. Blow. Keep moving."
+ },
+ "rs54i2": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] Wah, suddenly so cold.",
+  "say": "Wah, suddenly so cold.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54i8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] It was heavier along this stretch than anywhere else. Nothing in me said to blow. So I kept walking.",
+  "say": "It was heavier along this stretch than anywhere else. Nothing in me said to blow. So I kept walking."
+ },
+ "zv54i9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Don't. Keep walking.",
+  "say": "Don't. Keep walking."
+ },
+ "zv54i10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] No. Not this one.",
+  "say": "No. Not this one."
+ },
+ "js54f1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[disappointed] This one ah? Like that only?",
+  "say": "This one ah? Like that only?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54f1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] So dark. Cannot see anything.",
+  "say": "So dark. Cannot see anything.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54f1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[nostalgic] Last time I came here for X-ray, you know. Army time. That time still a proper hospital.",
+  "say": "Last time I came here for X-ray, you know. Army time. That time still a proper hospital.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54f1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[curious] 'State property.' Cannot go in one.",
+  "say": "'State property.' Cannot go in one.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54f1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] We stop here. Nobody goes up.",
+  "say": "We stop here. Nobody goes up."
+ },
+ "js54f2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[playful] Hello? Anybody home?",
+  "say": "Hello? Anybody home?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54f1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[angry] Jason!",
+  "say": "Jason!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54f2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[stern] Don't call out. We came, we saw the outside. Enough.",
+  "say": "Don't call out. We came, we saw the outside. Enough."
+ },
+ "zv54f3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Nothing dramatic happened. But the atmosphere was heavy.",
+  "say": "Nothing dramatic happened. But the atmosphere was heavy."
+ },
+ "js54f3": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[disappointed] Nothing happen leh.",
+  "say": "Nothing happen leh.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54f1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Nothing happen is good. Can go?",
+  "say": "Nothing happen is good. Can go?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54f4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] We go back the same way. Stay together.",
+  "say": "We go back the same way. Stay together."
+ },
+ "ry54t1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] Eh, there is something sitting on the tree.",
+  "say": "Eh, there is something sitting on the tree.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv54t1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[grave] I knew that look. I had it once myself, as a recruit, on a night range.",
+  "say": "I knew that look. I had it once myself, as a recruit, on a night range."
+ },
+ "zv54g1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[grim] A pocong. Still tied. Nobody untied it.",
+  "say": "A pocong. Still tied. Nobody untied it."
+ },
+ "zv54g2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[grim] Still in the burial cloth. Still not at rest.",
+  "say": "Still in the burial cloth. Still not at rest."
+ },
+ "zv54g3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[grim] A soldier. No head. That uniform is from the war.",
+  "say": "A soldier. No head. That uniform is from the war."
+ },
+ "zv54g4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[grim] No head, and still marching.",
+  "say": "No head, and still marching."
+ },
+ "zv54g5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[wary] That smell. Frangipani. She is near.",
+  "say": "That smell. Frangipani. She is near."
+ },
+ "zv54g6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[wary] White dress, long hair. The old folks call her pontianak.",
+  "say": "White dress, long hair. The old folks call her pontianak."
+ },
+ "zv54g7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[wary] A woman in red. She only moves when I am not looking.",
+  "say": "A woman in red. She only moves when I am not looking."
+ },
+ "zv54g8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[wary] People say a woman who dies in red comes back.",
+  "say": "People say a woman who dies in red comes back."
+ },
+ "zv54g9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Here it comes.",
+  "say": "Here it comes."
+ },
+ "zv54g10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] It's coming for us.",
+  "say": "It's coming for us."
+ },
+ "zv54g11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Steady. Now.",
+  "say": "Steady. Now."
+ },
+ "zv54g12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] This one is close.",
+  "say": "This one is close."
+ },
+ "zv54g13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Don't let it reach them.",
+  "say": "Don't let it reach them."
+ },
+ "zv54g14": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Blow. Now.",
+  "say": "Blow. Now."
+ },
+ "zv54g15": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Careful. Careful.",
+  "say": "Careful. Careful."
+ },
+ "zv54g16": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Quick, before it reaches us.",
+  "say": "Quick, before it reaches us."
+ },
+ "zv54g17": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Go.",
+  "say": "Go."
+ },
+ "zv54g18": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Go. You have no business with them.",
+  "say": "Go. You have no business with them."
+ },
+ "zv54g19": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Not tonight.",
+  "say": "Not tonight."
+ },
+ "zv54g20": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Move aside.",
+  "say": "Move aside."
+ },
+ "zv54g21": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Leave them alone.",
+  "say": "Leave them alone."
+ },
+ "zv54g22": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Go back.",
+  "say": "Go back."
+ },
+ "zv54g23": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] We are only passing through.",
+  "say": "We are only passing through."
+ },
+ "zv54g24": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Nothing for you here.",
+  "say": "Nothing for you here."
+ },
+ "zv54g25": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Back to where you came from.",
+  "say": "Back to where you came from."
+ },
+ "zv54g26": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Let us pass.",
+  "say": "Let us pass."
+ },
+ "zv54g27": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[relieved] That one felt it.",
+  "say": "That one felt it."
+ },
+ "zv54g28": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[relieved] Just in time.",
+  "say": "Just in time."
+ },
+ "zv54g29": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[relieved] At the last second.",
+  "say": "At the last second."
+ },
+ "zv54g30": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[relieved] So close. Good.",
+  "say": "So close. Good."
+ },
+ "zv54g31": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[relieved] Good. Keep going.",
+  "say": "Good. Keep going."
+ },
+ "zv54g32": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] Cold. It went right through me.",
+  "say": "Cold. It went right through me."
+ },
+ "zv54g33": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] My chest. So cold.",
+  "say": "My chest. So cold."
+ },
+ "zv54g34": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] It touched me.",
+  "say": "It touched me."
+ },
+ "zv54g35": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] I was too slow.",
+  "say": "I was too slow."
+ },
+ "zv54g36": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] That one got through.",
+  "say": "That one got through."
+ },
+ "zv54g37": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] I can't feel my fingers.",
+  "say": "I can't feel my fingers."
+ },
+ "zv54g38": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] Focus. Focus.",
+  "say": "Focus. Focus."
+ },
+ "zv54g39": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] I'm okay. Keep walking.",
+  "say": "I'm okay. Keep walking."
+ },
+ "zv54g40": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Don't look. Just walk.",
+  "say": "Don't look. Just walk."
+ },
+ "zv54g41": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Eyes on the road.",
+  "say": "Eyes on the road."
+ },
+ "zv54g42": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Only my feet. Good.",
+  "say": "Only my feet. Good."
+ },
+ "zv54g43": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] It can look all it wants.",
+  "say": "It can look all it wants."
+ },
+ "zv54g44": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] One step. Then the next one.",
+  "say": "One step. Then the next one."
+ },
+ "zv54g45": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Just the road. Only the road.",
+  "say": "Just the road. Only the road."
+ },
+ "zv54g46": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] It will pass.",
+  "say": "It will pass."
+ },
+ "zv54g47": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Keep chanting. Keep walking.",
+  "say": "Keep chanting. Keep walking."
+ },
+ "zv54g48": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Whatever you hear, keep walking.",
+  "say": "Whatever you hear, keep walking."
+ },
+ "zv54g49": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Stay close. Nobody stops.",
+  "say": "Stay close. Nobody stops."
+ },
+ "zv54g50": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Torches down. On the path only.",
+  "say": "Torches down. On the path only."
+ },
+ "zv54g51": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Hold on to the person in front of you.",
+  "say": "Hold on to the person in front of you."
+ },
+ "zv54g52": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Don't run. Walk.",
+  "say": "Don't run. Walk."
+ },
+ "zv54g53": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Stay behind me.",
+  "say": "Stay behind me."
+ },
+ "zv54g54": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Nobody looks back.",
+  "say": "Nobody looks back."
+ },
+ "zv54g55": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Follow the lamps. Keep moving.",
+  "say": "Follow the lamps. Keep moving."
+ },
+ "zv54g56": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] If you are scared, chant with me.",
+  "say": "If you are scared, chant with me."
+ },
+ "zv54g57": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Don't talk to it. Don't answer it.",
+  "say": "Don't talk to it. Don't answer it."
+ },
+ "zv54g58": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Keep your eyes on the ground.",
+  "say": "Keep your eyes on the ground."
+ },
+ "zv54g59": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] Good. Like that. Keep going.",
+  "say": "Good. Like that. Keep going."
+ },
+ "zv54g60": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Mei Ling! Look at me, not at it!",
+  "say": "Mei Ling! Look at me, not at it!"
+ },
+ "zv54g61": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Mei Ling, keep walking. Don't stop.",
+  "say": "Mei Ling, keep walking. Don't stop."
+ },
+ "zv54g62": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Mei Ling. Mei Ling! Come.",
+  "say": "Mei Ling. Mei Ling! Come."
+ },
+ "zv54g63": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Uncle Benny! Don't stand there. Come.",
+  "say": "Uncle Benny! Don't stand there. Come."
+ },
+ "zv54g64": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Uncle Benny, walk. One step.",
+  "say": "Uncle Benny, walk. One step."
+ },
+ "zv54g65": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Uncle! Eyes down. Come to me.",
+  "say": "Uncle! Eyes down. Come to me."
+ },
+ "zv54g66": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Auntie Rose! Don't look at it. Walk.",
+  "say": "Auntie Rose! Don't look at it. Walk."
+ },
+ "zv54g67": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Auntie Rose, hold somebody's hand. Come.",
+  "say": "Auntie Rose, hold somebody's hand. Come."
+ },
+ "zv54g68": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Auntie! Stay with us.",
+  "say": "Auntie! Stay with us."
+ },
+ "zv54g69": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] I have you. Walk.",
+  "say": "I have you. Walk."
+ },
+ "zv54g70": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] Good. You're with us. Walk.",
+  "say": "Good. You're with us. Walk."
+ },
+ "zv54g71": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] That's it. Slowly.",
+  "say": "That's it. Slowly."
+ },
+ "zv54g72": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] Come. Next to me.",
+  "say": "Come. Next to me."
+ },
+ "zv54g73": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] Okay. Okay. Keep moving.",
+  "say": "Okay. Okay. Keep moving."
+ },
+ "zv54g74": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] My hands are shaking. Not now.",
+  "say": "My hands are shaking. Not now."
+ },
+ "zv54g75": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] My head is spinning.",
+  "say": "My head is spinning."
+ },
+ "zv54g76": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] I need to breathe. Breathe.",
+  "say": "I need to breathe. Breathe."
+ },
+ "zv54g77": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] I can't take many more of those.",
+  "say": "I can't take many more of those."
+ },
+ "zv54g78": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] Stay awake. Stay awake.",
+  "say": "Stay awake. Stay awake."
+ },
+ "zv54g79": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[worried] They are losing it. I have to steady them.",
+  "say": "They are losing it. I have to steady them."
+ },
+ "zv54g80": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[worried] I can hear them crying behind me.",
+  "say": "I can hear them crying behind me."
+ },
+ "zv54g81": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[worried] They are slowing down.",
+  "say": "They are slowing down."
+ },
+ "zv54g82": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[worried] They can't take much more.",
+  "say": "They can't take much more."
+ },
+ "zv54g83": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[worried] Somebody is going to stop. I can feel it.",
+  "say": "Somebody is going to stop. I can feel it."
+ },
+ "zv54g84": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] No breath left. Eyes down.",
+  "say": "No breath left. Eyes down."
+ },
+ "zv54g85": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] I need a moment. Eyes down.",
+  "say": "I need a moment. Eyes down."
+ },
+ "zv54g86": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[strained] Nothing left in me. Wait.",
+  "say": "Nothing left in me. Wait."
+ },
+ "zv54g87": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[commanding] Everybody. Chant with me. Loud.",
+  "say": "Everybody. Chant with me. Loud."
+ },
+ "zv54g88": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[commanding] Now. All together.",
+  "say": "Now. All together."
+ },
+ "zv54g89": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Nothing there. Keep walking.",
+  "say": "Nothing there. Keep walking."
+ },
+ "zv54g90": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Only the leaves.",
+  "say": "Only the leaves."
+ },
+ "zv54g91": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] On the way in, nothing showed itself. Now they were coming out.",
+  "say": "On the way in, nothing showed itself. Now they were coming out."
+ },
+ "zv54g92": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] I kept chanting. It was the only thing I knew to do.",
+  "say": "I kept chanting. It was the only thing I knew to do."
+ },
+ "zv54g93": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Those were the wrapped ones. People buried, and not at rest.",
+  "say": "Those were the wrapped ones. People buried, and not at rest."
+ },
+ "zv54g94": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] I blew, and each one went. I did not ask where.",
+  "say": "I blew, and each one went. I did not ask where."
+ },
+ "zv54g95": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Soldiers. They died here in the war. They are still on duty.",
+  "say": "Soldiers. They died here in the war. They are still on duty."
+ },
+ "zv54g96": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] No heads. And still they kept in step.",
+  "say": "No heads. And still they kept in step."
+ },
+ "zv54g97": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] The old folks say she waits by the banana trees. I did not want to find out more.",
+  "say": "The old folks say she waits by the banana trees. I did not want to find out more."
+ },
+ "zv54g98": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Her cry was loud when she was far. When it went soft, she was beside us.",
+  "say": "Her cry was loud when she was far. When it went soft, she was beside us."
+ },
+ "zv54g99": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Something in the big tree was looking at us. I kept my eyes down.",
+  "say": "Something in the big tree was looking at us. I kept my eyes down."
+ },
+ "zv54g100": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] The woman in red never came while I watched her. Only when I looked away.",
+  "say": "The woman in red never came while I watched her. Only when I looked away."
+ },
+ "zv54x1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[worried] Ryan. He is not hearing us.",
+  "say": "Ryan. He is not hearing us."
+ },
+ "zv54x2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[worried] Those threads. They go all the way up into the tree.",
+  "say": "Those threads. They go all the way up into the tree."
+ },
+ "zv54x3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[determined] One gone.",
+  "say": "One gone."
+ },
+ "zv54x4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[determined] Come back, Ryan.",
+  "say": "Come back, Ryan."
+ },
+ "zv54x5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[determined] Another one. Keep going.",
+  "say": "Another one. Keep going."
+ },
+ "zv54x6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[alarmed] It has him tighter.",
+  "say": "It has him tighter."
+ },
+ "zv54x7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[alarmed] He is going up on his toes.",
+  "say": "He is going up on his toes."
+ },
+ "zv54x8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] It is looking. Eyes down.",
+  "say": "It is looking. Eyes down."
+ },
+ "zv54x9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Down. Don't look up.",
+  "say": "Down. Don't look up."
+ },
+ "zv54x10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] It is not angry. It is only looking.",
+  "say": "It is not angry. It is only looking."
+ },
+ "zv54x11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[alarmed] Its hair. It is coming down the tree.",
+  "say": "Its hair. It is coming down the tree."
+ },
+ "zv54x12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[alarmed] It is on the ground. It is going for the others.",
+  "say": "It is on the ground. It is going for the others."
+ },
+ "zv54x13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[dismayed] One got past me.",
+  "say": "One got past me."
+ },
+ "zv54x14": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[wary] The woman in red. Beside him.",
+  "say": "The woman in red. Beside him."
+ },
+ "js54g1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Eh! Behind that tree! Something behind the tree!",
+  "say": "Eh! Behind that tree! Something behind the tree!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54g2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] Brother, in front. Got people standing under the lamp.",
+  "say": "Brother, in front. Got people standing under the lamp.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54g3": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] On top! Something flew over us!",
+  "say": "On top! Something flew over us!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54g4": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Okay. Okay. I believe already. Can we go faster?",
+  "say": "Okay. Okay. I believe already. Can we go faster?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54g5": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[nervous] I'm not filming. See? Phone in pocket.",
+  "say": "I'm not filming. See? Phone in pocket.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54g6": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[frightened] I take back what I said just now. I take back everything.",
+  "say": "I take back what I said just now. I take back everything.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54g7": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[regretful] Why I open my big mouth. Why.",
+  "say": "Why I open my big mouth. Why.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54g8": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[bored] I see nothing leh. You all sure or not?",
+  "say": "I see nothing leh. You all sure or not?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54x1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Ryan! Eh, Ryan! Come back lah!",
+  "say": "Ryan! Eh, Ryan! Come back lah!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "js54x2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Brother, what is that on him? What is that?",
+  "say": "Brother, what is that on him? What is that?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Brother! Behind us! Behind!",
+  "say": "Brother! Behind us! Behind!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] The drain! Something climbing out of the drain!",
+  "say": "The drain! Something climbing out of the drain!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g3": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] Who is that woman at the lamp?",
+  "say": "Who is that woman at the lamp?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g4": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Ryan, hold my hand. Don't let go.",
+  "say": "Ryan, hold my hand. Don't let go.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g5": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Namo Amituofo. Namo Amituofo.",
+  "say": "Namo Amituofo. Namo Amituofo.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g6": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[anxious] I told his mother I would look after him.",
+  "say": "I told his mother I would look after him.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g7": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[stern] Everybody stay together. Don't anyhow run.",
+  "say": "Everybody stay together. Don't anyhow run.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54g8": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[stern] Jason, you better not say anything now.",
+  "say": "Jason, you better not say anything now.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54x1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Ryan! Boy, come back!",
+  "say": "Ryan! Boy, come back!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ly54x2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Let me go to him. Brother, please. Let me go to him.",
+  "say": "Let me go to him. Brother, please. Let me go to him.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Brother, across the road. Three of them.",
+  "say": "Brother, across the road. Three of them.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] Under the lamp in front. Somebody is standing there.",
+  "say": "Under the lamp in front. Somebody is standing there.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Soldiers! At the side, coming to us!",
+  "say": "Soldiers! At the side, coming to us!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Same feeling as the hotel. Same feeling.",
+  "say": "Same feeling as the hotel. Same feeling.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g5": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Don't look, don't look, don't look.",
+  "say": "Don't look, don't look, don't look.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g6": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[determined] Brother knows what to do. Just follow him.",
+  "say": "Brother knows what to do. Just follow him.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g7": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[frightened] I am holding my amulet so tight my hand hurts.",
+  "say": "I am holding my amulet so tight my hand hurts.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54g8": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] This place is not right. I can feel it already.",
+  "say": "This place is not right. I can feel it already.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54x1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[frantic] He is not moving. Brother, he is not moving.",
+  "say": "He is not moving. Brother, he is not moving.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds54x2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Nobody go near. Listen to Brother.",
+  "say": "Nobody go near. Listen to Brother.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[puzzled] Eh, what is that on the path? Who throw rubbish here?",
+  "say": "Eh, what is that on the path? Who throw rubbish here?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g2": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] In front there. One fellow standing in the middle of the road.",
+  "say": "In front there. One fellow standing in the middle of the road.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g3": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[startled] Something ran across. Far in front. You all saw or not?",
+  "say": "Something ran across. Far in front. You all saw or not?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g4": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[nervous] Namo tassa... namo tassa... aiyah, what comes next.",
+  "say": "Namo tassa... namo tassa... aiyah, what comes next.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g5": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[pained] My knee. Of all nights, my knee.",
+  "say": "My knee. Of all nights, my knee.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g6": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[nervous] Next time we go for supper only. No more walk.",
+  "say": "Next time we go for supper only. No more walk.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g7": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[weary] I am too old for this. Really.",
+  "say": "I am too old for this. Really.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g8": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[cheerful] Walk off the dinner, good also.",
+  "say": "Walk off the dinner, good also.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g9": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[terrified] I cannot. My legs don't want to move.",
+  "say": "I cannot. My legs don't want to move.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g10": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[terrified] Wait. Wait. I cannot breathe.",
+  "say": "Wait. Wait. I cannot breathe.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g11": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Okay. Okay. I can walk.",
+  "say": "Okay. Okay. I can walk.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54g12": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Sorry ah. Sorry. I'm coming.",
+  "say": "Sorry ah. Sorry. I'm coming.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54x1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[frantic] That boy. Somebody get that boy.",
+  "say": "That boy. Somebody get that boy.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "bn54x2": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Don't look up, don't look up, don't look up.",
+  "say": "Don't look up, don't look up, don't look up.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] The lamp post! On top of the lamp post!",
+  "say": "The lamp post! On top of the lamp post!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g2": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] From the sea side! Something white!",
+  "say": "From the sea side! Something white!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g3": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[startled] There! In the bushes! ...Eh. Nothing.",
+  "say": "There! In the bushes! ...Eh. Nothing.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g4": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[frightened] So cold. Why so cold suddenly.",
+  "say": "So cold. Why so cold suddenly.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g5": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[impatient] Benny, walk faster lah.",
+  "say": "Benny, walk faster lah.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g6": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[frightened] I want to go home. I just want to go home.",
+  "say": "I want to go home. I just want to go home.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g7": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Don't leave me behind. Please.",
+  "say": "Don't leave me behind. Please.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g8": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] So dark here. My torch also like no use.",
+  "say": "So dark here. My torch also like no use.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g9": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[terrified] I cannot walk. I cannot.",
+  "say": "I cannot walk. I cannot.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g10": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[terrified] My legs are like jelly. I cannot.",
+  "say": "My legs are like jelly. I cannot.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g11": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Thank you ah. Thank you.",
+  "say": "Thank you ah. Thank you.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54g12": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[relieved] I'm okay. I'm okay. Walk, walk.",
+  "say": "I'm okay. I'm okay. Walk, walk.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54x1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Aiyoh, the boy. The boy!",
+  "say": "Aiyoh, the boy. The boy!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "rs54x2": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Lily, don't go. Don't go!",
+  "say": "Lily, don't go. Don't go!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] The banana trees. Somebody is standing inside.",
+  "say": "The banana trees. Somebody is standing inside.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g2": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Up there! Hanging from the tree!",
+  "say": "Up there! Hanging from the tree!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g3": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] They are coming down from the branch!",
+  "say": "They are coming down from the branch!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g4": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[frightened] I don't want to see. I don't want to see.",
+  "say": "I don't want to see. I don't want to see.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g5": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Can somebody hold my hand?",
+  "say": "Can somebody hold my hand?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g6": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[frightened] My heart is beating so fast.",
+  "say": "My heart is beating so fast.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g7": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[anxious] Are we near the village yet?",
+  "say": "Are we near the village yet?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g8": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[nervous] It is just a road. Just a road at night.",
+  "say": "It is just a road. Just a road at night.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g9": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[terrified] I can't. I can't move.",
+  "say": "I can't. I can't move.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g10": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[terrified] It's looking at me. It's looking at me.",
+  "say": "It's looking at me. It's looking at me.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g11": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Okay. I'm here. I'm walking.",
+  "say": "Okay. I'm here. I'm walking.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54g12": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Sorry. Sorry, Brother.",
+  "say": "Sorry. Sorry, Brother.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54x1": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Ryan! Ryan, can you hear us?",
+  "say": "Ryan! Ryan, can you hear us?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ml54x2": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Why is he looking up? Why is he looking up?",
+  "say": "Why is he looking up? Why is he looking up?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] It is so tall. Even sitting down.",
+  "say": "It is so tall. Even sitting down.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] It is looking at me.",
+  "say": "It is looking at me.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x3": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] Auntie, don't shout. It doesn't like it.",
+  "say": "Auntie, don't shout. It doesn't like it.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x4": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] I can't close my eyes.",
+  "say": "I can't close my eyes.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x5": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] Its hair is so long.",
+  "say": "Its hair is so long.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x6": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] It wants me to come up.",
+  "say": "It wants me to come up.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x7": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] So quiet up there.",
+  "say": "So quiet up there.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ry54x8": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "prompt": "[dazed] I'm okay. I just want to look a bit more.",
+  "say": "I'm okay. I just want to look a bit more.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ }
+}

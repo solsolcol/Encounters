@@ -80,7 +80,9 @@
   "ml.cynthia.A": "dOXWpU8qeGYSbrYhRxDw",
   "ml.cynthia.B": "ALRYVGtgUkdYtuOw558S",
   "js.brandon.A": "pbEylJFOoeTYGSqXZXvz",
-  "js.brandon.B": "HocqJM99JahdkJBj9456"
+  "js.brandon.B": "HocqJM99JahdkJBj9456",
+  "js.edison.A.v4": "SOMlX47VFLebVnjKYaYn",
+  "js.edison.B.v4": "KtjjW2ChZR3P2gucRf7P"
  },
  "sessions": {
   "ry.jack.A": [
@@ -202,9 +204,18 @@
   "js.brandon.B": [
    "L9eDKJs0JnuVHyio5Th6",
    "WBfI0x1S9hhizABqAD4l"
+  ],
+  "js.edison.A.v4": [
+   "g8IuH0HQbCtzwmMkgALh",
+   "1QgyjPcMaZjb7I7lH2C9"
+  ],
+  "js.edison.B.v4": [
+   "f5YGhaaaUEuCShM6nTvW",
+   "IzHsB0vMGFFLaXt89Jaw"
   ]
  },
  "refused": {
   "js.james": "aSXZu6bgEOS8MXVRzjPi: 'has been disabled by the owner' (the generator's own answer, 15 Dec 2026): not a voice this workspace can use"
- }
+ },
+ "v4test": "Edison's two lines said again on eleven_v4 with voice_settings stability 0.8, similarity 0.9 (the two nodes updated in place: their v3 takes are js.edison.A/B), to see whether v4 holds him as one person across a calm line and a frightened one, as it held Desmond (e5c3 R15)"
 }
