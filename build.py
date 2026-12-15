@@ -1061,6 +1061,12 @@ ASSETS = {
     'p54jason':     ('assets/p54jason.glb', True, False),     # Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null
     'p54ryanh':     ('assets/p54ryanh.glb', True, False),     # Ryan's FULL body (the generator's own model on his rig, every triangle, 300,000): drawn within 2.2 m and in close shots (v26.5), bound at run time to the near body's bones; no takes of its own
     'p54jasonh':    ('assets/p54jasonh.glb', True, False),     # Jason's FULL body, the same way (300,000)
+    'p54benny':     ('assets/p54benny.glb', True, False),     # Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own
+    'p54rose':      ('assets/p54rose.glb', True, False),     # Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way
+    'p54meiling':   ('assets/p54meiling.glb', True, False),     # Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way
+    'p54bennyh':    ('assets/p54bennyh.glb', True, False),     # Uncle Benny's FULL body (300,000), drawn within 2.2 m and in close shots (v26.5)
+    'p54roseh':     ('assets/p54roseh.glb', True, False),     # Auntie Rose's FULL body (300,000), the same way
+    'p54meilingh':  ('assets/p54meilingh.glb', True, False),     # Mei Ling's FULL body (300,000), the same way
     # e5c4 (people): the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)
     'p54gpontianak':('assets/p54gpontianak.glb', True, False),     # the pontianak (NEW): Meshy's model, its remesh at 30,000 on its own 24-joint rig, no finger bones; Meshy's own takes: Walking, Running, Zombie_Scream, Charged_Spell_Cast, Left_Slash, Hit_Reaction, BeHit_FlyUp, and two written ones, Float (she flies arms out) and Claw
     'p54gredlady':  ('assets/p54gredlady.glb', True, False),     # the lady in red (NEW): Meshy's model at 30,000 on its own rig; Walking (her still stands are its frames), Zombie_Scream, Hit_Reaction, BeHit_FlyUp
@@ -1076,8 +1082,6 @@ ASSETS = {
     # e5c4 (props): the village's edge: its pictures
     'w54stalla':    ('assets/w54stalla.webp', True, False),     # the hawker centre's stalls, the row's first four: a picture made for it (masters/v32.0/props/PROMPTS.txt), its four boards' words drawn here (props/stallboards.py): NASI LEMAK, fishball noodle, economy rice, desserts; no real stall's name; 2240 x 960
     'w54stallb':    ('assets/w54stallb.webp', True, False),     # the row's other four stalls, the same way: mixed vegetable rice, wanton mee, NASI PADANG, coffee and tea; 2240 x 960
-    'w54poster':    ('assets/w54poster.webp', True, False),
-    'w54view':      ('assets/w54view.webp', True, False),       # the view from his balcony the next morning: towers, trees, the expressway and the sea in morning sun (a picture made for it, masters/v32.0/props/PROMPTS.txt), its top fifth faded into the sky     # the bus shelter's advert, lit in its light box (R56's pictures: a blank lit panel read as a white block, v24.35): a picture made for it, no brand, no crest (masters/v32.0/props/PROMPTS.txt)
     'w54hawkname':  ('assets/w54hawkname.webp', True, False),     # the centre's own name on the board over its front, English over Chinese (drawn by props/stallboards.py: a real place keeps its real name, no authority's mark); 2208 x 240
     # e5c4 (props): the village's edge: the car park's cars
     'w54carfar':    ('assets/w54carfar.glb', True, False),     # a parked car in the car park's far row, never nearer than 17 m: episode 4 chapter 1's sedan (e4sedanfar, 30,502 triangles) welded, its sheet's colours on its points, 4,194 triangles (tools/farbody.cjs --smooth; props/make.sh)
@@ -1283,9 +1287,10 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
-           'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
-           'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
-           'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
+           'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh',
+           'p54roseh', 'p54meilingh', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar',
+           'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname',
+           'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

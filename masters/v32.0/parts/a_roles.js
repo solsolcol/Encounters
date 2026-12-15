@@ -16,15 +16,12 @@
                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
     lily:    { key: 'p53lily', full: 'p53lilyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     desmond: { key: 'p53desmond', full: 'p53desmondh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
-    benny:   { key: 'p54benny', full: null, rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
-               standin: { key: 'p5koh', full: 'p5kohh', mid: 'p5kohm', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open',
-                          why: "wears UNCLE BENNY until his own body lands (p54benny, CP3.5): Mr Koh of episode 4 chapter 5" } },
-    rose:    { key: 'p54rose', full: null, rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true,
-               standin: { key: 'p51grace', full: 'p51graceh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
-                          why: "wears AUNTIE ROSE until her own body lands (p54rose, CP3.5): Grace of episode 5 chapter 1" } },
-    meiling: { key: 'p54meiling', full: null, rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true,
-               standin: { key: 'p5jun', full: 'p5junh', mid: 'p5junm', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open',
-                          why: "wears MEI LING until her own body lands (p54meiling, CP3.5): Jun of episode 4 chapter 5" } },
+    /* (15 Dec 2026, CP3.5, his R56: the three made new, each Meshy's model once with Meshy's own takes on its own rig; their
+       stand-ins (Mr Koh, Grace, Jun of other chapters) gone the day they landed. Each stand picked from four by how far the
+       arms hang from the body, people/RECORD.md §8) */
+    benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
+    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' },
     mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat' }
   };

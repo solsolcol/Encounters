@@ -1205,7 +1205,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        it on him the colder, and he is drawn up onto his toes.
        BURNT BY HIS BREATH: it swells, its ember flares and it is gone in six tenths of a second.
        ON THE GROUND (the fight's second part): a low crawl of smoke along the path, its ember leading */
-    const RBS = { black: 0x120809, red: 0x7a1a0e, ember: 0xff5a24, halo: 0xa01c0c };
+    /* (build 71's picture on a phone: still only a faint red haze inside the rings. The night's fog and the picture's tone took
+       most of it: its wisps are drawn as they are coloured now, no fog, no tone, two in three a red that glows, and its ember
+       a burning core with a wide glow round it, as a coal is seen at night) */
+    const RBS = { black: 0x1a0b0b, red: 0xb02a16, ember: 0xff6a2a, halo: 0xb3200e };
     /* (a wisp's picture: value noise in four octaves under a soft round edge, its shape in the alpha, three seeds: episode 5
        chapter 3's svTexture as it stands, there drawn through the vision, here in the world) */
     function rbWisp(seed) {
@@ -1250,15 +1253,15 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          its shape and against a pale shirt or the lamps the black does) and an ember with its glow round it, all laid OVER
          what is behind them (build 70's pictures: an ember ADDED over his pale shirt came out white, and the black alone
          was invisible against the leaves and a stain on his shirt) */
-      const puffOf = (kind) => { const m = new THREE.SpriteMaterial({ map: rbWisps[Math.floor(rq() * 3) % 3], color: kind ? RBS.red : RBS.black, transparent: true, depthWrite: false, depthTest: true, opacity: 0 }); mats.push(m);
+      const puffOf = (kind) => { const m = new THREE.SpriteMaterial({ map: rbWisps[Math.floor(rq() * 3) % 3], color: kind ? RBS.red : RBS.black, transparent: true, depthWrite: false, depthTest: true, fog: false, opacity: 0 }); m.toneMapped = false; mats.push(m);
         const sp = new THREE.Sprite(m); sp.renderOrder = 7; sp.visible = false; g.add(sp);
         return { sp, kind, ph: rq(), sz: 0.75 + 0.5 * rq(), turn: (rq() - 0.5) * 1.6, rot: rq() * 6.28, ox: rq() - 0.5, oz: rq() - 0.5 }; };
       const glowOf = (color, order) => { const m = new THREE.SpriteMaterial({ map: rbEmberTex, color, transparent: true, depthWrite: false, depthTest: false, fog: false, opacity: 0 }); m.toneMapped = false; mats.push(m);
         const sp = new THREE.Sprite(m); sp.renderOrder = order; sp.visible = false; g.add(sp); return sp; };
       const emberOf = () => glowOf(RBS.ember, 9), haloOf = () => glowOf(RBS.halo, 6);
-      const puffsOf = (n) => { const L = []; for (let j = 0; j < n; j++) L.push(puffOf(j % 2)); return L; };
+      const puffsOf = (n) => { const L = []; for (let j = 0; j < n; j++) L.push(puffOf(j % 3 === 0 ? 0 : 1)); return L; };
       for (let i = 0; i < BN.strands; i++) { const an = i * 1.26 + 0.4;
-        RB.strands.push({ i, ember: emberOf(), halo: haloOf(), puffs: puffsOf(12), a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 }); }
+        RB.strands.push({ i, ember: emberOf(), halo: haloOf(), on: haloOf(), puffs: puffsOf(15), a: [tx + Math.cos(an) * 1.7, 13.2 + (i % 3) * 1.1, tz + Math.sin(an) * 1.7], st: 'off', t: 0, u: 0, dur: BN.slide, at: [0, 0, 0], round: 0 }); }
       /* (its second part: smoke dropped out of the crown to the ground, crawling along it under its ember) */
       for (let i = 0; i < 6; i++) RB.runners.push({ i, ember: emberOf(), halo: haloOf(), puffs: puffsOf(10), on: false, u: 0, t0: -9, from: [0, 0], to: [0, 0], len: 1, tip: [0, 0, 0], seed: i * 1.7, burn: -9 });
       /* HIS TORCH, FALLEN AT HIS FEET (R57's picture: a pool of white light on the path with nothing to cast it, which read as
@@ -1281,11 +1284,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        held: smouldering, his body tested against it), burnt (gone: where it was, swelling and thrown up as it goes; lifted off
        him in a film: rising as it fades). `film`: laid by a film's clock (hairFilm) */
     const _lt = [0, 0, 0];
-    function smokeHide(S) { S.ember.visible = false; S.ember.material.opacity = 0; S.halo.visible = false; S.halo.material.opacity = 0; for (const p of S.puffs) { p.sp.visible = false; p.sp.material.opacity = 0; } }
+    function smokeHide(S) { S.ember.visible = false; S.ember.material.opacity = 0; S.halo.visible = false; S.halo.material.opacity = 0; S.on.visible = false; S.on.material.opacity = 0; for (const p of S.puffs) { p.sp.visible = false; p.sp.material.opacity = 0; } }
     function puffSet(p, x, y, z, size, op, T, front) { const sp = p.sp; if (!(op > 0.01)) { sp.visible = false; return; } sp.visible = true;
-      sp.position.set(x, y, z); sp.scale.setScalar(size); sp.material.opacity = Math.min(0.85, op * (p.kind ? 1.05 : 0.9)); sp.material.rotation = p.rot + p.turn * T; sp.material.depthTest = !front; }
+      sp.position.set(x, y, z); sp.scale.setScalar(size); sp.material.opacity = Math.min(0.9, op * (p.kind ? 1.1 : 0.9)); sp.material.rotation = p.rot + p.turn * T; sp.material.depthTest = !front; }
     /* its ember's glow round it: a wide soft red, laid over */
-    function haloSet(H, E, k, size) { H.visible = k > 0.01; if (!H.visible) { H.material.opacity = 0; return; } H.position.copy(E.position); H.scale.setScalar(size); H.material.opacity = Math.min(0.6, 0.42 * k); H.material.depthTest = E.material.depthTest; }
+    function haloSet(H, E, k, size) { H.visible = k > 0.01; if (!H.visible) { H.material.opacity = 0; return; } H.position.copy(E.position); H.scale.setScalar(size); H.material.opacity = Math.min(0.7, 0.55 * k); H.material.depthTest = E.material.depthTest; }
     function smokeLay(S, film) {
       const T = RB.t, held = S.st === 'tight' || S.st === 'held';
       let k = 0, burn = 0;
@@ -1298,9 +1301,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* its ember: brighter coming down, a dull glow on him, a flare as his breath burns it */
       const flare = S.st === 'gone' ? (burn < 0.25 ? 1 + 3 * burn : (1 - burn) * 2.33) : 1;
       E.visible = true; E.position.set(A[0], A[1] + (held ? 0.06 : 0), A[2]); E.material.depthTest = held;
-      E.material.opacity = Math.min(1, (held ? 0.6 + 0.2 * Math.sin(T * 4.3 + S.i * 1.7) : 0.95) * (S.st === 'gone' ? 1 : k) * flare);
-      E.scale.setScalar((held ? 0.09 + 0.02 * Math.sin(T * 4.3 + S.i) : 0.16) * (1 + 0.8 * burn));
-      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (held ? 0.75 : 1), (held ? 0.42 : 0.7) * (1 + burn));
+      E.material.opacity = Math.min(1, (held ? 0.7 + 0.2 * Math.sin(T * 4.3 + S.i * 1.7) : 1) * (S.st === 'gone' ? 1 : k) * flare);
+      E.scale.setScalar((held ? 0.12 + 0.025 * Math.sin(T * 4.3 + S.i) : 0.24) * (1 + 0.8 * burn));
+      haloSet(S.halo, E, (S.st === 'gone' ? 1 - burn : k) * (held ? 0.8 : 1), (held ? 0.55 : 1.05) * (1 + burn));
+      /* (on him: its red laid on his body where it has him, tested against him, so his shoulder is seen to burn red) */
+      if (held || S.st === 'gone') { const O = S.on; O.visible = true; O.position.set(A[0], A[1], A[2]); O.scale.setScalar(0.38 * (1 + burn)); O.material.depthTest = true; O.material.opacity = Math.min(0.6, (0.42 + 0.1 * Math.sin(T * 4.3 + S.i * 1.7)) * (S.st === 'gone' ? 1 - burn : 1)); }
+      else { S.on.visible = false; S.on.material.opacity = 0; }
       /* where off him its smoke lifts away (his frame: his side and his back, for the place it has him by) */
       const [sd, , bk] = CLING[S.i % CLING.length], F = RB.fr; let ox = F.rx * sd + F.bx * bk, oz = F.rz * sd + F.bz * bk; const ol = Math.hypot(ox, oz) || 1; ox /= ol; oz /= ol;
       S.puffs.forEach((p, j) => {
@@ -1310,7 +1316,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
              and thinner, each curling as it hangs */
           const u = S.u - 0.014 * (j + 1) * (1 + 0.2 * p.ph); if (u <= 0) { p.sp.visible = false; return; }
           strandAt(S, u, _lt); const f = (j + 1) / S.puffs.length, cur = T * 1.1 + p.ph * 6.28;
-          puffSet(p, _lt[0] + Math.sin(cur) * 0.12 * f, _lt[1] + 0.08 * f, _lt[2] + Math.cos(cur * 0.9) * 0.12 * f, (0.3 + 0.5 * f) * p.sz, 0.7 * (1 - 0.75 * f), T, j < 3); return; }
+          puffSet(p, _lt[0] + Math.sin(cur) * 0.14 * f, _lt[1] + 0.1 * f, _lt[2] + Math.cos(cur * 0.9) * 0.14 * f, (0.36 + 0.6 * f) * p.sz, 0.8 * (1 - 0.7 * f), T, j < 4); return; }
         if (S.st === 'gone') {
           /* burnt: all of it swelling and thrown up and out as its ember dies */
           const b = burn, r = 0.05 + 0.5 * b * p.sz;
@@ -1459,7 +1465,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function bossMarks(L) { const ex = yaw.position.x, ez = yaw.position.z, T = RG.t;
       if (RB.ph === 1) for (const S of RB.strands) { if (S.st !== 'slide' && S.st !== 'tight') continue; const dist = Math.max(0.3, Math.hypot(S.at[0] - ex, S.at[1] - RW.eye, S.at[2] - ez)), seed = S.i * 1.3;
         if (S.st === 'tight') L.push({ at: S.at, rm: dist * 0.11, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: 'red', u: 0.72, t: T, seed, k: RG.hk || 1, small: true }) });
-        else if (S.u < 0.5) L.push({ at: S.at, rm: dist * 0.03, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: 'there', t: T, seed, a: 0.45, free: true }) });
+        /* (no ring while it is too high to blow: its own ember is seen now, and its ring up in the crown was drawn across THE
+           NINE panel at the screen's top, build 70's picture; a ring is for what a breath can reach) */
+        else if (S.u < 0.5) continue;
         else { const u = rg01((S.u - 0.72) / 0.28); L.push({ at: S.at, rm: u > 0 ? dist * 0.15 : dist * 0.075, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1, small: true }) }); } }
       else for (const Q of RB.runners) { if (!Q.on) continue; const dist = Math.max(0.3, Math.hypot(Q.tip[0] - ex, Q.tip[1] - RW.eye, Q.tip[2] - ez)), u = rg01((Q.u - 0.62) / 0.38), seed = Q.i;
         L.push({ at: Q.tip, rm: u > 0 ? dist * 0.16 : dist * 0.08, draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st: u > 0 ? 'red' : 'near', u, t: T, seed, k: RG.hk || 1, small: true }) }); } }
