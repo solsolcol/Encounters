@@ -36,7 +36,8 @@
                                    ['@morning'], [1.6], ['ly54B1', 0.3], ['rs54B3', 0.4], ['zv54B6', 1.0], ['@altar'], [3.4],
                                    ['@balcony'], [1.6], ['ly54B2', 0.5], ['zv54B7', 0.8], ['zv54B8', 1.2], ['@later'], [1.4], ['zv54B9', 0.6], ['zv54B10', 1.0], ['@black']]);
                 T.end = T.black + 1.8; return T; })(),
-    C: (() => { const T = tl(0.8, [['zv54C1', 0.5], ['ry54C1', 0.5], ['js54C1', 0.2], ['ly54C1', 0.3], ['zv54C2', 0.5], ['ry54C2', 0.8], ['@up'], [1.6], ['ry54C3', 0.7],
+    /* (C: he goes up beside Ryan first (@go); his own eyes rise into the branches at @up: c_yfilm.js picEndC) */
+    C: (() => { const T = tl(0.8, [['@go'], [4.2], ['zv54C1', 0.5], ['ry54C1', 0.5], ['js54C1', 0.2], ['ly54C1', 0.3], ['zv54C2', 0.5], ['ry54C2', 0.8], ['@up'], [1.6], ['ry54C3', 0.7],
                                    ['zv54C3', 0.8], ['zv54C4', 0.8], ['@walk'], [3.4], ['@village'], [0.8], ['js54C2', 0.4], ['ml54C1', 0.3], ['rs54C1', 0.7], ['zv54C5', 1.2],
                                    ['@morning'], [1.6], ['ly54C2', 0.5], ['zv54C6', 1.0], ['@altar'], [3.8], ['@balcony'], [2.4], ['zv54C7', 0.6], ['ry54C4', 1.2],
                                    ['@later'], [1.2], ['zv54C8', 0.7], ['zv54C9', 1.0], ['@black']]);
@@ -58,6 +59,11 @@
       /* (A's walk out is played: the film's clock waits at @hold until it is walked, c_yfilm.js picEndA) */
       if (k === 'A' && T.hold != null) { const WA = api.stage.films.walkA; api.eventWait(T.hold, WA.opts(), (r) => WA.done(r)); }
       /* (B's sounds: the chant coming back under him, his breath, the hair drawn up off Ryan, the cold as their faces tip up) */
+      /* (C's: a limb creaks as his eyes rise; the heavy fall as he pulls them down; the picture pressed in from its edges, and let
+         go as they walk) */
+      if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.75); api.sfx(T.up + 1.0, 'u54seen', 0.8); api.sfx(T.ry54C3, 'u54cold', 0.6);
+        api.step(T.up + 1.0, () => { const K = api.kit; if (K && K.press) K.press(0.5, { secs: 0.35, cine: true }); });
+        api.step(T.walk, () => { const K = api.kit; if (K && K.press) K.press(0, { secs: 1.2 }); }); }
       if (k === 'B') { api.sfx(T.chant, 'u54mchantup', 0.85); api.sfx(T.blow, 'u54blow', 0.95); api.sfx(T.blow + 0.35, 'u54hair', 0.8); api.sfx(T.ring + 0.7, 'u54cold', 0.55); }
       for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
       /* (each voiced line's take on its own start: the literal cues the assembler writes, CUE) */

@@ -8728,9 +8728,65 @@
         else breathFilm(t, -99, [0, 0, 0], [0, 0, 0]);
       }, () => { hairFilm(false); breathFilm(0, -99, [0, 0, 0], [0, 0, 0]); });
     }
+    /* ================================================================ ENDING C (15 Dec 2026, the tracker's CP7.7; the plan's
+       11 C): he goes up beside Ryan, close, and asks it low: "Ryan. What do you see?" Ryan answers without taking his face off
+       the tree. Behind them Jason comes forward along the path, looking up; Lily's "Jason, don't—". "Sitting how?" Ryan's head
+       tips over, slowly, too far. Faces tip up along the line. THEN HIS OWN EYES RISE (the one look into the branches any film
+       of the chapter makes, and the plan's own: the lowest limb, a fern, a darker place between two limbs; six tenths of a
+       second) and he pulls them down, the picture pressing in from its edges. "It's looking at me." "Enough. Stop." Eyes down */
+    const CST = (() => { const R = TURNAT.ryan, side = roadPos(RS.ryan - 0.55, 0.62), limb = roadPos(RS.tree - 6.5, RS.treeD + 3.2);
+      return { side, limb: [limb[0], 6.6, limb[1]], fern: [limb[0] + 0.4, 6.2, limb[1] + 0.3] }; })();
+    function picEndC(T) {
+      WK.ft = 0;
+      const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z], side = [CST.side[0], EYE, CST.side[1]];
+      const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
+      const jA = spot('jason'), jB = roadPos(jA.s + 3.2, jA.d * 0.5), lily = spot('lily');
+      const goEyeC = () => { const k = smo(c01((WK.ft - T.go) / 4.0)), [x0, z0] = [A.x, A.z], x = lp(x0, side[0], k), z = lp(z0, side[2], k), [bx, by] = wkBob(k * 8.4, Math.sin(Math.PI * k)); return [x + bx, EYE + by, z]; };
+      const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [x, 0.2, z]; };
+      const keys = [
+        keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
+        keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
+        keyAt(T.go + 0.02, 'up to him', goEyeC, ryanFace, { fp: 56, fd: 46 }),
+        keyAt(T.go + 4.0, 'his face', goEyeC, ryanFace, { fp: 52, fd: 44 }),
+        keyAt(T.ry54C1 + 0.4, 'his face', side, ryanFace, { fp: 48, fd: 40 }),
+        keyAt(T.js54C1 + 0.2, 'jason', side, () => { const P = cast.jason; if (P && P.ready && P.head) { P.head.getWorldPosition(_fvC); return [_fvC.x, _fvC.y, _fvC.z]; } return [jB[0], 1.6, jB[1]]; }, { fp: 58, fd: 48 }),
+        keyAt(T.ly54C1 + 0.15, 'lily', side, [lily.x, 1.5, lily.z], { fp: 58, fd: 48 }),
+        keyAt(T.zv54C2 + 0.2, 'his face', side, ryanFace, { fp: 50, fd: 42 }),
+        keyAt(T.ry54C2 + 0.5, 'his face', side, ryanFace, { fp: 44, fd: 37 }),
+        keyAt(T.up, 'his face', side, ryanFace, { fp: 44, fd: 37 }),
+        /* his eyes rise: the lowest limb, a fern, the dark between two limbs (0.6 s up, a breath held, pulled down) */
+        keyAt(T.up + 0.6, 'the branches', side, CST.limb, { fp: 50, fd: 42 }),
+        keyAt(T.up + 0.95, 'the branches', side, CST.fern, { fp: 48, fd: 40 }),
+        keyAt(T.up + 1.3, 'his face', side, ryanFace, { fp: 46, fd: 38 }),
+        keyAt(T.ry54C3 + 0.6, 'his face', side, ryanFace, { fp: 42, fd: 35 }),
+        keyAt(T.zv54C3 + 0.3, 'eyes down', side, lowAt, { fp: 62, fd: 52 }),
+        keyAt(T.walk - 0.01, 'eyes down', side, lowAt, { fp: 62, fd: 52 })
+      ];
+      const rest = picEnd('C', T, true);
+      for (const K of rest.keys) if (K.t >= T.walk) keys.push(K);
+      keys.sort((a, b) => a.t - b.t);
+      const tipAt = { jason: T.js54C1 - 0.2, meiling: T.ry54C2 + 0.4, rose: T.ry54C2 + 0.9, benny: T.ry54C2 + 1.4, desmond: T.up - 0.2, lily: T.up + 0.3, ravi: T.ry54C2 + 1.9, mala: T.up + 0.1 };
+      return stubFilm('endC', keys, rest.looks, (t) => {
+        WK.ft = t;
+        if (t >= T.walk) { rest.onFrame(t); return; }
+        /* Ryan: his face on the tree all through; at "The head is like this" his head tips over, slowly, too far */
+        const P = cast.ryan; standF(P, R.x, R.z, R.ry, t);
+        if (P && P.ready) { lookNow(P, crownPt(), 1, 0.95, 0);
+          const tip = smo(c01((t - T.ry54C2 - 1.6) / 2.4)) * (1 - smo(c01((t - T.zv54C3) / 1.2)));
+          if (tip > 0 && P.head) { P.head.rotateZ(0.62 * tip); P.head.updateMatrixWorld(true); } }
+        /* the line where it stood; Jason comes forward, looking up; the faces tip up one by one */
+        others.forEach((n) => { const q = spot(n);
+          if (n === 'jason') walkF(cast.jason, [q.x, q.z], jB, T.js54C1 - 0.4, T.js54C1 + 2.4, t, q.ry, q.ry);
+          else standF(cast[n], q.x, q.z, q.ry, t + others.indexOf(n) * 0.41);
+          if (cast[n] && cast[n].ready && t > tipAt[n]) lookNow(cast[n], crownPt(), smo(c01((t - tipAt[n]) / 0.9)), 0.95, 0); });
+      }, (t) => {
+        hairFilm(t < T.walk, c01((t - (T.walk - 1.2)) / 1.0), t);
+      }, () => { hairFilm(false); });
+    }
     function picEnd(k, T, parts) {
       if (k === 'A' && !parts) return picEndA(T);
       if (k === 'B' && !parts) return picEndB(T);
+      if (k === 'C' && !parts) return picEndC(T);
       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
       const vEye = P3(RS.spawn + 4, 0.1, EYE), vAt = P3(RS.spawn - 1, 0, 1.4);
       const keys = [keyAt(0, 'ryan', eye, rface, { cut: true, fp: 56, fd: 46 })];
@@ -10915,7 +10971,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                                    ['@morning'], [1.6], ['ly54B1', 0.3], ['rs54B3', 0.4], ['zv54B6', 1.0], ['@altar'], [3.4],
                                    ['@balcony'], [1.6], ['ly54B2', 0.5], ['zv54B7', 0.8], ['zv54B8', 1.2], ['@later'], [1.4], ['zv54B9', 0.6], ['zv54B10', 1.0], ['@black']]);
                 T.end = T.black + 1.8; return T; })(),
-    C: (() => { const T = tl(0.8, [['zv54C1', 0.5], ['ry54C1', 0.5], ['js54C1', 0.2], ['ly54C1', 0.3], ['zv54C2', 0.5], ['ry54C2', 0.8], ['@up'], [1.6], ['ry54C3', 0.7],
+    /* (C: he goes up beside Ryan first (@go); his own eyes rise into the branches at @up: c_yfilm.js picEndC) */
+    C: (() => { const T = tl(0.8, [['@go'], [4.2], ['zv54C1', 0.5], ['ry54C1', 0.5], ['js54C1', 0.2], ['ly54C1', 0.3], ['zv54C2', 0.5], ['ry54C2', 0.8], ['@up'], [1.6], ['ry54C3', 0.7],
                                    ['zv54C3', 0.8], ['zv54C4', 0.8], ['@walk'], [3.4], ['@village'], [0.8], ['js54C2', 0.4], ['ml54C1', 0.3], ['rs54C1', 0.7], ['zv54C5', 1.2],
                                    ['@morning'], [1.6], ['ly54C2', 0.5], ['zv54C6', 1.0], ['@altar'], [3.8], ['@balcony'], [2.4], ['zv54C7', 0.6], ['ry54C4', 1.2],
                                    ['@later'], [1.2], ['zv54C8', 0.7], ['zv54C9', 1.0], ['@black']]);
@@ -10937,6 +10994,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (A's walk out is played: the film's clock waits at @hold until it is walked, c_yfilm.js picEndA) */
       if (k === 'A' && T.hold != null) { const WA = api.stage.films.walkA; api.eventWait(T.hold, WA.opts(), (r) => WA.done(r)); }
       /* (B's sounds: the chant coming back under him, his breath, the hair drawn up off Ryan, the cold as their faces tip up) */
+      /* (C's: a limb creaks as his eyes rise; the heavy fall as he pulls them down; the picture pressed in from its edges, and let
+         go as they walk) */
+      if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.75); api.sfx(T.up + 1.0, 'u54seen', 0.8); api.sfx(T.ry54C3, 'u54cold', 0.6);
+        api.step(T.up + 1.0, () => { const K = api.kit; if (K && K.press) K.press(0.5, { secs: 0.35, cine: true }); });
+        api.step(T.walk, () => { const K = api.kit; if (K && K.press) K.press(0, { secs: 1.2 }); }); }
       if (k === 'B') { api.sfx(T.chant, 'u54mchantup', 0.85); api.sfx(T.blow, 'u54blow', 0.95); api.sfx(T.blow + 0.35, 'u54hair', 0.8); api.sfx(T.ring + 0.7, 'u54cold', 0.55); }
       for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
       /* (each voiced line's take on its own start: the literal cues the assembler writes, CUE) */
