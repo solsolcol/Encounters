@@ -1,0 +1,14 @@
+started animation redlady lib 01a27601-637f-76ee-a3ab-122fc76f7671
+  anim redlady lib IN_PROGRESS 1%
+  anim redlady lib IN_PROGRESS 80%
+  anim redlady lib IN_PROGRESS 83%
+  anim redlady lib IN_PROGRESS 87%
+  anim redlady lib IN_PROGRESS 91%
+  anim redlady lib IN_PROGRESS 95%
+  anim redlady lib SUCCEEDED 100%
+animation done redlady lib 60529012
+a re-export of masters/v32.0/src/people/rigged-redlady.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v32.0/src/people/takes-redlady-lib.glb 172580 bytes ["Idle (72 ch, 4.00 s)","Zombie_Scream (72 ch, 2.80 s)","Hit_Reaction (72 ch, 1.63 s)","BeHit_FlyUp (72 ch, 1.50 s)"]
+redlady lib strip exit 0
+redlady lib done

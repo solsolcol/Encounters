@@ -1,0 +1,10 @@
+started rig redlady 01a275ff-a431-7242-939c-14702ce1ba51
+  rig redlady IN_PROGRESS 0%
+  rig redlady IN_PROGRESS 47%
+  rig redlady IN_PROGRESS 84%
+  rig redlady IN_PROGRESS 90%
+  rig redlady SUCCEEDED 100%
+rig done redlady {'rigged': 60353692, 'walk': 60333684}
+body identical to masters/v32.0/src/people/rigged-redlady.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-redlady-walking.glb 45536 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]

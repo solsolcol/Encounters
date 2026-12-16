@@ -1,0 +1,17 @@
+wrote masters/v32.0/src/people/merged-g54redlady.glb 18242136 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Walking (66 ch, 1.07 s)","Zombie_Scream (72 ch, 2.80 s)","Hit_Reaction (72 ch, 1.63 s)","BeHit_FlyUp (72 ch, 1.50 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  24607 vertices in 14854 positions; 9519 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 24607 points joined into 14854 places; 30000 triangles
+  repaint [   0.0s] the face 2877 triangles, the rest of the head 5131, the hands 1528, the body 20464 (looking [0.0, 0.0, 1.0])
+  repaint [   2.9s] xatlas: 1436 charts, 78% of the square used
+  repaint [   5.3s] packed again: 1436 charts in a 3511x3533 square drawn at 2048 (77% used), a margin of 3.5 pixels at 2048
+  repaint [   5.4s] texels a metre at 2048, before -> now: face 1102 -> 1863, head 1099 -> 1346, hands 1103 -> 1063, body 1099 -> 758; 1436 charts, margin 3.5 px
+  repaint [   5.5s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  10.4s] baked
+  repaint [  10.4s] written
+  repaint: 24607 points -> 31380 (6773 copied along the new seams), 30000 triangles; texels a metre at 2048, before -> now: face 1102 -> 1863, head 1099 -> 1346, hands 1103 -> 1063, body 1099 -> 758; 1436 charts, margin 3.5 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-g54redlady.glb: tris 30000 -> 30000, 5 takes, 1151 KB
