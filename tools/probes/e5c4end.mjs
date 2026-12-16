@@ -41,6 +41,8 @@ log('clock', K, JSON.stringify(Object.fromEntries(Object.entries(CK).filter(([k]
 await p.evaluate(() => window.__enc.stage.setPhase('turn'));
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 900000, polling: 300 });
 await sleep(1200);
+/* (M9: the question itself, as the player sees it: the boy it is about must stand above its window) */
+await shot('00-the-question');
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
 if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 120000, polling: 300 });
