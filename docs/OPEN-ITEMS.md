@@ -572,7 +572,8 @@ LISTED, NOT TOUCHED:
 6. The walk back's own bed (u54mback) and the walk in's second layer (M2b) were never made: the game's score plays from
    the fence to the question, and a second piece under it would double the music (tracker §8, 10).
 7. (build 100) THE SHEET'S VOICE LINES carry one old length: "I know." (`voice.zv54A10`) is 1.02 s since build 100 (0.15 s
-   of quiet before it), v177 says 0.87; its words are right. The next sheet version carries it.
+   of quiet before it), v177 says 0.87; its words are right. The next sheet version carries it. DONE 16 Dec 2026: sheet v178 carries it (1.02 s), with
+   build 101's shorter game instructions (`e5c4.words.rgBrief`); 16,416 cells read back, 0 mismatched.
 
 ## D. Not built yet
 
