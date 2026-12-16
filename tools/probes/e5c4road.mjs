@@ -16,6 +16,7 @@ const OUT = process.env.OUT || '/tmp/e5c4road'; fs.mkdirSync(OUT, { recursive: t
 const DESK = !!process.env.DESK, HIDE = !!process.env.HIDE, DAY = !!process.env.DAY, TORCH = process.env.TORCH !== '0' && !DAY, EYEH = +(process.env.EYE || 1.62);
 const VP = process.env.VP ? process.env.VP.split('x').map(Number) : null;
 const DEF = 'start:23:0:0:-4,in40:40:0:14:-3,left60:60:0.6:-78:-8,down50:50:0:0:-58,road100:100:6.3:0:-3,stop:113:0.4:18:-2,stopside:124:-0.9:90:0,name:27:0.4:30:6,lampA:138:0:-6:-2,under:152:0:0:0,lampB:176:0:0:-3,back176:176:0:180:-2,far70:70:10.6:55:0,chalet:52:10.4:88:2,up100:100:0:0:38';
+const PICKS = {}; for (const part of (process.env.PICK || '').split('|').filter(Boolean)) { const [n, list] = part.split('='); PICKS[n] = list.split(';').map(q => q.split(',').map(Number)); }
 const VIEWS = (process.env.VIEWS || DEF).split(',').map(v => { const [n, s, d, turn, tip] = v.split(':'); return { n, s: +s, d: +d, turn: +(turn || 0), tip: +(tip || 0) }; });
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext(VP ? { viewport: { width: VP[0], height: VP[1] }, deviceScaleFactor: 2 } : DESK ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
@@ -50,6 +51,15 @@ for (const v of VIEWS) {
   const info = await p.evaluate(() => { const R = window.__enc.renderer; return R && R.info ? { tris: R.info.render.triangles, calls: R.info.render.calls, geo: R.info.memory.geometries, tex: R.info.memory.textures } : null; });
   const f = `${OUT}/${v.n}${DESK ? '-desk' : ''}${DAY ? '-day' : ''}.png`; await p.screenshot({ path: f });
   console.log('shot', f.split('/').pop(), JSON.stringify(v), JSON.stringify(r), JSON.stringify(info));
+  /* (16 Dec 2026, R89/R90: PICK="view=x,y;x,y|view2=x,y" names what stands at those CSS pixels of that view: a ray from the lens
+     against the world, the first hits each with its name, its parents', its material and its distance) */
+  const pk = PICKS[v.n];
+  if (pk) { const hits = await p.evaluate((pts) => { const E = window.__enc, S = E.stage, T = S.dbg.THREE, cam = E.pitch.children.find(o => o.isCamera); cam.updateMatrixWorld(true); S.world.updateMatrixWorld(true);
+      const rc = new T.Raycaster(); return pts.map(([px, py]) => { rc.setFromCamera(new T.Vector2(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1), cam);
+        const out = []; for (const h of rc.intersectObject(S.world, true)) { let vis = true, chain = []; for (let a = h.object; a; a = a.parent) { if (!a.visible) vis = false; if (a.name) chain.push(a.name); }
+          if (!vis) continue; const m = [].concat(h.object.material)[0]; out.push({ d: +h.distance.toFixed(1), at: [+h.point.x.toFixed(1), +h.point.y.toFixed(1), +h.point.z.toFixed(1)], what: chain.slice(0, 3).join(' < '), mat: m ? m.type + (m.map ? ' map' : '') + (m.alphaTest ? ' cut' : '') + ' #' + (m.color ? m.color.getHexString() : '') : '' }); if (out.length >= 3) break; }
+        return { px, py, out }; }); }, pk);
+    for (const h of hits) console.log('  pick', v.n, h.px + ',' + h.py, JSON.stringify(h.out)); }
 }
 console.log('ERRORS', errs.length); for (const e of errs.slice(0, 20)) console.log(' ', e);
 await b.close(); process.exit(errs.length ? 1 : 0);

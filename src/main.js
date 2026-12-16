@@ -21461,7 +21461,7 @@ const STING_SAMPLE = {
   u54mfpon: ['u54mfpon', 1],        // stem, 12.22 s, cue ~1: the pontianak's figure while she is on the road: one high bowed note bending (a loop)
   u54mfsol: ['u54mfsol', 1],        // loop, 11.63 s, cue ~0.7: the soldiers' figure, while a file is on the road: a field drum far off (a loop)
   u54mheld: ['u54mheld', 1],        // stem, 14.40 s, cue ~1: the score thinned to the low, the heart and ONE HELD NOTE (the soldiers' whistle, the tree's look): never silence (a loop)
-  u54min: ['u54min', 1],            // stem, 41.80 s, cue ~1: the walk in, the play's music bed from the village to the fence (a loop)
+  u54min: ['u54min', 1],            // stem, 50.62 s, cue ~1: the walk in, the play's music bed from the village to the fence (a loop; R91's eerie take c)
   u54mopen: ['u54mopen', 1],        // stem, 86.23 s, cue ~1: the opening film, under its whole length: the van, the gathering at the hawker centre, the walk in (played once, from its start)
   u54mfence: ['u54mfence', 1],      // stem, 53.50 s, cue ~1: the walk to the fence and the hill's foot, under the whole film (played once, from its start)
   u54mendA: ['u54mendA', 1],        // stem, 39.79 s, cue ~1: ending A: from the end of the played walk out to the street light at the village end (played once, from its start)
@@ -21488,8 +21488,6 @@ const STING_SAMPLE = {
   u54seen: ['u54seen', 1],          // fx, 1.37 s, cue ~0.8: the tree's look lands on him; its hit at 0.05 s
   u54snap: ['u54snap', 1],          // fx, 1.13 s, cue ~0.8: a cord or one of the tree's strands snaps; its hit at 0.1 s
   u54splash: ['u54splash', 1],      // fx, 1.65 s, cue ~0.8: one comes up out of the drain; its hit at 0.0 s
-  /* (R79, 16 Dec 2026: episode 5 chapter 4's Spirit Vision, its declaration naming them from the first build and none ever made:
-     each a copy of episode 4 chapter 4's own, byte for byte, under this chapter's names, so no other chapter's pack changes) */
   u54vison: ['u54vison', 1],        // copy of u4vison, 2.04 s: Spirit Vision opened
   u54visoff: ['u54visoff', 1],      // copy of u4visoff, 2.04 s: Spirit Vision closed
   u54heart: ['u54heart', 1],        // copy of u4heart, 1.04 s: his heart while his sight is open (the engine's pulse)
