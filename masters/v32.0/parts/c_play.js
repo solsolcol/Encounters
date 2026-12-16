@@ -339,10 +339,19 @@
       const r = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
       for (const H of IN.hv) { const P = { H, sp: [] };
         for (let j = 0; j < 9; j++) P.sp.push({ s: hvSprite(rgTex, 0x150709, false), a: r() * 6.283, rad: 0.25 + r() * 0.9, y: 0.25 + r() * 1.25, size: 1.1 + r() * 1.0, w: (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.35), ph: r() * 6.283 });
+        /* (build 113, the walk in's first pictures: near-black smoke over a dark footway at night was a dull stain on the path, not
+           smoke. The tree's own smoke reads because a deep red burns inside it and lights the ground under it: so does this, a
+           low red glow in the smoke and its red on the path, the dark wisps seen against it) */
+        P.glow = hvSprite(haloTex54, 0xa8261a, true);
+        /* (drawn before the dark wisps, never over them: laid over them its light washed them out, and the smoke was a red blob) */
+        P.glow.renderOrder = 6;
+        { const m = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xb02a18, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+          m.toneMapped = false; mats.push(m); const q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); owned.push(q.geometry);
+          q.rotation.x = -Math.PI / 2; q.renderOrder = 3; q.visible = false; world.add(q); P.stain = q; }
         HVX.pats.push(P); }
       for (let j = 0; j < 14; j++) HVX.motes.push({ s: hvSprite(haloTex54, 0xffc46a, true), d: j * 0.022, sp: (r() - 0.5) * 0.5, ph: r() * 6.283 });
       HVX.flash = hvSprite(haloTex54, 0xffcf7a, true); }
-    function hvHide() { for (const P of HVX.pats) for (const q of P.sp) q.s.visible = false; for (const m of HVX.motes) m.s.visible = false; if (HVX.flash) HVX.flash.visible = false; }
+    function hvHide() { for (const P of HVX.pats) { for (const q of P.sp) q.s.visible = false; if (P.glow) P.glow.visible = false; if (P.stain) P.stain.visible = false; } for (const m of HVX.motes) m.s.visible = false; if (HVX.flash) HVX.flash.visible = false; }
     const _hvA = new THREE.Vector3(), _hvB = new THREE.Vector3();
     function hvTick(wdt, st) {
       if (phase !== 'in' || !IN.on) { if (HVX.made) hvHide(); return; }
@@ -351,9 +360,14 @@
         if (H.st !== 2 || bu < 1) H.vk = (H.vk || 0) + (((H.st < 2 ? c01((24 - nd) / 9) : 1)) - (H.vk || 0)) * (1 - Math.exp(-wdt / 0.8));
         const k = (H.vk || 0) * (1 - bu * bu);
         for (const q of P.sp) { const sp = q.s; if (k < 0.01) { sp.visible = false; continue; }
-          const a = q.a + q.w * t, rr = q.rad * (1 + 1.4 * bu), y = q.y + 0.12 * Math.sin(t * 0.7 + q.ph) + 0.6 * bu * q.y;
+          /* (each wisp kept high enough that its soft edge, not its middle, meets the path: a sprite cut by the ground is a hard line) */
+          const a = q.a + q.w * t, rr = q.rad * (1 + 1.4 * bu), y = Math.max(q.y, 0.42 * q.size * (1 + 0.6 * bu)) + 0.12 * Math.sin(t * 0.7 + q.ph) + 0.6 * bu * q.y;
           sp.position.set(H.x + Math.cos(a) * rr, y, H.z + Math.sin(a) * rr); sp.scale.setScalar(q.size * (1 + 0.6 * bu)); sp.material.rotation = q.ph + 0.3 * t * q.w;
-          sp.material.opacity = 0.5 * k * (0.8 + 0.2 * Math.sin(t * 1.3 + q.ph)); sp.visible = true; } }
+          sp.material.opacity = 0.62 * k * (0.8 + 0.2 * Math.sin(t * 1.3 + q.ph)); sp.visible = true; }
+        /* its red: a low glow in the smoke, breathing, and its light on the path under it; flared a moment as his breath lands, then gone with it */
+        const fl = H.bt != null ? Math.max(0, 1 - Math.abs(t - H.bt - 0.55) / 0.35) : 0, gk = k * (0.75 + 0.25 * Math.sin(t * 2.1 + H.i)) + 0.6 * fl * (1 - bu);
+        if (P.glow) { const G = P.glow; if (gk < 0.01) G.visible = false; else { G.position.set(H.x, 1.2 + 0.1 * Math.sin(t * 0.9 + H.i), H.z); G.scale.setScalar(2.6 * (1 + 0.3 * bu)); G.material.opacity = Math.min(0.7, 0.38 * gk); G.visible = true; } }
+        if (P.stain) { const Q = P.stain; if (gk < 0.01) Q.visible = false; else { Q.position.set(H.x, 0.03, H.z); Q.scale.set(3.2 * (1 + 0.4 * bu), 3.2 * (1 + 0.4 * bu), 1); Q.material.opacity = Math.min(0.55, 0.32 * gk); Q.visible = true; } } }
       /* his breath: gold going out from his mouth into it; a gold flash where it lands */
       const H = HVX.at, u0 = t - HVX.bt;
       if (H && u0 >= 0 && u0 < 1.2) { camera.getWorldPosition(_hvA); camera.getWorldDirection(_hvB);

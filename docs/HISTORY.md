@@ -10684,6 +10684,11 @@ What the baseline contains, by release:
   comments build 110 had appended to code lines moved onto their own (my check for them had a bracket written wrong).
   Lessons: a speed curve is judged by its peak, never its mean; a probe's "pressed" is believed only when the press was
   seen to land; a check that finds nothing is first proved on a case it must find. The tracker's CP10.12.
+- **v32.0 build 113** (16 Dec 2026, deploy `6b23213ccca3a7e116cdeb7b`, verified 824/824). The walk in's heavy places, first
+  photographed: near-black smoke over a dark footway at night read as a stain on the path. A low red glow inside the smoke,
+  drawn before the dark wisps so they show against it, and its red on the path, as the tree's own smoke has; raised so no
+  sprite's middle meets the ground (its first cut drew a hard red line across the path). Lesson: a dark thing is seen only
+  against a light behind it; at night, give it its own light. The tracker's CP10.13.
 
 ## The sheet, version by version
 
