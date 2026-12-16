@@ -1,9 +1,148 @@
 {
+ "_motions": {
+  "behindback": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634617298,
+   "prompt": "A man stands still and relaxed with both hands held loosely together behind his lower back, one hand resting over the other wrist, arms straight down behind him, shoulders relaxed and down, breathing calmly, now and then shifting his weight a little from one foot to the other, looking ahead and listening to friends talk.",
+   "size": 17202380,
+   "task": "01a27beb-d6f2-723b-9edf-45b94213e6b4"
+  },
+  "crossarms": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634621394,
+   "prompt": "A woman stands still and relaxed with her arms loosely folded high across her chest, each hand resting flat on the opposite upper arm, elbows close to the body, shoulders relaxed, breathing calmly, now and then shifting her weight a little from one foot to the other, looking ahead and listening to friends talk.",
+   "size": 17199484,
+   "task": "01a27beb-dece-7452-a5cb-8e8425a7fb1f"
+  },
+  "gclaw": {
+   "credits": 10,
+   "duration": 2.5,
+   "expires_at": 1797535895281,
+   "prompt": "A woman lunges forward and slashes down hard with her right hand like a claw, then slashes across with her left hand, leaning in aggressively, feet staying close together.",
+   "size": 16989116,
+   "task": "01a27609-6b44-72aa-8112-d75eefd772cc"
+  },
+  "gfloat": {
+   "credits": 10,
+   "duration": 4.0,
+   "expires_at": 1797535908864,
+   "prompt": "A woman floats in the air, body leaning forward, legs hanging down still and close together, both arms stretched straight out in front of her reaching forward with open clawed hands, swaying slightly as she glides.",
+   "size": 17068252,
+   "task": "01a27609-6c74-7557-adfd-0e47b321c106"
+  },
+  "ggrab": {
+   "credits": 10,
+   "duration": 3.0,
+   "expires_at": 1797535890375,
+   "prompt": "A man standing upright suddenly lunges one big step forward and thrusts both arms straight out in front of him at shoulder height to seize someone, hands open, holds for a moment, then pulls his arms back.",
+   "size": 17014844,
+   "task": "01a27609-6c76-74f1-a9ff-c5ea015ff88b"
+  },
+  "gmarch": {
+   "credits": 10,
+   "duration": 4.0,
+   "expires_at": 1797535910744,
+   "prompt": "A soldier marches forward in a stiff military parade march. Back straight and upright, chin level, arms swinging straight from the shoulders, knees lifting, even steady steps in a straight line.",
+   "size": 17073484,
+   "task": "01a27609-6c6e-7119-b8cc-f3a1b6893ea8"
+  },
+  "pockets": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634613575,
+   "prompt": "A young man stands still and relaxed with both hands in the front pockets of his shorts, elbows bent a little and out to the sides, shoulders relaxed, breathing calmly, now and then shifting his weight a little from one foot to the other, looking ahead, listening and nodding to friends.",
+   "size": 17203740,
+   "task": "01a27beb-e6a1-75be-8027-828717547ed8"
+  },
+  "relaxopen": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797632451869,
+   "prompt": "A person stands relaxed and still, chatting after dinner. Both arms hang loosely straight down with a clear gap of about ten centimetres between each arm and the side of the body, hands relaxed and open just outside the thighs, never touching the body or the pockets. Gentle breathing, a small shift of weight, the head turns slightly now and then. Feet planted.",
+   "size": 17198012,
+   "task": "01a27bca-e401-7084-8663-7a0219456798"
+  },
+  "relaxstand": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797630895400,
+   "prompt": "A person stands in a relaxed, natural way, chatting with friends on a pavement after dinner. Weight shifts gently from one leg to the other, arms hang loosely down at the sides close to the body, elbows slightly bent, hands relaxed beside the thighs. Slow breathing, the head turns a little now and then as if listening. Feet stay in place.",
+   "size": 17199900,
+   "task": "01a27bb3-3517-7452-95cd-4d78331c8080"
+  }
+ },
+ "angsana": {
+  "credits": 35,
+  "expires_at": 1797550297897,
+  "image": "masters/v32.0/src/trees/refs/ang-a1.png",
+  "image_to_3d": "01a276e0-0e08-73f2-8606-87b0bdde10b4",
+  "remesh": {
+   "20000": "01a276e7-f023-7419-a5dd-2b24d351bf8d",
+   "60000": "01a276e6-0c08-70c4-80fa-a05c831d365f"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 89401716,
+   "pre": 190460608
+  }
+ },
+ "desmond53": {
+  "note": "episode 5 chapter 3's Desmond: his rig of 10 Dec, tried for a motion",
+  "rig": "01a25eaa-b37f-73ad-8c86-dde4e78e9b0b",
+  "takes": {
+   "behindback": {
+    "credits": 3,
+    "motion": "01a27beb-d6f2-723b-9edf-45b94213e6b4",
+    "size": 73505352,
+    "task": "01a27bed-f934-70bb-803e-d57674c9abe6"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 73505360,
+    "task": "01a27bf7-1e50-7408-8c25-d6932c69286e"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 73505328,
+    "task": "01a27bbc-ab03-76e5-ba9f-602a9568d7fe"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 73505344,
+    "task": "01a27bd0-a1c5-7034-8789-b8af1b95e98f"
+   }
+  }
+ },
  "jason": {
   "credits": 40,
   "expires_at": 1797510619589,
   "image": "masters/v32.0/src/people/refs/jason-a2.png",
   "image_to_3d": "01a27486-5187-739c-b04b-638b3eeab23c",
+  "remesh": {
+   "40000": "01a276f6-0b0a-7693-99a9-fadc7520a7a9"
+  },
   "rig": "01a2748b-4c80-773e-af39-040064319a90",
   "rig_credits": 5,
   "rig_settings": {
@@ -48,6 +187,528 @@
     "credits": 9,
     "size": 80184540,
     "task": "01a2748e-8fa6-71eb-9c10-cf372828036a"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 80203512,
+    "task": "01a27bee-1548-7131-b6a7-c4e59e7f027e"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 80203496,
+    "task": "01a27bb4-bcec-73e0-85a0-524d10ad58b4"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 80203512,
+    "task": "01a27bce-161c-7523-a0b4-9b7ffacc45a2"
+   }
+  }
+ },
+ "lily53": {
+  "note": "episode 5 chapter 3's Lily: her rig of 10 Dec (masters/v31.0/src/jobs.json), tried for a motion",
+  "rig": "01a25eaa-b312-7309-abd5-22c2ded33711",
+  "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "01a27beb-dece-7452-a5cb-8e8425a7fb1f",
+    "size": 81992076,
+    "task": "01a27bee-03b5-70aa-83fc-15adfd52da03"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 81992072,
+    "task": "01a27bf7-2912-7164-bfb2-0ebd4755718c"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 81992076,
+    "task": "01a27bbc-1b0d-70c6-8c2f-da2375f90827"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 81992068,
+    "task": "01a27bd0-2026-70e7-b26e-aec7152ae3e1"
+   }
+  }
+ },
+ "p54benny": {
+  "model_file": "masters/v32.0/src/people/static-e4devd.glb",
+  "rig": "01a27ae1-7bd1-70d0-93d8-9c942786586f",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.66,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 3046584,
+   "walk": 3026788
+  }
+ },
+ "p54benny2": {
+  "credits": 40,
+  "expires_at": 1797618885643,
+  "image": "masters/v32.0/src/people/refs/benny-a2.png",
+  "image_to_3d": "01a27afa-77e6-76bb-85bd-dc0f6b10a50e",
+  "remesh": {
+   "40000": "01a27b2b-8868-7573-ad25-39a3cd3b88ba"
+  },
+  "rig": "01a27b10-776f-73e3-9e2f-15240f17e841",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.66,
+   "include_fingers": false,
+   "input_task_id": "01a27afa-77e6-76bb-85bd-dc0f6b10a50e",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75797604,
+   "walk": 75777728
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 69505252,
+   "pre": 33373740
+  },
+  "takes": {
+   "behindback": {
+    "credits": 3,
+    "motion": "01a27beb-d6f2-723b-9edf-45b94213e6b4",
+    "size": 76047484,
+    "task": "01a27bed-f341-7792-8282-1ae9f8986875"
+   },
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     313
+    ],
+    "credits": 15,
+    "size": 75797096,
+    "task": "01a27b11-f3d2-72b7-a633-e9c1bbc0695a"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 76047476,
+    "task": "01a27bf7-18c2-74d6-b1f9-549f2d86b46d"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 76047480,
+    "task": "01a27bb5-4002-7195-9911-003271798863"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 76047488,
+    "task": "01a27bce-99f3-75ed-b51b-220005c93ce9"
+   }
+  }
+ },
+ "p54meiling": {
+  "model_file": "masters/v32.0/src/people/static-e4deva.glb",
+  "rig": "01a27ae1-7ada-71c9-842d-b47df506035a",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 3361280,
+   "walk": 3341452
+  }
+ },
+ "p54meiling2": {
+  "credits": 40,
+  "expires_at": 1797618879898,
+  "image": "masters/v32.0/src/people/refs/meiling-a2.png",
+  "image_to_3d": "01a27afa-8c63-72fc-8cb3-d16b7cff8f4e",
+  "remesh": {
+   "40000": "01a27b2b-8868-7086-b352-6c56fcc38b56"
+  },
+  "rig": "01a27b10-7770-7518-a81f-269a8c129088",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "input_task_id": "01a27afa-8c63-72fc-8cb3-d16b7cff8f4e",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75226652,
+   "walk": 75206436
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68864128,
+   "pre": 27385500
+  },
+  "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "01a27beb-dece-7452-a5cb-8e8425a7fb1f",
+    "size": 75476840,
+    "task": "01a27bee-09ae-7745-8798-e30cf3d44f76"
+   },
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     314
+    ],
+    "credits": 15,
+    "size": 75071968,
+    "task": "01a27b11-f3ca-7372-b086-a07bd54544f8"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 75476848,
+    "task": "01a27bf7-2ef3-7142-85a6-696f40f3fde6"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 75476824,
+    "task": "01a27bb6-4193-77ae-ae63-a1f3675aaa7e"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 75476844,
+    "task": "01a27bcf-9e0a-7652-88e0-42dd6645f567"
+   }
+  }
+ },
+ "p54rose": {
+  "model_file": "masters/v32.0/src/people/static-e4deve.glb",
+  "rig": "01a27ae1-7adc-725b-9520-5372161ade90",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.55,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 4098212,
+   "walk": 4078452
+  }
+ },
+ "p54rose2": {
+  "credits": 40,
+  "expires_at": 1797618903926,
+  "image": "masters/v32.0/src/people/refs/rose-a2.png",
+  "image_to_3d": "01a27afa-825c-77f4-8a7a-7672ca6c2b0b",
+  "remesh": {
+   "40000": "01a27b2b-886b-7160-9769-3e17d4818217"
+  },
+  "rig": "01a27b10-778d-70a4-8a14-9ee8533baffc",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.55,
+   "include_fingers": false,
+   "input_task_id": "01a27afa-825c-77f4-8a7a-7672ca6c2b0b",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 77473628,
+   "walk": 77453444
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71168700,
+   "pre": 31903932
+  },
+  "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "01a27beb-dece-7452-a5cb-8e8425a7fb1f",
+    "size": 77723788,
+    "task": "01a27bed-fdec-7441-ae2e-81374da9df0c"
+   },
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     314
+    ],
+    "credits": 15,
+    "size": 77356524,
+    "task": "01a27b11-f3d4-77f2-80fe-492294829bc4"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 77723812,
+    "task": "01a27bf7-2337-71bf-8757-f3b016d404d5"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 77723788,
+    "task": "01a27bb5-c0d3-77a6-b281-19d877ac4944"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 77723800,
+    "task": "01a27bcf-1b7b-76cb-9148-684e5e0ed170"
+   }
+  }
+ },
+ "pocong": {
+  "credits": 40,
+  "expires_at": 1797534952788,
+  "image": "masters/v32.0/src/ghosts/refs/pocong-a1.png",
+  "image_to_3d": "01a275f9-6d66-76aa-9206-fc06dcf08620",
+  "remesh": {
+   "24000": "01a27603-d15f-74fe-87ff-0033566ce1fb"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 77666408,
+   "pre": 32598588
+  }
+ },
+ "pontianak": {
+  "credits": 40,
+  "expires_at": 1797534945163,
+  "image": "masters/v32.0/src/ghosts/refs/pontianak-a1.png",
+  "image_to_3d": "01a275f9-4fdb-77ba-a80a-d50e598b5301",
+  "remesh": {
+   "30000": "01a27603-d15d-73d2-b555-20606f9ec91a"
+  },
+  "rig": "01a275ff-a415-76f8-89e0-29daad150c30",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.75,
+   "include_fingers": false,
+   "input_task_id": "01a275f9-4fdb-77ba-a80a-d50e598b5301",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 71546240,
+   "run": 71515976,
+   "walk": 71526596
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 64206800,
+   "pre": 52009312
+  },
+  "takes": {
+   "gclaw": {
+    "credits": 3,
+    "motion": "01a27609-6b44-72aa-8112-d75eefd772cc",
+    "size": 71636640,
+    "task": "01a2760a-82b5-74f7-91e3-213d09414093"
+   },
+   "gfloat": {
+    "credits": 3,
+    "motion": "01a27609-6c74-7557-adfd-0e47b321c106",
+    "size": 71680168,
+    "task": "01a2760a-8198-70e2-8985-6b2c9306c348"
+   },
+   "lib": {
+    "actions": [
+     386,
+     125,
+     97,
+     178,
+     7
+    ],
+    "credits": 15,
+    "size": 71983376,
+    "task": "01a27602-4fd8-72da-a5f5-df5309717776"
+   }
+  }
+ },
+ "raintree": {
+  "credits": 35,
+  "expires_at": 1797549052593,
+  "image": "masters/v32.0/src/trees/refs/rain-a1.png",
+  "image_to_3d": "01a276d0-3ece-7704-81f3-b299f7668cf5",
+  "remesh": {
+   "20000": "01a276da-0473-7665-ad05-7664c8bf907f",
+   "60000": "01a276d8-5d44-733a-baf3-365d87875985"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 92449924,
+   "pre": 188359264
+  }
+ },
+ "redlady": {
+  "credits": 40,
+  "expires_at": 1797534947618,
+  "image": "masters/v32.0/src/ghosts/refs/redlady-a1p.png",
+  "image_to_3d": "01a275f9-5a46-7158-ac8f-98c511d17d5f",
+  "remesh": {
+   "30000": "01a27605-a417-727c-834a-1b0a031ce421"
+  },
+  "rig": "01a275ff-a431-7242-939c-14702ce1ba51",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.65,
+   "include_fingers": false,
+   "input_task_id": "01a275f9-5a46-7158-ac8f-98c511d17d5f",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 60353692,
+   "walk": 60333684
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 53282416,
+   "pre": 38682780
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     0,
+     386,
+     178,
+     7
+    ],
+    "credits": 12,
+    "size": 60529012,
+    "task": "01a27601-637f-76ee-a3ab-122fc76f7671"
    }
   }
  },
@@ -56,6 +717,9 @@
   "expires_at": 1797510600801,
   "image": "masters/v32.0/src/people/refs/ryan-a1L.png",
   "image_to_3d": "01a27486-4a43-75c4-aeab-03168de5ab73",
+  "remesh": {
+   "40000": "01a276f4-aadf-74fe-8a2b-b0b93ff9f0b7"
+  },
   "rig": "01a2748b-4c7f-77f4-9270-d745681c73bd",
   "rig_credits": 5,
   "rig_settings": {
@@ -91,6 +755,14 @@
    "pre": 27477372
   },
   "takes": {
+   "doze": {
+    "actions": [
+     268
+    ],
+    "credits": 3,
+    "size": 54244524,
+    "task": "01a27b55-34d2-73aa-a05f-19c5eec1e03d"
+   },
    "lib": {
     "actions": [
      244,
@@ -101,7 +773,127 @@
     "credits": 12,
     "size": 53917228,
     "task": "01a2748e-8fc2-776e-bcfa-dd73006fffad"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
+    "size": 54082464,
+    "task": "01a27bee-0f7d-714d-a62d-2ad917b3b652"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
+    "size": 54082448,
+    "task": "01a27bb4-796e-72d4-b891-bd4586a32452"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "01a27bca-e401-7084-8663-7a0219456798",
+    "size": 54082452,
+    "task": "01a27bcd-d32d-7547-bdfc-0c8ef9d73c73"
    }
+  }
+ },
+ "soldier": {
+  "credits": 40,
+  "expires_at": 1797534945703,
+  "image": "masters/v32.0/src/ghosts/refs/soldier-a1h.png",
+  "image_to_3d": "01a275f9-6341-7648-b765-1925e7fc0f63",
+  "remesh": {
+   "12000": "01a27609-4d1e-76a8-b6af-7660f549b4a3",
+   "30000": "01a27606-f869-771c-944f-9795a1a62593"
+  },
+  "rig": "01a275ff-a422-7375-b412-847aaf695228",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "01a275f9-6341-7648-b765-1925e7fc0f63",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 80962016,
+   "run": 80931428,
+   "walk": 80942064
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 74281928,
+   "pre": 34463052
+  },
+  "takes": {
+   "ggrab": {
+    "credits": 3,
+    "motion": "01a27609-6c76-74f1-a9ff-c5ea015ff88b",
+    "size": 81067276,
+    "task": "01a2760a-8197-720e-866b-02592f24c93f"
+   },
+   "gmarch": {
+    "credits": 3,
+    "motion": "01a27609-6c6e-7119-b8cc-f3a1b6893ea8",
+    "size": 81096324,
+    "task": "01a2760a-82ab-702e-82ac-70838f7e8ff6"
+   },
+   "lib": {
+    "actions": [
+     4,
+     240,
+     183,
+     178,
+     89
+    ],
+    "credits": 15,
+    "size": 81060724,
+    "task": "01a27602-4ed8-7238-addb-a5b7fe8fb7be"
+   }
+  }
+ },
+ "tree": {
+  "credits": 35,
+  "expires_at": 1797546734902,
+  "image": "masters/v32.0/src/trees/refs/fig-a1.png",
+  "image_to_3d": "01a276aa-c288-779e-a15a-2b4f8686aae1",
+  "remesh": {
+   "120000": "01a276b2-b3b1-700e-b26f-ecc934a4eca7"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 93434068,
+   "pre": 185416192
   }
  }
 }
