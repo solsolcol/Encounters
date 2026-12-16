@@ -176,5 +176,123 @@
         g.fillStyle = gg; g.fillRect(0, H * 0.6, W, H * 0.4);
         g.restore();
       }
-      return { reticle, nine, breath, edge, chant, look, lids, GOLD, AMBER, RED, PALE };
+      /* ================================================================ R97 (16 Dec 2026, his ticks "Every clear hits hard", "Show misses
+         and hit side", "Tear free from a grab", "Show the streak", "Results screen"): five more pieces, in the same hand */
+      const capsW = (g, text, px, gap) => { g.font = '700 ' + px + 'px Inter, "Helvetica Neue", Arial, system-ui, sans-serif'; let w = 0; for (const ch of text) w += g.measureText(ch).width + gap; return Math.max(0, w - gap); };
+      const FONT = (wt, px) => wt + ' ' + px + 'px Inter, "Helvetica Neue", Arial, system-ui, sans-serif';
+      /* ---- WHERE THE LAST HIT CAME FROM: a red crescent on a ring round the middle of his sight, on the side it came from (the
+         top is ahead of him, the right his right, the foot behind him), a pointer outward on it, beating once and fading.
+         `a` its side in radians clockwise from ahead; `u` 0 to 1 how far it has faded; `k` the page's scale */
+      function hurt(g, W, H, o) {
+        const u = c01(o.u); if (u >= 1) return;
+        const k = o.k || 1, R = Math.min(W, H) * 0.34, cx = W / 2, cy = H / 2, ang = -Math.PI / 2 + (o.a || 0), sp = 0.36, al = (1 - u) * (1 - u), beat = 1 + 0.07 * Math.sin(Math.min(1, u * 3) * Math.PI);
+        g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+        g.globalAlpha = al; lit(g, RED, 20 * k); g.strokeStyle = RED; g.lineWidth = 6.5 * k; ring(g, cx, cy, R * beat, ang - sp, ang + sp);
+        g.strokeStyle = 'rgba(255,214,206,0.9)'; g.lineWidth = 1.6 * k; ring(g, cx, cy, R * beat, ang - sp * 0.45, ang + sp * 0.45); unlit(g);
+        /* (two chevrons outward on its middle, as the game's own edge marks are drawn: the way it came) */
+        const rr = R * beat + 14 * k; g.translate(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); g.rotate(ang); lit(g, RED, 10 * k); g.strokeStyle = RED; g.lineWidth = 3.2 * k;
+        for (let i = 0; i < 2; i++) { const dx = i * 9 * k; g.globalAlpha = al * (i ? 0.5 : 1); g.beginPath(); g.moveTo(dx - 5 * k, -8 * k); g.lineTo(dx + 4 * k, 0); g.lineTo(dx - 5 * k, 8 * k); g.stroke(); }
+        g.restore();
+      }
+      /* ---- A TAP'S MARK where the finger came down: on a hit, a gold flash with four rays (larger for a PERFECT); on a miss, a
+         grey ring with a cross that sinks and fades, and the word under it. `u` 0 to 1 its age */
+      function tapMark(g, x, y, o) {
+        const u = c01(o.u), k = o.k || 1; if (u >= 1) return;
+        g.save(); g.lineCap = 'round';
+        if (o.miss) { const r = (11 + 12 * ease(u)) * k, a = (1 - u) * 0.9, yy = y + 9 * u * k, cs = 4.6 * k;
+          g.globalAlpha = a; lit(g, 'rgba(0,0,0,0.7)', 6); g.strokeStyle = 'rgba(206,212,220,0.95)'; g.lineWidth = 1.8 * k; ring(g, x, yy, r, 0, TAU);
+          g.beginPath(); g.moveTo(x - cs, yy - cs); g.lineTo(x + cs, yy + cs); g.moveTo(x + cs, yy - cs); g.lineTo(x - cs, yy + cs); g.stroke();
+          caps(g, o.word || 'MISS', x, yy + r + 10 * k, 10 * k, 2.4 * k, '#DCE2E8', a); unlit(g);
+        } else { /* (a hit: a burst OUTWARD, rays outside its ring, a light at its heart: never the miss's cross inside a ring) */
+          const big = o.perfect ? 1.4 : 1, r = (8 + 18 * ease(u)) * k * big, a = 1 - u, nr = o.perfect ? 8 : 4;
+          g.globalAlpha = a; lit(g, GOLD, 14); g.strokeStyle = o.perfect ? GOLDHI : GOLD; g.lineWidth = (3 - 1.6 * u) * k; ring(g, x, y, r, 0, TAU);
+          for (let i = 0; i < nr; i++) { const an = i * TAU / nr, r0 = r * 1.25, r1 = r * (1.6 + 0.5 * (1 - u)); g.beginPath(); g.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0); g.lineTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1); g.stroke(); }
+          if (u < 0.4) { g.globalAlpha = (1 - u / 0.4) * 0.7; g.fillStyle = GOLDHI; g.beginPath(); g.arc(x, y, r * 0.55, 0, TAU); g.fill(); }
+          unlit(g); }
+        g.restore();
+      }
+      /* ---- THE STREAK: clears in a row on a small plate of dark glass, its number large and IN A ROW beside it, under the nine's
+         plate; it jumps and flashes with each clear; brighter from five, burning from ten. LOST (a miss or a hit): it goes grey
+         and falls away. (cx, top): its top middle. `bump` 0 to 1 since the last clear; `lost` 0 to 1 since it was lost (or null) */
+      function streak(g, cx, top, o) {
+        const n = o.n | 0, t = o.t || 0, bu = c01(o.bump), lost = o.lost != null && o.lost >= 0 && o.lost < 1, lu = lost ? c01(o.lost) : 0;
+        if (!lost && n < 2) return;
+        const show = lost ? (o.lostN | 0) : n, hot = lost ? 0 : show >= 10 ? 2 : show >= 5 ? 1 : 0, num = String(show), label = o.label || 'IN A ROW';
+        g.save();
+        g.font = FONT('800', 22); const nw = g.measureText(num).width, lw = capsW(g, label, 9, 2.2), w = nw + 9 + lw + 24, h = 30, pop = lost ? 1 : 1 + 0.3 * (1 - ease(bu));
+        g.translate(cx, top + h / 2 + (lost ? 16 * ease(lu) : 0)); g.scale(pop, pop); g.globalAlpha = lost ? 1 - lu : 1;
+        const x0 = -w / 2, y0 = -h / 2;
+        lit(g, 'rgba(0,0,0,0.55)', 12); const gr = g.createLinearGradient(0, y0, 0, y0 + h); gr.addColorStop(0, 'rgba(30,25,17,0.82)'); gr.addColorStop(1, 'rgba(9,8,6,0.86)');
+        plate(g, x0, y0, w, h, 9); g.fillStyle = gr; g.fill(); unlit(g);
+        g.lineWidth = 1; g.strokeStyle = lost ? 'rgba(205,96,84,0.6)' : rgba(hot ? GOLDHI : GOLD, hot ? 0.75 : 0.5); plate(g, x0 + 0.5, y0 + 0.5, w - 1, h - 1, 9); g.stroke();
+        const col = lost ? '#A7ADB4' : hot === 2 ? AMBER : hot === 1 ? GOLDHI : GOLD;
+        if (!lost) lit(g, col, hot === 2 ? 14 + 6 * Math.sin(t * 13) : hot ? 12 : 7);
+        g.font = FONT('800', 22); g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = col; g.fillText(num, x0 + 12, 1);
+        unlit(g); caps(g, label, x0 + 12 + nw + 9 + lw / 2, 1.5, 9, 2.2, lost ? '#A7ADB4' : GOLD, 0.92);
+        if (!lost && bu < 1) { g.globalAlpha = (1 - bu) * 0.45; g.fillStyle = GOLDHI; plate(g, x0, y0, w, h, 9); g.fill(); }
+        /* (what it pays, under it, from the third in a row) */
+        if (!lost && o.sub) { g.globalAlpha = 1; caps(g, o.sub, 0, h / 2 + 10, 8, 1.9, GOLD, 0.78); }
+        g.restore();
+      }
+      /* ---- SEIZED: a soldier's hands on his face, and the fight to break their hold. The edges of his sight dark red; a ring
+         at the middle filling with gold at every tap; a red ring outside it closing in as his time runs out; a fingertip
+         tapping in its middle; the words over it. `k` how full, `u` how much of his time has gone, `s` the page's scale */
+      function grab(g, W, H, o) {
+        const k = c01(o.k), u = c01(o.u), t = o.t || 0, s = o.s || 1, cx = W / 2, cy = H * 0.55, R = 44 * s, bu = c01(o.bump);
+        g.save();
+        const vg = g.createRadialGradient(cx, cy, Math.min(W, H) * 0.22, cx, cy, Math.max(W, H) * 0.72); vg.addColorStop(0, 'rgba(40,0,0,0)'); vg.addColorStop(1, 'rgba(78,4,4,' + (0.38 + 0.3 * u).toFixed(3) + ')');
+        g.fillStyle = vg; g.fillRect(0, 0, W, H);
+        const pr = R * (1 + 0.14 * (1 - ease(bu)));
+        lit(g, 'rgba(0,0,0,0.6)', 14); g.fillStyle = 'rgba(12,8,6,0.6)'; g.beginPath(); g.arc(cx, cy, pr, 0, TAU); g.fill(); unlit(g);
+        g.lineCap = 'round'; g.globalAlpha = 0.95; lit(g, RED, 12); g.strokeStyle = RED; g.lineWidth = 3 * s; ring(g, cx, cy, pr + 9 * s + 30 * s * (1 - u), 0, TAU); unlit(g); g.globalAlpha = 1;
+        g.strokeStyle = rgba(GOLD, 0.28); g.lineWidth = 2 * s; ring(g, cx, cy, pr - 6 * s, 0, TAU);
+        if (k > 0.005) { lit(g, GOLD, 16); g.strokeStyle = GOLDHI; g.lineWidth = 7 * s; ring(g, cx, cy, pr - 6 * s, -Math.PI / 2, -Math.PI / 2 + TAU * k); unlit(g); }
+        const tp = (t * 5.5) % 1, dip = tp < 0.3 ? 4 * s * Math.sin(tp / 0.3 * Math.PI) : 0;
+        g.strokeStyle = rgba(GOLDHI, (1 - tp) * 0.85); g.lineWidth = 1.6 * s; ring(g, cx, cy, 7 * s + 17 * s * tp, 0, TAU);
+        lit(g, GOLD, 10); g.fillStyle = rgba(GOLDHI, 0.95); g.beginPath(); g.arc(cx, cy + dip, 6.5 * s, 0, TAU); g.fill(); unlit(g);
+        caps(g, o.word || 'TAP FAST TO BREAK FREE', cx, cy - pr - 30 * s, 13 * s, 2.4 * s, '#FFFFFF', 0.96);
+        g.restore();
+      }
+      /* ---- THE WAY BACK'S RESULTS: a card of dark glass in the middle of his sight. Its title; the five stretches, each its rank
+         in a ring (a stretch not played in this sitting: a dash); what he cleared, how many PERFECT, how true his breath went,
+         how often he was hit, how many of the nine are still walking; the way back's own rank, large, with the best he has had
+         (NEW BEST when it is); how to go on. Laid by measure in the room it is given (X, Y, Wd, Hd): tall, one column; wide, two
+         side by side; drawn smaller to fit, never so small its words stop being read (three quarters). `age` seconds since it
+         was opened: it comes in, its rings one by one, its numbers counted up, the rank set down last */
+      const RANKC = { S: GOLDHI, A: GOLD, B: PALE, C: '#E59484' };
+      function card(g, X, Y, Wd, Hd, o) {
+        const age = o.age || 0, t = o.t || 0, L = o.words || {}, wide = Wd / Math.max(1, Hd) > 1.3, dw = wide ? 560 : 300, dh = wide ? 250 : 430;
+        const sc = Math.max(0.72, Math.min(1.3, Wd / dw, Hd / dh)), w = dw * sc, h = dh * sc, x0 = X + (Wd - w) / 2, y0 = Y + (Hd - h) / 2, inU = ease(c01(age / 0.35));
+        g.save(); g.globalAlpha = inU; g.translate(x0 + w / 2, y0 + h / 2); g.scale(sc * (0.94 + 0.06 * inU), sc * (0.94 + 0.06 * inU)); g.translate(-dw / 2, -dh / 2);
+        lit(g, 'rgba(0,0,0,0.6)', 24); const gr = g.createLinearGradient(0, 0, 0, dh); gr.addColorStop(0, 'rgba(30,25,17,0.9)'); gr.addColorStop(1, 'rgba(8,7,5,0.93)');
+        plate(g, 0, 0, dw, dh, 16); g.fillStyle = gr; g.fill(); unlit(g);
+        g.lineWidth = 1.2; g.strokeStyle = rgba(GOLD, 0.6); plate(g, 0.5, 0.5, dw - 1, dh - 1, 16); g.stroke();
+        g.strokeStyle = rgba(GOLD, 0.16); plate(g, 5.5, 5.5, dw - 11, dh - 11, 12); g.stroke();
+        const ranks = o.ranks || [], n = 5, count = (v, d) => Math.round(v * ease(c01((age - d) / 0.6)));
+        /* (a column: [x0, x1] the room it has) */
+        const head = (cx, y) => { caps(g, L.title || 'THE WAY BACK', cx, y, 15, 3.2, GOLD, 0.95); g.strokeStyle = rgba(GOLD, 0.3); g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 90, y + 15); g.lineTo(cx + 90, y + 15); g.stroke(); };
+        const medals = (cx, y) => { const pitch = 52;
+          for (let i = 0; i < n; i++) { const x = cx + (i - (n - 1) / 2) * pitch, r = ranks[i] || '', d = 0.25 + i * 0.12, ku = ease(c01((age - d) / 0.25)), col = RANKC[r] || '#7E848B';
+            caps(g, String(i + 1), x, y - 30, 9, 1, PALE, 0.55 * ku);
+            g.globalAlpha = inU * ku; g.fillStyle = 'rgba(10,9,7,0.85)'; g.beginPath(); g.arc(x, y, 19, 0, TAU); g.fill();
+            if (r === 'S') lit(g, GOLD, 14); g.strokeStyle = r ? rgba(col, 0.85) : 'rgba(126,132,139,0.5)'; g.lineWidth = 1.6; ring(g, x, y, 19 * (1 + 0.25 * (1 - ku)), 0, TAU); unlit(g);
+            g.font = FONT('800', 19); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; if (r === 'S') lit(g, GOLD, 10); g.fillText(r || '–', x, y + 1); unlit(g); g.textAlign = 'left'; g.globalAlpha = inU; } };
+        const rows = (xa, xb, y, lh) => { const R = o.rows || [];
+          for (let i = 0; i < R.length; i++) { const yy = y + i * lh, d = 0.85 + i * 0.1, ku = ease(c01((age - d) / 0.3)), v = R[i][1];
+            g.globalAlpha = inU * ku; g.font = FONT('500', 14); g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = 'rgba(230,237,246,0.82)'; g.fillText(R[i][0], xa, yy);
+            g.font = FONT('700', 15); g.textAlign = 'right'; g.fillStyle = GOLD; g.fillText(typeof v === 'number' ? String(count(v, d)) + (R[i][2] || '') : String(v), xb, yy); g.textAlign = 'left';
+            g.strokeStyle = rgba(GOLD, 0.09); g.lineWidth = 1; g.beginPath(); g.moveTo(xa, yy + lh / 2); g.lineTo(xb, yy + lh / 2); g.stroke(); }
+          g.globalAlpha = inU; };
+        const big = (cx, y) => { const d = 1.6, ku = c01((age - d) / 0.3), stamp = 1 + 0.9 * (1 - ease(ku)), r = o.rank || '–', col = RANKC[r] || PALE;
+          caps(g, L.rank || 'RANK', cx, y - 40, 10, 2.6, PALE, 0.7 * ku);
+          if (ku > 0) { g.save(); g.translate(cx, y); g.scale(stamp, stamp); g.globalAlpha = inU * ku; lit(g, col, 18 + 6 * Math.sin(t * 4)); g.font = FONT('900', 56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(r, 0, 2); unlit(g); g.restore(); }
+          const bu = ease(c01((age - d - 0.35) / 0.3));
+          if (o.newBest) caps(g, L.newBest || 'NEW BEST', cx, y + 42, 11, 2.6, GOLDHI, bu * (0.75 + 0.25 * Math.sin(t * 6)));
+          else if (o.best) caps(g, (L.best || 'BEST {r}').replace('{r}', o.best), cx, y + 42, 10, 2.4, PALE, 0.7 * bu); };
+        const foot = (cx, y) => { const fu = c01((age - 1.2) / 0.4); caps(g, L.go || 'Tap to continue', cx, y, 11, 2.2, '#FFFFFF', fu * (0.55 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2)))); };
+        if (!wide) { head(dw / 2, 30); medals(dw / 2, 98); rows(26, dw - 26, 148, 27); g.strokeStyle = rgba(GOLD, 0.25); g.beginPath(); g.moveTo(40, 286); g.lineTo(dw - 40, 286); g.stroke(); big(dw / 2, 344); foot(dw / 2, dh - 20); }
+        else { head(150, 30); medals(150, 104); big(150, 190); g.strokeStyle = rgba(GOLD, 0.22); g.beginPath(); g.moveTo(300, 26); g.lineTo(300, dh - 26); g.stroke(); rows(322, dw - 26, 44, 30); foot(430, dh - 22); }
+        g.restore();
+      }
+      return { reticle, nine, breath, edge, chant, look, lids, hurt, tapMark, streak, grab, card, GOLD, AMBER, RED, PALE };
     })();

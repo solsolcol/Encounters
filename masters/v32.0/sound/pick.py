@@ -29,7 +29,8 @@ LEVEL = {}   # (a sound's own loudest-50-ms level where -14 dBFS is not its plac
 # (v32.0) A VOICED EFFECT (a laugh, a hum, a cry, a groan, a murmur): the transcriber writing the SOUND ITSELF ("Haha.", "Hmm",
 # "Ah") is the take, not a word nobody wrote (v25.4's refusal is for a word: "Tadegauga" still refuses a take)
 import re
-VOCAL = {'u54plaugh', 'u54lady', 'u54pcry', 'u54cry', 'u54poctell', 'u54chantall', 'u54mflady'}
+VOCAL = {'u54plaugh', 'u54lady', 'u54pcry', 'u54cry', 'u54poctell', 'u54chantall', 'u54mflady',
+         'u54dpoc', 'u54dsol', 'u54dpon', 'u54dlady'}   # (R97: the four ghosts' deaths, each a voice: a gasp, a groan, a shriek, a wail)
 NOISE = re.compile(r'^(?:(?:h+a+)+h*|h+m+|m+|a+h*|o+h*|u+h+|u+g+h+|e+h+|h+u+h+|h+e+h*|o+o+h*|la+)$')
 def spoken(n, w):
     if not w: return ''
@@ -54,7 +55,7 @@ MADE = {
                  'MADE from take b: three knocks were asked and take a holds two (0.52 and 1.18 s), take b one (0.14 s); b\'s one clean knock (0.10 to 0.56 s) laid three times, 0.64 s apart, the second 4 % lower and 1.5 dB under, the third 3 % higher and 3 dB under, so no two are the same blow'),
 }
 for o in json.load(open(os.path.join(R, 'sfx.json'))):
-    n = o['name']; takes = [f"{n}_{'abcd'[i]}" for i in range(o['takes']) if f"{n}_{'abcd'[i]}" in ms]
+    n = o['name']; takes = [f"{n}_{'abcdefgh'[i]}" for i in range(o['takes']) if f"{n}_{'abcdefgh'[i]}" in ms]
     if not takes: continue
     refused = {k: spoken(n, ms[k]['words']) for k in takes if spoken(n, ms[k]['words'])}
     ok = [k for k in takes if k not in refused and ms[k]['loud'] > -55]
@@ -84,7 +85,7 @@ LOOPS = {}   # (a play cue cut to a loop from its body: name: (seconds, start))
 MADE_MUSIC = {'u54mroad', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell', 'u54msting', 'u54mlift', 'u54mfall', 'u54mrank', 'u54mchantup', 'u54mout'}
 for o in (json.load(open(os.path.join(R, 'music.json'))) if os.path.exists(os.path.join(R, 'music.json')) else []):
     if o['name'] in MADE_MUSIC: continue                       # (made by music.sh: its rows are WAVS, below)
-    n = o['name']; takes = [f"{n}_{'abcd'[i]}" for i in range(o['takes']) if f"{n}_{'abcd'[i]}" in ms]
+    n = o['name']; takes = [f"{n}_{'abcdefgh'[i]}" for i in range(o['takes']) if f"{n}_{'abcdefgh'[i]}" in ms]
     if not takes: continue
     def body(k):
         h = ms[k]['holes']; L = ms[k]['len']; return [s for s in h if 2 <= s < L - 5]
@@ -131,7 +132,7 @@ for n, (src, w) in COPIES.items():
 #  the spliced endings' music, the card's cut wait, two retired sounds and Spirit Vision's two copies, all found by a diff
 #  against the last picks before anything was encoded. A row the hand made or kept is KEPT: one marked retired, one with a
 #  cut, splice, fade-in, graph or limit of its own, or a copy this script does not name. Everything else is picked again)
-HAND = ('retired', 'splice', 'why_splice', 'fc', 'af', 'cut', 'fadein', 'lim', 'hand')
+HAND = ('retired', 'splice', 'why_splice', 'fc', 'af', 'cut', 'fadein', 'lim', 'hand', 'wav')   # ('wav': a row stems.py made, the films' music and the walk in: kept, never picked again; 16 Dec 2026, a whole run of this script had turned eleven of them back into plain picks)
 pp = os.path.join(R, 'picks.json')
 if os.path.exists(pp):
     for n, d in json.load(open(pp)).items():

@@ -800,6 +800,12 @@
       rgSteady: 'They chant with you. You steady.',
       rgChantNot: 'Not yet. Clear more of them and it fills.',
       rgRank: 'ROAD CLEARED · {r}',
+      /* (R97, 16 Dec 2026, his ticks: a miss's word where the finger came down; a soldier's hold, for a finger and for a mouse; the
+         hold broken; the streak's plate and what it pays from the third; the way back's results card, its rows and how to go on) */
+      rgMiss: 'MISS', rgGrabTap: 'TAP FAST TO BREAK FREE', rgGrabKey: 'CLICK FAST TO BREAK FREE', rgFree: 'BROKE FREE',
+      rgRow: 'IN A ROW', rgRowChant: 'CHANT FILLS FASTER',
+      rgCardTitle: 'THE WAY BACK', rgCardRows: ['Ghosts cleared', 'Perfect', 'Breaths that landed', 'Times you were hit', 'Still walking'], rgCardOf: '{n} of 9',
+      rgCardRank: 'RANK', rgCardBest: 'BEST {r}', rgCardNew: 'NEW BEST', rgCardGo: 'Tap to continue', rgCardGoKey: 'Click or press Enter to continue', rgCardBtn: 'CONTINUE',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
       /* under the tree (the plan's 9.3.4): its hold on Ryan, and its smoke crawling along the ground */
@@ -894,6 +900,7 @@
     'u54broad', 'u54btree', 'u54bhill', 'u54bvillage', 'u54mfpoc', 'u54mfsol', 'u54mflady', 'u54mlow', 'u54mstr',
     'u54mdrum', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell',
     'u54msting', 'u54mlift', 'u54mfall', 'u54mrank', 'u54mchantup',
+    'u54dpoc', 'u54dsol', 'u54dpon', 'u54dlady',
     /* (R91, 16 Dec 2026, Chad: "for the long walk to the hospital, the entire part is silent with no background music": the walk in's
        bed was made on 15 Dec and its name never written here, so the play's beds (c_play.js bedsTick, want.min) held it at 0) */
     'u54min',
@@ -10569,7 +10576,7 @@
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.75, tellFast: 0.42, strike: 0.2, back: 0.65,
                  hitSanity: -10, throughNerve: 0.12,
                  /* the soldiers: a file's march, the run, where he seizes; the pontianak's dive; the lady's steps */
-                 march: 1.05, run: 4.2, chargeAt: 9.5, grabAt: 2.0, grab: 0.36, fall: 1.0,
+                 march: 1.05, run: 4.2, chargeAt: 9.5, grabAt: 2.0, grab: 0.36, fall: 1.0, grabWin: 2.4, grabPer: 0.15, grabDrain: 0.22,
                  /* WHERE A STRIKE ENDS, by measure (tools/probes/e5c4takeread.mjs: each take's head, hips and hands in
                     the body's own frame): the HEAD brought [metres ahead of the lens, metres under his eye line]. The
                     pocong's face stands 1.54 up its bundle and 0.11 ahead of its middle; the soldier's Grab is laid from
@@ -10610,7 +10617,16 @@
                  failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, ranks: [],
                  /* (R38 to R40) what is to happen on the game's clock; the lens (its subject and its three springs); the draw */
                  due: [], tOff: 0, frozeAt: null, cam: { sub: null, zoom: 1, until: -9, w: 3.6, roll: 0 }, cy: { x: 0, v: 0 }, cp: { x: 0, v: 0 }, cz: { x: 1, v: 0 }, cr: { x: 0, v: 0 }, camHold: null, idleAt: 0, q2: 4099, tries: 0, seedPin: null, plan: [], kickA: 1, shadow: null, smK: 0,
-                 boss: false, mirror: false, hushed: false };
+                 boss: false, mirror: false, hushed: false,
+                 /* (R97, 16 Dec 2026, his five ticks: the clear's freeze and its punch; a soldier's hold and the fight to break it; where
+                    the last hit came from; the marks a tap leaves; the streak shown and lost; the way back's results card; breaths
+                    sent and breaths that landed, in all and in the stretch) */
+                 stopW: 0, stopTo: null, clrT: -9, grab: null, hurt: null, tapFx: [], streakT: -9, lostT: -9, lostN: 0, card: null, noCard: false,
+                 shots: 0, landed: 0, stPerf: 0, stShots: 0, stLanded: 0, q3: 6151 };
+    /* (R97) THE WAY BACK'S RESULTS, stretch by stretch, kept across a retry of a later stretch (one begun again keeps those before
+       it); emptied when the way back begins at its first stretch. A stretch played before a reload is not known here: a dash */
+    const RR = { st: [] };
+    const dRnd = () => ((RG.q3 = (RG.q3 * 9301 + 49297) % 233280) / 233280);   // (the ends' and the motes' own stream: nothing of the game's draw, v6.15)
     const rgRnd = () => ((RG.q = (RG.q * 9301 + 49297) % 233280) / 233280);
     const rgEase = (u) => u * u * (3 - 2 * u), rg01 = (v) => Math.max(0, Math.min(1, v));
 
@@ -10704,6 +10720,7 @@
     const spiritT = { value: 0 };
     const SP_GLSL = `uniform float uSpT, uSpK, uSpWorld, uSpSat, uSpCrush, uSpRimP, uSpRed, uSpFeet;
 uniform vec3 uSpTint, uSpGlow, uSpRim, uSpRedGlow, uSpF, uSpA;
+uniform vec4 uSpDie; uniform vec3 uSpDieC;
 varying vec3 vSw;
 float spH(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -10719,9 +10736,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     vec3 spOwn = mix(uSpGlow * pow(max(spL, 0.0), uSpCrush), spP * uSpRedGlow, spRd);
     vec3 spRm = mix(uSpRim * mix(0.12, 1.0, smoothstep(0.015, 0.16, spL)), spP * 0.9, spRd);
     outgoingLight = spW + (spOwn * (0.8 + 0.4 * spNz) + spRm * spF * (0.5 + spNz)) * uSpK;
-    diffuseColor.a *= smoothstep(0.0, 1.0, (dot(vSw - uSpF, uSpA) + (spNz - 0.5) * uSpFeet * 0.8) / uSpFeet);
+    float spBd = uSpDie.z > 0.0 ? uSpDie.z : uSpFeet;
+    float spFd = (dot(vSw - uSpF, uSpA) + (spNz - 0.5) * spBd * 0.8) / spBd;
+    if (uSpDie.x > 0.0 || uSpDie.y > 0.0) { float spCk = 1.0 - abs(spN3(vSw * 7.0) * 2.0 - 1.0);
+      outgoingLight = mix(outgoingLight, vec3(0.03, 0.027, 0.025) * (0.6 + 0.8 * spNz), uSpDie.x);
+      outgoingLight += uSpDieC * uSpDie.y * (smoothstep(0.93, 0.98, spCk) * uSpDie.x * 0.8 + (1.0 - smoothstep(0.0, 1.0, spFd)) * 1.4); }
+    diffuseColor.a *= smoothstep(0.0, 1.0, spFd);
     if (diffuseColor.a < 0.02) discard; }
 `;
+    /* (R97: A GHOST'S END, its own two uniforms: `uSpDie` (x how far it has turned to charcoal; y the glow of its embers, in its
+       cracks and along the edge where it is going; z the width of that edge, 0 the kind's own feet) and `uSpDieC` that glow's
+       colour. Both nothing until it ends: with uSpDie all zero every line of the look computes exactly what it did) */
     /* (a kind's numbers as uniforms, one set shared by every material of that kind; a ghost's own: where its feet are,
        which way its body runs, how bright its own light is this instant) */
     function spiritKind(kind) { const Q = SPIRIT[kind]; if (!Q.U) Q.U = { uSpWorld: { value: 0 }, uSpSat: { value: 0 }, uSpCrush: { value: 1 }, uSpRimP: { value: 2 }, uSpRed: { value: 0 }, uSpFeet: { value: 0.4 },
@@ -10729,7 +10754,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const U = Q.U; U.uSpWorld.value = Q.world; U.uSpSat.value = Q.sat; U.uSpCrush.value = Q.crush; U.uSpRimP.value = Q.rimP; U.uSpRed.value = Q.red; U.uSpFeet.value = Q.feet;
       U.uSpTint.value.setRGB(Q.tint[0], Q.tint[1], Q.tint[2]); U.uSpGlow.value.setRGB(Q.glow[0], Q.glow[1], Q.glow[2]); U.uSpRim.value.setRGB(Q.rim[0], Q.rim[1], Q.rim[2]); U.uSpRedGlow.value.setRGB(Q.redGlow[0], Q.redGlow[1], Q.redGlow[2]);
       return U; }
-    const spiritOwn = () => ({ uSpF: { value: new THREE.Vector3(0, -99, 0) }, uSpA: { value: new THREE.Vector3(0, 1, 0) }, uSpK: { value: 1 } });
+    const spiritOwn = () => ({ uSpF: { value: new THREE.Vector3(0, -99, 0) }, uSpA: { value: new THREE.Vector3(0, 1, 0) }, uSpK: { value: 1 },
+                                uSpDie: { value: new THREE.Vector4(0, 0, 0, 0) }, uSpDieC: { value: new THREE.Color(1, 0.4, 0.1) } });
     function spiritPaint(kind, list, own) { const KU = spiritKind(kind); for (const m of list) { if (!m || m.userData.spirit54) continue; m.userData.spirit54 = 1;
       if (!m.isMeshStandardMaterial) { console.warn('e5c4: a ghost\'s paint is not a lit standard material (' + m.type + '): its spirit look is not laid'); continue; }
       m.roughness = Math.max(m.roughness, 0.9); m.metalness = 0; m.envMapIntensity = 0.3;
@@ -10773,7 +10799,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        nothing; its own light unsteady */
     function spiritAt(G) {
       if (!G.au) return;
-      const Q = SPIRIT[G.kind], shown = G.on && G.st !== 'hid' && (G.P ? G.P.group.visible : G.g.visible), k = shown ? (G.fade == null ? 1 : G.fade) : 0, t = RG.t + (G.ph || 0);
+      const Q = SPIRIT[G.kind], shown = G.on && G.st !== 'hid' && (G.P ? G.P.group.visible : G.g.visible), k = (shown ? (G.fade == null ? 1 : G.fade) : 0) * (G.die ? 1 - G.die.aura : 1), t = RG.t + (G.ph || 0);
       const ax = G.c1[0] - G.c0[0], ay = G.c1[1] - G.c0[1], az = G.c1[2] - G.c0[2], al = Math.hypot(ax, ay, az) || 1;
       const mx = (G.c0[0] + G.c1[0]) / 2, my = (G.c0[1] + G.c1[1]) / 2, mz = (G.c0[2] + G.c1[2]) / 2, hgt = Math.max(1.3, Math.min(2.1, al * (G.P ? 1.05 : 1.15)));
       const ex = yaw.position.x, ez = yaw.position.z, dx = mx - ex, dz = mz - ez, dl = Math.hypot(dx, dz) || 1, bx = dx / dl, bz = dz / dl;
@@ -10784,6 +10810,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (stood) { U.uSpA.value.set(0, 1, 0); U.uSpF.value.set(G.c0[0], gyy, G.c0[2]); }
         else { U.uSpA.value.set(ax / al, ay / al, az / al); U.uSpF.value.set(G.c0[0] + ax / al * f0, G.c0[1] + ay / al * f0, G.c0[2] + az / al * f0); }
         U.uSpK.value = 0.9 + 0.1 * Math.sin(t * 2.3) + 0.16 * Math.sin(t * 17) * Math.sin(t * 5.3 + 1); }
+      if (G.die) dieShade(G);
       const fx = stood ? mx : G.c0[0] + ax / al * Q.foot, fy = stood ? gyy : G.c0[1] + ay / al * Q.foot, fz = stood ? mz : G.c0[2] + az / al * Q.foot, low = fy - (G.air ? -99 : gy54(G.d)) < 0.6;
       { const sp = G.au[0], on = k > 0.01 && Q.halo > 0; sp.visible = on;
         if (on) { const sz = hgt * 1.75 * (1 + 0.05 * Math.sin(t * 1.3)); sp.position.set(mx + bx * 0.5, my + 0.1, mz + bz * 0.5); sp.scale.set(sz * 0.8, sz, 1); sp.material.opacity = Q.halo * k * (0.85 + 0.15 * Math.sin(t * 3.1)); } }
@@ -10793,7 +10820,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (on) { q.position.set(fx, gy54(G.d) + 0.035, fz); const sz = 2.9 * (1 + 0.06 * Math.sin(t * 2.3)); q.scale.set(sz, sz, 1); q.material.opacity = Q.pool * k * (0.8 + 0.2 * Math.sin(t * 17) * Math.sin(t * 5.3 + 1)); } }
       if (G.au[2]) { const sp = G.au[2], on = k > 0.01; sp.visible = on;
         if (on) { const u = ((t * 0.42) % 1 + 1) % 1; sp.position.set(G.c1[0], G.c1[1] + 0.06 + 0.3 * u, G.c1[2]); sp.scale.set(0.34 + 0.3 * u, 0.3 + 0.34 * u, 1); sp.material.rotation = 0.6 * Math.sin(t * 0.3); sp.material.opacity = 0.7 * k * Math.sin(Math.PI * u); } }
-      if (G.ey) { let ok = k > 0.01; const E = Q;
+      if (G.ey) { let ok = k > 0.01 && !(G.die && !G.die.eyes); const E = Q;
         if (ok && G.P) { const P = G.P; ok = !!(P.ready && P.head && P.headRest);
           if (ok) { P.head.getWorldPosition(_spA); P.head.getWorldQuaternion(_spQ); _spF.set(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(_spQ).normalize(); _spR.set(_spF.z, 0, -_spF.x).normalize();
             const A = E.eyeAt; for (let i = 0; i < 2; i++) { const sg = i ? 1 : -1; G.ey[i].position.set(_spA.x + _spF.x * A[1] + _spR.x * A[2] * sg, _spA.y + A[0] + _spF.y * A[1], _spA.z + _spF.z * A[1] + _spR.z * A[2] * sg); } } }
@@ -10880,7 +10907,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           G.at[0] = _zgA.x; G.at[1] = _zgA.y + A[0]; G.at[2] = _zgA.z; G.face[0] = _zgA.x; G.face[1] = _zgA.y + A[1]; G.face[2] = _zgA.z; spiritAt(G); return; }
         G.c0[0] = x; G.c0[1] = by + 0.2; G.c0[2] = z; G.c1[0] = x; G.c1[1] = by + 1.45; G.c1[2] = z; G.at[0] = x; G.at[1] = by + 1.1; G.at[2] = z; G.face[0] = x; G.face[1] = by + 1.4; G.face[2] = z; spiritAt(G); return;
       }
-      G.g.position.set(x, by, z); G.g.rotation.set(G.lean, ry, 0, 'YXZ');
+      G.g.position.set(x, by, z); G.g.rotation.set(G.lean, ry, G.roll || 0, 'YXZ');
       /* (the bundle leans about its foot: its face and its middle go with the lean) */
       const fy = RW.pocFace[0], fz2 = RW.pocFace[1], sl = Math.sin(G.lean), cl = Math.cos(G.lean), sy = Math.sin(ry), cy = Math.cos(ry);
       const ff = fy * sl + fz2 * cl, fu = fy * cl - fz2 * sl, mf = 1.15 * sl, mu = 1.15 * cl;
@@ -10891,7 +10918,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       spiritAt(G);
     }
     function ghostShow(G, on) { if (G.P) { G.P.hidden = !on; G.P.group.visible = on && G.P.ready; } else { G.g.visible = on; if (!on) { G.g.position.y = -40; if (G.tie) G.tie.visible = false; } } if (!on) spiritOff(G); }
-    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, turn: 0, tgt: null, idle: false, air: false, ryFix: null, solo: false, bound: false, then: null, dropS: null, vaultTo: null, v: 0, chargeAt: null, goAt: null, dir: null, ring0: 0, stations: false, stn: 0, born: null, blinkAt: null, blink: 0, toldV: false, ph: RG.ghosts.length * 1.7 + RG.t }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); voSee(G.kind); return G; }
+    function ghostStart(G, o) { Object.assign(G, { on: true, t: 0, y: 0, lean: 0, roll: 0, turn: 0, tgt: null, idle: false, air: false, ryFix: null, solo: false, bound: false, then: null, dropS: null, vaultTo: null, v: 0, chargeAt: null, goAt: null, dir: null, ring0: 0, stations: false, stn: 0, born: null, blinkAt: null, blink: 0, toldV: false, ph: RG.ghosts.length * 1.7 + RG.t }, o); ghostFade(G, 1); ghostShow(G, true); ghostPlace(G); if (!RG.ghosts.includes(G)) RG.ghosts.push(G); voSee(G.kind); return G; }
     /* (a pocong's entrances, the plan's 9.3.2: hopping in down the path; in from the side, `dTo` the line it comes onto;
        up out of the drain or down from the tree's limb, `y0` where it starts and `drop` its lowering; `lying`, a bundle
        in the road that sits up as he reaches it: the first fast one) */
@@ -10907,7 +10934,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function soldiersSpawn(s, side = 0) { SOLDIERS.forEach((G, i) => { if (!G.on) { const dT = (i % 2 ? 0.22 : -0.22); ghostStart(G, { st: 'rank', s: s - i * 1.25, d: side ? side * (3.4 + i * 0.5) : dT, dTo: dT, rank: i, walked: 0 }); } }); }
     function pontiSpawn(side, over) { if (!PONTI.on) ghostStart(PONTI, { st: 'hang', s: RG.s - (over ? 8 : RW.hang[0]), d: side * RW.hang[1], y: over ? 5.4 : RW.hang[2], pass: over ? 1 : 0, hp: 2, side: side || 1, over: !!over }); }
     function ladySpawn(sAt, d, stations) { if (!LADY.on) ghostStart(LADY, { st: 'stand', s: sAt != null ? sAt : RG.s - RW.ladyAt, d: d != null ? d : 0.25, hp: RW.ladyHp, walked: 0, stations: !!stations, stn: 0, turn: stations ? Math.PI : 0, idle: !!stations, downT: 0, unseenT: 0, moved: false, calledOut: false }); }
-    function ghostGone(G) { G.on = false; G.st = 'off'; ghostShow(G, false); const i = RG.ghosts.indexOf(G); if (i >= 0) RG.ghosts.splice(i, 1); }
+    function ghostGone(G) { if (G.die) dieDone(G); G.on = false; G.st = 'off'; ghostShow(G, false); const i = RG.ghosts.indexOf(G); if (i >= 0) RG.ghosts.splice(i, 1); }
     /* how far a ghost is from what it is after (him, or the one of the nine it goes for), in the road's plane */
     const ghostGap = (G) => { const T = ghTgt(G); return Math.hypot(T[0] - G.s, T[1] - G.d); };
 
@@ -10933,6 +10960,184 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         const k = 0.35 + 0.65 * rgEase(Math.min(1, u * 1.6)); B.sp.scale.setScalar(B.size * k); B.sp.material.opacity = 0.8 * (1 - u) * (1 - u);
         B.sp.position.x += B.drift[0] * dt; B.sp.position.y += B.drift[1] * dt; B.sp.position.z += B.drift[2] * dt; }
     }
+    /* ---------------------------------------------------------------- R97: THE MOTES of the ghosts' ends (and of a breath that finds
+       nothing): ash, embers, flames, smoke and dust, each a soft dab facing the lens, every one of a kind drawn in ONE call (two
+       kinds: laid OVER what is behind, as smoke and ash are; ADDED, as fire is). On the game's clock (a freeze freezes them, slow
+       motion slows them), each with its own speed, fall, drag, growth, spin, colour and life; ash comes to rest on the road.
+       Tested against the world's depth (a trunk hides what is behind it), never written into it; colours the picture's own, as
+       the bursts' are (no tone mapping). Built with the world, so the curtain warms its program; idle, nothing is drawn */
+    const DFX_N = 260;
+    const DFX = [false, true].map((add) => {
+      const base = new THREE.PlaneGeometry(1, 1), geo = new THREE.InstancedBufferGeometry();
+      geo.index = base.index; geo.setAttribute('position', base.getAttribute('position')); geo.setAttribute('uv', base.getAttribute('uv'));
+      const aP = new THREE.InstancedBufferAttribute(new Float32Array(DFX_N * 3), 3), aC = new THREE.InstancedBufferAttribute(new Float32Array(DFX_N * 4), 4), aS = new THREE.InstancedBufferAttribute(new Float32Array(DFX_N * 2), 2);
+      for (const A of [aP, aC, aS]) A.setUsage(THREE.DynamicDrawUsage);
+      geo.setAttribute('iP', aP); geo.setAttribute('iC', aC); geo.setAttribute('iS', aS); geo.instanceCount = 0; owned.push(geo, base);
+      const mat = new THREE.ShaderMaterial({ uniforms: { map: { value: add ? haloTex54 : rgTex } }, transparent: true, depthWrite: false, depthTest: true, fog: false,
+        blending: add ? THREE.AdditiveBlending : THREE.NormalBlending,
+        vertexShader: 'attribute vec3 iP; attribute vec4 iC; attribute vec2 iS; varying vec2 vU; varying vec4 vC;\nvoid main() { vU = uv; vC = iC; vec4 mv = modelViewMatrix * vec4(iP, 1.0); float c = cos(iS.y), s = sin(iS.y);\n  mv.xy += vec2(position.x * c - position.y * s, position.x * s + position.y * c) * iS.x; gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform sampler2D map; varying vec2 vU; varying vec4 vC;\nvoid main() { vec4 t = texture2D(map, vU); float a = vC.a * t.a; if (a < 0.004) discard; gl_FragColor = vec4(vC.rgb * t.rgb, a); }' });
+      mats.push(mat);
+      const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = add ? 9 : 8; world.add(mesh);
+      return { geo, aP, aC, aS, list: [] };
+    });
+    function dfx(add, o) { const P = DFX[add ? 1 : 0]; if (P.list.length >= DFX_N) return;
+      P.list.push(Object.assign({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, g: 0, drag: 0, s0: 0.2, s1: 0.4, r: 0, vr: 0, c: [1, 1, 1], a0: 1, fin: 0.15, fout: 1, life: 1, t0: RG.t, floor: null }, o)); }
+    function dfxTick(dt) {
+      for (const P of DFX) { const L = P.list, ap = P.aP.array, ac = P.aC.array, as = P.aS.array; let n = 0;
+        for (let i = L.length - 1; i >= 0; i--) { const q = L[i], u = (RG.t - q.t0) / q.life;
+          if (u >= 1) { L[i] = L[L.length - 1]; L.pop(); continue; }
+          if (u < 0) continue;
+          if (dt > 0) { q.vy += q.g * dt; const dr = Math.exp(-q.drag * dt); q.vx *= dr; q.vy *= dr; q.vz *= dr; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; q.r += q.vr * dt;
+            if (q.floor != null && q.y < q.floor) { q.y = q.floor; q.vy = 0; q.vx *= 0.3; q.vz *= 0.3; q.vr *= 0.3; } }
+          const a = q.a0 * Math.min(1, u / q.fin) * Math.pow(1 - u, q.fout);
+          ap[n * 3] = q.x; ap[n * 3 + 1] = q.y; ap[n * 3 + 2] = q.z; ac[n * 4] = q.c[0]; ac[n * 4 + 1] = q.c[1]; ac[n * 4 + 2] = q.c[2]; ac[n * 4 + 3] = a;
+          as[n * 2] = q.s0 + (q.s1 - q.s0) * u; as[n * 2 + 1] = q.r; n++; }
+        if (n || P.geo.instanceCount) { P.aP.needsUpdate = true; P.aC.needsUpdate = true; P.aS.needsUpdate = true; }
+        P.geo.instanceCount = n; } }
+    function dfxClear() { for (const P of DFX) { P.list.length = 0; P.geo.instanceCount = 0; } }
+
+    /* ================================================================ R97 (16 Dec 2026, his tick "Every clear hits hard": "a split-second
+       freeze on every clear, and each ghost dies its own way with its own scream: the pocong's cloth collapsing empty, the
+       soldier crumbling to ash, the pontianak's hair burning off, the lady in red going up in red smoke"). EACH END, on the
+       game's clock (a freeze freezes it; a probe's hold lays it at an instant):
+         THE POCONG: knocked a step back, it folds: the cloth falls in on itself as if nothing were ever in it and slumps flat on
+           the road with a soft burst of dust, its knot last; what was in it leaves as a dark breath; the empty cloth lies a
+           moment and is gone.
+         A SOLDIER: thrown back a stagger, his arms flying wide, he turns to charcoal with embers in its cracks; then he crumbles
+           from the collar down, ash pouring off him to the road, a few embers rising; a little dark ash lies where he stood.
+         THE PONTIANAK: flung up and back, she catches fire at the head: the flame runs down her hair and her body, flames and
+           embers flying up and black smoke over her, until nothing of her is left.
+         THE LADY IN RED: knocked back, she goes up from her feet in red smoke that rises turning and thins away.
+       Each kind's own scream from where it is (sound/sfx.json: u54dpoc, u54dsol, u54dpon, u54dlady). Its cold glow, mist and
+       eyes go out as it starts: what is left is a thing ending. Thrown no further than a stagger (the old end threw every kind
+       three or four metres up and away, the same arc for all) */
+    const DIE = { pocong: { secs: 1.5, cry: 'u54dpoc' }, soldier: { secs: 1.65, cry: 'u54dsol' }, pontianak: { secs: 1.55, cry: 'u54dpon' }, redlady: { secs: 1.9, cry: 'u54dlady' } };
+    function ghostDie(G, o = {}) {
+      const aw = ghAway(G), k = G.kind, j = o.j || 0, push = k === 'pocong' ? 0.75 : k === 'soldier' ? 1.25 : k === 'pontianak' ? 1.4 : 0.9;
+      G.st = 'back'; G.t = -(o.delay || 0); G.idle = false; G.ryFix = null; G.popped = false; G.from = [G.s, G.d, G.y || 0];
+      G.to = [G.s + aw[0] * push - aw[1] * j * 0.3, G.d + aw[1] * push + aw[0] * j * 0.3, k === 'pontianak' ? Math.max(0.6, (G.y || 0) - 0.3) : 0];   // (she sinks as she burns: thrown up, she burnt behind the top of the screen)
+      G.die = { quiet: !!o.quiet, cried: false, dust: false, aura: 0, eyes: true, plane: null, ch: 0, em: 0, band: 0, col: [1, 0.4, 0.1], sp: 0 };
+    }
+    /* (one end's frame: false while it lasts; true the frame it is over and the ghost gone) */
+    function dieTick(G, dt) {
+      if (!G.die) { const t0 = G.t; ghostDie(G); G.t = t0; }              // (a probe that lays one mid-end: from where it is, at its time)
+      const D = G.die, T = G.t;
+      if (T < 0) return false;                                           // (a chant's wave reaches the far ones a moment later)
+      if (!D.cried) { D.cried = true; if (!D.quiet) { const p = G.at || G.c1; sfx54(DIE[G.kind].cry, 0.95, p ? panTo(p[0], p[2]) : 0); } }
+      D.aura = rg01(T / 0.3); D.eyes = T < 0.08;
+      DIE_FN[G.kind](G, D, T, dt);
+      if (T >= DIE[G.kind].secs) { ghostGone(G); return true; }
+      return false;
+    }
+    function dieDone(G) { if (G.g) G.g.scale.set(1, 1, 1); G.roll = 0; if (G.U && G.U.uSpDie) G.U.uSpDie.value.set(0, 0, 0, 0); G.die = null; G.popped = false; }
+    /* (laid on its look after spiritAt has said where its feet are: the edge it is going by, how charred, how its embers glow) */
+    function dieShade(G) { const D = G.die, U = G.U; if (!D || !U || !U.uSpDie) return;
+      if (D.plane) { U.uSpF.value.set(D.plane[0], D.plane[1], D.plane[2]); U.uSpA.value.set(D.plane[3], D.plane[4], D.plane[5]); }
+      else if (G.kind === 'pocong') { U.uSpF.value.set(0, -99, 0); U.uSpA.value.set(0, 1, 0); }       // (folded flat, all of it in the light: no feet coming out of nothing)
+      U.uSpDie.value.set(D.ch, D.em, D.plane ? D.band : 0, 0); U.uSpDieC.value.setRGB(D.col[0], D.col[1], D.col[2]); }
+    /* (16 Dec 2026, their first pictures, build 108a: the pocong squashed down its height read as a pancake, a cartoon, not a cloth
+       with nothing in it; the soldier's embers came out as cream blotches, the tone mapping washing a bright orange to cream; the
+       lady thrown flat in the air by BeHit_FlyUp with her smoke left on the road under her. So: the pocong slumps and FALLS ON ITS
+       SIDE, emptying flat as it lands; his embers are thin veins and dimmer; she recoils standing and goes up along her own body) */
+    const DIE_FN = {
+      pocong(G, D, T) {
+        const k1 = rg01(T / 0.14), e1 = 1 - (1 - k1) * (1 - k1), sag = rg01(T / 0.14), q = rg01((T - 0.12) / 0.4), fall = q * q, land = rg01((T - 0.52) / 0.2), flat = rg01((T - 0.42) / 0.24);
+        G.s = G.from[0] + (G.to[0] - G.from[0]) * e1; G.d = G.from[1] + (G.to[1] - G.from[1]) * e1;
+        G.y = G.from[2] * (1 - rgEase(rg01(T / 0.35)));                         // (one met in the air comes down to the road)
+        if (D.side == null) D.side = G.d >= RG.d ? 1 : -1;                     // (it goes over toward the side of the path it stands on)
+        G.roll = -D.side * (1.45 * fall - (land > 0 && land < 1 ? 0.09 * Math.sin(land * Math.PI) : 0));
+        G.lean = -0.18 * sag * (1 - q);
+        if (G.g) G.g.scale.set(1 - 0.62 * rgEase(flat), 1 - 0.1 * sag - 0.05 * flat, 1 + 0.12 * flat);     // (it empties as it lands: flat where it lies)
+        if (T >= 0.52 && !D.dust) { D.dust = true; pocDust(G); }
+        ghostFade(G, 1 - rgEase(rg01((T - 0.85) / 0.62)));
+      },
+      soldier(G, D, T, dt) {
+        const k1 = rg01(T / 0.5), e1 = 1 - (1 - k1) * (1 - k1);
+        G.s = G.from[0] + (G.to[0] - G.from[0]) * e1; G.d = G.from[1] + (G.to[1] - G.from[1]) * e1;
+        pose(G.P, 'Shot_and_Fall_Backward', 0.75 + 0.5 * e1);                   // (thrown back, his arms flying wide; held there as he crumbles)
+        D.ch = rg01(T / 0.35); D.em = 0.9; D.col = [1, 0.3, 0.05];
+        const q = rg01((T - 0.5) / 0.95);
+        if (q > 0) { const top = G.c1[1] + 0.22, bot = gy54(G.d) - 0.08, hY = top + (bot - top) * rgEase(q);
+          D.plane = [G.c0[0], hY, G.c0[2], 0, -1, 0]; D.band = 0.14; D.em = 1.0; ashFall(G, hY, dt); }
+        if (T >= 1.35 && !D.dust) { D.dust = true; ashPile(G); }
+      },
+      pontianak(G, D, T, dt) {
+        const k1 = rg01(T / 0.45), e1 = 1 - (1 - k1) * (1 - k1);
+        G.s = G.from[0] + (G.to[0] - G.from[0]) * e1; G.d = G.from[1] + (G.to[1] - G.from[1]) * e1; G.y = G.from[2] + (G.to[2] - G.from[2]) * e1;
+        pose(G.P, 'Hit_Reaction', 0.1 + 0.55 * rg01(T / 0.6));
+        const q = rg01((T - 0.12) / 1.15);
+        if (q > 0) { const ax = G.c1[0] - G.c0[0], ay = G.c1[1] - G.c0[1], az = G.c1[2] - G.c0[2], al = Math.hypot(ax, ay, az) || 1, ux = ax / al, uy = ay / al, uz = az / al;
+          const m = 0.55 + (-(al + 0.4) - 0.55) * q, f = [G.c1[0] + ux * m, G.c1[1] + uy * m, G.c1[2] + uz * m];      // (along her own line, from over her hair to past her feet)
+          D.plane = [f[0], f[1], f[2], -ux, -uy, -uz]; D.band = 0.2; D.ch = 0.55 * q; D.em = 1.1; D.col = [1, 0.42, 0.1]; fireAt(G, f, dt); }
+      },
+      redlady(G, D, T, dt) {
+        const k1 = rg01(T / 0.4), e1 = 1 - (1 - k1) * (1 - k1), q = rg01((T - 0.32) / 1.1);
+        G.s = G.from[0] + (G.to[0] - G.from[0]) * e1; G.d = G.from[1] + (G.to[1] - G.from[1]) * e1; G.y = 0.35 * rgEase(q);   // (she lifts as she goes up)
+        pose(G.P, 'Hit_Reaction', 0.1 + 0.45 * rg01(T / 0.45));               // (she recoils standing, and is held there)
+        if (q > 0) { const ax = G.c1[0] - G.c0[0], ay = G.c1[1] - G.c0[1], az = G.c1[2] - G.c0[2], al = Math.hypot(ax, ay, az) || 1, ux = ax / al, uy = ay / al, uz = az / al;
+          const m = -0.12 + (al + 0.55) * rgEase(q), f = [G.c0[0] + ux * m, G.c0[1] + uy * m, G.c0[2] + uz * m];    // (from under her feet, up her own line, past her head)
+          D.plane = [f[0], f[1], f[2], ux, uy, uz]; D.band = 0.24; D.em = 0.9; D.col = [0.8, 0.05, 0.09]; redSmoke(G, f, dt); }
+      },
+    };
+    /* the pocong come down on its side: dust thrown out along it on the road, and a dark breath leaving it */
+    function pocDust(G) { G.g.updateWorldMatrix(true, false); const gy = gy54(G.d);
+      for (let i = 0; i < 14; i++) { _zgA.set(0, 0.1 + (i / 13) * 1.5, 0); G.g.localToWorld(_zgA); const a = dRnd() * 6.283, v = 0.6 + dRnd() * 0.8;
+        dfx(false, { x: _zgA.x, y: gy + 0.06, z: _zgA.z, vx: Math.cos(a) * v, vy: 0.15 + dRnd() * 0.2, vz: Math.sin(a) * v, drag: 3.0, g: -0.2,
+          s0: 0.25 + dRnd() * 0.15, s1: 0.8 + dRnd() * 0.45, c: [0.5, 0.47, 0.42], a0: 0.45, fin: 0.08, life: 0.8 + dRnd() * 0.4, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 1.5 }); }
+      _zgA.set(0, 0.8, 0); G.g.localToWorld(_zgA);
+      for (let i = 0; i < 6; i++) dfx(false, { x: _zgA.x + (dRnd() - 0.5) * 0.3, y: gy + 0.2 + i * 0.12, z: _zgA.z + (dRnd() - 0.5) * 0.3, vx: (dRnd() - 0.5) * 0.15, vy: 0.6 + dRnd() * 0.4, vz: (dRnd() - 0.5) * 0.15, drag: 0.5,
+        s0: 0.3, s1: 1.0 + dRnd() * 0.4, c: [0.13, 0.15, 0.2], a0: 0.55, fin: 0.25, fout: 1.4, life: 1.3 + dRnd() * 0.4, t0: RG.t + 0.1 + i * 0.07, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 0.8 });
+      if (kit && kit.buzz) kit.buzz([18]); }
+    /* a soldier crumbling: ash pouring off where the edge has reached him (pale enough to be seen at night, a hand's width a
+       flake), a grey cloud off the edge, falling to the road and lying there; a few embers up */
+    function ashFall(G, hY, dt) { const D = G.die; D.sp += dt * 110;
+      const a0 = G.c0, a1 = G.c1, u = rg01((hY - a0[1]) / Math.max(0.3, a1[1] - a0[1])), cx = a0[0] + (a1[0] - a0[0]) * u, cz = a0[2] + (a1[2] - a0[2]) * u, fl = gy54(G.d) + 0.02;
+      while (D.sp >= 1) { D.sp -= 1; const a = dRnd() * 6.283, r = 0.08 + dRnd() * 0.18, g = 0.26 + dRnd() * 0.16;
+        dfx(false, { x: cx + Math.cos(a) * r, y: hY + (dRnd() - 0.5) * 0.08, z: cz + Math.sin(a) * r, vx: Math.cos(a) * (0.15 + dRnd() * 0.45), vy: -0.1 + dRnd() * 0.5, vz: Math.sin(a) * (0.15 + dRnd() * 0.45),
+          g: -6.5, drag: 1.6, s0: 0.07 + dRnd() * 0.08, s1: 0.04, c: [g, g * 0.96, g * 0.92], a0: 0.92, fin: 0.05, fout: 0.6, life: 0.8 + dRnd() * 0.45, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 9, floor: fl });
+        if (dRnd() < 0.16) dfx(false, { x: cx + Math.cos(a) * r * 1.3, y: hY, z: cz + Math.sin(a) * r * 1.3, vx: Math.cos(a) * 0.35, vy: 0.3 + dRnd() * 0.3, vz: Math.sin(a) * 0.35, drag: 1.2,
+          s0: 0.25, s1: 0.9 + dRnd() * 0.3, c: [0.32, 0.3, 0.28], a0: 0.32, fin: 0.15, life: 0.9 + dRnd() * 0.4, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 1.2 });
+        if (dRnd() < 0.2) dfx(true, { x: cx + Math.cos(a) * r, y: hY, z: cz + Math.sin(a) * r, vx: (dRnd() - 0.5) * 0.5, vy: 0.5 + dRnd() * 0.9, vz: (dRnd() - 0.5) * 0.5, g: 0.2, drag: 1.1,
+          s0: 0.08, s1: 0.02, c: [1.0, 0.42 + dRnd() * 0.2, 0.1], a0: 0.95, fin: 0.05, life: 0.5 + dRnd() * 0.6 }); } }
+    function ashPile(G) { const gy = gy54(G.d) + 0.04;
+      for (let i = 0; i < 7; i++) dfx(false, { x: G.c0[0] + (dRnd() - 0.5) * 0.5, y: gy + dRnd() * 0.03, z: G.c0[2] + (dRnd() - 0.5) * 0.5, s0: 0.16 + dRnd() * 0.12, s1: 0.22 + dRnd() * 0.14, c: [0.16, 0.15, 0.14], a0: 0.75, fin: 0.25, fout: 2, life: 1.8 + dRnd() * 0.6 });
+      for (let i = 0; i < 6; i++) { const a = dRnd() * 6.283; dfx(false, { x: G.c0[0], y: gy + 0.05, z: G.c0[2], vx: Math.cos(a) * 0.7, vy: 0.15, vz: Math.sin(a) * 0.7, drag: 2.4, s0: 0.25, s1: 0.85, c: [0.3, 0.28, 0.26], a0: 0.35, fin: 0.1, life: 1.0 + dRnd() * 0.3 }); } }
+    /* the pontianak burning: flames licking up off the edge the fire has reached, embers flying, black smoke over her */
+    function fireAt(G, p, dt) { const D = G.die; D.sp += dt * 70;
+      while (D.sp >= 1) { D.sp -= 1; const jx = (dRnd() - 0.5) * 0.45, jz = (dRnd() - 0.5) * 0.45, jy = (dRnd() - 0.5) * 0.15;
+        dfx(true, { x: p[0] + jx, y: p[1] + jy, z: p[2] + jz, vx: jx * 0.6, vy: 0.9 + dRnd() * 0.8, vz: jz * 0.6, g: 1.4, drag: 1.6, s0: 0.34 + dRnd() * 0.22, s1: 0.06, c: [1.0, 0.48 + dRnd() * 0.22, 0.12], a0: 0.62, fin: 0.12, life: 0.34 + dRnd() * 0.26 });
+        if (dRnd() < 0.5) dfx(true, { x: p[0] + jx, y: p[1], z: p[2] + jz, vx: (dRnd() - 0.5) * 1.6, vy: 1.0 + dRnd() * 1.4, vz: (dRnd() - 0.5) * 1.6, g: -0.6, drag: 0.9, s0: 0.06, s1: 0.015, c: [1.0, 0.6, 0.18], a0: 1, fin: 0.04, life: 0.7 + dRnd() * 0.7 });
+        if (dRnd() < 0.3) dfx(false, { x: p[0] + jx, y: p[1] + 0.25, z: p[2] + jz, vx: (dRnd() - 0.5) * 0.3, vy: 0.75 + dRnd() * 0.5, vz: (dRnd() - 0.5) * 0.3, drag: 0.7, s0: 0.3, s1: 1.15 + dRnd() * 0.4, c: [0.1, 0.09, 0.09], a0: 0.55, fin: 0.2, life: 1.2 + dRnd() * 0.6, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 1.2 }); } }
+    /* the lady going up: red smoke off the edge as it climbs her (round her own line), turning as it rises and thinning away; a
+       red glow as it begins */
+    function redSmoke(G, p, dt) { const D = G.die; D.sp += dt * 75;
+      while (D.sp >= 1) { D.sp -= 1; const a = dRnd() * 6.283, r = 0.1 + dRnd() * 0.16, tv = 0.5 + dRnd() * 0.4, deep = dRnd() < 0.35;
+        dfx(false, { x: p[0] + Math.cos(a) * r, y: p[1] + (dRnd() - 0.5) * 0.08, z: p[2] + Math.sin(a) * r, vx: -Math.sin(a) * tv + Math.cos(a) * 0.15, vy: 0.8 + dRnd() * 0.6, vz: Math.cos(a) * tv + Math.sin(a) * 0.15, drag: 0.6,
+          s0: 0.22 + dRnd() * 0.14, s1: 0.75 + dRnd() * 0.45, c: deep ? [0.22, 0.015, 0.03] : [0.46 + 0.12 * dRnd(), 0.03, 0.055], a0: 0.58, fin: 0.12, fout: 1.3, life: 1.2 + dRnd() * 0.6, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 2.2 }); }
+      if (!D.dust) { D.dust = true; for (let i = 0; i < 4; i++) dfx(true, { x: G.c1[0], y: G.c1[1] - 0.45, z: G.c1[2], vx: (dRnd() - 0.5) * 0.4, vy: 0.3, vz: (dRnd() - 0.5) * 0.4, drag: 1.2, s0: 0.5, s1: 1.6, c: [0.9, 0.16, 0.26], a0: 0.4, fin: 0.1, life: 0.55 }); } }
+    /* a breath that found nothing: it goes out gold and breaks up grey a few metres off */
+    function missFizzle(o, d) { const m = 5.5, x = o[0] + d[0] * m, y = o[1] - 0.1 + d[1] * m, z = o[2] + d[2] * m;
+      for (let i = 0; i < 6; i++) dfx(false, { x: x + (dRnd() - 0.5) * 0.4, y: y + (dRnd() - 0.5) * 0.3, z: z + (dRnd() - 0.5) * 0.4, vx: d[0] * 1.2 + (dRnd() - 0.5) * 0.8, vy: 0.15 + dRnd() * 0.3, vz: d[2] * 1.2 + (dRnd() - 0.5) * 0.8, drag: 2.6,
+        s0: 0.2 + dRnd() * 0.12, s1: 0.6 + dRnd() * 0.3, c: [0.62, 0.62, 0.6], a0: 0.32, fin: 0.1, life: 0.45 + dRnd() * 0.2, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 2 }); }
+    /* THE CLEAR'S FREEZE (R97): the game's clock all but stopped for a few hundredths of a second of the wall's (its punch held
+       on the lens through it, shaken out after); then back to what it was (a PERFECT's slow motion, a struggle's, or none) */
+    function rgStop(secs, after) { if (!kit || !kit.railsSlow) return; RG.clrT = RG.t;
+      if (RG.stopW > 0 && after == null && RG.stopTo != null) after = RG.stopTo;
+      kit.railsSlow(0.05, { secs: 0 }); RG.stopW = Math.max(RG.stopW, secs); RG.stopTo = after; }
+    function stopTick(wdt) { if (!(RG.stopW > 0)) return; RG.stopW -= wdt; if (RG.stopW > 0) return; RG.stopW = 0;
+      const to = RG.stopTo != null ? RG.stopTo : RG.grab ? 0.32 : RG.slowT > RG.t ? 0.3 : null;
+      if (kit && kit.railsSlow) kit.railsSlow(to, { secs: to == null ? 0.07 : 0 }); }
+    /* THE STREAK (R97): a clear adds to it and pays (CHANT ALOUD fills faster from the third in a row); a miss or a hit loses it */
+    function chantGain(perfect) { const m = 1 + 0.15 * Math.min(6, Math.max(0, RG.streak - 2)); RG.chant = Math.min(1, RG.chant + (perfect ? RN.chantPerfect : RN.chantPer) * m); }
+    function streakLost() { if (RG.streak >= 2) { RG.lostN = RG.streak; RG.lostT = RG.t; } RG.streak = 0; }
+    function tapMarkAt(r, k) { if (!r || !Number.isFinite(r.sx)) return; RG.tapFx.push({ x: r.sx, y: r.sy, t0: RG.t, k }); if (RG.tapFx.length > 6) RG.tapFx.shift(); }
+    /* WHERE A HIT CAME FROM (R97): the side of him it was first seen on (a pocong, a soldier), or where its strike began (the
+       pontianak's dive, the lady's lunge); drawn the other side of him under the tree, as ghostPlace draws them */
+    function hurtFrom(G) {
+      const src = G.kind === 'pocong' || G.kind === 'soldier' ? (G.seen0 || G.from) : G.from; if (!src) return;
+      const [x, z] = roadPos(RG.mirror ? 2 * RG.s - src[0] : src[0], src[1]), off = angN(Math.atan2(-(x - yaw.position.x), -(z - yaw.position.z)) - yaw.rotation.y);
+      RG.hurt = { a: -off, t0: RG.t }; }
 
     /* ---------------------------------------------------------------- a tap: his breath goes where it was pointed. The
        nearest ghost whose body the ray passes (a hand-span's grace round it) is thrown back; a miss still spends the mark */
@@ -10949,27 +11154,33 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const GH_OPEN = { pocong: ['come', 'tell', 'strike', 'lie', 'situp', 'rise', 'lower', 'stand', 'hangUp', 'fall', 'cross', 'vault'], soldier: ['rank', 'march', 'halt', 'charge', 'grab', 'stand', 'mark'], pontianak: ['hang', 'dive', 'perch', 'arc'], redlady: ['stand', 'tell', 'strike'] };
     const ghStriking = (G) => G.st === 'tell' || G.st === 'strike' || G.st === 'grab' || (G.st === 'charge') || (G.st === 'dive' && ghRing(G) > 0);
     function breathAt(r) {
+      /* (R97: the results card takes the tap that goes on; a soldier's hold takes every tap while it lasts, and spends no breath) */
+      if (RG.card) { cardTap(); return; }
       if (!RG.on || RG.ended) return;
+      if (RG.grab) { grabTap(r); return; }
       RG.taps++;
       if (RG.downK > 0.5) { rgSay(W.rgLift, 'lift54'); return; }
       if (RG.breath <= 0) { rgSay(W.rgNoBreath, 'nobr54'); voSay('nobreath', { pri: 2 }); if (kit && kit.buzz) kit.buzz([30]); return; }
-      RG.breath--; RG.refT = 0;
+      RG.breath--; RG.refT = 0; RG.shots++; RG.stShots++;
       let hit = null, hb = null;
       for (const G of RG.ghosts) { if (!GH_OPEN[G.kind].includes(G.st)) continue; const q = rayToGhost(r, G); if (q.miss < Math.max(0.42 + RW.grace, q.at * RW.far) && (!hb || q.at < hb.at)) { hit = G; hb = q; } }
       /* (under the tree: a pale light on a strand, or the tip of its hair on the ground, if that is nearer than any ghost) */
       const bh = RG.boss ? bossRay(r) : null;
       if (bh && (!hb || bh.at < hb.at)) { const o2 = r.origin, d2 = r.dir;
         burstAt([o2[0] + d2[0] * 1.1, o2[1] - 0.16 + d2[1] * 1.1, o2[2] + d2[2] * 1.1], 0.5, 0.22, [d2[0] * 6, d2[1] * 6, d2[2] * 6]); burstAt(bh.p, 1.9, 0.5, [0, 0.4, 0]);
-        sfx54('u54breath', 0.9, 0); RG.tapT = RG.t; bossStruck(bh); return; }
+        sfx54('u54breath', 0.9, 0); RG.tapT = RG.t; tapMarkAt(r, bh.S && bh.S.u < 0.5 ? 'miss' : 'hit'); bossStruck(bh); return; }
       const o = r.origin, d = r.dir, far = hit ? hb.at : 9, p = [o[0] + d[0] * far, o[1] + d[1] * far, o[2] + d[2] * far];
-      burstAt([o[0] + d[0] * 1.1, o[1] - 0.16 + d[1] * 1.1, o[2] + d[2] * 1.1], 0.5, 0.22, [d[0] * 6, d[1] * 6, d[2] * 6]);
-      burstAt(p, hit ? Math.max(2.3, far * 0.16) : 1.1, hit ? 0.5 : 0.3, [0, 0.4, 0]);
-      /* (a far one: the breath is SEEN going out to it, a run of gold down its line) */
-      if (far > 7) for (let m = 4; m < far - 1.5; m += 4) RG.fx.push({ at: RG.t + m * 0.004, p: [o[0] + d[0] * m, o[1] - 0.12 + d[1] * m, o[2] + d[2] * m], size: 0.8, life: 0.22 });
+      burstAt([o[0] + d[0] * 1.1, o[1] - 0.16 + d[1] * 1.1, o[2] + d[2] * 1.1], hit ? 0.5 : 0.36, 0.22, [d[0] * 6, d[1] * 6, d[2] * 6]);
+      if (hit) {
+        burstAt(p, Math.max(2.3, far * 0.16), 0.5, [0, 0.4, 0]);
+        /* (a far one: the breath is SEEN going out to it, a run of gold down its line) */
+        if (far > 7) for (let m = 4; m < far - 1.5; m += 4) RG.fx.push({ at: RG.t + m * 0.004, p: [o[0] + d[0] * m, o[1] - 0.12 + d[1] * m, o[2] + d[2] * m], size: 0.8, life: 0.22 });
+      } else missFizzle(o, d);                                   // (R97: a breath that found nothing breaks up grey, a few metres off)
       /* (his breath on the road: its two takes in turn and never at the same pitch twice running, by a count of its own,
-         so nothing is drawn from the game's stream for a sound: v6.15) */
-      { const n = RG.blowN = (RG.blowN || 0) + 1; sfx54(n % 2 ? 'u54blow' : 'u54blowb', 0.9, 0, BLOW_RATE[n % BLOW_RATE.length]); } RG.tapT = RG.t;
-      if (!hit) { RG.misses++; RG.streak = 0; return; }
+         so nothing is drawn from the game's stream for a sound: v6.15. R97: higher as the streak climbs; a miss weak and low) */
+      { const n = RG.blowN = (RG.blowN || 0) + 1, up = hit ? 1 + Math.min(0.3, 0.035 * RG.streak) : 0.84; sfx54(n % 2 ? 'u54blow' : 'u54blowb', hit ? 0.9 : 0.6, 0, BLOW_RATE[n % BLOW_RATE.length] * up); } RG.tapT = RG.t;
+      if (!hit) { RG.misses++; streakLost(); tapMarkAt(r, 'miss'); return; }
+      RG.landed++; RG.stLanded++;
       const perfect = ghStriking(hit);
       /* what a breath does to each: the pocong and a soldier go at once; the pontianak is turned back by the first and
          broken by the second (or by one as she strikes); the lady in red is pushed back, and broken by her third */
@@ -10977,14 +11188,19 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       let gone = true; const aw = ghAway(hit);
       if (hit.kind === 'pontianak' && !perfect && hit.hp > 1) { hit.hp--; gone = false; hit.st = 'reel'; hit.t = 0; hit.from = [hit.s, hit.d, hit.y]; hit.to = [hit.s + aw[0] * 7, hit.d + aw[1] * 7, hit.y + 4.5]; hit.side = -hit.side; }
       else if (hit.kind === 'redlady' && hit.hp > 1) { hit.hp--; gone = false; hit.st = 'pushed'; hit.t = 0; hit.from = [hit.s, hit.d, 0]; { const k = hit.stations ? 1.6 : RW.ladyPush; hit.to = [hit.s + aw[0] * k, hit.d + aw[1] * k, 0]; } }
-      else { const k = 3.2 + rgRnd(), j = (rgRnd() - 0.5) * 1.6; hit.st = 'back'; hit.t = 0; hit.idle = false; hit.ryFix = null; hit.from = [hit.s, hit.d, hit.y]; hit.to = [hit.s + aw[0] * k - aw[1] * j, hit.d + aw[1] * k + aw[0] * j, 0.5]; }
-      if (gone) { RG.clears++; RG.stClears++; RG.streak++; rgNerve(perfect ? RN.perfect : RN.clear); RG.chant = Math.min(1, RG.chant + (perfect ? RN.chantPerfect : RN.chantPer)); }
-      /* (a PERFECT is a held instant: the game's clock at a third for a breath: R33) */
-      if (perfect) { RG.perfects++; if (kit && kit.railsSlow) { kit.railsSlow(0.3, { secs: 0.05 }); RG.slowT = RG.t + 0.14; } }
+      /* (R97: each kind's own end, ghostDie. The two numbers the old end drew from the game's stream are still drawn, so every
+         draw after a clear is the one it always was: the first is no longer used, the second sets the end a little aside) */
+      else { rgRnd(); const j = (rgRnd() - 0.5) * 1.6; ghostDie(hit, { j }); }
+      if (gone) { RG.clears++; RG.stClears++; RG.streak++; RG.streakT = RG.t; rgNerve(perfect ? RN.perfect : RN.clear); chantGain(perfect); }
+      /* (a PERFECT is a held instant: the game's clock at a third for a breath: R33. R97: EVERY clear freezes first, for a few
+         hundredths of a second, the lens punched; a PERFECT longer, then its slow motion; one only turned or pushed, a touch) */
+      if (perfect) { RG.perfects++; RG.stPerf++; RG.slowT = RG.t + 0.14; }
+      rgStop(gone ? (perfect ? 0.1 : 0.065) : 0.035, perfect ? 0.3 : null);
+      tapMarkAt(r, perfect ? 'perf' : 'hit');
       if (gone) voSay(perfect ? 'perfect' : 'clear', { pri: 1, wait: 0.5, cool: 'clear' });
       if (kit && kit.buzz) kit.buzz(perfect ? [20, 30, 60] : [25]);
-      /* (the breath lands: one thrown back, whole; one only turned or pushed, lighter and higher; heard from its side) */
-      { const hp = hit.at || p, pan = panTo(hp[0], hp[2]); if (gone) sfx54('u54clear', 0.85, pan); else sfx54('u54clear', 0.6, pan, 1.22); }
+      /* (the breath lands: one thrown back, whole; one only turned or pushed, lighter and higher; heard from its side. R97: higher with the streak) */
+      { const hp = hit.at || p, pan = panTo(hp[0], hp[2]); if (gone) sfx54('u54clear', 0.85, pan, 1 + Math.min(0.2, 0.025 * RG.streak)); else sfx54('u54clear', 0.6, pan, 1.22); }
       if (perfect && kit && kit.pop) kit.pop(W.rgPerfect, { at: [p[0], p[1] + 0.5, p[2]], tone: 'gold', secs: 0.9, key: 'perf54' });
     }
     const BLOW_RATE = [1, 1.05, 0.96, 1.02, 0.94];
@@ -11061,11 +11277,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         G.y = (RW.eye - RW.face.pocong[1] - fu) * e + 0.18 * Math.sin(Math.PI * u); G.lean = L;
         if (u >= 1) ghostLands(G);
       } else if (G.st === 'back') {
-        /* thrown back by the breath: up and away from him, turning over, breaking up in gold */
-        const u = rg01(G.t / RW.back), e = 1 - (1 - u) * (1 - u); G.s = G.from[0] + (G.to[0] - G.from[0]) * e; G.d = G.from[1] + (G.to[1] - G.from[1]) * e;
-        G.y = G.from[2] + 1.1 * Math.sin(Math.PI * Math.min(1, u * 1.1)) * (1 - 0.4 * u); G.lean = -1.5 * e; ghostFade(G, 1 - rgEase(rg01((u - 0.35) / 0.65)));
-        if (u > 0.35 && !G.popped) { G.popped = true; const p = G.g.position; burstAt([p.x, p.y + 0.9, p.z], 2.6, 0.6, [0, 0.9, 0]); }
-        if (u >= 1) { G.popped = false; ghostGone(G); return; }
+        /* its end (R97): it folds and slumps empty on the road (dieTick, DIE_FN.pocong) */
+        if (dieTick(G, dt)) return;
       } else if (G.st === 'through') {
         /* it went through him, cold: on past him by its own line, fading; what was not cleared falls on the nine */
         const u = rg01(G.t / 0.5); ghPast(G, 6 * dt); ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; }
@@ -11075,22 +11288,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* how far a ghost's red ring has closed, 0 to 1 (0: not red yet) */
     function ghRing(G) {
       if (G.st === 'tell') { const r0 = G.ring0 || 0; return r0 + (1 - r0) * rg01(G.t / (G.kind === 'redlady' ? RW.ladyTell : G.fast ? RW.tellFast : RW.tell)); }
-      if (G.st === 'strike' || G.st === 'grab') return 1;
+      if (G.st === 'strike' || G.st === 'grab' || G.st === 'hold') return 1;
       if (G.st === 'fall') return 0.5 * rg01(G.t / 0.45);
       if (G.st === 'charge') return rg01(1 - (ghostGap(G) - RW.grabAt) / Math.max(0.5, G.g0 - RW.grabAt));
       if (G.st === 'dive') { const T = G.pass ? RW.diveFast : RW.dive, tell = G.pass ? RW.diveTellFast : RW.diveTell; return rg01((G.t - (T - tell)) / tell); }
       return 0;
-    }
-    /* thrown back by the breath and breaking up in gold: every kind's end (its own take over it where it has one) */
-    function ghostBack(G, dt, take, t0, t1) {
-      const u = rg01(G.t / (G.kind === 'soldier' ? RW.fall : RW.back)), e = 1 - (1 - u) * (1 - u);
-      G.s = G.from[0] + (G.to[0] - G.from[0]) * e; G.d = G.from[1] + (G.to[1] - G.from[1]) * e;
-      if (G.kind === 'pontianak') G.y = G.from[2] + 1.2 * e; else if (G.kind !== 'soldier' && G.kind !== 'redlady') G.y = G.from[2] + 1.1 * Math.sin(Math.PI * Math.min(1, u * 1.1)) * (1 - 0.4 * u);
-      if (take) pose(G.P, take, t0 + (t1 - t0) * u); else G.lean = -1.5 * e;
-      ghostFade(G, 1 - rgEase(rg01((u - 0.4) / 0.6)));
-      if (u > 0.4 && !G.popped) { G.popped = true; burstAt([G.at[0], G.at[1], G.at[2]], 2.6, 0.6, [0, 0.9, 0]); }
-      if (u >= 1) { G.popped = false; ghostGone(G); return true; }
-      return false;
     }
     /* a strike that has landed: on him (his eyes up) or through him (down) */
     function ghostLands(G) { ghDirSet(G); if (G.tgt && G.tgt.P) { lineHit(G); return; } if (RG.downK > 0.6) passThrough(G); else scare(G); }
@@ -11104,7 +11306,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        him or has hold of him the rest stand to attention where they are, and the next goes a beat after that one is
        settled, each a little faster than the one before: the third's ring closes in about a second) */
     function soldierLead() { let L = null; for (const G of SOLDIERS) if (G.on && !G.solo && (G.st === 'rank' || G.st === 'march' || G.st === 'halt') && (!L || G.rank < L.rank)) L = G; return L; }
-    const soldierBusy = () => SOLDIERS.some(G => G.on && !G.solo && (G.st === 'charge' || G.st === 'grab'));
+    const soldierBusy = () => SOLDIERS.some(G => G.on && !G.solo && (G.st === 'charge' || G.st === 'grab' || G.st === 'hold'));
     function soldierGo(G) { G.st = 'charge'; G.t = 0; G.turn = 0; G.idle = false; G.g0 = ghostGap(G); G.walked = 0; G.runK = 1 + 0.22 * SOLDIERS.filter(o => !o.on || o.st === 'back' || o.st === 'through').length; sfx54('u54whistle', 0.9, 0); }
     function soldierTick(G, dt) {
       G.t += dt; const P = G.P, gap = ghostGap(G);
@@ -11134,8 +11336,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
            left, and lifted so the collar ends at the eye line with a hand either side under it */
         const u = rg01(G.t / RW.grab), e = u * u * (3 - 2 * u); pose(P, 'Grab', RW.grabT[0] + (RW.grabT[1] - RW.grabT[0]) * u); ghMeasure(G);
         G.turn = -(G.hdir || 0); headTo(G, e, RW.face.soldier[0], RW.face.soldier[1]);
-        if (u >= 1) { ghostLands(G); }
-      } else if (G.st === 'back') { if (ghostBack(G, dt, 'Shot_and_Fall_Backward', 0.75, 2.75)) return; }
+        if (u >= 1) { if (RG.downK > 0.6 || RG.grab || RG.ended || RG.failed) ghostLands(G); else grabBegin(G); }
+      } else if (G.st === 'hold') {
+        /* (R97: his hands closed on the lens; he hangs there on him while the fight to break his hold lasts: grabTick) */
+        pose(P, 'Grab', RW.grabT[1]); ghMeasure(G); G.turn = -(G.hdir || 0); headTo(G, 1, RW.face.soldier[0], RW.face.soldier[1]);
+      } else if (G.st === 'back') { if (dieTick(G, dt)) return; }               // (R97: he crumbles to ash: DIE_FN.soldier)
       else if (G.st === 'through') { const u = rg01(G.t / 0.5); ghPast(G, 6 * dt); ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; } }
       ghostPlace(G);
     }
@@ -11188,7 +11393,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         /* past him: up and on by her own line, out of sight; she comes again from somewhere else, or she is gone after her third pass */
         const u = rg01(G.t / 0.6); ghPast(G, 7 * dt); G.y += 3 * dt; ghostFade(G, 1 - u); pose(P, 'Float', RG.t, true);
         if (u >= 1) { G.pass++; if (G.pass >= RW.passes) { ghostGone(G); return; } pontiRe(G); }
-      } else if (G.st === 'back') { if (ghostBack(G, dt, 'Hit_Reaction', 0.1, 1.4)) return; }
+      } else if (G.st === 'back') { if (dieTick(G, dt)) return; }               // (R97: her hair catches and she burns away: DIE_FN.pontianak)
       ghostPlace(G);
     }
     /* THE LADY IN RED: she stands on the path. She never moves while he looks: every moment his eyes are down she is
@@ -11238,7 +11443,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         const u = rg01(G.t / 0.55), e = 1 - (1 - u) * (1 - u); G.s = G.from[0] + (G.to[0] - G.from[0]) * e; G.d = G.from[1] + (G.to[1] - G.from[1]) * e; pose(P, 'Hit_Reaction', 0.1 + 1.2 * u);
         if (G.stations) ghostFade(G, 1 - rg01((u - 0.5) / 0.5));
         if (u >= 1) { G.st = 'stand'; G.t = 0; if (G.stations) { G.idle = true; G.moved = true; ladyMove(G, G.stn - 1); } }
-      } else if (G.st === 'back') { if (ghostBack(G, dt, 'BeHit_FlyUp', 0.1, 1.3)) return; }
+      } else if (G.st === 'back') { if (dieTick(G, dt)) return; }               // (R97: she goes up in red smoke: DIE_FN.redlady)
       else if (G.st === 'through') { const u = rg01(G.t / 0.5); ghPast(G, 6 * dt); ghostFade(G, 1 - u); if (u >= 1) { ghostGone(G); return; } }
       ghostPlace(G);
     }
@@ -11253,13 +11458,14 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        the instant he is hit, gone in seven tenths of a second; the cold as one goes through him, gone in a second and
        a fifth. Each is asked of the engine only when its share has changed */
     function rgFx() {
-      const ur = (RG.t - RG.redT) / 0.7, kr = ur >= 0 && ur < 1 ? +(0.85 * (1 - ur) * (1 - 0.5 * ur)).toFixed(3) : 0;
+      const ur = (RG.t - RG.redT) / 0.7, kr = ur >= 0 && ur < 1 ? +(0.55 * (1 - ur) * (1 - 0.5 * ur)).toFixed(3) : 0;      // (R97: 0.85 when the red all round was the only sign; the side's own mark is the sign now)
       if (kit && kit.edge && kr !== RG.redK) { RG.redK = kr; kit.edge(kr > 0.004 ? { color: [190, 24, 24], k: kr, secs: 0.01 } : null); }
       /* (R41: HIS SIGHT CHILLS AS ONE CLOSES ON HIM: how near the nearest thing that is after HIM is; and whether
          anything is landing this instant) */
       let near = 99, land = 0;
       for (const G of RG.ghosts) { if (G.idle || (G.tgt && G.tgt.P) || !GH_OPEN[G.kind].includes(G.st)) continue; const dd = Math.hypot(G.s - RG.s, G.d - RG.d); if (dd < near) near = dd;
         if (G.st === 'strike' || G.st === 'grab' || G.st === 'fall' || (G.st === 'dive' && ghRing(G) > 0.45)) land = 1; }
+      if (RG.grab) { near = Math.min(near, 0.8); land = 1; }          // (R97: held by one: his sight as cold as it goes, and streaking)
       const nk = rg01((5.5 - near) / 4), uc = (RG.t - RG.coldT) / 1.2, kc = +Math.max(uc >= 0 && uc < 1 ? 0.55 * (1 - uc) : 0, Math.round(0.3 * nk * 25) / 25).toFixed(3);
       if (kit && kit.chill && kc !== RG.coldK) { RG.coldK = kc; kit.chill(kc, { secs: 0.01 }); }
       /* (R42: "some motion blur effect for the dramatic parts": THE PICTURE STREAKS while the lens whips to something,
@@ -11274,7 +11480,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (by && Lp.st === 'on') { Lp.gh54 = true; lampSet(i, 'flick'); } else if (!by && Lp.gh54) { Lp.gh54 = false; if (Lp.st === 'flick') lampSet(i, 'on'); } }
     }
     function scare(G) {
-      RG.hits++; RG.stHits++; RG.streak = 0; RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
+      hurtFrom(G);                                              // (R97: where it came from, before anything moves it)
+      RG.hits++; RG.stHits++; streakLost(); RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
       sfx54('u54scare', 1, 0); sfx54('u54msting', 0.9, 0);       // (the scare's own sound and the score's hit, together)
       cutLine('zv'); VO.wait.length = 0; voGrunt('ugh'); rgAt(1.1, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it)
@@ -11297,11 +11504,41 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       sfx54('u54broke', 1, 0); if (kit && kit.buzz) kit.buzz([60, 60, 60]);
       if (RG.broken >= RN.maxBroken) rgFail('nine'); else voBroke(RG.broken - 1); }
     const rgLoss = () => ({ say: RG.failWhy === 'nine' ? W.rgLostNine : RG.failWhy === 'ryan' ? W.rgLostRyan : W.rgLostFaint, teaching: W.rgLostTeach, resume: true });
-    function rgFail(why) { if (RG.failed) return; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null; voStop(); voFaint();
+    function rgFail(why) { if (RG.failed) return; grabOff(); RG.stopW = 0; RG.failed = true; RG.failWhy = why; RG.held = false; RG.look = null; voStop(); voFaint();
       sfx54('u54mfall', 1, 0);                                 // (the loss is not silent either: a low swell and its tail)
       rgSightBack(); chantBtn();
       if (kit) { kit.railsMarks(null); kit.objective(null); if (kit.railsSlow) kit.railsSlow(null, { secs: 0 }); }
       RG.loseWait = !(kit && kit.lose && kit.lose(rgLoss())); }
+    /* ================================================================ R97 (his tick "Tear free from a grab": "When a headless soldier grabs
+       you, it becomes a struggle: tap fast to tear free before he pulls you down"). HIS HOLD: the soldier's hands close on the
+       lens; the game's clock slows to a third; every tap (anywhere: no breath is spent) is a gold breath at his hands and fills
+       the ring, which drains back; filled, the hold breaks and he is thrown off, crumbling to ash (a clear, the streak goes on);
+       his time out (on the WALL's clock: slow motion does not lengthen it, a pause holds it), he drags him down and the hit
+       lands. His eyes down as it ends: it goes through him, as any strike does */
+    function grabBegin(G) {
+      G.st = 'hold'; G.t = 0; RG.grab = { G, k: 0.12, w: 0, taps: 0, tapT: -9 };
+      if (kit && kit.railsSlow) kit.railsSlow(0.32, { secs: 0.08 });
+      RG.kick = 1; RG.kickA = 0.55; RG.kickT = RG.t;
+      cutLine('zv'); VO.wait.length = 0; voGrunt('ugh'); sfx54('u54scare', 0.75, 0, 0.82); if (kit && kit.buzz) kit.buzz([70, 40, 70]); }
+    function grabTap(r) { const R = RG.grab, G = R.G; R.taps++; R.k = Math.min(1, R.k + RW.grabPer); R.tapT = RG.t; RG.tapT = RG.t;
+      const p = G.face || G.at; if (p) burstAt([p[0] + (dRnd() - 0.5) * 0.3, p[1] - 0.2 + (dRnd() - 0.5) * 0.2, p[2]], 1.0, 0.3, [0, 0.3, 0]);
+      sfx54(R.taps % 2 ? 'u54blow' : 'u54blowb', 0.55, 0, 0.9 + 0.5 * R.k); if (kit && kit.buzz) kit.buzz([14]); tapMarkAt(r, 'hit');
+      if (R.k >= 1) grabEnd(true); }
+    function grabTick(wdt) { const R = RG.grab; if (!R) return;
+      if (!R.G.on || R.G.st !== 'hold') { grabOff(); return; }
+      R.w += wdt; R.k = Math.max(0, R.k - RW.grabDrain * wdt);
+      if (R.w >= RW.grabWin) grabEnd(false); }
+    function grabEnd(won) { const R = RG.grab; if (!R) return; RG.grab = null; const G = R.G;
+      if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0.15 });
+      if (!G.on || G.st !== 'hold') return;
+      if (!won) { ghostLands(G); return; }
+      RG.clears++; RG.stClears++; RG.streak++; RG.streakT = RG.t; rgNerve(RN.perfect); chantGain(true);
+      { const p = G.face || G.at; if (p) burstAt(p, 2.8, 0.55, [0, 0.6, 0]); }
+      ghostDie(G); rgStop(0.12, null);
+      if (kit && kit.pop) kit.pop(W.rgFree, { screen: { sx: 0.5, sy: 0.4 }, tone: 'gold', big: true, secs: 1.1, key: 'perf54' });
+      sfx54('u54clear', 0.95, 0, 1.1); voSay('perfect', { pri: 1, wait: 0.5, cool: 'clear' }); if (kit && kit.buzz) kit.buzz([30, 40, 90]); }
+    function grabOff() { if (!RG.grab) return; RG.grab = null; if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0.1 }); }
+    const finger54 = () => TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
     function rgCall(text) { if (kit && kit.pop) kit.pop(text, { screen: { sx: 0.5, sy: 0.3 }, tone: 'gold', big: true, secs: 1.25, key: 'call54' }); }
     /* THE TREE LOOKS (the plan's 9.3.3, stretch 4): a white ring opens from the top of his sight; when it has opened, his
        eyes must be down, and stay down until it has looked away. Seen: Sanity, hard, and the nine's nerve */
@@ -11356,8 +11593,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (want !== RG.urgeShown) { RG.urgeShown = want; kit.railsHoldUrge(want); } }
     function chantAloud() { if (!RG.on || RG.ended || RG.failed || RG.chant < 1) return;
       RG.chant = 0; chantBtn(); voSay('chantUp', { pri: 3 });
-      for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
-        { const aw = ghAway(G), k = 3.4 + rgRnd(); G.st = 'back'; G.idle = false; G.ryFix = null; G.t = -0.1 * Math.min(6, Math.hypot(G.s - RG.s, G.d - RG.d) / 2.5); G.from = [G.s, G.d, G.y]; G.to = [G.s + aw[0] * k, G.d + aw[1] * k + (rgRnd() - 0.5) * 1.6, 0.5]; } RG.clears++; RG.stClears++; }
+      { let n = 0; for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
+        { rgRnd(); const j = (rgRnd() - 0.5) * 1.6; ghostDie(G, { j, delay: 0.1 * Math.min(6, Math.hypot(G.s - RG.s, G.d - RG.d) / 2.5), quiet: n++ > 1 }); } RG.clears++; RG.stClears++; } }
       rgNerve(0.2);
       if (RG.broken > 0) { RG.broken--; voFreed(RG.broken); if (kit && kit.pop) kit.pop(W.rgBack.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken)]), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 1.8, key: 'nine54' }); }
       if (kit && kit.railsSlow) { kit.railsSlow(0.35, { secs: 0.1 }); RG.slowT = RG.t + 0.42; }
@@ -11367,7 +11604,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* A STRETCH BEGUN, AND A STRETCH CLEARED: its rank from what it cost (S, A, B or C), the nerve lifted, the look back
        over his shoulder at the nine, and THE GAME'S PLACE KEPT: the mark says which stretch is next and how many of the
        nine have stopped, and the run is held as it stands (kit.losePoint), so a loss begins that stretch again */
-    function stretchBegin(k) { RG.stg = k; RG.stDone = false; RG.called = false; RG.stClears = 0; RG.stHits = 0; RG.stThrough = 0; RG.stBroken = 0; }
+    function stretchBegin(k) { RG.stg = k; RG.stDone = false; RG.called = false; RG.stClears = 0; RG.stHits = 0; RG.stThrough = 0; RG.stBroken = 0; RG.stPerf = 0; RG.stShots = 0; RG.stLanded = 0; }
     /* THE NINE STEADY HIM where the run is held (15 Dec 2026). A loss begins the stretch again AS IT STOOD (the plan's 9.3.1): a slow
        player reached the fourth stretch with Sanity 40 (build 54), and one who reaches a held place with almost none would begin it
        again and again with almost none: nothing soft-locks (v7.4). So before the run is held his Sanity is brought up to a floor:
@@ -11378,6 +11615,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function rgCheckpoint(k) { rgSteady(45); play.found = new Set((k > 0 ? ['st' + k] : []).concat(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : [])); saveMark(); if (kit && kit.losePoint) kit.losePoint(); }
     function stretchDone() { RG.stDone = true;
       const cost = RG.stHits + RG.stBroken + (RG.stThrough >= 2 ? 1 : 0), r = ['S', 'A', 'B', 'C'][Math.min(3, cost)]; RG.ranks.push(r);
+      RR.st[RG.stg] = { r, clears: RG.stClears, perf: RG.stPerf, shots: RG.stShots, landed: RG.stLanded, hits: RG.stHits };   // (R97: kept for the results card)
       rgNerve(RN.stretch); RG.glanceT = RG.t + 0.5;
       if (kit && kit.pop) kit.pop(W.rgRank.replace('{r}', r), { screen: { sx: 0.5, sy: 0.3 }, tone: 'gold', big: true, secs: 1.6, key: 'call54' });
       sfx54('u54cleared', 0.7, 0); sfx54('u54mswell', 0.9, 0);    // (the gong and the score's swell)
@@ -11429,7 +11667,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* ONE SUBJECT AT A TIME: what is about to land, at once, wherever it is; the shot an entrance asked for; under the
          tree, Ryan and what holds him; the nearest thing coming; the road ahead */
       let sub = null, w = 2.6, zoom = 1, roll = 0;
-      if (hot) { sub = ghRing(hot) >= 1 && hot.face ? hot.face : hot.at; w = CAMW.whip; zoom = 1 + 0.1 * ghRing(hot); }
+      if (RG.grab && RG.grab.G.on && RG.grab.G.face) { sub = RG.grab.G.face; w = CAMW.whip; zoom = 1.06; }          // (R97: held, his eyes on the one that has him)
+      else if (hot) { sub = ghRing(hot) >= 1 && hot.face ? hot.face : hot.at; w = CAMW.whip; zoom = 1 + 0.1 * ghRing(hot); }
       else if (C.sub && RG.t < C.until && camLive(C.sub)) { sub = C.sub.kind ? C.sub.at : C.sub; w = C.w; zoom = C.zoom; roll = C.roll;
         /* (at the tree he looks only PART-WAY to what it sends: Ryan stays in the picture, and clear of the button) */
         if (RG.boss && sub) { const b = bossAim(); sub = [sub[0] * 0.55 + b[0] * 0.45, sub[1] * 0.55 + b[1] * 0.45, sub[2] * 0.55 + b[2] * 0.45]; zoom = 1 + (zoom - 1) * 0.5; } }
@@ -11454,10 +11693,16 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const du = (RG.t - RG.dipT) / 1.0, dip = du >= 0 && du < 1 ? Math.sin(Math.PI * du) : 0;
       const tu = (RG.t - RG.tapT) / 0.12, tk = tu >= 0 && tu < 1 ? 1 - tu : 0;
       const zk = Math.max(0.6, RG.cz.x) * (1 + 0.1 * RG.zoomK), fov = 2 * Math.atan(Math.tan((portrait ? 70 : 60) * Math.PI / 360) / zk) * 180 / Math.PI, hand = 0.0022 * zk * (1 - dk);
+      /* (R97: THE CLEAR'S PUNCH, held through its freeze on the game's clock and shaken out after; SEIZED, the lens shaken in his
+         hands and dragged down as his time goes, every tap jolting it back) */
+      const cu = (RG.t - RG.clrT) / 0.26, cpk = cu >= 0 && cu < 1 ? (1 - cu) * (1 - cu) : 0, G2 = RG.grab, gw = G2 ? G2.w : 0,
+            gpull = G2 ? 0.16 * rg01(gw / RW.grabWin) * (1 - G2.k) : 0, gsh = G2 ? 0.028 : 0;
+      const pk = { yaw: cpk * 0.01 * Math.sin(cu * 41) + gsh * 0.5 * Math.sin(gw * 31), pitch: cpk * 0.008 * Math.sin(cu * 37 + 1) - gpull + gsh * 0.4 * Math.sin(gw * 27 + 2),
+                   roll: cpk * 0.018 * Math.sin(cu * 29) + gsh * Math.sin(gw * 23), fov: 1 - 0.04 * cpk };
       return { x: x + sway * Math.cos(face), y: RW.eye + bob, z: z - sway * Math.sin(face),
-               yaw: face + RG.cy.x * (1 - dk) * (1 - gl) + RN.glanceYaw * gl + hand * Math.sin(RG.t * 1.7 + 1.3),
-               pitch: (RG.cp.x * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.2 * dip * (1 - dk) + kick * 0.22 + tk * 0.012 + hand * Math.sin(RG.t * 2.3),
-               roll: kick * 0.09 * Math.sin(ku * 26) + RG.cr.x * (1 - dk), fov: fov + 4 * gl };
+               yaw: face + RG.cy.x * (1 - dk) * (1 - gl) + RN.glanceYaw * gl + hand * Math.sin(RG.t * 1.7 + 1.3) + pk.yaw,
+               pitch: (RG.cp.x * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.2 * dip * (1 - dk) + kick * 0.22 + tk * 0.012 + hand * Math.sin(RG.t * 2.3) + pk.pitch,
+               roll: kick * 0.09 * Math.sin(ku * 26) + RG.cr.x * (1 - dk) + pk.roll, fov: (fov + 4 * gl) * pk.fov };
     }
     /* where the objective's box ends on the page, in px (null while it is not shown) */
     let _obEl = null;
@@ -11489,7 +11734,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const ob = rgObjBox(), nineTop = ob ? ob + 10 * hk : Hh * (Hh > Ww ? 0.22 : 0.28), edgeMin = (nineTop + 74 * hk) / Hh;
       for (const G of RG.ghosts) { if (!G.at || !GH_OPEN[G.kind].includes(G.st)) continue; const gp = ghostGap(G), u = ghRing(G), at = u >= 1 && G.face ? G.face : G.at;
         const dist = Math.max(0.3, Math.hypot(at[0] - ex, at[1] - RW.eye, at[2] - ez));
-        if (G.born == null) G.born = T;
+        if (G.born == null) { G.born = T; G.seen0 = [G.s, G.d]; }
         if (u > 0 && !G.toldV) { G.toldV = true; voSay('tell', { pri: 1 }); }
         const near = gp < 7 || G.st === 'dive' || G.st === 'arc', st = u > 0 ? 'red' : near ? 'near' : 'there', age = T - G.born, seed = G.ph || 0;
         L.push({ at, rm: u > 0 ? dist * 0.2 : Math.max(Math.min(0.55, dist * 0.16), dist * 0.045), draw: (g, x, y, r) => H54.reticle(g, x, y, r, { st, u, t: T, age, seed, k: hk }) });
@@ -11508,9 +11753,19 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (the tracker's 9 row 10, boss70 05: a ring on the tree's crown was drawn across THE NINE's plate at the top. Every mark
          that stands at a place in the world is cut away where the plate stands, the plate and 6 px round it: what is drawn
          over the HUD is the HUD's) */
-      { const pw2 = Math.min(236, Ww * 0.6 / hk) * hk / 2 + 6, px0 = Ww / 2 - pw2, px1 = Ww / 2 + pw2, py0 = nineTop - 6, py1 = nineTop + 74 * hk;
+      { const pw2 = Math.min(236, Ww * 0.6 / hk) * hk / 2 + 6, px0 = Ww / 2 - pw2, px1 = Ww / 2 + pw2, py0 = nineTop - 6, py1 = nineTop + (RG.streak >= 3 ? 108 : RG.streak >= 2 ? 92 : 74) * hk;
         for (const m of L) if (m.at && m.draw && !m.cut54) { const d0 = m.draw; m.cut54 = true;
           m.draw = (g, x, y, r, w, h) => { g.save(); g.beginPath(); g.rect(0, 0, Ww * 4, Hh * 4); g.rect(px0, py0, px1 - px0, py1 - py0); g.clip('evenodd'); d0(g, x, y, r, w, h); g.restore(); }; } }
+      /* (R97) WHERE THE LAST HIT CAME FROM; THE MARKS HIS TAPS LEFT; THE STREAK under the nine's plate (with what it pays, from the
+         third); SEIZED, the fight to break the hold. Drawn over the rings */
+      if (RG.hurt) { const u = (T - RG.hurt.t0) / 1.25, a = RG.hurt.a; if (u >= 1 || u < 0) RG.hurt = null; else L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => H54.hurt(g, w, h, { a, u, k: hk }) }); }
+      for (let i = RG.tapFx.length - 1; i >= 0; i--) { const f = RG.tapFx[i], u = (T - f.t0) / (f.k === 'miss' ? 0.5 : 0.34); if (u >= 1 || u < 0) { RG.tapFx.splice(i, 1); continue; }
+        L.push({ sx: f.x / Ww, sy: f.y / Hh, r: 1, draw: (g, x, y) => H54.tapMark(g, x, y, { u, miss: f.k === 'miss', perfect: f.k === 'perf', k: hk, word: W.rgMiss }) }); }
+      { const n = RG.streak, lu = RG.lostT > 0 ? (T - RG.lostT) / 0.7 : 9, lost = n >= 2 ? null : lu, lostN = RG.lostN, bump = (T - RG.streakT) / 0.3;
+        if (n >= 2 || (lu >= 0 && lu < 1)) { const sub = n >= 3 ? W.rgRowChant : '', top2 = nineTop + 58 * hk;
+          L.push({ sx: 0.5, sy: top2 / Hh, r: 1, draw: scaled((g) => H54.streak(g, 0, 0, { n, t: T, bump, lost, lostN, label: W.rgRow, sub })) }); } }
+      if (RG.grab) { const R = RG.grab, u = rg01(R.w / RW.grabWin), bump = (T - R.tapT) / 0.18, word = finger54() ? W.rgGrabTap : W.rgGrabKey, k = R.k, gt = R.w;
+        L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => H54.grab(g, w, h, { k, u, t: gt, s: hk, bump, word }) }); }
       /* HIS BREATH: five beads of gold over the hold; the next one seen coming back while his eyes are down */
       if (Hd) { const n = RG.breath, part = RG.held && RG.breath < RW.breath ? RG.refT / RW.refill : 0;
         L.push({ sx: Hd[0] / Ww, sy: Hd[1] / Hh, r: Hd[2], draw: scaled((g, r) => H54.breath(g, 0, 0, r, { n, of: RW.breath, part, t: T })) }); }
@@ -11606,7 +11861,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         rgAt(1.7, () => { lampSet(li, 'dead'); sfx54('u54lampdie', 0.9, 0); RG.dipT = RG.t;
           for (const G of SOLDIERS) if (G.on && G.st === 'stand') { G.st = 'hid'; G.t = 0; ghostShow(G, false); }
           const put1 = (G, s, d) => { if (!G.on || G.st !== 'hid') return; G.s = s; G.d = d; G.y = 0; ghostShow(G, true); ghostFade(G, 1); soldierGo(G); camTo(G, { zoom: 1.1, secs: 2.2, how: 'whip' }); };
-          const quiet = () => !SOLDIERS.some(o => o.on && (o.st === 'charge' || o.st === 'grab' || o.st === 'back'));
+          const quiet = () => !SOLDIERS.some(o => o.on && (o.st === 'charge' || o.st === 'grab' || o.st === 'hold' || o.st === 'back'));
           rgAt(1.15, () => { put1(SOLDIERS[0], RG.s - 2.4, 7.3);
             tick54(quiet, () => rgAt(0.4, () => { put1(SOLDIERS[1], clearOfTrees(RG.s + 4.4), -3.8);
               tick54(quiet, () => rgAt(0.35, () => put1(SOLDIERS[2], RG.s - 4.8, 0.35))); })); }); }); } },
@@ -11693,17 +11948,20 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         shadowQ = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.7), m); owned.push(shadowQ.geometry); shadowQ.rotation.x = -Math.PI / 2; shadowQ.renderOrder = 3; world.add(shadowQ); }
       const p = wp54(PONTI.s, PONTI.d, gy54(PONTI.d) + 0.045); shadowQ.position.set(p[0], p[1], p[2]); shadowQ.rotation.z = faceOut(RG.s); shadowQ.material.opacity = 0.7 * Math.sqrt(Math.sin(Math.PI * u)); shadowQ.visible = true;
     }
-    function rgFrame(t, dt) {
+    function rgFrame(t, dt, wdt) {
+      /* (R97: the results card stands over the walk's end, on the wall's clock) */
+      if (RG.card) { cardFrame(wdt || 0); return; }
       if (!RG.on || RG.ended) return;
       /* (a probe's hold: the clock stands, every ghost laid where its state has it, so a moment a fifth of a second
          long can be photographed: the chapter's dbg.rails) */
-      if (RG.frozen) { if (RG.frozeAt == null) RG.frozeAt = t; for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, 0); burstTick(0); rgFx(); rgMarks(); return; }
+      if (RG.frozen) { if (RG.frozeAt == null) RG.frozeAt = t; for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, 0); burstTick(0); dfxTick(0); rgFx(); rgMarks(); return; }
       /* (held, the game's clock STOOD: the time the hold took is taken out of it, so what was to happen at a moment still
          happens at that moment, and a picture taken in a hold is of the instant it was asked for) */
       if (RG.frozeAt != null) { RG.tOff += t - RG.frozeAt; RG.frozeAt = null; }
       t -= RG.tOff;
       /* (the loss: asked of the engine until it takes it: a window was up) */
       if (RG.failed) { if (RG.loseWait && kit && kit.lose && kit.lose(rgLoss())) RG.loseWait = false; return; }
+      stopTick(wdt || 0); grabTick(wdt || 0);                    // (R97: the clear's freeze let go; a soldier's hold, on the wall's clock)
       if (RG.boss) { bossFrame(t, dt); return; }
       RG.t = t;
       if (RG.slowT > 0 && RG.t >= RG.slowT) { RG.slowT = -9; if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0.25 }); }
@@ -11732,7 +11990,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (RG.failed) return;
       voTick();
       idleLook(); shadowTick();
-      burstTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
+      burstTick(dt); dfxTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
       /* a stretch is cleared when its last wave has come and nothing of it stands */
       if (!RG.stDone && RG.wave > 0 && !rgLeft() && !Wv.slice(RG.wave).some(w => w.st === RG.stg)) { stretchDone(); rgCall(W.rgKeepCall); }
       const act = rgBusy();
@@ -11740,7 +11998,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (the rail's end: he does not walk on past it; and she who still stands comes for him now) */
       if (RG.s <= RW.to + 0.3 && !nxt && LADY.on && LADY.stations && LADY.st === 'stand' && LADY.stn < 4) ladyMove(LADY, 4);
       if (RG.s <= RW.to) { RG.s = RW.to; RG.v = 0; }
-      if (RG.s <= RW.to + 0.05 && !left && !glancing) rgEnd();
+      if (RG.s <= RW.to + 0.05 && !left && !glancing && !RG.ghosts.some(G => G.st === 'back')) rgEnd();      // (R97: the last end plays out first)
     }
     function rgFxDue() { for (const f of RG.fx.slice()) if (RG.t >= f.at) { burstAt(f.p, f.size || 3.3, f.life || 0.75, f.life ? [0, 0.15, 0] : [0, 0.7, 0]); RG.fx.splice(RG.fx.indexOf(f), 1); } }
 
@@ -11953,10 +12211,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       worldPhase('turn'); folReset();
       let b0 = 0; for (const c of play.found) if (/^bk\d$/.test(c)) b0 = Math.max(b0, +c[2]);
       for (const G of RG.ghosts.slice()) ghostGone(G);
-      RG.fx.length = 0;
+      RG.fx.length = 0; dfxClear(); RG.tapFx.length = 0;
       Object.assign(RG, { on: true, boss: true, mirror: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: STATION.turn.at.s, d: STATION.turn.at.d, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0.2,
                           ended: false, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0, stg: 5, stDone: false, nerve: Math.max(0.6, RG.nerve || 1), broken: b0, chantShown: false, urgeShown: false, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
-                          failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
+                          failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, stopW: 0, stopTo: null, grab: null, hurt: null, card: null });
       Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; smokeHide(S); });
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.t0 = -9; runnerLay(Q); }
@@ -11989,13 +12247,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function bossStruck(h) {
       if (h.S) { const S = h.S;
         /* (a breath sent up the upper half of a strand goes nowhere, and counts as a look: the plan's 9.3.4) */
-        if (S.u < 0.5) { RG.misses++; RG.streak = 0; rgSay(W.rbHigh, 'high54'); if (!RG.look) treeLook(true); return; }
-        const perfect = S.st === 'tight' || S.u > 0.86, u0 = S.u; S.st = 'gone'; S.t = 0; RB.snaps++; RG.clears++; RG.stClears++; RG.streak++;
-        rgNerve(perfect ? RN.perfect : RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
+        if (S.u < 0.5) { RG.misses++; streakLost(); rgSay(W.rbHigh, 'high54'); if (!RG.look) treeLook(true); return; }
+        const perfect = S.st === 'tight' || S.u > 0.86, u0 = S.u; S.st = 'gone'; S.t = 0; RB.snaps++; RG.clears++; RG.stClears++; RG.streak++; RG.streakT = RG.t;
+        rgNerve(perfect ? RN.perfect : RN.clear); chantGain(false); rgStop(perfect ? 0.1 : 0.065, null);
         sfx54('u54snap', 1, 0); sfx54('u54mlift', 0.85, 0); if (kit && kit.buzz) kit.buzz([30, 20, 50]); voSay('snap', { pri: 1, wait: 0.4 });
         for (let k = 1; k <= 6; k++) RG.fx.push({ at: RG.t + k * 0.05, p: strandAt(S, u0 * (1 - k / 7)), size: 1.3 });
         if (RB.lookDue < 0) RB.lookDue = RG.t + BN.lookGap; return; }
-      if (h.Q) { const Q = h.Q; Q.on = false; Q.burn = RG.t; RG.clears++; RG.stClears++; RG.streak++; rgNerve(RN.clear); RG.chant = Math.min(1, RG.chant + RN.chantPer);
+      if (h.Q) { const Q = h.Q; Q.on = false; Q.burn = RG.t; RG.clears++; RG.stClears++; RG.streak++; RG.streakT = RG.t; rgNerve(RN.clear); chantGain(false); rgStop(0.065, null);
         sfx54('u54burn', 0.9, 0); if (kit && kit.buzz) kit.buzz([25]);
         for (let k = 1; k <= 6; k++) { const p = runnerAt(Q, Q.u * (1 - k / 7)); RG.fx.push({ at: RG.t + k * 0.05, p: [p[0], 0.25, p[1]], size: 1.6 }); } } }
     function bossPhase2() { RB.ph = 2; RB.t2 = RG.t; RB.nextRun = RG.t + 1.4; RB.runN = 0; RB.pairStep = 0; RB.pairSecond = -1; RB.ladyDone = false; RB.lookDue = -1;
@@ -12051,7 +12309,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       camera.getWorldPosition(_zgB);
       for (const S of RB.strands) smokeLay(S, false);
       for (const Q of RB.runners) runnerLay(Q);
-      burstTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
+      burstTick(dt); dfxTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
     }
     /* the rings under the tree: on each trail of its smoke (dim and small while it is too high to blow; amber on the lower half;
@@ -12130,8 +12388,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* A PROBE'S HANDLE (the chapter's dbg.rails): hold the game's clock; stand one kind alone; lay a ghost of a kind in a
        state at a share `u` of that state's length, `gap` metres ahead, so its tell, its strike's last frame and its
        being thrown back can each be photographed full size (the tracker's M6b.2). Nothing in play calls it */
-    const RG_LEN = { pocong: { come: 1, tell: RW.tell, strike: RW.strike, back: RW.back, lie: 1, situp: 0.42, rise: 1.25, lower: 2.3, stand: 1, hangUp: 1, fall: 0.45, cross: 1, vault: 0.7 }, soldier: { rank: 1, march: 1, halt: 1, charge: 1, grab: RW.grab, back: RW.fall, stand: 1, mark: 1 },
-                     pontianak: { hang: 1, dive: RW.dive, reel: RW.reel, back: RW.back, perch: 1, arc: 1 }, redlady: { stand: 1, tell: RW.ladyTell, strike: RW.ladyStrike, pushed: 0.55, back: RW.back } };
+    const RG_LEN = { pocong: { come: 1, tell: RW.tell, strike: RW.strike, back: DIE.pocong.secs, lie: 1, situp: 0.42, rise: 1.25, lower: 2.3, stand: 1, hangUp: 1, fall: 0.45, cross: 1, vault: 0.7 }, soldier: { rank: 1, march: 1, halt: 1, charge: 1, grab: RW.grab, hold: RW.grabWin, back: DIE.soldier.secs, stand: 1, mark: 1 },
+                     pontianak: { hang: 1, dive: RW.dive, reel: RW.reel, back: DIE.pontianak.secs, perch: 1, arc: 1 }, redlady: { stand: 1, tell: RW.ladyTell, strike: RW.ladyStrike, pushed: 0.55, back: DIE.redlady.secs } };      // (R97: a death laid by a probe at a share of its own length)
     function rgLay(kind, st, u, o = {}) {
       const gap = o.gap != null ? o.gap : 3, d = o.d || 0;
       let G = null;
@@ -12150,11 +12408,21 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const rgDbg = { freeze(on = true) { RG.frozen = !!on; return RG.frozen; }, only(kind) { RG.only = kind || null; return RG.only; }, lay: rgLay,
                     /* (a probe begins the game with no instructions window; sets a stretch to begin at; fills the chant's meter) */
                     score: () => scSnap(), voice: (all) => ({ n: VO.n, log: all ? VO.log.slice() : VO.log.slice(-40), waiting: VO.wait.length, on: VO.on }),
-                    brief(on) { RG.noBrief = !on; return !RG.noBrief; }, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
+                    brief(on) { RG.noBrief = !on; return !RG.noBrief; }, card(on) { RG.noCard = !on; return !RG.noCard; }, RR, grabWin: () => RW.grabWin, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
                     /* (the held game stepped on by exactly `dt`: a strike a fifth of a second long, a twentieth at a time) */
-                    step(dt) { RG.t += dt; RG.tOff -= dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); rgDue(); rgFxDue(); burstTick(dt); rgFx(); rgMarks(); return railsSnap(); },
-                    clear() { for (const G of RG.ghosts.slice()) ghostGone(G); for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; B.t0 = -9; } return true; }, look(yawOff, pitch, zoom) { RG.camHold = yawOff == null ? null : [yawOff, pitch != null ? pitch : RW.upPitch, zoom || 1]; return true; },
+                    step(dt) { RG.t += dt; RG.tOff -= dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); rgDue(); rgFxDue(); burstTick(dt); dfxTick(dt); rgFx(); rgMarks(); return railsSnap(); },
+                    clear() { for (const G of RG.ghosts.slice()) ghostGone(G); for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; B.t0 = -9; } dfxClear(); grabOff(); RG.hurt = null; RG.tapFx.length = 0; return true; }, look(yawOff, pitch, zoom) { RG.camHold = yawOff == null ? null : [yawOff, pitch != null ? pitch : RW.upPitch, zoom || 1]; return true; },
                     /* (R38 to R40: one entrance fired alone where he stands; the draw pinned; he and the nine put at a place of the road; the lens and the plan read) */
+                    /* (R97: one ghost laid in front and ended at once, its end stepped by `step`; a soldier's hold begun at a share of
+                       its ring and its time; the hit's side, the streak and the taps' marks set for a picture; the stretches' results
+                       set before the road is won) */
+                    die(kind, gap = 5, d = 0, y) { const st = kind === 'pontianak' ? 'dive' : kind === 'pocong' ? 'come' : 'stand'; rgLay(kind, st, kind === 'pontianak' ? 0.55 : 0, { gap, d, y, from: gap });
+                      const G = RG.ghosts.filter(q => q.kind === kind).pop(); if (!G) return null; ghostDie(G); G.t = 0; GH_TICK[kind](G, 0); return railsSnap(); },
+                    hold(k = 0.4, w = 0.8) { rgLay('soldier', 'grab', 1, { gap: RW.grabAt }); if (!RG.grab) return null; RG.grab.k = k; RG.grab.w = w; return railsSnap(); },
+                    hurt(a) { RG.hurt = a == null ? null : { a, t0: RG.t - 0.1 }; return !!RG.hurt; },
+                    streak(n, lost) { if (lost) { RG.streak = 0; RG.lostN = n | 0; RG.lostT = RG.t - 0.15; } else { RG.streak = n | 0; RG.streakT = RG.t - 1; } return RG.streak; },
+                    taps(list) { RG.tapFx.length = 0; for (const q of list || []) RG.tapFx.push({ x: q[0], y: q[1], t0: RG.t - (q[3] || 0.05), k: q[2] }); return RG.tapFx.length; },
+                    results(list) { RR.st.length = 0; (list || []).forEach((q, i) => { RR.st[i] = q; }); return RR.st.length; },
                     beat(name) { const Bt = BEATS[name]; if (!Bt) return Object.keys(BEATS); Bt.go(); return name; }, seed(n) { RG.seedPin = n == null ? null : +n; return RG.seedPin; },
                     go(s) { RG.s = s; RG.v = 0; folSet(LINE.back, s + 2.4, 1); leadSet(s, -1); for (const F of FOL) { const [x, z] = roadPos(F.s, F.d); put(F.P, x, z, faceOut(F.s), 0); } return s; },
                     cam: () => [+RG.cy.x.toFixed(3), +RG.cp.x.toFixed(3), +RG.cz.x.toFixed(3)], RB, BN,
@@ -12175,13 +12443,15 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const s0 = RST[Math.min(RST.length - 2, k0)];
       worldPhase('back'); folSet(LINE.back, s0 + 2.4, 1); leadSet(s0, -1);
       for (const G of RG.ghosts.slice()) ghostGone(G);
-      RG.fx.length = 0; RG.ranks.length = 0;
+      RG.fx.length = 0; RG.ranks.length = 0; dfxClear(); RG.tapFx.length = 0;
+      if (k0 === 0) RR.st.length = 0; else if (RR.st.length > k0) RR.st.length = k0;     // (R97: a stretch begun again keeps those before it)
       /* THE DRAW for this attempt (R39): the stream moves on with every attempt and with the sitting; a probe pins it */
       RG.tries++; RG.q = RG.seedPin != null ? RG.seedPin : (977 + 7919 * RG.tries + RG_BOOT) % 233280; RG.due.length = 0; RG.s = s0; RG.d = 0; planAll();
       Object.assign(RG, { on: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: s0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: RW.upPitch,
                           clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: Math.max(0, rgWaves().findIndex(w => w.st >= k0)), frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0,
                           stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, urgeShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
-                          failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
+                          failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0,
+                          stopW: 0, stopTo: null, clrT: -9, grab: null, hurt: null, streakT: -9, lostT: -9, lostN: 0, card: null, shots: 0, landed: 0, stPerf: 0, stShots: 0, stLanded: 0, q3: (6151 + 131 * RG.tries) % 233280 });
       rgSaidAt = -9; rgCamReset(); lampsAsRoad(); voReset(k0 > 0);
       if (k0 === 0) { rgAt(2.4, () => voSay('early', { pri: 1, wait: 1.5 })); rgAt(7.5, () => voSay('early', { pri: 1, wait: 1.5 })); }
       lampSet(lampAt(RS.lampLast), 'on'); lampSet(lampAt(RS.lampFlick), k0 >= 3 ? 'dead' : 'flick');
@@ -12202,33 +12472,84 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     function rgSightBack() { if (kit && kit.edge) kit.edge(null); if (kit && kit.chill) kit.chill(0, { secs: 0.2 }); if (kit && kit.smear) kit.smear(0, { secs: 0.1 }); RG.redK = 0; RG.coldK = 0; RG.smK = 0; RG.redT = -9; RG.coldT = -9; }
     function rgEnd() {
-      RG.ended = true; rgSightBack(); voStop();
-      if (kit) { kit.railsMarks(null); kit.rails(null); kit.objective(null); }
+      RG.ended = true; rgSightBack(); voStop(); grabOff(); RG.stopW = 0; RG.hurt = null; RG.tapFx.length = 0;
+      if (kit) { kit.railsMarks(null); kit.objective(null); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; }
       chantBtn(); if (kit && kit.railsSlow) kit.railsSlow(null, { secs: 0 });
-      /* the way back's own rank: its stretches' ranks, the worst counted twice (one bad stretch is not hidden by four good) */
-      { const v = { S: 0, A: 1, B: 2, C: 3 }, a = RG.ranks.map(r => v[r]), all = a.length ? Math.round((a.reduce((x, y) => x + y, 0) + Math.max(...a)) / (a.length + 1)) : 0;
-        /* (the card's line: the kit takes it as a note: a bare string is dropped without a word) */
-        if (kit && kit.conduct) kit.conduct({ note: W.rgLine.replace('{n}', String(RG.clears)).replace('{h}', String(RG.hits)).replace('{w}', String(9 - RG.broken)).replace('{r}', ['S', 'A', 'B', 'C'][all]) }); }
+      /* the way back's own rank: its stretches' ranks, the worst counted twice (one bad stretch is not hidden by four good).
+         (R97: read from every stretch played in this sitting, RR: after a retry of a later stretch, RG.ranks held only those
+         since; the card and the line say the same) */
+      const v = { S: 0, A: 1, B: 2, C: 3 }, known = RR.st.filter(Boolean), a = (known.length ? known.map(q => q.r) : RG.ranks).map(r => v[r]),
+            all = a.length ? Math.round((a.reduce((x, y) => x + y, 0) + Math.max(...a)) / (a.length + 1)) : 0, rank = ['S', 'A', 'B', 'C'][all];
+      /* (the card's line: the kit takes it as a note: a bare string is dropped without a word) */
+      if (kit && kit.conduct) kit.conduct({ note: W.rgLine.replace('{n}', String(RG.clears)).replace('{h}', String(RG.hits)).replace('{w}', String(9 - RG.broken)).replace('{r}', rank) });
+      /* the walk is done. The mark is the tree's from here, with how many of the nine had stopped: booked and saved NOW, as the
+         results card opens (a tab closed on the card comes back at the tree). (The code read of M9, F1: the run was held at the
+         way back's last stretch and never let go, so every save after it was that stretch: let go here, as e4c4's and e5c3's
+         fights are) */
+      book('tree'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []);
+      if (kit && kit.losePoint) kit.losePoint(null);
+      saveMark();
+      sfx54('u54mrank', 0.8, 0);                              // (the way back done: one firm chord)
+      if (RG.noCard || !cardOpen(rank)) rgEndGo();
+    }
+    /* his line, THE TURN's film (his eyes go back down the path: Ryan), and then the tree (bossBegin) */
+    function rgEndGo() {
+      RG.card = null; if (kit) { kit.railsMarks(null); kit.rails(null); }
       RG.on = false; if (RG.hushed) { RG.hushed = false; if (kit && kit.hush) kit.hush(0, { secs: 0.8 }); }
-      /* the walk is done: his line, THE TURN's film (his eyes go back down the path: Ryan), and then the tree (bossBegin).
-         The mark is the tree's from here, with how many of the nine had stopped */
       const run = play.run; play.busy = true;
-      sfx54('u54mrank', 0.8, 0);                              // (the way back done: one firm chord under his line)
       say('zv54b9');
-      /* (the code read of M9, F1: the run was held at the way back's last stretch and never let go, so every save after it was
-         that stretch: a tab closed in the turn's film came back on the road. Let go here, as e4c4's and e5c3's fights are) */
-      andThen(() => { if (!live(run)) return; book('tree'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []);
-        if (kit && kit.losePoint) kit.losePoint(null);
-        saveMark(); folOff();
+      andThen(() => { if (!live(run)) return; folOff();
         film('turn', () => bossBegin(), { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c4')) }); });
     }
+    /* ================================================================ R97 (his tick "Results screen", his note: "No need to add the way back
+       replayable to the chapter list"). THE WAY BACK'S RESULTS: the walk's end held under a card (c_zhud.js card): each stretch's
+       rank, what he cleared, how many PERFECT, how many of his breaths landed, how often he was hit, how many of the nine are
+       still walking; its rank, and the best he has had (kept on this device: a browser that keeps nothing shows none). Opened
+       on the rails again with no EYES DOWN (CONTINUE in its place, Enter its key); a tap, a click or CONTINUE goes on, never in
+       its first 1.4 s (a tap meant for the last ghost must not skip it). Its pieces measured where they stand every frame: the
+       stat bars over it, the round buttons beside it, CONTINUE under it */
+    const BEST54 = 'mz.e5c4.waybackBest';
+    function cardOpen(rank) {
+      if (!kit || !kit.rails) return false;
+      const ord = { S: 0, A: 1, B: 2, C: 3 }; let old = null; try { old = localStorage.getItem(BEST54); } catch (e) { old = null; }
+      if (old && !(old in ord)) old = null;
+      const newBest = !!old && ord[rank] < ord[old]; if (!old || newBest) { try { localStorage.setItem(BEST54, rank); } catch (e) { /* kept nowhere: shown none */ } }
+      const st = RR.st, sum = (f) => st.reduce((a, q) => a + (q ? q[f] : 0), 0), shots = sum('shots'), ranks = [];
+      for (let i = 0; i < RST.length - 1; i++) ranks.push(st[i] ? st[i].r : '');
+      RG.card = { age: 0, rank, best: newBest ? null : old, newBest, ranks, ticks: 0, stamped: false,
+                  rows: [[W.rgCardRows[0], sum('clears')], [W.rgCardRows[1], sum('perf')], [W.rgCardRows[2], shots ? Math.round(100 * sum('landed') / shots) : 0, '%'],
+                         [W.rgCardRows[3], sum('hits')], [W.rgCardRows[4], W.rgCardOf.replace('{n}', String(9 - RG.broken))]] };
+      const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgCardBtn, key: 'Enter', onChange(down) { if (down) cardTap(); } } });
+      if (!ok) { RG.card = null; return false; }
+      return true;
+    }
+    function cardTap() { const C = RG.card; if (!C || C.age < 1.4) return; sfx54('u54eyesup', 0.6, 0); rgEndGo(); }
+    function cardFrame(wdt) { const C = RG.card; C.age += wdt; RG.t += wdt; dfxTick(wdt); burstTick(wdt);
+      /* (its rings ticking in one by one; its rank set down) */
+      while (C.ticks < 5 && C.age >= 0.25 + C.ticks * 0.12) { C.ticks++; sfx54('u54refill', 0.45, 0, 0.9 + 0.08 * C.ticks); }
+      if (!C.stamped && C.age >= 1.6) { C.stamped = true; sfx54('u54clear', 0.85, 0, 0.92); if (C.newBest) sfx54('u54mswell', 0.7, 0); if (kit && kit.buzz) kit.buzz([30]); }
+      cardMarks(); }
+    function cardRoom() { const Ww = innerWidth, Hh = innerHeight, S = kit.railsState && kit.railsState(), Hd = S && S.holdAt; let top = 12, bot = Hh - 12, half = Ww / 2 - 12;
+      const stt = document.getElementById('stats'); if (stt) { const q = stt.getBoundingClientRect(); if (q.height > 4 && q.bottom > 0 && q.bottom < Hh * 0.5) top = Math.max(top, q.bottom + 10); }
+      if (Hd) bot = Math.min(bot, Hd[1] - Hd[2] - 12);
+      for (const e of document.querySelectorAll('.soundBtn:not(.cMid):not(.cFoot)')) { const q = e.getBoundingClientRect(); if (q.width < 4 || q.height < 4) continue;
+        const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) continue;
+        if (q.bottom <= top || q.top >= bot) continue;
+        if (q.left > Ww / 2) half = Math.min(half, q.left - 10 - Ww / 2); else if (q.right < Ww / 2) half = Math.min(half, Ww / 2 - q.right - 10); }
+      return [Ww / 2 - half, top, Math.max(120, half * 2), Math.max(80, bot - top)]; }
+    function cardMarks() { const C = RG.card, L = RG.marks; L.length = 0; const box = cardRoom(), age = C.age,
+        words = { title: W.rgCardTitle, rank: W.rgCardRank, best: W.rgCardBest, newBest: W.rgCardNew, go: finger54() ? W.rgCardGo : W.rgCardGoKey };
+      L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => { g.save(); g.fillStyle = 'rgba(0,0,0,' + (0.46 * rg01(age / 0.35)).toFixed(3) + ')'; g.fillRect(0, 0, w, h); g.restore();
+        H54.card(g, box[0], box[1], box[2], box[3], { age, t: age, ranks: C.ranks, rows: C.rows, rank: C.rank, best: C.best, newBest: C.newBest, words }); } });
+      kit.railsMarks(L); }
     function railsStop() {
       scStop(); voStop();
       if (kit && kit.railsState && kit.railsState().on) { kit.railsMarks(null); kit.rails(null, { back: true }); }
       for (const G of RG.ghosts.slice()) ghostGone(G);
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
+      grabOff(); RG.card = null; RG.hurt = null; RG.tapFx.length = 0; RG.stopW = 0; dfxClear();          // (R97)
       if (RG.redK || RG.coldK || RG.smK) rgSightBack();
       RG.on = false; RG.ended = false; RG.held = false; RG.downK = 0; RG.failed = false; RG.loseWait = false; RG.look = null; RG.fx.length = 0;
       RG.due.length = 0; RG.hushed = false; RG.shadow = null; if (shadowQ) shadowQ.visible = false; RG.cam.sub = null; RG.camHold = null;
@@ -12238,7 +12559,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     const railsSnap = () => ({ on: RG.on, t: +RG.t.toFixed(2), s: +RG.s.toFixed(2), v: +RG.v.toFixed(2), held: RG.held, down: +RG.downK.toFixed(2), breath: RG.breath, clears: RG.clears, hits: RG.hits,
                                stg: RG.stg, nerve: +RG.nerve.toFixed(3), broken: RG.broken, chant: +RG.chant.toFixed(2), look: RG.look ? RG.look.st : null, failed: RG.failed ? RG.failWhy : '', ranks: RG.ranks.join(''), perfects: RG.perfects,
-                               through: RG.through, taps: RG.taps, misses: RG.misses, wave: RG.wave, ended: RG.ended,
+                               through: RG.through, taps: RG.taps, misses: RG.misses, wave: RG.wave, ended: RG.ended, streak: RG.streak, shots: RG.shots, landed: RG.landed, grab: RG.grab ? [+RG.grab.k.toFixed(2), +RG.grab.w.toFixed(2)] : null, card: RG.card ? +RG.card.age.toFixed(2) : null,
                                ghosts: RG.ghosts.map(G => [G.kind, G.st, +ghostGap(G).toFixed(2), +G.d.toFixed(2), +G.y.toFixed(2), +G.fade.toFixed(2), G.at ? G.at.map(v => +v.toFixed(2)) : null, +ghRing(G).toFixed(2), G.P ? !!G.P.ready : true, G.id]) });
     /* ================================================================ THE GAME'S OWN HUD, DRAWN (masters/v32.0/parts/c_zhud.js;
        his R41 of docs/V32.0-E5C4-PLAN.md: "the hud ui looks so bad, cant you polish it to look better?"). Every mark of
@@ -12418,7 +12739,125 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         g.fillStyle = gg; g.fillRect(0, H * 0.6, W, H * 0.4);
         g.restore();
       }
-      return { reticle, nine, breath, edge, chant, look, lids, GOLD, AMBER, RED, PALE };
+      /* ================================================================ R97 (16 Dec 2026, his ticks "Every clear hits hard", "Show misses
+         and hit side", "Tear free from a grab", "Show the streak", "Results screen"): five more pieces, in the same hand */
+      const capsW = (g, text, px, gap) => { g.font = '700 ' + px + 'px Inter, "Helvetica Neue", Arial, system-ui, sans-serif'; let w = 0; for (const ch of text) w += g.measureText(ch).width + gap; return Math.max(0, w - gap); };
+      const FONT = (wt, px) => wt + ' ' + px + 'px Inter, "Helvetica Neue", Arial, system-ui, sans-serif';
+      /* ---- WHERE THE LAST HIT CAME FROM: a red crescent on a ring round the middle of his sight, on the side it came from (the
+         top is ahead of him, the right his right, the foot behind him), a pointer outward on it, beating once and fading.
+         `a` its side in radians clockwise from ahead; `u` 0 to 1 how far it has faded; `k` the page's scale */
+      function hurt(g, W, H, o) {
+        const u = c01(o.u); if (u >= 1) return;
+        const k = o.k || 1, R = Math.min(W, H) * 0.34, cx = W / 2, cy = H / 2, ang = -Math.PI / 2 + (o.a || 0), sp = 0.36, al = (1 - u) * (1 - u), beat = 1 + 0.07 * Math.sin(Math.min(1, u * 3) * Math.PI);
+        g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+        g.globalAlpha = al; lit(g, RED, 20 * k); g.strokeStyle = RED; g.lineWidth = 6.5 * k; ring(g, cx, cy, R * beat, ang - sp, ang + sp);
+        g.strokeStyle = 'rgba(255,214,206,0.9)'; g.lineWidth = 1.6 * k; ring(g, cx, cy, R * beat, ang - sp * 0.45, ang + sp * 0.45); unlit(g);
+        /* (two chevrons outward on its middle, as the game's own edge marks are drawn: the way it came) */
+        const rr = R * beat + 14 * k; g.translate(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); g.rotate(ang); lit(g, RED, 10 * k); g.strokeStyle = RED; g.lineWidth = 3.2 * k;
+        for (let i = 0; i < 2; i++) { const dx = i * 9 * k; g.globalAlpha = al * (i ? 0.5 : 1); g.beginPath(); g.moveTo(dx - 5 * k, -8 * k); g.lineTo(dx + 4 * k, 0); g.lineTo(dx - 5 * k, 8 * k); g.stroke(); }
+        g.restore();
+      }
+      /* ---- A TAP'S MARK where the finger came down: on a hit, a gold flash with four rays (larger for a PERFECT); on a miss, a
+         grey ring with a cross that sinks and fades, and the word under it. `u` 0 to 1 its age */
+      function tapMark(g, x, y, o) {
+        const u = c01(o.u), k = o.k || 1; if (u >= 1) return;
+        g.save(); g.lineCap = 'round';
+        if (o.miss) { const r = (11 + 12 * ease(u)) * k, a = (1 - u) * 0.9, yy = y + 9 * u * k, cs = 4.6 * k;
+          g.globalAlpha = a; lit(g, 'rgba(0,0,0,0.7)', 6); g.strokeStyle = 'rgba(206,212,220,0.95)'; g.lineWidth = 1.8 * k; ring(g, x, yy, r, 0, TAU);
+          g.beginPath(); g.moveTo(x - cs, yy - cs); g.lineTo(x + cs, yy + cs); g.moveTo(x + cs, yy - cs); g.lineTo(x - cs, yy + cs); g.stroke();
+          caps(g, o.word || 'MISS', x, yy + r + 10 * k, 10 * k, 2.4 * k, '#DCE2E8', a); unlit(g);
+        } else { /* (a hit: a burst OUTWARD, rays outside its ring, a light at its heart: never the miss's cross inside a ring) */
+          const big = o.perfect ? 1.4 : 1, r = (8 + 18 * ease(u)) * k * big, a = 1 - u, nr = o.perfect ? 8 : 4;
+          g.globalAlpha = a; lit(g, GOLD, 14); g.strokeStyle = o.perfect ? GOLDHI : GOLD; g.lineWidth = (3 - 1.6 * u) * k; ring(g, x, y, r, 0, TAU);
+          for (let i = 0; i < nr; i++) { const an = i * TAU / nr, r0 = r * 1.25, r1 = r * (1.6 + 0.5 * (1 - u)); g.beginPath(); g.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0); g.lineTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1); g.stroke(); }
+          if (u < 0.4) { g.globalAlpha = (1 - u / 0.4) * 0.7; g.fillStyle = GOLDHI; g.beginPath(); g.arc(x, y, r * 0.55, 0, TAU); g.fill(); }
+          unlit(g); }
+        g.restore();
+      }
+      /* ---- THE STREAK: clears in a row on a small plate of dark glass, its number large and IN A ROW beside it, under the nine's
+         plate; it jumps and flashes with each clear; brighter from five, burning from ten. LOST (a miss or a hit): it goes grey
+         and falls away. (cx, top): its top middle. `bump` 0 to 1 since the last clear; `lost` 0 to 1 since it was lost (or null) */
+      function streak(g, cx, top, o) {
+        const n = o.n | 0, t = o.t || 0, bu = c01(o.bump), lost = o.lost != null && o.lost >= 0 && o.lost < 1, lu = lost ? c01(o.lost) : 0;
+        if (!lost && n < 2) return;
+        const show = lost ? (o.lostN | 0) : n, hot = lost ? 0 : show >= 10 ? 2 : show >= 5 ? 1 : 0, num = String(show), label = o.label || 'IN A ROW';
+        g.save();
+        g.font = FONT('800', 22); const nw = g.measureText(num).width, lw = capsW(g, label, 9, 2.2), w = nw + 9 + lw + 24, h = 30, pop = lost ? 1 : 1 + 0.3 * (1 - ease(bu));
+        g.translate(cx, top + h / 2 + (lost ? 16 * ease(lu) : 0)); g.scale(pop, pop); g.globalAlpha = lost ? 1 - lu : 1;
+        const x0 = -w / 2, y0 = -h / 2;
+        lit(g, 'rgba(0,0,0,0.55)', 12); const gr = g.createLinearGradient(0, y0, 0, y0 + h); gr.addColorStop(0, 'rgba(30,25,17,0.82)'); gr.addColorStop(1, 'rgba(9,8,6,0.86)');
+        plate(g, x0, y0, w, h, 9); g.fillStyle = gr; g.fill(); unlit(g);
+        g.lineWidth = 1; g.strokeStyle = lost ? 'rgba(205,96,84,0.6)' : rgba(hot ? GOLDHI : GOLD, hot ? 0.75 : 0.5); plate(g, x0 + 0.5, y0 + 0.5, w - 1, h - 1, 9); g.stroke();
+        const col = lost ? '#A7ADB4' : hot === 2 ? AMBER : hot === 1 ? GOLDHI : GOLD;
+        if (!lost) lit(g, col, hot === 2 ? 14 + 6 * Math.sin(t * 13) : hot ? 12 : 7);
+        g.font = FONT('800', 22); g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = col; g.fillText(num, x0 + 12, 1);
+        unlit(g); caps(g, label, x0 + 12 + nw + 9 + lw / 2, 1.5, 9, 2.2, lost ? '#A7ADB4' : GOLD, 0.92);
+        if (!lost && bu < 1) { g.globalAlpha = (1 - bu) * 0.45; g.fillStyle = GOLDHI; plate(g, x0, y0, w, h, 9); g.fill(); }
+        /* (what it pays, under it, from the third in a row) */
+        if (!lost && o.sub) { g.globalAlpha = 1; caps(g, o.sub, 0, h / 2 + 10, 8, 1.9, GOLD, 0.78); }
+        g.restore();
+      }
+      /* ---- SEIZED: a soldier's hands on his face, and the fight to break their hold. The edges of his sight dark red; a ring
+         at the middle filling with gold at every tap; a red ring outside it closing in as his time runs out; a fingertip
+         tapping in its middle; the words over it. `k` how full, `u` how much of his time has gone, `s` the page's scale */
+      function grab(g, W, H, o) {
+        const k = c01(o.k), u = c01(o.u), t = o.t || 0, s = o.s || 1, cx = W / 2, cy = H * 0.55, R = 44 * s, bu = c01(o.bump);
+        g.save();
+        const vg = g.createRadialGradient(cx, cy, Math.min(W, H) * 0.22, cx, cy, Math.max(W, H) * 0.72); vg.addColorStop(0, 'rgba(40,0,0,0)'); vg.addColorStop(1, 'rgba(78,4,4,' + (0.38 + 0.3 * u).toFixed(3) + ')');
+        g.fillStyle = vg; g.fillRect(0, 0, W, H);
+        const pr = R * (1 + 0.14 * (1 - ease(bu)));
+        lit(g, 'rgba(0,0,0,0.6)', 14); g.fillStyle = 'rgba(12,8,6,0.6)'; g.beginPath(); g.arc(cx, cy, pr, 0, TAU); g.fill(); unlit(g);
+        g.lineCap = 'round'; g.globalAlpha = 0.95; lit(g, RED, 12); g.strokeStyle = RED; g.lineWidth = 3 * s; ring(g, cx, cy, pr + 9 * s + 30 * s * (1 - u), 0, TAU); unlit(g); g.globalAlpha = 1;
+        g.strokeStyle = rgba(GOLD, 0.28); g.lineWidth = 2 * s; ring(g, cx, cy, pr - 6 * s, 0, TAU);
+        if (k > 0.005) { lit(g, GOLD, 16); g.strokeStyle = GOLDHI; g.lineWidth = 7 * s; ring(g, cx, cy, pr - 6 * s, -Math.PI / 2, -Math.PI / 2 + TAU * k); unlit(g); }
+        const tp = (t * 5.5) % 1, dip = tp < 0.3 ? 4 * s * Math.sin(tp / 0.3 * Math.PI) : 0;
+        g.strokeStyle = rgba(GOLDHI, (1 - tp) * 0.85); g.lineWidth = 1.6 * s; ring(g, cx, cy, 7 * s + 17 * s * tp, 0, TAU);
+        lit(g, GOLD, 10); g.fillStyle = rgba(GOLDHI, 0.95); g.beginPath(); g.arc(cx, cy + dip, 6.5 * s, 0, TAU); g.fill(); unlit(g);
+        caps(g, o.word || 'TAP FAST TO BREAK FREE', cx, cy - pr - 30 * s, 13 * s, 2.4 * s, '#FFFFFF', 0.96);
+        g.restore();
+      }
+      /* ---- THE WAY BACK'S RESULTS: a card of dark glass in the middle of his sight. Its title; the five stretches, each its rank
+         in a ring (a stretch not played in this sitting: a dash); what he cleared, how many PERFECT, how true his breath went,
+         how often he was hit, how many of the nine are still walking; the way back's own rank, large, with the best he has had
+         (NEW BEST when it is); how to go on. Laid by measure in the room it is given (X, Y, Wd, Hd): tall, one column; wide, two
+         side by side; drawn smaller to fit, never so small its words stop being read (three quarters). `age` seconds since it
+         was opened: it comes in, its rings one by one, its numbers counted up, the rank set down last */
+      const RANKC = { S: GOLDHI, A: GOLD, B: PALE, C: '#E59484' };
+      function card(g, X, Y, Wd, Hd, o) {
+        const age = o.age || 0, t = o.t || 0, L = o.words || {}, wide = Wd / Math.max(1, Hd) > 1.3, dw = wide ? 560 : 300, dh = wide ? 250 : 430;
+        const sc = Math.max(0.72, Math.min(1.3, Wd / dw, Hd / dh)), w = dw * sc, h = dh * sc, x0 = X + (Wd - w) / 2, y0 = Y + (Hd - h) / 2, inU = ease(c01(age / 0.35));
+        g.save(); g.globalAlpha = inU; g.translate(x0 + w / 2, y0 + h / 2); g.scale(sc * (0.94 + 0.06 * inU), sc * (0.94 + 0.06 * inU)); g.translate(-dw / 2, -dh / 2);
+        lit(g, 'rgba(0,0,0,0.6)', 24); const gr = g.createLinearGradient(0, 0, 0, dh); gr.addColorStop(0, 'rgba(30,25,17,0.9)'); gr.addColorStop(1, 'rgba(8,7,5,0.93)');
+        plate(g, 0, 0, dw, dh, 16); g.fillStyle = gr; g.fill(); unlit(g);
+        g.lineWidth = 1.2; g.strokeStyle = rgba(GOLD, 0.6); plate(g, 0.5, 0.5, dw - 1, dh - 1, 16); g.stroke();
+        g.strokeStyle = rgba(GOLD, 0.16); plate(g, 5.5, 5.5, dw - 11, dh - 11, 12); g.stroke();
+        const ranks = o.ranks || [], n = 5, count = (v, d) => Math.round(v * ease(c01((age - d) / 0.6)));
+        /* (a column: [x0, x1] the room it has) */
+        const head = (cx, y) => { caps(g, L.title || 'THE WAY BACK', cx, y, 15, 3.2, GOLD, 0.95); g.strokeStyle = rgba(GOLD, 0.3); g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 90, y + 15); g.lineTo(cx + 90, y + 15); g.stroke(); };
+        const medals = (cx, y) => { const pitch = 52;
+          for (let i = 0; i < n; i++) { const x = cx + (i - (n - 1) / 2) * pitch, r = ranks[i] || '', d = 0.25 + i * 0.12, ku = ease(c01((age - d) / 0.25)), col = RANKC[r] || '#7E848B';
+            caps(g, String(i + 1), x, y - 30, 9, 1, PALE, 0.55 * ku);
+            g.globalAlpha = inU * ku; g.fillStyle = 'rgba(10,9,7,0.85)'; g.beginPath(); g.arc(x, y, 19, 0, TAU); g.fill();
+            if (r === 'S') lit(g, GOLD, 14); g.strokeStyle = r ? rgba(col, 0.85) : 'rgba(126,132,139,0.5)'; g.lineWidth = 1.6; ring(g, x, y, 19 * (1 + 0.25 * (1 - ku)), 0, TAU); unlit(g);
+            g.font = FONT('800', 19); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; if (r === 'S') lit(g, GOLD, 10); g.fillText(r || '–', x, y + 1); unlit(g); g.textAlign = 'left'; g.globalAlpha = inU; } };
+        const rows = (xa, xb, y, lh) => { const R = o.rows || [];
+          for (let i = 0; i < R.length; i++) { const yy = y + i * lh, d = 0.85 + i * 0.1, ku = ease(c01((age - d) / 0.3)), v = R[i][1];
+            g.globalAlpha = inU * ku; g.font = FONT('500', 14); g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = 'rgba(230,237,246,0.82)'; g.fillText(R[i][0], xa, yy);
+            g.font = FONT('700', 15); g.textAlign = 'right'; g.fillStyle = GOLD; g.fillText(typeof v === 'number' ? String(count(v, d)) + (R[i][2] || '') : String(v), xb, yy); g.textAlign = 'left';
+            g.strokeStyle = rgba(GOLD, 0.09); g.lineWidth = 1; g.beginPath(); g.moveTo(xa, yy + lh / 2); g.lineTo(xb, yy + lh / 2); g.stroke(); }
+          g.globalAlpha = inU; };
+        const big = (cx, y) => { const d = 1.6, ku = c01((age - d) / 0.3), stamp = 1 + 0.9 * (1 - ease(ku)), r = o.rank || '–', col = RANKC[r] || PALE;
+          caps(g, L.rank || 'RANK', cx, y - 40, 10, 2.6, PALE, 0.7 * ku);
+          if (ku > 0) { g.save(); g.translate(cx, y); g.scale(stamp, stamp); g.globalAlpha = inU * ku; lit(g, col, 18 + 6 * Math.sin(t * 4)); g.font = FONT('900', 56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(r, 0, 2); unlit(g); g.restore(); }
+          const bu = ease(c01((age - d - 0.35) / 0.3));
+          if (o.newBest) caps(g, L.newBest || 'NEW BEST', cx, y + 42, 11, 2.6, GOLDHI, bu * (0.75 + 0.25 * Math.sin(t * 6)));
+          else if (o.best) caps(g, (L.best || 'BEST {r}').replace('{r}', o.best), cx, y + 42, 10, 2.4, PALE, 0.7 * bu); };
+        const foot = (cx, y) => { const fu = c01((age - 1.2) / 0.4); caps(g, L.go || 'Tap to continue', cx, y, 11, 2.2, '#FFFFFF', fu * (0.55 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2)))); };
+        if (!wide) { head(dw / 2, 30); medals(dw / 2, 98); rows(26, dw - 26, 148, 27); g.strokeStyle = rgba(GOLD, 0.25); g.beginPath(); g.moveTo(40, 286); g.lineTo(dw - 40, 286); g.stroke(); big(dw / 2, 344); foot(dw / 2, dh - 20); }
+        else { head(150, 30); medals(150, 104); big(150, 190); g.strokeStyle = rgba(GOLD, 0.22); g.beginPath(); g.moveTo(300, 26); g.lineTo(300, dh - 26); g.stroke(); rows(322, dw - 26, 44, 30); foot(430, dh - 22); }
+        g.restore();
+      }
+      return { reticle, nine, breath, edge, chant, look, lids, hurt, tapMark, streak, grab, card, GOLD, AMBER, RED, PALE };
     })();
     /* ================================================================ THE GAME'S SCORE (v32.0; the plan's 9.3.8 and 9.3.8c)
        Chad, 14 Dec 2026 (R29): "The music, voicelines, sound effects, climax music, etc all needs to be well thought

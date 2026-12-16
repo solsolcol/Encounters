@@ -50,7 +50,7 @@ const look = () => p.evaluate(() => {
   const scr = (pt) => { if (!pt) return null; const v = [pt[0] - e[0], pt[1] - e[1], pt[2] - e[2]], z = v[0] * f[0] + v[1] * f[1] + v[2] * f[2]; if (z < 0.1) return null;
     return [((v[0] * rt[0] + v[1] * rt[1] + v[2] * rt[2]) / (z * tn * asp) * 0.5 + 0.5) * innerWidth, (-(v[0] * u[0] + v[1] * u[1] + v[2] * u[2]) / (z * tn) * 0.5 + 0.5) * innerHeight]; };
   return { on: r.on, t: r.t, held: r.held, hold: r.holdAt, breath: g.breath, down: g.down, clears: g.clears, hits: g.hits, through: g.through, misses: g.misses, taps: g.taps, s: g.s, wave: g.wave,
-           stg: g.stg, nerve: g.nerve, broken: g.broken, chant: g.chant, look: g.look, failed: g.failed, ranks: g.ranks, perfects: g.perfects, phase: i.phase,
+           stg: g.stg, nerve: g.nerve, broken: g.broken, chant: g.chant, look: g.look, failed: g.failed, ranks: g.ranks, perfects: g.perfects, phase: i.phase, grab: g.grab, streak: g.streak,
            sanity: E.stats && typeof E.stats === 'object' ? E.stats.sanity : null, state: E.getState(),
            score: E.stage.dbg.rails.score ? (() => { const q = E.stage.dbg.rails.score(), w = q.want || {}; return { on: q.on.map(n => n.slice(4)).sort().join(' '), want: Object.keys(w).filter(k => w[k] > 0.002).map(k => k.slice(4) + (w[k] < 1 ? ':' + w[k] : '')).join(' ') }; })() : null,
            ghosts: g.ghosts.map(q => ({ kind: q[0], st: q[1], gap: q[2], ring: q[7], in: q[8], id: q[9], xy: scr(q[6]) })) }; });
@@ -103,6 +103,12 @@ for (let n = 0; n < 60000 && S.on; n++) {
     R.lowNerve = null;
     R.st0 = { t: S.t, clears: S.clears, hits: S.hits, through: S.through, misses: S.misses, sanity: S.sanity, nerve: S.nerve, broken: S.broken };
     R.lastStg = S.stg; say({ t: +S.t.toFixed(2), stretch: S.stg, s: S.s, nerve: S.nerve, broken: S.broken, ranks: S.ranks }); }
+  /* (R97) SEIZED BY A SOLDIER: a reaction late, he taps as fast as a thumb does (about six a second of the WALL's clock: the
+     hold is timed on the wall, the game's clock slowed under it), anywhere on the screen, until the hold breaks or lands */
+  if (S.grab) { const [k, w] = S.grab; if (w >= REACT && w - (R.grabW == null || R.grabW > w ? -9 : R.grabW) >= 0.17) { await down(1, 195, 470); await up(1); R.grabW = w; R.mash = (R.mash || 0) + 1; }
+    if (!R.inGrab) { R.inGrab = true; R.grabs = (R.grabs || 0) + 1; say({ t: +S.t.toFixed(2), seized: true }); }
+    S = await look(); continue; }
+  if (R.inGrab) { R.inGrab = false; R.grabW = null; say({ t: +S.t.toFixed(2), seized: false, clears: S.clears, hits: S.hits }); }
   /* CHANT ALOUD, as soon as it is full and something is coming (its key: C) */
   if (S.chant >= 1 && (open.length >= 3 || (open.length >= 2 && S.nerve < 0.5))) { await p.keyboard.press('KeyC'); R.chants = (R.chants || 0) + 1; say({ t: +S.t.toFixed(2), chant: true, open: open.length }); S = await look(); continue; }
   /* THE TREE LOOKS: its ring is seen a reaction late; then his eyes go down and stay down until it has looked away */
@@ -134,13 +140,16 @@ if (holding) await up(2);
 R.t1 = S.t;
 const took = R.answers.map(a => a.took).sort((a, b) => a - b), med = took.length ? took[took.length >> 1] : null;
 await p.screenshot({ path: `${OUT}/end.png` });
+/* (R97: the way back's results card: read, then a tap goes on, as a player's) */
+const card = await p.waitForFunction(() => { try { const c = window.__enc.stage.info().story.rails.card; return c != null && c > 1.6; } catch { return false; } }, null, { timeout: 60000, polling: 200 }).then(() => true, () => false);
+if (card) { await p.screenshot({ path: `${OUT}/card.png` }); await down(1, 195, 420); await up(1); say({ card: true }); }
 const film = await p.waitForFunction(() => { const E = window.__enc; return E.getState() === 'cine' || E.stage.info().phase === 'turn'; }, null, { timeout: 120000, polling: 100 }).then(() => true, () => false);
 say({ music: { looks: R.looks || 0, wanted: R.wanted || {}, looksWithNothingSounding: R.silent || 0 } });
 /* WHAT WAS SAID (R35): the game's whole voice log, [seconds of the game's clock, the line's key], kept beside the run for
    tools/probes/e5c4said.py (who spoke, how often, the longest stretch with nobody speaking) */
 { const vo = await p.evaluate(() => { const v = window.__enc.stage.dbg.rails.voice; return v ? v(true) : null; }).catch(() => null);
   if (vo) { fs.writeFileSync(`${OUT}/voice.json`, JSON.stringify({ t0: R.t0, t1: R.t1, n: vo.n, log: vo.log })); say({ voice: { said: vo.n, logged: vo.log.length } }); } }
-say({ run: { react: REACT, only: ONLY || 'all', seconds: +(R.t1 - R.t0).toFixed(1), cleared: S.clears, hit: S.hits, hitBy: R.byKind, through: S.through, misses: S.misses, taps: S.taps, sanity: S.sanity,
+say({ run: { react: REACT, only: ONLY || 'all', seconds: +(R.t1 - R.t0).toFixed(1), cleared: S.clears, hit: S.hits, hitBy: R.byKind, seized: R.grabs || 0, mashed: R.mash || 0, through: S.through, misses: S.misses, taps: S.taps, sanity: S.sanity,
              stretch: S.stg, nerve: S.nerve, stopped: S.broken, ranks: S.ranks, perfects: S.perfects, chants: R.chants || 0, failed: S.failed || '',
              farTaps: R.farTaps || 0, eyesDown: { times: R.holds, seconds: +R.heldFor.toFixed(1) }, answers: R.answers.length, medianAnswer: med, slowest: took.length ? took[took.length - 1] : null, film } });
 console.log('ERRORS', errs.length, errs.slice(0, 8));

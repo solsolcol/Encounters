@@ -385,5 +385,41 @@
   "family": "loop",
   "where": "the lady in red's figure, while she stands on the road: the old slow tune",
   "prompt": "A woman humming a slow old lullaby, solo voice, close and dry, slightly off-key, no instruments"
+ },
+ {
+  "name": "u54dpoc",
+  "secs": 1.8,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a pocong cleared (R97): its cloth collapses empty",
+  "prompt": "A muffled choking human gasp cut short inside thick cloth, then a heavy cloth bundle collapsing empty and slumping onto a road with a soft dull thud, close, no music"
+ },
+ {
+  "name": "u54dsol",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a headless soldier cleared (R97): he crumbles to ash",
+  "prompt": "A hollow distant man's groan echoing from nowhere, then dry crackling and crumbling like charred wood and ash falling apart and sifting to the ground, close, no music"
+ },
+ {
+  "name": "u54dpon",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the pontianak broken (R97): her hair burns off",
+  "prompt": "A woman's piercing agonised shriek as fire suddenly roars up and crackles, the shriek breaking and fading as the flames hiss out, outdoors at night, no music"
+ },
+ {
+  "name": "u54dlady",
+  "secs": 2.4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the lady in red broken (R97): she goes up in red smoke",
+  "prompt": "A woman's long anguished wail rising upward and thinning away into a rushing swirl of smoke, echoing outdoors at night, no music"
  }
 ]

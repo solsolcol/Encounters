@@ -14,6 +14,7 @@
     'u54broad', 'u54btree', 'u54bhill', 'u54bvillage', 'u54mfpoc', 'u54mfsol', 'u54mflady', 'u54mlow', 'u54mstr',
     'u54mdrum', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell',
     'u54msting', 'u54mlift', 'u54mfall', 'u54mrank', 'u54mchantup',
+    'u54dpoc', 'u54dsol', 'u54dpon', 'u54dlady',
     /* (R91, 16 Dec 2026, Chad: "for the long walk to the hospital, the entire part is silent with no background music": the walk in's
        bed was made on 15 Dec and its name never written here, so the play's beds (c_play.js bedsTick, want.min) held it at 0) */
     'u54min',

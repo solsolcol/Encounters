@@ -517,5 +517,33 @@
   "loop": true,
   "where": "the walk in (the plan's M2 \"the road\"): two slow notes, D then A, over low strings, patient; the play's bed from the village to the fence (c_play.js bedsTick, want.min)",
   "why": "take c (R91, 16 Dec 2026, Chad: \"Add an eerie or creepy background music\": takes c to e asked eerie and creepy): a phone plays 52 % of it as it came, 0 % under 120 Hz, its seconds within 11 dB (it swells and falls back every 13 s or so, as asked), no hole but its first and last second; d came silent for its first 10 s and 55 % under 120 Hz, e 62 % under 120 Hz and over full scale. A loop of 50.62 s (its join, end to start as the engine plays it, measured clean: the sample-to-sample change at the join 1.44 times its neighbourhood's median, under the 2.00 found inside the loop), a phone plays it at -21.5 dBFS. The first pick (take b, two slow notes, patient) was made 15 Dec and never heard in the game: its name was missing from the chapter's list of sounds (a_sounds.js U54_SOUNDS), so the walk in was silent"
+ },
+ "u54dpoc": {
+  "kind": "fx",
+  "take": "u54dpoc_a",
+  "where": "a pocong cleared (R97): its cloth collapses empty",
+  "hit": 0.53,
+  "why": "a: 97 % where a phone plays, loudest 50 ms -16.8 dBFS (others, phone/loudest: b 0.85/-17.0)"
+ },
+ "u54dsol": {
+  "kind": "fx",
+  "take": "u54dsol_a",
+  "where": "a headless soldier cleared (R97): he crumbles to ash",
+  "hit": 0.25,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -20.6 dBFS (others, phone/loudest: b 0.99/-26.4)"
+ },
+ "u54dpon": {
+  "kind": "fx",
+  "take": "u54dpon_b",
+  "where": "the pontianak broken (R97): her hair burns off",
+  "hit": 0.17,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -6.4 dBFS (others, phone/loudest: a 1.00/-17.0)"
+ },
+ "u54dlady": {
+  "kind": "fx",
+  "take": "u54dlady_a",
+  "where": "the lady in red broken (R97): she goes up in red smoke",
+  "hit": 0.51,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -7.1 dBFS (others, phone/loudest: b 1.00/-21.2)"
  }
 }

@@ -21478,6 +21478,10 @@ const STING_SAMPLE = {
   u54mtree1: ['u54mtree1', 1],      // stem, 34.41 s, cue ~1: THE TREE'S PIECE, the fight's first part: heavy and slow (a loop)
   u54mtree2: ['u54mtree2', 1],      // stem, 33.74 s, cue ~1: the tree's piece, the fight's second part: the full weight (a loop)
   u54pcry: ['u54pcry', 1],          // fx, 1.69 s, cue ~0.8: the pontianak dives; its hit at 0.16 s
+  u54dpoc: ['u54dpoc', 1],          // fx, 1.76 s, cue ~0.9: a pocong cleared (R97): its cloth collapses empty; its hit at 0.53 s
+  u54dsol: ['u54dsol', 1],          // fx, 2.00 s, cue ~0.9: a headless soldier cleared (R97): he crumbles to ash; its hit at 0.25 s
+  u54dpon: ['u54dpon', 1],          // fx, 2.20 s, cue ~0.9: the pontianak broken (R97): her hair burns off; its hit at 0.17 s
+  u54dlady: ['u54dlady', 1],        // fx, 2.40 s, cue ~0.9: the lady in red broken (R97): she goes up in red smoke; its hit at 0.51 s
   u54plaugh: ['u54plaugh', 1],      // fx, 1.81 s, cue ~0.8: the pontianak near (soft when near, as the stories say); its hit at 0.49 s
   u54pochop: ['u54pochop', 1],      // fx, 0.53 s, cue ~0.8: a pocong's hop; its hit at 0.01 s
   u54pocland: ['u54pocland', 1],    // fx, 0.77 s, cue ~0.8: a pocong falls from a crown or its cord; its hit at 0.17 s

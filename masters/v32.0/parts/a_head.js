@@ -281,6 +281,12 @@
       rgSteady: 'They chant with you. You steady.',
       rgChantNot: 'Not yet. Clear more of them and it fills.',
       rgRank: 'ROAD CLEARED · {r}',
+      /* (R97, 16 Dec 2026, his ticks: a miss's word where the finger came down; a soldier's hold, for a finger and for a mouse; the
+         hold broken; the streak's plate and what it pays from the third; the way back's results card, its rows and how to go on) */
+      rgMiss: 'MISS', rgGrabTap: 'TAP FAST TO BREAK FREE', rgGrabKey: 'CLICK FAST TO BREAK FREE', rgFree: 'BROKE FREE',
+      rgRow: 'IN A ROW', rgRowChant: 'CHANT FILLS FASTER',
+      rgCardTitle: 'THE WAY BACK', rgCardRows: ['Ghosts cleared', 'Perfect', 'Breaths that landed', 'Times you were hit', 'Still walking'], rgCardOf: '{n} of 9',
+      rgCardRank: 'RANK', rgCardBest: 'BEST {r}', rgCardNew: 'NEW BEST', rgCardGo: 'Tap to continue', rgCardGoKey: 'Click or press Enter to continue', rgCardBtn: 'CONTINUE',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
       /* under the tree (the plan's 9.3.4): its hold on Ryan, and its smoke crawling along the ground */
