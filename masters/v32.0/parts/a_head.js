@@ -159,7 +159,12 @@
     ghost: null,
     fireLight: null,
     daylight: ROAD,
-    render: { freePictures: true },
+    /* (R68, 16 Dec 2026: "This treeline graphic at the back, when walking ahead, this treeline gradually draws in a very
+       distracting way. Isnt there a better way? Same for when walking back, the hawker center building starts drawing in":
+       the lens drew to 160 m and the road is 305 m long, so the far bands of trees and the hawker centre were cut by the far
+       plane, the cut moving as he walked. The lens draws 400 m here (the engine's ninetieth seam): the whole road and both
+       its ends, every band whole; his flat, 300 m out, is never drawn from the road (worldTick shows one place at a time)) */
+    render: { freePictures: true, far: 400 },
     /* HIS TORCH (the plan's 7 and 9): its light only, no hand of his drawn (R17); on as play begins, his to switch (F or
        its button). The rule of the walk back reads it: a look held in the branches counts in half the time with it on */
     /* (14 Dec 2026, CP3.4: at the engine's own fall-off (1.6) and 22 the torch read 44 on a face 0.65 m off and burnt it
@@ -255,7 +260,9 @@
       rgLine: 'Cleared: {n}. Hit: {h}. Still walking behind you: {w} of 9. Rank {r}.',
       /* its instructions (the plan's 9.3.7), START under them; a phone's line and a desktop's */
       rgTitle: 'CHANT. BLOW. KEEP MOVING.',
-      rgBrief: '1. You keep walking without pressing anything, and your eyes turn to whatever is coming. Tap a ghost, near or far, to blow the golden breath at it.\n2. When its ring turns red, it is about to reach you. Clear it, or hold EYES DOWN: nothing can touch you while your eyes are down.\n3. With your eyes down, your chant gives your breath back.\n4. Some go for the nine behind you. Whatever reaches them, or gets past you, costs them their nerve.',
+      /* (R70, 16 Dec 2026: "Cant you make this game instructions more direct and concise while reading naturally?": four
+         points of 86 words cut to 55; the input is the device's own line under them, so "tap" is never said to a mouse) */
+      rgBrief: '1. You walk on your own. Blow your golden breath at each ghost before it reaches you.\n2. A red ring means it is about to reach you. Blow first, or hold EYES DOWN to stay safe.\n3. While your eyes are down, chanting refills your breath.\n4. Protect the nine behind you. A ghost that reaches them, or gets past you, frightens them.',
       /* (R38 to R40: what one of the nine calls out as something comes for them from behind or from the road) */
       rgBehind: 'Behind us!', rgFlank: 'They are going for your people!', rgWho: 'Who is that at the back?',
       /* (R41: the words the game's own HUD is drawn with: the plate over the nine's flames; under the chant's gauge) */

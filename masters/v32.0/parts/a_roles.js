@@ -16,19 +16,25 @@
        uncle's and Desmond's arms out behind them like wings; arms folded sank the women's forearms into their bellies; hands
        in the pockets read as a man with his hands in his back pockets, from the front and the side. All seven rest so now;
        Relax_Stand stays in the files, the other three were taken out of them) */
-    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
+    /* (R66, 16 Dec 2026: "why does every person have their arms behind their back, they all look like soldiers standing like
+       that? Have some variations, some have arms behind their back, some are just standing normally ... throughout". Seven
+       of nine stood in the same hands-in-back-pockets take. Now three keep it (Desmond, Uncle Benny, Mei Ling), five stand
+       with their arms down (Ryan in his Idle_4, Auntie Lily and Auntie Rose in Idle_3, as Ravi and Mala always have), and
+       Jason looks about him in his own Long_Breathe_and_Look_Around (the take he listens in, its arms within 2 cm of his own: people/RECORD.md). Each
+       one's arms in its take read again against its own body before this went live (tools/probes/e5c3arms.mjs RUN=lab)) */
+    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
-    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
+    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
-    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     desmond: { key: 'p54desmond', full: 'p53desmondh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
     /* (15 Dec 2026, CP3.5, his R56: the three made new, each Meshy's model once with Meshy's own takes on its own rig; their
        stand-ins (Mr Koh, Grace, Jun of other chapters) gone the day they landed. Each stand picked from four by how far the
        arms hang from the body, people/RECORD.md §8) */
     benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
-    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
     mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }

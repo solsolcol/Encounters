@@ -169,7 +169,11 @@
          cut in half; build 73's, straight in front of him: the lens turned its back on the city and saw a blank parapet. He sits
          facing along the balcony (+x), the city off his right (+z): from in front of him on the room's side, looking back at him
          and out, his face three-quarter and the railing and the city behind him) */
-      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.36, S[1] - 0.6], [S[0] - 0.25, 0.98, S[1] + 0.75], { cut: true, fp: 58, fd: 48 }));
+      /* (R65, 16 Dec 2026: "Ryan's hands also clips through his thighs when seated down". His sitting take is Meshy's own and
+         sinks both hands 11 to 12 cm into his thighs (people/RECORD.md), and no code bends a hand (R35 to R37 of episode 5
+         chapter 1): the shot is fitted to the take (R17). From his seated eye's height, a longer lens on his face and
+         shoulders with the city behind: the frame's foot 4 degrees above his hands on a phone, 7 on a desktop) */
+      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.25, S[1] - 0.6], [S[0] - 0.1, 1.05, S[1] + 0.45], { cut: true, fp: 38, fd: 32 }));
       /* THE POUR IS HIS OWN, through his eyes: standing over Ryan at his left front and looking down on his head, the dipper
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
       /* (build 74's picture: from 0.4 m the vessel filled the frame and his head was a sliver at its corner. A step back, the bowl
@@ -186,9 +190,11 @@
       keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 1.0, 1.24, S[1] + 0.52], pourAt, { cut: true, fp: 46, fd: 37 }));
       keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.8, 1.2, S[1] + 0.44], pourAt, { fp: 40, fd: 32 }));
       /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
-      const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
+      /* (R65: from where the Brother stands, looking down on a seated man, a 52-degree lens took in his lap and both hands in it:
+         a longer lens now, aimed a little above his head, the frame's foot clear of his hands) */
+      const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45], brotherF = headOfN('ryan', 0.1);
       for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
-        keys.push(/^ry54/.test(key) ? keyAt(T[key] - 0.1, 'his face', face, ryanF, { cut: true, fp: 42, fd: 35 }) : keyAt(T[key] - 0.1, 'the brother', brother, ryanF, { cut: true, fp: 52, fd: 44 }));
+        keys.push(/^ry54/.test(key) ? keyAt(T[key] - 0.1, 'his face', face, ryanF, { cut: true, fp: 42, fd: 35 }) : keyAt(T[key] - 0.1, 'the brother', brother, brotherF, { cut: true, fp: 38, fd: 32 }));
       /* later: the door again (they go), then the light on the balcony for his last thoughts; D's later is the late light */
       if (T.later != null) {
         if (k === 'D') { keys.push(keyAt(T.later, 'late light', [HX + 1.1, EYE, 0.6], [S[0], 0.7, S[1]], { cut: true, fp: 58, fd: 48 })); }
@@ -208,6 +214,38 @@
       if (away) { if (kit.torchIsOn()) { kit.torchOn(false); torchAway = true; } }
       else if (torchAway) { torchAway = false; kit.torchOn(true); }
     }
+    /* THROUGH THE DOORWAY (R65, 16 Dec 2026: "At the ending cutscene, back at the house, ryan clips through the wall when
+       entering the house". Each walked a straight line from the corridor to his place in the room, and Ryan's (and Uncle
+       Benny's, and Auntie Rose's) went through the wall beside the door, the opening x HX-4.2..-3.4. Now each comes to the
+       opening's front, inside its jambs (x HX-3.9..-3.7, z -2.95), through its middle (HX-3.8, -2.25), then to his place;
+       one after another, the nearest the door first, 0.8 s apart, at a walk (0.9 m/s on average); and out the same way) */
+    const DOORIN = [HX - 3.8, -2.25], doorOut = (x, z) => [Math.max(HX - 3.9, Math.min(HX - 3.7, x)), Math.max(z, -2.95)];
+    const pathIn = (n) => { const a = MORNAT.door[n], b = MORNAT.inside[n]; return [[a[0], a[1]], doorOut(a[0], a[1]), DOORIN, [b[0], b[1]]]; };
+    const pathOut = (n) => { const a = MORNAT.inside[n], q = MORNAT.door[n], e = [q[0], q[1] - 0.6]; return [[a[0], a[1]], DOORIN, doorOut(e[0], -3), e]; };
+    const pathLen = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
+    /* the order they go in: the nearest the opening first, so nobody walks through another still standing */
+    const doorOrder = (names) => names.slice().sort((x, y) => pathLen(pathIn(x).slice(0, 2)) - pathLen(pathIn(y).slice(0, 2)));
+    /* A PERSON WALKED BY A FILM'S CLOCK ALONG A PATH OF POINTS: eased at both ends over its whole length, heading the way it
+       goes through a 0.3 m chord (a corner is a turn, never a snap), the take's time read from the ground covered (walkF's
+       way), turned to `ryEnd` once there, standing at `ry0` before */
+    function walkPathF(P, pts, t0, t1, t, ryEnd, ry0) {
+      if (!P) return;
+      const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = cum[cum.length - 1], k = smo(c01((t - t0) / Math.max(0.1, t1 - t0))), d = L * k;
+      const at = (dd) => { dd = Math.max(0, Math.min(L, dd)); let i = 1; while (i < pts.length - 1 && cum[i] < dd) i++;
+        const u = (dd - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]); return [lp(pts[i - 1][0], pts[i][0], u), lp(pts[i - 1][1], pts[i][1], u)]; };
+      const [x, z] = at(d), c0 = Math.max(0, Math.min(L - 0.3, d - 0.15)), q0 = at(c0), q1 = at(c0 + 0.3), hd = Math.atan2(q1[0] - q0[0], q1[1] - q0[1]);
+      const mv = t > t0 && t < t1 ? Math.min(1, 3 * Math.sin(Math.PI * c01((t - t0) / (t1 - t0)))) : 0;
+      let ry = hd;
+      if (t <= t0 && ry0 != null) ry = ry0;
+      else if (t >= t1 && ryEnd != null) ry = hd + angTo(hd, ryEnd) * smo(c01((t - t1) / 0.6));
+      else if (t < t0 + 0.4 && ry0 != null) ry = ry0 + angTo(ry0, hd) * smo(c01((t - t0) / 0.4));
+      const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
+      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      if (P.acts && tk && P.acts[tk] && P.acts[rest] && mv > 0.001) pose(P, tk, d / pace, true, rest, 1 - mv, t % 4);
+      else if (P.acts && P.acts[rest]) pose(P, rest, t, true);
+    }
+    const DOOR_GAP = 0.8, DOOR_V = 0.9;
     function morningFrame(k, T, t) {
       morningTorch(true);
       /* (the bowl is taken from his altar out to Ryan: build 78's pour had it still full on the altar behind him) */
@@ -216,21 +254,25 @@
       MRN.flame.scale.set(0.02, 0.042 * (1 + 0.1 * Math.sin(t * 17.3) + 0.05 * Math.sin(t * 31.7)), 1);
       const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;
       for (const n of NINE) if (!atDoor.includes(n)) hideF(cast[n]);
-      /* the front door open from the morning's first frame until they have gone (later + 4); the glass slid open on the balcony */
-      const doorOpen = t < (k === 'D' ? later : later + 4.0) ? 1 : 0;
+      /* the front door open from the morning's first frame until they have gone; the glass slid open on the balcony. (R65: it
+         shut at later + 4, inside the shot that watches them go and with the last of them still in the doorway: now on the
+         cut to the glass, at later + 5, a shot that cannot see it (v24.12)) */
+      const doorOpen = t < (k === 'D' ? later : later + 5.05) ? 1 : 0;
       if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = -95 * DEG * doorOpen;
       if (things.hisDoorSolid) things.hisDoorSolid.position.y = doorOpen ? -5 : 1.05;
       if (things.balconySlide) things.balconySlide.position.x = t >= T.balcony - 0.2 ? -0.72 : 0;
       /* "Come in" (the line that says it, or two seconds before the altar): the door group walks a step inside */
       const comeIn = T[{ A: 'zv54A7', B: 'zv54B6', C: 'zv54C6', D: 'zv54D5' }[k]];
       const tIn = comeIn != null ? comeIn + 1.2 : T.altar - 3;
-      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return;
+      const order = doorOrder(atDoor);
+      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return; const j = order.indexOf(n);
         if (n === 'ryan' && onBalc) { const S = MORNAT.stool; standF(P, S[0], S[1], S[2], t, (ROLES.ryan.use && ROLES.ryan.use.sit) || 'Chair_Sit_Idle_M'); if (P.group) P.group.position.y = -0.05; return; }
         if (onBalc && MORNAT.watch[n]) { const q = MORNAT.watch[n]; standF(P, q[0], q[1], q[2], t + i * 0.3); return; }
-        if (t >= later && k !== 'D') { /* (later: they go out of the door) */ const a = MORNAT.inside[n], b = MORNAT.door[n]; walkF(P, [a[0], a[1]], [b[0], b[1] - 0.6], later + 0.6 + 0.3 * i, later + 3.6 + 0.3 * i, t, Math.PI, a[2]); return; }
-        const a = MORNAT.door[n], b = MORNAT.inside[n];
-        if (t < tIn + 0.3 * i) standF(P, a[0], a[1], a[2], t + i * 0.4);
-        else walkF(P, [a[0], a[1]], [b[0], b[1]], tIn + 0.3 * i, tIn + 2.4 + 0.3 * i, t, b[2], a[2]); });
+        if (t >= later && k !== 'D') { /* (later: they go out of the door, the first in the first out) */ const a = MORNAT.inside[n], po = pathOut(n), t0 = later + 0.6 + DOOR_GAP * j;
+          if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4); else walkPathF(P, po, t0, t0 + Math.max(1.6, pathLen(po) / DOOR_V), t, Math.PI, a[2]); return; }
+        const a = MORNAT.door[n], b = MORNAT.inside[n], pi = pathIn(n), t0 = tIn + DOOR_GAP * j;
+        if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4);
+        else walkPathF(P, pi, t0, t0 + Math.max(1.6, pathLen(pi) / DOOR_V), t, b[2], a[2]); });
       morningPour(k, T, t);
     }
     /* his crown: where the head bone is and the way its own up points (the doze take bows him), 0.17 m along it */

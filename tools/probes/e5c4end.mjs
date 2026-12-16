@@ -9,6 +9,9 @@ import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const K = process.env.END || 'B', OUT = process.env.OUT || '/tmp/e5c4end' + K; fs.mkdirSync(OUT, { recursive: true });
 const PHONE = !!process.env.PHONE;
+/* (16 Dec 2026, R65: BEATS='[["name", "mark", secs], ...]' photographs those moments instead of the ending's own list: the
+   morning's walk through the door, the balcony, the Brother's look) */
+const BEATS_ENV = process.env.BEATS ? JSON.parse(process.env.BEATS) : null;
 /* each ending's beats: [picture, the clock's mark, seconds after it] */
 const BEATS = {
   B: [['01-under-the-tree', 0, 1.2], ['02-round-him', 'go', 2.3], ['03-his-face-chant', 'chant', 1.2], ['04-the-breath', 'blow', 0.45], ['05-brother', 'ry54B1', 0.8],
@@ -51,7 +54,7 @@ await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc
    moment (every passed track laid, a film here a pure function of its clock, v6.4), four drawn frames, then the picture;
    the next beat sought from there; let go after the last so the film plays on to its card) */
 const frames = async (n) => { await p.evaluate((n) => { window.__fc = 0; const f = () => { window.__fc++; if (window.__fc < n) requestAnimationFrame(f); }; requestAnimationFrame(f); }, n); await p.waitForFunction((n) => window.__fc >= n, n, { timeout: 300000, polling: 100 }); };
-for (const [name, mark, off] of BEATS[K]) { const t = (mark === 0 ? 0 : CK[mark]) + off; if (!(t >= 0)) { log('no mark', mark); continue; }
+for (const [name, mark, off] of (BEATS_ENV || BEATS[K])) { const t = (mark === 0 ? 0 : CK[mark]) + off; if (!(t >= 0)) { log('no mark', mark); continue; }
   if (await p.evaluate(() => window.__enc.getState()) !== 'cine') break;
   await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(4); await sleep(400); await shot(name); }
 await p.evaluate(() => window.__enc.cine.resume()).catch(() => {});

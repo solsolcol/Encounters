@@ -619,6 +619,14 @@ K.renderSeam = await p.evaluate(() => {
       && f(none, true, 3) === 2 && f(null, true, 3) === 2 && f(none, true, 1.5) === 1.5 && f(fx, false, 3) === 2 && f(none, false, 1) === 1
       && E.renderer.getPixelRatio() === f(fx, false, devicePixelRatio);
 }).catch(() => false);
+/* v32.0 (R68 of episode 5 chapter 4) · HOW FAR THE LENS DRAWS (the ninetieth seam) — a chapter's `render.far` is the
+   camera's far plane; a chapter that declares none (the fixture: its `render` holds only a phone's ratio) keeps 160, exactly
+   as always. The function both ways, and this page's camera at what it gives the fixture */
+K.farSeam = await p.evaluate(() => {
+  const E = window.__enc, f = E.farFor, fx = window.__CHAPTERS__.chtest;
+  return typeof f === 'function' && !!(fx && fx.render && fx.render.far == null) && f(fx) === 160 && f(null) === 160 && f({}) === 160
+      && f({ render: {} }) === 160 && f({ render: { far: 0 } }) === 160 && f({ render: { far: 400 } }) === 400 && E.camera.far === 160;
+}).catch(() => false);
 /* v31.0 (R58) · A CHAPTER'S OWN MIX (the eighty-seventh seam) — a chapter that declares no `mix` has the game's duck under a
    voice (0.40) and no limiter laid between the master and the speakers; one that declares `mix: { duck, limit }` has its
    own duck and the limiter (the compressor at -2 dBFS after MIX_LIM_PRE, 0.877); taken away again, both are as they were.

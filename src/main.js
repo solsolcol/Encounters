@@ -842,9 +842,20 @@ function pixelRatioFor(ch, low = LOW, dpr = devicePixelRatio) {
   const want = ch && ch.render && ch.render.phoneRatio > 0 ? ch.render.phoneRatio : 0;
   return Math.min(dpr, low ? (want || PHONE_RATIO) : 2);
 }
+/* v32.0 · HOW FAR THE LENS DRAWS (the ninetieth seam; R68 of episode 5 chapter 4, Chad, 16 Dec 2026: "This treeline
+   graphic at the back, when walking ahead, this treeline gradually draws in a very distracting way. Isnt there a better way?
+   Same for when walking back, the hawker center building starts drawing in a very distracting way"). The lens draws to
+   160 m (v8.9: a set fits inside it), and a long band of trees or a building past that was cut by the far plane, the cut
+   moving with him as he walked. A chapter whose world is longer than that (a road of 305 m seen from end to end) declares
+   `render: { far }` and the lens draws that far; absent, exactly 160 as always. Applied as the camera is made and on every
+   change of chapter (applyRender). `farFor` is a pure function the fixture proves both ways */
+const CAM_FAR = 160;
+function farFor(ch) { const f = ch && ch.render && ch.render.far; return f > 0 ? f : CAM_FAR; }
 function applyRender() {
   const r = pixelRatioFor(CH);
   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
+  const far = farFor(CH);
+  if (camera.far !== far) { camera.far = far; camera.updateProjectionMatrix(); }
 }
 const canvas = document.getElementById('scene');
 /* (v26.1: smooth edges on a phone too, Chad's pick of 12 Nov 2026: a phone had no anti-aliasing, so every edge of a body,
@@ -1093,7 +1104,7 @@ let skyClouds = 0;                         // read by the frame, for the drift
    plane is 8 cm: a macro shot cannot be taken by pushing this lens in, it
    puts the subject through the near plane (ch1's leaf was sliced away). */
 const CAM_FOV = 72;
-const camera = new THREE.PerspectiveCamera(CAM_FOV, innerWidth / innerHeight, 0.08, 160);
+const camera = new THREE.PerspectiveCamera(CAM_FOV, innerWidth / innerHeight, 0.08, farFor(CH));
 const yaw = new THREE.Object3D();      // horizontal rotation
 const pitch = new THREE.Object3D();    // vertical rotation
 yaw.add(pitch); pitch.add(camera);
@@ -24963,6 +24974,8 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                     read is a number nobody checks. */
                  get renderer() { return renderer; }, get scene() { return scene; },
                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
+                 /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
+                 farFor,
                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again

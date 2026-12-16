@@ -216,12 +216,20 @@
        that would bring one onto him waits. On wall time (v7.1). A film never asks this: it is moved only in play */
     const FOL = [];
     const FOL_GAP = 2.3, FOL_HALF = 0.2, FOL_REACH = FOL_HALF + 0.14 + 0.06, FOL_ACC = 2.0, FOL_DEC = 1.8;
+    /* (R69, 16 Dec 2026, his picture of the line far behind him on the footpath: "When walking ahead normally, everyone else
+       walks too slow and gets left behind. Match the walking speed properly and ease the speed where ever needed. So people
+       dont suddenly just dart around." He walks at 2.55 m/s (the engine's walk); each of them walked no faster than its own
+       take's pace, 0.7 to 1.6. Now each keeps up with HIM: its top speed is how fast he has been leading the line (FOLV.v,
+       eased over 0.4 s, so a stop or a start of his is never a jolt in theirs), a little more to close a gap it has fallen
+       into, never past FOL_TOP; picked up at FOL_ACC and eased into its place at FOL_DEC as before, so nobody overshoots or
+       darts; its walk played as fast as it really moves, up to FOL_TS times, so its feet still keep to the ground) */
+    const FOL_TOP = 2.9, FOL_TS = 2.4, FOLV = { far: null, v: 0 };
     const folSolid = NINE.map(() => solidBox(FOL_HALF * 2, 2.2, FOL_HALF * 2, 0, -5, 0));
     const walkerOf = (P) => FOL.find(F => F.P === P && F.walking) || null;
     function folPace(F) { const tk = F.P.takes54.walk, pc = F.P.pace && F.P.pace[tk]; return pc > 0.3 ? Math.max(0.7, Math.min(1.6, pc)) : 1.15; }
     /* the line as a phase begins: who is where (c_cast.js has just stood them there), and which way it walks */
     function folSet(order, s, dir, skip) {
-      folOff(); FOL.length = 0;
+      folOff(); FOL.length = 0; FOLV.far = null; FOLV.v = 0;
       order.forEach((n, i) => { if (skip && skip.includes(n)) return; const q = lineSpot(i, order.length, s, dir);
         FOL.push({ P: cast[n], name: n, i, s: q.s, d: q.d, v: 0, still: 9, held: false, face: null, stopAt: null, walking: false, sol: folSolid[NINE.indexOf(n)], on: false, sx: 0, sz: 0 }); });
     }
@@ -237,13 +245,19 @@
     function folTick(wdt) {
       if (!FOL.length) return;
       const dt = Math.min(0.1, wdt), dir = lead.dir, px = myX(), pz = myZ();
+      /* how fast he is leading the line: the furthest he has led, per second of wall time (a jump of the line, a new phase
+         or a Continue, is no speed) */
+      const dFar = FOLV.far == null ? 0 : (lead.far - FOLV.far) * dir; FOLV.far = lead.far;
+      const leadNow = wdt > 0 && dFar > 0 && dFar < 3 ? Math.min(FOL_TOP, dFar / wdt) : 0;
+      FOLV.v += (leadNow - FOLV.v) * (1 - Math.exp(-Math.max(0, wdt) / 0.4));
       for (const F of FOL) {
         const P = F.P; if (!P || !P.ready || P.hidden) continue;
         const row = Math.floor(F.i / 2), slot0 = lead.far - dir * (FOL_GAP + row * ROW);
         /* (one who stops at a place goes no further than it: Ryan, under the limb, on the way back) */
         const slot = F.stopAt == null ? slot0 : dir > 0 ? Math.min(slot0, F.stopAt) : Math.max(slot0, F.stopAt);
         const togo = F.held ? 0 : (slot - F.s) * dir, pace = folPace(F);
-        let v = Math.min(pace, Math.sqrt(2 * FOL_DEC * Math.max(0, togo - 0.05)), F.v + FOL_ACC * dt);
+        const top = Math.min(FOL_TOP, pace * FOL_TS, Math.max(pace, FOLV.v + Math.min(0.9, 0.35 * Math.max(0, togo - 0.8))));
+        let v = Math.min(top, Math.sqrt(2 * FOL_DEC * Math.max(0, togo - 0.05)), F.v + FOL_ACC * dt);
         if (togo <= 0.05) v = 0;
         const ns = F.s + dir * v * dt, [nx, nz] = roadPos(ns, F.d);
         /* (a step TOWARD him that would bring this one's solid onto him waits; one away from him never does) */
@@ -254,12 +268,12 @@
         const [x, z] = roadPos(F.s, F.d), want = F.face != null ? F.face : (dir > 0 ? faceIn(F.s) : faceOut(F.s));
         put(P, x, z, P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 5), 0);
         const tk = P.takes54.walk, act = P.acts && P.acts[tk];
-        if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(1.15, v / pace)); }
+        if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(FOL_TS, v / pace)); }
         else if (F.walking && F.still > 0.25) { if (act) act.timeScale = 1; rest(P, 0.4); F.walking = false; }
         folSolidTick(F);
       }
     }
-    function folReset() { folOff(); for (const F of FOL) { const a = F.P && F.P.acts && F.P.acts[F.P.takes54.walk]; if (a) a.timeScale = 1; } FOL.length = 0; }
+    function folReset() { folOff(); for (const F of FOL) { const a = F.P && F.P.acts && F.P.acts[F.P.takes54.walk]; if (a) a.timeScale = 1; } FOL.length = 0; FOLV.far = null; FOLV.v = 0; }
     const folOf = (name) => FOL.find(F => F.name === name) || null;
 
     /* ================================================================ HIS LP PHIBOON AMULET (the plan's 8: "If the player's own

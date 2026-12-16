@@ -574,16 +574,17 @@
             for (let i = 0; i < 40; i++) { const px = r() < 0.5 ? r() * 14 : 242 + r() * 14, py = r() * 256; x.fillStyle = `rgba(${110 + r() * 40},${66 + r() * 26},${36 + r() * 16},${0.3 + r() * 0.4})`; x.fillRect(px, py, 2 + r() * 4, 2 + r() * 5); } return c; };
           const s = HE(112), d = -1.95, R = roadAt(s), p = at3(s, d), tx = R.tx, tz = R.tz, ex = -R.tz, ez = R.tx, hw = 0.4, hd = 0.2, y0 = 0.1, y1 = 1.2;
           const mDoor = night(M({ map: pic(wDoor()), roughness: 0.6, metalness: 0.2 }), 0.7), mSide = night(M({ map: wPic(wPaint('#3e5a45', 54190), 0.5, 0.5), roughness: 0.6, metalness: 0.2 }), 0.7), mPl = night(M({ color: 0x8a877e, roughness: 0.9 }), 0.6);
-          const C = (ks, kd, y) => [p[0] + tx * hw * ks + ex * hd * kd, y, p[2] + tz * hw * ks + ez * hd * kd];
-          quadUV(mDoor, C(1, 1, y0), C(-1, 1, y0), C(-1, 1, y1), C(1, 1, y1));                        // its doors, to the path
-          quad(mSide, C(-1, -1, y0), C(1, -1, y0), C(1, -1, y1), C(-1, -1, y1)); quad(mSide, C(-1, 1, y0), C(-1, -1, y0), C(-1, -1, y1), C(-1, 1, y1)); quad(mSide, C(1, -1, y0), C(1, 1, y0), C(1, 1, y1), C(1, -1, y1));
-          const T = (ks, kd, y) => [p[0] + tx * (hw + 0.03) * ks + ex * (hd + 0.03) * kd, y, p[2] + tz * (hw + 0.03) * ks + ez * (hd + 0.03) * kd];
-          quad(mSide, T(-1, -1, y1 + 0.04), T(-1, 1, y1 + 0.04), T(1, 1, y1 + 0.04), T(1, -1, y1 + 0.04));                                            // the roof, and its four edges
-          quad(mSide, T(1, 1, y1), T(-1, 1, y1), T(-1, 1, y1 + 0.04), T(1, 1, y1 + 0.04)); quad(mSide, T(-1, -1, y1), T(1, -1, y1), T(1, -1, y1 + 0.04), T(-1, -1, y1 + 0.04));
-          quad(mSide, T(-1, 1, y1), T(-1, -1, y1), T(-1, -1, y1 + 0.04), T(-1, 1, y1 + 0.04)); quad(mSide, T(1, -1, y1), T(1, 1, y1), T(1, 1, y1 + 0.04), T(1, -1, y1 + 0.04));
-          const Pq = (ks, kd, y) => [p[0] + tx * (hw + 0.06) * ks + ex * (hd + 0.06) * kd, y, p[2] + tz * (hw + 0.06) * ks + ez * (hd + 0.06) * kd];
-          quad(mPl, Pq(-1, -1, y0), Pq(-1, 1, y0), Pq(1, 1, y0), Pq(1, -1, y0));
-          quad(mPl, Pq(1, 1, 0), Pq(-1, 1, 0), Pq(-1, 1, y0), Pq(1, 1, y0)); quad(mPl, Pq(-1, -1, 0), Pq(1, -1, 0), Pq(1, -1, y0), Pq(-1, -1, y0)); quad(mPl, Pq(-1, 1, 0), Pq(-1, -1, 0), Pq(-1, -1, y0), Pq(-1, 1, y0)); quad(mPl, Pq(1, -1, 0), Pq(1, 1, 0), Pq(1, 1, y0), Pq(1, -1, y0));
+          /* (R67, 16 Dec 2026: "Also what is this incomplete model", his picture of it from the path: every side was a quad turned
+             inward, so from outside a player saw through its doors to the inside of its back. Its body, roof and plinth are
+             closed boxes with rounded edges now (rbox, every face outward), its doors' picture laid on the path side 2 mm proud
+             of the body, inside its rounded edges; the roof sunk 2 mm into the body's top and the plinth's top 1 mm under the
+             body's foot, so no two faces share a plane) */
+          const cabRy = Math.atan2(-tz, tx), cabR = 0.012;
+          rbox(mSide, p[0], (y0 + y1) / 2, p[2], 2 * hw, y1 - y0, 2 * hd, cabR, cabRy);
+          rbox(mSide, p[0], y1 + 0.018, p[2], 2 * (hw + 0.03), 0.04, 2 * (hd + 0.03), 0.008, cabRy);
+          rbox(mPl, p[0], y0 / 2 - 0.001, p[2], 2 * (hw + 0.06), y0, 2 * (hd + 0.06), 0.01, cabRy);
+          const cabD = (ks, y) => [p[0] + tx * (hw - cabR) * ks + ex * (hd + 0.002), y, p[2] + tz * (hw - cabR) * ks + ez * (hd + 0.002)];
+          quadUV(mDoor, cabD(-1, y0 + cabR), cabD(1, y0 + cabR), cabD(1, y1 - cabR), cabD(-1, y1 - cabR));                // its doors, facing the path
           solidBox(0.5, 1.2, 0.9, p[0], 0.6, p[2], Math.atan2(tx, tz)); }
         /* grass gone to tufts along both edges of the path and at the kerb: each a card standing a little off upright,
            lit as the ground is (its normal the ground's), one of the picture's four tufts. EACH CARD IS LAID TWICE, once

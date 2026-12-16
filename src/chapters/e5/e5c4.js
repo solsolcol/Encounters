@@ -678,7 +678,12 @@
     ghost: null,
     fireLight: null,
     daylight: ROAD,
-    render: { freePictures: true },
+    /* (R68, 16 Dec 2026: "This treeline graphic at the back, when walking ahead, this treeline gradually draws in a very
+       distracting way. Isnt there a better way? Same for when walking back, the hawker center building starts drawing in":
+       the lens drew to 160 m and the road is 305 m long, so the far bands of trees and the hawker centre were cut by the far
+       plane, the cut moving as he walked. The lens draws 400 m here (the engine's ninetieth seam): the whole road and both
+       its ends, every band whole; his flat, 300 m out, is never drawn from the road (worldTick shows one place at a time)) */
+    render: { freePictures: true, far: 400 },
     /* HIS TORCH (the plan's 7 and 9): its light only, no hand of his drawn (R17); on as play begins, his to switch (F or
        its button). The rule of the walk back reads it: a look held in the branches counts in half the time with it on */
     /* (14 Dec 2026, CP3.4: at the engine's own fall-off (1.6) and 22 the torch read 44 on a face 0.65 m off and burnt it
@@ -774,7 +779,9 @@
       rgLine: 'Cleared: {n}. Hit: {h}. Still walking behind you: {w} of 9. Rank {r}.',
       /* its instructions (the plan's 9.3.7), START under them; a phone's line and a desktop's */
       rgTitle: 'CHANT. BLOW. KEEP MOVING.',
-      rgBrief: '1. You keep walking without pressing anything, and your eyes turn to whatever is coming. Tap a ghost, near or far, to blow the golden breath at it.\n2. When its ring turns red, it is about to reach you. Clear it, or hold EYES DOWN: nothing can touch you while your eyes are down.\n3. With your eyes down, your chant gives your breath back.\n4. Some go for the nine behind you. Whatever reaches them, or gets past you, costs them their nerve.',
+      /* (R70, 16 Dec 2026: "Cant you make this game instructions more direct and concise while reading naturally?": four
+         points of 86 words cut to 55; the input is the device's own line under them, so "tap" is never said to a mouse) */
+      rgBrief: '1. You walk on your own. Blow your golden breath at each ghost before it reaches you.\n2. A red ring means it is about to reach you. Blow first, or hold EYES DOWN to stay safe.\n3. While your eyes are down, chanting refills your breath.\n4. Protect the nine behind you. A ghost that reaches them, or gets past you, frightens them.',
       /* (R38 to R40: what one of the nine calls out as something comes for them from behind or from the road) */
       rgBehind: 'Behind us!', rgFlank: 'They are going for your people!', rgWho: 'Who is that at the back?',
       /* (R41: the words the game's own HUD is drawn with: the plate over the nine's flames; under the chant's gauge) */
@@ -824,19 +831,25 @@
        uncle's and Desmond's arms out behind them like wings; arms folded sank the women's forearms into their bellies; hands
        in the pockets read as a man with his hands in his back pockets, from the front and the side. All seven rest so now;
        Relax_Stand stays in the files, the other three were taken out of them) */
-    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
+    /* (R66, 16 Dec 2026: "why does every person have their arms behind their back, they all look like soldiers standing like
+       that? Have some variations, some have arms behind their back, some are just standing normally ... throughout". Seven
+       of nine stood in the same hands-in-back-pockets take. Now three keep it (Desmond, Uncle Benny, Mei Ling), five stand
+       with their arms down (Ryan in his Idle_4, Auntie Lily and Auntie Rose in Idle_3, as Ravi and Mala always have), and
+       Jason looks about him in his own Long_Breathe_and_Look_Around (the take he listens in, its arms within 2 cm of his own: people/RECORD.md). Each
+       one's arms in its take read again against its own body before this went live (tools/probes/e5c3arms.mjs RUN=lab)) */
+    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
-    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
+    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
-    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     desmond: { key: 'p54desmond', full: 'p53desmondh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
     /* (15 Dec 2026, CP3.5, his R56: the three made new, each Meshy's model once with Meshy's own takes on its own rig; their
        stand-ins (Mr Koh, Grace, Jun of other chapters) gone the day they landed. Each stand picked from four by how far the
        arms hang from the body, people/RECORD.md §8) */
     benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
-    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
     mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
@@ -5413,16 +5426,17 @@
             for (let i = 0; i < 40; i++) { const px = r() < 0.5 ? r() * 14 : 242 + r() * 14, py = r() * 256; x.fillStyle = `rgba(${110 + r() * 40},${66 + r() * 26},${36 + r() * 16},${0.3 + r() * 0.4})`; x.fillRect(px, py, 2 + r() * 4, 2 + r() * 5); } return c; };
           const s = HE(112), d = -1.95, R = roadAt(s), p = at3(s, d), tx = R.tx, tz = R.tz, ex = -R.tz, ez = R.tx, hw = 0.4, hd = 0.2, y0 = 0.1, y1 = 1.2;
           const mDoor = night(M({ map: pic(wDoor()), roughness: 0.6, metalness: 0.2 }), 0.7), mSide = night(M({ map: wPic(wPaint('#3e5a45', 54190), 0.5, 0.5), roughness: 0.6, metalness: 0.2 }), 0.7), mPl = night(M({ color: 0x8a877e, roughness: 0.9 }), 0.6);
-          const C = (ks, kd, y) => [p[0] + tx * hw * ks + ex * hd * kd, y, p[2] + tz * hw * ks + ez * hd * kd];
-          quadUV(mDoor, C(1, 1, y0), C(-1, 1, y0), C(-1, 1, y1), C(1, 1, y1));                        // its doors, to the path
-          quad(mSide, C(-1, -1, y0), C(1, -1, y0), C(1, -1, y1), C(-1, -1, y1)); quad(mSide, C(-1, 1, y0), C(-1, -1, y0), C(-1, -1, y1), C(-1, 1, y1)); quad(mSide, C(1, -1, y0), C(1, 1, y0), C(1, 1, y1), C(1, -1, y1));
-          const T = (ks, kd, y) => [p[0] + tx * (hw + 0.03) * ks + ex * (hd + 0.03) * kd, y, p[2] + tz * (hw + 0.03) * ks + ez * (hd + 0.03) * kd];
-          quad(mSide, T(-1, -1, y1 + 0.04), T(-1, 1, y1 + 0.04), T(1, 1, y1 + 0.04), T(1, -1, y1 + 0.04));                                            // the roof, and its four edges
-          quad(mSide, T(1, 1, y1), T(-1, 1, y1), T(-1, 1, y1 + 0.04), T(1, 1, y1 + 0.04)); quad(mSide, T(-1, -1, y1), T(1, -1, y1), T(1, -1, y1 + 0.04), T(-1, -1, y1 + 0.04));
-          quad(mSide, T(-1, 1, y1), T(-1, -1, y1), T(-1, -1, y1 + 0.04), T(-1, 1, y1 + 0.04)); quad(mSide, T(1, -1, y1), T(1, 1, y1), T(1, 1, y1 + 0.04), T(1, -1, y1 + 0.04));
-          const Pq = (ks, kd, y) => [p[0] + tx * (hw + 0.06) * ks + ex * (hd + 0.06) * kd, y, p[2] + tz * (hw + 0.06) * ks + ez * (hd + 0.06) * kd];
-          quad(mPl, Pq(-1, -1, y0), Pq(-1, 1, y0), Pq(1, 1, y0), Pq(1, -1, y0));
-          quad(mPl, Pq(1, 1, 0), Pq(-1, 1, 0), Pq(-1, 1, y0), Pq(1, 1, y0)); quad(mPl, Pq(-1, -1, 0), Pq(1, -1, 0), Pq(1, -1, y0), Pq(-1, -1, y0)); quad(mPl, Pq(-1, 1, 0), Pq(-1, -1, 0), Pq(-1, -1, y0), Pq(-1, 1, y0)); quad(mPl, Pq(1, -1, 0), Pq(1, 1, 0), Pq(1, 1, y0), Pq(1, -1, y0));
+          /* (R67, 16 Dec 2026: "Also what is this incomplete model", his picture of it from the path: every side was a quad turned
+             inward, so from outside a player saw through its doors to the inside of its back. Its body, roof and plinth are
+             closed boxes with rounded edges now (rbox, every face outward), its doors' picture laid on the path side 2 mm proud
+             of the body, inside its rounded edges; the roof sunk 2 mm into the body's top and the plinth's top 1 mm under the
+             body's foot, so no two faces share a plane) */
+          const cabRy = Math.atan2(-tz, tx), cabR = 0.012;
+          rbox(mSide, p[0], (y0 + y1) / 2, p[2], 2 * hw, y1 - y0, 2 * hd, cabR, cabRy);
+          rbox(mSide, p[0], y1 + 0.018, p[2], 2 * (hw + 0.03), 0.04, 2 * (hd + 0.03), 0.008, cabRy);
+          rbox(mPl, p[0], y0 / 2 - 0.001, p[2], 2 * (hw + 0.06), y0, 2 * (hd + 0.06), 0.01, cabRy);
+          const cabD = (ks, y) => [p[0] + tx * (hw - cabR) * ks + ex * (hd + 0.002), y, p[2] + tz * (hw - cabR) * ks + ez * (hd + 0.002)];
+          quadUV(mDoor, cabD(-1, y0 + cabR), cabD(1, y0 + cabR), cabD(1, y1 - cabR), cabD(-1, y1 - cabR));                // its doors, facing the path
           solidBox(0.5, 1.2, 0.9, p[0], 0.6, p[2], Math.atan2(tx, tz)); }
         /* grass gone to tufts along both edges of the path and at the kerb: each a card standing a little off upright,
            lit as the ground is (its normal the ground's), one of the picture's four tufts. EACH CARD IS LAID TWICE, once
@@ -8743,12 +8757,20 @@
        that would bring one onto him waits. On wall time (v7.1). A film never asks this: it is moved only in play */
     const FOL = [];
     const FOL_GAP = 2.3, FOL_HALF = 0.2, FOL_REACH = FOL_HALF + 0.14 + 0.06, FOL_ACC = 2.0, FOL_DEC = 1.8;
+    /* (R69, 16 Dec 2026, his picture of the line far behind him on the footpath: "When walking ahead normally, everyone else
+       walks too slow and gets left behind. Match the walking speed properly and ease the speed where ever needed. So people
+       dont suddenly just dart around." He walks at 2.55 m/s (the engine's walk); each of them walked no faster than its own
+       take's pace, 0.7 to 1.6. Now each keeps up with HIM: its top speed is how fast he has been leading the line (FOLV.v,
+       eased over 0.4 s, so a stop or a start of his is never a jolt in theirs), a little more to close a gap it has fallen
+       into, never past FOL_TOP; picked up at FOL_ACC and eased into its place at FOL_DEC as before, so nobody overshoots or
+       darts; its walk played as fast as it really moves, up to FOL_TS times, so its feet still keep to the ground) */
+    const FOL_TOP = 2.9, FOL_TS = 2.4, FOLV = { far: null, v: 0 };
     const folSolid = NINE.map(() => solidBox(FOL_HALF * 2, 2.2, FOL_HALF * 2, 0, -5, 0));
     const walkerOf = (P) => FOL.find(F => F.P === P && F.walking) || null;
     function folPace(F) { const tk = F.P.takes54.walk, pc = F.P.pace && F.P.pace[tk]; return pc > 0.3 ? Math.max(0.7, Math.min(1.6, pc)) : 1.15; }
     /* the line as a phase begins: who is where (c_cast.js has just stood them there), and which way it walks */
     function folSet(order, s, dir, skip) {
-      folOff(); FOL.length = 0;
+      folOff(); FOL.length = 0; FOLV.far = null; FOLV.v = 0;
       order.forEach((n, i) => { if (skip && skip.includes(n)) return; const q = lineSpot(i, order.length, s, dir);
         FOL.push({ P: cast[n], name: n, i, s: q.s, d: q.d, v: 0, still: 9, held: false, face: null, stopAt: null, walking: false, sol: folSolid[NINE.indexOf(n)], on: false, sx: 0, sz: 0 }); });
     }
@@ -8764,13 +8786,19 @@
     function folTick(wdt) {
       if (!FOL.length) return;
       const dt = Math.min(0.1, wdt), dir = lead.dir, px = myX(), pz = myZ();
+      /* how fast he is leading the line: the furthest he has led, per second of wall time (a jump of the line, a new phase
+         or a Continue, is no speed) */
+      const dFar = FOLV.far == null ? 0 : (lead.far - FOLV.far) * dir; FOLV.far = lead.far;
+      const leadNow = wdt > 0 && dFar > 0 && dFar < 3 ? Math.min(FOL_TOP, dFar / wdt) : 0;
+      FOLV.v += (leadNow - FOLV.v) * (1 - Math.exp(-Math.max(0, wdt) / 0.4));
       for (const F of FOL) {
         const P = F.P; if (!P || !P.ready || P.hidden) continue;
         const row = Math.floor(F.i / 2), slot0 = lead.far - dir * (FOL_GAP + row * ROW);
         /* (one who stops at a place goes no further than it: Ryan, under the limb, on the way back) */
         const slot = F.stopAt == null ? slot0 : dir > 0 ? Math.min(slot0, F.stopAt) : Math.max(slot0, F.stopAt);
         const togo = F.held ? 0 : (slot - F.s) * dir, pace = folPace(F);
-        let v = Math.min(pace, Math.sqrt(2 * FOL_DEC * Math.max(0, togo - 0.05)), F.v + FOL_ACC * dt);
+        const top = Math.min(FOL_TOP, pace * FOL_TS, Math.max(pace, FOLV.v + Math.min(0.9, 0.35 * Math.max(0, togo - 0.8))));
+        let v = Math.min(top, Math.sqrt(2 * FOL_DEC * Math.max(0, togo - 0.05)), F.v + FOL_ACC * dt);
         if (togo <= 0.05) v = 0;
         const ns = F.s + dir * v * dt, [nx, nz] = roadPos(ns, F.d);
         /* (a step TOWARD him that would bring this one's solid onto him waits; one away from him never does) */
@@ -8781,12 +8809,12 @@
         const [x, z] = roadPos(F.s, F.d), want = F.face != null ? F.face : (dir > 0 ? faceIn(F.s) : faceOut(F.s));
         put(P, x, z, P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 5), 0);
         const tk = P.takes54.walk, act = P.acts && P.acts[tk];
-        if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(1.15, v / pace)); }
+        if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(FOL_TS, v / pace)); }
         else if (F.walking && F.still > 0.25) { if (act) act.timeScale = 1; rest(P, 0.4); F.walking = false; }
         folSolidTick(F);
       }
     }
-    function folReset() { folOff(); for (const F of FOL) { const a = F.P && F.P.acts && F.P.acts[F.P.takes54.walk]; if (a) a.timeScale = 1; } FOL.length = 0; }
+    function folReset() { folOff(); for (const F of FOL) { const a = F.P && F.P.acts && F.P.acts[F.P.takes54.walk]; if (a) a.timeScale = 1; } FOL.length = 0; FOLV.far = null; FOLV.v = 0; }
     const folOf = (name) => FOL.find(F => F.name === name) || null;
 
     /* ================================================================ HIS LP PHIBOON AMULET (the plan's 8: "If the player's own
@@ -10012,7 +10040,11 @@
          cut in half; build 73's, straight in front of him: the lens turned its back on the city and saw a blank parapet. He sits
          facing along the balcony (+x), the city off his right (+z): from in front of him on the room's side, looking back at him
          and out, his face three-quarter and the railing and the city behind him) */
-      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.36, S[1] - 0.6], [S[0] - 0.25, 0.98, S[1] + 0.75], { cut: true, fp: 58, fd: 48 }));
+      /* (R65, 16 Dec 2026: "Ryan's hands also clips through his thighs when seated down". His sitting take is Meshy's own and
+         sinks both hands 11 to 12 cm into his thighs (people/RECORD.md), and no code bends a hand (R35 to R37 of episode 5
+         chapter 1): the shot is fitted to the take (R17). From his seated eye's height, a longer lens on his face and
+         shoulders with the city behind: the frame's foot 4 degrees above his hands on a phone, 7 on a desktop) */
+      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.25, S[1] - 0.6], [S[0] - 0.1, 1.05, S[1] + 0.45], { cut: true, fp: 38, fd: 32 }));
       /* THE POUR IS HIS OWN, through his eyes: standing over Ryan at his left front and looking down on his head, the dipper
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
       /* (build 74's picture: from 0.4 m the vessel filled the frame and his head was a sliver at its corner. A step back, the bowl
@@ -10029,9 +10061,11 @@
       keys.push(keyAt(T.balcony + 2.4, 'the water', [S[0] + 1.0, 1.24, S[1] + 0.52], pourAt, { cut: true, fp: 46, fd: 37 }));
       keys.push(keyAt(T.balcony + 6.4, 'the water', [S[0] + 0.8, 1.2, S[1] + 0.44], pourAt, { fp: 40, fd: 32 }));
       /* their words on the balcony: his face (seated, from his side), and him seen from where the Brother stands */
-      const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45];
+      /* (R65: from where the Brother stands, looking down on a seated man, a 52-degree lens took in his lap and both hands in it:
+         a longer lens now, aimed a little above his head, the frame's foot clear of his hands) */
+      const face = [S[0] + 0.85, 1.12, S[1] + 0.05], brother = [HX + 0.75, EYE, 2.45], brotherF = headOfN('ryan', 0.1);
       for (const key of Object.keys(T).filter(x => /^(ry|zv|ly)54[A-D]\d+$/.test(x) && T[x] > T.balcony + 6.5 && T[x] < (T.later != null ? T.later : T.black)).sort((a, b) => T[a] - T[b]))
-        keys.push(/^ry54/.test(key) ? keyAt(T[key] - 0.1, 'his face', face, ryanF, { cut: true, fp: 42, fd: 35 }) : keyAt(T[key] - 0.1, 'the brother', brother, ryanF, { cut: true, fp: 52, fd: 44 }));
+        keys.push(/^ry54/.test(key) ? keyAt(T[key] - 0.1, 'his face', face, ryanF, { cut: true, fp: 42, fd: 35 }) : keyAt(T[key] - 0.1, 'the brother', brother, brotherF, { cut: true, fp: 38, fd: 32 }));
       /* later: the door again (they go), then the light on the balcony for his last thoughts; D's later is the late light */
       if (T.later != null) {
         if (k === 'D') { keys.push(keyAt(T.later, 'late light', [HX + 1.1, EYE, 0.6], [S[0], 0.7, S[1]], { cut: true, fp: 58, fd: 48 })); }
@@ -10051,6 +10085,38 @@
       if (away) { if (kit.torchIsOn()) { kit.torchOn(false); torchAway = true; } }
       else if (torchAway) { torchAway = false; kit.torchOn(true); }
     }
+    /* THROUGH THE DOORWAY (R65, 16 Dec 2026: "At the ending cutscene, back at the house, ryan clips through the wall when
+       entering the house". Each walked a straight line from the corridor to his place in the room, and Ryan's (and Uncle
+       Benny's, and Auntie Rose's) went through the wall beside the door, the opening x HX-4.2..-3.4. Now each comes to the
+       opening's front, inside its jambs (x HX-3.9..-3.7, z -2.95), through its middle (HX-3.8, -2.25), then to his place;
+       one after another, the nearest the door first, 0.8 s apart, at a walk (0.9 m/s on average); and out the same way) */
+    const DOORIN = [HX - 3.8, -2.25], doorOut = (x, z) => [Math.max(HX - 3.9, Math.min(HX - 3.7, x)), Math.max(z, -2.95)];
+    const pathIn = (n) => { const a = MORNAT.door[n], b = MORNAT.inside[n]; return [[a[0], a[1]], doorOut(a[0], a[1]), DOORIN, [b[0], b[1]]]; };
+    const pathOut = (n) => { const a = MORNAT.inside[n], q = MORNAT.door[n], e = [q[0], q[1] - 0.6]; return [[a[0], a[1]], DOORIN, doorOut(e[0], -3), e]; };
+    const pathLen = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
+    /* the order they go in: the nearest the opening first, so nobody walks through another still standing */
+    const doorOrder = (names) => names.slice().sort((x, y) => pathLen(pathIn(x).slice(0, 2)) - pathLen(pathIn(y).slice(0, 2)));
+    /* A PERSON WALKED BY A FILM'S CLOCK ALONG A PATH OF POINTS: eased at both ends over its whole length, heading the way it
+       goes through a 0.3 m chord (a corner is a turn, never a snap), the take's time read from the ground covered (walkF's
+       way), turned to `ryEnd` once there, standing at `ry0` before */
+    function walkPathF(P, pts, t0, t1, t, ryEnd, ry0) {
+      if (!P) return;
+      const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = cum[cum.length - 1], k = smo(c01((t - t0) / Math.max(0.1, t1 - t0))), d = L * k;
+      const at = (dd) => { dd = Math.max(0, Math.min(L, dd)); let i = 1; while (i < pts.length - 1 && cum[i] < dd) i++;
+        const u = (dd - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]); return [lp(pts[i - 1][0], pts[i][0], u), lp(pts[i - 1][1], pts[i][1], u)]; };
+      const [x, z] = at(d), c0 = Math.max(0, Math.min(L - 0.3, d - 0.15)), q0 = at(c0), q1 = at(c0 + 0.3), hd = Math.atan2(q1[0] - q0[0], q1[1] - q0[1]);
+      const mv = t > t0 && t < t1 ? Math.min(1, 3 * Math.sin(Math.PI * c01((t - t0) / (t1 - t0)))) : 0;
+      let ry = hd;
+      if (t <= t0 && ry0 != null) ry = ry0;
+      else if (t >= t1 && ryEnd != null) ry = hd + angTo(hd, ryEnd) * smo(c01((t - t1) / 0.6));
+      else if (t < t0 + 0.4 && ry0 != null) ry = ry0 + angTo(ry0, hd) * smo(c01((t - t0) / 0.4));
+      const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
+      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      if (P.acts && tk && P.acts[tk] && P.acts[rest] && mv > 0.001) pose(P, tk, d / pace, true, rest, 1 - mv, t % 4);
+      else if (P.acts && P.acts[rest]) pose(P, rest, t, true);
+    }
+    const DOOR_GAP = 0.8, DOOR_V = 0.9;
     function morningFrame(k, T, t) {
       morningTorch(true);
       /* (the bowl is taken from his altar out to Ryan: build 78's pour had it still full on the altar behind him) */
@@ -10059,21 +10125,25 @@
       MRN.flame.scale.set(0.02, 0.042 * (1 + 0.1 * Math.sin(t * 17.3) + 0.05 * Math.sin(t * 31.7)), 1);
       const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;
       for (const n of NINE) if (!atDoor.includes(n)) hideF(cast[n]);
-      /* the front door open from the morning's first frame until they have gone (later + 4); the glass slid open on the balcony */
-      const doorOpen = t < (k === 'D' ? later : later + 4.0) ? 1 : 0;
+      /* the front door open from the morning's first frame until they have gone; the glass slid open on the balcony. (R65: it
+         shut at later + 4, inside the shot that watches them go and with the last of them still in the doorway: now on the
+         cut to the glass, at later + 5, a shot that cannot see it (v24.12)) */
+      const doorOpen = t < (k === 'D' ? later : later + 5.05) ? 1 : 0;
       if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = -95 * DEG * doorOpen;
       if (things.hisDoorSolid) things.hisDoorSolid.position.y = doorOpen ? -5 : 1.05;
       if (things.balconySlide) things.balconySlide.position.x = t >= T.balcony - 0.2 ? -0.72 : 0;
       /* "Come in" (the line that says it, or two seconds before the altar): the door group walks a step inside */
       const comeIn = T[{ A: 'zv54A7', B: 'zv54B6', C: 'zv54C6', D: 'zv54D5' }[k]];
       const tIn = comeIn != null ? comeIn + 1.2 : T.altar - 3;
-      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return;
+      const order = doorOrder(atDoor);
+      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return; const j = order.indexOf(n);
         if (n === 'ryan' && onBalc) { const S = MORNAT.stool; standF(P, S[0], S[1], S[2], t, (ROLES.ryan.use && ROLES.ryan.use.sit) || 'Chair_Sit_Idle_M'); if (P.group) P.group.position.y = -0.05; return; }
         if (onBalc && MORNAT.watch[n]) { const q = MORNAT.watch[n]; standF(P, q[0], q[1], q[2], t + i * 0.3); return; }
-        if (t >= later && k !== 'D') { /* (later: they go out of the door) */ const a = MORNAT.inside[n], b = MORNAT.door[n]; walkF(P, [a[0], a[1]], [b[0], b[1] - 0.6], later + 0.6 + 0.3 * i, later + 3.6 + 0.3 * i, t, Math.PI, a[2]); return; }
-        const a = MORNAT.door[n], b = MORNAT.inside[n];
-        if (t < tIn + 0.3 * i) standF(P, a[0], a[1], a[2], t + i * 0.4);
-        else walkF(P, [a[0], a[1]], [b[0], b[1]], tIn + 0.3 * i, tIn + 2.4 + 0.3 * i, t, b[2], a[2]); });
+        if (t >= later && k !== 'D') { /* (later: they go out of the door, the first in the first out) */ const a = MORNAT.inside[n], po = pathOut(n), t0 = later + 0.6 + DOOR_GAP * j;
+          if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4); else walkPathF(P, po, t0, t0 + Math.max(1.6, pathLen(po) / DOOR_V), t, Math.PI, a[2]); return; }
+        const a = MORNAT.door[n], b = MORNAT.inside[n], pi = pathIn(n), t0 = tIn + DOOR_GAP * j;
+        if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4);
+        else walkPathF(P, pi, t0, t0 + Math.max(1.6, pathLen(pi) / DOOR_V), t, b[2], a[2]); });
       morningPour(k, T, t);
     }
     /* his crown: where the head bone is and the way its own up points (the doze take bows him), 0.17 m along it */
