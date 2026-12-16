@@ -9550,7 +9550,10 @@
       const C = [(R.x + p2[0]) / 2, (R.z + p2[1]) / 2], A = roadPos(STATION.turn.at.s, STATION.turn.at.d), v = [A[0] - C[0], A[1] - C[1]], vl = Math.hypot(v[0], v[1]) || 1;
       const others = LINE.back.filter(n => n !== 'ryan'), ring = {};
       /* the ring: round the two of them on the village side and both sides (never between them and the tree) */
-      const order = ['lily', 'jason', 'rose', 'meiling', 'benny', 'desmond', 'ravi', 'mala'];
+      /* (M9, the taste gate's rows 9 and 13: Benny, Rose, Mei Ling and Ravi smile in their resting faces, and the ring's middle
+         places face his eyes: Benny stood half the frame across, beaming up into the tree, in "the ring" (endB93 08). The four
+         who smile take the ring's two ends, the four whose faces are still its middle) */
+      const order = ['meiling', 'ravi', 'lily', 'jason', 'desmond', 'mala', 'rose', 'benny'];
       /* (R55, 15 Dec 2026, his picture: Auntie Rose's place in the ring was behind the bus shelter's perforated back panel and
          she was seen through it, half there. NOBODY STANDS IN THE SHELTER OR BEHIND IT: its whole footprint, and the space
          behind its back panel a person can be seen through, is kept clear; a place in it is moved past the shelter's nearer
@@ -9609,7 +9612,11 @@
           lookNow(P, [lp(cp[0], _fvC.x, e), lp(cp[1], _fvC.y, e), lp(cp[2], _fvC.z, e)], 1, 0.95, 0); }
         /* the eight: from where they stood by the lamp, back along the path to the ring, slowly; then their faces tip up */
         BST.others.forEach((n, i) => { const q0 = lineSpot(i, BST.others.length, STATION.turn.line.s, STATION.turn.line.dir), a = roadPos(q0.s, q0.d), q = BST.ring[n];
-          walkF(cast[n], a, [q.x, q.z], T.go + 1.4 + 0.33 * i, T.ring - 0.6 + 0.12 * i, t, q.ry, q0.ry);
+          /* (M9, the taste gate's row 9: Ravi's body smiles in its resting face, and walking in behind Ryan he grinned through
+             the breath's close shot (endB93 04). He and Mala, the back of the line with no lines, keep their places behind
+             his eyes until the breath is given, then come to the ring last) */
+          const late = n === 'ravi' ? 0 : n === 'mala' ? 1 : -1;
+          walkF(cast[n], a, [q.x, q.z], late >= 0 ? T.blow + 1.4 + 0.4 * late : T.go + 1.4 + 0.33 * i, late >= 0 ? T.ring + 1.4 + 0.4 * late : T.ring - 0.6 + 0.12 * i, t, q.ry, q0.ry);
           const j = BST.tipOrder.indexOf(n), tip = T.ring + 0.6 + 0.55 * j;
           if (cast[n] && cast[n].ready && t > tip) lookNow(cast[n], crownPt(), smo(c01((t - tip) / 0.8)), 0.95, 0); });
       }, (t) => {
