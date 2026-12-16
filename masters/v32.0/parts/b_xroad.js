@@ -446,11 +446,7 @@
          sticks over the chalet's roof. Up to the sea's gap it is real trees now, far bodies past 30 m, their own random
          stream; the village's own rows stand behind the car park; the lawn goes on behind them toward the shore) */
       for (const [a, b] of [[114, L1 + 8]]) ribbon(wallC, a, b, 46, 46, 0, 13, { step: 6, swap: true });
-      { const qc = rng(54170);
-        const one = (t, d) => { const k = qc() < 0.5 ? 'r' : 'a', sz = k === 'r' ? 11.5 + qc() * 2.8 : 1.25 + qc() * 0.3; tree(RT[k], t, d, sz, 0, null, 16, -0.2, 30, qc); };
-        for (let t = 31; t <= 93; t += 8.5) one(t + (qc() - 0.5) * 3, 48.5 + (qc() - 0.5) * 3);
-        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
-        ribbon(mLawn, 30, 96, 46.04, 110, -0.02, -0.02, { step: 6 }); }
+      ribbon(mLawn, 30, 96, 46.04, 110, -0.02, -0.02, { step: 6 });
       /* each end of that wall stands behind a clump that rises from nothing at both its sides (its picture one clump wide,
          12 m, laid from a multiple of 12): the wall's own picture, cut through mid-crown, stood against the sky as a block
          with a straight side (seen from the road in the second pictures, 14 Dec 2026) */
@@ -710,6 +706,13 @@
         for (const [s, d, k] of [[19.5, -14.5, 'a'], [22.5, -24.5, 'r'], [26.5, -16.0, 'r'], [29.5, -33.0, 'a'], [33.5, -21.5, 'a'], [37.5, -13.8, 'r'], [40.5, -30.5, 'r'],
                                  [44.0, -19.8, 'a'], [45.5, -13.2, 'a'], [24.0, -42.0, 'a'], [35.0, -45.0, 'r'], [18.5, -36.0, 'r'], [42.0, -42.5, 'a'], [30.0, -52.0, 'r']])
           tree(RT[k], s, d, k === 'r' ? 11.5 + qg() * 2.8 : 1.25 + qg() * 0.3, 0, null, 16, 0, 28, qg); }
+      /* (R90: the chalets' far wall's first stretch, up to the sea's gap: real trees, far bodies past 30 m. Stood here, after
+         `tree` is made: stood with the wall's other changes above, they called it before it existed and the chapter never
+         booted, build 107's second form) */
+      { const qc = rng(54170);
+        const one = (t, d) => { const k = qc() < 0.5 ? 'r' : 'a', sz = k === 'r' ? 11.5 + qc() * 2.8 : 1.25 + qc() * 0.3; tree(RT[k], t, d, sz, 0, null, 16, -0.2, 30, qc); };
+        for (let t = 31; t <= 93; t += 8.5) one(t + (qc() - 0.5) * 3, 48.5 + (qc() - 0.5) * 3);
+        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4); }
       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
         tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
