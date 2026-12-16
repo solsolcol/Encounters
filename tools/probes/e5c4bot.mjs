@@ -20,7 +20,7 @@ import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c4bot'; fs.mkdirSync(OUT, { recursive: true });
 const REACT = +(process.env.REACT || 0.35), ONLY = process.env.ONLY || '', SLOPPY = +(process.env.SLOPPY || 0), GRABREACT = +(process.env.GRABREACT || 0.45);   // (R97: how soon he starts tapping once held, wall seconds)
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: process.env.SHOTS ? 2 : 1, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => { errs.push('PAGEERROR ' + e.message); console.log('PAGEERROR', e.message); });
 p.on('console', m => { if (m.type() === 'error' || /e5c4|kit\.rails|has no take/.test(m.text())) { errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); console.log('CONSOLE', m.type(), m.text().slice(0, 240)); } });
@@ -117,7 +117,10 @@ for (let n = 0; n < 60000 && S.on; n++) {
     S = await look(); continue; }
   if (R.inGrab) { R.inGrab = false; R.grabW = null; say({ t: +S.t.toFixed(2), seized: false, clears: S.clears, hits: S.hits }); }
   /* CHANT ALOUD, as soon as it is full and something is coming (its key: C) */
-  if (S.chant >= 1 && (open.length >= 3 || (open.length >= 2 && S.nerve < 0.5))) { await p.keyboard.press('KeyC'); R.chants = (R.chants || 0) + 1; say({ t: +S.t.toFixed(2), chant: true, open: open.length }); S = await look(); continue; }
+  if (S.chant >= 1 && (open.length >= 3 || (open.length >= 2 && S.nerve < 0.5))) { await p.keyboard.press('KeyC'); R.chants = (R.chants || 0) + 1; say({ t: +S.t.toFixed(2), chant: true, open: open.length });
+    /* (R100, build 110: the chant's wave and what it ends, photographed the first two times) */
+    if (SHOTS && (R.waveShots || 0) < 2) { R.waveShots = (R.waveShots || 0) + 1; await shoot('chant-wave-' + R.waveShots); }
+    S = await look(); continue; }
   /* THE TREE LOOKS: its ring is seen a reaction late; then his eyes go down and stay down until it has looked away */
   if (S.look === 'warn' || S.look === 'held') { if (!seen.has('look')) seen.set('look', S.t);
     if (!holding && S.t - seen.get('look') >= REACT && S.hold) { await down(2, S.hold[0], S.hold[1]); holding = true; holdSince = S.t; R.holds++; say({ t: +S.t.toFixed(2), eyes: 'down', for: 'the look' }); }

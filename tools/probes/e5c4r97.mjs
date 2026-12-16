@@ -5,7 +5,7 @@
    (dbg.rails.freeze) and stepped by exact amounts (dbg.rails.step), as e5c4ghosts.mjs does; the card runs on its own clock.
      ENC_DIST=<snapshot> CHROMIUM_PATH=... OUT=<dir> sh tools/bslot.sh node tools/probes/e5c4r97.mjs
        DESK=1   a desktop's frame (1280 x 720) instead of a phone's (390 x 844 at two pixels a point)
-       ONLY=die|hold|hurt|taps|streak|card   one part
+       ONLY=die|hold|hurt|taps|streak|card[,close]   one part (close: the card's fold after CONTINUE, with card)
    One JSON line a picture. Exit 1 on a page error, a body that never landed, or a card that never opened. */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -110,6 +110,14 @@ if (want('card')) {
   const open = await p.waitForFunction(() => { try { const c = window.__enc.stage.info().story.rails.card; return c != null && c > 2.6; } catch { return false; } }, null, { timeout: 300000, polling: 200 }).then(() => true, () => false);
   say({ step: 'card', w, open }); if (!open) bad++;
   await shot('card', { open });
+  /* (R98: the card's close, CONTINUE pressed as a desktop presses it, the Enter key on the mode's own button; three frames of
+     its fold and its line, then what follows) */
+  if (open && want('close')) {
+    await p.keyboard.press('Enter');
+    for (const [nm, n] of [['close-a', 2], ['close-b', 2], ['close-c', 3], ['close-d', 6]]) { await fr(n);
+      const st = await p.evaluate(() => { const r = window.__enc.stage.info().story.rails; return { card: r.card, closing: r.closing, state: window.__enc.getState() }; });
+      say({ step: nm, st }); await shot(nm, st); }
+  }
 }
 say({ done: true, errs: errs.length, bad });
 await b.close(); process.exit(errs.length || bad ? 1 : 0);

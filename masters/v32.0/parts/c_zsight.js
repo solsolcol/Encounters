@@ -55,39 +55,60 @@
        as the patch's smoke is (the same program, made here at the build so nothing is compiled on screen), and seen only while
        the fence film holds his sight open on the buildings (c_yfilm.js premF): every puff a pure function of the film's clock,
        so a seek, a skip and a slow phone land on the same picture */
-    const PREM = { g: null, puffs: [] };
+    const PREM = { g: null, puffs: [], auras: [] };
     function premMake54() {
       if (PREM.g || ctx.visionLayer == null || !HILL54.sil || !HILL54.sil.length) return;
       let s = 1015401; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
       PREM.g = new THREE.Group(); PREM.g.name = 'the red smoke round the buildings in his sight (R101)'; PREM.g.visible = false; world.add(PREM.g);
+      /* (drawn with no depth, as the patch's: the vision's spirit pass keeps none (vision.js: its target has no depth buffer), so
+         a wisp is hidden by nothing; the outline therefore holds only points he can see from the stair's foot, b_yhill.js) */
       const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: rbWisps[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
         m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
         m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n\tgl_FragColor.rgb *= gl_FragColor.a;'); };
         m.customProgramCacheKey = () => 'e5c4 sprite laid by its strength';
         m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation;
         const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; sp.visible = false; PREM.g.add(sp); return sp; };
+      /* two wisps at each point of the outline, standing ON it and rising off it (taller than wide, turned only a little, so they
+         read as smoke going up and never as round blots: the first pictures of build 110 showed red blots scattered over the
+         walls and the ground) */
       HILL54.sil.forEach((p, i) => {
-        const red = i % 4 !== 3;
-        PREM.puffs.push({ sp: sprite(i, red ? RBS.red : RBS.black), red, x: p[0] + (q() - 0.5) * 1.4, y: p[1] + (q() - 0.5) * 1.0, z: p[2] + (q() - 0.5) * 1.4,
-          ph: q(), cyc: 3.6 + q() * 2.4, rise: 0.7 + q() * 0.7, sz: 3.4 + q() * 2.4, rot0: q() * 6.2832, turn: (q() - 0.5) * 0.7, fl: q() * 6.2832 });
+        for (let j = 0; j < 2; j++) {
+          const red = (i * 2 + j) % 4 !== 3;
+          PREM.puffs.push({ sp: sprite(i * 2 + j, red ? RBS.red : RBS.black), red, x: p[0] + (q() - 0.5) * 1.0, y: p[1] + (q() - 0.5) * 0.5, z: p[2] + (q() - 0.5) * 1.0,
+            ph: q(), cyc: 2.8 + q() * 2.2, rise: 2.0 + q() * 2.6, w: 1.3 + q() * 1.0, h: 2.8 + q() * 2.0, rot0: (q() - 0.5) * 0.4, turn: 0.06 + q() * 0.1, fl: q() * 6.2832 });
+        }
       });
+      /* THE GLOW ON THE WALLS THEMSELVES: the hospital's own meshes (b_yhill.js HILL54.blocks) given the vision's glowing
+         silhouette in the tree's red, made here at the build and unseen (alpha 0) until his sight reaches them, so the red
+         stands along every edge the eye can see of them, the walls' faces dim under it */
+      if (ctx.spiritAura && HILL54.blocks) for (const m of HILL54.blocks) {
+        const A = ctx.spiritAura(m, { color: RBS.red, fill: 0.0, rim: 1.4, flicker: 0.18, power: 1.7, xray: 0 });
+        if (A) { A.set('uAlpha', 0); PREM.auras.push(A); }
+      }
     }
     premMake54();
-    /* one frame of it: `t` the film's clock, `vr` the vision's radius the film holds (a puff shows once the wave has passed it,
-       as every spirit does, and goes as the wave comes back), `k` its own strength; each puff born at its edge, rising and
-       growing, gone at the top of its own cycle, flickering a little */
+    /* one frame of it: `t` the film's clock, `vr` the vision's radius the film holds (a wisp shows once the wave has passed it,
+       as every spirit does, and goes as the wave comes back), `k` its own strength; each wisp born on its edge, rising,
+       stretching and thinning, gone at the top of its own cycle; the walls' glow coming up as the wave reaches them and
+       breathing a little while it holds */
     function premFrame54(t, vr, k) {
       const g = PREM.g; if (!g) return;
-      g.visible = k > 0.001 && vr > 0.05;
-      if (!g.visible) return;
+      const on = k > 0.001 && vr > 0.05;
       camera.getWorldPosition(_svEye);
+      const near = (() => { let dn = Infinity; for (const p of HILL54.sil) dn = Math.min(dn, Math.hypot(p[0] - _svEye.x, p[1] - _svEye.y, p[2] - _svEye.z)); return dn; })();
+      const ga = on ? k * Math.min(1, Math.max(0, (vr - near) / 14)) : 0;
+      for (const A of PREM.auras) { A.set('uAlpha', ga > 0.001 ? 1 : 0); A.set('uFill', 0.05 * ga * (0.8 + 0.2 * Math.sin(t * 2.1))); A.set('uRim', (1.0 + 0.5 * Math.sin(t * 1.3)) * ga); }
+      g.visible = on;
+      if (!on) return;
       for (const P of PREM.puffs) {
-        const c = (t / P.cyc + P.ph) % 1, life = Math.sin(Math.PI * c);
-        const x = P.x + Math.sin(t * 0.7 + P.ph * 6.2832) * 0.5, y = P.y + c * P.rise * P.cyc * 0.6, z = P.z + Math.cos(t * 0.6 + P.ph * 6.2832) * 0.5;
+        const c = (t / P.cyc + P.ph) % 1, life = Math.sin(Math.PI * Math.min(1, c * 1.25));
+        const x = P.x + Math.sin(t * 0.9 + P.ph * 6.2832) * 0.35, y = P.y + c * P.rise, z = P.z + Math.cos(t * 0.8 + P.ph * 6.2832) * 0.35;
         const d = Math.hypot(x - _svEye.x, y - _svEye.y, z - _svEye.z);
         const rev = 1 - Math.min(1, Math.max(0, (d - (vr - 1.5)) / 3.0));
-        const a = (P.red ? 0.8 : 0.6) * life * rev * k * (0.82 + 0.18 * Math.sin(t * 2.3 + P.fl));
-        P.sp.position.set(x, y, z); P.sp.scale.setScalar(P.sz * (0.7 + 0.6 * c)); P.sp.material.rotation = P.rot0 + P.turn * t;
+        const a = (P.red ? 0.62 : 0.45) * life * rev * k * (0.85 + 0.15 * Math.sin(t * 2.3 + P.fl));
+        const sw = P.w * (0.8 + 0.5 * c), sh = P.h * (0.6 + 0.8 * c);
+        /* (a sway about its own lean, never a spin: a turn growing with the film's clock laid them flat like leaves) */
+        P.sp.position.set(x, y + sh * 0.4, z); P.sp.scale.set(sw, sh, 1); P.sp.material.rotation = P.rot0 + P.turn * Math.sin(t * 0.7 + P.fl);
         P.sp.material.opacity = Math.max(0, Math.min(1, a)); P.sp.visible = P.sp.material.opacity > 0.004;
       }
     }
@@ -147,6 +168,8 @@
       if (kit && kit.visionStrain && SV54.ring) kit.visionStrain(null);
       SV54.ring = false;
       if (SV54.g) { SV54.g.visible = false; for (const P of SV54.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }
-      if (PREM.g) { PREM.g.visible = false; for (const P of PREM.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }   // (R101's smoke)
+      /* (R101's smoke and glow) */
+      if (PREM.g) { PREM.g.visible = false; for (const P of PREM.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }
+      for (const A of PREM.auras) A.set('uAlpha', 0);
       PRM.held = false;
     }

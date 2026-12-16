@@ -867,5 +867,6 @@
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot,
-      pourAt: () => POUR.at                                    // (R102: when the stream begins in the balcony's beat, for the endings' pour sound)
+      /* (R102: when the stream begins in the balcony's beat, for the endings' pour sound) */
+      pourAt: () => POUR.at
     };

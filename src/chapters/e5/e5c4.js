@@ -5994,16 +5994,24 @@
            far corner; the slab's roof line and its corners. World points, in order, nothing drawn here */
         HILL54.sil = [];
         { const add = (u, y, v) => HILL54.sil.push(L3(u, y, v));
-          for (let u = -W2 - OV; u <= W2 + OV + 0.01; u += 2.4) add(u, EV + 0.6, -OV);
-          for (let v = 2; v <= DEP; v += 4) { add(-W2 - OV, EV + 0.4, v); add(W2 + OV, EV + 0.4, v); }
-          for (let v = W2; v <= DEP - W2 + 0.01; v += 4) add(0, EV + RID + 0.5, v);
+          /* (the end's eave line closer set than the rest: it is the edge his eye holds longest) */
+          for (let u = -W2 - OV; u <= W2 + OV + 0.01; u += 1.6) add(u, EV + 0.6, -OV);
+          /* (the long sides only where they leave the end wall, and no ridge: from the stair's foot the rest of both lies behind
+             the end wall and the crest, and the smoke is drawn with no depth (the vision's spirit pass has none), so their wisps
+             stood on the wall's face and on the slope below it: build 111's fourth pictures) */
+          for (let v = 2; v <= 6; v += 4) { add(-W2 - OV, EV + 0.4, v); add(W2 + OV, EV + 0.4, v); }
           for (let y = 0.8; y <= EV; y += 2.6) { add(-W2 - 0.3, y, -0.5); add(W2 + 0.3, y, -0.5); }
-          HILL54.silMain = HILL54.sil.length;                     // (the main block's points end here; the wing's, below)
+          /* (the main block's points end here; the wing's, below) */
+          HILL54.silMain = HILL54.sil.length;
           for (let u = -30; u <= -W2 - 1; u += 3) add(u, 8.6, 8);
-          for (let y = 1.2; y <= 7.6; y += 2.6) add(-30.3, y, 7.8);
-          HILL54.silWing = HILL54.sil.length;                     // (and the wing's here; the slab's after)
+          /* (the wing's lower corner is behind the crest from the stair's foot: its top only) */
+          for (let y = 6.4; y <= 7.6; y += 2.6) add(-30.3, y, 7.8);
+          /* (and the wing's here; the slab's after) */
+          HILL54.silWing = HILL54.sil.length;
           for (let u = 13; u <= 33.01; u += 3.3) add(u, 24.8, 44);
-          for (let y = 2.5; y <= 24; y += 4.3) { add(12.7, y, 43.8); add(33.3, y, 43.8); } }
+          /* (and the slab's upper half only: drawn with no depth, the smoke of its lower corners showed through the hill onto the
+             stair, build 111's first pictures) */
+          for (let y = 11.1; y <= 24; y += 4.3) { add(12.7, y, 43.8); add(33.3, y, 43.8); } }
         /* the forecourt's far wall of trees, and the big trees round the blocks (the road trees' own far bodies: nobody
            comes within 45 m of the hilltop) */
         quad(wallH, L3(-84, -3, 66), L3(84, -3, 66), L3(84, 23, 66), L3(-84, 23, 66), 0, 0);
@@ -6027,7 +6035,10 @@
           const p = [Eh.x + (Eh.tx * cx - Eh.tz * sx) * R0, Eh.z + (Eh.tz * cx + Eh.tx * sx) * R0];
           if (prev) { quad(wallH, [prev[0], -1, prev[1]], [p[0], -1, p[1]], [p[0], 25, p[1]], [prev[0], 25, prev[1]], u, 0); u += Math.hypot(p[0] - prev[0], p[1] - prev[1]); }
           prev = p; } }
-      flush(gR);
+      /* (R101: the hospital's own meshes kept by name for the red glow his sight lays on them in the premonition, c_zsight.js PREM:
+         every batch of the blocks' own materials made by this flush, nothing of the slope, the trees or the dark openings) */
+      { const n0 = gR.children.length; flush(gR); const own = new Set([mEnd, mSide, mWing, mSlab, mWhite, mRoofH, mSoffit]);
+        HILL54.blocks = gR.children.slice(n0).filter(o => o.isMesh && own.has(o.material)); }
     }
     /* THE BOARD ANSWERS HIS TORCH: a reflective sign gives a torch's light back to the one holding it. With the torch on and
        the lens turned toward it, the board's own words glow, more the squarer he faces it and the nearer he stands; with
@@ -10336,7 +10347,8 @@
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot,
-      pourAt: () => POUR.at                                    // (R102: when the stream begins in the balcony's beat, for the endings' pour sound)
+      /* (R102: when the stream begins in the balcony's beat, for the endings' pour sound) */
+      pourAt: () => POUR.at
     };
     /* ================================================================ THE NEXT MORNING IN HIS FLAT (the tracker's CP5.5; the
        plan's D and the mornings of its 11 A to D; his R53 and R54 of 15 Dec 2026, of the stand-in shell that stood there:
@@ -12871,7 +12883,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     const railsSnap = () => ({ on: RG.on, t: +RG.t.toFixed(2), s: +RG.s.toFixed(2), v: +RG.v.toFixed(2), held: RG.held, down: +RG.downK.toFixed(2), breath: RG.breath, clears: RG.clears, hits: RG.hits,
                                stg: RG.stg, nerve: +RG.nerve.toFixed(3), broken: RG.broken, chant: +RG.chant.toFixed(2), look: RG.look ? RG.look.st : null, failed: RG.failed ? RG.failWhy : '', ranks: RG.ranks.join(''), perfects: RG.perfects,
-                               through: RG.through, taps: RG.taps, misses: RG.misses, wave: RG.wave, ended: RG.ended, streak: RG.streak, shots: RG.shots, landed: RG.landed, grab: RG.grab ? [+RG.grab.k.toFixed(2), +RG.grab.w.toFixed(2)] : null, card: RG.card ? +RG.card.age.toFixed(2) : null,
+                               through: RG.through, taps: RG.taps, misses: RG.misses, wave: RG.wave, ended: RG.ended, streak: RG.streak, shots: RG.shots, landed: RG.landed, grab: RG.grab ? [+RG.grab.k.toFixed(2), +RG.grab.w.toFixed(2)] : null, card: RG.card ? +RG.card.age.toFixed(2) : null, closing: RG.card && RG.card.closing != null ? +RG.card.closing.toFixed(2) : null,
                                ghosts: RG.ghosts.map(G => [G.kind, G.st, +ghostGap(G).toFixed(2), +G.d.toFixed(2), +G.y.toFixed(2), +G.fade.toFixed(2), G.at ? G.at.map(v => +v.toFixed(2)) : null, +ghRing(G).toFixed(2), G.P ? !!G.P.ready : true, G.id]) });
     /* ================================================================ THE GAME'S OWN HUD, DRAWN (masters/v32.0/parts/c_zhud.js;
        his R41 of docs/V32.0-E5C4-PLAN.md: "the hud ui looks so bad, cant you polish it to look better?"). Every mark of
@@ -13330,39 +13342,60 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        as the patch's smoke is (the same program, made here at the build so nothing is compiled on screen), and seen only while
        the fence film holds his sight open on the buildings (c_yfilm.js premF): every puff a pure function of the film's clock,
        so a seek, a skip and a slow phone land on the same picture */
-    const PREM = { g: null, puffs: [] };
+    const PREM = { g: null, puffs: [], auras: [] };
     function premMake54() {
       if (PREM.g || ctx.visionLayer == null || !HILL54.sil || !HILL54.sil.length) return;
       let s = 1015401; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
       PREM.g = new THREE.Group(); PREM.g.name = 'the red smoke round the buildings in his sight (R101)'; PREM.g.visible = false; world.add(PREM.g);
+      /* (drawn with no depth, as the patch's: the vision's spirit pass keeps none (vision.js: its target has no depth buffer), so
+         a wisp is hidden by nothing; the outline therefore holds only points he can see from the stair's foot, b_yhill.js) */
       const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: rbWisps[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
         m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
         m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n\tgl_FragColor.rgb *= gl_FragColor.a;'); };
         m.customProgramCacheKey = () => 'e5c4 sprite laid by its strength';
         m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation;
         const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; sp.visible = false; PREM.g.add(sp); return sp; };
+      /* two wisps at each point of the outline, standing ON it and rising off it (taller than wide, turned only a little, so they
+         read as smoke going up and never as round blots: the first pictures of build 110 showed red blots scattered over the
+         walls and the ground) */
       HILL54.sil.forEach((p, i) => {
-        const red = i % 4 !== 3;
-        PREM.puffs.push({ sp: sprite(i, red ? RBS.red : RBS.black), red, x: p[0] + (q() - 0.5) * 1.4, y: p[1] + (q() - 0.5) * 1.0, z: p[2] + (q() - 0.5) * 1.4,
-          ph: q(), cyc: 3.6 + q() * 2.4, rise: 0.7 + q() * 0.7, sz: 3.4 + q() * 2.4, rot0: q() * 6.2832, turn: (q() - 0.5) * 0.7, fl: q() * 6.2832 });
+        for (let j = 0; j < 2; j++) {
+          const red = (i * 2 + j) % 4 !== 3;
+          PREM.puffs.push({ sp: sprite(i * 2 + j, red ? RBS.red : RBS.black), red, x: p[0] + (q() - 0.5) * 1.0, y: p[1] + (q() - 0.5) * 0.5, z: p[2] + (q() - 0.5) * 1.0,
+            ph: q(), cyc: 2.8 + q() * 2.2, rise: 2.0 + q() * 2.6, w: 1.3 + q() * 1.0, h: 2.8 + q() * 2.0, rot0: (q() - 0.5) * 0.4, turn: 0.06 + q() * 0.1, fl: q() * 6.2832 });
+        }
       });
+      /* THE GLOW ON THE WALLS THEMSELVES: the hospital's own meshes (b_yhill.js HILL54.blocks) given the vision's glowing
+         silhouette in the tree's red, made here at the build and unseen (alpha 0) until his sight reaches them, so the red
+         stands along every edge the eye can see of them, the walls' faces dim under it */
+      if (ctx.spiritAura && HILL54.blocks) for (const m of HILL54.blocks) {
+        const A = ctx.spiritAura(m, { color: RBS.red, fill: 0.0, rim: 1.4, flicker: 0.18, power: 1.7, xray: 0 });
+        if (A) { A.set('uAlpha', 0); PREM.auras.push(A); }
+      }
     }
     premMake54();
-    /* one frame of it: `t` the film's clock, `vr` the vision's radius the film holds (a puff shows once the wave has passed it,
-       as every spirit does, and goes as the wave comes back), `k` its own strength; each puff born at its edge, rising and
-       growing, gone at the top of its own cycle, flickering a little */
+    /* one frame of it: `t` the film's clock, `vr` the vision's radius the film holds (a wisp shows once the wave has passed it,
+       as every spirit does, and goes as the wave comes back), `k` its own strength; each wisp born on its edge, rising,
+       stretching and thinning, gone at the top of its own cycle; the walls' glow coming up as the wave reaches them and
+       breathing a little while it holds */
     function premFrame54(t, vr, k) {
       const g = PREM.g; if (!g) return;
-      g.visible = k > 0.001 && vr > 0.05;
-      if (!g.visible) return;
+      const on = k > 0.001 && vr > 0.05;
       camera.getWorldPosition(_svEye);
+      const near = (() => { let dn = Infinity; for (const p of HILL54.sil) dn = Math.min(dn, Math.hypot(p[0] - _svEye.x, p[1] - _svEye.y, p[2] - _svEye.z)); return dn; })();
+      const ga = on ? k * Math.min(1, Math.max(0, (vr - near) / 14)) : 0;
+      for (const A of PREM.auras) { A.set('uAlpha', ga > 0.001 ? 1 : 0); A.set('uFill', 0.05 * ga * (0.8 + 0.2 * Math.sin(t * 2.1))); A.set('uRim', (1.0 + 0.5 * Math.sin(t * 1.3)) * ga); }
+      g.visible = on;
+      if (!on) return;
       for (const P of PREM.puffs) {
-        const c = (t / P.cyc + P.ph) % 1, life = Math.sin(Math.PI * c);
-        const x = P.x + Math.sin(t * 0.7 + P.ph * 6.2832) * 0.5, y = P.y + c * P.rise * P.cyc * 0.6, z = P.z + Math.cos(t * 0.6 + P.ph * 6.2832) * 0.5;
+        const c = (t / P.cyc + P.ph) % 1, life = Math.sin(Math.PI * Math.min(1, c * 1.25));
+        const x = P.x + Math.sin(t * 0.9 + P.ph * 6.2832) * 0.35, y = P.y + c * P.rise, z = P.z + Math.cos(t * 0.8 + P.ph * 6.2832) * 0.35;
         const d = Math.hypot(x - _svEye.x, y - _svEye.y, z - _svEye.z);
         const rev = 1 - Math.min(1, Math.max(0, (d - (vr - 1.5)) / 3.0));
-        const a = (P.red ? 0.8 : 0.6) * life * rev * k * (0.82 + 0.18 * Math.sin(t * 2.3 + P.fl));
-        P.sp.position.set(x, y, z); P.sp.scale.setScalar(P.sz * (0.7 + 0.6 * c)); P.sp.material.rotation = P.rot0 + P.turn * t;
+        const a = (P.red ? 0.62 : 0.45) * life * rev * k * (0.85 + 0.15 * Math.sin(t * 2.3 + P.fl));
+        const sw = P.w * (0.8 + 0.5 * c), sh = P.h * (0.6 + 0.8 * c);
+        /* (a sway about its own lean, never a spin: a turn growing with the film's clock laid them flat like leaves) */
+        P.sp.position.set(x, y + sh * 0.4, z); P.sp.scale.set(sw, sh, 1); P.sp.material.rotation = P.rot0 + P.turn * Math.sin(t * 0.7 + P.fl);
         P.sp.material.opacity = Math.max(0, Math.min(1, a)); P.sp.visible = P.sp.material.opacity > 0.004;
       }
     }
@@ -13422,7 +13455,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (kit && kit.visionStrain && SV54.ring) kit.visionStrain(null);
       SV54.ring = false;
       if (SV54.g) { SV54.g.visible = false; for (const P of SV54.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }
-      if (PREM.g) { PREM.g.visible = false; for (const P of PREM.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }   // (R101's smoke)
+      /* (R101's smoke and glow) */
+      if (PREM.g) { PREM.g.visible = false; for (const P of PREM.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }
+      for (const A of PREM.auras) A.set('uAlpha', 0);
       PRM.held = false;
     }
     /* ================================================================ THE GAME'S VOICES (the plan's 9.3.8b; Chad's R35, 15 Dec
@@ -13882,7 +13917,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       api.sfx(T.morning - 0.6, 'u54mmorn', 0.85); api.sfxFade(T.black, T.end - 0.2, 'u54mmorn');
       /* (R102) the holy water heard as it is poured over Ryan's head on the balcony, in every ending: the pour, its splash off him
          and the drips, from the moment the stream begins (c_ymorning.js morningPour: POUR.at into the balcony's beat) */
-      { const tp = T.balcony + api.stage.films.pourAt() - 0.05; api.sfx(tp, 'u54pour', 0.8); }   // (its time held in a name first: the warm scan reads only a cue whose time has no call in it)
+      /* (its time held in a name first: the warm scan reads only a cue whose time has no call in it) */
+      { const tp = T.balcony + api.stage.films.pourAt() - 0.05; api.sfx(tp, 'u54pour', 0.8); }
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
       fade(T.black, T.end - 0.2, 0, 1);

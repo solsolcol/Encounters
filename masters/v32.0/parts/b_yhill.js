@@ -318,16 +318,24 @@
            far corner; the slab's roof line and its corners. World points, in order, nothing drawn here */
         HILL54.sil = [];
         { const add = (u, y, v) => HILL54.sil.push(L3(u, y, v));
-          for (let u = -W2 - OV; u <= W2 + OV + 0.01; u += 2.4) add(u, EV + 0.6, -OV);
-          for (let v = 2; v <= DEP; v += 4) { add(-W2 - OV, EV + 0.4, v); add(W2 + OV, EV + 0.4, v); }
-          for (let v = W2; v <= DEP - W2 + 0.01; v += 4) add(0, EV + RID + 0.5, v);
+          /* (the end's eave line closer set than the rest: it is the edge his eye holds longest) */
+          for (let u = -W2 - OV; u <= W2 + OV + 0.01; u += 1.6) add(u, EV + 0.6, -OV);
+          /* (the long sides only where they leave the end wall, and no ridge: from the stair's foot the rest of both lies behind
+             the end wall and the crest, and the smoke is drawn with no depth (the vision's spirit pass has none), so their wisps
+             stood on the wall's face and on the slope below it: build 111's fourth pictures) */
+          for (let v = 2; v <= 6; v += 4) { add(-W2 - OV, EV + 0.4, v); add(W2 + OV, EV + 0.4, v); }
           for (let y = 0.8; y <= EV; y += 2.6) { add(-W2 - 0.3, y, -0.5); add(W2 + 0.3, y, -0.5); }
-          HILL54.silMain = HILL54.sil.length;                     // (the main block's points end here; the wing's, below)
+          /* (the main block's points end here; the wing's, below) */
+          HILL54.silMain = HILL54.sil.length;
           for (let u = -30; u <= -W2 - 1; u += 3) add(u, 8.6, 8);
-          for (let y = 1.2; y <= 7.6; y += 2.6) add(-30.3, y, 7.8);
-          HILL54.silWing = HILL54.sil.length;                     // (and the wing's here; the slab's after)
+          /* (the wing's lower corner is behind the crest from the stair's foot: its top only) */
+          for (let y = 6.4; y <= 7.6; y += 2.6) add(-30.3, y, 7.8);
+          /* (and the wing's here; the slab's after) */
+          HILL54.silWing = HILL54.sil.length;
           for (let u = 13; u <= 33.01; u += 3.3) add(u, 24.8, 44);
-          for (let y = 2.5; y <= 24; y += 4.3) { add(12.7, y, 43.8); add(33.3, y, 43.8); } }
+          /* (and the slab's upper half only: drawn with no depth, the smoke of its lower corners showed through the hill onto the
+             stair, build 111's first pictures) */
+          for (let y = 11.1; y <= 24; y += 4.3) { add(12.7, y, 43.8); add(33.3, y, 43.8); } }
         /* the forecourt's far wall of trees, and the big trees round the blocks (the road trees' own far bodies: nobody
            comes within 45 m of the hilltop) */
         quad(wallH, L3(-84, -3, 66), L3(84, -3, 66), L3(84, 23, 66), L3(-84, 23, 66), 0, 0);
@@ -351,7 +359,10 @@
           const p = [Eh.x + (Eh.tx * cx - Eh.tz * sx) * R0, Eh.z + (Eh.tz * cx + Eh.tx * sx) * R0];
           if (prev) { quad(wallH, [prev[0], -1, prev[1]], [p[0], -1, p[1]], [p[0], 25, p[1]], [prev[0], 25, prev[1]], u, 0); u += Math.hypot(p[0] - prev[0], p[1] - prev[1]); }
           prev = p; } }
-      flush(gR);
+      /* (R101: the hospital's own meshes kept by name for the red glow his sight lays on them in the premonition, c_zsight.js PREM:
+         every batch of the blocks' own materials made by this flush, nothing of the slope, the trees or the dark openings) */
+      { const n0 = gR.children.length; flush(gR); const own = new Set([mEnd, mSide, mWing, mSlab, mWhite, mRoofH, mSoffit]);
+        HILL54.blocks = gR.children.slice(n0).filter(o => o.isMesh && own.has(o.material)); }
     }
     /* THE BOARD ANSWERS HIS TORCH: a reflective sign gives a torch's light back to the one holding it. With the torch on and
        the lens turned toward it, the board's own words glow, more the squarer he faces it and the nearer he stands; with

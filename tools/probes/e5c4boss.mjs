@@ -6,6 +6,7 @@
      THE TREE LOOKS after a strand is snapped: his eyes go down until it has looked away; what it sends meanwhile (a
        bundle let down, the soldiers) is answered as on the road: a red ring first, then an amber one;
      ITS HAIR ALONG THE GROUND once its hold is broken: each runner's tip, the furthest along first; the lady in red;
+     ITS LAST HOLD (build 110, R100): the runners answered as before and CHANT ALOUD pressed the moment its meter is full;
      with no breath left: EYES DOWN until they are back.
      ENC_DIST=<snapshot> CHROMIUM_PATH=... OUT=<dir> REACT=0.35 SHOTS=1 sh tools/bslot.sh node tools/probes/e5c4boss.mjs
        IDLE=1   the player does nothing at all (the fight must be LOST, and say so: a fight nobody can lose is no fight)
@@ -77,10 +78,12 @@ for (let n = 0; n < 60000 && S.on && S.boss; n++) {
   seen.delete('look');
   const red = open.filter(q => q.red).sort((a, b) => b.ring - a.ring)[0], amber = open.filter(q => q.amber).sort((a, b) => a.gap - b.gap)[0];
   const strand = S.ph === 1 ? S.strands.filter(q => q.xy && onScreen(q.xy) && (q.st === 'tight' || q.u >= 0.56)).sort((a, b) => b.u - a.u)[0] : null;
-  const runner = S.ph === 2 ? S.runners.filter(q => q.on && q.xy && onScreen(q.xy) && q.u >= 0.25).sort((a, b) => b.u - a.u)[0] : null;
+  const runner = S.ph >= 2 ? S.runners.filter(q => q.on && q.xy && onScreen(q.xy) && q.u >= 0.25).sort((a, b) => b.u - a.u)[0] : null;
   let tap = null, why = '';
   if (holding) { if (S.breath >= 4 || ((red || strand || runner) && S.breath >= 1)) { await up(2); holding = false; R.heldFor += S.t - holdSince; say({ t: +S.t.toFixed(2), eyes: 'up', breath: S.breath }); } S = await look(); continue; }
   if (S.breath <= 0) { if (S.hold) { await down(2, S.hold[0], S.hold[1]); holding = true; holdSince = S.t; R.holds++; say({ t: +S.t.toFixed(2), eyes: 'down', for: 'breath' }); } S = await look(); continue; }
+  /* (R100, build 110: ITS LAST HOLD, phase 3, cannot be blown: CHANT ALOUD (its key, C) the moment the meter is full) */
+  if (!IDLE && S.ph === 3 && S.chant >= 1 && ready('chant3')) { await p.keyboard.press('KeyC'); R.chants = (R.chants || 0) + 1; seen.delete('chant3'); say({ t: +S.t.toFixed(2), chant: true, ph: S.ph }); S = await look(); continue; }
   if (red && onScreen(red.xy) && ready(red.id + ':red')) { tap = red.xy; why = 'red ' + red.kind; }
   else if (strand && ready('s' + strand.i + (strand.st === 'tight' ? ':tight' : ':low'))) { tap = strand.xy; why = 'strand ' + strand.i + ' u ' + strand.u + ' ' + strand.st; }
   else if (runner && ready('r' + runner.i + ':' + S.runN)) { tap = runner.xy; why = 'runner ' + runner.i + ' u ' + runner.u; }
@@ -96,7 +99,7 @@ const ended = await p.waitForFunction(() => { const E = window.__enc; return E.s
 const E2 = await p.evaluate(() => ({ phase: window.__enc.stage.info().phase, state: window.__enc.getState(), rails: window.__enc.rails().on }));
 await p.screenshot({ path: `${OUT}/end.png` });
 say({ run: { react: REACT, idle: IDLE, seconds: +(S.t - R.t0).toFixed(1), phase: S.ph, snaps: S.snaps, snapsAt: R.snapsAt, taps: R.taps, cleared: S.clears, hit: S.hits, through: S.through, misses: S.misses, nerve: S.nerve,
-             stopped: S.broken, sanity: S.sanity, failed: S.failed || '', eyesDown: { times: R.holds, seconds: +R.heldFor.toFixed(1) }, ended, after: E2 } });
+             stopped: S.broken, sanity: S.sanity, failed: S.failed || '', chants: R.chants || 0, eyesDown: { times: R.holds, seconds: +R.heldFor.toFixed(1) }, ended, after: E2 } });
 /* WHAT WAS SAID (R35): the fight's whole voice log, kept beside the run for tools/probes/e5c4said.py */
 { const vo = await p.evaluate(() => { const v = window.__enc.stage.dbg.rails.voice; return v ? v(true) : null; }).catch(() => null);
   if (vo) { fs.writeFileSync(`${OUT}/voice.json`, JSON.stringify({ t0: R.t0, t1: S.t, n: vo.n, log: vo.log })); say({ voice: { said: vo.n, logged: vo.log.length } }); } }
