@@ -110,7 +110,9 @@ for (let n = 0; n < 60000 && S.on; n++) {
     /* (this box's loop takes several of the game's frames: the taps a thumb would have made since the last look are sent together,
        each its own touch, so the rate against the hold's own clock is a thumb's, about six a second) */
     if (w >= GRABREACT) { if (R.grabW == null || R.grabW > w) R.grabW = w - 0.17; const due = Math.min(5, Math.floor((w - R.grabW) / 0.17));
-      for (let i = 0; i < due; i++) { await down(1, 195 + i * 3, 470); await up(1); R.mash = (R.mash || 0) + 1; } if (due > 0) R.grabW += due * 0.17; }
+      for (let i = 0; i < due; i++) { await down(1, 195 + i * 3, 470); await up(1); R.mash = (R.mash || 0) + 1; } if (due > 0) R.grabW += due * 0.17;
+      if (process.env.HOLDLOG) say({ t: +S.t.toFixed(2), hold: [+k.toFixed(3), +w.toFixed(3)], sent: due, wall: Date.now() - wall0 }); }
+    else if (process.env.HOLDLOG) say({ t: +S.t.toFixed(2), hold: [+k.toFixed(3), +w.toFixed(3)], sent: 0, wall: Date.now() - wall0 });
     if (!R.inGrab) { R.inGrab = true; R.grabs = (R.grabs || 0) + 1; say({ t: +S.t.toFixed(2), seized: true }); }
     S = await look(); continue; }
   if (R.inGrab) { R.inGrab = false; R.grabW = null; say({ t: +S.t.toFixed(2), seized: false, clears: S.clears, hits: S.hits }); }

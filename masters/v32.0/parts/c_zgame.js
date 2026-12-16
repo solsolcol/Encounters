@@ -1868,6 +1868,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                     die(kind, gap = 5, d = 0, y) { const st = kind === 'pontianak' ? 'dive' : kind === 'pocong' ? 'come' : 'stand'; rgLay(kind, st, kind === 'pontianak' ? 0.55 : 0, { gap, d, y, from: gap });
                       const G = RG.ghosts.filter(q => q.kind === kind).pop(); if (!G) return null; ghostDie(G); G.t = 0; GH_TICK[kind](G, 0); return railsSnap(); },
                     hold(k = 0.4, w = 0.8) { rgLay('soldier', 'grab', 1, { gap: RW.grabAt }); if (!RG.grab) return null; RG.grab.k = k; RG.grab.w = w; return railsSnap(); },
+                    /* (the hold's own clock moved by s seconds of the wall, by the game's own tick: a probe times real taps against it, the
+                       standing rule's fake clock (v21.2), as this box draws a frame a second and no loop of its own keeps a thumb's pace) */
+                    holdTick(s) { grabTick(+s || 0); return railsSnap(); },
                     hurt(a) { RG.hurt = a == null ? null : { a, t0: RG.t - 0.1 }; return !!RG.hurt; },
                     streak(n, lost) { if (lost) { RG.streak = 0; RG.lostN = n | 0; RG.lostT = RG.t - 0.15; } else { RG.streak = n | 0; RG.streakT = RG.t - 1; } return RG.streak; },
                     taps(list) { RG.tapFx.length = 0; for (const q of list || []) RG.tapFx.push({ x: q[0], y: q[1], t0: RG.t - (q[3] || 0.05), k: q[2] }); return RG.tapFx.length; },

@@ -72,6 +72,23 @@ if (want('grabplay')) {
   if (!broke) bad++;
   await D('step', 0.3); await shot('grab-broken', { broke }); await D('clear');
 }
+if (want('grabpace')) {
+  /* (R97: can a THUMB break it? On the fake clock (the standing rule, v21.2): a soldier's hold laid as it begins, the hold's own
+     clock moved by the game's own tick to each moment a thumb would tap, a human's start first (0.45 s), and each tap a REAL touch
+     through the browser. Three a second must fail; four just make it; five and six with room) */
+  const W2 = await p.evaluate(() => [innerWidth, innerHeight]); const out = [];
+  for (const rate of [3, 4, 5, 6, 8]) {
+    await D('clear'); const h = await D('hold', 0.15, 0); if (!h) { bad++; say({ step: 'grabpace', rate, laid: false }); continue; }
+    let g = await D('holdTick', 0.45), taps = 0, at = 0.45, res = 'held';
+    while (g && g.grab) { await p.touchscreen.tap(Math.round(W2[0] * 0.5 + (taps % 3) * 4), Math.round(W2[1] * 0.56)); taps++; await fr(1);
+      g = await p.evaluate(() => window.__enc.stage.info().story.rails);
+      if (!g.grab) { res = g.ghosts.some(q => q[0] === 'soldier' && q[1] === 'back') ? 'broke' : 'landed'; break; }
+      g = await D('holdTick', 1 / rate); at += 1 / rate;
+      if (!g.grab) { res = g.ghosts.some(q => q[0] === 'soldier' && q[1] === 'back') ? 'broke' : 'landed'; break; } }
+    out.push({ rate, taps, at: +at.toFixed(2), res }); }
+  const ok = out.find(o => o.rate === 3).res !== 'broke' && out.filter(o => o.rate >= 4).every(o => o.res === 'broke');
+  say({ step: 'grabpace', ok, out }); if (!ok) bad++; await D('clear');
+}
 if (want('hurt')) {
   for (const [nm, a] of [['ahead-right', 0.55], ['right', 1.57], ['behind-left', -2.5]]) { await D('clear'); await D('hurt', a); await D('step', 0); await shot('hurt-' + nm, { a }); }
   await D('hurt', null); await D('clear');
