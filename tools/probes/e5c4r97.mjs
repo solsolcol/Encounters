@@ -114,9 +114,14 @@ if (want('card')) {
      its fold and its line, then what follows) */
   if (open && want('close')) {
     await p.keyboard.press('Enter');
-    for (const [nm, n] of [['close-a', 2], ['close-b', 2], ['close-c', 3], ['close-d', 6]]) { await fr(n);
+    /* (the fold held at a share of its length for each picture, rgDbg.cardHold: this box draws a frame a second and the whole
+       close passed between two pictures; then let go, and what follows) */
+    for (const [nm, u] of [['close-a', 0.15], ['close-b', 0.4], ['close-c', 0.62], ['close-d', 0.85]]) {
+      const h = await D('cardHold', u); await fr(3);
       const st = await p.evaluate(() => { const r = window.__enc.stage.info().story.rails; return { card: r.card, closing: r.closing, state: window.__enc.getState() }; });
-      say({ step: nm, st }); await shot(nm, st); }
+      say({ step: nm, u, h, st }); await shot(nm, st); }
+    await D('cardHold', null); await fr(6);
+    { const st = await p.evaluate(() => ({ state: window.__enc.getState() })); say({ step: 'close-after', st }); await shot('close-after', st); }
   }
 }
 say({ done: true, errs: errs.length, bad });

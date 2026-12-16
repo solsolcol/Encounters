@@ -11694,7 +11694,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          the old short cry only where none is voiced) */
       cutLine('zv'); VO.wait.length = 0; if (!voGrunt('groan')) voGrunt('ugh'); rgAt(1.4, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it)
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
-      rgNerve(-RN.hit); RG.chant *= 0.5;                      // (a scare takes half of what the chant had gathered)
+      /* (a scare takes a quarter of what the chant had gathered: half, as it was, left an ordinary player hit a few times in a
+         stretch with no chant at the swarm that needs it, and the swarm then took the rest: build 111's bot, from stretch 2,
+         13 hits and a faint without ever filling it) */
+      rgNerve(-RN.hit); RG.chant *= 0.75;
       rgCost(RW.hitSanity);
     }
     /* what a hit takes from his Sanity (the minigame's price, v9.3); one that would take the last of it is the loss: he
@@ -11802,6 +11805,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     /* (R100) THE SWARM COMES: four pocongs from four sides at once, and with them the soldiers (at the dead lamp) or the pontianak and
        two soldiers (at the banana clumps); a held instant, then the game slowed a second; the call; the chant's button asking */
     function swarmGo() {
+      /* (the nine see it too and begin to chant under their breath: a quarter of the meter given at once, so a player who has
+         blown well comes to the swarm with CHANT ALOUD ready; it is still only his to call) */
+      RG.chant = Math.min(1, RG.chant + BN.swarmJoin);
       const k = RG.stg, full = RG.chant >= 1; RG.swarmT = RG.t;
       sfx54('u54msting', 1, 0); sfx54('u54cry', 0.85, 0); if (kit && kit.buzz) kit.buzz([60, 40, 60, 40, 140]);
       rgStop(0.16, 0.5); if (kit && kit.railsSlow) { kit.railsSlow(0.5, { secs: 0.1 }); RG.slowT = RG.t + 1.0; }
@@ -12298,7 +12304,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.055,
                  runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14,
                  /* (R100) ITS LAST HOLD: how long before it has him; the nine joining in, a second; how high he is drawn; their nerve going; its hair, slower */
-                 p3: 26, p3Fill: 0.05, p3Lift: 0.5, p3Drain: 0.008, p3Gap: 2.8 };
+                 p3: 26, p3Fill: 0.05, p3Lift: 0.5, p3Drain: 0.008, p3Gap: 2.8, swarmJoin: 0.25 };
     const RB = { on: false, ph: 0, t: 0, t2: 0, t3: 0, freed: -9, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], ends: [], fr: { bx: 0, bz: -1, rx: 1, rz: 0 }, torch: null };
     /* (15 Dec 2026, his R57: "Why is it white smoke? Does this make sense to you? And why it looks so ugly"; R58 to R61: "You
@@ -12712,7 +12718,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     const rgDbg = { freeze(on = true) { RG.frozen = !!on; return RG.frozen; }, only(kind) { RG.only = kind || null; return RG.only; }, lay: rgLay,
                     /* (a probe begins the game with no instructions window; sets a stretch to begin at; fills the chant's meter) */
                     score: () => scSnap(), voice: (all) => ({ n: VO.n, log: all ? VO.log.slice() : VO.log.slice(-40), waiting: VO.wait.length, on: VO.on }),
-                    brief(on) { RG.noBrief = !on; return !RG.noBrief; }, card(on) { RG.noCard = !on; return !RG.noCard; }, RR, grabWin: () => RW.grabWin, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
+                    brief(on) { RG.noBrief = !on; return !RG.noBrief; }, card(on) { RG.noCard = !on; return !RG.noCard; },
+                    cardHold(u) { const C = RG.card; if (!C || C.closing == null) return null; C.hold = u == null ? null : Math.max(0, Math.min(0.999, +u)); return { age: +C.age.toFixed(2), closing: +C.closing.toFixed(2), hold: C.hold }; }, RR, grabWin: () => RW.grabWin, at(k, b = 0) { RG.atOnce = [k, b]; return RG.atOnce; }, fill() { RG.chant = 1; return true; }, treeLook(fast) { treeLook(!!fast); return true; }, RN, RST,
                     /* (the held game stepped on by exactly `dt`: a strike a fifth of a second long, a twentieth at a time) */
                     step(dt) { RG.t += dt; RG.tOff -= dt; RG.downK = rg01(RG.downK + (RG.held ? dt / RW.downSecs : -dt / RW.upSecs)); for (const G of RG.ghosts.slice()) GH_TICK[G.kind](G, dt); rgDue(); rgFxDue(); burstTick(dt); dfxTick(dt); rgFx(); rgMarks(); return railsSnap(); },
                     clear() { for (const G of RG.ghosts.slice()) ghostGone(G); for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; B.t0 = -9; } dfxClear(); grabOff(); RG.hurt = null; RG.tapFx.length = 0; return true; }, look(yawOff, pitch, zoom) { RG.camHold = yawOff == null ? null : [yawOff, pitch != null ? pitch : RW.upPitch, zoom || 1]; return true; },
@@ -12840,7 +12847,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function cardTap() { const C = RG.card; if (!C || C.age < 1.4 || C.closing != null) return;
       C.closing = C.age; sfx54('u54eyesup', 0.6, 0); sfx54('u54swoop', 0.4, 0, 1.25); if (kit && kit.buzz) kit.buzz([16]);
       if (kit && kit.rails) kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt }); }
-    function cardFrame(wdt) { const C = RG.card; C.age += wdt; RG.t += wdt; dfxTick(wdt); burstTick(wdt);
+    /* (a probe may hold the card's close at a share of its 0.75 s, rgDbg.cardHold: this box draws a frame a second, and the
+       whole fold passed between two pictures) */
+    function cardFrame(wdt) { const C = RG.card; if (C.hold != null && C.closing != null) C.age = C.closing + C.hold * CARD_CLOSE; else C.age += wdt; RG.t += wdt; dfxTick(wdt); burstTick(wdt);
       if (C.closing != null) { const u = C.age - C.closing; if (!C.flared && u >= 0.5) { C.flared = true; sfx54('u54refill', 0.5, 0, 1.35); }
         if (u >= CARD_CLOSE) { rgEndGo(); return; } }
       /* (its rings ticking in one by one; its rank set down) */
