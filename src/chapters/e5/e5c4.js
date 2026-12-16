@@ -8933,7 +8933,7 @@
        from Ryan himself (d_play.js: the pile is live only while the question stands) */
     function turnBegin() {
       phase = 'turn'; play.busy = false; lookAt0('TREE'); warm('turn');
-      worldPhase('turn'); folReset();
+      worldPhase('turn'); folReset(); HOLD54.live = true;
       /* (M9, 16 Dec 2026: THE QUESTION'S OWN PICTURE. The eye at lamp A looked level past Ryan, and on a phone the decision's
          window covers the lower half of the screen, so the boy the question is about stood under the window and only the
          crown and the bus stop were seen. The eye now looks down at him, a quarter of the way toward the tree's trunk, his
@@ -9005,7 +9005,18 @@
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
       folTick(wdt); inTick(wdt); fenceTick(); }
-    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); }
+    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); holdTick(wdt, st); }
+    /* (M9, 16 Dec 2026, the code read's L17: THE HOLD AT THE QUESTION. Its words say the red smoke is on Ryan's shoulders,
+       and the endings' films lay the fight's five knots of it on him from their first frame (c_zgame.js hairFilm), but
+       nothing laid them while the question was open: after a real fight its last frame stood frozen, after a Continue
+       there was nothing at all. Laid here on every frame the question's ground is up and no film is playing; a film lays
+       its own, and hands it back with its end) */
+    const HOLD54 = { live: false, on: false, t: 0 };
+    const HOLD_ST = new Set(['play', 'decide', 'menu', 'inventory']);
+    function holdTick(wdt, st) {
+      if (HOLD54.live && phase === 'turn' && HOLD_ST.has(st)) { HOLD54.t += wdt; HOLD54.on = true; hairFilm(true, 0, HOLD54.t); }
+      else if (HOLD54.on && st !== 'cine') { HOLD54.on = false; hairFilm(false); }
+    }
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and
@@ -9018,6 +9029,7 @@
       if (kit.visionUrge) kit.visionUrge(false);
       if (kit.urge) kit.urge(null);
       inStop(); railsStop(); bossStop(); folReset();
+      HOLD54.live = false; HOLD54.on = false;                    // (the hold at the question: laid again only by turnBegin)
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
