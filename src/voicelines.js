@@ -3449,7 +3449,7 @@
     { id: "ry54A4", who: "ryan54", ch: "e5c4", where: "A: the balcony, after the water",
       text: "Brother. Last night. I really saw something.", secs: 4.17 },
     { id: "zv54A10", who: "jamesAdult", ch: "e5c4", where: "A: the balcony",
-      text: "I know.", secs: 0.87 },
+      text: "I know.", secs: 1.02 },
     { id: "ry54A5", who: "ryan54", ch: "e5c4", where: "A: the balcony",
       text: "What was it?", secs: 1.27 },
     { id: "zv54A11", who: "jamesAdult", ch: "e5c4", where: "A: the balcony",

@@ -209,8 +209,12 @@
     musicVol: 0,
     /* THE CHAPTER'S OWN MIX from its first build (the engine's 87th seam; his R58 of the last chapter: "The background
        music is all too soft"): the background dips 11 dB under a line and a limiter holds the sum under full scale.
-       Measured film by film as the game plays it (tools/probes/mixrender.mjs) before it goes live */
-    mix: { duck: 0.28, limit: true },
+       Measured film by film as the game plays it (tools/probes/mixrender.mjs) before it goes live. (M10, build 100: the
+       measure of build 99, the live one, read the films' music with nobody speaking at -22 to -25 dBFS where R58 asks
+       about -19 to -21, and six lines under 10 dB over the music. The films' pieces are made 3 dB louder (music.sh) and
+       the duck is deeper, 0.2 (-14 dB), so every line keeps its 10 dB over the louder music; the five quiet takes lifted
+       in the voice chain, picks.json `level` and `lead`) */
+    mix: { duck: 0.2, limit: true },
     /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
        (c_play.js bedsTick): the village, the road's insects, the tree's hush, the hill; the walk's music in and back; the
        chant through him. A film's own are its sfx cues (z_tail.js, y_endings.js) */

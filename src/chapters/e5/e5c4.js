@@ -91,7 +91,7 @@
     'zv54i4': 2.41, 'zv54i5': 3.85, 'zv54i6': 3.61, 'zv54i7': 3.93, 'zv54i8': 8.09, 'zv54i9': 2.17, 'zv54i10': 1.85,
     'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54b9': 5.29, 'zv54t1': 5.45, 'zv54A': 4.41,
     'zv54B': 3.77, 'zv54C': 3.77, 'zv54D': 3.53, 'zv54A1': 1.85, 'zv54A2': 2.97, 'zv54A3': 1.37, 'zv54A4': 10.17,
-    'zv54A5': 7.05, 'zv54A6': 4.41, 'zv54A7': 3.21, 'zv54A8': 4.73, 'zv54A9': 5.69, 'zv54A10': 0.87,
+    'zv54A5': 7.05, 'zv54A6': 4.41, 'zv54A7': 3.21, 'zv54A8': 4.73, 'zv54A9': 5.69, 'zv54A10': 1.02,
     'zv54A11': 2.33, 'zv54A12': 6.55, 'zv54A13': 9.93, 'zv54A14': 9.37, 'zv54B1': 2.33, 'zv54B2': 2.73,
     'zv54B3': 5.13, 'zv54B4': 3.93, 'zv54B5': 1.13, 'zv54B6': 7.51, 'zv54B7': 7.29, 'zv54B8': 12.09, 'zv54B9': 2.73,
     'zv54B10': 2.65, 'zv54C1': 1.77, 'zv54C2': 1.05, 'zv54C3': 5.53, 'zv54C4': 7.37, 'zv54C5': 8.41, 'zv54C6': 3.37,
@@ -728,8 +728,12 @@
     musicVol: 0,
     /* THE CHAPTER'S OWN MIX from its first build (the engine's 87th seam; his R58 of the last chapter: "The background
        music is all too soft"): the background dips 11 dB under a line and a limiter holds the sum under full scale.
-       Measured film by film as the game plays it (tools/probes/mixrender.mjs) before it goes live */
-    mix: { duck: 0.28, limit: true },
+       Measured film by film as the game plays it (tools/probes/mixrender.mjs) before it goes live. (M10, build 100: the
+       measure of build 99, the live one, read the films' music with nobody speaking at -22 to -25 dBFS where R58 asks
+       about -19 to -21, and six lines under 10 dB over the music. The films' pieces are made 3 dB louder (music.sh) and
+       the duck is deeper, 0.2 (-14 dB), so every line keeps its 10 dB over the louder music; the five quiet takes lifted
+       in the voice chain, picks.json `level` and `lead`) */
+    mix: { duck: 0.2, limit: true },
     /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
        (c_play.js bedsTick): the village, the road's insects, the tree's hush, the hill; the walk's music in and back; the
        chant through him. A film's own are its sfx cues (z_tail.js, y_endings.js) */
@@ -12422,7 +12426,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (D's: its tone as Ryan says it is no longer sitting; the group's cry with her scream; the panic's sting; Uncle Benny
          going down on the road ahead) */
       if (k === 'D') { api.sfx(T.ry54D2 + 0.3, 'u54far', 0.8); api.sfx(T.rs54D1 + 0.1, 'u54cry', 0.9); api.sfx(T.rs54D1 + 0.3, 'u54msting', 0.8); api.sfx(T.js54D2 - 0.9, 'u54pocland', 0.7); }
-      if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.75); api.sfx(T.up + 1.0, 'u54seen', 0.8); api.sfx(T.ry54C3, 'u54cold', 0.6);
+      if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.6); api.sfx(T.up + 1.0, 'u54seen', 0.8); api.sfx(T.ry54C3, 'u54cold', 0.6);
         api.step(T.up + 1.0, () => { const K = api.kit; if (K && K.press) K.press(0.5, { secs: 0.35, cine: true }); });
         api.step(T.walk, () => { const K = api.kit; if (K && K.press) K.press(0, { secs: 1.2 }); }); }
       if (k === 'B') { api.sfx(T.chant, 'u54mchantup', 0.85); api.sfx(T.blow, 'u54blow', 0.95); api.sfx(T.blow + 0.35, 'u54hair', 0.8); api.sfx(T.ring + 0.7, 'u54cold', 0.55); }

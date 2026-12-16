@@ -10590,6 +10590,19 @@ What the baseline contains, by release:
   live build: leak, fixture, HUD harnesses, the mix. Lessons: a fight that holds the run must let it go as it is won; a
   question's words and its picture are one claim; the order a line walks in decides whose face every shot meets, and a
   speaker is held in a lens of his own: moving one set of faces back moved the speakers too (L20).
+- **v32.0 build 100** (16 Dec 2026, deploy `6b220fdb399114458403be61`, verified 822/822). The harnesses on build 99, the
+  live one: leaktest, fixturetest (alone, run again after the machine restarted under it) and hudtest all 1/1. Then the
+  mix, measured as the game plays it (tools/probes/mixrender.mjs, R58), found what no picture shows: the films' music
+  with nobody speaking at -21.6 to -24.7 dBFS (the opening -30.2) where his standard is about -19 to -21, and six lines
+  under 10 dB over the music. Fixed in one build: each film's piece 3 dB louder in its recipe (masters/v32.0/sound/music.sh,
+  -17 where it was -20, the morning -18), the chapter's duck 0.2 (-14 dB) where it was 0.28, four cast takes given their own
+  RMS in the chain (voices/chain.py `level`: Jason's let-down "Nothing happen leh." played 4 dB under his other lines on a
+  phone), "I know." given 0.15 s of quiet first (`lead`: its word began 0.02 s into its file, while the duck was still
+  coming down), ending C's creak 0.6 where it was 0.75 (the louder sum touched full scale there for two samples). Measured
+  again: every line 10.1 dB or more over what is under it, nothing over full scale, the music with nobody speaking -19.6 to
+  -23.0 (the opening -29.5: its people talk almost its whole length; the music reaches -17 where they pause). Booted on a
+  phone, 0 errors. Lesson: the mix is a check of its own, run before a chapter goes live, not after; a short line that
+  begins at once loses its first word under music the duck has not yet brought down.
 
 ## The sheet, version by version
 

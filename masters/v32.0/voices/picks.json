@@ -1619,7 +1619,9 @@
     "heard": "This one ah? Like that only?"
    }
   },
-  "pali": false
+  "pali": false,
+  "level": -15,
+  "level_why": "(M10, mixrender on build 99: its words were under 10 dB over the music; a phone plays them 1 dB under what the louder fence music needs)"
  },
  "rs54f1": {
   "who": "rs",
@@ -1979,7 +1981,9 @@
     "heard": "Nothing happen leh."
    }
   },
-  "pali": false
+  "pali": false,
+  "level": -11,
+  "level_why": "(M10, mixrender on build 99: its words were under 10 dB over the music; a phone plays them at -20.7 dBFS at RMS -16, his low let-down mumble, 4 dB under his other lines; at -12 they still sat 9.1 dB over the louder fence music)"
  },
  "ds54f1": {
   "who": "ds",
@@ -12792,7 +12796,9 @@
     "heard": "I know."
    }
   },
-  "pali": false
+  "pali": false,
+  "lead": 0.15,
+  "lead_why": "(M10, mixrender on build 99: 'I know.' starts 0.02 s into its file, so the duck was still on its way down under his first word; 0.15 s of quiet first)"
  },
  "ry54A5": {
   "who": "ry",
@@ -13517,7 +13523,9 @@
     "heard": "Tonight I cannot sleep already."
    }
   },
-  "pali": false
+  "pali": false,
+  "level": -14,
+  "level_why": "(M10, mixrender on build 99: its words were under 10 dB over the music; a phone plays them 2 dB under what the louder music of ending B needs)"
  },
  "bn54B1": {
   "who": "bn",
@@ -15127,7 +15135,9 @@
     "heard": "Brother. Why you ask them to shine?"
    }
   },
-  "pali": false
+  "pali": false,
+  "level": -14.8,
+  "level_why": "(M10, mixrender on build 99: its words were under 10 dB over the music; a phone plays them 1.2 dB under what the louder music of ending D needs)"
  },
  "zv54D4": {
   "who": "zv",

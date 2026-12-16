@@ -52,13 +52,20 @@ for lid, v in items:
     if t['e_first'] > 0.3: opts = ['--head', '%.2f' % (t['e_first'] - 0.15)] + ([opts[0], '%.2f' % (float(opts[1]) - (t['e_first'] - 0.15))] if opts else []); cut.append('its lead cut 0.15 s before the voice')
     opts += ['--fade', '0.03' if t['len'] - t['e_last'] < 0.15 and '--keep' not in opts else '0.12']
     p = os.path.join(TMP, 'p_%s.wav' % lid); run('python3', PREP, src, p, *opts)
+    # (M10, 16 Dec 2026: tools/probes/mixrender.mjs) a line whose words begin at once lost its first word under the music,
+    # the duck taking 120 ms to come down from the line's start: such a line names `lead`, seconds of quiet laid before it
+    if v.get('lead'):
+        q = os.path.join(TMP, 'q_%s.wav' % lid); run('ffmpeg', '-v', 'error', '-y', '-i', p, '-af', 'adelay=%d:all=1' % round(v['lead'] * 1000), q)
+        p = q; cut.append('%.2f s of quiet laid before it' % v['lead'])
     if v['who'] == 'zv':
         h = os.path.join(TMP, 'h_%s.wav' % lid); run('ffmpeg', '-v', 'error', '-y', '-i', p, '-af', 'highpass=f=70:poles=2', '-ar', '48000', '-ac', '1', h)
         L = enc_peak(lid, h, -6.85, -6.6); how = 'him'
     else:
-        lv = -17 if v.get('chant') else -16
+        # (M10: a take whose words a phone plays well under its neighbours', its energy low or its read soft, names its own
+        #  RMS, `level`, the limiter still holding its peaks at -1.5)
+        lv = -17 if v.get('chant') else v.get('level', -16)
         w = os.path.join(TMP, 'w_%s.wav' % lid); run('python3', LEVEL, p, w, str(lv))
-        L = enc_flat(lid, w); how = 'chant, RMS %d' % lv if v.get('chant') else 'cast, RMS %d' % lv
+        L = enc_flat(lid, w); how = 'chant, RMS %d' % lv if v.get('chant') else 'cast, RMS %g' % lv
         if lid in PHONE:
             b = os.path.join(TMP, 'b_%s.wav' % lid); run('ffmpeg', '-v', 'error', '-y', '-i', w, '-af', BAND, '-ar', '48000', '-ac', '1', b)
             bw = os.path.join(TMP, 'bw_%s.wav' % lid); run('python3', LEVEL, b, bw, str(lv))

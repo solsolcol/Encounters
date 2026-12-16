@@ -2068,7 +2068,8 @@ masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 the chant he now recognises clearing the path, "don't look, just walk" under a great tree, a devotee's fever and the holy
 water the next morning) was built from 14 Dec 2026 and is LIVE since 16 Dec 2026 at his R64 ("Deploy now", over his R2's
 "show me when whole"): VERSION 32.0, build 99, deploy `6b21f9cf8979b1d2564c6506`, byte-verified (822 files); the M9 checks
-still to run run after, on the live build. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+still to run run after, on the live build. Build 100 live the same day (deploy `6b220fdb399114458403be61`): the harnesses green on
+build 99; the mix measured (R58) and the films' music made 3 dB louder, the duck 0.2, five quiet lines lifted. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
 milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
 of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
 every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
