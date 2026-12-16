@@ -10572,6 +10572,24 @@ What the baseline contains, by release:
   the plant behind Lily's head. Lessons: a generated body's printed accessories are on its skin as well as in its shape, so
   its paint is judged from every side, above included; a view-by-view repaint must finish one stage before the next reads it;
   and every rule that adds or removes paint is checked in the game's own pictures before it ships, never only in the lab's.
+- **v32.0 build 99** (16 Dec 2026, EPISODE 5 CHAPTER 4, THE THING IN THE TREE, LIVE; deploy `6b21f9cf8979b1d2564c6506`,
+  verified 822/822). S1·19, case seven: the night walk with nine devotees from Changi Village to the foot of Old Changi
+  Hospital's hill and back, the thing in the great tree near lamp A, Ryan's fever and the holy water the next morning.
+  Planned with its creative and storytelling direction first (R1) and built from its tracker (docs/V32.0-E5C4-BUILD.md)
+  over builds 1 to 98, never deployed while it was being made (R2); his R37 ("Keep going, dont stop and dont ask me
+  anymore questions") held through it, every choice a default written down (the tracker's §8). Its game, at his R8 to
+  R40: an on-rails golden-breath game in Time Crisis's genre (the road's ghosts of the region's stories, the pocong, the
+  headless soldiers, the pontianak and the lady in red, coming from every side and distance, each its own shot), its
+  boss the fight to free Ryan under the tree; designed HUD, music, voices (246 lines), sounds. Went live DURING its M9 at
+  his R64 ("Deploy now", over R2's wait). M9 so far (docs/V32.0-E5C4-CODEREVIEW.md): the code read found the fight's held
+  start never let go (every later save came back at the fight: fixed and proved by the real path), the question's words
+  untrue to the picture (hair; the red smoke now) and its picture hiding Ryan under the decision window, the question
+  opening under a finger still fighting (a played run went on into ending C), and the smiling faces at the tense
+  moments (the line's front row Desmond and Jason now); every Continue, a replay, the advance from e5c3, the way back
+  and the tree fight played by a phone's hands and all four endings to their cards: no page error. Still to run on the
+  live build: leak, fixture, HUD harnesses, the mix. Lessons: a fight that holds the run must let it go as it is won; a
+  question's words and its picture are one claim; the order a line walks in decides whose face every shot meets, and a
+  speaker is held in a lens of his own: moving one set of faces back moved the speakers too (L20).
 
 ## The sheet, version by version
 
