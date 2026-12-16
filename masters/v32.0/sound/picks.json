@@ -468,7 +468,14 @@
   "ch": 2,
   "loop": false,
   "where": "the walk to the fence and the hill's foot, under the whole film",
-  "why": "take b: take a came all bass (a phone plays 6 % of it); b 32 %; made by stems.py piece: a phone plays it at -20.0 dBFS, peak -2.00, 53.50 s"
+  "why": "take b: take a came all bass (a phone plays 6 % of it); b 32 %; made by stems.py piece: a phone plays it at -20.0 dBFS, peak -2.00, 53.50 s; R101: lengthened 15 s for the premonition at the building (16.15 to 31.15 s heard twice, joined over 2 s where the 2 s either side match best: spectra 0.925, level 1.1 dB apart, joinfind), 68.5 s",
+  "splice": [
+   [
+    16.15,
+    31.15,
+    2.0
+   ]
+  ]
  },
  "u54mendA": {
   "kind": "stem",

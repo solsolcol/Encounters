@@ -355,3 +355,6 @@ zv54f7    zv take c  the tighter read               voice 0.14-2.38 s of 2.40, 2
 zv54g101  zv take a  the tighter read               voice 0.12-2.46 s of 2.48, 2.99 words a second  (b 2.54 s, c 2.64 s)  -> 2.49 s  [him]
 zv54g102  zv take a  the tighter read               voice 0.06-1.46 s of 1.60, 2.86 words a second  (b 1.44 s, c 1.50 s)  -> 1.61 s  [him]
 zv54g103  zv take c  the tighter read               voice 0.10-3.42 s of 3.44, 3.01 words a second  (a 3.44 s, b 3.56 s)  -> 3.45 s  [him]
+zv54u9    zv take b  by its strain (tools/crystrain.py): 1.35 s of voice at 160 Hz moving 6.6 semitones, 13 % of it over 2 kHz voice 0.10-1.62 s of 1.68, 0.66 words a second  (a 1.08 s, c 1.20 s)  -> 1.69 s  [him]
+zv54u10   zv take a  by its strain (tools/crystrain.py): 2.21 s of voice at 154 Hz moving 3.3 semitones, 5 % of it over 2 kHz voice 0.12-2.38 s of 2.40, 0.88 words a second  (b 2.54 s, c 1.64 s)  -> 2.41 s  [him]
+zv54u11   zv take c  by its strain (tools/crystrain.py): 1.16 s of voice at 0 Hz moving 0.0 semitones, 25 % of it over 2 kHz voice 0.06-1.34 s of 1.36, 0.78 words a second  (a 1.16 s, b 1.20 s)  -> 1.37 s  [him]

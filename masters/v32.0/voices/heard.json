@@ -1402,5 +1402,41 @@
  "zv54D9": {
   "take": "a",
   "heard": "I had treated it as nothing because I could not see it."
+ },
+ "zv54f5": {
+  "take": "a",
+  "heard": "Something made me look back. I opened my sight."
+ },
+ "zv54f6": {
+  "take": "b",
+  "heard": "Red smoke all over the building, from the ground to the roof, too many of them to count."
+ },
+ "zv54f7": {
+  "take": "c",
+  "heard": "Walk faster, don't stop for anything."
+ },
+ "zv54g101": {
+  "take": "a",
+  "heard": "Too many. I can't blow them all."
+ },
+ "zv54g102": {
+  "take": "a",
+  "heard": "They're coming from everywhere."
+ },
+ "zv54g103": {
+  "take": "c",
+  "heard": "It won't let him go. My breath can't break this."
+ },
+ "zv54u9": {
+  "take": "b",
+  "heard": "Ugh..."
+ },
+ "zv54u10": {
+  "take": "a",
+  "heard": "MMMMMMMMMMMMMMMMMMMMMMMMMMMM UGH"
+ },
+ "zv54u11": {
+  "take": "c",
+  "heard": "Ugh."
  }
 }

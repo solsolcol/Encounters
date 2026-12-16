@@ -84,6 +84,12 @@ def splice(w, cuts):
         x = np.concatenate([x[:ib - k // 2], j, x[ia + k // 2:]])
     wavfile.write(w, sr, x.astype(np.float32))
 
+def stemw(n, w, cuts):
+    # (R101) a made piece lengthened from its own body: a copy spliced as a music piece is (its `splice`, splice() above);
+    # absent, the file as it was made, untouched
+    if not cuts: return w
+    c = os.path.join(TMP, n + '_s.wav'); shutil.copyfile(w, c); splice(c, cuts); return c
+
 def limhead(w, end, under):
     # (R182) the head of a piece, up to `end` s, held under the peak of the rest of it less `under` dB by the numpy look-ahead
     # limiter (level_fx.py's: 5 ms ahead, 80 ms release; v10.7, ffmpeg's does not hold its limit): a build lifted under a
@@ -184,5 +190,5 @@ for n, o in PICKS.items():
     elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'), o.get('fadein'), o.get('gain'))
     elif k == 'mbed': mbed(n, src, o['secs'], o['start'], af or 'anull', fc)
     # (v32.0: a made piece says its own channels, `ch`: the score's low layer is mono)
-    elif k in ('stem', 'note'): flat(n, os.path.join(os.environ.get('MADE', ''), o['wav']), o.get('ch', 2) if k == 'stem' else 1, '128k' if k == 'stem' else '96k')
+    elif k in ('stem', 'note'): flat(n, stemw(n, os.path.join(os.environ.get('MADE', ''), o['wav']), o.get('splice')), o.get('ch', 2) if k == 'stem' else 1, '128k' if k == 'stem' else '96k')
 shutil.rmtree(TMP, ignore_errors=True)

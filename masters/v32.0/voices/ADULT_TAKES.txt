@@ -16,6 +16,9 @@ zv54f1
 zv54f2
 zv54f3
 zv54f4
+zv54f5
+zv54f6
+zv54f7
 zv54b9
 zv54t1
 zv54A
@@ -164,6 +167,9 @@ zv54g97
 zv54g98
 zv54g99
 zv54g100
+zv54g101
+zv54g102
+zv54g103
 zv54x1
 zv54x2
 zv54x3
@@ -186,3 +192,6 @@ zv54u5
 zv54u6
 zv54u7
 zv54u8
+zv54u9
+zv54u10
+zv54u11

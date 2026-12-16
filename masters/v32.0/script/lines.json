@@ -461,7 +461,8 @@
       "at": "fence",
       "where": "the fence, after its last line (R101): he looks back at the building alone and opens his sight (mine)",
       "text": "Something made me look back. I opened my sight.",
-      "thought": true
+      "thought": true,
+      "secs": 3.53
     },
     {
       "key": "zv54f6",
@@ -469,14 +470,16 @@
       "at": "fence",
       "where": "the fence (R101): the red smoke round the whole building through his sight (mine)",
       "text": "Red smoke, all over the building. From the ground to the roof. Too many of them to count.",
-      "thought": true
+      "thought": true,
+      "secs": 5.85
     },
     {
       "key": "zv54f7",
       "who": "zv",
       "at": "fence",
       "where": "the fence (R101): to the group, as his sight shuts and he turns to the road home (mine)",
-      "text": "Walk faster. Don't stop for anything."
+      "text": "Walk faster. Don't stop for anything.",
+      "secs": 2.41
     },
     {
       "key": "zv54b9",
@@ -2131,7 +2134,8 @@
       "at": "game",
       "pool": "swarm",
       "where": "the way back's game: THE SWARM, more than his breath can answer (R100) (mine)",
-      "text": "Too many. I can't blow them all."
+      "text": "Too many. I can't blow them all.",
+      "secs": 2.49
     },
     {
       "key": "zv54g102",
@@ -2139,7 +2143,8 @@
       "at": "game",
       "pool": "swarm",
       "where": "the way back's game: THE SWARM, the second (R100) (mine)",
-      "text": "They're coming from everywhere."
+      "text": "They're coming from everywhere.",
+      "secs": 1.61
     },
     {
       "key": "zv54g103",
@@ -2147,7 +2152,8 @@
       "at": "game",
       "pool": "hold",
       "where": "the tree's fight: its last hold on Ryan, which his breath cannot break (R100) (mine)",
-      "text": "It won't let him go. My breath can't break this."
+      "text": "It won't let him go. My breath can't break this.",
+      "secs": 3.45
     },
     {
       "key": "zv54x1",
@@ -3073,7 +3079,8 @@
       "at": "game",
       "pool": "groan",
       "where": "the way back's game: a ghost has hit him (R103: his groan, in pain)",
-      "text": "Aaargh!"
+      "text": "Aaargh!",
+      "secs": 1.69
     },
     {
       "key": "zv54u10",
@@ -3081,7 +3088,8 @@
       "at": "game",
       "pool": "groan",
       "where": "the way back's game: a ghost has hit him (R103)",
-      "text": "Nngh... aagh!"
+      "text": "Nngh... aagh!",
+      "secs": 2.41
     },
     {
       "key": "zv54u11",
@@ -3089,7 +3097,8 @@
       "at": "game",
       "pool": "groan",
       "where": "the way back's game: a ghost has hit him (R103)",
-      "text": "Uuurgh..."
+      "text": "Uuurgh...",
+      "secs": 1.37
     },
     {
       "key": "ml54c1",
