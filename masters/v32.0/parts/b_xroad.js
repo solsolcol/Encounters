@@ -379,8 +379,9 @@
         const rampY = (t, d) => { const up = 2.4 * Math.min(1, Math.max(0, (-d - 6.1) / 5.9)); return t >= B0 ? up : t <= B0 - 4 ? 0 : Math.min(up, 0.6 * (t - (B0 - 4))); };
         const qr = rng(54180), SH = [], BA = [];
         for (const [t, d] of [[13.4, -11.5], [14.6, -11.6], [15.8, -11.4], [17.0, -11.6], [18.3, -11.5], [13.2, -9.0], [14.4, -7.4], [15.7, -8.6], [16.9, -7.0], [12.8, -12.6]]) {
-          const [x, z] = roadPos(t, d); SH.push({ x, y: rampY(t, d) - 0.1, z, ry: qr() * 6.2832, s: 0.9 + qr() * 0.35 }); }
-        for (const [t, d] of [[16.4, -10.6], [12.2, -10.2]]) { const [x, z] = roadPos(t, d); BA.push({ x, y: rampY(t, d) - 0.15, z, ry: qr() * 6.2832, s: 0.9 + qr() * 0.25 }); }
+          const [x, z] = roadPos(t, d), ry = qr() * 6.2832, sz = 1.4 + qr() * 0.8; SH.push({ x, y: rampY(t, d) - 0.12 - 0.18 * sz, z, ry, s: sz }); }
+        /* (the size of the bank's own clumps: the first form stood two seedlings at the forecourt's edge) */
+        for (const [t, d] of [[16.4, -10.6], [12.2, -10.2]]) { const [x, z] = roadPos(t, d); BA.push({ x, y: rampY(t, d) - 0.15, z, ry: qr() * 6.2832, s: 3.2 + qr() * 1.3 }); }
         const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; } };
         many('w5shrub', SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); }
       /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
@@ -399,8 +400,12 @@
             if (Math.abs(s - RS.tree) < 5.4 && d > -10.4) s = RS.tree + (s < RS.tree ? -1 : 1) * (5.4 + Math.abs(s - RS.tree) * 0.5);
             const [x, z] = roadPos(s, d); L.push({ x, y: slope(d) - sink, z, ry: q() * 6.2832, s: s0 + q() * (s1 - s0) }); };
           for (let i = 0; i < 6; i++) put(sh, -8.8, -6.5, 1.5, 2.7, 0.12);
-          for (let i = 0; i < 2; i++) put(ba, -10.8, -8.0, 3.2, 4.8, 0.05);
-          for (let i = 0; i < 1; i++) put(pa, -11.9, -9.6, 5.5, 8.0, 0.05);
+          /* (R89's pictures, 16 Dec 2026: each bush carries its own ring of soil, and on the slope its downhill side stood clear of
+             the ground as a brown disc; each set further in by its own size) */
+          for (const it of sh) it.y -= 0.18 * it.s;
+          /* (R89's pictures: on the slope a banana clump's trunk stood on air at its downhill side; each set 40 cm in) */
+          for (let i = 0; i < 2; i++) put(ba, -10.8, -8.0, 3.2, 4.8, 0.4);
+          for (let i = 0; i < 1; i++) put(pa, -11.9, -9.6, 5.5, 8.0, 0.4);
           const [mx, mz] = roadPos((a + b) / 2, -8.5), St = { x: mx, z: mz, on: true, ims: [], w: [] }; ROADBUSH.push(St);
           const keep = (k) => (ims) => { toneDown(k)(ims); for (const im of [].concat(ims)) { St.ims.push(im); St.w.push(St.on); im.visible = St.on; } };
           many('w5shrub', sh, gR, 1.5, keep(0.4)); many('e4banana', ba, gR, 4, keep(0.4)); many('e4palm2far', pa, gR, 6, keep(0.36)); } }
@@ -432,6 +437,9 @@
       ribbon(mHedgeW, VIL54.park, L1, 11.75, 11.75, 0, 1.9, { swap: true });
       ribbon(mHedgeW, VIL54.park, L1, 11.75, 12.75, 1.9, 1.9);
       ribbon(mLawn, VIL54.park, L1, 12.75, 46, 0, 0, { step: 6 });
+      /* (R90's pictures: the hedge is a face and a top with no ground under it; at the car park's corner, where its face begins
+         half a metre behind the fence, the game's background showed through the mesh as a lilac sliver. Ground under it) */
+      ribbon(mVerge, VIL54.park, L1, 11.74, 12.76, -0.01, -0.01, { step: 6 });
       /* (the chalets' boundary turns the corner where the village's car park ends, CP5.3: the fence and its hedge run back
          from the road along the car park's end to the far trees) */
       { const s = VIL54.park; let prev = null;
