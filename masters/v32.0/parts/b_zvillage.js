@@ -257,7 +257,7 @@
       const mAmber = B({ color: 0xffa21c, toneMapped: false });
       const wallV = B({ map: wPic(wTreeWall54(54324, 54), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const wallVB = B({ map: wPic(wTreeWall54(54325, 60), 52, 17), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
-      const clumpV = B({ map: wPic(wTreeClump54(54326), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
+      const clumpV = B({ map: wPic(wTreeClump54(54326), 1, 1), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const pStallA = villagePic('w54stalla', 0.82), pStallB = villagePic('w54stallb', 0.82), pName = villagePic('w54hawkname', 0.8);
 
       /* ================================================ THE GROUND

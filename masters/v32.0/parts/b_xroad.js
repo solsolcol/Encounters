@@ -197,10 +197,18 @@
       const W = 1024, H = 512, [c, x] = wCanvas(W, H), r = rng(seed);
       x.clearRect(0, 0, W, H);
       const blob = (px, py, q, col) => { for (const ox of [-W, 0, W]) { if (px + ox + q < 0 || px + ox - q > W) continue; x.fillStyle = col; x.beginPath(); x.ellipse(px + ox, py, q, q * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill(); } };
-      x.fillStyle = '#0b0f0b'; x.fillRect(0, H * 0.52, W, H * 0.48);
-      for (let i = 0; i < crowns; i++) { const px = r() * W, top = H * (0.1 + r() * 0.34), q = 44 + r() * 70;
+      /* (CP5.3 and his R6, build 89's car park picture: from fifty metres this wall stood as a black slab with a straight top,
+         and behind the chalets' fence as a flat black band. Its crowns were packed so close that a fifth of the way down it
+         was solid: the bumps were a tenth of its height and the distance smoothed them away. A real tree line rises and
+         falls over most of its height, with sky between its crowns and trunks under the tall ones: the solid band is its
+         lowest quarter now, each crown's top anywhere from a tenth to two thirds of the way down, tall ones on trunks) */
+      x.fillStyle = '#0b0f0b'; x.fillRect(0, H * 0.74, W, H * 0.26);
+      for (let i = 0; i < Math.round(crowns * 0.62); i++) { const px = r() * W, top = H * (0.1 + r() * r() * 0.58), q = 36 + r() * 62;
+        if (top < H * 0.42) { x.fillStyle = '#0b0f0b'; for (const ox of [-W, 0, W]) { const tx = px + ox; x.fillRect(tx - 3 - q * 0.04, top + q * 0.8, 6 + q * 0.08, H * 0.74 - (top + q * 0.8) + 2); } }
         blob(px, top + q * 0.6, q, '#0b0f0b');
-        for (let k = 0; k < 9; k++) blob(px + (r() - 0.5) * q * 1.9, top + q * (0.3 + r() * 1.1), q * (0.28 + r() * 0.34), '#0b0f0b'); }
+        for (let k = 0; k < 7; k++) blob(px + (r() - 0.5) * q * 1.7, top + q * (0.3 + r() * 1.0), q * (0.26 + r() * 0.32), '#0b0f0b'); }
+      /* low growth along the foot, so the band's top is never a ruled line */
+      for (let i = 0; i < 70; i++) blob(r() * W, H * (0.66 + r() * 0.1), 14 + r() * 26, '#0b0f0b');
       /* the crowns' tops, where the lit sky reaches the leaves: only inside the shape */
       x.globalCompositeOperation = 'source-atop';
       for (let i = 0; i < 2600; i++) { const px = r() * W, py = H * (0.06 + r() * 0.6), q = 3 + r() * 9;

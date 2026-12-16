@@ -471,10 +471,12 @@
        play (the walk in is played with BLOW, the chapter's button; the way back and the tree with a tap on the picture and
        the rails' own buttons). The first way-back game's two (the one who had lapsed, and Ryan) went out with it */
     const hotspots = [];
-    /* the later ground the walk test enters (v26.18): the walk back's game at lamp B, the nine behind him there (the ground
-       after the fence has nothing of its own to press and the same walls: the first frame's flood covers it, and its
-       arrival, the stair's foot, is one of the stage's `arrivals`) */
-    GROUNDS.push({ what: 'the walk back (lamp B)', enter() { setPhase('back'); }, ready() { return phase === 'back'; } });
+    /* (NO LATER GROUND: the walk test's later grounds are places a player WALKS to something, v26.18. The first way-back
+       game, played on foot, was one: 'the walk back (lamp B)', with the lapsed one and Ryan to press. The way back is the
+       rails' game now (c_zgame.js): the chapter carries his eyes, he walks nowhere and presses nothing on the ground, so the
+       walk test's ground for it named no hotspot and failed (M9, build 89). Its arrival, the stair's foot, is one of the
+       stage's `arrivals`, and the first frame's flood keeps him on the road; the decision's pile is walked to from the
+       spawn) */
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
