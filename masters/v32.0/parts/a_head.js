@@ -285,7 +285,8 @@
          hold broken; the streak's plate and what it pays from the third; the way back's results card, its rows and how to go on) */
       rgMiss: 'MISS', rgGrabTap: 'TAP FAST TO BREAK FREE', rgGrabKey: 'CLICK FAST TO BREAK FREE', rgFree: 'BROKE FREE',
       rgRow: 'IN A ROW', rgRowChant: 'CHANT FILLS FASTER',
-      rgCardTitle: 'THE WAY BACK', rgCardRows: ['Ghosts cleared', 'Perfect', 'Breaths that landed', 'Times you were hit', 'Still walking'], rgCardOf: '{n} of 9',
+      rgCardTitle: 'THE WAY BACK', rgCardCleared: 'Ghosts cleared', rgCardPerfect: 'Perfect', rgCardLanded: 'Breaths that landed', rgCardHit: 'Times you were hit',
+      rgCardWalking: 'Still walking', rgCardOf: '{n} of 9',      // (each its own word, so each is on the sheet: a list never reaches it)
       rgCardRank: 'RANK', rgCardBest: 'BEST {r}', rgCardNew: 'NEW BEST', rgCardGo: 'Tap to continue', rgCardGoKey: 'Click or press Enter to continue', rgCardBtn: 'CONTINUE',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',

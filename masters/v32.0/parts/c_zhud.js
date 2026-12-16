@@ -289,9 +289,10 @@
           const bu = ease(c01((age - d - 0.35) / 0.3));
           if (o.newBest) caps(g, L.newBest || 'NEW BEST', cx, y + 42, 11, 2.6, GOLDHI, bu * (0.75 + 0.25 * Math.sin(t * 6)));
           else if (o.best) caps(g, (L.best || 'BEST {r}').replace('{r}', o.best), cx, y + 42, 10, 2.4, PALE, 0.7 * bu); };
-        const foot = (cx, y) => { const fu = c01((age - 1.2) / 0.4); caps(g, L.go || 'Tap to continue', cx, y, 11, 2.2, '#FFFFFF', fu * (0.55 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2)))); };
-        if (!wide) { head(dw / 2, 30); medals(dw / 2, 98); rows(26, dw - 26, 148, 27); g.strokeStyle = rgba(GOLD, 0.25); g.beginPath(); g.moveTo(40, 286); g.lineTo(dw - 40, 286); g.stroke(); big(dw / 2, 344); foot(dw / 2, dh - 20); }
-        else { head(150, 30); medals(150, 104); big(150, 190); g.strokeStyle = rgba(GOLD, 0.22); g.beginPath(); g.moveTo(300, 26); g.lineTo(300, dh - 26); g.stroke(); rows(322, dw - 26, 44, 30); foot(430, dh - 22); }
+        /* (its last line drawn smaller where it would not fit its column: the desktop's longer words ran into the card's edge, build 108's desktop picture) */
+        const foot = (cx, y, mw) => { const fu = c01((age - 1.2) / 0.4), txt = L.go || 'Tap to continue', w0 = capsW(g, txt, 11, 2.2), k = Math.min(1, mw / Math.max(1, w0)); caps(g, txt, cx, y, 11 * k, 2.2 * k, '#FFFFFF', fu * (0.55 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2)))); };
+        if (!wide) { head(dw / 2, 30); medals(dw / 2, 98); rows(26, dw - 26, 148, 27); g.strokeStyle = rgba(GOLD, 0.25); g.beginPath(); g.moveTo(40, 286); g.lineTo(dw - 40, 286); g.stroke(); big(dw / 2, 344); foot(dw / 2, dh - 20, dw - 44); }
+        else { head(150, 30); medals(150, 104); big(150, 190); g.strokeStyle = rgba(GOLD, 0.22); g.beginPath(); g.moveTo(300, 26); g.lineTo(300, dh - 26); g.stroke(); rows(322, dw - 26, 44, 30); foot(430, dh - 22, dw - 300 - 36); }
         g.restore();
       }
       return { reticle, nine, breath, edge, chant, look, lids, hurt, tapMark, streak, grab, card, GOLD, AMBER, RED, PALE };

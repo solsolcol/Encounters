@@ -59,6 +59,19 @@ if (want('hold')) {
   if (!h1 || !h2) bad++;
   await D('clear');
 }
+if (want('grabplay')) {
+  /* (the hold broken by REAL taps: the game held still, so the hold's own clock stands and only the taps move its ring; each
+     tap a touch through the browser's own input (CDP), never a call of the game. 0.15 to start, 0.16 a tap: the sixth breaks it) */
+  await D('clear'); const h = await D('hold', 0.15, 0); const ks = [];
+  const W2 = await p.evaluate(() => [innerWidth, innerHeight]);
+  for (let i = 0; i < 7; i++) { await p.touchscreen.tap(Math.round(W2[0] * 0.5 + i * 3), Math.round(W2[1] * 0.56)); await fr(2);
+    const r = await p.evaluate(() => { const g = window.__enc.stage.info().story.rails; return { grab: g.grab, clears: g.clears, ghosts: g.ghosts.map(q => [q[0], q[1]]) }; }); ks.push(r);
+    if (!r.grab) break; }
+  const broke = ks.length && !ks[ks.length - 1].grab && ks[ks.length - 1].ghosts.some(q => q[0] === 'soldier' && q[1] === 'back');
+  say({ step: 'grabplay', held: !!h, taps: ks.length, ring: ks.map(r => r.grab ? r.grab[0] : 'broke'), broke, after: ks[ks.length - 1] });
+  if (!broke) bad++;
+  await D('step', 0.3); await shot('grab-broken', { broke }); await D('clear');
+}
 if (want('hurt')) {
   for (const [nm, a] of [['ahead-right', 0.55], ['right', 1.57], ['behind-left', -2.5]]) { await D('clear'); await D('hurt', a); await D('step', 0); await shot('hurt-' + nm, { a }); }
   await D('hurt', null); await D('clear');

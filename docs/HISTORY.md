@@ -10638,6 +10638,29 @@ What the baseline contains, by release:
   of their own along the corridor, out of the corner camera's sight. Lesson: a path is checked against everyone standing
   where it goes, not only against the walls it was drawn to clear.
 
+- **v32.0 builds 104 to 107** (16 Dec 2026): their records are the tracker's CP10.5 to CP10.8 (docs/V32.0-E5C4-BUILD.md):
+  the group's brisk walk (R77), Spirit Vision's missing sounds (R79), the light jog (R81), EYES DOWN's and CHANT ALOUD's cues
+  (R84), the endings' bus stop and walk back (R85), ending D's beams and run (R86, R88), the walk in's music (R91), the
+  village end and the car park finished (R89, R90). Written here at build 108, where their entries were found missing.
+- **v32.0 build 108** (16 Dec 2026, deploy `6b22ca76c21903d96a542d2e`, verified 824/824). His R97: five of the ten
+  improvements to the way back's game, ticked in three short lists (his note: "No need to add the way back replayable to the
+  chapter list"). EVERY CLEAR HITS HARD: a freeze of six to twelve hundredths of a second of the wall's clock on every clear,
+  the lens punched and shaken out after; each ghost's own end with its own scream (four sounds generated, picked by measure):
+  the pocong falls on its side and empties flat, a soldier chars with ember veins and crumbles to ash from the collar down,
+  the pontianak burns from the hair down her own line, the lady in red recoils standing and goes up in red smoke. The ends'
+  look is two uniforms of the spirit shader (all zero, every line computes as it did) and one instanced draw a kind for their
+  motes. SHOW MISSES AND HIT SIDE: a missed breath breaks up grey, its blow weak and low, a grey ring and cross with MISS where
+  the finger came down; a hit a gold burst outward; a hit on him a red crescent on the side it came from. TEAR FREE FROM A
+  GRAB: a soldier's hands closed on the lens hold him; tapping fast fills a ring in 2.4 s of the wall's clock, or the hit lands.
+  SHOW THE STREAK: clears in a row on a plate under THE NINE, the blow climbing in pitch, CHANT ALOUD filling up to 1.9 times as
+  fast from the third. RESULTS: a card after the way back (each stretch's rank, cleared, perfect, breaths that landed, times hit,
+  still walking, its rank, the best kept on the device), the tree saved as it opens, CONTINUE in place of EYES DOWN. Their first
+  pictures refused four things of mine, each made again before it went live: the pocong squashed down its height (a cartoon
+  pancake, not an empty cloth), the soldier's embers washed to cream blotches by the tone mapping, the lady flung flat in the
+  air with her smoke left on the road, a hit's mark the same cross as a miss's; then the pontianak thrown up behind the top of
+  the screen. Lesson: an end is judged as a shape in its first pictures before its colours: a squash, a fling or a pose can
+  read as the opposite of what was meant, whatever the effects round it.
+
 ## The sheet, version by version
 
 **v178, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v178.xlsx`, sha256 f87c6980...28b97adf96; id `1lTkRFzZkftEIvZWrR3vCqQDzL8ksO6fkKgh2sOFMqb8`): made by `textsync export` from the tree of episode 5 chapter 4's build 101 (commit db377636). Against v177, exactly the rows changed: EPISODE 5 `e5c4.words.rgBrief` (R70: the game's instructions, four short points); VOICE LINES `voice.zv54A10` (its length, 1.02 s: build 100's 0.15 s of quiet before "I know."). v177 checked first: created 02:43:48.0, modified 02:43:49.1 (the conversion itself), no edit of his to carry over. 16,416 cells read back in one call (`tools/sheetgrid.py`), mismatched 0 (`tools/sheetcmp.py`).

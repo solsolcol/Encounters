@@ -804,7 +804,8 @@
          hold broken; the streak's plate and what it pays from the third; the way back's results card, its rows and how to go on) */
       rgMiss: 'MISS', rgGrabTap: 'TAP FAST TO BREAK FREE', rgGrabKey: 'CLICK FAST TO BREAK FREE', rgFree: 'BROKE FREE',
       rgRow: 'IN A ROW', rgRowChant: 'CHANT FILLS FASTER',
-      rgCardTitle: 'THE WAY BACK', rgCardRows: ['Ghosts cleared', 'Perfect', 'Breaths that landed', 'Times you were hit', 'Still walking'], rgCardOf: '{n} of 9',
+      rgCardTitle: 'THE WAY BACK', rgCardCleared: 'Ghosts cleared', rgCardPerfect: 'Perfect', rgCardLanded: 'Breaths that landed', rgCardHit: 'Times you were hit',
+      rgCardWalking: 'Still walking', rgCardOf: '{n} of 9',      // (each its own word, so each is on the sheet: a list never reaches it)
       rgCardRank: 'RANK', rgCardBest: 'BEST {r}', rgCardNew: 'NEW BEST', rgCardGo: 'Tap to continue', rgCardGoKey: 'Click or press Enter to continue', rgCardBtn: 'CONTINUE',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
@@ -10576,7 +10577,7 @@
                  hopUp: 0.55, hopDown: 0.38, hopLen: 1.15, hopY: 0.34, tellAt: 2.5, tell: 0.75, tellFast: 0.42, strike: 0.2, back: 0.65,
                  hitSanity: -10, throughNerve: 0.12,
                  /* the soldiers: a file's march, the run, where he seizes; the pontianak's dive; the lady's steps */
-                 march: 1.05, run: 4.2, chargeAt: 9.5, grabAt: 2.0, grab: 0.36, fall: 1.0, grabWin: 2.4, grabPer: 0.15, grabDrain: 0.22,
+                 march: 1.05, run: 4.2, chargeAt: 9.5, grabAt: 2.0, grab: 0.36, fall: 1.0, grabWin: 2.4, grabPer: 0.16, grabDrain: 0.16, grabK0: 0.15,      // (R97: about four taps a second from a human start breaks it: e5c4bot.mjs ONLY=soldier)
                  /* WHERE A STRIKE ENDS, by measure (tools/probes/e5c4takeread.mjs: each take's head, hips and hands in
                     the body's own frame): the HEAD brought [metres ahead of the lens, metres under his eye line]. The
                     pocong's face stands 1.54 up its bundle and 0.11 ahead of its middle; the soldier's Grab is laid from
@@ -10740,12 +10741,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     float spFd = (dot(vSw - uSpF, uSpA) + (spNz - 0.5) * spBd * 0.8) / spBd;
     if (uSpDie.x > 0.0 || uSpDie.y > 0.0) { float spCk = 1.0 - abs(spN3(vSw * 7.0) * 2.0 - 1.0);
       outgoingLight = mix(outgoingLight, vec3(0.03, 0.027, 0.025) * (0.6 + 0.8 * spNz), uSpDie.x);
-      outgoingLight += uSpDieC * uSpDie.y * (smoothstep(0.93, 0.98, spCk) * uSpDie.x * 0.8 + (1.0 - smoothstep(0.0, 1.0, spFd)) * 1.4); }
+      outgoingLight += uSpDieC * uSpDie.y * (smoothstep(0.93, 0.98, spCk) * uSpDie.x * 0.8 + (1.0 - smoothstep(0.0, 1.0, spFd)) * 1.4 * uSpDie.w); }
     diffuseColor.a *= smoothstep(0.0, 1.0, spFd);
     if (diffuseColor.a < 0.02) discard; }
 `;
     /* (R97: A GHOST'S END, its own two uniforms: `uSpDie` (x how far it has turned to charcoal; y the glow of its embers, in its
-       cracks and along the edge where it is going; z the width of that edge, 0 the kind's own feet) and `uSpDieC` that glow's
+       cracks and along the edge where it is going; z the width of that edge, 0 the kind's own feet; w 1 while that edge is the end's) and `uSpDieC` that glow's
        colour. Both nothing until it ends: with uSpDie all zero every line of the look computes exactly what it did) */
     /* (a kind's numbers as uniforms, one set shared by every material of that kind; a ghost's own: where its feet are,
        which way its body runs, how bright its own light is this instant) */
@@ -11035,7 +11036,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function dieShade(G) { const D = G.die, U = G.U; if (!D || !U || !U.uSpDie) return;
       if (D.plane) { U.uSpF.value.set(D.plane[0], D.plane[1], D.plane[2]); U.uSpA.value.set(D.plane[3], D.plane[4], D.plane[5]); }
       else if (G.kind === 'pocong') { U.uSpF.value.set(0, -99, 0); U.uSpA.value.set(0, 1, 0); }       // (folded flat, all of it in the light: no feet coming out of nothing)
-      U.uSpDie.value.set(D.ch, D.em, D.plane ? D.band : 0, 0); U.uSpDieC.value.setRGB(D.col[0], D.col[1], D.col[2]); }
+      U.uSpDie.value.set(D.ch, D.em, D.plane ? D.band : 0, D.plane ? 1 : 0); U.uSpDieC.value.setRGB(D.col[0], D.col[1], D.col[2]); }
+    /* (uSpDie.w: the edge glows only where the END is, never along the feet's own fade: build 109's picture had his feet alight) */
     /* (16 Dec 2026, their first pictures, build 108a: the pocong squashed down its height read as a pancake, a cartoon, not a cloth
        with nothing in it; the soldier's embers came out as cream blotches, the tone mapping washing a bright orange to cream; the
        lady thrown flat in the air by BeHit_FlyUp with her smoke left on the road under her. So: the pocong slumps and FALLS ON ITS
@@ -11516,7 +11518,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        his time out (on the WALL's clock: slow motion does not lengthen it, a pause holds it), he drags him down and the hit
        lands. His eyes down as it ends: it goes through him, as any strike does */
     function grabBegin(G) {
-      G.st = 'hold'; G.t = 0; RG.grab = { G, k: 0.12, w: 0, taps: 0, tapT: -9 };
+      G.st = 'hold'; G.t = 0; RG.grab = { G, k: RW.grabK0, w: 0, taps: 0, tapT: -9 };
       if (kit && kit.railsSlow) kit.railsSlow(0.32, { secs: 0.08 });
       RG.kick = 1; RG.kickA = 0.55; RG.kickT = RG.t;
       cutLine('zv'); VO.wait.length = 0; voGrunt('ugh'); sfx54('u54scare', 0.75, 0, 0.82); if (kit && kit.buzz) kit.buzz([70, 40, 70]); }
@@ -12519,8 +12521,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const st = RR.st, sum = (f) => st.reduce((a, q) => a + (q ? q[f] : 0), 0), shots = sum('shots'), ranks = [];
       for (let i = 0; i < RST.length - 1; i++) ranks.push(st[i] ? st[i].r : '');
       RG.card = { age: 0, rank, best: newBest ? null : old, newBest, ranks, ticks: 0, stamped: false,
-                  rows: [[W.rgCardRows[0], sum('clears')], [W.rgCardRows[1], sum('perf')], [W.rgCardRows[2], shots ? Math.round(100 * sum('landed') / shots) : 0, '%'],
-                         [W.rgCardRows[3], sum('hits')], [W.rgCardRows[4], W.rgCardOf.replace('{n}', String(9 - RG.broken))]] };
+                  rows: [[W.rgCardCleared, sum('clears')], [W.rgCardPerfect, sum('perf')], [W.rgCardLanded, shots ? Math.round(100 * sum('landed') / shots) : 0, '%'],
+                         [W.rgCardHit, sum('hits')], [W.rgCardWalking, W.rgCardOf.replace('{n}', String(9 - RG.broken))]] };
       const ok = kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt, hold: { label: W.rgCardBtn, key: 'Enter', onChange(down) { if (down) cardTap(); } } });
       if (!ok) { RG.card = null; return false; }
       return true;
@@ -12852,9 +12854,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           const bu = ease(c01((age - d - 0.35) / 0.3));
           if (o.newBest) caps(g, L.newBest || 'NEW BEST', cx, y + 42, 11, 2.6, GOLDHI, bu * (0.75 + 0.25 * Math.sin(t * 6)));
           else if (o.best) caps(g, (L.best || 'BEST {r}').replace('{r}', o.best), cx, y + 42, 10, 2.4, PALE, 0.7 * bu); };
-        const foot = (cx, y) => { const fu = c01((age - 1.2) / 0.4); caps(g, L.go || 'Tap to continue', cx, y, 11, 2.2, '#FFFFFF', fu * (0.55 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2)))); };
-        if (!wide) { head(dw / 2, 30); medals(dw / 2, 98); rows(26, dw - 26, 148, 27); g.strokeStyle = rgba(GOLD, 0.25); g.beginPath(); g.moveTo(40, 286); g.lineTo(dw - 40, 286); g.stroke(); big(dw / 2, 344); foot(dw / 2, dh - 20); }
-        else { head(150, 30); medals(150, 104); big(150, 190); g.strokeStyle = rgba(GOLD, 0.22); g.beginPath(); g.moveTo(300, 26); g.lineTo(300, dh - 26); g.stroke(); rows(322, dw - 26, 44, 30); foot(430, dh - 22); }
+        /* (its last line drawn smaller where it would not fit its column: the desktop's longer words ran into the card's edge, build 108's desktop picture) */
+        const foot = (cx, y, mw) => { const fu = c01((age - 1.2) / 0.4), txt = L.go || 'Tap to continue', w0 = capsW(g, txt, 11, 2.2), k = Math.min(1, mw / Math.max(1, w0)); caps(g, txt, cx, y, 11 * k, 2.2 * k, '#FFFFFF', fu * (0.55 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2)))); };
+        if (!wide) { head(dw / 2, 30); medals(dw / 2, 98); rows(26, dw - 26, 148, 27); g.strokeStyle = rgba(GOLD, 0.25); g.beginPath(); g.moveTo(40, 286); g.lineTo(dw - 40, 286); g.stroke(); big(dw / 2, 344); foot(dw / 2, dh - 20, dw - 44); }
+        else { head(150, 30); medals(150, 104); big(150, 190); g.strokeStyle = rgba(GOLD, 0.22); g.beginPath(); g.moveTo(300, 26); g.lineTo(300, dh - 26); g.stroke(); rows(322, dw - 26, 44, 30); foot(430, dh - 22, dw - 300 - 36); }
         g.restore();
       }
       return { reticle, nine, breath, edge, chant, look, lids, hurt, tapMark, streak, grab, card, GOLD, AMBER, RED, PALE };

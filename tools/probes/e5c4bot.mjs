@@ -18,7 +18,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c4bot'; fs.mkdirSync(OUT, { recursive: true });
-const REACT = +(process.env.REACT || 0.35), ONLY = process.env.ONLY || '', SLOPPY = +(process.env.SLOPPY || 0);
+const REACT = +(process.env.REACT || 0.35), ONLY = process.env.ONLY || '', SLOPPY = +(process.env.SLOPPY || 0), GRABREACT = +(process.env.GRABREACT || 0.45);   // (R97: how soon he starts tapping once held, wall seconds)
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(); const errs = [];
@@ -96,6 +96,7 @@ for (let n = 0; n < 60000 && S.on; n++) {
   R.lowNerve = Math.min(R.lowNerve == null ? 1 : R.lowNerve, S.nerve);
   if (S.failed) { say({ t: +S.t.toFixed(2), failed: S.failed, stg: S.stg, broken: S.broken }); break; }
   /* (THE WAY BACK ENDS WHERE THE TREE'S FIGHT BEGINS: that part has its own player, e5c4boss.mjs) */
+  if (S.phase !== 'tree') R.tLast = S.t;
   if (S.phase === 'tree') { say({ t: +S.t.toFixed(2), reached: 'the tree', nerve: S.nerve, broken: S.broken, sanity: S.sanity }); break; }
   /* EACH STRETCH BY ITSELF (every one must be clearable and none free): what it cost him, said as the next begins */
   if (S.stg !== R.lastStg) { if (R.st0) say({ stretchDone: R.lastStg, seconds: +(S.t - R.st0.t).toFixed(1), cleared: S.clears - R.st0.clears, hit: S.hits - R.st0.hits, through: S.through - R.st0.through, misses: S.misses - R.st0.misses,
@@ -105,7 +106,11 @@ for (let n = 0; n < 60000 && S.on; n++) {
     R.lastStg = S.stg; say({ t: +S.t.toFixed(2), stretch: S.stg, s: S.s, nerve: S.nerve, broken: S.broken, ranks: S.ranks }); }
   /* (R97) SEIZED BY A SOLDIER: a reaction late, he taps as fast as a thumb does (about six a second of the WALL's clock: the
      hold is timed on the wall, the game's clock slowed under it), anywhere on the screen, until the hold breaks or lands */
-  if (S.grab) { const [k, w] = S.grab; if (w >= REACT && w - (R.grabW == null || R.grabW > w ? -9 : R.grabW) >= 0.17) { await down(1, 195, 470); await up(1); R.grabW = w; R.mash = (R.mash || 0) + 1; }
+  if (S.grab) { const [k, w] = S.grab;
+    /* (this box's loop takes several of the game's frames: the taps a thumb would have made since the last look are sent together,
+       each its own touch, so the rate against the hold's own clock is a thumb's, about six a second) */
+    if (w >= GRABREACT) { if (R.grabW == null || R.grabW > w) R.grabW = w - 0.17; const due = Math.min(5, Math.floor((w - R.grabW) / 0.17));
+      for (let i = 0; i < due; i++) { await down(1, 195 + i * 3, 470); await up(1); R.mash = (R.mash || 0) + 1; } if (due > 0) R.grabW += due * 0.17; }
     if (!R.inGrab) { R.inGrab = true; R.grabs = (R.grabs || 0) + 1; say({ t: +S.t.toFixed(2), seized: true }); }
     S = await look(); continue; }
   if (R.inGrab) { R.inGrab = false; R.grabW = null; say({ t: +S.t.toFixed(2), seized: false, clears: S.clears, hits: S.hits }); }
@@ -137,7 +142,7 @@ for (let n = 0; n < 60000 && S.on; n++) {
   S = await look();
 }
 if (holding) await up(2);
-R.t1 = S.t;
+R.t1 = R.tLast != null && S.t < R.tLast ? R.tLast : S.t;      // (R97: the results card opens the rails again, its clock from 0: the run's end is the last look before it)
 const took = R.answers.map(a => a.took).sort((a, b) => a - b), med = took.length ? took[took.length >> 1] : null;
 await p.screenshot({ path: `${OUT}/end.png` });
 /* (R97: the way back's results card: read, then a tap goes on, as a player's) */
