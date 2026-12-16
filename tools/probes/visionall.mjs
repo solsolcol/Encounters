@@ -1,0 +1,81 @@
+/* v32.0 (R79/R80, 16 Dec 2026, Chad: "Why does spirit vision seem broken in this chapter? Its sound effects is missing ...
+   Does it affect all the previous chapters? Check through thoroughly"; "Make sure spirit vision in all of the older chapters
+   is not broken or touched in any way"). SPIRIT VISION IN EVERY CHAPTER THAT HAS IT, measured in the game as a player meets
+   it: a phone (390 x 844, two pixels a point, touch), the chapter booted into play, the sound unmuted, the eye opened and
+   shut by real taps on its button. What is read, each from the thing itself:
+     - the sounds that really started (every AudioBufferSourceNode.start, its buffer's length: the open and close sounds are
+       2.04 s, the heart's beat 1.04 s, the bed and music their loops' lengths) between each tap and 1.6 s after it;
+     - its bed's and music's loop volumes as the engine asks them (pack().loops), the heart's rate (pulse()), the wave's
+       radius and the frames drawn through the vision (kit.vision()), the strain ring on the eye (its element);
+     - one picture of the vision open, full size.
+   Each chapter on its own page; a hard limit a chapter; a line of JSON a chapter as it comes (out.jsonl).
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... [CHS=e4c4,e4c5,...] [OUT=dir] node tools/probes/visionall.mjs */
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+const OUT = process.env.OUT || '/tmp/visionall'; fs.mkdirSync(OUT, { recursive: true });
+const CHS = (process.env.CHS || 'e4c4,e4c5,e5c1,e5c2,e5c3,e5c4').split(',').filter(Boolean);
+/* the phase each chapter's eye is first his in (a chapter booted fresh lands in its first: where that holds the eye, a later one) */
+const PHASE = { e4c4: 'sight', e4c5: 'hunt', e5c4: 'in' };
+const LIMIT = +(process.env.LIMIT || 1500) * 1000;
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const b = await chromium.launch({ ...LAUNCH, args: [...LAUNCH.args, '--autoplay-policy=no-user-gesture-required'] });
+const outF = `${OUT}/out.jsonl`;
+for (const ch of CHS) {
+  const t0 = Date.now(); const row = { ch };
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  await ctx.addInitScript(() => {
+    window.__srcLog = [];
+    const st = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a) { try { window.__srcLog.push({ t: performance.now(), dur: this.buffer ? +this.buffer.duration.toFixed(3) : null, loop: !!this.loop }); } catch (e) {} return st.apply(this, a); };
+  });
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const frames = (n = 4) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+  const run = async () => {
+    await p.goto(PAGE + '?ch=' + ch, { waitUntil: 'load', timeout: 300000 });
+    await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
+    await p.evaluate(() => document.getElementById('startBtn').click());
+    await toPlay(p, 1500000);
+    await p.waitForFunction(() => { try { const s = window.__enc.stage; return (!s.ready || s.ready()) && window.__enc.getState() === 'play'; } catch { return false; } }, null, { timeout: 900000, polling: 300 });
+    if (PHASE[ch]) { await p.evaluate((ph) => { const s = window.__enc.stage; if (s.setPhase) s.setPhase(ph); }, PHASE[ch]); await frames(8); }
+    await p.evaluate(() => { const E = window.__enc; E.setMuted(false); const a = E.actx && E.actx(); if (a && a.state !== 'running') a.resume(); });
+    /* the chapter's own sounds decoded before the eye is touched (a first play is tested on a fresh load: v10.2) */
+    await p.waitForFunction(() => { const P = window.__enc.pack(); return P && P.loaded && P.decoded > 20; }, null, { timeout: 300000, polling: 500 }).catch(() => {});
+    await sleep(4000);
+    const eye = async () => { const r = await p.evaluate(() => { const e = document.getElementById('visionBtn'); if (!e) return null; const b = e.getBoundingClientRect(); return b.width ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; });
+      if (!r) return false; await p.touchscreen.tap(r.x, r.y); return true; };
+    const read = () => p.evaluate(() => { const E = window.__enc, v = E.vision ? E.vision() : E.kit.vision(), P = E.pack(), pu = E.pulse ? E.pulse() : null;
+      const ring = document.querySelector('#visionBtn .vStrain, #visionBtn svg, #visionBtn canvas');
+      return { v, loops: Object.fromEntries(Object.entries(P.loops || {}).filter(([k]) => /vis|heart/i.test(k))), bpm: pu ? pu.bpm : null,
+               audio: E.audio().ctxState, muted: E.audio().muted, eyeShown: !!document.getElementById('visionBtn')?.offsetWidth,
+               ringEl: ring ? ring.outerHTML.slice(0, 120) : null, state: E.getState(), phase: E.stage.info ? E.stage.info().phase : null }; });
+    row.before = await read();
+    const mark0 = await p.evaluate(() => performance.now());
+    row.tapOpen = await eye();
+    await sleep(1600);
+    row.open = await read();
+    row.openSrc = await p.evaluate((m) => window.__srcLog.filter(s => s.t >= m).map(s => s.dur + (s.loop ? 'L' : '')), mark0);
+    await sleep(2400);
+    row.held = await read();
+    await frames(2); const f = `${OUT}/${ch}-vision-open.png`; await p.screenshot({ path: f, timeout: 240000 }); row.pic = f;
+    const mark1 = await p.evaluate(() => performance.now());
+    row.tapShut = await eye();
+    await sleep(1600);
+    row.shut = await read();
+    row.shutSrc = await p.evaluate((m) => window.__srcLog.filter(s => s.t >= m).map(s => s.dur + (s.loop ? 'L' : '')), mark1);
+  };
+  try { await Promise.race([run(), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + LIMIT / 1000 + ' s')), LIMIT))]); }
+  catch (e) { row.error = String(e.message || e).slice(0, 300); }
+  row.errs = errs.slice(0, 6); row.secs = Math.round((Date.now() - t0) / 1000);
+  /* the verdict, from what was measured: an open and a close sound each started (a 2.0 to 2.1 s buffer), the wave out and
+     home, frames drawn through the vision */
+  const has = (L, lo, hi) => (L || []).some(s => { const d = parseFloat(s); return d >= lo && d <= hi; });
+  row.verdict = { openSound: has(row.openSrc, 2.0, 2.1), shutSound: has(row.shutSrc, 2.0, 2.1),
+                  opened: !!(row.open && row.open.v && row.open.v.on), wave: !!(row.held && row.held.v && row.held.v.r > 20),
+                  drawn: !!(row.held && row.held.v && row.open && row.open.v && row.held.v.drawn > row.open.v.drawn),
+                  closed: !!(row.shut && row.shut.v && !row.shut.v.on) };
+  fs.appendFileSync(outF, JSON.stringify(row) + '\n');
+  console.log(ch, JSON.stringify(row.verdict), row.error || '', 'open:', (row.openSrc || []).join(' '), '| shut:', (row.shutSrc || []).join(' '), '| bpm', row.held && row.held.bpm, '| loops', JSON.stringify(row.held && row.held.loops));
+  await ctx.close();
+}
+await b.close();

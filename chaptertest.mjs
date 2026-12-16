@@ -276,6 +276,29 @@ for (const f of files) {
   }
   if (plannedCued) console.log(`${f}: ${plannedCued} of its cues are PLANNED sounds, not yet recorded (a preview chapter — silent until then)`);
 }
+/* v32.0 (R79, 16 Dec 2026, Chad: "Why does spirit vision seem broken in this chapter? Its sound effects is missing"):
+   A SOUND A DECLARATION NAMES FOR THE ENGINE TO PLAY EXISTS. Episode 5 chapter 4's `vision` named u54vison and u54visoff
+   from its first build and neither was ever made: the engine plays a declared sound by its pack name (snd, loopVol), and
+   a name with no file plays nothing and says nothing, so the eye opened and shut in silence through a whole release and
+   every check passed (the cue check above reads sfx() cues only). Now every sound a chapter's Spirit Vision names (its
+   open and close, its bed and music, its heart), and its torch's switch, has its mp3 and its Opus file. */
+{
+  const opusDir = join(DIR, 'assets', 'audio-opus');
+  const HAVE_OPUS = new Set(readdirSync(opusDir).filter(f => f.endsWith('.ogg')).map(f => f.slice(0, -4)));
+  for (const f of files) {
+    const key = f.split('/').pop().replace(/\.js$/, ''), ch = chapters[key]; if (!ch) continue;
+    const named = [];
+    const v = ch.vision, sd = v && v.sound;
+    if (sd) { for (const k of ['on', 'off']) if (sd[k]) named.push(['vision.sound.' + k, sd[k]]);
+      for (const k of ['bed', 'music']) if (Array.isArray(sd[k]) && sd[k][0]) named.push(['vision.sound.' + k, sd[k][0]]); }
+    if (v && v.heart && v.heart.sound) named.push(['vision.heart.sound', v.heart.sound]);
+    if (ch.torch && typeof ch.torch.click === 'string') named.push(['torch.click', ch.torch.click]);
+    for (const [where, n] of named) {
+      if (!HAVE_SOUND.has(n)) bad(key, `${where} names '${n}', which has no assets/audio/${n}.mp3 — the engine plays nothing`);
+      else if (!HAVE_OPUS.has(n)) bad(key, `${where} names '${n}', which has no assets/audio-opus/${n}.ogg — silent wherever the Opus packs are taken`);
+    }
+  }
+}
 // and every sample the table names must exist too, so a renamed file is
 // caught here rather than in whichever scene happens to use it
 for (const [kind, sample] of Object.entries(STING_TO_SAMPLE)) {

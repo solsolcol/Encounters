@@ -397,10 +397,11 @@
       const can = IN.taught && IN.worn && !!H && nd < HV.reach && !tree;
       if (can !== IN.btn) { IN.btn = can; blowButton(can); }
       if (H && H.st === 0 && nd < HV.into) { H.st = 1; sayFrom(cast.rose, 'rs54i2'); if (kit && kit.award) kit.award('sanity', -2); }
-      /* under the tree, the first time: his look in the branches, and his sight opened there */
+      /* under the tree, the first time: his look in the branches. (His sight opened there is c_zsight.js's since R79: the
+         patch it cannot make out, its ring filling three times as fast, the shut by itself with his thought; it was shut
+         the instant it opened, with nothing seen) */
       if (tree) {
         if (lookInBranches() > 0.5) { IN.upT += wdt; if (IN.upT > 0.5 && !IN.upSaid) { IN.upSaid = true; say('zv54i9'); if (kit && kit.award) kit.award('sanity', -2); } } else IN.upT = 0;
-        if (visOpen() && !IN.svSaid) { IN.svSaid = true; if (kit && kit.vision) kit.vision(false); say('zv54i10'); }
       }
     }
     function inStop() { IN.on = false; IN.btn = false; blowButton(false); if (kit && kit.urge) kit.urge(null); }
@@ -515,7 +516,7 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
-      folTick(wdt); inTick(wdt); fenceTick(); }
+      folTick(wdt); inTick(wdt); fenceTick(); svTick54(wdt); }
     function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); holdTick(wdt, st); }
     /* (M9, 16 Dec 2026, the code read's L17: THE HOLD AT THE QUESTION. Its words say the red smoke is on Ryan's shoulders,
        and the endings' films lay the fight's five knots of it on him from their first frame (c_zgame.js hairFilm), but
@@ -539,7 +540,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       if (kit.urge) kit.urge(null);
-      inStop(); railsStop(); bossStop(); folReset();
+      inStop(); railsStop(); bossStop(); folReset(); svReset54();
       HOLD54.live = false; HOLD54.on = false;                    // (the hold at the question: laid again only by turnBegin)
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });

@@ -21479,6 +21479,13 @@ const STING_SAMPLE = {
   u54seen: ['u54seen', 1],          // fx, 1.37 s, cue ~0.8: the tree's look lands on him; its hit at 0.05 s
   u54snap: ['u54snap', 1],          // fx, 1.13 s, cue ~0.8: a cord or one of the tree's strands snaps; its hit at 0.1 s
   u54splash: ['u54splash', 1],      // fx, 1.65 s, cue ~0.8: one comes up out of the drain; its hit at 0.0 s
+  /* (R79, 16 Dec 2026: episode 5 chapter 4's Spirit Vision, its declaration naming them from the first build and none ever made:
+     each a copy of episode 4 chapter 4's own, byte for byte, under this chapter's names, so no other chapter's pack changes) */
+  u54vison: ['u54vison', 1],        // copy of u4vison, 2.04 s: Spirit Vision opened
+  u54visoff: ['u54visoff', 1],      // copy of u4visoff, 2.04 s: Spirit Vision closed
+  u54heart: ['u54heart', 1],        // copy of u4heart, 1.04 s: his heart while his sight is open (the engine's pulse)
+  u54visbed: ['u54visbed', 1],      // copy of u4visbed, 30.17 s: Spirit Vision's own bed (a loop)
+  u54vismus: ['u54vismus', 1],      // copy of u4vismus, 20.56 s: Spirit Vision's own music (a loop)
   u54swoop: ['u54swoop', 1],        // fx, 0.89 s, cue ~0.8: she passes over him; its hit at 0.21 s
   u54tight: ['u54tight', 1],        // fx, 1.05 s, cue ~0.8: a strand reaches Ryan and pulls tight; its hit at 0.65 s
   u54whistle: ['u54whistle', 1],    // fx, 1.21 s, cue ~0.8: the soldiers' whistle from nowhere; its hit at 0.08 s

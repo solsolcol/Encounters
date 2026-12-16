@@ -695,7 +695,12 @@
        u54visoff: v7.1), made with the chapter's sound (M8); until then it opens and closes silently */
     vision: { rmax: 60, sky: 60, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
               front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
-              sound: { on: 'u54vison', off: 'u54visoff', vol: 0.85 } },
+              /* (R79, 16 Dec 2026: the two sounds named here from the first build were never made, so his sight opened and shut in
+                 silence. Made now, the chapter's own copies of episode 4 chapter 4's (u4vison, u4visoff), with what Spirit Vision had
+                 where it began and this chapter had left out: its heart, its bed and its music, episode 4's under this chapter's names
+                 (u54heart, u54visbed, u54vismus), at episode 4's levels. c_zsight.js: the ring, the patch) */
+              heart: { bpm: 112, rest: 76, sound: 'u54heart', vol: 0.55, secs: 2.2, restSecs: 4.5 },
+              sound: { on: 'u54vison', off: 'u54visoff', vol: 0.85, bed: ['u54visbed', 0.56], music: ['u54vismus', 0.32], duck: 0.6 } },
     /* (in the run from its first LIVE build, which is its last: Chad's pick of 14 Dec 2026, "show me when whole"; never a
        preview chapter, v27.0. Until then nothing of it is deployed: the tracker's rule 1) */
 
@@ -888,6 +893,8 @@
     'u54broad', 'u54btree', 'u54bhill', 'u54bvillage', 'u54mfpoc', 'u54mfsol', 'u54mflady', 'u54mlow', 'u54mstr',
     'u54mdrum', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell',
     'u54msting', 'u54mlift', 'u54mfall', 'u54mrank', 'u54mchantup',
+    /* (R79: Spirit Vision's own, the engine's to play from the declaration: episode 4 chapter 4's under this chapter's names) */
+    'u54vison', 'u54visoff', 'u54heart', 'u54visbed', 'u54vismus',
   ];
   const SND54 = new Set(U54_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 6). Read
@@ -8938,10 +8945,11 @@
       const can = IN.taught && IN.worn && !!H && nd < HV.reach && !tree;
       if (can !== IN.btn) { IN.btn = can; blowButton(can); }
       if (H && H.st === 0 && nd < HV.into) { H.st = 1; sayFrom(cast.rose, 'rs54i2'); if (kit && kit.award) kit.award('sanity', -2); }
-      /* under the tree, the first time: his look in the branches, and his sight opened there */
+      /* under the tree, the first time: his look in the branches. (His sight opened there is c_zsight.js's since R79: the
+         patch it cannot make out, its ring filling three times as fast, the shut by itself with his thought; it was shut
+         the instant it opened, with nothing seen) */
       if (tree) {
         if (lookInBranches() > 0.5) { IN.upT += wdt; if (IN.upT > 0.5 && !IN.upSaid) { IN.upSaid = true; say('zv54i9'); if (kit && kit.award) kit.award('sanity', -2); } } else IN.upT = 0;
-        if (visOpen() && !IN.svSaid) { IN.svSaid = true; if (kit && kit.vision) kit.vision(false); say('zv54i10'); }
       }
     }
     function inStop() { IN.on = false; IN.btn = false; blowButton(false); if (kit && kit.urge) kit.urge(null); }
@@ -9056,7 +9064,7 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
-      folTick(wdt); inTick(wdt); fenceTick(); }
+      folTick(wdt); inTick(wdt); fenceTick(); svTick54(wdt); }
     function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); holdTick(wdt, st); }
     /* (M9, 16 Dec 2026, the code read's L17: THE HOLD AT THE QUESTION. Its words say the red smoke is on Ryan's shoulders,
        and the endings' films lay the fight's five knots of it on him from their first frame (c_zgame.js hairFilm), but
@@ -9080,7 +9088,7 @@
       if (kit.press) kit.press(0, { secs: 0 });
       if (kit.visionUrge) kit.visionUrge(false);
       if (kit.urge) kit.urge(null);
-      inStop(); railsStop(); bossStop(); folReset();
+      inStop(); railsStop(); bossStop(); folReset(); svReset54();
       HOLD54.live = false; HOLD54.on = false;                    // (the hold at the question: laid again only by turnBegin)
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
@@ -12162,6 +12170,114 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     /* (a probe's read: what the score wants now, and which loops are really sounding) */
     const scSnap = () => ({ want: SC.last, on: [...SC.loops.values()].filter(L => L.s).map(L => L.name), stems: SC.stemsOn });
+    /* ================================================================ HIS SIGHT HERE (R79, 16 Dec 2026, Chad: "Why does spirit
+       vision seem broken in this chapter? Its sound effects is missing, what other effects is missing from spirit vision in
+       this chapter? Does it affect all the previous chapters? Check through thoroughly"; R80: "Make sure spirit vision in all
+       of the older chapters is not broken or touched in any way"). What the build never laid, read against the code and the
+       plan:
+       1. ITS SOUNDS: the declaration named u54vison and u54visoff from the first build and neither was ever made (no file, no
+          row in the engine's table), so the eye opened and shut in silence. Now the chapter's own copies of episode 4
+          chapter 4's, as the last three chapters have theirs, and with them what Spirit Vision had where it began (his
+          words of 17 Nov: "its own sounds, ambience and music, the heart rate and its beat rising"): its bed, its music and
+          its heart (a_head.js `vision`; the files are episode 4's bytes under this chapter's names, so no other chapter's
+          pack or sound changes).
+       2. THE STRAIN RING (the plan's 15: "Spirit Vision and its strain ring"; the engine's fifty-ninth seam, as episode 4
+          chapter 4 drives it): open, the ring on the eye fills; shut, it empties; red from 0.85, his heart climbing a step
+          at a time with it and the picture lagging at the top; full, his sight shuts by itself and is held shut a moment.
+       3. THE PATCH (the plan's 9.1 and law 1: "If he opens Spirit Vision there, the eye shows a patch it cannot make clear,
+          its ring fills three times as fast, and it shuts by itself with his thought: 'No. Not this one.'"; its 8: "what
+          Spirit Vision cannot make out: a patch of the picture that will not come clear"): in the crown, 9 m up, a knot of
+          black and dark-red smoke drawn only through his sight, churning, never a figure; the tree's own colours (c_zgame.js
+          RBS, its smoke's pictures). Under the tree on the walk in the ring fills three times as fast, and the first time it
+          is full his own thought says why.
+       Nothing of any other chapter is touched (R80): this part is this chapter's alone, and the engine is not changed */
+    const SV54 = { heat: 0, step: 0, hold: 0, said: false, ring: false, t: 0, g: null, blobs: [], puffs: [], c: [0, 0, 0] };
+    const SVN = { fill: 18, tree: 3, down: 1 / 2.8, warn: 0.85, holdSecs: 2.5, near: 48 };
+    const svRingOn = () => phase === 'amulet' || phase === 'in' || phase === 'fence';
+    const _svEye = new THREE.Vector3();
+    function svMake54() {
+      if (SV54.g || !ctx.spirit || ctx.visionLayer == null) return;
+      const C = CROWN[0];
+      SV54.c = [C.x, 9.2, C.z];
+      let s = 5479; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      SV54.g = new THREE.Group(); SV54.g.name = 'the patch his sight cannot make out (R79)'; SV54.g.visible = false; world.add(SV54.g);
+      /* (the vision draws its spirits' picture only while a spirit is registered: the last chapter's R14. The patch's glow is
+         one: five soft knots of the tree's dark red inside its smoke, low at the edge, flickering, never a shape) */
+      const geo = new THREE.IcosahedronGeometry(1, 2); owned.push(geo);
+      for (let i = 0; i < 5; i++) {
+        const m = new THREE.Mesh(geo); m.frustumCulled = false; SV54.g.add(m);
+        const fx = ctx.spirit(m, { color: RBS.halo, fill: 0.2, rim: 0.45, power: 1.4, flicker: 0.7, xray: 0.5 });
+        SV54.blobs.push({ m, fx, ox: (q() - 0.5) * 2.2, oy: (q() - 0.5) * 1.4, oz: (q() - 0.5) * 2.2, r: 0.5 + q() * 0.55, ph: q() * 6.28, f: 0.35 + q() * 0.5 });
+      }
+      /* its smoke: sprites on the vision's own layer, each LAID ON by its own strength (black lays black on the vision's
+         near-white negative), as the last chapter's force was laid (its R24) */
+      const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: rbWisps[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
+        m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n\tgl_FragColor.rgb *= gl_FragColor.a;'); };
+        m.customProgramCacheKey = () => 'e5c4 sprite laid by its strength';
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; m.rotation = q() * Math.PI * 2;
+        const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; sp.visible = false; SV54.g.add(sp); return sp; };
+      for (let i = 0; i < 18; i++) SV54.puffs.push({ sp: sprite(i, i % 6 === 5 ? RBS.red : RBS.black), red: i % 6 === 5, u: q() - 0.5, v: q() - 0.5, w: q() - 0.5,
+        ph: q() * 6.28, turn: (q() - 0.5) * 1.4, sz: 1.3 + q() * 1.7 });
+    }
+    svMake54();
+    /* one frame of the patch: its knots and its smoke boiling where they are, each revealed by the wave as every spirit is,
+       never in the lens */
+    function svPatch54(v, wdt) {
+      const g = SV54.g; if (!g) return;
+      const near = Math.abs(lead.s - RS.tree) < SVN.near && (phase === 'in' || phase === 'fence');
+      g.visible = !!(v && v.r > 0.05 && near);
+      if (!g.visible) return;
+      SV54.t += wdt; const t = SV54.t, [cx, cy, cz] = SV54.c;
+      camera.getWorldPosition(_svEye);
+      for (const B of SV54.blobs) {
+        const w = t * B.f + B.ph;
+        B.m.position.set(cx + B.ox + Math.sin(w * 1.3) * 0.45, cy + B.oy + Math.sin(w * 0.9 + 1.7) * 0.35, cz + B.oz + Math.cos(w * 1.1) * 0.45);
+        B.m.scale.setScalar(B.r * (0.8 + 0.3 * Math.sin(w * 1.7 + B.ph)));
+      }
+      for (const P of SV54.puffs) {
+        const w = t * 0.5 + P.ph;
+        const x = cx + P.u * 3.0 + Math.sin(w * 1.1) * 0.6, y = cy + P.v * 2.0 + Math.sin(w * 0.8 + 2.1) * 0.5, z = cz + P.w * 3.0 + Math.cos(w * 0.9) * 0.6;
+        const d = Math.hypot(x - _svEye.x, y - _svEye.y, z - _svEye.z);
+        const rev = 1 - Math.min(1, Math.max(0, (d - (v.r - 0.35)) / 0.7)), lens = Math.min(1, Math.max(0, (d - 0.5) / 1.2));
+        const a = (P.red ? 0.55 : 0.8) * (0.7 + 0.3 * Math.sin(w * 2.3)) * rev * lens;
+        P.sp.position.set(x, y, z); P.sp.scale.setScalar(P.sz * (0.85 + 0.25 * Math.sin(w * 1.4))); P.sp.material.rotation += P.turn * wdt;
+        P.sp.material.opacity = Math.max(0, Math.min(1, a)); P.sp.visible = P.sp.material.opacity > 0.004;
+      }
+    }
+    /* every frame of play (storyTick): the strain, the heart, the shut, the ring, the patch */
+    function svTick54(wdt) {
+      if (!kit || !kit.vision) return;
+      const v = kit.vision(); if (!v) return;
+      const live = getState() === 'play' && svRingOn();
+      const open = !!v.on && !v.held;
+      const tree = phase === 'in' && underTree(lead.s);
+      if (live) SV54.heat = Math.max(0, Math.min(1, SV54.heat + (open ? (tree ? SVN.tree : 1) / SVN.fill : -SVN.down) * wdt));
+      const step = SV54.heat >= 1 ? 3 : SV54.heat >= 0.75 ? 2 : SV54.heat >= 0.45 ? 1 : 0;
+      if (open && live && step !== SV54.step) {
+        SV54.step = step;
+        if (kit.pulse) kit.pulse(step === 3 ? { bpm: 168, secs: 1.2, erratic: 0.5 } : step === 2 ? { bpm: 148, secs: 2 } : step === 1 ? { bpm: 132, secs: 2.5 } : { bpm: 118, secs: 2.4 });
+        if (kit.smear) kit.smear(step === 3 ? 0.45 : 0, { secs: 0.6 });
+      } else if (!open && SV54.step) { SV54.step = 0; if (kit.smear) kit.smear(0, { secs: 0.8 }); }
+      /* full: his sight shuts by itself and is held shut a moment (a press of the eye meanwhile says why: the sheet's
+         hud.visionHeld); under the tree, the first time, his own thought says it */
+      if (open && live && SV54.heat >= 1) {
+        kit.vision(false); kit.vision({ lock: true }); SV54.hold = SVN.holdSecs;
+        if (tree && !SV54.said) { SV54.said = true; say('zv54i10'); }
+      }
+      if (SV54.hold > 0 && (SV54.hold -= wdt) <= 0) { SV54.hold = 0; if (kit.vision().held) kit.vision(null); }
+      if (kit.visionStrain) {
+        if (live) { kit.visionStrain(SV54.heat, { warn: SVN.warn }); SV54.ring = true; }
+        else if (SV54.ring) { kit.visionStrain(null); SV54.ring = false; }
+      }
+      svPatch54(v, wdt);
+    }
+    function svReset54() {
+      SV54.heat = 0; SV54.step = 0; SV54.hold = 0; SV54.said = false; SV54.t = 0;
+      if (kit && kit.visionStrain && SV54.ring) kit.visionStrain(null);
+      SV54.ring = false;
+      if (SV54.g) { SV54.g.visible = false; for (const P of SV54.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }
+    }
     /* ================================================================ THE GAME'S VOICES (the plan's 9.3.8b; Chad's R35, 15 Dec
        2026: "There must be a lot of voicelines, player self narrating what he think or saw or experienced himself, shock,
        all kinds of emotions, reactions, etc, and devotees should also have many voicelines too. To make this whole game

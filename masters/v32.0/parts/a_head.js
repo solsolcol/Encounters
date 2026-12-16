@@ -176,7 +176,12 @@
        u54visoff: v7.1), made with the chapter's sound (M8); until then it opens and closes silently */
     vision: { rmax: 60, sky: 60, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
               front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
-              sound: { on: 'u54vison', off: 'u54visoff', vol: 0.85 } },
+              /* (R79, 16 Dec 2026: the two sounds named here from the first build were never made, so his sight opened and shut in
+                 silence. Made now, the chapter's own copies of episode 4 chapter 4's (u4vison, u4visoff), with what Spirit Vision had
+                 where it began and this chapter had left out: its heart, its bed and its music, episode 4's under this chapter's names
+                 (u54heart, u54visbed, u54vismus), at episode 4's levels. c_zsight.js: the ring, the patch) */
+              heart: { bpm: 112, rest: 76, sound: 'u54heart', vol: 0.55, secs: 2.2, restSecs: 4.5 },
+              sound: { on: 'u54vison', off: 'u54visoff', vol: 0.85, bed: ['u54visbed', 0.56], music: ['u54vismus', 0.32], duck: 0.6 } },
     /* (in the run from its first LIVE build, which is its last: Chad's pick of 14 Dec 2026, "show me when whole"; never a
        preview chapter, v27.0. Until then nothing of it is deployed: the tracker's rule 1) */
 

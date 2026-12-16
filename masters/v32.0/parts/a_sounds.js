@@ -14,5 +14,7 @@
     'u54broad', 'u54btree', 'u54bhill', 'u54bvillage', 'u54mfpoc', 'u54mfsol', 'u54mflady', 'u54mlow', 'u54mstr',
     'u54mdrum', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell',
     'u54msting', 'u54mlift', 'u54mfall', 'u54mrank', 'u54mchantup',
+    /* (R79: Spirit Vision's own, the engine's to play from the declaration: episode 4 chapter 4's under this chapter's names) */
+    'u54vison', 'u54visoff', 'u54heart', 'u54visbed', 'u54vismus',
   ];
   const SND54 = new Set(U54_SOUNDS);
