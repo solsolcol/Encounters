@@ -2074,7 +2074,8 @@ still to run run after, on the live build. Build 100 live the same day (deploy `
 build 99; the mix measured (R58) and the films' music made 3 dB louder, the duck 0.2, five quiet lines lifted. Build 101 live
 the same day (deploy `6b221fb8430f54c4b131fb4f`): his R65 to R70 (the morning's walk through the doorway's middle and Ryan's
 seated shots above his hands; the stances varied; the roadside cabinet closed; the lens drawing 400 m, the engine's
-ninetieth seam `render.far`; the line keeping up with his walk; the game's instructions shorter). Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+ninetieth seam `render.far`; the line keeping up with his walk; the game's instructions shorter). Build 102 live the same day
+(deploy `6b22275bccafc6a13623098f`): the balcony aimed at Ryan's face, the line easing to a stop. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
 milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
 of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
 every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):

@@ -10622,6 +10622,14 @@ What the baseline contains, by release:
   Sheet v178. Lesson: a narrower lens moves the subject toward the frame's edge on a phone's narrow picture; an aim placed
   past the subject for a wide lens must be brought back onto him when the lens is narrowed (build 101's balcony put Ryan
   half out of a phone's frame).
+- **v32.0 build 102** (16 Dec 2026, deploy `6b22275bccafc6a13623098f`, verified 822/822). Build 101's checks found two
+  faults of mine: the balcony's new aim put Ryan half out of a phone's frame (aimed at his face now), and the line, which
+  now kept up with him (measured: 2.55 m/s, the nearest 4.1 m behind him, their walks played 2.0 to 2.3 times), dropped
+  from 2.55 to 1.15 m/s in half a second as he stopped, its top following his eased speed down; it now never slows harder
+  than it brakes into its place (FOL_DEC). The pace probe (tools/probes/e5c4follow.mjs) steps the page's clock 1/60 s a
+  drawn frame: on this box's two frames a second the engine's 0.05 s cap on a frame had walked him at a tenth of his speed,
+  and the first run measured nothing. The far view against build 100's, the same places: the treeline that ended the road
+  was open sky at 160 m and is whole at 400.
 
 ## The sheet, version by version
 
