@@ -61,7 +61,7 @@
     const RG = { on: false, run: 0, t: 0, s: 0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: 5, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0,
                  clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, said: 0, wave: 0, q: 977, ghosts: [], fx: [], marks: [], frozen: false, only: null,
                  redT: -9, redK: 0, coldT: -9, coldK: 0,
-                 stg: 0, stDone: false, called: false, nerve: 1, broken: 0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
+                 stg: 0, stDone: false, called: false, nerve: 1, broken: 0, chant: 0, chantShown: false, urgeShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                  failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, ranks: [],
                  /* (R38 to R40) what is to happen on the game's clock; the lens (its subject and its three springs); the draw */
                  due: [], tOff: 0, frozeAt: null, cam: { sub: null, zoom: 1, until: -9, w: 3.6, roll: 0 }, cy: { x: 0, v: 0 }, cp: { x: 0, v: 0 }, cz: { x: 1, v: 0 }, cr: { x: 0, v: 0 }, camHold: null, idleAt: 0, q2: 4099, tries: 0, seedPin: null, plan: [], kickA: 1, shadow: null, smK: 0,
@@ -777,11 +777,38 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        round buttons in the right column from the moment anything has gathered: its ring fills as the chant gathers (the
        button's own `wait`), it says why while it is not full (`locked`), and it beats when it is. The gauge once drawn
        at the screen's foot is gone with it: one thing in one place) */
+    /* (R84, 16 Dec 2026, Chad: "The chant button also needs to be moved down to be beside the look down button , properly done to
+       look nice, with its visual cues too, so that it is more obvious when the player needs to use it. Instead of being on the top
+       right."): it stands at the screen's foot beside EYES DOWN, in its make (the engine's ninety-first seam, `foot`), its mark a
+       voice going out, its ring filling as the chant gathers, beating and glowing gold the moment it is full) */
+    /* (R87, 16 Dec 2026, Chad: "Why does the chant aloud icon look like that? Find a better icon and align the text better": its
+       mark, a dot with three arcs, read as a radio's or a wifi sign.) A person's head and shoulders, his voice going out from his
+       mouth: speaking aloud. Drawn as EYES DOWN's closed eye is (main.js railsHoldMake): lines of its weight in the button's own
+       colour, made of the page's own elements, never markup or a picture; a new one each time the button is made */
+    const chantIcon = () => { const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
+      sv.setAttribute('viewBox', '0 0 40 40'); sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
+      /* (its first picture, 16 Dec 2026: lighter and smaller than the eye beside it: the head a solid disc, the lines a little heavier) */
+      { const hd = document.createElementNS(NS, 'circle'); hd.setAttribute('cx', '15.2'); hd.setAttribute('cy', '12.5'); hd.setAttribute('r', '6.2'); hd.setAttribute('fill', 'currentColor'); sv.appendChild(hd); }
+      for (const [d, o] of [['M3.2 35 Q3.2 23.5 15.2 23.5 Q27.2 23.5 27.2 35', 1],
+                            ['M26.19 10.92 A4.5 4.5 0 0 1 26.19 16.08', 1], ['M29.87 8.34 A9 9 0 0 1 29.87 18.66', 0.75], ['M33.56 5.76 A13.5 13.5 0 0 1 33.56 21.24', 0.5]]) {
+        const pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', d); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor');
+        pa.setAttribute('stroke-width', '3'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('opacity', String(o)); sv.appendChild(pa); }
+      return sv; };
     function chantBtn() { if (!kit || !kit.button) return;
       const k = RG.on && !RG.ended && !RG.failed ? Math.round(rg01(RG.chant) * 20) / 20 : -1;
-      if (k === RG.chantShown) return; RG.chantShown = k;
+      /* (one thing asks at a time: while EYES DOWN asks, the tree's look coming, CHANT ALOUD stands full and still) */
+      const sig = k + (RG.urgeShown ? 'u' : '');
+      if (sig === RG.chantShown) return; RG.chantShown = sig;
       if (k < 0.05) { kit.button('chant54', null); return; }
-      kit.button('chant54', { label: k >= 1 ? W.rgChantBtn : W.rgChantLbl, key: 'KeyC', down: true, wait: 1 - k, pulse: k >= 1, locked: k >= 1 ? null : W.rgChantNot, onPress: () => chantAloud() }); }
+      kit.button('chant54', { icon: chantIcon, label: k >= 1 ? W.rgChantBtn : W.rgChantLbl, key: 'KeyC', down: true, foot: true, wait: 1 - k, pulse: k >= 1 && !RG.urgeShown, locked: k >= 1 ? null : W.rgChantNot, onPress: () => chantAloud() }); }
+    /* (R84, 16 Dec 2026, Chad: "the look down button needs to have very obvious visual cues like growing and shrinking in size with
+       glow effects to prompt the player to use it when its needed, in case player does not know what to do"): EYES DOWN asks (the
+       engine's kit.railsHoldUrge: it beats and glows gold) when it is what he must do: the tree's look is coming, or he has no
+       breath left to blow with (his eyes down are then his only safety, and they fill his breath again). It rests while he holds
+       it, and at every other moment */
+    function holdUrge() { if (!kit || !kit.railsHoldUrge) return;
+      const want = !!(RG.on && !RG.ended && !RG.failed && !RG.held && ((RG.look && RG.look.st === 'warn') || RG.breath <= 0));
+      if (want !== RG.urgeShown) { RG.urgeShown = want; kit.railsHoldUrge(want); } }
     function chantAloud() { if (!RG.on || RG.ended || RG.failed || RG.chant < 1) return;
       RG.chant = 0; chantBtn(); voSay('chantUp', { pri: 3 });
       for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
@@ -1160,7 +1187,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (RG.failed) return;
       voTick();
       idleLook(); shadowTick();
-      burstTick(dt); rgFx(); rgMarks(); chantBtn();
+      burstTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
       /* a stretch is cleared when its last wave has come and nothing of it stands */
       if (!RG.stDone && RG.wave > 0 && !rgLeft() && !Wv.slice(RG.wave).some(w => w.st === RG.stg)) { stretchDone(); rgCall(W.rgKeepCall); }
       const act = rgBusy();
@@ -1383,7 +1410,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const G of RG.ghosts.slice()) ghostGone(G);
       RG.fx.length = 0;
       Object.assign(RG, { on: true, boss: true, mirror: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: STATION.turn.at.s, d: STATION.turn.at.d, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0.2,
-                          ended: false, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0, stg: 5, stDone: false, nerve: Math.max(0.6, RG.nerve || 1), broken: b0, chantShown: false, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
+                          ended: false, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0, stg: 5, stDone: false, nerve: Math.max(0.6, RG.nerve || 1), broken: b0, chantShown: false, urgeShown: false, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
       Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; smokeHide(S); });
@@ -1479,7 +1506,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       camera.getWorldPosition(_zgB);
       for (const S of RB.strands) smokeLay(S, false);
       for (const Q of RB.runners) runnerLay(Q);
-      burstTick(dt); rgFx(); rgMarks(); chantBtn();
+      burstTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
     }
     /* the rings under the tree: on each trail of its smoke (dim and small while it is too high to blow; amber on the lower half;
@@ -1608,7 +1635,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.tries++; RG.q = RG.seedPin != null ? RG.seedPin : (977 + 7919 * RG.tries + RG_BOOT) % 233280; RG.due.length = 0; RG.s = s0; RG.d = 0; planAll();
       Object.assign(RG, { on: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: s0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: RW.upPitch,
                           clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: Math.max(0, rgWaves().findIndex(w => w.st >= k0)), frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0,
-                          stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
+                          stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, urgeShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
       rgSaidAt = -9; rgCamReset(); lampsAsRoad(); voReset(k0 > 0);
       if (k0 === 0) { rgAt(2.4, () => voSay('early', { pri: 1, wait: 1.5 })); rgAt(7.5, () => voSay('early', { pri: 1, wait: 1.5 })); }

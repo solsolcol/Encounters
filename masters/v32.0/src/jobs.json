@@ -204,6 +204,14 @@
    "pre": 29949608
   },
   "takes": {
+   "kneel": {
+    "actions": [
+     365
+    ],
+    "credits": 3,
+    "size": 79973404,
+    "task": "01a27e0e-3aae-7240-98e0-3ad980f09c8a"
+   },
    "lib": {
     "actions": [
      336,
@@ -375,6 +383,14 @@
     "motion": "01a27beb-d6f2-723b-9edf-45b94213e6b4",
     "size": 76047484,
     "task": "01a27bed-f341-7792-8282-1ae9f8986875"
+   },
+   "fall": {
+    "actions": [
+     366
+    ],
+    "credits": 3,
+    "size": 75810456,
+    "task": "01a27e0e-38a9-740f-a8be-e8b9a72fa84e"
    },
    "lib": {
     "actions": [

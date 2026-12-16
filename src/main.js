@@ -12723,7 +12723,7 @@ function kitButton(id, o) {
   let b = cbtn.get(id);
   if (!b) { b = { id, o: {}, el: null, sig: '', gone: false, presses: 0, icoOf: undefined }; cbtn.set(id, b); }
   b.gone = false;
-  for (const k of ['icon', 'label', 'key', 'wait', 'pulse', 'locked', 'hidden', 'on', 'onPress', 'down', 'mid']) if (k in o) b.o[k] = o[k];
+  for (const k of ['icon', 'label', 'key', 'wait', 'pulse', 'locked', 'hidden', 'on', 'onPress', 'down', 'mid', 'foot']) if (k in o) b.o[k] = o[k];
   return true;
 }
 /* the width of a chapter button's word as the stylesheet draws it at full size: bold 10 px in the HUD's face, each
@@ -12764,37 +12764,40 @@ function cbtnPaint() {
   const base = 168 + (document.body.classList.contains('hasTorch') ? 56 : 0);
   /* (v31.0, the eighty-sixth seam: a button asked `mid` stands in the middle of the screen, a little low, out of this
      column: it is neither counted among the rows the eye comes down for nor given a place in it) */
-  const nb = [...cbtn.values()].filter(b => !b.gone && !b.o.mid).length;
+  /* (v32.0, the ninety-first seam: a button asked `foot` stands at the screen's foot beside the rails' hold, out of this column
+     as a `mid` one is: R84 of episode 5 chapter 4) */
+  const nb = [...cbtn.values()].filter(b => !b.gone && !b.o.mid && !b.o.foot).length;
   if (nb !== cbtnRows) { cbtnRows = nb; document.body.style.setProperty('--cbtnN', String(nb)); }
   let i = 0;
   for (const b of [...cbtn.values()]) {
     if (b.gone) { if (b.el) b.el.remove(); cbtn.delete(b.id); continue; }
     if (!b.el) cbtnMake(b);
     const o = b.o, hidden = !!o.hidden, wait = Math.max(0, Math.min(1, +o.wait || 0));
-    const label = o.label == null ? '' : String(o.label), kn = tagKeyName(o.key), mid = !!o.mid, top = mid ? -1 : base + 56 * i;
+    const label = o.label == null ? '' : String(o.label), kn = tagKeyName(o.key), mid = !!o.mid, foot = !mid && !!o.foot, top = mid || foot ? -1 : base + 56 * i;
     if (b.icoOf !== o.icon) { b.icoOf = o.icon; b.ico.textContent = ''; if (o.icon) b.ico.appendChild(evIconNode(o.icon, 'cbIcoIn')); }
-    const sig = top + '|' + label + '|' + kn + '|' + (hidden ? 1 : 0) + (o.pulse ? 1 : 0) + (o.locked ? 1 : 0) + (o.on ? 1 : 0) + '|' + wait.toFixed(3);
+    const sig = top + '|' + label + '|' + kn + '|' + (hidden ? 1 : 0) + (o.pulse ? 1 : 0) + (o.locked ? 1 : 0) + (o.on ? 1 : 0) + '|' + wait.toFixed(3) + (foot ? '|f' : '');
     if (sig !== b.sig) {
       b.sig = sig;
       const cl = b.el.classList;
       /* (v30.0: in the HUD's units, as the stylesheet's own buttons are after the build's rewrite; --u is 1px at full size) */
-      if (mid) { b.el.style.removeProperty('top'); cl.add('cMid'); }
-      else { cl.remove('cMid'); b.el.style.top = 'calc(max(calc(14 * var(--u,1px)),env(safe-area-inset-top)) + calc(' + top + ' * var(--u,1px)))'; }
+      if (mid) { b.el.style.removeProperty('top'); cl.add('cMid'); if (cl.contains('cFoot')) cl.remove('cFoot'); }
+      else if (foot) { b.el.style.removeProperty('top'); cl.remove('cMid'); cl.add('cFoot'); }
+      else { cl.remove('cMid'); if (cl.contains('cFoot')) cl.remove('cFoot'); b.el.style.top = 'calc(max(calc(14 * var(--u,1px)),env(safe-area-inset-top)) + calc(' + top + ' * var(--u,1px)))'; }
       cl.toggle('hide', hidden); cl.toggle('urge', !!o.pulse && !o.locked); cl.toggle('locked', !!o.locked);
       cl.toggle('on', !!o.on); cl.toggle('waiting', wait > 0.0005);
       b.ico.setAttribute('data-l', label.slice(0, 6));
       /* (v30.0, build 38: the word fitted to its circle. Its width at full size is measured (the same face, weight and
          letter spacing the stylesheet draws it in) against the 33 px a 46 px button has inside its ring) */
-      { const w6 = label.slice(0, 6), k6 = w6 ? Math.min(1, (mid ? 60 : 33) / Math.max(1, cbtnWordW(w6))) : 1; if (k6 < 0.995) b.ico.style.setProperty('--lblK', k6.toFixed(3)); else b.ico.style.removeProperty('--lblK'); }
+      { const w6 = label.slice(0, 6), k6 = w6 ? Math.min(1, (mid ? 60 : foot ? 64 : 33) / Math.max(1, cbtnWordW(w6))) : 1; if (k6 < 0.995) b.ico.style.setProperty('--lblK', k6.toFixed(3)); else b.ico.style.removeProperty('--lblK'); }
       b.lt.textContent = label; b.lk.textContent = kn; b.el.setAttribute('aria-label', label || b.id);
       b.arc.style.strokeDashoffset = (135.09 * wait).toFixed(2);     // full when ready; the wait eats it from the top
     }
-    if (!hidden && !mid) i++;
+    if (!hidden && !mid && !foot) i++;
   }
   /* (v31.0: where a button stands in the middle, the column's mark, which moves the eye down and narrows the objective,
      only while a button stands in the column; a chapter with none in the middle is as it always was) */
-  if (![...cbtn.values()].some(b => b.o.mid)) { if (!cbtnShown && cbtn.size) { cbtnShown = true; document.body.classList.add('hasCBtn'); } }
-  else { const inCol = [...cbtn.values()].some(b => !b.gone && !b.o.mid);
+  if (![...cbtn.values()].some(b => b.o.mid || b.o.foot)) { if (!cbtnShown && cbtn.size) { cbtnShown = true; document.body.classList.add('hasCBtn'); } }
+  else { const inCol = [...cbtn.values()].some(b => !b.gone && !b.o.mid && !b.o.foot);
     if (inCol !== cbtnShown) { cbtnShown = inCol; document.body.classList.toggle('hasCBtn', inCol); } }
 }
 function cbtnNope(b) { if (b.el) { b.el.classList.remove('nope'); void b.el.offsetWidth; b.el.classList.add('nope'); } }
@@ -12997,6 +13000,12 @@ function railsHoldMake() {
   document.body.appendChild(el); rails.el = el;
 }
 function kitRailsMarks(list) { if (!rails.on) return false; rails.marks = Array.isArray(list) && list.length ? list : null; return true; }
+/* v32.0 · THE NINETY-FIRST SEAM (R84 of episode 5 chapter 4, 16 Dec 2026, Chad: "the look down button needs to have very obvious
+   visual cues like growing and shrinking in size with glow effects to prompt the player to use it when its needed, in case
+   player does not know what to do"): THE HOLD ASKS. kit.railsHoldUrge(true) sets the hold beating and glowing gold (its class
+   `urge`, the stylesheet's), false lets it rest; not while it is held down (it answers the finger as it always did); gone
+   with the hold when the mode ends. Never asked, the hold is exactly as it was (no class is set) */
+function kitRailsHoldUrge(on) { if (!rails.on || !rails.el) return false; const v = !!on; if (rails.el.classList.contains('urge') !== v) rails.el.classList.toggle('urge', v); return true; }
 function kitRailsSlow(k, opts) {
   if (!rails.on) return false;
   const to = k == null ? 1 : Math.max(0.05, Math.min(1, +k || 1)), secs = Math.max(0, +(opts && opts.secs) || 0);
@@ -13284,7 +13293,7 @@ const KIT = {
   cutIn: kitCutIn,                         // v28.0: the seventy-eighth seam — two picture bands slashing across the screen ({ a, b, word, secs })
   bars: kitBars,                           // v28.0: the seventy-ninth seam — a film's bars drawn in (k 0..1)
   tagHold: kitTagHold,                     // the run held again as it stands now
-  rails: kitRails, railsMarks: kitRailsMarks, railsSlow: kitRailsSlow, railsState: railsStateRead,   // v32.0: the eighty-ninth seam — the rails
+  rails: kitRails, railsMarks: kitRailsMarks, railsSlow: kitRailsSlow, railsState: railsStateRead, railsHoldUrge: kitRailsHoldUrge,   // v32.0: the eighty-ninth seam — the rails
   button: kitButton,                       // v28.0: the sixty-first seam — a button of the chapter's own in the right-hand column
   retry: kitRetry,                         // v28.0: the sixty-fifth seam — a loss that begins again where the chapter says
   retryOpen: () => rty.open,

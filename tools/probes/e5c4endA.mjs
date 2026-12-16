@@ -41,7 +41,7 @@ await p.waitForFunction(() => !!window.__enc, null, { timeout: 900000 });
 await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 900000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
-const CK = await p.evaluate(() => { const T = window.__enc.stage.dbg.clocks.end().A; return { go: T.go, hold: T.hold, zv54A2: T.zv54A2, ds54A1: T.ds54A1, walk: T.walk, village: T.village, morning: T.morning, altar: T.altar, balcony: T.balcony, end: T.end }; });
+const CK = await p.evaluate(() => { const T = window.__enc.stage.dbg.clocks.end().A; return { go: T.go, hold: T.hold, zv54A2: T.zv54A2, ds54A1: T.ds54A1, zv54A3: T.zv54A3, walk: T.walk, village: T.village, morning: T.morning, altar: T.altar, balcony: T.balcony, end: T.end }; });
 log('A clock', JSON.stringify(CK));
 await p.evaluate(() => window.__enc.stage.setPhase('turn'));
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 900000, polling: 300 });
@@ -75,6 +75,10 @@ await p.waitForFunction(() => { const e = document.getElementById('event'); retu
 if (!NOHOLD) await press(false);
 log('the hold is over', JSON.stringify(await st()));
 await beat(CK.ds54A1 + 1.0, '07-desmond');
+/* (R85, 16 Dec 2026, Chad: "one where the player tells everyone just walk back, and the devotees suddenly all disappear abruptly
+   in one shot": WALKOUT=1 photographs the eight walking out over the road's shot and through the cut after it) */
+if (process.env.WALKOUT) { const tGo = CK.zv54A3 + 0.6;
+  for (const [t, n] of [[CK.zv54A3 + 0.4, '07a-road-still'], [tGo + 1.5, '07b-road-walk'], [tGo + 3.0, '07c-road-walk'], [CK.walk - 0.3, '07d-road-end'], [CK.walk + 0.3, '07e-after-cut'], [CK.walk + 3.0, '07f-walk'], [CK.village - 1.0, '07g-walk-end']]) await beat(t, n); }
 await beat(CK.walk + 1.5, '08-walk-out');
 await beat(CK.village + 1.0, '10-village');
 await beat(CK.morning + 2.0, '11-morning');

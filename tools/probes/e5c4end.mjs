@@ -54,9 +54,20 @@ await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc
    moment (every passed track laid, a film here a pure function of its clock, v6.4), four drawn frames, then the picture;
    the next beat sought from there; let go after the last so the film plays on to its card) */
 const frames = async (n) => { await p.evaluate((n) => { window.__fc = 0; const f = () => { window.__fc++; if (window.__fc < n) requestAnimationFrame(f); }; requestAnimationFrame(f); }, n); await p.waitForFunction((n) => window.__fc >= n, n, { timeout: 300000, polling: 100 }); };
+/* (16 Dec 2026, R86's pictures: a body judged from beside it and from in front of it as well as through the film's lens, v25.3.
+   SIDE=<who> adds, at every beat, two pictures from a REVIEW CAMERA standing in that one's own frame (2.6 m to the left, and 2.8 m in
+   front), aimed at the hips where they really are (a fall carries them away from the body's spot); the film's own lens is untouched) */
+const SIDE = process.env.SIDE || '';
+if (SIDE) await p.evaluate(() => { const E = window.__enc, R = E.renderer, orig = R.render.bind(R), cam = new E.camera.constructor(40, innerWidth / innerHeight, 0.05, 160), V3 = E.camera.position.constructor, h = new V3();
+  R.render = (sc, cm) => { const rv = window.__rev; if (!rv) return orig(sc, cm); if (sc !== E.scene) return; const P = E.stage.dbg.cast[rv.who]; if (!P || !P.group) return orig(sc, cm);
+    P.group.updateWorldMatrix(true, true); const g = P.group.position, ry = P.group.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry), lx = Math.cos(ry), lz = -Math.sin(ry);
+    if (P.hips) P.hips.getWorldPosition(h); else h.set(g.x, g.y + 0.9, g.z);
+    cam.position.set(h.x + lx * rv.off[0] + fx * rv.off[2], g.y + rv.off[1], h.z + lz * rv.off[0] + fz * rv.off[2]); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+    cam.lookAt(h.x, Math.max(g.y + 0.35, h.y), h.z); cam.updateMatrixWorld(true); return orig(sc, cam); }; });
 for (const [name, mark, off] of (BEATS_ENV || BEATS[K])) { const t = (mark === 0 ? 0 : CK[mark]) + off; if (!(t >= 0)) { log('no mark', mark); continue; }
   if (await p.evaluate(() => window.__enc.getState()) !== 'cine') break;
-  await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(4); await sleep(400); await shot(name); }
+  await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(4); await sleep(400); await shot(name);
+  if (SIDE) for (const [vn, o] of [['side', [2.6, 1.0, 0.3]], ['front', [0.3, 1.0, 2.8]]]) { await p.evaluate(([w, o]) => { window.__rev = { who: w, off: o }; }, [SIDE, o]); await frames(3); await shot(name + '-' + vn); await p.evaluate(() => { window.__rev = null; }); } }
 await p.evaluate(() => window.__enc.cine.resume()).catch(() => {});
 await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 900000, polling: 500 }).catch(() => {});
 await sleep(2500); await shot('99-card');

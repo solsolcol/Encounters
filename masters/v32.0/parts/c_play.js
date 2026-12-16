@@ -224,6 +224,34 @@
        into, never past FOL_TOP; picked up at FOL_ACC and eased into its place at FOL_DEC as before, so nobody overshoots or
        darts; its walk played as fast as it really moves, up to FOL_TS times, so its feet still keep to the ground) */
     const FOL_TOP = 2.9, FOL_TS = 2.4, FOLV = { far: null, v: 0 };
+    /* (R77/R81, 16 Dec 2026: "Yes give the animation"; "Yes group ease into light jog". He walks at 2.55 m/s, a jog's speed: Meshy's
+       Quick_Walk, bought for it, was measured slower than their walk (shorter steps), and no walk of the library covers his pace at
+       its own beat. So each one keeps up as a person does: walking while slow, easing into a LIGHT JOG as the line speeds up, its
+       own walk and its own run (the run that came with its rig: masters/v32.0/people/keys.json) blended by speed, their steps kept
+       in time: one phase, in cycles, driven by the ground covered over the blend's stride, each take at that phase from its own left
+       heel's strike. Each body's numbers read from its own keys (tools/probes/spotgait.mjs on assets/p54<name>.glb, 16 Dec 2026):
+       the ground a second (pace), a cycle's length, the left heel's strike, the take's length. Pure walk to GAIT.v0, pure run from
+       GAIT.v1, eased between (at his 2.55 m/s, a little under half the run: a cadence of two and a half steps a second)) */
+    const GAIT = { v0: 1.4, v1: 4.0, up: 0.3, down: 0.4 };
+    const GW = (pace) => ({ pace, cyc: 1.0667, str: 0.2333, dur: 1.0667 }), GR = (pace) => ({ pace, cyc: 0.6667, str: 0.1667, dur: 0.6667 });
+    const GW2 = (pace) => ({ pace, cyc: 1.0333, str: 0.2, dur: 1.0333 }), GR2 = (pace) => ({ pace, cyc: 0.6333, str: 0.1333, dur: 0.6333 });
+    const GAIT54 = { ryan: { w: GW(1.1974), r: GR(4.3428) }, jason: { w: GW(1.1197), r: GR(4.1573) }, benny: { w: GW(1.0597), r: GR(4.065) },
+                     rose: { w: GW(0.9864), r: GR(3.784) }, meiling: { w: GW(1.0343), r: GR(3.9892) }, lily: { w: GW(0.9494), r: GR(3.3499) },
+                     desmond: { w: GW(1.1883), r: GR(4.4678) }, ravi: { w: GW2(1.2413), r: GR2(4.4945) }, mala: { w: GW2(1.131), r: GR2(3.5673) } };
+    const gaitOf = (n, P) => { const G = GAIT54[n]; return G && P && P.acts && P.acts.Running && P.acts.Walking ? G : null; };
+    /* one frame of a person's gait at speed v (m/s) and the blend's weight over its rest (fam, eased in and out on wall time):
+       its walk and run posed at one phase, its rest under them while it starts or stops (the people's machinery's pose) */
+    function gaitPose(P, G, st, v, wdt) {
+      const b = v <= GAIT.v0 ? 0 : v >= GAIT.v1 ? 1 : (() => { const x = (v - GAIT.v0) / (GAIT.v1 - GAIT.v0); return x * x * (3 - 2 * x); })();
+      const stride = (1 - b) * G.w.pace * G.w.cyc + b * G.r.pace * G.r.cyc;
+      st.ph = ((st.ph || 0) + Math.max(0, v) * wdt / Math.max(0.2, stride)) % 1;
+      const tw = (G.w.str + st.ph * G.w.cyc) % G.w.dur, tr = (G.r.str + st.ph * G.r.cyc) % G.r.dur;
+      const rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts[rk], rt = R ? R.time % R.getClip().duration : 0;   // (its own time, run on by the people's frame)
+      const fam = Math.max(0, Math.min(1, st.fam));
+      if (R && fam < 0.999) pose(P, 'Walking', tw, true, 'Running', b * fam, tr, rk, 1 - fam, rt);
+      else pose(P, 'Walking', tw, true, 'Running', b, tr);
+      st.b = b;
+    }
     const folSolid = NINE.map(() => solidBox(FOL_HALF * 2, 2.2, FOL_HALF * 2, 0, -5, 0));
     const walkerOf = (P) => FOL.find(F => F.P === P && F.walking) || null;
     function folPace(F) { const tk = F.P.takes54.walk, pc = F.P.pace && F.P.pace[tk]; return pc > 0.3 ? Math.max(0.7, Math.min(1.6, pc)) : 1.15; }
@@ -271,8 +299,17 @@
         if (v > 0.02) { F.s = ns; F.still = 0; } else F.still += wdt;
         const [x, z] = roadPos(F.s, F.d), want = F.face != null ? F.face : (dir > 0 ? faceIn(F.s) : faceOut(F.s));
         put(P, x, z, P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 5), 0);
-        const tk = P.takes54.walk, act = P.acts && P.acts[tk];
-        if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(FOL_TS, v / pace)); }
+        const tk = P.takes54.walk, act = P.acts && P.acts[tk], G = gaitOf(F.name, P);
+        if (G) {
+          /* (R81) its walk easing into a light jog with the line's speed; begun from where its weights stand, let go to its rest */
+          if (v > 0.08 && !F.walking) { F.walking = true; F.g = { ph: 0, fam: Math.max(0, Math.min(1, (P.w.Walking || 0) + (P.w.Running || 0))) }; }
+          if (F.walking) {
+            const g = F.g; g.fam += (v > 0.08 ? wdt / GAIT.up : -wdt / GAIT.down);
+            if (g.fam <= 0 && v <= 0.08) { F.walking = false; rest(P, 0); }
+            else gaitPose(P, G, g, v, wdt);
+          }
+        }
+        else if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(FOL_TS, v / pace)); }
         else if (F.walking && F.still > 0.25) { if (act) act.timeScale = 1; rest(P, 0.4); F.walking = false; }
         folSolidTick(F);
       }

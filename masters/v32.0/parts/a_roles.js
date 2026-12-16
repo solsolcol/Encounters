@@ -36,15 +36,16 @@
     benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
     rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
-    ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
-    mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
+    /* (R81/R86, 16 Dec 2026: Ravi's and Mala's NEAR bodies are this chapter's own copies of theirs, p54ravi and p54mala, each the
+       same file with one take more, Running (the light jog behind him, the run in ending D: tools/rigmove.mjs), so episode 4
+       chapter 4's files are not touched; their full and middle bodies are episode 4's, bound to these bones by name) */
+    ravi:    { key: 'p54ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
+    mala:    { key: 'p54mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
   };
   /* what the cast takes from episodes 4 and 5, declared (v17.4), each with where the player has met it (v25.5) */
   const CAST_REUSE = {
-    p4ravi: "Ravi of episode 4 chapter 4 (met there as Amma's son, and nowhere else by name), on this outing as himself: the family of his first case walk with the group, at the back of the line, with no lines",
-    p4ravih: "Ravi's full body, within 2.2 m (v26.5)", p4ravim: "Ravi's lighter body, far down the road",
-    p4mala: "Mala of episode 4 chapter 4 (met there as Amma's daughter, and nowhere else by name), on this outing as herself, beside her brother",
-    p4malah: "Mala's full body, within 2.2 m (v26.5)", p4malam: "Mala's lighter body, far down the road"
+    p4ravih: "Ravi of episode 4 chapter 4 (met there as Amma's son, and nowhere else by name), on this outing as himself: the family of his first case walk with the group, at the back of the line, with no lines. His full body, within 2.2 m (v26.5); his near body is this chapter's copy of his (p54ravi, his run added)", p4ravim: "Ravi's lighter body, far down the road",
+    p4malah: "Mala of episode 4 chapter 4 (met there as Amma's daughter, and nowhere else by name), on this outing as herself, beside her brother. Her full body, within 2.2 m (v26.5); her near body is this chapter's copy of hers (p54mala, her run added)", p4malam: "Mala's lighter body, far down the road"
   };
   const CAST_STANDINS = {};
   const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);

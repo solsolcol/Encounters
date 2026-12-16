@@ -86,6 +86,15 @@ export const STATES = {
   presenceFull: { on: `K.presence(1); K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {}); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); ${capJs(CAP)}`,
                   off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.captions(null); K.button('hudA', null); K.button('hudB', null);` },
   weapon: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.weaponOut(true);`, off: `K.objective(null, { complete: false }); K.weaponOut(false);` },
+  /* (v32.0, R84, 16 Dec 2026: THE RAILS' HOLD AND A BUTTON AT ITS FOOT, both asking. The hold (the 89th seam's #railsHold) had no
+     state in the net since the seam was made, and the foot button (the 91st, the registry's `fixed` .cBtn.cFoot) is new: the rails
+     opened where the player stands, the hold beating, the button beside it beating, the objective up; with a caption too) */
+  railsFoot: { on: `K.objective(${J(OBJ2)}, { complete: false }); { const b = E.rails(); K.rails({ pose: () => ({ x: b.pos[0], y: b.pos[1], z: b.pos[2], yaw: b.ry, pitch: 0, roll: 0, fov: 60 }), hold: { label: 'EYES DOWN', icon: 'eye', key: 'Space', onChange() {} } }); } K.button('hudF', { label: 'CHANT ALOUD', key: 'KeyC', foot: true, pulse: true, onPress() {} }); K.railsHoldUrge(true);`,
+               off: `K.railsHoldUrge(false); K.button('hudF', null); K.rails(null, { back: true }); K.objective(null, { complete: false });`,
+               wait: `!!document.getElementById('railsHold') && !!document.querySelector('.cBtn.cFoot')` },
+  railsFootCaps: { on: `K.objective(${J(OBJ4)}, { complete: false }); { const b = E.rails(); K.rails({ pose: () => ({ x: b.pos[0], y: b.pos[1], z: b.pos[2], yaw: b.ry, pitch: 0, roll: 0, fov: 60 }), hold: { label: 'EYES DOWN', icon: 'eye', key: 'Space', onChange() {} } }); } K.button('hudF', { label: 'CHANT ALOUD', key: 'KeyC', foot: true, pulse: true, onPress() {} }); ${capJs(CAP)}`,
+                   off: `K.button('hudF', null); K.rails(null, { back: true }); K.captions(null); K.objective(null, { complete: false });`,
+                   wait: `!!document.getElementById('railsHold') && !!document.querySelector('.cBtn.cFoot')` },
   weaponNo: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.weaponOut(true); K.weaponBlock('Not in here. Somebody is praying.'); K.fire(); ${capJs(CAP)}`,
               off: `K.objective(null, { complete: false }); K.captions(null); K.weaponBlock(null); K.weaponOut(false);` },
   sight: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.vision({ r: 3, moving: false }); K.visionStrain(0.9, { warn: 0.85 }); K.visionUrge('close');`,

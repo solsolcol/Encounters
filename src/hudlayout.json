@@ -145,12 +145,13 @@
   "#evSurface .sgauge",
   "#evSurface .sgoal",
   ".cBtn.cMid",
+  ".cBtn.cFoot",
   "#railsHold"
  ],
  "fit": [
   {
    "id": "buttons",
-   "items": ".soundBtn:not(.cMid)",
+   "items": ".soundBtn:not(.cMid):not(.cFoot)",
    "band": "flow"
   },
   {

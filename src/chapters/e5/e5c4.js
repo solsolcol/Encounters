@@ -707,9 +707,9 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
       'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh', 'p54roseh',
-      'p54meilingh', 'p54lily', 'p54desmond', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar',
-      'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb',
-      'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
+      'p54meilingh', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
+      'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
+      'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
       'w54treefar',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`): their
@@ -856,15 +856,16 @@
     benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
     rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
     meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
-    ravi:    { key: 'p4ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
-    mala:    { key: 'p4mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
+    /* (R81/R86, 16 Dec 2026: Ravi's and Mala's NEAR bodies are this chapter's own copies of theirs, p54ravi and p54mala, each the
+       same file with one take more, Running (the light jog behind him, the run in ending D: tools/rigmove.mjs), so episode 4
+       chapter 4's files are not touched; their full and middle bodies are episode 4's, bound to these bones by name) */
+    ravi:    { key: 'p54ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
+    mala:    { key: 'p54mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
   };
   /* what the cast takes from episodes 4 and 5, declared (v17.4), each with where the player has met it (v25.5) */
   const CAST_REUSE = {
-    p4ravi: "Ravi of episode 4 chapter 4 (met there as Amma's son, and nowhere else by name), on this outing as himself: the family of his first case walk with the group, at the back of the line, with no lines",
-    p4ravih: "Ravi's full body, within 2.2 m (v26.5)", p4ravim: "Ravi's lighter body, far down the road",
-    p4mala: "Mala of episode 4 chapter 4 (met there as Amma's daughter, and nowhere else by name), on this outing as herself, beside her brother",
-    p4malah: "Mala's full body, within 2.2 m (v26.5)", p4malam: "Mala's lighter body, far down the road"
+    p4ravih: "Ravi of episode 4 chapter 4 (met there as Amma's son, and nowhere else by name), on this outing as himself: the family of his first case walk with the group, at the back of the line, with no lines. His full body, within 2.2 m (v26.5); his near body is this chapter's copy of his (p54ravi, his run added)", p4ravim: "Ravi's lighter body, far down the road",
+    p4malah: "Mala of episode 4 chapter 4 (met there as Amma's daughter, and nowhere else by name), on this outing as herself, beside her brother. Her full body, within 2.2 m (v26.5); her near body is this chapter's copy of hers (p54mala, her run added)", p4malam: "Mala's lighter body, far down the road"
   };
   const CAST_STANDINS = {};
   const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);
@@ -8772,6 +8773,34 @@
        into, never past FOL_TOP; picked up at FOL_ACC and eased into its place at FOL_DEC as before, so nobody overshoots or
        darts; its walk played as fast as it really moves, up to FOL_TS times, so its feet still keep to the ground) */
     const FOL_TOP = 2.9, FOL_TS = 2.4, FOLV = { far: null, v: 0 };
+    /* (R77/R81, 16 Dec 2026: "Yes give the animation"; "Yes group ease into light jog". He walks at 2.55 m/s, a jog's speed: Meshy's
+       Quick_Walk, bought for it, was measured slower than their walk (shorter steps), and no walk of the library covers his pace at
+       its own beat. So each one keeps up as a person does: walking while slow, easing into a LIGHT JOG as the line speeds up, its
+       own walk and its own run (the run that came with its rig: masters/v32.0/people/keys.json) blended by speed, their steps kept
+       in time: one phase, in cycles, driven by the ground covered over the blend's stride, each take at that phase from its own left
+       heel's strike. Each body's numbers read from its own keys (tools/probes/spotgait.mjs on assets/p54<name>.glb, 16 Dec 2026):
+       the ground a second (pace), a cycle's length, the left heel's strike, the take's length. Pure walk to GAIT.v0, pure run from
+       GAIT.v1, eased between (at his 2.55 m/s, a little under half the run: a cadence of two and a half steps a second)) */
+    const GAIT = { v0: 1.4, v1: 4.0, up: 0.3, down: 0.4 };
+    const GW = (pace) => ({ pace, cyc: 1.0667, str: 0.2333, dur: 1.0667 }), GR = (pace) => ({ pace, cyc: 0.6667, str: 0.1667, dur: 0.6667 });
+    const GW2 = (pace) => ({ pace, cyc: 1.0333, str: 0.2, dur: 1.0333 }), GR2 = (pace) => ({ pace, cyc: 0.6333, str: 0.1333, dur: 0.6333 });
+    const GAIT54 = { ryan: { w: GW(1.1974), r: GR(4.3428) }, jason: { w: GW(1.1197), r: GR(4.1573) }, benny: { w: GW(1.0597), r: GR(4.065) },
+                     rose: { w: GW(0.9864), r: GR(3.784) }, meiling: { w: GW(1.0343), r: GR(3.9892) }, lily: { w: GW(0.9494), r: GR(3.3499) },
+                     desmond: { w: GW(1.1883), r: GR(4.4678) }, ravi: { w: GW2(1.2413), r: GR2(4.4945) }, mala: { w: GW2(1.131), r: GR2(3.5673) } };
+    const gaitOf = (n, P) => { const G = GAIT54[n]; return G && P && P.acts && P.acts.Running && P.acts.Walking ? G : null; };
+    /* one frame of a person's gait at speed v (m/s) and the blend's weight over its rest (fam, eased in and out on wall time):
+       its walk and run posed at one phase, its rest under them while it starts or stops (the people's machinery's pose) */
+    function gaitPose(P, G, st, v, wdt) {
+      const b = v <= GAIT.v0 ? 0 : v >= GAIT.v1 ? 1 : (() => { const x = (v - GAIT.v0) / (GAIT.v1 - GAIT.v0); return x * x * (3 - 2 * x); })();
+      const stride = (1 - b) * G.w.pace * G.w.cyc + b * G.r.pace * G.r.cyc;
+      st.ph = ((st.ph || 0) + Math.max(0, v) * wdt / Math.max(0.2, stride)) % 1;
+      const tw = (G.w.str + st.ph * G.w.cyc) % G.w.dur, tr = (G.r.str + st.ph * G.r.cyc) % G.r.dur;
+      const rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts[rk], rt = R ? R.time % R.getClip().duration : 0;   // (its own time, run on by the people's frame)
+      const fam = Math.max(0, Math.min(1, st.fam));
+      if (R && fam < 0.999) pose(P, 'Walking', tw, true, 'Running', b * fam, tr, rk, 1 - fam, rt);
+      else pose(P, 'Walking', tw, true, 'Running', b, tr);
+      st.b = b;
+    }
     const folSolid = NINE.map(() => solidBox(FOL_HALF * 2, 2.2, FOL_HALF * 2, 0, -5, 0));
     const walkerOf = (P) => FOL.find(F => F.P === P && F.walking) || null;
     function folPace(F) { const tk = F.P.takes54.walk, pc = F.P.pace && F.P.pace[tk]; return pc > 0.3 ? Math.max(0.7, Math.min(1.6, pc)) : 1.15; }
@@ -8819,8 +8848,17 @@
         if (v > 0.02) { F.s = ns; F.still = 0; } else F.still += wdt;
         const [x, z] = roadPos(F.s, F.d), want = F.face != null ? F.face : (dir > 0 ? faceIn(F.s) : faceOut(F.s));
         put(P, x, z, P.group.rotation.y + angTo(P.group.rotation.y, want) * Math.min(1, wdt * 5), 0);
-        const tk = P.takes54.walk, act = P.acts && P.acts[tk];
-        if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(FOL_TS, v / pace)); }
+        const tk = P.takes54.walk, act = P.acts && P.acts[tk], G = gaitOf(F.name, P);
+        if (G) {
+          /* (R81) its walk easing into a light jog with the line's speed; begun from where its weights stand, let go to its rest */
+          if (v > 0.08 && !F.walking) { F.walking = true; F.g = { ph: 0, fam: Math.max(0, Math.min(1, (P.w.Walking || 0) + (P.w.Running || 0))) }; }
+          if (F.walking) {
+            const g = F.g; g.fam += (v > 0.08 ? wdt / GAIT.up : -wdt / GAIT.down);
+            if (g.fam <= 0 && v <= 0.08) { F.walking = false; rest(P, 0); }
+            else gaitPose(P, G, g, v, wdt);
+          }
+        }
+        else if (v > 0.08) { if (!F.walking) { take(P, tk, 0.3); F.walking = true; } if (act) act.timeScale = Math.max(0.34, Math.min(FOL_TS, v / pace)); }
         else if (F.walking && F.still > 0.25) { if (act) act.timeScale = 1; rest(P, 0.4); F.walking = false; }
         folSolidTick(F);
       }
@@ -9531,6 +9569,43 @@
       if (P.acts && tk && P.acts[tk] && P.acts[rest]) pose(P, tk, WLK.rDist / pace, true, rest, 1 - WLK.rMove, t % 4);
       else standF(P, x, z, faceOut(s), t);
     }
+    /* (R81/R86, 16 Dec 2026) A PERSON'S GAIT BY A FILM'S CLOCK, a pure function of it (v6.4): `dist` metres covered by t; its own
+       walk (run false) or its own run (run true: the run that came with its rig) at the phase that distance gives, each from its
+       left heel's strike (c_play.js GAIT54); its rest under it while it sets off (`mv`, 0 standing to 1 moving). A body with no
+       run of its own stands as it was */
+    function gaitF(P, n, x, z, ry, dist, mv, run, restT, off = 0) {
+      if (!P) return;
+      const G = gaitOf(n, P); P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      if (!G) { standF(P, x, z, ry, restT); return; }
+      const g = run ? G.r : G.w, ph = (dist / (g.pace * g.cyc) + off) % 1, tg = (g.str + ph * g.cyc) % g.dur, nm = run ? 'Running' : 'Walking';
+      const rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts[rk];
+      if (mv >= 0.999 || !R) pose(P, nm, tg, true); else pose(P, nm, tg, true, rk, 1 - mv, restT % R.getClip().duration);
+    }
+    /* how far one goes by tau seconds after setting off at v, picking up over A seconds and, where `L` is given, easing to a stop
+       at L over D seconds (pure; its end the time it arrives) */
+    function goneBy(tau, v, A, L, D = 0.8) {
+      if (tau <= 0) return 0;
+      if (L == null) return tau < A ? v * tau * tau / (2 * A) : v * (tau - A / 2);
+      const Tc = Math.max(A + D, (L - v * A / 2 - v * D / 2) / v + A + D);
+      if (tau < A) return Math.min(L, v * tau * tau / (2 * A));
+      if (tau < Tc - D) return Math.min(L, v * A / 2 + v * (tau - A));
+      if (tau < Tc) return Math.max(0, L - v * (Tc - tau) * (Tc - tau) / (2 * D));
+      return L;
+    }
+    /* (R85, 16 Dec 2026, Chad: "There's also one where the player tells everyone just walk back, and the devotees suddenly all
+       disappear abruptly in one shot". In ending A's last shot of the road the eight stood a few metres ahead of his eyes; the walk
+       out's first shot, from 1.4 m further on and looking the same way, had them hidden: read as one shot, they vanished. Now they do
+       what he told them: at "Walk first." they turn and walk back toward the village two by two, ahead of him through both shots,
+       their own walk at its own beat, the front of the line off first so nobody closes on the one ahead, until the village's cut
+       (v24.12: a change in the world is made on a cut, or where no shot sees it)) */
+    function lineWalkF(order, s0, dir, t, t0, v) {
+      const nr = Math.ceil(order.length / 2) - 1;
+      order.forEach((n, i) => { const P = cast[n]; if (!P) return;
+        const row = Math.floor(i / 2), tau = t - t0 - (nr - row) * 0.18 - (i % 2) * 0.07, dist = goneBy(tau, v, 0.8);
+        const q0 = lineSpot(i, order.length, s0, dir), q = lineSpot(i, order.length, s0 - dist, dir), [x, z] = roadPos(q.s, q.d);
+        const ryW = faceOut(q.s), ry = q0.ry + angTo(q0.ry, ryW) * smo(c01(tau / 0.6));
+        gaitF(P, n, x, z, ry, dist, smo(c01(tau / 0.5)), false, t + i * 0.37, i * 0.29); });
+    }
     function picEndA(T) {
       wkReset(); WLK.T = T;
       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
@@ -9555,9 +9630,11 @@
       const rest = picEnd('A', T, true);
       for (const K of rest.keys) if (K.t >= T.walk) keys.push(K);
       keys.sort((a, b) => a.t - b.t);
+      const tGo = T.zv54A3 + 0.6, TL = STATION.turn.line;
       return stubFilm('endA', keys, rest.looks, (t) => {
         WLK.ft = t;
-        if (t < T.walk) { lineF(others, STATION.turn.line.s, STATION.turn.line.dir, t); wkRyan(t, T); }
+        if (t < T.walk) { if (t >= tGo) lineWalkF(others, TL.s, TL.dir, t, tGo, 1.35); else lineF(others, TL.s, TL.dir, t); wkRyan(t, T); }
+        else if (t < T.village) { lineWalkF(others, TL.s, TL.dir, t, tGo, 1.35); hideF(cast.ryan); morningOff(); }
         else rest.onFrame(t);
       }, (t) => {
         /* the hair: on him until the hold's first share draws it up (a skip or a seek past the hold: gone) */
@@ -9611,13 +9688,30 @@
          behind its back panel a person can be seen through, is kept clear; a place in it is moved past the shelter's nearer
          end along the road. The shelter's own place and turn, as b_xroad.js puts it) */
       const [shX, shZ] = roadPos(RS.bus, 1.95), shR = faceIn(RS.bus) - Math.PI / 2, shC = Math.cos(shR), shS = Math.sin(shR);
-      const clearOfShelter = (x, z) => { const dx = x - shX, dz = z - shZ; let lx = dx * shC - dz * shS; const lz = dx * shS + dz * shC;
-        if (Math.abs(lx) < 2.7 && Math.abs(lz) < 2.0) lx = lx < 0 ? -2.7 : 2.7; return [shX + lx * shC + lz * shS, shZ - lx * shS + lz * shC]; };
+      /* (R85, 16 Dec 2026, Chad: "devotees clipping through the bus stop". Measured on build 105 (tools/probes/e5c4busclip.mjs, a body
+         0.35 m round: R=0.2 had passed it): Lily, Jason and Mei Ling walked to their places straight through the shelter, and three
+         of them then stood in the wheeled bin behind its far end, Mei Ling 0.6 m into it (a place moved past the shelter's end landed
+         on the bin). The bin is kept clear as the shelter is, and a way to a place past the shelter goes round its end on the footway
+         (BST.route)) */
+      const toL = (x, z) => { const dx = x - shX, dz = z - shZ; return [dx * shC - dz * shS, dx * shS + dz * shC]; };
+      const toW = (lx, lz) => [shX + lx * shC + lz * shS, shZ - lx * shS + lz * shC];
+      const [bLx, bLz] = (() => { const [x, z] = roadPos(RS.bus + 3.3, 1.75); return toL(x, z); })(), lzF = (() => { const [x, z] = roadPos(RS.bus, 0.2); return toL(x, z)[1]; })();
+      const inShelter = (lx, lz, m) => Math.abs(lx) < 2.15 + m && Math.abs(lz) < 1.2 + m, inBin = (lx, lz, m) => Math.abs(lx - bLx) < 0.55 + m && Math.abs(lz - bLz) < 0.55 + m;
+      const blocked = (lx, lz, m) => inShelter(lx, lz, m) || inBin(lx, lz, m);
+      const clearOfShelter = (x, z) => { const [lx, lz] = toL(x, z); if (!inShelter(lx, lz, 0.55) && !inBin(lx, lz, 0.45)) return [x, z];
+        const cands = [-2.7, 2.7, bLx - 1.0, bLx + 1.0].filter(c => !blocked(c, lz, 0.45)).sort((p, q) => Math.abs(p - lx) - Math.abs(q - lx));
+        return toW(cands.length ? cands[0] : (lx < 0 ? -2.7 : bLx + 1.0), lz); };
+      /* a way from a to b that never crosses the shelter or the bin: straight if it can, else along the footway round the shelter's
+         end (and past the bin) and out to the place */
+      const segBlocked = (p, q) => { for (let i = 0; i <= 24; i++) { const u = i / 24, [lx, lz] = toL(lp(p[0], q[0], u), lp(p[1], q[1], u)); if (blocked(lx, lz, 0.35)) return true; } return false; };
+      /* (walked by the morning's walkPathF, c_ymorning.js: one way of several legs, eased at its ends, a corner a turn) */
+      const route = (a, b) => { if (!segBlocked(a, b)) return [a, b]; const [blx] = toL(b[0], b[1]), sg = blx < 0 ? -1 : 1;
+        const w1 = toW(sg * 2.75, lzF), out = [a, w1]; if (segBlocked(w1, b)) out.push(toW(sg * Math.max(2.75, Math.abs(bLx) + 0.95), lzF)); out.push(b); return out; };
       order.forEach((n, i) => { const ang = (-105 + 210 * i / (order.length - 1)) * Math.PI / 180, r = 2.5 + (i % 2) * 0.35, ca = Math.cos(ang), sa = Math.sin(ang);
         const dx = (v[0] * ca - v[1] * sa) / vl, dz = (v[0] * sa + v[1] * ca) / vl, [x, z] = clearOfShelter(C[0] + dx * r, C[1] + dz * r);
         ring[n] = { x, z, ry: Math.atan2(C[0] - x, C[1] - z) }; });
       const tipOrder = ['rose', 'meiling', 'jason', 'benny', 'lily', 'desmond', 'ravi', 'mala'];
-      return { p0, c, p2, C, others, ring, tipOrder };
+      return { p0, c, p2, C, others, ring, tipOrder, route };
     })();
     function bGoK(T) { return smo(c01((WLK.ft - T.go) / 4.6)); }
     function bGoEye(T) { const k = bGoK(T), u = 1 - k, x = u * u * BST.p0[0] + 2 * u * k * BST.c[0] + k * k * BST.p2[0], z = u * u * BST.p0[1] + 2 * u * k * BST.c[1] + k * k * BST.p2[1];
@@ -9669,7 +9763,7 @@
              places behind his eyes until the breath is given, then come to the ring last; Rose, who speaks at the ring, comes
              with the rest) */
           const late = n === 'jason' ? 0 : n === 'benny' ? 1 : n === 'meiling' ? 2 : -1;
-          walkF(cast[n], a, [q.x, q.z], late >= 0 ? T.blow + 1.4 + 0.4 * late : T.go + 1.4 + 0.33 * i, late >= 0 ? T.ring + 1.4 + 0.4 * late : T.ring - 0.6 + 0.12 * i, t, q.ry, q0.ry);
+          walkPathF(cast[n], BST.route(a, [q.x, q.z]), late >= 0 ? T.blow + 1.4 + 0.4 * late : T.go + 1.4 + 0.33 * i, late >= 0 ? T.ring + 1.4 + 0.4 * late : T.ring - 0.6 + 0.12 * i, t, q.ry, q0.ry);
           const j = BST.tipOrder.indexOf(n), tip = T.ring + 0.6 + 0.55 * j;
           if (cast[n] && cast[n].ready && t > tip) lookNow(cast[n], crownPt(), smo(c01((t - tip) / 0.8)), 0.95, 0); });
       }, (t) => {
@@ -9741,10 +9835,11 @@
        right there." ... "It's not sitting anymore." The scream; a phone drops, its beam spinning on the road; they run. He
        goes after them fast, shouting to walk; ahead, in the dark, Uncle Benny goes down hard and Jason stops for him. The
        beams are light drawn as light (cones of a cold white, added to the picture), never a lamp: v9.4 */
-    const DBM = { made: false, list: [], lens: [], phone: null };
+    const DBM = { made: false, list: [], lens: [], phone: null, pool: [], puddle: null, long: null, shadow: null };
     function beamsMake() {
       if (DBM.made) return; DBM.made = true;
-      const geo = new THREE.ConeGeometry(0.85, 9, 18, 1, true); geo.translate(0, -4.5, 0); owned.push(geo);
+      /* (48 round, not 18: drawn to the crown, the wide end's facets showed as steps of light across the sky: build 105's pictures) */
+      const geo = new THREE.ConeGeometry(0.85, 9, 48, 1, true); geo.translate(0, -4.5, 0); owned.push(geo); DBM.long = geo;
       const short = new THREE.ConeGeometry(0.45, 3.2, 14, 1, true); short.translate(0, -1.6, 0); owned.push(short);
       /* (build 76's picture: a cone of one even colour reads as a flat white wedge with hard edges, ten paper strips across the
          tree. A torch's beam is brightest at the torch and thins along its length, and is faint at its edges, where the eye looks
@@ -9752,7 +9847,7 @@
          the eye. Added to the picture, as before) */
       const beamMat = () => { const m = new THREE.ShaderMaterial({ uniforms: { uOp: { value: 0 }, uCol: { value: new THREE.Color(0xdfe9ff) } },
         vertexShader: 'varying float vV; varying vec3 vN; varying vec3 vE; void main() { vV = uv.y; vec4 mv = modelViewMatrix * vec4(position, 1.0); vE = normalize(-mv.xyz); vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * mv; }',
-        fragmentShader: 'uniform float uOp; uniform vec3 uCol; varying float vV; varying vec3 vN; varying vec3 vE; void main() { float along = pow(clamp(vV, 0.0, 1.0), 1.5); float edge = pow(abs(dot(normalize(vN), normalize(vE))), 1.6); float a = uOp * along * edge; gl_FragColor = vec4(uCol * a, a); }',
+        fragmentShader: 'uniform float uOp; uniform vec3 uCol; varying float vV; varying vec3 vN; varying vec3 vE; void main() { float u = 1.0 - clamp(vV, 0.0, 1.0); float along = smoothstep(0.0, 0.12, u) * pow(1.0 - u, 1.2); float edge = pow(abs(dot(normalize(vN), normalize(vE))), 1.6); float a = uOp * along * edge; gl_FragColor = vec4(uCol * a, a); }',
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }); mats.push(m); return m; };
       for (let i = 0; i < 10; i++) { const m = beamMat();
         const mesh = new THREE.Mesh(i === 9 ? short : geo, m); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 6; world.add(mesh); DBM.list.push(mesh); }
@@ -9760,6 +9855,23 @@
          lens; the hand round it goes unseen in the glare) */
       for (let i = 0; i < 10; i++) { const m = new THREE.SpriteMaterial({ map: glowTex, color: 0xeef4ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
         m.toneMapped = false; mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 7; world.add(sp); DBM.lens.push(sp); }
+      /* (R86's pictures, 16 Dec 2026: the lens on the tree, its beams had faded to nothing before they reached it: a haze over the
+         crown, no tree lit. Each beam is now as long as the way to the crown, and where it meets the leaves its light lies on them, a
+         soft pool swaying with it) */
+      for (let i = 0; i < 9; i++) { const m = new THREE.SpriteMaterial({ map: glowTex, color: 0xdfe9ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+        m.toneMapped = false; mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 6; world.add(sp); DBM.pool.push(sp); }
+      /* (the dropped phone's torch: its light lying on the ground beside it, never a cone laid on the grass, which read as a white blade) */
+      { const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g);
+        const m = new THREE.MeshBasicMaterial({ map: glowTex, color: 0xdfe9ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); m.toneMapped = false; mats.push(m);
+        DBM.puddle = new THREE.Mesh(g, m); DBM.puddle.visible = false; DBM.puddle.renderOrder = 6; DBM.puddle.frustumCulled = false; world.add(DBM.puddle); }
+      /* (a body down on the ground lies in its own shadow: Uncle Benny, measured 2 mm into the footway after his fall (tools/probes/
+         e5c4fall.mjs), still read from in front as laid on the air, his legs up and nothing dark under him. Painted, as a phone casts no
+         shadow (v9.3)) */
+      { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 31);
+        gr.addColorStop(0, 'rgba(0,0,0,0.9)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+        const tx = new THREE.CanvasTexture(c); owned.push(tx); const g2 = new THREE.PlaneGeometry(1, 1); g2.rotateX(-Math.PI / 2); owned.push(g2);
+        const m2 = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, opacity: 0 }); mats.push(m2);
+        DBM.shadow = new THREE.Mesh(g2, m2); DBM.shadow.visible = false; DBM.shadow.renderOrder = 2; DBM.shadow.frustumCulled = false; world.add(DBM.shadow); }
     }
     /* (build 78's picture: each beam began 30 cm in front of the chest at shoulder height, so from his eyes it came out of a man's
        ear, a light out of his head. A torch is in a hand: each beam starts at that one's right hand as the take holds it, a
@@ -9772,6 +9884,7 @@
       return [q.x + Math.cos(q.ry) * 0.25, 0.92, q.z - Math.sin(q.ry) * 0.25];
     }
     function lensAt(i, at, op) { const L = DBM.lens[i]; if (!L) return; L.visible = op > 0.002; if (!L.visible) return; L.position.set(at[0], at[1], at[2]); L.scale.setScalar(0.16); L.material.opacity = Math.min(1, op * 9); }
+    function poolAt(i, at, op) { const P = DBM.pool[i]; if (!P) return; P.visible = op > 0.002; if (!P.visible) return; P.position.set(at[0], at[1], at[2]); P.scale.setScalar(2.6); P.material.opacity = Math.min(0.3, op * 1.8); }
     const _bmUp = new THREE.Vector3(0, -1, 0), _bmD = new THREE.Vector3();
     function beamAt(mesh, from, to, op) {
       mesh.visible = op > 0.002; if (!mesh.visible) return;
@@ -9779,30 +9892,58 @@
       /* (its light falls off along it and at its edges now: build 77's picture, asked three times over, showed nothing at all in
          the dark; at its torch and its middle it is a strong cold light now, fading to nothing at its far end and its edges) */
       mesh.quaternion.setFromUnitVectors(_bmUp, _bmD); mesh.material.uniforms.uOp.value = op * 12;
+      /* (a long beam reaches the point it is aimed at: its cone drawn to that length, its spread kept) */
+      if (mesh.geometry === DBM.long) { const s = Math.min(2.8, Math.max(0.6, Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]) / 9)), w = Math.min(s, 1.4); mesh.scale.set(w, s, w); }
     }
-    function beamsOff() { for (const m of DBM.list) m.visible = false; for (const L of DBM.lens) L.visible = false; }
+    function beamsOff() { for (const m of DBM.list) m.visible = false; for (const L of DBM.lens) L.visible = false; for (const P of DBM.pool) P.visible = false; if (DBM.puddle) DBM.puddle.visible = false; }
+    function fallShadow(at, ry, op) { const S = DBM.shadow; if (!S) return; S.visible = op > 0.002; if (!S.visible) return; S.position.set(at[0], 0.012, at[1]); S.rotation.set(0, ry, 0); S.scale.set(0.95, 1, 1.75); S.material.opacity = op; }
+    /* A FALL SET DOWN ON THE GROUND MOMENT BY MOMENT (R86's pictures, 16 Dec 2026: Uncle Benny, down after his fall, lay a hand's width
+       above the footway. The machinery sets a take down by one height for the whole of it (groundTakes: its lowest contact over all its
+       moments), and a fall's lowest is somewhere on its way down, so lying still he hung over where that was. Read as a rise from a seat
+       is (P.rise, which personSettle reads at the take's own moment): at 25 moments of the take, the lowest of every 40th point of his
+       skin, the body set down on it, GROUND_SOLE into the ground. Once a body; nothing of the take touched) */
+    function fallCurve(P, name) {
+      if (!P || !P.acts || !P.acts[name] || !P.model || !P.mixer || (P.rise && P.rise[name])) return;
+      const skins = []; P.model.traverse(o => { if (o.isSkinnedMesh) skins.push(o); }); if (!skins.length) return;
+      const A = P.acts[name], d = A.getClip().duration, N = 25, ts = [], off = [], ks = [], v = new THREE.Vector3(), M = new THREE.Matrix4(), I = new THREE.Matrix4();
+      for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
+      P.model.position.set(0, 0, 0);
+      for (let i = 0; i < N; i++) { const t = Math.min(d - 1e-3, d * i / (N - 1)); A.time = t; P.mixer.update(0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
+        I.copy(P.group.matrixWorld).invert(); let m = Infinity;
+        for (const q of skins) { const pos = q.geometry.attributes.position; M.multiplyMatrices(I, q.matrixWorld);
+          for (let j = 0; j < pos.count; j += 40) { q.getVertexPosition(j, v); v.applyMatrix4(M); if (v.y < m) m = v.y; } }
+        ts.push(t); off.push(m - GROUND_SOLE); ks.push(0); }
+      if (off.every(Number.isFinite)) (P.rise = P.rise || {})[name] = { ts, off, k: ks };
+    }
     function picEndD(T) {
       WLK.ft = 0; beamsMake();
       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
       const grp = (() => { const [x, z] = roadPos(STATION.turn.line.s - 1.2, 0.1); return [x, 1.45, z]; })(), grpUp = [grp[0], 2.9, grp[2]];
       const head = (n) => { const q = spot(n); return [q.x, 1.55, q.z]; };
-      const runS = (t) => { const t0 = T.zv54D2, u = Math.max(0, t - t0), s = STATION.turn.at.s - (u < 2.5 ? 2.6 * u * u / 5 : 3.25 + 1.6 * (u - 2.5)); return Math.max(RS.lampA - 19, s); };
+      const treeAt = (y) => [CROWN[0].x, y, CROWN[0].z];
+      const runS = (t) => { const t0 = T.zv54D2, u = Math.max(0, t - t0), s = STATION.turn.at.s - (u < 2.5 ? 2.6 * u * u / 5 : 3.25 + 1.6 * (u - 2.5)); return Math.max(benAt.s + 3.4, s); };
       const runEye = () => { const s = runS(WLK.ft), [x, z] = roadPos(s, 0.15), u = Math.max(0, WLK.ft - T.zv54D2), [bx, by] = wkBob((STATION.turn.at.s - s) * 1.15, Math.min(1, u * 2)), h = faceOut(s) + Math.PI / 2;
         const sh = 0.012 * Math.sin(WLK.ft * 23) * c01(1 - u / 6); return [x + Math.sin(h) * (bx * 1.6 + sh), EYE + by * 1.5, z + Math.cos(h) * (bx * 1.6 + sh)]; };
-      const runAt = () => { const s = runS(WLK.ft) - 9, [x, z] = roadPos(s, 0.3); return [x, 1.2, z]; };
+      /* (as he comes up to where Uncle Benny is down, his eyes go to him and to Jason beside him: R86's pictures) */
+      const runAt = () => { const s0 = runS(WLK.ft), k = smo(c01((benAt.s + 7.4 - s0) / 4)), [x, z] = roadPos(lp(s0 - 9, benAt.s + 0.1, k), lp(0.3, (benAt.d + jasAt.d) / 2, k)); return [x, lp(1.2, 0.45, k), z]; };
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
-        keyAt(T.zv54D1 + 0.35, 'the group', eye0, grp, { cut: true, fp: 60, fd: 50 }),
-        keyAt(T.beams, 'the group', eye0, grp, { fp: 60, fd: 50 }),
-        keyAt(T.beams + 1.2, 'the beams', eye0, grpUp, { fp: 64, fd: 54 }),
-        keyAt(T.js54D1 + 0.25, 'jason', eye0, head('jason'), { fp: 58, fd: 48 }),
-        keyAt(T.bn54D1 + 0.25, 'benny', eye0, head('benny'), { fp: 58, fd: 48 }),
+        /* (R86, 16 Dec 2026, Chad: "when player asks them to shine torches, there are no torches in their hands. Instead of showing
+           the devotees, why not just have the camera look at the trees instead and many rays of light shine at it": the lens stays on
+           the tree from his order to the beams' end, the group behind him, their beams coming in from below the frame and laid on
+           its limbs and leaves; Jason's and Uncle Benny's words over it, closer each time on the crown where the beams meet) */
+        keyAt(T.zv54D1 + 0.35, 'the tree', eye0, treeAt(6.4), { cut: true, fp: 64, fd: 54 }),
+        keyAt(T.beams, 'the tree', eye0, treeAt(7.0), { fp: 62, fd: 52 }),
+        keyAt(T.beams + 1.6, 'the tree lit', eye0, treeAt(9.0), { fp: 54, fd: 46 }),
+        keyAt(T.js54D1 + 0.25, 'the crown', eye0, treeAt(10.0), { fp: 42, fd: 36 }),
+        keyAt(T.bn54D1 + 0.25, 'the crown', eye0, treeAt(10.6), { fp: 34, fd: 29 }),
         keyAt(T.ry54D1, 'ryan', eye0, rface, { cut: true, fp: 52, fd: 44 }),
         keyAt(T.ry54D2 + 0.2, 'ryan', eye0, rface, { fp: 46, fd: 38 }),
         keyAt(T.rs54D1 - 0.02, 'ryan', eye0, rface, { fp: 45, fd: 37 }),
-        keyAt(T.rs54D1, 'rose', eye0, head('rose'), { cut: true, fp: 62, fd: 52 }),
-        keyAt(T.zv54D2 - 0.02, 'rose', eye0, head('rose'), { fp: 64, fd: 54 }),
+        /* (her face alone as she screams, her hands below the frame: R86) */
+        keyAt(T.rs54D1, 'rose', eye0, head('rose'), { cut: true, fp: 22, fd: 18 }),
+        keyAt(T.zv54D2 - 0.02, 'rose', eye0, head('rose'), { fp: 24, fd: 20 }),
         keyAt(T.zv54D2, 'after them', runEye, runAt, { cut: true, fp: 66, fd: 56 }),
         keyAt(T.village - 0.01, 'after them', runEye, runAt, { fp: 66, fd: 56 })
       ];
@@ -9810,36 +9951,81 @@
       for (const K of rest.keys) if (K.t >= T.village) keys.push(K);
       keys.sort((a, b) => a.t - b.t);
       const tRun = T.rs54D1 + 0.35, tFall = T.js54D2 - 0.9;
+      /* (R86's pictures, 16 Dec 2026: Uncle Benny vanished on the frame he went down, in plain sight ahead of the lens, and Jason turned
+         back to call to the empty road. Where he goes down is worked out once: where his run has him at tFall, in his lane; where he comes
+         to rest is his fall's own travel read from its keys (out-p54benny-fall.glb: at its end the hips 0.70 m behind him and 0.49 m to his
+         right, 16 cm off the ground), turned with him: he runs facing out, so behind him is up the road (+s) and his right is -d) */
+      const nrB = Math.ceil(others.length / 2) - 1, iB = others.indexOf('benny'), qB = iB >= 0 ? spot('benny') : null, t0B = tRun + 0.15 * (nrB - Math.floor(iB / 2)) + (iB % 2) * 0.07;
+      const sB = qB ? qB.s - goneBy(tFall - t0B, 3.5, 0.6) : RS.lampA - 22, dB = !qB ? 0.5 : qB.d < -0.01 ? qB.d - 0.15 : qB.d > 0.01 ? qB.d + 0.25 : 0;
+      /* (Jason kneels at his chest, a full step to his side: the first pictures had his feet among Uncle Benny's) */
+      const benAt = { s: sB + 0.70, d: dB - 0.49 }, jasAt = { s: benAt.s + 0.45, d: Math.min(1.15, benAt.d + 1.05) }, chestAt = { s: benAt.s + 0.45, d: benAt.d };
+      const FALL_END = 2.29, KNEEL_UP = 1.45, KNEEL_DOWN = 0.2, jArr = (L) => Math.max(1.4, (L - 3.5 * 0.3 - 3.5 * 0.4) / 3.5 + 1.4);
       return stubFilm('endD', keys, rest.looks, (t) => {
         WLK.ft = t;
-        if (t >= T.village) { rest.onFrame(t); beamsOff(); return; }
-        /* Ryan: his face up at the tree; he runs after the others when they run, faster than they do */
-        { const P = cast.ryan, [ex, ez] = roadPos(RS.lampA - 17, -0.5);
-          if (t < tRun + 0.6) { standF(P, R.x, R.z, R.ry, t); if (P && P.ready) lookNow(P, crownPt(), 1, 0.95, 0); }
-          else walkF(P, [R.x, R.z], [ex, ez], tRun + 0.6, tRun + 0.6 + 7.2, t, faceOut(RS.lampA - 17), R.ry); }
-        /* the eight: where they stood; their faces up with the beams; then they run (Benny goes down ahead, out of the light) */
-        others.forEach((n, i) => { const q = spot(n), P = cast[n];
-          if (t < tRun + 0.15 * i) { standF(P, q.x, q.z, q.ry, t + i * 0.41); if (P && P.ready && t > T.beams + 0.2 * i) lookNow(P, crownPt(), smo(c01((t - T.beams - 0.2 * i) / 0.7)), 0.95, 0); return; }
+        if (t >= T.village) { rest.onFrame(t); beamsOff(); fallShadow(null, 0, 0); return; }
+        if (t <= tFall) fallShadow(null, 0, 0);
+        /* Ryan: his face up at the tree; he runs after the others when they run, faster than they do (his own run, on the
+           footway's left, past his eyes on their left: R86) */
+        { const P = cast.ryan, G = gaitOf('ryan', P), t0 = tRun + 0.6, sR = STATION.turn.ryan.s, sE = benAt.s - 2.6;
+          if (t < t0 || !G) { if (t < t0 || !P) { standF(P, R.x, R.z, R.ry, t); if (P && P.ready) lookNow(P, crownPt(), 1, 0.95, 0); }
+                              else walkF(P, [R.x, R.z], roadPos(sE, -0.5), t0, t0 + 7.2, t, faceOut(sE), R.ry); }
+          else { const tau = t - t0, v = 0.9 * G.r.pace, dist = goneBy(tau, v, 0.6, sR - sE), s = sR - dist, d = lp(STATION.turn.ryan.d, -1.15, smo(c01(tau / 1.4))), [x, z] = roadPos(s, d);
+            const ry = dist >= sR - sE - 1e-3 ? faceOut(sE) : R.ry + angTo(R.ry, faceOut(s)) * smo(c01(tau / 0.4));
+            gaitF(P, 'ryan', x, z, ry, dist, smo(c01(tau / 0.35)) * (1 - smo(c01((dist - (sR - sE) + 0.6) / 0.6))), true, t, 0); } }
+        /* the eight: where they stood; their faces up with the beams; then they RUN (R86, 16 Dec 2026, Chad: "when they run they look
+           clumsy and not like real running, and some clip into each other too": each walked a straight line on its walking take played
+           up to three times over, across the others' lines). Each runs its own run at one speed, a real run for every one of them
+           (3.5 m a second: 0.78 to 1.04 of each one's own pace), in its own column of the line as it stood two by two, the front of
+           each column off first so nobody closes on the one ahead, the two columns drawing apart; Uncle Benny goes down ahead, out of
+           the light; Jason stops short of him and turns back */
+        const nr = Math.ceil(others.length / 2) - 1;
+        others.forEach((n, i) => { const q = spot(n), P = cast[n], row = Math.floor(i / 2), t0 = tRun + 0.15 * (nr - row) + (i % 2) * 0.07;
+          if (t < t0) { standF(P, q.x, q.z, q.ry, t + i * 0.41); if (P && P.ready && t > T.beams + 0.2 * i) lookNow(P, crownPt(), smo(c01((t - T.beams - 0.2 * i) / 0.7)), 0.95, 0); return; }
+          /* (Uncle Benny goes down where his run has him: Meshy's own fall on his own rig (falling_down, library 366), out of his run in a
+             fifth of a second, then still on the ground where it leaves him; never taken out of the picture) */
+          if (n === 'benny' && t > tFall && P && P.acts && P.acts.Fall_Down) { const [x, z] = roadPos(sB, dB); P.hidden = false; put(P, x, z, faceOut(sB), 0); if (P.ready) { P.group.visible = true; fallCurve(P, 'Fall_Down'); }
+            pose(P, 'Fall_Down', Math.min(FALL_END, t - tFall), false, 'Running', 1 - smo(c01((t - tFall) / 0.2)), 0.1);
+            fallShadow(roadPos(benAt.s + 0.3, benAt.d), faceOut(sB), t < T.village ? 0.62 * smo(c01((t - tFall - 0.6) / 0.4)) : 0); return; }
           if (n === 'benny' && t > tFall) { hideF(P); return; }
-          const far = n === 'benny' ? roadPos(RS.lampA - 22, 0.5) : n === 'jason' && t > tFall ? null : roadPos(RS.lampA - 30 - (i % 3) * 3, (i % 2 ? 0.7 : -0.6));
-          if (far) walkF(P, [q.x, q.z], far, tRun + 0.15 * i, tRun + 0.15 * i + (n === 'benny' ? 3.6 : 9.5), t, faceOut(RS.lampA - 30), q.ry);
-          else { const [bx, bz] = roadPos(RS.lampA - 22, 0.9); standF(P, bx, bz, faceIn(RS.lampA - 22), t); } });
+          /* (Jason, a row behind him in his column, runs to him, comes to a stop at his side and turns to him, and as he calls to him goes
+             down on one knee beside him: Meshy's own kneel on his own rig (Kneel_on_One_Knee_and_Stand, library 365), its rising played
+             back from its standing to its knee over 1.25 s, then held; his hands as the take holds them, touching nobody) */
+          if (n === 'jason' && P && P.acts && P.acts.Kneel_Stand) { const L = Math.max(0.5, q.s - jasAt.s), tau = t - t0, dist = goneBy(tau, 3.5, 0.6, L), there = dist >= L - 1e-3;
+            const tArr = t0 + jArr(L), lane = q.d < -0.01 ? q.d - 0.15 : q.d > 0.01 ? q.d + 0.25 : 0, s = q.s - dist;
+            const d = lp(lp(q.d, lane, smo(c01(tau / 1.4))), jasAt.d, smo(c01((dist - L + 2.5) / 2.5))), [x, z] = roadPos(s, d);
+            if (!there) { gaitF(P, n, x, z, q.ry + angTo(q.ry, faceOut(s)) * smo(c01(tau / 0.4)), dist, smo(c01(tau / 0.35)) * (1 - smo(c01((dist - L + 0.6) / 0.6))), true, t + i * 0.41, (i % 3) * 0.17); return; }
+            const [bx, bz] = roadPos(chestAt.s, chestAt.d), ryTo = Math.atan2(bx - x, bz - z), ry = faceOut(s) + angTo(faceOut(s), ryTo) * smo(c01((t - tArr) / 0.45));
+            const tK = Math.max(tArr + 0.4, T.js54D2 + 0.35), tk = t < tK ? KNEEL_UP : Math.max(KNEEL_DOWN, KNEEL_UP - (t - tK) * (KNEEL_UP - KNEEL_DOWN) / 1.25);
+            const rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts[rk]; P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+            if (R && t - tArr < 0.35) pose(P, 'Kneel_Stand', tk, false, rk, 1 - smo(c01((t - tArr) / 0.35)), t % R.getClip().duration); else pose(P, 'Kneel_Stand', tk, false);
+            return; }
+          const G = gaitOf(n, P), sEnd = n === 'benny' ? RS.lampA - 60 : n === 'jason' ? Math.min(q.s - 2, sB + 1.2) : RS.lampA - 30 - (i % 3) * 3;
+          if (!G) { walkF(P, [q.x, q.z], roadPos(sEnd, q.d), t0, t0 + 9.5, t, faceOut(sEnd), q.ry); return; }
+          const tau = t - t0, L = q.s - sEnd, dist = goneBy(tau, 3.5, 0.6, L), s = q.s - dist, lane = q.d < -0.01 ? q.d - 0.15 : q.d > 0.01 ? q.d + 0.25 : 0;
+          const d = lp(q.d, lane, smo(c01(tau / 1.4))), [x, z] = roadPos(s, d), there = dist >= L - 1e-3;
+          const ryEnd = n === 'jason' ? faceIn(sEnd) : faceOut(sEnd), ry = there ? faceOut(s) + angTo(faceOut(s), ryEnd) * smo(c01((tau - (L / 3.5 + 0.7)) / 0.6)) : q.ry + angTo(q.ry, faceOut(s)) * smo(c01(tau / 0.4));
+          gaitF(P, n, x, z, ry, dist, smo(c01(tau / 0.35)) * (1 - smo(c01((dist - L + 0.6) / 0.6))), true, t + i * 0.41, (i % 3) * 0.17); });
       }, (t) => {
         /* the beams: up from their hands toward the tree, swinging as they look; the dropped phone's beam spinning on the road */
         if (t < T.beams || t >= T.village) { beamsOff(); }
         else {
           const k = smo(c01((t - T.beams) / 0.5)), panic = c01((t - T.rs54D1) / 0.4), cp = crownPt();
           others.forEach((n, i) => { const q = spot(n), M = DBM.list[i]; if (!M) return;
-            const sw = 0.6 * Math.sin(t * 1.3 + i * 1.7) + panic * 3.5 * Math.sin(t * 7 + i), to = [cp[0] + sw, cp[1] - 2 + Math.cos(t * 0.9 + i) * 0.8, cp[2] + sw * 0.6];
-            const from = handROf(cast[n], q), off = n === 'rose' ? panic : panic * c01((t - tRun - 0.15 * i) / 0.6), op = 0.075 * k * (1 - off);
-            beamAt(M, from, to, op); lensAt(i, from, op); });
+            /* (each on its own part of the crown, so the lit patches are many and apart: R86's pictures, ten beams to one point made one white blot) */
+            const sw = 0.6 * Math.sin(t * 1.3 + i * 1.7) + panic * 3.5 * Math.sin(t * 7 + i), a = i * 0.79 + 0.4, r = 2.2 + 1.6 * ((i * 5) % 3) / 2;
+            const to = [cp[0] + Math.cos(a) * r + sw, cp[1] - 2 + 1.4 * Math.sin(i * 1.3) + Math.cos(t * 0.9 + i) * 0.6, cp[2] + Math.sin(a) * r + sw * 0.6];
+            const from = handROf(cast[n], q), off = n === 'rose' ? panic : panic * c01((t - tRun - 0.15 * i) / 0.6), op = 0.09 * k * (1 - off);
+            beamAt(M, from, to, op); lensAt(i, from, op); poolAt(i, to, op); });
           /* (his own, the tenth, from under the lens) */
-          camera.getWorldPosition(_fvC); { const M = DBM.list[8]; if (M) beamAt(M, [_fvC.x + 0.25, _fvC.y - 0.35, _fvC.z], [cp[0], cp[1] - 1.5, cp[2]], 0.05 * k * (1 - panic)); }
-          { const M = DBM.list[9], q = spot('rose'), sp = c01((t - T.rs54D1 - 0.25) / 0.3); if (M) { const w = 9 * Math.exp(-(t - T.rs54D1) * 0.9) * (t - T.rs54D1);
-            beamAt(M, [q.x + 0.4, 0.05, q.z + 0.3], [q.x + 0.4 + Math.cos(w), 0.05, q.z + 0.3 + Math.sin(w)], 0.12 * sp * c01(1 - (t - T.rs54D1 - 4) / 3)); } }
+          camera.getWorldPosition(_fvC); { const M = DBM.list[8], op = 0.06 * k * (1 - panic), to = [cp[0], cp[1] - 1.5, cp[2]]; if (M) beamAt(M, [_fvC.x + 0.25, _fvC.y - 0.35, _fvC.z], to, op); poolAt(8, to, op); }
+          /* (the dropped phone: its torch's light on the ground beside it, turning as the phone spins to a stop; its lens a point at the phone) */
+          { const q = spot('rose'), sp = c01((t - T.rs54D1 - 0.25) / 0.3), w = 9 * Math.exp(-(t - T.rs54D1) * 0.9) * Math.max(0, t - T.rs54D1), op = 0.5 * sp * c01(1 - (t - T.rs54D1 - 4) / 3);
+            const px = q.x + 0.4, pz = q.z + 0.3, U = DBM.puddle; if (DBM.list[9]) DBM.list[9].visible = false;
+            if (U) { U.visible = op > 0.002; if (U.visible) { U.position.set(px + Math.cos(w) * 0.9, 0.035, pz + Math.sin(w) * 0.9); U.rotation.set(0, Math.PI / 2 - w, 0); U.scale.set(1.1, 1, 2.0); U.material.opacity = op; } }
+            lensAt(9, [px, 0.06, pz], op * 0.2); }
         }
         hairFilm(t < T.walk, c01((t - (T.ry54D2 + 0.4)) / 0.8), t);
-      }, () => { hairFilm(false); morningOff(); beamsOff(); });
+      }, () => { hairFilm(false); morningOff(); beamsOff(); fallShadow(null, 0, 0); });
     }
     function picEnd(k, T, parts) {
       if (k === 'A' && !parts) return picEndA(T);
@@ -10283,7 +10469,7 @@
     const RG = { on: false, run: 0, t: 0, s: 0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: 5, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0,
                  clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, said: 0, wave: 0, q: 977, ghosts: [], fx: [], marks: [], frozen: false, only: null,
                  redT: -9, redK: 0, coldT: -9, coldK: 0,
-                 stg: 0, stDone: false, called: false, nerve: 1, broken: 0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
+                 stg: 0, stDone: false, called: false, nerve: 1, broken: 0, chant: 0, chantShown: false, urgeShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                  failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, ranks: [],
                  /* (R38 to R40) what is to happen on the game's clock; the lens (its subject and its three springs); the draw */
                  due: [], tOff: 0, frozeAt: null, cam: { sub: null, zoom: 1, until: -9, w: 3.6, roll: 0 }, cy: { x: 0, v: 0 }, cp: { x: 0, v: 0 }, cz: { x: 1, v: 0 }, cr: { x: 0, v: 0 }, camHold: null, idleAt: 0, q2: 4099, tries: 0, seedPin: null, plan: [], kickA: 1, shadow: null, smK: 0,
@@ -10999,11 +11185,38 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        round buttons in the right column from the moment anything has gathered: its ring fills as the chant gathers (the
        button's own `wait`), it says why while it is not full (`locked`), and it beats when it is. The gauge once drawn
        at the screen's foot is gone with it: one thing in one place) */
+    /* (R84, 16 Dec 2026, Chad: "The chant button also needs to be moved down to be beside the look down button , properly done to
+       look nice, with its visual cues too, so that it is more obvious when the player needs to use it. Instead of being on the top
+       right."): it stands at the screen's foot beside EYES DOWN, in its make (the engine's ninety-first seam, `foot`), its mark a
+       voice going out, its ring filling as the chant gathers, beating and glowing gold the moment it is full) */
+    /* (R87, 16 Dec 2026, Chad: "Why does the chant aloud icon look like that? Find a better icon and align the text better": its
+       mark, a dot with three arcs, read as a radio's or a wifi sign.) A person's head and shoulders, his voice going out from his
+       mouth: speaking aloud. Drawn as EYES DOWN's closed eye is (main.js railsHoldMake): lines of its weight in the button's own
+       colour, made of the page's own elements, never markup or a picture; a new one each time the button is made */
+    const chantIcon = () => { const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
+      sv.setAttribute('viewBox', '0 0 40 40'); sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
+      /* (its first picture, 16 Dec 2026: lighter and smaller than the eye beside it: the head a solid disc, the lines a little heavier) */
+      { const hd = document.createElementNS(NS, 'circle'); hd.setAttribute('cx', '15.2'); hd.setAttribute('cy', '12.5'); hd.setAttribute('r', '6.2'); hd.setAttribute('fill', 'currentColor'); sv.appendChild(hd); }
+      for (const [d, o] of [['M3.2 35 Q3.2 23.5 15.2 23.5 Q27.2 23.5 27.2 35', 1],
+                            ['M26.19 10.92 A4.5 4.5 0 0 1 26.19 16.08', 1], ['M29.87 8.34 A9 9 0 0 1 29.87 18.66', 0.75], ['M33.56 5.76 A13.5 13.5 0 0 1 33.56 21.24', 0.5]]) {
+        const pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', d); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor');
+        pa.setAttribute('stroke-width', '3'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('opacity', String(o)); sv.appendChild(pa); }
+      return sv; };
     function chantBtn() { if (!kit || !kit.button) return;
       const k = RG.on && !RG.ended && !RG.failed ? Math.round(rg01(RG.chant) * 20) / 20 : -1;
-      if (k === RG.chantShown) return; RG.chantShown = k;
+      /* (one thing asks at a time: while EYES DOWN asks, the tree's look coming, CHANT ALOUD stands full and still) */
+      const sig = k + (RG.urgeShown ? 'u' : '');
+      if (sig === RG.chantShown) return; RG.chantShown = sig;
       if (k < 0.05) { kit.button('chant54', null); return; }
-      kit.button('chant54', { label: k >= 1 ? W.rgChantBtn : W.rgChantLbl, key: 'KeyC', down: true, wait: 1 - k, pulse: k >= 1, locked: k >= 1 ? null : W.rgChantNot, onPress: () => chantAloud() }); }
+      kit.button('chant54', { icon: chantIcon, label: k >= 1 ? W.rgChantBtn : W.rgChantLbl, key: 'KeyC', down: true, foot: true, wait: 1 - k, pulse: k >= 1 && !RG.urgeShown, locked: k >= 1 ? null : W.rgChantNot, onPress: () => chantAloud() }); }
+    /* (R84, 16 Dec 2026, Chad: "the look down button needs to have very obvious visual cues like growing and shrinking in size with
+       glow effects to prompt the player to use it when its needed, in case player does not know what to do"): EYES DOWN asks (the
+       engine's kit.railsHoldUrge: it beats and glows gold) when it is what he must do: the tree's look is coming, or he has no
+       breath left to blow with (his eyes down are then his only safety, and they fill his breath again). It rests while he holds
+       it, and at every other moment */
+    function holdUrge() { if (!kit || !kit.railsHoldUrge) return;
+      const want = !!(RG.on && !RG.ended && !RG.failed && !RG.held && ((RG.look && RG.look.st === 'warn') || RG.breath <= 0));
+      if (want !== RG.urgeShown) { RG.urgeShown = want; kit.railsHoldUrge(want); } }
     function chantAloud() { if (!RG.on || RG.ended || RG.failed || RG.chant < 1) return;
       RG.chant = 0; chantBtn(); voSay('chantUp', { pri: 3 });
       for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
@@ -11382,7 +11595,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (RG.failed) return;
       voTick();
       idleLook(); shadowTick();
-      burstTick(dt); rgFx(); rgMarks(); chantBtn();
+      burstTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
       /* a stretch is cleared when its last wave has come and nothing of it stands */
       if (!RG.stDone && RG.wave > 0 && !rgLeft() && !Wv.slice(RG.wave).some(w => w.st === RG.stg)) { stretchDone(); rgCall(W.rgKeepCall); }
       const act = rgBusy();
@@ -11605,7 +11818,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const G of RG.ghosts.slice()) ghostGone(G);
       RG.fx.length = 0;
       Object.assign(RG, { on: true, boss: true, mirror: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: STATION.turn.at.s, d: STATION.turn.at.d, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0.2,
-                          ended: false, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0, stg: 5, stDone: false, nerve: Math.max(0.6, RG.nerve || 1), broken: b0, chantShown: false, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
+                          ended: false, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0, stg: 5, stDone: false, nerve: Math.max(0.6, RG.nerve || 1), broken: b0, chantShown: false, urgeShown: false, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
       Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; smokeHide(S); });
@@ -11701,7 +11914,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       camera.getWorldPosition(_zgB);
       for (const S of RB.strands) smokeLay(S, false);
       for (const Q of RB.runners) runnerLay(Q);
-      burstTick(dt); rgFx(); rgMarks(); chantBtn();
+      burstTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
       if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
     }
     /* the rings under the tree: on each trail of its smoke (dim and small while it is too high to blow; amber on the lower half;
@@ -11830,7 +12043,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       RG.tries++; RG.q = RG.seedPin != null ? RG.seedPin : (977 + 7919 * RG.tries + RG_BOOT) % 233280; RG.due.length = 0; RG.s = s0; RG.d = 0; planAll();
       Object.assign(RG, { on: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: s0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: RW.upPitch,
                           clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: Math.max(0, rgWaves().findIndex(w => w.st >= k0)), frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0,
-                          stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
+                          stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, urgeShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0 });
       rgSaidAt = -9; rgCamReset(); lampsAsRoad(); voReset(k0 > 0);
       if (k0 === 0) { rgAt(2.4, () => voSay('early', { pri: 1, wait: 1.5 })); rgAt(7.5, () => voSay('early', { pri: 1, wait: 1.5 })); }
@@ -12546,7 +12759,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       onVision,
       plan: { RD, RS, XS, WORLD_AT, STATION, SPOT, WORLD, HILLTOP, CROWN, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: { end: () => END54 }, fn: { rest, take, pose, hold, put, gaze, blow, lookInBranches }, lead, FOL, IN, HV, THREE, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
+      dbg: { cast, people, clocks: { end: () => END54 }, fn: { rest, take, pose, hold, put, gaze, blow, lookInBranches }, lead, FOL, IN, HV, THREE, sight: SV54, roadPos, RS, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },

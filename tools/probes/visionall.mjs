@@ -23,7 +23,11 @@ const b = await chromium.launch({ ...LAUNCH, args: [...LAUNCH.args, '--autoplay-
 const outF = `${OUT}/out.jsonl`;
 for (const ch of CHS) {
   const t0 = Date.now(); const row = { ch };
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  /* (INPUT=key: a desktop pressing V. On this box's frame or two a second, a phone's tap on the eye is pressed as the finger
+     comes down and its click, arriving past the engine's 900 ms guard (timed when the handler ran, not by the event's own
+     stamp), presses it again: the eye opened and shut in one tap in five chapters of the first run. Measured and listed) */
+  const KEY = process.env.INPUT === 'key';
+  const ctx = await b.newContext(KEY ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   await ctx.addInitScript(() => {
     window.__srcLog = [];
     const st = AudioBufferSourceNode.prototype.start;
@@ -42,13 +46,14 @@ for (const ch of CHS) {
     /* the chapter's own sounds decoded before the eye is touched (a first play is tested on a fresh load: v10.2) */
     await p.waitForFunction(() => { const P = window.__enc.pack(); return P && P.loaded && P.decoded > 20; }, null, { timeout: 300000, polling: 500 }).catch(() => {});
     await sleep(4000);
-    const eye = async () => { const r = await p.evaluate(() => { const e = document.getElementById('visionBtn'); if (!e) return null; const b = e.getBoundingClientRect(); return b.width ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; });
+    const eye = async () => { if (KEY) { await p.keyboard.press('KeyV'); return true; }
+      const r = await p.evaluate(() => { const e = document.getElementById('visionBtn'); if (!e) return null; const b = e.getBoundingClientRect(); return b.width ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; });
       if (!r) return false; await p.touchscreen.tap(r.x, r.y); return true; };
     const read = () => p.evaluate(() => { const E = window.__enc, v = E.vision ? E.vision() : E.kit.vision(), P = E.pack(), pu = E.pulse ? E.pulse() : null;
-      const ring = document.querySelector('#visionBtn .vStrain, #visionBtn svg, #visionBtn canvas');
+      const vb = document.getElementById('visionBtn'), fill = vb && vb.querySelector('.strainRing .srFill'), ring = vb && vb.classList.contains('strain') ? { hot: vb.classList.contains('strainHot'), off: fill ? getComputedStyle(fill).strokeDashoffset : null } : null;
       return { v, loops: Object.fromEntries(Object.entries(P.loops || {}).filter(([k]) => /vis|heart/i.test(k))), bpm: pu ? pu.bpm : null,
                audio: E.audio().ctxState, muted: E.audio().muted, eyeShown: !!document.getElementById('visionBtn')?.offsetWidth,
-               ringEl: ring ? ring.outerHTML.slice(0, 120) : null, state: E.getState(), phase: E.stage.info ? E.stage.info().phase : null }; });
+               ring, state: E.getState(), phase: E.stage.info ? E.stage.info().phase : null }; });
     row.before = await read();
     const mark0 = await p.evaluate(() => performance.now());
     row.tapOpen = await eye();
@@ -71,11 +76,12 @@ for (const ch of CHS) {
      home, frames drawn through the vision */
   const has = (L, lo, hi) => (L || []).some(s => { const d = parseFloat(s); return d >= lo && d <= hi; });
   row.verdict = { openSound: has(row.openSrc, 2.0, 2.1), shutSound: has(row.shutSrc, 2.0, 2.1),
-                  opened: !!(row.open && row.open.v && row.open.v.on), wave: !!(row.held && row.held.v && row.held.v.r > 20),
+                  opened: !!(row.open && row.open.v && row.open.v.on), wave: !!(row.held && row.held.v && row.open && row.open.v && row.held.v.r > row.open.v.r),
                   drawn: !!(row.held && row.held.v && row.open && row.open.v && row.held.v.drawn > row.open.v.drawn),
                   closed: !!(row.shut && row.shut.v && !row.shut.v.on) };
   fs.appendFileSync(outF, JSON.stringify(row) + '\n');
   console.log(ch, JSON.stringify(row.verdict), row.error || '', 'open:', (row.openSrc || []).join(' '), '| shut:', (row.shutSrc || []).join(' '), '| bpm', row.held && row.held.bpm, '| loops', JSON.stringify(row.held && row.held.loops));
   await ctx.close();
 }
-await b.close();
+await Promise.race([b.close(), new Promise(r => setTimeout(r, 10000))]);
+process.exit(0);

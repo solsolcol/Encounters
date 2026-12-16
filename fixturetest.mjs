@@ -3583,6 +3583,32 @@ K.railsOn = await tagCheckSrc('railsOn', `
   const h = document.getElementById('railsHold');
   R.hold = !!h && h.textContent.includes('EYES DOWN') && getComputedStyle(h).display !== 'none';
   return R;`);
+/* 91 · THE HOLD ASKING AND A BUTTON AT THE FOOT (v32.0, the ninety-first seam, R84 of episode 5 chapter 4). Never asked, the
+   hold has no class of it and no animation; asked, it beats (its own keyframes); let go, it rests. A chapter button asked
+   `foot` stands at the screen's foot to the right of the hold, on its middle line, clear of it, out of the right-hand column
+   (the column's count is not moved by it), and asks as the hold does when its `pulse` is on; gone, nothing of it is left */
+K.railsUrge = await tagCheckSrc('railsUrge', `
+  const R = {}, h = document.getElementById('railsHold');
+  R.restAbsent = !h.classList.contains('urge') && getComputedStyle(h).animationName === 'none';
+  R.asked = kit.railsHoldUrge(true) === true; await frames(2);
+  R.beats = h.classList.contains('urge') && getComputedStyle(h).animationName === 'rhUrge';
+  kit.railsHoldUrge(false); await frames(2);
+  R.rests = !h.classList.contains('urge') && getComputedStyle(h).animationName === 'none';
+  return R;`);
+K.buttonFoot = await tagCheckSrc('buttonFoot', `
+  const R = {}, n0 = getComputedStyle(document.body).getPropertyValue('--cbtnN').trim();
+  kit.button('chantF', { label: 'CHANT ALOUD', key: 'KeyC', foot: true, wait: 0.4, locked: 'Not yet.', onPress() {} }); await frames(3);
+  const b = [...document.querySelectorAll('.cBtn')].find(e => e.getAttribute('aria-label') === 'CHANT ALOUD'), h = document.getElementById('railsHold');
+  R.made = !!b && b.classList.contains('cFoot') && !b.style.top;
+  if (b) { const q = b.getBoundingClientRect(), r = h.getBoundingClientRect();
+    R.beside = q.left > r.right + 4 && Math.abs((q.top + q.bottom) / 2 - (r.top + r.bottom) / 2) < 4 && q.bottom <= innerHeight && q.right < innerWidth;
+    R.column = getComputedStyle(document.body).getPropertyValue('--cbtnN').trim() === n0;
+    R.word = b.textContent.includes('CHANT ALOUD');
+    kit.button('chantF', { wait: 0, locked: null, pulse: true }); await frames(3);
+    R.asks = b.classList.contains('urge') && getComputedStyle(b).animationName === 'cFootUrge'; }
+  kit.button('chantF', null); await frames(3);
+  R.gone = ![...document.querySelectorAll('.cBtn')].some(e => e.getAttribute('aria-label') === 'CHANT ALOUD');
+  return R;`);
 await p.keyboard.down('KeyW'); await p.waitForTimeout(350); await p.keyboard.up('KeyW');
 K.railsWalkDead = await tagCheckSrc('railsWalkDead', `
   await frames(2); const s = E.rails(), P = __rl.P;
