@@ -2819,6 +2819,13 @@ b5ff66c9fa926409b96b9ed47cf47cc99e4bc41dfc31f31bdc93176f9c29bd5d  masters/v32.0/
 5709aa051c4a6f8fb089bb8c5a39f40b1920ef250700743f000f898bdddd5ebb  masters/v32.0/src/people/static-e4deve.glb
 f18bb815b1d667b88c636a729b759f478b82d7ce262b15bdcdadbd1ada241daf  masters/v32.0/src/people/take-desmond53-behindback.glb
 c1176f9c0661241db5ff2378ac4c0b91d5d148e7c1191ad6809d75033311b8c3  masters/v32.0/src/people/take-desmond53-pockets.glb
+4b77b32e4c99e946a85bce61354a38664d614b8143b44f82f0211c27a6a35940  masters/v32.0/src/people/take-desmond53-relax.glb
+6c9027a5b343d00af84e4863465b064656fc90e44f45c448f7a15ff77f91bf2c  masters/v32.0/src/people/take-desmond53-relaxopen.glb
+b6353678ddb746ad5983a59f166035d6adc55f6a7d3a9f228450d28058f13db2  masters/v32.0/src/people/take-jason-pockets.glb
+5f619b59d36e7b413e0b9d28d14a77d9a6d93f25ec5069819357cb917fada946  masters/v32.0/src/people/take-jason-relax.glb
+4c33e33a86fc017f4a2f5d81638089dbea366458f623121d746a5531e5876ab6  masters/v32.0/src/people/take-jason-relaxopen.glb
+88c793842a982f4a7f17da87ca3acdd1ee9490ea35986b96bf0888d77b0f70a5  masters/v32.0/src/people/take-lily53-crossarms.glb
+60cdda88eb771801818faaed75d1e587e423dae9ea911c7d5ee17d824c25162a  masters/v32.0/src/people/take-lily53-pockets.glb
 5760c9ae2554db420b15b8c2fbc8bf8e93bf936f2e3d5e7cc6039fd4bca69b89  masters/v32.0/src/people/takes-jason-lib.glb
 322267dac12e787d46c4a33a7d56e0ce8cc35b99152bb09e26d33a2f3c26838c  masters/v32.0/src/people/takes-jason-walking.glb
 1533c56e1ee481134cb86d85979179ca2ed938a8cd742e7f7e18cc06545afbaa  masters/v32.0/src/people/takes-ryan-lib.glb
