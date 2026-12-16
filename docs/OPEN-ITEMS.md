@@ -550,6 +550,28 @@ LISTED, NOT TOUCHED:
 13. (build 19) THE SHEET'S VOICE LINES carry Desmond's old lengths (his 19 lines were said again with the same words; the
    sheet's words are right, its measured seconds stale by up to 1.9 s). The next sheet version carries them.
 
+### C21 · Episode 5 chapter 4 (S1·19), what stands on a default until his word (16 Dec 2026, build 99)
+
+The chapter is built and live (v32.0 build 99, deployed at his R64; docs/V32.0-E5C4-BUILD.md, its log and §8, every
+default taken under his R37). On a measured default until he hears it (v10.6, v5.18: his ear decides):
+1. THE VOICES: five new (Ryan: Ivan; Jason: Edison; Uncle Benny: George; Auntie Rose: Jacqueline; Mei Ling: Lilian),
+   each the measured pick of an audition whose takes are kept (masters/v32.0/voices); all seven who walk with him on
+   eleven_v4 at stability 0.8 and similarity 0.9. Every line two takes, each pick by measure (picks.json says why).
+2. THE MUSIC: the films' seven pieces and the game's layered score (the way back split into its layers here), each the
+   measured pick of two takes (masters/v32.0/sound/picks.json, music-made.json).
+3. THE WORDS: the game's 194 lines, the endings' and the cards' are mine, written plain as each would say them; on the
+   sheet (v177) for him to change.
+4. THE GAME'S STAKES: Sanity floors 45 and 60, a strand grows back in 24 s, a fast look lands in 0.85 s.
+PUT TO HIM (a model is never made twice without his yes, v28.0):
+5. FOUR RESTING FACES SMILE: Jason, Uncle Benny, Auntie Rose and Mei Ling were made from pictures that asked a "warm
+   closed smile", so their faces smile through the night's frightened moments. Kept to the back of the line and the ends
+   of the ring, behind the lens in the tense shots, each speaker held in a lens of his own (code review L19, L20). A new
+   body each, from a picture with a still face, would cost about 60 Meshy credits each (the body, its rig, its takes),
+   and every shot of theirs is fitted again; or they stay as they are.
+LISTED, NOT TOUCHED:
+6. The walk back's own bed (u54mback) and the walk in's second layer (M2b) were never made: the game's score plays from
+   the fence to the question, and a second piece under it would double the music (tracker §8, 10).
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).
