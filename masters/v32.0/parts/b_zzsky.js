@@ -14,16 +14,23 @@
     const SKY_K = { VILLAGE: 0.92, ROAD: 0.8, TREE: 0.62, HILL: 0.72, MORNING: 0 };
     {
       const m = villagePic('w54sky', 1); m.side = THREE.FrontSide; m.depthWrite = false; m.depthTest = false; m.fog = false; SKY54.mat = m;
-      const R = 130, NA = 96, NE = 18, e0 = -4 * Math.PI / 180, e1 = 70 * Math.PI / 180, pos = [], uv = [], idx = [];
-      for (let j = 0; j <= NE; j++) { const e = e0 + (e1 - e0) * j / NE;
+      const R = 130, NA = 96, NE = 18, e0 = -4 * Math.PI / 180, e1 = 70 * Math.PI / 180, pos = [], uv = [], idx = [], col = [];
+      /* (R89, 16 Dec 2026: where the ground ended, the picture's rows UNDER the horizon showed as a lilac strip. Rows at the
+         horizon itself now, and everything under it darkened toward the night's ground: a tenth of the picture by a degree
+         and a half down; the picture over the horizon exactly as it was, mapped by the same angle) */
+      const D2R = Math.PI / 180, ELS = [-4, -1.5, -0.6, 0, 0.8].map(v => v * D2R);
+      for (let j = 1; j <= NE; j++) { const e = e0 + (e1 - e0) * j / NE; if (e > 0.8 * D2R) ELS.push(e); }
+      const kUnder = (e) => { const d = e / D2R; return d >= 0.8 ? 1 : d >= 0 ? 0.62 + 0.38 * d / 0.8 : d >= -0.6 ? 0.3 + 0.32 * (d + 0.6) / 0.6 : d >= -1.5 ? 0.1 + 0.2 * (d + 1.5) / 0.9 : 0.1; };
+      for (const e of ELS) { const k = kUnder(e);
         for (let i = 0; i <= NA; i++) { const a = 2 * Math.PI * i / NA;
           pos.push(R * Math.cos(e) * Math.sin(a), R * Math.sin(e), R * Math.cos(e) * Math.cos(a));
-          uv.push(a <= Math.PI ? a / Math.PI : 2 - a / Math.PI, (e1 - e) / (e1 - e0)); } }
+          uv.push(a <= Math.PI ? a / Math.PI : 2 - a / Math.PI, (e1 - e) / (e1 - e0)); col.push(k, k, k); } }
       /* (wound so its faces look in at the lens: drawn front-sided, as chapter 3's was after its first form was culled
          from inside and never seen) */
-      for (let j = 0; j < NE; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
+      for (let j = 0; j < ELS.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
       const g = new THREE.BufferGeometry(); owned.push(g);
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); m.vertexColors = true;
       const band = new THREE.Mesh(g, m); band.name = 'the night sky'; band.renderOrder = -999; band.frustumCulled = false; SKY54.g.add(band);
       /* the cap: the picture's top row's own colour (sky.py prints it: 9, 11, 20), drawn as the band is (unlit) */
       const cg = new THREE.SphereGeometry(R, 48, 8, 0, Math.PI * 2, 0, Math.PI / 2 - e1 + 0.004); owned.push(cg);

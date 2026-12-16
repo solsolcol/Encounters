@@ -239,7 +239,6 @@
       const mVergeV = night(M({ map: wPic(wGrass54(54314), 3.0, 3.0), roughness: 1 }), 0.7);
       const mLawnV = night(M({ map: wPic(wGrass54(54315, 40), 4.0, 4.0), roughness: 1 }), 0.45);
       const mPark = night(M({ map: wPic(wAsphalt(54316), 3.0, 3.0), roughness: 0.95 }), 0.5);
-      const mHedgeV = night(M({ map: wPic(wLeaves54(54317), 1.6, 1.6), roughness: 1 }), 0.8);
       const mConcV = night(M({ map: wPic(wConcrete(54318), 1.6, 1.6), roughness: 0.92 }), 0.45);
       const mPostV = M({ color: 0x5a5e5a, roughness: 0.55, metalness: 0.5 });
       const mShelter = night(M({ color: 0x2c5a48, roughness: 0.6, metalness: 0.3 }), 0.8);
@@ -255,9 +254,6 @@
       const mWayDark = M({ color: 0x0c0c0d, roughness: 1 });
       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
       const mAmber = B({ color: 0xffa21c, toneMapped: false });
-      const wallV = B({ map: wPic(wTreeWall54(54324, 54), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
-      const wallVB = B({ map: wPic(wTreeWall54(54325, 60), 52, 17), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
-      const clumpV = B({ map: wPic(wTreeClump54(54326), 1, 1), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const pStallA = villagePic('w54stalla', 0.82), pStallB = villagePic('w54stallb', 0.82), pName = villagePic('w54hawkname', 0.8);
 
       /* ================================================ THE GROUND
@@ -273,6 +269,11 @@
       /* behind the stalls: the hall's back, unseen; the yard behind the hall to the street */
       floor(mPavers, H.x0, H.z1, XS.kerb - 0.15, 128, 0);
       floor(mConcV, H.x1, H.z0, XS.kerb - 0.15, H.z1, 0.002);                                   // the apron along the hall's road side
+      /* (R89/R90: THE GROUND GOES ON past the village's own lawns, which ended 40 m out, the sky's picture under the horizon
+         showing beyond: lawn to 200 m every way the village is seen from, 3 cm under its floors) */
+      floor(mLawnV, -200, 88, -44.02, 128, -0.03); floor(mLawnV, -200, -60, -95, 88, -0.03);
+      floor(mLawnV, -200, 143.02, -26, 155, -0.03); floor(mLawnV, 50, 143.02, 200, 155, -0.03); floor(mLawnV, -200, 154.6, 200, 260, -0.03);
+      floor(mLawnV, 46.02, 60, 200, 106, -0.03); floor(mLawnV, 64.02, 106, 200, 127.8, -0.03);
       /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
       floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
       for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
@@ -284,12 +285,12 @@
       for (let k = 0; k < 7; k++) floor(mLineWV, RD0 + 0.25 + k * 0.98, 121.6, RD0 + 0.75 + k * 0.98, 124.8, RY54 + 0.004);
       floor(mLineWV, RD0 + 0.1, 120.9, MID - 0.1, 121.1, RY54 + 0.004);                          // the stop line before it, his lane's
       /* THE VILLAGE'S STREET across the road's end, its far pavement, the block's covered way */
-      floor(mRoadV, -44, 128, 64, 137.2, RY54);
-      floor(mKerbV, -44, 137.2, 64, 137.4, 0); vquadZ(mKerbV, 137.2, -44, 64, RY54, 0, -1);
-      floor(mPavers, -44, 137.4, 64, 143.0, 0);
-      for (const [xa, xb] of [[-44, XS.kerb - 0.15], [XS.far + 0.15, 64]]) { floor(mKerbV, xa, 127.8, xb, 128, 0); vquadZ(mKerbV, 128, xa, xb, RY54, 0, 1); }
-      for (let xx = -42; xx < 62; xx += 6) floor(mLineWV, xx, 132.54, xx + 2, 132.66, RY54 + 0.004);
-      for (const o of [0.28, 0.48]) { floor(mLineYV, -44, 128 + o, RD0 - 0.4, 128 + o + 0.1, RY54 + 0.004); floor(mLineYV, RD1 + 0.4, 128 + o, 64, 128 + o + 0.1, RY54 + 0.004); floor(mLineYV, -44, 137.2 - o - 0.1, 64, 137.2 - o, RY54 + 0.004); }
+      floor(mRoadV, -200, 128, 200, 137.2, RY54);
+      floor(mKerbV, -200, 137.2, 200, 137.4, 0); vquadZ(mKerbV, 137.2, -200, 200, RY54, 0, -1);
+      floor(mPavers, -200, 137.4, 200, 143.0, 0);
+      for (const [xa, xb] of [[-200, XS.kerb - 0.15], [XS.far + 0.15, 200]]) { floor(mKerbV, xa, 127.8, xb, 128, 0); vquadZ(mKerbV, 128, xa, xb, RY54, 0, 1); }
+      for (let xx = -198; xx < 198; xx += 6) floor(mLineWV, xx, 132.54, xx + 2, 132.66, RY54 + 0.004);
+      for (const o of [0.28, 0.48]) { floor(mLineYV, -200, 128 + o, RD0 - 0.4, 128 + o + 0.1, RY54 + 0.004); floor(mLineYV, RD1 + 0.4, 128 + o, 200, 128 + o + 0.1, RY54 + 0.004); floor(mLineYV, -200, 137.2 - o - 0.1, 200, 137.2 - o, RY54 + 0.004); }
       flush(gV);
 
       /* ================================================ THE HALL
@@ -378,16 +379,14 @@
          the car park's way in; the car park; its bays; a strip of lawn and the line of trees behind */
       const P0 = VIL54.park, IN0 = 6, IN1 = 13;                                   // the car park runs from the street back to here; its way in
       ribbon(mVergeV, 0, IN0, 11.75, 13.4, 0, 0); ribbon(mVergeV, IN1, P0, 11.75, 13.4, 0, 0); floor(mVergeV, 11.75, VZ0, 13.4, 128, 0);
-      for (const [a, b] of [[0, IN0 - 0.3], [IN1 + 0.3, P0 - 0.6]]) { ribbon(mHedgeV, a, b, 12.1, 12.1, 0, 0.95, { swap: true }); ribbon(mHedgeV, a, b, 13.1, 13.1, 0, 0.95, { swap: true, flip: true }); ribbon(mHedgeV, a, b, 12.1, 13.1, 0.95, 0.95); }
-      vquadX(mHedgeV, 12.1, VZ0, 127.4, 0, 0.95, -1); vquadX(mHedgeV, 13.1, VZ0, 127.4, 0, 0.95, 1); floor(mHedgeV, 12.1, VZ0, 13.1, 127.4, 0.95);
+      /* (R90, 16 Dec 2026, Chad: "Same for the carpark area": the hedge was a box of a leaf picture, a flat top and hard
+         edges. It is a hedge of real plants now, stood with the cars below) */
       ribbon(mPark, 0, P0, 13.4, 40, 0.008, 0.008, { step: 4 }); floor(mPark, 13.4, VZ0, 40, 128, 0.008);
       ribbon(mConcV, IN0, IN1, RD1 - 0.5, 10.3, RY54 + 0.006, 0.014, { step: 1 }); ribbon(mConcV, IN0, IN1, 10.3, 13.4, 0.014, 0.014, { step: 1 });   // the way in: a ramp over the kerb, an apron
       ribbon(mLawnV, 0, P0, 40, 46, 0, 0, { step: 4 }); floor(mLawnV, 40, VZ0, 64, 128, 0);
       for (let s = -20; s <= P0 - 1.4; s += 2.5) for (const [d0, d1] of [[28.2, 33.0], [14.0, 18.8]]) {
         if (s >= 0) ribbon(mLineWV, s, s + 0.1, d0, d1, 0.014, 0.014, { step: 0.1 }); else floor(mLineWV, d0, VZ0 - s - 0.1, d1, VZ0 - s, 0.014); }
-      /* the far wall of trees goes on behind the car park to the street; a clump before its end there */
-      vquadX(wallV, 46, VZ0, 126, 0, 13, -1);
-      quadUV(clumpV, [45.4, 0, 114], [45.4, 0, 126], [45.4, 14, 126], [45.4, 14, 114]);
+      /* (the far wall of trees that stood behind the car park, a picture, and its clump: real trees now, below (R90)) */
       flush(gV);
       /* its two lamps (the road's own model), each a pool and a glow; its cars in the far row, light bodies made from the
          game's sedan and its SUV (never seen from nearer than 17 m: masters/v32.0/props/make.sh); three trees */
@@ -409,6 +408,40 @@
         for (const [x, z, k, size] of [[42.5, 84, 'r', 13], [43, 102, 'a', 1.2], [42, 119, 'r', 12], [-24, 100, 'r', 14], [-27, 113, 'a', 1.3], [-9, 124.6, 'a', 1.0], [-33, 124, 'r', 13], [56, 124, 'a', 1.25]]) {
           const near = Math.hypot(x - rx, z - rz) < 45, key = k === 'r' ? (near ? 'w54rain' : 'w54rainfar') : (near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
           stand(key, x, -0.2, z, q() * 6.2832, { parent: gV, s: size, done: farDimV }); } }
+
+      /* ================================================ THE VILLAGE'S EDGES MADE OF REAL THINGS (R89 and R90, 16 Dec 2026, Chad:
+         "If the player walks to the hawker center and looks ahead, they see some unfinished empty space"; "Same for the
+         carpark area"). Where pictures of tree walls stood (seen edge on from the forecourt they were black slabs, and from
+         the taxi stand flat black shapes on sticks), real trees: two rows west past the hall, the street's two ends past
+         the block, two rows east past the car park; each its far body, every one 40 m or more from anywhere he stands.
+         The car park's hedge a hedge of real plants; cars in its near row. A random stream of their own, so nothing else
+         here moves */
+      { const qv = rng(54160);
+        const farDimE = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
+        const TR = [];
+        for (let z = 74; z <= 152; z += 9.5) TR.push([-48 + (qv() - 0.5) * 3, z + (qv() - 0.5) * 3]);
+        for (let z = 79; z <= 147; z += 13) TR.push([-60 + (qv() - 0.5) * 4, z + (qv() - 0.5) * 4]);
+        for (let z = 76; z <= 150; z += 9.5) TR.push([51 + (qv() - 0.5) * 3, z + (qv() - 0.5) * 3]);
+        for (let z = 82; z <= 146; z += 13) TR.push([62 + (qv() - 0.5) * 4, z + (qv() - 0.5) * 4]);
+        for (const p of [[-33, 151], [-41, 158], [57, 150], [65, 158]]) TR.push(p);
+        /* (and a third row further west, sparser, so between the trunks the ground ends in trees and not in a ruled horizon) */
+        for (let z = 70; z <= 168; z += 14) TR.push([-82 + (qv() - 0.5) * 8, z + (qv() - 0.5) * 6]);
+        for (const [x, z] of TR) { const r = qv() < 0.55, key = r ? 'w54rainfar' : 'w54angfar', sz = r ? 12 + qv() * 3 : 1.2 + qv() * 0.3, ry = qv() * 6.2832; if (!have(key)) continue;
+          stand(key, x, -0.2, z, ry, { parent: gV, s: sz, done: farDimE }); }
+        /* THE CAR PARK'S HEDGE: ixora, as a car park's hedge on this island is, the game's own bush (the road bank's w5shrub),
+           close set along the planting strip, each its own size and turn; in runs of ten, so what is out of sight is not drawn */
+        { const L = [];
+          /* (each set 9 cm into the strip: the bush carries its own ring of soil, and in the first pictures each stood on its own
+             brown disc, a row of balls set out on a lawn) */
+          for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
+          const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
+          for (let i = 0; i < L.length; i += 10) many('w5shrub', L.slice(i, i + 10), gV, 1, dimH); }
+        /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
+           the far row's (the nearest 16 m from the footway) */
+        for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
+          const key = kind === 'c' ? 'w54carfar' : 'w54suvfar', flip = qv() < 0.5; if (!have(key)) continue;
+          const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
+          stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
 
       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
          shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
@@ -454,9 +487,9 @@
         floor(mRoofTop, X0, ZF, X1, 154, TOP + 0.9);
         /* the open shops' light out on the way and the pavement before them */
         for (let b = 0; b < 20; b++) if (SHOPS54[b][2]) { const x = X1 - (b + 0.5) * 3.8; pool(x, 0.03, 140.6, 5, 6, 0xeef4e2, 0.3, { look: 'tubes', parent: gV }); glow(x, 1.9, ZS - 0.4, 3.4, 0xe8f2dc, 0.2, 'tubes', gV); }
-        /* trees past the block's two ends and along the street's far ends, so the street is never seen to stop in open sky */
-        vquadZ(wallVB, 147, -44, X0, 0, 17, -1); vquadZ(wallVB, 147, X1, 64, 0, 17, -1);
-        vquadX(wallVB, -44, 96, 147, 0, 17, 1); vquadX(wallV, 64, 100, 147, 0, 13, -1); }
+        /* (the trees past the block's two ends and along the street's far ends were pictures standing as walls; from the
+            forecourt the west one stood as a black slab with blocks for a top (R89). Real trees now, below, and the street
+            goes on out of sight both ways) */ }
       flush(gV);
       VIL.cx = -4; VIL.cz = 120;
     }

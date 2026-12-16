@@ -364,6 +364,25 @@
 
       /* ---- THE BANK: undergrowth rising from the drain, then two walls of forest up the hospital's hill */
       for (const [a, b] of BANKS) ribbon(mUnder, a, b, -12, -6.1, 2.4, 0, { step: 2 });
+      /* (R89: the bank was a slope with nothing under or behind it: from the forecourt its end at s 18 stood open on the sky.
+         Its end toward the village slopes down to the lawn, its back goes down to the ground, and the lawn goes on behind it
+         to the far trees, 2 cm under the bank's foot line so the two never share a plane) */
+      { const e0 = at3(B0, -6.1, 0), e1 = at3(B0, -12, 2.4), e2 = at3(B0 - 4, -12, 0), e3 = at3(B0 - 4, -6.1, 0);
+        quad(mUnder, e3, e0, e1, e2); quad(mUnder, e0, e3, e2, e1);
+        /* (its side there: a triangle, the ramp's own height) */
+        { const t0 = at3(B0 - 4, -12, 0), t1 = at3(B0, -12, 0); quad(mUnder, t0, t1, e1, e1); quad(mUnder, t1, t0, e1, e1); }
+        ribbon(mUnder, B0, 90, -12.02, -12.02, 0, 2.4, { step: 2, swap: true, flip: true });
+        ribbon(mLawn, B0, 130, -96, -12.04, -0.02, -0.02, { step: 2 });
+        /* (what grows on that end, as on the rest of the bank: its first pictures stood it as a black wedge with ruled edges.
+           Ixora along its top edge and its foot, two banana clumps; each set on the slope where it stands, a little into it:
+           the ramp is two planes, one rising with d, one with s, meeting on its diagonal; the bank past it rises with d) */
+        const rampY = (t, d) => { const up = 2.4 * Math.min(1, Math.max(0, (-d - 6.1) / 5.9)); return t >= B0 ? up : t <= B0 - 4 ? 0 : Math.min(up, 0.6 * (t - (B0 - 4))); };
+        const qr = rng(54180), SH = [], BA = [];
+        for (const [t, d] of [[13.4, -11.5], [14.6, -11.6], [15.8, -11.4], [17.0, -11.6], [18.3, -11.5], [13.2, -9.0], [14.4, -7.4], [15.7, -8.6], [16.9, -7.0], [12.8, -12.6]]) {
+          const [x, z] = roadPos(t, d); SH.push({ x, y: rampY(t, d) - 0.1, z, ry: qr() * 6.2832, s: 0.9 + qr() * 0.35 }); }
+        for (const [t, d] of [[16.4, -10.6], [12.2, -10.2]]) { const [x, z] = roadPos(t, d); BA.push({ x, y: rampY(t, d) - 0.15, z, ry: qr() * 6.2832, s: 0.9 + qr() * 0.25 }); }
+        const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; } };
+        many('w5shrub', SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); }
       /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
          the drain, banana clumps above them, a palm at the top under the forest's edge. Laid in stretches of about 30 m,
          each left undrawn past about 65 m (roadCull: nothing of a dark bank is seen that far on this night). (The bank's
@@ -389,8 +408,12 @@
          it; between them the hill's trees are its own: b_yhill.js) */
       /* (both walls begin where the bank does: begun 6 and 10 m sooner, they stood in the air over the village's forecourt.
          Two real trees stand before their cut ends there: below) */
-      for (const [a, b] of [[B0, HE(186)], [HE(234), HE(258)]]) ribbon(wallA, a, b, -12.3, -12.3, 2.2, 12.2, { step: 2, swap: true, flip: true });
-      for (const [a, b] of [[B0, HE(186)], [HE(234), HE(258)]]) ribbon(wallB, a, b, -19, -19, 2.2, 18.2, { step: 2, swap: true, flip: true });
+      /* (R89: they begin behind the grove by the forecourt, at s 46, not at the bank's start; and the ground beyond the bank now
+         reaches them, so each has its foot: the undergrowth from the ground to where its picture begins, never a slab standing
+         in the air over the lawn) */
+      for (const [a, b] of [[46, HE(186)], [HE(234), HE(258)]]) ribbon(wallA, a, b, -12.3, -12.3, 2.2, 12.2, { step: 2, swap: true, flip: true });
+      for (const [a, b] of [[46, HE(186)], [HE(234), HE(258)]]) ribbon(wallB, a, b, -19, -19, 2.2, 18.2, { step: 2, swap: true, flip: true });
+      for (const [a, b] of [[46, HE(186)], [HE(234), HE(258)]]) { ribbon(mUnder, a, b, -12.36, -12.36, 0, 2.35, { step: 2, swap: true, flip: true }); ribbon(mUnder, a, b, -19.06, -19.06, 0, 2.35, { step: 2, swap: true, flip: true }); }
       /* (each end of those two walls beside the hill, and their last end round the bend, stands behind a clump that
          rises from nothing at both its sides, as the chalets' far wall's ends do: seen from the stair's foot on a
          desktop's wide frame, the walls' ends stood on the hill's flanks as three dark slabs with straight sides, 14 Dec
@@ -419,11 +442,19 @@
         quad(mHedgeW, [a[0], 0, a[2]], [b[0], 0, b[2]], [b[0], 1.9, b[2]], [a[0], 1.9, a[2]]);                       // its face to the car park
         quad(mHedgeW, [a[0], 1.9, a[2]], [b[0], 1.9, b[2]], [c[0], 1.9, c[2]], [e[0], 1.9, e[2]]); }
       chalet54(MC, 46, 25, 12, 7, { lit: -2.0 }); chalet54(MC, 84, 27, 11, 7); chalet54(MC, 118, 24.5, 12, 7, { lit: 3.4 });
-      for (const [a, b] of [[L0 - 8, 90], [114, L1 + 8]]) ribbon(wallC, a, b, 46, 46, 0, 13, { step: 6, swap: true });
+      /* (R90, 16 Dec 2026: from the taxi stand and the car park this wall's first stretch stood as flat black shapes on
+         sticks over the chalet's roof. Up to the sea's gap it is real trees now, far bodies past 30 m, their own random
+         stream; the village's own rows stand behind the car park; the lawn goes on behind them toward the shore) */
+      for (const [a, b] of [[114, L1 + 8]]) ribbon(wallC, a, b, 46, 46, 0, 13, { step: 6, swap: true });
+      { const qc = rng(54170);
+        const one = (t, d) => { const k = qc() < 0.5 ? 'r' : 'a', sz = k === 'r' ? 11.5 + qc() * 2.8 : 1.25 + qc() * 0.3; tree(RT[k], t, d, sz, 0, null, 16, -0.2, 30, qc); };
+        for (let t = 31; t <= 93; t += 8.5) one(t + (qc() - 0.5) * 3, 48.5 + (qc() - 0.5) * 3);
+        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
+        ribbon(mLawn, 30, 96, 46.04, 110, -0.02, -0.02, { step: 6 }); }
       /* each end of that wall stands behind a clump that rises from nothing at both its sides (its picture one clump wide,
          12 m, laid from a multiple of 12): the wall's own picture, cut through mid-crown, stood against the sky as a block
          with a straight side (seen from the road in the second pictures, 14 Dec 2026) */
-      for (const a of [84, 108]) ribbon(wallEnd, a, a + 12, 45.4, 45.4, 0, 14, { step: 6, swap: true });
+      for (const a of [108]) ribbon(wallEnd, a, a + 12, 45.4, 45.4, 0, 14, { step: 6, swap: true });
 
       /* ---- WHAT FALLS FROM THE TREES: drifts of leaves on the footway's edges and the verges (2 cm clear of the ground:
          v19.3), thickest under the crowns */
@@ -656,10 +687,10 @@
          its own model in the same view, measured 14 Dec 2026, though its colours by surface are the model's to the
          third decimal) */
       const farDim = (m) => { dim(0.36)(m); m.traverse(o => { if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = 3; }); };
-      const tree = (key, s, d, size, solid, near, rHd = 16, y0 = 0) => { const [x, z] = roadPos(s, d), ry = q() * 6.2832, g = stand(key, x, y0, z, ry, { parent: gR, s: size, done: dim(0.36) });
+      const tree = (key, s, d, size, solid, near, rHd = 16, y0 = 0, rMid = 45, rq = q) => { const [x, z] = roadPos(s, d), ry = rq() * 6.2832, g = stand(key, x, y0, z, ry, { parent: gR, s: size, done: dim(0.36) });
         const hd = near ? stand(near, x, y0, z, ry, { parent: gR, s: size, done: dim(0.36) }) : null; if (hd) hd.visible = false;
         const ff = FAR54[key] && have(FAR54[key]) ? stand(FAR54[key], x, y0, z, ry, { parent: gR, s: size, done: farDim }) : null; if (ff) ff.visible = false;
-        ROADTREES.push({ g, hd, ff, x, z, on: true, onHd: false, onMid: true, wG: true, wHd: false, wFf: false, rHd, rMid: 45 }); if (solid) solidBox(solid, 2.4, solid, x, 1.2, z); };
+        ROADTREES.push({ g, hd, ff, x, z, on: true, onHd: false, onMid: true, wG: true, wHd: false, wFf: false, rHd, rMid }); if (solid) solidBox(solid, 2.4, solid, x, 1.2, z); };
       /* (the last rain tree, past the bend: its fuller body only right under it, 10 m: from where he stands on the walk
          back, looking at the others pass the tree, it is over his shoulder and the heaviest frame of the chapter) */
       /* (and two past the hill, on the inside of the bend, where the road goes out of sight: CP5.2) */
@@ -670,6 +701,15 @@
       /* (two at the forecourt's down-road edge, before the forest's two walls begin, CP5.3: each its lighter model only;
          the opening's eye stands 5 m from them, looking the other way until its last turn) */
       tree(RT.r, 15, -9.4, 12.5, 0, null); tree(RT.a, 16.5, -17.5, 1.35, 0, null);
+      /* (R89, 16 Dec 2026, Chad: "If the player walks to the hawker center and looks ahead, they see some unfinished empty
+         space": past the lawn's end at s 18 there was no ground, the two walls of forest began there 2.2 m up in the air and
+         stood edge on to the forecourt as black slabs, and under them the sky's own picture below the horizon. A GROVE OF
+         REAL TREES where the bank begins, between the forecourt and the walls, which begin behind it now (s 46); each its
+         road body within 28 m of him, its far body beyond; their own random stream, so nothing else on the road moves) */
+      { const qg = rng(54150);
+        for (const [s, d, k] of [[19.5, -14.5, 'a'], [22.5, -24.5, 'r'], [26.5, -16.0, 'r'], [29.5, -33.0, 'a'], [33.5, -21.5, 'a'], [37.5, -13.8, 'r'], [40.5, -30.5, 'r'],
+                                 [44.0, -19.8, 'a'], [45.5, -13.2, 'a'], [24.0, -42.0, 'a'], [35.0, -45.0, 'r'], [18.5, -36.0, 'r'], [42.0, -42.5, 'a'], [30.0, -52.0, 'r']])
+          tree(RT[k], s, d, k === 'r' ? 11.5 + qg() * 2.8 : 1.25 + qg() * 0.3, 0, null, 16, 0, 28, qg); }
       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
         tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
