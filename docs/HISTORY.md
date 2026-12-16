@@ -10630,6 +10630,13 @@ What the baseline contains, by release:
   drawn frame: on this box's two frames a second the engine's 0.05 s cap on a frame had walked him at a tenth of his speed,
   and the first run measured nothing. The far view against build 100's, the same places: the treeline that ended the road
   was open sky at 160 m and is whole at 400.
+- **v32.0 build 103** (16 Dec 2026, deploy `6b222b8ada3939fb36b64976`, verified 822/822). The morning's door walk in D,
+  photographed after build 102, showed my own new fault: Uncle Benny's way from the doorway to his place passed through
+  Ryan standing in his (12 cm); and two old ones the straight lines had always had (Mei Ling 6 cm from Auntie Rose going in;
+  in B, Rose walking out through Lily). Every pair's closest distance while either walks, computed for every ending before
+  anything was built: Benny round behind Ryan along the wall, Rose's and Mei Ling's places swapped, each leaver to a place
+  of their own along the corridor, out of the corner camera's sight. Lesson: a path is checked against everyone standing
+  where it goes, not only against the walls it was drawn to clear.
 
 ## The sheet, version by version
 
