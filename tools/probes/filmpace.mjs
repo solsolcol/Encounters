@@ -10,11 +10,17 @@
    over the ground is over FAST m/s (a walk is 1.2 to 1.5, a brisk walk 1.6 to 1.8; 2.5 a jog). A cut is a jump, not a pace:
    a step of over CUT metres in one STEP is read as a cut and left out. Exit code 1 if anything is over FAST or the page
    threw (so a film that walks him is a check, not a look).
-     ENC_DIST=<snapshot> CHROMIUM_PATH=... CH=e5c4 ASK=turn END=A [STEP=0.1] [FAST=1.9] [CUT=1.5] sh tools/bslot.sh node tools/probes/filmpace.mjs */
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... CH=e5c4 ASK=turn END=A [STEP=0.1] [FAST=1.9] [CUT=1.5] sh tools/bslot.sh node tools/probes/filmpace.mjs
+   BOB=1 (e5c4's R104: "instead of a straight camera glide, it should have natural bobbing effect to show the walking
+   effect"): also the eye's height, roll and nod at each step, and for every shot the seconds he WALKS (over WALK m/s on
+   the ground, his eye at standing height) and the bob there: the height's rise and fall over a step, read as the height
+   less its own mean over BOBWIN seconds, peak to peak. A walked second with under GLIDE metres of it is a GLIDE (counted,
+   listed, and the exit code 1, as a fast step is). Use STEP=0.05 so a step's rise and fall is seen. */
 import { chromium } from 'playwright';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const CH = process.env.CH || 'e5c4', ASK = process.env.ASK || 'turn', K = process.env.END || '', FILM = process.env.FILM || '', OPEN = !!process.env.OPEN;
 const STEP = +(process.env.STEP || 0.1), FAST = +(process.env.FAST || 1.9), CUT = +(process.env.CUT || 1.5);
+const BOB = !!process.env.BOB, WALK = +(process.env.WALK || 0.6), GLIDE = +(process.env.GLIDE || 0.012), BOBWIN = +(process.env.BOBWIN || 0.6);
 if (!OPEN && !FILM && !K) { console.log('filmpace: give OPEN=1, FILM=<key> or END=A..D'); process.exit(2); }
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
@@ -44,7 +50,7 @@ const rows = await p.evaluate(async ({ dur, STEP }) => {
   for (let t = 0; t <= dur + 1e-6; t += STEP) {
     E.cine.seek(t);
     const F = E.stage.films && E.stage.films.state ? E.stage.films.state() : {};
-    out.push({ t: +t.toFixed(3), x: E.yaw.position.x, z: E.yaw.position.z, shot: F.shot || '' });
+    out.push({ t: +t.toFixed(3), x: E.yaw.position.x, z: E.yaw.position.z, y: E.yaw.position.y, roll: E.camRoll(), nod: E.pitch.rotation.x, shot: F.shot || '' });
   }
   return out;
 }, { dur, STEP });
@@ -61,6 +67,26 @@ for (let i = 1; i < rows.length; i++) {
 for (const [n, s] of Object.entries(shots)) if (s.d > 0.05)
   console.log(`  ${(n || '(unnamed)').padEnd(12)} ${s.d.toFixed(2).padStart(6)} m in ${s.t.toFixed(1).padStart(5)} s: mean ${(s.d / s.t).toFixed(2)} m/s, fastest ${s.max.toFixed(2)} m/s at ${s.at.toFixed(1)} s`);
 console.log(fast.length ? `over ${FAST} m/s: ${fast.length} steps\n  ` + fast.join('\n  ') : `nothing over ${FAST} m/s`);
+const glides = [];
+if (BOB) {
+  /* (R104) the bob: the height less its mean over BOBWIN seconds round each step; walked steps are those over WALK m/s
+     with no cut either side; each run of walked steps is one walk, its bob the peak to peak of that height */
+  const n = rows.length, half = Math.max(1, Math.round(BOBWIN / STEP / 2)), hp = rows.map((r, i) => {
+    let a = 0, c = 0; for (let j = Math.max(0, i - half); j <= Math.min(n - 1, i + half); j++) { if (Math.hypot(rows[j].x - r.x, rows[j].z - r.z) > CUT * (Math.abs(j - i) + 1)) continue; a += rows[j].y; c++; }
+    return r.y - a / c; });
+  const walked = rows.map((r, i) => { if (i === 0 || i === n - 1) return false; const a = rows[i - 1], c = rows[i + 1], d1 = Math.hypot(r.x - a.x, r.z - a.z), d2 = Math.hypot(c.x - r.x, c.z - r.z);
+    return d1 <= CUT && d2 <= CUT && (d1 + d2) / (2 * STEP) >= WALK && r.y > 1.2 && r.y < 2.0; });
+  let i = 0; const walks = [];
+  while (i < n) { if (!walked[i]) { i++; continue; } let j = i; while (j + 1 < n && walked[j + 1]) j++;
+    const seg = hp.slice(i, j + 1), ro = rows.slice(i, j + 1).map(r => r.roll), no = rows.slice(i, j + 1).map(r => r.nod);
+    const p2p = Math.max(...seg) - Math.min(...seg), dist = rows.slice(i + 1, j + 1).reduce((s, r, k) => s + Math.hypot(r.x - rows[i + k].x, r.z - rows[i + k].z), 0);
+    walks.push({ t0: rows[i].t, t1: rows[j].t, shot: rows[i].shot, secs: rows[j].t - rows[i].t + STEP, dist, p2p, roll: Math.max(...ro) - Math.min(...ro), nod: Math.max(...no) - Math.min(...no) });
+    i = j + 1; }
+  console.log(`walks (over ${WALK} m/s at standing height): ${walks.length}`);
+  for (const w of walks) { const g = w.secs >= 0.3 && w.p2p < GLIDE; if (g) glides.push(w);
+    console.log(`  ${w.t0.toFixed(2)}-${w.t1.toFixed(2)} s ${(w.shot || '(unnamed)').padEnd(10)} ${w.dist.toFixed(2)} m in ${w.secs.toFixed(2)} s (${(w.dist / w.secs).toFixed(2)} m/s): bob ${(w.p2p * 100).toFixed(1)} cm, roll ${(w.roll * 57.3).toFixed(2)} deg, nod ${(w.nod * 57.3).toFixed(2)} deg${g ? '   GLIDE' : ''}`); }
+  console.log(glides.length ? `glides (walked with under ${GLIDE * 100} cm of bob): ${glides.length}` : 'no glide: every walk bobs');
+}
 console.log('errors', errs.length); for (const e of errs.slice(0, 6)) console.log(' ', e);
 await b.close();
-process.exit(fast.length || errs.length ? 1 : 0);
+process.exit(fast.length || errs.length || glides.length ? 1 : 0);

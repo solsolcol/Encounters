@@ -21435,7 +21435,7 @@ const STING_SAMPLE = {
   u54btree: ['u54btree', 1],        // bed, 18.13 s, cue ~0.55: under the tree (a loop)
   u54burn: ['u54burn', 1],          // fx, 0.81 s, cue ~0.8: a runner of its hair burnt by the breath; its hit at 0.1 s
   u54bvillage: ['u54bvillage', 1],  // bed, 22.13 s, cue ~0.55: the village's edge (a loop)
-  u54chant: ['u54chant', 1],        // loop, 20.43 s, cue ~0.7: THE CHANT THROUGH HIM on the walk in (R99): his own whisper, the hotel chapter's (u53chant) as its own copy, by how near a heavy place is
+  u54chant: ['u54chant', 1],        // loop, 20.39 s, cue ~0.7: THE CHANT THROUGH HIM on the walk in (R99): his own whisper, the hotel chapter's (u53chant) as its own copy, by how near a heavy place is
   u54chantall: ['u54chantall', 1],  // fx, 3.25 s, cue ~0.8: CHANT ALOUD: the nine chant with him; its hit at 1.34 s
   u54clear: ['u54clear', 1],        // fx, 1.29 s, cue ~0.8: the breath lands and one is thrown back; its hit at 0.53 s
   u54cleared: ['u54cleared', 1],    // fx, 2.57 s, cue ~0.8: a stretch of the road is cleared; its hit at 0.04 s

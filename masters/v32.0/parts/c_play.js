@@ -410,7 +410,8 @@
     /* what happens where, as he leads the line past it (each once: `IN.done`) */
     const IN_BEATS = [
       [RS.spawn + 11, 'led', () => say('zv54i2')],
-      [RS.chant, 'chantOn', () => { say('zv54i3'); sayFrom(cast.ryan, 'ry54i1'); say('zv54i4'); sayFrom(cast.desmond, 'ds54i2'); }],
+      /* (the whisper rises a breath before he says it, so the chant he speaks of is heard first: R99) */
+      [RS.chant, 'chantOn', () => { queueGap(1.4); say('zv54i3'); sayFrom(cast.ryan, 'ry54i1'); say('zv54i4'); sayFrom(cast.desmond, 'ds54i2'); }],
       [RS.plane, 'plane', () => { sayFrom(cast.jason, 'js54i1'); sayFrom(cast.lily, 'ly54i1'); sayFrom(cast.meiling, 'ml54i1'); }],
       [RS.limb[0] - 2, 'tree', () => say('zv54i8')],
       [RS.hill + 2, 'fence', () => toFence()]
@@ -441,7 +442,9 @@
       for (const h of IN.hv) { if (h.st >= 2) continue; if (lead.far > h.s + HV.hear) { h.st = 3; continue; }   // (led past it: it lets go once the line has passed)
         const d = distTo(h.x, h.z); if (d < nd) { nd = d; H = h; } }
       const tree = underTree(lead.s);
-      IN.chantK = !IN.done.has('chantOn') ? 0 : tree ? 1 : H ? 0.25 + 0.6 * c01(1 - nd / HV.hear) : 0.25;
+      /* (build 112: from the moment it begins, half its strength and more, never the quarter it was: R99's whisper, measured
+         through a phone's band, sat 21 dB under the walk in's music at a quarter, and under his own voice's dip it was gone) */
+      IN.chantK = !IN.done.has('chantOn') ? 0 : tree ? 1 : H ? 0.55 + 0.45 * c01(1 - nd / HV.hear) : 0.55;
       if (H && IN.done.has('chantOn') && !tree) {
         /* (the first one heard: he knows the feeling; the group feels the cold of it as they come near; then his breath) */
         if (!IN.taught && nd < HV.hear && !lineBusy()) { IN.taught = true; say('zv54i5'); }
@@ -538,7 +541,8 @@
       if (BED_ON.has(st) && phase) {
         const lk = placeLook(lead.s);
         want.vil = lk === 'VILLAGE' ? 0.5 : 0; want.road = lk === 'ROAD' ? 0.5 : lk === 'VILLAGE' ? 0.2 : 0; want.tree = lk === 'TREE' ? 0.5 : 0; want.hill = lk === 'HILL' ? 0.45 : 0;
-        if (phase === 'in') { want.min = 1; want.chnt = IN.chantK; }
+        /* (the music gives way a little to the chant while it is strong, and is never gone: there is always music) */
+        if (phase === 'in') { want.min = 1 - 0.35 * IN.chantK; want.chnt = IN.chantK; }
         else { want.mbk = 1; want.chnt = phase === 'fence' ? 0.3 : 0; }
       }
       for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND54.has(BED_SND[n]) ? BEDS.mix[n] : 0; }

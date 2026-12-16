@@ -55,6 +55,11 @@ const look = () => p.evaluate(() => {
            score: E.stage.dbg.rails.score ? (() => { const q = E.stage.dbg.rails.score(), w = q.want || {}; return { on: q.on.map(n => n.slice(4)).sort().join(' '), want: Object.keys(w).filter(k => w[k] > 0.002).map(k => k.slice(4) + (w[k] < 1 ? ':' + w[k] : '')).join(' ') }; })() : null,
            ghosts: g.ghosts.map(q => ({ kind: q[0], st: q[1], gap: q[2], ring: q[7], in: q[8], id: q[9], xy: scr(q[6]) })) }; });
 const OPEN = { pocong: ['come', 'tell', 'strike', 'lie', 'situp', 'rise', 'lower', 'stand', 'hangUp', 'fall', 'cross', 'vault'], soldier: ['rank', 'march', 'halt', 'charge', 'grab', 'stand', 'mark'], pontianak: ['hang', 'dive', 'perch', 'arc'], redlady: ['stand', 'tell', 'strike'] };
+/* (build 112: CHANT ALOUD pressed as a phone player presses it, a finger on its button at the screen's foot: its key, C, is
+   a desktop's, and on a phone's frame the key press did nothing, so the bot's chant never came) */
+const chantTap = async () => { const r = await p.evaluate(() => { const e = [...document.querySelectorAll('.cBtn')].find(b => { const q = b.getBoundingClientRect(), cs = getComputedStyle(b); return /CHANT/i.test(b.textContent || '') && q.width > 0 && q.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; });
+  if (!e) return null; const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+  if (!r) return false; await down(5, r[0], r[1]); await up(5); return true; };
 const onScreen = (xy) => xy && xy[0] > 6 && xy[1] > 6 && xy[0] < 384 && xy[1] < 838;
 const seen = new Map();                         // a ghost's own key -> the game's clock when the player could first tell what it was doing
 const keyOf = (q) => q.id;                       // (each ghost's own name in the chapter's snapshot: the list's order changes as they go)
@@ -117,7 +122,7 @@ for (let n = 0; n < 60000 && S.on; n++) {
     S = await look(); continue; }
   if (R.inGrab) { R.inGrab = false; R.grabW = null; say({ t: +S.t.toFixed(2), seized: false, clears: S.clears, hits: S.hits }); }
   /* CHANT ALOUD, as soon as it is full and something is coming (its key: C) */
-  if (S.chant >= 1 && (open.length >= 3 || (open.length >= 2 && S.nerve < 0.5))) { await p.keyboard.press('KeyC'); R.chants = (R.chants || 0) + 1; say({ t: +S.t.toFixed(2), chant: true, open: open.length });
+  if (S.chant >= 1 && (open.length >= 3 || (open.length >= 2 && S.nerve < 0.5))) { const tapped = await chantTap(); if (tapped) R.chants = (R.chants || 0) + 1; say({ t: +S.t.toFixed(2), chant: tapped ? true : 'no button found', open: open.length });
     /* (R100, build 110: the chant's wave and what it ends, photographed the first two times) */
     if (SHOTS && (R.waveShots || 0) < 2) { R.waveShots = (R.waveShots || 0) + 1; await shoot('chant-wave-' + R.waveShots); }
     S = await look(); continue; }

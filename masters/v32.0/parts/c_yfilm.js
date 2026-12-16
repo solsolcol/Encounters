@@ -43,9 +43,43 @@
        a slow phone land on the same picture (v6.4); a film that walks him itself between still keys (ending A's played walk,
        wkBob) is not bobbed twice */
     const FBOB = { step: 0.74, up: 0.022, side: 0.012, roll: 0.005, nod: 0.004, slow: 0.45, full: 1.0 };
+    /* (R104's measure, build 112: A WALK'S OWN PACE. The walks to Ryan were eased end to end by one smooth curve, which runs half as
+       fast again as its mean through its middle: 8 m in 4.3 s went through 2.8 m/s under a walker's bob, a scurry of quick little
+       steps (tools/probes/filmpace.mjs BOB=1; ending B's walk round him reached 4.7 m/s). A person walking gets up to his pace in
+       about half a second, keeps it, and slows over about three quarters of one. walkProf: at the film's moment t of a walk from
+       t0 to t1, the share of the way covered (u), the speed as a share of the cruise (v), and the cruise's own rate (vm: shares of
+       the way a second), a pure function of the clock (v6.4)) */
+    function walkProf(t, t0, t1, ta = 0.55, td = 0.75) {
+      const D = Math.max(1e-3, t1 - t0), a = Math.min(ta, D * 0.35), d = Math.min(td, D * 0.4), vm = 1 / (D - a / 2 - d / 2), x = t - t0;
+      if (x <= 0) return { u: 0, v: 0, vm };
+      if (x >= D) return { u: 1, v: 0, vm };
+      if (x < a) return { u: vm * x * x / (2 * a), v: x / a, vm };
+      if (x > D - d) { const r = D - x; return { u: 1 - vm * r * r / (2 * d), v: r / d, vm }; }
+      return { u: vm * (a / 2 + (x - a)), v: 1, vm };
+    }
+    /* (the film's moment, for an eye that walks by walkProf: stubFilm sets it before its keys are read) */
+    let FT54 = 0;
+    /* a walk along the road from s0 to s1 (its side d0 to d1) between t0 and t1, at a walker's own pace: the eye as a function,
+       its .walk read by filmWalk for the bob, its .s the road place now */
+    function roadWalk(s0, s1, d0, d1, t0, t1, o = {}) {
+      const P0 = roadPos(s0, d0), P1 = roadPos(s1, d1), dist = Math.max(1e-3, Math.hypot(P1[0] - P0[0], P1[1] - P0[1]));
+      const w = { t0, t1, ta: o.ta, td: o.td, dist, hx: (P1[0] - P0[0]) / dist, hz: (P1[1] - P0[1]) / dist };
+      const uNow = () => walkProf(FT54, t0, t1, w.ta, w.td).u;
+      const eye = () => { const u = uNow(), [x, z] = roadPos(lp(s0, s1, u), lp(d0, d1, u)); return [x, o.y != null ? o.y : EYE, z]; };
+      eye.walk = w; eye.s = () => lp(s0, s1, uNow());
+      return eye;
+    }
     function filmWalk(t, K) {
       let S = 0, k = 0, hx = 0, hz = 0;
-      for (let i = 0; i < K.length - 1; i++) { const A = K[i], B = K[i + 1]; if (B.cut || !A.eye || !B.eye || B.t <= A.t) continue;
+      for (let i = 0; i < K.length - 1; i++) { const A = K[i], B = K[i + 1];
+        /* (an eye that walks by walkProf: both its keys name it; its distance and pace are its own) */
+        const w = A.eye && A.eye.walk;
+        if (w && B.eye && B.eye.walk === w) {
+          if (t <= w.t0) break;
+          const P = walkProf(t, w.t0, w.t1, w.ta, w.td); S += w.dist * P.u;
+          if (t < w.t1) { k = c01((w.dist * P.vm * P.v - FBOB.slow) / (FBOB.full - FBOB.slow)); hx = w.hx; hz = w.hz; break; }
+          continue; }
+        if (B.cut || !A.eye || !B.eye || B.t <= A.t) continue;
         const ea = f1v(A.eye), eb = f1v(B.eye); if (!ea || !eb) continue;
         const dx = eb[0] - ea[0], dz = eb[2] - ea[2], d = Math.hypot(dx, dz), dur = B.t - A.t;
         if (d < 0.05 || ea[1] < EYE - 0.35 || eb[1] < EYE - 0.35 || ea[1] > EYE + 0.35 || eb[1] > EYE + 0.35 || d / dur < FBOB.slow) continue;
@@ -68,12 +102,14 @@
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); folOff(); },
         frame(t) {
+          FT54 = t;
           noHands();
           let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
           f1Look(typeof lk === 'function' ? lk(t) : lk);
           if (onFrame) onFrame(t);
           f1Track(t, keys);
-          filmBob(t, keys);                                    // (R104: a walker's bob wherever the keys walk his eye)
+          /* (R104: a walker's bob wherever the keys walk his eye) */
+          filmBob(t, keys);
           if (post) post(t);
           f1Levels();
         },
@@ -282,11 +318,13 @@
       const cp = Math.cos(p);
       return [E[0] + Math.sin(h) * cp * 3, E[1] + Math.sin(p) * 3, E[2] + Math.cos(h) * cp * 3];
     }
-    /* the walk back to him before the hold (the film's own clock: a brisk walk, 1.9 m a second, eased at both ends) */
-    function goK() { return WLK.T ? smo(c01((WLK.ft - WLK.T.go) / WLKP.go)) : 0; }
+    /* the walk back to him before the hold (the film's own clock). Build 112: begun as Ryan begins "But it's—" (he walks to
+       him through it) and ended where it always ended, at a walker's own pace (walkProf): about 1.5 m a second, where one smooth
+       curve over 4.3 s had run through 2.8 */
+    function goP() { return WLK.T ? walkProf(WLK.ft, WLK.T.ry54A1, WLK.T.go + WLKP.go) : { u: 0, v: 0, vm: 0 }; }
     function goEye() {
-      const A = STATION.turn.at, k = goK(), s = lp(A.s, WLKP.s0, k), d = lp(A.d, WLKP.d0, k), [x, z] = roadPos(s, d);
-      const run = Math.abs(A.s - s), sp = Math.sin(Math.PI * k), [bx, by] = wkBob(run, sp), h = faceIn(s) + Math.PI / 2;
+      const A = STATION.turn.at, P = goP(), k = P.u, s = lp(A.s, WLKP.s0, k), d = lp(A.d, WLKP.d0, k), [x, z] = roadPos(s, d);
+      const run = Math.abs(A.s - s), [bx, by] = wkBob(run, P.v), h = faceIn(s) + Math.PI / 2;
       return [x + Math.sin(h) * bx, EYE + by, z + Math.cos(h) * bx];
     }
     const goAt = () => { const R = TURNAT.ryan; return [R.x, 1.45, R.z]; };
@@ -376,9 +414,9 @@
       const ahead = () => P3(WLKP.s1 - 12, 0.2, 1.3);
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
-        keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
+        keyAt(T.ry54A1, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
         /* the walk back to him: his eyes on the back of Ryan's head and the hair on his shoulders all the way */
-        keyAt(T.go + 0.02, 'to him', goEye, goAt, { fp: 56, fd: 46 }),
+        keyAt(T.ry54A1 + 0.02, 'to him', goEye, goAt, { fp: 56, fd: 46 }),
         keyAt(T.go + WLKP.go, 'to him', goEye, goAt, { fp: 60, fd: 50 }),
         /* the hold (the film waits here): the eye and its aim are the walk's own */
         keyAt(T.hold, 'walk him out', wkEye, wkAt, { fp: 60, fd: 50 }),
@@ -474,9 +512,18 @@
       const tipOrder = ['rose', 'meiling', 'jason', 'benny', 'lily', 'desmond', 'ravi', 'mala'];
       return { p0, c, p2, C, others, ring, tipOrder, route };
     })();
-    function bGoK(T) { return smo(c01((WLK.ft - T.go) / 4.6)); }
-    function bGoEye(T) { const k = bGoK(T), u = 1 - k, x = u * u * BST.p0[0] + 2 * u * k * BST.c[0] + k * k * BST.p2[0], z = u * u * BST.p0[1] + 2 * u * k * BST.c[1] + k * k * BST.p2[1];
-      const [bx, by] = wkBob(k * 9.6, Math.sin(Math.PI * k)); return [x + bx * 0.6, EYE + by, z + bx * 0.8]; }
+    /* (build 112: his walk round Ryan begun as he says "Everybody stop. Stay where you are." and ended where it always ended, at a
+       walker's own pace along the curve by its LENGTH: one smooth curve of the curve's own parameter over 4.6 s had reached 4.7 m/s
+       where the curve bends) */
+    const BLEN = (() => { const n = 48, L = [0]; let px = BST.p0[0], pz = BST.p0[1];
+      for (let i = 1; i <= n; i++) { const k = i / n, u = 1 - k, x = u * u * BST.p0[0] + 2 * u * k * BST.c[0] + k * k * BST.p2[0], z = u * u * BST.p0[1] + 2 * u * k * BST.c[1] + k * k * BST.p2[1];
+        L.push(L[i - 1] + Math.hypot(x - px, z - pz)); px = x; pz = z; }
+      return L; })();
+    function bArcK(f) { const n = BLEN.length - 1, want = c01(f) * BLEN[n]; let i = 1; while (i < n && BLEN[i] < want) i++;
+      const a = BLEN[i - 1], b = BLEN[i]; return (i - 1 + (b > a ? (want - a) / (b - a) : 0)) / n; }
+    function bGoP(T) { return walkProf(WLK.ft, T.zv54B1 + 0.6, T.go + 4.6); }
+    function bGoEye(T) { const P = bGoP(T), k = bArcK(P.u), u = 1 - k, x = u * u * BST.p0[0] + 2 * u * k * BST.c[0] + k * k * BST.p2[0], z = u * u * BST.p0[1] + 2 * u * k * BST.c[1] + k * k * BST.p2[1];
+      const [bx, by] = wkBob(P.u * BLEN[BLEN.length - 1], P.v); return [x + bx * 0.6, EYE + by, z + bx * 0.8]; }
     const ryanFace = () => { const P = cast.ryan; if (P && P.ready && P.head && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_fvB); return [_fvB.x, _fvB.y + 0.04, _fvB.z]; } const R = TURNAT.ryan; return [R.x, 1.55, R.z]; };
     const _fvB = new THREE.Vector3(), _fvC = new THREE.Vector3();
     const crownPt = () => [CROWN[0].x, CROWN[0].y, CROWN[0].z];
@@ -490,8 +537,8 @@
       const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.0, -0.1); return [stand[0] + (x - stand[0]) * 0.35, 0, stand[2] + (z - stand[2]) * 0.35]; };
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
-        keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
-        keyAt(T.go + 0.02, 'round him', () => bGoEye(T), ryanFace, { fp: 56, fd: 46 }),
+        keyAt(T.zv54B1 + 0.6, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
+        keyAt(T.zv54B1 + 0.62, 'round him', () => bGoEye(T), ryanFace, { fp: 56, fd: 46 }),
         keyAt(T.go + 4.6, 'his face', () => bGoEye(T), ryanFace, { fp: 56, fd: 46 }),
         keyAt(T.chant, 'his face', stand, ryanFace, { fp: 54, fd: 45 }),
         keyAt(T.blow, 'his face', stand, ryanFace, { fp: 44, fd: 36 }),
@@ -548,13 +595,14 @@
       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
       /* (M9: he comes forward to the same place in front of the line wherever the line puts him (c_cast.js LINE)) */
       const jA = spot('jason'), jB = roadPos(STATION.turn.line.s + 3.2, jA.d * 0.5), lily = spot('lily');
-      const goEyeC = () => { const k = smo(c01((WLK.ft - T.go) / 4.0)), [x0, z0] = [A.x, A.z], x = lp(x0, side[0], k), z = lp(z0, side[2], k), [bx, by] = wkBob(k * 8.4, Math.sin(Math.PI * k)); return [x + bx, EYE + by, z]; };
+      /* (build 112: up to him from the film's first moment, arriving as he asks "What do you see?", at a walker's own pace: one
+         smooth curve over 4.0 s had run through 3.2 m/s) */
+      const goEyeC = () => { const P = walkProf(WLK.ft, 0.02, T.go + 4.8), k = P.u, [x0, z0] = [A.x, A.z], x = lp(x0, side[0], k), z = lp(z0, side[2], k), [bx, by] = wkBob(k * 8.4, P.v); return [x + bx, EYE + by, z]; };
       const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [side[0] + (x - side[0]) * 0.35, 0, side[2] + (z - side[2]) * 0.35]; };   // (his eyes to the ground a pace ahead: picEndB's lowAt)
       const keys = [
         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
-        keyAt(T.go, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
-        keyAt(T.go + 0.02, 'up to him', goEyeC, ryanFace, { fp: 56, fd: 46 }),
-        keyAt(T.go + 4.0, 'his face', goEyeC, ryanFace, { fp: 52, fd: 44 }),
+        keyAt(0.02, 'up to him', goEyeC, ryanFace, { fp: 56, fd: 46 }),
+        keyAt(T.go + 4.8, 'his face', goEyeC, ryanFace, { fp: 52, fd: 44 }),
         keyAt(T.ry54C1 + 0.4, 'his face', side, ryanFace, { fp: 48, fd: 40 }),
         keyAt(T.js54C1 + 0.2, 'jason', side, () => { const P = cast.jason; if (P && P.ready && P.head) { P.head.getWorldPosition(_fvC); return [_fvC.x, _fvC.y, _fvC.z]; } return [jB[0], 1.6, jB[1]]; }, { fp: 58, fd: 48 }),
         keyAt(T.ly54C1 + 0.15, 'lily', side, [lily.x, 1.5, lily.z], { fp: 58, fd: 48 }),
@@ -683,8 +731,11 @@
       const grp = (() => { const [x, z] = roadPos(STATION.turn.line.s - 1.2, 0.1); return [x, 1.45, z]; })(), grpUp = [grp[0], 2.9, grp[2]];
       const head = (n) => { const q = spot(n); return [q.x, 1.55, q.z]; };
       const treeAt = (y) => [CROWN[0].x, y, CROWN[0].z];
-      const runS = (t) => { const t0 = T.zv54D2, u = Math.max(0, t - t0), s = STATION.turn.at.s - (u < 2.5 ? 2.6 * u * u / 5 : 3.25 + 1.6 * (u - 2.5)); return Math.max(benAt.s + 3.4, s); };
-      const runEye = () => { const s = runS(WLK.ft), [x, z] = roadPos(s, 0.15), u = Math.max(0, WLK.ft - T.zv54D2), [bx, by] = wkBob((STATION.turn.at.s - s) * 1.15, Math.min(1, u * 2)), h = faceOut(s) + Math.PI / 2;
+      /* (build 112: after them as he shouts "Don't run! Walk!", at a brisk walk, 1.75 m a second, eased to a stop 3.4 m short of
+         Uncle Benny: it had sped to 2.6 m/s, dropped to 1.6 in one frame at 2.5 s, and stopped dead where it was clamped) */
+      const runL = () => Math.max(0.01, STATION.turn.at.s - (benAt.s + 3.4)), runP = (t) => walkProf(t, T.zv54D2, T.zv54D2 + runL() / 1.75 + 0.65);
+      const runS = (t) => STATION.turn.at.s - runL() * runP(t).u;
+      const runEye = () => { const s = runS(WLK.ft), [x, z] = roadPos(s, 0.15), u = Math.max(0, WLK.ft - T.zv54D2), [bx, by] = wkBob((STATION.turn.at.s - s) * 1.15, runP(WLK.ft).v), h = faceOut(s) + Math.PI / 2;
         const sh = 0.012 * Math.sin(WLK.ft * 23) * c01(1 - u / 6); return [x + Math.sin(h) * (bx * 1.6 + sh), EYE + by * 1.5, z + Math.cos(h) * (bx * 1.6 + sh)]; };
       /* (as he comes up to where Uncle Benny is down, his eyes go to him and to Jason beside him: R86's pictures) */
       const runAt = () => { const s0 = runS(WLK.ft), k = smo(c01((benAt.s + 7.4 - s0) / 4)), [x, z] = roadPos(lp(s0 - 9, benAt.s + 0.1, k), lp(0.3, (benAt.d + jasAt.d) / 2, k)); return [x, lp(1.2, 0.45, k), z]; };
@@ -839,8 +890,10 @@
       if (T.walk != null) { keys.push(keyAt(T.walk - 0.01, 'ryan', eye, rface, { fp: 56, fd: 46 }));
         /* the walk out: his eyes along the footway toward the village, at a walker's pace (1.4 m a second), a cut at each end */
         const s0 = RS.lampA - 2, v = 1.4, s1 = Math.max(RS.spawn + 10, s0 - v * (T.village - T.walk));
-        keys.push(keyAt(T.walk, 'walk out', P3(s0, 0.1, EYE), P3(s0 - 12, 0.2, 1.2), { cut: true, fp: 66, fd: 56 }));
-        keys.push(keyAt(T.village - 0.01, 'walk out', P3(s1, 0.1, EYE), P3(s1 - 12, 0.2, 1.2), { fp: 66, fd: 56 })); }
+        /* (build 112: by walkProf, his look kept 12 m ahead of his feet: one smooth curve had peaked at 2.1 m/s over 3.3 s) */
+        const wo = roadWalk(s0, s1, 0.1, 0.1, T.walk, T.village - 0.01), woAt = () => P3(wo.s() - 12, 0.2, 1.2);
+        keys.push(keyAt(T.walk, 'walk out', wo, woAt, { cut: true, fp: 66, fd: 56 }));
+        keys.push(keyAt(T.village - 0.01, 'walk out', wo, woAt, { fp: 66, fd: 56 })); }
       if (T.village != null) { keys.push(keyAt(T.village, 'village', vEye, vAt, { cut: true, fp: 64, fd: 54 }));
         keys.push(keyAt(T.morning - 0.01, 'village', vEye, vAt, { fp: 62, fd: 52 })); }
       for (const K of morningKeys(k, T)) keys.push(K);

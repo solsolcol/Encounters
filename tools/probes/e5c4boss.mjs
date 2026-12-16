@@ -48,6 +48,11 @@ const look = () => p.evaluate(() => {
            runners: RB.runners.map(Q => ({ i: Q.i, on: Q.on, u: +Q.u.toFixed(3), xy: Q.on ? scr(Q.tip) : null })),
            ghosts: g.ghosts.map(q => ({ kind: q[0], st: q[1], gap: q[2], ring: q[7], in: q[8], id: q[9], xy: scr(q[6]) })) }; });
 const OPEN = { pocong: ['come', 'tell', 'strike', 'lie', 'situp', 'rise', 'lower', 'stand', 'hangUp', 'fall', 'cross', 'vault'], soldier: ['rank', 'march', 'halt', 'charge', 'grab', 'stand', 'mark'], pontianak: ['hang', 'dive', 'perch', 'arc'], redlady: ['stand', 'tell', 'strike'] };
+/* (build 112: CHANT ALOUD pressed as a phone player presses it, a finger on its button at the screen's foot: its key, C, is
+   a desktop's, and on a phone's frame the key press did nothing, so the bot's chant never came) */
+const chantTap = async () => { const r = await p.evaluate(() => { const e = [...document.querySelectorAll('.cBtn')].find(b => { const q = b.getBoundingClientRect(), cs = getComputedStyle(b); return /CHANT/i.test(b.textContent || '') && q.width > 0 && q.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; });
+  if (!e) return null; const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+  if (!r) return false; await down(5, r[0], r[1]); await up(5); return true; };
 const onScreen = (xy) => xy && xy[0] > 6 && xy[1] > 6 && xy[0] < 384 && xy[1] < 838;
 const seen = new Map(), R = { t0: 0, taps: 0, snapsAt: [], holds: 0, heldFor: 0, lastHits: 0, lastThrough: 0, lastPh: 0, shots: 0 };
 let holding = false, holdSince = 0, wall0 = Date.now(), S = await look(); R.t0 = S.t;
@@ -83,7 +88,7 @@ for (let n = 0; n < 60000 && S.on && S.boss; n++) {
   if (holding) { if (S.breath >= 4 || ((red || strand || runner) && S.breath >= 1)) { await up(2); holding = false; R.heldFor += S.t - holdSince; say({ t: +S.t.toFixed(2), eyes: 'up', breath: S.breath }); } S = await look(); continue; }
   if (S.breath <= 0) { if (S.hold) { await down(2, S.hold[0], S.hold[1]); holding = true; holdSince = S.t; R.holds++; say({ t: +S.t.toFixed(2), eyes: 'down', for: 'breath' }); } S = await look(); continue; }
   /* (R100, build 110: ITS LAST HOLD, phase 3, cannot be blown: CHANT ALOUD (its key, C) the moment the meter is full) */
-  if (!IDLE && S.ph === 3 && S.chant >= 1 && ready('chant3')) { await p.keyboard.press('KeyC'); R.chants = (R.chants || 0) + 1; seen.delete('chant3'); say({ t: +S.t.toFixed(2), chant: true, ph: S.ph }); S = await look(); continue; }
+  if (!IDLE && S.ph === 3 && S.chant >= 1 && ready('chant3')) { const tapped = await chantTap(); if (tapped) R.chants = (R.chants || 0) + 1; seen.delete('chant3'); say({ t: +S.t.toFixed(2), chant: tapped ? true : 'no button found', ph: S.ph }); S = await look(); continue; }
   if (red && onScreen(red.xy) && ready(red.id + ':red')) { tap = red.xy; why = 'red ' + red.kind; }
   else if (strand && ready('s' + strand.i + (strand.st === 'tight' ? ':tight' : ':low'))) { tap = strand.xy; why = 'strand ' + strand.i + ' u ' + strand.u + ' ' + strand.st; }
   else if (runner && ready('r' + runner.i + ':' + S.runN)) { tap = runner.xy; why = 'runner ' + runner.i + ' u ' + runner.u; }

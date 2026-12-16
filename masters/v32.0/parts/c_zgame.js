@@ -55,7 +55,8 @@
                     12 Sanity each, and six of its seven hits were looks. A fast look now warns for 0.85 s (0.62): still half a
                     second less than a slow one (R30), and it can be met; a look that lands costs 10, as a hit does) */
                  lookWarn: 1.25, lookWarnFast: 0.85, lookHold: 0.7, lookSanity: -10, lookNerve: 0.2,
-                 chantPer: 0.09, chantPerfect: 0.17, glance: 1.5, glanceYaw: 2.5, hurry: 1.65 };      // (R100: the chant fills a little faster: two of its moments now need it)
+                 /* (R100: the chant fills a little faster: two of its moments now need it) */
+                 chantPer: 0.09, chantPerfect: 0.17, glance: 1.5, glanceYaw: 2.5, hurry: 1.65 };
     const RST = [RS.stair - 5, RS.lampLast + 5.5, 236.5, 212, 178, RS.tree + 7];
     const NINE54 = ['Mei Ling', 'Uncle Benny', 'Auntie Rose', 'Jason'];        // who stops, in this order, by the names the player was told
     const RG = { on: false, run: 0, t: 0, s: 0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: 5, refT: 0, kick: 0, kickT: -9, hitT: -9, chantT: -9, flareT: -9, swarmT: -9, chantTold: false, yawOff: 0, pitchAim: 0,
@@ -483,9 +484,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function dieDone(G) { if (G.g) G.g.scale.set(1, 1, 1); G.roll = 0; if (G.U && G.U.uSpDie) G.U.uSpDie.value.set(0, 0, 0, 0); G.die = null; G.popped = false; }
     /* (laid on its look after spiritAt has said where its feet are: the edge it is going by, how charred, how its embers glow) */
     function dieShade(G) { const D = G.die, U = G.U; if (!D || !U || !U.uSpDie) return;
-      if (D.sphere) { U.uSpF.value.set(D.sphere[0], D.sphere[1], D.sphere[2]); U.uSpA.value.set(D.sphere[3], 0, 0); }   // (R98: the pocong's, from its knot)
+      /* (R98: the pocong's, from its knot) */
+      if (D.sphere) { U.uSpF.value.set(D.sphere[0], D.sphere[1], D.sphere[2]); U.uSpA.value.set(D.sphere[3], 0, 0); }
       else if (D.plane) { U.uSpF.value.set(D.plane[0], D.plane[1], D.plane[2]); U.uSpA.value.set(D.plane[3], D.plane[4], D.plane[5]); }
-      else if (G.kind === 'pocong') { U.uSpF.value.set(0, -99, 0); U.uSpA.value.set(0, 1, 0); }       // (all of it in the light until its end begins: no feet coming out of nothing)
+      /* (all of it in the light until its end begins: no feet coming out of nothing) */
+      else if (G.kind === 'pocong') { U.uSpF.value.set(0, -99, 0); U.uSpA.value.set(0, 1, 0); }
       U.uSpDie.value.set(D.ch, D.em, D.sphere || D.plane ? D.band : 0, D.sphere ? 2 : D.plane ? 1 : 0); U.uSpDieC.value.setRGB(D.col[0], D.col[1], D.col[2]); }
     /* (uSpDie.w: the edge glows only where the END is, never along the feet's own fade: build 109's picture had his feet alight) */
     /* (16 Dec 2026, their first pictures, build 108a: the pocong squashed down its height read as a pancake, a cartoon, not a cloth
@@ -501,12 +504,14 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       pocong(G, D, T, dt) {
         const k1 = rg01(T / 0.16), e1 = 1 - (1 - k1) * (1 - k1), lift = Math.sin(Math.PI * rg01(T / 0.9)) * 0.16 * (1 - rg01((T - 0.9) / 0.4));
         G.s = G.from[0] + (G.to[0] - G.from[0]) * e1; G.d = G.from[1] + (G.to[1] - G.from[1]) * e1;
-        G.y = G.from[2] * (1 - rgEase(rg01(T / 0.35))) + lift;               // (one met in the air comes down to the road, and is lifted a little)
+        /* (one met in the air comes down to the road, and is lifted a little) */
+        G.y = G.from[2] * (1 - rgEase(rg01(T / 0.35))) + lift;
         G.lean = -0.22 * Math.sin(Math.PI * rg01(T / 0.5)); G.roll = 0;
         if (G.g) G.g.scale.set(1, 1, 1);
         const kn = [G.c1[0], G.c1[1] + 0.06, G.c1[2]], q = rg01((T - 0.08) / 1.12), R = 2.05 * Math.pow(q, 1.25);
         D.sphere = [kn[0], kn[1], kn[2], R]; D.band = 0.2; D.ch = 0; D.em = 0.85; D.col = [0.95, 0.66, 0.26];
-        if (!D.dust) { D.dust = true; pocKnot(G, kn); }                     // (the knot bursts)
+        /* (the knot bursts) */
+        if (!D.dust) { D.dust = true; pocKnot(G, kn); }
         /* the strips: each comes away as the edge passes its height, round the body in turn */
         for (let j = 0; j < SHRED_N; j++) { if (D.shred & (1 << j)) continue; const yj = kn[1] - 0.18 - j * 0.15; if (R < kn[1] - yj) break; D.shred |= 1 << j; shredGo(G, j, yj); }
         if (T > 0.22) pocMotes(G, kn, R, dt);
@@ -689,7 +694,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         burstAt(p, Math.max(2.3, far * 0.16), 0.5, [0, 0.4, 0]);
         /* (a far one: the breath is SEEN going out to it, a run of gold down its line) */
         if (far > 7) for (let m = 4; m < far - 1.5; m += 4) RG.fx.push({ at: RG.t + m * 0.004, p: [o[0] + d[0] * m, o[1] - 0.12 + d[1] * m, o[2] + d[2] * m], size: 0.8, life: 0.22 });
-      } else { missFizzle(o, d); if (RG.boss && RB.ph === 3 && RB.freed < 0) rgSay(W.rbNoBlow, 'noblow54'); }   // (R97: a breath that found nothing breaks up grey; R100: under the last hold, why)
+      /* (R97: a breath that found nothing breaks up grey; R100: under the last hold, why) */
+      } else { missFizzle(o, d); if (RG.boss && RB.ph === 3 && RB.freed < 0) rgSay(W.rbNoBlow, 'noblow54'); }
       /* (his breath on the road: its two takes in turn and never at the same pitch twice running, by a count of its own,
          so nothing is drawn from the game's stream for a sound: v6.15. R97: higher as the streak climbs; a miss weak and low) */
       { const n = RG.blowN = (RG.blowN || 0) + 1, up = hit ? 1 + Math.min(0.3, 0.035 * RG.streak) : 0.84; sfx54(n % 2 ? 'u54blow' : 'u54blowb', hit ? 0.9 : 0.6, 0, BLOW_RATE[n % BLOW_RATE.length] * up); } RG.tapT = RG.t;
@@ -1001,7 +1007,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (R103, 16 Dec 2026, Chad: "When the player gets hit by the entity during the minigame, there should be a big screen shake
          effect and a groan sound from the player": THE HIT'S SHAKE in rgPose, RG.hitT; his groan of pain, the 'groan' pool's,
          the old short cry only where none is voiced) */
-      cutLine('zv'); VO.wait.length = 0; if (!voGrunt('groan')) voGrunt('ugh'); rgAt(1.4, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it)
+      /* (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it) */
+      cutLine('zv'); VO.wait.length = 0; if (!voGrunt('groan')) voGrunt('ugh'); rgAt(1.4, () => voSay('hit', { pri: 2, wait: 1.5 }));
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
       /* (a scare takes a quarter of what the chant had gathered: half, as it was, left an ordinary player hit a few times in a
          stretch with no chant at the swarm that needs it, and the swarm then took the rest: build 111's bot, from stretch 2,
