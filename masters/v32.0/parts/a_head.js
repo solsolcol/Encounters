@@ -118,7 +118,9 @@
     /* (15 Dec 2026: the question comes at the END of the fight at the tree now, his R26/R28 (9.3.4, THE TURNING POINT):
        its hair on Ryan's shoulders, the nine calling his name behind him. Its words said again for that moment, the four
        answers kept word for word, his "Keep these four" (R2). Mine, R37's default, told in the final report) */
-    prompt: 'Its hair is on Ryan’s shoulders and he is still looking up. Everyone is calling his name. What do you do?',
+    /* (M9, 16 Dec 2026: "its hair" no longer told the truth of the picture: since his R52 its hold on him is drawn as the dark red
+       smoke the objective names, five knots of it on his shoulders and neck, never as hair: v14.2, no line lies) */
+    prompt: 'The red smoke is on Ryan’s shoulders and he is still looking up. Everyone is calling his name. What do you do?',
     choices: [
       { k: 'A', text: 'Don’t look. Just walk.',
         d: { sanity: 6, awareness: 6, wisdom: 18 }, verdict: 'best',
@@ -265,7 +267,7 @@
       rgRank: 'ROAD CLEARED · {r}',
       /* the loss (begun again at the last stretch reached, the run as it stood there) */
       rgLostNine: 'They cannot go on.', rgLostFaint: 'You could not go on.', rgLostRyan: 'It has him.',
-      /* under the tree (the plan's 9.3.4): its hold on Ryan, and its hair along the ground */
+      /* under the tree (the plan's 9.3.4): its hold on Ryan, and its smoke crawling along the ground */
       /* ending A's walk out, played (c_yfilm.js picEndA): its title, and its instructions for a finger and for keys */
       walkLabel: 'Keep your eyes down. Walk Ryan away.',
       walkPrompt: 'DON’T LOOK BACK',
