@@ -129,7 +129,17 @@
       /* (build 78's D: Mei Ling's smile, her model's own face, between Lily's head and Ryan's the morning after the night that
          went wrong: the ones behind stand behind the two who matter, Mei Ling behind Ryan, Rose behind Lily, Benny at the frame) */
       door:   { lily: [HX - 3.97, -2.86, 0.05], ryan: [HX - 3.62, -3.06, -0.08], rose: [HX - 4.05, -3.5, 0.2], meiling: [HX - 3.6, -3.95, 0.1], benny: [HX - 3.4, -3.8, -0.2] },
-      inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.05, -1.4, 0.9], meiling: [HX - 4.1, -0.9, 1.2], benny: [HX - 2.6, -1.6, 0.2] },
+      /* (build 102's D, photographed on a phone: Mei Ling's way to her place ran 6 cm from Auntie Rose standing in hers, as it
+         had since the straight lines: the two places swapped, so the last in stops short of the one before her) */
+      inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.1, -0.9, 1.2], meiling: [HX - 4.05, -1.4, 0.9], benny: [HX - 2.6, -1.6, 0.2] },
+      /* (and Uncle Benny's, from the doorway's middle to his place past Ryan, ran 12 cm from Ryan standing in his: round behind
+         him now, along the wall, 0.33 m from his middle) */
+      via:    { benny: [[HX - 3.3, -2.36], [HX - 2.62, -2.18]] },
+      /* where each goes as they leave: along the corridor to the right of his door, out of the doorway's sight from the room's
+         corner (the shot that watches them go looks left through the opening). Each went 0.6 m back from where it had stood
+         at the door, and in B Auntie Rose, last out, walked through Auntie Lily standing there (8 cm), as she had since the
+         straight lines */
+      out:    { lily: [HX - 2.55, -3.35], ryan: [HX - 3.15, -3.5], rose: [HX - 3.7, -3.65] },
       watch:  { lily: [HX + 0.55, 2.05, -0.15], rose: [HX - 0.6, 1.95, 0.2], meiling: [HX + 1.4, 1.9, -0.5], benny: [HX - 1.3, 1.8, 0.4] },
       stool:  [HX - 0.25, 3.42, Math.PI / 2]
     };
@@ -221,8 +231,8 @@
        opening's front, inside its jambs (x HX-3.9..-3.7, z -2.95), through its middle (HX-3.8, -2.25), then to his place;
        one after another, the nearest the door first, 0.8 s apart, at a walk (0.9 m/s on average); and out the same way) */
     const DOORIN = [HX - 3.8, -2.25], doorOut = (x, z) => [Math.max(HX - 3.9, Math.min(HX - 3.7, x)), Math.max(z, -2.95)];
-    const pathIn = (n) => { const a = MORNAT.door[n], b = MORNAT.inside[n]; return [[a[0], a[1]], doorOut(a[0], a[1]), DOORIN, [b[0], b[1]]]; };
-    const pathOut = (n) => { const a = MORNAT.inside[n], q = MORNAT.door[n], e = [q[0], q[1] - 0.6]; return [[a[0], a[1]], DOORIN, doorOut(e[0], -3), e]; };
+    const pathIn = (n) => { const a = MORNAT.door[n], b = MORNAT.inside[n]; return [[a[0], a[1]], doorOut(a[0], a[1]), DOORIN, ...(MORNAT.via[n] || []), [b[0], b[1]]]; };
+    const pathOut = (n) => { const a = MORNAT.inside[n], q = MORNAT.door[n], e = MORNAT.out[n] || [q[0], q[1] - 0.6]; return [[a[0], a[1]], ...(MORNAT.via[n] || []).slice().reverse(), DOORIN, doorOut(e[0], -3), e]; };
     const pathLen = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
     /* the order they go in: the nearest the opening first, so nobody walks through another still standing */
     const doorOrder = (names) => names.slice().sort((x, y) => pathLen(pathIn(x).slice(0, 2)) - pathLen(pathIn(y).slice(0, 2)));
@@ -270,7 +280,7 @@
         if (n === 'ryan' && onBalc) { const S = MORNAT.stool; standF(P, S[0], S[1], S[2], t, (ROLES.ryan.use && ROLES.ryan.use.sit) || 'Chair_Sit_Idle_M'); if (P.group) P.group.position.y = -0.05; return; }
         if (onBalc && MORNAT.watch[n]) { const q = MORNAT.watch[n]; standF(P, q[0], q[1], q[2], t + i * 0.3); return; }
         if (t >= later && k !== 'D') { /* (later: they go out of the door, the first in the first out) */ const a = MORNAT.inside[n], po = pathOut(n), t0 = later + 0.6 + DOOR_GAP * j;
-          if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4); else walkPathF(P, po, t0, t0 + Math.max(1.6, pathLen(po) / DOOR_V), t, Math.PI, a[2]); return; }
+          if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4); else walkPathF(P, po, t0, t0 + Math.max(1.6, pathLen(po) / DOOR_V), t, Math.PI / 2, a[2]); return; }
         const a = MORNAT.door[n], b = MORNAT.inside[n], pi = pathIn(n), t0 = tIn + DOOR_GAP * j;
         if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4);
         else walkPathF(P, pi, t0, t0 + Math.max(1.6, pathLen(pi) / DOOR_V), t, b[2], a[2]); });
