@@ -10603,8 +10603,29 @@ What the baseline contains, by release:
   -23.0 (the opening -29.5: its people talk almost its whole length; the music reaches -17 where they pause). Booted on a
   phone, 0 errors. Lesson: the mix is a check of its own, run before a chapter goes live, not after; a short line that
   begins at once loses its first word under music the duck has not yet brought down.
+- **v32.0 build 101** (16 Dec 2026, deploy `6b221fb8430f54c4b131fb4f`, verified 822/822). His R65 to R70, from his phone on
+  the live chapter, in one build. R65: in the next morning's films the group walked straight from the corridor to their
+  places in the room, and Ryan's line (with Uncle Benny's and Auntie Rose's) went through the wall beside the door; now each
+  walks a path through the doorway's middle, one after another, the nearest the door first (c_ymorning.js walkPathF:
+  eased over its whole length, its heading through a 0.3 m chord so a corner is a turn), and the door shuts on the cut to
+  the glass, not inside the shot that watches them go. Ryan's seated hands sink into his thighs in Meshy's own sitting take
+  (11 to 12 cm, and no code bends a hand outside episode 5 chapter 3): the two shots that showed his lap were fitted to the
+  take (the balcony from his own eye height on a longer lens, the Brother's look a longer lens aimed above his head). R66:
+  seven of the nine stood in one hands-behind take; three keep it, five stand with their arms down, Jason looks about him.
+  R67: the roadside cabinet's faces all turned inward, so a player looked through its doors at the inside of its back:
+  closed rounded boxes now, the doors' picture on the path side. R68: THE ENGINE'S NINETIETH SEAM, `render.far` (main.js
+  farFor; 160 when a chapter declares none, the fixture proves both): the road is 305 m long and the lens drew 160, so the
+  far bands of trees and the hawker centre were cut by a far plane that moved with him; this chapter's lens draws 400 m.
+  R69: the line walked no faster than its walks' own paces (1.09 to 1.26 m/s) behind a player walking 2.55; each now keeps
+  up with HIM, its top speed his leading speed eased over 0.4 s, its walk played up to 2.4 times as fast so its feet keep to
+  the ground. R70: the game's instructions, 86 words in four points, are 55 (the input is the device's own line under them).
+  Sheet v178. Lesson: a narrower lens moves the subject toward the frame's edge on a phone's narrow picture; an aim placed
+  past the subject for a wide lens must be brought back onto him when the lens is narrowed (build 101's balcony put Ryan
+  half out of a phone's frame).
 
 ## The sheet, version by version
+
+**v178, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v178.xlsx`, sha256 f87c6980...28b97adf96; id `1lTkRFzZkftEIvZWrR3vCqQDzL8ksO6fkKgh2sOFMqb8`): made by `textsync export` from the tree of episode 5 chapter 4's build 101 (commit db377636). Against v177, exactly the rows changed: EPISODE 5 `e5c4.words.rgBrief` (R70: the game's instructions, four short points); VOICE LINES `voice.zv54A10` (its length, 1.02 s: build 100's 0.15 s of quiet before "I know."). v177 checked first: created 02:43:48.0, modified 02:43:49.1 (the conversion itself), no edit of his to carry over. 16,416 cells read back in one call (`tools/sheetgrid.py`), mismatched 0 (`tools/sheetcmp.py`).
 
 **v177, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v177.xlsx`, sha256 0376199b...8ee17e04; id `1gDEO5VTV_hQPkjHCJCmSGhL9vZb_t-cyMEEEeliWZBs`): made by `textsync export` from the tree of episode 5 chapter 4's build 99, the build that went live at his R64 (commit d4ed4114). v174 to v176 were made during episode 5 chapter 3's run and never published, so against v173, the last published, row by row: EPISODE 5 86 rows added (episode 5 chapter 4's 77: its title, card, brief, question, the lesson card *amanasikāra*, its orders, the golden-breath game's words, the tree fight's, the four answers with their ranks, stats and teachings; episode 5 chapter 3's 9 of its later builds: BACK AWAY's new words and its loss card) and 5 changed (episode 5 chapter 3: BACK AWAY's briefing in its three forms, `e5c3.B.teach`, `e5c3.D.teach`); VOICE LINES 384 added (episode 5 chapter 4's 351, every voiced line of the chapter; episode 5 chapter 3's 33: his lines through BACK AWAY, his room line, the new lines of endings B, C and D), 21 changed (episode 5 chapter 3: Desmond's lines said again on eleven_v4, Auntie Lily's three in ending B, two of Zavier's) and 5 gone (episode 5 chapter 3's lines its endings no longer say: `voice.ds53A3`, `zv53B1`, `ds53D2`, `ds53D3`, `ly53D1`); every other tab the same. v173 checked first: created 16:01:18.655, modified 16:01:20.110 (the conversion itself), no edit of his to carry over. Read back in one call (get_spreadsheet, every tab), turned by `tools/sheetgrid.py`, 16,416 cells compared by `tools/sheetcmp.py`, mismatched 0.
 

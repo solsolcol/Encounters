@@ -172,8 +172,9 @@
       /* (R65, 16 Dec 2026: "Ryan's hands also clips through his thighs when seated down". His sitting take is Meshy's own and
          sinks both hands 11 to 12 cm into his thighs (people/RECORD.md), and no code bends a hand (R35 to R37 of episode 5
          chapter 1): the shot is fitted to the take (R17). From his seated eye's height, a longer lens on his face and
-         shoulders with the city behind: the frame's foot 4 degrees above his hands on a phone, 7 on a desktop) */
-      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.25, S[1] - 0.6], [S[0] - 0.1, 1.05, S[1] + 0.45], { cut: true, fp: 38, fd: 32 }));
+         shoulders with the city behind, aimed at his face (build 101's aim, past him toward the city, put him half out of a
+         phone's frame at its right edge): the frame's foot 5 degrees above his hands on a phone, 8 on a desktop) */
+      keys.push(keyAt(T.balcony, 'balcony', [S[0] + 1.3, 1.25, S[1] - 0.6], [S[0] - 0.02, 1.1, S[1] + 0.08], { cut: true, fp: 38, fd: 32 }));
       /* THE POUR IS HIS OWN, through his eyes: standing over Ryan at his left front and looking down on his head, the dipper
          in front of him (no hand: R17, a thing held may float as it is held), the water out of its lip onto Ryan's crown */
       /* (build 74's picture: from 0.4 m the vessel filled the frame and his head was a sliver at its corner. A step back, the bowl
