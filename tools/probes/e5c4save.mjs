@@ -70,8 +70,11 @@ const CASES = [
 ];
 let n = 0;
 const ONLY = process.env.ONLY ? process.env.ONLY.split(';') : null;
+/* (CASES=... runs only those Continues and still the rest: a run a restart cut short is taken up where it stopped) */
+const CASEONLY = process.env.CASES ? process.env.CASES.split(';') : null;
 for (const [ph, want] of CASES) {
   if (ONLY && !ONLY.includes(ph)) continue;
+  if (CASEONLY && !CASEONLY.includes(ph)) continue;
   const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c4'; s.phase = ph;
   await continueFrom(s);
   if (/^(back:st|tree)/.test(ph)) await railsLive();
