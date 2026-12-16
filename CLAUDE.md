@@ -2076,7 +2076,11 @@ the same day (deploy `6b221fb8430f54c4b131fb4f`): his R65 to R70 (the morning's 
 seated shots above his hands; the stances varied; the roadside cabinet closed; the lens drawing 400 m, the engine's
 ninetieth seam `render.far`; the line keeping up with his walk; the game's instructions shorter). Build 102 live the same day
 (deploy `6b22275bccafc6a13623098f`): the balcony aimed at Ryan's face, the line easing to a stop. Build 103 live the same day
-(deploy `6b222b8ada3939fb36b64976`): the morning's walks clear of each other. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+(deploy `6b222b8ada3939fb36b64976`): the morning's walks clear of each other. Builds 104 to 109 live the same day (build 109's deploy
+`6b22d951bd08cc61c8f97ecc`): his R77 to R97 (the group's brisk walk, Spirit Vision's own sounds, EYES DOWN and CHANT ALOUD
+beside it at the foot, the endings' fixes, the village end and the car park filled, the walk in's music, and his five picks
+for the way back: every clear hits hard with each ghost's own end and scream, a miss and a hit's side shown, tearing free
+from a grab, the streak shown, a results card with the best rank kept); each in the tracker's CP10.5 to CP10.9. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
 milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
 of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
 every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
@@ -2087,9 +2091,12 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v178, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v178.xlsx`: v177 with build 101's two rows,
-  the game's shorter instructions and one voice line's length; 16,416 cells read back, 0 mismatched). The link to give
-  Chad: https://docs.google.com/spreadsheets/d/1lTkRFzZkftEIvZWrR3vCqQDzL8ksO6fkKgh2sOFMqb8/edit
+- **THE SHEET IS v179, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v179.xlsx`: v178 with build 109's nineteen
+  EPISODE 5 rows, the way back's new words (R97); 16,473 cells read back, 0 mismatched). The link to give
+  Chad: https://docs.google.com/spreadsheets/d/1jpNebD46QJGEgk4pqdzqZmrdSu1oO5GzzS4WvW-RLOQ/edit
+  v178 before it (`masters/v32.0/masterz-text-v178.xlsx`: v177 with build 101's two rows,
+  the game's shorter instructions and one voice line's length; 16,416 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1lTkRFzZkftEIvZWrR3vCqQDzL8ksO6fkKgh2sOFMqb8/edit
   v177 before it (`masters/v32.0/masterz-text-v177.xlsx`: v173 with episode 5 chapter 4's
   77 EPISODE 5 rows and 351 VOICE LINES rows, and episode 5 chapter 3's later builds (9 rows added and 5 changed in
   EPISODE 5; 33 voice lines added, 21 changed, 5 gone); v174 to v176 were never published; made from the tree of
