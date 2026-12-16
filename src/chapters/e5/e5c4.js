@@ -11580,7 +11580,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const B of BURSTS) { B.sp.visible = false; B.sp.material.opacity = 0; }
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
       chantBtn(); RG.on = false; RG.boss = false; RG.mirror = false;
-      book('turn'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark();
+      /* (F1 again: the run was held at the tree fight's start and never let go, so the decision and every ending saved as that
+         start: a tab closed at the choice came back under the tree, the fight to fight again. Let go as the fight is won) */
+      book('turn'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []);
+      if (kit && kit.losePoint) kit.losePoint(null);
+      saveMark();
       turnBegin();
     }
     /* put back whole (a restart, a Continue, another phase): nothing of the fight left drawn, Ryan on the ground */
@@ -11662,7 +11666,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
                     cam: () => [+RG.cy.x.toFixed(3), +RG.cp.x.toFixed(3), +RG.cz.x.toFixed(3)], RB, BN,
                     /* (R41: a kind's look changed while the game stands, so each number is set from pictures at several strengths) */
                     spirit(kind, o) { const Q = SPIRIT[kind]; if (!Q) return Object.keys(SPIRIT); if (o) { Object.assign(Q, o); spiritKind(kind); } const out = {}; for (const k in Q) if (k !== 'U') out[k] = Q[k]; return out; }, plan: () => RG.plan.map(w => [w.st, +w.s.toFixed(1), w.name, w.side]),
-                    eyes(down) { RG.held = !!down; RG.downK = down ? 1 : 0; return RG.downK; }, people: () => ({ SOLDIERS, PONTI, LADY, POCONGS }), RW, RG };
+                    eyes(down) { RG.held = !!down; RG.downK = down ? 1 : 0; return RG.downK; }, people: () => ({ SOLDIERS, PONTI, LADY, POCONGS }), RW, RG,
+                    /* (the code read's F1, proved by the real path: the fight under way WON at once, so a probe can read what is
+                       saved after it: tools/probes/e5c4save.mjs) */
+                    win() { if (RB.on) { bossEnd(); return 'tree'; } if (RG.on && !RG.ended && !RG.failed) { rgEnd(); return 'back'; } return null; } };
     /* THE GAME BEGUN: at the stretch the mark names (a Continue, a Retry: `st2,bk1` is the third stretch with one of the
        nine stopped; none: the stair's foot), the lamps as that stretch finds them, the nine behind him. Before the
        first stretch its instructions, with START (every minigame gives its instructions first: v8.7); the rails open
@@ -11716,7 +11723,11 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const run = play.run; play.busy = true;
       sfx54('u54mrank', 0.8, 0);                              // (the way back done: one firm chord under his line)
       say('zv54b9');
-      andThen(() => { if (!live(run)) return; book('tree'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []); saveMark(); folOff();
+      /* (the code read of M9, F1: the run was held at the way back's last stretch and never let go, so every save after it was
+         that stretch: a tab closed in the turn's film came back on the road. Let go here, as e4c4's and e5c3's fights are) */
+      andThen(() => { if (!live(run)) return; book('tree'); play.found = new Set(RG.broken > 0 ? ['bk' + Math.min(3, RG.broken)] : []);
+        if (kit && kit.losePoint) kit.losePoint(null);
+        saveMark(); folOff();
         film('turn', () => bossBegin(), { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c4')) }); });
     }
     function railsStop() {
