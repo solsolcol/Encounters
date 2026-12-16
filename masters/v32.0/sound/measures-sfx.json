@@ -1392,5 +1392,60 @@
   "voice": 1.0,
   "sub120": 0.0,
   "words": ""
+ },
+ "u54pour_a": {
+  "len": 4.56,
+  "asked": 4.6,
+  "peak": -19.2,
+  "level": -46.5,
+  "loud": -34.3,
+  "silent": 0.48,
+  "first": 0.4,
+  "last": 4.0,
+  "phone": 0.98,
+  "voice": 0.81,
+  "sub120": 0.01,
+  "median": -46.3,
+  "swing": 17.1,
+  "holes": [
+   3
+  ],
+  "words": ""
+ },
+ "u54pour_b": {
+  "len": 4.56,
+  "asked": 4.6,
+  "peak": -19.6,
+  "level": -46.0,
+  "loud": -36.7,
+  "silent": 0.31,
+  "first": 0.2,
+  "last": 4.3,
+  "phone": 0.97,
+  "voice": 0.7,
+  "sub120": 0.03,
+  "median": -44.9,
+  "swing": 15.0,
+  "holes": [
+   3
+  ],
+  "words": ""
+ },
+ "u54pour_c": {
+  "len": 4.56,
+  "asked": 4.6,
+  "peak": -24.0,
+  "level": -45.4,
+  "loud": -37.2,
+  "silent": 0.31,
+  "first": 0.2,
+  "last": 4.35,
+  "phone": 0.96,
+  "voice": 0.87,
+  "sub120": 0.03,
+  "median": -45.9,
+  "swing": 17.2,
+  "holes": [],
+  "words": ""
  }
 }

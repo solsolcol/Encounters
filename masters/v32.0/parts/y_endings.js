@@ -92,6 +92,9 @@
       if (k === 'C') { api.sfx(0.2, 'u54mendC', 0.9); api.sfx(53.0, 'u54mheld', 0.7); api.sfxFade(T.morning + 1.0, T.morning + 2.3, 'u54mheld'); }
       if (k === 'D') { api.sfx(0.2, 'u54mendD', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendD'); }
       api.sfx(T.morning - 0.6, 'u54mmorn', 0.85); api.sfxFade(T.black, T.end - 0.2, 'u54mmorn');
+      /* (R102) the holy water heard as it is poured over Ryan's head on the balcony, in every ending: the pour, its splash off him
+         and the drips, from the moment the stream begins (c_ymorning.js morningPour: POUR.at into the balcony's beat) */
+      { const tp = T.balcony + api.stage.films.pourAt() - 0.05; api.sfx(tp, 'u54pour', 0.8); }   // (its time held in a name first: the warm scan reads only a cue whose time has no call in it)
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
       fade(T.black, T.end - 0.2, 0, 1);

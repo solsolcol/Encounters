@@ -153,12 +153,58 @@
         keyAt(T.wall, 'wall', eye, wall, { fp: 56, fd: 46 }),
         keyAt(T.group, 'group', eye, grp, { fp: 64, fd: 54 })
       ];
-      for (const n of SAID.fence) { if (T[n] == null || T[n] < T.group) continue; const w = WHO_KEY[LINES[n][0]];
+      for (const n of SAID.fence) { if (T[n] == null || T[n] < T.group || (T.back != null && T[n] >= T.back)) continue; const w = WHO_KEY[LINES[n][0]];
         keys.push(keyAt(T[n] + 0.35, 'to ' + (w || 'group'), eye, w ? headOf(FENCE.at[w]) : grp, { fp: 62, fd: 52 })); }
+      /* (R101) THE PREMONITION, his own: from the group he looks back at the buildings alone ("Something made me look back"),
+         his sight opens on them at T.vision and the red smoke stands along every edge of them; on "From the ground to the roof"
+         his eyes go down to the main block's foot and climb it to the ridge; on "Too many of them to count" they open out
+         over all three blocks; at T.home his sight shuts and he turns to the road (the 'hand' key) */
+      const PA = premAims(eye);
+      if (T.back != null && PA) {
+        const L6 = T.zv54f6 != null ? T.zv54f6 : T.vision + 1.2;
+        keys.push(keyAt(T.back, 'group', eye, grp, { fp: 62, fd: 52 }));
+        keys.push(keyAt(T.back + 2.4, 'the buildings', eye, PA.mid, { fp: 60, fd: 52 }));
+        keys.push(keyAt(T.vision + 0.6, 'the buildings', eye, PA.mid, { fp: 58, fd: 50 }));
+        keys.push(keyAt(L6 + 2.0, 'the foot', eye, PA.base, { fp: 58, fd: 50 }));
+        keys.push(keyAt(L6 + 3.9, 'the roof', eye, PA.roof, { fp: 54, fd: 47 }));
+        keys.push(keyAt(T.home, 'all of it', eye, PA.all, { fp: 64, fd: PA.fdAll }));
+      }
       keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72 }));
       keys.sort((a, b) => a.t - b.t);
-      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); });
+      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
     }
+    /* (R101) where his eyes go on the buildings, from their outline (b_yhill.js HILL54.sil: the main block's points first, then
+       the wing's, then the slab's): the main block's middle, its foot and its ridge; the middle of all three, as his eye sees
+       them (the middle of the angles they span), and the desktop lens that holds all three with a margin; VR the wave's reach
+       (the furthest point and four metres) */
+    function premAims(eye) {
+      const S = HILL54.sil; if (!S || !S.length) return null;
+      const nM = HILL54.silMain || S.length, M = S.slice(0, nM);
+      const mx = M.reduce((a, p) => a + p[0], 0) / M.length, mz = M.reduce((a, p) => a + p[2], 0) / M.length;
+      const ys = M.map(p => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const yaw = (p) => Math.atan2(p[0] - eye[0], p[2] - eye[2]), pit = (p) => Math.atan2(p[1] - eye[1], Math.hypot(p[0] - eye[0], p[2] - eye[2]));
+      const y0w = yaw([mx, 0, mz]), wrap = (a) => { while (a - y0w > Math.PI) a -= 2 * Math.PI; while (a - y0w < -Math.PI) a += 2 * Math.PI; return a; };
+      const Y = S.map(p => wrap(yaw(p))), Pt = S.map(pit);
+      const yA = (Math.min(...Y) + Math.max(...Y)) / 2, pA = (Math.min(...Pt) + Math.max(...Pt)) / 2, H = Math.max(...Y) - Math.min(...Y), V = Math.max(...Pt) - Math.min(...Pt);
+      const at = (yw, pt, d) => [eye[0] + Math.sin(yw) * Math.cos(pt) * d, eye[1] + Math.sin(pt) * d, eye[2] + Math.cos(yw) * Math.cos(pt) * d];
+      const deg = 180 / Math.PI, fdAll = Math.max(40, Math.min(74, Math.max(V * 1.3 * deg, 2 * Math.atan(Math.tan(H * 0.56) / 1.78) * deg)));
+      const VR = Math.max(...S.map(p => Math.hypot(p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]))) + 4;
+      return { mid: [mx, (y0 + y1) / 2, mz], base: [mx, y0 + (y1 - y0) * 0.15, mz], roof: [mx, y1, mz], all: at(yA, pA, 50), fdAll, VR, H: H * deg, V: V * deg };
+    }
+    /* his sight held open on the buildings by the film's clock (episode 4 chapter 4's visionAt): out from his eyes over 1.6 s
+       from T.vision (the engine's own curve), wide until T.home, back over 0.9 s; the red smoke (c_zsight.js PREM) laid on it.
+       Before T.vision nothing of it is touched, so the film up to there is the film it was; the end gives his sight back */
+    const PRM = { held: false };
+    function premF(t, T, VR) {
+      if (!kit || !kit.vision || T.vision == null || T.home == null) return;
+      if (t < T.vision - 0.05 && !PRM.held) return;
+      PRM.held = true;
+      const t0 = T.vision, t1 = T.home, out = 1.6, back = 0.9, cu = (u) => 0.30 * u + 0.70 * u * u * u;
+      const r = t < t0 ? 0 : t < t0 + out ? VR * cu((t - t0) / out) : t < t1 ? VR : t < t1 + back ? VR * cu(1 - (t - t1) / back) : 0;
+      kit.vision({ r, moving: r > 0 && (t < t0 + out || t >= t1) });
+      premFrame54(t, r, 1);
+    }
+    function premOff() { if (PRM.held && kit && kit.vision) kit.vision(null); PRM.held = false; premFrame54(0, 0, 0); }
 
     /* ================================================================ F2 · THE TURN (the plan's 8; its clock TN54 is
        z_tail.js's): his eyes turn back down the path. Ryan stands alone at the lamp's edge, his face lifted, lit orange down
@@ -820,5 +866,6 @@
       end: picEnd, walkA: { opts: walkAOpts, done: walkADone, state: () => Object.assign({}, WLK, { T: null }) },
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
-      people: () => people, shot: () => F1.shot
+      people: () => people, shot: () => F1.shot,
+      pourAt: () => POUR.at                                    // (R102: when the stream begins in the balcony's beat, for the endings' pour sound)
     };

@@ -36,9 +36,12 @@
      foot, turned back toward the village */
   const FN54 = (() => {
     const T = tl(0.4, [['@stair'], [1.6], ['@top'], [2.4], ['@wall'], [2.2], ['@group'], [0.8], ['js54f1', 0.4], ['rs54f1', 0.4], ['bn54f1', 0.5], ['ml54f1', 0.4],
-                       ['zv54f1', 0.6], ['js54f2', 0.3], ['ly54f1', 0.3], ['zv54f2', 0.8], ['zv54f3', 0.8], ['js54f3', 0.3], ['ds54f1', 0.5], ['zv54f4', 0.8], ['@stop']]);
+                       ['zv54f1', 0.6], ['js54f2', 0.3], ['ly54f1', 0.3], ['zv54f2', 0.8], ['zv54f3', 0.8], ['js54f3', 0.3], ['ds54f1', 0.5], ['zv54f4', 0.8],
+                       ['@back'], [0.9], ['zv54f5', 0.2], ['@vision'], [1.2], ['zv54f6', 0.6], ['@home'], [0.5], ['zv54f7', 0.5], ['@stop']]);
     /* (the plan's order: Jason, Auntie Rose, Uncle Benny, Mei Ling, his "We stop here", Jason's call, Auntie Lily, his answer,
-       his thought, Jason, Desmond, his last line) */
+       his thought, Jason, Desmond, his last line; then R101's premonition: he looks back at the buildings alone, "Something made
+       me look back. I opened my sight.", his sight opens on them (T.vision), "Red smoke, all over the building...", it shuts
+       as he turns to the road (T.home), "Walk faster. Don't stop for anything.": the way back's game begins where it ends) */
     T.end = T.stop + 0.3;
     return T;
   })();
@@ -54,6 +57,11 @@
        seconds as play takes him at the stair's foot, where the way back's score comes in under its own instructions */
     api.sfx(0.1, 'u54mfence', 0.9);
     api.sfxFade(T.end - 1.8, T.end, 'u54mfence');
+    /* (R101) his sight opening on the buildings and shutting as he turns away (Spirit Vision's own sounds, as in play; its bed and
+       music come up with it by themselves), and the far thing's hit landing as the wave reaches the hospital (0.9 s into its 1.6) */
+    api.sfx(T.vision, 'u54vison', 0.85);
+    api.sfx(T.vision + 0.9 - 0.53, 'u54far', 0.9);
+    api.sfx(T.home, 'u54visoff', 0.75);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

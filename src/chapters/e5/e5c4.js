@@ -85,11 +85,11 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 351 of 360 MEASURED from their takes; the other 9 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 360 of 360 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv54o1': 4.57, 'zv54o2': 1.37, 'zv54o3': 3.53, 'zv54o4': 7.77, 'zv54i1': 3.21, 'zv54i2': 1.37, 'zv54i3': 7.05,
     'zv54i4': 2.41, 'zv54i5': 3.85, 'zv54i6': 3.61, 'zv54i7': 3.93, 'zv54i8': 8.09, 'zv54i9': 2.17, 'zv54i10': 1.85,
-    'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54f5': 3.91, 'zv54f6': 7.83, 'zv54f7': 2.61,
+    'zv54f1': 2.57, 'zv54f2': 5.45, 'zv54f3': 3.93, 'zv54f4': 2.81, 'zv54f5': 3.53, 'zv54f6': 5.85, 'zv54f7': 2.41,
     'zv54b9': 5.29, 'zv54t1': 5.45, 'zv54A': 4.41, 'zv54B': 3.77, 'zv54C': 3.77, 'zv54D': 3.53, 'zv54A1': 1.85,
     'zv54A2': 2.97, 'zv54A3': 1.37, 'zv54A4': 10.17, 'zv54A5': 7.05, 'zv54A6': 4.41, 'zv54A7': 3.21, 'zv54A8': 4.73,
     'zv54A9': 5.69, 'zv54A10': 1.02, 'zv54A11': 2.33, 'zv54A12': 6.55, 'zv54A13': 9.93, 'zv54A14': 9.37,
@@ -113,12 +113,12 @@
     'zv54g79': 3.21, 'zv54g80': 2.41, 'zv54g81': 1.61, 'zv54g82': 1.45, 'zv54g83': 2.89, 'zv54g84': 3.21,
     'zv54g85': 3.21, 'zv54g86': 3.37, 'zv54g87': 2.81, 'zv54g88': 1.85, 'zv54g89': 2.33, 'zv54g90': 1.21,
     'zv54g91': 4.41, 'zv54g92': 4.17, 'zv54g93': 5.53, 'zv54g94': 4.01, 'zv54g95': 5.37, 'zv54g96': 3.69,
-    'zv54g97': 6.01, 'zv54g98': 5.37, 'zv54g99': 4.81, 'zv54g100': 5.37, 'zv54g101': 3.04, 'zv54g102': 1.74,
-    'zv54g103': 4.35, 'zv54x1': 2.65, 'zv54x2': 6.05, 'zv54x3': 1.13, 'zv54x4': 1.53, 'zv54x5': 1.85,
+    'zv54g97': 6.01, 'zv54g98': 5.37, 'zv54g99': 4.81, 'zv54g100': 5.37, 'zv54g101': 2.49, 'zv54g102': 1.61,
+    'zv54g103': 3.45, 'zv54x1': 2.65, 'zv54x2': 6.05, 'zv54x3': 1.13, 'zv54x4': 1.53, 'zv54x5': 1.85,
     'zv54x6': 1.45, 'zv54x7': 2.49, 'zv54x8': 2.57, 'zv54x9': 1.45, 'zv54x10': 2.97, 'zv54x11': 3.13,
     'zv54x12': 2.97, 'zv54x13': 1.53, 'zv54x14': 3.05, 'zv54u1': 1.69, 'zv54u2': 1.21, 'zv54u3': 1.13,
-    'zv54u4': 2.09, 'zv54u5': 1.45, 'zv54u6': 0.81, 'zv54u7': 2.73, 'zv54u8': 2.25, 'zv54u9': 0.43, 'zv54u10': 0.87,
-    'zv54u11': 0.43,
+    'zv54u4': 2.09, 'zv54u5': 1.45, 'zv54u6': 0.81, 'zv54u7': 2.73, 'zv54u8': 2.25, 'zv54u9': 1.69, 'zv54u10': 2.41,
+    'zv54u11': 1.37,
     /* Ryan */
     'ry54o1': 2.57, 'ry54o2': 1.67, 'ry54i1': 2.5, 'ry54t1': 3.26, 'ry54A1': 1.44, 'ry54A2': 2.91, 'ry54A3': 1.65,
     'ry54A4': 4.17, 'ry54A5': 1.27, 'ry54A6': 2.92, 'ry54A7': 1.56, 'ry54B1': 1.29, 'ry54C1': 4.48, 'ry54C2': 6.41,
@@ -608,7 +608,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv54o1', 'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'zv54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3', 'ly54o3', 'js54o4', 'zv54o3', 'zv54o4', 'ds54o2', 'ly54o4', 'ry54o2', 'zv54i1', 'rs54i1', 'ds54i1', 'bn54i1', 'zv54i2', 'zv54i3', 'ry54i1', 'zv54i4', 'ds54i2', 'zv54i5', 'zv54i6', 'js54i1', 'ly54i1', 'ml54i1', 'zv54i7', 'rs54i2', 'zv54i8', 'zv54i9', 'zv54i10', 'js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'zv54f1', 'js54f2', 'ly54f1', 'zv54f2', 'zv54f3', 'js54f3', 'ds54f1', 'zv54f4', 'zv54b9', 'ry54t1', 'zv54t1', 'zv54A', 'zv54B', 'zv54C', 'zv54D', 'zv54A1', 'ry54A1', 'zv54A2', 'ds54A1', 'js54A1', 'zv54A3', 'zv54A4', 'ly54A1', 'ry54A2', 'zv54A5', 'zv54A6', 'ly54A2', 'zv54A7', 'ry54A3', 'zv54A8', 'zv54A9', 'ry54A4', 'zv54A10', 'ry54A5', 'zv54A11', 'ry54A6', 'zv54A12', 'ry54A7', 'ly54A3', 'zv54A13', 'zv54A14', 'zv54B1', 'ry54B1', 'zv54B2', 'rs54B1', 'ml54B1', 'js54B1', 'zv54B3', 'zv54B4', 'rs54B2', 'bn54B1', 'zv54B5', 'ly54B1', 'rs54B3', 'zv54B6', 'ly54B2', 'zv54B7', 'zv54B8', 'zv54B9', 'zv54B10', 'zv54C1', 'ry54C1', 'js54C1', 'ly54C1', 'zv54C2', 'ry54C2', 'ry54C3', 'zv54C3', 'zv54C4', 'js54C2', 'ml54C1', 'rs54C1', 'zv54C5', 'ly54C2', 'zv54C6', 'zv54C7', 'ry54C4', 'zv54C8', 'zv54C9', 'zv54D1', 'js54D1', 'bn54D1', 'ry54D1', 'ry54D2', 'rs54D1', 'zv54D2', 'js54D2', 'zv54D3', 'ly54D1', 'zv54D4', 'ly54D2', 'zv54D5', 'zv54D6', 'ry54D3', 'zv54D7', 'zv54D8', 'zv54D9', 'zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'zv54x1', 'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11', 'zv54x12', 'zv54x13', 'zv54x14', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'js54x1', 'js54x2', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ly54x1', 'ly54x2', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'ds54x1', 'ds54x2', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'bn54x1', 'bn54x2', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'rs54x1', 'rs54x2', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1']);
+  const VOICED = new Set(['zv54o1', 'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'zv54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3', 'ly54o3', 'js54o4', 'zv54o3', 'zv54o4', 'ds54o2', 'ly54o4', 'ry54o2', 'zv54i1', 'rs54i1', 'ds54i1', 'bn54i1', 'zv54i2', 'zv54i3', 'ry54i1', 'zv54i4', 'ds54i2', 'zv54i5', 'zv54i6', 'js54i1', 'ly54i1', 'ml54i1', 'zv54i7', 'rs54i2', 'zv54i8', 'zv54i9', 'zv54i10', 'js54f1', 'rs54f1', 'bn54f1', 'ml54f1', 'zv54f1', 'js54f2', 'ly54f1', 'zv54f2', 'zv54f3', 'js54f3', 'ds54f1', 'zv54f4', 'zv54f5', 'zv54f6', 'zv54f7', 'zv54b9', 'ry54t1', 'zv54t1', 'zv54A', 'zv54B', 'zv54C', 'zv54D', 'zv54A1', 'ry54A1', 'zv54A2', 'ds54A1', 'js54A1', 'zv54A3', 'zv54A4', 'ly54A1', 'ry54A2', 'zv54A5', 'zv54A6', 'ly54A2', 'zv54A7', 'ry54A3', 'zv54A8', 'zv54A9', 'ry54A4', 'zv54A10', 'ry54A5', 'zv54A11', 'ry54A6', 'zv54A12', 'ry54A7', 'ly54A3', 'zv54A13', 'zv54A14', 'zv54B1', 'ry54B1', 'zv54B2', 'rs54B1', 'ml54B1', 'js54B1', 'zv54B3', 'zv54B4', 'rs54B2', 'bn54B1', 'zv54B5', 'ly54B1', 'rs54B3', 'zv54B6', 'ly54B2', 'zv54B7', 'zv54B8', 'zv54B9', 'zv54B10', 'zv54C1', 'ry54C1', 'js54C1', 'ly54C1', 'zv54C2', 'ry54C2', 'ry54C3', 'zv54C3', 'zv54C4', 'js54C2', 'ml54C1', 'rs54C1', 'zv54C5', 'ly54C2', 'zv54C6', 'zv54C7', 'ry54C4', 'zv54C8', 'zv54C9', 'zv54D1', 'js54D1', 'bn54D1', 'ry54D1', 'ry54D2', 'rs54D1', 'zv54D2', 'js54D2', 'zv54D3', 'ly54D1', 'zv54D4', 'ly54D2', 'zv54D5', 'zv54D6', 'ry54D3', 'zv54D7', 'zv54D8', 'zv54D9', 'zv54g1', 'zv54g2', 'zv54g3', 'zv54g4', 'zv54g5', 'zv54g6', 'zv54g7', 'zv54g8', 'zv54g9', 'zv54g10', 'zv54g11', 'zv54g12', 'zv54g13', 'zv54g14', 'zv54g15', 'zv54g16', 'zv54g17', 'zv54g18', 'zv54g19', 'zv54g20', 'zv54g21', 'zv54g22', 'zv54g23', 'zv54g24', 'zv54g25', 'zv54g26', 'zv54g27', 'zv54g28', 'zv54g29', 'zv54g30', 'zv54g31', 'zv54g32', 'zv54g33', 'zv54g34', 'zv54g35', 'zv54g36', 'zv54g37', 'zv54g38', 'zv54g39', 'zv54g40', 'zv54g41', 'zv54g42', 'zv54g43', 'zv54g44', 'zv54g45', 'zv54g46', 'zv54g47', 'zv54g48', 'zv54g49', 'zv54g50', 'zv54g51', 'zv54g52', 'zv54g53', 'zv54g54', 'zv54g55', 'zv54g56', 'zv54g57', 'zv54g58', 'zv54g59', 'zv54g60', 'zv54g61', 'zv54g62', 'zv54g63', 'zv54g64', 'zv54g65', 'zv54g66', 'zv54g67', 'zv54g68', 'zv54g69', 'zv54g70', 'zv54g71', 'zv54g72', 'zv54g73', 'zv54g74', 'zv54g75', 'zv54g76', 'zv54g77', 'zv54g78', 'zv54g79', 'zv54g80', 'zv54g81', 'zv54g82', 'zv54g83', 'zv54g84', 'zv54g85', 'zv54g86', 'zv54g87', 'zv54g88', 'zv54g89', 'zv54g90', 'zv54g91', 'zv54g92', 'zv54g93', 'zv54g94', 'zv54g95', 'zv54g96', 'zv54g97', 'zv54g98', 'zv54g99', 'zv54g100', 'zv54g101', 'zv54g102', 'zv54g103', 'zv54x1', 'zv54x2', 'zv54x3', 'zv54x4', 'zv54x5', 'zv54x6', 'zv54x7', 'zv54x8', 'zv54x9', 'zv54x10', 'zv54x11', 'zv54x12', 'zv54x13', 'zv54x14', 'js54g1', 'js54g2', 'js54g3', 'js54g4', 'js54g5', 'js54g6', 'js54g7', 'js54g8', 'js54x1', 'js54x2', 'ly54g1', 'ly54g2', 'ly54g3', 'ly54g4', 'ly54g5', 'ly54g6', 'ly54g7', 'ly54g8', 'ly54x1', 'ly54x2', 'ds54g1', 'ds54g2', 'ds54g3', 'ds54g4', 'ds54g5', 'ds54g6', 'ds54g7', 'ds54g8', 'ds54x1', 'ds54x2', 'bn54g1', 'bn54g2', 'bn54g3', 'bn54g4', 'bn54g5', 'bn54g6', 'bn54g7', 'bn54g8', 'bn54g9', 'bn54g10', 'bn54g11', 'bn54g12', 'bn54x1', 'bn54x2', 'rs54g1', 'rs54g2', 'rs54g3', 'rs54g4', 'rs54g5', 'rs54g6', 'rs54g7', 'rs54g8', 'rs54g9', 'rs54g10', 'rs54g11', 'rs54g12', 'rs54x1', 'rs54x2', 'ml54g1', 'ml54g2', 'ml54g3', 'ml54g4', 'ml54g5', 'ml54g6', 'ml54g7', 'ml54g8', 'ml54g9', 'ml54g10', 'ml54g11', 'ml54g12', 'ml54x1', 'ml54x2', 'ry54x1', 'ry54x2', 'ry54x3', 'ry54x4', 'ry54x5', 'ry54x6', 'ry54x7', 'ry54x8', 'zv54u1', 'zv54u2', 'zv54u3', 'zv54u4', 'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'zv54u9', 'zv54u10', 'zv54u11', 'ml54c1', 'ml54c2', 'bn54c1', 'bn54c2', 'rs54c1', 'rs54c2', 'js54c1', 'js54c2', 'ly54c1', 'ds54c1']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ry: "Ryan", js: "Jason", ly: "Auntie Lily", ds: "Desmond", bn: "Uncle Benny", rs: "Auntie Rose", ml: "Mei Ling" };
   /* LINES END */
@@ -912,7 +912,7 @@
   const U54_SOUNDS = [
     'u54blow', 'u54blowb', 'u54breath', 'u54clear', 'u54refill', 'u54eyesdn', 'u54eyesup', 'u54scare', 'u54cold',
     'u54seen', 'u54far', 'u54cleared', 'u54broke', 'u54cry', 'u54chantall', 'u54lampdie', 'u54creak', 'u54rustle',
-    'u54splash', 'u54knock', 'u54pochop', 'u54pocland', 'u54poctell', 'u54snap', 'u54march', 'u54whistle', 'u54pcry',
+    'u54splash', 'u54pour', 'u54knock', 'u54pochop', 'u54pocland', 'u54poctell', 'u54snap', 'u54march', 'u54whistle', 'u54pcry',
     'u54swoop', 'u54plaugh', 'u54lady', 'u54look', 'u54lookoff', 'u54tight', 'u54down', 'u54hair', 'u54burn',
     'u54broad', 'u54btree', 'u54bhill', 'u54bvillage', 'u54chant', 'u54mfpoc', 'u54mfsol', 'u54mflady', 'u54mlow', 'u54mstr',
     'u54mdrum', 'u54mchoir', 'u54mheld', 'u54mfpon', 'u54mtree1', 'u54mtree2', 'u54mchoice', 'u54mswell',
@@ -5989,6 +5989,21 @@
           quad(mRoofH, L3(u0, h, v0), L3(u1, h, v0), L3(u1, h, v1), L3(u0, h, v1));
           quad(mWhite, L3(u1 - 5, h, v0 + 0.3), L3(u1 - 1, h, v0 + 0.3), L3(u1 - 1, h + 3.2, v0 + 0.3), L3(u1 - 5, h + 3.2, v0 + 0.3));
           quad(mWhite, L3(u1 - 5, h, v0 + 4.3), L3(u1 - 5, h, v0 + 0.3), L3(u1 - 5, h + 3.2, v0 + 0.3), L3(u1 - 5, h + 3.2, v0 + 4.3)); }
+        /* (R101, 16 Dec 2026) THE BUILDINGS' OUTLINE, for the red smoke his sight shows round all of them as he looks back (c_yfilm.js
+           premonition): the main block's eave line and its two long sides, its ridge, the end's two corners; the wing's parapet and
+           far corner; the slab's roof line and its corners. World points, in order, nothing drawn here */
+        HILL54.sil = [];
+        { const add = (u, y, v) => HILL54.sil.push(L3(u, y, v));
+          for (let u = -W2 - OV; u <= W2 + OV + 0.01; u += 2.4) add(u, EV + 0.6, -OV);
+          for (let v = 2; v <= DEP; v += 4) { add(-W2 - OV, EV + 0.4, v); add(W2 + OV, EV + 0.4, v); }
+          for (let v = W2; v <= DEP - W2 + 0.01; v += 4) add(0, EV + RID + 0.5, v);
+          for (let y = 0.8; y <= EV; y += 2.6) { add(-W2 - 0.3, y, -0.5); add(W2 + 0.3, y, -0.5); }
+          HILL54.silMain = HILL54.sil.length;                     // (the main block's points end here; the wing's, below)
+          for (let u = -30; u <= -W2 - 1; u += 3) add(u, 8.6, 8);
+          for (let y = 1.2; y <= 7.6; y += 2.6) add(-30.3, y, 7.8);
+          HILL54.silWing = HILL54.sil.length;                     // (and the wing's here; the slab's after)
+          for (let u = 13; u <= 33.01; u += 3.3) add(u, 24.8, 44);
+          for (let y = 2.5; y <= 24; y += 4.3) { add(12.7, y, 43.8); add(33.3, y, 43.8); } }
         /* the forecourt's far wall of trees, and the big trees round the blocks (the road trees' own far bodies: nobody
            comes within 45 m of the hilltop) */
         quad(wallH, L3(-84, -3, 66), L3(84, -3, 66), L3(84, 23, 66), L3(-84, 23, 66), 0, 0);
@@ -9607,12 +9622,58 @@
         keyAt(T.wall, 'wall', eye, wall, { fp: 56, fd: 46 }),
         keyAt(T.group, 'group', eye, grp, { fp: 64, fd: 54 })
       ];
-      for (const n of SAID.fence) { if (T[n] == null || T[n] < T.group) continue; const w = WHO_KEY[LINES[n][0]];
+      for (const n of SAID.fence) { if (T[n] == null || T[n] < T.group || (T.back != null && T[n] >= T.back)) continue; const w = WHO_KEY[LINES[n][0]];
         keys.push(keyAt(T[n] + 0.35, 'to ' + (w || 'group'), eye, w ? headOf(FENCE.at[w]) : grp, { fp: 62, fd: 52 })); }
+      /* (R101) THE PREMONITION, his own: from the group he looks back at the buildings alone ("Something made me look back"),
+         his sight opens on them at T.vision and the red smoke stands along every edge of them; on "From the ground to the roof"
+         his eyes go down to the main block's foot and climb it to the ridge; on "Too many of them to count" they open out
+         over all three blocks; at T.home his sight shuts and he turns to the road (the 'hand' key) */
+      const PA = premAims(eye);
+      if (T.back != null && PA) {
+        const L6 = T.zv54f6 != null ? T.zv54f6 : T.vision + 1.2;
+        keys.push(keyAt(T.back, 'group', eye, grp, { fp: 62, fd: 52 }));
+        keys.push(keyAt(T.back + 2.4, 'the buildings', eye, PA.mid, { fp: 60, fd: 52 }));
+        keys.push(keyAt(T.vision + 0.6, 'the buildings', eye, PA.mid, { fp: 58, fd: 50 }));
+        keys.push(keyAt(L6 + 2.0, 'the foot', eye, PA.base, { fp: 58, fd: 50 }));
+        keys.push(keyAt(L6 + 3.9, 'the roof', eye, PA.roof, { fp: 54, fd: 47 }));
+        keys.push(keyAt(T.home, 'all of it', eye, PA.all, { fp: 64, fd: PA.fdAll }));
+      }
       keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72 }));
       keys.sort((a, b) => a.t - b.t);
-      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); });
+      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
     }
+    /* (R101) where his eyes go on the buildings, from their outline (b_yhill.js HILL54.sil: the main block's points first, then
+       the wing's, then the slab's): the main block's middle, its foot and its ridge; the middle of all three, as his eye sees
+       them (the middle of the angles they span), and the desktop lens that holds all three with a margin; VR the wave's reach
+       (the furthest point and four metres) */
+    function premAims(eye) {
+      const S = HILL54.sil; if (!S || !S.length) return null;
+      const nM = HILL54.silMain || S.length, M = S.slice(0, nM);
+      const mx = M.reduce((a, p) => a + p[0], 0) / M.length, mz = M.reduce((a, p) => a + p[2], 0) / M.length;
+      const ys = M.map(p => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const yaw = (p) => Math.atan2(p[0] - eye[0], p[2] - eye[2]), pit = (p) => Math.atan2(p[1] - eye[1], Math.hypot(p[0] - eye[0], p[2] - eye[2]));
+      const y0w = yaw([mx, 0, mz]), wrap = (a) => { while (a - y0w > Math.PI) a -= 2 * Math.PI; while (a - y0w < -Math.PI) a += 2 * Math.PI; return a; };
+      const Y = S.map(p => wrap(yaw(p))), Pt = S.map(pit);
+      const yA = (Math.min(...Y) + Math.max(...Y)) / 2, pA = (Math.min(...Pt) + Math.max(...Pt)) / 2, H = Math.max(...Y) - Math.min(...Y), V = Math.max(...Pt) - Math.min(...Pt);
+      const at = (yw, pt, d) => [eye[0] + Math.sin(yw) * Math.cos(pt) * d, eye[1] + Math.sin(pt) * d, eye[2] + Math.cos(yw) * Math.cos(pt) * d];
+      const deg = 180 / Math.PI, fdAll = Math.max(40, Math.min(74, Math.max(V * 1.3 * deg, 2 * Math.atan(Math.tan(H * 0.56) / 1.78) * deg)));
+      const VR = Math.max(...S.map(p => Math.hypot(p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]))) + 4;
+      return { mid: [mx, (y0 + y1) / 2, mz], base: [mx, y0 + (y1 - y0) * 0.15, mz], roof: [mx, y1, mz], all: at(yA, pA, 50), fdAll, VR, H: H * deg, V: V * deg };
+    }
+    /* his sight held open on the buildings by the film's clock (episode 4 chapter 4's visionAt): out from his eyes over 1.6 s
+       from T.vision (the engine's own curve), wide until T.home, back over 0.9 s; the red smoke (c_zsight.js PREM) laid on it.
+       Before T.vision nothing of it is touched, so the film up to there is the film it was; the end gives his sight back */
+    const PRM = { held: false };
+    function premF(t, T, VR) {
+      if (!kit || !kit.vision || T.vision == null || T.home == null) return;
+      if (t < T.vision - 0.05 && !PRM.held) return;
+      PRM.held = true;
+      const t0 = T.vision, t1 = T.home, out = 1.6, back = 0.9, cu = (u) => 0.30 * u + 0.70 * u * u * u;
+      const r = t < t0 ? 0 : t < t0 + out ? VR * cu((t - t0) / out) : t < t1 ? VR : t < t1 + back ? VR * cu(1 - (t - t1) / back) : 0;
+      kit.vision({ r, moving: r > 0 && (t < t0 + out || t >= t1) });
+      premFrame54(t, r, 1);
+    }
+    function premOff() { if (PRM.held && kit && kit.vision) kit.vision(null); PRM.held = false; premFrame54(0, 0, 0); }
 
     /* ================================================================ F2 · THE TURN (the plan's 8; its clock TN54 is
        z_tail.js's): his eyes turn back down the path. Ryan stands alone at the lamp's edge, his face lifted, lit orange down
@@ -10274,7 +10335,8 @@
       end: picEnd, walkA: { opts: walkAOpts, done: walkADone, state: () => Object.assign({}, WLK, { T: null }) },
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
-      people: () => people, shot: () => F1.shot
+      people: () => people, shot: () => F1.shot,
+      pourAt: () => POUR.at                                    // (R102: when the stream begins in the balcony's beat, for the endings' pour sound)
     };
     /* ================================================================ THE NEXT MORNING IN HIS FLAT (the tracker's CP5.5; the
        plan's D and the mornings of its 11 A to D; his R53 and R54 of 15 Dec 2026, of the stand-in shell that stood there:
@@ -13262,6 +13324,48 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         ph: q() * 6.28, turn: (q() - 0.5) * 1.4, sz: 1.3 + q() * 1.7 });
     }
     svMake54();
+    /* (R101, 16 Dec 2026) THE BUILDINGS IN HIS SIGHT: red smoke along the whole outline of the hospital's blocks (HILL54.sil, the
+       main block's eaves, sides, ridge and corners, the wing's parapet, the slab's roof and corners), rising off every edge and
+       thinning as it climbs, mostly the tree's red with black through it. Laid on the vision's own layer by its own strength,
+       as the patch's smoke is (the same program, made here at the build so nothing is compiled on screen), and seen only while
+       the fence film holds his sight open on the buildings (c_yfilm.js premF): every puff a pure function of the film's clock,
+       so a seek, a skip and a slow phone land on the same picture */
+    const PREM = { g: null, puffs: [] };
+    function premMake54() {
+      if (PREM.g || ctx.visionLayer == null || !HILL54.sil || !HILL54.sil.length) return;
+      let s = 1015401; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      PREM.g = new THREE.Group(); PREM.g.name = 'the red smoke round the buildings in his sight (R101)'; PREM.g.visible = false; world.add(PREM.g);
+      const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: rbWisps[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
+        m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n\tgl_FragColor.rgb *= gl_FragColor.a;'); };
+        m.customProgramCacheKey = () => 'e5c4 sprite laid by its strength';
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation;
+        const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; sp.visible = false; PREM.g.add(sp); return sp; };
+      HILL54.sil.forEach((p, i) => {
+        const red = i % 4 !== 3;
+        PREM.puffs.push({ sp: sprite(i, red ? RBS.red : RBS.black), red, x: p[0] + (q() - 0.5) * 1.4, y: p[1] + (q() - 0.5) * 1.0, z: p[2] + (q() - 0.5) * 1.4,
+          ph: q(), cyc: 3.6 + q() * 2.4, rise: 0.7 + q() * 0.7, sz: 3.4 + q() * 2.4, rot0: q() * 6.2832, turn: (q() - 0.5) * 0.7, fl: q() * 6.2832 });
+      });
+    }
+    premMake54();
+    /* one frame of it: `t` the film's clock, `vr` the vision's radius the film holds (a puff shows once the wave has passed it,
+       as every spirit does, and goes as the wave comes back), `k` its own strength; each puff born at its edge, rising and
+       growing, gone at the top of its own cycle, flickering a little */
+    function premFrame54(t, vr, k) {
+      const g = PREM.g; if (!g) return;
+      g.visible = k > 0.001 && vr > 0.05;
+      if (!g.visible) return;
+      camera.getWorldPosition(_svEye);
+      for (const P of PREM.puffs) {
+        const c = (t / P.cyc + P.ph) % 1, life = Math.sin(Math.PI * c);
+        const x = P.x + Math.sin(t * 0.7 + P.ph * 6.2832) * 0.5, y = P.y + c * P.rise * P.cyc * 0.6, z = P.z + Math.cos(t * 0.6 + P.ph * 6.2832) * 0.5;
+        const d = Math.hypot(x - _svEye.x, y - _svEye.y, z - _svEye.z);
+        const rev = 1 - Math.min(1, Math.max(0, (d - (vr - 1.5)) / 3.0));
+        const a = (P.red ? 0.8 : 0.6) * life * rev * k * (0.82 + 0.18 * Math.sin(t * 2.3 + P.fl));
+        P.sp.position.set(x, y, z); P.sp.scale.setScalar(P.sz * (0.7 + 0.6 * c)); P.sp.material.rotation = P.rot0 + P.turn * t;
+        P.sp.material.opacity = Math.max(0, Math.min(1, a)); P.sp.visible = P.sp.material.opacity > 0.004;
+      }
+    }
     /* one frame of the patch: its knots and its smoke boiling where they are, each revealed by the wave as every spirit is,
        never in the lens */
     function svPatch54(v, wdt) {
@@ -13318,6 +13422,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (kit && kit.visionStrain && SV54.ring) kit.visionStrain(null);
       SV54.ring = false;
       if (SV54.g) { SV54.g.visible = false; for (const P of SV54.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }
+      if (PREM.g) { PREM.g.visible = false; for (const P of PREM.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }   // (R101's smoke)
+      PRM.held = false;
     }
     /* ================================================================ THE GAME'S VOICES (the plan's 9.3.8b; Chad's R35, 15 Dec
        2026: "There must be a lot of voicelines, player self narrating what he think or saw or experienced himself, shock,
@@ -13774,6 +13880,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (k === 'C') { api.sfx(0.2, 'u54mendC', 0.9); api.sfx(53.0, 'u54mheld', 0.7); api.sfxFade(T.morning + 1.0, T.morning + 2.3, 'u54mheld'); }
       if (k === 'D') { api.sfx(0.2, 'u54mendD', 0.9); api.sfxFade(T.morning - 0.9, T.morning + 0.6, 'u54mendD'); }
       api.sfx(T.morning - 0.6, 'u54mmorn', 0.85); api.sfxFade(T.black, T.end - 0.2, 'u54mmorn');
+      /* (R102) the holy water heard as it is poured over Ryan's head on the balcony, in every ending: the pour, its splash off him
+         and the drips, from the moment the stream begins (c_ymorning.js morningPour: POUR.at into the balcony's beat) */
+      { const tp = T.balcony + api.stage.films.pourAt() - 0.05; api.sfx(tp, 'u54pour', 0.8); }   // (its time held in a name first: the warm scan reads only a cue whose time has no call in it)
       /* (the night's end and the morning's start pass through a second of black, the birds already under it: the plan's 11) */
       fade(T.morning - 0.7, T.morning, 0, 1); fade(T.morning, T.morning + 1.0, 1, 0);
       fade(T.black, T.end - 0.2, 0, 1);
@@ -13838,9 +13947,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
      foot, turned back toward the village */
   const FN54 = (() => {
     const T = tl(0.4, [['@stair'], [1.6], ['@top'], [2.4], ['@wall'], [2.2], ['@group'], [0.8], ['js54f1', 0.4], ['rs54f1', 0.4], ['bn54f1', 0.5], ['ml54f1', 0.4],
-                       ['zv54f1', 0.6], ['js54f2', 0.3], ['ly54f1', 0.3], ['zv54f2', 0.8], ['zv54f3', 0.8], ['js54f3', 0.3], ['ds54f1', 0.5], ['zv54f4', 0.8], ['@stop']]);
+                       ['zv54f1', 0.6], ['js54f2', 0.3], ['ly54f1', 0.3], ['zv54f2', 0.8], ['zv54f3', 0.8], ['js54f3', 0.3], ['ds54f1', 0.5], ['zv54f4', 0.8],
+                       ['@back'], [0.9], ['zv54f5', 0.2], ['@vision'], [1.2], ['zv54f6', 0.6], ['@home'], [0.5], ['zv54f7', 0.5], ['@stop']]);
     /* (the plan's order: Jason, Auntie Rose, Uncle Benny, Mei Ling, his "We stop here", Jason's call, Auntie Lily, his answer,
-       his thought, Jason, Desmond, his last line) */
+       his thought, Jason, Desmond, his last line; then R101's premonition: he looks back at the buildings alone, "Something made
+       me look back. I opened my sight.", his sight opens on them (T.vision), "Red smoke, all over the building...", it shuts
+       as he turns to the road (T.home), "Walk faster. Don't stop for anything.": the way back's game begins where it ends) */
     T.end = T.stop + 0.3;
     return T;
   })();
@@ -13862,11 +13974,19 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (T.js54f3 != null) sfx(T.js54f3, 'js54f3', 1);
         if (T.ds54f1 != null) sfx(T.ds54f1, 'ds54f1', 1);
         if (T.zv54f4 != null) sfx(T.zv54f4, 'zv54f4', 1);
+        if (T.zv54f5 != null) sfx(T.zv54f5, 'zv54f5', 1);
+        if (T.zv54f6 != null) sfx(T.zv54f6, 'zv54f6', 1);
+        if (T.zv54f7 != null) sfx(T.zv54f7, 'zv54f7', 1);
     }
     /* THE MUSIC (M4 "nothing"): the motif with most of it taken out, under the whole film; it goes down over the last
        seconds as play takes him at the stair's foot, where the way back's score comes in under its own instructions */
     api.sfx(0.1, 'u54mfence', 0.9);
     api.sfxFade(T.end - 1.8, T.end, 'u54mfence');
+    /* (R101) his sight opening on the buildings and shutting as he turns away (Spirit Vision's own sounds, as in play; its bed and
+       music come up with it by themselves), and the far thing's hit landing as the wave reaches the hospital (0.9 s into its 1.6) */
+    api.sfx(T.vision, 'u54vison', 0.85);
+    api.sfx(T.vision + 0.9 - 0.53, 'u54far', 0.9);
+    api.sfx(T.home, 'u54visoff', 0.75);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

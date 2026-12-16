@@ -49,6 +49,48 @@
         ph: q() * 6.28, turn: (q() - 0.5) * 1.4, sz: 1.3 + q() * 1.7 });
     }
     svMake54();
+    /* (R101, 16 Dec 2026) THE BUILDINGS IN HIS SIGHT: red smoke along the whole outline of the hospital's blocks (HILL54.sil, the
+       main block's eaves, sides, ridge and corners, the wing's parapet, the slab's roof and corners), rising off every edge and
+       thinning as it climbs, mostly the tree's red with black through it. Laid on the vision's own layer by its own strength,
+       as the patch's smoke is (the same program, made here at the build so nothing is compiled on screen), and seen only while
+       the fence film holds his sight open on the buildings (c_yfilm.js premF): every puff a pure function of the film's clock,
+       so a seek, a skip and a slow phone land on the same picture */
+    const PREM = { g: null, puffs: [] };
+    function premMake54() {
+      if (PREM.g || ctx.visionLayer == null || !HILL54.sil || !HILL54.sil.length) return;
+      let s = 1015401; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      PREM.g = new THREE.Group(); PREM.g.name = 'the red smoke round the buildings in his sight (R101)'; PREM.g.visible = false; world.add(PREM.g);
+      const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: rbWisps[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
+        m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
+        m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n\tgl_FragColor.rgb *= gl_FragColor.a;'); };
+        m.customProgramCacheKey = () => 'e5c4 sprite laid by its strength';
+        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation;
+        const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; sp.visible = false; PREM.g.add(sp); return sp; };
+      HILL54.sil.forEach((p, i) => {
+        const red = i % 4 !== 3;
+        PREM.puffs.push({ sp: sprite(i, red ? RBS.red : RBS.black), red, x: p[0] + (q() - 0.5) * 1.4, y: p[1] + (q() - 0.5) * 1.0, z: p[2] + (q() - 0.5) * 1.4,
+          ph: q(), cyc: 3.6 + q() * 2.4, rise: 0.7 + q() * 0.7, sz: 3.4 + q() * 2.4, rot0: q() * 6.2832, turn: (q() - 0.5) * 0.7, fl: q() * 6.2832 });
+      });
+    }
+    premMake54();
+    /* one frame of it: `t` the film's clock, `vr` the vision's radius the film holds (a puff shows once the wave has passed it,
+       as every spirit does, and goes as the wave comes back), `k` its own strength; each puff born at its edge, rising and
+       growing, gone at the top of its own cycle, flickering a little */
+    function premFrame54(t, vr, k) {
+      const g = PREM.g; if (!g) return;
+      g.visible = k > 0.001 && vr > 0.05;
+      if (!g.visible) return;
+      camera.getWorldPosition(_svEye);
+      for (const P of PREM.puffs) {
+        const c = (t / P.cyc + P.ph) % 1, life = Math.sin(Math.PI * c);
+        const x = P.x + Math.sin(t * 0.7 + P.ph * 6.2832) * 0.5, y = P.y + c * P.rise * P.cyc * 0.6, z = P.z + Math.cos(t * 0.6 + P.ph * 6.2832) * 0.5;
+        const d = Math.hypot(x - _svEye.x, y - _svEye.y, z - _svEye.z);
+        const rev = 1 - Math.min(1, Math.max(0, (d - (vr - 1.5)) / 3.0));
+        const a = (P.red ? 0.8 : 0.6) * life * rev * k * (0.82 + 0.18 * Math.sin(t * 2.3 + P.fl));
+        P.sp.position.set(x, y, z); P.sp.scale.setScalar(P.sz * (0.7 + 0.6 * c)); P.sp.material.rotation = P.rot0 + P.turn * t;
+        P.sp.material.opacity = Math.max(0, Math.min(1, a)); P.sp.visible = P.sp.material.opacity > 0.004;
+      }
+    }
     /* one frame of the patch: its knots and its smoke boiling where they are, each revealed by the wave as every spirit is,
        never in the lens */
     function svPatch54(v, wdt) {
@@ -105,4 +147,6 @@
       if (kit && kit.visionStrain && SV54.ring) kit.visionStrain(null);
       SV54.ring = false;
       if (SV54.g) { SV54.g.visible = false; for (const P of SV54.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }
+      if (PREM.g) { PREM.g.visible = false; for (const P of PREM.puffs) { P.sp.visible = false; P.sp.material.opacity = 0; } }   // (R101's smoke)
+      PRM.held = false;
     }

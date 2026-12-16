@@ -322,8 +322,10 @@
           for (let v = 2; v <= DEP; v += 4) { add(-W2 - OV, EV + 0.4, v); add(W2 + OV, EV + 0.4, v); }
           for (let v = W2; v <= DEP - W2 + 0.01; v += 4) add(0, EV + RID + 0.5, v);
           for (let y = 0.8; y <= EV; y += 2.6) { add(-W2 - 0.3, y, -0.5); add(W2 + 0.3, y, -0.5); }
+          HILL54.silMain = HILL54.sil.length;                     // (the main block's points end here; the wing's, below)
           for (let u = -30; u <= -W2 - 1; u += 3) add(u, 8.6, 8);
           for (let y = 1.2; y <= 7.6; y += 2.6) add(-30.3, y, 7.8);
+          HILL54.silWing = HILL54.sil.length;                     // (and the wing's here; the slab's after)
           for (let u = 13; u <= 33.01; u += 3.3) add(u, 24.8, 44);
           for (let y = 2.5; y <= 24; y += 4.3) { add(12.7, y, 43.8); add(33.3, y, 43.8); } }
         /* the forecourt's far wall of trees, and the big trees round the blocks (the road trees' own far bodies: nobody

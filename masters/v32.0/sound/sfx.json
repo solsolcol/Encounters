@@ -421,5 +421,14 @@
   "family": "fx",
   "where": "the lady in red broken (R97): she goes up in red smoke",
   "prompt": "A woman's long anguished wail rising upward and thinning away into a rushing swirl of smoke, echoing outdoors at night, no music"
+ },
+ {
+  "name": "u54pour",
+  "secs": 4.6,
+  "loop": false,
+  "takes": 3,
+  "family": "fx",
+  "where": "the holy water poured over Ryan's head on the balcony, every ending (R102)",
+  "prompt": "Clear water poured slowly from a small brass dipper onto a man's head and shoulders outdoors, the stream splashing over his hair and running off onto a tiled balcony floor, a few last drips, close and intimate, quiet morning"
  }
 ]
