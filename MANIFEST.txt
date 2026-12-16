@@ -2783,7 +2783,13 @@ b22e8c3070db77b3650e7d69045add11c9580ce8025103c8ddeb9a3eb84753e9  masters/v32.0/
 93773d7d5bbf19451b2af370204efc8d71d342e18a43a9851e4ce56e6a7639c5  masters/v32.0/src/people/refs/ryan-a1w.png
 ca833b9bb54bb58d4704cc3094d7cdd12801a5306abe8f18340223dd81ce6a82  masters/v32.0/src/people/refs/ryan-a2.png
 10140700f0d2e432d42ac058ac69183c89851ef1c5936f0cc0ef82d7e221f72c  masters/v32.0/src/people/remeshed-angsana-20000.glb
+85d2126f7c9b254442d31374ceaa046fadaa3a52d8a512877db25fc35b807138  masters/v32.0/src/people/remeshed-angsana-60000.glb
+d5cf30c41319d02d53f341f184db4268b3fc7107e1ae091d135ece69109eaa06  masters/v32.0/src/people/remeshed-pocong-24000.glb
+caeac05954adc25d8bbb147eac25485d72a1ac3ac1cd12fc1104d2b299b8016a  masters/v32.0/src/people/remeshed-raintree-20000.glb
+9807f0246db7327087f452a6c76ed2902ab49d9db8128d6a65e37d67407c87e6  masters/v32.0/src/people/remeshed-raintree-60000.glb
+545ee6e5ba8763478a351f4021f5e152d76e4ea09e839138decdc63c4962503c  masters/v32.0/src/people/remeshed-tree-120000.glb
 9080529fc6c5f08c31252b566eac22b4a347a32328e9ec9a0c33e037bd06e0b3  masters/v32.0/src/people/rigged-jason.glb
+9aa616c777865cbbd54c0ba94a56b71e6d0ce6ff3e3d53cb14a638ad795468df  masters/v32.0/src/people/rigged-p54benny.glb
 a5c9742f1683af978fb63cabfa5ec748d6f98df62206be8a91c68401f8dc87d7  masters/v32.0/src/people/rigged-ryan.glb
 1e444e5c51dc8ba0afe05c6b83ca2ec2e61e2d502c833f1413878c06e2dbe37f  masters/v32.0/src/people/ryan-people.log
 669cf1ea37afeb5c87de90a8ec05864083f3b68ceee0241d21fe1989e926179a  masters/v32.0/src/people/ryan-rig.log

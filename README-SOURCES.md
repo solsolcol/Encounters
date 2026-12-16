@@ -1,8 +1,8 @@
 # The 3D sources generated for Master Z's Encounters
 
 Originals, remeshes and rigs made for the game by Meshy, Hunyuan3D, Tripo and the rigging, at their own paths
-in the game's repository (masters/<version>/src, which the game's branch ignores): 155 of 161
-chunks, 2802 files. Made by tools/srcbackup.py on the game's branch. Only what was generated for
+in the game's repository (masters/<version>/src, which the game's branch ignores): 156 of 161
+chunks, 2808 files. Made by tools/srcbackup.py on the game's branch. Only what was generated for
 the game is here: none of Chad's own models, no bought model, no photograph.
 
 ## Restoring
@@ -59,3 +59,8 @@ file against the manifest (sha256sum's format, one line a whole file):
 - masters/v32.0/src/people/preremesh-raintree.glb (2 pieces)
 - masters/v32.0/src/people/preremesh-tree.glb (2 pieces)
 - masters/v32.0/src/people/remeshed-angsana-20000.glb (2 pieces)
+- masters/v32.0/src/people/remeshed-angsana-60000.glb (2 pieces)
+- masters/v32.0/src/people/remeshed-pocong-24000.glb (2 pieces)
+- masters/v32.0/src/people/remeshed-raintree-20000.glb (2 pieces)
+- masters/v32.0/src/people/remeshed-raintree-60000.glb (2 pieces)
+- masters/v32.0/src/people/remeshed-tree-120000.glb (2 pieces)
