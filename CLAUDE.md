@@ -706,7 +706,8 @@ the list that fits it, with its version.
   tracker, docs/V32.0-E5C4-BUILD.md, saved by commits at every checkpoint, and deployed for the first time only when
   every scene is directed, voiced and scored, the game playable to every ending, and every check of its §17 has run
   (each one a fault he found in e5c3), on a phone and a desktop. His stated exception to "deploy at once" for a NEW
-  chapter's first build; a fix or an ask on a chapter already live still goes out at once. (v32.0, R1/R2) SINCE HIS R37 (14 Dec
+  chapter's first build; a fix or an ask on a chapter already live still goes out at once. (v32.0, R1/R2) HE CALLED ITS DEPLOY HIMSELF during M9 (16 Dec 2026, R64: "Deploy now"): build 99 went live
+then, and the checks still to run ran on the live build: his word on a deploy stands over this rule's wait. SINCE HIS R37 (14 Dec
   2026: "Keep going, dont stop and dont ask me anymore questions, just keep doing it continuously until it is all done,
   and until the entire chapter is all done."): NO QUESTION IS PUT TO HIM AND NO TURN WAITS ON HIM until e5c4 is whole.
   Every choice is made on a stated default, written into the tracker as it is made, and told in the chapter's final
@@ -2065,14 +2066,16 @@ first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERAT
 masters/v31.0/parts/*.js: edit the parts, never the chapter file.
 **e5c4, The Thing In The Tree** (S1·19, case seven: a night walk with ten devotees to the outside of Old Changi Hospital,
 the chant he now recognises clearing the path, "don't look, just walk" under a great tree, a devotee's fever and the holy
-water the next morning) is BEING BUILT from 14 Dec 2026, NOT LIVE UNTIL IT IS WHOLE. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+water the next morning) was built from 14 Dec 2026 and is LIVE since 16 Dec 2026 at his R64 ("Deploy now", over his R2's
+"show me when whole"): VERSION 32.0, build 99, deploy `6b21f9cf8979b1d2564c6506`, byte-verified (822 files); the M9 checks
+still to run run after, on the live build. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
 milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
 of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
 every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
 built as written and shown to him ONCE, whole; the four answers kept; the walk back's game KEEP THEM WALKING; the lesson
-card *amanasikāra* (MN 20); two new men, Jason and Ryan. Until its M10 nothing of e5c4 is deployed: anything else that
-must go live first is built from the last released tree in a worktree (v21.32), never with a half-made chapter in the
-run. **`src/chapters/e5/e5c4.js` will be GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js.
+card *amanasikāra* (MN 20); two new men, Jason and Ryan; the game the on-rails golden-breath game his R13 to R40 asked
+for (KEEP THEM WALKING replaced). Its code read: docs/V32.0-E5C4-CODEREVIEW.md. **`src/chapters/e5/e5c4.js` is
+GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
