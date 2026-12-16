@@ -1,0 +1,40 @@
+cap colour: the darkest eighth's median texel of the head, rgb 4,6,5 at uv 0.9836,0.6794
+plane 0.35 of the way from neck (-0.008,1.380,-0.001) to Head (-0.004,1.467,-0.001), at height 1.411 m: 6348 triangles taken off, 119 crossing ones laid to the plane, ring of 56 edges in 1 piece(s): 56
+wrote masters/v32.0/src/people/nohead-soldier-30000.glb: 23708 triangles (23652 of the body, 56 of the cap), 57 cap points
+wrote masters/v32.0/src/people/merged-g54soldier.glb 27530188 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Walking (66 ch, 1.07 s)","Running (66 ch, 0.67 s)","Shot_and_Fall_Backward (72 ch, 3.50 s)","Hit_Reaction (72 ch, 1.63 s)","March (72 ch, 3.97 s)","Grab (72 ch, 2.97 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  16426 vertices in 11844 positions; 5029 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 16426 points joined into 11844 places; 23708 triangles
+  repaint [   0.0s] the face 133 triangles, the rest of the head 99, the hands 2140, the body 21336 (looking [0.0, 0.0, 1.0])
+  repaint [   2.6s] xatlas: 563 charts, 71% of the square used
+  repaint [   5.0s] packed again: 563 charts in a 3423x3467 square drawn at 2048 (70% used), a margin of 3.5 pixels at 2048
+  repaint [   5.0s] texels a metre at 2048, before -> now: face 1325 -> 1025, head 538 -> 1022, hands 1165 -> 1502, body 1157 -> 1017; 563 charts, margin 3.5 px
+  repaint [   5.1s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  10.9s] baked
+  repaint [  10.9s] written
+  repaint: 16426 points -> 20499 (4073 copied along the new seams), 23708 triangles; texels a metre at 2048, before -> now: face 1325 -> 1025, head 538 -> 1022, hands 1165 -> 1502, body 1157 -> 1017; 563 charts, margin 3.5 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-g54soldier.glb: tris 23708 -> 23708, 7 takes, 1490 KB
+cap colour: the darkest eighth's median texel of the head, rgb 4,6,5 at uv 0.1916,0.7043
+plane 0.35 of the way from neck (-0.008,1.380,-0.001) to Head (-0.004,1.467,-0.001), at height 1.411 m: 2539 triangles taken off, 83 crossing ones laid to the plane, ring of 37 edges in 1 piece(s): 37
+wrote masters/v32.0/src/people/nohead-soldier-12000.glb: 9498 triangles (9461 of the body, 37 of the cap), 38 cap points
+wrote masters/v32.0/src/people/merged-g54soldierfar.glb 25570156 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Walking (66 ch, 1.07 s)","Running (66 ch, 0.67 s)","Shot_and_Fall_Backward (72 ch, 3.50 s)","Hit_Reaction (72 ch, 1.63 s)","March (72 ch, 3.97 s)","Grab (72 ch, 2.97 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  7353 vertices in 4739 positions; 3211 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 7353 points joined into 4739 places; 9498 triangles
+  repaint [   0.0s] the face 54 triangles, the rest of the head 70, the hands 852, the body 8522 (looking [0.0, 0.0, 1.0])
+  repaint [   0.8s] xatlas: 451 charts, 70% of the square used
+  repaint [   3.1s] packed again: 451 charts in a 3490x3403 square drawn at 2048 (69% used), a margin of 3.5 pixels at 2048
+  repaint [   3.1s] texels a metre at 2048, before -> now: face 1320 -> 1013, head 669 -> 1018, hands 1140 -> 1491, body 1135 -> 1009; 451 charts, margin 3.5 px
+  repaint [   3.2s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [   8.9s] baked
+  repaint [   8.9s] written
+  repaint: 7353 points -> 9529 (2176 copied along the new seams), 9498 triangles; texels a metre at 2048, before -> now: face 1320 -> 1013, head 669 -> 1018, hands 1140 -> 1491, body 1135 -> 1009; 451 charts, margin 3.5 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-g54soldierfar.glb: tris 9498 -> 9498, 7 takes, 1285 KB

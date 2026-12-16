@@ -1,0 +1,11 @@
+started rig soldier 01a275ff-a422-7375-b412-847aaf695228
+  rig soldier IN_PROGRESS 0%
+  rig soldier IN_PROGRESS 42%
+  rig soldier IN_PROGRESS 84%
+  rig soldier IN_PROGRESS 90%
+  rig soldier IN_PROGRESS 95%
+  rig soldier SUCCEEDED 100%
+rig done soldier {'rigged': 80962016, 'walk': 80942064}
+body identical to masters/v32.0/src/people/rigged-soldier.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-soldier-walking.glb 45568 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]

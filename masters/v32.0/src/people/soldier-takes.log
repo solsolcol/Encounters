@@ -1,0 +1,32 @@
+started animation soldier lib 01a27602-4ed8-7238-addb-a5b7fe8fb7be
+  anim soldier lib IN_PROGRESS 1%
+  anim soldier lib IN_PROGRESS 66%
+  anim soldier lib IN_PROGRESS 83%
+  anim soldier lib IN_PROGRESS 87%
+  anim soldier lib IN_PROGRESS 91%
+  anim soldier lib IN_PROGRESS 94%
+  anim soldier lib IN_PROGRESS 95%
+  anim soldier lib SUCCEEDED 100%
+animation done soldier lib 81060724
+a re-export of masters/v32.0/src/people/rigged-soldier.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v32.0/src/people/takes-soldier-lib.glb 214292 bytes ["Attack (72 ch, 2.80 s)","Thrust_Slash (72 ch, 3.00 s)","Shot_and_Fall_Backward (72 ch, 3.50 s)","Hit_Reaction (72 ch, 1.63 s)","Combat_Stance (72 ch, 1.67 s)"]
+soldier lib strip exit 0
+soldier lib done
+  motion soldier ggrab IN_PROGRESS 1%
+  motion soldier gmarch IN_PROGRESS 1%
+  motion soldier ggrab IN_PROGRESS 42%
+  motion soldier gmarch IN_PROGRESS 42%
+  motion soldier ggrab SUCCEEDED 100%
+  motion soldier gmarch SUCCEEDED 100%
+motion done soldier gmarch 81096324
+motion done soldier ggrab 81067276
+body identical to masters/v32.0/src/people/rigged-soldier.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v32.0/src/people/takes-soldier-gmarch.glb 134132 bytes ["retarget_clip (72 ch, 3.97 s)"]
+soldier gmarch strip exit 0
+body identical to masters/v32.0/src/people/rigged-soldier.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (148)
+wrote masters/v32.0/src/people/takes-soldier-ggrab.glb 105128 bytes ["retarget_clip (72 ch, 2.97 s)"]
+soldier ggrab strip exit 0
+soldier t2m done

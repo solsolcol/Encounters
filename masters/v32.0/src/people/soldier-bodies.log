@@ -1,0 +1,22 @@
+  remesh soldier 30000 IN_PROGRESS 1%
+  remesh soldier 30000 IN_PROGRESS 35%
+  remesh soldier 30000 IN_PROGRESS 60%
+  remesh soldier 30000 IN_PROGRESS 89%
+  remesh soldier 30000 IN_PROGRESS 90%
+  remesh soldier 30000 SUCCEEDED 100%
+remesh done soldier 30000 105866632
+  fit: turn 0 degrees, size x0.9067, moved [-0.0029, 0.8614, 0.0007]; a remeshed point lies 1.05 mm from the rig's points on average, 8.5 mm at worst (the other turns: 21.2, 48.8, 49.6 mm)
+  weights: 23230 points from 183326; 10 reached further than 4 cm, 2 found too few that face their way and took the nearest
+prune: Removed types... Texture (3), Accessor (74)
+riglod body-soldier-30000.glb: 30000 triangles on 24 joints; sheets colour 21.0 MB, normal 3.2 MB, mr 0.0 MB; 25.8 MB
+  remesh soldier 12000 IN_PROGRESS 1%
+  remesh soldier 12000 IN_PROGRESS 24%
+  remesh soldier 12000 IN_PROGRESS 53%
+  remesh soldier 12000 IN_PROGRESS 82%
+  remesh soldier 12000 IN_PROGRESS 90%
+  remesh soldier 12000 SUCCEEDED 100%
+remesh done soldier 12000 100989048
+  fit: turn 0 degrees, size x0.9070, moved [-0.0029, 0.8612, 0.0005]; a remeshed point lies 1.09 mm from the rig's points on average, 9.5 mm at worst (the other turns: 21.1, 48.7, 49.3 mm)
+  weights: 10740 points from 183326; 7 reached further than 4 cm, 1 found too few that face their way and took the nearest
+prune: Removed types... Texture (3), Accessor (74)
+riglod body-soldier-12000.glb: 12000 triangles on 24 joints; sheets colour 20.0 MB, normal 3.2 MB, mr 0.0 MB; 23.9 MB

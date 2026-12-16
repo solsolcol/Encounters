@@ -13,3 +13,13 @@ prune: Removed types... Primitive (1), Accessor (7)
 wrote masters/v32.0/src/people/takes-ryan-lib.glb 460980 bytes ["Idle_4 (72 ch, 13.97 s)","Stand_and_Chat (72 ch, 5.17 s)","Listening_Gesture (72 ch, 9.33 s)","Chair_Sit_Idle_M (72 ch, 10.67 s)"]
 ryan lib strip exit 0
 ryan lib done
+started animation ryan doze 01a27b55-34d2-73aa-a05f-19c5eec1e03d
+  anim ryan doze IN_PROGRESS 0%
+  anim ryan doze IN_PROGRESS 47%
+  anim ryan doze SUCCEEDED 100%
+animation done ryan doze 54244524
+body identical to masters/v32.0/src/people/rigged-ryan.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-ryan-doze.glb 477136 bytes ["Armature|Sit_and_Doze_Off|baselayer (66 ch, 17.33 s)"]
+ryan doze strip exit 0
+ryan lib done
