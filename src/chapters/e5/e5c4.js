@@ -8799,6 +8799,10 @@
         const togo = F.held ? 0 : (slot - F.s) * dir, pace = folPace(F);
         const top = Math.min(FOL_TOP, pace * FOL_TS, Math.max(pace, FOLV.v + Math.min(0.9, 0.35 * Math.max(0, togo - 0.8))));
         let v = Math.min(top, Math.sqrt(2 * FOL_DEC * Math.max(0, togo - 0.05)), F.v + FOL_ACC * dt);
+        /* (never slowing harder than FOL_DEC, unless its place asks it: build 101's pace probe saw the line drop from 2.55 to
+           1.15 m/s in half a second as he stopped, its top following his eased speed down; walking behind him at his speed
+           each trails its place by just the room it needs to stop at FOL_DEC, so it now eases to a stop in it) */
+        v = Math.max(v, Math.min(F.v - FOL_DEC * dt, Math.sqrt(2 * FOL_DEC * Math.max(0, togo - 0.05))));
         if (togo <= 0.05) v = 0;
         const ns = F.s + dir * v * dt, [nx, nz] = roadPos(ns, F.d);
         /* (a step TOWARD him that would bring this one's solid onto him waits; one away from him never does) */
