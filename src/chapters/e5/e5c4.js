@@ -8934,6 +8934,14 @@
     function turnBegin() {
       phase = 'turn'; play.busy = false; lookAt0('TREE'); warm('turn');
       worldPhase('turn'); folReset();
+      /* (M9, 16 Dec 2026: THE QUESTION'S OWN PICTURE. The eye at lamp A looked level past Ryan, and on a phone the decision's
+         window covers the lower half of the screen, so the boy the question is about stood under the window and only the
+         crown and the bus stop were seen. The eye now looks down at him, a quarter of the way toward the tree's trunk, his
+         feet a hand above the window's top (6 degrees over the screen's middle line), so all of him and the trunk behind
+         him stand in what is seen) */
+      { const A = stationAt(STATION.turn.at), [rx, rz] = roadPos(STATION.turn.ryan.s, STATION.turn.ryan.d), [tx, tz] = roadPos(RS.tree, RS.treeD + 1.0);
+        const px = rx + (tx - rx) * 0.25, pz = rz + (tz - rz) * 0.25, D = Math.hypot(rx - A.x, rz - A.z);
+        yaw.rotation.y = Math.atan2(-(px - A.x), -(pz - A.z)); pitch.rotation.x = Math.atan2(-EYE, Math.max(2, D)) - 0.105; }
       const run = play.run;
       after(0.6, () => { if (live(run)) openDecision(); });
     }
