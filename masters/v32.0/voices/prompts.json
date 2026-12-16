@@ -3107,5 +3107,68 @@
   "model": "eleven_v3",
   "prompt": "[regretful] I had treated it as nothing because I could not see it.",
   "say": "I had treated it as nothing because I could not see it."
+ },
+ "zv54f5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] Something made me look back. I opened my sight.",
+  "say": "Something made me look back. I opened my sight."
+ },
+ "zv54f6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] Red smoke, all over the building. From the ground to the roof. Too many of them to count.",
+  "say": "Red smoke, all over the building. From the ground to the roof. Too many of them to count."
+ },
+ "zv54f7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Walk faster. Don't stop for anything.",
+  "say": "Walk faster. Don't stop for anything."
+ },
+ "zv54g101": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[alarmed] Too many. I can't blow them all.",
+  "say": "Too many. I can't blow them all."
+ },
+ "zv54g102": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[alarmed] They're coming from everywhere.",
+  "say": "They're coming from everywhere."
+ },
+ "zv54g103": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[desperate] It won't let him go. My breath can't break this.",
+  "say": "It won't let him go. My breath can't break this."
+ },
+ "zv54u9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Aaargh!",
+  "say": "Aaargh!"
+ },
+ "zv54u10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Nngh... aagh!",
+  "say": "Nngh... aagh!"
+ },
+ "zv54u11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Uuurgh...",
+  "say": "Uuurgh..."
  }
 }

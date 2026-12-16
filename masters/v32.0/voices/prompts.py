@@ -29,6 +29,9 @@ TAG = {
  'zv54i6': 'calm', 'js54i1': 'bored', 'ly54i1': 'stern', 'ml54i1': 'curious', 'zv54i7': 'calm', 'rs54i2': 'uneasy', 'zv54i8': 'uneasy', 'zv54i9': 'tense', 'zv54i10': 'tense',
  'js54f1': 'disappointed', 'rs54f1': 'uneasy', 'bn54f1': 'nostalgic', 'ml54f1': 'curious', 'zv54f1': 'firm', 'js54f2': 'playful', 'ly54f1': 'angry', 'zv54f2': 'stern', 'zv54f3': 'calm', 'js54f3': 'disappointed',
  'ds54f1': 'relieved', 'zv54f4': 'firm', 'ry54t1': 'dazed', 'zv54t1': 'grave',
+ # R101 (the premonition at the fence) and R100 (the swarm, the tree's last hold), 16 Dec 2026
+ 'zv54u9': 'pained', 'zv54u10': 'pained', 'zv54u11': 'pained',
+ 'zv54f5': 'uneasy', 'zv54f6': 'shaken', 'zv54f7': 'urgent', 'zv54g101': 'alarmed', 'zv54g102': 'alarmed', 'zv54g103': 'desperate',
  # THE ENDINGS AND THE CARDS (15 Dec 2026, read one by one against the plan's 11; R37 defaults, on the sheet for him to change)
  'zv54A': 'calm', 'zv54B': 'regretful', 'zv54C': 'regretful', 'zv54D': 'ashamed',
  'zv54A1': 'firm', 'ry54A1': 'dazed', 'zv54A2': 'firm', 'ds54A1': 'nervous', 'js54A1': 'secretive', 'zv54A3': 'firm', 'zv54A4': 'reflective',

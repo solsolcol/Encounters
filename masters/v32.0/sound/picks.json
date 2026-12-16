@@ -545,5 +545,14 @@
   "where": "the lady in red broken (R97): she goes up in red smoke",
   "hit": 0.51,
   "why": "a: 100 % where a phone plays, loudest 50 ms -7.1 dBFS (others, phone/loudest: b 1.00/-21.2)"
+ },
+ "u54chant": {
+  "kind": "loop",
+  "take": "u54chant_a",
+  "where": "THE CHANT THROUGH HIM on the walk in (R99, 16 Dec 2026: \"When the player says he is chanting on his own again, i dont hear any whisper chants. Is it missing?\"): never made until now; his own whisper, the hotel chapter's (u53chant, R24 there: \"a soft whispering murmur that cannot make out the words in a thep language\"), as its own copy (v7.1), the same chant coming back",
+  "level": -16,
+  "fc": "[0:a]lowpass=f=3800:poles=2,volume=-1dB[a];amovie=/home/user/Encounters/masters/v32.0/sound/raw/u54chant_b.mp3,adelay=450|450,lowpass=f=3200:poles=2,volume=-5dB[b];[a][b]amix=inputs=2:duration=first:normalize=0,aecho=0.6:0.5:70|130:0.22|0.14,highpass=f=110:poles=2",
+  "why": "the hotel chapter's two takes copied byte for byte (masters/v31.0/sound/raw/u53chant_a.mp3, _b.mp3) and its graph unchanged: a and b: both takes of his whisper, by the transcriber the made-up Thep words and never English (a: \"Saruem, Saruem saoyang tila. Runganure, narve tosa kalimore...\"; b: \"Saruem, Saruem sauvyangtila, runganure, naruhetosa kalimore...\"), as episode 5 chapter 2's whispers were passed; laid together, b 0.45 s behind and 5 dB under, their tops softened (a 3.8 kHz, b 3.2 kHz), a small room round them: one voice murmuring, no word made out; levelled 4 dB under the old chant (-24), its bed set lower in play (R24: soft)",
+  "why_level": "R58: -24 to -20 (its loudest 50 ms): under BACK AWAY's louder music it stays a soft murmur 4 dB under it on a phone, where at -24 it would have been 8 dB under, unheard; R61 (13 Dec 2026, Chad: \"When the player does the whisper thing, that voiceline can be slightly louder.\"): -20 to -16"
  }
 }

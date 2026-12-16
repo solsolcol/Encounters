@@ -325,34 +325,66 @@
     const amuletOn = () => !!(kit && kit.equipped && kit.equipped(AMULET));
     function amuletReady() { if (kit && kit.has && kit.give && !amuletOn() && !kit.has(AMULET)) kit.give(AMULET); }
 
-    /* ================================================================ BLOW (the chapter's button: in the screen's middle, a
-       little low, gold; pressed as the finger comes down, so a tap made with the other thumb on the stick counts: the last
-       chapter's R14 and R24, the engine's 86th seam) */
-    const blowIcon = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
-      x.strokeStyle = '#fff0c4'; x.lineCap = 'round'; x.lineJoin = 'round';
-      x.lineWidth = 6; x.beginPath(); x.arc(22, 48, 9, 0, Math.PI * 2); x.stroke();
-      x.lineWidth = 5;
-      for (const [y, L] of [[30, 54], [48, 64], [66, 50]]) { x.beginPath(); x.moveTo(38, y); x.bezierCurveTo(38 + L * 0.35, y - 8, 38 + L * 0.65, y + 8, 38 + L, y); x.stroke(); }
-      return c; })();
-    function blowButton(on) {
-      if (!kit || !kit.button) return;
-      if (!on) { kit.button('blow', null); return; }
-      kit.button('blow', { icon: blowIcon, label: W.blowLabel, key: 'Space', wait: 0, pulse: true, down: true, mid: true, onPress: () => blow() });
+    /* ================================================================ THE HEAVY PLACES, SEEN (R98, 16 Dec 2026, Chad: "how is
+       the first minigame played? I dont understand at all? Is it broken? Whats the point of the first game? I didn't even have
+       to do anything for it. Either make it meaningful or remove it."). The walk in's first game, CLEAR THE PATH, was played
+       by ear: his chant rising near three heavy places nothing drew, BLOW within 7 m; its chant was never made (R99) and
+       nothing in it could fail. It did not serve, so it is WATCHED now (v24.12): each heavy place is a dark smoke low over the
+       road; his chant rises as the line comes near it; he blows BY HIMSELF, his gold breath going out from him into it, and
+       it breaks up. No window, no button. Every part on the wall's clock of play (IN.ft), drawn only in the walk in */
+    const HVX = { made: false, pats: [], motes: [], flash: null, bt: -9, at: null };
+    function hvSprite(map, color, add) { const m = new THREE.SpriteMaterial({ map, color, transparent: true, depthWrite: false, opacity: 0, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, fog: !add });
+      mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = add ? 9 : 7; world.add(sp); return sp; }
+    function hvMake() { if (HVX.made || !IN.hv.length) return; HVX.made = true; let q = 911;
+      const r = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
+      for (const H of IN.hv) { const P = { H, sp: [] };
+        for (let j = 0; j < 9; j++) P.sp.push({ s: hvSprite(rgTex, 0x150709, false), a: r() * 6.283, rad: 0.25 + r() * 0.9, y: 0.25 + r() * 1.25, size: 1.1 + r() * 1.0, w: (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.35), ph: r() * 6.283 });
+        HVX.pats.push(P); }
+      for (let j = 0; j < 14; j++) HVX.motes.push({ s: hvSprite(haloTex54, 0xffc46a, true), d: j * 0.022, sp: (r() - 0.5) * 0.5, ph: r() * 6.283 });
+      HVX.flash = hvSprite(haloTex54, 0xffcf7a, true); }
+    function hvHide() { for (const P of HVX.pats) for (const q of P.sp) q.s.visible = false; for (const m of HVX.motes) m.s.visible = false; if (HVX.flash) HVX.flash.visible = false; }
+    const _hvA = new THREE.Vector3(), _hvB = new THREE.Vector3();
+    function hvTick(wdt, st) {
+      if (phase !== 'in' || !IN.on) { if (HVX.made) hvHide(); return; }
+      hvMake(); if (st === 'play') IN.ft += wdt; const t = IN.ft;
+      for (const P of HVX.pats) { const H = P.H, nd = distTo(H.x, H.z), bu = H.bt != null ? c01((t - H.bt - 0.38) / 1.0) : 0;
+        if (H.st !== 2 || bu < 1) H.vk = (H.vk || 0) + (((H.st < 2 ? c01((24 - nd) / 9) : 1)) - (H.vk || 0)) * (1 - Math.exp(-wdt / 0.8));
+        const k = (H.vk || 0) * (1 - bu * bu);
+        for (const q of P.sp) { const sp = q.s; if (k < 0.01) { sp.visible = false; continue; }
+          const a = q.a + q.w * t, rr = q.rad * (1 + 1.4 * bu), y = q.y + 0.12 * Math.sin(t * 0.7 + q.ph) + 0.6 * bu * q.y;
+          sp.position.set(H.x + Math.cos(a) * rr, y, H.z + Math.sin(a) * rr); sp.scale.setScalar(q.size * (1 + 0.6 * bu)); sp.material.rotation = q.ph + 0.3 * t * q.w;
+          sp.material.opacity = 0.5 * k * (0.8 + 0.2 * Math.sin(t * 1.3 + q.ph)); sp.visible = true; } }
+      /* his breath: gold going out from his mouth into it; a gold flash where it lands */
+      const H = HVX.at, u0 = t - HVX.bt;
+      if (H && u0 >= 0 && u0 < 1.2) { camera.getWorldPosition(_hvA); camera.getWorldDirection(_hvB);
+        const ox = _hvA.x + _hvB.x * 0.45, oy = _hvA.y - 0.2, oz = _hvA.z + _hvB.z * 0.45, tx = H.x, ty = 0.9, tz = H.z;
+        for (const m of HVX.motes) { const u = c01((u0 - m.d) / 0.42); if (u <= 0 || u >= 1 || u0 - m.d > 0.5) { m.s.visible = false; continue; }
+          const e = 1 - (1 - u) * (1 - u), sw = Math.sin(u * Math.PI) * 0.35;
+          m.s.position.set(ox + (tx - ox) * e + Math.cos(m.ph + u * 5) * sw * m.sp, oy + (ty - oy) * e + Math.sin(m.ph + u * 5) * sw * 0.4, oz + (tz - oz) * e + Math.sin(m.ph + u * 5) * sw * m.sp);
+          m.s.scale.setScalar(0.22 + 0.3 * u); m.s.material.opacity = 0.75 * Math.sin(Math.PI * Math.min(1, u * 1.15)); m.s.visible = true; }
+        const f = c01((u0 - 0.38) / 0.55); if (f > 0 && f < 1) { HVX.flash.position.set(tx, ty, tz); HVX.flash.scale.setScalar(1.2 + 2.2 * f); HVX.flash.material.opacity = 0.85 * (1 - f) * (1 - f); HVX.flash.visible = true; } else HVX.flash.visible = false; }
+      else { for (const m of HVX.motes) m.s.visible = false; if (HVX.flash) HVX.flash.visible = false; }
     }
-    function blowWhy(text) { if (kit && kit.pop && dayClock.t >= IN.hint) { kit.pop(text, { screen: { sx: 0.5, sy: 0.6 }, tone: 'white', secs: 1.6, key: 'blow54' }); IN.hint = dayClock.t + 0.9; } }
+    /* HIS BREATH, BY HIMSELF: once the line is near a heavy place and his eyes are on it (or it is right beside him) */
+    function inBreath(H) {
+      H.st = 2; H.bt = IN.ft; HVX.at = H; HVX.bt = IN.ft; IN.cleared++;
+      sfx54('u54blow', 0.8, 0); const run = play.run;
+      after(0.4, () => { if (live(run)) sfx54('u54clear', 0.7, panTo(H.x, H.z)); });
+      if (IN.cleared === 1) say('zv54i6'); else if (IN.cleared === 2) say('zv54i7');
+    }
 
-    /* ================================================================ PLAY 1 · THE WALK IN, "CLEAR THE PATH" (the plan's 9.1;
-       no fail). What he learns by playing it is the case's own sentence: the chanting is not random; it comes where the dark
-       is heavy, and the urge to blow comes only where something needs clearing.
+    /* ================================================================ PLAY 1 · THE WALK IN (the plan's 9.1; no fail; its game
+       WATCHED since R98: the heavy places, seen, above). What it shows is the case's own sentence: the chanting is not random;
+       it comes where the dark is heavy, and the urge to blow comes only where something needs clearing.
        THE SIGNAL: his chant (a loop, the play's mixer sets its level from `IN.chantK`: how near a heavy place is, from 14 m;
        under the tree, its highest). THE HEAVY PLACES: three, their spots from a seeded stream inside fixed stretches (the
-       same on a replay after reset). BLOW is offered within 7 m of one, with his amulet on, and clears it when he faces it.
-       Led into one uncleared, the group shivers and it lets go once the line has passed. Nothing fails.
+       same on a replay after reset). Within 7 m of one, with his eyes on it (or within 3.5 m whatever he looks at), he blows
+       by himself and it breaks up; the group feels the first one coming (Auntie Rose). Nothing fails.
        THE TREE: the chant at its highest and BLOW never offered; his look risen into the branches and Spirit Vision opened
        there are each answered once, so the rule of the way back is taught on the way in, before it can cost anything (v8.7) */
-    const HV = { hear: 14, reach: 7, cone: 0.62, into: 2.2 };
-    const IN = { on: false, done: new Set(), hv: [], q: 54, chantK: 0, taught: false, briefing: false, worn: false, asked: false, btn: false,
-                 cleared: 0, recharge: 0, hint: 0, upT: 0, upSaid: false, svSaid: false };
+    const HV = { hear: 14, auto: 7, near: 3.5, cone: 0.9, cold: 9 };
+    const IN = { on: false, done: new Set(), hv: [], q: 54, chantK: 0, taught: false, worn: false, asked: false, coldSaid: false,
+                 cleared: 0, ft: 0, upT: 0, upSaid: false, svSaid: false };
     const inRnd = () => ((IN.q = (IN.q * 9301 + 49297) % 233280) / 233280);
     const SPOT = { stair: (() => { const [x, z] = roadPos(RS.stair - 3, 0); return { x, y: 1.4, z }; })(),
                    village: (() => { const [x, z] = roadPos(RS.spawn - 6, 0); return { x, y: 1.4, z }; })() };
@@ -365,8 +397,10 @@
     function inBegin() {
       phase = 'in'; lookAt0('VILLAGE'); warm('in');
       worldPhase('in'); folSet(LINE.in, STATION.in.line.s, STATION.in.line.dir); leadSet(STATION.in.at.s, 1);
-      Object.assign(IN, { on: true, done: new Set(), q: 54, chantK: 0, taught: false, briefing: false, asked: false, btn: false, cleared: 0, recharge: 0, hint: 0, upT: 0, upSaid: false, svSaid: false });
-      IN.hv = RS.heavy.map(([a, b], i) => { const s = a + (b - a) * inRnd(), d = i === 1 ? 3.6 + 2.4 * inRnd() : -1.2 + 2.2 * inRnd(), [x, z] = roadPos(s, d); return { i, s, d, x, z, st: 0 }; });
+      Object.assign(IN, { on: true, done: new Set(), q: 54, chantK: 0, taught: false, asked: false, coldSaid: false, cleared: 0, ft: 0, upT: 0, upSaid: false, svSaid: false });
+      HVX.at = null; HVX.bt = -9;
+      IN.hv = RS.heavy.map(([a, b], i) => { const s = a + (b - a) * inRnd(), d = i === 1 ? 3.6 + 2.4 * inRnd() : -1.2 + 2.2 * inRnd(), [x, z] = roadPos(s, d); return { i, s, d, x, z, st: 0, bt: null, vk: 0 }; });
+      if (HVX.made) HVX.pats.forEach((P, i) => { P.H = IN.hv[i]; });
       amuletReady(); IN.worn = amuletOn();
       const run = play.run;
       after(0.8, () => { if (!live(run)) return;
@@ -382,27 +416,6 @@
       [RS.hill + 2, 'fence', () => toFence()]
     ];
     const underTree = (s) => s > RS.limb[0] - 8 && s < RS.limb[1] + 5;
-    /* THE INSTRUCTIONS, the first time his chant quickens (the plan's 9.1), in the small window at the screen's foot, with
-       its picture and START (v8.7, v18.2); the words for a finger wherever the engine treats the device as a phone */
-    function teach() {
-      IN.briefing = true; play.busy = true;
-      const run = play.run, finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
-      const brief = W.evClearBrief + '\n' + (finger ? W.evClearTouch : W.evClearKey);
-      const go = () => { if (!live(run)) return; IN.taught = true; IN.briefing = false; play.busy = false; say('zv54i5'); inObjective(); };
-      if (kit && kit.event) kit.event({ kind: 'guard', label: W.evClearTitle, demo: 'blow', brief, low: true }).then(go, go); else go();
-    }
-    function blow() {
-      if (!IN.on || IN.recharge > 0 || !IN.worn) return false;
-      IN.recharge = 1.0;
-      sfx54('u54blow', 0.8, 0);
-      let H = null, nd = 1e9; for (const h of IN.hv) { if (h.st >= 2) continue; const d = distTo(h.x, h.z); if (d < nd) { nd = d; H = h; } }
-      if (!H || nd > HV.reach + 0.5) return true;                  // (nothing to clear: his breath goes out, nothing more)
-      if (!faces(H.x, H.z, HV.cone)) { blowWhy(W.blowFace); return true; }
-      H.st = 2; IN.cleared++;
-      sfx54('u54clear', 0.7, panTo(H.x, H.z));
-      if (IN.cleared === 1) say('zv54i6'); else if (IN.cleared === 2) say('zv54i7');
-      return true;
-    }
     /* IS HIS LOOK IN THE BRANCHES: the middle of his view, as a ray, against the tree's crown (a ball over its trunk and
        the long low limb's own, across the footway and the road): 0 clear, toward 1 as it goes in. The play warns from
        above 0 and counts from a half (c_play.js: the walk back). The balls are the fig's own, measured on its model
@@ -420,7 +433,6 @@
     const visOpen = () => { const v = kit && kit.vision ? kit.vision() : null; return !!(v && (v.on || v.held)); };
     function inTick(wdt) {
       if (!IN.on || phase !== 'in' || getState() !== 'play') return;
-      IN.recharge = Math.max(0, IN.recharge - wdt);
       const worn = amuletOn(); if (worn !== IN.worn) { IN.worn = worn; inObjective(); }
       if (play.busy) return;
       for (const [s, id, fn] of IN_BEATS) if (lead.far >= s && !IN.done.has(id)) { IN.done.add(id); fn(); if (phase !== 'in') return; }
@@ -430,10 +442,12 @@
         const d = distTo(h.x, h.z); if (d < nd) { nd = d; H = h; } }
       const tree = underTree(lead.s);
       IN.chantK = !IN.done.has('chantOn') ? 0 : tree ? 1 : H ? 0.25 + 0.6 * c01(1 - nd / HV.hear) : 0.25;
-      if (H && nd < HV.hear && !IN.taught && !IN.briefing && IN.done.has('chantOn') && !lineBusy()) { teach(); return; }
-      const can = IN.taught && IN.worn && !!H && nd < HV.reach && !tree;
-      if (can !== IN.btn) { IN.btn = can; blowButton(can); }
-      if (H && H.st === 0 && nd < HV.into) { H.st = 1; sayFrom(cast.rose, 'rs54i2'); if (kit && kit.award) kit.award('sanity', -2); }
+      if (H && IN.done.has('chantOn') && !tree) {
+        /* (the first one heard: he knows the feeling; the group feels the cold of it as they come near; then his breath) */
+        if (!IN.taught && nd < HV.hear && !lineBusy()) { IN.taught = true; say('zv54i5'); }
+        if (H.st === 0 && nd < HV.cold) { H.st = 1; if (!IN.coldSaid) { IN.coldSaid = true; sayFrom(cast.rose, 'rs54i2'); } }
+        if (H.st <= 1 && ((nd < HV.auto && faces(H.x, H.z, HV.cone)) || nd < HV.near)) inBreath(H);
+      }
       /* under the tree, the first time: his look in the branches. (His sight opened there is c_zsight.js's since R79: the
          patch it cannot make out, its ring filling three times as fast, the shut by itself with his thought; it was shut
          the instant it opened, with nothing seen) */
@@ -441,7 +455,7 @@
         if (lookInBranches() > 0.5) { IN.upT += wdt; if (IN.upT > 0.5 && !IN.upSaid) { IN.upSaid = true; say('zv54i9'); if (kit && kit.award) kit.award('sanity', -2); } } else IN.upT = 0;
       }
     }
-    function inStop() { IN.on = false; IN.btn = false; blowButton(false); if (kit && kit.urge) kit.urge(null); }
+    function inStop() { IN.on = false; if (kit && kit.urge) kit.urge(null); }
     /* THE FENCE's film from play (the plan's 8, F1): `fence` booked before it, so a game closed in it comes back after it */
     function toFence() {
       inStop(); book('fence'); play.busy = true; folOff();
@@ -554,7 +568,7 @@
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { leadTick(); if (phase && !play.busy) { const want = placeLook(lead.s); if (want !== lookName) lookAt0(want, 3.0); }
       folTick(wdt); inTick(wdt); fenceTick(); svTick54(wdt); }
-    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); holdTick(wdt, st); }
+    function fxTick(wdt, st) { flTick(wdt, st); bedsTick(wdt, st); scTick(wdt, st); holdTick(wdt, st); hvTick(wdt, st); }
     /* (M9, 16 Dec 2026, the code read's L17: THE HOLD AT THE QUESTION. Its words say the red smoke is on Ryan's shoulders,
        and the endings' films lay the fight's five knots of it on him from their first frame (c_zgame.js hairFilm), but
        nothing laid them while the question was open: after a real fight its last frame stood frozen, after a Continue
@@ -607,5 +621,5 @@
     }
     function storySnap() { return { phase, found: [...play.found], busy: play.busy, decOpen, look: lookName, lead: { s: +lead.s.toFixed(2), d: +lead.d.toFixed(2), far: +lead.far.toFixed(2), dir: lead.dir },
                                     line: FOL.map(F => [F.name, +F.s.toFixed(1), F.walking ? 1 : 0, F.held ? 1 : 0]),
-                                    walkIn: { on: IN.on, chant: +IN.chantK.toFixed(2), taught: IN.taught, worn: IN.worn, cleared: IN.cleared, heavy: IN.hv.map(h => [+h.s.toFixed(1), +h.d.toFixed(1), h.st]), btn: IN.btn },
+                                    walkIn: { on: IN.on, chant: +IN.chantK.toFixed(2), taught: IN.taught, worn: IN.worn, cleared: IN.cleared, heavy: IN.hv.map(h => [+h.s.toFixed(1), +h.d.toFixed(1), h.st]) },
                                     rails: railsSnap() }; }

@@ -77,8 +77,9 @@
         const pitch = Math.min(22, (w - 34) / 8), fx0 = cx - pitch * 4, fy = top + 35;
         for (let i = 0; i < 9; i++) { const x = fx0 + i * pitch, out = i >= 9 - gone;
           if (out) { unlit(g); g.fillStyle = '#3A1410'; g.beginPath(); g.arc(x, fy - 3, 2.6, 0, TAU); g.fill(); g.strokeStyle = 'rgba(170,60,46,0.75)'; g.lineWidth = 1; g.stroke(); continue; }
-          const fl = Math.sin(t * 9 + i * 1.9) * 0.5 + Math.sin(t * 15.3 + i * 0.7) * 0.5, hh = (12.5 + 1.6 * fl) * (low ? 0.82 + 0.14 * Math.sin(t * 21 + i) : 1), lean = 0.06 * Math.sin(t * 5.2 + i * 2.3);
-          lit(g, AMBER, 9); const fg = g.createLinearGradient(0, fy - hh, 0, fy); fg.addColorStop(0, rgba(AMBER, 0.95)); fg.addColorStop(0.55, GOLD); fg.addColorStop(1, GOLDHI);
+          /* (R100: the chant flares the nine's flames, taller and brighter, and they settle) */
+          const fr = c01(o.flare || 0), fl = Math.sin(t * 9 + i * 1.9) * 0.5 + Math.sin(t * 15.3 + i * 0.7) * 0.5, hh = (12.5 + 1.6 * fl) * (low ? 0.82 + 0.14 * Math.sin(t * 21 + i) : 1) * (1 + 0.55 * fr), lean = 0.06 * Math.sin(t * 5.2 + i * 2.3);
+          lit(g, AMBER, 9 + 16 * fr); const fg = g.createLinearGradient(0, fy - hh, 0, fy); fg.addColorStop(0, rgba(AMBER, 0.95)); fg.addColorStop(0.55, GOLD); fg.addColorStop(1, GOLDHI);
           flame(g, x, fy, hh, lean); g.fillStyle = fg; g.fill(); unlit(g);
           flame(g, x, fy - 0.6, hh * 0.5, lean * 0.6); g.fillStyle = 'rgba(255,252,238,0.9)'; g.fill(); }
         /* their nerve */

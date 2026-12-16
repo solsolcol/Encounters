@@ -293,6 +293,11 @@ for (const f of files) {
       for (const k of ['bed', 'music']) if (Array.isArray(sd[k]) && sd[k][0]) named.push(['vision.sound.' + k, sd[k][0]]); }
     if (v && v.heart && v.heart.sound) named.push(['vision.heart.sound', v.heart.sound]);
     if (ch.torch && typeof ch.torch.click === 'string') named.push(['torch.click', ch.torch.click]);
+    /* (v32.0, R99, 16 Dec 2026: "When the player says he is chanting on his own again, i dont hear any whisper chants. Is it
+       missing?": episode 5 chapter 4's walk-in chant, a bed of its `ambience`, was never made, and a bed the engine cannot
+       find plays nothing and says nothing, as its Spirit Vision's sounds had not. Every bed a chapter's ambience names has
+       its files too) */
+    for (const b of ((ch.ambience || {}).beds || [])) if (Array.isArray(b) && typeof b[0] === 'string') named.push(['ambience.beds', b[0]]);
     for (const [where, n] of named) {
       if (!HAVE_SOUND.has(n)) bad(key, `${where} names '${n}', which has no assets/audio/${n}.mp3 — the engine plays nothing`);
       else if (!HAVE_OPUS.has(n)) bad(key, `${where} names '${n}', which has no assets/audio-opus/${n}.ogg — silent wherever the Opus packs are taken`);

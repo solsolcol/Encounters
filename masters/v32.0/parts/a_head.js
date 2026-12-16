@@ -228,7 +228,9 @@
     /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
        (c_play.js bedsTick): the village, the road's insects, the tree's hush, the hill; the walk's music in and back; the
        chant through him. A film's own are its sfx cues (z_tail.js, y_endings.js) */
-    ambience: { beds: [['u54bvillage', 0], ['u54broad', 0], ['u54btree', 0], ['u54bhill', 0], ['u54min', 0], ['u54mback', 0],
+    /* (R99, 16 Dec 2026: the walk back's own bed, u54mback, was never made, by choice (the tracker's 10: from the fence to the
+       question the game's score plays); its name stood here and played nothing, which chaptertest now refuses: it is out) */
+    ambience: { beds: [['u54bvillage', 0], ['u54broad', 0], ['u54btree', 0], ['u54bhill', 0], ['u54min', 0],
                        ['u54chant', 0]] },
     voiceLine: null,
 
@@ -246,13 +248,7 @@
       objWear: 'Open Inventory and put on your LP Phiboon amulet.',
       objLead: 'Lead the group down the road to the old hospital. Stay in front.',
       objBack: 'Lead everyone back to Changi Village.',
-      // CLEAR THE PATH (the plan's 9.1): its window's words, START first (v8.7); the input named for the device (v18.5)
-      evClearTitle: 'CLEAR THE PATH',
-      evClearBrief: 'Something heavy is on the road ahead.',
-      evClearTouch: '1. Listen to your chant. It gets faster when something heavy is ahead.\n2. Turn until the dust in your torch’s light stops moving.\n3. Tap BLOW.',
-      evClearKey: '1. Listen to your chant. It gets faster when something heavy is ahead.\n2. Turn until the dust in your torch’s light stops moving.\n3. Press Space to BLOW.',
-      blowLabel: 'BLOW',
-      blowFace: 'Turn until the dust stops moving.',
+      // (CLEAR THE PATH's window, button and words went with R98: the walk in's heavy places are watched, c_play.js)
       /* THE WAY BACK'S GAME (the plan's 9.3; c_zgame.js): its callouts, the hold's name, what a tap says when it cannot
          be made, and its line on the outcome card. Plain words (R112 of episode 4 chapter 5; his R23: the golden breath) */
       rgBlow: 'BLOW. Tap what is coming.',
@@ -267,7 +263,7 @@
       rgTitle: 'CHANT. BLOW. KEEP MOVING.',
       /* (R70, 16 Dec 2026: "Cant you make this game instructions more direct and concise while reading naturally?": four
          points of 86 words cut to 55; the input is the device's own line under them, so "tap" is never said to a mouse) */
-      rgBrief: '1. You walk on your own. Blow your golden breath at each ghost before it reaches you.\n2. A red ring means it is about to reach you. Blow first, or hold EYES DOWN to stay safe.\n3. While your eyes are down, chanting refills your breath.\n4. Protect the nine behind you. A ghost that reaches them, or gets past you, frightens them.',
+      rgBrief: '1. You walk on your own. Blow your golden breath at each ghost before it reaches you.\n2. A red ring means it is about to reach you. Blow first, or hold EYES DOWN to stay safe.\n3. While your eyes are down, chanting refills your breath.\n4. Protect the nine behind you. A ghost that reaches them, or gets past you, frightens them.\n5. Clearing ghosts fills CHANT ALOUD. Save it for when too many come at once.',
       /* (R38 to R40: what one of the nine calls out as something comes for them from behind or from the road) */
       rgBehind: 'Behind us!', rgFlank: 'They are going for your people!', rgWho: 'Who is that at the back?',
       /* (R41: the words the game's own HUD is drawn with: the plate over the nine's flames; under the chant's gauge) */
@@ -280,6 +276,10 @@
       rgBroke: '{who} cannot go on.', rgBack: '{who} is walking again.',
       rgSteady: 'They chant with you. You steady.',
       rgChantNot: 'Not yet. Clear more of them and it fills.',
+      /* (R100, 16 Dec 2026: CHANT ALOUD needed: what it is for, the first time it is full; the swarm's call (with it full, and without);
+         everyone who had stopped walking again; under the tree, its last hold, which only the chant breaks) */
+      rgChantReady: 'CHANT ALOUD is ready. Save it for when they come too many to blow.',
+      rgSwarm: 'TOO MANY TO BLOW!', rgSwarmChant: 'TOO MANY TO BLOW. CHANT ALOUD!', rgBackAll: 'Everyone is walking again.',
       rgRank: 'ROAD CLEARED · {r}',
       /* (R97, 16 Dec 2026, his ticks: a miss's word where the finger came down; a soldier's hold, for a finger and for a mouse; the
          hold broken; the streak's plate and what it pays from the third; the way back's results card, its rows and how to go on) */
@@ -298,6 +298,8 @@
       walkKey: 'Hold E, Space or the mouse button to keep your eyes down and walk Ryan away from the tree. If you let go, your eyes come up.',
       rbJob1: 'Blow away the red smoke before it reaches Ryan.', rbJob2: 'Blow away the red smoke on the ground before it reaches you.',
       rbHigh: 'Not up there. Only what is near him.', rbDown: 'IT IS COMING DOWN.', rbTight: 'It is pulling him up.',
+      rbJob3: 'Your breath cannot break its hold. Press CHANT ALOUD when it is full.', rbHold: 'IT WILL NOT LET HIM GO.',
+      rbNoBlow: 'Your breath cannot break it. Chant aloud.', rbFree: 'HE IS FREE.',
       rgLostTeach: 'Clear what comes, and don’t hide too long: what you let past goes for the people behind you.',
       /* each stretch's job, in a sentence (the objective while nothing is coming) */
       rgJobs: ['Walk back to the village. Stay in front.', 'Clear the road round the bend.', 'Clear the road past the dead lamp.', 'Keep going. Watch the trees.', 'Get everyone past the big tree.'],

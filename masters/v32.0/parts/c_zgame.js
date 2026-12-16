@@ -55,10 +55,10 @@
                     12 Sanity each, and six of its seven hits were looks. A fast look now warns for 0.85 s (0.62): still half a
                     second less than a slow one (R30), and it can be met; a look that lands costs 10, as a hit does) */
                  lookWarn: 1.25, lookWarnFast: 0.85, lookHold: 0.7, lookSanity: -10, lookNerve: 0.2,
-                 chantPer: 0.07, chantPerfect: 0.14, glance: 1.5, glanceYaw: 2.5, hurry: 1.65 };
+                 chantPer: 0.09, chantPerfect: 0.17, glance: 1.5, glanceYaw: 2.5, hurry: 1.65 };      // (R100: the chant fills a little faster: two of its moments now need it)
     const RST = [RS.stair - 5, RS.lampLast + 5.5, 236.5, 212, 178, RS.tree + 7];
     const NINE54 = ['Mei Ling', 'Uncle Benny', 'Auntie Rose', 'Jason'];        // who stops, in this order, by the names the player was told
-    const RG = { on: false, run: 0, t: 0, s: 0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: 5, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0,
+    const RG = { on: false, run: 0, t: 0, s: 0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: 5, refT: 0, kick: 0, kickT: -9, hitT: -9, chantT: -9, flareT: -9, swarmT: -9, chantTold: false, yawOff: 0, pitchAim: 0,
                  clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, said: 0, wave: 0, q: 977, ghosts: [], fx: [], marks: [], frozen: false, only: null,
                  redT: -9, redK: 0, coldT: -9, coldK: 0,
                  stg: 0, stDone: false, called: false, nerve: 1, broken: 0, chant: 0, chantShown: false, urgeShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
@@ -185,10 +185,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     vec3 spRm = mix(uSpRim * mix(0.12, 1.0, smoothstep(0.015, 0.16, spL)), spP * 0.9, spRd);
     outgoingLight = spW + (spOwn * (0.8 + 0.4 * spNz) + spRm * spF * (0.5 + spNz)) * uSpK;
     float spBd = uSpDie.z > 0.0 ? uSpDie.z : uSpFeet;
-    float spFd = (dot(vSw - uSpF, uSpA) + (spNz - 0.5) * spBd * 0.8) / spBd;
+    float spFd = ((uSpDie.w > 1.5 ? length(vSw - uSpF) - uSpA.x : dot(vSw - uSpF, uSpA)) + (spNz - 0.5) * spBd * 0.8) / spBd;
     if (uSpDie.x > 0.0 || uSpDie.y > 0.0) { float spCk = 1.0 - abs(spN3(vSw * 7.0) * 2.0 - 1.0);
       outgoingLight = mix(outgoingLight, vec3(0.03, 0.027, 0.025) * (0.6 + 0.8 * spNz), uSpDie.x);
-      outgoingLight += uSpDieC * uSpDie.y * (smoothstep(0.93, 0.98, spCk) * uSpDie.x * 0.8 + (1.0 - smoothstep(0.0, 1.0, spFd)) * 1.4 * uSpDie.w); }
+      outgoingLight += uSpDieC * uSpDie.y * (smoothstep(0.93, 0.98, spCk) * uSpDie.x * 0.8 + (1.0 - smoothstep(0.0, 1.0, spFd)) * 1.4 * min(uSpDie.w, 1.0)); }
     diffuseColor.a *= smoothstep(0.0, 1.0, spFd);
     if (diffuseColor.a < 0.02) discard; }
 `;
@@ -403,6 +403,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       B.t0 = RG.t; B.size = size; B.life = life; B.drift = drift || [0, 0.25, 0]; B.sp.position.set(p[0], p[1], p[2]); B.sp.visible = true;
     }
     function burstTick(dt) {
+      chantWaveTick();
       for (const B of BURSTS) { if (!B.sp.visible) continue; const u = (RG.t - B.t0) / B.life;
         if (u >= 1 || u < 0) { B.sp.visible = false; B.sp.material.opacity = 0; continue; }
         const k = 0.35 + 0.65 * rgEase(Math.min(1, u * 1.6)); B.sp.scale.setScalar(B.size * k); B.sp.material.opacity = 0.8 * (1 - u) * (1 - u);
@@ -442,8 +443,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           ap[n * 3] = q.x; ap[n * 3 + 1] = q.y; ap[n * 3 + 2] = q.z; ac[n * 4] = q.c[0]; ac[n * 4 + 1] = q.c[1]; ac[n * 4 + 2] = q.c[2]; ac[n * 4 + 3] = a;
           as[n * 2] = q.s0 + (q.s1 - q.s0) * u; as[n * 2 + 1] = q.r; n++; }
         if (n || P.geo.instanceCount) { P.aP.needsUpdate = true; P.aC.needsUpdate = true; P.aS.needsUpdate = true; }
-        P.geo.instanceCount = n; } }
-    function dfxClear() { for (const P of DFX) { P.list.length = 0; P.geo.instanceCount = 0; } }
+        P.geo.instanceCount = n; }
+      shredTick(); }
+    function dfxClear() { for (const P of DFX) { P.list.length = 0; P.geo.instanceCount = 0; } shredClear(); }
 
     /* ================================================================ R97 (16 Dec 2026, his tick "Every clear hits hard": "a split-second
        freeze on every clear, and each ghost dies its own way with its own scream: the pocong's cloth collapsing empty, the
@@ -460,12 +462,12 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        Each kind's own scream from where it is (sound/sfx.json: u54dpoc, u54dsol, u54dpon, u54dlady). Its cold glow, mist and
        eyes go out as it starts: what is left is a thing ending. Thrown no further than a stagger (the old end threw every kind
        three or four metres up and away, the same arc for all) */
-    const DIE = { pocong: { secs: 1.5, cry: 'u54dpoc' }, soldier: { secs: 1.65, cry: 'u54dsol' }, pontianak: { secs: 1.55, cry: 'u54dpon' }, redlady: { secs: 1.9, cry: 'u54dlady' } };
+    const DIE = { pocong: { secs: 1.45, cry: 'u54dpoc' }, soldier: { secs: 1.65, cry: 'u54dsol' }, pontianak: { secs: 1.55, cry: 'u54dpon' }, redlady: { secs: 1.9, cry: 'u54dlady' } };
     function ghostDie(G, o = {}) {
       const aw = ghAway(G), k = G.kind, j = o.j || 0, push = k === 'pocong' ? 0.75 : k === 'soldier' ? 1.25 : k === 'pontianak' ? 1.4 : 0.9;
       G.st = 'back'; G.t = -(o.delay || 0); G.idle = false; G.ryFix = null; G.popped = false; G.from = [G.s, G.d, G.y || 0];
       G.to = [G.s + aw[0] * push - aw[1] * j * 0.3, G.d + aw[1] * push + aw[0] * j * 0.3, k === 'pontianak' ? Math.max(0.6, (G.y || 0) - 0.3) : 0];   // (she sinks as she burns: thrown up, she burnt behind the top of the screen)
-      G.die = { quiet: !!o.quiet, cried: false, dust: false, aura: 0, eyes: true, plane: null, ch: 0, em: 0, band: 0, col: [1, 0.4, 0.1], sp: 0 };
+      G.die = { quiet: !!o.quiet, cried: false, dust: false, aura: 0, eyes: true, plane: null, sphere: null, ch: 0, em: 0, band: 0, col: [1, 0.4, 0.1], sp: 0, shred: 0 };
     }
     /* (one end's frame: false while it lasts; true the frame it is over and the ghost gone) */
     function dieTick(G, dt) {
@@ -481,25 +483,34 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function dieDone(G) { if (G.g) G.g.scale.set(1, 1, 1); G.roll = 0; if (G.U && G.U.uSpDie) G.U.uSpDie.value.set(0, 0, 0, 0); G.die = null; G.popped = false; }
     /* (laid on its look after spiritAt has said where its feet are: the edge it is going by, how charred, how its embers glow) */
     function dieShade(G) { const D = G.die, U = G.U; if (!D || !U || !U.uSpDie) return;
-      if (D.plane) { U.uSpF.value.set(D.plane[0], D.plane[1], D.plane[2]); U.uSpA.value.set(D.plane[3], D.plane[4], D.plane[5]); }
-      else if (G.kind === 'pocong') { U.uSpF.value.set(0, -99, 0); U.uSpA.value.set(0, 1, 0); }       // (folded flat, all of it in the light: no feet coming out of nothing)
-      U.uSpDie.value.set(D.ch, D.em, D.plane ? D.band : 0, D.plane ? 1 : 0); U.uSpDieC.value.setRGB(D.col[0], D.col[1], D.col[2]); }
+      if (D.sphere) { U.uSpF.value.set(D.sphere[0], D.sphere[1], D.sphere[2]); U.uSpA.value.set(D.sphere[3], 0, 0); }   // (R98: the pocong's, from its knot)
+      else if (D.plane) { U.uSpF.value.set(D.plane[0], D.plane[1], D.plane[2]); U.uSpA.value.set(D.plane[3], D.plane[4], D.plane[5]); }
+      else if (G.kind === 'pocong') { U.uSpF.value.set(0, -99, 0); U.uSpA.value.set(0, 1, 0); }       // (all of it in the light until its end begins: no feet coming out of nothing)
+      U.uSpDie.value.set(D.ch, D.em, D.sphere || D.plane ? D.band : 0, D.sphere ? 2 : D.plane ? 1 : 0); U.uSpDieC.value.setRGB(D.col[0], D.col[1], D.col[2]); }
     /* (uSpDie.w: the edge glows only where the END is, never along the feet's own fade: build 109's picture had his feet alight) */
     /* (16 Dec 2026, their first pictures, build 108a: the pocong squashed down its height read as a pancake, a cartoon, not a cloth
        with nothing in it; the soldier's embers came out as cream blotches, the tone mapping washing a bright orange to cream; the
        lady thrown flat in the air by BeHit_FlyUp with her smoke left on the road under her. So: the pocong slumps and FALLS ON ITS
        SIDE, emptying flat as it lands; his embers are thin veins and dimmer; she recoils standing and goes up along her own body) */
     const DIE_FN = {
-      pocong(G, D, T) {
-        const k1 = rg01(T / 0.14), e1 = 1 - (1 - k1) * (1 - k1), sag = rg01(T / 0.14), q = rg01((T - 0.12) / 0.4), fall = q * q, land = rg01((T - 0.52) / 0.2), flat = rg01((T - 0.42) / 0.24);
+      /* (R98, 16 Dec 2026, Chad: "the pocong dying animation looks so lame, cant you do a better one?") THE SHROUD UNBOUND: a pocong is
+         a soul held in its burial cloth by the ties nobody undid. His breath takes it a step back and lifts it a little off the
+         road; the knot at its head bursts in gold; the cloth comes apart FROM THE KNOT OUTWARD, a gold edge going down it (the
+         shader's sphere, uSpDie.w 2: cloth, never charred), strips of it peeling away at that edge, curling up and burning from
+         their ends; soft white lights rise from where it stood: what was held in it let go. Its own scream, as before */
+      pocong(G, D, T, dt) {
+        const k1 = rg01(T / 0.16), e1 = 1 - (1 - k1) * (1 - k1), lift = Math.sin(Math.PI * rg01(T / 0.9)) * 0.16 * (1 - rg01((T - 0.9) / 0.4));
         G.s = G.from[0] + (G.to[0] - G.from[0]) * e1; G.d = G.from[1] + (G.to[1] - G.from[1]) * e1;
-        G.y = G.from[2] * (1 - rgEase(rg01(T / 0.35)));                         // (one met in the air comes down to the road)
-        if (D.side == null) D.side = G.d >= RG.d ? 1 : -1;                     // (it goes over toward the side of the path it stands on)
-        G.roll = -D.side * (1.45 * fall - (land > 0 && land < 1 ? 0.09 * Math.sin(land * Math.PI) : 0));
-        G.lean = -0.18 * sag * (1 - q);
-        if (G.g) G.g.scale.set(1 - 0.62 * rgEase(flat), 1 - 0.1 * sag - 0.05 * flat, 1 + 0.12 * flat);     // (it empties as it lands: flat where it lies)
-        if (T >= 0.52 && !D.dust) { D.dust = true; pocDust(G); }
-        ghostFade(G, 1 - rgEase(rg01((T - 0.85) / 0.62)));
+        G.y = G.from[2] * (1 - rgEase(rg01(T / 0.35))) + lift;               // (one met in the air comes down to the road, and is lifted a little)
+        G.lean = -0.22 * Math.sin(Math.PI * rg01(T / 0.5)); G.roll = 0;
+        if (G.g) G.g.scale.set(1, 1, 1);
+        const kn = [G.c1[0], G.c1[1] + 0.06, G.c1[2]], q = rg01((T - 0.08) / 1.12), R = 2.05 * Math.pow(q, 1.25);
+        D.sphere = [kn[0], kn[1], kn[2], R]; D.band = 0.2; D.ch = 0; D.em = 0.85; D.col = [0.95, 0.66, 0.26];
+        if (!D.dust) { D.dust = true; pocKnot(G, kn); }                     // (the knot bursts)
+        /* the strips: each comes away as the edge passes its height, round the body in turn */
+        for (let j = 0; j < SHRED_N; j++) { if (D.shred & (1 << j)) continue; const yj = kn[1] - 0.18 - j * 0.15; if (R < kn[1] - yj) break; D.shred |= 1 << j; shredGo(G, j, yj); }
+        if (T > 0.22) pocMotes(G, kn, R, dt);
+        ghostFade(G, 1 - rg01((T - 1.15) / 0.3));
       },
       soldier(G, D, T, dt) {
         const k1 = rg01(T / 0.5), e1 = 1 - (1 - k1) * (1 - k1);
@@ -530,14 +541,66 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       },
     };
     /* the pocong come down on its side: dust thrown out along it on the road, and a dark breath leaving it */
-    function pocDust(G) { G.g.updateWorldMatrix(true, false); const gy = gy54(G.d);
-      for (let i = 0; i < 14; i++) { _zgA.set(0, 0.1 + (i / 13) * 1.5, 0); G.g.localToWorld(_zgA); const a = dRnd() * 6.283, v = 0.6 + dRnd() * 0.8;
-        dfx(false, { x: _zgA.x, y: gy + 0.06, z: _zgA.z, vx: Math.cos(a) * v, vy: 0.15 + dRnd() * 0.2, vz: Math.sin(a) * v, drag: 3.0, g: -0.2,
-          s0: 0.25 + dRnd() * 0.15, s1: 0.8 + dRnd() * 0.45, c: [0.5, 0.47, 0.42], a0: 0.45, fin: 0.08, life: 0.8 + dRnd() * 0.4, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 1.5 }); }
-      _zgA.set(0, 0.8, 0); G.g.localToWorld(_zgA);
-      for (let i = 0; i < 6; i++) dfx(false, { x: _zgA.x + (dRnd() - 0.5) * 0.3, y: gy + 0.2 + i * 0.12, z: _zgA.z + (dRnd() - 0.5) * 0.3, vx: (dRnd() - 0.5) * 0.15, vy: 0.6 + dRnd() * 0.4, vz: (dRnd() - 0.5) * 0.15, drag: 0.5,
-        s0: 0.3, s1: 1.0 + dRnd() * 0.4, c: [0.13, 0.15, 0.2], a0: 0.55, fin: 0.25, fout: 1.4, life: 1.3 + dRnd() * 0.4, t0: RG.t + 0.1 + i * 0.07, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 0.8 });
+    /* (R98) THE KNOT BURSTS: a gold flash at its head, gold sparks thrown up and out, a few white scraps of the tie */
+    function pocKnot(G, kn) {
+      burstAt(kn, 1.5, 0.45, [0, 0.35, 0]);
+      for (let i = 0; i < 16; i++) { const a = dRnd() * 6.283, v = 1.2 + dRnd() * 1.6, up = 0.6 + dRnd() * 1.4;
+        dfx(true, { x: kn[0], y: kn[1], z: kn[2], vx: Math.cos(a) * v, vy: up, vz: Math.sin(a) * v, g: -2.2, drag: 1.6, s0: 0.07 + dRnd() * 0.04, s1: 0.015, c: [1.0, 0.72, 0.3], a0: 1, fin: 0.03, life: 0.45 + dRnd() * 0.4 }); }
+      for (let i = 0; i < 7; i++) { const a = dRnd() * 6.283, v = 0.4 + dRnd() * 0.7;
+        dfx(false, { x: kn[0] + Math.cos(a) * 0.05, y: kn[1], z: kn[2] + Math.sin(a) * 0.05, vx: Math.cos(a) * v, vy: 0.7 + dRnd() * 0.6, vz: Math.sin(a) * v, g: -0.9, drag: 1.4,
+          s0: 0.06 + dRnd() * 0.04, s1: 0.05, c: [0.62, 0.6, 0.55], a0: 0.95, fin: 0.04, fout: 0.8, life: 0.8 + dRnd() * 0.5, r: dRnd() * 6.3, vr: (dRnd() - 0.5) * 12 }); }
       if (kit && kit.buzz) kit.buzz([18]); }
+    /* (R98) WHAT WAS HELD IN IT, LET GO: soft white lights rising from the gold edge as it goes down it, and from where it stood */
+    function pocMotes(G, kn, R, dt) { const D = G.die; D.sp += dt * 34;
+      const y = Math.max(G.c0[1] + 0.1, kn[1] - R * 0.92);
+      while (D.sp >= 1) { D.sp -= 1; const a = dRnd() * 6.283, r = 0.1 + dRnd() * 0.18;
+        dfx(true, { x: kn[0] + Math.cos(a) * r, y: y + (dRnd() - 0.3) * 0.25, z: kn[2] + Math.sin(a) * r, vx: Math.cos(a) * 0.12, vy: 0.45 + dRnd() * 0.5, vz: Math.sin(a) * 0.12, g: 0.15, drag: 0.6,
+          s0: 0.05 + dRnd() * 0.05, s1: 0.02, c: [0.78, 0.82, 0.9], a0: 0.85, fin: 0.12, life: 1.3 + dRnd() * 0.7 }); } }
+    /* (R98) THE STRIPS OF ITS SHROUD: ten long thin strips (a cloth's soft edges across them), each coming away at the gold edge where
+       it passes, its free end going out and up round the body while its other end is still on it, so it peels; then it is all off,
+       curling up and burning from its free end, gold at the burn, until nothing is left. Every point a function of the game's
+       clock from its start (RG.t), drawn by one small program; a probe that lays an end at an instant gets the same strips */
+    const SHRED_N = 10, SHRED_SEG = 10;
+    const SHRED = (() => { const L = [];
+      const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
+        vertexShader: 'attribute vec4 c4; varying vec4 vC; varying vec2 vU;\nvoid main() { vC = c4; vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'varying vec4 vC; varying vec2 vU;\nvoid main() { float e = smoothstep(0.0, 0.32, vU.y) * smoothstep(1.0, 0.68, vU.y); float a = vC.a * e; if (a < 0.004) discard; gl_FragColor = vec4(vC.rgb, a); }' });
+      mats.push(mat);
+      for (let i = 0; i < SHRED_N; i++) { const n = (SHRED_SEG + 1) * 2, g = new THREE.BufferGeometry();
+        const pos = new Float32Array(n * 3), c4 = new Float32Array(n * 4), uv = new Float32Array(n * 2), idx = [];
+        for (let k = 0; k <= SHRED_SEG; k++) { uv[k * 4] = k / SHRED_SEG; uv[k * 4 + 1] = 0; uv[k * 4 + 2] = k / SHRED_SEG; uv[k * 4 + 3] = 1;
+          if (k < SHRED_SEG) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('c4', new THREE.BufferAttribute(c4, 4).setUsage(THREE.DynamicDrawUsage));
+        g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); owned.push(g);
+        const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.visible = false; m.renderOrder = 8; world.add(m);
+        L.push({ m, g, pos, c4, on: false }); }
+      return L; })();
+    function shredGo(G, j, yj) { const S = SHRED[j]; if (!S) return;
+      const a = j * 2.399 + (dRnd() - 0.5) * 0.5, ax = G.c0[0], az = G.c0[2];
+      Object.assign(S, { on: true, t0: RG.t, cx: ax, cz: az, y0: yj, th: a, r0: 0.2 + dRnd() * 0.05, sg: j % 2 ? 1 : -1, w: 0.075 + dRnd() * 0.04, tw: dRnd() * 6.3, out: 0.7 + dRnd() * 0.5, up: 0.45 + dRnd() * 0.35 }); }
+    const _shE = new THREE.Vector3();
+    function shredAt(S, tau, o) { if (tau <= 0) tau = 0;
+      const th = S.th + S.sg * (2.0 * tau + 1.4 * tau * tau), r = S.r0 + S.out * tau + 0.35 * tau * tau, y = S.y0 + S.up * tau + 0.85 * tau * tau;
+      o[0] = S.cx + Math.cos(th) * r; o[1] = y; o[2] = S.cz + Math.sin(th) * r; return o; }
+    function shredTick() {
+      let any = false; camera.getWorldPosition(_shE); const p0 = [0, 0, 0], p1 = [0, 0, 0];
+      for (const S of SHRED) { if (!S.on) { if (S.m.visible) S.m.visible = false; continue; }
+        const tau = RG.t - S.t0; if (tau < 0) continue;
+        if (tau > 1.35) { S.on = false; S.m.visible = false; continue; }
+        any = true; const P = S.pos, C = S.c4, burn = (tau - 0.32) / 0.85 * (SHRED_SEG + 3);
+        for (let k = 0; k <= SHRED_SEG; k++) {
+          shredAt(S, tau - k * 0.05, p0); shredAt(S, tau - k * 0.05 - 0.02, p1);
+          let tx = p0[0] - p1[0], ty = p0[1] - p1[1], tz = p0[2] - p1[2]; if (Math.hypot(tx, ty, tz) < 1e-5) { tx = 0; ty = 1; tz = 0; }
+          const vx = _shE.x - p0[0], vy = _shE.y - p0[1], vz = _shE.z - p0[2];
+          let sx = ty * vz - tz * vy, sy = tz * vx - tx * vz, sz = tx * vy - ty * vx; const sl = Math.hypot(sx, sy, sz) || 1;
+          const w = S.w * (0.35 + 0.65 * Math.abs(Math.cos(S.tw + k * 0.55 + tau * 5))) * 0.5 / sl; sx *= w; sy *= w; sz *= w;
+          P[k * 6] = p0[0] - sx; P[k * 6 + 1] = p0[1] - sy; P[k * 6 + 2] = p0[2] - sz; P[k * 6 + 3] = p0[0] + sx; P[k * 6 + 4] = p0[1] + sy; P[k * 6 + 5] = p0[2] + sz;
+          const gone = k < burn - 1.2, edge = !gone && k < burn + 0.4, fin = rg01(tau / 0.08);
+          const r = edge ? 1.0 : 0.6, gg = edge ? 0.62 : 0.58, b = edge ? 0.24 : 0.53, a = gone ? 0 : (edge ? 0.95 : 0.92) * fin;
+          for (const o of [k * 8, k * 8 + 4]) { C[o] = r; C[o + 1] = gg; C[o + 2] = b; C[o + 3] = a; } }
+        S.g.attributes.position.needsUpdate = true; S.g.attributes.c4.needsUpdate = true; S.m.visible = true; }
+      return any; }
+    function shredClear() { for (const S of SHRED) { S.on = false; S.m.visible = false; } }
     /* a soldier crumbling: ash pouring off where the edge has reached him (pale enough to be seen at night, a hand's width a
        flake), a grey cloud off the edge, falling to the road and lying there; a few embers up */
     function ashFall(G, hY, dt) { const D = G.die; D.sp += dt * 110;
@@ -578,7 +641,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const to = RG.stopTo != null ? RG.stopTo : RG.grab ? 0.32 : RG.slowT > RG.t ? 0.3 : null;
       if (kit && kit.railsSlow) kit.railsSlow(to, { secs: to == null ? 0.07 : 0 }); }
     /* THE STREAK (R97): a clear adds to it and pays (CHANT ALOUD fills faster from the third in a row); a miss or a hit loses it */
-    function chantGain(perfect) { const m = 1 + 0.15 * Math.min(6, Math.max(0, RG.streak - 2)); RG.chant = Math.min(1, RG.chant + (perfect ? RN.chantPerfect : RN.chantPer) * m); }
+    function chantGain(perfect) { const m = 1 + 0.15 * Math.min(6, Math.max(0, RG.streak - 2)); RG.chant = Math.min(1, RG.chant + (perfect ? RN.chantPerfect : RN.chantPer) * m);
+      /* (R100: the first time it is full, what it is for) */
+      if (RG.chant >= 1 && !RG.chantTold && !RG.boss) { RG.chantTold = true; if (kit && kit.pop) kit.pop(W.rgChantReady, { screen: { sx: 0.5, sy: 0.4 }, tone: 'gold', secs: 3.0, key: 'nine54' }); } }
     function streakLost() { if (RG.streak >= 2) { RG.lostN = RG.streak; RG.lostT = RG.t; } RG.streak = 0; }
     function tapMarkAt(r, k) { if (!r || !Number.isFinite(r.sx)) return; RG.tapFx.push({ x: r.sx, y: r.sy, t0: RG.t, k }); if (RG.tapFx.length > 6) RG.tapFx.shift(); }
     /* WHERE A HIT CAME FROM (R97): the side of him it was first seen on (a pocong, a soldier), or where its strike began (the
@@ -624,7 +689,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         burstAt(p, Math.max(2.3, far * 0.16), 0.5, [0, 0.4, 0]);
         /* (a far one: the breath is SEEN going out to it, a run of gold down its line) */
         if (far > 7) for (let m = 4; m < far - 1.5; m += 4) RG.fx.push({ at: RG.t + m * 0.004, p: [o[0] + d[0] * m, o[1] - 0.12 + d[1] * m, o[2] + d[2] * m], size: 0.8, life: 0.22 });
-      } else missFizzle(o, d);                                   // (R97: a breath that found nothing breaks up grey, a few metres off)
+      } else { missFizzle(o, d); if (RG.boss && RB.ph === 3 && RB.freed < 0) rgSay(W.rbNoBlow, 'noblow54'); }   // (R97: a breath that found nothing breaks up grey; R100: under the last hold, why)
       /* (his breath on the road: its two takes in turn and never at the same pitch twice running, by a count of its own,
          so nothing is drawn from the game's stream for a sound: v6.15. R97: higher as the streak climbs; a miss weak and low) */
       { const n = RG.blowN = (RG.blowN || 0) + 1, up = hit ? 1 + Math.min(0.3, 0.035 * RG.streak) : 0.84; sfx54(n % 2 ? 'u54blow' : 'u54blowb', hit ? 0.9 : 0.6, 0, BLOW_RATE[n % BLOW_RATE.length] * up); } RG.tapT = RG.t;
@@ -930,10 +995,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     }
     function scare(G) {
       hurtFrom(G);                                              // (R97: where it came from, before anything moves it)
-      RG.hits++; RG.stHits++; streakLost(); RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; G.st = 'through'; G.t = 0;
+      RG.hits++; RG.stHits++; streakLost(); RG.kick = 1; RG.kickA = 1; RG.kickT = RG.t; RG.redT = RG.t; RG.hitT = RG.t; G.st = 'through'; G.t = 0;
       if (kit && kit.buzz) kit.buzz([90, 40, 180]);
       sfx54('u54scare', 1, 0); sfx54('u54msting', 0.9, 0);       // (the scare's own sound and the score's hit, together)
-      cutLine('zv'); VO.wait.length = 0; voGrunt('ugh'); rgAt(1.1, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it)
+      /* (R103, 16 Dec 2026, Chad: "When the player gets hit by the entity during the minigame, there should be a big screen shake
+         effect and a groan sound from the player": THE HIT'S SHAKE in rgPose, RG.hitT; his groan of pain, the 'groan' pool's,
+         the old short cry only where none is voiced) */
+      cutLine('zv'); VO.wait.length = 0; if (!voGrunt('groan')) voGrunt('ugh'); rgAt(1.4, () => voSay('hit', { pri: 2, wait: 1.5 }));   // (a hit knocks his words out of him, and a cry: R41 of chapter 3; then what he says of it)
       if (RG.stg === 0) return;                                  // (the stair's foot cannot be failed: its scare costs nothing)
       rgNerve(-RN.hit); RG.chant *= 0.5;                      // (a scare takes half of what the chant had gathered)
       rgCost(RW.hitSanity);
@@ -1040,16 +1108,52 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     function holdUrge() { if (!kit || !kit.railsHoldUrge) return;
       const want = !!(RG.on && !RG.ended && !RG.failed && !RG.held && ((RG.look && RG.look.st === 'warn') || RG.breath <= 0));
       if (want !== RG.urgeShown) { RG.urgeShown = want; kit.railsHoldUrge(want); } }
+    /* (R100) THE SWARM COMES: four pocongs from four sides at once, and with them the soldiers (at the dead lamp) or the pontianak and
+       two soldiers (at the banana clumps); a held instant, then the game slowed a second; the call; the chant's button asking */
+    function swarmGo() {
+      const k = RG.stg, full = RG.chant >= 1; RG.swarmT = RG.t;
+      sfx54('u54msting', 1, 0); sfx54('u54cry', 0.85, 0); if (kit && kit.buzz) kit.buzz([60, 40, 60, 40, 140]);
+      rgStop(0.16, 0.5); if (kit && kit.railsSlow) { kit.railsSlow(0.5, { secs: 0.1 }); RG.slowT = RG.t + 1.0; }
+      if (kit && kit.pop) kit.pop(full ? W.rgSwarmChant : W.rgSwarm, { screen: { sx: 0.5, sy: 0.3 }, tone: 'gold', big: true, secs: 2.4, key: 'call54' });
+      voSay('swarm', { pri: 3 });
+      [[-8.5, 0.5, false], [-10.8, -1.3, true], [-6.6, -6.1, false], [-7.6, 7.6, true]].forEach(([a, d, fast], i) => rgAt(0.18 + i * 0.2, () => {
+        const G = ghostSpawn(clearOfTrees(RG.s + a), d, fast, d < -4 ? { y0: -1.05 } : {}); if (G) { G.bound = true; G.tellAt = 1.1 + 0.3 * i; } }));
+      const sol = (G, i, s0, d0) => rgAt(0.45 + i * 0.32, () => { if (G.on) return; ghostStart(G, { st: 'stand', s: s0, d: d0, rank: i, walked: 0, solo: true, turn: 0 }); soldierGo(G); });
+      if (k === 2) SOLDIERS.forEach((G, i) => sol(G, i, RG.s - 4 - i * 2.6, 7.4 + i * 0.7));
+      else { rgAt(0.35, () => { if (!PONTI.on) ghostStart(PONTI, { st: 'perch', home: [RG.s - 9, 3.0, 5.4], s: RG.s - 9, d: 3.0, y: 5.4, wait: 0.9, pass: 1, hp: 2, side: 1, over: false, air: true }); });
+        SOLDIERS.slice(0, 2).forEach((G, i) => sol(G, i, clearOfTrees(RG.s - 5 - i * 2.2), -6.3)); }
+      camTo(wp54(RG.s - 7.5, 0.6, 1.4), { zoom: 0.82, secs: 2.8, how: 'pan' });
+      chantBtn(); }
+    /* CHANT ALOUD (R100): pressed when full, he chants out loud and the nine take it up. A gold wave goes out along the road and round
+       him; EVERY ghost on the road ends its own way (one that holds him lets go); the world slowed a moment, a flash of gold-white
+       light, the lens jolted; the nine's flames flare; their nerve whole again and EVERY one who had stopped walks again. Under the
+       tree it is the only thing that breaks its last hold on Ryan */
     function chantAloud() { if (!RG.on || RG.ended || RG.failed || RG.chant < 1) return;
-      RG.chant = 0; chantBtn(); voSay('chantUp', { pri: 3 });
-      { let n = 0; for (const G of RG.ghosts.slice()) { if (!GH_OPEN[G.kind].includes(G.st) && G.st !== 'reel' && G.st !== 'pushed' && G.st !== 'round') continue;
-        { rgRnd(); const j = (rgRnd() - 0.5) * 1.6; ghostDie(G, { j, delay: 0.1 * Math.min(6, Math.hypot(G.s - RG.s, G.d - RG.d) / 2.5), quiet: n++ > 1 }); } RG.clears++; RG.stClears++; } }
-      rgNerve(0.2);
-      if (RG.broken > 0) { RG.broken--; voFreed(RG.broken); if (kit && kit.pop) kit.pop(W.rgBack.replace('{who}', NINE54[Math.min(NINE54.length - 1, RG.broken)]), { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 1.8, key: 'nine54' }); }
-      if (kit && kit.railsSlow) { kit.railsSlow(0.35, { secs: 0.1 }); RG.slowT = RG.t + 0.42; }
-      rgCall(W.rgChantCall); sfx54('u54chantall', 1, 0); sfx54('u54mchantup', 0.9, 0); if (kit && kit.buzz) kit.buzz([40, 30, 40, 30, 120]);
-      for (let i = 1; i <= 8; i++) { const [x, z] = roadPos(RG.s - i * 2.4 * (RG.mirror ? -1 : 1), RG.d + (i % 2 ? 0.55 : -0.55)); RG.fx.push({ at: RG.t + i * 0.06, p: [x, 0.85, z] }); }
-      if (RG.boss) for (const Q of RB.runners) if (Q.on) { Q.on = false; RG.clears++; } }
+      RG.chant = 0; chantBtn(); voSay('chantUp', { pri: 3 }); RG.chantT = RG.t; RG.flareT = RG.t;
+      if (RG.grab) { const Gg = RG.grab.G; grabOff(); if (Gg && Gg.on && Gg.st === 'hold') { RG.clears++; RG.stClears++; ghostDie(Gg, { j: 0 }); } }
+      { let n = 0; for (const G of RG.ghosts.slice()) { if (!G.on || G.st === 'back' || G.st === 'off' || G.st === 'hid' || G.st === 'through') continue;
+          const dist = Math.hypot(G.s - RG.s, G.d - RG.d); if (dist > 42) continue;
+          rgRnd(); const j = (rgRnd() - 0.5) * 1.6; ghostDie(G, { j, delay: 0.07 * Math.min(9, dist / 2.5), quiet: n++ > 1 }); RG.clears++; RG.stClears++; } }
+      rgNerve(1);
+      if (RG.broken > 0) { while (RG.broken > 0) { RG.broken--; voFreed(RG.broken); }
+        if (kit && kit.pop) kit.pop(W.rgBackAll, { screen: { sx: 0.5, sy: 0.42 }, tone: 'white', secs: 2.0, key: 'nine54' }); }
+      if (kit && kit.railsSlow) { kit.railsSlow(0.3, { secs: 0.08 }); RG.slowT = RG.t + 0.55; }
+      if (kit && kit.edge) { kit.edge({ color: [1.0, 0.84, 0.5], k: 0.85, secs: 0.06 }); rgAt(0.3, () => { if (kit && kit.edge) kit.edge(null); }); }
+      RG.kick = 1; RG.kickA = 0.45; RG.kickT = RG.t;
+      rgCall(W.rgChantCall); sfx54('u54chantall', 1, 0); sfx54('u54mchantup', 0.95, 0); sfx54('u54clear', 0.8, 0, 0.8); if (kit && kit.buzz) kit.buzz([40, 30, 40, 30, 160]);
+      for (let i = 1; i <= 10; i++) { const [x, z] = roadPos(RG.s - i * 2.6 * (RG.mirror ? -1 : 1), RG.d + (i % 2 ? 0.6 : -0.6)); RG.fx.push({ at: RG.t + i * 0.05, p: [x, 0.85, z], size: 1.6 }); }
+      if (RG.boss) { for (const Q of RB.runners) if (Q.on) { Q.on = false; Q.burn = RG.t; RG.clears++; }
+        if (RB.ph === 3 && RB.freed < 0) bossFreed(); } }
+    /* (R100) THE CHANT'S WAVE on the road: a gold ring going out from where he stands, fast, and gone (laid with the bursts) */
+    const CHW = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+      const g = x.createRadialGradient(128, 128, 96, 128, 128, 127); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 256, 256); const tx = new THREE.CanvasTexture(c); owned.push(tx);
+      const m = new THREE.MeshBasicMaterial({ map: tx, color: 0xffc46a, transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending, fog: false }); mats.push(m);
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); owned.push(q.geometry); q.rotation.x = -Math.PI / 2; q.renderOrder = 9; q.visible = false; q.frustumCulled = false; world.add(q); return q; })();
+    function chantWaveTick() { const u = (RG.t - (RG.chantT == null ? -9 : RG.chantT)) / 0.9;
+      if (u < 0 || u >= 1) { if (CHW.visible) CHW.visible = false; return; }
+      const r = 1.2 + 30 * (1 - (1 - u) * (1 - u)); CHW.scale.set(r, r, 1); CHW.position.set(yaw.position.x, gy54(RG.d) + 0.06, yaw.position.z);
+      CHW.material.opacity = 0.95 * (1 - u) * (1 - u); CHW.visible = true; }
     /* A STRETCH BEGUN, AND A STRETCH CLEARED: its rank from what it cost (S, A, B or C), the nerve lifted, the look back
        over his shoulder at the nine, and THE GAME'S PLACE KEPT: the mark says which stretch is next and how many of the
        nine have stopped, and the run is held as it stands (kit.losePoint), so a loss begins that stretch again */
@@ -1146,9 +1250,14 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          hands and dragged down as his time goes, every tap jolting it back) */
       const cu = (RG.t - RG.clrT) / 0.26, cpk = cu >= 0 && cu < 1 ? (1 - cu) * (1 - cu) : 0, G2 = RG.grab, gw = G2 ? G2.w : 0,
             gpull = G2 ? 0.16 * rg01(gw / RW.grabWin) * (1 - G2.k) : 0, gsh = G2 ? 0.028 : 0;
-      const pk = { yaw: cpk * 0.01 * Math.sin(cu * 41) + gsh * 0.5 * Math.sin(gw * 31), pitch: cpk * 0.008 * Math.sin(cu * 37 + 1) - gpull + gsh * 0.4 * Math.sin(gw * 27 + 2),
-                   roll: cpk * 0.018 * Math.sin(cu * 29) + gsh * Math.sin(gw * 23), fov: 1 - 0.04 * cpk };
-      return { x: x + sway * Math.cos(face), y: RW.eye + bob, z: z - sway * Math.sin(face),
+      /* (R103) THE HIT'S SHAKE: the whole view thrown about for most of a second, hard at once and dying away (yaw, pitch and roll on
+         three unrelated beats, the eye itself knocked a few centimetres), the lens punched in a little */
+      const hu = (RG.t - (RG.hitT == null ? -9 : RG.hitT)) / 0.85, hs = hu >= 0 && hu < 1 ? (1 - hu) * (1 - hu) : 0;
+      const pk = { yaw: cpk * 0.01 * Math.sin(cu * 41) + gsh * 0.5 * Math.sin(gw * 31) + hs * 0.055 * (Math.sin(hu * 61) + 0.5 * Math.sin(hu * 97 + 1.3)),
+                   pitch: cpk * 0.008 * Math.sin(cu * 37 + 1) - gpull + gsh * 0.4 * Math.sin(gw * 27 + 2) + hs * 0.045 * Math.sin(hu * 67 + 0.7),
+                   roll: cpk * 0.018 * Math.sin(cu * 29) + gsh * Math.sin(gw * 23) + hs * 0.11 * Math.sin(hu * 43 + 2.1), fov: (1 - 0.04 * cpk) * (1 - 0.06 * hs) };
+      const hx = hs * 0.05 * Math.sin(hu * 73), hy = hs * 0.035 * Math.sin(hu * 59 + 1.1);
+      return { x: x + sway * Math.cos(face) + hx * Math.cos(face), y: RW.eye + bob + hy, z: z - sway * Math.sin(face) - hx * Math.sin(face),
                yaw: face + RG.cy.x * (1 - dk) * (1 - gl) + RN.glanceYaw * gl + hand * Math.sin(RG.t * 1.7 + 1.3) + pk.yaw,
                pitch: (RG.cp.x * (1 - dk) + RW.downPitch * dk) * (1 - gl) - 0.06 * gl - 0.2 * dip * (1 - dk) + kick * 0.22 + tk * 0.012 + hand * Math.sin(RG.t * 2.3) + pk.pitch,
                roll: kick * 0.09 * Math.sin(ku * 26) + RG.cr.x * (1 - dk) + pk.roll, fov: (fov + 4 * gl) * pk.fov };
@@ -1196,7 +1305,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
          objective's own box where it really stands, read each frame: on a phone that box is one line or two); THE CHANT
          GATHERING at the screen's foot until its button stands in the middle */
       { const top = nineTop, nerve = RG.nerve, broken = RG.broken, pw = Math.min(236, Ww * 0.6 / hk);
-        L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: scaled((g) => H54.nine(g, 0, 0, { nerve, broken, t: T, w: pw, label: W.rgNine })) });
+        L.push({ sx: 0.5, sy: top / Hh, r: 1, draw: scaled((g) => H54.nine(g, 0, 0, { nerve, broken, t: T, w: pw, label: W.rgNine, flare: rg01(1 - (RG.t - (RG.flareT == null ? -9 : RG.flareT)) / 1.3) })) });
         /* (the chant's gauge is the engine's own button now: chantBtn) */ }
       if (RG.boss) bossMarks(L);
       /* (the tracker's 9 row 10, boss70 05: a ring on the tree's crown was drawn across THE NINE's plate at the top. Every mark
@@ -1314,6 +1423,22 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
           rgAt(1.15, () => { put1(SOLDIERS[0], RG.s - 2.4, 7.3);
             tick54(quiet, () => rgAt(0.4, () => { put1(SOLDIERS[1], clearOfTrees(RG.s + 4.4), -3.8);
               tick54(quiet, () => rgAt(0.35, () => put1(SOLDIERS[2], RG.s - 4.8, 0.35))); })); }); }); } },
+      /* VERGE (R98, 16 Dec 2026, Chad: "Why repeat so many pocongs at the start?"): one headless soldier among the bank's trees
+         beside him, at attention; a rustle, the lens finds him; he steps out and runs at him. The stair's foot teaches the far
+         one (a pocong at the lamp) and the one from the side (this): two kinds before the bend, not two pocongs */
+      verge: { side: 'R', kind: 'soldier', can: (s) => Math.abs(s - 6 - RS.tree) > 9, go() {
+        const G = SOLDIERS.find(g => !g.on); if (!G) return BEATS.trunk.go();
+        const s = clearOfTrees(RG.s - 6.2);
+        ghostStart(G, { st: 'stand', s, d: -6.4, rank: 0, walked: 0, solo: true, turn: 0 });
+        sfx54('u54rustle', 1, 0); camTo(wp54(s, -6.2, 1.4), { zoom: 1.35, secs: 1.3, how: 'whip' });
+        rgAt(1.1, () => { if (!G.on || G.st !== 'stand') return; soldierGo(G); camTo(G, { zoom: 1.15, secs: 2.4, how: 'follow' }); }); } },
+      /* THE SWARM (R100, 16 Dec 2026, Chad: "I also dont understand the point of the chant aloud button, when is it needed? I can clear
+         the entire game without using it once ... If it is a mechanic, then it needs a reason to be utilized. It needs to be impactful
+         and powerful and needed"): at the end of the lamp that dies and of the banana clumps, they come all at once from every side,
+         more than his five breaths can answer, and at the nine. The game holds an instant and slows; "TOO MANY TO BLOW. CHANT
+         ALOUD!"; the chant's button beats. What reaches the line costs the nine dearly (a hit, or one let past under his eyes down):
+         without the chant one of them stops. With it, the road is cleared at a stroke */
+      swarm: { side: 'X', kind: 'swarm', go() { swarmGo(); } },
       /* SENTRY: one marks time on the road's middle line far ahead, his back turned; then he turns and runs at him */
       sentry: { side: 'A', kind: 'soldier', go() {
         const G = SOLDIERS.find(g => !g.on); if (!G) return BEATS.crosser.go();
@@ -1358,13 +1483,16 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        far one and the one from the side); 1 the bend; 2 the lamp that dies; 3 the banana clumps under the dead lamp;
        4 under the limb (the lady in red for the whole of it; the tree's two looks). */
     const SLOTS = [
-      [[284.2, 'farLamp'], [277.6, 'trunk']],
+      [[284.2, 'farLamp'], [277.6, 'verge']],
       [[266.4, null], [260, null], [253.6, null], [247, null], [241, null]],
-      [[236.2, 'parade'], [229.5, null], [223.5, null], [217.5, null]],
-      [[210.6, null], [204.2, 'perch'], [197.6, null], [191, null], [184.6, null]],
+      [[236.2, 'parade'], [229.5, null], [223.5, null], [218.5, null], [214.2, 'swarm']],
+      [[210.6, null], [204.2, 'perch'], [197.6, null], [191, null], [186.4, null], [181.4, 'swarm']],
       [[176.5, 'ladyLamp'], [170, null], [162, 'look'], [155.5, 'limb'], [151, null], [147.5, 'lookFast']],
     ];
-    const POOL = [[], ['bundle!', 'drain', 'across', 'crown', 'crosser', 'fake', 'tail', 'trunk'], ['flank', 'sentry', 'drain', 'crown', 'tail', 'fake', 'trunk'],
+    /* (R98: stretch 1 was all pocongs, and so had been the stair's foot: seven encounters before anything else. Its pool takes the
+       sentry and the pontianak's banana and overhead beside its single pocongs, and the many-at-once pocong beats, across and
+       crown, wait for the stretches after it) */
+    const POOL = [[], ['bundle!', 'drain', 'crosser', 'fake', 'tail', 'trunk', 'sentry', 'banana', 'overhead'], ['flank', 'sentry', 'across', 'crown', 'tail', 'fake', 'trunk'],
                   ['sea', 'banana', 'overhead', 'crosser', 'flank', 'tail', 'crown', 'drain'], ['flank', 'drain', 'fake', 'tail']];
     /* THE DRAW (R39: "This is so predictable"): for each free place, one of the pool that has not played in this stretch,
        that the road can stage there, and that does not come from the side the last one came from. The stream it draws
@@ -1373,12 +1501,16 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const out = [], used = new Set(), pool = POOL[k] || [], must = pool.filter(n => n.endsWith('!')).map(n => n.slice(0, -1)), names = pool.map(n => n.replace('!', '')).filter(n => !must.includes(n));
       const free = SLOTS[k].map((q, i) => (q[1] ? -1 : i)).filter(i => i > 0), mustAt = {};
       for (const m of must) { if (!free.length) break; mustAt[free.splice(Math.floor(rgRnd() * free.length), 1)[0]] = m; }
-      let prev = null;
+      let prev = null, prevKind = k === 0 ? null : (out.length ? out[out.length - 1].kind : (RG.plan.length ? RG.plan[RG.plan.length - 1].kind : null));
       SLOTS[k].forEach(([s, fixed], i) => { let name = fixed || mustAt[i];
-        if (!name) { let c = names.filter(n => !used.has(n) && BEATS[n].side !== prev && (!BEATS[n].can || BEATS[n].can(s)));
-          if (!c.length) c = names.filter(n => !used.has(n) && (!BEATS[n].can || BEATS[n].can(s)));
+        if (!name) { const ok = (n) => !used.has(n) && (!BEATS[n].can || BEATS[n].can(s));
+          /* (R98) a kind other than the last one's first, then a side other than the last one's, then anything the road can stage */
+          let c = names.filter(n => ok(n) && BEATS[n].kind !== prevKind && BEATS[n].side !== prev);
+          if (!c.length) c = names.filter(n => ok(n) && BEATS[n].kind !== prevKind);
+          if (!c.length) c = names.filter(n => ok(n) && BEATS[n].side !== prev);
+          if (!c.length) c = names.filter(ok);
           name = c.length ? c[Math.floor(rgRnd() * c.length)] : 'fake'; }
-        used.add(name); const Bt = BEATS[name]; prev = Bt.side;
+        used.add(name); const Bt = BEATS[name]; prev = Bt.side; prevKind = Bt.kind;
         out.push({ st: k, s: fixed ? s : s + (rgRnd() - 0.5) * 1.6, name, side: Bt.side, kind: Bt.kind, over: !!Bt.over || (k === 4 && name !== 'ladyLamp'), go: () => Bt.go() }); });
       return out; }
     function planAll() { RG.plan.length = 0; for (let k = 0; k < SLOTS.length; k++) for (const w of planStretch(k)) RG.plan.push(w); }
@@ -1473,8 +1605,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        65 s, seven hits, Sanity 20, still its first part. A fight nobody can win is no fight: a strand now grows back after 24 s.
        One who does nothing still loses Ryan in 13 s (four pulled tight)) */
     const BN = { strands: 5, slide: 6.2, slideMin: 4.4, stagger: 1.5, regrow: 24, tightMax: 4, lookGap: 0.45, tightDrain: 0.02, lift: 0.055,
-                 runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14 };
-    const RB = { on: false, ph: 0, t: 0, t2: 0, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
+                 runSpeed: 1.9, runGap: [3.0, 1.7], runs: 14, p2: 40, pair: [7, 17, 27, 36], lady: 12, runNerve: 0.14,
+                 /* (R100) ITS LAST HOLD: how long before it has him; the nine joining in, a second; how high he is drawn; their nerve going; its hair, slower */
+                 p3: 26, p3Fill: 0.05, p3Lift: 0.5, p3Drain: 0.008, p3Gap: 2.8 };
+    const RB = { on: false, ph: 0, t: 0, t2: 0, t3: 0, freed: -9, strands: [], runners: [], snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0,
                  made: false, g: null, head: [0, 0, 0], ends: [], fr: { bx: 0, bz: -1, rx: 1, rz: 0 }, torch: null };
     /* (15 Dec 2026, his R57: "Why is it white smoke? Does this make sense to you? And why it looks so ugly"; R58 to R61: "You
        cant be critical of your own work?") WHAT IT SENDS IS ITS OWN, AND ITS OWN IS DARK: BLACK SMOKE WITH A RED GLOW DEEP IN
@@ -1661,10 +1795,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       let b0 = 0; for (const c of play.found) if (/^bk\d$/.test(c)) b0 = Math.max(b0, +c[2]);
       for (const G of RG.ghosts.slice()) ghostGone(G);
       RG.fx.length = 0; dfxClear(); RG.tapFx.length = 0;
-      Object.assign(RG, { on: true, boss: true, mirror: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: STATION.turn.at.s, d: STATION.turn.at.d, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: 0.2,
+      Object.assign(RG, { on: true, boss: true, mirror: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: STATION.turn.at.s, d: STATION.turn.at.d, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, hitT: -9, chantT: -9, flareT: -9, swarmT: -9, chantTold: false, yawOff: 0, pitchAim: 0.2,
                           ended: false, frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0, stg: 5, stDone: false, nerve: Math.max(0.6, RG.nerve || 1), broken: b0, chantShown: false, urgeShown: false, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0, stopW: 0, stopTo: null, grab: null, hurt: null, card: null });
-      Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
+      Object.assign(RB, { on: true, ph: 1, t: 0, t2: 0, t3: 0, freed: -9, snaps: 0, tight: 0, lookDue: -1, lookN: 0, sendN: 0, pairStep: 0, pairSecond: -1, ladyDone: false, nextRun: 0, runN: 0, lift: 0 });
       RB.strands.forEach((S, i) => { S.st = 'wait'; S.t = -(0.8 + i * BN.stagger); S.u = 0; S.round = 0; S.dur = BN.slide; smokeHide(S); });
       for (const Q of RB.runners) { Q.on = false; Q.burn = -9; Q.t0 = -9; runnerLay(Q); }
       RB.g.visible = true;
@@ -1691,7 +1825,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const test = (p, rad, what) => { const vx = p[0] - o[0], vy = p[1] - o[1], vz = p[2] - o[2], t = vx * d[0] + vy * d[1] + vz * d[2]; if (t < 0.4 || t > 26) return;
         const m = Math.hypot(vx - d[0] * t, vy - d[1] * t, vz - d[2] * t); if (m < rad && (!best || t < best.at)) best = Object.assign({ at: t, p: [p[0], p[1], p[2]] }, what); };
       if (RB.ph === 1) for (const S of RB.strands) if (S.st === 'slide' || S.st === 'tight') test(S.at, 0.45 + RW.grace, { S });
-      if (RB.ph === 2) for (const Q of RB.runners) if (Q.on) test(Q.tip, 0.55 + RW.grace, { Q });
+      if (RB.ph >= 2) for (const Q of RB.runners) if (Q.on) test(Q.tip, 0.55 + RW.grace, { Q });
       return best; }
     function bossStruck(h) {
       if (h.S) { const S = h.S;
@@ -1705,6 +1839,18 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (h.Q) { const Q = h.Q; Q.on = false; Q.burn = RG.t; RG.clears++; RG.stClears++; RG.streak++; RG.streakT = RG.t; rgNerve(RN.clear); chantGain(false); rgStop(0.065, null);
         sfx54('u54burn', 0.9, 0); if (kit && kit.buzz) kit.buzz([25]);
         for (let k = 1; k <= 6; k++) { const p = runnerAt(Q, Q.u * (1 - k / 7)); RG.fx.push({ at: RG.t + k * 0.05, p: [p[0], 0.25, p[1]], size: 1.6 }); } } }
+    /* (R100) THE LAST HOLD BEGUN, AND BROKEN: its smoke whole on him again and tight; the call; his line. Broken by the chant: every
+       strand of it burns away up into the tree with a gold run along it, he is let down, "HE IS FREE." and the fight is over */
+    function bossPhase3() { RB.ph = 3; RB.t3 = RG.t; RB.freed = -9; RB.nextRun = RG.t + 1.4;
+      for (const S of RB.strands) { S.st = 'held'; S.t = 0; S.u = 1; }
+      if (cast.ryan) cast.ryan.cold54 = 1;
+      rgCall(W.rbHold); sfx54('u54tight', 1, 0); sfx54('u54msting', 0.9, 0); if (kit && kit.buzz) kit.buzz([120, 60, 220]); RG.kick = 1; RG.kickA = 0.8; RG.kickT = RG.t;
+      voSay('hold', { pri: 3 }); chantBtn(); }
+    function bossFreed() { RB.freed = RG.t;
+      for (const S of RB.strands) { if (S.st !== 'gone') for (let k = 1; k <= 6; k++) RG.fx.push({ at: RG.t + k * 0.06, p: strandAt(S, 1 - k / 7), size: 1.4 }); S.st = 'gone'; S.t = -999; }
+      if (cast.ryan) cast.ryan.cold54 = 0.2;
+      sfx54('u54snap', 1, 0); sfx54('u54mlift', 0.9, 0);
+      if (kit && kit.pop) rgAt(0.35, () => { if (kit && kit.pop) kit.pop(W.rbFree, { screen: { sx: 0.5, sy: 0.34 }, tone: 'gold', big: true, secs: 1.8, key: 'call54' }); }); }
     function bossPhase2() { RB.ph = 2; RB.t2 = RG.t; RB.nextRun = RG.t + 1.4; RB.runN = 0; RB.pairStep = 0; RB.pairSecond = -1; RB.ladyDone = false; RB.lookDue = -1;
       for (const S of RB.strands) { S.st = 'held'; S.t = 0; S.u = 1; }             // (its hold on him is whole again, and nothing of it can be blown now)
       if (cast.ryan) cast.ryan.cold54 = 0.85;
@@ -1730,7 +1876,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         if (!RG.failed && tight >= BN.tightMax) rgFail('ryan');
         else if (gone === BN.strands && !RG.look) bossPhase2();
         else if (RB.lookDue >= 0 && RG.t >= RB.lookDue && !RG.look) { RB.lookDue = -1; RB.lookN++; treeLook(RB.lookN % 3 === 0); bossSend(); }
-      } else {
+      } else if (RB.ph === 2) {
         const t2 = RG.t - RB.t2; RB.lift += Math.max(-0.4 * dt, Math.min(0.4 * dt, 0 - RB.lift));
         /* its hair along the ground, sooner and sooner, sometimes two at once */
         if (RB.runN < BN.runs && RG.t >= RB.nextRun) { const two = RB.runN % 4 === 3 ? 2 : 1;
@@ -1746,7 +1892,25 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
         else if (RB.pairSecond === 0 && !RG.look) { RB.pairSecond = RG.t + 0.35; }
         else if (RB.pairSecond > 0 && RG.t >= RB.pairSecond && !RG.look) { RB.pairSecond = -1; treeLook(true); }
         if (!RB.ladyDone && t2 >= BN.lady) { RB.ladyDone = true; ladySpawn(RG.s - 8.0, -1.25); rgAt(0.8, () => voSay('ladyRyan', { pri: 2, wait: 2.5 })); }      // (beside him on the tree's side, a pace nearer: at 0.25 she stood ON him, her mark over his head: build 54's picture)
-        if (!RG.failed && (t2 >= BN.p2 || RB.runN >= BN.runs) && !RB.runners.some(q => q.on) && !RG.look && RB.pairSecond < 0) { bossEnd(); return; }
+        if (!RG.failed && (t2 >= BN.p2 || RB.runN >= BN.runs) && !RB.runners.some(q => q.on) && !RG.look && RB.pairSecond < 0) { bossPhase3(); return; }
+      } else {
+        /* (R100) ITS LAST HOLD: nothing of it can be blown. While it holds him he is drawn up and the nine's nerve goes; the chant
+           fills a little by itself as the nine join in, and by every runner of its hair he clears; CHANT ALOUD breaks it. Its time
+           out, it has him (the fight begun again at its start) */
+        const t3 = RG.t - RB.t3;
+        if (RB.freed > 0) { RB.lift += Math.max(-1.1 * dt, -RB.lift); if (RG.t - RB.freed >= 1.7) { bossEnd(); return; } }
+        else {
+          RG.chant = Math.min(1, RG.chant + BN.p3Fill * dt);
+          RB.lift += Math.max(-0.4 * dt, Math.min(0.12 * dt, BN.p3Lift * rg01(t3 / BN.p3) - RB.lift)); rgNerve(-BN.p3Drain * dt);
+          if (RG.t >= RB.nextRun) { const Q = RB.runners.find(q => !q.on && !(q.burn > 0 && RG.t - q.burn < 0.5));
+            if (Q) { const side = RB.runN % 2 ? 1 : -1; Q.on = true; Q.u = 0; Q.t0 = RG.t; Q.burn = -9; Q.seed = RB.runN * 1.9;
+              Q.from = [RS.tree - 2.2 - rgRnd() * 1.5, -3.6 + rgRnd() * 3.4]; Q.to = [RG.s - 0.6, RG.d + side * (0.25 + rgRnd() * 0.7)]; Q.len = Math.abs(Q.from[0] - Q.to[0]); RB.runN++; sfx54('u54hair', 0.7, 0); }
+            RB.nextRun = RG.t + BN.p3Gap; }
+          for (const Q of RB.runners) { if (!Q.on) continue; if (RG.t - Q.t0 >= FALL.secs) Q.u += BN.runSpeed * dt / Q.len;
+            const p = runnerAt(Q, Math.min(1, Q.u)); Q.tip[0] = p[0]; Q.tip[1] = 0.12; Q.tip[2] = p[1];
+            if (Q.u >= 1) { Q.on = false; Q.burn = -9; RG.through++; RG.stThrough++; RG.coldT = RG.t; sfx54('u54cold', 0.8, 0); rgNerve(-BN.runNerve); } }
+          if (!RG.failed && t3 >= BN.p3) { rgFail('ryan'); return; }
+        }
       }
       RG.zoomK += Math.max(-2 * dt, Math.min(1.4 * dt, ((RG.look || RB.tight >= 2) ? 1 : 0) - RG.zoomK));
       { let n = 0; for (const G of RG.ghosts) if (!G.idle && GH_OPEN[G.kind].includes(G.st) && (ghRing(G) > 0 || ghostGap(G) < 7)) n++; if (n) rgNerve(-RN.drain * n * dt); }
@@ -1759,7 +1923,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       for (const S of RB.strands) smokeLay(S, false);
       for (const Q of RB.runners) runnerLay(Q);
       burstTick(dt); dfxTick(dt); rgFx(); rgMarks(); holdUrge(); chantBtn();
-      if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : W.rbJob2, { complete: false });
+      if (kit) kit.objective(RG.downK > 0.5 ? W.rgChant : RB.ph === 1 ? W.rbJob1 : RB.ph === 2 ? W.rbJob2 : W.rbJob3, { complete: false });
     }
     /* the rings under the tree: on each trail of its smoke (dim and small while it is too high to blow; amber on the lower half;
        red, and closing, as it reaches him; red and steady while it holds him), and on each runner's tip */
@@ -1899,7 +2063,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (k0 === 0) RR.st.length = 0; else if (RR.st.length > k0) RR.st.length = k0;     // (R97: a stretch begun again keeps those before it)
       /* THE DRAW for this attempt (R39): the stream moves on with every attempt and with the sitting; a probe pins it */
       RG.tries++; RG.q = RG.seedPin != null ? RG.seedPin : (977 + 7919 * RG.tries + RG_BOOT) % 233280; RG.due.length = 0; RG.s = s0; RG.d = 0; planAll();
-      Object.assign(RG, { on: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: s0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, yawOff: 0, pitchAim: RW.upPitch,
+      Object.assign(RG, { on: true, run: play.run, t: 0, tOff: 0, frozeAt: null, s: s0, d: 0, v: 0, dist: 0, held: false, downK: 0, breath: RW.breath, refT: 0, kick: 0, kickT: -9, hitT: -9, chantT: -9, flareT: -9, swarmT: -9, chantTold: false, yawOff: 0, pitchAim: RW.upPitch,
                           clears: 0, hits: 0, through: 0, taps: 0, misses: 0, ended: false, wave: Math.max(0, rgWaves().findIndex(w => w.st >= k0)), frozen: false, redT: -9, redK: 0, coldT: -9, coldK: 0,
                           stg: k0, stDone: false, called: false, nerve: 1, broken: b0, chant: 0, chantShown: false, urgeShown: false, streak: 0, perfects: 0, look: null, glanceT: -9, dipT: -9, tapT: -9, slowT: -9, zoomK: 0,
                           failed: false, failWhy: '', loseWait: false, stClears: 0, stHits: 0, stThrough: 0, stBroken: 0,
@@ -1977,8 +2141,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       if (!ok) { RG.card = null; return false; }
       return true;
     }
-    function cardTap() { const C = RG.card; if (!C || C.age < 1.4) return; sfx54('u54eyesup', 0.6, 0); rgEndGo(); }
+    /* (R98, 16 Dec 2026, Chad: "when the results card of the minigame comes up, and player closes it, have a nice animation to close
+       it instead of just closing abruptly"): CONTINUE folds the card away: its words and rings go out as the panel closes to a gold
+       line from top and bottom, the line flares across and is gone, the dimmed world comes back; then he walks on (0.75 s). Its
+       button goes at once (the rails opened again without it), and nothing more is pressed on it */
+    const CARD_CLOSE = 0.75;
+    function cardTap() { const C = RG.card; if (!C || C.age < 1.4 || C.closing != null) return;
+      C.closing = C.age; sfx54('u54eyesup', 0.6, 0); sfx54('u54swoop', 0.4, 0, 1.25); if (kit && kit.buzz) kit.buzz([16]);
+      if (kit && kit.rails) kit.rails({ pose: rgPose, onFrame: rgFrame, onTap: breathAt }); }
     function cardFrame(wdt) { const C = RG.card; C.age += wdt; RG.t += wdt; dfxTick(wdt); burstTick(wdt);
+      if (C.closing != null) { const u = C.age - C.closing; if (!C.flared && u >= 0.5) { C.flared = true; sfx54('u54refill', 0.5, 0, 1.35); }
+        if (u >= CARD_CLOSE) { rgEndGo(); return; } }
       /* (its rings ticking in one by one; its rank set down) */
       while (C.ticks < 5 && C.age >= 0.25 + C.ticks * 0.12) { C.ticks++; sfx54('u54refill', 0.45, 0, 0.9 + 0.08 * C.ticks); }
       if (!C.stamped && C.age >= 1.6) { C.stamped = true; sfx54('u54clear', 0.85, 0, 0.92); if (C.newBest) sfx54('u54mswell', 0.7, 0); if (kit && kit.buzz) kit.buzz([30]); }
@@ -1993,8 +2166,16 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       return [Ww / 2 - half, top, Math.max(120, half * 2), Math.max(80, bot - top)]; }
     function cardMarks() { const C = RG.card, L = RG.marks; L.length = 0; const box = cardRoom(), age = C.age,
         words = { title: W.rgCardTitle, rank: W.rgCardRank, best: W.rgCardBest, newBest: W.rgCardNew, go: finger54() ? W.rgCardGo : W.rgCardGoKey };
-      L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => { g.save(); g.fillStyle = 'rgba(0,0,0,' + (0.46 * rg01(age / 0.35)).toFixed(3) + ')'; g.fillRect(0, 0, w, h); g.restore();
-        H54.card(g, box[0], box[1], box[2], box[3], { age, t: age, ranks: C.ranks, rows: C.rows, rank: C.rank, best: C.best, newBest: C.newBest, words }); } });
+      const cc = C.closing != null ? rg01((age - C.closing) / CARD_CLOSE) : 0;
+      L.push({ sx: 0, sy: 0, r: 1, draw: (g, x, y, r, w, h) => { g.save(); g.fillStyle = 'rgba(0,0,0,' + (0.46 * rg01(age / 0.35) * (1 - rg01((cc - 0.5) / 0.5))).toFixed(3) + ')'; g.fillRect(0, 0, w, h); g.restore();
+        const cx = box[0] + box[2] / 2, cy = box[1] + box[3] / 2;
+        if (cc < 0.8) { const q = rg01((cc - 0.08) / 0.6), sy = 1 - 0.985 * q * q * (3 - 2 * q);
+          g.save(); g.globalAlpha = 1 - rg01((cc - 0.4) / 0.38); g.translate(cx, cy); g.scale(1 + 0.035 * cc, Math.max(0.012, sy)); g.translate(-cx, -cy);
+          H54.card(g, box[0], box[1], box[2], box[3], { age, t: age, ranks: C.ranks, rows: C.rows, rank: C.rank, best: C.best, newBest: C.newBest, words }); g.restore(); }
+        if (cc > 0.25) { const k = rg01((cc - 0.25) / 0.35), f = rg01((cc - 0.66) / 0.34), half = box[2] * (0.42 + 0.14 * k + 0.22 * f), th = 2 + 5 * k * (1 - f), a = k * (1 - f * f);
+          g.save(); g.globalCompositeOperation = 'lighter'; g.shadowColor = 'rgba(255,196,110,' + (0.9 * a).toFixed(3) + ')'; g.shadowBlur = 18 + 26 * f;
+          const lg = g.createLinearGradient(cx - half, 0, cx + half, 0); lg.addColorStop(0, 'rgba(255,190,90,0)'); lg.addColorStop(0.5, 'rgba(255,236,190,' + a.toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,190,90,0)');
+          g.fillStyle = lg; g.fillRect(cx - half, cy - th / 2, half * 2, th); g.restore(); } } });
       kit.railsMarks(L); }
     function railsStop() {
       scStop(); voStop();

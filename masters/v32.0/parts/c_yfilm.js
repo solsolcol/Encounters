@@ -31,6 +31,39 @@
     function noHands() { const A = F1.api; if (A && A.handsRoot) A.handsRoot.visible = false; }
     /* (`post`, laid on the lens AFTER the track has written it; `onEnd`, what the film gives back as it ends; a look may be
        a function of the film's clock) */
+    /* ================================================================ A WALKER'S BOB IN EVERY FILM (R104, 16 Dec 2026, Chad: "For
+       all the cutscenes where the camera view shows the player walking, instead of a straight camera glide, it should have
+       natural bobbing effect to show the walking effect ... Find all instances of player walking in cutscene, and update all of
+       them to have the natural bobbing."). Every film of the chapter runs its lens through stubFilm, so the bob is laid HERE,
+       once, after the track has placed the eye: wherever his eye travels over the ground between two keys at a walker's height
+       and a walker's speed, it rises and falls with each step and sways a little side to side with each stride, as the way back's
+       game walks him (c_zgame.js rgPose: 0.022 m a step of 0.74 m, 0.012 m a stride), with a breath of roll and nod. A push or a
+       crane is no walk: a move slower than a stroll, or with the eye off a standing man's height, gets none. The distance walked
+       is read from the keys at the film's own moment (the eyes they name, eased as the track eases them), so a seek, a skip and
+       a slow phone land on the same picture (v6.4); a film that walks him itself between still keys (ending A's played walk,
+       wkBob) is not bobbed twice */
+    const FBOB = { step: 0.74, up: 0.022, side: 0.012, roll: 0.005, nod: 0.004, slow: 0.45, full: 1.0 };
+    function filmWalk(t, K) {
+      let S = 0, k = 0, hx = 0, hz = 0;
+      for (let i = 0; i < K.length - 1; i++) { const A = K[i], B = K[i + 1]; if (B.cut || !A.eye || !B.eye || B.t <= A.t) continue;
+        const ea = f1v(A.eye), eb = f1v(B.eye); if (!ea || !eb) continue;
+        const dx = eb[0] - ea[0], dz = eb[2] - ea[2], d = Math.hypot(dx, dz), dur = B.t - A.t;
+        if (d < 0.05 || ea[1] < EYE - 0.35 || eb[1] < EYE - 0.35 || ea[1] > EYE + 0.35 || eb[1] > EYE + 0.35 || d / dur < FBOB.slow) continue;
+        if (t <= A.t) break;
+        const x0 = c01((t - A.t) / dur), u = B.ease === 'in' ? x0 * x0 : B.ease === 'lin' ? x0 : smo(x0);
+        S += d * u;
+        if (t < B.t) { const du = B.ease === 'in' ? 2 * x0 : B.ease === 'lin' ? 1 : 6 * x0 * (1 - x0), v = d * du / dur;
+          k = c01((v - FBOB.slow) / (FBOB.full - FBOB.slow)); hx = dx / d; hz = dz / d; break; } }
+      return { S, k, hx, hz };
+    }
+    function filmBob(t, K) {
+      const W = filmWalk(t, K); if (W.k < 0.001) return;
+      const ph = W.S / FBOB.step * 2 * Math.PI, half = ph / 2;
+      yaw.position.y += Math.sin(ph) * FBOB.up * W.k;
+      yaw.position.x += W.hz * Math.sin(half) * FBOB.side * W.k; yaw.position.z += -W.hx * Math.sin(half) * FBOB.side * W.k;
+      camera.rotation.z += Math.sin(half) * FBOB.roll * W.k; pitch.rotation.x += Math.sin(ph + 0.6) * FBOB.nod * W.k;
+      camera.updateMatrixWorld(true);
+    }
     function stubFilm(name, keys, looks, onFrame, post, onEnd) {
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); folOff(); },
@@ -40,6 +73,7 @@
           f1Look(typeof lk === 'function' ? lk(t) : lk);
           if (onFrame) onFrame(t);
           f1Track(t, keys);
+          filmBob(t, keys);                                    // (R104: a walker's bob wherever the keys walk his eye)
           if (post) post(t);
           f1Levels();
         },
