@@ -59,10 +59,10 @@ while (s < RS.hill + 4) {
   s += 3; await stand(s); await sleep(900);
   const I = await info(); if (I.phase !== 'in' || I.st === 'cine') break;
   if (!briefed && await p.evaluate(() => { const e = document.getElementById('event'); return !!e && !e.classList.contains('hide'); })) { await shot('clear-brief'); await start(); briefed = true; await sleep(1500); }
-  /* a heavy place within reach: turn to it and BLOW */
-  const H = await p.evaluate(() => { const E = window.__enc, D = E.stage.dbg, h = D.IN.hv.filter(h => h.st < 2).map(h => ({ h, d: Math.hypot(h.x - E.yaw.position.x, h.z - E.yaw.position.z) })).sort((a, b) => a.d - b.d)[0];
-    if (!h || h.d > 6.5 || !D.IN.btn) return null; E.yaw.rotation.y = Math.atan2(-(h.h.x - E.yaw.position.x), -(h.h.z - E.yaw.position.z)); return { i: h.h.i, d: +h.d.toFixed(1) }; });
-  if (H) { await sleep(500); if (!shots.has('blow')) { shots.add('blow'); await shot('blow-ready'); } await p.keyboard.press('Space'); await sleep(1200); log('blew at', JSON.stringify(H), JSON.stringify((await info()).walkIn)); }
+  /* (build 110, R98: the walk in's first game is gone: each heavy place is cleared by his own breath as he comes to it, with
+     nothing to press; the first one cleared is photographed) */
+  const H = await p.evaluate(() => window.__enc.stage.dbg.IN.hv.filter(h => h.st >= 2).length);
+  if (H && !shots.has('breath')) { shots.add('breath'); await shot('in-breath'); log('breathed', H); }
   for (const [nm, at] of [['road', 60], ['bus', RS.bus - 4], ['tree', RS.limb[0] - 6], ['under', RS.tree - 2], ['bend', RS.bend + 6]]) if (s >= at && !shots.has(nm)) { shots.add(nm); await shot('in-' + nm); }
 }
 log('walk in done', JSON.stringify(await info()));
