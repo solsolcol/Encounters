@@ -724,7 +724,10 @@
          top of a phone's frame: seen in the far lamp's own picture, 15 Dec 2026) */
       const zf = Math.max(1, Math.tan(35 * Math.PI / 180) / Math.tan(camera.fov * Math.PI / 360)), z2 = zf * zf;
       for (const T of ROADTREES) { const dx = T.x - cam.x, dz = T.z - cam.z, d2r = dx * dx + dz * dz, d2 = d2r / z2;
-        T.on = T.on ? d2r < 100 * 100 : d2r < 92 * 92;
+        /* (R68's leftover, 16 Dec 2026: since the lens draws 400 m (render.far), a road tree left undrawn past 100 m stood up out of
+           nothing at 92 as he walked: every one is drawn as far as the road is seen, its far body past 45 m: 17 trees, at most about
+           seven more far bodies at a time than before, 6,652 or 5,621 triangles each) */
+        T.on = T.on ? d2r < 330 * 330 : d2r < 320 * 320;
         T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd);
         T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid);
         shown(T.g, T, 'wG', T.on && T.onMid && !T.onHd); if (T.hd) shown(T.hd, T, 'wHd', T.onHd); if (T.ff) shown(T.ff, T, 'wFf', T.on && !T.onMid); }

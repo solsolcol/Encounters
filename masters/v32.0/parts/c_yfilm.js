@@ -577,7 +577,7 @@
       if (mesh.geometry === DBM.long) { const s = Math.min(2.8, Math.max(0.6, Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]) / 9)), w = Math.min(s, 1.4); mesh.scale.set(w, s, w); }
     }
     function beamsOff() { for (const m of DBM.list) m.visible = false; for (const L of DBM.lens) L.visible = false; for (const P of DBM.pool) P.visible = false; if (DBM.puddle) DBM.puddle.visible = false; }
-    function fallShadow(at, ry, op) { const S = DBM.shadow; if (!S) return; S.visible = op > 0.002; if (!S.visible) return; S.position.set(at[0], 0.012, at[1]); S.rotation.set(0, ry, 0); S.scale.set(0.95, 1, 1.75); S.material.opacity = op; }
+    function fallShadow(at, ry, op) { const S = DBM.shadow; if (!S) return; S.visible = op > 0.002; if (!S.visible) return; S.position.set(at[0], 0.012, at[1]); S.rotation.set(0, ry, 0); S.scale.set(1.15, 1, 2.05); S.material.opacity = op; }
     /* A FALL SET DOWN ON THE GROUND MOMENT BY MOMENT (R86's pictures, 16 Dec 2026: Uncle Benny, down after his fall, lay a hand's width
        above the footway. The machinery sets a take down by one height for the whole of it (groundTakes: its lowest contact over all its
        moments), and a fall's lowest is somewhere on its way down, so lying still he hung over where that was. Read as a rise from a seat
@@ -666,7 +666,7 @@
              fifth of a second, then still on the ground where it leaves him; never taken out of the picture) */
           if (n === 'benny' && t > tFall && P && P.acts && P.acts.Fall_Down) { const [x, z] = roadPos(sB, dB); P.hidden = false; put(P, x, z, faceOut(sB), 0); if (P.ready) { P.group.visible = true; fallCurve(P, 'Fall_Down'); }
             pose(P, 'Fall_Down', Math.min(FALL_END, t - tFall), false, 'Running', 1 - smo(c01((t - tFall) / 0.2)), 0.1);
-            fallShadow(roadPos(benAt.s + 0.3, benAt.d), faceOut(sB), t < T.village ? 0.62 * smo(c01((t - tFall - 0.6) / 0.4)) : 0); return; }
+            fallShadow(roadPos(benAt.s + 0.3, benAt.d), faceOut(sB), t < T.village ? 0.8 * smo(c01((t - tFall - 0.6) / 0.4)) : 0); return; }
           if (n === 'benny' && t > tFall) { hideF(P); return; }
           /* (Jason, a row behind him in his column, runs to him, comes to a stop at his side and turns to him, and as he calls to him goes
              down on one knee beside him: Meshy's own kneel on his own rig (Kneel_on_One_Knee_and_Stand, library 365), its rising played

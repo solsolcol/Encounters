@@ -27,7 +27,11 @@ for (const dt of [0.0, 1.0, 2.6, 4.5]) {
     const h = new T.Vector3(); if (P.hips) P.hips.getWorldPosition(h);
     return { gy: +P.group.position.y.toFixed(3), my: +P.model.position.y.toFixed(3), rise: !!(P.rise && P.rise.Fall_Down), riseOff: P.rise && P.rise.Fall_Down ? P.rise.Fall_Down.off.map(x => +x.toFixed(3)) : null,
              offY: P.offY ? P.offY.Fall_Down : null, w: Object.fromEntries(Object.entries(P.w || {}).filter(([k, x]) => x > 0.001).map(([k, x]) => [k, +x.toFixed(2)])), ftime: P.acts.Fall_Down ? +P.acts.Fall_Down.time.toFixed(2) : null,
-             lowest: +m.toFixed(3), n, hipsY: +h.y.toFixed(3), skins: vis, ground: E.stage.dbg.fn && E.stage.dbg.fn.ground ? null : null }; });
+             lowest: +m.toFixed(3), n, hipsY: +h.y.toFixed(3), skins: vis,
+             /* (his painted shadow: a flat mesh with a 64-pixel canvas picture; whether it is drawn, where, and every parent's visibility) */
+             shadow: (() => { let S = null, best = Infinity; E.scene.traverse(o => { if (o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width === 64 && o.geometry && o.geometry.type === 'PlaneGeometry' && o.material.map.isCanvasTexture) { const d = Math.hypot(o.position.x - h.x, o.position.z - h.z); if (d < best) { best = d; S = o; } } });
+               if (!S) return null; let up = true; for (let q = S.parent; q; q = q.parent) if (!q.visible) up = false;
+               return { vis: S.visible, up, op: +S.material.opacity.toFixed(2), pos: [S.position.x, S.position.y, S.position.z].map(v => +v.toFixed(2)), body: [h.x, h.z].map(v => +v.toFixed(2)) }; })() }; });
   console.log('dt', dt, JSON.stringify(r));
 }
 console.log('ERRORS', errs.length, errs.slice(0, 3)); await b.close(); process.exit(0);

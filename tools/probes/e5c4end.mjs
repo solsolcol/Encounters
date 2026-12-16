@@ -67,7 +67,7 @@ if (SIDE) await p.evaluate(() => { const E = window.__enc, R = E.renderer, orig 
 for (const [name, mark, off] of (BEATS_ENV || BEATS[K])) { const t = (mark === 0 ? 0 : CK[mark]) + off; if (!(t >= 0)) { log('no mark', mark); continue; }
   if (await p.evaluate(() => window.__enc.getState()) !== 'cine') break;
   await p.evaluate((t) => window.__enc.cine.seek(t), t); await frames(4); await sleep(400); await shot(name);
-  if (SIDE) for (const [vn, o] of [['side', [2.6, 1.0, 0.3]], ['front', [0.3, 1.0, 2.8]]]) { await p.evaluate(([w, o]) => { window.__rev = { who: w, off: o }; }, [SIDE, o]); await frames(3); await shot(name + '-' + vn); await p.evaluate(() => { window.__rev = null; }); } }
+  if (SIDE) for (const [vn, o] of [['side', [2.6, 1.0, 0.3]], ['front', [0.3, 1.0, 2.8]]].concat(process.env.SIDETOP ? [['top', [0.3, 4.2, 0.9]]] : [])) { await p.evaluate(([w, o]) => { window.__rev = { who: w, off: o }; }, [SIDE, o]); await frames(3); await shot(name + '-' + vn); await p.evaluate(() => { window.__rev = null; }); } }
 await p.evaluate(() => window.__enc.cine.resume()).catch(() => {});
 await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 900000, polling: 500 }).catch(() => {});
 await sleep(2500); await shot('99-card');
