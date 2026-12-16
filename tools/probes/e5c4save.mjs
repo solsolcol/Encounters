@@ -75,6 +75,9 @@ for (const [ph, want] of CASES) {
   const s = JSON.parse(JSON.stringify(base)); s.ch = 'e5c4'; s.phase = ph;
   await continueFrom(s);
   if (/^(back:st|tree)/.test(ph)) await railsLive();
+  /* (the walk in's order comes after its first lines, as every order does (v21.21): read once they are said; build 92's
+     first run read it 2.5 s in, under the lines, and failed a Continue its own picture showed right) */
+  if (ph === 'in:') await p.waitForFunction(() => { const i = window.__enc.stage.info(); return !i.story.busy && i.queued === 0 && !i.speaking; }, null, { timeout: 180000, polling: 250 }).catch(() => say('  (not settled)'));
   await sleep(2500); await frames(6);
   const r = await read();
   ok('continue ' + ph, want(r), r);
