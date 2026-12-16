@@ -10660,6 +10660,30 @@ What the baseline contains, by release:
   air with her smoke left on the road, a hit's mark the same cross as a miss's; then the pontianak thrown up behind the top of
   the screen. Lesson: an end is judged as a shape in its first pictures before its colours: a squash, a fling or a pose can
   read as the opposite of what was meant, whatever the effects round it.
+- **v32.0 build 109** (16 Dec 2026, deploy `6b22d951bd08cc61c8f97ecc`): build 108's own checks: the results card's five words
+  each on the sheet, its last line fitted on a desktop, the soldier's hold fairer (about four taps a second break it), the
+  ember edge drawn only where a ghost's end is. The tracker's CP10.9.
+- **v32.0 build 110** (16 Dec 2026, deploy `6b2300713380bbadd5408213`, verified 824/824). His R98 to R104, one build: the walk
+  in's first game taken out (it could not be failed and nobody could tell how it was played: his own breath clears its heavy
+  places now); the whispered chant under "My mouth began chanting on its own", never made until then; the way back opening
+  with a soldier and the pontianak beside fewer pocongs; the pocong's shroud coming apart from its knot; the results card
+  closing to a gold line; CHANT ALOUD needed (two swarms too many to blow, and the tree's last hold, which only the chant
+  breaks); the premonition at the hospital (his sight on the building, red smoke round it, his lines); the holy water's pour
+  heard in every ending; a hit's hard shake and pained groan; a walker's bob in every film. The tracker's CP10.10.
+- **v32.0 build 111** (16 Dec 2026, deploy `6b230e38c51907daa848ecc4`, verified 824/824). The premonition's first pictures:
+  its red puffs read as round blots on the walls and the ground, and the far ones showed through the wall, the hill and the
+  tree (the vision's spirit pass keeps no depth). Now the hospital's own walls and roofs glow red in his sight, two tall
+  swaying wisps a point and only where he can see from the stair's foot. The tracker's CP10.11.
+- **v32.0 build 112** (16 Dec 2026, deploy `6b2318d0735a29901b6b5f7f`, verified 824/824). R104 measured, for the first time,
+  by tools/probes/filmpace.mjs BOB=1: every walk bobbed, but the walks to Ryan were no walks: one smooth curve over a whole
+  walk runs half as fast again as its mean through its middle (A 2.8 m/s, B 4.7 along a curve paced by its parameter, C 3.2;
+  D sped to 2.6 and dropped to 1.6 in one frame). Each now gets up to a walker's pace in half a second, keeps it, and slows
+  (walkProf), begun on the line before so no film is longer. The whisper evened and heard; a hit takes a quarter of CHANT
+  ALOUD's meter, a swarm gives a quarter. The bots' presses on CHANT ALOUD had never landed (they looked for the button by its
+  offset parent, null for a pinned button): with that found, the full way back went 39 cleared, 1 hit, Sanity 90. Eight
+  comments build 110 had appended to code lines moved onto their own (my check for them had a bracket written wrong).
+  Lessons: a speed curve is judged by its peak, never its mean; a probe's "pressed" is believed only when the press was
+  seen to land; a check that finds nothing is first proved on a case it must find. The tracker's CP10.12.
 
 ## The sheet, version by version
 
