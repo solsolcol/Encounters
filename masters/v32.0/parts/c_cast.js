@@ -167,7 +167,12 @@
        either side of the footway's middle; a last one alone walks its middle */
     const LINE = {
       in:   ['lily', 'ryan', 'jason', 'meiling', 'desmond', 'rose', 'benny', 'ravi', 'mala'],
-      back: ['jason', 'meiling', 'rose', 'benny', 'desmond', 'ravi', 'mala', 'lily', 'ryan']
+      /* (M9, the taste gate's rows 9 and 13: the four whose resting faces smile, Jason (the leaf-print shirt: the tracker's
+         row 9 named him Ravi, wrongly), Mei Ling, Rose and Benny, stood in the walk back's front rows, nearest his eyes
+         whenever he looks at the line: in ending A's walk out, as his eyes are pulled up, Jason grinned in the middle of the
+         frame, and in front of Desmond as Desmond spoke (endA96 06, 07). The still faces walk nearest him now, Desmond, Ravi
+         and Mala; Lily keeps her place beside her nephew at the tail) */
+      back: ['desmond', 'ravi', 'mala', 'meiling', 'rose', 'jason', 'benny', 'lily', 'ryan']
     };
     const ROW = 1.55, SIDE = 0.55;
     /* where the i-th of a line of n stands when the line's head is at s and it runs `dir` along the road (-1: toward the
