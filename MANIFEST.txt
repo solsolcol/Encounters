@@ -2730,7 +2730,15 @@ d2c63549f9adcab3f7a9c44d265c7bb39ffb48685ad289f590914aef8a0bd5ef  masters/v32.0/
 7f6bb18aaad94efcb756617b63708fb37cda91d3209df4b0806f3b4513f6aa9d  masters/v32.0/src/people/motion-relaxstand.fbx
 df398fff1cb486888e29141b4cfec09404c5b43a50acc41b5386dcde29c15467  masters/v32.0/src/people/original-angsana.glb
 ec5dafd94b7d0ac2125faf4dfd01c2d59a7ab19943efa5134be833c858f251b1  masters/v32.0/src/people/original-jason.glb
+9e51a1e532d92e1e793c04cdddf24d66a9025b89d445477f519e7c18a8e6ae88  masters/v32.0/src/people/original-p54benny2.glb
+4158a30d7cf8359fbf3df2e364d347eabec180a1be9fe7dc25d0aafa66161f65  masters/v32.0/src/people/original-p54meiling2.glb
+11e6b4805c927013f9ea348851377297c1fb00bd7c67d2224b13dfdaf18cf52a  masters/v32.0/src/people/original-p54rose2.glb
+ccc3caf1a431d21ecc3e417c589b588d1676a29f57764fd43105a2d51f431ea0  masters/v32.0/src/people/original-pocong.glb
+d4d1bb751a37b0033b8be2b1195b6048149cb1df179cb8349d45678d25e0df0a  masters/v32.0/src/people/original-pontianak.glb
+af9c5d596265f34f7ab995c86b7efc153233d2f0e1d3754ba1dab756c3f45e0e  masters/v32.0/src/people/original-raintree.glb
+2e7e8f2097ac27de9fba0048e00b1e53f879ed8dfbbc760782f9562d5af3c164  masters/v32.0/src/people/original-redlady.glb
 dc09ee64d8648f047e09eab57b1bd410e2125ba7f563ce279820067e68b45d3c  masters/v32.0/src/people/original-ryan.glb
+018bb95fb5107fce775d6796095f574682bc6fc163742b284509226ae6da0908  masters/v32.0/src/people/original-soldier.glb
 6e011f7b051ad68bed5a1439441f768c0b8a09b34fa42cf64483177fd01daa20  masters/v32.0/src/people/preremesh-jason.glb
 631996f3ed2f61527e681dec666507d7db297f09558afa5f302f73e4386d9b4b  masters/v32.0/src/people/preremesh-ryan.glb
 32e83a25753a890348ea41b711761e00806b5e9096394f8b914b4fd09e953af2  masters/v32.0/src/people/refs/jason-a1.png
