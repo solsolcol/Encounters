@@ -170,9 +170,12 @@
       /* (M9, the taste gate's rows 9 and 13: the four whose resting faces smile, Jason (the leaf-print shirt: the tracker's
          row 9 named him Ravi, wrongly), Mei Ling, Rose and Benny, stood in the walk back's front rows, nearest his eyes
          whenever he looks at the line: in ending A's walk out, as his eyes are pulled up, Jason grinned in the middle of the
-         frame, and in front of Desmond as Desmond spoke (endA96 06, 07). The still faces walk nearest him now, Desmond, Ravi
-         and Mala; Lily keeps her place beside her nephew at the tail) */
-      back: ['desmond', 'ravi', 'mala', 'meiling', 'rose', 'jason', 'benny', 'lily', 'ryan']
+         frame, and in front of Desmond as Desmond spoke (endA96 06, 07). Build 97 put all four behind the still faces, and
+         then the ones who SPEAK at the turn stood small behind Ravi in their own shots (endC97 04, endD97 05): a speaker is
+         held in a lens of his own. So the front row is the two the endings turn to first, Desmond (on his left, where the
+         lens looks as his eyes are pulled up: endA97 06) and Jason; Ravi and Benny behind them; Mei Ling and Rose, who smile
+         and only speak at the village, further back; Lily beside her nephew at the tail) */
+      back: ['desmond', 'jason', 'ravi', 'benny', 'mala', 'meiling', 'rose', 'lily', 'ryan']
     };
     const ROW = 1.55, SIDE = 0.55;
     /* where the i-th of a line of n stands when the line's head is at s and it runs `dir` along the road (-1: toward the

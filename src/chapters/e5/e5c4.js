@@ -8473,9 +8473,12 @@
       /* (M9, the taste gate's rows 9 and 13: the four whose resting faces smile, Jason (the leaf-print shirt: the tracker's
          row 9 named him Ravi, wrongly), Mei Ling, Rose and Benny, stood in the walk back's front rows, nearest his eyes
          whenever he looks at the line: in ending A's walk out, as his eyes are pulled up, Jason grinned in the middle of the
-         frame, and in front of Desmond as Desmond spoke (endA96 06, 07). The still faces walk nearest him now, Desmond, Ravi
-         and Mala; Lily keeps her place beside her nephew at the tail) */
-      back: ['desmond', 'ravi', 'mala', 'meiling', 'rose', 'jason', 'benny', 'lily', 'ryan']
+         frame, and in front of Desmond as Desmond spoke (endA96 06, 07). Build 97 put all four behind the still faces, and
+         then the ones who SPEAK at the turn stood small behind Ravi in their own shots (endC97 04, endD97 05): a speaker is
+         held in a lens of his own. So the front row is the two the endings turn to first, Desmond (on his left, where the
+         lens looks as his eyes are pulled up: endA97 06) and Jason; Ravi and Benny behind them; Mei Ling and Rose, who smile
+         and only speak at the village, further back; Lily beside her nephew at the tail) */
+      back: ['desmond', 'jason', 'ravi', 'benny', 'mala', 'meiling', 'rose', 'lily', 'ryan']
     };
     const ROW = 1.55, SIDE = 0.55;
     /* where the i-th of a line of n stands when the line's head is at s and it runs `dir` along the road (-1: toward the
@@ -9644,9 +9647,7 @@
       WLK.ft = 0;
       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z], side = [CST.side[0], EYE, CST.side[1]];
       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
-      /* (M9: the walk back's line now has the still faces in front and Jason two rows back (c_cast.js LINE): he comes forward
-         from there to the same place in front of the line as before, starting sooner, so he is out in front, seen whole, when
-         he asks "Where? Which branch?" (build 97's picture of his line had him small behind Ravi)) */
+      /* (M9: he comes forward to the same place in front of the line wherever the line puts him (c_cast.js LINE)) */
       const jA = spot('jason'), jB = roadPos(STATION.turn.line.s + 3.2, jA.d * 0.5), lily = spot('lily');
       const goEyeC = () => { const k = smo(c01((WLK.ft - T.go) / 4.0)), [x0, z0] = [A.x, A.z], x = lp(x0, side[0], k), z = lp(z0, side[2], k), [bx, by] = wkBob(k * 8.4, Math.sin(Math.PI * k)); return [x + bx, EYE + by, z]; };
       const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [side[0] + (x - side[0]) * 0.35, 0, side[2] + (z - side[2]) * 0.35]; };   // (his eyes to the ground a pace ahead: picEndB's lowAt)
@@ -9683,7 +9684,7 @@
           if (tip > 0 && P.head) { P.head.rotateZ(0.62 * tip); P.head.updateMatrixWorld(true); } }
         /* the line where it stood; Jason comes forward, looking up; the faces tip up one by one */
         others.forEach((n) => { const q = spot(n);
-          if (n === 'jason') walkF(cast.jason, [q.x, q.z], jB, T.js54C1 - 2.8, T.js54C1 + 1.0, t, q.ry, q.ry);
+          if (n === 'jason') walkF(cast.jason, [q.x, q.z], jB, T.js54C1 - 0.4, T.js54C1 + 2.4, t, q.ry, q.ry);
           else standF(cast[n], q.x, q.z, q.ry, t + others.indexOf(n) * 0.41);
           if (cast[n] && cast[n].ready && t > tipAt[n]) lookNow(cast[n], crownPt(), smo(c01((t - tipAt[n]) / 0.9)), 0.95, 0); });
       }, (t) => {
