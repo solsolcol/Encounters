@@ -2079,11 +2079,12 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v173, PUBLISHED 10 Dec 2026** (`masters/v31.0/masterz-text-v173.xlsx`: v172 with episode 5 chapter 3's
-  40 EPISODE 5 rows and 56 VOICE LINES rows, nothing else changed; made from the tree of e5c3's build 9; 13,885 cells
-  read back in one call, 0 mismatched: `tools/sheetgrid.py`, then `tools/sheetcmp.py`, its tab list passed whole:
-  `tr '\n' '\0' < args.txt | xargs -0 python3 -I tools/sheetcmp.py <workbook>`, a tab's name has a space).
-  The link to give Chad: https://docs.google.com/spreadsheets/d/1EOjDRMTJrVqH9hxUzKLeOTRlUXfcuv3461twZ5iaOAI/edit
+- **THE SHEET IS v177, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v177.xlsx`: v173 with episode 5 chapter 4's
+  77 EPISODE 5 rows and 351 VOICE LINES rows, and episode 5 chapter 3's later builds (9 rows added and 5 changed in
+  EPISODE 5; 33 voice lines added, 21 changed, 5 gone); v174 to v176 were never published; made from the tree of
+  e5c4's build 99; 16,416 cells read back in one call, 0 mismatched: `tools/sheetgrid.py`, then `tools/sheetcmp.py`,
+  its tab list passed whole: `tr '\n' '\0' < args.txt | xargs -0 python3 -I tools/sheetcmp.py <workbook>`, a tab's
+  name has a space). The link to give Chad: https://docs.google.com/spreadsheets/d/1gDEO5VTV_hQPkjHCJCmSGhL9vZb_t-cyMEEEeliWZBs/edit
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
   `get_values` and compare every cell before the link goes to him (docs/EDITING-TEXT.md, "THE CURRENT SHEET"). Every
