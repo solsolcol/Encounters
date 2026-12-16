@@ -135,6 +135,31 @@
    }
   }
  },
+ "desmond54": {
+  "model_file": "masters/v31.0/src/people/original-desmond.glb",
+  "rig": "01a27dbb-5936-7306-890c-e6ba5d2dca67",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.7,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 73253976,
+   "run": 73224144,
+   "walk": 73234768
+  },
+  "takes": {
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 73286984,
+    "task": "01a27dc3-f6ac-704f-9923-e6bb9a1e09b6"
+   }
+  }
+ },
  "jason": {
   "credits": 40,
   "expires_at": 1797510619589,
@@ -153,6 +178,7 @@
   },
   "rig_sizes": {
    "rigged": 79953524,
+   "run": 79922948,
    "walk": 79933588
   },
   "settings": {
@@ -193,6 +219,14 @@
     "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
     "size": 80203512,
     "task": "01a27bee-1548-7131-b6a7-c4e59e7f027e"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 79985828,
+    "task": "01a27dba-aa71-70d5-9d78-40d0a10ffe45"
    },
    "relax": {
     "credits": 3,
@@ -238,6 +272,46 @@
    }
   }
  },
+ "lily54": {
+  "model_file": "masters/v31.0/src/people/original-lily.glb",
+  "rig": "01a27dbb-5830-7423-94da-76e8ade99832",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.53,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 81741936,
+   "run": 81711428,
+   "walk": 81722052
+  },
+  "takes": {
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 81774296,
+    "task": "01a27dc3-f6bb-7383-a616-de478376005b"
+   }
+  }
+ },
+ "mala54": {
+  "model_file": "../../../tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/e54/srcget/v27/original-mala.glb",
+  "rig": "01a27dc3-f873-7456-b98c-f9ab8f09b88b",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.58,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 62840884,
+   "run": 63028796,
+   "walk": 63081872
+  }
+ },
  "p54benny": {
   "model_file": "masters/v32.0/src/people/static-e4devd.glb",
   "rig": "01a27ae1-7bd1-70d0-93d8-9c942786586f",
@@ -270,6 +344,7 @@
   },
   "rig_sizes": {
    "rigged": 75797604,
+   "run": 75767100,
    "walk": 75777728
   },
   "settings": {
@@ -319,6 +394,14 @@
     "size": 76047476,
     "task": "01a27bf7-18c2-74d6-b1f9-549f2d86b46d"
    },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 75829932,
+    "task": "01a27dba-aa70-7210-9803-6fd42b69e1c6"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -365,6 +448,7 @@
   },
   "rig_sizes": {
    "rigged": 75226652,
+   "run": 75195812,
    "walk": 75206436
   },
   "settings": {
@@ -414,6 +498,14 @@
     "size": 75476848,
     "task": "01a27bf7-2ef3-7142-85a6-696f40f3fde6"
    },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 75258680,
+    "task": "01a27dba-aa60-7069-9a7f-17f7c745a60d"
+   },
    "relax": {
     "credits": 3,
     "motion": "01a27bb3-3517-7452-95cd-4d78331c8080",
@@ -460,6 +552,7 @@
   },
   "rig_sizes": {
    "rigged": 77473628,
+   "run": 77442828,
    "walk": 77453444
   },
   "settings": {
@@ -508,6 +601,14 @@
     "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
     "size": 77723812,
     "task": "01a27bf7-2337-71bf-8757-f3b016d404d5"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 77505672,
+    "task": "01a27dba-a960-72bd-8289-e3ae95c7326a"
    },
    "relax": {
     "credits": 3,
@@ -656,6 +757,21 @@
    "pre": 188359264
   }
  },
+ "ravi54": {
+  "model_file": "../../../tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/e54/srcget/v27/original-ravi.glb",
+  "rig": "01a27dc3-f8a7-7694-b5e3-6c3660f46572",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.7,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 63398400,
+   "run": 63586460,
+   "walk": 63639504
+  }
+ },
  "redlady": {
   "credits": 40,
   "expires_at": 1797534947618,
@@ -730,6 +846,7 @@
   },
   "rig_sizes": {
    "rigged": 53832688,
+   "run": 53802368,
    "walk": 53812968
   },
   "settings": {
@@ -779,6 +896,14 @@
     "motion": "01a27beb-e6a1-75be-8027-828717547ed8",
     "size": 54082464,
     "task": "01a27bee-0f7d-714d-a62d-2ad917b3b652"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 53865220,
+    "task": "01a27dba-aa56-715b-b515-cfb21b5a9f2d"
    },
    "relax": {
     "credits": 3,
