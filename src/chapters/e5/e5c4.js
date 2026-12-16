@@ -8943,7 +8943,15 @@
         const px = rx + (tx - rx) * 0.25, pz = rz + (tz - rz) * 0.25, D = Math.hypot(rx - A.x, rz - A.z);
         yaw.rotation.y = Math.atan2(-(px - A.x), -(pz - A.z)); pitch.rotation.x = Math.atan2(-EYE, Math.max(2, D)) - 0.105; }
       const run = play.run;
-      after(0.6, () => { if (live(run)) openDecision(); });
+      /* (M9, 16 Dec 2026, the code read's L18: THE QUESTION NEVER OPENS UNDER A FINGER STILL FIGHTING. It opened 0.6 s after the
+         tree fight's end, and the fight is a game of fast taps low on the screen, where the question's answers then stand: a
+         player still tapping picked an answer he never read (the played fight's own run on build 92 went on into ending C;
+         the engine's 340 ms guard is shorter than a hand that has not yet seen the fight end). Now the fight's end is a beat
+         of its own, and a true one: the question says "Everyone is calling his name", and two of them call it, then the
+         question) */
+      after(0.4, () => { if (!live(run)) return;
+        sayFrom(cast.lily, 'ly54x1'); sayFrom(cast.meiling, 'ml54x1');
+        andThen(() => after(0.6, () => { if (live(run)) openDecision(); })); });
     }
     function openDecision() {
       decOpen = true;
@@ -8982,7 +8990,7 @@
     }
     function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^zv54[A-D]$/ };
+    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
