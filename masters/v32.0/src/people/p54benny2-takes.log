@@ -1,0 +1,15 @@
+started animation p54benny2 lib 01a27b11-f3d2-72b7-a633-e9c1bbc0695a
+  anim p54benny2 lib IN_PROGRESS 1%
+  anim p54benny2 lib IN_PROGRESS 66%
+  anim p54benny2 lib IN_PROGRESS 83%
+  anim p54benny2 lib IN_PROGRESS 87%
+  anim p54benny2 lib IN_PROGRESS 91%
+  anim p54benny2 lib IN_PROGRESS 94%
+  anim p54benny2 lib IN_PROGRESS 95%
+  anim p54benny2 lib SUCCEEDED 100%
+animation done p54benny2 lib 75797096
+a re-export of masters/v32.0/src/people/rigged-p54benny2.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v32.0/src/people/takes-p54benny2-lib.glb 329864 bytes ["Idle (72 ch, 4.00 s)","Idle_3 (72 ch, 9.97 s)","Idle_02 (72 ch, 1.87 s)","Idle_03 (72 ch, 4.27 s)","Talk_with_Hands_Open (72 ch, 3.97 s)"]
+p54benny2 lib strip exit 0
+p54benny2 lib done

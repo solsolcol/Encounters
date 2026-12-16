@@ -1,0 +1,8 @@
+started rig p54benny 01a27ae1-7bd1-70d0-93d8-9c942786586f
+  rig p54benny IN_PROGRESS 1%
+  rig p54benny SUCCEEDED 100%
+rig done p54benny {'rigged': 3046584, 'walk': 3026788}
+body identical to masters/v32.0/src/people/rigged-p54benny.glb (3 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-p54benny-walking.glb 45520 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]
+p54benny rig exit 0

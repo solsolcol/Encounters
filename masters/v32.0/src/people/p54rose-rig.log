@@ -1,0 +1,8 @@
+started rig p54rose 01a27ae1-7adc-725b-9520-5372161ade90
+  rig p54rose IN_PROGRESS 10%
+  rig p54rose SUCCEEDED 100%
+rig done p54rose {'rigged': 4098212, 'walk': 4078452}
+body identical to masters/v32.0/src/people/rigged-p54rose.glb (3 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-p54rose-walking.glb 45524 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]
+p54rose rig exit 0

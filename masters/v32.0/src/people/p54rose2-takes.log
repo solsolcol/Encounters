@@ -1,0 +1,15 @@
+started animation p54rose2 lib 01a27b11-f3d4-77f2-80fe-492294829bc4
+  anim p54rose2 lib IN_PROGRESS 1%
+  anim p54rose2 lib IN_PROGRESS 66%
+  anim p54rose2 lib IN_PROGRESS 80%
+  anim p54rose2 lib IN_PROGRESS 83%
+  anim p54rose2 lib IN_PROGRESS 87%
+  anim p54rose2 lib IN_PROGRESS 91%
+  anim p54rose2 lib IN_PROGRESS 95%
+  anim p54rose2 lib SUCCEEDED 100%
+animation done p54rose2 lib 77356524
+a re-export of masters/v32.0/src/people/rigged-p54rose2.glb: 24 bones at the same rest pose in the world, 300000 triangles, the same bounds; 2 of 3 images byte-identical
+prune: Removed types... Primitive (1), Accessor (7)
+wrote masters/v32.0/src/people/takes-p54rose2-lib.glb 327244 bytes ["Idle (72 ch, 4.00 s)","Idle_3 (72 ch, 9.97 s)","Idle_02 (72 ch, 1.87 s)","Idle_03 (72 ch, 4.27 s)","Talk_with_Right_Hand_Open (72 ch, 3.73 s)"]
+p54rose2 lib strip exit 0
+p54rose2 lib done

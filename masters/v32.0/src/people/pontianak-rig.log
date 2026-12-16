@@ -1,0 +1,10 @@
+started rig pontianak 01a275ff-a415-76f8-89e0-29daad150c30
+  rig pontianak IN_PROGRESS 0%
+  rig pontianak IN_PROGRESS 42%
+  rig pontianak IN_PROGRESS 84%
+  rig pontianak IN_PROGRESS 90%
+  rig pontianak SUCCEEDED 100%
+rig done pontianak {'rigged': 71546240, 'walk': 71526596}
+body identical to masters/v32.0/src/people/rigged-pontianak.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-pontianak-walking.glb 45556 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]

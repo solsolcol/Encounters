@@ -1,0 +1,8 @@
+started rig p54meiling 01a27ae1-7ada-71c9-842d-b47df506035a
+  rig p54meiling IN_PROGRESS 10%
+  rig p54meiling SUCCEEDED 100%
+rig done p54meiling {'rigged': 3361280, 'walk': 3341452}
+body identical to masters/v32.0/src/people/rigged-p54meiling.glb (3 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-p54meiling-walking.glb 45512 bytes ["Armature|walking_man|baselayer (66 ch, 1.07 s)"]
+p54meiling rig exit 0

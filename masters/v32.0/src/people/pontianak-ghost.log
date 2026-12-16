@@ -1,0 +1,17 @@
+wrote masters/v32.0/src/people/merged-g54pontianak.glb 22796968 bytes
+["Armature|clip0|baselayer (72 ch, 0.03 s)","Walking (66 ch, 1.07 s)","Running (66 ch, 0.67 s)","Zombie_Scream (72 ch, 2.80 s)","Charged_Spell_Cast (72 ch, 2.67 s)","Left_Slash (72 ch, 3.17 s)","Hit_Reaction (72 ch, 1.63 s)","BeHit_FlyUp (72 ch, 1.50 s)","Float (72 ch, 3.97 s)","Claw (72 ch, 2.47 s)"]
+  fins: 0 triangles hanging from the body by one edge taken out (0.0 mm2 in all, the largest 0.0 mm2, if the file is in metres); edges of one triangle left: 0
+prune: Removed types... Texture (1)
+  26660 vertices in 14726 positions; 13001 normals turned more than 10° to agree across a seam; normals of no length: 0
+  repaint [   0.0s] 26660 points joined into 14726 places; 30000 triangles
+  repaint [   0.0s] the face 1428 triangles, the rest of the head 2690, the hands 2050, the body 23832 (looking [-0.0, 0.0, 1.0])
+  repaint [   7.0s] xatlas: 2258 charts, 74% of the square used
+  repaint [   9.8s] packed again: 2258 charts in a 3655x3637 square drawn at 2048 (76% used), a margin of 3.4 pixels at 2048
+  repaint [   9.8s] texels a metre at 2048, before -> now: face 892 -> 1542, head 891 -> 1123, hands 892 -> 901, body 891 -> 656; 2258 charts, margin 3.4 px
+  repaint [   9.9s] baking 2048x2048 at 16 samples a texel from the 8192 sheet
+  repaint [  15.1s] baked
+  repaint [  15.1s] written
+  repaint: 26660 points -> 34328 (7668 copied along the new seams), 30000 triangles; texels a metre at 2048, before -> now: face 892 -> 1542, head 891 -> 1123, hands 892 -> 901, body 891 -> 656; 2258 charts, margin 3.4 px
+prune: Removed types... Accessor (6)
+prune: Removed types... Skin (1), Accessor (5)
+prepmonk out-g54pontianak.glb: tris 30000 -> 30000, 10 takes, 1645 KB
