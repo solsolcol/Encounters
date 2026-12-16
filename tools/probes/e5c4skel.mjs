@@ -69,7 +69,8 @@ log('walk in done', JSON.stringify(await info()));
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 120000, polling: 200 }).catch(() => log('no fence film'));
 await sleep(5000); await shot('fence-a'); await sleep(7000); await shot('fence-b');
 await toPlay(p, 900000);
-await p.waitForFunction(() => window.__enc.stage.info().phase === 'fence' && window.__enc.getState() === 'play', null, { timeout: 600000, polling: 300 });
+/* (since build 110 the fence film hands straight to the way back's game: phase 'fence' lasts a frame, then 'back') */
+await p.waitForFunction(() => /^(fence|back)$/.test(window.__enc.stage.info().phase) && window.__enc.getState() === 'play', null, { timeout: 600000, polling: 300 });
 await sleep(1500); await shot('fence-play'); log('fence', JSON.stringify(await info()));
 if (UPTO === 'fence') await done('stopped after the fence');
 
