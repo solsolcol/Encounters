@@ -10689,6 +10689,20 @@ What the baseline contains, by release:
   drawn before the dark wisps so they show against it, and its red on the path, as the tree's own smoke has; raised so no
   sprite's middle meets the ground (its first cut drew a hard red line across the path). Lesson: a dark thing is seen only
   against a light behind it; at night, give it its own light. The tracker's CP10.13.
+- **v32.0 build 114** (17 Dec 2026, deploy `6b235d84a0fdad0a5a218c23`, verified 824/824). His R106 ("Also make sure the
+  hawker center building, its surroundings, etc match how it really looks in real life") and the end of his R7 (the old
+  hospital beside its real photographs), found unfinished by his R105. THE HAWKER CENTRE rebuilt from the real Changi
+  Village Hawker Centre's public photographs (docs/research/V32.0-CHANGI.md 8): 38 m of front, red profiled sheet in tiers
+  with an open gallery between, two louvred lanterns under wide flat hip roofs, a grey awning on slim white posts, its green
+  wave-shaped sign with blue raised letters standing on the awning at the road's corner (props/stallboards.py), pendant
+  lamps on long cords, long tables with round stools, terracotta tiles, a red brick forecourt with a big tree in a raised
+  brick planter and two twin-head lamps; the market's half shut for the night. THE STAIR'S FOOT beside his photograph: the
+  blocks stand left of the stair (the stair meets the crest under the block's right part: b_world.js HILLTOP.blk, the fence
+  film's look with it), the great tree on the crest's left, a flagpole and a dark street lamp on the crest, young trees for
+  the round shrubs at the stair's head, the right tree's fullest body. Two mistakes of mine on the way, both caught: a
+  comment added at a line's end swallowed the code after it (chaptertest's v19.5 check stopped the build), and the sign's
+  picture was written in place over a file the live build's snapshots share by hard link (they held the new picture under
+  the old name until put back; the picture script now writes a new file and renames it). The tracker's CP10.15.
 
 ## The sheet, version by version
 

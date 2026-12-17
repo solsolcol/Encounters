@@ -2089,7 +2089,9 @@ shake and pained groan; a walker's bob in every film): the tracker's CP10.10. Bu
 `6b230e38c51907daa848ecc4`): the premonition's red on the buildings themselves. Build 112 live the same day (deploy
 `6b2318d0735a29901b6b5f7f`): the walks to Ryan at a walker's own pace in every ending (they had peaked at 2.8 to 4.7 m/s),
 the whisper heard, CHANT ALOUD's balance; the tracker's CP10.11 and CP10.12. Build 113 live the same day (deploy
-`6b23213ccca3a7e116cdeb7b`): the walk in's heavy places a dark smoke with a red glow in it, not a stain; CP10.13. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+`6b23213ccca3a7e116cdeb7b`): the walk in's heavy places a dark smoke with a red glow in it, not a stain; CP10.13. Build 114 live
+17 Dec 2026 (deploy `6b235d84a0fdad0a5a218c23`): his R106, the hawker centre as the real Changi Village one stands (red tiered
+sheet, two louvred lanterns, the grey awning, its green wave sign), and his R7's stair view beside his photograph; CP10.15. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
 milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
 of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
 every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
