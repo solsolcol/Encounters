@@ -10703,6 +10703,15 @@ What the baseline contains, by release:
   comment added at a line's end swallowed the code after it (chaptertest's v19.5 check stopped the build), and the sign's
   picture was written in place over a file the live build's snapshots share by hard link (they held the new picture under
   the old name until put back; the picture script now writes a new file and renames it). The tracker's CP10.15.
+- **v32.0 build 116** (17 Dec 2026, deploy `6b236b537a138aaea72364a1`, 825 of 825 files identical; build 115 built,
+  photographed and never deployed). R6's sweep of the road (taken whole on build 114, phone and desktop, a third of its
+  112 pictures read full size) and its findings: the painted forest walls dark under their crowns to their feet, with no
+  hole or slit of sky left (holes under the crowns' outer clumps, found by drawing the walls alone and reading them column
+  by column); the hall's yellow frame between its beams and its left lamp clear of the planter tree (R106's clip scan).
+  The bank's bushes: a new one was made unasked (his R107, "I didnt ask you to redo the shrubs", stopped it and every
+  shrub change was taken back), then his R108 ("But if u already have the 3d model now then use it") put the model already
+  made on the bank and the forecourt's edge, each where an ixora stood: a wild simpoh air, four reference pictures, Meshy's
+  model and remesh, crossed with its own turned crown (it came back a fan), 7,628 triangles. Tracker CP10.16.
 
 ## The sheet, version by version
 
