@@ -107,6 +107,8 @@
       get phase() { return phase; },
       /* (what the night left, the plan's 9.4: the endings and the knock's film read it as they begin) */
       ledger: () => [...play.found].filter(c => LEDGER.includes(c)),
+      /* (a film's moment booking one of the ledger's letters: the mirror's catch missed, X) */
+      night: (c) => { if (LEDGER.includes(c)) got(c); },
       setPhase, applyPhase,
       presets: PRESETS,
       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */

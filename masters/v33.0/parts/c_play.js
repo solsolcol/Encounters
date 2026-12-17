@@ -23,7 +23,7 @@
          room  b the bag down, c the curtains closed, l the main light off, f the banging found, k the knock heard
          hers  s her suitcase, t her dressing table, w her window (each looked at)
          and the ledger's capitals in every phase from the one they can be set in */
-    const RECEIPTS = { room: ['b', 'c', 'l', 'f', 'k', 'H', '1'], hers: ['s', 't', 'w', 'H', 'P', '1', '2', '3'], ask: ['H', 'P', 'X', '1', '2', '3'] };
+    const RECEIPTS = { room: ['n', 'b', 'c', 'l', 'f', 'k', 'H', '1'], hers: ['s', 't', 'w', 'H', 'P', '1', '2', '3'], ask: ['H', 'P', 'X', '1', '2', '3'] };
     const play = { run: 0, busy: false, found: new Set() };
     let phase = null, booted = false, decOpen = false, lookName = 'ROOM';
     const live = (run) => alive && run === play.run;
@@ -152,7 +152,12 @@
       hCase:    { x: ROOMS.r916.X(2.7), y: 0.9, z: ROOMS.r916.Z(ROOMS.r916.W - 0.3) },
       hTable:   { x: ROOMS.r916.X(5.85), y: 1.1, z: ROOMS.r916.Z(0.3) },
       hWindow:  { x: ROOMS.r916.X(RIN.D - 0.4), y: 1.5, z: ROOMS.r916.Z(ROOMS.r916.W / 2) },
-      mirror:   { x: ROOMS.r916.mirror.at[0], y: 1.5, z: ROOMS.r916.mirror.at[2] }
+      mirror:   { x: ROOMS.r916.mirror.at[0], y: 1.5, z: ROOMS.r916.mirror.at[2] },
+      /* THE GLIMPSES' THINGS (the plan's 9.3), each glowing faintly in Spirit Vision: the slippers by his bed, her water
+         glass on her bedside table, her make-up bag on her dressing table (their models are M4's) */
+      slippers: { x: ROOMS.r914.X(ROOMS.r914.bed.e - ROOMS.r914.bed.w / 2 - 0.25), y: 0.25, z: ROOMS.r914.Z(ROOMS.r914.bed.L * 0.62) },
+      glass:    { x: ROOMS.r916.lamps[0][0], y: 0.62, z: ROOMS.r916.lamps[0][2] + 0.1 },
+      mbag:     { x: ROOMS.r916.X(5.6), y: 0.82, z: ROOMS.r916.Z(0.35) }
     };
     const _hv = new THREE.Vector3();
     /* a mark pressed as the thing itself (a tap or a click within a share of the screen of where it is drawn) */
@@ -224,7 +229,18 @@
       room.banging = found.includes('l') && !found.includes('f');
       room.blows = 0; room.next = dayClock.t + BANG.first;
       if (found.includes('f') && !found.includes('k')) { knockSoon(0.6); return; }
-      objectiveFor();
+      nightCard(() => objectiveFor());
+    }
+    /* THE NIGHT'S CARD (the plan's 9.2): the five things the player does, taught once with START and its own picture (v8.7,
+       v18.2) as play first begins, before the first order; its receipt ('n') keeps a Continue from showing it again. Its
+       words name the input for the device (v18.5) */
+    function nightCard(then) {
+      if (play.found.has('n') || !kit || !kit.event) { then(); return; }
+      const run = play.run, finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
+      play.busy = true;
+      const go = () => { if (!live(run)) return; play.busy = false; got('n'); then(); };
+      const ev = kit.event({ kind: 'guard', label: W.nightTitle, demo: 'night', brief: W.nightBrief + '\n' + (finger ? W.nightTouch : W.nightKey) });
+      if (ev && ev.then) ev.then(go, go); else go();
     }
     function putBag() {
       if (phase !== 'room' || play.found.has('b') || play.busy) return false;
@@ -248,10 +264,9 @@
     function bangTick() {
       if (phase !== 'room' || !room.banging || play.busy) return;
       if (distTo(SPOT.bang.x, SPOT.bang.z) < BANG.near && room.blows > 0) {
-        room.banging = false; got('f'); objectiveFor({ complete: true });
-        /* (M5: the night's first CHOOSE here, "Say: 'Hello?'" / "Stay quiet.", the moth; until then the quieter way) */
+        room.banging = false; objectiveFor({ complete: true });
         say('zv55r2');
-        andThen(() => knockSoon(2.0));
+        andThen(() => chooseHello());
         return;
       }
       if (dayClock.t >= room.next) {
@@ -260,6 +275,43 @@
         room.next = dayClock.t + BANG.gap[0] + (BANG.gap[1] - BANG.gap[0]) * ((room.blows * 0.37) % 1);
       }
     }
+    /* THE NIGHT'S FIRST CHOICE (the plan's 9.3, 9.4), as the banging stops beside the mirror: "Say: 'Hello?'" or "Stay
+       quiet." (8 s; time takes the quiet one), and the moth with its words. Its receipt ('f') is booked only once it is
+       answered, so a Continue in the middle of it finds the banging again and asks again. HELLO: he says it to the wall;
+       the next blow lands at once behind his headboard, then three beyond the wall on her side, and her knock comes
+       sooner (the ledger's H: her first line in the knock is "It was right behind my bed!", and the exchange's first
+       windows are shorter). QUIET: as the case */
+    const HELLO = { first: 0.15, hers: [0.9, 1.45, 1.9], knock: 2.4, quiet: 2.0 };
+    function chooseHello() {
+      const run = play.run;
+      const answered = (hello) => {
+        if (!live(run)) return;
+        play.busy = false; got('f');
+        if (kit && kit.moth) kit.moth({ say: true });
+        if (!hello) { knockSoon(HELLO.quiet); return; }
+        got('H');
+        say('zv55r3');
+        andThen(() => {
+          const B9 = ROOMS.r914.bed, B6 = ROOMS.r916.bed;
+          after(HELLO.first, () => { if (live(run)) sfx55('u55bang', 1.0, panTo(B9.x, B9.head)); });
+          for (const t of HELLO.hers) after(t, () => { if (live(run)) sfx55('u55bang', 0.55, panTo(B6.x, B6.head)); });
+          knockSoon(HELLO.knock);
+        });
+      };
+      if (!kit || !kit.event) { answered(false); return; }
+      play.busy = true;
+      const ev = kit.event({ kind: 'pick', options: [W.pickHello, W.pickQuiet], quiet: 1, secs: 8 });
+      if (ev && ev.then) ev.then(r => answered(!!r && r.pick === 0), () => answered(false)); else answered(false);
+    }
+    /* A GLIMPSE pressed (the plan's 9.3): its receipt booked, his sight shut, its film; nothing changes in the world */
+    function glimpse(n) {
+      const c = String(n);
+      if (play.found.has(c) || play.busy) return false;
+      play.busy = true; got(c);
+      if (kit && kit.vision && visOpen()) kit.vision(false);
+      film('glimpse' + n, () => { play.busy = false; objectiveFor(); });
+      return true;
+    }
     function knockSoon(secs) {
       const run = play.run;
       after(secs, () => { if (!live(run)) return; sfx55('u55knock', 0.9, panTo(SPOT.door914.x, SPOT.door914.z)); got('k'); objectiveFor(); });
@@ -267,9 +319,25 @@
     function answerDoor() {
       if (phase !== 'room' || !play.found.has('k') || play.busy) return false;
       play.busy = true; if (kit) { kit.objective(null); kit.waypoint(null); }
-      book('hers');
-      film('knock', () => { play.busy = false; worldPhase('hers'); hersBegin([]); }, { noSkip: false });
+      film('knock', () => { worldPhase('door'); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
       return true;
+    }
+    /* THE NIGHT'S SECOND CHOICE (the plan's 9.3, 9.4), made in play between the knock's two films, she waiting at his open
+       door after "Then who's knocking?": the truth, "Something's in that wall.", or the pipes (the ledger's P). 8 s; time
+       takes the pipes, the answer that calms (drawn dashed from the start). The moth flies, without its words now. Her
+       room is booked only once he has answered, so a Continue in the middle of it is at his door's knock again */
+    function doorChoice() {
+      const run = play.run;
+      const answered = (pipes) => {
+        if (!live(run)) return;
+        if (kit && kit.moth) kit.moth({});
+        if (pipes) got('P');
+        book('hers');
+        film('knockB', () => { play.busy = false; worldPhase('hers'); hersBegin([]); });
+      };
+      if (!kit || !kit.event) { answered(true); return; }
+      const ev = kit.event({ kind: 'pick', options: [W.pickTruth, W.pickPipes], quiet: 1, secs: 8 });
+      if (ev && ev.then) ev.then(r => answered(!r || r.pick !== 0), () => answered(true)); else answered(true);
     }
 
     /* ================================================================ PLAY 2 · HER ROOM, 916 (the plan's 8, P2): his room
@@ -295,7 +363,8 @@
       const run = play.run;
       after(1.2, () => { if (!live(run)) return; play.busy = true;
         book('ask');
-        film('mirror', () => { play.busy = false; worldPhase('ask'); askBegin(); }, { noSkip: !(ctx.sealedBefore && ctx.sealedBefore('e5c5')) }); });
+        const noSkip = !(ctx.sealedBefore && ctx.sealedBefore('e5c5'));
+        film('mirror', () => film('mirrorB', () => { play.busy = false; worldPhase('ask'); askBegin(); }, { noSkip }), { noSkip }); });
     }
 
     /* ================================================================ THE DECISION (the plan's 10): opened as THE MIRROR ends,
@@ -382,7 +451,14 @@
       { id: 'hTable', pos: SPOT.hTable, radius: 2.2, prompt: W.hotTable, markY: 0, hits: markHit(() => SPOT.hTable), ground: 'her room (the knock done)',
         enabled: () => phase === 'hers' && !play.busy && !play.found.has('t') && !lineBusy(), onInteract() { return lookAt('t'); } },
       { id: 'hWindow', pos: SPOT.hWindow, radius: 2.4, prompt: W.hotWindow, markY: 0, hits: markHit(() => SPOT.hWindow), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy(), onInteract() { return lookAt('w'); } }
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy(), onInteract() { return lookAt('w'); } },
+      /* the glimpses, seen and pressed only in Spirit Vision */
+      { id: 'g1', pos: SPOT.slippers, radius: 2.6, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.slippers),
+        enabled: () => phase === 'room' && !play.busy && visOpen() && play.found.has('b') && !play.found.has('1') && !lineBusy(), onInteract() { return glimpse(1); } },
+      { id: 'g2', pos: SPOT.glass, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.glass), ground: 'her room (the knock done)',
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('2') && !lineBusy(), onInteract() { return glimpse(2); } },
+      { id: 'g3', pos: SPOT.mbag, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.mbag), ground: 'her room (the knock done)',
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('3') && !lineBusy(), onInteract() { return glimpse(3); } }
     ];
     /* the later ground the walk test enters (v26.18): her room, as the knock's film puts him there */
     GROUNDS.push({ what: 'her room (the knock done)', enter() { setPhase('hers'); }, ready() { return phase === 'hers'; } });

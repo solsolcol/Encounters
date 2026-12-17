@@ -25,13 +25,29 @@
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
-  /* F1 · THE KNOCK (the plan's 8): from play, as he answers his door: her two questions (and first, if he called out to
-     the wall, "It was right behind my bed!"), his answer, "Then who's knocking?", a blow through her open door, and he
-     follows her into her room. (M5: the night's second CHOOSE here, the truth or the pipes, and her answer to it) */
+  /* F1 · THE KNOCK (the plan's 8, 9.3), in two films with the night's second CHOOSE between them, made in play as she
+     waits at his door (c_play.js doorChoice). THE FIRST: from play, as he answers his door: her two questions (and first,
+     if he called out to the wall, "It was right behind my bed!"), his answer, "Then who's knocking?", and she waits */
   function knockClock(L) {
-    const list = (L.has('H') ? [['ch55k0', 0.4]] : []).concat([['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.4], ['ch55k2', 0.6], ['@turn'], [1.4],
+    const list = (L.has('H') ? [['ch55k0', 0.4]] : []).concat([['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
+    const T = tl(0.6, list); T.end = T.stop + 0.2; return T;
+  }
+  /* THE SECOND: his answer (the truth, or the pipes: the ledger's P) and hers to it, a blow through her open door, and he
+     follows her into her room */
+  function knockClockB(L) {
+    const list = (L.has('P') ? [['zv55k3', 0.4], ['ch55k4', 0.6]] : [['zv55k2', 0.4], ['ch55k3', 0.6]]).concat([['@turn'], [1.4],
                   ['@follow'], [0.6], ['zv55k4', 1.0], ['@stop']]);
-    const T = tl(0.6, list); T.end = T.stop + 0.4; return T;
+    const T = tl(0.3, list); T.end = T.stop + 0.4; return T;
+  }
+  function filmKnockB(c, s, api) {
+    const { tr, step, rawK, stage } = api, T = knockClockB(ledgerOf(api)), F = stage.films.films.knockB(T);
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    for (const n of SAID.knockB) capAt(api, T[n], n);
+    { const sfx = api.sfx;
+//@@CUE knockB
+    }
+    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {
     const { tr, step, rawK, stage } = api, T = knockClock(ledgerOf(api)), F = stage.films.films.knock(T);
@@ -48,26 +64,67 @@
      side of her mirror shaking, neither of them near it; her hand on his sleeve; the familiar feeling; her face; the
      question opens (c_play.js askBegin). (M6: QUICK, "Catch her", as her heel catches her suitcase) */
   const MR55 = (() => {
-    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.6], ['@rhythm'], [0.6], ['@close'], [0.4],
-                       ['zv55m2', 0.8], ['@face'], [0.4], ['ch55m4', 1.2], ['@stop']]);
-    T.end = T.stop + 0.3;
+    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.4], ['@back'], [1.1], ['@trip'], [0.5], ['@stop']]);
+    T.end = T.stop;
     return T;
   })();
+  /* THE NIGHT'S FIRST QUICK MOMENT (the plan's 9.2, 9.3): "Catch her", the timed kind's ring closing on her head in 1.2 s
+     as her heel catches her suitcase; the film's clock waits on it (eventWait); missed books the ledger's X (her wrist) */
+  const QUICK55 = { close: 1.2 };
   function filmMirror(c, s, api) {
     const { tr, step, rawK, stage } = api, T = MR55, F = stage.films.films.mirror(T);
+    const finePtr = !!(document.body && document.body.classList.contains('finePtr'));
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirror) capAt(api, T[n], n);
     { const sfx = api.sfx;
 //@@CUE mirror
     }
+    api.eventWait(T.trip, { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
+                            open: 0, close: QUICK55.close, guard: 0.15 }, (r) => { if (!(r && r.ok)) stage.night('X'); });
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+  }
+  /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a
+     rhythm, the familiar feeling, her face; the question opens */
+  function mirrorClockB(L) {
+    const list = (L.has('X') ? [['ch55m3', 0.6]] : [['ch55m2', 0.6]]).concat([['@rhythm'], [0.6], ['@close'], [0.4], ['zv55m2', 0.8], ['@face'], [0.4], ['ch55m4', 1.2], ['@stop']]);
+    const T = tl(0.3, list); T.end = T.stop + 0.3; return T;
+  }
+  function filmMirrorB(c, s, api) {
+    const { tr, step, rawK, stage } = api, L = ledgerOf(api), T = mirrorClockB(L), F = stage.films.films.mirrorB(T, L.has('X'));
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    for (const n of SAID.mirrorB) capAt(api, T[n], n);
+    { const sfx = api.sfx;
+//@@CUE mirrorB
+    }
+    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+  }
+
+  /* THE GLIMPSES (the plan's 9.1, 9.3): pressed in Spirit Vision, his sight goes white, a few seconds of what may come
+     play through it bleached and cold (the chill, asked of the film), and the white clears on his own view */
+  const GL55 = (() => { const T = tl(0, [['@in'], [0.35], ['@vis'], [3.4], ['@out'], [0.45], ['@back'], [0.55], ['@stop']]); T.end = T.stop; return T; })();
+  function filmGlimpse(n) {
+    return function (c, s, api) {
+      const { tr, step, fade, rawK, stage } = api, T = GL55, F = stage.films.films.glimpse(n, T), K = api.kit;
+      step(0, () => F.begin(api, s));
+      tr(0, T.end, (k, t) => {
+        F.frame(t);
+        const v = t < T.vis ? 0 : t < T.out ? 0.85 : t < T.back ? 0.85 * (1 - (t - T.out) / (T.back - T.out)) : 0;
+        if (K && K.chill) K.chill(v, { secs: 0, cine: true });
+      }, rawK);
+      fade(T.in, T.vis, 0, 1, '#fff');
+      fade(T.vis, T.vis + 0.35, 1, 0.25, '#fff');
+      fade(T.out, T.back, 0.25, 1, '#fff');
+      fade(T.back, T.end, 1, 0, '#fff');
+      step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
+    };
   }
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c5 = Object.assign(DATA, {
     build,
     intro,
-    films: { knock: filmKnock, mirror: filmMirror },
+    films: { knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();

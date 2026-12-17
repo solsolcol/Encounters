@@ -54,3 +54,28 @@ SideLying_Reach_Help, Stand_Up1, Catching_Breath), sit (Chair_Sit_Idle_F, Sit_Cr
 (Phone_Conversation). Each to be MEASURED before casting; the ones that pass are kept, the rest written down here with why.
 Still to make by text-to-motion if the library has none that fits: her crying in the armchair (C), her trembling at the
 lift (D).
+
+**Her takes, measured and photographed** (17 Dec 2026; tools/probes/e5c5people.mjs on her LAB near body, her room's
+ROOM light, each take front, side and three-quarter at a phone's CSS size drawn two pixels a point, opened full size one
+at a time; tools/probes/e5c3arms.mjs CH=e5c5 RUN=lab for the arms against her own skin):
+- THE ARMS' MEASURE reads every take's forearm 4 to 7 cm inside "self:body" (10 to 11 cm in sliding_stumble, SideLying
+  and Chair_Sit_Idle_F), while every front and side picture shows the arms clear of the shirt. Her shirt is loose and
+  boxy: the measure's body includes the shirt's skin, which hangs out past the arm's line at the hip. NOT passed on that
+  reading: the film-time measure (its depth pass: what the film's own camera can see) decides each shot in M7, and a
+  take whose arm goes in where a shot sees it is framed away from or replaced.
+- **Idle_3** (rest): upright, hands loose at her sides, the face level. CAST as her rest.
+- **Walking** (walk): CAST (Walking_Woman's hip sway read too much for a frightened woman in a corridor at night).
+- **Talk_with_Hands_Open**: both palms turned up and out, a shrug; it reads as "who knows?", wrong under her frightened
+  lines ("It was right behind my bed!"). Kept only for B's lobby, where she half laughs at herself; NOT her talk take.
+- **Listening_Gesture**: arms a little out from her sides, palms forward, a soft open stance: CAST as her talk take for
+  the corridor and her room (the hands low, open and still enough to read right at a phone's size).
+- **Step_Back**: both hands come up before her chest, fingers half open, and one foot goes back: exactly F2's beat as she
+  backs away from the shaking mirror. CAST for that beat (its hands to be read full size in the film's own shot).
+- **Catching_Breath**: at the frame photographed, upright with the hands at the sides; it bends forward later in the
+  take (to be read through its length before it is used for C's or D's breath after the fright).
+- **Chair_Sit_Idle_F**: seated, leaning forward, chin on one hand, elbow on her knee: a thinking pose, NOT "asleep curled
+  in an armchair" (glimpse 2 and C), and a hand at the face. REFUSED for those; C's armchair needs another take (Meshy's
+  library's sleeping or curled seated takes, or text-to-motion), its hands flat or out of the shot (v29.0, R17, R20).
+- **Phone_Conversation**: REFUSED. With no phone in her hand the raised hand reads as a wave, and from the front her raised
+  forearm shows a break at the elbow, the sleeve's edge cut across it. A call (if any ending needs one) is framed with
+  the phone floating and no hand (R17).

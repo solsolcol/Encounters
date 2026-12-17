@@ -151,7 +151,7 @@
    "key": "ch55k1",
    "who": "ch",
    "at": "knock",
-   "where": "the knock: in the corridor in hotel slippers, half laughing (the case file's own)",
+   "where": "the knock: in the corridor, half laughing (the case file's own)",
    "text": "Are you pranking me? Were you knocking on my door?"
   },
   {
@@ -178,35 +178,35 @@
   {
    "key": "zv55k2",
    "who": "zv",
-   "at": "knock",
+   "at": "knockB",
    "where": "the knock: the night's second choice, the truth (the plan's 9.3) (the plan's draft)",
    "text": "Something's in that wall."
   },
   {
    "key": "ch55k3",
    "who": "ch",
-   "at": "knock",
+   "at": "knockB",
    "where": "the knock: after the truth (mine: not written in the plan, made for a beat it describes)",
    "text": "Don't say that."
   },
   {
    "key": "zv55k3",
    "who": "zv",
-   "at": "knock",
+   "at": "knockB",
    "where": "the knock: the night's second choice, the pipes (the plan's 9.3) (the plan's draft)",
    "text": "Old building. Pipes, maybe."
   },
   {
    "key": "ch55k4",
    "who": "ch",
-   "at": "knock",
+   "at": "knockB",
    "where": "the knock: after the pipes, relaxing a little (mine: not written in the plan, made for a beat it describes)",
    "text": "Pipes. Okay. Pipes."
   },
   {
    "key": "zv55k4",
    "who": "zv",
-   "at": "knock",
+   "at": "knockB",
    "where": "the knock: as he follows her, his voice (the case file's own)",
    "text": "That made both of us uneasy, so I followed her into her room.",
    "thought": true
@@ -264,21 +264,21 @@
   {
    "key": "ch55m2",
    "who": "ch",
-   "at": "mirror",
+   "at": "mirrorB",
    "where": "the mirror: caught as her heel catches her suitcase (the night's first quick moment, caught) (mine: not written in the plan, made for a beat it describes)",
    "text": "Sorry. Sorry."
   },
   {
    "key": "ch55m3",
    "who": "ch",
-   "at": "mirror",
+   "at": "mirrorB",
    "where": "the mirror: her fall on the carpet (the quick moment missed): her wrist (mine: not written in the plan, made for a beat it describes)",
    "text": "Ah! My wrist..."
   },
   {
    "key": "zv55m2",
    "who": "zv",
-   "at": "mirror",
+   "at": "mirrorB",
    "where": "the mirror: the familiar feeling, his voice (the case file's own)",
    "text": "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen.",
    "thought": true
@@ -286,7 +286,7 @@
   {
    "key": "ch55m4",
    "who": "ch",
-   "at": "mirror",
+   "at": "mirrorB",
    "where": "the mirror: the last line before the question (the plan's draft)",
    "text": "Zav? You okay? Your face is..."
   },

@@ -91,7 +91,7 @@ EDITS = [
 # turned round by EDITS (or copied under a name of their own) and it is named here with that reason
 SIGNED = {}
 
-AT = ['open', 'room', 'knock', 'hers', 'mirror', 'ask', 'link', 'quiet', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3; `link` the connection and `quiet` its end, the same in all four endings: the plan's 11)
+AT = ['open', 'room', 'knock', 'knockB', 'hers', 'mirror', 'mirrorB', 'ask', 'link', 'quiet', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3; `link` the connection and `quiet` its end, the same in all four endings: the plan's 11)
 POOL_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')      # a game line's pool: the state of the game that draws it
 ABBREV = re.compile(r'\bL\.?P\b\.?')                  # chaptertest's own test (v21.8): a title's letters
 SCANS = ['tools/probes/usebefore.mjs', 'tools/probes/undefscan.mjs', 'tools/probes/dupfuncs.mjs']

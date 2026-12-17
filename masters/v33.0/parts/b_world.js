@@ -1142,6 +1142,9 @@
       room:  { at: { x: WORLD_AT.spawn.x, z: WORLD_AT.spawn.z, ry: WORLD_AT.spawn.ry }, cheryl: null, clerk: null },
       /* her room: he just inside her door, she ahead of him by her dressing table */
       hers:  { at: { x: R6.X(0.65), z: FL9.z + doorZ(B916), ry: -Math.PI / 2 }, cheryl: { x: R6.X(4.9), z: R6.Z(1.3), ry: Math.PI / 2 }, clerk: null },
+      /* the knock's choice (the plan's 9.3): he at his open door, she in the corridor before it, waiting for his answer
+         (between the knock's two films: a station of play, never a saved phase) */
+      door:  { at: { x: FL9.x + 1.3, z: FL9.z + doorZ(B914), ry: Math.PI / 2 }, cheryl: { x: FL9.x - 0.25, z: FL9.z + doorZ(B914) - 0.25, ry: Math.PI / 2 }, clerk: null },
       /* the question: before her mirror, she at his shoulder */
       ask:   { at: { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z, ry: 0 }, cheryl: { x: WORLD_AT.ask.x - 0.55, z: WORLD_AT.ask.z - 0.15, ry: Math.PI }, clerk: null },
       /* (the films' own: the clerk at his desk) */

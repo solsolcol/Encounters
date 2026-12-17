@@ -84,46 +84,126 @@
        opens; Cheryl in the corridor in the hotel's slippers, arms folded, half laughing; her two questions and his answer;
        through her open door a blow inside her wall; she turns to look; he follows her into her room. Play takes it just
        inside her door */
+    /* (the knock is TWO films, its choice made in play between them, she waiting at his door: the night's second CHOOSE,
+       the plan's 9.3. The first ends on play's own view from the door station, STATION.door; the second begins on it) */
     function picKnock(T) {
-      const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916);
+      const dz = FL9.z + doorZ(B914), D = STATION.door;
       const keys = [
         keyAt(0, 'door', [WORLD_AT.spawn.x + 1.2, EYE, dz], [FL9.x, 1.45, dz], { cut: true, fp: 60, fd: 50 }),
         keyAt(T.her - 0.01, 'door', [WORLD_AT.spawn.x + 0.4, EYE, dz], [FL9.x - 0.2, 1.45, dz], { fp: 56, fd: 46 }),
-        keyAt(T.her, 'her', [FL9.x + 1.3, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.2], { cut: true, fp: 52, fd: 42 }),
-        keyAt(T.turn - 0.01, 'her', [FL9.x + 1.2, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.3], { fp: 52, fd: 42 }),
+        keyAt(T.her, 'her', [D.at.x, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.2], { cut: true, fp: 52, fd: 42 }),
+        keyAt(T.hold - 0.01, 'her', [D.at.x - 0.1, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.3], { fp: 52, fd: 42 }),
+        /* (onto play's own look from the door station: yaw a quarter turn, the pitch a little down) */
+        keyAt(T.end, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 })
+      ];
+      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
+        WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
+        WORLD.doorOpen(9, 916, 1);
+        herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
+      });
+    }
+    function picKnockB(T) {
+      const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916), D = STATION.door;
+      const keys = [
+        keyAt(0, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 }),
+        keyAt(T.turn - 0.01, 'her', [D.at.x - 0.1, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.3], { fp: 56, fd: 46 }),
         keyAt(T.turn, 'turn', [FL9.x + 0.6, EYE, dz], [FL9.x + 0.4, 1.3, dz6], { fp: 62, fd: 52 }),
         keyAt(T.follow, 'follow', [FL9.x, EYE, dz - 1.2], [FL9.x + 0.6, 1.3, dz6], { fp: 64, fd: 54 }),
         keyAt(T.end - 0.8, 'follow', [FL9.x + 0.2, EYE, dz6 + 0.3], [R6.X(2.0), 1.3, dz6], { fp: 66, fd: 56 }),
         keyAt(T.end, 'in', [STATION.hers.at.x, EYE, STATION.hers.at.z], [R6.X(RIN.D), 1.2, STATION.hers.at.z], { fp: 72, fd: 72 })
       ];
-      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL'], [T.end - 0.8, 'LAMPS']], (t) => {
-        WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
+      return stubFilm('knockB', keys, [[0, 'HALL'], [T.end - 0.8, 'LAMPS']], (t) => {
+        WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
-        if (t < T.follow) herAt(FL9.x - 0.25, dz - 0.25, Math.PI / 2, t);
-        else herAt(FL9.x + 0.1, Math.max(dz6 + 0.2, dz - 0.25 - (t - T.follow) * 1.25), Math.PI, t);
+        if (t < T.follow) herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
+        else herAt(FL9.x + 0.1, Math.max(dz6 + 0.2, D.cheryl.z - (t - T.follow) * 1.25), Math.PI, t);
       });
+    }
+
+    /* ================================================================ THE GLIMPSES (the plan's 9.1 and 9.3: Until Dawn's totems
+       made this night's own): three things glowing faintly in Spirit Vision; pressed, his sight goes white and a few seconds
+       of what may come plays through it, bleached and cold; then his own view again as the white clears. 1: a run down the
+       corridor's carpet toward the lift, low, breathing (it may come in D); 2: a woman asleep in an armchair in another
+       room, every lamp on (it may come in C); 3: her mirror coming off its hooks (it warns of the catch to come). Its clock
+       GL55 is z_tail.js's. M7 directs them, M8 gives them their sound; here their beats, places and first camera */
+    function picGlimpse(n, T) {
+      const ry = yaw.rotation.y, p = pitch.rotation.x, fx = -Math.sin(ry) * Math.cos(p), fz = -Math.cos(ry) * Math.cos(p);
+      const home = [yaw.position.x, yaw.position.y, yaw.position.z], homeAt = [home[0] + fx * 4, home[1] + Math.sin(p) * 4, home[2] + fz * 4];
+      const was = lookName, dz6 = FL9.z + doorZ(B916);
+      const ends = [keyAt(T.back, 'home', home, homeAt, { cut: true, fp: 72, fd: 72 }), keyAt(T.end, 'home', home, homeAt, { fp: 72, fd: 72 })];
+      let keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 })], look = 'HALL', onFrame = null, post = null;
+      if (n === 1) {
+        keys.push(keyAt(T.vis, 'run', [FL9.x + 0.25, 0.62, dz6 + 2.0], [FL9.x + 0.1, 0.55, FL9.z + COR.zl], { cut: true, fp: 64, fd: 54 }),
+                  keyAt(T.out, 'run', [FL9.x - 0.1, 0.6, dz6 + 12.0], [FL9.x, 0.55, FL9.z + COR.zl], { fp: 64, fd: 54 }));
+        /* (a run: the lens low and bobbing, a step every 0.21 s) */
+        post = (t) => { if (t > T.vis && t < T.out) { const ph = (t - T.vis) * 15; camera.position.y += Math.abs(Math.sin(ph)) * 0.05 - 0.025; camera.position.x += Math.sin(ph * 0.5) * 0.02; } };
+        onFrame = (t) => hideF(cast.cheryl);
+      } else if (n === 2) {
+        const R = ROOMS.r1203, C = R.chairAt;
+        keys.push(keyAt(T.vis, 'asleep', [R.X(1.0), EYE, R.Z(R.W * 0.45)], [C[0], 0.8, C[2]], { cut: true, fp: 48, fd: 40 }),
+                  keyAt(T.out, 'asleep', [R.X(1.25), EYE - 0.05, R.Z(R.W * 0.48)], [C[0], 0.78, C[2]], { fp: 44, fd: 36 }));
+        look = 'LAMPS';
+        onFrame = (t) => { if (t > T.in && t < T.back) standF(cast.cheryl, C[0], C[2], R.face > 0 ? Math.PI / 2 : -Math.PI / 2, t, 'Chair_Sit_Idle_F'); else hideF(cast.cheryl); };
+      } else {
+        const R = ROOMS.r916, M = R.mirror.at;
+        keys.push(keyAt(T.vis, 'glass', [R.X(4.4), EYE, R.Z(1.6)], [M[0], 1.35, M[2]], { cut: true, fp: 52, fd: 44 }),
+                  keyAt(T.out, 'glass', [R.X(4.6), EYE - 0.05, R.Z(1.5)], [M[0], 1.15, M[2]], { fp: 48, fd: 40 }));
+        look = 'LAMPS';
+        onFrame = (t) => { hideF(cast.cheryl); const k = c01((t - T.vis - 0.6) / (T.out - T.vis - 0.6)); WORLD.mirrorAt('r916', t < T.out ? 0.8 * (1 - k) : 0, t, -1, smo(k)); };
+      }
+      keys = keys.concat(ends);
+      return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl); });
     }
 
     /* ================================================================ F2 · THE MIRROR (the plan's 8; its clock MR55): his look
        taken to her mirror; a blow, and its left side shakes in its frame; another; another; she takes hold of his sleeve;
        the blows settle into a rhythm; the city's sound thins; the familiar feeling (white at the edges of his sight: M7);
        her face; the question opens */
+    /* (THE MIRROR is TWO films, its first quick moment between them, the plan's 9.3: as she backs away from the shaking
+       glass her heel catches her open suitcase, and the first film stops on it while the ring closes on her (eventWait,
+       z_tail.js); the second plays what followed (caught: she lands against his shoulder; missed: she is on the carpet,
+       her wrist hurt, the ledger's X) and goes on to the feeling and the question) */
+    const HER_ASK = STATION.ask.cheryl, HER_BACK = { x: HER_ASK.x - 0.15, z: HER_ASK.z + 0.55 };
+    /* where she is as she trips: the ring's mark is at her head */
+    const tripAt = () => ({ x: HER_BACK.x, y: 1.45, z: HER_BACK.z });
     function picMirror(T) {
       const MA = R6.mirror.at;
       const keys = [
         keyAt(0, 'look', [STATION.hers.at.x + 2.4, EYE, R6.Z(2.4)], [MA[0], 1.5, MA[2]], { cut: true, fp: 58, fd: 48 }),
-        keyAt(T.close - 0.01, 'look', [MA[0] - 0.6, EYE, R6.Z(1.7)], [MA[0], 1.5, MA[2]], { fp: 54, fd: 44 }),
+        keyAt(T.back - 0.01, 'look', [MA[0] - 0.6, EYE, R6.Z(1.7)], [MA[0], 1.5, MA[2]], { fp: 54, fd: 44 }),
+        keyAt(T.back, 'back', [WORLD_AT.ask.x, EYE, WORLD_AT.ask.z], [HER_ASK.x, 1.3, HER_ASK.z + 0.2], { fp: 56, fd: 46 }),
+        keyAt(T.end, 'back', [WORLD_AT.ask.x + 0.05, EYE, WORLD_AT.ask.z], [HER_BACK.x, 1.25, HER_BACK.z], { fp: 54, fd: 44 })
+      ];
+      return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
+        WORLD.doorOpen(9, 916, 0);
+        /* she backs away from the glass (her step-back take), and her heel catches as the film stops on it */
+        if (t < T.back) herAt(HER_ASK.x, HER_ASK.z, HER_ASK.ry, t);
+        else { const k = smo(c01((t - T.back) / (T.trip - T.back))); standF(cast.cheryl, HER_ASK.x + (HER_BACK.x - HER_ASK.x) * k, HER_ASK.z + (HER_BACK.z - HER_ASK.z) * k, HER_ASK.ry, t - T.back, TAKES.cheryl.back); }
+        const b = [T.b1, T.b2, T.b3]; let k = 0;
+        for (const tb of b) if (t >= tb) k = Math.max(k, Math.exp(-(t - tb) * 3.2));
+        WORLD.mirrorAt('r916', Math.max(k, t >= T.b3 ? 0.4 : 0), t, -1, 0);
+      });
+    }
+    function picMirrorB(T, missed) {
+      const MA = R6.mirror.at;
+      const keys = [
+        keyAt(0, 'after', [WORLD_AT.ask.x + 0.05, EYE, WORLD_AT.ask.z], [HER_BACK.x, missed ? 0.4 : 1.25, HER_BACK.z], { cut: true, fp: 54, fd: 44 }),
+        keyAt(T.rhythm - 0.01, 'after', [WORLD_AT.ask.x, EYE, WORLD_AT.ask.z], [HER_BACK.x, missed ? 0.6 : 1.3, HER_BACK.z], { fp: 54, fd: 44 }),
+        keyAt(T.rhythm, 'look', [MA[0] - 0.6, EYE, R6.Z(1.7)], [MA[0], 1.5, MA[2]], { cut: true, fp: 54, fd: 44 }),
         keyAt(T.close, 'close', [MA[0] - 0.3, EYE, R6.Z(1.3)], [MA[0] + 0.2, 1.5, MA[2]], { fp: 46, fd: 38 }),
         keyAt(T.face - 0.01, 'close', [MA[0] - 0.2, EYE, R6.Z(1.2)], [MA[0] + 0.2, 1.5, MA[2]], { fp: 44, fd: 36 }),
         keyAt(T.face, 'face', [WORLD_AT.ask.x, EYE, WORLD_AT.ask.z], [STATION.ask.cheryl.x, 1.5, STATION.ask.cheryl.z], { fp: 52, fd: 44 }),
         keyAt(T.end, 'ask', [WORLD_AT.ask.x, EYE, WORLD_AT.ask.z], [MA[0], 1.45, MA[2]], { fp: 60, fd: 52 })
       ];
-      return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
+      return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
         WORLD.doorOpen(9, 916, 0);
-        herAt(STATION.ask.cheryl.x, STATION.ask.cheryl.z, STATION.ask.cheryl.ry, t);
-        /* three blows, then the rhythm: one side of the mirror shaking (as he faces it, its left) */
-        const b = [T.b1, T.b2, T.b3]; let k = 0;
-        for (const tb of b) if (t >= tb) k = Math.max(k, Math.exp(-(t - tb) * 3.2));
+        /* caught: she against his shoulder (a cut, no hands: R17), then back at his side; missed: on the carpet holding
+           her wrist, and up again (her own takes) before the feeling */
+        if (missed && t < T.rhythm) standF(cast.cheryl, HER_BACK.x, HER_BACK.z, HER_ASK.ry, t, t < T.rhythm - 1.6 ? 'SideLying_Reach_Help' : 'Stand_Up1');
+        else if (!missed && t < T.rhythm) herAt(WORLD_AT.ask.x - 0.35, WORLD_AT.ask.z + 0.2, HER_ASK.ry, t);
+        else herAt(HER_ASK.x, HER_ASK.z, HER_ASK.ry, t);
+        /* the rhythm: one side of the mirror shaking (as he faces it, its left) */
+        let k = 0.4;
         if (t >= T.rhythm) k = Math.max(k, 0.55 + 0.35 * Math.max(0, Math.sin((t - T.rhythm) * Math.PI * 1.4)));
         WORLD.mirrorAt('r916', k, t, -1, 0);
       });
@@ -154,7 +234,7 @@
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, knock: picKnock, mirror: picMirror },
+      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt },
       end: endPic,
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),

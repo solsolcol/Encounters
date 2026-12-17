@@ -19,10 +19,12 @@
     /* ---------------------------------------------------------------- THE CAST */
     const cast = {};
     const at0 = (p, k) => (STATION[p] && STATION[p][k]) || null;
-    /* HER TAKES, Meshy's own on her own rig (masters/v33.0/people/takes.sh; the plan's 7), measured before they are cast
-       (M3, CP3.3). Until her file lands nothing is drawn and no take is asked for */
+    /* HER TAKES, Meshy's own on her own rig (masters/v33.0/people/takes.sh; the plan's 7), measured and photographed before
+       they are cast (M3, CP3.3; masters/v33.0/people/RECORD.md): her talk the soft open stance (Listening_Gesture), not the
+       palms-up shrug, which read as "who knows?" under her frightened lines; `back` F2's step away from the mirror. Until
+       her file lands nothing is drawn and no take is asked for */
     const TAKES = {
-      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open' }
+      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
