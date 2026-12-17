@@ -131,3 +131,24 @@ masters/v32.0/src/place/, which git ignores, and in the sources' branch)
    their laundry poles, blocks fading into haze, the sea with ships along the horizon at 46 % from the picture's top, a
    blue sky with a few clouds; no text, logo, sign or flag. Written as assets/w54view.webp (2240 x 960, its top fifth
    faded to nothing so it meets the engine's own morning sky). PROMPT: as the node holds it.
+
+== THE BANK'S BUSH (his R108, 17 Dec 2026; w54bush). Flow eh0DqyLbB2mGpRTYZnuI, node YMSiAOpkFEE7zVAfl9vb,
+   gpt-image-2.6-sunburst, 1:1, 2K, quality max, four takes (2,613 credits each): oWKpvUGhkDL4xEYKi94p (src/trees/refs/
+   bush-a1.png, sha256 ce4ec2da1424fcf2..., THE ONE SENT TO MESHY), aFKYHDymtAOhOVgzLSUF (bush-a2.png, dd80e634ea126c44...),
+   xGBzTIhTTTCCDok7W05E (bush-a3.png, 34654fb4e32e02f1...), KgkRuyTAGPA6PoYyeyZj (bush-a4.png, 4866f6039d7535a7...).
+   Looked at full size, all four: many slender red-brown stems from one point, large stiff toothed leaves with deep
+   parallel veins, a few yellowing and torn, yellow five-petalled flowers and red star-shaped seed pods at the tips; no
+   soil, pot or ground. The first has the most broken outline (a low mass to the left, a branch reaching out to the right).
+   PROMPT:
+   Use: a clean reference photograph for building a 3D model of one wild roadside shrub. Plain seamless pure white studio
+   background, the whole shrub in frame from where its stems leave the ground to its top, with a margin all round, seen
+   level from the side at half its height, soft even daylight from the front, no cast shadow on the white, no ground
+   plane, no soil, no pot, no grass, no other plants, no people, no text.
+   The shrub: a wild simpoh air (Dillenia suffruticosa) as it grows untended on the banks of old roads in Singapore, about
+   1.8 metres tall and 2.5 metres wide: a loose, irregular, open bush of many slender reddish-brown stems rising close
+   together from the ground and arching outward, carrying large, stiff, oval, leathery leaves 20 to 30 centimetres long
+   with toothed edges and deep parallel side veins, glossy dark green above and paler beneath, a few older leaves
+   yellowing or torn. The leaves are held at many angles in layered clusters along the stems, with gaps between the
+   clusters where the stems show through, so the bush has a broken, uneven outline and is not round. Two or three large
+   bright yellow five-petalled flowers and a few red star-shaped seed pods near the stem tips. Photorealistic, sharp
+   detail on every leaf, natural colours.

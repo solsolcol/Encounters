@@ -100,5 +100,11 @@
   "key": "w54treefar",
   "file": "w54treefar.glb",
   "note": "THE TREE past 70 m: w54tree welded, its sheet's colours laid on its points, simplified to 13,795 triangles (tools/farbody.cjs; props/make.sh); never drawn near"
+ },
+ {
+  "group": "the road's bank (his R108)",
+  "key": "w54bush",
+  "file": "w54bush.glb",
+  "note": "the bank's own bush (NEW, 17 Dec 2026): a wild simpoh air, this island's roadside shrub; a checked reference picture, Meshy's image-to-3D and its remesh at 4,000, crossed with its own crown turned 90 degrees (tools/treecross.mjs: a generator given one side view makes a fan), 7,628 triangles, unit height (masters/v32.0/props/make.sh)"
  }
 ]

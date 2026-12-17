@@ -164,7 +164,9 @@
       const mSoffit = night(M({ map: wPic(wBoards(54210, '#8a8478', 40), 2.4, 2.4), roughness: 0.95, side: THREE.DoubleSide }), 0.36);
       const mBoard = M({ map: wPic(wBoard54(), 1, 1), roughness: 0.45, metalness: 0.1, emissive: 0xffffff, emissiveMap: null, emissiveIntensity: 0 });
       mBoard.emissiveMap = mBoard.map; mBoard.color.multiplyScalar(0.7);
-      const wallH = B({ map: wPic(wTreeWall54(54211, 70), 60, 26), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xaab0aa });
+      /* (R6's sweep of build 114: round the road's last point this wall stood as flat crowns on posts against the sky: solid under
+         its crowns now, as the road's own walls: b_xroad.js wTreeWall54 `solid`) */
+      const wallH = B({ map: wPic(wTreeWall54(54211, 70, true), 60, 26), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xaab0aa });
 
       /* ---- THE GROUND: one surface, smooth across its folds (each point's normal from the height's own slope) */
       { const Bt = batchOf(mSlope), DS = [dA, -4.8, -6.1, -9, -12, -15.4, -19.4, -23.4, -27.4, -32, -38, -44, -56, -76];

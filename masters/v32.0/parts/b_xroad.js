@@ -193,7 +193,7 @@
     }
     /* A WALL OF TREES seen far off at night, 40 m of it: crowns heaped against the sky as one dark shape on clear glass, a
        little of the sky's light on their tops. A picture of the far, never looked straight at (v24.22) */
-    function wTreeWall54(seed, crowns = 46) {
+    function wTreeWall54(seed, crowns = 46, solid = false) {
       const W = 1024, H = 512, [c, x] = wCanvas(W, H), r = rng(seed);
       x.clearRect(0, 0, W, H);
       const blob = (px, py, q, col) => { for (const ox of [-W, 0, W]) { if (px + ox + q < 0 || px + ox - q > W) continue; x.fillStyle = col; x.beginPath(); x.ellipse(px + ox, py, q, q * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill(); } };
@@ -205,14 +205,38 @@
       x.fillStyle = '#0b0f0b'; x.fillRect(0, H * 0.74, W, H * 0.26);
       for (let i = 0; i < Math.round(crowns * 0.62); i++) { const px = r() * W, top = H * (0.1 + r() * r() * 0.58), q = 36 + r() * 62;
         if (top < H * 0.42) { x.fillStyle = '#0b0f0b'; for (const ox of [-W, 0, W]) { const tx = px + ox; x.fillRect(tx - 3 - q * 0.04, top + q * 0.8, 6 + q * 0.08, H * 0.74 - (top + q * 0.8) + 2); } }
+        /* (`solid`, R6's sweep of build 114: seen across from the footway, a wall with sky between its trunks stood as flat black
+           crowns on sticks, cut from card, on both sides of the road. A forest's edge at night is dark under its crowns all the
+           way down: only its crown line meets the sky. No draw of `r` is added, so every crown stands where it stood) */
+        if (solid) { x.fillStyle = '#0b0f0b'; for (const ox of [-W, 0, W]) x.fillRect(px + ox - q * 0.95, top + q * 0.75, q * 1.9, H * 0.74 - (top + q * 0.75) + 2); }
         blob(px, top + q * 0.6, q, '#0b0f0b');
         for (let k = 0; k < 7; k++) blob(px + (r() - 0.5) * q * 1.7, top + q * (0.3 + r() * 1.0), q * (0.26 + r() * 0.32), '#0b0f0b'); }
       /* low growth along the foot, so the band's top is never a ruled line */
       for (let i = 0; i < 70; i++) blob(r() * W, H * (0.66 + r() * 0.1), 14 + r() * 26, '#0b0f0b');
+      /* (R6's sweep of builds 115 and 116: a solid wall still showed a slit of sky a hand's width, in four of its pictures.
+         Read in the picture alone (116): no notch from the top, but holes UNDER the crowns' edges, where a crown's small
+         outer clumps stood past the dark it was filled down with (the far wall: 34 columns of the picture, the largest 167 px
+         tall). Its outline is read column by column; every column is dark from its first leaf down to its foot, and every
+         notch narrower than 80 px is closed to its lower shoulder, the closing drawn as small crowns, never as a ruled edge.
+         A stream of its own draws them, so every crown and speck of `r` stands where it stood) */
+      if (solid) { const r2 = rng(seed + 7919), img = x.getImageData(0, 0, W, H).data, top = new Float32Array(W);
+        const blob2 = (px, py, q) => { for (const ox of [-W, 0, W]) { if (px + ox + q < 0 || px + ox - q > W) continue; x.beginPath(); x.ellipse(px + ox, py, q, q * (0.62 + r2() * 0.3), 0, 0, 6.2832); x.fill(); } };
+        for (let i = 0; i < W; i++) { let y = 0; while (y < H && img[(y * W + i) * 4 + 3] < 128) y++; top[i] = y; }
+        const R = 40, lo = new Float32Array(W), clo = new Float32Array(W);
+        for (let i = 0; i < W; i++) { let m = H; for (let k = -R; k <= R; k++) m = Math.min(m, top[(i + k + W) % W]); lo[i] = m; }
+        for (let i = 0; i < W; i++) { let m = 0; for (let k = -R; k <= R; k++) m = Math.max(m, lo[(i + k + W) % W]); clo[i] = m; }
+        x.fillStyle = '#0b0f0b';
+        for (let i = 0; i < W; i++) { const t0 = top[i] > clo[i] + 2 ? clo[i] + 8 : top[i]; if (t0 < H) x.fillRect(i, t0, 1, H - t0); }
+        for (let i = 0; i < W; i += 9) if (top[i] > clo[i] + 6) { const q = 10 + r2() * 14; blob2(i + (r2() - 0.5) * 6, clo[i] + q * 0.7, q); } }
       /* the crowns' tops, where the lit sky reaches the leaves: only inside the shape */
       x.globalCompositeOperation = 'source-atop';
       for (let i = 0; i < 2600; i++) { const px = r() * W, py = H * (0.06 + r() * 0.6), q = 3 + r() * 9;
         x.fillStyle = `rgba(${40 + r() * 26},${52 + r() * 30},${40 + r() * 20},${0.05 + r() * 0.1})`; x.beginPath(); x.ellipse(px, py, q, q * 0.6, 0, 0, 6.2832); x.fill(); }
+      /* (the same sweep: a solid wall seen across the bank from the footway, seven metres off, was its lower half, and that
+         half was flat black. The leaves' faint light goes on down it, from a stream of its own) */
+      if (solid) { const r3 = rng(seed + 104729);
+        for (let i = 0; i < 1800; i++) { const px = r3() * W, py = H * (0.55 + r3() * 0.4), q = 3 + r3() * 9;
+          x.fillStyle = `rgba(${40 + r3() * 26},${52 + r3() * 30},${40 + r3() * 20},${0.04 + r3() * 0.08})`; x.beginPath(); x.ellipse(px, py, q, q * 0.6, 0, 0, 6.2832); x.fill(); } }
       { const g = x.createLinearGradient(0, H * 0.4, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
       x.globalCompositeOperation = 'source-over';
       return c;
@@ -308,9 +332,9 @@
       const mLitter = night(M({ map: wPic(wLitter54(54111), 1, 1), alphaTest: 0.5, roughness: 1 }), 0.62);
       /* (the nearest wall a third darker than it was painted: 12 m from the path, his torch does not reach it, and at its
          full brightness its leaves stood as a pattern of pale dots behind every trunk he looked past: 14 Dec 2026) */
-      const wallA = B({ map: wPic(wTreeWall54(54112), 40, 10.2), alphaTest: 0.5, side: THREE.DoubleSide, color: 0x9aa09a });
-      const wallB = B({ map: wPic(wTreeWall54(54113, 60), 52, 16.4), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
-      const wallC = B({ map: wPic(wTreeWall54(54114, 54), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
+      const wallA = B({ map: wPic(wTreeWall54(54112, 46, true), 40, 10.2), alphaTest: 0.5, side: THREE.DoubleSide, color: 0x9aa09a });
+      const wallB = B({ map: wPic(wTreeWall54(54113, 60, true), 52, 16.4), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
+      const wallC = B({ map: wPic(wTreeWall54(54114, 54, true), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
       const wallEndB = B({ map: wPic(wTreeClump54(54117), 12, 21), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
       /* (a wall's picture is laid once up its height and many times along it: laid to wrap both ways, its top edge took
@@ -363,6 +387,11 @@
           prev = p; } }
 
       /* ---- THE BANK: undergrowth rising from the drain, then two walls of forest up the hospital's hill */
+      /* (his R108, 17 Dec 2026: the bank's bushes were episode 4 chapter 5's clipped ixora, a smooth dome over a ring of red
+         flowers as tall as a man on its slope. The bank's own bush is a wild simpoh air, this island's roadside shrub on every
+         untended bank, made his way (masters/v32.0/props/make.sh); where it has not landed the ixora stands exactly as it
+         stood) */
+      const BUSH54 = have('w54bush') ? 'w54bush' : 'w5shrub';
       for (const [a, b] of BANKS) ribbon(mUnder, a, b, -12, -6.1, 2.4, 0, { step: 2 });
       /* (R89: the bank was a slope with nothing under or behind it: from the forecourt its end at s 18 stood open on the sky.
          Its end toward the village slopes down to the lawn, its back goes down to the ground, and the lawn goes on behind it
@@ -383,7 +412,11 @@
         /* (the size of the bank's own clumps: the first form stood two seedlings at the forecourt's edge) */
         for (const [t, d] of [[16.4, -10.6], [12.2, -10.2]]) { const [x, z] = roadPos(t, d); BA.push({ x, y: rampY(t, d) - 0.15, z, ry: qr() * 6.2832, s: 3.2 + qr() * 1.3 }); }
         const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; } };
-        many('w5shrub', SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); }
+        /* (the simpoh air has no ring of soil: its stems go five centimetres a metre of its height into the slope, and it leans
+           its own way only a little, as a bush that grew there; each stands where the ixora stood) */
+        if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
+          it.y += 0.13 * it.s; it.rx = (f1 - 0.5) * 0.16; it.rz = (f2 - 0.5) * 0.16; }
+        many(BUSH54, SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); }
       /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
          the drain, banana clumps above them, a palm at the top under the forest's edge. Laid in stretches of about 30 m,
          each left undrawn past about 65 m (roadCull: nothing of a dark bank is seen that far on this night). (The bank's
@@ -402,13 +435,17 @@
           for (let i = 0; i < 6; i++) put(sh, -8.8, -6.5, 1.5, 2.7, 0.12);
           /* (R89's pictures, 16 Dec 2026: each bush carries its own ring of soil, and on the slope its downhill side stood clear of
              the ground as a brown disc; each set further in by its own size) */
-          for (const it of sh) it.y -= 0.18 * it.s;
+          if (BUSH54 === 'w5shrub') for (const it of sh) it.y -= 0.18 * it.s;
+          /* (the simpoh air, his R108: set into the slope and leaning a little, as at the forecourt's edge, each where the ixora
+             stood (no draw of `q`, so every other plant keeps its place)) */
+          else for (const it of sh) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
+            it.y -= 0.05 * it.s; it.rx = (f1 - 0.5) * 0.16; it.rz = (f2 - 0.5) * 0.16; }
           /* (R89's pictures: on the slope a banana clump's trunk stood on air at its downhill side; each set 40 cm in) */
           for (let i = 0; i < 2; i++) put(ba, -10.8, -8.0, 3.2, 4.8, 0.4);
           for (let i = 0; i < 1; i++) put(pa, -11.9, -9.6, 5.5, 8.0, 0.4);
           const [mx, mz] = roadPos((a + b) / 2, -8.5), St = { x: mx, z: mz, on: true, ims: [], w: [] }; ROADBUSH.push(St);
           const keep = (k) => (ims) => { toneDown(k)(ims); for (const im of [].concat(ims)) { St.ims.push(im); St.w.push(St.on); im.visible = St.on; } };
-          many('w5shrub', sh, gR, 1.5, keep(0.4)); many('e4banana', ba, gR, 4, keep(0.4)); many('e4palm2far', pa, gR, 6, keep(0.36)); } }
+          many(BUSH54, sh, gR, 1.5, keep(0.4)); many('e4banana', ba, gR, 4, keep(0.4)); many('e4palm2far', pa, gR, 6, keep(0.36)); } }
       /* (the two walls of forest stop where the hill's own slope opens to the road, and stand again round the bend past
          it; between them the hill's trees are its own: b_yhill.js) */
       /* (both walls begin where the bank does: begun 6 and 10 m sooner, they stood in the air over the village's forecourt.

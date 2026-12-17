@@ -22,7 +22,7 @@ VERSION = "32.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "114"
+BUILD = "116"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1099,6 +1099,8 @@ ASSETS = {
     # e5c4 (props): THE TREE (the tracker's M4)
     'w54tree':      ('assets/w54tree.glb', True, False),     # THE TREE (NEW): a very old fig, made for this chapter (a checked reference picture, then Meshy's image-to-3D and its remesh at 120,000: masters/v32.0/props/PROMPTS.txt, make.sh). Meshy made it from one side view, so it came 19.5 m wide and 5.8 m deep, a fan; mended here at no credits by tools/treecross.mjs: the model whole, and its own crown again turned 97 degrees about the trunk (212,368 triangles); 19 m tall, the bole on the origin, +x its long low limb
     'w54treefar':   ('assets/w54treefar.glb', True, False),     # THE TREE past 70 m: w54tree welded, its sheet's colours laid on its points, simplified to 13,795 triangles (tools/farbody.cjs; props/make.sh); never drawn near
+    # e5c4 (props): the road's bank (his R108)
+    'w54bush':      ('assets/w54bush.glb', True, False),     # the bank's own bush (NEW, 17 Dec 2026): a wild simpoh air, this island's roadside shrub; a checked reference picture, Meshy's image-to-3D and its remesh at 4,000, crossed with its own crown turned 90 degrees (tools/treecross.mjs: a generator given one side view makes a fan), 7,628 triangles, unit height (masters/v32.0/props/make.sh)
     # <<< e5c4 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1297,7 +1299,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'p54roseh', 'p54meilingh', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala', 'p54gpontianak', 'p54gredlady',
            'p54gsoldier', 'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd',
            'w54stalla', 'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong',
-           'w54sky', 'w54tree', 'w54treefar',
+           'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

@@ -467,8 +467,10 @@
       vquadZ(mHead, H.zs - 0.02, H.x0, xF, 2.62, 3.05, -1);
       vquadZ(mUpper, H.zs, H.x0, xF, 3.05, 4.24, -1);
       for (const x of [-23.4, -27.6, -31.8]) { rbox(mCounter, x, 0.46, H.z0 + 3.7, 3.0, 0.92, 1.5, 0.03); boxW(mSteel, x, 0.935, H.z0 + 3.7, 3.04, 0.03, 1.54, 1 | 2 | 4 | 8 | 16); }
-      /* over the food stalls, above their boards: their yellow frame, and the white ducts of their hoods */
-      boxW(mYellow, (xF + H.x1) / 2, 3.62, H.zs - 0.85, H.x1 - xF - 0.4, 0.09, 0.09);
+      /* over the food stalls, above their boards: their yellow frame between the beams (build 114's clip scan: one bar ran
+         through every beam), and the white ducts of their hoods */
+      { const xs = [xF, ...H.cols.filter(c => c > xF && c < H.x1), H.x1].sort((a, b) => a - b);
+        for (let i = 0; i < xs.length - 1; i++) { const a = xs[i] + 0.21, b = xs[i + 1] - 0.21; if (b - a > 0.3) boxW(mYellow, (a + b) / 2, 3.62, H.zs - 0.85, b - a, 0.09, 0.09); } }
       bar(mDuct, [xF + 0.6, 4.02, H.zs - 0.45], [H.x1 - 0.6, 4.02, H.zs - 0.45], 0.26, 10);
       for (let x = xF + 1.375; x < H.x1; x += 2.75) bar(mDuct, [x, 3.45, H.zs - 0.45], [x, 3.85, H.zs - 0.45], 0.17, 8);
 
@@ -536,7 +538,8 @@
         boxW(mPavers, px, h / 2, pz - hw + t / 2, 2 * hw, h, t, 1 | 2 | 4 | 8 | 16); boxW(mPavers, px, h / 2, pz + hw - t / 2, 2 * hw, h, t, 1 | 2 | 4 | 8 | 16);
         boxW(mPavers, px - hw + t / 2, h / 2, pz, t, h, 2 * hw - 2 * t, 4 | 8 | 16); boxW(mPavers, px + hw - t / 2, h / 2, pz, t, h, 2 * hw - 2 * t, 4 | 8 | 16);
         floor(mLawnV, px - hw + t, pz - hw + t, px + hw - t, pz + hw - t, h - 0.08); }
-      for (const [lx, lz] of [[-11.0, 97.5], [-30.5, 99.0]]) {
+      /* (build 114's clip scan: the left one's arm stood inside the planter tree's crown: it stands past its edge) */
+      for (const [lx, lz] of [[-11.0, 97.5], [-33.6, 98.0]]) {
         post(mPostV, lx, lz, 0.075, 0, 5.4, 10); bar(mPostV, [lx - 0.55, 5.35, lz], [lx + 0.55, 5.35, lz], 0.04, 6);
         for (const o of [-0.55, 0.55]) { lathe(mDisc, [[0.001, 0], [0.28, 0], [0.3, 0.04], [0.22, 0.1], [0.001, 0.1]], lx + o, 5.42, lz, 18);
           lathe(mBulb, [[0.001, -0.01], [0.2, -0.01], [0.2, 0.005], [0.001, 0.005]], lx + o, 5.42, lz, 14);

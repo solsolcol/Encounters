@@ -191,7 +191,7 @@
       'p54meilingh', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
       'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
       'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
-      'w54treefar',
+      'w54treefar', 'w54bush',
       /* <<< this chapter's own keys <<< */
       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`): their
          full bodies as they are; their near bodies this chapter's own copies with one take more (p54desmond, p54lily:

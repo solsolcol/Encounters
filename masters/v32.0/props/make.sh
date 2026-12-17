@@ -55,3 +55,16 @@ T54=${T54:-/tmp/e54tree}; mkdir -p "$T54"
 node tools/treecross.mjs masters/v32.0/src/people/remeshed-tree-120000.glb "$T54/cross.glb" --above=0.40 --limb=0.23,0.52+0.66,0.64 --turn=97 --size=0.94 --roots=0.44,0.535,-0.047,0.03,0.285,0.126,0.33,0.487 --roottint=0.62,0.55,0.75
 TRUNK=0.08,0.2 node tools/prepmeshy.mjs "$T54/cross.glb" assets/w54tree.glb 19 h 1 0 2048
 node tools/farbody.cjs assets/w54tree.glb assets/w54treefar.glb 14000
+
+# ---- THE BANK'S BUSH (17 Dec 2026; his R108: "But if u already have the 3d model now then use it"). The bank's bushes were
+# episode 4 chapter 5's clipped ixora, a smooth dome over a ring of flowers. A wild simpoh air (Dillenia suffruticosa), this
+# island's shrub on every untended bank: its reference picture (PROMPTS.txt; src/trees/refs/bush-a1.png on the working
+# machine, never committed) went to Meshy as it stands (props/jobs-bush.json: image-to-3D, 300,000, no pose, no symmetry;
+# task 01a28241-3eb4-75d0-af39-c83e3ba9b2a7, 35 credits), then Meshy's remesh at 4,000 (task 01a28243-e515-7593-b10e-
+# 6b467001fd94, USED) and at 6,000 (01a28245-8adc-7677-bdd5-af3b9c0040f5), 5 credits each. MEASURED as it came: 1.87 wide,
+# 1.89 tall, 0.85 deep, a fan from beside it; so crossed with its own crown (above 0.12 of its height) turned 90 degrees
+# about its stems' own axis at 0.9 of its size: 7,628 triangles, 0.99 x 0.89 m at unit height (the road sizes each one).
+#   python3 -I masters/v32.0/people/meshy.py model masters/v32.0/props/jobs-bush.json
+#   python3 -I masters/v32.0/people/meshy.py remesh bush 4000 ; ... remesh bush 6000
+node tools/treecross.mjs masters/v32.0/src/people/remeshed-bush-4000.glb "$T54/bushcross.glb" --above=0.12 --bole=0.0,0.06 --turn=90 --size=0.9
+TRUNK=0.0,0.06 node tools/prepmeshy.mjs "$T54/bushcross.glb" assets/w54bush.glb 1 h 1 0 1024

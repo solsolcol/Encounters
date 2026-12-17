@@ -108,7 +108,7 @@
     w4streetlamp: "the road's street lamps, a grey pole and a head on its arm: episode 4 chapter 4's estate lamp, a Singapore street lamp there and here",
     w52busstop: "the bus stop's shelter at stop 99109: episode 5 chapter 2's Singapore bus shelter, its pole and panel this stop's own",
     w52bin: "the wheeled bin behind the bus stop: episode 5 chapter 2's back-lane bin, a generic 240-litre one with no crest or words",
-    w5shrub: "the bushes gone wild along the bank's drain: episode 4 chapter 5's ixora (its estate's beds), a roadside shrub of this island",
+    w5shrub: "the car park's clipped hedge and the bushes at the hospital's stair (and the bank's, should its own bush not land): episode 4 chapter 5's ixora (its estate's beds), a clipped shrub of this island",
     e4banana: "the banana clumps on the hospital's bank: episode 4 chapter 1's banana tree (his own model, credited there)",
     e4palm2far: "the palms at the top of the bank under the forest's edge: episode 4 chapter 1's second palm, its lighter form",
     e4sedanfar: "the taxi waiting at the village's stand (and, made lighter by tools/farbody.cjs as w54carfar, the cars in the car park's far row): episode 4 chapter 1's sedan, its lighter file, as episode 5 chapter 2's taxis were",
