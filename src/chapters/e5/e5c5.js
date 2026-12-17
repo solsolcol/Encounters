@@ -130,7 +130,7 @@
     'zv55o1': ['zv', 'open', "On one of my trips to Thailand, I travelled with a friend."],
     'ch55o1': ['ch', 'open', "Reviews say the view is nice. One star off because of the carpet."],
     'zv55o2': ['zv', 'open', "What's wrong with the carpet?"],
-    'ch55o2': ['ch', 'open', "Doesn't say. Just \"the carpet\"."],
+    'ch55o2': ['ch', 'open', "Doesn't say. Just 'the carpet'."],
     'dr55o1': ['dr', 'open', "Hotel, khrap."],
     'ck55o1': ['ck', 'open', "Two rooms. Nine-one-four and nine-one-six, side by side, khrap."],
     'ch55o3': ['ch', 'open', "Side by side. If you snore, I'll know."],
@@ -332,6 +332,7 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
+      'p55cheryl',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
