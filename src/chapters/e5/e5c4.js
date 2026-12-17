@@ -4164,7 +4164,9 @@
        quad, a roof's edge, a strip of paving and one pool of light */
     /* SET C, THE HILL'S FOOT: built in its own part, b_yhill.js (CP5.2); its two measures are kept here, where the films
        and the stage's plan read them (the fence is at the TOP: docs/research/V32.0-CHANGI.md 5) */
-    const HILLTOP = { rise: 11, run: 24 };
+    /* (R7, 17 Dec 2026: `blk`, how far before the stair along the road the main block's middle stands: his photograph from the
+       stair's foot has the stair meeting the crest under the block's right part, not its middle) */
+    const HILLTOP = { rise: 11, run: 24, blk: 6 };
     /* SET D, HIS FLAT THE NEXT MORNING (the tracker's CP5.5; the plan's D: "His flat from chapter 1 (declared reuse: it is
        his home), seen for the first time in full morning sun"; his R53 and R54 of 15 Dec 2026, of the stand-in shell that
        stood here: "What the hell is this scene why is it so empty"). EPISODE 5 CHAPTER 1'S OWN FLAT, copied from this
@@ -5942,12 +5944,19 @@
           done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
         if (have('w54ang')) { const t = P3h(ST + 4.4, dB2 + 2.0, -0.3); HILL54.far.push(stand('w54ang', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.55,
           done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
-        many('w5shrub', list, gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
+        /* (R7, 17 Dec 2026, beside his photograph again: the shrubs at the stair's head still read as smooth round domes on the
+           crest, where the real growth is a thicket of young trees. Two of the five are young angsanas now, each its own size
+           and turn (the draws of `q` as they were); the other three sunk to their last quarter, broken tops at their feet) */
+        const youngAt = [[ST + 3.6, dB2 + 1.9, 0.36], [ST + 7.0, dB2 + 2.4, 0.46]];
+        if (have('w54ang')) youngAt.forEach(([s0, d0, sc], i) => { const t = P3h(s0, d0, -0.3), it = list[i === 0 ? 1 : 3];
+          HILL54.far.push(stand('w54ang', t[0], t[1], t[2], it.ry, { parent: gR, s: sc,
+            done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); });
+        many('w5shrub', [list[0], list[2], list[4]].map(o => Object.assign({}, o, { y: o.y - 0.3 * o.s })), gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
       flush(gR);
 
       /* ---- THE BLOCKS, on the hill's flat top, in a frame of their own: u along the road at the stair (to the right as he
          looks up the stair), v away from the road, y up from the hilltop */
-      { const TB = roadAt(ST - 2), OB = roadPos(ST - 2, dA - RUN - 9), L3 = (u, y, v) => [OB[0] + TB.tx * u + TB.tz * v, H + y, OB[1] + TB.tz * u - TB.tx * v];
+      { const TB = roadAt(ST - HILLTOP.blk), OB = roadPos(ST - HILLTOP.blk, dA - RUN - 9), L3 = (u, y, v) => [OB[0] + TB.tx * u + TB.tz * v, H + y, OB[1] + TB.tz * u - TB.tx * v];
         const W2 = 7.5, DEP = 34, EV = 11.2, OV = 1.7, RID = 4.2;
         /* the hilltop's own ground under the blocks and the far trees, a hand lower than the mound's top where the two
            overlap (the mound's mesh follows the road's curve and stops 50 m back: further in, on the inside of that
@@ -6020,9 +6029,24 @@
            heap of jagged shards against the sky, their far body seen from twenty to forty metres. A tree within 45 m of the
            stair's foot wears the road's own body; the rest their far one) */
         const [sx0, sz0] = roadPos(RS.stair, XS.left);
-        for (const [u, v, k, size] of [[-21, 30, 'r', 22], [21, 16, 'r', 25], [-38, 4, 'a', 1.9], [27, -1, 'a', 1.7], [-13, 46, 'r', 27], [9, 56, 'r', 23], [-52, 22, 'r', 24], [44, 30, 'a', 2.0]]) {
-          const p = L3(u, 0, v), near = Math.hypot(p[0] - sx0, p[2] - sz0) < 45, key = k === 'r' ? (near ? 'w54rain' : 'w54rainfar') : (near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
-          HILL54.far.push(stand(key, p[0], p[1] - 0.3, p[2], q() * 6.2832, { parent: gR, s: size, done: farDim })); } }
+        /* (R7, 17 Dec 2026, beside his photograph from the stair's foot: the crown on the right still a heap of flat shards at
+           38 m against the sky, by day and by night: it wears the fullest body now (`hd`, the road's nearest trees' own), and
+           the big rain tree behind it the road's own (`near`) at 52 m) */
+        for (const [u, v, k, size, body] of [[-21, 30, 'r', 22], [21, 16, 'r', 25, 'near'], [-38, 4, 'a', 1.9], [27, -1, 'a', 1.7, 'hd'], [-13, 46, 'r', 27], [9, 56, 'r', 23], [-52, 22, 'r', 24], [44, 30, 'a', 2.0]]) {
+          const p = L3(u, 0, v), near = body === 'near' || Math.hypot(p[0] - sx0, p[2] - sz0) < 45, hd = body === 'hd';
+          const key = k === 'r' ? (hd ? 'w54rainhd' : near ? 'w54rain' : 'w54rainfar') : (hd ? 'w54anghd' : near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
+          HILL54.far.push(stand(key, p[0], p[1] - 0.3, p[2], q() * 6.2832, { parent: gR, s: size, done: farDim })); }
+        /* (R7: the great tree over the slope's top-left of his photograph, its crown up past the wing's roof, was not here: it
+           stands on the crest in front of the wing, its narrow side toward the main block's eave; its fullest body, being
+           seen at 40 m; turned by the road's own line, so no draw of `q` moves anything after it) */
+        if (have('w54anghd')) { const p = L3(-15, 0, -2); HILL54.far.push(stand('w54anghd', p[0], p[1] - 0.3, p[2], Math.atan2(TB.tx, TB.tz), { parent: gR, s: 1.3, done: farDim })); }
+        /* (R7: and on the crest, as the photograph has them, a tall flagpole before the block's end, left of its name, and a
+           street lamp by the fence left of the stair's head, its head dark: nobody lights an empty hospital) */
+        { const mPole = M({ color: 0xbcbeba, roughness: 0.45, metalness: 0.4 }), mLampG = M({ color: 0x55585a, roughness: 0.5, metalness: 0.5 });
+          mPole.color.multiplyScalar(0.6); mLampG.color.multiplyScalar(0.6);
+          const fp = L3(-2, 0, -4); post(mPole, fp[0], fp[2], 0.05, fp[1] - 0.2, fp[1] + 15, 8, 0.035); lathe(mPole, [[0.001, 0], [0.07, 0], [0.07, 0.08], [0.001, 0.12]], fp[0], fp[1] + 15, fp[2], 10);
+          const lp = L3(4.5, 0, -7.4); post(mLampG, lp[0], lp[2], 0.08, lp[1] - 0.2, lp[1] + 7.2, 10, 0.06);
+          const la = L3(5.9, 7.35, -7.4); bar(mLampG, [lp[0], lp[1] + 7.1, lp[2]], la, 0.04, 6); rbox(mLampG, la[0], la[1] - 0.06, la[2], 0.5, 0.14, 0.24, 0.03, Math.atan2(TB.tx, TB.tz)); } }
       /* ---- WHERE THE ROAD GOES OUT OF SIGHT: an arc of far trees round its last point, 58 m out, from behind the chalets'
          own far wall round to behind the hill's. The road's far wall of trees stops where the road's line does, and from
          the stair's foot its end stood against the sky as a block with a straight side (seen in the hill's first pictures:
@@ -6063,12 +6087,14 @@
 
        WHAT STANDS HERE, as that kind of place in Singapore is: the road's village end is a hawker centre beside its
        road. The footway comes out from under the hall's front; the nine stand on its forecourt in the opening.
-         THE HALL: an open-sided hall under one low pitched roof on square columns, 22 m across and 16.5 m deep. Its
-           front bay is the eating floor (round fixed tables, each with its four stools; ceiling fans; fluorescent tubes);
-           seven metres in, the row of eight stalls: two pictures of four stalls each, made as pictures and their boards'
-           words drawn here (masters/v32.0/props/stallboards.py), laid on a wall with the hall's own columns standing
-           before each pier (the last chapter's way: a picture on real depth, never one flat card). The centre's name on
-           the beam over the way in: a real place keeps its real name (R49), no authority's mark (v9.3).
+         THE HALL (since R106, as the real Changi Village Hawker Centre stands in its photographs: villageBuild's own
+           note): 38 m of open front under tiered red sheet, two louvred lanterns over its roof, a grey awning on white
+           posts along its front, the centre's green sign on the awning's edge; 16.5 m deep. Its front bay is the eating
+           floor (long fixed tables, each with its four round stools; ceiling fans; pendant lamps); seven metres in, the
+           food hall's row of eight stalls: two pictures of four stalls each, made as pictures and their boards' words
+           drawn here (masters/v32.0/props/stallboards.py), laid on a wall with the hall's own columns standing before
+           each pier (the last chapter's way: a picture on real depth, never one flat card); on its left the market's
+           stalls, shut for the night. A real place keeps its real name (R49), no authority's mark (v9.3).
          THE FORECOURT: precast pavers from the hall's front to where the footway's slabs begin; two tables out in the
            open; two motorbikes; planters.
          THE ROAD goes on past the hall's side to the village's street, 23 m on: a zebra crossing with its two amber
@@ -6084,7 +6110,8 @@
        unlit, the hall's own things carry their picture as their own light; pools and glows are painted. */
     const VIL = { g: null, cx: 0, cz: 118, on: true, w: true, fans: [], beacons: [], t: 0 };
     const VZ0 = RD.Z[0];                                             // 106: the road's first point
-    const HALL54 = { z0: VZ0 - RS.front, zs: VZ0 - RS.front + 7.0, z1: VZ0 - RS.front + 16.5, x0: -19.8, x1: 2.2, cols: [2.0, -3.4, -8.8, -14.2, -19.6], beam: 3.7, eaveY: 4.2, eaveZ: VZ0 - RS.front - 1.4, ridgeY: 6.5 };
+    /* (R106: 38 m of front, as the real hall; xf the food hall's left end) */
+    const HALL54 = { z0: VZ0 - RS.front, zs: VZ0 - RS.front + 7.0, z1: VZ0 - RS.front + 16.5, x0: -36.0, xf: -19.8, x1: 2.2, cols: [2.0, -3.4, -8.8, -14.2, -19.6, -25.0, -30.4, -35.8] };
 
     /* ---------------------------------------------- the pictures made for it (props/keys.json): each loaded once, its faces
        unseen until it lands (v4.7); the curtain waits for them (parsePend) */
@@ -6118,9 +6145,10 @@
        sand in the joints, a darker walked line, gum and oil spots */
     function wPavers54(seed) {
       const W = 512, [c, x] = wCanvas(W, W), r = rng(seed), bw = W / 8, bh = W / 16;
-      x.fillStyle = '#4e4a44'; x.fillRect(0, 0, W, W);
+      x.fillStyle = '#5a5048'; x.fillRect(0, 0, W, W);
       for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const ox = (j % 2) * bw / 2, t = r(), k = 0.84 + r() * 0.24;
-        const col = t < 0.2 ? [132, 92, 80] : t < 0.3 ? [112, 106, 98] : [126, 122, 114];
+        /* (R106: the real forecourt's terracotta brick) */
+        const col = t < 0.25 ? [150, 78, 58] : t < 0.4 ? [128, 66, 50] : [158, 88, 66];
         for (const wx of [0, W]) { const px = i * bw + ox + wx; if (px > W || px + bw < 0) continue;
           x.fillStyle = `rgb(${(col[0] * k) | 0},${(col[1] * k) | 0},${(col[2] * k) | 0})`; x.fillRect(px + 1.2, j * bh + 1.2, bw - 2.4, bh - 2.4);
           for (let s2 = 0; s2 < 14; s2++) { x.fillStyle = `rgba(${r() < 0.5 ? '30,28,24' : '220,214,200'},${0.06 + r() * 0.1})`; x.fillRect(px + 2 + r() * (bw - 4), j * bh + 2 + r() * (bh - 4), 1 + r() * 2, 1 + r()); } } }
@@ -6132,9 +6160,10 @@
        off along the aisles, mop streaks */
     function wHallTile54(seed) {
       const W = 512, [c, x] = wCanvas(W, W), r = rng(seed), T = W / 4;
-      x.fillStyle = '#3c3a36'; x.fillRect(0, 0, W, W);
+      x.fillStyle = '#4a3a32'; x.fillRect(0, 0, W, W);
       for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const k = 0.9 + r() * 0.16;
-        x.fillStyle = `rgb(${(168 * k) | 0},${(160 * k) | 0},${(144 * k) | 0})`; x.fillRect(i * T + 1.5, j * T + 1.5, T - 3, T - 3);
+        /* (R106: the real hall's terracotta tiles) */
+        x.fillStyle = `rgb(${(176 * k) | 0},${(96 * k) | 0},${(70 * k) | 0})`; x.fillRect(i * T + 1.5, j * T + 1.5, T - 3, T - 3);
         for (let s2 = 0; s2 < 220; s2++) { const v = r(); x.fillStyle = v < 0.5 ? `rgba(60,54,46,${0.08 + r() * 0.14})` : `rgba(240,236,224,${0.08 + r() * 0.12})`; x.fillRect(i * T + 2 + r() * (T - 4), j * T + 2 + r() * (T - 4), 1 + r() * 1.6, 1 + r() * 1.6); } }
       wSpots(x, W, W, r, 70, 0.06, 24, 110);
       for (let i = 0; i < 12; i++) { x.strokeStyle = `rgba(255,252,240,${0.03 + r() * 0.04})`; x.lineWidth = 10 + r() * 18; x.beginPath(); const a = r() * W, b = r() * W; x.moveTo(a, b); x.quadraticCurveTo(a + (r() - 0.5) * 300, b + (r() - 0.5) * 300, a + (r() - 0.5) * 420, b + (r() - 0.5) * 420); x.stroke(); }
@@ -6178,6 +6207,31 @@
       const [c, x] = wCanvas(256, 64); x.fillStyle = '#0c0d0d'; x.fillRect(0, 0, 256, 64);
       x.fillStyle = '#4a4c4a'; for (let i = 0; i < 32; i++) x.fillRect(i * 8 + 1, 5, 4.5, 54);
       x.fillStyle = '#5c5e5a'; x.fillRect(0, 0, 256, 5); x.fillRect(0, 59, 256, 5); x.fillRect(0, 29, 256, 5);
+      return c;
+    }
+    /* THE HALL'S BANDS AND ROOF, 1.2 m square (R106): profiled steel sheet, its ribs 15 cm apart, painted the centre's red:
+       each rib lit down one side and shadowed down the other, rain streaks and dust from the top */
+    function wRib54(seed, hex) {
+      const W = 512, [c, x] = wCanvas(W, W), r = rng(seed), n = 8;
+      x.fillStyle = hex; x.fillRect(0, 0, W, W);
+      for (let i = 0; i < n; i++) { const px = i * W / n, w = W / n; const g = x.createLinearGradient(px, 0, px + w, 0);
+        g.addColorStop(0, 'rgba(255,240,230,0.20)'); g.addColorStop(0.18, 'rgba(255,240,230,0.06)'); g.addColorStop(0.42, 'rgba(0,0,0,0)');
+        g.addColorStop(0.62, 'rgba(0,0,0,0.26)'); g.addColorStop(0.82, 'rgba(0,0,0,0.10)'); g.addColorStop(1, 'rgba(255,240,230,0.12)');
+        x.fillStyle = g; x.fillRect(px, 0, w, W); }
+      wSpots(x, W, W, r, 80, 0.05, 10, 60);
+      for (let i = 0; i < 26; i++) { const sx = r() * W, L = 60 + r() * 380; const g = x.createLinearGradient(0, 0, 0, L);
+        g.addColorStop(0, `rgba(30,16,12,${0.10 + r() * 0.14})`); g.addColorStop(1, 'rgba(30,16,12,0)'); x.fillStyle = g; x.fillRect(sx, 0, 3 + r() * 9, L); }
+      return c;
+    }
+    /* A LANTERN'S LOUVRES, 2 m by 1.35 m (R106): dark brown blades a hand apart, each lit along its top edge, the dark of the
+       roof space between them; a white mullion at its edge */
+    function wLouvre54(seed) {
+      const W = 256, H = 192, [c, x] = wCanvas(W, H), r = rng(seed), n = 13, bh = H / n;
+      x.fillStyle = '#0b0a09'; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < n; i++) { const y = i * bh, g = x.createLinearGradient(0, y, 0, y + bh * 0.72);
+        g.addColorStop(0, '#6a5a50'); g.addColorStop(0.25, '#3a302a'); g.addColorStop(1, '#1c1714'); x.fillStyle = g; x.fillRect(0, y, W, bh * 0.72); }
+      wSpots(x, W, H, r, 30, 0.06, 6, 30);
+      x.fillStyle = '#b8b2a6'; x.fillRect(0, 0, 10, H);
       return c;
     }
     /* THE BLOCK ACROSS THE JUNCTION, its three upper floors (76 m by 8.7 m): a common corridor along each floor behind a
@@ -6267,28 +6321,18 @@
       const night = (m, k = 0.6) => { m.color.multiplyScalar(k); return m; };
       /* a thing the hall's tubes light: its picture is its own light too (no lamp is added) */
       const lit = (o, e = 0.5, k = 0.55) => { const m = M(Object.assign({ roughness: 0.8 }, o)); m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map || null; if (!m.map) m.emissive.copy(m.color); m.emissiveIntensity = e; m.color.multiplyScalar(k); return m; };
-      const yUnder = (z) => (z <= VZ0 - RS.front + 8.25 ? H.eaveY + (z - H.eaveZ) * (H.ridgeY - H.eaveY) / (H.z0 + 8.25 - H.eaveZ) : H.eaveY + (2 * (H.z0 + 8.25) - H.eaveZ - z) * (H.ridgeY - H.eaveY) / (H.z0 + 8.25 - H.eaveZ));
-      const ZR = H.z0 + 8.25, ZB = 2 * ZR - H.eaveZ, XL = H.x0 - 1.2, XR = H.x1 + 1.2;     // the ridge, the back eave, the roof's two ends
 
       /* ---- materials */
       /* (CP5.3, build 88: the forecourt stood evenly bright to its far edge, as if under daylight, and the hall's light on it could
          not be seen: the pavers a third darker, so the light thrown out of the hall is what lights them near it) */
       const mPavers = night(M({ map: wPic(wPavers54(54301), 1.6, 1.6), roughness: 0.92 }), 0.44);
       const mHallFloor = lit({ map: wPic(wHallTile54(54302), 1.2, 1.2), roughness: 0.5 }, 0.5, 0.5);
-      const mDeck = lit({ map: wPic(wDeck54(54303), 2.4, 2.4), roughness: 0.9, side: THREE.DoubleSide }, 0.42, 0.4);
       const mRoofTop = M({ color: 0x1b2022, roughness: 0.55, metalness: 0.35 });
-      const mCol = lit({ map: wPic(wWeather('#d6cfba', 54304), 1.6, 3.2), roughness: 0.85 }, 0.5, 0.55);
-      const mColLow = lit({ map: wPic(wWeather('#2f5a44', 54305), 1.6, 3.2), roughness: 0.8 }, 0.42, 0.55);
-      const mBeam = lit({ map: wPic(wWeather('#cfc8b4', 54306), 3.0, 3.0), roughness: 0.9 }, 0.4, 0.5);
       const mUpper = lit({ map: wPic(wUpper54(54307), 4.0, 2.0), roughness: 0.9 }, 0.34, 0.5);
       const mSideWall = night(M({ map: wPic(wUpper54(54308), 4.0, 2.0), roughness: 0.9 }), 0.5);
-      const mFascia = night(M({ color: 0x2e6a4a, roughness: 0.6 }), 0.95);
       const mGrating = night(M({ map: wPic(wGrating54(), 1.2, 0.3), roughness: 0.6, metalness: 0.4 }), 0.8);
       const mTop = lit({ map: wPic(wTableTop54(54309), 1.07, 1.07), roughness: 0.4 }, 0.5, 0.55);
       const mSteel = lit({ color: 0x8e9296, roughness: 0.35, metalness: 0.7 }, 0.16, 1);
-      const mStoolA = lit({ color: 0xc8541e, roughness: 0.55 }, 0.34, 0.8), mStoolB = lit({ color: 0xd8a21c, roughness: 0.55 }, 0.34, 0.8);
-      const mTube = B({ color: 0xf2f8ff, toneMapped: false });
-      const mTubeBody = lit({ color: 0xd8d8d2, roughness: 0.6 }, 0.5, 0.8);
       const mFan = lit({ color: 0xcfcbc0, roughness: 0.5, metalness: 0.2 }, 0.3, 0.7);
       const mRoadV = night(M({ map: wPic(wRoad54(54310), 7.0, 14.0), roughness: 0.94 }));
       const mKerbV = night(M({ map: wPic(wKerb54(54311), 0.3, 0.92), roughness: 0.88 }));
@@ -6351,80 +6395,239 @@
       for (const o of [0.28, 0.48]) { floor(mLineYV, -200, 128 + o, RD0 - 0.4, 128 + o + 0.1, RY54 + 0.004); floor(mLineYV, RD1 + 0.4, 128 + o, 200, 128 + o + 0.1, RY54 + 0.004); floor(mLineYV, -200, 137.2 - o - 0.1, 200, 137.2 - o, RY54 + 0.004); }
       flush(gV);
 
-      /* ================================================ THE HALL
-         its columns: a square concrete column 36 cm, its edges eased, the foot of it in the centre's dark green to
-         1.2 m (kicked and mopped against for years); one at the front line and one engaged in the stalls' wall on
-         each of five lines, one more half way down each open side */
-      const colAt = (x, z) => { rbox(mColLow, x, 0.6, z, 0.36, 1.2, 0.36, 0.02); rbox(mCol, x, 1.2 + (H.beam - 1.2) / 2, z, 0.36, H.beam - 1.2, 0.36, 0.02); };
+      /* ================================================ THE HALL, AS THE REAL ONE STANDS (R106, 17 Dec 2026, Chad: "Also make
+         sure the hawker center building, its surroundings, etc match how it really looks in real life"). Built from the
+         real Changi Village Hawker Centre's public photographs (docs/research/V32.0-CHANGI.md 7: roots.gov.sg's, Wonderwall's,
+         HungryGoWhere's; never committed): one of its two halls, 38 m of front, the food hall's eight stalls on the right
+         and the market's stalls on the left, shut for the night. From the ground up, as the photographs have it: square
+         white columns; a long grey awning on slim white posts over the walk along the front; over it the hall's LOWER BAND
+         of red profiled sheet, its ribs upright; an open gallery, white posts with the dark behind them; the UPPER BAND,
+         red again; the roof rising behind in red sheet to two lanterns, each a dark band of louvres under a wide flat hip
+         roof, a smaller one on top of it. Inside, the ceiling's sheet rising from the walls on red steel to the lanterns'
+         wells; pendant lamps on long cords; the stalls' white ducts and yellow frame; long tables with round stools;
+         terracotta tiles. The centre's sign on the awning's edge at the road's corner: the green wave with its blue letters.
+         (The random stream `q` is drawn exactly as the hall it replaced drew it, so every car and tree after it in this
+         part stands as it stood) */
+      for (let i = 0; i < 14 + (have('w5shrub') ? 4 : 0); i++) q();
+      const xF = H.xf, LANT = [{ x: (xF + H.x1) / 2 }, { x: -27.5 }];   // the food hall's lantern and the market's
+      for (const Ln of LANT) { Ln.x0 = Ln.x - 5.5; Ln.x1 = Ln.x + 5.5; Ln.z0 = H.z0 + 4.0; Ln.z1 = H.z0 + 12.5;
+        Ln.a0 = Ln.x - 2.75; Ln.a1 = Ln.x + 2.75; Ln.b0 = (Ln.z0 + Ln.z1) / 2 - 2.125; Ln.b1 = (Ln.z0 + Ln.z1) / 2 + 2.125; }
+      const IX0 = H.x0 + 3.0, IX1 = H.x1 - 3.0, IZ0 = H.z0 + 4.0, IZ1 = H.z1 - 3.25;          // the roof's inner field
+      const PX0 = H.x0 + 0.29, PX1 = H.x1 - 0.29, PZ0 = H.z0 + 0.29, PZ1 = H.z1 - 0.29;     // the bands' inner faces
+      const C0 = 4.55, C1 = 6.6, CL = 9.55;                                                  // the ceiling: at the walls, the field, a lantern's well
+      const inLant = (x, z) => LANT.some(Ln => x > Ln.x0 && x < Ln.x1 && z > Ln.z0 && z < Ln.z1);
+      /* the ceiling's height over a point inside the hall (what a cord or a fan's rod is hung from) */
+      const ceilAt = (x, z) => { if (inLant(x, z)) return CL;
+        const f = Math.min(1, (z - PZ0) / (IZ0 - PZ0), (PZ1 - z) / (PZ1 - IZ1), (x - PX0) / (IX0 - PX0), (PX1 - x) / (PX1 - IX1));
+        return C0 + (C1 - C0) * Math.max(0, f); };
+      /* a triangle turned to face up (or down), whichever way its corners were given */
+      const triUp = (mat, a, b, c, up = true) => { const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]); if ((ny > 0) === up) tri(mat, a, b, c); else tri(mat, a, c, b); };
+
+      /* ---- the hall's own materials (its sheet red as the photographs of it since 2022 have it) */
+      const mBand = night(M({ map: wPic(wRib54(54340, '#a8322c'), 1.2, 1.2), roughness: 0.62, metalness: 0.2 }), 0.62);
+      const mBandIn = night(M({ map: wPic(wRib54(54341, '#8a2a26'), 1.2, 1.2), roughness: 0.7 }), 0.4);
+      const mRoofRed = night(M({ map: wPic(wRib54(54342, '#7e2824'), 1.2, 1.2), roughness: 0.7, metalness: 0.15 }), 0.55);
+      const mLouvre = night(M({ map: wPic(wLouvre54(54343), 2.0, 1.35), roughness: 0.6, metalness: 0.3, side: THREE.DoubleSide }), 0.75);
+      const mSoffit = night(M({ color: 0xb4a49c, roughness: 0.85 }), 0.55);
+      const mGalDark = B({ color: 0x07080a });
+      const mWhite = lit({ map: wPic(wWeather('#e4e0d6', 54344), 1.6, 3.2), roughness: 0.8 }, 0.45, 0.6);
+      const mWhiteOut = night(M({ map: wPic(wWeather('#e2ded4', 54345), 1.6, 3.2), roughness: 0.8 }), 0.62);
+      const mAwnTop = night(M({ color: 0x8e9296, roughness: 0.55, metalness: 0.4 }), 0.6);
+      const mAwnUnder = lit({ map: wPic(wDeck54(54346), 2.4, 2.4), roughness: 0.85, side: THREE.DoubleSide }, 0.36, 0.5);
+      const mRedSteel = lit({ color: 0x9a2a24, roughness: 0.6, metalness: 0.3 }, 0.18, 0.7);
+      const mYellow = lit({ color: 0xd8b01c, roughness: 0.5, metalness: 0.3 }, 0.3, 0.8);
+      const mDuct = lit({ color: 0xd9d6cf, roughness: 0.6, metalness: 0.2 }, 0.3, 0.72);
+      const mShade = lit({ color: 0xb8bcc0, roughness: 0.32, metalness: 0.7, side: THREE.DoubleSide }, 0.22, 0.85);
+      const mBulb = B({ color: 0xfff4e4, toneMapped: false });
+      const mStool = lit({ color: 0x4a2a1e, roughness: 0.55 }, 0.26, 0.85);
+      const mCounter = lit({ map: wPic(wTiles(256, 256, 8, 8, [214, 216, 212], '#8e908c', 54347, 0.05), 1.2, 1.2), roughness: 0.6 }, 0.18, 0.5);
+      const mShutM = night(M({ map: wPic(wShutter([150, 152, 150], 54348), 0.64, 2.56), roughness: 0.6, metalness: 0.3 }), 0.42);
+      const mHead = night(M({ color: 0x3a3c3e, roughness: 0.5, metalness: 0.5 }), 0.8);
+      const mDisc = M({ color: 0xc8cacc, roughness: 0.5, metalness: 0.5 });
+
+      /* ---- ITS COLUMNS: a square white column 40 cm, its edges eased, on every line at the front and at the stalls, one
+         more half way down each side; the beam over the front, down both sides, and back from each front column */
+      const colAt = (x, z) => rbox(mWhite, x, 1.725, z, 0.4, 3.45, 0.4, 0.02);
       for (const x of H.cols) { colAt(x, H.z0 + 0.2); colAt(x, H.zs - 0.16); }
-      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[4], H.z0 + 3.5);
-      /* the beams: along the front, down both open sides, and one back from each front column to the stalls */
-      boxW(mBeam, (H.x0 + H.x1) / 2, H.beam + 0.225, H.z0 + 0.2, H.x1 - H.x0, 0.45, 0.3, 1 | 2 | 32);
-      for (const x of [H.cols[0], H.cols[4]]) boxW(mBeam, x, H.beam + 0.225, (H.z0 + H.zs) / 2, 0.3, 0.45, H.zs - H.z0, 4 | 8 | 32);
-      for (const x of H.cols.slice(1, 4)) boxW(mBeam, x, H.beam + 0.2, (H.z0 + H.zs) / 2 + 0.15, 0.25, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
-      /* the roof: one low pitch each way from a ridge over the stalls; its underside is the hall's ceiling */
-      for (const [za, ya, zb, yb] of [[H.eaveZ, H.eaveY, ZR, H.ridgeY], [ZR, H.ridgeY, ZB, H.eaveY]]) {
-        orientQ(mRoofTop, [XL, ya + 0.07, za], [XR, ya + 0.07, za], [XR, yb + 0.07, zb], [XL, yb + 0.07, zb], true);
-        quad(mDeck, [XR, ya, za], [XL, ya, za], [XL, yb, zb], [XR, yb, zb], 0, za); }
-      vquadZ(mFascia, H.eaveZ, XL, XR, H.eaveY - 0.34, H.eaveY + 0.12, -1);                       // the front eave's board, the hall's green
-      glow((H.x0 + H.x1) / 2, H.eaveY - 0.5, H.eaveZ + 0.3, 6.0, 0xe8f0e4, 0.06, 'tubes', gV);       // (the tubes' light up under it)
-      for (const [X, f] of [[XR, 1], [XL, -1]]) {                                                 // the two gable verges' boards, and the gables
-        for (const [za, ya, zb, yb] of [[H.eaveZ, H.eaveY, ZR, H.ridgeY], [ZR, H.ridgeY, ZB, H.eaveY]]) {
-          const a = [X, ya - 0.16, za], b = [X, yb - 0.16, zb], c = [X, yb + 0.09, zb], d = [X, ya + 0.09, za];
-          if (f > 0) quad(mFascia, b, a, d, c); else quad(mFascia, a, b, c, d); } }
-      { const yb = H.beam + 0.45, X = H.x1;                                                        // the road side's gable over its beam: boarded, dark
-        tri(mSideWall, [X, yb, H.z1], [X, yb, H.z0], [X, yUnder(ZR) - 0.02, ZR]); }
-      /* the wall over the stalls, up to the roof; the hall's road side behind the stalls' line, with its service door */
-      vquadZ(mUpper, H.zs, H.x0, H.x1, 4.24, yUnder(H.zs) + 0.02, -1);
-      vquadX(mSideWall, H.x1, H.zs, H.z1, 0, H.beam + 0.45, 1);
+      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5);
+      boxW(mWhite, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 2 | 32);
+      for (const x of [H.cols[0], H.cols[H.cols.length - 1]]) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2, 0.4, 0.4, H.zs - H.z0, 4 | 8 | 32);
+      for (const x of H.cols.slice(1, -1)) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2 + 0.15, 0.3, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
+
+      /* ---- THE BANDS: a box of red sheet round the hall at each height, drawn as its four faces and its two caps (each
+         cap a ring of four strips, so no corner is drawn twice) */
+      const band = (y0, y1, gallery) => {
+        vquadZ(mBand, H.z0 - 0.06, H.x0 - 0.06, H.x1 + 0.06, y0, y1, -1);
+        vquadX(mBand, H.x1 + 0.06, H.z0 - 0.06, H.z1 + 0.06, y0, y1, 1);
+        vquadX(mBand, H.x0 - 0.06, H.z0 - 0.06, H.z1 + 0.06, y0, y1, -1);
+        vquadZ(mBand, H.z1 + 0.06, H.x0 - 0.06, H.x1 + 0.06, y0, y1, 1);
+        for (const [y, cap] of [[y0, ceilQ], [y1, floor]]) {
+          cap(mBandIn, H.x0 - 0.06, H.z0 - 0.06, H.x1 + 0.06, PZ0, y); cap(mBandIn, H.x0 - 0.06, PZ1, H.x1 + 0.06, H.z1 + 0.06, y);
+          cap(mBandIn, H.x0 - 0.06, PZ0, PX0, PZ1, y); cap(mBandIn, PX1, PZ0, H.x1 + 0.06, PZ1, y); }
+        /* its inner faces, toward the hall (the dark of the roof space is never seen through it) */
+        vquadZ(mBandIn, PZ0, PX0, PX1, y0, y1, 1); vquadX(mBandIn, PX1, PZ0, PZ1, y0, y1, -1); vquadX(mBandIn, PX0, PZ0, PZ1, y0, y1, 1); vquadZ(mBandIn, PZ1, PX0, PX1, y0, y1, -1); };
+      band(3.85, 5.05); band(6.15, 7.4);
+      /* THE GALLERY between them on the front and both sides: the dark behind, a white post every 2.7 m, its sill and its
+         head; the back has none (its band runs up whole) */
+      vquadZ(mGalDark, H.z0 + 0.9, H.x0 + 0.9, H.x1 - 0.9, 5.05, 6.15, -1);
+      vquadX(mGalDark, H.x1 - 0.9, H.z0 + 0.9, H.z1 - 0.9, 5.05, 6.15, 1);
+      vquadX(mGalDark, H.x0 + 0.9, H.z0 + 0.9, H.z1 - 0.9, 5.05, 6.15, -1);
+      vquadZ(mBand, H.z1 + 0.06, H.x0 - 0.06, H.x1 + 0.06, 5.05, 6.15, 1);
+      for (const [y, cap] of [[5.05, floor], [6.15, ceilQ]]) {
+        cap(mBandIn, H.x0 + 0.29, PZ0, H.x1 - 0.29, H.z0 + 0.9, y);
+        cap(mBandIn, H.x1 - 0.9, H.z0 + 0.9, PX1, H.z1 - 0.9, y); cap(mBandIn, PX0, H.z0 + 0.9, H.x0 + 0.9, H.z1 - 0.9, y); }
+      for (let x = H.x0 + 0.6; x < H.x1 - 0.4; x += 2.7) rbox(mWhiteOut, x, 5.6, H.z0 + 0.12, 0.22, 1.1, 0.22, 0.01);
+      for (let z = H.z0 + 2.4; z < H.z1 - 0.6; z += 2.7) { rbox(mWhiteOut, H.x1 - 0.12, 5.6, z, 0.22, 1.1, 0.22, 0.01); rbox(mWhiteOut, H.x0 + 0.12, 5.6, z, 0.22, 1.1, 0.22, 0.01); }
+
+      /* ---- THE ROOF: red sheet rising from the bands to the field where the lanterns stand (four sides meeting on their
+         hips), the field flat round the lanterns */
+      const Y0 = 7.45, YF = 8.2;
+      orientQ(mRoofRed, [PX0, Y0, PZ0], [PX1, Y0, PZ0], [IX1, YF, IZ0], [IX0, YF, IZ0], true);
+      orientQ(mRoofRed, [PX1, Y0, PZ0], [PX1, Y0, PZ1], [IX1, YF, IZ1], [IX1, YF, IZ0], true);
+      orientQ(mRoofRed, [PX0, Y0, PZ1], [PX0, Y0, PZ0], [IX0, YF, IZ0], [IX0, YF, IZ1], true);
+      orientQ(mRoofRed, [PX1, Y0, PZ1], [PX0, Y0, PZ1], [IX0, YF, IZ1], [IX1, YF, IZ1], true);
+      floor(mRoofRed, LANT[1].x1, IZ0, LANT[0].x0, LANT[0].z1, YF); floor(mRoofRed, LANT[0].x1, IZ0, IX1, LANT[0].z1, YF);
+      floor(mRoofRed, IX0, LANT[0].z1, IX1, IZ1, YF);
+      if (LANT[1].x0 > IX0 + 0.01) floor(mRoofRed, IX0, IZ0, LANT[1].x0, LANT[0].z1, YF);
+      /* ---- THE CEILING under it, the same shape lower: the sheet's underside on red steel, rising from the bands' foot to
+         the field, the field flat, each lantern a well up to its own ceiling */
+      orientQ(mAwnUnder, [PX0, C0, PZ0], [PX1, C0, PZ0], [IX1, C1, IZ0], [IX0, C1, IZ0], false);
+      orientQ(mAwnUnder, [PX1, C0, PZ0], [PX1, C0, PZ1], [IX1, C1, IZ1], [IX1, C1, IZ0], false);
+      orientQ(mAwnUnder, [PX0, C0, PZ1], [PX0, C0, PZ0], [IX0, C1, IZ0], [IX0, C1, IZ1], false);
+      orientQ(mAwnUnder, [PX1, C0, PZ1], [PX0, C0, PZ1], [IX0, C1, IZ1], [IX1, C1, IZ1], false);
+      ceilQ(mAwnUnder, LANT[1].x1, IZ0, LANT[0].x0, LANT[0].z1, C1); ceilQ(mAwnUnder, LANT[0].x1, IZ0, IX1, LANT[0].z1, C1);
+      ceilQ(mAwnUnder, IX0, LANT[0].z1, IX1, IZ1, C1);
+      if (LANT[1].x0 > IX0 + 0.01) ceilQ(mAwnUnder, IX0, IZ0, LANT[1].x0, LANT[0].z1, C1);
+      /* the red steel under it: a rafter up each front column's line, and up both sides */
+      for (const x of H.cols) bar(mRedSteel, [x, C0 - 0.08, PZ0 + 0.05], [x, C1 - 0.12, IZ0], 0.11, 4);
+      for (let z = H.z0 + 2.4; z < H.z1 - 1.0; z += 2.7) { bar(mRedSteel, [PX1 - 0.05, C0 - 0.08, z], [IX1, C1 - 0.12, z], 0.1, 4); bar(mRedSteel, [PX0 + 0.05, C0 - 0.08, z], [IX0, C1 - 0.12, z], 0.1, 4); }
+
+      /* ---- THE LANTERNS: a band of louvres on the field with a white post at each corner, a wide flat hip roof over it on
+         its red fascia, and a smaller one on top; each lantern a well in the ceiling below */
+      for (const Ln of LANT) {
+        const louvres = (x0, x1, z0, z1, y0, y1) => { vquadZ(mLouvre, z0, x0, x1, y0, y1, -1); vquadZ(mLouvre, z1, x0, x1, y0, y1, 1); vquadX(mLouvre, x0, z0, z1, y0, y1, -1); vquadX(mLouvre, x1, z0, z1, y0, y1, 1);
+          for (const [px, pz] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) rbox(mWhiteOut, px, (y0 + y1) / 2, pz, 0.3, y1 - y0, 0.3, 0.015); };
+        /* a hip roof: its fascia round the eave, the eave's underside back to the louvres, its four faces up to `top`
+           (a ring at `yt`), or to a ridge */
+        const hip = (x0, x1, z0, z1, o, ye, yt, top) => {
+          const e0 = x0 - o, e1 = x1 + o, f0 = z0 - o, f1 = z1 + o, yf = ye + 0.25;
+          vquadZ(mBand, f0, e0, e1, ye, yf, -1); vquadZ(mBand, f1, e0, e1, ye, yf, 1); vquadX(mBand, e0, f0, f1, ye, yf, -1); vquadX(mBand, e1, f0, f1, ye, yf, 1);
+          ceilQ(mSoffit, e0, f0, e1, z0, ye); ceilQ(mSoffit, e0, z1, e1, f1, ye); ceilQ(mSoffit, e0, z0, x0, z1, ye); ceilQ(mSoffit, x1, z0, e1, z1, ye);
+          if (top) { const [t0, t1, u0, u1] = top;
+            orientQ(mRoofRed, [e0, yf, f0], [e1, yf, f0], [t1, yt, u0], [t0, yt, u0], true); orientQ(mRoofRed, [e1, yf, f1], [e0, yf, f1], [t0, yt, u1], [t1, yt, u1], true);
+            orientQ(mRoofRed, [e0, yf, f1], [e0, yf, f0], [t0, yt, u0], [t0, yt, u1], true); orientQ(mRoofRed, [e1, yf, f0], [e1, yf, f1], [t1, yt, u1], [t1, yt, u0], true); }
+          else { const cz = (f0 + f1) / 2, rl = Math.max(0.2, (e1 - e0) - (f1 - f0)) / 2, cx = (e0 + e1) / 2, r0 = [cx - rl, yt, cz], r1 = [cx + rl, yt, cz];
+            orientQ(mRoofRed, [e0, yf, f0], [e1, yf, f0], r1, r0, true); orientQ(mRoofRed, [e1, yf, f1], [e0, yf, f1], r0, r1, true);
+            triUp(mRoofRed, [e0, yf, f1], [e0, yf, f0], r0); triUp(mRoofRed, [e1, yf, f0], [e1, yf, f1], r1); } };
+        louvres(Ln.x0, Ln.x1, Ln.z0, Ln.z1, YF, CL);
+        const t = [Ln.a0 - 0.25, Ln.a1 + 0.25, Ln.b0 - 0.25, Ln.b1 + 0.25];
+        hip(Ln.x0, Ln.x1, Ln.z0, Ln.z1, 1.35, CL, 10.35, t);
+        floor(mRoofRed, t[0], t[2], t[1], Ln.b0, 10.35); floor(mRoofRed, t[0], Ln.b1, t[1], t[3], 10.35);
+        floor(mRoofRed, t[0], Ln.b0, Ln.a0, Ln.b1, 10.35); floor(mRoofRed, Ln.a1, Ln.b0, t[1], Ln.b1, 10.35);
+        louvres(Ln.a0, Ln.a1, Ln.b0, Ln.b1, 10.35, 11.35);
+        hip(Ln.a0, Ln.a1, Ln.b0, Ln.b1, 1.15, 11.35, 12.3, null);
+        /* the well below it: white boarded up to the louvres, its own ceiling dark over them */
+        vquadZ(mWhite, Ln.z0, Ln.x0, Ln.x1, C1, YF, 1); vquadZ(mWhite, Ln.z1, Ln.x0, Ln.x1, C1, YF, -1);
+        vquadX(mWhite, Ln.x0, Ln.z0, Ln.z1, C1, YF, 1); vquadX(mWhite, Ln.x1, Ln.z0, Ln.z1, C1, YF, -1);
+        ceilQ(mSoffit, Ln.x0, Ln.z0, Ln.x1, Ln.z1, CL - 0.02); }
+
+      /* ---- THE SIDES BEHIND THE STALLS' LINE, up to the band: the road side with its service door, the market's side */
+      vquadX(mSideWall, H.x1, H.zs, H.z1, 0, 3.85, 1);
       { const mDoor = night(M({ map: wPic(wShutter([150, 152, 150], 54330), 0.64, 2.56), roughness: 0.6, metalness: 0.3 }), 0.5);
         vquadX(mDoor, H.x1 + 0.015, H.zs + 2.4, H.zs + 4.8, 0, 2.5, 1); }
-      vquadX(mSideWall, H.x0, H.zs, H.z1, 0, H.beam + 0.45, -1);
+      vquadX(mSideWall, H.x0, H.zs, H.z1, 0, 3.85, -1);
+      /* the wall over the stalls, up to the ceiling (to each lantern's ceiling within its well) */
+      vquadZ(mUpper, H.zs, H.x0, H.x1, 4.24, C1 + 0.02, -1);
+      for (const Ln of LANT) vquadZ(mUpper, H.zs, Ln.x0, Ln.x1, C1, CL, -1);
       flush(gV);
-      /* THE STALLS, eight in a row: two pictures of four, each laid from its own wall's foot; the name over the way in */
-      vPicZ(pStallA, H.zs, H.x1 - 11, H.x1, 0, 880 * 11 / 2240, 880 / 960, gV);
-      vPicZ(pStallB, H.zs, H.x0, H.x0 + 11, 0, 865 * 11 / 2240, 865 / 960, gV);
-      vPicZ(pName, H.z0 + 0.04, -3.0, 1.6, H.beam - 0.03, H.beam + 0.47, 1, gV);
 
-      /* ---- THE TUBES: twin battens hung under the roof in three rows, two to a bay; each its own light, a soft glow,
-         and their wash on the floor and out over the forecourt */
+      /* ---- THE STALLS: the food hall's eight in a row, two pictures of four, each laid from its own wall's foot; the
+         market's, shut: roller shutters, the dark boards over them, its counters standing out on its floor */
+      vPicZ(pStallA, H.zs, H.x1 - 11, H.x1, 0, 880 * 11 / 2240, 880 / 960, gV);
+      vPicZ(pStallB, H.zs, xF, xF + 11, 0, 865 * 11 / 2240, 865 / 960, gV);
+      vquadZ(mShutM, H.zs, H.x0, xF, 0, 2.62, -1);
+      vquadZ(mHead, H.zs - 0.02, H.x0, xF, 2.62, 3.05, -1);
+      vquadZ(mUpper, H.zs, H.x0, xF, 3.05, 4.24, -1);
+      for (const x of [-23.4, -27.6, -31.8]) { rbox(mCounter, x, 0.46, H.z0 + 3.7, 3.0, 0.92, 1.5, 0.03); boxW(mSteel, x, 0.935, H.z0 + 3.7, 3.04, 0.03, 1.54, 1 | 2 | 4 | 8 | 16); }
+      /* over the food stalls, above their boards: their yellow frame, and the white ducts of their hoods */
+      boxW(mYellow, (xF + H.x1) / 2, 3.62, H.zs - 0.85, H.x1 - xF - 0.4, 0.09, 0.09);
+      bar(mDuct, [xF + 0.6, 4.02, H.zs - 0.45], [H.x1 - 0.6, 4.02, H.zs - 0.45], 0.26, 10);
+      for (let x = xF + 1.375; x < H.x1; x += 2.75) bar(mDuct, [x, 3.45, H.zs - 0.45], [x, 3.85, H.zs - 0.45], 0.17, 8);
+
+      /* ---- THE LAMPS: pendants on long cords from the ceiling, an aluminium shade, the lamp's own glare under it, its glow;
+         their wash on the floor and out over the forecourt. The market's few are dim (it is shut) */
+      const pendant = (x, z, k) => { const y = 3.32, top = ceilAt(x, z) - 0.03;
+        bar(mPostV, [x, y + 0.3, z], [x, top, z], 0.006, 4);
+        lathe(mShade, [[0.025, 0.31], [0.06, 0.29], [0.13, 0.21], [0.2, 0.08], [0.235, 0]], x, y, z, 16);
+        lathe(mBulb, [[0.001, 0.02], [0.17, 0.02], [0.15, 0.035], [0.001, 0.035]], x, y, z, 14);
+        glow(x, y - 0.05, z, 1.5 * k, 0xfff0dc, 0.42 * k, 'tubes', gV); };
+      for (const z of [H.z0 + 1.9, H.z0 + 4.5]) for (let x = 1.0; x > xF + 0.6; x -= 2.75) pendant(x, z, 1);
+      for (const x of [-21.6, -26.2, -30.8, -35.0]) pendant(x, H.z0 + 2.6, 0.45);
       { const bays = [(H.cols[0] + H.cols[1]) / 2, (H.cols[1] + H.cols[2]) / 2, (H.cols[2] + H.cols[3]) / 2, (H.cols[3] + H.cols[4]) / 2];
-        for (const z of [H.z0 + 1.4, H.z0 + 3.5, H.z0 + 5.6]) for (const bx of bays) for (const o of [-1.3, 1.3]) { const x = bx + o, y = 3.42;
-          boxW(mTubeBody, x, y + 0.035, z, 1.3, 0.05, 0.14, 63); boxW(mTube, x, y - 0.012, z - 0.035, 1.2, 0.028, 0.028, 63); boxW(mTube, x, y - 0.012, z + 0.035, 1.2, 0.028, 0.028, 63);
-          for (const e of [-0.5, 0.5]) bar(mPostV, [x + e, y + 0.06, z], [x + e, yUnder(z) - 0.02, z], 0.006, 4);
-          glow(x, y - 0.03, z, 1.5, 0xe6f2ff, 0.42, 'tubes', gV); }
-        for (const bx of bays) pool(bx, 0.03, H.z0 + 3.4, 6.4, 8.4, 0xeaf2ff, 0.2, { look: 'tubes', parent: gV });
-        pool((H.x0 + H.x1) / 2, 0.03, H.z0 - 3.2, 26, 9, 0xf2ecd8, 0.38, { look: 'tubes', parent: gV });     // out over the forecourt
-        /* (CP5.3, build 85's pictures: the pavers before the hall lit evenly, as if nothing in the hall were on: its tubes throw
+        for (const bx of bays) pool(bx, 0.03, H.z0 + 3.4, 6.4, 8.4, 0xfff2e2, 0.2, { look: 'tubes', parent: gV });
+        pool((xF + H.x1) / 2, 0.03, H.z0 - 3.2, 26, 9, 0xf6ecd8, 0.36, { look: 'tubes', parent: gV });     // out over the forecourt
+        /* (CP5.3, build 85's pictures: the pavers before the hall lit evenly, as if nothing in the hall were on: its lamps throw
            a bright apron a few metres out from its front, the strongest at its edge) */
-        pool((H.x0 + H.x1) / 2, 0.035, H.z0 - 1.6, 24, 4.2, 0xf4f0e2, 0.32, { look: 'tubes', parent: gV });
+        pool((xF + H.x1) / 2, 0.035, H.z0 - 1.6, 24, 4.2, 0xf8f0e2, 0.3, { look: 'tubes', parent: gV });
+        pool((H.x0 + xF) / 2, 0.03, H.z0 + 2.2, 16, 6, 0xf2ecd8, 0.08, { look: 'tubes', parent: gV });
         pool(H.x1 + 3.6, RY54 + 0.03, H.z0 + 3.4, 7, 11, 0xf2ecd8, 0.14, { look: 'tubes', parent: gV }); }   // and over the road beside it
-      /* ---- THE TABLES: a round fixed table and its four stools, as every centre has them, in two rows of seven; two
-         more out on the forecourt */
-      const tableAt = (x, z, ry, mS) => {
-        lathe(mTop, [[0.001, 0.74], [0.5, 0.74], [0.53, 0.748], [0.535, 0.765], [0.53, 0.782], [0.5, 0.79], [0.001, 0.79]], x, 0, z, 22);
-        lathe(mSteel, [[0.27, 0], [0.27, 0.018], [0.07, 0.05], [0.045, 0.3], [0.045, 0.7], [0.18, 0.74]], x, 0, z, 12);
-        for (let k = 0; k < 4; k++) { const a = ry + k * Math.PI / 2, sx = x + Math.sin(a) * 0.84, sz = z + Math.cos(a) * 0.84;
-          lathe(mS, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, 0, sz, 14);
+
+      /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
+         their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
+         the forecourt */
+      const setAt = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry);
+        rbox(mTop, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
+        lathe(mSteel, [[0.25, 0], [0.25, 0.018], [0.06, 0.05], [0.045, 0.3], [0.045, 0.7], [0.16, 0.74]], x, 0, z, 12);
+        for (const [lx, lz] of [[-0.36, 0.7], [0.36, 0.7], [-0.36, -0.7], [0.36, -0.7]]) { const sx = x + lx * c + lz * s, sz = z - lx * s + lz * c;
+          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, 0, sz, 14);
           lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, 0.44]], sx, 0, sz, 8);
-          bar(mSteel, [x + Math.sin(a) * 0.2, 0.06, z + Math.cos(a) * 0.2], [sx, 0.06, sz], 0.018, 4); } };
-      { let i = 0; for (const z of [H.z0 + 1.75, H.z0 + 4.3]) for (let k = 0; k < 7; k++) { tableAt(0.35 - k * 2.95, z + (k % 2) * 0.12, Math.PI / 4 + (q() - 0.5) * 0.2, (i++ % 3) ? mStoolA : mStoolB); } }
-      tableAt(-7.2, H.z0 - 4.4, 0.5, mStoolA); tableAt(-12.4, H.z0 - 3.2, 1.1, mStoolB);
+          bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
+      for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
+      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
       flush(gV);
-      /* ---- THE FANS: eight under the roof, each a rod, a motor and three blades, turning (villageTick) */
+      /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
       { const fan0 = new THREE.Group();
         post(mFan, 0, 0, 0.012, 0, 0.62, 6); lathe(mFan, [[0.001, -0.09], [0.07, -0.09], [0.1, -0.05], [0.1, 0], [0.03, 0.03], [0.001, 0.03]], 0, 0, 0, 12);
         for (let k = 0; k < 3; k++) { const a = k * 2.0944; box(mFan, Math.sin(a) * 0.42, -0.045, Math.cos(a) * 0.42, 0.13, 0.008, 0.62, a, mFan, false); }
         flush(fan0);
         let n = 0;
-        for (const z of [H.z0 + 2.45, H.z0 + 4.65]) for (const bx of [(H.cols[0] + H.cols[1]) / 2, (H.cols[1] + H.cols[2]) / 2, (H.cols[2] + H.cols[3]) / 2, (H.cols[3] + H.cols[4]) / 2]) {
-          const g = n ? fan0.clone(true) : fan0; g.position.set(bx, 3.05, z); g.userData = { w: 5.4 + (n % 3) * 0.5, p: n * 1.3 }; g.name = 'the hall: a fan'; gV.add(g); VIL.fans.push(g); n++; } }
-      /* ---- on the forecourt: two motorbikes by the hall's front, two wheeled bins, planters along the hall's left */
+        for (const z of [H.z0 + 3.2, H.z0 + 5.8]) for (const bx of [(H.cols[0] + H.cols[1]) / 2, (H.cols[1] + H.cols[2]) / 2, (H.cols[2] + H.cols[3]) / 2, (H.cols[3] + H.cols[4]) / 2]) {
+          const g = n ? fan0.clone(true) : fan0; g.position.set(bx, 3.05, z); g.userData = { w: 5.4 + (n % 3) * 0.5, p: n * 1.3 }; g.name = 'the hall: a fan'; gV.add(g); VIL.fans.push(g); n++;
+          bar(mFan, [bx, 3.66, z], [bx, ceilAt(bx, z) - 0.02, z], 0.012, 6); } }
+
+      /* ---- THE AWNING along the whole front: grey sheet on top, its underside lit by the hall, a white edge; slim white
+         posts along its edge (none across the footway: the one at the road's corner is solid) */
+      { const ax0 = H.x0 - 0.3, ax1 = H.x1 + 0.3, az1 = H.z0 - 0.06, az0 = H.z0 - 3.45;
+        orientQ(mAwnTop, [ax0, 3.46, az1], [ax1, 3.46, az1], [ax1, 3.18, az0], [ax0, 3.18, az0], true);
+        orientQ(mAwnUnder, [ax0, 3.40, az1], [ax1, 3.40, az1], [ax1, 3.12, az0], [ax0, 3.12, az0], false);
+        vquadZ(mWhiteOut, az0, ax0, ax1, 3.02, 3.21, -1);
+        for (let x = H.x0 + 0.3; x < -3.9; x += 4.5) { post(mWhiteOut, x, H.z0 - 3.3, 0.055, 0, 3.1, 8); rbox(mWhiteOut, x, 0.05, H.z0 - 3.3, 0.2, 0.1, 0.2, 0.01); }
+        post(mWhiteOut, H.x1 - 0.15, H.z0 - 3.3, 0.055, 0, 3.1, 8); rbox(mWhiteOut, H.x1 - 0.15, 0.05, H.z0 - 3.3, 0.2, 0.1, 0.2, 0.01);
+        edgeCols.push([H.x1 - 0.15, H.z0 - 3.3, 0.14]); }
+      /* ---- THE CENTRE'S SIGN standing on the awning's edge at the road's corner (props/stallboards.py: the real one's green
+         wave and blue letters; the picture clear outside it, cut there), and its two flood lamps on their arms over it */
+      pName.alphaTest = 0.5; pName.needsUpdate = true;
+      vPicZ(pName, H.z0 - 3.48, -6.4, 2.2, 3.22, 5.58, 1, gV);
+      for (const x of [-4.9, -0.6]) {
+        bar(mPostV, [x, 5.0, H.z0 - 0.06], [x, 6.25, H.z0 - 2.2], 0.03, 6); bar(mPostV, [x, 6.25, H.z0 - 2.2], [x, 6.15, H.z0 - 2.9], 0.03, 6);
+        rbox(mHead, x, 6.08, H.z0 - 2.95, 0.26, 0.14, 0.3, 0.02); glow(x, 5.98, H.z0 - 3.0, 0.9, 0xfff2dc, 0.5, 'tubes', gV); }
+
+      /* ---- ON THE FORECOURT: the brick planter round its big tree (the tree is the list's, below), two lamps on their
+         twin heads, the two motorbikes by the hall's front, two wheeled bins */
+      { const px = -24.5, pz = 96.0, hw = 2.5, t = 0.3, h = 0.4;
+        boxW(mPavers, px, h / 2, pz - hw + t / 2, 2 * hw, h, t, 1 | 2 | 4 | 8 | 16); boxW(mPavers, px, h / 2, pz + hw - t / 2, 2 * hw, h, t, 1 | 2 | 4 | 8 | 16);
+        boxW(mPavers, px - hw + t / 2, h / 2, pz, t, h, 2 * hw - 2 * t, 4 | 8 | 16); boxW(mPavers, px + hw - t / 2, h / 2, pz, t, h, 2 * hw - 2 * t, 4 | 8 | 16);
+        floor(mLawnV, px - hw + t, pz - hw + t, px + hw - t, pz + hw - t, h - 0.08); }
+      for (const [lx, lz] of [[-11.0, 97.5], [-30.5, 99.0]]) {
+        post(mPostV, lx, lz, 0.075, 0, 5.4, 10); bar(mPostV, [lx - 0.55, 5.35, lz], [lx + 0.55, 5.35, lz], 0.04, 6);
+        for (const o of [-0.55, 0.55]) { lathe(mDisc, [[0.001, 0], [0.28, 0], [0.3, 0.04], [0.22, 0.1], [0.001, 0.1]], lx + o, 5.42, lz, 18);
+          lathe(mBulb, [[0.001, -0.01], [0.2, -0.01], [0.2, 0.005], [0.001, 0.005]], lx + o, 5.42, lz, 14);
+          glow(lx + o, 5.36, lz, 1.4, 0xfff0d8, 0.45, 'lamps', gV); }
+        pool(lx, 0.04, lz, 11, 11, 0xf4ead4, 0.22, { look: 'lamps', parent: gV }); }
+      flush(gV);
       const dimV = (k) => (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(k); } });
       if (have('e4moto')) { stand('e4moto', -5.3, 0, H.z0 - 1.7, 0.3, { parent: gV, done: dimV(0.6) }); stand('e4moto', -6.5, 0, H.z0 - 1.9, 0.15, { parent: gV, done: dimV(0.5) }); }
       if (have('w52bin')) { stand('w52bin', -18.9, 0, H.z0 - 0.9, 0.1, { parent: gV, done: dimV(0.6) }); stand('w52bin', -18.0, 0, H.z0 - 0.95, -0.08, { parent: gV, done: dimV(0.55) }); }
-      if (have('w5shrub')) many('w5shrub', [[-14.5, H.z0 - 8.6, 1.5], [-17.4, H.z0 - 9.1, 1.8], [-19.3, H.z0 - 6.4, 1.6], [-19.4, H.z0 - 3.4, 1.4]].map(([x, z, s]) => ({ x, y: -0.1, z, ry: q() * 6.2832, s })), gV, 1.5,
-        (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; } });
 
       /* ================================================ THE CROSSING'S TWO BEACONS: a banded pole, an amber globe that
          winks (villageTick), as every zebra crossing on this island has them */
@@ -6463,7 +6666,10 @@
            shards, its far body (6,000 triangles, made for 45 m and more) seen from twenty. A tree within 45 m of where the nine
            stand wears the road's own body (20,000), the rest their far one) */
         const [rx, rz] = roadPos(RS.ring, 0);
-        for (const [x, z, k, size] of [[42.5, 84, 'r', 13], [43, 102, 'a', 1.2], [42, 119, 'r', 12], [-24, 100, 'r', 14], [-27, 113, 'a', 1.3], [-9, 124.6, 'a', 1.0], [-33, 124, 'r', 13], [56, 124, 'a', 1.25]]) {
+        /* (R106: the hall is 38 m long now, as the real one: the rain tree before it stands in its brick planter on the
+           forecourt, as the photographs show one; the angsana that stood where the market is now stands past its end, the
+           rain tree behind it further out, the angsana behind the food hall a step back: each crown clear of the roof) */
+        for (const [x, z, k, size] of [[42.5, 84, 'r', 13], [43, 102, 'a', 1.2], [42, 119, 'r', 12], [-24.5, 96.0, 'r', 13], [-46, 98, 'a', 1.3], [-9, 126.2, 'a', 1.0], [-47.5, 116, 'r', 13], [56, 124, 'a', 1.25]]) {
           const near = Math.hypot(x - rx, z - rz) < 45, key = k === 'r' ? (near ? 'w54rain' : 'w54rainfar') : (near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
           stand(key, x, -0.2, z, q() * 6.2832, { parent: gV, s: size, done: farDimV }); } }
 
@@ -6482,6 +6688,8 @@
         for (let z = 76; z <= 150; z += 9.5) TR.push([51 + (qv() - 0.5) * 3, z + (qv() - 0.5) * 3]);
         for (let z = 82; z <= 146; z += 13) TR.push([62 + (qv() - 0.5) * 4, z + (qv() - 0.5) * 4]);
         for (const p of [[-33, 151], [-41, 158], [57, 150], [65, 158]]) TR.push(p);
+        /* (R106: beside the hall, now 38 m long, the two west rows stand 7 m further out, each crown clear of its side) */
+        for (let i = 0; i < TR.length; i++) if (TR[i][0] < -40 && TR[i][0] > -66 && TR[i][1] > 94 && TR[i][1] < 128) TR[i] = [TR[i][0] - 7, TR[i][1]];
         /* (and a third row further west, sparser, so between the trunks the ground ends in trees and not in a ruled horizon) */
         for (let z = 70; z <= 168; z += 14) TR.push([-82 + (qv() - 0.5) * 8, z + (qv() - 0.5) * 6]);
         for (const [x, z] of TR) { const r = qv() < 0.55, key = r ? 'w54rainfar' : 'w54angfar', sz = r ? 12 + qv() * 3 : 1.2 + qv() * 0.3, ry = qv() * 6.2832; if (!have(key)) continue;
@@ -9679,7 +9887,7 @@
     function fenceF(t) { for (const n of FENCE.order) { const q = FENCE.at[n]; standF(cast[n], q.x, q.z, q.ry, t + FENCE.order.indexOf(n) * 0.43); } }
     function picFence(T) {
       const eye = P3(RS.stair - 1.4, -0.5, EYE), dA = XS.left - 0.6, dB = XS.left - 0.4 - HILLTOP.run;
-      const foot = P3(RS.stair, dA, 0.5), top = P3(RS.stair, dB + 0.4, HILLTOP.rise + 1.2), wall = P3(RS.stair - 2, dB - 7, HILLTOP.rise + 5.5);
+      const foot = P3(RS.stair, dA, 0.5), top = P3(RS.stair, dB + 0.4, HILLTOP.rise + 1.2), wall = P3(RS.stair - HILLTOP.blk, dB - 7, HILLTOP.rise + 5.5);
       const grp = P3(RS.stair - 4.6, 1.0, 1.4), A = stationAt(STATION.fence.at);
       const keys = [
         keyAt(0, 'stair', eye, foot, { cut: true, fp: 62, fd: 52 }),

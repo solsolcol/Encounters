@@ -266,12 +266,19 @@
           done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
         if (have('w54ang')) { const t = P3h(ST + 4.4, dB2 + 2.0, -0.3); HILL54.far.push(stand('w54ang', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.55,
           done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
-        many('w5shrub', list, gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
+        /* (R7, 17 Dec 2026, beside his photograph again: the shrubs at the stair's head still read as smooth round domes on the
+           crest, where the real growth is a thicket of young trees. Two of the five are young angsanas now, each its own size
+           and turn (the draws of `q` as they were); the other three sunk to their last quarter, broken tops at their feet) */
+        const youngAt = [[ST + 3.6, dB2 + 1.9, 0.36], [ST + 7.0, dB2 + 2.4, 0.46]];
+        if (have('w54ang')) youngAt.forEach(([s0, d0, sc], i) => { const t = P3h(s0, d0, -0.3), it = list[i === 0 ? 1 : 3];
+          HILL54.far.push(stand('w54ang', t[0], t[1], t[2], it.ry, { parent: gR, s: sc,
+            done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); });
+        many('w5shrub', [list[0], list[2], list[4]].map(o => Object.assign({}, o, { y: o.y - 0.3 * o.s })), gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
       flush(gR);
 
       /* ---- THE BLOCKS, on the hill's flat top, in a frame of their own: u along the road at the stair (to the right as he
          looks up the stair), v away from the road, y up from the hilltop */
-      { const TB = roadAt(ST - 2), OB = roadPos(ST - 2, dA - RUN - 9), L3 = (u, y, v) => [OB[0] + TB.tx * u + TB.tz * v, H + y, OB[1] + TB.tz * u - TB.tx * v];
+      { const TB = roadAt(ST - HILLTOP.blk), OB = roadPos(ST - HILLTOP.blk, dA - RUN - 9), L3 = (u, y, v) => [OB[0] + TB.tx * u + TB.tz * v, H + y, OB[1] + TB.tz * u - TB.tx * v];
         const W2 = 7.5, DEP = 34, EV = 11.2, OV = 1.7, RID = 4.2;
         /* the hilltop's own ground under the blocks and the far trees, a hand lower than the mound's top where the two
            overlap (the mound's mesh follows the road's curve and stops 50 m back: further in, on the inside of that
@@ -344,9 +351,24 @@
            heap of jagged shards against the sky, their far body seen from twenty to forty metres. A tree within 45 m of the
            stair's foot wears the road's own body; the rest their far one) */
         const [sx0, sz0] = roadPos(RS.stair, XS.left);
-        for (const [u, v, k, size] of [[-21, 30, 'r', 22], [21, 16, 'r', 25], [-38, 4, 'a', 1.9], [27, -1, 'a', 1.7], [-13, 46, 'r', 27], [9, 56, 'r', 23], [-52, 22, 'r', 24], [44, 30, 'a', 2.0]]) {
-          const p = L3(u, 0, v), near = Math.hypot(p[0] - sx0, p[2] - sz0) < 45, key = k === 'r' ? (near ? 'w54rain' : 'w54rainfar') : (near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
-          HILL54.far.push(stand(key, p[0], p[1] - 0.3, p[2], q() * 6.2832, { parent: gR, s: size, done: farDim })); } }
+        /* (R7, 17 Dec 2026, beside his photograph from the stair's foot: the crown on the right still a heap of flat shards at
+           38 m against the sky, by day and by night: it wears the fullest body now (`hd`, the road's nearest trees' own), and
+           the big rain tree behind it the road's own (`near`) at 52 m) */
+        for (const [u, v, k, size, body] of [[-21, 30, 'r', 22], [21, 16, 'r', 25, 'near'], [-38, 4, 'a', 1.9], [27, -1, 'a', 1.7, 'hd'], [-13, 46, 'r', 27], [9, 56, 'r', 23], [-52, 22, 'r', 24], [44, 30, 'a', 2.0]]) {
+          const p = L3(u, 0, v), near = body === 'near' || Math.hypot(p[0] - sx0, p[2] - sz0) < 45, hd = body === 'hd';
+          const key = k === 'r' ? (hd ? 'w54rainhd' : near ? 'w54rain' : 'w54rainfar') : (hd ? 'w54anghd' : near ? 'w54ang' : 'w54angfar'); if (!have(key)) continue;
+          HILL54.far.push(stand(key, p[0], p[1] - 0.3, p[2], q() * 6.2832, { parent: gR, s: size, done: farDim })); }
+        /* (R7: the great tree over the slope's top-left of his photograph, its crown up past the wing's roof, was not here: it
+           stands on the crest in front of the wing, its narrow side toward the main block's eave; its fullest body, being
+           seen at 40 m; turned by the road's own line, so no draw of `q` moves anything after it) */
+        if (have('w54anghd')) { const p = L3(-15, 0, -2); HILL54.far.push(stand('w54anghd', p[0], p[1] - 0.3, p[2], Math.atan2(TB.tx, TB.tz), { parent: gR, s: 1.3, done: farDim })); }
+        /* (R7: and on the crest, as the photograph has them, a tall flagpole before the block's end, left of its name, and a
+           street lamp by the fence left of the stair's head, its head dark: nobody lights an empty hospital) */
+        { const mPole = M({ color: 0xbcbeba, roughness: 0.45, metalness: 0.4 }), mLampG = M({ color: 0x55585a, roughness: 0.5, metalness: 0.5 });
+          mPole.color.multiplyScalar(0.6); mLampG.color.multiplyScalar(0.6);
+          const fp = L3(-2, 0, -4); post(mPole, fp[0], fp[2], 0.05, fp[1] - 0.2, fp[1] + 15, 8, 0.035); lathe(mPole, [[0.001, 0], [0.07, 0], [0.07, 0.08], [0.001, 0.12]], fp[0], fp[1] + 15, fp[2], 10);
+          const lp = L3(4.5, 0, -7.4); post(mLampG, lp[0], lp[2], 0.08, lp[1] - 0.2, lp[1] + 7.2, 10, 0.06);
+          const la = L3(5.9, 7.35, -7.4); bar(mLampG, [lp[0], lp[1] + 7.1, lp[2]], la, 0.04, 6); rbox(mLampG, la[0], la[1] - 0.06, la[2], 0.5, 0.14, 0.24, 0.03, Math.atan2(TB.tx, TB.tz)); } }
       /* ---- WHERE THE ROAD GOES OUT OF SIGHT: an arc of far trees round its last point, 58 m out, from behind the chalets'
          own far wall round to behind the hill's. The road's far wall of trees stops where the road's line does, and from
          the stair's foot its end stood against the sky as a block with a straight side (seen in the hill's first pictures:

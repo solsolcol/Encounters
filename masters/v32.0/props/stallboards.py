@@ -9,7 +9,7 @@
 # multiplied by the photograph's own pixels, so the tube's fall-off, the frame's shadow and the acrylic's grain stay.
 #
 #   python3 -I masters/v32.0/props/stallboards.py            writes assets/w54stalla.webp, assets/w54stallb.webp and
-#                                                            assets/w54hawkname.webp (the centre's own name board)
+#                                                            assets/w54hawkname.webp (the centre's own sign, as the real one stands)
 #   python3 -I masters/v32.0/props/stallboards.py --png DIR  also writes each as a PNG into DIR, to be looked at
 import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -37,6 +37,14 @@ BOARDS = {
         dict(box=(1705, 199, 2211, 315), bg='#1c4fa0', ink='#ffffff', ink2='#ffe27a', zh='咖啡 · 茶', en='COFFEE · TEA', sub=None, unit='01-11'),
     ],
 }
+
+def save_new(im, out, **kw):
+    """(17 Dec 2026: written in place, the file kept its disk entry, which a build's snapshots share by hard link (ENC_DISTLINK):
+    the live build's snapshot took the new picture under the old one's name. A picture is written beside and renamed over,
+    so the file is a new one and every snapshot keeps the bytes it was built with)"""
+    tmp = out + '.tmp-new'
+    im.save(tmp, 'WEBP', **kw)
+    os.replace(tmp, out)
 
 def rgb(h):
     h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -92,34 +100,59 @@ def board(im, B, ss=4):
     im.paste(res, (x0, y0))
 
 def nameboard():
-    """THE CENTRE'S OWN NAME, on the board over its front (a real place keeps its real name: R49 of episode 5 chapter 2;
-    no authority's crest or mark: v9.3): 4.6 m by 0.5 m, dark green, cream letters, English over Chinese."""
-    W, H = 2208, 240
-    im = Image.new('RGB', (W, H), rgb('#0c4a2c')); d = ImageDraw.Draw(im)
-    d.rectangle([10, 10, W - 11, H - 11], outline=rgb('#e9dfb8'), width=5)
-    ef = fit('CHANGI VILLAGE HAWKER CENTRE', LAT, W * 0.86, H * 0.44)
-    zt = '\u6a1f\u5b9c\u6751\u5c0f\u8d29\u4e2d\u5fc3'
-    zf = fit(zt, CJK, W * 0.5, H * 0.3, stroke=1)
-    centre(d, 'CHANGI VILLAGE HAWKER CENTRE', ef, W / 2, H * 0.36, rgb('#f3ecd0'))
-    # the Chinese line spaced wide, as such boards set it
-    l, t, r, b = zf.getbbox(zt, stroke_width=1); cw = (r - l) / len(zt); gap = cw * 0.55; total = len(zt) * cw + (len(zt) - 1) * gap
-    x = W / 2 - total / 2
-    for ch in zt:
-        cl, ct, cr, cb = zf.getbbox(ch, stroke_width=1)
-        d.text((x + (cw - (cr - cl)) / 2 - cl, H * 0.77 - (ct + cb) / 2), ch, font=zf, fill=rgb('#f3ecd0'), stroke_width=1, stroke_fill=rgb('#f3ecd0'))
-        x += cw + gap
-    # weather: rain streaks from its top edge, dust along its foot, a little uneven fade
+    """THE CENTRE'S OWN NAME, AS THE REAL ONE STANDS (R106 of episode 5 chapter 4, 17 Dec 2026, Chad: "Also make sure the
+    hawker center building, its surroundings, etc match how it really looks in real life"): the real centre's sign, as
+    its public photographs show it (docs/research/V32.0-CHANGI.md 7): a green panel standing on the awning's edge, its
+    top a wave rising from the left to a peak a little left of its middle and falling straight to its right end, blue
+    raised letters in a swash italic, "Changi Village" over "Hawker Centre" (a real place keeps its real name: R49 of
+    episode 5 chapter 2; no authority's crest or mark: v9.3; the real sign has no Chinese line, so none is drawn).
+    8.6 m by 2.36 m at its peak; outside the panel the picture is clear (the game cuts it there: alphaTest)."""
+    SS = 2
+    W, H = 2400 * SS, 660 * SS
+    # the panel's outline (u right, v up from its foot, both 0..1): the left edge to half its height, a wave rising to the
+    # peak at 0.40, a straight fall to the right end at 0.40 of its height
+    def bez(p0, p1, p2, n=60):
+        return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in [i / n for i in range(n + 1)]]
+    top = bez((0.0, 0.50), (0.30, 0.50), (0.40, 1.0)) + [(1.0, 0.40)]
+    poly = [(0.0, 0.0)] + top + [(1.0, 0.0)]
+    P = [(u * (W - 1), (1 - v) * (H - 1)) for u, v in poly]
+    mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).polygon(P, fill=255)
+    # the panel: an emerald green, a little lighter toward its top, a darker edge where its folded rim catches no light
+    yy = np.linspace(0, 1, H)[:, None]
+    base = np.array([31, 158, 96], np.float32)
+    col = np.ones((H, W, 3), np.float32) * base[None, None, :]
+    col *= (1.06 - 0.12 * yy)[:, :, None]
+    im = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8), 'RGB')
+    rim = mask.filter(ImageFilter.MinFilter(13 * SS // 2 * 2 + 1))
+    edge = Image.eval(Image.fromarray((np.asarray(mask, np.int16) - np.asarray(rim, np.int16)).clip(0, 255).astype(np.uint8)), lambda q: q)
+    dark = Image.new('RGB', (W, H), rgb('#0f6a3c')); im = Image.composite(dark, im, edge)
+    d = ImageDraw.Draw(im)
+    SW = '/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf'
+    # the letters are raised and mounted on the panel, so they may stand out past its edge (the real "C" rises above the
+    # wave's foot): their shapes are added to what the picture keeps
+    lmask = Image.new('L', (W, H), 0); ld = ImageDraw.Draw(lmask)
+    def letters(text, u0, u1, base_v):
+        f = ImageFont.truetype(SW, 100); k = (u1 - u0) * W / max(1.0, f.getlength(text)); f = ImageFont.truetype(SW, max(8, int(100 * k)))
+        l, t, r, b = f.getbbox(text); x = u0 * W - l; y = (1 - base_v) * H - f.getmetrics()[0]
+        # a raised letter: its shadow down and right, its lit edge up and left, its blue face
+        for (ox, oy, c) in ((7 * SS, 7 * SS, (12, 44, 30)), (-2 * SS, -2 * SS, (110, 150, 230)), (0, 0, (28, 62, 168))):
+            d.text((x + ox, y + oy), text, font=f, fill=c); ld.text((x + ox, y + oy), text, font=f, fill=255)
+    letters('Changi Village', 0.075, 0.78, 0.40)
+    letters('Hawker Centre', 0.465, 0.885, 0.09)
+    # weather: rain streaks down from its top, a little uneven fade, its foot dusted
     a = np.asarray(im).astype(np.float32); rs = np.random.RandomState(54301)
-    for _ in range(70):
-        sx = rs.randint(0, W); w = rs.randint(2, 9); L = rs.randint(40, H); k = 0.86 + rs.rand() * 0.1
+    for _ in range(40):
+        sx = rs.randint(0, W); w = rs.randint(6, 30) * SS; L = rs.randint(60, H); k = 0.9 + rs.rand() * 0.08
         a[:L, sx:sx + w, :] *= np.linspace(k, 1.0, L)[:, None, None]
-    a *= (0.93 + 0.07 * np.clip(np.cumsum(rs.randn(W)) / 40.0 + 0.5, 0, 1))[None, :, None]
-    a[-26:, :, :] *= np.linspace(1.0, 0.8, 26)[:, None, None]
-    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
+    a *= (0.94 + 0.06 * np.clip(np.cumsum(rs.randn(W)) / 60.0 + 0.5, 0, 1))[None, :, None]
+    a[-40 * SS:, :, :] *= np.linspace(1.0, 0.82, 40 * SS)[:, None, None]
+    rgbim = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB').filter(ImageFilter.GaussianBlur(0.5 * SS))
+    out_im = rgbim.convert('RGBA'); out_im.putalpha(Image.fromarray(np.maximum(np.asarray(mask), np.asarray(lmask))))
+    out_im = out_im.resize((W // SS, H // SS), Image.LANCZOS)
     out = os.path.join(ROOT, 'assets', 'w54hawkname.webp')
-    im.save(out, 'WEBP', quality=90, method=6)
-    print('wrote', os.path.relpath(out, ROOT), im.size, os.path.getsize(out), 'bytes')
-    return im
+    save_new(out_im, out, quality=90, method=6)
+    print('wrote', os.path.relpath(out, ROOT), out_im.size, os.path.getsize(out), 'bytes')
+    return out_im
 
 def main():
     png = None
@@ -128,7 +161,7 @@ def main():
         im = Image.open(os.path.join(SRC, 'stalls-%s.png' % k)).convert('RGB')
         for B in BOARDS[k]: board(im, B)
         out = os.path.join(ROOT, 'assets', 'w54stall%s.webp' % k)
-        im.save(out, 'WEBP', quality=90, method=6)
+        save_new(im, out, quality=90, method=6)
         print('wrote', os.path.relpath(out, ROOT), im.size, os.path.getsize(out), 'bytes')
         if png: im.save(os.path.join(png, 'w54stall%s.png' % k))
     nb = nameboard()

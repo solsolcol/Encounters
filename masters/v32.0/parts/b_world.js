@@ -594,7 +594,9 @@
        quad, a roof's edge, a strip of paving and one pool of light */
     /* SET C, THE HILL'S FOOT: built in its own part, b_yhill.js (CP5.2); its two measures are kept here, where the films
        and the stage's plan read them (the fence is at the TOP: docs/research/V32.0-CHANGI.md 5) */
-    const HILLTOP = { rise: 11, run: 24 };
+    /* (R7, 17 Dec 2026: `blk`, how far before the stair along the road the main block's middle stands: his photograph from the
+       stair's foot has the stair meeting the crest under the block's right part, not its middle) */
+    const HILLTOP = { rise: 11, run: 24, blk: 6 };
     /* SET D, HIS FLAT THE NEXT MORNING (the tracker's CP5.5; the plan's D: "His flat from chapter 1 (declared reuse: it is
        his home), seen for the first time in full morning sun"; his R53 and R54 of 15 Dec 2026, of the stand-in shell that
        stood here: "What the hell is this scene why is it so empty"). EPISODE 5 CHAPTER 1'S OWN FLAT, copied from this
