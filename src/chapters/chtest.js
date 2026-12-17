@@ -698,7 +698,18 @@
         /* v30.0 (R23): the rhythm game (the eighty-fourth seam: episode 5 chapter 2's PULL IT OUT made a rhythm game), its own
            picture, its lanes drawn from the same point */
         rhythm: { kind: 'rhythm', label: 'PULL IT OUT', at: { x: 0, y: 1.5, z: 5 }, chart: [{ lane: 1, t0: 30, t1: 31 }],
-                  brief: 'Hold each streak as it reaches its circle, and let go as it ends.' }
+                  brief: 'Hold each streak as it reaches its circle, and let go as it ends.' },
+        /* v33.0: episode 5 chapter 5's night, its five pictures: the choice (the `pick` kind, the ninety-first seam), the
+           catch (the timed kind's `ring`), DON'T MOVE (the hold kind), HOLD YOUR BREATH (the breath kind) and the night's
+           own card (the briefing-only kind) */
+        pick: { kind: 'pick', label: 'CHOOSE', options: ['Answer her', 'Stay quiet'], quiet: 1, secs: 30,
+                brief: 'Tap one before the ring runs out. If you do nothing, you stay quiet.' },
+        quick: { kind: 'timed', ring: true, demo: 'quick', label: 'CATCH HER', word: 'Catch her', at: { sx: 0.5, sy: 0.42 }, open: 0, close: 30,
+                 brief: 'Tap the moment the ring closes on her.' },
+        still: { kind: 'hold', demo: 'still', ring: true, drift: 8, label: "DON'T MOVE", secs: 2, grace: 5, brief: 'Keep your finger still on the screen until it passes.' },
+        breathhold: { kind: 'breath', demo: 'breathhold', label: 'HOLD YOUR BREATH', breaths: [{ enough: 0.6, edge: 60 }], lead: 0.2,
+                      brief: 'Hold to hold your breath. Let go before the bar runs out.' },
+        night: { kind: 'guard', demo: 'night', label: 'THE NIGHT', brief: 'Choices change what happens. Quick moments ask for one tap. Some moments ask you to keep still.' }
       }
     });
   }
@@ -796,6 +807,16 @@
     step(3.7, () => {});
   };
 
+  /* v33.0 · the ninety-first seam: a film that PAUSES ON A CHOICE (api.eventWait with the `pick` kind), as episode 5
+     chapter 5's knock asks it from inside its film; the answer is kept for the check */
+  const fiChoose = (c, s, api) => {
+    const { fade, eventWait } = api;
+    eventWait(0.3, { kind: 'pick', options: ['Open it', 'Leave it'], secs: 1.2, quiet: 1 }, r => { window.__chooseR = r; });
+    fade(0.8, 1.4, 0, 1);
+    c.keepFade = true;
+    c.endFade = 1;
+  };
+
   /* v23.0 · S39: a film that PAUSES on a surface event (api.eventWait) — the climb back runs inside a film and the
      film goes on, and hands back to play, once it resolves */
   const fiClimb = (c, s, api) => {
@@ -809,7 +830,7 @@
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).chtest = Object.assign(DATA, {
     build,
-    films: { probe: fiProbe, climb: fiClimb, phone: fiPhone, flash: fiFlash, keepView: fiKeepView, lay: fiLay, press: fiPress },
+    films: { probe: fiProbe, climb: fiClimb, choose: fiChoose, phone: fiPhone, flash: fiFlash, keepView: fiKeepView, lay: fiLay, press: fiPress },
     scenes: [scTake, scBreak, scLook, scLeave]
   });
 })();

@@ -1232,6 +1232,12 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
   K.seesawDemo = await demo('seesaw', ['.dssp', '.dssk', '.dssf'], '.dbo');   // v29.0: the seesaw's own picture
   K.tugDemo = await demo('tug', ['.dus', '.dud', '.dur', '.duk', '.duf', '.dug'], '.dssp');   // v30.0: the tug of war's own picture
   K.rhythmDemo = await demo('rhythm', ['.drl', '.drp', '.drb', '.drf'], '.dus');                 // v30.0 (S84): the rhythm game's own picture
+  /* v33.0: episode 5 chapter 5's night, its five pictures (the choice, the catch, DON'T MOVE, HOLD YOUR BREATH, the night's card) */
+  K.pickDemo = await demo('pick', ['.d5pl', '.d5pr', '.d5pg', '.d5pf'], '.drl');
+  K.quickDemo = await demo('quick', ['.d5qm', '.d5qg', '.d5qf'], '.d5pl');
+  K.stillDemo = await demo('still', ['.d5sr', '.d5sl', '.d5sf'], '.d5qm');
+  K.breathholdDemo = await demo('breathhold', ['.d5bb', '.d5bm', '.d5bf'], '.d5sr');
+  K.nightDemo = await demo('night', ['.d5nl', '.d5nm', '.d5nq', '.d5nf'], '.d5bb');
   await p.evaluate(() => { const E = window.__enc; E.kit.event(E.stage.eventDemos.rhythm); });
   K.rhythmBriefLow = await until(() => { const d = window.__enc.kitDebug(); return !!(d.event && d.event.briefing); }, 30000)
     .then(() => p.evaluate(() => { const h = document.getElementById('event'); return h.classList.contains('brief') && h.classList.contains('low'); }), () => false);
@@ -3257,6 +3263,111 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   r = await runEvent({ kind: 'rhythm', chart: [{ lane: 0, t0: 1.0, t1: 1.5 }, { lane: 2, t0: 40, t1: 41 }], guard: 0, catchWin: 0.3, idle: 0.4, cost: 0, secs: 3, rhythmTag: '__rg' }, null);
   G = await tag();
   K.rhythmNeverLocks = r.ended === 'time' && r.presses === 0 && G.idle === 1 && r.ok === false;
+  /* v33.0 · THE CHOICE (the ninety-first seam, the `pick` kind; episode 5 chapter 5's night): absent, nothing of it drawn;
+     a press on an answer takes it, a key takes it (Space, E and Enter take nothing: the two answers are never a single
+     key's), time takes the quiet one; each answered as { pick, timed } once the chosen card has been held; in a film too */
+  K.pickAbsent = await p.evaluate(() => { const el = document.getElementById('evPick'); return !!el && el.className === 'hide' && el.getAttribute('style') === null; });
+  let pk = null;
+  r = await runEvent({ kind: 'pick', options: ['Left', 'Right'], secs: 30, quiet: 1 }, async () => {
+    await untilEv(() => !document.getElementById('evPick').classList.contains('hide'));
+    pk = await p.evaluate(() => { const el = document.getElementById('evPick'), b = el.querySelector('.popt.pl').getBoundingClientRect();
+      return { x: b.left + b.width / 2, y: b.top + b.height / 2, words: [...el.querySelectorAll('.pw')].map(w => w.textContent),
+               quiet: el.querySelector('.popt.pr').classList.contains('quiet'), host: document.getElementById('event').classList.contains('pick') }; });
+    await ptr('pointerdown', pk.x, pk.y, { pt: 'mouse', id: 61 }); await ptr('pointerup', pk.x, pk.y, { pt: 'mouse', id: 61 });
+  });
+  K.pickTap = r.kind === 'pick' && r.ok === true && r.pick === 0 && r.timed === false && !!pk && pk.words.join('|') === 'Left|Right' && pk.quiet === true && pk.host === true;
+  let pkSpace = null;
+  r = await runEvent({ kind: 'pick', options: ['Left', 'Right'], secs: 30, quiet: 0 }, async () => {
+    await untilEv(() => !document.getElementById('evPick').classList.contains('hide'));
+    await p.keyboard.press('Space'); await p.keyboard.press('KeyE'); await p.keyboard.press('Enter'); await settle();
+    pkSpace = (await evd() || {}).pk;
+    await p.keyboard.press('KeyD');
+  });
+  K.pickKey = r.kind === 'pick' && r.ok === true && r.pick === 1 && r.timed === false && pkSpace === -1;
+  r = await runEvent({ kind: 'pick', options: ['Left', 'Right'], secs: 0.8, quiet: 0, hold: 0.2 }, null);
+  K.pickTimesOut = r.kind === 'pick' && r.pick === 0 && r.timed === true;
+  K.pickGoneAfter = await p.evaluate(() => document.getElementById('evPick').classList.contains('hide') && !document.getElementById('event').classList.contains('pick'));
+  K.pickInFilm = await p.evaluate(() => { window.__chooseR = null; const e = window.__enc; return e.kit.film('choose', { onDone: () => e.kit.fade(0, 0.3) }); });
+  if (K.pickInFilm) {
+    K.pickInFilm = await until(() => window.__chooseR !== null && window.__enc.getState() === 'play', 90000).then(() => true, () => false)
+      && await p.evaluate(() => window.__chooseR.kind === 'pick' && window.__chooseR.pick === 1 && window.__chooseR.timed === true);
+    await until(() => window.__enc.kit.getFade() < 0.02, 30000).catch(() => {});
+  }
+  if (!(K.pickAbsent && K.pickTap && K.pickKey && K.pickTimesOut && K.pickGoneAfter && K.pickInFilm)) console.log('pick runs', JSON.stringify({ pk, pkSpace, r }));
+  /* v33.0 · THE CATCH (the timed kind's opt-in `ring`): absent, the timed kind is drawn as it always was (its button, its
+     panel, no ring); asked for, its mark stands at the place (a share of the screen here), its ring closes on it with the
+     chapter's word under it, the panel and the button gone, and the timed kind's own rules decide it */
+  let rq0 = null;
+  r = await runEvent({ kind: 'timed', open: 0.2, close: 6 }, async () => {
+    await untilT(0.3);
+    rq0 = await p.evaluate(() => ({ quickHidden: document.getElementById('evQuick').className === 'hide' && document.getElementById('evQuick').getAttribute('style') === null,
+                                    noRing: !document.getElementById('event').classList.contains('ring'),
+                                    btn: getComputedStyle(document.getElementById('evBtn')).display !== 'none' && !document.getElementById('evBtn').classList.contains('hide') }));
+    await tapOnce();
+  });
+  K.ringAbsent = !!rq0 && rq0.quickHidden && rq0.noRing && rq0.btn && r.ok === true;
+  let rq = null;
+  r = await runEvent({ kind: 'timed', ring: true, at: { sx: 0.3, sy: 0.4 }, word: 'Catch her', open: 0.3, close: 6 }, async () => {
+    await untilT(0.5);
+    rq = await p.evaluate(() => { const el = document.getElementById('evQuick'), q = el.querySelector('.qdot').getBoundingClientRect(), h = document.getElementById('event');
+      return { shown: !el.classList.contains('hide'), x: (q.left + q.right) / 2 / innerWidth, y: (q.top + q.bottom) / 2 / innerHeight, word: el.querySelector('.qword').textContent,
+               panelGone: getComputedStyle(h.querySelector('.evpanel')).display === 'none', ring: h.classList.contains('ring'),
+               btnGone: document.getElementById('evBtn').classList.contains('hide'), k: +getComputedStyle(el).getPropertyValue('--qk') }; });
+    await ptr('pointerdown', 630, 420, { id: 62 }); await ptr('pointerup', 630, 420, { id: 62 });   // (a touch away from the mark, on the 900 x 600 page: the mark says where she is, never where to tap)
+  });
+  K.ringShown = !!rq && rq.shown && Math.abs(rq.x - 0.3) < 0.02 && Math.abs(rq.y - 0.4) < 0.02 && rq.word === 'Catch her' && rq.panelGone && rq.ring && rq.btnGone && rq.k > 0 && rq.k < 0.5;
+  K.ringInTime = r.ok === true && r.early !== true;
+  r = await runEvent({ kind: 'timed', ring: true, at: { sx: 0.5, sy: 0.5 }, open: 0.1, close: 0.6 }, null);
+  K.ringMissed = r.ok === false && r.early !== true;
+  K.ringGoneAfter = await p.evaluate(() => document.getElementById('evQuick').classList.contains('hide') && !document.getElementById('event').classList.contains('ring'));
+  if (!(K.ringAbsent && K.ringShown && K.ringInTime && K.ringMissed && K.ringGoneAfter)) console.log('ring runs', JSON.stringify({ rq0, rq, r }));
+  /* v33.0 · DON'T MOVE (the hold kind's opt-in `ring`): absent, nothing of it; asked for, a ring where the finger came down,
+     warming as it drifts; held still for its time it holds; drifted past the limit it is a flinch */
+  let st0 = null;
+  r = await runEvent({ kind: 'hold', secs: 1.0, grace: 5, drift: 8 }, async () => {
+    st0 = await p.evaluate(() => ({ hidden: document.getElementById('evStill').classList.contains('hide'), noClass: !document.getElementById('event').classList.contains('still') }));
+    await ptr('pointerdown', 300, 300, { id: 71 }); await untilEv(evGone, null, 30000); await ptr('pointerup', 300, 300, { id: 71 });
+  });
+  K.stillAbsent = !!st0 && st0.hidden && st0.noClass && r.ok === true;
+  let st1 = null;
+  r = await runEvent({ kind: 'hold', ring: true, secs: 1.2, grace: 5, drift: 8 }, async () => {
+    await ptr('pointerdown', 300, 300, { id: 72 });
+    await untilT(0.2);
+    st1 = await p.evaluate(() => { const el = document.getElementById('evStill'), q = el.querySelector('.stRing').getBoundingClientRect();
+      return { shown: !el.classList.contains('hide'), cx: (q.left + q.right) / 2, cy: (q.top + q.bottom) / 2, w: q.width,
+               cls: document.getElementById('event').classList.contains('still'), up: el.classList.contains('up') }; });
+    await untilEv(evGone, null, 30000); await ptr('pointerup', 300, 300, { id: 72 });
+  });
+  K.stillShown = !!st1 && st1.shown && st1.cls && !st1.up && Math.abs(st1.cx - 300) < 2 && Math.abs(st1.cy - 300) < 2 && st1.w > 80;
+  K.stillHeld = r.ok === true;
+  let st2 = null;
+  r = await runEvent({ kind: 'hold', ring: true, secs: 6, grace: 5, drift: 8 }, async () => {
+    await ptr('pointerdown', 300, 300, { id: 73 });
+    await untilT(0.2);
+    await ptr('pointermove', 305, 300, { id: 73 });   // (5 px: inside the limit, the ring warmer)
+    await settle();
+    st2 = await p.evaluate(() => { const el = document.getElementById('evStill'); return { k: +getComputedStyle(el).getPropertyValue('--sk'), near: el.classList.contains('near') }; });
+    await ptr('pointermove', 312, 300, { id: 73 });   // (12 px: past it, a flinch)
+    await untilEv(evGone, null, 30000); await ptr('pointerup', 312, 300, { id: 73 });
+  });
+  K.stillFlinch = r.ok === false && !!st2 && st2.k > 0.5 && st2.k < 0.8 && st2.near;
+  K.stillGoneAfter = await p.evaluate(() => document.getElementById('evStill').classList.contains('hide') && !document.getElementById('event').classList.contains('still'));
+  if (!(K.stillAbsent && K.stillShown && K.stillHeld && K.stillFlinch && K.stillGoneAfter)) console.log('still runs', JSON.stringify({ st0, st1, st2, r }));
+  /* v33.0 · THE MOTH (the ninety-second seam): absent, nothing drawn; called, its lamp up, the sheet's words beside it and
+     the moth on its way; gone again on its own; a chapter's own words. (kitReset taking it away is checked further down,
+     beside the other resets in play, mothClearedByReset: a kitReset here cleared the conduct the card's check reads,
+     conductOnCard, the first run of this block, 17 Dec 2026, as the shove's did before it) */
+  K.mothAbsent = await p.evaluate(() => { const m = document.getElementById('moth'); return !!m && !m.classList.contains('on') && getComputedStyle(m).display === 'none'; });
+  const mo = await p.evaluate(() => { const E = window.__enc, ok = E.kit.moth({ say: true, secs: 2 }), m = document.getElementById('moth');
+    return { ok, on: m.classList.contains('on'), said: m.classList.contains('said'), words: m.querySelector('.msay').textContent,
+             shown: getComputedStyle(m).display !== 'none', anim: getComputedStyle(m.querySelector('.mbug')).animationName }; });
+  K.mothShown = mo.ok === true && mo.on && mo.said && mo.shown && mo.words === 'This will change what happens.' && mo.anim === 'mFly';
+  K.mothGone = await until(() => !document.getElementById('moth').classList.contains('on'), 20000).then(() => true, () => false);
+  const mo2 = await p.evaluate(() => { window.__enc.kit.moth({ say: 'Own words', secs: 1.6 }); const m = document.getElementById('moth');
+    return { w: m.querySelector('.msay').textContent, on: m.classList.contains('on') }; });
+  K.mothOwnWords = mo2.w === 'Own words' && mo2.on === true;
+  await until(() => !document.getElementById('moth').classList.contains('on'), 20000).catch(() => {});
+  if (!(K.mothAbsent && K.mothShown && K.mothGone && K.mothOwnWords)) console.log('moth', JSON.stringify({ mo, mo2 }));
   /* v30.0 (R33, opt-in): EACH BAR TOLD ONCE, IN ORDER, AS ITS HEAD COMES INTO VIEW: never before a whole crossing (1.5 s here)
      ahead of its head, and before its head reaches its circle; a chord's two told in lane order; no run above ever asked for it
      (each of their checks unchanged) */
@@ -4332,6 +4443,7 @@ await p.evaluate(() => { window.__enc.kit.handPose('cross', 1, { secs: 0 }); win
 await p.evaluate(() => { const k = window.__enc.kit; k.health({ label: 'x', k: 0.5, at: () => [0, 1, 0] }); k.edge({ k: 1, secs: 0.01 }); k.sprayColor(0xff0000); k.visionUrge('open'); k.weaponGlow(true); });
 await p.evaluate(() => window.__enc.kit.press(0.6, { secs: 0, cine: true }));   // (v29.0, seam 81: the pressure, for the reset to clear)   // (v27.0: the stakes, for the reset to clear; seam 67: and the fire button's glow)
 await until(() => window.__enc.hpose().on && window.__enc.armNow().lv, 20000).catch(() => {});
+await p.evaluate(() => { const m = document.getElementById('moth'); m.classList.add('on', 'said'); window.__mothBefore = m.classList.contains('on'); });   // (v33.0, seam 92: the moth's layer laid, for the reset to clear: here the outcome card is up, where kit.moth is refused by design)
 await p.evaluate(() => window.__enc.kitReset());
 await p.waitForTimeout(400);
 K.hposeClearedByReset = await p.evaluate(() => { const e = window.__enc, a = e.armNow(); return e.hpose().on === false && a.lv === false; });
@@ -4343,6 +4455,7 @@ K.stakesClearedByReset = await p.evaluate(() => { const q = window.__enc.stakes(
 K.pressClearedByReset = await p.evaluate(() => { const q = window.__enc.press(); return q.k === 0 && q.to === 0 && q.cine === false && q.tex === false && q.beat === 0
   && q.tint === null && q.beatK === 0.15 && q.flare === 0; });   // (v29.0, R105: and its tint, beat and flare)   // v29.0 (seam 81)
 K.glowClearedByReset = await p.evaluate(() => !document.body.classList.contains('wpnGlow') && window.__enc.weaponGlowOn() === false);   // v27.0 (seam 67)
+K.mothClearedByReset = await p.evaluate(() => window.__mothBefore === true && !document.getElementById('moth').classList.contains('on'));   // v33.0 (seam 92)
 /* v27.0 (S50): a chapter that declares no vision takes the seam down (no eye, no state, no class): what setChapter's
    kitReset does on a real change of chapter. The swap above is rebuildStage alone, which builds the next stage and keeps
    the chapter (CH), so the fixture's own declaration is taken away for a moment instead, and put back */

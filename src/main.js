@@ -6994,6 +6994,7 @@ const EV_DEMO = {
   seesaw: 'seesaw',                      // v29.0: a plank tipping, a fingertip tapping its high end down to level, then a sudden flip and the other end tapped
   tug: 'tug',                            // v30.0: a rope of light between a fingertip and a glowing knot, pulled taut, darkening, the finger letting go, the knot yanked back
   rhythm: 'rhythm',                      // v30.0 (R23): three coloured lanes, long bars coming down them, a fingertip pressed on a pad as a bar's head reaches it, held, lifted at its tail
+  pick: 'pick',                          // v33.0: two cards left and right of a ring closing between them, a fingertip tapping one, the other dimming
 };
 const EV_DEFAULT = {
   tap:       { secs: 4 },
@@ -7108,7 +7109,12 @@ const EV_DEFAULT = {
   rhythm:    { secs: 150, guard: 0.35, bpm: 120, beat0: 0, first: 0, len: 90, seed: 7, fall0: 2.0, fall1: 0.95, gap0: 2, gap1: 0.5,
                hold0: 2, hold1: 0.5, chordFrom: 0.3, chord0: 0.05, chord1: 0.35, ramp: 1.3, easy: 0.3, catchWin: 0.3, pull: 0.03,
                pullHold: 0.012, cap: 0.66, yankBack: 0.08, missCost: 0.06, cost: 2, costMax: 20, costStat: 'sanity', drain: 0.003,
-               pass: 0.5, idle: 10, musicVol: 0.8, latency: 0 }
+               pass: 0.5, idle: 10, musicVol: 0.8, latency: 0 },
+  /* v33.0: CHOOSE (the ninety-first seam, see evPickFrame; episode 5 chapter 5's THE NIGHT, the plan's 9.2): two short
+     options left and right (`options`, two words), a ring closing between them over `secs`; a tap on one, a click, or
+     ← A 1 and → D 2 picks it; the ring closed, the `quiet` one (its index) is taken and said to be (`timed`). Never
+     graded, nothing paid; answers { pick, timed }. Usable in play and inside a film (eventWait) */
+  pick:      { secs: 8, quiet: 1, hold: 0.45 }
 };
 // the literals texttest looks for; the kind picks the row
 const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', hold: 'event.hold',
@@ -7116,7 +7122,7 @@ const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', h
                    sequence: 'event.sequence', match: 'event.match', resist: 'event.resist',
                    steady: 'event.steady', craft: 'event.craft', yield: 'event.yield', surface: 'event.surface',
                    change: 'event.change', breath: 'event.breath', gate: 'event.gate', seesaw: 'event.seesaw',
-                   tug: 'event.tug', rhythm: 'event.rhythm' };
+                   tug: 'event.tug', rhythm: 'event.rhythm', pick: 'event.pick' };
 /* ------------------------------------------------------ v9.3 · THE LADDER
    Chad, of the minigames: "no stakes, no damage, no repercussions ... they
    were supposed to require precise timing to pass, and every mistimed tap or
@@ -7403,7 +7409,7 @@ function kitEvent(opts = {}) {
     ev = { o, kind, t: 0, res, started: false, briefing: false, layoutReal: null,
            down: false, downAt: -1, hits: 0, misses: 0, band: [], sum: 0, pos: 0, paid: 0,
            idx: 0, bar: o.start ?? 0, drift: 0, look: 0, downX: 0, downY: 0, each: o.each,
-           layout: (kind === 'tap' || kind === 'timed') ? 'button' : 'full',
+           layout: (kind === 'tap' || (kind === 'timed' && !o.ring)) ? 'button' : 'full',   // (v33.0: QUICK's ring is pressed anywhere, as its whole layer)
            items: Array.isArray(o.items) ? o.items : [], targets: Array.isArray(o.targets) ? o.targets : [],
            n: kind === 'sequence' ? (Array.isArray(o.items) ? o.items.length : (o.n || 5))
             : kind === 'focus' ? (Array.isArray(o.targets) && o.targets.length ? o.targets.length : (o.n || 5))
@@ -7467,7 +7473,7 @@ function evBrief() {
   $('evMatch').classList.add('hide');
   $('evDot').classList.add('hide');
   $('evSteady')?.classList.add('hide');   // v22.0
-  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
+  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm', 'evPick', 'evQuick', 'evStill']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
   evWinFit();
   snd('uiclick', 0.3);
 }
@@ -8011,6 +8017,13 @@ function evBegin() {
   btn.textContent = (e.kind === 'timed' && o.waitWord) || o.button || T(EV_LABEL[e.kind]);
   btn.className = e.kind === 'timed' ? 'wait' : '';
   btn.classList.toggle('hide', e.layout !== 'button' && e.kind !== 'mash');
+  /* v33.0 (QUICK, the timed kind's opt-in `ring`): no button: a mark AT ITS PLACE (`at`: a world point, followed, or a
+     screen one), its ring closing over the window, the chapter's word under it; a press anywhere is the press, as for
+     every timed event. Absent, the button exactly as it was */
+  if (e.kind === 'timed' && o.ring) { btn.classList.add('hide'); host.classList.add('ring'); evQuickBuild(e); }
+  /* v33.0 (DON'T MOVE, the hold kind's opt-in `ring`): a ring round the finger as it rests, tightening and reddening as it
+     drifts toward the limit (`drift` px, or `lookTol` of a look under the lock); absent, the hold kind exactly as it was */
+  if (e.kind === 'hold' && o.ring) { host.classList.add('still'); $('evStill')?.classList.remove('hide'); evStillFrame(e, o); }
   /* v12.3: AND 'sequence'. Its frame has written `evBar` since v9.3 — the
      window drawn as a filling bar, which is the only thing that says WHEN to
      press — and the track was never taken off `hide`, which is
@@ -8069,6 +8082,8 @@ function evBegin() {
   else if (e.kind === 'tug') evTugBuild(e);
   /* v30.0 (R23, R24): the rhythm game is keys and fingers on its lanes (no cursor needed: it keeps the lock) */
   else if (e.kind === 'rhythm') evRhythmBuild(e);
+  /* v33.0 (seam 91): CHOOSE's two options, drawn and pressed as themselves: a desktop needs its cursor back to click one */
+  else if (e.kind === 'pick') { evPickBuild(e); document.exitPointerLock?.(); }
   /* v24.0: WHAT CHANGED? is a tap ON the thing — a desktop needs its cursor back (as the graded focus) */
   else if (e.kind === 'change') { evChangeBuild(e); document.exitPointerLock?.(); $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.changeWhere' : 'event.changeWhereKey'); }
   snd('uiclick', 0.3);
@@ -8119,7 +8134,7 @@ function evResolve(extra) {
     $('evDot').classList.add('hide'); $('evDrag').classList.add('hide');
     $('evDot').classList.remove('steady', 'pop');   // v21.2: a steady light's own look goes with its event
     $('evSteady')?.classList.add('hide');            // v22.0: and the steady ring with its
-    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
+    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm', 'evPick', 'evQuick', 'evStill']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
     $('evMatch').classList.add('hide');
     $('evIcon').textContent = ''; $('evCombo').textContent = '';
     $('evSrc').textContent = ''; $('evDst').textContent = '';
@@ -8141,6 +8156,8 @@ function evResolve(extra) {
     r.closed = r.breaths.filter(b => b.result === 'closed').length; r.held = r.breaths.filter(b => b.result === 'held').length;
     r.unopened = r.breaths.filter(b => b.result === 'unopened').length; }
   /* v30.0 (S83): the tug of war — how much of himself he kept (the score), what he did, and how it ended */
+  /* v33.0 (seam 91): CHOOSE — which, and whether the ring closed on it */
+  if (e.kind === 'pick') { r.pick = Number.isInteger(extra.pick) ? extra.pick : (Number.isInteger(e.o.quiet) ? e.o.quiet : 1); r.timed = !!extra.timed; }
   if (e.kind === 'tug' && e.tBuilt) Object.assign(r, evTugReport(e), { ended: extra.ended || (r.aborted ? 'aborted' : r.skipped ? 'skipped' : 'other') });
   /* v30.0 (S84): the rhythm game — the same, and its music let go with it */
   if (e.kind === 'rhythm') { rhythmMusicStop(e, r.aborted ? 0.15 : 0.8);
@@ -8372,6 +8389,7 @@ function evPress(x, y, pid, ts, ptype) {
     case 'gate': e.gy = y; break;                          // v26.3: the gate's drag begins where the finger lands (a tap moves nothing)
     case 'surface': if (e.keyHeld) evSurfaceRise(e, o.keyRise); else e.sy = y; break;   // v23.0: a key strikes it up; a finger drags it
     case 'change': evChangePress(e, x, y); e.down = false; break;   // v24.0: every tap is its own (S44)
+    case 'pick': evPickAt(e, x, y); e.down = false; break;          // v33.0 (seam 91): a press ON an option picks it; elsewhere, nothing
     case 'heartbeat': {
       /* v9.4: the beat comes off the SCHEDULE, because the gaps shrink. A
          press is graded on how far it lands from the beat's centre as a
@@ -8470,6 +8488,7 @@ function evMove(x, y, pid, ts) {
   // v22.0: and its moves are that finger's (a second thumb's alternated with the first and jumped the mark)
   if (ONE_FINGER.has(e.kind) && e.pid !== undefined && pid !== undefined && pid !== e.pid) return;
   e.drift = Math.max(e.drift, Math.hypot(x - e.downX, y - e.downY));
+  if (e.kind === 'hold' && e.o.ring) { e.hx = x - e.downX; e.hy = y - e.downY; }   // v33.0: DON'T MOVE's dot follows the finger
   if (e.kind === 'match') { e.lastX = x; e.lastY = y; if (e.drag) { evDragTo(x, y); evMatchHover(x, y); } }
   /* v23.0: a hands-on step reads the drag round its prop; the surface rises with a drag UP (never pushed down by one) */
   if (e.kind === 'craft' && e.started && !e.briefing) evCraftMove(e, x, y, ts);
@@ -8839,6 +8858,99 @@ function evSeesawFrame(e, o, wdt, bar) {
     evResolve({ ok: e.share >= o.pass, score: e.share });
   }
 }
+/* v33.0 · CHOOSE (the ninety-first seam; episode 5 chapter 5's THE NIGHT, the plan's 9.2 and 9.3: "Two short options left and
+   right, a thin ring closing over 8 s ... If the ring closes, the quieter option is taken (said on the card, never hidden)").
+   Its layer #evPick (shell.html): the two options as buttons, the ring between them. A press ON an option picks it (a tap,
+   a click: evPickAt by what the point lands on); on a keyboard ← A 1 and → D 2 (evKey). The picked one lights and the other
+   dims for `hold` seconds before it answers, so the pick is SEEN; the ring closed, the `quiet` one is picked the same way
+   and the answer says `timed`. Nothing graded, nothing paid. No chapter before episode 5 chapter 5 opens one */
+function evPickBuild(e) {
+  const o = e.o, el = $('evPick'); if (!el) return;
+  const L = Array.isArray(o.options) ? o.options : [];
+  el.querySelectorAll('.popt').forEach((b, i) => {
+    b.querySelector('.pw').textContent = String(L[i] ?? '');
+    b.classList.remove('chosen', 'dim', 'quiet');
+    b.classList.toggle('quiet', i === o.quiet);
+  });
+  el.style.setProperty('--pk', '1');
+  el.classList.remove('hide', 'done', 'timed');
+  e.pk = -1; e.pkAt = -1;
+}
+function evPickAt(e, x, y) {
+  if (e.pk >= 0) return;
+  const t = document.elementFromPoint(x, y), b = t && t.closest ? t.closest('#evPick .popt') : null;
+  if (!b) return;
+  evPickChoose(e, +b.dataset.i === 1 ? 1 : 0, false);
+}
+function evPickChoose(e, i, timed) {
+  if (!e || e.kind !== 'pick' || e.pk >= 0) return;
+  e.pk = i; e.pkAt = e.t; e.pkTimed = !!timed;
+  const el = $('evPick');
+  if (el) { el.classList.add('done'); el.classList.toggle('timed', !!timed);
+    el.querySelectorAll('.popt').forEach((b, k) => { b.classList.toggle('chosen', k === i); b.classList.toggle('dim', k !== i); }); }
+  snd('uiclick', 0.35, timed ? 0.85 : 1.1);
+}
+function evPickFrame(e, o) {
+  const el = $('evPick');
+  if (e.pk < 0) {
+    const k = Math.max(0, 1 - e.t / Math.max(0.5, o.secs));
+    if (el) el.style.setProperty('--pk', k.toFixed(4));
+    if (e.t >= o.secs) evPickChoose(e, Number.isInteger(o.quiet) ? o.quiet : 1, true);
+    return;
+  }
+  if (e.t - e.pkAt >= (o.hold ?? 0.45)) evResolve({ ok: true, score: 1, pick: e.pk, timed: e.pkTimed });
+}
+/* v33.0 · QUICK (the timed kind's opt-in `ring`; the plan's 9.2: "A mark at the thing on screen, its ring closing in 1.2 s
+   (0.9 s at the hardest). A tap on it, a click, or E in time succeeds"). Its layer #evQuick: a small mark at the place
+   (`at`: { x, y, z } a world point projected every frame, or { sx, sy } a share of the screen), a ring round it closing
+   from wide to the mark over the window (`close` seconds), and the chapter's word under it (`word`). The timed kind's
+   own rules decide it (a press before `open` is early; past `close` it is missed), so a press anywhere counts, as a timed
+   press always has: the mark says WHERE the thing is, never where to tap */
+const _qv = new THREE.Vector3();
+function evQuickBuild(e) {
+  const o = e.o, el = $('evQuick'); if (!el) return;
+  el.querySelector('.qword').textContent = String(o.word ?? '');
+  el.classList.remove('hide');
+  evQuickFrame(e, o);
+}
+function evQuickFrame(e, o) {
+  const el = $('evQuick'); if (!el) return;
+  let sx = 0.5, sy = 0.45;
+  const at = o.at;
+  if (at && Number.isFinite(at.sx)) { sx = at.sx; sy = Number.isFinite(at.sy) ? at.sy : 0.45; }
+  else if (at && Number.isFinite(at.x)) {
+    camera.updateMatrixWorld();
+    _qv.set(at.x, at.y || 0, at.z || 0).project(camera);
+    if (_qv.z < 1) { sx = Math.max(0.06, Math.min(0.94, _qv.x * 0.5 + 0.5)); sy = Math.max(0.08, Math.min(0.9, -_qv.y * 0.5 + 0.5)); }
+  }
+  const k = Math.max(0, Math.min(1, (e.t - (o.open || 0)) / Math.max(0.1, (o.close || 1.2) - (o.open || 0))));
+  el.style.setProperty('--qx', (sx * 100).toFixed(2) + 'vw');
+  el.style.setProperty('--qy', (sy * 100).toFixed(2) + 'vh');
+  el.style.setProperty('--qk', k.toFixed(4));
+  el.classList.toggle('late', k > 0.7);
+}
+
+/* v33.0 · DON'T MOVE (the hold kind's opt-in `ring`; the plan's 9.2: "A finger down anywhere and held still ... A move
+   past 8 px is a flinch"). Its layer #evStill: a ring centred where the finger came down (the screen's middle before it
+   does, and for a key), 44 px inside at rest, tightening to 24 px and warming from bone to amber to red as the finger
+   drifts toward the limit (the share of `drift` px moved, or of `lookTol` looked under the lock, whichever is more); a
+   small dot where the finger is now. The hold kind's own rules decide it, as always: a lift or a drift past the limit
+   is a flinch */
+function evStillFrame(e, o) {
+  const el = $('evStill'); if (!el) return;
+  const down = !!e.down && e.downAt >= 0;
+  const x = down && Number.isFinite(e.downX) ? e.downX : innerWidth / 2, y = down && Number.isFinite(e.downY) ? e.downY : innerHeight / 2;
+  const k = down ? Math.max(0, Math.min(1, Math.max((e.drift || 0) / Math.max(1, +o.drift || 28), (e.look || 0) / Math.max(1e-3, +o.lookTol || 0.9)))) : 0;
+  el.style.setProperty('--sx', x.toFixed(1) + 'px');
+  el.style.setProperty('--sy', y.toFixed(1) + 'px');
+  el.style.setProperty('--sk', k.toFixed(3));
+  el.style.setProperty('--dx', (down ? (e.hx || 0) : 0).toFixed(1) + 'px');
+  el.style.setProperty('--dy', (down ? (e.hy || 0) : 0).toFixed(1) + 'px');
+  el.classList.toggle('up', !down);
+  el.classList.toggle('near', k > 0.5 && k <= 0.8);
+  el.classList.toggle('edge', k > 0.8);
+}
+
 /* ---------------------------------------------------------- v30.0 · THE TUG OF WAR (the eighty-third seam)
    Episode 5 chapter 2 (docs/V30.0-E5C2-PLAN.md §6, approved by Chad, 4 Dec 2026): something has hold of his friend, and he
    tries to draw it out from the friend's forehead. A LINE of light from the foot of the screen (his pull: no hand drawn) to a
@@ -10045,6 +10157,7 @@ function evFrame(dt, dLookX, dLookY) {
       if (e.t >= o.secs) evResolve({ ok: false, score: 0 });
       break;
     case 'timed': {
+      if (o.ring) evQuickFrame(e, o);                    // v33.0: QUICK's mark at its place, its ring closing
       const btn = $('evBtn');
       const goW = o.goWord || T('event.go');   // v22.0: the chapter's word for NOW, if it names one
       if (btn) { btn.classList.toggle('wait', e.t < o.open); btn.classList.toggle('go', e.t >= o.open); if (e.t >= o.open && btn.textContent !== goW) btn.textContent = goW; }
@@ -10058,6 +10171,7 @@ function evFrame(dt, dLookX, dLookY) {
       else if (e.t >= o.secs) evResolve({ ok: true, score: e.bar });
       break;
     case 'hold':
+      if (o.ring) evStillFrame(e, o);                    // v33.0: DON'T MOVE's ring round the finger
       if (!e.down) { if (e.t > o.grace && e.downAt < 0) evResolve({ ok: false, score: 0 }); break; }
       if (bar) bar.style.width = (100 * Math.min(1, (e.t - e.downAt) / o.secs)).toFixed(1) + '%';
       if (e.drift > o.drift || e.look > o.lookTol) evResolve({ ok: false, score: 0 });
@@ -10129,6 +10243,7 @@ function evFrame(dt, dLookX, dLookY) {
     case 'breath': evBreathFrame(e, o, wdt); break;        // v26.0: the forty-sixth
     case 'gate': evGateFrame(e, o, wdt); break;            // v26.3: the forty-ninth
     case 'seesaw': evSeesawFrame(e, o, wdt, bar); break;   // v29.0: the eighty-second
+    case 'pick': evPickFrame(e, o); break;                // v33.0: the ninety-first
     case 'tug': evTugFrame(e, o, wdt); break;              // v30.0: the eighty-third
     case 'rhythm': evRhythmFrame(e, o, wdt); break;        // v30.0 (R23): the eighty-fourth
     case 'stabilise': {
@@ -10310,6 +10425,12 @@ function evKey(e, isDown) {
     e.preventDefault(); if (isDown && !e.repeat) seesawTap(ev, null, (e.code === 'KeyA' || e.code === 'ArrowLeft') ? -1 : 1); return true;
   }
   if (ev.kind === 'seesaw' && !ev.briefing && (e.code === 'Space' || e.code === 'KeyE')) { e.preventDefault(); return true; }   // (a key with no side is no tap)
+  /* v33.0 (seam 91): CHOOSE on a keyboard: ← A 1 the left option, → D 2 the right (a held key once); a key with no side picks
+     nothing */
+  if (ev.kind === 'pick' && !ev.briefing) {
+    if (/^(KeyA|ArrowLeft|Digit1|Numpad1|KeyD|ArrowRight|Digit2|Numpad2)$/.test(e.code)) { e.preventDefault(); if (isDown && !e.repeat) evPickChoose(ev, /^(KeyA|ArrowLeft|Digit1|Numpad1)$/.test(e.code) ? 0 : 1, false); return true; }
+    if (e.code === 'Space' || e.code === 'KeyE' || e.code === 'Enter') { e.preventDefault(); return true; }
+  }
   /* v30.0 (R24: "On desktop, find 3 different keys for player to press"): the rhythm game's lanes on J K L (and A S D, and
      ← ↓ →), each key its own holder of its lane, timed by its own stamp; a held key's repeats are nothing; no other key plays */
   if (ev.kind === 'rhythm' && !ev.briefing) {
@@ -11230,6 +11351,7 @@ function kitReset() {
   kitFlashReq = null;
   kitCaps = null;                   // v21.30: and no caption left up from the run before
   popClear(); cutInOff(); barsReset();   // v28.0 (seams 77 to 79): no word, cut-in or drawn-in bar left from the run before
+  mothOff();                        // v33.0 (seam 92): nor a moth at its lamp
   wxReset();                        // v24.0: no rain and no lightning left over from the run before (S45)
   if (led.open) ledgerFinish('force'); else if (led.root) { led.k = led.to = 0; led.root.visible = false; }   // v24.0 (S43)
   kitPose = 'standing'; eyeY = 1.62; poseFrom = poseTo = 1.62; poseT = 1; pitchLo = -1.2; pitchHi = 1.2;
@@ -11691,6 +11813,29 @@ function cutInOff(ended) {
   }
   if (done) { try { done({ cut: ended !== true }); } catch (err) { console.error('[cutIn] onDone', err); } }
 }
+/* v33.0 · THE MOTH (the ninety-second seam; episode 5 chapter 5's THE NIGHT, the plan's 9.2: "A choice that matters later
+   sends the moth to the lamp, and the first time the words 'This will change what happens.'"; the butterfly of the horror
+   dramas made this hotel night's own insect): a small pale moth flutters up from the screen's foot to a lamp drawn at the
+   top right, its wings catching the light, the lamp warming as it lands; under the lamp, where asked (`say`: true for the
+   sheet's words, a string for the chapter's own), the words; after `secs` both fade. In play and in a film alike (a
+   choice may be made inside one); its layer #moth (shell.html), its time the page's own animation (wall time); taken away
+   by kitReset. Absent, nothing of it is drawn: the layer stays hidden */
+let mothTimer = 0;
+function kitMoth(o = {}) {
+  if (!(state === 'play' || state === 'cine')) return false;
+  const el = $('moth'); if (!el) return false;
+  const secs = Number.isFinite(+o.secs) ? Math.max(1.6, Math.min(6, +o.secs)) : 3.2;
+  const say = o.say === true ? T('moth.said') : (typeof o.say === 'string' ? o.say : '');
+  el.querySelector('.msay').textContent = say;
+  el.classList.toggle('said', !!say);
+  el.style.setProperty('--mT', secs + 's');
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(mothTimer);
+  mothTimer = setTimeout(() => { el.classList.remove('on', 'said'); }, (secs + 0.9) * 1000);
+  return true;
+}
+function mothOff() { clearTimeout(mothTimer); mothTimer = 0; const el = $('moth'); if (el) el.classList.remove('on', 'said'); }
+
 /* R128: the cut-in's own clock, from the kit's frame (play only): the wall's step, never more than a tenth of a second */
 function cutInStep() {
   const now = performance.now(), dt = Math.min(0.1, Math.max(0, (now - cutIn.last) / 1000)); cutIn.last = now;
@@ -13291,6 +13436,7 @@ const KIT = {
   tagSlow: kitTagSlow,                     // v28.0: the seventy-sixth seam — the mode's clock slowed, eased on the wall (k 0.05..1 | null, { secs })
   pop: kitPop,                             // v28.0: the seventy-seventh seam — a word popping up over a place (text, { at | screen, tone, big, secs, rise })
   cutIn: kitCutIn,                         // v28.0: the seventy-eighth seam — two picture bands slashing across the screen ({ a, b, word, secs })
+  moth: kitMoth,                           // v33.0: the ninety-second seam — a moth to its lamp at the top right, and the words once ({ say, secs })
   bars: kitBars,                           // v28.0: the seventy-ninth seam — a film's bars drawn in (k 0..1)
   tagHold: kitTagHold,                     // the run held again as it stands now
   rails: kitRails, railsMarks: kitRailsMarks, railsSlow: kitRailsSlow, railsState: railsStateRead, railsHoldUrge: kitRailsHoldUrge,   // v32.0: the eighty-ninth seam — the rails
@@ -13346,6 +13492,8 @@ function kitDebug() {
                          rNotes: ev.rNotes ? ev.rNotes.length : undefined, rNext: ev.rNotes ? ev.rNotes.filter(n => !n.res).slice(0, 6).map(n => [n.lane, n.t0, n.t1]) : undefined,
                          rMusic: !!ev.mSrc, rLog: ev.rLog ? ev.rLog.length : undefined,
                          rChart: ev.rNotes ? ev.rNotes.map(n => [n.lane, n.t0, n.t1]) : undefined,
+                         /* v33.0: the choice — the answer taken (-1 none yet) and whether time took it */
+                         pk: ev.pk, pkTimed: ev.pkTimed,
                          /* v23.0: the hands-on kinds — a craft's step and its progress, a yield's fill, a surface's level */
                          si: ev.si, sk: ev.sk, steps: ev.steps ? ev.steps.length : undefined, care: ev.care, keyHeld: !!ev.keyHeld,
                          yk: ev.yk, lv: ev.lv, slips: ev.slips, goalT: ev.goalT, pulls: ev.pullN,

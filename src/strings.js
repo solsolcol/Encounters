@@ -316,6 +316,10 @@ Object.assign(window.__TEXT__, {
   'event.tugWhere':      'Hold a finger anywhere to pull',
   'event.tugWhereKey':   'Hold the mouse button, E or Space to pull',
   'event.tugStrength':   'STRENGTH',
+  // v33.0 · CHOOSE (seam 91): the words over its two options where the chapter names none; and THE MOTH (seam 92): its
+  // words under the lamp the first time a choice will change what happens (the chapter may give its own)
+  'event.pick':          'Choose.',
+  'moth.said':           'This will change what happens.',
   /* v30.0 (S84, R23 and R24): THE RHYTHM GAME — its word while nothing is held, where the fingers or the keys go (said until
      the first press), what each bar did (its grades for a press caught early or late, a bar missed, held past its end, let go
      too soon), and its last word */

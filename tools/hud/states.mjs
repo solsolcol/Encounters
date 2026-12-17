@@ -14,6 +14,10 @@ export const ALLOW = [
   ['#evSeesaw *', '#evSeesaw *', 'the seesaw: its plank lies on its pivot and across its level line'],
   ['#evTug *', '#evTug *', 'the tug of war: its line ends at its grip'],
   ['#evRhythm *', '#evRhythm *', 'the rhythm game: its lanes, circles and words are one picture'],
+  ['#evPick *', '#evPick *', 'the choice (v33.0): its two answers and the ring of time between them are one picture'],
+  ['#evQuick *', '#evQuick *', 'the catch (v33.0): its ring closes on its mark, its word under them'],
+  ['#evStill *', '#evStill *', "DON'T MOVE (v33.0): its ring is round the finger and its dot is the finger"],
+  ['#moth *', '#moth *', 'the moth (v33.0): its lamp, its glow, the moth landing on the lamp and the words beside it are one picture'],
 ];
 
 /* things that follow a point in the 3D world (main.js writes their place every frame from a projected point): a meeting
@@ -61,6 +65,11 @@ const NOFIRE_FREE = `{ if (window.__nofireHold) { window.__nofireHold.disconnect
 /* (the broken amulet's banner, raised by its own classes as main.js wardBroke raises it, with no timer to take it away) */
 const WARD_ON = `{ const w = document.getElementById('wardBreak'); w.classList.remove('hide', 'out'); void w.offsetWidth; w.classList.add('on'); }`;
 const WARD_OFF = `{ const w = document.getElementById('wardBreak'); w.classList.remove('on', 'out'); w.classList.add('hide'); }`;
+/* (v33.0: THE MOTH, called by the engine's own verb with the sheet's words, held as a player sees it at its fullest: its
+   animations stopped at four fifths of their length (the moth on the lamp, the lamp lit, the words up) and its classes
+   held against the engine's own timer, which takes it away after a few seconds) */
+const MOTH_ON = `{ K.moth({ say: true, secs: 6 }); const m = document.getElementById('moth'); for (const a of m.getAnimations({ subtree: true })) { try { a.pause(); a.currentTime = (a.effect.getComputedTiming().duration || 0) * 0.8; } catch (e) {} } if (window.__mothHold) window.__mothHold.disconnect(); window.__mothHold = new MutationObserver(() => { if (!m.classList.contains('on')) m.classList.add('on', 'said'); }); window.__mothHold.observe(m, { attributes: true, attributeFilter: ['class'] }); }`;
+const MOTH_OFF = `{ if (window.__mothHold) { window.__mothHold.disconnect(); window.__mothHold = null; } const m = document.getElementById('moth'); m.classList.remove('on', 'said'); }`;
 /* (build 41: THE NUMBER A POINT OF SANITY LEAVES AS, thrown down the game's own path (the kit's award) and held as it is
    at its plainest, three tenths into its second and a half, with no animation left on it: the check puts every
    animation that ends at its end, where this number is at nothing, so it had never seen one. And A WORN AMULET'S
@@ -116,6 +125,7 @@ export const STATES = {
               off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.captions(null); ${TICK_OFF}`, fresh: true },
   arm: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${ARM_ON}`, off: `K.objective(null, { complete: false }); ${ARM_OFF}` },
   ward: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${WARD_ON}`, off: `K.objective(null, { complete: false }); ${WARD_OFF}` },
+  moth: { on: `K.objective(${J(OBJ2)}, { complete: false }); ${MOTH_ON}`, wait: `document.getElementById('moth').classList.contains('on')`, off: `K.objective(null, { complete: false }); ${MOTH_OFF}` },
   wardFull: { on: `K.presence(1); K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {}); ${capJs(CAP)} ${WARD_ON}`,
               off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.captions(null); ${WARD_OFF}` },
   wardFight: { on: `S.fightOpen({ party: true, arrow: { y: 2 } }); K.tagCount(8, 9); K.objective(${J(OBJ4)}, { complete: false }); ${WARD_ON}`,
@@ -170,6 +180,14 @@ const EVS = {
   tug: `{ kind: 'tug', at: { sx: 0.5, sy: 0.3 }, secs: 900, gap0: 600, gap1: 700, drain: 0 }`,
   rhythm: `{ kind: 'rhythm', at: { sx: 0.5, sy: 0.3 }, chart: [{ lane: 1, t0: 600, t1: 601 }], secs: 900 }`,
   surface: `{ kind: 'surface', secs: 900, start: 0.3, sink: 0, pull: 0, goal: 0.99, hold: 600, lead: 600 }`,
+  /* (v33.0, episode 5 chapter 5's night: the choice (the `pick` kind), the catch (the timed kind's `ring`), and the three
+     pictures its own moments are briefed with: DON'T MOVE (the hold kind, `still`), HOLD YOUR BREATH (the breath kind,
+     `breathhold`), and the night's own card (`night`)) */
+  pick: `{ kind: 'pick', options: ['Answer her', 'Stay quiet'], quiet: 1, secs: 900 }`,
+  quick: `{ kind: 'timed', ring: true, demo: 'quick', at: { sx: 0.5, sy: 0.42 }, word: 'Catch her', open: 0, close: 900 }`,
+  still: `{ kind: 'hold', demo: 'still', ring: true, drift: 8, secs: 900, grace: 900 }`,
+  breathhold: `{ kind: 'breath', demo: 'breathhold', breaths: [{ enough: 600, edge: 900, told: true }] }`,
+  night: `{ kind: 'tap', demo: 'night', secs: 900 }`,
   /* (AS THE CHAPTERS REALLY OPEN THEM: the kinds above stand their dial in the middle of the page, this file's own
      choice. A chapter says where its dial stands and how its words rest, and a fault can live only there. These are
      the chapters' own numbers: e5c1's circle (a twist at 0.56 of the page's height), e4c3's breath (the lotus look,

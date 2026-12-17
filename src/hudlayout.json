@@ -146,7 +146,10 @@
   "#evSurface .sgoal",
   ".cBtn.cMid",
   ".cBtn.cFoot",
-  "#railsHold"
+  "#railsHold",
+  "#evPick .popt",
+  "#evPick .pring",
+  "#evStill .stRing"
  ],
  "fit": [
   {
@@ -189,6 +192,13 @@
    "id": "ward",
    "host": "#wardBreak",
    "box": "#wardBreak",
+   "band": "top",
+   "limit": 0.92
+  },
+  {
+   "id": "moth",
+   "host": "#moth",
+   "box": "#moth",
    "band": "top",
    "limit": 0.92
   },
@@ -238,6 +248,7 @@
   "#evTug .tline",
   "#lifeBar",
   "#evDot",
-  "#railsFx"
+  "#railsFx",
+  "#evQuick .qring"
  ]
 }
