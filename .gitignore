@@ -167,3 +167,13 @@ masters/v32.0/src/**
 !masters/v32.0/src/*/jobs.json
 masters/v32.0/src/**/*.lock
 masters/v32.0/ref/
+
+# v33.0 (episode 5 chapter 5, the finale): the people's and the things' sources (reference pictures, Meshy's files,
+# takes) stay on this machine, remade by their recipes and kept on the sources branch at the release
+# (tools/srcbackup.py); only the Meshy ledger is kept in git; any photographs studied for the place: never committed
+masters/v33.0/src/**
+!masters/v33.0/src/*/
+!masters/v33.0/src/jobs.json
+!masters/v33.0/src/*/jobs.json
+masters/v33.0/src/**/*.lock
+masters/v33.0/ref/

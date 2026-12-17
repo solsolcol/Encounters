@@ -1,0 +1,27 @@
+v33.0 · masters/v33.0/people/PROMPTS.txt: the reference picture of the finale's one new person, Cheryl, as asked.
+
+Made 17 Dec 2026 through the ElevenLabs connector's picture tool (flow TzoL7x8Ukc7cxn5Ik0Yn, node qzCgq74kSEo0Srf28Bi4),
+model gpt-image-2.6-sunburst (GPT Image), quality max, 2K, aspect 2:3, background opaque, two takes (priced first:
+2,709 credits estimated; 1,355 charged a take). Sessions: a1 SKLq6vcskJTQhTIEjwaO, a2 8cT0F63mkOuYl7sqJEXb. No
+reference image was given to it (a made-up woman; nobody real). The A-pose paragraph is the one masters/v30.0/people/
+PROMPTS.txt settled (R45 to R55 of docs/V29.0-E5C1-PLAN.md), word for word, with "man" made "woman".
+
+Her face is asked NEUTRAL, mouth closed, no smile: e5c4's Benny, Rose and Mei Ling were asked "a warm closed smile" and
+read as grinning at every tense moment (that tracker's §9, row 13). Her hair is tucked behind both ears and her clothes
+are unlike Mei Ling's (olive T-shirt, jeans, white sneakers, a ponytail): a striped linen shirt, beige linen trousers,
+tan sandals, her hair down and side-parted. No glasses (e5c3's Desmond: the generator fused his glasses into his face).
+
+================================================================================================================
+CHERYL
+================================================================================================================
+Use: a clean full-body character reference photograph for building a 3D model of a person. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: one made-up woman, Singaporean Chinese, about thirty, a marketing executive on a short holiday in Bangkok with an old school friend. Slim, average height for a woman. Shoulder-length straight black hair with a side parting, tucked neatly behind both ears so her ears and forehead are uncovered, the ends just above her shoulders. Light natural make-up. No glasses, nothing on her face. A calm, alert, natural face with a relaxed neutral expression, mouth closed, no smile, looking straight into the lens. Wearing a loose short-sleeved linen shirt with thin vertical navy-and-white stripes, buttoned, untucked, no print, no logo; wide-leg light beige linen trousers to the ankle; flat tan leather sandals. No glasses, no watch, no jewellery, no earrings, no necklace, no hair clip, no bag, nothing in her hands, nothing in her pockets.
+
+The whole body is in frame from the top of the hair to the soles of the sandals, centred, seen exactly from the front at chest height, the camera level, a long lens so nothing is distorted. She stands straight and still, weight even, feet hip-width apart and pointing forward.
+
+The pose is a precise A-pose: each arm hangs perfectly straight, no bend at the elbow, angled about 30 degrees out from the side of the body, with clear white background showing between each arm and the torso. Each wrist is perfectly straight, so each hand continues the exact straight line of its forearm, with no bend up, down or sideways. Each palm faces straight down toward the floor, the backs of the hands facing up. Seen from this camera in front, each hand is therefore almost edge-on: a narrow shape showing the thumb side of the hand, the thumb lying straight along the upper edge of the hand. Neither the palm nor the back of the hand faces the camera. All four fingers are straight and pressed together side by side like a flat blade, not spread, not curled, no gaps between them. Both hands are a real adult woman's size, each hand about three quarters as long as her forearm and a little longer than her face from chin to hairline, the two hands the same size.
+
+Photorealistic, natural skin texture, true colours.
+
+Constraints: exactly one person; five fingers on each hand; no bent wrists; no palms or backs of hands facing the camera; no glasses; no logos; no extra objects; no shadow on the white.
