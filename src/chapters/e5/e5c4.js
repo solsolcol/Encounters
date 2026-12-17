@@ -9344,8 +9344,14 @@
        there are each answered once, so the rule of the way back is taught on the way in, before it can cost anything (v8.7) */
     const HV = { hear: 14, auto: 7, near: 3.5, cone: 0.9, cold: 9 };
     const IN = { on: false, done: new Set(), hv: [], q: 54, chantK: 0, taught: false, worn: false, asked: false, coldSaid: false,
-                 cleared: 0, ft: 0, upT: 0, upSaid: false, svSaid: false };
+                 cleared: 0, ft: 0, upT: 0, upSaid: false, svSaid: false, ct: 0, cq: 77, talk: false, talkEnd: -1, chHeard: new Set(), spOn: false, spNext: 1e9, lastWhy: -99 };
     const inRnd = () => ((IN.q = (IN.q * 9301 + 49297) % 233280) / 233280);
+    /* (the chant's own spells, his R110: a stream of their own, so the heavy places' draws stand where they stood; and the
+       talk in which the group speaks of his chanting, which it is heard under: his line that it began, Ryan's question,
+       his answer, Desmond's "That one is normal". His own later thoughts are not on it: said as a heavy place breaks up,
+       they are said as the chant dies away with it) */
+    const CH54 = ['zv54i3', 'ry54i1', 'zv54i4', 'ds54i2'];
+    const inChRnd = () => ((IN.cq = (IN.cq * 9301 + 49297) % 233280) / 233280);
     const SPOT = { stair: (() => { const [x, z] = roadPos(RS.stair - 3, 0); return { x, y: 1.4, z }; })(),
                    village: (() => { const [x, z] = roadPos(RS.spawn - 6, 0); return { x, y: 1.4, z }; })() };
     function inObjective() {
@@ -9357,7 +9363,8 @@
     function inBegin() {
       phase = 'in'; lookAt0('VILLAGE'); warm('in');
       worldPhase('in'); folSet(LINE.in, STATION.in.line.s, STATION.in.line.dir); leadSet(STATION.in.at.s, 1);
-      Object.assign(IN, { on: true, done: new Set(), q: 54, chantK: 0, taught: false, asked: false, coldSaid: false, cleared: 0, ft: 0, upT: 0, upSaid: false, svSaid: false });
+      Object.assign(IN, { on: true, done: new Set(), q: 54, chantK: 0, taught: false, asked: false, coldSaid: false, cleared: 0, ft: 0, upT: 0, upSaid: false, svSaid: false,
+                          ct: 0, cq: 77, talk: false, talkEnd: -1, chHeard: new Set(), spOn: false, spNext: 1e9, lastWhy: -99 });
       HVX.at = null; HVX.bt = -9;
       IN.hv = RS.heavy.map(([a, b], i) => { const s = a + (b - a) * inRnd(), d = i === 1 ? 3.6 + 2.4 * inRnd() : -1.2 + 2.2 * inRnd(), [x, z] = roadPos(s, d); return { i, s, d, x, z, st: 0, bt: null, vk: 0 }; });
       if (HVX.made) HVX.pats.forEach((P, i) => { P.H = IN.hv[i]; });
@@ -9370,8 +9377,9 @@
     /* what happens where, as he leads the line past it (each once: `IN.done`) */
     const IN_BEATS = [
       [RS.spawn + 11, 'led', () => say('zv54i2')],
-      /* (the whisper rises a breath before he says it, so the chant he speaks of is heard first: R99) */
-      [RS.chant, 'chantOn', () => { queueGap(1.4); say('zv54i3'); sayFrom(cast.ryan, 'ry54i1'); say('zv54i4'); sayFrom(cast.desmond, 'ds54i2'); }],
+      /* (the whisper rises a breath before he says it, so the chant he speaks of is heard first: R99; held while he and the
+         group speak of it, his R110, and faded in over two seconds before his line, R111) */
+      [RS.chant, 'chantOn', () => { IN.talk = true; queueGap(2.0); say('zv54i3'); sayFrom(cast.ryan, 'ry54i1'); say('zv54i4'); sayFrom(cast.desmond, 'ds54i2'); }],
       [RS.plane, 'plane', () => { sayFrom(cast.jason, 'js54i1'); sayFrom(cast.lily, 'ly54i1'); sayFrom(cast.meiling, 'ml54i1'); }],
       [RS.limb[0] - 2, 'tree', () => say('zv54i8')],
       [RS.hill + 2, 'fence', () => toFence()]
@@ -9403,8 +9411,33 @@
         const d = distTo(h.x, h.z); if (d < nd) { nd = d; H = h; } }
       const tree = underTree(lead.s);
       /* (build 112: from the moment it begins, half its strength and more, never the quarter it was: R99's whisper, measured
-         through a phone's band, sat 21 dB under the walk in's music at a quarter, and under his own voice's dip it was gone) */
-      IN.chantK = !IN.done.has('chantOn') ? 0 : tree ? 1 : H ? 0.55 + 0.45 * c01(1 - nd / HV.hear) : 0.55;
+         through a phone's band, sat 21 dB under the walk in's music at a quarter, and under his own voice's dip it was gone)
+         (his R110, 17 Dec 2026: "the player's whispering chant should come and go when there is red smoke entity around, or
+         when the other devotees mention his chanting, or just come and go intermittently during the walk, and not constant
+         throughout the entire walk as it gets a little annoying". It stood at half strength from his line to the hill. Now it
+         comes: near a heavy place not yet cleared, by how near (from 14 m); under the tree, at its height; while he and the
+         group speak of it, from the whisper before his line until their talk has ended and three seconds more; and between
+         them in spells of its own, seven to twelve seconds of it after twelve to twenty-one of none, on the walk's own clock.
+         Faded in and out by the mixer, never stepped: his R111) */
+      IN.ct += wdt;
+      if (IN.done.has('chantOn')) {
+        /* (the talk, from the whisper before his line until Desmond's has been said and two seconds more: build 117 waited for
+           every line to end, and the group's other talk held it on for forty seconds) */
+        for (const n of CH54) if (heard.has(n) && !IN.chHeard.has(n)) { IN.chHeard.add(n); IN.talkEnd = Math.max(IN.talkEnd, IN.ct + (SECS[n] || 2.5) + 2);
+          if (n === 'ds54i2') { IN.talk = false; IN.spOn = false; IN.spNext = IN.talkEnd + 12 + 9 * inChRnd(); } }
+      }
+      const heavyK = H && nd < HV.hear ? 0.55 + 0.45 * c01(1 - nd / HV.hear) : 0;
+      const talkK = IN.talk || IN.ct < IN.talkEnd ? 0.6 : 0;
+      /* (a spell of its own begins only ten seconds after the last of the others has ended and never in the twenty metres
+         before the tree, so each comes and goes on its own: build 119's first cut ran a spell into the tree's, one chant of
+         46 s) */
+      if (heavyK > 0 || talkK > 0 || tree) IN.lastWhy = IN.ct;
+      if (IN.done.has('chantOn') && !IN.talk && IN.ct >= IN.spNext) {
+        const nearTree = lead.s > RS.limb[0] - 28 && lead.s < RS.limb[1] + 5;
+        if (!IN.spOn && (IN.ct - IN.lastWhy < 10 || nearTree)) IN.spNext = IN.ct + 4;
+        else { IN.spOn = !IN.spOn; IN.spNext = IN.ct + (IN.spOn ? 7 + 5 * inChRnd() : 12 + 9 * inChRnd()); } }
+      const spellK = IN.spOn ? 0.5 : 0;
+      IN.chantK = !IN.done.has('chantOn') ? 0 : tree ? 1 : Math.max(heavyK, talkK, spellK);
       if (H && IN.done.has('chantOn') && !tree) {
         /* (the first one heard: he knows the feeling; the group feels the cold of it as they come near; then his breath) */
         if (!IN.taught && nd < HV.hear && !lineBusy()) { IN.taught = true; say('zv54i5'); }
@@ -9487,7 +9520,7 @@
     const BED_SND = { vil: 'u54bvillage', road: 'u54broad', tree: 'u54btree', hill: 'u54bhill', min: 'u54min', mbk: 'u54mback', chnt: 'u54chant' };
     const BED_EASE = { vil: 2.0, road: 2.0, tree: 1.5, hill: 2.0, min: 2.5, mbk: 2.0, chnt: 0.8 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
-    const BEDS = { mix: {}, at: {} };
+    const BEDS = { mix: {}, at: {}, chDb: -50 };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
     DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BEDS.at[k] = i; });
     function bedsTick(wdt, st) {
@@ -9505,9 +9538,19 @@
         if (phase === 'in') { want.min = 1 - 0.35 * IN.chantK; want.chnt = IN.chantK; }
         else { want.mbk = 1; want.chnt = phase === 'fence' ? 0.3 : 0; }
       }
-      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n])); if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND54.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
+      /* (his R111, 17 Dec 2026: "Fade in and out his whispering chant so that it doesn't start and stop abruptly". The chant
+         is eased in decibels, not in its level: out of silence at 16 dB a second and, once it can be heard (over -20 dB), at
+         6, so it grows over about four seconds and its swell under the tree takes most of one; it dies away at 6 dB a second
+         while loud and 10 once faint, about five seconds. An ease of its level jumped from nothing to a third of its strength
+         in its first half second; build 118's first cut at 16 dB a second all the way rose 4 dB in a quarter second at the
+         tree, measured by tools/probes/e5c4chant.mjs) */
+      { const tDb = want.chnt > 0.003 ? 20 * Math.log10(want.chnt) : -50, d = tDb - BEDS.chDb, loud = BEDS.chDb > -20;
+        BEDS.chDb += d > 0 ? Math.min(d, (loud ? 6 : 16) * wdt) : Math.max(d, -(loud ? 6 : 10) * wdt); }
+      for (const n of BED_NAMES) { if (n === 'chnt') BEDS.mix.chnt = BEDS.chDb <= -49.9 ? 0 : Math.pow(10, BEDS.chDb / 20);
+        else BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / BED_EASE[n]));
+        if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND54.has(BED_SND[n]) ? BEDS.mix[n] : 0; }
     }
-    function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.chDb = -50; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
     const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
     function warm(p) {
