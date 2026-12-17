@@ -45,3 +45,12 @@ The body: the shirt's stripes, the linen trousers, woven tan sandals; the hands 
 separate (no finger bones: they stay as modelled).
 
 **The rig**: FINGERS=0, 1.62 m, started 17 Dec 2026 (masters/v33.0/src/people/p55cheryl-rig.log; its id in the ledger).
+
+**The rig** came back 17 Dec 2026 (rigged-p55cheryl.glb, and the rig's own walk, take-p55cheryl-walking.glb).
+**Her candidate takes** (masters/v33.0/people/takes.sh; Meshy's library on her own rig; about 3 credits an action): walk
+(Walking_Woman, Quick_Walk, Casual_Walk), stand (Idle, Idle_02, Idle_03, Idle_3, Idle_9), talk (Listening_Gesture,
+Talk_with_Hands_Open, Talk_with_Left_Hand_on_Hip), react (Step_Back, Stumble_Walk, sliding_stumble,
+SideLying_Reach_Help, Stand_Up1, Catching_Breath), sit (Chair_Sit_Idle_F, Sit_Cross_Legged_on_Floor), phone
+(Phone_Conversation). Each to be MEASURED before casting; the ones that pass are kept, the rest written down here with why.
+Still to make by text-to-motion if the library has none that fits: her crying in the armchair (C), her trembling at the
+lift (D).

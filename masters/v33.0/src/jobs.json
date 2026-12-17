@@ -5,11 +5,16 @@
   "image": "masters/v33.0/src/people/refs/cheryl-a2w.png",
   "image_to_3d": "01a285ec-20d0-740f-bc91-3dfc4cf4f9b7",
   "rig": "01a285ef-4136-768c-95d4-3caebc7164b3",
+  "rig_credits": 5,
   "rig_settings": {
    "height_meters": 1.62,
    "include_fingers": false,
    "input_task_id": "01a285ec-20d0-740f-bc91-3dfc4cf4f9b7",
    "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75306628,
+   "walk": 75286824
   },
   "settings": {
    "ai_model": "latest",
@@ -32,6 +37,16 @@
   "sizes": {
    "glb": 68702016,
    "pre": 30445836
+  },
+  "takes": {
+   "walk": {
+    "actions": [
+     1,
+     115,
+     30
+    ],
+    "task": "01a285f0-e292-7751-9f33-ad682b59f5a6"
+   }
   }
  }
 }
