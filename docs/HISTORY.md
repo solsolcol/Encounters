@@ -10712,6 +10712,14 @@ What the baseline contains, by release:
   shrub change was taken back), then his R108 ("But if u already have the 3d model now then use it") put the model already
   made on the bank and the forecourt's edge, each where an ixora stood: a wild simpoh air, four reference pictures, Meshy's
   model and remesh, crossed with its own turned crown (it came back a fan), 7,628 triangles. Tracker CP10.16.
+- **v32.0 build 119** (17 Dec 2026, deploy `6b23aee28275d45f36b800e4`, 825 of 825 files identical; builds 117 and 118 live
+  the same hour as its first two cuts). His R110 and R111: the walk in's whispered chant comes and goes instead of running
+  from his line to the hill: near the red smoke (by how near), under the tree, through the group's talk of it, and in short
+  spells of its own begun only well clear of the others; faded in and out in decibels so it never starts or stops on a
+  step. Measured walking the whole road by a new check (tools/probes/e5c4chant.mjs): heard 56 % of the walk after his line
+  in stretches of 9 to 23 s, quiet 9 to 18 s between. The first two cuts each found something the next fixed: holding it
+  for any talk ran it 40 s on the group's other lines; holding it for his own later thoughts joined the first half into
+  one. Tracker CP10.17.
 
 ## The sheet, version by version
 

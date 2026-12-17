@@ -2093,7 +2093,9 @@ the whisper heard, CHANT ALOUD's balance; the tracker's CP10.11 and CP10.12. Bui
 17 Dec 2026 (deploy `6b235d84a0fdad0a5a218c23`): his R106, the hawker centre as the real Changi Village one stands (red tiered
 sheet, two louvred lanterns, the grey awning, its green wave sign), and his R7's stair view beside his photograph; CP10.15. Build 116 live
 the same day (deploy `6b236b537a138aaea72364a1`): R6's sweep (the forest walls dark under their crowns, no slit of sky; the hall's
-frame and lamp) and his R107/R108 (the bank's bushes a wild simpoh air made on Meshy, nothing else of them changed); CP10.16. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+frame and lamp) and his R107/R108 (the bank's bushes a wild simpoh air made on Meshy, nothing else of them changed); CP10.16. Build 119 live
+the same day (deploy `6b23aee28275d45f36b800e4`): his R110/R111, the walk in's whispered chant comes and goes, faded in and out
+(measured by tools/probes/e5c4chant.mjs); CP10.17. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
 milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
 of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
 every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
